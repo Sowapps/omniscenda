@@ -1,0 +1,194 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6001d896d6408ff4391fe72a",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le loup gris (Canis lupus) est un mammifère carnivore de la famille des canidés, qui comprend aussi le renard, le coyote et le chacal. C'est la plus grande espèce sauvage de cette famille. Il occupait autrefois la majeure partie de l'hémisphère Nord et vit encore en Eurasie et en Amérique du Nord, dans une aire réduite. Il vit le plus souvent en meute, c'est-à-dire en groupe familial, et chasse surtout de grands herbivores. C'est de lui que descend le chien. Longtemps persécuté, il se réinstalle dans certaines régions, dont la France, où son retour pose la question de la cohabitation avec l'élevage.",
+  "leadRefs": [
+    "source-9091163bd4652a7f27d3e701",
+    "source-89aaa062c3e230a393ce7d02",
+    "source-8a3c1c03a42b0428b5663050",
+    "source-5848c456a5b84405db46e322"
+  ],
+  "policy": {
+    "attribution": "Loup gris",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Morphologie et pelage",
+      "refs": [
+        "source-89aaa062c3e230a393ce7d02",
+        "source-9091163bd4652a7f27d3e701"
+      ],
+      "text": "Le loup gris est un canidé élancé, haut sur pattes, qui se déplace généralement au trot. Sa taille varie selon les régions : les populations du Sud sont en général plus petites que celles du Nord. Selon la fiche de l'Animal Diversity Web, une encyclopédie zoologique en ligne, un mâle pèse de 30 à 80 kg, avec une moyenne de 55 kg, et une femelle de 23 à 55 kg, avec une moyenne de 45 kg. La hauteur à l'épaule va généralement de 60 à 90 cm. Ces moyennes ne valent pas pour chaque population, puisque les écarts géographiques sont importants.\n\nMalgré son nom, le loup gris n'est pas toujours gris. Son pelage va du blanc pur, dans l'Arctique, à un noir presque uniforme, en passant par des mélanges de gris, de brun et de roux. En France, il est globalement nuancé du gris au roux. Un sous-poil dense isole l'animal du froid.\n\nEn Amérique du Nord, il peut être confondu avec le coyote (Canis latrans), mais il est de 50 à 100 % plus grand, avec un museau plus large et de plus grands pieds. Il se distingue aussi du loup roux (Canis rufus) par sa taille supérieure, son museau plus large et ses oreilles plus courtes."
+    },
+    {
+      "heading": "Une longue histoire, jusqu'au chien",
+      "refs": [
+        "source-5848c456a5b84405db46e322"
+      ],
+      "text": "Le loup gris est présent dans la plus grande partie de l'hémisphère Nord depuis quelques centaines de milliers d'années. Contrairement à beaucoup d'autres grands mammifères, il n'a pas disparu à la fin de la dernière période glaciaire.\n\nUne étude publiée en 2022 dans Nature a analysé 72 génomes de loups anciens d'Europe, de Sibérie et d'Amérique du Nord, répartis sur les 100 000 dernières années. Elle conclut que ces populations étaient très connectées entre elles : leurs différences génétiques étaient environ dix fois plus faibles que celles des loups actuels. Les auteurs ont aussi repéré 24 régions du génome portant des indices de sélection naturelle.\n\nLe loup gris est la première espèce dont est issue une population domestique. Mais le lieu, la date et les circonstances de l'apparition du chien ne font pas consensus. Selon cette même étude, des restes osseux attribuables au chien actuel apparaissent il y a au moins 14 millénaires, et les estimations génétiques situent la séparation entre les ancêtres des chiens et ceux des loups modernes il y a 14 à 40 millénaires. Les chiens y apparaissent globalement plus proches des loups anciens de l'est de l'Eurasie que de ceux de l'ouest. Ceux du Proche-Orient et d'Afrique tirent toutefois jusqu'à la moitié de leur ascendance d'une autre population, apparentée aux loups actuels du sud-ouest de l'Eurasie. Ce second apport peut venir d'une domestication distincte ou de croisements avec des loups locaux : les données ne permettent pas de trancher. Aucun des loups anciens analysés ne correspond directement à l'un de ces ancêtres."
+    },
+    {
+      "heading": "La meute, une famille",
+      "refs": [
+        "source-f080d29bab2f6194e22d64d2",
+        "source-8a3c1c03a42b0428b5663050",
+        "source-9091163bd4652a7f27d3e701"
+      ],
+      "text": "La meute est souvent décrite comme un groupe où chacun lutte pour dominer, sous l'autorité d'un couple « alpha ». Cette image vient surtout de travaux sur des loups captifs, réunis artificiellement et souvent sans lien de parenté. Le biologiste L. David Mech l'a contestée dans une étude publiée en 1999, fondée sur une revue de la littérature et sur 13 étés d'observation de loups sauvages sur l'île d'Ellesmere, au Canada. Il conclut que la meute typique est une famille dont les parents guident les activités. La femelle se consacre surtout au soin et à la défense des petits, le mâle à la recherche et à l'apport de nourriture.\n\nCela ne signifie pas l'absence de toute hiérarchie. Dans la meute suivie par Mech, tous les membres cédaient au mâle reproducteur, et tous sauf lui à la femelle reproductrice. Mais les combats pour la domination sont rares dans une meute ordinaire. Interrogé par le magazine Scientific American, le biologiste David Ausband, de l'U.S. Geological Survey et de l'université de l'Idaho, juge toutefois, à titre personnel, que le mot « alpha » convient encore aux très grandes meutes : plusieurs femelles peuvent s'y reproduire, mais l'une d'elles reste dominante.\n\nSelon l'Animal Diversity Web, la plupart des meutes comptent de 5 à 9 individus. Les grands groupes sont exceptionnels : dans le parc américain de Yellowstone, la meute de Druid Peak a atteint 37 loups en 2001. Chaque meute défend un territoire, dont la superficie varie de 130 à 13 000 kilomètres carrés."
+    },
+    {
+      "heading": "Reproduction et cycle de vie",
+      "refs": [
+        "source-9091163bd4652a7f27d3e701",
+        "source-8a3c1c03a42b0428b5663050"
+      ],
+      "text": "En général, seul le couple reproducteur de la meute a des petits. Les accouplements ont lieu entre janvier et avril, plus tard au nord qu'au sud. La femelle n'est féconde qu'une fois par an, pendant 5 à 14 jours. La gestation dure de 60 à 63 jours. La portée compte en moyenne six ou sept louveteaux, avec des extrêmes de un à quatorze.\n\nLes petits naissent aveugles et sourds, dans une tanière creusée par la mère ou aménagée sous une falaise, sous un arbre tombé ou dans une grotte. Ils pèsent alors environ 0,5 kg. Leurs yeux s'ouvrent entre dix et quinze jours. Toute la meute participe à leur élevage : jusqu'à l'âge de 45 jours, ils reçoivent de la nourriture régurgitée, puis de la viande. Ils commencent à chasser avec le groupe vers dix mois.\n\nLa plupart des jeunes quittent leur meute natale entre 1 et 3 ans, à la recherche d'un partenaire avec lequel fonder la leur. Cette étape, appelée dispersion, est risquée, car un loup isolé peut être attaqué par les meutes voisines. À l'état sauvage, la durée de vie moyenne est de 5 à 6 ans, selon l'Animal Diversity Web, même si certains individus atteignent treize ans."
+    },
+    {
+      "heading": "Alimentation et rôle écologique",
+      "refs": [
+        "source-9091163bd4652a7f27d3e701",
+        "source-21960b5578da5b40d14eebfb"
+      ],
+      "text": "Le régime du loup gris dépend des proies disponibles et change donc d'une région à l'autre. En meute, il chasse surtout de grands ongulés, c'est-à-dire des mammifères à sabots, comme l'élan, le bison, le bœuf musqué ou le renne. Les proies plus petites, tels les castors et les lapins, sont plutôt capturées par des loups seuls et forment une part notable de l'alimentation. Le loup mange aussi des charognes, vole les proies d'autres prédateurs et peut consommer du bétail ou des déchets. Il peut avaler jusqu'à 9 kg de viande en un repas.\n\nIl se déplace surtout la nuit, et davantage en automne et en hiver, quand la meute n'est plus retenue par l'élevage des petits. Les distances publiées diffèrent : l'Animal Diversity Web indique jusqu'à 200 km par jour, l'Office français de la biodiversité jusqu'à 40 km. La première valeur ne doit donc pas être prise pour un trajet habituel.\n\nPrédateur situé au sommet de la chaîne alimentaire, le loup contribue à réguler les populations de ses proies. Selon l'Animal Diversity Web, il s'attaque notamment aux animaux faibles, âgés ou immatures. Cette description générale ne permet pas de mesurer son effet dans un milieu donné."
+    },
+    {
+      "heading": "Répartition, recul et protection",
+      "refs": [
+        "source-9091163bd4652a7f27d3e701",
+        "source-8a3c1c03a42b0428b5663050"
+      ],
+      "text": "Le loup gris s'accommode de milieux très divers : toundra arctique, forêts, prairies et régions arides. Son aire d'origine s'étendait de l'Arctique jusqu'au Mexique, à l'Afrique du Nord et au sud de l'Asie. La destruction de son habitat et la persécution par l'homme, liée notamment à la crainte pour le bétail, l'ont fortement réduite. Il a été exterminé des îles Britanniques au XVIIIe siècle et presque éliminé des États-Unis hors Alaska.\n\nLa situation varie beaucoup d'un pays à l'autre, mais les effectifs cités ici ne concernent que l'Amérique du Nord. L'Animal Diversity Web évalue la population du Canada à environ 50 000 loups et celle de l'Alaska entre 6 000 et 8 000. Ces estimations sont anciennes et la fiche n'en précise pas l'année : elles donnent un ordre de grandeur, non un état actuel. La même source juge mal connue la situation dans une grande partie de l'est de l'Eurasie.\n\nAux États-Unis, des programmes de rétablissement et des réintroductions dans des espaces protégés ont favorisé le retour de l'espèce. Son statut juridique y a souvent changé. Dans le nord des montagnes Rocheuses, les loups ont été retirés de la liste fédérale des espèces menacées en 2008, puis réinscrits et de nouveau retirés à plusieurs reprises. Le dernier changement rapporté par Scientific American pour cette population est un retrait, en 2011, puis en 2017 pour les loups du Wyoming. Une décision de justice de février 2022 a placé sous protection fédérale les loups gris du reste du pays, hors Alaska ; elle ne s'applique pas à ceux du nord des Rocheuses. Ce statut a pu évoluer depuis."
+    },
+    {
+      "heading": "Le retour en France et l'élevage",
+      "refs": [
+        "source-89aaa062c3e230a393ce7d02",
+        "source-21960b5578da5b40d14eebfb",
+        "source-47bb1a5cab9a46d1f4d8073e"
+      ],
+      "text": "Le loup est revenu naturellement en France dans les années 1990. Il appartient à la lignée italo-alpine, nommée Canis lupus italicus. L'Office français de la biodiversité (OFB) estime que la population est passée de quelques dizaines d'individus à l'hiver 1995-1996 à environ 1 360 à l'hiver 2025-2026, avec une fourchette de 1 221 à 1 516. Il ne s'agit pas d'un comptage : l'ADN des excréments, poils ou urines identifie des individus, puis un modèle statistique évalue combien sont passés inaperçus. La hausse est d'environ 25 % en un an, mais l'OFB précise qu'une seule année ne suffit pas à établir une tendance durable.\n\nLa principale tension concerne les troupeaux. Pour 2025, le gouvernement français a compté, selon de premières estimations, 4 441 attaques et 12 927 animaux victimes, surtout des ovins, deux chiffres en hausse. L'OFB signale au contraire une baisse des attaques l'année suivante, à la date de son bilan de l'hiver 2025-2026. Il y voit l'effet des clôtures électrifiées et des chiens de protection ; c'est son interprétation, et le bilan portait sur une année incomplète.\n\nL'espèce reste protégée, mais l'État autorise l'abattage d'un nombre limité de loups. Une réforme annoncée après le bilan de 2025 a porté ce plafond annuel de 19 % de la population estimée, soit 192 loups, à 21 %, soit 227, avec une hausse possible à 23 %, soit 248. Ces nombres correspondent à un effectif de référence plus faible que les 1 360 loups estimés pour l'hiver 2025-2026 : ils ne représentent donc pas 21 % ou 23 % de cette dernière estimation, mais une part moindre. La réforme permet aussi aux éleveurs de procéder à des tirs de défense sur simple déclaration, que leur troupeau soit déjà protégé ou non. Le gouvernement présente néanmoins la protection des élevages comme la meilleure défense et dit la financer à hauteur d'environ 40 millions d'euros par an. Il affirme vouloir concilier ces mesures avec le bon état de conservation de l'espèce."
+    }
+  ],
+  "slug": "article-6001d896d6408ff4391fe72a",
+  "sources": [
+    {
+      "edition": "web-76e7bdf12d31f00c · 2026-12-27 · 3c789547f6e7a6289f5e16e774bd899908a3cdd0867a41cb6effa5978aa0dbcd",
+      "id": "source-9091163bd4652a7f27d3e701",
+      "locator": "https://animaldiversity.org/accounts/Canis_lupus/",
+      "policy": {
+        "attribution": "Canis lupus (gray wolf) | INFORMATION | Animal Diversity Web · web-76e7bdf12d31f00c · 2026-12-27 · 3c789547f6e7a6289f5e16e774bd899908a3cdd0867a41cb6effa5978aa0dbcd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Canis lupus (gray wolf) | INFORMATION | Animal Diversity Web · web-76e7bdf12d31f00c · 2026-12-27 · 3c789547f6e7a6289f5e16e774bd899908a3cdd0867a41cb6effa5978aa0dbcd",
+      "url": ""
+    },
+    {
+      "edition": "web-5f7582a34bc4a53d · 2026-12-27 · bef5e39355cc76a9575411760196bfa3ab0b69d6a94569cb109ab9d46a923807",
+      "id": "source-89aaa062c3e230a393ce7d02",
+      "locator": "https://ofb.gouv.fr/especes/loup-gris",
+      "policy": {
+        "attribution": "Loup gris | Office français de la biodiversité · web-5f7582a34bc4a53d · 2026-12-27 · bef5e39355cc76a9575411760196bfa3ab0b69d6a94569cb109ab9d46a923807",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Loup gris | Office français de la biodiversité · web-5f7582a34bc4a53d · 2026-12-27 · bef5e39355cc76a9575411760196bfa3ab0b69d6a94569cb109ab9d46a923807",
+      "url": ""
+    },
+    {
+      "edition": "web-9c7205790b591a71 · 2026-12-27 · 6fac7ff85ca9b50ea27259f6a7af2d92122b0e8211e5a15a452a51419d38797e",
+      "id": "source-8a3c1c03a42b0428b5663050",
+      "locator": "https://www.scientificamerican.com/article/is-the-alpha-wolf-idea-a-myth/",
+      "policy": {
+        "attribution": "Is the Alpha Wolf Idea a Myth? | Scientific American · web-9c7205790b591a71 · 2026-12-27 · 6fac7ff85ca9b50ea27259f6a7af2d92122b0e8211e5a15a452a51419d38797e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Is the Alpha Wolf Idea a Myth? | Scientific American · web-9c7205790b591a71 · 2026-12-27 · 6fac7ff85ca9b50ea27259f6a7af2d92122b0e8211e5a15a452a51419d38797e",
+      "url": ""
+    },
+    {
+      "edition": "PMC9279150 · 2026-12-27 · da159a86f5c04fd80e9b7796657b16659c9ae426f9b465a49c3845f0d1df6018",
+      "id": "source-5848c456a5b84405db46e322",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9279150.1/PMC9279150.1.xml",
+      "policy": {
+        "attribution": "Grey wolf genomic history reveals a dual ancestry of dogs · PMC9279150 · 2026-12-27 · da159a86f5c04fd80e9b7796657b16659c9ae426f9b465a49c3845f0d1df6018",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Grey wolf genomic history reveals a dual ancestry of dogs · PMC9279150 · 2026-12-27 · da159a86f5c04fd80e9b7796657b16659c9ae426f9b465a49c3845f0d1df6018",
+      "url": ""
+    },
+    {
+      "edition": "web-9ba668b926c8450a · 2026-12-27 · 4508de4af0dbdc03f4d9d0e6a8515d37b658c293dffc80e6a4f6fe3723785cd9",
+      "id": "source-f080d29bab2f6194e22d64d2",
+      "locator": "https://www.usgs.gov/publications/alpha-status-dominance-leadership-and-division-labor-wolf-packs",
+      "policy": {
+        "attribution": "Alpha status, dominance, leadership, and division of labor in wolf packs | U.S. Geological Survey · web-9ba668b926c8450a · 2026-12-27 · 4508de4af0dbdc03f4d9d0e6a8515d37b658c293dffc80e6a4f6fe3723785cd9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Alpha status, dominance, leadership, and division of labor in wolf packs | U.S. Geological Survey · web-9ba668b926c8450a · 2026-12-27 · 4508de4af0dbdc03f4d9d0e6a8515d37b658c293dffc80e6a4f6fe3723785cd9",
+      "url": ""
+    },
+    {
+      "edition": "web-91c2b03c698f3bb3 · 2026-12-27 · 27c94a5b8c6caec5846ea37235db19c51441c743d05ad964c5ffd26fedf9ae33",
+      "id": "source-21960b5578da5b40d14eebfb",
+      "locator": "https://ofb.gouv.fr/actualites/estimation-de-la-population-de-loups-gris-pour-hiver-2025-2026",
+      "policy": {
+        "attribution": "Estimation de la population de loups gris pour l’hiver 2025-2026 | Office français de la biodiversité · web-91c2b03c698f3bb3 · 2026-12-27 · 27c94a5b8c6caec5846ea37235db19c51441c743d05ad964c5ffd26fedf9ae33",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Estimation de la population de loups gris pour l’hiver 2025-2026 | Office français de la biodiversité · web-91c2b03c698f3bb3 · 2026-12-27 · 27c94a5b8c6caec5846ea37235db19c51441c743d05ad964c5ffd26fedf9ae33",
+      "url": ""
+    },
+    {
+      "edition": "web-38dabae057f3edb4 · 2026-12-27 · 2029fc12ee31bede06f3779a63cdab69cf65b8c2b98a08c0884d73fbdf083978",
+      "id": "source-47bb1a5cab9a46d1f4d8073e",
+      "locator": "https://www.ecologie.gouv.fr/presse/reforme-regles-gestion-predation-du-loup",
+      "policy": {
+        "attribution": "Réforme des règles de gestion de la prédation du loup | Ministères Transition écologique, Aménagement du Territoire, Transports, Ville et Logement · web-38dabae057f3edb4 · 2026-12-27 · 2029fc12ee31bede06f3779a63cdab69cf65b8c2b98a08c0884d73fbdf083978",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Réforme des règles de gestion de la prédation du loup | Ministères Transition écologique, Aménagement du Territoire, Transports, Ville et Logement · web-38dabae057f3edb4 · 2026-12-27 · 2029fc12ee31bede06f3779a63cdab69cf65b8c2b98a08c0884d73fbdf083978",
+      "url": ""
+    }
+  ],
+  "title": "Loup gris",
+  "type": "Article"
+}

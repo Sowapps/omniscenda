@@ -1,0 +1,64 @@
+{
+  "texts": {
+    "356fe2b0ea51c670637c998f0f530c1b8d974cf5326484fb4775ea4812a63fe2": [
+      [
+        279,
+        285,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "9b6588d72c6bedf38ee28cdb8328a9e344c9e4cf8a4bc26fd375530f447a7003": [
+      [
+        51,
+        58,
+        "article-044305caf2f0a6706fc6e2f5"
+      ]
+    ],
+    "32109bc07e96f82fb05ea6c4f12b00eab79ee7c75c6ce3e1d7c1bd251e9db769": [
+      [
+        387,
+        390,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "e40143fec65529aaff0e5453c694169be1b20a45bcf7c995b8b943a733e8622e": [
+      [
+        243,
+        246,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "f0f723fc40b0e56dad4324f38243798f7b3a2b92bbb8ca4c65a843f32fabf721": [
+      [
+        1251,
+        1254,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "4fb77c838e941b4ecb8bf9bc6ace486e9ecafa2fc9a6fbcf6a3509158a37e669": [
+      [
+        792,
+        801,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "32109bc07e96f82fb05ea6c4f12b00eab79ee7c75c6ce3e1d7c1bd251e9db769": [
+      [
+        147,
+        156,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Loup gris",
+    "proper": false,
+    "forms": [
+      "Loup gris",
+      "Loups gris",
+      "Canis lupus"
+    ]
+  }
+}
