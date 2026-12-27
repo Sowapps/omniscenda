@@ -1,0 +1,221 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b65522fd7146a714b27bf028",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La gestion de versions, ou contrôle de versions, consiste à enregistrer les modifications successives d'un fichier ou d'un ensemble de fichiers, afin de pouvoir retrouver plus tard un état précis. En développement logiciel, elle porte surtout sur le code source, c'est-à-dire le texte des programmes, mais elle peut s'appliquer à presque tous les types de fichiers. Elle permet de revenir en arrière, de comparer des états et de savoir qui a modifié quoi. Elle aide aussi plusieurs personnes à travailler sur un même projet. Les outils qui l'assurent se répartissent en trois grandes familles : les systèmes locaux, installés sur une seule machine ; les systèmes centralisés, organisés autour d'un serveur ; et les systèmes distribués, comme Git, où chaque participant possède une copie complète de l'historique.",
+  "leadRefs": [
+    "source-b9c69076b6c42b0b03b5d582"
+  ],
+  "policy": {
+    "attribution": "Gestion de versions",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et vocabulaire",
+      "refs": [
+        "source-b9c69076b6c42b0b03b5d582",
+        "source-390a7e4d085b484067f5eb55",
+        "source-dde8f8e85d22285a884c0693"
+      ],
+      "text": "Sans outil spécialisé, beaucoup de gens copient leurs fichiers dans un autre dossier, parfois daté. La méthode est simple, mais il est facile de se tromper de dossier ou d'écraser le mauvais fichier. Un système de gestion de versions confie cette tâche à un logiciel, qui conserve les états successifs dans un dépôt, c'est-à-dire une base contenant les fichiers et leur historique.\n\nL'enregistrement n'est généralement pas automatique à chaque frappe. Dans son article sur l'outil RCS, l'informaticien Walter Tichy explique que conserver chaque changement sans distinction produit trop de versions, que les programmeurs peinent ensuite à distinguer. Plusieurs outils laissent donc l'utilisateur modifier librement son fichier, puis figer l'état qu'il juge important. Cet état figé s'appelle une révision ; avec Git, l'opération et son résultat portent le nom de « commit ».\n\nChaque enregistrement peut être accompagné d'un message qui décrit le changement. Avec Git, il est aussi attribué à un auteur. L'historique garde ainsi la trace de ce qui a changé et, si les messages sont clairs, des raisons du changement. Lorsqu'une erreur apparaît, on peut rétablir une version antérieure d'un seul fichier ou du projet entier."
+    },
+    {
+      "heading": "Conserver les versions sans tout recopier",
+      "refs": [
+        "source-944ffc0c26d6cb201e70ad78",
+        "source-390a7e4d085b484067f5eb55",
+        "source-b9c69076b6c42b0b03b5d582",
+        "source-43a66dfb279420985dacccda"
+      ],
+      "text": "Garder une copie entière de chaque version peut occuper beaucoup de place. Walter Tichy jugeait cette solution trop coûteuse en stockage pour les systèmes de son époque. RCS enregistre plutôt des « deltas », c'est-à-dire les différences entre deux révisions successives. Un delta est une petite liste d'instructions : supprimer telles lignes, insérer telles autres. En appliquant ces instructions, l'outil reconstitue le fichier tel qu'il était à un moment donné.\n\nLe calcul des différences a ses limites. Si deux blocs de lignes échangent leur place, la méthode décrite par Tichy pour RCS et pour son prédécesseur SCCS supprime l'un des blocs, puis le réinsère ailleurs. Le delta obtenu est correct, mais il n'est pas forcément le plus court possible.\n\nCette description vaut pour ces outils anciens et ne doit pas être étendue à tous les systèmes : le mode de stockage varie de l'un à l'autre. Selon le manuel Pro Git, la plupart des systèmes autres que Git, dont CVS et Subversion, conçoivent leurs données comme un ensemble de fichiers et les modifications apportées à chacun au fil du temps. Git raisonne plutôt en instantanés : à chaque commit, il enregistre l'état de l'ensemble des fichiers du projet à ce moment-là. Cela ne revient pas à tout recopier. Si un fichier n'a pas changé, Git ne le stocke pas de nouveau, mais renvoie à la version identique déjà conservée."
+    },
+    {
+      "heading": "Des outils locaux aux serveurs centraux",
+      "refs": [
+        "source-390a7e4d085b484067f5eb55",
+        "source-3758ca989fe2620321c0d116",
+        "source-b9c69076b6c42b0b03b5d582",
+        "source-958340f6b972dcab55da925e"
+      ],
+      "text": "Parmi les premiers outils figure SCCS, de l'entreprise américaine AT&T. Il range les révisions d'un texte source dans une arborescence, tient un journal et contrôle les accès. Il est antérieur à RCS, sorti en 1982, qui s'en inspire tout en proposant une interface plus simple. L'année exacte de la création de SCCS n'est pas précisée ici.\n\nCes systèmes locaux répondaient mal à un besoin croissant : collaborer entre plusieurs machines. Les systèmes centralisés, tels que CVS, Subversion et Perforce, placent les fichiers et leurs versions sur un serveur unique, où chacun vient les chercher. Les administrateurs peuvent y régler finement les droits, et chacun sait à peu près ce que font les autres. Selon le manuel Pro Git, ce modèle a été la norme pendant de nombreuses années.\n\nCVS est lui-même une extension de RCS. D'après le manuel de Subversion, il était devenu le standard de fait du logiciel libre, faute de meilleure solution sous licence libre. Il ne suivait toutefois que des fichiers isolés et ne prenait pas en charge leur copie ni leur changement de nom. L'entreprise CollabNet a donc lancé en 2000 le projet Subversion, conçu pour corriger CVS sans bouleverser les habitudes. Depuis le 31 août 2001, ses développeurs l'utilisent pour gérer son propre code. Subversion suit aussi les dossiers et enregistre un groupe de modifications en entier ou pas du tout, ce qui évite de laisser un projet dans un état incomplet."
+    },
+    {
+      "heading": "Le modèle distribué et l'essor de Git",
+      "refs": [
+        "source-b9c69076b6c42b0b03b5d582",
+        "source-3758ca989fe2620321c0d116",
+        "source-77cd9881f9e678a983b7116e",
+        "source-dde8f8e85d22285a884c0693"
+      ],
+      "text": "Un serveur unique est aussi un point de fragilité. S'il tombe en panne, personne ne peut enregistrer de nouvelle version pendant l'interruption. Si son disque est détruit sans sauvegarde, l'historique est perdu, hormis les copies isolées restées sur les postes. Les systèmes distribués, comme Git, Mercurial ou Darcs, répondent à ce risque : chaque participant reçoit une copie du dépôt avec tout son historique, qui peut servir à restaurer le serveur. Les modifications sont enregistrées localement, puis envoyées vers un dépôt partagé.\n\nGit est né en 2005 au sein de la communauté qui développe le noyau Linux, la partie centrale de ce système d'exploitation. Depuis 2002, ce projet utilisait BitKeeper, un outil distribué appartenant à une entreprise. En 2005, les relations avec celle-ci se sont rompues et la gratuité de l'outil a été retirée. La communauté, et en particulier Linus Torvalds, le créateur de Linux, a alors développé son propre outil en tirant des leçons de son expérience de BitKeeper.\n\nDistribué ne signifie pas pour autant sans serveur. Des services d'hébergement comme GitHub offrent un point de rencontre aux équipes. Un article de 2013 de la revue Source Code for Biology and Medicine attribuait à GitHub plus de 4,6 millions de dépôts et 2,8 millions d'utilisateurs en décembre 2012. Ces chiffres sont anciens et ne décrivent pas sa taille actuelle.\n\nUn article du blog de Stack Overflow consacré au paysage de 2022 décrit une nette domination de Git, devant Subversion et Mercurial. Git et Mercurial sont pourtant apparus à peu près au même moment, avec des fonctions voisines. Deux développeurs de Mercurial interrogés dans cet article expliquent le succès de Git en grande partie par la montée de GitHub et par le soutien de la communauté Linux ; c'est leur interprétation.\n\nLes autres outils n'ont pas disparu. Le même article signale la forte présence de Perforce dans le jeu vidéo, où les projets contiennent surtout autre chose que du code, alors que cet outil n'apparaissait pas dans les résultats de l'enquête de Stack Overflow."
+    },
+    {
+      "heading": "Branches, fusions et conflits",
+      "refs": [
+        "source-dde8f8e85d22285a884c0693",
+        "source-3758ca989fe2620321c0d116",
+        "source-094158a3d6af40780de944b5"
+      ],
+      "text": "Une branche est une ligne de développement parallèle. Elle permet d'essayer une idée sans perturber la ligne principale. Si l'essai réussit, on le réunit à celle-ci par une fusion ; sinon, on supprime la branche ou on la garde comme trace.\n\nDans Git, la plupart des modifications fusionnent automatiquement. Il arrive cependant que l'outil ne puisse pas les combiner seul : c'est un conflit, qu'une personne doit résoudre. Certains systèmes plus anciens permettaient aussi de verrouiller un fichier important, notamment un gros fichier binaire, pour empêcher les autres de le modifier pendant qu'on y travaillait. On évite ainsi des changements concurrents, mais les autres doivent attendre.\n\nUne fusion acceptée par l'outil ne garantit pas que le programme fonctionne. La plupart des systèmes modernes fusionnent en effet le code sans en comprendre le sens, comme le rappelle une étude diffusée sur la plateforme arXiv. Ses auteurs ont examiné 2 001 fusions issues de 20 projets libres, toutes choisies parce qu'elles contenaient des conflits liés à un remaniement du code, c'est-à-dire à une réorganisation de sa structure. Comparé à Git, leur outil expérimental RefMerge supprimait ou réduisait les conflits dans 497 cas (25 %), mais augmentait le nombre de lignes en conflit dans 214 cas (11 %). L'automatisation progresse donc sans régler tous les cas. Vu la sélection des fusions, ces résultats ne disent pas à quelle fréquence les conflits surviennent en général."
+    },
+    {
+      "heading": "Usages au-delà du code et limites",
+      "refs": [
+        "source-dde8f8e85d22285a884c0693",
+        "source-390a7e4d085b484067f5eb55",
+        "source-b9c69076b6c42b0b03b5d582"
+      ],
+      "text": "La gestion de versions sert aussi hors de la programmation. L'article de 2013 déjà cité la recommande aux scientifiques pour suivre des données, des figures et des manuscrits. Selon son auteur, un historique aux messages clairs peut tenir lieu de cahier de laboratoire et aider d'autres personnes à examiner ou à reproduire un travail. Il s'agit d'un plaidoyer appuyé sur des exemples, non d'une mesure des gains obtenus.\n\nLa nature des fichiers compte beaucoup. Avec du texte brut, comme du code ou un tableau aux valeurs séparées par des virgules, Git montre les passages modifiés. Avec un fichier binaire, tel qu'un document Word, il conserve les versions mais ne peut pas en signaler les différences internes ; il faut alors se fier aux messages ou parcourir soi-même le contenu. Les fichiers volumineux, de quelques dizaines de mégaoctets à plusieurs gigaoctets, peuvent en outre ralentir Git. L'article conseillait de les laisser hors du dépôt et de n'y suivre que leur description, ou de recourir à un outil complémentaire.\n\nEnfin, l'historique ne remplace pas à lui seul une sauvegarde. Walter Tichy soulignait déjà que les outils de gestion de versions ne dispensaient pas d'archives séparées en cas de panne de disque. Les copies complètes des systèmes distribués réduisent ce risque, à condition qu'elles existent sur plusieurs machines et soient à jour."
+    }
+  ],
+  "slug": "article-b65522fd7146a714b27bf028",
+  "sources": [
+    {
+      "edition": "web-87be368a26ab0b48 · 2026-12-27 · bfc55c8148d91c26e6c05aeb8412c4b485f83ea149d04574e10e1c8e1e66b665",
+      "id": "source-b9c69076b6c42b0b03b5d582",
+      "locator": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+      "policy": {
+        "attribution": "Git - About Version Control · web-87be368a26ab0b48 · 2026-12-27 · bfc55c8148d91c26e6c05aeb8412c4b485f83ea149d04574e10e1c8e1e66b665",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Git - About Version Control · web-87be368a26ab0b48 · 2026-12-27 · bfc55c8148d91c26e6c05aeb8412c4b485f83ea149d04574e10e1c8e1e66b665",
+      "url": ""
+    },
+    {
+      "edition": "web-a38b5bb243ab7a72 · 2026-12-27 · 00d0788d5646a3f58f501cb14ae9728d5bd668595be6372fcbc731d41d2fa251",
+      "id": "source-390a7e4d085b484067f5eb55",
+      "locator": "https://docs-archive.freebsd.org/44doc/psd/13.rcs/paper-7.html",
+      "policy": {
+        "attribution": "paper, section 7. · web-a38b5bb243ab7a72 · 2026-12-27 · 00d0788d5646a3f58f501cb14ae9728d5bd668595be6372fcbc731d41d2fa251",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "paper, section 7. · web-a38b5bb243ab7a72 · 2026-12-27 · 00d0788d5646a3f58f501cb14ae9728d5bd668595be6372fcbc731d41d2fa251",
+      "url": ""
+    },
+    {
+      "edition": "PMC3639880 · 2026-12-27 · e937e34c35ef6093569de43add453ec6539121d02e9c21d5930cca3bf54c3e9a",
+      "id": "source-dde8f8e85d22285a884c0693",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3639880.1/PMC3639880.1.xml",
+      "policy": {
+        "attribution": "Git can facilitate greater reproducibility and increased transparency in science · PMC3639880 · 2026-12-27 · e937e34c35ef6093569de43add453ec6539121d02e9c21d5930cca3bf54c3e9a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Git can facilitate greater reproducibility and increased transparency in science · PMC3639880 · 2026-12-27 · e937e34c35ef6093569de43add453ec6539121d02e9c21d5930cca3bf54c3e9a",
+      "url": ""
+    },
+    {
+      "edition": "web-b2b036b0ab89b02f · 2026-12-27 · 9b5b10f7de0392bb338d29d722f621f19965dad3422602ec74e1d9331c6c9401",
+      "id": "source-944ffc0c26d6cb201e70ad78",
+      "locator": "https://docs-archive.freebsd.org/44doc/psd/13.rcs/paper.html",
+      "policy": {
+        "attribution": "paper · web-b2b036b0ab89b02f · 2026-12-27 · 9b5b10f7de0392bb338d29d722f621f19965dad3422602ec74e1d9331c6c9401",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "paper · web-b2b036b0ab89b02f · 2026-12-27 · 9b5b10f7de0392bb338d29d722f621f19965dad3422602ec74e1d9331c6c9401",
+      "url": ""
+    },
+    {
+      "edition": "web-f7e8f663f8261a09 · 2026-12-27 · 43da9211e86d315b168597c69184fbeca8a2ddb09e95be0d641da4b69229a5e8",
+      "id": "source-43a66dfb279420985dacccda",
+      "locator": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+      "policy": {
+        "attribution": "Git - What is Git? · web-f7e8f663f8261a09 · 2026-12-27 · 43da9211e86d315b168597c69184fbeca8a2ddb09e95be0d641da4b69229a5e8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Git - What is Git? · web-f7e8f663f8261a09 · 2026-12-27 · 43da9211e86d315b168597c69184fbeca8a2ddb09e95be0d641da4b69229a5e8",
+      "url": ""
+    },
+    {
+      "edition": "web-99c601d6a941d068 · 2026-12-27 · 9f1588090413afc18695bda45ee78691caac62597ffcd7221f14e59a71c6e1de",
+      "id": "source-3758ca989fe2620321c0d116",
+      "locator": "https://stackoverflow.blog/2023/01/09/beyond-git-the-other-version-control-systems-developers-use",
+      "policy": {
+        "attribution": "Beyond Git: The other version control systems developers use - Stack Overflow · web-99c601d6a941d068 · 2026-12-27 · 9f1588090413afc18695bda45ee78691caac62597ffcd7221f14e59a71c6e1de",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Beyond Git: The other version control systems developers use - Stack Overflow · web-99c601d6a941d068 · 2026-12-27 · 9f1588090413afc18695bda45ee78691caac62597ffcd7221f14e59a71c6e1de",
+      "url": ""
+    },
+    {
+      "edition": "web-508775cbccbc4467 · 2026-12-27 · 061dd24451c697cda9d401e5aa51e41ffc7ba6a4c2f9154435343d15886d4e78",
+      "id": "source-958340f6b972dcab55da925e",
+      "locator": "https://edoras.sdsu.edu/doc/svn-book-html-chunk/svn.intro.whatis.html",
+      "policy": {
+        "attribution": "What is Subversion? · web-508775cbccbc4467 · 2026-12-27 · 061dd24451c697cda9d401e5aa51e41ffc7ba6a4c2f9154435343d15886d4e78",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is Subversion? · web-508775cbccbc4467 · 2026-12-27 · 061dd24451c697cda9d401e5aa51e41ffc7ba6a4c2f9154435343d15886d4e78",
+      "url": ""
+    },
+    {
+      "edition": "web-3bf6dd3c81b87b2b · 2026-12-27 · a25c8404084b2b7dc5762906e301d2902988e28f2d775faed009884aca366b15",
+      "id": "source-77cd9881f9e678a983b7116e",
+      "locator": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git",
+      "policy": {
+        "attribution": "Git - A Short History of Git · web-3bf6dd3c81b87b2b · 2026-12-27 · a25c8404084b2b7dc5762906e301d2902988e28f2d775faed009884aca366b15",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Git - A Short History of Git · web-3bf6dd3c81b87b2b · 2026-12-27 · a25c8404084b2b7dc5762906e301d2902988e28f2d775faed009884aca366b15",
+      "url": ""
+    },
+    {
+      "edition": "web-a26c64a808b1dde3 · 2026-12-27 · 2c057f1b47675539341b8c7d702f84c61145974b60d7cb9be6384a346b2cc831",
+      "id": "source-094158a3d6af40780de944b5",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2112.10370",
+      "policy": {
+        "attribution": "[2112.10370] Operation-based Refactoring-aware Merging: An Empirical Evaluation · web-a26c64a808b1dde3 · 2026-12-27 · 2c057f1b47675539341b8c7d702f84c61145974b60d7cb9be6384a346b2cc831",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2112.10370] Operation-based Refactoring-aware Merging: An Empirical Evaluation · web-a26c64a808b1dde3 · 2026-12-27 · 2c057f1b47675539341b8c7d702f84c61145974b60d7cb9be6384a346b2cc831",
+      "url": ""
+    }
+  ],
+  "title": "Gestion de versions",
+  "type": "Article"
+}

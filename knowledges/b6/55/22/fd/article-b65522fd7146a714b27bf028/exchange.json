@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Pratique informatique du développement logiciel qui consiste à enregistrer et suivre les modifications successives de fichiers, notamment du code source, avec des outils comme Git.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/pratiques",
+  "alias": "gestion-de-versions",
+  "filename": "article-b65522fd7146a714b27bf028.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "76744f69ebcc060ac544311b1c3ddcfee4d18ff797789642ae8be16327086e4c",
+    "layout.json": "a83755cf59fadfcfde9fe7075ee899151f8ed71ebd483a19971719ceca25f0ea",
+    "links.json": "e1578f1d9c645db6f7f442103e15131fc4acc1a05654f2b35fb3f7f5d12aef93",
+    "record.json": "8e9bb4e530a941d81b9c1e2d1b85709aeb1ee62efe086e601b8609f178b51b04"
+  }
+}
