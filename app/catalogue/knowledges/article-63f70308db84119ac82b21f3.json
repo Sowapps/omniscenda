@@ -1,0 +1,223 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-63f70308db84119ac82b21f3",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "L'UDP, sigle de User Datagram Protocol (« protocole de datagramme utilisateur »), est un protocole de transport d'Internet : il sert aux programmes de machines différentes à s'échanger des données par le réseau. Il est décrit dans un document technique, la RFC 768. Son service est réduit : il transmet des paquets indépendants, appelés datagrammes, sans établir de connexion et sans garantir leur bonne arrivée. Cette simplicité convient aux petits échanges rapides et aux usages où attendre le renvoi d'un paquet perdu gênerait davantage que sa perte. UDP se distingue ainsi de TCP, un autre protocole de transport d'Internet, qui établit d'abord une connexion. Des services comme le DNS, qui associe les noms de sites à des adresses, utilisent UDP. Il porte aussi QUIC, un protocole de transport chiffré sur lequel repose HTTP/3, version récente du protocole du Web.",
+    "leadRefs": [
+      "source-577e1f5f23e36183f85d18cd",
+      "source-61901a426620e4c09605e663",
+      "source-54db65e0b7b9beef771a6d83",
+      "source-b93f63b7c77b3733b1624561",
+      "source-37e999f9485cbfe6dd475461",
+      "source-69b351bc730d12bc26639b94"
+    ],
+    "policy": {
+      "attribution": "UDP",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Un service sans connexion ni garantie",
+        "refs": [
+          "source-577e1f5f23e36183f85d18cd",
+          "source-61901a426620e4c09605e663",
+          "source-fa96e06fca0fd6f0acbd0c93",
+          "source-7ce1e03350fda681d85970b7"
+        ],
+        "text": "Le manuel de Linux, qui documente la mise en œuvre d'UDP dans ce système, le présente comme un service de datagrammes « non fiable, sans connexion ». « Sans connexion » signifie qu'un programme peut envoyer un datagramme dès qu'il connaît l'adresse du destinataire, sans échange préalable. « Non fiable » ne veut pas dire que le protocole fonctionne mal : l'expression indique qu'il ne promet pas la livraison. Les paquets peuvent aussi arriver dans un ordre différent de celui de l'envoi, ou en plusieurs exemplaires.\n\nUDP n'est pas pour autant dépourvu de contrôle. Il calcule et vérifie une somme de contrôle, c'est-à-dire une valeur tirée du contenu, qui aide à repérer les erreurs de transmission. Détecter une erreur n'équivaut cependant pas à la corriger. Une application qui a besoin de données complètes et ordonnées doit donc s'en charger elle-même ou s'appuyer sur un protocole placé au-dessus d'UDP.\n\nPourquoi choisir un service aussi réduit ? TCP fournit aux applications un service fiable et ordonné, mais il doit d'abord établir une connexion. Pour transmettre une petite quantité de données, cette étape peut coûter inutilement des ressources. UDP convient donc à de petits échanges rapides, comme ceux du DNS. Il convient aussi aux cas où perdre un datagramme vaut mieux qu'attendre son renvoi. Wikipédia cite à ce titre les jeux en ligne et la voix sur IP, c'est-à-dire les appels vocaux par Internet. Dans un tel appel, une perte occasionnelle est tolérable, car des mécanismes remplacent les données manquantes, alors que la rapidité de transmission est essentielle à la qualité d'écoute.\n\nSelon Wikipédia, UDP a été défini en 1980 par l'informaticien David P. Reed ; il est détaillé dans la RFC 768."
+      },
+      {
+        "heading": "Le rôle des ports",
+        "refs": [
+          "source-54db65e0b7b9beef771a6d83",
+          "source-b93f63b7c77b3733b1624561"
+        ],
+        "text": "Une même machine peut faire tourner plusieurs programmes qui communiquent en même temps. Des numéros, les ports, permettent de distinguer leurs échanges. Pour analyser le trafic, le centre de recherche américain CAIDA regroupe ainsi les paquets en flux à partir de cinq éléments : l'adresse et le port de la source, l'adresse et le port de la destination, et le protocole employé.\n\nCertains ports sont associés à des services connus. Le DNS utilise le port 53, NTP, qui sert à mettre les horloges à l'heure, le port 123, et NetBIOS, un ancien système de communication pour réseaux locaux, le port 137. HTTP/3 emploie par défaut le port UDP 443, par analogie avec le port TCP des versions précédentes sécurisées de HTTP. Un numéro de port n'est toutefois qu'un indice : CAIDA souligne qu'une classification précise du trafic demande d'autres méthodes."
+      },
+      {
+        "heading": "La taille des datagrammes",
+        "refs": [
+          "source-37e999f9485cbfe6dd475461",
+          "source-577e1f5f23e36183f85d18cd"
+        ],
+        "text": "Chaque datagramme UDP commence par un en-tête de 8 octets, suivi des données de l'application. Cette taille ne dit rien, à elle seule, du découpage interne de l'en-tête, qui n'est pas détaillé ici. L'ensemble voyage dans un paquet IP, le protocole qui achemine les données d'une adresse à une autre et qui ajoute son propre en-tête : au moins 20 octets pour IPv4 et 40 octets pour IPv6, les deux versions d'IP en usage.\n\nLa norme de QUIC en donne un exemple concret. Dans un paquet IP de 1280 octets, taille que tout chemin IPv6 et la plupart des réseaux IPv4 modernes sont censés pouvoir acheminer, il reste au plus 1232 octets de données utiles avec IPv6 et 1252 avec IPv4.\n\nUn chemin réseau n'accepte pas des paquets de n'importe quelle taille. La limite s'appelle la MTU, et elle peut varier avec le temps. Par défaut, Linux mémorise la MTU du chemin et renvoie une erreur au programme dont l'envoi la dépasse ; celui-ci doit alors réduire ses paquets. Si ce mécanisme est désactivé, le système découpe les paquets trop grands en fragments. Le manuel de Linux déconseille cette solution, pour des raisons de performance et de fiabilité."
+      },
+      {
+        "heading": "Du point de vue d'un programme",
+        "refs": [
+          "source-577e1f5f23e36183f85d18cd"
+        ],
+        "text": "Un programme accède à UDP par un « socket », point d'accès au réseau fourni par le système d'exploitation. Sous Linux, il peut envoyer aussitôt un datagramme en précisant l'adresse de destination. Il peut aussi fixer une destination par défaut avec une fonction nommée « connect ». Malgré ce nom, il garde la possibilité d'écrire à d'autres destinataires par le même socket. Pour recevoir, le socket doit être rattaché à une adresse locale ; à défaut, le système lui attribue un port libre.\n\nChaque lecture renvoie un seul paquet. Si l'espace mémoire prévu par le programme est trop petit, le paquet est tronqué et un indicateur le signale. Le programme doit donc prévoir la taille des messages qu'il attend. Ces détails valent pour Linux : le manuel précise que d'autres systèmes se comportent différemment, par exemple dans la façon de signaler les erreurs venues du réseau."
+      },
+      {
+        "heading": "Les obstacles sur le réseau",
+        "refs": [
+          "source-b93f63b7c77b3733b1624561"
+        ],
+        "text": "Entre deux machines, les données traversent souvent des équipements intermédiaires, comme les pare-feu, qui filtrent le trafic, ou les NAT, qui traduisent les adresses. Beaucoup gardent en mémoire les échanges en cours. Pour UDP, ils créent en général cette trace au premier paquet et l'effacent après une inactivité bien plus courte que pour TCP. Le guide d'emploi de QUIC publié par l'IETF, organisme de normalisation d'Internet, cite une étude de 2010 : une application UDP doit s'attendre à ce que cette trace puisse disparaître après trente secondes de silence. Envoyer régulièrement de petits messages la maintient, mais des envois trop fréquents créent du trafic inutile et consomment l'énergie des appareils mobiles.\n\nCertains réseaux bloquent aussi tout le trafic UDP. Le même guide rapporte deux études qui situent leur part à 3 % des réseaux pour l'une et à 5 % pour l'autre. Il les cite sous les références abrégées « Trammell16 » et « Swett16 », dont le nombre final renvoie à l'année de parution. Ces résultats ne décrivent donc pas forcément la situation actuelle. Le guide ajoute que peu d'éléments indiquent d'autres désavantages systématiques d'UDP par rapport à TCP. Une application fondée sur QUIC doit donc accepter l'échec de la connexion sur ces réseaux ou prévoir une solution de repli. Pour le Web, ce repli passe par TCP, avec le chiffrement TLS."
+      },
+      {
+        "heading": "Une part du trafic difficile à résumer",
+        "refs": [
+          "source-54db65e0b7b9beef771a6d83",
+          "source-69b351bc730d12bc26639b94"
+        ],
+        "text": "L'importance d'UDP dépend de ce que l'on compte. CAIDA a analysé des relevés effectués entre 2002 et 2009 sur quelques grandes liaisons aux États-Unis et en Suède. Dans ces relevés, TCP transportait encore la plupart des paquets et des octets, mais l'usage d'UDP progressait rapidement. En nombre de flux, le rapport s'inversait souvent : sur la liaison suédoise OptoSUNET, en 2009, on comptait environ un flux TCP pour trois flux UDP. Un flux peut en effet être minuscule. Sur les ports les plus utilisés, les flux UDP comptaient en général moins de 7 paquets.\n\nLes auteurs attribuaient surtout cette hausse aux logiciels d'échange de fichiers de pair à pair, dans lesquels les ordinateurs des utilisateurs communiquent directement. Ces logiciels se servaient d'UDP pour de courts messages de coordination. Cette interprétation repose sur les numéros de port et sur la petite taille des paquets, non sur la lecture de leur contenu.\n\nCes relevés ne représentent ni l'ensemble d'Internet ni sa situation actuelle. Ils sont antérieurs à l'essor de HTTP/3, qui a donné à UDP un autre usage de grande ampleur."
+      },
+      {
+        "heading": "QUIC, un transport bâti sur UDP",
+        "refs": [
+          "source-37e999f9485cbfe6dd475461",
+          "source-b93f63b7c77b3733b1624561",
+          "source-69b351bc730d12bc26639b94",
+          "source-54db65e0b7b9beef771a6d83"
+        ],
+        "text": "QUIC illustre une manière d'employer UDP : s'en servir comme d'un support simple et placer au-dessus les fonctions qui lui manquent. Selon la norme de QUIC, publiée par l'IETF, ses paquets voyagent dans des datagrammes UDP afin de faciliter son déploiement sur les réseaux existants. QUIC authentifie chaque paquet et en chiffre la plus grande partie possible. Il prévoit des accusés de réception et un contrôle de congestion, qui adapte l'envoi à l'encombrement du réseau. Il peut aussi faire passer plusieurs suites de données dans une même connexion. Ces propriétés appartiennent à QUIC, non à UDP.\n\nQUIC exige que le chemin accepte des datagrammes d'au moins 1200 octets de données. Il limite aussi ce qu'un serveur peut envoyer tant qu'il n'a pas vérifié l'adresse du client. Cette règle, dite anti-amplification, évite qu'un serveur envoie de grandes quantités de données à une adresse non vérifiée. L'ampleur des abus qui exploitent de tels envois par UDP ne peut pas être chiffrée ici.\n\nHTTP/3 fonctionne sur QUIC, donc sur UDP. Dans un billet qui présentait HTTP/3 comme un protocole nouveau, l'Internet Society a relayé des mesures de l'entreprise Sandvine sur plusieurs grands réseaux : HTTP/3 y représentait environ 30 % du trafic dans l'Union européenne et 16 % aux États-Unis. Le billet ne précise pas la date de ces relevés, qui remontent aux débuts de HTTP/3 et peuvent ne plus correspondre à la situation actuelle. Ces valeurs concernent les réseaux observés et ne donnent pas la part totale d'UDP, que d'autres services utilisent aussi."
+      }
+    ],
+    "slug": "article-63f70308db84119ac82b21f3",
+    "sources": [
+      {
+        "edition": "web-d465002f75dd7100 · 2026-12-27 · 781a5d140df0f8a20e168ba9159b356fac8dced6be7e3b0c3ccc9dd9784d12b8",
+        "id": "source-577e1f5f23e36183f85d18cd",
+        "locator": "https://man.archlinux.org/man/udp.7.fr",
+        "policy": {
+          "attribution": "udp(7) — Arch manual pages · web-d465002f75dd7100 · 2026-12-27 · 781a5d140df0f8a20e168ba9159b356fac8dced6be7e3b0c3ccc9dd9784d12b8",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "udp(7) — Arch manual pages · web-d465002f75dd7100 · 2026-12-27 · 781a5d140df0f8a20e168ba9159b356fac8dced6be7e3b0c3ccc9dd9784d12b8",
+        "url": ""
+      },
+      {
+        "edition": "web-29c4bd39de960c7d · 2026-12-27 · e93426ad62185ba40995b018a38dd9d1d7c0fd816fa446eeb5cf8602bb2c9a98",
+        "id": "source-61901a426620e4c09605e663",
+        "locator": "https://fr.wikipedia.org/wiki/User_Datagram_Protocol",
+        "policy": {
+          "attribution": "User Datagram Protocol — Wikipédia · web-29c4bd39de960c7d · 2026-12-27 · e93426ad62185ba40995b018a38dd9d1d7c0fd816fa446eeb5cf8602bb2c9a98",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "User Datagram Protocol — Wikipédia · web-29c4bd39de960c7d · 2026-12-27 · e93426ad62185ba40995b018a38dd9d1d7c0fd816fa446eeb5cf8602bb2c9a98",
+        "url": ""
+      },
+      {
+        "edition": "web-d7d23c3af7be4b12 · 2026-12-27 · db5d84bac8f72d323d7ec64989f57606bd67a8ed5fca936b27a142342de7a4db",
+        "id": "source-54db65e0b7b9beef771a6d83",
+        "locator": "https://www-old.caida.org/research/traffic-analysis/tcpudpratio/",
+        "policy": {
+          "attribution": "Analyzing UDP usage in Internet traffic · web-d7d23c3af7be4b12 · 2026-12-27 · db5d84bac8f72d323d7ec64989f57606bd67a8ed5fca936b27a142342de7a4db",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Analyzing UDP usage in Internet traffic · web-d7d23c3af7be4b12 · 2026-12-27 · db5d84bac8f72d323d7ec64989f57606bd67a8ed5fca936b27a142342de7a4db",
+        "url": ""
+      },
+      {
+        "edition": "web-d63a8516e8bc1ba0 · 2026-12-27 · e7c348e05c4d1fd5e79d41a36214b524f88671042191f6356470af25a369b74c",
+        "id": "source-b93f63b7c77b3733b1624561",
+        "locator": "https://datatracker.ietf.org/doc/html/rfc9308",
+        "policy": {
+          "attribution": "RFC 9308 - Applicability of the QUIC Transport Protocol · web-d63a8516e8bc1ba0 · 2026-12-27 · e7c348e05c4d1fd5e79d41a36214b524f88671042191f6356470af25a369b74c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9308 - Applicability of the QUIC Transport Protocol · web-d63a8516e8bc1ba0 · 2026-12-27 · e7c348e05c4d1fd5e79d41a36214b524f88671042191f6356470af25a369b74c",
+        "url": ""
+      },
+      {
+        "edition": "web-d9d82e5868bf0f37 · 2026-12-27 · 2606485275c113d6d153d4e7144d8ea56e2dcdd899ccc3659531a40e392f2445",
+        "id": "source-37e999f9485cbfe6dd475461",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9000.html",
+        "policy": {
+          "attribution": "RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport · web-d9d82e5868bf0f37 · 2026-12-27 · 2606485275c113d6d153d4e7144d8ea56e2dcdd899ccc3659531a40e392f2445",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport · web-d9d82e5868bf0f37 · 2026-12-27 · 2606485275c113d6d153d4e7144d8ea56e2dcdd899ccc3659531a40e392f2445",
+        "url": ""
+      },
+      {
+        "edition": "web-d5e7ee7cb7420cc1 · 2026-12-27 · 276979c3d8bee77c38f94afa22bc23f3bf850599d58d9af3400fb29521c355e2",
+        "id": "source-69b351bc730d12bc26639b94",
+        "locator": "https://pulse.internetsociety.org/en/blog/2022/01/new-web-protocol-reaches-milestone/",
+        "policy": {
+          "attribution": "New Web Protocol Reaches Milestone | ISOC Pulse · web-d5e7ee7cb7420cc1 · 2026-12-27 · 276979c3d8bee77c38f94afa22bc23f3bf850599d58d9af3400fb29521c355e2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "New Web Protocol Reaches Milestone | ISOC Pulse · web-d5e7ee7cb7420cc1 · 2026-12-27 · 276979c3d8bee77c38f94afa22bc23f3bf850599d58d9af3400fb29521c355e2",
+        "url": ""
+      },
+      {
+        "edition": "web-87ee435ca81e9a2a · 2026-12-27 · 0be501b21b790ae4fa1db0cfe3d3ee935a94f69dc8e0ef7e32a04250eaa30f13",
+        "id": "source-fa96e06fca0fd6f0acbd0c93",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9293.html",
+        "policy": {
+          "attribution": "RFC 9293: Transmission Control Protocol (TCP) · web-87ee435ca81e9a2a · 2026-12-27 · 0be501b21b790ae4fa1db0cfe3d3ee935a94f69dc8e0ef7e32a04250eaa30f13",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9293: Transmission Control Protocol (TCP) · web-87ee435ca81e9a2a · 2026-12-27 · 0be501b21b790ae4fa1db0cfe3d3ee935a94f69dc8e0ef7e32a04250eaa30f13",
+        "url": ""
+      },
+      {
+        "edition": "web-f5939c1b9fb62416 · 2026-12-27 · 32c9cec5c9fb579ac7c241830b9cbe9d58fd727162fd135908a513f1cf5cc382",
+        "id": "source-7ce1e03350fda681d85970b7",
+        "locator": "https://en.wikipedia.org/wiki/David_P._Reed",
+        "policy": {
+          "attribution": "David P. Reed - Wikipedia · web-f5939c1b9fb62416 · 2026-12-27 · 32c9cec5c9fb579ac7c241830b9cbe9d58fd727162fd135908a513f1cf5cc382",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "David P. Reed - Wikipedia · web-f5939c1b9fb62416 · 2026-12-27 · 32c9cec5c9fb579ac7c241830b9cbe9d58fd727162fd135908a513f1cf5cc382",
+        "url": ""
+      }
+    ],
+    "title": "UDP",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-27T10:49:39+00:00",
+      "id": "article-63f70308db84119ac82b21f3",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
