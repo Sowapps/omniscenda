@@ -1,0 +1,30 @@
+{
+  "texts": {
+    "148acb145ea8f5911da78a0d3ba54f2d212ac6c4f6e2f821996bb3dda9ab3013": [
+      [
+        296,
+        318,
+        "article-3c7b2a506436b9b52ea96903"
+      ]
+    ],
+    "944d079cc85aae1682cee779ea4a5e87271e35f44387c0162fd116d6b2f161ec": [
+      [
+        1777,
+        1802,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Traitement automatique des langues",
+    "proper": false,
+    "forms": [
+      "Traitement automatique des langues",
+      "TAL",
+      "Traitement automatique du langage naturel",
+      "TALN",
+      "Traitement automatique des langues naturelles"
+    ]
+  }
+}
