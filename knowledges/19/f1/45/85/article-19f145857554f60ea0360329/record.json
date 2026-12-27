@@ -1,0 +1,187 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-19f145857554f60ea0360329",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un algorithme est une suite finie d'instructions claires et sans ambiguïté qui permet, à partir de données éventuelles, de résoudre un problème ou d'effectuer un calcul. La multiplication posée apprise à l'école en est un exemple : en suivant les mêmes règles étape par étape, on parvient au produit de deux nombres. La notion relève à la fois des mathématiques, où l'on étudie la validité de ces procédés, et de l'informatique, où ils sont traduits en programmes exécutés par des ordinateurs. Elle est pourtant plus ancienne que ces machines : une méthode exposée dans les Éléments d'Euclide, mathématicien grec actif vers 300 avant notre ère, compte parmi les plus anciens algorithmes connus. Les algorithmes servent aujourd'hui aussi bien à manipuler des nombres qu'à chercher des informations dans des bases de données ou sur Internet. On leur demande d'abord d'être corrects, puis de ne pas consommer trop de temps, de mémoire ou d'énergie. Leur emploi dans des décisions qui touchent des personnes pose en outre la question des choix et des données sur lesquels ils reposent.",
+  "leadRefs": [
+    "source-3016821c5dcd32f21a976e6b",
+    "source-55ad3eb5271c93c395d41c09",
+    "source-d3667db9a3b22f4120816613"
+  ],
+  "policy": {
+    "attribution": "Algorithme",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Propriétés d'un algorithme",
+      "refs": [
+        "source-3016821c5dcd32f21a976e6b",
+        "source-55ad3eb5271c93c395d41c09"
+      ],
+      "text": "Dans la langue courante, on appelle parfois algorithme toute série d'étapes menant à un résultat prévu. La définition plus rigoureuse que donne le site Encyclopedia.com retient cinq caractéristiques.\n\nLa première est la finitude : le procédé doit se terminer après un nombre fini d'étapes. Ce nombre peut être très grand, et finir un jour ne veut pas dire finir vite. La deuxième est la précision : chaque étape doit être claire et ne laisser place à aucune interprétation. Une recette de gâteau échoue souvent sur ce point, car une « pincée de sel » varie d'un cuisinier à l'autre. Viennent ensuite les entrées, c'est-à-dire les valeurs disponibles au départ ; il peut n'y en avoir aucune. Les sorties sont le ou les résultats produits : pour une division posée, le quotient et le reste. La dernière caractéristique, l'effectivité, signifie selon cette encyclopédie que chaque étape prise séparément doit pouvoir s'achever en un temps fini.\n\nCelui qui exécute un algorithme, personne ou machine, n'a pas besoin de savoir pourquoi il fonctionne. Il lui suffit d'appliquer les règles. C'est ce qui rend possible une exécution mécanique.\n\nToutes les définitions n'insistent pas sur les mêmes points. Une introduction à l'algorithmique publiée par le Collège de France met l'accent sur l'agencement d'un très grand nombre d'opérations très simples, orientées vers un but précis. Elle ajoute que ces opérations peuvent être disposées en séquence, donc l'une après l'autre, ou en parallèle, donc menées en même temps."
+    },
+    {
+      "heading": "L'exemple de la méthode d'Euclide",
+      "refs": [
+        "source-9421483729d6a2fdcd21451d",
+        "source-3016821c5dcd32f21a976e6b"
+      ],
+      "text": "La deuxième proposition du livre VII des Éléments cherche la plus grande mesure commune de deux nombres. On parle aujourd'hui de plus grand commun diviseur : le plus grand entier qui divise les deux nombres sans reste. Celui de 40 et de 24, par exemple, est 8.\n\nLe procédé consiste à retrancher sans cesse le plus petit nombre du plus grand, jusqu'à obtenir un reste qui divise le nombre précédent. Dans son commentaire de la proposition, l'édition en ligne de l'université Clark l'applique à 884 et 3009. On retire 884 de 3009 autant de fois que possible : il reste 357. On retire ensuite 357 de 884 autant de fois que possible, ce qui laisse 170, puis, de la même façon, 170 de 357, ce qui laisse 17. Comme 17 divise 170, on s'arrête : le résultat est 17. Une division avec reste donne à chaque étape le même reste que les soustractions répétées.\n\nCe court exemple montre des ingrédients que l'on retrouve dans beaucoup d'algorithmes : des données de départ, une opération simple que l'on répète, un test qui décide s'il faut continuer et un résultat. La même règle vaut pour d'autres couples de nombres entiers, et non pour un seul calcul.\n\nEuclide ne se contente pas de décrire la méthode. Il démontre que le nombre obtenu divise bien les deux nombres de départ, puis qu'aucun nombre plus grand ne le fait. Le commentaire de l'édition relève cependant qu'Euclide admet, sans le démontrer, que le procédé finit par s'arrêter lorsqu'on l'applique à des nombres entiers. Appliqué à des grandeurs quelconques, comme des longueurs, il peut ne jamais s'arrêter. Euclide le savait, puisqu'il en tire ailleurs un critère pour reconnaître des grandeurs sans mesure commune. L'arrêt dépend donc aussi du type de données que l'on traite."
+    },
+    {
+      "heading": "Du nom d'un savant à une théorie",
+      "refs": [
+        "source-3016821c5dcd32f21a976e6b",
+        "source-3fed1910e7b5c2e168357576"
+      ],
+      "text": "Le mot « algorithme » vient du nom d'al-Khwarizmi, mathématicien persan du IXe siècle. Il n'a pas pour autant inventé la chose : la méthode d'Euclide est bien antérieure. La présence de cette méthode dans les Éléments ne prouve pas non plus qu'Euclide en soit l'auteur.\n\nUne étape importante est liée à la machine analytique, une calculatrice mécanique programmable imaginée par le Britannique Charles Babbage. Le mémoire que Menabrea lui a consacré a été traduit en anglais et complété de longues notes par Ada Lovelace. La dernière de ces notes suit en détail les étapes par lesquelles la machine pourrait calculer les nombres de Bernoulli, une suite de nombres utile en analyse mathématique. Les nombres déjà trouvés y servent de données pour calculer les suivants. L'autrice précise qu'elle n'a pas choisi la formule la plus simple, car elle veut illustrer les capacités de la machine. Un même problème peut donc être résolu par plusieurs procédés.\n\nCes notes envisagent aussi que la machine agisse sur autre chose que des nombres, par exemple sur des sons musicaux, à condition que leurs relations puissent être exprimées sous une forme adaptée. Elles fixent en même temps une limite : la machine n'a pas la prétention de créer quoi que ce soit, elle fait ce que l'on sait lui ordonner. C'est un jugement porté sur cette machine, et non une loi démontrée pour tous les ordinateurs.\n\nLe mathématicien britannique Alan Turing (1912-1954) a ensuite contribué à donner à la notion une définition formelle. Dans un article qu'Encyclopedia.com date de 1937, il décrit un dispositif mathématique simple, une machine idéale et non un appareil construit. Ce modèle permet de démontrer ce que les algorithmes peuvent faire et ce qu'ils ne peuvent pas faire."
+    },
+    {
+      "heading": "Algorithme, programme et ordinateur",
+      "refs": [
+        "source-55ad3eb5271c93c395d41c09",
+        "source-d3667db9a3b22f4120816613",
+        "source-9421483729d6a2fdcd21451d"
+      ],
+      "text": "On confond souvent l'algorithme avec le programme qui l'applique. Selon l'introduction publiée par le Collège de France, l'algorithme est un objet conceptuel, de nature mathématique. Le programme en est l'écriture très précise dans un langage qu'une machine peut exécuter. L'ordinateur, enfin, est l'appareil qui fait tourner ce programme. La méthode d'Euclide peut ainsi être appliquée à la main ou écrite dans des langages informatiques différents sans que son principe change.\n\nPour agir sur le monde, un algorithme a encore besoin d'interfaces. Elles lui fournissent des données, affichent ses résultats ou commandent des appareils. La séparation entre ces éléments n'est pas étanche, car les langages, les interfaces et les machines contiennent eux-mêmes des algorithmes que l'utilisateur ne voit pas.\n\nCette distinction aide à situer une erreur. Une méthode juste peut être mal traduite en programme, et un programme fidèle peut appliquer une méthode qui ne convient pas au but recherché ou traiter des données de mauvaise qualité."
+    },
+    {
+      "heading": "Correction, coût et limites",
+      "refs": [
+        "source-55ad3eb5271c93c395d41c09",
+        "source-3016821c5dcd32f21a976e6b",
+        "source-9421483729d6a2fdcd21451d",
+        "source-5f731a680b47378bd8fa1b91",
+        "source-7e4c542552e3301451f7dc12"
+      ],
+      "text": "La première question posée à un algorithme est celle de sa correction : atteint-il vraiment l'objectif fixé ? Quelques essais réussis ne suffisent pas à l'établir pour tous les cas possibles. Une démonstration, comme celle qu'Euclide donne pour sa méthode, a une portée générale.\n\nVient ensuite le coût, c'est-à-dire la quantité de temps, de mémoire et d'énergie nécessaire. L'introduction du Collège de France indique que ces questions de correction et de coût sont largement étudiées depuis les années 1970. Le coût dépend notamment de la taille des données : multiplier de très grands entiers peut prendre longtemps, même si le calcul se termine toujours.\n\nDeux algorithmes corrects pour un même problème ne se valent donc pas forcément en pratique. Pour trouver une valeur dans une liste, la recherche linéaire examine les éléments un par un jusqu'à la rencontrer. La recherche dichotomique compare la valeur cherchée à l'élément du milieu, puis ne garde que la moitié où elle peut se trouver, et recommence. Dans le pire des cas, doubler la longueur de la liste double le nombre d'éléments que la première doit examiner, mais n'ajoute qu'une étape à la seconde. L'écart se creuse donc à mesure que la liste s'allonge. La recherche dichotomique exige toutefois une liste déjà triée, et elle n'est pas forcément plus rapide si la liste est courte. Lorsqu'il faut d'abord trier une longue liste pour n'y chercher qu'une seule valeur, la recherche linéaire peut rester le meilleur choix.\n\nLa même introduction décrit un changement de situation. Les données sont de plus en plus dispersées géographiquement, imprécises et souvent si massives qu'on ne peut plus les aborder que de façon probabiliste, c'est-à-dire en faisant intervenir le hasard ou les probabilités. Les algorithmes modernes ressemblent ainsi de moins en moins à ceux du XXe siècle, qui gardent néanmoins leur utilité.\n\nIl existe enfin une limite d'une autre nature. Certains problèmes parfaitement définis n'ont aucune solution algorithmique, ce que la formalisation de Turing a permis de démontrer. Il ne s'agit pas d'un manque de puissance que des machines plus rapides pourraient combler. Ce résultat général n'indique pas, à lui seul, si un problème donné fait partie de ceux-là."
+    },
+    {
+      "heading": "Des choix humains aux effets sociaux",
+      "refs": [
+        "source-d3667db9a3b22f4120816613"
+      ],
+      "text": "Un algorithme peut suivre ses règles à la lettre et produire malgré tout un résultat injuste, si l'objectif ou les données ont été mal choisis. Une étude parue dans la revue Science et présentée par le magazine Scientific American en donne un exemple aux États-Unis. Elle porte sur un algorithme qui aide des hôpitaux et des assureurs à repérer les malades à orienter vers un suivi renforcé.\n\nSes concepteurs avaient utilisé les dépenses de santé passées comme indicateur des besoins médicaux. Or, à dépenses égales, les patients noirs et les patients blancs n'avaient pas le même niveau de besoin. Les chercheurs ont examiné les dossiers de 6 079 personnes se déclarant noires et de 43 539 personnes se déclarant blanches. Parmi les patients classés à très haut risque, les premières avaient 26,3 % de maladies chroniques de plus que les secondes, malgré des scores de risque proches. Le programme signalait donc moins souvent des patients noirs qui auraient pu bénéficier du suivi.\n\nL'erreur ne venait pas d'une règle mal exécutée, mais du choix du coût pour représenter la santé. Le même article distingue ce cas de celui où le biais se trouve dans les données dont un algorithme se sert pour apprendre. Compléter ces données peut alors aider ; si le défaut tient aux hypothèses programmées, il faut contrôler le programme lui-même.\n\nCe résultat concerne un seul outil, dont l'étude ne donne pas le nom, et ne permet pas de dire que tous les algorithmes sont biaisés. L'auteur principal, Ziad Obermeyer, souligne que les humains ont eux aussi des biais et que le but était de montrer où se situe le problème et comment le corriger, non de décourager l'emploi de ces outils en santé."
+    }
+  ],
+  "slug": "article-19f145857554f60ea0360329",
+  "sources": [
+    {
+      "edition": "web-4556d3bc772312e6 · 2026-12-27 · 958fa65f4277af02aba648a936048eb0ee8545599ac3946fd863e4c9b0ded76b",
+      "id": "source-3016821c5dcd32f21a976e6b",
+      "locator": "https://www.encyclopedia.com/computing/news-wires-white-papers-and-books/algorithms",
+      "policy": {
+        "attribution": "Algorithms | Encyclopedia.com · web-4556d3bc772312e6 · 2026-12-27 · 958fa65f4277af02aba648a936048eb0ee8545599ac3946fd863e4c9b0ded76b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Algorithms | Encyclopedia.com · web-4556d3bc772312e6 · 2026-12-27 · 958fa65f4277af02aba648a936048eb0ee8545599ac3946fd863e4c9b0ded76b",
+      "url": ""
+    },
+    {
+      "edition": "web-8e1d558aa67cd158 · 2026-12-27 · a41d8c771350d6877978eecaa1efd3d1cad39ae56ea52107e48236ca543e18e0",
+      "id": "source-55ad3eb5271c93c395d41c09",
+      "locator": "https://books.openedition.org/cdf/5615",
+      "policy": {
+        "attribution": "L’algorithmique - Introduction - Collège de France · web-8e1d558aa67cd158 · 2026-12-27 · a41d8c771350d6877978eecaa1efd3d1cad39ae56ea52107e48236ca543e18e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "L’algorithmique - Introduction - Collège de France · web-8e1d558aa67cd158 · 2026-12-27 · a41d8c771350d6877978eecaa1efd3d1cad39ae56ea52107e48236ca543e18e0",
+      "url": ""
+    },
+    {
+      "edition": "web-bd4c2692f525c38e · 2026-12-27 · f18add7540bf4287349e7076ca456d5d51ab374a5dfcf6dd29840858f6765db3",
+      "id": "source-d3667db9a3b22f4120816613",
+      "locator": "https://www.scientificamerican.com/article/racial-bias-found-in-a-major-health-care-risk-algorithm/",
+      "policy": {
+        "attribution": "Racial Bias Found in a Major Health Care Risk Algorithm | Scientific American · web-bd4c2692f525c38e · 2026-12-27 · f18add7540bf4287349e7076ca456d5d51ab374a5dfcf6dd29840858f6765db3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Racial Bias Found in a Major Health Care Risk Algorithm | Scientific American · web-bd4c2692f525c38e · 2026-12-27 · f18add7540bf4287349e7076ca456d5d51ab374a5dfcf6dd29840858f6765db3",
+      "url": ""
+    },
+    {
+      "edition": "web-8c8500531416869f · 2026-12-27 · c1974e37cfcce18c27840cce2f8270ae9787d1360fe979496d6c25a4c8f3499a",
+      "id": "source-9421483729d6a2fdcd21451d",
+      "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book VII, Proposition 2 · web-8c8500531416869f · 2026-12-27 · c1974e37cfcce18c27840cce2f8270ae9787d1360fe979496d6c25a4c8f3499a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book VII, Proposition 2 · web-8c8500531416869f · 2026-12-27 · c1974e37cfcce18c27840cce2f8270ae9787d1360fe979496d6c25a4c8f3499a",
+      "url": ""
+    },
+    {
+      "edition": "web-fddcc8f5069eb991 · 2026-12-27 · 9743ae6cead273ddfaf73a3a368f0dce4790da940e74e506ce8e854979765a85",
+      "id": "source-3fed1910e7b5c2e168357576",
+      "locator": "https://www.gutenberg.org/files/75107/75107-h/75107-h.htm",
+      "policy": {
+        "attribution": "Sketch of the Analytical Engine invented by Charles Babbage, Esq. | Project Gutenberg · web-fddcc8f5069eb991 · 2026-12-27 · 9743ae6cead273ddfaf73a3a368f0dce4790da940e74e506ce8e854979765a85",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sketch of the Analytical Engine invented by Charles Babbage, Esq. | Project Gutenberg · web-fddcc8f5069eb991 · 2026-12-27 · 9743ae6cead273ddfaf73a3a368f0dce4790da940e74e506ce8e854979765a85",
+      "url": ""
+    },
+    {
+      "edition": "web-9da8c93bc7508287 · 2026-12-27 · 7988ed413a76f6e9cc64a56812cace644c2d367d7da538c1986418e6a3db39ab",
+      "id": "source-5f731a680b47378bd8fa1b91",
+      "locator": "https://en.wikipedia.org/wiki/Binary_search",
+      "policy": {
+        "attribution": "Binary search - Wikipedia · web-9da8c93bc7508287 · 2026-12-27 · 7988ed413a76f6e9cc64a56812cace644c2d367d7da538c1986418e6a3db39ab",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Binary search - Wikipedia · web-9da8c93bc7508287 · 2026-12-27 · 7988ed413a76f6e9cc64a56812cace644c2d367d7da538c1986418e6a3db39ab",
+      "url": ""
+    },
+    {
+      "edition": "web-dd098346483dadee · 2026-12-27 · ffc8387753151fdc72320548f9e48002c2a72570757a06ba3d6eda81549f0c02",
+      "id": "source-7e4c542552e3301451f7dc12",
+      "locator": "https://runestone.academy/ns/books/published/pythonds/SortSearch/TheBinarySearch.html",
+      "policy": {
+        "attribution": "6.4. The Binary Search — Problem Solving with Algorithms and Data Structures · web-dd098346483dadee · 2026-12-27 · ffc8387753151fdc72320548f9e48002c2a72570757a06ba3d6eda81549f0c02",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "6.4. The Binary Search — Problem Solving with Algorithms and Data Structures · web-dd098346483dadee · 2026-12-27 · ffc8387753151fdc72320548f9e48002c2a72570757a06ba3d6eda81549f0c02",
+      "url": ""
+    }
+  ],
+  "title": "Algorithme",
+  "type": "Article"
+}
