@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "1f2cba7c3a38d09725ead354680e0bb687cc7c8a1a86920fc5c0581bbc8e4ccb": [
+      [
+        865,
+        870,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        892,
+        896,
+        "article-914d763e7e371008c1d8bc66"
+      ],
+      [
+        1006,
+        1012,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "16f376f1040162648613289433d4063d04c7c19654a69c02177ec39992739130": [
+      [
+        448,
+        455,
+        "article-3d989b659ee06d6d46f38b81"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Télescope spatial James-Webb",
+    "proper": true,
+    "forms": [
+      "Télescope spatial James-Webb",
+      "James-Webb",
+      "Télescope James-Webb",
+      "James Webb Space Telescope",
+      "JWST"
+    ]
+  }
+}
