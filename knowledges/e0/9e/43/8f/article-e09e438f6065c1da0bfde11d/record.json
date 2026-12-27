@@ -15,10 +15,12 @@
   "id": "article-e09e438f6065c1da0bfde11d",
   "kind": "subject",
   "lang": "fr",
-  "lead": "PNG représente une image par une grille de pixels. Sa compression est sans perte, ce qui permet de retrouver les valeurs codées des pixels après décompression. Le sigle PNG signifie Portable Network Graphics. Le format a été conçu comme solution de remplacement du GIF.",
+  "lead": "PNG représente une image par une grille de pixels. Sa compression est sans perte, ce qui permet de retrouver les valeurs codées des pixels après décompression. Le sigle PNG signifie Portable Network Graphics. Le format a été conçu comme solution de remplacement du GIF. Sa spécification est devenue le 1er octobre 1996 une recommandation du W3C, organisme qui élabore les standards du Web. En 2025, d’après les données du site CanIUse reprises par la Bibliothèque du Congrès des États-Unis, tous les grands navigateurs affichaient les images PNG.",
   "leadRefs": [
     "source-902be7056096b52525f43cdc",
-    "source-60ce45f74626aa800383735c"
+    "source-60ce45f74626aa800383735c",
+    "source-a262d8ea69d8cccedfb5dbeb",
+    "source-942840d3ce80372ec6d924ee"
   ],
   "policy": {
     "attribution": "PNG",
@@ -30,7 +32,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Couleurs et opacité",
@@ -77,6 +79,49 @@
         "source-3ee9c7adf109ea87c2d6c2c1"
       ],
       "text": "Pour les images destinées au Web, le guide MDN recommande le PNG notamment pour les captures d’écran, les schémas et les dessins au trait : les défauts que peut introduire une compression avec perte se remarquent facilement autour du texte et des contours nets. Selon le même guide, le JPEG constitue souvent un bon format de repli pour les photographies sur le Web, car les détails éliminés par la compression y sont généralement moins perceptibles."
+    },
+    {
+      "heading": "Naissance du format",
+      "refs": [
+        "source-a262d8ea69d8cccedfb5dbeb",
+        "source-942840d3ce80372ec6d924ee"
+      ],
+      "text": "Le GIF, créé en 1987 par l’entreprise CompuServe, compresse les images par la méthode LZW. Or celle-ci faisait l’objet d’un brevet américain, accordé en décembre 1985 et passé aux mains de la société Unisys. Un responsable de CompuServe a affirmé que son entreprise ignorait la démarche d’Unisys lorsqu’elle avait choisi cette méthode. Le 28 décembre 1994, un accord entre les deux sociétés fut annoncé : des redevances seraient demandées aux auteurs de logiciels prenant en charge le GIF.\n\nL’annonce provoqua de vives protestations sur Internet. Un groupe de travail informel, mené par Thomas Boutell, entreprit alors de concevoir un successeur libre de droits, plus performant et plus facile à étendre. Une première ébauche, encore appelée PBF, fut diffusée le 4 janvier 1995. Dès le 7 février, CompuServe annonça son soutien au PNG comme successeur désigné du GIF. Cette chronologie est rapportée par Greg Roelofs, qui a lui-même participé au projet, dans un récit rédigé en janvier 1997.\n\nPour la compression, le groupe retint Deflate, un algorithme conçu pour se passer des méthodes brevetées comme LZW. Il combine deux procédés : LZ77, qui remplace les suites de données déjà rencontrées par des renvois, et le codage de Huffman, qui attribue les codes les plus courts aux éléments les plus fréquents. Le brevet sur LZW a depuis expiré. La Bibliothèque du Congrès juge donc que l’objectif initial, disposer d’un remplaçant du GIF sans brevet, n’a plus guère d’importance."
+    },
+    {
+      "heading": "Normes et éditions successives",
+      "refs": [
+        "source-942840d3ce80372ec6d924ee",
+        "source-6cae5ae1e594a3bcf1f9e347",
+        "source-aa80b7d27854aadfcfe078ba",
+        "source-406c1d689754488d820e18a2"
+      ],
+      "text": "La version 1.2 du PNG a été proposée comme norme internationale en 1999. Le W3C en a publié le texte en novembre 2003, sous le nom de deuxième édition. Un texte équivalent est devenu en mars 2004 la norme ISO/IEC 15948:2004.\n\nLa troisième édition n’est devenue une recommandation du W3C que le 24 juin 2025, plus de vingt ans après la deuxième. Selon le site d’information InfoQ, elle est née d’un besoin lié aux sous-titres vidéo : leur luminosité, parfois excessive dans les scènes sombres, exigeait un format capable de gérer la haute dynamique, ou HDR. Cette technique permet de représenter une plus grande étendue de luminosités. Un nouveau bloc du fichier indique désormais comment interpréter les couleurs de ces images. La même édition intègre à la norme l’animation APNG, jusque-là extension non officielle proposée par Mozilla. Elle officialise aussi les métadonnées Exif, qui peuvent par exemple mentionner les droits d’auteur ou les réglages de l’appareil photo.\n\nCes ajouts sont conçus pour rester compatibles avec les logiciels existants. InfoQ relaie toutefois la remarque d’un internaute selon laquelle d’anciens programmes affichent des couleurs délavées. Il s’agit d’un témoignage isolé, et non d’une mesure.\n\nLe format sert aussi à la conservation à long terme. D’après une comparaison internationale mise à jour en 2025 et citée par la Bibliothèque du Congrès, plusieurs institutions, dont Bibliothèque et Archives nationales du Québec, classent la version 1.2 parmi les formats préférés ou acceptables."
+    },
+    {
+      "heading": "Finesse des couleurs",
+      "refs": [
+        "source-406c1d689754488d820e18a2",
+        "source-942840d3ce80372ec6d924ee"
+      ],
+      "text": "La couleur ou l’opacité d’un pixel est codée par une ou plusieurs valeurs numériques. Plus chacune dispose de bits, plus les nuances peuvent être fines. En niveaux de gris, la spécification autorise 1, 2, 4, 8 ou 16 bits par valeur. En couleurs vraies, le rouge, le vert et le bleu reçoivent chacun 8 ou 16 bits. Lorsqu’un canal alpha accompagne les gris ou les couleurs vraies, le choix se limite également à 8 ou 16 bits par valeur.\n\nLa palette obéit à une autre logique. Le pixel n’y contient qu’un numéro, qui renvoie à une couleur dont les trois composantes sont codées sur 8 bits. Cette représentation peut être plus économique, mais elle ne convient telle quelle qu’aux images comptant au plus 256 valeurs de pixel distinctes. Pour une image plus riche, il faut d’abord réduire le nombre de couleurs. Cette réduction fait perdre des nuances que la compression sans perte ne peut pas rétablir : elle ne préserve que les données qui lui sont confiées.\n\nLe PNG est par ailleurs mal adapté à certains travaux d’imprimerie. Adobe, citée par la Bibliothèque du Congrès, signale qu’il ne prend pas en charge le mode CMJN, fondé sur le cyan, le magenta, le jaune et le noir, ce qui peut compliquer le passage à l’impression."
+    },
+    {
+      "heading": "Poids des fichiers",
+      "refs": [
+        "source-0fa530e4f892e4dacb41cccf",
+        "source-a262d8ea69d8cccedfb5dbeb",
+        "source-e2bd9eed9f1bab3d258a759c"
+      ],
+      "text": "Une même image peut donner des fichiers PNG de tailles différentes sans qu’aucun pixel ne change, car les logiciels ne cherchent pas tous aussi longtemps la représentation la plus compacte. Certains outils, comme ZopfliPNG, sont spécialisés dans cette optimisation.\n\nD’autres formats sans perte peuvent faire mieux. Une étude publiée par Google, qui promeut son propre format WebP, a porté sur 12000 images PNG prélevées au hasard sur le Web. Elle conclut que la compression sans perte de WebP est supérieure de 23 % à celle de ZopfliPNG et de 42 % à celle de libpng, la bibliothèque logicielle de référence du PNG. Ces écarts décrivent l’ensemble des images testées et ne permettent pas de prévoir le gain pour une image donnée.\n\nUne étude publiée en 2023 dans la revue Entropy a comparé des méthodes sans perte sur 24 images de test en niveaux de gris. JPEG LS y obtient les fichiers les plus compacts, devant JPEG 2000. Le PNG arrive légèrement derrière la méthode expérimentale des auteurs. Ceux-ci le décrivent pourtant comme le format sans perte le plus répandu et notent que JPEG LS se rencontre rarement en pratique. Le taux de compression n’explique donc pas à lui seul le succès d’un format. Cet essai, limité à quelques images sans couleur, ne permet pas de conclure pour les captures d’écran ou les dessins."
+    },
+    {
+      "heading": "Intégrité et confidentialité",
+      "refs": [
+        "source-406c1d689754488d820e18a2",
+        "source-b44a1ee6cc4619fe1d187a6c"
+      ],
+      "text": "Chaque bloc d’un fichier PNG se termine par une somme de contrôle, un nombre calculé à partir de son contenu. Si le résultat ne correspond plus lors de la lecture, le logiciel peut en déduire que les données ont été altérées par accident. Ce contrôle ne renseigne pas sur ce qui a pu être ajouté après la fin de l’image.\n\nLa faille aCropalypse, référencée CVE-2023-21036, a montré le risque que cela représente. Des outils de retouche enregistraient l’image recadrée par-dessus l’ancienne sans raccourcir le fichier. Une partie des données d’origine subsistait alors après le bloc final. La plupart des logiciels ignorent ces restes, mais une personne malveillante pouvait s’en servir pour reconstituer partiellement l’image de départ, par exemple une adresse que l’on croyait avoir coupée.\n\nSelon l’entreprise Cloudflare, le défaut touchait l’éditeur de captures Markup des téléphones Google Pixel, à partir du Pixel 3, et l’outil de capture de Windows. Il venait de ces logiciels et non de la compression du PNG : l’outil de Windows était concerné aussi bien avec le JPEG. Réencoder l’image à partir de ses seuls pixels visibles élimine ces restes, mais ne protège pas les copies déjà diffusées."
     }
   ],
   "slug": "article-e09e438f6065c1da0bfde11d",
@@ -140,6 +185,126 @@
       },
       "title": "Image file type and format guide - Media | MDN · web-f5bfe176dabfc1d9 · 2026-12-26 · c0f51d04132dce7096523b56cecdae18afed29cf09ac3cf7e2d0f3457cd3cd3c",
       "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    },
+    {
+      "edition": "web-2e22403d9a570409 · 2026-12-27 · 6dfd4baa4993d4e6842bcb7e1ad7413065f83d390ef333a8179cfa6818dc964f",
+      "id": "source-a262d8ea69d8cccedfb5dbeb",
+      "locator": "https://www.libpng.org/pub/png/pnghist.html",
+      "policy": {
+        "attribution": "History of PNG · web-2e22403d9a570409 · 2026-12-27 · 6dfd4baa4993d4e6842bcb7e1ad7413065f83d390ef333a8179cfa6818dc964f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of PNG · web-2e22403d9a570409 · 2026-12-27 · 6dfd4baa4993d4e6842bcb7e1ad7413065f83d390ef333a8179cfa6818dc964f",
+      "url": "https://www.libpng.org/pub/png/pnghist.html"
+    },
+    {
+      "edition": "web-5b4b7304d9105681 · 2026-12-27 · 2ada1e5fdfe0d7af80664d5c9776104eaafc308fe7d3ec2bfa702ec7e031df87",
+      "id": "source-942840d3ce80372ec6d924ee",
+      "locator": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000153.shtml",
+      "policy": {
+        "attribution": "Portable Network Graphics · web-5b4b7304d9105681 · 2026-12-27 · 2ada1e5fdfe0d7af80664d5c9776104eaafc308fe7d3ec2bfa702ec7e031df87",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Portable Network Graphics · web-5b4b7304d9105681 · 2026-12-27 · 2ada1e5fdfe0d7af80664d5c9776104eaafc308fe7d3ec2bfa702ec7e031df87",
+      "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000153.shtml"
+    },
+    {
+      "edition": "web-2ab75afb694b1589 · 2026-12-27 · 3479b502fb3aa718c52896089123e1f196387636ddd46bc533422b812e6871be",
+      "id": "source-6cae5ae1e594a3bcf1f9e347",
+      "locator": "https://www.w3.org/standards/history/png-3/",
+      "policy": {
+        "attribution": "Portable Network Graphics (PNG) Specification (Third Edition) publication history | Standards | W3C · web-2ab75afb694b1589 · 2026-12-27 · 3479b502fb3aa718c52896089123e1f196387636ddd46bc533422b812e6871be",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Portable Network Graphics (PNG) Specification (Third Edition) publication history | Standards | W3C · web-2ab75afb694b1589 · 2026-12-27 · 3479b502fb3aa718c52896089123e1f196387636ddd46bc533422b812e6871be",
+      "url": "https://www.w3.org/standards/history/png-3/"
+    },
+    {
+      "edition": "web-2affa27d8d98d916 · 2026-12-27 · de3fe74c89fd50bbb390b3c38eb16964eb705778838c77a87b06a917bd5384bf",
+      "id": "source-aa80b7d27854aadfcfe078ba",
+      "locator": "https://www.infoq.com/news/2025/08/png-3-hdr-animated-png-support/",
+      "policy": {
+        "attribution": "Third Edition of PNG Specification Released, Adds HDR and Official APNG Support - InfoQ · web-2affa27d8d98d916 · 2026-12-27 · de3fe74c89fd50bbb390b3c38eb16964eb705778838c77a87b06a917bd5384bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Third Edition of PNG Specification Released, Adds HDR and Official APNG Support - InfoQ · web-2affa27d8d98d916 · 2026-12-27 · de3fe74c89fd50bbb390b3c38eb16964eb705778838c77a87b06a917bd5384bf",
+      "url": "https://www.infoq.com/news/2025/08/png-3-hdr-animated-png-support/"
+    },
+    {
+      "edition": "web-2d7da59c62eed10c · 2026-12-27 · a3ac82bb9eb8664b93961a2a9ff6def3d70e3a9f63d92721143c1f391d04edec",
+      "id": "source-406c1d689754488d820e18a2",
+      "locator": "https://www.w3.org/TR/png-3/",
+      "policy": {
+        "attribution": "Portable Network Graphics (PNG) Specification (Third Edition) · web-2d7da59c62eed10c · 2026-12-27 · a3ac82bb9eb8664b93961a2a9ff6def3d70e3a9f63d92721143c1f391d04edec",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Portable Network Graphics (PNG) Specification (Third Edition) · web-2d7da59c62eed10c · 2026-12-27 · a3ac82bb9eb8664b93961a2a9ff6def3d70e3a9f63d92721143c1f391d04edec",
+      "url": "https://www.w3.org/TR/png-3/"
+    },
+    {
+      "edition": "web-4bd213d995d4184b · 2026-12-27 · e13fd1287f5e1eb0eb382b1a0902156e29f9d42ea432d1b99eb213b44d6e5356",
+      "id": "source-0fa530e4f892e4dacb41cccf",
+      "locator": "https://developers.google.com/speed/webp/docs/webp_lossless_alpha_study",
+      "policy": {
+        "attribution": "Lossless and Transparency Encoding in WebP | Google for Developers · web-4bd213d995d4184b · 2026-12-27 · e13fd1287f5e1eb0eb382b1a0902156e29f9d42ea432d1b99eb213b44d6e5356",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lossless and Transparency Encoding in WebP | Google for Developers · web-4bd213d995d4184b · 2026-12-27 · e13fd1287f5e1eb0eb382b1a0902156e29f9d42ea432d1b99eb213b44d6e5356",
+      "url": "https://developers.google.com/speed/webp/docs/webp_lossless_alpha_study"
+    },
+    {
+      "edition": "PMC10047997 · 2026-12-27 · 322c1b0287b560e5a67928837c229020912ccd4c8a697e9f939e4792b46ab349",
+      "id": "source-e2bd9eed9f1bab3d258a759c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10047997.1/PMC10047997.1.xml",
+      "policy": {
+        "attribution": "FLoCIC: A Few Lines of Code for Raster Image Compression · PMC10047997 · 2026-12-27 · 322c1b0287b560e5a67928837c229020912ccd4c8a697e9f939e4792b46ab349",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "FLoCIC: A Few Lines of Code for Raster Image Compression · PMC10047997 · 2026-12-27 · 322c1b0287b560e5a67928837c229020912ccd4c8a697e9f939e4792b46ab349",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10047997.1/PMC10047997.1.xml"
+    },
+    {
+      "edition": "web-99705df3c5283406 · 2026-12-27 · a968dc929f9d3278cff8b03d3c358b12e8ec76a8e4e2a0dff7f14ddfd05fc3f8",
+      "id": "source-b44a1ee6cc4619fe1d187a6c",
+      "locator": "https://blog.cloudflare.com/how-cloudflare-images-addressed-the-acropalypse-vulnerability",
+      "policy": {
+        "attribution": "How Cloudflare Images addressed the aCropalypse vulnerability | Cloudflare Blog · web-99705df3c5283406 · 2026-12-27 · a968dc929f9d3278cff8b03d3c358b12e8ec76a8e4e2a0dff7f14ddfd05fc3f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How Cloudflare Images addressed the aCropalypse vulnerability | Cloudflare Blog · web-99705df3c5283406 · 2026-12-27 · a968dc929f9d3278cff8b03d3c358b12e8ec76a8e4e2a0dff7f14ddfd05fc3f8",
+      "url": "https://blog.cloudflare.com/how-cloudflare-images-addressed-the-acropalypse-vulnerability"
     }
   ],
   "title": "PNG",
