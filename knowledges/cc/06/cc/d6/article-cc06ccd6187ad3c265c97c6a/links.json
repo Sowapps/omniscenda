@@ -1,0 +1,78 @@
+{
+  "texts": {
+    "a8ffd8c0248eaac3dfd36397e27fdc8a7e8399bbc60f5ce98e3df4c4af89fb4c": [
+      [
+        358,
+        361,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ],
+      [
+        540,
+        548,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        789,
+        793,
+        "article-92e43fa1622ea551ef80d51b"
+      ]
+    ],
+    "2ecbcada9d0b0a82e92dcff3bb6174ae8a5e9cfe604882689db1f41a7026315e": [
+      [
+        948,
+        951,
+        "article-63f70308db84119ac82b21f3"
+      ]
+    ],
+    "4bf51900b8abfbde91f51648a921b8e438f525aea95b348ec73a5cd3bb1801e9": [
+      [
+        323,
+        326,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "refused": {
+    "a8ffd8c0248eaac3dfd36397e27fdc8a7e8399bbc60f5ce98e3df4c4af89fb4c": [
+      [
+        13,
+        21,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "2ecbcada9d0b0a82e92dcff3bb6174ae8a5e9cfe604882689db1f41a7026315e": [
+      [
+        1343,
+        1347,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ]
+    ],
+    "e7bc6a8fb5134ba85b3c8388936affc609609e02700fe9fe3a7a9a87f8fb62a8": [
+      [
+        1169,
+        1179,
+        "article-9060673fb28f8f0db5e9431d"
+      ],
+      [
+        1374,
+        1383,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        1724,
+        1733,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Protocole Internet",
+    "proper": true,
+    "forms": [
+      "Protocole Internet",
+      "IP",
+      "Internet Protocol",
+      "protocole IP"
+    ]
+  }
+}
