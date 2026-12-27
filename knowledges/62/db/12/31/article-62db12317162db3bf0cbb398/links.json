@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "defa6f8df9f0c337442e66b692787907d7b3de6a91b1acb31689e9dcc7d110e9": [
+      [
+        885,
+        908,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ],
+    "f0434f767cf1fa237f7bd68cf600199e90ef667b2afe65d6d9826dc6db606779": [
+      [
+        378,
+        389,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "baa22ebefdfd6be91202d7b0fc9a463ae3d9337f42c1c507f1e5cf95ec564596": [
+      [
+        648,
+        682,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "baa22ebefdfd6be91202d7b0fc9a463ae3d9337f42c1c507f1e5cf95ec564596": [
+      [
+        885,
+        897,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Canicule",
+    "proper": false,
+    "forms": [
+      "Canicule",
+      "canicules"
+    ]
+  }
+}
