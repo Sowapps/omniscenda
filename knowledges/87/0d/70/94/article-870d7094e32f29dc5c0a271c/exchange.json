@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Plat de la cuisine japonaise, le nigirizushi est un sushi formé à la main, une bouchée de riz vinaigré garnie d'une tranche, souvent de poisson.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plats",
+  "alias": "nigirizushi",
+  "filename": "article-870d7094e32f29dc5c0a271c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "243d9dc5edb46f78904e887fefa69e7331191d4a47f8d4ed217311fd8842a8d3",
+    "layout.json": "5acf20523410ddb82be268ece00752a473f83b364cd85123a5aa97824bda0f5a",
+    "links.json": "a7a43b83709150373a3e97af8e8da24e96513e3ec42c10faae8f894cee8a28ad",
+    "record.json": "0a24d21ff3a49ae32ee3f6325688cd912934f8fc5a54bf9ab86c623387a412af"
+  }
+}
