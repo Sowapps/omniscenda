@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "75a7f7f47e58bf835f3ba2a86d8e37b81f10a743fa966e4accc21f0a767b6406": [
+      [
+        154,
+        190,
+        "article-d81b012d130fb42ae7b3890a"
+      ],
+      [
+        412,
+        423,
+        "article-60b9f2697fc6885d8205df0c"
+      ]
+    ],
+    "8261374cd5f931be29685d7787e947da2126130e5c5ebee4e59c9679e9b7bb66": [
+      [
+        770,
+        793,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Insuffisance valvulaire pulmonaire",
+    "proper": false,
+    "forms": [
+      "Insuffisance valvulaire pulmonaire",
+      "insuffisances valvulaires pulmonaires",
+      "régurgitation pulmonaire",
+      "fuite pulmonaire"
+    ]
+  }
+}
