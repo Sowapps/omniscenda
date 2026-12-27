@@ -15,10 +15,12 @@
   "id": "article-50ff6f923c6c6d89ec460c52",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Unicode est un standard qui associe les caractères qu’il code à des identifiants numériques appelés points de code. Ces nombres sont exprimés ici en hexadécimal. Il vise à permettre l’échange, le traitement et l’affichage de textes dans de nombreuses écritures, qu’il s’agisse de documents contemporains ou historiques.",
+  "lead": "Unicode est un standard qui associe les caractères qu’il code à des identifiants numériques appelés points de code. Ces nombres sont exprimés ici en hexadécimal. Il vise à permettre l’échange, le traitement et l’affichage de textes dans de nombreuses écritures, qu’il s’agisse de documents contemporains ou historiques. Dans sa version 18.0, publiée en 2026, il compte 172 808 caractères. Son répertoire est le même que celui de la norme internationale ISO/IEC 10646, avec laquelle il reste synchronisé à mesure que de nouveaux caractères sont ajoutés.",
   "leadRefs": [
     "source-fbc199e6c4c58debd0feafdb",
-    "source-e98dcd4f6e04e6fbb6e03ec0"
+    "source-e98dcd4f6e04e6fbb6e03ec0",
+    "source-4491e3ea6d83bd0640bdf28a",
+    "source-25721dc5447f70f6ca11f0d6"
   ],
   "policy": {
     "attribution": "Unicode",
@@ -30,7 +32,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Plage des points de code",
@@ -71,6 +73,45 @@
         "source-4301effcb20a41170974646e"
       ],
       "text": "Unicode définit des propriétés que les logiciels peuvent utiliser pour repérer les limites des mots et des phrases ou pour afficher correctement un texte où se côtoient des passages écrits de gauche à droite et de droite à gauche.\n\nDeux suites de caractères codés peuvent représenter le même texte : une lettre accentuée peut, par exemple, être codée en un seul caractère ou par une lettre suivie d’un accent combinant. En appliquant la même forme de normalisation canonique aux deux suites, on obtient une représentation commune qui permet de les comparer.\n\nL’article « Unicode-8 based linguistics data set of annotated Sindhi text » présente un jeu de données constitué à partir de textes sindhis en écriture arabo-persane, qui se lit de droite à gauche. Ces textes proviennent de journaux, de blogs et de réseaux sociaux. Unicode 8 sert à coder les textes ; les outils de traitement linguistique servent, eux, à annoter dans ce corpus les catégories grammaticales et la structure des mots."
+    },
+    {
+      "heading": "Naissance et diffusion",
+      "refs": [
+        "source-de66a67fa9ab7744bc1a255b",
+        "source-3c1e163a5d9875ad0e19d477"
+      ],
+      "text": "Selon l’historique publié par le Consortium Unicode, le projet naît à la fin de 1987 de discussions entre des ingénieurs d’Apple et de Xerox : Joe Becker, Lee Collins et Mark Davis. Il a des antécédents, notamment la station de travail Star, lancée par Xerox en 1980, et des normes d’Extrême-Orient qui codaient les caractères sur deux octets. D’autres entreprises rejoignent le groupe à partir de 1989, dont Sun, puis Microsoft et IBM en 1990. La société Unicode, Inc. est constituée en Californie le 3 janvier 1991.\n\nLa conception initiale excluait les caractères composites, comme les lettres accentuées codées d’un seul bloc. Au milieu de 1989, le groupe se rapproche des normes existantes : il ajoute tous les caractères composites déjà présents dans les normes ISO. Il décide aussi que deux caractères distingués par une norme nationale le resteront dans Unicode, afin qu’un texte puisse être converti puis reconverti sans perte.\n\nLa diffusion d’Unicode se mesure bien sur le Web, où domine son encodage UTF-8. Le W3C, organisme qui élabore des standards du Web, rapporte deux séries de données. En janvier 2012, Google estimait qu’environ 80 % des pages de son échantillon étaient en UTF-8, en comptant les pages en ASCII (environ 16 %), puisque l’ASCII est un sous-ensemble de l’UTF-8. Le service W3Techs, qui examine les pages d’accueil des sites les plus utilisés, donnait 86 % en janvier 2016, 96,1 % en janvier 2021 et 97,9 % en janvier 2023. Google comptait des pages et W3Techs des sites : le premier chiffre ne se compare donc pas directement aux suivants. Toujours selon le W3C, tous les navigateurs convertissent en Unicode les pages écrites dans un autre encodage."
+    },
+    {
+      "heading": "Points réservés et caractères supplémentaires",
+      "refs": [
+        "source-25721dc5447f70f6ca11f0d6"
+      ],
+      "text": "Tous les points de code ne sont pas destinés à recevoir un caractère du standard. Plus de 137 000 d’entre eux forment des zones à usage privé : une entreprise ou un groupe d’utilisateurs peut leur donner le sens de son choix. Un texte qui les emploie n’est donc compris que par ceux qui connaissent cette convention.\n\nLes points allant de U+D800 à U+DFFF, dits de substitution, ont un rôle technique. Ils ne représenteront jamais de caractères à eux seuls. L’encodage UTF-16 les utilise par paires pour désigner les points situés de U+10000 à U+10FFFF. Les caractères placés dans cette plage sont appelés supplémentaires. Un même caractère supplémentaire occupe ainsi deux unités en UTF-16, quatre octets en UTF-8 et une seule unité en UTF-32. Il s’agit pourtant toujours d’un seul caractère. Un programme qui compte les unités au lieu des caractères peut donc annoncer une longueur trompeuse."
+    },
+    {
+      "heading": "Admission de nouvelles écritures",
+      "refs": [
+        "source-25721dc5447f70f6ca11f0d6",
+        "source-4491e3ea6d83bd0640bdf28a",
+        "source-4ae6fb3324fa7eea0e9fbbc0"
+      ],
+      "text": "Unicode code des écritures, et non des langues : les lettres latines n’y forment qu’un seul ensemble, bien qu’elles servent à des milliers de langues. La Script Encoding Initiative, un projet de Berkeley qui aide à préparer des demandes d’ajout, compte 23 écritures dans la première version, en 1991, et 172 dans la version 17.0. La version 18.0 en ajoute trois.\n\nCe projet décrit ainsi la procédure. Une proposition est généralement rédigée par des chercheurs, des créateurs de caractères ou des représentants d’une communauté. Un groupe de travail spécialisé examine les preuves d’usage et les détails techniques, puis adresse une recommandation au Comité technique Unicode, qui décide. Les ébauches sont ensuite soumises à des relecteurs extérieurs et souvent examinées en parallèle par les instances de l’ISO, où s’expriment des représentants nationaux.\n\nLa lenteur est voulue, car un codage publié est permanent. Le tolong siki, une écriture récente créée par Narayan Oraon pour la langue kurukh, a fait l’objet d’une première proposition en 2010. Il n’a été formellement accepté qu’en novembre 2024, après que son usage a été jugé stable et reconnu. D’après la Script Encoding Initiative, les demandes sont jugées au cas par cas, souvent à partir d’informations incomplètes, et des écritures au profil apparemment semblable peuvent connaître des sorts différents. L’absence d’une écriture dans le standard ne prouve donc pas qu’elle soit inutilisée."
+    },
+    {
+      "heading": "Unification des caractères chinois",
+      "refs": [
+        "source-0ee033ce5bf166723fed0919"
+      ],
+      "text": "Les caractères d’origine chinoise, dits han, servent à écrire le chinois et le japonais, parfois le coréen et, autrefois, le vietnamien. Leur tracé habituel peut varier d’une région à l’autre. Unicode attribue pourtant un seul point de code à un caractère dont l’identité fondamentale n’est pas en cause, même si ses formes régionales diffèrent sensiblement. Ce principe est appelé unification han.\n\nIl a une conséquence visible : pour ces caractères unifiés, c’est la police de caractères qui donne au texte son aspect japonais, coréen ou chinois. Avec une police inadaptée, le texte reste compréhensible, mais certains signes peuvent paraître étranges au lecteur. Le Consortium Unicode conseille donc d’employer une police conçue pour le japonais quand on s’adresse à des lecteurs japonais. Certaines polices contiennent plusieurs tracés régionaux pour un même point de code.\n\nLes noms de personnes posent une difficulté particulière, car certains noms japonais s’écrivent avec une variante précise. Quelques variantes ont leur propre point de code : 髙 (U+9AD9) est ainsi distinct de 高 (U+9AD8). Beaucoup d’autres peuvent être indiquées par une séquence de variation, c’est-à-dire une suite de codes qui demande un tracé déterminé.\n\nLe Consortium soutient que ces difficultés tiennent aux polices ou à des limites héritées des normes japonaises, et non à l’unification elle-même. Il s’agit de la position de l’organisme responsable de ce choix ; elle ne suffit pas à trancher le débat. Il reconnaît par ailleurs que des caractères utiles ne sont pas encore codés, surtout pour des noms de lieux, des noms de personnes et des langues chinoises autres que le mandarin et le cantonais."
+    },
+    {
+      "heading": "Entrée des emojis dans le standard",
+      "refs": [
+        "source-8650248376bb01fc3e51f610",
+        "source-afe0d49e1423e9e2eef6f0df"
+      ],
+      "text": "Les emojis, petits symboles graphiques insérés dans les messages, apparaissent au Japon à la fin du XXe siècle. Une étude publiée en 2015 dans PLoS ONE rappelle que plusieurs opérateurs japonais les codaient alors de manières incompatibles. Le même problème que pour les lettres se posait donc : un symbole envoyé depuis un réseau risquait de ne pas être reconnu sur un autre.\n\nToujours selon cette étude, les emojis sont normalisés pour la première fois dans Unicode 6.0, avec un ensemble de base de 722 caractères. En août 2015, la version 8.0 en définissait 1 281, formés d’un ou de deux caractères codés. Les auteurs attribuent leur succès mondial à leur prise en charge par l’iPhone d’Apple en 2010.\n\nLes premiers emojis ont été repris par souci de compatibilité, ce qui explique la présence de symboles propres à l’Asie de l’Est. Les nouveaux passent par une sélection. Les règles du Consortium Unicode demandent notamment des données sur la fréquence d’emploi et prévoient des critères favorables et défavorables, examinés ensemble, sans qu’aucun suffise à décider seul. Un emoji codé ne peut plus être retiré. Le Consortium attribue le code ; les fabricants intègrent ensuite le symbole à leurs produits."
     }
   ],
   "slug": "article-50ff6f923c6c6d89ec460c52",
@@ -179,6 +220,126 @@
       },
       "title": "Unicode-8 based linguistics data set of annotated Sindhi text · PMC6139473 · 2026-12-26 · d24647071014a96b1535051d48a10c30debbacaf153a08b9b5a45857d5907e7b",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6139473.1/PMC6139473.1.xml"
+    },
+    {
+      "edition": "web-562610262a715647 · 2026-12-27 · e7c984c2738f5c402df0f89fb87fe7b2625d1e767ba07fe2aef723f4c07b7d77",
+      "id": "source-4491e3ea6d83bd0640bdf28a",
+      "locator": "https://www.unicode.org/versions/Unicode18.0.0/",
+      "policy": {
+        "attribution": "Unicode 18.0.0 · web-562610262a715647 · 2026-12-27 · e7c984c2738f5c402df0f89fb87fe7b2625d1e767ba07fe2aef723f4c07b7d77",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Unicode 18.0.0 · web-562610262a715647 · 2026-12-27 · e7c984c2738f5c402df0f89fb87fe7b2625d1e767ba07fe2aef723f4c07b7d77",
+      "url": "https://www.unicode.org/versions/Unicode18.0.0/"
+    },
+    {
+      "edition": "web-c08d9887ee5ed717 · 2026-12-27 · 6667090e0aed05480354d0fd36973f89c1f230844899a79ed427a85911cac520",
+      "id": "source-25721dc5447f70f6ca11f0d6",
+      "locator": "https://www.unicode.org/faq/basic_q.html",
+      "policy": {
+        "attribution": "FAQ - Basic Questions · web-c08d9887ee5ed717 · 2026-12-27 · 6667090e0aed05480354d0fd36973f89c1f230844899a79ed427a85911cac520",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "FAQ - Basic Questions · web-c08d9887ee5ed717 · 2026-12-27 · 6667090e0aed05480354d0fd36973f89c1f230844899a79ed427a85911cac520",
+      "url": "https://www.unicode.org/faq/basic_q.html"
+    },
+    {
+      "edition": "web-4dc55cbfdfeaeb01 · 2026-12-27 · e003f3c3e9d7e69a910d2b04f245e9608645f50d0b9de6313086f81ae2270b20",
+      "id": "source-de66a67fa9ab7744bc1a255b",
+      "locator": "https://www.unicode.org/history/summary.html",
+      "policy": {
+        "attribution": "Summary · web-4dc55cbfdfeaeb01 · 2026-12-27 · e003f3c3e9d7e69a910d2b04f245e9608645f50d0b9de6313086f81ae2270b20",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Summary · web-4dc55cbfdfeaeb01 · 2026-12-27 · e003f3c3e9d7e69a910d2b04f245e9608645f50d0b9de6313086f81ae2270b20",
+      "url": "https://www.unicode.org/history/summary.html"
+    },
+    {
+      "edition": "web-c80d604177cc3261 · 2026-12-27 · 0ee68eee97dbcf845437ff62a310a4f73f0ce262634fba81b409d0e7bae0f0b2",
+      "id": "source-3c1e163a5d9875ad0e19d477",
+      "locator": "https://www.w3.org/International/questions/qa-who-uses-unicode",
+      "policy": {
+        "attribution": "Who uses Unicode? · web-c80d604177cc3261 · 2026-12-27 · 0ee68eee97dbcf845437ff62a310a4f73f0ce262634fba81b409d0e7bae0f0b2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Who uses Unicode? · web-c80d604177cc3261 · 2026-12-27 · 0ee68eee97dbcf845437ff62a310a4f73f0ce262634fba81b409d0e7bae0f0b2",
+      "url": "https://www.w3.org/International/questions/qa-who-uses-unicode"
+    },
+    {
+      "edition": "web-b6de962110643ffc · 2026-12-27 · 8961b542a27b95d22f72c85a70f8ac242107bbed6846f5f47e158dd9cbb3c0f2",
+      "id": "source-4ae6fb3324fa7eea0e9fbbc0",
+      "locator": "https://sei.berkeley.edu/2025/09/18/the-making-of-a-unicode-release/",
+      "policy": {
+        "attribution": "The Making of a Unicode Release: A Peek Inside Unicode 17.0 - Script Encoding Initiative · web-b6de962110643ffc · 2026-12-27 · 8961b542a27b95d22f72c85a70f8ac242107bbed6846f5f47e158dd9cbb3c0f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Making of a Unicode Release: A Peek Inside Unicode 17.0 - Script Encoding Initiative · web-b6de962110643ffc · 2026-12-27 · 8961b542a27b95d22f72c85a70f8ac242107bbed6846f5f47e158dd9cbb3c0f2",
+      "url": "https://sei.berkeley.edu/2025/09/18/the-making-of-a-unicode-release/"
+    },
+    {
+      "edition": "web-fa1cf3ef676eeb69 · 2026-12-27 · eb943092873ed2de095a90e5c8dd044e993fc2299432d9775c35f5943d8b3176",
+      "id": "source-0ee033ce5bf166723fed0919",
+      "locator": "https://unicode.org/faq/han_cjk.html",
+      "policy": {
+        "attribution": "FAQ - Chinese and Japanese · web-fa1cf3ef676eeb69 · 2026-12-27 · eb943092873ed2de095a90e5c8dd044e993fc2299432d9775c35f5943d8b3176",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "FAQ - Chinese and Japanese · web-fa1cf3ef676eeb69 · 2026-12-27 · eb943092873ed2de095a90e5c8dd044e993fc2299432d9775c35f5943d8b3176",
+      "url": "https://unicode.org/faq/han_cjk.html"
+    },
+    {
+      "edition": "PMC4671607 · 2026-12-27 · 2cd0750aae7c0616fded9a6f506121096981cf8dfac46532f42fce45b119b98b",
+      "id": "source-8650248376bb01fc3e51f610",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4671607.1/PMC4671607.1.xml",
+      "policy": {
+        "attribution": "Sentiment of Emojis · PMC4671607 · 2026-12-27 · 2cd0750aae7c0616fded9a6f506121096981cf8dfac46532f42fce45b119b98b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sentiment of Emojis · PMC4671607 · 2026-12-27 · 2cd0750aae7c0616fded9a6f506121096981cf8dfac46532f42fce45b119b98b",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4671607.1/PMC4671607.1.xml"
+    },
+    {
+      "edition": "web-7958b9f59dc895f2 · 2026-12-27 · 12d3fb4c2b54b9ecce680a9608d6492c53fe0770966efe6f914b26f61095fc22",
+      "id": "source-afe0d49e1423e9e2eef6f0df",
+      "locator": "https://www.unicode.org/emoji/proposals.html",
+      "policy": {
+        "attribution": "Guidelines for Submitting Unicode® Emoji Proposals · web-7958b9f59dc895f2 · 2026-12-27 · 12d3fb4c2b54b9ecce680a9608d6492c53fe0770966efe6f914b26f61095fc22",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Guidelines for Submitting Unicode® Emoji Proposals · web-7958b9f59dc895f2 · 2026-12-27 · 12d3fb4c2b54b9ecce680a9608d6492c53fe0770966efe6f914b26f61095fc22",
+      "url": "https://www.unicode.org/emoji/proposals.html"
     }
   ],
   "title": "Unicode",
