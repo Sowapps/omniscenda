@@ -197,6 +197,16 @@ class Service:
             raise Refused(last.split(": ", 1)[-1])
         raise Later(last.split(": ", 1)[-1] if last.startswith("LATER ") else f"the writer was cut, code {child.returncode}")
 
+    def refuse(self, row, reason):
+        """A quota reached or a lost login is not an answer on the title. Its text is kept and it waits."""
+        self.model, self.probed = self.probe(), self.clock()
+        if self.model["available"]:
+            self.close(row["id"], status="refused", reason=titles.readable(reason))
+        else:
+            self.close(row["id"], status="queued", reason="")
+        self.pulse()
+        return self.model["available"]
+
     def step_write(self):
         """At most one title. A cut one comes first, because its text is already paid."""
         now = self.clock()
@@ -213,20 +223,13 @@ class Service:
         self.say(f"acquires {row['title']}")
         try:
             done = self.acquire(row)
-        except (Later, sqlite3.OperationalError) as reason:
+        except FAULTS as reason:
+            if isinstance(reason, Refused) and not isinstance(reason, Later):
+                return self.refuse(row, reason)
             # A busy folder or a full disk is never an answer on the title. What is written is kept, costs nothing more and leaves later by itself.
             tries = row.get("tries", 0)
             self.close(row["id"], status="queued", at=int(self.clock()) + min(BUSY * 2 ** min(tries, 10), LONGEST), tries=tries + 1, reason=titles.readable(reason))
             return True
-        except FAULTS as reason:
-            # A quota reached or a lost login is not an answer on the title. Its text is kept and it waits.
-            self.model, self.probed = self.probe(), self.clock()
-            if self.model["available"]:
-                self.close(row["id"], status="refused", reason=titles.readable(reason))
-            else:
-                self.close(row["id"], status="queued", reason="")
-            self.pulse()
-            return self.model["available"]
         if done.get("stopped"):
             self.close(row["id"], status="stopped", reason="Stopped by request")
         else:

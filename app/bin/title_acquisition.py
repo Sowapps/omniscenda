@@ -210,8 +210,10 @@ def main():
         print("ACQUIRED " + json.dumps(done, ensure_ascii=False))
     except Later as reason:
         sys.exit(f"LATER {args.title}: {reason}")
-    except (Stop, Refused, KeyError, OSError, ValueError) as reason:
+    except (Stop, Refused) as reason:
         sys.exit(f"NOT ACQUIRED {args.title}: {reason}")
+    except Exception as reason:  # The host or this code failed. That says nothing about the title.
+        sys.exit(f"LATER {args.title}: {type(reason).__name__} {reason}")
 
 
 if __name__ == "__main__":

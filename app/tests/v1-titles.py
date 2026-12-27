@@ -504,6 +504,18 @@ class Titles(unittest.TestCase):
                     self.service().start(row)
                 self.assertIs(type(caught.exception), kind)
 
+    def test_a_program_that_the_host_cannot_start_refuses_nothing(self):
+        import errno
+        self.call("K02", FOUNDER, title="Levure")
+        with patch.object(knowledge_service.sp, "Popen", side_effect=BlockingIOError(errno.EAGAIN, "Resource temporarily unavailable")):
+            self.service().step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
+        for fault, word in ((BlockingIOError(errno.EAGAIN, "busy"), "LATER"), (KeyError("x"), "LATER"), (Stop("no"), "NOT ACQUIRED"), (exchange.Refused("no"), "NOT ACQUIRED"), (exchange.Later("busy"), "LATER")):
+            with self.subTest(fault=fault), patch.object(title_acquisition, "acquire", side_effect=fault), patch.object(sys, "argv", ["x", "Levure", "--home", str(self.home)]):
+                with self.assertRaises(SystemExit) as caught:
+                    title_acquisition.main()
+                self.assertTrue(str(caught.exception).startswith(word + " Levure"), caught.exception)
+
     def test_the_tries_of_a_delivery_never_end_and_grow_apart(self):
         clock, seen = [time.time()], []
 
