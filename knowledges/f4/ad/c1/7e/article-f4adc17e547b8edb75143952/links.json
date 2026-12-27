@@ -1,6 +1,29 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "b404c4e1997700fb2332c3e049c4539801c8ab0155bbcd9a944c33ce92a075cf": [
+      [
+        959,
+        980,
+        "article-d4189714bdffa764b63caee9"
+      ]
+    ],
+    "68b0c11e98b074ae566ad8dd5452c66dc3bb048c2fadb33cc40eb06dd6366c5f": [
+      [
+        80,
+        90,
+        "article-c3945c56e5be4461f4e4f913"
+      ]
+    ]
+  },
+  "refused": {
+    "750a299e83c5e475a337c9595be104067b8e7598e3fc5f94c038a89709aebb4e": [
+      [
+        1795,
+        1804,
+        "article-c3945c56e5be4461f4e4f913"
+      ]
+    ]
+  },
   "names": {
     "title": "Willis Tower",
     "proper": true,
