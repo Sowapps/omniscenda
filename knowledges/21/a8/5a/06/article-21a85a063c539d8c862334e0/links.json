@@ -1,11 +1,58 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ea4cbc7d140e5174e5a24529e6792772240d457ddd530cf6b0553cd67200e96f": [
+      [
+        82,
+        108,
+        "article-0680bd7226500bf10be4fd9b"
+      ],
+      [
+        130,
+        134,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        277,
+        281,
+        "article-eed6d82935c6a9afe5e593e9"
+      ],
+      [
+        288,
+        292,
+        "article-7c175b1ce6e85eab5e1c2349"
+      ]
+    ],
+    "195e5a0cbea73f7b46b3dcf269b1ee8b5ea602f02504761279a0724747e4993f": [
+      [
+        345,
+        349,
+        "article-dcf812cd04b0be990191ad6b"
+      ]
+    ]
+  },
+  "refused": {
+    "ea4cbc7d140e5174e5a24529e6792772240d457ddd530cf6b0553cd67200e96f": [
+      [
+        744,
+        749,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "d2b88ec78c2e49bea447d65a27b93d35eb71e33fbe752d85bcd178a1523eb5d8": [
+      [
+        352,
+        357,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
   "names": {
     "title": "OpenAPI",
+    "proper": true,
     "forms": [
-      "OpenAPI Specification",
+      "OpenAPI",
       "spécification OpenAPI",
+      "OpenAPI Specification",
       "OAS",
       "Swagger Specification"
     ]
