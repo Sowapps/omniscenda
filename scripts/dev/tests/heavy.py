@@ -67,6 +67,18 @@ with tempfile.TemporaryDirectory() as name:
     finally:
         first.kill()
         first.wait()
+    # So does a heavy command that the work started itself.
+    started.unlink()
+    nested = root / 'nested'
+    deep = [sys.executable, '-c', f'import os,time;open({str(nested)!r},"w").write(str(os.getpid()));time.sleep(60)']
+    outer = f'import subprocess,sys;subprocess.call([sys.executable,"-B",{str(agents / "heavy.py")!r},"--"]+{deep!r})'
+    parent = sp.Popen([sys.executable, '-B', str(agents / 'heavy.py'), '--', sys.executable, '-c', outer], env=env)
+    until(lambda: nested.exists() and nested.read_text())
+    parent.send_signal(signal.SIGKILL)
+    parent.wait()
+    until(lambda: not Path('/proc', nested.read_text()).exists())
+    until(lambda: slots() == 4)
+    started.touch()
     # Stopping the launcher stops its work.
     started.unlink()
     third = sp.Popen([sys.executable, '-B', str(agents / 'heavy.py'), '--', *slow], env=env)

@@ -51,7 +51,12 @@ def main():
     low = ['ionice', '-c', '3', 'nice', '-n', '10', *args.command]
     path = capacity.STATE/'heavy.lock'
     if inside():
-        os.execvp(low[0], low)  # Part of the heavy work that started it.
+        # Part of the heavy work that started it, and ends with it.
+        die_with_parent()
+        if not inside():
+            print('Gave up: the heavy work that asked for it has ended', file=sys.stderr)
+            return 75
+        os.execvp(low[0], low)
     capacity.private_state()
     limit = time.monotonic() + args.wait
     with path.open('a') as lock:
