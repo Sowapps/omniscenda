@@ -1,0 +1,21 @@
+{
+  "clinical": true,
+  "meaning": "La rate est un organe lymphoïde de l'abdomen des vertébrés, étudié en anatomie, qui filtre le sang et participe à l'immunité.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/anatomie",
+  "alias": "rate",
+  "filename": "article-955b5c56bddf81a25f1c698f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d34fb8d84fc6d85bd50abe784d9d25dd337dd0a961d70059d29891d0d60b5600",
+    "layout.json": "9a27aac4f9f4e5dc2ffb90eb451f49239de1b4f7273b9d76764ea9a025c07065",
+    "record.json": "83df18fdd74e0f22594f55bf9767697540b7c7f4095c6f2503d0502d43428ae6"
+  }
+}
