@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "La mozzarella est un fromage italien à pâte filée, fabriqué avec du lait de vache ou de bufflonne et employé en cuisine.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/ingredients",
+  "alias": "mozzarella",
+  "filename": "article-4535780687a764594818cdaa.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ed73d07804594e55bad2bacc754f686550e078c549a4e2ce9044cc0381a49f79",
+    "layout.json": "81f0bc3a8dcfa4d14f2aaa2b1df8ec718a29752a007e0b7c2e1d33d63b0f61dc",
+    "links.json": "3da00493cebef32b47015be7b6dabee7226b03d97de707d98ef3d800d1ac1f3c",
+    "record.json": "b731ee9bb71d86dc95c001ef9047cb5a7611a5ace3c6c3784885185dd687a717"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4535780687a764594818cdaa",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La mozzarella est un fromage d'origine italienne à pâte filée : son caillé, c'est-à-dire le lait coagulé, est chauffé puis étiré, ce qui lui donne une texture fibreuse particulière. On la fabrique notamment avec du lait de vache ou de bufflonne, la femelle du buffle d'eau. Son nom vient du verbe italien « mozzare », couper, en référence au geste qui détache un morceau de la pâte étirée. Le mot recouvre des produits assez différents, de la boule fraîche et humide au pain plus sec destiné aux pizzas. La Mozzarella di Bufala Campana, au lait de bufflonne, bénéficie d'une appellation d'origine protégée dans l'Union européenne.",
+  "leadRefs": [
+    "source-bb74afcdf524ac380b26700b",
+    "source-12c40e7cf630985445b623df"
+  ],
+  "policy": {
+    "attribution": "Mozzarella",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les principaux types",
+      "refs": [
+        "source-12c40e7cf630985445b623df"
+      ],
+      "text": "Une étude italienne publiée en 2024 dans Foods classe les mozzarellas du commerce selon leur humidité et le lait employé. La fiordilatte est faite de lait de vache, la mozzarella di bufala de lait de bufflonne. Toutes deux contiennent au moins 52 % d'eau et se conservent peu de temps, d'où leur nom de mozzarellas fraîches. Elles ont généralement une forme sphérique.\n\nLa mozzarella dite « à pizza » contient, selon la même étude, de 42 à 45 % d'eau. Elle est préparée avec du lait partiellement écrémé et son caillé s'égoutte plus longtemps. Sa structure serrée et uniforme se tranche facilement. Moins chère et de plus longue conservation, elle est vendue en pain cylindrique ou déjà découpée.\n\nLe lait modifie aussi le produit. Celui de bufflonne est plus riche en protéines, en matières grasses et en calcium que celui de vache, mais il ne contient pas de bêta-carotène, un pigment. Parmi les échantillons analysés dans cette étude, la mozzarella di bufala était la plus grasse et la mozzarella à pizza la moins grasse."
+    },
+    {
+      "heading": "Du lait au caillé étiré",
+      "refs": [
+        "source-bb74afcdf524ac380b26700b",
+        "source-23ce03c86549d22b4b39630d"
+      ],
+      "text": "Pour obtenir le caillé, on fait coaguler le lait avec de la présure, une préparation d'enzymes, pendant que des bactéries lactiques l'acidifient. On peut aussi acidifier directement le lait en y ajoutant un acide organique. Le caillé est ensuite traditionnellement chauffé dans l'eau chaude, étiré, puis refroidi.\n\nL'étirage, ou filage, ne réussit que si le caillé est assez acide et a perdu une partie du calcium lié à ses caséines, les principales protéines du fromage. Il devient alors plastique et ses protéines se réorganisent en fibres orientées dans une même direction. Une synthèse publiée en 2021 dans Food Technology and Biotechnology montre qu'il n'existe pas de réglage unique : les travaux qu'elle compare situent le pH optimal de 5,2 à 5,3 pour les uns, de 5,2 à 5,5 pour les autres. Avec l'ajout direct d'acide, le filage est possible à un pH plus élevé, de 5,5 à 5,7. La température de l'eau varie de 50 à 85 °C selon les fabrications recensées.\n\nCes choix influencent le fromage fini. D'après cette synthèse, un étirage plus chaud favorise les interactions entre protéines et modifie notamment la composition, le rendement et la fonte. L'industrie emploie des machines à une ou deux vis, en continu ou par lots, et aussi des extrudeuses."
+    },
+    {
+      "heading": "La Mozzarella di Bufala Campana",
+      "refs": [
+        "source-23ce03c86549d22b4b39630d",
+        "source-12c40e7cf630985445b623df",
+        "source-f1a997e9f8ecd34572cd9ed2"
+      ],
+      "text": "Cette mozzarella a reçu l'appellation d'origine protégée européenne en juin 1996. Elle est faite uniquement de lait de bufflonne frais et entier, produit dans une zone délimitée de Campanie et dans certains secteurs du Latium, de la Molise et des Pouilles. Une étude publiée en 2025 dans Foods précise que le lait doit être transformé dans les 60 heures suivant la traite et que l'humidité du fromage ne peut dépasser 65 %.\n\nUne étude de 2023, parue dans Frontiers in Microbiology, décrit sa fabrication. Le lait, cru ou pasteurisé, est porté à environ 35 à 37 °C, puis reçoit de la présure de veau et un levain naturel de lactosérum, le liquide issu du caillé. Ce levain se transmet d'une production à la suivante. Le caillé mûrit de 4 heures à 4 heures et demie. À un pH d'environ 4,9 à 4,8, il devient étirable sous une eau de 90 à 95 °C. Le fromage est ensuite moulé, raffermi dans l'eau et salé en saumure.\n\nLes auteurs ont analysé des échantillons de deux fromageries campaniennes. Les bactéries des genres Streptococcus et Lactobacillus y dominaient à presque toutes les étapes, sauf dans le lait cru. Ce résultat, limité à deux ateliers, ne décrit pas toute la production."
+    },
+    {
+      "heading": "Origines et histoire",
+      "refs": [
+        "source-280663645309baae68048423"
+      ],
+      "text": "L'histoire ancienne est surtout racontée ici par le consortium de protection de la Mozzarella di Bufala Campana, une organisation qui défend ce produit. Son récit ne cite pas en détail les manuscrits sur lesquels il s'appuie.\n\nSelon lui, l'une des hypothèses les plus crédibles place la diffusion des buffles en Italie du Sud à l'époque normande, depuis la Sicile. Les plaines côtières marécageuses du Volturno et du Sele auraient ensuite convenu à leur élevage. Le consortium fait remonter les premiers documents sur ce fromage au XIIe siècle : les moines de San Lorenzo, à Capoue, offraient aux pèlerins du pain et un fromage appelé « mozza », ou « provatura » lorsqu'il était fumé. Rien ne permet d'en déduire que ce fromage était identique à la mozzarella actuelle.\n\nToujours selon le consortium, le mot « mozzarella » apparaît pour la première fois par écrit en 1570, dans l'ouvrage de cuisine de Bartolomeo Scappi, cuisinier de la cour papale. Les Bourbons créèrent plus tard un élevage de buffles et une fromagerie expérimentale à Carditello, près de Caserte. Après l'unification de l'Italie, un marché de gros installé à Aversa établissait chaque jour les cours des produits au lait de bufflonne."
+    },
+    {
+      "heading": "Structure, eau et conservation",
+      "refs": [
+        "source-f1a997e9f8ecd34572cd9ed2"
+      ],
+      "text": "La mozzarella di bufala est faite de couches superposées de fibres de caséine. Entre elles, de petites poches renferment des globules gras et du sérum, la partie aqueuse du fromage. Cette organisation contribue à son caractère juteux.\n\nCe fromage est généralement gardé au froid dans un liquide de couverture, légèrement salé et acide. Ce bain aide à préserver sa texture délicate, mais il favorise aussi les échanges d'eau et de sels ainsi que le développement de microbes. L'étude de 2025 parue dans Foods situe la durée de conservation de la Mozzarella di Bufala Campana à moins de 30 jours et attribue surtout sa dégradation à la croissance microbienne.\n\nSes auteurs ont suivi pendant 30 jours huit lots provenant de fromageries différentes. Un liquide contenant 2 % de sel, plutôt que 1 %, augmentait davantage l'humidité du fromage : les caséines gonflaient et la structure ramollissait. Le type d'acide utilisé comptait moins. Ces résultats portent sur la mozzarella campanienne au lait de bufflonne et ne valent pas automatiquement pour les autres types."
+    },
+    {
+      "heading": "En cuisine et sur la pizza",
+      "refs": [
+        "source-f1a997e9f8ecd34572cd9ed2",
+        "source-12c40e7cf630985445b623df",
+        "source-bb74afcdf524ac380b26700b",
+        "source-1a73873bcfbe5c1f15e23355"
+      ],
+      "text": "La mozzarella se mange fraîche ou sert d'ingrédient. Sur une pizza, elle fond et lie la garniture à la pâte. La cuisson la fait aussi cloquer et brunir. Sa capacité à fondre dépend entre autres du calcium : une teneur plus faible en calcium lié aux protéines favorise la fonte. L'acidification directe du lait donne un fromage utilisable sur la pizza dès sa production et qui brunit moins que celui fait avec des bactéries.\n\nSelon l'étude de 2024 parue dans Foods, la règle européenne de la pizza napolitaine garantie comme spécialité traditionnelle n'admet pour la margherita que la Mozzarella di Bufala Campana et la fiordilatte. De nombreuses pizzerias, en Italie et ailleurs, utilisent pourtant la mozzarella à pizza. Les auteurs ont jugé meilleures les pizzas faites avec les deux mozzarellas fraîches, notamment parce qu'elles contenaient moins de composés volatils indésirables. Cette conclusion repose sur les échantillons et les critères de cette seule étude.\n\nLa mozzarella est aussi devenue un produit de grande consommation hors d'Italie. Un article paru en 2026 dans le Journal of Food Science, qui reprend des données du ministère américain de l'Agriculture publiées en 2024, en fait la catégorie de fromage la plus consommée aux États-Unis. La consommation annuelle par habitant y est passée de 7,9 à 12,5 livres (de 3,6 à 5,7 kg) en 28 ans. Pour la pizza et les plats cuits au four, le type le plus courant y est la mozzarella peu humide et partiellement écrémée."
+    },
+    {
+      "heading": "Sécurité sanitaire et fraudes",
+      "refs": [
+        "source-cfedf85f6f1d571765dcd673",
+        "source-77f8c43f38c96af1bdb581a9"
+      ],
+      "text": "Le filage à chaud réduit la présence de certaines bactéries, sans garantir leur élimination. Une étude parue en 2020 dans Frontiers in Microbiology s'est intéressée à Listeria monocytogenes, une bactérie qui peut provoquer des maladies graves : l'une des souches testées venait d'un patient atteint de méningite. Les auteurs estiment, par un modèle, que le procédé industriel étudié diminue la population de cette bactérie d'environ quatre réductions décimales, soit quatre divisions successives par dix. Les essais antérieurs qu'ils citent donnent des résultats très variables, de une à huit réductions. Une contamination peut aussi survenir après l'étirage, avant l'emballage.\n\nLa même étude rapporte trois rappels de Mozzarella di Bufala Campana en 2018 et 2019, en France et au Canada, à cause de cette bactérie. Elle qualifie cette série d'inhabituelle.\n\nL'autre enjeu est l'authenticité. Certains producteurs ajoutent du lait de vache à une mozzarella vendue sous l'appellation, pour accroître leurs profits ou compenser le manque saisonnier de lait de bufflonne. D'après une étude publiée en 2021 dans la revue Animals, le contrôle officiel recherche les protéines du lait de vache, dont la part doit rester inférieure à 1 %. Ses auteurs ont essayé une méthode fondée sur l'ADN avec 33 fromages étiquetés sous l'appellation. Elle est plus sensible, mais distingue mal une fraude d'une contamination accidentelle. Ce travail évaluait une méthode de détection : il ne permet pas de dire quelle part du marché est fraudée."
+    }
+  ],
+  "slug": "article-4535780687a764594818cdaa",
+  "sources": [
+    {
+      "edition": "PMC8157083 · 2026-12-27 · cfa14d6ce352ebeb87fcdd7b771e5cfd88b00137dc27be69b1f87a40db7e19cb",
+      "id": "source-bb74afcdf524ac380b26700b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8157083.1/PMC8157083.1.xml",
+      "policy": {
+        "attribution": "Mozzarella Cheese Stretching: A Minireview · PMC8157083 · 2026-12-27 · cfa14d6ce352ebeb87fcdd7b771e5cfd88b00137dc27be69b1f87a40db7e19cb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mozzarella Cheese Stretching: A Minireview · PMC8157083 · 2026-12-27 · cfa14d6ce352ebeb87fcdd7b771e5cfd88b00137dc27be69b1f87a40db7e19cb",
+      "url": ""
+    },
+    {
+      "edition": "PMC10814738 · 2026-12-27 · c2041fb26eea728652ad605953b43ff4f3c0eef29e284f85f0375dab78ed35a7",
+      "id": "source-12c40e7cf630985445b623df",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10814738.1/PMC10814738.1.xml",
+      "policy": {
+        "attribution": "Influence of the Mozzarella Type on Chemical and Sensory Properties of “Pizza Margherita” · PMC10814738 · 2026-12-27 · c2041fb26eea728652ad605953b43ff4f3c0eef29e284f85f0375dab78ed35a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Influence of the Mozzarella Type on Chemical and Sensory Properties of “Pizza Margherita” · PMC10814738 · 2026-12-27 · c2041fb26eea728652ad605953b43ff4f3c0eef29e284f85f0375dab78ed35a7",
+      "url": ""
+    },
+    {
+      "edition": "PMC10462780 · 2026-12-27 · 56723d9692e1399b74ad703253a7a89de49d5e7040eaf403c8a93d4109059adf",
+      "id": "source-23ce03c86549d22b4b39630d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10462780.1/PMC10462780.1.xml",
+      "policy": {
+        "attribution": "The microbiota of Mozzarella di Bufala Campana PDO cheese: a study across the manufacturing process · PMC10462780 · 2026-12-27 · 56723d9692e1399b74ad703253a7a89de49d5e7040eaf403c8a93d4109059adf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The microbiota of Mozzarella di Bufala Campana PDO cheese: a study across the manufacturing process · PMC10462780 · 2026-12-27 · 56723d9692e1399b74ad703253a7a89de49d5e7040eaf403c8a93d4109059adf",
+      "url": ""
+    },
+    {
+      "edition": "PMC12071588 · 2026-12-27 · ff51830c90d84c8bd81cd88f3c60a59e311e53ce358df463d8f3e40cc333d224",
+      "id": "source-f1a997e9f8ecd34572cd9ed2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12071588.1/PMC12071588.1.xml",
+      "policy": {
+        "attribution": "Structural and Physico-Chemical Changes of Mozzarella di Bufala Campana Cheese Influenced by Covering Liquid Composition · PMC12071588 · 2026-12-27 · ff51830c90d84c8bd81cd88f3c60a59e311e53ce358df463d8f3e40cc333d224",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Structural and Physico-Chemical Changes of Mozzarella di Bufala Campana Cheese Influenced by Covering Liquid Composition · PMC12071588 · 2026-12-27 · ff51830c90d84c8bd81cd88f3c60a59e311e53ce358df463d8f3e40cc333d224",
+      "url": ""
+    },
+    {
+      "edition": "web-38532080e8e24eb5 · 2026-12-27 · 93a9da23664df1eab87fdb536b257149b17ef87cc05a3d3ac16e91d3ca1ea21e",
+      "id": "source-280663645309baae68048423",
+      "locator": "https://www.mozzarelladop.it/en/history/",
+      "policy": {
+        "attribution": "History - Consorzio di tutela Mozzarella di Bufala Campana DOP · web-38532080e8e24eb5 · 2026-12-27 · 93a9da23664df1eab87fdb536b257149b17ef87cc05a3d3ac16e91d3ca1ea21e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History - Consorzio di tutela Mozzarella di Bufala Campana DOP · web-38532080e8e24eb5 · 2026-12-27 · 93a9da23664df1eab87fdb536b257149b17ef87cc05a3d3ac16e91d3ca1ea21e",
+      "url": ""
+    },
+    {
+      "edition": "PMC13155180 · 2026-12-27 · c8e66e06c9c27d8258c37d67b43b3ee60b8af276cfd78d65a00deb729fa4202c",
+      "id": "source-1a73873bcfbe5c1f15e23355",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13155180.1/PMC13155180.1.xml",
+      "policy": {
+        "attribution": "Sensory, Physical, and Functional Properties of Part‐Skim, Pasta Filata Mozzarella Made With or Without Lacticaseibacillus casei Adjunct Culture · PMC13155180 · 2026-12-27 · c8e66e06c9c27d8258c37d67b43b3ee60b8af276cfd78d65a00deb729fa4202c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sensory, Physical, and Functional Properties of Part‐Skim, Pasta Filata Mozzarella Made With or Without Lacticaseibacillus casei Adjunct Culture · PMC13155180 · 2026-12-27 · c8e66e06c9c27d8258c37d67b43b3ee60b8af276cfd78d65a00deb729fa4202c",
+      "url": ""
+    },
+    {
+      "edition": "PMC7815519 · 2026-12-27 · 194324f2dd99dd5b8db2af5573c45419123f1e3287e002e5adbacf8d05272af2",
+      "id": "source-cfedf85f6f1d571765dcd673",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7815519.1/PMC7815519.1.xml",
+      "policy": {
+        "attribution": "Heat Resistance of Listeria monocytogenes in Dairy Matrices Involved in Mozzarella di Bufala Campana PDO Cheese · PMC7815519 · 2026-12-27 · 194324f2dd99dd5b8db2af5573c45419123f1e3287e002e5adbacf8d05272af2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Heat Resistance of Listeria monocytogenes in Dairy Matrices Involved in Mozzarella di Bufala Campana PDO Cheese · PMC7815519 · 2026-12-27 · 194324f2dd99dd5b8db2af5573c45419123f1e3287e002e5adbacf8d05272af2",
+      "url": ""
+    },
+    {
+      "edition": "PMC8146313 · 2026-12-27 · 7a771f00191bf9ada5908d1c761f1366e449bb2f5f6e74795e1e413dc4180f28",
+      "id": "source-77f8c43f38c96af1bdb581a9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8146313.1/PMC8146313.1.xml",
+      "policy": {
+        "attribution": "Droplet Digital PCR (ddPCR) Analysis for the Detection and Quantification of Cow DNA in Buffalo Mozzarella Cheese · PMC8146313 · 2026-12-27 · 7a771f00191bf9ada5908d1c761f1366e449bb2f5f6e74795e1e413dc4180f28",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Droplet Digital PCR (ddPCR) Analysis for the Detection and Quantification of Cow DNA in Buffalo Mozzarella Cheese · PMC8146313 · 2026-12-27 · 7a771f00191bf9ada5908d1c761f1366e449bb2f5f6e74795e1e413dc4180f28",
+      "url": ""
+    }
+  ],
+  "title": "Mozzarella",
+  "type": "Article"
+}
