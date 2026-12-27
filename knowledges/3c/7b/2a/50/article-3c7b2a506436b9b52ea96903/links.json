@@ -1,0 +1,38 @@
+{
+  "texts": {
+    "2fabe18075f829e6dbb55fe9e4d1cded005e3be3adc74df8ca9cb919ead0cc94": [
+      [
+        477,
+        509,
+        "article-933e9996a6e12a6193563628"
+      ],
+      [
+        566,
+        591,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ],
+    "44bf9be3c52ae93d43b3b0a63d4950ef28ae3c299bea92916f869031d86f5709": [
+      [
+        1603,
+        1612,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "40d2c9f9a26967c1f3ed57d475d38064753ae356e1bf38c9cb9744b86f37f856": [
+      [
+        646,
+        649,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Traduction automatique",
+    "proper": false,
+    "forms": [
+      "Traduction automatique"
+    ]
+  }
+}
