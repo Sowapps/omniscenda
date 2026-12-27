@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "911a3c73485cbff0c93ec864470aafbfca90775edc0b782ef3ada1121d76452c": [
+      [
+        355,
+        358,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        820,
+        824,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "0c32ab0be34a85be509f3abacb09680cfc966da5c1866611230a431ee7e464ca": [
+      [
+        1217,
+        1224,
+        "article-f0e0da4f6a9e6bd9938fd14f"
+      ]
+    ]
+  },
+  "refused": {
+    "911a3c73485cbff0c93ec864470aafbfca90775edc0b782ef3ada1121d76452c": [
+      [
+        783,
+        786,
+        "article-0680bd7226500bf10be4fd9b"
+      ],
+      [
+        939,
+        942,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ],
+    "2ae3b930a594a2cab67a97762f1f26536950c45d899e825fa0829eae3ad002c8": [
+      [
+        160,
+        164,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "REST",
+    "proper": true,
+    "forms": [
+      "REST",
+      "Representational State Transfer"
+    ]
+  }
+}
