@@ -1,0 +1,44 @@
+{
+  "texts": {
+    "82fd47123aac36464322496eb657ca5ed23ddaf244be3ab6aa6685128a1993d0": [
+      [
+        220,
+        228,
+        "article-50b77b3927f8fbb03e027a6a"
+      ],
+      [
+        269,
+        272,
+        "article-1f0b3572741d6b68cb3b9036"
+      ]
+    ],
+    "d160ac4d6c6edadbc8c35047f463fedb9564a043ec8893b09e2922377c440584": [
+      [
+        479,
+        487,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "08903e307271a12def531c1cca9b159cfb2a25e9a1e524639c1bdc2cb43b312f": [
+      [
+        74,
+        77,
+        "article-63f70308db84119ac82b21f3"
+      ],
+      [
+        134,
+        137,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "RFC 1035 — Formats des messages et des enregistrements DNS",
+    "proper": true,
+    "forms": [
+      "RFC 1035 — Formats des messages et des enregistrements DNS",
+      "RFC 1035"
+    ]
+  }
+}
