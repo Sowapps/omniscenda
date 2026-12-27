@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Le dépistage est une démarche de santé publique, en médecine préventive, qui consiste à rechercher une maladie chez des personnes sans symptôme.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/prevention",
+  "alias": "depistage",
+  "filename": "article-d407a5255ae4cb03436d0469.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f65194129a0159c670d8e089f7305ece32fc9bf3f1d9f672e67fadbdce791853",
+    "layout.json": "9e7cd22c495ea399e68fb4548e4cf9bb44c251cb69f0b72527740e537a0909c5",
+    "links.json": "1fabb8c78d1e7334d66d93851b2337f9ccd59ce8db2da0ba6257e7421bc179df",
+    "record.json": "1cb3f5a4417d59684762947ef02b0b532e36811a643aae9e6278b8c11632bded"
+  }
+}

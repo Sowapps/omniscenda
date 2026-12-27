@@ -1,0 +1,200 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d407a5255ae4cb03436d0469",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le dépistage est une démarche de santé publique qui consiste à rechercher une maladie, ou parfois une lésion qui la précède, chez des personnes sans symptôme ou apparemment en bonne santé. Son but est d'agir plus tôt, lorsqu'une prise en charge précoce peut éviter des complications ou des décès. Il peut viser toute une population, comme les nouveau-nés, ou un groupe défini par son âge et son sexe, comme dans le cas du cancer du col de l'utérus. Un dépistage ne présente pas que des avantages : il peut alerter à tort, ou révéler une maladie qui ne se serait jamais manifestée. C'est pourquoi la Haute Autorité de santé (HAS), en France, demande de vérifier avant le lancement d'un programme que ses avantages l'emportent sur ses inconvénients.",
+  "leadRefs": [
+    "source-e4c984022b7438941da4399b",
+    "source-71bacc0b9923e95799c28a5f",
+    "source-ff3ce8a292797287331a97f6",
+    "source-65581c0d4328a9042cff0c40",
+    "source-5f5de3609cffab9f4297d0f7"
+  ],
+  "policy": {
+    "attribution": "Dépistage",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Dépister n'est pas diagnostiquer",
+      "refs": [
+        "source-e4c984022b7438941da4399b",
+        "source-65581c0d4328a9042cff0c40",
+        "source-71bacc0b9923e95799c28a5f"
+      ],
+      "text": "Le dépistage se distingue du diagnostic par les personnes auxquelles il s'adresse. Le diagnostic cherche en général à expliquer un symptôme ou une anomalie déjà repérée. Le dépistage, lui, est proposé à des personnes qui ne se plaignent de rien.\n\nUn résultat anormal ne suffit donc pas, en principe, à affirmer la maladie : il signale une possibilité que d'autres examens doivent confirmer ou écarter. Le dépistage des nouveau-nés en France suit cette logique. Selon la page que le ministère de la Santé lui consacre, mise à jour en 2026, il est possible, en cas de résultat anormal, de confirmer le diagnostic définitif dans un délai très court. Si la maladie est confirmée, le traitement adapté peut alors être mis en place très tôt après la naissance.\n\nLa cible n'est pas toujours la maladie installée. Certains examens recherchent aussi des lésions qui peuvent la précéder. C'est le cas du frottis du col de l'utérus, qui prélève des cellules, et de la coloscopie, qui explore le gros intestin avec une caméra. Trouver une telle lésion fait alors partie du résultat attendu, et non des fausses alertes."
+    },
+    {
+      "heading": "Ce que vaut un résultat",
+      "refs": [
+        "source-71bacc0b9923e95799c28a5f"
+      ],
+      "text": "Deux qualités décrivent un test. La sensibilité est sa capacité à être positif chez les personnes malades ; la spécificité, sa capacité à être négatif chez celles qui ne le sont pas. Un test imparfait produit donc des faux négatifs, c'est-à-dire des malades non repérés, et des faux positifs, c'est-à-dire des alertes chez des personnes qui n'ont pas la maladie recherchée.\n\nLa personne qui reçoit un résultat se pose une autre question : quelle est la probabilité qu'il soit juste ? Pour un résultat positif, cette probabilité s'appelle la valeur prédictive positive. Elle dépend du test, mais aussi de la fréquence de la maladie dans le groupe examiné. À qualités égales du test, plus la maladie est rare, plus la part de fausses alertes parmi les résultats positifs augmente. Un même test peut ainsi être instructif dans un groupe très exposé et l'être beaucoup moins dans la population générale.\n\nLa répétition compte également. La synthèse PDQ de l'Institut national du cancer des États-Unis situe entre 5 % et 10 % par examen le taux de faux positifs de deux tests courants : la mammographie, radiographie des seins, et le dosage sanguin de l'antigène prostatique spécifique (PSA), utilisé pour le cancer de la prostate. Elle précise que le risque cumulé est nettement plus élevé lorsque l'examen est renouvelé."
+    },
+    {
+      "heading": "Prouver un bénéfice",
+      "refs": [
+        "source-71bacc0b9923e95799c28a5f",
+        "source-b21ec66f5c336655ee7a42fa",
+        "source-dbd32c03efb669cde0ed7aff"
+      ],
+      "text": "Découvrir une maladie plus tôt ne prouve pas que l'on vive plus longtemps. Si le diagnostic est avancé sans que la date du décès change, la survie mesurée depuis le diagnostic s'allonge pourtant. Cette illusion est appelée biais d'avance au diagnostic. Une autre difficulté tient aux participants : ceux qui se font dépister ont souvent des comportements plus favorables à la santé que les autres, ce qui peut fausser la comparaison.\n\nLa preuve la plus solide vient d'essais où le hasard décide qui se voit proposer le dépistage, et où l'on compare ensuite les décès dus à la maladie. De tels essais sont longs et coûteux, et ils n'existent pas pour toutes les situations.\n\nUn essai britannique publié en 2021 dans The Lancet montre leur utilité. Il a réparti au hasard 202 638 femmes de la population générale entre deux formes de dépistage annuel du cancer de l'ovaire et une absence de dépistage. L'une des méthodes suivait un marqueur sanguin, le CA125, avec une échographie en second recours ; l'autre reposait sur l'échographie. Les résultats portent sur les cancers de l'ovaire et des trompes, conduits qui relient les ovaires à l'utérus. Dans le groupe suivi par le marqueur, les cancers découverts au stade I, le plus précoce, étaient plus fréquents de 47,2 % que sans dépistage, et ceux de stade IV, le plus avancé, moins fréquents de 24,5 %. Pour les stades III et IV réunis, la baisse n'était toutefois que de 10,2 %, un écart qui peut être dû au hasard. Après un suivi médian de plus de 16 ans, aucune des deux méthodes n'avait réduit de façon significative les décès par ces cancers. Les auteurs concluaient que ce dépistage ne pouvait pas être recommandé en population générale.\n\nCe résultat vaut pour ces méthodes et ces cancers. Il ne permet pas de conclure que les autres dépistages de cancers sont inefficaces, ni de chiffrer leur bénéfice, qui doit être établi pour chacun d'eux.\n\nPour le cancer colorectal, c'est-à-dire du côlon ou du rectum, un bénéfice a été démontré. Selon une fiche d'information de l'Organisation mondiale de la santé, le dépistage réduit à la fois le nombre de nouveaux cas et la mortalité. Il peut prévenir la maladie elle-même, car il permet de repérer et de retirer des lésions précancéreuses."
+    },
+    {
+      "heading": "Effets indésirables et surdiagnostic",
+      "refs": [
+        "source-71bacc0b9923e95799c28a5f"
+      ],
+      "text": "Les inconvénients ne se limitent pas au test lui-même. Une fausse alerte peut conduire à des examens plus lourds. Selon la synthèse PDQ de l'Institut national du cancer des États-Unis, les gestes invasifs de vérification, comme la biopsie de la prostate, c'est-à-dire le prélèvement de fragments de l'organe, comportent un risque de complications faible mais non négligeable.\n\nLe surdiagnostic est un problème différent du faux positif. La maladie est bien présente, mais elle n'aurait jamais donné de signe sans le dépistage. Sa découverte n'apporte alors aucun bénéfice à la personne, qui peut néanmoins subir les effets des examens et des traitements. D'après la même synthèse, il est en général plus fréquent chez les personnes âgées ou dont l'espérance de vie est limitée, car une lésion à croissance lente a moins de temps pour se manifester.\n\nLe cancer de la prostate en est l'exemple le plus parlant dans cette synthèse. Le surdiagnostic y est fréquent avec le dosage du PSA, et les traitements à visée curative peuvent causer une impuissance et une incontinence urinaire durables. La surveillance active, qui diffère le traitement tout en guettant une aggravation, est citée parmi les stratégies susceptibles d'atténuer une partie de ces dommages.\n\nLe surdiagnostic fausse aussi les statistiques. En ajoutant des cancers qui n'auraient pas tué, il améliore la survie apparente sans modifier la mortalité de la population."
+    },
+    {
+      "heading": "La décision de lancer un programme",
+      "refs": [
+        "source-e4c984022b7438941da4399b",
+        "source-71bacc0b9923e95799c28a5f"
+      ],
+      "text": "Un programme s'adresse à des personnes qui se sentent bien et n'ont rien demandé. L'exigence de preuve est donc posée avant son lancement. En France, un guide diffusé par la HAS est consacré à cette évaluation préalable. Il demande que les avantages dépassent les inconvénients et que ces derniers soient connus de deux publics : les décideurs, qui mettent en place le programme, et les citoyens, pour éclairer leur participation. La liste détaillée des critères à examiner relève de guides professionnels et n'est pas reproduite ici.\n\nDétecter davantage de cas ne suffit pas à justifier un programme. La synthèse PDQ de l'Institut national du cancer des États-Unis rappelle l'exemple du neuroblastome, un cancer de l'enfant, dépisté chez des nourrissons au Japon. Le programme a repéré dix fois plus de cas que dans les populations non dépistées, mais les études citées par cette synthèse n'ont pas montré de baisse de la mortalité due à ce cancer."
+    },
+    {
+      "heading": "Le dépistage à la naissance en France",
+      "refs": [
+        "source-65581c0d4328a9042cff0c40",
+        "source-ff3ce8a292797287331a97f6"
+      ],
+      "text": "Le programme national de dépistage néonatal existe depuis 1972. Il concerne tous les nouveau-nés du pays et recherche des maladies rares, sévères et le plus souvent génétiques. Selon un communiqué du ministère de la Santé de mai 2025, quelques gouttes de sang sont prélevées au talon ou à la main du nouveau-né entre 2 et 3 jours après la naissance. L'examen est gratuit et demande l'accord des parents. Plus de 676 000 nouveau-nés en ont bénéficié en 2023.\n\nLa phénylcétonurie illustre l'intérêt de la démarche. Dans cette maladie, un régime et un suivi commencés grâce au dépistage permettent d'éviter un handicap. L'existence d'un moyen d'agir avant les complications est ici déterminante.\n\nLe programme évolue. Il portait sur 5 maladies en 2018 et en couvre 16 depuis le 1er septembre 2025. Les ajouts s'appuient sur les avis de la HAS. À ces analyses de sang s'ajoute, depuis 2012, le dépistage de la surdité permanente. Des centres régionaux rattachés à des hôpitaux universitaires assurent les analyses, avec une coordination nationale confiée à un centre du CHU de Tours."
+    },
+    {
+      "heading": "Participation et inégalités : le col de l'utérus",
+      "refs": [
+        "source-5f5de3609cffab9f4297d0f7"
+      ],
+      "text": "L'effet d'un programme sur une population dépend aussi du nombre de personnes qui y participent. Le dépistage organisé du cancer du col de l'utérus en donne une mesure en France. D'après Santé publique France, le taux national de participation de la population cible était de 60,9 % en 2024. Ce taux est standardisé, c'est-à-dire ajusté pour permettre les comparaisons. Il avait gagné 9,7 points depuis 2017, mais restait sous les 70 % retenus comme seuil européen acceptable.\n\nCette moyenne masque de forts écarts. En France hexagonale, le taux allait de 45,7 % en Seine-Saint-Denis à 73,5 % dans les Hautes-Alpes. Parmi les départements et régions d'outre-mer, il était de 65,8 % à La Réunion et de 17,4 % à Mayotte. Ces chiffres décrivent des différences entre territoires ; ils n'en expliquent pas les causes.\n\nLa technique a changé en peu d'années. Le test HPV, qui recherche les papillomavirus humains, représentait 90,5 % des dépistages chez les femmes de 30 à 65 ans en 2024, contre 30,7 % en 2020. Par ailleurs, 8,8 % seulement des dépistages de 2024 relevaient du dépistage sur invitation, soit 4,3 points de moins qu'en 2023. Ce chiffre ne dit pas dans quel cadre les autres ont été réalisés.\n\nCes données portent uniquement sur le cancer du col de l'utérus. Les âges et les intervalles prévus en France pour les dépistages organisés du cancer du sein et du cancer colorectal ne sont pas précisés dans cet article."
+    },
+    {
+      "heading": "Les tests sanguins de plusieurs cancers",
+      "refs": [
+        "source-71bacc0b9923e95799c28a5f"
+      ],
+      "text": "Des tests cherchent à détecter de nombreux types de cancers à partir d'un seul échantillon de sang. Ils posent à nouveau les questions déjà rencontrées : fausses alertes, surdiagnostic et examens en cascade. Un résultat peut même signaler à juste titre un cancer, mais se tromper sur l'organe atteint.\n\nDans la version consultée de sa synthèse PDQ, non datée, l'Institut national du cancer des États-Unis indique qu'aucun essai randomisé évaluant l'effet de ces tests sur la mortalité n'avait été publié. Il signale aussi qu'aucun n'était autorisé par l'agence américaine du médicament, la FDA, alors que certains étaient déjà commercialisés comme tests mis au point et réalisés par un seul laboratoire. Il en conclut que leurs bénéfices et leurs dommages ne peuvent pas être établis sans essais mesurant la mortalité. Ce constat porte sur les États-Unis et peut évoluer avec de nouvelles études."
+    }
+  ],
+  "slug": "article-d407a5255ae4cb03436d0469",
+  "sources": [
+    {
+      "edition": "web-5a8daa9f2bd8f099 · 2026-12-27 · 8f66c1cc11fd2a0ed0b1e57370b9a498f4be47d4239aed880f69bdc7cd5a85c1",
+      "id": "source-e4c984022b7438941da4399b",
+      "locator": "https://www.has-sante.fr/jcms/c_433375/",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Comment évaluer a priori un programme de dépistage ? · web-5a8daa9f2bd8f099 · 2026-12-27 · 8f66c1cc11fd2a0ed0b1e57370b9a498f4be47d4239aed880f69bdc7cd5a85c1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Comment évaluer a priori un programme de dépistage ? · web-5a8daa9f2bd8f099 · 2026-12-27 · 8f66c1cc11fd2a0ed0b1e57370b9a498f4be47d4239aed880f69bdc7cd5a85c1",
+      "url": ""
+    },
+    {
+      "edition": "web-dd980a09cfaf0493 · 2026-12-27 · 9fe3b363bf63f4a009d7b1517ef88e06d21b910abb088f4bb0e2092c348a6ce0",
+      "id": "source-71bacc0b9923e95799c28a5f",
+      "locator": "https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq",
+      "policy": {
+        "attribution": "Cancer Screening Overview (PDQ®) - NCI · web-dd980a09cfaf0493 · 2026-12-27 · 9fe3b363bf63f4a009d7b1517ef88e06d21b910abb088f4bb0e2092c348a6ce0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cancer Screening Overview (PDQ®) - NCI · web-dd980a09cfaf0493 · 2026-12-27 · 9fe3b363bf63f4a009d7b1517ef88e06d21b910abb088f4bb0e2092c348a6ce0",
+      "url": ""
+    },
+    {
+      "edition": "web-77b7ec5241be3ad9 · 2026-12-27 · a9afcb3527330d46cccd5d74475535ae8ed0c82da9cb1764657f4257b9f59b98",
+      "id": "source-ff3ce8a292797287331a97f6",
+      "locator": "https://sante.gouv.fr/extension-du-depistage-neonatal-trois-nouvelles-maladies-sont-desormais-depistees-chez-tous-les-nouveau-nes-partir-du-1er-septembre-2025",
+      "policy": {
+        "attribution": "Extension du dépistage néonatal : trois nouvelles maladies sont désormais dépistées chez tous les nouveau-nés à partir du 1er septembre 2025 | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-77b7ec5241be3ad9 · 2026-12-27 · a9afcb3527330d46cccd5d74475535ae8ed0c82da9cb1764657f4257b9f59b98",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Extension du dépistage néonatal : trois nouvelles maladies sont désormais dépistées chez tous les nouveau-nés à partir du 1er septembre 2025 | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-77b7ec5241be3ad9 · 2026-12-27 · a9afcb3527330d46cccd5d74475535ae8ed0c82da9cb1764657f4257b9f59b98",
+      "url": ""
+    },
+    {
+      "edition": "web-8092989f09d6a6e9 · 2026-12-27 · 928621acc406774bb860ec90a0ec3a8a289e57d3f7bb6f1b369ccc2d9ce6c1bb",
+      "id": "source-65581c0d4328a9042cff0c40",
+      "locator": "https://sante.gouv.fr/programme-national-de-depistage-neonatal",
+      "policy": {
+        "attribution": "Programme national de dépistage néonatal | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-8092989f09d6a6e9 · 2026-12-27 · 928621acc406774bb860ec90a0ec3a8a289e57d3f7bb6f1b369ccc2d9ce6c1bb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Programme national de dépistage néonatal | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-8092989f09d6a6e9 · 2026-12-27 · 928621acc406774bb860ec90a0ec3a8a289e57d3f7bb6f1b369ccc2d9ce6c1bb",
+      "url": ""
+    },
+    {
+      "edition": "web-03df53b243596532 · 2026-12-27 · dc650ef73069b7895267e5d7970ecfe3b3fe5f3607aeeb07ca7178fc3d7ffc77",
+      "id": "source-5f5de3609cffab9f4297d0f7",
+      "locator": "https://www.santepubliquefrance.fr/cancers/cancer-du-col-de-luterus/bulletin-national/participation-au-programme-de-depistage-organise-du-cancer-du-col-de-luterus-annee-2024-et-evolution",
+      "policy": {
+        "attribution": "Participation au programme de dépistage organisé du cancer du col de l’utérus. Année 2024 et évolution depuis 2017. | Santé publique France · web-03df53b243596532 · 2026-12-27 · dc650ef73069b7895267e5d7970ecfe3b3fe5f3607aeeb07ca7178fc3d7ffc77",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Participation au programme de dépistage organisé du cancer du col de l’utérus. Année 2024 et évolution depuis 2017. | Santé publique France · web-03df53b243596532 · 2026-12-27 · dc650ef73069b7895267e5d7970ecfe3b3fe5f3607aeeb07ca7178fc3d7ffc77",
+      "url": ""
+    },
+    {
+      "edition": "PMC8192829 · 2026-12-27 · 6061801e5c5d9467c722b398cea482fc106483429736bccfa4f5f1671cc78b96",
+      "id": "source-b21ec66f5c336655ee7a42fa",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8192829.1/PMC8192829.1.xml",
+      "policy": {
+        "attribution": "Ovarian cancer population screening and mortality after long-term follow-up in the UK Collaborative Trial of Ovarian Cancer Screening (UKCTOCS): a randomised controlled trial · PMC8192829 · 2026-12-27 · 6061801e5c5d9467c722b398cea482fc106483429736bccfa4f5f1671cc78b96",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ovarian cancer population screening and mortality after long-term follow-up in the UK Collaborative Trial of Ovarian Cancer Screening (UKCTOCS): a randomised controlled trial · PMC8192829 · 2026-12-27 · 6061801e5c5d9467c722b398cea482fc106483429736bccfa4f5f1671cc78b96",
+      "url": ""
+    },
+    {
+      "edition": "web-e1b7cc4caaf412ae · 2026-12-27 · d434315e05e6c5425f858fc6d263b55d814c7a6ee7cbf3903fcbb59cc773906f",
+      "id": "source-dbd32c03efb669cde0ed7aff",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer",
+      "policy": {
+        "attribution": "Colorectal cancer · web-e1b7cc4caaf412ae · 2026-12-27 · d434315e05e6c5425f858fc6d263b55d814c7a6ee7cbf3903fcbb59cc773906f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Colorectal cancer · web-e1b7cc4caaf412ae · 2026-12-27 · d434315e05e6c5425f858fc6d263b55d814c7a6ee7cbf3903fcbb59cc773906f",
+      "url": ""
+    }
+  ],
+  "title": "Dépistage",
+  "type": "Article"
+}
