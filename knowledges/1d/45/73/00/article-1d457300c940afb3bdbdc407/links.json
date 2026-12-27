@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "f8d6f2019fc90a0910d68e199ff8f7840fa4c55930e5f15ec4b0551efb4dbb5f": [
+      [
+        403,
+        406,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "745b7f08648b7c615bd5b684e8558429a0aef557d3a3c1e02a3fd5859777cbdc": [
+      [
+        538,
+        543,
+        "article-3a30e7b01697bff36a735c69"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "XML",
+    "proper": true,
+    "forms": [
+      "XML",
+      "Extensible Markup Language",
+      "eXtensible Markup Language"
+    ]
+  }
+}
