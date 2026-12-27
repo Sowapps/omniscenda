@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "c33973013b908e5506aaac291e97bda35be33b31b85c71d8580ce1c7d9a4bfad": [
+      [
+        19,
+        33,
+        "article-ceb36e37055d67397e958628"
+      ]
+    ]
+  },
+  "refused": {
+    "5b413fc805e329f13c20cd202366685517f44386877a5ec69e8e229ae5dce610": [
+      [
+        725,
+        729,
+        "article-760fb3938308e95e5fd19d3d"
+      ]
+    ],
+    "1c1d7c79ddb55969a22ae7148454d8f982f7ec93548c8051c83d26e3ae387148": [
+      [
+        97,
+        111,
+        "article-ceb36e37055d67397e958628"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Discographie de Paul McCartney",
+    "proper": false,
+    "forms": [
+      "Discographie de Paul McCartney"
+    ]
+  }
+}
