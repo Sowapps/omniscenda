@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "4b71f1735379f1c27510ae0b96dc54117605ed8312559c18135b165baeb6692f": [
+      [
+        60,
+        85,
+        "article-f4895000f177729e710b434f"
+      ]
+    ],
+    "c4eab462bb919e21f1fa4551054ef56aaef132012f2069253c28782a5e6cf498": [
+      [
+        902,
+        926,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {
+    "d4c911e43346715690cacccc70b922e87afefdf6b8d74e15e6566c19a140808f": [
+      [
+        450,
+        458,
+        "article-0cf85dffe244a90a5fd609c5"
+      ],
+      [
+        634,
+        642,
+        "article-0cf85dffe244a90a5fd609c5"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Validation croisée",
+    "proper": false,
+    "forms": [
+      "Validation croisée",
+      "validations croisées"
+    ]
+  }
+}
