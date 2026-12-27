@@ -15,11 +15,14 @@
   "id": "article-193c00f45532401b6857855a",
   "kind": "subject",
   "lang": "fr",
-  "lead": "La RFC 8259 définit la syntaxe de JSON, un format textuel d’échange de données indépendant du langage de programmation. Cette édition remplace la RFC 7159, corrige des erreurs et précise les conditions d’interopérabilité. Le numéro d’une RFC désigne un document précis, dont le texte reste inchangé après publication : les révisions paraissent dans de nouvelles RFC.",
+  "lead": "La RFC 8259 définit la syntaxe de JSON, un format textuel d’échange de données indépendant du langage de programmation. Cette édition remplace la RFC 7159, corrige des erreurs et précise les conditions d’interopérabilité. Le numéro d’une RFC désigne un document précis, dont le texte reste inchangé après publication : les révisions paraissent dans de nouvelles RFC. Son nom abrège JavaScript Object Notation, car sa syntaxe dérive de la manière dont JavaScript écrit les objets. Le format a été mis en avant à partir de 2001 par le développeur Douglas Crockford qui, selon le site Two-Bit History, en a publié la grammaire en ligne en 2002. Il est aussi décrit par une norme parallèle, ECMA-404, conçue pour définir la même syntaxe que la RFC.",
   "leadRefs": [
     "source-480a85d515745bf72889e9b8",
     "source-ab067dc8a3c4c255799669b7",
-    "source-51f72e9b44dc5562d12d4c9a"
+    "source-51f72e9b44dc5562d12d4c9a",
+    "source-4a1aa7302942e9cd04cd188d",
+    "source-2f7955bfc2a012cdcfe51086",
+    "source-e66185d3137544c1721bc0ad"
   ],
   "policy": {
     "attribution": "RFC 8259 Format d’échange de données JSON",
@@ -31,7 +34,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 3,
+  "revision": 4,
   "sections": [
     {
       "heading": "Une valeur au niveau racine",
@@ -96,6 +99,51 @@
         "source-fb11aa1c1278cb3dabeb0865"
       ],
       "text": "La grammaire de JSON décrit les textes valides. Le rapport normatif entre la RFC et la spécification Ecma n’est pas établi dans ce complément. Les conditions d’emploi du type de média enregistré pour JSON n’y sont pas précisées non plus."
+    },
+    {
+      "heading": "Norme jumelle et type de média",
+      "refs": [
+        "source-2f7955bfc2a012cdcfe51086",
+        "source-af92652cdb1d87dd172d7c79",
+        "source-4a1aa7302942e9cd04cd188d"
+      ],
+      "text": "Le texte de la RFC 8259 et celui de la norme ECMA-404 permettent de préciser ces deux points. ECMA-404 est publiée par Ecma International, l’organisation qui publie aussi la norme du langage JavaScript, appelé ECMAScript dans ce cadre. Elle se limite à la syntaxe et laisse aux applications le soin de s’accorder sur le sens des données. La RFC, publiée par l’IETF, un organisme de normalisation d’Internet, y ajoute des recommandations pour que les logiciels se comprennent. Ainsi, ECMA-404 n’exige pas que les noms d’un objet soient uniques, alors que la RFC déconseille plusieurs pratiques que l’autre norme admet.\n\nChacun des deux documents cite l’autre comme référence normative. La RFC précise toutefois que ce mot n’a pas ici son sens habituel : il n’est pas nécessaire de consulter ECMA-404 pour la comprendre. La mention souligne que les deux textes définissent de la même façon ce qu’est un texte JSON. ECMA-404 indique que les deux organismes corrigeront ensemble toute divergence. Les restrictions supplémentaires de la RFC ne s’imposent pas pour autant à qui applique seulement ECMA-404.\n\nLe type de média, étiquette qui signale la nature d’un contenu transmis, est application/json. Il a été enregistré par la RFC 4627, qui a décrit JSON avant la RFC 7159. Pour un texte envoyé sur un réseau, la RFC 8259 interdit d’ajouter au début une marque d’ordre des octets, le caractère U+FEFF. Un logiciel qui en reçoit une peut l’ignorer au lieu de signaler une erreur."
+    },
+    {
+      "heading": "Naissance et diffusion du format",
+      "refs": [
+        "source-b5574d5bd00df9c6809238d7",
+        "source-e66185d3137544c1721bc0ad",
+        "source-2f7955bfc2a012cdcfe51086"
+      ],
+      "text": "Douglas Crockford ne se présente pas comme l’inventeur de JSON. Dans un billet repris par le site No Fluff Just Stuff, il dit l’avoir découvert au printemps 2001, puis lui avoir donné un nom et en avoir montré l’utilité. Il reconnaît que d’autres développeurs s’en servaient en 2000 et mentionne un usage comparable, attribué à Slava Galperin chez Netscape, en juin 1996.\n\nSelon un article du site Two-Bit History, le premier message JSON a été envoyé en avril 2001 par Crockford et Chip Morningstar, cofondateurs de la société State Software. L’article précise que ce message était du simple JavaScript et que Crockford ne prétend pas avoir été le premier à employer ce procédé. Les deux hommes cherchaient à transmettre des données à une page web déjà chargée, par une méthode qui fonctionne dans plusieurs navigateurs. Leur message employait comme nom le mot do, que JavaScript réserve à son propre usage, ce qui a posé problème à l’interpréteur. D’après cet article, c’est pour écarter cette difficulté que Crockford a imposé les guillemets autour de tous les noms.\n\nLe même article rapporte que des clients hésitaient à adopter une technique dépourvue de spécification officielle. Crockford a donc décidé d’en écrire une. Toujours selon cet article, il a publié la grammaire en 2002 sur le site JSON.org, avec un exemple d’analyseur, c’est-à-dire de programme qui lit le format. La norme ECMA-404 indique pour sa part que JSON a été présenté au public pour la première fois sur ce site en 2001. Ces deux récits ne permettent pas d’établir avec certitude l’année de mise en ligne.\n\nD’autres développeurs ont ensuite proposé des analyseurs pour de nombreux langages. L’intérêt pour AJAX, technique par laquelle une page web échange des données après son chargement, a ensuite fortement accru la popularité du format. Le récit de Two-Bit History s’appuie notamment sur les propos de Crockford lui-même."
+    },
+    {
+      "heading": "Différences avec XML",
+      "refs": [
+        "source-e66185d3137544c1721bc0ad",
+        "source-2f7955bfc2a012cdcfe51086",
+        "source-4a1aa7302942e9cd04cd188d"
+      ],
+      "text": "JSON a remplacé XML dans de nombreuses applications. XML est un langage de balisage : des balises ouvrantes et fermantes encadrent les contenus. L’article de Two-Bit History rappelle qu’il a d’abord été conçu pour des documents, même s’il a aussi servi à échanger des données. Il permet par exemple d’entourer de balises quelques mots au milieu d’une phrase. JSON n’a pas d’équivalent direct de ce contenu mixte, mais sa structure peut être plus simple : elle repose sur des objets et des tableaux, proches des outils ordinaires des programmeurs.\n\nToujours selon cet article, la répétition des balises peut rendre un document XML bien plus volumineux que son équivalent JSON lorsqu’il n’est pas compressé. L’auteur présente en revanche comme une simple intuition l’idée que XML aurait surtout rebuté par sa complexité. Ces arguments expliquent une préférence ; ils ne prouvent pas que JSON convienne à tous les usages.\n\nLa norme ECMA-404 signale d’ailleurs deux limites. JSON n’est pas indiqué pour les applications qui ont besoin de données binaires, c’est-à-dire de données brutes qui ne sont pas du texte. Il ne peut pas non plus représenter directement des données qui se renvoient les unes aux autres en boucle."
+    },
+    {
+      "heading": "Risques de sécurité à la lecture",
+      "refs": [
+        "source-4a1aa7302942e9cd04cd188d",
+        "source-2f7955bfc2a012cdcfe51086",
+        "source-a4d5b6bac046f7417c08f664"
+      ],
+      "text": "La RFC 8259 met en garde contre l’emploi de la fonction eval de JavaScript pour lire du JSON. Cette fonction exécute le texte reçu comme du code. Un texte JSON valide ne contient ni affectation ni appel de fonction, mais un texte malveillant présenté comme du JSON peut en contenir. La RFC y voit en général un risque inacceptable et étend cette mise en garde aux fonctions semblables d’autres langages. À l’inverse, un analyseur conforme à ECMA-404 ne devrait accepter aucun texte qui s’écarte de la syntaxe.\n\nUn texte à la syntaxe correcte peut lui aussi poser problème lorsque plusieurs logiciels le lisent tour à tour. Une étude publiée par la société de sécurité Bishop Fox a examiné 49 analyseurs et décrit des scénarios d’attaque fondés sur leurs divergences. Dans l’un d’eux, une commande contient deux fois le nom qui désigne la quantité. Le service du panier retient la dernière valeur, positive, et valide la commande. Le service de paiement retient la première, négative, et s’en sert pour calculer le total. Le contrôle effectué par le premier service ne protège donc pas le second.\n\nIl s’agit de démonstrations préparées par l’auteur de l’étude. Elles montrent que le risque existe, sans indiquer à quelle fréquence il se réalise dans des services réels."
+    },
+    {
+      "heading": "Un profil plus strict pour les protocoles",
+      "refs": [
+        "source-af92652cdb1d87dd172d7c79",
+        "source-2f7955bfc2a012cdcfe51086",
+        "source-4a1aa7302942e9cd04cd188d"
+      ],
+      "text": "Un profil reprend un format existant et en restreint les usages permis. C’est le rôle d’I-JSON, défini par la RFC 7493. Dans un billet de décembre 2017, Tim Bray, responsable de la rédaction de la RFC 8259, explique que ce profil conserve la syntaxe de JSON, mais écarte des choix autorisés qui peuvent perturber un protocole. Il en donne deux exemples : un encodage autre qu’UTF-8 et la répétition d’un nom dans un même objet. Sur le premier point, la RFC 8259 impose déjà UTF-8 pour les échanges entre systèmes qui ne font pas partie d’un écosystème fermé.\n\nBray recommande I-JSON, plutôt que la RFC 8259, comme fondement d’une interface web entre logiciels ou d’un autre protocole d’Internet. Pour comprendre la syntaxe, il renvoie plutôt à la présentation de Crockford sur JSON.org. Il s’agit de son avis personnel, et non d’une obligation énoncée par la RFC 8259. Le profil réduit les ambiguïtés de lecture, mais les applications doivent toujours convenir de ce que signifient les données échangées."
     }
   ],
   "slug": "article-193c00f45532401b6857855a",
@@ -189,6 +237,96 @@
       },
       "title": "Mozilla · web-8f8659e47c027d9b · 2026-12-26 · 8256f6d942f22c91e442e9ce96f9537d3b86ddbad82f4b8fd100db93d3289dcd",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+    },
+    {
+      "edition": "web-a414742d38016a5a · 2026-12-27 · f8898276a44e5a59f7e3d66715917b2855f81c042fed40cac48b70c244517f2e",
+      "id": "source-4a1aa7302942e9cd04cd188d",
+      "locator": "https://www.greenbytes.de/tech/specs/rfc8259.html",
+      "policy": {
+        "attribution": "RFC 8259 - The JavaScript Object Notation (JSON) Data Interchange Format · web-a414742d38016a5a · 2026-12-27 · f8898276a44e5a59f7e3d66715917b2855f81c042fed40cac48b70c244517f2e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 8259 - The JavaScript Object Notation (JSON) Data Interchange Format · web-a414742d38016a5a · 2026-12-27 · f8898276a44e5a59f7e3d66715917b2855f81c042fed40cac48b70c244517f2e",
+      "url": "https://www.greenbytes.de/tech/specs/rfc8259.html"
+    },
+    {
+      "edition": "web-1b105c12b6b9fb33 · 2026-12-27 · 5a526ea87e38171754dfaea17194f7d0d5c982cdb98fa3aeb893f75bab44dee4",
+      "id": "source-2f7955bfc2a012cdcfe51086",
+      "locator": "https://tc39.es/ecma404/",
+      "policy": {
+        "attribution": "The JSON Data Interchange Syntax · web-1b105c12b6b9fb33 · 2026-12-27 · 5a526ea87e38171754dfaea17194f7d0d5c982cdb98fa3aeb893f75bab44dee4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The JSON Data Interchange Syntax · web-1b105c12b6b9fb33 · 2026-12-27 · 5a526ea87e38171754dfaea17194f7d0d5c982cdb98fa3aeb893f75bab44dee4",
+      "url": "https://tc39.es/ecma404/"
+    },
+    {
+      "edition": "web-187f6b1362136936 · 2026-12-27 · 0375e3b3d664f4f022e04bddf59e3c49567b7cb0869bfd4b870dd8e2495b6e81",
+      "id": "source-e66185d3137544c1721bc0ad",
+      "locator": "https://twobithistory.org/2017/09/21/the-rise-and-rise-of-json.html",
+      "policy": {
+        "attribution": "The Rise and Rise of JSON · web-187f6b1362136936 · 2026-12-27 · 0375e3b3d664f4f022e04bddf59e3c49567b7cb0869bfd4b870dd8e2495b6e81",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Rise and Rise of JSON · web-187f6b1362136936 · 2026-12-27 · 0375e3b3d664f4f022e04bddf59e3c49567b7cb0869bfd4b870dd8e2495b6e81",
+      "url": "https://twobithistory.org/2017/09/21/the-rise-and-rise-of-json.html"
+    },
+    {
+      "edition": "web-38baeebdcbae332f · 2026-12-27 · 4723364ed6c3c37b359e7a46683d7009e9775db793e3ef0327133c65bcedc6b4",
+      "id": "source-af92652cdb1d87dd172d7c79",
+      "locator": "https://www.tbray.org/ongoing/When/201x/2017/12/14/RFC-8259-STD-90",
+      "policy": {
+        "attribution": "ongoing by Tim Bray · The Last JSON Spec · web-38baeebdcbae332f · 2026-12-27 · 4723364ed6c3c37b359e7a46683d7009e9775db793e3ef0327133c65bcedc6b4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ongoing by Tim Bray · The Last JSON Spec · web-38baeebdcbae332f · 2026-12-27 · 4723364ed6c3c37b359e7a46683d7009e9775db793e3ef0327133c65bcedc6b4",
+      "url": "https://www.tbray.org/ongoing/When/201x/2017/12/14/RFC-8259-STD-90"
+    },
+    {
+      "edition": "web-df79f88e7494fe40 · 2026-12-27 · 42ecada783708368a1b01c471ec14ecacec5ba83f47a4fa42109e742b96e24d6",
+      "id": "source-b5574d5bd00df9c6809238d7",
+      "locator": "https://nofluffjuststuff.com/blog/douglas_crockford/2008/01/the_discovery_of_json",
+      "policy": {
+        "attribution": "The Discovery of JSON - No Fluff Just Stuff · web-df79f88e7494fe40 · 2026-12-27 · 42ecada783708368a1b01c471ec14ecacec5ba83f47a4fa42109e742b96e24d6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Discovery of JSON - No Fluff Just Stuff · web-df79f88e7494fe40 · 2026-12-27 · 42ecada783708368a1b01c471ec14ecacec5ba83f47a4fa42109e742b96e24d6",
+      "url": "https://nofluffjuststuff.com/blog/douglas_crockford/2008/01/the_discovery_of_json"
+    },
+    {
+      "edition": "web-f21f69fda83b34a1 · 2026-12-27 · 81daaf900b1e4f2bbfe8a9a3d06d6497a396cd30a3439aec1a545984651a8abd",
+      "id": "source-a4d5b6bac046f7417c08f664",
+      "locator": "https://bishopfox.com/blog/json-interoperability-vulnerabilities",
+      "policy": {
+        "attribution": "An Exploration & Remediation of JSON Interoperability… | Bishop Fox · web-f21f69fda83b34a1 · 2026-12-27 · 81daaf900b1e4f2bbfe8a9a3d06d6497a396cd30a3439aec1a545984651a8abd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "An Exploration & Remediation of JSON Interoperability… | Bishop Fox · web-f21f69fda83b34a1 · 2026-12-27 · 81daaf900b1e4f2bbfe8a9a3d06d6497a396cd30a3439aec1a545984651a8abd",
+      "url": "https://bishopfox.com/blog/json-interoperability-vulnerabilities"
     }
   ],
   "title": "RFC 8259 Format d’échange de données JSON",

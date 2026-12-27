@@ -1,23 +1,24 @@
 {
+  "clinical": false,
   "format": 1,
   "origin": "forge",
-  "revision": 3,
+  "revision": 4,
   "group": "informatique/rfc",
   "alias": "rfc-8259-format-d-echange-de-donnees-json",
   "filename": "rfc-8259-format-d-echange-de-donnees-json.json",
   "order": [
     "article",
-    "history",
-    "versions"
+    "versions",
+    "history"
   ],
-  "status": "to-complete",
+  "status": "published",
   "files": {
-    "history.json": "0ff256769969c9b5e254c78fb104a53ae5fa9d8032552bda6a45e88d6b399816",
-    "layout.json": "91b6ca0003f67b662660f3beef0cf47cffba8f4abc093859d707fa6f8ffe959e",
-    "links.json": "478421fd10179d57e41e396bdb19f61d834ab71207ede1c40902bd5ab9b85b17",
-    "record.json": "f047923673efd3d3a0d81a9dcb87d6435ba3e837b1df5cc5f29d157b32879b18",
+    "history.json": "dcb131517f5a95bac06f4fabcfaa48f19a1ac3206d2fcc428a462249e96f9cc2",
+    "layout.json": "ce1c55a175897581f0f057c66014129b4a2392a1931985d243671c00ab474106",
+    "links.json": "4d0d82603ef592138b4a2fa513026ae15551b43677712a932d95df1ef85d622c",
+    "record.json": "a03890ee54c0e92e1d3c4f3342a90c9907837bf2271f67872f2a18c7b8cab5dc",
     "revisions/1/record.json": "f13ad30542efe88f915b7b02f2e89dc93964a094b24a9ca076d5debd901b6d41",
-    "revisions/2/record.json": "00bf6db0db7afb15f70598a609c0d0f39f48d4a33e5e18a10789f1d89e2194ac"
-  },
-  "reason": "short"
+    "revisions/2/record.json": "00bf6db0db7afb15f70598a609c0d0f39f48d4a33e5e18a10789f1d89e2194ac",
+    "revisions/3/record.json": "f047923673efd3d3a0d81a9dcb87d6435ba3e837b1df5cc5f29d157b32879b18"
+  }
 }
