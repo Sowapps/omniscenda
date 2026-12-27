@@ -1,0 +1,60 @@
+{
+  "texts": {
+    "5d5710c16084216bea6a4b26b8137e301cc7f23bf93ac16f53e6f3631cde5125": [
+      [
+        141,
+        155,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        506,
+        514,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "09f1e975e466b73095dca674fc53d951a41ba67a259c23a1b4c6b5a13b4c4e90": [
+      [
+        229,
+        232,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ],
+      [
+        399,
+        403,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ],
+    "1a36f87847d287264709a719512ae175a11222a2146dd8a88b264a70df83428b": [
+      [
+        1024,
+        1027,
+        "article-63f70308db84119ac82b21f3"
+      ]
+    ],
+    "1413aac93a4a9db8e1432f95f6b6963cdc2ad1e03ede1c870ae5c72a3d13062a": [
+      [
+        364,
+        369,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ]
+  },
+  "refused": {
+    "09f1e975e466b73095dca674fc53d951a41ba67a259c23a1b4c6b5a13b4c4e90": [
+      [
+        108,
+        122,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "HTTP",
+    "proper": true,
+    "forms": [
+      "HTTP",
+      "Hypertext Transfer Protocol",
+      "protocole HTTP"
+    ]
+  }
+}
