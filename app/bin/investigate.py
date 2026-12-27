@@ -304,6 +304,9 @@ def dispatch(args, home, commission, single_creation, budget, replacement, incid
 
 
 if __name__ == "__main__":
+    import signal
+    # A stop closes the model client, which runs in its own session, before this process ends.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit("Stopped."))
     try:
         main()
     except (RuntimeError, Problem, ValueError, OSError) as exc:

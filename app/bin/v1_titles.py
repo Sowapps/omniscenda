@@ -4,6 +4,7 @@ The schedule belongs to the project. Whoever holds the operation sees and drives
 """
 import json
 import re
+import unicodedata
 
 from v1_core import identifier, new_id, require
 
@@ -13,6 +14,11 @@ OPEN = ("queued", "running")
 LIMIT = 24            # Titles in one request.
 HORIZON = 366 * 86400
 SILENT = 300          # Seconds without a sign of the service.
+
+
+def plain(title):
+    """The same subject whatever its apostrophes, capitals or spaces."""
+    return " ".join(unicodedata.normalize("NFKC", title).replace("’", "'").casefold().split())
 
 
 def view(row):
@@ -35,11 +41,12 @@ def titles(data):
     require(isinstance(rows, list) and 0 < len(rows) <= LIMIT and all(isinstance(t, str) for t in rows), f"Give 1 to {LIMIT} titles.")
     rows = [" ".join(t.split()) for t in rows]
     require(all(0 < len(t) <= 200 and t.isprintable() for t in rows), "Give titles of 200 characters at most.")
-    require(len({t.casefold() for t in rows}) == len(rows), "The same title appears twice.")
+    require(len({plain(t) for t in rows}) == len(rows), "The same title appears twice.")
     return rows
 
 
 def handle(ctx, data):
+    require(ctx.domain == "general", "New knowledges are acquired in the general domain.")
     if ctx.op == "K01":
         rows = [view(row) for _, row in ctx.scan(KIND)]
         rows.sort(key=lambda row: (row["status"] not in OPEN, row["at"] if row["status"] in OPEN else -row["updated"]))
@@ -48,8 +55,8 @@ def handle(ctx, data):
         at = data.get("at", ctx.now)
         require(type(at) is int and ctx.now - 300 <= at <= ctx.now + HORIZON, "Choose a time within a year.")
         wanted = titles(data)
-        busy = {row["title"].casefold() for _, row in ctx.scan(KIND) if row["status"] in OPEN}
-        again = [title for title in wanted if title.casefold() in busy]
+        busy = {plain(row["title"]) for _, row in ctx.scan(KIND) if row["status"] in OPEN}
+        again = [title for title in wanted if plain(title) in busy]
         require(not again, "Already waiting: " + ", ".join(again[:3]), 409)
         return dict(items=[view(ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=at))) for title in wanted], service=service(ctx))
     require(ctx.op == "K03", "Unknown operation.", 404)

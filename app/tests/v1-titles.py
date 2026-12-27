@@ -48,7 +48,7 @@ class Titles(unittest.TestCase):
         key.chmod(0o600)
         with closing(connect(self.home)):
             pass
-        self.count = 0
+        self.count, self.state = 0, dict(knowledges=3)
         for name, key, actions in (("supervisor", SUPERVISOR, ["K01", "K02", "K03"]), ("reader", READER, ["K01"])):
             row = self.call("O03", FOUNDER, kind="agent", supervisor=True, identityRef=name, fingerprint=fingerprint(key))
             self.call("O07", FOUNDER, principal=row["id"], actions=actions, ceiling=10, expires=int(time.time()) + 3600)
@@ -60,7 +60,7 @@ class Titles(unittest.TestCase):
 
     def service(self, **options):
         trade = unittest.mock.Mock(remote="", folder=self.root / "knowledge", origin="production")
-        trade.status.return_value = dict(knowledges=3)
+        trade.status.side_effect = lambda **fields: self.state.update(fields) or dict(self.state)
         options.setdefault("probe", lambda: dict(available=True, blockers=[]))
         made = knowledge_service.Service(self.home, exchange=trade, **options)
         made.say = lambda text: None
@@ -98,21 +98,21 @@ class Titles(unittest.TestCase):
             return dict(article="article-" + "a" * 24, seconds=420, tokens=400000)
 
         service = self.service(acquire=acquire, clock=lambda: clock[0])
-        while service.step():
+        while service.step_write():
             pass
         self.assertEqual(sorted(done), ["Enzyme", "Levure"])
         rows = {row["title"]: row for row in self.call("K01", FOUNDER)["items"]}
         self.assertEqual({t: r["status"] for t, r in rows.items()}, {"Levure": "delivered", "Enzyme": "refused", "Plus tard": "queued"})
         self.assertNotIn("/srv", rows["Enzyme"]["reason"])
         clock[0] += 3001
-        self.assertTrue(service.step())
+        self.assertTrue(service.step_write())
         self.assertEqual(done[-1], "Plus tard")
 
     def test_without_the_model_nothing_starts_and_the_page_says_so(self):
         self.call("K02", FOUNDER, title="Levure")
         self.assertFalse(self.call("K01", FOUNDER)["service"]["running"])
         service = self.service(acquire=lambda row: self.fail("started"), probe=lambda: dict(available=False, blockers=["claude_native_login_required"]))
-        self.assertFalse(service.step())
+        self.assertFalse(service.step_write())
         data = self.call("K01", FOUNDER)
         self.assertEqual((data["service"]["running"], data["service"]["model"], data["items"][0]["status"]), (True, False, "queued"))
 
@@ -123,10 +123,10 @@ class Titles(unittest.TestCase):
             raise KeyboardInterrupt
 
         with self.assertRaises(KeyboardInterrupt):
-            self.service(acquire=cut).step()
+            self.service(acquire=cut).step_write()
         started = next(row["title"] for row in self.call("K01", FOUNDER)["items"] if row["status"] == "running")
         again = []
-        self.service(acquire=lambda row: again.append(row["title"]) or dict(article="a", seconds=1, tokens=1)).step()
+        self.service(acquire=lambda row: again.append(row["title"]) or dict(article="a", seconds=1, tokens=1)).step_write()
         self.assertEqual(again, [started])
 
     def test_a_stop_asked_before_a_restart_is_not_forgotten(self):
@@ -136,10 +136,10 @@ class Titles(unittest.TestCase):
             raise KeyboardInterrupt
 
         with self.assertRaises(KeyboardInterrupt):
-            self.service(acquire=cut).step()
+            self.service(acquire=cut).step_write()
         row = self.call("K01", FOUNDER)["items"][0]
         self.call("K03", FOUNDER, id=row["id"], revision=row["revision"])
-        self.service(acquire=lambda row: self.fail("started again")).step()
+        self.service(acquire=lambda row: self.fail("started again")).step_write()
         self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "stopped")
 
     def test_a_quota_reached_during_a_text_keeps_the_title_waiting(self):
@@ -149,7 +149,7 @@ class Titles(unittest.TestCase):
         def acquire(row):
             raise exchange.Refused("the first draft was interrupted (rate limit)")
 
-        self.assertFalse(self.service(acquire=acquire, probe=lambda: answers.pop(0)).step())
+        self.assertFalse(self.service(acquire=acquire, probe=lambda: answers.pop(0)).step_write())
         self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
 
     def test_a_sign_of_life_adds_nothing_to_the_store(self):
@@ -158,7 +158,7 @@ class Titles(unittest.TestCase):
                 return [db.execute(f"SELECT count(*) FROM {name}").fetchone()[0] for name in ("records", "history", "audit")]
 
         service = self.service()
-        service.step()
+        service.step_write()
         before = size()
         for _ in range(20):
             service.pulse()
@@ -182,9 +182,135 @@ class Titles(unittest.TestCase):
         service = self.service()
         service.exchange.remote = "somewhere"
         service.exchange.receive.side_effect = exchange.Refused("git ls-remote: TimeoutExpired")
+        service.exchange.waiting.return_value = {}
+        self.assertFalse(service.step_exchange())
+        self.assertIn("TimeoutExpired", self.state["problem"])
+        service.step_exchange()
+        self.assertEqual(service.exchange.receive.call_count, 1)  # Not again before its hour.
+
+    def test_a_batch_leaves_when_nothing_else_is_scheduled(self):
+        service = self.service()
+        service.exchange.remote = "somewhere"
+        service.exchange.waiting.return_value = {"article-a": 1}
         service.exchange.due.return_value = False
-        self.assertFalse(service.step())
-        self.assertTrue(self.call("K01", FOUNDER)["service"]["running"])
+        self.call("K02", FOUNDER, title="Levure")
+        service.step_exchange()
+        service.exchange.send.assert_not_called()
+        row = self.call("K01", FOUNDER)["items"][0]
+        self.call("K03", FOUNDER, id=row["id"], revision=row["revision"])
+        service.step_exchange()
+        service.exchange.send.assert_called_once()
+
+    def test_a_silent_writer_goes_on_and_its_answer_is_read(self):
+        real = sp.Popen
+
+        def silent(command, **options):
+            return real([sys.executable, "-c", "import time; time.sleep(1); print('ACQUIRED {\"article\": \"a\", \"seconds\": 1, \"tokens\": 2}')"], **options)
+
+        row = self.call("K02", FOUNDER, title="Levure")["items"][0]
+        service = self.service()
+        nap = time.sleep
+        with patch.object(knowledge_service.sp, "Popen", silent), patch.object(knowledge_service.time, "sleep", lambda seconds: nap(0.2)):
+            self.assertEqual(service.start(row)["article"], "a")
+
+    def test_a_stop_reaches_what_the_writer_started_in_another_session(self):
+        real, seen = sp.Popen, self.root / "client.pid"
+        # The writer dies at once and leaves a client in its own session, as a killed study would.
+        code = ("import subprocess, sys, time; p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True); "
+                f"open({str(seen)!r}, 'w').write(str(p.pid)); time.sleep(60)")
+
+        def nested(command, **options):
+            return real([sys.executable, "-c", code], **options)
+
+        row = self.call("K02", FOUNDER, title="Levure")["items"][0]
+        service, nap = self.service(), time.sleep
+        running = service.claim(row["id"])
+
+        def wait(seconds):
+            nap(0.2)
+            if seen.exists() and seen.read_text() and not running.get("asked"):
+                running["asked"] = True
+                self.call("K03", FOUNDER, id=running["id"], revision=running["revision"])
+
+        with patch.object(knowledge_service.sp, "Popen", nested), patch.object(knowledge_service.time, "sleep", wait):
+            self.assertEqual(service.start(running), dict(stopped=True))
+        pid = int(seen.read_text())
+        for _ in range(50):
+            stat = Path(f"/proc/{pid}/stat")
+            if not stat.exists() or stat.read_text().rpartition(")")[2].split()[0] == "Z":
+                break
+            nap(0.1)
+        else:
+            self.fail("the client is still at work")
+
+    def test_a_stop_during_the_checks_starts_nothing(self):
+        self.call("K02", FOUNDER, title="Levure")
+        row = self.call("K01", FOUNDER)["items"][0]
+        service = self.service(acquire=lambda row: self.fail("started"))
+        service.refresh = lambda: self.call("K03", FOUNDER, id=row["id"], revision=row["revision"])
+        service.step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "stopped")
+
+    def test_two_services_never_take_the_same_title(self):
+        self.call("K02", FOUNDER, title="Levure")
+        first, second = self.service(), self.service()
+        with first.alone("write"), self.assertRaises(SystemExit):
+            with second.alone("write"):
+                pass
+        row = first.claim(self.call("K01", FOUNDER)["items"][0]["id"])
+        second.close(row["id"], status="refused", reason="not mine")
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "running")
+
+    def test_a_store_held_by_the_site_is_waited_for(self):
+        import sqlite3
+        import threading
+        self.call("K02", FOUNDER, title="Levure")
+        busy = sqlite3.connect(self.home / "application.sqlite", isolation_level=None, check_same_thread=False)
+        self.addCleanup(busy.close)
+        busy.execute("BEGIN IMMEDIATE")
+        threading.Timer(1.5, lambda: busy.execute("ROLLBACK")).start()
+        self.assertIsNotNone(self.service().claim(self.call("K01", FOUNDER)["items"][0]["id"]))
+
+    def test_the_writer_never_sees_the_key(self):
+        seen = {}
+        real = sp.Popen
+
+        def spy(command, **options):
+            seen.update(options["env"])
+            return real([sys.executable, "-c", "print('no')"], **options)
+
+        with patch.dict(os.environ, OS_KNOWLEDGE_KEY="/run/key", OS_KNOWLEDGE_REMOTE="git@example.invalid:x"), patch.object(knowledge_service.sp, "Popen", spy):
+            with self.assertRaises(exchange.Refused):
+                self.service().start(self.call("K02", FOUNDER, title="Levure")["items"][0])
+        self.assertFalse({"OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE"} & seen.keys())
+
+    def test_a_medical_title_keeps_its_two_readers_whatever_its_place(self):
+        programme = title_acquisition.Programme(exchange.RELEASE, {})
+
+        def place(title, health):
+            return programme.place(title, lambda *args, **options: dict(number=1, health=health), {})[1]
+
+        self.assertTrue(place("Traitement de l’hypoglycémie sévère", "no"))
+        self.assertTrue(place("Sujet douteux", "unsure"))
+        self.assertTrue(place("Sujet douteux", "yes"))
+        self.assertFalse(place("Tectonique des plaques", "no"))
+        run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/eau-potable", clinical=True), 0, self.root / "study", self.root)
+        self.assertTrue(run_.clinical())
+
+    def test_only_the_domain_that_is_served_accepts_a_title(self):
+        with self.assertRaisesRegex(Problem, "general domain"):
+            self.call("K02", FOUNDER, title="Levure", domain="astronomie")
+        self.call("K02", FOUNDER, title="Appel d’air")
+        with self.assertRaisesRegex(Problem, "Already waiting"):
+            self.call("K02", FOUNDER, title="Appel d'air")
+
+    def test_an_edition_refused_by_the_site_can_never_be_sent(self):
+        trade = self.trade()
+        with patch.object(exchange.Exchange, "read_by_the_site", side_effect=exchange.Refused("the site cannot read the new edition")):
+            with self.assertRaises(exchange.Refused):
+                self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1, health="no"), trade)
+        self.assertIsNone(trade.tip(exchange.LOCAL))
+        self.assertEqual(trade.waiting(), {})
 
     # From the title to the branch
 
@@ -232,7 +358,8 @@ class Titles(unittest.TestCase):
         def invoke(prompt, schema, *rest, **options):
             asked.append(json.loads(prompt))
             if "topics" in asked[-1]:
-                return dict(number=next(t["number"] for t in asked[-1]["topics"] if t["topic"] == "Optique"))
+                options["usage"].update(total_tokens=50)
+                return dict(number=next(t["number"] for t in asked[-1]["topics"] if t["topic"] == "Optique"), health="no")
             raise RuntimeError("no layout today")
 
         trade = self.trade()
@@ -243,6 +370,7 @@ class Titles(unittest.TestCase):
         self.assertEqual(len(read.entries), len(exchange.Catalogue(exchange.RELEASE).entries) + 1)
         self.assertEqual(read.dossiers()[identity].meta["group"], "physique/optique")
         self.assertEqual(trade.waiting().keys(), {identity})
+        self.assertEqual(done["tokens"], 1234 + 50)
         # The same request again gives its receipt and writes nothing.
         with patch.object(title_acquisition, "finish", side_effect=AssertionError):
             self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["article"], done["article"])
@@ -258,7 +386,7 @@ class Titles(unittest.TestCase):
             return files, sp.run(["git", "status", "--porcelain", "--", "app/catalogue", "app/src"], cwd=APP.parent, capture_output=True, check=True).stdout
 
         before = seal()
-        self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1) if "topics" in prompt else (_ for _ in ()).throw(RuntimeError()))
+        self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1, health="no") if "topics" in prompt else (_ for _ in ()).throw(RuntimeError()))
         self.assertEqual(seal(), before)
 
 

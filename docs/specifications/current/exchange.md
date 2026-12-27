@@ -18,9 +18,11 @@ An accepted knowledge gets a local commit at once. Fields and files that this ap
 
 K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. The screen is `/admin/knowledges`. It says first whether anything can start, then takes the titles and an optional time, then shows the progress, with a known refusal explained in the language of the reader, and the exchanges last. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the three operations. Nothing in a request names a source, a claim or a plan.
 
-[knowledge_service.py](../../../app/bin/knowledge_service.py) is a separate process. It receives every hour and before an acquisition, runs one title at a time, and sends at the end of a batch, after 10 knowledges or 30 minutes. The page shows whether it runs, whether the model client is available, and the last exchange. Without the service or the model, the titles wait and nothing starts. A quota reached or a login lost during a text puts the title back in the queue instead of refusing it. A run that was cut comes first at the next start, unless its stop was asked meanwhile. No writer goes on after the service. Its sign of life is one small file of the private instance, so the store does not grow with it. A failed exchange is reported and tried again, without stopping the rest.
+[knowledge_service.py](../../../app/bin/knowledge_service.py) runs as two separate processes. `exchange` alone holds the GitHub key. It receives every hour and when a title asks for it, and sends at the end of a series, after 10 knowledges or 30 minutes. `write` alone holds the login of the model. It runs one title at a time. Each role accepts one process. The page shows whether the writer runs, whether the model client is available, and the last exchange.
 
-[title_acquisition.py](../../../app/bin/title_acquisition.py) writes the text with [the same code as the forge command](../../../app/bin/study_run.py). A subject of the programme keeps its planned place. For another title, one short turn chooses among the same topics, so that a medical subject gets its two readers. The accepted edition goes through the checks of the handoff, a comparison with the former edition and the layout, then enters the local branch. A published title is refused before any turn.
+Without the writer or the model, the titles wait and nothing starts. A title is taken in one transaction, so a stop asked meanwhile always wins and two processes never take the same one. A stop closes the whole chain, down to the model client in its own session. A quota reached or a login lost during a text puts the title back in the queue instead of refusing it. A run that was cut comes first at the next start, unless its stop was asked. A store held by the site for a moment is waited for. A failed exchange is reported and tried again, without stopping the rest. The sign of life is one small file of the private instance, so the store does not grow with it.
+
+[title_acquisition.py](../../../app/bin/title_acquisition.py) writes the text with [the same code as the forge command](../../../app/bin/study_run.py). A subject of the programme keeps its planned place. For another title, one short turn chooses among the same topics and says whether the subject touches health. A doubt, or a word of the title, is enough to call the second reader, whatever the place chosen. The accepted edition goes through the checks of the handoff, a comparison with the former edition and the layout, then enters the local branch once the site has read the whole edition. The tokens shown include the place and the layout. A published title is refused before any turn.
 
 Tests: `app/tests/v1-titles.py` for the schedule and the service, `app/tests/v1-exchange.py` for the exchange and its faults, `app/tests/v1-exchange-rehearsal.py` for the whole path on private instances.
 
@@ -31,12 +33,12 @@ Tests: `app/tests/v1-titles.py` for the schedule and the service, `app/tests/v1-
 | `OS_KNOWLEDGE_HOME` | Knowledge folder, outside the code |
 | `OS_KNOWLEDGE_REMOTE` | Address of the repository. Without it the instance only reads |
 | `OS_KNOWLEDGE_ORIGIN` | `forge` or `production`, the default |
-| `OS_KNOWLEDGE_KEY` | Private key file, read by the exchange process alone |
+| `OS_KNOWLEDGE_KEY` | Private key file, given to the exchange process alone |
 | `OS_KNOWLEDGE_EXCHANGE` | `off` stops every reception and sending |
 | `OS_KNOWLEDGE_AUTHOR_NAME`, `OS_KNOWLEDGE_AUTHOR_EMAIL` | Author of the commits. The default names the instance |
 
 `python3 -IB bin/knowledge_exchange.py receive`, `send`, `build` and `status` run from the application folder. Exit 1 means that nothing changed, with the reason.
 
-In the [container definition](../../../docker/compose.yaml) the service has its own profile, off by default, the only one with the key and a signed-in model client. The start of the site runs `build`, so that the knowledges of a new release join those already received.
+In the [container definition](../../../docker/compose.yaml) both processes belong to one profile, off by default. The key is a secret of the first and the login a volume of the second. The site has neither. The start of the site runs `build` beside it, without waiting, so that the knowledges of a new release join those already received.
 
 No instance is bound to a remote repository yet. The forge still delivers through the code branches until the remaining lots land.

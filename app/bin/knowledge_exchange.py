@@ -245,21 +245,31 @@ class Exchange:
     # The folder
 
     @contextmanager
-    def held(self):
+    def held(self, patience=0):
+        """One change of the folder at a time. A paid text waits for its turn, a routine exchange comes back later."""
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         for name in ("editions", "conflicts"):
             (self.folder / name).mkdir(mode=0o700, exist_ok=True)
         with open(self.folder / "lock", "a") as lock:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                raise Refused("another exchange is running") from None
+            limit = time.monotonic() + patience
+            while True:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= limit:
+                        raise Refused("another exchange is running") from None
+                    time.sleep(0.5)
             yield
 
     def status(self, **fields):
         path = self.folder / "status.json"
-        state = json.loads(path.read_bytes()) if path.exists() else {}
-        if fields:
+        if not fields:
+            return json.loads(path.read_bytes()) if path.exists() else {}
+        self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with open(self.folder / "status.lock", "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            state = json.loads(path.read_bytes()) if path.exists() else {}
             state.update(fields)
             write(path, tree.encode(state))
         return state
@@ -353,7 +363,7 @@ class Exchange:
 
     def accept(self, dossier):
         """Keep an accepted knowledge at once in the local branch. It leaves with the next batch."""
-        with self.held():
+        with self.held(patience=4 * NETWORK):
             self.prepare()
             tip = self.tip(LOCAL)
             known, _ = self.knowledges(tip)
@@ -366,9 +376,9 @@ class Exchange:
             need(not mine or dossier.revision > mine.revision or dossier.withdrawn or dossier.revision == mine.revision and dossier.entry == mine.entry,
                  "a later edition is already kept")
             commit = self.commit(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}")
+            self.switch(commit)
             self.git("update-ref", LOCAL, commit, *([tip] if tip else []))
             self.status(waitingSince=self.status().get("waitingSince") or int(time.time()))
-            self.switch(commit)
             return commit
 
     def waiting(self):
@@ -547,6 +557,8 @@ class Exchange:
             os.replace(pending, edition)
         if edition != now:
             write(self.folder / "current", (name + "\n").encode())
+            if now != self.release:
+                os.utime(now)
         self.status(edition=name, inputs=inputs, commit=commit, knowledges=len(chosen) - len(gone), aside=aside, switched=int(time.time()))
         self.clean(name)
         return edition != now

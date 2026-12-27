@@ -59,7 +59,7 @@ Indexes, inventories and Markdown copies are computed by each instance and never
 4. A draft, a refused text, a private request, an account, a key or a proof never leaves the instance.
 5. After a cut, compare the remote commit before sending again. The same edition is never sent twice.
 
-A separate process does the exchanges and alone reads the GitHub key. The web pages have neither Git nor the key.
+A separate process does the exchanges and alone reads the GitHub key. Another one writes and alone holds the login of the model. The web pages have neither.
 
 ## Versions and formats
 

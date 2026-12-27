@@ -1,27 +1,38 @@
-"""The separate process that exchanges knowledges and acquires the scheduled titles. It alone holds the GitHub key.
+"""Two separate processes beside the site: `exchange` sends and receives knowledges, `write` acquires the scheduled titles.
 
-python3 -IB bin/knowledge_service.py [--home INSTANCE] [--once]
-The web pages only write what is asked. A failure here never reaches a reader.
+python3 -IB bin/knowledge_service.py exchange|write|both [--home INSTANCE] [--once]
+Only the first holds the GitHub key, only the second holds the login of the model. The web pages only write what is asked.
+A failure here never reaches a reader. `both` is for an instance without a key to protect, such as a rehearsal.
 """
 import argparse
-from contextlib import closing
+from contextlib import closing, contextmanager
+import fcntl
 import json
 import os
 from pathlib import Path
+import secrets
 import signal
+import sqlite3
 import subprocess as sp
 import sys
+import tempfile
 import time
 
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
 from knowledge_exchange import Exchange, Refused, write  # noqa: E402
+from study_run import end  # noqa: E402
+from v1_core import Context, Problem, connect  # noqa: E402
 import v1_titles as titles  # noqa: E402
 
 PULSE = 30        # Seconds between two looks at the schedule.
 RECEIVE = 3600    # Seconds between two receptions.
+FRESH = 600       # A reception this recent is enough before a title.
+PATIENCE = 60     # Seconds a title waits for the reception it asked.
 PROBE = 900       # Seconds between two checks of the model client, which starts no turn.
+BUSY = 120        # Seconds to try again when the store is locked by the site.
 ACTOR = {"id": "knowledge-service", "kind": "service"}
+FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
 
 
 class Service:
@@ -30,25 +41,67 @@ class Service:
         self.exchange = exchange or Exchange(home, say=self.say)
         self.acquire = acquire or self.start
         self.probe = probe or self.check
-        self.received = self.probed = 0
+        self.probed = 0
+        self.holder = secrets.token_hex(8)
         self.model = dict(available=False, blockers=["not checked yet"])
 
     @staticmethod
     def say(text):
         print(time.strftime("%H:%M:%S"), text, flush=True)
 
-    def write(self, change):
-        """One short transaction, through the same store as the application."""
-        from v1_core import Context, connect
-        with closing(connect(self.home)) as db:
-            db.execute("BEGIN IMMEDIATE")
+    @contextmanager
+    def alone(self, role):
+        """One process for each role. A second one leaves at once."""
+        with open(self.home / f"knowledge-{role}.lock", "a") as lock:
             try:
-                result = change(Context(db, self.home, ACTOR, "service", "general", int(self.clock())))
-                db.commit()
-                return result
-            except BaseException:
-                db.rollback()
-                raise
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise SystemExit(f"Another {role} process is running.") from None
+            yield
+
+    # The store of the application
+
+    def store(self, change, *, readonly=False):
+        """One short transaction. The site can hold the store for a moment, which is never a fault."""
+        limit = time.monotonic() + BUSY
+        while True:
+            try:
+                with closing(connect(self.home, readonly=True) if readonly else connect(self.home)) as db:
+                    db.execute("BEGIN" if readonly else "BEGIN IMMEDIATE")
+                    try:
+                        result = change(Context(db, self.home, ACTOR, "service", "general", int(self.clock())))
+                        db.rollback() if readonly else db.commit()
+                        return result
+                    except BaseException:
+                        db.rollback()
+                        raise
+            except sqlite3.OperationalError:
+                if time.monotonic() > limit:
+                    raise
+                time.sleep(0.5)
+
+    def next(self):
+        return self.store(titles.due, readonly=True)
+
+    def claim(self, key):
+        """Take one title, unless its stop came first or another process holds it."""
+        def change(ctx):
+            row = ctx.get(titles.KIND, key)
+            if row["status"] not in titles.OPEN:
+                return None
+            if row.get("stop"):
+                ctx.save(titles.KIND, key, dict(row, status="stopped", reason="Stopped by request"), row["revision"])
+                return None
+            return ctx.save(titles.KIND, key, dict(row, status="running", holder=self.holder, started=ctx.now), row["revision"])
+        return self.store(change)
+
+    def close(self, key, **fields):
+        """Write the end of a title that this process still holds."""
+        def change(ctx):
+            row = ctx.get(titles.KIND, key)
+            if row["status"] == "running" and row.get("holder") == self.holder:
+                ctx.save(titles.KIND, key, dict(row, holder=None, **fields), row["revision"])
+        self.store(change)
 
     def pulse(self):
         """A sign of life is one small file, replaced each time. The store keeps history and must not grow with it."""
@@ -57,6 +110,38 @@ class Service:
         shown |= dict(aside=len(state.get("aside") or {}), conflicts=len(state.get("conflicts") or []))
         write(self.home / titles.SIGN, json.dumps(dict(seen=int(self.clock()), model=self.model["available"], blockers=self.model.get("blockers", []), exchange=shown)).encode())
 
+    # The exchange, with the key
+
+    def trade(self, action):
+        """An exchange that fails is reported and tried again later. Nothing else stops."""
+        try:
+            return getattr(self.exchange, action)()
+        except FAULTS as reason:
+            self.say(f"exchange {action}: {reason}")
+            try:
+                self.exchange.status(problem=titles.readable(reason))
+            except (OSError, ValueError):
+                pass
+            return None
+
+    def step_exchange(self):
+        """Receive every hour or when a title asks for it. Send a full batch, an old one, or the last of a series."""
+        if not self.exchange.remote:
+            return False
+        state, now = self.exchange.status(), self.clock()
+        tried = state.get("tried") or 0
+        if now - tried >= RECEIVE or (state.get("wanted") or 0) > tried:
+            self.exchange.status(tried=int(now) + 1)
+            self.trade("receive")
+        waiting = len(self.exchange.waiting())
+        # After a failed sending, the next one waits for its turn instead of insisting at each look.
+        if waiting and now - (state.get("pushed") or 0) >= PATIENCE and (self.exchange.due() or self.next() is None):
+            self.exchange.status(pushed=int(now))
+            self.trade("send")
+        return False
+
+    # The writing, with the login of the model
+
     @staticmethod
     def check():
         for name, value in dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus").items():
@@ -64,102 +149,75 @@ class Service:
         from model_adapter import check
         return check()
 
-    def trade(self, action):
-        """An exchange that fails is reported and tried again later. Nothing else stops."""
-        try:
-            return getattr(self.exchange, action)()
-        except (Refused, OSError, ValueError, KeyError) as reason:
-            self.say(f"exchange {action}: {reason}")
-            try:
-                self.exchange.status(problem=titles.readable(reason))
-            except OSError:
-                pass
-            return None
-
-    def update(self, key, **fields):
-        def change(ctx):
-            row = ctx.get(titles.KIND, key)
-            return ctx.save(titles.KIND, key, dict(row, **fields), row["revision"])
-        return self.write(change)
+    def refresh(self):
+        """Ask the exchange for the last knowledges, so that a title published elsewhere is not written again. Never wait long."""
+        if not self.exchange.remote or self.clock() - (self.exchange.status().get("received") or 0) < FRESH:
+            return
+        asked = int(self.clock()) + 1
+        self.exchange.status(wanted=max(asked, (self.exchange.status().get("tried") or 0) + 1))
+        for _ in range(PATIENCE):
+            if (self.exchange.status().get("received") or 0) >= asked - 1:
+                return
+            time.sleep(1)
 
     def start(self, row):
         """The text is written in its own process, so that a stop or a fault leaves this one alive."""
-        child = sp.Popen([sys.executable, "-IB", str(BIN / "title_acquisition.py"), row["title"], "--home", str(self.home)], cwd=BIN.parent, text=True,
-                         stdout=sp.PIPE, stderr=sp.STDOUT, env={k: v for k, v in os.environ.items() if k != "OS_KNOWLEDGE_KEY"} | {"OS_PRIVATE_HOME": str(self.home)})
-        os.set_blocking(child.stdout.fileno(), False)
-        text = ""
-        try:
-            while child.poll() is None:
-                time.sleep(5)
-                text += child.stdout.read() or ""
-                self.pulse()
-                if self.write(lambda ctx: ctx.get(titles.KIND, row["id"])).get("stop"):
-                    return dict(stopped=True)
-        finally:
-            # No writer goes on, and spends, once nobody follows it.
-            if child.poll() is None:
-                child.terminate()
-                try:
-                    child.wait(timeout=30)
-                except sp.TimeoutExpired:
-                    child.kill()
-                    child.wait()
-        text += child.stdout.read() or ""
-        lines = [line for line in text.splitlines() if line.strip()]
+        with tempfile.TemporaryFile("w+") as log:
+            hidden = ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")
+            child = sp.Popen([sys.executable, "-IB", str(BIN / "title_acquisition.py"), row["title"], "--home", str(self.home)], cwd=BIN.parent,
+                             stdout=log, stderr=sp.STDOUT, env={k: v for k, v in os.environ.items() if k not in hidden} | {"OS_PRIVATE_HOME": str(self.home)})
+            try:
+                while child.poll() is None:
+                    time.sleep(5)
+                    self.pulse()
+                    if self.store(lambda ctx: ctx.get(titles.KIND, row["id"]), readonly=True).get("stop"):
+                        return dict(stopped=True)
+            finally:
+                # No writer goes on, and spends, once nobody follows it.
+                end(child, 40)
+            log.seek(0)
+            lines = [line for line in log.read().splitlines() if line.strip()]
         done = next((line for line in lines if line.startswith("ACQUIRED ")), None)
         if done:
             return json.loads(done.removeprefix("ACQUIRED "))
         raise Refused((lines or ["no answer"])[-1].split(": ", 1)[-1])
 
-    def step(self):
-        """One look: exchange when it is time, then at most one title."""
+    def step_write(self):
+        """At most one title. A cut one comes first, because its text is already paid."""
         now = self.clock()
-        if self.exchange.remote and now - self.received >= RECEIVE:
-            self.trade("receive")
-            self.received = now
-        row = self.write(titles.due)
-        if row is None or now - self.probed >= PROBE:
-            if now - self.probed >= PROBE:
-                self.model, self.probed = self.probe(), now
+        if now - self.probed >= PROBE:
+            self.model, self.probed = self.probe(), now
         self.pulse()
-        if row is None:
-            if self.exchange.remote and self.exchange.due():
-                self.trade("send")
-            return False
-        if row.get("stop"):
-            self.update(row["id"], status="stopped", reason="Stopped by request")
-            return True
-        if not self.model["available"]:
+        row = self.next()
+        if row is None or not self.model["available"] and not row.get("stop"):
             return False  # The row waits, and the page says why.
-        if row["status"] == "queued" and self.exchange.remote:
-            self.trade("receive")
-            self.received = now
-        row = self.update(row["id"], status="running", started=int(now))
+        self.refresh()
+        row = self.claim(row["id"])
+        if row is None:
+            return True
         self.say(f"acquires {row['title']}")
         try:
             done = self.acquire(row)
-            if done.get("stopped"):
-                self.update(row["id"], status="stopped", reason="Stopped by request")
-            else:
-                self.update(row["id"], status="delivered", article=done["article"], seconds=done["seconds"], tokens=done["tokens"], reason="")
-        except (Refused, OSError, ValueError, KeyError) as reason:
+        except FAULTS as reason:
             # A quota reached or a lost login is not an answer on the title. Its text is kept and it waits.
             self.model, self.probed = self.probe(), self.clock()
             if self.model["available"]:
-                self.update(row["id"], status="refused", reason=titles.readable(reason))
+                self.close(row["id"], status="refused", reason=titles.readable(reason))
             else:
-                self.update(row["id"], status="queued", reason="")
-                self.pulse()
-                return False
-        # The end of a batch sends what it produced.
-        if self.exchange.remote and (self.write(titles.due) is None or self.exchange.due()):
-            self.trade("send")
+                self.close(row["id"], status="queued", reason="")
+            self.pulse()
+            return self.model["available"]
+        if done.get("stopped"):
+            self.close(row["id"], status="stopped", reason="Stopped by request")
+        else:
+            self.close(row["id"], status="delivered", article=done["article"], seconds=done["seconds"], tokens=done["tokens"], reason="")
         self.pulse()
         return True
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("role", choices=("exchange", "write", "both"))
     parser.add_argument("--home", type=Path, default=os.environ.get("OS_PRIVATE_HOME"))
     parser.add_argument("--once", action="store_true", help="One look, for a host timer")
     args = parser.parse_args()
@@ -168,16 +226,19 @@ def main():
     os.umask(0o077)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     service = Service(args.home)
-    while True:
-        try:
-            busy = service.step()
-        except (Refused, OSError, ValueError) as reason:
-            service.say(f"waits: {reason}")
+    with service.alone(args.role):
+        while True:
             busy = False
-        if args.once:
-            return
-        if not busy:
-            time.sleep(PULSE)
+            for role in ("write", "exchange"):
+                if args.role in (role, "both"):
+                    try:
+                        busy = getattr(service, "step_" + role)() or busy
+                    except FAULTS as reason:
+                        service.say(f"{role} waits: {reason}")
+            if args.once:
+                return
+            if not busy:
+                time.sleep(PULSE)
 
 
 if __name__ == "__main__":

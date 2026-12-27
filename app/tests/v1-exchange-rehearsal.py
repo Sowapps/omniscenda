@@ -85,7 +85,7 @@ class Rehearsal(unittest.TestCase):
             data, _ = json.JSONDecoder().raw_decode(prompt)
             (usage if usage is not None else {}).update(requests=1, total_tokens=200)
             if "topics" in data:
-                return dict(number=1)
+                return dict(number=1, health="no")
             if research is None:
                 raise RuntimeError("no layout in this rehearsal")
             if "article" in data:

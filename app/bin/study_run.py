@@ -7,6 +7,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess as sp
 import sys
 import time
@@ -50,6 +51,45 @@ def lock(path, busy=None):
         except BlockingIOError:
             raise Stop(busy) from None
         yield
+
+
+def descendants(pid):
+    """Every process started below this one, with its start time, so that a number used again is never taken for it."""
+    parents, starts = {}, {}
+    for path in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            fields = path.read_text().rpartition(")")[2].split()
+        except OSError:
+            continue
+        parents.setdefault(int(fields[1]), []).append(int(path.parent.name))
+        starts[int(path.parent.name)] = fields[19]
+    found, waiting = {}, [pid]
+    while waiting:
+        for child in parents.get(waiting.pop(), []):
+            if child not in found:
+                found[child] = starts[child]
+                waiting.append(child)
+    return found
+
+
+def end(process, grace):
+    """Let a command close its own work, then make sure that nothing it started goes on, and spends, without it."""
+    known = descendants(process.pid)
+    if process.poll() is None:
+        process.terminate()
+    limit = time.monotonic() + grace
+    while process.poll() is None and time.monotonic() < limit:
+        known |= descendants(process.pid)
+        time.sleep(0.1)
+    if process.poll() is None:
+        process.kill()
+    process.wait()
+    for pid, started in known.items():
+        try:
+            if Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[19] == started:
+                os.kill(pid, signal.SIGKILL)
+        except (OSError, IndexError):
+            pass  # Already closed.
 
 
 class StudyRun:
@@ -161,9 +201,15 @@ class StudyRun:
         return True
 
     def investigate(self, home, action, *extra):
-        return sp.run([sys.executable, "-IB", str(BIN / "investigate.py"), action, "--home", str(home), "--id", self.subject,
-                       "--revision", str(self.article["revision"]), "--title", self.article["title"], "--budget", "1", *extra],
-                      cwd=BIN.parent, text=True, capture_output=True)
+        command = [sys.executable, "-IB", str(BIN / "investigate.py"), action, "--home", str(home), "--id", self.subject,
+                   "--revision", str(self.article["revision"]), "--title", self.article["title"], "--budget", "1", *extra]
+        process = sp.Popen(command, cwd=BIN.parent, text=True, stdout=sp.PIPE, stderr=sp.PIPE)
+        try:
+            out, err = process.communicate()
+        except BaseException:
+            end(process, 20)
+            raise
+        return sp.CompletedProcess(command, process.returncode, out, err)
 
     def edit(self, minutes, tokens):
         """OS writes, reviews and validates until both opinions agree or a limit stops it."""
@@ -222,4 +268,4 @@ class StudyRun:
         return study["turns"] + [t for b in ("steps", "retired") for s in ledger.get(b, []) for t in s["turns"]]
 
     def clinical(self):
-        return self.group().startswith("medecine/")
+        return bool(self.article.get("clinical")) or self.group().startswith("medecine/")
