@@ -1,0 +1,218 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-331ad5ca34586aed064c7b1f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La mémoire vive est la mémoire de travail d'un ordinateur. Le processeur, qui exécute les programmes, y trouve rapidement les instructions et les données dont il a besoin, et peut y écrire ses résultats. On la désigne souvent par le sigle anglais RAM, pour « random access memory ». Dans sa forme courante, elle est volatile : elle perd son contenu quand l'alimentation est coupée. Elle complète donc les disques et les mémoires flash, plus lents, mais capables de conserver les fichiers sans courant. On distingue deux grandes familles. La mémoire dynamique, ou DRAM, forme la mémoire principale des ordinateurs. La mémoire statique, ou SRAM, plus rapide et plus chère, sert notamment de mémoire cache, une petite réserve de données placée au plus près du processeur.",
+  "leadRefs": [
+    "source-a6ecf269e6df1968892d1eef",
+    "source-80626e946688cecda33a93e7",
+    "source-7bcabae90f47af60b43a687d",
+    "source-0bcbd810138ed48ad56c91de"
+  ],
+  "policy": {
+    "attribution": "Mémoire vive",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un nom et ses pièges",
+      "refs": [
+        "source-a6ecf269e6df1968892d1eef",
+        "source-80626e946688cecda33a93e7"
+      ],
+      "text": "L'Office québécois de la langue française définit la mémoire vive comme une mémoire primaire, rapidement accessible, dont les données peuvent être lues, écrites ou effacées. En France, le terme a été recommandé officiellement en 2000. L'abréviation MEV existe aussi, mais elle n'est employée que parfois.\n\nL'expression « accès aléatoire », calquée sur l'anglais, ne veut pas dire que les données sont lues au hasard. Chaque emplacement porte une adresse, et l'ordinateur peut atteindre directement celui qu'il veut. Une bande magnétique impose au contraire de lire les données dans un ordre fixé à l'avance.\n\nCet accès direct ne suffit pas à distinguer la mémoire vive : les mémoires mortes, ou ROM, et les mémoires flash le permettent également. On oppose surtout la mémoire vive à la mémoire morte parce que celle-ci garde ses données sans alimentation. Une mémoire morte est ainsi utile au démarrage, moment où le contenu de la mémoire vive est indéterminé.\n\nLa volatilité connaît elle-même des exceptions. La MRAM, qui repose sur un principe magnétique, conserve ses données sans courant. Le site Techno-Science situe le début de sa commercialisation en 2006."
+    },
+    {
+      "heading": "Entre le processeur et le stockage",
+      "refs": [
+        "source-7bcabae90f47af60b43a687d",
+        "source-80626e946688cecda33a93e7"
+      ],
+      "text": "Un ordinateur combine plusieurs mémoires, car les plus rapides sont aussi les plus petites. Au plus près des calculs se trouvent les registres, minuscules emplacements du processeur. Viennent ensuite les caches, de petites zones de mémoire statique placées sur la puce du processeur, puis la mémoire principale en DRAM, et enfin le stockage durable, sur disque dur ou sur mémoire flash.\n\nUn cours d'informatique de l'université Brown donne l'exemple d'un ordinateur portable d'environ 2013. Il disposait de quelques centaines d'octets de registres, d'environ 5 Mo de cache, de 8 Go de mémoire principale et de 256 Go de stockage. Ces valeurs décrivent une seule machine, mais elles montrent l'écart de taille entre les niveaux.\n\nLe même cours retient 60 nanosecondes, soit 60 milliardièmes de seconde, pour un accès à la DRAM. Sans cache, lire trois nombres l'un après l'autre prendrait alors 180 nanosecondes. Le cache évite une partie de cette attente en gardant à portée du processeur une copie de certaines données. L'accès à un disque dur se compte, lui, en millisecondes. Les supports à mémoire flash sont également plus lents que la mémoire vive.\n\nLe prix explique en partie cette organisation. Selon ce cours, la mémoire principale est toujours restée nettement plus chère que le stockage sur disque. Les ordinateurs ont donc eu moins de mémoire vive que d'espace pour conserver les fichiers."
+    },
+    {
+      "heading": "Garder un bit : charge ou bascule",
+      "refs": [
+        "source-775f3270964fa0b7eeb49346",
+        "source-80626e946688cecda33a93e7",
+        "source-0631f71ab82f8ae3a0ffc0ee",
+        "source-7bcabae90f47af60b43a687d"
+      ],
+      "text": "Un bit est la plus petite unité d'information : il ne peut prendre que deux valeurs. Dans une mémoire dynamique, chaque cellule représente un bit par la présence ou l'absence de charge dans un condensateur, un composant qui emmagasine de l'électricité. La cellule courante associe ce condensateur à un seul transistor, sorte d'interrupteur électronique. Elle occupe peu de silicium, ce qui abaisse son coût.\n\nCette simplicité a une contrepartie. La charge s'échappe peu à peu et l'information finirait par se perdre. Il faut donc recharger régulièrement les cellules : c'est le rafraîchissement, d'où vient l'adjectif « dynamique ». L'intervalle maximal prévu entre deux recharges se compte généralement en millisecondes. Il comporte une grande marge de sécurité : une cellule rafraîchie trop tard n'a qu'une très faible probabilité d'avoir déjà perdu son contenu.\n\nLa mémoire statique emploie des bascules, des circuits électroniques qui se maintiennent dans l'un de deux états. Elle n'a pas besoin de rafraîchissement et se montre très rapide, mais elle perd elle aussi ses données sans alimentation. Elle est en outre plus chère et plus encombrante que la mémoire dynamique. On l'emploie donc notamment pour de petites réserves rapides, comme les caches."
+    },
+    {
+      "heading": "Des tubes cathodiques aux puces",
+      "refs": [
+        "source-0bcbd810138ed48ad56c91de",
+        "source-0631f71ab82f8ae3a0ffc0ee",
+        "source-89a5fbc11c3b8f7f5ced41a8"
+      ],
+      "text": "En Angleterre, Frederic Williams et Tom Kilburn mirent au point un dispositif qui enregistrait les bits sous forme de charges électriques sur l'écran d'un tube cathodique. Williams, spécialiste des radars, commença ces recherches à Malvern, au Telecommunications Research Establishment, le centre de recherche où il travaillait. Kilburn l'y rejoignit. En 1946, Williams fut nommé à l'université de Manchester, où tous deux poursuivirent leurs travaux. Ils présentèrent la même année un dispositif capable de conserver 1 bit, puis parvinrent à en enregistrer 2 048 en 1947.\n\nPour éprouver ce tube, une petite machine expérimentale surnommée « Baby » fut construite à l'université de Manchester avec Geoff Tootill. Le 21 juin 1948, elle exécuta un programme enregistré dans sa mémoire électronique, que l'on pouvait lire et modifier. La revue IEEE Spectrum y voit une première pour un ordinateur électronique numérique. En 1953, 17 groupes de conception dans le monde avaient adopté cette technique.\n\nAu milieu des années 1960, la mémoire des ordinateurs reposait principalement sur des tores magnétiques, de petits anneaux de ferrite traversés par des fils de cuivre. En 1966, Robert Dennard, chercheur chez IBM, imagina de conserver un bit avec un seul transistor et un condensateur, alors que le montage étudié par son équipe en demandait six. Le brevet fut délivré en 1968.\n\nL'entreprise Intel fit entrer la mémoire dynamique dans l'usage courant avec une puce de 1 024 bits, dont chaque cellule comptait encore trois transistors. IBM situe cette étape en 1970, tandis qu'un article d'IEEE Spectrum date la commercialisation de 1971. D'après IBM, la nouvelle technique rendit presque aussitôt obsolètes les mémoires magnétiques. Ce jugement vient toutefois de l'entreprise qui détenait le brevet."
+    },
+    {
+      "heading": "Barrettes et mémoires synchrones",
+      "refs": [
+        "source-80626e946688cecda33a93e7",
+        "source-89a5fbc11c3b8f7f5ced41a8",
+        "source-7bcabae90f47af60b43a687d"
+      ],
+      "text": "Les puces de mémoire dynamique peuvent être regroupées sur de petites cartes enfichables, appelées barrettes. Sur les modules DIMM, les contacts électriques des deux faces sont distincts, alors qu'ils sont identiques sur les modules SIMM. Dans les téléphones, les tablettes et d'autres appareils compacts, une grande partie de la mémoire est au contraire soudée directement sur la carte électronique. Une panne permanente oblige alors normalement à remplacer tout l'appareil.\n\nLa SDRAM est une mémoire dynamique synchrone : ses échanges suivent le rythme de l'horloge électronique du système. Sa variante DDR transfère des données deux fois par cycle d'horloge au lieu d'une, ce qui double le débit théorique à fréquence égale. Plusieurs générations se sont succédé sous ce nom. Les premiers micro-ordinateurs capables d'utiliser la troisième, la DDR3, sont arrivés sur le marché vers la fin de 2007. Cette présentation s'arrête à cette génération, qui ne doit pas être prise pour la plus récente.\n\nLe débit, c'est-à-dire la quantité de données transférée par seconde, ne doit pas être confondu avec la latence, le délai à attendre pour obtenir une donnée demandée."
+    },
+    {
+      "heading": "Quand un bit change par erreur",
+      "refs": [
+        "source-89a5fbc11c3b8f7f5ced41a8"
+      ],
+      "text": "Il arrive qu'un bit soit relu avec une valeur différente de celle qui avait été écrite. Les erreurs dites transitoires viennent d'une perturbation passagère, par exemple une particule issue des rayons cosmiques, dans un composant en bon état. Les erreurs dites permanentes tiennent à un défaut matériel, comme un bit bloqué sur 0 ou sur 1.\n\nDans un article d'IEEE Spectrum, une équipe de l'université de Toronto présente ses analyses de grands parcs informatiques. Chez Google, entre 12 et 45 % des machines étudiées connaissaient au moins une erreur de mémoire dynamique par an. Une minorité de machines concentrait la grande majorité des erreurs, souvent aux mêmes endroits. Les auteurs en déduisent que les défauts permanents sont plus fréquents que les perturbations passagères, contrairement à l'opinion alors répandue. Ces taux concernent des serveurs étudiés avant la parution de l'article : ils ne décrivent pas forcément les serveurs actuels et ne donnent pas la fréquence des erreurs sur un ordinateur domestique.\n\nLes serveurs utilisent généralement un code correcteur d'erreurs, ou ECC. Des bits supplémentaires permettent de détecter certaines erreurs et parfois de les corriger. La protection n'est pas totale : dans ce même parc, pourtant équipé, de 0,2 à 4 % des machines subissaient chaque année une erreur impossible à corriger, qui provoquait un arrêt inattendu. Selon l'article, la plupart des ordinateurs grand public n'offraient pas de protection de ce type."
+    },
+    {
+      "heading": "Un effacement moins immédiat qu'on ne croit",
+      "refs": [
+        "source-775f3270964fa0b7eeb49346"
+      ],
+      "text": "Dire que la mémoire vive est volatile ne signifie pas qu'elle se vide à l'instant où l'on coupe le courant. Une étude expérimentale déjà ancienne, diffusée par l'association informatique USENIX, a mesuré ce délai sur plusieurs mémoires dynamiques. Aux températures normales de fonctionnement, peu de bits s'altéraient pendant plusieurs secondes, puis la dégradation s'accélérait. Parmi les mémoires testées, les plus récentes à l'époque, qui étaient aussi plus denses, perdaient en général leurs données plus vite.\n\nLe froid ralentit nettement ce phénomène. Vers −50 °C, moins de 1 % des bits étaient généralement altérés après 10 minutes sans alimentation. Dans l'azote liquide, à environ −196 °C, la perte n'était que de 0,17 % après 60 minutes hors de l'ordinateur.\n\nCette persistance pose un problème de sécurité. Les auteurs ont montré qu'une personne ayant physiquement accès à la machine pouvait la redémarrer avec un programme conçu pour copier la mémoire, ou déplacer les modules vers un autre ordinateur. Elle pouvait ainsi retrouver des clés de chiffrement, les codes secrets qui protègent des données. Ces résultats valent pour les matériels examinés, d'une génération aujourd'hui ancienne. Ils ne permettent pas de fixer une durée de conservation pour toute mémoire vive, et ne font pas de celle-ci un moyen de stockage durable."
+    },
+    {
+      "heading": "Un composant répandu, un marché tendu",
+      "refs": [
+        "source-0631f71ab82f8ae3a0ffc0ee",
+        "source-d99f014590986f86fb5ce467"
+      ],
+      "text": "La mémoire dynamique équipe aussi bien les ordinateurs et les serveurs que les téléphones, les consoles de jeu et les appareils photo numériques. Une hausse de son prix peut donc toucher de nombreux produits.\n\nEn 2026, le cabinet d'études TrendForce décrivait un approvisionnement tendu. L'essor de l'intelligence artificielle accroissait la demande de serveurs, et les fabricants de mémoire orientaient une part de leur production vers ces usages, plus rentables. Pour le deuxième trimestre 2026, le cabinet prévoyait que les prix contractuels de la mémoire dynamique conventionnelle augmenteraient de 58 à 63 % par rapport au trimestre précédent. Ces prix sont ceux que les fabricants de mémoire fixent avec leurs clients professionnels. La prévision ne porte donc pas sur le prix d'une barrette en magasin.\n\nTrendForce signalait aussi que les marques de téléphones pourraient revoir leurs plans de production face à la hausse des coûts. Il s'agit d'une prévision portant sur un seul trimestre, et non d'un bilan des prix réellement payés ni de la preuve d'une tendance durable."
+    }
+  ],
+  "slug": "article-331ad5ca34586aed064c7b1f",
+  "sources": [
+    {
+      "edition": "web-c9352b3eaeb7e2ef · 2026-12-27 · 5cf0cf31f45bbbd10fdefd62051c7af7cb24354cbc988b9a3c11ea5a055c39ad",
+      "id": "source-a6ecf269e6df1968892d1eef",
+      "locator": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8359892/memoire-vive",
+      "policy": {
+        "attribution": "mémoire vive | GDT · web-c9352b3eaeb7e2ef · 2026-12-27 · 5cf0cf31f45bbbd10fdefd62051c7af7cb24354cbc988b9a3c11ea5a055c39ad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "mémoire vive | GDT · web-c9352b3eaeb7e2ef · 2026-12-27 · 5cf0cf31f45bbbd10fdefd62051c7af7cb24354cbc988b9a3c11ea5a055c39ad",
+      "url": ""
+    },
+    {
+      "edition": "web-682e4c91dbcafc51 · 2026-12-27 · 0078ced7540422a08d0762d4a324e4865722488a83033916ee97a2e48b199144",
+      "id": "source-80626e946688cecda33a93e7",
+      "locator": "https://www.techno-science.net/fr/definitions/memoire-vive",
+      "policy": {
+        "attribution": "Mémoire vive · web-682e4c91dbcafc51 · 2026-12-27 · 0078ced7540422a08d0762d4a324e4865722488a83033916ee97a2e48b199144",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mémoire vive · web-682e4c91dbcafc51 · 2026-12-27 · 0078ced7540422a08d0762d4a324e4865722488a83033916ee97a2e48b199144",
+      "url": ""
+    },
+    {
+      "edition": "web-698b9191e45ebbf8 · 2026-12-27 · d437071bca47d4173546a215444d87a5a01d23b1a808cd5fd68dcdc819494b77",
+      "id": "source-7bcabae90f47af60b43a687d",
+      "locator": "https://cs.brown.edu/courses/csci1310/2020/notes/l10.html",
+      "policy": {
+        "attribution": "CS 131/CSCI 1310: Fundamentals of Computer Systems · web-698b9191e45ebbf8 · 2026-12-27 · d437071bca47d4173546a215444d87a5a01d23b1a808cd5fd68dcdc819494b77",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CS 131/CSCI 1310: Fundamentals of Computer Systems · web-698b9191e45ebbf8 · 2026-12-27 · d437071bca47d4173546a215444d87a5a01d23b1a808cd5fd68dcdc819494b77",
+      "url": ""
+    },
+    {
+      "edition": "web-995ab03e3b4b5d6c · 2026-12-27 · 2211094d9f36f36523f10fe229deb0af94f8e23fb75b7c503f1e610a94df348c",
+      "id": "source-0bcbd810138ed48ad56c91de",
+      "locator": "https://spectrum.ieee.org/the-birth-of-ram",
+      "policy": {
+        "attribution": "The Birth of Random-Access Memory - IEEE Spectrum · web-995ab03e3b4b5d6c · 2026-12-27 · 2211094d9f36f36523f10fe229deb0af94f8e23fb75b7c503f1e610a94df348c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Birth of Random-Access Memory - IEEE Spectrum · web-995ab03e3b4b5d6c · 2026-12-27 · 2211094d9f36f36523f10fe229deb0af94f8e23fb75b7c503f1e610a94df348c",
+      "url": ""
+    },
+    {
+      "edition": "web-6a91e24fd015da26 · 2026-12-27 · 1772cbcdff69f41d461b361f2f8d3979779d0937297dc88147148432eb5c5b34",
+      "id": "source-775f3270964fa0b7eeb49346",
+      "locator": "https://static.usenix.org/event/sec08/tech/full_papers/halderman/halderman_html/",
+      "policy": {
+        "attribution": "memory · web-6a91e24fd015da26 · 2026-12-27 · 1772cbcdff69f41d461b361f2f8d3979779d0937297dc88147148432eb5c5b34",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "memory · web-6a91e24fd015da26 · 2026-12-27 · 1772cbcdff69f41d461b361f2f8d3979779d0937297dc88147148432eb5c5b34",
+      "url": ""
+    },
+    {
+      "edition": "web-59a30c74b8258ad7 · 2026-12-27 · f9e718c83ecf4cc94b62ac208ac9e2545607fbf6c644271d32bee76a32d04215",
+      "id": "source-0631f71ab82f8ae3a0ffc0ee",
+      "locator": "https://www.ibm.com/history/dram",
+      "policy": {
+        "attribution": "Dynamic random-access memory (DRAM) | IBM · web-59a30c74b8258ad7 · 2026-12-27 · f9e718c83ecf4cc94b62ac208ac9e2545607fbf6c644271d32bee76a32d04215",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dynamic random-access memory (DRAM) | IBM · web-59a30c74b8258ad7 · 2026-12-27 · f9e718c83ecf4cc94b62ac208ac9e2545607fbf6c644271d32bee76a32d04215",
+      "url": ""
+    },
+    {
+      "edition": "web-d881b8e7d22c3314 · 2026-12-27 · 323cbf001693d4e28f98777a75609c99324229d6d538cceba41f023b543ba725",
+      "id": "source-89a5fbc11c3b8f7f5ced41a8",
+      "locator": "https://spectrum.ieee.org/drams-damning-defects-and-how-they-cripple-computers",
+      "policy": {
+        "attribution": "DRAM’s Damning Defects—and How They Cripple Computers - IEEE Spectrum · web-d881b8e7d22c3314 · 2026-12-27 · 323cbf001693d4e28f98777a75609c99324229d6d538cceba41f023b543ba725",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "DRAM’s Damning Defects—and How They Cripple Computers - IEEE Spectrum · web-d881b8e7d22c3314 · 2026-12-27 · 323cbf001693d4e28f98777a75609c99324229d6d538cceba41f023b543ba725",
+      "url": ""
+    },
+    {
+      "edition": "web-587683d168e78e71 · 2026-12-27 · 019fa38615dc2a2502bae2f88b117215689f1026f4a95cc48e797af6138b2bd5",
+      "id": "source-d99f014590986f86fb5ce467",
+      "locator": "https://www.trendforce.com/presscenter/news/20260331-12995.html",
+      "policy": {
+        "attribution": "AI Server Demand to Drive Memory Contract Price Increases in 2Q26 as CSPs Secure Supply via Long-Term Agreements · web-587683d168e78e71 · 2026-12-27 · 019fa38615dc2a2502bae2f88b117215689f1026f4a95cc48e797af6138b2bd5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "AI Server Demand to Drive Memory Contract Price Increases in 2Q26 as CSPs Secure Supply via Long-Term Agreements · web-587683d168e78e71 · 2026-12-27 · 019fa38615dc2a2502bae2f88b117215689f1026f4a95cc48e797af6138b2bd5",
+      "url": ""
+    }
+  ],
+  "title": "Mémoire vive",
+  "type": "Article"
+}

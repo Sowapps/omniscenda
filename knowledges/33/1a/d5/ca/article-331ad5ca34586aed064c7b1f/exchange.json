@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Composant matériel informatique qui stocke temporairement, avec un accès rapide en lecture et en écriture, les données et programmes utilisés par le processeur.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/materiel",
+  "alias": "memoire-vive",
+  "filename": "article-331ad5ca34586aed064c7b1f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9dcaed9171e9b2f20e2ec25437b20bf40cb5a4ecd83e42a244b062b9828e7b63",
+    "layout.json": "009711d7a8c4439ee32386a73f5de77b415f536a343918ff3fdb40acaea367e6",
+    "links.json": "a4228462c5b6bc154f24d9189a7e531a479d3dc67973831f2aaba4b93f59ee05",
+    "record.json": "7ee7d6d48c23fc84028acc9c72a52f795a3402797ed89227294a6ed7ee8fb310"
+  }
+}
