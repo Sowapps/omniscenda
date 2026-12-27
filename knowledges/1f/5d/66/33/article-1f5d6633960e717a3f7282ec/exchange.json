@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Saint-Guilhem-le-Désert est une commune française, village médiéval du département de l'Hérault, en Occitanie, bâti autour de l'abbaye de Gellone.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/villes",
+  "alias": "saint-guilhem-le-desert",
+  "filename": "article-1f5d6633960e717a3f7282ec.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d4e1c4eb91d21ba6f0e3a3c6e210bbf2b153f931b0d337e020f5bc8ed573ae94",
+    "layout.json": "5a4765484e654710d7d43705120239a18e6fa50142fcc59058044934c4a75566",
+    "links.json": "ba1a69792abe541184dbdb69e0c2afc8efbf80f46ebea32cdc4809a75aca7eca",
+    "record.json": "e096a2dc24894245282a2b6106f510a8821d07ae04a9aa4be3ac2ef79d95e197"
+  }
+}

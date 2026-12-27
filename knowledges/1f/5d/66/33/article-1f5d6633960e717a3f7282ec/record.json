@@ -1,0 +1,170 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-1f5d6633960e717a3f7282ec",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Saint-Guilhem-le-Désert est une commune française du département de l'Hérault, en Occitanie. Son village médiéval, bâti autour de l'abbaye de Gellone, se trouve à 40 km au nord-ouest de Montpellier, dans la vallée du Verdus. L'installation de ce monastère bénédictin est datée de 804 ; son fondateur est Guilhem, comte de Toulouse et proche de Charlemagne, honoré comme saint, dont le village porte le nom. L'abbaye n'existe plus comme communauté de moines : son église, dédiée au Sauveur, est devenue paroissiale après la Révolution. Le site est aussi connu des naturalistes pour ses dépôts de travertin, une roche calcaire formée par l'eau, et pour sa forêt de pins de Salzmann, un pin noir rare et menacé en France.",
+  "leadRefs": [
+    "source-0469858a27230496c3b5da53",
+    "source-05c04506fb44e213e3c222db",
+    "source-15704423050b9e8495602121",
+    "source-e0b20bcf9cd8f04da4229ae6"
+  ],
+  "policy": {
+    "attribution": "Saint-Guilhem-le-Désert",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un village au pied de la Séranne",
+      "refs": [
+        "source-0469858a27230496c3b5da53",
+        "source-19f391c3c7061e48376f4291"
+      ],
+      "text": "Le Verdus, petit cours d'eau, a donné son nom à la combe, c'est-à-dire au vallon, qui s'adosse au massif de la Séranne. Ce relief protège en partie les lieux des vents violents du nord. Le climat est méditerranéen par ses contrastes : l'été est sec et chaud, les autres saisons sont pluvieuses. Une étude publiée dans les Comptes Rendus Geoscience retient environ 800 mm de précipitations par an et une température moyenne annuelle de 11 °C pour le secteur.\n\nLa végétation change selon l'exposition. Sur les versants tournés vers le sud domine le chêne vert, accompagné notamment de genévriers et de pistachiers térébinthes. Le pin de Salzmann occupe les versants nord et les éboulis. Au-dessus de 400 m, il domine sur les deux expositions, en compagnie du buis et du chêne pubescent, entre autres.\n\nLa commune appartient à la communauté de communes Vallée de l'Hérault, à laquelle la base nationale sur l'intercommunalité attribue 42 995 habitants. Ce nombre concerne l'ensemble du groupement ; il ne permet de connaître ni la population ni la superficie de Saint-Guilhem-le-Désert."
+    },
+    {
+      "heading": "Les travertins, archives de la vallée",
+      "refs": [
+        "source-0469858a27230496c3b5da53"
+      ],
+      "text": "Le travertin se forme lorsque des eaux chargées de calcaire déposent celui-ci, souvent autour de végétaux dont il garde l'empreinte. Au lieu-dit Gué des Gours, ces dépôts contiennent de nombreux restes de plantes. L'étude des Comptes Rendus Geoscience s'en est servie pour reconstituer l'histoire locale de l'Holocène, la période qui suit la dernière glaciation. Ses dates sont exprimées en années avant le présent, un repère fixé par convention au milieu du XXe siècle.\n\nLe travertin commence à s'y former il y a environ 8 500 ans, alors que le Verdus coule de façon régulière. Vers 7 000 ans avant le présent, la rivière devient torrentielle et charrie des matériaux grossiers. Cette phase dure à peu près 2 000 ans, sans que les auteurs sachent si elle fut continue. Ils y voient le signe probable de fortes pluies locales, car la région ne montre pas d'épisode comparable. Il y a quelque 5 100 ans, un lac ou un marais occupe ensuite la plaine du Verdus.\n\nLes vestiges végétaux indiquent un paysage longtemps dominé par des pins, très probablement des pins de Salzmann. L'identification s'appuie sur des cônes fossiles et sur la présence actuelle de l'arbre. Sur les versants sud, le chêne vert se serait imposé entre l'âge du bronze et l'époque gallo-romaine, tandis que reculaient le pin et les chênes à feuilles caduques. Les auteurs jugent très probable une influence humaine. Ces conclusions valent pour une vallée, non pour tout le Languedoc."
+    },
+    {
+      "heading": "Guilhem et le monastère de Gellone",
+      "refs": [
+        "source-15704423050b9e8495602121",
+        "source-2fb19b6f516ada8ba1e004a7",
+        "source-05c04506fb44e213e3c222db",
+        "source-0469858a27230496c3b5da53"
+      ],
+      "text": "Guilhem, ou Guillaume, était comte de Toulouse et proche de Charlemagne. Sous l'influence de Benoît, fondateur de l'abbaye voisine d'Aniane, il créa celle de Gellone, puis s'y retira et y mourut. Honoré comme saint, il était réputé pour son ascendance et ses exploits guerriers. Un article de la Catholic Encyclopedia, paru en 1912, rapporte que Charlemagne l'employa contre des envahisseurs musulmans venus d'Espagne.\n\nSelon la légende, Guilhem annonça à Charlemagne son intention de se retirer dans le monastère qu'il venait de créer, et l'empereur lui offrit alors une relique de la Vraie Croix, tenue pour un fragment de la croix du Christ. Le récit placerait l'objet à Gellone dès le début du IXe siècle, mais sa présence n'y est pas attestée avant le Xe siècle. Il faut donc distinguer la tradition du fait établi.\n\nLes moines ont marqué la vallée. Des blocs de travertin ont servi à une partie de la construction du monastère. Les religieux cultivaient des terrasses, et des traces d'un réseau d'irrigation remontant à cette époque subsistent au fond du vallon. La date de 804 concerne l'établissement monastique : elle ne dit pas quand les maisons du village ont été bâties.\n\nLes restes de Guilhem furent eux aussi vénérés. Des documents rédigés à l'époque moderne par des moines rapportent leur translation, c'est-à-dire leur transfert solennel, par l'évêque d'Albi en 1139. Ce culte des reliques ne suffit pas à préciser quelle place le village occupait sur les chemins de Saint-Jacques-de-Compostelle."
+    },
+    {
+      "heading": "De l'abbaye à l'église paroissiale",
+      "refs": [
+        "source-05c04506fb44e213e3c222db",
+        "source-15704423050b9e8495602121"
+      ],
+      "text": "Au XVIIe siècle, les mauristes, des bénédictins, reprirent en main l'abbaye. L'un d'eux, Robert Plouvier, en dressa le plan en 1656. Après la Révolution, l'ancienne abbatiale Saint-Sauveur devint l'église de la paroisse. En 1828, une porte fut percée dans le mur nord du transept, le bras transversal de l'édifice, pour la relier directement à la rue qui la longe et la domine.\n\nLéon Vinas, prêtre de cette église de 1841 à 1848, joua un rôle important dans la conservation de ce passé. Passionné d'archéologie locale, il recueillit des vestiges du monastère et les déposa dans la petite abside nord, bientôt appelée « chapelle des antiquités ». Il consacra aussi à Gellone une monographie, parue l'année de sa mort, en 1875.\n\nL'abbaye possède aussi un cloître, galerie qui entoure la cour d'un monastère. Il comptait deux niveaux, mais il n'en reste qu'une partie : le premier niveau de la galerie nord et d'un morceau de la galerie ouest. Il fut démantelé, semble-t-il, sous la Révolution ou peu après. Vers 1830, un juge de paix d'Aniane en rassembla des restes dans son jardin. Cette collection, qui comprenait une partie notable des sculptures, fut acquise en 1906 par l'Américain George Grey Barnard, qui l'envoya à New York. Elle entra en 1925 au Metropolitan Museum of Art et se trouve au musée des Cloîtres, qui en dépend. Quelques autres pièces sont conservées à la Société archéologique de Montpellier. Un ouvrage collectif consacré au cloître a paru en 2009."
+    },
+    {
+      "heading": "L'autel de marbre et de verre",
+      "refs": [
+        "source-05c04506fb44e213e3c222db"
+      ],
+      "text": "L'église conserve une œuvre singulière, l'autel roman du Sauveur, dit de saint Guilhem. Sa face principale associe des reliefs de marbre blanc à des plaques de verre coloré incrustées. À gauche, le Christ en majesté est entouré des symboles des quatre évangélistes : l'ange, l'aigle, le taureau et le lion. À droite figure la Crucifixion, avec Marie et Jean, des morts qui ressuscitent et des arbres en fleurs. La table est en marbre noir.\n\nSa date et sa fonction restent discutées. Quelques spécialistes l'ont cru carolingien ; la majorité des historiens de l'art le situe au XIIe siècle, plutôt dans la seconde moitié, voire au début du siècle suivant. Vinas l'attribuait à saint Guilhem, car des textes mauristes mentionnent un petit autel dédié au saint, placé au sud du maître-autel. Un article mis en ligne par OpenEdition Journals pose une autre question : ne s'agirait-il pas de l'ancien autel majeur de l'église ? Ses auteurs relèvent que le décor, centré sur le Christ, convient à une abbatiale dédiée au Sauveur. L'hypothèse n'est pas tranchée.\n\nLe meuble fut démoli en 1679. Au XIXe siècle, Vinas en retrouva trois panneaux qui soutenaient un escalier, puis la table, réemployée comme marche. Il fit remonter l'ensemble. Déposé en 1982 pour être restauré, l'autel rejoignit la chapelle sud en 1990. Il dut être démonté de nouveau vingt-trois ans plus tard, car ses reliefs se dégradaient. La restauration engagée en 2013 s'est accompagnée d'analyses des matériaux et des techniques."
+    },
+    {
+      "heading": "Une forêt rare à protéger",
+      "refs": [
+        "source-e0b20bcf9cd8f04da4229ae6",
+        "source-0469858a27230496c3b5da53"
+      ],
+      "text": "La forêt domaniale de Saint-Guilhem-le-Désert couvre 2 451 ha. Elle appartient à l'État depuis 1898 et sa gestion revient à l'Office national des forêts. Ces indications proviennent de SalvaTerra, un bureau d'études qui a contribué à la préparation de son plan de gestion, dont la révision fut lancée en 2009.\n\nSon intérêt tient surtout au pin de Salzmann, une sous-espèce du pin noir. Cet arbre pousse dans le sud de la France et en Espagne, et son aire française est restreinte. Des cônes fossiles trouvés ailleurs dans le Midi montrent qu'il était autrefois beaucoup plus répandu.\n\nPlusieurs dispositifs concernent la forêt. Une réserve biologique, où la gestion vise la conservation de la nature, s'étend sur 219 ha. Un inventaire signale en outre 511 ha pour leur intérêt écologique, faunistique et floristique. La pinède fait aussi partie du site « Gorges de l'Hérault » de Natura 2000, le réseau européen d'espaces naturels. Selon SalvaTerra, la forêt est gérée sans exploitation du bois, en raison de son accès difficile, de sa faible rentabilité et de sa valeur patrimoniale.\n\nLe bureau d'études retient deux menaces principales. La première est l'incendie. La seconde est génétique : le pin de Salzmann se croise avec le pin noir d'Autriche, abondamment planté pour restaurer les sols, et risque ainsi de perdre ses caractères propres."
+    }
+  ],
+  "slug": "article-1f5d6633960e717a3f7282ec",
+  "sources": [
+    {
+      "edition": "web-a1aa6624f108685e · 2026-12-27 · 2585541c0dbc8744360a32cb156732c8fa97b0ccc175ad5957fa82ee5d423830",
+      "id": "source-0469858a27230496c3b5da53",
+      "locator": "https://comptes-rendus.academie-sciences.fr/geoscience/articles/10.1016/j.crte.2008.02.001/",
+      "policy": {
+        "attribution": "Holocene hydrological and vegetation changes in southern France inferred by the study of an alluvial travertine system (Saint-Guilhem-le-Désert, Hérault) · web-a1aa6624f108685e · 2026-12-27 · 2585541c0dbc8744360a32cb156732c8fa97b0ccc175ad5957fa82ee5d423830",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Holocene hydrological and vegetation changes in southern France inferred by the study of an alluvial travertine system (Saint-Guilhem-le-Désert, Hérault) · web-a1aa6624f108685e · 2026-12-27 · 2585541c0dbc8744360a32cb156732c8fa97b0ccc175ad5957fa82ee5d423830",
+      "url": ""
+    },
+    {
+      "edition": "web-74e72550b23e7740 · 2026-12-27 · 7584736e865c7a04fa7b6268e915bcadb7bc3b8602a91a28a40e09766538ba0b",
+      "id": "source-05c04506fb44e213e3c222db",
+      "locator": "https://journals.openedition.org/pds/459",
+      "policy": {
+        "attribution": "De marbre et de verre coloré : l’autel roman du Sauveur, dit de saint Guilhem (Saint-Guilhem-le-Désert, Hérault) · web-74e72550b23e7740 · 2026-12-27 · 7584736e865c7a04fa7b6268e915bcadb7bc3b8602a91a28a40e09766538ba0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "De marbre et de verre coloré : l’autel roman du Sauveur, dit de saint Guilhem (Saint-Guilhem-le-Désert, Hérault) · web-74e72550b23e7740 · 2026-12-27 · 7584736e865c7a04fa7b6268e915bcadb7bc3b8602a91a28a40e09766538ba0b",
+      "url": ""
+    },
+    {
+      "edition": "web-75f953fc08a7a241 · 2026-12-27 · d15c3dada00e8505b7a21ada14aaf48cb80ff65cdcb39912bb5dc1c02424d257",
+      "id": "source-15704423050b9e8495602121",
+      "locator": "https://fr.wikipedia.org/wiki/Abbaye_de_Gellone",
+      "policy": {
+        "attribution": "Abbaye de Gellone — Wikipédia · web-75f953fc08a7a241 · 2026-12-27 · d15c3dada00e8505b7a21ada14aaf48cb80ff65cdcb39912bb5dc1c02424d257",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Abbaye de Gellone — Wikipédia · web-75f953fc08a7a241 · 2026-12-27 · d15c3dada00e8505b7a21ada14aaf48cb80ff65cdcb39912bb5dc1c02424d257",
+      "url": ""
+    },
+    {
+      "edition": "web-9dc4f304a089b4d8 · 2026-12-27 · cd53b4f286a8bb22bca83fd7fe4489259fef7b2c1de1004dfdb5b63270741ab7",
+      "id": "source-e0b20bcf9cd8f04da4229ae6",
+      "locator": "https://www.salvaterra.fr/en/references/contribution-to-the-forest-management-plan-of-the-saint-guilhem-le-desert-state-forest/",
+      "policy": {
+        "attribution": "Contribution to the forest management plan of the Saint-Guilhem-le-Désert State Forest - SalvaTerra, Bureau d’études en environnement, forêt, agriculture et développement rural · web-9dc4f304a089b4d8 · 2026-12-27 · cd53b4f286a8bb22bca83fd7fe4489259fef7b2c1de1004dfdb5b63270741ab7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Contribution to the forest management plan of the Saint-Guilhem-le-Désert State Forest - SalvaTerra, Bureau d’études en environnement, forêt, agriculture et développement rural · web-9dc4f304a089b4d8 · 2026-12-27 · cd53b4f286a8bb22bca83fd7fe4489259fef7b2c1de1004dfdb5b63270741ab7",
+      "url": ""
+    },
+    {
+      "edition": "web-885f0288a9f6e029 · 2026-12-27 · bd236a573a1d5a60a0d8be0ce2f9d4b95eae2baa3c77617f5b1c499738b25e7d",
+      "id": "source-19f391c3c7061e48376f4291",
+      "locator": "https://www.banatic.interieur.gouv.fr/commune/34261-Saint-Guilhem-le-D%C3%A9sert",
+      "policy": {
+        "attribution": "Commune <!-- -->Saint-Guilhem-le-Désert<!-- --> | Base nationale sur l'intercommunalité et autres collectivités · web-885f0288a9f6e029 · 2026-12-27 · bd236a573a1d5a60a0d8be0ce2f9d4b95eae2baa3c77617f5b1c499738b25e7d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Commune <!-- -->Saint-Guilhem-le-Désert<!-- --> | Base nationale sur l'intercommunalité et autres collectivités · web-885f0288a9f6e029 · 2026-12-27 · bd236a573a1d5a60a0d8be0ce2f9d4b95eae2baa3c77617f5b1c499738b25e7d",
+      "url": ""
+    },
+    {
+      "edition": "web-08ceba4d9239ec4c · 2026-12-27 · db786d5e6f4c3b0eb8c8d1867f6d00283099e05736625470221dfb682f87c768",
+      "id": "source-2fb19b6f516ada8ba1e004a7",
+      "locator": "https://www.newadvent.org/cathen/15633a.htm",
+      "policy": {
+        "attribution": "CATHOLIC ENCYCLOPEDIA: St. William of Gellone · web-08ceba4d9239ec4c · 2026-12-27 · db786d5e6f4c3b0eb8c8d1867f6d00283099e05736625470221dfb682f87c768",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CATHOLIC ENCYCLOPEDIA: St. William of Gellone · web-08ceba4d9239ec4c · 2026-12-27 · db786d5e6f4c3b0eb8c8d1867f6d00283099e05736625470221dfb682f87c768",
+      "url": ""
+    }
+  ],
+  "title": "Saint-Guilhem-le-Désert",
+  "type": "Article"
+}
