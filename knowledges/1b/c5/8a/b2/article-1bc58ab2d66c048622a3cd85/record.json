@@ -1,0 +1,260 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-1bc58ab2d66c048622a3cd85",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le cache HTTP est un mécanisme du Web qui conserve la réponse d'un serveur à une requête, puis la réutilise pour répondre à des requêtes ultérieures. HTTP est le protocole par lequel un navigateur demande une page, une image ou un fichier à un serveur. La copie peut se trouver dans le navigateur ou dans un serveur intermédiaire placé sur le trajet. Dans le navigateur, une copie encore utilisable évite l'attente du réseau et le transfert des données. Dans un serveur intermédiaire, elle épargne surtout une demande au serveur qui a produit la réponse, mais elle doit en général encore parvenir au navigateur par le réseau. Le mécanisme est facultatif, mais la norme du protocole considère la réutilisation comme le comportement par défaut quand rien ne s'y oppose. Toute la difficulté est de savoir combien de temps une copie reste valable et à qui elle peut être montrée. Les sites règlent ces deux points à l'aide d'en-têtes, de courtes instructions jointes aux réponses. L'un des principaux, l'en-tête Cache-Control, accompagnait 74,2 % des réponses aux requêtes mobiles mesurées par le Web Almanac de 2021.",
+  "leadRefs": [
+    "source-31c2ffb647ce89bda54ea5b4",
+    "source-f7154598af11ab4aa0c9e40d",
+    "source-0fa8b7c734dda6fb6ebcd4ed",
+    "source-a53b68876075a8d407a18f4d",
+    "source-36de4adaadb105f17b98c332"
+  ],
+  "policy": {
+    "attribution": "Cache HTTP",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Caches privés et caches partagés",
+      "refs": [
+        "source-a53b68876075a8d407a18f4d",
+        "source-31c2ffb647ce89bda54ea5b4",
+        "source-0fa8b7c734dda6fb6ebcd4ed"
+      ],
+      "text": "La norme HTTP Caching, publiée par le RFC Editor, distingue deux types de caches. Un cache privé est réservé à un seul utilisateur. C'est typiquement celui du navigateur, qui peut donc garder une page personnalisée. Un cache partagé conserve des réponses destinées à plusieurs utilisateurs et se trouve le plus souvent, mais pas toujours, dans un intermédiaire entre le client et le serveur.\n\nLe guide de MDN, documentation de référence pour les développeurs, subdivise les caches partagés. Les caches de proxy appartiennent par exemple au réseau d'une organisation : ils réduisent le trafic sortant et échappent en général au contrôle du site consulté. Le chiffrement HTTPS a restreint leur rôle, car un intermédiaire qui ne fait que relayer un échange chiffré ne peut pas, dans bien des cas, en conserver le contenu. Les caches gérés sont au contraire installés par le service lui-même pour soulager son serveur d'origine, celui qui produit la réponse initiale. Les réseaux de diffusion de contenu, ou CDN, en font partie. Ils répartissent des serveurs dans le monde afin de répondre depuis un point proche de l'internaute.\n\nUn cache partagé peut aussi regrouper des requêtes identiques arrivées au même moment. Il n'en transmet alors qu'une au serveur d'origine et sert le résultat à tous les demandeurs."
+    },
+    {
+      "heading": "Ce qui est stocké et comment le retrouver",
+      "refs": [
+        "source-a53b68876075a8d407a18f4d",
+        "source-a9a9fbce44d5f73525527a4e",
+        "source-f7154598af11ab4aa0c9e40d"
+      ],
+      "text": "Le cas le plus courant est la réponse réussie à une requête GET, celle qui sert à obtenir une ressource. La norme permet aussi de conserver des redirections, des réponses incomplètes ou des résultats négatifs, comme l'erreur 404 signalant une ressource introuvable.\n\nPour retrouver une copie, le cache l'associe à une clé. L'adresse de la ressource en est l'élément de base, mais elle ne suffit pas toujours. Un serveur peut proposer plusieurs versions d'un même contenu à la même adresse. L'en-tête Vary indique alors quels éléments de la requête doivent entrer dans la clé, afin que chaque version soit distinguée des autres.\n\nUne réponse stockée n'est pas garantie de le rester jusqu'à son échéance. Elle peut disparaître plus tôt, notamment si l'utilisateur vide le cache de son navigateur. La norme signale que de nombreux caches éliminent les réponses à très longue durée bien avant la date prévue."
+    },
+    {
+      "heading": "La durée de fraîcheur",
+      "refs": [
+        "source-a53b68876075a8d407a18f4d",
+        "source-36de4adaadb105f17b98c332",
+        "source-f7154598af11ab4aa0c9e40d",
+        "source-31c2ffb647ce89bda54ea5b4"
+      ],
+      "text": "Une réponse est dite fraîche tant que sa durée de validité n'est pas écoulée, et périmée ensuite. Cette durée se compte à partir du moment où le serveur d'origine a produit la réponse, et non à partir de son arrivée dans le navigateur.\n\nLe serveur peut fixer l'échéance lui-même. L'en-tête Expires donne une date. Dans Cache-Control, l'instruction max-age donne une durée en secondes : max-age=600 correspond ainsi à 10 minutes.\n\nSi le serveur n'indique aucune échéance, la réponse peut malgré tout être conservée, sous certaines conditions. Le cache estime alors lui-même une durée, ce que l'on appelle la mise en cache heuristique. Quand la date de dernière modification est connue, la norme encourage les caches à ne pas dépasser une fraction du temps écoulé depuis cette date, et cite 10 % comme réglage typique. Un fichier inchangé depuis longtemps est ainsi présumé stable, ce qui reste une supposition. Le cache ne peut pas recourir à cette estimation lorsqu'une échéance explicite est présente."
+    },
+    {
+      "heading": "La validation d'une copie périmée",
+      "refs": [
+        "source-31c2ffb647ce89bda54ea5b4",
+        "source-36de4adaadb105f17b98c332",
+        "source-f7154598af11ab4aa0c9e40d"
+      ],
+      "text": "Une copie périmée n'est pas forcément fausse : le fichier d'origine peut être resté identique. Le cache peut donc interroger le serveur au lieu de tout télécharger de nouveau. Cette vérification s'appelle la validation.\n\nElle repose sur un repère fourni avec la première réponse. L'en-tête ETag contient un identifiant de version, souvent une empreinte calculée à partir du contenu. L'en-tête Last-Modified indique la date de dernière modification. Le navigateur renvoie ce repère au serveur. Si rien n'a changé, celui-ci répond par le code 304, « Not Modified », et la copie locale peut resservir. Sinon, il envoie la nouvelle version avec le code habituel de succès, 200.\n\nLa réponse 304 est beaucoup plus légère qu'une réponse complète, mais elle exige tout de même un échange avec le serveur. Une copie encore fraîche évite en principe jusqu'à cet échange. Le guide web.dev de Google recommande l'ETag, qu'il juge plus précis que la date. MDN conseille de fournir les deux, car la date sert aussi à d'autres outils, tels que les robots d'indexation."
+    },
+    {
+      "heading": "Les consignes données par les sites",
+      "refs": [
+        "source-31c2ffb647ce89bda54ea5b4",
+        "source-a53b68876075a8d407a18f4d",
+        "source-f7154598af11ab4aa0c9e40d"
+      ],
+      "text": "Plusieurs instructions de Cache-Control précisent ce qu'un cache a le droit de faire. Leurs noms prêtent parfois à confusion. L'instruction no-store demande de ne conserver la réponse dans aucun cache. L'instruction no-cache autorise le stockage, mais impose une validation avant chaque réutilisation. L'instruction private réserve la réponse aux caches privés et convient donc aux contenus personnalisés.\n\nCes règles ont des exceptions. Selon MDN, no-cache ne garantit pas une vérification quand l'internaute utilise le bouton de retour, car le navigateur peut restaurer la page telle qu'elle était. Certains caches gérés peuvent aussi être configurés pour suivre leurs propres réglages plutôt que les en-têtes.\n\nUne fois un fichier conservé pour un an dans les navigateurs, le site ne peut pas leur signaler une correction urgente tant que l'adresse reste la même. Le guide web.dev conseille donc de réserver cette longue durée aux fichiers dont l'adresse contient un numéro de version ou une empreinte. Toute modification crée alors une nouvelle adresse, que le navigateur télécharge comme un fichier nouveau. Les pages HTML gardent en revanche presque toujours une adresse fixe : elles se prêtent mieux à la validation. Selon MDN, la norme ne définit pour l'essentiel aucun moyen d'effacer explicitement une copie, mais les caches gérés permettent de la supprimer par leurs propres commandes."
+    },
+    {
+      "heading": "Les débuts au CERN",
+      "refs": [
+        "source-0f6b4d8145fc41a50f0e5f16",
+        "source-679c498d1791b493e2a9c360"
+      ],
+      "text": "Les questions actuelles se posaient déjà aux débuts du Web. La documentation de CERN httpd, logiciel serveur du CERN, présente celui-ci comme étant « probablement » le premier proxy, ou serveur relais, du Web à avoir proposé un cache. Cette antériorité est donc une affirmation prudente de ses propres auteurs. Le texte est conservé dans les archives historiques du World Wide Web Consortium, l'organisme de normalisation du Web, qui le classent au milieu des années quatre-vingt-dix. Ce classement situe le document, mais ne dit pas quand le cache a été mis en service.\n\nLe cache était enregistré sur disque et survivait au redémarrage de la machine. Il pouvait même servir sans connexion, par exemple pour une démonstration sur un ordinateur portable. Les réponses à des recherches et les documents protégés en étaient exclus.\n\nLes auteurs constataient que très peu de serveurs indiquaient une date d'expiration. Ils recouraient donc à des estimations, tout en soulignant qu'un document longtemps stable peut changer brusquement. Leur logiciel savait déjà interroger le serveur d'origine par une requête conditionnelle, qui ne renvoie le document que s'il a changé. Pour libérer de la place, il supprimait par défaut les fichiers expirés. Un autre mode les gardait aussi longtemps que possible, puisqu'une simple vérification suffisait souvent à les rendre de nouveau utilisables."
+    },
+    {
+      "heading": "Usage et efficacité mesurés",
+      "refs": [
+        "source-36de4adaadb105f17b98c332",
+        "source-16c50aa295623012caf78097",
+        "source-f5eb358b0c7d6ac89b6d71fa"
+      ],
+      "text": "Le Web Almanac, bilan statistique du projet HTTP Archive, a mesuré l'emploi des en-têtes en 2021. Cache-Control figurait dans 74,8 % des réponses aux requêtes faites depuis un ordinateur, une part en hausse régulière depuis 2019. Sur mobile, 25,1 % des requêtes ne recevaient ni Cache-Control ni Expires. Ces chiffres décrivent les consignes envoyées par les serveurs. Ils ne disent pas combien de téléchargements ont été réellement évités.\n\nL'efficacité d'un cache dépend de la répétition des demandes. Lee Breslau, Pei Cao et leurs coauteurs l'ont étudiée à partir de journaux de requêtes de plusieurs proxys, dans un article annoncé pour les actes de la conférence Infocom'99, à la fin des années quatre-vingt-dix. Selon le résumé de l'article, ils y observent une popularité très inégale des pages, proche de la loi de Zipf : quelques pages concentrent beaucoup de demandes, tandis qu'un grand nombre d'autres sont rarement consultées. L'ampleur de cette inégalité varie d'un journal à l'autre. Selon eux, un modèle simple fondé sur cette répartition suffit à reproduire certaines propriétés du taux de réussite, c'est-à-dire de la part des demandes satisfaites par le cache. Ce travail porte sur les proxys de l'époque et ne permet pas de chiffrer le gain obtenu dans les navigateurs d'aujourd'hui."
+    },
+    {
+      "heading": "Le cloisonnement au nom de la vie privée",
+      "refs": [
+        "source-a9a9fbce44d5f73525527a4e"
+      ],
+      "text": "Même privé, un cache peut trahir son utilisateur. Une ressource déjà présente arrive plus vite qu'une ressource à télécharger. En mesurant ce délai, un site peut donc deviner que le navigateur l'a déjà obtenue auparavant, et en tirer des indices sur les visites passées.\n\nJusqu'à la version 85, Chrome identifiait les copies par leur seule adresse. Une image chargée sur un premier site pouvait ainsi resservir sur un autre. Un billet de l'équipe de Chrome décrit le changement déployé progressivement jusqu'à la fin de 2020 : la clé comprend désormais aussi le site affiché et celui du cadre qui demande la ressource. Une même image utilisée par deux sites différents est alors téléchargée séparément pour chacun.\n\nCette protection a un coût. Le billet fait état d'une hausse d'environ 3,6 % des échecs de cache, c'est-à-dire des cas où aucune copie utilisable n'est trouvée, et d'environ 4 % de la part des octets chargés depuis le réseau. L'effet sur le délai d'apparition du premier contenu est jugé modeste, autour de 0,3 %. Ces résultats proviennent de l'éditeur du navigateur et ne valent que pour Chrome. Les services qui fournissent des polices ou des scripts communs à de nombreux sites peuvent voir leur trafic augmenter."
+    },
+    {
+      "heading": "Les attaques contre les caches partagés",
+      "refs": [
+        "source-0fa8b7c734dda6fb6ebcd4ed"
+      ],
+      "text": "Un cache partagé qui conserve par erreur une page personnelle risque de la livrer à autrui. L'attaque dite de tromperie de cache, présentée en 2017 par un chercheur nommé Gil, provoque délibérément cette erreur. Elle exploite un désaccord entre le serveur d'origine et le cache sur l'interprétation d'une adresse. Le premier renvoie une page privée, que le second prend pour un contenu susceptible d'être conservé. L'attaquant peut ensuite récupérer la copie. Aucun des deux systèmes n'est nécessairement mal réglé : le défaut naît de leur combinaison.\n\nDeux ans après cette divulgation, une étude diffusée sur arXiv, « Cached and Confused », constatait que des sites très fréquentés restaient vulnérables. Sa première expérience a trouvé la faille dans 16 sites sur 295, tirés du classement Alexa Top 5K. Certains laissaient fuir des données personnelles ou des jetons de sécurité permettant d'usurper une identité. Des pages portant l'instruction no-store avaient malgré tout été conservées, ce que les auteurs attribuent à des réglages de cache primant sur les en-têtes.\n\nToutes les pages vulnérables observées passaient par un CDN. Les auteurs refusent pourtant d'en conclure que ces réseaux augmentent le risque, puisque 82,7 % des sites examinés en utilisaient un. L'échantillon, limité à des sites populaires, ne renseigne pas sur l'ensemble du Web, ni sur la situation actuelle."
+    }
+  ],
+  "slug": "article-1bc58ab2d66c048622a3cd85",
+  "sources": [
+    {
+      "edition": "web-382c09809271189d · 2026-12-27 · e408001ab054e8772616416839883870f28028d5b4196c810456a089177936e5",
+      "id": "source-31c2ffb647ce89bda54ea5b4",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "policy": {
+        "attribution": "HTTP caching - HTTP | MDN · web-382c09809271189d · 2026-12-27 · e408001ab054e8772616416839883870f28028d5b4196c810456a089177936e5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTTP caching - HTTP | MDN · web-382c09809271189d · 2026-12-27 · e408001ab054e8772616416839883870f28028d5b4196c810456a089177936e5",
+      "url": ""
+    },
+    {
+      "edition": "web-fe980eb17297c575 · 2026-12-27 · 6375b53c62ce85a75cc677da0ff457e0952fceff2fe9fef5797e65801fded870",
+      "id": "source-f7154598af11ab4aa0c9e40d",
+      "locator": "https://web.dev/articles/http-cache",
+      "policy": {
+        "attribution": "Prevent unnecessary network requests with the HTTP Cache | Articles | web.dev · web-fe980eb17297c575 · 2026-12-27 · 6375b53c62ce85a75cc677da0ff457e0952fceff2fe9fef5797e65801fded870",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Prevent unnecessary network requests with the HTTP Cache | Articles | web.dev · web-fe980eb17297c575 · 2026-12-27 · 6375b53c62ce85a75cc677da0ff457e0952fceff2fe9fef5797e65801fded870",
+      "url": ""
+    },
+    {
+      "edition": "web-a96a4b71cb646285 · 2026-12-27 · b9574ba45f21676f01bf3a0eacfd5adf4fd606b73ae5b33b8005407c32c40e72",
+      "id": "source-0fa8b7c734dda6fb6ebcd4ed",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1912.10190",
+      "policy": {
+        "attribution": "[1912.10190] Cached and Confused: Web Cache Deception in the Wild · web-a96a4b71cb646285 · 2026-12-27 · b9574ba45f21676f01bf3a0eacfd5adf4fd606b73ae5b33b8005407c32c40e72",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1912.10190] Cached and Confused: Web Cache Deception in the Wild · web-a96a4b71cb646285 · 2026-12-27 · b9574ba45f21676f01bf3a0eacfd5adf4fd606b73ae5b33b8005407c32c40e72",
+      "url": ""
+    },
+    {
+      "edition": "web-e7c75f7b28f3ec43 · 2026-12-27 · ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7",
+      "id": "source-a53b68876075a8d407a18f4d",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "policy": {
+        "attribution": "RFC 9111: HTTP Caching · web-e7c75f7b28f3ec43 · 2026-12-27 · ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9111: HTTP Caching · web-e7c75f7b28f3ec43 · 2026-12-27 · ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7",
+      "url": ""
+    },
+    {
+      "edition": "web-9d2090a0116d1332 · 2026-12-27 · 502fa905ddedb0fdf5626d2b30f529d412bedab388ebcc50d51a74c08d0527de",
+      "id": "source-36de4adaadb105f17b98c332",
+      "locator": "https://almanac.httparchive.org/en/2021/caching",
+      "policy": {
+        "attribution": "Caching | 2021 | The Web Almanac by HTTP Archive · web-9d2090a0116d1332 · 2026-12-27 · 502fa905ddedb0fdf5626d2b30f529d412bedab388ebcc50d51a74c08d0527de",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Caching | 2021 | The Web Almanac by HTTP Archive · web-9d2090a0116d1332 · 2026-12-27 · 502fa905ddedb0fdf5626d2b30f529d412bedab388ebcc50d51a74c08d0527de",
+      "url": ""
+    },
+    {
+      "edition": "web-eae5c0002599bbe6 · 2026-12-27 · d565db0250af6124d0bd99b2ba83514a0aa3af4fbaea2b69693c01c680a48302",
+      "id": "source-a9a9fbce44d5f73525527a4e",
+      "locator": "https://developer.chrome.com/blog/http-cache-partitioning",
+      "policy": {
+        "attribution": "Gaining security and privacy by partitioning the cache | Blog | Chrome for Developers · web-eae5c0002599bbe6 · 2026-12-27 · d565db0250af6124d0bd99b2ba83514a0aa3af4fbaea2b69693c01c680a48302",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gaining security and privacy by partitioning the cache | Blog | Chrome for Developers · web-eae5c0002599bbe6 · 2026-12-27 · d565db0250af6124d0bd99b2ba83514a0aa3af4fbaea2b69693c01c680a48302",
+      "url": ""
+    },
+    {
+      "edition": "web-c899c697edda8cab · 2026-12-27 · e40a48a03f3b725a9e76b2a95104a1c743c9c33470d9479934e80df7718bbfc5",
+      "id": "source-0f6b4d8145fc41a50f0e5f16",
+      "locator": "https://www.w3.org/History/1994/WWW/Proxies/Caching/Overview.html",
+      "policy": {
+        "attribution": "Caching algorithm of CERN httpd · web-c899c697edda8cab · 2026-12-27 · e40a48a03f3b725a9e76b2a95104a1c743c9c33470d9479934e80df7718bbfc5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Caching algorithm of CERN httpd · web-c899c697edda8cab · 2026-12-27 · e40a48a03f3b725a9e76b2a95104a1c743c9c33470d9479934e80df7718bbfc5",
+      "url": ""
+    },
+    {
+      "edition": "web-70fca5b5a2ba3cda · 2026-12-27 · cf5dd1add0bbabeb65e8e7db8d80362ffba6ef00477b8cdf1e1d696a0343bf53",
+      "id": "source-679c498d1791b493e2a9c360",
+      "locator": "https://www.w3.org/History/1994/WWW/Proxies/Caching.html",
+      "policy": {
+        "attribution": "Proxy caching · web-70fca5b5a2ba3cda · 2026-12-27 · cf5dd1add0bbabeb65e8e7db8d80362ffba6ef00477b8cdf1e1d696a0343bf53",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Proxy caching · web-70fca5b5a2ba3cda · 2026-12-27 · cf5dd1add0bbabeb65e8e7db8d80362ffba6ef00477b8cdf1e1d696a0343bf53",
+      "url": ""
+    },
+    {
+      "edition": "web-7c39f10129577e0f · 2026-12-27 · 4202333851ff17af060d24bab8428c035e090f9d73bdc6051d74f61c6f13f9d1",
+      "id": "source-16c50aa295623012caf78097",
+      "locator": "https://pages.cs.wisc.edu/~cao/papers/zipf-implications.html",
+      "policy": {
+        "attribution": "Web Caching and Zipf-like Distributions: Evidence and Implications · web-7c39f10129577e0f · 2026-12-27 · 4202333851ff17af060d24bab8428c035e090f9d73bdc6051d74f61c6f13f9d1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Web Caching and Zipf-like Distributions: Evidence and Implications · web-7c39f10129577e0f · 2026-12-27 · 4202333851ff17af060d24bab8428c035e090f9d73bdc6051d74f61c6f13f9d1",
+      "url": ""
+    },
+    {
+      "edition": "web-4a3269dd3d2dba77 · 2026-12-27 · 8399a95a80210add42aa884764eaeae8090221e88648019f4d783266a19b4cc4",
+      "id": "source-f5eb358b0c7d6ac89b6d71fa",
+      "locator": "https://pages.cs.wisc.edu/~cao/publications.html",
+      "policy": {
+        "attribution": "Recent Publications and Talks of Pei Cao · web-4a3269dd3d2dba77 · 2026-12-27 · 8399a95a80210add42aa884764eaeae8090221e88648019f4d783266a19b4cc4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Recent Publications and Talks of Pei Cao · web-4a3269dd3d2dba77 · 2026-12-27 · 8399a95a80210add42aa884764eaeae8090221e88648019f4d783266a19b4cc4",
+      "url": ""
+    }
+  ],
+  "title": "Cache HTTP",
+  "type": "Article"
+}

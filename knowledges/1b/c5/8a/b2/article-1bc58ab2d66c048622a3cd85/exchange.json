@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Mécanisme informatique du Web qui conserve temporairement des réponses HTTP, dans le navigateur ou un serveur intermédiaire, afin de les réutiliser sans nouveau téléchargement.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/navigateurs",
+  "alias": "cache-http",
+  "filename": "article-1bc58ab2d66c048622a3cd85.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1af9b591ca1a09323075b393856b16d2ecc8bead57d70d51d97eef32c4d885f0",
+    "layout.json": "f69966852e8b17f88b1af43b72ec719c2918924d77728ea73521d2f0f771ab00",
+    "links.json": "14a79e279bfcf551ba2b180db042b6147869bf201fe6afa86a7ee88375efc9dc",
+    "record.json": "f5c499072a19ed1c9c52775ee608c496353fcda743fe59d4d0413c6193a6994f"
+  }
+}
