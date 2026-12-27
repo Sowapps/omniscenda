@@ -1,6 +1,6 @@
-# DOM
+# Département d'outre-mer
 
-[Catalogue](../../../../../README.md) · [Web](../../../../../navigation/web/README.md) · [Technologies](../../../../../navigation/web/technologies.md)
+[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Régions](../../../../../navigation/geographie/regions.md)
 
 Dans le vocabulaire administratif français, le sigle DOM désigne un département d'outre-mer, c'est-à-dire un département français situé loin de l'Hexagone. L'appellation remonte à 1946 : quatre anciennes colonies, la Guadeloupe, la Martinique, la Guyane et La Réunion, sont alors devenues des départements. Mayotte, dans l'océan Indien, est devenue en 2011 le cinquième DOM et le 101e département français. Les lois nationales s'y appliquent en principe comme ailleurs en France, avec des adaptations possibles. Leur histoire est liée à la sortie du système colonial et à une promesse d'égalité dont la réalisation reste discutée, notamment en raison d'une pauvreté bien plus répandue que dans l'Hexagone. 〔1, 2, 3, 4〕
 
@@ -45,3 +45,4 @@ Les milieux naturels des DOM sont variés. L'Office français de la biodiversit�
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)
