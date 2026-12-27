@@ -1,0 +1,201 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-10ed43bfb99979905b5b3ec4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le véganisme est un mode de vie et une pratique alimentaire qui excluent tout produit issu des animaux ou de leur exploitation. Il se distingue du végétarisme, qui écarte la viande et le poisson mais peut conserver des aliments d'origine animale comme le lait ou les œufs. Selon une synthèse de la Chaire bien-être animal, liée à l'école vétérinaire VetAgro Sup, les régimes sans viande restent minoritaires en France et sont adoptés surtout pour des raisons éthiques. La Société allemande de nutrition juge qu'une alimentation végane peut être favorable à la santé dans la population générale, à condition notamment d'être complétée en vitamine B12 et bien planifiée. Le NHS, le service de santé britannique, indique pour sa part que les sources de cette vitamine sont limitées pour les véganes et qu'un complément peut être nécessaire. La société allemande ne se prononce ni pour ni contre ce régime dans les groupes vulnérables, comme les enfants et les femmes enceintes. Une étude britannique publiée en 2023 associe l'alimentation végane à une empreinte environnementale plus faible que celle des gros mangeurs de viande. Une étude de cohorte publiée en 2020 l'associe à un risque de fracture plus élevé que chez les mangeurs de viande.",
+  "leadRefs": [
+    "source-78ec6e809d932dca93403ea6",
+    "source-f723bca8d48c92d96e8389ce",
+    "source-6dd7bae28fe5146310a73066",
+    "source-e21a2ba5eb4005b409c19ca7",
+    "source-1af25aa113b37a058e7881fd"
+  ],
+  "policy": {
+    "attribution": "Véganisme",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un mode de vie et un régime",
+      "refs": [
+        "source-78ec6e809d932dca93403ea6"
+      ],
+      "text": "Le mot véganisme a deux usages. Au sens large, il désigne un mode de vie : l'exclusion porte sur tout produit issu des animaux, qu'il se mange ou non. Au sens étroit, il désigne la seule alimentation. On parle alors aussi de végétalisme ou de régime végan. Les enquêtes et les études de santé citées dans cet article portent presque toujours sur ce second sens. Leurs résultats ne décrivent donc pas l'ensemble des pratiques véganes.\n\nLa frontière entre les catégories est moins nette dans les faits que dans les mots. La Chaire bien-être animal rapporte une enquête menée en 2018 par le Crédoc, un centre de recherche français sur les conditions de vie. La part des personnes qui s'y déclaraient végétariennes ou véganes par leur alimentation dépassait celle des personnes disant ne jamais manger de produits carnés. La Chaire y voit deux explications possibles : des définitions mal connues, ou des écarts occasionnels chez des personnes qui se considèrent globalement comme végétariennes ou véganes.\n\nLes sources retenues ici ne permettent pas de retracer l'apparition du mot ni la formation du mouvement végane."
+    },
+    {
+      "heading": "Les motivations",
+      "refs": [
+        "source-78ec6e809d932dca93403ea6",
+        "source-f723bca8d48c92d96e8389ce"
+      ],
+      "text": "D'après la Chaire bien-être animal, les personnes végétariennes et véganes ont adopté un régime sans viande principalement pour des raisons éthiques, en particulier liées au bien-être des animaux. Ce constat réunit les deux groupes et ne mesure pas séparément les motivations des véganes.\n\nLa santé et l'environnement font également partie du débat public et scientifique. La Société allemande de nutrition, connue sous le sigle DGE, a ainsi élargi sa position sur l'alimentation végane, d'abord centrée sur les apports en nutriments, à l'examen d'autres dimensions d'une alimentation durable. Elle a finalement laissé de côté le bien-être animal et les aspects sociaux, car les méthodes permettant d'évaluer les effets du régime végan dans ces domaines ne sont pas encore bien établies ou ne sont pas appliquées de façon complète. Cette absence tient donc aux outils de mesure. Elle ne signifie pas que ces effets seraient nuls."
+    },
+    {
+      "heading": "Une pratique minoritaire",
+      "refs": [
+        "source-78ec6e809d932dca93403ea6"
+      ],
+      "text": "Les chiffres reposent sur des déclarations et varient selon les enquêtes. Ils réunissent souvent végétariens et véganes, ce qui empêche d'isoler ces derniers. Pour la France, la Chaire bien-être animal situe entre 2 % et 6 % la part de la population déclarant un régime sans viande. Une étude de Statista de 2022, qu'elle cite, avance 3 % de végétariens et 3 % de véganes.\n\nL'enquête du Crédoc de 2018 permet une comparaison européenne. La part des personnes se déclarant végétariennes ou véganes par leur alimentation y était de 5,6 % en Allemagne, de 2,8 % en Espagne et de 8 % au Royaume-Uni. Hors d'Europe, la Chaire signale le cas particulier de l'Inde, où 14 % des personnes se déclarent véganes par leur alimentation et 26 % végétariennes.\n\nLa baisse de la consommation de viande ne signifie pas que les végétariens sont plus nombreux. En France, la consommation moyenne est passée de 105 kg par personne en 1992 à 88 kg en 2018, en poids de carcasse, même si celle de volaille continuait d'augmenter. Or, selon des sondages OpinionWay pour Terra eco cités par la Chaire, le nombre de végétariens est resté stable depuis 2012. La Chaire estime que l'intérêt pour le flexitarisme, c'est-à-dire une consommation de viande réduite mais non supprimée, pourrait expliquer le développement récent des produits végétariens et véganes. Leur présence accrue peut donner l'impression que les végétariens et les véganes stricts sont nombreux, alors qu'ils le sont peu."
+    },
+    {
+      "heading": "L'équilibre nutritionnel",
+      "refs": [
+        "source-f723bca8d48c92d96e8389ce",
+        "source-6dd7bae28fe5146310a73066",
+        "source-ad744f6cbffeeb8b2c2e9dff"
+      ],
+      "text": "Écarter tous les aliments d'origine animale supprime des sources importantes de certains nutriments. La question centrale est donc celle des nutriments dits critiques, dont l'apport risque d'être insuffisant. Le NHS cite notamment le calcium, le fer, la vitamine B12, l'iode et le sélénium parmi ceux qui peuvent manquer quand un régime végan est mal planifié.\n\nLa vitamine B12 est nécessaire au maintien d'un sang et d'un système nerveux sains. Le NHS rappelle que beaucoup de personnes la tirent de la viande, du poisson et des produits laitiers, et que ses sources sont limitées pour les véganes. Une revue publiée en 2016 dans Nutrients, consacrée aux végétariens, véganes compris, décrit les effets possibles d'une carence. Celle-ci s'accompagne d'une augmentation du volume des globules rouges. Elle peut aussi causer des troubles neurologiques, comme une démarche instable ou des pertes de mémoire à court terme, même sans anémie, c'est-à-dire sans manque d'hémoglobine dans le sang. Si elle est corrigée tardivement, l'atteinte de la myéline, la gaine qui entoure des fibres nerveuses, peut être irréversible.\n\nEn 2016, la DGE concluait qu'une alimentation végane sans compléments ne permettait pas de couvrir correctement les besoins en nutriments critiques, ou seulement avec difficulté. Elle jugeait accru le risque de carence, et donc de problèmes de santé.\n\nSa dernière position citée ici, postérieure à celles de 2016 et de 2020 mais dont l'année n'est pas précisée, est plus nuancée. Elle relève des avantages et des inconvénients possibles par rapport à d'autres régimes. Pour la population générale, elle considère que l'alimentation végane peut, comme d'autres, être favorable à la santé sous trois conditions : une supplémentation en vitamine B12, un choix d'aliments équilibré et bien planifié, et une couverture suffisante des besoins en nutriments critiques, éventuellement par d'autres compléments.\n\nLa vitamine B12 est le seul nutriment dont la DGE pose explicitement la supplémentation comme condition dans ce résumé de sa position. Le NHS est moins catégorique : dans une page d'information dont l'année n'est pas non plus précisée ici, il indique qu'un complément de vitamine B12 peut être nécessaire aux véganes. Il ajoute qu'une alimentation végane variée et équilibrée, comprenant des aliments enrichis et des compléments, peut fournir les nutriments nécessaires. Cet article n'indique pas les quantités de vitamine B12 recommandées, qui relèvent des recommandations professionnelles."
+    },
+    {
+      "heading": "Les groupes vulnérables",
+      "refs": [
+        "source-f723bca8d48c92d96e8389ce",
+        "source-6dd7bae28fe5146310a73066",
+        "source-ad744f6cbffeeb8b2c2e9dff"
+      ],
+      "text": "La DGE traite à part les enfants, les adolescents, les femmes enceintes, celles qui allaitent et les personnes âgées. En 2016, elle ne recommandait pas l'alimentation végane pendant la grossesse, l'allaitement, l'enfance et l'adolescence. En 2020, elle a maintenu cette position, faute de données suffisantes.\n\nDans sa mise à jour ultérieure, dont l'année n'est pas précisée ici, elle indique ne pouvoir formuler de recommandation claire ni en faveur de ce régime ni contre lui, car les données restent limitées. Cette neutralité n'équivaut pas à un feu vert. La DGE souligne qu'une mise en œuvre inadaptée peut avoir des conséquences parfois irréversibles et que ces groupes ont besoin de connaissances nutritionnelles particulièrement solides.\n\nLe NHS britannique aborde lui aussi la grossesse, l'allaitement et l'enfance, sans que l'année de sa page soit précisée ici. Pendant la grossesse et l'allaitement, il indique qu'un régime végan doit apporter assez de vitamines et de minéraux pour que l'enfant se développe en bonne santé. Un enfant élevé avec ce régime a besoin, selon lui, d'aliments très variés qui fournissent l'énergie et les vitamines nécessaires à sa croissance.\n\nLa vitamine B12, nécessaire au système nerveux, illustre cet enjeu. D'après la revue de 2016 parue dans Nutrients, des réserves insuffisantes chez une mère végétarienne peuvent être responsables d'une carence chez le nourrisson, ainsi que de retards de croissance et de développement neurologique. L'accompagnement de ces groupes relève des recommandations professionnelles.\n\nCes positions émanent d'une société savante allemande et du service de santé britannique. D'autres pays peuvent avoir retenu des formulations différentes."
+    },
+    {
+      "heading": "La solidité des preuves cardiovasculaires",
+      "refs": [
+        "source-b50f32a9266d9cd5eece5e74"
+      ],
+      "text": "Une revue de revues systématiques publiée en 2024 dans l'American Journal of Preventive Cardiology a rassemblé les travaux parus de 2018 à mars 2024 sur les régimes végétariens et véganes chez des adultes présumés en bonne santé. Elle examine notamment les maladies cardiovasculaires et la mortalité qui leur est liée. Elle s'intéresse aussi à des facteurs de risque de ces maladies, dont la pression artérielle et le cholestérol LDL, une forme de cholestérol mesurée dans le sang.\n\nCet article ne rapporte pas les effets mesurés par la revue. Il ne permet donc pas de dire si le régime végan protège ou non le cœur et les vaisseaux. Il retient seulement le degré de certitude attribué par les auteurs à une partie des résultats, sans pouvoir préciser la maladie ou le facteur de risque concerné. Ce degré était modéré pour l'ensemble des régimes végétariens, véganes compris, mais faible pour le régime végan pris seul. Dans ce second cas, la marge d'incertitude statistique comprenait l'absence d'effet. Un résultat obtenu chez l'ensemble des végétariens ne peut donc pas être attribué tel quel aux véganes.\n\nLes catégories comportent aussi une imprécision. Dans les études d'observation retenues, une personne pouvait être classée comme végétarienne même si elle mangeait de la viande, de la volaille ou du poisson jusqu'à une fois par mois."
+    },
+    {
+      "heading": "Le risque de fracture",
+      "refs": [
+        "source-1af25aa113b37a058e7881fd",
+        "source-e21a2ba5eb4005b409c19ca7"
+      ],
+      "text": "Une étude publiée en 2020 dans BMC Medicine a comparé les fractures survenues chez des mangeurs de viande, des mangeurs de poisson, des végétariens et des véganes de la cohorte britannique EPIC-Oxford, un groupe de participants suivis dans le temps. Après prise en compte de facteurs sociaux, du mode de vie et de l'indice de masse corporelle, qui rapporte le poids à la taille, le risque de fracture de la hanche était 2,31 fois plus élevé chez les véganes que chez les mangeurs de viande. L'intervalle de confiance à 95 % allait de 1,66 à 3,22. L'écart correspondait à 14,9 cas supplémentaires pour 1000 personnes sur 10 ans. Ce risque était aussi plus élevé, mais dans une moindre mesure, chez les végétariens et les mangeurs de poisson. Pour l'ensemble des fractures, le rapport entre véganes et mangeurs de viande était de 1,43. Aucune différence significative n'apparaissait pour le poignet et la cheville.\n\nSelon les auteurs, ces écarts tiennent probablement en partie à un indice de masse corporelle plus bas, et peut-être à des apports plus faibles en calcium et en protéines. Les différences persistaient toutefois chez les véganes une fois ces éléments pris en compte. D'autres facteurs pourraient donc intervenir.\n\nIl s'agit d'une étude d'observation : elle établit une association, sans prouver que le régime cause à lui seul les fractures. Les auteurs demandent des travaux sur des populations plus récentes et non européennes."
+    },
+    {
+      "heading": "L'empreinte environnementale",
+      "refs": [
+        "source-e21a2ba5eb4005b409c19ca7",
+        "source-f723bca8d48c92d96e8389ce"
+      ],
+      "text": "Une étude publiée en 2023 dans Nature Food a relié les habitudes alimentaires déclarées de 55 504 personnes au Royaume-Uni à des données sur les effets environnementaux des aliments, issues de 570 analyses de cycle de vie. Ces analyses évaluent les effets d'un produit au long de sa production et couvraient plus de 38 000 exploitations agricoles dans 119 pays. Les participants appartenaient à la cohorte EPIC-Oxford, comme ceux de l'étude sur les fractures.\n\nLes auteurs comparent les véganes aux gros mangeurs de viande, qui en consomment au moins 100 g par jour. Les émissions de gaz à effet de serre liées à l'alimentation des véganes représentaient 25,1 % de celles de ce groupe, avec un intervalle d'incertitude de 15,1 à 37,0 %. La proportion était de 25,1 % pour l'usage des terres, de 46,4 % pour l'eau et de 34,3 % pour l'atteinte à la biodiversité. Ces trois estimations sont très incertaines : l'intervalle va de 7,1 à 44,5 % pour l'usage des terres, de 21,0 à 81,0 % pour l'eau et de 12,0 à 65,3 % pour la biodiversité.\n\nLe point de comparaison compte beaucoup. Entre petits et gros mangeurs de viande, l'écart atteignait déjà au moins 30 % pour la plupart des indicateurs. Les auteurs concluent que l'impact augmente avec la quantité d'aliments d'origine animale, malgré de fortes variations selon le lieu et le mode de production.\n\nLa DGE juge elle aussi l'alimentation végane particulièrement favorable à l'environnement et la présente comme une mesure recommandée pour réduire l'impact des systèmes alimentaires. En tenant compte à la fois de la santé et de l'environnement, elle recommande une alimentation comportant nettement moins d'aliments d'origine animale."
+    }
+  ],
+  "slug": "article-10ed43bfb99979905b5b3ec4",
+  "sources": [
+    {
+      "edition": "web-5f52fb6845554b9c · 2026-12-27 · 6c9488d922b5b42db63ba78768845f70df807cbc3eb82e46dfc9bc5f77edd4e5",
+      "id": "source-78ec6e809d932dca93403ea6",
+      "locator": "https://chaire-bea.vetagro-sup.fr/en/the-share-of-people-on-meat-free-diets-is-growing-true-or-false/",
+      "policy": {
+        "attribution": "The share of people on meat-free diets is growing, TRUE or FALSE? - Chaire bien-être animal · web-5f52fb6845554b9c · 2026-12-27 · 6c9488d922b5b42db63ba78768845f70df807cbc3eb82e46dfc9bc5f77edd4e5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The share of people on meat-free diets is growing, TRUE or FALSE? - Chaire bien-être animal · web-5f52fb6845554b9c · 2026-12-27 · 6c9488d922b5b42db63ba78768845f70df807cbc3eb82e46dfc9bc5f77edd4e5",
+      "url": ""
+    },
+    {
+      "edition": "web-7827acf11abd763c · 2026-12-27 · 007bcb59bdde4b181bf7f80afe047b181659564db92ebca37bb41afc48744385",
+      "id": "source-f723bca8d48c92d96e8389ce",
+      "locator": "https://ernaehrungs-umschau.de/download/update-of-the-dge-position-on-vegan-diet/",
+      "policy": {
+        "attribution": "Update of the DGE position on vegan diet - ERNÄHRUNGS UMSCHAU · web-7827acf11abd763c · 2026-12-27 · 007bcb59bdde4b181bf7f80afe047b181659564db92ebca37bb41afc48744385",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Update of the DGE position on vegan diet - ERNÄHRUNGS UMSCHAU · web-7827acf11abd763c · 2026-12-27 · 007bcb59bdde4b181bf7f80afe047b181659564db92ebca37bb41afc48744385",
+      "url": ""
+    },
+    {
+      "edition": "web-d810b3199dc132f2 · 2026-12-27 · 3bf6e3b20d78a3030abf9c4569d9b41d5901d425387fd832f0912446b4fc9aef",
+      "id": "source-6dd7bae28fe5146310a73066",
+      "locator": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/",
+      "policy": {
+        "attribution": "The vegan diet - NHS · web-d810b3199dc132f2 · 2026-12-27 · 3bf6e3b20d78a3030abf9c4569d9b41d5901d425387fd832f0912446b4fc9aef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The vegan diet - NHS · web-d810b3199dc132f2 · 2026-12-27 · 3bf6e3b20d78a3030abf9c4569d9b41d5901d425387fd832f0912446b4fc9aef",
+      "url": ""
+    },
+    {
+      "edition": "PMC10365988 · 2026-12-27 · 4cbc2d96af0f3aaff0813f5812736f4b7160b7265476077fbe19d4b020e69b25",
+      "id": "source-e21a2ba5eb4005b409c19ca7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10365988.1/PMC10365988.1.xml",
+      "policy": {
+        "attribution": "Vegans, vegetarians, fish-eaters and meat-eaters in the UK show discrepant environmental impacts · PMC10365988 · 2026-12-27 · 4cbc2d96af0f3aaff0813f5812736f4b7160b7265476077fbe19d4b020e69b25",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vegans, vegetarians, fish-eaters and meat-eaters in the UK show discrepant environmental impacts · PMC10365988 · 2026-12-27 · 4cbc2d96af0f3aaff0813f5812736f4b7160b7265476077fbe19d4b020e69b25",
+      "url": ""
+    },
+    {
+      "edition": "PMC7682057 · 2026-12-27 · 5470b9c0a228862a62150138482ca1ba484b33dcc56ad84aaf597815f3d4b579",
+      "id": "source-1af25aa113b37a058e7881fd",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7682057.1/PMC7682057.1.xml",
+      "policy": {
+        "attribution": "Vegetarian and vegan diets and risks of total and site-specific fractures: results from the prospective EPIC-Oxford study · PMC7682057 · 2026-12-27 · 5470b9c0a228862a62150138482ca1ba484b33dcc56ad84aaf597815f3d4b579",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vegetarian and vegan diets and risks of total and site-specific fractures: results from the prospective EPIC-Oxford study · PMC7682057 · 2026-12-27 · 5470b9c0a228862a62150138482ca1ba484b33dcc56ad84aaf597815f3d4b579",
+      "url": ""
+    },
+    {
+      "edition": "PMC5188422 · 2026-12-27 · aab9658173248d28fc7e8763392257ae08ee04650787e095ac7dcafe1c48ae4f",
+      "id": "source-ad744f6cbffeeb8b2c2e9dff",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5188422.1/PMC5188422.1.xml",
+      "policy": {
+        "attribution": "Vitamin B12 among Vegetarians: Status, Assessment and Supplementation · PMC5188422 · 2026-12-27 · aab9658173248d28fc7e8763392257ae08ee04650787e095ac7dcafe1c48ae4f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vitamin B12 among Vegetarians: Status, Assessment and Supplementation · PMC5188422 · 2026-12-27 · aab9658173248d28fc7e8763392257ae08ee04650787e095ac7dcafe1c48ae4f",
+      "url": ""
+    },
+    {
+      "edition": "PMC11489049 · 2026-12-27 · 4f9d1b7e475bd7bbe1194afbf49031b38f23ca561881f10ea78b9bf46877818e",
+      "id": "source-b50f32a9266d9cd5eece5e74",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11489049.1/PMC11489049.1.xml",
+      "policy": {
+        "attribution": "Vegetarian dietary patterns and cardiovascular risk factors and disease prevention: An umbrella review of systematic reviews · PMC11489049 · 2026-12-27 · 4f9d1b7e475bd7bbe1194afbf49031b38f23ca561881f10ea78b9bf46877818e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vegetarian dietary patterns and cardiovascular risk factors and disease prevention: An umbrella review of systematic reviews · PMC11489049 · 2026-12-27 · 4f9d1b7e475bd7bbe1194afbf49031b38f23ca561881f10ea78b9bf46877818e",
+      "url": ""
+    }
+  ],
+  "title": "Véganisme",
+  "type": "Article"
+}

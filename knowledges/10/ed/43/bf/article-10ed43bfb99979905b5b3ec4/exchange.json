@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Mode de vie et pratique alimentaire, dans le domaine de la société et de la nutrition, excluant tout produit issu des animaux ou de leur exploitation.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "veganisme",
+  "filename": "article-10ed43bfb99979905b5b3ec4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "197db93384e7fcade31172a5c77ddadb6665b6d0ca36f31b1b188739ccd50271",
+    "layout.json": "1122d101046b5efa5fa46666aa33bbec3b0db89971b5de90c9030d105f629a28",
+    "links.json": "da1533cb1aff949050982aab07b49a2ed214c2ab5ff25de172fe17b82a1f9e47",
+    "record.json": "9eb4ccf4553efa87c6209d562ab00060a327c26844007665037688b0c082fd84"
+  }
+}
