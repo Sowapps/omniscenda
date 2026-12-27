@@ -1,0 +1,250 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0928942c55080c760a4c551f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un conteneur logiciel est un environnement d’exécution isolé qui réunit une application et ce dont elle a besoin pour fonctionner, notamment ses bibliothèques et ses fichiers de configuration. Il n’embarque pas son propre noyau : il utilise celui de la machine qui l’accueille, appelée hôte. Le noyau est la partie centrale du système d’exploitation, celle qui répartit les ressources entre les programmes. Vu de l’hôte, un conteneur se réduit donc à un ou plusieurs processus, c’est-à-dire des programmes en cours d’exécution, tenus à l’écart des autres. Plusieurs conteneurs peuvent ainsi fonctionner sur une même machine, chacun avec ses propres dépendances. Cette technique, appelée conteneurisation, vise surtout à faire fonctionner une application de façon cohérente sur l’ordinateur d’un développeur, sur un serveur de préproduction ou en production.",
+  "leadRefs": [
+    "source-2eab4931cf919a1e3e8dc1a0",
+    "source-dd0d56e0aa0c03efe5356d0c"
+  ],
+  "policy": {
+    "attribution": "Conteneur logiciel",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Différence avec la machine virtuelle",
+      "refs": [
+        "source-2eab4931cf919a1e3e8dc1a0",
+        "source-22e1b24fd03059731133ac8a"
+      ],
+      "text": "Une machine virtuelle reproduit un ordinateur entier : le matériel est simulé et un système d’exploitation complet, dit invité, s’exécute par-dessus. Le conteneur intervient à un autre niveau. Il virtualise le système d’exploitation, ce qui évite de lancer un second noyau pour chaque application.\n\nCette différence explique sa légèreté. Selon la documentation de Google Cloud, un conteneur démarre et s’arrête en quelques secondes plutôt qu’en quelques minutes, et un même serveur peut en accueillir davantage que de machines virtuelles. Ce sont des ordres de grandeur donnés par un fournisseur de services, sans essai comparatif à l’appui. Un article paru en 2017 dans PLoS ONE va dans le même sens : les conteneurs partagent les ressources de l’hôte en évitant une grande partie de la perte de performance liée à la virtualisation du matériel.\n\nLa machine virtuelle garde un avantage, l’isolement. Le même article le juge complet, car chaque machine possède son propre système. Il ajoute que cet isolement complique l’accès à certains équipements de l’hôte, comme les réseaux rapides ou les accélérateurs de calcul. Les deux techniques ne s’excluent pas : un conteneur peut être mis au point à l’intérieur d’une machine virtuelle."
+    },
+    {
+      "heading": "Cloisonnement par le noyau Linux",
+      "refs": [
+        "source-dd0d56e0aa0c03efe5356d0c",
+        "source-2eab4931cf919a1e3e8dc1a0",
+        "source-97a1fb0658ee48b16d82974e"
+      ],
+      "text": "Sous Linux, l’isolement repose principalement sur deux mécanismes du noyau, que décrit le blog de la communauté NGINX, un logiciel serveur.\n\nLe premier, les espaces de noms, détermine ce qu’un processus peut voir. Chaque groupe de processus reçoit sa propre vue d’une partie du système. Il en existe plusieurs types. Celui des processus, par exemple, donne au conteneur sa propre numérotation : un programme placé à l’intérieur ne voit pas ceux qui s’exécutent au-dehors. D’autres concernent les utilisateurs ou les systèmes de fichiers montés, c’est-à-dire rendus accessibles. Un processus peut ainsi apparaître comme administrateur dans son espace tout en restant un utilisateur ordinaire pour l’hôte. Un conteneur dispose aussi de sa propre interface réseau.\n\nLe second mécanisme, les groupes de contrôle ou cgroups, détermine ce qu’un ensemble de processus peut consommer. Il mesure et limite l’usage du processeur, de la mémoire, du réseau et des échanges avec le disque. Par défaut, un processus qui dépasse la limite de mémoire fixée à son groupe peut être arrêté par le système.\n\nCes fonctions ne sont pas réservées aux conteneurs : d’autres programmes peuvent s’en servir directement. Des outils de conteneurisation comme Docker créent automatiquement les espaces de noms, ce qui évite de le faire à la main. Avec Docker, les limites de consommation restent en revanche à fixer : selon sa documentation, un conteneur n’en a aucune par défaut et peut utiliser autant de ressources que le noyau de l’hôte le permet."
+    },
+    {
+      "heading": "De l’image au conteneur en marche",
+      "refs": [
+        "source-2eab4931cf919a1e3e8dc1a0",
+        "source-8cf3336e76ea4a4d0e44b2d8",
+        "source-7feb231a36577d00a7eb2d6e"
+      ],
+      "text": "Il faut distinguer l’image du conteneur. L’image est un modèle figé, enregistré sous forme de fichiers ; le conteneur est l’instance qui s’exécute à partir de ce modèle. Une même image peut donc servir à lancer plusieurs conteneurs.\n\nLa fabrication commence en général par un fichier texte qui énumère les instructions à suivre : dépendances à installer, contenus à créer, services à préparer. Avec Docker, un outil très répandu de création et de lancement de conteneurs, ce fichier s’appelle « Dockerfile ». Son exécution produit l’image, organisée en couches de fichiers. L’image est ensuite souvent déposée dans un registre, un dépôt central qui permet de la conserver, d’en suivre les versions et de la partager. Enfin, un moteur de conteneurs récupère l’image et demande au noyau de l’hôte de lancer l’application dans un espace isolé.\n\nLe format défini par l’Open Container Initiative, un organisme de normalisation, précise ce que contient une image. Un manifeste décrit son contenu et ses dépendances. Une ou plusieurs archives fournissent les fichiers. Une configuration indique notamment la commande à lancer, ses arguments et les variables d’environnement, des réglages transmis au programme.\n\nComme l’image ne change pas une fois créée, on modifie normalement une application en fabriquant une nouvelle image."
+    },
+    {
+      "heading": "Des origines sous Unix à Docker",
+      "refs": [
+        "source-9f6044ca4baf02296b6ec02b",
+        "source-dd0d56e0aa0c03efe5356d0c",
+        "source-34f5252b1e1a4a884c4d453f",
+        "source-22e1b24fd03059731133ac8a"
+      ],
+      "text": "L’idée est plus ancienne que le succès des conteneurs. La Fondation Linux en fait remonter les racines à chroot, une commande apparue en 1979 pendant la mise au point de la septième édition du système Unix, puis ajoutée en 1982 à BSD, une autre branche d’Unix. Elle change le dossier que des processus considèrent comme la racine du système de fichiers. Son cloisonnement s’arrête là : les utilisateurs, le nom de la machine et l’adresse réseau restent communs.\n\nEn 2000, le système FreeBSD étend ce principe avec les « jails », qui isolent aussi les utilisateurs et le réseau. Au début des années 2000, Solaris introduit à son tour les zones, fondées sur la virtualisation des services du système d’exploitation.\n\nLe noyau Linux acquiert ses propres mécanismes par étapes. Le blog de NGINX situe les premiers espaces de noms vers 2002 et, en citant Wikipédia, l’intégration des groupes de contrôle à la fin de 2007 ou au début de 2008. Un responsable d’IBM date de 2008 le développement de LXC, un projet de conteneurs mené avec la communauté Linux. Le blog de NGINX ne parle pourtant d’une véritable prise en charge par le noyau qu’à partir de 2013. Il n’existe donc pas de date de naissance unique : tout dépend du critère retenu.\n\nDocker est publié en code source ouvert en 2013. Il n’a pas inventé l’isolement des processus, déjà ancien."
+    },
+    {
+      "heading": "Des normes communes",
+      "refs": [
+        "source-7feb231a36577d00a7eb2d6e",
+        "source-34f5252b1e1a4a884c4d453f"
+      ],
+      "text": "La multiplication des outils faisait craindre des formats incompatibles, qui auraient lié les utilisateurs à un seul fournisseur. L’Open Container Initiative est lancée le 22 juin 2015 par Docker, l’entreprise CoreOS et d’autres acteurs du secteur, sous l’égide de la Fondation Linux. Docker lui remet son format de conteneur et runC, le programme chargé d’exécuter les conteneurs.\n\nLe 19 juillet 2017, l’organisme publie la version 1.0 de deux spécifications. L’une définit le cycle de vie d’un conteneur et son exécution, l’autre le format des images. Une troisième, consacrée à la distribution, normalise la manière dont les images sont transmises par l’intermédiaire des registres.\n\nCes textes doivent permettre à une image produite avec un outil d’être exécutée par un autre. Les déclarations d’entreprises jointes à l’annonce de 2017 sont très favorables, mais elles émanent de participants au projet ou de sociétés qui l’adoptent. Le communiqué reconnaît lui-même qu’il restait du travail, en particulier un programme de certification destiné à vérifier la conformité des produits."
+    },
+    {
+      "heading": "Usages et gestion à grande échelle",
+      "refs": [
+        "source-2eab4931cf919a1e3e8dc1a0",
+        "source-605b9b42cf9dec79794f0fa3"
+      ],
+      "text": "Les conteneurs conviennent bien aux microservices, une architecture qui découpe une application en services indépendants. Chaque service peut alors être développé, déployé et multiplié séparément. Ils servent aussi à déplacer d’anciennes applications vers des serveurs loués à distance, ou à utiliser le même paquet dans plusieurs centres de données. Lors d’un pic de demande, on peut lancer rapidement des exemplaires supplémentaires.\n\nGérer un grand nombre de conteneurs à la main devient vite difficile. Des logiciels d’orchestration automatisent donc leur déploiement, leur surveillance et l’ajustement de leur nombre. Kubernetes est l’un d’eux.\n\nLa Cloud Native Computing Foundation, qui héberge ce projet, a publié en janvier 2026 son enquête annuelle de 2025. Parmi les utilisateurs de conteneurs interrogés, 82 % déclarent employer Kubernetes en production. Ce pourcentage ne mesure pas la part des entreprises qui utilisent des conteneurs. Il provient en outre d’un organisme qui soutient cette technologie, et son annonce ne précise pas comment les participants ont été choisis. Il ne peut donc pas être étendu sans précaution à l’ensemble des organisations."
+    },
+    {
+      "heading": "Un outil pour la recherche scientifique",
+      "refs": [
+        "source-22e1b24fd03059731133ac8a",
+        "source-8cf3336e76ea4a4d0e44b2d8"
+      ],
+      "text": "Refaire un calcul scientifique suppose de retrouver les mêmes logiciels, dans les mêmes versions. Un conteneur peut conserver cet environnement et le transporter d’un ordinateur à un autre. Des équipes de génétique et de neurosciences l’ont employé dans ce but.\n\nLes centres de calcul intensif, dont les machines sont partagées entre de nombreux utilisateurs, avaient toutefois des besoins particuliers. Singularity, présenté en 2017 dans PLoS ONE par ses concepteurs, a été créé pour eux. Le conteneur y tient dans un seul fichier, que l’on peut copier, archiver et verrouiller. Dans le fonctionnement décrit alors, le chercheur le prépare sur une machine dont il est administrateur, puis l’exécute sur le serveur commun sans y disposer de ces droits.\n\nUn second article de 2017, dans la même revue, présente Singularity Hub, un service de fabrication et de partage de ces conteneurs. Il propose aussi des mesures pour comparer leur contenu, fichier par fichier. Ses auteurs concluent que les conteneurs peuvent aider à diffuser un environnement de calcul reproductible avec le code et les données.\n\nCes deux articles évaluent leurs propres outils. De plus, retrouver le même environnement logiciel ne prouve pas que la méthode ou les conclusions d’une étude sont justes."
+    },
+    {
+      "heading": "Sécurité et limites de la portabilité",
+      "refs": [
+        "source-2eab4931cf919a1e3e8dc1a0",
+        "source-22e1b24fd03059731133ac8a",
+        "source-dd0d56e0aa0c03efe5356d0c",
+        "source-1392d02141acccd0ac8e0da2"
+      ],
+      "text": "L’isolement peut réduire les conséquences d’une application compromise, mais il ne rend pas un conteneur sûr par nature. La façon dont l’outil est conçu et les droits accordés comptent aussi.\n\nLe partage du noyau crée en outre un risque particulier. Selon le guide de sécurité de l’OWASP, une organisation consacrée à la sécurité des logiciels, une faille du noyau de l’hôte peut exposer la machine et tous ses autres conteneurs. Pour exécuter du code auquel on ne fait pas confiance, ce guide conseille de donner à chaque conteneur, ou à chaque groupe de conteneurs gérés ensemble, son propre noyau, au moyen d’une petite machine virtuelle.\n\nL’article de 2017 sur Singularity critique pour sa part l’architecture de Docker à cette époque. Les conteneurs y étaient lancés par un service permanent disposant des droits d’administrateur. Selon les auteurs, un utilisateur capable de commander ce service pouvait en théorie obtenir ces mêmes droits sur toute la machine, un risque inacceptable sur un ordinateur partagé. Ce jugement vient des concepteurs d’un outil concurrent et ne décrit pas les versions ultérieures. Le blog de NGINX signale que la deuxième version des groupes de contrôle, documentée dans le noyau en 2016, prend mieux en charge les conteneurs dits « rootless », exécutés sans les droits d’administrateur de l’hôte.\n\nLa portabilité a elle aussi une limite. Le conteneur transporte ses bibliothèques, mais pas son noyau : il continue de dépendre de celui de l’hôte. L’affirmation courante selon laquelle un conteneur fonctionne partout à l’identique doit donc être comprise sous réserve d’un système hôte compatible."
+    }
+  ],
+  "slug": "article-0928942c55080c760a4c551f",
+  "sources": [
+    {
+      "edition": "web-70918f37ea032acc · 2026-12-27 · 2d49c76a68177bdfbe9ea3bf82277adab68121162fd8c819845d55f13d3f6547",
+      "id": "source-2eab4931cf919a1e3e8dc1a0",
+      "locator": "https://cloud.google.com/discover/what-is-containerization?hl=fr",
+      "policy": {
+        "attribution": "Qu'est-ce que la conteneurisation ? Fonctionnement | Google Cloud · web-70918f37ea032acc · 2026-12-27 · 2d49c76a68177bdfbe9ea3bf82277adab68121162fd8c819845d55f13d3f6547",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Qu'est-ce que la conteneurisation ? Fonctionnement | Google Cloud · web-70918f37ea032acc · 2026-12-27 · 2d49c76a68177bdfbe9ea3bf82277adab68121162fd8c819845d55f13d3f6547",
+      "url": ""
+    },
+    {
+      "edition": "web-ee32e46e50528dee · 2026-12-27 · 05b4376f373f1b9de88a87605c1a30d6a6076da84200819efa5287b71fee361f",
+      "id": "source-dd0d56e0aa0c03efe5356d0c",
+      "locator": "https://blog.nginx.org/blog/what-are-namespaces-cgroups-how-do-they-work",
+      "policy": {
+        "attribution": "What Are Namespaces and cgroups, and How Do They Work? – NGINX Community Blog · web-ee32e46e50528dee · 2026-12-27 · 05b4376f373f1b9de88a87605c1a30d6a6076da84200819efa5287b71fee361f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Are Namespaces and cgroups, and How Do They Work? – NGINX Community Blog · web-ee32e46e50528dee · 2026-12-27 · 05b4376f373f1b9de88a87605c1a30d6a6076da84200819efa5287b71fee361f",
+      "url": ""
+    },
+    {
+      "edition": "PMC5426675 · 2026-12-27 · e4a7c4f1b23ca3b4f1f2260cb96d3b0762e88e19802135f37daf34e2264686ac",
+      "id": "source-22e1b24fd03059731133ac8a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5426675.1/PMC5426675.1.xml",
+      "policy": {
+        "attribution": "Singularity: Scientific containers for mobility of compute · PMC5426675 · 2026-12-27 · e4a7c4f1b23ca3b4f1f2260cb96d3b0762e88e19802135f37daf34e2264686ac",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Singularity: Scientific containers for mobility of compute · PMC5426675 · 2026-12-27 · e4a7c4f1b23ca3b4f1f2260cb96d3b0762e88e19802135f37daf34e2264686ac",
+      "url": ""
+    },
+    {
+      "edition": "web-281e3fc206dcd564 · 2026-12-27 · 1c21e5a12a790a274e8ab6a52f6fb2f7fc322dbb590b8ac5e3a90affa156724e",
+      "id": "source-97a1fb0658ee48b16d82974e",
+      "locator": "https://docs.docker.com/engine/containers/resource_constraints/",
+      "policy": {
+        "attribution": "Resource constraints | Docker Docs · web-281e3fc206dcd564 · 2026-12-27 · 1c21e5a12a790a274e8ab6a52f6fb2f7fc322dbb590b8ac5e3a90affa156724e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Resource constraints | Docker Docs · web-281e3fc206dcd564 · 2026-12-27 · 1c21e5a12a790a274e8ab6a52f6fb2f7fc322dbb590b8ac5e3a90affa156724e",
+      "url": ""
+    },
+    {
+      "edition": "PMC5706697 · 2026-12-27 · e71c52b6144c960aa1d27d0d633ff1f08b771ff79af56d90a83c5ec99e037a28",
+      "id": "source-8cf3336e76ea4a4d0e44b2d8",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5706697.1/PMC5706697.1.xml",
+      "policy": {
+        "attribution": "Enhancing reproducibility in scientific computing: Metrics and registry for Singularity containers · PMC5706697 · 2026-12-27 · e71c52b6144c960aa1d27d0d633ff1f08b771ff79af56d90a83c5ec99e037a28",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Enhancing reproducibility in scientific computing: Metrics and registry for Singularity containers · PMC5706697 · 2026-12-27 · e71c52b6144c960aa1d27d0d633ff1f08b771ff79af56d90a83c5ec99e037a28",
+      "url": ""
+    },
+    {
+      "edition": "web-e9123a6cc88b5d59 · 2026-12-27 · ac1f915cf12a25202190022c7e12036786a0f125c7a36fbfb73b9757be799b7d",
+      "id": "source-7feb231a36577d00a7eb2d6e",
+      "locator": "https://opencontainers.org/about/overview/",
+      "policy": {
+        "attribution": "About the Open Container Initiative - Open Container Initiative · web-e9123a6cc88b5d59 · 2026-12-27 · ac1f915cf12a25202190022c7e12036786a0f125c7a36fbfb73b9757be799b7d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About the Open Container Initiative - Open Container Initiative · web-e9123a6cc88b5d59 · 2026-12-27 · ac1f915cf12a25202190022c7e12036786a0f125c7a36fbfb73b9757be799b7d",
+      "url": ""
+    },
+    {
+      "edition": "web-bcb9011293325f51 · 2026-12-27 · 295f5502731e35e84d3304060d4749cb85fc006735a94b69005003f8324b6732",
+      "id": "source-9f6044ca4baf02296b6ec02b",
+      "locator": "https://www.linuxfoundation.org/blog/blog/a-brief-look-at-the-roots-of-linux-containers",
+      "policy": {
+        "attribution": "A Brief Look at the Roots of Linux Containers - Linux Foundation · web-bcb9011293325f51 · 2026-12-27 · 295f5502731e35e84d3304060d4749cb85fc006735a94b69005003f8324b6732",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Brief Look at the Roots of Linux Containers - Linux Foundation · web-bcb9011293325f51 · 2026-12-27 · 295f5502731e35e84d3304060d4749cb85fc006735a94b69005003f8324b6732",
+      "url": ""
+    },
+    {
+      "edition": "web-f9108aca86bebb81 · 2026-12-27 · d159b6bbf14e825a3b610469c663cec2ec92b924113934d8624d5fb750a7bef8",
+      "id": "source-34f5252b1e1a4a884c4d453f",
+      "locator": "https://www.linuxfoundation.org/press/press-release/open-container-initiative-oci-releases-v1-0-of-container-standards",
+      "policy": {
+        "attribution": "Open Container Initiative (OCI) Releases v1.0 of Container Standards - Linux Foundation · web-f9108aca86bebb81 · 2026-12-27 · d159b6bbf14e825a3b610469c663cec2ec92b924113934d8624d5fb750a7bef8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Open Container Initiative (OCI) Releases v1.0 of Container Standards - Linux Foundation · web-f9108aca86bebb81 · 2026-12-27 · d159b6bbf14e825a3b610469c663cec2ec92b924113934d8624d5fb750a7bef8",
+      "url": ""
+    },
+    {
+      "edition": "web-740f4b0fe8754b0a · 2026-12-27 · a2ae21d9b67e5f796e01170c547ceefe89cf30b0a9ab0714d7c1555345977f28",
+      "id": "source-605b9b42cf9dec79794f0fa3",
+      "locator": "https://www.cncf.io/announcements/2026/01/20/kubernetes-established-as-the-de-facto-operating-system-for-ai-as-production-use-hits-82-in-2025-cncf-annual-cloud-native-survey/",
+      "policy": {
+        "attribution": "Kubernetes Established as the De Facto ‘Operating System’ for AI as Production Use Hits 82% in 2025 CNCF Annual Cloud Native Survey | CNCF · web-740f4b0fe8754b0a · 2026-12-27 · a2ae21d9b67e5f796e01170c547ceefe89cf30b0a9ab0714d7c1555345977f28",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Kubernetes Established as the De Facto ‘Operating System’ for AI as Production Use Hits 82% in 2025 CNCF Annual Cloud Native Survey | CNCF · web-740f4b0fe8754b0a · 2026-12-27 · a2ae21d9b67e5f796e01170c547ceefe89cf30b0a9ab0714d7c1555345977f28",
+      "url": ""
+    },
+    {
+      "edition": "web-d31ddcaf7bff8001 · 2026-12-27 · 38d7fe63eecf4fe3d2089fc6c252d93653612b4793d2a67a7e40d3b5bb8107a5",
+      "id": "source-1392d02141acccd0ac8e0da2",
+      "locator": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+      "policy": {
+        "attribution": "Docker Security - OWASP Cheat Sheet Series · web-d31ddcaf7bff8001 · 2026-12-27 · 38d7fe63eecf4fe3d2089fc6c252d93653612b4793d2a67a7e40d3b5bb8107a5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Docker Security - OWASP Cheat Sheet Series · web-d31ddcaf7bff8001 · 2026-12-27 · 38d7fe63eecf4fe3d2089fc6c252d93653612b4793d2a67a7e40d3b5bb8107a5",
+      "url": ""
+    }
+  ],
+  "title": "Conteneur logiciel",
+  "type": "Article"
+}

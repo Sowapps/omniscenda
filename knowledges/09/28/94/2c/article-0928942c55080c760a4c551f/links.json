@@ -1,0 +1,73 @@
+{
+  "texts": {
+    "7417c20bb337aff6babe9c687f21bb5ef17afe6671c038dfdb417060739be2e8": [
+      [
+        339,
+        364,
+        "article-ea0efb8d62200fbc5ce73187"
+      ]
+    ],
+    "cb58d785859b33827ffb2c84ccac2fb112810af31c51fa006c74040f0c0c581d": [
+      [
+        4,
+        21,
+        "article-8a4a8eb14dfd87304df27e84"
+      ]
+    ],
+    "66db75da1c73d073619c79be7ed16f02ef8ade0a69a59853d8dc87a911e195c1": [
+      [
+        5,
+        10,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        539,
+        560,
+        "article-8067e1cd52985d7c6eb26330"
+      ],
+      [
+        948,
+        958,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        1289,
+        1295,
+        "article-c017196467a7d3c37d207199"
+      ]
+    ],
+    "f16544dbfb19ab447cfac36fb401bd8c0beee82cfb901caa5950dac901ae052c": [
+      [
+        209,
+        213,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ]
+    ],
+    "f99706925899d17f8fb21b961049ba65d686a9ab13ac6c3e273073b5f08f890d": [
+      [
+        652,
+        662,
+        "article-fdb5115dc5e1aaed408b4882"
+      ]
+    ]
+  },
+  "refused": {
+    "f16544dbfb19ab447cfac36fb401bd8c0beee82cfb901caa5950dac901ae052c": [
+      [
+        72,
+        77,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Conteneur logiciel",
+    "proper": false,
+    "forms": [
+      "Conteneur logiciel",
+      "Conteneurs logiciels",
+      "conteneur applicatif",
+      "conteneur d’application"
+    ]
+  }
+}

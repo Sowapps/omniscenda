@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Environnement d’exécution isolé, en informatique, qui regroupe une application et ses dépendances en partageant le noyau du système d’exploitation hôte.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/systeme-d-exploitation",
+  "alias": "conteneur-logiciel",
+  "filename": "article-0928942c55080c760a4c551f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5efb8f29d80af63ff21deab9006f39b4df510c9c12ba27658753e91a87a0ed97",
+    "layout.json": "47d85e0397cdd3a92a967d99877f4cc39279ebd77478b2fb0dd2c74dc78eccf4",
+    "links.json": "0a86dfc9e2c6108c8ba02e1225ca17ef00c77d70dbee7b622685fd7d9a148e2c",
+    "record.json": "1d56133cc1091b9b3e0d3faead481036ba15a29448b8e824ea97776ead203c51"
+  }
+}
