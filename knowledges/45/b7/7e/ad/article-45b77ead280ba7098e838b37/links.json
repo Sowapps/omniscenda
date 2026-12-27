@@ -1,0 +1,27 @@
+{
+  "texts": {},
+  "refused": {
+    "921c27d908013858bc274a95bcdcdb22004bc1588831db58f2416cb90d8228fd": [
+      [
+        155,
+        163,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ],
+    "d41f46aba0db71795615a3cda6921ddc16074e92540f112b6d382244eb7e6fa0": [
+      [
+        154,
+        162,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Vérin hydraulique",
+    "proper": false,
+    "forms": [
+      "Vérin hydraulique",
+      "vérins hydrauliques"
+    ]
+  }
+}
