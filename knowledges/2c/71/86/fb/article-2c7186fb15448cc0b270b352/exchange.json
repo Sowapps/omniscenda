@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Type de base de données, en informatique, où les informations sont organisées en tables liées entre elles selon le modèle relationnel d'Edgar Codd.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/structures-de-donnees",
+  "alias": "base-de-donnees-relationnelle",
+  "filename": "article-2c7186fb15448cc0b270b352.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e586316dc519f7c3854da0078b83eb4e9a8e5a72a3536d5571b48a58e0807032",
+    "layout.json": "01694d80557ad2c4ce821478046dd355e91d8fe683977aa9898439bb58e52ddb",
+    "links.json": "11bc3f03a8490b7ad813ebef7bf40af92f081f1b4c9a52b8dcd0862d6f12e14f",
+    "record.json": "f8e4123994846376c41088d4712c0ee538fc5ba75622e5f30e77a018c831f208"
+  }
+}

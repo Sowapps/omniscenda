@@ -1,0 +1,230 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2c7186fb15448cc0b270b352",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une base de données relationnelle est un ensemble d'informations rangées dans des tables que l'on peut relier entre elles grâce aux valeurs qu'elles contiennent. Son principe, le modèle relationnel, a été proposé en 1970 par Edgar F. Codd, mathématicien employé par IBM en Californie. L'utilisateur décrit les données qu'il cherche, sans avoir à savoir où ni comment la machine les conserve. Le logiciel qui crée, protège et interroge une telle base s'appelle un système de gestion de base de données. Selon IBM, ces bases sont devenues la norme pour traiter les documents financiers, les données du personnel et les informations logistiques.",
+  "leadRefs": [
+    "source-321e3fdfa80b8e52feda75dc",
+    "source-537f51ed58029e8472e64d19"
+  ],
+  "policy": {
+    "attribution": "Base de données relationnelle",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des tables reliées par leurs valeurs",
+      "refs": [
+        "source-cb5e2ad802550b34536de7bf",
+        "source-321e3fdfa80b8e52feda75dc",
+        "source-537f51ed58029e8472e64d19",
+        "source-a749dc38a3381504ed40ef02"
+      ],
+      "text": "Une table se présente comme un tableau. Chaque ligne décrit un élément et chaque colonne contient un type de renseignement. La documentation du logiciel PostgreSQL prend l'exemple d'une petite base météorologique. Une table contient des relevés, avec le nom de la ville et les températures basse et haute. Une autre contient les villes, avec leur nom et leur emplacement. Le nom de la ville figure dans les deux tables : c'est lui qui permet de rapprocher un relevé de l'emplacement correspondant.\n\nCe rapprochement par les valeurs est l'idée centrale du modèle. Donald Chamberlin, l'un des créateurs du langage SQL, la résume ainsi dans un propos rapporté par IBM : les liens entre les données doivent reposer sur leurs valeurs, et non sur des enchaînements définis à part. Les premières bases de données suivaient au contraire des hiérarchies rigides et des chemins d'accès compliqués, qui indiquaient les liens physiques entre les données. Il fallait souvent écrire un programme entier pour obtenir un renseignement précis.\n\nLe modèle relationnel vise donc l'indépendance des données : la manière de les stocker peut changer sans qu'il faille modifier les applications qui s'en servent. Les textes théoriques emploient aussi le mot « relation » pour désigner une table. Il ne faut pas le confondre avec le lien établi entre deux tables."
+    },
+    {
+      "heading": "Les clés et les règles d'intégrité",
+      "refs": [
+        "source-7c0366279de090b196f66921"
+      ],
+      "text": "Pour désigner une ligne sans ambiguïté, on choisit une clé primaire. C'est une colonne, ou un groupe de colonnes, dont la valeur est différente pour chaque ligne et n'est jamais absente. Une table a au plus une clé primaire. La théorie en exige une pour chaque table, mais la documentation de PostgreSQL précise que ce logiciel n'impose pas cette règle, tout en conseillant de la suivre.\n\nUne clé étrangère sert à relier deux tables. Ses valeurs doivent correspondre à celles d'une ligne existante de la table visée. Une commande ne peut ainsi pas mentionner un produit absent de la table des produits. Cette garantie s'appelle l'intégrité référentielle.\n\nQue se passe-t-il si l'on supprime une ligne à laquelle d'autres renvoient ? Le concepteur de la base peut choisir la réponse. Le système peut refuser la suppression, supprimer aussi les lignes qui en dépendent, ou remplacer leur renvoi par une valeur par défaut ou par « null », la marque d'une valeur absente. Le bon choix dépend du sens des données. Les lignes d'une commande peuvent disparaître avec elle, car elles en font partie. Supprimer un produit ne devrait pas, en revanche, effacer sans avertissement une partie des commandes passées. Ces options sont décrites ici telles que PostgreSQL les propose."
+    },
+    {
+      "heading": "Interroger la base avec SQL",
+      "refs": [
+        "source-321e3fdfa80b8e52feda75dc",
+        "source-a749dc38a3381504ed40ef02",
+        "source-cb5e2ad802550b34536de7bf",
+        "source-dec1b4e3dbc3853f1127a4e1",
+        "source-7c0366279de090b196f66921",
+        "source-537f51ed58029e8472e64d19"
+      ],
+      "text": "SQL, sigle anglais de « langage de requête structuré », sert à interroger et à modifier les données. Il a été mis au point chez IBM par Donald Chamberlin et Raymond Boyce, et non par Codd. Selon l'encyclopédie Wikipédia en anglais, Codd jugeait même ce langage gravement défectueux.\n\nUne demande adressée à la base s'appelle une requête. Son résultat prend lui-même la forme d'une table, tirée d'une ou de plusieurs autres. L'opération qui associe les lignes de deux tables est la jointure. Dans l'exemple météorologique, elle réunit chaque relevé et l'emplacement de sa ville lorsque les noms concordent. Une jointure interne écarte les relevés dont la ville n'est pas répertoriée. Une jointure externe à gauche conserve toutes les lignes de la première table et laisse vides les renseignements manquants. Choisir l'une pour l'autre peut donc faire disparaître des lignes du résultat sans message d'erreur.\n\nL'utilisateur décrit le résultat voulu, pas la suite des opérations. En théorie, une jointure compare toutes les paires de lignes ; en pratique, le système emploie généralement une méthode plus efficace, invisible pour l'utilisateur. Le choix de cette méthode revient à l'optimiseur, un composant qui cherche un plan d'exécution peu coûteux. Il peut s'appuyer sur des index, des structures qui accélèrent la recherche d'une valeur."
+    },
+    {
+      "heading": "Répartir les données sans répétitions",
+      "refs": [
+        "source-a749dc38a3381504ed40ef02",
+        "source-cb5e2ad802550b34536de7bf"
+      ],
+      "text": "Placer toutes les informations dans une seule grande table paraît simple, mais oblige à répéter les mêmes données. Si l'emplacement d'une ville était recopié dans chaque relevé météorologique, il faudrait corriger toutes les copies en cas d'erreur, et un oubli rendrait la base contradictoire. La normalisation consiste à organiser les tables pour réduire ces répétitions et mieux préserver l'intégrité des données.\n\nElle suit des paliers appelés formes normales, que l'on atteint dans l'ordre. D'après l'article de synthèse de Wikipédia en anglais, Codd a introduit le premier en 1970. Il veut que chaque case contienne une seule valeur : une liste de sujets attachée à un livre, par exemple, passe dans une table séparée. Codd a défini les deux paliers suivants en 1971, puis, avec Raymond Boyce, la forme normale dite de Boyce-Codd en 1974. D'autres auteurs en ont ajouté par la suite, dont Ronald Fagin, qui a introduit en 1977 celui que l'on nomme quatrième forme normale. Ces paliers supérieurs, dont les définitions techniques ne sont pas détaillées ici, imposent des conditions de plus en plus strictes.\n\nDans l'usage courant, une table est dite normalisée lorsqu'elle atteint la troisième forme normale. La plupart des tables de ce niveau échappent aux anomalies qui surviennent quand on ajoute, modifie ou supprime des données. Selon la même synthèse, les paliers situés au-delà de la quatrième forme normale intéressent surtout la recherche, car les problèmes qu'ils traitent sont rares en pratique."
+    },
+    {
+      "heading": "Des opérations groupées et protégées",
+      "refs": [
+        "source-dec1b4e3dbc3853f1127a4e1",
+        "source-b4ed7ae872b9870b8072715b",
+        "source-537f51ed58029e8472e64d19",
+        "source-321e3fdfa80b8e52feda75dc"
+      ],
+      "text": "Un virement bancaire demande plusieurs modifications : débiter un compte, puis en créditer un autre. Une panne entre les deux ne doit pas faire disparaître l'argent. La base regroupe donc ces étapes dans une transaction, qui est exécutée en entier ou pas du tout. Les transactions ne sont pas propres aux bases relationnelles, mais elles comptent parmi leurs caractéristiques habituelles.\n\nLeurs garanties sont souvent résumées par le sigle anglais ACID. L'atomicité est ce principe du tout ou rien. La cohérence veut que les opérations préservent l'intégrité des données. L'isolation empêche une transaction de voir les modifications inachevées d'une autre. La durabilité assure qu'une transaction confirmée reste enregistrée, même si une panne survient juste après. Pour cela, le système consigne les modifications sur un support permanent, comme un disque, avant d'annoncer que la transaction est terminée.\n\nL'isolation peut toutefois être plus ou moins stricte. System R, un système expérimental d'IBM, offrait déjà plusieurs niveaux, dont un qui autorisait la lecture de données non encore validées. Le sigle ACID ne suffit donc pas à décrire le comportement exact d'un logiciel : il faut aussi connaître le niveau d'isolation employé."
+    },
+    {
+      "heading": "De la théorie aux logiciels commerciaux",
+      "refs": [
+        "source-321e3fdfa80b8e52feda75dc",
+        "source-537f51ed58029e8472e64d19",
+        "source-a10413ca4bacc9b179665434",
+        "source-f07244256a1879ffa517c427"
+      ],
+      "text": "En 1970, le modèle de Codd n'était qu'une théorie. Certains craignaient qu'un système laissant à la machine le choix des accès soit trop lent. Pour répondre à ce doute, un groupe de programmeurs d'IBM a lancé en 1973 le projet System R. Patricia Selinger y a conçu un optimiseur fondé sur le coût des opérations, et Raymond Lorie un compilateur capable de conserver les plans de requête pour les réutiliser.\n\nD'après les notes de lecture de Michael Whittaker sur un bilan de System R paru en 1981, un premier prototype réservé à un seul utilisateur date de 1974 et 1975. Il ne savait pas encore faire de jointures. Une version complète, ouverte à plusieurs utilisateurs, a suivi en 1976 et 1977, avant deux années d'évaluation. Ces notes concluent que le projet a prouvé que le modèle pouvait être mis en œuvre efficacement.\n\nIBM a ensuite livré DB2 en 1983 pour ses gros ordinateurs. L'entreprise attribue toutefois la première base relationnelle vendue dans le commerce à une société concurrente, Relational Software, devenue Oracle, et la date de 1977. Selon l'article de Wikipédia en anglais sur Oracle Database, 1977 est plutôt l'année de fondation de la société, et le logiciel n'est sorti qu'en 1979. Cet article le range parmi les premières bases commerciales à utiliser SQL, sans affirmer qu'il était le tout premier. Codd a reçu le prix Turing, décerné par une grande association d'informaticiens, l'Association for Computing Machinery, en 1981.\n\nIBM n'était pas seule. Selon l'article de Wikipédia en anglais sur Ingres, deux chercheurs de l'université de Californie à Berkeley, Michael Stonebraker et Eugene Wong, ont lancé leur propre projet de base relationnelle, Ingres, après avoir lu les publications de l'équipe de System R. Un premier prototype date de 1974. Environ 1 000 copies avaient été distribuées en 1980, surtout à des universités.\n\nCe récit repose surtout sur le point de vue d'IBM et ne donne qu'un aperçu du travail des autres équipes."
+    },
+    {
+      "heading": "Usages, limites et solutions voisines",
+      "refs": [
+        "source-321e3fdfa80b8e52feda75dc",
+        "source-b4ed7ae872b9870b8072715b"
+      ],
+      "text": "Les comptes bancaires, les réservations de voyage, les achats en ligne et les échanges boursiers font partie des usages cités par IBM. Ils ont en commun des données bien structurées, qu'il faut relier et garder exactes.\n\nLes difficultés apparaissent surtout à très grande échelle. On peut renforcer une machine en lui ajoutant des processeurs ou de la mémoire, mais sa capacité reste bornée. On peut aussi répartir les données entre plusieurs machines ; il devient alors difficile de conserver toutes les garanties des transactions. Si la communication entre elles est coupée, le système doit choisir entre donner partout une réponse cohérente et continuer à répondre à toutes les demandes. Ce résultat est connu sous le nom de théorème CAP.\n\nDes bases dites NoSQL, souvent comprises comme « pas seulement SQL », ont été conçues pour ces situations. Selon un article de synthèse diffusé sur arXiv il y a plusieurs années, elles acceptent des données de structure variable et se répartissent plus facilement sur des machines ordinaires. Beaucoup assouplissent en échange la cohérence : une modification peut n'être visible partout qu'après un délai. Ce constat a pu vieillir, car ces logiciels évoluent vite.\n\nLe même article invite à ne pas en faire une opposition tranchée. Des systèmes appelés NewSQL cherchent à réunir une telle répartition et les garanties ACID, et les grands services combinent les deux approches. Le choix dépend donc de la nature des données et du travail demandé, plutôt que d'une supériorité générale de l'une des familles."
+    }
+  ],
+  "slug": "article-2c7186fb15448cc0b270b352",
+  "sources": [
+    {
+      "edition": "web-1f8fb17ad0586e97 · 2026-12-27 · e33961132918838b62bad633335e47371047c2579166be7fd3a0e1c0c4918ca6",
+      "id": "source-321e3fdfa80b8e52feda75dc",
+      "locator": "https://www.ibm.com/history/relational-database",
+      "policy": {
+        "attribution": "The relational database | IBM · web-1f8fb17ad0586e97 · 2026-12-27 · e33961132918838b62bad633335e47371047c2579166be7fd3a0e1c0c4918ca6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The relational database | IBM · web-1f8fb17ad0586e97 · 2026-12-27 · e33961132918838b62bad633335e47371047c2579166be7fd3a0e1c0c4918ca6",
+      "url": ""
+    },
+    {
+      "edition": "web-c6efb11c0f36717c · 2026-12-27 · c0e01079a508d0648c9a4659d518812d3955634282430e01d0b1f779ac845c3b",
+      "id": "source-537f51ed58029e8472e64d19",
+      "locator": "https://mwhittaker.github.io/papers/html/chamberlin1981history.html",
+      "policy": {
+        "attribution": "Papers · web-c6efb11c0f36717c · 2026-12-27 · c0e01079a508d0648c9a4659d518812d3955634282430e01d0b1f779ac845c3b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Papers · web-c6efb11c0f36717c · 2026-12-27 · c0e01079a508d0648c9a4659d518812d3955634282430e01d0b1f779ac845c3b",
+      "url": ""
+    },
+    {
+      "edition": "web-59d2e3c6bf57500a · 2026-12-27 · 41e3821eb29bd87b9df08d654a553df34eb14b37bcdf91b55b97dde573c7b4d8",
+      "id": "source-cb5e2ad802550b34536de7bf",
+      "locator": "https://www.postgresql.org/docs/18/tutorial-join.html",
+      "policy": {
+        "attribution": "PostgreSQL: Documentation: 18: 2.6. Joins Between Tables · web-59d2e3c6bf57500a · 2026-12-27 · 41e3821eb29bd87b9df08d654a553df34eb14b37bcdf91b55b97dde573c7b4d8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PostgreSQL: Documentation: 18: 2.6. Joins Between Tables · web-59d2e3c6bf57500a · 2026-12-27 · 41e3821eb29bd87b9df08d654a553df34eb14b37bcdf91b55b97dde573c7b4d8",
+      "url": ""
+    },
+    {
+      "edition": "web-a7043de40ae586a0 · 2026-12-27 · 48f51c56c313bd08c59a9fbd6a4646f66c48040eade0fa146a3b6d60e951a6e1",
+      "id": "source-a749dc38a3381504ed40ef02",
+      "locator": "https://en.wikipedia.org/wiki/Database_normalization",
+      "policy": {
+        "attribution": "Database normalization - Wikipedia · web-a7043de40ae586a0 · 2026-12-27 · 48f51c56c313bd08c59a9fbd6a4646f66c48040eade0fa146a3b6d60e951a6e1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Database normalization - Wikipedia · web-a7043de40ae586a0 · 2026-12-27 · 48f51c56c313bd08c59a9fbd6a4646f66c48040eade0fa146a3b6d60e951a6e1",
+      "url": ""
+    },
+    {
+      "edition": "web-0299b0aeb9b2557b · 2026-12-27 · b762e7a4645a3fc22b807815099e0a8e666b08efbce8b20bcd32c9af520ff34a",
+      "id": "source-7c0366279de090b196f66921",
+      "locator": "https://www.postgresql.org/docs/18/ddl-constraints.html",
+      "policy": {
+        "attribution": "PostgreSQL: Documentation: 18: 5.5. Constraints · web-0299b0aeb9b2557b · 2026-12-27 · b762e7a4645a3fc22b807815099e0a8e666b08efbce8b20bcd32c9af520ff34a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PostgreSQL: Documentation: 18: 5.5. Constraints · web-0299b0aeb9b2557b · 2026-12-27 · b762e7a4645a3fc22b807815099e0a8e666b08efbce8b20bcd32c9af520ff34a",
+      "url": ""
+    },
+    {
+      "edition": "web-69a8d8156a35514d · 2026-12-27 · 2f650102ad4da2b5d275a76925b7b7e9c6da93c27e24a8e158b9cc56050cee44",
+      "id": "source-dec1b4e3dbc3853f1127a4e1",
+      "locator": "https://www.postgresql.org/docs/18/tutorial-transactions.html",
+      "policy": {
+        "attribution": "PostgreSQL: Documentation: 18: 3.4. Transactions · web-69a8d8156a35514d · 2026-12-27 · 2f650102ad4da2b5d275a76925b7b7e9c6da93c27e24a8e158b9cc56050cee44",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PostgreSQL: Documentation: 18: 3.4. Transactions · web-69a8d8156a35514d · 2026-12-27 · 2f650102ad4da2b5d275a76925b7b7e9c6da93c27e24a8e158b9cc56050cee44",
+      "url": ""
+    },
+    {
+      "edition": "web-1aab47b3a56de64e · 2026-12-27 · 14006fa9acea51cd545e245fd3cdb112df854c8935798f5014a3a18b56befae5",
+      "id": "source-b4ed7ae872b9870b8072715b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2003.04074",
+      "policy": {
+        "attribution": "[2003.04074] NoSQL Databases: Yearning for Disambiguation · web-1aab47b3a56de64e · 2026-12-27 · 14006fa9acea51cd545e245fd3cdb112df854c8935798f5014a3a18b56befae5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2003.04074] NoSQL Databases: Yearning for Disambiguation · web-1aab47b3a56de64e · 2026-12-27 · 14006fa9acea51cd545e245fd3cdb112df854c8935798f5014a3a18b56befae5",
+      "url": ""
+    },
+    {
+      "edition": "web-bc1b72faa9480933 · 2026-12-27 · e6679225ee5485b82d1ef0fa3be4d312f0a7dadcd6a7167f23ead6076b546aac",
+      "id": "source-a10413ca4bacc9b179665434",
+      "locator": "https://en.wikipedia.org/wiki/Oracle_Database",
+      "policy": {
+        "attribution": "Oracle Database - Wikipedia · web-bc1b72faa9480933 · 2026-12-27 · e6679225ee5485b82d1ef0fa3be4d312f0a7dadcd6a7167f23ead6076b546aac",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Oracle Database - Wikipedia · web-bc1b72faa9480933 · 2026-12-27 · e6679225ee5485b82d1ef0fa3be4d312f0a7dadcd6a7167f23ead6076b546aac",
+      "url": ""
+    },
+    {
+      "edition": "web-57f5c822a933da14 · 2026-12-27 · d2e2449496d49895b8bcb60bae40f31cab4f5c55a30b3c37308686621edc02e0",
+      "id": "source-f07244256a1879ffa517c427",
+      "locator": "https://en.wikipedia.org/wiki/Ingres_(database)",
+      "policy": {
+        "attribution": "Ingres (database) - Wikipedia · web-57f5c822a933da14 · 2026-12-27 · d2e2449496d49895b8bcb60bae40f31cab4f5c55a30b3c37308686621edc02e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ingres (database) - Wikipedia · web-57f5c822a933da14 · 2026-12-27 · d2e2449496d49895b8bcb60bae40f31cab4f5c55a30b3c37308686621edc02e0",
+      "url": ""
+    }
+  ],
+  "title": "Base de données relationnelle",
+  "type": "Article"
+}
