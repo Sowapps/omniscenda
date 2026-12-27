@@ -1,0 +1,257 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-fba73214e60ba237adbf99cd",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "HTML, sigle de HyperText Markup Language, est le langage de balisage standard qui sert à créer les pages et les applications web. Un langage de balisage ajoute à un texte des marques, les balises, qui indiquent le rôle de chaque partie : titre, paragraphe, liste ou lien. Le navigateur lit ces marques et en tire une représentation du document, qu'il affiche. L'hypertexte désigne le principe des liens qui mènent d'un document à un autre. HTML est né au CERN, le centre de recherche en physique des hautes énergies situé près de Genève, dans le cadre d'un projet de Tim Berners-Lee et Robert Cailliau. Il a connu plusieurs versions numérotées. Il est aujourd'hui développé principalement par le WHATWG, une communauté qui élabore des standards pour les navigateurs, sous la forme d'un texte mis à jour en continu.",
+    "leadRefs": [
+      "source-fc393a84107f1b19f7e2b9db",
+      "source-fb7420b71e5b87695a55e881",
+      "source-125603467cbe1d5e860d29b9",
+      "source-2839ba2a6d1baf75f6f6d467",
+      "source-7b627e4d6b2f78d09ac1f0cd",
+      "source-b200ebefaa926a1aee01dfbe"
+    ],
+    "policy": {
+      "attribution": "HTML",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Balises, éléments et attributs",
+        "refs": [
+          "source-125603467cbe1d5e860d29b9",
+          "source-fc393a84107f1b19f7e2b9db",
+          "source-27d3bd84ffb7da4d2b47dc39"
+        ],
+        "text": "Un document HTML est un arbre composé d'éléments et de texte. Dans le code, un élément est délimité par une balise de début et une balise de fin, dont le nom est écrit entre chevrons. Certaines balises peuvent être omises dans des cas prévus : elles sont alors sous-entendues. Les éléments s'emboîtent sans se chevaucher.\n\nL'élément racine, nommé html, en contient deux autres. Le premier, head, réunit le titre du document et des informations à son sujet, ainsi que des liens vers des ressources externes. Le second, body, renferme le contenu visible. Cette organisation générale, introduite par HTML 2.0, a été conservée ensuite, selon la Bibliothèque du Congrès des États-Unis.\n\nUn élément peut recevoir des attributs, qui règlent son fonctionnement. Un lien hypertexte s'écrit ainsi avec l'élément a, dont l'attribut href contient l'adresse visée. L'attribut lang, lui, indique la langue du contenu.\n\nÉléments et attributs ont un sens défini par le standard : l'élément ol, par exemple, représente une liste ordonnée. Le standard interdit aux auteurs de les détourner de ce sens, car les logiciels ne pourraient plus traiter correctement la page. Il fixe aussi les endroits où chaque élément peut être placé."
+      },
+      {
+        "heading": "Du code à la page affichée",
+        "refs": [
+          "source-125603467cbe1d5e860d29b9",
+          "source-fb7420b71e5b87695a55e881",
+          "source-d6e7f56825cd527f631056d4"
+        ],
+        "text": "Le navigateur analyse le code HTML et le transforme en un arbre conservé en mémoire, le DOM (Document Object Model, ou modèle objet de document). C'est cet arbre, et non le texte d'origine, que les logiciels utilisent pour traiter et présenter la page.\n\nDes scripts, petits programmes généralement écrits en JavaScript, peuvent modifier l'arbre. Ils changent par exemple l'adresse d'un lien ou la valeur affichée dans un formulaire. La page visible peut donc différer du code reçu au départ.\n\nHTML décrit surtout la structure. L'apparence peut être réglée par un autre langage, CSS (Cascading Style Sheets, ou feuilles de style en cascade), auquel HTML offre des points d'accroche. Les navigateurs appliquent aussi des règles d'affichage par défaut.\n\nLe W3C, ou World Wide Web Consortium, un organisme de standardisation du web, a publié un brouillon de HTML5 antérieur à la version approuvée en 2014. Ce texte de travail ancien distingue deux façons d'écrire un document. La syntaxe HTML, qu'il conseille à la plupart des auteurs, est tolérante : les petites erreurs y sont ignorées. L'autre suit les règles de XML, un langage de balisage plus strict. Une erreur même mineure y empêche l'affichage complet de la page. Le navigateur choisit le traitement d'après le type de document annoncé lors de la transmission, comme text/html pour la première."
+      },
+      {
+        "heading": "Naissance au CERN",
+        "refs": [
+          "source-2839ba2a6d1baf75f6f6d467",
+          "source-fb7420b71e5b87695a55e881",
+          "source-125603467cbe1d5e860d29b9"
+        ],
+        "text": "En 1989, Tim Berners-Lee et Robert Cailliau réfléchissent au CERN à un système d'information fait de documents liés, consultable sur les ordinateurs très divers du centre. Selon une page historique du W3C, HTML a été conçu comme une solution très simple, utilisable aussi bien sur des terminaux rudimentaires que sur des stations graphiques. Il était associé à un protocole de communication également simple, HTTP.\n\nLe langage s'inspire fortement de SGML, une méthode internationale servant à marquer les parties d'un texte. Il lui emprunte les paires de balises et des éléments comme les paragraphes, les titres et les listes. Un chapitre d'histoire hébergé par le W3C, dont le texte se situe en 1997, attribue en revanche à Berners-Lee seul l'idée de l'élément servant aux liens.\n\nLa date de naissance varie selon les récits. Un brouillon de HTML5 publié par le W3C fait commencer l'histoire du langage en 1990, tandis que le chapitre évoque un prototype écrit en 1992. Le CERN avait pourtant lancé le Web dès 1991. Ces textes ne disent pas s'ils parlent de la même étape du travail.\n\nEn avril 1993 paraît la première version de Mosaic pour les stations de travail de Sun. Ce navigateur ajoute notamment les images, les listes imbriquées et les formulaires à remplir. L'élément destiné aux images s'impose sous la forme voulue par son équipe, malgré les réserves d'autres participants aux débats."
+      },
+      {
+        "heading": "Les versions numérotées",
+        "refs": [
+          "source-fb7420b71e5b87695a55e881",
+          "source-fc393a84107f1b19f7e2b9db",
+          "source-125603467cbe1d5e860d29b9",
+          "source-7b627e4d6b2f78d09ac1f0cd",
+          "source-d6e7f56825cd527f631056d4"
+        ],
+        "text": "En 1993 et au début de 1994, de nombreux navigateurs ajoutent leurs propres éléments et le langage devient mal défini. Dan Connolly et ses collègues recensent alors les balises largement utilisées. Ce travail mène à HTML 2.0, première spécification formellement standardisée. Elle est publiée en novembre 1995 par l'IETF, un organisme de standardisation d'Internet, et normalise les formulaires.\n\nLe projet HTML 3.0 expire en septembre 1995 sans devenir un standard. Le groupe de travail de l'IETF est dissous en décembre et le W3C, fondé en 1994, prend le relais. Il publie HTML 3.2 en janvier 1997, avec les tableaux, puis achève HTML4 en 1998.\n\nLe W3C cesse alors de faire évoluer HTML et mise sur XML. XHTML 1.0, terminé en 2000, reformule HTML4 dans cette syntaxe sans ajouter d'autre nouveauté. XHTML2, un langage incompatible avec les précédents, est mis en chantier. En 2004, Mozilla et Opera proposent au W3C de rouvrir l'évolution de HTML, mais leur proposition est rejetée. Des membres d'Apple, de la Fondation Mozilla et d'Opera fondent la même année le WHATWG.\n\nLe W3C change ensuite de position et forme en 2007 un groupe chargé de travailler avec le WHATWG sur HTML5. Cette spécification couvre ce que décrivaient jusque-là trois documents distincts, consacrés à HTML4, à XHTML et à l'accès des programmes aux documents HTML. Le 28 octobre 2014, le W3C publie HTML5 comme recommandation, c'est-à-dire comme texte stable qu'il approuve et dont il encourage l'adoption. Il le présente comme la cinquième révision majeure du langage."
+      },
+      {
+        "heading": "Un standard évolutif",
+        "refs": [
+          "source-7b627e4d6b2f78d09ac1f0cd",
+          "source-b200ebefaa926a1aee01dfbe"
+        ],
+        "text": "Le WHATWG qualifie ses textes de « standards évolutifs » (Living Standards) : ils sont corrigés et complétés en continu, au fil des retours des développeurs et des éditeurs de navigateurs. L'objectif est de garder une légère avance sur les navigateurs, sans les distancer.\n\nPour chaque standard, un ou plusieurs responsables de rédaction jugent si une nouveauté a assez de soutien pour être retenue. Leurs décisions peuvent être contestées devant un comité de pilotage. Apple, Google, Microsoft et Mozilla ont formé ce comité en 2017. Les organisations qui développent les moteurs des navigateurs ont donc un poids important dans l'arbitrage final.\n\nLe 28 mai 2019, le W3C et le WHATWG ont conclu un accord pour éviter que des versions divergentes coexistent. Il prévoit que HTML et le DOM soient développés principalement au WHATWG. Le W3C entend y contribuer et approuver certaines versions figées du texte comme recommandations, c'est-à-dire comme standards du W3C.\n\nRetirer une fonction reste difficile, car des pages existantes pourraient cesser de fonctionner. D'après le WHATWG, cela arrive toutefois lorsqu'une fonction est trop peu sûre, nuisible aux utilisateurs ou très rarement employée."
+      },
+      {
+        "heading": "Usage réel sur le Web",
+        "refs": [
+          "source-206bb0a4ef76daf8a50fd46d",
+          "source-125603467cbe1d5e860d29b9"
+        ],
+        "text": "Le Web Almanac de HTTP Archive, un bilan statistique fondé sur un ensemble de pages, donne un aperçu des pratiques. Dans son édition 2024, 93 % des pages mobiles emploient la déclaration de type de document standard, courte ligne qui annonce du HTML.\n\nLa page mobile médiane compte 594 éléments, contre 653 en 2022 : la moitié des pages en a davantage, l'autre moitié moins. L'échantillon de 2024 comprend toutefois désormais, en plus des pages d'accueil, une grande variété de pages intérieures des sites : l'écart avec 2022 peut donc tenir en partie à ce changement. Le nombre médian de sortes d'éléments différentes est de 32. L'élément le plus fréquent est de loin div, un conteneur sans signification particulière, dont les auteurs du bilan raillent l'emploi excessif. L'élément script, qui sert à insérer des programmes, arrive au cinquième rang. Les auteurs y voient le signe d'une dépendance croissante à JavaScript.\n\nLes formes anciennes survivent. Le bilan recense 29 éléments obsolètes ou déconseillés, et tous sauf un apparaissent encore dans des pages étudiées. Leur emploi recule cependant lentement.\n\nCes chiffres décrivent les pages analysées cette année-là. Ils ne mesurent ni la qualité du code ni l'ensemble des usages de HTML."
+      },
+      {
+        "heading": "HTML et accessibilité",
+        "refs": [
+          "source-4358c392c00cf1b4861eca4b",
+          "source-27d3bd84ffb7da4d2b47dc39"
+        ],
+        "text": "Une page est dite accessible lorsque des personnes handicapées peuvent l'utiliser. Le code HTML y contribue : il peut fournir un texte de remplacement pour une image, une étiquette pour un champ de formulaire ou l'indication de la langue.\n\nCes informations manquent souvent. Le rapport 2026 de WebAIM, une organisation spécialisée dans l'accessibilité, porte sur un million de pages d'accueil parmi les plus importantes du Web. Le défaut le plus répandu y est un texte trop peu contrasté, relevé sur 83,9 % des pages. Viennent aussi l'absence de texte de remplacement pour des images, sur 53,1 % des pages, et l'absence d'étiquettes de formulaire, sur 51 %. La langue du document n'est pas indiquée sur 13,5 % des pages, contre 33,1 % en 2019.\n\nLe rapport compte en moyenne 56,1 erreurs par page, contre 51 en 2025. Il relie cette hausse à la complexité croissante des pages, mais il s'agit d'une corrélation, qui ne prouve pas la cause.\n\nL'analyse est automatique et ne repère qu'une partie des problèmes. Une page sans erreur détectée n'est donc pas forcément accessible. Les résultats ne valent pas non plus pour les pages intérieures des sites."
+      }
+    ],
+    "slug": "article-fba73214e60ba237adbf99cd",
+    "sources": [
+      {
+        "edition": "web-c592105388640f5b · 2026-12-27 · 29d1ed796299c68da77432c6560ee8c76e889ed6e4f6a1373456ca280281d003",
+        "id": "source-fc393a84107f1b19f7e2b9db",
+        "locator": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000477.shtml",
+        "policy": {
+          "attribution": "HyperText Markup Language (HTML) 2.0 · web-c592105388640f5b · 2026-12-27 · 29d1ed796299c68da77432c6560ee8c76e889ed6e4f6a1373456ca280281d003",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "HyperText Markup Language (HTML) 2.0 · web-c592105388640f5b · 2026-12-27 · 29d1ed796299c68da77432c6560ee8c76e889ed6e4f6a1373456ca280281d003",
+        "url": ""
+      },
+      {
+        "edition": "web-af85c71ce9fac6a3 · 2026-12-27 · a8ed56a92ac3d9ee16baf7d6a75d9d2e38cd3a6f6571e72e7536f36db1eb38b8",
+        "id": "source-fb7420b71e5b87695a55e881",
+        "locator": "https://www.w3.org/People/Raggett/book4/ch02.html",
+        "policy": {
+          "attribution": "Chapter 2 · web-af85c71ce9fac6a3 · 2026-12-27 · a8ed56a92ac3d9ee16baf7d6a75d9d2e38cd3a6f6571e72e7536f36db1eb38b8",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Chapter 2 · web-af85c71ce9fac6a3 · 2026-12-27 · a8ed56a92ac3d9ee16baf7d6a75d9d2e38cd3a6f6571e72e7536f36db1eb38b8",
+        "url": ""
+      },
+      {
+        "edition": "web-43dccf221c520d2f · 2026-12-27 · 6a4208ab5f774216b0795d7949c7a397214e793b664df7de57b87ad95d6c7efd",
+        "id": "source-125603467cbe1d5e860d29b9",
+        "locator": "https://www.w3.org/TR/2010/WD-html5-20100304/introduction.html",
+        "policy": {
+          "attribution": "1 Introduction — HTML 5 · web-43dccf221c520d2f · 2026-12-27 · 6a4208ab5f774216b0795d7949c7a397214e793b664df7de57b87ad95d6c7efd",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "1 Introduction — HTML 5 · web-43dccf221c520d2f · 2026-12-27 · 6a4208ab5f774216b0795d7949c7a397214e793b664df7de57b87ad95d6c7efd",
+        "url": ""
+      },
+      {
+        "edition": "web-a9f1248500fe30f3 · 2026-12-27 · 0e305fd0b5ba99afcc76dffe887b744c78f1aafb8f6091579e41897228a52345",
+        "id": "source-2839ba2a6d1baf75f6f6d467",
+        "locator": "https://www.w3.org/MarkUp/historical",
+        "policy": {
+          "attribution": "Some early ideas for HTML · web-a9f1248500fe30f3 · 2026-12-27 · 0e305fd0b5ba99afcc76dffe887b744c78f1aafb8f6091579e41897228a52345",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Some early ideas for HTML · web-a9f1248500fe30f3 · 2026-12-27 · 0e305fd0b5ba99afcc76dffe887b744c78f1aafb8f6091579e41897228a52345",
+        "url": ""
+      },
+      {
+        "edition": "web-c4e4852267cfcd02 · 2026-12-27 · 629219e4e5b46c8a60a2126f5e5d4366f2145bfe44bb4d9e8a1eecd734732827",
+        "id": "source-7b627e4d6b2f78d09ac1f0cd",
+        "locator": "https://whatwg.org/faq",
+        "policy": {
+          "attribution": "FAQ — WHATWG · web-c4e4852267cfcd02 · 2026-12-27 · 629219e4e5b46c8a60a2126f5e5d4366f2145bfe44bb4d9e8a1eecd734732827",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "FAQ — WHATWG · web-c4e4852267cfcd02 · 2026-12-27 · 629219e4e5b46c8a60a2126f5e5d4366f2145bfe44bb4d9e8a1eecd734732827",
+        "url": ""
+      },
+      {
+        "edition": "web-d1b5002c76a344f6 · 2026-12-27 · f1a56c3df7327437677abaa48af77947340bd0411489c29f4d9e43bb5c4ef601",
+        "id": "source-b200ebefaa926a1aee01dfbe",
+        "locator": "https://www.w3.org/2019/04/WHATWG-W3C-MOU.html",
+        "policy": {
+          "attribution": "Memorandum of Understanding Between W3C and WHATWG · web-d1b5002c76a344f6 · 2026-12-27 · f1a56c3df7327437677abaa48af77947340bd0411489c29f4d9e43bb5c4ef601",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Memorandum of Understanding Between W3C and WHATWG · web-d1b5002c76a344f6 · 2026-12-27 · f1a56c3df7327437677abaa48af77947340bd0411489c29f4d9e43bb5c4ef601",
+        "url": ""
+      },
+      {
+        "edition": "web-675a419ee983373f · 2026-12-27 · 4fcc0dd3ea98c30fdd987c877ed99694432ce378aff27dc456f3266c97fe8bac",
+        "id": "source-27d3bd84ffb7da4d2b47dc39",
+        "locator": "https://html.spec.whatwg.org/multipage/dom.html",
+        "policy": {
+          "attribution": "HTML Standard · web-675a419ee983373f · 2026-12-27 · 4fcc0dd3ea98c30fdd987c877ed99694432ce378aff27dc456f3266c97fe8bac",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "HTML Standard · web-675a419ee983373f · 2026-12-27 · 4fcc0dd3ea98c30fdd987c877ed99694432ce378aff27dc456f3266c97fe8bac",
+        "url": ""
+      },
+      {
+        "edition": "web-9e03d1d8222e6099 · 2026-12-27 · bc3b6b9cca66c1df9429b3e378c11dd3e5980bfc2deff597ec2dd52276cc19c3",
+        "id": "source-d6e7f56825cd527f631056d4",
+        "locator": "https://www.w3.org/TR/2014/REC-html5-20141028/",
+        "policy": {
+          "attribution": "HTML5 · web-9e03d1d8222e6099 · 2026-12-27 · bc3b6b9cca66c1df9429b3e378c11dd3e5980bfc2deff597ec2dd52276cc19c3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "HTML5 · web-9e03d1d8222e6099 · 2026-12-27 · bc3b6b9cca66c1df9429b3e378c11dd3e5980bfc2deff597ec2dd52276cc19c3",
+        "url": ""
+      },
+      {
+        "edition": "web-4e9d114ed2e95fc7 · 2026-12-27 · 2ed3d55af8e93d68cab2d248e7271f6cc84850f7608a2574d29f818b3388188e",
+        "id": "source-206bb0a4ef76daf8a50fd46d",
+        "locator": "https://almanac.httparchive.org/en/2024/markup",
+        "policy": {
+          "attribution": "Markup | 2024 | The Web Almanac by HTTP Archive · web-4e9d114ed2e95fc7 · 2026-12-27 · 2ed3d55af8e93d68cab2d248e7271f6cc84850f7608a2574d29f818b3388188e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Markup | 2024 | The Web Almanac by HTTP Archive · web-4e9d114ed2e95fc7 · 2026-12-27 · 2ed3d55af8e93d68cab2d248e7271f6cc84850f7608a2574d29f818b3388188e",
+        "url": ""
+      },
+      {
+        "edition": "web-646f5da145ad9ff9 · 2026-12-27 · f5dce26c7a344561703d65d368fc797d3278cd2cc09fa6f53acace2601c7d055",
+        "id": "source-4358c392c00cf1b4861eca4b",
+        "locator": "https://webaim.org/projects/million/",
+        "policy": {
+          "attribution": "WebAIM: The WebAIM Million - The 2026 report on the accessibility of the top 1,000,000 home pages · web-646f5da145ad9ff9 · 2026-12-27 · f5dce26c7a344561703d65d368fc797d3278cd2cc09fa6f53acace2601c7d055",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "WebAIM: The WebAIM Million - The 2026 report on the accessibility of the top 1,000,000 home pages · web-646f5da145ad9ff9 · 2026-12-27 · f5dce26c7a344561703d65d368fc797d3278cd2cc09fa6f53acace2601c7d055",
+        "url": ""
+      }
+    ],
+    "title": "HTML",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-27T09:02:04+00:00",
+      "id": "article-fba73214e60ba237adbf99cd",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
