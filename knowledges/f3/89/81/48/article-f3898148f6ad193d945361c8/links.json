@@ -1,9 +1,35 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c69c48677affa85cc11930d46c2a9fd3896835259431cca18f1ce458d22c9cd9": [
+      [
+        493,
+        502,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "ad3f63c8f7f8debfc1ba3a6ebc8dee8589a47cb25c86370b9e07ccdc5d7e8634": [
+      [
+        1476,
+        1488,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "c69c48677affa85cc11930d46c2a9fd3896835259431cca18f1ce458d22c9cd9": [
+      [
+        77,
+        94,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Limon",
+    "proper": false,
     "forms": [
+      "Limon",
+      "limons",
       "silt"
     ]
   }
