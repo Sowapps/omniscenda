@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "15dd123142d00c99fc91f14458949409185d0fa3b8f0a1bcefaaae7fcded78a6": [
+      [
+        29,
+        41,
+        "article-c82c1bfcfc57899acf0aa886"
+      ],
+      [
+        301,
+        307,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "26aec55de3ca88b0f4825a5e3ad4ca1a0073a9b4aa76e2510ec73223db00eb0c": [
+      [
+        820,
+        834,
+        "article-8a9e098fd885fb4e2234c875"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Nombre irrationnel",
+    "proper": false,
+    "forms": [
+      "Nombre irrationnel",
+      "Nombres irrationnels"
+    ]
+  }
+}
