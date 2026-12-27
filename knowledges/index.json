@@ -1773,6 +1773,16 @@
       ]
     ],
     [
+      "tcp",
+      "article-8d3d1f399698be7cf9bc1d8d",
+      "article-8d3d1f399698be7cf9bc1d8d.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "telescope-spatial-hubble",
       "article-022c2cbd4d9b4db568199cad",
       "article-022c2cbd4d9b4db568199cad.json",
@@ -2269,6 +2279,7 @@
     "article-8b017b2a99a1d88e28991141": "langues/ecritures",
     "article-8cd74f7b97e25df9cfc91f9a": "astronomie/telescopes",
     "article-8d1de5039ca81e917114e264": "sources-et-preuves/medias",
+    "article-8d3d1f399698be7cf9bc1d8d": "informatique/reseaux-informatiques",
     "article-8d6ffd6b86345845738a85a5": "informatique/materiel",
     "article-8fc26da5f7ac02028fd4fc69": "astronomie/systeme-solaire",
     "article-8fecfecc01e5fb4f61c413cc": "histoire/textes-fondateurs",
