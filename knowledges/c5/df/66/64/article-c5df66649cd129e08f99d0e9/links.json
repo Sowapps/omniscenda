@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "c6267059910293912eb2585fc7829abc1c9308737d8bde9768b48b0c48f47c96": [
+      [
+        532,
+        555,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {
+    "350c722b1aeefca4e06e5dc65d92c1bda4fa7839db63859ce3a365479d3a8904": [
+      [
+        1298,
+        1310,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "2babd6291bf2840f6f715f64010f91ed305e0f8dcd8e930fe940c30dbe067414": [
+      [
+        1105,
+        1114,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Conflit d’intérêts",
+    "proper": false,
+    "forms": [
+      "Conflit d’intérêts",
+      "conflits d’intérêts",
+      "conflit d’intérêt"
+    ]
+  }
+}
