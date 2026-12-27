@@ -1,0 +1,53 @@
+{
+  "texts": {
+    "e289fcf0b0895b1399fa86dedc7d9a3bf6b681b8b17e751664640847fc8e446a": [
+      [
+        569,
+        578,
+        "article-91f9e39064e22793cb226e1b"
+      ]
+    ],
+    "18d5930cf34dad90090148097e0f2b6ea2472fccccdd44bd8c6912820c5e36b0": [
+      [
+        711,
+        723,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "refused": {
+    "e289fcf0b0895b1399fa86dedc7d9a3bf6b681b8b17e751664640847fc8e446a": [
+      [
+        21,
+        33,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "8b5e041346c11080832358951e9f9c9fa4483adb56afe542d1c6bfb9b780844a": [
+      [
+        143,
+        151,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        409,
+        415,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "8c2406d5a0405d3662da84738645a702936982a76113bc391cee8e2bb9f68a3a": [
+      [
+        1047,
+        1055,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Vérité",
+    "proper": false,
+    "forms": [
+      "Vérité"
+    ]
+  }
+}
