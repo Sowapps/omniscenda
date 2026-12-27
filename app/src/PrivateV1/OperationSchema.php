@@ -207,7 +207,8 @@ final class OperationSchema
             self::checkType($id, $rule);
             $normalized = strtolower(str_replace('_', '', $name));
             if (in_array($normalized, self::SENSITIVE, true)
-                && !($id === 'O03' && $closed && $name === 'fingerprint')) {
+                // The digest of a key, never the key: a new account, then a person who renews their own.
+                && !(in_array($id, ['O03', 'O27'], true) && $closed && $name === 'fingerprint')) {
                 throw new LogicException("Sensitive field declaration for $id.");
             }
         }

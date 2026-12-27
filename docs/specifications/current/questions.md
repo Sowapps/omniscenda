@@ -15,6 +15,8 @@ A request created or clarified with A19 or A22 in the general domain, that the s
 | unclear, declined | Nothing was written. The page gives the reason and takes a clearer wording |
 | failed, stopped | Five faults of the host or of the model, or a withdrawal |
 
+The home page of the wiki holds the question field under the search when submissions are open. Its words wait in the tab until the form of `/requests/` opens, after the sign-in when there is one. They never enter an address.
+
 ## The three roles
 
 The program ranks the published knowledges by the rare words that they share with the question, names first. The **documentalist** receives the best passages of the first eight and returns up to six points. An article that it calls incomplete, or a published one that bears a title it calls missing, is shown whole and the question is asked again, once. The program refuses a passage that does not exist. A subject, a title or a point to cover that speaks in the first person, holds an address or a long number, or repeats the whole question, however short, or eight of its words in a row, is asked again once, then dropped.
@@ -25,7 +27,7 @@ Each reply is kept in the private folder of the question under the digest of wha
 
 ## Joining the queue of titles
 
-A missing point becomes a title with its subject, an incomplete one a completion. Both carry a point to cover, which the writer receives as a topic and never as an instruction. From there they are ordinary acquisitions: subject, writing, readers, publication, links. A title already open on the same subject is joined. A withdrawal takes away only the writings that no other question and no person asked.
+A missing point becomes a title with its subject, an incomplete one a completion. Both carry a point to cover, which the writer receives as a topic and never as an instruction. From there they are ordinary acquisitions: subject, writing, readers, publication, links. A title already open on the same subject is joined. What a question waits for is taken before the other titles, after a text that was cut. A withdrawal takes away only the writings that no other question and no person asked.
 
 When every writing has ended, the answer is written again on all the points. A knowledge just written that still lacks one is completed once. A refused writing is never tried again by itself.
 

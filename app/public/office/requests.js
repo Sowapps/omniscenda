@@ -221,7 +221,10 @@ export async function render(ui) {
     }, true);
   }
   function editor(row) {
-    const text = el("textarea", {required:true,maxlength:4000}, row?.payload.text || "");
+    // A question typed on the home page. It waited in this tab, never in an address.
+    const asked = row ? null : sessionStorage.getItem("os-question");
+    sessionStorage.removeItem("os-question");
+    const text = el("textarea", {required:true,maxlength:4000}, row?.payload.text || asked || "");
     const verify = el("input", {type:"checkbox", checked:row?.payload.context?.verification});
     const use = el("input", {value:row?.payload.intendedUse || "", maxlength:256});
     const reason = el("input", {required:!!row});

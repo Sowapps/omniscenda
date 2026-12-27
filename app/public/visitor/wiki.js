@@ -360,3 +360,14 @@ if (outline) {
   window.addEventListener('pageshow', updateCurrent);
   updateCurrent();
 }
+
+// A question typed on the home page goes to its form in this tab only. Its words never enter an address or a log.
+for (const field of document.querySelectorAll("[data-question]")) {
+  const go = field.closest(".request-prompt").querySelector("a");
+  go.addEventListener("click", () => {
+    if (field.value.trim()) sessionStorage.setItem("os-question", field.value.trim());
+  });
+  field.addEventListener("keydown", event => {
+    if (event.key === "Enter") go.click();
+  });
+}

@@ -121,7 +121,7 @@ def handle(ctx, data):
                     "A human operator or delegated source verifier is required.", 403)
     elif ctx.op.startswith("R"):
         import v1_reader as module
-    elif ctx.op <= "O08":
+    elif ctx.op <= "O08" or ctx.op == "O27":
         import v1_accounts as module
     elif ctx.op <= "O20":
         import v1_operations as module

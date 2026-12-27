@@ -6,6 +6,8 @@ The [target](../target/homonyms.md) keeps the requests of the operator and what 
 
 [One question](../../../app/bin/v1_subjects.py) lists the subjects that French readers look for under a title, each stated in one sentence with a short qualifier, its other names and whether it touches health. The answer is kept beside the study and never asked twice. A precision given with K02 decides. Without it, the place of the title in the programme decides. Without a place, only a meaning that nearly every reader expects is taken.
 
+The topics offered are those of the plan, then those that published knowledges already use without being in it. A date in `since` marks a topic added later. After the check of the subjects, the texts of its domain first published before that date, or on it, are compared with it once, twenty at a time. Only an added topic can take one, as a new edition with the same text. `knowledge-topics.json` in the private instance remembers what was compared, and each move before it is done.
+
 When nothing decides, the request takes the status `choice`. It holds its title, uses no place at work and shows its meanings in `/admin/knowledges`. K04 answers with the number of a meaning or a free precision, and the request returns to the queue. `scripts/dev/knowledges.py choose` does the same on the forge.
 
 ## The writing

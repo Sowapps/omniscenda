@@ -13,6 +13,7 @@
   {"path":"/contribute/{id}/composition","fr":"Composition","en":"Composition","group":"editor","ops":["C01","C02","C03","C04"],"session":true},
   {"path":"/contribute/{id}/edit","fr":"Modifier le brouillon","en":"Draft editor","group":"contribute","ops":["P05","P06","P07","P08","P10","P12"],"session":true},
   {"path":"/contribute/","fr":"Mes contributions","en":"My contributions","group":"contribute","ops":["P04"],"session":true},
+  {"path":"/welcome/","fr":"Première connexion","en":"First sign-in","group":"welcome","ops":["O27"],"session":false},
   {"path":"/requests/","fr":"Mes demandes","en":"Knowledge requests","group":"requests","ops":["A19","A20"],"session":true},
   {"path":"/requests/{id}","fr":"Suivi de la demande","en":"Request detail","group":"requests","ops":["A21","A22","K05"],"session":true},
   {"path":"/admin/requests","fr":"Demandes à examiner","en":"Acquisition needs","group":"requests","ops":["A20","A21","A23","A24","A05","K05"],"session":true},

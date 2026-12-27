@@ -17,7 +17,7 @@ import time
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
 import catalogue_tree as tree  # noqa: E402
-from knowledge_exchange import Catalogue, Exchange, Later, Refused, need, pack  # noqa: E402
+from knowledge_exchange import Catalogue, Exchange, Later, Refused, need, pack, write  # noqa: E402
 from knowledge_illustration import place as place_image  # noqa: E402
 import v1_subjects as subjects  # noqa: E402
 from v1_titles import published, reject_published  # noqa: E402
@@ -64,13 +64,72 @@ def check(catalogue, done, rows, invoke, most, say=print):
     return dict(asked=asked, tokens=tokens, left=len(waiting), seen=seen, doubts=doubts)
 
 
+def topics(rows, dossiers):
+    """The topics of the plan, then those that published knowledges already use without being in it."""
+    planned = {row["placement"] for row in rows}
+    used = sorted({d.meta["group"] for d in dossiers.values() if not d.withdrawn} - planned - {"catalogue/non-classe"})
+    return [*rows, *(dict(named(group), group="", placement=group, since="") for group in used)]
+
+
+def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda placed: None):
+    """Look once at the knowledges written before a topic was added to their domain. Only an added topic can take one, with the same text.
+
+    A decision is saved before its move. After a cut the move is finished as it was decided, and nothing is asked again.
+    """
+    dossiers = catalogue.dossiers()
+    placed, moved = dict(placed), []
+
+    def finish():
+        for key, row in list(placed.items()):
+            if isinstance(row, dict):
+                base = Catalogue(exchange.current(), exchange.origin).dossiers(only=key).get(key)
+                if base and not base.withdrawn and base.meta["group"] != row["to"]:
+                    move(exchange, key, base.revision, base.title, row["to"])
+                    moved.append(base.title)
+                    say(f"{base.title} goes to {named(row['to'])['topic_fr']}")
+                placed[key] = row["since"]
+                save(placed)
+    finish()
+    every, last = topics(rows, dossiers), {}
+    for row in rows:
+        domain = row["placement"].split("/")[0]
+        last[domain] = max(last.get(domain, ""), row.get("since") or "")
+
+    def new(key, since):
+        """A topic added since the last look, and not before the text was written: that one was already offered to it."""
+        return (since or "") > placed.get(key, "") and dossiers[key].entry["history"][0]["at"][:10] <= since
+    waiting = {}
+    for row in published(catalogue):
+        domain = dossiers[row["id"]].meta["group"].split("/")[0]
+        if row["lang"] == "fr" and new(row["id"], last.get(domain)):
+            waiting.setdefault(domain, []).append(row["id"])
+    asked, tokens, seen = 0, 0, 0
+    for domain, keys in sorted(waiting.items()):
+        mine = [row for row in every if row["placement"].split("/")[0] == domain]
+        for start in range(0, len(keys), subjects.BATCH):
+            if asked >= most:
+                break
+            batch, usage = sorted(keys)[start:start + subjects.BATCH], {}
+            found = subjects.sort([(key, dossiers[key].entry["article"], named(dossiers[key].meta["group"])["topic_fr"]) for key in batch], mine, invoke, usage)
+            asked, tokens = asked + 1, tokens + (usage.get("total_tokens") or 0)
+            for key in batch:
+                topic = found.get(key)
+                wanted = topic and new(key, topic.get("since")) and topic["placement"] != dossiers[key].meta["group"]
+                placed[key] = dict(to=topic["placement"], since=last[domain]) if wanted else last[domain]
+            save(placed)
+            finish()
+            seen += len(batch)
+    return dict(asked=asked, tokens=tokens, left=sum(map(len, waiting.values())) - seen, moved=moved)
+
+
 def retitled(dossier, title, group, meaning=None, at=None):
     """The same text and sources under another title and in another place, as a new edition. The former one becomes a version."""
     entry = deepcopy(dossier.entry)
     former = entry["article"]
     policy = dict(former["policy"], attribution=title if former["policy"]["attribution"] == former["title"] else former["policy"]["attribution"])
     number = former["revision"] + 1
-    variants = {path: [dict(row, revision=number) for row in rows] for path, rows in former.get("variants", {}).items() if path != "title"}
+    # A translated title goes with the title that it translates. Another place alone changes neither.
+    variants = {path: [dict(row, revision=number) for row in rows] for path, rows in former.get("variants", {}).items() if path != "title" or title == former["title"]}
     article = dict(former, title=title, revision=number, policy=policy, **(dict(variants=variants) if "variants" in former else {}))
     event = dict(id=dossier.identity, revision=number, op="correct", at=at or datetime.now(timezone.utc).isoformat(timespec="seconds"))
     entry = {name: dict(article=article, versions=[*entry["versions"], former], history=[*entry["history"], event])[name] for name in entry}
@@ -125,7 +184,12 @@ def main():
             os.environ.setdefault(key, value)
         from model_adapter import invoke
         from title_acquisition import table
-        found = check(Catalogue(exchange.current(), exchange.origin), checked(home), table(exchange.release, "placements.tsv"), invoke, args.most, lambda text: print(text, flush=True))
+        rows, say = table(exchange.release, "placements.tsv"), lambda text: print(text, flush=True)
+        catalogue = Catalogue(exchange.current(), exchange.origin)
+        found = check(catalogue, checked(home), topics(rows, catalogue.dossiers()), invoke, args.most, say)
+        path = home / subjects.PLACED
+        found["places"] = sort(exchange, catalogue, json.loads(path.read_bytes()) if path.exists() else {}, rows, invoke, args.most, say,
+                               lambda placed: write(path, json.dumps(placed).encode()))
         print("SUBJECTS " + json.dumps(found, ensure_ascii=False))
     except Later as reason:
         sys.exit(f"LATER {name}: {reason}")
