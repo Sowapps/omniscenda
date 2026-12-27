@@ -189,6 +189,8 @@ def seals(dossier):
 
 def continues(former, dossier):
     """Every accepted revision stays, word for word, in the edition that replaces it, through a withdrawal too."""
+    if former.withdrawn and not seals(former):
+        return False  # Nothing tells what was accepted, so nothing may replace it silently.
     new = seals(dossier)
     return all(new.get(number) == digest for number, digest in seals(former).items())
 
@@ -589,15 +591,18 @@ class Exchange:
     def pages(self, commit):
         """What people browse on GitHub, computed by the forge alone. Only the differences travel, and an instance ignores them."""
         good, unread = self.knowledges(commit)
-        last = Catalogue(self.current()).dossiers() if unread else {}
-        _, source = assemble(good | {key: last[key] for key in unread if key in last}, tree.read(self.release / tree.PROJECT), contribution_link=False)
+        last = Catalogue(self.current()).dossiers()
+        # What the site refused to show is not shown here either. Its former page stays.
+        refused = {key for key, d in good.items() if (key in last if d.withdrawn else key not in last or last[key].entry != d.entry)}
+        kept = unread.keys() | refused
+        _, source = assemble({key: d for key, d in good.items() if key not in kept} | {key: last[key] for key in kept if key in last}, tree.read(self.release / tree.PROJECT), contribution_link=False)
 
         held = {name.removeprefix("knowledges/"): raw for name, raw in self.files(commit).items()}
 
         def ours(name):
             """Its own page stays as it is, or comes back from its last readable edition. Without any, the lists that name it stay too."""
             inside = DOSSIER.fullmatch("knowledges/" + name)
-            return PAGE.fullmatch(name) and (inside[1] not in unread or name not in held if inside else unread.keys() <= last.keys())
+            return PAGE.fullmatch(name) and (inside[1] not in kept or name not in held if inside else unread.keys() <= last.keys())
 
         wanted = {name: raw for name, raw in source.items() if ours(name)}
         present = {name: raw for name, raw in held.items() if ours(name)}

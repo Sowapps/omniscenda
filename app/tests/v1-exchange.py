@@ -544,6 +544,24 @@ class ExchangeTests(unittest.TestCase):
             self.remote_commit(wire(1, packed(1, second)))
             self.assertNotEqual(former, self.remote_tip())
 
+    def test_an_edition_refused_by_the_forge_changes_no_page(self):
+        self.connect()
+        self.accept(self.forge, 1, entry(1, revision=2, text="Second", previous=self.base[1]))
+        self.operation(self.forge.send)
+        names = self.remote_git("ls-tree", "-r", "--name-only", exchange.LOCAL, "--", address(1)).decode().split()
+        pages = {name: self.remote_git("show", f"{exchange.LOCAL}:{name}") for name in names if name.endswith("README.md")}
+        self.assertEqual(2, len(pages))
+        self.remote_commit(wire(1, packed(1, entry(1, revision=3, text="Alone"))))
+        self.accept(self.forge, 4, entry(4))
+        self.operation(self.forge.send)
+        self.assertEqual(pages, {name: self.remote_git("show", f"{exchange.LOCAL}:{name}") for name in pages})
+
+    def test_a_withdrawal_installed_without_proof_is_never_ended(self):
+        gone = exchange.withdraw(packed(1, self.base[1]))
+        bare = exchange.Dossier(gone.identity, {key: value for key, value in gone.meta.items() if key != "accepted"})
+        self.assertFalse(exchange.continues(bare, packed(1, entry(1, revision=3, text="Alone"))))
+        self.assertTrue(exchange.continues(gone, packed(1, entry(1, revision=2, previous=self.base[1]))))
+
     def test_a_correction_made_elsewhere_never_breaks_the_page_to_browse(self):
         self.connect()
         self.operation(self.forge.send)
