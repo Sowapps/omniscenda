@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "bd5fb5a37723350c14fc776580f23fe633a342863352261c9418becdc654f9bb": [
+      [
+        587,
+        592,
+        "article-cf20541c8fb33e7066412009"
+      ],
+      [
+        783,
+        791,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {
+    "bd5fb5a37723350c14fc776580f23fe633a342863352261c9418becdc654f9bb": [
+      [
+        711,
+        719,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Transport Layer Security",
+    "proper": true,
+    "forms": [
+      "Transport Layer Security",
+      "TLS",
+      "protocole TLS",
+      "Sécurité de la couche de transport"
+    ]
+  }
+}

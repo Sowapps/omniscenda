@@ -1,0 +1,21 @@
+{
+  "clinical": false,
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/reseaux-informatiques",
+  "alias": "transport-layer-security",
+  "filename": "article-0dfc92aca02920fc93b90f67.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e058e20e81fd08e15fa03358387f387285e8798b7b979ec202b1bf915f7d24e7",
+    "layout.json": "29144eda42d30340d70101593edc1ed04e293c163887581d4262a8865853cc40",
+    "links.json": "756d1eda9612f28b6a93b0b5ac1818a3fdf80c3fba2674961210e395b3ea1a81",
+    "record.json": "520ec25f7cf45e939d7f37156c371d3ffd655e937fae75ef5b8730722fb63343"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0dfc92aca02920fc93b90f67",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Transport Layer Security (TLS, « sécurité de la couche de transport ») est un protocole de communication, c'est-à-dire un ensemble de règles qui permet à deux programmes d'échanger des données à travers un réseau sans qu'un tiers puisse en lire le contenu. Il établit entre eux un canal sécurisé : les deux extrémités choisissent des algorithmes cryptographiques, le serveur prouve en général son identité, celle du client pouvant rester non vérifiée, puis les données circulent chiffrées. TLS sert notamment à protéger les sites web dont l'adresse commence par HTTPS. Il a succédé à SSL (Secure Sockets Layer), créé par l'entreprise Netscape, et ses versions sont définies par l'Internet Engineering Task Force (IETF), un organisme de normalisation d'Internet. La version 1.3, parue en 2018, a remplacé la version 1.2, qui datait de 2008. L'IETF interdit désormais l'emploi des versions 1.0 et 1.1.",
+  "leadRefs": [
+    "source-3ad0007406ce191d5656d1fb",
+    "source-62fafe856799b16d49d69a6e",
+    "source-88a913aafb7c62280e159085",
+    "source-15ab309ff07146e9181c5a45"
+  ],
+  "policy": {
+    "attribution": "Transport Layer Security",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Place dans les communications",
+      "refs": [
+        "source-3ad0007406ce191d5656d1fb",
+        "source-62fafe856799b16d49d69a6e",
+        "source-15ab309ff07146e9181c5a45",
+        "source-768557cee2e75a613f91fce3"
+      ],
+      "text": "TLS se place entre l'application et le transport des données. Il demande seulement à ce transport de livrer les données de façon fiable et dans l'ordre. Une variante, Datagram Transport Layer Security (DTLS), porte sur les datagrammes, des paquets envoyés indépendamment les uns des autres.\n\nLe protocole ne dépend pas d'une application particulière : d'autres protocoles peuvent s'appuyer sur lui. Cette souplesse a une contrepartie. Selon la spécification de TLS 1.3 publiée par l'IETF, la norme ne fixe ni la manière dont chaque application déclenche la connexion sécurisée, ni la façon dont elle interprète les certificats reçus, ces documents numériques qui servent à prouver une identité. Ces choix reviennent à ceux qui conçoivent les protocoles utilisant TLS. Une vérification d'identité mal conçue dans une application peut donc affaiblir l'ensemble, même si le chiffrement fonctionne.\n\nLe web est l'usage le plus visible. En France, la Commission nationale de l'informatique et des libertés (CNIL), autorité chargée de la protection des données personnelles, demande que tout site garantisse son identité et la confidentialité des informations transmises, et recommande pour cela l'emploi de TLS. Les applications mobiles l'utilisent aussi : une étude diffusée sur arXiv a analysé 11,8 millions de connexions TLS provenant de 56 221 applications Android, recueillies entre novembre 2015 et avril 2019."
+    },
+    {
+      "heading": "Ouverture de la connexion",
+      "refs": [
+        "source-3ad0007406ce191d5656d1fb",
+        "source-6270a2fdbbe9371fd1f9af9f"
+      ],
+      "text": "Une connexion commence par une phase de négociation, appelée en anglais « handshake » (poignée de main). Le client, par exemple un navigateur, et le serveur s'accordent sur une version du protocole et sur des algorithmes, puis établissent des clés secrètes communes. Ces clés protègent la fin de la négociation, puis les données.\n\nDans TLS 1.3, l'ouverture se fait habituellement en un aller-retour entre les deux machines. Dans le mode fondé sur les certificats, les deux parties créent d'abord un secret partagé par un échange de clés dit asymétrique, procédé qui leur permet de disposer d'une même clé sans l'envoyer en clair. Le serveur présente ensuite un certificat, document numérique qui associe une identité à une clé publique, et signe le contenu de la négociation pour montrer qu'il détient la clé privée correspondante. Présenter un certificat ne suffit pourtant pas à être cru. Sauf indication particulière liée à l'application, le client est censé vérifier que ce document a été signé par une autorité de certification à laquelle il fait confiance, c'est-à-dire un organisme qui délivre des certificats. Un dernier message, « Finished », confirme les clés et l'intégrité de la négociation. Le client peut lui aussi s'authentifier par certificat, mais cela reste facultatif. Une autre possibilité repose sur une clé déjà partagée, issue par exemple d'une connexion antérieure.\n\nUne fois la négociation achevée, une couche dite « d'enregistrement » découpe et transporte les données sous chiffrement authentifié. Ce procédé cache le contenu et permet aussi de repérer une altération."
+    },
+    {
+      "heading": "Protections et limites",
+      "refs": [
+        "source-3ad0007406ce191d5656d1fb"
+      ],
+      "text": "Une fois le canal établi, les données circulent chiffrées à l'aide de clés secrètes que partagent les deux extrémités. Le destinataire les lit donc en clair : TLS les protège pendant leur trajet, non contre l'usage qu'il en fait.\n\nLorsque les clés servant à l'échange asymétrique sont nouvelles à chaque connexion, le protocole offre la confidentialité persistante : le vol ultérieur de la clé durable du serveur ne permet pas de déchiffrer les échanges passés, à condition que les clés temporaires aient été effacées. L'inverse n'est pas vrai. Un attaquant qui obtient un secret de trafic d'une connexion peut calculer les secrets suivants de cette même connexion.\n\nTLS n'offre pas non plus de défense particulière contre un observateur qui tirerait des indices de la longueur des messages chiffrés. Les applications peuvent ajouter un remplissage pour la brouiller, mais la spécification ne prescrit pas de règle sur la quantité à employer. Des fuites peuvent enfin se produire dans les applications elles-mêmes, hors du contrôle du protocole.\n\nTLS 1.3 comporte un mode rapide, dit « 0-RTT », dans lequel le client envoie des données sans attendre la réponse du serveur. Ce gain de temps réduit les garanties : la confidentialité persistante n'est pas complète, et un attaquant peut tenter de faire accepter plusieurs fois les mêmes données. Des mécanismes limitent ce rejeu sans l'exclure entièrement, et il appartient au serveur de s'en protéger."
+    },
+    {
+      "heading": "De SSL aux versions actuelles",
+      "refs": [
+        "source-88a913aafb7c62280e159085",
+        "source-5cda4e79007711ef41f80764",
+        "source-62fafe856799b16d49d69a6e"
+      ],
+      "text": "Selon une rétrospective de The SSL Store, revendeur de certificats, Netscape a mis au point SSL 1.0 à la fin de 1994. Jugée trop vulnérable, cette version est restée interne. SSL 2.0 a été diffusé au début de 1995 avec le navigateur Netscape Navigator 1.1, et sa spécification a été soumise à l'IETF en avril 1995. SSL 3.0 lui a succédé.\n\nTLS 1.0, publié en 1999, reprenait les bases de SSL 3.0 en cherchant à corriger ses défauts, sans être interopérable avec lui. TLS 1.1, publié en 2006, a traité des faiblesses de TLS 1.0 liées à un mode de chiffrement par blocs appelé CBC. TLS 1.2 est devenu en 2008 la version recommandée pour les protocoles de l'IETF.\n\nTLS 1.3, en 2018, a marqué une rupture plus nette. La négociation a été refondue et plusieurs techniques anciennes ont été retirées, dont le mode CBC, la fonction de hachage SHA-1 et le transport de clé par RSA, où le client envoyait un secret chiffré avec la clé publique du serveur. De nombreuses extensions conçues pour les versions précédentes ne sont pas utilisables avec elle.\n\nUn document officiel de l'IETF, consacré au retrait de TLS 1.0 et 1.1, a depuis classé ces deux versions parmi les normes historiques et interdit leur négociation. Il leur reproche de ne pas prendre en charge les algorithmes recommandés. Il reconnaît que cette interdiction peut couper la communication avec d'anciens systèmes. TLS 1.2 n'est pas visé par cette interdiction, bien que la version 1.3 l'ait remplacé."
+    },
+    {
+      "heading": "Failles marquantes",
+      "refs": [
+        "source-88a913aafb7c62280e159085",
+        "source-6270a2fdbbe9371fd1f9af9f"
+      ],
+      "text": "Les incidents liés à TLS n'ont pas tous la même origine : certains viennent du protocole, d'autres des logiciels qui le mettent en œuvre.\n\nPOODLE relève du premier cas. Cette attaque exploitait la façon dont SSL 3.0 traitait le remplissage des blocs en mode CBC et permettait de retrouver des données en clair. Certaines connexions TLS pouvaient aussi être exposées lorsqu'elles acceptaient de redescendre vers SSL pour rester compatibles avec d'anciens systèmes. SSL 3.0 a été progressivement abandonné à partir de 2014.\n\nHeartbleed, rendu public la même année, relève du second. Il s'agissait d'une erreur dans OpenSSL, bibliothèque de programmes très employée pour le chiffrement, et non d'un défaut de TLS lui-même. Un contrôle manquait dans le traitement de « heartbeat », une extension du protocole. Un attaquant distant pouvait lire jusqu'à 64 kilooctets de la mémoire d'un serveur touché et y trouver éventuellement sa clé privée, donc se faire passer pour lui. L'entreprise Netcraft a constaté alors que l'extension était active sur 17,5 % des sites SSL de son enquête, soit environ un demi-million de certificats émis par des autorités reconnues. Ce chiffre mesure une exposition possible, non le nombre de vols de clés. La réparation exigeait de corriger le logiciel, mais aussi de révoquer et de remplacer les certificats menacés."
+    },
+    {
+      "heading": "Diffusion sur le web",
+      "refs": [
+        "source-b7b625dffd60011ce22b98f7",
+        "source-768557cee2e75a613f91fce3",
+        "source-88a913aafb7c62280e159085"
+      ],
+      "text": "L'autorité de certification à but non lucratif Let's Encrypt a émis son premier certificat reconnu publiquement en septembre 2015, au moyen d'un logiciel automatisé. Dans un bilan de décembre 2025, elle indique, d'après les statistiques du navigateur Firefox, que la part mondiale des connexions web chiffrées est passée en cinq ans à peu près de moins de 30 % à environ 80 %, niveau stable depuis. Elle avoisine 95 % aux États-Unis. Let's Encrypt y voit l'effet de son action, mais ces données ne permettent pas d'isoler sa contribution de celle d'autres acteurs.\n\nLe passage à TLS 1.3 a été rapide et concentré. L'étude diffusée sur arXiv, réalisée peu après la normalisation de cette version, la trouvait sur 18,5 % des domaines du classement de sites populaires Alexa, contre environ 5 % des domaines en .com, .net et .org. Près de 60 % des domaines compatibles du classement étaient hébergés par une seule entreprise, Cloudflare. Les auteurs attribuent surtout cette vitesse à quelques grands fournisseurs, capables d'activer le protocole pour leurs nombreux clients.\n\nCette photographie est ancienne. En mai 2024, un relevé de Qualys SSL Labs cité par The SSL Store indiquait que 99,9 % de 150 000 sites examinés acceptaient encore TLS 1.2. Accepter une version ne signifie pas l'utiliser à chaque connexion : ce relevé ne dit donc pas quelle version domine dans le trafic."
+    },
+    {
+      "heading": "Préparation au calcul quantique",
+      "refs": [
+        "source-b5d8cb36e898a97bf3fc9981"
+      ],
+      "text": "Selon un bilan publié par l'entreprise Cloudflare en octobre 2025, les ordinateurs quantiques ne pouvaient pas encore casser les clés réellement utilisées. Une machine assez puissante menacerait cependant une partie de la cryptographie courante, dont RSA. Un adversaire peut dès maintenant enregistrer du trafic chiffré dans l'espoir de le déchiffrer plus tard.\n\nPour s'en prémunir, des logiciels combinent dans TLS un échange de clés classique, X25519, et un mécanisme conçu pour résister à ces machines, ML-KEM-768. Cloudflare, qui fournit des services aux sites web et encourage cette transition, a annoncé qu'à la fin d'octobre 2025, plus de la moitié du trafic d'origine humaine passant par ses services bénéficiait d'un échange de clés résistant au calcul quantique. Ce résultat vaut pour son réseau, et non pour tout Internet.\n\nLa protection reste partielle. L'échange de clés préserve la confidentialité, tandis que les certificats et leurs signatures servent à prouver l'identité. Or, selon la même entreprise, aucun certificat public résistant au calcul quantique n'était encore utilisé à cette date. Leur adoption est plus délicate : il faut souvent conserver un second certificat pour les anciens clients, et les nouvelles signatures alourdissent les échanges. Le risque est aussi différent, puisqu'une usurpation d'identité suppose de disposer d'une machine quantique capable de forger une signature, alors que l'interception des données peut commencer avant."
+    }
+  ],
+  "slug": "article-0dfc92aca02920fc93b90f67",
+  "sources": [
+    {
+      "edition": "web-ede93793bf43db38 · 2026-12-27 · e2500fd8c735e614128efd3817da426382bc26b97d7056f031c6453d13a67fe3",
+      "id": "source-3ad0007406ce191d5656d1fb",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9846.html",
+      "policy": {
+        "attribution": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3 · web-ede93793bf43db38 · 2026-12-27 · e2500fd8c735e614128efd3817da426382bc26b97d7056f031c6453d13a67fe3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3 · web-ede93793bf43db38 · 2026-12-27 · e2500fd8c735e614128efd3817da426382bc26b97d7056f031c6453d13a67fe3",
+      "url": ""
+    },
+    {
+      "edition": "web-549364a9be5e2358 · 2026-12-27 · ad8cbc15da5f378f04162c61a87d3c1b958dbffa0c968df5713c56ab2adfbcb4",
+      "id": "source-62fafe856799b16d49d69a6e",
+      "locator": "https://www.rfc-editor.org/rfc/rfc8996.html",
+      "policy": {
+        "attribution": "RFC 8996: Deprecating TLS 1.0 and TLS 1.1 · web-549364a9be5e2358 · 2026-12-27 · ad8cbc15da5f378f04162c61a87d3c1b958dbffa0c968df5713c56ab2adfbcb4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 8996: Deprecating TLS 1.0 and TLS 1.1 · web-549364a9be5e2358 · 2026-12-27 · ad8cbc15da5f378f04162c61a87d3c1b958dbffa0c968df5713c56ab2adfbcb4",
+      "url": ""
+    },
+    {
+      "edition": "web-e8156f19f19cd10c · 2026-12-27 · 4cbaa0536cf9ab14ff3931ee37b9b75caadf8bcfcffad5ed00e21cdef41c5332",
+      "id": "source-88a913aafb7c62280e159085",
+      "locator": "https://www.thesslstore.com/blog/ssl-and-tls-versions-celebrating-30-years-of-history/",
+      "policy": {
+        "attribution": "SSL and TLS Versions: Celebrating 30 Years of History - Hashed Out by The SSL Store™ · web-e8156f19f19cd10c · 2026-12-27 · 4cbaa0536cf9ab14ff3931ee37b9b75caadf8bcfcffad5ed00e21cdef41c5332",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SSL and TLS Versions: Celebrating 30 Years of History - Hashed Out by The SSL Store™ · web-e8156f19f19cd10c · 2026-12-27 · 4cbaa0536cf9ab14ff3931ee37b9b75caadf8bcfcffad5ed00e21cdef41c5332",
+      "url": ""
+    },
+    {
+      "edition": "web-92f16f76c4d134a7 · 2026-12-27 · 8966faccac2f5afe0320fee89900744029e7c31682064385902223c5322cb334",
+      "id": "source-15ab309ff07146e9181c5a45",
+      "locator": "https://www.cnil.fr/fr/securite-securiser-les-sites-web",
+      "policy": {
+        "attribution": "Sécurité : Sécuriser les sites web | CNIL · web-92f16f76c4d134a7 · 2026-12-27 · 8966faccac2f5afe0320fee89900744029e7c31682064385902223c5322cb334",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sécurité : Sécuriser les sites web | CNIL · web-92f16f76c4d134a7 · 2026-12-27 · 8966faccac2f5afe0320fee89900744029e7c31682064385902223c5322cb334",
+      "url": ""
+    },
+    {
+      "edition": "web-a2237901c942f5a8 · 2026-12-27 · ccd1e38f7d76422f883a8ba62e8b30109fe06b595e4325a9fd46fbf3701ac034",
+      "id": "source-768557cee2e75a613f91fce3",
+      "locator": "https://ar5iv.arxiv.org/html/1907.12762",
+      "policy": {
+        "attribution": "[1907.12762] The Era of TLS 1.3: Measuring Deployment and Use with Active and Passive Methods · web-a2237901c942f5a8 · 2026-12-27 · ccd1e38f7d76422f883a8ba62e8b30109fe06b595e4325a9fd46fbf3701ac034",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1907.12762] The Era of TLS 1.3: Measuring Deployment and Use with Active and Passive Methods · web-a2237901c942f5a8 · 2026-12-27 · ccd1e38f7d76422f883a8ba62e8b30109fe06b595e4325a9fd46fbf3701ac034",
+      "url": ""
+    },
+    {
+      "edition": "web-0756752d7f207479 · 2026-12-27 · 4b3413e304bb53917bddc6b044f4d6e1616d5884381e35bfeb125f70c2a42fd5",
+      "id": "source-6270a2fdbbe9371fd1f9af9f",
+      "locator": "https://www.netcraft.com/blog/half-a-million-widely-trusted-websites-vulnerable-to-heartbleed-bug",
+      "policy": {
+        "attribution": "Half a million widely trusted websites vulnerable to Heartbleed bug | Netcraft · web-0756752d7f207479 · 2026-12-27 · 4b3413e304bb53917bddc6b044f4d6e1616d5884381e35bfeb125f70c2a42fd5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Half a million widely trusted websites vulnerable to Heartbleed bug | Netcraft · web-0756752d7f207479 · 2026-12-27 · 4b3413e304bb53917bddc6b044f4d6e1616d5884381e35bfeb125f70c2a42fd5",
+      "url": ""
+    },
+    {
+      "edition": "web-ecdb51fa50473128 · 2026-12-27 · 6ae456a50d5c9fef752450897acb5c6f75566e6a844c8fa4922f11a09cd71bf6",
+      "id": "source-5cda4e79007711ef41f80764",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9325.html",
+      "policy": {
+        "attribution": "RFC 9325: Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS) · web-ecdb51fa50473128 · 2026-12-27 · 6ae456a50d5c9fef752450897acb5c6f75566e6a844c8fa4922f11a09cd71bf6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9325: Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS) · web-ecdb51fa50473128 · 2026-12-27 · 6ae456a50d5c9fef752450897acb5c6f75566e6a844c8fa4922f11a09cd71bf6",
+      "url": ""
+    },
+    {
+      "edition": "web-92df7d5613219db5 · 2026-12-27 · 7cb3635d5f93bd2c3b7b1f3aad80eeacc59a6dd5bf6831bd076155c222cddfc3",
+      "id": "source-b7b625dffd60011ce22b98f7",
+      "locator": "https://letsencrypt.org/2025/12/09/10-years.html",
+      "policy": {
+        "attribution": "10 Years of Let's Encrypt Certificates - Let's Encrypt · web-92df7d5613219db5 · 2026-12-27 · 7cb3635d5f93bd2c3b7b1f3aad80eeacc59a6dd5bf6831bd076155c222cddfc3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "10 Years of Let's Encrypt Certificates - Let's Encrypt · web-92df7d5613219db5 · 2026-12-27 · 7cb3635d5f93bd2c3b7b1f3aad80eeacc59a6dd5bf6831bd076155c222cddfc3",
+      "url": ""
+    },
+    {
+      "edition": "web-ede5307980a03558 · 2026-12-27 · dbc6ea6b16e1548a852c5c69bc759721debc5381126dcd11c755bff92c0812bc",
+      "id": "source-b5d8cb36e898a97bf3fc9981",
+      "locator": "https://blog.cloudflare.com/pq-2025",
+      "policy": {
+        "attribution": "State of the post-quantum Internet in 2025 | Cloudflare Blog · web-ede5307980a03558 · 2026-12-27 · dbc6ea6b16e1548a852c5c69bc759721debc5381126dcd11c755bff92c0812bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "State of the post-quantum Internet in 2025 | Cloudflare Blog · web-ede5307980a03558 · 2026-12-27 · dbc6ea6b16e1548a852c5c69bc759721debc5381126dcd11c755bff92c0812bc",
+      "url": ""
+    }
+  ],
+  "title": "Transport Layer Security",
+  "type": "Article"
+}
