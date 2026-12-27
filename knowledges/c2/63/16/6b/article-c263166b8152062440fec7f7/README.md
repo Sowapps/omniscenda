@@ -6,7 +6,7 @@ Un grand modèle de langage, ou LLM, est un modèle d’[intelligence artificiel
 
 ## Du Transformer aux assistants conversationnels
 
-En 2017, Vaswani et ses coauteurs présentent le Transformer, une architecture de réseau de neurones conçue pour traiter des suites d’éléments et testée notamment en traduction. Son [mécanisme d’attention](../../../../../fa/c6/8d/3f/article-fac68d3fd9afa64bb856f6c1/README.md) module l’importance accordée aux différents éléments de la suite et permet de tenir compte de relations entre des éléments éloignés. OpenAI lance la série GPT en 2018 avec un premier modèle fondé sur le Transformer, l’architecture sur laquelle repose cette famille. En 2022, l’entreprise présente ChatGPT, un service qui permet d’échanger en langage courant avec un modèle de cette famille. 〔3, 2, 4〕
+En 2017, Vaswani et ses coauteurs présentent le [Transformer](../../../../../a0/64/ba/db/article-a064badbfdf74a3afc803454/README.md), une architecture de réseau de neurones conçue pour traiter des suites d’éléments et testée notamment en traduction. Son [mécanisme d’attention](../../../../../fa/c6/8d/3f/article-fac68d3fd9afa64bb856f6c1/README.md) module l’importance accordée aux différents éléments de la suite et permet de tenir compte de relations entre des éléments éloignés. OpenAI lance la série GPT en 2018 avec un premier modèle fondé sur le Transformer, l’architecture sur laquelle repose cette famille. En 2022, l’entreprise présente ChatGPT, un service qui permet d’échanger en langage courant avec un modèle de cette famille. 〔3, 2, 4〕
 
 ## Entraînement et adaptation
 

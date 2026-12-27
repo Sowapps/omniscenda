@@ -6,7 +6,7 @@ En informatique, le processeur central, ou CPU, est le composant électronique q
 
 ## Des circuits séparés à la puce
 
-Avant le microprocesseur, même de petits ordinateurs pouvaient nécessiter plusieurs cartes portant de nombreux circuits intégrés. L’intégration du processeur sur une ou quelques puces a contribué à réduire le coût du calcul. Les modèles à une seule puce ont aussi réduit le nombre de connexions électriques susceptibles de tomber en panne. L’article « Microprocessor » de Wikipédia indique que l’Intel 4004, conçu pour Busicom, a été commercialisé en 1971. Il distingue ce lancement commercial du débat sur l’attribution de l’invention du microprocesseur. La miniaturisation et la standardisation ont étendu l’usage des processeurs bien au-delà des ordinateurs, jusque dans les automobiles et les téléphones. 〔1, 2〕
+Avant le microprocesseur, même de petits ordinateurs pouvaient nécessiter plusieurs cartes portant de nombreux [circuits intégrés](../../../../../4b/ce/9c/e6/article-4bce9ce670eda72e17ced67a/README.md). L’intégration du processeur sur une ou quelques puces a contribué à réduire le coût du calcul. Les modèles à une seule puce ont aussi réduit le nombre de connexions électriques susceptibles de tomber en panne. L’article « Microprocessor » de Wikipédia indique que l’Intel 4004, conçu pour Busicom, a été commercialisé en 1971. Il distingue ce lancement commercial du débat sur l’attribution de l’invention du microprocesseur. La miniaturisation et la standardisation ont étendu l’usage des processeurs bien au-delà des ordinateurs, jusque dans les automobiles et les téléphones. 〔1, 2〕
 
 ## Exécution des instructions
 
