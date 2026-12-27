@@ -34,7 +34,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "929d7c28697da6b53a90d9078e750b5fd255c5b17403f17e3fa050b2f8bfdb44": [
+      [
+        641,
+        656,
+        "article-6d3ff87452114735aa14de97"
+      ]
+    ]
+  },
   "names": {
     "title": "ADN",
     "proper": true,
