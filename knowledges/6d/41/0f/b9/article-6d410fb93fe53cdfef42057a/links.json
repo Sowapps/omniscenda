@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "25bc75dde5bb4afb07ace41ffc63c333c650bc642ff9498c8ed89f20a60fb11b": [
+      [
+        88,
+        108,
+        "article-b6a9acbfc0d39832060ad50e"
+      ]
+    ]
+  },
+  "refused": {
+    "25bc75dde5bb4afb07ace41ffc63c333c650bc642ff9498c8ed89f20a60fb11b": [
+      [
+        4,
+        28,
+        "article-b6a9acbfc0d39832060ad50e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Quartile",
+    "proper": false,
+    "forms": [
+      "Quartile",
+      "quartiles"
+    ]
+  }
+}
