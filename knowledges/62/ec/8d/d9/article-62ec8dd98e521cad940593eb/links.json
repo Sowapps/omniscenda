@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "37fe57853935c9111335aa0ee7ebe167ba27734b542ca753a89073d2395009b9": [
+      [
+        989,
+        1006,
+        "article-5f4c74042f231e057f86c54c"
+      ],
+      [
+        1025,
+        1047,
+        "article-8118330c9ed2576b8c991f21"
+      ]
+    ],
+    "978210d8d8e5741b6702e8f35307de58b515023ffadfb08478ee75499cbabfe7": [
+      [
+        760,
+        783,
+        "article-5486b385e1dc8f625e7bd54e"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Valvulopathies mixtes et multivalvulaires",
+    "proper": false,
+    "forms": [
+      "Valvulopathies mixtes et multivalvulaires",
+      "valvulopathie mixte et multivalvulaire"
+    ]
+  }
+}
