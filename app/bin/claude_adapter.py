@@ -124,7 +124,7 @@ class _Stdio(shared._Stdio):
 
 
 def _command(binary, *, model=None, effort=None, schema=None, web=False, research=None):
-    tools = [_SEARCH] if web or research is not None else []
+    tools = [_SEARCH] if web or research is not None and getattr(research, "web_search", True) else []
     allowed = tools + ["mcp__os__" + spec["name"] for spec in (research.specs if research is not None else ())]
     servers = {"os": {"type": "sdk", "name": "os"}} if research is not None else {}
     instructions = (shared.RESEARCH_INSTRUCTIONS if research is not None else
@@ -238,7 +238,7 @@ class _Turn:
 
     def tools(self):
         names = {_ANSWER}
-        if self.web or self.research is not None:
+        if self.web or self.research is not None and getattr(self.research, "web_search", True):
             names.add(_SEARCH)
         if self.research is not None:
             names.update("mcp__os__" + spec["name"] for spec in self.research.specs)

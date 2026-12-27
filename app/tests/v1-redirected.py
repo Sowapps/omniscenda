@@ -138,6 +138,16 @@ class Redirected(unittest.TestCase):
         with patch.object(research, "load_host", side_effect=moving):
             self.assertEqual(desk.gather(pages), 2)
         self.assertIn("The level was 2.68 m.", desk.supplement)
+        desk.further, desk.web_search = 1, False
+        desk.offer(dict(type="object", properties={}), None)
+        self.assertEqual([spec["name"] for spec in desk.specs], ["os_read", "os_check"])
+        import claude_adapter
+        command = claude_adapter._command("claude", model="opus", effort="low", schema="{}", research=desk)
+        self.assertEqual(command[command.index("--tools") + 1], "")
+        self.assertNotIn("WebSearch", claude_adapter._Turn("opus", research=desk).tools())
+        self.assertIn("WebSearch", claude_adapter._Turn("opus", research=self.desk()[1]).tools())
+        self.assertEqual([self.read(desk, address).get("error", "")[:20] for address in (FINAL, OTHER)], ["", "The research is over"])
+        desk.history.pop()
         # Opened side by side, each one keeps how it was reached. It is evidence like any read of the writer.
         self.assertEqual([(e["ok"], e["requested"], e["address"]) for e in desk.history], [(True, first, final), (True, found[2]["address"], found[2]["address"])])
         turn = dict(answerDigest="x", reply=dict(lead=dict(references=[]), sections=[], sources=[]))

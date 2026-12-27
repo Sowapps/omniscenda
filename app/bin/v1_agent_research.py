@@ -53,7 +53,7 @@ STEPS = 3  # Exchanges of research of a first writer once it holds enough works.
 ENOUGH = 4  # Works read.
 READ, OPINION, CONTEXT = 8000, 5000, 2500  # Bytes of one page: for the first writer, for another work that a later turn opens, around the cited passages.
 WHOLE, MOST, OPENING = 18000, 30, 6  # Of a work found apart: bytes, passages, and first paragraphs always kept. Keywords alone missed half of what a reader needs on long pages.
-FURTHER = 4  # Searches and reads left to a writer whose works were opened by OS.
+FURTHER = 4  # Reads left to a writer whose works were opened by OS.
 GATHERED = 8  # Works that OS opens before the first text, among the addresses found by a separate request.
 SCOUTING = 60_000  # Prudent size of a search whose charge was lost.
 DRAFTS = 3  # Checks of one turn. A search or a read is never spent on them.
@@ -100,6 +100,7 @@ class ResearchDesk:
     graded = None  # A clinical desk notes the reliability of each publisher.
     examine = None  # Only a writing desk checks drafts.
     steps = STEPS
+    web_search = True  # Whether the search of the client is offered.
     further = None  # Calls left once OS opened the works itself.
     whole = False  # A first writer, who researches the subject and sends a complete text.
     step = 0  # The exchange of the client, when it tells. Without it nothing is bounded.
@@ -167,7 +168,8 @@ class ResearchDesk:
                                   "named by the defect: part-1 is the lead, part-2 the first section. Send its complete new text and references.",
                       inputSchema=obj(parts=many(obj(place=TEXT, text=TEXT, references=many(TEXT)))))
         self.whole, self.attempts = whole, attempts
-        self.specs = [*TOOLS, *([repair] if whole else []), dict(type="function", name="os_check", deferLoading=False,
+        tools = TOOLS if self.further is None else [spec for spec in TOOLS if spec["name"] == "os_read"]
+        self.specs = [*tools, *([repair] if whole else []), dict(type="function", name="os_check", deferLoading=False,
                       description="Submit your complete draft, in the form of your final answer, with the weaknesses you found and "
                                   "repaired. A program checks figures, passages, sources and structure at once. It never judges the meaning.",
                       inputSchema=obj(draft=schema, weaknesses=many(obj(place=TEXT, words=TEXT, risk=TEXT, repair=TEXT))))]
@@ -558,9 +560,18 @@ SCOUT = (
     "words what the page documents. In focus give six to twelve keywords, in the language of the page, that will find its useful passages. ")
 
 
+def settle_scout(study):
+    """A search cut before its answer. Its charge is unknown, it counts at a prudent size and is not asked again."""
+    row = study.state.get("scout")
+    if row and row["status"] == "running":
+        row.update(status="failed", failure="interrupted", usage=dict(total_tokens=SCOUTING, requests=1))
+        study.save(scout=row)
+
+
 def scouted(study, title, original, meaning, scout):
     """Addresses for a first text, found apart so that the results of the searches are never sent again. A failure leaves the search to the writer."""
     state = study.state
+    settle_scout(study)
     row = state.get("scout")
     if row is None:
         row = dict(status="running", started=int(time()), usage={})
@@ -580,9 +591,6 @@ def scouted(study, title, original, meaning, scout):
                 usage.update(total_tokens=SCOUTING, requests=1)
             row.update(usage=usage)
             study.save(scout=row)
-    elif row["status"] == "running":  # Cut before its answer. Its charge is unknown and it is not asked again.
-        row.update(status="failed", failure="interrupted", usage=dict(total_tokens=SCOUTING, requests=1))
-        study.save(scout=row)
     return row.get("pages", [])
 
 
@@ -619,7 +627,8 @@ def assignment(original, title, clinical=None, recover=None, completion_reason=N
     task = (
         ("You own selection and authorship. The works found for this subject are attached after this request, already opened by OS, with their "
          "passages. Read them all first. They are your evidence: every further exchange sends everything again, so write the complete text from them "
-         "at once. Only if an essential aspect has no usable passage, open up to four other works with os_read, or search, all in ONE single step, then write. "
+         "at once and submit it to os_check. Only if an essential aspect has no usable passage, first open up to four other works with os_read, among the links of "
+         "the attached works, all in ONE single step. "
          if gathered else
          "You own discovery, selection and authorship. Choose and submit public HTTPS HTML URLs "
          "of your choice to os_read. Explore beyond any index. Native web search if available and "
@@ -1046,13 +1055,14 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
             from v1_study_diagnostics import readiness
             return readiness(desk.probe())
         from v1_editorial import exhausted
+        settle_scout(study)
         limit = exhausted(study, 1)
         require(not limit, f"No first draft within the allowance: {limit}.", 409)
         study.save(authorizedOriginal=digest(original), citationReader=True)
         if scout is None and invoke is None:
             from model_adapter import invoke as scout
         if scout and desk.gather(scouted(study, desk.title, original, state.get("meaning"), scout)) >= ENOUGH:
-            desk.steps, desk.further = 1, FURTHER
+            desk.steps, desk.further, desk.web_search = 1, FURTHER, False
             prompt, schema = assignment(original, study.identity["title"], state.get("clinical"), state.get("recover"), state.get("completionReason"),
                                         state.get("meaning"), gathered=True)
             _request(prompt, schema, "provider-default", "medium", 600)

@@ -185,6 +185,22 @@ def works(reply, headings):
     return {ref.rpartition("-")[0] for heading in headings if heading in parts for ref in parts[heading]["references"]}
 
 
+def proofs(view):
+    """The digest of each cited passage in the edition of the page that this text rests on."""
+    return {ref:proof for doc in view["agentDocuments"] for ref, proof in text_proofs(view["agentActions"], doc, key(doc)).items() if ref in doc["passages"]}
+
+
+def judgments(state, view, role):
+    """The last judgment that this reader wrote on each part, up to this text. A blank one is none."""
+    found = {}
+    for old in manuscripts(state, signature(view)):
+        headings = {place:heading for heading, place in places(old["turns"][0]["reply"]).items()}
+        for step in state["editorial"]["steps"]:
+            if step["role"] == role and step["candidate"] == signature(old) and step["turns"] and step["turns"][0]["status"] == "done":
+                found |= {headings[place]:text for place, text in settled(step)["reply"]["parts"].items()}
+    return {heading:text for heading, text in found.items() if text.strip()}
+
+
 def touched(state, view):
     """What a later reading has to judge: the parts that changed since every reader approved or questioned them, and their works.
 
@@ -201,7 +217,11 @@ def touched(state, view):
     headings = {place:heading for heading, place in places(before).items()}
     asked = {headings[row["place"]] for row in rows if row["place"] in headings}
     old, new = headed(before), headed(after)
-    changed = [heading for heading in new if heading is None or new[heading] != old.get(heading) or heading in asked]
+    read, now = proofs(earlier), proofs(view)
+    known = [judgments(state, earlier, role) for role in panel(ledger, state)]
+    changed = [heading for heading in new if heading is None or new[heading] != old.get(heading) or heading in asked
+               or any(now.get(ref) is None or now[ref] != read.get(ref) for ref in new[heading]["references"])
+               or not all(row.get(heading) for row in known)]
     documents = [key(doc) for doc in view["agentDocuments"]]
     assessed = {row["source"]:row for row in before["sources"]}
     opened = works(after, changed) | named(rows, documents) | {row["source"] for row in after["sources"] if row != assessed.get(row["source"])}
@@ -655,7 +675,8 @@ def assignment(study, view, role, original, feedback=None):
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
     # Pilot receipts predate the current prompt. Version 1 restricted existing
     # documents to previously supplied keys. Version 2 also accepts fresh reads.
-    current = standard.PROMPT if ledger.get("method") == standard.METHOD else 9
+    # A study already begun keeps the version of its first step.
+    current = steps[0].get("promptVersion", standard.PROMPT) if steps and ledger.get("method") == standard.METHOD else standard.PROMPT if ledger.get("method") == standard.METHOD else 9
     version = current if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
     require(version in tuple(range(1, standard.PROMPT + 1)), "Unknown editorial prompt.", 409)
     position = steps.index(step) if step else len(steps)
@@ -939,12 +960,7 @@ def received(state, step, view):
 
 def judged(state, view, role):
     """The last judgment of this reader on each part. A part that changed was always judged again."""
-    found = {}
-    for old in manuscripts(state, signature(view)):
-        headings = {place:heading for heading, place in places(old["turns"][0]["reply"]).items()}
-        for step in state["editorial"]["steps"]:
-            if step["role"] == role and step["candidate"] == signature(old) and step["turns"] and step["turns"][0]["status"] == "done":
-                found |= {headings[place]:text for place, text in settled(step)["reply"]["parts"].items()}
+    found = judgments(state, view, role)
     parts = headed(view["turns"][0]["reply"])
     require(parts.keys() <= found.keys(), "A part was never read.", 409)
     return [found[heading] for heading in parts]

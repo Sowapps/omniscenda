@@ -490,7 +490,7 @@ class Agent(fixture["StudyFixture"]):
 
     def judged(self, study, asked, refuse, clinical, program):
         """One reader, a second for a clinical text, then a program that always gives the same answer."""
-        from v1_editorial import approvals, manuscript, received, validation
+        from v1_editorial import approvals, manuscript, received, touched, validation
         rounds = [0, 1] if refuse else [0, 0] if program else [0]
         self.assertEqual(sorted(asked), sorted((role, n) for role in (("reviewer", "validator") if clinical else ("reviewer",)) for n in rounds))
         state = study.state
@@ -508,6 +508,14 @@ class Agent(fixture["StudyFixture"]):
             last = ledger["steps"][-1]
             with patch.dict(last, touched=["lead", "section1"]), self.assertRaisesRegex(Problem, "Changed scope"):
                 validation(state, view)
+            # A part left without a judgment, or whose passage changed on its page, is judged again although its text is the same.
+            self.assertEqual(touched(state, view), (last["touched"], last["attached"]))
+            whole = (["lead", "section1"], [research.key(doc) for doc in view["agentDocuments"]])
+            with patch("v1_editorial.judgments", return_value={None:"Verified."}):
+                self.assertEqual(touched(state, view), whole)
+            with patch("v1_editorial.proofs", side_effect=lambda text: {ref:text["turns"][0]["reply"]["lead"]["text"] for doc in text["agentDocuments"] for ref in doc["passages"]}):
+                self.assertEqual(touched(state, view), whole)
+            self.assertEqual(len({step["promptVersion"] for step in ledger["steps"]}), 1)
             self.assertTrue(received(state, last, view))
             # Neither its own passages nor those of the earlier reading can be missing.
             for step in (last, next(s for s in ledger["steps"] if s["role"] == "reviewer")):
