@@ -6,9 +6,31 @@
         357,
         "article-122d34af10005ee3c924f384"
       ]
+    ],
+    "1fe6ad4501ce5fb49f5e51530e575934bf04169a5e42dc61a6e95e49e3a49d8b": [
+      [
+        498,
+        504,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "d2bbd0cb4330749ad50ae3ceae94bfaa51cb9b7fc809346d7a98ebca53b43fe1": [
+      [
+        314,
+        318,
+        "article-914d763e7e371008c1d8bc66"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "1fe6ad4501ce5fb49f5e51530e575934bf04169a5e42dc61a6e95e49e3a49d8b": [
+      [
+        398,
+        404,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
   "names": {
     "title": "Engrenage",
     "proper": false,
