@@ -1,0 +1,21 @@
+{
+  "clinical": false,
+  "meaning": "Processus biologique par lequel un animal, arthropode, reptile, oiseau ou mammifère, renouvelle périodiquement sa cuticule, sa peau, ses plumes ou son pelage.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/mecanismes-du-vivant",
+  "alias": "mue",
+  "filename": "article-94afaefe8f75174da4a7caf2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7006ce1459ad2459cc62438c810a1cdee31e70a0c7bfee86428e2cf611d09873",
+    "layout.json": "5cc7fa60fbc847796541458fab87f7af81f15824b5d9617c3d3e017217f61732",
+    "record.json": "5154254ccdd1792530ae08b2d86d555f845627301e26f14db662a0a44c10457e"
+  }
+}
