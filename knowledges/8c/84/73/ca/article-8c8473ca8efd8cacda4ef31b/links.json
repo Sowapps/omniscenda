@@ -1,0 +1,86 @@
+{
+  "texts": {
+    "9c06a6a2ded7deb78ac29cffd570fb66024f08bf1de911e4b04d721345480bce": [
+      [
+        158,
+        161,
+        "article-4874d78a17703ea64739eda7"
+      ]
+    ],
+    "65ef4cb965595b3ef6520c474f1874b8317819790cb4166b3318614c5b8d3051": [
+      [
+        1880,
+        1896,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ],
+    "e88f81070b8647ee3418346e5ed1700003f099c1a7a4cc9be1dde75cb06cf04c": [
+      [
+        164,
+        190,
+        "article-0680bd7226500bf10be4fd9b"
+      ],
+      [
+        596,
+        606,
+        "article-377b91ca0ffca89d6bd44981"
+      ]
+    ],
+    "8191d04584e1490eaba56702ca37f3b41453d1b3d8db830951f759cc46753c07": [
+      [
+        48,
+        54,
+        "article-87ecf97e3ea8c39fad14ff2b"
+      ]
+    ],
+    "d37175b4562f5e7b5da77c060cf5c795f853c9ae90c892f67f41a579246cc871": [
+      [
+        978,
+        1003,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
+  "refused": {
+    "e77d4e05c9eb5ca647881638689a40f60f034fbc239807df493f29ba9cc4a6dd": [
+      [
+        823,
+        832,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "65ef4cb965595b3ef6520c474f1874b8317819790cb4166b3318614c5b8d3051": [
+      [
+        1205,
+        1207,
+        "article-4bce9ce670eda72e17ced67a"
+      ],
+      [
+        1398,
+        1400,
+        "article-4bce9ce670eda72e17ced67a"
+      ],
+      [
+        1687,
+        1693,
+        "article-87ecf97e3ea8c39fad14ff2b"
+      ]
+    ],
+    "8191d04584e1490eaba56702ca37f3b41453d1b3d8db830951f759cc46753c07": [
+      [
+        947,
+        956,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "GitLab",
+    "proper": true,
+    "forms": [
+      "GitLab",
+      "GitLab CE",
+      "GitLab EE"
+    ]
+  }
+}

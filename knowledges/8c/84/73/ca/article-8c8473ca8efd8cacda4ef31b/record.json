@@ -1,0 +1,256 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8c8473ca8efd8cacda4ef31b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "GitLab est une forge logicielle, c'est-à-dire une plateforme qui réunit les outils nécessaires pour développer un programme à plusieurs. Elle repose sur Git, un logiciel qui enregistre les versions successives d'un code source. Elle sert à héberger ce code, à suivre des tickets, qui décrivent par exemple une anomalie ou une tâche, et à automatiser les vérifications et la mise à disposition des programmes.\n\nLe nom désigne à la fois un logiciel, que chacun peut installer sur ses propres serveurs, et GitLab.com, le service en ligne exploité par l'entreprise GitLab Inc. Le projet a été lancé en 2011 par Dmitriy Zaporozhets et Valeriy Sizov. Il associe une version libre et des fonctions payantes. En mars 2026, l'entreprise revendiquait plus de 50 millions d'utilisateurs inscrits, un chiffre qu'elle établit elle-même.",
+  "leadRefs": [
+    "source-4d62adfc1e2ef5627533b665",
+    "source-a3e0a20aff336d3c6b190315",
+    "source-77b791ea0df3455b6c095d1d",
+    "source-5409c457948814972c047ee8"
+  ],
+  "policy": {
+    "attribution": "GitLab",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Origines et naissance de l'entreprise",
+      "refs": [
+        "source-77b791ea0df3455b6c095d1d",
+        "source-93e843adf8c96947e15f732b"
+      ],
+      "text": "Dans une lettre publiée trois ans après la première contribution au code, Dmitriy Zaporozhets et Sytse Sijbrandij, dit Sid, racontent les débuts du projet. Zaporozhets et Valeriy Sizov, qui vivaient en Ukraine, voulaient un outil utilisable librement sur leurs propres machines. Zaporozhets y travaillait le soir, sans être payé, après sa journée de consultant.\n\nEn 2012, Sijbrandij, qui venait de lancer GitLab.com, l'a rémunéré pour s'y consacrer. Les deux hommes ont fondé en 2013 une société commerciale, GitLab B.V. Le média spécialisé SiliconANGLE donne pour sa part 2014 comme année de fondation de l'entreprise. Il parle alors de GitLab Inc., la société cotée depuis, et non de GitLab B.V.\n\nAu moment de la lettre, la société employait 7 personnes. Ses dirigeants estimaient que plus de cent mille organisations utilisaient le logiciel et que plus de 680 personnes avaient contribué à son code. Ce récit est celui des fondateurs eux-mêmes."
+    },
+    {
+      "heading": "Un modèle entre logiciel libre et licences payantes",
+      "refs": [
+        "source-77b791ea0df3455b6c095d1d",
+        "source-4d62adfc1e2ef5627533b665"
+      ],
+      "text": "GitLab suit un modèle dit « open core », ou à noyau ouvert : une version dont le code est ouvert coexiste avec une version propriétaire, plus complète. La première est appelée Community Edition, la seconde Enterprise Edition. Dans leur lettre, les fondateurs expliquent avoir créé la version payante pour financer durablement la maintenance, la correction des failles et l'amélioration des performances. Ils précisent que ses clients peuvent lire le code, le modifier et partager leurs changements, mais seulement avec les autres titulaires d'une licence.\n\nCe choix oblige à décider quelles fonctions restent dans l'édition ouverte. Les fondateurs disaient en discuter avec la communauté et se déclaraient prêts à ouvrir certaines fonctions propriétaires. Un rapport sur les forges diffusé par le site français Ouvrir la Science décrit la même économie : l'entreprise vend des licences donnant accès à des fonctions supplémentaires, aussi bien aux utilisateurs du service en ligne qu'aux administrateurs de forges installées localement."
+    },
+    {
+      "heading": "Relecture du code, intégration et déploiement continus",
+      "refs": [
+        "source-c52b92fcff782f189ff3d4b0",
+        "source-8994b314133a9bcd5a464226",
+        "source-27df9471c41b3de9aed38a34",
+        "source-a3e0a20aff336d3c6b190315"
+      ],
+      "text": "Pour proposer un changement, un développeur ouvre une demande de fusion, ou merge request en anglais : il demande que ses modifications soient intégrées au code commun. D'après la documentation de GitLab, cette page réunit la relecture du code, les discussions et le suivi des modifications. Les relecteurs y donnent leur avis, et les réglages du projet déterminent qui peut approuver la demande. Celle-ci peut être reliée à un ticket, qui se ferme alors automatiquement lorsque le changement est intégré.\n\nL'intégration continue consiste à compiler et à tester automatiquement un programme au fil de son développement. Un article paru en 2026 dans la revue Bioinformatics en décrit le principe général : à chaque envoi de modifications vers le dépôt distant, la compilation et les tests repartent de zéro sur un serveur, le plus souvent dans un environnement neuf. Les erreurs introduites par un changement peuvent ainsi être repérées. Il faut pour cela que ces étapes ne demandent aucune intervention manuelle.\n\nLe déploiement continu étend cette automatisation à la mise en service du programme. La documentation de GitLab réunit les deux pratiques sous le sigle anglais CI/CD. Elle y voit une méthode où les changements successifs du code sont compilés, testés, déployés et surveillés en continu. Dans la forge, la fonction correspondante s'appelle GitLab CI/CD. Elle est fournie avec le logiciel et coordonne les tâches. Un programme distinct, GitLab Runner, les exécute et renvoie les résultats.\n\nL'usage dépasse l'industrie du logiciel. L'article de 2026 présente un outil, hpci, qui relie des services comme GitLab CI ou son concurrent GitHub Actions à des calculateurs scientifiques, afin de contrôler la reproductibilité d'analyses biologiques. Ses auteurs notent toutefois que l'intégration continue reste peu adoptée en bio-informatique."
+    },
+    {
+      "heading": "Architecture du logiciel",
+      "refs": [
+        "source-a3e0a20aff336d3c6b190315",
+        "source-a5a19b1229c942e860afd22d"
+      ],
+      "text": "GitLab n'est pas un programme unique, mais un ensemble de composants. D'après sa documentation technique, le serveur d'application Puma fournit les pages web et l'interface de programmation, qui permet à d'autres logiciels de dialoguer avec la forge. Devant lui, GitLab Workhorse sert d'intermédiaire et le décharge d'une partie du travail, comme l'envoi des images et des pièces jointes. Les tâches qui peuvent attendre sont confiées à Sidekiq, qui les traite en arrière-plan. Leur file d'attente est conservée dans la base Redis.\n\nLes données sont rangées à deux endroits. La base PostgreSQL contient les comptes, les droits d'accès et les tickets. Les dépôts Git, qui renferment le code et son historique, sont stockés à part. Le service Gitaly assure tous les accès à ces dépôts depuis la version 11.3.0 de GitLab. Cette séparation a une conséquence concrète : une panne de la base de données peut toucher les tickets sans détruire le code."
+    },
+    {
+      "heading": "La perte de données de GitLab.com",
+      "refs": [
+        "source-a5a19b1229c942e860afd22d"
+      ],
+      "text": "Le 31 janvier 2017, le service en ligne GitLab.com a subi une panne majeure, dont l'entreprise a ensuite publié l'analyse détaillée. La base de données était surchargée et sa copie de secours ne se synchronisait plus. En voulant rétablir cette copie, un ingénieur a effacé par erreur le répertoire de la base principale. Il a interrompu l'opération après une ou deux secondes, mais environ 300 Go avaient déjà disparu.\n\nLe service est resté indisponible de nombreuses heures. L'équipe est repartie d'une image du système prise 6 heures avant la panne, car l'autre solution aurait fait perdre près de 24 heures de données. Selon l'estimation de l'entreprise, l'incident a touché environ 5 000 projets, 5 000 commentaires et 700 nouveaux comptes. Les modifications faites pendant plusieurs heures, à partir de 17:20 en temps universel, n'ont pas pu être récupérées.\n\nLes dépôts de code et les wikis, des pages de documentation modifiables en commun, étaient inaccessibles, mais n'ont pas été perdus. Les installations gérées par les utilisateurs sur leurs propres serveurs n'ont pas été concernées."
+    },
+    {
+      "heading": "Place parmi les forges et usage dans la recherche française",
+      "refs": [
+        "source-4d62adfc1e2ef5627533b665",
+        "source-7ec27cbfc1cbf15630d8c3ad",
+        "source-93e843adf8c96947e15f732b"
+      ],
+      "text": "GitLab compte parmi ses concurrents commerciaux GitHub, propriété de Microsoft, et Bitbucket, propriété d'Atlassian. Le rapport diffusé par Ouvrir la Science, consacré aux forges de l'enseignement supérieur et de la recherche en France, place GitHub en tête des forges commerciales par l'usage, devant Bitbucket et GitLab.\n\nLa situation s'inverse pour les forges publiques que les établissements hébergent eux-mêmes. La version anglaise du rapport en recense 40, dont 38 fonctionnent avec GitLab ; la version française en compte 39, dont 37 avec GitLab. Dans les deux versions, les deux forges restantes utilisent d'autres logiciels, Tuleap et Gogs. Les forges réservées à un usage interne sont mentionnées à part et n'entrent pas dans ces totaux.\n\nLes auteurs expliquent cette domination par la facilité d'installation et de maintenance du logiciel et par l'étendue de ses fonctions. Ce décompte vaut pour les établissements français étudiés, à la date du rapport. Il ne mesure pas la part de GitLab dans le monde.\n\nL'hébergement local réduit la dépendance envers un service commercial, qui peut fermer ou imposer ses conditions d'utilisation. Il a aussi ses limites : le rapport observe que les forges d'établissement se prêtent mal aux collaborations entre plusieurs institutions, et qu'un logiciel choisi peut cesser d'être maintenu ou changer de licence."
+    },
+    {
+      "heading": "Entrée en bourse et évolution de l'entreprise",
+      "refs": [
+        "source-db9907b73989375ae66293bf",
+        "source-93e843adf8c96947e15f732b",
+        "source-5409c457948814972c047ee8"
+      ],
+      "text": "GitLab Inc. est entrée au Nasdaq, une bourse américaine, en octobre 2021. SiliconANGLE rapporte que l'action, proposée à 77 dollars, a terminé sa première séance en hausse de 35 %. L'opération a levé plus de 800 millions de dollars, et le prix de départ valorisait la société à 11 milliards de dollars. L'entreprise perdait alors de l'argent : au premier semestre de 2021, d'après son dossier boursier cité par ce média, elle avait réalisé 108 millions de dollars de chiffre d'affaires, pour une perte nette de 69 millions. Ses plus de 1 350 salariés travaillaient tous à distance.\n\nPour l'exercice clos le 31 janvier 2026, l'entreprise a annoncé avoir franchi le seuil de 1 milliard de dollars de revenus récurrents annuels. Cet indicateur porte sur les abonnements et ne se confond ni avec le chiffre d'affaires ni avec le bénéfice. Dans le même communiqué, elle met en avant GitLab Duo Agent Platform, une offre destinée à coordonner des agents d'intelligence artificielle, c'est-à-dire des programmes capables d'exécuter des tâches de développement. Les gains de productivité qu'elle lui attribue relèvent de sa communication commerciale."
+    }
+  ],
+  "slug": "article-8c8473ca8efd8cacda4ef31b",
+  "sources": [
+    {
+      "edition": "web-72c076f52320d8dc · 2026-12-27 · 53eee00b3f9382e4b451b57e4ca60c80f96a230edc5493ea541b345c5252b073",
+      "id": "source-4d62adfc1e2ef5627533b665",
+      "locator": "https://www.ouvrirlascience.fr/higher-education-and-research-forges-in-france-definition-uses-limitations-encountered-and-needs-analysis/",
+      "policy": {
+        "attribution": "Ouvrir la Science - Open Science library · web-72c076f52320d8dc · 2026-12-27 · 53eee00b3f9382e4b451b57e4ca60c80f96a230edc5493ea541b345c5252b073",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ouvrir la Science - Open Science library · web-72c076f52320d8dc · 2026-12-27 · 53eee00b3f9382e4b451b57e4ca60c80f96a230edc5493ea541b345c5252b073",
+      "url": ""
+    },
+    {
+      "edition": "web-3edc1092d9c74ff7 · 2026-12-27 · a75e947f8374afe9c307cd17319b385718d355f36c6c9941180cade4b7e42d05",
+      "id": "source-a3e0a20aff336d3c6b190315",
+      "locator": "https://docs.gitlab.com/development/architecture/",
+      "policy": {
+        "attribution": "GitLab architecture overview | GitLab Docs · web-3edc1092d9c74ff7 · 2026-12-27 · a75e947f8374afe9c307cd17319b385718d355f36c6c9941180cade4b7e42d05",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GitLab architecture overview | GitLab Docs · web-3edc1092d9c74ff7 · 2026-12-27 · a75e947f8374afe9c307cd17319b385718d355f36c6c9941180cade4b7e42d05",
+      "url": ""
+    },
+    {
+      "edition": "web-6a5997f052796269 · 2026-12-27 · 3121c1b3bb74defb49eb71746b45eec2e3869f8431d5f884ee8ded86940515a1",
+      "id": "source-77b791ea0df3455b6c095d1d",
+      "locator": "https://about.gitlab.com/blog/letter-from-shareholders/",
+      "policy": {
+        "attribution": "Letter from shareholders · web-6a5997f052796269 · 2026-12-27 · 3121c1b3bb74defb49eb71746b45eec2e3869f8431d5f884ee8ded86940515a1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Letter from shareholders · web-6a5997f052796269 · 2026-12-27 · 3121c1b3bb74defb49eb71746b45eec2e3869f8431d5f884ee8ded86940515a1",
+      "url": ""
+    },
+    {
+      "edition": "web-90f89b39cdc7662b · 2026-12-27 · 8da183647bf61ae1c4551d0867ddd1044930925bdd6173c5b0a84132b0a21718",
+      "id": "source-5409c457948814972c047ee8",
+      "locator": "https://about.gitlab.com/press/releases/2026-03-03-gitlab-reports-fourth-quarter-fiscal-year-2026-financial-results/",
+      "policy": {
+        "attribution": "GitLab Reports Fourth Quarter and Full Year Fiscal Year 2026 Financial Results; Board of Directors Authorizes $400 million for Share Repurchase Program · web-90f89b39cdc7662b · 2026-12-27 · 8da183647bf61ae1c4551d0867ddd1044930925bdd6173c5b0a84132b0a21718",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GitLab Reports Fourth Quarter and Full Year Fiscal Year 2026 Financial Results; Board of Directors Authorizes $400 million for Share Repurchase Program · web-90f89b39cdc7662b · 2026-12-27 · 8da183647bf61ae1c4551d0867ddd1044930925bdd6173c5b0a84132b0a21718",
+      "url": ""
+    },
+    {
+      "edition": "web-36c6b18052d275b4 · 2026-12-27 · 95232d52174d03ff00811b96eef391ab47e2056f4b55c9f17e8e8c2812f32f98",
+      "id": "source-93e843adf8c96947e15f732b",
+      "locator": "https://siliconangle.com/2021/10/13/devops-darling-gitlab-opens-22-above-initial-public-offering-price/",
+      "policy": {
+        "attribution": "DevOps darling GitLab closes 35% above initial public offering price - SiliconANGLE · web-36c6b18052d275b4 · 2026-12-27 · 95232d52174d03ff00811b96eef391ab47e2056f4b55c9f17e8e8c2812f32f98",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "DevOps darling GitLab closes 35% above initial public offering price - SiliconANGLE · web-36c6b18052d275b4 · 2026-12-27 · 95232d52174d03ff00811b96eef391ab47e2056f4b55c9f17e8e8c2812f32f98",
+      "url": ""
+    },
+    {
+      "edition": "web-c01b2b18f5049245 · 2026-12-27 · dd2aab641e84e3f9a51354bc31105419a524e7edd78f380f1e3112d1d6ad531c",
+      "id": "source-c52b92fcff782f189ff3d4b0",
+      "locator": "https://docs.gitlab.com/user/project/merge_requests/",
+      "policy": {
+        "attribution": "Merge requests | GitLab Docs · web-c01b2b18f5049245 · 2026-12-27 · dd2aab641e84e3f9a51354bc31105419a524e7edd78f380f1e3112d1d6ad531c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Merge requests | GitLab Docs · web-c01b2b18f5049245 · 2026-12-27 · dd2aab641e84e3f9a51354bc31105419a524e7edd78f380f1e3112d1d6ad531c",
+      "url": ""
+    },
+    {
+      "edition": "web-371ba8b1f5bdba02 · 2026-12-27 · a251f9114b4624c7564af0cdf2c70f445066a00101a1c02d6d7befcda0594666",
+      "id": "source-8994b314133a9bcd5a464226",
+      "locator": "https://docs.gitlab.com/ci/",
+      "policy": {
+        "attribution": "Get started with GitLab CI/CD | GitLab Docs · web-371ba8b1f5bdba02 · 2026-12-27 · a251f9114b4624c7564af0cdf2c70f445066a00101a1c02d6d7befcda0594666",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Get started with GitLab CI/CD | GitLab Docs · web-371ba8b1f5bdba02 · 2026-12-27 · a251f9114b4624c7564af0cdf2c70f445066a00101a1c02d6d7befcda0594666",
+      "url": ""
+    },
+    {
+      "edition": "PMC13674354 · 2026-12-27 · 5f23ec15482022c814198c528158459cf3954541cad08b956a82ce0f21a80997",
+      "id": "source-27df9471c41b3de9aed38a34",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13674354.1/PMC13674354.1.xml",
+      "policy": {
+        "attribution": "hpci improves reproducibility of computational biology research by integrating Continuous Integration with High Performance Computing clusters · PMC13674354 · 2026-12-27 · 5f23ec15482022c814198c528158459cf3954541cad08b956a82ce0f21a80997",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "hpci improves reproducibility of computational biology research by integrating Continuous Integration with High Performance Computing clusters · PMC13674354 · 2026-12-27 · 5f23ec15482022c814198c528158459cf3954541cad08b956a82ce0f21a80997",
+      "url": ""
+    },
+    {
+      "edition": "web-071c3612b29c828e · 2026-12-27 · 9c5acbf7cad6ab78261abb362144c14a713ad5da060f06b33f42087070abacd6",
+      "id": "source-a5a19b1229c942e860afd22d",
+      "locator": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+      "policy": {
+        "attribution": "Postmortem of database outage of January 31 · web-071c3612b29c828e · 2026-12-27 · 9c5acbf7cad6ab78261abb362144c14a713ad5da060f06b33f42087070abacd6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Postmortem of database outage of January 31 · web-071c3612b29c828e · 2026-12-27 · 9c5acbf7cad6ab78261abb362144c14a713ad5da060f06b33f42087070abacd6",
+      "url": ""
+    },
+    {
+      "edition": "web-5616ba953f345d13 · 2026-12-27 · 25901755febc19df28abff1f7cc39ab8373b57891a91b2ab7f6d3450098e4313",
+      "id": "source-7ec27cbfc1cbf15630d8c3ad",
+      "locator": "https://www.ouvrirlascience.fr/forges-de-lesr-definition-usages-limitations-rencontrees-et-analyse-des-besoins/",
+      "policy": {
+        "attribution": "Ouvrir la Science - Bibliothèque de la science ouverte · web-5616ba953f345d13 · 2026-12-27 · 25901755febc19df28abff1f7cc39ab8373b57891a91b2ab7f6d3450098e4313",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ouvrir la Science - Bibliothèque de la science ouverte · web-5616ba953f345d13 · 2026-12-27 · 25901755febc19df28abff1f7cc39ab8373b57891a91b2ab7f6d3450098e4313",
+      "url": ""
+    },
+    {
+      "edition": "web-b5727e9137f0599e · 2026-12-27 · 5a7dbc8520af1fe993149772f5c6c9d13a8217fe74369bd2624793218d4f3c0b",
+      "id": "source-db9907b73989375ae66293bf",
+      "locator": "https://about.gitlab.com/press/releases/2021-10-13-gitlab-announces-pricing-of-initial-public-offering/",
+      "policy": {
+        "attribution": "GitLab Announces Pricing of Initial Public Offering · web-b5727e9137f0599e · 2026-12-27 · 5a7dbc8520af1fe993149772f5c6c9d13a8217fe74369bd2624793218d4f3c0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GitLab Announces Pricing of Initial Public Offering · web-b5727e9137f0599e · 2026-12-27 · 5a7dbc8520af1fe993149772f5c6c9d13a8217fe74369bd2624793218d4f3c0b",
+      "url": ""
+    }
+  ],
+  "title": "GitLab",
+  "type": "Article"
+}
