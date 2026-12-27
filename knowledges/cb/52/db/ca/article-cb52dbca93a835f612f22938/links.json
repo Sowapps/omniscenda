@@ -6,9 +6,43 @@
         33,
         "article-91f9e39064e22793cb226e1b"
       ]
+    ],
+    "5b20642e2c90def16be97b884edd47187b39c9902598deb8610ea307ddfd753e": [
+      [
+        249,
+        257,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ],
+      [
+        406,
+        418,
+        "article-18b4f5d933e6965817dedc18"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "5b20642e2c90def16be97b884edd47187b39c9902598deb8610ea307ddfd753e": [
+      [
+        21,
+        33,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "10ba34f18470726866304a3aab3bba48b7c5fbbd785d1dcd93176b2f498aec3e": [
+      [
+        325,
+        333,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "61c39e13d5a97dc013696fd893d3f97a9584dc53e3dd9a4d3e473721ae83fd5f": [
+      [
+        746,
+        754,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
   "names": {
     "title": "Scepticisme",
     "proper": false,
