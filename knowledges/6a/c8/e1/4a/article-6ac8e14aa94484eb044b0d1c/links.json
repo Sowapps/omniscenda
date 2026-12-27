@@ -1,0 +1,55 @@
+{
+  "texts": {
+    "3f09875256c7c2448e9538b2933dd6a563763668d75c193f5b241e079343d534": [
+      [
+        148,
+        159,
+        "article-f6f890c36eca8f49325f6ff4"
+      ]
+    ],
+    "d1e720038bdee16de4d7af5096e27e0a6c35b479b57a6198d2a60b878b8e4c5d": [
+      [
+        805,
+        814,
+        "article-f2a61374096be85527d0fec4"
+      ]
+    ],
+    "714f38ec9255241d9c532e7b7f745f426df9ba194c64c143c4ec09eab0cccd31": [
+      [
+        517,
+        528,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "bdcd6ff98729656a1e40180b689910cbd92a84dbaa4e4f91a4055be0dac014c1": [
+      [
+        319,
+        334,
+        "article-57abe7d759bcffb4f040ce45"
+      ]
+    ],
+    "3a61986d39cce6195e6c9809ba7177c839bc93ce1cf7c85e845ca4ba1276eec0": [
+      [
+        287,
+        293,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ]
+  },
+  "refused": {
+    "b9864e3e43ab1a15a5cc7c73f687c8c7e19483aa0dba93e3eb8d422cd727732b": [
+      [
+        191,
+        201,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "SQLite",
+    "proper": true,
+    "forms": [
+      "SQLite"
+    ]
+  }
+}
