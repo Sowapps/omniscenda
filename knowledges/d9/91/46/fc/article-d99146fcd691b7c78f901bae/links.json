@@ -1,0 +1,24 @@
+{
+  "texts": {},
+  "refused": {
+    "0e13259e8a9f6f1dce0a955e397c621d78d07d5ef7bf29db871ce234c0cd2389": [
+      [
+        37,
+        46,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        418,
+        427,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Lac Huron",
+    "proper": true,
+    "forms": [
+      "Lac Huron"
+    ]
+  }
+}
