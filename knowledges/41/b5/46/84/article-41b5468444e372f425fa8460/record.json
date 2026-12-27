@@ -1,0 +1,253 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-41b5468444e372f425fa8460",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "WebSocket est un protocole de communication, c'est-à-dire un ensemble de règles d'échange entre machines, qui permet à un client, souvent un navigateur web, et à un serveur de s'envoyer des messages dans les deux sens sur une même connexion maintenue ouverte. Il repose sur TCP, le protocole qui assure le transport des données entre deux machines, et sa connexion s'ouvre par une requête HTTP, le protocole ordinaire du web. Le serveur peut ainsi transmettre une information dès qu'elle est disponible, sans attendre que le client la demande. Le protocole a été normalisé en 2011 dans un document technique nommé RFC 6455. Le même nom désigne aussi l'interface de programmation, ou API, par laquelle le code JavaScript d'une page web utilise ces connexions. Messageries, jeux à plusieurs et tableaux de bord actualisés en direct comptent parmi ses usages.",
+  "leadRefs": [
+    "source-93b3a24e945ed31ce621efc4",
+    "source-85ae2d1df2c4471a8c773a94",
+    "source-1bb78adaa881f57bb840acfe",
+    "source-b74625ffe0e838c3cc24d63b",
+    "source-cfa2989d96498179273e2256"
+  ],
+  "policy": {
+    "attribution": "WebSocket",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Origines et normalisation",
+      "refs": [
+        "source-fc31b0e4cc41a50284476323",
+        "source-93b3a24e945ed31ce621efc4",
+        "source-85ae2d1df2c4471a8c773a94"
+      ],
+      "text": "Dans son usage classique, HTTP fonctionne par demandes et réponses : le serveur ne prend pas l'initiative. Pour afficher des nouveautés sans recharger la page, les développeurs ont donc d'abord détourné ce modèle. Avec l'interrogation périodique, le navigateur questionne le serveur à intervalles réguliers, et reçoit une réponse vide s'il n'y a rien de neuf. Avec l'interrogation longue, ou « long polling », le serveur retient la demande jusqu'à ce qu'une donnée arrive ou qu'un délai expire. Cette seconde méthode évite beaucoup de messages inutiles, mais oblige toujours à renouveler les requêtes.\n\nSelon l'historique publié par Ably, une entreprise qui vend des services de communication en temps réel, le nom « WebSocket » est né en 2008 d'échanges entre les développeurs Michael Carter et Ian Hickson. Hickson a rédigé les premières versions au sein du WHATWG, un groupe lié aux navigateurs qui travaillait sur la spécification HTML5. Le travail sur le protocole est ensuite passé à l'IETF, l'organisme qui élabore des normes techniques d'Internet.\n\nCe passage n'a pas été paisible. Dans un billet de blog écrit pendant les travaux, le développeur Daniel Stenberg, qui suivait la liste de discussion, décrit le heurt entre deux méthodes : d'un côté un rédacteur qui tranche, de l'autre la recherche d'un consensus ouvert à tous. Il rapporte aussi que des navigateurs appliquaient déjà des brouillons différents, Chrome la version numérotée 75 et Firefox la version 76. Ably situe la première prise en charge complète dans Chrome 4, en décembre 2009, donc avant la norme de 2011. Il s'agissait alors d'une version provisoire du protocole."
+    },
+    {
+      "heading": "Ouverture de la connexion",
+      "refs": [
+        "source-fc31b0e4cc41a50284476323",
+        "source-1bb78adaa881f57bb840acfe",
+        "source-6ce2d961fba6cb55502068b3",
+        "source-b74625ffe0e838c3cc24d63b",
+        "source-93b3a24e945ed31ce621efc4"
+      ],
+      "text": "Une connexion WebSocket commence par une « poignée de main », un bref échange où les deux parties s'accordent sur la suite. Le client envoie une requête HTTP qui demande de changer de protocole. Si le serveur accepte, il répond avec le code d'état 101 et la connexion devient une connexion WebSocket. Sans ce code, elle n'est pas établie.\n\nDeux en-têtes, des lignes d'information jointes à ces messages, servent de vérification. Le client place dans « Sec-WebSocket-Key » une valeur à usage unique. Le serveur renvoie dans « Sec-WebSocket-Accept » une valeur calculée à partir de la première. L'échange confirme que le client veut bien ouvrir une connexion WebSocket et que le serveur y consent. Il ne prouve pas l'identité de l'utilisateur, car le protocole ne comporte pas d'authentification intégrée. D'autres en-têtes indiquent la version du protocole et les extensions que le client sait utiliser.\n\nCe départ en HTTP est un choix de conception. Il permet à un même port, le numéro qui oriente les connexions vers un service, de recevoir à la fois les clients HTTP et les clients WebSocket. La norme cherche ainsi à cohabiter avec l'infrastructure existante du web, notamment les proxys, ces serveurs intermédiaires qui relaient le trafic. La cohabitation n'est pas toujours acquise : Ably cite les réseaux d'entreprise équipés de proxys parmi les environnements où WebSocket peut manquer, et où l'on revient à l'interrogation longue."
+    },
+    {
+      "heading": "Messages, trames et fermeture",
+      "refs": [
+        "source-b74625ffe0e838c3cc24d63b"
+      ],
+      "text": "Une fois la connexion ouverte, les données circulent dans des trames, de petites unités dotées d'un type. Un message peut occuper une ou plusieurs trames, toutes consacrées au même type de données. La norme distingue, dans les grandes lignes, trois familles : le texte, codé en UTF-8, un codage courant des caractères ; les données binaires, dont l'interprétation revient à l'application ; et les trames de contrôle, réservées à la signalisation du protocole. Ces dernières comprennent la trame de fermeture, dite Close, ainsi que les trames Ping et Pong, qui ne sont pas destinées à transporter les données de l'application.\n\nCette organisation en messages distingue WebSocket d'une connexion TCP brute. Les auteurs de la norme voulaient rester aussi près de TCP que le permettait la sécurité du web, en y ajoutant quelques commodités. En revanche, WebSocket ne dit pas ce que les messages signifient : une messagerie et un jeu doivent chacun définir leurs propres conventions.\n\nL'une ou l'autre partie peut mettre fin à l'échange. Elle envoie une trame de fermeture, éventuellement accompagnée d'un code et d'un motif. L'autre répond par une trame du même type si elle ne l'a pas déjà fait, puis la connexion est fermée. Celle qui a pris l'initiative sait alors qu'aucune autre donnée ne suivra."
+    },
+    {
+      "heading": "Le masquage des données du client",
+      "refs": [
+        "source-b74625ffe0e838c3cc24d63b"
+      ],
+      "text": "La norme impose une règle asymétrique. Le client doit masquer toutes les trames qu'il envoie, c'est-à-dire modifier la forme que prennent les données sur le réseau. Le serveur, lui, ne doit pas masquer les siennes. Chaque partie doit fermer la connexion si l'autre enfreint cette règle.\n\nCette obligation répond à une attaque mise en évidence par une expérience pendant l'élaboration du protocole. Un script malveillant ouvrait vers un serveur complice une connexion comparable à WebSocket, puis y envoyait des données imitant une requête HTTP pour un fichier très répandu. Certains proxys s'y trompaient et conservaient en mémoire la fausse réponse du serveur. Ils risquaient ensuite de la distribuer à d'autres utilisateurs, ce qu'on appelle un empoisonnement de cache. La RFC précise qu'une part non nulle des proxys en service était concernée, sans donner de proportion dans ce passage.\n\nAvec le masquage, l'auteur du script ne maîtrise plus l'apparence des octets transmis et ne peut donc plus fabriquer une fausse requête reconnaissable par un intermédiaire. Le procédé ne sert pas à garder les messages secrets. Il s'applique d'ailleurs que la connexion soit ou non protégée par TLS, le protocole qui chiffre les échanges sur le web."
+    },
+    {
+      "heading": "Sécurité des applications",
+      "refs": [
+        "source-6ce2d961fba6cb55502068b3",
+        "source-b74625ffe0e838c3cc24d63b"
+      ],
+      "text": "Le masquage ne protège pas contre tous les risques. Le guide de sécurité de l'OWASP, une organisation consacrée à la sécurité des logiciels, rappelle que WebSocket n'a pas d'authentification intégrée. Or le navigateur joint à la demande d'ouverture les cookies, de petites données qui servent souvent à reconnaître un utilisateur connecté. Un site malveillant peut donc tenter de faire ouvrir par le navigateur de sa victime une connexion qui profite de sa session. C'est le détournement intersite de WebSocket.\n\nUne parade essentielle consiste, pour le serveur, à contrôler l'en-tête « Origin », qui indique de quel site provient la page à l'origine de la demande. Selon la norme, cet en-tête vise les scripts malveillants exécutés dans un navigateur digne de confiance. Il n'est pas conçu pour écarter les programmes qui ne sont pas des navigateurs. Il ne remplace donc pas une authentification.\n\nL'OWASP recommande en complément des cookies « SameSite », dont l'envoi depuis un autre site est restreint. Lorsqu'une application emploie un jeton d'accès, le guide conseille de l'envoyer dans le premier message d'une connexion chiffrée plutôt que dans l'adresse, qui peut être enregistrée dans les journaux du serveur. Comme une connexion peut durer longtemps, il conseille aussi de revérifier la session et de fermer la connexion quand elle expire. Enfin, la norme exige que le client et le serveur valident les données reçues."
+    },
+    {
+      "heading": "Performances mesurées",
+      "refs": [
+        "source-fc31b0e4cc41a50284476323",
+        "source-07c411028769b22a673e2693"
+      ],
+      "text": "L'avantage de WebSocket dépend de la durée des échanges. Une étude publiée en 2015 dans Sensors a comparé WebSocket et l'interrogation longue dans un proxy reliant des applications web à des réseaux de capteurs sans fil. Pour les échanges prolongés, WebSocket donnait une latence, ou délai, plus faible. Quand le nombre de clients simultanés augmentait, ce délai croissait peu, alors qu'il montait fortement avec l'interrogation longue. Le proxy consommait aussi moins de mémoire avec WebSocket.\n\nPour les échanges brefs, WebSocket demandait toujours moins de mémoire au proxy, mais son avantage de délai se réduisait, voire s'inversait. L'interrogation longue était légèrement plus rapide avec peu de clients simultanés, et les délais des deux méthodes devenaient presque équivalents quand ils étaient plus nombreux. Les auteurs relient cet effet sur le délai au coût de la poignée de main, qui pèse davantage si la connexion sert peu. Ces résultats valent pour leur logiciel. Les auteurs attribuent par exemple la forte consommation de mémoire de l'interrogation longue surtout à un composant particulier de leur montage.\n\nUne autre étude, publiée en 2018 dans Frontiers in Neuroscience, donne un ordre de grandeur dans un cas précis : l'envoi de signaux cérébraux vers un navigateur. Le délai d'affichage du système passait en moyenne de 52 ms sans le module web à 60 ms quand ce module transmettait les signaux par WebSocket sur la même machine, et à 62 ms vers une tablette par le réseau sans fil de l'hôpital. Ces chiffres mesurent toute la chaîne d'affichage, et non WebSocket seul. Les auteurs soulignent qu'ils dépendent de la configuration."
+    },
+    {
+      "heading": "Usages et limites dans le navigateur",
+      "refs": [
+        "source-cfa2989d96498179273e2256",
+        "source-93b3a24e945ed31ce621efc4",
+        "source-07c411028769b22a673e2693",
+        "source-1bb78adaa881f57bb840acfe"
+      ],
+      "text": "WebSocket convient surtout aux applications où l'information change souvent et doit arriver vite : messageries, jeux à plusieurs, tableaux de bord. Il sert aussi hors des pages web, par exemple dans des applications mobiles. La recherche l'emploie également : le logiciel BCI2000Web, présenté en 2018, transmet à un navigateur des signaux cérébraux enregistrés en temps réel et reçoit des commandes en retour.\n\nDans une page web, le programme crée un objet WebSocket, envoie des messages et réagit à des événements, comme l'arrivée d'un message ou la fermeture de la connexion. MDN, la documentation de référence destinée aux développeurs web, considère l'interface comme bien établie et disponible dans les différents navigateurs depuis juillet 2015.\n\nCette interface a une faiblesse : elle ne permet pas à une application débordée de ralentir l'arrivée des messages, une régulation appelée contre-pression. Si les messages arrivent plus vite qu'ils ne sont traités, ils peuvent s'accumuler en mémoire, saturer le processeur ou produire les deux effets. Une autre interface, WebSocketStream, a tenté d'y remédier, mais MDN la décrit comme non normalisée et moins bien prise en charge que WebTransport, une solution plus récente."
+    },
+    {
+      "heading": "Adaptation aux nouvelles versions du web",
+      "refs": [
+        "source-cfa2989d96498179273e2256",
+        "source-1bb78adaa881f57bb840acfe",
+        "source-8a7d7dabccc3460e9c1ebc80",
+        "source-baaca04149c3f0c9e4fe3de0"
+      ],
+      "text": "À l'origine, WebSocket a été conçu pour s'ouvrir à partir de HTTP/1.1. Les versions suivantes de HTTP ont demandé d'autres mécanismes. La RFC 8441 définit l'ouverture d'une connexion WebSocket sur HTTP/2, qui peut faire passer plusieurs échanges sur une seule connexion. La RFC 9220, publiée en 2022, fait de même pour HTTP/3, fondé sur le protocole de transport QUIC.\n\nUne norme publiée n'est pas forcément utilisée. D'après le site spécialisé WebSocket.org, aucun grand navigateur ni serveur web n'offrait encore, au début de 2026, de version de production de WebSocket sur HTTP/3. Le même site indique que la plupart des déploiements passent par HTTP/1.1 ou HTTP/2, et juge que ce retard a peu d'effet pratique.\n\nWebTransport suit une autre voie. Cette interface, qui s'appuie sur HTTP/3, gère la contre-pression, plusieurs flux parallèles, la livraison de données dans le désordre et l'envoi de petits paquets sans garantie d'arrivée. Ces possibilités intéressent les applications pour lesquelles une donnée en retard ne vaut plus rien. MDN conseille WebTransport lorsque la contre-pression pose problème. WebSocket.org, dont la prise de position favorise la technologie qu'il présente, recommande de garder WebSocket pour la plupart des applications.\n\nLa disponibilité de WebTransport a évolué. Le guide de WebSocket.org, dont l'état des lieux sur HTTP/3 date du début de 2026, la dit encore limitée dans les navigateurs. Selon MDN, l'interface fonctionne toutefois depuis mars 2026 dans les versions les plus récentes des appareils et des navigateurs, mais elle peut manquer dans les plus anciennes. Le navigateur Safari, par exemple, l'a adoptée avec sa version 26.4. Les deux techniques répondent donc à des besoins en partie différents, et WebTransport n'est pas assuré de fonctionner sur un matériel ou un navigateur ancien."
+    }
+  ],
+  "slug": "article-41b5468444e372f425fa8460",
+  "sources": [
+    {
+      "edition": "web-bdafbc17f0576c56 · 2026-12-27 · 71fa87b0c53911692dbb290bab27e6e62f164bb5ea1e48a26d4f1c2663bf2c98",
+      "id": "source-93b3a24e945ed31ce621efc4",
+      "locator": "https://ably.com/topic/websockets-history",
+      "policy": {
+        "attribution": "The history of WebSockets - an evolution of HTTP-based techniques · web-bdafbc17f0576c56 · 2026-12-27 · 71fa87b0c53911692dbb290bab27e6e62f164bb5ea1e48a26d4f1c2663bf2c98",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The history of WebSockets - an evolution of HTTP-based techniques · web-bdafbc17f0576c56 · 2026-12-27 · 71fa87b0c53911692dbb290bab27e6e62f164bb5ea1e48a26d4f1c2663bf2c98",
+      "url": ""
+    },
+    {
+      "edition": "web-6e3478951dc06650 · 2026-12-27 · e8b589055f98a4e16a3947bba20768931abe131bb1a333c3b9f4f5d37f2af259",
+      "id": "source-85ae2d1df2c4471a8c773a94",
+      "locator": "https://daniel.haxx.se/blog/2010/08/06/websockets-right-now/",
+      "policy": {
+        "attribution": "Websockets right now | daniel.haxx.se · web-6e3478951dc06650 · 2026-12-27 · e8b589055f98a4e16a3947bba20768931abe131bb1a333c3b9f4f5d37f2af259",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Websockets right now | daniel.haxx.se · web-6e3478951dc06650 · 2026-12-27 · e8b589055f98a4e16a3947bba20768931abe131bb1a333c3b9f4f5d37f2af259",
+      "url": ""
+    },
+    {
+      "edition": "web-132dc3f04ed471a0 · 2026-12-27 · 94fe7435519314071891cc645c9d6550982d5c34bb845d543c5a57439b51d17e",
+      "id": "source-1bb78adaa881f57bb840acfe",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "policy": {
+        "attribution": "WebSocket API (WebSockets) - Web APIs | MDN · web-132dc3f04ed471a0 · 2026-12-27 · 94fe7435519314071891cc645c9d6550982d5c34bb845d543c5a57439b51d17e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WebSocket API (WebSockets) - Web APIs | MDN · web-132dc3f04ed471a0 · 2026-12-27 · 94fe7435519314071891cc645c9d6550982d5c34bb845d543c5a57439b51d17e",
+      "url": ""
+    },
+    {
+      "edition": "web-d645e91e5bcabb84 · 2026-12-27 · 5ac59f09feb7b2988c3beb2c2b85fa650b4c3076bbaec9a377df5a4cbfd122da",
+      "id": "source-b74625ffe0e838c3cc24d63b",
+      "locator": "https://www2.greenbytes.de/tech/specs/rfc6455.xhtml",
+      "policy": {
+        "attribution": "RFC 6455 - The WebSocket Protocol · web-d645e91e5bcabb84 · 2026-12-27 · 5ac59f09feb7b2988c3beb2c2b85fa650b4c3076bbaec9a377df5a4cbfd122da",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 6455 - The WebSocket Protocol · web-d645e91e5bcabb84 · 2026-12-27 · 5ac59f09feb7b2988c3beb2c2b85fa650b4c3076bbaec9a377df5a4cbfd122da",
+      "url": ""
+    },
+    {
+      "edition": "web-a661152a28fed231 · 2026-12-27 · c6bc62d044dcac2945764b44313b72b695185aeb46ed321c9812080771079493",
+      "id": "source-cfa2989d96498179273e2256",
+      "locator": "https://websocket.org/guides/future-of-websockets/",
+      "policy": {
+        "attribution": "Future of WebSockets: HTTP/3, WebTransport & Beyond | WebSocket.org · web-a661152a28fed231 · 2026-12-27 · c6bc62d044dcac2945764b44313b72b695185aeb46ed321c9812080771079493",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Future of WebSockets: HTTP/3, WebTransport & Beyond | WebSocket.org · web-a661152a28fed231 · 2026-12-27 · c6bc62d044dcac2945764b44313b72b695185aeb46ed321c9812080771079493",
+      "url": ""
+    },
+    {
+      "edition": "PMC4327073 · 2026-12-27 · 9630d3f6b6b91fed131b3c663f9e71a9bf58fed6fbd012b590bf3786f2887b16",
+      "id": "source-fc31b0e4cc41a50284476323",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4327073.1/PMC4327073.1.xml",
+      "policy": {
+        "attribution": "A Proxy Design to Leverage the Interconnection of CoAP Wireless Sensor Networks with Web Applications · PMC4327073 · 2026-12-27 · 9630d3f6b6b91fed131b3c663f9e71a9bf58fed6fbd012b590bf3786f2887b16",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Proxy Design to Leverage the Interconnection of CoAP Wireless Sensor Networks with Web Applications · PMC4327073 · 2026-12-27 · 9630d3f6b6b91fed131b3c663f9e71a9bf58fed6fbd012b590bf3786f2887b16",
+      "url": ""
+    },
+    {
+      "edition": "web-0f4b77def9a1a1be · 2026-12-27 · c811b8be7ee520f1826a6f0f1d45e13e5a9719df15efd24fcd562a3773736c89",
+      "id": "source-6ce2d961fba6cb55502068b3",
+      "locator": "https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet",
+      "policy": {
+        "attribution": "WebSocket Security - OWASP Cheat Sheet Series · web-0f4b77def9a1a1be · 2026-12-27 · c811b8be7ee520f1826a6f0f1d45e13e5a9719df15efd24fcd562a3773736c89",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WebSocket Security - OWASP Cheat Sheet Series · web-0f4b77def9a1a1be · 2026-12-27 · c811b8be7ee520f1826a6f0f1d45e13e5a9719df15efd24fcd562a3773736c89",
+      "url": ""
+    },
+    {
+      "edition": "PMC6381053 · 2026-12-27 · e4a77811b7cd5f1274b59e885b502e665a64891bae6d97ccf97a8a903e58cefb",
+      "id": "source-07c411028769b22a673e2693",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6381053.1/PMC6381053.1.xml",
+      "policy": {
+        "attribution": "BCI2000Web and WebFM: Browser-Based Tools for Brain Computer Interfaces and Functional Brain Mapping · PMC6381053 · 2026-12-27 · e4a77811b7cd5f1274b59e885b502e665a64891bae6d97ccf97a8a903e58cefb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BCI2000Web and WebFM: Browser-Based Tools for Brain Computer Interfaces and Functional Brain Mapping · PMC6381053 · 2026-12-27 · e4a77811b7cd5f1274b59e885b502e665a64891bae6d97ccf97a8a903e58cefb",
+      "url": ""
+    },
+    {
+      "edition": "web-3b05078efffac929 · 2026-12-27 · f4727ae1c440de105f02b6bac47d14330615a2969044c2a537d0bff456439e17",
+      "id": "source-8a7d7dabccc3460e9c1ebc80",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API",
+      "policy": {
+        "attribution": "WebTransport API - Web APIs | MDN · web-3b05078efffac929 · 2026-12-27 · f4727ae1c440de105f02b6bac47d14330615a2969044c2a537d0bff456439e17",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WebTransport API - Web APIs | MDN · web-3b05078efffac929 · 2026-12-27 · f4727ae1c440de105f02b6bac47d14330615a2969044c2a537d0bff456439e17",
+      "url": ""
+    },
+    {
+      "edition": "web-330d009263e96c83 · 2026-12-27 · 1bb357d5f546398da69452b0eeb41d668af389a8d359d7aba9c6d09e069c8b2e",
+      "id": "source-baaca04149c3f0c9e4fe3de0",
+      "locator": "https://webkit.org/blog/17862/webkit-features-for-safari-26-4/",
+      "policy": {
+        "attribution": "WebKit Features for Safari 26.4 | WebKit · web-330d009263e96c83 · 2026-12-27 · 1bb357d5f546398da69452b0eeb41d668af389a8d359d7aba9c6d09e069c8b2e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WebKit Features for Safari 26.4 | WebKit · web-330d009263e96c83 · 2026-12-27 · 1bb357d5f546398da69452b0eeb41d668af389a8d359d7aba9c6d09e069c8b2e",
+      "url": ""
+    }
+  ],
+  "title": "WebSocket",
+  "type": "Article"
+}

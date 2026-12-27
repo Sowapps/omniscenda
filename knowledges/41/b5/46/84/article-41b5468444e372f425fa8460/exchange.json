@@ -1,0 +1,20 @@
+{
+  "clinical": false,
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/technologies",
+  "alias": "websocket",
+  "filename": "article-41b5468444e372f425fa8460.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "53e8af4fbc03e6300b16c495edb6fc4ac551f1c4be1103edc6508c7356207f6c",
+    "layout.json": "0094642665753574e2943c7295345948dd99d1572d82278ecaca67aa9541acf3",
+    "record.json": "d5f71d76f7ccbc0ba7eb605e63bc37844d32996e704cf088153d83532aef3e6a"
+  }
+}
