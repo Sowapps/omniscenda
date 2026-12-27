@@ -1,9 +1,71 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "1b74f5ee497970d4448307de9427dfe4e35afca74135b70c947d46771785e757": [
+      [
+        134,
+        144,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        176,
+        190,
+        "article-57abe7d759bcffb4f040ce45"
+      ],
+      [
+        241,
+        251,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        262,
+        265,
+        "article-03f2d8ff5f353dcf8eb52c92"
+      ],
+      [
+        269,
+        273,
+        "article-78a147c3a297c0f0d9c84537"
+      ],
+      [
+        470,
+        495,
+        "article-98cade58155cd017710310bf"
+      ]
+    ],
+    "29e3a02f12b8bff2baa830f9aa111d8c013e598fb50dff3741ca5cbc957f82ca": [
+      [
+        616,
+        620,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ]
+  },
+  "refused": {
+    "028cd83019ca240d2e93afab78a0a20894ebfb32ba71bed95de6baffb3074bd6": [
+      [
+        562,
+        565,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        598,
+        602,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "29e3a02f12b8bff2baa830f9aa111d8c013e598fb50dff3741ca5cbc957f82ca": [
+      [
+        363,
+        366,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
   "names": {
     "title": "WebAssembly",
+    "proper": true,
     "forms": [
+      "WebAssembly",
       "Wasm",
       "WASM"
     ]
