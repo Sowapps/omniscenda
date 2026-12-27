@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "1fffcbc30c13005b8831f6c06e28f29f32041257186bfa855a1abe2bb46a1442": [
+      [
+        68,
+        75,
+        "article-1b0b3f439882e4d459206acd"
+      ]
+    ],
+    "f69f7b02be37f381235d19ccaecc266eed5a8dca6d540984d56e41f8e63ac941": [
+      [
+        64,
+        69,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        173,
+        179,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Pluton",
+    "proper": true,
+    "forms": [
+      "Pluton",
+      "planète naine Pluton"
+    ]
+  }
+}
