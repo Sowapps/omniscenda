@@ -13,9 +13,24 @@
         1994,
         "article-cf20541c8fb33e7066412009"
       ]
+    ],
+    "1a024111093a3b8c3bc933ab97e32b19464577f971933c3250467b342e8445ae": [
+      [
+        753,
+        761,
+        "article-2eb8ed9f0a3629e65d36cc03"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "1a024111093a3b8c3bc933ab97e32b19464577f971933c3250467b342e8445ae": [
+      [
+        231,
+        239,
+        "article-2eb8ed9f0a3629e65d36cc03"
+      ]
+    ]
+  },
   "names": {
     "title": "Wi-Fi",
     "proper": true,
