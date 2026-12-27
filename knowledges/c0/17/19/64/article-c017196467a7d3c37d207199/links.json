@@ -36,7 +36,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f5926daf8e5c8e4480dbe6ccb196c9124e2d125d17e10bac3d1d454c75a025d4": [
+      [
+        984,
+        986,
+        "article-294728bb68b42cd1e309a1c1"
+      ]
+    ]
+  },
   "names": {
     "title": "Docker",
     "proper": true,
