@@ -109,12 +109,15 @@ export async function render(ui) {
       ...shown.map(part => el("blockquote", {}, el("p", {}, part.text), el("footer", {}, reader(part.link)))));
     }
     const open = question.points.filter(point => point.state !== "existing");
-    if (question.points.length > 1 || open.length) node.append(el("h3", {}, t("Points de la question","Points of the question")),
+    // Once the answer is complete, how it was made interests few readers.
+    const details = question.status === "answered" ? el("details", {}, el("summary", {}, t("Voir les points de la question","See the points of the question"))) : node;
+    if (question.points.length > 1 || open.length) details.append(el("h3", {}, t("Points de la question","Points of the question")),
       el("ul", {class:"question-points"}, question.points.map(point => el("li", {}, el("strong", {}, states[point.state] ?? point.state), " · ", point.need,
         point.link ? [" ", reader(point.link)] : point.title ? ` (${point.title})` : null))));
-    if (question.works.length) node.append(el("h3", {}, t("Fiches demandées pour cette question","Knowledges asked for this question")),
+    if (question.works.length) details.append(el("h3", {}, t("Fiches demandées pour cette question","Knowledges asked for this question")),
       el("ul", {class:"question-points"}, question.works.map(work => el("li", {}, el("strong", {}, work.title), " · ",
         work.complete ? t("complément ","completion ") : "", works[work.status] ?? work.status))));
+    if (details !== node && details.childElementCount > 1) node.append(details);
     if (question.status === "choice") node.append(proposals(row));
     return node;
   }

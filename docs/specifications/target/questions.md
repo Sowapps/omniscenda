@@ -40,7 +40,7 @@ The roles are separate calls. None receives the opinion of another one as an ins
 - The program refuses a sentence without an existing passage, and a figure that its passages do not hold. A faulty answer is corrected once. Refused again, it is not shown: the passages are. An answer that explains no point is not shown either.
 - An answer keeps the edition of each knowledge that it used. When one changes, the page says that the answer is older than the knowledge. A reader can open the passages behind each sentence.
 - A vague question starts nothing and asks for a precision. A request for personal medical advice, an opinion or live news is refused with its reason. General health knowledge is allowed and keeps its second reader.
-- A simple question gets one short paragraph that answers it first. A long answer hides it.
+- A simple question gets one short paragraph that answers it first. A long answer hides it. No paragraph holds more than about sixty words, unless one sentence does.
 - A model reply already paid is kept and read again after a cut.
 - An answer is private to its request. It is no knowledge and never travels.
 

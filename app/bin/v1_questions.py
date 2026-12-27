@@ -9,7 +9,8 @@ import re
 import unicodedata
 
 from v1_core import canonical, require
-from v1_research import BOOL, TEXT, choice, many, obj
+from v1_layout import PARAGRAPH
+from v1_research import TEXT, choice, many, obj
 from v1_subjects import INTEGER, UNTRUSTED, bare, sentence
 import v1_titles as titles
 
@@ -217,6 +218,20 @@ def neutral(text, question):
     return None if text is None or PERSONAL.search(text) or copied(text, question) else text
 
 
+def shorter(paragraphs):
+    """The same sentences in the same order, in paragraphs of about sixty words. A long block is hard to read on a phone."""
+    parts = []
+    for part in paragraphs:
+        held = []
+        for row in part["sentences"]:
+            if held and sum(len(one["text"].split()) for one in [*held, row]) > PARAGRAPH:
+                parts.append(dict(sentences=held))
+                held = []
+            held = [*held, row]
+        parts.append(dict(sentences=held))
+    return parts
+
+
 def answered(question, points, library, keys, invoke, usage):
     """The answer to these points and those it covers. Without an answer that passes both checks, the reader gets the passages alone."""
     rows, index = library.full(question, [key for key in dict.fromkeys(keys) if key in library.records])
@@ -224,7 +239,7 @@ def answered(question, points, library, keys, invoke, usage):
     data, best = dict(task=WRITER, question=question, points=needs, passages=rows), (None, [])
     for last in (False, True):
         reply = invoke(canonical(data), ANSWER, "provider-default", "medium", 240, usage=usage, telemetry={})
-        paragraphs = [part for part in reply["paragraphs"] if part["sentences"]]
+        paragraphs = shorter([part for part in reply["paragraphs"] if part["sentences"]])
         faults, covered = defects(paragraphs, index), []
         if not faults:
             sentences = [row for part in paragraphs for row in part["sentences"]]

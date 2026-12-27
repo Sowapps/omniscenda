@@ -250,6 +250,12 @@ class Questions(unittest.TestCase):
         self.assertEqual((found["status"], [p["state"] for p in found["points"]]), ("partial", ["missing", "existing"]))
         self.assertEqual(found["answer"]["proof"][0]["passages"][0]["link"]["title"], "QUIC")
 
+    def test_a_long_paragraph_is_cut_between_two_sentences(self):
+        rows = [dict(text=" ".join([f"mot{n}"] * 25) + ".", passages=["1.1"]) for n in range(5)]
+        parts = questions.shorter([dict(sentences=rows), dict(sentences=rows[:1])])
+        self.assertEqual([len(part["sentences"]) for part in parts], [2, 2, 1, 1])
+        self.assertEqual([row for part in parts for row in part["sentences"]], [*rows, rows[0]])
+
     def test_a_personal_word_never_reaches_the_queue(self):
         key = self.ask("J'ai mal, est-ce grave ?")
         found = self.follow(key, Model(dict(kind="question", message="", points=[point("missing", title="Douleur", meaning="La douleur que je ressens au dos.")])))
