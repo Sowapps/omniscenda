@@ -1,5 +1,20 @@
 {
-  "texts": {},
+  "texts": {
+    "80ebfea84c29768f85948923bfb95f23b437cb412263b12ad9b896016809dd76": [
+      [
+        80,
+        88,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "25da588a0ec3237c8f70ac7fb10c0609407ae3fca80f877322689f94f7c07d99": [
+      [
+        189,
+        199,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Rate",
