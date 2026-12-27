@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "e96d411f4fd917a8b6d88393c8f6a5f6eeb362a140a2d2976b907fff27133210": [
+      [
+        67,
+        71,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        115,
+        118,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ]
+    ],
+    "fa2881b38e7033df4f0a31457c6af8f61f6a78635efe1eab44d23e8a3fce8d6b": [
+      [
+        213,
+        221,
+        "article-4edb8873ee9bffdd431e287d"
+      ],
+      [
+        237,
+        245,
+        "article-6b1f90003eb9f8a538fadb3c"
+      ]
+    ],
+    "7fb8dec135a30059cf0d7bc234beb66de7cc7abcfb4e02d79e8bbde730afa422": [
+      [
+        54,
+        58,
+        "article-b13664b51f14622a08212faf"
+      ]
+    ]
+  },
+  "refused": {
+    "e96d411f4fd917a8b6d88393c8f6a5f6eeb362a140a2d2976b907fff27133210": [
+      [
+        21,
+        25,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "RFC 9113 — Trames et multiplexage de HTTP/2",
+    "proper": true,
+    "forms": [
+      "RFC 9113 — Trames et multiplexage de HTTP/2",
+      "RFC 9113"
+    ]
+  }
+}
