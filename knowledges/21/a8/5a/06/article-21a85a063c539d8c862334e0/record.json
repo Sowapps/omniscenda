@@ -1,0 +1,245 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-21a85a063c539d8c862334e0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "OpenAPI, ou spécification OpenAPI, est un format ouvert qui sert à décrire une interface de programmation (API) accessible par HTTP, le protocole d'échange du web. Une API permet à un logiciel de demander des données ou un service à un autre. La description, écrite en JSON ou en YAML, deux notations textuelles pour données structurées, indique ce que le service propose et comment l'interroger. Elle est lisible par des personnes comme par des programmes et ne dépend d'aucun langage de programmation. Elle évite d'avoir à examiner le code source du service pour comprendre ses capacités. Issue d'un projet nommé Swagger, la spécification relève de l'OpenAPI Initiative, un projet ouvert placé sous l'égide de la Fondation Linux.",
+  "leadRefs": [
+    "source-e1af7ca48fe66971520b8924",
+    "source-def19b0c09c3817325be5b17",
+    "source-1f81e6a9b08261e8335ae697"
+  ],
+  "policy": {
+    "attribution": "OpenAPI",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Contenu d'une description",
+      "refs": [
+        "source-e1af7ca48fe66971520b8924",
+        "source-b20eac9ea35c2e7c89ded37f",
+        "source-a3cf1c95be229a57be3e7e9c"
+      ],
+      "text": "Un document OpenAPI est un ensemble de champs emboîtés, dont les noms et le sens sont fixés par la spécification. Le champ obligatoire « openapi » indique la version de la spécification employée, afin que les outils sachent comment lire le document. Il ne faut pas la confondre avec la version du document lui-même, notée dans le champ « info ».\n\nLe champ « paths » décrit les points d'accès au service. Il énumère des chemins, c'est-à-dire des fins d'adresse commençant par une barre oblique, qui s'ajoutent à l'adresse du serveur. À chaque chemin correspondent des opérations, désignées par une méthode HTTP, comme POST. Une opération peut préciser ses paramètres, c'est-à-dire des valeurs transmises avec la demande. Elle peut aussi décrire les réponses possibles du service. Chacune est repérée par un code HTTP, par exemple 200 en cas de succès, et accompagnée d'une explication. La description peut également indiquer les données que la réponse contient. Dans le cas imaginaire d'une bibliothèque, un chemin « /livres » pourrait ainsi regrouper la consultation du catalogue et l'ajout d'un ouvrage.\n\nLe champ « components » rassemble des éléments réutilisables, par exemple un paramètre commun à plusieurs opérations. Un renvoi suffit alors pour l'employer. Un autre champ, « webhooks », concerne les requêtes que le service envoie lui-même à ses utilisateurs. Dans la version 3.2.0, un document doit comporter au moins un de ces trois champs, en plus des champs obligatoires.\n\nLe choix de JSON ou de YAML ne concerne que la description. Les données échangées avec l'API peuvent prendre d'autres formes."
+    },
+    {
+      "heading": "De Swagger à OpenAPI",
+      "refs": [
+        "source-12c8396931ab19e7167c3456",
+        "source-def19b0c09c3817325be5b17",
+        "source-1f81e6a9b08261e8335ae697",
+        "source-e1af7ca48fe66971520b8924"
+      ],
+      "text": "Le format est né chez Wordnik, un service de dictionnaire en ligne, où Tony Tam cherchait à décrire l'API de l'entreprise. Les récits diffèrent légèrement sur le début du projet. Mike Ralphson, membre du comité technique d'OpenAPI lorsqu'il a rédigé son récit, avant la mi-2019, situe les premiers travaux en 2009, tandis que la Fondation Linux date la création de Swagger de 2010. Selon Ralphson, la première version de la spécification a été publiée en août 2011. La version 1.2, en mars 2014, est la première rédigée comme un document formel, distinct du logiciel. Swagger 2.0 a suivi en septembre 2014.\n\nLa société SmartBear a ensuite acquis le projet auprès de Reverb Technologies. Le 5 novembre 2015, la Fondation Linux a annoncé la création de l'Open API Initiative, avec dix membres fondateurs, dont SmartBear, Google, IBM, Microsoft et PayPal. Le but affiché était de confier l'évolution du format à une communauté ouverte, et non à une seule entreprise. L'historique de la spécification enregistre le don de Swagger 2.0 à l'initiative à la fin de décembre 2015.\n\nLe format a alors changé de nom sans changer de contenu : la version 2.0 d'OpenAPI est identique à Swagger 2.0. Le nom Swagger subsiste dans celui de nombreux outils, ce qui entretient la confusion entre les deux termes."
+    },
+    {
+      "heading": "Évolution des versions",
+      "refs": [
+        "source-12c8396931ab19e7167c3456",
+        "source-1f81e6a9b08261e8335ae697",
+        "source-e1af7ca48fe66971520b8924",
+        "source-08b5842e9681f1e0aaa3c3d1",
+        "source-01c1adfd89fcb77be090e912"
+      ],
+      "text": "La version 3.0.0, parue en juillet 2017, a réorganisé la structure des documents. Elle a aussi introduit les liens entre opérations et les « callbacks », des requêtes que le service adresse en retour à une adresse fournie par le client.\n\nLa version 3.1.0, de février 2021, s'appuie sur l'édition 2020-12 de JSON Schema, un langage qui décrit la forme attendue des données. Le passage de 3.0 à 3.1 comportait des ruptures de compatibilité : un document ancien pouvait donc demander des adaptations.\n\nLa version 3.2.0 date de septembre 2025. D'après le guide de l'OpenAPI Initiative, un document 3.1 reste valable une fois son numéro de version modifié. Un article du site spécialisé Nordic APIs relève notamment une meilleure description des réponses transmises en flux continu, élément par élément. Il cite aussi la prise en compte de la méthode HTTP QUERY, destinée aux recherches qui ne modifient pas les données, et un classement hiérarchique des opérations.\n\nUne nouvelle version ne met pas aussitôt fin aux corrections des précédentes. Des versions correctives des branches 3.0 et 3.1 sont ainsi parues en octobre 2024, et une autre de la branche 3.1 en même temps que la version 3.2.0."
+    },
+    {
+      "heading": "Usages et adoption",
+      "refs": [
+        "source-e1af7ca48fe66971520b8924",
+        "source-24d9a5021b587f1a7d8a5791",
+        "source-6fef367b8635b91a9e8d78fd"
+      ],
+      "text": "L'intérêt du format tient surtout aux outils capables de l'exploiter. À partir d'une même description, certains produisent une documentation consultable. D'autres génèrent du code pour un serveur ou pour un client, c'est-à-dire le logiciel qui appelle l'API, ou servent à tester le service.\n\nLe format est surtout associé aux API dites REST, un style de conception où l'on agit sur des ressources au moyen des méthodes HTTP. Une étude parue en 2021 dans la revue Sensors le présente comme le langage de spécification le plus courant pour ces API. Ses auteurs s'en servent pour créer et exécuter automatiquement des tests sans disposer d'informations sur la programmation interne du service.\n\nLe secteur public peut aussi y recourir. Au Royaume-Uni, une recommandation publiée sur GOV.UK invite les organismes publics à décrire leurs API REST avec la version 3 d'OpenAPI. Ce texte, qui annonçait son propre réexamen pour juin 2020, est antérieur aux versions 3.1 et 3.2. Il attend de ce choix des descriptions plus homogènes et moins de temps passé à comprendre chaque API. Si le format ne convient pas, il suggère d'examiner d'autres solutions, comme RAML ou API Blueprint.\n\nCes éléments ne permettent pas de chiffrer la part des API qui disposent d'une description OpenAPI."
+    },
+    {
+      "heading": "Limites en pratique",
+      "refs": [
+        "source-8a1fffbc9fa0d65c0befc56f",
+        "source-b20eac9ea35c2e7c89ded37f",
+        "source-6fef367b8635b91a9e8d78fd",
+        "source-e1af7ca48fe66971520b8924"
+      ],
+      "text": "Une description est d'autant plus utile qu'elle correspond au service réel. Les auteurs d'une étude diffusée sur arXiv, « Automated Test Generation for REST APIs: No Time to Rest Yet », dont la recherche documentaire s'est achevée en décembre 2021, ont contrôlé avec un outil de test plus de 1 000 descriptions du répertoire APIs.guru. Près de 99 % présentaient au moins une discordance. Le passage consacré à ce contrôle n'en précise pas la gravité : ce taux ne signifie donc pas que ces descriptions étaient inutilisables. Les auteurs notent toutefois que des descriptions incomplètes peuvent réduire l'efficacité des tests automatiques.\n\nLe format permet aussi de signaler qu'un élément est obsolète, donc appelé à disparaître, mais les fournisseurs ne le font pas toujours. Une autre étude, diffusée sur arXiv en 2020, « A First Look at the Deprecation of RESTful APIs », a examiné 1 368 API du même répertoire. Parmi les 251 versions qui rompaient la compatibilité avec la précédente, 87,3 % n'avaient été précédées d'aucun signalement d'opération obsolète dans cette version antérieure.\n\nCes deux résultats décrivent un répertoire public tel qu'il était au moment de chaque étude. Ils ne renseignent pas sur son état actuel et ne valent pas nécessairement pour les API internes des entreprises.\n\nEnfin, une description ne remplace pas toute la documentation. La recommandation britannique rappelle qu'il faut aussi expliquer, par exemple, comment débuter, obtenir une clé d'accès ou respecter les limites d'utilisation. La spécification demande en outre aux auteurs de tenir compte des risques de sécurité liés aux outils qui traiteront leur description."
+    }
+  ],
+  "slug": "article-21a85a063c539d8c862334e0",
+  "sources": [
+    {
+      "edition": "web-e33bbee019a7adfa · 2026-12-27 · 8bdba2e40c74844b059517b8cf9b52d4fb9ff4e623579b77a467ee80710f0180",
+      "id": "source-e1af7ca48fe66971520b8924",
+      "locator": "https://swagger.io/specification/v3.2/",
+      "policy": {
+        "attribution": "OpenAPI Specification - Version 3.2 | Swagger · web-e33bbee019a7adfa · 2026-12-27 · 8bdba2e40c74844b059517b8cf9b52d4fb9ff4e623579b77a467ee80710f0180",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OpenAPI Specification - Version 3.2 | Swagger · web-e33bbee019a7adfa · 2026-12-27 · 8bdba2e40c74844b059517b8cf9b52d4fb9ff4e623579b77a467ee80710f0180",
+      "url": ""
+    },
+    {
+      "edition": "web-446c61c4ad4c530b · 2026-12-27 · 8d2f5fa469be434ffa5c3a86b49ef897a3c524529d4a20a392c4213df120d9f5",
+      "id": "source-def19b0c09c3817325be5b17",
+      "locator": "https://www.linuxfoundation.org/press/press-release/new-collaborative-project-to-extend-swagger-specification-for-building-connected-applications-and-services",
+      "policy": {
+        "attribution": "New Collaborative Project to Extend Swagger Specification for Building Connected Applications and Services - Linux Foundation · web-446c61c4ad4c530b · 2026-12-27 · 8d2f5fa469be434ffa5c3a86b49ef897a3c524529d4a20a392c4213df120d9f5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "New Collaborative Project to Extend Swagger Specification for Building Connected Applications and Services - Linux Foundation · web-446c61c4ad4c530b · 2026-12-27 · 8d2f5fa469be434ffa5c3a86b49ef897a3c524529d4a20a392c4213df120d9f5",
+      "url": ""
+    },
+    {
+      "edition": "web-b3138ce0ed84b2c8 · 2026-12-27 · a518334ff77d01f6a26bee2a52fc6f589cfec841a50d1f9e622eabe7d12c88f5",
+      "id": "source-1f81e6a9b08261e8335ae697",
+      "locator": "https://docs.bump.sh/openapi/v3.1/introduction/history/",
+      "policy": {
+        "attribution": "A brief history of OpenAPI | Bump.sh Docs & Guides · web-b3138ce0ed84b2c8 · 2026-12-27 · a518334ff77d01f6a26bee2a52fc6f589cfec841a50d1f9e622eabe7d12c88f5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A brief history of OpenAPI | Bump.sh Docs & Guides · web-b3138ce0ed84b2c8 · 2026-12-27 · a518334ff77d01f6a26bee2a52fc6f589cfec841a50d1f9e622eabe7d12c88f5",
+      "url": ""
+    },
+    {
+      "edition": "web-4df437bdda085c93 · 2026-12-27 · da5d94fadc079410dcb32ede56eca3f48b9e9f5db97ebcecef95c2f4edae01ae",
+      "id": "source-b20eac9ea35c2e7c89ded37f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2008.12808",
+      "policy": {
+        "attribution": "[2008.12808] A First Look at the Deprecation of RESTful APIs: An Empirical Study · web-4df437bdda085c93 · 2026-12-27 · da5d94fadc079410dcb32ede56eca3f48b9e9f5db97ebcecef95c2f4edae01ae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2008.12808] A First Look at the Deprecation of RESTful APIs: An Empirical Study · web-4df437bdda085c93 · 2026-12-27 · da5d94fadc079410dcb32ede56eca3f48b9e9f5db97ebcecef95c2f4edae01ae",
+      "url": ""
+    },
+    {
+      "edition": "web-f80c5917004dcba5 · 2026-12-27 · c05363bea52fac58fb8de2cbc95bc930701339d5f3ff5f67e1031ee6f864e021",
+      "id": "source-a3cf1c95be229a57be3e7e9c",
+      "locator": "https://learn.openapis.org/specification/paths.html",
+      "policy": {
+        "attribution": "API Endpoints · web-f80c5917004dcba5 · 2026-12-27 · c05363bea52fac58fb8de2cbc95bc930701339d5f3ff5f67e1031ee6f864e021",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "API Endpoints · web-f80c5917004dcba5 · 2026-12-27 · c05363bea52fac58fb8de2cbc95bc930701339d5f3ff5f67e1031ee6f864e021",
+      "url": ""
+    },
+    {
+      "edition": "web-0285d4f313009b8e · 2026-12-27 · b4104bd01569201153974a5440de2b9c4e5bbc46af7efada620d98a26ef30aa2",
+      "id": "source-12c8396931ab19e7167c3456",
+      "locator": "https://dev.to/mikeralphson/a-brief-history-of-the-openapi-specification-3g27",
+      "policy": {
+        "attribution": "A brief history of the OpenAPI Specification - DEV Community · web-0285d4f313009b8e · 2026-12-27 · b4104bd01569201153974a5440de2b9c4e5bbc46af7efada620d98a26ef30aa2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A brief history of the OpenAPI Specification - DEV Community · web-0285d4f313009b8e · 2026-12-27 · b4104bd01569201153974a5440de2b9c4e5bbc46af7efada620d98a26ef30aa2",
+      "url": ""
+    },
+    {
+      "edition": "web-39d27897732f4503 · 2026-12-27 · 27676317b58a3de74c71e7d01b697afec76e2314de1b7551b6fb721d81d2b95f",
+      "id": "source-08b5842e9681f1e0aaa3c3d1",
+      "locator": "https://nordicapis.com/whats-new-in-openapi-specification-v3-2-0/",
+      "policy": {
+        "attribution": "What's New in OpenAPI Specification v3.2.0? | Nordic APIs · web-39d27897732f4503 · 2026-12-27 · 27676317b58a3de74c71e7d01b697afec76e2314de1b7551b6fb721d81d2b95f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What's New in OpenAPI Specification v3.2.0? | Nordic APIs · web-39d27897732f4503 · 2026-12-27 · 27676317b58a3de74c71e7d01b697afec76e2314de1b7551b6fb721d81d2b95f",
+      "url": ""
+    },
+    {
+      "edition": "web-4bbc2e2850b3bc60 · 2026-12-27 · 76cdd935c519e3ba19258212511db26f641c51078ac889cc95adea70dff2bad2",
+      "id": "source-01c1adfd89fcb77be090e912",
+      "locator": "https://learn.openapis.org/upgrading/v3.1-to-v3.2.html",
+      "policy": {
+        "attribution": "Upgrading from OpenAPI 3.1 to 3.2 · web-4bbc2e2850b3bc60 · 2026-12-27 · 76cdd935c519e3ba19258212511db26f641c51078ac889cc95adea70dff2bad2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Upgrading from OpenAPI 3.1 to 3.2 · web-4bbc2e2850b3bc60 · 2026-12-27 · 76cdd935c519e3ba19258212511db26f641c51078ac889cc95adea70dff2bad2",
+      "url": ""
+    },
+    {
+      "edition": "PMC8400446 · 2026-12-27 · d1ed510cc29823ae59d95f12453ac7a807bdc71fcead5432c6bf37b5cc8cd269",
+      "id": "source-24d9a5021b587f1a7d8a5791",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8400446.1/PMC8400446.1.xml",
+      "policy": {
+        "attribution": "Automated Specification-Based Testing of REST APIs · PMC8400446 · 2026-12-27 · d1ed510cc29823ae59d95f12453ac7a807bdc71fcead5432c6bf37b5cc8cd269",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Automated Specification-Based Testing of REST APIs · PMC8400446 · 2026-12-27 · d1ed510cc29823ae59d95f12453ac7a807bdc71fcead5432c6bf37b5cc8cd269",
+      "url": ""
+    },
+    {
+      "edition": "web-a96e7812e1da76bd · 2026-12-27 · 5effe87bb666d5c510adc2abaab47869ed4def7c7bbc43482d454bb1106f8551",
+      "id": "source-6fef367b8635b91a9e8d78fd",
+      "locator": "https://www.gov.uk/government/publications/recommended-open-standards-for-government/describing-restful-apis-with-openapi-3",
+      "policy": {
+        "attribution": "Describing RESTful APIs with OpenAPI 3 - GOV.UK · web-a96e7812e1da76bd · 2026-12-27 · 5effe87bb666d5c510adc2abaab47869ed4def7c7bbc43482d454bb1106f8551",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Describing RESTful APIs with OpenAPI 3 - GOV.UK · web-a96e7812e1da76bd · 2026-12-27 · 5effe87bb666d5c510adc2abaab47869ed4def7c7bbc43482d454bb1106f8551",
+      "url": ""
+    },
+    {
+      "edition": "web-be1459cd3e24c3bd · 2026-12-27 · 17a78b55d9e82313b0f8e590ddb392d96531dbec105211051346523ad11b8817",
+      "id": "source-8a1fffbc9fa0d65c0befc56f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2204.08348",
+      "policy": {
+        "attribution": "[2204.08348] Automated Test Generation for REST APIs: No Time to Rest Yet · web-be1459cd3e24c3bd · 2026-12-27 · 17a78b55d9e82313b0f8e590ddb392d96531dbec105211051346523ad11b8817",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2204.08348] Automated Test Generation for REST APIs: No Time to Rest Yet · web-be1459cd3e24c3bd · 2026-12-27 · 17a78b55d9e82313b0f8e590ddb392d96531dbec105211051346523ad11b8817",
+      "url": ""
+    }
+  ],
+  "title": "OpenAPI",
+  "type": "Article"
+}

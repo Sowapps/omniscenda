@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "OpenAPI est une spécification informatique ouverte qui décrit, dans un fichier JSON ou YAML, les interfaces de programmation web de type HTTP.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/interfaces",
+  "alias": "openapi",
+  "filename": "article-21a85a063c539d8c862334e0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5868f916b198f99f8150dd3f59f22bdcf1982926b13f440d761a7f4b32748615",
+    "layout.json": "44ee9e9e9ea3507157a1201108964fb9e40856162bc47528cd98589b387a2b70",
+    "links.json": "b88cc627e910e7f6a4d5dc25ed3735261eac4f10212a070145021eb073fb09a0",
+    "record.json": "74c604dc15282d3ca4eccaa190656340b87c7ec3d4d84ad2556c9f422ec959ae"
+  }
+}
