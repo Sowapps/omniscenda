@@ -37,5 +37,8 @@
   "A26": {"command":"import:register","route":"POST /v1/import-packages","access":"actor","input":"Verified evidence IDs, trusted entries and digest","output":"Registered package and revision"},
   "A27": {"command":"acquisition:claim","route":"POST /v1/acquisition-runs/{id}/claims","access":"actor","input":"Job revision, attempt ID, host ID","output":"Acquisition lease, roles and checkpoint"},
   "A28": {"command":"target:list","route":"GET /v1/acquisition-targets","access":"actor","input":"Page size and cursor","output":"Shared targets with current priority and eligibility"},
-  "A29": {"command":"request:import","route":"POST /v1/request-imports","access":"actor","input":"Programme, revision, current cursor, following cursor and known targets","output":"Import checkpoint and item receipt"}
+  "A29": {"command":"request:import","route":"POST /v1/request-imports","access":"actor","input":"Programme, revision, current cursor, following cursor and known targets","output":"Import checkpoint and item receipt"},
+  "K01": {"command":"knowledge:titles","route":"GET /v1/title-acquisitions","access":"actor","input":"Nothing","output":"Titles waiting, at work and finished, with the state of the service"},
+  "K02": {"command":"knowledge:acquire","route":"POST /v1/title-acquisitions","access":"actor","input":"One title or up to 24, optional time","output":"Scheduled acquisitions"},
+  "K03": {"command":"knowledge:stop","route":"POST /v1/title-acquisitions/{id}/stops","access":"actor","input":"Acquisition ID and current revision","output":"Stopped acquisition"}
 }

@@ -11,14 +11,22 @@ use RuntimeException;
 /** The checked-out catalogue is a baseline. No private records are created on read. */
 final class BundledKnowledge
 {
-    private const ROOT = __DIR__ . '/../../catalogue/knowledges';
-    private const ILLUSTRATIONS = __DIR__ . '/../../catalogue/illustrations';
     // Allow a 16 MiB reviewed rendition in base64 plus its JSON metadata.
     private const MAX_ATTACHMENT_BYTES = 23 * 1024 * 1024;
 
+    private static function root(): string
+    {
+        return InstalledCatalogue::path() . '/knowledges';
+    }
+
+    private static function pictures(): string
+    {
+        return InstalledCatalogue::path() . '/illustrations';
+    }
+
     public static function read(?array &$originals = null): array
     {
-        $paths = glob(self::ROOT . '/*.json');
+        $paths = glob(self::root() . '/*.json');
         if (!$paths) {
             throw new RuntimeException('Missing bundled knowledge.');
         }
@@ -39,7 +47,7 @@ final class BundledKnowledge
             }
             $items[$id] = $entry;
         }
-        if ($inventory !== file_get_contents(self::ROOT . '.sha256')) {
+        if ($inventory !== file_get_contents(self::root() . '.sha256')) {
             throw new RuntimeException('Incomplete or inconsistent knowledge inventory.');
         }
         foreach (self::illustrations($items) as $id => $illustration) {
@@ -56,7 +64,7 @@ final class BundledKnowledge
      */
     public static function verified(): array
     {
-        $paths = glob(self::ROOT . '/*.json');
+        $paths = glob(self::root() . '/*.json');
         if (!$paths) {
             throw new RuntimeException('Missing bundled knowledge.');
         }
@@ -66,12 +74,12 @@ final class BundledKnowledge
             $digests[$path] = hash_file('sha256', $path);
             $inventory .= $digests[$path] . '  ' . basename($path) . "\n";
         }
-        if ($inventory !== file_get_contents(self::ROOT . '.sha256')) {
+        if ($inventory !== file_get_contents(self::root() . '.sha256')) {
             throw new RuntimeException('Incomplete or inconsistent knowledge inventory.');
         }
         $items = [];
-        foreach (glob(self::ILLUSTRATIONS . '/article-*.json') ?: [] as $illustration) {
-            $path = self::ROOT . '/' . basename($illustration);
+        foreach (glob(self::pictures() . '/article-*.json') ?: [] as $illustration) {
+            $path = self::root() . '/' . basename($illustration);
             if (!isset($digests[$path])) {
                 continue;
             }
@@ -122,7 +130,7 @@ final class BundledKnowledge
 
     public static function hasIllustrationInventory(): bool
     {
-        return is_file(self::ILLUSTRATIONS . '.sha256');
+        return is_file(self::pictures() . '.sha256');
     }
 
     /** Installed media remain reviewable while a placement or its article is held. */
@@ -142,9 +150,9 @@ final class BundledKnowledge
 
     private static function illustrations(array $items): array
     {
-        $inventory = self::optionalFile(self::ILLUSTRATIONS . '.sha256', 1024 * 1024);
+        $inventory = self::optionalFile(self::pictures() . '.sha256', 1024 * 1024);
         if ($inventory === null || $inventory === '' || !str_ends_with($inventory, "\n")
-            || is_link(self::ILLUSTRATIONS)) {
+            || is_link(self::pictures())) {
             return [];
         }
         $listed = [];
@@ -160,7 +168,7 @@ final class BundledKnowledge
         }
         $illustrations = [];
         foreach (array_intersect_key($listed, $items) as $id => $digest) {
-            $bytes = self::optionalFile(self::ILLUSTRATIONS . "/$id.json", self::MAX_ATTACHMENT_BYTES);
+            $bytes = self::optionalFile(self::pictures() . "/$id.json", self::MAX_ATTACHMENT_BYTES);
             // Base64 contains no commas. Bound decoded member and item counts
             // while allowing punctuation in the bounded metadata fields.
             if ($bytes === null || substr_count($bytes, ',') > 16384 || hash('sha256', $bytes) !== $digest) {
@@ -191,8 +199,8 @@ final class BundledKnowledge
     public static function inventories(): array
     {
         return [
-            @hash_file('sha256', self::ROOT . '.sha256'),
-            self::optionalFile(self::ILLUSTRATIONS . '.sha256', 1024 * 1024),
+            @hash_file('sha256', self::root() . '.sha256'),
+            self::optionalFile(self::pictures() . '.sha256', 1024 * 1024),
         ];
     }
 
@@ -203,8 +211,8 @@ final class BundledKnowledge
             if (!isset($entry['illustration'])) {
                 continue;
             }
-            $bytes = is_link(self::ILLUSTRATIONS) ? null
-                : self::optionalFile(self::ILLUSTRATIONS . "/$id.json", self::MAX_ATTACHMENT_BYTES);
+            $bytes = is_link(self::pictures()) ? null
+                : self::optionalFile(self::pictures() . "/$id.json", self::MAX_ATTACHMENT_BYTES);
             if ($bytes === null || hash('sha256', $bytes) !== $entry['illustration']['issuedDigest']) {
                 throw new RuntimeException('Issued illustration changed during projection.');
             }

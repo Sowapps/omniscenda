@@ -66,6 +66,9 @@ def handle(ctx, data):
     if ctx.op in {"A30", "A31"}:
         from v1_origins import link_result, show
         return (show if ctx.op == "A30" else link_result)(ctx, data)
+    if ctx.op.startswith("K"):
+        from v1_titles import handle as by_title
+        return by_title(ctx, data)
     if ctx.op.startswith("T"):
         from v1_allocation import handle as allocate
         return allocate(ctx, data)

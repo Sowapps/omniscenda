@@ -48,6 +48,8 @@ if outcome in ("ok", "stop", "slow"): print("DELIVERED", sys.argv[1])
 else: sys.exit("NOT DELIVERED " + sys.argv[1] + ": " + outcome)
 """
 
+# The command is closed to the supervisor. The code it shares stays covered here.
+acquire.retired = lambda: None
 
 class Catalogue(unittest.TestCase):
     """The real programme and the real places."""
@@ -230,7 +232,7 @@ print("no answer" if share is None else json.dumps(dict(windows=[dict(minutes=30
     def driver(self, pause, *args):
         return f"""import importlib.util, pathlib, sys
 sys.path.insert(0, {str(DEV)!r})
-spec = importlib.util.spec_from_file_location("acquire", {str(DEV / "acquire.py")!r}); a = importlib.util.module_from_spec(spec); spec.loader.exec_module(a)
+spec = importlib.util.spec_from_file_location("acquire", {str(DEV / "acquire.py")!r}); a = importlib.util.module_from_spec(spec); spec.loader.exec_module(a); a.retired = lambda: None
 a.ROOT, a.HOME, a.PAUSE, a.GRACE = pathlib.Path({str(self.root)!r}), pathlib.Path({str(acquire.HOME)!r}), {pause}, 2
 sys.argv = ["acquire.py", *{list(args)!r}]; a.main()"""
 
@@ -314,6 +316,15 @@ sys.argv = ["acquire.py", *{list(args)!r}]; a.main()"""
         with (acquire.HOME / "run.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             self.assertIn("Another chain", str(self.launch("--next", "1")[0]))
+
+
+
+class Retired(unittest.TestCase):
+    def test_the_command_sends_to_os_and_starts_nothing(self):
+        for command in (["acquire.py", "--titles", "Eau"], ["acquire.py", "--resume"], ["acquire.py", "--next", "2"], ["revise.py", "Eau", "--new"], ["revise.py", "Lune"]):
+            done = sp.run([sys.executable, "-IB", str(DEV / command[0]), *command[1:]], capture_output=True, text=True, timeout=20)
+            self.assertEqual(done.returncode, 1, command)
+            self.assertIn("OS acquires knowledges itself", done.stderr)
 
 
 if __name__ == "__main__":

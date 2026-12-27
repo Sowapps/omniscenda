@@ -22,29 +22,13 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app/bin"))
+from study_run import DELIVERY, Stop, StudyRun, lock, need, private  # noqa: E402,F401
 
 MINUTES, TOKENS, GRANTED = 15, 1_500_000, 3_000_000  # The last one needs the operator's agreement each time.
-DELIVERY = 120  # Seconds kept for the checks, the layout and the two merges, measured between 40 and 60.
 CHECKS = 150    # Seconds for every reader check together.
 IMAGE = 180     # Seconds for the independent reader of an illustration. A knowledge without one needs none.
 LAYOUT = 60     # Seconds left to the layout and its proof once the reader checks have passed. It is never a reason to refuse.
-MANDATE, EXTENSION = 900, 6 * 3600  # Renew a mandate that ends within a run, for as long as a new one lasts.
-ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
-RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
 SUITES = ("wiki", "overlay-citations", "enrichment-intro", "project")
-REASONS = {"time-limit": "time limit reached", "token-limit": "token limit reached",
-           "no-progress": "the author returned the same text again", "validation-refused": "the validator refused the text"}
-
-
-class Stop(Exception):
-    """A clear reason not to deliver. The published edition stays in place."""
-
-CLIENT = ("OS_MODEL_PROVIDER", "OS_MODEL_NAME")
-
-
-def need(condition, reason):
-    if not condition:
-        raise Stop(reason)
 
 
 def run(*args, cwd=None, **options):
@@ -113,179 +97,12 @@ def planned(title):
     return programme.article(row)
 
 
-def private(path, value):
-    """Replace one owner-only record after flushing it."""
-    pending = path.with_suffix(".pending")
-    with open(os.open(pending, os.O_CREAT | os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW, 0o600), "w") as out:
-        json.dump(value, out)
-        out.flush()
-        os.fsync(out.fileno())
-    os.replace(pending, path)
-
-
-@contextmanager
-def lock(path, busy=None):
-    fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
-    with os.fdopen(fd, "a") as stream:
-        try:
-            fcntl.flock(stream, fcntl.LOCK_EX | (fcntl.LOCK_NB if busy else 0))
-        except BlockingIOError:
-            raise Stop(busy) from None
-        yield
-
-
-class Revision:
+class Revision(StudyRun):
     def __init__(self, article, started, say=print):
-        self.article, self.started, self.say = article, started, say
-        self.subject = article["id"]  # Private study identity. A first article receives another one at delivery.
-        self.folder = ROOT / "local/state/revisions" / f'{article["id"]}-r{article["revision"]}'
-        self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-        self.path = self.folder / "state.json"
-        self.state = json.loads(self.path.read_bytes()) if self.path.exists() else dict(homes=[], delivered=None)
+        super().__init__(article, started, ROOT / "local/state/revisions" / f'{article["id"]}-r{article["revision"]}', ROOT / "app/var", say)
 
-    def save(self, **fields):
-        self.state.update(fields)
-        private(self.path, self.state)
-
-    def progress(self, text):
-        self.say(f"{int(time.time() - self.started) // 60:02}:{int(time.time() - self.started) % 60:02} {text}", flush=True)
-
-    def study(self, home):
-        from v1_investigation import read_private, study_path
-        path = study_path(home, "general", dict(id=self.subject, revision=self.article["revision"]))
-        return read_private(path) if path.exists() else None
-
-    def turns(self):
-        """Every recorded turn, including replaced ones and earlier interrupted instances."""
-        for home in self.state["homes"]:
-            study = self.study(Path(home)) if Path(home).exists() else None
-            if study:
-                ledger = study.get("editorial", {})
-                yield from study["turns"]
-                for bucket in ("steps", "retired"):
-                    for step in ledger.get(bucket, []):
-                        yield from step["turns"]
-
-    def usage(self):
-        from v1_editorial import volume
-        turns = list(self.turns())
-        rows = [t.get("usage", {}) for t in turns]
-        total = sum(r.get("total_tokens") or 0 for r in rows)
-        return dict(tokens=total, fresh=total - sum(r.get("cached_input_tokens") or 0 for r in rows),
-                    unmeasured=sum(not r.get("total_tokens") for r in rows), counted=sum(map(volume, turns)))
-
-    def home(self):
-        """Resume the last instance, unless its first draft was interrupted or its mandate cannot be renewed."""
-        from v1_investigation import read_private
-        if self.state["homes"]:
-            last = Path(self.state["homes"][-1])
-            study = self.study(last) if last.exists() else None
-            # OS itself goes back to the last complete text when only its repair was interrupted.
-            kept = study and any(s.get("rejection") == "selection" for s in study.get("editorial", {}).get("retired", []))
-            lost = study and study["turns"] and study["turns"][0]["status"] != "done" and not kept
-            # A publication cut before its receipt is never replayed. Keep it for inspection and start again.
-            stuck = study and study["phase"] == "reconcile"
-            if stuck:
-                self.progress("the earlier publication was cut, a new text starts")
-            if not lost and not stuck and (study and study["phase"] == "published" or self.current_mandate(last, bool(study and study["turns"]))):
-                self.same_client(last)
-                return last
-        name = f'revise-{self.article["id"].rpartition("-")[2][:12]}-r{self.article["revision"]}-{len(self.state["homes"]) + 1}'
-        home = ROOT / "app/var" / name
-        self.save(homes=[*self.state["homes"], str(home)], clients=self.state.get("clients", {}) | {str(home): {name: os.environ.get(name) for name in CLIENT}})
-        return home
-
-    def same_client(self, home):
-        """OS freezes the client of a study and refuses to publish it with another one. Go on with the client that began it."""
-        began = self.state.get("clients", {}).get(str(home))
-        if began is None or began == {name: os.environ.get(name) for name in CLIENT}:
-            return
-        for name, value in began.items():
-            os.environ.pop(name, None)
-            if value is not None:
-                os.environ[name] = value
-        self.progress(f'goes on with {began[CLIENT[0]] or "codex"}, which began this text')
-
-    def current_mandate(self, home, written):
-        """An expired mandate does not cost a text already written. The same command extends it for the same subject and limits."""
-        from v1_investigation import private_json, read_private
-        marker = home / "commission.json"
-        if not marker.exists():
-            return True
-        record, folder = read_private(marker), home / "renewals"
-        done = sorted(folder.glob("resume-*.json"), key=lambda path: int(path.stem.rpartition("-")[2])) if folder.exists() else []
-        expires = read_private(done[-1])["expires"] if done else record["expires"]
-        now, fresh = int(time.time()), False
-        if expires < now + MANDATE:
-            if not written:
-                return False
-            folder.mkdir(mode=0o700, exist_ok=True)
-            fresh = True
-            done.append(folder / f"resume-{len(done) + 1}.json")
-            private_json(done[-1], dict(home=str(home), commission=record["commission"], approvedAt=now, previousExpires=expires, expires=now + EXTENSION))
-        if done:
-            # OS checks the original mandate and its settled work, and answers a repeated renewal with its receipt.
-            renewed = self.investigate(home, "renew", "--authorization", done[-1].stem)
-            if renewed.returncode:
-                if fresh:
-                    done[-1].unlink()
-                self.progress("mandate not renewed, a new text starts: " + renewed.stderr.strip()[-200:])
-                return False
-        return True
-
-    def investigate(self, home, action, *extra):
-        return sp.run([sys.executable, "-IB", "app/bin/investigate.py", action, "--home", str(home), "--id", self.subject,
-                       "--revision", str(self.article["revision"]), "--title", self.article["title"], "--budget", "1", *extra],
-                      cwd=ROOT, text=True, capture_output=True)
-
-    def edit(self, minutes, tokens):
-        """OS writes, reviews and validates until both opinions agree or a limit stops it."""
-        home = self.home()
-        study = self.study(home) if home.exists() else None
-        # A study already begun keeps exactly what it was asked.
-        lost = None if study and study["turns"] and "recover" not in study else self.lost()
-        if not study or study["phase"] != "published":
-            self.progress("preparing")
-            prepared = self.investigate(home, "prepare")
-            need(not prepared.returncode, "preparation refused: " + prepared.stderr.strip()[-300:])
-            if lost:
-                # The application never reads the operator workspace. The study receives its own copy.
-                private(home / "recover.json", json.loads(lost.read_bytes()))
-                lost = home / "recover.json"
-            deadline = int(self.started + minutes * 60 - DELIVERY)
-            before, stalled = None, 0
-            while True:
-                from v1_editorial import volume
-                spent = self.usage()
-                # Interrupted instances of the same revision use the same allowance.
-                allowance = tokens - (spent["counted"] - sum(map(volume, self.current(home))))
-                need(allowance > 0, "token limit reached")
-                self.progress(f'OS at work, {spent["tokens"]:,} tokens so far')
-                done = self.investigate(home, "agent", *(["--review-original"] if self.article["revision"] else []), "--editorial-budget", str(ROUNDS),
-                                        *(["--dossier", self.article["dossier"]] if "dossier" in self.article else
-                                          ["--clinical"] if self.clinical() else []), *(["--recover", str(lost)] if lost else []),
-                                        "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
-                study = self.study(home)
-                need(study, "OS refused to start: " + done.stderr.strip()[-300:])
-                if study["phase"] == "published":
-                    break
-                if "within the allowance: " in done.stderr:
-                    raise Stop(REASONS.get(done.stderr.strip().rpartition(" ")[2].strip("."), "allowance reached"))
-                reason = study.get("editorial", {}).get("reason")
-                failure = next((t.get("failure") for t in reversed(list(self.current(home))) if t["status"] == "failed"), None)
-                seen = (reason, len(list(self.current(home))))
-                stalled = stalled + 1 if seen == before else 0
-                before = seen
-                need(time.time() + 60 < deadline, "time limit reached")
-                need(reason not in REASONS, REASONS.get(reason))
-                need(study["turns"] or not done.returncode, "OS refused to start: " + done.stderr.strip()[-300:])
-                need(study["turns"] and study["turns"][0]["status"] == "done",
-                     "the first draft was interrupted" + (f" ({failure})" if failure else "") + ". Run the same command again")
-                need(stalled < 2 and (reason in RETRY or done.returncode),
-                     f"OS stopped: {reason or done.stderr.strip()[-300:] or failure}")
-        need(study["editorial"]["status"] == "completed", "both opinions are not recorded")
-        self.progress("accepted")
-        return home, study
+    def group(self):
+        return self.article.get("group") or group(self.article["id"])
 
     def lost(self):
         """Statements of earlier editions that the published one no longer holds. OS brings them back or says why not."""
@@ -306,16 +123,6 @@ class Revision:
             private(path, rows)
             self.progress(f"{len(rows)} earlier statement{'s' if len(rows) > 1 else ''} to bring back")
         return path if rows else None
-
-    def current(self, home):
-        study = self.study(home)
-        if not study:
-            return []
-        ledger = study.get("editorial", {})
-        return study["turns"] + [t for b in ("steps", "retired") for s in ledger.get(b, []) for t in s["turns"]]
-
-    def clinical(self):
-        return (self.article.get("group") or group(self.article["id"])).startswith("medecine/")
 
     def deliver(self, home, study):
         """Promote exactly the accepted edition. Nothing else may travel with it."""
@@ -524,7 +331,13 @@ def summary(revision, study):
     return "\n".join(lines)
 
 
+def retired():
+    """The operator ordered that knowledges come from the process of OS alone. See the exchange chapter."""
+    sys.exit("OS acquires knowledges itself. Ask for the title at /admin/knowledges, or with knowledge:acquire. Nothing was started.")
+
+
 def main():
+    retired()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("title")
     parser.add_argument("--group", help="Catalogue domain/topic of a clinical subject never published")

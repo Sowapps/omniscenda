@@ -46,7 +46,7 @@ final class PageEdition
         $verifyBundle = static function () use ($inventories, $illustrated): void {
             BundledKnowledge::requireUnchanged($inventories, $illustrated);
         };
-        $projection = hash('sha256', $seal . "\0" . $decisions);
+        $projection = hash('sha256', $seal . "\0" . InstalledCatalogue::seal() . "\0" . $decisions);
         $fingerprint = static fn(): string => hash('sha256', self::fingerprint($data, $lang) . $projection);
         // Use the current verified bundle for bytes, never a cached rendition.
         $issued = PageComposition::issuedFiles($illustrated, substr($lang, 0, 2));

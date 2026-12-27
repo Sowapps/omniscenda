@@ -70,6 +70,9 @@ try {
     require_once "$app/packages/php-service/src/Knowledge/LosslessJsonCodec.php";
     copy("$app/src/PrivateV1/BundledKnowledge.php", "$fixture/src/PrivateV1/BundledKnowledge.php");
     require "$fixture/src/PrivateV1/BundledKnowledge.php";
+    copy("$app/src/PrivateV1/InstalledCatalogue.php", "$fixture/src/PrivateV1/InstalledCatalogue.php");
+    require "$fixture/src/PrivateV1/InstalledCatalogue.php";
+    copy("$app/catalogue/omniscenda.json", "$catalogue/omniscenda.json");
     copy("$app/src/PrivateV1/StoragePath.php", "$fixture/app/src/PrivateV1/StoragePath.php");
     require "$fixture/app/src/PrivateV1/StoragePath.php";
     if (is_file("$app/vendor/autoload.php")) {

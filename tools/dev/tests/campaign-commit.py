@@ -394,6 +394,9 @@ publish(*args, checkpoint=checkpoint)
                      "knowledge-navigation.py", "catalogue-delivery.py"):
             path = Path(name) if name == GUARD else Path("tools/dev") / name
             self.write(path, (SOURCE / path).read_bytes())
+        for name in ("tree", "navigation", "delivery"):
+            path = Path(f"app/bin/catalogue_{name}.py")
+            self.write(path, (SOURCE / path).read_bytes())
         (self.root / OLD).unlink()
         for hook in ("pre-commit", "commit-msg"):
             (self.root / ".git/hooks" / hook).unlink()

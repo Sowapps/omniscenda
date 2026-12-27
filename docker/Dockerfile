@@ -7,7 +7,7 @@ RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         apache2 libapache2-mod-php8.5 php8.5-cli php8.5-intl php8.5-mbstring \
         php8.5-curl php8.5-zip php8.5-xml ca-certificates python3 python3-yaml python3-pil \
-        media-types curl \
+        media-types curl git openssh-client \
  && rm -rf /var/lib/apt/lists/* \
  && test ! -e /usr/bin/bwrap \
  && php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 && PHP_INT_SIZE === 8 ? 0 : 1);' \
