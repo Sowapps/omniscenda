@@ -1,0 +1,59 @@
+{
+  "texts": {
+    "d0c95c0ee69e0196e26fd6e57f5ecde5dd27baf46c06984cc9e2116ca3c0fc14": [
+      [
+        113,
+        123,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        195,
+        220,
+        "article-ea0efb8d62200fbc5ce73187"
+      ]
+    ],
+    "fd3701339ae34dc70608711836e8871cd11a68119334c4f86b9b6f20b5a03714": [
+      [
+        647,
+        658,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        737,
+        752,
+        "article-8d6ffd6b86345845738a85a5"
+      ]
+    ],
+    "e967cc43e876509a67fc7b5815d7719be5ebbe60b3fd6ffe94331d5aa82e6846": [
+      [
+        941,
+        947,
+        "article-c017196467a7d3c37d207199"
+      ]
+    ]
+  },
+  "refused": {
+    "fd3701339ae34dc70608711836e8871cd11a68119334c4f86b9b6f20b5a03714": [
+      [
+        359,
+        376,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        777,
+        782,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Machine virtuelle",
+    "proper": false,
+    "forms": [
+      "Machine virtuelle",
+      "Machines virtuelles",
+      "VM",
+      "virtual machine"
+    ]
+  }
+}
