@@ -72,6 +72,7 @@ def main():
                 print('Gave up:', reason, file=sys.stderr)
                 return 75
             time.sleep(1)
+        time.sleep(1)  # What belonged to a work that was just killed looks for its owner five times a second, and ends first.
         while reason := obstacle():
             if time.monotonic() >= limit:
                 print('Gave up:', reason, file=sys.stderr)
