@@ -351,6 +351,7 @@ class Connector(unittest.TestCase):
                                          paragraphs=[(f"p{i}","word "*300) for i in range(30)])
         desk=research.ResearchDesk(study)
         cited={f"PMC1-{i}":["p","t"] for i in range(20)}
+        self.assertEqual(research.CITED,65_536)  # The limit of a publication. A cited passage never stops before its reader.
         desk.assign({"PMC1":dict(url="u",passages=cited)})
         row,=json.loads(desk.supplement.partition("\n[")[2].join(("[","")))
         self.assertLessEqual(set(cited),set(row["passages"]))
@@ -490,7 +491,7 @@ class Agent(fixture["StudyFixture"]):
 
     def judged(self, study, asked, refuse, clinical, program):
         """One reader, a second for a clinical text, then a program that always gives the same answer."""
-        from v1_editorial import approvals, manuscript, validation
+        from v1_editorial import approvals, manuscript, received, touched, validation
         rounds = [0, 1] if refuse else [0, 0] if program else [0]
         self.assertEqual(sorted(asked), sorted((role, n) for role in (("reviewer", "validator") if clinical else ("reviewer",)) for n in rounds))
         state = study.state
@@ -502,6 +503,25 @@ class Agent(fixture["StudyFixture"]):
         self.assertEqual((first, first["decision"]), (ledger["validation"], "approve"))
         self.assertEqual(set(first["results"]), {f"P{n}" for n in range(1, 10)})
         self.assertIn("P1 à P9", approvals(state, view)["validator"]["reasons"][0])
+        if (refuse or program) and not clinical:
+            # The judgment of the part that nobody changed comes from its own reading.
+            self.assertEqual(approvals(state, view)["reviewer"]["reasons"], ["Verified.", "Verified once."])
+            last = ledger["steps"][-1]
+            with patch.dict(last, touched=["lead", "section1"]), self.assertRaisesRegex(Problem, "Changed scope"):
+                validation(state, view)
+            # A part left without a judgment, or whose passage changed on its page, is judged again although its text is the same.
+            self.assertEqual(touched(state, view), (last["touched"], last["attached"]))
+            whole = (["lead", "section1"], [research.key(doc) for doc in view["agentDocuments"]])
+            with patch("v1_editorial.judgments", return_value={None:"Verified."}):
+                self.assertEqual(touched(state, view), whole)
+            with patch("v1_editorial.proofs", side_effect=lambda text: {ref:text["turns"][0]["reply"]["lead"]["text"] for doc in text["agentDocuments"] for ref in doc["passages"]}):
+                self.assertEqual(touched(state, view), whole)
+            self.assertEqual(len({step["promptVersion"] for step in ledger["steps"]}), 1)
+            self.assertTrue(received(state, last, view))
+            # Neither its own passages nor those of the earlier reading can be missing.
+            for step in (last, next(s for s in ledger["steps"] if s["role"] == "reviewer")):
+                with patch.dict(step, agentReads={}):
+                    self.assertFalse(received(state, last, view))
         # The text cannot change after its validation, nor the validation without its text.
         with patch.dict(ledger["validation"], decision="refuse"), self.assertRaises(Problem):
             approvals(state, view)
@@ -561,13 +581,18 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual("R10" in rules,clinical)
                 self.assertEqual("R8" in rules,bool(revision))
                 self.assertEqual(set(data["rules"]),set(rules))
+                # Only the changed introduction and its work come back. A clinical text is read whole again.
+                again=(role,len(data["checklist"])) in asked or bool(data["checklist"])
+                self.assertEqual(data.get("touched"),["lead"] if again and not clinical else None)
+                self.assertEqual((len(data["sources"]),set(answers["parts"]["properties"])),(1,{"lead"}) if again and not clinical else (2,{"lead","section1"}))
+                self.assertEqual(len(data["article"]["sections"]),1)
                 broken=refuse and not data["checklist"] and role=="reviewer"
                 asked.append((role,len(data["checklist"])))
                 self.assertEqual(data.get("answers"),dict(request1=dict(outcome="done",explanation="Introduction.")) if data["checklist"] else None)
                 self.assertNotIn("os_check",[spec["name"] for spec in research.specs])
                 reply=dict(rules={k:dict(respected="no" if broken and k=="R3" else "yes",reason="Vérifié.") for k in rules},
                            **(dict(earlier={k:"resolved" for k in data["checklist"]}) if data["checklist"] else {}),
-                           parts={"lead":"Verified.","section1":"Verified."},sources={name:"Verified." for name in data["sources"]},
+                           parts={name:"Verified." if name=="lead" else "Verified once." for name in answers["parts"]["properties"]},sources={name:"Verified." for name in data["sources"]},
                            coverage="Sufficient.",limits=[],followup=[],
                            corrections=[dict(rule="R3",place="lead",request="Préciser le lieu.")] if broken else [])
                 self.assertTrue(adapter._matches(reply,schema))
@@ -579,8 +604,10 @@ class Agent(fixture["StudyFixture"]):
         def cycle_turn(prompt,schema,*args,**kwargs):
             if "removed" not in schema["properties"]:
                 return opinion(prompt,schema,*args,**kwargs)
-            data,_=split(prompt)
+            data,opened=split(prompt)
             self.assertEqual(data.get("recover"),recover)
+            # A defect found by the program gets every work, a request gets those of its part.
+            self.assertEqual((len(opened),len(data["sources"])),(1 if refuse and not clinical else 2,2))
             self.assertEqual(data["checklist"],["R3 · lead : Préciser le lieu."] if refuse else [])
             # The author reads the rules word for word, and the one the validator found broken.
             self.assertEqual(data["rules"]["R3"],v1_rules.READING["R3"])

@@ -6,6 +6,7 @@ This directory contains outstanding design work. Its examples are candidate cont
 |---|---|---|
 | Transfer project supervision | [Continuity and recovery](succession.md) | Reconstruct the project from a clean clone, rehearse a reversible handover and reject competing, stale or unapproved transitions. |
 | Exchange knowledges without the code | [Exchange between instances](exchange.md) | Two versions of the application create, send and receive on one branch, with nothing lost, every page open and no code changed. |
+| Write for less | [Cost](cost.md) | A new knowledge costs under 250,000 tokens on average, with the same rules, length and sources. |
 | Tell homonyms apart | [Homonyms](homonyms.md) | Every text treats the subject that was asked, and two subjects with one name have each their knowledge. |
 | Link and complete knowledges | [Links and completion](links.md) | A reader goes from one knowledge to another, no word changes, and a completed knowledge loses nothing. |
 | Find precise facts in context | [Reader and page evolution](reader.md) | Compare multilingual search, detail, parent and export against the same edition. |
