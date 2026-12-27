@@ -1,9 +1,20 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "57ac2da20bb07262b4f5f4a371a8518c821f528553a2c36b2c163b981880ef83": [
+      [
+        1014,
+        1022,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ]
+  },
   "names": {
     "title": "Mole",
+    "proper": false,
     "forms": [
+      "Mole",
+      "moles",
       "mol"
     ]
   }
