@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Principe de nutrition humaine désignant la répartition des aliments, en quantité et en variété, qui couvre les besoins du corps.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "equilibre-alimentaire",
+  "filename": "article-14d52c3ad62f5755e6b3d07d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "575f51b51beab6f5233cd5b34795f59058ca12a210d142fcf5287496061b44be",
+    "layout.json": "c127618281af27e1e2772c5ac45f30bf13ad1220eb6a250e34ac8aea925d73f0",
+    "links.json": "0945b7234335b13c663ea1d78e3f71ce42db14f0fd8b9c36486a71f5102e4329",
+    "record.json": "f90f227d00cdc6dadbde812340175541d8794f0b4baa1969ee8c2d6b8a2502ff"
+  }
+}

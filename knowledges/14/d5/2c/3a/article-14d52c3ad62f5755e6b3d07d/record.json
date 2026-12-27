@@ -1,0 +1,246 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-14d52c3ad62f5755e6b3d07d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’équilibre alimentaire est le principe de nutrition humaine selon lequel les aliments consommés doivent être répartis, en quantité et en variété, de façon à couvrir les besoins du corps. Il repose sur un constat : un seul aliment ne peut pas fournir tous les nutriments nécessaires à une santé optimale. L’Organisation mondiale de la santé (OMS) et l’Organisation des Nations unies pour l’alimentation et l’agriculture (FAO) l’intègrent dans une notion plus large, l’alimentation saine, qu’elles décrivent comme adéquate, équilibrée, diversifiée et modérée. Il n’existe pas de menu universel : selon l’OMS, la composition exacte varie avec l’âge, le sexe, le mode de vie, l’activité physique, la culture et les aliments disponibles. L’enjeu est double : prévenir les carences et réduire le risque de certaines maladies chroniques.",
+  "leadRefs": [
+    "source-563bccbf94aecdd8fc903c33",
+    "source-21d8accd130fa8f5da48362d",
+    "source-45eedc1f7c82d6f4e961a3be",
+    "source-5efcbddcf8bedee91990ec41"
+  ],
+  "policy": {
+    "attribution": "Équilibre alimentaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les nutriments et leurs rôles",
+      "refs": [
+        "source-5efcbddcf8bedee91990ec41",
+        "source-45eedc1f7c82d6f4e961a3be",
+        "source-669e47c430223d30faba85ca",
+        "source-c01b515895f56519a38372e4",
+        "source-65dd0b79c5f8e9118ca03b8e"
+      ],
+      "text": "Les aliments apportent de l’énergie et des nutriments, c’est-à-dire des substances que le corps utilise pour fonctionner et se construire. Trois familles, les glucides, les lipides et les protéines, fournissent l’essentiel de l’énergie. Sauf mention contraire, les repères qui suivent proviennent d’une fiche d’information de l’OMS. Les parts sont exprimées en pourcentage de l’énergie totale de la journée.\n\nLes glucides sont la première source d’énergie. Pour la plupart des gens, l’OMS situe leur part à environ 45 à 75 %, en privilégiant des sources variées et peu raffinées. Elle précise que des régimes pauvres en glucides servent aussi à traiter certaines affections, ce qui relève d’un autre cadre que celui de la population générale.\n\nLes lipides, ou graisses, sont nécessaires au bon fonctionnement des cellules. Deux acides gras, l’acide linoléique et l’acide alpha-linolénique, ne peuvent venir que de l’alimentation. Chez l’adulte, la fiche retient un minimum de 15 % de l’énergie sous forme de lipides. Dans la mise à jour de ses lignes directrices sur les graisses, l’OMS recommande que les lipides ne dépassent pas 30 % chez l’adulte ; sa fiche n’exclut toutefois pas un niveau supérieur.\n\nLa qualité des graisses compte aussi. À partir de 2 ans, les mêmes lignes directrices recommandent surtout des acides gras insaturés, présents par exemple dans les huiles de soja ou de maïs. Les acides gras saturés, que contiennent notamment la viande grasse, les produits laitiers, le beurre et l’huile de palme, ne devraient pas dépasser 10 % de l’énergie totale. Le plafond est de 1 % pour les acides gras trans, présents dans des produits frits, cuits au four ou préemballés, ainsi que dans la viande et le lait des ruminants. Les graisses que l’OMS juge défavorables à la santé sont surtout ces acides gras saturés et trans.\n\nLes protéines entrent dans la structure du corps, notamment des muscles, et dans la composition d’hormones et d’enzymes. Une part de 10 à 15 % suffit généralement aux besoins des adultes, d’après la fiche. Cela représente environ 50 à 75 grammes par jour pour une personne de poids normal qui consomme autour de 2000 calories (kilocalories).\n\nLes vitamines et les minéraux, appelés micronutriments, sont indispensables en petites quantités. L’OMS en compte une trentaine, dont 13 vitamines. Les fibres, présentes par exemple dans les fruits, les légumes, les céréales et les légumineuses, complètent cet ensemble. L’OMS fixe comme objectif au moins 25 grammes de fibres naturellement présentes dans les aliments par jour à partir de 10 ans environ, et des quantités moindres chez les enfants plus jeunes."
+    },
+    {
+      "heading": "Variété et modération",
+      "refs": [
+        "source-45eedc1f7c82d6f4e961a3be",
+        "source-563bccbf94aecdd8fc903c33",
+        "source-c01b515895f56519a38372e4",
+        "source-0ba8cc1e5921e7223c80621d"
+      ],
+      "text": "La variété s’entend de deux façons : consommer des aliments de plusieurs groupes et varier les aliments à l’intérieur d’un même groupe. L’OMS cite les fruits, les légumes, les légumineuses, les céréales complètes et des sources maigres de protéines. Elle associe une alimentation diversifiée à une plus grande probabilité de couvrir les besoins en vitamines et en minéraux, ainsi qu’à un risque plus faible de maladies chroniques liées à l’alimentation. Elle ajoute que, pour beaucoup d’adultes, une place plus grande des protéines végétales peut être bénéfique, surtout lorsqu’elles remplacent de la viande rouge. Dans ses lignes directrices sur les glucides, elle recommande au moins 400 grammes de légumes et de fruits par jour chez l’adulte.\n\nManger varié ne garantit pourtant pas l’équilibre. Une étude publiée en 2020 dans la revue Nutrients rappelle qu’une alimentation diversifiée peut aussi comporter davantage de sucres ajoutés, de graisses saturées et de sodium, le composant du sel mis en cause dans l’élévation de la pression artérielle. C’est pourquoi la modération complète la variété. L’OMS préconise de limiter les aliments riches en graisses défavorables à la santé, en sel et en sucres libres. Ces derniers sont les sucres ajoutés aux aliments et aux boissons, ainsi que ceux naturellement présents dans le miel, les sirops et les jus de fruits. Les sucres des fruits et légumes frais et ceux du lait n’en font pas partie.\n\nL’OMS recommande que les sucres libres représentent moins de 10 % de l’énergie totale chez l’adulte et l’enfant. Ce plafond, avancé dès 1989 par un de ses groupes d’étude, a été repris depuis dans une ligne directrice. Celle-ci propose aussi de descendre sous 5 %, mais sous forme de recommandation conditionnelle, en raison de la nature des études disponibles. L’organisation a également publié des recommandations sur la réduction du sel, dont le plafond chiffré n’est pas détaillé ici.\n\nLes aliments très transformés, souvent riches en sel, en sucres ou en graisses défavorables, posent une question voisine. L’OMS indique que les alimentations qui en contiennent beaucoup sont associées à des effets néfastes. Une association ne suffit pas, à elle seule, à prouver une relation de cause à effet."
+    },
+    {
+      "heading": "Les conséquences d’un déséquilibre",
+      "refs": [
+        "source-45eedc1f7c82d6f4e961a3be",
+        "source-563bccbf94aecdd8fc903c33",
+        "source-669e47c430223d30faba85ca"
+      ],
+      "text": "Un déséquilibre peut tenir à un manque, à un excès ou aux deux à la fois. Du côté des manques, l’OMS cite l’anémie, c’est-à-dire une insuffisance de l’hémoglobine qui transporte l’oxygène dans le sang, le scorbut, dû au manque de vitamine C, des troubles cognitifs et des malformations du tube neural, l’ébauche du système nerveux de l’embryon. Elle estime que, dans le monde, plus de la moitié des enfants de moins de cinq ans et plus des deux tiers des femmes en âge de procréer et non enceintes manquent d’au moins un micronutriment majeur, le plus souvent le fer, le zinc, la vitamine A ou les folates, des vitamines du groupe B.\n\nDu côté des excès, un apport élevé en sodium est associé à une hausse de la pression artérielle, qui peut conduire à des maladies cardiovasculaires. Le potassium peut atténuer cet effet sur la pression artérielle.\n\nL’excès peut aussi porter sur l’énergie. L’étude parue en 2020 dans Nutrients rappelle qu’une alimentation, même diversifiée, peut comporter davantage d’aliments très énergétiques. Elle pourrait ainsi conduire, chez l’adulte, à une prise de poids néfaste et à des maladies chroniques. L’équilibre entre l’énergie apportée par les aliments et celle que le corps dépense n’est pas détaillé ici.\n\nUne analyse de la charge mondiale de morbidité, publiée en 2019 dans The Lancet, a étudié 15 facteurs alimentaires dans 195 pays. Elle attribue aux risques alimentaires 11 millions de décès en 2017, avec un intervalle d’incertitude de 10 à 12 millions. Les trois premiers facteurs étaient l’excès de sodium (3 millions de décès, intervalle de 1 à 5), le manque de céréales complètes (3 millions, de 2 à 4) et le manque de fruits (2 millions, de 1 à 4). Deux de ces trois facteurs sont donc des insuffisances, et non des excès.\n\nCes nombres sont des estimations issues d’un modèle, et non un décompte de décès individuels. Les auteurs signalent que leurs données de consommation provenaient de sources de nature différente et manquaient pour certains pays. Ces résultats décrivent des populations : ils ne permettent pas de prédire la santé d’une personne à partir de son assiette."
+    },
+    {
+      "heading": "Comment évaluer une alimentation",
+      "refs": [
+        "source-563bccbf94aecdd8fc903c33"
+      ],
+      "text": "Pour étudier l’alimentation d’une population, les chercheurs peuvent recourir au rappel de 24 heures : un enquêteur fait décrire tout ce qui a été mangé et bu la veille, puis les quantités sont converties en énergie et en nutriments.\n\nDes indicateurs plus simples existent. La FAO a mis au point en 2016 la diversité alimentaire minimale des femmes en âge de procréer. Les aliments y sont classés en dix groupes : féculents ; viandes, volailles et poissons ; légumes à feuilles vert foncé ; autres fruits et légumes riches en vitamine A ; autres légumes ; autres fruits ; légumineuses ; produits laitiers ; œufs ; noix et graines. Le seuil est atteint lorsque les aliments consommés appartiennent à au moins cinq de ces dix groupes. Il sert à comparer des populations, non à établir un diagnostic individuel.\n\nL’étude parue en 2020 dans Nutrients a appliqué cet outil à 3704 femmes en âge de procréer de huit pays d’Amérique latine. Un groupe y comptait à partir de 15 grammes consommés dans la journée. Le score moyen était de 4,72 sur 10, et 57,7 % des participantes atteignaient le seuil. Celles qui l’atteignaient avaient des apports plus élevés pour la plupart des micronutriments. Elles déclaraient aussi consommer moins de viandes rouges et transformées et moins de boissons sucrées. Dans cette enquête, la diversité allait donc de pair avec une alimentation globalement plus saine, ce qui ne prouve pas que l’une cause l’autre. Même chez ces femmes à l’alimentation diversifiée, les apports en vitamines D et E restaient inférieurs aux besoins moyens estimés.\n\nL’enquête a ses limites. Elle ne portait que sur des populations urbaines, et le score reposait sur une seule journée, qui peut ne pas refléter les habitudes. Un tel indicateur renseigne surtout sur la couverture probable des besoins en micronutriments, moins sur les excès."
+    },
+    {
+      "heading": "Des repères qui évoluent : l’exemple français",
+      "refs": [
+        "source-792be56ab6f7a1d08cdd0ef8",
+        "source-efaef52bd17e1a95e6314e18"
+      ],
+      "text": "Les autorités sanitaires traduisent les connaissances sur les nutriments en conseils portant sur les aliments. En France, les premiers « repères nutritionnels » datent de 2001. Santé publique France, l’agence nationale de santé publique, a ensuite présenté de nouvelles recommandations pour les adultes, diffusées par une campagne en 2019.\n\nElles sont réparties en trois groupes : « Augmenter », « Aller vers » et « Réduire ». L’agence a voulu donner de grandes orientations plutôt que des objectifs chiffrés, jugés plus contraignants par le grand public. Ces recommandations accordent une place nouvelle aux légumes secs, comme les lentilles, aux fruits à coque non salés et aux féculents complets. Elles prennent aussi en compte l’environnement et s’appuient sur le Nutri-Score, un étiquetage nutritionnel simplifié développé en 2017 pour aider à choisir parmi les produits transformés. L’activité physique et la réduction du temps passé assis y sont associées à l’alimentation.\n\nCe travail fait suite à des avis de l’Agence nationale de sécurité sanitaire de l’alimentation, de l’environnement et du travail (Anses) et du Haut Conseil de la santé publique. Les valeurs de référence chiffrées de l’Anses ne sont pas détaillées ici et peuvent différer de celles de l’OMS.\n\nConnaître un repère ne signifie pas l’appliquer. Un article paru en 2025 dans le Bulletin épidémiologique hebdomadaire a exploité une enquête téléphonique de 2021, menée en France hexagonale. Parmi 4 542 adultes de 18 à 75 ans, 71,0 % connaissaient la recommandation sur les fruits et légumes et 77,7 % celle sur les légumes secs. Les auteurs jugent pourtant la consommation de fibres très insuffisante dans le pays."
+    },
+    {
+      "heading": "Le coût et l’environnement alimentaire",
+      "refs": [
+        "source-5efcbddcf8bedee91990ec41",
+        "source-45eedc1f7c82d6f4e961a3be",
+        "source-21d8accd130fa8f5da48362d"
+      ],
+      "text": "L’équilibre alimentaire ne dépend pas seulement de choix individuels. L’OMS mentionne le revenu, les prix, les préférences, les traditions culturelles et les conditions géographiques et environnementales. Elle relie aussi l’évolution des habitudes à l’urbanisation rapide, aux changements de mode de vie et à la transformation de la production alimentaire.\n\nLe prix peut constituer un obstacle. Dans un communiqué présentant l’édition 2026 du rapport sur l’état de la sécurité alimentaire et de la nutrition dans le monde, la FAO estime que 2,69 milliards de personnes, soit 32,7 % de la population mondiale, n’avaient pas les moyens d’une alimentation saine en 2025. Elles étaient 2,97 milliards en 2021. Ce recul mondial masque des écarts : en Afrique, la situation s’est dégradée et 66,6 % de la population était concernée en 2025.\n\nLe coût moyen de cette alimentation atteignait 4,28 dollars par personne et par jour en 2025, en parité de pouvoir d’achat, une unité qui corrige les différences de prix entre pays. Il s’agit de la dépense minimale pour se procurer des aliments disponibles localement qui couvrent les besoins en énergie et la plupart des besoins en nutriments. Les produits d’origine animale, les fruits et les légumes en forment la plus grande part, tandis que les féculents de base y contribuent relativement peu.\n\nLes réponses envisagées sont donc aussi collectives. Le directeur général de l’OMS cite dans ce communiqué l’étiquetage sur la face avant des emballages, la taxation de produits défavorables à la santé, la promotion de l’allaitement et la protection des enfants contre certaines formes de publicité. La FAO évoque des investissements dans la recherche, l’irrigation et la chaîne du froid."
+    },
+    {
+      "heading": "Ce qui reste incertain",
+      "refs": [
+        "source-563bccbf94aecdd8fc903c33",
+        "source-669e47c430223d30faba85ca",
+        "source-5efcbddcf8bedee91990ec41",
+        "source-45eedc1f7c82d6f4e961a3be"
+      ],
+      "text": "Les grands principes sont stables, mais plusieurs points restent difficiles à mesurer. Le premier est la consommation réelle : l’étude latino-américaine de 2020 souligne que le recueil des apports alimentaires comporte toujours un biais, en particulier lorsqu’il repose sur une seule journée.\n\nLe deuxième est le niveau optimal de certains apports. L’analyse mondiale publiée en 2019 signalait une incertitude pour le sodium. Le niveau associé à la pression artérielle la plus basse dans des essais randomisés, où les participants sont répartis par tirage au sort, était plus faible que celui associé au risque cardiovasculaire le plus bas dans des études d’observation. Cette divergence porte sur le niveau idéal. Elle ne remet pas en cause le constat, dressé par la même analyse, qu’un apport élevé figure parmi les principaux risques alimentaires.\n\nLe troisième est la portée des repères. Une valeur établie pour une population adulte ne décrit pas les besoins de chacun, et l’OMS prévoit des éléments particuliers pour les nourrissons et les enfants."
+    }
+  ],
+  "slug": "article-14d52c3ad62f5755e6b3d07d",
+  "sources": [
+    {
+      "edition": "PMC7400493 · 2026-12-27 · 01cf0580acf56376950ca33db3e502ae16b8b7057c611d975ab813f39269a2e4",
+      "id": "source-563bccbf94aecdd8fc903c33",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7400493.1/PMC7400493.1.xml",
+      "policy": {
+        "attribution": "Dietary Diversity and Micronutrients Adequacy in Women of Childbearing Age: Results from ELANS Study · PMC7400493 · 2026-12-27 · 01cf0580acf56376950ca33db3e502ae16b8b7057c611d975ab813f39269a2e4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dietary Diversity and Micronutrients Adequacy in Women of Childbearing Age: Results from ELANS Study · PMC7400493 · 2026-12-27 · 01cf0580acf56376950ca33db3e502ae16b8b7057c611d975ab813f39269a2e4",
+      "url": ""
+    },
+    {
+      "edition": "web-4e639270fe4a4914 · 2026-12-27 · 1f8c3e1b27e0729e018723b8f4ca594d285a96170db35d77cc489059d7d5fc4b",
+      "id": "source-21d8accd130fa8f5da48362d",
+      "locator": "https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en",
+      "policy": {
+        "attribution": "UN report: Global hunger levels ease for third consecutive year as regional disparities persist · web-4e639270fe4a4914 · 2026-12-27 · 1f8c3e1b27e0729e018723b8f4ca594d285a96170db35d77cc489059d7d5fc4b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "UN report: Global hunger levels ease for third consecutive year as regional disparities persist · web-4e639270fe4a4914 · 2026-12-27 · 1f8c3e1b27e0729e018723b8f4ca594d285a96170db35d77cc489059d7d5fc4b",
+      "url": ""
+    },
+    {
+      "edition": "web-6288d382709d1a19 · 2026-12-27 · d50c197696ce47cbef2652010bc62edb929f2bfa4f6e31c63f701af32d2241ce",
+      "id": "source-45eedc1f7c82d6f4e961a3be",
+      "locator": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet",
+      "policy": {
+        "attribution": "Healthy diet · web-6288d382709d1a19 · 2026-12-27 · d50c197696ce47cbef2652010bc62edb929f2bfa4f6e31c63f701af32d2241ce",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Healthy diet · web-6288d382709d1a19 · 2026-12-27 · d50c197696ce47cbef2652010bc62edb929f2bfa4f6e31c63f701af32d2241ce",
+      "url": ""
+    },
+    {
+      "edition": "web-b835c31d05c2fdc1 · 2026-12-27 · 00b160a645c0553ef32a09ebf249e2120a7ee246b5d7df9f10305610300a29a6",
+      "id": "source-5efcbddcf8bedee91990ec41",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "policy": {
+        "attribution": "Healthy diet · web-b835c31d05c2fdc1 · 2026-12-27 · 00b160a645c0553ef32a09ebf249e2120a7ee246b5d7df9f10305610300a29a6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Healthy diet · web-b835c31d05c2fdc1 · 2026-12-27 · 00b160a645c0553ef32a09ebf249e2120a7ee246b5d7df9f10305610300a29a6",
+      "url": ""
+    },
+    {
+      "edition": "PMC6899507 · 2026-12-27 · 7c1cf7c6c00296442b5d9e2fb8ad8410fa9dada6bd658574699d49e2527682de",
+      "id": "source-669e47c430223d30faba85ca",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6899507.1/PMC6899507.1.xml",
+      "policy": {
+        "attribution": "Health effects of dietary risks in 195 countries, 1990–2017: a systematic analysis for the Global Burden of Disease Study 2017 · PMC6899507 · 2026-12-27 · 7c1cf7c6c00296442b5d9e2fb8ad8410fa9dada6bd658574699d49e2527682de",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Health effects of dietary risks in 195 countries, 1990–2017: a systematic analysis for the Global Burden of Disease Study 2017 · PMC6899507 · 2026-12-27 · 7c1cf7c6c00296442b5d9e2fb8ad8410fa9dada6bd658574699d49e2527682de",
+      "url": ""
+    },
+    {
+      "edition": "web-5719850df7c1453e · 2026-12-27 · ef0322551538ba7070520320056f877df651af633e0ddaa8f87f97cafc5ff234",
+      "id": "source-c01b515895f56519a38372e4",
+      "locator": "https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates",
+      "policy": {
+        "attribution": "WHO updates guidelines on fats and carbohydrates · web-5719850df7c1453e · 2026-12-27 · ef0322551538ba7070520320056f877df651af633e0ddaa8f87f97cafc5ff234",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WHO updates guidelines on fats and carbohydrates · web-5719850df7c1453e · 2026-12-27 · ef0322551538ba7070520320056f877df651af633e0ddaa8f87f97cafc5ff234",
+      "url": ""
+    },
+    {
+      "edition": "web-c152081e972e7a99 · 2026-12-27 · b4b31603b63ee468ecf01ce755847fc7221960bfd34e6eef8f31a5b427552e72",
+      "id": "source-65dd0b79c5f8e9118ca03b8e",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
+      "policy": {
+        "attribution": "Sodium reduction · web-c152081e972e7a99 · 2026-12-27 · b4b31603b63ee468ecf01ce755847fc7221960bfd34e6eef8f31a5b427552e72",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sodium reduction · web-c152081e972e7a99 · 2026-12-27 · b4b31603b63ee468ecf01ce755847fc7221960bfd34e6eef8f31a5b427552e72",
+      "url": ""
+    },
+    {
+      "edition": "web-0e82fee12e126e56 · 2026-12-27 · 960281ad0b8c77064bcd5fdd721ed8029a12d3814dd10c1aecb0300a54a1611f",
+      "id": "source-0ba8cc1e5921e7223c80621d",
+      "locator": "https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+      "policy": {
+        "attribution": "WHO calls on countries to reduce sugars intake among adults and children · web-0e82fee12e126e56 · 2026-12-27 · 960281ad0b8c77064bcd5fdd721ed8029a12d3814dd10c1aecb0300a54a1611f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WHO calls on countries to reduce sugars intake among adults and children · web-0e82fee12e126e56 · 2026-12-27 · 960281ad0b8c77064bcd5fdd721ed8029a12d3814dd10c1aecb0300a54a1611f",
+      "url": ""
+    },
+    {
+      "edition": "web-70768a2e7eb15991 · 2026-12-27 · 12ce74b2e62e17340fa573f45bb9d69fdd9993e351f0b3657b1914b47f126211",
+      "id": "source-792be56ab6f7a1d08cdd0ef8",
+      "locator": "https://www.santepubliquefrance.fr/presse/sante-publique-france-presente-les-nouvelles-recommandations-sur-lalimentation-lactivite",
+      "policy": {
+        "attribution": "Santé publique France présente les nouvelles recommandations sur l'alimentation, l'activité physique et la sédentarité | Santé publique France · web-70768a2e7eb15991 · 2026-12-27 · 12ce74b2e62e17340fa573f45bb9d69fdd9993e351f0b3657b1914b47f126211",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Santé publique France présente les nouvelles recommandations sur l'alimentation, l'activité physique et la sédentarité | Santé publique France · web-70768a2e7eb15991 · 2026-12-27 · 12ce74b2e62e17340fa573f45bb9d69fdd9993e351f0b3657b1914b47f126211",
+      "url": ""
+    },
+    {
+      "edition": "web-9b5ccd1b498052a9 · 2026-12-27 · d2949f48a19c2cfef108aab73ffc1fa22f49769b35bc8e0b8a6ffeb84bafe5c1",
+      "id": "source-efaef52bd17e1a95e6314e18",
+      "locator": "https://www.santepubliquefrance.fr/nutrition-et-activite-physique/article/connaissance-de-deux-nouvelles-recommandations-relatives-aux-legumes-secs-et-produits-cerealiers",
+      "policy": {
+        "attribution": "Connaissance de deux nouvelles recommandations relatives aux légumes secs et produits céréaliers complets par les adultes : résultats du Baromètre de Santé publique France 2021 | Santé publique France · web-9b5ccd1b498052a9 · 2026-12-27 · d2949f48a19c2cfef108aab73ffc1fa22f49769b35bc8e0b8a6ffeb84bafe5c1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Connaissance de deux nouvelles recommandations relatives aux légumes secs et produits céréaliers complets par les adultes : résultats du Baromètre de Santé publique France 2021 | Santé publique France · web-9b5ccd1b498052a9 · 2026-12-27 · d2949f48a19c2cfef108aab73ffc1fa22f49769b35bc8e0b8a6ffeb84bafe5c1",
+      "url": ""
+    }
+  ],
+  "title": "Équilibre alimentaire",
+  "type": "Article"
+}
