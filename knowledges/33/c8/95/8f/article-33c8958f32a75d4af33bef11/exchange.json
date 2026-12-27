@@ -1,0 +1,21 @@
+{
+  "clinical": false,
+  "meaning": "Mourèze est une commune française du département de l'Hérault, en région Occitanie, dont le village s'étend au pied d'un cirque de rochers dolomitiques.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/villes",
+  "alias": "moureze",
+  "filename": "article-33c8958f32a75d4af33bef11.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "64fb7b7b665d75f120336890c13fdeea21e3160a21289562b36830308b8f905c",
+    "layout.json": "3eb7590562cd55d0d8a0b56e256af863624276860aa5f89723e83cc8305e81e8",
+    "record.json": "095a2461231ab78c1f41416760db30943937b396c01818581e66535cd6f94dd4"
+  }
+}
