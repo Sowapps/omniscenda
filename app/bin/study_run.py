@@ -11,6 +11,7 @@ from pathlib import Path
 import signal
 import subprocess as sp
 import sys
+import threading
 import time
 
 BIN = Path(__file__).resolve().parent
@@ -57,6 +58,7 @@ def lock(path, busy=None):
 
 
 OURS = set()    # Commands that this process follows. Each one is closed on its own.
+LAUNCH = threading.Lock()  # Held while a command starts, and while what another one left behind is looked for.
 
 
 def adopt():
@@ -116,9 +118,10 @@ def end(process, grace):
         process.kill()
     process.wait()
     # Those whose parent died first were adopted here. Nothing older than the command is touched, nor another command that is followed.
-    for pid, start in children(os.getpid()).items():
-        if since is not None and int(start) >= since and pid not in OURS:
-            known |= {pid: start} | descendants(pid)
+    with LAUNCH:
+        for pid, start in children(os.getpid()).items():
+            if since is not None and int(start) >= since and pid not in OURS:
+                known |= {pid: start} | descendants(pid)
     for pid, started in known.items():
         try:
             if Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[19] == started:

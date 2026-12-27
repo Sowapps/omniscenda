@@ -88,6 +88,15 @@ class Links(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertEqual(linked("Mercure tourne.", "tourne")[0], [])
 
+    def test_a_word_already_linked_is_settled_and_never_paid_again(self):
+        dossiers = library("Le World Wide Web Consortium veille.")
+        text = "Le World Wide Web Consortium veille."
+        linker = knowledge_links.Linker(dossiers, Model(), lambda text: None)
+        linker.learn(20)
+        linker.found[key(99)]["texts"] = {links.digest(text): [[3, 17, key(4)]]}
+        self.assertEqual(linker.run(40)["left"], 0)
+        self.assertEqual([row[2] for row in linker.found[key(99)]["texts"][links.digest(text)]], [key(4)])
+
     def test_a_target_opens_once_in_a_knowledge_and_never_from_itself(self):
         found, _, _ = linked("Mars est là. Mars encore. Ce Lecteur lit.", more=("Mars toujours.",))
         self.assertEqual(found, [("Mars", "Mars")])

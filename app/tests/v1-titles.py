@@ -438,6 +438,32 @@ class Titles(unittest.TestCase):
             study_run.OURS.clear()
             study_run.end(second, 1)
 
+    def test_a_command_is_followed_from_its_first_instant(self):
+        import study_run
+        import threading
+        study_run.adopt()
+        first = sp.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        real, born = sp.Popen, threading.Event()
+
+        def slow(command, **options):
+            child = real([sys.executable, "-c", "import time; time.sleep(60)"], **options)
+            born.set()
+            time.sleep(0.5)  # The other end looks for its orphans exactly now.
+            return child
+
+        service, second = self.service(), []
+        with patch.object(knowledge_service.sp, "Popen", slow):
+            thread = threading.Thread(target=lambda: second.append(service.launch(["x"])))
+            thread.start()
+            born.wait(5)
+            study_run.end(first, 1)
+            thread.join(5)
+        try:
+            self.assertIsNone(second[0].poll())
+        finally:
+            study_run.OURS.discard(second[0].pid)
+            study_run.end(second[0], 1)
+
     def test_the_room_follows_the_host_and_the_quota(self):
         import host_room
         calm = dict(getloadavg=lambda: (0.5, 0, 0))
@@ -679,9 +705,9 @@ class Titles(unittest.TestCase):
 
         invoke = lambda prompt, *rest, **options: dict(number=1, health="no", forms=["Autre nom du sujet"])
         with patch.object(title_acquisition, "laid_out", lambda *rest: None), patch.object(title_acquisition, "names_of", side_effect=[real({}), later({})]):
-            with self.assertRaisesRegex(Stop, "Autre nom du sujet"):
+            with self.assertRaisesRegex(exchange.Refused, "Autre nom du sujet"):
                 self.acquire(first, invoke, trade)
-        self.assertFalse((trade.repository / "HEAD").exists())  # Nothing was published.
+        self.assertIsNone(trade.tip(exchange.LOCAL))  # Nothing was published.
 
     def test_a_published_title_is_refused_before_any_cost(self):
         title = next(iter(exchange.Catalogue(exchange.RELEASE).entries.values()))[1]["article"]["title"]

@@ -506,7 +506,7 @@ class Exchange:
             self.say(f"kept, with late notes: {type(reason).__name__}")
         return commit
 
-    def accept(self, dossier, *, base=None, new_title=False):
+    def accept(self, dossier, *, base=None, new_title=False, twin=None):
         """Keep an accepted knowledge at once in the local branch. It leaves with the next batch."""
         with self.held(patience=4 * NETWORK):
             self.prepare()
@@ -523,6 +523,9 @@ class Exchange:
                 if dossier.identity in catalogue.entries:
                     raise Refused(already(catalogue.entries[dossier.identity][1]["article"]["title"]))
                 reject_published(published(catalogue), dossier.title, need)
+                # Another writing can have published the same subject under another name a moment ago.
+                known_as = twin(catalogue.dossiers()) if twin else None
+                need(known_as is None, already(known_as))
             known, _ = self.knowledges(tip)
             mine = known.get(dossier.identity)
             dossier = carried(mine, dossier) if mine else dossier
@@ -599,6 +602,14 @@ class Exchange:
                 ours.append(mine)
         for mine, other, reason in conflicts:
             self.set_aside(mine, other, reason)
+        # Our links stay on every text that the other side did not change, even when it corrected the rest.
+        done = {mine.identity for mine in ours} | {mine.identity for mine, _, _ in conflicts}
+        for key, mine in self.knowledges(self.tip(LOCAL))[0].items():
+            other = theirs.get(key)
+            if other and key not in done and not mine.withdrawn and not other.withdrawn and mine.links and mine.links != other.links:
+                both = linked(other, joined(other.links, kept(other.entry["article"], mine.links)))
+                if not same(both, other):
+                    ours.append(both)
         commit = tip
         for mine in ours:
             commit = self.commit(commit, [mine], f"{'Withdraw' if mine.withdrawn else 'Add'} {mine.identity} revision {mine.revision}")

@@ -20,17 +20,17 @@ The operator approved the plan OS-LIENS version 1 on 27 December 2026. The [exch
 - A link is drawn only when its target is readable now. A withdrawn knowledge leaves the plain word. The pages that people browse on GitHub show the same links.
 - A new knowledge receives its links and gives some to those that already name it. Only the texts that hold its name are read again, and a passage already judged is never paid twice. The links of a group of knowledges make one edition.
 - Links are computed after the publication and never delay it. Without quota the text stays without links until later.
-- They travel with the knowledge in the branch. When both instances added some, both sets stay. An application that does not know them keeps them.
+- They travel with the knowledge in the branch. When both instances added some, both sets stay, and a correction received from one side keeps the links of the other on every text that it left alone. An application that does not know them keeps them.
 
 ## Completing a published knowledge
 
-The [current completion contract](../current/exchange.md#completing-a-published-knowledge) covers explicit intake, the study and its allowances, and replacement after the loss and illustration checks. Local fixtures exercise an accepted replacement, a refusal, a concurrent change and a retry. The marked knowledges wait for an explicit request. The approved XML trial remains to be run under its own authority. It must demonstrate an accepted edition from the live service, with the prior editions and their evidence available to the reader.
+The [current completion contract](../current/exchange.md#completing-a-published-knowledge) covers explicit intake, the study and its allowances, and replacement after the loss and illustration checks. Local fixtures exercise an accepted replacement, a refusal, a concurrent change and a retry. The marked knowledges wait for an explicit request. Two references that share one address are two sources, and losing either one stops the replacement. The links of a changed text are judged again after the publication. The XML trial, approved with the plan, remains to be run. It must demonstrate an accepted edition from the live service, with the prior editions and their evidence available to the reader.
 
 ## OS alone on the forge
 
 - The service writes, sends and receives without the supervisor. After a cut it goes on with its queue. The supervisor only asks for titles and reads the queue.
 - It adds one writing at a time while the load, the memory and the quota allow it, and adds none once the host slows down. One writing always remains possible on a calm host. No fixed number is a setting.
-- The same subject asked under two names never gives two knowledges, even when both are written at the same moment.
+- The same subject asked under two names never gives two knowledges, even when both are published at the same moment. The end of one writing never reaches another one, even in its first instant.
 
 ## Acceptance
 

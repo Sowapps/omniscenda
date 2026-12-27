@@ -189,7 +189,7 @@ class Service:
         with tempfile.TemporaryFile("w+") as log:
             hidden = ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")
             completion = ["--complete", "--request", row["id"], "--target", row["target"]] if row.get("complete") else []
-            child = sp.Popen([sys.executable, "-IB", str(BIN / "title_acquisition.py"), "--home", str(self.home), *completion, "--", row["title"]], cwd=BIN.parent,
+            child = self.launch([sys.executable, "-IB", str(BIN / "title_acquisition.py"), "--home", str(self.home), *completion, "--", row["title"]], cwd=BIN.parent,
                              stdout=log, stderr=sp.STDOUT, env={k: v for k, v in os.environ.items() if k not in hidden} | {"OS_PRIVATE_HOME": str(self.home)})
             self.follow(child, stopped)
             if stopped() and child.returncode:
@@ -207,9 +207,16 @@ class Service:
             raise Refused(last.split(": ", 1)[-1])
         raise Later(last.split(": ", 1)[-1] if last.startswith("LATER ") else f"the writer was cut, code {child.returncode}")
 
+    @staticmethod
+    def launch(command, **options):
+        """Start a command that no other end can take for its own."""
+        with study_run.LAUNCH:
+            child = sp.Popen(command, **options)
+            study_run.OURS.add(child.pid)
+        return child
+
     def follow(self, child, stopped=lambda: False):
         """Wait for one command. Nothing that it started goes on, and spends, once nobody follows it."""
-        study_run.OURS.add(child.pid)
         try:
             while child.poll() is None and not stopped() and not self.closing.is_set():
                 time.sleep(5)
@@ -222,7 +229,7 @@ class Service:
         """The links are judged in their own process too. What is not judged now waits for the next look."""
         with tempfile.TemporaryFile("w+") as log:
             adopt()
-            child = sp.Popen([sys.executable, "-IB", str(BIN / "knowledge_links.py"), "--home", str(self.home)], cwd=BIN.parent, stdout=log, stderr=sp.STDOUT,
+            child = self.launch([sys.executable, "-IB", str(BIN / "knowledge_links.py"), "--home", str(self.home)], cwd=BIN.parent, stdout=log, stderr=sp.STDOUT,
                              env={k: v for k, v in os.environ.items() if k not in ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")})
             self.follow(child)
             log.seek(0)

@@ -22,7 +22,8 @@ def links(record):
 
 
 def sources(record):
-    return {s["url"] or s["locator"].split(" — ")[0] for s in record["sources"]}
+    """Each reference counts, even when several share one address, such as two annexes of a document."""
+    return Counter(s["url"] or s["locator"].split(" — ")[0] for s in record["sources"])
 
 
 def compare(old, new):

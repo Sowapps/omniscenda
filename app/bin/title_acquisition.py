@@ -252,10 +252,10 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     if base is not None:
         exchange.accept(dossier, base=base)
     else:
-        # Another writing can have published the same subject under another name meanwhile.
-        twin = Programme(exchange.release, names_of(Catalogue(exchange.current(), exchange.origin).dossiers())).twin(entry["article"]["title"], group.split("/")[0], forms)
-        need(twin is None, already(twin))
-        exchange.accept(dossier, new_title=True)
+        def twin(dossiers):
+            return Programme(exchange.release, names_of(dossiers)).twin(entry["article"]["title"], group.split("/")[0], forms)
+
+        exchange.accept(dossier, new_title=True, twin=twin)
     return key, number, image_tokens + layout["tokens"]
 
 

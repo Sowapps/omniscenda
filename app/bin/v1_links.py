@@ -137,7 +137,7 @@ def settled(links, rows, good):
         if n in good and row["target"] not in have and not taken:
             have.add(row["target"])
             links["texts"][row["digest"]] = sorted([*links["texts"].get(row["digest"], []), place])
-        elif n not in good:
+        elif n not in good or taken:  # A word that another link holds is an answer as well. It is never paid again.
             links["refused"][row["digest"]] = sorted([*links["refused"].get(row["digest"], []), place])
     return links
 
