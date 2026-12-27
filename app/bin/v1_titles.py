@@ -146,7 +146,9 @@ def join(ctx, question, title, cover, meaning=None, target=None):
     """A writing that a question needs. One already waiting on this subject is joined, never doubled."""
     opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
     for row in opened:
-        if "about" not in row and (row.get("target") == target if target else not row.get("complete") and plain(row["title"]) == plain(title)):
+        # A person who asked this name for a subject of their own keeps it. The two subjects are then compared as homonyms.
+        same = row.get("target") == target if target else not row.get("complete") and plain(row["title"]) == plain(title) and (row.get("alone") or not row.get("meaning"))
+        if "about" not in row and same:
             covered = dict(cover=cover) if row["status"] == "queued" and "cover" not in row else {}
             return ctx.save(KIND, row["id"], dict(row, **covered, questions=list(dict.fromkeys([*row.get("questions", []), question]))), row["revision"])["id"]
     require(len(opened) < WAITING, f"At most {WAITING} titles can wait at the same time.", 409)

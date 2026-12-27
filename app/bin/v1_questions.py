@@ -24,7 +24,7 @@ DAILY = 5         # Questions a day of a person who cannot launch a writing.
 SENTENCES = 14    # Sentences of one answer.
 TRIES = 5         # Faults of the host or of the model before a question is left.
 MOVING = ("queued", "reading", "writing")  # What the service still has to do.
-PERSONAL = re.compile(r"\b(?:je|j['’]|moi|mon|ma|mes|nous|notre|nos)(?=\b|\w)|@|\d{6,}", re.I)
+PERSONAL = re.compile(r"\b(?:je|moi|mon|ma|mes|nous|notre|nos)\b|\bj['’]|@|\d{6,}", re.I)
 EMPTY = frozenset("alors apres au aucun aussi autre aux avant avec avoir ca car ce cela celle celui ces cet cette chaque chez comme comment dans de des "
                   "donc dont du elle elles en encore entre est et etait etre eux fait faire fois font il ils je la le les leur leurs lui ma mais me meme mes moi "
                   "mon ne nos notre nous on ont ou par parce pas peu peut plus pour pourquoi pouvoir quand que quel quelle quelles quels qui quoi sa sans se ses "
@@ -34,7 +34,9 @@ EMPTY = frozenset("alors apres au aucun aussi autre aux avant avec avoir ca car 
 DOCUMENTALIST = (
     "You are the documentalist of a French encyclopedia. " + UNTRUSTED + "A reader asks question. Each row of articles gives a number, a title and numbered "
     "passages of one published article. Rows with whole true show the entire article, the others only their passages nearest to the question. "
-    "Split the question into the distinct points that a complete answer needs, one to six, and no more than the question asks. In need state each point "
+    "Split the question into the distinct things that it asks, one to six. Most questions ask one or two. A detail, a mechanism one level deeper, an example or "
+    "a related subject that the reader did not ask for is no point, however interesting. A point that is incomplete or missing starts a long and costly writing: "
+    "give it only when the reader would say that the question has no answer without it. In need state each point "
     "in one neutral French sentence. Give each point one state. existing: the passages shown answer it, and passages lists the few that do. incomplete: one "
     "article treats exactly this subject and does not explain the point, and lacks states in one French sentence what it should explain. missing: no "
     "article shown treats the subject that holds the answer. Then title gives the usual French title of the one encyclopedia article where a reader would "
@@ -48,7 +50,9 @@ DOCUMENTALIST = (
 WRITER = (
     "You are the answer writer of an encyclopedia. " + UNTRUSTED + "Answer question for a general reader, only from passages, which come from published "
     "articles. Answer the points listed in points and no other. Write in the language of the question. The first sentence answers the question directly. The next ones give "
-    "what is useful to understand it, in short plain sentences. One to four paragraphs, twelve sentences at most, fewer when that is enough. Each sentence "
+    "what is needed to understand it, in short plain sentences. A simple question takes one paragraph of three to five sentences, a question with several parts "
+    "one short paragraph for each, twelve sentences at most in all. Leave out what the reader did not ask: the history, the debates and the other cases of the "
+    "subject, unless the answer would be wrong without them. Explain a specialist term the first time. Each sentence "
     "lists in passages the numbers of the passages that state it. Add nothing of your own: no fact, figure, example, cause or link that a passage does not "
     "state. Keep the reservations and the dates of the passages. Copy figures as they stand. No title, no list, no address, no mention of passages or articles. "
     "When faults is given, it names the defects of previous, your former answer. Correct each one, by removing the statement if no passage supports it. ")
@@ -204,7 +208,7 @@ def answered(question, points, library, keys, invoke, usage):
     """The answer to these points and those it covers. Without an answer that passes both checks, the reader gets the passages alone."""
     rows, index = library.full(question, [key for key in dict.fromkeys(keys) if key in library.records])
     needs = [dict(number=n, need=point["need"]) for n, point in enumerate(points, 1)]
-    data = dict(task=WRITER, question=question, points=needs, passages=rows)
+    data, best = dict(task=WRITER, question=question, points=needs, passages=rows), (None, [])
     for last in (False, True):
         reply = invoke(canonical(data), ANSWER, "provider-default", "medium", 240, usage=usage, telemetry={})
         paragraphs = [part for part in reply["paragraphs"] if part["sentences"]]
@@ -219,11 +223,16 @@ def answered(question, points, library, keys, invoke, usage):
             covered = [n for n in opinion["covered"] if 1 <= n <= len(points)]
         if not faults:
             used = {index[name]["id"] for name in cited}
-            return dict(paragraphs=[dict(text=" ".join(" ".join(row["text"].split()) for row in part["sentences"]),
+            found = dict(paragraphs=[dict(text=" ".join(" ".join(row["text"].split()) for row in part["sentences"]),
                                          sources=list(dict.fromkeys(index[name]["id"] for row in part["sentences"] for name in row["passages"]))) for part in paragraphs],
-                        editions={key: library.records[key]["revision"] for key in used}), covered
+                         editions={key: library.records[key]["revision"] for key in used})
+            best = max(best, (found, covered), key=lambda pair: len(pair[1]) + bool(pair[0]))
+            faults = [f"Point {n} is not explained. Explain it if passages do, otherwise leave the answer as it is." for n in range(1, len(points) + 1) if n not in covered]
+            if not faults:
+                break
+        # A writing costs far more than a second answer, so a point left aside is asked once more first.
         data |= dict(previous=reply, faults=faults)
-    return None, []
+    return best
 
 
 # One step of the service
@@ -248,6 +257,8 @@ def step(row, question, library, invoke, usage):
         if answer and not point["covered"]:
             # The checker did not find it. What the knowledge lacks is asked to the ordinary completion.
             point.update(state="incomplete", title=library.records[point["id"]]["title"], lacks=point.get("lacks") or point["need"])
+    if not covered:
+        answer = None  # It explains no point. The reader learns more from what is missing.
     for point in points:
         if point["state"] == "written":
             point["state"] = "existing" if point.get("id") else "missing"
@@ -279,12 +290,16 @@ def open_(ctx, key, revision, receipt):
     close(ctx, key)  # A new wording leaves the writings that only the former one waited for.
     old = ctx.get(KIND, key, optional=True)
     if receipt["state"] == "satisfied":
+        if old:
+            ctx.save(KIND, key, dict(old, status="none", answer=None, points=[], proposed=[], writings=[]), old["revision"])
         return
-    since = 0 if may_launch(ctx) else sum(row["asked"] > ctx.now - 86400 and row["why"] != "daily" for _, row in ctx.scan(KIND, owner=ctx.user))
-    row = dict(status="queued", stage="ask", request=revision, asked=ctx.now, at=ctx.now, points=[], proposed=[], writings=[], answer=None, message="", why="", again=False, tries=0,
+    # A new wording costs as much as a new question.
+    recent = [at for at in (old or {}).get("asks", []) if at > ctx.now - 86400]
+    since = 0 if may_launch(ctx) else len(recent) + sum(at > ctx.now - 86400 for _, row in ctx.scan(KIND, owner=ctx.user) if row["id"] != key for at in row["asks"])
+    row = dict(status="queued", stage="ask", request=revision, asks=[*recent, ctx.now], at=ctx.now, points=[], proposed=[], writings=[], answer=None, message="", why="", again=False, tries=0,
                tokens=(old or {}).get("tokens", 0), launch=may_launch(ctx))
     if since >= DAILY:
-        row |= dict(status="declined", why="daily")
+        row |= dict(status="declined", why="daily", asks=recent)
     ctx.save(KIND, key, row, old["revision"] if old else 0)
 
 
@@ -334,6 +349,8 @@ def settle(ctx, key, result, holder):
     if row["status"] != "reading" or row.get("holder") != holder:
         return row  # Withdrawn or asked again meanwhile. Its next look is another one.
     writings = result.pop("writings")
+    if not result["status"] and result["answer"] is None:
+        result.pop("answer")  # What the reader already has stays, with the editions that it was written from.
     row |= result | dict(holder=None, tries=0, tokens=row["tokens"] + result.pop("tokens", 0))
     if row["status"]:
         return ctx.save(KIND, key, row, row["revision"])
@@ -383,7 +400,7 @@ def approve(ctx, data):
 
 def view(ctx, row, pages=None):
     """What a page shows. The addresses and the present editions come from the reader's own projection."""
-    if row is None:
+    if row is None or row["status"] == "none":
         return None
     read = {page["id"]: page for page in pages or []}
 

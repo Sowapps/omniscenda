@@ -29,17 +29,18 @@ The roles are separate calls. None receives the opinion of another one as an ins
 
 ## Rules
 
-- A question already answered by the published knowledges starts no writing.
+- A question already answered by the published knowledges starts no writing. A detail that the reader did not ask is no point, and a point left aside by the answer is asked again before any writing.
 - A point enters the queue of titles with a neutral subject, a neutral point to cover and nothing else. The words of the question, its author and its request stay in the private store. They reach neither a knowledge, nor the shared branch, nor a search on the Web.
 - A missing knowledge is written whole. The point is one thing that it must cover, never its limit. An incomplete one goes through the ordinary completion.
 - A subject already waiting is joined, never written nor paid twice.
 - Three writings at most start alone, creations and completions together. Beyond, the list is shown and a person chooses.
-- Only a holder of the right to launch acquisitions starts a writing. Anyone else gets the answer of the published knowledges, and the list waits for that holder. Such a person asks five questions a day at most.
+- Only a holder of the right to launch acquisitions starts a writing. Anyone else gets the answer of the published knowledges, and the list waits for that holder. Such a person asks five questions a day at most, and a new wording counts as one.
 - What exists is answered at once. The rest is added when every writing of the question has ended, whatever its outcome. A refused or slow writing never holds the others.
 - After the writings the answer is written and checked again. If a point is still not covered, one more completion starts, once. Then the page says what is missing.
-- The program refuses a sentence without an existing passage, and a figure that its passages do not hold. A faulty answer is corrected once. Refused again, it is not shown: the passages are.
+- The program refuses a sentence without an existing passage, and a figure that its passages do not hold. A faulty answer is corrected once. Refused again, it is not shown: the passages are. An answer that explains no point is not shown either.
 - An answer keeps the edition of each knowledge that it used. When one changes, the page says that the answer is older than the knowledge.
 - A vague question starts nothing and asks for a precision. A request for personal medical advice, an opinion or live news is refused with its reason. General health knowledge is allowed and keeps its second reader.
+- A simple question gets one short paragraph that answers it first. A long answer hides it.
 - A model reply already paid is kept and read again after a cut.
 - An answer is private to its request. It is no knowledge and never travels.
 

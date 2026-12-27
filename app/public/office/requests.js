@@ -88,13 +88,17 @@ export async function render(ui) {
     const text = explanation(question);
     const works = {queued:t("en attente","waiting"), running:t("en cours d’écriture","being written"), delivered:t("prête","ready"),
       refused:t("non acquise","not acquired"), stopped:t("arrêtée","stopped"), choice:t("sens à choisir dans Nouvelles connaissances","meaning to choose in New knowledges")};
-    const states = {existing:t("Dans les fiches","In the knowledges"), incomplete:t("À compléter","To complete"), missing:t("Manquant","Missing")};
+    const coming = question.status === "writing" ? t("En préparation","In preparation") : undefined;
+    const states = {existing:t("Dans les fiches","In the knowledges"), incomplete:coming ?? t("Incomplet","Incomplete"), missing:coming ?? t("Manquant","Missing")};
     const node = el("section", {class:"question-answer"}, el("h3", {}, questionStates[question.status] ?? question.status), text && el("p", {}, text));
     if (question.answer) {
       if (question.answer.outdated) node.append(el("p", {class:"question-outdated"}, t("Une fiche a changé depuis cette réponse. Ouvrez-la pour lire le texte actuel.",
         "A knowledge has changed since this answer. Open it to read the present text.")));
-      node.append(el("div", {class:"question-text"}, question.answer.paragraphs.map(part => el("div", {}, el("p", {}, part.text),
-        part.sources.length ? el("p", {class:"question-sources"}, t("D’après : ","From: "), ...separated(part.sources.map(reader))) : null))));
+      const from = part => part.sources.map(source => source.id).join();
+      node.append(el("div", {class:"question-text"}, question.answer.paragraphs.map((part, index, parts) => el("div", {}, el("p", {}, part.text),
+        // The same knowledges are named once, under the last paragraph that rests on them.
+        part.sources.length && (!parts[index + 1] || from(parts[index + 1]) !== from(part))
+          ? el("p", {class:"question-sources"}, t("D’après : ","From: "), ...separated(part.sources.map(reader))) : null))));
     } else {
       const shown = question.points.flatMap(point => point.passages);
       if (shown.length && !moving(question.status)) node.append(el("p", {}, t("Aucune réponse rédigée n’a passé les contrôles. Voici les passages utiles.",
@@ -217,8 +221,9 @@ export async function render(ui) {
     const reason = el("input", {required:!!row});
     const submit = el("button", {}, row ? t("Préciser","Clarify") : t("Envoyer ma demande","Submit request"));
     const form = el("form", {class:"request-form"}, el("label", {}, t("Posez votre question","Ask your question"), text),
-      el("label", {}, t("Usage prévu, facultatif","Intended use, optional"), use),
-      el("label", {class:"row"}, verify, el("span", {}, t("Demander une vérification indépendante","Request independent verification"))),
+      el("details", {open:verify.checked || !!use.value}, el("summary", {}, t("Options","Options")),
+        el("label", {}, t("Usage prévu, facultatif","Intended use, optional"), use),
+        el("label", {class:"row"}, verify, el("span", {}, t("Demander une vérification indépendante","Request independent verification")))),
       row && el("label", {}, t("Motif de la modification ou du retrait","Reason for clarification or withdrawal"), reason),
       el("div", {class:"actions"}, submit, row && withdraw(row, reason)));
     form.onsubmit = async event => {
@@ -336,7 +341,9 @@ export async function render(ui) {
         root.append(el("div", {class:"request-form"},
           el("label", {}, t("Motif du retrait","Reason for withdrawal"), reason), withdraw(row, reason)));
       } else {
-        root.append(editor(row));
+        // Someone who reads an answer needs no form. Someone asked for a precision does.
+        const needed = !row.question || ["unclear", "declined", "failed"].includes(row.question.status);
+        root.append(needed ? editor(row) : el("details", {}, el("summary", {}, t("Modifier ou retirer la question","Change or withdraw the question")), editor(row)));
       }
     } else if (!row.archived) root.append(button(t("Archiver","Archive"),async () => {
       await api("A22",{id:row.id,revision:row.revision,reason:"archive",action:"archive"});

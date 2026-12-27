@@ -24,7 +24,7 @@ OSMOSIS = "L'osmose est le passage de l'eau à travers une membrane.\n\nEn 1748,
 
 
 def record(key, title, lead, revision=1, *sections):
-    return dict(id=key, title=title, lead=lead, sections=[dict(heading=h, text=t) for h, t in sections], facts=[], revision=revision, lang="fr", url="/wiki/" + key)
+    return dict(id=key, title=title, lead=lead, sections=[dict(heading=h, text=t) for h, t in sections], facts=[], revision=revision, lang="fr", type="Article", slug=key, sources=[], url="/wiki/" + key)
 
 
 def point(state, need="Expliquer le point.", **fields):
@@ -151,11 +151,11 @@ class Questions(unittest.TestCase):
         self.follow(key, Model(plan))
         self.end("Hibernation", article="article-hiver")
         self.pages.append(record("article-hiver", "Hibernation", "L'hibernation ralentit la vie en hiver."))
-        found = self.follow(key, Model(answers=[said("La vie ralentit.", "1.1")], checks=[dict(faults=[], covered=[])]))
+        found = self.follow(key, Model(answers=[said("La vie ralentit.", "1.1")] * 2, checks=[dict(faults=[], covered=[])] * 2))
         self.assertEqual((found["status"], [work["complete"] for work in found["works"]]), ("writing", [False, True]))
         self.end("Hibernation", article="article-hiver")
         self.pages[-1] = record("article-hiver", "Hibernation", "L'hibernation ralentit la vie en hiver, sans rien de plus.", 2)
-        found = self.follow(key, Model(answers=[said("La vie ralentit.", "1.1")], checks=[dict(faults=[], covered=[])]))
+        found = self.follow(key, Model(answers=[said("La vie ralentit.", "1.1")] * 2, checks=[dict(faults=[], covered=[])] * 2))
         self.assertEqual((found["status"], found["points"][0]["state"], len(found["works"])), ("partial", "incomplete", 2))
 
     def test_more_than_three_writings_wait_for_a_choice(self):
@@ -189,6 +189,33 @@ class Questions(unittest.TestCase):
         row = self.call("A21", id=key)
         self.call("A22", id=key, revision=row["revision"], reason="precision", action="clarify", payload=dict(text="Comment agit l'aspirine ?", locale="fr"))
         self.assertEqual(self.call("A21", id=key)["question"]["status"], "queued")
+
+    def test_an_answer_that_explains_nothing_is_not_shown(self):
+        key = self.ask("Comment fabrique-t-on une membrane ?")
+        plan = dict(kind="question", message="", points=[point("existing", need="La matière et la mesure des membranes, montées en usine.", knowledge=1, passages=["1.1"])])
+        found = self.follow(key, Model(plan, answers=[said("L'osmose traverse une membrane.", "1.1")] * 2, checks=[dict(faults=[], covered=[])] * 2))
+        self.assertEqual((found["status"], found["answer"], found["points"][0]["need"]), ("writing", None, "La matière et la mesure des membranes, montées en usine."))
+        self.assertEqual([row["title"] for row in self.call("K01")["items"] if row["complete"]], ["Osmose"])
+
+    def test_a_point_left_aside_is_asked_again_before_any_writing(self):
+        key = self.ask()
+        plan = dict(kind="question", message="", points=[point("existing", knowledge=1, passages=["1.1"]), point("existing", knowledge=1, passages=["1.2"])])
+        model = Model(plan, answers=[said("L'eau passe.", "1.1"), said("L'eau passe, et Nollet l'observe en 1748.", "1.1", "1.2")], checks=[dict(faults=[], covered=[1]), dict(faults=[], covered=[1, 2])])
+        found = self.follow(key, model)
+        self.assertEqual((found["status"], "1748" in found["answer"]["paragraphs"][0]["text"], self.call("K01")["items"]), ("answered", True, []))
+
+    def test_a_new_wording_counts_as_a_question_and_a_plain_title_ends_it(self):
+        row = self.call("O03", FOUNDER, kind="human", identityRef="asker", fingerprint=fingerprint("66" * 32))
+        self.call("O07", FOUNDER, principal=row["id"], actions=["A19", "A21", "A22"], ceiling=10, expires=int(time.time()) + 3600)
+        row = self.call("A19", "66" * 32, text="Pourquoi le ciel est-il bleu ?", locale="fr")
+        for n in range(5):
+            self.assertEqual(row["question"]["status"], "queued")
+            row = self.call("A22", "66" * 32, id=row["id"], revision=row["revision"], reason="again", action="clarify", payload=dict(text=f"Pourquoi le ciel est-il bleu, essai {n} ?", locale="fr"))
+        self.assertEqual((row["question"]["status"], row["question"]["why"]), ("declined", "daily"))
+        key = self.ask()
+        self.call("A22", id=key, revision=1, reason="title", action="clarify", payload=dict(text="Osmose", locale="fr"))
+        row = self.call("A21", id=key)
+        self.assertEqual((row["state"], row["question"]), ("satisfied", None))
 
     def test_a_personal_word_never_reaches_the_queue(self):
         key = self.ask("J'ai mal, est-ce grave ?")
