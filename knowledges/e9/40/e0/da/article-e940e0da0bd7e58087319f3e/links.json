@@ -1,0 +1,41 @@
+{
+  "texts": {
+    "7d4b776678d331980c8dd62dbd21dfbad8368a66d903009cf35ee5752a46a0c8": [
+      [
+        424,
+        458,
+        "article-19713b9265f4454ae4b8fb78"
+      ]
+    ],
+    "2f8c7ae010977402498cd621a916c024ccb0f316ce24faa38928650f9b16651f": [
+      [
+        981,
+        1012,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ],
+    "08e1562cf1e1b70a16d8604a3de824b726a28aea2a124ad7647933a0fdde7078": [
+      [
+        751,
+        754,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        928,
+        937,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Plongement lexical",
+    "proper": false,
+    "forms": [
+      "Plongement lexical",
+      "plongements lexicaux",
+      "word embedding",
+      "word embeddings"
+    ]
+  }
+}
