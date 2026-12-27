@@ -1,0 +1,70 @@
+{
+  "texts": {
+    "cb5ef25fc21b1b62f75cab58cded47e641b8c4f0a1f3ec13680fe78fdd14dcc7": [
+      [
+        530,
+        538,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "41c825ebe9b36fb63e225e9fc3208f87085217b91fcb9ac0518ef377d4ca5c7e": [
+      [
+        624,
+        630,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "60f30f5717f9a63c87f7262b595f73a13b872bbbbb8cb6341711170bbc100b10": [
+      [
+        458,
+        468,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "2ae777c5629e3bb9d6ca3d5a7fe5f6dd992ab6287a50db8205c3070c83449682": [
+      [
+        234,
+        241,
+        "article-d0d77bdbdcc2cc77352c1435"
+      ]
+    ]
+  },
+  "refused": {
+    "7d10c75b70f1a4d816b7a8a6b7c4e09dd4d7c04e60a3e02ffa45970de178a27e": [
+      [
+        91,
+        97,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        1291,
+        1300,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "b68816bcb772b187260c7a677ae630658908ac0c6e8dd9f2f08e308f33b9fdef": [
+      [
+        28,
+        34,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "722b52a014930708a61803dc61430f4f42407b2ea14cf7caa69ff09a87b87a7b": [
+      [
+        227,
+        238,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Baobab africain",
+    "proper": false,
+    "forms": [
+      "Baobab africain",
+      "Baobabs africains",
+      "Adansonia digitata",
+      "baobab digité"
+    ]
+  }
+}
