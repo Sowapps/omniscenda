@@ -1,0 +1,38 @@
+{
+  "texts": {
+    "5941b5e704477d53d0bc8440beeb26e5eca0bb4f20492427ab9004aa8e709a73": [
+      [
+        46,
+        52,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "ce8f50e2edd0b862935f834025d14799d49ad7238f9c8bf6a98e1ff0135480ff": [
+      [
+        162,
+        169,
+        "article-292941d9f6883d00a23e7184"
+      ],
+      [
+        235,
+        240,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "181bd574720431ebc45ff9104d6928cf84c09a7c784bdec3505009dc7e70bc59": [
+      [
+        0,
+        5,
+        "article-6cfe4d40be72a61164ff620b"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Saturne",
+    "proper": true,
+    "forms": [
+      "Saturne"
+    ]
+  }
+}
