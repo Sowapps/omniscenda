@@ -1,0 +1,202 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-cc6c617023dbcea0dcfbdf21",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La pizza hawaïenne est une pizza garnie d'ananas et de jambon, parfois remplacé par du bacon, sur une base de sauce tomate et de mozzarella. Malgré son nom, elle ne vient pas d'Hawaï : son invention est généralement attribuée à Sam Panopoulos, un restaurateur canadien né en Grèce, qui l'aurait préparée pour la première fois en 1962 à Chatham, dans la province canadienne de l'Ontario. Présente sur les cartes de pizzerias du monde entier, elle est aussi connue pour le débat, souvent humoristique, que suscite la présence d'un fruit sucré sur un plat salé.",
+  "leadRefs": [
+    "source-0c079d8c0a16d83935c5582e",
+    "source-2163fcde3600f4748feb8a09",
+    "source-41bfea9dcae4dec30b1368cf"
+  ],
+  "policy": {
+    "attribution": "Pizza hawaïenne",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Composition et saveurs",
+      "refs": [
+        "source-2163fcde3600f4748feb8a09",
+        "source-2e6290adefb706a730166982",
+        "source-6d40732ac8b8c510082b55dd"
+      ],
+      "text": "Le magazine en ligne Atlas Obscura décrit la pizza hawaïenne comme une pizza au fromage ordinaire, sur laquelle on dispose de l'ananas en conserve et de petits carrés de jambon. L'idée centrale est l'association de la douceur acidulée de l'ananas et du goût salé du jambon.\n\nSelon Terry Miesle, chimiste des arômes dont les propos sont repris par le magazine professionnel PMQ Pizza, un bon accord repose à la fois sur des saveurs qui se renforcent et sur des saveurs qui s'opposent, et l'ananas ferait les deux sur une pizza. L'ananas et la tomate, par exemple, sont tous deux des fruits acides, mais leurs acides diffèrent en partie, ce qui crée un contraste. Le même spécialiste avance que ce contraste peut sembler excessif à ceux qui attendent d'une pizza des saveurs surtout salées.\n\nLa recherche sur le goût confirme que le sel et le sucré s'influencent, mais pas toujours dans le même sens. Une synthèse publiée en 2011 dans la revue Nutrients indique que le sodium, l'élément du sel responsable du goût salé, renforce la saveur sucrée à faible concentration. À concentration moyenne, ses effets sont variables. À concentration élevée, il l'atténue ou n'a pas d'effet. Ses auteurs précisent que le résultat peut varier selon l'aliment. Cette synthèse ne porte pas sur la pizza hawaïenne : elle éclaire le principe du mélange sucré-salé, sans démontrer pourquoi ce plat plaît ou déplaît."
+    },
+    {
+      "heading": "Une création ontarienne",
+      "refs": [
+        "source-2163fcde3600f4748feb8a09",
+        "source-41bfea9dcae4dec30b1368cf"
+      ],
+      "text": "Le récit le plus répandu repose en grande partie sur le témoignage de Panopoulos lui-même. Arrivé au Canada en 1954, il s'installe à Chatham et y ouvre un restaurant, le Satellite. Dans un entretien accordé à Atlas Obscura à l'âge de 81 ans, il se souvient d'une époque où la pizza était presque inconnue dans la région et où le choix de garnitures se limitait, à Windsor, aux champignons, au bacon et au pepperoni.\n\nSon restaurant servait déjà des plats chinois, et il pensait que le mélange du sucré et du salé pouvait plaire. Un jour de 1962, il aurait donc égoutté une boîte d'ananas et en aurait réparti les morceaux sur une pizza. Certains l'ont d'abord jugé fou, raconte-t-il, mais la recette a fini par prendre. Il regrettait de n'avoir pas trouvé le moyen de la déposer ou de la breveter.\n\nLes sources ne présentent pas toutes de la même façon l'arrivée du jambon. La chaîne publique canadienne CBC, dans un article de 2017 annonçant la mort du restaurateur, parle d'une création de 1962 réunissant ananas et jambon. Atlas Obscura précise que Panopoulos ne vendait pas d'emblée l'ananas dans cette association devenue fixe : elle serait née par hasard, faute d'un grand choix de garnitures."
+    },
+    {
+      "heading": "Un nom venu d'une boîte de conserve",
+      "refs": [
+        "source-0c079d8c0a16d83935c5582e",
+        "source-2163fcde3600f4748feb8a09"
+      ],
+      "text": "D'après l'encyclopédie collaborative Wikipédia, dans sa version anglaise, Panopoulos n'a pas voulu désigner directement l'archipel : il aurait repris le nom de l'entreprise dont il utilisait l'ananas en conserve, la Hawaiian Pineapple Company. Atlas Obscura indique que le plat a porté ce nom dès le début.\n\nLe contexte de l'époque s'y prêtait. Hawaï était devenu un État américain en 1959, et la culture « tiki », une mode inspirée des îles du Pacifique et connue pour ses cocktails fruités, était très en vogue des années 1940 aux années 1960. Toujours selon Atlas Obscura, l'ananas en conserve était alors un produit courant dans les foyers, et les épiceries de l'Ontario en faisaient une abondante publicité dans les journaux."
+    },
+    {
+      "heading": "Des précédents en Allemagne et aux États-Unis",
+      "refs": [
+        "source-0c079d8c0a16d83935c5582e",
+        "source-2163fcde3600f4748feb8a09"
+      ],
+      "text": "Marier l'ananas, le jambon et le fromage n'était pas entièrement nouveau. Selon Wikipédia, le cuisinier de télévision Clemens Wilmenrod avait présenté en Allemagne, dès 1955, le « toast Hawaï », une tranche de pain garnie de ces trois ingrédients. Toujours selon Wikipédia, la pizza hawaïenne passe, en Allemagne, pour une variante de ce toast.\n\nLe nom lui-même avait déjà servi : d'après la même encyclopédie, une « Hawaiian Pizza » est apparue en 1957 à Portland, dans l'Oregon, aux États-Unis. Elle portait de l'ananas, de la papaye et du poivron vert haché, mais ni jambon ni bacon. Ce n'était donc pas la recette connue aujourd'hui. Ces précédents nuancent l'idée d'une invention sortie de rien. Ils ne prouvent pas pour autant que Panopoulos s'en soit inspiré : lui-même évoquait plutôt la cuisine chinoise aigre-douce."
+    },
+    {
+      "heading": "Un succès mondial, une garniture qui divise",
+      "refs": [
+        "source-0c079d8c0a16d83935c5582e",
+        "source-41bfea9dcae4dec30b1368cf"
+      ],
+      "text": "Après des débuts modestes, la recette est devenue populaire localement, puis un classique des pizzerias dans le monde. Les chiffres disponibles sont ponctuels et ne mesurent pas tous la même chose. En Australie, elle aurait été la pizza la plus populaire en 1999, avec 15 % des ventes de pizzas. Au Royaume-Uni, un relevé de 2015 portant sur des restaurants indépendants de vente à emporter, présents sur la plateforme de commande Just Eat, en faisait la pizza la plus souvent proposée, ce qui ne signifie pas la plus commandée.\n\nAux États-Unis, l'ananas divise. Dans un sondage de l'institut YouGov de 2019, 12 % des Américains qui mangent de la pizza le citaient parmi leurs trois garnitures préférées, et 24 % parmi celles qu'ils aimaient le moins. Les anchois et l'aubergine étaient encore plus mal classés. Ces réponses concernent l'ananas comme garniture, et non la pizza hawaïenne complète. Tous ces chiffres sont rapportés par Wikipédia."
+    },
+    {
+      "heading": "La controverse de l'ananas",
+      "refs": [
+        "source-0c079d8c0a16d83935c5582e",
+        "source-177351a7ebbc255d2d4f4f20",
+        "source-0a2f1b2714ef675ca7bdb06c",
+        "source-5efc05d273af5f9e241b4c1d"
+      ],
+      "text": "Le débat a pris une dimension internationale en 2017. Lors d'un échange avec des lycéens, le président islandais Guðni Th. Jóhannesson s'est dit fondamentalement opposé à l'ananas sur la pizza et a ajouté, en plaisantant, qu'il l'interdirait s'il le pouvait. La remarque a été largement reprise par les médias et les réseaux sociaux. Justin Trudeau, alors Premier ministre du Canada, a pris la défense de cette « délicieuse création du sud-ouest de l'Ontario ». Le président islandais a ensuite précisé qu'il n'avait pas un tel pouvoir et qu'il ne voudrait pas vivre dans un pays où un dirigeant pourrait interdire ce qui lui déplaît. En 2018, la CBC rapportait qu'il trouvait que l'ananas devenait mou sur une pizza, tout en défendant la liberté de chacun de choisir cette garniture.\n\nEn Italie aussi, le sujet est sensible. L'agence de presse italienne ANSA a rapporté le tollé provoqué sur les réseaux sociaux par Gino Sorbillo, célèbre pizzaïolo de Naples, lorsqu'il a ajouté l'ananas à ses garnitures. Des internautes ont crié au « sacrilège ». Il leur a répondu qu'on ne pouvait pas juger sans avoir goûté et qu'il y avait trop de préjugés. Ces réactions en ligne ne permettent pas de connaître l'avis de l'ensemble des Italiens. Dans un article de février 2024, la CBC décrit sa pizza : trois fromages, de l'ananas frais cuit deux fois, du basilic et du poivre, mais pas de sauce tomate. Elle s'écarte donc de la recette hawaïenne habituelle.\n\nL'écrivain américain John Green souligne au contraire le caractère cosmopolite du plat : un immigré grec, au Canada, s'inspire de la cuisine chinoise pour poser un fruit d'Amérique du Sud sur un plat italien."
+    }
+  ],
+  "slug": "article-cc6c617023dbcea0dcfbdf21",
+  "sources": [
+    {
+      "edition": "web-292b4e63f66b040a · 2026-12-27 · 9c14e6905ca23a4bf149c22f1ec20b5a09e7976799d937b0d89c0b264521cd0a",
+      "id": "source-0c079d8c0a16d83935c5582e",
+      "locator": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+      "policy": {
+        "attribution": "Hawaiian pizza - Wikipedia · web-292b4e63f66b040a · 2026-12-27 · 9c14e6905ca23a4bf149c22f1ec20b5a09e7976799d937b0d89c0b264521cd0a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hawaiian pizza - Wikipedia · web-292b4e63f66b040a · 2026-12-27 · 9c14e6905ca23a4bf149c22f1ec20b5a09e7976799d937b0d89c0b264521cd0a",
+      "url": ""
+    },
+    {
+      "edition": "web-30a49141cc4690d1 · 2026-12-27 · 2a0ac6c5209f683c6be6486361e50dfad7ff6952b69070f4b4338cc4ce0a9d81",
+      "id": "source-2163fcde3600f4748feb8a09",
+      "locator": "https://www.atlasobscura.com/articles/hawaiian-pizza-origin",
+      "policy": {
+        "attribution": "The Greek-Canadian Origins of the Hawaiian Pizza - Gastro Obscura · web-30a49141cc4690d1 · 2026-12-27 · 2a0ac6c5209f683c6be6486361e50dfad7ff6952b69070f4b4338cc4ce0a9d81",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Greek-Canadian Origins of the Hawaiian Pizza - Gastro Obscura · web-30a49141cc4690d1 · 2026-12-27 · 2a0ac6c5209f683c6be6486361e50dfad7ff6952b69070f4b4338cc4ce0a9d81",
+      "url": ""
+    },
+    {
+      "edition": "web-290a758001850051 · 2026-12-27 · 08bfc5506c559604d8bacdd96c8a001fb92c4fa117b4fe452607e41dcf4fdf72",
+      "id": "source-41bfea9dcae4dec30b1368cf",
+      "locator": "https://www.cbc.ca/lite/story/1.4155044",
+      "policy": {
+        "attribution": "Sam Panopoulos, Canadian inventor of Hawaiian pizza, dies at 82 · web-290a758001850051 · 2026-12-27 · 08bfc5506c559604d8bacdd96c8a001fb92c4fa117b4fe452607e41dcf4fdf72",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sam Panopoulos, Canadian inventor of Hawaiian pizza, dies at 82 · web-290a758001850051 · 2026-12-27 · 08bfc5506c559604d8bacdd96c8a001fb92c4fa117b4fe452607e41dcf4fdf72",
+      "url": ""
+    },
+    {
+      "edition": "web-5acd5572d1d49b94 · 2026-12-27 · 2c5b6165e1326e0809992c8daf7fee5d269ab01ccba796da8d77b4c0fde98037",
+      "id": "source-2e6290adefb706a730166982",
+      "locator": "https://www.pmq.com/contrasting-and-reinforcing-flavors-what-scientists-have-to-say-about-pineapple-on-pizza/",
+      "policy": {
+        "attribution": "Contrasting and Reinforcing Flavors: What Scientists Have to Say About Pineapple on Pizza - PMQ Pizza · web-5acd5572d1d49b94 · 2026-12-27 · 2c5b6165e1326e0809992c8daf7fee5d269ab01ccba796da8d77b4c0fde98037",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Contrasting and Reinforcing Flavors: What Scientists Have to Say About Pineapple on Pizza - PMQ Pizza · web-5acd5572d1d49b94 · 2026-12-27 · 2c5b6165e1326e0809992c8daf7fee5d269ab01ccba796da8d77b4c0fde98037",
+      "url": ""
+    },
+    {
+      "edition": "PMC3257639 · 2026-12-27 · c49c356a84a1e7cc0bfa26fd1a13f386d0211b234ace0ec78b707ba364acf791",
+      "id": "source-6d40732ac8b8c510082b55dd",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3257639.1/PMC3257639.1.xml",
+      "policy": {
+        "attribution": "Reducing Sodium in Foods: The Effect on Flavor · PMC3257639 · 2026-12-27 · c49c356a84a1e7cc0bfa26fd1a13f386d0211b234ace0ec78b707ba364acf791",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Reducing Sodium in Foods: The Effect on Flavor · PMC3257639 · 2026-12-27 · c49c356a84a1e7cc0bfa26fd1a13f386d0211b234ace0ec78b707ba364acf791",
+      "url": ""
+    },
+    {
+      "edition": "web-a4c6b6a9332e2380 · 2026-12-27 · cb0f5a3b16785ae854340e81104037f6749cc9bd938a1f62a52fec543eebfc4b",
+      "id": "source-177351a7ebbc255d2d4f4f20",
+      "locator": "https://www.cbc.ca/lite/story/1.4905000",
+      "policy": {
+        "attribution": "Iceland's president admits he went 'too far' with threat to ban pineapple pizza · web-a4c6b6a9332e2380 · 2026-12-27 · cb0f5a3b16785ae854340e81104037f6749cc9bd938a1f62a52fec543eebfc4b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Iceland's president admits he went 'too far' with threat to ban pineapple pizza · web-a4c6b6a9332e2380 · 2026-12-27 · cb0f5a3b16785ae854340e81104037f6749cc9bd938a1f62a52fec543eebfc4b",
+      "url": ""
+    },
+    {
+      "edition": "web-adc82867bc963153 · 2026-12-27 · 887d2c6b050da46be71cdad09d16f0d4d44818faf3a2abcce9ed5337bfb2dba9",
+      "id": "source-0a2f1b2714ef675ca7bdb06c",
+      "locator": "https://www.ansa.it/english/news/lifestyle/food_wine/2023/12/30/famed-naples-pizza-maker-adds-pineapple-spurring-row_1717aa08-bf5e-4cc7-8a36-faf3e42e72fd.html",
+      "policy": {
+        "attribution": "Famed Naples pizza maker adds pineapple spurring row - Food & Wine - Ansa.it · web-adc82867bc963153 · 2026-12-27 · 887d2c6b050da46be71cdad09d16f0d4d44818faf3a2abcce9ed5337bfb2dba9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Famed Naples pizza maker adds pineapple spurring row - Food & Wine - Ansa.it · web-adc82867bc963153 · 2026-12-27 · 887d2c6b050da46be71cdad09d16f0d4d44818faf3a2abcce9ed5337bfb2dba9",
+      "url": ""
+    },
+    {
+      "edition": "web-c9c80e330f48ad84 · 2026-12-27 · c6b87d450015409c7d20966a501b5a83aad6917ec3c3f541b22f809cf3fde6ee",
+      "id": "source-5efc05d273af5f9e241b4c1d",
+      "locator": "https://www.cbc.ca/lite/story/1.7107921",
+      "policy": {
+        "attribution": "Pineapple pizza is dividing Naples, the birthplace of pizza · web-c9c80e330f48ad84 · 2026-12-27 · c6b87d450015409c7d20966a501b5a83aad6917ec3c3f541b22f809cf3fde6ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pineapple pizza is dividing Naples, the birthplace of pizza · web-c9c80e330f48ad84 · 2026-12-27 · c6b87d450015409c7d20966a501b5a83aad6917ec3c3f541b22f809cf3fde6ee",
+      "url": ""
+    }
+  ],
+  "title": "Pizza hawaïenne",
+  "type": "Article"
+}

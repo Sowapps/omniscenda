@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Plat de cuisine, la pizza hawaïenne est une pizza garnie d'ananas et de jambon, créée au Canada et objet d'un débat gastronomique populaire.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "pizza-hawaienne",
+  "filename": "article-cc6c617023dbcea0dcfbdf21.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "43da69c17f9d65bb0fa0af5f3ae08ea1cdb369a4a1a9b2e9c4cfc1beb026e618",
+    "layout.json": "1bfd01ccdcaa345c98d9bbf98f6586d17a2a64b88b4f7a3d24c8b2f1936d7396",
+    "links.json": "0f8d45c27cdf5b23c0c566df0758cbe757a4963b2463c071701be16a787b8972",
+    "record.json": "955edbc9c9f8604048baa9033b774ed5620ebf9b65996a51946e2b9dba41ae36"
+  }
+}
