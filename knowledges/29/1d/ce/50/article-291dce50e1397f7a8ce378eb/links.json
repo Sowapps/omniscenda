@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "b3853827b96653a4f2ae2690dc3a3017c6e67aeda4d9be2e66ef913862eca0a6": [
+      [
+        493,
+        499,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "e335f8c1c1ee7131e725aeabd792acb65a367a4ecd9c2399d248fa0187676a6c": [
+      [
+        1262,
+        1267,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "4902819d4aca7072b0da0ee5ea6d9252d418971a98c55c62b8a6d8a3d4e82742": [
+      [
+        731,
+        741,
+        "article-f67bca1ae0803b9e7c17f3b3"
+      ]
+    ],
+    "156979ae30596ef98d62b1a4672635d18cf290267829fae19b16dc3067dce451": [
+      [
+        1282,
+        1293,
+        "article-03c60666cae628eef97dee01"
+      ]
+    ]
+  },
+  "refused": {
+    "07c252241ba417d210b99ea6b9a163e70d0768532936bdeaea7b461c9201729b": [
+      [
+        483,
+        494,
+        "article-03c60666cae628eef97dee01"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Spectroscope",
+    "proper": false,
+    "forms": [
+      "Spectroscope",
+      "Spectroscopes"
+    ]
+  }
+}
