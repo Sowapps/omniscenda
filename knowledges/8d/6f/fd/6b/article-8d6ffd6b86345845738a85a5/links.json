@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "87ecadc3ebd308b7b176c206e878521bb7d369f587cd76f5d745512851fef283": [
+      [
+        760,
+        785,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "ade7503cd0bf85752d688c024aac64f8feeda7bcbb712a0153c30b15399fbc90": [
+      [
+        188,
+        206,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "8452a36be4ef9f77ca755040af3dd8e6fe85d486b9428f9dac0108ccc28d4561": [
+      [
+        110,
+        119,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "666d96fc4f121cab20696b882fc8382cb8baed33de881ff4fcf9dcde7853d01d": [
+      [
+        646,
+        678,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ]
+  },
+  "refused": {
+    "87ecadc3ebd308b7b176c206e878521bb7d369f587cd76f5d745512851fef283": [
+      [
+        188,
+        198,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Carte graphique",
+    "proper": false,
+    "forms": [
+      "Carte graphique",
+      "cartes graphiques"
+    ]
+  }
+}
