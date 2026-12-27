@@ -9,6 +9,7 @@ from requests_store import RequestStore, Conflict, NotFound
 from requests_resolve import _normalize, current_answers, resolve, valid_subject_choices
 from requests_priority import default_policy, prioritize
 from v1_submissions import require_submission
+import v1_questions as questions
 
 
 class Intake(RequestStore):
@@ -209,6 +210,7 @@ def show(ctx, store, principal, key):
     row = store.show(principal, key, answer_access=access(pages))
     if row["state"] in {"needs-clarification", "partially-satisfied"}:
         row["choices"] = resolve(row["payload"], pages)["choices"]
+    row["question"] = questions.view(ctx, ctx.get(questions.KIND, key, optional=True), pages)
     return row
 
 
@@ -479,14 +481,16 @@ def dispatch(ctx, data):
             require(ctx.admin or "A23" in ctx.actor["actions"], "Assessment grant required.", 403)
             page = ctx.page("request", data, status=data.get("state"))
             items = []
-            readers = {}
+            readers, pages = {}, {}
             for row in page["items"]:
                 principal = row["principal"]
                 raw = store.show(principal, row["id"])
                 locale = raw["payload"].get("locale", "fr")
                 if locale not in readers:
-                    readers[locale] = access(articles(ctx, locale))
+                    pages[locale] = articles(ctx, locale)
+                    readers[locale] = access(pages[locale])
                 item = store.show(principal, row["id"], answer_access=readers[locale])
+                item["question"] = questions.view(ctx, ctx.get(questions.KIND, row["id"], optional=True), pages[locale])
                 latest = next((event for event in reversed(item["history"])
                                if event["revision"] == item["revision"] and "assessment" in event), None)
                 for event in item["history"]:
@@ -500,8 +504,11 @@ def dispatch(ctx, data):
             page["items"] = items
             return page
         archived = {"true": True, "false": False, "all": None}[str(data.get("archived", "false")).lower()]
-        return store.list_requests(principal, archived=archived, state=data.get("state"),
-                                   cursor=data.get("cursor"), limit=int(data.get("limit", 30)))
+        listed = store.list_requests(principal, archived=archived, state=data.get("state"),
+                                     cursor=data.get("cursor"), limit=int(data.get("limit", 30)))
+        for item in listed["requests"]:
+            item["questionStatus"] = (ctx.get(questions.KIND, item["id"], optional=True) or {}).get("status")
+        return listed
     key = identifier(data["id"])
     if ctx.op == "A21":
         if "scope" in data:
@@ -554,9 +561,21 @@ def dispatch(ctx, data):
     return show(ctx, store, principal, key)
 
 
+def followed(ctx, data):
+    """A new or clarified request in plain words is followed by the service. Its record only holds what was found."""
+    result = dispatch(ctx, data)
+    if ctx.op == "A19" or ctx.op == "A22" and data.get("action", "revise") not in ("withdraw", "archive"):
+        questions.open_(ctx, result["id"], result["revision"], result)
+    elif ctx.op == "A22":
+        questions.close(ctx, result["id"])
+    if ctx.op in ("A19", "A22"):
+        result["question"] = questions.view(ctx, ctx.get(questions.KIND, result["id"], optional=True), articles(ctx, result["payload"].get("locale", "fr")))
+    return result
+
+
 def handle(ctx, data):
     try:
-        return dispatch(ctx, data)
+        return followed(ctx, data)
     except NotFound:
         raise Problem(404, "Request unavailable.") from None
     except Conflict as error:

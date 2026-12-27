@@ -1,5 +1,5 @@
 export async function render(ui) {
-  const {root, path, view, t, api, el, link, lang, button, detail, report, notice, refresh,
+  const {root, path, view, actor, t, api, el, link, lang, button, detail, report, notice, refresh,
     submissionClosed, submissionNotice} = ui;
   const labels = {
     proposed:t("Proposée","Proposed"), accepted:t("Recherche à mener","Research needed"),
@@ -50,6 +50,94 @@ export async function render(ui) {
     return availability + " · " + t("État enregistré", "Recorded state") + " — " + assessment;
   }
 
+  const questionStates = {
+    queued:t("En attente de lecture","Waiting to be read"), reading:t("L’IA lit la question","The AI is reading the question"),
+    writing:t("Réponse en préparation","Answer in preparation"), choice:t("Des fiches manquent, choix à faire","Knowledges are missing, a choice is needed"),
+    unclear:t("À préciser","Clarification requested"), declined:t("Question non traitée","Question not handled"),
+    answered:t("Réponse disponible","Answered"), partial:t("Réponse partielle","Partially answered"),
+    failed:t("Lecture interrompue","Reading interrupted"), stopped:t("Arrêtée","Stopped")
+  };
+  const moving = status => ["queued", "reading", "writing"].includes(status);
+  const mayLaunch = actor?.founder === true || actor?.actions?.includes("K05");
+  const reader = found => el("a", {href:found.url}, found.title);
+  const separated = nodes => nodes.flatMap((node, index) => index ? [" · ", node] : [node]);
+
+  function explanation(question) {
+    if (question.status === "unclear") return question.message ||
+      t("Aucun sujet précis n’a été reconnu. Reformulez la question ci-dessous.", "No precise subject was found. Reword the question below.");
+    if (question.why === "daily") return t("La limite de cinq questions par jour est atteinte. Reposez-la demain.", "The limit of five questions a day is reached. Ask again tomorrow.");
+    if (question.why === "advice") return t("Le wiki explique des connaissances générales et ne conseille pas sur un cas personnel. ",
+      "The wiki explains general knowledge and gives no advice on a personal case. ") + question.message;
+    if (question.why === "outside") return t("Une encyclopédie ne peut pas répondre à cette question. ", "An encyclopedia cannot answer this question. ") + question.message;
+    if (question.status === "failed") return t("L’IA n’a pas pu lire la question après plusieurs essais. Précisez-la pour relancer.",
+      "The AI could not read the question after several tries. Clarify it to start again.");
+    if (question.status === "queued") return t("Le programme transmet les questions une par une à l’IA. La page se met à jour seule.",
+      "The program hands questions to the AI one by one. This page updates by itself.");
+    if (question.status === "reading" && !question.answer) return t("Elle cherche la réponse dans les fiches publiées. La page se met à jour seule.",
+      "It looks for the answer in the published knowledges. This page updates by itself.");
+    if (question.status === "writing") return question.answer
+      ? t("Voici ce que disent déjà les fiches. La réponse sera complétée quand les fiches ci-dessous seront prêtes.",
+        "This is what the knowledges already say. The answer will be completed when those below are ready.")
+      : t("Les fiches ci-dessous sont en cours d’écriture. La réponse viendra ensuite.", "The knowledges below are being written. The answer will follow.");
+    return "";
+  }
+
+  /** The written answer comes first. The state of each point follows, for a reader who wants to know what it rests on. */
+  function answered(row) {
+    const question = row.question;
+    const text = explanation(question);
+    const works = {queued:t("en attente","waiting"), running:t("en cours d’écriture","being written"), delivered:t("prête","ready"),
+      refused:t("non acquise","not acquired"), stopped:t("arrêtée","stopped"), choice:t("sens à choisir dans Nouvelles connaissances","meaning to choose in New knowledges")};
+    const states = {existing:t("Dans les fiches","In the knowledges"), incomplete:t("À compléter","To complete"), missing:t("Manquant","Missing")};
+    const node = el("section", {class:"question-answer"}, el("h3", {}, questionStates[question.status] ?? question.status), text && el("p", {}, text));
+    if (question.answer) {
+      if (question.answer.outdated) node.append(el("p", {class:"question-outdated"}, t("Une fiche a changé depuis cette réponse. Ouvrez-la pour lire le texte actuel.",
+        "A knowledge has changed since this answer. Open it to read the present text.")));
+      node.append(el("div", {class:"question-text"}, question.answer.paragraphs.map(part => el("div", {}, el("p", {}, part.text),
+        part.sources.length ? el("p", {class:"question-sources"}, t("D’après : ","From: "), ...separated(part.sources.map(reader))) : null))));
+    } else {
+      const shown = question.points.flatMap(point => point.passages);
+      if (shown.length && !moving(question.status)) node.append(el("p", {}, t("Aucune réponse rédigée n’a passé les contrôles. Voici les passages utiles.",
+        "No written answer passed the checks. Here are the useful passages.")),
+      ...shown.map(part => el("blockquote", {}, el("p", {}, part.text), el("footer", {}, reader(part.link)))));
+    }
+    const open = question.points.filter(point => point.state !== "existing");
+    if (question.points.length > 1 || open.length) node.append(el("h3", {}, t("Points de la question","Points of the question")),
+      el("ul", {class:"question-points"}, question.points.map(point => el("li", {}, el("strong", {}, states[point.state] ?? point.state), " · ", point.need,
+        point.link ? [" ", reader(point.link)] : point.title ? ` (${point.title})` : null))));
+    if (question.works.length) node.append(el("h3", {}, t("Fiches demandées pour cette question","Knowledges asked for this question")),
+      el("ul", {class:"question-points"}, question.works.map(work => el("li", {}, el("strong", {}, work.title), " · ",
+        work.complete ? t("complément ","completion ") : "", works[work.status] ?? work.status))));
+    if (question.status === "choice") node.append(proposals(row));
+    return node;
+  }
+
+  function proposals(row) {
+    const question = row.question;
+    const boxes = question.proposed.map(() => el("input", {type:"checkbox"}));
+    const list = el("ul", {class:"question-points"}, question.proposed.map((made, index) => el("li", {}, mayLaunch
+      ? el("label", {class:"row"}, boxes[index], el("span", {}, el("strong", {}, made.title), made.complete ? t(" · à compléter : "," · to complete: ") : t(" · à écrire : "," · to write: "), made.cover))
+      : [el("strong", {}, made.title), " · ", made.cover])));
+    if (!mayLaunch) return el("div", {}, el("p", {}, t("Un responsable du wiki doit accepter ces fiches avant leur écriture.", "Someone in charge of the wiki must accept these knowledges before they are written.")), list);
+    const send = async (event, writings) => {
+      event.target.disabled = true;
+      try {
+        await api("K05", {id:row.id, revision:question.revision, writings});
+        refresh();
+      } catch (error) {
+        event.target.disabled = false;
+        report(error);
+      }
+    };
+    return el("div", {}, el("p", {}, t("Choisissez les fiches à faire écrire.", "Choose the knowledges to write.")), list, el("div", {class:"actions"},
+      el("button", {type:"button", onclick:event => {
+        const writings = boxes.flatMap((box, index) => box.checked ? [index + 1] : []);
+        if (!writings.length) return notice(t("Cochez au moins une fiche.", "Tick at least one knowledge."), true);
+        return send(event, writings);
+      }}, t("Faire écrire","Have them written")),
+      el("button", {type:"button", class:"secondary", onclick:event => send(event, [])}, t("Garder la réponse actuelle","Keep the present answer"))));
+  }
+
   const reasons = new Map([
     ["value_unavailable", t("Valeur non disponible", "Value unavailable")],
     ["conflicting_values", t("Valeurs contradictoires", "Conflicting values")],
@@ -69,7 +157,7 @@ export async function render(ui) {
   }
   const entry = row => el("article", {},
     el("h2", {}, link("/requests/" + encodeURIComponent(row.id), row.payload.text)),
-    el("small", {}, answerState(row, current(row)?.parts || []), " · ", updated(row.updatedAt)));
+    el("small", {}, questionStates[row.questionStatus] ?? answerState(row, current(row)?.parts || []), " · ", updated(row.updatedAt)));
 
   function answerValue({value, label}) {
     if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -128,7 +216,7 @@ export async function render(ui) {
     const use = el("input", {value:row?.payload.intendedUse || "", maxlength:256});
     const reason = el("input", {required:!!row});
     const submit = el("button", {}, row ? t("Préciser","Clarify") : t("Envoyer ma demande","Submit request"));
-    const form = el("form", {class:"request-form"}, el("label", {}, t("Que cherchez-vous ?","What are you looking for?"), text),
+    const form = el("form", {class:"request-form"}, el("label", {}, t("Posez votre question","Ask your question"), text),
       el("label", {}, t("Usage prévu, facultatif","Intended use, optional"), use),
       el("label", {class:"row"}, verify, el("span", {}, t("Demander une vérification indépendante","Request independent verification"))),
       row && el("label", {}, t("Motif de la modification ou du retrait","Reason for clarification or withdrawal"), reason),
@@ -150,7 +238,7 @@ export async function render(ui) {
   }
   function review(row) {
     const last = current(row);
-    const section = el("article", {}, el("h2", {}, row.payload.text), answers(row), detail(row));
+    const section = el("article", {}, el("h2", {}, row.payload.text), row.question ? answered(row) : answers(row), detail(row));
     if (row.archived || ["withdrawn","satisfied","rejected","abandoned"].includes(row.state)) return section;
     const reason = el("textarea", {required:true});
     const apply = async (action, parts) => {
@@ -211,9 +299,23 @@ export async function render(ui) {
   }
   if (path.id) {
     const row = await api("A21", {id:path.id});
-    root.append(link("/requests/",t("Toutes mes demandes","All requests")),el("h2",{},row.payload.text),answers(row));
+    const shown = el("div", {"aria-live":"polite"}, row.question ? answered(row) : answers(row));
+    root.append(link("/requests/",t("Toutes mes demandes","All requests")),el("h2",{},row.payload.text),shown);
+    if (moving(row.question?.status)) {
+      // Only this part changes, so that words being typed below are never lost.
+      const timer = setInterval(async () => {
+        if (document.hidden) return;
+        try {
+          const next = await api("A21", {id:path.id});
+          if (next.question?.revision === row.question.revision && JSON.stringify(next.question.works) === JSON.stringify(row.question.works)) return;
+          row.question = next.question;
+          shown.replaceChildren(answered(next));
+          if (!moving(next.question?.status)) clearInterval(timer);
+        } catch { /* The next look tries again. */ }
+      }, 10000);
+    }
     const choiceGroups = new Map();
-    for (const choice of submissionClosed("A22") ? [] : row.choices || []) {
+    for (const choice of submissionClosed("A22") || row.question ? [] : row.choices || []) {
       if (!choiceGroups.has(choice.question)) {
         const group = el("fieldset", {}, el("legend", {}, choice.query));
         choiceGroups.set(choice.question, group);
