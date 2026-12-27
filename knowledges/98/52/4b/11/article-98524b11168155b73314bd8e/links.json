@@ -1,0 +1,21 @@
+{
+  "texts": {
+    "9b08484e69dd44104ddc64dba4673b15fb2cb86746da374c848a23ad2fcee38a": [
+      [
+        69,
+        77,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Évaluation des modèles de langage",
+    "proper": false,
+    "forms": [
+      "Évaluation des modèles de langage",
+      "évaluation des grands modèles de langage",
+      "évaluation des LLM"
+    ]
+  }
+}
