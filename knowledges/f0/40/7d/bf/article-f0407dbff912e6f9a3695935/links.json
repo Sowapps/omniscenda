@@ -1,0 +1,47 @@
+{
+  "texts": {
+    "b205b092039f02e362515e966a1701d01d92df847303f6fab1bad42568eb7aa2": [
+      [
+        640,
+        651,
+        "article-4965a7d8cf9ffb7b0f184431"
+      ]
+    ],
+    "f883a8e37828b0dab13ef91beab9d4783768082645f28261204ff00d9cb4f9b9": [
+      [
+        571,
+        581,
+        "article-c3945c56e5be4461f4e4f913"
+      ]
+    ]
+  },
+  "refused": {
+    "b205b092039f02e362515e966a1701d01d92df847303f6fab1bad42568eb7aa2": [
+      [
+        338,
+        346,
+        "article-3de52726b17a932febc368c2"
+      ],
+      [
+        469,
+        477,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ],
+    "6f83655cbcf1fec72137c23526db7ec5e6ede2e9d873fea010e923353c2ce753": [
+      [
+        1128,
+        1137,
+        "article-c3945c56e5be4461f4e4f913"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Ascenseur hydraulique",
+    "proper": false,
+    "forms": [
+      "Ascenseur hydraulique",
+      "Ascenseurs hydrauliques"
+    ]
+  }
+}
