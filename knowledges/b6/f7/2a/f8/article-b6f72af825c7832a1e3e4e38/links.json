@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "fd5494c70d197136f7959835cbe9d5b1301ea6fe480ac0254251a159f1a41822": [
+      [
+        254,
+        265,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ],
+    "7459f4854e249c9ae3fd16f4fb19340a966a928068b7036fc971711d9a887d3f": [
+      [
+        779,
+        813,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "850d3be5437770be84d0863aa5fa3b191d73eb561a38aff1e36c339cf489308f": [
+      [
+        1382,
+        1391,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Lac Érié",
+    "proper": true,
+    "forms": [
+      "Lac Érié"
+    ]
+  }
+}
