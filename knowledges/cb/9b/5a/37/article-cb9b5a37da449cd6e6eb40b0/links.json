@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "5e7112e84b9027e534eba976bf74a4eba75dd19abb5dceca3f2fcc23acd079f0": [
+      [
+        425,
+        454,
+        "article-2d1bb4484356b25106230ee3"
+      ]
+    ]
+  },
+  "refused": {
+    "13c08275455b41b64b8a074bef136199c4412d7b2bd28117586fbbcd6eb8c0b5": [
+      [
+        101,
+        115,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ],
+    "b57a54654de00457897de0e52d026f2b3a6a597dd72d837b43e500e49e8fcce2": [
+      [
+        240,
+        254,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Accord de Paris sur le climat",
+    "proper": true,
+    "forms": [
+      "Accord de Paris sur le climat",
+      "Accord de Paris"
+    ]
+  }
+}
