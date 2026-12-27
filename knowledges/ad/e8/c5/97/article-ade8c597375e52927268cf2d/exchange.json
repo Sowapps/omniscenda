@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Pratique de développement logiciel, en informatique, consistant à fusionner fréquemment les modifications du code dans un dépôt partagé, avec compilation et tests automatisés à chaque fois.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/pratiques",
+  "alias": "integration-continue",
+  "filename": "article-ade8c597375e52927268cf2d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3bc9b0992ae68db14563b245e3ec474b799aeac2994566cb4f6da5b05a7b41c7",
+    "layout.json": "6d6c1a35822803d14ee9827025fda2c14863408b42c71ec78be44dcf5d6b8d04",
+    "links.json": "81b78eab9128246185fb8fd421226b7d581952b4fe1cbc24326ce0b1a3d129b4",
+    "record.json": "5732b3469218f2b7fd4eeadb21658f6cd833d8fa4c00f401a2c39f9f3dcb4cb3"
+  }
+}
