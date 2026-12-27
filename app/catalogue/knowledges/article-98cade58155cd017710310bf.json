@@ -1,0 +1,237 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-98cade58155cd017710310bf",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le World Wide Web Consortium, ou W3C, est une organisation internationale à but non lucratif qui élabore des normes techniques ouvertes pour le Web. Fondé en 1994 par Tim Berners-Lee, l'inventeur du Web, il réunit des organisations membres, un personnel permanent et des contributeurs du public. Ses normes, appelées « recommandations », portent notamment sur HTML, le langage qui structure les pages, et sur CSS, qui en règle la présentation. Le consortium annonçait plus de 400 organisations membres en janvier 2023, lorsqu'il est devenu une entité juridique autonome, constituée aux États-Unis.",
+    "leadRefs": [
+      "source-b0e3e62a4afdf9605663f9d2",
+      "source-02b728979f0069d6733d361f",
+      "source-61e7224c8f948577e30de2f0",
+      "source-11aeb69c8076d16b32c23fb1"
+    ],
+    "policy": {
+      "attribution": "World Wide Web Consortium",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Mission et domaines couverts",
+        "refs": [
+          "source-b0e3e62a4afdf9605663f9d2",
+          "source-61e7224c8f948577e30de2f0",
+          "source-c7666476d9fe9c4efa122d9c",
+          "source-02b728979f0069d6733d361f"
+        ],
+        "text": "Le W3C se donne pour mission de faire fonctionner le Web « pour tous ». Une norme commune décrit une technologie de la même façon pour tous ceux qui l'utilisent, qu'ils conçoivent des sites, des navigateurs ou des appareils. Le consortium veut ainsi préserver une architecture cohérente malgré l'évolution rapide des techniques.\n\nSon activité dépasse les langages de base des pages. En 2019, il disait mener plus de 300 spécifications, c'est-à-dire des descriptions techniques détaillées, dans des domaines comme les paiements, la sécurité ou l'automobile. En 2023, il revendiquait près de cinq cents normes ouvertes. Ces deux nombres viennent du W3C lui-même et ne désignent pas forcément le même ensemble de documents : leur écart ne mesure donc pas une croissance.\n\nL'accessibilité, c'est-à-dire la possibilité pour les personnes handicapées d'utiliser le Web, est un autre axe de travail. Le W3C publie à ce sujet des règles pour l'accessibilité des contenus, connues sous le sigle anglais WCAG. Il s'intéresse aussi à la prise en charge des nombreuses langues et écritures du monde."
+      },
+      {
+        "heading": "De la fondation à l'autonomie",
+        "refs": [
+          "source-61e7224c8f948577e30de2f0"
+        ],
+        "text": "Tim Berners-Lee invente le Web en 1989, puis écrit en 1990 le premier serveur et le premier navigateur. Les techniques évoluent vite et de nombreuses entreprises, qui y investissent de plus en plus, poussent à créer un organisme chargé de coordonner les normes. Le W3C naît en octobre 1994 au laboratoire d'informatique du Massachusetts Institute of Technology (MIT), aux États-Unis. Il est créé en collaboration avec le CERN, le laboratoire européen de physique où le Web est apparu, et avec le soutien de la DARPA, agence de recherche de la défense américaine, et de la Commission européenne.\n\nLe consortium s'appuie d'abord sur des institutions « hôtes ». Au MIT s'ajoutent l'institut français Inria en avril 1995, puis l'université japonaise Keio en 1996. En 2003, le groupement de recherche européen ERCIM prend la suite d'Inria. L'université chinoise Beihang est annoncée comme quatrième hôte en 2013. Ces institutions se partagent la gestion administrative des membres et emploient le personnel, qui travaille sous la direction du W3C.\n\nCe modèle prend fin au début de 2023, avec la création d'une organisation à but non lucratif d'intérêt public. Selon le W3C, le changement conserve la mission et le processus de normalisation. Il doit aussi permettre des partenariats au-delà de l'Europe et de l'Asie."
+      },
+      {
+        "heading": "Membres, direction et ressources",
+        "refs": [
+          "source-d57482b61233eac9616264a1",
+          "source-02b728979f0069d6733d361f",
+          "source-b0e3e62a4afdf9605663f9d2"
+        ],
+        "text": "Les membres sont des organisations de toutes tailles : entreprises, établissements d'enseignement, organismes publics ou structures sans but lucratif. Il n'existe pas d'adhésion individuelle. Une personne extérieure peut toutefois rejoindre certains groupes comme « expert invité », avec l'accord de leurs responsables, et le public dispose d'autres moyens de participer. Le total de plus de 400 membres date de 2023 et ne permet pas de connaître l'effectif actuel.\n\nLa cotisation varie selon le chiffre d'affaires de l'organisation, sa nature et le pays de son siège. Le W3C présente ce barème comme un moyen de favoriser la diversité de ses membres.\n\nUn président-directeur général et un conseil d'administration dirigent l'organisation. Lors de la réforme de 2023, le W3C a prévu que les membres du consortium soient majoritaires dans ce conseil, chargé des opérations et de la stratégie. Deux autres instances interviennent dans la normalisation. Le conseil consultatif (Advisory Board) guide l'évolution des règles de procédure. Le groupe d'architecture technique (Technical Architecture Group) est la plus haute autorité sur les questions techniques. Tim Berners-Lee est désormais directeur émérite et membre honoraire du conseil d'administration."
+      },
+      {
+        "heading": "Du projet à la recommandation",
+        "refs": [
+          "source-f29c3dacef3f3654a62c69cd",
+          "source-11aeb69c8076d16b32c23fb1",
+          "source-b0e3e62a4afdf9605663f9d2",
+          "source-02b728979f0069d6733d361f"
+        ],
+        "text": "Les normes sont préparées dans des groupes de travail, ouverts aux membres, au personnel et aux experts invités. Ce sont les seuls groupes habilités à produire des recommandations. D'autres, dits communautaires, accueillent toute personne intéressée et servent souvent à faire mûrir des idées nouvelles.\n\nUn texte passe par trois grands stades. Le document de travail (Working Draft) est une version encore en préparation. La recommandation candidate peut être publiée sous forme d'instantané, ce qui signale que le texte a fait l'objet d'un large examen. Elle peut cependant contenir des fonctions encore modifiables ou absentes de certains logiciels, et le W3C ne l'approuve pas comme norme. La recommandation, malgré son nom modeste, est la norme approuvée. Elle décrit un ensemble stable de fonctions, déjà suffisamment mises en œuvre et accompagnées de tests. Certains groupes choisissent néanmoins de s'arrêter au stade candidat, qu'ils mettent à jour régulièrement.\n\nLes décisions se prennent en principe par consensus et les recommandations sont soumises à l'examen des membres. La politique de brevets du W3C vise des normes utilisables sans redevance. L'approbation finale compte aussi hors du consortium : un texte du W3C doit être une recommandation pour qu'une norme de l'ISO, l'Organisation internationale de normalisation, puisse y renvoyer."
+      },
+      {
+        "heading": "Le partage du travail sur HTML",
+        "refs": [
+          "source-c7666476d9fe9c4efa122d9c",
+          "source-3b8f44a18c15805f3f5c4492"
+        ],
+        "text": "Le W3C n'est pas le seul organisme à définir les technologies du Web. HTML est aujourd'hui développé principalement par le WHATWG, un groupe distinct dont le comité de pilotage est composé d'entreprises. Les deux organismes ont longtemps publié chacun leur version de HTML et du DOM, la représentation d'une page que les programmes peuvent consulter et modifier.\n\nIls ont jugé que l'existence de deux textes prétendant chacun faire référence était généralement nuisible. Un accord signé le 28 mai 2019 a donc prévu une version unique. Le WHATWG accueille le développement. Le W3C y transmet les problèmes et les propositions de sa communauté, puis cherche à faire approuver comme recommandations des versions soumises à examen. Il garde le droit de refuser cette approbation si sa communauté n'y est pas favorable.\n\nUne mise à jour entrée en vigueur le 30 juin 2021 a étendu cette coopération à d'autres spécifications, dont Web IDL, un langage qui sert à décrire les interfaces entre programmes. Le W3C peut les approuver, sans y être obligé."
+      },
+      {
+        "heading": "La controverse sur les vidéos protégées",
+        "refs": [
+          "source-50d497440c378cdeb42865ff"
+        ],
+        "text": "En 2017, l'adoption des Encrypted Media Extensions (EME) a divisé le consortium. Cette spécification permet à un navigateur de lire des vidéos protégées par des verrous numériques, ou DRM, sans module complémentaire. Elle décrit la communication avec un composant de déchiffrement, mais ce composant reste un logiciel propriétaire au code fermé. Pour une partie des critiques, cela contredit l'idée d'un Web ouvert.\n\nLe 6 juillet 2017, Tim Berners-Lee, alors directeur du W3C, a décidé d'en faire une recommandation. Il estimait que cette solution valait mieux pour les utilisateurs que les autres plateformes, notamment pour la sécurité, la vie privée et l'accessibilité. L'Electronic Frontier Foundation (EFF), une association américaine de défense des libertés numériques devenue membre en 2013 pour contester les DRM, a fait appel. Elle demandait des garanties contre les poursuites visant notamment les chercheurs en sécurité.\n\nSelon le site spécialisé InfoQ, 58,4 % des membres ont voté pour poursuivre et la proposition de l'EFF n'a pas été retenue. L'association a quitté le W3C après la publication. InfoQ ne précise pas si ce pourcentage se rapporte à tous les membres ou aux seuls votants. L'épisode montre qu'une recommandation peut être adoptée malgré un désaccord marqué."
+      },
+      {
+        "heading": "Le poids des grandes entreprises",
+        "refs": [
+          "source-b0e3e62a4afdf9605663f9d2",
+          "source-f29c3dacef3f3654a62c69cd"
+        ],
+        "text": "Le W3C se présente comme un lieu neutre à l'égard des fournisseurs. Chaque organisation y dispose d'une voix dans la recherche du consensus, mais la participation est très inégale. Une prépublication de 2025, diffusée sur arXiv, a compté les représentants envoyés dans les groupes du W3C, à partir de données sur les participants recueillies le 25 juillet 2024. Dans les groupes dotés d'une charte, qui comprennent les groupes de travail, la moitié des représentants viennent de seulement 20 organisations. Google arrive en tête avec 693 participants, soit 7,8 % du total, devant Microsoft.\n\nToujours selon cette étude, les grandes entreprises fournissent 69 % des représentants des membres. Parmi ces mêmes représentants, 66 % viennent d'organisations ayant leur siège aux États-Unis, contre 8 % pour la Chine. Les auteurs relèvent que des travaux antérieurs, fondés sur d'autres indicateurs, aboutissaient aussi à une prédominance des grandes sociétés.\n\nUne présence nombreuse peut faciliter la coordination et renforcer une position pendant les discussions. Elle ne prouve pas à elle seule qu'une entreprise dicte les normes : les auteurs rappellent que la rédaction des textes et la présidence des groupes peuvent aussi peser. Leur étude décrit en outre la situation de juillet 2024, alors que la composition des groupes change rapidement."
+      }
+    ],
+    "slug": "article-98cade58155cd017710310bf",
+    "sources": [
+      {
+        "edition": "web-5fa6ef2cc1df26dd · 2026-12-27 · 1e25e3ed46cbf4eabe833ac770acd64a638d87725e016b2225119ff5570f26ba",
+        "id": "source-b0e3e62a4afdf9605663f9d2",
+        "locator": "https://www.w3.org/about/",
+        "policy": {
+          "attribution": "About us | W3C · web-5fa6ef2cc1df26dd · 2026-12-27 · 1e25e3ed46cbf4eabe833ac770acd64a638d87725e016b2225119ff5570f26ba",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "About us | W3C · web-5fa6ef2cc1df26dd · 2026-12-27 · 1e25e3ed46cbf4eabe833ac770acd64a638d87725e016b2225119ff5570f26ba",
+        "url": ""
+      },
+      {
+        "edition": "web-539815599a542aa3 · 2026-12-27 · 7eeeffcf0f82f462a951d602679b218146475e51d0255b048ad94b526deb11b7",
+        "id": "source-02b728979f0069d6733d361f",
+        "locator": "https://www.w3.org/press-releases/2023/w3c-le-launched/",
+        "policy": {
+          "attribution": "W3C re-launched as a public-interest non-profit organization | 2023 | Press releases | W3C · web-539815599a542aa3 · 2026-12-27 · 7eeeffcf0f82f462a951d602679b218146475e51d0255b048ad94b526deb11b7",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "W3C re-launched as a public-interest non-profit organization | 2023 | Press releases | W3C · web-539815599a542aa3 · 2026-12-27 · 7eeeffcf0f82f462a951d602679b218146475e51d0255b048ad94b526deb11b7",
+        "url": ""
+      },
+      {
+        "edition": "web-1d48666ffab55db6 · 2026-12-27 · cc461e2922de8fad61bf7c9593dd1cc6df51c1461bd3bf0e84a7555552bf7d7e",
+        "id": "source-61e7224c8f948577e30de2f0",
+        "locator": "https://www.w3.org/about/history/",
+        "policy": {
+          "attribution": "History | About us | W3C · web-1d48666ffab55db6 · 2026-12-27 · cc461e2922de8fad61bf7c9593dd1cc6df51c1461bd3bf0e84a7555552bf7d7e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "History | About us | W3C · web-1d48666ffab55db6 · 2026-12-27 · cc461e2922de8fad61bf7c9593dd1cc6df51c1461bd3bf0e84a7555552bf7d7e",
+        "url": ""
+      },
+      {
+        "edition": "web-e19ec6e7a7f7af39 · 2026-12-27 · c3aca42e8df412a2aa23c5ee1aef55cc590bc5abb802490581dadbab4b2b69ab",
+        "id": "source-11aeb69c8076d16b32c23fb1",
+        "locator": "https://www.w3.org/guide/process/living-cr-rec.html",
+        "policy": {
+          "attribution": "Considerations on the final maturity stage of group deliverables · web-e19ec6e7a7f7af39 · 2026-12-27 · c3aca42e8df412a2aa23c5ee1aef55cc590bc5abb802490581dadbab4b2b69ab",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Considerations on the final maturity stage of group deliverables · web-e19ec6e7a7f7af39 · 2026-12-27 · c3aca42e8df412a2aa23c5ee1aef55cc590bc5abb802490581dadbab4b2b69ab",
+        "url": ""
+      },
+      {
+        "edition": "web-2b4a32ceba6e603a · 2026-12-27 · 200c9615dd76f62fe523d515a266902fa88531a581631b3e1bd21018e86fa807",
+        "id": "source-c7666476d9fe9c4efa122d9c",
+        "locator": "https://www.w3.org/blog/2019/w3c-and-whatwg-to-work-together-to-advance-the-open-web-platform/",
+        "policy": {
+          "attribution": "W3C and WHATWG to work together to advance the open Web platform | 2019 | Blog | W3C · web-2b4a32ceba6e603a · 2026-12-27 · 200c9615dd76f62fe523d515a266902fa88531a581631b3e1bd21018e86fa807",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "W3C and WHATWG to work together to advance the open Web platform | 2019 | Blog | W3C · web-2b4a32ceba6e603a · 2026-12-27 · 200c9615dd76f62fe523d515a266902fa88531a581631b3e1bd21018e86fa807",
+        "url": ""
+      },
+      {
+        "edition": "web-c86b9337012668f6 · 2026-12-27 · 0b46316d2d37844d6e0191b180f976aa7f5509185038a340cfeef89d1c7384ec",
+        "id": "source-d57482b61233eac9616264a1",
+        "locator": "https://www.w3.org/membership/",
+        "policy": {
+          "attribution": "Why join W3C | W3C · web-c86b9337012668f6 · 2026-12-27 · 0b46316d2d37844d6e0191b180f976aa7f5509185038a340cfeef89d1c7384ec",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Why join W3C | W3C · web-c86b9337012668f6 · 2026-12-27 · 0b46316d2d37844d6e0191b180f976aa7f5509185038a340cfeef89d1c7384ec",
+        "url": ""
+      },
+      {
+        "edition": "web-31e14d69608573c3 · 2026-12-27 · e08b7ac0d2e90bf380bc08f6168c830e394b66861bedea98682a32b1edf506dc",
+        "id": "source-f29c3dacef3f3654a62c69cd",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2511.05713",
+        "policy": {
+          "attribution": "[2511.05713] Who shapes Web standards? Uncovering the main topics of interest in the W3C · web-31e14d69608573c3 · 2026-12-27 · e08b7ac0d2e90bf380bc08f6168c830e394b66861bedea98682a32b1edf506dc",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2511.05713] Who shapes Web standards? Uncovering the main topics of interest in the W3C · web-31e14d69608573c3 · 2026-12-27 · e08b7ac0d2e90bf380bc08f6168c830e394b66861bedea98682a32b1edf506dc",
+        "url": ""
+      },
+      {
+        "edition": "web-6eb4a2226eac961b · 2026-12-27 · 088e114d84aa505d8f268ec68d428f9498d79b0a8b15e4d777441d22a643cf5e",
+        "id": "source-3b8f44a18c15805f3f5c4492",
+        "locator": "https://www.w3.org/2021/06/WHATWG-W3C-MOU_2021_update.html",
+        "policy": {
+          "attribution": "W3C/WHATWG Relationship update · web-6eb4a2226eac961b · 2026-12-27 · 088e114d84aa505d8f268ec68d428f9498d79b0a8b15e4d777441d22a643cf5e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "W3C/WHATWG Relationship update · web-6eb4a2226eac961b · 2026-12-27 · 088e114d84aa505d8f268ec68d428f9498d79b0a8b15e4d777441d22a643cf5e",
+        "url": ""
+      },
+      {
+        "edition": "web-24d63e18d3f9c0f3 · 2026-12-27 · 63b006a697d6578120cffe0b990080d6f7d5630ffb3455ca3caec6298b1a7944",
+        "id": "source-50d497440c378cdeb42865ff",
+        "locator": "https://www.infoq.com/news/2017/09/w3c-drm-eme-standard-eff/",
+        "policy": {
+          "attribution": "W3C Publishes DRM as a Recommendation - InfoQ · web-24d63e18d3f9c0f3 · 2026-12-27 · 63b006a697d6578120cffe0b990080d6f7d5630ffb3455ca3caec6298b1a7944",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "W3C Publishes DRM as a Recommendation - InfoQ · web-24d63e18d3f9c0f3 · 2026-12-27 · 63b006a697d6578120cffe0b990080d6f7d5630ffb3455ca3caec6298b1a7944",
+        "url": ""
+      }
+    ],
+    "title": "World Wide Web Consortium",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-27T11:18:06+00:00",
+      "id": "article-98cade58155cd017710310bf",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
