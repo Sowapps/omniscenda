@@ -1,0 +1,25 @@
+{
+  "texts": {
+    "0c78983a51beb10b770e6db5342ca2e589fbb02df6255ffc281f85698876cfc0": [
+      [
+        30,
+        33,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        293,
+        297,
+        "article-b13664b51f14622a08212faf"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "PNG",
+    "proper": true,
+    "forms": [
+      "PNG",
+      "Portable Network Graphics"
+    ]
+  }
+}
