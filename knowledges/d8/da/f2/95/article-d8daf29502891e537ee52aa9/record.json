@@ -1,0 +1,186 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d8daf29502891e537ee52aa9",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La pizza de Chicago, appelée en anglais « deep-dish pizza » (pizza en plat profond), est une spécialité de la cuisine américaine. Sa pâte tapisse le fond et remonte le long des parois d'un moule rond et profond. On la garnit d'une épaisse couche de fromage, souvent de saucisse, puis on la recouvre de sauce tomate. Haute et lourde, elle se mange le plus souvent avec une fourchette et un couteau. Elle est apparue à Chicago à l'automne 1943, dans le restaurant connu ensuite sous le nom de Pizzeria Uno. L'identité de son inventeur reste discutée. Devenue un emblème de la ville, elle n'est pourtant pas la seule pizza locale : une version à pâte fine, découpée en carrés, y est aussi très appréciée.",
+  "leadRefs": [
+    "source-5ed1a27f44710fa8142980d6",
+    "source-fe7ea4beede4b012fbacf744",
+    "source-63580a680d3493e83e3e3555",
+    "source-ad4e6f045e730030b95209d2"
+  ],
+  "policy": {
+    "attribution": "Pizza de Chicago",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Moule, pâte et garniture",
+      "refs": [
+        "source-63580a680d3493e83e3e3555",
+        "source-730244fb4786f541e0df0838",
+        "source-ad4e6f045e730030b95209d2",
+        "source-fe7ea4beede4b012fbacf744",
+        "source-5ed1a27f44710fa8142980d6"
+      ],
+      "text": "Le moule donne sa forme au plat. National Geographic décrit un récipient en fonte, tandis que la recette du magazine culinaire America's Test Kitchen emploie des moules à gâteau foncés de 9 pouces (environ 23 cm), dont la couleur aide le dessous à devenir croustillant. La pâte, levée, est enrichie d'huile d'olive ou de beurre, selon National Geographic. Pour le style d'origine, le musée d'histoire de Chicago décrit une croûte épaisse et sucrée, semblable à un fond de tarte.\n\nLa croûte varie cependant d'une maison à l'autre. America's Test Kitchen s'inspire ainsi de la pizzeria My Pi, dont la pizza est relativement mince pour ce genre, mais assez ferme pour porter son contenu, avec une croûte solide, pourtant friable et légère.\n\nLe fromage est en général de la mozzarella. La saucisse italienne est l'une des garnitures les plus courantes à Chicago, et l'on trouve aussi des oignons, des poivrons verts, des champignons ou du pepperoni, un saucisson pimenté. L'ordre du fromage et des autres garnitures change selon les descriptions, mais la sauce tomate vient au-dessus. Un peu de parmesan peut terminer l'ensemble."
+    },
+    {
+      "heading": "Une cuisson longue",
+      "refs": [
+        "source-ad4e6f045e730030b95209d2",
+        "source-fe7ea4beede4b012fbacf744",
+        "source-730244fb4786f541e0df0838"
+      ],
+      "text": "Une pizza aussi chargée demande du temps. Le musée d'histoire de Chicago indique, pour le style d'origine, cinquante à soixante minutes de cuisson pour une pizza de taille moyenne, dans un four très chaud. De la semoule de maïs, répandue en abondance dans le moule, aidait à isoler la pâte. Le musée ajoute que cette attente laissait aux clients le loisir de boire du vin italien. Ces indications ne valent pas pour toutes les recettes actuelles, car la durée dépend du four, du moule et de la taille.\n\nLa longueur de la cuisson éclaire aussi la place de la sauce. D'après la chaîne de pizzerias Giordano's, on la verse sur le fromage pour empêcher celui-ci de brûler. C'est l'explication d'un professionnel, et non le résultat d'un essai comparatif."
+    },
+    {
+      "heading": "Naissance dans une ancienne taverne",
+      "refs": [
+        "source-ad4e6f045e730030b95209d2",
+        "source-63580a680d3493e83e3e3555",
+        "source-5ed1a27f44710fa8142980d6"
+      ],
+      "text": "La pizza existait à Chicago avant cette spécialité. Selon le musée d'histoire de la ville, quelques boulangeries en vendaient dès la fin du XIXe siècle, et des familles italiennes en servaient dans leurs quartiers. Elle y restait pourtant rare à la veille de l'ouverture du restaurant, d'après National Geographic.\n\nEn 1942, l'artiste et patron de bar italien Ric Riccardo achète une taverne déjà équipée de fours à pizza, rapporte la chaîne publique WTTW d'après les recherches de l'historien de la pizza Peter Regas. Le journaliste Steve Dolinsky raconte qu'il y trouve des moules à gâteau et que l'on commence à y presser la pâte, en la remontant un peu sur le bord. L'établissement ouvre en 1943 sous le nom de Pizzeria Riccardo, au 29 East Ohio Street. Le musée relie le projet à la guerre : des habitants pensaient que les soldats américains, qui avaient découvert la pizza en Italie, en voudraient à leur retour.\n\nToujours selon Regas, cette première version mesurait environ 1 pouce (2,5 cm) de haut, soit la moitié de la hauteur actuelle, et sa pâte ordinaire ne contenait que de la farine, de la levure, du sel et de l'eau. Le musée attribue pourtant au style d'origine une croûte sucrée, sans préciser à partir de quand. La pâte enrichie d'huile serait venue dans les années 1950 d'Alice Mae Redmond, cuisinière originaire du Mississippi, qui s'inspira de sa recette de biscuits du Sud, de petits pains tendres."
+    },
+    {
+      "heading": "Une invention disputée",
+      "refs": [
+        "source-63580a680d3493e83e3e3555",
+        "source-ad4e6f045e730030b95209d2",
+        "source-fe7ea4beede4b012fbacf744"
+      ],
+      "text": "La légende entretenue par l'enseigne Uno attribue la recette à Ike Sewell, un Texan qui vendait de l'alcool. Peter Regas, cité par National Geographic, la conteste : Sewell ne se serait associé à Riccardo qu'au début de 1944 et aurait surtout apporté de l'argent. Riccardo serait donc le véritable instigateur. Il n'est toutefois pas certain qu'il ait cuisiné lui-même la première pizza, car il était homme d'affaires et artiste, et non cuisinier.\n\nD'autres récits désignent Rudy Malnati père, gérant de l'établissement, ou son fils Lou. Regas dit avoir trouvé des indices montrant que Malnati n'y est arrivé que quelques années plus tard. Le musée d'histoire de Chicago présente les faits autrement : il associe Sewell et sa femme Florence au projet et place Lou Malnati dans l'équipe de départ.\n\nLe récit commercial a pesé dans ce débat. Riccardo meurt en 1954, et Sewell reste seul propriétaire. Il vend en 1977 à un groupe de Boston, qui, selon National Geographic, simplifie l'histoire en lui donnant tout le mérite. Le lieu et la date font ainsi l'objet d'un large accord, mais pas le nom de l'inventeur."
+    },
+    {
+      "heading": "Pizza farcie et bord caramélisé",
+      "refs": [
+        "source-63580a680d3493e83e3e3555",
+        "source-fe7ea4beede4b012fbacf744",
+        "source-5ed1a27f44710fa8142980d6"
+      ],
+      "text": "Deux variantes sont souvent confondues avec la recette d'origine. La pizza farcie, ou « stuffed pizza », reçoit une seconde couche de pâte posée sur le fromage et la garniture, puis la sauce. Elle est très haute et plus nourrissante. Il ne faut pas la confondre avec une pizza dont seul le bord est fourré. Les chaînes Nancy's et Giordano's en servent toutes deux.\n\nGiordano's présente la famille de ses fondateurs, les frères Efren et Joseph Boglio, comme l'un des principaux acteurs de cette création, survenue plusieurs décennies après 1943. L'enseigne parle ici de sa propre histoire. Ce témoignage ne permet pas de dire quelle pizzeria a servi la première pizza farcie, ni en quelle année.\n\nL'autre variante, dite « pan pizza », est associée à la pizzeria Pequod's et à son fondateur, Burt Katz. On y parsème du fromage entre la pâte et la paroi du moule. Il caramélise à la cuisson et forme un bord brun."
+    },
+    {
+      "heading": "Du restaurant aux chaînes",
+      "refs": [
+        "source-5ed1a27f44710fa8142980d6",
+        "source-63580a680d3493e83e3e3555"
+      ],
+      "text": "Le succès entraîne l'ouverture d'une deuxième adresse, Pizzeria Due, en 1955 selon WTTW. La première prend alors le nom de Pizzeria Uno : en italien, les deux enseignes signifient « un » et « deux ». D'anciens membres de la maison contribuent ensuite à des concurrentes, Gino's East et Lou Malnati's, devenues à leur tour des chaînes.\n\nFondée en 1971, Lou Malnati's est la plus grande chaîne du genre selon National Geographic, qui lui attribue environ 80 établissements dans l'Illinois, le Wisconsin, l'Indiana et l'Arizona. Le plat a aussi gagné les cuisines privées. Une première recette destinée aux particuliers paraît dès 1945, d'après les archives du Chicago Tribune citées par le même magazine. Plusieurs chaînes, dont Uno et Lou Malnati's, vendent en outre des pizzas surgelées en magasin et par correspondance."
+    },
+    {
+      "heading": "Un emblème discuté dans sa ville",
+      "refs": [
+        "source-82f165f0768f0b9d3f1021c9",
+        "source-5ed1a27f44710fa8142980d6",
+        "source-63580a680d3493e83e3e3555"
+      ],
+      "text": "La renommée du plat ne dit pas ce que les habitants mangent au quotidien. Dans un reportage de la radio publique américaine vieux de plus d'une décennie, le service de commande en ligne GrubHub indiquait que près de 9 % des commandes de pizza à Chicago portaient sur des pizzas profondes ou farcies. Ce chiffre a ses limites. Un spécialiste du secteur y soulignait que les clients de GrubHub étaient plutôt jeunes et moins fortunés, alors que la pizza profonde coûte plus cher. Les données excluaient aussi Giordano's et Lou Malnati's, qui vendaient trois fois plus de pizzas profondes que de pizzas fines.\n\nPour Jon Porter, organisateur de visites gourmandes interrogé dans ce reportage, le vrai style local est la pizza fine dite « de taverne », bien plus ancienne selon lui. Marc Malnati, propriétaire de la chaîne Lou Malnati's, y défendait au contraire la pizza profonde. WTTW note que les habitants emmènent volontiers leurs visiteurs en manger une.\n\nLa rivalité avec New York nourrit également sa réputation. L'humoriste new-yorkais Jon Stewart a refusé à la télévision de la considérer comme une pizza et l'a traitée de gratin, avant de se raviser publiquement. Ces piques opposent surtout deux habitudes : la part new-yorkaise, mince, se plie à la main, ce que la version de Chicago ne permet guère."
+    }
+  ],
+  "slug": "article-d8daf29502891e537ee52aa9",
+  "sources": [
+    {
+      "edition": "web-3b71f365c93d6682 · 2026-12-27 · f99c7a40a2d4977a0890e7e36c57d0f87b90f967de1a485081f98a9494d0ff70",
+      "id": "source-5ed1a27f44710fa8142980d6",
+      "locator": "https://www.wttw.com/chicago-stories/iconic-foods/what-is-deep-dish-pizza",
+      "policy": {
+        "attribution": "What Is Deep Dish Pizza? | WTTW Chicago · web-3b71f365c93d6682 · 2026-12-27 · f99c7a40a2d4977a0890e7e36c57d0f87b90f967de1a485081f98a9494d0ff70",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Is Deep Dish Pizza? | WTTW Chicago · web-3b71f365c93d6682 · 2026-12-27 · f99c7a40a2d4977a0890e7e36c57d0f87b90f967de1a485081f98a9494d0ff70",
+      "url": ""
+    },
+    {
+      "edition": "web-3f1d2324a59bc10f · 2026-12-27 · e79ca13cc741623ab3eb4cf9f9e37273e5ad657cad006bec62f173ca536b6c21",
+      "id": "source-fe7ea4beede4b012fbacf744",
+      "locator": "https://giordanos.com/deep-dish-pizza-vs-stuffed-pizza/",
+      "policy": {
+        "attribution": "Deep-Dish vs. Stuffed Pizza: What's the Difference? - Giordanos · web-3f1d2324a59bc10f · 2026-12-27 · e79ca13cc741623ab3eb4cf9f9e37273e5ad657cad006bec62f173ca536b6c21",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Deep-Dish vs. Stuffed Pizza: What's the Difference? - Giordanos · web-3f1d2324a59bc10f · 2026-12-27 · e79ca13cc741623ab3eb4cf9f9e37273e5ad657cad006bec62f173ca536b6c21",
+      "url": ""
+    },
+    {
+      "edition": "web-85daa20cc835b4af · 2026-12-27 · 5328053d9e3f098ad96e52a1c58802af46d2e88ef3e28942ae223e70d647bd16",
+      "id": "source-63580a680d3493e83e3e3555",
+      "locator": "https://www.nationalgeographic.com/travel/article/story-behind-chicago-deep-dish-pizza",
+      "policy": {
+        "attribution": "What is the story behind Chicago deep dish pizza? | National Geographic · web-85daa20cc835b4af · 2026-12-27 · 5328053d9e3f098ad96e52a1c58802af46d2e88ef3e28942ae223e70d647bd16",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is the story behind Chicago deep dish pizza? | National Geographic · web-85daa20cc835b4af · 2026-12-27 · 5328053d9e3f098ad96e52a1c58802af46d2e88ef3e28942ae223e70d647bd16",
+      "url": ""
+    },
+    {
+      "edition": "web-ff4dc3010b353b13 · 2026-12-27 · 847f2142c79e2899a6db10dc789f6d059464cf0b2ec788e7c0dc2914ebcaa8f1",
+      "id": "source-ad4e6f045e730030b95209d2",
+      "locator": "https://www.chicagohistory.org/pizza-chicago-style/",
+      "policy": {
+        "attribution": "Pizza, Chicago Style - Chicago History Museum · web-ff4dc3010b353b13 · 2026-12-27 · 847f2142c79e2899a6db10dc789f6d059464cf0b2ec788e7c0dc2914ebcaa8f1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pizza, Chicago Style - Chicago History Museum · web-ff4dc3010b353b13 · 2026-12-27 · 847f2142c79e2899a6db10dc789f6d059464cf0b2ec788e7c0dc2914ebcaa8f1",
+      "url": ""
+    },
+    {
+      "edition": "web-d9e4d919361bd785 · 2026-12-27 · 779c38a1d034671d4336d0c37684eee038f4e8440204d6598182b3d8f8c2fe66",
+      "id": "source-730244fb4786f541e0df0838",
+      "locator": "https://www.americastestkitchen.com/recipes/15637-chicago-deep-dish-pizza",
+      "policy": {
+        "attribution": "Chicago Deep-Dish Pizza | America's Test Kitchen · web-d9e4d919361bd785 · 2026-12-27 · 779c38a1d034671d4336d0c37684eee038f4e8440204d6598182b3d8f8c2fe66",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chicago Deep-Dish Pizza | America's Test Kitchen · web-d9e4d919361bd785 · 2026-12-27 · 779c38a1d034671d4336d0c37684eee038f4e8440204d6598182b3d8f8c2fe66",
+      "url": ""
+    },
+    {
+      "edition": "web-2f840cd91d1236f4 · 2026-12-27 · 91779a5296c418f15a080be7c03481b5e37d415d98cfda7004d07d1c5bb1dcbd",
+      "id": "source-82f165f0768f0b9d3f1021c9",
+      "locator": "https://www.vermontpublic.org/2013-12-20/deep-dish-or-thin-crust-even-chicagoans-cant-agree",
+      "policy": {
+        "attribution": "Deep Dish Or Thin Crust? Even Chicagoans Can't Agree | Vermont Public · web-2f840cd91d1236f4 · 2026-12-27 · 91779a5296c418f15a080be7c03481b5e37d415d98cfda7004d07d1c5bb1dcbd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Deep Dish Or Thin Crust? Even Chicagoans Can't Agree | Vermont Public · web-2f840cd91d1236f4 · 2026-12-27 · 91779a5296c418f15a080be7c03481b5e37d415d98cfda7004d07d1c5bb1dcbd",
+      "url": ""
+    }
+  ],
+  "title": "Pizza de Chicago",
+  "type": "Article"
+}
