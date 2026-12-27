@@ -1,0 +1,50 @@
+{
+  "texts": {
+    "fecc0a46604dbab72d38ab139e2c19b937f662c6f7bc39e2556cd6bf967594b6": [
+      [
+        116,
+        124,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        597,
+        600,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ],
+      [
+        704,
+        707,
+        "article-1f0b3572741d6b68cb3b9036"
+      ],
+      [
+        886,
+        889,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "refused": {
+    "fecc0a46604dbab72d38ab139e2c19b937f662c6f7bc39e2556cd6bf967594b6": [
+      [
+        845,
+        849,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "6bc3c9f775f7cd8d39e8e5107dd17d40b135006a084cb700c5d0338d4c63d7b8": [
+      [
+        617,
+        621,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "UDP",
+    "proper": true,
+    "forms": [
+      "UDP",
+      "User Datagram Protocol"
+    ]
+  }
+}
