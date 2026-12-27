@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Parc naturel régional français, espace rural habité et protégé, situé dans le sud du Massif central, entre l'Hérault et le Tarn.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/paysages",
+  "alias": "parc-naturel-regional-du-haut-languedoc",
+  "filename": "article-e1878bc4d5741c375d277a9e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "19415886dbf0f3f9c24de20fb9a15af606df93a4d4b624d428ea5649469800d8",
+    "layout.json": "e18fa285bdc51a176e4f4b2f61b3bb887610a8dedf2dc39d581ee0b382b1a9a5",
+    "links.json": "9f3af9e144ead4a1e68707d450dcdc57540bff8d2c0391a4494e7f45f4b84833",
+    "record.json": "6ebb31d5e95c62f28b7c559cd4fdef88b5e19378e31f778b287bd43542b53424"
+  }
+}
