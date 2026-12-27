@@ -1,0 +1,62 @@
+{
+  "texts": {
+    "4478db95d6958ee0842e9770530b0f2bfa38a3e9c35120fc087171db2b23f431": [
+      [
+        43,
+        47,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        266,
+        280,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        488,
+        496,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "011828e4df0ccb09835c7f9105e6c13d59f5211581e6957f219bb3f235cd25a2": [
+      [
+        238,
+        246,
+        "article-6b1f90003eb9f8a538fadb3c"
+      ],
+      [
+        312,
+        320,
+        "article-b218f1d0a36ed9758fbee264"
+      ]
+    ],
+    "108d1a79b21f73d7b327f484cfd6e0fc76cff472da72e2d3b741fef4dc92bb38": [
+      [
+        750,
+        753,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ],
+      [
+        791,
+        799,
+        "article-fcc94e0aebef96509673a4b3"
+      ]
+    ]
+  },
+  "refused": {
+    "108d1a79b21f73d7b327f484cfd6e0fc76cff472da72e2d3b741fef4dc92bb38": [
+      [
+        1473,
+        1481,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "RFC 9110 — Sémantique commune de HTTP",
+    "proper": true,
+    "forms": [
+      "RFC 9110 — Sémantique commune de HTTP",
+      "RFC 9110"
+    ]
+  }
+}
