@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le makizushi est un plat de la cuisine japonaise, un sushi de riz vinaigré et de garniture roulé dans une feuille d'algue nori.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plats",
+  "alias": "makizushi",
+  "filename": "article-9b4aea7b686d49b25e8d7c30.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "069c8315ba0b2fbb3e1c767f38872f8535e72bae1228fee13fc2c5ca401c3a1b",
+    "layout.json": "2bb046553f1071c1bdaa2edb404499849cfc624decddf625d7d9a77d093844ad",
+    "links.json": "e7c49018d7e2ffbec23f3426cdf294d5783475903e9053a134146d26243eb7ec",
+    "record.json": "2490b6f62f8067451b7a098b9ea7b8bb07103357fa5439e8dddc329eaa5ca93b"
+  }
+}
