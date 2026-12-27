@@ -1,0 +1,234 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-92e43fa1622ea551ef80d51b",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "IPv6 est la version 6 du protocole Internet, c'est-à-dire des règles communes qui permettent de désigner les appareils reliés au réseau et de leur acheminer des données. Il est destiné à prendre la suite d'IPv4, dont la réserve d'adresses est devenue trop petite. Une adresse IP est une suite de nombres attribuée à un appareil connecté. IPv4 en offre environ 4,3 milliards, tandis qu'IPv6 en fournit un nombre si grand que l'Internet Society, l'organisation qui a coordonné son lancement mondial en 2012, le juge pratiquement illimité. Le passage d'une version à l'autre est lent et les deux fonctionnent côte à côte. Le 28 mars 2026, la part des utilisateurs qui accèdent aux services de Google par IPv6 a dépassé pour la première fois la moitié, avec 50,10 %. Cette moyenne cache de forts écarts entre pays. En France, les fournisseurs d'accès sont aussi nettement plus avancés que les sites web.",
+    "leadRefs": [
+      "source-de7ca8dbcad1b7f5ea6c2f72",
+      "source-9a713deaf5ccc42b4efd17c3",
+      "source-a1afb16883643a1548c41263",
+      "source-84cef6dab76ee4f2f3200a77",
+      "source-0e605787795556871856af3f"
+    ],
+    "policy": {
+      "attribution": "IPv6",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Des adresses plus nombreuses, des paquets organisés autrement",
+        "refs": [
+          "source-de7ca8dbcad1b7f5ea6c2f72",
+          "source-a1afb16883643a1548c41263",
+          "source-0e605787795556871856af3f",
+          "source-b4557956a91b5ebc4395cdfc",
+          "source-b763649a30472348405011e3"
+        ],
+        "text": "La différence la plus souvent mise en avant entre les deux versions est le nombre d'adresses disponibles. Dans un communiqué de juin 2012, l'Internet Society attribue à IPv6 plus de 340 milliards de milliards de milliards de milliards d'adresses, contre environ 4,3 milliards pour IPv4. L'organisation y voit le moyen de relier les personnes qui n'ont pas encore accès au réseau et de permettre à des appareils très divers de communiquer directement entre eux. Il s'agit de l'argumentaire d'un promoteur du protocole, mais le constat de départ est partagé. Le RIPE NCC, qui distribue les adresses en Europe, au Moyen-Orient et dans une partie de l'Asie centrale, estime lui aussi qu'IPv4 ne compte pas assez d'adresses pour un Internet de la taille actuelle.\n\nUne adresse IPv6 est longue de 128 bits, un bit valant soit zéro, soit un. Elle s'écrit en huit groupes séparés par des deux-points, par exemple 2001:0db8:3c4d:0015:0000:0000:1a2f:1a2b. Ces groupes sont en hexadécimal, une notation qui emploie les chiffres de zéro à neuf et les lettres de a à f. Les groupes de zéros peuvent être abrégés, si bien qu'une adresse paraît souvent plus courte.\n\nL'adresse comprend une partie qui désigne le réseau, appelée préfixe, et une partie qui désigne l'appareil dans ce réseau, appelée identifiant d'interface. Dans l'exemple, le préfixe occupe les quatre premiers groupes et l'identifiant les quatre derniers. La façon de former cette seconde partie peut différer des usages d'IPv4.\n\nLes données circulent par paquets. D'après la documentation technique de l'éditeur de logiciels Oracle, un paquet IPv6 commence par un en-tête, où figurent notamment le numéro de version, l'adresse de l'expéditeur et celle du destinataire. Un compteur y diminue d'une unité à chaque équipement qui retransmet le paquet. S'il tombe à zéro, le paquet est éliminé. Les options éventuelles sont placées à part, dans des extensions situées après cet en-tête. La plupart ne sont examinées qu'à l'arrivée, alors qu'en IPv4 la présence d'une option oblige chaque routeur, l'équipement qui fait suivre les paquets, à les examiner toutes."
+      },
+      {
+        "heading": "Comment un appareil obtient son adresse",
+        "refs": [
+          "source-0e605787795556871856af3f"
+        ],
+        "text": "Avec IPv4, la plupart des appareils des particuliers reçoivent une adresse complète, transmise par un service nommé DHCP. IPv6 connaît un service équivalent, DHCPv6, mais il propose aussi une autre méthode, la configuration automatique sans état, ou SLAAC. Dans ce cas, le routeur, l'équipement qui relie le réseau local au reste d'Internet, annonce seulement le préfixe du réseau. Chaque appareil choisit ensuite lui-même la fin de son adresse.\n\nÀ l'origine, cette fin était calculée à partir de l'adresse MAC, un identifiant propre à la carte réseau de l'appareil. Ce procédé s'appelle EUI-64. Comme l'adresse MAC est unique et stable, il permettait de reconnaître un même appareil au fil du temps et d'un réseau à l'autre. Des extensions de confidentialité ont donc été proposées. Elles remplacent l'identifiant tiré du matériel par une valeur aléatoire. Une étude diffusée sur arXiv en 2022 montre toutefois que des appareils utilisaient encore l'ancien procédé chez des abonnés d'un grand fournisseur d'accès européen."
+      },
+      {
+        "heading": "La raréfaction des anciennes adresses",
+        "refs": [
+          "source-de7ca8dbcad1b7f5ea6c2f72",
+          "source-a1afb16883643a1548c41263",
+          "source-84cef6dab76ee4f2f3200a77"
+        ],
+        "text": "La pénurie d'adresses IPv4 s'est installée par étapes. En février 2011, les derniers blocs encore disponibles à l'échelle mondiale ont été attribués aux registres Internet régionaux, les organismes qui les répartissent ensuite dans leur zone. L'épuisement local est venu séparément, à des dates propres à chaque région.\n\nLe cas du RIPE NCC illustre ce décalage. En 2012, ce registre a entamé son dernier bloc de 16 millions d'adresses et rationné la distribution. Chacun de ses LIR, les registres locaux auxquels il attribue des adresses, ne pouvait plus demander qu'un lot de 1 024 adresses. Le stock a été épuisé le 25 novembre 2019. Depuis, un LIR qui n'a jamais rien reçu peut seulement s'inscrire sur une liste d'attente, pour obtenir un lot plus petit lorsque des adresses sont récupérées.\n\nL'épuisement ne signifie pas qu'IPv4 a cessé de fonctionner. Il signifie que les réseaux de cette région ne peuvent plus obtenir de ce registre des adresses qui n'ont jamais servi. Beaucoup cherchent à racheter les surplus d'autres réseaux ou partagent une même adresse entre plusieurs clients. Pour le RIPE NCC, ces solutions peuvent se justifier à court terme, mais elles ne règlent pas le manque d'adresses, et IPv6 reste la meilleure réponse durable."
+      },
+      {
+        "heading": "Des premiers usages au lancement mondial",
+        "refs": [
+          "source-0e605787795556871856af3f",
+          "source-471e44cf533bef1f5eb04b63",
+          "source-b4557956a91b5ebc4395cdfc",
+          "source-9a713deaf5ccc42b4efd17c3",
+          "source-de7ca8dbcad1b7f5ea6c2f72"
+        ],
+        "text": "IPv6 est bien antérieur à son usage à grande échelle. L'étude diffusée sur arXiv en 2022 rappelle qu'il avait été présenté plus de deux décennies auparavant, notamment pour répondre au manque d'adresses. Wikipédia, encyclopédie collaborative moins sûre que les normes elles-mêmes, donne des dates plus précises. Le protocole aurait été choisi en 1994 parmi plusieurs candidats. Ses spécifications, c'est-à-dire sa description technique, auraient été publiées une première fois en décembre 1995 et finalisées en décembre 1998, puis standardisées dans un nouveau texte le 14 juillet 2017. Cette dernière étape est donc postérieure au déploiement du protocole. Ces repères ne permettent pas de retracer les choix de conception qui ont conduit à la norme.\n\nLes relevés de Google commencent en 2008. À cette date, les accès à ses services par IPv6 passaient surtout par des techniques de transition, 6to4 et Teredo. La première, par exemple, aide à faire passer des paquets IPv6 à travers des réseaux IPv4. Les connexions natives, qui se passent de ces techniques, les ont dépassées en 2010. L'usage des techniques de transition est ensuite vite devenu négligeable.\n\nDeux opérations coordonnées ont mobilisé les entreprises du secteur. En 2011, une journée mondiale a servi d'essai de 24 heures, centré sur les sites web. Le 6 juin 2012, le lancement mondial organisé par l'Internet Society demandait au contraire un engagement permanent. Google, Facebook, YouTube et Yahoo! y participaient, avec des fabricants de routeurs domestiques et des fournisseurs d'accès. L'organisatrice annonçait des milliers d'entreprises et des millions de sites. Ce bilan est le sien, et il compte des participants, non la part du trafic réellement passée à IPv6."
+      },
+      {
+        "heading": "La coexistence des deux versions",
+        "refs": [
+          "source-471e44cf533bef1f5eb04b63",
+          "source-0e605787795556871856af3f",
+          "source-84cef6dab76ee4f2f3200a77",
+          "source-a1afb16883643a1548c41263"
+        ],
+        "text": "IPv6 ne remplace pas IPv4 d'un seul coup. Selon Wikipédia, les adresses des deux versions sont incompatibles, ce qui complique le déploiement : la communication pose problème entre un appareil qui n'a que des adresses IPv6 et un autre qui n'a que des adresses IPv4. Pendant la transition, des appareils disposent donc d'adresses des deux types, ce que l'on appelle la double pile.\n\nUn fournisseur d'accès peut ainsi proposer les deux versions à la fois. C'est le cas du grand opérateur européen examiné dans l'étude diffusée sur arXiv en 2022. D'autres font circuler le trafic IPv4 à l'intérieur de flux IPv6, une pratique que l'Arcep, le régulateur français des télécommunications, signale chez plusieurs opérateurs du pays.\n\nPour qu'un abonné utilise IPv6 sur une ligne fixe, il faut notamment que l'équipement de l'opérateur sache le gérer et que la fonction soit activée sur la box. Le site ou le service visité doit lui aussi être accessible de cette manière.\n\nSelon l'Arcep, les fournisseurs de contenus ne pourront arrêter IPv4 que lorsque tous les accès à Internet proposeront IPv6. D'ici là, il faut entretenir des équipements propres à IPv4, comme les plateformes de partage d'adresses. Le régulateur y voit un surcoût environnemental, lié à leur existence, à leur fonctionnement et à leur renouvellement. Le rachat et le partage d'adresses IPv4 atténuent la pénurie pour un temps, mais cela ne suffit pas à établir la part de chaque cause dans la lenteur du passage à IPv6."
+      },
+      {
+        "heading": "La progression dans le monde",
+        "refs": [
+          "source-9a713deaf5ccc42b4efd17c3",
+          "source-0e605787795556871856af3f"
+        ],
+        "text": "L'étude diffusée sur arXiv en 2022 indique qu'environ 36 % des requêtes adressées à Google passaient par IPv6 en mars 2022. Google publie aussi une courbe qui mesure autre chose, la part des utilisateurs accédant à ses services par IPv6. La part des utilisateurs a atteint 49,56 % le 21 juin 2025, puis est restée sous la moitié pendant plusieurs mois avant d'atteindre 50,10 % le 28 mars 2026. La progression n'est donc pas parfaitement régulière, et ce dernier chiffre est celui d'une journée.\n\nIl ne faut pas en conclure que la moitié de tout le trafic mondial passe par IPv6. La mesure ne porte que sur les services d'une entreprise. Internet Society Pulse, le service de suivi de l'Internet Society, calcule une moyenne à partir de plusieurs sources. Dans l'article qui commente le seuil franchi en mars 2026, elle n'est que de 43 %.\n\nLes écarts géographiques sont considérables. À la moyenne mondiale de Google, le même article oppose des niveaux très différents selon les pays. Il cite parmi les pays en tête la France, avec 73 %, l'Inde, avec 72 %, et l'Arabie saoudite, avec 65 %. Parmi les pays en retard, l'Italie n'atteint que 17 %, l'Espagne 10 % et l'Égypte 4 %. La plupart des pays d'Afrique et d'Asie centrale figurent aussi dans ce second groupe. Même entre pays voisins, comme la France et l'Espagne, l'écart peut donc être très grand. L'article n'en donne pas les raisons."
+      },
+      {
+        "heading": "Le cas de la France",
+        "refs": [
+          "source-84cef6dab76ee4f2f3200a77"
+        ],
+        "text": "La France permet de voir comment la transition avance selon les acteurs. L'Arcep la suit depuis 2017 dans un baromètre annuel. Fin 2025, IPv6 était activé pour 94 % des clients grand public des fournisseurs d'accès sur le réseau fixe et pour 83 % sur le mobile. Ces taux décrivent une fonction activée chez les clients. Ils ne se comparent pas directement à la part des accès à Google.\n\nLes moyennes masquent des trajectoires différentes. Sur le fixe, Free atteignait 99 %, Orange 97 % et Bouygues Telecom 96 %, alors que SFR était à 80 %. Sur le mobile, Bouygues Telecom était à 97 %, Orange à 92 % et SFR à 86 %. Free y est passé en un an d'un peu plus de 1 % à 50 %. La réglementation a aussi imposé une échéance. Les opérateurs ayant obtenu certaines fréquences 5G en métropole devaient rendre leur réseau mobile compatible avant le 31 décembre 2020. D'après les prévisions des quatre opérateurs, la transition des accès mobiles serait presque achevée fin 2029.\n\nLes contenus suivent plus lentement. Fin 2025, l'Arcep comptait 38 % de sites web et 25 % de serveurs de messagerie accessibles en IPv6. Parmi les sites gouvernementaux, la proportion tombait à 8 %. Un abonné équipé d'IPv6 continue donc de dépendre d'IPv4 pour une grande partie des sites."
+      },
+      {
+        "heading": "Les enjeux de vie privée",
+        "refs": [
+          "source-0e605787795556871856af3f"
+        ],
+        "text": "Une adresse peut servir à suivre un appareil ou un foyer. Deux protections se complètent. Les extensions de confidentialité rendent aléatoire la partie propre à l'appareil, et des fournisseurs d'accès peuvent changer régulièrement le préfixe attribué à chaque abonné.\n\nL'étude diffusée sur arXiv en 2022 montre une limite de ce dispositif. Ses auteurs ont analysé les flux d'un grand fournisseur européen qui renouvelle par défaut les préfixes toutes les 24 heures. Il suffit qu'un seul appareil du foyer, par exemple un téléviseur connecté, garde un identifiant EUI-64 fixe. Un service contacté à la fois par ce téléviseur et par un ordinateur mieux protégé peut alors rattacher les deux au même foyer, même après un changement de préfixe.\n\nLes auteurs estiment que jusqu'à 19 % des préfixes d'abonnés de cet opérateur sont exposés à ce risque, et que jusqu'à 17 % peuvent être suivis par des tiers, surtout de très grandes entreprises du web. Ces proportions décrivent une possibilité technique, non un suivi constaté, et elles ne valent que pour l'opérateur étudié. Les auteurs recommandent aux fabricants d'activer par défaut les extensions de confidentialité et jugent nécessaire une intervention des régulateurs. Leur travail porte sur la vie privée et ne permet pas de juger la sécurité d'IPv6 dans son ensemble."
+      }
+    ],
+    "slug": "article-92e43fa1622ea551ef80d51b",
+    "sources": [
+      {
+        "edition": "web-e30f487d098d72bc · 2026-12-27 · 733686d76d61229f94965c760cca71ef78efe2a3acbbfe57b674e1dafd4a62a4",
+        "id": "source-de7ca8dbcad1b7f5ea6c2f72",
+        "locator": "https://www.internetsociety.org/news/press-releases/2012/world-ipv6-launch-unites-industry-leaders-to-redefine-the-global-internet/",
+        "policy": {
+          "attribution": "World IPv6 Launch Unites Industry Leaders to Redefine the Global Internet - Internet Society · web-e30f487d098d72bc · 2026-12-27 · 733686d76d61229f94965c760cca71ef78efe2a3acbbfe57b674e1dafd4a62a4",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "World IPv6 Launch Unites Industry Leaders to Redefine the Global Internet - Internet Society · web-e30f487d098d72bc · 2026-12-27 · 733686d76d61229f94965c760cca71ef78efe2a3acbbfe57b674e1dafd4a62a4",
+        "url": ""
+      },
+      {
+        "edition": "web-592ab305dd9cbb56 · 2026-12-27 · 79f1e8510ee3ceb6cf1ab9c20d23d8a41dfd2330964c717337b783ccf841fe67",
+        "id": "source-9a713deaf5ccc42b4efd17c3",
+        "locator": "https://pulse.internetsociety.org/en/blog/2026/04/18-years-later-ipv6-reaches-majority/",
+        "policy": {
+          "attribution": "18 Years Later, IPv6 Reaches Majority | ISOC Pulse · web-592ab305dd9cbb56 · 2026-12-27 · 79f1e8510ee3ceb6cf1ab9c20d23d8a41dfd2330964c717337b783ccf841fe67",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "18 Years Later, IPv6 Reaches Majority | ISOC Pulse · web-592ab305dd9cbb56 · 2026-12-27 · 79f1e8510ee3ceb6cf1ab9c20d23d8a41dfd2330964c717337b783ccf841fe67",
+        "url": ""
+      },
+      {
+        "edition": "web-ad1cb02681a393b4 · 2026-12-27 · 7a0c8952c7b1c18ac2650bf7edc889f9ebbbacb2f1bc91d28e39fe1c65bd9ed9",
+        "id": "source-a1afb16883643a1548c41263",
+        "locator": "https://www.ripe.net/manage-ips-and-asns/ipv4/ipv4-run-out/",
+        "policy": {
+          "attribution": "What is IPv4 Run Out? — RIPE Network Coordination Centre · web-ad1cb02681a393b4 · 2026-12-27 · 7a0c8952c7b1c18ac2650bf7edc889f9ebbbacb2f1bc91d28e39fe1c65bd9ed9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "What is IPv4 Run Out? — RIPE Network Coordination Centre · web-ad1cb02681a393b4 · 2026-12-27 · 7a0c8952c7b1c18ac2650bf7edc889f9ebbbacb2f1bc91d28e39fe1c65bd9ed9",
+        "url": ""
+      },
+      {
+        "edition": "web-9c0e92fd618aa498 · 2026-12-27 · d1a5255594a76b78d1c86dd5cd2ab25981b2ecd7b30ec2c94c4ac2a00efa9173",
+        "id": "source-84cef6dab76ee4f2f3200a77",
+        "locator": "https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/transition-ipv6/barometre-annuel-de-la-transition-vers-ipv6-en-france.html",
+        "policy": {
+          "attribution": "Baromètre annuel de la transition vers IPv6 en France | Arcep · web-9c0e92fd618aa498 · 2026-12-27 · d1a5255594a76b78d1c86dd5cd2ab25981b2ecd7b30ec2c94c4ac2a00efa9173",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Baromètre annuel de la transition vers IPv6 en France | Arcep · web-9c0e92fd618aa498 · 2026-12-27 · d1a5255594a76b78d1c86dd5cd2ab25981b2ecd7b30ec2c94c4ac2a00efa9173",
+        "url": ""
+      },
+      {
+        "edition": "web-cb9eccc6980218cc · 2026-12-27 · 3b7068a6c6ad49350d1315c778c293343d403fb00ef0f4c355f645e86eba9c6e",
+        "id": "source-0e605787795556871856af3f",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2203.08946",
+        "policy": {
+          "attribution": "[2203.08946] One Bad Apple Can Spoil Your IPv6 Privacy · web-cb9eccc6980218cc · 2026-12-27 · 3b7068a6c6ad49350d1315c778c293343d403fb00ef0f4c355f645e86eba9c6e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2203.08946] One Bad Apple Can Spoil Your IPv6 Privacy · web-cb9eccc6980218cc · 2026-12-27 · 3b7068a6c6ad49350d1315c778c293343d403fb00ef0f4c355f645e86eba9c6e",
+        "url": ""
+      },
+      {
+        "edition": "web-bd08ddc8b887a740 · 2026-12-27 · 68d2fd2608754bf81f57e13c0a5e33dd22cf95411e2df01d83fc4393b1f5b908",
+        "id": "source-b4557956a91b5ebc4395cdfc",
+        "locator": "https://docs.oracle.com/cd/E19253-01/816-4554/ipv6-overview-10/index.html",
+        "policy": {
+          "attribution": "IPv6 Addressing Overview · web-bd08ddc8b887a740 · 2026-12-27 · 68d2fd2608754bf81f57e13c0a5e33dd22cf95411e2df01d83fc4393b1f5b908",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "IPv6 Addressing Overview · web-bd08ddc8b887a740 · 2026-12-27 · 68d2fd2608754bf81f57e13c0a5e33dd22cf95411e2df01d83fc4393b1f5b908",
+        "url": ""
+      },
+      {
+        "edition": "web-672c9687884fe481 · 2026-12-27 · 5f1b6060cd790f72cabb43417e2e2be0965cd368292e468b8fb84ae12d204a28",
+        "id": "source-b763649a30472348405011e3",
+        "locator": "https://docs.oracle.com/cd/E19253-01/816-4554/ipv6-ref-2/index.html",
+        "policy": {
+          "attribution": "IPv6 Packet Header Format · web-672c9687884fe481 · 2026-12-27 · 5f1b6060cd790f72cabb43417e2e2be0965cd368292e468b8fb84ae12d204a28",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "IPv6 Packet Header Format · web-672c9687884fe481 · 2026-12-27 · 5f1b6060cd790f72cabb43417e2e2be0965cd368292e468b8fb84ae12d204a28",
+        "url": ""
+      },
+      {
+        "edition": "web-3886bddc4adf03ae · 2026-12-27 · 8d2287e8d9fc0d24b15686fab7c96c31fad64e88625feb71170055f4c8640f0e",
+        "id": "source-471e44cf533bef1f5eb04b63",
+        "locator": "https://fr.wikipedia.org/wiki/IPv6",
+        "policy": {
+          "attribution": "IPv6 — Wikipédia · web-3886bddc4adf03ae · 2026-12-27 · 8d2287e8d9fc0d24b15686fab7c96c31fad64e88625feb71170055f4c8640f0e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "IPv6 — Wikipédia · web-3886bddc4adf03ae · 2026-12-27 · 8d2287e8d9fc0d24b15686fab7c96c31fad64e88625feb71170055f4c8640f0e",
+        "url": ""
+      }
+    ],
+    "title": "IPv6",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-27T11:43:46+00:00",
+      "id": "article-92e43fa1622ea551ef80d51b",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

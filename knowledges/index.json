@@ -763,6 +763,16 @@
       ]
     ],
     [
+      "ipv6",
+      "article-92e43fa1622ea551ef80d51b",
+      "article-92e43fa1622ea551ef80d51b.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "javascript",
       "article-3b7041bf43a3f3a41b54ce53",
       "article-3b7041bf43a3f3a41b54ce53.json",
@@ -2424,6 +2434,7 @@
     "article-914d763e7e371008c1d8bc66": "astronomie/systeme-solaire",
     "article-91f9e39064e22793cb226e1b": "philosophie/epistemologie",
     "article-924aef512777266211359d60": "arts/peinture",
+    "article-92e43fa1622ea551ef80d51b": "informatique/reseaux-informatiques",
     "article-933e9996a6e12a6193563628": "intelligence-artificielle/modeles",
     "article-9495bbc9c88e9985ebbe37c0": "geographie/lacs",
     "article-98524b11168155b73314bd8e": "intelligence-artificielle/evaluation",
