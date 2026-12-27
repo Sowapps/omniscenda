@@ -149,9 +149,8 @@ class ExchangeTests(unittest.TestCase):
             "GIT_ALLOW_PROTOCOL": "file",
         }, clear=True))
         self.enterContext(patch.object(exchange, "NETWORK", 5))
-        # A machine-wide sync depends on unrelated host writes. Keep the real
-        # edition writes, atomic replaces and per-file fsync calls.
-        self.enterContext(patch.object(exchange.os, "sync", return_value=None))
+        # The whole host is never asked to write.
+        self.enterContext(patch.object(exchange.os, "sync", side_effect=AssertionError))
         self.remote = self.root / "remote.git"
         self.git("init", "--quiet", "--bare", "--initial-branch=knowledges", str(self.remote))
         self.base = {number: entry(number) for number in BASE_IDS}
@@ -509,12 +508,86 @@ class ExchangeTests(unittest.TestCase):
         self.assert_wire(1, removed, commit=withdrawn)
         self.assert_wire(1, restored)
 
+    def test_a_new_publication_after_a_withdrawal_keeps_every_accepted_revision(self):
+        self.connect()
+        second = entry(1, revision=2, text="Second", previous=self.base[1])
+        self.accept(self.forge, 1, second)
+        self.operation(self.forge.accept, exchange.withdraw(packed(1, second)))
+        self.assertNotIn(identity(1), exchange.Catalogue(self.forge.current()).entries)
+        with self.assertRaisesRegex(exchange.Refused, "accepted revision would change"):
+            self.operation(self.forge.accept, packed(1, entry(1, revision=3, text="Alone")))
+        self.operation(self.forge.send)
+        self.operation(self.production.receive)
+        self.remote_commit(wire(1, packed(1, entry(1, revision=3, text="Alone"))))
+        self.operation(self.production.receive)
+        self.assertNotIn(identity(1), exchange.Catalogue(self.production.current()).entries)
+        self.assertIn("accepted revision", self.production.status()["aside"][identity(1)])
+        self.remote_commit(wire(1, packed(1, entry(1, revision=3, text="Complete", previous=second))))
+        self.operation(self.production.receive)
+        self.assertEqual(3, exchange.Catalogue(self.production.current()).entries[identity(1)][1]["article"]["revision"])
+
+    def test_a_cut_after_the_change_keeps_the_hour_of_the_former_edition(self):
+        self.connect()
+        self.accept(self.forge, 4, entry(4))
+        former = self.forge.current()
+        os.utime(former, (1, 1))
+        real = exchange.write
+
+        def cut(path, data):
+            real(path, data)
+            if path.name == "current":
+                raise KeyboardInterrupt
+
+        with patch.object(exchange, "write", cut), self.assertRaises(KeyboardInterrupt):
+            self.forge.accept(packed(5, entry(5)))
+        self.assertNotEqual(former, self.forge.current())
+        self.operation(self.forge.accept, packed(6, entry(6)))
+        self.assertTrue(former.is_dir())
+        self.assertEqual({identity(4), identity(5), identity(6)}, self.forge.waiting().keys())
+
+    def test_a_text_already_shown_never_leaves_the_queue(self):
+        self.connect()
+        shown, real = self.forge.current(), self.forge.status
+
+        def full(**fields):
+            if fields and self.forge.current() != shown:
+                raise OSError(errno.ENOSPC, "full")
+            return real(**fields)
+
+        with patch.object(self.forge, "status", full):
+            self.forge.accept(packed(4, entry(4)))
+        self.assertIn(identity(4), exchange.Catalogue(self.forge.current()).entries)
+        self.assertEqual({identity(4)}, self.forge.waiting().keys())
+
+    def test_a_knowledge_of_a_later_format_keeps_its_page_and_its_place(self):
+        self.connect()
+        self.operation(self.forge.send)
+        self.assertFalse(self.forge.stale())
+        page = f"{address(1)}/README.md"
+        before = self.remote_git("show", f"{exchange.LOCAL}:{page}")
+        later = json.loads(packed(1, self.base[1]).files["exchange.json"])
+        self.remote_commit({f"{address(1)}/exchange.json": (b"100644", tree.encode(dict(later, format=2)))})
+        self.operation(self.forge.receive)
+        self.assertTrue(self.forge.stale())
+        self.accept(self.forge, 4, entry(4))
+        self.operation(self.forge.send)
+        self.assertEqual(before, self.remote_git("show", f"{exchange.LOCAL}:{page}"))
+        lists = b"".join(self.remote_git("show", f"{exchange.LOCAL}:{name}") for name in
+                         self.remote_git("ls-tree", "-r", "--name-only", exchange.LOCAL, "--", "knowledges/navigation").decode().split())
+        self.assertIn(identity(1).encode(), lists)
+        self.assertIn(identity(4).encode(), lists)
+
     def test_a_source_file_never_travels_and_an_unknown_addition_does(self):
         base = "knowledges/00/article-" + "0" * 24
-        for name in ("index.php", "tool.PY", "page.html", "run.sh", "a.phar"):
+        for name in ("index.php", "tool.PY", "page.html", "run.sh", "a.phar", "notes.c"):
             self.assertIsNone(exchange.PATH.fullmatch(f"{base}/{name}"), name)
         for name in ("record.json", "extension.bin", "README.md", "assets/diagram.png"):
             self.assertIsNotNone(exchange.PATH.fullmatch(f"{base}/{name}"), name)
+
+        for path in ("knowledges/notes.c", "knowledges/notes.txt", "knowledges/navigation/x.json", "app/index.md"):
+            self.assertIsNone(exchange.PATH.fullmatch(path), path)
+        for path in ("knowledges/README.md", "knowledges/navigation/catalogue/README.md", "knowledges/omniscenda/README.en.md", "knowledges/extensions/audio/a.ogg"):
+            self.assertIsNotNone(exchange.PATH.fullmatch(path), path)
 
     def test_an_address_with_a_login_is_refused(self):
         with self.assertRaisesRegex(exchange.Refused, "must not hold a login"):
@@ -941,10 +1014,10 @@ class ExchangeTests(unittest.TestCase):
         self.accept(self.production, 4, entry(4, title="Made in production"))
         self.operation(self.production.send)
         self.operation(self.forge.receive)
-        self.assertEqual("stale", self.forge.status()["pages"])
+        self.assertTrue(self.forge.stale())
         self.assertEqual(0, self.operation(self.forge.send))
         self.assertIn(b"Made in production", self.remote_git("show", f"{self.remote_tip()}:{address(4)}/README.md"))
-        self.assertIsNone(self.forge.status()["pages"])
+        self.assertFalse(self.forge.stale())
         before = self.remote_tip()
         self.operation(self.forge.send)
         self.assertEqual(before, self.remote_tip())

@@ -60,6 +60,7 @@ class Titles(unittest.TestCase):
 
     def service(self, **options):
         trade = unittest.mock.Mock(remote="", folder=self.root / "knowledge", origin="production")
+        trade.stale.return_value = False
         trade.status.side_effect = lambda **fields: self.state.update(fields) or dict(self.state)
         options.setdefault("probe", lambda: dict(available=True, blockers=[]))
         made = knowledge_service.Service(self.home, exchange=trade, **options)
@@ -466,6 +467,21 @@ class Titles(unittest.TestCase):
         # The same request again gives its receipt and writes nothing.
         with patch.object(title_acquisition, "finish", side_effect=AssertionError):
             self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["article"], done["article"])
+
+    def test_a_layout_is_paid_once_when_the_delivery_is_tried_again(self):
+        paid, trade = [], self.trade()
+
+        def laid(record, invoke, say, usage):
+            paid.append(1)
+            usage.update(total_tokens=70)
+            return None
+
+        invoke = lambda prompt, *rest, **options: dict(number=1, health="no")
+        with patch.object(title_acquisition, "laid_out", laid):
+            with patch.object(trade, "accept", side_effect=exchange.Later("another exchange is running")), self.assertRaises(exchange.Later):
+                self.acquire("Sujet hors programme", invoke, trade)
+            self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["tokens"], 1234 + 70)
+        self.assertEqual(paid, [1])
 
     def test_a_published_title_is_refused_before_any_cost(self):
         title = next(iter(exchange.Catalogue(exchange.RELEASE).entries.values()))[1]["article"]["title"]

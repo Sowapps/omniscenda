@@ -125,7 +125,19 @@ def laid_out(record, invoke, say, usage):
         return None
 
 
-def finish(exchange, study, home, group, invoke, say, usage=None):
+def layout_once(folder, record, invoke, say):
+    """Keep the layout and its cost before the delivery, so that a delivery tried again never pays it twice."""
+    path, text = Path(folder) / "layout.json", tree.DELIVERY["sha"](tree.encode(record))
+    row = json.loads(path.read_bytes()) if path.exists() else {}
+    if row.get("text") != text:
+        usage = {}
+        made = laid_out(record, invoke, say, usage)
+        row = dict(text=text, layout=made and made.decode(), tokens=(usage.get("total_tokens") or 0) + row.get("tokens", 0))
+        private(path, row)
+    return row
+
+
+def finish(exchange, study, home, group, invoke, say, folder):
     """Compare, lay out and keep an accepted edition. The former one stays readable until this one is complete."""
     key, number = study["outcome"]["article"], study["outcome"]["articleRevision"]
     entry = accepted(Path(home), key, number)
@@ -138,10 +150,11 @@ def finish(exchange, study, home, group, invoke, say, usage=None):
         need(not lost, "a reader would lose something, " + ", ".join(lost[:5]))
     taken = {d.meta["alias"] for d in known.values()} | {"omniscenda"}
     alias = former.meta["alias"] if former else tree.folder(entry["article"]["title"], key, taken)
+    layout = layout_once(folder, entry["article"], invoke, say)
     dossier = pack(key, entry, group=former.meta["group"] if former else group, alias=alias, filename=former.meta["filename"] if former else key + ".json",
-                   origin=exchange.origin, assets=former.assets if former else None, layout=laid_out(entry["article"], invoke, say, {} if usage is None else usage))
+                   origin=exchange.origin, assets=former.assets if former else None, layout=layout["layout"] and layout["layout"].encode())
     exchange.accept(dossier)
-    return key, number
+    return key, number, layout["tokens"]
 
 
 def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=None, say=print, run=StudyRun):
@@ -173,9 +186,8 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
         study_run = run(article, started, folder, place, lambda text, **_: say(text))
         if not study_run.state.get("delivered"):
             home, study = study_run.edit(minutes, tokens)
-            usage = {}
-            key, number = finish(exchange, study, home, group, invoke, study_run.progress, usage)
-            study_run.save(delivered=dict(article=key, revision=number, group=group), layoutTokens=usage.get("total_tokens") or 0)
+            key, number, paid = finish(exchange, study, home, group, invoke, study_run.progress, folder)
+            study_run.save(delivered=dict(article=key, revision=number, group=group), layoutTokens=paid)
         # The place and the layout are paid too.
         tokens = study_run.usage()["tokens"] + place_["tokens"] + study_run.state.get("layoutTokens", 0)
         return dict(study_run.state["delivered"], title=title, seconds=int(time.time() - started), tokens=tokens)

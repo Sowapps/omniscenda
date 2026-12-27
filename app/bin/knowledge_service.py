@@ -139,7 +139,7 @@ class Service:
             self.trade("receive")
         waiting = len(self.exchange.waiting())
         # After a failed sending, the next one waits for its turn instead of insisting at each look.
-        stale = state.get("pages") == "stale"
+        stale = self.exchange.stale()
         if (waiting or stale) and now - (state.get("pushed") or 0) >= PATIENCE and (waiting and self.exchange.due() or self.next() is None):
             self.exchange.status(pushed=int(now))
             self.trade("send")

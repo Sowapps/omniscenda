@@ -25,9 +25,10 @@ BRANCH = "knowledges"
 LOCAL, REMOTE = f"refs/heads/{BRANCH}", f"refs/remotes/origin/{BRANCH}"
 RELEASE = Path(__file__).resolve().parents[1] / "catalogue"
 ORIGINS = ("forge", "production")
-# Any addition of a later format goes on, except a source or a program, which has no place here.
-PATH = re.compile(r"(?!(?i:.*\.(?:php\d?|phtml|phar|py[cw]?|[cm]?js|ts|sh|bash|pl|rb|html?|css|sql|twig|ya?ml|exe|dll|so|jar|wasm|htaccess)$))"
-                  r"knowledges/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*")
+# A knowledge, a page to browse, or the place kept for later formats. Any addition goes on there, except a source or a program.
+PATH = re.compile(r"(?!(?i:.*\.(?:php\d?|phtml|phar|py[cw]?|[cm]?js|ts|sh|bash|pl|rb|html?|css|sql|twig|ya?ml|exe|dll|so|jar|wasm|htaccess|c|h|cc|cpp|hpp|cs|java|kt|go|rs|swift|lua|ps1|bat|cmd|vbs|[jt]sx|vue|scala|sass|scss|ini|service)$))"
+                  r"knowledges/(?:README\.md|navigation/(?:[a-z0-9-]+/)*[A-Za-z0-9-]+\.md|omniscenda/README(?:\.[a-z]{2})?\.md|"
+                  r"(?:extensions|(?:[0-9a-f]{2}/){1,12}article-[0-9a-f]{24})/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*)")
 DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
 EDITION = re.compile(r"[0-9a-f]{24}")
 KNOWN = re.compile(r"(?:record|history|layout|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
@@ -118,6 +119,8 @@ def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout
 def withdraw(dossier):
     """A withdrawal travels as a statement. An absence never means one."""
     meta = {key: value for key, value in dossier.meta.items() if key not in ("files", "reason")}
+    if not dossier.withdrawn:
+        meta["accepted"] = seals(dossier)
     meta = dict(meta, status="withdrawn", files={})
     return Dossier(dossier.identity, meta, files={"exchange.json": tree.encode(meta)})
 
@@ -175,11 +178,16 @@ def carried(former, dossier):
     return unpack(dossier.identity, files | {"exchange.json": tree.encode(meta)})
 
 
+def seals(dossier):
+    """A digest of each accepted revision."""
+    rows = tree.DELIVERY["entry_revisions"](dossier.entry, dossier.identity)
+    return {str(number): tree.DELIVERY["sha"](tree.encode(list(row))) for number, row in rows.items()}
+
+
 def continues(former, dossier):
-    """Every accepted revision stays, word for word, in the edition that replaces it."""
-    revisions = tree.DELIVERY["entry_revisions"]
-    old, new = revisions(former.entry, former.identity), revisions(dossier.entry, dossier.identity)
-    return all(number in new and tree.encode(list(old[number])) == tree.encode(list(new[number])) for number in old)
+    """Every accepted revision stays, word for word, in the edition that replaces it, even after a withdrawal."""
+    old, new = former.meta.get("accepted", {}) if former.withdrawn else seals(former), seals(dossier)
+    return all(new.get(number) == digest for number, digest in old.items())
 
 
 class Catalogue:
@@ -408,18 +416,22 @@ class Exchange:
             if mine and same(mine, dossier):
                 self.switch(tip)
                 return tip
-            need(not mine or mine.withdrawn or dossier.withdrawn or continues(mine, dossier), "an accepted revision would change")
+            need(not mine or dossier.withdrawn or continues(mine, dossier), "an accepted revision would change")
             need(not mine or dossier.revision > mine.revision or dossier.withdrawn or dossier.revision == mine.revision and dossier.entry == mine.entry,
                  "a later edition is already kept")
             commit = self.commit(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}")
             # The branch first: a cut before the edition is shown is finished by the next change, and nothing accepted is forgotten.
             self.git("update-ref", LOCAL, commit, *([tip] if tip else []))
+            shown = self.current()
             try:
                 self.switch(commit)
-            except Exception:
-                self.git("update-ref", *([LOCAL, tip] if tip else ["-d", LOCAL]))
-                raise
-            self.status(waitingSince=self.status().get("waitingSince") or int(time.time()))
+                self.status(waitingSince=self.status().get("waitingSince") or int(time.time()))
+            except Exception as reason:
+                if self.current() == shown:
+                    self.git("update-ref", *([LOCAL, tip] if tip else ["-d", LOCAL]))
+                    raise
+                # It is readable and in the branch. Only the notes of this folder are late, and the next change writes them again.
+                self.say(f"kept, with late notes: {type(reason).__name__}")
             return commit
 
     def waiting(self):
@@ -512,8 +524,6 @@ class Exchange:
             before = self.tip(LOCAL)
             commit, waiting, conflicts = self.join(tip)
             changed = self.switch(commit, dropped=conflicts)
-            if changed and self.origin == "forge":
-                self.status(pages="stale")
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, tip)
             self.status(received=int(time.time()), problem=None, waiting=waiting, **(dict(waitingSince=self.status().get("waitingSince") or self.oldest() or int(time.time())) if waiting else dict(waitingSince=None)))
@@ -522,6 +532,11 @@ class Exchange:
                 arrived = self.git("rev-list", "--max-count=1", f"{sending}", f"^{tip}").strip() == b""
                 self.status(sending=None, **(dict(sent=int(time.time()), sentCommit=sending) if arrived else {}))
             return changed or before != commit
+
+    def stale(self):
+        """Whether the branch moved since the forge last computed the pages to browse. It is read from the branch, never from a mark."""
+        tip = self.tip(LOCAL) if self.origin == "forge" and (self.repository / "HEAD").exists() else None
+        return bool(tip) and tip != self.status().get("pagesOf")
 
     def oldest(self):
         """When the first commit that the remote branch does not confirm was made."""
@@ -546,7 +561,7 @@ class Exchange:
                     changes = self.pages(local)
                     local = self.commit(local, [], "Refresh the pages to browse", pages=changes) if changes else local
                 if local == remote:
-                    self.status(pages=None)
+                    self.status(pagesOf=local)
                     return 0
                 self.status(sending=local)
                 try:
@@ -562,15 +577,23 @@ class Exchange:
                 need(listed and listed[0].decode() == local, "the remote branch does not confirm the sending")
                 self.git("update-ref", LOCAL, local)
                 self.git("update-ref", REMOTE, local)
-                self.status(sent=int(time.time()), sentCommit=local, sending=None, pages=None, waiting=0, waitingSince=None, problem=None)
+                self.status(sent=int(time.time()), sentCommit=local, sending=None, pagesOf=local, waiting=0, waitingSince=None, problem=None)
                 return count
         raise Refused("the other side keeps sending, try later")
 
     def pages(self, commit):
         """What people browse on GitHub, computed by the forge alone. Only the differences travel, and an instance ignores them."""
-        _, source = assemble(self.knowledges(commit)[0], tree.read(self.release / tree.PROJECT), contribution_link=False)
-        wanted = {name: raw for name, raw in source.items() if PAGE.fullmatch(name)}
-        present = {name.removeprefix("knowledges/"): raw for name, raw in self.files(commit).items() if PAGE.fullmatch(name.removeprefix("knowledges/"))}
+        good, unread = self.knowledges(commit)
+        last = Catalogue(self.current()).dossiers() if unread else {}
+        _, source = assemble(good | {key: last[key] for key in unread if key in last}, tree.read(self.release / tree.PROJECT), contribution_link=False)
+
+        def ours(name):
+            """Its own page stays as it is. Without any readable edition of it, the lists that name it stay too."""
+            inside = DOSSIER.fullmatch("knowledges/" + name)
+            return PAGE.fullmatch(name) and (inside[1] not in unread if inside else unread.keys() <= last.keys())
+
+        wanted = {name: raw for name, raw in source.items() if ours(name)}
+        present = {name.removeprefix("knowledges/"): raw for name, raw in self.files(commit).items() if ours(name.removeprefix("knowledges/"))}
         return {name: wanted.get(name) for name in wanted.keys() | present.keys() if wanted.get(name) != present.get(name)}
 
     def start(self, index=None):
@@ -589,7 +612,7 @@ class Exchange:
             need(listed and listed[0].decode() == commit, "the remote branch does not confirm its start")
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, commit)
-            self.status(sent=int(time.time()), sentCommit=commit, received=int(time.time()), problem=None)
+            self.status(sent=int(time.time()), sentCommit=commit, pagesOf=commit, received=int(time.time()), problem=None)
             return len(dossiers)
 
     # Editions
@@ -624,10 +647,9 @@ class Exchange:
                     allowed = True
                 elif dossier.withdrawn:
                     allowed = dossier.revision >= kept.revision
-                elif kept.withdrawn:
-                    allowed = dossier.revision > kept.revision  # Only a new publication ends a withdrawal.
                 else:
-                    allowed = dossier.revision > kept.revision or source == "branch" and dossier.revision == kept.revision
+                    # Only a new publication ends a withdrawal.
+                    allowed = dossier.revision > kept.revision or source == "branch" and dossier.revision == kept.revision and not kept.withdrawn
                     if allowed and not continues(kept, dossier):
                         aside[key], allowed = f"the {source} changes or omits an accepted revision", False
                 if allowed and (kept is None or not same(kept, dossier)) and source == "branch" and not dossier.withdrawn:
@@ -659,9 +681,9 @@ class Exchange:
             settle(pending)
             os.replace(pending, edition)
         if edition != now:
-            write(self.folder / "current", (name + "\n").encode())
             if now != self.release:
-                os.utime(now)
+                os.utime(now)  # Before the change, so that a cut never shortens the hour of its readers.
+            write(self.folder / "current", (name + "\n").encode())
         self.status(edition=name, inputs=inputs, commit=commit, knowledges=len(chosen) - len(gone), aside=aside, switched=int(time.time()))
         self.clean(name)
         return edition != now
