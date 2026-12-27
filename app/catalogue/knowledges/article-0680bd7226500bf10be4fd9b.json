@@ -1,0 +1,249 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-0680bd7226500bf10be4fd9b",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Une interface de programmation, ou interface de programmation applicative, est une interface par laquelle un logiciel offre un service à d'autres logiciels. On la désigne couramment par le sigle API, de l'anglais « application programming interface ». Elle fixe ce qu'un programme peut demander à un autre et la façon de le demander. À la différence d'une interface utilisateur, faite pour une personne, elle sert aux échanges entre programmes et reste en général invisible du public. Il en existe pour les langages de programmation, les bibliothèques logicielles, les systèmes d'exploitation, le matériel et les services accessibles par Internet. Les API de ces services, appelées API web, sont souvent celles que l'on a en tête quand on emploie le sigle. L'idée remonte aux débuts de l'informatique, avant que l'expression n'apparaisse dans les années 1960.",
+    "leadRefs": [
+      "source-5ee8b51b7b8b1677780aa95b",
+      "source-2549135fe0f367d5f26fa9b7"
+    ],
+    "policy": {
+      "attribution": "Interface de programmation",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Principe et vocabulaire",
+        "refs": [
+          "source-5ee8b51b7b8b1677780aa95b",
+          "source-7fa725bcdedb0d0c880d710b"
+        ],
+        "text": "Une API trace une frontière entre deux logiciels et définit les signaux convenus pour la franchir. Le document qui décrit cette frontière s'appelle la spécification. Le système qui s'y conforme « implémente » ou « expose » l'API. Dans l'usage, le mot API désigne tantôt la spécification, tantôt sa réalisation, ce qui peut prêter à confusion.\n\nLe cas d'une bibliothèque logicielle, c'est-à-dire d'un ensemble de fonctions prêtes à l'emploi, aide à distinguer les deux. L'API décrit le comportement attendu de ces fonctions, tandis que la bibliothèque est le code qui le réalise. Lorsqu'un programme ne dépend que de l'interface, ce qui se trouve derrière peut en principe être remplacé sans qu'il ait à changer. Roy Fielding exprime cette idée à propos des composants du Web : si les utilisateurs n'accèdent au système que par une interface abstraite, sa réalisation peut être changée sans conséquence pour eux.\n\nLa notion recoupe parfois celle de protocole de communication, c'est-à-dire de règles d'échange entre machines, surtout quand le mot API désigne de façon large les échanges de données en ligne."
+      },
+      {
+        "heading": "Des sous-programmes au Web",
+        "refs": [
+          "source-5ee8b51b7b8b1677780aa95b",
+          "source-47efa404df28f41fcde5f4aa"
+        ],
+        "text": "La pratique a précédé le nom. À Cambridge, en Angleterre, Maurice Wilkes et David Wheeler ont constitué pour l'EDSAC, l'un des premiers ordinateurs, une bibliothèque de sous-programmes, des morceaux de programme réutilisables. Un catalogue expliquait comment intégrer chacun d'eux à un programme. Avec Stanley Gill, ils ont décrit cette bibliothèque dans un rapport de 1950, puis dans un livre de 1951. Y voir une API est une lecture rétrospective : ses auteurs n'employaient pas ce terme.\n\nL'expression « application program interface » figure dans un article sur l'infographie à distance présenté en 1968 par Ira Cotton et Frank Greatorex. Il s'agit de la plus ancienne attestation signalée par les sources utilisées ici, ce qui n'exclut pas un emploi antérieur. L'interface, composée d'appels à des sous-programmes en langage Fortran, devait épargner au programmeur les particularités de l'écran graphique et rester stable si l'ordinateur ou l'écran était remplacé. En 1974, un article de C. J. Date a introduit le terme dans le domaine des bases de données.\n\nLes réseaux ont ensuite étendu l'idée à des programmes placés sur des machines différentes. En 1976, un document technique lié au réseau ARPANET, la RFC 707, proposait un modèle d'appel de procédure à distance : un message nomme la procédure et fournit ses arguments, un autre renvoie les résultats. Dans son histoire des API, l'entreprise de logiciels Rework voit dans l'année 2000 un tournant pour le Web, avec la publication de la note décrivant le protocole SOAP, la thèse de Roy Fielding sur le style REST et l'ouverture des premières API d'eBay, d'abord réservées à quelques partenaires sous licence. L'usage commercial des API web s'est largement répandu à partir de cette période."
+      },
+      {
+        "heading": "Interfaces locales et systèmes d'exploitation",
+        "refs": [
+          "source-5ee8b51b7b8b1677780aa95b"
+        ],
+        "text": "Beaucoup d'API n'utilisent aucun réseau. Celle d'une bibliothèque permet à un programme d'appeler des fonctions écrites par d'autres. Celle d'un système d'exploitation, le logiciel de base d'un ordinateur, lie les applications à ce système.\n\nCes interfaces jouent un grand rôle dans la portabilité, c'est-à-dire la possibilité de faire passer un logiciel d'un système à un autre. La norme POSIX définit ainsi un ensemble d'API communes. Elle vise à ce qu'une application écrite pour un système conforme puisse être compilée, donc traduite en programme exécutable, pour un autre système conforme. Il ne s'agit pas de faire fonctionner partout un même programme déjà compilé.\n\nLa stabilité dans le temps est un autre enjeu. Microsoft s'est attaché à préserver la compatibilité de l'API Windows, appelée Win32, afin que d'anciennes applications puissent fonctionner sur des versions plus récentes. Un « mode de compatibilité », réglable pour chaque programme, y contribue."
+      },
+      {
+        "heading": "Fonctionnement des API web",
+        "refs": [
+          "source-5ee8b51b7b8b1677780aa95b",
+          "source-47efa404df28f41fcde5f4aa",
+          "source-7fa725bcdedb0d0c880d710b"
+        ],
+        "text": "Dans une API web, un programme envoie une requête à un autre par le réseau et reçoit une réponse dont la structure est définie à l'avance. La requête emprunte généralement HTTP, le principal protocole de transfert du Web. La réponse est le plus souvent rédigée en XML ou en JSON, deux formats de texte structuré. Une boutique en ligne peut ainsi interroger l'API d'un transporteur et afficher ses tarifs à jour, sans que personne ne les recopie. Plusieurs API peuvent aussi être combinées dans une nouvelle application.\n\nPlusieurs conceptions coexistent. SOAP est un protocole d'échange de messages fondé sur XML. REST n'est ni un protocole ni un format, mais un style d'architecture, un ensemble de contraintes décrit en 2000 par Roy Fielding. Son trait distinctif est une interface uniforme entre les composants, définie par quatre contraintes. Chaque ressource, par exemple un document, possède un identifiant. On agit sur elle en échangeant des représentations de son contenu. Les messages contiennent de quoi être interprétés. Enfin, l'hypermédia, c'est-à-dire des contenus reliés par des liens, sert à faire passer l'application d'un état au suivant.\n\nREST demande aussi des échanges sans état : le traitement d'une requête ne s'appuie pas sur le souvenir des précédentes. Des intermédiaires peuvent alors traiter les messages ou conserver des réponses pour les réutiliser. Fielding signale une contrepartie : l'interface uniforme réduit l'efficacité, car l'information circule sous une forme normalisée et non adaptée aux besoins de chaque application. Il a conçu ce style pour le cas courant du Web et précise qu'il n'est pas optimal pour d'autres formes d'interaction."
+      },
+      {
+        "heading": "Évolution et ruptures de compatibilité",
+        "refs": [
+          "source-e328bda2c9a311f2c5a95b71",
+          "source-1d88fe598789b541433b309f"
+        ],
+        "text": "Une API évolue avec le logiciel qu'elle expose. Une modification est dite « cassante » lorsqu'elle peut empêcher les programmes clients, ceux qui utilisent l'API, de continuer à fonctionner. Supprimer une fonction publique ou changer le type de résultat qu'elle renvoie en sont des exemples.\n\nUne étude diffusée sur arXiv a suivi pendant 116 jours 400 bibliothèques et cadres logiciels populaires du langage Java. Elle retient 59 modifications cassantes, confirmées par les développeurs de 19 projets. Selon leurs réponses, elles s'expliquent surtout par l'ajout de fonctionnalités, la volonté de simplifier l'API et la recherche d'une maintenance plus facile. L'étude ne porte que sur les ruptures visibles à la compilation, non sur les changements de comportement plus discrets. Ses auteurs rappellent aussi un de leurs travaux antérieurs, portant sur 317 bibliothèques Java, selon lequel moins de 3 % des modifications cassantes touchaient des clients. Dans l'étude de terrain, en revanche, les développeurs ont jugé que 39 % des modifications examinées pouvaient avoir un effet sur des programmes clients, le plus souvent au prix d'un effort d'adaptation mineur. Le premier chiffre mesure l'effet constaté de toutes les ruptures repérées par un outil automatique, le second traduit un risque estimé par les développeurs.\n\nPour annoncer ces ruptures, de nombreux projets suivent la gestion sémantique de version : seule une version dite majeure devrait rompre la compatibilité, et non une version mineure ou corrective. Cette convention n'est qu'une recommandation. Une autre étude diffusée sur arXiv a examiné des paquets, c'est-à-dire des modules logiciels réutilisables, distribués par npm pour le langage JavaScript. Environ 12 % des paquets dépendant d'autres paquets y ont subi une rupture lors de mises à jour non majeures. Ce chiffre inclut des défaillances qui ne viennent pas toutes d'un changement d'API. Comme ces trois travaux ne mesurent pas la même chose, leurs pourcentages ne se comparent pas directement."
+      },
+      {
+        "heading": "Sécurité et données personnelles",
+        "refs": [
+          "source-4bf98c1404047d6d683cd1fc",
+          "source-2549135fe0f367d5f26fa9b7",
+          "source-ca6b6086f5004032aedb2238"
+        ],
+        "text": "Une API ouvre un accès à des fonctions et parfois à des données sensibles, ce qui en fait une cible. La fondation OWASP publie une liste de risques propres aux API. Dans l'édition 2023, la première catégorie concerne l'autorisation au niveau des objets : le service ne vérifie pas correctement que le demandeur a droit à l'élément précis dont il fournit l'identifiant. D'autres catégories visent une authentification défaillante, c'est-à-dire un mauvais contrôle de l'identité, une consommation de ressources sans limite ou un contrôle insuffisant des droits sur les fonctions, notamment d'administration. OWASP relève aussi que les développeurs tendent à trop se fier aux données reçues d'API tierces.\n\nEn France, la CNIL, l'autorité chargée de la protection des données personnelles, juge que les API peuvent dans certains cas offrir une meilleure sécurité que d'autres méthodes de partage. Elle a publié sur ce sujet une recommandation technique, après une consultation publique tenue à l'automne 2022. Le texte vise le partage de données personnelles par des organismes publics ou privés, que l'API soit ouverte ou d'accès restreint. Il ne précise pas le cadre juridique général de ces partages.\n\nLa CNIL distingue trois rôles : le détenteur des données, le gestionnaire de l'API et le réutilisateur. Elle conseille notamment de limiter le partage aux données strictement nécessaires, de séparer les fonctions courantes de celles d'administration, de conserver une trace des échanges pour repérer les usages anormaux et de tenir la documentation à jour. Une API n'est donc pas sûre par nature : le résultat dépend de sa conception, de son déploiement et de son utilisation."
+      },
+      {
+        "heading": "Droit d'auteur aux États-Unis",
+        "refs": [
+          "source-5ee8b51b7b8b1677780aa95b",
+          "source-dfa20795bee340f0965812b5",
+          "source-843ec452601ca0698b1f9b83"
+        ],
+        "text": "Reprendre l'interface d'un logiciel permet d'en créer un autre que les programmeurs savent déjà utiliser. Peut-on le faire sans l'accord du titulaire des droits ? La question a été au centre d'un long procès américain. En 2010, Oracle a poursuivi Google, qui avait repris sans autorisation une partie de l'API du langage Java dans son système mobile Android. Le juge William Alsup a d'abord estimé, en 2012, que les API ne pouvaient pas être protégées par le droit d'auteur.\n\nEn 2014, une cour d'appel fédérale a infirmé cette décision : pour elle, la structure et l'organisation d'une API peuvent être protégées. Elle a renvoyé l'affaire en première instance pour que soit examinée une autre question, celle de l'usage loyal (« fair use »), une exception du droit américain qui autorise certaines utilisations d'œuvres protégées. En 2016, un jury a conclu à un usage loyal. La même cour d'appel a écarté cette conclusion en 2018, puis la Cour suprême des États-Unis a tranché en faveur de Google le 5 avril 2021, par six voix contre deux.\n\nSelon le résumé publié par la faculté de droit de l'université Willamette, la copie portait sur environ 11 000 lignes, une très petite part de l'ensemble de l'API. La Cour a retenu que Google n'avait pris que le nécessaire pour que les programmeurs puissent employer leur connaissance de Java, que ce code était surtout fonctionnel et que l'effet sur le marché était faible.\n\nLa portée de cette décision reste limitée. La Cour suprême a raisonné en supposant que les API pouvaient être protégées, sans trancher ce point. Elle a donc admis l'usage loyal dans cette affaire, sans affirmer que toute API est libre de droits. Sa décision relève en outre du seul droit américain et ne permet pas de conclure pour d'autres pays."
+      }
+    ],
+    "slug": "article-0680bd7226500bf10be4fd9b",
+    "sources": [
+      {
+        "edition": "web-97c0c15496b45aeb · 2026-12-27 · 4af157693d3820e66d09e2e6d3901adcbd5fabf359cc2ff6f94156058428ebf7",
+        "id": "source-5ee8b51b7b8b1677780aa95b",
+        "locator": "https://en.wikipedia.org/wiki/API",
+        "policy": {
+          "attribution": "API - Wikipedia · web-97c0c15496b45aeb · 2026-12-27 · 4af157693d3820e66d09e2e6d3901adcbd5fabf359cc2ff6f94156058428ebf7",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "API - Wikipedia · web-97c0c15496b45aeb · 2026-12-27 · 4af157693d3820e66d09e2e6d3901adcbd5fabf359cc2ff6f94156058428ebf7",
+        "url": ""
+      },
+      {
+        "edition": "web-17632b995d38312e · 2026-12-27 · 61fed2a58280c3a45e95df19773f5c17daba9b198c5b5bc8e06958702ac741ed",
+        "id": "source-2549135fe0f367d5f26fa9b7",
+        "locator": "https://www.cnil.fr/fr/api-les-recommandations-de-la-cnil-sur-le-partage-de-donnees",
+        "policy": {
+          "attribution": "API : les recommandations de la CNIL sur le partage de données | CNIL · web-17632b995d38312e · 2026-12-27 · 61fed2a58280c3a45e95df19773f5c17daba9b198c5b5bc8e06958702ac741ed",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "API : les recommandations de la CNIL sur le partage de données | CNIL · web-17632b995d38312e · 2026-12-27 · 61fed2a58280c3a45e95df19773f5c17daba9b198c5b5bc8e06958702ac741ed",
+        "url": ""
+      },
+      {
+        "edition": "web-978aebfa3ecc09c6 · 2026-12-27 · 81df71b62240941f8545a175869129e77c7c45a959c1a76e1eb7e37c8e340a41",
+        "id": "source-7fa725bcdedb0d0c880d710b",
+        "locator": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+        "policy": {
+          "attribution": "Fielding Dissertation: CHAPTER 5: Representational State Transfer (REST) · web-978aebfa3ecc09c6 · 2026-12-27 · 81df71b62240941f8545a175869129e77c7c45a959c1a76e1eb7e37c8e340a41",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Fielding Dissertation: CHAPTER 5: Representational State Transfer (REST) · web-978aebfa3ecc09c6 · 2026-12-27 · 81df71b62240941f8545a175869129e77c7c45a959c1a76e1eb7e37c8e340a41",
+        "url": ""
+      },
+      {
+        "edition": "web-23fba0be89b05464 · 2026-12-27 · 5ae973baab69f97e8804e26ab96760df2dcc4b83904016a533d7b4e3969c2ff2",
+        "id": "source-47efa404df28f41fcde5f4aa",
+        "locator": "https://resources.rework.com/fr/libraries/history-of-internet/history-of-apis",
+        "policy": {
+          "attribution": "L'histoire des API : des sous-programmes de l'EDSAC aux appels d'outils de l'IA · web-23fba0be89b05464 · 2026-12-27 · 5ae973baab69f97e8804e26ab96760df2dcc4b83904016a533d7b4e3969c2ff2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "L'histoire des API : des sous-programmes de l'EDSAC aux appels d'outils de l'IA · web-23fba0be89b05464 · 2026-12-27 · 5ae973baab69f97e8804e26ab96760df2dcc4b83904016a533d7b4e3969c2ff2",
+        "url": ""
+      },
+      {
+        "edition": "web-0911a89d330ccc3b · 2026-12-27 · cf6ec1ebd95ccc5f3bfd9597346f6446e25748d975d21cf576112f319613a0b1",
+        "id": "source-e328bda2c9a311f2c5a95b71",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1801.05198",
+        "policy": {
+          "attribution": "[1801.05198] Why and How Java Developers Break APIs · web-0911a89d330ccc3b · 2026-12-27 · cf6ec1ebd95ccc5f3bfd9597346f6446e25748d975d21cf576112f319613a0b1",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1801.05198] Why and How Java Developers Break APIs · web-0911a89d330ccc3b · 2026-12-27 · cf6ec1ebd95ccc5f3bfd9597346f6446e25748d975d21cf576112f319613a0b1",
+        "url": ""
+      },
+      {
+        "edition": "web-60adccaae2dae16a · 2026-12-27 · 7910daeef502469fcf56d26b8a30f7b7cc10ce50d15b45751eeddb0edaebf4a3",
+        "id": "source-1d88fe598789b541433b309f",
+        "locator": "https://ar5iv.arxiv.org/html/2301.04563",
+        "policy": {
+          "attribution": "[2301.04563] I depended on you and you broke me: An empirical study of manifesting breaking changes in client packages · web-60adccaae2dae16a · 2026-12-27 · 7910daeef502469fcf56d26b8a30f7b7cc10ce50d15b45751eeddb0edaebf4a3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2301.04563] I depended on you and you broke me: An empirical study of manifesting breaking changes in client packages · web-60adccaae2dae16a · 2026-12-27 · 7910daeef502469fcf56d26b8a30f7b7cc10ce50d15b45751eeddb0edaebf4a3",
+        "url": ""
+      },
+      {
+        "edition": "web-9367bafa5e9408b4 · 2026-12-27 · 4241c3143b46cd5fb0a3755b5b7ea30f7ad89780ff7ce191be679ee727bc0ca8",
+        "id": "source-4bf98c1404047d6d683cd1fc",
+        "locator": "https://owasp.org/projects/api-security-project",
+        "policy": {
+          "attribution": "OWASP API Security Project | OWASP Foundation · web-9367bafa5e9408b4 · 2026-12-27 · 4241c3143b46cd5fb0a3755b5b7ea30f7ad89780ff7ce191be679ee727bc0ca8",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "OWASP API Security Project | OWASP Foundation · web-9367bafa5e9408b4 · 2026-12-27 · 4241c3143b46cd5fb0a3755b5b7ea30f7ad89780ff7ce191be679ee727bc0ca8",
+        "url": ""
+      },
+      {
+        "edition": "web-403412f5d9dce3a8 · 2026-12-27 · b51a1153e967573f1ca3387daaf2adbeb51a6bd008f368cddc2e996cf0f78674",
+        "id": "source-ca6b6086f5004032aedb2238",
+        "locator": "https://cnil.fr/fr/securite-api-interfaces-de-programmation-applicative",
+        "policy": {
+          "attribution": "Sécurité : API - Interfaces de programmation applicative | CNIL · web-403412f5d9dce3a8 · 2026-12-27 · b51a1153e967573f1ca3387daaf2adbeb51a6bd008f368cddc2e996cf0f78674",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Sécurité : API - Interfaces de programmation applicative | CNIL · web-403412f5d9dce3a8 · 2026-12-27 · b51a1153e967573f1ca3387daaf2adbeb51a6bd008f368cddc2e996cf0f78674",
+        "url": ""
+      },
+      {
+        "edition": "web-2bfb9d335398d0f2 · 2026-12-27 · 53f6a2fe7e6a54d0c1e994a1980f3292878323e5971fc0136faf3d6c1a5efc89",
+        "id": "source-dfa20795bee340f0965812b5",
+        "locator": "https://en.wikipedia.org/wiki/Google_LLC_v._Oracle_America,_Inc.",
+        "policy": {
+          "attribution": "Google LLC v. Oracle America, Inc. - Wikipedia · web-2bfb9d335398d0f2 · 2026-12-27 · 53f6a2fe7e6a54d0c1e994a1980f3292878323e5971fc0136faf3d6c1a5efc89",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Google LLC v. Oracle America, Inc. - Wikipedia · web-2bfb9d335398d0f2 · 2026-12-27 · 53f6a2fe7e6a54d0c1e994a1980f3292878323e5971fc0136faf3d6c1a5efc89",
+        "url": ""
+      },
+      {
+        "edition": "web-e24a4abfaa9393fc · 2026-12-27 · 6a8b327e6311aca95a08b893d42de8944400451b23721e6899cefec601340c13",
+        "id": "source-843ec452601ca0698b1f9b83",
+        "locator": "https://wlo.willamette.edu/scotus/2021/04/google-llc-v.-oracle-america,-inc..html",
+        "policy": {
+          "attribution": "Willamette Law Online - United States Supreme Court Updates - Google LLC v. Oracle America, Inc. | Willamette University College of Law · web-e24a4abfaa9393fc · 2026-12-27 · 6a8b327e6311aca95a08b893d42de8944400451b23721e6899cefec601340c13",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Willamette Law Online - United States Supreme Court Updates - Google LLC v. Oracle America, Inc. | Willamette University College of Law · web-e24a4abfaa9393fc · 2026-12-27 · 6a8b327e6311aca95a08b893d42de8944400451b23721e6899cefec601340c13",
+        "url": ""
+      }
+    ],
+    "title": "Interface de programmation",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-27T11:24:06+00:00",
+      "id": "article-0680bd7226500bf10be4fd9b",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
