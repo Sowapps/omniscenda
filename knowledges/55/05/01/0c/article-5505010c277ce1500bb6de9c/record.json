@@ -1,0 +1,247 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-5505010c277ce1500bb6de9c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Symfony est un framework libre écrit en PHP, un langage de programmation très employé sur le web. Un framework est une structure logicielle qui prend en charge les tâches répétitives d'une application, comme la sécurité ou l'aiguillage des adresses vers le bon code, afin que les développeurs se concentrent sur ce qui est propre à leur projet. Symfony sert à construire des sites et des applications web.\n\nLe projet est né à Paris au sein de Sensio, l'entreprise cofondée par Fabien Potencier, et son code a été rendu libre en 2005. SensioLabs, société issue de Sensio et officiellement créée en 2012, se présente aujourd'hui comme son créateur. Symfony est à la fois un framework complet et un ensemble de composants, c'est-à-dire de briques logicielles dont certaines peuvent être utilisées séparément. Le système de gestion de contenu Drupal en a adopté plusieurs.",
+  "leadRefs": [
+    "source-6544056a6aa1a4d207770137",
+    "source-b400cf9019297d4bbc1f0bce",
+    "source-750f55b96715900efe44547d",
+    "source-53ac873026b6bae3b9d28365",
+    "source-51f14d38a577b2bf8fdaf6fa",
+    "source-702d649cde07f2881fb65950"
+  ],
+  "policy": {
+    "attribution": "Symfony",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des origines internes à la publication libre",
+      "refs": [
+        "source-53ac873026b6bae3b9d28365",
+        "source-535d00ca8a65ac4e515b2393",
+        "source-6544056a6aa1a4d207770137"
+      ],
+      "text": "Sensio a été fondée à Paris en 1998 par Fabien Potencier et Grégory Pascal. Spécialisée dans PHP, elle a mis au point un outil interne appelé Sensio Framework. Selon la revue Today Software Magazine, ce travail a commencé pendant l'hiver 2004.\n\nEn 2005, l'outil a pris le nom de Symfony et son code a été rendu libre. Le blog officiel du projet retient comme date de naissance le 18 octobre 2005, jour où Fabien Potencier a enregistré la première modification du code source. Today Software Magazine situe aussi en octobre 2005 le lancement de la première version. Il ne s'agissait pas encore d'une version stable, c'est-à-dire jugée assez aboutie pour un usage courant : celle-ci, la 1.0, n'est arrivée qu'au début de 2007.\n\nLa même revue attribue une part du succès initial de Symfony à sa documentation en ligne en anglais. Celle-ci a été coordonnée par François Zaninotto, un collègue de Fabien Potencier chez Sensio, qui a aussi contribué à faire connaître le framework par ses tutoriels."
+    },
+    {
+      "heading": "Les premières générations du framework",
+      "refs": [
+        "source-6544056a6aa1a4d207770137",
+        "source-51f14d38a577b2bf8fdaf6fa",
+        "source-702d649cde07f2881fb65950",
+        "source-b1245be912d31ed4de0ef752"
+      ],
+      "text": "Today Software Magazine a retracé la succession des premières versions. La 1.0 a été maintenue pendant trois ans, jusqu'en janvier 2010. La 1.1, sortie au milieu de 2008, n'était pas compatible avec elle, ce qui a compliqué la mise à jour des projets existants. La branche s'est achevée à la fin de 2009 avec la 1.3 et la 1.4, lancées ensemble. La 1.4 était débarrassée des fonctions devenues obsolètes et a été suivie jusqu'en 2013.\n\nSymfony 2.0 est sorti en juillet 2011. Il exigeait au minimum la version 5.3.2 de PHP, alors que la 1.0 se contentait de PHP 5.0. Le site TechCrunch écrivait en 2013 que cette nouvelle génération avait attiré un grand nombre de nouveaux utilisateurs. C'est aussi avec elle que d'autres logiciels ont commencé à reprendre des éléments de Symfony.\n\nLe passage à la version 3.0, en novembre 2015, a suivi une autre logique. Cette version n'apportait aucune fonction nouvelle par rapport à la 2.8 : elle retirait seulement les éléments déclarés obsolètes. Le même principe guide toujours les changements de version majeure."
+    },
+    {
+      "heading": "Le trajet d'une requête",
+      "refs": [
+        "source-750f55b96715900efe44547d",
+        "source-b400cf9019297d4bbc1f0bce"
+      ],
+      "text": "Le fonctionnement de Symfony suit celui de HTTP, le protocole par lequel un navigateur et un serveur web communiquent. Le navigateur envoie une requête, par exemple pour obtenir une page, et l'application doit renvoyer une réponse. Symfony représente ces deux messages par des objets, Request et Response, plus commodes à manipuler que les données brutes fournies par PHP.\n\nLa documentation officielle décrit un parcours en plusieurs étapes. Toutes les requêtes arrivent d'abord dans un fichier PHP unique, le contrôleur frontal. Le composant de routage interprète ensuite la requête et désigne le code à exécuter. Ce code, appelé contrôleur, fait partie de l'application écrite par le développeur : il crée la réponse correspondant à une page donnée.\n\nLe noyau, nommé HttpKernel, organise ce trajet. À des moments définis, il émet des événements, sortes de signaux auxquels d'autres morceaux de code peuvent réagir. L'un d'eux peut ajouter une information à la requête, comme la langue, ou fournir directement une réponse avant même l'appel du contrôleur. D'autres interviennent plus tard, par exemple pour produire une page à partir d'un modèle ou pour modifier la réponse avant son envoi."
+    },
+    {
+      "heading": "Des composants repris par d'autres logiciels",
+      "refs": [
+        "source-702d649cde07f2881fb65950",
+        "source-750f55b96715900efe44547d",
+        "source-b400cf9019297d4bbc1f0bce"
+      ],
+      "text": "Les composants sont au cœur du projet. Un billet du blog officiel, qui annonce leur adoption par Drupal, présente même le framework complet comme un produit dérivé de cet ensemble de briques. Il précise que la première d'entre elles, le répartiteur d'événements, figurait déjà dans la version 1.1. La documentation indique que HttpFoundation, qui contient les objets de requête et de réponse, peut servir dans n'importe quel projet PHP. Il en va de même du noyau HttpKernel.\n\nDrupal, un logiciel qui permet de créer un site et d'en gérer le contenu, en offre un exemple. Le billet, qui renvoie à la conférence DrupalCon Denver 2012, annonce que sa version 8 reprendra six composants. Aux deux précédents s'ajoutent Routing pour le routage, EventDispatcher pour les événements, DependencyInjection pour l'injection de dépendances, une manière de fournir à chaque partie du programme les objets dont elle a besoin, et ClassLoader pour le chargement du code. L'objectif affiché était de rendre les deux projets plus faciles à combiner. La documentation plus récente de Symfony cite encore Drupal comme exemple de logiciel que HttpKernel permet de bâtir.\n\nDrupal n'est donc pas présenté comme une application Symfony ordinaire : il emprunte des briques sans reprendre tout le framework. Le même billet mentionne d'autres logiciels engagés dans cette voie, dont Midgard et Zikula, ainsi que des discussions au sujet de phpBB. Il émane toutefois de Symfony, partie prenante de ces rapprochements."
+    },
+    {
+      "heading": "Un calendrier de versions régulier",
+      "refs": [
+        "source-ddd1d8b161bfa4915ecac2ce",
+        "source-b1245be912d31ed4de0ef752",
+        "source-6544056a6aa1a4d207770137"
+      ],
+      "text": "Symfony publie ses versions à dates prévues. Une version mineure, qui peut ajouter des fonctions sans rompre la compatibilité, paraît tous les six mois, en mai et en novembre. Une version majeure sort tous les deux ans et supprime les éléments devenus obsolètes. Depuis la branche 3, chaque branche compte au plus cinq versions mineures, de X.0 à X.4.\n\nLa durée de suivi dépend du type de version. Une version standard reçoit des corrections pendant 8 mois. La dernière version mineure de chaque branche bénéficie d'un suivi prolongé, désigné par le sigle anglais LTS : 3 ans pour les erreurs courantes et 4 ans pour les failles de sécurité. Les équipes pressées peuvent ainsi suivre chaque nouveauté, tandis que les entreprises soucieuses de stabilité changent de version moins souvent.\n\nLe projet promet qu'une application peut passer d'une version mineure à la suivante sans rupture. Quand une fonction ne peut être améliorée sans rompre cette compatibilité, l'ancienne est d'abord signalée comme obsolète et coexiste avec la nouvelle. Elle disparaît lors d'un changement de version majeure. La documentation invite donc à corriger tous les avertissements sur la dernière version mineure avant de changer de branche. Elle affirme que le passage se fait alors sans effort, ce qui reste l'appréciation du projet sur son propre travail.\n\nCes règles décrivent un rythme, et non le contenu de chaque version : elles ne permettent pas de dire ce que les branches postérieures à la 3 ont apporté de nouveau."
+    },
+    {
+      "heading": "Les entreprises derrière le projet",
+      "refs": [
+        "source-53ac873026b6bae3b9d28365",
+        "source-51f14d38a577b2bf8fdaf6fa",
+        "source-b1245be912d31ed4de0ef752"
+      ],
+      "text": "Le code est libre, mais des entreprises vendent des services qui l'entourent. SensioLabs a été créée en 2012 comme société sœur de Sensio pour soutenir le développement de Symfony en lien avec les entreprises. Le site TechCrunch, qui lui a consacré un article alors qu'elle n'avait qu'un an, indique qu'elle proposait du conseil, de la formation et des vérifications de code. Il comparait ce modèle à celui de Red Hat, société qui associe logiciels libres et activité de conseil.\n\nÀ cette époque, SensioLabs a levé 5 millions d'euros auprès de CM-CIC Capital Privé, soit 6,9 millions de dollars selon le même article. Elle comptait alors 80 personnes en France, en Allemagne et au Royaume-Uni. Parmi les organisations qui travaillaient avec elle figuraient la RATP, Lagardère et des ministères français.\n\nL'organisation a changé ensuite. D'après l'historique publié par SensioLabs, Symfony est devenue en 2018 une société indépendante, Symfony SAS, qui s'occupe notamment des conférences, de la certification et de la communauté. L'année suivante, SensioLabs a rejoint le groupe européen Smile, spécialisé dans les logiciels libres. La documentation du framework la présente comme l'entreprise qui parraine le projet. Il faut donc distinguer le logiciel, la société Symfony SAS et SensioLabs."
+    },
+    {
+      "heading": "Une place importante mais difficile à mesurer",
+      "refs": [
+        "source-53ac873026b6bae3b9d28365",
+        "source-51f14d38a577b2bf8fdaf6fa",
+        "source-3e8e90fc7ece67507e16747a"
+      ],
+      "text": "Un an environ après la création de SensioLabs, survenue en 2012, TechCrunch présentait Symfony comme le plus populaire des frameworks PHP, sans fournir de chiffre à l'appui. L'article citait Yahoo! parmi ses premiers utilisateurs.\n\nUne enquête de l'éditeur de logiciels JetBrains, publiée en 2025, donne une autre image. Elle présente les réponses de 1 720 développeurs qui ont indiqué PHP comme leur principal langage de programmation. Laravel, un autre framework PHP, y arrive en tête avec 64 % d'utilisation. Viennent ensuite WordPress, un système de gestion de contenu, avec 25 %, puis Symfony avec 23 %. JetBrains reconnaît que les utilisateurs de ses propres produits ont pu répondre plus volontiers que les autres, ce qui peut légèrement fausser les résultats.\n\nCes deux sources ne permettent pas de calculer un recul de Symfony, car la première ne donne aucune mesure. L'enquête porte en outre sur les outils que ces développeurs PHP déclarent utiliser. Ses pourcentages ne valent donc pas pour l'ensemble des développeurs, tous langages confondus. Ils n'indiquent pas non plus le nombre de sites fondés sur Symfony ni leur fréquentation."
+    }
+  ],
+  "slug": "article-5505010c277ce1500bb6de9c",
+  "sources": [
+    {
+      "edition": "web-a054640cecfc9f99 · 2026-12-27 · d6e0211f50bcee8d0df5925e4935b762952578377227d9caec44c5f5efad3f35",
+      "id": "source-6544056a6aa1a4d207770137",
+      "locator": "https://www.todaysoftmag.com/article/1847/symfony-framework-from-1-0-to-3-0",
+      "policy": {
+        "attribution": "TSM - Symfony Framework from 1.0 to 3.0 · web-a054640cecfc9f99 · 2026-12-27 · d6e0211f50bcee8d0df5925e4935b762952578377227d9caec44c5f5efad3f35",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "TSM - Symfony Framework from 1.0 to 3.0 · web-a054640cecfc9f99 · 2026-12-27 · d6e0211f50bcee8d0df5925e4935b762952578377227d9caec44c5f5efad3f35",
+      "url": ""
+    },
+    {
+      "edition": "web-9f75a2faafcad484 · 2026-12-27 · fea0ba1e35f2df90975de400052338c00216c30c4e8a481ef46c446ca3db62d9",
+      "id": "source-b400cf9019297d4bbc1f0bce",
+      "locator": "https://symfony.com/doc/8.0/components/http_kernel.html",
+      "policy": {
+        "attribution": "The HttpKernel Component (Symfony 8.0 Docs) · web-9f75a2faafcad484 · 2026-12-27 · fea0ba1e35f2df90975de400052338c00216c30c4e8a481ef46c446ca3db62d9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The HttpKernel Component (Symfony 8.0 Docs) · web-9f75a2faafcad484 · 2026-12-27 · fea0ba1e35f2df90975de400052338c00216c30c4e8a481ef46c446ca3db62d9",
+      "url": ""
+    },
+    {
+      "edition": "web-b220491d100f1017 · 2026-12-27 · 639c6611ca0698fa34801e58f9e1cac994108443a57d7a7359d000f5e5d3806c",
+      "id": "source-750f55b96715900efe44547d",
+      "locator": "https://symfony.com/doc/6.1/introduction/http_fundamentals.html",
+      "policy": {
+        "attribution": "Symfony and HTTP Fundamentals (Symfony 6.1 Docs) · web-b220491d100f1017 · 2026-12-27 · 639c6611ca0698fa34801e58f9e1cac994108443a57d7a7359d000f5e5d3806c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Symfony and HTTP Fundamentals (Symfony 6.1 Docs) · web-b220491d100f1017 · 2026-12-27 · 639c6611ca0698fa34801e58f9e1cac994108443a57d7a7359d000f5e5d3806c",
+      "url": ""
+    },
+    {
+      "edition": "web-ef5bcadcd9d65795 · 2026-12-27 · 334592274f2254b13b508a3ddd08b715a4781d68d00e700f7a4c5fdee3602683",
+      "id": "source-53ac873026b6bae3b9d28365",
+      "locator": "https://sensiolabs.com/company/history",
+      "policy": {
+        "attribution": "History | SensioLabs · web-ef5bcadcd9d65795 · 2026-12-27 · 334592274f2254b13b508a3ddd08b715a4781d68d00e700f7a4c5fdee3602683",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History | SensioLabs · web-ef5bcadcd9d65795 · 2026-12-27 · 334592274f2254b13b508a3ddd08b715a4781d68d00e700f7a4c5fdee3602683",
+      "url": ""
+    },
+    {
+      "edition": "web-b8d841ff64fb856b · 2026-12-27 · 36026e650ebeab38d6a5228e46158207525d97f638520240cf14fa449bbd4484",
+      "id": "source-51f14d38a577b2bf8fdaf6fa",
+      "locator": "https://techcrunch.com/2013/12/18/sensiolabs-raises-6-9-million-to-implement-its-php-framework-symfony-everywhere/",
+      "policy": {
+        "attribution": "SensioLabs Raises $6.9 Million To Implement Its PHP Framework 'Symfony' Everywhere | TechCrunch · web-b8d841ff64fb856b · 2026-12-27 · 36026e650ebeab38d6a5228e46158207525d97f638520240cf14fa449bbd4484",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SensioLabs Raises $6.9 Million To Implement Its PHP Framework 'Symfony' Everywhere | TechCrunch · web-b8d841ff64fb856b · 2026-12-27 · 36026e650ebeab38d6a5228e46158207525d97f638520240cf14fa449bbd4484",
+      "url": ""
+    },
+    {
+      "edition": "web-eaebad85f2b2bd4f · 2026-12-27 · ca8c5a3a24e36c2e7fa8e5993637bcd02fe36de071df85d90863d84428c09038",
+      "id": "source-702d649cde07f2881fb65950",
+      "locator": "https://symfony.com/blog/symfony2-meets-drupal-8",
+      "policy": {
+        "attribution": "Symfony2 meets Drupal 8 (Symfony Blog) · web-eaebad85f2b2bd4f · 2026-12-27 · ca8c5a3a24e36c2e7fa8e5993637bcd02fe36de071df85d90863d84428c09038",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Symfony2 meets Drupal 8 (Symfony Blog) · web-eaebad85f2b2bd4f · 2026-12-27 · ca8c5a3a24e36c2e7fa8e5993637bcd02fe36de071df85d90863d84428c09038",
+      "url": ""
+    },
+    {
+      "edition": "web-e7a880e3bac62746 · 2026-12-27 · c0ad26ef953aef737c531728487098397d5d2775671c52f713401fc71c466d9e",
+      "id": "source-535d00ca8a65ac4e515b2393",
+      "locator": "https://symfony.com/blog/three-years-of-symfony",
+      "policy": {
+        "attribution": "Three years of symfony (Symfony Blog) · web-e7a880e3bac62746 · 2026-12-27 · c0ad26ef953aef737c531728487098397d5d2775671c52f713401fc71c466d9e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Three years of symfony (Symfony Blog) · web-e7a880e3bac62746 · 2026-12-27 · c0ad26ef953aef737c531728487098397d5d2775671c52f713401fc71c466d9e",
+      "url": ""
+    },
+    {
+      "edition": "web-e939ad02eaa4f1c5 · 2026-12-27 · 7c39dd033d01d5384b2fe7bda2b5327283bfa78edadb34f1dd2e80fc1548719d",
+      "id": "source-b1245be912d31ed4de0ef752",
+      "locator": "https://symfony.com/doc/current/contributing/code/releases.html",
+      "policy": {
+        "attribution": "The Release Process (Symfony Docs) · web-e939ad02eaa4f1c5 · 2026-12-27 · 7c39dd033d01d5384b2fe7bda2b5327283bfa78edadb34f1dd2e80fc1548719d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Release Process (Symfony Docs) · web-e939ad02eaa4f1c5 · 2026-12-27 · 7c39dd033d01d5384b2fe7bda2b5327283bfa78edadb34f1dd2e80fc1548719d",
+      "url": ""
+    },
+    {
+      "edition": "web-c6d5aa4a226034ba · 2026-12-27 · a49b6744d94baf3c23f26d2f3da5651de80621ce186bec3211fd054f3e4eeb85",
+      "id": "source-ddd1d8b161bfa4915ecac2ce",
+      "locator": "https://symfony.com/releases",
+      "policy": {
+        "attribution": "Symfony releases, notifications and release checker · web-c6d5aa4a226034ba · 2026-12-27 · a49b6744d94baf3c23f26d2f3da5651de80621ce186bec3211fd054f3e4eeb85",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Symfony releases, notifications and release checker · web-c6d5aa4a226034ba · 2026-12-27 · a49b6744d94baf3c23f26d2f3da5651de80621ce186bec3211fd054f3e4eeb85",
+      "url": ""
+    },
+    {
+      "edition": "web-4d9752499a8a36c0 · 2026-12-27 · 0b80b158b5daaac511939ecff4fd10704a9c62da56979605f12879ad549dcc90",
+      "id": "source-3e8e90fc7ece67507e16747a",
+      "locator": "https://blog.jetbrains.com/phpstorm/2025/10/state-of-php-2025/",
+      "policy": {
+        "attribution": "The State of PHP 2025 – Expert review · web-4d9752499a8a36c0 · 2026-12-27 · 0b80b158b5daaac511939ecff4fd10704a9c62da56979605f12879ad549dcc90",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The State of PHP 2025 – Expert review · web-4d9752499a8a36c0 · 2026-12-27 · 0b80b158b5daaac511939ecff4fd10704a9c62da56979605f12879ad549dcc90",
+      "url": ""
+    }
+  ],
+  "title": "Symfony",
+  "type": "Article"
+}
