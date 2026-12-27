@@ -1,0 +1,153 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8cd8a67304b75b340a59f370",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un robot d’indexation, souvent désigné par le mot anglais « crawler », est un logiciel qui parcourt automatiquement les pages du Web et passe de l’une à l’autre en suivant leurs liens. Il sert à alimenter l’index d’un moteur de recherche, c’est-à-dire la base de données que le moteur interroge pour répondre à ses utilisateurs. Googlebot, le plus connu des robots de Google, tient ainsi à jour les résultats de Google Search. Comme le Web change sans cesse, un tel robot doit découvrir de nouvelles pages et revenir sur celles qu’il connaît déjà. Google affirme adapter le rythme de ses propres robots pour ne pas surcharger les serveurs des sites. Les sites peuvent adresser des consignes aux robots dans un fichier nommé robots.txt, mais leur respect est volontaire.",
+  "leadRefs": [
+    "source-c2824375859590869d49c9ad",
+    "source-ef38f8db1c260bcd73d9114e",
+    "source-2950fbca48288669620ae49a"
+  ],
+  "policy": {
+    "attribution": "Robot d’indexation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Suivre les liens de page en page",
+      "refs": [
+        "source-c2824375859590869d49c9ad",
+        "source-ef38f8db1c260bcd73d9114e"
+      ],
+      "text": "Le Web est décentralisé : chacun peut y ajouter des serveurs, des documents et des liens. Un robot doit donc découvrir ce qui existe. Découvrir un document, c’est d’abord apprendre son adresse, ou URL. Le robot peut ensuite décider si le document mérite d’être téléchargé.\n\nOn peut se représenter le Web comme un réseau de points reliés entre eux. Si une page déjà visitée contient des liens vers trois autres pages, celles que le robot n’a pas encore vues deviennent des destinations possibles. Il en choisit une selon sa stratégie, la télécharge, puis peut exploiter les liens qu’elle contient. Malgré l’image du parcours, le logiciel ne se déplace pas : il demande les documents aux serveurs, comme le font les autres programmes clients du Web.\n\nLes liens ne sont pas le seul moyen de découverte. Un site peut aussi fournir un plan, appelé « sitemap », qui signale à un moteur comme Google ses pages nouvelles ou mises à jour."
+    },
+    {
+      "heading": "Un exemple des débuts : le WebCrawler",
+      "refs": [
+        "source-e7858dbd19fe220e9b95475d",
+        "source-c2824375859590869d49c9ad"
+      ],
+      "text": "L’article « Finding What People Want: Experiences with the WebCrawler », présenté par le concepteur de ce système à la deuxième conférence internationale sur le Web, en 1994, décrit un robot des débuts du Web. Son index couvrait alors près de 50 000 documents répartis sur plus de 9 000 serveurs. Il était mis à jour chaque semaine et répondait à plus de 6 000 requêtes par jour.\n\nLe système réunissait plusieurs composants. L’un décidait quels documents explorer. Des « agents » allaient les chercher sur le réseau, jusqu’à 15 en parallèle, car l’attente des serveurs et du réseau était le principal frein. Une base de données conservait la description des documents, leurs liens et l’index. Un dernier composant répondait aux requêtes du public.\n\nLa place étant comptée, l’auteur avait choisi un parcours en largeur, qui explore de nombreux sites avant d’approfondir chacun d’eux. Il l’avait adapté pour que chaque serveur ait au moins un document dans l’index. Il jugeait cette méthode efficace, mais il s’agit de son propre bilan. Ce témoignage ne permet pas de dire quel fut le tout premier robot d’indexation."
+    },
+    {
+      "heading": "De la page téléchargée à l’index",
+      "refs": [
+        "source-c2824375859590869d49c9ad",
+        "source-ef38f8db1c260bcd73d9114e"
+      ],
+      "text": "Explorer et indexer sont deux opérations distinctes. L’exploration rapporte le document. L’indexation en analyse le contenu et l’enregistre sous une forme que le moteur peut interroger. Le WebCrawler indexait à la fois le titre et le texte des documents. Il écartait les fichiers qu’il ne savait pas indexer, comme les images et les sons.\n\nLes pages ont depuis gagné en complexité. Google explique que ses robots recourent au « rendu » : ils chargent la page entière afin de la voir comme le ferait un visiteur. Selon l’entreprise, la page mobile médiane, celle qui se situe au milieu du classement par taille, demande de charger plus de 60 fichiers, des images aux éléments interactifs. Une seule page peut donc exiger plusieurs visites. Google emploie aussi des robots propres à certains services, dont Google Images.\n\nTout n’est pas accessible pour autant. Par défaut, les robots de Google n’atteignent pas une page placée derrière un écran de connexion. Un éditeur peut toutefois leur ouvrir explicitement ses pages réservées aux abonnés."
+    },
+    {
+      "heading": "Revenir au bon rythme sans surcharger",
+      "refs": [
+        "source-ef38f8db1c260bcd73d9114e"
+      ],
+      "text": "Un index vieillit dès que les pages changent. Le robot doit donc y retourner, à un rythme qui varie selon les sites. Google indique pouvoir revenir toutes les quelques minutes sur la page d’accueil d’un site d’actualité, mais attendre un mois lorsqu’une page semble inchangée depuis des années. L’entreprise dit aussi visiter souvent les boutiques en ligne, dont les prix et les stocks évoluent.\n\nChaque visite sollicite le serveur du site. Google affirme que son rythme d’exploration s’ajuste automatiquement quand un site ralentit ou renvoie des erreurs. Ses robots cherchent aussi à éviter les visites inutiles. Un calendrier en ligne qui se prolonge jusqu’à l’année 9999, par exemple, n’a sans doute pas besoin d’être exploré en entier. Les propriétaires de sites peuvent aider en signalant les contenus à ignorer.\n\nCes indications viennent de l’exploitant lui-même et ne valent que pour Google. Elles ne disent pas comment se comportent les autres robots."
+    },
+    {
+      "heading": "Les consignes du fichier robots.txt",
+      "refs": [
+        "source-f8d99fc41039727159f02651",
+        "source-2950fbca48288669620ae49a"
+      ],
+      "text": "Le protocole d’exclusion des robots a été défini par Martijn Koster en 1994. Une norme, la RFC 9309, l’a ensuite précisé et complété. Le propriétaire d’un site place des règles dans un fichier robots.txt, qui indique à chaque robot, reconnu par son nom, les chemins autorisés ou interdits. Si plusieurs règles s’appliquent à une adresse, la plus précise l’emporte. Si aucune ne correspond, l’accès est permis.\n\nLa norme prévoit aussi les pannes. Quand le fichier est inaccessible à cause d’une erreur du serveur ou du réseau, le robot doit considérer que tout est interdit. Quand le serveur répond que le fichier n’est pas disponible, il peut au contraire tout explorer. Une copie du fichier ne devrait pas servir plus de 24 heures, sauf s’il est devenu inaccessible.\n\nCe fichier n’est pas un verrou. Son respect est volontaire, comme le rappelle l’entreprise Cloudflare. La norme précise qu’il ne remplace pas une vraie mesure de sécurité et qu’il rend publics les chemins qu’il énumère. Pour protéger un contenu, il faut un contrôle d’accès, par exemple une authentification."
+    },
+    {
+      "heading": "Moteurs de recherche et robots d’IA",
+      "refs": [
+        "source-2950fbca48288669620ae49a",
+        "source-ef38f8db1c260bcd73d9114e"
+      ],
+      "text": "D’autres robots parcourent le Web sans servir d’abord un moteur de recherche. Certains collectent notamment des textes pour entraîner de grands modèles de langage, les programmes d’intelligence artificielle qui produisent du texte. La frontière n’est pas toujours nette : Cloudflare note que les visites de Googlebot servent la recherche, mais peut-être aussi des fonctions d’intelligence artificielle.\n\nCette entreprise, qui observe le trafic de ses clients, a comparé mai 2024 et mai 2025. Dans un groupe de plus de 30 robots de recherche et d’IA, la part de Googlebot est passée de 30 % à 50 %. Sans compter les clients arrivés entre-temps chez Cloudflare, le trafic des robots de recherche et d’IA a augmenté de 18 % ; en les comptant, la hausse atteint 48 %. Dans un autre classement, limité aux robots présentés comme liés à l’IA, GPTBot, celui d’OpenAI, est passé de 5 % à 30 %. Les deux classements n’ont pas la même base et leurs pourcentages ne se comparent pas.\n\nCes mesures reposent sur le nom que chaque robot déclare en se connectant. Elles décrivent le trafic vu par Cloudflare, et non l’ensemble du Web.\n\nUn site peut traiter ces usages séparément. Google propose ainsi dans robots.txt la mention Google-Extended, qui permet notamment de refuser que des contenus servent à entraîner ses modèles Gemini. Selon Google, ce choix ne modifie pas la présence du site dans son moteur."
+    }
+  ],
+  "slug": "article-8cd8a67304b75b340a59f370",
+  "sources": [
+    {
+      "edition": "web-839e05cb8732f23a · 2026-12-27 · e9eff9bc08f2c9b79cb4d743608f27a9120068445be132a211e1be99a0182180",
+      "id": "source-c2824375859590869d49c9ad",
+      "locator": "https://archives.iw3c2.org/www2/Proceedings/Searching/pinkerton/WebCrawler.html",
+      "policy": {
+        "attribution": "Finding What People Want: Experiences with the WebCrawler · web-839e05cb8732f23a · 2026-12-27 · e9eff9bc08f2c9b79cb4d743608f27a9120068445be132a211e1be99a0182180",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Finding What People Want: Experiences with the WebCrawler · web-839e05cb8732f23a · 2026-12-27 · e9eff9bc08f2c9b79cb4d743608f27a9120068445be132a211e1be99a0182180",
+      "url": ""
+    },
+    {
+      "edition": "web-435d10ae9d27f405 · 2026-12-27 · 6367fc374924a21b0bd453b94b311668ccd76501039578c3d2dbd8b7b5a12ccc",
+      "id": "source-ef38f8db1c260bcd73d9114e",
+      "locator": "https://developers.google.com/crawling/docs/about-crawling",
+      "policy": {
+        "attribution": "Things to Know about Google's Web Crawling | Google Crawling Infrastructure | Crawling infrastructure | Google for Developers · web-435d10ae9d27f405 · 2026-12-27 · 6367fc374924a21b0bd453b94b311668ccd76501039578c3d2dbd8b7b5a12ccc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Things to Know about Google's Web Crawling | Google Crawling Infrastructure | Crawling infrastructure | Google for Developers · web-435d10ae9d27f405 · 2026-12-27 · 6367fc374924a21b0bd453b94b311668ccd76501039578c3d2dbd8b7b5a12ccc",
+      "url": ""
+    },
+    {
+      "edition": "web-79c5b7a0531154ed · 2026-12-27 · 6f85b9fcee6d580a457e0c8d524c2f482d501977edb321c35142c84b16992494",
+      "id": "source-2950fbca48288669620ae49a",
+      "locator": "https://blog.cloudflare.com/from-googlebot-to-gptbot-whos-crawling-your-site-in-2025/",
+      "policy": {
+        "attribution": "From Googlebot to GPTBot: Who’s crawling your site in 2025 | Cloudflare Blog · web-79c5b7a0531154ed · 2026-12-27 · 6f85b9fcee6d580a457e0c8d524c2f482d501977edb321c35142c84b16992494",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "From Googlebot to GPTBot: Who’s crawling your site in 2025 | Cloudflare Blog · web-79c5b7a0531154ed · 2026-12-27 · 6f85b9fcee6d580a457e0c8d524c2f482d501977edb321c35142c84b16992494",
+      "url": ""
+    },
+    {
+      "edition": "web-07fcd975ed6b6a3c · 2026-12-27 · 0a0e181e28b7cf039da1b3b5f9dd58f425f8582742b8b4951129bdc2dd66041e",
+      "id": "source-e7858dbd19fe220e9b95475d",
+      "locator": "https://archives.iw3c2.org/www2/",
+      "policy": {
+        "attribution": "The Second International WWW Conference '94: Mosaic and the Web · web-07fcd975ed6b6a3c · 2026-12-27 · 0a0e181e28b7cf039da1b3b5f9dd58f425f8582742b8b4951129bdc2dd66041e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Second International WWW Conference '94: Mosaic and the Web · web-07fcd975ed6b6a3c · 2026-12-27 · 0a0e181e28b7cf039da1b3b5f9dd58f425f8582742b8b4951129bdc2dd66041e",
+      "url": ""
+    },
+    {
+      "edition": "web-f029eea9b4ca63fc · 2026-12-27 · 3458b213403eda90159219d982edd035eff3e4ad50d4308c8f79c7319f553338",
+      "id": "source-f8d99fc41039727159f02651",
+      "locator": "https://datatracker.ietf.org/doc/html/rfc9309",
+      "policy": {
+        "attribution": "RFC 9309 - Robots Exclusion Protocol · web-f029eea9b4ca63fc · 2026-12-27 · 3458b213403eda90159219d982edd035eff3e4ad50d4308c8f79c7319f553338",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9309 - Robots Exclusion Protocol · web-f029eea9b4ca63fc · 2026-12-27 · 3458b213403eda90159219d982edd035eff3e4ad50d4308c8f79c7319f553338",
+      "url": ""
+    }
+  ],
+  "title": "Robot d’indexation",
+  "type": "Article"
+}
