@@ -93,11 +93,19 @@ class Redirected(unittest.TestCase):
         study, desk = self.desk()
         with patch.object(research, "load_host", side_effect=moving):
             reply = desk.dispatch("os_read", dict(document=first, focus="level"))
-        event, = study.state["agentActions"]
+            desk.dispatch("os_read", dict(document=first, focus="seasons"))
+        event, again = study.state["agentActions"]
         self.assertEqual((reply["url"], event["requested"], event["address"], reply["source"]), (final, first, final, "web-" + digest(first)[:16]))
         turn = dict(answerDigest="x", reply=dict(lead=dict(references=[]), sections=[], sources=[]))
         with self.assertRaisesRegex(Problem, "Distinct original publications"):
             research.evidence_package([event], turn, [])  # Identity accepted. Only the empty fixture is refused.
+        # Read again from memory, it was not asked again. The first record speaks for the same bytes only.
+        self.assertEqual((again["cached"], "attempts" in again), (True, False))
+        with self.assertRaisesRegex(Problem, "Distinct original publications"):
+            research.evidence_package([event, again], turn, [])
+        for events in ([again], [again, event], [event, dict(again, sha256=digest("page 13"))], [event, dict(again, cached=False)], [event, dict(again, address="https://other.example.net/20")]):
+            with self.subTest(events=len(events)), self.assertRaisesRegex(Problem, "Unconfirmed public source"):
+                research.evidence_package(events, turn, [])
         # Its reviewers open the final address and meet the same source.
         study, desk = self.desk({final: reply["source"]})
         self.read(desk, final)
