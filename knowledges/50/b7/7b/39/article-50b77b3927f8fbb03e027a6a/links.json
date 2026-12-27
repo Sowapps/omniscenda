@@ -1,0 +1,37 @@
+{
+  "texts": {
+    "eb2f21a0989f9aecd906568601a1991a6ad52b6be8030caf2dfba1f54d9e2b0b": [
+      [
+        25,
+        28,
+        "article-1f0b3572741d6b68cb3b9036"
+      ],
+      [
+        380,
+        388,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        408,
+        416,
+        "article-0e3b0e1296a45ad6c405d789"
+      ]
+    ],
+    "e0d116425b45f41753469f61d26d8b6a51a3355c70b489059c5821c43cfe49ff": [
+      [
+        327,
+        352,
+        "article-ea0efb8d62200fbc5ce73187"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "RFC 1034 — Concepts et organisation du système de noms de domaine",
+    "proper": true,
+    "forms": [
+      "RFC 1034 — Concepts et organisation du système de noms de domaine",
+      "RFC 1034"
+    ]
+  }
+}
