@@ -1,0 +1,132 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-85b0e558b8e9210818e1ccbd",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le lac du Salagou est un lac artificiel du département de l'Hérault, dans le sud de la France. Il est retenu par un barrage construit dans les années 1960 sur le Salagou, une petite rivière du bassin du fleuve Hérault. Conçu d'abord comme une réserve d'eau pour l'agriculture, il a recouvert une vallée cultivée et créé un paysage nouveau, où l'eau côtoie des collines d'argile rouge. La roche qui les forme, appelée localement « ruffe », s'est déposée pendant le Permien, une période géologique bien antérieure au lac. L'histoire du site est aussi celle de Celles, un village évacué pour laisser place à l'eau, mais que celle-ci n'a finalement pas englouti.",
+  "leadRefs": [
+    "source-def420e499af3062e33399df",
+    "source-55aeae5085f63136d15ff3c8",
+    "source-297d805b19c739c0def48a45",
+    "source-298a1e4249c707fe38300f1f"
+  ],
+  "policy": {
+    "attribution": "Lac du Salagou",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Situation et relief",
+      "refs": [
+        "source-55aeae5085f63136d15ff3c8",
+        "source-def420e499af3062e33399df"
+      ],
+      "text": "La retenue se trouve au centre de l'Hérault. Le Salagou, qui l'alimente, rejoint la Lergue, laquelle se jette à son tour dans le fleuve Hérault. Le lac s'étend sur une partie du territoire de quatre communes : Clermont-l'Hérault à l'est, Liausson au sud, Octon à l'ouest et Celles au nord.\n\nSelon la notice de l'encyclopédie en ligne Techno-Science, l'eau se situe à environ 140 m d'altitude. Des monts et des plateaux la dominent. Ils culminent à 300 m du côté est et atteignent jusqu'à 407 m à l'ouest, au Carels. L'altitude du plan d'eau ne suffit pas à connaître l'étendue ni le volume de la retenue, qui ne sont pas établis ici.\n\nPar endroits, des coulées et des cheminées de basalte, une roche volcanique, rappellent une activité éruptive ancienne. Elles s'ajoutent aux terres rouges et au cirque de Mourèze voisin, dont les silhouettes sont faites de dolomie, une roche proche du calcaire."
+    },
+    {
+      "heading": "Les ruffes et leurs fossiles",
+      "refs": [
+        "source-55aeae5085f63136d15ff3c8",
+        "source-298a1e4249c707fe38300f1f"
+      ],
+      "text": "La ruffe est une roche sédimentaire qui associe des sédiments argileux et des oxydes de fer. Elle joue un rôle direct dans l'existence du lac : d'après Techno-Science, l'emplacement a été choisi parce que ce sous-sol imperméable retient bien l'eau.\n\nLa même notice date ces roches du Permien et avance un âge de 280 millions d'années. Ce chiffre est à prendre comme un ordre de grandeur. Une étude parue en 2011 dans la revue ZooKeys situe en effet la formation du Salagou, l'ensemble de couches rouges auquel les géologues ont donné ce nom, dans le Permien moyen, une subdivision de cette période.\n\nLes deux textes décrivent aussi différemment le milieu d'origine. La notice évoque un dépôt en eau douce calme. L'étude, qui s'appuie sur des travaux de 2008, parle d'une playa, c'est-à-dire d'une plaine basse et plate où l'eau ne séjourne que par moments. Des mares éphémères y abritaient de petits crustacés et des insectes.\n\nCes couches ont longtemps été considérées comme dépourvues de fossiles, avant que le collectionneur Jean Lapeyrie n'y réunisse des milliers de pièces. L'étude de 2011 en décrit quatre nouveaux insectes, dont le premier éphémère attesté avec certitude dans cette formation. Il s'agit le plus souvent d'ailes isolées, ce qui rend certaines identifications difficiles. Ses auteurs jugent cette faune très diverse et assez singulière. À la Lieude, on peut par ailleurs observer des empreintes de thérapsides, le groupe d'animaux dont sont issus les mammifères."
+    },
+    {
+      "heading": "Un barrage pour diversifier les cultures",
+      "refs": [
+        "source-55aeae5085f63136d15ff3c8"
+      ],
+      "text": "Le projet est lancé dans les années 1950. La viticulture produit alors trop, et l'on veut constituer une réserve d'eau qui permette d'autres cultures, notamment fruitières. La régulation des crues de l'Hérault est un objectif secondaire.\n\nToujours d'après la notice de Techno-Science, les travaux commencent en 1964 et durent jusqu'au début de 1969. En 1968, on pouvait penser que la cuvette mettrait des années à se remplir. Or un seul orage très violent la remplit à moitié en mars 1969, et d'autres pluies complètent presque entièrement la retenue en quelques mois. Cette rapidité donne raison aux calculs des ingénieurs.\n\nCes objectifs sont ceux du projet d'origine. Ils ne disent pas quelle surface a réellement été irriguée ensuite, ni si les vergers ont remplacé la vigne comme prévu."
+    },
+    {
+      "heading": "Celles, le village épargné par l'eau",
+      "refs": [
+        "source-def420e499af3062e33399df",
+        "source-297d805b19c739c0def48a45"
+      ],
+      "text": "Celles a été évacué au moment de la création du lac, à la fin des années 1960. Un portrait de sa maire, Joëlle Goudal, publié par L'Info durable cinquante ans après cette évacuation, retrace le sort du village. Le lac devait monter jusqu'à la cote 150, un repère d'altitude, et submerger les maisons. Le département avait donc racheté le bourg, et ses quelque 80 habitants avaient été expropriés et évacués. Contre toute attente, en 1969, Celles est resté hors de l'eau. Le village de pierre volcanique, abandonné puis squatté, est tombé en ruine. Le portrait n'explique pas pourquoi le niveau prévu n'a pas été atteint.\n\nLa commune, elle, n'a pas disparu. Henri Goudal, père de Joëlle, en est le maire de 1971 à 1995. En 1990, il défend avec succès son statut devant le Conseil d'État, la plus haute juridiction administrative française. Il lui fallait prouver qu'une vie collective y subsistait. Sa fille devient maire en 1995, alors que seules l'église, la mairie et la place ont été restaurées.\n\nEn 2010, le département cède à la commune la propriété totale de Celles, ce qui rend possible la réhabilitation. La municipalité retient quatre principes : empêcher la spéculation foncière, associer au logement une activité économique non touristique, favoriser la mixité sociale et construire de manière écologique. Au moment du portrait, soit une cinquantaine d'années après 1969, trois familles s'apprêtaient à s'installer après avoir remis des maisons en état. Ce récit ne renseigne pas sur la situation actuelle du village. Il repose surtout sur le témoignage de la maire, engagée de longue date dans ce combat."
+    },
+    {
+      "heading": "Un paysage reconnu et fréquenté",
+      "refs": [
+        "source-55aeae5085f63136d15ff3c8",
+        "source-297d805b19c739c0def48a45",
+        "source-def420e499af3062e33399df"
+      ],
+      "text": "Le lac est devenu un lieu touristique, facile d'accès depuis les principales villes de l'Hérault, surtout depuis l'ouverture de l'autoroute A 75. Sur la berge, face au village de Celles, Henri Goudal a transformé en guinguette les ruines du mas familial, une ancienne ferme. L'établissement est devenu ensuite un hôtel, un restaurant et un camping.\n\nLe lac et ses environs forment avec le cirque de Mourèze un ensemble qui a reçu le label Grand Site de France, annoncé par le ministère chargé de l'Écologie. L'État attribue ce label à des territoires remarquables qui accueillent un large public et dont une part importante est classée, c'est-à-dire protégée au titre du Code de l'environnement. Il porte sur la gestion d'un vaste espace, et pas seulement sur le plan d'eau.\n\nUn syndicat mixte, organisme public de coopération entre collectivités, gère le site. Selon le ministère, il a mené de nombreuses actions pour entretenir les paysages naturels et agricoles, améliorer l'accueil des visiteurs et mettre en valeur les pratiques locales. Le ministère signale également une riche biodiversité méditerranéenne. Cette appréciation générale ne permet pas de dire quelles espèces vivent dans le lac ou sur ses rives, ni comment leurs populations évoluent."
+    }
+  ],
+  "slug": "article-85b0e558b8e9210818e1ccbd",
+  "sources": [
+    {
+      "edition": "web-f53b746f7ef4b84d · 2026-12-27 · 57d1ef3b1303db39fe364f040063115a206f2a8c652007aee46c4ea76aa3e361",
+      "id": "source-def420e499af3062e33399df",
+      "locator": "https://www.ecologie.gouv.fr/actualites/attribution-du-22e-label-grand-site-france-salagou-cirque-moureze",
+      "policy": {
+        "attribution": "Attribution du 22e label Grand Site de France au Salagou-Cirque de Mourèze | Ministères Transition écologique, Aménagement du Territoire, Transports, Ville et Logement · web-f53b746f7ef4b84d · 2026-12-27 · 57d1ef3b1303db39fe364f040063115a206f2a8c652007aee46c4ea76aa3e361",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Attribution du 22e label Grand Site de France au Salagou-Cirque de Mourèze | Ministères Transition écologique, Aménagement du Territoire, Transports, Ville et Logement · web-f53b746f7ef4b84d · 2026-12-27 · 57d1ef3b1303db39fe364f040063115a206f2a8c652007aee46c4ea76aa3e361",
+      "url": ""
+    },
+    {
+      "edition": "web-aefb0c4a5e4de738 · 2026-12-27 · 83c861fa0f158692eb5b5c37f69d4a59bb35602274f94819ea6aa250428399ce",
+      "id": "source-55aeae5085f63136d15ff3c8",
+      "locator": "https://www.techno-science.net/fr/definitions/lac-du-salagou",
+      "policy": {
+        "attribution": "Lac du Salagou · web-aefb0c4a5e4de738 · 2026-12-27 · 83c861fa0f158692eb5b5c37f69d4a59bb35602274f94819ea6aa250428399ce",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lac du Salagou · web-aefb0c4a5e4de738 · 2026-12-27 · 83c861fa0f158692eb5b5c37f69d4a59bb35602274f94819ea6aa250428399ce",
+      "url": ""
+    },
+    {
+      "edition": "web-5c8ecb1e4c47436e · 2026-12-27 · 688f9f5e8c45fe494932a076d2770162b222fe684db5ca0a2ece39218f7a13b2",
+      "id": "source-297d805b19c739c0def48a45",
+      "locator": "https://www.linfodurable.fr/depuis-lenfance-joelle-goudal-bataille-pour-que-son-village-sauve-des-eaux-revive-13571",
+      "policy": {
+        "attribution": "Depuis l'enfance, Joëlle Goudal bataille pour que son village, sauvé des eaux, revive · web-5c8ecb1e4c47436e · 2026-12-27 · 688f9f5e8c45fe494932a076d2770162b222fe684db5ca0a2ece39218f7a13b2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Depuis l'enfance, Joëlle Goudal bataille pour que son village, sauvé des eaux, revive · web-5c8ecb1e4c47436e · 2026-12-27 · 688f9f5e8c45fe494932a076d2770162b222fe684db5ca0a2ece39218f7a13b2",
+      "url": ""
+    },
+    {
+      "edition": "PMC3260748 · 2026-12-27 · 8379fa3822c4d1d978b8b662709bf5d2cae675aabec2961f316b034e8d2904fd",
+      "id": "source-298a1e4249c707fe38300f1f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3260748.1/PMC3260748.1.xml",
+      "policy": {
+        "attribution": "New Middle Permian palaeopteran insects from Lodève Basin in southern France (Ephemeroptera, Diaphanopterodea, Megasecoptera) · PMC3260748 · 2026-12-27 · 8379fa3822c4d1d978b8b662709bf5d2cae675aabec2961f316b034e8d2904fd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "New Middle Permian palaeopteran insects from Lodève Basin in southern France (Ephemeroptera, Diaphanopterodea, Megasecoptera) · PMC3260748 · 2026-12-27 · 8379fa3822c4d1d978b8b662709bf5d2cae675aabec2961f316b034e8d2904fd",
+      "url": ""
+    }
+  ],
+  "title": "Lac du Salagou",
+  "type": "Article"
+}
