@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "5a2045d2de421ce776d35b21a1fcf72fecfedc644780beb5095886c0d183e487": [
+      [
+        46,
+        52,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        90,
+        104,
+        "article-15a885479a7fa3ed552e7d6b"
+      ],
+      [
+        175,
+        180,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "e1fae9a9438fa71eca81b2066bd58a4ba00cb29f2d9b3e2b1b9e88003462161d": [
+      [
+        38,
+        42,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Vénus",
+    "proper": true,
+    "forms": [
+      "Vénus"
+    ]
+  }
+}
