@@ -1,9 +1,32 @@
 {
-  "texts": {},
+  "texts": {
+    "595f3d61c258df55923a3c0dd2e7a2c4835ae172ccb28adf224f77f703d0651f": [
+      [
+        18,
+        29,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "e980893e8a8bc3f5da24ffeea2c2df1a7aebb48af8bb647aa473bbc1108f95e1": [
+      [
+        542,
+        548,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ],
+      [
+        1215,
+        1219,
+        "article-78a147c3a297c0f0d9c84537"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Table de hachage",
+    "proper": false,
     "forms": [
+      "Table de hachage",
+      "tables de hachage",
       "table de hashage",
       "hash table",
       "hashtable"
