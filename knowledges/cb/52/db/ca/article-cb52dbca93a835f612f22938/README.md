@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Philosophie](../../../../../navigation/philosophie/README.md) · [Épistémologie](../../../../../navigation/philosophie/epistemologie.md)
 
-En philosophie de la connaissance, une forme de scepticisme soutient que, dans un domaine donné, la seule attitude justifiée consiste à suspendre son jugement. Suspendre son jugement sur une proposition, c’est laisser ouverte la question de sa vérité en s’abstenant de l’affirmer comme de la nier. Toutefois, mettre en question la possibilité de connaître n’équivaut pas à affirmer que la connaissance est impossible. Le scepticisme philosophique recouvre aussi bien des thèses sur les limites du savoir que des pratiques qui consistent à mettre les raisons à l’épreuve sans arrêter la recherche. 〔1, 2, 3, 4〕
+En philosophie de la connaissance, une forme de scepticisme soutient que, dans un domaine donné, la seule attitude justifiée consiste à suspendre son jugement. Suspendre son jugement sur une proposition, c’est laisser ouverte la question de sa [vérité](../../../../../6e/b6/b0/40/article-6eb6b04052a3257c41c5e7c4/README.md) en s’abstenant de l’affirmer comme de la nier. Toutefois, mettre en question la possibilité de connaître n’équivaut pas à affirmer que la [connaissance](../../../../../18/b4/f5/d9/article-18b4f5d933e6965817dedc18/README.md) est impossible. Le scepticisme philosophique recouvre aussi bien des thèses sur les limites du savoir que des pratiques qui consistent à mettre les raisons à l’épreuve sans arrêter la recherche. 〔1, 2, 3, 4〕
 
 ## Portée du doute
 
-Le doute peut viser les croyances sur le monde extérieur. Une personne peut ainsi se demander si elle sait qu’il pleut en voyant des gouttes derrière une vitre. La suspension laisse ouvertes les deux possibilités, qu’il pleuve ou qu’il ne pleuve pas. Une position limitée au monde extérieur laisse ouverte la possibilité de connaître dans d’autres domaines. 〔1, 2〕
+Le doute peut viser les [croyances](../../../../../91/f9/e3/90/article-91f9e39064e22793cb226e1b/README.md) sur le monde extérieur. Une personne peut ainsi se demander si elle sait qu’il pleut en voyant des gouttes derrière une vitre. La suspension laisse ouvertes les deux possibilités, qu’il pleuve ou qu’il ne pleuve pas. Une position limitée au monde extérieur laisse ouverte la possibilité de connaître dans d’autres domaines. 〔1, 2〕
 
 ## Force de l’argument
 

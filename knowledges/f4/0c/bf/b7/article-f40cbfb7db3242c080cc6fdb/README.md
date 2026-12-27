@@ -2,15 +2,15 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
 
-La RFC 5321 spécifie le protocole de base qui transporte le courrier électronique entre systèmes sur Internet. Cette édition remplace la RFC 2821 et met à jour la RFC 1123. Un message peut passer par plusieurs relais avant d’atteindre le serveur de destination. SMTP sert à acheminer le courrier, non à consulter les messages déjà déposés dans une boîte. 〔1, 2〕
+La RFC 5321 spécifie le protocole de base qui transporte le courrier électronique entre systèmes sur [Internet](../../../../../5d/e5/70/dd/article-5de570dd7ee9a22e97a244f3/README.md). Cette édition remplace la RFC 2821 et met à jour la RFC 1123. Un message peut passer par plusieurs relais avant d’atteindre le serveur de destination. SMTP sert à acheminer le courrier, non à consulter les messages déjà déposés dans une boîte. 〔1, 2〕
 
 ## Enveloppe et contenu
 
-Avec MAIL, le client fournit le chemin de retour, qui peut être vide pour certaines notifications. Une ou plusieurs commandes RCPT désignent les destinataires de l’enveloppe. Le client transmet le contenu après acceptation de DATA. La RFC 5322 définit la syntaxe des en-têtes et du corps du message. MIME permet de structurer ce corps. 〔1〕
+Avec MAIL, le client fournit le chemin de retour, qui peut être vide pour certaines notifications. Une ou plusieurs commandes RCPT désignent les destinataires de l’enveloppe. Le client transmet le contenu après acceptation de DATA. La [RFC 5322](../../../../../f0/10/d7/00/article-f010d700caec54c92867dcfe/README.md) définit la syntaxe des en-têtes et du corps du message. MIME permet de structurer ce corps. 〔1〕
 
 ## Choix du serveur de courrier
 
-Le client SMTP recherche les enregistrements MX du domaine destinataire, dont le format est défini par la RFC 1035. Après résolution des éventuels alias, si la recherche DNS aboutit à une liste de MX vide, le client suppose un MX de préférence 0 visant le nom résolu. Entre deux hôtes annoncés avec des préférences de 10 et de 20, celui de préférence 10 est prioritaire. 〔1〕
+Le client SMTP recherche les enregistrements MX du domaine destinataire, dont le format est défini par la [RFC 1035](../../../../../0e/3b/0e/12/article-0e3b0e1296a45ad6c405d789/README.md). Après résolution des éventuels alias, si la recherche [DNS](../../../../../1f/0b/35/72/article-1f0b3572741d6b68cb3b9036/README.md) aboutit à une liste de MX vide, le client suppose un MX de préférence 0 visant le nom résolu. Entre deux hôtes annoncés avec des préférences de 10 et de 20, celui de préférence 10 est prioritaire. 〔1〕
 
 ## Du logiciel de messagerie au relais
 

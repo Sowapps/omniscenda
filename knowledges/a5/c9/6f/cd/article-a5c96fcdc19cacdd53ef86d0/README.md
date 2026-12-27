@@ -14,11 +14,11 @@ Dans un verre en dispersion normale dans le visible, l’indice est plus élevé
 
 ## Recomposer la lumière blanche
 
-Dans son traité Opticks, Isaac Newton décrit comment une lentille fait converger les rayons colorés issus d’un prisme. Là où ils se superposent, la lumière redevient blanche. Newton propose aussi de remplacer la lentille par deux prismes qui dévient les rayons en sens inverse de la première réfraction pour les réunir à nouveau. 〔5〕
+Dans son traité Opticks, Isaac Newton décrit comment une lentille fait converger les rayons colorés issus d’un prisme. Là où ils se superposent, la lumière redevient blanche. Newton propose aussi de remplacer la lentille par deux prismes qui dévient les rayons en sens inverse de la première [réfraction](../../../../../ab/8e/bc/7f/article-ab8ebc7fd053152ff46f334e/README.md) pour les réunir à nouveau. 〔5〕
 
 ## L’arc-en-ciel
 
-Un arc-en-ciel produit par la lumière solaire apparaît du côté opposé au Soleil. Dans les gouttes d’eau qui donnent naissance à l’arc principal, la lumière est réfractée à l’entrée, réfléchie sur la face arrière de la goutte, puis réfractée à la sortie. La dispersion fait que les différentes couleurs nous parviennent sous des angles différents : le rouge borde l’extérieur de l’arc et le violet, l’intérieur. Lorsqu’un arc secondaire est visible, il se trouve à l’extérieur du premier et présente l’ordre inverse des couleurs, après une réflexion supplémentaire dans les gouttes. 〔4, 6〕
+Un arc-en-ciel produit par la lumière solaire apparaît du côté opposé au [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Dans les gouttes d’eau qui donnent naissance à l’arc principal, la lumière est réfractée à l’entrée, réfléchie sur la face arrière de la goutte, puis réfractée à la sortie. La dispersion fait que les différentes couleurs nous parviennent sous des angles différents : le rouge borde l’extérieur de l’arc et le violet, l’intérieur. Lorsqu’un arc secondaire est visible, il se trouve à l’extérieur du premier et présente l’ordre inverse des couleurs, après une réflexion supplémentaire dans les gouttes. 〔4, 6〕
 
 ## Spectromètres et objectifs
 

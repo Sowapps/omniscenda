@@ -6,7 +6,7 @@ Le Soleil est l’étoile autour de laquelle gravitent les planètes du Système
 
 ## Dimensions
 
-Le rayon moyen volumétrique du Soleil, celui d’une sphère de même volume, est de 695 700 km. Il vaut 109,2 fois celui de la Terre selon le même mode de mesure. 〔1, 2〕
+Le rayon moyen volumétrique du Soleil, celui d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) de même volume, est de 695 700 km. Il vaut 109,2 fois celui de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) selon le même mode de mesure. 〔1, 2〕
 
 ## Rotation selon la latitude
 

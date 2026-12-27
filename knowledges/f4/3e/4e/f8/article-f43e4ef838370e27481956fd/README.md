@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Statistiques](../../../../../navigation/mathematiques/statistiques.md)
 
-L’écart type est la racine carrée de la variance. Il résume les écarts à la moyenne et s’exprime dans la même unité que les observations. L’écart type peut décrire la dispersion des mesures entre personnes ou, par exemple, celle des scores obtenus par une même personne à plusieurs tests. 〔1, 2, 3〕
+L’écart type est la racine carrée de la [variance](../../../../../0c/f8/5d/ff/article-0cf85dffe244a90a5fd609c5/README.md). Il résume les écarts à la moyenne et s’exprime dans la même unité que les observations. L’écart type peut décrire la dispersion des mesures entre personnes ou, par exemple, celle des scores obtenus par une même personne à plusieurs tests. 〔1, 2, 3〕
 
 ## Mesurer la dispersion
 
@@ -10,7 +10,7 @@ Dans le calcul usuel sur un échantillon de n observations, où n est supérieur
 
 ## Peser les grands écarts
 
-Le passage au carré donne beaucoup de poids aux grands écarts. Avec une distribution à queues lourdes, l’écart type peut alors donner une impression trompeuse de l’étalement central. Un indicateur plus résistant, comme l’écart interquartile, peut être nécessaire. 〔1〕
+Le passage au carré donne beaucoup de poids aux grands écarts. Avec une distribution à queues lourdes, l’écart type peut alors donner une impression trompeuse de l’étalement central. Un indicateur plus résistant, comme l’[écart interquartile](../../../../../b6/a9/ac/bf/article-b6a9acbfc0d39832060ad50e/README.md), peut être nécessaire. 〔1〕
 
 ## Variabilité et répétition des mesures
 

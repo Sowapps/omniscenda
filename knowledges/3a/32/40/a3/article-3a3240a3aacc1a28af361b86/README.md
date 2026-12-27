@@ -6,7 +6,7 @@ Jupiter est la plus grande planète du Système solaire. Cette géante gazeuse t
 
 ## Dimensions
 
-Le rayon moyen volumétrique de Jupiter vaut presque onze fois celui de la Terre. Il correspond au rayon d’une sphère de même volume, tandis que le rayon équatorial atteint 71 492 km au niveau où la pression atmosphérique est de 1 bar. 〔1, 2〕
+Le rayon moyen volumétrique de Jupiter vaut presque onze fois celui de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Il correspond au rayon d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) de même volume, tandis que le rayon équatorial atteint 71 492 km au niveau où la pression atmosphérique est de 1 bar. 〔1, 2〕
 
 ## Bandes nuageuses
 

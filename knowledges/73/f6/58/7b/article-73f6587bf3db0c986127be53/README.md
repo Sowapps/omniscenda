@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-La Terre est la troisième planète à partir du Soleil et la plus grande des quatre planètes rocheuses. Son océan mondial couvre environ 71 % de sa surface. La Terre est le seul astre où la présence de vie soit établie. 〔1, 2, 5〕
+La Terre est la troisième planète à partir du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) et la plus grande des quatre planètes rocheuses. Son océan mondial couvre environ 71 % de sa surface. La Terre est le seul astre où la présence de vie soit établie. 〔1, 2, 5〕
 
 ## Dimensions du globe
 
@@ -22,7 +22,7 @@ Les temps de trajet et les changements de direction des ondes sismiques renseign
 
 ## Formation et Lune
 
-La Terre s’est formée il y a environ 4,5 milliards d’années, par l’assemblage progressif de matière dans le disque qui entourait le jeune Soleil. Elle accomplit une révolution autour du Soleil en environ 365,25 jours. La Lune est son seul satellite naturel permanent. Selon l’hypothèse de l’impact géant, la Lune se serait formée à partir de débris après une collision avec la jeune Terre. Aujourd’hui, son attraction contribue aux marées. La Lune tourne sur elle-même dans le même temps qu’elle met à faire le tour de la Terre : c’est pourquoi elle garde la même face orientée vers la Terre. 〔5〕
+La Terre s’est formée il y a environ 4,5 milliards d’années, par l’assemblage progressif de matière dans le disque qui entourait le jeune Soleil. Elle accomplit une révolution autour du Soleil en environ 365,25 jours. La [Lune](../../../../../91/4d/76/3e/article-914d763e7e371008c1d8bc66/README.md) est son seul satellite naturel permanent. Selon l’hypothèse de l’impact géant, la Lune se serait formée à partir de débris après une collision avec la jeune Terre. Aujourd’hui, son attraction contribue aux marées. La Lune tourne sur elle-même dans le même temps qu’elle met à faire le tour de la Terre : c’est pourquoi elle garde la même face orientée vers la Terre. 〔5〕
 
 ## Plaques en mouvement
 
@@ -30,7 +30,7 @@ La croûte et la partie supérieure rigide du manteau forment la lithosphère, d
 
 ## Atmosphère, eau et vie
 
-L’atmosphère est composée surtout d’azote et d’oxygène. La vapeur d’eau et le dioxyde de carbone contribuent à l’effet de serre : ils retiennent une partie de la chaleur et aident à maintenir de l’eau liquide en surface. L’eau qui s’évapore peut se condenser en nuages et retomber sous forme de précipitations. Ce cycle alimente la vie sur les terres émergées et contribue à l’érosion des reliefs. Le vivant a, en retour, transformé l’atmosphère : la photosynthèse a libéré de l’oxygène qui s’y est accumulé, permettant la formation d’une couche d’ozone qui filtre une partie du rayonnement ultraviolet. La vie peuple aussi les fonds océaniques : une photographie prise par Daniel Fornari, de la Woods Hole Oceanographic Institution, montre une colonie de vers tubicoles autour d’une source chaude sous-marine. 〔5, 8〕
+L’atmosphère est composée surtout d’azote et d’oxygène. La vapeur d’eau et le dioxyde de carbone contribuent à l’[effet de serre](../../../../../15/a8/85/47/article-15a885479a7fa3ed552e7d6b/README.md) : ils retiennent une partie de la chaleur et aident à maintenir de l’eau liquide en surface. L’eau qui s’évapore peut se condenser en nuages et retomber sous forme de précipitations. Ce cycle alimente la vie sur les terres émergées et contribue à l’érosion des reliefs. Le vivant a, en retour, transformé l’atmosphère : la photosynthèse a libéré de l’oxygène qui s’y est accumulé, permettant la formation d’une couche d’ozone qui filtre une partie du rayonnement ultraviolet. La vie peuple aussi les fonds océaniques : une photographie prise par Daniel Fornari, de la Woods Hole Oceanographic Institution, montre une colonie de vers tubicoles autour d’une source chaude sous-marine. 〔5, 8〕
 
 ## Champ magnétique
 

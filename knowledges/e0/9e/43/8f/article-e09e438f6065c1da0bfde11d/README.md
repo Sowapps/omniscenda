@@ -26,7 +26,7 @@ Le PNG d’origine ne prenait en charge que les images fixes. L’extension APNG
 
 ## Choix du format
 
-Pour les images destinées au Web, le guide MDN recommande le PNG notamment pour les captures d’écran, les schémas et les dessins au trait : les défauts que peut introduire une compression avec perte se remarquent facilement autour du texte et des contours nets. Selon le même guide, le JPEG constitue souvent un bon format de repli pour les photographies sur le Web, car les détails éliminés par la compression y sont généralement moins perceptibles. 〔4〕
+Pour les images destinées au [Web](../../../../../ff/ba/b4/fd/article-ffbab4fdc5c21d34b15fc5a1/README.md), le guide MDN recommande le PNG notamment pour les captures d’écran, les schémas et les dessins au trait : les défauts que peut introduire une compression avec perte se remarquent facilement autour du texte et des contours nets. Selon le même guide, le [JPEG](../../../../../b1/36/64/b5/article-b13664b51f14622a08212faf/README.md) constitue souvent un bon format de repli pour les photographies sur le Web, car les détails éliminés par la compression y sont généralement moins perceptibles. 〔4〕
 
 ## Fiche technique
 

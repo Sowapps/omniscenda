@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
 
-Le lac Tahoe est un lac de montagne de la Sierra Nevada. Ses eaux claires atteignent environ 501 m au point le plus profond. Partagé entre la Californie et le Nevada, il mesure environ 22 miles (35 km) de long sur 12 miles (19 km) de large. C’est le deuxième lac le plus profond des États-Unis, après Crater Lake, dans l’Oregon. 〔1, 2, 3〕
+Le lac Tahoe est un lac de montagne de la Sierra Nevada. Ses eaux claires atteignent environ 501 m au point le plus profond. Partagé entre la Californie et le Nevada, il mesure environ 22 miles (35 km) de long sur 12 miles (19 km) de large. C’est le deuxième lac le plus profond des États-Unis, après [Crater Lake](../../../../../9a/84/82/d8/article-9a8482d82dafe99bf99ad4f9/README.md), dans l’Oregon. 〔1, 2, 3〕
 
 ## Profondeur et apports du bassin
 

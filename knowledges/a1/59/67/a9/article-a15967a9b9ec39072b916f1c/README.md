@@ -10,7 +10,7 @@ Deux groupes de 10 et 30 observations, de moyennes respectives 2 et 6, donnent u
 
 ## Choisir les poids
 
-Des poids égaux redonnent la moyenne arithmétique des valeurs à combiner. Appliqués aux deux moyennes de groupe, ils donnent 4. Ce résultat accorde la même importance aux groupes et serait trompeur si l’on cherchait la moyenne de toutes les observations. 〔1, 2〕
+Des poids égaux redonnent la [moyenne arithmétique](../../../../../35/6c/fa/b9/article-356cfab9896cba0f58a80a55/README.md) des valeurs à combiner. Appliqués aux deux moyennes de groupe, ils donnent 4. Ce résultat accorde la même importance aux groupes et serait trompeur si l’on cherchait la moyenne de toutes les observations. 〔1, 2〕
 
 ## Poids relatifs
 
@@ -26,7 +26,7 @@ Dans une enquête, les poids peuvent servir à tenir compte de la façon dont le
 
 ## Précision des estimations
 
-Une méta-analyse peut combiner les estimations d’un effet issues de plusieurs études en donnant davantage de poids aux plus précises. Une méthode consiste à utiliser l’inverse de la variance de chaque estimation : plus cette mesure de l’incertitude statistique est faible, plus le poids est grand. Cette règle ne garantit pas une estimation sans biais. Dans « Reducing the biases of the conventional meta-analysis of correlations », les auteurs ont retrouvé, dans des simulations reproduisant des conditions courantes en psychologie, un biais de petit échantillon dans les méta-analyses classiques de corrélations. Ce biais vient du fait que les poids sont calculés à partir de variances qui dépendent elles-mêmes des corrélations estimées. 〔6, 5〕
+Une méta-analyse peut combiner les estimations d’un effet issues de plusieurs études en donnant davantage de poids aux plus précises. Une méthode consiste à utiliser l’inverse de la [variance](../../../../../0c/f8/5d/ff/article-0cf85dffe244a90a5fd609c5/README.md) de chaque estimation : plus cette mesure de l’incertitude statistique est faible, plus le poids est grand. Cette règle ne garantit pas une estimation sans biais. Dans « Reducing the biases of the conventional meta-analysis of correlations », les auteurs ont retrouvé, dans des simulations reproduisant des conditions courantes en psychologie, un biais de petit échantillon dans les méta-analyses classiques de corrélations. Ce biais vient du fait que les poids sont calculés à partir de variances qui dépendent elles-mêmes des corrélations estimées. 〔6, 5〕
 
 ## Fiche technique
 

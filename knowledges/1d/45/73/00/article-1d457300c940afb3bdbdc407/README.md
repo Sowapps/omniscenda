@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Formats](../../../../../navigation/informatique/formats.md)
 
-XML représente le contenu d’un document au moyen d’éléments délimités par des balises. Un document XML bien formé possède exactement un élément racine. Le sigle XML signifie « Extensible Markup Language », ou « langage de balisage extensible ». Dérivé de SGML, un langage de balisage plus général, XML a été conçu pour faciliter le traitement et l’échange de documents sur le Web. 〔1, 2〕
+XML représente le contenu d’un document au moyen d’éléments délimités par des balises. Un document XML bien formé possède exactement un élément racine. Le sigle XML signifie « Extensible Markup Language », ou « langage de balisage extensible ». Dérivé de SGML, un langage de balisage plus général, XML a été conçu pour faciliter le traitement et l’échange de documents sur le [Web](../../../../../ff/ba/b4/fd/article-ffbab4fdc5c21d34b15fc5a1/README.md). 〔1, 2〕
 
 ## Contenu et balises
 
@@ -14,7 +14,7 @@ Un élément enfant doit se fermer avant l’élément qui le contient. La bonne
 
 ## Attributs et encodage
 
-Un élément peut porter des attributs : chacun associe un nom à une valeur. Dans la balise, cette valeur est délimitée par des guillemets simples ou doubles. L’ordre des attributs dans la balise n’a pas de signification. L’encodage, qui détermine comment les caractères sont représentés dans le fichier, peut être indiqué dans une déclaration. Sauf indication fournie par le protocole de transport, si le document ne comporte ni déclaration d’encodage ni marque d’ordre des octets en tête, l’encodage attendu est UTF-8. 〔2〕
+Un élément peut porter des attributs : chacun associe un nom à une valeur. Dans la balise, cette valeur est délimitée par des guillemets simples ou doubles. L’ordre des attributs dans la balise n’a pas de signification. L’encodage, qui détermine comment les caractères sont représentés dans le fichier, peut être indiqué dans une déclaration. Sauf indication fournie par le protocole de transport, si le document ne comporte ni déclaration d’encodage ni marque d’ordre des octets en tête, l’encodage attendu est [UTF-8](../../../../../3a/30/e7/b0/article-3a30e7b01697bff36a735c69/README.md). 〔2〕
 
 ## Vocabulaires et schémas
 

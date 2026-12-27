@@ -18,7 +18,7 @@ Avant Unicode, des systèmes de codage différents pouvaient attribuer le même 
 
 ## Encodage informatique
 
-Le point de code donne la valeur numérique à représenter, mais ne fixe pas à lui seul les octets qui seront écrits dans un fichier. Le standard définit plusieurs formes d’encodage pour le même répertoire : UTF-8, UTF-16 et UTF-32, dont les unités ont respectivement 8, 16 et 32 bits. En UTF-8, ces unités sont des octets et leur nombre varie selon le point de code. Les caractères du jeu ASCII, un codage antérieur, conservent chacun leur octet d’origine. En UTF-16 et en UTF-32, quand on écrit les unités sous forme d’octets, il faut préciser dans quel ordre les octets de chaque unité sont placés. 〔4〕
+Le point de code donne la valeur numérique à représenter, mais ne fixe pas à lui seul les octets qui seront écrits dans un fichier. Le standard définit plusieurs formes d’encodage pour le même répertoire : [UTF-8](../../../../../3a/30/e7/b0/article-3a30e7b01697bff36a735c69/README.md), UTF-16 et UTF-32, dont les unités ont respectivement 8, 16 et 32 bits. En UTF-8, ces unités sont des octets et leur nombre varie selon le point de code. Les caractères du jeu ASCII, un codage antérieur, conservent chacun leur octet d’origine. En UTF-16 et en UTF-32, quand on écrit les unités sous forme d’octets, il faut préciser dans quel ordre les octets de chaque unité sont placés. 〔4〕
 
 ## Propriétés et traitement du texte
 

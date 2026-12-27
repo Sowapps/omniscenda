@@ -6,7 +6,7 @@ La tour CN est une tour de télécommunications et d’observation située à To
 
 ## Construction du fût
 
-Le chantier a débuté en 1973 sur d’anciens terrains ferroviaires entre Front Street et le lac Ontario. Les équipes ont coulé le béton du fût dans un coffrage glissant, soulevé par des vérins hydrauliques et progressivement resserré pour donner à la tour son profil effilé. 〔1, 2〕
+Le chantier a débuté en 1973 sur d’anciens terrains ferroviaires entre Front Street et le lac Ontario. Les équipes ont coulé le béton du fût dans un coffrage glissant, soulevé par des [vérins hydrauliques](../../../../../45/b7/7e/ad/article-45b77ead280ba7098e838b37/README.md) et progressivement resserré pour donner à la tour son profil effilé. 〔1, 2〕
 
 ## Antenne et ouverture au public
 
@@ -26,7 +26,7 @@ Avant sa privatisation, en 1995, le Canadien National s’est séparé des activ
 
 ## Diffusion, visites et éclairage
 
-La fonction d’origine n’a pas disparu. L’exploitant indique que la tour dessert plus de 17 stations canadiennes de télévision et de radio FM. Il fait également état de plus de deux millions de visiteurs par an et présente la tour comme le lieu de travail de plusieurs centaines de personnes tout au long de l’année. Ces ordres de grandeur, fournis par le gestionnaire du site, ne renseignent pas sur les variations d’une année à l’autre. Les aménagements destinés au public ont évolué après l’ouverture. Un plancher de verre a été installé en 1994, et des panneaux vitrés ont été posés en 2008 dans le sol d’un ascenseur. L’éclairage nocturne d’origine, à incandescence, avait été retiré en 1997 en raison de son coût de réparation et de sa faible efficacité. En juin 2007, il a été remplacé par 1 330 diodes électroluminescentes, dont la couleur peut varier. 〔3, 4〕
+La fonction d’origine n’a pas disparu. L’exploitant indique que la tour dessert plus de 17 stations canadiennes de télévision et de radio FM. Il fait également état de plus de deux millions de visiteurs par an et présente la tour comme le lieu de travail de plusieurs centaines de personnes tout au long de l’année. Ces ordres de grandeur, fournis par le gestionnaire du site, ne renseignent pas sur les variations d’une année à l’autre. Les aménagements destinés au public ont évolué après l’ouverture. Un plancher de verre a été installé en 1994, et des panneaux vitrés ont été posés en 2008 dans le sol d’un [ascenseur](../../../../../c3/94/5c/56/article-c3945c56e5be4461f4e4f913/README.md). L’éclairage nocturne d’origine, à incandescence, avait été retiré en 1997 en raison de son coût de réparation et de sa faible efficacité. En juin 2007, il a été remplacé par 1 330 diodes électroluminescentes, dont la couleur peut varier. 〔3, 4〕
 
 ## La foudre comme objet d’étude
 

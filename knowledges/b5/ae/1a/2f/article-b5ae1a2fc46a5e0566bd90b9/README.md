@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-Pluton est une planète naine de la ceinture de Kuiper, au-delà de Neptune. Découverte en 1930, elle a été reclassée dans cette catégorie par l’Union astronomique internationale en 2006. Sa surface, faite de glaces et de terrains d’âges très divers, est entourée d’une atmosphère ténue composée surtout d’azote. L’essentiel de ce que l’on sait de ses paysages vient de New Horizons, sonde de la NASA et seul engin à l’avoir visitée, en 2015. 〔1, 2, 3, 4, 5, 6〕
+Pluton est une planète naine de la ceinture de Kuiper, au-delà de [Neptune](../../../../../1b/0b/3f/43/article-1b0b3f439882e4d459206acd/README.md). Découverte en 1930, elle a été reclassée dans cette catégorie par l’Union astronomique internationale en 2006. Sa surface, faite de glaces et de terrains d’âges très divers, est entourée d’une atmosphère ténue composée surtout d’azote. L’essentiel de ce que l’on sait de ses paysages vient de New Horizons, sonde de la NASA et seul engin à l’avoir visitée, en 2015. 〔1, 2, 3, 4, 5, 6〕
 
 ## Dimensions et orbite
 
-Son rayon moyen volumétrique représente 18,6 % de celui de la Terre. Son orbite elliptique l’amène à environ 30 fois la distance moyenne Terre-Soleil au plus près du Soleil et à environ 49 fois cette distance au plus loin. 〔1, 2〕
+Son rayon moyen volumétrique représente 18,6 % de celui de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Son orbite elliptique l’amène à environ 30 fois la distance moyenne Terre-Soleil au plus près du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) et à environ 49 fois cette distance au plus loin. 〔1, 2〕
 
 ## Charon
 

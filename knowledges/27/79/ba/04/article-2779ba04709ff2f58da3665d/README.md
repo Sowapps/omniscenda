@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Ascenseurs](../../../../../navigation/techniques/ascenseurs.md)
 
-Un ascenseur électrique à traction déplace la cabine en faisant tourner une poulie motrice. Les éléments de suspension sont des câbles ou des courroies qui passent sur cette poulie et portent la cabine et le contrepoids. Dans le montage à câbles, la poulie motrice entraîne les câbles par frottement. 〔1, 2, 3, 4〕
+Un ascenseur électrique à traction déplace la cabine en faisant tourner une [poulie](../../../../../ed/dc/1d/a0/article-eddc1da0ee1348ab38e08651/README.md) motrice. Les éléments de suspension sont des câbles ou des courroies qui passent sur cette poulie et portent la cabine et le [contrepoids](../../../../../49/65/a7/d8/article-4965a7d8cf9ffb7b0f184431/README.md). Dans le montage à câbles, la poulie motrice entraîne les câbles par frottement. 〔1, 2, 3, 4〕
 
 ## Mouvement de la cabine et du contrepoids
 
@@ -26,7 +26,7 @@ Le contrepoids peut être dimensionné pour équilibrer la cabine avec une parti
 
 ## Surveillance de l’installation
 
-Les vibrations mesurées pendant les trajets peuvent aider à repérer des anomalies de la machine de traction ou du guidage. Dans l’étude « Development of Rule-Based Diagnostic Automation Technology for Elevator Fault Diagnosis », les auteurs ont vérifié, sur un seul ascenseur en service, la reconnaissance de quatre cibles, et non le diagnostic de pannes. Parmi les familles de défauts qu’elle recense, l’étude « An Intelligent Micromachine Perception System for Elevator Fault Diagnosis » distingue les défauts du mécanisme de porte, de la traction et du guidage. 〔5, 7〕
+Les vibrations mesurées pendant les trajets peuvent aider à repérer des anomalies de la machine de traction ou du guidage. Dans l’étude « Development of Rule-Based Diagnostic Automation Technology for Elevator Fault Diagnosis », les auteurs ont vérifié, sur un seul [ascenseur](../../../../../c3/94/5c/56/article-c3945c56e5be4461f4e4f913/README.md) en service, la reconnaissance de quatre cibles, et non le diagnostic de pannes. Parmi les familles de défauts qu’elle recense, l’étude « An Intelligent Micromachine Perception System for Elevator Fault Diagnosis » distingue les défauts du mécanisme de porte, de la traction et du guidage. 〔5, 7〕
 
 ## Fiche technique
 

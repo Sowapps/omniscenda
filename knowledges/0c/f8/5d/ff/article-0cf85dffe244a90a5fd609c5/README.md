@@ -10,7 +10,7 @@ Pour n observations, avec n supérieur à un, on additionne les carrés des éca
 
 ## Interpréter la dispersion
 
-Elle résume la dispersion si aucun écart ne domine. Une valeur extrême peut toutefois dominer le résultat et donner une impression trompeuse de la dispersion des autres observations. Sa racine, l’écart type, rétablit l’unité initiale. 〔1〕
+Elle résume la dispersion si aucun écart ne domine. Une valeur extrême peut toutefois dominer le résultat et donner une impression trompeuse de la dispersion des autres observations. Sa racine, l’[écart type](../../../../../f4/3e/4e/f8/article-f43e4ef838370e27481956fd/README.md), rétablit l’unité initiale. 〔1〕
 
 ## Population entière ou échantillon
 

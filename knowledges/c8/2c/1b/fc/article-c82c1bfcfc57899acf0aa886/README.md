@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
 
-Un nombre réel est un nombre que l’on peut repérer sur une droite numérique. L’ensemble des réels, noté ℝ, réunit les nombres rationnels, qui s’écrivent comme quotients de deux entiers avec un dénominateur non nul, et les nombres irrationnels, qui n’admettent pas cette écriture. Dès qu’une unité de longueur est choisie, tout segment a pour longueur un réel, alors que les rationnels n’y suffisent pas : aucun rapport de deux entiers n’exprime celui de la diagonale d’un carré à son côté. Cette absence de lacune, appelée continuité, distingue l’ensemble des réels de celui des rationnels. 〔1, 2, 3, 4〕
+Un nombre réel est un nombre que l’on peut repérer sur une droite numérique. L’ensemble des réels, noté ℝ, réunit les [nombres rationnels](../../../../../46/e9/3e/58/article-46e93e58c4116f34d793b66e/README.md), qui s’écrivent comme quotients de deux entiers avec un dénominateur non nul, et les [nombres irrationnels](../../../../../1e/1c/61/ba/article-1e1c61bada82036e0fe25ee4/README.md), qui n’admettent pas cette écriture. Dès qu’une unité de longueur est choisie, tout segment a pour longueur un réel, alors que les rationnels n’y suffisent pas : aucun rapport de deux entiers n’exprime celui de la diagonale d’un carré à son côté. Cette absence de lacune, appelée continuité, distingue l’ensemble des réels de celui des rationnels. 〔1, 2, 3, 4〕
 
 ## Comparer des valeurs
 

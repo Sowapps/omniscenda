@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-Mercure est la plus petite planète du Système solaire et celle dont l’orbite est la plus proche du Soleil. Elle boucle cette orbite en environ 88 jours terrestres. Cette planète rocheuse connaît de forts écarts de température à sa surface. 〔1, 2, 3, 4〕
+Mercure est la plus petite planète du Système solaire et celle dont l’orbite est la plus proche du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Elle boucle cette orbite en environ 88 jours terrestres. Cette planète rocheuse connaît de forts écarts de température à sa surface. 〔1, 2, 3, 4〕
 
 ## Taille et forme
 
-Son rayon moyen volumétrique représente environ 38 % de celui de la Terre. Le rayon équatorial, de 2 440,5 km, dépasse le rayon polaire de 2,2 km. 〔1, 2, 3〕
+Son rayon moyen volumétrique représente environ 38 % de celui de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Le rayon équatorial, de 2 440,5 km, dépasse le rayon polaire de 2,2 km. 〔1, 2, 3〕
 
 ## Structure interne
 

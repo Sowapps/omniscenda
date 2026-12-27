@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Cours d’eau](../../../../../navigation/geographie/cours-d-eau.md)
 
-Le Missouri est un affluent du Mississippi qu’il rejoint près de Saint-Louis, dans l’État du Missouri. Son cours nommé commence à Three Forks, dans les montagnes Rocheuses du Montana, à la confluence des rivières Jefferson, Madison et Gallatin. Son bassin versant s’étend sur des parties de dix États américains et de deux provinces canadiennes, mais son cours principal reste entièrement aux États-Unis. Six grands barrages, construits entre les années 1930 et les années 1960, ont fortement réduit ses crues annuelles et sa charge en sédiments, et noyé de vastes portions de réserves amérindiennes. 〔1, 2, 3〕
+Le Missouri est un affluent du [Mississippi](../../../../../fe/4f/14/08/article-fe4f14083d878cda66d26950/README.md) qu’il rejoint près de Saint-Louis, dans l’État du Missouri. Son cours nommé commence à Three Forks, dans les montagnes Rocheuses du Montana, à la confluence des rivières Jefferson, Madison et Gallatin. Son bassin versant s’étend sur des parties de dix États américains et de deux provinces canadiennes, mais son cours principal reste entièrement aux États-Unis. Six grands barrages, construits entre les années 1930 et les années 1960, ont fortement réduit ses crues annuelles et sa charge en sédiments, et noyé de vastes portions de réserves amérindiennes. 〔1, 2, 3〕
 
 ## Cours et bassin versant
 

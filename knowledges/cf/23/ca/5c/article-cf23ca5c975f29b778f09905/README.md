@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Philosophie](../../../../../navigation/philosophie/README.md) · [Épistémologie](../../../../../navigation/philosophie/epistemologie.md)
 
-Le problème de Gettier demande si le fait de croire une proposition vraie et d’avoir de bonnes raisons de la croire suffit pour la connaître. En 1963, Edmund Gettier publie des contre-exemples où ces trois conditions semblent réunies alors que la vérité de la croyance tient au hasard. Le débat porte sur la connaissance dite propositionnelle, celle qui consiste à savoir que quelque chose est vrai. Pour répondre aux contre-exemples, des philosophes ont cherché soit à remplacer la justification par une exigence plus forte, soit à ajouter une quatrième condition. 〔1, 2, 3, 4〕
+Le problème de Gettier demande si le fait de croire une proposition vraie et d’avoir de bonnes raisons de la croire suffit pour la connaître. En 1963, Edmund Gettier publie des contre-exemples où ces trois conditions semblent réunies alors que la [vérité](../../../../../6e/b6/b0/40/article-6eb6b04052a3257c41c5e7c4/README.md) de la [croyance](../../../../../91/f9/e3/90/article-91f9e39064e22793cb226e1b/README.md) tient au hasard. Le débat porte sur la [connaissance](../../../../../18/b4/f5/d9/article-18b4f5d933e6965817dedc18/README.md) dite propositionnelle, celle qui consiste à savoir que quelque chose est vrai. Pour répondre aux contre-exemples, des philosophes ont cherché soit à remplacer la justification par une exigence plus forte, soit à ajouter une quatrième condition. 〔1, 2, 3, 4〕
 
 ## L’exemple de la Ford
 

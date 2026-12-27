@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Actes juridiques](../../../../../navigation/histoire/actes-juridiques.md)
 
-En 1803, la France cède aux États-Unis le territoire de la Louisiane par un traité signé à Paris. L’acquisition double la superficie du pays et étend son territoire vers l’ouest. François Barbé-Marbois, ministre du Trésor public, négocie pour la France. Les parties déclarent être d’abord convenues du traité en français ; elles le signent en français et en anglais. 〔1, 2, 3〕
+En 1803, la France cède aux États-Unis le territoire de la Louisiane par un traité signé à Paris. L’acquisition double la superficie du pays et étend son territoire vers l’ouest. François Barbé-Marbois, ministre du Trésor public, négocie pour la France. Les parties déclarent être d’abord convenues du traité en [français](../../../../../21/37/91/58/article-21379158fd4b927223a49c24/README.md) ; elles le signent en français et en anglais. 〔1, 2, 3〕
 
 ## Du port au territoire
 
@@ -18,7 +18,7 @@ Par le traité de Saint-Ildefonse de 1800, l’Espagne s’engage à rendre la L
 
 ## Des frontières non tracées
 
-La cession concerne un territoire bien plus vaste que l’actuel État de Louisiane : elle porte sur la majeure partie du bassin du Mississippi à l’ouest du fleuve et comprend La Nouvelle-Orléans. Le traité ne trace pas de frontières précises. Il reprend la définition de Saint-Ildefonse, qui renvoie à l’étendue de la Louisiane sous les administrations espagnole et française ainsi qu’aux traités conclus par l’Espagne avec d’autres États. Cette formulation ne règle pas le désaccord avec l’Espagne sur la limite avec la Floride occidentale. 〔3, 4〕
+La cession concerne un territoire bien plus vaste que l’actuel État de Louisiane : elle porte sur la majeure partie du bassin du [Mississippi](../../../../../fe/4f/14/08/article-fe4f14083d878cda66d26950/README.md) à l’ouest du fleuve et comprend La Nouvelle-Orléans. Le traité ne trace pas de frontières précises. Il reprend la définition de Saint-Ildefonse, qui renvoie à l’étendue de la Louisiane sous les administrations espagnole et française ainsi qu’aux traités conclus par l’Espagne avec d’autres États. Cette formulation ne règle pas le désaccord avec l’Espagne sur la limite avec la Floride occidentale. 〔3, 4〕
 
 ## Habitants et nations autochtones
 

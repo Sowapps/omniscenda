@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-Uranus est une géante de glace, septième planète à partir du Soleil. En l’observant en 1781, William Herschel a découvert la première planète repérée à l’aide d’un télescope. Uranus a une masse de près de quinze fois celle de la Terre. Elle est entourée d’anneaux et de nombreuses lunes. Une seule sonde l’a visitée, Voyager 2, qui l’a survolée en janvier 1986 ; depuis, elle est étudiée à distance, à l’aide de télescopes. 〔1, 2, 5, 6, 7〕
+Uranus est une géante de glace, septième planète à partir du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). En l’observant en 1781, William Herschel a découvert la première planète repérée à l’aide d’un télescope. Uranus a une masse de près de quinze fois celle de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Elle est entourée d’anneaux et de nombreuses lunes. Une seule sonde l’a visitée, Voyager 2, qui l’a survolée en janvier 1986 ; depuis, elle est étudiée à distance, à l’aide de télescopes. 〔1, 2, 5, 6, 7〕
 
 ## Taille du globe
 
-Le rayon moyen volumétrique d’Uranus est celui d’une sphère de même volume que la planète et vaut près de quatre fois celui de la Terre. À l’équateur, la distance du centre au niveau de pression de 1 bar atteint 25 559 km. 〔1, 2〕
+Le rayon moyen volumétrique d’Uranus est celui d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) de même volume que la planète et vaut près de quatre fois celui de la Terre. À l’équateur, la distance du centre au niveau de pression de 1 bar atteint 25 559 km. 〔1, 2〕
 
 ## Inclinaison et révolution
 
@@ -26,7 +26,7 @@ Uranus tourne presque couchée sur le côté, et ses grandes lunes circulent dan
 
 ## Température et chaleur interne
 
-Uranus se trouve en moyenne à 2 873 millions de kilomètres du Soleil, soit 19 fois plus loin que la Terre. Au niveau de l’atmosphère où la pression est la même qu’au niveau de la mer sur Terre, la température moyenne est de -195 °C. Ce froid ne concerne que les couches externes : en profondeur, la matière comprimée peut atteindre des milliers de degrés. Les planètes géantes perdent lentement la chaleur héritée de leur formation. Or les analyses des observations faites par Voyager 2 en 1986 n’avaient pas mis en évidence de chaleur interne notable sur Uranus. Une étude plus récente, dirigée par l’université de Houston, conclut au contraire que la planète émet environ 12,5 % d’énergie de plus qu’elle n’en absorbe du Soleil. Le communiqué qui présente ce travail le dit cohérent avec une étude indépendante menée à l’université d’Oxford. Cet excédent reste bien plus faible que ceux de Jupiter, de Saturne et de Neptune. La raison de cet écart est incertaine. Les chercheurs évoquent une structure interne ou une histoire différentes de celles des autres géantes. 〔6, 9〕
+Uranus se trouve en moyenne à 2 873 millions de kilomètres du Soleil, soit 19 fois plus loin que la Terre. Au niveau de l’atmosphère où la pression est la même qu’au niveau de la mer sur Terre, la température moyenne est de -195 °C. Ce froid ne concerne que les couches externes : en profondeur, la matière comprimée peut atteindre des milliers de degrés. Les planètes géantes perdent lentement la chaleur héritée de leur formation. Or les analyses des observations faites par Voyager 2 en 1986 n’avaient pas mis en évidence de chaleur interne notable sur Uranus. Une étude plus récente, dirigée par l’université de Houston, conclut au contraire que la planète émet environ 12,5 % d’énergie de plus qu’elle n’en absorbe du Soleil. Le communiqué qui présente ce travail le dit cohérent avec une étude indépendante menée à l’université d’Oxford. Cet excédent reste bien plus faible que ceux de [Jupiter](../../../../../3a/32/40/a3/article-3a3240a3aacc1a28af361b86/README.md), de [Saturne](../../../../../3d/98/9b/65/article-3d989b659ee06d6d46f38b81/README.md) et de [Neptune](../../../../../1b/0b/3f/43/article-1b0b3f439882e4d459206acd/README.md). La raison de cet écart est incertaine. Les chercheurs évoquent une structure interne ou une histoire différentes de celles des autres géantes. 〔6, 9〕
 
 ## Champ magnétique, aurores et durée du jour
 

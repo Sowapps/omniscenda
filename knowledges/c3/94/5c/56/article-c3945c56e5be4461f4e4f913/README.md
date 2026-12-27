@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Ascenseurs](../../../../../navigation/techniques/ascenseurs.md)
 
-Un ascenseur déplace une cabine verticalement dans une gaine. Deux familles courantes assurent ce mouvement selon des principes différents. L’ascenseur à traction entraîne une suspension au moyen d’une poulie motrice, tandis que l’ascenseur hydraulique fait agir un vérin sur la cabine. Des dispositifs de sécurité doivent arrêter une cabine qui dépasse la vitesse prévue, et le passage à l’électricité a accompagné l’essor des gratte-ciel. Les accidents mortels, étudiés notamment aux États-Unis, touchent aussi bien des passagers que des personnes travaillant sur les appareils ou à proximité. 〔1, 2, 3, 4, 5〕
+Un ascenseur déplace une cabine verticalement dans une gaine. Deux familles courantes assurent ce mouvement selon des principes différents. L’ascenseur à traction entraîne une suspension au moyen d’une [poulie](../../../../../ed/dc/1d/a0/article-eddc1da0ee1348ab38e08651/README.md) motrice, tandis que l’[ascenseur hydraulique](../../../../../f0/40/7d/bf/article-f0407dbff912e6f9a3695935/README.md) fait agir un vérin sur la cabine. Des dispositifs de sécurité doivent arrêter une cabine qui dépasse la vitesse prévue, et le passage à l’électricité a accompagné l’essor des gratte-ciel. Les accidents mortels, étudiés notamment aux États-Unis, touchent aussi bien des passagers que des personnes travaillant sur les appareils ou à proximité. 〔1, 2, 3, 4, 5〕
 
 ## Entraînement par traction
 
-Des câbles ou des courroies passant sur la poulie motrice suspendent la cabine et le contrepoids. Ils se déplacent en sens opposés, et le contrepoids réduit l’énergie à fournir. 〔1, 2〕
+Des câbles ou des courroies passant sur la poulie motrice suspendent la cabine et le [contrepoids](../../../../../49/65/a7/d8/article-4965a7d8cf9ffb7b0f184431/README.md). Ils se déplacent en sens opposés, et le contrepoids réduit l’énergie à fournir. 〔1, 2〕
 
 ## Entraînement hydraulique
 

@@ -18,7 +18,7 @@ Il faut distinguer le quartile de la population étudiée de son estimation à p
 
 ## Écart interquartile
 
-L’intervalle interquartile va du premier au troisième quartile. Sa largeur, appelée écart interquartile, est obtenue en soustrayant le premier quartile du troisième. Elle mesure la dispersion dans la partie centrale de la distribution, et non l’étendue totale entre la plus petite et la plus grande valeur. 〔4〕
+L’intervalle interquartile va du premier au troisième quartile. Sa largeur, appelée [écart interquartile](../../../../../b6/a9/ac/bf/article-b6a9acbfc0d39832060ad50e/README.md), est obtenue en soustrayant le premier quartile du troisième. Elle mesure la dispersion dans la partie centrale de la distribution, et non l’étendue totale entre la plus petite et la plus grande valeur. 〔4〕
 
 ## Boîte à moustaches
 

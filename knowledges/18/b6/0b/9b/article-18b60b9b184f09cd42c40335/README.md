@@ -6,7 +6,7 @@ Dans le plan euclidien, un parallélogramme est un quadrilatère dont les deux p
 
 ## Cas particuliers
 
-Un parallélogramme à quatre angles droits est un rectangle. Lorsque les quatre côtés ont la même longueur, c’est un losange. Le carré réunit ces deux propriétés et répond donc aux deux définitions. 〔1〕
+Un parallélogramme à quatre angles droits est un [rectangle](../../../../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md). Lorsque les quatre côtés ont la même longueur, c’est un losange. Le carré réunit ces deux propriétés et répond donc aux deux définitions. 〔1〕
 
 ## Calcul de l’aire
 
@@ -14,7 +14,7 @@ On prend un côté comme base et on utilise la hauteur qui lui correspond. Cette
 
 ## Démontrer et reconnaître la figure
 
-Dans les Éléments, Euclide trace une diagonale, qui partage la figure en deux triangles. Comme les côtés opposés sont parallèles, cette droite forme avec eux des angles alternes égaux, c’est-à-dire des angles situés de part et d’autre d’elle, entre les deux parallèles. Les deux triangles ont donc deux angles égaux et un côté commun, la diagonale. Leurs autres côtés et leur dernier angle sont alors égaux eux aussi. On en déduit que les côtés opposés du parallélogramme ont la même longueur, que ses angles opposés sont égaux et que chaque diagonale le coupe en deux triangles de même aire. L’égalité des côtés opposés et celle des angles opposés tiennent au cadre euclidien. On ne peut les démontrer sans le postulat des parallèles, principe de base de cette géométrie, ou un énoncé équivalent. Pour reconnaître un parallélogramme, une seule paire de côtés parallèles ne suffit pas : cette condition définit seulement un trapèze, au sens large du terme. Il suffit en revanche que deux côtés opposés soient à la fois parallèles et de même longueur. Euclide démontre que les segments qui joignent leurs extrémités sont alors eux aussi égaux et parallèles. Il faut toutefois relier les extrémités dans le même sens, sinon les deux segments ajoutés se croisent. 〔2, 4, 5〕
+Dans les Éléments, Euclide trace une diagonale, qui partage la figure en deux [triangles](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md). Comme les côtés opposés sont parallèles, cette droite forme avec eux des angles alternes égaux, c’est-à-dire des angles situés de part et d’autre d’elle, entre les deux parallèles. Les deux triangles ont donc deux angles égaux et un côté commun, la diagonale. Leurs autres côtés et leur dernier angle sont alors égaux eux aussi. On en déduit que les côtés opposés du parallélogramme ont la même longueur, que ses angles opposés sont égaux et que chaque diagonale le coupe en deux triangles de même aire. L’égalité des côtés opposés et celle des angles opposés tiennent au cadre euclidien. On ne peut les démontrer sans le postulat des parallèles, principe de base de cette géométrie, ou un énoncé équivalent. Pour reconnaître un parallélogramme, une seule paire de côtés parallèles ne suffit pas : cette condition définit seulement un trapèze, au sens large du terme. Il suffit en revanche que deux côtés opposés soient à la fois parallèles et de même longueur. Euclide démontre que les segments qui joignent leurs extrémités sont alors eux aussi égaux et parallèles. Il faut toutefois relier les extrémités dans le même sens, sinon les deux segments ajoutés se croisent. 〔2, 4, 5〕
 
 ## Pourquoi l’inclinaison ne change pas l’aire
 

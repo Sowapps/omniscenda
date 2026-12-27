@@ -2,15 +2,15 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-La Lune est l’unique satellite naturel de la Terre. Sa surface rocheuse porte les traces d’impacts d’astéroïdes, de météorites et de comètes. On pense qu’elle est née de la dernière collision géante subie par la Terre, mais la date de cet événement reste discutée. Elle a connu un long passé volcanique et son attraction joue un rôle majeur dans les marées océaniques terrestres. 〔1, 2, 8, 9, 10〕
+La Lune est l’unique satellite naturel de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Sa surface rocheuse porte les traces d’impacts d’astéroïdes, de météorites et de comètes. On pense qu’elle est née de la dernière collision géante subie par la Terre, mais la date de cet événement reste discutée. Elle a connu un long passé volcanique et son attraction joue un rôle majeur dans les marées océaniques terrestres. 〔1, 2, 8, 9, 10〕
 
 ## Dimensions
 
-Le rayon moyen volumétrique de la Lune vaut environ 27 % de celui de la Terre. Il correspond au rayon d’une sphère de même volume, tandis que le rayon équatorial lunaire, mesuré dans le plan de l’équateur, est de 1 738,1 km. 〔1, 2〕
+Le rayon moyen volumétrique de la Lune vaut environ 27 % de celui de la Terre. Il correspond au rayon d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) de même volume, tandis que le rayon équatorial lunaire, mesuré dans le plan de l’équateur, est de 1 738,1 km. 〔1, 2〕
 
 ## Rotation et phases
 
-La Lune tourne sur elle-même en autant de temps qu’elle met à faire le tour de la Terre. Cette rotation synchrone maintient sensiblement le même hémisphère orienté vers la Terre. Les phases résultent du changement de la portion éclairée par le Soleil que l’on voit depuis la Terre. 〔1, 2〕
+La Lune tourne sur elle-même en autant de temps qu’elle met à faire le tour de la Terre. Cette rotation synchrone maintient sensiblement le même hémisphère orienté vers la Terre. Les phases résultent du changement de la portion éclairée par le [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) que l’on voit depuis la Terre. 〔1, 2〕
 
 ## Composition et relief
 

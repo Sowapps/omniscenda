@@ -6,7 +6,7 @@ La Constitution des États-Unis établit un nouveau gouvernement fédéral à l�
 
 ## De la révision à la refonte
 
-La convention avait été convoquée pour réviser les Articles de la Confédération. Dès la mi-juin, les délégués s’orientent vers un nouveau cadre de gouvernement. À huis clos, ils débattent notamment de l’étendue du pouvoir central et du mode de désignation des représentants. 〔1, 2〕
+La convention avait été convoquée pour réviser les [Articles de la Confédération](../../../../../52/3b/c2/ed/article-523bc2edfa84a347970d1d4a/README.md). Dès la mi-juin, les délégués s’orientent vers un nouveau cadre de gouvernement. À huis clos, ils débattent notamment de l’étendue du pouvoir central et du mode de désignation des représentants. 〔1, 2〕
 
 ## Les premières séances du Congrès
 

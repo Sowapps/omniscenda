@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Mécanismes](../../../../../navigation/techniques/mecanismes.md)
 
-Dans cet exemple de treuil à main, une manivelle solidaire du tambour l’entraîne directement, sans engrenage. Plus généralement, un treuil est un appareil de levage ou de traction, manuel ou motorisé, qui agit sur une charge au moyen d’une chaîne ou d’un cordage enroulé sur un tambour. Beaucoup de treuils manuels ajoutent à ce principe une démultiplication, qui réduit l’effort à fournir, et tout treuil a besoin d’un dispositif qui empêche la charge de redescendre librement. 〔1, 2, 3, 4, 5〕
+Dans cet exemple de treuil à main, une manivelle solidaire du tambour l’entraîne directement, sans [engrenage](../../../../../ee/e0/d6/f0/article-eee0d6f05eb14b3dc4c7743d/README.md). Plus généralement, un treuil est un appareil de levage ou de traction, manuel ou motorisé, qui agit sur une charge au moyen d’une chaîne ou d’un cordage enroulé sur un tambour. Beaucoup de treuils manuels ajoutent à ce principe une démultiplication, qui réduit l’effort à fournir, et tout treuil a besoin d’un dispositif qui empêche la charge de redescendre librement. 〔1, 2, 3, 4, 5〕
 
 ## Enroulement du câble
 

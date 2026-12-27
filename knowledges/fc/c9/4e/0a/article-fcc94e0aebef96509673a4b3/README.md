@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
 
-La RFC 9114 définit HTTP/3, la manière d’exprimer sur QUIC la sémantique HTTP décrite par la RFC 9110. Elle conserve le modèle de requête et de réponse et confie la gestion des flux au transport QUIC défini par la RFC 9000. QUIC circule sur UDP et remplace ici TCP, le protocole de transport employé par HTTP/2. Ce changement vise surtout à éviter qu’un paquet perdu bloque tous les échanges en cours, et il intègre le chiffrement TLS au transport. 〔1, 2, 3, 4〕
+La RFC 9114 définit HTTP/3, la manière d’exprimer sur QUIC la sémantique [HTTP](../../../../../4f/6d/c0/e0/article-4f6dc0e0a6a553b2c175708b/README.md) décrite par la [RFC 9110](../../../../../4e/db/88/73/article-4edb8873ee9bffdd431e287d/README.md). Elle conserve le modèle de requête et de réponse et confie la gestion des flux au transport QUIC défini par la [RFC 9000](../../../../../0c/96/a5/6a/article-0c96a56a18c664ec12cc9a0e/README.md). QUIC circule sur [UDP](../../../../../63/f7/03/08/article-63f70308db84119ac82b21f3/README.md) et remplace ici [TCP](../../../../../8d/3d/1f/39/article-8d3d1f399698be7cf9bc1d8d/README.md), le protocole de transport employé par HTTP/2. Ce changement vise surtout à éviter qu’un paquet perdu bloque tous les échanges en cours, et il intègre le chiffrement TLS au transport. 〔1, 2, 3, 4〕
 
 ## Un flux par échange
 
@@ -26,7 +26,7 @@ La première version de QUIC établit ses connexions avec TLS 1.3 ou une version
 
 ## Première connexion et repli sur TCP
 
-Un navigateur qui ne connaît pas encore un site commence en général par HTTP/2 ou HTTP/1.1. L’annonce Alt-Svc n’arrive qu’avec une réponse, si bien que HTTP/3 ne sert le plus souvent qu’à partir d’une connexion ultérieure. Un enregistrement DNS de type HTTPS peut supprimer ce détour : le navigateur y lit les protocoles acceptés au moment où il cherche l’adresse du site, et peut essayer HTTP/3 dès la première connexion. La prise en charge par le serveur ne garantit pas l’usage du protocole. Certains réseaux bloquent UDP, et la norme HTTP/3 recommande au client d’essayer une version de HTTP fondée sur TCP quand la connexion QUIC échoue. Des navigateurs mettent aussi plusieurs connexions en concurrence et gardent la gagnante, qui peut être en HTTP/2. Un même site peut donc être consulté avec des versions différentes selon le réseau et le moment. 〔3, 6〕
+Un navigateur qui ne connaît pas encore un site commence en général par HTTP/2 ou HTTP/1.1. L’annonce Alt-Svc n’arrive qu’avec une réponse, si bien que HTTP/3 ne sert le plus souvent qu’à partir d’une connexion ultérieure. Un enregistrement [DNS](../../../../../1f/0b/35/72/article-1f0b3572741d6b68cb3b9036/README.md) de type HTTPS peut supprimer ce détour : le navigateur y lit les protocoles acceptés au moment où il cherche l’adresse du site, et peut essayer HTTP/3 dès la première connexion. La prise en charge par le serveur ne garantit pas l’usage du protocole. Certains réseaux bloquent UDP, et la norme HTTP/3 recommande au client d’essayer une version de HTTP fondée sur TCP quand la connexion QUIC échoue. Des navigateurs mettent aussi plusieurs connexions en concurrence et gardent la gagnante, qui peut être en HTTP/2. Un même site peut donc être consulté avec des versions différentes selon le réseau et le moment. 〔3, 6〕
 
 ## Adoption et performances mesurées
 

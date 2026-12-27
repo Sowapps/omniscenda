@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
 
-La RFC 8259 définit la syntaxe de JSON, un format textuel d’échange de données indépendant du langage de programmation. Cette édition remplace la RFC 7159, corrige des erreurs et précise les conditions d’interopérabilité. Le numéro d’une RFC désigne un document précis, dont le texte reste inchangé après publication : les révisions paraissent dans de nouvelles RFC. 〔1, 2, 4〕
+La RFC 8259 définit la syntaxe de [JSON](../../../../../ee/d6/d8/29/article-eed6d82935c6a9afe5e593e9/README.md), un format textuel d’échange de données indépendant du langage de programmation. Cette édition remplace la RFC 7159, corrige des erreurs et précise les conditions d’interopérabilité. Le numéro d’une RFC désigne un document précis, dont le texte reste inchangé après publication : les révisions paraissent dans de nouvelles RFC. 〔1, 2, 4〕
 
 ## Une valeur au niveau racine
 
@@ -10,7 +10,7 @@ Un texte JSON représente une valeur, qui peut être un objet, un tableau ou une
 
 ## Encodage des échanges ouverts
 
-Les échanges entre systèmes qui ne font pas partie d’un écosystème fermé utilisent UTF-8, défini par la RFC 3629. Cette exigence d’encodage figure parmi les changements apportés à la RFC 7159. 〔1, 2〕
+Les échanges entre systèmes qui ne font pas partie d’un écosystème fermé utilisent [UTF-8](../../../../../3a/30/e7/b0/article-3a30e7b01697bff36a735c69/README.md), défini par la RFC 3629. Cette exigence d’encodage figure parmi les changements apportés à la RFC 7159. 〔1, 2〕
 
 ## Objets, tableaux et valeurs
 
@@ -22,7 +22,7 @@ Les noms d’un objet devraient être uniques. Selon l’analyseur, un doublon p
 
 ## Distinction avec JavaScript
 
-Malgré son nom, JSON n’accepte pas toutes les constructions de JavaScript. Les commentaires et la valeur undefined, par exemple, ne font pas partie de sa syntaxe. Un texte qui ressemble à un fragment de code JavaScript n’est donc pas nécessairement un texte JSON valide. 〔5〕
+Malgré son nom, JSON n’accepte pas toutes les constructions de [JavaScript](../../../../../3b/70/41/bf/article-3b7041bf43a3f3a41b54ce53/README.md). Les commentaires et la valeur undefined, par exemple, ne font pas partie de sa syntaxe. Un texte qui ressemble à un fragment de code JavaScript n’est donc pas nécessairement un texte JSON valide. 〔5〕
 
 ## Lecture et production du texte
 

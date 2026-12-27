@@ -6,7 +6,7 @@ La RFC 5322 définit la syntaxe du contenu des messages électroniques textuels 
 
 ## Structure du message
 
-Un message comporte une section d’en-têtes suivie, si un corps est présent, d’une ligne vide qui les sépare. Ce format concerne le contenu livré au destinataire, tandis que la RFC 5321 décrit l’enveloppe utilisée pour le transport et la livraison par SMTP. 〔1〕
+Un message comporte une section d’en-têtes suivie, si un corps est présent, d’une ligne vide qui les sépare. Ce format concerne le contenu livré au destinataire, tandis que la [RFC 5321](../../../../../f4/0c/bf/b7/article-f40cbfb7db3242c080cc6fdb/README.md) décrit l’enveloppe utilisée pour le transport et la livraison par SMTP. 〔1〕
 
 ## Adresse proposée pour les réponses
 

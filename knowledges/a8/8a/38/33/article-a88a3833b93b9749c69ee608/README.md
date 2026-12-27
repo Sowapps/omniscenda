@@ -6,7 +6,7 @@ Dans le plan euclidien, le carré est un quadrilatère convexe régulier. Ses qu
 
 ## Angles et diagonales
 
-Ses quatre angles droits en font un rectangle, qui est aussi un parallélogramme. Les deux diagonales du carré se coupent à angle droit et leur point de rencontre est le milieu de chacune. 〔1〕
+Ses quatre angles droits en font un [rectangle](../../../../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md), qui est aussi un [parallélogramme](../../../../../18/b6/0b/9b/article-18b60b9b184f09cd42c40335/README.md). Les deux diagonales du carré se coupent à angle droit et leur point de rencontre est le milieu de chacune. 〔1〕
 
 ## Périmètre et aire
 
@@ -18,7 +18,7 @@ Chaque diagonale est l’hypoténuse d’un triangle rectangle dont les deux cô
 
 ## Cercles inscrit et circonscrit
 
-Le cercle inscrit est tangent à chaque côté : il le touche sans le couper, en son milieu. Le cercle circonscrit, lui, passe par tous les sommets et a pour centre le point de rencontre des diagonales. Son rayon est donc la moitié de la longueur d’une diagonale. 〔5, 6, 2〕
+Le [cercle](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) inscrit est tangent à chaque côté : il le touche sans le couper, en son milieu. Le cercle circonscrit, lui, passe par tous les sommets et a pour centre le point de rencontre des diagonales. Son rayon est donc la moitié de la longueur d’une diagonale. 〔5, 6, 2〕
 
 ## Construction à partir d’un côté
 

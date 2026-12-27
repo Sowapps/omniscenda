@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
 
-La RFC 9000 définit le cœur de QUIC version 1, un protocole de transport dont les paquets circulent dans des datagrammes UDP. Une connexion peut porter plusieurs flux simultanés, chacun transmettant des octets dans l’ordre. HTTP/3 s’appuie sur QUIC pour transporter les échanges du Web, mais QUIC fournit des mécanismes de transport distincts du protocole applicatif. 〔1, 2, 3〕
+La RFC 9000 définit le cœur de QUIC version 1, un protocole de transport dont les paquets circulent dans des datagrammes [UDP](../../../../../63/f7/03/08/article-63f70308db84119ac82b21f3/README.md). Une connexion peut porter plusieurs flux simultanés, chacun transmettant des octets dans l’ordre. HTTP/3 s’appuie sur QUIC pour transporter les échanges du [Web](../../../../../ff/ba/b4/fd/article-ffbab4fdc5c21d34b15fc5a1/README.md), mais QUIC fournit des mécanismes de transport distincts du protocole applicatif. 〔1, 2, 3〕
 
 ## Périmètre de la version 1
 

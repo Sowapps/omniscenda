@@ -2,15 +2,15 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
 
-La RFC 9113 définit HTTP/2, qui exprime la sémantique commune de HTTP au moyen de trames binaires. Une connexion TCP peut porter plusieurs échanges simultanés, chacun sur son propre flux, et les champs HTTP sont compressés. Ce partage réduit le besoin d’ouvrir des connexions TCP en parallèle, mais une perte de paquets sur une connexion peut retarder tous les échanges qu’elle transporte. 〔1, 2, 3, 4〕
+La RFC 9113 définit HTTP/2, qui exprime la sémantique commune de [HTTP](../../../../../4f/6d/c0/e0/article-4f6dc0e0a6a553b2c175708b/README.md) au moyen de trames binaires. Une connexion [TCP](../../../../../8d/3d/1f/39/article-8d3d1f399698be7cf9bc1d8d/README.md) peut porter plusieurs échanges simultanés, chacun sur son propre flux, et les champs HTTP sont compressés. Ce partage réduit le besoin d’ouvrir des connexions TCP en parallèle, mais une perte de paquets sur une connexion peut retarder tous les échanges qu’elle transporte. 〔1, 2, 3, 4〕
 
 ## Révision de HTTP/2
 
-Cette édition remplace les RFC 7540 et 8740 et déconseille désormais le mécanisme de signalement des priorités défini dans la RFC 7540. Les méthodes et les codes d’état conservent le sens défini par la RFC 9110, tandis que la RFC 9112 spécifie la syntaxe des messages HTTP/1.1. 〔1, 2〕
+Cette édition remplace les RFC 7540 et 8740 et déconseille désormais le mécanisme de signalement des priorités défini dans la RFC 7540. Les méthodes et les codes d’état conservent le sens défini par la [RFC 9110](../../../../../4e/db/88/73/article-4edb8873ee9bffdd431e287d/README.md), tandis que la [RFC 9112](../../../../../6b/1f/90/00/article-6b1f90003eb9f8a538fadb3c/README.md) spécifie la syntaxe des messages HTTP/1.1. 〔1, 2〕
 
 ## Transport d’une image
 
-Dans l’exemple d’une réponse contenant une image JPEG, une trame HEADERS porte le code 200 et le type de contenu. Une trame DATA porte les octets de l’image, et son indicateur END\_STREAM marque la fin de l’envoi du serveur sur ce flux. 〔1, 2〕
+Dans l’exemple d’une réponse contenant une image [JPEG](../../../../../b1/36/64/b5/article-b13664b51f14622a08212faf/README.md), une trame HEADERS porte le code 200 et le type de contenu. Une trame DATA porte les octets de l’image, et son indicateur END\_STREAM marque la fin de l’envoi du serveur sur ce flux. 〔1, 2〕
 
 ## Ouverture de la connexion
 

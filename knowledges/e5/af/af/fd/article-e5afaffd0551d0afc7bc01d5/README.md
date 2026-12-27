@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Philosophie](../../../../../navigation/philosophie/README.md) · [Épistémologie](../../../../../navigation/philosophie/epistemologie.md)
 
-L’épistémologie est la branche de la philosophie qui étudie la nature, les sources et les limites de la connaissance. Elle demande à quelles conditions une personne peut dire qu’elle sait quelque chose et jusqu’où ses raisons lui permettent de l’affirmer. Elle s’intéresse surtout au savoir qui porte sur une proposition, c’est-à-dire sur ce qu’affirme une phrase comme « les chiens sont des mammifères ». L’une de ses grandes questions est de comprendre ce qui manque à une opinion vraie par simple chance pour être une connaissance. 〔1, 2, 3〕
+L’épistémologie est la branche de la philosophie qui étudie la nature, les sources et les limites de la [connaissance](../../../../../18/b4/f5/d9/article-18b4f5d933e6965817dedc18/README.md). Elle demande à quelles conditions une personne peut dire qu’elle sait quelque chose et jusqu’où ses raisons lui permettent de l’affirmer. Elle s’intéresse surtout au savoir qui porte sur une proposition, c’est-à-dire sur ce qu’affirme une phrase comme « les chiens sont des mammifères ». L’une de ses grandes questions est de comprendre ce qui manque à une opinion vraie par simple chance pour être une connaissance. 〔1, 2, 3〕
 
 ## Sources et confiance
 
@@ -14,7 +14,7 @@ Définir ce qui compte comme savoir et déterminer ce que nous pouvons effective
 
 ## Les formes du savoir
 
-Le verbe « savoir » et le verbe « connaître » recouvrent plusieurs réalités. Savoir faire du vélo est une compétence pratique. Connaître une ville ou une personne relève de la familiarité. Savoir que Houston se trouve au Texas, c’est tenir pour vraie une proposition qui l’est effectivement. Les épistémologues étudient principalement cette troisième forme, dite propositionnelle. Une proposition peut être vraie ou fausse, et l’on peut croire sincèrement une chose fausse. On ne dira pourtant pas qu’on la savait : pour qu’il y ait connaissance, la croyance doit être vraie. Cela ne suffit pas non plus. Celui qui devine juste par chance a une croyance vraie, mais il ne sait pas. On appelle « justifiée » une croyance obtenue de la bonne manière, par exemple à partir d’indices solides et d’un raisonnement correct. Les philosophes s’accordent mal sur ce que recouvre exactement cette « bonne manière ». 〔3〕
+Le verbe « savoir » et le verbe « connaître » recouvrent plusieurs réalités. Savoir faire du vélo est une compétence pratique. Connaître une ville ou une personne relève de la familiarité. Savoir que Houston se trouve au Texas, c’est tenir pour vraie une proposition qui l’est effectivement. Les épistémologues étudient principalement cette troisième forme, dite propositionnelle. Une proposition peut être vraie ou fausse, et l’on peut croire sincèrement une chose fausse. On ne dira pourtant pas qu’on la savait : pour qu’il y ait connaissance, la [croyance](../../../../../91/f9/e3/90/article-91f9e39064e22793cb226e1b/README.md) doit être vraie. Cela ne suffit pas non plus. Celui qui devine juste par chance a une croyance vraie, mais il ne sait pas. On appelle « justifiée » une croyance obtenue de la bonne manière, par exemple à partir d’indices solides et d’un raisonnement correct. Les philosophes s’accordent mal sur ce que recouvre exactement cette « bonne manière ». 〔3〕
 
 ## Opinion vraie et connaissance
 
