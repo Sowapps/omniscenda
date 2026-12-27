@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "dc4bf0ebd9d5ea540745f69859ae9f5955a848084089ee614da1e94474a0f1bc": [
+      [
+        753,
+        767,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "1be907ec9f7d577199d9ff7a1c3c84aee71ce03c8e218011635d836e94f65e72": [
+      [
+        160,
+        170,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        941,
+        951,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        958,
+        969,
+        "article-a149d4912aceeb2ec556a5f8"
+      ]
+    ]
+  },
+  "refused": {
+    "e22a9698f4e27e7dfce9f8e74695a3d3665a2fb98f022ecc5a3c1b871ab702f4": [
+      [
+        543,
+        546,
+        "article-1c6c21944086ac8b068c522f"
+      ],
+      [
+        1438,
+        1448,
+        "article-19f145857554f60ea0360329"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Récursivité",
+    "proper": false,
+    "forms": [
+      "Récursivité",
+      "Récursion",
+      "programmation récursive",
+      "algorithme récursif"
+    ]
+  }
+}
