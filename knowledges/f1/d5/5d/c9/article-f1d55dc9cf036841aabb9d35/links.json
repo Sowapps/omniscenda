@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "c9ac01681fb0ecf65801767f123fd44a463f2de3dd97a317c3597877fa13ee0b": [
+      [
+        42,
+        53,
+        "article-fe4f14083d878cda66d26950"
+      ]
+    ],
+    "6b0c9f9a71115301c0def6740262fb9418d59ed726e789d0a063c531d2fcf401": [
+      [
+        365,
+        373,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "781356ddeb66a1bfb0471129c06ea15c5cd10c0a8d67fba37ce559c1bef61d4a": [
+      [
+        148,
+        157,
+        "article-c3945c56e5be4461f4e4f913"
+      ]
+    ]
+  },
+  "refused": {
+    "12f91e897bfd0c9e15649833cbd34dec5c45eb30018f7f72cacbc3511817f76e": [
+      [
+        74,
+        82,
+        "article-594ad6cf947e5dbb2f5dccdb"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Gateway Arch",
+    "proper": true,
+    "forms": [
+      "Gateway Arch",
+      "Arche de Saint-Louis"
+    ]
+  }
+}
