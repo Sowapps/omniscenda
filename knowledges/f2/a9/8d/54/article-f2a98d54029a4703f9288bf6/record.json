@@ -1,0 +1,259 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f2a98d54029a4703f9288bf6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un test unitaire est une procédure de programmation qui vérifie le bon fonctionnement d'une petite partie d'un logiciel, par exemple une fonction ou une classe, examinée séparément du reste. Il se présente le plus souvent comme un court programme : il met la partie visée dans une situation connue, la sollicite, puis compare le résultat obtenu au résultat attendu. Cet article traite de sa forme automatisée, que l'ordinateur peut répéter à volonté, même si un test unitaire peut aussi être mené à la main. Le test unitaire se distingue du test d'intégration, qui porte sur un ensemble plus large, et du test de bout en bout, qui fait intervenir plusieurs composants réels. Rapide et ciblé, il aide à repérer tôt une erreur, mais il ne prouve pas que le logiciel entier fonctionne.",
+  "leadRefs": [
+    "source-0dd60e836fd7e5a59024851a",
+    "source-a008c3c30c8f96829e64833b",
+    "source-5066b1f09c734bb932f4cee3",
+    "source-e25dc5646f103b6a8b465e6b",
+    "source-50881fde28c6dc7819f40198"
+  ],
+  "policy": {
+    "attribution": "Test unitaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une unité aux contours variables",
+      "refs": [
+        "source-a008c3c30c8f96829e64833b",
+        "source-50881fde28c6dc7819f40198"
+      ],
+      "text": "Aucune règle universelle ne fixe la taille de l'unité. Dans « Software Engineering at Google », ouvrage collectif consacré aux pratiques de cette entreprise, le terme désigne des tests de portée assez étroite, comme ceux d'une seule classe ou d'une seule méthode, c'est-à-dire une fonction rattachée à une classe. Les auteurs admettent toutefois qu'une unité peut aller d'une fonction isolée à un groupe de modules apparentés, et que la délimiter relève davantage de l'art que de la science.\n\nLe programmeur et essayiste Martin Fowler, dans une page mise à jour en 2017, constate lui aussi que les définitions divergent. Il relève néanmoins trois traits communs : ces tests visent une petite partie du système, ils sont désormais écrits en général par les programmeurs eux-mêmes, et on attend d'eux qu'ils soient nettement plus rapides que les autres tests.\n\nLa portée ne se confond pas avec la taille. Chez Google, la portée indique la quantité de code que le test cherche à valider. La taille décrit les ressources qu'il consomme et ce qu'il a le droit de faire. Un test unitaire y a, par définition, une portée assez étroite ; il est généralement aussi de petite taille, mais pas toujours."
+    },
+    {
+      "heading": "Le déroulement d'un test",
+      "refs": [
+        "source-a008c3c30c8f96829e64833b",
+        "source-b316223d70c5e9fb1fefffdf",
+        "source-e642b3468621a4774bd1dd81"
+      ],
+      "text": "Un test clair comporte trois temps : une situation de départ, une action, puis une vérification. L'ouvrage de Google en donne un exemple bancaire : étant donné un compte vide, lorsqu'on tente d'y retirer de l'argent, alors l'opération est refusée. Le test porte ainsi sur un comportement, c'est-à-dire sur ce que le programme garantit dans une situation donnée. Une même méthode peut avoir plusieurs comportements, et les auteurs conseillent d'écrire un test pour chacun.\n\nEn pratique, les programmeurs s'appuient sur un cadre de test, un outil qui organise les tests, les exécute et signale leurs résultats. Le module unittest, fourni avec le langage Python, en est un exemple. La vérification y prend la forme d'une assertion, une instruction qui contrôle par exemple l'égalité de deux valeurs. Si l'assertion n'est pas satisfaite, le test est classé comme un échec. Si une autre anomalie interrompt l'exécution, le module parle d'erreur.\n\nLa documentation de Python appelle « fixture » l'environnement préparé pour un test. Il est créé à neuf pour chaque méthode de test, et une étape de nettoyage peut suivre. Les tests destinés à être lancés ensemble sont regroupés dans une « suite »."
+    },
+    {
+      "heading": "Des grands projets aux cadres de test",
+      "refs": [
+        "source-5066b1f09c734bb932f4cee3",
+        "source-e642b3468621a4774bd1dd81",
+        "source-50881fde28c6dc7819f40198"
+      ],
+      "text": "L'idée de contrôler séparément les morceaux d'un programme est ancienne. D'après la synthèse historique de Wikipédia, H. D. Benington présenta en 1956 le projet SAGE, dont les sous-programmes étaient d'abord validés un à un par rapport à leur spécification, puis assemblés et testés ensemble. La même synthèse signale qu'en 1964 l'expression « tests unitaires » s'appliquait au logiciel du projet Mercury, pour des unités écrites par des programmeurs différents et testées avant leur réunion. Ces repères n'établissent pas qui a employé l'expression en premier.\n\nLes outils modernes doivent beaucoup au programmeur Kent Beck. Toujours selon Wikipédia, il décrivit en 1989 un cadre de test pour le langage Smalltalk, appelé plus tard SUnit. Martin Fowler, qui a côtoyé Beck et utilisé ses outils, raconte que celui-ci préférait voir chaque équipe construire son propre cadre, en quelques heures.\n\nFowler situe la naissance de JUnit, destiné au langage Java, dans un avion reliant Zurich à Atlanta en 1997 : Beck et Erich Gamma en écrivirent la première version pendant le vol. JUnit fit connaître l'idée hors du milieu de Smalltalk et fut adapté à de nombreux langages. Cette famille d'outils est appelée xUnit.\n\nLes rôles ont aussi changé. Fowler se souvient qu'au tournant du siècle, l'opinion courante voulait qu'un programmeur ne teste pas son propre code ; certaines entreprises confiaient cette tâche à des spécialistes. Les partisans de l'Extreme Programming, une méthode de développement dont Fowler faisait partie des adeptes, soutenaient au contraire que les programmeurs pouvaient apprendre à bien tester et obtenir ainsi un retour plus rapide."
+    },
+    {
+      "heading": "Isoler l'unité ou la laisser collaborer",
+      "refs": [
+        "source-50881fde28c6dc7819f40198",
+        "source-d238b0a1fe17caedf3af0860",
+        "source-e25dc5646f103b6a8b465e6b"
+      ],
+      "text": "Une unité a souvent besoin d'autres parties du logiciel. Fowler prend l'exemple d'une commande dont le calcul du prix fait appel aux classes « produit » et « client ». Un test « solitaire » remplace ces collaborateurs par des doublures, des substituts créés pour le test : une panne de la classe « client » ne fait alors pas échouer le test de la commande. Un test « sociable » garde les vrais collaborateurs et suppose qu'ils fonctionnent.\n\nL'isolement complet n'est donc pas admis par tous comme une condition du test unitaire. Fowler distingue une école qui exige des tests solitaires et une école, dite classique, qui préfère les tests sociables. Il se range dans la seconde, tout en utilisant des doublures lorsqu'une collaboration est malcommode, par exemple avec un service distant aux réponses imprévisibles.\n\nL'ouvrage de Google recommande lui aussi d'employer d'abord les vraies implémentations, car le test ressemble alors davantage à l'usage réel. Il met en garde contre l'abus des tests d'interaction, qui contrôlent seulement qu'une fonction a été appelée correctement. Avec une doublure incapable de trier, par exemple, un tel test montre que le programme a tenté de trier des nombres, non que ceux-ci sont dans le bon ordre. Les auteurs préfèrent, quand c'est possible, vérifier l'état obtenu après l'action."
+    },
+    {
+      "heading": "Un geste du travail quotidien",
+      "refs": [
+        "source-50881fde28c6dc7819f40198",
+        "source-6b470bc00b579468cf891e67",
+        "source-5066b1f09c734bb932f4cee3",
+        "source-a008c3c30c8f96829e64833b"
+      ],
+      "text": "Parce qu'ils sont courts et rapides, les tests unitaires peuvent être relancés après chaque modification. Si un test qui réussissait échoue soudain, la cause se trouve probablement dans le dernier changement, ce qui réduit la zone à examiner. Fowler distingue deux usages : pendant l'écriture, le programmeur ne lance que les tests liés au code en cours ; avant de partager son travail, il exécute une série plus complète, qui comprend couramment tous les tests unitaires.\n\nLe développement piloté par les tests, mis au point par Kent Beck à la fin des années 1990, inverse l'ordre habituel. Le programmeur écrit d'abord un test, qui échoue. Il ajoute ensuite juste assez de code pour le faire réussir, puis il remanie ce code pour le garder propre, avant de recommencer. Cette méthode utilise des tests unitaires, mais on peut écrire de tels tests sans la suivre.\n\nLa part à leur accorder est affaire de choix. L'ouvrage de Google cite comme règle empirique interne environ 80 % de tests unitaires et 20 % de tests de portée plus large. C'est un repère propre à cette entreprise, non une norme."
+    },
+    {
+      "heading": "Le coût des tests fragiles",
+      "refs": [
+        "source-a008c3c30c8f96829e64833b",
+        "source-5066b1f09c734bb932f4cee3",
+        "source-d238b0a1fe17caedf3af0860"
+      ],
+      "text": "Les tests sont eux-mêmes du code à entretenir. L'ouvrage de Google qualifie de fragile un test qui échoue après une modification sans rapport, alors qu'aucun vrai défaut n'a été introduit. Quelques retouches gênent peu une petite équipe. Si les tests fragiles s'accumulent, leur correction absorbe une part croissante du temps de travail. Un test obscur pose un autre problème : lorsqu'il échoue, on peine à comprendre ce qui ne va pas et ce qu'il devait vérifier.\n\nPour limiter cette fragilité, les auteurs conseillent surtout de solliciter l'unité par son interface publique, c'est-à-dire par les points d'accès prévus pour ses utilisateurs, plutôt que par ses détails internes. On peut alors réorganiser l'intérieur du code sans devoir récrire les tests. La question reste discutée : Wikipédia rapporte que certains développeurs jugent utile de tester directement des méthodes privées, réservées à l'usage interne d'une classe, quand elles contiennent des éléments essentiels.\n\nUn test peut aussi être instable, c'est-à-dire échouer de temps en temps sans que le code ait changé. Le risque est alors que les développeurs cessent de se fier aux résultats et ignorent les échecs."
+    },
+    {
+      "heading": "Ce que ces tests ne voient pas",
+      "refs": [
+        "source-e25dc5646f103b6a8b465e6b"
+      ],
+      "text": "Un test unitaire ne détecte rien en dehors de sa portée. L'ouvrage de Google le compare à un problème de physique théorique posé dans le vide : l'absence de réseau, de données réelles et d'autres perturbations le rend rapide et fiable, mais lui fait manquer certaines catégories de défauts.\n\nDeux angles morts sont particulièrement nets. Le premier tient aux doublures : celle qui remplace un composant peut ne pas se comporter comme lui. Le programmeur qui la définit n'est souvent pas l'auteur du composant et peut se tromper sur son fonctionnement ; le test réussit alors sur la base d'une hypothèse fausse. Le second concerne la configuration, c'est-à-dire les fichiers et réglages avec lesquels le logiciel est mis en service. Les tests unitaires ne suffisent pas à vérifier qu'elle est compatible avec le programme.\n\nDes tests plus larges complètent donc les tests unitaires. Ils se rapprochent des conditions réelles, mais ils sont souvent plus lents et plus instables, et il est moins facile de savoir quelle équipe doit les entretenir."
+    },
+    {
+      "heading": "Un effet sur la qualité difficile à mesurer",
+      "refs": [
+        "source-0dd60e836fd7e5a59024851a",
+        "source-426bda3ef5fd22a1eb547688"
+      ],
+      "text": "On évalue souvent l'étendue des tests par la couverture, soit la proportion des lignes du programme, ou de ses embranchements, que les tests exécutent. Une couverture élevée ne garantit pas pour autant moins de défauts.\n\nL'étude « On the Relation Between Unit Testing and Code Quality », diffusée sur arXiv, a examiné la question de deux façons. Ses auteurs ont recueilli 235 réponses de praticiens dans sept organisations, puis analysé un produit de plus de deux millions de lignes chez un équipementier de télécommunications. Ils n'ont trouvé que des corrélations faibles ou nulles, aussi bien entre les pratiques de test et la qualité perçue du code qu'entre la couverture et les défauts constatés après les tests unitaires. Même entre les fichiers couverts à 100 % et ceux qui ne l'étaient pas du tout, l'écart était faible. L'année où ces données ont été recueillies n'est pas établie ici ; elles ne décrivent donc pas forcément les pratiques actuelles.\n\nLes auteurs en concluent que l'effet des tests unitaires sur la qualité du code est discutable et demandent d'autres études. Leurs résultats ne démontrent pas pour autant que ces tests sont inutiles. Ils présentent leur travail comme une première étape et signalent plusieurs biais possibles : la qualité des tests varie, la couverture est peut-être une mauvaise mesure, le code complexe peut fausser la comparaison et les développeurs ont pu choisir délibérément les fichiers à tester. L'étude de cas ne porte en outre que sur une seule entreprise."
+    },
+    {
+      "heading": "Des tests écrits par des machines",
+      "refs": [
+        "source-0dd60e836fd7e5a59024851a"
+      ],
+      "text": "Écrire de bons tests prend du temps, d'où des outils qui les produisent automatiquement. L'étude « Using Large Language Models to Generate JUnit Tests », diffusée sur arXiv, a évalué trois modèles d'intelligence artificielle générateurs de code, Codex, GPT-3.5-Turbo et StarCoder, sur des programmes en Java.\n\nLes résultats dépendaient fortement du code à tester. Sur HumanEval, un jeu de petits exercices de programmation, Codex a dépassé 80 % de couverture. Sur des classes issues de 47 projets libres, aucun des modèles n'a dépassé 2 %. Pour ces projets, entre 2,7 % et 12,7 % seulement des tests produits pouvaient être compilés tels quels, c'est-à-dire traduits en programme exécutable. Des corrections automatiques ont nettement relevé cette proportion, passée pour Codex de moins de 5 % à plus de 99 % ; c'est le modèle qui en a le plus profité, et StarCoder celui qui en a le moins profité. Certains tests produits au cours de l'étude sont toutefois restés impossibles à compiler. Parmi les causes fréquentes de ces échecs de compilation figurait l'appel à des méthodes ou à des classes inexistantes. Qu'un test puisse être compilé ne signifie d'ailleurs pas qu'il soit correct ni qu'il couvre bien le programme : les auteurs ont évalué ces points séparément.\n\nCes chiffres valent pour les modèles, le langage et les programmes étudiés. L'année de ces essais n'est pas établie ici ; ils ne permettent pas de juger d'autres modèles, notamment ceux apparus depuis."
+    }
+  ],
+  "slug": "article-f2a98d54029a4703f9288bf6",
+  "sources": [
+    {
+      "edition": "web-36b79796c295c01b · 2026-12-27 · 93db6f77ae4700d739b1bdd78de048fa918747bff179f5a707cf25e98a18ab44",
+      "id": "source-0dd60e836fd7e5a59024851a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2305.00418",
+      "policy": {
+        "attribution": "[2305.00418] Using Large Language Models to Generate JUnit Tests: An Empirical Study · web-36b79796c295c01b · 2026-12-27 · 93db6f77ae4700d739b1bdd78de048fa918747bff179f5a707cf25e98a18ab44",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2305.00418] Using Large Language Models to Generate JUnit Tests: An Empirical Study · web-36b79796c295c01b · 2026-12-27 · 93db6f77ae4700d739b1bdd78de048fa918747bff179f5a707cf25e98a18ab44",
+      "url": ""
+    },
+    {
+      "edition": "web-1fb387364e033bc6 · 2026-12-27 · e0269a0f2ad2b107d1fefc2bac75de0459a54fa3af1663852844c396b4cb5107",
+      "id": "source-a008c3c30c8f96829e64833b",
+      "locator": "https://abseil.io/resources/swe-book/html/ch12.html",
+      "policy": {
+        "attribution": "Software Engineering at Google · web-1fb387364e033bc6 · 2026-12-27 · e0269a0f2ad2b107d1fefc2bac75de0459a54fa3af1663852844c396b4cb5107",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Software Engineering at Google · web-1fb387364e033bc6 · 2026-12-27 · e0269a0f2ad2b107d1fefc2bac75de0459a54fa3af1663852844c396b4cb5107",
+      "url": ""
+    },
+    {
+      "edition": "web-506d0b53e5f7a42b · 2026-12-27 · 1e5af567e6789cffb71808d1547aaaaac84655a4c1011d5897d45e02e953b706",
+      "id": "source-5066b1f09c734bb932f4cee3",
+      "locator": "https://en.wikipedia.org/wiki/Unit_testing",
+      "policy": {
+        "attribution": "Unit testing - Wikipedia · web-506d0b53e5f7a42b · 2026-12-27 · 1e5af567e6789cffb71808d1547aaaaac84655a4c1011d5897d45e02e953b706",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Unit testing - Wikipedia · web-506d0b53e5f7a42b · 2026-12-27 · 1e5af567e6789cffb71808d1547aaaaac84655a4c1011d5897d45e02e953b706",
+      "url": ""
+    },
+    {
+      "edition": "web-54e8adc031fac8de · 2026-12-27 · 81f761306673a09eee9d74042ad941e089126655b0f573147ebfa55bb18138c2",
+      "id": "source-e25dc5646f103b6a8b465e6b",
+      "locator": "https://abseil.io/resources/swe-book/html/ch14.html",
+      "policy": {
+        "attribution": "Software Engineering at Google · web-54e8adc031fac8de · 2026-12-27 · 81f761306673a09eee9d74042ad941e089126655b0f573147ebfa55bb18138c2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Software Engineering at Google · web-54e8adc031fac8de · 2026-12-27 · 81f761306673a09eee9d74042ad941e089126655b0f573147ebfa55bb18138c2",
+      "url": ""
+    },
+    {
+      "edition": "web-34851f97a401fad6 · 2026-12-27 · c59832695164ea62807c3ccb0a3ccf5a156fb08e0125948ebfdc1fe0821dfdbf",
+      "id": "source-50881fde28c6dc7819f40198",
+      "locator": "https://martinfowler.com/bliki/UnitTest.html",
+      "policy": {
+        "attribution": "Unit Test · web-34851f97a401fad6 · 2026-12-27 · c59832695164ea62807c3ccb0a3ccf5a156fb08e0125948ebfdc1fe0821dfdbf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Unit Test · web-34851f97a401fad6 · 2026-12-27 · c59832695164ea62807c3ccb0a3ccf5a156fb08e0125948ebfdc1fe0821dfdbf",
+      "url": ""
+    },
+    {
+      "edition": "web-2fc9d07e3aded5dd · 2026-12-27 · c1d3cdc574a9627ac7ac5e678fa7300abdb6a580b40a454bed11ab1588815f83",
+      "id": "source-b316223d70c5e9fb1fefffdf",
+      "locator": "https://docs.python.org/3/library/unittest.html",
+      "policy": {
+        "attribution": "unittest — Unit testing framework — Python 3.15.3 documentation · web-2fc9d07e3aded5dd · 2026-12-27 · c1d3cdc574a9627ac7ac5e678fa7300abdb6a580b40a454bed11ab1588815f83",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "unittest — Unit testing framework — Python 3.15.3 documentation · web-2fc9d07e3aded5dd · 2026-12-27 · c1d3cdc574a9627ac7ac5e678fa7300abdb6a580b40a454bed11ab1588815f83",
+      "url": ""
+    },
+    {
+      "edition": "web-50f38c0b45d00641 · 2026-12-27 · aec103fc05cc82033de3c42f1752b71985cbf7afc9776d82f4b868f4cb0e5ad0",
+      "id": "source-e642b3468621a4774bd1dd81",
+      "locator": "https://martinfowler.com/bliki/Xunit.html",
+      "policy": {
+        "attribution": "Xunit · web-50f38c0b45d00641 · 2026-12-27 · aec103fc05cc82033de3c42f1752b71985cbf7afc9776d82f4b868f4cb0e5ad0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Xunit · web-50f38c0b45d00641 · 2026-12-27 · aec103fc05cc82033de3c42f1752b71985cbf7afc9776d82f4b868f4cb0e5ad0",
+      "url": ""
+    },
+    {
+      "edition": "web-c509b33497906113 · 2026-12-27 · d04e778d21df7d2898dac7d8d416ab539fa0f107e1a1dcb65e251d1d1b0ddaf9",
+      "id": "source-d238b0a1fe17caedf3af0860",
+      "locator": "https://abseil.io/resources/swe-book/html/ch13.html",
+      "policy": {
+        "attribution": "Software Engineering at Google · web-c509b33497906113 · 2026-12-27 · d04e778d21df7d2898dac7d8d416ab539fa0f107e1a1dcb65e251d1d1b0ddaf9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Software Engineering at Google · web-c509b33497906113 · 2026-12-27 · d04e778d21df7d2898dac7d8d416ab539fa0f107e1a1dcb65e251d1d1b0ddaf9",
+      "url": ""
+    },
+    {
+      "edition": "web-7bf771c69e822e46 · 2026-12-27 · ff15c033e5594863e931fec3750383d3e491ffc7068088685eca372d506129d2",
+      "id": "source-6b470bc00b579468cf891e67",
+      "locator": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+      "policy": {
+        "attribution": "Test Driven Development · web-7bf771c69e822e46 · 2026-12-27 · ff15c033e5594863e931fec3750383d3e491ffc7068088685eca372d506129d2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Test Driven Development · web-7bf771c69e822e46 · 2026-12-27 · ff15c033e5594863e931fec3750383d3e491ffc7068088685eca372d506129d2",
+      "url": ""
+    },
+    {
+      "edition": "web-fbabad0abf14ea2c · 2026-12-27 · 70eba4d1ec2e497e271b9a243edd12b754d12cf7b0ce541905d9f01ed480cbfc",
+      "id": "source-426bda3ef5fd22a1eb547688",
+      "locator": "https://ar5iv.arxiv.org/html/1904.04748",
+      "policy": {
+        "attribution": "[1904.04748] On the Relation Between Unit Testing and Code Quality · web-fbabad0abf14ea2c · 2026-12-27 · 70eba4d1ec2e497e271b9a243edd12b754d12cf7b0ce541905d9f01ed480cbfc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1904.04748] On the Relation Between Unit Testing and Code Quality · web-fbabad0abf14ea2c · 2026-12-27 · 70eba4d1ec2e497e271b9a243edd12b754d12cf7b0ce541905d9f01ed480cbfc",
+      "url": ""
+    }
+  ],
+  "title": "Test unitaire",
+  "type": "Article"
+}
