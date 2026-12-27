@@ -1,0 +1,27 @@
+{
+  "texts": {
+    "70c5381adfa93c4be71a0893d87f727aba71f6cff2cbf24100e632cbfa1b24a6": [
+      [
+        583,
+        591,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ],
+    "d45dd95fc57fd57853e1b67bf07a0ed28d1cc6124842c62dae54a2695b669d49": [
+      [
+        468,
+        493,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Source primaire",
+    "proper": false,
+    "forms": [
+      "Source primaire",
+      "sources primaires"
+    ]
+  }
+}
