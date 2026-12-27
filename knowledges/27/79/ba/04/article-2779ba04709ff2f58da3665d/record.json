@@ -15,12 +15,14 @@
   "id": "article-2779ba04709ff2f58da3665d",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Un ascenseur électrique à traction déplace la cabine en faisant tourner une poulie motrice. Les éléments de suspension sont des câbles ou des courroies qui passent sur cette poulie et portent la cabine et le contrepoids. Dans le montage à câbles, la poulie motrice entraîne les câbles par frottement.",
+  "lead": "Un ascenseur électrique à traction déplace la cabine en faisant tourner une poulie motrice. Les éléments de suspension sont des câbles ou des courroies qui passent sur cette poulie et portent la cabine et le contrepoids. Dans le montage à câbles, la poulie motrice entraîne les câbles par frottement. Selon une étude publiée en 2025 dans Scientific Reports, la traction est aujourd’hui le principal mode d’entraînement des ascenseurs. Son fonctionnement dépend de l’adhérence entre les câbles et la poulie, tandis que des dispositifs distincts interviennent en cas d’urgence ou de vitesse excessive.",
   "leadRefs": [
     "source-de114ce2f2377e455e6d35a9",
     "source-cd12af504a44ed8debbd56d7",
     "source-86a00cf8c6bcfed327275371",
-    "source-dca09fc3af99ce789e632268"
+    "source-dca09fc3af99ce789e632268",
+    "source-8ac8e189ab374bdebeac8149",
+    "source-c322e87faae0d3ab9d35082a"
   ],
   "policy": {
     "attribution": "Ascenseur électrique à traction",
@@ -32,7 +34,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Mouvement de la cabine et du contrepoids",
@@ -81,6 +83,44 @@
         "source-bf0b9bbf46d22f4556d37cf6"
       ],
       "text": "Les vibrations mesurées pendant les trajets peuvent aider à repérer des anomalies de la machine de traction ou du guidage. Dans l’étude « Development of Rule-Based Diagnostic Automation Technology for Elevator Fault Diagnosis », les auteurs ont vérifié, sur un seul ascenseur en service, la reconnaissance de quatre cibles, et non le diagnostic de pannes. Parmi les familles de défauts qu’elle recense, l’étude « An Intelligent Micromachine Perception System for Elevator Fault Diagnosis » distingue les défauts du mécanisme de porte, de la traction et du guidage."
+    },
+    {
+      "heading": "Adhérence et glissement des câbles",
+      "refs": [
+        "source-8ac8e189ab374bdebeac8149"
+      ],
+      "text": "Les câbles reposent dans des gorges creusées à la périphérie de la poulie. De chaque côté, ils sont tendus différemment, selon le poids de la cabine et de ses occupants et selon celui du contrepoids. L’équation d’Euler-Eytelwein, utilisée dans une étude publiée en 2025 dans Scientific Reports, relie ces deux tensions au coefficient de frottement et à l’angle d’enroulement, c’est-à-dire à la portion de poulie que les câbles entourent.\n\nCette étude distingue deux situations. Dans la première, une partie seulement du contact glisse : les câbles se décalent très lentement vers le côté le plus chargé, que la cabine monte ou descende. Ce glissement élastique n’empêche pas la poulie de les entraîner. Dans la seconde, il ne reste plus de zone sans glissement et les câbles patinent sur la poulie.\n\nLes auteurs ont aussi calculé la distance sur laquelle la cabine continue de glisser lors d’un arrêt. Dans leur modèle, elle diminue quand l’angle d’enroulement ou la masse de la cabine augmente, et elle s’allonge quand l’angle de la gorge augmente. Ces tendances valent pour les conditions modélisées et ne fournissent pas une distance d’arrêt applicable à tout ascenseur."
+    },
+    {
+      "heading": "Arrêt d’urgence et vitesse excessive",
+      "refs": [
+        "source-8ac8e189ab374bdebeac8149",
+        "source-c322e87faae0d3ab9d35082a",
+        "source-91d693d8e1bb6012ab4035e9",
+        "source-2954985f3e8f00f54a808d8c"
+      ],
+      "text": "Une panne de courant ou l’ouverture du circuit électrique de sécurité pendant un trajet déclenche un freinage d’urgence. L’étude publiée en 2025 dans Scientific Reports indique un temps de réponse du frein d’environ 200 ms avant que celui-ci commence à arrêter la poulie. Elle distingue deux façons d’immobiliser la cabine. L’action indirecte passe par le frein de la machine, qui arrête la poulie, puis par l’adhérence des câbles. L’action directe utilise un serre-câbles, qui pince les câbles eux-mêmes. Ces moyens servent aussi lorsque la cabine monte trop vite ou se déplace de façon intempestive.\n\nCes deux méthodes agissent par l’intermédiaire des câbles. Un autre principe consiste à retenir la cabine sur ses rails de guidage. Selon la notice d’Encyclopedia.com, l’inventeur américain Elisha Otis a conçu en 1853 un appareil dont le ressort se coinçait dans les rails dès que le câble n’était plus tendu. La même notice décrit le limiteur de vitesse des ascenseurs modernes comme un perfectionnement de ce dispositif : des masses s’écartent sous l’effet de la force centrifuge lorsque la cabine dépasse une vitesse fixée.\n\nL’écartement des masses ne suffit pas à arrêter la cabine : il déclenche d’autres organes. Un document technique de la Mine Safety and Health Administration, l’administration américaine chargée de la sécurité des mines, décrit cet enchaînement pour les ascenseurs de mine. Le limiteur est entraîné par son propre câble, attaché à la cabine. Si celle-ci descend trop vite, il fait d’abord couper l’alimentation du moteur et serrer le frein, généralement à 115 % de la vitesse normale. Vers 125 %, ses mâchoires serrent le câble du limiteur. Ce câble, une fois retenu, fait remonter des coins montés sur la cabine, qui viennent se bloquer contre les rails et empêchent la cabine de continuer à descendre. Le système est notamment prévu pour le cas où les câbles qui portent la cabine se rompent. L’article « Ascenseur » de Wikipédia nomme « parachute » ce frein placé sur la cabine, qui saisit les rails.\n\nCes seuils, donnés pour des ascenseurs de mine, ne valent pas nécessairement pour tous les appareils. Cette description n’indique pas non plus la distance nécessaire pour arrêter la cabine sur ses rails."
+    },
+    {
+      "heading": "Portes et commande automatique",
+      "refs": [
+        "source-c322e87faae0d3ab9d35082a"
+      ],
+      "text": "La notice d’Encyclopedia.com, qui mentionne la situation du secteur en 2006, présente la séparation entre portes extérieures, du côté des paliers, et portes intérieures, du côté de la cabine, comme un élément essentiel de sécurité. Elle indique que la plupart des portes ont des détecteurs électriques qui les rouvrent si quelque chose se trouve entre elles. La plupart des cabines disposent aussi d’un téléphone, d’un bouton d’alarme et d’un éclairage de secours.\n\nToujours selon cette notice, le principe du déplacement a peu changé, alors que la commande a été profondément transformée. Des microprocesseurs ont progressivement remplacé les anciens systèmes électromécaniques. L’ascenseur peut être programmé pour assurer un service rapide avec un nombre réduit de cabines. Il peut également évaluer le poids transporté et, lorsque la cabine est pleine, ne plus répondre aux appels des paliers. Une cabine peut donc passer devant un étage sans s’y arrêter alors qu’elle fonctionne normalement. Ces fonctions dépendent de l’équipement et de la programmation de chaque installation."
+    },
+    {
+      "heading": "Contrôle technique en France",
+      "refs": [
+        "source-50fa424fc5ade8f5d5a6868c"
+      ],
+      "text": "En France, l’Agence nationale pour l’information sur le logement (ANIL) explique, dans une analyse des règles issues des textes de 2012, que le propriétaire d’un ascenseur doit faire réaliser un contrôle technique tous les cinq ans. Ce contrôle vérifie que les dispositifs de sécurité sont présents et en bon état. Il sert aussi à repérer les défauts dangereux pour les personnes ou nuisibles au fonctionnement. La réglementation présentée vise les appareils qui desservent de manière permanente les bâtiments à une vitesse supérieure à 0,15 m/s ; elle exclut les appareils de chantier.\n\nLe contrôle ne se confond pas avec l’entretien. Il est confié à une personne ou à un organisme habilité, choisi par le propriétaire. Le contrat qu’ils concluent fixe les conditions dans lesquelles l’entreprise d’entretien accompagne le contrôleur. L’intervention de cette entreprise pendant le contrôle doit aussi être assurée, comme le prévoit le contrat d’entretien. Un rapport est remis au propriétaire. Toute personne ayant un titre d’occupation dans l’immeuble, par exemple un locataire, a le droit de le consulter.\n\nCette analyse décrit le droit français à une période donnée et ne vaut pas pour les autres pays. Ces obligations ne permettent pas, à elles seules, de chiffrer le risque d’accident pour un passager."
+    },
+    {
+      "heading": "Origines et essor",
+      "refs": [
+        "source-c322e87faae0d3ab9d35082a"
+      ],
+      "text": "L’ascenseur est plus ancien que son moteur électrique. La notice d’Encyclopedia.com rappelle que la vapeur servait déjà à actionner des appareils de levage vers 1800 et que plusieurs usines européennes utilisaient des ascenseurs hydrauliques en 1830. Dans ces derniers, un piston poussait la cabine : le procédé était sûr, mais lent et limité en hauteur. Suspendre la cabine à un câble permettait d’aller plus vite, au prix d’un risque de rupture auquel répondait le dispositif d’Otis. Toujours selon la notice, celui-ci installa en 1857, dans un grand magasin de New York, le premier ascenseur commercial pour passagers.\n\nLa même source attribue à l’Allemand Werner von Siemens le premier ascenseur électrique, construit en 1880, et situe à New York, en 1889, le premier ascenseur électrique commercial pour passagers. Elle ne dit pas comment ces deux appareils étaient entraînés : ces dates marquent l’arrivée de l’électricité, pas nécessairement celle de la poulie à adhérence. La notice date de 1904 l’apparition de la machine sans réducteur, qui a permis des vitesses plus élevées.\n\nCes progrès ont accompagné la construction en hauteur. D’après la notice, les grands immeubles urbains ne dépassaient guère cinq ou six étages avant l’ascenseur, car leurs occupants devaient monter à pied. L’ascenseur était prêt à desservir les bâtiments à ossature de fer apparus dans les années 1880."
     }
   ],
   "slug": "article-2779ba04709ff2f58da3665d",
@@ -189,6 +229,81 @@
       },
       "title": "An Intelligent Micromachine Perception System for Elevator Fault Diagnosis · PMC13118304 · 2026-12-26 · 1286ce9d2f1034d86d874aa57dfd0325d5410dd14bc12b273b18beed7a500be4",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13118304.1/PMC13118304.1.xml"
+    },
+    {
+      "edition": "PMC12103496 · 2026-12-27 · 2fed26b41845cdd403cee6118e3ad36746cdcc23ca060318508e76cdc43bdf59",
+      "id": "source-8ac8e189ab374bdebeac8149",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12103496.1/PMC12103496.1.xml",
+      "policy": {
+        "attribution": "Analysis of motion characteristics and dynamic modeling of traction machine brakes stopping car · PMC12103496 · 2026-12-27 · 2fed26b41845cdd403cee6118e3ad36746cdcc23ca060318508e76cdc43bdf59",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Analysis of motion characteristics and dynamic modeling of traction machine brakes stopping car · PMC12103496 · 2026-12-27 · 2fed26b41845cdd403cee6118e3ad36746cdcc23ca060318508e76cdc43bdf59",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12103496.1/PMC12103496.1.xml"
+    },
+    {
+      "edition": "web-9e966b201ad1b675 · 2026-12-27 · 4f78bff502a6940ceee09aae0395ba9d7c5f1f177afb09ffc2756debcfaaefa0",
+      "id": "source-c322e87faae0d3ab9d35082a",
+      "locator": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/elevator",
+      "policy": {
+        "attribution": "Elevator | Encyclopedia.com · web-9e966b201ad1b675 · 2026-12-27 · 4f78bff502a6940ceee09aae0395ba9d7c5f1f177afb09ffc2756debcfaaefa0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Elevator | Encyclopedia.com · web-9e966b201ad1b675 · 2026-12-27 · 4f78bff502a6940ceee09aae0395ba9d7c5f1f177afb09ffc2756debcfaaefa0",
+      "url": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/elevator"
+    },
+    {
+      "edition": "web-985a5d203db91791 · 2026-12-27 · dba7ed017e356a7c6758f2f5732ebad7d6b9609fb677495bf0316daedc0b4fb1",
+      "id": "source-91d693d8e1bb6012ab4035e9",
+      "locator": "https://arlweb.msha.gov/s&hinfo/paper7.htm",
+      "policy": {
+        "attribution": "Mine Safety and Health Administration (MSHA) - Safety and Health Information -Safe Electrical Design of Mine Elevator Control Systems · web-985a5d203db91791 · 2026-12-27 · dba7ed017e356a7c6758f2f5732ebad7d6b9609fb677495bf0316daedc0b4fb1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mine Safety and Health Administration (MSHA) - Safety and Health Information -Safe Electrical Design of Mine Elevator Control Systems · web-985a5d203db91791 · 2026-12-27 · dba7ed017e356a7c6758f2f5732ebad7d6b9609fb677495bf0316daedc0b4fb1",
+      "url": "https://arlweb.msha.gov/s&hinfo/paper7.htm"
+    },
+    {
+      "edition": "web-ad17133e20ab2016 · 2026-12-27 · 5f8781e1a3b7fc725812c15a21fdd6f2aafc818143b5be47e43cac6931cd8d59",
+      "id": "source-2954985f3e8f00f54a808d8c",
+      "locator": "https://fr.wikipedia.org/wiki/Ascenseur",
+      "policy": {
+        "attribution": "Ascenseur — Wikipédia · web-ad17133e20ab2016 · 2026-12-27 · 5f8781e1a3b7fc725812c15a21fdd6f2aafc818143b5be47e43cac6931cd8d59",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ascenseur — Wikipédia · web-ad17133e20ab2016 · 2026-12-27 · 5f8781e1a3b7fc725812c15a21fdd6f2aafc818143b5be47e43cac6931cd8d59",
+      "url": "https://fr.wikipedia.org/wiki/Ascenseur"
+    },
+    {
+      "edition": "web-04cd8f1972984d92 · 2026-12-27 · a3bdd5bd4184b204aa0bbbfe782dc0558225f5ddf788fda9ff823cb6393e8578",
+      "id": "source-50fa424fc5ade8f5d5a6868c",
+      "locator": "https://www.anil.org/documentation-experte/analyses-juridiques-jurisprudence/analyses-juridiques/analyses-juridiques-2004/securite-entretien-et-controle-technique-des-ascenseurs",
+      "policy": {
+        "attribution": "Sécurité, entretien et contrôle technique des ascenseurs - ANIL · web-04cd8f1972984d92 · 2026-12-27 · a3bdd5bd4184b204aa0bbbfe782dc0558225f5ddf788fda9ff823cb6393e8578",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sécurité, entretien et contrôle technique des ascenseurs - ANIL · web-04cd8f1972984d92 · 2026-12-27 · a3bdd5bd4184b204aa0bbbfe782dc0558225f5ddf788fda9ff823cb6393e8578",
+      "url": "https://www.anil.org/documentation-experte/analyses-juridiques-jurisprudence/analyses-juridiques/analyses-juridiques-2004/securite-entretien-et-controle-technique-des-ascenseurs"
     }
   ],
   "title": "Ascenseur électrique à traction",
