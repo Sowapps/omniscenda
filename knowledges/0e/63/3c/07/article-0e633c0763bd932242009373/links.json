@@ -1,0 +1,54 @@
+{
+  "texts": {
+    "c231f6e9e5a1faf868ecfe5f2ba6500d5396475dbe3493a575127ff60790703e": [
+      [
+        255,
+        263,
+        "article-91f9e39064e22793cb226e1b"
+      ],
+      [
+        594,
+        606,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "ddc8b6f723c47fb6eda39c87dd8f58f7fa15c7f692b2ad4025b0176b6f24bd01": [
+      [
+        444,
+        452,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ],
+    "701850341d6a8fc5f0af997dd76f020695151d36cf56aa459703ad00623e13ba": [
+      [
+        67,
+        78,
+        "article-cb52dbca93a835f612f22938"
+      ]
+    ]
+  },
+  "refused": {
+    "c231f6e9e5a1faf868ecfe5f2ba6500d5396475dbe3493a575127ff60790703e": [
+      [
+        21,
+        33,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "701850341d6a8fc5f0af997dd76f020695151d36cf56aa459703ad00623e13ba": [
+      [
+        572,
+        578,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Justification épistémique",
+    "proper": false,
+    "forms": [
+      "Justification épistémique",
+      "Justifications épistémiques"
+    ]
+  }
+}
