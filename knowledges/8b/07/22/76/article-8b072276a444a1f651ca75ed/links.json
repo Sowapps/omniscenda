@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "44382eb050a80a431a534ed89b590669883c000f2a1b8baae1b7bae0fd4f0f69": [
+      [
+        400,
+        403,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        593,
+        601,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "fbd944c5a3cb29733d2f69c38f5b5a7aade07bd502e2045308f8750602deec10": [
+      [
+        1255,
+        1258,
+        "article-94afaefe8f75174da4a7caf2"
+      ]
+    ],
+    "f8f80a4ffa7f5be6c6072cc3eb8dd2da3bae0e9f889bc38bc924990009d78dec": [
+      [
+        627,
+        650,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Dodo",
+    "proper": false,
+    "forms": [
+      "Dodo",
+      "dodos",
+      "Raphus cucullatus",
+      "dronte de Maurice",
+      "dronte"
+    ]
+  }
+}

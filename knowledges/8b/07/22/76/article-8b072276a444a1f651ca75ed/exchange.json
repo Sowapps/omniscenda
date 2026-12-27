@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le dodo est une espèce d'oiseau incapable de voler, endémique de l'île Maurice et éteinte au XVIIe siècle, étudiée en zoologie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/especes-disparues",
+  "alias": "dodo",
+  "filename": "article-8b072276a444a1f651ca75ed.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "21668dc465e9a9cc373086d0dc86adeefc338943377bd01c7c4e7f7f0078b43a",
+    "layout.json": "39b877d5567fd47c5d4ce5e75ba12de3f5d2a851a442934baeefc197d80a4e47",
+    "links.json": "75b6c04506cd1db116b5e30531c7ca1850885fa3c5bbae01a419873b6c4e6148",
+    "record.json": "4dbb62662ff4ed1fca975d0623d71b098c14ea8d3e4c55fb0dbde4296c359655"
+  }
+}
