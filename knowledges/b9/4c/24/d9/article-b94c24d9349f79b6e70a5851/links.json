@@ -1,0 +1,58 @@
+{
+  "texts": {
+    "12f69ccd1e5e2465b25727c0f8fff269a20dd4fb45c870260e534f52554681eb": [
+      [
+        75,
+        83,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        820,
+        830,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "6db27b63a927bcb643a54cb6521a69f1fe077fd3efba03bd2cc91cfc0d0bb40a": [
+      [
+        303,
+        317,
+        "article-487d8733af44692245f15270"
+      ],
+      [
+        928,
+        935,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "cb731581ab73e5f62a32c1902d94b19841bf2e894de9da2d961d51edf97758a6": [
+      [
+        192,
+        197,
+        "article-70b8e4dfc05d48ada6aa7d28"
+      ]
+    ],
+    "3233c04a124eb49a7fa547a9a1a2d99bdf8cdde9933ee1a9cf241dc5683d47f4": [
+      [
+        179,
+        182,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "d15592122805ca91f23830d895815038df8a5667953cd1a6853141bf4c4c2d0c": [
+      [
+        924,
+        935,
+        "article-cb52dbca93a835f612f22938"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Respiration cellulaire",
+    "proper": false,
+    "forms": [
+      "Respiration cellulaire"
+    ]
+  }
+}
