@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Gorges calcaires creusées par le fleuve Hérault en amont de Saint-Guilhem-le-Désert, site naturel du département de l'Hérault, dans le sud de la France.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/paysages",
+  "alias": "gorges-de-l-herault",
+  "filename": "article-a0ee5a716a1e538a97a78dc4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8ec5e8be814169c6cce4d51f9303cab506fd4c3a07f69f94b0fbd70d3b28d75a",
+    "layout.json": "ff0663b1f44289c2e3d187b932a1e26f277fd909c85b84a167951ac80716fdeb",
+    "links.json": "3724018940141d87b5c875b1b6d31d8277d3e9ffb82d19da44b5331af5458e17",
+    "record.json": "4b94e0caac1e4f9fdbdb45a97673eed152e5f8965206434b51b8d1e3392b9f42"
+  }
+}
