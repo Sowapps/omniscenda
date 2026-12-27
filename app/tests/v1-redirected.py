@@ -100,7 +100,14 @@ class Redirected(unittest.TestCase):
         with self.assertRaisesRegex(Problem, "Distinct original publications"):
             research.evidence_package([event], turn, [])  # Identity accepted. Only the empty fixture is refused.
         # Read again from memory, it was not asked again. The first record speaks for the same bytes only.
-        self.assertEqual((again["cached"], "attempts" in again), (True, False))
+        self.assertEqual((again["cached"], again["attempts"]), (True, event["attempts"]))
+        # A reader opened it first. The author who reads it from the same library holds the proof too.
+        author, other = self.desk()
+        other.library = desk.library
+        self.read(other, first)
+        with self.assertRaisesRegex(Problem, "Distinct original publications"):
+            research.evidence_package(author.state["agentActions"], dict(answerDigest="x", reply=dict(lead=dict(references=[]), sections=[], sources=[])), [])
+        again = {name:value for name, value in again.items() if name != "attempts"}  # As texts of an earlier version were recorded.
         with self.assertRaisesRegex(Problem, "Distinct original publications"):
             research.evidence_package([event, again], turn, [])
         for events in ([again], [again, event], [event, dict(again, sha256=digest("page 13"))], [event, dict(again, cached=False)], [event, dict(again, address="https://other.example.net/20")]):

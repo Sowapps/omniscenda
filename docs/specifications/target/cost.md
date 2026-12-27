@@ -31,7 +31,7 @@ The separate research was rejected: it lowered the count and not the weight. Mor
 - A reader writes a complete request and a short judgment of what is in order. It checks as before.
 - The writer is told the defects that readers name most. This never blocks a text.
 - Fewer bytes of each page are sent, because every exchange sends them again.
-- A page read again from memory keeps the move that OS noted at its first reading, for the same bytes only.
+- A page read again from memory keeps the move that OS noted at its first reading, by any role, for the same bytes only.
 
 ## Guarantees
 

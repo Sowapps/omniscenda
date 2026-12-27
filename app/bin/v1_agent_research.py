@@ -74,6 +74,7 @@ class Library:
         self.silent = {}  # Sites that did not answer during this run, with the reason.
         self.strikes = Counter()
         self.insisted = set()
+        self.moves = {}  # How a page was reached at another address than the one asked, as noted when it was opened.
 
     def observe(self, host, errors, patience=1):
         """Leave a silent site alone, at once when it asks to slow down."""
@@ -352,6 +353,8 @@ class ResearchDesk:
             event["attempts"] = self.library.failed[key]
             return None
         page = self.fetch(key, event)
+        if page and "attempts" not in event and key in self.library.moves:
+            event["attempts"] = self.library.moves[key]  # Opened before in this run, by any role. Its move was noted then.
         if page:
             self.library.pages[key] = page
         else:
@@ -382,6 +385,8 @@ class ResearchDesk:
                 page.update(bibliography=dict(key=key), license=[],
                             title=(page.get("title") or host)[:500])
                 self.documents[key] = page
+                if len(event["attempts"]) > 1:
+                    self.library.moves[key] = event["attempts"]
             return self.documents.get(key)
         if key not in self.documents:
             event["attempts"] = []
