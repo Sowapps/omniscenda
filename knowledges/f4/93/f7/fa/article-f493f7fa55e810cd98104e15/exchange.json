@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Agent infectieux microscopique étudié en biologie, formé d'un acide nucléique et de protéines, qui ne se multiplie que dans une cellule hôte.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "virus",
+  "filename": "article-f493f7fa55e810cd98104e15.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5c819298e4ab16bdb75b524a0c84aac92f281a05b3c17322b0f29c79f771962d",
+    "layout.json": "dd403c1e1b16e1e73a5ac274393889a89db7eb1a7f110a196cc6d6e90574b29e",
+    "links.json": "51067f4e650a77a9356eb057b478515e86f0884637b5510c24caa38c3ba5f2f6",
+    "record.json": "a140eaec2df6dc3458e52a8dd4fb266d25231c7f906825178c4ec5a3cd2524cb"
+  }
+}
