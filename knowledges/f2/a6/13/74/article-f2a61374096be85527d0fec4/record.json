@@ -1,0 +1,258 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f2a61374096be85527d0fec4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "C est un langage de programmation généraliste créé en 1972 par Dennis Ritchie aux laboratoires Bell, aux États-Unis, et étroitement lié aux débuts du système d'exploitation Unix. Il est impératif et procédural : un programme y décrit une suite d'actions, réparties en fonctions. Conçu pour être compilé, c'est-à-dire traduit en instructions exécutables par le processeur, il donne un accès assez direct à la mémoire tout en permettant d'écrire des programmes transposables d'une machine à l'autre. Il sert notamment à réaliser des noyaux de systèmes d'exploitation, des pilotes de périphériques et des logiciels embarqués, sur des machines allant du microcontrôleur au supercalculateur. Normalisé depuis 1989, il a influencé de nombreux langages. Cette proximité avec la machine a une contrepartie : la gestion de la mémoire repose en grande partie sur le programmeur, ce qui expose à des erreurs parfois difficiles à repérer.",
+  "leadRefs": [
+    "source-b723024a710e0d93593223fe",
+    "source-a8e4951c854f054701d1af74"
+  ],
+  "policy": {
+    "attribution": "C (langage)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un langage proche de la machine",
+      "refs": [
+        "source-a8e4951c854f054701d1af74",
+        "source-b723024a710e0d93593223fe"
+      ],
+      "text": "Dans le récit qu'il a consacré à l'histoire du langage, Dennis Ritchie range C dans la famille procédurale illustrée par Fortran et Algol 60. Il le dit orienté vers la programmation système, c'est-à-dire l'écriture des logiciels qui font fonctionner l'ordinateur lui-même, de petite taille et facile à traduire par des compilateurs simples. Selon lui, C est « proche de la machine » parce que ses notions de base correspondent aux types de données et aux opérations que fournissent les ordinateurs courants. Elles restent pourtant assez abstraites pour qu'un programme écrit avec soin puisse passer d'une machine à une autre.\n\nCette portabilité n'est pas automatique. Un programme conforme à la norme et rédigé dans ce but peut être compilé pour des plateformes très diverses avec peu de modifications. Un programme qui dépend des particularités d'un matériel ou d'un compilateur n'offre pas la même garantie.\n\nLe noyau du langage est volontairement réduit. Les entrées et sorties, le traitement des chaînes de caractères ou les fonctions mathématiques n'en font pas partie : ils sont confiés à des bibliothèques, des ensembles de fonctions déjà écrites que le programme appelle."
+    },
+    {
+      "heading": "Types, tableaux et pointeurs",
+      "refs": [
+        "source-b723024a710e0d93593223fe",
+        "source-a8e4951c854f054701d1af74"
+      ],
+      "text": "Le typage de C est statique : la nature des données, par exemple entier ou caractère, est fixée dans le texte du programme. Il est aussi peu strict, car le langage convertit implicitement certaines valeurs d'un type à l'autre. Le programmeur peut définir ses propres types. Une structure regroupe des données liées, une union fait partager le même emplacement de mémoire à plusieurs types, et une énumération donne des noms à des valeurs entières. Il n'existe pas de type spécial pour le texte : une chaîne est une suite de caractères terminée par un caractère nul.\n\nLe pointeur est une notion centrale. C'est une valeur qui désigne l'emplacement d'une autre donnée en mémoire. Si p est un pointeur, l'écriture *p désigne le contenu de l'emplacement visé, que l'on peut lire ou modifier. Cette notation vient du langage B, ancêtre direct de C.\n\nTableaux et pointeurs sont étroitement liés. Lorsqu'un tableau apparaît dans une expression, sa valeur est convertie en pointeur vers son premier élément. Ce lien est, avec la forme des déclarations, qui imite celle des expressions, l'un des deux traits que Ritchie juge les plus caractéristiques de C. Il reconnaît qu'ils comptent aussi parmi les plus critiqués et qu'ils gênent souvent les débutants."
+    },
+    {
+      "heading": "Du texte source au programme",
+      "refs": [
+        "source-b723024a710e0d93593223fe",
+        "source-a00622bc73220968810410d6"
+      ],
+      "text": "Le texte écrit par le programmeur, ou code source, peut être réparti en plusieurs fichiers traités séparément. Un préprocesseur y remplace des abréviations appelées macros, insère le contenu d'autres fichiers et retient ou écarte certaines parties selon des conditions. Ses conventions diffèrent de celles du reste du langage. Le compilateur traduit le code en instructions pour la machine visée.\n\nLe programme s'appuie ensuite sur la bibliothèque standard, qui couvre les entrées et sorties, l'allocation de mémoire, les mathématiques, les chaînes de caractères et les valeurs de temps. Des fichiers d'en-tête, comme stdio.h pour les entrées et sorties, décrivent la manière d'appeler ces fonctions. Les compilateurs destinés à des environnements limités, tels que les systèmes embarqués, peuvent n'en fournir qu'une partie.\n\nLe compilateur gère lui-même l'espace d'une partie des données. Lorsque la taille nécessaire n'est connue qu'à l'exécution, le programme peut réserver un bloc de mémoire avec la fonction malloc. Il doit alors le libérer explicitement quand il n'en a plus besoin."
+    },
+    {
+      "heading": "Naissance aux laboratoires Bell",
+      "refs": [
+        "source-a8e4951c854f054701d1af74",
+        "source-b723024a710e0d93593223fe"
+      ],
+      "text": "C descend de deux langages, BCPL puis B. Ken Thompson, l'un des créateurs d'Unix, a conçu B comme une version très resserrée de BCPL afin de disposer d'un langage de programmation système. Ces deux langages ne connaissaient qu'un seul type de donnée, le mot, une suite de bits de longueur fixe. Les pointeurs y étaient des numéros de mots, qu'il fallait convertir à chaque usage en adresses d'octets, celles qu'attendait le matériel.\n\nRitchie a d'abord ajouté à B des types, dont int pour les entiers et char pour les caractères, dans une version éphémère nommée NB. Il a ensuite voulu introduire les structures, ce qui l'a conduit à revoir le traitement des tableaux. Il présente la règle de conversion des tableaux en pointeurs comme l'étape décisive entre BCPL, sans types, et C, qui en possède.\n\nLes dates citées varient selon ce que l'on compte. Ritchie situe la formation du langage entre 1969 et 1973, en parallèle avec celle d'Unix, et sa période la plus créative en 1972, année souvent retenue pour sa création. L'essentiel du C moderne était en place au début de 1973. Durant l'été, le noyau d'Unix pour l'ordinateur PDP-11, jusque-là en langage assembleur, a été réécrit en C. Ce n'était pas le premier noyau écrit autrement qu'en assembleur : Multics, en PL/I, et le système MCP de Burroughs, en ALGOL, l'avaient précédé."
+    },
+    {
+      "heading": "Diffusion hors d'Unix",
+      "refs": [
+        "source-a00622bc73220968810410d6",
+        "source-b723024a710e0d93593223fe"
+      ],
+      "text": "En 1978, Brian Kernighan et Dennis Ritchie publient The C Programming Language, souvent désigné par les initiales K&R. Kernighan en a rédigé presque tous les exposés, Ritchie le manuel de référence. L'ouvrage a servi de référence pendant plus de dix ans, jusqu'à l'adoption d'une norme officielle.\n\nLe langage a continué d'évoluer entre 1973 et 1980, avec notamment les entiers non signés, les unions et les énumérations. À la même époque, Steve Johnson a mis au point pcc, un compilateur pensé pour être facilement adapté à de nouvelles machines. L'équipe a porté Unix sur l'Interdata 8/32, puis d'autres chercheurs l'ont porté sur le VAX 11/780, un ordinateur bien plus répandu. D'après Ritchie, c'est après la démonstration de cette portabilité qu'Unix a vraiment pris son essor, et C s'est diffusé avec lui.\n\nJusqu'au début des années 1980, le langage est resté presque exclusivement associé à Unix, même si des compilateurs existaient déjà pour d'autres systèmes. Son usage s'est ensuite élargi au cours de la décennie."
+    },
+    {
+      "heading": "Une norme internationale révisée",
+      "refs": [
+        "source-b723024a710e0d93593223fe",
+        "source-a00622bc73220968810410d6",
+        "source-e3c02d801f194c3d95e75bf5",
+        "source-d0ecf286056ab6af5837ca7a",
+        "source-9b19b7a98365f612b779639b",
+        "source-8a1e6a76d94a79ba6fe9d5ff"
+      ],
+      "text": "En 1983, l'ANSI, l'organisme américain de normalisation, crée le comité X3J11 pour établir une définition précise du langage. La norme est ratifiée en 1989, d'où le nom de C89. L'Organisation internationale de normalisation, l'ISO, l'adopte en 1990 avec des changements de présentation : C89 et C90 désignent donc le même langage. Selon Ritchie, le comité a surtout codifié l'existant. Les changements les plus importants ont porté sur le préprocesseur et sur la bibliothèque, désormais décrite en détail.\n\nUn amendement de 1995 a étendu la prise en charge des jeux de caractères internationaux. L'édition de 1999, dite C99, a notamment admis une forme de tableaux dont la longueur est fixée à l'exécution. La version C11, publiée en décembre 2011, a surtout normalisé des possibilités déjà offertes par les compilateurs courants. Elle décrit aussi en détail les règles d'accès à la mémoire lorsque plusieurs parties d'un programme s'exécutent en parallèle. Elle rend en outre facultatives certaines possibilités, dont les tableaux de longueur variable admis par C99. C17, publiée en 2018, corrige et clarifie C11 sans ajouter de fonctionnalité.\n\nLa norme en vigueur, C23, porte la référence ISO/IEC 9899:2024 et a été publiée le 31 octobre 2024. Les noms C17 et C23 ne correspondent pas à l'année de publication : ils reprennent une valeur inscrite dans la norme avant son adoption finale. La maintenance du texte revient au groupe de travail international WG14. Une nouvelle norme n'entraîne pas la mise à jour immédiate des programmes ni des compilateurs, et plusieurs versions du langage coexistent dans la pratique."
+    },
+    {
+      "heading": "Usages et descendance",
+      "refs": [
+        "source-b723024a710e0d93593223fe",
+        "source-8a1e6a76d94a79ba6fe9d5ff",
+        "source-1c99ccc86ff5dba51f690b7a"
+      ],
+      "text": "C reste employé pour les noyaux de systèmes d'exploitation, les pilotes, qui commandent les périphériques, et les protocoles de communication. Son code compilé demande peu de services à la plateforme qui l'exécute, ce qui convient aussi aux systèmes embarqués, ces ordinateurs intégrés à des appareils. En revanche, sa part dans les logiciels d'application diminue.\n\nLe noyau Linux en est un exemple majeur. Sa documentation officielle indique qu'il est écrit en C et généralement compilé avec gcc dans un dialecte de C11 propre au projet GNU. Ce dialecte ajoute au langage normalisé de nombreuses extensions, dont beaucoup sont couramment utilisées dans le noyau. Celui-ci accepte également du code en Rust, un langage plus récent, sous une option de configuration.\n\nL'influence de C dépasse ses propres programmes. C++, C#, Java, JavaScript, Go, PHP, Python et Rust, entre autres, lui ont emprunté certains aspects. Cette parenté ne les rend pas équivalents : leurs systèmes de types et leur manière d'organiser les grands programmes peuvent être très différents. C++ est le cas le plus proche, puisqu'il englobe approximativement C."
+    },
+    {
+      "heading": "Rapidité et consommation d'énergie",
+      "refs": [
+        "source-1c99ccc86ff5dba51f690b7a"
+      ],
+      "text": "Des études très remarquées ont associé certains langages de programmation à une consommation d'énergie plus ou moins élevée. Une prépublication diffusée sur arXiv, « It's Not Easy Being Green », reprend les résultats d'une équipe menée par Pereira, qui avait comparé 27 langages sur de petits programmes de test. Si l'on fixe à 1,00 le temps d'exécution et l'énergie consommée en C, Python y atteint 71,90 pour le temps et 75,88 pour l'énergie.\n\nLes auteurs de la prépublication contestent toutefois l'interprétation de ces classements. Le même tableau présente C++ comme 56 % plus lent que C, alors que les deux langages partagent compilateur et optimisations. Ils expliquent les anomalies relevées par la façon dont chaque programme de test est écrit, par le nombre de cœurs du processeur utilisés ou par la mise en œuvre du langage. Selon leurs propres mesures, le choix du langage n'a pas d'effet notable sur l'énergie au-delà du temps d'exécution.\n\nCes chiffres décrivent donc des programmes de test précis. Ils ne permettent pas d'affirmer que tout logiciel écrit en C sera plus rapide ou plus économe qu'un autre."
+    },
+    {
+      "heading": "Erreurs de mémoire et sécurité",
+      "refs": [
+        "source-b723024a710e0d93593223fe",
+        "source-1c99ccc86ff5dba51f690b7a",
+        "source-67dfa2620456b9537b48b98a",
+        "source-1015af2c1f69a6a23ba38d52"
+      ],
+      "text": "Les accès aux tableaux ne sont généralement pas contrôlés. Un programme peut donc lire ou écrire au-delà de la zone prévue. Il peut en résulter des données altérées, un accès interdit, un arrêt du programme ou un débordement de tampon, c'est-à-dire une écriture qui déborde sur la mémoire voisine. Un tel accès hors limites relève de ce que l'on appelle un comportement indéfini : le langage ne garantit alors aucun résultat, et le compilateur n'est pas tenu de signaler l'erreur.\n\nLa mémoire réservée pendant l'exécution pose d'autres difficultés. Si le programme perd le seul pointeur vers un bloc avant de l'avoir libéré, cet espace n'est plus récupérable : c'est une fuite de mémoire. S'il utilise un bloc déjà libéré, le résultat devient imprévisible. Les symptômes apparaissent souvent loin de l'instruction fautive, ce qui complique le diagnostic.\n\nCertaines de ces erreurs peuvent aussi constituer des failles de sécurité. Le projet Chromium, dont est issu le navigateur Chrome, indique qu'environ 70 % de ses failles graves sont des problèmes de sûreté de la mémoire, c'est-à-dire des erreurs de manipulation de pointeurs en C ou en C++. La moitié d'entre elles tiennent à l'utilisation d'un bloc déjà libéré. Ce résultat repose sur 912 failles de gravité élevée ou critique recensées depuis 2015. Il réunit les deux langages et ne vaut que pour ce projet : la part propre aux logiciels écrits en C n'est pas chiffrée ici.\n\nDes outils extérieurs à la norme, dont des options de certains compilateurs, réduisent ces risques : contrôle des limites de tableaux, détection des débordements, suivi de la mémoire ou ramasse-miettes, un mécanisme qui récupère automatiquement la mémoire inutilisée. D'autres langages, comme Rust, offrent des garanties de sûreté dont C et C++ sont dépourvus."
+    }
+  ],
+  "slug": "article-f2a61374096be85527d0fec4",
+  "sources": [
+    {
+      "edition": "web-9272e343ea449060 · 2026-12-27 · 71d4951d747b60a826043f6e724a7a2339a2d88bb629ae7875705abff31b4292",
+      "id": "source-b723024a710e0d93593223fe",
+      "locator": "https://en.wikipedia.org/wiki/C_(programming_language)",
+      "policy": {
+        "attribution": "C (programming language) - Wikipedia · web-9272e343ea449060 · 2026-12-27 · 71d4951d747b60a826043f6e724a7a2339a2d88bb629ae7875705abff31b4292",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "C (programming language) - Wikipedia · web-9272e343ea449060 · 2026-12-27 · 71d4951d747b60a826043f6e724a7a2339a2d88bb629ae7875705abff31b4292",
+      "url": ""
+    },
+    {
+      "edition": "web-f3e7912a84ddeaa1 · 2026-12-27 · 314872b3e5c6aeb0f46e47b0c11775f4e1cafc2a8eec10bc6dbaa47c13fcaca6",
+      "id": "source-a8e4951c854f054701d1af74",
+      "locator": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html",
+      "policy": {
+        "attribution": "Chistory · web-f3e7912a84ddeaa1 · 2026-12-27 · 314872b3e5c6aeb0f46e47b0c11775f4e1cafc2a8eec10bc6dbaa47c13fcaca6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chistory · web-f3e7912a84ddeaa1 · 2026-12-27 · 314872b3e5c6aeb0f46e47b0c11775f4e1cafc2a8eec10bc6dbaa47c13fcaca6",
+      "url": ""
+    },
+    {
+      "edition": "web-7693adb8c893f815 · 2026-12-27 · b2b1579c3ee71a0690c49fe0cf69d7ab3fc8174c814207260ca98ceb39f2a99d",
+      "id": "source-a00622bc73220968810410d6",
+      "locator": "https://csapp.cs.cmu.edu/2e/docs/chistory.html",
+      "policy": {
+        "attribution": "Chistory · web-7693adb8c893f815 · 2026-12-27 · b2b1579c3ee71a0690c49fe0cf69d7ab3fc8174c814207260ca98ceb39f2a99d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chistory · web-7693adb8c893f815 · 2026-12-27 · b2b1579c3ee71a0690c49fe0cf69d7ab3fc8174c814207260ca98ceb39f2a99d",
+      "url": ""
+    },
+    {
+      "edition": "web-7a166c4cb25260f1 · 2026-12-27 · 8af59e124682980ca5c08afc2644fb86490ff11803aa38cdb9ffb6122e1d3940",
+      "id": "source-e3c02d801f194c3d95e75bf5",
+      "locator": "https://en.wikipedia.org/wiki/C11_(C_standard_revision)",
+      "policy": {
+        "attribution": "C11 (C standard revision) - Wikipedia · web-7a166c4cb25260f1 · 2026-12-27 · 8af59e124682980ca5c08afc2644fb86490ff11803aa38cdb9ffb6122e1d3940",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "C11 (C standard revision) - Wikipedia · web-7a166c4cb25260f1 · 2026-12-27 · 8af59e124682980ca5c08afc2644fb86490ff11803aa38cdb9ffb6122e1d3940",
+      "url": ""
+    },
+    {
+      "edition": "web-731c3736c31c9407 · 2026-12-27 · 33cb00a0386b84b76b9e242add1db99593001227f887df12aeca867b8815bc29",
+      "id": "source-d0ecf286056ab6af5837ca7a",
+      "locator": "https://en.wikipedia.org/wiki/C23_(C_standard_revision)",
+      "policy": {
+        "attribution": "C23 (C standard revision) - Wikipedia · web-731c3736c31c9407 · 2026-12-27 · 33cb00a0386b84b76b9e242add1db99593001227f887df12aeca867b8815bc29",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "C23 (C standard revision) - Wikipedia · web-731c3736c31c9407 · 2026-12-27 · 33cb00a0386b84b76b9e242add1db99593001227f887df12aeca867b8815bc29",
+      "url": ""
+    },
+    {
+      "edition": "web-33cfb54075194fae · 2026-12-27 · d3e24f5dc19b8b51f6c0670bcf6dcfd5f6a9e3871e72cd428beede40e8d58938",
+      "id": "source-9b19b7a98365f612b779639b",
+      "locator": "https://www.open-std.org/jtc1/sc22/wg14/",
+      "policy": {
+        "attribution": "ISO/IEC JTC1/SC22/WG14 - C · web-33cfb54075194fae · 2026-12-27 · d3e24f5dc19b8b51f6c0670bcf6dcfd5f6a9e3871e72cd428beede40e8d58938",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ISO/IEC JTC1/SC22/WG14 - C · web-33cfb54075194fae · 2026-12-27 · d3e24f5dc19b8b51f6c0670bcf6dcfd5f6a9e3871e72cd428beede40e8d58938",
+      "url": ""
+    },
+    {
+      "edition": "web-9fb085151fd49d30 · 2026-12-27 · d5bb8b33a13ea979f9585d25838558f6ba6097b35f75aa643439915bc6114ff7",
+      "id": "source-8a1e6a76d94a79ba6fe9d5ff",
+      "locator": "https://docs.kernel.org/process/programming-language.html",
+      "policy": {
+        "attribution": "Programming Language — The Linux Kernel documentation · web-9fb085151fd49d30 · 2026-12-27 · d5bb8b33a13ea979f9585d25838558f6ba6097b35f75aa643439915bc6114ff7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Programming Language — The Linux Kernel documentation · web-9fb085151fd49d30 · 2026-12-27 · d5bb8b33a13ea979f9585d25838558f6ba6097b35f75aa643439915bc6114ff7",
+      "url": ""
+    },
+    {
+      "edition": "web-00b2674151c75f8c · 2026-12-27 · 52a9eff0ba805fea5822e048993073f8fb53e8de70ec597db4bc12389df48b13",
+      "id": "source-1c99ccc86ff5dba51f690b7a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2410.05460",
+      "policy": {
+        "attribution": "[2410.05460] It’s Not Easy Being Green: On the Energy Efficiency of Programming Languages · web-00b2674151c75f8c · 2026-12-27 · 52a9eff0ba805fea5822e048993073f8fb53e8de70ec597db4bc12389df48b13",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2410.05460] It’s Not Easy Being Green: On the Energy Efficiency of Programming Languages · web-00b2674151c75f8c · 2026-12-27 · 52a9eff0ba805fea5822e048993073f8fb53e8de70ec597db4bc12389df48b13",
+      "url": ""
+    },
+    {
+      "edition": "web-6119400d42ed1974 · 2026-12-27 · 9301b8a3d22f09d946fdb3d31731d509acbd8b0809a59119a939dd3b0617523b",
+      "id": "source-67dfa2620456b9537b48b98a",
+      "locator": "https://en.wikipedia.org/wiki/Undefined_behavior",
+      "policy": {
+        "attribution": "Undefined behavior - Wikipedia · web-6119400d42ed1974 · 2026-12-27 · 9301b8a3d22f09d946fdb3d31731d509acbd8b0809a59119a939dd3b0617523b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Undefined behavior - Wikipedia · web-6119400d42ed1974 · 2026-12-27 · 9301b8a3d22f09d946fdb3d31731d509acbd8b0809a59119a939dd3b0617523b",
+      "url": ""
+    },
+    {
+      "edition": "web-49c5cbb75d448008 · 2026-12-27 · c27b804c59047183e14340ab69e9c000f988b0b9e3811516fd3995db85c71670",
+      "id": "source-1015af2c1f69a6a23ba38d52",
+      "locator": "https://www.chromium.org/Home/chromium-security/memory-safety/",
+      "policy": {
+        "attribution": "Memory safety · web-49c5cbb75d448008 · 2026-12-27 · c27b804c59047183e14340ab69e9c000f988b0b9e3811516fd3995db85c71670",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Memory safety · web-49c5cbb75d448008 · 2026-12-27 · c27b804c59047183e14340ab69e9c000f988b0b9e3811516fd3995db85c71670",
+      "url": ""
+    }
+  ],
+  "title": "C (langage)",
+  "type": "Article"
+}
