@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "En intelligence artificielle, entité logicielle ou robotique autonome qui perçoit son environnement et choisit ses actions pour atteindre des objectifs.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/inference",
+  "alias": "agent-intelligent",
+  "filename": "article-40ed82a450f45d081cf137b8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "88fae873f7124f63151cf328488157393c9a6426c2252ede6783efbcbf198771",
+    "layout.json": "35ce14445f0be6ba8336a8879f5ab3a7fa80ef969770236ba6288ff6cd8991c3",
+    "links.json": "6596c49108f1b8d0517ef748b18efe420f9dbc88fa91249602497d6be109e12a",
+    "record.json": "e6b82329a6ddab606d7e657234a255a11dbc04cf0cd0d9f2ceabeb825def55d5"
+  }
+}
