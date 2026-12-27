@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "15c0d3401dd624eb95bacd2f196326d6b6a12436334e413ebf1ed79bcdd5fa09": [
+      [
+        176,
+        192,
+        "article-18b60b9b184f09cd42c40335"
+      ]
+    ],
+    "3b3b04adc166b54a7f729e5dc60a25d3c527c41541410d3699a34243a527c57b": [
+      [
+        156,
+        162,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "5ba638b1487180c9ca3dc10b92d16c0f122a10a22ab803ec4e74b27b38669e49": [
+      [
+        106,
+        114,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Rectangle",
+    "proper": false,
+    "forms": [
+      "Rectangle",
+      "rectangles"
+    ]
+  }
+}
