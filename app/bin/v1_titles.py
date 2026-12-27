@@ -23,7 +23,7 @@ def plain(title):
 
 
 def view(row):
-    return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "reason", "article", "seconds", "tokens", "progress") if key in row}
+    return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "reason", "article", "seconds", "tokens", "progress", "complete") if key in row}
 
 
 def service(ctx):
@@ -46,22 +46,83 @@ def titles(data):
     return rows
 
 
+def catalogue(home):
+    from knowledge_exchange import Catalogue, Exchange
+    exchange = Exchange(home)
+    return Catalogue(exchange.current(), exchange.origin)
+
+
+def published(catalogue):
+    for key, (_, entry) in catalogue.entries.items():
+        row = entry["article"]
+        if key not in catalogue.withdrawn and row["published"] and row["allowed"] and row["policy"]["read"] and not row["policy"]["revoked"]:
+            yield row
+
+
+def matches(rows, title):
+    return [row for row in rows if plain(row["title"]) == plain(title)]
+
+
+def completion(rows, title, check):
+    found = matches(rows, title)
+    check(bool(found), "No readable published knowledge has this exact title.")
+    check(len(found) == 1, "Several readable published knowledges share this title.")
+    check(found[0]["lang"] == "fr", "Only a French edition can be completed by this service.")
+    return found[0]
+
+
+def already(title):
+    return f"This knowledge is already published as « {title} ». It can be completed."
+
+
+def reject_published(rows, title, check):
+    found = matches(rows, title)
+    check(len(found) <= 1, "Several readable published knowledges share this title.")
+    if found:
+        check(found[0]["lang"] == "fr", "This knowledge is already published. Only a French edition can be completed by this service.")
+        check(False, already(found[0]["title"]))
+
+
+def marked(catalogue):
+    marks = json.loads(catalogue.optional("to-complete.json") or b"{}")
+    rows = [dict(id=row["id"], title=row["title"], reason=mark["reason"]) for row in published(catalogue)
+            if (mark := marks.get(row["id"], {})).get("revision") == row["revision"]
+            and mark.get("reason") and row["lang"] == "fr"]
+    return sorted(rows, key=lambda row: plain(row["title"]))
+
+
 def handle(ctx, data):
     require(ctx.domain == "general", "New knowledges are acquired in the general domain.")
     if ctx.op == "K01":
         rows = [view(row) for _, row in ctx.scan(KIND)]
         rows.sort(key=lambda row: (row["status"] not in OPEN, row["at"] if row["status"] in OPEN else -row["updated"]))
         ended = sum(row["status"] in OPEN for row in rows)
-        return dict(items=rows[:ended + 200], total=len(rows), service=service(ctx), now=ctx.now)
+        return dict(items=rows[:ended + 200], total=len(rows), service=service(ctx), now=ctx.now, toComplete=marked(catalogue(ctx.home)))
     if ctx.op == "K02":
         at = data.get("at", ctx.now)
         require(type(at) is int and ctx.now - 300 <= at <= ctx.now + HORIZON, "Choose a time within a year.")
         wanted = titles(data)
+        complete = data.get("complete", False)
+        require(type(complete) is bool, "complete must be a boolean.")
+        require(not complete or len(wanted) == 1 and ("title" not in data or "titles" not in data), "Give one title to complete.")
+        known = list(published(catalogue(ctx.home)))
+
+        def check(condition, reason):
+            require(condition, reason, 409)
+
+        fields = {}
+        if complete:
+            target = completion(known, wanted[0], check)
+            wanted = [target["title"]]
+            fields = dict(complete=True, target=target["id"])
+        else:
+            for title in wanted:
+                reject_published(known, title, check)
         busy = {plain(row["title"]) for _, row in ctx.scan(KIND) if row["status"] in OPEN}
         again = [title for title in wanted if plain(title) in busy]
         require(not again, "Already waiting: " + ", ".join(again[:3]), 409)
         require(len(busy) + len(wanted) <= WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
-        return dict(items=[view(ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=at))) for title in wanted], service=service(ctx))
+        return dict(items=[view(ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=at, **fields))) for title in wanted], service=service(ctx))
     require(ctx.op == "K03", "Unknown operation.", 404)
     row = ctx.get(KIND, identifier(data.get("id")))
     require(row["status"] in OPEN, "This acquisition is already finished.", 409)
@@ -71,9 +132,9 @@ def handle(ctx, data):
     return view(ctx.save(KIND, row["id"], dict(row, status=status, stop=True, reason="Stopped by request"), data["revision"]))
 
 
-def due(ctx):
-    """The next title to acquire. A run that was cut comes first, because its text is already paid."""
-    rows = [row for _, row in ctx.scan(KIND) if row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now]
+def due(ctx, working=()):
+    """The next title to acquire. A run that was cut comes first, because its text is already paid. Those at work are left alone."""
+    rows = [row for _, row in ctx.scan(KIND) if row["id"] not in working and (row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now)]
     return min(rows, key=lambda row: (row["status"] != "running", row["at"], row["id"]), default=None)
 
 

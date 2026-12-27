@@ -86,6 +86,43 @@ class Titles(unittest.TestCase):
         with self.assertRaisesRegex(Problem, "Already waiting"):
             self.call("K02", SUPERVISOR, title="LEVURE")
 
+    def test_completion_requires_an_explicit_request_for_one_published_title(self):
+        marks = self.call("K01", READER)["toComplete"]
+        self.assertIn("XML", {mark["title"] for mark in marks})
+        self.assertEqual(self.call("K01", FOUNDER)["items"], [])
+        for data, reason in ((dict(title="xml"), "already published as « XML ».*can be completed"),
+                             (dict(title="XML", complete=False), "already published as « XML ».*can be completed"),
+                             (dict(title="A missing title", complete=True), "No readable published knowledge"),
+                             (dict(titles=["XML", "Autre titre"], complete=True), "one title to complete"),
+                             (dict(title="Autre titre", titles=["XML"], complete=True), "one title to complete"),
+                             (dict(title="XML", complete="true"), "Invalid input field type")):
+            with self.subTest(data=data), self.assertRaisesRegex(Problem, reason):
+                self.call("K02", FOUNDER, **data)
+        self.assertEqual(self.call("K01", FOUNDER)["items"], [])
+        with self.assertRaises(Problem):
+            self.call("K02", READER, title="XML", complete=True)
+        row = self.call("K02", SUPERVISOR, title=" xml ", complete=True)["items"][0]
+        self.assertEqual((row["title"], row["complete"], row["status"]), ("XML", True, "queued"))
+        self.assertEqual(self.call("K01", READER)["items"], [row])
+        service = self.service()
+        running = service.claim(row["id"])
+        with patch.object(knowledge_service.sp, "Popen", side_effect=OSError("test")) as popen, self.assertRaises(OSError):
+            service.start(running)
+        identity = next(mark["id"] for mark in marks if mark["title"] == "XML")
+        self.assertEqual(popen.call_args.args[0][-7:], ["--complete", "--request", row["id"], "--target", identity, "--", "XML"])
+
+    def test_an_ambiguous_or_unreadable_title_never_queues_completion(self):
+        catalogue = unittest.mock.Mock(withdrawn={})
+        catalogue.entries = {key: ("", dict(article=dict(id=key, revision=1, lang="fr", title="Même titre", published=True,
+                                                         allowed=True, policy=dict(read=True, revoked=False)))) for key in ("a", "b")}
+        with patch.object(v1_titles, "catalogue", return_value=catalogue):
+            with self.assertRaisesRegex(Problem, "Several readable published knowledges"):
+                self.call("K02", FOUNDER, title="Même titre", complete=True)
+            catalogue.withdrawn = {"a": True}
+            catalogue.entries["b"][1]["article"]["policy"]["read"] = False
+            with self.assertRaisesRegex(Problem, "No readable published knowledge"):
+                self.call("K02", FOUNDER, title="Même titre", complete=True)
+
     def test_service_acquires_when_the_time_has_come(self):
         clock = [time.time()]
         self.call("K02", FOUNDER, titles=["Levure", "Enzyme"])
@@ -352,6 +389,130 @@ class Titles(unittest.TestCase):
         threading.Timer(1.5, lambda: busy.execute("ROLLBACK")).start()
         self.assertIsNotNone(self.service().claim(self.call("K01", FOUNDER)["items"][0]["id"]))
 
+    def test_several_titles_are_written_side_by_side_as_the_host_allows(self):
+        import threading
+        clock, gate, room = [time.time()], threading.Event(), [None]
+        begun = []
+
+        def acquire(row):
+            begun.append(row["title"])
+            gate.wait(20)
+            return dict(article="a", seconds=1, tokens=1)
+
+        self.call("K02", FOUNDER, titles=["Levure", "Enzyme", "Virus", "Gène"])
+        service = self.service(acquire=acquire, clock=lambda: clock[0], room=lambda running, windows: room[0])
+        try:
+            service.step_writes()
+            service.step_writes()
+            self.assertEqual(len(service.working), 1)  # The first one has just begun, its cost is not known yet.
+            for _ in range(2):
+                clock[0] += knowledge_service.SETTLE + 1
+                service.step_writes()
+            self.assertEqual(len(service.working), 3)
+            clock[0] += knowledge_service.SETTLE + 1
+            room[0] = "load 9.0 for 4 processors"
+            service.step_writes()
+            self.assertEqual(len(service.working), 3)
+            self.assertEqual(json.loads((self.home / v1_titles.SIGN).read_text())["writing"], 3)
+        finally:
+            gate.set()
+        for thread in list(service.working.values()):
+            thread.join(10)
+        service.step_writes()  # Nobody is at work any more: the next one begins even on a busy host.
+        for thread in list(service.working.values()):
+            thread.join(10)
+        self.assertEqual(len(set(begun)), 4)
+        self.assertEqual({row["status"] for row in self.call("K01", FOUNDER)["items"]}, {"delivered"})
+
+    def test_the_end_of_one_writing_leaves_the_others_at_work(self):
+        import study_run
+        study_run.adopt()
+        first, second = (sp.Popen([sys.executable, "-c", "import time; time.sleep(60)"]) for _ in range(2))
+        study_run.OURS |= {first.pid, second.pid}
+        try:
+            study_run.OURS.discard(first.pid)
+            study_run.end(first, 1)
+            self.assertIsNotNone(first.poll())
+            self.assertIsNone(second.poll())
+        finally:
+            study_run.OURS.clear()
+            study_run.end(second, 1)
+
+    def test_two_writings_that_close_together_keep_their_own_delay(self):
+        import study_run
+        import threading
+        study_run.adopt()
+        code = "import signal, sys, time; signal.signal(signal.SIGTERM, lambda *_: (time.sleep(1), sys.exit(7))); print('ready', flush=True); time.sleep(60)"
+        service = self.service()
+        both = [service.launch([sys.executable, "-c", code], stdout=sp.PIPE) for _ in range(2)]
+        for child in both:
+            self.addCleanup(child.stdout.close)
+            child.stdout.readline()
+        service.closing.set()
+        threads = [threading.Thread(target=service.follow, args=(child,)) for child in both]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(15)
+        self.assertEqual([child.returncode for child in both], [7, 7])
+        self.assertEqual(study_run.OURS, set())
+
+    def test_a_command_is_followed_from_its_first_instant(self):
+        import study_run
+        import threading
+        study_run.adopt()
+        first = sp.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        real, born = sp.Popen, threading.Event()
+
+        def slow(command, **options):
+            child = real([sys.executable, "-c", "import time; time.sleep(60)"], **options)
+            born.set()
+            time.sleep(0.5)  # The other end looks for its orphans exactly now.
+            return child
+
+        service, second = self.service(), []
+        with patch.object(knowledge_service.sp, "Popen", slow):
+            thread = threading.Thread(target=lambda: second.append(service.launch(["x"])))
+            thread.start()
+            born.wait(5)
+            study_run.end(first, 1)
+            thread.join(5)
+        try:
+            self.assertIsNone(second[0].poll())
+        finally:
+            study_run.OURS.discard(second[0].pid)
+            study_run.end(second[0], 1)
+
+    def test_the_room_follows_the_host_and_the_quota(self):
+        import host_room
+        calm = dict(getloadavg=lambda: (0.5, 0, 0))
+        with patch.multiple(host_room.os, **calm), patch.object(host_room, "memory", lambda: 5000), patch.object(host_room, "waiting", lambda: 1.0), patch.object(host_room, "processors", lambda: 4.0):
+            self.assertIsNone(host_room.refusal(0, {"300": dict(used=99)}))
+            self.assertIsNone(host_room.refusal(3, {"300": dict(used=40)}))
+            self.assertIn("quota", host_room.refusal(3, {"300": dict(used=85)}))
+            with patch.object(host_room, "waiting", lambda: 60.0):
+                self.assertIn("disk", host_room.refusal(1, {}))
+            with patch.object(host_room, "memory", lambda: 200):
+                self.assertIn("free", host_room.refusal(1, {}))
+        with patch.object(host_room.os, "getloadavg", lambda: (48.0, 0, 0)):
+            self.assertIn("load", host_room.refusal(1, {}))
+            self.assertIsNone(host_room.refusal(0))
+
+    def test_links_are_looked_for_after_the_deliveries_and_wait_without_harm(self):
+        clock, answers = [time.time()], [dict(left=3), dict(left=0)]
+        service = self.service(clock=lambda: clock[0], link=lambda: answers.pop(0))
+        service.model = dict(available=True)
+        service.exchange.current.return_value = Path("/edition/one")
+        self.assertTrue(service.step_link())
+        self.assertFalse(service.step_link())
+        self.assertEqual(answers, [])
+        self.assertFalse(service.step_link())  # The same edition is not read again.
+        service.exchange.current.return_value = Path("/edition/two")
+        service.link = unittest.mock.Mock(side_effect=exchange.Later("quota"))
+        self.assertFalse(service.step_link())
+        self.assertFalse(service.step_link())
+        service.link.assert_called_once()
+
     def test_the_writer_never_sees_the_key(self):
         seen = {}
         real = sp.Popen
@@ -547,6 +708,41 @@ class Titles(unittest.TestCase):
                 self.acquire("Sujet hors programme", invoke, trade)
             self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["tokens"], 1234 + 70)
         self.assertEqual(paid, [1])
+
+    def test_one_subject_under_two_names_gives_one_knowledge(self):
+        trade = self.trade()
+        known = {"article-" + "d" * 24: (["Domain Name System", "DNS"], "web")}
+        programme = title_acquisition.Programme(exchange.RELEASE, known)
+        self.assertEqual(programme.twin("dns", "web"), "Domain Name System")
+        self.assertEqual(programme.twin("Système de noms", "web", ["DNS"]), "Domain Name System")
+        self.assertIsNone(programme.twin("DNS (médecine)", "medecine"))
+        # Both began before either was published.
+        real, first = title_acquisition.names_of, "Sujet hors programme"
+
+        def later(dossiers):
+            return real(dossiers) | {"article-" + "e" * 24: (["Autre nom du sujet"], "eau")}
+
+        invoke = lambda prompt, *rest, **options: dict(number=1, health="no", forms=["Autre nom du sujet"])
+        with patch.object(title_acquisition, "laid_out", lambda *rest: None), patch.object(title_acquisition, "names_of", side_effect=[real({}), later({})]):
+            with self.assertRaisesRegex(exchange.Refused, "Autre nom du sujet"):
+                self.acquire(first, invoke, trade)
+        self.assertIsNone(trade.tip(exchange.LOCAL))  # Nothing was published.
+
+    def test_the_names_of_the_first_writing_stop_the_second_one(self):
+        trade = self.trade()
+        with patch.object(title_acquisition, "laid_out", lambda *rest: None):
+            identity = self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1, health="no", forms=["Autre nom du sujet"]), trade)[2]
+        names = title_acquisition.names_of(exchange.Catalogue(trade.current()).dossiers())
+        self.assertEqual(names[identity][0], ["Sujet hors programme", "Autre nom du sujet"])
+        self.assertEqual(title_acquisition.Programme(exchange.RELEASE, names).twin("autre nom du sujet", names[identity][1]), "Sujet hors programme")
+
+    def test_two_annexes_of_one_document_are_two_sources(self):
+        from knowledge_losses import compare
+        source = lambda title, url="https://example.invalid/doc": dict(title=title, url=url, locator="x — y")
+        record = lambda *rows: dict(lead="Texte.", sections=[], facts=[], relations=[], sources=list(rows), slug="a", title="A")
+        old = record(source("Annexe 1"), source("Annexe 2"), source("Page", "https://example.invalid/page"))
+        self.assertIn("Annexe 2", " ".join(compare(old, record(source("Annexe 1"), source("Annexe 3"), source("Page relue", "https://example.invalid/page")))))
+        self.assertEqual(compare(old, record(source("Annexe 1"), source("Annexe 2"), source("Page relue", "https://example.invalid/page"))), [])
 
     def test_a_published_title_is_refused_before_any_cost(self):
         title = next(iter(exchange.Catalogue(exchange.RELEASE).entries.values()))[1]["article"]["title"]

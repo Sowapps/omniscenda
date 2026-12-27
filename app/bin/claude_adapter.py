@@ -382,7 +382,7 @@ def check(*, web=False, research=None):
         version = _client_binary().name
         status["version"] = version if re.fullmatch(r"\d+\.\d+\.\d+", version) else None
         with _launch(timeout=15, web=web, research=research) as server:
-            _capacity(server)
+            status["windows"] = _capacity(server)
         status["available"] = True
     except _Unavailable as error:
         status["blockers"].append(str(error))

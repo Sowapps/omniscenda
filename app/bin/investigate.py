@@ -110,6 +110,7 @@ def main():
     parser.add_argument("--dossier", type=Path, help="Stopped private study of the same clinical subject, used as leads.")
     parser.add_argument("--clinical", action="store_true", help="Apply the clinical rules to a medical article, new or published.")
     parser.add_argument("--recover", type=Path, help="Private list of statements lost since an earlier edition, to bring back.")
+    parser.add_argument("--completion-reason", help="Reason recorded on the published edition to complete.")
     parser.add_argument("--deadline", type=int, help="Stop live editorial work at this epoch second.")
     parser.add_argument("--tokens", type=int, help="Stop live editorial work before this total volume.")
     parser.add_argument("--authorized-total", type=int)
@@ -265,6 +266,12 @@ def dispatch(args, home, commission, single_creation, budget, replacement, incid
             allow(study, args, replacement)
             continue_clinical(study, args)
             recover_statements(study, args)
+            reason = getattr(args, "completion_reason", None)
+            if reason is not None:
+                require(args.revision and 0 < len(reason) <= 200, "Invalid completion reason.")
+                if not study.state["turns"] and "completionReason" not in study.state:
+                    study.save(completionReason=reason)
+            require(study.state.get("completionReason") == reason, "Different completion reason.", 409)
             require(not args.revision or args.review_original, "Confirm the current original.", 403)
             receipt = acquire(study, team, config, preview=args.action == "preview-agent",
                               check=args.action == "check-agent", editorial_budget=budget)
