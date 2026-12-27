@@ -1,0 +1,37 @@
+{
+  "texts": {
+    "75ade0dbb213638636d86aa493fc1ce54b7fb49351ebed95b2cff056adad3725": [
+      [
+        85,
+        88,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "8f311f90c9f731ebf0915482826b438a12c54c3432d5a1e66885374ec9b05384": [
+      [
+        468,
+        477,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "9aada9251aa51aee4f82e4200d35050c39a29440580d76b470ad3a5b5eeb03e4": [
+      [
+        693,
+        702,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mangrove",
+    "proper": false,
+    "forms": [
+      "Mangrove",
+      "Mangroves",
+      "forêt de palétuviers",
+      "forêt à palétuviers"
+    ]
+  }
+}
