@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "64cc28f3cb6f8fd615d866182ea1955f201a5d4cd9ceca0f67c3a1857002fb50": [
+      [
+        64,
+        72,
+        "article-6d410fb93fe53cdfef42057a"
+      ]
+    ],
+    "4aeaeb753555f6b77eab2d08c833eda2dbb726a37e2b8fd18cc761d63562d40d": [
+      [
+        103,
+        112,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ],
+    "7cbbf0f99288e0c2d50497f477cbe81c34af86277c1d222c9fdc72f596d023ef": [
+      [
+        4,
+        15,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Écart interquartile",
+    "proper": false,
+    "forms": [
+      "Écart interquartile",
+      "écarts interquartiles",
+      "intervalle interquartile",
+      "étendue interquartile"
+    ]
+  }
+}
