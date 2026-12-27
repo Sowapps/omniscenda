@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "012650763050448d4f213edf6e10fecd0b402358aea5f2f6e2a8d713d0e82841": [
+      [
+        403,
+        413,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "1eaa022cb24fe52d01f9f2ea9229daf806dd2d22b300fce3ee57a087f71003a6": [
+      [
+        195,
+        205,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Tiramisu",
+    "proper": false,
+    "forms": [
+      "Tiramisu",
+      "tiramisus",
+      "tiramisù"
+    ]
+  }
+}
