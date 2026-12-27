@@ -24,6 +24,11 @@ final class InstalledCatalogue
         if ($folder === '') {
             $home = getenv('OS_PRIVATE_HOME', true) ?: getenv('OS_PRIVATE_HOME') ?: '';
             $folder = $home === '' ? '' : dirname($home) . '/knowledge';
+            // A development checkout keeps its instance beside its code. A release image never holds this folder.
+            $working = dirname(__DIR__, 2) . '/var/knowledge';
+            if (!is_file("$folder/current") && is_file("$working/current")) {
+                $folder = $working;
+            }
         }
         return str_starts_with($folder, '/') && !str_contains($folder, '/../') ? $folder : null;
     }
