@@ -45,9 +45,24 @@
         1227,
         "article-6c8f00a6dbf908d68d7888bb"
       ]
+    ],
+    "bb2e305119f469e620a796ca6b785628afc57ced813a43a714207b0660e64b4e": [
+      [
+        703,
+        710,
+        "article-8497396e7682c087e70a9158"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "c85d13eef83df0620853dcb808ac2100c387f2cbdaafd8674f0cf306b4bf73de": [
+      [
+        119,
+        126,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ]
+  },
   "names": {
     "title": "Virus",
     "proper": false,
