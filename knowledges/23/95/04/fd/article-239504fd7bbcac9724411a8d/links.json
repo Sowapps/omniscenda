@@ -1,0 +1,29 @@
+{
+  "texts": {
+    "c81fb21aecbfe70ba392a0aabd75f47cdd0c8dd9bd08bc0cb5b5f3a3a05fd583": [
+      [
+        101,
+        106,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {
+    "c81fb21aecbfe70ba392a0aabd75f47cdd0c8dd9bd08bc0cb5b5f3a3a05fd583": [
+      [
+        675,
+        680,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Yr Wyddfa",
+    "proper": true,
+    "forms": [
+      "Yr Wyddfa",
+      "Snowdon",
+      "Mont Snowdon"
+    ]
+  }
+}
