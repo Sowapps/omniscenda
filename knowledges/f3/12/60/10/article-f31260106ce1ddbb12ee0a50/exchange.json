@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Plante vivace japonaise de la famille des Brassicacées, cultivée pour sa tige, dont on tire par râpage un condiment piquant.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plantes-cultivees",
+  "alias": "wasabi",
+  "filename": "article-f31260106ce1ddbb12ee0a50.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e8553cf43f82fa8ff359e1617632e6b40411e4684c340de4574068c58f559c3a",
+    "layout.json": "32a61e2d751e1afa0d53d22f08ac0b4a4dc03c8670ddbf75f1f6552aac8d3795",
+    "links.json": "07bf83a475b1bc18c2430d960dca20508a571c500158724abc1dd1f61651ac18",
+    "record.json": "4f5ea89631da84d52924a7a2844f565af5cc311797b29290c71b025a57928969"
+  }
+}
