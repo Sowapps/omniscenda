@@ -1,0 +1,47 @@
+{
+  "texts": {
+    "684b4257a1e17e1721f23c31dc14e5360376d47875c28b02ad17aa55acdcf35a": [
+      [
+        178,
+        188,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ],
+    "a4a7608200581cbe2769ac5595e1c1157a207d376614c92f1e653b87d1fca3fa": [
+      [
+        996,
+        999,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "f5b37331f4cc5676a9f750032075eaebec26d6397e371e92cfda56ff0a1cac02": [
+      [
+        1366,
+        1370,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ]
+  },
+  "refused": {
+    "a4a7608200581cbe2769ac5595e1c1157a207d376614c92f1e653b87d1fca3fa": [
+      [
+        573,
+        576,
+        "article-c04befbb7f43009576bfbb0e"
+      ],
+      [
+        634,
+        637,
+        "article-c04befbb7f43009576bfbb0e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "ECMAScript",
+    "proper": true,
+    "forms": [
+      "ECMAScript",
+      "ECMA-262"
+    ]
+  }
+}
