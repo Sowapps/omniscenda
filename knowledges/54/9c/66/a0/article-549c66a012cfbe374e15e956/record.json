@@ -1,0 +1,263 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-549c66a012cfbe374e15e956",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’ADN, ou acide désoxyribonucléique, est la molécule qui porte l’information héréditaire chez l’être humain et chez presque tous les autres organismes. Il est formé de deux longs brins enroulés l’un autour de l’autre en double hélice. L’information y est inscrite dans l’ordre de quatre composants chimiques, les bases, désignées par les lettres A, T, G et C. Les cellules copient cette molécule avant de se diviser, et les parents en transmettent une partie à leurs descendants. Les cellules s’en servent aussi comme modèle pour fabriquer d’autres molécules, dont les protéines. L’ensemble de l’information génétique humaine, le génome, compte environ 3 milliards de paires de bases. Plus de 99 % des bases sont identiques d’une personne à l’autre.",
+  "leadRefs": [
+    "source-2f32649128aab6fd281577bf",
+    "source-4c9eafbe1d3206807e214a60",
+    "source-535a3d727dc689ddc6adba66"
+  ],
+  "policy": {
+    "attribution": "ADN",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Composition et forme de la molécule",
+      "refs": [
+        "source-4c9eafbe1d3206807e214a60",
+        "source-5d1199b74476802cff2d5153"
+      ],
+      "text": "L’ADN est une chaîne de petites unités, les nucléotides. Chacune réunit un groupe phosphate, un sucre appelé désoxyribose et une base azotée, c’est-à-dire une molécule contenant du carbone et de l’azote. Quatre bases existent dans l’ADN : l’adénine (A), la thymine (T), la guanine (G) et la cytosine (C). Le sucre et le phosphate alternent le long du brin et en forment l’ossature. Les bases, elles, se succèdent dans un ordre variable, appelé séquence.\n\nOn compare souvent la double hélice à une échelle torsadée. Les montants sont les deux ossatures de sucre et de phosphate, tournées vers l’extérieur. Les barreaux sont des paires de bases empilées à l’intérieur et reliées par des liaisons hydrogène, des attractions qui maintiennent les deux brins ensemble. Deux paires voisines sont séparées de 0,34 nanomètre, le nanomètre étant une unité utilisée à l’échelle des molécules. Les deux brins sont orientés en sens opposés.\n\nL’appariement suit une règle : A s’associe à T, et C à G. Les brins sont donc complémentaires. Si l’un porte la séquence AATTGGCC, l’autre porte TTAACCGG. Connaître un brin suffit ainsi à déduire l’autre, ce qui explique en grande partie la façon dont la molécule peut être copiée.\n\nL’ADN se distingue d’un autre acide nucléique, l’ARN ou acide ribonucléique. Celui-ci contient un sucre différent, le ribose, et une base nommée uracile (U) à la place de la thymine. Il est généralement formé d’un seul brin."
+    },
+    {
+      "heading": "Emplacement dans la cellule",
+      "refs": [
+        "source-4c9eafbe1d3206807e214a60",
+        "source-2f32649128aab6fd281577bf",
+        "source-5d1199b74476802cff2d5153"
+      ],
+      "text": "Chez les eucaryotes, les organismes dont les cellules possèdent un noyau, la plus grande partie de l’ADN se trouve dans ce noyau. Il y est associé à des protéines, les histones. Cet ensemble, la chromatine, constitue les chromosomes. L’ADN est ainsi étroitement empaqueté. Il se déroule lorsqu’il doit être copié ou utilisé, puis prend une forme compacte pendant la division cellulaire, ce qui permet son transfert aux nouvelles cellules.\n\nUne petite quantité d’ADN se trouve aussi dans les mitochondries, les structures qui fournissent à la cellule une énergie utilisable. Les chloroplastes, présents dans certaines cellules eucaryotes, en contiennent également. Chez les procaryotes, comme les bactéries, l’ADN n’est pas enfermé dans une enveloppe.\n\nPresque toutes les cellules d’une même personne ont le même ADN. Dans la reproduction sexuée, la moitié de l’ADN du noyau vient du parent mâle et l’autre moitié du parent femelle. L’Institut national américain de recherche sur le génome humain, ou NHGRI, indique que l’ADN mitochondrial, lui, est hérité du seul parent femelle."
+    },
+    {
+      "heading": "Copie avant la division",
+      "refs": [
+        "source-4c9eafbe1d3206807e214a60",
+        "source-5d1199b74476802cff2d5153",
+        "source-4a1d5f7c5a2e4c9b1b207502",
+        "source-b626c09b7dd1f5991820cf87"
+      ],
+      "text": "La copie de l’ADN s’appelle la réplication. Les deux brins se séparent et chacun sert de modèle. Une base A est placée en face de chaque T, une base C en face de chaque G, et inversement. La cellule obtient deux molécules à double brin portant en principe la même séquence que la première.\n\nChaque nouvelle molécule conserve un brin ancien et reçoit un brin neuf. C’est pourquoi la réplication est dite semi-conservative. Matthew Meselson et Franklin Stahl l’ont démontré dans un travail publié en 1958, consacré à la bactérie Escherichia coli.\n\nLa copie n’est pas toujours parfaite : des bases mal appariées peuvent apparaître. Un mécanisme de la cellule, la réparation des mésappariements, repère ces erreurs, retire les nucléotides incorrects et les remplace. Une erreur qui échappe à la correction peut devenir une modification durable de la séquence."
+    },
+    {
+      "heading": "Du gène à la protéine",
+      "refs": [
+        "source-5d1199b74476802cff2d5153",
+        "source-4c9eafbe1d3206807e214a60"
+      ],
+      "text": "Un gène est une portion d’ADN qui contient les informations nécessaires à la fabrication d’un produit. Il s’agit souvent d’une protéine, mais certains gènes servent à produire un ARN qui a sa propre fonction. Les protéines accomplissent l’essentiel du travail dans l’organisme.\n\nPour fabriquer une protéine, la double hélice s’ouvre localement et l’un des brins sert de modèle à un ARN messager. Cette étape est la transcription. L’ARN messager est ensuite lu par groupes de trois bases, les codons. Chaque codon qui code un acide aminé en désigne un seul, et l’enchaînement des acides aminés forme la protéine. Cette seconde étape, la traduction, a lieu sur des structures appelées ribosomes.\n\nLe passage de l’ADN à l’ARN, puis à la protéine, résume la circulation courante de l’information dans la cellule. Un manuel universitaire canadien signale des exceptions dans certaines infections virales.\n\nPosséder un gène ne signifie pas l’utiliser en permanence. Des séquences situées hors des parties codantes participent à la régulation : elles influencent le moment, la manière et la quantité de protéine produite."
+    },
+    {
+      "heading": "Taille et contenu du génome humain",
+      "refs": [
+        "source-4c9eafbe1d3206807e214a60",
+        "source-5d1199b74476802cff2d5153",
+        "source-1aed754687100fd60a6cc36c"
+      ],
+      "text": "Le génome est l’ensemble de l’information génétique d’un organisme. Certains auteurs réservent ce mot à l’ADN du noyau. Celui de l’être humain comprend environ 20 000 gènes répartis sur 23 paires de chromosomes. Selon le NHGRI, la longueur d’un gène humain va d’environ 1 000 bases à 1 million de bases.\n\nLes gènes, au sens de séquences donnant les instructions d’une protéine, ne représentent qu’environ 1 % de l’ensemble. Le reste n’est pas pour autant inutile, puisqu’il comprend des séquences de régulation. Cela ne prouve pas non plus que chacune de ses bases ait une fonction connue.\n\nLa séquence du génome humain annoncée comme complète en 2003 comportait encore des lacunes. Un consortium international, T2T, a ensuite obtenu une version sans interruption des 22 chromosomes non sexuels et du chromosome X. D’après l’université de Californie à Berkeley, dont un chercheur a participé au projet, elle compte 3,055 milliards de paires de bases et 19 969 gènes codant des protéines. Ce total correspond à un seul exemplaire de chacun de ces chromosomes.\n\nLes séquences ajoutées autour des centromères, les zones par lesquelles les chromosomes sont tirés lors de la division, forment environ 6,2 % du génome. Cette version provient d’un seul génome humain, issu d’une tumeur non cancéreuse contenant deux copies identiques de l’ADN paternel. Elle ne représente donc pas à elle seule la diversité humaine. La séquence du chromosome Y a été obtenue à partir d’une autre source."
+    },
+    {
+      "heading": "Lésions et réparation",
+      "refs": [
+        "source-b626c09b7dd1f5991820cf87"
+      ],
+      "text": "L’ADN est une molécule que la cellule doit entretenir. Son fonctionnement normal et des facteurs extérieurs, comme les rayonnements, l’abîment sans cesse. Une base peut être modifiée, un sucre endommagé, un brin ou les deux brins rompus. Une revue publiée en 2025 dans Medicina avance jusqu’à un million de lésions par cellule humaine et par jour. Il s’agit d’une borne haute, et non d’une moyenne mesurée chez chacun.\n\nL’oxydation de la guanine en donne un exemple. La base modifiée tend à s’apparier avec A au lieu de C. Lors d’une copie, cette confusion peut changer la séquence.\n\nLes cellules disposent de plusieurs voies de réparation. L’excision de base retire une base endommagée, puis la remplace en s’appuyant sur le brin complémentaire. L’excision de nucléotides et la réparation des mésappariements traitent d’autres défauts. La recombinaison homologue et la jonction d’extrémités non homologues font aussi partie de ces voies. La seconde relie les extrémités d’un ADN dont les deux brins sont cassés.\n\nLorsque la réparation échoue, la cellule peut mourir ou garder une mutation. Des défauts de ces systèmes sont associés à un risque accru de cancer. Une lésion isolée ne conduit pas pour autant nécessairement à une maladie, car beaucoup sont réparées."
+    },
+    {
+      "heading": "Variants, diversité et maladies",
+      "refs": [
+        "source-1701537f15a715a4654dbea4"
+      ],
+      "text": "Un changement permanent de la séquence d’un gène est appelé variant. Le mot remplace souvent celui de mutation, car ces changements ne provoquent pas toujours une maladie. Un variant peut toucher un ou plusieurs nucléotides.\n\nCertains variants sont hérités d’un parent. D’autres surviennent dans un ovule ou un spermatozoïde, ou peu après la fécondation. Ils peuvent alors être présents chez l’enfant sans l’être dans les autres cellules des parents. D’autres encore apparaissent plus tard et ne concernent qu’une partie des cellules du corps. Cette coexistence de cellules génétiquement différentes se nomme mosaïcisme. Elle peut avoir ou non des effets sur la santé.\n\nD’après MedlinePlus, service d’information de la Bibliothèque nationale de médecine des États-Unis, la plupart des variants n’entraînent pas de maladie. Plusieurs variants fréquents contribuent à des différences ordinaires, comme la couleur des yeux ou le groupe sanguin. Certains influencent le risque de développer une affection, sans que ce risque soit une certitude. D’autres causent des maladies génétiques, qui peuvent toucher un enfant sans antécédent dans sa famille."
+    },
+    {
+      "heading": "Histoire d’une découverte",
+      "refs": [
+        "source-4c9eafbe1d3206807e214a60",
+        "source-4e14bb2abaf330fd4c10865e"
+      ],
+      "text": "Le biochimiste suisse Friedrich Miescher observe l’ADN pour la première fois à la fin du XIXe siècle. Son rôle reste longtemps discuté. Beaucoup de scientifiques le jugent trop simple pour porter l’hérédité et penchent pour les protéines, plus variées.\n\nEn 1928, Frederick Griffith publie des expériences sur le pneumocoque, une bactérie. Des bactéries inoffensives deviennent virulentes au contact d’un composant provenant de bactéries virulentes tuées par la chaleur. En 1944, Oswald Avery, Colin MacLeod et Maclyn McCarty montrent que ce « principe transformant » est constitué d’ADN, et non de protéines, de sucres complexes ou de lipides. Un article historique publié en 2023 dans Pathogens and Immunity y voit la première preuve concrète que les gènes des cellules, ici bactériennes, sont faits d’ADN. Il souligne que d’autres travaux ont ensuite établi ce rôle plus largement.\n\nLa structure en double hélice est élucidée en 1953. Le NHGRI associe à ce résultat James Watson, Francis Crick, Maurice Wilkins et Rosalind Franklin. Il repose sur l’étude de la manière dont l’ADN diffracte les rayons X, c’est-à-dire les disperse en figures révélatrices de sa forme, et sur la construction de modèles. Cette structure donne une explication matérielle à la transmission de l’information d’une génération à la suivante."
+    },
+    {
+      "heading": "Lire et modifier l’ADN",
+      "refs": [
+        "source-535a3d727dc689ddc6adba66",
+        "source-1701537f15a715a4654dbea4",
+        "source-b626c09b7dd1f5991820cf87"
+      ],
+      "text": "Séquencer l’ADN consiste à déterminer l’ordre de ses bases. La plupart des méthodes exploitent l’appariement de A avec T et de C avec G. Une technique observe l’enzyme qui copie l’ADN pendant qu’elle incorpore des bases marquées par des colorants différents. Une technique distincte fait passer un brin dans un pore minuscule et reconnaît les bases à leur effet sur un courant électrique.\n\nLe séquençage sert à étudier les cancers, les maladies héréditaires et des affections fréquentes comme le diabète ou les maladies du cœur. Il aide à repérer des différences de séquence, mais leur découverte ne suffit pas toujours à prévoir leurs effets, puisque beaucoup de variants ne causent pas de maladie.\n\nLes chercheurs savent aussi modifier l’ADN. C’est l’objet de l’édition du génome, dont certaines techniques utilisent un outil appelé CRISPR. Le fonctionnement de cet outil n’est pas détaillé ici. La revue parue en 2025 dans Medicina range ces techniques parmi les progrès qui ouvrent de nouvelles possibilités de diagnostic et de traitement. Consacrée aux lésions de l’ADN et à leur réparation, elle ne suffit pas à établir quels traitements fondés sur CRISPR sont déjà autorisés, ni leur efficacité pour une maladie donnée."
+    },
+    {
+      "heading": "Traces d’ADN ancien",
+      "refs": [
+        "source-a76c0dc223ec1fb934f11297"
+      ],
+      "text": "Après la mort d’un organisme, l’ADN se dégrade sous l’effet des microbes, de contraintes mécaniques et de réactions chimiques. Il peut pourtant persister longtemps dans des conditions favorables, surtout au froid.\n\nUne étude publiée en 2022 dans Nature a analysé de l’ADN conservé dans les sédiments de la formation de Kap København, dans le nord du Groenland. Ces dépôts datent d’environ deux millions d’années. Les auteurs y ont identifié des traces de peupliers, de bouleaux et de thuyas, ainsi que d’animaux comme des mastodontes, des rennes, des lièvres et des oies. Ils en déduisent l’existence d’une forêt boréale ouverte, sans équivalent actuel, là où s’étend aujourd’hui un désert polaire.\n\nSelon eux, la fixation de l’ADN sur des minéraux a probablement favorisé sa conservation en gênant l’action des enzymes. Leurs calculs rendent plausible la survie de fragments d’une taille moyenne de 50 paires de bases, à condition que le site soit resté gelé. Il s’agit donc de courts morceaux et non de génomes intacts. Ce résultat concerne un site exceptionnellement froid et ne signifie pas que l’ADN se conserve aussi longtemps partout."
+    }
+  ],
+  "slug": "article-549c66a012cfbe374e15e956",
+  "sources": [
+    {
+      "edition": "web-2a7f8df4dd5bab00 · 2026-12-27 · 8ca4bd5a3c15416557b13d3b2716a866bb9c2492b3e95589e3b10c984a379cdb",
+      "id": "source-2f32649128aab6fd281577bf",
+      "locator": "https://medlineplus.gov/genetics/understanding/basics/dna/",
+      "policy": {
+        "attribution": "What is DNA?: MedlinePlus Genetics · web-2a7f8df4dd5bab00 · 2026-12-27 · 8ca4bd5a3c15416557b13d3b2716a866bb9c2492b3e95589e3b10c984a379cdb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is DNA?: MedlinePlus Genetics · web-2a7f8df4dd5bab00 · 2026-12-27 · 8ca4bd5a3c15416557b13d3b2716a866bb9c2492b3e95589e3b10c984a379cdb",
+      "url": ""
+    },
+    {
+      "edition": "web-2f8fdebc4bbde62d · 2026-12-27 · 1269ad3c32faaff3cda0b14241145fc2bee010f430b8a3b4a9bd01c649fff0bd",
+      "id": "source-4c9eafbe1d3206807e214a60",
+      "locator": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+      "policy": {
+        "attribution": "Deoxyribonucleic Acid (DNA) Fact Sheet · web-2f8fdebc4bbde62d · 2026-12-27 · 1269ad3c32faaff3cda0b14241145fc2bee010f430b8a3b4a9bd01c649fff0bd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Deoxyribonucleic Acid (DNA) Fact Sheet · web-2f8fdebc4bbde62d · 2026-12-27 · 1269ad3c32faaff3cda0b14241145fc2bee010f430b8a3b4a9bd01c649fff0bd",
+      "url": ""
+    },
+    {
+      "edition": "web-2eabfdbc91064c80 · 2026-12-27 · 92678b47a4b448ce875e83a1cd33d7f2f94304b4fd2fdf96d9b2b6eae570acbd",
+      "id": "source-535a3d727dc689ddc6adba66",
+      "locator": "https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Fact-Sheet",
+      "policy": {
+        "attribution": "DNA Sequencing Fact Sheet · web-2eabfdbc91064c80 · 2026-12-27 · 92678b47a4b448ce875e83a1cd33d7f2f94304b4fd2fdf96d9b2b6eae570acbd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "DNA Sequencing Fact Sheet · web-2eabfdbc91064c80 · 2026-12-27 · 92678b47a4b448ce875e83a1cd33d7f2f94304b4fd2fdf96d9b2b6eae570acbd",
+      "url": ""
+    },
+    {
+      "edition": "web-37af628cfd1253f0 · 2026-12-27 · 8636b78230aaf11587338ba471f6b4f9d8a96a3aaba068854788512b18050f0d",
+      "id": "source-5d1199b74476802cff2d5153",
+      "locator": "https://ecampusontario.pressbooks.pub/biocell/chapter/3-5-acides-nucleiques/",
+      "policy": {
+        "attribution": "3.5 Acides nucléiques – Introduction à la biologie cellulaire et moléculaire · web-37af628cfd1253f0 · 2026-12-27 · 8636b78230aaf11587338ba471f6b4f9d8a96a3aaba068854788512b18050f0d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "3.5 Acides nucléiques – Introduction à la biologie cellulaire et moléculaire · web-37af628cfd1253f0 · 2026-12-27 · 8636b78230aaf11587338ba471f6b4f9d8a96a3aaba068854788512b18050f0d",
+      "url": ""
+    },
+    {
+      "edition": "web-5a624e10730a82cf · 2026-12-27 · 5af4c3b36bdcdc516fc86301d74c7ee1cf8e0220cc8bf143cb9f503ec3b3c113",
+      "id": "source-4a1d5f7c5a2e4c9b1b207502",
+      "locator": "https://www.genome.gov/25520258/online-education-kit-1958-semiconservative-replication-of-dna",
+      "policy": {
+        "attribution": "1958: Semiconservative Replication of DNA · web-5a624e10730a82cf · 2026-12-27 · 5af4c3b36bdcdc516fc86301d74c7ee1cf8e0220cc8bf143cb9f503ec3b3c113",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1958: Semiconservative Replication of DNA · web-5a624e10730a82cf · 2026-12-27 · 5af4c3b36bdcdc516fc86301d74c7ee1cf8e0220cc8bf143cb9f503ec3b3c113",
+      "url": ""
+    },
+    {
+      "edition": "PMC12654592 · 2026-12-27 · d21718c390c7470a40cf1bd9db90ab234f0ab0290fdd52ef3e553602106bc8db",
+      "id": "source-b626c09b7dd1f5991820cf87",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12654592.1/PMC12654592.1.xml",
+      "policy": {
+        "attribution": "Cellular and Molecular Mechanisms of Oxidative DNA Damage and Repair · PMC12654592 · 2026-12-27 · d21718c390c7470a40cf1bd9db90ab234f0ab0290fdd52ef3e553602106bc8db",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cellular and Molecular Mechanisms of Oxidative DNA Damage and Repair · PMC12654592 · 2026-12-27 · d21718c390c7470a40cf1bd9db90ab234f0ab0290fdd52ef3e553602106bc8db",
+      "url": ""
+    },
+    {
+      "edition": "web-cd16ea860ef456eb · 2026-12-27 · 7d307cea9a69f30e5579601dd42d0a85c3d872de4800c250e7ee31aacd102e27",
+      "id": "source-1aed754687100fd60a6cc36c",
+      "locator": "https://news.berkeley.edu/2022/03/31/now-fully-complete-human-genome-reveals-new-secrets/",
+      "policy": {
+        "attribution": "Now fully complete, human genome reveals new secrets - Berkeley News · web-cd16ea860ef456eb · 2026-12-27 · 7d307cea9a69f30e5579601dd42d0a85c3d872de4800c250e7ee31aacd102e27",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Now fully complete, human genome reveals new secrets - Berkeley News · web-cd16ea860ef456eb · 2026-12-27 · 7d307cea9a69f30e5579601dd42d0a85c3d872de4800c250e7ee31aacd102e27",
+      "url": ""
+    },
+    {
+      "edition": "web-2f3e62e1b57c8ac9 · 2026-12-27 · 3965dcd54b92d504037ec1fecbdb7f5c8580519ac3b8e76f97ed6d78ab7ea014",
+      "id": "source-1701537f15a715a4654dbea4",
+      "locator": "https://medlineplus.gov/genetics/understanding/mutationsanddisorders/genemutation/",
+      "policy": {
+        "attribution": "What is a gene variant and how do variants occur?: MedlinePlus Genetics · web-2f3e62e1b57c8ac9 · 2026-12-27 · 3965dcd54b92d504037ec1fecbdb7f5c8580519ac3b8e76f97ed6d78ab7ea014",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is a gene variant and how do variants occur?: MedlinePlus Genetics · web-2f3e62e1b57c8ac9 · 2026-12-27 · 3965dcd54b92d504037ec1fecbdb7f5c8580519ac3b8e76f97ed6d78ab7ea014",
+      "url": ""
+    },
+    {
+      "edition": "PMC10906958 · 2026-12-27 · 0d4475e769e4c46b0f11b3781fc084813af4d4b907bba4b5446dc1f0c96dde6a",
+      "id": "source-4e14bb2abaf330fd4c10865e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10906958.1/PMC10906958.1.xml",
+      "policy": {
+        "attribution": "Historical Highlight: The Chemical Characterization of the Pneumococcal Transforming Principle · PMC10906958 · 2026-12-27 · 0d4475e769e4c46b0f11b3781fc084813af4d4b907bba4b5446dc1f0c96dde6a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Historical Highlight: The Chemical Characterization of the Pneumococcal Transforming Principle · PMC10906958 · 2026-12-27 · 0d4475e769e4c46b0f11b3781fc084813af4d4b907bba4b5446dc1f0c96dde6a",
+      "url": ""
+    },
+    {
+      "edition": "PMC9729109 · 2026-12-27 · 8bc2a1e96179e0bf0cfd82d969ccb8700ffcf4ba55b896d3faadd5ce3c089794",
+      "id": "source-a76c0dc223ec1fb934f11297",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9729109.1/PMC9729109.1.xml",
+      "policy": {
+        "attribution": "A 2-million-year-old ecosystem in Greenland uncovered by environmental DNA · PMC9729109 · 2026-12-27 · 8bc2a1e96179e0bf0cfd82d969ccb8700ffcf4ba55b896d3faadd5ce3c089794",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A 2-million-year-old ecosystem in Greenland uncovered by environmental DNA · PMC9729109 · 2026-12-27 · 8bc2a1e96179e0bf0cfd82d969ccb8700ffcf4ba55b896d3faadd5ce3c089794",
+      "url": ""
+    }
+  ],
+  "title": "ADN",
+  "type": "Article"
+}

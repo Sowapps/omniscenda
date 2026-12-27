@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "3e10a8bfbf23a031895d00f06efe6d28fd27ce0d9304b91fbd0eff724b0bd93e": [
+      [
+        389,
+        397,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        602,
+        612,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "c52a79bddfd0e2bd4c7020226e0c35a7d834fe7e07ac830b9d2b4e73495e3d0b": [
+      [
+        1344,
+        1347,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "76b120c1d20d3abc505e2a2fa415e7a89cd7df7a4cb07beca8ed0fa18ef30e04": [
+      [
+        3,
+        8,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "929d7c28697da6b53a90d9078e750b5fd255c5b17403f17e3fa050b2f8bfdb44": [
+      [
+        258,
+        264,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "ADN",
+    "proper": true,
+    "forms": [
+      "ADN",
+      "acide désoxyribonucléique",
+      "acides désoxyribonucléiques",
+      "DNA"
+    ]
+  }
+}
