@@ -1,0 +1,53 @@
+{
+  "texts": {
+    "e0010a7b6382746f89865671d2a2b9da07c9a31e3b2cdaf24ad98d9b68c58a03": [
+      [
+        388,
+        391,
+        "article-03f2d8ff5f353dcf8eb52c92"
+      ],
+      [
+        398,
+        402,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ],
+      [
+        465,
+        476,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        854,
+        863,
+        "article-f2a61374096be85527d0fec4"
+      ],
+      [
+        1360,
+        1366,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "6af41a9f17028e6cd529bba770849535f5e0f85d01c13eee0e7991f0d03723d8": [
+      [
+        216,
+        222,
+        "article-c017196467a7d3c37d207199"
+      ],
+      [
+        226,
+        236,
+        "article-fdb5115dc5e1aaed408b4882"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Go (langage)",
+    "proper": true,
+    "forms": [
+      "Go",
+      "Golang",
+      "langage Go"
+    ]
+  }
+}

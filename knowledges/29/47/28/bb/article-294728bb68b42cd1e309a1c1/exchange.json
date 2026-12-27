@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Go est un langage de programmation compilé et concurrent, à typage statique, conçu chez Google et rendu public en 2009.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/langages",
+  "alias": "go-langage",
+  "filename": "article-294728bb68b42cd1e309a1c1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "cffea3d53c50d26294f1a0a6c7e64fdcda191a883ff7276b3a471cc3592b35d0",
+    "layout.json": "3e7bba2b7abb272c07fba9c375c6bdf9405f0f90b4014b56b741473b3a2e9394",
+    "links.json": "d2ee65fb3c878e4a489cca6dfe9e3856056db879212e4b0958b8d2d70dd7d259",
+    "record.json": "aa2a839ec385077a4ea66e1bd89645d76fa27bc28c15f742d311647448f08ee9"
+  }
+}
