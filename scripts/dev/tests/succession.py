@@ -6,7 +6,6 @@ import runpy
 import os
 from pathlib import Path
 import sys
-import shlex
 import shutil
 import subprocess as sp
 import tempfile
@@ -168,8 +167,10 @@ with tempfile.TemporaryDirectory() as work:
         (stub/name).write_text('#!/bin/sh\ncase "$*" in *--help) echo "--disable --sandbox SESSION_ID"; exit;; esac\n{ echo "'+name+'"; for a in "$@"; do echo "$a"; done; '
                                'echo "color=${NO_COLOR-unset} codex=${CODEX_THREAD_ID-unset} claude=${CLAUDECODE-unset}"; } > "$HOME/opened"\n')
         (stub/name).chmod(0o755)
+    (stub/'forge').write_text('#!/bin/sh\n# A stand-in for the launcher of the forge: one session, the environment of a new login.\n[ "$1 $2 $3 $4" = "agent start ADP --" ] || exit 64\nshift 4\nif [ -e "$HOME/session" ]; then echo joined > "$HOME/joined"; exit 0; fi\nexec env -i HOME="$HOME" PATH=/usr/bin:/bin TERM=xterm "$@"\n')
+    (stub/'forge').chmod(0o755)
     base.pop('CODEX_THREAD_ID')
-    env = {**base,'PATH':str(stub)+os.pathsep+os.environ['PATH'],'NO_COLOR':'1','TMUX_TMPDIR':work,'TERM':'xterm'}
+    env = {**base,'PATH':str(stub)+os.pathsep+os.environ['PATH'],'NO_COLOR':'1','TERM':'xterm'}
 
     def terminal(*args):
         """Run the launcher on a real terminal. Return the process and a reader for its output."""
@@ -259,171 +260,88 @@ with tempfile.TemporaryDirectory() as work:
     finally:
         os.readlink=real
 
-    tmux=['tmux','-L','test','-f','/dev/null']
-    running=[str(Path(work)/'claude'),'-c','import time;time.sleep(60)','--session-id',new]
-    def until(check):
-        for _ in range(100):
-            if value:=check():
-                return value
-            time.sleep(.05)
-        raise AssertionError('Timed out')
-    def quiet(*args):
-        return sp.run([*tmux,*args],env=env,capture_output=True,text=True,timeout=10).stdout.strip()
-    try:
-        sp.run([*tmux,'new-session','-d','-s','other','sleep 60'],env=env,check=True)
-        sp.run([*tmux,'new-session','-d','-s','lead',*running],env=env,check=True)
-        until(lambda:quiet('display-message','-p','-t','=lead:','#{pane_current_command}')=='claude')
-        (Path(work)/'opened').unlink()
-        for args in ((),('claude',)):
-            child,finish=terminal(*args)
-            until(lambda:quiet('list-clients','-F','#{client_session}')=='lead')
-            quiet('detach-client','-s','lead')
-            assert finish()[0]==0 and not (Path(work)/'opened').exists()
-        assert quiet('list-panes','-a','-F','#{session_name}').splitlines()==['lead','other']
-        quiet('kill-session','-t','=lead')
-        # A client suspended in this terminal comes back with the same command, as often as needed.
-        sp.run([*tmux,'new-session','-d','-s','same','-c',str(root),'bash --norc --noprofile -i'],env=env,check=True)
-        def clients():
-            return [int(p) for p in sp.run(['pgrep','-f','^'+str(Path(work)/'claude')+' .*'+new],
-                                           capture_output=True,text=True).stdout.split()]
-        def status(pid):
-            return Path('/proc',str(pid),'stat').read_text().rpartition(')')[2].split()
-        def front(pid):
-            return status(pid)[0]!='T' and status(pid)[2]==status(pid)[5]
-        def keys(*args):
-            quiet('send-keys','-t','=same:',*args)
-        keys(shlex.join(running),'Enter')
-        first,=until(clients)
-        until(lambda:front(first))
-        keys('C-z')
-        until(lambda:status(first)[0]=='T')
-        for _ in range(2):
-            keys('bash scripts/dev/adp.sh','Enter')
-            until(lambda:front(first))
-            keys('C-z')
-            until(lambda:status(first)[0]=='T' and status(first)[5]==quiet('display-message','-p','-t','=same:','#{pane_pid}'))
-        # From another terminal, the suspended one is shown with its explanation, and nothing is typed there.
-        def shown(name):
-            until(lambda:quiet('list-clients','-F','#{client_session}')==name)
-            time.sleep(.3)
-            assert status(first)[0]=='T' and quiet('capture-pane','-p','-t','='+name+':')==before
-            quiet('detach-client','-s',name)
-        before=quiet('capture-pane','-p','-t','=same:')
-        child,finish=terminal()
-        shown('same')
-        code,out=finish()
-        assert code==0 and 'Session suspended in this terminal' in out,out
-        # The same command there continues it.
-        keys('bash scripts/dev/adp.sh','Enter')
-        until(lambda:front(first))
-        # A client in use elsewhere is shown. The one suspended here must stay suspended.
-        keys('C-z')
-        until(lambda:status(first)[0]=='T')
-        sp.run([*tmux,'new-session','-d','-s','lead',*running],env=env,check=True)
-        used=until(lambda:next((p for p in clients() if p!=first),None))
-        def elsewhere(*suspended):
-            keys('bash scripts/dev/adp.sh','Enter')
-            until(lambda:quiet('list-clients','-F','#{client_session}')=='lead')
-            assert status(used)[0]!='T' and all(status(p)[0]=='T' for p in suspended)
-            quiet('detach-client','-s','lead')
-            until(lambda:not quiet('list-clients'))
-        elsewhere(first)
-        # Even when the suspended one was opened last.
-        keys(shlex.join(running),'Enter')
-        late=until(lambda:next((p for p in clients() if p not in (first,used)),None))
-        until(lambda:front(late))
-        keys('C-z')
-        until(lambda:status(late)[0]=='T')
-        elsewhere(first,late)
-        for pid in (used,late):
-            os.kill(pid,9)
-        until(lambda:clients()==[first])
-        # Stopped without a waiting shell: it must continue and receive no key.
-        for pid in clients():
-            os.kill(pid,9)
-        quiet('kill-session','-t','=same')
-        until(lambda:not clients())
-        sp.run([*tmux,'new-session','-d','-s','bare','-c',str(root),shlex.join(running)+'; sleep 60'],env=env,check=True)
-        alone,=until(clients)
-        until(lambda:front(alone))
-        os.kill(alone,19)
-        until(lambda:status(alone)[0]=='T')
-        child,finish=terminal()
-        until(lambda:front(alone) and quiet('list-clients','-F','#{client_session}')=='bare')
-        assert 'adp.sh' not in quiet('capture-pane','-p','-t','=bare:')
-        quiet('detach-client','-s','bare')
-        assert finish()[0]==0
-        os.kill(alone,9)
-        quiet('kill-session','-t','=bare')
-        until(lambda:not clients())
-        sp.run([*tmux,'new-session','-d','-s','same','-c',str(root),'bash --norc --noprofile -i'],env=env,check=True)
-        keys(shlex.join(running),'Enter')
-        first,=until(clients)
-        until(lambda:front(first))
-        keys('C-z')
-        until(lambda:status(first)[0]=='T')
-        # The client opened last wins over an older one left suspended.
-        time.sleep(.3)
-        keys(shlex.join(running),'Enter')
-        second=until(lambda:next((p for p in clients() if p!=first),None))
-        until(lambda:front(second))
-        keys('C-z')
-        until(lambda:status(second)[0]=='T')
-        keys('bash scripts/dev/adp.sh','Enter')
-        until(lambda:front(second))
-        assert status(first)[0]=='T' and len(clients())==2 and not (Path(work)/'opened').exists()
-        # From another window of the same session, select the client instead of nesting it.
-        until(lambda:front(second))
-        quiet('new-window','-t','=same:','-c',str(root),'bash --norc --noprofile -i')
-        keys('bash scripts/dev/adp.sh','Enter')
-        until(lambda:quiet('display-message','-p','-t','=same:','#{pane_current_command}')=='claude')
-        for pid in (first,second):
-            os.kill(pid,9)
-        quiet('kill-session','-t','=same')
-        until(lambda:sp.run(['pgrep','-f',new],capture_output=True).returncode)
-        sessions=Path(work)/'.claude/sessions'
-        sessions.mkdir()
-        idle='import time;time.sleep(60)'
-        # Launch arguments, conversation recorded by the client, launcher arguments, result.
-        for client,args,serves,call,message in [
-                ('claude',['--session-id',new],None,(),'outside tmux'),
-                ('claude',['--continue'],new,(),'outside tmux'),
-                ('claude',['--session-id',new],str(uuid.uuid4()),(),None),
-                ('claude',['--continue'],None,(),'Cannot identify'),
-                ('claude',['--resume','--model','opus'],None,(),'Cannot identify'),
-                ('claude',['--session-id',str(uuid.uuid4())],None,(),'Cannot identify'),
-                ('claude',['-p','--resume',new],None,(),None),
-                ('codex',['-p','profile','resume',old],None,('codex',),'outside tmux'),
-                ('codex',['resume',old],str(uuid.uuid4()),('codex',),None),
-                ('codex',[],old,('codex',),'outside tmux'),
-                ('codex',['exec','resume',old],None,('codex',),None)]:
-            (Path(work)/'opened').unlink(missing_ok=True)
-            history=Path(work)/('rollout-test-'+str(serves)+'.jsonl')
-            history.write_text('')
-            script='f=open('+repr(str(history))+');'+idle if client=='codex' and serves else idle
-            save('holder','claude '+new)
-            with sp.Popen([str(Path(work)/client),'-c',script,*args],cwd=root) as outside:
-                record=sessions/(str(outside.pid)+'.json')
-                try:
-                    time.sleep(.3)
-                    if client=='claude' and serves:
-                        born=Path('/proc',str(outside.pid),'stat').read_text().rpartition(')')[2].split()[19]
-                        record.write_text(json.dumps(dict(sessionId=serves,procStart=born)))
-                        record.chmod(0o644)
-                    code,out=terminal(*call)[1]()
-                    assert (code==1 and message in out) if message else code==0,(args,serves,out)
-                    # A session that cannot be moved must be named, never left for the operator to find.
-                    assert message!='outside tmux' or '(process '+str(outside.pid)+', opened ' in out,out
-                    assert (Path(work)/'opened').exists()==(message is None)
-                    assert named().split()[0]==('codex' if client=='codex' and not message else 'claude')
-                finally:
-                    outside.kill()
-                    record.unlink(missing_ok=True)
-    finally:
-        quiet('kill-server')
+    # The session of the forge launcher is joined. A client opened anywhere else is named, never opened twice.
+    sessions=Path(work)/'.claude/sessions'
+    sessions.mkdir()
+    idle='import time;time.sleep(60)'
+    def state_of(pid):
+        return Path('/proc',str(pid),'stat').read_text().rpartition(')')[2].split()[0]
+    def attempt(client,args,serves,call,common=False,stopped=False,holder='claude '+new):
+        """Open while one client runs. Return the result, its text and what the stand-ins saw."""
+        for name in ('opened','joined'):
+            (Path(work)/name).unlink(missing_ok=True)
+        history=Path(work)/('rollout-test-'+str(serves)+'.jsonl')
+        history.write_text('')
+        script='f=open('+repr(str(history))+');'+idle if client=='codex' and serves else idle
+        save('holder',holder)
+        inside={**os.environ,'OS_ADP_SESSION':'1'} if common else {k:v for k,v in os.environ.items() if k!='OS_ADP_SESSION'}
+        with sp.Popen([str(Path(work)/client),'-c',script,*args],cwd=root,env=inside,start_new_session=True) as outside:
+            record=sessions/(str(outside.pid)+'.json')
+            try:
+                time.sleep(.3)
+                if client=='claude' and serves:
+                    born=Path('/proc',str(outside.pid),'stat').read_text().rpartition(')')[2].split()[19]
+                    record.write_text(json.dumps(dict(sessionId=serves,procStart=born)))
+                    record.chmod(0o644)
+                if common:
+                    (Path(work)/'session').touch()
+                if stopped:
+                    os.kill(outside.pid,19)
+                    time.sleep(.1)
+                    assert state_of(outside.pid)=='T'
+                code,out=terminal(*call)[1]()
+                assert state_of(outside.pid)!='T' or not common
+                return code,out,(Path(work)/'opened').exists(),(Path(work)/'joined').exists(),outside.pid
+            finally:
+                outside.kill()
+                record.unlink(missing_ok=True)
+                (Path(work)/'session').unlink(missing_ok=True)
+
+    for call in ((),('claude',)):
+        for stopped in (False,True):
+            code,out,started,met,_=attempt('claude',['--resume',new],None,call,common=True,stopped=stopped)
+            assert (code,started,met)==(0,False,True),out
+    # Launch arguments, conversation recorded by the client, launcher arguments, result.
+    for client,args,serves,call,message in [
+            ('claude',['--session-id',new],None,(),'already open'),
+            ('claude',['--continue'],new,(),'already open'),
+            ('claude',['--session-id',new],str(uuid.uuid4()),(),None),
+            ('claude',['--continue'],None,(),'Cannot identify'),
+            ('claude',['--resume','--model','opus'],None,(),'Cannot identify'),
+            ('claude',['--session-id',str(uuid.uuid4())],None,(),'Cannot identify'),
+            ('claude',['-p','--resume',new],None,(),None),
+            ('codex',['-p','profile','resume',old],None,('codex',),'already open'),
+            ('codex',['resume',old],str(uuid.uuid4()),('codex',),None),
+            ('codex',[],old,('codex',),'already open'),
+            ('codex',['exec','resume',old],None,('codex',),None)]:
+        code,out,started,met,pid=attempt(client,args,serves,call)
+        assert (code==1 and message in out) if message else code==0,(args,serves,out)
+        # A session that cannot be joined must be named, never left for the operator to find.
+        assert message!='already open' or '(process '+str(pid)+', opened ' in out,out
+        assert started==(message is None) and not met
+        assert named().split()[0]==('codex' if client=='codex' and not message else 'claude')
+    # The other client still at work, in the common session or not: nothing opens and the holder stays.
+    for common in (False,True):
+        code,out,started,met,pid=attempt('claude',['--resume',new],None,('codex',),common=common)
+        assert code==1 and 'ADP OS Claude is still open' in out and '(process '+str(pid) in out,out
+        assert not started and not met and named()=='claude '+new
+    # A client already joined becomes the holder when the operator names it.
+    code,out,started,met,_=attempt('claude',['--resume',new],None,('claude',),common=True,holder='codex '+old)
+    assert (code,started,met)==(0,False,True) and named()=='claude '+new,out
+    # Without the launcher of the forge nothing opens.
+    bare=Path(work)/'bare'
+    bare.mkdir()
+    for tool in ('bash','dirname','realpath','python3','git','ps','env'):
+        (bare/tool).symlink_to(shutil.which(tool))
+    everywhere=env['PATH']
+    env['PATH']=str(bare)  # Never the real launcher of the host.
+    (Path(work)/'opened').unlink(missing_ok=True)
+    code,out=terminal()[1]()
+    assert code==1 and 'launcher of the forge is missing' in out and not (Path(work)/'opened').exists()
+    env['PATH']=everywhere
     save('holder','claude '+new)
     save('claude-lead.json',dict(thread=new,model='opus',effort='low'))
     launch('--status',expected=False)
     save('claude-lead.json',dict(thread=str(uuid.uuid4()),model='opus',effort='high'))
     launch('--status',expected=False)
-    print('PASS SoHub handover, two native fixtures, reverse transfer, snapshot, stale evidence, concurrent calls, crash, operator quota recovery both ways, rejoining an open client and naming the holder')
+    print('PASS SoHub handover, two native fixtures, reverse transfer, snapshot, stale evidence, concurrent calls, crash, operator quota recovery both ways, joining the common session, refusing a second opening and naming the holder')

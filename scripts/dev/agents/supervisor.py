@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import shutil
 import subprocess as sp
 import sys
 import tempfile
@@ -84,6 +85,29 @@ def interactive(command):
     os.execvp(command[0], command)
 
 
+def ready(folder, client, configured):
+    """Say in the terminal of the operator whatever would prevent the opening. Nothing is opened, nor any holder changed for a client that cannot open."""
+    if not shutil.which('forge'):
+        raise ValueError('The launcher of the forge is missing here. Run this command on the forge.')
+    if not configured:
+        return
+    initial_holder(folder)
+    current = succession.holder(folder)
+    client = client or current
+    if client != current:
+        succession.operator_shell()
+    for other in succession.CLIENTS:
+        if other != client and (folder/succession.CLIENTS[other]).exists() or other == 'claude' != client and (folder/'claude-lead.json').exists():
+            for pid in succession.live(other, succession.binding(folder, other), folder.parents[1]):
+                raise ValueError(succession.title(other)+' is still open'+succession.place(pid)+'. Close it, then run this command again.')
+    thread = succession.binding(folder, client)
+    if succession.joined(folder, client, thread):
+        if client != current:
+            succession.designate(folder, current, client)
+    elif client == 'claude':
+        succession.claude_command(folder, thread)
+
+
 def transfer_evidence(folder):
     return (any(os.path.lexists(folder/name) for name in ('claude-thread','claude-lead.json','active.json'))
             or any(folder.glob('*.transferred')) or any(folder.glob('*.closed.json')))
@@ -114,6 +138,7 @@ def main():
     action.add_argument('--snapshot', metavar='PLAN')
     action.add_argument('--transfer', nargs=3, metavar=('OLD','NEW','PLAN'))
     action.add_argument('--recover', nargs=3, metavar=('OLD','NEW','PLAN'))
+    parser.add_argument('--ready', action='store_true', help='Check that the client can open, without opening it')
     action.add_argument('client', nargs='?', choices=succession.CLIENTS,
                         help='Open this client and make it the holder. Without a name, open the current holder')
     args = parser.parse_args()
@@ -154,6 +179,8 @@ def main():
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ValueError('Run the supervisor in an interactive terminal.')
     with succession.locked(succession.home()):
+        if args.ready:
+            return ready(folder, args.client, configured)
         if not configured and not path.exists():
             if args.client == 'claude':
                 raise ValueError('Recover the existing binding first')
@@ -166,17 +193,17 @@ def main():
         thread = succession.binding(folder, client)
         if client != current:
             succession.operator_shell()
-        command = succession.rejoin(folder, client, thread)
-        if command is None:
-            fd = os.open(folder/(client+'.interactive.lock'), os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
-            try:
-                fcntl.flock(fd, fcntl.LOCK_EX|fcntl.LOCK_NB)
-            except BlockingIOError:
-                raise ValueError('Session already open. Rejoin the existing terminal.') from None
-            os.set_inheritable(fd, True)
-            command = (succession.claude_command(folder, thread) if client == 'claude' else
-                       ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),
-                        '--sandbox','workspace-write', thread])
+        if succession.joined(folder, client, thread):
+            raise ValueError('Session already open. Run scripts/dev/adp.sh to join it.')
+        fd = os.open(folder/(client+'.interactive.lock'), os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError('Session already open. Rejoin the existing terminal.') from None
+        os.set_inheritable(fd, True)
+        command = (succession.claude_command(folder, thread) if client == 'claude' else
+                   ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),
+                    '--sandbox','workspace-write', thread])
         # The client can be opened. Only now does naming it change the holder.
         if client != current:
             succession.designate(folder, current, client)
