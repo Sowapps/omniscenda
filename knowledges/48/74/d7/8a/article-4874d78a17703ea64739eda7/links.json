@@ -23,7 +23,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "bfed6cbd18b649a277b6afd3828c30e25557d51538e67b4fa7deae5ead2cdd83": [
+      [
+        1389,
+        1391,
+        "article-294728bb68b42cd1e309a1c1"
+      ],
+      [
+        1404,
+        1406,
+        "article-294728bb68b42cd1e309a1c1"
+      ]
+    ]
+  },
   "names": {
     "title": "Git",
     "proper": true,
