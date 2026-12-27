@@ -146,6 +146,7 @@ def unpack(identity, files):
         need(meta.get("origin") in ORIGINS and type(meta.get("revision")) is int and meta["revision"] > 0, "invalid origin or revision")
         need(meta.get("status") in ("published", "to-complete", "withdrawn"), "unknown status")
         need("clinical" not in meta or type(meta["clinical"]) is bool, "invalid clinical level")
+        need("meaning" not in meta or isinstance(meta["meaning"], str) and 0 < len(meta["meaning"]) <= 300, "invalid meaning")
         if meta["status"] == "withdrawn":
             need(isinstance(meta.get("accepted"), dict) and str(meta["revision"]) in meta["accepted"], "a withdrawal without the proof of what was accepted")
             return Dossier(identity, meta, files={"exchange.json": files["exchange.json"]})
@@ -177,6 +178,16 @@ def unpack(identity, files):
         raise Later(f"the check of a knowledge was cut ({type(error).__name__})") from None
     except (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError) as error:
         raise Refused(f"invalid knowledge ({type(error).__name__}: {str(error)[:120]})") from None
+
+
+def reciprocal(one, other):
+    """Each title is one of the names of the other knowledge, and one of them is written in several words: one subject written twice.
+
+    Two short names prove nothing: « AI » and « IA » both name two different subjects. Then both texts stay readable.
+    """
+    def names(d):
+        return {plain(name) for name in [d.title, *d.links.get("names", {}).get("forms", [])]}
+    return max(len(re.findall(r"\w{2,}", d.title)) for d in (one, other)) > 1 and plain(one.title) in names(other) and plain(other.title) in names(one)
 
 
 def same(one, other):
@@ -258,6 +269,7 @@ class Catalogue:
         exact = {key: (alias, order) for alias, key, _, order in (index or {}).get("entries", [])}
         marks = json.loads(self.optional("to-complete.json") or b"{}")
         clinical = json.loads(self.optional("clinical.json") or b"{}")
+        meanings = json.loads(self.optional("meanings.json") or b"{}")
         used, result = {"omniscenda"}, {}
         for identity, (filename, entry) in sorted(self.entries.items()):
             article = entry["article"]
@@ -277,7 +289,7 @@ class Catalogue:
                                     origin=self.origin, assets=self.illustration(identity), layout=self.optional(f"layouts/{identity}.json"),
                                     links=json.loads(self.optional(f"links/{identity}.json") or b"{}"),
                                     mark=mark.get("reason") if mark.get("revision") == article["revision"] else None,
-                                    extra={"clinical": clinical[identity]} if identity in clinical else None)
+                                    extra={name: rows[identity] for name, rows in (("clinical", clinical), ("meaning", meanings)) if identity in rows})
         return result
 
     def optional(self, name):
@@ -327,6 +339,9 @@ def assemble(dossiers, project, *, contribution_link=True):
     clinical = {key: d.meta["clinical"] for key, d in shown.items() if "clinical" in d.meta}
     if clinical:
         files["clinical.json"] = tree.encode(clinical)
+    meanings = {key: d.meta["meaning"] for key, d in shown.items() if "meaning" in d.meta}
+    if meanings:
+        files["meanings.json"] = tree.encode(meanings)
     gone = {key: d.meta for key, d in sorted(dossiers.items()) if d.withdrawn}
     if gone:
         files["withdrawn.json"] = tree.encode(gone)
@@ -598,6 +613,8 @@ class Exchange:
                 conflicts.append((mine, other, "corrected on both sides"))
             elif twin and twin != key:
                 conflicts.append((mine, theirs[twin], "the same title was created on both sides"))
+            elif not other and not mine.withdrawn and (twin := next((k for k, d in theirs.items() if not d.withdrawn and reciprocal(mine, d)), None)):
+                conflicts.append((mine, theirs[twin], "the same subject was created under two names"))
             else:
                 ours.append(mine)
         for mine, other, reason in conflicts:

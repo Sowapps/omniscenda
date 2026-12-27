@@ -4,7 +4,7 @@ export async function render(ui) {
   const can = op => actor?.founder === true || actor?.actions?.includes(op);
   const statuses = {
     queued: t("En attente", "Waiting"), running: t("En cours", "At work"), delivered: t("Acquise", "Acquired"),
-    refused: t("Non acquise", "Not acquired"), stopped: t("Arrêtée", "Stopped")
+    refused: t("Non acquise", "Not acquired"), stopped: t("Arrêtée", "Stopped"), choice: t("Sens à choisir", "Meaning to choose")
   };
   const time = seconds => new Intl.DateTimeFormat(lang, {dateStyle:"medium", timeStyle:"short"}).format(new Date(seconds * 1000));
   const minutes = seconds => `${Math.max(1, Math.round(seconds / 60))} min`;
@@ -45,11 +45,15 @@ export async function render(ui) {
     if (loss) return t("La fiche reste publiée. Éléments qui seraient perdus : ", "The current edition stays published. Items that would be lost: ") +
       (lang === "fr" ? loss.replace(/(^|, )(measure|link to|source|figure|slug|title|revision) /g,
         (_, separator, word) => separator + ({measure:"mesure", "link to":"lien vers", source:"source", figure:"nombre", slug:"adresse", title:"titre", revision:"édition"})[word] + " ") : loss);
+    const other = reason.match(/treats another subject and stays unpublished: (.*)/i)?.[1];
+    if (other) return t("Le texte traite un autre sujet. Il est gardé et reste non publié : ", "The text treats another subject. It is kept and stays unpublished: ") + other;
     const known = [
       [/validator refused/, "Le texte ne respecte pas toutes les règles de publication.", "The text does not follow every publication rule."],
       [/time limit/, "Le temps accordé est écoulé.", "The time allowed is over."],
       [/token limit|allowance/, "Le volume accordé est atteint.", "The volume allowed is reached."],
       [/same text again/, "Le rédacteur n’arrive plus à améliorer le texte.", "The writer cannot improve the text any more."],
+      [/^Kept as it is$/, "Gardée telle quelle.", "Kept as it is."],
+      [/has just been published/, "Une fiche au nom proche vient de paraître. La publication reprend toute seule.", "A knowledge with a similar name was just published. The publication goes on by itself."],
       [/Stopped by request|^stopped$/, "Arrêtée sur demande.", "Stopped by request."],
       [/illustration could not be reviewed/i, "L’illustration n’a pas pu être vérifiée. La fiche reste publiée.", "The illustration could not be checked. The current edition stays published."],
       [/lose something|would be lost/i, "La nouvelle édition ferait perdre une information. La fiche reste publiée.", "The new edition would lose information. The current edition stays published."],
@@ -90,6 +94,27 @@ export async function render(ui) {
       }}, label);
   }
 
+  /** The title is taken, and the reader wants a homonym. A few words tell OS which subject to write about. */
+  function another(title, done, at) {
+    const words = el("input", {name:"meaning", required:true, minlength:3, maxlength:240});
+    return el("form", {onsubmit:async event => {
+      event.preventDefault();
+      const button = event.submitter;
+      if (button) button.disabled = true;
+      try {
+        await api("K02", {title, meaning:words.value, at:at()});
+        done();
+        await refresh();
+        notice(t("Demande enregistrée. La page peut être fermée.", "Request saved. You can close this page."));
+      } catch (error) {
+        if (button) button.disabled = false;
+        if (error.status === 409) notice(why(error.message), true);
+        else report(error);
+      }
+    }}, el("label", {}, t("Ou un autre sujet du même nom, en quelques mots", "Or another subject with this name, in a few words"), words),
+    el("button", {type:"submit", class:"secondary"}, t("Demander cet autre sujet", "Ask for this other subject")));
+  }
+
   function form() {
     const names = el("textarea", {name:"titles", required:true, rows:3, maxlength:4800});
     const when = el("input", {name:"at", type:"datetime-local"});
@@ -99,7 +124,7 @@ export async function render(ui) {
     const start = () => when.value ? Math.floor(new Date(when.value).getTime() / 1000) : undefined;
     const plain = title => title.normalize("NFKC").replaceAll("’", "'").toLowerCase().trim().replace(/\s+/g, " ");
     names.addEventListener("input", () => offer.replaceChildren());
-    return el("form", {onsubmit:async event => {
+    return [el("form", {onsubmit:async event => {
       event.preventDefault();
       submit.disabled = true;
       offer.replaceChildren();
@@ -115,7 +140,10 @@ export async function render(ui) {
           offer.append(el("p", {}, why(error.message)), completeButton(title, {at:start, done:() => {
             names.value = entered().filter(line => plain(line) !== plain(title)).join("\n");
             offer.replaceChildren();
-          }}));
+          }}), another(title, () => {
+            names.value = entered().filter(line => plain(line) !== plain(title)).join("\n");
+            offer.replaceChildren();
+          }, start));
         } else if (error.status === 409) notice(why(error.message), true);
         else report(error);
       } finally {
@@ -124,7 +152,34 @@ export async function render(ui) {
     }},
     el("h2", {}, t("Demander des connaissances", "Ask for knowledges")),
     el("label", {}, t("Titres, un par ligne", "Titles, one per line"), names),
-    el("label", {}, t("Heure de départ, vide pour maintenant", "Start time, empty for now"), when), submit, offer);
+    el("label", {}, t("Heure de départ, vide pour maintenant", "Start time, empty for now"), when), submit), offer];
+  }
+
+  /** The meanings that a title can have. One of them, or a few words, starts the writing. */
+  function choices(item) {
+    const send = async (event, answer) => {
+      event.preventDefault();
+      event.submitter && (event.submitter.disabled = true);
+      event.currentTarget.disabled = true;
+      try {
+        await api("K04", {id:item.id, revision:item.revision, ...answer});
+        document.activeElement?.blur();
+        await refresh();
+        notice(t("Choix enregistré.", "Choice saved."));
+      } catch (error) {
+        report(error);
+        await refresh();
+      }
+    };
+    const label = choice => choice.keep ? t("Garder la fiche telle quelle", "Keep the knowledge as it is")
+      : item.about ? t(`Renommer en « ${choice.title} » et ranger dans ${choice.place}`, `Rename to “${choice.title}” and move to ${choice.place}`) : choice.meaning;
+    const words = el("input", {name:"meaning", required:true, minlength:3, maxlength:240});
+    return [el("p", {}, item.about ? t("Cette fiche semble traiter un autre sujet que celui de son titre. ", "This knowledge seems to treat another subject than its title. ") + item.choices[0].meaning
+        : t("Plusieurs sujets portent ce titre. Lequel voulez-vous ?", "Several subjects bear this title. Which one do you want?")),
+      el("ul", {class:"knowledge-choices"}, item.choices.map((choice, index) => el("li", {}, el("button", {type:"button", class:"secondary",
+        onclick:event => send(event, {choice:index + 1})}, label(choice))))),
+      item.about ? null : el("form", {onsubmit:event => send(event, {meaning:words.value})},
+        el("label", {}, t("Un autre sujet, en quelques mots", "Another subject, in a few words"), words), el("button", {type:"submit"}, t("Choisir ce sujet", "Choose this subject")))];
   }
 
   function row(item, now) {
@@ -137,10 +192,13 @@ export async function render(ui) {
     if (item.status === "queued" && item.at > now) facts.push(t("départ ", "starts ") + time(item.at));
     if (item.seconds) facts.push(minutes(item.seconds));
     if (item.tokens) facts.push(new Intl.NumberFormat(lang).format(item.tokens) + " tokens");
-    const open = ["queued", "running"].includes(item.status);
+    const open = ["queued", "running", "choice"].includes(item.status);
+    const asking = item.status === "choice" && can("K04");
     const suggestion = item.reason && publishedTitle(item.reason);
     return el("li", {}, el("strong", {}, item.title), el("p", {}, facts.join(" · ")),
+      item.meaning && item.status !== "choice" ? el("p", {}, item.meaning) : null,
       item.reason ? el("p", {}, why(item.reason)) : null,
+      asking ? choices(item) : null,
       suggestion && can("K02") ? completeButton(suggestion) : null,
       open && can("K03") ? el("button", {type:"button", class:"secondary", "aria-label":t("Arrêter", "Stop") + " · " + item.title, onclick:async event => {
         event.target.disabled = true;
@@ -161,6 +219,8 @@ export async function render(ui) {
   let markState;
   async function refresh() {
     const data = await api("K01");
+    const typing = list.querySelector("input:focus");
+    if (typing?.value) return;  // Words being typed are never lost to a refresh.
     status.textContent = readiness(data.service);
     trade.replaceChildren(...exchanges(data.service.exchange ?? {}).flat(Infinity));
     list.replaceChildren(el("h2", {}, t("Suivi", "Progress")), data.items.length
@@ -179,7 +239,7 @@ export async function render(ui) {
         el("summary", {}, t(`Voir les autres fiches (${marks.length - 6})`, `Show more (${marks.length - 6})`)), markList(marks.slice(6)))] : [])] : []));
   }
   root.append(status);
-  if (can("K02")) root.append(form());
+  if (can("K02")) root.append(...form());
   root.append(marked, list, trade);
   await refresh();
   setInterval(() => document.hidden || refresh().catch(() => {}), 15000);
