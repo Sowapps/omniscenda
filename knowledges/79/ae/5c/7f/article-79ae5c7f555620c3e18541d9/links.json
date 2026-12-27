@@ -1,0 +1,38 @@
+{
+  "texts": {
+    "f9e8afdbdba8ff7afdefddb9da48719cf0cd25ed1111fea17fac7ed0b27d9229": [
+      [
+        478,
+        512,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "80ccede2f1bdfd8aeeb04544253c7747b0a989adcc69cbe306fc59a4f7ff677e": [
+      [
+        4,
+        30,
+        "article-c263166b8152062440fec7f7"
+      ],
+      [
+        49,
+        74,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        553,
+        572,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Diagnostic médical",
+    "proper": false,
+    "forms": [
+      "Diagnostic médical",
+      "diagnostics médicaux",
+      "diagnose médicale"
+    ]
+  }
+}
