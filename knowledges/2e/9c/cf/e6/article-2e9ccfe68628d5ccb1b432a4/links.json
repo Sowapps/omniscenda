@@ -1,9 +1,74 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "d7ff44c9204590c1fc7030efc18f0b9df20c57198002229ca6fb670b5c2a6bb4": [
+      [
+        144,
+        148,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        270,
+        273,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "307b82d3be38a820bad879ede2906350870e90cb382c3cfe322a167e44367801": [
+      [
+        139,
+        142,
+        "article-29363043df3c92a80c5bc667"
+      ],
+      [
+        347,
+        355,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "c720553afcefab3b589e7b580f000fa9c6a5f23f03a4674a33ba035cfa95f8b7": [
+      [
+        1254,
+        1257,
+        "article-98cade58155cd017710310bf"
+      ]
+    ],
+    "2b9f8dd8e8a3d50024e22ee69a9ffb4d71c07ea92732b975aa349af6318013c3": [
+      [
+        289,
+        294,
+        "article-cf20541c8fb33e7066412009"
+      ],
+      [
+        475,
+        495,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ],
+      [
+        1129,
+        1133,
+        "article-fba73214e60ba237adbf99cd"
+      ],
+      [
+        1170,
+        1180,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ]
+  },
+  "refused": {
+    "d7ff44c9204590c1fc7030efc18f0b9df20c57198002229ca6fb670b5c2a6bb4": [
+      [
+        16,
+        20,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
   "names": {
     "title": "Redirection HTTP",
+    "proper": false,
     "forms": [
+      "Redirection HTTP",
+      "redirections HTTP",
       "redirection d'URL HTTP",
       "redirection 3xx"
     ]
