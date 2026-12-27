@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "L'ARN est une molécule biologique, un acide nucléique présent chez les êtres vivants et certains virus, étudié en biologie moléculaire, qui sert notamment à fabriquer les protéines.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "arn",
+  "filename": "article-796be60418ed22a7d6db8fa0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c3dd850cb3c761f6723b29a9fcb41dec42c8882ffec10fb7661c84ef8b6ae724",
+    "layout.json": "71d2ab02cb189e842e875cf7998b7285f9729b296b64f38beef61b6336647132",
+    "links.json": "cb3b75fac5c0a757876480b34926a100391da75fe28bf7e3d5bf49c9db3b054d",
+    "record.json": "82afb8e41ae16394b8c359550effb563030c6c5e31b00f21e886b6c312ebceda"
+  }
+}

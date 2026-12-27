@@ -1,0 +1,257 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-796be60418ed22a7d6db8fa0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'ARN, ou acide ribonucléique, est une grande molécule biologique formée d'une chaîne d'unités appelées nucléotides. Il appartient, comme l'ADN, à la famille des acides nucléiques. Dans les cellules, l'ADN conserve l'information génétique. L'ARN en porte des copies et participe directement à la fabrication des protéines, au sein de particules nommées ribosomes. Tous les ARN ne servent pourtant pas de plan pour une protéine : certains forment la machinerie de la cellule, d'autres freinent l'expression des gènes, et beaucoup n'ont pas de fonction connue. Chez certains virus, l'ARN constitue le génome lui-même. Il est aussi devenu un outil et une cible pour la médecine.",
+  "leadRefs": [
+    "source-51d6a3ef8fedacedc3af3340",
+    "source-2ed86808cca20e15e5e858c9",
+    "source-3d379710bbb667da70400f73",
+    "source-906dabd8c18916b19242a0e0",
+    "source-345e16c3f8de49509e4e45d6"
+  ],
+  "policy": {
+    "attribution": "ARN",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une molécule proche de l'ADN",
+      "refs": [
+        "source-0130fe3a1dd73acce28b2705",
+        "source-51d6a3ef8fedacedc3af3340",
+        "source-3d379710bbb667da70400f73",
+        "source-906dabd8c18916b19242a0e0"
+      ],
+      "text": "L'ARN et l'ADN sont tous deux formés de nucléotides enchaînés. Contrairement à l'ADN, l'ARN est le plus souvent formé d'un seul brin, c'est-à-dire d'une seule chaîne. Chaque nucléotide porte une base, et l'ordre des bases constitue le message. Les quatre bases de l'ARN sont l'adénine, l'uracile, la cytosine et la guanine.\n\nLes deux molécules diffèrent aussi par leur sucre, le ribose pour l'ARN et le désoxyribose pour l'ADN. Le ribose possède un groupe hydroxyle, un atome d'oxygène lié à un atome d'hydrogène, à une position où le sucre de l'ADN n'en a pas. Les cellules fabriquent d'ailleurs les nucléotides de l'ADN à partir de ceux de l'ARN, en retirant ce groupe. Une autre différence concerne les bases : la thymine de l'ADN dérive de l'uracile, base de l'ARN, par ajout d'un petit groupe chimique appelé méthyle.\n\nLes bases peuvent s'associer deux à deux par des liaisons faibles, dites hydrogène. Cet appariement permet de copier une séquence avec fidélité. Il permet aussi à un court ARN de reconnaître un ARN messager précis. Enfin, une chaîne d'ARN dont certaines parties sont complémentaires peut se replier sur elle-même et prendre une forme qui dépend de sa séquence. Le détail de ces repliements dans l'espace n'est pas présenté ici.\n\nÀ l'état naturel, les acides nucléiques sont vite dégradés par des enzymes, les nucléases, et pénètrent mal dans les cellules. Cette fragilité compte beaucoup lorsqu'on veut en faire des médicaments."
+    },
+    {
+      "heading": "Du gène à la protéine",
+      "refs": [
+        "source-fcfd695c9490f2b90e649580",
+        "source-fbc0221daca9ee9fc580f3b1",
+        "source-51d6a3ef8fedacedc3af3340",
+        "source-6a7097d0448d687644922581",
+        "source-345e16c3f8de49509e4e45d6"
+      ],
+      "text": "La fabrication d'une protéine passe par deux étapes. La transcription copie la séquence d'un gène, faite d'ADN, en ARN messager. La traduction utilise ensuite ce messager pour assembler la protéine, une chaîne d'unités appelées acides aminés. Elle a lieu dans les ribosomes, de grands ensembles d'ARN et de protéines présents chez tous les organismes connus.\n\nLe ribosome lit le messager par groupes de trois nucléotides, les codons. Chaque codon désigne en général un acide aminé précis. Un deuxième type d'ARN, l'ARN de transfert, sert d'adaptateur entre le messager et la protéine en construction. À chaque ajout, un ARN de transfert particulier s'apparie au messager, ce qui permet d'insérer l'acide aminé approprié. L'assemblage se poursuit jusqu'à un codon dit « stop », qui ne correspond à aucun acide aminé.\n\nL'ARN ne se limite donc pas à porter le message. C'est aussi la partie en ARN du ribosome, l'ARN ribosomique, qui catalyse la liaison entre les acides aminés successifs : elle accélère cette réaction chimique comme le ferait une enzyme.\n\nUn même ARN messager peut servir à produire de nombreux exemplaires d'une protéine. Dans les bactéries étudiées vers 1960, il s'est révélé instable : lorsque les chercheurs bloquaient la synthèse d'ARN, celle des protéines s'arrêtait aussitôt."
+    },
+    {
+      "heading": "La répartition des ARN dans la cellule",
+      "refs": [
+        "source-6a7097d0448d687644922581"
+      ],
+      "text": "L'ARN messager est le plus connu, mais il est loin d'être le plus abondant. Selon un article d'Alexander Palazzo et Eliza Lee publié en 2015 dans Frontiers in Genetics, l'ARN ribosomique représente environ 90 % de l'ARN total dans la plupart des cellules humaines. L'ARN de transfert pèse moins lourd. Comme ses molécules sont petites, elles sont cependant plus nombreuses que celles de l'ARN ribosomique.\n\nLes mêmes auteurs estiment qu'une cellule de mammifère cultivée en laboratoire contient de l'ordre de 500 000 molécules d'ARN messager. Les ARN de fonction inconnue y seraient bien plus rares, entre 1 et 4 % de la quantité d'ARN messager. Ce sont des ordres de grandeur. La quantité de certains petits ARN, notamment, dépend du type de cellule."
+    },
+    {
+      "heading": "Les ARN qui ne codent pas de protéine",
+      "refs": [
+        "source-2ed86808cca20e15e5e858c9",
+        "source-6a7097d0448d687644922581"
+      ],
+      "text": "Les ARN dits non codants ne sont pas traduits en protéines. L'ARN ribosomique et l'ARN de transfert en font partie, mais il en existe beaucoup d'autres. On sépare souvent les ARN non codants en courts et longs, selon un seuil de 200 nucléotides que les spécialistes reconnaissent comme arbitraire.\n\nParmi les courts, les microARN et les petits ARN interférents freinent en général l'expression des gènes. Un microARN naît d'un long ARN, découpé une première fois dans le noyau, puis une seconde dans le cytoplasme, le milieu qui entoure le noyau. La forme finale ne compte que 20 à 23 nucléotides.\n\nLes longs ARN non codants forment un ensemble très varié. Quelques-uns ont été étudiés de près. L'ARN HOTAIR, par exemple, attire des protéines vers une région d'un chromosome et contribue à y maintenir des gènes inactifs. Selon une revue publiée en 2017 dans Genomics, Proteomics & Bioinformatics, la grande majorité des ARN non codants récemment découverts n'ont toutefois aucune fonction connue."
+    },
+    {
+      "heading": "Le débat sur la part utile de l'ARN",
+      "refs": [
+        "source-2ed86808cca20e15e5e858c9",
+        "source-6a7097d0448d687644922581"
+      ],
+      "text": "Une grande partie du génome humain est copiée en ARN, alors que ce génome, comme celui des autres grands organismes multicellulaires, est surtout fait d'ADN qui ne code pas de protéines. La revue de 2017 rapporte plusieurs mesures. Le projet ENCODE a trouvé 74,7 % du génome transcrit dans 15 lignées de cellules humaines. Une autre étude, portant sur 23 types de tissus humains, arrive à 85 %. Le projet FANTOM, avec une méthode différente, obtient 63 %. Ces chiffres ne portent pas sur les mêmes échantillons et ne se comparent donc pas directement.\n\nÊtre transcrit ne signifie pas être utile. Dans leur article de 2015, Palazzo et Lee soutiennent que la transcription est un processus désordonné et qu'une bonne part de ces ARN est probablement sans fonction. Ils proposent de considérer un ARN comme non fonctionnel tant qu'aucune donnée ne montre le contraire. Ils admettent aussi que de nombreux ARN utiles restent sans doute à découvrir, et que certains ne sont peut-être produits que dans des cellules encore peu étudiées. La revue de 2017 insiste davantage sur leur importance possible, car de nombreuses variations génétiques associées à des maladies se trouvent hors des gènes codants. Une telle association ne prouve pas, à elle seule, qu'un ARN est en cause."
+    },
+    {
+      "heading": "Les virus à ARN",
+      "refs": [
+        "source-3d379710bbb667da70400f73"
+      ],
+      "text": "Certains virus ont un génome fait d'ARN et non d'ADN. C'est le cas des coronavirus, du virus de l'hépatite C et du poliovirus. Beaucoup copient leur ARN avec une enzyme spécialisée, une ARN polymérase. Les rétrovirus, dont le VIH, emploient une transcriptase inverse, qui passe par une copie en ADN.\n\nCes copies comportent beaucoup d'erreurs. Certaines sont des substitutions, c'est-à-dire le remplacement d'un nucléotide par un autre. Une synthèse publiée en 2017 dans PLoS Pathogens situe le taux de mutation des virus à ARN entre 10⁻⁶ et 10⁻⁴ substitution par nucléotide et par cellule infectée. Cela revient à environ un remplacement pour un million de nucléotides dans le cas le plus bas, et à un pour dix mille dans le cas le plus élevé, par cellule infectée. L'explication principale est l'absence de relecture : la plupart de ces virus ne corrigent pas les erreurs de copie. Les coronavirus et quelques familles proches font exception, car ils possèdent une activité de correction.\n\nCes mutations créent de la diversité, sur laquelle agit la sélection naturelle. Elles ne sont pas pour autant un avantage automatique : beaucoup nuisent au virus."
+    },
+    {
+      "heading": "La découverte du messager",
+      "refs": [
+        "source-345e16c3f8de49509e4e45d6"
+      ],
+      "text": "Avant 1961, on ne savait pas encore avec certitude comment le message de l'ADN parvenait aux ribosomes. À l'Institut Pasteur, Jacques Monod et François Jacob ont proposé l'existence d'un intermédiaire, une copie de l'ADN qu'ils ont nommée ARN messager. D'autres hypothèses circulaient, comme une lecture directe de l'ADN par les ribosomes.\n\nSelon le récit publié par l'Institut Pasteur en 2021, la preuve est venue de deux équipes travaillant aux États-Unis. François Gros se trouvait dans le laboratoire de James Watson, à Harvard. François Jacob et Sydney Brenner travaillaient dans celui de Matthew Meselson, en Californie. Les chercheurs ont marqué l'ARN de bactéries en croissance avec du phosphore radioactif, puis ont repéré celui qui s'associait aux ribosomes. Les deux articles ont paru dans le même numéro de la revue Nature, en mai 1961. Ce récit émane de l'institution de plusieurs des découvreurs et met naturellement leur rôle en avant."
+    },
+    {
+      "heading": "L'hypothèse du monde à ARN",
+      "refs": [
+        "source-51d6a3ef8fedacedc3af3340"
+      ],
+      "text": "Aujourd'hui, l'ADN a besoin de protéines pour être copié, et les protéines dépendent de l'information de l'ADN. Comment un tel système a-t-il pu commencer ? L'hypothèse du monde à ARN, formulée en 1968, propose qu'à un stade ancien de la vie l'ARN ait joué les deux rôles, celui de support de l'information et celui de catalyseur.\n\nElle a gagné en crédit avec la découverte, en 1982 et 1983, de deux ARN capables de catalyser des réactions chimiques. On appelle ces ARN des ribozymes. Le rôle catalytique de l'ARN dans le ribosome va dans le même sens.\n\nCes indices restent indirects. Une synthèse publiée en 2015 dans la revue Life juge l'hypothèse bien étayée, mais relève des problèmes centraux non résolus. On n'expliquait pas comment les premiers nucléotides et les premières chaînes d'ARN s'étaient formés sans êtres vivants. Aucun système d'ARN catalytiques capable de se copier et d'évoluer n'avait non plus été obtenu en laboratoire. Ce bilan est celui de 2015 et ne tient pas compte des travaux ultérieurs."
+    },
+    {
+      "heading": "Les usages en médecine",
+      "refs": [
+        "source-906dabd8c18916b19242a0e0",
+        "source-1a7ea7830b587fd01175b216",
+        "source-345e16c3f8de49509e4e45d6"
+      ],
+      "text": "Deux grandes familles de médicaments visent l'ARN des cellules. Les oligonucléotides antisens sont de courtes chaînes simples d'acide nucléique, parfois faites d'ADN modifié. Les petits ARN interférents sont des chaînes doubles. Les uns et les autres s'apparient à un ARN précis. Selon le médicament, le but est notamment de réduire la production d'une protéine ou de modifier l'épissage, une étape de la préparation du messager avant sa traduction. Une revue publiée en 2022 dans RNA Biology comptait 14 médicaments autorisés visant l'ARN. Le premier petit ARN interférent, le patisiran, a été autorisé en 2018 par l'agence américaine du médicament, la FDA.\n\nLes vaccins à ARN messager reposent sur un autre principe. Ils apportent un messager que les cellules utilisent pour produire temporairement une protéine d'un microbe, ou une partie de cette protéine. Le système immunitaire la reconnaît comme étrangère et réagit, notamment en fabriquant des anticorps, des protéines capables de se fixer au microbe. Si l'organisme rencontre plus tard ce microbe, il peut produire rapidement d'autres anticorps. Les cellules dégradent vite le messager du vaccin, qui n'entre pas dans leur noyau et ne modifie pas l'ADN.\n\nLe premier vaccin de ce type a été autorisé en 2020, pendant la pandémie de Covid-19. L'Institut Pasteur rappelle que leur mise au point a exigé de stabiliser cette molécule fragile et d'organiser une distribution à très basse température.\n\nDes difficultés demeurent pour les médicaments visant l'ARN. La même revue de 2022 souligne qu'il reste difficile d'atteindre efficacement d'autres organes que le foie. Elle signale aussi que des effets indésirables importants peuvent survenir avec les antisens, comme la thrombopénie, une baisse du nombre de plaquettes sanguines. Elle rappelle enfin que des essais cliniques de médicaments à base d'acides nucléiques ont été arrêtés, par exemple avec le revusiran. Les indications de chaque produit relèvent des autorités de santé et ne sont pas traitées ici."
+    }
+  ],
+  "slug": "article-796be60418ed22a7d6db8fa0",
+  "sources": [
+    {
+      "edition": "PMC4390851 · 2026-12-27 · 8b5776a188d267069edba96210e5cc53e834a157470ae0e9a447275442276d8a",
+      "id": "source-51d6a3ef8fedacedc3af3340",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4390851.1/PMC4390851.1.xml",
+      "policy": {
+        "attribution": "RNA Synthesis by in Vitro Selected Ribozymes for Recreating an RNA World · PMC4390851 · 2026-12-27 · 8b5776a188d267069edba96210e5cc53e834a157470ae0e9a447275442276d8a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RNA Synthesis by in Vitro Selected Ribozymes for Recreating an RNA World · PMC4390851 · 2026-12-27 · 8b5776a188d267069edba96210e5cc53e834a157470ae0e9a447275442276d8a",
+      "url": ""
+    },
+    {
+      "edition": "PMC5487525 · 2026-12-27 · 7ba58851f7330e39283d22bec1c7e26b73b60dbb61d9791c5e92a76e3d9133a3",
+      "id": "source-2ed86808cca20e15e5e858c9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5487525.1/PMC5487525.1.xml",
+      "policy": {
+        "attribution": "Transcriptional and Post-transcriptional Gene Regulation by Long Non-coding RNA · PMC5487525 · 2026-12-27 · 7ba58851f7330e39283d22bec1c7e26b73b60dbb61d9791c5e92a76e3d9133a3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Transcriptional and Post-transcriptional Gene Regulation by Long Non-coding RNA · PMC5487525 · 2026-12-27 · 7ba58851f7330e39283d22bec1c7e26b73b60dbb61d9791c5e92a76e3d9133a3",
+      "url": ""
+    },
+    {
+      "edition": "PMC5407569 · 2026-12-27 · a66dd6d0797fba1359ba77854fb8e0dcec3bdfb6a95b8547f60c88d158cb7827",
+      "id": "source-3d379710bbb667da70400f73",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5407569.1/PMC5407569.1.xml",
+      "policy": {
+        "attribution": "The not-so-infinite malleability of RNA viruses: Viral and cellular determinants of RNA virus mutation rates · PMC5407569 · 2026-12-27 · a66dd6d0797fba1359ba77854fb8e0dcec3bdfb6a95b8547f60c88d158cb7827",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The not-so-infinite malleability of RNA viruses: Viral and cellular determinants of RNA virus mutation rates · PMC5407569 · 2026-12-27 · a66dd6d0797fba1359ba77854fb8e0dcec3bdfb6a95b8547f60c88d158cb7827",
+      "url": ""
+    },
+    {
+      "edition": "PMC8865321 · 2026-12-27 · 387be54295f070219927d5e175a3c0426d5ee5e996e73ab8e0ec1d38276033de",
+      "id": "source-906dabd8c18916b19242a0e0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8865321.1/PMC8865321.1.xml",
+      "policy": {
+        "attribution": "Innovative developments and emerging technologies in RNA therapeutics · PMC8865321 · 2026-12-27 · 387be54295f070219927d5e175a3c0426d5ee5e996e73ab8e0ec1d38276033de",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Innovative developments and emerging technologies in RNA therapeutics · PMC8865321 · 2026-12-27 · 387be54295f070219927d5e175a3c0426d5ee5e996e73ab8e0ec1d38276033de",
+      "url": ""
+    },
+    {
+      "edition": "web-4c25fd71a4a958ef · 2026-12-27 · 21abddbb10ac79d0630a0891ce269a6e5a4baac2778d8263e0375c7d65ae931d",
+      "id": "source-345e16c3f8de49509e4e45d6",
+      "locator": "https://www.pasteur.fr/en/whats-new/latest-news/news/discovery-messenger-rna-1961",
+      "policy": {
+        "attribution": "Discovery of messenger RNA in 1961 · web-4c25fd71a4a958ef · 2026-12-27 · 21abddbb10ac79d0630a0891ce269a6e5a4baac2778d8263e0375c7d65ae931d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Discovery of messenger RNA in 1961 · web-4c25fd71a4a958ef · 2026-12-27 · 21abddbb10ac79d0630a0891ce269a6e5a4baac2778d8263e0375c7d65ae931d",
+      "url": ""
+    },
+    {
+      "edition": "web-fd4d086b3e37aca8 · 2026-12-27 · 4c5adeaa0bf43de0836c0e91d3774ef187b4ea8fef604d809e47b982b536b4c8",
+      "id": "source-0130fe3a1dd73acce28b2705",
+      "locator": "https://www.genome.gov/genetics-glossary/Ribonucleic-Acid-RNA",
+      "policy": {
+        "attribution": "Ribonucleic Acid (RNA) · web-fd4d086b3e37aca8 · 2026-12-27 · 4c5adeaa0bf43de0836c0e91d3774ef187b4ea8fef604d809e47b982b536b4c8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ribonucleic Acid (RNA) · web-fd4d086b3e37aca8 · 2026-12-27 · 4c5adeaa0bf43de0836c0e91d3774ef187b4ea8fef604d809e47b982b536b4c8",
+      "url": ""
+    },
+    {
+      "edition": "web-5d972640e82a1b34 · 2026-12-27 · ede125f0a321d93fded2aacae9b74c419f496e481fb2919b2784bb8691a1e7d2",
+      "id": "source-fcfd695c9490f2b90e649580",
+      "locator": "https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/",
+      "policy": {
+        "attribution": "How do genes direct the production of proteins?: MedlinePlus Genetics · web-5d972640e82a1b34 · 2026-12-27 · ede125f0a321d93fded2aacae9b74c419f496e481fb2919b2784bb8691a1e7d2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How do genes direct the production of proteins?: MedlinePlus Genetics · web-5d972640e82a1b34 · 2026-12-27 · ede125f0a321d93fded2aacae9b74c419f496e481fb2919b2784bb8691a1e7d2",
+      "url": ""
+    },
+    {
+      "edition": "web-98034a72309c447c · 2026-12-27 · acd21b786a3e9b501cf34453b311a6c983c61f7f266cf4fcd330513e586855bb",
+      "id": "source-fbc0221daca9ee9fc580f3b1",
+      "locator": "https://www.genome.gov/genetics-glossary/Transfer-RNA-tRNA",
+      "policy": {
+        "attribution": "Transfer RNA (tRNA) · web-98034a72309c447c · 2026-12-27 · acd21b786a3e9b501cf34453b311a6c983c61f7f266cf4fcd330513e586855bb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Transfer RNA (tRNA) · web-98034a72309c447c · 2026-12-27 · acd21b786a3e9b501cf34453b311a6c983c61f7f266cf4fcd330513e586855bb",
+      "url": ""
+    },
+    {
+      "edition": "PMC4306305 · 2026-12-27 · 24cd0a89ed88f63658c7de9aa8136756f1a6ce15449f074dba0dbcb95b6f892d",
+      "id": "source-6a7097d0448d687644922581",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4306305.1/PMC4306305.1.xml",
+      "policy": {
+        "attribution": "Non-coding RNA: what is functional and what is junk? · PMC4306305 · 2026-12-27 · 24cd0a89ed88f63658c7de9aa8136756f1a6ce15449f074dba0dbcb95b6f892d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Non-coding RNA: what is functional and what is junk? · PMC4306305 · 2026-12-27 · 24cd0a89ed88f63658c7de9aa8136756f1a6ce15449f074dba0dbcb95b6f892d",
+      "url": ""
+    },
+    {
+      "edition": "web-ec03b2bfbe017e66 · 2026-12-27 · 897de898d6585cee699a5b31bd9aa858b5d761b716d3facf03df8f831a424978",
+      "id": "source-1a7ea7830b587fd01175b216",
+      "locator": "https://medlineplus.gov/genetics/understanding/therapy/mrnavaccines/",
+      "policy": {
+        "attribution": "What are mRNA vaccines and how do they work?: MedlinePlus Genetics · web-ec03b2bfbe017e66 · 2026-12-27 · 897de898d6585cee699a5b31bd9aa858b5d761b716d3facf03df8f831a424978",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What are mRNA vaccines and how do they work?: MedlinePlus Genetics · web-ec03b2bfbe017e66 · 2026-12-27 · 897de898d6585cee699a5b31bd9aa858b5d761b716d3facf03df8f831a424978",
+      "url": ""
+    }
+  ],
+  "title": "ARN",
+  "type": "Article"
+}
