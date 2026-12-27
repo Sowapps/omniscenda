@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/organismes",
+  "alias": "world-wide-web-consortium",
+  "filename": "article-98cade58155cd017710310bf.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4478db8ebe12b19113b2ca0d03344d8485838ad13f1e1cb1b609fa3e66cfcd99",
+    "layout.json": "84e4b3be154a398dae90083483cb643781e49edfe61e57f7c99136786b298f66",
+    "record.json": "a17fd9edfc8a4da1c37700e4ff4b99d6394143f855903fb145dc65b9819ab356"
+  }
+}
