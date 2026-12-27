@@ -32,7 +32,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "cde09639254615a2324139108cf7985787668fc9fad1e2f43029b621fcab1d60": [
+      [
+        408,
+        419,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
   "names": {
     "title": "PNG",
     "proper": true,
