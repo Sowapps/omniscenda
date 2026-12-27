@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Le cheeseburger est un sandwich chaud de la restauration rapide, d’origine américaine, composé d’un pain rond, d’un steak haché et de fromage fondu.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "cheeseburger",
+  "filename": "article-ecc569952540702603f0de92.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8dc94db7582df1a078b713aebc5627f3178770d3271c37d2bd17ecf12aabe54c",
+    "layout.json": "7a3298ff169d561fd1157450854de48868763e640008e4ddfc405ce850940b5e",
+    "links.json": "1978042e1d8210751a996e18b819c04e3b5df15368d3a4ae171c8e7911b46b91",
+    "record.json": "ed36d29effed28ba09f47ac1ca6291c35faf10a43b9537389c4f6d18eff4745e"
+  }
+}
