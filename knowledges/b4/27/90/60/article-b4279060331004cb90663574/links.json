@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "3671a126ffbbbee45e37d12e93f376a2afe9f97c47c3775c5168c522f44f14f8": [
+      [
+        106,
+        114,
+        "article-6d410fb93fe53cdfef42057a"
+      ]
+    ],
+    "6bc20fde9d02f0fa19e6db11fbf76d1c75be98878ff7232b142ff5e53440f042": [
+      [
+        309,
+        317,
+        "article-0cf85dffe244a90a5fd609c5"
+      ],
+      [
+        670,
+        694,
+        "article-b6a9acbfc0d39832060ad50e"
+      ],
+      [
+        1136,
+        1147,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Médiane statistique",
+    "proper": false,
+    "forms": [
+      "Médiane statistique"
+    ]
+  }
+}
