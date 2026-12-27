@@ -1,0 +1,49 @@
+# Cirque de Navacelles
+
+[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Paysages](../../../../../navigation/geographie/paysages.md)
+
+Le cirque de Navacelles est un site géologique du sud de la France, au bord méridional du Massif central, à cheval sur les départements du Gard et de l’Hérault. Il se trouve près de Blandas et de Saint-Maurice-Navacelles. C’est un vaste méandre abandonné : une ancienne boucle que la rivière Vis a creusée dans des plateaux calcaires, les causses, puis quittée. Le syndicat mixte qui gère le site lui attribue 2 km de diamètre et plus de 300 m de profondeur, et situe le retrait de l’eau il y a 6 000 ans. Une prairie occupe depuis le fond de la boucle. Le lieu est protégé pour son paysage et entouré de plateaux marqués par un long passé d’élevage. 〔1, 2, 3, 4, 5〕
+
+## Un relief en creux dans les causses
+
+Vu des plateaux, le cirque forme une grande cuvette aux pentes abruptes. Le vert de la prairie du fond contraste avec la garrigue des versants, une végétation basse méditerranéenne, et avec les étendues steppiques des hauteurs. Au centre de cette prairie se dresse le Rocher de la Vierge. Le cirque appartient à un ensemble plus long, les gorges de la Vis, dont le fond se parcourt à pied sur 17 km. La rivière a entaillé un même plateau et l’a partagé en trois secteurs : le causse de Blandas, le Larzac méridional et le causse de Campestre-et-Luc. 〔2〕
+
+## Des sédiments marins au canyon
+
+Les causses sont faits de roches calcaires issues de boues déposées au fond de la mer. Le syndicat mixte du Grand Site fait remonter ces dépôts à 200 millions d’années et le dernier retrait marin à 70 millions d’années. La masse calcaire s’est ensuite soulevée et les rivières l’ont entaillée. Une étude parue dans la revue scientifique Earth Surface Dynamics a cherché à mesurer la vitesse de ce creusement. Ses auteurs ont daté l’enfouissement de sédiments transportés par l’eau dans 12 grottes du sud du Massif central, puis comparé cet âge à la hauteur des grottes au-dessus des rivières actuelles. Ils ont notamment travaillé dans la vallée de la Vis. Ils obtiennent une vitesse moyenne d’incision de 88 ± 5 m par million d’années pour la région des Grands Causses. Cette moyenne régionale ne donne ni la vitesse propre au cirque, ni l’âge de son méandre. 〔3, 6〕
+
+## L’abandon du méandre
+
+En s’enfonçant dans le plateau, la Vis a dessiné une boucle encaissée, c’est-à-dire un méandre prisonnier de versants rocheux. Deux explications de son abandon circulent. Selon la notice de Wikipédia en anglais, l’érosion a fini par percer le col du méandre, l’étroite bande de terrain qui séparait ses deux extrémités. La rivière a alors pris ce raccourci. La notice de Wikipédia en français avance une autre explication : la coupure de la boucle tiendrait moins à un recoupement classique qu’à une accumulation de tufs, des roches calcaires déposées par l’eau de la rivière, qui a rehaussé le lit de la Vis. Ces deux notices sont collaboratives, et cet article ne tranche pas entre elles. Selon la notice en anglais, la boucle délaissée a d’abord abrité un lac, qui s’est asséché en laissant des limons et de la tourbe. Le syndicat mixte qui gère le site situe le retrait de l’eau il y a 6 000 ans et décrit la prairie qui l’a remplacée comme fertile. Il n’indique pas comment cette date a été établie : elle est donc à prendre comme un ordre de grandeur. La notice en français place elle aussi la coupure du méandre il y a environ 6 000 ans, mais rien ne permet de dire ici que les deux indications sont indépendantes. 〔1, 7, 2〕
+
+## Une rivière en partie souterraine
+
+La Vis naît sur les pentes de schiste et de granite du Saint-Guiral. À Alzon, dès qu’elle rencontre le calcaire, elle s’engouffre sous terre. Elle réapparaît aux moulins de la Foux. Ce parcours tient à la nature du plateau, où l’eau s’infiltre par de nombreuses fissures, creuse des puits et des galeries, puis ressort au fond de la vallée et alimente la rivière. Ce type de relief, où l’eau façonne aussi le sous-sol, est appelé karst. L’étude parue dans Earth Surface Dynamics propose que les réseaux de grottes de la région se sont surtout formés par l’évacuation de roches déjà altérées sur place, depuis les canyons vers le cœur des plateaux. Selon elle, les étages de grottes ne suivent donc pas simplement l’enfoncement des rivières. 〔3, 6〕
+
+## Garrigue, rivière et falaises vivantes
+
+Le territoire est soumis à la fois au climat méditerranéen et à celui du massif cévenol. Le syndicat mixte y voit, avec l’altitude, la nature des roches et les activités humaines, une raison de la diversité des milieux. Sur les versants des gorges poussent des chênes verts, des buis, des genévriers et des amélanchiers, ainsi que des pins noirs et des cèdres de l’Atlas dans les zones reboisées. Des peupliers, des saules et des aulnes bordent la Vis. Parmi les oiseaux, le syndicat cite l’aigle royal, le vautour fauve, le crave à bec rouge et le hibou grand-duc. La loutre d’Europe et la truite fario figurent parmi les animaux des milieux humides, et de nombreuses espèces de chauves-souris vivent sur le territoire. Cette liste vaut pour l’ensemble du Grand Site, plus étendu que le cirque : elle ne dit pas quelles espèces vivent dans le méandre lui-même, ni en quel nombre. 〔2〕
+
+## Une présence humaine ancienne
+
+Sur les causses voisins, des abris sous roche et des grottes témoignent d’une occupation humaine 3 000 ans avant J.-C. On y trouve aussi des dolmens, qui servaient de sépultures collectives, des menhirs, pierres dressées dont le rôle reste mal compris, et des cromlechs, ou cercles de pierres dressées. Les grottes ont fourni aux habitants de l’eau, de l’argile et un refuge. Des mines ont été exploitées du Moyen Âge au début du XXe siècle. L’agropastoralisme, l’association de l’élevage et des cultures, a profondément marqué le paysage. Selon le ministère de la Transition écologique, plusieurs millénaires de pastoralisme ont façonné ces étendues, et l’élevage continue de les entretenir. On y voit des chemins de troupeaux, des enclos en pierre sèche et des lavognes, des mares où boivent les bêtes. Des cultures occupent des dolines, des creux du plateau calcaire. Dans le cirque, le hameau de Navacelles a fait l’objet d’une réhabilitation paysagère. 〔2, 3, 5〕
+
+## Protection et accueil du public
+
+Le cirque et les gorges de la Vis sont un site classé, une protection nationale réservée aux lieux d’intérêt général pour leur valeur artistique, historique, scientifique, légendaire ou pittoresque. D’après le syndicat mixte, le classement date de 1943. Il a été étendu en 2018 jusqu’aux rebords des causses et couvre 5 257 hectares, de Vissec à Madières. Le territoire est aussi couvert par des zones Natura 2000, un réseau européen de protection d’habitats et d’espèces. Les activités humaines y restent possibles, mais les projets susceptibles de nuire à ces milieux doivent d’abord être évalués. En 2011, l’UNESCO a inscrit au patrimoine mondial les Causses et les Cévennes, un paysage culturel agropastoral dont le cirque fait partie : l’inscription ne porte donc pas sur le cirque seul. Le label Grand Site de France, attribué par l’État à des sites classés de grande notoriété et très fréquentés, a été obtenu en 2017, puis renouvelé. Il suppose un projet de préservation, de gestion et de mise en valeur. Les belvédères de Blandas et de la Baume Auriol ont été réhabilités, comme le hameau. Le label atteste une forte fréquentation, mais il ne permet pas de dire combien de personnes visitent le cirque chaque année. 〔4, 2, 8, 5〕
+
+## Sources
+
+1. Cirque de Navacelles - Wikipedia · web-266fa929cc0c878a · 2026-12-27 · 893ac82e6efd9678d35b7ae85898eda647b21e235c01e90c071d2a5edd884233 — https://en.wikipedia.org/wiki/Cirque\_de\_Navacelles
+2. Paysages &amp; biodiversité - Cirque de Navacelles Grand Site de France · web-3847e7d5a62aa4fe · 2026-12-27 · d3a5a2f9484ba2f864e37d2131b48f8b0491eb777b8d7b1cf18b2dfad770760b — https://www.cirquenavacelles.com/paysages-biodiversite/
+3. Géologie &amp; histoire - Cirque de Navacelles Grand Site de France · web-d2da2f47d6c0eb06 · 2026-12-27 · 01e1847ca41b29582276effd281dcc487701ef07cd152dae7e95fad7eb59a2c8 — https://www.cirquenavacelles.com/geologie-et-histoire/
+4. Protections &amp; labellisations - Cirque de Navacelles Grand Site de France · web-6942ec1bf9ea6546 · 2026-12-27 · f943b379c00c0b782dffac92bc007f0d998ed670be576116833381d8f8d9e261 — https://www.cirquenavacelles.com/protections-labellisations/
+5. Renouvellement du label Grand Site de France « Cirque de Navacelles » \| Ministères Transition écologique, Aménagement du Territoire, Transports, Ville et Logement · web-b301ec4d2a1eb06b · 2026-12-27 · 9f9960b40eb84765a8a12f7aeed063d63db6488e14fabb81485ea29be860cf2e — https://www.ecologie.gouv.fr/actualites/renouvellement-du-label-grand-site-france-cirque-navacelles
+6. ESurf - Cosmogenic nuclide-derived downcutting rates of canyons within large limestone plateaus of southern Massif Central (France) reveal a different regional speleogenesis of karst networks · web-61d08cb06c5ab80d · 2026-12-27 · 6f16c0ca6588be044abcd1fdf908198f0af25b5e5673d26ca270283b8fd792f6 — https://esurf.copernicus.org/articles/12/679/2024/
+7. Cirque de Navacelles — Wikipédia · web-1e6b326d933d619a · 2026-12-27 · 478b6f358f878f57729b7e23afc152c8d4108ad02d664652484bb2a1cde67b6d — https://fr.wikipedia.org/wiki/Cirque\_de\_Navacelles
+8. Grand Site of the Circus of Navacelles - Cirque de Navacelles - Grand Site · web-13a5c663926713af · 2026-12-27 · 5dc5133dffc46bfb31e40eade8ee439c05d90793dce3d2aed348623bf1d18dec — https://www.cirquenavacelles.com/en/grand-site-of-the-circus-of-navacelles/
+
+## Versions et données
+
+- [Fiche structurée (JSON)](record.json)
+- [Historique (JSON)](history.json)

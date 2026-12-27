@@ -1,0 +1,41 @@
+# Parc naturel régional du Haut-Languedoc
+
+[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Paysages](../../../../../navigation/geographie/paysages.md)
+
+Le parc naturel régional du Haut-Languedoc est un territoire rural habité du sud du Massif central, situé dans l'Hérault et le Tarn. Créé en 1973, il a une double mission : contribuer au développement économique, culturel et social du territoire, et préserver son patrimoine naturel et culturel. Il ne s'agit donc pas d'un espace réservé à la seule protection de la nature. On y trouve notamment la réserve nationale de chasse et de faune sauvage du Caroux-Espinouse, dans l'Hérault, connue pour l'étude de longue durée de ses mouflons. 〔1, 2, 3〕
+
+## Situation et étendue
+
+Le parc doit son nom au Haut-Languedoc, que l'on distingue du Bas-Languedoc. L'encyclopédie collaborative Wikipédia, dans sa version anglaise, le situe dans l'Hérault et le Tarn, mais aussi dans l'Aveyron. Cette dernière mention n'est pas confirmée par les autres ouvrages cités ici et doit être prise avec prudence. La même notice donne une superficie de 2 605 km² et une population de 82 000 habitants. Elle souligne aussi la grande diversité des paysages et des climats. Ces valeurs, données sans année de référence, ne permettent pas d'établir l'étendue et la population actuelles du parc. 〔1〕
+
+## Une charte pour un projet commun
+
+L'action du parc repose sur une charte, c'est-à-dire un projet de territoire élaboré collectivement. Ce document fixe les grandes orientations et les actions que les communes, les départements, la région, le parc et l'État s'engagent à mettre en œuvre. Il vise des objectifs de développement durable définis localement. Le parc se présente comme un partenaire des élus, des associations, des organismes socioprofessionnels et des habitants. Il dispose d'une équipe technique et d'instances délibératives, où se prennent les décisions. Il participe aussi à des réseaux plus larges : celui des parcs naturels du Massif central, celui des parcs d'Occitanie et celui des parcs naturels régionaux de France, dont il indique, sur une page non datée, qu'ils sont 60. Cette présentation vient du parc lui-même. Elle décrit ses missions et ses engagements, mais ne permet pas de mesurer les résultats obtenus. 〔2〕
+
+## Les roches du massif du Caroux
+
+Le Caroux, dont une partie est protégée au sein du parc, appartient à la Montagne Noire. Les gorges d'Héric le traversent et offrent une coupe naturelle dans ses roches. On y observe des gneiss œillés : ce sont des roches métamorphiques, transformées par la pression et la chaleur, où des amas de minéraux dessinent des formes d'yeux. Une page de géologie de l'université Oxford Brookes décrit la structure du massif. Sa dernière modification est datée du « 25 juin 03 », près de dix ans avant une simple retouche mineure en mars 2013. Selon elle, le massif forme la partie sud-est d'un dôme de gneiss beaucoup plus vaste. Des nappes l'entourent. Il s'agit de grands plis couchés et déplacés, formés ici de sédiments de l'ère paléozoïque faiblement métamorphisés. Leur mise en place est associée à des poussées vers le sud pendant la collision varisque, une ancienne rencontre de masses continentales. La formation du dôme a été interprétée de plusieurs façons. D'après cette même page, les explications fondées sur la compression étaient, au moment de sa rédaction et non de la retouche de 2013, en train de céder largement la place à un autre modèle : la croûte terrestre, épaissie par la collision, se serait ensuite étalée sous son propre poids. Cette page s'appuie notamment sur des travaux de Van den Driessche et Brun, datés de 1991 et de l'année suivante. Elle ne rend pas compte des recherches postérieures à sa rédaction et ne concerne que ce secteur, non la géologie de tout le parc. 〔3, 4〕
+
+## Du projet de parc national à la réserve
+
+La protection du Caroux a précédé la naissance du parc régional. Dans les années 1950 est apparu un projet de parc national du Caroux. À sa suite, le site a reçu en 1956 un premier statut, celui de réserve biologique de chasse. La réserve nationale de chasse et de faune sauvage a été créée en 1973, la même année que le parc naturel régional. Cette coïncidence de dates ne suffit pas à prouver que les deux décisions étaient liées. Le statut de la réserve a ensuite évolué par arrêtés successifs. Celui de 1999 a confirmé le classement de 1 658 hectares. Les deux espaces ne doivent pas être confondus. La réserve occupe une petite partie du parc et a ses propres gestionnaires, l'Office français de la biodiversité et l'Office national des forêts. Le premier apporte surtout ses compétences sur la faune sauvage, le second sur la gestion des milieux naturels. 〔3, 2, 1〕
+
+## Milieux et espèces
+
+À l'échelle du parc, Wikipédia mentionne plus de 240 espèces d'oiseaux, sans indiquer la date ni la méthode de ce décompte. Les informations les plus précises portent sur la réserve du Caroux-Espinouse, un site de moyenne montagne. D'après l'Office français de la biodiversité, la forêt y couvre 70 % de la surface. Elle côtoie des landes, des milieux rocheux et des zones humides. Cette proportion ne vaut pas pour l'ensemble du parc. À côté de la réserve, l'Office possède le domaine de la Peyroutarié, étendu sur 114 hectares. Un arrêté préfectoral y protège le biotope, c'est-à-dire le milieu de vie des espèces. Pelouses d'altitude, cours d'eau, tourbières, falaises et vieux bois s'y succèdent. On y rencontre par exemple la rosalie des Alpes, un insecte, et l'aigle royal. Dans la réserve, le public n'a accès qu'à trois sentiers. Cette limite volontaire sert à réduire le dérangement des animaux. Elle s'applique à la réserve et non à tout le parc. 〔1, 3〕
+
+## Le mouflon, une population très étudiée
+
+Le mouflon n'est pas présent de longue date dans le massif : il y a été introduit dans les années 50, au siècle dernier. L'objectif initial de la réserve était d'y installer et de sauvegarder le mouflon de Corse, menacé dans son habitat d'origine. Sa mission s'est ensuite élargie à la biodiversité et aux milieux naturels. L'Office français de la biodiversité indique que l'animal occupe tout le massif du Caroux-Espinouse, sur plus de 20 000 hectares, bien au-delà des limites de la réserve. Dans une vidéo qui évoque les cinquante ans de la réserve, en 2023, il estime la population à au moins 2000 individus et la présente comme la plus importante de France. Depuis 1974, les scientifiques capturent des mouflons, les marquent, puis cherchent à les retrouver. Ce suivi compte parmi les plus anciens au monde pour une population d'ongulés, les mammifères à sabots. Dans la même vidéo, un chercheur de l'Office explique que ces animaux commencent à modifier leur comportement dès 15 à 17 degrés. En été, leur activité peut être plus faible de 15 % les jours chauds que les jours froids. Ils utilisent alors leurs habitats autrement et vivent la nuit. L'un des enjeux est de repérer les lieux dont ils ont besoin pour mieux les protéger. 〔3〕
+
+## Sources
+
+1. Haut-Languedoc Regional Nature Park - Wikipedia · web-8742f06454ab7827 · 2026-12-27 · 888f743c26fb31a7955414262fea1139154c3e4364022fd7dc9f57cff13aa567 — https://en.wikipedia.org/wiki/Haut-Languedoc\_Regional\_Nature\_Park
+2. Le Parc naturel régional du Haut-Languedoc \| Parc naturel régional du Haut-Languedoc · web-96818b8f72f95d42 · 2026-12-27 · 996d2e9c72bab0f369a16ed7ad21b231a0680abd526c1541b28d1baf2ac76638 — https://www.parc-haut-languedoc.fr/le-parc-en-action/cest-quoi-le-parc/le-parc-naturel-regional-du-haut-languedoc
+3. La Réserve nationale de chasse et de faune sauvage Le Caroux-Espinouse \| Office français de la biodiversité · web-87abb3a698e1b378 · 2026-12-27 · 3b77efee880dfae65e35582654132cde51bf8405968aff3c1e19fd212a70e60c — https://ofb.gouv.fr/la-reserve-nationale-de-chasse-et-de-faune-sauvage-le-caroux-espinouse
+4. The Geology of the Gorges d'Héric · web-bd41cb18369287b1 · 2026-12-27 · 3c25797e2dc0109f5418f64050d4a1a73b108b0506576e43e9cf7eff67511d1e — https://virtual-geology.info/languedoc/heric/a\_geology\_page.htm
+
+## Versions et données
+
+- [Fiche structurée (JSON)](record.json)
+- [Historique (JSON)](history.json)
