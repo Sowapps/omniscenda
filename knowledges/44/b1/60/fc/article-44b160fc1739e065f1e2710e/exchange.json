@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Composant électronique à semi-conducteur, généralement à trois électrodes, qui amplifie ou commute des signaux électriques et constitue la base des circuits intégrés.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/materiel",
+  "alias": "transistor",
+  "filename": "article-44b160fc1739e065f1e2710e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "04406e5443dd75d44b667ba0e741c580992e51657d3f5af29b092bc9aadbc828",
+    "layout.json": "d97dd60e4e87606b46786d15448ed3659517380d80a328639602f6027fe9864c",
+    "links.json": "9b61ebbec274b5627dfa9af8e6d8002b587c01b6400ccdce51cda06119be7cdb",
+    "record.json": "3d91be47e084982ae996424d9cebae4ab41274261c1bbe51b93211d83ebc5f4b"
+  }
+}

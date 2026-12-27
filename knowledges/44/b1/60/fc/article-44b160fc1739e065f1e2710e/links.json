@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "161e7bdd33a78fad99cafe6b8fde63ffcbdf3875298bf14e857b621ae1e1d437": [
+      [
+        657,
+        668,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "refused": {
+    "9f48580e8077b093f4a59f6cd456075476d48d3764ca54fa75d41836c8829231": [
+      [
+        522,
+        531,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Transistor",
+    "proper": false,
+    "forms": [
+      "Transistor",
+      "transistors"
+    ]
+  }
+}
