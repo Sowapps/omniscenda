@@ -25,7 +25,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "62e842cd04961a612eba3fb43bd8b3b165f1c1c3b756d1c33780f430ac6efa5f": [
+      [
+        1081,
+        1084,
+        "article-0dfc92aca02920fc93b90f67"
+      ]
+    ]
+  },
   "names": {
     "title": "RFC 1034 — Concepts et organisation du système de noms de domaine",
     "proper": true,
