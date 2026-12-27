@@ -1,0 +1,251 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b15e119e09db4c6d83dff04c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une bactérie est un micro-organisme formé d'une seule cellule dépourvue de noyau. Cette absence de noyau la range parmi les procaryotes, par opposition aux eucaryotes, comme les animaux et les plantes, dont les cellules en possèdent un. La plupart des bactéries mesurent environ 0,5 à 5 micromètres de long, un micromètre étant un millionième de mètre : il faut un microscope pour distinguer une cellule isolée. Les bactéries vivent dans des milieux très divers, y compris à la surface et à l'intérieur du corps humain. Elles se multiplient le plus souvent en se divisant en deux. Certaines provoquent des infections, parfois mortelles, que l'on traite par des antibiotiques, médicaments auxquels une partie d'entre elles sont devenues résistantes. Leur étude relève de la microbiologie.",
+  "leadRefs": [
+    "source-999019b7d3d4a710191934cd",
+    "source-a3baad7f184b65ec8db5d109",
+    "source-af5003a30003363f7627ba5d",
+    "source-00259f6bc97f2f166dba054a",
+    "source-c62f08b390a0447a63e3dd22",
+    "source-95a43542e1e606dba0bbf18a"
+  ],
+  "policy": {
+    "attribution": "Bactérie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une cellule sans noyau",
+      "refs": [
+        "source-999019b7d3d4a710191934cd"
+      ],
+      "text": "La cellule bactérienne n'a ni noyau, ni mitochondries, les compartiments qui fournissent l'énergie des cellules eucaryotes. Son ADN forme un ou plusieurs chromosomes, généralement circulaires, regroupés dans une région appelée nucléoïde, qu'aucune membrane ne délimite. Des ribosomes y fabriquent les protéines. Beaucoup de bactéries portent en plus des plasmides, petites molécules d'ADN circulaires dont certaines contiennent des gènes de résistance aux antibiotiques.\n\nSelon la synthèse encyclopédique d'EBSCO, trois grandes formes se rencontrent : sphérique pour les coques, allongée en bâtonnet pour les bacilles, spiralée pour les spirilles. La plupart des bactéries sont entourées d'une paroi faite de peptidoglycane, un assemblage de sucres reliés par de courtes chaînes d'acides aminés. Les mycoplasmes font exception : ils n'ont pas de paroi.\n\nEn 1884, le médecin danois Hans Christian Gram constata que certaines bactéries retiennent un colorant, le cristal violet, et d'autres non. Les premières sont dites à Gram positif : leur couche de peptidoglycane est épaisse. Les secondes, à Gram négatif, ont une couche mince recouverte d'une membrane externe. Cette différence compte en médecine, car certains antibiotiques agissent mieux sur l'un des deux groupes que sur l'autre."
+    },
+    {
+      "heading": "La découverte des bactéries par Leeuwenhoek",
+      "refs": [
+        "source-a3baad7f184b65ec8db5d109"
+      ],
+      "text": "Le Néerlandais Antonie van Leeuwenhoek observa des bactéries avec les microscopes de sa fabrication. Son article de 1677 donne la première description détaillée de bactéries et de protistes, des eucaryotes le plus souvent unicellulaires, vivant dans différents milieux. Il appelait ces êtres des « animalcules » et dessina aussi des bactéries provenant de sa propre bouche.\n\nSelon un commentaire du biologiste Nick Lane publié en 2015 par la Royal Society, les savants suivants n'obtinrent pas des images aussi nettes. Ses découvertes furent donc mises en doute, voire rejetées, ce qui limita leur influence directe. Des travaux du XXe siècle ont confirmé qu'il avait bien vu des cellules bactériennes, avec une résolution inférieure à 1 micromètre, c'est-à-dire en distinguant des détails plus petits que cette taille."
+    },
+    {
+      "heading": "Une place à part dans le vivant",
+      "refs": [
+        "source-a3baad7f184b65ec8db5d109"
+      ],
+      "text": "Toutes les cellules sans noyau ne sont pas des bactéries. En comparant l'ARN des ribosomes, le biologiste Carl Woese a montré que les procaryotes se partagent en deux grands ensembles, les bactéries et les archées. Avec les eucaryotes, ils forment les trois domaines du vivant, présentation qui restait celle des manuels en 2015, d'après le commentaire de Nick Lane. Celui-ci en souligne toutefois la limite : l'arbre de Woese repose sur un seul gène et ne retrace pas toute l'histoire des organismes.\n\nLes bactéries ont en effet contribué à l'apparition des cellules à noyau. Dans le scénario défendu par Nick Lane, une archée a accueilli une bactérie il y a environ 1,5 milliard d'années. Cette association, appelée endosymbiose, a donné naissance aux mitochondries, qui dérivent donc de bactéries. Beaucoup de gènes des eucaryotes sont d'ailleurs plus proches de ceux des bactéries que de ceux des archées. Les causes de cette évolution, et notamment l'origine du noyau, restaient débattues au moment de cette publication."
+    },
+    {
+      "heading": "Multiplication et échanges de gènes",
+      "refs": [
+        "source-00259f6bc97f2f166dba054a",
+        "source-999019b7d3d4a710191934cd",
+        "source-a2546561571cf4c5524074c9"
+      ],
+      "text": "Le mode de division le plus courant est la scission binaire : la cellule grandit, copie son ADN, puis se sépare en deux cellules filles génétiquement identiques, aux mutations près. D'autres modes existent, comme le bourgeonnement. À force de divisions, les cellules peuvent former une colonie visible à l'œil nu.\n\nLe rythme varie énormément. D'après le manuel de microbiologie d'OpenStax, la population d'Escherichia coli peut doubler en 20 minutes seulement dans des conditions optimales de laboratoire, mais il lui faut parfois plusieurs jours dans un milieu très défavorable. Le doublement prend de 15 à 20 heures chez Mycobacterium tuberculosis, responsable de la tuberculose, et 14 jours chez Mycobacterium leprae, responsable de la lèpre.\n\nCette croissance ne se poursuit pas sans fin. Dans une culture fermée, sans apport de nutriments, une phase d'adaptation précède une phase de multiplication rapide. Vient ensuite une phase stationnaire, où la croissance ralentit et où les cellules passent en mode de survie.\n\nLes bactéries peuvent aussi échanger des gènes sans se reproduire, par trois voies principales. Dans la conjugaison, l'ADN passe directement d'une cellule à une autre, mises en contact par un filament appelé pilus. Dans la transformation, la bactérie capte de l'ADN libéré dans son milieu par des cellules mortes. Dans la transduction, un virus qui infecte les bactéries transporte un court fragment d'ADN de l'une à l'autre. Ces échanges s'ajoutent aux mutations et contribuent à la diversité des bactéries, ainsi qu'à l'apparition de nouveaux caractères comme la résistance aux antibiotiques. L'étude de la génétique bactérienne a par ailleurs ouvert la voie à la production de protéines utilisées en médecine, dont l'insuline."
+    },
+    {
+      "heading": "Dans la nature et dans le corps humain",
+      "refs": [
+        "source-0c3501a18a2e3ba3d35101c1",
+        "source-00259f6bc97f2f166dba054a",
+        "source-af5003a30003363f7627ba5d",
+        "source-e9febb6d3e2485237ab37606"
+      ],
+      "text": "Les bactéries comptent dans le fonctionnement des milieux naturels. Selon le manuel d'OpenStax, les procaryotes, bactéries et archées, participent à la formation des sols, notamment en décomposant la matière organique. Des bactéries du genre Rhizobium vivent dans les racines de légumineuses comme le trèfle ou le pois. Elles transforment l'azote de l'air en ammoniac, que ces plantes utilisent pour fabriquer des molécules nécessaires à leur survie.\n\nDes bactéries se regroupent en biofilms, des communautés de micro-organismes que l'on trouve par exemple dans les cours d'eau. D'après le même manuel, plusieurs espèces peuvent y coopérer, les déchets de l'une nourrissant l'autre. Celles qui consomment l'oxygène créent ainsi des zones favorables à celles qui se développent sans lui. Les cellules y coordonnent leur activité en libérant des molécules-signaux, dont l'accumulation indique que la population est assez dense : c'est la détection du quorum.\n\nLe corps humain héberge normalement des bactéries, notamment sur la peau, dans la bouche et dans le tube digestif. La grande majorité se trouve dans le côlon. Une étude publiée en 2016 dans PLoS Biology a révisé leur nombre pour un homme de référence de 70 kg, âgé de 20 à 30 ans. Les bactéries y seraient à peu près aussi nombreuses que les cellules humaines, et non dix fois plus comme on l'écrivait souvent. Leur masse totale atteindrait environ 0,2 kg. Il s'agit d'une estimation, qui varie d'une personne à l'autre. Les auteurs précisent que la densité des bactéries dans la première partie du côlon reste mal connue.\n\nCertaines de ces bactéries sont utiles à leur hôte. Le manuel d'OpenStax cite une espèce intestinale, Bacteroides thetaiotaomicron, qui dégrade des sucres complexes des plantes que les enzymes humaines ne peuvent pas digérer. Certaines lignées d'Escherichia coli fournissent de la vitamine K, nécessaire à la coagulation du sang, alors que d'autres provoquent des maladies. Selon un dossier de l'Inserm, organisme français de recherche médicale, le microbiote intestinal, c'est-à-dire l'ensemble des bactéries et autres micro-organismes de l'intestin, agit aussi sur le fonctionnement du tube digestif. Chez des animaux élevés sans microbes, les mouvements du tube digestif sont ralentis. Les vaisseaux et le réseau de cellules immunitaires de la paroi intestinale y sont moins denses. Ces observations faites chez l'animal ne permettent pas, à elles seules, de mesurer l'effet chez l'être humain."
+    },
+    {
+      "heading": "Les infections bactériennes",
+      "refs": [
+        "source-00259f6bc97f2f166dba054a",
+        "source-c62f08b390a0447a63e3dd22",
+        "source-95a43542e1e606dba0bbf18a"
+      ],
+      "text": "Les bactéries capables de provoquer une maladie sont dites pathogènes. Elles produisent des facteurs de virulence, c'est-à-dire des substances qui les aident à survivre, à se multiplier et à causer la maladie. Le staphylocoque doré (Staphylococcus aureus), par exemple, peut libérer des enzymes qui dégradent les tissus et facilitent sa propagation. Chez certaines espèces, cette production ne commence que lorsque les bactéries sont assez nombreuses pour déborder les défenses de l'organisme.\n\nLes manifestations dépendent de l'espèce et de l'organe atteint. La tuberculose, la lèpre et la gonorrhée, une infection sexuellement transmissible, sont des maladies bactériennes. D'autres infections touchent les poumons, le sang ou l'abdomen. Les plus graves peuvent conduire au sepsis, une réaction de l'organisme à l'infection qui met la vie en danger, et à la défaillance d'organes.\n\nUne étude publiée en 2022 dans The Lancet a estimé la mortalité associée à 33 bactéries pathogènes dans 204 pays et territoires. En 2019, elle atteignait 7,7 millions de décès, avec une marge d'incertitude de 5,7 à 10,2 millions, soit 13,6 % des décès mondiaux. Cinq espèces représentaient à elles seules 54,9 % de ces décès : le staphylocoque doré, Escherichia coli, le pneumocoque (Streptococcus pneumoniae), Klebsiella pneumoniae et Pseudomonas aeruginosa. La mortalité, corrigée des différences d'âge entre populations, était la plus élevée en Afrique subsaharienne et la plus faible dans les pays à revenu élevé. Ces chiffres sont issus de modèles. Les auteurs soulignent que la mortalité était jusque-là mal connue là où les infections pèsent le plus."
+    },
+    {
+      "heading": "Identification et traitement par antibiotiques",
+      "refs": [
+        "source-999019b7d3d4a710191934cd",
+        "source-b63dd951def5b134c9463ce8",
+        "source-00259f6bc97f2f166dba054a",
+        "source-c62f08b390a0447a63e3dd22"
+      ],
+      "text": "Au laboratoire, l'aspect des bactéries au microscope, leur réaction à la coloration de Gram et l'apparence de leurs colonies aident à les distinguer. L'antibiogramme met une souche, c'est-à-dire une lignée de bactéries, en présence de plusieurs antibiotiques pour voir auxquels elle est sensible.\n\nLes antibiotiques sont les médicaments des infections bactériennes. L'Institut Pasteur rappelle que la pénicilline G, découverte en 1928 par Alexander Fleming, n'a été utilisée qu'à partir de 1941. Une autre classe, les sulfamides, servit largement pendant la Seconde Guerre mondiale. Le dossier de l'Institut Pasteur, non daté, compte plus de 15 familles d'antibiotiques, qui diffèrent par leur structure chimique et leur mode d'action. Beaucoup visent l'enveloppe de la bactérie. D'autres perturbent la fabrication de ses protéines ou de son matériel génétique.\n\nLe choix dépend notamment de la bactérie en cause et de ses résistances. Dans une fiche d'information qui rapporte des données de 2022 sur les antibiotiques à usage humain, l'Organisation mondiale de la santé (OMS) distingue deux groupes. Le groupe « Access » est recommandé en première intention pour la plupart des infections courantes. Le groupe « Watch », d'utilisation sélective, présente un risque plus élevé de résistance. Ce classement général ne dit pas quel médicament convient à une infection donnée."
+    },
+    {
+      "heading": "La résistance aux antibiotiques",
+      "refs": [
+        "source-c62f08b390a0447a63e3dd22",
+        "source-b63dd951def5b134c9463ce8"
+      ],
+      "text": "Une bactérie est résistante lorsqu'un antibiotique n'agit plus sur elle. C'est donc la bactérie qui résiste, et non la personne infectée. Ce phénomène naturel provient d'une mutation ou de gènes reçus d'une bactérie déjà résistante. L'emploi abusif d'antibiotiques chez l'être humain et chez l'animal l'accélère. Fleming avait signalé ce risque dès 1945.\n\nSelon l'OMS, en 2023, une infection bactérienne courante confirmée en laboratoire sur six était résistante aux antibiotiques dans le monde. Entre 2018 et 2023, la résistance a augmenté dans plus de 40 % des associations de bactéries et d'antibiotiques surveillées. Elle est aussi plus fréquente là où les systèmes de santé manquent de moyens pour diagnostiquer et traiter ces infections. Les traitements deviennent alors plus difficiles, parfois impossibles, et les hospitalisations s'allongent.\n\nL'OMS cite parmi les causes le mauvais usage des antibiotiques, les difficultés d'accès à l'eau potable et à l'hygiène, et un accès limité aux vaccins et aux tests de diagnostic. Elle juge aussi que trop peu de nouveaux antibiotiques sont mis au point. L'Institut Pasteur mentionne d'autres pistes de recherche, dont la phagothérapie, qui emploie des virus infectant les bactéries. Ces approches y sont présentées comme des stratégies en développement, et non comme des traitements établis."
+    }
+  ],
+  "slug": "article-b15e119e09db4c6d83dff04c",
+  "sources": [
+    {
+      "edition": "web-936bdf17a440f087 · 2026-12-27 · e306c922a7a4bc236df83e45dcc532c7d4619cbca17289060a9436c2d358583d",
+      "id": "source-999019b7d3d4a710191934cd",
+      "locator": "https://www.ebsco.com/research-starters/anatomy-and-physiology/bacterial-genetics-and-cell-structure/",
+      "policy": {
+        "attribution": "Bacterial genetics and cell structure | Anatomy and Physiology | Research Starters | EBSCOhost · web-936bdf17a440f087 · 2026-12-27 · e306c922a7a4bc236df83e45dcc532c7d4619cbca17289060a9436c2d358583d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bacterial genetics and cell structure | Anatomy and Physiology | Research Starters | EBSCOhost · web-936bdf17a440f087 · 2026-12-27 · e306c922a7a4bc236df83e45dcc532c7d4619cbca17289060a9436c2d358583d",
+      "url": ""
+    },
+    {
+      "edition": "PMC4360124 · 2026-12-27 · 2d110331cb5f97a79f30f0877fcfa35a4cc476408dcb52dd649087c4c046114c",
+      "id": "source-a3baad7f184b65ec8db5d109",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4360124.1/PMC4360124.1.xml",
+      "policy": {
+        "attribution": "The unseen world: reflections on Leeuwenhoek (1677) ‘Concerning little animals’ · PMC4360124 · 2026-12-27 · 2d110331cb5f97a79f30f0877fcfa35a4cc476408dcb52dd649087c4c046114c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The unseen world: reflections on Leeuwenhoek (1677) ‘Concerning little animals’ · PMC4360124 · 2026-12-27 · 2d110331cb5f97a79f30f0877fcfa35a4cc476408dcb52dd649087c4c046114c",
+      "url": ""
+    },
+    {
+      "edition": "PMC4991899 · 2026-12-27 · bb1f6f474828b15c8db88d60e18e4642e207bc1f2b426c719db5741baa6fe4ab",
+      "id": "source-af5003a30003363f7627ba5d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4991899.1/PMC4991899.1.xml",
+      "policy": {
+        "attribution": "Revised Estimates for the Number of Human and Bacteria Cells in the Body · PMC4991899 · 2026-12-27 · bb1f6f474828b15c8db88d60e18e4642e207bc1f2b426c719db5741baa6fe4ab",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Revised Estimates for the Number of Human and Bacteria Cells in the Body · PMC4991899 · 2026-12-27 · bb1f6f474828b15c8db88d60e18e4642e207bc1f2b426c719db5741baa6fe4ab",
+      "url": ""
+    },
+    {
+      "edition": "web-3fd2df70f7b1d97d · 2026-12-27 · 945306cef60d3d743fcb8234273dc6fac4e053e33a2132a978c4431ff76273ac",
+      "id": "source-00259f6bc97f2f166dba054a",
+      "locator": "https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow",
+      "policy": {
+        "attribution": "9.1 How Microbes Grow - Microbiology | OpenStax · web-3fd2df70f7b1d97d · 2026-12-27 · 945306cef60d3d743fcb8234273dc6fac4e053e33a2132a978c4431ff76273ac",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "9.1 How Microbes Grow - Microbiology | OpenStax · web-3fd2df70f7b1d97d · 2026-12-27 · 945306cef60d3d743fcb8234273dc6fac4e053e33a2132a978c4431ff76273ac",
+      "url": ""
+    },
+    {
+      "edition": "web-b25fa162c2d89c20 · 2026-12-27 · c7e0a687ad3f64f49dd3bd6ffba4f47bd65c7137a79146bc078600fe36d8463f",
+      "id": "source-c62f08b390a0447a63e3dd22",
+      "locator": "https://www.who.int/fr/news-room/fact-sheets/detail/antimicrobial-resistance",
+      "policy": {
+        "attribution": "Principaux repères sur la résistance aux antimicrobiens · web-b25fa162c2d89c20 · 2026-12-27 · c7e0a687ad3f64f49dd3bd6ffba4f47bd65c7137a79146bc078600fe36d8463f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Principaux repères sur la résistance aux antimicrobiens · web-b25fa162c2d89c20 · 2026-12-27 · c7e0a687ad3f64f49dd3bd6ffba4f47bd65c7137a79146bc078600fe36d8463f",
+      "url": ""
+    },
+    {
+      "edition": "PMC9763654 · 2026-12-27 · c1f99808a4de8971f58b74f9897fda03b4558fa6015723c6a249fe62d3f10220",
+      "id": "source-95a43542e1e606dba0bbf18a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9763654.1/PMC9763654.1.xml",
+      "policy": {
+        "attribution": "Global mortality associated with 33 bacterial pathogens in 2019: a systematic analysis for the Global Burden of Disease Study 2019 · PMC9763654 · 2026-12-27 · c1f99808a4de8971f58b74f9897fda03b4558fa6015723c6a249fe62d3f10220",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global mortality associated with 33 bacterial pathogens in 2019: a systematic analysis for the Global Burden of Disease Study 2019 · PMC9763654 · 2026-12-27 · c1f99808a4de8971f58b74f9897fda03b4558fa6015723c6a249fe62d3f10220",
+      "url": ""
+    },
+    {
+      "edition": "web-9a6cac302029f5f5 · 2026-12-27 · b91be2e815f5079ad9354ca9695c2a68fa2c6f7cfc826c7e5af0a26e88353f58",
+      "id": "source-a2546561571cf4c5524074c9",
+      "locator": "https://openstax.org/books/microbiology/pages/11-6-how-asexual-prokaryotes-achieve-genetic-diversity",
+      "policy": {
+        "attribution": "11.6 How Asexual Prokaryotes Achieve Genetic Diversity - Microbiology | OpenStax · web-9a6cac302029f5f5 · 2026-12-27 · b91be2e815f5079ad9354ca9695c2a68fa2c6f7cfc826c7e5af0a26e88353f58",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "11.6 How Asexual Prokaryotes Achieve Genetic Diversity - Microbiology | OpenStax · web-9a6cac302029f5f5 · 2026-12-27 · b91be2e815f5079ad9354ca9695c2a68fa2c6f7cfc826c7e5af0a26e88353f58",
+      "url": ""
+    },
+    {
+      "edition": "web-7eb928ec72dcb78d · 2026-12-27 · 7421a6bcc6474c80c930f82b46e9d3564b5daf1fd7599f63c194da5e86cf2458",
+      "id": "source-0c3501a18a2e3ba3d35101c1",
+      "locator": "https://openstax.org/books/microbiology/pages/4-1-prokaryote-habitats-relationships-and-microbiomes",
+      "policy": {
+        "attribution": "4.1 Prokaryote Habitats, Relationships, and Microbiomes - Microbiology | OpenStax · web-7eb928ec72dcb78d · 2026-12-27 · 7421a6bcc6474c80c930f82b46e9d3564b5daf1fd7599f63c194da5e86cf2458",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "4.1 Prokaryote Habitats, Relationships, and Microbiomes - Microbiology | OpenStax · web-7eb928ec72dcb78d · 2026-12-27 · 7421a6bcc6474c80c930f82b46e9d3564b5daf1fd7599f63c194da5e86cf2458",
+      "url": ""
+    },
+    {
+      "edition": "web-22dd34b8b75e174c · 2026-12-27 · 2cba11ae6a7e9267e004e172dbfb20a4d5fb99b0847bd3aa4bc3d4c7e5f7cf9a",
+      "id": "source-e9febb6d3e2485237ab37606",
+      "locator": "https://www.inserm.fr/dossier/microbiote-intestinal-flore-intestinale/",
+      "policy": {
+        "attribution": "Microbiote intestinal (flore intestinale) · Inserm, La science pour la santé · web-22dd34b8b75e174c · 2026-12-27 · 2cba11ae6a7e9267e004e172dbfb20a4d5fb99b0847bd3aa4bc3d4c7e5f7cf9a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Microbiote intestinal (flore intestinale) · Inserm, La science pour la santé · web-22dd34b8b75e174c · 2026-12-27 · 2cba11ae6a7e9267e004e172dbfb20a4d5fb99b0847bd3aa4bc3d4c7e5f7cf9a",
+      "url": ""
+    },
+    {
+      "edition": "web-449fb108fcb1d227 · 2026-12-27 · f5610e765a9220e59143fc6d9851ac2a364de94b812b9a8ec4b2dd1c4a291dbd",
+      "id": "source-b63dd951def5b134c9463ce8",
+      "locator": "https://www.pasteur.fr/fr/en-ce-moment/nos-actualites/dossiers/antibiotiques-quand-les-bacteries-font-de-la-resistance",
+      "policy": {
+        "attribution": "Antibiotiques : quand les bactéries font de la résistance | Pasteur.fr · web-449fb108fcb1d227 · 2026-12-27 · f5610e765a9220e59143fc6d9851ac2a364de94b812b9a8ec4b2dd1c4a291dbd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Antibiotiques : quand les bactéries font de la résistance | Pasteur.fr · web-449fb108fcb1d227 · 2026-12-27 · f5610e765a9220e59143fc6d9851ac2a364de94b812b9a8ec4b2dd1c4a291dbd",
+      "url": ""
+    }
+  ],
+  "title": "Bactérie",
+  "type": "Article"
+}

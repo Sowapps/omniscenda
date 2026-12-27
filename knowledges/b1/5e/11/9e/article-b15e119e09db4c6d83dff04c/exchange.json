@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Micro-organisme unicellulaire sans noyau, dit procaryote, présent dans tous les milieux et étudié en biologie, plus précisément en microbiologie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "bacterie",
+  "filename": "article-b15e119e09db4c6d83dff04c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a535c940e7b7b26c0ad975ba74b55da07eb6e71ff69500d24447138c1ff910d2",
+    "layout.json": "1f010024108d056ee533397645a5f41ec8ee0d4ec57740287072e985e352745a",
+    "links.json": "b68445740d9d2975240a5534542382d7247e41f2ed9f19c3f7f234916d66eb63",
+    "record.json": "382fcb1f30674593c5966f2a6a946263939581109e91f1932641611570cfc709"
+  }
+}
