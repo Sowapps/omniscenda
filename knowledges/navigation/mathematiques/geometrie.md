@@ -1,0 +1,16 @@
+# Géométrie
+
+[Mathématiques](README.md)
+
+## Articles
+
+- [Carré géométrique](../../a8/8a/38/33/article-a88a3833b93b9749c69ee608/README.md)
+- [Cercle](../../84/55/74/40/article-845574402774fe14f82c4733/README.md)
+- [Cylindre](../../3d/e5/27/26/article-3de52726b17a932febc368c2/README.md)
+- [Cône](../../12/2d/34/af/article-122d34af10005ee3c924f384/README.md)
+- [Ellipse](../../c4/32/c6/59/article-c432c6591a24f5add2fa663d/README.md)
+- [Parallélogramme](../../18/b6/0b/9b/article-18b60b9b184f09cd42c40335/README.md)
+- [Rectangle](../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md)
+- [Sphère](../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md)
+- [Triangle](../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md)
+- [Tétraèdre](../../01/0a/10/0c/article-010a100c0c8c9272d1e8419b/README.md)
