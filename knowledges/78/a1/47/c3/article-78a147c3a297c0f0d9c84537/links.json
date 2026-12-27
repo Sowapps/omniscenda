@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "fd8db4dfa1c44ef61773951ceaf03ed598e0ceb8938f60b3c52e858049101d51": [
+      [
+        849,
+        860,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "27649bb42c8a2e18164d3e5d7f5972083ab3288736f70c46617f725224f7989e": [
+      [
+        75,
+        84,
+        "article-c3945c56e5be4461f4e4f913"
+      ],
+      [
+        638,
+        652,
+        "article-57abe7d759bcffb4f040ce45"
+      ]
+    ],
+    "efd06de285ca28f57b8ea5844a1e0d49cc48896b54357316deb39959e01b6e99": [
+      [
+        569,
+        575,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ],
+      [
+        582,
+        592,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        778,
+        788,
+        "article-3e8b292365131ae1eaa42695"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Rust (langage)",
+    "proper": true,
+    "forms": [
+      "Rust",
+      "langage Rust"
+    ]
+  }
+}
