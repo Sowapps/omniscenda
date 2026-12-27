@@ -1,0 +1,65 @@
+{
+  "texts": {
+    "0cb501a58e7614906ccf4cd49e470a5479faf766dd828bb6a2a80aeb9d260601": [
+      [
+        167,
+        172,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "b4502fe2acd56476534ec6b092f739157bebeefb4ebb950c67f4ce577718661b": [
+      [
+        497,
+        522,
+        "article-2c8507ed364ba7ebcffc9834"
+      ]
+    ],
+    "0a45716180c9e2718eeb4042acc6e53438737921c94b2c69e5fdf90274eda40d": [
+      [
+        563,
+        586,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ],
+    "0d993e7c456605606d53d9fe51579c13f4dd387c5658838d50da48bedc4cb8ad": [
+      [
+        815,
+        821,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        1434,
+        1440,
+        "article-023c9b697325d866caa11c7e"
+      ],
+      [
+        1600,
+        1604,
+        "article-760fb3938308e95e5fd19d3d"
+      ]
+    ]
+  },
+  "refused": {
+    "569192a0418f73f011d52095dae1b0f266c6fd0c70c8aa730687642cbf7a27d4": [
+      [
+        987,
+        999,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "722d83e05f2d85db9891a713fd7365cd323aad3adbfbd1afe4b06474063e9ce9": [
+      [
+        2105,
+        2113,
+        "article-62db12317162db3bf0cbb398"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Effet de serre",
+    "proper": false,
+    "forms": [
+      "Effet de serre"
+    ]
+  }
+}
