@@ -18,6 +18,8 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue_tree as tree  # noqa: E402
+from v1_core import Problem  # noqa: E402
+from v1_links import joined, kept, shown as browsed, verified  # noqa: E402
 
 FORMAT = 1       # Highest format of a knowledge that this application reads.
 BUILD = 1        # Change it when the same knowledges must give other files.
@@ -31,7 +33,7 @@ PATH = re.compile(r"(?!(?i:.*\.(?:php\d?|phtml|phar|py[cw]?|[cm]?js|ts|sh|bash|p
                   r"(?:extensions|(?:[0-9a-f]{2}/){1,12}article-[0-9a-f]{24})/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*)")
 DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
 EDITION = re.compile(r"[0-9a-f]{24}")
-KNOWN = re.compile(r"(?:record|history|layout|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
+KNOWN = re.compile(r"(?:record|history|layout|links|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
 PAGE = re.compile(r"README\.md|navigation/.+\.md|omniscenda/README(?:\.en)?\.md|(?:[0-9a-f]{2}/)+article-[0-9a-f]{24}/(?:revisions/[0-9]+/)?README\.md")
 NETWORK = 120    # Seconds for one exchange with the remote repository.
 KEPT = 3600      # Seconds a former edition stays, for the visits that began on it.
@@ -98,14 +100,21 @@ class Dossier:
     def title(self):
         return None if self.withdrawn else self.entry["article"]["title"]
 
+    @property
+    def links(self):
+        """What it opens in its own text, with the names that other texts give it."""
+        return json.loads(self.files["links.json"]) if "links.json" in self.files else {}
 
-def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout=None, mark=None, extra=None):
+
+def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout=None, mark=None, extra=None, links=None):
     """Files of a knowledge, relative to its folder. Unknown fields and files of an earlier edition go on with it."""
     need(origin in ORIGINS, "unknown origin")
     files = tree.subject_files("", entry, False)
     files |= {"assets/" + name: raw for name, raw in (assets or {}).items()}
     if layout is not None:
         files["layout.json"] = layout
+    if links:
+        files["links.json"] = tree.encode(kept(entry["article"], links))
     meta = dict(extra or {}, format=FORMAT, origin=origin, revision=entry["article"]["revision"], group=group, alias=alias,
                 filename=filename, order=list(entry), status="to-complete" if mark else "published",
                 files={name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())})
@@ -151,6 +160,11 @@ def unpack(identity, files):
         layout = listed.get("layout.json")
         if layout is not None:
             need(isinstance(json.loads(layout).get("texts"), dict), "invalid layout")
+        if "links.json" in listed:
+            try:
+                verified(identity, entry["article"], json.loads(listed["links.json"]))
+            except Problem as error:
+                raise Refused(f"invalid links: {error}") from None
         assets = tree.read_assets(listed, "")
         tree.illustration_files({identity: (meta["filename"], entry)}, {identity: assets}, {meta["filename"]: tree.DELIVERY["sha"](tree.encode(entry))})
         return Dossier(identity, meta, entry, assets, layout, listed | {"exchange.json": files["exchange.json"]})
@@ -166,10 +180,30 @@ def same(one, other):
     return one.files == other.files
 
 
+def linked(dossier, links):
+    """The same knowledge with other links. Its text, its revision and its marks stay."""
+    files = {name: raw for name, raw in dossier.files.items() if name not in ("exchange.json", "links.json")}
+    links = kept(dossier.entry["article"], links)
+    if any(links.values()):
+        files["links.json"] = tree.encode(links)
+    meta = dict(dossier.meta, files={name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())})
+    return unpack(dossier.identity, files | {"exchange.json": tree.encode(meta)})
+
+
+def together(one, other):
+    """Two copies of one edition, whose links were found on two sides. Nothing else may differ between them."""
+    if one.withdrawn or other.withdrawn or one.entry != other.entry or one.links == other.links:
+        return one
+    return linked(one, joined(one.links, other.links))
+
+
 def carried(former, dossier):
     """Fields and files that this application does not know stay with their knowledge through a correction."""
     if former.withdrawn or dossier.withdrawn:
         return dossier
+    if former.links and former.title == dossier.title:
+        # The links of the texts that did not change stay, and so do the names of the title.
+        dossier = linked(dossier, joined(dossier.links, kept(dossier.entry["article"], former.links)))
     unknown = {name: raw for name, raw in former.files.items()
                if not KNOWN.fullmatch(name) and name.removeprefix("assets/") not in former.assets and name not in dossier.files}
     fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key != "reason"}
@@ -230,6 +264,7 @@ class Catalogue:
             mark = marks.get(identity, {})
             result[identity] = pack(identity, entry, group=place[1].decode() if place else "catalogue/non-classe", alias=alias, filename=filename,
                                     origin=self.origin, assets=self.illustration(identity), layout=self.optional(f"layouts/{identity}.json"),
+                                    links=json.loads(self.optional(f"links/{identity}.json") or b"{}"),
                                     mark=mark.get("reason") if mark.get("revision") == article["revision"] else None)
         return result
 
@@ -274,6 +309,7 @@ def assemble(dossiers, project, *, contribution_link=True):
     except sp.SubprocessError as error:
         raise Later(f"the check of the edition was cut ({type(error).__name__})") from None
     files |= {f"layouts/{key}.json": d.layout for key, d in shown.items() if d.layout is not None}
+    files |= {f"links/{key}.json": d.files["links.json"] for key, d in shown.items() if "links.json" in d.files}
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
     files["to-complete.json"] = marks_file(marks)
     gone = {key: d.meta for key, d in sorted(dossiers.items()) if d.withdrawn}
@@ -421,6 +457,40 @@ class Exchange:
 
     # Accepting, receiving and sending
 
+    def link(self, rows):
+        """Keep the links found in several knowledges as one change. `rows` gives new links by identity. A text that changed meanwhile is left for later."""
+        with self.held(patience=4 * NETWORK):
+            self.prepare()
+            tip, shown = self.tip(LOCAL), self.current()
+            known, _ = self.knowledges(tip)
+            present = Catalogue(shown, self.origin).dossiers()
+            changed = []
+            for key, links in rows.items():
+                mine = known.get(key) or present.get(key)
+                if mine and not mine.withdrawn:
+                    new = linked(mine, joined(kept(mine.entry["article"], links), mine.links))
+                    if not same(new, mine):
+                        changed.append(new)
+            if not changed:
+                return 0
+            self.keep(tip, changed, f"Link {len(changed)} knowledges")
+            return len(changed)
+
+    def keep(self, tip, dossiers, message):
+        """One commit, then one edition. The branch comes first: a cut in between is finished by the next change."""
+        commit, shown = self.commit(tip, dossiers, message), self.current()
+        self.git("update-ref", LOCAL, commit, *([tip] if tip else []))
+        try:
+            self.switch(commit)
+            self.status(waitingSince=self.status().get("waitingSince") or int(time.time()))
+        except Exception as reason:
+            if self.current() == shown:
+                self.git("update-ref", *([LOCAL, tip] if tip else ["-d", LOCAL]))
+                raise
+            # It is readable and in the branch. Only the notes of this folder are late, and the next change writes them again.
+            self.say(f"kept, with late notes: {type(reason).__name__}")
+        return commit
+
     def accept(self, dossier):
         """Keep an accepted knowledge at once in the local branch. It leaves with the next batch."""
         with self.held(patience=4 * NETWORK):
@@ -435,20 +505,7 @@ class Exchange:
             need(not mine or continues(mine, dossier), "an accepted revision would change")
             need(not mine or dossier.revision > mine.revision or dossier.withdrawn or dossier.revision == mine.revision and dossier.entry == mine.entry,
                  "a later edition is already kept")
-            commit = self.commit(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}")
-            # The branch first: a cut before the edition is shown is finished by the next change, and nothing accepted is forgotten.
-            self.git("update-ref", LOCAL, commit, *([tip] if tip else []))
-            shown = self.current()
-            try:
-                self.switch(commit)
-                self.status(waitingSince=self.status().get("waitingSince") or int(time.time()))
-            except Exception as reason:
-                if self.current() == shown:
-                    self.git("update-ref", *([LOCAL, tip] if tip else ["-d", LOCAL]))
-                    raise
-                # It is readable and in the branch. Only the notes of this folder are late, and the next change writes them again.
-                self.say(f"kept, with late notes: {type(reason).__name__}")
-            return commit
+            return self.keep(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}")
 
     def waiting(self):
         """Knowledges that the remote branch does not have yet."""
@@ -486,7 +543,7 @@ class Exchange:
         waiting = self.waiting()
         theirs, unread = self.knowledges(tip)
         titles = {plain(d.title): key for key, d in theirs.items() if not d.withdrawn}
-        kept, conflicts = [], []
+        ours, conflicts = [], []
         for key, mine in sorted(waiting.items()):
             other = theirs.get(key)
             twin = None if mine.withdrawn else titles.get(plain(mine.title))
@@ -494,6 +551,10 @@ class Exchange:
                 conflicts.append((mine, None, "the branch holds an edition that this application cannot read"))
             elif other and same(other, mine):
                 continue
+            elif other and not mine.withdrawn and not other.withdrawn and other.entry == mine.entry and other.meta["status"] == mine.meta["status"]:
+                both = together(other, mine)  # The same text, with the links that each side found.
+                if not same(both, other):
+                    ours.append(both)
             elif other and not other.withdrawn and not mine.withdrawn and other.revision > mine.revision and continues(mine, other):
                 continue  # It arrived, its answer was lost, and the other side went on from it.
             elif other and mine.withdrawn and not other.withdrawn and other.revision > mine.revision:
@@ -507,13 +568,13 @@ class Exchange:
             elif twin and twin != key:
                 conflicts.append((mine, theirs[twin], "the same title was created on both sides"))
             else:
-                kept.append(mine)
+                ours.append(mine)
         for mine, other, reason in conflicts:
             self.set_aside(mine, other, reason)
         commit = tip
-        for mine in kept:
+        for mine in ours:
             commit = self.commit(commit, [mine], f"{'Withdraw' if mine.withdrawn else 'Add'} {mine.identity} revision {mine.revision}")
-        return commit, len(kept), {mine.identity for mine, _, _ in conflicts}
+        return commit, len(ours), {mine.identity for mine, _, _ in conflicts}
 
     def set_aside(self, mine, other, reason):
         folder = self.folder / "conflicts" / f"{mine.identity}-r{mine.revision}-{tree.DELIVERY['sha'](mine.files['exchange.json'])[:12]}"

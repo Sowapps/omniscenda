@@ -98,6 +98,7 @@ final class WikiHtml
 
     /** Where the texts of the page being rendered are cut. */
     private static array $layouts = [];
+    private static array $links = [];
 
     /** Render a resolved, rights-filtered projection without fetching visitor data. */
     public static function render(
@@ -617,6 +618,7 @@ final class WikiHtml
             $html .= self::technical($article, $page, $urls, $t, $prefix, $related, $lang, $status);
         }
         self::$layouts = TextLayout::read([$article['id'] ?? null, ...self::included($body)]);
+        self::$links = TextLinks::read([$article['id'] ?? null, ...self::included($body)]);
         $html .= self::nodes($body, $urls, $sources['refs'], $t, $lang, 2, chooser: $chooser);
         self::$layouts = [];
         if (!$technical && $related !== '') {
@@ -764,7 +766,7 @@ final class WikiHtml
 
     private static function prose(string $text, string $lang, array $urls, string $citations = ''): string
     {
-        $blocks = TextLayout::blocks($text, self::$layouts);
+        $blocks = TextLayout::blocks($text, self::$layouts, self::$links);
         $html = '';
         foreach ($blocks as $index => [$kind, $pieces]) {
             $pieces = array_map(static fn (string $piece): string => self::inline($kind === 'ul' ? TextLayout::item($piece) : $piece, $urls), $pieces);

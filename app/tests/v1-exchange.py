@@ -27,8 +27,7 @@ import knowledge_exchange as exchange
 
 tree = exchange.tree
 CODE = (
-    "bin/knowledge_exchange.py", "bin/catalogue_tree.py", "bin/catalogue_delivery.py",
-    "bin/catalogue_navigation.py", "bin/check-edition.php",
+    *(f"bin/{path.name}" for path in sorted((APP / "bin").glob("*.py"))), "bin/check-edition.php",
     # The reader checks every edition, in its own process, before it is shown.
     *(str(path.relative_to(APP)) for folder in ("src/PrivateV1", "packages/php-service/src")
       for path in sorted((APP / folder).rglob("*.php"))),

@@ -22,7 +22,7 @@ import time
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
 from knowledge_exchange import Exchange, Later, Refused, write  # noqa: E402
-from study_run import adopt, end  # noqa: E402
+from study_run import DEFAULTS, adopt, end  # noqa: E402
 from v1_core import Context, Problem, connect  # noqa: E402
 import v1_titles as titles  # noqa: E402
 
@@ -149,7 +149,7 @@ class Service:
 
     @staticmethod
     def check():
-        for name, value in dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus").items():
+        for name, value in DEFAULTS.items():
             os.environ.setdefault(name, value)
         from model_adapter import check
         return check()

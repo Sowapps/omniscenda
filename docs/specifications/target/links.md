@@ -18,7 +18,7 @@ The operator approved the plan OS-LIENS version 1 on 27 December 2026. The [exch
 - A proper name or an acronym needs its exact case. A common noun may be in lower case and always needs the opinion of the model. Several knowledges with one name need it too. A doubt gives no link.
 - One link for each target in a knowledge, at its first good passage. The longest name wins. Never in a heading, a quotation, a source, an existing link or across a cut of the page. Never to itself.
 - A link is drawn only when its target is readable now. A withdrawn knowledge leaves the plain word.
-- A new knowledge receives its links and gives some to those that already name it. Only the texts that hold its name are read again. The links of a group of knowledges make one edition.
+- A new knowledge receives its links and gives some to those that already name it. Only the texts that hold its name are read again, and a passage already judged is never paid twice. The links of a group of knowledges make one edition.
 - Links are computed after the publication and never delay it. Without quota the text stays without links until later.
 - They travel with the knowledge in the branch. When both instances added some, both sets stay. An application that does not know them keeps them.
 

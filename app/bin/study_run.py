@@ -23,6 +23,7 @@ RETRY = {"correction-required", "review-pending", "validation-pending", "incompl
 REASONS = {"time-limit": "time limit reached", "token-limit": "token limit reached",
            "no-progress": "the author returned the same text again", "validation-refused": "the validator refused the text"}
 CLIENT = ("OS_MODEL_PROVIDER", "OS_MODEL_NAME")
+DEFAULTS = dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus")
 
 
 class Stop(Exception):
