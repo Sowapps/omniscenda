@@ -6,7 +6,8 @@ namespace App\PrivateV1;
 
 final class PageSearch
 {
-    private const EXACT_TITLE = 5;
+    private const EXACT_TITLE = 6;
+    private const OTHER_NAME = 5;
     private const TITLE_TERMS = 4;
     private const DIRECT_PASSAGE = 3;
     private const CONTAINED_PASSAGE = 2;
@@ -127,12 +128,14 @@ final class PageSearch
         $reasons = $french
             ? [
                 self::EXACT_TITLE => 'Titre exact',
+                self::OTHER_NAME => 'Autre nom',
                 self::TITLE_TERMS => 'Termes du titre',
                 self::DIRECT_PASSAGE => 'Passage de la page',
                 self::CONTAINED_PASSAGE => 'Passage inclus',
             ]
             : [
                 self::EXACT_TITLE => 'Exact title',
+                self::OTHER_NAME => 'Other name',
                 self::TITLE_TERMS => 'Title terms',
                 self::DIRECT_PASSAGE => 'Page passage',
                 self::CONTAINED_PASSAGE => 'Included passage',
@@ -160,8 +163,10 @@ final class PageSearch
             $titleMatches = self::match($titleTokens, $terms, $prefixes);
             $best = null;
 
-            if (count($titleMatches) === count($terms)) {
-                $rank = $titleTokens === $phrase ? self::EXACT_TITLE : self::TITLE_TERMS;
+            // « DOM » is also what readers call an overseas department. Only the whole name counts.
+            $named = array_any($page['names'] ?? [], static fn(string $name): bool => self::tokens($name) === $phrase);
+            if ($named || count($titleMatches) === count($terms)) {
+                $rank = $titleTokens === $phrase ? self::EXACT_TITLE : ($named ? self::OTHER_NAME : self::TITLE_TERMS);
                 $best = [$rank, '', '', $reasons[$rank], null];
             } else {
                 $parents = [];
@@ -215,7 +220,7 @@ final class PageSearch
     /** Each different word that a search of this page can meet, once. It only tells which pages cannot answer. */
     public static function words(array $page, array $pages): string
     {
-        $texts = [$page['title']];
+        $texts = [$page['title'], ...($page['names'] ?? [])];
         foreach ($page['parents'] ?? [] as $parent) {
             $texts[] = $pages[$parent['id']]['title'] ?? '';
         }

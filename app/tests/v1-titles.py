@@ -879,7 +879,8 @@ class Titles(unittest.TestCase):
         for field in ("lead", "sections", "sources", "facts", "relations", "slug"):
             self.assertEqual(read[victim].entry["article"][field], old.entry["article"][field])
         self.assertEqual((read[victim].meta["filename"], read[victim].layout, read[victim].assets.keys()), (old.meta["filename"], old.layout, old.assets.keys()))
-        self.assertEqual(read[victim].links.get("texts"), old.links.get("texts"))
+        self.assertEqual(read[victim].links.get("texts", {}), old.links.get("texts", {}))
+        self.assertIn(name, read[victim].links["names"]["forms"])
         self.assertTrue(exchange.same(before, read[identity]))
         with self.assertRaisesRegex(exchange.Refused, "already published"):
             knowledge_subjects.move(trade, identity, 1, "Vrai nom du sujet", "physique/optique")

@@ -51,6 +51,8 @@ Tests: `app/tests/v1-titles.py` for the schedule and the service, `app/tests/v1-
 
 In the [container definition](../../../docker/compose.yaml) both processes belong to one profile, off by default. The key is a secret of the first and the login a volume of the second. The site has neither. The start of the site runs `build` beside it, without waiting, so that the knowledges of a new release join those already received.
 
+An instance without the exchange reads the catalogue of its release only. [release-knowledges.py](../../../tools/dev/release-knowledges.py) puts the present edition of the forge into the catalogue and into the reference of a checkout, with its links, layouts, images and marks. It refuses a knowledge that disappears, an accepted revision that changes, and a source or a figure that a reader would lose. It reads the reference back and compares the catalogue that it gives.
+
 ## Several writings, chosen by OS
 
 [The service](../../../app/bin/knowledge_service.py) follows each writing apart. One begins when a title waits, unless the load reaches the number of processors. Another one joins it after a minute if [the host and the quota](../../../app/bin/host_room.py) allow it: a load under half of the processors, 900 MiB free, a disk that holds nobody up more than a quarter of the time, and 5 percent of the shortest quota window for each writing at work. No setting holds a number. A stop or a cut closes one writing with everything that it started and leaves the others. The sign of life counts the writings at work.

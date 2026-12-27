@@ -48,6 +48,16 @@ foreach (['fr', 'en'] as $lang) {
         $hits['hits'] === [] ? ++$empty : ++$found;
         ++$compared;
     }
+    // A whole other name comes right after an exact title, whatever the passages of the other pages.
+    $subjects = array_filter($plain, static fn(array $page): bool => ($page['subject_id'] ?? '') !== '');
+    [$first, $second] = [array_key_last($subjects), array_key_first($subjects)];
+    $named = $plain;
+    $named[$first]['title'] = 'Qwxz';
+    $named[$second]['names'] = ['QWXZ'];
+    $named[$second]['words'] = PageSearch::words($named[$second], $named);
+    if (array_slice(array_column(PageSearch::lookup($named, 'qwxz', $lang)['hits'], 'id'), 0, 2) !== [(string)$first, (string)$second]) {
+        throw new RuntimeException('Two subjects that share a name are not shown first.');
+    }
     // Each kind of text is kept, even one that no published page uses today.
     $media = ['alt' => 'altword', 'caption' => 'captionword', 'transcript' => 'transcriptword'];
     $item = ['title' => 'itemword', 'context' => 'contextword [hidden](x)', 'date' => '1789', 'value' => 'valueword'];
