@@ -1,0 +1,211 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-a064badbfdf74a3afc803454",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En apprentissage automatique, un transformeur (en anglais transformer) est un réseau de neurones artificiels fondé sur l'attention, un mécanisme qui permet à chaque élément d'une séquence, par exemple un mot dans une phrase, de tenir compte directement des autres. L'architecture a été présentée en 2017 par des chercheurs de Google dans l'article « Attention Is All You Need », pour la traduction automatique. Elle se passe de la lecture pas à pas des réseaux récurrents, qui dominaient alors le traitement des séquences, ce qui permet de paralléliser davantage les calculs d'entraînement. Le terme désigne aujourd'hui une famille d'architectures. Elle sert de base à de grands modèles de langage, comme la série GPT, et s'applique aussi aux images et au son. L'une de ses contraintes bien connues est le coût de l'attention, qui, dans sa forme standard, augmente comme le carré de la longueur de la séquence.",
+  "leadRefs": [
+    "source-b2c754f15c48e39fbf1e3b0b",
+    "source-5d44cd550cb0762b11ec153c",
+    "source-09b6102c8294f29a303d28c3"
+  ],
+  "policy": {
+    "attribution": "Transformeur (apprentissage automatique)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des réseaux récurrents à l'attention",
+      "refs": [
+        "source-b2c754f15c48e39fbf1e3b0b",
+        "source-ce3373e9861f9c4518d2326b",
+        "source-5d44cd550cb0762b11ec153c"
+      ],
+      "text": "Avant 2017, les réseaux récurrents étaient la référence pour modéliser le langage et traduire. Ils parcourent une séquence élément après élément en mettant à jour un état interne. Ce fonctionnement se prête mal au calcul parallèle, et les versions simples apprennent difficilement les liens entre des mots éloignés. Les réseaux LSTM, dits à longue mémoire à court terme, publiés en 1997, ont atténué ce défaut grâce à des portes qui règlent la circulation de l'information, sans supprimer la lecture séquentielle.\n\nLes premiers systèmes neuronaux de traduction de séquence à séquence résumaient toute la phrase de départ dans un vecteur, c'est-à-dire une liste de nombres, de taille fixe. Une phrase longue y perdait une partie de son information. Le modèle RNNsearch a levé cet obstacle en ajoutant un mécanisme d'attention : pendant la traduction, le système pouvait consulter les différentes parties de la phrase source.\n\nL'attention existait donc avant le transformeur, mais elle accompagnait presque toujours un réseau récurrent. En 2016, un modèle sans récurrence fondé sur l'attention avait déjà donné de bons résultats pour juger si une phrase découle d'une autre. L'apport des auteurs de 2017 fut de bâtir un modèle complet de transformation de séquences reposant entièrement sur l'attention pour relier les positions entre elles, sans récurrence ni convolution, cette dernière étant une opération qui combine des éléments voisins."
+    },
+    {
+      "heading": "Le mécanisme d'attention",
+      "refs": [
+        "source-b2c754f15c48e39fbf1e3b0b",
+        "source-5d44cd550cb0762b11ec153c"
+      ],
+      "text": "Dans l'auto-attention, les éléments d'une même séquence sont mis en relation les uns avec les autres. Chacun est représenté par trois vecteurs obtenus par des transformations apprises : une requête, une clé et une valeur. On peut voir la requête comme ce que l'élément recherche, la clé comme ce qui permet de le repérer et la valeur comme l'information qu'il transmet. Cette image aide à comprendre le calcul, mais ne signifie pas que le réseau raisonne ainsi.\n\nLe modèle compare la requête d'un élément à toutes les clés au moyen d'un produit scalaire, une opération qui donne un nombre pour chaque paire. Ces nombres sont réduits par un facteur d'échelle, puis convertis en poids par une fonction appelée softmax. Les valeurs sont enfin combinées selon ces poids. La nouvelle représentation d'un mot dépend ainsi de son contexte. Les auteurs de 2017 supposaient que des nombres trop grands gênent l'apprentissage ; ils ont introduit le facteur d'échelle pour contrer cet effet.\n\nCe calcul est mené plusieurs fois en parallèle, avec des transformations différentes : c'est l'attention à plusieurs têtes. Les résultats des têtes sont réunis puis transformés une dernière fois. Les auteurs y voyaient un moyen de compenser la perte de finesse due au fait que l'attention fait une moyenne de plusieurs positions."
+    },
+    {
+      "heading": "L'organisation du modèle d'origine",
+      "refs": [
+        "source-b2c754f15c48e39fbf1e3b0b",
+        "source-5d44cd550cb0762b11ec153c"
+      ],
+      "text": "Le transformeur de 2017 comprend deux parties. L'encodeur construit une représentation du texte de départ, et le décodeur s'en sert pour produire le texte d'arrivée. Chacun empile 6 couches de même structure.\n\nUne couche de l'encodeur associe une auto-attention à plusieurs têtes et un petit réseau dit à propagation avant, appliqué séparément à chaque position. Autour de chacun de ces deux blocs, une connexion résiduelle ajoute l'entrée du bloc à sa sortie, puis une normalisation ajuste le résultat. Le décodeur possède un troisième bloc, l'attention croisée : ses requêtes viennent du décodeur, tandis que les clés et les valeurs viennent de l'encodeur. Il peut ainsi consulter toute la phrase source.\n\nL'auto-attention du décodeur est en outre masquée. Une position n'a pas accès à celles qui la suivent, de sorte que la prédiction d'un mot s'appuie sur la phrase source et, dans la sortie, uniquement sur les mots qui le précèdent.\n\nSans récurrence ni convolution, le modèle a besoin qu'on lui indique l'ordre des mots. Un codage de position est donc ajouté aux vecteurs d'entrée, ce qui aide à distinguer « l'homme mord le chien » de « le chien mord l'homme ». Ces choix ont ensuite varié : de nombreux modèles emploient d'autres codages de position, et placer la normalisation avant chaque bloc plutôt qu'après s'est révélé plus stable à l'entraînement dans certaines configurations."
+    },
+    {
+      "heading": "Du texte aux prédictions",
+      "refs": [
+        "source-5d44cd550cb0762b11ec153c"
+      ],
+      "text": "Un transformeur ne manipule pas directement des mots. Le texte est d'abord découpé en jetons (tokens), qui peuvent être des mots, des fragments de mots ou des octets. Les fragments permettent de représenter des mots rares ou inconnus à partir d'unités déjà répertoriées. Chaque jeton reçoit un numéro, puis un vecteur que les couches successives enrichissent selon le contexte.\n\nPour produire du texte, une dernière étape transforme le vecteur obtenu en probabilités sur l'ensemble des jetons du vocabulaire. L'un d'eux est choisi selon ces probabilités, ajouté au texte, et l'opération recommence. Ce mode de génération est dit autorégressif.\n\nEntraînement et utilisation diffèrent donc. À l'entraînement, le texte complet est connu : le masque empêche de regarder la suite, et toutes les positions peuvent être traitées en parallèle. À la génération, les jetons sont généralement produits au fur et à mesure. Pour ne pas tout recalculer à chaque étape, on conserve souvent en mémoire les clés et les valeurs déjà obtenues."
+    },
+    {
+      "heading": "Les premiers résultats en traduction",
+      "refs": [
+        "source-b2c754f15c48e39fbf1e3b0b"
+      ],
+      "text": "L'article de 2017 évalue le modèle sur deux épreuves de traduction de référence, WMT 2014, à l'aide du score BLEU, une mesure automatique de la qualité des traductions. Les auteurs rapportent 28,4 de l'anglais vers l'allemand, soit plus de 2 points au-dessus des meilleurs résultats antérieurs. De l'anglais vers le français, ils annoncent 41,8, un record à l'époque pour un modèle utilisé seul, après 3,5 jours d'entraînement sur huit processeurs graphiques. Selon eux, ce n'était qu'une petite fraction du coût d'entraînement des meilleurs modèles publiés.\n\nIls ont aussi appliqué l'architecture à l'analyse grammaticale de phrases anglaises, pour vérifier qu'elle ne convenait pas seulement à la traduction. Ces chiffres sont ceux des concepteurs du modèle et portent sur des tâches précises. Ils décrivent l'état de la recherche en 2017 et ne mesurent pas une compréhension générale du langage."
+    },
+    {
+      "heading": "Des variantes aux grands modèles de langage",
+      "refs": [
+        "source-09b6102c8294f29a303d28c3",
+        "source-604ca6abd9995661cfadbae8",
+        "source-dd821f856650ba89ff63490a",
+        "source-5d44cd550cb0762b11ec153c"
+      ],
+      "text": "Les transformeurs s'emploient principalement de trois façons. L'ensemble encodeur-décodeur convient par exemple à la traduction. L'encodeur seul sert notamment à classer des textes. Le décodeur seul est typiquement utilisé pour générer du texte.\n\nBERT, présenté en 2018, illustre l'encodeur seul. Il apprend surtout à retrouver des mots masqués en s'appuyant sur le contexte situé à gauche et à droite. Ce préentraînement se fait sur des textes non annotés. Le modèle est ensuite ajusté à une tâche, comme répondre à des questions. Sa grande version compte 340 millions de paramètres, les valeurs numériques réglées pendant l'apprentissage.\n\nLa série GPT d'OpenAI, commencée la même année, repose sur le décodeur seul et la prédiction du jeton suivant. GPT-3, décrit en 2020, compte 175 milliards de paramètres. Ses auteurs ont montré qu'il pouvait accomplir diverses tâches à partir d'une consigne et de quelques exemples placés dans le texte d'entrée, sans nouvel ajustement de ses paramètres. En comparant des modèles de 125 millions à 175 milliards de paramètres, ils ont observé que les résultats progressaient assez régulièrement avec la taille pour la plupart des tâches.\n\nFin 2022, le succès inattendu de ChatGPT, un robot conversationnel fondé sur une version ajustée de GPT-3.5, a déclenché un fort engouement pour les grands modèles de langage. Transformeur et grand modèle de langage ne sont pourtant pas synonymes : le premier est une architecture, employée aussi pour les images ou le son ; le second est un modèle de grande taille entraîné sur beaucoup de texte, qui peut reposer sur cette architecture, comme GPT-3."
+    },
+    {
+      "heading": "Images, sons et autres données",
+      "refs": [
+        "source-e6acdb8d46c3bf2d7e04b437",
+        "source-ce3373e9861f9c4518d2326b",
+        "source-5d44cd550cb0762b11ec153c"
+      ],
+      "text": "L'architecture traite toute donnée que l'on peut présenter comme une suite d'éléments. Le Vision Transformer, décrit dans un article prépublié en 2020, découpe une image en petits carrés et les soumet à un encodeur presque identique à celui employé pour le texte.\n\nSes résultats dépendent fortement de la quantité de données. Préentraîné sur ImageNet, qui compte 1,3 million d'images, il restait derrière les réseaux convolutifs auxquels il était comparé. Il les dépassait avec des ensembles plus vastes, dont l'un réunit 303 millions d'images. Les auteurs l'expliquent par la conception des modèles : les réseaux convolutifs intègrent d'emblée des hypothèses sur la structure des images, alors que le transformeur doit en apprendre davantage à partir des exemples.\n\nD'autres travaux ont porté sur la reconnaissance de la parole et l'analyse de séquences biologiques. Des modèles comme DALL-E, en 2021, ont aussi utilisé un transformeur pour produire des images à partir d'un texte. Les gains ne sont pas uniformes. Dans une comparaison menée par Karita et ses collègues, que rapporte la synthèse « A Practical Survey on Faster and Lighter Transformers », diffusée sur arXiv à partir de 2021, les modèles à attention l'emportaient sur un réseau récurrent dans 13 corpus de reconnaissance vocale monolingue sur 15, mais faisaient jeu égal avec lui en synthèse vocale."
+    },
+    {
+      "heading": "Le coût des longues séquences",
+      "refs": [
+        "source-09b6102c8294f29a303d28c3",
+        "source-ce3373e9861f9c4518d2326b",
+        "source-5d44cd550cb0762b11ec153c"
+      ],
+      "text": "L'auto-attention standard compare chaque élément à tous les autres. Le temps de calcul et la mémoire qu'elle exige augmentent donc comme le carré de la longueur de la séquence, ce qui complique le traitement de textes très longs. L'attention n'explique pas tout : selon la synthèse « Efficient Transformers », diffusée sur arXiv à partir de 2020, environ la moitié du temps de calcul d'un bloc vient des réseaux à propagation avant, dont le coût augmente seulement en proportion de la longueur.\n\nPlusieurs variantes allègent l'attention. Sparse Transformer, en 2019, ne calcule qu'une partie des paires. Longformer combine une fenêtre glissante, limitée aux éléments proches, et quelques jetons reliés à tous les autres. Son coût croît alors en proportion de la longueur, mais l'approche suppose que l'information utile se trouve surtout à proximité.\n\nUn coût théorique plus faible ne garantit pas un modèle plus rapide. La même synthèse souligne qu'en pratique un modèle de complexité linéaire peut être plus lent qu'un modèle quadratique. D'autres solutions gardent l'attention exacte et organisent mieux les calculs : FlashAttention réduit ainsi les échanges avec la mémoire du processeur graphique."
+    },
+    {
+      "heading": "Faiblesses observées dans les modèles de langage",
+      "refs": [
+        "source-dd821f856650ba89ff63490a",
+        "source-09b6102c8294f29a303d28c3"
+      ],
+      "text": "Une architecture performante ne rend pas fiables tous les modèles qui l'utilisent. Dans leur article de 2020, les auteurs de GPT-3 signalent des échecs malgré la taille du modèle. Lorsqu'il fallait dire si un mot avait le même sens dans deux phrases, il obtenait 49,4 % de bonnes réponses avec quelques exemples, soit le niveau du hasard. Ils avancent que la lecture dans un seul sens pourrait expliquer une partie de ces difficultés, sans le démontrer.\n\nIls indiquent aussi que les modèles entraînés sur des textes d'Internet tendent à refléter les stéréotypes présents dans ces données. Leurs analyses, qu'ils qualifient de préliminaires, portaient sur le genre, l'origine ethnique et la religion.\n\nEnfin, les auteurs signalent une limite qu'ils jugent largement partagée par les modèles de langage : ces derniers ont besoin de beaucoup d'exemples pour apprendre. GPT-3 a ainsi vu pendant son préentraînement bien plus de texte qu'une personne n'en rencontre dans sa vie. Les résultats mesurés ici concernent un modèle de 2020 et ne suffisent pas à juger ceux qui l'ont suivi."
+    }
+  ],
+  "slug": "article-a064badbfdf74a3afc803454",
+  "sources": [
+    {
+      "edition": "web-014b9b265471ae40 · 2026-12-27 · b7dc8634a8633b89ec219069e8b41ce11e3ff1b17ab0737712c17f6e6ded29fd",
+      "id": "source-b2c754f15c48e39fbf1e3b0b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1706.03762",
+      "policy": {
+        "attribution": "[1706.03762] Attention Is All You Need · web-014b9b265471ae40 · 2026-12-27 · b7dc8634a8633b89ec219069e8b41ce11e3ff1b17ab0737712c17f6e6ded29fd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1706.03762] Attention Is All You Need · web-014b9b265471ae40 · 2026-12-27 · b7dc8634a8633b89ec219069e8b41ce11e3ff1b17ab0737712c17f6e6ded29fd",
+      "url": ""
+    },
+    {
+      "edition": "web-2bce156a85d5d7f3 · 2026-12-27 · b09cb5b52712e6d101735702f407f1a58b0bee9a5e5c84ab39ece793ff2e83c2",
+      "id": "source-5d44cd550cb0762b11ec153c",
+      "locator": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+      "policy": {
+        "attribution": "Transformer (deep learning) - Wikipedia · web-2bce156a85d5d7f3 · 2026-12-27 · b09cb5b52712e6d101735702f407f1a58b0bee9a5e5c84ab39ece793ff2e83c2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Transformer (deep learning) - Wikipedia · web-2bce156a85d5d7f3 · 2026-12-27 · b09cb5b52712e6d101735702f407f1a58b0bee9a5e5c84ab39ece793ff2e83c2",
+      "url": ""
+    },
+    {
+      "edition": "web-495ce02cd829e8f7 · 2026-12-27 · 790c304c525569ec1e587a3d401b4d3394f9f9118f2978a4c63b1b919815fc64",
+      "id": "source-09b6102c8294f29a303d28c3",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2009.06732",
+      "policy": {
+        "attribution": "[2009.06732] Efficient Transformers: A Survey · web-495ce02cd829e8f7 · 2026-12-27 · 790c304c525569ec1e587a3d401b4d3394f9f9118f2978a4c63b1b919815fc64",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2009.06732] Efficient Transformers: A Survey · web-495ce02cd829e8f7 · 2026-12-27 · 790c304c525569ec1e587a3d401b4d3394f9f9118f2978a4c63b1b919815fc64",
+      "url": ""
+    },
+    {
+      "edition": "web-ef90c18ca88b5de3 · 2026-12-27 · f579fad68c2eeff156eb92ac3fb3d674fdd0cbcd6d0895b401579ea3d501c247",
+      "id": "source-ce3373e9861f9c4518d2326b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2103.14636",
+      "policy": {
+        "attribution": "[2103.14636] A Practical Survey on Faster and Lighter Transformers · web-ef90c18ca88b5de3 · 2026-12-27 · f579fad68c2eeff156eb92ac3fb3d674fdd0cbcd6d0895b401579ea3d501c247",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2103.14636] A Practical Survey on Faster and Lighter Transformers · web-ef90c18ca88b5de3 · 2026-12-27 · f579fad68c2eeff156eb92ac3fb3d674fdd0cbcd6d0895b401579ea3d501c247",
+      "url": ""
+    },
+    {
+      "edition": "web-0038a3442c4520d3 · 2026-12-27 · 18467be21498a1b30c0ad70cdb0ac3d309368fca643b01b467611adf2e7ae81a",
+      "id": "source-604ca6abd9995661cfadbae8",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1810.04805",
+      "policy": {
+        "attribution": "[1810.04805] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding · web-0038a3442c4520d3 · 2026-12-27 · 18467be21498a1b30c0ad70cdb0ac3d309368fca643b01b467611adf2e7ae81a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1810.04805] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding · web-0038a3442c4520d3 · 2026-12-27 · 18467be21498a1b30c0ad70cdb0ac3d309368fca643b01b467611adf2e7ae81a",
+      "url": ""
+    },
+    {
+      "edition": "web-8f16229899849035 · 2026-12-27 · 4638935516be1e7b37cece8cb32196eb43387d5fdc3696ff4a413e4aa7927ce3",
+      "id": "source-dd821f856650ba89ff63490a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2005.14165",
+      "policy": {
+        "attribution": "[2005.14165] Language Models are Few-Shot Learners · web-8f16229899849035 · 2026-12-27 · 4638935516be1e7b37cece8cb32196eb43387d5fdc3696ff4a413e4aa7927ce3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2005.14165] Language Models are Few-Shot Learners · web-8f16229899849035 · 2026-12-27 · 4638935516be1e7b37cece8cb32196eb43387d5fdc3696ff4a413e4aa7927ce3",
+      "url": ""
+    },
+    {
+      "edition": "web-58ea32f283919152 · 2026-12-27 · 0b227dc7e6d022a908af8db1d8c8d043960cd0e85bcc9a3d7f65c5c305dc01fc",
+      "id": "source-e6acdb8d46c3bf2d7e04b437",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2010.11929",
+      "policy": {
+        "attribution": "[2010.11929] An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale · web-58ea32f283919152 · 2026-12-27 · 0b227dc7e6d022a908af8db1d8c8d043960cd0e85bcc9a3d7f65c5c305dc01fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2010.11929] An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale · web-58ea32f283919152 · 2026-12-27 · 0b227dc7e6d022a908af8db1d8c8d043960cd0e85bcc9a3d7f65c5c305dc01fc",
+      "url": ""
+    }
+  ],
+  "title": "Transformeur (apprentissage automatique)",
+  "type": "Article"
+}

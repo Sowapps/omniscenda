@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Architecture de réseau de neurones artificiels fondée sur le mécanisme d'attention, introduite en 2017 et utilisée en apprentissage automatique, notamment pour les grands modèles de langage.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/modeles",
+  "alias": "transformeur-apprentissage-automatique",
+  "filename": "article-a064badbfdf74a3afc803454.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "bcf43e1b38521276b79bb7412e714c22a09fe40549c8ce709b4e6b5ef41e9ed5",
+    "layout.json": "8a519d9aed3f64ff44c67ef794c55277d098f6f051c11f82851e195451b743b4",
+    "links.json": "04315e07856e08ce3aa191cbc78f4b926a5c4baf42563d144eeb800d29580184",
+    "record.json": "d8a78fe4f4c4b3d7b1b156608f8264ed8be1b2c337e308273b3aa6b20f8006aa"
+  }
+}
