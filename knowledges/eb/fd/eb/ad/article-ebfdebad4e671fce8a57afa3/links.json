@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "33c72bfc682f5da7e0c8ecdb51d5074698f35350849c5ad880beade3e40ee4cc": [
+      [
+        670,
+        678,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "eeb9580f2c07f47173a63eeab35e855f97520fdfa70a545ed36af7b01f6ea57e": [
+      [
+        341,
+        346,
+        "article-70b8e4dfc05d48ada6aa7d28"
+      ]
+    ],
+    "0066c5764da22314a45d457e32c93c4efdc7684c57274ebbef51ac6382be2ef5": [
+      [
+        423,
+        431,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "2b6f26ed0e131ca6f82d82e78b2c0b73420c83ee071b79287891c0a0cbdf7cf5": [
+      [
+        813,
+        823,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "474c33959af73fbda37f65bd35ffc3a70118642b71076584b30260e441a9d6ae": [
+      [
+        43,
+        52,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "2b6f26ed0e131ca6f82d82e78b2c0b73420c83ee071b79287891c0a0cbdf7cf5": [
+      [
+        1097,
+        1106,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Osmose",
+    "proper": false,
+    "forms": [
+      "Osmose",
+      "phénomène d'osmose"
+    ]
+  }
+}
