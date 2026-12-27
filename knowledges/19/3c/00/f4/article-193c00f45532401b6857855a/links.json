@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "d9a36df3b56d103e3de5202a3ea7f542a0efd568848845b71ec08240cd3d7948": [
+      [
+        35,
+        39,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ],
+    "8cbec5f6ad35049717f89ea56f954d676e696f3d2f2c48ba852bde4f8d302739": [
+      [
+        90,
+        95,
+        "article-3a30e7b01697bff36a735c69"
+      ]
+    ],
+    "e71444ba96e352b582b857807337c71be9c1da6aec2777698535aec0509d8a48": [
+      [
+        66,
+        76,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "RFC 8259 Format d’échange de données JSON",
+    "proper": true,
+    "forms": [
+      "RFC 8259 Format d’échange de données JSON",
+      "RFC 8259"
+    ]
+  }
+}
