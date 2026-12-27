@@ -44,7 +44,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "69e77dc4dead67c0ce46d7910ba8818969924c1defc900040fbc3168e6fb0265": [
+      [
+        766,
+        786,
+        "article-8067e1cd52985d7c6eb26330"
+      ]
+    ]
+  },
   "names": {
     "title": "URL",
     "proper": true,
