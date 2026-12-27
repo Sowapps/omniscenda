@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Maladie infectieuse aiguë, virale ou bactérienne, qui enflamme les amygdales et la gorge, étudiée en médecine.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/maladies-et-symptomes",
+  "alias": "angine",
+  "filename": "article-faa757f20688b4917998eaf8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c7b2bdac6a73945e6d9ac72be4b0225149ea32b2a1c26f3a23c92a3014c5d4d6",
+    "layout.json": "291c3a0cb0a2d90cb0efa5435c564f58afa12ece86b796928a9ba3f0fc4b20cc",
+    "links.json": "c714a5d4646ba0a118d97770310322be7aa640436c696d4b5cfb42c0d5f7bbdb",
+    "record.json": "85c8ed247ffb088f3dd235baeef6c66c01e090969f4d1f183034688d7e9fae89"
+  }
+}
