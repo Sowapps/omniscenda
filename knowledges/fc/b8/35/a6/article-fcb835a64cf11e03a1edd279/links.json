@@ -1,0 +1,61 @@
+{
+  "texts": {
+    "9c1ca9bf1fc80521647ad46e06d2900a91aa17b24ac7b23f2d1b7c78cf3f9fa6": [
+      [
+        35,
+        38,
+        "article-1d457300c940afb3bdbdc407"
+      ],
+      [
+        434,
+        437,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "2a3028bc40b7f0c2e76491ce704fa366b8e4e6ca811c5d8e958b6c0131c55e27": [
+      [
+        267,
+        273,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "3d483eca96ca8df74118192467c83cd2a035faeed07dd38ba8b9b4e81eaae99d": [
+      [
+        411,
+        415,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ]
+  },
+  "refused": {
+    "9c1ca9bf1fc80521647ad46e06d2900a91aa17b24ac7b23f2d1b7c78cf3f9fa6": [
+      [
+        352,
+        366,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "2a3028bc40b7f0c2e76491ce704fa366b8e4e6ca811c5d8e958b6c0131c55e27": [
+      [
+        193,
+        201,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "7cbbdcac88bf5bf2171394d87ebf1f9c2e83d3b7df9d4b817db14a6f7fc22331": [
+      [
+        445,
+        453,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "SVG",
+    "proper": true,
+    "forms": [
+      "SVG",
+      "Scalable Vector Graphics"
+    ]
+  }
+}
