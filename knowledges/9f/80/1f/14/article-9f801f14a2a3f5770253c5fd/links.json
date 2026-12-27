@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "5c459854a86ec8bb36382d3ac78751539d3ce025a2e5e1e8ac8aa7bd4269c318": [
+      [
+        151,
+        176,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        587,
+        613,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ],
+    "c483c385eb995cf410a34b14b4189064c33535bdf1e0c49e8731fb33bced7de3": [
+      [
+        192,
+        195,
+        "article-f22584050fe935c87bd05147"
+      ]
+    ]
+  },
+  "refused": {
+    "60e4272dcdd67a8b426c197cb281c546f5b76d493fc6b6101173c2aeba4b1cb7": [
+      [
+        867,
+        879,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Génération augmentée par récupération",
+    "proper": false,
+    "forms": [
+      "Génération augmentée par récupération",
+      "RAG",
+      "retrieval-augmented generation",
+      "génération à enrichissement contextuel"
+    ]
+  }
+}
