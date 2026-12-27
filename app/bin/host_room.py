@@ -4,6 +4,7 @@ from pathlib import Path
 
 MEMORY = 900      # MiB that one more writing must leave free.
 QUOTA = 5         # Percent of the shortest window kept for each writing at work, more than one costs.
+SHARE = 0.5       # Part of the processors that the load may reach. The rest belongs to the other projects of the host.
 WAITS = 25        # Percent of the last ten seconds lost waiting for the disk, beyond which nothing is added.
 
 
@@ -42,11 +43,12 @@ def processors():
 
 
 def refusal(running, windows=None):
-    """Why no other writing should start beside those at work, or None. The first one never waits for a perfect host."""
+    """Why no other writing should start beside those at work, or None. The first one only waits for a host that is not saturated."""
+    load, cores = os.getloadavg()[0], processors()
     if not running:
-        return None
-    load, cores, free, disk = os.getloadavg()[0], processors(), memory(), waiting()
-    if load >= cores:
+        return f"load {load:.1f} for {cores:.0f} processors" if load >= cores else None
+    free, disk = memory(), waiting()
+    if load >= cores * SHARE:
         return f"load {load:.1f} for {cores:.0f} processors"
     if free < MEMORY:
         return f"{free} MiB free"

@@ -1,0 +1,38 @@
+# Homonyms
+
+The operator approved the plan OS-HOMONYMES version 2 on 27 December 2026. The [exchange chapter](exchange.md) covers the acquisition by title and [linked knowledges](links.md) the names inside a text.
+
+## Requests of the operator, word for word
+
+| ID | Date | Words of the operator | Check |
+| --- | --- | --- | --- |
+| H1 | 2026-12-27 | « Le probleme DOM est grave, ça signifie que les homonymes ne sont pas bien gérés » | « DOM », asked for the Web, gives the Document Object Model |
+| H2 | 2026-12-27 | « Y'a des petits signes de surcharge, fais attention » | Beside a writing at work, OS adds none once the load passes half of the processors. It starts none on a saturated host |
+
+## Before the writing
+
+- A title is a name, not a subject. OS states in one French sentence which subject it means before it writes, and asks it once.
+- The place of the title in the programme decides. A precision given with the request decides before it. Without any, the meaning that nearly every reader expects decides.
+- When nothing decides, OS writes nothing. It shows the meanings, keeps the request apart from the queue and goes on with the next title. The answer is one of these meanings or a free precision, from the screen or by an operation.
+
+## During the writing
+
+- The author, the readers and the validation receive that sentence. A text on a homonym breaks a rule of the readers.
+- Before the publication a last question, asked without the draft history, compares the text with the sentence. A refusal needs two opinions. The text is then kept, unpublished, and the request says which subject it treats.
+- The sentence travels with the knowledge, so that a completion or another instance knows the subject.
+
+## Two subjects with one name
+
+- Each one has its knowledge. A short qualifier in parentheses is added only when another published knowledge already bears the name, as its title or as another name.
+- A title already taken can be asked for another subject, with a few words that say which one.
+- Two instances that wrote one subject under two names keep one of them readable and the other aside, when their names prove it. Without that proof both texts stay readable. Two homonyms are both kept.
+- The same subject asked twice, under one or several names, still gives one knowledge. A model compares the two subjects. A doubt counts as the same subject. Two writings that end together are compared before either is published.
+
+## Published knowledges
+
+- OS checks once that each published text treats the subject of its title and place. Two opinions are needed before it reports a doubt. It changes nothing by itself: the report is a question with a proposed title and place.
+- An accepted correction gives a new edition with the same text and sources under the right title and place. Every earlier edition and address stays. The freed title can then be asked again.
+
+## Acceptance
+
+One published text on the wrong subject among five ambiguous titles, a lost edition, or two knowledges on one subject stops the delivery.

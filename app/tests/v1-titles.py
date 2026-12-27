@@ -15,7 +15,9 @@ sys.path.insert(0, str(APP / "bin"))
 import catalogue_tree as tree
 import knowledge_exchange as exchange
 import knowledge_service
+import knowledge_subjects
 import title_acquisition
+import v1_subjects
 import v1_titles
 from study_run import Stop
 from v1_api import fingerprint, run
@@ -35,6 +37,24 @@ def edition(identity, title, template, revision=1, lead=None):
     return dict(template, article=article, versions=[], history=[dict(id=identity, revision=revision, op="publish", at="2026-12-27T08:00:00+00:00")])
 
 
+def model(topic=1, health="no", forms=(), same=(), treats=True, tokens=0, asked=None):
+    """Answers for one title: a single meaning, then whether published ones treat it, then whether the text does."""
+    def invoke(prompt, schema, *rest, usage=None, **options):
+        data = json.loads(prompt)
+        if asked is not None:
+            asked.append(data)
+        if "expected" in data:
+            return dict(subject="Un autre sujet.", treats=treats)
+        if "meaning" in data and "rows" in data:
+            return dict(same=list(same))
+        if "meanings" not in schema["properties"]:
+            raise RuntimeError("no layout today")
+        usage.update(total_tokens=tokens)
+        number = topic if isinstance(topic, int) else next((t["number"] for t in data.get("topics", []) if t["topic"] == topic), 1)
+        return dict(chosen=1, meanings=[dict(meaning="Le sujet demandé, dans son domaine.", qualifier="notion", forms=list(forms), health=health, topic=number)])
+    return invoke
+
+
 class Titles(unittest.TestCase):
     def setUp(self):
         work = tempfile.TemporaryDirectory(prefix="os-titles-")
@@ -49,13 +69,13 @@ class Titles(unittest.TestCase):
         with closing(connect(self.home)):
             pass
         self.count, self.state = 0, dict(knowledges=3)
-        for name, key, actions in (("supervisor", SUPERVISOR, ["K01", "K02", "K03"]), ("reader", READER, ["K01"])):
+        for name, key, actions in (("supervisor", SUPERVISOR, ["K01", "K02", "K03", "K04"]), ("reader", READER, ["K01"])):
             row = self.call("O03", FOUNDER, kind="agent", supervisor=True, identityRef=name, fingerprint=fingerprint(key))
             self.call("O07", FOUNDER, principal=row["id"], actions=actions, ceiling=10, expires=int(time.time()) + 3600)
 
     def call(self, op, key, **data):
         self.count += 1
-        path = {name: data[name] for name in ("id",) if name in data and op == "K03"}
+        path = {name: data[name] for name in ("id",) if name in data and op in ("K03", "K04")}
         return run(dict(op=op, key=key, home=str(self.home), body=json.dumps(data), path=path, public=False, cli=True, token=f"test-{self.count}"))
 
     def service(self, **options):
@@ -400,7 +420,7 @@ class Titles(unittest.TestCase):
             return dict(article="a", seconds=1, tokens=1)
 
         self.call("K02", FOUNDER, titles=["Levure", "Enzyme", "Virus", "Gène"])
-        service = self.service(acquire=acquire, clock=lambda: clock[0], room=lambda running, windows: room[0])
+        service = self.service(acquire=acquire, clock=lambda: clock[0], room=lambda running, windows: room[0] if running else None)
         try:
             service.step_writes()
             service.step_writes()
@@ -494,9 +514,12 @@ class Titles(unittest.TestCase):
                 self.assertIn("disk", host_room.refusal(1, {}))
             with patch.object(host_room, "memory", lambda: 200):
                 self.assertIn("free", host_room.refusal(1, {}))
+            with patch.object(host_room.os, "getloadavg", lambda: (2.1, 0, 0)):
+                self.assertIn("load", host_room.refusal(1, {}))  # Half of the host stays with the others.
+                self.assertIsNone(host_room.refusal(0))
         with patch.object(host_room.os, "getloadavg", lambda: (48.0, 0, 0)):
             self.assertIn("load", host_room.refusal(1, {}))
-            self.assertIsNone(host_room.refusal(0))
+            self.assertIn("load", host_room.refusal(0))  # Not even the first one on a saturated host.
 
     def test_links_are_looked_for_after_the_deliveries_and_wait_without_harm(self):
         clock, answers = [time.time()], [dict(left=3), dict(left=0)]
@@ -527,19 +550,19 @@ class Titles(unittest.TestCase):
         self.assertFalse({"OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE"} & seen.keys())
 
     def test_a_medical_title_keeps_its_two_readers_whatever_its_place(self):
-        programme = title_acquisition.Programme(exchange.RELEASE, {})
+        programme = title_acquisition.Programme(exchange.RELEASE)
 
         def place(title, health):
-            return programme.place(title, lambda *args, **options: dict(number=1, health=health), {})[1]
+            return programme.place(title, model(health=health), {})["clinical"]
 
         self.assertTrue(place("Traitement de l’hypoglycémie sévère", "no"))
         self.assertTrue(place("Sujet douteux", "unsure"))
         self.assertTrue(place("Sujet douteux", "yes"))
         self.assertFalse(place("Tectonique des plaques", "no"))
         nutrition = next(n for n, row in enumerate(programme.rows, 1) if row["group"] == "food.nutrition")
-        self.assertTrue(programme.place("Aspirine", lambda *args, **options: dict(number=nutrition, health="no"), {})[1])
+        self.assertTrue(programme.place("Aspirine", model(nutrition), {})["clinical"])
         known = next(row["subject_fr"] for row in programme.subjects if row["group"] == "food.nutrition")
-        self.assertTrue(programme.place(known, None, {})[1])
+        self.assertTrue(programme.place(known, model(), {})["clinical"])
         run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/eau-potable", clinical=True), 0, self.root / "study", self.root)
         self.assertTrue(run_.clinical())
 
@@ -563,7 +586,7 @@ class Titles(unittest.TestCase):
         trade = self.trade()
         with patch.object(exchange.Exchange, "read_by_the_site", side_effect=exchange.Refused("the site cannot read the new edition")):
             with self.assertRaises(exchange.Refused):
-                self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1, health="no"), trade)
+                self.acquire("Sujet hors programme", model(), trade)
         self.assertIsNone(trade.tip(exchange.LOCAL))
         self.assertEqual(trade.waiting(), {})
 
@@ -600,24 +623,15 @@ class Titles(unittest.TestCase):
 
         return Run, edition(identity, title, template)
 
-    def acquire(self, title, invoke, trade=None):
-        groups, identity = [], "article-" + "c" * 24
-        maker, entry = self.fake_run(identity, title, groups)
+    def acquire(self, title, invoke, trade=None, *, letter="c", published=None, **options):
+        groups, identity = [], "article-" + letter * 24
+        maker, entry = self.fake_run(identity, published or title, groups)
         with patch.object(title_acquisition, "accepted", lambda home, key, number: entry):
-            done = title_acquisition.acquire(title, trade or self.trade(), self.root, invoke=invoke, say=lambda text: None, run=maker)
+            done = title_acquisition.acquire(title, trade or self.trade(), self.root, invoke=invoke, say=lambda text: None, run=maker, **options)
         return done, groups, identity
 
     def test_a_title_outside_the_programme_gets_its_place_and_is_readable_at_once(self):
-        asked = []
-
-        def invoke(prompt, schema, *rest, **options):
-            asked.append(json.loads(prompt))
-            if "topics" in asked[-1]:
-                options["usage"].update(total_tokens=50)
-                return dict(number=next(t["number"] for t in asked[-1]["topics"] if t["topic"] == "Optique"), health="no")
-            raise RuntimeError("no layout today")
-
-        trade = self.trade()
+        trade, invoke = self.trade(), model("Optique", tokens=50)
         done, groups, identity = self.acquire("Sujet hors programme", invoke, trade)
         self.assertEqual(set(groups), {"physique/optique"})
         read = exchange.Catalogue(trade.current())
@@ -632,7 +646,7 @@ class Titles(unittest.TestCase):
 
     def test_a_full_disk_never_refuses_an_accepted_text(self):
         import errno
-        trade, invoke = self.trade(), lambda prompt, *rest, **options: dict(number=1, health="no")
+        trade, invoke = self.trade(), model()
         with patch.object(title_acquisition, "laid_out", lambda *rest: None):
             for place in ("settle", "write"):  # An edition already on the disk is not written twice.
                 with patch.object(exchange, place, side_effect=OSError(errno.ENOSPC, "No space left on device")), self.assertRaisesRegex(exchange.Later, "No space left"):
@@ -648,7 +662,7 @@ class Titles(unittest.TestCase):
         self.assertEqual(trade.waiting().keys(), {identity})
 
     def test_a_killed_program_is_no_answer_about_the_text(self):
-        trade, invoke, real = self.trade(), lambda prompt, *rest, **options: dict(number=1, health="no"), sp.run
+        trade, invoke, real = self.trade(), model(), sp.run
         for code, kind in ((-9, exchange.Later), (255, exchange.Later), (1, exchange.Refused)):
             def answer(command, *rest, **options):
                 return sp.CompletedProcess(command, code, "", "said") if command[0] == "php" else real(command, *rest, **options)
@@ -702,7 +716,7 @@ class Titles(unittest.TestCase):
             usage.update(total_tokens=70)
             return None
 
-        invoke = lambda prompt, *rest, **options: dict(number=1, health="no")
+        invoke = model()
         with patch.object(title_acquisition, "laid_out", laid):
             with patch.object(trade, "accept", side_effect=exchange.Later("another exchange is running")), self.assertRaises(exchange.Later):
                 self.acquire("Sujet hors programme", invoke, trade)
@@ -710,31 +724,172 @@ class Titles(unittest.TestCase):
         self.assertEqual(paid, [1])
 
     def test_one_subject_under_two_names_gives_one_knowledge(self):
-        trade = self.trade()
-        known = {"article-" + "d" * 24: (["Domain Name System", "DNS"], "web")}
-        programme = title_acquisition.Programme(exchange.RELEASE, known)
-        self.assertEqual(programme.twin("dns", "web"), "Domain Name System")
-        self.assertEqual(programme.twin("Système de noms", "web", ["DNS"]), "Domain Name System")
-        self.assertIsNone(programme.twin("DNS (médecine)", "medecine"))
-        # Both began before either was published.
-        real, first = title_acquisition.names_of, "Sujet hors programme"
+        trade, quiet = self.trade(), patch.object(title_acquisition, "laid_out", lambda *rest: None)
+        with quiet:
+            identity = self.acquire("Sujet hors programme", model(forms=["Autre nom du sujet"]), trade)[2]
+            names = title_acquisition.names_of(exchange.Catalogue(trade.current()).dossiers())
+            self.assertEqual(names[identity][0], ["Sujet hors programme", "Autre nom du sujet"])
+            asked = []
+            with self.assertRaisesRegex(Stop, "already published as « Sujet hors programme »"):
+                self.acquire("Autre nom du sujet", model(same=[1], asked=asked), trade, letter="d")
+            self.assertEqual([row["title"] for row in asked[-1]["rows"]], ["Sujet hors programme"])
 
-        def later(dossiers):
-            return real(dossiers) | {"article-" + "e" * 24: (["Autre nom du sujet"], "eau")}
+    def test_two_writings_on_one_subject_that_end_together_give_one_knowledge(self):
+        trade, real = self.trade(), exchange.Exchange.accept
+        first = lambda: self.acquire("Sujet hors programme", model(forms=["Autre nom du sujet"]), trade)
 
-        invoke = lambda prompt, *rest, **options: dict(number=1, health="no", forms=["Autre nom du sujet"])
-        with patch.object(title_acquisition, "laid_out", lambda *rest: None), patch.object(title_acquisition, "names_of", side_effect=[real({}), later({})]):
-            with self.assertRaisesRegex(exchange.Refused, "Autre nom du sujet"):
-                self.acquire(first, invoke, trade)
-        self.assertIsNone(trade.tip(exchange.LOCAL))  # Nothing was published.
+        def late(this, dossier, **options):
+            with patch.object(exchange.Exchange, "accept", real):
+                first()  # The other one is published between the last question and this publication.
+            return real(this, dossier, **options)
 
-    def test_the_names_of_the_first_writing_stop_the_second_one(self):
+        with patch.object(title_acquisition, "laid_out", lambda *rest: None):
+            with patch.object(exchange.Exchange, "accept", late), self.assertRaisesRegex(exchange.Later, "just been published"):
+                self.acquire("Autre nom du sujet", model(), trade, letter="d")
+            with self.assertRaisesRegex(Stop, "already published as « Sujet hors programme »"):
+                self.acquire("Autre nom du sujet", model(same=[1]), trade, letter="d")
+        self.assertEqual(len(trade.waiting()), 1)
+
+    # Two subjects with one name
+
+    def test_two_homonyms_have_each_their_knowledge(self):
+        trade, asked = self.trade(), []
+        with patch.object(title_acquisition, "laid_out", lambda *rest: None):
+            first = self.acquire("Sujet hors programme", model(), trade)[2]
+            second = self.acquire("Sujet hors programme", model("Optique", asked=asked), trade, letter="d", published="Sujet hors programme (notion)", meaning="celui de l’optique")[2]
+        self.assertEqual(asked[0]["precision"], "celui de l’optique")
+        read = exchange.Catalogue(trade.current()).dossiers()
+        self.assertEqual({read[key].title for key in (first, second)}, {"Sujet hors programme", "Sujet hors programme (notion)"})
+        self.assertEqual(read[second].meta["meaning"], "Le sujet demandé, dans son domaine.")
+        self.assertIn("meaning", exchange.unpack(second, trade.waiting()[second].files).meta)
+
+    def test_the_programme_tells_which_subject_a_title_means(self):
+        asked = []
+        found = title_acquisition.Programme(exchange.RELEASE).place("DOM", model(asked=asked), {})
+        self.assertEqual((asked[0]["place"]["domain"], "topics" in asked[0], found["group"].split("/")[0]), ("Web", False, "web"))
+        title_acquisition.Programme(exchange.RELEASE).place("DOM", model(asked=asked), {}, "un département d’outre-mer")
+        self.assertEqual(("place" in asked[1], "topics" in asked[1]), (False, True))
+
+    def test_a_text_on_another_subject_is_kept_and_never_published(self):
+        trade, asked = self.trade(), []
+        with patch.object(title_acquisition, "laid_out", lambda *rest: None):
+            for _ in range(2):  # The refusal is not paid twice.
+                with self.assertRaisesRegex(Stop, "treats another subject and stays unpublished: Un autre sujet"):
+                    self.acquire("Sujet hors programme", model(treats=False, asked=asked), trade)
+        self.assertEqual(sum("expected" in row for row in asked), 2)
+        self.assertEqual(trade.current(), exchange.RELEASE)
+
+    def test_an_ambiguous_title_waits_for_a_choice_and_holds_no_other(self):
+        senses = [dict(meaning="Un langage de programmation.", qualifier="langage"), dict(meaning="Une île d’Indonésie.", qualifier="île")]
+
+        def unclear(prompt, schema, *rest, **options):
+            return dict(chosen=0, meanings=[dict(row, forms=[], health="no", topic=1) for row in senses])
+
+        with self.assertRaises(v1_subjects.Choose) as caught:
+            self.acquire("Sujet hors programme", unclear)
+        self.assertEqual(caught.exception.choices, senses)
+        self.call("K02", FOUNDER, titles=["Java", "Levure"])
+        done = []
+
+        def acquire(row):
+            if row["title"] == "Java" and "meaning" not in row:
+                raise v1_subjects.Choose(senses)
+            done.append((row["title"], row.get("meaning")))
+            return dict(article="a", seconds=1, tokens=1)
+
+        service = self.service(acquire=acquire)
+        while service.step_write():
+            pass
+        self.assertEqual(done, [("Levure", None)])
+        row = next(row for row in self.call("K01", SUPERVISOR)["items"] if row["title"] == "Java")
+        self.assertEqual((row["status"], row["choices"]), ("choice", senses))
+        with self.assertRaisesRegex(Problem, "Already waiting"):
+            self.call("K02", FOUNDER, title="Java")
+        for wrong in ({}, dict(choice=3), dict(choice=True), dict(choice=1, meaning="une île"), dict(meaning=" ")):
+            with self.subTest(wrong=wrong), self.assertRaises(Problem):
+                self.call("K04", SUPERVISOR, id=row["id"], revision=row["revision"], **wrong)
+        with self.assertRaises(Problem):
+            self.call("K04", READER, id=row["id"], revision=row["revision"], choice=1)
+        self.assertEqual(self.call("K04", SUPERVISOR, id=row["id"], revision=row["revision"], choice=2)["status"], "queued")
+        while service.step_write():
+            pass
+        self.assertEqual(done[-1], ("Java", "Une île d’Indonésie."))
+        with self.assertRaises(Problem):
+            self.call("K02", FOUNDER, titles=["Rate", "Mole"], meaning="un organe")
+
+    def test_the_writer_receives_the_chosen_subject_and_its_question_is_read(self):
+        popen, seen = sp.Popen, []
+
+        def start(command, **options):
+            seen.append(command)
+            return popen([sys.executable, "-c", """import sys; sys.exit('CHOOSE [{"meaning": "Un: sens"}]')"""], **options)
+
+        row = self.call("K02", FOUNDER, title="Java", meaning="une île")["items"][0]
+        with patch.object(knowledge_service.sp, "Popen", start), self.assertRaises(v1_subjects.Choose) as caught:
+            self.service().start(row)
+        self.assertEqual(seen[0][-3:], ["--meaning=une île", "--", "Java"])
+        self.assertEqual(caught.exception.choices, [dict(meaning="Un: sens")])
+
+    # The published subjects
+
+    def test_a_misplaced_text_becomes_a_question_and_loses_nothing(self):
         trade = self.trade()
         with patch.object(title_acquisition, "laid_out", lambda *rest: None):
-            identity = self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1, health="no", forms=["Autre nom du sujet"]), trade)[2]
-        names = title_acquisition.names_of(exchange.Catalogue(trade.current()).dossiers())
-        self.assertEqual(names[identity][0], ["Sujet hors programme", "Autre nom du sujet"])
-        self.assertEqual(title_acquisition.Programme(exchange.RELEASE, names).twin("autre nom du sujet", names[identity][1]), "Sujet hors programme")
+            identity = self.acquire("Sujet hors programme", model(), trade)[2]
+        catalogue = exchange.Catalogue(trade.current())
+        rows, before = title_acquisition.table(exchange.RELEASE, "placements.tsv"), catalogue.dossiers()[identity]
+        optics = next(n for n, row in enumerate(rows, 1) if row["topic_fr"] == "Optique")
+        waiting = knowledge_subjects.unchecked(catalogue, {})
+        self.assertNotIn(identity, waiting)  # Its subject was checked before its publication.
+        victim = waiting[0]
+        name = catalogue.entries[victim][1]["article"]["title"]
+
+        def invoke(prompt, schema, *rest, usage, **options):
+            data = json.loads(prompt)
+            if "misplaced" in schema["properties"]:
+                return dict(misplaced=data["title"] == name, subject="Un sujet d’optique.", title="Vrai nom du sujet", topic=optics)
+            return dict(doubts=[row["number"] for row in data["rows"][:2]])
+
+        found = knowledge_subjects.check(catalogue, {}, rows, invoke, 3, lambda text: None)
+        self.assertEqual([row["id"] for row in found["doubts"]], [victim])  # The second opinion clears the other one.
+        self.assertEqual((len(found["seen"]), found["left"]), (v1_subjects.BATCH, len(waiting) - v1_subjects.BATCH))
+        whole = knowledge_subjects.check(catalogue, {}, rows, lambda prompt, *rest, **options: dict(doubts=[]), 99, lambda text: None)
+        self.assertEqual((whole["seen"].keys(), whole["left"]), (set(waiting), 0))  # A place outside the programme is checked too.
+        service = self.service(survey=lambda: dict(found, left=0), link=lambda: dict(left=0))
+        service.model = dict(available=True, blockers=[])
+        service.exchange.current.return_value = Path("one")
+        service.step_survey()
+        service.surveyed = (None, 0)
+        service.step_survey()  # Asked again after a cut, it stays one question.
+        self.assertEqual(json.loads((self.home / v1_subjects.CHECKED).read_text()), found["seen"])
+        question, = self.call("K01", FOUNDER)["items"]
+        self.assertEqual((question["status"], question["about"], question["choices"][1]), ("choice", victim, dict(keep=True)))
+        self.assertEqual(exchange.Catalogue(trade.current()).entries[victim][1]["article"]["title"], name)
+        asked = self.call("K02", FOUNDER, title=name, meaning="un autre sujet du même nom")["items"][0]  # The question holds no homonym.
+        self.call("K03", FOUNDER, id=asked["id"], revision=asked["revision"])
+        self.call("K04", FOUNDER, id=question["id"], revision=question["revision"], choice=1)
+        row = service.take()
+        self.assertEqual(row["move"], dict(title="Vrai nom du sujet", group="physique/optique", meaning="Un sujet d’optique."))
+        old = catalogue.dossiers()[victim]
+        for _ in range(2):  # A lost receipt changes nothing more.
+            new = knowledge_subjects.move(trade, victim, row["edition"], *(row["move"][key] for key in ("title", "group", "meaning")))
+        read = exchange.Catalogue(trade.current()).dossiers()
+        self.assertEqual((read[victim].title, read[victim].meta["group"], read[victim].revision, new.revision), ("Vrai nom du sujet", "physique/optique", old.revision + 1, old.revision + 1))
+        self.assertTrue(exchange.continues(old, read[victim]))
+        for field in ("lead", "sections", "sources", "facts", "relations", "slug"):
+            self.assertEqual(read[victim].entry["article"][field], old.entry["article"][field])
+        self.assertEqual((read[victim].meta["filename"], read[victim].layout, read[victim].assets.keys()), (old.meta["filename"], old.layout, old.assets.keys()))
+        self.assertEqual(read[victim].links.get("texts"), old.links.get("texts"))
+        self.assertTrue(exchange.same(before, read[identity]))
+        with self.assertRaisesRegex(exchange.Refused, "already published"):
+            knowledge_subjects.move(trade, identity, 1, "Vrai nom du sujet", "physique/optique")
+
+    def test_an_illustrated_text_keeps_its_image_under_its_right_title(self):
+        trade = self.trade()
+        old = next(d for d in exchange.Catalogue(trade.current()).dossiers().values() if "diagram.json" in d.assets)
+        knowledge_subjects.move(trade, old.identity, old.revision, "Vrai nom du sujet", old.meta["group"])
+        new = exchange.Catalogue(trade.current()).dossiers()[old.identity]
+        self.assertEqual((new.title, new.assets["diagram.png"]), ("Vrai nom du sujet", old.assets["diagram.png"]))
 
     def test_two_annexes_of_one_document_are_two_sources(self):
         from knowledge_losses import compare
@@ -755,7 +910,7 @@ class Titles(unittest.TestCase):
             return files, sp.run(["git", "status", "--porcelain", "--", "app/catalogue", "app/src"], cwd=APP.parent, capture_output=True, check=True).stdout
 
         before = seal()
-        self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1, health="no") if "topics" in prompt else (_ for _ in ()).throw(RuntimeError()))
+        self.acquire("Sujet hors programme", model())
         self.assertEqual(seal(), before)
 
 

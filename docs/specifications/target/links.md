@@ -24,12 +24,13 @@ The operator approved the plan OS-LIENS version 1 on 27 December 2026. The [exch
 
 ## Completing a published knowledge
 
-The [current completion contract](../current/exchange.md#completing-a-published-knowledge) covers explicit intake, the study and its allowances, and replacement after the loss and illustration checks. Local fixtures exercise an accepted replacement, a refusal, a concurrent change and a retry. The marked knowledges wait for an explicit request. Two references that share one address are two sources, told apart by their title, and losing either one stops the replacement. The links of a changed text are judged again after the publication. The XML trial, approved with the plan, remains to be run. It must demonstrate an accepted edition from the live service, with the prior editions and their evidence available to the reader.
+The [current completion contract](../current/exchange.md#completing-a-published-knowledge) covers explicit intake, the study and its allowances, and replacement after the loss and illustration checks. Local fixtures exercise an accepted replacement, a refusal, a concurrent change and a retry. The marked knowledges wait for an explicit request. Two references that share one address are two sources, told apart by their title, and losing either one stops the replacement. The links of a changed text are judged again after the publication. The live service completed XML on 27 December 2026: 456 to 1,501 words, 8 to 17 sources, no loss reported by the comparison and both earlier editions kept.
 
 ## OS alone on the forge
 
 - The service writes, sends and receives without the supervisor. After a cut it goes on with its queue. The supervisor only asks for titles and reads the queue.
-- It adds one writing at a time while the load, the memory and the quota allow it, and adds none once the host slows down. One writing always remains possible on a calm host. No fixed number is a setting.
+- It adds one writing at a time while the load, the memory and the quota allow it, and adds none once the host slows down. One writing always remains possible on a host that is not saturated. No fixed number is a setting.
+- Half of the processors stay with the other projects of the host. [Homonyms](homonyms.md) have each their knowledge.
 - The same subject asked under two names never gives two knowledges, even when both are published at the same moment. The end of one writing never reaches another one, even in its first instant or while both close.
 
 ## Acceptance

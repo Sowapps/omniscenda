@@ -33,6 +33,9 @@ form {display:grid; gap:1rem; margin-bottom:1.5rem}
 .knowledge-completions li {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
   gap:.35rem 1rem; padding:.55rem 0; border-top:1px solid var(--line); max-width:42rem}
 .knowledge-completions li span {flex:1 1 11rem}
+.knowledge-choices { display: grid; gap: .75rem; list-style: none; margin: 1rem 0; padding: 0; }
+.knowledge-choices button { text-align: start; }
+.knowledge-choices ~ button { margin-top: 1rem; }
 label {display:grid; font-weight:600; gap:.35rem}
 label:has(> input[type=checkbox]) {display:flex; flex-wrap:nowrap; align-items:center; gap:.55rem; margin:.4rem 0}
 label > input[type=checkbox] {order:-1; width:1.15rem; height:1.15rem; flex:none}

@@ -29,6 +29,7 @@ From app/ run `php bin/console list` for the installed console catalogue and `ph
 - [Acquisition](acquisition.md), [contributions](contributions.md) and [decisions](decisions.md) for intake through review.
 - [Exchange](exchange.md) for the knowledges that instances send and receive without the code.
 - [Links](links.md) for the names that open another knowledge.
+- [Homonyms](homonyms.md) for the subject that a title means.
 - [Publication](publication.md) and [operations](operations.md) for custody, distribution and recovery.
 
 Consult the [specification register](../README.md) for the distinction between the active text and the historical editions. A command in a historical appendix may refer to a different application generation.

@@ -10,7 +10,7 @@ from v1_core import identifier, new_id, require
 
 KIND = "titleAcquisition"
 SIGN = "knowledge-service.json"  # In the private instance, replaced by the service at each sign of life.
-OPEN = ("queued", "running")
+OPEN = ("queued", "running", "choice")  # A choice waits for a person. It holds its title and never a place at work.
 LIMIT = 24            # Titles in one request.
 WAITING = 200         # Open titles at once, so that the page always shows every one of them.
 HORIZON = 366 * 86400
@@ -23,7 +23,7 @@ def plain(title):
 
 
 def view(row):
-    return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "reason", "article", "seconds", "tokens", "progress", "complete") if key in row}
+    return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "reason", "article", "seconds", "tokens", "progress", "complete", "meaning", "choices", "about") if key in row}
 
 
 def service(ctx):
@@ -102,7 +102,7 @@ def handle(ctx, data):
         at = data.get("at", ctx.now)
         require(type(at) is int and ctx.now - 300 <= at <= ctx.now + HORIZON, "Choose a time within a year.")
         wanted = titles(data)
-        complete = data.get("complete", False)
+        complete, meaning = data.get("complete", False), precision(data)
         require(type(complete) is bool, "complete must be a boolean.")
         require(not complete or len(wanted) == 1 and ("title" not in data or "titles" not in data), "Give one title to complete.")
         known = list(published(catalogue(ctx.home)))
@@ -111,25 +111,66 @@ def handle(ctx, data):
             require(condition, reason, 409)
 
         fields = {}
-        if complete:
+        require(meaning is None or not complete and len(wanted) == 1, "A precision goes with one new title.")
+        if meaning:
+            fields = dict(meaning=meaning)  # The writer compares it with the published knowledges that bear this name.
+        elif complete:
             target = completion(known, wanted[0], check)
             wanted = [target["title"]]
             fields = dict(complete=True, target=target["id"])
         else:
             for title in wanted:
                 reject_published(known, title, check)
-        busy = {plain(row["title"]) for _, row in ctx.scan(KIND) if row["status"] in OPEN}
+        opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
+        # A question on a published text never holds its title for another subject.
+        busy = {plain(row["title"]) for row in opened if not (meaning and "about" in row)}
         again = [title for title in wanted if plain(title) in busy]
         require(not again, "Already waiting: " + ", ".join(again[:3]), 409)
-        require(len(busy) + len(wanted) <= WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
+        require(len(opened) + len(wanted) <= WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
         return dict(items=[view(ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=at, **fields))) for title in wanted], service=service(ctx))
-    require(ctx.op == "K03", "Unknown operation.", 404)
+    require(ctx.op in ("K03", "K04"), "Unknown operation.", 404)
     row = ctx.get(KIND, identifier(data.get("id")))
+    if ctx.op == "K04":
+        return view(ctx.save(KIND, row["id"], answered(ctx, row, data), data["revision"]))
     require(row["status"] in OPEN, "This acquisition is already finished.", 409)
     require(type(data.get("revision")) is int, "Give the current revision.")
     # A running text stops at its next step, and what was written stays for a later resumption.
-    status = "stopped" if row["status"] == "queued" else "running"
+    status = "stopped" if row["status"] in ("queued", "choice") else "running"
     return view(ctx.save(KIND, row["id"], dict(row, status=status, stop=True, reason="Stopped by request"), data["revision"]))
+
+
+def precision(data):
+    text = data.get("meaning")
+    if text is None:
+        return None
+    require(isinstance(text, str), "Give the precision as a text.")
+    text = " ".join(text.split())
+    require(3 <= len(text) <= 240 and text.isprintable(), "Give a precision of 3 to 240 characters.")
+    return text
+
+
+def answered(ctx, row, data):
+    """The choice of a person: one of the meanings shown, or a free precision for a new title."""
+    require(row["status"] == "choice", "This request waits for no choice.", 409)
+    require(type(data.get("revision")) is int, "Give the current revision.")
+    number, meaning = data.get("choice"), precision(data)
+    require((number is None) != (meaning is None), "Give one choice or one precision.")
+    require(number is None or type(number) is int and 1 <= number <= len(row["choices"]), "Give the number of one choice.")
+    rest = {key: value for key, value in row.items() if key not in ("choices", "reason")}
+    if "about" not in row:
+        return dict(rest, status="queued", at=ctx.now, reason="", meaning=meaning or row["choices"][number - 1]["meaning"])
+    require(number is not None, "Choose one of the answers for a published knowledge.")
+    chosen = row["choices"][number - 1]
+    if chosen.get("keep"):
+        return dict(rest, status="stopped", reason="Kept as it is")
+    return dict(rest, status="queued", at=ctx.now, reason="", move={key: chosen[key] for key in ("title", "group", "meaning")})
+
+
+def doubt(ctx, found):
+    """A published text that seems to treat a homonym becomes a question. Nothing changes without an answer."""
+    if not any(row["status"] == "choice" and row.get("about") == found["id"] for _, row in ctx.scan(KIND)):
+        ctx.save(KIND, new_id("title"), dict(status="choice", title=found["title"], at=ctx.now, about=found["id"], target=found["id"], edition=found["revision"],
+                                             choices=[found["right"], dict(keep=True)]))
 
 
 def due(ctx, working=()):
