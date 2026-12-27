@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "0ec66f630a9b0c30a5d57a90a53225b0cfc52bc2117c256478d196d47fec54da": [
+      [
+        38,
+        42,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "425272b39057a9c3968bc2f9206fe66a2f30ec51d65e6a71fdcdd24ddebec3b7": [
+      [
+        104,
+        112,
+        "article-4edb8873ee9bffdd431e287d"
+      ]
+    ],
+    "cd3a88b229d12ac9df1a14f30bc0f5768d37872bc966f25ef4ccf9b3ffed3db0": [
+      [
+        1205,
+        1208,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "refused": {
+    "861ce353896e5ca01e4cdf3b52922f6c6143483c8e1656baffa17ad62f281d24": [
+      [
+        623,
+        626,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "RFC 9111 — Mise en cache des réponses HTTP",
+    "proper": true,
+    "forms": [
+      "RFC 9111 — Mise en cache des réponses HTTP",
+      "RFC 9111"
+    ]
+  }
+}
