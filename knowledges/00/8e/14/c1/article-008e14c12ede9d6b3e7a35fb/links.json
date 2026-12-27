@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "a9a17b3bd9343e193fa1dfa095ff562642570b1214834b5151b3524341492ee8": [
+      [
+        68,
+        80,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "5e9c7b1e7d8c6d9c3d45cc733e5427f7e074a0200a37eebb956106b49fab06ef": [
+      [
+        365,
+        373,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
+  "refused": {
+    "a9a17b3bd9343e193fa1dfa095ff562642570b1214834b5151b3524341492ee8": [
+      [
+        21,
+        33,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "13d3d6384f7f266168db62bf0ac845328ae6312abb21bac2a88dcb89adbb51da": [
+      [
+        4,
+        12,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "edeb097870dc07ca027da2ebeae70575d159fa515a21209739de2058b71008ae": [
+      [
+        1455,
+        1463,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Témoignage en épistémologie",
+    "proper": false,
+    "forms": [
+      "Témoignage en épistémologie"
+    ]
+  }
+}
