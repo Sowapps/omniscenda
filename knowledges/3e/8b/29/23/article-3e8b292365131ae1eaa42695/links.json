@@ -1,0 +1,58 @@
+{
+  "texts": {
+    "2e1e455f59c1779dfb0957b5757054a77a7b5ac0b5982d8b7a5c73d8d84cb500": [
+      [
+        105,
+        115,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        139,
+        142,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "9443b35d014e7193925485779cc1f3251b8cf8d6c9321b0aa97343c7f84719dd": [
+      [
+        622,
+        629,
+        "article-44fa3a5219a87ebff5533fe7"
+      ]
+    ],
+    "29a3bfe693a676ae711655383e2d538a4d58b57dd8769fb52dcb3a8d6cde956d": [
+      [
+        122,
+        128,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ],
+      [
+        665,
+        690,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "53a908d97634cea0495a3976b4bf6d37b794b642aa707c9c053615b2727a0fce": [
+      [
+        452,
+        475,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {
+    "29a3bfe693a676ae711655383e2d538a4d58b57dd8769fb52dcb3a8d6cde956d": [
+      [
+        989,
+        1014,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
+  "names": {
+    "title": "TypeScript",
+    "proper": true,
+    "forms": [
+      "TypeScript"
+    ]
+  }
+}
