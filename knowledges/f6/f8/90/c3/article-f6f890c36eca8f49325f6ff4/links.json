@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "c45f67967428242f11a0ea20795f2f326e1e92d5560b8591c0516216323c1102": [
+      [
+        260,
+        270,
+        "article-377b91ca0ffca89d6bd44981"
+      ],
+      [
+        1233,
+        1245,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ],
+      [
+        1270,
+        1273,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ]
+  },
+  "refused": {
+    "98f2fa72c76b5462b16262e6b2d56037155c43115bd8f9c7e24ad20c7a1e60a5": [
+      [
+        207,
+        215,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ]
+  },
+  "names": {
+    "title": "SQL",
+    "proper": true,
+    "forms": [
+      "SQL",
+      "Structured Query Language",
+      "langage SQL"
+    ]
+  }
+}
