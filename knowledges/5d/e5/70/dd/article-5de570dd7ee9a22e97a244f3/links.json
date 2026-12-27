@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "328eaa9d10a1f5385d41492e5b7d4659efb28dbbc143d14b619fe5672e3c6a7a": [
+      [
+        323,
+        326,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "bca4aff54fc172b2a2b1b0f78d097eb5bd2f69839261bc468f50d14e87210e08": [
+      [
+        933,
+        936,
+        "article-63f70308db84119ac82b21f3"
+      ]
+    ],
+    "683effc4f55f8a9217defb076d19f470b282f07a724540b7b0e9dcf14cac6d76": [
+      [
+        328,
+        331,
+        "article-1f0b3572741d6b68cb3b9036"
+      ]
+    ]
+  },
+  "refused": {
+    "328eaa9d10a1f5385d41492e5b7d4659efb28dbbc143d14b619fe5672e3c6a7a": [
+      [
+        153,
+        156,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ]
+    ],
+    "4a5a03b6c83785b0241aebbd9f1ccfc4847b6ebfa101da259b40d90437a376ee": [
+      [
+        383,
+        386,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Internet",
+    "proper": true,
+    "forms": [
+      "Internet"
+    ]
+  }
+}
