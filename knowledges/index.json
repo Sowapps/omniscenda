@@ -593,6 +593,16 @@
       ]
     ],
     [
+      "html",
+      "article-fba73214e60ba237adbf99cd",
+      "article-fba73214e60ba237adbf99cd.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "http",
       "article-4f6dc0e0a6a553b2c175708b",
       "article-4f6dc0e0a6a553b2c175708b.json",
@@ -2287,6 +2297,7 @@
     "article-f67bca1ae0803b9e7c17f3b3": "astronomie/telescopes",
     "article-f761b394d9a40297b513a8cc": "eau/eau-potable",
     "article-fa49e41efd8c6e00405985c6": "architecture/ponts",
+    "article-fba73214e60ba237adbf99cd": "web/technologies",
     "article-fc33e9bd8154afd9e9f6472e": "informatique/materiel",
     "article-fcb835a64cf11e03a1edd279": "informatique/formats",
     "article-fcc94e0aebef96509673a4b3": "informatique/rfc",
