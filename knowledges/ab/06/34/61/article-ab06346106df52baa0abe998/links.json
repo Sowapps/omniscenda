@@ -1,0 +1,29 @@
+{
+  "texts": {
+    "879510d023b9dc14a2e12697579806fb535b777af3cbf2dc9ed9b282473aacb5": [
+      [
+        865,
+        897,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ]
+  },
+  "refused": {
+    "107357d4ccc0e3bf700f7ec5ecf8092ba94dfeb1ace33d49b5d737ed6224d0d2": [
+      [
+        83,
+        99,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Prédiction de la structure des protéines",
+    "proper": false,
+    "forms": [
+      "Prédiction de la structure des protéines",
+      "prédiction de structure des protéines",
+      "prédiction de la structure protéique"
+    ]
+  }
+}
