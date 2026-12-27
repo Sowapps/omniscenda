@@ -6,9 +6,31 @@
         143,
         "article-fe4f14083d878cda66d26950"
       ]
+    ],
+    "024d4acd53c0082e5b6c7cb15a4d927b70292df1a5679fe6b550c6d48c47ee26": [
+      [
+        331,
+        340,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "1c88fcd5d82630424adb97ab9bb22c87e04f7b84e4edd9d368df8dc65ee3245d": [
+      [
+        244,
+        254,
+        "article-686a51945a8995728ecfebe3"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "9c9cbdea16d30f280d5948a70c77fb1434fdd5760db3aac1c471613176e3872c": [
+      [
+        1322,
+        1330,
+        "article-594ad6cf947e5dbb2f5dccdb"
+      ]
+    ]
+  },
   "names": {
     "title": "Traité de cession de la Louisiane signé à Paris en 1803",
     "proper": true,
