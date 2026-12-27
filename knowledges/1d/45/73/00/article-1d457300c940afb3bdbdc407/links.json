@@ -6,9 +6,60 @@
         543,
         "article-3a30e7b01697bff36a735c69"
       ]
+    ],
+    "ceb0a607cd4aab654a88f1799257343014bf7195654194a7751a3d8ca8f68149": [
+      [
+        403,
+        406,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        411,
+        436,
+        "article-98cade58155cd017710310bf"
+      ]
+    ],
+    "8eaf4f274d59949389bbc120987766e24f132a350e7a5c8964ac3546458a1022": [
+      [
+        157,
+        161,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "f28a0ece179d146418efc1225e0dd20d36a8dcd309279160cefca495a093679c": [
+      [
+        475,
+        478,
+        "article-fcb835a64cf11e03a1edd279"
+      ],
+      [
+        807,
+        810,
+        "article-77f356d21011ed66427eda33"
+      ]
+    ],
+    "2443fdeccd95f8ced5c80408c060bf7286afe8e6a542ea06a4854ea118cd5ebd": [
+      [
+        953,
+        964,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        1152,
+        1156,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "8eaf4f274d59949389bbc120987766e24f132a350e7a5c8964ac3546458a1022": [
+      [
+        232,
+        235,
+        "article-c04befbb7f43009576bfbb0e"
+      ]
+    ]
+  },
   "names": {
     "title": "XML",
     "proper": true,
