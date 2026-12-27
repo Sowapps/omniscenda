@@ -1,9 +1,12 @@
 """Ask OS on the forge for knowledges, and see what it does. OS writes, reads, publishes, links and sends by itself.
 
 python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
+python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] | answer REQUEST | allow REQUEST [NUMBER ...]
 `ask` adds titles to the queue of OS and starts it when it rests. `complete` asks for more text in published ones. `choose` tells OS which
 subject a title means: `status` shows the request and its numbered meanings. `start` changes nothing when OS already runs.
 `stop` cuts the writings where they stand. They go on at the next start.
+`question` asks in plain words. OS answers from the published knowledges, and writes or completes what is missing. `answer` shows where it stands.
+`allow` starts the writings chosen among those that `answer` proposes, or none.
 """
 import argparse
 import fcntl
@@ -106,14 +109,26 @@ def status():
     return "\n".join(lines)
 
 
+def told(row):
+    """A question and what was found, in plain text."""
+    found = row.get("question") or {}
+    lines = [row["payload"]["text"], f"{row['id']} | {found.get('status', 'not followed')} | {found.get('tokens', 0):,} tokens" + (f" | {found['message']}" if found.get("message") else "")]
+    for part in (found.get("answer") or {}).get("paragraphs", []):
+        lines.append("  " + part["text"] + " [" + ", ".join(source["title"] for source in part["sources"]) + "]")
+    lines += [f"  {point['state']:10} {point['need']}" + (f" ({point['title']})" if point.get("title") else "") for point in found.get("points", [])]
+    lines += [f"  {work['status']:10} {'complete ' if work['complete'] else ''}{work['title']} {work['reason']}" for work in found.get("works", [])]
+    lines += [f"  proposed {n}. {'complete ' if made['complete'] else ''}{made['title']}: {made['cover']}" for n, made in enumerate(found.get("proposed", []), 1)]
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume"))
+    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow"))
     parser.add_argument("titles", nargs="*")
     parser.add_argument("--meaning", help="Which subject one asked title means, when another one bears it")
     args = parser.parse_args()
-    if bool(args.titles) != (args.action in ("ask", "complete", "choose")) or args.action == "choose" and len(args.titles) != 2:
-        parser.error("ask and complete need titles, choose needs a request and an answer, the others take nothing")
+    if bool(args.titles) != (args.action in ("ask", "complete", "choose", "question", "answer", "allow")) or args.action == "choose" and len(args.titles) != 2:
+        parser.error("ask and complete need titles, question needs words, choose needs a request and an answer, answer and allow need a request, the others take nothing")
     if args.meaning and (args.action != "ask" or len(args.titles) != 1):
         parser.error("--meaning goes with one asked title")
     os.umask(0o077)
@@ -133,6 +148,22 @@ def main():
             sys.exit("No such request. Read status.")
         done = call("K04", id=key, revision=row["revision"], **(dict(choice=int(answer)) if answer.isdigit() else dict(meaning=answer)))
         print(done["status"], done["title"])
+        print(start())
+    elif args.action == "question":
+        prepared()
+        for text in args.titles:
+            print(told(call("A19", text=text, locale="fr")))
+        print(start())
+    elif args.action == "answer":
+        for key in args.titles:
+            print(told(call("A21", id=key)))
+    elif args.action == "allow":
+        key, *numbers = args.titles
+        row = call("A21", id=key)["question"]
+        if row is None:
+            sys.exit("This request is followed by nobody.")
+        call("K05", id=key, revision=row["revision"], writings=[int(n) for n in numbers])
+        print(told(call("A21", id=key)))
         print(start())
     elif args.action == "resume":
         # After a cut of the host or of the supervisor. An OS that was stopped on purpose, or never used, rests.

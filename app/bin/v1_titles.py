@@ -128,6 +128,9 @@ def handle(ctx, data):
         require(not again, "Already waiting: " + ", ".join(again[:3]), 409)
         require(len(opened) + len(wanted) <= WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
         return dict(items=[view(ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=at, **fields))) for title in wanted], service=service(ctx))
+    if ctx.op == "K05":
+        from v1_questions import approve
+        return approve(ctx, data)
     require(ctx.op in ("K03", "K04"), "Unknown operation.", 404)
     row = ctx.get(KIND, identifier(data.get("id")))
     if ctx.op == "K04":
@@ -137,6 +140,20 @@ def handle(ctx, data):
     # A running text stops at its next step, and what was written stays for a later resumption.
     status = "stopped" if row["status"] in ("queued", "choice") else "running"
     return view(ctx.save(KIND, row["id"], dict(row, status=status, stop=True, reason="Stopped by request"), data["revision"]))
+
+
+def join(ctx, question, title, cover, meaning=None, target=None):
+    """A writing that a question needs. One already waiting on this subject is joined, never doubled."""
+    opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
+    for row in opened:
+        # The same name is joined even when a person gave it a precision: at worst the answer says what is missing, and nothing is paid twice.
+        same = row.get("target") == target if target else not row.get("complete") and plain(row["title"]) == plain(title)
+        if "about" not in row and same:
+            covered = dict(cover=cover) if row["status"] == "queued" and "cover" not in row else {}
+            return ctx.save(KIND, row["id"], dict(row, **covered, questions=list(dict.fromkeys([*row.get("questions", []), question]))), row["revision"])["id"]
+    require(len(opened) < WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
+    fields = dict(complete=True, target=target) if target else dict(meaning=meaning)
+    return ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=ctx.now, cover=cover, questions=[question], alone=True, **fields))["id"]
 
 
 def precision(data):

@@ -271,7 +271,7 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
 
 
 def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=None, say=print, run=StudyRun,
-            complete=False, request=None, target=None, meaning=None):
+            complete=False, request=None, target=None, meaning=None, cover=None):
     """Write one knowledge. `place` holds the private studies, beside the instance and never in the code."""
     started = time.time()
     for name, value in DEFAULTS.items():
@@ -322,6 +322,8 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
                     article = dict(id=identity, title=place_["title"], meaning=place_["meaning"], apart=place_["apart"])
                 article |= dict(revision=0, group=place_["group"], clinical=place_["clinical"], forms=place_.get("forms", []))
                 placement_tokens = place_["tokens"]
+            if cover:
+                article["cover"] = cover
             return write_title(article, exchange, folder, folder if complete else place, started, minutes, tokens, invoke, say, run, base, placement_tokens)
 
 
@@ -376,6 +378,7 @@ def main():
     parser.add_argument("--tokens", type=int, default=TOKENS)
     parser.add_argument("--complete", action="store_true", help="Complete a readable published title.")
     parser.add_argument("--meaning", help="Which subject the title means, when several bear it.")
+    parser.add_argument("--cover", help="One thing that readers asked for, to explain among the rest.")
     parser.add_argument("--request", help="Keep the study under this scheduled request ID.")
     parser.add_argument("--target", help="Published identity selected by the request.")
     args = parser.parse_args()
@@ -384,7 +387,7 @@ def main():
         home = Path(args.home or os.environ["OS_PRIVATE_HOME"])
         exchange = Exchange(home, say=lambda text: print(text, flush=True))
         done = acquire(args.title, exchange, home.parent, tokens=args.tokens, say=lambda text: print(text, flush=True),
-                       complete=args.complete, request=args.request, target=args.target, meaning=args.meaning)
+                       complete=args.complete, request=args.request, target=args.target, meaning=args.meaning, cover=args.cover)
         print("ACQUIRED " + json.dumps(done, ensure_ascii=False))
     except subjects.Choose as question:
         sys.exit("CHOOSE " + json.dumps(question.choices, ensure_ascii=False))

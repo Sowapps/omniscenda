@@ -2,6 +2,8 @@
 
 ## Links kept apart from the text
 
+The operator approved on 27 December 2026 the plan that answers a [real question](../specifications/target/questions.md). Three roles of the model are kept apart: one reads the question, one writes the answer, one checks it. Showing passages alone was rejected, because nobody had written an answer. Letting the answer add its own facts was rejected too: what the knowledges do not say is written there first, with sources and readers.
+
 The operator approved on 27 December 2026 the plan that lowers the [cost of a knowledge](../specifications/target/cost.md). A third of it went to corrections of a few sentences that sent the whole text and all its works twice. Asking less of the reader, shortening the texts and dropping the second reading were rejected: they would lower the quality instead of the waste.
 
 The operator approved on 27 December 2026 the plan that tells homonyms apart, after « DOM », asked for the Web, gave the French overseas departments. The [target](../specifications/target/homonyms.md) keeps their words. A title is a name, so OS states its subject before it writes and compares the text with it before it publishes. A silent guess was rejected: an unclear title waits for a choice. Correcting a misplaced text by itself was rejected too: OS reports a doubt and a person decides.

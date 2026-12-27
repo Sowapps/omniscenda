@@ -294,6 +294,7 @@ class StudyRun:
                                           ["--clinical"] if self.clinical() else []), *(["--recover", str(lost)] if lost else []),
                                         *(["--completion-reason=" + self.article["reason"]] if self.article.get("reason") else []),
                                         *(["--meaning=" + self.article["meaning"]] if self.article.get("meaning") else []),
+                                        *(["--cover=" + self.article["cover"]] if self.article.get("cover") else []),
                                         "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
                 study = self.study(home)
                 need(study, "OS refused to start: " + done.stderr.strip()[-300:])

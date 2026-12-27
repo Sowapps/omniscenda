@@ -1,5 +1,9 @@
 # Knowledge requests and shared targets
 
+Ask a question in plain words at `/requests/`. The page shows a short answer written from the published knowledges, with links to them. When something is missing, a founder or a supervisor who can launch acquisitions gets it written first, three knowledges at most without a choice. For anyone else the list waits for them. The page updates by itself and names what is still missing. See [how a question is followed](../../docs/specifications/current/questions.md).
+
+The rest of this guide covers the structured matching of a subject and a property, and the shared targets.
+
 For a new subject with an unusual technical field, use an explicit form such as `Spectroscope : Pouvoir de résolution du mode haute résolution de NIRSpec`. A provisional target lets a reviewer associate a matching draft with the request. For a provisional target created before question binding, refresh coverage before linking. Recheck coverage after publication to see the cited answer.
 
 | Operation | How to use it |
