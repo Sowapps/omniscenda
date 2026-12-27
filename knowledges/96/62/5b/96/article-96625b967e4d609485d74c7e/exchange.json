@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Structure de données informatique utilisée par les moteurs de recherche, qui associe à chaque terme la liste des documents où il apparaît.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/recherche",
+  "alias": "index-inverse",
+  "filename": "article-96625b967e4d609485d74c7e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2021cae1d2d7fc2f6491598cda80e1d36cb8bb9c40b568a8070f4954d3c013cb",
+    "layout.json": "198baffa0a2aae8aff3988628600e435e0e397944ad66844b728d3577c39ca71",
+    "links.json": "9bd4545823126d95de96a4b59bbe3d0990db966e8f8353c8416d42e6862b6a25",
+    "record.json": "1662fec7b5bb8a56485388d051d42654e88001f8ab6202f642b56fd5098d83f6"
+  }
+}
