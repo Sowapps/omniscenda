@@ -1,0 +1,30 @@
+{
+  "texts": {
+    "ef770267df1509134a44fdd5d8964a57f03c6b0e8ab7b9da1e894ef7eed8d661": [
+      [
+        1532,
+        1537,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {
+    "b42878f83d6ce48d420e11c61bdc32be945e2cfc1bf0799e6fe0ad0c07d42ec2": [
+      [
+        314,
+        325,
+        "article-4965a7d8cf9ffb7b0f184431"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Boussole",
+    "proper": false,
+    "forms": [
+      "Boussole",
+      "boussoles",
+      "boussole magnétique",
+      "boussoles magnétiques"
+    ]
+  }
+}
