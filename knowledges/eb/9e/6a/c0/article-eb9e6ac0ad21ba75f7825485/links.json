@@ -1,0 +1,62 @@
+{
+  "texts": {
+    "dc9ce9737a586cea277b9ef89773dd8493a4461b242fc305f35c134a99df858d": [
+      [
+        49,
+        52,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        54,
+        57,
+        "article-29363043df3c92a80c5bc667"
+      ]
+    ],
+    "79b4526c0c1eba7fc134e7b6ac8a8238d787d17a0fdd53e66d054c4142d800cf": [
+      [
+        189,
+        198,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "b9e8f9b160923ac516dcdc87b9b0568161310e0fb74b96caa47cf5b7fa1728ef": [
+      [
+        782,
+        802,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ],
+      [
+        919,
+        922,
+        "article-98cade58155cd017710310bf"
+      ]
+    ]
+  },
+  "refused": {
+    "79b4526c0c1eba7fc134e7b6ac8a8238d787d17a0fdd53e66d054c4142d800cf": [
+      [
+        80,
+        97,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "6e351c1adf0db3c4a11e81003e6ec35e4d991ebe659f6049b8a91fcef3a45620": [
+      [
+        399,
+        402,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Permalien",
+    "proper": false,
+    "forms": [
+      "Permalien",
+      "permaliens",
+      "lien permanent",
+      "liens permanents",
+      "permalink"
+    ]
+  }
+}

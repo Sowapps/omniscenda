@@ -1,0 +1,211 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-eb9e6ac0ad21ba75f7825485",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un permalien, ou lien permanent, est une adresse Web (URL) conçue pour désigner durablement un contenu précis : une page, un article de blog ou un autre document en ligne. Le mot s'applique aussi au lien hypertexte qui porte cette adresse. Le procédé s'est répandu dans les blogs à partir de mars 2000, lorsqu'il a permis de renvoyer à un billet particulier plutôt qu'à une page d'accueil sans cesse renouvelée. La permanence annoncée est une intention, non une garantie : elle dépend de ceux qui gèrent le site, son nom de domaine et ses éventuelles redirections.",
+  "leadRefs": [
+    "source-61245c611917bdb21fed7272",
+    "source-783e5990189f4f1caefb3c9b",
+    "source-7939c043ad7f73a8b06c7d37",
+    "source-a9d66c0246726bdb168bf1af",
+    "source-64d376aab9ff93aff016492e"
+  ],
+  "policy": {
+    "attribution": "Permalien",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le mot et ce qu'il désigne",
+      "refs": [
+        "source-61245c611917bdb21fed7272",
+        "source-783e5990189f4f1caefb3c9b",
+        "source-a85b3d8df33596458805509c"
+      ],
+      "text": "« Permalien » est calqué sur l'anglais permalink. L'Office québécois de la langue française y voit un mot-valise, formé de « permanent » et de « lien », et le juge acceptable en français. Sa définition retient un hyperlien dont l'adresse est destinée à rester valide pour assurer l'accès à long terme à un contenu, quelle que soit l'évolution de celui-ci.\n\nLa documentation du logiciel de publication WordPress emploie le terme pour l'adresse elle-même, qu'il s'agisse de celle d'un article, d'une page, d'une catégorie ou d'une autre page d'archives. Les deux usages se rejoignent : l'un insiste sur le lien que l'on suit, l'autre sur l'URL que l'on copie.\n\nDans ce sens courant, c'est l'adresse qui est censée rester stable, pas le contenu. Un article corrigé ou complété peut garder le même permalien. Certains sites, comme Wikipédia, donnent cependant au mot un sens plus étroit et l'attachent à une version datée du texte."
+    },
+    {
+      "heading": "Naissance dans les premiers blogs",
+      "refs": [
+        "source-a9d66c0246726bdb168bf1af",
+        "source-7939c043ad7f73a8b06c7d37"
+      ],
+      "text": "La page d'accueil d'un blog pose un problème simple : chaque nouveau billet pousse les précédents vers le bas, puis hors de la page. Un lien vers cette page d'accueil cesse donc vite de montrer ce que l'on voulait signaler. Faire un lien vers des archives mensuelles était déjà courant, mais viser un billet isolé restait assez nouveau au début de l'année 2000.\n\nLe site The History of the Web, consacré à l'histoire du Web, raconte la diffusion du procédé. En mars 2000, Jason Kottke signale sur son blog une petite icône placée près de la date, qui mène à l'adresse permanente de l'entrée. La blogueuse Caroline Van Oosten souhaite alors la même fonction dans Blogger, la plateforme de publication qu'elle utilise. Matt Haughey, qui travaille chez Blogger, publie le jour même une méthode que son collègue Paul Bausch lui avait indiquée. Avant la fin du mois, Bausch diffuse un guide officiel, tandis que des utilisateurs de Blogger ajoutent déjà le code à leurs pages.\n\nLa méthode consistait à donner un identifiant unique à chaque billet dans les archives, puis à ajouter cet identifiant, après un dièse, à l'adresse du mois archivé. Le lien visait ainsi un endroit précis d'une page plus longue, et non une page propre au billet.\n\nL'origine du mot est moins claire. L'auteur du blog plasticbag.org, qui a connu cette période, rapporte que Bausch parlait seulement de « liens permanents » et pense, sans en être sûr, que Haughey a forgé permalink. Ces témoignages ne permettent d'établir ni l'auteur du mot ni la date exacte de son apparition."
+    },
+    {
+      "heading": "Effets sur la conversation en ligne",
+      "refs": [
+        "source-a9d66c0246726bdb168bf1af"
+      ],
+      "text": "Dans un billet rétrospectif, écrit quand il évaluait déjà les sites concernés à un demi-million, l'auteur de plasticbag.org attribue au permalien un rôle décisif dans la culture des blogs. Selon lui, il devenait relativement facile de désigner un billet très précis sur le site d'autrui et d'en parler. Des discussions, puis des liens d'amitié, se seraient ainsi noués ou renforcés d'un blog à l'autre. Il juge cet apport plus fondamental que celui des commentaires.\n\nIl y voit aussi une forme de mémoire : des liens qui restent cohérents dans le temps permettent d'archiver une conversation et de la reparcourir plus tard. Il reconnaît pourtant avoir d'abord jugé le procédé bricolé et encombrant, car le clic ramenait le lecteur à peu près au même endroit, sous une forme seulement plus stable.\n\nCe récit est celui d'un participant devenu enthousiaste. Il éclaire la façon dont un blogueur a perçu le changement, mais il ne mesure pas l'effet du permalien séparément des autres outils."
+    },
+    {
+      "heading": "Composition de l'adresse",
+      "refs": [
+        "source-783e5990189f4f1caefb3c9b",
+        "source-61245c611917bdb21fed7272",
+        "source-64d376aab9ff93aff016492e"
+      ],
+      "text": "Un permalien peut prendre plusieurs formes. WordPress en distingue trois familles. La forme simple, réglage par défaut selon sa documentation, est aussi surnommée « laide ». Les « jolis » permaliens contiennent en général des mots, par exemple le titre de l'article ou sa catégorie, ce qui aide à deviner le sujet en lisant l'adresse. Une forme intermédiaire leur ressemble, mais comporte en plus la mention index.php. L'administrateur du site choisit un modèle ou compose le sien à partir d'éléments prédéfinis, et le serveur doit être configuré pour les formes autres que la simple.\n\nL'Office québécois de la langue française et WordPress associent les adresses claires à un meilleur référencement, c'est-à-dire à une meilleure prise en compte par les moteurs de recherche. Ni l'un ni l'autre ne chiffre cet avantage.\n\nLisibilité et durée peuvent entrer en conflit. Un guide de style du W3C, l'organisme qui élabore des standards du Web, conseille de retirer de l'adresse tout ce qui risque de changer. Il admet la date de création, qui ne varie pas, mais se méfie du reste, notamment des thèmes : les classements évoluent et les rubriques changent de nom. Une catégorie placée dans l'adresse renseigne donc le lecteur, mais peut devenir trompeuse si le site est réorganisé."
+    },
+    {
+      "heading": "Maintenir un lien dans la durée",
+      "refs": [
+        "source-64d376aab9ff93aff016492e",
+        "source-783e5990189f4f1caefb3c9b",
+        "source-61245c611917bdb21fed7272"
+      ],
+      "text": "Rien, dans la technique du Web, ne rend une adresse instable par nature : le guide du W3C attribue l'instabilité à l'organisation qui gère le site. Un changement du mécanisme du serveur, par exemple, peut modifier les adresses alors que les textes restent identiques. Le guide propose de tenir une table de correspondance entre l'identifiant public du document et le fichier réel, afin que le second puisse changer sans le premier.\n\nLa documentation de WordPress pose la règle la plus simple : un permalien ne devrait jamais être modifié. Lorsqu'un contenu est tout de même déplacé, une redirection automatique, qui conduit de l'ancienne adresse à la nouvelle, est souvent nécessaire, précise l'Office québécois de la langue française.\n\nCes précautions ont une limite. Le propriétaire d'un site doit conserver son nom de domaine et faire fonctionner un serveur. S'il disparaît ou n'en a plus les moyens, ses permaliens peuvent cesser de fonctionner, même s'ils avaient été bien conçus."
+    },
+    {
+      "heading": "Ampleur des disparitions de pages",
+      "refs": [
+        "source-d1a25daf59ec05ed07409415"
+      ],
+      "text": "Une étude du Pew Research Center, dont les vérifications s'arrêtent à octobre 2023, donne un ordre de grandeur du problème que les permaliens cherchent à éviter. Ce centre de recherche américain a tiré au hasard un peu moins de 1 million de pages dans les archives de Common Crawl, un service qui enregistre périodiquement des portions du Web. Parmi les pages recueillies de 2013 à 2023, 25 % n'étaient plus accessibles en octobre 2023. Pour celles de 2013, la part atteignait 38 %.\n\nDeux situations se cachent derrière le total de 25 %. Pour 16 % des pages étudiées, la page manquait alors que le site fonctionnait encore ; pour 9 %, le domaine entier ne fonctionnait plus. Une redirection aurait pu aider dans une partie des premiers cas, si le contenu existait toujours ailleurs. Elle n'est plus possible sur un domaine hors service.\n\nLes résultats ne distinguent pas les permaliens des autres adresses et ne disent donc pas s'ils résistent mieux. L'étude ne compte que les pages disparues selon des codes d'erreur stricts, sans examiner celles dont le contenu a changé."
+    },
+    {
+      "heading": "Versions figées et identifiants pérennes",
+      "refs": [
+        "source-a85b3d8df33596458805509c",
+        "source-c47e2e222c17316c9bed1f31",
+        "source-64d376aab9ff93aff016492e"
+      ],
+      "text": "Garder une adresse ne suffit pas toujours, par exemple pour citer un texte souvent remanié. Sur Wikipédia en anglais, le lien permanent mène à une version déterminée d'une page, repérée par un numéro de révision, alors qu'un lien ordinaire conduit à la version actuelle. La page d'aide du site avertit que seul le texte principal est assuré de rester tel quel. Les images et les modèles, ces blocs réutilisés d'une page à l'autre, peuvent continuer d'évoluer. Le résultat n'est donc pas une photographie exacte de la page ancienne.\n\nLes identifiants pérennes répondent à un besoin voisin, surtout pour les publications savantes et les données de recherche. Le manuel de la Digital Preservation Coalition, organisation consacrée à la conservation numérique, les décrit comme l'association d'un identifiant unique et d'un service qui retrouve la ressource même quand son emplacement change. Le DOI, employé notamment pour les articles de revue, en est un exemple : son infrastructure dirige le lecteur vers l'emplacement correct de l'objet.\n\nLa différence tient à cet intermédiaire. Un permalien ordinaire repose sur le site qui publie le contenu, tandis qu'un identifiant pérenne s'appuie sur un service de résolution, chargé de faire correspondre l'identifiant et l'adresse du moment. Dans les deux cas, la durée exige un entretien humain : le manuel souligne que ces systèmes ont besoin de personnes et de services, pas seulement de techniques."
+    }
+  ],
+  "slug": "article-eb9e6ac0ad21ba75f7825485",
+  "sources": [
+    {
+      "edition": "web-ae7a05b4bf4b391c · 2026-12-27 · c426317c9fa01c7105289af0dc2866490e0b295a022253cd400a8c8065da7f12",
+      "id": "source-61245c611917bdb21fed7272",
+      "locator": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8355899/permalien",
+      "policy": {
+        "attribution": "permalien | GDT · web-ae7a05b4bf4b391c · 2026-12-27 · c426317c9fa01c7105289af0dc2866490e0b295a022253cd400a8c8065da7f12",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "permalien | GDT · web-ae7a05b4bf4b391c · 2026-12-27 · c426317c9fa01c7105289af0dc2866490e0b295a022253cd400a8c8065da7f12",
+      "url": ""
+    },
+    {
+      "edition": "web-04510899a87584ef · 2026-12-27 · a373eb6a1dfaff11bd8c035fa115163947560a5783acd46ead84f6348db23595",
+      "id": "source-783e5990189f4f1caefb3c9b",
+      "locator": "https://wordpress.org/documentation/article/customize-permalinks/",
+      "policy": {
+        "attribution": "Customize permalinks | Documentation | WordPress.org · web-04510899a87584ef · 2026-12-27 · a373eb6a1dfaff11bd8c035fa115163947560a5783acd46ead84f6348db23595",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Customize permalinks | Documentation | WordPress.org · web-04510899a87584ef · 2026-12-27 · a373eb6a1dfaff11bd8c035fa115163947560a5783acd46ead84f6348db23595",
+      "url": ""
+    },
+    {
+      "edition": "web-66fb2859fbde7da7 · 2026-12-27 · ac0d8feab9646030ed277b3cd2daaa400a3050e771858833f421a3f157ec6f12",
+      "id": "source-7939c043ad7f73a8b06c7d37",
+      "locator": "https://thehistoryoftheweb.com/did-you-want-that-link-to-be-permanent/",
+      "policy": {
+        "attribution": "A History of the Permalink - The History of the Web · web-66fb2859fbde7da7 · 2026-12-27 · ac0d8feab9646030ed277b3cd2daaa400a3050e771858833f421a3f157ec6f12",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A History of the Permalink - The History of the Web · web-66fb2859fbde7da7 · 2026-12-27 · ac0d8feab9646030ed277b3cd2daaa400a3050e771858833f421a3f157ec6f12",
+      "url": ""
+    },
+    {
+      "edition": "web-f9c9cd43697ba692 · 2026-12-27 · fdba0d61547ce2d38b67995b410a9e16961725c85205e65adcbb3654885bc5e6",
+      "id": "source-a9d66c0246726bdb168bf1af",
+      "locator": "https://plasticbag.org/archives/2003/06/on_permalinks_and_paradigms/",
+      "policy": {
+        "attribution": "On Permalinks and Paradigms… – plasticbag.org · web-f9c9cd43697ba692 · 2026-12-27 · fdba0d61547ce2d38b67995b410a9e16961725c85205e65adcbb3654885bc5e6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "On Permalinks and Paradigms… – plasticbag.org · web-f9c9cd43697ba692 · 2026-12-27 · fdba0d61547ce2d38b67995b410a9e16961725c85205e65adcbb3654885bc5e6",
+      "url": ""
+    },
+    {
+      "edition": "web-321ee2a3749d2a29 · 2026-12-27 · 64984ac640052ef9565838f692254fd71f70c5bdf23fe376b88d14b4625bdb88",
+      "id": "source-64d376aab9ff93aff016492e",
+      "locator": "https://www.w3.org/Provider/Style/URI",
+      "policy": {
+        "attribution": "Hypertext Style: Cool URIs don't change. · web-321ee2a3749d2a29 · 2026-12-27 · 64984ac640052ef9565838f692254fd71f70c5bdf23fe376b88d14b4625bdb88",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hypertext Style: Cool URIs don't change. · web-321ee2a3749d2a29 · 2026-12-27 · 64984ac640052ef9565838f692254fd71f70c5bdf23fe376b88d14b4625bdb88",
+      "url": ""
+    },
+    {
+      "edition": "web-6d5d7ca62935fee9 · 2026-12-27 · 21e152ae95024b6fd9377b6f39c15529b0c864ea54f3ec3057aa1124b2b6027d",
+      "id": "source-a85b3d8df33596458805509c",
+      "locator": "https://en.wikipedia.org/wiki/H:PERL",
+      "policy": {
+        "attribution": "Help:Permanent link - Wikipedia · web-6d5d7ca62935fee9 · 2026-12-27 · 21e152ae95024b6fd9377b6f39c15529b0c864ea54f3ec3057aa1124b2b6027d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Help:Permanent link - Wikipedia · web-6d5d7ca62935fee9 · 2026-12-27 · 21e152ae95024b6fd9377b6f39c15529b0c864ea54f3ec3057aa1124b2b6027d",
+      "url": ""
+    },
+    {
+      "edition": "web-a8b69df7546c31e5 · 2026-12-27 · c8aad1fc976f7a514a242e1812d1a703d14319769a1991ed3e488f22b533e842",
+      "id": "source-d1a25daf59ec05ed07409415",
+      "locator": "https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/",
+      "policy": {
+        "attribution": "Link Rot and Digital Decay on Government, News and Other Webpages | Pew Research Center · web-a8b69df7546c31e5 · 2026-12-27 · c8aad1fc976f7a514a242e1812d1a703d14319769a1991ed3e488f22b533e842",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Link Rot and Digital Decay on Government, News and Other Webpages | Pew Research Center · web-a8b69df7546c31e5 · 2026-12-27 · c8aad1fc976f7a514a242e1812d1a703d14319769a1991ed3e488f22b533e842",
+      "url": ""
+    },
+    {
+      "edition": "web-5989dc6b5d84cf49 · 2026-12-27 · 4ce19cd7d9f2f9bb6629b395f5ca4de18855f1dd604fc97216f0d3d5d2401824",
+      "id": "source-c47e2e222c17316c9bed1f31",
+      "locator": "https://www.dpconline.org/handbook/technical-solutions-and-tools/persistent-identifiers",
+      "policy": {
+        "attribution": "Persistent identifiers - Digital Preservation Handbook · web-5989dc6b5d84cf49 · 2026-12-27 · 4ce19cd7d9f2f9bb6629b395f5ca4de18855f1dd604fc97216f0d3d5d2401824",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Persistent identifiers - Digital Preservation Handbook · web-5989dc6b5d84cf49 · 2026-12-27 · 4ce19cd7d9f2f9bb6629b395f5ca4de18855f1dd604fc97216f0d3d5d2401824",
+      "url": ""
+    }
+  ],
+  "title": "Permalien",
+  "type": "Article"
+}

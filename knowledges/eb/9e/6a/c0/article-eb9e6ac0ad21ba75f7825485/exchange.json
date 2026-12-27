@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Un permalien est, sur le Web, une adresse URL conçue pour désigner durablement une page, un article de blog ou un contenu précis.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/recherche",
+  "alias": "permalien",
+  "filename": "article-eb9e6ac0ad21ba75f7825485.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2b40434fb0ad6059ab7b722329d367a0aed014f833959e2f34798fff63f80645",
+    "layout.json": "955c3ae857be582484cff6a22d192dd4fda0ddd00a73fcb06e2c92095c5c0dc6",
+    "links.json": "6b1da6c66e71c43b0a7ed3de889a6f55a5a99664ff103d28f02c5271a1c9a245",
+    "record.json": "810b4e0da9c23296232b3f692d18be3f76d3eedda6bb7916ee57687bd26f3a4f"
+  }
+}
