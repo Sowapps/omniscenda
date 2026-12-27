@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Maladie digestive, étudiée en médecine, caractérisée par une inflammation aiguë de l'estomac et de l'intestin, souvent infectieuse, provoquant diarrhée et vomissements.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/maladies-et-symptomes",
+  "alias": "gastro-enterite",
+  "filename": "article-7100ba1c2be0a0485d128606.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4203a07b8166296bf2ae7ba6361299f3f38ee4ba50156ba05b0d38333f1a5f8b",
+    "layout.json": "e2264372e5282aef62dfde5d18942f3f4bb93313fcf110d0ba20c7466a33840c",
+    "links.json": "9b37c387ced07e2ec47d8710e0a7c6834061014d62c3c20bd62f82edad37f3ba",
+    "record.json": "dd22b0594802b28dc096f2ee1b803b5c4d45686759c19efed71e2abbee1575b0"
+  }
+}
