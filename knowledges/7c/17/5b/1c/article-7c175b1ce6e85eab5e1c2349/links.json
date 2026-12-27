@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "fd202034cfc500b406f1088d1ae92b4ad462054af38e69eae52b89ee11729fa0": [
+      [
+        151,
+        154,
+        "article-1d457300c940afb3bdbdc407"
+      ],
+      [
+        685,
+        689,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ],
+    "dbfbae0893225352f22dd6b4a03e7516d196770492e39ddf54af31e5aa2c1f7f": [
+      [
+        610,
+        618,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {
+    "2bb183f557450f6956dc30bc99accca053b2d413d49a935bbe0783fe19ec16fe": [
+      [
+        267,
+        275,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "YAML",
+    "proper": true,
+    "forms": [
+      "YAML"
+    ]
+  }
+}
