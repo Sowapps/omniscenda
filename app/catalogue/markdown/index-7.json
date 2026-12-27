@@ -38,6 +38,29 @@
       }
     }
   },
+  "article-29363043df3c92a80c5bc667": {
+    "digest": "77c9ffa23548aedbdd2ab8db2061a6a1890a014e71e83718cdeacc09263829d1",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "51ee35349c61884e6a6b39efc75735a7b4d3129b3d035e6ddf523ba1a633e81c",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-29363043df3c92a80c5bc667"
+            ],
+            "history.json": [
+              "history",
+              "article-29363043df3c92a80c5bc667"
+            ]
+          }
+        }
+      }
+    }
+  },
   "article-45b77ead280ba7098e838b37": {
     "digest": "6c1ac8891ea6e3588effd39334418ffe4696195a50fde916234dfbda4dbef760",
     "documents": {
