@@ -1,0 +1,41 @@
+{
+  "texts": {
+    "337a1ec8113011dc9969656b046b82fb20f0f7cbfc9e65b0cb7762e1b392433d": [
+      [
+        572,
+        581,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        1130,
+        1135,
+        "article-3a30e7b01697bff36a735c69"
+      ]
+    ],
+    "ecede34a27a22959903662aa257f36b7cf53d91604c7ccd3c8ca8704264df669": [
+      [
+        474,
+        478,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ]
+  },
+  "refused": {
+    "337a1ec8113011dc9969656b046b82fb20f0f7cbfc9e65b0cb7762e1b392433d": [
+      [
+        614,
+        623,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "CSV",
+    "proper": true,
+    "forms": [
+      "CSV",
+      "format CSV",
+      "comma-separated values"
+    ]
+  }
+}
