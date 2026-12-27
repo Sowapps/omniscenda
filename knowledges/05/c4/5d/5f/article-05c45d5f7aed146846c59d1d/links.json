@@ -1,0 +1,27 @@
+{
+  "texts": {
+    "9651a5c5073e1bac0d7553d3597c3f421796db7aedc58d82f8b46a1d70c15f54": [
+      [
+        308,
+        313,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {
+    "2d840c45e5fde95f1da57bc7a7437432735ad039744785dfea7360d229d09d86": [
+      [
+        197,
+        209,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Biologie",
+    "proper": false,
+    "forms": [
+      "Biologie"
+    ]
+  }
+}
