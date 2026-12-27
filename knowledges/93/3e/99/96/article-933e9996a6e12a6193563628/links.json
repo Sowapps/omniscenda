@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "0b1f6ac7f42155d76bd464f436af86b4bc6c12794277484be504a891f82b5939": [
+      [
+        499,
+        524,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        902,
+        910,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "2d5281473c69190b0e6ccb9d1b6c14dae791aa22f2bcc883424dd922ee17ba00": [
+      [
+        687,
+        711,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
+  "refused": {
+    "9b49dbfe144a9edf8d98ca5ecd30fe5f0e4d14101a956bf3a1bfdb87d1eeadd9": [
+      [
+        1420,
+        1430,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "2d5281473c69190b0e6ccb9d1b6c14dae791aa22f2bcc883424dd922ee17ba00": [
+      [
+        542,
+        553,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Réseau de neurones artificiels",
+    "proper": false,
+    "forms": [
+      "Réseau de neurones artificiels",
+      "réseaux de neurones artificiels",
+      "réseau neuronal artificiel",
+      "réseaux neuronaux artificiels"
+    ]
+  }
+}
