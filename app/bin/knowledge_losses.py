@@ -37,9 +37,14 @@ def compare(old, new):
 def forgotten(folder):
     """Statements of the earlier editions of one subject whose figures no longer appear anywhere in the current one."""
     earlier = sorted(folder.glob("revisions/*/record.json"), key=lambda p: int(p.parent.name))
-    known, rows = set(numbers(json.loads((folder / "record.json").read_text(encoding="utf-8")))) if earlier else set(), {}
-    for path in earlier:
-        record = json.loads(path.read_text(encoding="utf-8"))
+    if not earlier:
+        return []
+    return forgotten_records(json.loads((folder / "record.json").read_bytes()), (json.loads(path.read_bytes()) for path in earlier))
+
+
+def forgotten_records(current, earlier):
+    known, rows = set(numbers(current)), {}
+    for record in earlier:
         address = {s["id"]: s["url"] or s["locator"].split(" — ")[0] for s in record["sources"]}
         for part in [dict(text=record["lead"], refs=record.get("leadRefs", [])), *record["sections"]]:
             for sentence in re.split(r"(?<=[.!?…])\s+", LINK.sub("]", part["text"]).replace("[", "").replace("]", "")):

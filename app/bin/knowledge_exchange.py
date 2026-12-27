@@ -145,6 +145,7 @@ def unpack(identity, files):
             raise Newer(f"format {meta['format']} needs a later application")
         need(meta.get("origin") in ORIGINS and type(meta.get("revision")) is int and meta["revision"] > 0, "invalid origin or revision")
         need(meta.get("status") in ("published", "to-complete", "withdrawn"), "unknown status")
+        need("clinical" not in meta or type(meta["clinical"]) is bool, "invalid clinical level")
         if meta["status"] == "withdrawn":
             need(isinstance(meta.get("accepted"), dict) and str(meta["revision"]) in meta["accepted"], "a withdrawal without the proof of what was accepted")
             return Dossier(identity, meta, files={"exchange.json": files["exchange.json"]})
@@ -199,6 +200,11 @@ def together(one, other):
     return linked(one, joined(one.links, other.links))
 
 
+def unchanged(one, other):
+    """The same edition for a reader who corrects it. Its links and its layout can move meanwhile."""
+    return one.entry == other.entry and one.assets == other.assets and all(one.meta.get(field) == other.meta.get(field) for field in ("status", "reason", "group"))
+
+
 def carried(former, dossier):
     """Fields and files that this application does not know stay with their knowledge through a correction."""
     if former.withdrawn or dossier.withdrawn:
@@ -244,13 +250,14 @@ class Catalogue:
         self.withdrawn = {key: Dossier(key, meta, files={"exchange.json": tree.encode(meta)})
                           for key, meta in json.loads(self.optional("withdrawn.json") or b"{}").items()}
 
-    def dossiers(self, index=None):
+    def dossiers(self, index=None, *, only=None):
         """Read it back as knowledges. The place of each one is at the head of its reading copy.
 
         The forge gives the index of its reference once, to start the branch with the exact addresses.
         """
         exact = {key: (alias, order) for alias, key, _, order in (index or {}).get("entries", [])}
         marks = json.loads(self.optional("to-complete.json") or b"{}")
+        clinical = json.loads(self.optional("clinical.json") or b"{}")
         used, result = {"omniscenda"}, {}
         for identity, (filename, entry) in sorted(self.entries.items()):
             article = entry["article"]
@@ -263,11 +270,14 @@ class Catalogue:
             elif alias == identity or alias in used:
                 alias = tree.folder(article["title"], identity, used)
             used.add(alias)
+            if only is not None and identity != only:
+                continue
             mark = marks.get(identity, {})
             result[identity] = pack(identity, entry, group=place[1].decode() if place else "catalogue/non-classe", alias=alias, filename=filename,
                                     origin=self.origin, assets=self.illustration(identity), layout=self.optional(f"layouts/{identity}.json"),
                                     links=json.loads(self.optional(f"links/{identity}.json") or b"{}"),
-                                    mark=mark.get("reason") if mark.get("revision") == article["revision"] else None)
+                                    mark=mark.get("reason") if mark.get("revision") == article["revision"] else None,
+                                    extra={"clinical": clinical[identity]} if identity in clinical else None)
         return result
 
     def optional(self, name):
@@ -314,6 +324,9 @@ def assemble(dossiers, project, *, contribution_link=True):
     files |= {f"links/{key}.json": d.files["links.json"] for key, d in shown.items() if "links.json" in d.files}
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
     files["to-complete.json"] = marks_file(marks)
+    clinical = {key: d.meta["clinical"] for key, d in shown.items() if "clinical" in d.meta}
+    if clinical:
+        files["clinical.json"] = tree.encode(clinical)
     gone = {key: d.meta for key, d in sorted(dossiers.items()) if d.withdrawn}
     if gone:
         files["withdrawn.json"] = tree.encode(gone)
@@ -478,12 +491,12 @@ class Exchange:
             self.keep(tip, changed, f"Link {len(changed)} knowledges")
             return len(changed)
 
-    def keep(self, tip, dossiers, message):
+    def keep(self, tip, dossiers, message, *, required=None):
         """One commit, then one edition. The branch comes first: a cut in between is finished by the next change."""
         commit, shown = self.commit(tip, dossiers, message), self.current()
         self.git("update-ref", LOCAL, commit, *([tip] if tip else []))
         try:
-            self.switch(commit)
+            self.switch(commit, required=required)
             self.status(waitingSince=self.status().get("waitingSince") or int(time.time()))
         except Exception as reason:
             if self.current() == shown:
@@ -493,21 +506,34 @@ class Exchange:
             self.say(f"kept, with late notes: {type(reason).__name__}")
         return commit
 
-    def accept(self, dossier):
+    def accept(self, dossier, *, base=None, new_title=False):
         """Keep an accepted knowledge at once in the local branch. It leaves with the next batch."""
         with self.held(patience=4 * NETWORK):
             self.prepare()
             tip = self.tip(LOCAL)
+            if base is not None:
+                live = Catalogue(self.current(), self.origin).dossiers(only=dossier.identity).get(dossier.identity)
+                # The receipt may have been lost after the new edition became readable.
+                if live and live.entry == dossier.entry and live.assets == dossier.assets and live.meta["status"] == "published":
+                    return tip
+                need(live and unchanged(base, live), "The published edition changed during completion. Ask again from the current edition.")
+            if new_title:
+                from v1_titles import already, published, reject_published
+                catalogue = Catalogue(self.current(), self.origin)
+                if dossier.identity in catalogue.entries:
+                    raise Refused(already(catalogue.entries[dossier.identity][1]["article"]["title"]))
+                reject_published(published(catalogue), dossier.title, need)
             known, _ = self.knowledges(tip)
             mine = known.get(dossier.identity)
             dossier = carried(mine, dossier) if mine else dossier
             if mine and same(mine, dossier):
-                self.switch(tip)
+                self.switch(tip, required=dossier if base is not None else None)
                 return tip
             need(not mine or continues(mine, dossier), "an accepted revision would change")
             need(not mine or dossier.revision > mine.revision or dossier.withdrawn or dossier.revision == mine.revision and dossier.entry == mine.entry,
                  "a later edition is already kept")
-            return self.keep(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}")
+            return self.keep(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}",
+                             required=dossier if base is not None else None)
 
     def waiting(self):
         """Knowledges that the remote branch does not have yet."""
@@ -714,14 +740,14 @@ class Exchange:
             self.prepare()
             return self.switch(self.tip(LOCAL))
 
-    def switch(self, commit, dropped=frozenset()):
+    def switch(self, commit, dropped=frozenset(), *, required=None):
         """Build the edition that joins the release, the one in use and the branch, then show it in one operation."""
         project, now = tree.read(self.release / tree.PROJECT), self.current()
         # The text that lost its title stays out, wherever a copy comes from, until a decision ends the conflict.
         hidden = {row["id"] for row in self.conflicts() if row["shown"] != row["id"]}
         inputs = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, commit, sorted(hidden), tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)),
                                                    tree.DELIVERY["sha"](project)]))
-        if self.status().get("inputs") == inputs and self.status().get("edition") == now.name:
+        if required is None and self.status().get("inputs") == inputs and self.status().get("edition") == now.name:
             return False
         release = Catalogue(self.release)
         former = release if now == self.release else Catalogue(now)
@@ -755,6 +781,9 @@ class Exchange:
                 if allowed:
                     chosen[key] = dossier
         gone = {key for key, d in chosen.items() if d.withdrawn}
+        if required is not None:
+            key = required.identity
+            need(key in chosen and same(chosen[key], required), aside.get(key, "The completed edition cannot be shown."))
         lost = [key for key, (_, entry) in former.entries.items()
                 if key not in gone | dropped | hidden and (key not in chosen or chosen[key].revision < entry["article"]["revision"])]
         need(not lost, "a knowledge would be lost: " + ", ".join(lost[:3]))

@@ -24,12 +24,7 @@ The operator approved the plan OS-LIENS version 1 on 27 December 2026. The [exch
 
 ## Completing a published knowledge
 
-- The screen of the acquisitions offers « Compléter » for a published knowledge. A title typed again never rewrites one: the screen says that it exists and offers to complete it.
-- OS starts from the published text and its marked reason, researches, writes, reads and validates as for a new text, with the same allowance and the same second reader for health.
-- The published edition stays readable until the next one is accepted. Every earlier revision stays.
-- A measure, a link, a source, a figure, an address or an illustration that a reader has now and would lose stops the replacement. The illustration is placed again only after a favorable opinion.
-- A refusal says why and leaves the published edition. The mark « to complete » leaves only with an accepted edition.
-- The 26 marked knowledges do not start by themselves. One real trial is approved: XML.
+The [current completion contract](../current/exchange.md#completing-a-published-knowledge) covers explicit intake, the study and its allowances, and replacement after the loss and illustration checks. Local fixtures exercise an accepted replacement, a refusal, a concurrent change and a retry. The marked knowledges wait for an explicit request. The approved XML trial remains to be run under its own authority. It must demonstrate an accepted edition from the live service, with the prior editions and their evidence available to the reader.
 
 ## OS alone on the forge
 

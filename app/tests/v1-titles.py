@@ -86,6 +86,43 @@ class Titles(unittest.TestCase):
         with self.assertRaisesRegex(Problem, "Already waiting"):
             self.call("K02", SUPERVISOR, title="LEVURE")
 
+    def test_completion_requires_an_explicit_request_for_one_published_title(self):
+        marks = self.call("K01", READER)["toComplete"]
+        self.assertIn("XML", {mark["title"] for mark in marks})
+        self.assertEqual(self.call("K01", FOUNDER)["items"], [])
+        for data, reason in ((dict(title="xml"), "already published as « XML ».*can be completed"),
+                             (dict(title="XML", complete=False), "already published as « XML ».*can be completed"),
+                             (dict(title="A missing title", complete=True), "No readable published knowledge"),
+                             (dict(titles=["XML", "Autre titre"], complete=True), "one title to complete"),
+                             (dict(title="Autre titre", titles=["XML"], complete=True), "one title to complete"),
+                             (dict(title="XML", complete="true"), "Invalid input field type")):
+            with self.subTest(data=data), self.assertRaisesRegex(Problem, reason):
+                self.call("K02", FOUNDER, **data)
+        self.assertEqual(self.call("K01", FOUNDER)["items"], [])
+        with self.assertRaises(Problem):
+            self.call("K02", READER, title="XML", complete=True)
+        row = self.call("K02", SUPERVISOR, title=" xml ", complete=True)["items"][0]
+        self.assertEqual((row["title"], row["complete"], row["status"]), ("XML", True, "queued"))
+        self.assertEqual(self.call("K01", READER)["items"], [row])
+        service = self.service()
+        running = service.claim(row["id"])
+        with patch.object(knowledge_service.sp, "Popen", side_effect=OSError("test")) as popen, self.assertRaises(OSError):
+            service.start(running)
+        identity = next(mark["id"] for mark in marks if mark["title"] == "XML")
+        self.assertEqual(popen.call_args.args[0][-7:], ["--complete", "--request", row["id"], "--target", identity, "--", "XML"])
+
+    def test_an_ambiguous_or_unreadable_title_never_queues_completion(self):
+        catalogue = unittest.mock.Mock(withdrawn={})
+        catalogue.entries = {key: ("", dict(article=dict(id=key, revision=1, lang="fr", title="Même titre", published=True,
+                                                         allowed=True, policy=dict(read=True, revoked=False)))) for key in ("a", "b")}
+        with patch.object(v1_titles, "catalogue", return_value=catalogue):
+            with self.assertRaisesRegex(Problem, "Several readable published knowledges"):
+                self.call("K02", FOUNDER, title="Même titre", complete=True)
+            catalogue.withdrawn = {"a": True}
+            catalogue.entries["b"][1]["article"]["policy"]["read"] = False
+            with self.assertRaisesRegex(Problem, "No readable published knowledge"):
+                self.call("K02", FOUNDER, title="Même titre", complete=True)
+
     def test_service_acquires_when_the_time_has_come(self):
         clock = [time.time()]
         self.call("K02", FOUNDER, titles=["Levure", "Enzyme"])

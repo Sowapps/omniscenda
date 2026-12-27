@@ -188,7 +188,8 @@ class Service:
         adopt()
         with tempfile.TemporaryFile("w+") as log:
             hidden = ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")
-            child = sp.Popen([sys.executable, "-IB", str(BIN / "title_acquisition.py"), "--home", str(self.home), "--", row["title"]], cwd=BIN.parent,
+            completion = ["--complete", "--request", row["id"], "--target", row["target"]] if row.get("complete") else []
+            child = sp.Popen([sys.executable, "-IB", str(BIN / "title_acquisition.py"), "--home", str(self.home), *completion, "--", row["title"]], cwd=BIN.parent,
                              stdout=log, stderr=sp.STDOUT, env={k: v for k, v in os.environ.items() if k not in hidden} | {"OS_PRIVATE_HOME": str(self.home)})
             self.follow(child, stopped)
             if stopped() and child.returncode:

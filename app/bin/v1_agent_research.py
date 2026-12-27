@@ -505,7 +505,7 @@ def answer_schema(*, deferred=True):
                sources=many(obj(source=TEXT, assessment=TEXT, role=TEXT)), limits=many(TEXT), unsafe=TEXT, **gaps)
 
 
-def assignment(original, title, clinical=None, recover=None):
+def assignment(original, title, clinical=None, recover=None, completion_reason=None):
     from v1_deferred import AUTHOR
     from v1_rules import self_review, writing_rules
     import v1_clinical
@@ -572,6 +572,8 @@ def assignment(original, title, clinical=None, recover=None):
         subject["leads"] = clinical["leads"]
     if recover:
         subject["recover"] = recover
+    if completion_reason:
+        subject["completionReason"] = completion_reason
     return canonical(dict(task=task, **subject)),closing(schema)
 
 
@@ -937,7 +939,7 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
             "Dedicated one-turn general commission required.", 409)
     original = incumbent(team, study.identity) if study.identity["target"]["revision"] else None
     require(digest(original) == state.get("authorizedOriginal",digest(original)), "Edition changed.", 409)
-    prompt, schema = assignment(original, study.identity["title"], state.get("clinical"), state.get("recover"))
+    prompt, schema = assignment(original, study.identity["title"], state.get("clinical"), state.get("recover"), state.get("completionReason"))
     _request(prompt, schema, "provider-default", "medium", 600)
     if preview:
         return dict(inputBytes=len(prompt.encode()), tools=[spec["name"] for spec in TOOLS],

@@ -148,7 +148,12 @@ class StudyRun:
         return self.article.get("group") or ""
 
     def lost(self):
-        """Statements of earlier editions to bring back. The caller that knows them gives a private file."""
+        """Statements of earlier editions to bring back, frozen before the study starts."""
+        recover = self.article.get("recover")
+        if recover:
+            path = self.folder / "recover.json"
+            private(path, recover)
+            return path
         return None
 
     def save(self, **fields):
@@ -284,6 +289,7 @@ class StudyRun:
                 done = self.investigate(home, "agent", *(["--review-original"] if self.article["revision"] else []), "--editorial-budget", str(ROUNDS),
                                         *(["--dossier", self.article["dossier"]] if "dossier" in self.article else
                                           ["--clinical"] if self.clinical() else []), *(["--recover", str(lost)] if lost else []),
+                                        *(["--completion-reason=" + self.article["reason"]] if self.article.get("reason") else []),
                                         "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
                 study = self.study(home)
                 need(study, "OS refused to start: " + done.stderr.strip()[-300:])

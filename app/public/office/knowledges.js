@@ -8,6 +8,9 @@ export async function render(ui) {
   };
   const time = seconds => new Intl.DateTimeFormat(lang, {dateStyle:"medium", timeStyle:"short"}).format(new Date(seconds * 1000));
   const minutes = seconds => `${Math.max(1, Math.round(seconds / 60))} min`;
+  const completeLabel = t("Compléter", "Complete");
+  const completing = new Set();
+  const publishedTitle = reason => reason.match(/already published as « (.+) »\. It can be completed\./i)?.[1];
 
   /** What the reader must know before asking, in one line. */
   function readiness(service) {
@@ -35,54 +38,110 @@ export async function render(ui) {
 
   /** The service answers in English. A reader gets the known reasons in their language. */
   function why(reason) {
+    const lostImage = reason.match(/the illustration\. (.*)/i)?.[1];
+    if (lostImage) return t("L’illustration ne peut pas être reprise. La fiche reste publiée.",
+      "The illustration cannot be retained. The current edition stays published.") + " " + lostImage;
+    const loss = reason.match(/a reader would lose something, (.*)/i)?.[1];
+    if (loss) return t("La fiche reste publiée. Éléments qui seraient perdus : ", "The current edition stays published. Items that would be lost: ") +
+      (lang === "fr" ? loss.replace(/(^|, )(measure|link to|source|figure|slug|title|revision) /g,
+        (_, separator, word) => separator + ({measure:"mesure", "link to":"lien vers", source:"source", figure:"nombre", slug:"adresse", title:"titre", revision:"édition"})[word] + " ") : loss);
     const known = [
       [/validator refused/, "Le texte ne respecte pas toutes les règles de publication.", "The text does not follow every publication rule."],
-      [/time limit/, "Le temps accordé est écoulé. Relancer le titre reprend le travail.", "The time allowed is over. Asking again resumes the work."],
+      [/time limit/, "Le temps accordé est écoulé.", "The time allowed is over."],
       [/token limit|allowance/, "Le volume accordé est atteint.", "The volume allowed is reached."],
       [/same text again/, "Le rédacteur n’arrive plus à améliorer le texte.", "The writer cannot improve the text any more."],
       [/Stopped by request|^stopped$/, "Arrêtée sur demande.", "Stopped by request."],
-      [/lose something|would be lost/, "La nouvelle édition ferait perdre une information.", "The new edition would lose something."],
+      [/illustration could not be reviewed/i, "L’illustration n’a pas pu être vérifiée. La fiche reste publiée.", "The illustration could not be checked. The current edition stays published."],
+      [/lose something|would be lost/i, "La nouvelle édition ferait perdre une information. La fiche reste publiée.", "The new edition would lose information. The current edition stays published."],
+      [/published edition changed/i, "La fiche a changé depuis le début de la rédaction. Demandez de compléter l’édition actuelle.", "The edition changed during writing. Ask to complete the current edition."],
+      [/no readable published knowledge/i, "Aucune fiche publiée et lisible ne porte ce titre exact.", "No readable published knowledge has this exact title."],
+      [/several readable published knowledges/i, "Plusieurs fiches portent ce titre. La demande doit désigner une seule fiche.", "Several knowledges share this title. The request must identify one knowledge."],
+      [/only a French edition/i, "Le service peut compléter les fiches dont le texte d’origine est en français.", "The service can complete editions written in French."],
+      [/already waiting/i, "Une demande pour ce titre est déjà en cours ou en attente.", "A request for this title is already open."],
       [/no place was chosen/, "Aucun domaine n’a pu être choisi pour ce titre.", "No topic could be chosen for this title."]
     ];
-    const published = reason.match(/already published as « (.+?) »/);
-    if (published) return t(`Déjà publiée : « ${published[1]} ».`, `Already published: “${published[1]}”.`);
+    const published = publishedTitle(reason);
+    if (published) return t(`La fiche « ${published} » existe et peut être complétée.`, `“${published}” is published and can be completed.`);
     const found = known.find(([pattern]) => pattern.test(reason));
     return found ? t(found[1], found[2]) : t("Raison technique : ", "Technical reason: ") + reason;
+  }
+
+  function completeButton(title, {at, done, waiting} = {}) {
+    const label = waiting ? t("Demande en cours", "Request open") : completeLabel;
+    return el("button", {type:"button", class:"secondary", disabled:waiting || completing.has(title),
+      "aria-label":`${label} · ${title}`, onclick:async event => {
+        const button = event.currentTarget;
+        if (completing.has(title)) return;
+        completing.add(title);
+        button.disabled = true;
+        try {
+          await api("K02", {title, complete:true, at:at?.()});
+          done?.();
+          completing.delete(title);
+          await refresh();
+          notice(t("Demande de complément enregistrée.", "Completion request saved."));
+        } catch (error) {
+          if (error.status === 409) notice(why(error.message), true);
+          else report(error);
+        } finally {
+          completing.delete(title);
+          button.disabled = false;
+        }
+      }}, label);
   }
 
   function form() {
     const names = el("textarea", {name:"titles", required:true, rows:3, maxlength:4800});
     const when = el("input", {name:"at", type:"datetime-local"});
     const submit = el("button", {type:"submit"}, t("Lancer", "Launch"));
+    const offer = el("div", {"aria-live":"polite"});
+    const entered = () => names.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    const start = () => when.value ? Math.floor(new Date(when.value).getTime() / 1000) : undefined;
+    const plain = title => title.normalize("NFKC").replaceAll("’", "'").toLowerCase().trim().replace(/\s+/g, " ");
+    names.addEventListener("input", () => offer.replaceChildren());
     return el("form", {onsubmit:async event => {
       event.preventDefault();
       submit.disabled = true;
+      offer.replaceChildren();
       try {
-        const titles = names.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-        const at = when.value ? Math.floor(new Date(when.value).getTime() / 1000) : undefined;
-        await api("K02", at === undefined ? {titles} : {titles, at});
+        await api("K02", {titles:entered(), at:start()});
         names.value = when.value = "";
         await refresh();
         notice(t("Demande enregistrée. La page peut être fermée.", "Request saved. You can close this page."));
       } catch (error) {
-        report(error);
+        const title = error.status === 409 && publishedTitle(error.message);
+        if (title) {
+          notice();
+          offer.append(el("p", {}, why(error.message)), completeButton(title, {at:start, done:() => {
+            names.value = entered().filter(line => plain(line) !== plain(title)).join("\n");
+            offer.replaceChildren();
+          }}));
+        } else if (error.status === 409) notice(why(error.message), true);
+        else report(error);
       } finally {
         submit.disabled = false;
       }
     }},
     el("h2", {}, t("Demander des connaissances", "Ask for knowledges")),
     el("label", {}, t("Titres, un par ligne", "Titles, one per line"), names),
-    el("label", {}, t("Heure de départ, vide pour maintenant", "Start time, empty for now"), when), submit);
+    el("label", {}, t("Heure de départ, vide pour maintenant", "Start time, empty for now"), when), submit, offer);
   }
 
   function row(item, now) {
     const facts = [statuses[item.status] ?? item.status];
+    if (item.complete) {
+      if (item.status === "delivered") facts[0] = t("Complétée", "Completed");
+      else if (item.status === "refused") facts[0] = t("Complément refusé", "Completion refused");
+      else facts[0] = t("Complément", "Completion") + " · " + facts[0];
+    }
     if (item.status === "queued" && item.at > now) facts.push(t("départ ", "starts ") + time(item.at));
     if (item.seconds) facts.push(minutes(item.seconds));
     if (item.tokens) facts.push(new Intl.NumberFormat(lang).format(item.tokens) + " tokens");
     const open = ["queued", "running"].includes(item.status);
+    const suggestion = item.reason && publishedTitle(item.reason);
     return el("li", {}, el("strong", {}, item.title), el("p", {}, facts.join(" · ")),
       item.reason ? el("p", {}, why(item.reason)) : null,
+      suggestion && can("K02") ? completeButton(suggestion) : null,
       open && can("K03") ? el("button", {type:"button", class:"secondary", "aria-label":t("Arrêter", "Stop") + " · " + item.title, onclick:async event => {
         event.target.disabled = true;
         try {
@@ -96,18 +155,32 @@ export async function render(ui) {
   }
 
   const status = el("p", {"aria-live":"polite"});
+  const marked = el("section", {class:"knowledge-completions", hidden:true});
   const list = el("div");
   const trade = el("section");
+  let markState;
   async function refresh() {
     const data = await api("K01");
     status.textContent = readiness(data.service);
     trade.replaceChildren(...exchanges(data.service.exchange ?? {}).flat(Infinity));
     list.replaceChildren(el("h2", {}, t("Suivi", "Progress")), data.items.length
       ? el("ul", {}, data.items.map(item => row(item, data.now))) : el("p", {}, t("Aucune demande pour l’instant.", "No request yet.")));
+    const marks = data.toComplete ?? [];
+    const open = new Set(data.items.filter(item => ["queued", "running"].includes(item.status)).map(item => item.title));
+    const state = JSON.stringify(marks.map(item => [item.title, open.has(item.title)]));
+    if (state === markState) return;
+    markState = state;
+    marked.hidden = !marks.length;
+    const markList = items => el("ul", {}, items.map(item => el("li", {}, el("span", {}, item.title),
+      can("K02") ? completeButton(item.title, {waiting:open.has(item.title)}) : null)));
+    const expanded = marked.querySelector("details")?.open;
+    marked.replaceChildren(...(marks.length ? [el("h2", {}, t("Fiches à compléter", "Knowledges to complete")),
+      markList(marks.slice(0, 6)), ...(marks.length > 6 ? [el("details", {open:expanded},
+        el("summary", {}, t(`Voir les autres fiches (${marks.length - 6})`, `Show more (${marks.length - 6})`)), markList(marks.slice(6)))] : [])] : []));
   }
   root.append(status);
   if (can("K02")) root.append(form());
-  root.append(list, trade);
+  root.append(marked, list, trade);
   await refresh();
   setInterval(() => document.hidden || refresh().catch(() => {}), 15000);
 }
