@@ -1,9 +1,73 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "73a3da154ebd8fc5110b3defd9c2336641d93b5ae44aeb0f03f3db1116c484ae": [
+      [
+        56,
+        63,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "5a87c9f311277b20f0a32c99114d825bd8fdb99209d59763cdcbb19e3ce3ac5c": [
+      [
+        130,
+        133,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        311,
+        321,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        445,
+        451,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "a5880f41ced9c0ec870f637954ffdebe938a7c0e9e2b8a62b5aa652c0360d7d4": [
+      [
+        74,
+        77,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "a9a7c31ab4f623bf6515343e52de6d46efcfea2008e13b1445324b838e38104d": [
+      [
+        1822,
+        1829,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "52c2ffa2f658b505f26fcb0ab8566c66ed99be5e0d988c12e4700f8d38e42c70": [
+      [
+        1066,
+        1100,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "358e1c11baeee99a940e52e5053e1b60404d92f813d612928ae91d86e72868e1": [
+      [
+        979,
+        990,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ]
+  },
+  "refused": {
+    "a9a7c31ab4f623bf6515343e52de6d46efcfea2008e13b1445324b838e38104d": [
+      [
+        2055,
+        2064,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Bactérie",
+    "proper": false,
     "forms": [
+      "Bactérie",
+      "bactéries",
       "Bactéries",
       "Bacteria",
       "Eubactérie",
