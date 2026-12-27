@@ -1,0 +1,26 @@
+{
+  "texts": {},
+  "refused": {
+    "70d3693e5b8bba98c10538a615023acaf919764f722317c36314040307c3a57f": [
+      [
+        189,
+        197,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "a4e63d061b099fb5bfed3b537c7c641d22108026b0e55960821c98b620074322": [
+      [
+        353,
+        369,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ]
+  },
+  "names": {
+    "title": "GenBank",
+    "proper": true,
+    "forms": [
+      "GenBank"
+    ]
+  }
+}
