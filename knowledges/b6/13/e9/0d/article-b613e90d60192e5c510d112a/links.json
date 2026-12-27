@@ -1,0 +1,44 @@
+{
+  "texts": {
+    "efa594ab2644810e6d8060cca51c6a2de1a6539144473142e6b546c0c223a34f": [
+      [
+        23,
+        32,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        61,
+        69,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        366,
+        376,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        643,
+        649,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "22a6cd34043cb9154e846858faffa3ed78c71ac97ee508e0ce8dad16ffa89e95": [
+      [
+        396,
+        407,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Aquaporine",
+    "proper": false,
+    "forms": [
+      "Aquaporine",
+      "Aquaporines",
+      "AQP",
+      "canal à eau"
+    ]
+  }
+}

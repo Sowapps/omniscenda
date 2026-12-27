@@ -1,0 +1,166 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b613e90d60192e5c510d112a",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une aquaporine est une protéine logée dans la membrane des cellules, où elle forme un canal qui laisse passer les molécules d'eau. Certaines aquaporines transportent aussi de petites molécules dissoutes, comme le glycérol. Le canal ne pompe pas l'eau : il facilite sa diffusion, dans un sens ou dans l'autre. Cette famille de protéines est présente chez les bactéries, les plantes et les animaux. Une synthèse publiée en 2021 dans Frontiers in Genetics en compte 13 chez l'être humain, désignées par les sigles AQP0 à AQP12. Elles interviennent notamment dans la récupération de l'eau par les reins, et des anomalies de leurs gènes peuvent provoquer des maladies héréditaires.",
+  "leadRefs": [
+    "source-2daddd9546eafe316bb95328",
+    "source-2d7914e0ff4a2b5b76f66dbf"
+  ],
+  "policy": {
+    "attribution": "Aquaporine",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le passage de l'eau à travers la membrane",
+      "refs": [
+        "source-2daddd9546eafe316bb95328",
+        "source-2d7914e0ff4a2b5b76f66dbf",
+        "source-53ef9e99c1eae07c59aa75c0"
+      ],
+      "text": "La membrane d'une cellule est formée d'une double couche de lipides, c'est-à-dire de corps gras, dans laquelle sont insérées des protéines. L'eau s'y déplace selon le gradient osmotique, autrement dit la différence de concentration en substances dissoutes entre les deux côtés. Elle peut traverser directement la couche de lipides ou emprunter une protéine. Les aquaporines lui offrent un passage spécialisé, mais une étude publiée en 2018 dans Scientific Reports rappelle que des transporteurs, des canaux à ions et des récepteurs peuvent aussi laisser passer l'eau.\n\nDes expériences de Peter Agre, racontées par le site du prix Nobel, montrent l'effet du canal. Placées dans une solution aqueuse, les cellules qui portaient la protéine absorbaient de l'eau et gonflaient, tandis que celles qui en étaient dépourvues ne changeaient pas. Des liposomes, petites bulles artificielles entourées d'une membrane, devenaient eux aussi perméables à l'eau quand on y insérait la protéine. Selon la même page, des milliards de molécules d'eau peuvent franchir un seul canal en une seconde.\n\nL'étude de 2018 apporte des mesures directes sur des vésicules, elles aussi artificielles. Ses auteurs y ont inséré GlpF, une aquaporine de la bactérie Escherichia coli qui laisse également passer le glycérol. Plongées dans une solution plus concentrée, les vésicules perdaient de l'eau et rétrécissaient. Celles qui contenaient GlpF le faisaient vite, celles qui n'étaient faites que de lipides plus lentement. En changeant la proportion de protéine, les auteurs ont fait varier la perméabilité à l'eau entre 5 et 175 µm/s, c'est-à-dire en micromètres par seconde.\n\nUne membrane sans aquaporine n'est donc pas forcément étanche : elle peut laisser passer l'eau, mais moins vite. Ces essais, menés à 4 °C sur des vésicules, visaient surtout à comparer des méthodes de calcul. Ils ne permettent pas de chiffrer la part de l'eau qui, dans une cellule vivante, passe directement entre les lipides."
+    },
+    {
+      "heading": "La découverte du canal",
+      "refs": [
+        "source-2d7914e0ff4a2b5b76f66dbf"
+      ],
+      "text": "Dès le milieu du XIXe siècle, on avait compris que la membrane cellulaire devait comporter des ouvertures pour l'eau et les sels. Au milieu des années 1950, on découvrit que l'eau pouvait entrer dans les cellules et en sortir rapidement par des pores n'admettant qu'elle. La protéine responsable restait pourtant inconnue.\n\nAu milieu des années 1980, Peter Agre étudiait des protéines de la membrane des globules rouges. Il retrouva l'une d'elles dans le rein, puis, après en avoir déterminé la séquence, supposa qu'il s'agissait du canal recherché. Les essais sur des cellules et des liposomes appuyèrent cette hypothèse. Un autre indice vint du mercure, connu pour empêcher les cellules d'absorber et de libérer l'eau : il bloquait aussi le transport par la nouvelle protéine. Agre la nomma aquaporine, ou « pore à eau ».\n\nLe site du prix Nobel situe la découverte vers 1990, mais retient 1992 pour l'identification de la protéine qui forme le canal. En 2000, Agre et d'autres équipes présentèrent les premières images à haute résolution de sa structure en trois dimensions. Il a partagé le prix Nobel de chimie avec Roderick MacKinnon, dont les travaux portaient sur les canaux à ions."
+    },
+    {
+      "heading": "Un canal étroit et sélectif",
+      "refs": [
+        "source-5f8f0afd79348948ff0b0428",
+        "source-2d7914e0ff4a2b5b76f66dbf"
+      ],
+      "text": "Les aquaporines s'assemblent par quatre, en un ensemble appelé tétramère. Chacune des quatre unités, ou monomères, possède son propre passage pour l'eau. Un pore central, distinct de ces passages, se trouve entre elles.\n\nDans la partie la plus resserrée, les molécules d'eau avancent en file. Une synthèse publiée en 2018 dans la revue Cells décrit le cas de l'aquaporine AQP4 du rat : huit molécules d'eau occupent cette zone, dont le diamètre est de 3 Å près de deux motifs appelés NPA. L'ångström, noté Å, est une unité employée à l'échelle des atomes. La paroi est surtout hydrophobe, c'est-à-dire peu favorable à l'eau, mais quelques points peuvent former avec elle des liaisons hydrogène, des attractions faibles entre molécules. Ces liaisons abaissent la barrière d'énergie à l'entrée du passage et permettent une circulation très rapide.\n\nLe canal doit aussi retenir les protons, des particules chargées positivement. Leur différence de concentration entre l'intérieur et l'extérieur sert en effet à stocker de l'énergie dans la cellule. Dans l'AQP1, des charges positives au centre du canal les repoussent, alors que l'eau, non chargée, s'oriente dans le champ électrique local et poursuit sa route."
+    },
+    {
+      "heading": "La famille humaine et les substances transportées",
+      "refs": [
+        "source-2daddd9546eafe316bb95328",
+        "source-5f8f0afd79348948ff0b0428"
+      ],
+      "text": "La synthèse de 2021 répartit les aquaporines humaines en trois groupes. Les aquaporines dites orthodoxes sont AQP0, 1, 2, 4, 5, 6 et 8. Les aquaglycéroporines, AQP3, 7, 9 et 10, facilitent aussi le passage du glycérol, une petite molécule. Les deux dernières, AQP11 et 12, sont dites non orthodoxes ou superaquaporines.\n\nCe classement ne résume pas toutes les substances transportées. Des travaux recensés par la même synthèse attribuent à plusieurs aquaporines le passage d'urée, d'ammoniac ou d'eau oxygénée. L'AQP6 se distingue : selon la synthèse de 2018, elle laisse peu passer l'eau et pourrait transporter des ions négatifs en fonction de l'acidité.\n\nLe transport de gaz, comme le dioxyde de carbone, et celui d'ions restent discutés. Des expériences indiquent que l'AQP1 peut laisser passer du dioxyde de carbone, mais d'autres essais et des calculs théoriques ont mis en doute ce rôle des aquaporines. Le pore central du tétramère est l'une des voies envisagées. La synthèse de 2021 demande de nouvelles recherches pour établir l'importance de ces passages dans l'organisme."
+    },
+    {
+      "heading": "Ce qui modifie l'activité des canaux",
+      "refs": [
+        "source-2daddd9546eafe316bb95328",
+        "source-5f8f0afd79348948ff0b0428"
+      ],
+      "text": "Les mouvements d'eau varient avec le nombre de canaux présents dans la membrane et avec leur activité. Certaines aquaporines peuvent voir leur passage se resserrer ou se boucher. Les échanges entre les quatre unités, la tension de la membrane et le contact avec les lipides ou d'autres protéines influencent aussi certaines d'entre elles.\n\nLa membrane n'est donc pas un simple support. Dans des liposomes contenant l'AQP4 du rat, la perméabilité du canal diminuait lorsque la double couche de lipides était plus épaisse. Ce résultat, rapporté par la synthèse de 2018, a été obtenu dans un système artificiel et ne suffit pas à prédire ce qui se passe dans un organe.\n\nLe mercure illustre la diversité de la famille : il inhibe l'AQP1, mais active l'AQP6 du rat. Aucune preuve d'une telle ouverture de l'AQP6 dans les conditions normales de l'organisme n'était connue des auteurs en 2018."
+    },
+    {
+      "heading": "La récupération de l'eau par le rein",
+      "refs": [
+        "source-2d7914e0ff4a2b5b76f66dbf"
+      ],
+      "text": "Le rein produit d'abord une urine primaire, dont la plus grande partie de l'eau retourne ensuite dans le sang. Selon le site du prix Nobel, environ 70 % de cette eau est réabsorbée grâce à l'AQP1 dans le tube que parcourt l'urine primaire. À l'extrémité du tube, 10 % supplémentaires le sont grâce à l'AQP2.\n\nCette seconde étape est réglée par la vasopressine, aussi appelée hormone antidiurétique. Elle stimule le déplacement de l'AQP2 vers la membrane des cellules qui bordent le tube. Davantage d'eau est alors reprise à l'urine. Lorsque l'hormone manque, une personne peut être atteinte de diabète insipide, une maladie marquée par une production d'urine très abondante. Dans ce cas, le défaut initial concerne l'hormone et non le canal lui-même."
+    },
+    {
+      "heading": "Les aquaporines des plantes",
+      "refs": [
+        "source-e2e7707204ecca177c4a7fa0"
+      ],
+      "text": "Chez les plantes, les aquaporines participent à la circulation de l'eau dans les racines et les feuilles, ainsi qu'à la transpiration. Une synthèse publiée en 2020 dans la revue Plants s'intéresse surtout aux PIP, des aquaporines de la membrane qui entoure la cellule. Treize ont été décrites chez l'arabette, Arabidopsis thaliana, une plante modèle des laboratoires.\n\nLa réponse à la sécheresse n'est pas uniforme : elle varie selon l'aquaporine, l'espèce, le tissu, l'intensité et la durée de l'épreuve. Dans une expérience de 1994 imitant la sécheresse pendant 4 heures, l'expression des cinq gènes PIP examinés n'a pas changé, alors que la quantité de protéines PIP dans la membrane doublait. Lors d'une autre étude, après 12 jours sans arrosage, cette quantité avait au contraire diminué. Les conditions différaient trop pour que l'on compare directement ces deux résultats.\n\nChez l'arabette, la plupart des aquaporines sont moins exprimées en cas de sécheresse ou de sel, ce que les auteurs interprètent comme un moyen de limiter les pertes d'eau. Ils signalent toutefois que beaucoup d'études emploient des anticorps non spécifiques, qui distinguent mal les différentes aquaporines, ce qui peut fausser l'interprétation."
+    },
+    {
+      "heading": "Maladies associées et pistes de traitement",
+      "refs": [
+        "source-2daddd9546eafe316bb95328"
+      ],
+      "text": "Des défauts dans les gènes des aquaporines peuvent causer des maladies. La synthèse de 2021 cite deux exemples : une forme héréditaire de diabète insipide néphrogénique, c'est-à-dire lié au rein, et des cataractes congénitales, une opacité du cristallin présente dès la naissance.\n\nLa même synthèse évoque une participation des aquaporines à bien d'autres affections, dont des cancers, l'œdème cérébral, le glaucome, l'épilepsie et l'obésité. Une telle participation ne signifie pas, à elle seule, que l'aquaporine soit la cause de la maladie.\n\nCes liens font des aquaporines une cible possible pour de futurs médicaments, et la synthèse de 2021 examine des substances susceptibles de modifier leur activité. Une cible possible n'est pas encore un traitement dont l'efficacité est démontrée. La confirmation du diagnostic et la prise en charge du diabète insipide néphrogénique relèvent de recommandations professionnelles, qui ne sont pas détaillées ici."
+    }
+  ],
+  "slug": "article-b613e90d60192e5c510d112a",
+  "sources": [
+    {
+      "edition": "PMC8007926 · 2026-12-27 · d456928bc9c170cd6d0de69b4a3272c3b7c6de57a0ead507f859f6e421333de6",
+      "id": "source-2daddd9546eafe316bb95328",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8007926.1/PMC8007926.1.xml",
+      "policy": {
+        "attribution": "Human Aquaporins: Functional Diversity and Potential Roles in Infectious and Non-infectious Diseases · PMC8007926 · 2026-12-27 · d456928bc9c170cd6d0de69b4a3272c3b7c6de57a0ead507f859f6e421333de6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Human Aquaporins: Functional Diversity and Potential Roles in Infectious and Non-infectious Diseases · PMC8007926 · 2026-12-27 · d456928bc9c170cd6d0de69b4a3272c3b7c6de57a0ead507f859f6e421333de6",
+      "url": ""
+    },
+    {
+      "edition": "web-a9044347a7305dd9 · 2026-12-27 · 330243b04138f1dbaab338eae38cbb280398f642669996b5f86a8bb05898b9bc",
+      "id": "source-2d7914e0ff4a2b5b76f66dbf",
+      "locator": "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/?print=1",
+      "policy": {
+        "attribution": "The Nobel Prize in Chemistry 2003 - Popular information - NobelPrize.org · web-a9044347a7305dd9 · 2026-12-27 · 330243b04138f1dbaab338eae38cbb280398f642669996b5f86a8bb05898b9bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Nobel Prize in Chemistry 2003 - Popular information - NobelPrize.org · web-a9044347a7305dd9 · 2026-12-27 · 330243b04138f1dbaab338eae38cbb280398f642669996b5f86a8bb05898b9bc",
+      "url": ""
+    },
+    {
+      "edition": "PMC5986868 · 2026-12-27 · c3792ef5402a6d10d4e340acb4038390d3d82bf1936616670b7d264508ddb6af",
+      "id": "source-53ef9e99c1eae07c59aa75c0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5986868.1/PMC5986868.1.xml",
+      "policy": {
+        "attribution": "Quantification of Water Flux in Vesicular Systems · PMC5986868 · 2026-12-27 · c3792ef5402a6d10d4e340acb4038390d3d82bf1936616670b7d264508ddb6af",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quantification of Water Flux in Vesicular Systems · PMC5986868 · 2026-12-27 · c3792ef5402a6d10d4e340acb4038390d3d82bf1936616670b7d264508ddb6af",
+      "url": ""
+    },
+    {
+      "edition": "PMC6262540 · 2026-12-27 · 7c5872c77044ba25e76b38eaa8d97330512c991a6316dabd66a0fe7eb125518a",
+      "id": "source-5f8f0afd79348948ff0b0428",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6262540.1/PMC6262540.1.xml",
+      "policy": {
+        "attribution": "Aquaporins: More Than Functional Monomers in a Tetrameric Arrangement · PMC6262540 · 2026-12-27 · 7c5872c77044ba25e76b38eaa8d97330512c991a6316dabd66a0fe7eb125518a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aquaporins: More Than Functional Monomers in a Tetrameric Arrangement · PMC6262540 · 2026-12-27 · 7c5872c77044ba25e76b38eaa8d97330512c991a6316dabd66a0fe7eb125518a",
+      "url": ""
+    },
+    {
+      "edition": "PMC7761296 · 2026-12-27 · 750c618d6b1467707906423c549edeea22c407b450ad3babddd9d96f245e3ea3",
+      "id": "source-e2e7707204ecca177c4a7fa0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7761296.1/PMC7761296.1.xml",
+      "policy": {
+        "attribution": "Controversial Regulation of Gene Expression and Protein Transduction of Aquaporins under Drought and Salinity Stress · PMC7761296 · 2026-12-27 · 750c618d6b1467707906423c549edeea22c407b450ad3babddd9d96f245e3ea3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Controversial Regulation of Gene Expression and Protein Transduction of Aquaporins under Drought and Salinity Stress · PMC7761296 · 2026-12-27 · 750c618d6b1467707906423c549edeea22c407b450ad3babddd9d96f245e3ea3",
+      "url": ""
+    }
+  ],
+  "title": "Aquaporine",
+  "type": "Article"
+}

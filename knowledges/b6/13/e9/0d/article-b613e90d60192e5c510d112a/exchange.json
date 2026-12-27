@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Protéine membranaire, étudiée en biologie cellulaire, qui forme dans la membrane des cellules un canal laissant passer les molécules d'eau.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/mecanismes-du-vivant",
+  "alias": "aquaporine",
+  "filename": "article-b613e90d60192e5c510d112a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6ef0f2871d8dd75f6833ba14bf5222ac224498796a490e244708c18e16d8c36e",
+    "layout.json": "920dab7fb5fecf6e2879d69be31a7ece0054c768cb301e9e4b9d08d7fc21435d",
+    "links.json": "8c75287da87360b43c2d329800fba33681c32f56eed0c3c2786f7b9eddb473d2",
+    "record.json": "575e2c25b0879bb85abf7c3b109b167e0f1bcc7c6f00d71eb38cb1546b586e9a"
+  }
+}
