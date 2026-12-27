@@ -403,6 +403,16 @@
       ]
     ],
     [
+      "dom",
+      "article-c04befbb7f43009576bfbb0e",
+      "article-c04befbb7f43009576bfbb0e.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "domain-name-system",
       "article-1f0b3572741d6b68cb3b9036",
       "article-1f0b3572741d6b68cb3b9036.json",
@@ -2352,6 +2362,7 @@
     "article-b918127281b2d0cee9811b8e": "histoire/actes-juridiques",
     "article-b9715fdcb29ae9efbb456179": "medecine/rhumatologie",
     "article-bea07f637f12b29b4d436254": "architecture/tunnels",
+    "article-c04befbb7f43009576bfbb0e": "web/technologies",
     "article-c201b710d0b5e145c80968c1": "medecine/valvulopathies",
     "article-c263166b8152062440fec7f7": "intelligence-artificielle/modeles",
     "article-c2fc9bd4a5978d88583c3fd6": "informatique/systeme-d-exploitation",
