@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "31aef979e53b60a6a6d2d0769ab014790146facb4b268d671cbcc3bf2c822277": [
+      [
+        34,
+        41,
+        "article-50ff6f923c6c6d89ec460c52"
+      ],
+      [
+        307,
+        310,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "b01b1bc731e97ef8d0350d28d36551f9cece1a43f0a965de75f4c312aab65927": [
+      [
+        163,
+        188,
+        "article-ea0efb8d62200fbc5ce73187"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "UTF-8",
+    "proper": true,
+    "forms": [
+      "UTF-8",
+      "UTF8"
+    ]
+  }
+}
