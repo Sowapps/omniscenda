@@ -1,0 +1,29 @@
+{
+  "texts": {
+    "d5aa90fa96ba4af37a5fc8090dcf52614ec093905baf4eff3db2878993c5370b": [
+      [
+        384,
+        389,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "eed77609d08c9b3af4b0973769370d705e6b0df0c5ad7fb8ec9dba37209ed7d8": [
+      [
+        600,
+        604,
+        "article-760fb3938308e95e5fd19d3d"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Télescope spatial Hubble",
+    "proper": true,
+    "forms": [
+      "Télescope spatial Hubble",
+      "Hubble Space Telescope",
+      "HST",
+      "Télescope Hubble"
+    ]
+  }
+}
