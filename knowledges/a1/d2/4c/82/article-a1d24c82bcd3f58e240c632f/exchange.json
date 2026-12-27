@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Préparation culinaire japonaise de riz cuit à grains courts, assaisonné de vinaigre de riz, de sucre et de sel, servant de base aux sushis.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/cuisines-du-monde",
+  "alias": "riz-a-sushi",
+  "filename": "article-a1d24c82bcd3f58e240c632f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "bc46cd2326ebfb9adc8c3469aeabbc2de4a06f77e0668d19bd9a1feb3f04a396",
+    "layout.json": "89308cd48f4a462f6f947a01efc3556f17f37d03f2a10bce1e9e24f1629d7ea2",
+    "links.json": "5209b809b266bbec92965f41ad58cea6931a5373347ff0447c4ad0ca142a4453",
+    "record.json": "3b17e7390ca9cbe04bf0f40e657a58eedf491cc579c45760c74f1a0d80b94a01"
+  }
+}

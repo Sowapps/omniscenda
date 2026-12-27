@@ -1,0 +1,220 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-a1d24c82bcd3f58e240c632f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le riz à sushi est du riz blanc cuit que l'on assaisonne de vinaigre de riz, de sucre et de sel. Dans le vocabulaire des sushis, on l'appelle aussi shari. Il est l'élément commun des sushis : le poisson cru n'est qu'une garniture parmi d'autres, alors que le riz vinaigré définit le plat. Son goût acidulé rappelle une histoire plus ancienne, celle de poissons conservés dans du riz qui fermentait. Le vinaigre a remplacé cette acidité lente par une acidité immédiate. Il rend aussi le riz moins favorable aux bactéries, sans le mettre à l'abri de toute contamination.",
+  "leadRefs": [
+    "source-cb038ebb898388d164668405",
+    "source-c3e4473a280035ff8f9fff0e",
+    "source-4aee5221c177b861b17a205d",
+    "source-8d597e612b7e7fe7e37a1faa"
+  ],
+  "policy": {
+    "attribution": "Riz à sushi",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Composition et rôle des ingrédients",
+      "refs": [
+        "source-cb038ebb898388d164668405",
+        "source-c3e4473a280035ff8f9fff0e",
+        "source-8a4c437a9f2bc3e0cf050e2c"
+      ],
+      "text": "La base est un riz blanc cuit, auquel on mélange du vinaigre de riz, du sucre et du sel. Tous les riz ne conviennent pas également : selon l'encyclopédie collaborative Wikipédia, la qualité essentielle du riz à sushi est d'être collant. Sa page sur les sushis se contredit en revanche sur la longueur du grain. Un passage décrit un riz japonais à grains courts, un autre présente les grains moyens comme le choix traditionnel et les grains courts comme une autre possibilité.\n\nToujours selon cette page, le mélange se fait traditionnellement dans un hangiri, un récipient rond en bois à fond plat, avec une spatule en bois appelée shamoji. Le riz est ramené à température ambiante avant d'être garni.\n\nLe site touristique officiel de Tokyo consacré à l'héritage d'Edo, l'ancien nom de la ville, précise que le vinaigre est mêlé au riz fraîchement cuit. Selon lui, ce mélange renforce l'arôme, rend la saveur plus nette et ralentit l'altération du riz.\n\nLe vinaigre apporte l'acidité et le sucre la douceur. Cet équilibre n'a pas toujours été le même : le vinaigre rouge employé à l'époque d'Edo donnait, d'après la même source, une saveur assez riche pour tenir lieu de douceur quand le sucre coûtait cher. Les proportions de vinaigre, de sucre et de sel ne peuvent pas être données ici comme une règle unique."
+    },
+    {
+      "heading": "Amidon et texture du grain",
+      "refs": [
+        "source-8a4c437a9f2bc3e0cf050e2c",
+        "source-88c834eb24bae19c5e5a295c",
+        "source-feb19c891685a837a5fcf107"
+      ],
+      "text": "D'après Wikipédia, le riz à sushi est un riz blanc japonais à grains courts, même si la même encyclopédie cite aussi des grains moyens. Une fois cuit, le riz japonais ordinaire colle assez pour être saisi facilement avec des baguettes. Il ne faut pas le confondre avec le riz dit gluant, ou mochigome. Celui-ci est un autre type de riz, encore plus collant après cuisson, qui sert par exemple au sekihan, un plat de riz aux haricots rouges.\n\nLa texture d'un riz cuit dépend en grande partie de son amidon, et notamment de sa teneur en amylose, l'une des molécules qui le composent. Une étude génétique publiée en 2020 dans PLoS ONE présente cette teneur comme un facteur déterminant de la qualité du riz à la cuisson et à la dégustation. Elle porte sur les variantes d'un gène, nommé Wx, qui règle la production d'amylose.\n\nLes auteurs associent deux variantes riches en amylose à un riz cuit de texture dure. Une autre, appelée Wxb, donne moins d'amylose et un riz mieux noté pour son goût. Ils la rattachent au groupe de riz dit japonica, auquel appartiennent les riz japonais. Leur travail concerne les riz cultivés dans le monde et les hybrides chinois, non le riz à sushi. Il éclaire donc le lien entre amidon et texture, sans indiquer quelle variété précise convient le mieux aux sushis ni comment le vinaigre modifie le grain."
+    },
+    {
+      "heading": "Du riz fermenté au riz vinaigré",
+      "refs": [
+        "source-4aee5221c177b861b17a205d",
+        "source-c4b906efbe8ff9c6c4e97c7a",
+        "source-a2de78402099fc0f72461763"
+      ],
+      "text": "La plus ancienne forme de sushi, le narezushi, était un poisson salé, mis en baril avec du riz cuit. Ce riz ne contenait pas de vinaigre. Il fermentait pendant plusieurs mois et donnait au poisson son acidité, puis on le jetait. D'après un article de Terutoshi Hibino, professeur spécialiste des sushis, publié par l'entreprise Kikkoman, cette technique est probablement née dans le sud de la Chine ou en Asie du Sud-Est.\n\nVers le XVe siècle apparaissent des mentions d'une fermentation plus courte, après laquelle le riz est mangé avec le poisson. Aux XVIe et XVIIe siècles, on cherche encore à gagner du temps : certains ajoutent du koji, une moisissure utile à la fermentation, d'autres du saké ou du vinaigre. Au XVIIIe siècle, le vinaigre devient peu à peu la source principale du goût acide. On finit par le mélanger directement au riz, sans fermenter le poisson : c'est le hayazushi, ou « sushi rapide ».\n\nLa date de ce dernier passage varie selon les auteurs. Hibino situe l'apparition du sushi non fermenté au plus tard au début du XIXe siècle. L'encyclopédie collaborative Wikipédia signale un livre de cuisine de 1689 qui décrit déjà du hayazushi, et un autre de 1728 où l'on verse du vinaigre sur des sushis moulés en boîte. Le chercheur en alimentation Takashi Morieda, sur le site Nippon.com, reste prudent : pour lui, le riz vinaigré est probablement né comme un substitut rapide du riz aigri par la fermentation."
+    },
+    {
+      "heading": "Le riz rougeâtre des sushis d'Edo",
+      "refs": [
+        "source-4aee5221c177b861b17a205d",
+        "source-c3e4473a280035ff8f9fff0e",
+        "source-c4b906efbe8ff9c6c4e97c7a"
+      ],
+      "text": "Le nigiri, bouchée de riz pressée à la main et garnie, prend forme à Edo dans les années 1820. Il se vend notamment à des étals de rue, comme en-cas ou repas léger. Les pièces sont alors bien plus grosses que celles servies de nos jours : selon Hibino, trois suffisaient à faire un repas.\n\nLe riz différait aussi par son assaisonnement. Un vinaigre rouge, tiré des lies de saké, c'est-à-dire des résidus de la fabrication de cet alcool, était largement utilisé. Le site officiel de Tokyo lui attribue une acidité douce, un goût profond et la légère coloration du riz, appelé « shari rouge ». Wikipédia ajoute que l'on mettait deux fois moins de vinaigre que dans les sushis actuels, et un peu plus de sel à la place du sucre. Ces deux dernières indications viennent d'une encyclopédie collaborative et restent à confirmer par des travaux spécialisés."
+    },
+    {
+      "heading": "Une base pour de nombreux sushis",
+      "refs": [
+        "source-cb038ebb898388d164668405",
+        "source-4aee5221c177b861b17a205d",
+        "source-c4b906efbe8ff9c6c4e97c7a",
+        "source-a2de78402099fc0f72461763"
+      ],
+      "text": "Le même principe, un riz vinaigré accompagné d'autres aliments, donne des plats d'aspect très différent. Dans le nigiri, le riz est façonné à la main sous la garniture. Dans le makizushi, il est roulé, souvent avec une feuille d'algue nori. Dans l'oshizushi, il est pressé, et dans le chirashizushi, les ingrédients sont éparpillés. L'inarizushi, lui, est une poche de tofu frit au goût sucré-salé remplie de riz à sushi.\n\nLa garniture n'est pas forcément du poisson cru : crevettes, omelette, légumes, avocat ou viande cuite peuvent convenir. À l'inverse, le narezushi traditionnel porte le nom de sushi sans être préparé avec du riz vinaigré. Cette exception rappelle que le mot a d'abord désigné un poisson fermenté.\n\nLe riz vinaigré a voyagé avec les sushis. Morieda, qui a vu aux États-Unis, dans les années 1970, des restaurants fréquentés surtout par des Japonais et des Américains d'origine japonaise, fait commencer leur succès plus large dans les années 1980."
+    },
+    {
+      "heading": "Acidité et sécurité alimentaire",
+      "refs": [
+        "source-8d597e612b7e7fe7e37a1faa"
+      ],
+      "text": "Dans leurs consignes aux entreprises alimentaires, les autorités du Queensland, en Australie, indiquent que le riz à sushi s'emploie de préférence à température ambiante. Elles précisent que cette condition favorise aussi la multiplication des microbes responsables de maladies. Le vinaigre, expliquent-elles, crée un milieu acide défavorable aux bactéries d'intoxication. Cette acidité contribue également à protéger les autres ingrédients du sushi.\n\nL'acidité se mesure par le pH : plus il est bas, plus le milieu est acide. Le Queensland fixe aux professionnels une limite chiffrée de pH, mais l'exemple d'un seul territoire ne permet pas d'en faire une valeur universelle. Ces consignes prévoient des contrôles réguliers du riz, dont les résultats sont consignés par écrit.\n\nLa protection reste partielle. Même avec un riz acidifié, les autorités du Queensland classent les sushis parmi les aliments potentiellement dangereux, dont la température ou la durée de conservation doit être maîtrisée. Le poisson cru peut contenir des bactéries et des virus, et contaminer d'autres sushis préparés à côté de lui. Le vinaigre du riz ne supprime donc pas les risques liés à la garniture ou aux manipulations."
+    }
+  ],
+  "slug": "article-a1d24c82bcd3f58e240c632f",
+  "sources": [
+    {
+      "edition": "web-38072a8cb5353bcf · 2026-12-27 · 507469b81024ad987ec4125a6733f7f0c91e20ea250410d111197e0cf8c85ada",
+      "id": "source-cb038ebb898388d164668405",
+      "locator": "https://www.nippon.com/fr/articles/-/31923",
+      "policy": {
+        "attribution": "Recette pour les débutants [4] : temaki-zushi, sushi roulé à la main | Nippon.com · web-38072a8cb5353bcf · 2026-12-27 · 507469b81024ad987ec4125a6733f7f0c91e20ea250410d111197e0cf8c85ada",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Recette pour les débutants [4] : temaki-zushi, sushi roulé à la main | Nippon.com · web-38072a8cb5353bcf · 2026-12-27 · 507469b81024ad987ec4125a6733f7f0c91e20ea250410d111197e0cf8c85ada",
+      "url": ""
+    },
+    {
+      "edition": "web-a42ab51e37bffd48 · 2026-12-27 · fe696bdecdf588bf092d5e96692731240a9690c3e4a4ac24b03ecee343fcb98b",
+      "id": "source-c3e4473a280035ff8f9fff0e",
+      "locator": "https://edolegacytravel.metro.tokyo.lg.jp/films/sushi-edos-fast-food-revolution/",
+      "policy": {
+        "attribution": "SUSHI: Edo’s Fast-Food Revolution | EDITORIALS | Journey Through Edo's Legacy · web-a42ab51e37bffd48 · 2026-12-27 · fe696bdecdf588bf092d5e96692731240a9690c3e4a4ac24b03ecee343fcb98b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SUSHI: Edo’s Fast-Food Revolution | EDITORIALS | Journey Through Edo's Legacy · web-a42ab51e37bffd48 · 2026-12-27 · fe696bdecdf588bf092d5e96692731240a9690c3e4a4ac24b03ecee343fcb98b",
+      "url": ""
+    },
+    {
+      "edition": "web-3da86857f4f47993 · 2026-12-27 · 871b73a29d0d3da61583cc2e6b068281b7a25d4e289c1b6c90f09fb22c760f57",
+      "id": "source-4aee5221c177b861b17a205d",
+      "locator": "https://www.kikkoman.com/en/culture/foodforum/the-japanese-table/38-1_sushi.html",
+      "policy": {
+        "attribution": "The History | Kikkoman Corporation · web-3da86857f4f47993 · 2026-12-27 · 871b73a29d0d3da61583cc2e6b068281b7a25d4e289c1b6c90f09fb22c760f57",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The History | Kikkoman Corporation · web-3da86857f4f47993 · 2026-12-27 · 871b73a29d0d3da61583cc2e6b068281b7a25d4e289c1b6c90f09fb22c760f57",
+      "url": ""
+    },
+    {
+      "edition": "web-c5999dd68f45c7bd · 2026-12-27 · 538515c9f2fa51995f4efc4097f442e5922d14f815a85fb788429f8e73ab133d",
+      "id": "source-8d597e612b7e7fe7e37a1faa",
+      "locator": "https://www.qld.gov.au/health/staying-healthy/food-pantry/running-a-food-business/potentially-hazardous-foods-processes/sushi",
+      "policy": {
+        "attribution": "Sushi - qld.gov.au · web-c5999dd68f45c7bd · 2026-12-27 · 538515c9f2fa51995f4efc4097f442e5922d14f815a85fb788429f8e73ab133d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sushi - qld.gov.au · web-c5999dd68f45c7bd · 2026-12-27 · 538515c9f2fa51995f4efc4097f442e5922d14f815a85fb788429f8e73ab133d",
+      "url": ""
+    },
+    {
+      "edition": "web-9c26af34ac250e8b · 2026-12-27 · 979213e5a8d983510bf913471c7dd607b7488506f10afc161bcf9cc70acc3bae",
+      "id": "source-8a4c437a9f2bc3e0cf050e2c",
+      "locator": "https://en.wikipedia.org/wiki/Sushi",
+      "policy": {
+        "attribution": "Sushi - Wikipedia · web-9c26af34ac250e8b · 2026-12-27 · 979213e5a8d983510bf913471c7dd607b7488506f10afc161bcf9cc70acc3bae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sushi - Wikipedia · web-9c26af34ac250e8b · 2026-12-27 · 979213e5a8d983510bf913471c7dd607b7488506f10afc161bcf9cc70acc3bae",
+      "url": ""
+    },
+    {
+      "edition": "web-5223ebc3ff08253f · 2026-12-27 · 3712ce8ec3753f0bf66dcbffd98b66210714230e4ca3c64d19703151d80a5bea",
+      "id": "source-88c834eb24bae19c5e5a295c",
+      "locator": "https://en.wikipedia.org/wiki/Japanese_rice",
+      "policy": {
+        "attribution": "Japanese rice - Wikipedia · web-5223ebc3ff08253f · 2026-12-27 · 3712ce8ec3753f0bf66dcbffd98b66210714230e4ca3c64d19703151d80a5bea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Japanese rice - Wikipedia · web-5223ebc3ff08253f · 2026-12-27 · 3712ce8ec3753f0bf66dcbffd98b66210714230e4ca3c64d19703151d80a5bea",
+      "url": ""
+    },
+    {
+      "edition": "PMC7199927 · 2026-12-27 · c0ec776d384015ebfa282bfee48655b24cf129e2beb0b50a7b07d31dd14ff9bd",
+      "id": "source-feb19c891685a837a5fcf107",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7199927.1/PMC7199927.1.xml",
+      "policy": {
+        "attribution": "Allelic variations of the Wx locus in cultivated rice and their use in the development of hybrid rice in China · PMC7199927 · 2026-12-27 · c0ec776d384015ebfa282bfee48655b24cf129e2beb0b50a7b07d31dd14ff9bd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Allelic variations of the Wx locus in cultivated rice and their use in the development of hybrid rice in China · PMC7199927 · 2026-12-27 · c0ec776d384015ebfa282bfee48655b24cf129e2beb0b50a7b07d31dd14ff9bd",
+      "url": ""
+    },
+    {
+      "edition": "web-36d1f82af7cb8fa7 · 2026-12-27 · 29d6362950557df3b230b650c13e9424972a29ea9d25538110c1b6ca13c5d2a7",
+      "id": "source-c4b906efbe8ff9c6c4e97c7a",
+      "locator": "https://en.wikipedia.org/wiki/History_of_sushi",
+      "policy": {
+        "attribution": "History of sushi - Wikipedia · web-36d1f82af7cb8fa7 · 2026-12-27 · 29d6362950557df3b230b650c13e9424972a29ea9d25538110c1b6ca13c5d2a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of sushi - Wikipedia · web-36d1f82af7cb8fa7 · 2026-12-27 · 29d6362950557df3b230b650c13e9424972a29ea9d25538110c1b6ca13c5d2a7",
+      "url": ""
+    },
+    {
+      "edition": "web-01bbd1d52706bb92 · 2026-12-27 · 91971f2e9e4aaa54a7f5a24220a3786981e658995af6d6a4c280921a7a8ce660",
+      "id": "source-a2de78402099fc0f72461763",
+      "locator": "https://www.nippon.com/en/articles/-/16499",
+      "policy": {
+        "attribution": "Sushi’s Epic Journey: From Slow-Fermented Fish to Global Fast Food | Nippon.com · web-01bbd1d52706bb92 · 2026-12-27 · 91971f2e9e4aaa54a7f5a24220a3786981e658995af6d6a4c280921a7a8ce660",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sushi’s Epic Journey: From Slow-Fermented Fish to Global Fast Food | Nippon.com · web-01bbd1d52706bb92 · 2026-12-27 · 91971f2e9e4aaa54a7f5a24220a3786981e658995af6d6a4c280921a7a8ce660",
+      "url": ""
+    }
+  ],
+  "title": "Riz à sushi",
+  "type": "Article"
+}
