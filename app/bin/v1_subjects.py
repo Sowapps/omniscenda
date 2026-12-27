@@ -8,6 +8,7 @@ from v1_research import choice, many, obj
 
 INTEGER, TEXT, BOOL = {"type": "integer"}, {"type": "string"}, {"type": "boolean"}
 CHECKED = "knowledge-subjects.json"  # In the private instance: the revision already checked of each knowledge.
+PLACED = "knowledge-topics.json"  # In the private instance: the last addition that each knowledge was compared with, or the move decided and not finished.
 SENTENCE = 240   # Characters of the sentence that states a subject.
 SENSES = 6       # Meanings shown for one title.
 BATCH = 20       # Published knowledges in one question.
@@ -39,6 +40,10 @@ SURVEY_TASK = (
     "plan, and the first lines of the text. Return in doubts the numbers of the rows whose text treats another subject than the one that this title "
     "means in that domain, for example an administrative acronym filed under software. A topic that is only broad, debatable or not the best one is no "
     "doubt. Most lists have none.")
+SORT_TASK = (
+    "You keep the topics of a French encyclopedia. " + UNTRUSTED + "topics lists the topics of one domain. Some were added after these articles were written. Each row gives the number, "
+    "the title, the present topic and the first lines of an article. Return in moves the rows that a reader would look for first in another of these topics, with its number. "
+    "Leave out a row whose present topic is right or as good. An article on a whole family, a discipline or a method does not belong to the topic of its single cases. ")
 SETTLE_TASK = (
     "You are the second reader of a French encyclopedia. " + UNTRUSTED + "A first reader fears that this text treats a homonym of the subject that its "
     "title means in its place of the plan. Read the text itself. Answer misplaced true only if its subject really has nothing to do with that place. In "
@@ -123,6 +128,14 @@ def survey(rows, invoke, usage):
                                         for n, (_, record, place) in enumerate(rows, 1)])
     reply = invoke(canonical(data), obj(doubts=many(INTEGER)), "provider-default", "low", 180, usage=usage, telemetry={})
     return {rows[n - 1][0] for n in reply["doubts"] if 1 <= n <= len(rows)}
+
+
+def sort(rows, topics, invoke, usage):
+    """The new topic of the published knowledges that another topic of their domain fits better. `rows` holds the identity, the record and the present topic."""
+    data = dict(task=SORT_TASK, topics=[dict(number=n, topic=topic["topic_fr"]) for n, topic in enumerate(topics, 1)],
+                rows=[dict(number=n, title=record["title"], topic=present, text=record["lead"][:LEAD]) for n, (_, record, present) in enumerate(rows, 1)])
+    reply = invoke(canonical(data), obj(moves=many(obj(number=INTEGER, topic=INTEGER))), "provider-default", "low", 180, usage=usage, telemetry={})
+    return {rows[row["number"] - 1][0]: topics[row["topic"] - 1] for row in reply["moves"] if 1 <= row["number"] <= len(rows) and 1 <= row["topic"] <= len(topics)}
 
 
 def misplaced(record, place, topics, invoke, usage):

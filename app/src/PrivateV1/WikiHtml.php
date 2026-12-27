@@ -21,7 +21,7 @@ final class WikiHtml
             'contributions'=>'Contributions', 'notifications'=>'Notifications',
             'discover'=>'Explore the project', 'project'=>'How does Omniscenda work?',
             'overview'=>'The same information can appear in an article and a technical record. See where it comes from and how it changes over time.',
-            'read'=>'Read the article', 'need'=>'Can’t find what you’re looking for?', 'ask'=>'Make a request',
+            'read'=>'Read the article', 'need'=>'Ask your question', 'ask'=>'Ask',
             'next' => 'Next results', 'home' => 'Explore the catalogue', 'back' => 'Back to search',
             'intro' => 'Explore articles and trace the facts back to their sources.',
             'location' => 'Page location', 'subarticle' => 'Subarticle', 'articlePath' => 'Article path',
@@ -60,7 +60,7 @@ final class WikiHtml
             'contributions'=>'Contributions', 'notifications'=>'Notifications',
             'discover'=>'Découvrir le projet', 'project'=>'Comment fonctionne Omniscenda ?',
             'overview'=>'Une même information peut apparaître dans une fiche wiki et dans une fiche technique. Retrouvez son origine et suivez son évolution au fil des versions.',
-            'read'=>'Lire la fiche', 'need'=>'Vous ne trouvez pas ce que vous cherchez ?', 'ask'=>'Faire une demande',
+            'read'=>'Lire la fiche', 'need'=>'Posez votre question', 'ask'=>'Demander',
             'next' => 'Résultats suivants', 'home' => 'Explorer le catalogue', 'back' => 'Retour aux résultats',
             'intro' => 'Explorez les connaissances et remontez aux sources.',
             'location' => 'Emplacement de la page', 'subarticle' => 'Fiche incluse', 'articlePath' => 'Chemin de la fiche',
@@ -400,9 +400,12 @@ final class WikiHtml
                 '<li><a href="' . self::escape($domain['url']) . '"><strong' . self::domainLanguage($domain, $lang) . '>' . self::escape(self::domainName($domain, $lang))
                 . '</strong><span>' . self::subjects($domain['count'], $lang) . '</span></a></li>', $domains)) . '</ul>';
         }
-        $html = '';
+        // Right under the search, so that a reader who found nothing asks without looking for the way.
+        $html = !Application::submissionsOpen() ? '' : '<div class="request-prompt"><label><strong>' . $t['need'] . '</strong>'
+            . '<input type="text" maxlength="4000" autocomplete="off" data-question></label>'
+            . '<a href="/requests/?lang=' . $lang . '">' . $t['ask'] . self::icon('arrow') . '</a></div>';
         if ($highlights !== '') {
-            $html = '<section class="atlas-examples" aria-labelledby="atlas-explore"><h2 id="atlas-explore">'
+            $html .= '<section class="atlas-examples" aria-labelledby="atlas-explore"><h2 id="atlas-explore">'
                 . $t['home'] . '</h2>' . $highlights . '</section>';
         }
 
@@ -420,11 +423,7 @@ final class WikiHtml
             }
             $html .= '</div></div></section>';
         }
-        if (!Application::submissionsOpen()) {
-            return $html;
-        }
-        return $html . '<div class="request-prompt"><strong>' . $t['need'] . '</strong>'
-            . '<a href="/requests/?lang=' . $lang . '">' . $t['ask'] . self::icon('arrow') . '</a></div>';
+        return $html;
     }
 
     private static function homeExamples(array $rows, array $urls, string $lang, string $requested): array

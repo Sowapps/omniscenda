@@ -54,6 +54,42 @@ class AccountsTest(unittest.TestCase):
             "ceiling": ceiling, "expires": expires,
         }, domain=domain)
 
+    def test_a_temporary_key_only_serves_to_make_the_real_one(self):
+        renew = lambda key, now: handle(Context(self.db, self.home, authenticate(self.db, key, now), "O27", "general", now), dict(fingerprint=fingerprint(new)))
+        temporary, new = "88" * 32, "99" * 32
+        person = self.register(temporary, "human", "directory:operator", temporary=True)
+        self.grant(person, actions=["A19", "K02"], expires=100000)
+        self.rejected(400, self.register, "aa" * 32, "agent", "registry:robot", controller=person["id"], temporary=True)
+        early = authenticate(self.db, temporary, 699)
+        self.assertEqual(early["id"], person["id"])
+        # Even with a grant, it reads nothing and launches nothing.
+        self.assertEqual(self.call("O01", actor=early, now=699)["actions"], ["O01", "O27"])
+        # The transport checks once, then the operation checks again with what it received.
+        ctx = Context(self.db, self.home, early, "O01", "general", 699)
+        ctx.actor = authorize(ctx)
+        profile = handle(ctx, {})
+        self.assertEqual((profile["actions"], profile["ceilings"]), (["O01", "O27"], {}))
+        for operation in ("K02", "A19", "O06"):
+            self.rejected(403, self.call, operation, actor=early, now=699)
+        self.rejected(401, authenticate, self.db, temporary, 700)
+        # Too late, a new link replaces it. A living key is never replaced by someone else.
+        again = "bb" * 32
+        self.call("O03", dict(kind="human", identityRef="directory:operator", fingerprint=fingerprint(again), temporary=True, recoverActor=person["id"], revision=1), now=800)
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            renew(again, 900)
+        self.rejected(401, authenticate, self.db, again, 901)
+        self.assertEqual(authenticate(self.db, new, 100000)["id"], person["id"])
+        self.rejected(409, self.call, "O03", dict(kind="human", identityRef="directory:operator", fingerprint=fingerprint("cc" * 32), recoverActor=person["id"], revision=1), now=901)
+        # The digest of a former key opens nothing again, and nobody renews the key of an agent or of the founder.
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            self.rejected(409, renew, new, 902)
+            self.rejected(403, handle, Context(self.db, self.home, FOUNDER, "O27", "general", 902), dict(fingerprint="dd" * 32))
+            self.rejected(403, handle, Context(self.db, self.home, authenticate(self.db, AGENT_KEY, 200), "O27", "general", 200), dict(fingerprint="dd" * 32))
+        actor = self.call("K02", actor=authenticate(self.db, new, 902), now=902)
+        self.assertEqual(set(actor["actions"]), {"O01", "O06", "O27", "A19", "K02"})
+
     def test_programme_worker_obeys_author_lifetime_and_role(self):
         author = self.register(OTHER_KEY, "agent", "editor:writer", editorialRole="author", expires=150)
         key = "77" * 32
@@ -110,7 +146,7 @@ class AccountsTest(unittest.TestCase):
         self.assertEqual(identity, resume(self.db, self.alice["id"], fingerprint(ALICE_KEY), 100))
         self.assertEqual(set(identity), {"id", "kind", "controller", "founder", "expires"})
         who = self.call("O01", actor=identity)
-        self.assertEqual(who["actions"], ["O01", "O06"])
+        self.assertEqual(who["actions"], ["O01", "O06", "O27"])
         self.assertEqual(who["expires"], 300)
         self.assertEqual(who["ceiling"], 0)
         self.rejected(403, self.call, "P03", actor=identity)

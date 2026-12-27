@@ -1,4 +1,4 @@
-group	placement	domain_fr	topic_fr
+group	placement	domain_fr	topic_fr	since
 water.potable	eau/eau-potable	Eau	Eau potable
 water.treatment	eau/traitement	Eau	Traitement
 water.resources	eau/ressources	Eau	Ressources
@@ -9,11 +9,15 @@ health.anatomy	medecine/anatomie	Médecine	Anatomie
 health.terms	medecine/indicateurs	Médecine	Indicateurs
 health.care	medecine/disciplines	Médecine	Disciplines
 health.history	medecine/histoire-de-la-medecine	Médecine	Histoire de la médecine
+health.conditions	medecine/maladies-et-symptomes	Médecine	Maladies et symptômes	2026-12-27
 food.nutrition	alimentation/nutrition	Alimentation	Nutrition
 food.crops	alimentation/plantes-cultivees	Alimentation	Plantes cultivées
 food.agronomy	alimentation/agronomie	Alimentation	Agronomie
 food.soil	alimentation/sols	Alimentation	Sols
 food.storage	alimentation/conservation	Alimentation	Conservation
+food.dishes	alimentation/plats	Alimentation	Plats	2026-12-27
+food.ingredients	alimentation/ingredients	Alimentation	Ingrédients	2026-12-27
+food.cuisines	alimentation/cuisines-du-monde	Alimentation	Cuisines du monde	2026-12-27
 climate.systems	climat/systeme-climatique	Climat	Système climatique
 climate.observations	climat/observations	Climat	Observations
 climate.risks	climat/risques	Climat	Risques
@@ -51,6 +55,8 @@ places.rivers	geographie/cours-d-eau	Géographie	Cours d’eau
 places.regions	geographie/regions	Géographie	Régions
 places.mapping	geographie/reperage	Géographie	Repérage
 places.countries	geographie/pays	Géographie	Pays
+places.lakes	geographie/lacs	Géographie	Lacs	2026-12-27
+places.landscapes	geographie/paysages	Géographie	Paysages	2026-12-27
 heritage.types	architecture/patrimoine	Architecture	Patrimoine
 heritage.structures	architecture/monuments	Architecture	Monuments
 heritage.eiffel	architecture/tour-eiffel	Architecture	Tour Eiffel

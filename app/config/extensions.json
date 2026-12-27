@@ -42,5 +42,6 @@
   "K02": {"command":"knowledge:acquire","route":"POST /v1/title-acquisitions","access":"actor","input":"Up to 24 new titles, one title with the precision of its subject, or one published title with complete enabled, optional time","output":"Scheduled acquisitions"},
   "K03": {"command":"knowledge:stop","route":"POST /v1/title-acquisitions/{id}/stops","access":"actor","input":"Acquisition ID and current revision","output":"Stopped acquisition"},
   "K04": {"command":"knowledge:choose","route":"POST /v1/title-acquisitions/{id}/choices","access":"actor","input":"Acquisition ID, current revision, and the number of a proposed meaning or a precision","output":"Acquisition queued with its subject"},
-  "K05": {"command":"knowledge:answer","route":"POST /v1/knowledge-requests/{id}/writings","access":"actor","input":"Request ID, revision of its question, and the numbers of the proposed writings to start","output":"Question with its writings"}
+  "K05": {"command":"knowledge:answer","route":"POST /v1/knowledge-requests/{id}/writings","access":"actor","input":"Request ID, revision of its question, and the numbers of the proposed writings to start","output":"Question with its writings"},
+  "O27": {"command":"access:renew","route":"POST /v1/me/keys","access":"actor","input":"Digest of the new personal key, made by the browser","output":"Own account. Every former key ends"}
 }

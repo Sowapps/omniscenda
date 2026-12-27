@@ -2,11 +2,14 @@
 
 python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
 python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] | answer REQUEST | allow REQUEST [NUMBER ...]
+python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
 `ask` adds titles to the queue of OS and starts it when it rests. `complete` asks for more text in published ones. `choose` tells OS which
 subject a title means: `status` shows the request and its numbered meanings. `start` changes nothing when OS already runs.
 `stop` cuts the writings where they stand. They go on at the next start.
 `question` asks in plain words. OS answers from the published knowledges, and writes or completes what is missing. `answer` shows where it stands.
 `allow` starts the writings chosen among those that `answer` proposes, or none.
+`invite` opens an account that asks questions and launches writings. It leaves a page in share/, behind the sign-in of the forge, with a link that
+works once for ten minutes. It prints the address of that page and never the link. Run it again for a new link while no key was made.
 """
 import argparse
 import fcntl
@@ -109,6 +112,33 @@ def status():
     return "\n".join(lines)
 
 
+ASKER = ["A19", "A20", "A21", "A22", "K01", "K02", "K03", "K04", "K05"]
+
+
+def invite(name, site):
+    """An account for a person, with a key of ten minutes. Only the digest of that key is kept."""
+    import hashlib
+    if not site or not site.startswith("https://") or "/" in site.removeprefix("https://"):
+        sys.exit("Give --site https://NAME, without a path")
+    prepared()
+    key = secrets.token_hex(32)
+    digest = hashlib.sha256(key.encode()).hexdigest()
+    known = next((row for row in call("O02", limit=100)["items"] if row["identityRef"] == name), None)
+    account = call("O03", kind="human", identityRef=name, fingerprint=digest, temporary=True, **(dict(recoverActor=known["id"], revision=known["revision"]) if known else {}))
+    if not known:
+        call("O07", principal=account["id"], actions=ASKER, ceiling=0, expires=int(time.time()) + 365 * 86400)
+    folder = ROOT / "share"
+    for old in folder.glob("connexion-*.html"):
+        old.unlink()  # Only this command writes them. A former link is dead or replaced.
+    page = folder / f"connexion-{secrets.token_hex(6)}.html"
+    page.write_text(f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Première connexion</title>
+<body style="font:1.1rem/1.6 system-ui;max-width:34rem;margin:3rem auto;padding:0 1rem"><h1>OmniScenda</h1><p>Ce lien ouvre votre accès une seule fois, pendant dix minutes.</p>
+<p><a href="{site}/welcome/?lang=fr#{key}" rel="noreferrer">Ouvrir mon accès</a></p></body></html>
+""", encoding="utf-8")
+    page.chmod(0o644)  # The forge serves this folder behind its own sign-in.
+    return page.name
+
+
 def told(row):
     """A question and what was found, in plain text."""
     found = row.get("question") or {}
@@ -123,11 +153,12 @@ def told(row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow"))
+    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow", "invite"))
     parser.add_argument("titles", nargs="*")
     parser.add_argument("--meaning", help="Which subject one asked title means, when another one bears it")
+    parser.add_argument("--site", help="The site where an invited person signs in")
     args = parser.parse_args()
-    if bool(args.titles) != (args.action in ("ask", "complete", "choose", "question", "answer", "allow")) or args.action == "choose" and len(args.titles) != 2:
+    if bool(args.titles) != (args.action in ("ask", "complete", "choose", "question", "answer", "allow", "invite")) or args.action == "choose" and len(args.titles) != 2 or args.action == "invite" and len(args.titles) != 1:
         parser.error("ask and complete need titles, question needs words, choose needs a request and an answer, answer and allow need a request, the others take nothing")
     if args.meaning and (args.action != "ask" or len(args.titles) != 1):
         parser.error("--meaning goes with one asked title")
@@ -165,6 +196,8 @@ def main():
         call("K05", id=key, revision=row["revision"], writings=[int(n) for n in numbers])
         print(told(call("A21", id=key)))
         print(start())
+    elif args.action == "invite":
+        print("https://share.forge.sowapps.com/omniscenda/" + invite(args.titles[0], args.site))
     elif args.action == "resume":
         # After a cut of the host or of the supervisor. An OS that was stopped on purpose, or never used, rests.
         if HOME.exists() and not RESTS.exists() and not runs():

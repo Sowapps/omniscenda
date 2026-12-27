@@ -47,8 +47,9 @@ def table(folder, name):
 class Programme:
     """Where each subject belongs."""
 
-    def __init__(self, release):
-        self.rows = table(release, "placements.tsv")
+    def __init__(self, release, dossiers=None):
+        from knowledge_subjects import topics
+        self.rows = topics(table(release, "placements.tsv"), dossiers or {})
         self.places = {row["group"]: row["placement"] for row in self.rows}
         self.subjects = table(release, "subjects.tsv")
 
@@ -312,7 +313,7 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
                 if (folder / "place").exists() and begun.exists() and not json.loads(begun.read_bytes()).get("delivered"):
                     # A study begun before the meanings were asked goes on as it was commissioned. Its place still tells what is expected.
                     place_ = json.loads((folder / "place").read_bytes())
-                    row = next(row for row in table(exchange.release, "placements.tsv") if row["placement"] == place_["group"])
+                    row = next(row for row in Programme(exchange.release, catalogue.dossiers()).rows if row["placement"] == place_["group"])
                     article = dict(id=identity, title=title, expected=f"{title}, {row['domain_fr']} / {row['topic_fr']}")
                 else:
                     place_ = choose(catalogue, exchange.release, title, folder, invoke, meaning)
@@ -343,7 +344,7 @@ def choose(catalogue, release, title, folder, invoke, precision=None):
     if not precision:
         reject_published(published(catalogue), title, need)
     known, usage = catalogue.dossiers(), {}
-    found = Programme(release).place(title, invoke, usage, precision)
+    found = Programme(release, known).place(title, invoke, usage, precision)
     apart = told_apart(known, title, found["meaning"], found["forms"], invoke, usage)
     named = title
     if not subjects.bare(title)[1] and subjects.alike([title], names_of(known)):
