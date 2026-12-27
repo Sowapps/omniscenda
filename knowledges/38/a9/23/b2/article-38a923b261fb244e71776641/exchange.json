@@ -3,7 +3,7 @@
   "meaning": "La fibre optique est un support physique de transmission, en télécommunications et réseaux informatiques, constitué d'un fil de verre ou de plastique conduisant la lumière.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
+  "revision": 2,
   "group": "informatique/reseaux-informatiques",
   "alias": "fibre-optique",
   "filename": "article-38a923b261fb244e71776641.json",
@@ -14,9 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "8f91a098a395a5a2d1c7580272c80fa84314ed70bbae8beded5ee4c10d4a5fc0",
-    "layout.json": "50f811ef1befe3d324e9789a0e2ca71773b26d6bd68f68d45e488421283a614b",
+    "history.json": "a8e6d2ea4a3c24211d2274ba8ba72f0dd93f90331709ec3b6ec454e0e7bcf172",
+    "layout.json": "4b6d775a228bea8967203d0bbdb29dc7552c25758f1bfe58b05ba861cb0a135f",
     "links.json": "8f9eae300894a0cd3b7080607cc056c1ac45e435473cedda511d879c7f1e3df8",
-    "record.json": "1161c69ea66adc59b55feece4641605158b1fee0a32422b7e1aeea9d85b1e5d9"
+    "record.json": "653ab716a575eba98789c01d12d82bc41f880e5373759ca438f3e036dbce4df3",
+    "revisions/1/record.json": "1161c69ea66adc59b55feece4641605158b1fee0a32422b7e1aeea9d85b1e5d9"
   }
 }
