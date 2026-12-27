@@ -1,0 +1,27 @@
+{
+  "texts": {
+    "5ee511676203414735b83cde919af28e405d66144d4a979a5452f4186eb36068": [
+      [
+        185,
+        193,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "9cb250c78004b0b2a12af8d8d66a61eaeaf27bae05e83fba77d6ac7338026292": [
+      [
+        1989,
+        1994,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Wi-Fi",
+    "proper": true,
+    "forms": [
+      "Wi-Fi",
+      "wifi"
+    ]
+  }
+}
