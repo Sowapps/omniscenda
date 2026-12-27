@@ -94,6 +94,27 @@ export async function render(ui) {
       }}, label);
   }
 
+  /** The title is taken, and the reader wants a homonym. A few words tell OS which subject to write about. */
+  function another(title, done, at) {
+    const words = el("input", {name:"meaning", required:true, minlength:3, maxlength:240});
+    return el("form", {onsubmit:async event => {
+      event.preventDefault();
+      const button = event.submitter;
+      if (button) button.disabled = true;
+      try {
+        await api("K02", {title, meaning:words.value, at:at()});
+        done();
+        await refresh();
+        notice(t("Demande enregistrée. La page peut être fermée.", "Request saved. You can close this page."));
+      } catch (error) {
+        if (button) button.disabled = false;
+        if (error.status === 409) notice(why(error.message), true);
+        else report(error);
+      }
+    }}, el("label", {}, t("Ou un autre sujet du même nom, en quelques mots", "Or another subject with this name, in a few words"), words),
+    el("button", {type:"submit", class:"secondary"}, t("Demander cet autre sujet", "Ask for this other subject")));
+  }
+
   function form() {
     const names = el("textarea", {name:"titles", required:true, rows:3, maxlength:4800});
     const when = el("input", {name:"at", type:"datetime-local"});
@@ -103,7 +124,7 @@ export async function render(ui) {
     const start = () => when.value ? Math.floor(new Date(when.value).getTime() / 1000) : undefined;
     const plain = title => title.normalize("NFKC").replaceAll("’", "'").toLowerCase().trim().replace(/\s+/g, " ");
     names.addEventListener("input", () => offer.replaceChildren());
-    return el("form", {onsubmit:async event => {
+    return [el("form", {onsubmit:async event => {
       event.preventDefault();
       submit.disabled = true;
       offer.replaceChildren();
@@ -119,7 +140,10 @@ export async function render(ui) {
           offer.append(el("p", {}, why(error.message)), completeButton(title, {at:start, done:() => {
             names.value = entered().filter(line => plain(line) !== plain(title)).join("\n");
             offer.replaceChildren();
-          }}));
+          }}), another(title, () => {
+            names.value = entered().filter(line => plain(line) !== plain(title)).join("\n");
+            offer.replaceChildren();
+          }, start));
         } else if (error.status === 409) notice(why(error.message), true);
         else report(error);
       } finally {
@@ -128,7 +152,7 @@ export async function render(ui) {
     }},
     el("h2", {}, t("Demander des connaissances", "Ask for knowledges")),
     el("label", {}, t("Titres, un par ligne", "Titles, one per line"), names),
-    el("label", {}, t("Heure de départ, vide pour maintenant", "Start time, empty for now"), when), submit, offer);
+    el("label", {}, t("Heure de départ, vide pour maintenant", "Start time, empty for now"), when), submit), offer];
   }
 
   /** The meanings that a title can have. One of them, or a few words, starts the writing. */
@@ -215,7 +239,7 @@ export async function render(ui) {
         el("summary", {}, t(`Voir les autres fiches (${marks.length - 6})`, `Show more (${marks.length - 6})`)), markList(marks.slice(6)))] : [])] : []));
   }
   root.append(status);
-  if (can("K02")) root.append(form());
+  if (can("K02")) root.append(...form());
   root.append(marked, list, trade);
   await refresh();
   setInterval(() => document.hidden || refresh().catch(() => {}), 15000);

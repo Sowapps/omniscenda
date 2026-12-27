@@ -1,6 +1,6 @@
 """Ask OS on the forge for knowledges, and see what it does. OS writes, reads, publishes, links and sends by itself.
 
-python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
+python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
 `ask` adds titles to the queue of OS and starts it when it rests. `complete` asks for more text in published ones. `choose` tells OS which
 subject a title means: `status` shows the request and its numbered meanings. `start` changes nothing when OS already runs.
 `stop` cuts the writings where they stand. They go on at the next start.
@@ -110,14 +110,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume"))
     parser.add_argument("titles", nargs="*")
+    parser.add_argument("--meaning", help="Which subject one asked title means, when another one bears it")
     args = parser.parse_args()
     if bool(args.titles) != (args.action in ("ask", "complete", "choose")) or args.action == "choose" and len(args.titles) != 2:
         parser.error("ask and complete need titles, choose needs a request and an answer, the others take nothing")
+    if args.meaning and (args.action != "ask" or len(args.titles) != 1):
+        parser.error("--meaning goes with one asked title")
     os.umask(0o077)
     if args.action == "ask":
         prepared()
         for first in range(0, len(args.titles), 24):
-            print("asked", ", ".join(row["title"] for row in call("K02", titles=args.titles[first:first + 24])["items"]))
+            print("asked", ", ".join(row["title"] for row in call("K02", titles=args.titles[first:first + 24], **(dict(meaning=args.meaning) if args.meaning else {}))["items"]))
         print(start())
     elif args.action == "complete":
         for title in args.titles:

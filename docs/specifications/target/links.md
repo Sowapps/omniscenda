@@ -29,7 +29,7 @@ The [current completion contract](../current/exchange.md#completing-a-published-
 ## OS alone on the forge
 
 - The service writes, sends and receives without the supervisor. After a cut it goes on with its queue. The supervisor only asks for titles and reads the queue.
-- It adds one writing at a time while the load, the memory and the quota allow it, and adds none once the host slows down. One writing always remains possible on a calm host. No fixed number is a setting.
+- It adds one writing at a time while the load, the memory and the quota allow it, and adds none once the host slows down. One writing always remains possible on a host that is not saturated. No fixed number is a setting.
 - Half of the processors stay with the other projects of the host. [Homonyms](homonyms.md) have each their knowledge.
 - The same subject asked under two names never gives two knowledges, even when both are published at the same moment. The end of one writing never reaches another one, even in its first instant or while both close.
 

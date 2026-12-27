@@ -232,8 +232,9 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     else:
         reject_published(published(catalogue), entry["article"]["title"], need)
     assets, image_tokens, subject_tokens = None, 0, 0
-    if base is None and meaning:
+    if meaning:
         subject_tokens = checked(folder, entry["article"], meaning, invoke)
+    if base is None and meaning:
         usage = {}
         # Another subject with this name can have been published during the writing.
         apart = [*apart, *told_apart(known, entry["article"]["title"], meaning, forms, invoke, usage, apart)]

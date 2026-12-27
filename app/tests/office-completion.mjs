@@ -81,6 +81,7 @@ try {
     if (process.env.OS_COMPLETION_CAPTURES) {
       await page.screenshot({path:join(process.env.OS_COMPLETION_CAPTURES, mobile ? "phone.png" : "desktop.png"), fullPage:true});
     }
+    assert.equal(await page.getByLabel("Ou un autre sujet du même nom, en quelques mots").count(), 1);
     await offer.click();
     await page.getByRole("status").getByText("Demande de complément enregistrée.").waitFor();
     assert.deepEqual(posted[1], {title:"DTD", complete:true});

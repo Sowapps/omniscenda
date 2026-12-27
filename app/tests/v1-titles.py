@@ -420,7 +420,7 @@ class Titles(unittest.TestCase):
             return dict(article="a", seconds=1, tokens=1)
 
         self.call("K02", FOUNDER, titles=["Levure", "Enzyme", "Virus", "Gène"])
-        service = self.service(acquire=acquire, clock=lambda: clock[0], room=lambda running, windows: room[0])
+        service = self.service(acquire=acquire, clock=lambda: clock[0], room=lambda running, windows: room[0] if running else None)
         try:
             service.step_writes()
             service.step_writes()
@@ -516,9 +516,10 @@ class Titles(unittest.TestCase):
                 self.assertIn("free", host_room.refusal(1, {}))
             with patch.object(host_room.os, "getloadavg", lambda: (2.1, 0, 0)):
                 self.assertIn("load", host_room.refusal(1, {}))  # Half of the host stays with the others.
+                self.assertIsNone(host_room.refusal(0))
         with patch.object(host_room.os, "getloadavg", lambda: (48.0, 0, 0)):
             self.assertIn("load", host_room.refusal(1, {}))
-            self.assertIsNone(host_room.refusal(0))
+            self.assertIn("load", host_room.refusal(0))  # Not even the first one on a saturated host.
 
     def test_links_are_looked_for_after_the_deliveries_and_wait_without_harm(self):
         clock, answers = [time.time()], [dict(left=3), dict(left=0)]

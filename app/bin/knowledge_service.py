@@ -309,10 +309,9 @@ class Service:
                 del self.working[key]
         self.pulse()
         now = self.clock()
-        if self.working:
-            reason = "the last one has just begun" if now - self.launched < SETTLE else self.room(len(self.working), self.model.get("windows"))
-            if reason:
-                return False
+        reason = "the last one has just begun" if self.working and now - self.launched < SETTLE else self.room(len(self.working), self.model.get("windows"))
+        if reason:
+            return False
         row = self.take()
         if isinstance(row, bool):
             return row

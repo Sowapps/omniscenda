@@ -10,11 +10,13 @@ When nothing decides, the request takes the status `choice`. It holds its title,
 
 ## The writing
 
-The sentence is bound to the study before its first draft, like the clinical rules. The author receives it. Rule R11 asks each reader whether the text treats it. Before the publication, a separate question compares the finished text with the sentence. Two opinions are needed to refuse. The refused text stays in its study, unpublished, and the reason names the subject that it treats. The sentence is stored in `meaning`, a field of `exchange.json`, and in `meanings.json` of an edition. A study begun before this rule is compared with its place in the programme.
+The sentence is bound to the study before its first draft, like the clinical rules. The author receives it. Rule R11 asks each reader whether the text treats it. Before the publication, a separate question compares the finished text with the sentence. Two opinions are needed to refuse. A completion of a knowledge that states its subject is compared too. The refused text stays in its study, unpublished, and the reason names the subject that it treats. The sentence is stored in `meaning`, a field of `exchange.json`, and in `meanings.json` of an edition. A study begun before this rule is compared with its place in the programme.
 
 ## Two subjects with one name
 
-Published knowledges that bear the title, or one of the other names of the subject, are compared by a model before any writing and again before the publication. A doubt counts as the same subject. Another subject gives a new knowledge, with the qualifier in its title when the name itself is taken. A knowledge published between the last comparison and the publication sends the accepted text back for one more comparison, out of the lock. The former rule refused every second title inside one domain.
+Published knowledges that bear the title, or one of the other names of the subject, are compared by a model before any writing and again before the publication. A doubt counts as the same subject. Another subject gives a new knowledge, with the qualifier in its title when the name itself is taken. A knowledge published between the last comparison and the publication sends the accepted text back for one more comparison, out of the lock. The former rule refused every second title inside one domain. When a typed title is taken, the page offers to complete the knowledge or to name another subject, and `ask --meaning` does the same on the forge.
+
+Between two instances no model is asked. When each title is one of the names of the other knowledge, the two are one subject under two names: the received one stays, the other is set aside with its text, like two equal titles.
 
 ## The published knowledges
 

@@ -53,7 +53,7 @@ In the [container definition](../../../docker/compose.yaml) both processes belon
 
 ## Several writings, chosen by OS
 
-[The service](../../../app/bin/knowledge_service.py) follows each writing apart. One always begins when a title waits. Another one joins it after a minute if [the host and the quota](../../../app/bin/host_room.py) allow it: a load under half of the processors, 900 MiB free, a disk that holds nobody up more than a quarter of the time, and 5 percent of the shortest quota window for each writing at work. No setting holds a number. A stop or a cut closes one writing with everything that it started and leaves the others. The sign of life counts the writings at work.
+[The service](../../../app/bin/knowledge_service.py) follows each writing apart. One begins when a title waits, unless the load reaches the number of processors. Another one joins it after a minute if [the host and the quota](../../../app/bin/host_room.py) allow it: a load under half of the processors, 900 MiB free, a disk that holds nobody up more than a quarter of the time, and 5 percent of the shortest quota window for each writing at work. No setting holds a number. A stop or a cut closes one writing with everything that it started and leaves the others. The sign of life counts the writings at work.
 
 A title also receives its other names. They are published with it and compared with the names of the published knowledges before the writing, and again at the acceptance, so that one subject asked under two names gives one knowledge even when both are written together.
 

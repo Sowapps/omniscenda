@@ -43,10 +43,11 @@ def processors():
 
 
 def refusal(running, windows=None):
-    """Why no other writing should start beside those at work, or None. The first one never waits for a perfect host."""
+    """Why no other writing should start beside those at work, or None. The first one only waits for a host that is not saturated."""
+    load, cores = os.getloadavg()[0], processors()
     if not running:
-        return None
-    load, cores, free, disk = os.getloadavg()[0], processors(), memory(), waiting()
+        return f"load {load:.1f} for {cores:.0f} processors" if load >= cores else None
+    free, disk = memory(), waiting()
     if load >= cores * SHARE:
         return f"load {load:.1f} for {cores:.0f} processors"
     if free < MEMORY:

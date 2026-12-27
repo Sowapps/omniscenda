@@ -180,6 +180,13 @@ def unpack(identity, files):
         raise Refused(f"invalid knowledge ({type(error).__name__}: {str(error)[:120]})") from None
 
 
+def reciprocal(one, other):
+    """Each title is one of the names of the other knowledge: one subject written twice. Two homonyms share a name, never both titles."""
+    def names(d):
+        return {plain(name) for name in [d.title, *d.links.get("names", {}).get("forms", [])]}
+    return plain(one.title) in names(other) and plain(other.title) in names(one)
+
+
 def same(one, other):
     return one.files == other.files
 
@@ -603,6 +610,8 @@ class Exchange:
                 conflicts.append((mine, other, "corrected on both sides"))
             elif twin and twin != key:
                 conflicts.append((mine, theirs[twin], "the same title was created on both sides"))
+            elif not other and not mine.withdrawn and (twin := next((k for k, d in theirs.items() if not d.withdrawn and reciprocal(mine, d)), None)):
+                conflicts.append((mine, theirs[twin], "the same subject was created under two names"))
             else:
                 ours.append(mine)
         for mine, other, reason in conflicts:

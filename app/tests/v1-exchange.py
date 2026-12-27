@@ -425,6 +425,25 @@ class ExchangeTests(unittest.TestCase):
             self.operation(instance.receive)
             self.assert_reading(instance, self.base | {1: forge_row})
 
+    def test_one_subject_under_two_names_stays_one_and_two_homonyms_stay_two(self):
+        self.connect()
+
+        def named(instance, number, title, forms):
+            dossier = exchange.linked(packed(number, entry(number, title=title), instance.origin), dict(names=dict(title=title, forms=forms)))
+            self.operation(instance.accept, dossier)
+            return dossier
+
+        named(self.forge, 4, "Domain Name System", ["DNS"])
+        named(self.forge, 5, "Overseas department", ["DOM"])
+        twin = named(self.production, 6, "DNS", ["Domain Name System"])
+        named(self.production, 7, "DOM (web)", ["DOM", "Document Object Model"])
+        self.assertEqual(2, self.operation(self.forge.send))
+        self.assertEqual(1, self.operation(self.production.send))
+        self.assert_conflict(self.production, twin, identity(4), "same subject")
+        shown = exchange.Catalogue(self.production.current()).entries.keys()
+        self.assertTrue({identity(4), identity(5), identity(7)} <= shown)
+        self.assertNotIn(identity(6), shown)
+
     def test_same_title_created_with_distinct_identities(self):
         self.connect()
         first_row = entry(4, title="Shared title", text="Forge text")
