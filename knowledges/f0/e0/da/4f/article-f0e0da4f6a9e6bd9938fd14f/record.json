@@ -1,0 +1,254 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f0e0da4f6a9e6bd9938fd14f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un cookie HTTP est une donnée, souvent un identifiant, qu'un site web fait enregistrer par le navigateur de l'internaute et que celui-ci renvoie ensuite avec ses requêtes. HTTP est le protocole par lequel navigateurs et serveurs échangent les pages du Web. Grâce au cookie, un site peut garder la mémoire d'un visiteur d'une page à l'autre, par exemple pour maintenir une session ouverte. Apparu en 1994 dans le navigateur de Netscape, le mécanisme sert aussi à suivre les internautes d'un site à l'autre à des fins publicitaires. Ce second usage explique les restrictions adoptées par certains navigateurs et les demandes de consentement affichées par de nombreux sites.",
+  "leadRefs": [
+    "source-5e7cb3b5ff3d3034a9665b15",
+    "source-b684cf40f170012f8d493b1e",
+    "source-88814de665e7ff6ffdf6689a"
+  ],
+  "policy": {
+    "attribution": "Cookie HTTP",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un aller-retour entre serveur et navigateur",
+      "refs": [
+        "source-5e7cb3b5ff3d3034a9665b15",
+        "source-b684cf40f170012f8d493b1e",
+        "source-843626e20a552074d114e1e5",
+        "source-88814de665e7ff6ffdf6689a",
+        "source-ffcc2b4f698bcc7a36764333"
+      ],
+      "text": "Lorsqu'un navigateur demande une page ou une image, le serveur qui répond peut lui faire enregistrer un cookie, c'est-à-dire un nom associé à une valeur, comme « id=123 ». Lors d'une requête ultérieure vers ce même serveur, le navigateur joint la valeur conservée. Le serveur peut alors rattacher les deux visites au même navigateur, sans connaître pour autant l'identité de la personne. Un programme exécuté dans la page, appelé script, peut lui aussi créer un cookie.\n\nOn distingue deux situations. Le cookie est dit interne, ou « first-party », lorsqu'il est rattaché au site que l'internaute consulte. Il est dit tiers lorsqu'il est rattaché à un autre site, dont un contenu, par exemple une publicité, est intégré à la page. Cette distinction dépend donc du contexte de la visite et non de la nature du fichier.\n\nUn cookie peut survivre à la visite et recevoir une échéance, que certains navigateurs raccourcissent : WebKit, le moteur du navigateur Safari, a ainsi annoncé en février 2019 un plafond de sept jours pour les cookies créés du côté du navigateur. Les travaux cités ici ne permettent pas d'indiquer une taille ou un nombre maximal de cookies valable pour tous les navigateurs."
+    },
+    {
+      "heading": "Des usages multiples",
+      "refs": [
+        "source-88814de665e7ff6ffdf6689a",
+        "source-b684cf40f170012f8d493b1e",
+        "source-7e4aa16fb135acc5c8a68dc8",
+        "source-843626e20a552074d114e1e5"
+      ],
+      "text": "Le cookie sert d'abord à assurer une continuité entre des pages demandées séparément. Il peut maintenir la session d'un utilisateur connecté ou conserver des informations de connexion, ce qui évite de saisir de nouveau son nom et son mot de passe à chaque visite. Des recommandations publiées en 2000 déconseillaient toutefois, dans certaines circonstances, d'y stocker ce type d'information.\n\nD'autres emplois concernent la mesure et la publicité : compter les affichages d'une annonce, établir des statistiques de fréquentation ou présenter à un internaute des produits qu'il a déjà consultés. Cette dernière pratique s'appelle le reciblage publicitaire.\n\nCes fonctions ne se séparent pas toujours facilement. Selon les auteurs de CookieGraph, un outil de détection décrit dans un article diffusé sur arXiv, bloquer tous les cookies internes n'est pas praticable, car certains sont nécessaires au fonctionnement des sites. Dans leurs essais, un tel blocage provoquait des dysfonctionnements majeurs sur 32 % des sites dotés d'une connexion unique, système qui permet d'utiliser un même compte sur plusieurs services."
+    },
+    {
+      "heading": "De Netscape aux premières normes",
+      "refs": [
+        "source-b684cf40f170012f8d493b1e",
+        "source-6e3313a45dc69ab88e02c6e3",
+        "source-8fc0b3d2eef62636f9695e62"
+      ],
+      "text": "L'histoire des débuts est racontée par David Kristol, coauteur des premières normes, dans un article déposé sur arXiv. Selon lui, la première version publique du navigateur Netscape Navigator, en septembre 1994, gérait déjà les cookies, ajoutés à la demande d'un client de l'entreprise. Lou Montulli, de Netscape, rédigea la spécification d'origine et choisit le nom. En informatique, l'expression « magic cookie » désignait déjà un identifiant opaque que des logiciels se transmettent.\n\nLes discussions en vue d'une norme commencèrent en avril 1995. L'IETF, l'organisme qui élabore les normes techniques d'Internet, publia un premier texte, la RFC 2109, en février 1997. Des incompatibilités entre les navigateurs de Netscape et de Microsoft imposèrent une révision, parue en octobre 2000 sous le nom de RFC 2965.\n\nLe désaccord portait aussi sur la vie privée. La RFC 2109 demandait que les cookies tiers soient désactivés par défaut. Les réseaux publicitaires y virent une menace pour leur activité. Netscape proposa bien un réglage pour refuser ces cookies, mais continua de les accepter par défaut. Ce récit est celui d'un participant qui défendait la norme. Il s'arrête au début des années 2000.\n\nLa RFC 2965 a depuis été rendue obsolète par la RFC 6265, publiée en avril 2011. Selon ce nouveau texte, les descriptions précédentes, dont celle de Netscape, ne correspondaient pas à la manière dont les cookies sont réellement utilisés sur Internet. Les sources citées ici ne permettent pas de dire si une norme plus récente a remplacé à son tour la RFC 6265."
+    },
+    {
+      "heading": "Le pistage par les cookies tiers",
+      "refs": [
+        "source-b684cf40f170012f8d493b1e",
+        "source-6e3313a45dc69ab88e02c6e3",
+        "source-88814de665e7ff6ffdf6689a",
+        "source-843626e20a552074d114e1e5"
+      ],
+      "text": "Le pistage repose sur la présence d'un même acteur dans de nombreuses pages. Supposons qu'une régie publicitaire fournisse des annonces à plusieurs sites. Chaque fois que l'un d'eux s'affiche, le navigateur demande l'annonce à la régie et lui renvoie son cookie. Dans la description que David Kristol donnait de ce mécanisme en 2001, la requête indiquait normalement aussi l'adresse de la page consultée. En rapprochant ces requêtes, la régie peut reconstituer une liste de sites visités par un même navigateur, puis en déduire des centres d'intérêt. Elle n'a pas besoin de connaître le nom de l'internaute, mais le profil obtenu peut être partagé ou vendu.\n\nLes cookies tiers ont aussi des usages que la documentation MDN, destinée aux développeurs web, juge légitimes, comme le partage d'informations de profil entre des sites liés. Les bloquer peut empêcher certains éléments intégrés, tels que des modules de réseaux sociaux, de fonctionner comme prévu.\n\nLe suivi peut également passer par des cookies internes. Un script fourni par un tiers, mais exécuté dans la page visitée, peut y créer un cookie puis transmettre son identifiant à d'autres serveurs. Le blocage des seuls cookies tiers n'empêche pas cette pratique."
+    },
+    {
+      "heading": "Protéger le contenu des cookies",
+      "refs": [
+        "source-88814de665e7ff6ffdf6689a",
+        "source-7e4aa16fb135acc5c8a68dc8"
+      ],
+      "text": "Un cookie de session volé peut permettre à un tiers de se faire passer pour l'utilisateur. Les sites disposent donc de réglages, appelés attributs, que décrit la documentation MDN.\n\nL'attribut Secure réserve l'envoi du cookie aux connexions chiffrées, dites HTTPS, hormis une exception prévue pour les essais sur l'ordinateur local. Il complique l'interception, mais ne protège pas contre une personne qui a accès au disque de l'appareil. L'attribut HttpOnly rend le cookie illisible pour les scripts de la page. Il limite ainsi les effets d'attaques par injection de code malveillant dans un site.\n\nL'attribut SameSite permet au serveur de préciser si le cookie accompagne les requêtes provenant d'un autre site. Il offre une certaine protection contre les requêtes falsifiées, par lesquelles un site malveillant fait agir le navigateur à l'insu de l'utilisateur. Sa valeur None autorise l'envoi dans ce contexte, à condition que l'attribut Secure soit aussi présent.\n\nCes attributs réduisent des risques précis. Ils sont choisis par le site et ne remplacent ni les réglages du navigateur ni le consentement de l'internaute."
+    },
+    {
+      "heading": "Des navigateurs aux choix différents",
+      "refs": [
+        "source-ffcc2b4f698bcc7a36764333",
+        "source-aa6e77812d4f8a49a5873739"
+      ],
+      "text": "Safari restreint les cookies tiers depuis 2017 au moyen d'un dispositif de prévention du pistage. Son équipe de développement a ensuite annoncé leur blocage complet par défaut. Elle présentait Safari comme le premier navigateur grand public à aller aussi loin, tout en reconnaissant que le navigateur Tor l'avait précédé et que Brave s'en approchait. Un site tiers peut néanmoins demander l'accès à ses cookies par une fonction spéciale, soumise au contrôle de l'utilisateur.\n\nLa même annonce rapportait que Chrome, le navigateur de Google, comptait appliquer un blocage comparable d'ici à 2022. Google a finalement choisi une autre voie. Dans un billet du site Privacy Sandbox, l'entreprise indique que Chrome conserve son approche, qui laisse à l'utilisateur le choix concernant les cookies tiers. Elle y annonce aussi l'abandon de plusieurs techniques publicitaires conçues dans le cadre de ce projet, en invoquant notamment leur faible adoption.\n\nGoogle maintient en revanche CHIPS, une technique destinée à améliorer la confidentialité des cookies. Ces positions sont celles des éditeurs eux-mêmes, et les réglages peuvent changer d'une version à l'autre."
+    },
+    {
+      "heading": "Le consentement en Europe et en France",
+      "refs": [
+        "source-5e7cb3b5ff3d3034a9665b15",
+        "source-7e4aa16fb135acc5c8a68dc8"
+      ],
+      "text": "Dans l'Union européenne, la directive dite ePrivacy exige un accord préalable pour enregistrer ou lire des informations non essentielles sur l'appareil d'un utilisateur. Le règlement général sur la protection des données, ou RGPD, a renforcé les critères d'un consentement valable. Les bannières affichées à l'ouverture des sites servent à informer les visiteurs et à recueillir cet accord.\n\nEn France, la règle figure à l'article 82 de la loi Informatique et Libertés. La Commission nationale de l'informatique et des libertés (CNIL), l'autorité chargée de la protection des données, en précise l'application. Tous les cookies ne sont pas soumis au consentement : ceux qui sont strictement nécessaires à un service expressément demandé par l'internaute en sont dispensés. Certaines mesures d'audience peuvent l'être aussi, sous conditions. Le reciblage publicitaire, lui, exige toujours un accord préalable.\n\nSelon la CNIL, refuser doit être aussi facile qu'accepter. L'internaute doit connaître les finalités des cookies et pouvoir retirer son accord à tout moment. Quant aux « cookie walls », qui bloquent l'accès au service en cas de refus, la CNIL indique apprécier leur légalité au cas par cas, en examinant notamment s'il existe une solution de remplacement satisfaisante. Ces règles ne valent pas pour le monde entier."
+    },
+    {
+      "heading": "Ce que montrent les mesures",
+      "refs": [
+        "source-48efe3b00587826aad138d23",
+        "source-843626e20a552074d114e1e5",
+        "source-5e7cb3b5ff3d3034a9665b15"
+      ],
+      "text": "Des chercheurs évaluent l'emploi des cookies en faisant visiter des sites par des navigateurs automatisés. Leurs résultats dépendent fortement de la méthode. Une étude de 10 000 sites, diffusée sur arXiv en 2020, a relevé environ 36 % de cookies supplémentaires en explorant aussi les pages intérieures. Se limiter aux pages d'accueil sous-estime donc le phénomène.\n\nL'étude CookieGraph, diffusée pour la première fois sur arXiv en 2022, porte sur un échantillon de 20 % du premier million de sites. Elle a repéré des cookies internes de pistage sur 89,86 % des sites examinés. Parmi ces cookies, 96,61 % avaient été créés par des scripts de tiers. Le classement est toutefois effectué par un programme d'apprentissage automatique, dont l'exactitude annoncée est de 90,18 %.\n\nUne autre étude, diffusée sur arXiv en 2025, a examiné plus de vingt mille domaines. Son navigateur acceptait les cookies sur une première moitié des sites, puis visitait la seconde. Environ 50 % des sites de cette seconde partie ont provoqué l'envoi à des pisteurs d'au moins un cookie déjà enregistré, avant toute réponse à leur propre bannière. Seuls les sites offrant une possibilité de refus étaient retenus à cette étape. Les auteurs précisent que le dépôt de cookies de pistage sans accord explicite ne constitue pas nécessairement une infraction.\n\nCes proportions ne se comparent pas directement, car les études ne mesurent ni les mêmes cookies ni les mêmes sites. Les années indiquées sont celles de la diffusion des articles, non celles de la collecte des données. Ces résultats ne décrivent donc pas forcément l'état actuel du Web."
+    }
+  ],
+  "slug": "article-f0e0da4f6a9e6bd9938fd14f",
+  "sources": [
+    {
+      "edition": "web-7b17685e2be73c6f · 2026-12-27 · 6bdaf021cb8f3c71a1090782013e802ca80789c8a114e48d623bc180a7c9c9f1",
+      "id": "source-5e7cb3b5ff3d3034a9665b15",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2506.11947",
+      "policy": {
+        "attribution": "[2506.11947] Intractable Cookie Crumbs: Unveiling the Nexus of Stateful Banner Interaction and Tracking Cookies · web-7b17685e2be73c6f · 2026-12-27 · 6bdaf021cb8f3c71a1090782013e802ca80789c8a114e48d623bc180a7c9c9f1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2506.11947] Intractable Cookie Crumbs: Unveiling the Nexus of Stateful Banner Interaction and Tracking Cookies · web-7b17685e2be73c6f · 2026-12-27 · 6bdaf021cb8f3c71a1090782013e802ca80789c8a114e48d623bc180a7c9c9f1",
+      "url": ""
+    },
+    {
+      "edition": "web-ad4c43ac3e39de27 · 2026-12-27 · e01e409d757d1dbd233061117822d7bb92639f78040185e64b8cf629fc878539",
+      "id": "source-b684cf40f170012f8d493b1e",
+      "locator": "https://ar5iv.arxiv.org/html/cs/0105018",
+      "policy": {
+        "attribution": "[cs/0105018] HTTP Cookies: Standards, Privacy, and Politics · web-ad4c43ac3e39de27 · 2026-12-27 · e01e409d757d1dbd233061117822d7bb92639f78040185e64b8cf629fc878539",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[cs/0105018] HTTP Cookies: Standards, Privacy, and Politics · web-ad4c43ac3e39de27 · 2026-12-27 · e01e409d757d1dbd233061117822d7bb92639f78040185e64b8cf629fc878539",
+      "url": ""
+    },
+    {
+      "edition": "web-dc531f7a017c2c77 · 2026-12-27 · 94df3522c828320a5aaa1ef08e5aab42dabe78560b80a3ceb5f0fd86a1495a03",
+      "id": "source-88814de665e7ff6ffdf6689a",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "policy": {
+        "attribution": "Using HTTP cookies - HTTP | MDN · web-dc531f7a017c2c77 · 2026-12-27 · 94df3522c828320a5aaa1ef08e5aab42dabe78560b80a3ceb5f0fd86a1495a03",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Using HTTP cookies - HTTP | MDN · web-dc531f7a017c2c77 · 2026-12-27 · 94df3522c828320a5aaa1ef08e5aab42dabe78560b80a3ceb5f0fd86a1495a03",
+      "url": ""
+    },
+    {
+      "edition": "web-68e242a94438df13 · 2026-12-27 · 79f682f6c914cfcb6598e97cc53e1d512656ff52afe5997c53aa87d86fbbb235",
+      "id": "source-843626e20a552074d114e1e5",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2208.12370",
+      "policy": {
+        "attribution": "[2208.12370] CookieGraph: Understanding and Detecting First-Party Tracking Cookies · web-68e242a94438df13 · 2026-12-27 · 79f682f6c914cfcb6598e97cc53e1d512656ff52afe5997c53aa87d86fbbb235",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2208.12370] CookieGraph: Understanding and Detecting First-Party Tracking Cookies · web-68e242a94438df13 · 2026-12-27 · 79f682f6c914cfcb6598e97cc53e1d512656ff52afe5997c53aa87d86fbbb235",
+      "url": ""
+    },
+    {
+      "edition": "web-4512566a43d1dc38 · 2026-12-27 · 5600b0032f463b5fe1a0611a666f0c1572eac7bfdb8ce0d143278e37a04465d3",
+      "id": "source-ffcc2b4f698bcc7a36764333",
+      "locator": "https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/",
+      "policy": {
+        "attribution": "Full Third-Party Cookie Blocking and More | WebKit · web-4512566a43d1dc38 · 2026-12-27 · 5600b0032f463b5fe1a0611a666f0c1572eac7bfdb8ce0d143278e37a04465d3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Full Third-Party Cookie Blocking and More | WebKit · web-4512566a43d1dc38 · 2026-12-27 · 5600b0032f463b5fe1a0611a666f0c1572eac7bfdb8ce0d143278e37a04465d3",
+      "url": ""
+    },
+    {
+      "edition": "web-3da553150c5f4c71 · 2026-12-27 · 5495d7b912ea33683644499d250c101fdbb43e4b0d75a051335a2f683c37767b",
+      "id": "source-7e4aa16fb135acc5c8a68dc8",
+      "locator": "https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/FAQ",
+      "policy": {
+        "attribution": "Questions-réponses sur les lignes directrices modificatives et la recommandation « cookies et autres traceurs » de la CNIL | CNIL · web-3da553150c5f4c71 · 2026-12-27 · 5495d7b912ea33683644499d250c101fdbb43e4b0d75a051335a2f683c37767b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Questions-réponses sur les lignes directrices modificatives et la recommandation « cookies et autres traceurs » de la CNIL | CNIL · web-3da553150c5f4c71 · 2026-12-27 · 5495d7b912ea33683644499d250c101fdbb43e4b0d75a051335a2f683c37767b",
+      "url": ""
+    },
+    {
+      "edition": "web-881c1603d49e9809 · 2026-12-27 · f7107ab8c09615509f57dfe1d68ee0f047082f6f35e6556ad8a422724af62405",
+      "id": "source-6e3313a45dc69ab88e02c6e3",
+      "locator": "https://httpwg.org/specs/rfc6265.html",
+      "policy": {
+        "attribution": "RFC 6265 - HTTP State Management Mechanism · web-881c1603d49e9809 · 2026-12-27 · f7107ab8c09615509f57dfe1d68ee0f047082f6f35e6556ad8a422724af62405",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 6265 - HTTP State Management Mechanism · web-881c1603d49e9809 · 2026-12-27 · f7107ab8c09615509f57dfe1d68ee0f047082f6f35e6556ad8a422724af62405",
+      "url": ""
+    },
+    {
+      "edition": "web-49b38c021fe0f58b · 2026-12-27 · db35ac55c2b3e73d424c97ea753ff7dc9018658a8cb7099442dff7fb935ec0ff",
+      "id": "source-8fc0b3d2eef62636f9695e62",
+      "locator": "https://en.wikipedia.org/wiki/HTTP_cookie",
+      "policy": {
+        "attribution": "HTTP cookie - Wikipedia · web-49b38c021fe0f58b · 2026-12-27 · db35ac55c2b3e73d424c97ea753ff7dc9018658a8cb7099442dff7fb935ec0ff",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTTP cookie - Wikipedia · web-49b38c021fe0f58b · 2026-12-27 · db35ac55c2b3e73d424c97ea753ff7dc9018658a8cb7099442dff7fb935ec0ff",
+      "url": ""
+    },
+    {
+      "edition": "web-daf45c1f2fb77eb5 · 2026-12-27 · cbe2766b721d3484e0f82977cc000f9ead9db936659ed9d8c3c88e52397c599f",
+      "id": "source-aa6e77812d4f8a49a5873739",
+      "locator": "https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies",
+      "policy": {
+        "attribution": "Update on Plans for Privacy Sandbox Technologies · web-daf45c1f2fb77eb5 · 2026-12-27 · cbe2766b721d3484e0f82977cc000f9ead9db936659ed9d8c3c88e52397c599f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Update on Plans for Privacy Sandbox Technologies · web-daf45c1f2fb77eb5 · 2026-12-27 · cbe2766b721d3484e0f82977cc000f9ead9db936659ed9d8c3c88e52397c599f",
+      "url": ""
+    },
+    {
+      "edition": "web-105e21d1d85142e9 · 2026-12-27 · d439c6c9ce2c6d785dcfe736a5d5081af932152e7e4ade2d3071663ffd44bd77",
+      "id": "source-48efe3b00587826aad138d23",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2001.10248",
+      "policy": {
+        "attribution": "[2001.10248] Beyond the Front Page: Measuring Third Party Dynamics in the Field · web-105e21d1d85142e9 · 2026-12-27 · d439c6c9ce2c6d785dcfe736a5d5081af932152e7e4ade2d3071663ffd44bd77",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2001.10248] Beyond the Front Page: Measuring Third Party Dynamics in the Field · web-105e21d1d85142e9 · 2026-12-27 · d439c6c9ce2c6d785dcfe736a5d5081af932152e7e4ade2d3071663ffd44bd77",
+      "url": ""
+    }
+  ],
+  "title": "Cookie HTTP",
+  "type": "Article"
+}
