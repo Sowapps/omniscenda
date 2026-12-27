@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "e08b0d3a7a06c63adf47819163304f564b6e2a37ae86f88cc6dfa5bd840454cd": [
+      [
+        106,
+        112,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "ef747018dcc56aa667ccb74e77520631043d9e8968e10dc8689c7d9056d0ec24": [
+      [
+        689,
+        697,
+        "article-5f75ba1c43b26958d99a08c4"
+      ],
+      [
+        792,
+        799,
+        "article-c432c6591a24f5add2fa663d"
+      ]
+    ],
+    "b2526a1a9d69c055cc670907d9d4ad727abe896b6f30b4e3a84913c782e17dbf": [
+      [
+        83,
+        91,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ]
+  },
+  "refused": {
+    "ef747018dcc56aa667ccb74e77520631043d9e8968e10dc8689c7d9056d0ec24": [
+      [
+        488,
+        496,
+        "article-5f75ba1c43b26958d99a08c4"
+      ],
+      [
+        497,
+        506,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Cône",
+    "proper": false,
+    "forms": [
+      "Cône",
+      "Cônes"
+    ]
+  }
+}
