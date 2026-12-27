@@ -1,0 +1,32 @@
+{
+  "texts": {},
+  "refused": {
+    "700b6fddb778303ca22d969e2557b3f970949098b5dc2d96042df853ade84a91": [
+      [
+        195,
+        204,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "94ea0a1354853ad9090070024505b550ceb57bcb21fb81bc2acd286cc701c730": [
+      [
+        81,
+        90,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        111,
+        135,
+        "article-9d81e5d303a64048913fb6d1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Statue de la Liberté",
+    "proper": true,
+    "forms": [
+      "Statue de la Liberté",
+      "La Liberté éclairant le monde"
+    ]
+  }
+}
