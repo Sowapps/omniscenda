@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Clermont-l'Hérault est une ville et commune française du département de l'Hérault, en région Occitanie, proche du lac du Salagou.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/villes",
+  "alias": "clermont-l-herault",
+  "filename": "article-90e07880847efc3d908bcd91.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "815a102112cb2b8609a4be725f4745448f8b0788a586d9be85998e9f1a138bf6",
+    "layout.json": "0d48b10fcddc605aad04cb500ad52292b38fbe2d65d5da30ed93b23428d633cd",
+    "links.json": "1dac406b88ac575cb5a592a492db03f40303e2afb7779619896461a921c814ea",
+    "record.json": "9276fd3c517b8139898707865dc5103920bf9675ee11cbe82e5fdd463e85ba73"
+  }
+}
