@@ -352,6 +352,85 @@ class Titles(unittest.TestCase):
         threading.Timer(1.5, lambda: busy.execute("ROLLBACK")).start()
         self.assertIsNotNone(self.service().claim(self.call("K01", FOUNDER)["items"][0]["id"]))
 
+    def test_several_titles_are_written_side_by_side_as_the_host_allows(self):
+        import threading
+        clock, gate, room = [time.time()], threading.Event(), [None]
+        begun = []
+
+        def acquire(row):
+            begun.append(row["title"])
+            gate.wait(20)
+            return dict(article="a", seconds=1, tokens=1)
+
+        self.call("K02", FOUNDER, titles=["Levure", "Enzyme", "Virus", "Gène"])
+        service = self.service(acquire=acquire, clock=lambda: clock[0], room=lambda running, windows: room[0])
+        try:
+            service.step_writes()
+            service.step_writes()
+            self.assertEqual(len(service.working), 1)  # The first one has just begun, its cost is not known yet.
+            for _ in range(2):
+                clock[0] += knowledge_service.SETTLE + 1
+                service.step_writes()
+            self.assertEqual(len(service.working), 3)
+            clock[0] += knowledge_service.SETTLE + 1
+            room[0] = "load 9.0 for 4 processors"
+            service.step_writes()
+            self.assertEqual(len(service.working), 3)
+            self.assertEqual(json.loads((self.home / v1_titles.SIGN).read_text())["writing"], 3)
+        finally:
+            gate.set()
+        for thread in list(service.working.values()):
+            thread.join(10)
+        service.step_writes()  # Nobody is at work any more: the next one begins even on a busy host.
+        for thread in list(service.working.values()):
+            thread.join(10)
+        self.assertEqual(len(set(begun)), 4)
+        self.assertEqual({row["status"] for row in self.call("K01", FOUNDER)["items"]}, {"delivered"})
+
+    def test_the_end_of_one_writing_leaves_the_others_at_work(self):
+        import study_run
+        study_run.adopt()
+        first, second = (sp.Popen([sys.executable, "-c", "import time; time.sleep(60)"]) for _ in range(2))
+        study_run.OURS |= {first.pid, second.pid}
+        try:
+            study_run.OURS.discard(first.pid)
+            study_run.end(first, 1)
+            self.assertIsNotNone(first.poll())
+            self.assertIsNone(second.poll())
+        finally:
+            study_run.OURS.clear()
+            study_run.end(second, 1)
+
+    def test_the_room_follows_the_host_and_the_quota(self):
+        import host_room
+        calm = dict(getloadavg=lambda: (0.5, 0, 0))
+        with patch.multiple(host_room.os, **calm), patch.object(host_room, "memory", lambda: 5000), patch.object(host_room, "waiting", lambda: 1.0), patch.object(host_room, "processors", lambda: 4.0):
+            self.assertIsNone(host_room.refusal(0, {"300": dict(used=99)}))
+            self.assertIsNone(host_room.refusal(3, {"300": dict(used=40)}))
+            self.assertIn("quota", host_room.refusal(3, {"300": dict(used=85)}))
+            with patch.object(host_room, "waiting", lambda: 60.0):
+                self.assertIn("disk", host_room.refusal(1, {}))
+            with patch.object(host_room, "memory", lambda: 200):
+                self.assertIn("free", host_room.refusal(1, {}))
+        with patch.object(host_room.os, "getloadavg", lambda: (48.0, 0, 0)):
+            self.assertIn("load", host_room.refusal(1, {}))
+            self.assertIsNone(host_room.refusal(0))
+
+    def test_links_are_looked_for_after_the_deliveries_and_wait_without_harm(self):
+        clock, answers = [time.time()], [dict(left=3), dict(left=0)]
+        service = self.service(clock=lambda: clock[0], link=lambda: answers.pop(0))
+        service.model = dict(available=True)
+        service.exchange.current.return_value = Path("/edition/one")
+        self.assertTrue(service.step_link())
+        self.assertFalse(service.step_link())
+        self.assertEqual(answers, [])
+        self.assertFalse(service.step_link())  # The same edition is not read again.
+        service.exchange.current.return_value = Path("/edition/two")
+        service.link = unittest.mock.Mock(side_effect=exchange.Later("quota"))
+        self.assertFalse(service.step_link())
+        self.assertFalse(service.step_link())
+        service.link.assert_called_once()
+
     def test_the_writer_never_sees_the_key(self):
         seen = {}
         real = sp.Popen
@@ -547,6 +626,25 @@ class Titles(unittest.TestCase):
                 self.acquire("Sujet hors programme", invoke, trade)
             self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["tokens"], 1234 + 70)
         self.assertEqual(paid, [1])
+
+    def test_one_subject_under_two_names_gives_one_knowledge(self):
+        trade = self.trade()
+        known = {"article-" + "d" * 24: (["Domain Name System", "DNS"], "web")}
+        programme = title_acquisition.Programme(exchange.RELEASE, known)
+        self.assertEqual(programme.twin("dns", "web"), "Domain Name System")
+        self.assertEqual(programme.twin("Système de noms", "web", ["DNS"]), "Domain Name System")
+        self.assertIsNone(programme.twin("DNS (médecine)", "medecine"))
+        # Both began before either was published.
+        real, first = title_acquisition.names_of, "Sujet hors programme"
+
+        def later(dossiers):
+            return real(dossiers) | {"article-" + "e" * 24: (["Autre nom du sujet"], "eau")}
+
+        invoke = lambda prompt, *rest, **options: dict(number=1, health="no", forms=["Autre nom du sujet"])
+        with patch.object(title_acquisition, "laid_out", lambda *rest: None), patch.object(title_acquisition, "names_of", side_effect=[real({}), later({})]):
+            with self.assertRaisesRegex(Stop, "Autre nom du sujet"):
+                self.acquire(first, invoke, trade)
+        self.assertFalse((trade.repository / "HEAD").exists())  # Nothing was published.
 
     def test_a_published_title_is_refused_before_any_cost(self):
         title = next(iter(exchange.Catalogue(exchange.RELEASE).entries.values()))[1]["article"]["title"]

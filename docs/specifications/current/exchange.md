@@ -42,3 +42,13 @@ Tests: `app/tests/v1-titles.py` for the schedule and the service, `app/tests/v1-
 `python3 -IB bin/knowledge_exchange.py start`, `receive`, `send`, `build` and `status` run from the application folder. Exit 1 means that nothing changed, with the reason.
 
 In the [container definition](../../../docker/compose.yaml) both processes belong to one profile, off by default. The key is a secret of the first and the login a volume of the second. The site has neither. The start of the site runs `build` beside it, without waiting, so that the knowledges of a new release join those already received.
+
+## Several writings, chosen by OS
+
+[The service](../../../app/bin/knowledge_service.py) follows each writing apart. One always begins when a title waits. Another one joins it after a minute if [the host and the quota](../../../app/bin/host_room.py) allow it: a load under the number of processors, 900 MiB free, a disk that holds nobody up more than a quarter of the time, and 5 percent of the shortest quota window for each writing at work. No setting holds a number. A stop or a cut closes one writing with everything that it started and leaves the others. The sign of life counts the writings at work.
+
+A title outside the programme also receives its other names. They are compared with the names of the published knowledges before any cost, and again at the acceptance, so that one subject asked under two names gives one knowledge even when both are written together.
+
+When nothing is at work any more, the service looks for [links](links.md) in the present edition. An edition already read is not read again, and a missing quota leaves the links for later.
+
+On the forge [one command](../../../scripts/dev/knowledges.py) adds titles to the queue and shows it. OS runs there from `app/var/forge-os`, apart from the session of the supervisor, and the supervisor launcher starts it again after a cut unless it was stopped on purpose.

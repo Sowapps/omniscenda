@@ -81,6 +81,14 @@ def first(folder):
         raise ValueError('Initialization incomplete. The next launch will resume the recorded conversation.')
 
 
+def resume_os():
+    """OS goes on with its queue after a cut. Its own trouble never keeps the operator out."""
+    try:
+        sp.Popen([sys.executable, '-IB', str(OPS.parent/'knowledges.py'), 'resume'], stdin=sp.DEVNULL, stdout=sp.DEVNULL, stderr=sp.DEVNULL, start_new_session=True)
+    except OSError:
+        pass
+
+
 def interactive(command):
     os.execvp(command[0], command)
 
@@ -218,6 +226,7 @@ def main():
             print(succession.title(client), flush=True)
         for inherited in ('CLAUDECODE', *(('CODEX_THREAD_ID', 'NO_COLOR') if client == 'claude' else ())):
             os.environ.pop(inherited, None)
+    resume_os()
     return interactive(command)
 
 

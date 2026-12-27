@@ -56,6 +56,9 @@ def lock(path, busy=None):
         yield
 
 
+OURS = set()    # Commands that this process follows. Each one is closed on its own.
+
+
 def adopt():
     """What a killed command leaves behind comes back to this process instead of leaving its sight (PR_SET_CHILD_SUBREAPER)."""
     ctypes.CDLL(None, use_errno=True).prctl(36, 1, 0, 0, 0)
@@ -67,6 +70,18 @@ def born(pid):
         return int(Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[19])
     except (OSError, IndexError):
         return None
+
+
+def children(pid):
+    found = {}
+    for path in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            fields = path.read_text().rpartition(")")[2].split()
+        except OSError:
+            continue
+        if int(fields[1]) == pid:
+            found[int(path.parent.name)] = fields[19]
+    return found
 
 
 def descendants(pid):
@@ -100,8 +115,10 @@ def end(process, grace):
     if process.poll() is None:
         process.kill()
     process.wait()
-    # Those whose parent died first were adopted here. Nothing older than the command is touched.
-    known |= {pid: start for pid, start in descendants(os.getpid()).items() if since is not None and int(start) >= since}
+    # Those whose parent died first were adopted here. Nothing older than the command is touched, nor another command that is followed.
+    for pid, start in children(os.getpid()).items():
+        if since is not None and int(start) >= since and pid not in OURS:
+            known |= {pid: start} | descendants(pid)
     for pid, started in known.items():
         try:
             if Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[19] == started:

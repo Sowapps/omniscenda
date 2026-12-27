@@ -33,7 +33,7 @@ The operator approved the plan OS-LIENS version 1 on 27 December 2026. The [exch
 
 ## OS alone on the forge
 
-- The service writes, sends and receives without the supervisor. After a cut it goes on with its queue.
+- The service writes, sends and receives without the supervisor. After a cut it goes on with its queue. The supervisor only asks for titles and reads the queue.
 - It adds one writing at a time while the load, the memory and the quota allow it, and adds none once the host slows down. One writing always remains possible on a calm host. No fixed number is a setting.
 - The same subject asked under two names never gives two knowledges, even when both are written at the same moment.
 

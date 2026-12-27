@@ -71,9 +71,9 @@ def handle(ctx, data):
     return view(ctx.save(KIND, row["id"], dict(row, status=status, stop=True, reason="Stopped by request"), data["revision"]))
 
 
-def due(ctx):
-    """The next title to acquire. A run that was cut comes first, because its text is already paid."""
-    rows = [row for _, row in ctx.scan(KIND) if row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now]
+def due(ctx, working=()):
+    """The next title to acquire. A run that was cut comes first, because its text is already paid. Those at work are left alone."""
+    rows = [row for _, row in ctx.scan(KIND) if row["id"] not in working and (row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now)]
     return min(rows, key=lambda row: (row["status"] != "running", row["at"], row["id"]), default=None)
 
 

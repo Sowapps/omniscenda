@@ -17,6 +17,7 @@ import sqlite3
 import subprocess as sp
 import sys
 import tempfile
+import threading
 import time
 
 BIN = Path(__file__).resolve().parent
@@ -24,6 +25,8 @@ sys.path.insert(0, str(BIN))
 from knowledge_exchange import Exchange, Later, Refused, write  # noqa: E402
 from study_run import DEFAULTS, adopt, end  # noqa: E402
 from v1_core import Context, Problem, connect  # noqa: E402
+import host_room  # noqa: E402
+import study_run  # noqa: E402
 import v1_titles as titles  # noqa: E402
 
 PULSE = 30        # Seconds between two looks at the schedule.
@@ -32,18 +35,23 @@ FRESH = 600       # A reception this recent is enough before a title.
 PATIENCE = 60     # Seconds a title waits for the reception it asked.
 PROBE = 900       # Seconds between two checks of the model client, which starts no turn.
 BUSY = 120        # Seconds to try again when the store is locked by the site.
+SETTLE = 60       # Seconds that a new writing needs before the host shows what it costs.
+LINKING = 900     # Seconds between two looks for links when nothing new was delivered.
 LONGEST = 3600    # Most seconds between two tries of a delivery that meets a fault of the host.
 ACTOR = {"id": "knowledge-service", "kind": "service"}
 FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
 
 
 class Service:
-    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time):
+    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=host_room.refusal, link=None):
         self.home, self.clock = Path(home), clock
         self.exchange = exchange or Exchange(home, say=self.say)
         self.acquire = acquire or self.start
         self.probe = probe or self.check
-        self.probed = 0
+        self.room, self.link = room, link or self.start_links
+        self.probed = self.launched = 0
+        self.linked = (None, 0)    # The edition whose links are all judged, and when it was looked at.
+        self.working, self.closing, self.lock = {}, threading.Event(), threading.RLock()
         self.holder = secrets.token_hex(8)
         self.model = dict(available=False, blockers=["not checked yet"])
 
@@ -85,7 +93,8 @@ class Service:
                 time.sleep(0.5)
 
     def next(self):
-        return self.store(titles.due, readonly=True)
+        """The next title to take. Those already at work here are not cut ones."""
+        return self.store(lambda ctx: titles.due(ctx, self.working.keys()), readonly=True)
 
     def claim(self, key):
         """Take one title, unless its stop came first or another process holds it."""
@@ -109,10 +118,14 @@ class Service:
 
     def pulse(self):
         """A sign of life is one small file, replaced each time. The store keeps history and must not grow with it."""
+        with self.lock:
+            self.sign()
+
+    def sign(self):
         state = self.exchange.status()
         shown = {key: state.get(key) for key in ("received", "sent", "waiting", "problem", "knowledges")}
         shown |= dict(aside=len(state.get("aside") or {}), conflicts=len(state.get("conflicts") or []))
-        write(self.home / titles.SIGN, json.dumps(dict(seen=int(self.clock()), model=self.model["available"], blockers=self.model.get("blockers", []), exchange=shown)).encode())
+        write(self.home / titles.SIGN, json.dumps(dict(seen=int(self.clock()), model=self.model["available"], blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown)).encode())
 
     # The exchange, with the key
 
@@ -177,15 +190,11 @@ class Service:
             hidden = ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")
             child = sp.Popen([sys.executable, "-IB", str(BIN / "title_acquisition.py"), "--home", str(self.home), "--", row["title"]], cwd=BIN.parent,
                              stdout=log, stderr=sp.STDOUT, env={k: v for k, v in os.environ.items() if k not in hidden} | {"OS_PRIVATE_HOME": str(self.home)})
-            try:
-                while child.poll() is None:
-                    if stopped():
-                        return dict(stopped=True)
-                    time.sleep(5)
-                    self.pulse()
-            finally:
-                # No writer goes on, and spends, once nobody follows it.
-                end(child, 40)
+            self.follow(child, stopped)
+            if stopped() and child.returncode:
+                return dict(stopped=True)
+            if self.closing.is_set():
+                raise Later("the service is closing")
             log.seek(0)
             lines = [line for line in log.read().splitlines() if line.strip()]
         done = next((line for line in lines if line.startswith("ACQUIRED ")), None)
@@ -196,6 +205,45 @@ class Service:
         if last.startswith("NOT ACQUIRED "):
             raise Refused(last.split(": ", 1)[-1])
         raise Later(last.split(": ", 1)[-1] if last.startswith("LATER ") else f"the writer was cut, code {child.returncode}")
+
+    def follow(self, child, stopped=lambda: False):
+        """Wait for one command. Nothing that it started goes on, and spends, once nobody follows it."""
+        study_run.OURS.add(child.pid)
+        try:
+            while child.poll() is None and not stopped() and not self.closing.is_set():
+                time.sleep(5)
+                self.pulse()
+        finally:
+            study_run.OURS.discard(child.pid)
+            end(child, 40)
+
+    def start_links(self):
+        """The links are judged in their own process too. What is not judged now waits for the next look."""
+        with tempfile.TemporaryFile("w+") as log:
+            adopt()
+            child = sp.Popen([sys.executable, "-IB", str(BIN / "knowledge_links.py"), "--home", str(self.home)], cwd=BIN.parent, stdout=log, stderr=sp.STDOUT,
+                             env={k: v for k, v in os.environ.items() if k not in ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")})
+            self.follow(child)
+            log.seek(0)
+            last = ([line for line in log.read().splitlines() if line.strip()] or ["no answer"])[-1]
+        if not last.startswith("LINKS "):
+            raise Later(f"links: {last}")
+        return json.loads(last.removeprefix("LINKS "))
+
+    def step_link(self):
+        """After the deliveries, never before them: a text is readable without its links."""
+        edition, now = self.exchange.current().name, self.clock()
+        if self.working or not self.model["available"] or self.linked[0] == edition or now - self.linked[1] < (LINKING if self.linked[0] is None else 0):
+            return False
+        self.linked = (None, now)
+        try:
+            done = self.link()
+            self.say(f"links: {done}")
+        except FAULTS as reason:
+            self.say(f"links wait: {reason}")
+            return False
+        self.linked = (self.exchange.current().name if not done["left"] else None, now if not done["left"] else 0)
+        return bool(done["left"])
 
     def refuse(self, row, reason):
         """A quota reached or a lost login is not an answer on the title. Its text is kept and it waits."""
@@ -208,7 +256,39 @@ class Service:
         return self.model["available"]
 
     def step_write(self):
-        """At most one title. A cut one comes first, because its text is already paid."""
+        """One title from its launch to its end, for an instance followed by hand and for the tests."""
+        row = self.take()
+        return row if isinstance(row, bool) else self.write(row)
+
+    def step_writes(self):
+        """Take one more title when the host can carry it. Each one is followed apart, so that a long text holds no other."""
+        for key, thread in list(self.working.items()):
+            if not thread.is_alive():
+                del self.working[key]
+        self.pulse()
+        now = self.clock()
+        if self.working:
+            reason = "the last one has just begun" if now - self.launched < SETTLE else self.room(len(self.working), self.model.get("windows"))
+            if reason:
+                return False
+        row = self.take()
+        if isinstance(row, bool):
+            return row
+        self.launched = now
+        thread = threading.Thread(target=self.write, args=(row,), name=row["id"])
+        self.working[row["id"]] = thread
+        thread.start()
+        self.say(f"{len(self.working)} at work")
+        return False
+
+    def close_all(self):
+        """Every text at work is cut where it stands and goes on at the next start."""
+        self.closing.set()
+        for thread in self.working.values():
+            thread.join(60)
+
+    def take(self):
+        """The next title, marked as taken here. True asks for another look, False for a rest. A cut one comes first, because its text is already paid."""
         now = self.clock()
         if now - self.probed >= PROBE:
             self.model, self.probed = self.probe(), now
@@ -220,6 +300,9 @@ class Service:
         row = self.claim(row["id"])
         if row is None:
             return True
+        return row
+
+    def write(self, row):
         self.say(f"acquires {row['title']}")
         try:
             done = self.acquire(row)
@@ -249,15 +332,17 @@ def main():
     os.umask(0o077)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     service = Service(args.home)
-    with service.alone(args.role):
+    with service.alone(args.role), contextlib.ExitStack() as last:
+        last.callback(service.close_all)
+        steps = [service.step_exchange] if args.role == "exchange" else [service.step_write if args.once else service.step_writes, service.step_link]
+        steps += [service.step_exchange] if args.role == "both" else []
         while True:
             busy = False
-            for role in ("write", "exchange"):
-                if args.role in (role, "both"):
-                    try:
-                        busy = getattr(service, "step_" + role)() or busy
-                    except FAULTS as reason:
-                        service.say(f"{role} waits: {reason}")
+            for step in steps:
+                try:
+                    busy = step() or busy
+                except FAULTS as reason:
+                    service.say(f"{step.__name__} waits: {reason}")
             if args.once:
                 return
             if not busy:
