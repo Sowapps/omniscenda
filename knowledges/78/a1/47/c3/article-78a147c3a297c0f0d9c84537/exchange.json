@@ -1,0 +1,20 @@
+{
+  "clinical": false,
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/langages",
+  "alias": "rust-langage",
+  "filename": "article-78a147c3a297c0f0d9c84537.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "660547b026069788832d3422eec34bf334698817644cc14e60e12e6669c98255",
+    "layout.json": "73791185d70c9b967ccc7cce89abc0ae32a2c4deb78a9dff1fb112917a07b459",
+    "record.json": "66e4b67750347e41d640c319e6d23da0c67cafb11e6a6220088db7f269326e6b"
+  }
+}
