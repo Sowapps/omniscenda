@@ -1,0 +1,71 @@
+{
+  "texts": {
+    "6bcc2bea3fc6d3a63190d15fbf5fd5e75b599a5c92ee3082ea84c1d288f9ae42": [
+      [
+        44,
+        71,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ],
+    "f8569409a5ea39b1b5c342baf2ce40bf835b492f9a115cb7554dd124be866c0a": [
+      [
+        426,
+        430,
+        "article-fba73214e60ba237adbf99cd"
+      ],
+      [
+        502,
+        506,
+        "article-dcf812cd04b0be990191ad6b"
+      ],
+      [
+        640,
+        643,
+        "article-f6f890c36eca8f49325f6ff4"
+      ]
+    ],
+    "0a20f5261efee77d91bc4cdcd629fd7b8b5677fb3c52ee33fa0e2ec798b47a50": [
+      [
+        516,
+        520,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ],
+    "210983b87570ea0fb7fbdfb3edbabb98d16b9c7249f6a3be3bcf8451661b4bd6": [
+      [
+        1271,
+        1296,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
+  "refused": {
+    "ac431628e3f39be1ae7f91868c4e1aabf9df5d81c4e2968f9b22941d22dadf06": [
+      [
+        183,
+        186,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "210983b87570ea0fb7fbdfb3edbabb98d16b9c7249f6a3be3bcf8451661b4bd6": [
+      [
+        253,
+        258,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        681,
+        686,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "GraphQL",
+    "proper": true,
+    "forms": [
+      "GraphQL",
+      "Graph Query Language"
+    ]
+  }
+}

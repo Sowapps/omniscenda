@@ -1,0 +1,235 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-02a1362a0026d99607f7cb07",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "GraphQL est un langage de requête pour les interfaces de programmation web, ou API, c'est-à-dire les points d'accès par lesquels un logiciel demande des données ou des actions à un autre. Il désigne aussi le cadre d'exécution qui permet à un serveur d'interpréter ces requêtes et d'y répondre. Son principe est de laisser l'application cliente énumérer les données dont elle a besoin, la réponse reprenant la forme de la demande. Développé en interne chez Facebook en 2012, puis rendu public en 2015 sous forme de projet ouvert, il repose sur une spécification, un texte de référence que chacun peut mettre en œuvre. Ce n'est pas une base de données : GraphQL n'impose aucun système de stockage.",
+  "leadRefs": [
+    "source-8ed2fe4014670c2887bfde40",
+    "source-1066aab1f90dfaa77c5f5416",
+    "source-6234d250b9005784d2840787"
+  ],
+  "policy": {
+    "attribution": "GraphQL",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une réponse aux besoins du mobile",
+      "refs": [
+        "source-8ed2fe4014670c2887bfde40",
+        "source-1066aab1f90dfaa77c5f5416"
+      ],
+      "text": "Selon le récit publié par Facebook, tout part en 2012 de la refonte de ses applications mobiles. Celles-ci n'étaient alors que de minces enveloppes autour du site mobile ; en se complexifiant, elles devenaient lentes et plantaient souvent. Pour les reconstruire avec les outils propres à chaque téléphone, il fallait obtenir le fil d'actualité sous forme de données, alors qu'il n'était jusque-là fourni qu'en pages HTML.\n\nLes ingénieurs ont examiné deux solutions : des ressources de type REST, un style d'API où chaque ressource possède sa propre adresse, et FQL, une interface maison proche du langage de bases de données SQL. Ils jugeaient les requêtes nécessaires trop éloignées des données que manipulaient les applications, et le code à écrire trop abondant des deux côtés. Ils ont préféré raisonner en graphe, c'est-à-dire en objets reliés entre eux, d'où l'idée de GraphQL. Lee Byron, Nick Schrock et Dan Schafer sont présentés comme ses cocréateurs.\n\nLe nouveau fil d'actualité est sorti sur iOS en 2012, puis sur Android peu après. Plus de trois ans plus tard, l'entreprise affirmait que GraphQL assurait presque toute la récupération de données de ses applications mobiles, pour près de 1 000 versions diffusées. Ce bilan est celui du créateur de la technologie, non une évaluation extérieure."
+    },
+    {
+      "heading": "Schéma, types et opérations",
+      "refs": [
+        "source-6234d250b9005784d2840787",
+        "source-8ed2fe4014670c2887bfde40",
+        "source-fee712a9a1ae1213dd7d61d4",
+        "source-c98642255410ee5de17e9889",
+        "source-3bf6ba200c12b63837bc4f9c"
+      ],
+      "text": "Un service GraphQL publie un schéma : la description des types d'objets qu'il connaît, des champs de chacun et des liens qui les unissent. Dans l'exemple donné par GitHub, un dépôt de code a un nom, champ de texte obligatoire, et il est relié aux utilisateurs qui le suivent. Le client compose sa demande en choisissant des champs, puis, à l'intérieur d'un objet lié, d'autres champs. Il peut ainsi demander le titre d'un article et le nom de son auteur, sans le reste. La réponse arrive généralement en JSON, un format textuel d'échange de données.\n\nLa version de travail de la spécification distingue trois sortes d'opérations. La requête sert à lire des données ; tout schéma doit la proposer. La mutation sert à les modifier. L'abonnement maintient un lien dans la durée et produit un résultat à chaque événement. Ces deux dernières sont facultatives.\n\nComme chaque champ a un type déclaré, le serveur peut repérer une demande incorrecte et la signaler avant de l'exécuter. Le schéma est lui-même interrogeable : cette faculté, appelée introspection, alimente des outils comme GraphiQL, un éditeur qui aide à explorer une API. Côté serveur, chaque champ est relié à une fonction, qui peut s'appuyer sur le code et les bases déjà en place."
+    },
+    {
+      "heading": "Ce qui change par rapport à REST",
+      "refs": [
+        "source-c98642255410ee5de17e9889",
+        "source-fee712a9a1ae1213dd7d61d4",
+        "source-8ed2fe4014670c2887bfde40"
+      ],
+      "text": "Dans une API REST, c'est surtout le serveur qui fixe le contenu de chaque réponse. Le client peut recevoir des champs inutiles, ou devoir enchaîner plusieurs appels. GitHub invoquait ces deux défauts en annonçant son API GraphQL : son API REST envoyait à la fois trop de données et pas toujours les bonnes, et il fallait parfois deux ou trois appels pour réunir une vue complète d'une ressource.\n\nGraphQL transfère ce choix au client. Facebook en tire un autre avantage : on peut ajouter des champs sans perturber les applications existantes et déclarer les anciens obsolètes tout en les laissant fonctionner, ce qui évite de numéroter les versions de l'API.\n\nCes différences ne font pas de GraphQL un remplaçant obligé de REST. Une API REST peut servir de base à un service GraphQL : des chercheurs ont ainsi placé une couche GraphQL devant deux points d'accès REST d'arXiv, un site de prépublications scientifiques. GitHub, de son côté, a fait fonctionner son interface GraphQL à partir de ses services existants."
+    },
+    {
+      "heading": "Des gains mesurés à petite échelle",
+      "refs": [
+        "source-c98642255410ee5de17e9889",
+        "source-caa2f9988f61a1bc5d69bac1"
+      ],
+      "text": "Deux études universitaires ont comparé GraphQL et REST. La première est l'étude de Brito et ses collègues, intitulée « Migrating to GraphQL: A Practical Assessment » et menée alors que ses auteurs présentaient encore le langage comme nouveau. Ils ont converti sept logiciels clients des API de GitHub et d'arXiv. Le nombre médian de champs reçus est passé de 93,5 à 5,5, soit une baisse de 94 %. Sur 14 autres requêtes, tirées de travaux de recherche en génie logiciel, la taille médiane des réponses est tombée de 9,8 Mo à 86 Ko. En revanche, le nombre d'appels a peu diminué : 29 appels REST ont donné 24 requêtes GraphQL. Les auteurs invitent eux-mêmes à la prudence avant de généraliser, vu le petit nombre de clients et d'API examinés.\n\nLa seconde, qui cite la première, est une expérience contrôlée, intitulée « REST vs GraphQL: A Controlled Experiment ». Elle a réuni 22 étudiants, chargés d'écrire huit requêtes vers GitHub, la moitié avec chaque technique. Le temps médian était de 9 minutes avec REST et de 6 minutes avec GraphQL. L'écart tenait surtout aux requêtes REST comportant de nombreux paramètres. Les participants appréciaient notamment la saisie assistée des outils. L'effectif réduit et le recours à une seule API limitent la portée du résultat.\n\nCes travaux portent sur le volume des réponses, le nombre d'appels et l'effort d'écriture des requêtes. Ils ne permettent pas de conclure que GraphQL est plus rapide à l'exécution, ni qu'il coûte moins cher à exploiter pour le serveur."
+    },
+    {
+      "heading": "Requêtes coûteuses et sécurité",
+      "refs": [
+        "source-7a4995f7c563ba7c418a44ea",
+        "source-3bf6ba200c12b63837bc4f9c",
+        "source-1d4c38546e6ea0982bbfc729"
+      ],
+      "text": "La liberté laissée au client a une contrepartie : une demande courte peut exiger beaucoup de travail. Olaf Hartig et Jorge Pérez l'ont formalisé dans un article présenté à The Web Conference 2018. Supposons qu'Alice connaisse deux personnes, qui la connaissent toutes deux en retour. Si l'on demande ses connaissances, puis les connaissances de celles-ci, et ainsi de suite, le nom d'Alice apparaît deux fois plus souvent à chaque aller-retour : la taille de la réponse croît alors de façon exponentielle avec la longueur de la requête. Les auteurs disent avoir observé ce phénomène sur l'API publique de GitHub. Ils précisent que ce risque existe dans de nombreux langages de requête, et que le temps nécessaire pour produire une réponse reste, pour les formes de requêtes étudiées, proportionnel à la taille de cette réponse.\n\nUn attaquant peut exploiter ce mécanisme pour saturer un serveur, ce qu'on appelle un déni de service. L'OWASP, organisation consacrée à la sécurité des applications, recommande de limiter la profondeur des requêtes et la quantité d'objets demandés. Elle signale aussi un risque lorsque le client regroupe de nombreuses demandes dans un seul envoi : cela facilite les essais répétés de mots de passe. Compter les envois ne suffit donc pas : il faut tenir compte du coût de chaque requête. L'OWASP recommande en revanche un autre groupement, celui des chargements de données effectués par le service pour préparer ses réponses. Associé à la mise en cache, c'est-à-dire à la conservation temporaire des données déjà obtenues, il évite de charger plusieurs fois la même donnée ; l'outil DataLoader en est un exemple.\n\nLe serveur doit en outre vérifier que le demandeur a droit à chaque objet. Désactiver l'introspection rend l'API moins facile à découvrir, mais le site officiel de GraphQL avertit que cela ne suffit pas à la protéger. Si l'API ne sert que les applications de son propriétaire, il conseille de n'accepter que des requêtes approuvées à l'avance."
+    },
+    {
+      "heading": "De Facebook à une fondation",
+      "refs": [
+        "source-8ed2fe4014670c2887bfde40",
+        "source-1066aab1f90dfaa77c5f5416",
+        "source-6470837023dc71de7884ebe4"
+      ],
+      "text": "L'ouverture de 2015 a pris trois formes : la rédaction d'une spécification, la diffusion d'une première mise en œuvre servant de modèle et la constitution d'une communauté. D'autres entreprises ont ensuite adopté le langage. En novembre 2018, la Linux Foundation, organisation à but non lucratif qui soutient des projets de logiciel libre, citait parmi les utilisateurs Airbnb, GitHub, Netflix, Shopify, The New York Times et Twitter. Cette liste, dressée pour promouvoir le projet, montre la variété des usages à cette date, sans mesurer la part de GraphQL parmi les API.\n\nLe même communiqué annonçait l'intention de créer une fondation GraphQL, hébergée par la Linux Foundation. Le but affiché était de donner au projet un cadre neutre, où plusieurs entreprises et contributeurs participent aux décisions, au lieu de le laisser dépendre de son seul créateur.\n\nLa spécification continue d'évoluer par éditions datées. Celle de septembre 2025 est la première depuis octobre 2021. D'après l'annonce officielle, elle réunit plus de 100 modifications enregistrées et vise d'abord la stabilité, en corrigeant des incohérences et des cas particuliers. Elle cherche aussi à rendre le langage plus expressif, notamment pour les applications d'intelligence artificielle."
+    }
+  ],
+  "slug": "article-02a1362a0026d99607f7cb07",
+  "sources": [
+    {
+      "edition": "web-0a71f8cfb067ccba · 2026-12-27 · d1846b699084cf6d29322177a6309a1f8d7b97469f315c6278fbbdef6341c277",
+      "id": "source-8ed2fe4014670c2887bfde40",
+      "locator": "https://engineering.fb.com/2015/09/14/core-infra/graphql-a-data-query-language/",
+      "policy": {
+        "attribution": "GraphQL: A data query language - Engineering at Meta · web-0a71f8cfb067ccba · 2026-12-27 · d1846b699084cf6d29322177a6309a1f8d7b97469f315c6278fbbdef6341c277",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GraphQL: A data query language - Engineering at Meta · web-0a71f8cfb067ccba · 2026-12-27 · d1846b699084cf6d29322177a6309a1f8d7b97469f315c6278fbbdef6341c277",
+      "url": ""
+    },
+    {
+      "edition": "web-e7dfbc52225abe3f · 2026-12-27 · 16bfad1eb65de00a065ce133cdcae2e56ac067886aae608185881a2c77fa4561",
+      "id": "source-1066aab1f90dfaa77c5f5416",
+      "locator": "https://www.linuxfoundation.org/press/press-release/intent_to_form_graphql",
+      "policy": {
+        "attribution": "The Linux Foundation Announces Intent to Form New Foundation to Support GraphQL - Linux Foundation · web-e7dfbc52225abe3f · 2026-12-27 · 16bfad1eb65de00a065ce133cdcae2e56ac067886aae608185881a2c77fa4561",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Linux Foundation Announces Intent to Form New Foundation to Support GraphQL - Linux Foundation · web-e7dfbc52225abe3f · 2026-12-27 · 16bfad1eb65de00a065ce133cdcae2e56ac067886aae608185881a2c77fa4561",
+      "url": ""
+    },
+    {
+      "edition": "web-8fffa8e28a807360 · 2026-12-27 · 242009a156897d2ccd51e69596da30d454730c42d7d9c805f95f64efe52862aa",
+      "id": "source-6234d250b9005784d2840787",
+      "locator": "https://spec.graphql.org/draft/",
+      "policy": {
+        "attribution": "GraphQL · web-8fffa8e28a807360 · 2026-12-27 · 242009a156897d2ccd51e69596da30d454730c42d7d9c805f95f64efe52862aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GraphQL · web-8fffa8e28a807360 · 2026-12-27 · 242009a156897d2ccd51e69596da30d454730c42d7d9c805f95f64efe52862aa",
+      "url": ""
+    },
+    {
+      "edition": "web-c65905dce2b72b30 · 2026-12-27 · 60a7c7bdc0d13bb79d87e94f53f7cb3453bdc431d10c67e2d01976d313f14485",
+      "id": "source-fee712a9a1ae1213dd7d61d4",
+      "locator": "https://blog.github.com/developer-skills/github/the-github-graphql-api/",
+      "policy": {
+        "attribution": "The GitHub GraphQL API - The GitHub Blog · web-c65905dce2b72b30 · 2026-12-27 · 60a7c7bdc0d13bb79d87e94f53f7cb3453bdc431d10c67e2d01976d313f14485",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The GitHub GraphQL API - The GitHub Blog · web-c65905dce2b72b30 · 2026-12-27 · 60a7c7bdc0d13bb79d87e94f53f7cb3453bdc431d10c67e2d01976d313f14485",
+      "url": ""
+    },
+    {
+      "edition": "web-e63ed6939c00dc4e · 2026-12-27 · 0fec43ffa5d47b6b676e18cf8eb92cf3ccc5f782c15434470e7c7bcf7c0cdddc",
+      "id": "source-c98642255410ee5de17e9889",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1906.07535",
+      "policy": {
+        "attribution": "[1906.07535] Migrating to GraphQL: A Practical Assessment · web-e63ed6939c00dc4e · 2026-12-27 · 0fec43ffa5d47b6b676e18cf8eb92cf3ccc5f782c15434470e7c7bcf7c0cdddc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1906.07535] Migrating to GraphQL: A Practical Assessment · web-e63ed6939c00dc4e · 2026-12-27 · 0fec43ffa5d47b6b676e18cf8eb92cf3ccc5f782c15434470e7c7bcf7c0cdddc",
+      "url": ""
+    },
+    {
+      "edition": "web-8a905beced2f3245 · 2026-12-27 · 40e0cd755ab34bacb54e3a7e44cfdfbd73ab6c9550dbf9765e03ff283b52fc60",
+      "id": "source-3bf6ba200c12b63837bc4f9c",
+      "locator": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "policy": {
+        "attribution": "GraphQL - OWASP Cheat Sheet Series · web-8a905beced2f3245 · 2026-12-27 · 40e0cd755ab34bacb54e3a7e44cfdfbd73ab6c9550dbf9765e03ff283b52fc60",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GraphQL - OWASP Cheat Sheet Series · web-8a905beced2f3245 · 2026-12-27 · 40e0cd755ab34bacb54e3a7e44cfdfbd73ab6c9550dbf9765e03ff283b52fc60",
+      "url": ""
+    },
+    {
+      "edition": "web-4420ae4d2ecd18af · 2026-12-27 · 76ffa1eef9f05c0f8840bc547851b16c428a887bfacb143ffef3988ba85e3858",
+      "id": "source-caa2f9988f61a1bc5d69bac1",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2003.04761",
+      "policy": {
+        "attribution": "[2003.04761] REST vs GraphQL: A Controlled Experiment · web-4420ae4d2ecd18af · 2026-12-27 · 76ffa1eef9f05c0f8840bc547851b16c428a887bfacb143ffef3988ba85e3858",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2003.04761] REST vs GraphQL: A Controlled Experiment · web-4420ae4d2ecd18af · 2026-12-27 · 76ffa1eef9f05c0f8840bc547851b16c428a887bfacb143ffef3988ba85e3858",
+      "url": ""
+    },
+    {
+      "edition": "web-b369bb1a2f64f182 · 2026-12-27 · 76614f9278fef508c10d3a3f7be8ac83f32fdb029def011dde194b958023f6c3",
+      "id": "source-7a4995f7c563ba7c418a44ea",
+      "locator": "https://olafhartig.blog.liu.se/2018/08/",
+      "policy": {
+        "attribution": "August 2018 – Olaf Hartig · web-b369bb1a2f64f182 · 2026-12-27 · 76614f9278fef508c10d3a3f7be8ac83f32fdb029def011dde194b958023f6c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "August 2018 – Olaf Hartig · web-b369bb1a2f64f182 · 2026-12-27 · 76614f9278fef508c10d3a3f7be8ac83f32fdb029def011dde194b958023f6c3",
+      "url": ""
+    },
+    {
+      "edition": "web-a2d41025b6085862 · 2026-12-27 · 4d1cb534162e19dbfe1efbe60a41ae689c61c121ad2e8a2ae2a3e44c2138d84e",
+      "id": "source-1d4c38546e6ea0982bbfc729",
+      "locator": "https://graphql.org/learn/security/",
+      "policy": {
+        "attribution": "Security | GraphQL · web-a2d41025b6085862 · 2026-12-27 · 4d1cb534162e19dbfe1efbe60a41ae689c61c121ad2e8a2ae2a3e44c2138d84e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Security | GraphQL · web-a2d41025b6085862 · 2026-12-27 · 4d1cb534162e19dbfe1efbe60a41ae689c61c121ad2e8a2ae2a3e44c2138d84e",
+      "url": ""
+    },
+    {
+      "edition": "web-90c1bcf6e72c7e1f · 2026-12-27 · 6f356fc57328725e9579e476f0e9c58431dd20245bc79e74ebdde0ff9703623b",
+      "id": "source-6470837023dc71de7884ebe4",
+      "locator": "https://graphql.org/blog/2025-09-08-september-edition/",
+      "policy": {
+        "attribution": "Announcing the September 2025 Edition of the GraphQL Specification | GraphQL · web-90c1bcf6e72c7e1f · 2026-12-27 · 6f356fc57328725e9579e476f0e9c58431dd20245bc79e74ebdde0ff9703623b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Announcing the September 2025 Edition of the GraphQL Specification | GraphQL · web-90c1bcf6e72c7e1f · 2026-12-27 · 6f356fc57328725e9579e476f0e9c58431dd20245bc79e74ebdde0ff9703623b",
+      "url": ""
+    }
+  ],
+  "title": "GraphQL",
+  "type": "Article"
+}

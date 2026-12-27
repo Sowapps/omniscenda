@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "GraphQL est un langage de requête et un environnement d'exécution pour interfaces de programmation web, créé par Facebook et publié en 2015.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/interfaces",
+  "alias": "graphql",
+  "filename": "article-02a1362a0026d99607f7cb07.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "67658283cb6595af72f68ab42cd197dd2983c2d91f803cf5224b7e10d8066ab5",
+    "layout.json": "cbaaec965f0edb24397e7c13b6f31f18b3e265f76410346cb9d4cb2920b2172b",
+    "links.json": "4e55fafb5aeca9e41555293226340debbde58e4da2d3be44fced9c102bb19c81",
+    "record.json": "4f9e17446d80870cebc55a3ac2b7d019c540c664708c17d69643589336e299c7"
+  }
+}
