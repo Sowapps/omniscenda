@@ -1,0 +1,64 @@
+{
+  "texts": {
+    "4509d6c74a8fc864b61859b1fbc45d64843e39b39d1041b1f99acbef46fe2b90": [
+      [
+        735,
+        739,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "c805315f6b9426c00a8d54c6990bd97d25e2d69f43b148d9b4fc6c2b5a1ba159": [
+      [
+        123,
+        131,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        614,
+        620,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        1191,
+        1216,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        1225,
+        1250,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "19aca3ba5d2901404a7a1b6e2d4206d40175c822afc4e931dc8cf2049149b324": [
+      [
+        617,
+        627,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "85c3d02d84b67e9603f2e8ca44c56a5a01b935d4488865fe20b25fc04952be46": [
+      [
+        1091,
+        1098,
+        "article-50ff6f923c6c6d89ec460c52"
+      ]
+    ]
+  },
+  "refused": {
+    "5cb095e2aad42ce9f6e44d9f8605d1a45dd5c52e3d435fa562952bdf7f4c18d4": [
+      [
+        576,
+        581,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Python (langage)",
+    "proper": true,
+    "forms": [
+      "Python",
+      "langage Python"
+    ]
+  }
+}
