@@ -1,0 +1,33 @@
+{
+  "texts": {
+    "8f3222fbf06f77e879ce925248271844bbd818268596531df44181dcec502019": [
+      [
+        472,
+        477,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "d09eed4bb41d73a7489cea42adf6171a7ddc56cbf8b3223ec81125aefff55a0c": [
+      [
+        125,
+        139,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "f5926daf8e5c8e4480dbe6ccb196c9124e2d125d17e10bac3d1d454c75a025d4": [
+      [
+        111,
+        127,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Docker",
+    "proper": true,
+    "forms": [
+      "Docker"
+    ]
+  }
+}
