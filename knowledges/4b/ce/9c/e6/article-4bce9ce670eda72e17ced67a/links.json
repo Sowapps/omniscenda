@@ -1,12 +1,38 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "59754fb980c2b95508c1a7295666d15bc29c797b35b17af378f9519f3e5d18e7": [
+      [
+        247,
+        258,
+        "article-44b160fc1739e065f1e2710e"
+      ]
+    ]
+  },
+  "refused": {
+    "63eab869c7550273213ad24b30e30c4b6b7b01e04a677b4eb6ff1422123908f1": [
+      [
+        992,
+        1003,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "83ff34f0191ac106b86c8658508b0dc6074c33ec709f46831b9543bd6d8ecadf": [
+      [
+        80,
+        94,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
   "names": {
     "title": "Circuit intégré",
+    "proper": false,
     "forms": [
+      "Circuit intégré",
+      "circuits intégrés",
       "puce électronique",
-      "CI",
-      "circuits intégrés"
+      "puces électroniques",
+      "CI"
     ]
   }
 }
