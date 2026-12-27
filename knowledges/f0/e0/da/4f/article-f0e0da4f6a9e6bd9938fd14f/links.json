@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "9a1a5cfb96d4a193e8ed75d561a980b5baec5ff8e6f3149966ebdd0fbaa751a3": [
+      [
+        174,
+        178,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        255,
+        258,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "34b2bb93fb1f5b1964db4ab9b72598f6028cfebf2cc8ab843953c44078351a28": [
+      [
+        627,
+        635,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "867bf65e5f98f7019b5d6012e02912a0b6848d64861d10e7bdef9a8dfd6dc1a1": [
+      [
+        265,
+        270,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ],
+    "43e8e29e40b67fe9ae42ce433675ce07008053a19971cc39c452a425b0736654": [
+      [
+        729,
+        754,
+        "article-f4895000f177729e710b434f"
+      ]
+    ]
+  },
+  "refused": {
+    "9a1a5cfb96d4a193e8ed75d561a980b5baec5ff8e6f3149966ebdd0fbaa751a3": [
+      [
+        10,
+        14,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Cookie HTTP",
+    "proper": false,
+    "forms": [
+      "Cookie HTTP",
+      "cookies HTTP",
+      "cookie",
+      "cookies"
+    ]
+  }
+}
