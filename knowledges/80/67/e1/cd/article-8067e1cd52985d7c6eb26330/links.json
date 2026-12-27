@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "86b59f354cb446ee68b44ed0a9fd866700d2342520462505588f29611f67863d": [
+      [
+        57,
+        82,
+        "article-ea0efb8d62200fbc5ce73187"
+      ]
+    ],
+    "88653eb1dcc3af6931696867e7a95d7f46d5609ac045b71c512f19918324d352": [
+      [
+        996,
+        1000,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ]
+    ],
+    "17ed4024568dd5b53c31e70a3ebcbb65860d9dd57e8113eb06397c1700e28c8d": [
+      [
+        696,
+        707,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Système de fichiers",
+    "proper": false,
+    "forms": [
+      "Système de fichiers",
+      "systèmes de fichiers",
+      "système de fichier",
+      "système de gestion de fichiers",
+      "SGF",
+      "file system",
+      "filesystem"
+    ]
+  }
+}

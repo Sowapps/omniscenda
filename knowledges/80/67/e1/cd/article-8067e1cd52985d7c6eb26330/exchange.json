@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Composant logiciel d’un système d’exploitation, en informatique, qui organise, nomme et stocke les fichiers sur un support tel qu’un disque ou une clé USB.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/systeme-d-exploitation",
+  "alias": "systeme-de-fichiers",
+  "filename": "article-8067e1cd52985d7c6eb26330.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "96c3f6c3e34158b3db2088fd5a253ed560317170c11328166672302eef7845b3",
+    "layout.json": "128720b41d1abb566c9e59d981e7c6d668db9cbe0694ae0966ebe0f236ff3676",
+    "links.json": "630fdbc83bcac9e91b3a8e5c7ea90c07b773dcbd22ce7912f01016ebf6c6b829",
+    "record.json": "49189d9334c68561354ae46e31b7e55f68b17f5fc2815c4f4b04a8e0c9373f98"
+  }
+}

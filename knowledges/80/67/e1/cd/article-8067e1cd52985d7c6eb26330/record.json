@@ -1,0 +1,263 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8067e1cd52985d7c6eb26330",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un système de fichiers est le composant logiciel d’un système d’exploitation qui organise, nomme et stocke les fichiers sur un support, par exemple un disque dur, un CD ou une clé USB. Il fait le lien entre deux mondes : l’utilisateur désigne un fichier par un nom, tandis que le logiciel gère les emplacements physiques où se trouvent les données. L’expression désigne aussi une manière particulière d’organiser les fichiers sur un support, comme NTFS, FAT ou ext4. Un même ordinateur peut en utiliser plusieurs à la fois. Le choix de l’un ou de l’autre influe notamment sur la taille maximale des fichiers, la résistance aux pannes, la vitesse et la possibilité de lire le support sur un autre ordinateur.",
+  "leadRefs": [
+    "source-1ba6bc3e774f9ebc9b1a8992",
+    "source-cdb34e82ad30b977db67630c",
+    "source-13c04c9e0c458ba2908cf27f",
+    "source-dc20805da831335150497c81",
+    "source-91d07b5db66604e47724126b",
+    "source-6b56dd5dadea8e37052c0661"
+  ],
+  "policy": {
+    "attribution": "Système de fichiers",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Fichiers, répertoires et chemins",
+      "refs": [
+        "source-cdb34e82ad30b977db67630c",
+        "source-799c6df29ae2d30bfc2b273c",
+        "source-4f4173d4d45ba2328770b5f5"
+      ],
+      "text": "Beaucoup de systèmes de fichiers présentent les fichiers sous la forme d’une arborescence. Le texte de conception de Multics, un système d’exploitation partagé entre de nombreux utilisateurs, en expose clairement le principe. Un répertoire, souvent appelé dossier, y est un fichier spécial tenu à jour par le système de fichiers. Il contient une liste d’entrées, et chaque entrée porte un nom. Un répertoire peut en contenir d’autres, à partir d’un répertoire de départ appelé racine.\n\nUn nom n’a besoin d’être unique qu’à l’intérieur de son répertoire. Deux dossiers peuvent donc contenir chacun un fichier du même nom. Pour désigner un fichier sans ambiguïté dans toute l’arborescence, on énumère les répertoires à traverser depuis la racine : c’est le chemin. L’utilisateur peut aussi se placer dans un répertoire de travail et n’indiquer alors que le nom du fichier.\n\nL’arborescence n’impose pas toujours un emplacement unique. Dans Unix, un même fichier ordinaire peut figurer dans plusieurs répertoires, sous des noms différents. Ces entrées, appelées liens, ont toutes le même statut. Multics distinguait au contraire l’entrée qui mène directement au fichier et le lien, qui renvoie à une autre entrée.\n\nDans la conception de Multics, le système de fichiers n’attribue aucun format au contenu. Il conserve les données, et un changement de leur format ne modifie pas sa structure de base."
+    },
+    {
+      "heading": "Du nom aux données",
+      "refs": [
+        "source-799c6df29ae2d30bfc2b273c",
+        "source-4f4173d4d45ba2328770b5f5"
+      ],
+      "text": "Un système de fichiers enregistre deux sortes d’informations : le contenu des fichiers et les métadonnées, c’est-à-dire les informations qui servent à les décrire et à les retrouver. L’exemple d’Unix, décrit par ses concepteurs des Bell Labs, montre comment elles s’articulent. D’autres systèmes de fichiers emploient d’autres structures.\n\nDans Unix, l’entrée d’un répertoire ne contient que le nom du fichier et un numéro. Ce numéro conduit à une fiche appelée inode. Celle-ci indique notamment le propriétaire du fichier, les dates de dernière modification et de dernier accès, et l’emplacement des données. Le nom ne se trouve donc pas dans la fiche.\n\nLe disque est découpé en blocs, de 512 octets dans cette version. L’inode réserve la place de 13 adresses. Les 10 premières mènent directement aux 10 premiers blocs du fichier. Pour un fichier plus long, l’adresse suivante mène à un bloc dit indirect, qui contient lui-même jusqu’à 128 adresses de blocs. Les deux dernières ajoutent des niveaux intermédiaires. Un petit fichier reste ainsi rapide à lire, et la structure permet en théorie d’atteindre 1 082 201 088 octets.\n\nLe système doit aussi savoir quels blocs sont disponibles. L’ancien système de fichiers d’Unix les enchaînait dans une liste des blocs libres. Lorsqu’on supprime un fichier, l’entrée du répertoire est effacée. Si aucun autre lien ne mène au fichier, ses blocs redeviennent disponibles. La description d’Unix parle ici de libérer les blocs, non d’en effacer le contenu."
+    },
+    {
+      "heading": "Plusieurs systèmes de fichiers sur une même machine",
+      "refs": [
+        "source-4f4173d4d45ba2328770b5f5",
+        "source-1ba6bc3e774f9ebc9b1a8992",
+        "source-799c6df29ae2d30bfc2b273c",
+        "source-13c04c9e0c458ba2908cf27f"
+      ],
+      "text": "Un disque peut être divisé en partitions, des zones gérées séparément. Dans l’Unix traditionnel, chacune peut accueillir un système de fichiers, qui ne s’étend jamais sur plusieurs partitions. Avant d’être utilisé, le support doit recevoir les structures d’un système de fichiers vide : c’est l’une des fonctions du formatage, au cours duquel l’utilisateur peut se voir proposer plusieurs systèmes.\n\nUnix rattache ensuite un volume, y compris amovible, à l’arborescence existante. Cette opération s’appelle le montage. Le contenu du volume apparaît alors à un endroit précis de l’arborescence, et ses fichiers s’utilisent pratiquement comme les autres.\n\nLe noyau Linux, cœur du système d’exploitation, contient pour cela une couche commune appelée système de fichiers virtuel, ou VFS. Elle offre aux programmes une même interface et permet à des systèmes de fichiers différents de coexister. Quand un programme ouvre un fichier, cette couche transmet la demande au système de fichiers concerné. Certains, appelés pseudo-systèmes de fichiers, ont même leurs objets en mémoire vive et non sur un disque."
+    },
+    {
+      "heading": "Résister aux pannes",
+      "refs": [
+        "source-799c6df29ae2d30bfc2b273c",
+        "source-cdb34e82ad30b977db67630c",
+        "source-91d07b5db66604e47724126b"
+      ],
+      "text": "Enregistrer un fichier demande souvent de modifier plusieurs structures : un répertoire, une fiche descriptive, la liste des blocs libres. Si la machine s’arrête entre deux étapes, ces informations peuvent se contredire. En outre, l’écriture peut être différée. Dans Unix, un programme peut reprendre son travail alors que la donnée se trouve encore dans une mémoire tampon et n’a pas atteint le disque.\n\nUne première réponse consiste à réparer après coup. Multics prévoyait une procédure qui parcourait tous les répertoires et corrigeait les incohérences quand c’était possible. Les fichiers et les entrées encore erronés étaient supprimés ou tronqués.\n\nUne autre réponse est la journalisation. Le système de fichiers ext4 de Linux note d’abord les modifications importantes dans une zone réservée, le journal, puis les reporte à leur emplacement définitif. Si une panne survient pendant ce report, il relit le journal et termine les opérations qui y avaient été entièrement enregistrées.\n\nCette protection a une limite importante. Selon la documentation du noyau Linux, ext4 ne fait passer par défaut que les métadonnées par le journal. La structure reste cohérente, mais l’état du contenu des fichiers n’est pas garanti après une panne. Un réglage permet de journaliser aussi les données : c’est le mode le plus sûr, mais il est plus lent. Le journal protège contre une mise à jour interrompue. Il ne conserve pas de copie durable des fichiers et ne remplace donc pas une sauvegarde."
+    },
+    {
+      "heading": "Vitesse et nature du support",
+      "refs": [
+        "source-4f4173d4d45ba2328770b5f5",
+        "source-6b56dd5dadea8e37052c0661",
+        "source-dc95fbf5762d1135a82f3f65",
+        "source-91d07b5db66604e47724126b"
+      ],
+      "text": "La disposition des données influe sur la vitesse. Sur un disque à plateaux, lire des blocs dispersés oblige la tête de lecture à se déplacer. À l’université de Californie à Berkeley, les auteurs d’une refonte du système de fichiers d’Unix ont mesuré cet effet. L’ancien système atteignait jusqu’à 175 kilooctets par seconde à sa création, puis tombait à 30 après quelques semaines d’usage modéré. À force de créer et de supprimer des fichiers, les blocs avaient été attribués au hasard sur le disque.\n\nLa taille des blocs compte aussi. Passer de 512 à 1024 octets avait déjà plus que doublé les performances, selon les mêmes auteurs. Mais de grands blocs gaspillent de la place quand les fichiers sont petits. Leur nouveau système utilisait donc deux tailles de bloc et regroupait les données lues à la suite. Ils annonçaient des accès jusqu’à dix fois plus rapides qu’avec le système traditionnel. Ces chiffres valent pour le matériel de leur époque.\n\nLa mémoire flash des SSD et des cartes SD a d’autres caractéristiques que les disques à plateaux. F2FS, un système de fichiers de Linux, a été conçu pour elle. Il s’inspire des systèmes dits « en journal », qui écrivent les modifications à la suite au lieu de remplacer les données sur place. Cette méthode laisse derrière elle des blocs périmés. Il faut donc un nettoyage, qui récupère l’espace mais peut causer des ralentissements. Ici, le journal est la forme même du stockage, et non une zone de sécurité annexe comme dans ext4."
+    },
+    {
+      "heading": "Repères historiques",
+      "refs": [
+        "source-cdb34e82ad30b977db67630c",
+        "source-0ec203f898a3c05519e0cfdc",
+        "source-6b56dd5dadea8e37052c0661"
+      ],
+      "text": "Les cartes et les bandes que l’utilisateur conservait hors de la machine convenaient mal au travail interactif. C’est le constat de départ des concepteurs de Multics. Ils voulaient que chacun puisse garder ses informations dans la machine, les retrouver facilement, les protéger et les partager. Leur réponse associait une hiérarchie de fichiers, des noms indépendants du matériel et un dispositif de sauvegarde.\n\nUnix est né en 1969 aux Bell Labs, et son nom, proposé en 1970, est un jeu de mots sur Multics. D’après le récit historique de Dennis Ritchie, l’un de ses créateurs, Ken Thompson a commencé par programmer un système de fichiers déjà conçu sur le papier. Il a ensuite ajouté les autres éléments nécessaires à un système d’exploitation.\n\nLa première version, sur un ordinateur PDP-7, avait déjà une structure presque identique à celle des versions suivantes. Il lui manquait pourtant les chemins : un fichier ne pouvait être désigné que par un nom simple, dans le répertoire courant. Les chemins complets sont apparus avec la version pour PDP-11, où un fichier ne pouvait pas dépasser 64 kilooctets. La première publication décrivant Unix date de 1974.\n\nLa refonte menée à Berkeley a ensuite apporté, outre la vitesse, les noms de fichiers longs et des moyens de limiter les ressources utilisées par chacun. Ces repères suivent la lignée de Multics et d’Unix. Ils ne retracent pas toute l’histoire des systèmes de fichiers."
+    },
+    {
+      "heading": "Formats courants et compatibilité",
+      "refs": [
+        "source-1ba6bc3e774f9ebc9b1a8992",
+        "source-dc20805da831335150497c81",
+        "source-1e1cf0203137f6c8a4438d35"
+      ],
+      "text": "NTFS est le système le plus utilisé par Windows 10 et 11, selon une fiche d’assistance de l’université du Wisconsin. FAT, plus simple et plus ancien, était employé par défaut avant Windows 2000. Son nom vient de la table d’allocation des fichiers. exFAT est un autre système de Microsoft. Du côté d’Apple, APFS a été conçu pour remplacer HFS Plus. La famille ext, dont ext4 est la version la plus récente citée par cette fiche, a été créée pour Linux.\n\nLes limites varient beaucoup. D’après le tableau comparatif de Microsoft, un fichier ne peut pas dépasser 4 Gio (gibioctets, une unité proche du gigaoctet) sur FAT32, la variante de FAT décrite ici. Une longue vidéo peut donc être refusée même s’il reste de la place. La limite indiquée pour NTFS et exFAT est de 2^64–1 octets, une valeur théorique immense. En pratique, le volume borne aussi la taille du fichier.\n\nPour NTFS, le tableau donne un volume maximal de 16 To ou de 256 To, selon que l’espace est attribué par unités de 4 Ko ou de 64 Ko. Ce n’est pas un plafond absolu. Une présentation de NTFS par Microsoft précise que 256 To est la limite des anciennes versions de Windows. À partir de Windows 10 version 1709 et de Windows Server 2019, elle annonce jusqu’à 8 Po (pétaoctets, une unité supérieure au téraoctet), avec des unités de 2048 Ko. La fiche du Wisconsin avance un chiffre encore bien plus élevé, 16 Eo (exaoctets), soit environ 16 millions de To, sans en préciser les conditions. Il ne correspond pas aux tailles que Microsoft dit prendre en charge.\n\nLe tableau comparatif attribue aussi à NTFS la journalisation des métadonnées, le chiffrement et l’enregistrement du propriétaire des fichiers. Il ne les reconnaît ni à exFAT ni à FAT32.\n\nPour une clé USB qui passe d’un ordinateur à l’autre, la compatibilité est souvent décisive. La fiche du Wisconsin juge FAT compatible avec Windows, macOS et Linux, mais signale des risques de corruption. Elle indique qu’exFAT fonctionne avec Windows et macOS, sans que cela exclue d’autres systèmes. Toujours selon elle, macOS peut lire NTFS mais pas y écrire, et ni Windows ni macOS ne lisent ext par défaut. Ces indications peuvent changer avec les versions des systèmes."
+    }
+  ],
+  "slug": "article-8067e1cd52985d7c6eb26330",
+  "sources": [
+    {
+      "edition": "web-5aca4972706d7bad · 2026-12-27 · ca9cc3329e588a3d517ae95b625688bf67eb48ba54776d84aa3a00d0dc7b4f99",
+      "id": "source-1ba6bc3e774f9ebc9b1a8992",
+      "locator": "https://kb.wisc.edu/helpdesk/page.php?id=11300&no_frill=1",
+      "policy": {
+        "attribution": "File Systems Overview · web-5aca4972706d7bad · 2026-12-27 · ca9cc3329e588a3d517ae95b625688bf67eb48ba54776d84aa3a00d0dc7b4f99",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "File Systems Overview · web-5aca4972706d7bad · 2026-12-27 · ca9cc3329e588a3d517ae95b625688bf67eb48ba54776d84aa3a00d0dc7b4f99",
+      "url": ""
+    },
+    {
+      "edition": "web-dcd4c1fd5ffbf496 · 2026-12-27 · 30df632b1f6e8cf60c2426509f34c03789e9322a967f20e379193f0283efd32d",
+      "id": "source-cdb34e82ad30b977db67630c",
+      "locator": "https://multicians.org/fjcc4.html",
+      "policy": {
+        "attribution": "A General-Purpose File System For Secondary Storage · web-dcd4c1fd5ffbf496 · 2026-12-27 · 30df632b1f6e8cf60c2426509f34c03789e9322a967f20e379193f0283efd32d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A General-Purpose File System For Secondary Storage · web-dcd4c1fd5ffbf496 · 2026-12-27 · 30df632b1f6e8cf60c2426509f34c03789e9322a967f20e379193f0283efd32d",
+      "url": ""
+    },
+    {
+      "edition": "web-7040c404d76d5bcb · 2026-12-27 · 2468fe64b4f03f7ce93fcc51fa755f7e5efdf744d6f01947a1bb78bd0992535d",
+      "id": "source-13c04c9e0c458ba2908cf27f",
+      "locator": "https://docs.kernel.org/filesystems/vfs.html",
+      "policy": {
+        "attribution": "Overview of the Linux Virtual File System — The Linux Kernel documentation · web-7040c404d76d5bcb · 2026-12-27 · 2468fe64b4f03f7ce93fcc51fa755f7e5efdf744d6f01947a1bb78bd0992535d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Overview of the Linux Virtual File System — The Linux Kernel documentation · web-7040c404d76d5bcb · 2026-12-27 · 2468fe64b4f03f7ce93fcc51fa755f7e5efdf744d6f01947a1bb78bd0992535d",
+      "url": ""
+    },
+    {
+      "edition": "web-0e96dc72559bc7f7 · 2026-12-27 · c4302a1aa986027b5b97183ed2e7886bf79d79336c3dadbb87818ff4b1c9850e",
+      "id": "source-dc20805da831335150497c81",
+      "locator": "https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison",
+      "policy": {
+        "attribution": "File System Functionality Comparison - Win32 apps | Microsoft Learn · web-0e96dc72559bc7f7 · 2026-12-27 · c4302a1aa986027b5b97183ed2e7886bf79d79336c3dadbb87818ff4b1c9850e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "File System Functionality Comparison - Win32 apps | Microsoft Learn · web-0e96dc72559bc7f7 · 2026-12-27 · c4302a1aa986027b5b97183ed2e7886bf79d79336c3dadbb87818ff4b1c9850e",
+      "url": ""
+    },
+    {
+      "edition": "web-93bdb4cf70d44ac6 · 2026-12-27 · ba2e5c4cfb37119c86fcf71835233963438029a819a00be8e554e535bab486dc",
+      "id": "source-91d07b5db66604e47724126b",
+      "locator": "https://docs.kernel.org/7.0/filesystems/ext4/journal.html",
+      "policy": {
+        "attribution": "3.6. Journal (jbd2) — The Linux Kernel documentation · web-93bdb4cf70d44ac6 · 2026-12-27 · ba2e5c4cfb37119c86fcf71835233963438029a819a00be8e554e535bab486dc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "3.6. Journal (jbd2) — The Linux Kernel documentation · web-93bdb4cf70d44ac6 · 2026-12-27 · ba2e5c4cfb37119c86fcf71835233963438029a819a00be8e554e535bab486dc",
+      "url": ""
+    },
+    {
+      "edition": "web-7a33be40ebb0edc8 · 2026-12-27 · 4871746d4a216380e7c67109f85d7556526c2814a3b82e9c31d84f68d8097a5c",
+      "id": "source-6b56dd5dadea8e37052c0661",
+      "locator": "https://docs-archive.freebsd.org/44doc/smm/05.fastfs/paper.html",
+      "policy": {
+        "attribution": "paper · web-7a33be40ebb0edc8 · 2026-12-27 · 4871746d4a216380e7c67109f85d7556526c2814a3b82e9c31d84f68d8097a5c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "paper · web-7a33be40ebb0edc8 · 2026-12-27 · 4871746d4a216380e7c67109f85d7556526c2814a3b82e9c31d84f68d8097a5c",
+      "url": ""
+    },
+    {
+      "edition": "web-7df1c22787c425c5 · 2026-12-27 · 175b2e16e66a226bb9d18497c89b20a5380af70b6d1429c25dedce5ac4dcac48",
+      "id": "source-799c6df29ae2d30bfc2b273c",
+      "locator": "https://homepages.uc.edu/~thomam/Intro_Unix_Text/Misc/cacm.html",
+      "policy": {
+        "attribution": "BSTJ version of C.ACM Unix paper · web-7df1c22787c425c5 · 2026-12-27 · 175b2e16e66a226bb9d18497c89b20a5380af70b6d1429c25dedce5ac4dcac48",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BSTJ version of C.ACM Unix paper · web-7df1c22787c425c5 · 2026-12-27 · 175b2e16e66a226bb9d18497c89b20a5380af70b6d1429c25dedce5ac4dcac48",
+      "url": ""
+    },
+    {
+      "edition": "web-9dd5d0cb45c79132 · 2026-12-27 · bd7f6160c17acb7774bcef5b583cc1ec2bab5af8747e7b147bafe309f2f3440d",
+      "id": "source-4f4173d4d45ba2328770b5f5",
+      "locator": "https://docs-archive.freebsd.org/44doc/smm/05.fastfs/paper-2.html",
+      "policy": {
+        "attribution": "paper, section 2. · web-9dd5d0cb45c79132 · 2026-12-27 · bd7f6160c17acb7774bcef5b583cc1ec2bab5af8747e7b147bafe309f2f3440d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "paper, section 2. · web-9dd5d0cb45c79132 · 2026-12-27 · bd7f6160c17acb7774bcef5b583cc1ec2bab5af8747e7b147bafe309f2f3440d",
+      "url": ""
+    },
+    {
+      "edition": "web-2b3a22f6c23df1de · 2026-12-27 · c0f308c3ff3abc971d11e4ab4b2704b5dd1dee58e8040b26bb6b6aa2cb7ab39f",
+      "id": "source-dc95fbf5762d1135a82f3f65",
+      "locator": "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html",
+      "policy": {
+        "attribution": "Flash-Friendly File System (F2FS) — The Linux Kernel documentation · web-2b3a22f6c23df1de · 2026-12-27 · c0f308c3ff3abc971d11e4ab4b2704b5dd1dee58e8040b26bb6b6aa2cb7ab39f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Flash-Friendly File System (F2FS) — The Linux Kernel documentation · web-2b3a22f6c23df1de · 2026-12-27 · c0f308c3ff3abc971d11e4ab4b2704b5dd1dee58e8040b26bb6b6aa2cb7ab39f",
+      "url": ""
+    },
+    {
+      "edition": "web-3a8ce98c745dccf9 · 2026-12-27 · 0720143a80d59d468461c5cbc0bc1e5fdc4fa9ffa35c88a7c87f5da72c3905ee",
+      "id": "source-0ec203f898a3c05519e0cfdc",
+      "locator": "https://pdos.csail.mit.edu/6.828/2009/readings/ritchie79evolution.html",
+      "policy": {
+        "attribution": "Early Unix history and evolution · web-3a8ce98c745dccf9 · 2026-12-27 · 0720143a80d59d468461c5cbc0bc1e5fdc4fa9ffa35c88a7c87f5da72c3905ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Early Unix history and evolution · web-3a8ce98c745dccf9 · 2026-12-27 · 0720143a80d59d468461c5cbc0bc1e5fdc4fa9ffa35c88a7c87f5da72c3905ee",
+      "url": ""
+    },
+    {
+      "edition": "web-0cd0f6f5ceabe9f2 · 2026-12-27 · 4dc383abcd6a23631a46ba7b2b1787ae9576420eadbc61a23dc0eb671430a962",
+      "id": "source-1e1cf0203137f6c8a4438d35",
+      "locator": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview",
+      "policy": {
+        "attribution": "NTFS overview | Microsoft Learn · web-0cd0f6f5ceabe9f2 · 2026-12-27 · 4dc383abcd6a23631a46ba7b2b1787ae9576420eadbc61a23dc0eb671430a962",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NTFS overview | Microsoft Learn · web-0cd0f6f5ceabe9f2 · 2026-12-27 · 4dc383abcd6a23631a46ba7b2b1787ae9576420eadbc61a23dc0eb671430a962",
+      "url": ""
+    }
+  ],
+  "title": "Système de fichiers",
+  "type": "Article"
+}
