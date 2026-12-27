@@ -21,16 +21,25 @@ def links(record):
     return {edge["target"] for edge in record["relations"]} | set(LINK.findall(text(record)))
 
 
-def sources(record):
-    """Each reference counts, even when several share one address, such as two annexes of a document."""
-    return Counter(s["url"] or s["locator"].split(" — ")[0] for s in record["sources"])
+def address(source):
+    return source["url"] or source["locator"].split(" — ")[0]
+
+
+def shared(record):
+    """Addresses that several references use, such as two annexes of one document."""
+    return {name for name, count in Counter(map(address, record["sources"])).items() if count > 1}
+
+
+def sources(record, apart=frozenset()):
+    """The title tells apart the references that share an address. A page read again can change its title, so it counts there only."""
+    return Counter(address(s) + (" · " + " ".join(s["title"].split()) if address(s) in apart else "") for s in record["sources"])
 
 
 def compare(old, new):
     """What one subject loses between two editions."""
     measures = [{(f["label"], json.dumps(f["value"], ensure_ascii=False)) for f in r["facts"]} for r in (old, new)]
     lost = [f"measure {label} {value}" for label, value in sorted(measures[0] - measures[1])]
-    for name, read in (("link to", links), ("source", sources), ("figure", numbers)):
+    for name, read in (("link to", links), ("source", lambda record: sources(record, shared(old))), ("figure", numbers)):
         lost += [f"{name} {value}" for value in sorted(read(old) - read(new))]  # A set or a count: what the new one lacks.
     return lost + [f"{field} {old[field]}" for field in ("slug", "title") if old.get(field) and old[field] != new.get(field)]
 

@@ -248,7 +248,9 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     layout = layout_once(folder, entry["article"], invoke_layout, say)
     dossier = pack(key, entry, group=group, alias=alias, filename=base.meta["filename"] if base else key + ".json",
                    origin=exchange.origin, assets=assets, layout=layout["layout"] and layout["layout"].encode(),
-                   extra={"clinical": clinical} if clinical is not None else None)
+                   extra={"clinical": clinical} if clinical is not None else None,
+                   # Its other names are known from its first instant, so that the next writing is compared with them.
+                   links=dict(names=dict(title=entry["article"]["title"], forms=list(forms))) if forms and base is None else None)
     if base is not None:
         exchange.accept(dossier, base=base)
     else:

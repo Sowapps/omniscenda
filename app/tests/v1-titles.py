@@ -438,6 +438,25 @@ class Titles(unittest.TestCase):
             study_run.OURS.clear()
             study_run.end(second, 1)
 
+    def test_two_writings_that_close_together_keep_their_own_delay(self):
+        import study_run
+        import threading
+        study_run.adopt()
+        code = "import signal, sys, time; signal.signal(signal.SIGTERM, lambda *_: (time.sleep(1), sys.exit(7))); print('ready', flush=True); time.sleep(60)"
+        service = self.service()
+        both = [service.launch([sys.executable, "-c", code], stdout=sp.PIPE) for _ in range(2)]
+        for child in both:
+            self.addCleanup(child.stdout.close)
+            child.stdout.readline()
+        service.closing.set()
+        threads = [threading.Thread(target=service.follow, args=(child,)) for child in both]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(15)
+        self.assertEqual([child.returncode for child in both], [7, 7])
+        self.assertEqual(study_run.OURS, set())
+
     def test_a_command_is_followed_from_its_first_instant(self):
         import study_run
         import threading
@@ -708,6 +727,22 @@ class Titles(unittest.TestCase):
             with self.assertRaisesRegex(exchange.Refused, "Autre nom du sujet"):
                 self.acquire(first, invoke, trade)
         self.assertIsNone(trade.tip(exchange.LOCAL))  # Nothing was published.
+
+    def test_the_names_of_the_first_writing_stop_the_second_one(self):
+        trade = self.trade()
+        with patch.object(title_acquisition, "laid_out", lambda *rest: None):
+            identity = self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1, health="no", forms=["Autre nom du sujet"]), trade)[2]
+        names = title_acquisition.names_of(exchange.Catalogue(trade.current()).dossiers())
+        self.assertEqual(names[identity][0], ["Sujet hors programme", "Autre nom du sujet"])
+        self.assertEqual(title_acquisition.Programme(exchange.RELEASE, names).twin("autre nom du sujet", names[identity][1]), "Sujet hors programme")
+
+    def test_two_annexes_of_one_document_are_two_sources(self):
+        from knowledge_losses import compare
+        source = lambda title, url="https://example.invalid/doc": dict(title=title, url=url, locator="x — y")
+        record = lambda *rows: dict(lead="Texte.", sections=[], facts=[], relations=[], sources=list(rows), slug="a", title="A")
+        old = record(source("Annexe 1"), source("Annexe 2"), source("Page", "https://example.invalid/page"))
+        self.assertIn("Annexe 2", " ".join(compare(old, record(source("Annexe 1"), source("Annexe 3"), source("Page relue", "https://example.invalid/page")))))
+        self.assertEqual(compare(old, record(source("Annexe 1"), source("Annexe 2"), source("Page relue", "https://example.invalid/page"))), [])
 
     def test_a_published_title_is_refused_before_any_cost(self):
         title = next(iter(exchange.Catalogue(exchange.RELEASE).entries.values()))[1]["article"]["title"]

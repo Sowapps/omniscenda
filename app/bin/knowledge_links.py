@@ -38,7 +38,8 @@ class Linker:
         return json.loads(raw) if raw else None
 
     def unnamed(self):
-        return [key for key, d in self.dossiers.items() if self.found[key].get("names", {}).get("title") != d.title]
+        """A title without its kind was only placed. Its names are asked once more, and those already known stay."""
+        return [key for key, d in self.dossiers.items() if self.found[key].get("names", {}).get("title") != d.title or "proper" not in self.found[key]["names"]]
 
     def learn(self, most):
         """The names of each title, once."""
@@ -48,14 +49,16 @@ class Linker:
             answers = links.ask_names([(k, self.dossiers[k].title, self.record(k)["lead"]) for k in keys], self.invoke, usage)
             self.paid(usage)
             for key, row in answers.items():
-                self.found[key] = dict(self.found[key], names=row)
+                earlier = self.found[key].get("names", {})
+                forms = [*row["forms"], *(earlier.get("forms", []) if earlier.get("title") == row["title"] else [])]
+                self.found[key] = dict(self.found[key], names=dict(row, forms=list(dict.fromkeys(forms))))
                 self.changed.add(key)
             waiting = waiting[links.TITLES:]
         return not waiting
 
     def waiting(self):
         """Passages still to judge, knowledge by knowledge. Only a program reads the texts here."""
-        names = links.Names({key: row["names"] for key, row in self.found.items() if "names" in row})
+        names = links.Names({key: row["names"] for key, row in self.found.items() if "proper" in row.get("names", {})})
         return [row for key in self.dossiers for row in links.pending(key, self.record(key), names, self.found[key], self.layout(key))]
 
     def run(self, most, shown=None):

@@ -154,8 +154,8 @@ def joined(one, other):
                 links["texts"][mark] = sorted([*kept, [a, b, target]])
     for mark, rows in other.get("refused", {}).items():
         links["refused"][mark] = [list(r) for r in sorted({tuple(r) for r in [*links["refused"].get(mark, []), *rows]})]
-    if "names" in other:
-        links.setdefault("names", other["names"])
+    if "names" in other and "proper" not in links.get("names", {}):
+        links["names"] = other["names"]
     return links
 
 

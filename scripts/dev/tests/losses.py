@@ -96,6 +96,8 @@ class Losses(unittest.TestCase):
         tools = self.root / "scripts/dev"
         tools.mkdir(parents=True)
         (tools / "losses.py").write_text((DEV / "losses.py").read_text())
+        (self.root / "app/bin").mkdir(parents=True)
+        (self.root / "app/bin/knowledge_losses.py").write_text((DEV.parents[1] / "app/bin/knowledge_losses.py").read_text())
         self.git("add", "."); self.git("commit", "-qm", "Tools")
         base = self.git("rev-parse", "HEAD")
         said = []

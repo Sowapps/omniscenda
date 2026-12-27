@@ -222,8 +222,8 @@ class Service:
                 time.sleep(5)
                 self.pulse()
         finally:
+            end(child, 40)  # Still followed while it closes its own work, so that no other end cuts it.
             study_run.OURS.discard(child.pid)
-            end(child, 40)
 
     def start_links(self):
         """The links are judged in their own process too. What is not judged now waits for the next look."""
