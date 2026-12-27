@@ -1,0 +1,20 @@
+{
+  "texts": {
+    "76ea94265be11dfb8996db9362605861acdee4570e3b5c8a985482cbd60d8dd8": [
+      [
+        184,
+        192,
+        "article-f40cbfb7db3242c080cc6fdb"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "RFC 5322 — Format des messages de courrier électronique sur Internet",
+    "proper": true,
+    "forms": [
+      "RFC 5322 — Format des messages de courrier électronique sur Internet",
+      "RFC 5322"
+    ]
+  }
+}
