@@ -1,0 +1,45 @@
+{
+  "texts": {
+    "588a4cda4d72a5fb25079442cf97b51122866e87ee541d58be861af92e84b8f5": [
+      [
+        146,
+        149,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        367,
+        371,
+        "article-fba73214e60ba237adbf99cd"
+      ],
+      [
+        416,
+        419,
+        "article-77f356d21011ed66427eda33"
+      ]
+    ]
+  },
+  "refused": {
+    "a5a930a24b7375b799b76646725ad7184e183510fcb2678153439c1fee5f8df0": [
+      [
+        705,
+        714,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "e559fa291a4046875fec134338b5b85c7578c20282fb824c3b3d24679f56d499": [
+      [
+        286,
+        289,
+        "article-c04befbb7f43009576bfbb0e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "World Wide Web Consortium",
+    "proper": true,
+    "forms": [
+      "World Wide Web Consortium",
+      "W3C"
+    ]
+  }
+}
