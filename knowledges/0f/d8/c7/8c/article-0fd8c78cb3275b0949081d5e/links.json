@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "398cbbc13d4e9f934e2ed875ec1535a6fe765c3b443a134f4e2687e7439ab6d3": [
+      [
+        550,
+        584,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "30a642a27319a3d2773019a6e170f61285d793fdba1561e5a0ae965824018d39": [
+      [
+        1647,
+        1659,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "d8cd2eb2dd641e5c69ec39e6062e68b14ac0e947aa7ba12eb74527fc8ec40c3f": [
+      [
+        342,
+        353,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ]
+  },
+  "refused": {
+    "e026c512ffd96e064d1ddb178565c7f7c1902f69ebdb342fb95ebb7d30916989": [
+      [
+        533,
+        542,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Sécheresse",
+    "proper": false,
+    "forms": [
+      "Sécheresse",
+      "Sécheresses"
+    ]
+  }
+}
