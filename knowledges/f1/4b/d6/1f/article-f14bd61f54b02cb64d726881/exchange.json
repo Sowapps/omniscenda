@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Maladie infectieuse virale bénigne des voies respiratoires supérieures, touchant le nez et la gorge, étudiée en médecine.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/maladies-et-symptomes",
+  "alias": "rhume",
+  "filename": "article-f14bd61f54b02cb64d726881.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f0bfe3893d512e6fdcaf341c5e5bbd973e74e5cf0fcd3c728fb60b34878042a4",
+    "layout.json": "2957092740e3f6ce8b0e2be68865d8c60970b4d5082f1b8b46eed58a62977fc8",
+    "links.json": "b51086433449eb8d3922a3f9b46153f961a725f475483bc4888176b49a149a6c",
+    "record.json": "2cfa8fd3d1a62b4dd76eb4531b2b338d5012d9c7b0d6055efedfa8a9ccd5e92e"
+  }
+}
