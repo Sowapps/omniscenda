@@ -1,22 +1,23 @@
 {
+  "clinical": false,
   "format": 1,
   "origin": "forge",
-  "revision": 2,
+  "revision": 3,
   "group": "mathematiques/statistiques",
   "alias": "coefficient-de-correlation",
   "filename": "article-695c4cee526074bc97eb1711.json",
   "order": [
     "article",
-    "history",
-    "versions"
+    "versions",
+    "history"
   ],
-  "status": "to-complete",
+  "status": "published",
   "files": {
-    "history.json": "484943320ec54b7790d5948daa16653f0c860908eca7cf0812fe85dabd8e767a",
-    "layout.json": "d41347620e1a5e8e5c3ef6cb3554e362cbd38cbcb61008adcd9388b5a35a46d1",
+    "history.json": "cab50b16977654adae0c0cb428183142959763baaeb360d2827cb74450a2b7ad",
+    "layout.json": "2f7413dc287013d611f830c67557659880d3fa5cf0229d462adce6be185e75d3",
     "links.json": "fa193d724570af4ea60f53a0ce28b0f2d097d86fd29cbb8b8fea27f71af2866d",
-    "record.json": "27b562eb3335e52c9b1eaef9ae7c98123e738eba3beaeae04eaa7f346b822415",
-    "revisions/1/record.json": "fa74dad8579ca1ed21008ffefe50071093e6dccad7cab2da02c3679c30c5d8f5"
-  },
-  "reason": "short"
+    "record.json": "e15265712675b102cbf69eb86b636f4db3aac9b87eb23ef2059b4576c65a4cc7",
+    "revisions/1/record.json": "fa74dad8579ca1ed21008ffefe50071093e6dccad7cab2da02c3679c30c5d8f5",
+    "revisions/2/record.json": "27b562eb3335e52c9b1eaef9ae7c98123e738eba3beaeae04eaa7f346b822415"
+  }
 }
