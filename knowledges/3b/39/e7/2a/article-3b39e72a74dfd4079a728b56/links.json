@@ -1,0 +1,27 @@
+{
+  "texts": {},
+  "refused": {
+    "f0a0df32cea92530b7e3cae3b0935ddb4155078b3f74ee41fa47c7d23052bfde": [
+      [
+        597,
+        605,
+        "article-594ad6cf947e5dbb2f5dccdb"
+      ]
+    ],
+    "5cd9f5d105674b312d07c864c6651c2c2a2365a8125615aa577fce7fd3f5af3b": [
+      [
+        163,
+        171,
+        "article-594ad6cf947e5dbb2f5dccdb"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Proclamation d’émancipation de Lincoln aux États-Unis en 1863",
+    "proper": true,
+    "forms": [
+      "Proclamation d’émancipation de Lincoln aux États-Unis en 1863",
+      "Proclamation d’émancipation"
+    ]
+  }
+}
