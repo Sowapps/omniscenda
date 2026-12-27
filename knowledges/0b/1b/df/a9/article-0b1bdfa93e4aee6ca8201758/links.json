@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "33e9ef8ff637cfde7a0a1fdede9bb04c5cc6569c649250d7280e68c08f294ff6": [
+      [
+        626,
+        631,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "62dee9666a0b538c6a9e7ceafaef24b738386b75241b71fdd13528769763eb7b": [
+      [
+        229,
+        240,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "33e9ef8ff637cfde7a0a1fdede9bb04c5cc6569c649250d7280e68c08f294ff6": [
+      [
+        452,
+        461,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Lac Yellowstone",
+    "proper": true,
+    "forms": [
+      "Lac Yellowstone"
+    ]
+  }
+}
