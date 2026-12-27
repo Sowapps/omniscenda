@@ -1,0 +1,30 @@
+{
+  "texts": {
+    "681aaa2aa3c6a18ea585a0edbbbbec74af59dab1d657a73f3c41832529cf257d": [
+      [
+        253,
+        261,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ],
+      [
+        268,
+        276,
+        "article-91f9e39064e22793cb226e1b"
+      ],
+      [
+        317,
+        329,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Problème de Gettier",
+    "proper": false,
+    "forms": [
+      "Problème de Gettier",
+      "problèmes de Gettier"
+    ]
+  }
+}
