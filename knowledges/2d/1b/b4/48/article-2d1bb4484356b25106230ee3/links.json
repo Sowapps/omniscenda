@@ -1,0 +1,57 @@
+{
+  "texts": {
+    "e570be1340cc8ec1ca8985dc91d674b2294ebaebffb85ea90b913662ac4f71f1": [
+      [
+        81,
+        86,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "57ea71d4e9fb67a677a41db7883e439a2fb0ebcae0d3d28c1fe0aabf7f3a792d": [
+      [
+        172,
+        178,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "c2c84dccc9d60da7d7f3e235c08eea96a641118a330a266ab8f3d61cbf46d67c": [
+      [
+        861,
+        873,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "9fe34ca74240e982e96a321486963b0b217b3b6b3b6a6d7c37ec1c72275ec367": [
+      [
+        707,
+        721,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ],
+    "a29982845eb6e8aef5ae1b550fd0a1068b54f3738358c5fd70fbdc99eabfd596": [
+      [
+        570,
+        576,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "cfe41e79f858e5ebdaa2b7553c6d0ef58bc1fea8db028feaa366386427855791": [
+      [
+        1104,
+        1118,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Température moyenne mondiale",
+    "proper": false,
+    "forms": [
+      "Température moyenne mondiale",
+      "température moyenne globale",
+      "température moyenne à la surface de la Terre"
+    ]
+  }
+}
