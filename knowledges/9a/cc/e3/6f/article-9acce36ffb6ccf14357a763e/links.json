@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "32fb949845c12ccbe44cdb8fae3395c68fb6eb48bf7433c100263b588673f7c1": [
+      [
+        65,
+        71,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        247,
+        252,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "22d1de83a6dc0ed9815d588d4be1debbddf9e7f3c96449acc6ec12cb10c14592": [
+      [
+        58,
+        65,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "001717603ea39a2f2355da40842d7099b947ef6e78e3e854cd33f406d75ac9d8": [
+      [
+        943,
+        950,
+        "article-3a3240a3aacc1a28af361b86"
+      ],
+      [
+        955,
+        962,
+        "article-3d989b659ee06d6d46f38b81"
+      ],
+      [
+        969,
+        976,
+        "article-1b0b3f439882e4d459206acd"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Uranus",
+    "proper": true,
+    "forms": [
+      "Uranus",
+      "planète Uranus"
+    ]
+  }
+}
