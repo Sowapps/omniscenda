@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "b9f3ddf00dea4dcb0dd6e2719d09c0ec5c1ccffd5312eaa60ab307d210b285c5": [
+      [
+        377,
+        382,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "a303c591dac601b95bff9c1fc5b5928aec259319a5e012c6e07db5f288c865ef": [
+      [
+        1049,
+        1060,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ],
+    "27f5b8f9e3b450188a4fa3b621293483a82123387ae69e6941bad2504a60f96e": [
+      [
+        421,
+        433,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "ea14de7ed0e73adc32a214cb48f918f3f13813d4c731a93634344552475bc6ab": [
+      [
+        512,
+        526,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "refused": {
+    "5d2954a4a1c4ee14aabfb68bb3b8bade7f929f45306086202354e88e3158d420": [
+      [
+        195,
+        202,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "ea14de7ed0e73adc32a214cb48f918f3f13813d4c731a93634344552475bc6ab": [
+      [
+        186,
+        192,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Niveau moyen des mers",
+    "proper": false,
+    "forms": [
+      "Niveau moyen des mers",
+      "niveau moyen de la mer"
+    ]
+  }
+}
