@@ -1,0 +1,219 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c7c4646ec597ee4642225135",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un gène est l'unité physique et fonctionnelle de base de l'hérédité. Il s'agit d'une portion d'ADN, la molécule qui porte l'information héréditaire dans les chromosomes. Cette portion est copiée en ARN, une molécule voisine de l'ADN. Selon le gène, l'ARN est lui-même le produit utile, ou bien il sert à fabriquer une protéine. Chez l'humain, les gènes qui permettent de produire des protéines sont au nombre d'environ 19 900 selon MedlinePlus, le site d'information de la Bibliothèque nationale de médecine des États-Unis. Le total est plus élevé et reste discuté, car de nombreux autres gènes ne codent aucune protéine.",
+  "leadRefs": [
+    "source-b7e302e365de8a38321bd48f",
+    "source-76978eac8e42e6e8d2b6b207"
+  ],
+  "policy": {
+    "attribution": "Gène",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l'ADN au produit du gène",
+      "refs": [
+        "source-b7e302e365de8a38321bd48f",
+        "source-1376733293a6af7302a283b1",
+        "source-ce8ff921d994b9a5c6242dba",
+        "source-76978eac8e42e6e8d2b6b207"
+      ],
+      "text": "L'information d'un gène tient à l'enchaînement de ses éléments chimiques, les bases, associées deux à deux en paires le long de l'ADN. Pour être utilisée, elle est d'abord recopiée sous forme d'ARN : c'est la transcription. Pour une partie des gènes, une seconde étape, la traduction, produit une protéine à partir de cet ARN, appelé ARN messager. Une structure de la cellule, le ribosome, le lit par groupes de trois nucléotides, les maillons de l'ARN. Chaque groupe forme un codon. Un codon désigne en général un acide aminé, l'un des éléments qui composent les protéines. L'ordre des codons détermine ainsi celui des acides aminés. L'assemblage se poursuit jusqu'à un codon stop, qui ne correspond à aucun acide aminé. Les protéines sont nécessaires au fonctionnement de l'organisme.\n\nD'autres gènes s'arrêtent à la première étape. Leur produit final est un ARN dit non codant, c'est-à-dire qui n'est pas traduit en protéine. Beaucoup de ces gènes contribuent à contrôler l'activité d'autres gènes. Un gène n'est donc pas toujours la recette d'une protéine.\n\nLes gènes ne sont pas tous actifs en même temps. À un moment donné, chaque cellule n'utilise qu'une partie des siens. Au cours du développement, cette régulation contribue à rendre une cellule du cerveau différente d'une cellule du foie. Elle permet aussi aux cellules de réagir rapidement aux changements de leur environnement. Elle s'exerce le plus souvent lors de la transcription : des protéines, les facteurs de transcription, se fixent sur des régions régulatrices du gène et augmentent ou diminuent sa copie en ARN. Ce processus complexe n'est pas encore entièrement compris.\n\nUn commentaire publié en 2018 dans BMC Biology propose une définition qui réunit les gènes codant une protéine et ceux à ARN non codant : un gène est un intervalle de l'ADN d'un chromosome, transcrit en un ARN fonctionnel, ou transcrit puis traduit en une protéine fonctionnelle. L'auteur reconnaît que le mot « fonctionnel » reste lui-même difficile à définir. Cette définition écarte les pseudogènes, des vestiges de vrais gènes qui ont perdu leur fonction."
+    },
+    {
+      "heading": "Une taille variable et une structure morcelée",
+      "refs": [
+        "source-b7e302e365de8a38321bd48f",
+        "source-9f44981f7dffa01db9f34839",
+        "source-8878f5ba9fdeb62729ae30c7",
+        "source-76978eac8e42e6e8d2b6b207"
+      ],
+      "text": "Les gènes humains ont des tailles très inégales : de quelques centaines à plus de 2 millions de paires de bases.\n\nChez les eucaryotes, les organismes dont les cellules ont un noyau, les gènes peuvent être formés de segments alternés. Les exons sont conservés dans l'ARN mature ; les introns, intercalés entre eux, en sont retirés. Une étude internationale publiée en 2004 dans PLoS Biology a décrit cette structure à partir de 41 118 copies d'ARN humains, converties en ADN pour être analysées. La longueur médiane du dernier exon y est de 786 paires de bases, plus que celle des autres exons. Celle du premier intron atteint 3 152 paires de bases, plus que celle des autres introns.\n\nUn même gène peut aussi donner plusieurs ARN différents, selon les segments assemblés : c'est l'épissage alternatif. Dans la définition proposée en 2018 dans BMC Biology, ces variantes issues d'un même emplacement comptent pour un seul gène. Le nombre d'ARN recensés dépasse ainsi largement celui des gènes."
+    },
+    {
+      "heading": "La découverte du support chimique",
+      "refs": [
+        "source-76978eac8e42e6e8d2b6b207",
+        "source-9a2f5d181de00b20e8327d8d",
+        "source-d3860014805c8072237bce35",
+        "source-b7e302e365de8a38321bd48f"
+      ],
+      "text": "La notion de gène a évolué depuis les travaux de Mendel sur l'hérédité. Selon l'Institut national de recherche sur le génome humain des États-Unis, c'est le botaniste danois Wilhelm Johannsen qui a proposé le mot « gène », pour désigner les unités de l'hérédité issues des idées de Mendel. Pendant longtemps, la nature chimique du support de l'hérédité est restée inconnue. Les biochimistes supposaient que les protéines, chimiquement plus complexes, transmettaient les caractères, et que l'ADN jouait surtout un rôle de structure.\n\nUne série d'expériences sur le pneumocoque, une bactérie capable de provoquer une pneumonie, a changé cette vision. Frederick Griffith avait constaté qu'une souche peu dangereuse pouvait devenir virulente au contact de bactéries virulentes tuées par la chaleur. Au début des années 1940, Oswald Avery, Colin MacLeod et Maclyn McCarty ont cherché à purifier la substance responsable. Les enzymes qui dégradent les protéines, les lipides ou l'ARN ne la détruisaient pas. Selon la présentation qu'en donne le même institut, ils avaient isolé l'ADN, capable de produire un changement durable et héréditaire.\n\nBien plus tard, entre 1990 et 2003, le Projet génome humain a entrepris de lire l'ensemble de l'ADN humain et d'y situer les gènes."
+    },
+    {
+      "heading": "Le décompte des gènes humains",
+      "refs": [
+        "source-76978eac8e42e6e8d2b6b207",
+        "source-9f44981f7dffa01db9f34839"
+      ],
+      "text": "Au lancement du Projet génome humain, on supposait que l'être humain possédait 100 000 gènes. Les deux premières publications du génome ont ramené le nombre de gènes codant des protéines à 31 000 pour l'une et 26 588 pour l'autre. En 2004, une version plus complète a conduit à en estimer 24 000.\n\nLes catalogues se sont depuis rapprochés, sans coïncider. D'après le commentaire de 2018 dans BMC Biology, qui compare des relevés de juillet 2018, Gencode comptait 19 901 gènes codant des protéines, RefSeq 20 345, Ensembl 20 376 et CHESS 21 306. L'auteur a participé à la création de CHESS et admet que cette base, plus large, peut contenir davantage de faux positifs. Gencode et Ensembl ne sont pas indépendants, puisque le premier intègre l'annotation automatique du second.\n\nLe désaccord est plus fort pour les gènes à ARN non codant. Pour les seuls longs ARN non codants, les mêmes catalogues allaient de 14 720 à 18 484 gènes. Tous types confondus, les gènes à ARN y étaient plus nombreux que les gènes codant des protéines. Ces chiffres décrivent l'état des bases en 2018 et ont pu changer depuis. Le total dépend d'abord de la définition retenue. Il reste aussi difficile de distinguer un vrai gène fonctionnel d'un ARN produit sans rôle biologique."
+    },
+    {
+      "heading": "Allèles, variations et maladies",
+      "refs": [
+        "source-b7e302e365de8a38321bd48f",
+        "source-9c76ab4fab2011c180b2d6ec",
+        "source-8878f5ba9fdeb62729ae30c7"
+      ],
+      "text": "Une personne possède en général deux copies de chaque gène, l'une héritée de sa mère, l'autre de son père. Les versions d'un même gène qui diffèrent légèrement par leur séquence s'appellent des allèles. Ces petites différences contribuent aux traits physiques propres à chacun.\n\nCertaines variations peuvent modifier une protéine. L'étude de 2004 parue dans PLoS Biology a examiné 72 027 variations situées dans des gènes humains : des changements d'une seule base et de courtes insertions ou pertes de bases. Dans les parties codantes, elle a relevé 13 215 changements qui remplacent un constituant de la protéine par un autre, et 315 qui introduisent un signal d'arrêt prématuré. Les auteurs indiquent que de telles variations peuvent altérer la protéine, avoir un effet visible ou entraîner une maladie. Ce relevé ne dit pas combien d'entre elles sont réellement nocives.\n\nLe gène CFTR, situé sur le chromosome 7, en offre un exemple. Des variants de ce gène peuvent causer la mucoviscidose, une maladie héréditaire. Le gène existe chez tout le monde : ce sont certaines de ses versions qui sont en cause, et non sa présence. Chez une personne atteinte, les deux copies du gène sont altérées. Ses parents portent chacun une copie altérée, le plus souvent sans présenter de signes de la maladie. On parle de transmission autosomique récessive. Cet exemple ne permet pas de conclure sur les autres maladies héréditaires."
+    },
+    {
+      "heading": "Naissance et disparition des gènes",
+      "refs": [
+        "source-9f44981f7dffa01db9f34839"
+      ],
+      "text": "Le répertoire des gènes change au fil de l'évolution. Une synthèse publiée en 2025 dans la revue Genes décrit plusieurs voies de formation chez les eucaryotes. L'une des principales est la duplication : un gène est copié, une copie garde le rôle d'origine et l'autre peut accumuler des mutations. Cette dernière acquiert parfois une fonction nouvelle. Les deux copies peuvent aussi se partager la fonction ancienne, ou l'une d'elles devenir un pseudogène.\n\nD'autres gènes apparaissent de novo, à partir d'un ADN qui ne codait auparavant aucune protéine. La synthèse cite également le transfert horizontal, c'est-à-dire le passage d'un gène entre organismes sans lien de descendance, le réemploi de gènes viraux et le brassage d'exons, qui recombine des morceaux de gènes existants.\n\nLes récepteurs olfactifs, qui servent à détecter les odeurs, illustrent la duplication. Ils forment la plus grande famille de gènes des vertébrés. L'humain en possède plus de 400 fonctionnels et à peu près autant de pseudogènes. Autre exemple, le gène ARHGAP11B, impliqué dans le développement du cortex cérébral, est présent chez l'humain mais absent chez les autres primates. Il provient de la duplication partielle d'un gène plus ancien, suivie de mutations.\n\nLa fréquence réelle des naissances de novo et la stabilité de ces gènes au cours de l'évolution restent des questions ouvertes."
+    }
+  ],
+  "slug": "article-c7c4646ec597ee4642225135",
+  "sources": [
+    {
+      "edition": "web-8616d3fd9ac1e894 · 2026-12-27 · 1f60aa06c07ab252d2d251c85ebb056166c51c60fd6a60585f592e5c5962a90d",
+      "id": "source-b7e302e365de8a38321bd48f",
+      "locator": "https://medlineplus.gov/genetics/understanding/basics/gene/",
+      "policy": {
+        "attribution": "What is a gene?: MedlinePlus Genetics · web-8616d3fd9ac1e894 · 2026-12-27 · 1f60aa06c07ab252d2d251c85ebb056166c51c60fd6a60585f592e5c5962a90d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is a gene?: MedlinePlus Genetics · web-8616d3fd9ac1e894 · 2026-12-27 · 1f60aa06c07ab252d2d251c85ebb056166c51c60fd6a60585f592e5c5962a90d",
+      "url": ""
+    },
+    {
+      "edition": "PMC6100717 · 2026-12-27 · 1e88b3f9e38463fa57229602f49d54d8f2698cbd15f66f59e1b2ef2c79b838cf",
+      "id": "source-76978eac8e42e6e8d2b6b207",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6100717.1/PMC6100717.1.xml",
+      "policy": {
+        "attribution": "Open questions: How many genes do we have? · PMC6100717 · 2026-12-27 · 1e88b3f9e38463fa57229602f49d54d8f2698cbd15f66f59e1b2ef2c79b838cf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Open questions: How many genes do we have? · PMC6100717 · 2026-12-27 · 1e88b3f9e38463fa57229602f49d54d8f2698cbd15f66f59e1b2ef2c79b838cf",
+      "url": ""
+    },
+    {
+      "edition": "web-5d972640e82a1b34 · 2026-12-27 · ede125f0a321d93fded2aacae9b74c419f496e481fb2919b2784bb8691a1e7d2",
+      "id": "source-1376733293a6af7302a283b1",
+      "locator": "https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/",
+      "policy": {
+        "attribution": "How do genes direct the production of proteins?: MedlinePlus Genetics · web-5d972640e82a1b34 · 2026-12-27 · ede125f0a321d93fded2aacae9b74c419f496e481fb2919b2784bb8691a1e7d2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How do genes direct the production of proteins?: MedlinePlus Genetics · web-5d972640e82a1b34 · 2026-12-27 · ede125f0a321d93fded2aacae9b74c419f496e481fb2919b2784bb8691a1e7d2",
+      "url": ""
+    },
+    {
+      "edition": "web-4321c6b81a1a772f · 2026-12-27 · c7b4f1f54d4ed6002c0821e71f08414df53bb25748b86930481b97d41d3ffe83",
+      "id": "source-ce8ff921d994b9a5c6242dba",
+      "locator": "https://medlineplus.gov/genetics/understanding/howgeneswork/geneonoff/",
+      "policy": {
+        "attribution": "Can genes be turned on and off in cells?: MedlinePlus Genetics · web-4321c6b81a1a772f · 2026-12-27 · c7b4f1f54d4ed6002c0821e71f08414df53bb25748b86930481b97d41d3ffe83",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Can genes be turned on and off in cells?: MedlinePlus Genetics · web-4321c6b81a1a772f · 2026-12-27 · c7b4f1f54d4ed6002c0821e71f08414df53bb25748b86930481b97d41d3ffe83",
+      "url": ""
+    },
+    {
+      "edition": "PMC12193501 · 2026-12-27 · 2a8346b800431e173a9ca05f3d29ee94c399e4d5a36af93a64cd4af2b73ed6c2",
+      "id": "source-9f44981f7dffa01db9f34839",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12193501.1/PMC12193501.1.xml",
+      "policy": {
+        "attribution": "Origin and Evolution of Genes in Eukaryotes: Mechanisms, Dynamics, and Functional Implications · PMC12193501 · 2026-12-27 · 2a8346b800431e173a9ca05f3d29ee94c399e4d5a36af93a64cd4af2b73ed6c2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Origin and Evolution of Genes in Eukaryotes: Mechanisms, Dynamics, and Functional Implications · PMC12193501 · 2026-12-27 · 2a8346b800431e173a9ca05f3d29ee94c399e4d5a36af93a64cd4af2b73ed6c2",
+      "url": ""
+    },
+    {
+      "edition": "PMC393292 · 2026-12-27 · 5b52ba0f0ad0120a0177eb17434d08b31678ac2b151f868a00734713ea73b0ff",
+      "id": "source-8878f5ba9fdeb62729ae30c7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC393292.1/PMC393292.1.xml",
+      "policy": {
+        "attribution": "Integrative Annotation of 21,037 Human Genes Validated by Full-Length cDNA Clones · PMC393292 · 2026-12-27 · 5b52ba0f0ad0120a0177eb17434d08b31678ac2b151f868a00734713ea73b0ff",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Integrative Annotation of 21,037 Human Genes Validated by Full-Length cDNA Clones · PMC393292 · 2026-12-27 · 5b52ba0f0ad0120a0177eb17434d08b31678ac2b151f868a00734713ea73b0ff",
+      "url": ""
+    },
+    {
+      "edition": "web-475cf1dabdcf5634 · 2026-12-27 · 5b99f5033bf14e6d066b2ce8415d63856f6fe6b0f7eb32f82f49f5c5bc67127e",
+      "id": "source-9a2f5d181de00b20e8327d8d",
+      "locator": "https://www.genome.gov/25520244/online-education-kit-1909-the-word-gene-coined",
+      "policy": {
+        "attribution": "1909: The Word Gene Coined · web-475cf1dabdcf5634 · 2026-12-27 · 5b99f5033bf14e6d066b2ce8415d63856f6fe6b0f7eb32f82f49f5c5bc67127e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1909: The Word Gene Coined · web-475cf1dabdcf5634 · 2026-12-27 · 5b99f5033bf14e6d066b2ce8415d63856f6fe6b0f7eb32f82f49f5c5bc67127e",
+      "url": ""
+    },
+    {
+      "edition": "web-e09657caca537cb0 · 2026-12-27 · 948cd5890de3164e03e902a9f9bbde79ff5b674b1f602cde5bf954e7e17acc11",
+      "id": "source-d3860014805c8072237bce35",
+      "locator": "https://www.genome.gov/25520250/online-education-kit-1944-dna-is-transforming-principle",
+      "policy": {
+        "attribution": "1944: DNA is \\\"Transforming Principle\\\" · web-e09657caca537cb0 · 2026-12-27 · 948cd5890de3164e03e902a9f9bbde79ff5b674b1f602cde5bf954e7e17acc11",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1944: DNA is \\\"Transforming Principle\\\" · web-e09657caca537cb0 · 2026-12-27 · 948cd5890de3164e03e902a9f9bbde79ff5b674b1f602cde5bf954e7e17acc11",
+      "url": ""
+    },
+    {
+      "edition": "web-0c88523fb82966ff · 2026-12-27 · c1ad353e06b8f5540ccdc2a6f7ea644df0d5e4e0bab966181da57cf21580b162",
+      "id": "source-9c76ab4fab2011c180b2d6ec",
+      "locator": "https://medlineplus.gov/genetics/condition/cystic-fibrosis/",
+      "policy": {
+        "attribution": "Cystic fibrosis: MedlinePlus Genetics · web-0c88523fb82966ff · 2026-12-27 · c1ad353e06b8f5540ccdc2a6f7ea644df0d5e4e0bab966181da57cf21580b162",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cystic fibrosis: MedlinePlus Genetics · web-0c88523fb82966ff · 2026-12-27 · c1ad353e06b8f5540ccdc2a6f7ea644df0d5e4e0bab966181da57cf21580b162",
+      "url": ""
+    }
+  ],
+  "title": "Gène",
+  "type": "Article"
+}
