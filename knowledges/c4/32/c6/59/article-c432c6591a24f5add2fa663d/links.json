@@ -1,0 +1,61 @@
+{
+  "texts": {
+    "f81d002050d1c32821228fca2cc6e3c3df2e989ae5127eb8c376db0f895f7df9": [
+      [
+        315,
+        320,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "30c13eef6af7228909d10b6761537ba234e536a49fa15d16ee914b4dba3cd5bc": [
+      [
+        182,
+        188,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "44a4f0f45ec152d57b188d75b6595aae936841bd0a5296a4203157db22114511": [
+      [
+        287,
+        295,
+        "article-3de52726b17a932febc368c2"
+      ],
+      [
+        1147,
+        1156,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ],
+    "1555ef0f5e4c70602c6c74ababcba1146610c1e4bf3a15979b03385740e35f5a": [
+      [
+        81,
+        85,
+        "article-760fb3938308e95e5fd19d3d"
+      ],
+      [
+        140,
+        146,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        630,
+        637,
+        "article-8fc26da5f7ac02028fd4fc69"
+      ],
+      [
+        685,
+        690,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Ellipse",
+    "proper": false,
+    "forms": [
+      "Ellipse",
+      "ellipses"
+    ]
+  }
+}
