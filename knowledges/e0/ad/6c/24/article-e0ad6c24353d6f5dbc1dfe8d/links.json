@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "29af9f8ef5ca55518dd512dc9fcfc85d221ef7f4f271cdb1d2c98354656cc903": [
+      [
+        367,
+        378,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "276d0ce4a723a0ee289ad4c901717ee7bb05ab852ca26e13f74368730447099d": [
+      [
+        1356,
+        1367,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "3281e4674e9d6f2519e00a7d973e1e52d6c0e54495fe644ddcfa283ff9ab8dfb": [
+      [
+        591,
+        607,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ]
+  },
+  "refused": {
+    "798c75a0d2947435558a77bb803a60777a90126b9ca54fcc917a34aa5d5b420e": [
+      [
+        133,
+        138,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "fa8242bbd375c714d97fb92e58e4198b74cf82e7c317b916e630200c82a3a542": [
+      [
+        611,
+        613,
+        "article-294728bb68b42cd1e309a1c1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Debian",
+    "proper": true,
+    "forms": [
+      "Debian",
+      "Debian GNU/Linux"
+    ]
+  }
+}
