@@ -3,9 +3,11 @@
   "refused": {},
   "names": {
     "title": "Cuisine japonaise",
+    "proper": false,
     "forms": [
-      "cuisine du Japon",
+      "Cuisine japonaise",
       "gastronomie japonaise",
+      "cuisine du Japon",
       "cuisine nippone"
     ]
   }

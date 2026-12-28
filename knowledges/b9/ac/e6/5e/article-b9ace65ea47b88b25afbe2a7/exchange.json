@@ -3,8 +3,8 @@
   "meaning": "La cuisine japonaise est l’ensemble des plats, des produits, des techniques et des traditions culinaires du Japon, dans le domaine de la gastronomie.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "alimentation/nutrition",
+  "revision": 2,
+  "group": "alimentation/cuisines-du-monde",
   "alias": "cuisine-japonaise",
   "filename": "article-b9ace65ea47b88b25afbe2a7.json",
   "order": [
@@ -14,9 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "05dfeebc9190bcd0fef79f0a1a5a1bd4b2de9f8b479b7f758bcef3f6a1c5eba3",
+    "history.json": "eead709144898ef8e33ab197831b8bf42fa9b7e7b946c451bb6db92d416476c3",
     "layout.json": "3ebcd4488a445d38327ad276ff80172ee8d7a60b0778df1c7899dd2803ccd38f",
-    "links.json": "1cb917a9c754258cb0fb20a64cea38c92d38d4f50bc3e4781f1d040c69228df5",
-    "record.json": "fc905472904f0921a0c5cd754f54198ccf94d5846b4a34b0c81380193519c97c"
+    "links.json": "4410c7f741ef283cb69a56d71231e83c76af88d59e12f4aeefad5c304b80f3dc",
+    "record.json": "c278da07eed00c991bb96bcef33f8ed749600b870d3f7900232ea11cf2e5897b",
+    "revisions/1/record.json": "fc905472904f0921a0c5cd754f54198ccf94d5846b4a34b0c81380193519c97c"
   }
 }
