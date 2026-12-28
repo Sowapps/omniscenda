@@ -1,9 +1,68 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "085f2c3c808a83ac8cb1b85242ec0cc8708d0a5a8ebbd5eed6391693a6c17f89": [
+      [
+        127,
+        130,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        660,
+        664,
+        "article-fba73214e60ba237adbf99cd"
+      ],
+      [
+        742,
+        745,
+        "article-fd03f2a1084fb5d7f1dbf4d8"
+      ],
+      [
+        846,
+        871,
+        "article-98cade58155cd017710310bf"
+      ]
+    ],
+    "5a7f4d3e360a4064259dfca050a5407acf7d07a94daf37688c5d9c7766e66859": [
+      [
+        253,
+        256,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ],
+    "396b802d41075ee85d34ee6ddc98cd27fc70b2153ce46a2e93827d9caca77a33": [
+      [
+        126,
+        153,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ]
+  },
+  "refused": {
+    "085f2c3c808a83ac8cb1b85242ec0cc8708d0a5a8ebbd5eed6391693a6c17f89": [
+      [
+        742,
+        745,
+        "article-c04befbb7f43009576bfbb0e"
+      ]
+    ],
+    "396b802d41075ee85d34ee6ddc98cd27fc70b2153ce46a2e93827d9caca77a33": [
+      [
+        292,
+        295,
+        "article-c04befbb7f43009576bfbb0e"
+      ],
+      [
+        700,
+        703,
+        "article-29363043df3c92a80c5bc667"
+      ]
+    ]
+  },
   "names": {
     "title": "WHATWG",
+    "proper": true,
     "forms": [
+      "WHATWG",
       "Web Hypertext Application Technology Working Group"
     ]
   }
