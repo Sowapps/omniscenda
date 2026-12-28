@@ -1,9 +1,59 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "74bf5f294a000885fe4c8ee12c02e532861ee0468bccec0ed438c7a3345a1584": [
+      [
+        50,
+        65,
+        "article-df6099f12ed71ede7b932d19"
+      ],
+      [
+        441,
+        450,
+        "article-07444726d5a3054ed9b8dc50"
+      ]
+    ],
+    "818ca7d91a19d589552943bb343c488f3a6d9c3ef7e65ce1e53c7ec8da7e6d9d": [
+      [
+        1226,
+        1249,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ],
+    "40298c341f65a3bd4a4b747ba02645d8eee8a666217089a4896b27c12c56f4b7": [
+      [
+        649,
+        658,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        1693,
+        1703,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ]
+  },
+  "refused": {
+    "74bf5f294a000885fe4c8ee12c02e532861ee0468bccec0ed438c7a3345a1584": [
+      [
+        503,
+        518,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "0818626d80d82cbf72899a7ec610f90b0a2ef8835e7b9b41be7f15b1da15f5c3": [
+      [
+        1043,
+        1058,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
   "names": {
     "title": "Prévalence",
+    "proper": false,
     "forms": [
+      "Prévalence",
+      "prévalences",
       "taux de prévalence"
     ]
   }
