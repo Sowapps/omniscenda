@@ -1,6 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f0ae066a989886ba32fd16f9ae11e1e76d619006cc08b26c47e0680ee5d5331c": [
+      [
+        205,
+        210,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ],
+    "82de563e2f3320c43bd472e5c19c26d5cdc4ea693dfd347049bbbf429548d59b": [
+      [
+        1479,
+        1486,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ],
+    "f4478b1746885d0cc018651913a16ad7c6201d641bbe82de267d2a671a830cc0": [
+      [
+        424,
+        437,
+        "article-3cec1d46d8d0e7edb6412023"
+      ],
+      [
+        458,
+        468,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "9faa700ffc714dcd0ea4038593c16ebe7b2fe1428618b4842f1c6fc1e08385ea": [
+      [
+        90,
+        99,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Rhume",
     "proper": false,
