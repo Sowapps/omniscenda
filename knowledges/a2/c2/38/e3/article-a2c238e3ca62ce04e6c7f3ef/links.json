@@ -3,8 +3,13 @@
   "refused": {},
   "names": {
     "title": "Thread informatique",
+    "proper": false,
     "forms": [
+      "Thread informatique",
       "thread",
+      "threads",
+      "fil d'exécution",
+      "fils d'exécution",
       "fil d’exécution",
       "processus léger",
       "fil d’instruction"
