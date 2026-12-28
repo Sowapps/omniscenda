@@ -1,0 +1,73 @@
+{
+  "texts": {
+    "62a87ab388a582f5ad197f1753779c6db62c18eec5de423ac0b46ffa8db1fa06": [
+      [
+        334,
+        342,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        866,
+        880,
+        "article-487d8733af44692245f15270"
+      ]
+    ],
+    "820bc2a289524f44a23fb879c9d0ad4ec3e4634e392201abd0d7a63d130c33b1": [
+      [
+        327,
+        340,
+        "article-446d5c533ac0b5c4169b5323"
+      ]
+    ],
+    "693cfc8f6092341f96206c21825c1b8101bf573dd9aca26cc4955d26ec5fd506": [
+      [
+        652,
+        655,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        1013,
+        1019,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "62a87ab388a582f5ad197f1753779c6db62c18eec5de423ac0b46ffa8db1fa06": [
+      [
+        1004,
+        1010,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "b48b81511cb39aa61cb8fb2b4a6bd6ef49302c31c88f8373586f30912892a698": [
+      [
+        261,
+        267,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "820bc2a289524f44a23fb879c9d0ad4ec3e4634e392201abd0d7a63d130c33b1": [
+      [
+        182,
+        188,
+        "article-122d34af10005ee3c924f384"
+      ],
+      [
+        444,
+        449,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Welwitschia mirabilis",
+    "proper": true,
+    "forms": [
+      "Welwitschia mirabilis",
+      "Welwitschia",
+      "Tumboa bainesii",
+      "Welwitschia bainesii"
+    ]
+  }
+}
