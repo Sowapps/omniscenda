@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Discipline médicale et scientifique qui étudie la fréquence, la répartition et les déterminants des maladies et des problèmes de santé dans les populations humaines.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/disciplines",
+  "alias": "epidemiologie",
+  "filename": "article-df6099f12ed71ede7b932d19.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "396fe5a35e33f61fd0f9c400a89d7f5eff4e85485d96a051718fa0d67a9e37fa",
+    "layout.json": "e5f716f6133f2d395cd049d7dde75ad24767b34e09fbd8c7822ebc4bc341d913",
+    "links.json": "ab60763e901627a01e4c09712fde282b8a0d1bc0ef15e5e99156b4f954f51816",
+    "record.json": "b3a4b90bb6e007f070f59708edf9e8f48109817eb9fd4c656fbdeffacc7f3971"
+  }
+}
