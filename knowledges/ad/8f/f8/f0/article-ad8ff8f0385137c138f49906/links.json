@@ -1,6 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "95d67cc5468d542841117618ecb52fe15bb0c1295b32a39e39887b63a1afe7df": [
+      [
+        433,
+        438,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ],
+      [
+        487,
+        497,
+        "article-4535780687a764594818cdaa"
+      ]
+    ]
+  },
+  "refused": {
+    "7583b3d18474ea6762e4e897bbb0a244707befb452961e565cea05fcec3e11dd": [
+      [
+        560,
+        565,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ],
+    "cf8ef4810de921899ca73b2e0b189bcfd0048e4719bfe661f56f018772054a4e": [
+      [
+        597,
+        604,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "be8aafbf1464bb977ddc88cd0935afde61d79bc71185ed5a9f5171442a70f0e0": [
+      [
+        818,
+        825,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "0715bfd3f8b6caa86c6d9b7aa2c88a4d9d6e683a5bd8992ba46bca021282dd73": [
+      [
+        1075,
+        1083,
+        "article-91f9e39064e22793cb226e1b"
+      ]
+    ]
+  },
   "names": {
     "title": "Pizza sicilienne",
     "proper": false,
