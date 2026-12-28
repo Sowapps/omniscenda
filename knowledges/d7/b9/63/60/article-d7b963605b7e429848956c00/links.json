@@ -1,9 +1,65 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3a2b212bffd802e6782e22c6bb933b788d47a30cbc294d1d4400421f9b51306d": [
+      [
+        78,
+        103,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "5257aa5e2f8fe8d4feea440f1357eaab1e94a2d652909f31ef340351b916f1ff": [
+      [
+        208,
+        228,
+        "article-97a76c73c3bb827ce118cdd6"
+      ],
+      [
+        1111,
+        1119,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ],
+    "706e4f87f9e641a7a6c604eee878d672acbf2f6fef6819ed4de44da5cab0e1e8": [
+      [
+        542,
+        545,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "f7cedc2089b613f960b52285f2c609ac9f1a343db06ed40e94b232fcb209b665": [
+      [
+        2,
+        21,
+        "article-01260b504a51b4f96da7d866"
+      ],
+      [
+        568,
+        592,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
+  "refused": {
+    "3a2b212bffd802e6782e22c6bb933b788d47a30cbc294d1d4400421f9b51306d": [
+      [
+        315,
+        335,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ],
+    "706e4f87f9e641a7a6c604eee878d672acbf2f6fef6819ed4de44da5cab0e1e8": [
+      [
+        107,
+        127,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ]
+  },
   "names": {
     "title": "Contrôle de la fidélité des citations",
+    "proper": false,
     "forms": [
+      "Contrôle de la fidélité des citations",
       "Évaluation de la fidélité des citations",
       "Vérification de la fidélité des citations"
     ]
