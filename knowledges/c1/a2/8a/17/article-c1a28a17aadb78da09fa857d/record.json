@@ -1,0 +1,229 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c1a28a17aadb78da09fa857d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’extraction d’information est une tâche du traitement automatique des langues, branche de l’intelligence artificielle consacrée au langage humain. Elle consiste à tirer automatiquement d’un texte libre, comme un article de presse ou un compte rendu médical, des données structurées qu’un programme peut ranger dans une base et exploiter. Ces données sont surtout des entités (personnes, organisations, lieux), des relations entre ces entités et des événements. Le domaine s’est organisé à partir de la fin des années 1980 autour de campagnes d’évaluation financées par la défense américaine. Les méthodes vont des règles écrites à la main aux grands modèles de langue, sans que la tâche soit pour autant résolue.",
+  "leadRefs": [
+    "source-00e79316c6cf6fd14ce58fb9",
+    "source-6f895d4dd11179e9c9475596",
+    "source-5e4fec632d7e3e7fbc5f74a0",
+    "source-dbf71a255eb6148509d2fd29",
+    "source-a6a1f1448beab6a3ff77e3be"
+  ],
+  "policy": {
+    "attribution": "Extraction d’information",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du texte libre aux données",
+      "refs": [
+        "source-6f895d4dd11179e9c9475596",
+        "source-5e4fec632d7e3e7fbc5f74a0"
+      ],
+      "text": "Un glossaire publié par l’institut américain NIST définit l’extraction d’information comme le prélèvement d’informations pertinentes dans de grands volumes de textes. Le résultat est placé dans une base de données ou dans un gabarit, c’est-à-dire un formulaire aux cases fixées d’avance. Le même glossaire décrit le moteur de recherche autrement : il classe des documents selon leur pertinence pour une requête. L’un renvoie donc vers des textes à lire, l’autre en sort des éléments précis.\n\nLe point de départ est souvent un segment, suite d’un ou de plusieurs mots désignant une même chose. Une synthèse diffusée sur arXiv, consacrée à cette notion de segment, prend l’exemple d’une phrase anglaise signifiant « Le PDG d’Apple, Tim Cook, a vendu sa maison du Texas ». Un système peut y étiqueter « Apple » comme une entreprise et « Texas » comme un État américain. Il peut aussi rattacher « Tim Cook » à la fiche correspondante d’une base de connaissances : cette opération, la liaison d’entités, évite de confondre des homonymes. Le contexte y aide, car la présence du mot « Apple » oriente vers le bon Tim Cook."
+    },
+    {
+      "heading": "Entités, relations et événements",
+      "refs": [
+        "source-00e79316c6cf6fd14ce58fb9",
+        "source-5e4fec632d7e3e7fbc5f74a0",
+        "source-e5a5e8d23f64b1c74270df67",
+        "source-dbf71a255eb6148509d2fd29"
+      ],
+      "text": "Trois tâches concentrent l’essentiel des travaux, selon une synthèse sur les grands modèles de langue diffusée sur arXiv. La reconnaissance d’entités nommées repère dans le texte les noms de personnes, d’organisations ou de lieux et leur attribue une catégorie.\n\nL’extraction de relations cherche les liens entre ces entités, par exemple entre une personne et l’organisation qui l’emploie. Le résultat prend souvent la forme d’un triplet : une première entité, un type de relation, une seconde entité. Une même paire peut entretenir plusieurs relations : Steve Jobs est à la fois fondateur et dirigeant d’Apple dans un exemple classique.\n\nL’extraction d’événements vise une structure plus riche. Dans la définition associée au corpus ACE 2005, un ensemble de textes annotés, un événement est une chose précise qui se produit à un moment et en un lieu donnés, avec un ou plusieurs participants ; il est souvent décrit comme un changement d’état. Le système doit trouver le déclencheur, c’est-à-dire l’expression qui signale l’événement, puis ses arguments : qui, quoi, quand, où et comment. Il attribue enfin un rôle à chaque argument. Ce corpus prévoit huit types d’événements, divisés en 33 sous-types.\n\nCette liste fermée caractérise l’extraction dite en domaine fermé. En domaine ouvert, les types ne sont pas fixés explicitement à l’avance : on cherche à détecter des événements nouveaux ou à suivre l’évolution d’un événement connu."
+    },
+    {
+      "heading": "Naissance d’un domaine de recherche",
+      "refs": [
+        "source-5e4fec632d7e3e7fbc5f74a0"
+      ],
+      "text": "L’un des premiers projets connus est le Linguistic String Project de l’université de New York. Son analyseur de phrases, dont la première version date de 1967, servait surtout à traiter des documents médicaux, tels que des comptes rendus d’examen ou de sortie d’hôpital.\n\nÀ la fin des années 1980 commencent les conférences MUC (Message Understanding Conference), financées par la DARPA, l’agence de recherche de la défense américaine. Chaque équipe y soumet un système conçu pour une tâche commune, ce qui en fait un cadre précoce d’évaluation. Les quatre premières éditions consistent à remplir des gabarits sur des renseignements navals militaires et des actes terroristes. La cinquième, MUC-5, s’étend aux coentreprises financières et à la microélectronique. MUC-6 introduit la notion d’entité nommée et formalise sa reconnaissance ; MUC-7 ajoute l’extraction de relations.\n\nLe programme ACE (Automatic Content Extraction) prend la suite peu après la fin de ces conférences. Il porte principalement sur l’actualité et la conversation, y compris téléphonique, et fixe des étiquettes d’entités et de relations devenues courantes. Cette chronologie est celle que retrace la synthèse d’arXiv consacrée aux segments ; elle suit les programmes américains et ne constitue pas une histoire mondiale du domaine."
+    },
+    {
+      "heading": "Des règles à l’apprentissage",
+      "refs": [
+        "source-dbf71a255eb6148509d2fd29",
+        "source-e95887067d6a83cc2d96fef0",
+        "source-a4749cb7f320ba8949a46f78",
+        "source-e5a5e8d23f64b1c74270df67"
+      ],
+      "text": "Une première famille de méthodes repose sur des motifs linguistiques. Le système AutoSlog, mis au point en 1993, part de 13 motifs pour construire automatiquement un dictionnaire propre à un domaine, puis s’en sert pour repérer des événements possibles. Une synthèse sur l’extraction d’événements diffusée sur arXiv juge ces approches très efficaces dans des domaines précis.\n\nL’apprentissage supervisé procède autrement : un modèle apprend à partir d’exemples annotés, c’est-à-dire de textes où les bonnes réponses ont été marquées. Dans les deux cas, changer de sujet demande traditionnellement d’écrire de nouvelles règles ou d’annoter de nouveaux exemples.\n\nLa supervision distante réduit ce travail. Elle rapproche des textes d’une base de connaissances : si la base associe un cinéaste à un film, toute phrase contenant les deux noms est supposée pouvoir exprimer ce lien et sert d’exemple. Ces étiquettes sont parfois fausses, mais la quantité de données est censée compenser les erreurs. La méthode ne s’applique pas directement à une relation absente de la base.\n\nL’extraction ouverte va plus loin en ne demandant plus de nommer les relations à l’avance. Ses inventeurs l’ont présentée en 2007 à la conférence internationale d’intelligence artificielle IJCAI, avec le système TextRunner, testé sur 9 000 000 de pages web. Ils rapportent 33 % d’erreurs en moins que KnowItAll, un autre système destiné au web, sur un ensemble comparable d’extractions. Ce résultat vient des auteurs du système et ne vaut que pour cette comparaison.\n\nLes réseaux de neurones ont ensuite été appliqués à ces tâches, notamment pour prédire ensemble les déclencheurs et les rôles. Traiter les étapes l’une après l’autre simplifie chacune d’elles, mais une erreur initiale se transmet aux suivantes."
+    },
+    {
+      "heading": "L’apport des grands modèles de langue",
+      "refs": [
+        "source-00e79316c6cf6fd14ce58fb9",
+        "source-ea71f2682b1c7a0a3dfbed6e"
+      ],
+      "text": "Un grand modèle de langue est un système entraîné sur d’immenses quantités de textes et capable d’en produire. Dans l’extraction dite générative, il rédige directement les données structurées demandées. On peut le guider par une simple consigne, lui fournir quelques exemples ou l’ajuster par un entraînement supplémentaire.\n\nLa synthèse d’arXiv consacrée à ces modèles dresse un bilan contrasté. Dans les comparaisons qu’elle rassemble, les méthodes génératives dépassent nettement les méthodes dites discriminatives, qui choisissent parmi des étiquettes, pour l’extraction d’événements. Elle cite pourtant une étude diffusée en 2023, où le ChatGPT de l’époque, utilisé sans entraînement supplémentaire, peinait sur cette même tâche, qui exige des consignes complexes, et manquait de robustesse. Ce constat ne vaut pas forcément pour les versions ultérieures de l’outil. Ces deux résultats ne se contredisent pas forcément : le premier concerne un ensemble de méthodes, le second un seul outil à un moment donné. Pour les relations, une autre étude citée obtient des résultats proches des meilleurs avec quelques exemples seulement.\n\nLes auteurs signalent aussi des difficultés persistantes : textes d’entrée longs, sorties qui ne respectent pas la structure attendue et domaines où les données manquent."
+    },
+    {
+      "heading": "Mesurer la qualité des résultats",
+      "refs": [
+        "source-6f895d4dd11179e9c9475596",
+        "source-5e4fec632d7e3e7fbc5f74a0",
+        "source-a6a1f1448beab6a3ff77e3be"
+      ],
+      "text": "Pour évaluer un système, on compare ses réponses à un corrigé établi par des humains. La précision indique la part des éléments extraits qui sont corrects ; le rappel, la part des éléments à trouver qui ont bien été trouvés. Un système très prudent peut donc être précis tout en oubliant beaucoup. Le score F1 combine les deux mesures et vaut 1 au mieux. Précision et rappel, empruntés à la recherche documentaire, ont été introduits officiellement lors de MUC-3.\n\nCes chiffres dépendent de conventions. Dans le calcul strict, un segment doit coïncider exactement avec celui du corrigé ; des variantes plus souples acceptent un découpage voisin. Le corrigé a lui-même ses limites, car les annotateurs ne sont pas toujours d’accord. Dans une étude publiée en 2026 dans BMC Medical Research Methodology, sur des textes cliniques français, l’accord entre annotateurs atteint un F1 de 0,92 pour la relation indiquant un début, mais de 0,71 pour celle indiquant un chevauchement dans le temps. Deux scores obtenus sur des textes, des catégories ou des règles de calcul différents ne se comparent donc pas directement."
+    },
+    {
+      "heading": "Usages et exemple hospitalier",
+      "refs": [
+        "source-00e79316c6cf6fd14ce58fb9",
+        "source-dbf71a255eb6148509d2fd29",
+        "source-a6a1f1448beab6a3ff77e3be"
+      ],
+      "text": "Les données extraites alimentent des graphes de connaissances, qui relient des entités entre elles, et des systèmes de réponse aux questions. Des travaux portent aussi sur le suivi des crises dans l’actualité, les annonces financières, le trafic routier signalé sur les réseaux sociaux, les décisions de justice ou les effets indésirables de médicaments mentionnés dans des documents cliniques. Il s’agit d’applications étudiées par des chercheurs, ce qui ne prouve pas leur emploi courant.\n\nL’étude française de 2026 montre ce que demande un tel projet. Ses auteurs ont annoté 490 comptes rendus de l’hôpital Necker, soit 12 464 paires d’entités et de relations, afin de situer les faits médicaux dans le temps. Leur meilleure méthode, un modèle de langue français spécialisé et ajusté à la tâche, obtient un F1 de 0,82 à 0,87 pour les principaux types de relations. Il tombe à 0,40 pour une relation rare, celle qui marque une fin.\n\nLes données viennent d’un seul établissement, ce qui peut limiter la portée des résultats. La production automatique de la chronologie complète d’un patient reste, pour les auteurs, un travail à venir, et son utilité clinique n’est pas encore démontrée. Ils jugent aussi nécessaire une validation propre à chaque langue et à chaque établissement avant tout déploiement."
+    }
+  ],
+  "slug": "article-c1a28a17aadb78da09fa857d",
+  "sources": [
+    {
+      "edition": "web-7c2dac74189dd27b · 2026-12-28 · ba685c0e70420a53878c133da67c1bdd2859d3a43e8fd53271f6eac5cf3aeaf5",
+      "id": "source-00e79316c6cf6fd14ce58fb9",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2312.17617",
+      "policy": {
+        "attribution": "[2312.17617] Large Language Models for Generative Information Extraction: A Survey · web-7c2dac74189dd27b · 2026-12-28 · ba685c0e70420a53878c133da67c1bdd2859d3a43e8fd53271f6eac5cf3aeaf5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2312.17617] Large Language Models for Generative Information Extraction: A Survey · web-7c2dac74189dd27b · 2026-12-28 · ba685c0e70420a53878c133da67c1bdd2859d3a43e8fd53271f6eac5cf3aeaf5",
+      "url": ""
+    },
+    {
+      "edition": "web-96bc457b6e28df1c · 2026-12-28 · a21bafcf3c92af4141d6b24352d7cb09c3d36cb04250785f96500451a80c4a53",
+      "id": "source-6f895d4dd11179e9c9475596",
+      "locator": "https://www-nlpir.nist.gov/related_projects/muc/info/definitions.html",
+      "policy": {
+        "attribution": "Information Extraction Definitions · web-96bc457b6e28df1c · 2026-12-28 · a21bafcf3c92af4141d6b24352d7cb09c3d36cb04250785f96500451a80c4a53",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Information Extraction Definitions · web-96bc457b6e28df1c · 2026-12-28 · a21bafcf3c92af4141d6b24352d7cb09c3d36cb04250785f96500451a80c4a53",
+      "url": ""
+    },
+    {
+      "edition": "web-bb490c1a3f9a2f12 · 2026-12-28 · 44b125f3e27ab0ddba02a3b5e4fcccbfb7c9b4229861df666909051f3ecfa565",
+      "id": "source-5e4fec632d7e3e7fbc5f74a0",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2403.15453",
+      "policy": {
+        "attribution": "[2403.15453] Span-Oriented Information Extraction A Unifying Perspective on Information Extraction · web-bb490c1a3f9a2f12 · 2026-12-28 · 44b125f3e27ab0ddba02a3b5e4fcccbfb7c9b4229861df666909051f3ecfa565",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2403.15453] Span-Oriented Information Extraction A Unifying Perspective on Information Extraction · web-bb490c1a3f9a2f12 · 2026-12-28 · 44b125f3e27ab0ddba02a3b5e4fcccbfb7c9b4229861df666909051f3ecfa565",
+      "url": ""
+    },
+    {
+      "edition": "web-2c8cfc2bc438d844 · 2026-12-28 · 85d33eeab3bd92586dd33651c09a9f0ef7204a78ad9e33c76110c282604b23ab",
+      "id": "source-dbf71a255eb6148509d2fd29",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2111.03212",
+      "policy": {
+        "attribution": "[2111.03212] An overview of event extraction and its applications · web-2c8cfc2bc438d844 · 2026-12-28 · 85d33eeab3bd92586dd33651c09a9f0ef7204a78ad9e33c76110c282604b23ab",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2111.03212] An overview of event extraction and its applications · web-2c8cfc2bc438d844 · 2026-12-28 · 85d33eeab3bd92586dd33651c09a9f0ef7204a78ad9e33c76110c282604b23ab",
+      "url": ""
+    },
+    {
+      "edition": "PMC13339533 · 2026-12-28 · 9356c7bbe8abe6a3cb9c6e59eac7c47215de86d07b795d5c23ccfd60bee71496",
+      "id": "source-a6a1f1448beab6a3ff77e3be",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13339533.1/PMC13339533.1.xml",
+      "policy": {
+        "attribution": "From annotation to adaptation: extracting temporal relations in French clinical narratives · PMC13339533 · 2026-12-28 · 9356c7bbe8abe6a3cb9c6e59eac7c47215de86d07b795d5c23ccfd60bee71496",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "From annotation to adaptation: extracting temporal relations in French clinical narratives · PMC13339533 · 2026-12-28 · 9356c7bbe8abe6a3cb9c6e59eac7c47215de86d07b795d5c23ccfd60bee71496",
+      "url": ""
+    },
+    {
+      "edition": "web-8e380ac7a3651f32 · 2026-12-28 · 7ebea53b13c3923fcc1a489b61b1f05b6ba30e7e235fea5e006fea0f73b4afc7",
+      "id": "source-e5a5e8d23f64b1c74270df67",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1712.05191",
+      "policy": {
+        "attribution": "[1712.05191] Relation Extraction : A Survey · web-8e380ac7a3651f32 · 2026-12-28 · 7ebea53b13c3923fcc1a489b61b1f05b6ba30e7e235fea5e006fea0f73b4afc7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1712.05191] Relation Extraction : A Survey · web-8e380ac7a3651f32 · 2026-12-28 · 7ebea53b13c3923fcc1a489b61b1f05b6ba30e7e235fea5e006fea0f73b4afc7",
+      "url": ""
+    },
+    {
+      "edition": "web-ab0e4dedb0c7a873 · 2026-12-28 · 7bf6d4e519c4f6e81406bffef5a8626c2f67e841178bc12ec47e9a91a4f4f5e6",
+      "id": "source-e95887067d6a83cc2d96fef0",
+      "locator": "https://ijcai.org/proceedings/2007/429",
+      "policy": {
+        "attribution": "Open Information Extraction from the Web | IJCAI · web-ab0e4dedb0c7a873 · 2026-12-28 · 7bf6d4e519c4f6e81406bffef5a8626c2f67e841178bc12ec47e9a91a4f4f5e6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Open Information Extraction from the Web | IJCAI · web-ab0e4dedb0c7a873 · 2026-12-28 · 7bf6d4e519c4f6e81406bffef5a8626c2f67e841178bc12ec47e9a91a4f4f5e6",
+      "url": ""
+    },
+    {
+      "edition": "web-6ac5984676ac7459 · 2026-12-28 · fb35a6a1cc43001b388bb0ecf1901046f22ee7c6caab2862391c9524f783722d",
+      "id": "source-a4749cb7f320ba8949a46f78",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1806.05599",
+      "policy": {
+        "attribution": "[1806.05599] A Survey on Open Information Extraction · web-6ac5984676ac7459 · 2026-12-28 · fb35a6a1cc43001b388bb0ecf1901046f22ee7c6caab2862391c9524f783722d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1806.05599] A Survey on Open Information Extraction · web-6ac5984676ac7459 · 2026-12-28 · fb35a6a1cc43001b388bb0ecf1901046f22ee7c6caab2862391c9524f783722d",
+      "url": ""
+    },
+    {
+      "edition": "web-b1b9836dea1612c6 · 2026-12-28 · 61dc7ebc490d2b7a8077c77e4820d7723def1db2620e1910199f28fe3804c36a",
+      "id": "source-ea71f2682b1c7a0a3dfbed6e",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2303.03836",
+      "policy": {
+        "attribution": "[2303.03836] Exploring the Feasibility of ChatGPT for Event Extraction · web-b1b9836dea1612c6 · 2026-12-28 · 61dc7ebc490d2b7a8077c77e4820d7723def1db2620e1910199f28fe3804c36a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2303.03836] Exploring the Feasibility of ChatGPT for Event Extraction · web-b1b9836dea1612c6 · 2026-12-28 · 61dc7ebc490d2b7a8077c77e4820d7723def1db2620e1910199f28fe3804c36a",
+      "url": ""
+    }
+  ],
+  "title": "Extraction d’information",
+  "type": "Article"
+}

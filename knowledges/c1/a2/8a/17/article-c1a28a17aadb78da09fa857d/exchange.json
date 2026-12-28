@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Tâche du traitement automatique des langues, en intelligence artificielle, qui tire automatiquement des données structurées, comme entités, relations ou événements, de textes non structurés.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/usages",
+  "alias": "extraction-d-information",
+  "filename": "article-c1a28a17aadb78da09fa857d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4325cbac3cb1ad1b6e77345b50491a97f6117a49ed7ee4b1edd15fbbef2557bc",
+    "layout.json": "e8e99cc225bdc9f037f088b6691e6543e4fa4da0712706d9db7cf3b92ea9e402",
+    "links.json": "32de971500a0a3a8e7f54b6312686efeab2a603a86be497b121c9bf177f9b9b7",
+    "record.json": "689e13e7434c28ad522a879efb47dd239d851373989720ce6e5c29a40ffc0c72"
+  }
+}
