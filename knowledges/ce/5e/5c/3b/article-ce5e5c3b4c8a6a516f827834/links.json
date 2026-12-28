@@ -3,11 +3,14 @@
   "refused": {},
   "names": {
     "title": "Régime cétogène",
+    "proper": false,
     "forms": [
+      "Régime cétogène",
+      "régimes cétogènes",
       "diète cétogène",
+      "alimentation cétogène",
       "régime céto",
-      "régime keto",
-      "alimentation cétogène"
+      "régime keto"
     ]
   }
 }
