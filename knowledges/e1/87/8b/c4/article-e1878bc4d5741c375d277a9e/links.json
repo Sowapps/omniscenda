@@ -1,6 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ece85a63e51721476f54bb02dbbd8c893672f3dffecb2d47ae4a7d2a5404f181": [
+      [
+        116,
+        124,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "f28725868aaef6fcb1fe4372802b624041295cdf4239014e5b1d230152ee8a84": [
+      [
+        0,
+        9,
+        "article-8f595c94144cb606ae3d6703"
+      ]
+    ]
+  },
+  "refused": {
+    "ece85a63e51721476f54bb02dbbd8c893672f3dffecb2d47ae4a7d2a5404f181": [
+      [
+        116,
+        124,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ],
+      [
+        488,
+        496,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "0bc16b314dfafc1c352e2e54aae76f7c7f78d26c81079fe71510c6ae3ef284d2": [
+      [
+        720,
+        729,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "9483c389a9b99825710b460d4984d494d8c00932db57acbcd6706a470dc86f98": [
+      [
+        258,
+        267,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Parc naturel régional du Haut-Languedoc",
     "proper": true,
