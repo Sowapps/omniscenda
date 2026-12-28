@@ -1,0 +1,143 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-41ae7e23e246b1ca2903e2d0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Les années de vie en bonne santé, aussi appelées espérance de vie sans incapacité, sont un indicateur statistique de santé publique. Elles estiment le nombre d'années qu'une personne d'un âge donné peut s'attendre à vivre sans limitation, modérée ou sévère, dans ses activités habituelles pour une raison de santé. L'indicateur réunit deux informations : la mortalité et l'état de santé déclaré par la population lors d'une enquête. Depuis 2004, l'indicateur européen repose sur une même question consacrée à ces limitations. L'Union européenne s'en sert pour suivre ses politiques. Il décrit une population, et non l'avenir d'un individu. Les comparaisons entre pays demandent de la prudence, car la question posée aux habitants n'a pas été formulée partout de la même façon.",
+  "leadRefs": [
+    "source-71e2b7bb1d92b0d33e8ff590",
+    "source-9534cfbebddc5cbfcd7c5563"
+  ],
+  "policy": {
+    "attribution": "Année de vie en bonne santé",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce que recouvre la bonne santé",
+      "refs": [
+        "source-71e2b7bb1d92b0d33e8ff590",
+        "source-9534cfbebddc5cbfcd7c5563"
+      ],
+      "text": "Dans cet indicateur, la « bonne santé » a un sens étroit : c'est l'absence de limitation durable dans les activités. Elle ne signifie pas l'absence de toute maladie. Une personne qui vit avec une maladie chronique mais ne se déclare pas limitée est comptée en bonne santé.\n\nLa mesure repose sur une seule question, l'indicateur global de limitation d'activité, connu sous le sigle anglais GALI. Elle demande dans quelle mesure la personne a été limitée, depuis au moins six mois, à cause d'un problème de santé, dans les activités que les gens font habituellement. Trois réponses sont possibles : fortement limitée, limitée mais pas fortement, pas limitée du tout. Les activités ne sont pas énumérées. Il peut s'agir du travail, de l'école, des tâches ménagères ou des loisirs. La question vise ainsi la participation à la vie sociale, plutôt qu'un geste précis.\n\nLes deux premières réponses comptent comme une limitation. L'indicateur ne distingue donc pas, dans son résultat, une gêne modérée d'une limitation sévère. Il s'agit aussi d'une réponse subjective : aucun examen médical ne la vérifie dans le calcul."
+    },
+    {
+      "heading": "Le mode de calcul",
+      "refs": [
+        "source-71e2b7bb1d92b0d33e8ff590",
+        "source-14553195e33a27f9a8376660"
+      ],
+      "text": "Eurostat, l'office statistique de l'Union européenne, applique la même méthode à tous les pays : celle de Sullivan. Elle associe des données de mortalité à la proportion de personnes qui se déclarent limitées. Cette proportion provient d'une enquête annuelle sur les revenus et les conditions de vie, appelée EU-SILC.\n\nLe calcul part d'une table de mortalité du moment, c'est-à-dire d'un groupe fictif auquel on applique les conditions de mortalité observées pendant une période donnée. On ne retient que les années vécues sans limitation, puis on les additionne depuis l'âge choisi jusqu'au dernier âge de la table. Le résultat est une moyenne liée aux conditions de cette période. Il ne prédit pas la durée de vie réelle d'une génération, dont la mortalité et la santé peuvent évoluer.\n\nLe résultat dépend de l'âge de départ. Une valeur calculée à la naissance et une valeur calculée à un âge plus avancé ne répondent pas à la même question et ne se comparent pas directement. L'indicateur peut aussi varier pour deux raisons différentes : parce que la mortalité change, ou parce que davantage ou moins de personnes se déclarent limitées."
+    },
+    {
+      "heading": "Des niveaux très différents en Europe",
+      "refs": [
+        "source-14553195e33a27f9a8376660"
+      ],
+      "text": "Une étude publiée en 2021 dans SSM - Population Health a calculé l'indicateur à 30 ans dans 16 pays européens, avec des données de 2016. La France n'en fait pas partie. Parmi ces pays, la Suède avait la valeur la plus élevée pour les deux sexes. La plus basse se trouvait en Slovaquie chez les femmes et en Estonie chez les hommes. Pour donner un ordre de grandeur, une femme de 30 ans pouvait espérer vivre encore 39,4 ans sans limitation en Bulgarie et 38,5 ans en Italie. Pour un homme du même âge, la valeur était de 33,4 ans en Pologne et de 32,3 ans au Portugal.\n\nL'écart entre les sexes ne va pas toujours dans le même sens. En Bulgarie, la valeur était plus élevée chez les femmes. Au Portugal, elle était plus élevée chez les hommes. Ces estimations reposent en partie sur une enquête et comportent une marge d'incertitude. Elles n'expliquent pas, à elles seules, l'origine des écarts entre les sexes ou entre les pays. Ces chiffres de 2016, calculés à 30 ans, ne renseignent ni sur le niveau actuel de l'indicateur, ni sur sa valeur à la naissance, ni sur la situation de la France."
+    },
+    {
+      "heading": "Le poids du niveau d'instruction",
+      "refs": [
+        "source-14553195e33a27f9a8376660"
+      ],
+      "text": "La même étude de 2021 montre de fortes inégalités selon le niveau d'instruction. Dans chacun des 16 pays et pour les deux sexes, les personnes les moins instruites avaient la valeur la plus basse. Il s'agit d'une association : ces résultats ne prouvent pas que le diplôme soit lui-même la cause de l'écart.\n\nLa répartition de la population entre ces groupes influence aussi la moyenne nationale. Chez les hommes, la Pologne affichait une valeur totale un peu supérieure à celle du Portugal, avec 33,4 ans contre 32,3 ans. Pourtant, à niveau d'instruction égal, les hommes portugais avaient de meilleurs résultats dans les trois groupes. L'explication tient à la composition des populations : les personnes peu instruites étaient bien plus nombreuses, en proportion, au Portugal. Un classement des pays peut donc masquer une situation inverse à l'intérieur de chaque groupe. Les auteurs précisent toutefois que cet effet est généralement faible en Europe, mais qu'il peut compter dans les pays où l'accès à l'instruction a évolué très différemment."
+    },
+    {
+      "heading": "La solidité de la question posée",
+      "refs": [
+        "source-9534cfbebddc5cbfcd7c5563",
+        "source-7d549854158ef86e3587a63c"
+      ],
+      "text": "Une question unique peut-elle mesurer l'incapacité ? Une revue systématique publiée en 2018 dans Archives of Public Health a rassemblé neuf études sur ce sujet. Aucune ne mettait en évidence un défaut de validité, c'est-à-dire une incapacité de la question à mesurer ce qu'elle vise. Les réponses étaient liées à d'autres mesures de santé, et elles annonçaient en moyenne la mortalité et les dépenses de soins ultérieures. La fiabilité, soit la stabilité des réponses quand on répète la mesure, a été jugée suffisante, mais une seule étude l'avait examinée.\n\nUne étude publiée en 2015 dans BMC Medical Research Methodology a comparé cette question à des mesures plus détaillées dans quatorze pays européens, avec des enquêtes menées entre 2007 et 2010. Dans tous les pays étudiés, les personnes ayant une incapacité selon ces mesures se déclaraient plus souvent limitées que les autres. Le lien était le plus fort pour les difficultés dans les gestes élémentaires de la vie quotidienne. Pour chacune de ces mesures, la force du lien était semblable dans la plupart des pays. L'étude relève toutefois, dans l'ensemble, des différences entre pays que le hasard n'explique vraisemblablement pas. Les auteurs soupçonnent des différences dans la conduite de l'enquête, dans la perception des limitations et dans la compréhension de la question. Il s'agit d'une hypothèse, et non d'une cause démontrée.\n\nCes deux travaux ne sont pas entièrement indépendants. La revue de 2018 tient compte, elle aussi, de résultats tirés de l'enquête européenne de santé par entretien, celle qu'exploite l'étude de 2015. Leurs conclusions ne constituent donc pas deux confirmations tout à fait séparées."
+    },
+    {
+      "heading": "Les précautions de lecture",
+      "refs": [
+        "source-71e2b7bb1d92b0d33e8ff590"
+      ],
+      "text": "Eurostat juge élevée la précision générale de l'indicateur, mais signale dans sa notice méthodologique un problème majeur : la comparabilité dans le temps et entre pays. Certains États n'ont pas suivi la formulation recommandée pour la question. L'office a examiné ces formulations avec les délégués nationaux au milieu de l'année 2012. Depuis, des signalements accompagnent les valeurs concernées, notamment en cas de rupture de série, c'est-à-dire de changement de méthode qui empêche de comparer simplement avant et après. Une hausse ou une baisse soudaine peut ainsi venir de l'enquête et non de la santé des habitants.\n\nUne autre limite tient aux personnes interrogées. L'enquête ne couvre que les ménages ordinaires. Les personnes qui vivent en institution, par exemple dans un établissement pour personnes âgées, n'y figurent pas. Le calcul suppose que les ménages interrogés représentent l'ensemble de la population. La notice ne chiffre pas, dans ce passage, l'effet de cette hypothèse."
+    },
+    {
+      "heading": "Un outil de suivi des politiques",
+      "refs": [
+        "source-9534cfbebddc5cbfcd7c5563",
+        "source-71e2b7bb1d92b0d33e8ff590"
+      ],
+      "text": "L'espérance de vie indique combien d'années on vit en moyenne, sans dire dans quel état de santé. Les années de vie en bonne santé ajoutent cette dimension. Elles permettent de se demander si les années de vie sont vécues avec ou sans limitation.\n\nSelon la revue publiée en 2018 dans Archives of Public Health, l'indicateur a rejoint les indicateurs structurels européens, choisis pour mesurer les progrès de grandes politiques. Il s'agissait notamment de la stratégie de Lisbonne, lancée en 2000, et de la stratégie européenne pour 2020 dans son volet sur le vieillissement actif et en bonne santé. La revue indique aussi qu'il était l'une des composantes de l'indice de vieillissement actif, un indicateur qui en combine plusieurs. Il contribuait en outre au tableau de bord, c'est-à-dire à l'ensemble d'indicateurs de suivi, du socle européen des droits sociaux. La même revue cite la France parmi les pays qui l'ont retenu pour évaluer à long terme leurs politiques économiques, sociales et environnementales.\n\nCes usages ne font pas de l'indicateur une mesure directe de l'effet d'une politique. Sa variation reflète à la fois la mortalité, les limitations déclarées et, parfois, un changement d'enquête."
+    }
+  ],
+  "slug": "article-41ae7e23e246b1ca2903e2d0",
+  "sources": [
+    {
+      "edition": "web-b7e52f234f6f6d90 · 2026-12-28 · e38ab3e7c286f688e76be6e1d195e0210cce742094a4b062510502c4d816c363",
+      "id": "source-71e2b7bb1d92b0d33e8ff590",
+      "locator": "https://ec.europa.eu/eurostat/cache/metadata/EN/hlth_hlye_esms.htm",
+      "policy": {
+        "attribution": "Healthy life years by sex (from 2004 onwards) (hlth_hlye) · web-b7e52f234f6f6d90 · 2026-12-28 · e38ab3e7c286f688e76be6e1d195e0210cce742094a4b062510502c4d816c363",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Healthy life years by sex (from 2004 onwards) (hlth_hlye) · web-b7e52f234f6f6d90 · 2026-12-28 · e38ab3e7c286f688e76be6e1d195e0210cce742094a4b062510502c4d816c363",
+      "url": ""
+    },
+    {
+      "edition": "PMC5985596 · 2026-12-28 · f5bee003870371aa1fb410b1b255b2f80e835e8a81d25ac6ae955d9dc70a4820",
+      "id": "source-9534cfbebddc5cbfcd7c5563",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5985596.1/PMC5985596.1.xml",
+      "policy": {
+        "attribution": "Measuring disability: a systematic review of the validity and reliability of the Global Activity Limitations Indicator (GALI) · PMC5985596 · 2026-12-28 · f5bee003870371aa1fb410b1b255b2f80e835e8a81d25ac6ae955d9dc70a4820",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Measuring disability: a systematic review of the validity and reliability of the Global Activity Limitations Indicator (GALI) · PMC5985596 · 2026-12-28 · f5bee003870371aa1fb410b1b255b2f80e835e8a81d25ac6ae955d9dc70a4820",
+      "url": ""
+    },
+    {
+      "edition": "PMC8255240 · 2026-12-28 · 9f8c657a2ddfa6899a092564288ee6c5e8b7659cbf11d9814e9001ef8d146076",
+      "id": "source-14553195e33a27f9a8376660",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8255240.1/PMC8255240.1.xml",
+      "policy": {
+        "attribution": "The impact of population's educational composition on Healthy Life Years: An empirical illustration of 16 European countries · PMC8255240 · 2026-12-28 · 9f8c657a2ddfa6899a092564288ee6c5e8b7659cbf11d9814e9001ef8d146076",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The impact of population's educational composition on Healthy Life Years: An empirical illustration of 16 European countries · PMC8255240 · 2026-12-28 · 9f8c657a2ddfa6899a092564288ee6c5e8b7659cbf11d9814e9001ef8d146076",
+      "url": ""
+    },
+    {
+      "edition": "PMC4298058 · 2026-12-28 · a857b4743a45affd81e0d5b91613e2f88ef8558393a9ac6f65cafbef6c5b3f4d",
+      "id": "source-7d549854158ef86e3587a63c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4298058.1/PMC4298058.1.xml",
+      "policy": {
+        "attribution": "Assessing the validity of the Global Activity Limitation Indicator in fourteen European countries · PMC4298058 · 2026-12-28 · a857b4743a45affd81e0d5b91613e2f88ef8558393a9ac6f65cafbef6c5b3f4d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Assessing the validity of the Global Activity Limitation Indicator in fourteen European countries · PMC4298058 · 2026-12-28 · a857b4743a45affd81e0d5b91613e2f88ef8558393a9ac6f65cafbef6c5b3f4d",
+      "url": ""
+    }
+  ],
+  "title": "Année de vie en bonne santé",
+  "type": "Article"
+}

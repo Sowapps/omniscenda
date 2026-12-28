@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Indicateur statistique de santé publique estimant le nombre d'années qu'une personne peut espérer vivre sans limitation d'activité ni incapacité.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/indicateurs",
+  "alias": "annee-de-vie-en-bonne-sante",
+  "filename": "article-41ae7e23e246b1ca2903e2d0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9ad97f5ed6c6698a5c73ea226d5665ac64e2aa403b4251431edd9e2a439b2128",
+    "layout.json": "7734a7de225137a65b0ba20063d72e6c00a03531650d0a38486b22cc1516260b",
+    "links.json": "4930b5deffe13e171293123cde3701b02f8dc979a2ea681670c1df6b9eb40e54",
+    "record.json": "b6c6568d47d43321916a5ad21bb3534740edf2ef0487c4a9bc89f0a1311c0b53"
+  }
+}
