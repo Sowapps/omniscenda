@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Oligoélément essentiel apporté par l'alimentation, étudié en nutrition humaine, nécessaire à la fabrication des hormones thyroïdiennes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "iode-alimentaire",
+  "filename": "article-59d075cba139e56df7f6cf7b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "13bcdc728359c06db95bfe110f16401e2fc45432b2d4902621bcd14cf130f548",
+    "layout.json": "ce340698aeda94f930401afdfc75daa2d7cf6dda645e08884f8fd95fcc361507",
+    "links.json": "777ed267df427430ccce2962639f1b1187eea48d8c1ee920725a4c543e4d8b8f",
+    "record.json": "9b2cf8a377f53af9b2459382bb3ac9170d876cbfbe355ccd5c54e6efe744f372"
+  }
+}
