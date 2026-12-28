@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Angine",
+    "proper": false,
     "forms": [
+      "Angine",
+      "angines",
       "angine aiguë"
     ]
   }
