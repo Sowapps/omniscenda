@@ -1,9 +1,68 @@
 {
-  "texts": {},
+  "texts": {
+    "1dddeb66b434bc3e364af1e429f11e278ed6ca4cfb8a9b5cf26f2e6f2df4dc68": [
+      [
+        655,
+        689,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "6c3b21f7c7b194317939e06168ae88330fd826eb4810da5f8feb2263f581a047": [
+      [
+        251,
+        254,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        365,
+        375,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        470,
+        475,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ],
+    "09d80815b6f27b10f62590b6ec175e2d91c392661f9cb31f8671f8d1a5464d8b": [
+      [
+        769,
+        776,
+        "article-8497396e7682c087e70a9158"
+      ],
+      [
+        1594,
+        1602,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "f0919923bf00fa872e57960c097e279499505279275ee48496fb74e0e09ab72e": [
+      [
+        1561,
+        1571,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ],
+    "cc28cda9ada5b1b6bb4c1e6154268c91839a05be930120e660e320e050fe5277": [
+      [
+        471,
+        484,
+        "article-3cec1d46d8d0e7edb6412023"
+      ],
+      [
+        730,
+        741,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Poumon humain",
+    "proper": false,
     "forms": [
+      "Poumon humain",
+      "poumons humains",
       "poumon de l'homme",
       "poumon de l'être humain"
     ]
