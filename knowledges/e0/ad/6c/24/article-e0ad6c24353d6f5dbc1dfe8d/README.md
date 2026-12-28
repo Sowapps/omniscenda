@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Systèmes](../../../../../navigation/informatique/systemes.md)
 
-Debian est un système d'exploitation libre, c'est-à-dire un ensemble de logiciels qui fait fonctionner un ordinateur et que chacun peut modifier et redistribuer. Il s'agit d'une distribution : elle réunit un noyau, le programme central qui gère la machine, et des milliers d'applications prêtes à installer. Sa forme principale, Debian GNU/Linux, repose sur le [noyau Linux](../../../../../fc/31/2d/ee/article-fc312dee9697585c4efc145c/README.md). Fondé par Ian Murdock en 1993, le projet est mené par des bénévoles du monde entier. Généraliste, Debian vise aussi bien les ordinateurs de bureau que les serveurs et les grappes de calcul. Le système sert également de base à d'autres distributions, dont Ubuntu. 〔1, 2, 3, 4, 5〕
+Debian est un système d'exploitation libre, c'est-à-dire un ensemble de logiciels qui fait fonctionner un ordinateur et que chacun peut modifier et redistribuer. Il s'agit d'une distribution : elle réunit un noyau, le programme central qui gère la machine, et des milliers d'applications prêtes à installer. Sa forme principale, Debian GNU/Linux, repose sur le [noyau Linux](../../../../../fc/31/2d/ee/article-fc312dee9697585c4efc145c/README.md). Fondé par Ian Murdock en 1993, le projet est mené par des bénévoles du monde entier. Généraliste, Debian vise aussi bien les ordinateurs de bureau que les serveurs et les grappes de calcul. Le système sert également de base à d'autres distributions, dont [Ubuntu](../../../../../52/0e/f0/29/article-520ef02914bdad2ce3fe376c/README.md). 〔1, 2, 3, 4, 5〕
 
 ## Naissance et premières années
 
