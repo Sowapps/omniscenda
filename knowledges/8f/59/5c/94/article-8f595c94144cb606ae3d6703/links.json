@@ -1,9 +1,44 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "dcb8814be2272d2e525d17f42ffd9ac82e541d07dbbaf420271505118ab6fb2a": [
+      [
+        72,
+        98,
+        "article-b1a4052f4b5e2455379b681c"
+      ],
+      [
+        699,
+        739,
+        "article-e1878bc4d5741c375d277a9e"
+      ]
+    ]
+  },
+  "refused": {
+    "1c9960b6ba111066d27ba31c37b0bc9696f6fc6fb3bc42481037443a6c7303e2": [
+      [
+        1059,
+        1068,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "48fa9024b32363f6bbf3f1d417150fd3a267ef5f30d04b2221d1c420a60b9b68": [
+      [
+        957,
+        965,
+        "article-b1a4052f4b5e2455379b681c"
+      ],
+      [
+        957,
+        965,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ]
+  },
   "names": {
     "title": "Massif du Caroux",
+    "proper": true,
     "forms": [
+      "Massif du Caroux",
       "Caroux",
       "Le Caroux",
       "Mont Caroux"
