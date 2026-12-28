@@ -23,13 +23,26 @@
     ],
     "4a8a771d8ae7de50cf59f15d552385aac282edcd9631733eb51d664ff1443c26": [
       [
+        320,
+        327,
+        "article-50747075d67578d24e74ec08"
+      ],
+      [
         1106,
         1110,
         "article-78a147c3a297c0f0d9c84537"
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "330748c1aeab05a56d927a4554f5ebea2500f5a0c159d64024cf5e37ddcd645e": [
+      [
+        309,
+        314,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
   "names": {
     "title": "C++",
     "proper": true,
