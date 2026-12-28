@@ -1,14 +1,42 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "337972088c0f8dcc9255500f75775e61fb40563f6e1ef8c624b2a361f65ab57e": [
+      [
+        122,
+        137,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "c405baaf7ba5b19afb0171fa8a49299dc601341639ab4a3d4a6570b905e7345b": [
+      [
+        2,
+        19,
+        "article-1d14d1e5b16fac1816d3be30"
+      ]
+    ]
+  },
+  "refused": {
+    "c405baaf7ba5b19afb0171fa8a49299dc601341639ab4a3d4a6570b905e7345b": [
+      [
+        778,
+        785,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Année de vie en bonne santé",
+    "proper": false,
     "forms": [
+      "Année de vie en bonne santé",
+      "années de vie en bonne santé",
+      "espérance de vie sans incapacité",
+      "espérance de vie en bonne santé",
+      "EVSI",
       "Années de vie en bonne santé",
       "AVBS",
       "Espérance de vie en bonne santé",
-      "Espérance de vie sans incapacité",
-      "EVSI"
+      "Espérance de vie sans incapacité"
     ]
   }
 }
