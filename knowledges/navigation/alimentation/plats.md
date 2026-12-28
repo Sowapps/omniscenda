@@ -19,6 +19,7 @@
 - [Pizza new-yorkaise](../../a1/17/47/77/article-a11747779ab4746450e9c963/README.md)
 - [Pizza romaine](../../6e/f0/89/50/article-6ef089503ce144413f5d0181/README.md)
 - [Pizza sicilienne](../../ad/8f/f8/f0/article-ad8ff8f0385137c138f49906/README.md)
+- [Pâtes à la carbonara](../../7b/c2/21/b1/article-7bc221b1f6cf3bd5bdf59ca6/README.md)
 - [Sashimi](../../37/03/2e/68/article-37032e6815b21787981d3750/README.md)
 - [Sushi](../../81/3b/42/4b/article-813b424bd0ff951bab69cd84/README.md)
 - [Tiramisu](../../9d/d5/76/75/article-9dd57675362c31de61de2230/README.md)
