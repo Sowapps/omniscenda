@@ -30,7 +30,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "365f8558c12268cec54061b721262d2135f22046580ac98f0733f789e31952dd": [
+      [
+        295,
+        299,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Aquaporine",
     "proper": false,
