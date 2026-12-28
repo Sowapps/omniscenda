@@ -1,0 +1,88 @@
+{
+  "texts": {
+    "a0a3848daf3eed2242760a717d11ba3be27fa32a82b30911cd52614f580b9cbf": [
+      [
+        292,
+        300,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "5ce2e192f68b19aaf97ddb7f0815ae4a8c367e317024bcad8df61b54217380ec": [
+      [
+        821,
+        827,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "10bfecb8d02140e8d31d8e940bdc430206f8c3f6b0b754a25c6f10275f9b7e14": [
+      [
+        385,
+        397,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        1174,
+        1179,
+        "article-1af94e9ccdc70f4c25a20bd2"
+      ]
+    ],
+    "a6d8e2d07b4f11b3c40b850ef5c4ad0d26a07e9cbfdfe9f13cb711ae5a3393eb": [
+      [
+        4,
+        17,
+        "article-84d9fe32fa47644f95c3fa50"
+      ],
+      [
+        430,
+        453,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ],
+    "e58a8a8dd0b168bf4b5e4c853ad578f1cb77c11d354e6a67e007a6f35fca1ca7": [
+      [
+        170,
+        175,
+        "article-0bde9d7969b462f71361a120"
+      ],
+      [
+        683,
+        694,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ]
+  },
+  "refused": {
+    "30a49ddf30a7b9ad7dd655f1b2a6bd4a17435330ed304402ef17eed103e457f2": [
+      [
+        387,
+        396,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "01c1561a02328249f66d641129926f8a06bbf0f2295298b8d5e2b9bef80a1374": [
+      [
+        952,
+        959,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "9632f083b1e28cecfd576d3a60bb675abba652a0475544fa3f61480cb1a164d8": [
+      [
+        1533,
+        1547,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Matière organique du sol",
+    "proper": false,
+    "forms": [
+      "Matière organique du sol",
+      "matières organiques du sol",
+      "matière organique des sols",
+      "MOS",
+      "matières organiques des sols"
+    ]
+  }
+}

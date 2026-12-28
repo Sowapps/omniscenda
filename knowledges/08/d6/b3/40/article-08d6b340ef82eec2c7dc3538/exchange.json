@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Ensemble des matières d'origine végétale, animale et microbienne, vivantes ou décomposées, présentes dans un sol, étudié en pédologie et en agronomie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/sols",
+  "alias": "matiere-organique-du-sol",
+  "filename": "article-08d6b340ef82eec2c7dc3538.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "bb2211848f622f17e5737568b01d333ce4c64c1a0aa0e381152a79c6d708f079",
+    "layout.json": "7482b59defed809d4bbc866721cce35079e95f94f331f7ea501d55dce51651a0",
+    "links.json": "3f1f612490e2a50a18d487709cf899aa8826051e4cc8066554e404279cc112e0",
+    "record.json": "615e52b66d23d5ab4db690535e597dd9fb124896cb643553ce6aa96a45531878"
+  }
+}
