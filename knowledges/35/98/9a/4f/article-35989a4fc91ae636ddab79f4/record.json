@@ -1,0 +1,191 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-35989a4fc91ae636ddab79f4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La moelle épinière est la partie du système nerveux central logée dans le canal vertébral, le conduit osseux formé par la superposition des vertèbres. Elle relie l'encéphale aux nerfs spinaux, qui la mettent en rapport avec le reste du corps. Chez l'être humain, elle ne descend pas jusqu'au bas de la colonne : elle s'arrête en moyenne à la hauteur des deux premières vertèbres lombaires. Sa largeur moyenne dépasse un peu un centimètre là où elle est la plus grande. Son atteinte, par un traumatisme ou par une maladie, peut supprimer en partie ou en totalité la sensibilité et les mouvements au-dessous de la lésion, et perturber des fonctions automatiques de l'organisme.",
+  "leadRefs": [
+    "source-01379113fa197bc03f8eafb6",
+    "source-ab8efdfb3820bfde3005666b"
+  ],
+  "policy": {
+    "attribution": "Moelle épinière",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Situation et repérage dans la colonne",
+      "refs": [
+        "source-01379113fa197bc03f8eafb6"
+      ],
+      "text": "Les anatomistes divisent la moelle épinière en segments successifs, appelés segments neuronaux. Comme les vertèbres, ils sont désignés par une lettre et un numéro : C pour la région cervicale, celle du cou, T pour la région thoracique, L pour la région lombaire et S pour la région sacrée.\n\nLes deux numérotations ne se correspondent pas sur toute la hauteur du dos. Une synthèse publiée en 2016 dans Frontiers in Neurology a calculé la position relative des segments de la moelle et des vertèbres. Son modèle suppose que les deux séries commencent au même niveau, en haut du cou. La moelle se termine toutefois entre les vertèbres L1 et L2, alors que la colonne se poursuit plus bas. Le segment L3 de la moelle se trouve donc plus haut que la vertèbre L3. Il faut ainsi toujours savoir si un niveau désigne la moelle ou l'os.\n\nLa terminaison entre L1 et L2 est une position moyenne. Elle ne décrit pas chaque individu. Les auteurs invitent aussi à la prudence pour les deux premières vertèbres du cou, dont les proportions ont été estimées faute de mesures directes."
+    },
+    {
+      "heading": "Dimensions et organisation interne",
+      "refs": [
+        "source-01379113fa197bc03f8eafb6",
+        "source-c192842fe70c03293226dcae",
+        "source-db325b3fcd8bac11103c7e0b"
+      ],
+      "text": "La moelle épinière n'a pas la même épaisseur partout. La synthèse de 2016 a réuni 11 études portant sur des moelles humaines saines, avec un effectif de 15 à 488 sujets selon le niveau considéré. Elle distingue le diamètre transversal, mesuré de gauche à droite, et le diamètre antéropostérieur, mesuré d'avant en arrière.\n\nLe diamètre transversal est maximal au segment cervical C5, où il est estimé à 13,3 ± 2,2 mm. Il diminue jusqu'à 8,3 ± 2,1 mm au segment thoracique T8, puis remonte légèrement à 9,4 ± 1,5 mm au segment lombaire L3. Le diamètre antéropostérieur varie moins : 7,4 ± 1,6 mm en C5, 6,3 ± 2,0 mm en T8 et 7,5 ± 1,6 mm en L3. La moelle est donc plus large que profonde à ces trois niveaux. La marge indiquée après chaque moyenne correspond à deux écarts types, une mesure de la dispersion des valeurs autour de la moyenne.\n\nCes chiffres sont des estimations. Les études d'origine employaient des techniques et des repères différents, que les auteurs ont dû ramener à une échelle commune.\n\nSur une coupe transversale, on distingue deux tissus. La substance grise, à l'intérieur, dessine une forme qui rappelle un H. Elle contient des cellules nerveuses, les neurones, et se divise en régions appelées cornes. Les cornes postérieures, à l'arrière, traitent les informations sensitives. Les cornes antérieures, à l'avant, envoient des signaux moteurs aux muscles du squelette. Des cornes latérales, présentes seulement à certains niveaux, abritent des neurones du système nerveux autonome, qui règle des fonctions sans intervention de la volonté.\n\nLa substance blanche entoure la substance grise. Elle est faite de fibres nerveuses, c'est-à-dire de prolongements de neurones, qui conduisent les informations vers le haut ou vers le bas de la moelle."
+    },
+    {
+      "heading": "Transmission et traitement des messages nerveux",
+      "refs": [
+        "source-ab8efdfb3820bfde3005666b",
+        "source-c192842fe70c03293226dcae",
+        "source-db325b3fcd8bac11103c7e0b",
+        "source-7009f97cce1d582c219dc381"
+      ],
+      "text": "Les effets des lésions montrent l'étendue du rôle de la moelle. Selon l'Organisation mondiale de la santé (OMS), une atteinte peut toucher la sensibilité, la motricité et le système nerveux autonome.\n\nDes voies dites ascendantes conduisent des messages sensitifs vers l'encéphale. Plusieurs d'entre elles, dont la voie spinothalamique, passent dans la partie avant et latérale de la moelle. L'enseignement classique leur attribue la transmission des messages de douleur et de température. Une partie de ces messages croise dans la moelle : une lésion d'un côté peut alors réduire la perception de la douleur de l'autre côté du corps.\n\nEn sens inverse, des voies dites descendantes portent les commandes motrices de l'encéphale vers la moelle. Des neurones moteurs, situés dans les cornes antérieures de la substance grise, commandent ensuite les muscles du squelette. Leurs prolongements sortent de la moelle par les racines antérieures. Ils rejoignent les fibres sensitives des racines postérieures pour former les nerfs spinaux, au nombre de 31 paires. On comprend ainsi qu'une lésion de la moelle puisse supprimer des mouvements.\n\nLa moelle associe aussi des voies sensitives et motrices, ce qui permet de coordonner des réflexes, c'est-à-dire des réponses automatiques à une stimulation. Des fibres courtes, qui relient ses différents niveaux, participent par exemple à la coordination des réflexes de flexion.\n\nLa moelle n'est donc pas un simple câble. Une revue publiée en 2022 dans Frontiers in Pain Research décrit d'autres circuits internes, formés de chaînes de neurones qui se relaient et relient ses deux côtés. Elle évoque également des influences descendantes qui ne portent pas de commandes motrices. Venues du tronc cérébral, la partie de l'encéphale située juste au-dessus de la moelle, elles freinent les circuits de la douleur."
+    },
+    {
+      "heading": "Brown-Séquard et le débat sur la douleur",
+      "refs": [
+        "source-7009f97cce1d582c219dc381"
+      ],
+      "text": "Au XIXe siècle, le neurologue mauricien Brown-Séquard étudie, dans des expériences de laboratoire et non chez des patients, les effets d'une hémisection, c'est-à-dire d'une coupure d'une moitié de la moelle. Il constate une perte de la douleur et de la température du côté opposé. En 1862, il décrit cette fois un cas humain, celui d'un marin poignardé au cou. Huit ans après la blessure, l'homme est paralysé et a perdu le toucher non douloureux du côté du coup de couteau, tandis que la douleur et la température ne sont plus perçues de l'autre côté. Ce tableau porte aujourd'hui le nom de syndrome de Brown-Séquard.\n\nL'interprétation a ensuite changé. En 1892, Frederick Mott rapporte que l'hémisection ne supprime pas la douleur du côté opposé chez le singe. En 1894, l'année de sa mort, Brown-Séquard rejette sa propre idée d'une voie croisée de la douleur. Dans ses expériences de laboratoire, il avait observé qu'une seconde hémisection, pratiquée plus bas, pouvait annuler l'effet de la première.\n\nCe revirement est peu suivi. En 1912, Spiller et Martin introduisent chez des patients la cordotomie, une section de la partie avant et latérale de la moelle destinée à supprimer la douleur. Selon la revue de 2022, la douleur revient presque toujours après cette opération. Son auteur en conclut que l'activation de ces voies peut suffire à produire une douleur, mais qu'elle n'est pas indispensable."
+    },
+    {
+      "heading": "Causes des lésions",
+      "refs": [
+        "source-ab8efdfb3820bfde3005666b"
+      ],
+      "text": "L'OMS regroupe sous le nom de lésion de la moelle épinière les dommages d'origine traumatique et ceux qui ont une autre cause.\n\nLes traumatismes dus aux chutes et aux accidents de la route sont, selon elle, la première cause. Viennent ensuite les violences, y compris celles que la personne s'inflige, puis les accidents du travail et du sport. Les séismes et les conflits armés peuvent provoquer des hausses soudaines du nombre de blessés.\n\nLes causes non traumatiques comprennent les tumeurs, les maladies dégénératives, c'est-à-dire liées à l'usure ou à la détérioration progressive des tissus, les troubles des vaisseaux sanguins, les infections, les substances toxiques et les anomalies présentes à la naissance. L'OMS signale leur augmentation, en particulier dans les populations vieillissantes.\n\nCette diversité explique que la prévention prenne plusieurs formes. L'organisation cite l'amélioration des routes, des véhicules et des comportements de conduite, les protections de fenêtres contre les chutes, ainsi que la lutte contre la violence et la prévention du suicide. Pour les causes non traumatiques, elle met en avant le diagnostic et le traitement précoces de la maladie responsable."
+    },
+    {
+      "heading": "Manifestations et évaluation",
+      "refs": [
+        "source-ab8efdfb3820bfde3005666b",
+        "source-c6eb9d6bf7858ed9dbfdc289"
+      ],
+      "text": "Les conséquences dépendent de la gravité de la lésion et de sa position dans la moelle. La perte de sensibilité ou de mouvement au-dessous du niveau atteint peut être complète ou incomplète. On parle de paraplégie lorsque les fonctions des bras sont préservées, et de tétraplégie lorsqu'elles sont touchées. Le système nerveux autonome peut être perturbé quel que soit le niveau.\n\nDans la vie quotidienne, ces atteintes peuvent gêner la marche, l'usage des mains, la toilette, l'habillage et l'évacuation de la vessie ou de l'intestin.\n\nLors d'une lésion aiguë, les spécialistes cotent l'atteinte avec l'échelle ASIA, qui classe sa gravité par grades. Un score moteur du même nom suit l'évolution des mouvements. Une recommandation internationale parue en 2024 dans Global Spine Journal souligne qu'un examen très précoce prédit moins bien l'évolution, car la personne peut être en choc spinal. Ce terme désigne une phase qui suit la lésion et pendant laquelle l'examen neurologique est moins fiable. Le choix des examens qui confirment une atteinte de la moelle et en cherchent la cause relève de recommandations professionnelles, que ces travaux ne détaillent pas."
+    },
+    {
+      "heading": "Prise en charge",
+      "refs": [
+        "source-ab8efdfb3820bfde3005666b",
+        "source-c6eb9d6bf7858ed9dbfdc289"
+      ],
+      "text": "L'OMS juge essentiel l'accès rapide aux secours, aux soins d'urgence puis à la rééducation, pour assurer la survie et retrouver le meilleur fonctionnement possible. Un suivi de longue durée vise ensuite à préserver les capacités et à prévenir les complications.\n\nAprès un traumatisme, une opération dite de décompression peut lever la pression exercée sur la moelle. Des travaux précliniques, menés avant l'étude chez des patients, suggèrent qu'agir tôt limiterait les dommages secondaires, ceux qui s'ajoutent à la blessure initiale. En 2017, une recommandation proposait, avec une force faible, une chirurgie précoce chez l'adulte. Sa mise à jour de 2024 en fait l'option à privilégier chez l'adulte ayant une lésion aiguë, quel que soit le niveau : l'opération est recommandée dans les 24 heures qui suivent la blessure lorsqu'elle est médicalement réalisable.\n\nLe groupe d'experts s'appuie sur des preuves de niveau modéré. Les patients opérés dans ce délai gagnaient plus souvent au moins 2 grades sur l'échelle ASIA que ceux opérés plus tard. À 6 mois, la probabilité d'obtenir ce gain était estimée à 2,76 fois celle des patients opérés après 24 heures (intervalle de confiance à 95 % : 1,60 à 4,98). À 12 mois, elle était estimée à 1,95 fois celle de ces patients (1,26 à 3,18). L'intervalle de confiance indique la marge d'incertitude de l'estimation. Ces rapports comparent des groupes et ne prédisent pas la récupération d'une personne. Cette recommandation ne fixe pas de délai pour les atteintes d'installation lente, dont le traitement dépend de la maladie en cause."
+    },
+    {
+      "heading": "Évolution et inégalités",
+      "refs": [
+        "source-ab8efdfb3820bfde3005666b"
+      ],
+      "text": "Selon l'OMS, le risque de décès est le plus élevé pendant la première année qui suit la lésion. Il reste ensuite élevé par rapport à celui de la population générale. Le niveau et la gravité de l'atteinte jouent un rôle, de même que la rapidité et la qualité des soins. L'espérance de vie dépend aussi de complications en partie évitables.\n\nLes écarts entre pays sont marqués. La mortalité à l'hôpital des personnes atteintes est près de trois fois plus élevée dans les pays à revenu faible ou intermédiaire que dans les pays à revenu élevé. Les hommes sont plus souvent touchés que les femmes.\n\nL'OMS attribue aux lésions de la moelle plus de 4,5 millions d'années vécues avec une incapacité dans le monde en 2021. Cet indicateur additionne le temps passé avec un handicap, pondéré selon sa gravité. Il ne donne pas le nombre de personnes atteintes.\n\nL'organisation insiste sur un point : beaucoup de limitations ne viennent pas de la lésion elle-même, mais d'un manque de soins, de rééducation et d'aides techniques, du coût et des obstacles de l'environnement. Elle indique qu'à l'échelle mondiale, seuls 5 à 35 % ont accès à un fauteuil roulant, sans préciser si ce chiffre concerne uniquement les personnes ayant une lésion de la moelle."
+    },
+    {
+      "heading": "Questions ouvertes",
+      "refs": [
+        "source-c6eb9d6bf7858ed9dbfdc289",
+        "source-7009f97cce1d582c219dc381"
+      ],
+      "text": "Plusieurs incertitudes portent sur la chirurgie. Le groupe d'experts de 2024 n'a pas pu recommander une opération ultra-précoce, réalisée par exemple avant 12 heures. Les études étaient de petite taille, leurs résultats divergeaient et elles ne définissaient pas toutes ce délai de la même façon. On ignore aussi quels patients tirent le plus grand bénéfice d'une opération rapide, car les analyses mêlent souvent des lésions de niveaux et de gravités différents. La définition même d'une décompression efficace reste à préciser.\n\nD'autres questions concernent les circuits de la moelle. L'auteur de la revue de 2022 avance l'hypothèse qu'une section provoque la pousse de nouvelles ramifications nerveuses et la formation de nouveaux circuits. Ceux-ci pourraient contribuer au retour de la douleur après une lésion. Il présente cette idée comme une hypothèse à tester, et non comme un fait établi."
+    }
+  ],
+  "slug": "article-35989a4fc91ae636ddab79f4",
+  "sources": [
+    {
+      "edition": "PMC5179522 · 2026-12-28 · fbd9a0a3fa293fcd8a1df07ba763c7d4b8915db56d9ad73c5d5c6ff76dd595e2",
+      "id": "source-01379113fa197bc03f8eafb6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5179522.1/PMC5179522.1.xml",
+      "policy": {
+        "attribution": "A Review of the Segmental Diameter of the Healthy Human Spinal Cord · PMC5179522 · 2026-12-28 · fbd9a0a3fa293fcd8a1df07ba763c7d4b8915db56d9ad73c5d5c6ff76dd595e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Review of the Segmental Diameter of the Healthy Human Spinal Cord · PMC5179522 · 2026-12-28 · fbd9a0a3fa293fcd8a1df07ba763c7d4b8915db56d9ad73c5d5c6ff76dd595e2",
+      "url": ""
+    },
+    {
+      "edition": "web-9ba93226fec4196c · 2026-12-28 · f398e7d5b1accaf5eee6c7929f6db67cb6339046d97c9d5f03cd20aa2133baaa",
+      "id": "source-ab8efdfb3820bfde3005666b",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/spinal-cord-injury",
+      "policy": {
+        "attribution": "Spinal cord injury · web-9ba93226fec4196c · 2026-12-28 · f398e7d5b1accaf5eee6c7929f6db67cb6339046d97c9d5f03cd20aa2133baaa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Spinal cord injury · web-9ba93226fec4196c · 2026-12-28 · f398e7d5b1accaf5eee6c7929f6db67cb6339046d97c9d5f03cd20aa2133baaa",
+      "url": ""
+    },
+    {
+      "edition": "web-299060b593f0f584 · 2026-12-28 · cb37f9886fa0ab5102b0b94f0f656373eaa11d0e3c4ad7248f84fbd620d1874c",
+      "id": "source-c192842fe70c03293226dcae",
+      "locator": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+      "policy": {
+        "attribution": "13.2 The Central Nervous System - Anatomy and Physiology 2e | OpenStax · web-299060b593f0f584 · 2026-12-28 · cb37f9886fa0ab5102b0b94f0f656373eaa11d0e3c4ad7248f84fbd620d1874c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "13.2 The Central Nervous System - Anatomy and Physiology 2e | OpenStax · web-299060b593f0f584 · 2026-12-28 · cb37f9886fa0ab5102b0b94f0f656373eaa11d0e3c4ad7248f84fbd620d1874c",
+      "url": ""
+    },
+    {
+      "edition": "web-97a5450bcaf87f18 · 2026-12-28 · a8d1f4bf225f0e50eef56784d8269c17fde4bd51b2b8741af5f625fc4edf60f9",
+      "id": "source-db325b3fcd8bac11103c7e0b",
+      "locator": "https://nba.uth.tmc.edu/neuroscience/m/s2/chapter03.html",
+      "policy": {
+        "attribution": "Anatomy of the Spinal Cord (Section 2, Chapter 3) Neuroscience Online: An Electronic Textbook for the Neurosciences | Department of Neurobiology and Anatomy - The University of Texas Medical School at Houston · web-97a5450bcaf87f18 · 2026-12-28 · a8d1f4bf225f0e50eef56784d8269c17fde4bd51b2b8741af5f625fc4edf60f9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Anatomy of the Spinal Cord (Section 2, Chapter 3) Neuroscience Online: An Electronic Textbook for the Neurosciences | Department of Neurobiology and Anatomy - The University of Texas Medical School at Houston · web-97a5450bcaf87f18 · 2026-12-28 · a8d1f4bf225f0e50eef56784d8269c17fde4bd51b2b8741af5f625fc4edf60f9",
+      "url": ""
+    },
+    {
+      "edition": "PMC9218418 · 2026-12-28 · 984b42f2144dd32b08018a0833c3033bd9e3f3ecfafe239f913cba7621264ca5",
+      "id": "source-7009f97cce1d582c219dc381",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9218418.1/PMC9218418.1.xml",
+      "policy": {
+        "attribution": "History of Spinal Cord “Pain” Pathways Including the Pathways Not Taken · PMC9218418 · 2026-12-28 · 984b42f2144dd32b08018a0833c3033bd9e3f3ecfafe239f913cba7621264ca5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Spinal Cord “Pain” Pathways Including the Pathways Not Taken · PMC9218418 · 2026-12-28 · 984b42f2144dd32b08018a0833c3033bd9e3f3ecfafe239f913cba7621264ca5",
+      "url": ""
+    },
+    {
+      "edition": "PMC10964895 · 2026-12-28 · d94410957e6510d5e6bbb7ba282d61bc5035fc8ce6d7099dfa5970e2a619d4ef",
+      "id": "source-c6eb9d6bf7858ed9dbfdc289",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10964895.1/PMC10964895.1.xml",
+      "policy": {
+        "attribution": "An Update of a Clinical Practice Guideline for the Management of Patients With Acute Spinal Cord Injury: Recommendations on the Role and Timing of Decompressive Surgery · PMC10964895 · 2026-12-28 · d94410957e6510d5e6bbb7ba282d61bc5035fc8ce6d7099dfa5970e2a619d4ef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "An Update of a Clinical Practice Guideline for the Management of Patients With Acute Spinal Cord Injury: Recommendations on the Role and Timing of Decompressive Surgery · PMC10964895 · 2026-12-28 · d94410957e6510d5e6bbb7ba282d61bc5035fc8ce6d7099dfa5970e2a619d4ef",
+      "url": ""
+    }
+  ],
+  "title": "Moelle épinière",
+  "type": "Article"
+}
