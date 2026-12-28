@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Indicateur de santé publique, en épidémiologie, qui mesure le nombre de nouveaux cas d'une maladie apparus dans une population pendant une période donnée.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/indicateurs",
+  "alias": "incidence-epidemiologique",
+  "filename": "article-07444726d5a3054ed9b8dc50.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9c38dcecd90a8fdf9202a30f4077272883721249fd3b54df4e88f0bac2bdf7d5",
+    "layout.json": "f467f04d2e3496587875ca65c782f29190de540ff99fda33785014a48c6e2731",
+    "links.json": "bdb43fb3ef475bb8df7c68d34da8df1e42976c20b367020a2b864017779fbb4c",
+    "record.json": "55db8378c5eac923549c7c78019df1cdffabde16d31743592e2966538e8f1b73"
+  }
+}

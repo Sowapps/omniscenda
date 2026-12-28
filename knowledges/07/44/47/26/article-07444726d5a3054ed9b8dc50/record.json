@@ -1,0 +1,236 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-07444726d5a3054ed9b8dc50",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'incidence est un indicateur de l'épidémiologie, discipline qui étudie la fréquence des maladies et ses variations dans les populations. Elle mesure les nouveaux cas d'une maladie apparus dans une population déterminée pendant une période donnée. Selon les auteurs, le mot désigne soit le nombre brut de ces nouveaux cas, soit ce nombre rapporté à la taille de la population. Elle se distingue de la prévalence, qui prend en compte tous les malades présents, anciens et nouveaux. À titre d'exemple, l'Organisation mondiale de la santé (OMS) estime que 10,7 millions de personnes ont contracté une tuberculose évolutive dans le monde en 2024, soit 131 nouveaux cas pour 100 000 habitants. L'incidence sert à suivre l'apparition des maladies, mais son interprétation dépend de la façon dont les cas sont repérés et comptés.",
+  "leadRefs": [
+    "source-997e3351a860776d6109a91f",
+    "source-bb61b19c4ecd2f29afd37dbf",
+    "source-beb45e73812e0a52ab0ee6f9",
+    "source-7e2df54edc4af5f3bd0c1823"
+  ],
+  "policy": {
+    "attribution": "Incidence épidémiologique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce que l'on compte",
+      "refs": [
+        "source-bb61b19c4ecd2f29afd37dbf",
+        "source-997e3351a860776d6109a91f"
+      ],
+      "text": "Une valeur d'incidence n'a de sens que si l'on précise la maladie, la population et la période. Le Grand Dictionnaire terminologique, publié par l'Office québécois de la langue française, recommande aussi d'indiquer si l'on compte les épisodes de maladie ou les personnes atteintes. Une même personne peut en effet tomber malade plusieurs fois au cours de la période étudiée : les deux décomptes donnent alors des résultats différents.\n\nLe choix de la population compte tout autant. Le manuel d'épidémiologie des Centers for Disease Control and Prevention (CDC), l'agence fédérale de santé publique des États-Unis, demande de se limiter à la population à risque, c'est-à-dire aux personnes susceptibles de contracter la maladie. Pour le cancer de l'ovaire, il s'agit des femmes et, dans l'idéal, de celles qui ont encore leurs ovaires. Le manuel reconnaît que cette dernière précision est rarement réalisable : les épidémiologistes travaillent avec les données dont ils disposent.\n\nLe dictionnaire québécois signale enfin un emploi qu'il juge fautif, influencé par l'anglais : celui d'« incidence » comme simple synonyme de « fréquence », par exemple à propos des accidents de la route."
+    },
+    {
+      "heading": "Deux façons de calculer",
+      "refs": [
+        "source-997e3351a860776d6109a91f",
+        "source-2826c7e5ee3abced107b7bb5",
+        "source-bb61b19c4ecd2f29afd37dbf"
+      ],
+      "text": "La première mesure est la proportion d'incidence, aussi appelée incidence cumulée ou risque. Elle divise le nombre de nouveaux cas par le nombre de personnes encore indemnes au début de la période. Elle indique quelle part du groupe est tombée malade pendant ce laps de temps.\n\nLa seconde est le taux d'incidence au sens strict. Son dénominateur additionne les durées pendant lesquelles chaque personne a été observée et exposée au risque. Il s'exprime souvent en personnes-années : une personne suivie pendant un an compte pour une personne-année. Le décompte s'arrête lorsque la personne tombe malade, meurt, quitte l'étude ou que celle-ci prend fin.\n\nUn exemple du manuel des CDC montre l'intérêt de cette distinction. Sur 2 100 femmes suivies pendant quatre ans, 16 développent une maladie cardiaque, soit une proportion de 7,6 cas pour 1 000. Or de nombreuses participantes ont été perdues de vue avant la fin. La proportion fait comme si elles étaient toutes restées indemnes, et sous-estime donc la fréquence réelle. Le taux en personnes-années ne retient que le temps effectivement observé. Pour la plupart des maladies rares, les deux mesures donnent toutefois des valeurs proches, selon Health Knowledge, un site britannique d'enseignement de la santé publique.\n\nÀ l'échelle d'un pays, on ne peut pas suivre chaque habitant. On divise alors souvent les nouveaux cas par la population moyenne ou par celle du milieu de la période. Ainsi, 44 232 nouveaux cas de sida ont été déclarés aux États-Unis en 2003, pour environ 290 809 777 habitants, ce qui donne 15,21 nouveaux cas pour 100 000 habitants."
+    },
+    {
+      "heading": "Le taux d'attaque pendant une flambée",
+      "refs": [
+        "source-997e3351a860776d6109a91f"
+      ],
+      "text": "Le taux d'attaque est un autre nom de la proportion d'incidence. Malgré son nom, il s'agit donc d'une proportion et non d'un taux rapporté à une durée d'observation. Le taux d'attaque secondaire porte, lui, sur l'entourage des premiers malades, par exemple les membres de leur foyer.\n\nLe manuel des CDC propose un exercice sur la shigellose, une infection intestinale due à une bactérie. Dans une localité de 1 000 habitants, 18 personnes de 18 foyers différents tombent malades : le taux d'attaque global est de 1,8 %. Après une période d'incubation, c'est-à-dire le délai entre la contamination et les premiers signes, 17 autres cas surviennent dans ces mêmes foyers. Une fois les premiers malades retirés du calcul, il restait 68 personnes dans ces foyers, ce qui donne un taux d'attaque secondaire de 25 %. Dans cet exemple, la maladie est donc bien plus fréquente parmi les proches des premiers malades que dans l'ensemble de la localité."
+    },
+    {
+      "heading": "Le lien avec la prévalence",
+      "refs": [
+        "source-997e3351a860776d6109a91f",
+        "source-2826c7e5ee3abced107b7bb5"
+      ],
+      "text": "L'incidence décrit l'arrivée de nouveaux malades, la prévalence la proportion de personnes malades à un moment ou au cours d'une période. Les deux sont liées par la durée de la maladie. Une maladie dont l'incidence est faible, c'est-à-dire qui compte peu de nouveaux cas dans la population, mais qui dure longtemps, peut ainsi avoir une prévalence élevée par rapport à son incidence.\n\nLe site Health Knowledge présente une relation simplifiée : la prévalence à un instant donné est à peu près égale au taux d'incidence multiplié par la durée moyenne de la maladie. Cette approximation suppose une situation théorique, où les nombres de personnes malades et non malades restent stables, et une prévalence faible. Elle ne s'applique donc pas telle quelle à une épidémie en pleine évolution.\n\nCette relation a une conséquence pour la lecture des chiffres : à incidence égale, la prévalence est plus forte lorsque la maladie dure plus longtemps. Une hausse de la prévalence ne prouve donc pas, à elle seule, que la maladie apparaît plus souvent."
+    },
+    {
+      "heading": "Des cas déclarés aux cas estimés",
+      "refs": [
+        "source-7e2df54edc4af5f3bd0c1823",
+        "source-beb45e73812e0a52ab0ee6f9",
+        "source-f963f0670f287fd3e19450ce",
+        "source-bc1e0289446ce1b1a6a5c2c3"
+      ],
+      "text": "Les cas connus des autorités ne représentent pas toujours tous les cas survenus. Selon le rapport de l'OMS sur la tuberculose portant sur 2024, 8,3 millions de personnes ont été nouvellement diagnostiquées et déclarées cette année-là, soit 78 % des nouveaux cas estimés. L'écart, de 2,4 millions, tient à la fois à des malades non diagnostiqués et à des malades diagnostiqués mais non déclarés. À l'inverse, les déclarations peuvent être gonflées par des diagnostics posés à tort, surtout lorsque la bactérie n'a pas été mise en évidence.\n\nL'incidence mondiale est donc une estimation, accompagnée d'un intervalle d'incertitude à 95 %, c'est-à-dire d'une fourchette qui traduit son imprécision : de 9,9 à 11,5 millions de personnes pour 2024. Les méthodes varient selon les pays. Elles associent notamment les déclarations à d'autres indicateurs, ou s'appuient sur des enquêtes de prévalence et sur des modèles.\n\nPour les cancers en France métropolitaine, les estimations nationales reposent sur des registres, qui recensent les cas dans une partie des départements. Ces registres couvrent, selon le cancer étudié, de 21 à 24 % de la population française, d'après une étude publiée en 2023 dans le Bulletin épidémiologique hebdomadaire. Celle-ci disposait de données observées jusqu'en 2018 et a obtenu les valeurs de 2023 par projection, sans pouvoir tenir compte des effets éventuels de la pandémie de Covid-19. Elle n'a pas fait de projection pour les cancers de la prostate et de la thyroïde, dont l'évolution récente rendait le résultat trop incertain."
+    },
+    {
+      "heading": "Comparer les pays et les époques",
+      "refs": [
+        "source-beb45e73812e0a52ab0ee6f9",
+        "source-f963f0670f287fd3e19450ce",
+        "source-bc1e0289446ce1b1a6a5c2c3"
+      ],
+      "text": "Un nombre de cas ne suffit pas pour comparer deux populations de tailles différentes, d'où l'usage de taux. En 2024, l'incidence estimée de la tuberculose allait, selon les pays, de moins de 10 à plus de 500 cas pour 100 000 habitants. Le taux mondial a reculé de 1,7 % entre 2023 et 2024, et de 12,3 % entre 2015 et 2024. L'objectif intermédiaire de l'OMS était une baisse de 50 % d'ici à 2025.\n\nLe nombre de cas et le taux peuvent aussi évoluer différemment. L'étude française de 2023 estime à 433 136 le nombre de nouveaux cancers cette année-là en France métropolitaine. Ce nombre a doublé depuis 1990, sous l'effet conjoint de l'évolution des taux et des changements démographiques. Le taux, lui, a augmenté en moyenne de 0,9 % par an chez la femme et de 0,3 % par an chez l'homme. Le doublement porte sur toute la période, alors que ces pourcentages sont des rythmes annuels : ils ne se comparent donc pas directement. Chez l'homme, la progression n'a pas été régulière : le taux a augmenté jusqu'en 2005, puis a diminué, et semble se stabiliser depuis 2012.\n\nL'étude donne pour 2023 des taux de 355 cas pour 100 000 personnes-années chez l'homme et de 274 chez la femme. Il s'agit de taux « standardisés monde », c'est-à-dire recalculés en prenant pour référence la répartition par âge de la population mondiale. Ils servent aux comparaisons et ne correspondent pas à la fréquence brute observée dans la population française."
+    },
+    {
+      "heading": "Pourquoi l'incidence varie",
+      "refs": [
+        "source-617e08d7d037b37a5b4a652a",
+        "source-00b6ba6b591012512eafc14a",
+        "source-7e2df54edc4af5f3bd0c1823",
+        "source-beb45e73812e0a52ab0ee6f9"
+      ],
+      "text": "Une hausse de l'incidence peut traduire une augmentation réelle du risque. Santé publique France rattache ainsi à la progression du tabagisme la hausse de l'incidence du cancer du poumon chez la femme, évaluée à 5,3 % par an dans le rapport national couvrant la période de 1990 à 2018. La mortalité par ce cancer a également augmenté chez les femmes, de 3,5 % par an.\n\nUne hausse de l'incidence peut aussi venir d'une recherche plus active de la maladie. Une étude publiée en 2020 dans BMC Cancer a examiné le cancer de la thyroïde en Corée du Sud. Le taux d'incidence y est passé de 46,6 à 115,0 pour 100 000 entre 2006 et 2012, avant de redescendre à 63,5 en 2015. Dans le même temps, la mortalité n'a pas varié de façon notable. Les auteurs y voient l'effet d'un surdiagnostic, c'est-à-dire de la détection de cancers qui n'auraient pas causé de troubles au cours de la vie. Ils relèvent que l'échographie de la thyroïde est souvent pratiquée dans ce pays en même temps que celle du dépistage du cancer du sein, ce qui expliquerait une hausse plus marquée chez les femmes. Ils précisent que la question du surdiagnostic restait débattue en Corée.\n\nUne perturbation du système de soins peut agir en sens contraire sur les cas connus. Pour la tuberculose, l'écart entre cas estimés et cas déclarés s'est fortement creusé en 2020, première année de la pandémie de Covid-19. Moins de cas déclarés ne signifie donc pas forcément moins de malades."
+    },
+    {
+      "heading": "Ce que l'incidence ne dit pas",
+      "refs": [
+        "source-617e08d7d037b37a5b4a652a",
+        "source-997e3351a860776d6109a91f"
+      ],
+      "text": "L'incidence renseigne sur la survenue d'une maladie, non sur sa gravité. Elle est donc souvent examinée avec la mortalité, et les deux peuvent diverger. En France métropolitaine, le rapport couvrant la période de 1990 à 2018 décrit une baisse de la mortalité par cancer du sein de 1,3 % par an depuis 1990, alors que l'incidence de ce cancer augmentait de 0,6 % par an entre 2010 et 2018.\n\nUne moyenne peut aussi masquer des évolutions opposées. Dans le même rapport, l'incidence du cancer du poumon chez l'homme paraît presque stable. Pourtant, une forme de ce cancer, l'adénocarcinome, progresse de 3,9 % par an, tandis que les carcinomes épidermoïdes, une autre forme, reculent de 2,9 % par an.\n\nEnfin, l'incidence décrit un groupe. Elle ne permet pas de savoir quelles personnes tomberont malades et n'explique pas, à elle seule, pourquoi la maladie apparaît."
+    }
+  ],
+  "slug": "article-07444726d5a3054ed9b8dc50",
+  "sources": [
+    {
+      "edition": "web-5a1fbf6c22be0764 · 2026-12-28 · 76755f77c88da7ae0c76d0780b2a5786d78e041c99aea630ce565566f580fc65",
+      "id": "source-997e3351a860776d6109a91f",
+      "locator": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html",
+      "policy": {
+        "attribution": "Principles of Epidemiology | Lesson 3 - Section 2 · web-5a1fbf6c22be0764 · 2026-12-28 · 76755f77c88da7ae0c76d0780b2a5786d78e041c99aea630ce565566f580fc65",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Principles of Epidemiology | Lesson 3 - Section 2 · web-5a1fbf6c22be0764 · 2026-12-28 · 76755f77c88da7ae0c76d0780b2a5786d78e041c99aea630ce565566f580fc65",
+      "url": ""
+    },
+    {
+      "edition": "web-f349c8266e0f73f6 · 2026-12-28 · ede35700ccf886ada4ea0ac3fc528d40d816e7ffdf2a17187384d34b7678a53e",
+      "id": "source-bb61b19c4ecd2f29afd37dbf",
+      "locator": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8351207/incidence",
+      "policy": {
+        "attribution": "incidence | GDT · web-f349c8266e0f73f6 · 2026-12-28 · ede35700ccf886ada4ea0ac3fc528d40d816e7ffdf2a17187384d34b7678a53e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "incidence | GDT · web-f349c8266e0f73f6 · 2026-12-28 · ede35700ccf886ada4ea0ac3fc528d40d816e7ffdf2a17187384d34b7678a53e",
+      "url": ""
+    },
+    {
+      "edition": "web-a75bb9219c9c3e13 · 2026-12-28 · 477794b26b0043945b9f22f93787753e9ff66b4a2a1fb2bdd22e87d467cf6e49",
+      "id": "source-beb45e73812e0a52ab0ee6f9",
+      "locator": "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2025/tb-disease-burden/1-1-tb-incidence",
+      "policy": {
+        "attribution": "1.1 TB incidence · web-a75bb9219c9c3e13 · 2026-12-28 · 477794b26b0043945b9f22f93787753e9ff66b4a2a1fb2bdd22e87d467cf6e49",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1.1 TB incidence · web-a75bb9219c9c3e13 · 2026-12-28 · 477794b26b0043945b9f22f93787753e9ff66b4a2a1fb2bdd22e87d467cf6e49",
+      "url": ""
+    },
+    {
+      "edition": "web-da2d5593035c8408 · 2026-12-28 · 4ae2cc0ee744cab3d59bb2a370aedae5e99f875292eeb59c8f4c0c04f0926c6d",
+      "id": "source-7e2df54edc4af5f3bd0c1823",
+      "locator": "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2025/tb-diagnosis-and-treatment/2-3-tb-treatment-coverage-outcomes",
+      "policy": {
+        "attribution": "2.3 TB treatment coverage and outcomes · web-da2d5593035c8408 · 2026-12-28 · 4ae2cc0ee744cab3d59bb2a370aedae5e99f875292eeb59c8f4c0c04f0926c6d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2.3 TB treatment coverage and outcomes · web-da2d5593035c8408 · 2026-12-28 · 4ae2cc0ee744cab3d59bb2a370aedae5e99f875292eeb59c8f4c0c04f0926c6d",
+      "url": ""
+    },
+    {
+      "edition": "web-266551a47cf4debd · 2026-12-28 · 830210b9a19405a782d58ada0d663f9ab7d12e455ddeefb15963d642b2b144b0",
+      "id": "source-2826c7e5ee3abced107b7bb5",
+      "locator": "https://www.healthknowledge.org.uk/e-learning/epidemiology/practitioners/measures-disease-frequency-burden",
+      "policy": {
+        "attribution": "Measures of disease frequency and disease burden | Health Knowledge · web-266551a47cf4debd · 2026-12-28 · 830210b9a19405a782d58ada0d663f9ab7d12e455ddeefb15963d642b2b144b0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Measures of disease frequency and disease burden | Health Knowledge · web-266551a47cf4debd · 2026-12-28 · 830210b9a19405a782d58ada0d663f9ab7d12e455ddeefb15963d642b2b144b0",
+      "url": ""
+    },
+    {
+      "edition": "web-577c2c542f5476ae · 2026-12-28 · 521aa84dd692e5ea4587e19226fca400f57705fe77b21e45e56e5ccbe389a4e6",
+      "id": "source-f963f0670f287fd3e19450ce",
+      "locator": "https://www.santepubliquefrance.fr/cancers/cancer-du-col-de-luterus/article/incidence-des-principaux-cancers-en-france-metropolitaine-en-2023-et-tendances-depuis-1990",
+      "policy": {
+        "attribution": "Incidence des principaux cancers en France métropolitaine en 2023 et tendances depuis 1990 | Santé publique France · web-577c2c542f5476ae · 2026-12-28 · 521aa84dd692e5ea4587e19226fca400f57705fe77b21e45e56e5ccbe389a4e6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Incidence des principaux cancers en France métropolitaine en 2023 et tendances depuis 1990 | Santé publique France · web-577c2c542f5476ae · 2026-12-28 · 521aa84dd692e5ea4587e19226fca400f57705fe77b21e45e56e5ccbe389a4e6",
+      "url": ""
+    },
+    {
+      "edition": "web-54b703bbd842ae68 · 2026-12-28 · b81ac4143f04fcace4cfab71062ad1ac099eec95f2cd29d628c5e78a020ef4f0",
+      "id": "source-bc1e0289446ce1b1a6a5c2c3",
+      "locator": "https://beh.santepubliquefrance.fr/beh/2023/12-13/2023_12-13_1.html",
+      "policy": {
+        "attribution": "Article - Bulletin épidémiologique hebdomadaire · web-54b703bbd842ae68 · 2026-12-28 · b81ac4143f04fcace4cfab71062ad1ac099eec95f2cd29d628c5e78a020ef4f0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Article - Bulletin épidémiologique hebdomadaire · web-54b703bbd842ae68 · 2026-12-28 · b81ac4143f04fcace4cfab71062ad1ac099eec95f2cd29d628c5e78a020ef4f0",
+      "url": ""
+    },
+    {
+      "edition": "web-2f5c2d0901e58136 · 2026-12-28 · 43f7f93b05eb27902f31e73a556e58ff1d57da9d0b2390f20bd6ae40f8ea2d99",
+      "id": "source-617e08d7d037b37a5b4a652a",
+      "locator": "https://www.santepubliquefrance.fr/presse/incidence-et-mortalite-des-cancers-quelles-evolutions-depuis-1990",
+      "policy": {
+        "attribution": "Incidence et mortalité des cancers : quelles évolutions depuis 1990 ? | Santé publique France · web-2f5c2d0901e58136 · 2026-12-28 · 43f7f93b05eb27902f31e73a556e58ff1d57da9d0b2390f20bd6ae40f8ea2d99",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Incidence et mortalité des cancers : quelles évolutions depuis 1990 ? | Santé publique France · web-2f5c2d0901e58136 · 2026-12-28 · 43f7f93b05eb27902f31e73a556e58ff1d57da9d0b2390f20bd6ae40f8ea2d99",
+      "url": ""
+    },
+    {
+      "edition": "PMC7661203 · 2026-12-28 · 125eb85be628f28b671d98cf0b0826cbd3f2bb8f1553a97947e7ead3f4d35663",
+      "id": "source-00b6ba6b591012512eafc14a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7661203.1/PMC7661203.1.xml",
+      "policy": {
+        "attribution": "Income differences in screening, incidence, postoperative complications, and mortality of thyroid cancer in South Korea: a national population-based time trend study · PMC7661203 · 2026-12-28 · 125eb85be628f28b671d98cf0b0826cbd3f2bb8f1553a97947e7ead3f4d35663",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Income differences in screening, incidence, postoperative complications, and mortality of thyroid cancer in South Korea: a national population-based time trend study · PMC7661203 · 2026-12-28 · 125eb85be628f28b671d98cf0b0826cbd3f2bb8f1553a97947e7ead3f4d35663",
+      "url": ""
+    }
+  ],
+  "title": "Incidence épidémiologique",
+  "type": "Article"
+}
