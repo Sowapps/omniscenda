@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 use App\PrivateV1\PageHttp;
-use App\PrivateV1\Application;
-use App\PrivateV1\PageLibrary;
 use App\PrivateV1\Store;
 use App\PrivateV1\BundledKnowledge;
 use App\PrivateV1\PageAdmission;
@@ -27,27 +25,19 @@ $lang = $argv[1] ?? '';
 if (in_array($lang, ['reserve', 'delivery'], true)) {
     $changes = json_decode(stream_get_contents(STDIN), true, 96, JSON_THROW_ON_ERROR);
     $snapshot = (new Store($home . '/data'))->transaction(static fn(array $state) => $state);
-    $originals = array_fill_keys($changes['deliver'] ?? [], true);
-    if ($lang === 'delivery') {
-        $changes['bundle'] = BundledKnowledge::read($originals);
-    }
+    $keys = $lang === 'reserve' ? [$changes['expect']] : $changes['deliver'];
+    unset($changes['expect'], $changes['deliver']);
+    // Each expected page is built in both languages.
+    $registry = PagePreparation::reserve($snapshot, $changes, $keys, $state);
     if ($lang === 'reserve') {
-        echo json_encode(PagePreparation::reserve($snapshot, $changes, [$changes['expect']]), JSON_THROW_ON_ERROR);
+        echo json_encode($registry, JSON_THROW_ON_ERROR);
         exit;
     }
-    $keys = $changes['deliver'];
-    $state = Application::merge($snapshot, $changes);
-    PageLibrary::reserve($state);
-    foreach (['fr','en'] as $locale) {
-        $library = PageLibrary::build($state, $locale, false, $sources, ['ids'=>array_fill_keys($keys, true), 'rest'=>false]);
-        if (array_diff($keys, array_keys($library['pages']))) {
-            throw new RuntimeException('Proposed article is unavailable.');
-        }
-    }
+    $originals = BundledKnowledge::originals($keys);
     $records = [];
     $public = PageAdmission::catalog($state);
     foreach ($keys as $id) {
-        $entry = isset($changes['bundle'][$id]) ? $originals[$id] : null;
+        $entry = $originals[$id] ?? null;
         $overlay = $changes['legacyOverlays'][$id];
         $row = $public[$id] ?? null;
         if ($row && $entry && $row['revision'] === $entry->article->revision

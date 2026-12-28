@@ -18,12 +18,9 @@ final class PageShelf implements \ArrayAccess
 {
     public const MAGIC = "omniscenda pages 1\n";
     private const FOOTER = 73;
-    /** Sections that name subjects by their identifier. A subject that left the catalogue leaves them at once. */
-    private const BY_SUBJECT = ['urls', 'markdown'];
 
     private array $sections = [];
     private array $kept = [];
-    private array $gone = [];
     /** The editorial decisions of this visit. They are part of what the pages were prepared from. */
     public array $applied = [];
     /** Where this shelf stands, when it is kept. */
@@ -60,7 +57,6 @@ final class PageShelf implements \ArrayAccess
     public function for(bool $export): self
     {
         $other = new self($this->stream, $this->index, $export ? 'export' : 'read');
-        $other->gone = $this->gone;
         $other->applied = $this->applied;
         $other->path = $this->path;
         return $other;
@@ -71,30 +67,11 @@ final class PageShelf implements \ArrayAccess
         return $this->index['meta'][$name] ?? null;
     }
 
-    /** Subjects that the present catalogue no longer holds. They are closed before the next preparation. */
-    public function without(array $ids): self
-    {
-        $this->gone = array_fill_keys($ids, true);
-        $this->sections = $this->kept = [];
-        return $this;
-    }
-
-    /** @return list<string> */
-    public function withdrawn(): array
-    {
-        return array_map('strval', array_keys($this->gone));
-    }
-
-    public function removed(string $id): bool
-    {
-        return isset($this->gone[$id]);
-    }
-
     /** One part kept for one key, such as a page. Null when there is none. */
     public function part(string $kind, string $key): mixed
     {
         $place = $this->section("$kind places")[$key] ?? null;
-        return $place === null || isset($this->gone[$key]) ? null : self::value($this->stream, $place) ?? throw $this->damaged();
+        return $place === null ? null : self::value($this->stream, $place) ?? throw $this->damaged();
     }
 
     /** The next visit prepares the pages again. */
@@ -118,7 +95,7 @@ final class PageShelf implements \ArrayAccess
         return hash_equals($digest, hash(PageEdition::SEAL, $packed)) ? $packed : throw $this->damaged();
     }
 
-    /** One source with the subjects that cite it. A subject that left the catalogue is no longer among them. */
+    /** One source with the subjects that cite it. */
     public function source(string $key): ?array
     {
         $source = null;
@@ -158,17 +135,14 @@ final class PageShelf implements \ArrayAccess
     /** @return list<string> */
     public function keys(string $kind): array
     {
-        $keys = array_map('strval', array_keys($this->section("$kind places")));
-        return $this->gone === [] ? $keys : array_values(array_filter($keys, fn(string $key): bool => !isset($this->gone[$key])));
+        return array_map('strval', array_keys($this->section("$kind places")));
     }
 
     public function section(string $name): array
     {
         if (!isset($this->sections[$name])) {
             $place = $this->index['sections'][$name] ?? null;
-            $value = $place === null ? [] : self::value($this->stream, $place) ?? throw $this->damaged();
-            $this->sections[$name] = $this->gone !== [] && in_array(explode(' ', $name)[1] ?? '', self::BY_SUBJECT, true)
-                ? array_diff_key($value, $this->gone) : $value;
+            $this->sections[$name] = $place === null ? [] : self::value($this->stream, $place) ?? throw $this->damaged();
         }
         return $this->sections[$name];
     }
@@ -186,19 +160,8 @@ final class PageShelf implements \ArrayAccess
             'extracts' => $this->view === 'export' ? new PageRows($this, 'extracts') : [],
             'edition' => $this->meta('edition'),
             'assets' => $this->assets(),
-            'domains' => $this->domains(),
             default => $this->section($this->view . ' ' . $offset),
         };
-    }
-
-    private function domains(): array
-    {
-        $domains = $this->section($this->view . ' domains');
-        if ($this->gone === []) {
-            return $domains;
-        }
-        $domains = array_map(fn(array $domain): array => ['ids'=>array_values(array_filter($domain['ids'], fn(string $id): bool => !isset($this->gone[$id])))] + $domain, $domains);
-        return array_filter($domains, static fn(array $domain): bool => $domain['ids'] !== []);
     }
 
     /** The media of these pages. The bytes of a public illustration come from the catalogue, when it still issues this very file. */

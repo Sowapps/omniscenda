@@ -35,7 +35,7 @@ PACKAGE = {"Accept": "application/vnd.os.pages+json"}
 # Operation: MiB, seconds, MiB of new disk. The same limits hold for the present knowledges and for 2,000.
 LIMITS = {
     "reading": {
-        "prepare the pages": (128, 60, 80), "home": (64, .6, 0), "page": (64, .3, 0), "technical view": (64, .3, 0), "reading copy": (64, .3, 0), "domain": (64, .3, 0),
+        "prepare the pages": (128, 60, 80), "prepare the pages beside the visits": (128, 60, 80), "home": (64, .6, 0), "page": (64, .3, 0), "technical view": (64, .3, 0), "reading copy": (64, .3, 0), "domain": (64, .3, 0),
         "search a frequent word": (64, .3, 0), "search a rare word": (64, .3, 0), "search two words": (64, .3, 0), "search a measure": (64, .3, 0), "history": (64, .4, 0),
         "source": (64, .3, 0), "older address": (64, .3, 0), "page unknown": (64, .3, 0), "page during a preparation": (64, .5, 80),
     },
@@ -44,12 +44,25 @@ LIMITS = {
         "send": (128, 40, 10), "receive nothing": (128, 5, 1), "receive a knowledge": (128, 10, 5),
     },
     "management": {
-        "export a page": (64, .3, 0), "export everything": (64, 5, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
+        "export a page": (64, .3, 0), "export everything": (64, 5, 0), "older list of every text": (64, 8, 0), "older export of every text": (64, 8, 0),
+        "older export of a text": (64, .3, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
         "R07": (128, 1, 0), "R08": (128, 1, 0), "R09": (128, 1, 0), "R10": (128, 2, 0), "R11": (128, 1, 0), "R12": (128, 1, 0), "R13": (128, 1, 0),
+        "R05 of the whole edition": (128, 10, 1), "R13 of the whole edition": (128, 10, 1), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
         "K01": (128, 1, 1), "K02": (128, 1, 1), "A19": (128, 6, 1), "A20": (128, 6, 1), "A21": (128, 6, 1), "O24": (128, 2, 5),
         "look for links": (128, 60, 1), "compare with the plan": (128, 10, 1), "open the texts for a question": (128, 15, 1), "reserve the address of a new text": (128, 60, 1),
     },
 }
+# The installed subjects as a correction of this site changes them: one more section, with a source of its own.
+ADDITION = """require 'vendor/autoload.php'; use App\\PrivateV1\\{ArticleOverlay, PagePreparation, Store};
+$id = $argv[1]; $state = (new Store(getenv('OS_PRIVATE_HOME') . '/data'))->transaction(static fn(array $state): array => $state);
+PagePreparation::reserve($state, [], [$id], $view); $base = $view['catalog'][$id]; $revision = $base['revision'] + 1;
+$source = ['id'=>'source-of-measure', 'title'=>'Measure', 'url'=>'https://example.org/measure', 'locator'=>'1'] + $base['sources'][0];
+$change = ['revision'=>$revision, 'lead'=>'', 'leadRefs'=>[], 'facts'=>[], 'relations'=>[], 'sources'=>[$source], 'sections'=>[['heading'=>'Mesure', 'text'=>'Un passage ajouté.', 'refs'=>[$source['id']]]]] + array_diff_key($base, ['variants'=>true]);
+echo json_encode(['deliver'=>[$id], 'catalog'=>(object)[], 'catalogVersions'=>(object)[], 'history'=>[], 'localArticleIds'=>[], 'reservedPaths'=>(object)[], 'legacyOverlays'=>[$id=>['origin'=>ArticleOverlay::origin($view, $id),
+    'versions'=>[], 'current'=>['mode'=>'corrected', 'enrichment'=>true, 'revision'=>$revision, 'at'=>'2026-12-28T12:00:00+00:00', 'article'=>$change]]]], JSON_THROW_ON_ERROR);"""
+HOLD = """require 'vendor/autoload.php'; $state = json_decode(file_get_contents(getenv('OS_PRIVATE_HOME') . '/data/state.json'), true);
+$state['catalog']['omniscenda'] = App\\PrivateV1\\ProjectArticle::record(); $state = App\\PrivateV1\\Reconsider::onRestore($state);
+exit(count($state['bundleHolds']) > 100 ? 0 : 1);"""
 # These operations work on the records of the private store, one page of them at a time. None reads the published knowledges.
 APART = {
     "A01 A02 A03 A04 A05 A06 A07 A08 A09 A10 A11 A12 A13 A14 A15 A16 A17 A18 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31": "acquisition plans, whose requests are measured with A19 to A21",
@@ -132,13 +145,29 @@ def call(home, op, **data):
     return run(message)
 
 
+def php(*args, given="", keep=None, env={}):
+    done = sp.run(["php", "-d", f"memory_limit={PRODUCTION}M", *args], cwd=APP, input=given, env=os.environ | env, text=True, stdout=keep or sp.PIPE, stderr=sp.PIPE)
+    assert done.returncode == 0, "PHP refused: " + (done.stderr.strip() or "nothing said")[-120:]
+    return done.stdout
+
+
 def step(place, name):
-    """One operation of a program, in its own process."""
-    home, key, title = place / "site/instance", "article-" + hashlib.sha256(b"measured").hexdigest()[:24], "Connaissance de mesure"
+    """One operation of a program, in its own process. What follows a colon names another knowledge of measure."""
+    name, _, which = name.partition(":")
+    home, key, title = place / "site/instance", "article-" + hashlib.sha256(f"measured{which}".encode()).hexdigest()[:24], "Connaissance de mesure" + which
     facts = json.loads((place / "facts.json").read_bytes())
     if name in ("build the edition again", "add a knowledge", "link a knowledge", "complete a knowledge", "withdraw a knowledge", "send", "receive nothing"):
         exchange, trade = exchange_of(place)
-    if name == "build the edition again":
+    if name == "prepare the pages beside the visits":
+        # The process that a visit starts, with nothing ready before it.
+        (place / "beside").mkdir()
+        php("bin/prepare-pages.php", "fr", env=dict(OS_PAGE_CACHE=str(place / "beside")))
+    elif name == "deliver an addition":
+        records = json.loads(php("bin/catalogue.php", "delivery", given=(place / "addition.json").read_text()))
+        assert records.keys() == {facts["article"]}, "the addition was not delivered"
+    elif name == "hold everything after a restoration":
+        php("-r", HOLD)
+    elif name == "build the edition again":
         trade.status(inputs=None)
         for path in (place / "knowledge/registry").glob("*"):
             path.unlink()
@@ -151,7 +180,7 @@ def step(place, name):
             entry["versions"] = [entry["article"]]
             entry["article"] = dict(entry["article"], revision=2, lead="Une introduction plus longue. " + entry["article"]["lead"])
             entry["history"].append(dict(id=key, revision=2, op="correct", at="2026-12-28T11:00:00+00:00"))
-        trade.accept(exchange.pack(key, entry, group="catalogue/non-classe", alias="connaissance-de-mesure", filename=key + ".json", origin="forge"), base=base, new_title=base is None)
+        trade.accept(exchange.pack(key, entry, group="catalogue/non-classe", alias="connaissance-de-mesure" + which.replace(" ", "-"), filename=key + ".json", origin="forge"), base=base, new_title=base is None)
     elif name == "link a knowledge":
         trade.link({key: dict(names=dict(title=title, forms=["Mesure de connaissance"], proper=False))})
     elif name == "withdraw a knowledge":
@@ -193,7 +222,15 @@ def step(place, name):
             "A19": dict(text="Quelle est la durée du sommeil ?", locale="fr"), "A20": dict(scope="review"), "A21": dict(id=facts.get("request")),
             "O24": dict(scope="instance", destination=str(place / "site/backup.zip")),
         }
-        if name in ("R12", "R13"):
+        if name.endswith("whole edition"):
+            made = call(home, "R05", scope="edition")
+            with open(place / "whole.json", "w+b") as out:
+                made.write(out)
+                out.seek(0)
+                receipt = json.loads(out.read(4096).split(b',"package":')[0] + b"}")  # Its head only: the rest stays on the disk.
+            if name.startswith("R13"):
+                assert call(home, "R13", **receipt)["notices"][0]["status"] == "current", "the whole export is not the present one"
+        elif name in ("R12", "R13"):
             made = call(home, "R05", scope="selection", targets=[article])
             call(home, name, **(dict(package=made["package"]) if name == "R12" else dict(id=made["id"], cursor=made["cursor"])))
         else:
@@ -204,7 +241,7 @@ def step(place, name):
 
 def disk(*folders):
     seen, total = set(), 0
-    for folder in folders:
+    for folder in [folder for folder in folders if folder.exists()]:
         for path in folder.rglob("*"):
             info = path.lstat()
             if info.st_ino not in seen:
@@ -294,9 +331,12 @@ def chosen(place):
 
 def reading(table, site, facts, place, env, cache):
     limits, article = LIMITS["reading"], facts["article"]
+    (place / "facts.json").write_text(json.dumps(facts))
     before = disk(*cache())
     status, _, memory, seconds = site.get("/fr/wiki/")
     table.add("prepare the pages", limits["prepare the pages"], memory, seconds, (disk(*cache()) - before) / 1048576, "" if status == 200 else f"answer {status}")
+    table.add("prepare the pages beside the visits", limits["prepare the pages beside the visits"], *alone(place, env, "prepare the pages beside the visits", [place / "beside"]))
+    shutil.rmtree(place / "beside", ignore_errors=True)
     page = json.loads(site.get(f"/api/reader/pages/{article}?lang=fr")[1])
     source = json.loads(site.get(f"/api/reader/search?lang=fr&q=sommeil")[1])
     address, slug = page["url"], page["technical"]["slug"]
@@ -317,20 +357,18 @@ def reading(table, site, facts, place, env, cache):
 
 def renewed(table, site, facts, place, env, cache):
     """A knowledge has just arrived: the visit answers at once, and the next pages are prepared beside it."""
-    *_, fault = alone(place, env, "add a knowledge", ())
+    *_, fault = alone(place, env, "add a knowledge: de passage", ())
     before = disk(*cache())
     status, _, memory, seconds = site.get("/fr/wiki/")
     limit = LIMITS["reading"]["page during a preparation"]
     fault = fault or ("" if status == 200 else f"answer {status}")
     for _ in range(400):
-        if any(hit["title"] == "Connaissance de mesure" for hit in json.loads(site.get("/api/reader/search?lang=fr&q=connaissance+de+mesure")[1])["hits"]):
+        if any(hit["title"] == "Connaissance de mesure de passage" for hit in json.loads(site.get("/api/reader/search?lang=fr&q=connaissance+de+mesure+de+passage")[1])["hits"]):
             break
         time.sleep(.25)
     else:
         fault = fault or "the next pages never came"
     table.add("page during a preparation", limit, memory, seconds, max(0, disk(*cache()) - before) / 1048576, fault)
-    # The two former editions of this step leave the place to the exchange.
-    alone(place, env, "withdraw a knowledge", ())
 
 
 def measured_code():
@@ -393,11 +431,16 @@ def measure(args):
                 renewed(table, site, facts, place, env, cache)
             if args.only in (None, "management"):
                 limits = LIMITS["management"]
-                for name, path, headers in (("export a page", f"/api/reader/pages/{facts['article']}/export?lang=fr", {}), ("export everything", "/api/reader/package?lang=fr", PACKAGE)):
+                for name, path, headers in (("export a page", f"/api/reader/pages/{facts['article']}/export?lang=fr", {}), ("export everything", "/api/reader/package?lang=fr", PACKAGE),
+                                            ("older list of every text", "/api/reader?lang=fr", {}), ("older export of every text", "/api/reader/package?lang=fr", {}),
+                                            ("older export of a text", f"/api/reader/export?lang=fr&id={facts['article']}", {})):
                     status, body, memory, seconds = site.get(path, headers)
-                    fault = "" if status == 200 and len(json.loads(body)["pages"]) > (facts["count"] // 3 if headers else 0) else f"answer {status}"
+                    held = json.loads(body) if status == 200 else {}
+                    rows = held.get("pages") or held.get("articles") or [held]
+                    fault = "" if status == 200 and len(rows) > (facts["count"] // 3 if "every" in name else 0) else f"answer {status}"
                     table.add(name, limits[name], memory, seconds, 0, fault)
-                for name in list(limits)[2:]:
+                (place / "addition.json").write_text(sp.run(["php", "-r", ADDITION, facts["article"]], cwd=APP, env=env, check=True, capture_output=True, text=True).stdout)
+                for name in [name for name in limits if name not in table.done]:
                     table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge"]))
             if args.only in (None, "exchange"):
                 sp.run(["git", "clone", "-q", "--bare", str(place / "knowledge/repository"), str(place / "remote.git")], check=True, capture_output=True)
@@ -405,7 +448,9 @@ def measure(args):
                     if name == "send":
                         # The other instance holds everything except what is about to leave.
                         shutil.copytree(place / "knowledge", place / "other", copy_function=os.link)
-                        alone(place, env, "add a knowledge", ())
+                        *_, fault = alone(place, env, "add a knowledge: des autres", ())
+                        if fault:
+                            table.bad.append(f"send: nothing to send, {fault}")
                     folders = [place / ("other" if name == "receive a knowledge" else "knowledge")]
                     table.add(name, limit, *alone(place, env, name, folders))
         finally:

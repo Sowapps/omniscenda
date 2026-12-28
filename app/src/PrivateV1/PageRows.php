@@ -26,7 +26,7 @@ final class PageRows implements \ArrayAccess, \Countable, \IteratorAggregate
     /** @return array<string, array> */
     public function light(): array
     {
-        return $this->light ??= array_filter($this->shelf->section('light'), fn(int|string $id): bool => !$this->shelf->removed((string)$id), ARRAY_FILTER_USE_KEY);
+        return $this->light ??= $this->shelf->section('light');
     }
 
     /** The words of one page, with those of its neighbours in the file. A walk meets them in order. */
@@ -49,7 +49,7 @@ final class PageRows implements \ArrayAccess, \Countable, \IteratorAggregate
 
     public function offsetExists(mixed $offset): bool
     {
-        return isset($this->changed[$offset]) || !$this->shelf->removed((string)$offset) && isset($this->shelf->section($this->kind . ' places')[$offset]);
+        return isset($this->changed[$offset]) || isset($this->shelf->section($this->kind . ' places')[$offset]);
     }
 
     public function offsetGet(mixed $offset): ?array

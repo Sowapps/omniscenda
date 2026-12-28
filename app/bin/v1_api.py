@@ -370,7 +370,11 @@ if __name__ == "__main__":
     try:
         result = run(json.load(sys.stdin))
         print("200")
-        print(canonical(result))
+        if hasattr(result, "write"):  # A whole export stands on the disk.
+            sys.stdout.flush()
+            result.write(sys.stdout.buffer)
+        else:
+            print(canonical(result))
     except Problem as error:
         print(error.status)
         print(canonical({"error": str(error)}))

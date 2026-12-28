@@ -513,6 +513,24 @@ class ExchangeTests(unittest.TestCase):
             self.assert_reading(self.production, {n: row for n, row in self.base.items() if n != 1})
         self.assert_wire(1, known, commit=earlier)
 
+    def test_another_code_reads_the_present_edition_again(self):
+        self.accept(self.forge, 4, entry(4, target=1))
+        now = self.forge.current()
+        with patch.object(exchange.Exchange, "read_by_the_site") as read:
+            self.operation(self.forge.build)
+            read.assert_not_called()  # Nothing changed, neither the knowledges nor the code.
+            for name in ("read_by", "written_by", "judged_by"):
+                with patch.object(exchange, name, return_value=name):
+                    read.reset_mock()
+                    self.operation(self.forge.build)
+                    if name != "judged_by":
+                        read.assert_called_once()
+                self.assertEqual(self.forge.current(), now)
+        refused = exchange.Refused("this code refuses the edition")
+        with patch.object(exchange, "read_by", return_value="stricter"), patch.object(exchange.Exchange, "read_by_the_site", side_effect=refused):
+            with self.assertRaisesRegex(exchange.Refused, "this code refuses"):
+                self.operation(self.forge.build)
+
     def test_received_withdrawal_overrides_the_release_and_survives_rebuild(self):
         former = self.connect()
         known = packed(1, self.base[1])

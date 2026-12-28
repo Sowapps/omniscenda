@@ -33,8 +33,8 @@ final class PageEdition
     /**
      * The prepared pages of one language. A visit opens the parts it needs.
      *
-     * When only the installed catalogue changed, a visit reads the former edition while the next one is prepared beside it. Subjects that left
-     * the catalogue are closed at once. Any change of the rights, of the decisions, of the private records or of the code waits for its own pages.
+     * When the received catalogue has only grown, a visit reads the former edition while the next one is prepared beside it. A knowledge that was
+     * withdrawn, corrected or restricted waits for its own pages, like any change of the rights, the decisions, the private records or the code.
      */
     public static function shelf(string $home, string $lang, bool $export): PageShelf
     {
@@ -98,12 +98,9 @@ final class PageEdition
         $inventories = BundledKnowledge::inventories();
         [$seal, $illustrated] = BundledKnowledge::proved();
         $decisions = Application::decisions($home);
-        $issued = PageComposition::issuedFiles($illustrated, substr($lang, 0, 2));
-        $files = array_map(static fn(array $file): array => array_diff_key($file, ['bytes'=>true]), $issued);
-        $issued = json_encode($files, self::JSON);
         return [
-            'own'=>static fn(): string => hash('sha256', self::code($lang) . "\0" . self::record($data) . "\0" . $decisions . "\0" . $issued),
-            'code'=>self::code($lang) . "\0" . $issued,
+            'own'=>static fn(): string => hash('sha256', self::made($lang, $illustrated) . "\0" . self::record($data) . "\0" . $decisions),
+            'code'=>self::made($lang, $illustrated),
             'catalogue'=>hash('sha256', $seal . "\0" . InstalledCatalogue::path() . "\0" . InstalledCatalogue::seal()),
             'verify'=>static function () use ($inventories, $illustrated): void {
                 BundledKnowledge::requireUnchanged($inventories, $illustrated);
@@ -148,13 +145,13 @@ final class PageEdition
             return [$shelf, true];
         }
         $folder = (string)$shelf->meta('folder');
-        // A release is replaced in its place, with its code. Only a received edition stays as it was, for a while.
-        if ($folder === InstalledCatalogue::release() || !is_file($folder . '/knowledges.sha256')) {
+        // A release is replaced in its place, with its code. Only a received edition stays as it was, for a while. One of another folder belongs to another instance.
+        if ($folder === InstalledCatalogue::release() || dirname($folder) !== dirname(InstalledCatalogue::path()) || !is_file($folder . '/knowledges.sha256')
+            || !BundledKnowledge::grown($folder)) {
             return [null, false];
         }
-        $gone = BundledKnowledge::missing($shelf->section('graph'));
         InstalledCatalogue::follow($folder);
-        return [$shelf->without($gone), false];
+        return [$shelf, false];
     }
 
     /** Null when something changed meanwhile. The former pages stay in place until the new ones are complete. */
@@ -223,6 +220,20 @@ final class PageEdition
             array_diff_key($applied, array_flip(['catalog', 'catalogVersions', 'history', 'localArticleIds', 'reservedPaths'])),
             // An event that only tells an edition of a subject of this site changes no other page. Any other one can hold a source.
             array_values(array_filter($applied['history'] ?? [], static fn(array $event): bool => !in_array($event['op'] ?? null, ['publish', 'correct'], true) || isset($event['sourceReplacement'])))]));
+    }
+
+    /** The prepared pages whose unchanged subjects also hold under these decisions, before anyone sees them. */
+    public static function under(array $state, array $applied): ?PageShelf
+    {
+        $directory = StoragePath::editionCache();
+        return $directory === null ? null : self::former($directory, 'fr', self::ground('fr', $state, $applied, self::made('fr', BundledKnowledge::proved()[1])), microtime(true));
+    }
+
+    /** The code and the public illustrations. */
+    private static function made(string $lang, array $illustrated): string
+    {
+        $issued = PageComposition::issuedFiles($illustrated, substr($lang, 0, 2));
+        return self::code($lang) . "\0" . json_encode(array_map(static fn(array $file): array => array_diff_key($file, ['bytes'=>true]), $issued), self::JSON);
     }
 
     /** The last pages prepared on the same ground, whatever the instance. Those whose subject and neighbours did not change serve again. */

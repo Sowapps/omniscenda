@@ -955,7 +955,8 @@ class Exchange:
         project, now = tree.read(self.release / tree.PROJECT), self.current()
         # The text that lost its title stays out, wherever a copy comes from, until a decision ends the conflict.
         hidden = {row["id"] for row in self.conflicts() if row["shown"] != row["id"]}
-        inputs = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, commit, sorted(hidden), tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)),
+        # Another code that writes, judges or reads the knowledges looks at them all again.
+        inputs = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, written_by(), judged_by(), read_by(), commit, sorted(hidden), tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)),
                                                    tree.DELIVERY["sha"](project)]))
         if required is None and self.status().get("inputs") == inputs and self.status().get("edition") == now.name:
             return False

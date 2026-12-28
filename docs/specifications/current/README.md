@@ -32,6 +32,7 @@ From app/ run `php bin/console list` for the installed console catalogue and `ph
 - [Homonyms](homonyms.md) for the subject that a title means.
 - [Questions](questions.md) for a question in plain words, its answer and the writings that it starts.
 - [Publication](publication.md) and [operations](operations.md) for custody, distribution and recovery.
+- [Long operations](long-operations.md) for where each one starts, what it gives and where to follow it.
 
 Consult the [specification register](../README.md) for the distinction between the active text and the historical editions. A command in a historical appendix may refer to a different application generation.
 

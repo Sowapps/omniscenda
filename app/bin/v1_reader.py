@@ -10,8 +10,11 @@ from importlib.util import module_from_spec, spec_from_loader
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import threading
 from urllib.parse import quote
 
 from v1_core import catalogue_env, Problem, canonical, digest, require
@@ -329,10 +332,75 @@ def export_selection(data):
     return targets, string(data, "node")
 
 
+class Written:
+    """An answer whose pages stand on the disk. Its bytes are those of its canonical form."""
+
+    def __init__(self, before, pages, after):
+        self.before, self.pages, self.after = before, pages, after
+
+    def write(self, out):
+        out.write(self.before)
+        self.pages.seek(0)
+        shutil.copyfileobj(self.pages, out)
+        out.write(self.after)
+
+
+def whole(ctx, data, lang, schema):
+    """Export the whole edition with one page in memory at a time."""
+    pages = tempfile.TemporaryFile()
+    proc = subprocess.Popen(["php", str(Path(__file__).with_name("history.php"))], env=catalogue_env(ctx.home),
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    late = threading.Timer(60, proc.kill)
+    late.start()
+    head, tail = None, None
+    try:
+        with proc:
+            proc.stdin.write(canonical(dict(op="export", lang=lang, targets=[None], schema=schema)).encode())
+            proc.stdin.close()
+            for line in proc.stdout:
+                if line.startswith(b'{"status"'):
+                    status = json.loads(line)["status"]
+                    require(status not in (404, 409), "Reading selection changed." if status == 409 else "Reading selection unavailable.", status)
+                    break
+                if head is None:
+                    head = json.loads(line + b"]}")
+                    check_snapshot(data, head["edition"])
+                elif line.startswith(b"],"):
+                    tail = json.loads(b"{" + line[2:])
+                else:
+                    pages.write((b"," if pages.tell() else b"") + canonical(json.loads(line.lstrip(b","))).encode())
+    except (OSError, ValueError, KeyError):
+        tail = None
+    finally:
+        late.cancel()
+    if proc.returncode or tail is None:
+        raise Problem(503, "Reading projection unavailable.")
+    package = {name: value for name, value in (head | tail).items() if name != "pages"}
+    # The members of the canonical form stand in the order of their names.
+    before = (canonical({"edition": head["edition"], "lang": lang})[:-1] + ',"packages":['
+              + canonical({name: value for name, value in package.items() if name < "pages"})[:-1] + ',"pages":[').encode()
+    after = ("]," + canonical({name: value for name, value in package.items() if name > "pages"})[1:] + "],").encode()
+    seal = hashlib.sha256(before)
+    pages.seek(0)
+    while piece := pages.read(1 << 20):
+        seal.update(piece)
+    seal.update(after + b'"version":1}')
+    answer = receipted(head["edition"], [{"id": None, "sha256": tail["manifest"]["sha256"]}], lang, schema)
+    return Written(canonical(answer)[:-1].encode() + b',"package":' + before, pages, after + f'"sha256":"{seal.hexdigest()}","version":1}}}}'.encode())
+
+
+def receipted(edition, members, lang, schema):
+    receipt = {"edition": edition, "members": members, "lang": lang, "schema": schema}
+    cursor = base64.urlsafe_b64encode(canonical(receipt).encode()).decode().rstrip("=")
+    return {"id": digest(receipt), "cursor": cursor}
+
+
 def export(ctx, data, lang):
     targets, node = export_selection(data)
     choice(data, "format", ("json",), "json")
     schema = number(data, "schema", 2, 3, 3)
+    if targets == [None]:
+        return whole(ctx, data, lang, schema)
     selection = {"targets": targets, "schema": schema}
     if node is not None:
         selection["node"] = node
@@ -343,15 +411,11 @@ def export(ctx, data, lang):
     members = []
     for current in raw["packages"]:
         selected = current["selection"]
-        member = {"id": selected["page_id"], "sha256": current["manifest"]["sha256"]}
-        if selected["page_id"] is not None:
-            member["revision"] = current["pages"][0]["revision"]
+        member = {"id": selected["page_id"], "sha256": current["manifest"]["sha256"], "revision": current["pages"][0]["revision"]}
         if selected["node_path"]:
             member["node"] = "/".join(selected["node_path"])
         members.append(member)
-    receipt = {"edition": raw["edition"], "members": members, "lang": lang, "schema": schema}
-    cursor = base64.urlsafe_b64encode(canonical(receipt).encode()).decode().rstrip("=")
-    return {"id": digest(receipt), "cursor": cursor, "package": package}
+    return receipted(raw["edition"], members, lang, schema) | {"package": package}
 
 
 def verified_document(value):

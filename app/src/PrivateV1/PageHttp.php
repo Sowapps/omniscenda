@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\PrivateV1;
 
 use DomainException;
-use Symfony\Component\HttpFoundation\{JsonResponse, Request, Response, StreamedResponse};
+use Symfony\Component\HttpFoundation\{JsonResponse, Request, Response};
 
 final class PageHttp
 {
@@ -216,12 +216,7 @@ final class PageHttp
                 'Vary'=>'Accept',
             ];
             if ($whole) {
-                $pieces = PagePackage::pieces($pages, $library['assets'], $requested, $edition, (int)$schema, JsonResponse::DEFAULT_ENCODING_OPTIONS);
-                return new StreamedResponse(static function () use ($pieces): void {
-                    foreach ($pieces as $piece) {
-                        echo $piece;
-                    }
-                }, 200, $headers);
+                return WrittenAnswer::of(PagePackage::pieces($pages, $library['assets'], $requested, $edition, (int)$schema, JsonResponse::DEFAULT_ENCODING_OPTIONS), $headers);
             }
             return new JsonResponse(PagePackage::make($pages, $library['assets'], $requested, $edition, $id, $params['node'] ?? null, (int)$schema),
                 200, $headers);

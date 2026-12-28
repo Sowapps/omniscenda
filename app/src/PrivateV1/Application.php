@@ -9,16 +9,11 @@ use Symfony\Component\HttpFoundation\{Cookie, JsonResponse, Request, Response};
 final class Application
 {
     private const COOKIE = 'os_session';
+    /** Bytes above which a whole export passes through the disk. */
+    private const LARGE = 4 * 1024 * 1024;
     private const INSPECTION_PREFIX = 'inspection-';
     private const INSPECTION_SCREEN = '/office/inspection';
     private const INSPECTION_LOGIN = '/v1/session/inspection';
-
-    public static function catalogue(string $home): array
-    {
-        $decisions = self::decisions($home);
-        // Include the exact checked-out content in the edition cache fingerprint.
-        return $decisions === '' ? [] : ['bundle'=>BundledKnowledge::read()] + json_decode($decisions, true, 64, JSON_THROW_ON_ERROR);
-    }
 
     /** The current editorial decisions of the instance, as JSON. Empty without an application store. */
     public static function decisions(string $home): string
@@ -226,11 +221,18 @@ final class Application
             }
             fclose($pipes[0]);
             $status = (int)fgets($pipes[1], 6);
-            $result = stream_get_contents($pipes[1]);
+            $file = fopen('php://temp/maxmemory:' . self::LARGE, 'w+b');
+            $size = (int)stream_copy_to_stream($pipes[1], $file);
             fclose($pipes[1]);
         } finally {
             $exit = proc_close($process);
         }
+        if (!$exit && $status === 200 && $op === 'R05' && $size > self::LARGE) {
+            // A whole edition. The program ended well after its last byte, and its answer never enters the memory.
+            return WrittenAnswer::from($file, ['Content-Type'=>'application/json']);
+        }
+        $result = stream_get_contents($file, offset: 0);
+        fclose($file);
         if ($exit || !$result || !json_validate($result) || $status < 200 || $status > 599) {
             throw new \RuntimeException('Application unavailable.');
         }

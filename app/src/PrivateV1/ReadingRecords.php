@@ -4,39 +4,56 @@ declare(strict_types=1);
 
 namespace App\PrivateV1;
 
-/** The records that one subject needs to tell its history: its own, whole, then what its neighbours show of themselves. */
+/** The records that some subjects need to be told: their own, whole, then what their neighbours show of themselves. */
 final class ReadingRecords
 {
+    /** Subjects held whole at the same time. */
+    private const TOGETHER = 40;
+
     /**
      * @param array $state The private state of this moment, with its present rights.
      * @return array The same state with these installed subjects only.
      */
-    public static function around(PageShelf $shelf, array $state, string $id): array
+    public static function around(PageShelf $shelf, array $state, string ...$ids): array
     {
         $applied = $shelf->applied;
         if (($applied['legacyOverlays'] ?? []) !== []) {
             $applied['originPaths'] = $shelf->section('originPaths');
         }
-        $graph = array_diff_key($shelf->section('graph'), array_fill_keys($shelf->withdrawn(), true));
+        $graph = $shelf->section('graph');
         $own = self::own($state, $applied);
         $beside = self::beside($state, $applied);
         $neighbours = new Neighbours($own + $graph);
         $entries = [];
-        foreach (array_intersect_key($graph, array_fill_keys([$id, ...$beside['whole']], true)) as $key => $place) {
+        foreach (array_intersect_key($graph, array_fill_keys([...$ids, ...$beside['whole']], true)) as $key => $place) {
             $entries[$key] = BundledKnowledge::one($place['file'], $place['digest']);
         }
         $near = array_fill_keys($beside['near'], true) + $entries;
         foreach ($entries as $key => $entry) {
             $near += $neighbours->keys((string)$key, ...[...$entry['versions'], $entry['article']]);
         }
-        if (isset($own[$id])) {
-            $near += $neighbours->keys($id, ...self::revisions($state, $applied, $id));
+        foreach (array_intersect_key($own, array_fill_keys($ids, true)) as $key => $_) {
+            $near += $neighbours->keys((string)$key, ...self::revisions($state, $applied, (string)$key));
         }
         $bundle = [];
         foreach (array_intersect_key($graph, $near) as $key => $_) {
             $bundle[$key] = $entries[$key] ?? $shelf->part('outline', (string)$key);
         }
         return Application::merge($state, $applied + ['bundle'=>$bundle]);
+    }
+
+    /** @return \Generator<string, array> Every public subject in its order, some of them at a time. */
+    public static function visible(PageShelf $shelf, array $state, string $lang, bool $export): \Generator
+    {
+        $order = array_map('strval', array_keys(($state['catalog'] ?? []) + $shelf->section('graph') + ($shelf->applied['catalog'] ?? [])));
+        foreach (array_chunk($order, self::TOGETHER) as $ids) {
+            $articles = Subject::index(Visitor::project(PageAdmission::catalog(self::around($shelf, $state, ...$ids)), $lang, $export));
+            foreach ($ids as $id) {
+                if (isset($articles[$id])) {
+                    yield $id => $articles[$id];
+                }
+            }
+        }
     }
 
     /** The subjects of this site, beside the installed ones. */

@@ -131,6 +131,15 @@ function exportPackages(PageShelf $library, string $lang, array $input): array
     return ['edition'=>$library['edition'], 'packages'=>$packages];
 }
 
+/** The digest of a whole export, made again without holding it. */
+function wholeDigest(PageShelf $library, string $lang, int $schema): string
+{
+    foreach (PagePackage::pieces($library['pages'], $library['assets'], $lang, $library['edition'], $schema, JSON_PRESERVE_ZERO_FRACTION) as $piece) {
+        $last = $piece;
+    }
+    return json_decode('{' . substr($last, strlen('],')), true, 64, JSON_THROW_ON_ERROR)['manifest']['sha256'];
+}
+
 function exportNotices(string $home, string $lang, array $input): array
 {
     $library = PageHttp::library($home, $lang, true);
@@ -138,6 +147,12 @@ function exportNotices(string $home, string $lang, array $input): array
     foreach ($input['members'] as $member) {
         $id = $member['id'];
         $params = $member['parameters'];
+        if ($id === null) {
+            $unchanged = wholeDigest($library, $lang, $input['schema']) === $member['sha256'];
+            $notices[] = ['status'=>$unchanged ? 'current' : 'edition-changed',
+                'advice'=>$unchanged ? 'verify-local-copy' : 'compare-before-reuse', 'edition'=>$library['edition']];
+            continue;
+        }
         try {
             $current = exportPackages($library, $lang, [
                 'targets'=>[$id], 'schema'=>$input['schema'], 'node'=>$params['node'] ?? null,
@@ -150,12 +165,6 @@ function exportNotices(string $home, string $lang, array $input): array
             continue;
         }
         $unchanged = $current['manifest']['sha256'] === $member['sha256'];
-        if ($id === null) {
-            $notices[] = ['status'=>$unchanged ? 'current' : 'edition-changed',
-                'advice'=>$unchanged ? 'verify-local-copy' : 'compare-before-reuse', 'edition'=>$library['edition']];
-            continue;
-        }
-
         $path = '/api/reader/notices/' . $id;
         $response = ReadingHttp::serve($home, substr($lang, 0, 2), [$path, 'notices', $id], $params + ['lang'=>$lang]);
         $notice = json_decode($response->getContent(), true, 32, JSON_THROW_ON_ERROR);
@@ -180,6 +189,14 @@ try {
         throw new DomainException('Invalid reading request.', 400);
     }
     new Service($home);
+    if ($operation === 'export' && $request['targets'] === [null]) {
+        // One line for the head, one for each page and one for the rest. The caller holds one at a time.
+        $library = PageHttp::library($home, $lang, true);
+        foreach (PagePackage::pieces($library['pages'], $library['assets'], $lang, $library['edition'], $request['schema'], JSON_PRESERVE_ZERO_FRACTION) as $piece) {
+            echo $piece, "\n";
+        }
+        exit;
+    }
     $result = match ($operation) {
         'edition' => ['edition'=>PageHttp::library($home, $lang, false)['edition']],
         'article' => (static function () use ($home, $lang, $request): array {

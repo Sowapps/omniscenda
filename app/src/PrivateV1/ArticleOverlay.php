@@ -82,8 +82,7 @@ final class ArticleOverlay
                 && isset($origin['enrichmentIllustration'])
                 && empty($state['bundleHolds'][$id]) && empty($state['pageBodies'][$id])) {
                 // The pinned, already placed illustration is independent of the added prose.
-                $bundle ??= BundledKnowledge::read();
-                $entry = $bundle[$id] ?? [];
+                $entry = ($bundle ?? iterator_to_array(BundledKnowledge::some([$id=>true])))[$id] ?? [];
                 $illustration = $entry['illustration'] ?? null;
                 if (($illustration['issuedDigest'] ?? null) === $origin['enrichmentIllustration']
                     && $entry['article'] === $reader['raw'][$id]) {

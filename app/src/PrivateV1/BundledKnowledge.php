@@ -69,6 +69,22 @@ final class BundledKnowledge
         }
     }
 
+    /** These subjects as their files hold them, before any address is resolved. A transport keeps their exact records. */
+    public static function originals(array $ids): array
+    {
+        $found = [];
+        foreach (self::inventory() as $file => $digest) {
+            if (preg_match('/\A(article-[0-9a-f]{24})\.json\z/', $file, $named) === 1 && !in_array($named[1], $ids, true)) {
+                continue;
+            }
+            $entry = json_decode((string)@file_get_contents(self::root() . '/' . $file), false, 64, JSON_THROW_ON_ERROR);
+            if (in_array($entry->article->id, $ids, true)) {
+                $found[$entry->article->id] = $entry;
+            }
+        }
+        return $found;
+    }
+
     /** One installed subject from its file, with its illustration. Its bytes are those of the inventory that was proved before. */
     public static function one(string $file, string $digest): array
     {
@@ -144,29 +160,18 @@ final class BundledKnowledge
     }
 
     /**
-     * Which of these subjects left the catalogue. A file that did not change still holds its subject, and another one is asked for its own.
-     *
-     * @param array<string, array{file: string, digest: string}> $places
-     * @return list<string>
+     * Whether the present edition holds every subject and every illustration of a former one, byte for byte. It has then only grown: nothing was
+     * withdrawn, corrected or restricted, so the former pages still tell the truth.
      */
-    public static function missing(array $places): array
+    public static function grown(string $former): bool
     {
-        $files = self::inventory();
-        $present = $asked = [];
-        foreach ($places as $id => $place) {
-            if (($files[$place['file']] ?? null) === $place['digest']) {
-                $present[$id] = true;
-                unset($files[$place['file']]);
+        foreach ([self::root() => "$former/knowledges.sha256", self::pictures() => "$former/illustrations.sha256"] as $present => $before) {
+            $lines = static fn(string $path): array => explode("\n", rtrim(is_file($path) ? (string)file_get_contents($path) : '', "\n"));
+            if (array_diff($lines($before), $lines($present . '.sha256'), ['']) !== []) {
+                return false;
             }
         }
-        foreach (array_keys($files) as $file) {
-            $named = preg_match('/\A(article-[0-9a-f]{24})\.json\z/', $file, $found) === 1
-                || preg_match('/"id":\s*"(article-[0-9a-f]{24})"/', (string)@file_get_contents(self::root() . '/' . $file), $found) === 1;
-            if ($named) {
-                $present[$found[1]] = true;
-            }
-        }
-        return array_map('strval', array_keys(array_diff_key($places, $present)));
+        return true;
     }
 
     /**
@@ -185,7 +190,7 @@ final class BundledKnowledge
         return [hash('sha256', $inventory . "\0" . self::optionalFile(self::pictures() . '.sha256', 1024 * 1024)), []];
     }
 
-    public static function read(?array &$originals = null): array
+    public static function read(): array
     {
         $paths = glob(self::root() . '/*.json');
         if (!$paths) {
@@ -201,10 +206,6 @@ final class BundledKnowledge
             $id = $entry['article']['id'];
             if (isset($items[$id])) {
                 throw new RuntimeException('Invalid or duplicate bundled article.');
-            }
-            if (isset($originals[$id])) {
-                // Transport must retain exact earlier revisions, before resolving reader URLs.
-                $originals[$id] = json_decode($bytes, false, 64, JSON_THROW_ON_ERROR);
             }
             $items[$id] = $entry;
         }
@@ -295,16 +296,13 @@ final class BundledKnowledge
     }
 
     /** Installed media remain reviewable while a placement or its article is held. */
-    public static function illustrationRevisions(?array $bundle = null): array
+    public static function illustrationRevisions(): array
     {
         $revisions = [];
-        foreach ($bundle ?? (self::hasIllustrationInventory() ? self::read() : []) as $entry) {
-            $illustration = $entry['illustration'] ?? null;
-            if ($illustration !== null) {
-                $asset = $illustration['asset'];
-                // Multiple placements of an asset share its hold at the latest issued revision.
-                $revisions[$asset] = max($revisions[$asset] ?? 0, $illustration['revision']);
-            }
+        foreach (self::hasIllustrationInventory() ? self::pictured() : [] as $entry) {
+            $asset = $entry['illustration']['asset'];
+            // Multiple placements of an asset share its hold at the latest issued revision.
+            $revisions[$asset] = max($revisions[$asset] ?? 0, $entry['illustration']['revision']);
         }
         return $revisions;
     }

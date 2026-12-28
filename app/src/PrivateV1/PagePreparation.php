@@ -138,8 +138,10 @@ final class PagePreparation
             }
             $twins[$row['slug'] ?? ''][] = $id;
         }
-        // A subject of this site changes the pages of its neighbours too. One that this site took over and hides is claimed all the same.
-        $held = array_map(static fn(mixed $row): string => hash(PageEdition::SEAL, serialize($row)), $own)
+        // A subject of this site changes the pages of its neighbours too. When its admission requires another subject, any change can close it.
+        $all = hash(PageEdition::SEAL, serialize([$own, array_column($this->graph, 'digest', 'file')]));
+        // One that this site took over and hides is claimed all the same.
+        $held = array_map(static fn(mixed $row): string => isset($row['admission']) ? $all : hash(PageEdition::SEAL, serialize($row)), $own)
             + array_fill_keys(array_keys(BundledKnowledge::claimed($this->state, $this->applied)), 'claimed');
         $seals = [];
         foreach ($this->graph as $id => $row) {
@@ -431,16 +433,32 @@ final class PagePreparation
      * The addresses that these changes would take, before anyone sees them. Each expected subject must have its page in both languages.
      *
      * @param list<string> $expected
+     * @param array|null $view The records of the expected subjects and of their neighbours, under these changes.
      */
-    public static function reserve(array $state, array $applied, array $expected): array
+    public static function reserve(array $state, array $applied, array $expected, ?array &$view = null): array
     {
-        $preparation = new self('fr');
+        $former = PageEdition::under($state, $applied);
+        $preparation = new self('fr', $former);
         [$first, $installed] = $preparation->open(new PageShelfWriter(tmpfile() ?: throw new \RuntimeException('Cannot prepare the addresses.')), $state, $applied, static function (): void {});
         $groups = [$first, ...array_chunk($installed, self::GROUP)];
         if (($applied['legacyOverlays'] ?? []) !== []) {
             $preparation->applied['originPaths'] = $preparation->originPaths($groups);
         }
-        $rows = $preparation->bothLanguages($groups, true);
+        // A prepared page already tells what decides its address, as long as its subject and its neighbours are the same.
+        $rows = ['fr'=>[], 'en'=>[]];
+        $seals = $former === null ? [] : $preparation->seals(ReadingRecords::own($state, $applied));
+        foreach ($former === null ? [] : $installed as $n => $id) {
+            $kept = $former->part('kept', $id);
+            if ($kept !== null && $kept['seal'] === $seals[$id]) {
+                foreach (['fr'=>'read', 'en'=>'other'] as $lang => $use) {
+                    $rows[$lang] += isset($kept['named'][$use]) ? [$id=>$kept['named'][$use]] : [];
+                }
+                unset($installed[$n]);
+            }
+        }
+        foreach ($preparation->bothLanguages([$first, ...array_chunk($installed, self::GROUP)], true) as $lang => $made) {
+            $rows[$lang] = array_replace(array_intersect_key(array_fill_keys(array_merge(...$groups), []), $rows[$lang] + $made), $rows[$lang] + $made);
+        }
         [$view] = $preparation->view($expected);
         $registry = $preparation->prior;
         foreach (['fr', 'en'] as $lang) {

@@ -449,7 +449,7 @@ namespace {
             check(!file_exists("$directory/en-old.shelf") && !file_exists($former) && $read() === $cold, 'Unused pages must leave the disk.');
         });
 
-        $run('a withdrawn subject is closed at once', static function () use ($catalogue, $app, $id, $bundle, $policy, $save, $state, $home): void {
+        $run('only a catalogue that has grown keeps its former pages', static function () use ($catalogue, $app, $id, $bundle, $policy, $save, $state, $home, &$received, &$deliver): void {
             copy("$app/catalogue/omniscenda.json", "$catalogue/omniscenda.json");
             $other = 'article-' . str_repeat('2', 24);
             $linked = json_decode($bundle, true);
@@ -458,7 +458,7 @@ namespace {
             // Editions received beside the instance, each one named by its content.
             $received = "$home-knowledge";
             putenv("OS_KNOWLEDGE_HOME=$received");
-            $deliver = static function (array $files) use ($received, $catalogue): void {
+            $deliver = static function (array $files) use (&$received, $catalogue): void {
                 ksort($files, SORT_STRING);
                 $list = '';
                 foreach ($files as $name => $bytes) {
@@ -485,6 +485,14 @@ namespace {
                 $shelf = PageEdition::prepare($home, 'en');
                 $source = $shelf->sourceKey("$other:1:source");
                 check(isset($shelf['pages'][$other], $shelf['urls'][$other]) && $source !== null && $shelf->source($source) !== null, 'The fixture must show both subjects.');
+                // The same subject under stricter rights.
+                $closed = json_decode($second, true);
+                $closed['article']['policy']['export'] = $closed['article']['sources'][0]['policy']['export'] = false;
+                $deliver($first + [$other=>json_encode($closed, JSON_THROW_ON_ERROR)]);
+                $previous = PageEdition::$prepared;
+                $shelf = PageHttp::library($home, 'en', true);
+                check(!isset($shelf['pages'][$other]) && isset($shelf['pages'][$id]) && PageEdition::$prepared === $previous + 1, 'A restricted subject stayed in the export.');
+                // One subject less.
                 $deliver($first);
                 $previous = PageEdition::$prepared;
                 foreach ([false, true] as $export) {
@@ -492,12 +500,50 @@ namespace {
                     check(isset($shelf['pages'][$id]) && !isset($shelf['pages'][$other]) && !isset($shelf['urls'][$other]) && !isset($shelf['pages']->light()[$other])
                         && !isset(iterator_to_array($shelf['pages'])[$other]) && $shelf->source($source) === null && $shelf->about($other) === [], 'A withdrawn subject stayed readable.');
                 }
-                check(PageEdition::$prepared === $previous, 'Its closing waits for no preparation.');
+                check(PageEdition::$prepared === $previous + 1, 'A withdrawal waits for its own pages.');
                 $partial = plain(PageEdition::prepare($home, 'en'), false);
                 foreach (glob(StoragePath::editionCache() . '/en-*.shelf') as $file) {
                     unlink($file);
                 }
                 check($partial === plain(PageEdition::prepare($home, 'en'), false), 'A partial preparation must give the same pages as a whole one.');
+                // The catalogue of another instance is never a former edition of this one, even when it only holds more.
+                $mine = $received;
+                $received = "$home-other-knowledge";
+                putenv("OS_KNOWLEDGE_HOME=$received");
+                $deliver($first + [$other=>$second]);
+                $previous = PageEdition::$prepared;
+                check(isset(PageHttp::library($home, 'en', false)['pages'][$other]) && PageEdition::$prepared === $previous + 1, 'Pages of another instance were served.');
+                // One subject more: this visit is answered at once with the former pages.
+                $deliver($first + [$other=>$second, 'article-' . str_repeat('3', 24)=>str_replace(str_repeat('2', 24), str_repeat('3', 24), $second)]);
+                $previous = PageEdition::$prepared;
+                check(count(PageHttp::library($home, 'en', false)['pages']->light()) > 1 && PageEdition::$prepared === $previous, 'A new subject must not delay a visit.');
+                $received = $mine;
+                putenv("OS_KNOWLEDGE_HOME=$received");
+                InstalledCatalogue::forget();
+            } finally {
+                putenv('OS_KNOWLEDGE_HOME');
+                InstalledCatalogue::forget();
+                $save($state);
+            }
+        });
+
+        $run('a subject that closes another one changes the pages that name it', static function () use ($id, $bundle, $policy, $save, $state, $home, &$received, &$deliver): void {
+            [$local, $needed] = ['local-subject', 'article-' . str_repeat('4', 24)];
+            $named = json_decode($bundle, true);
+            $named['article']['relations'] = [['kind'=>'related_to', 'target'=>$local, 'label'=>'Local', 'refs'=>['source']]];
+            $row = ['slug'=>$needed] + article($needed, $policy, $policy);
+            $files = [$id=>json_encode($named, JSON_THROW_ON_ERROR)];
+            putenv("OS_KNOWLEDGE_HOME=$received");
+            $deliver($files + [$needed=>json_encode(['article'=>$row, 'versions'=>[], 'history'=>[['id'=>$needed,'revision'=>1]]], JSON_THROW_ON_ERROR)]);
+            $record = ['id'=>$local, 'revision'=>1];
+            $binding = ['proposal'=>'p', 'mission'=>'m', 'recordDigest'=>hash('sha256', serialize($record)), 'requires'=>$needed];
+            $save(['catalog'=>['omniscenda'=>ProjectArticle::record(), $local=>article($local, $policy, $policy) + ['admission'=>$binding]] + $state['catalog'],
+                'queue'=>['p'=>['record'=>$record, 'mission'=>'m', 'status'=>'approved', 'sourceStatus'=>'allowed']], 'heads'=>[$local=>'p'], 'generation'=>[$local=>1]] + $state);
+            $targets = static fn(): array => array_column(PageEdition::prepare($home, 'en')['pages'][$id]['technical']['relations'], 'target');
+            try {
+                check(in_array($local, $targets(), true), 'The fixture must show the subject of this site.');
+                $deliver($files);
+                check(!in_array($local, $targets(), true) && !isset(PageEdition::prepare($home, 'en')['pages'][$local]), 'A page still names a subject that lost what it requires.');
             } finally {
                 putenv('OS_KNOWLEDGE_HOME');
                 InstalledCatalogue::forget();
