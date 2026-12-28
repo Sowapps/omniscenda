@@ -1,9 +1,22 @@
 {
-  "texts": {},
+  "texts": {
+    "d9dfdeed050f2ab9a69f8a05c48a91729a0ee97ed12c45ba5764d896396794ef": [
+      [
+        229,
+        252,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Récif corallien",
+    "proper": false,
     "forms": [
+      "Récif corallien",
+      "Récifs coralliens",
+      "Récif de corail",
+      "Récifs de corail",
       "récif de corail",
       "récif coralien",
       "barrière de corail"
