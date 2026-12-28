@@ -1,9 +1,72 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f093407aaf2ed0c0a9166d85f646a720c2f91cc95f1420371ee02ea7aec79c07": [
+      [
+        442,
+        458,
+        "article-5defb93ffb7bd8e7f85f62fb"
+      ],
+      [
+        470,
+        480,
+        "article-4535780687a764594818cdaa"
+      ],
+      [
+        756,
+        762,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ],
+    "e0237dfdc9aa039e491e1e6d4a91da5f36637de8cd95f5e0067220f9565fc526": [
+      [
+        1389,
+        1397,
+        "article-9dd57675362c31de61de2230"
+      ]
+    ],
+    "ad952572d1e8cd353e5c4dd7eb3496df260957e57fb0736c1974f65866578986": [
+      [
+        614,
+        636,
+        "article-7bc221b1f6cf3bd5bdf59ca6"
+      ]
+    ]
+  },
+  "refused": {
+    "cb7a030f82893a5ab14ca534b668b8a12aca42e921ac9927730c1e6be7d46ac4": [
+      [
+        405,
+        412,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "f43acc53f7375bb0377788fba9a4190aa39fd973835c03f309278acdf49630c4": [
+      [
+        862,
+        869,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "8cd1665044eb4efff84231bce6a94d0424d6834689808afa0e682e8ffedd3118": [
+      [
+        1097,
+        1104,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "e0237dfdc9aa039e491e1e6d4a91da5f36637de8cd95f5e0067220f9565fc526": [
+      [
+        956,
+        965,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Cuisine italienne",
+    "proper": false,
     "forms": [
+      "Cuisine italienne",
       "gastronomie italienne"
     ]
   }
