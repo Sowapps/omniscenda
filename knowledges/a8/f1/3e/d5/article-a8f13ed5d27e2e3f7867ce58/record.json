@@ -1,0 +1,141 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-a8f13ed5d27e2e3f7867ce58",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La glycémie est la concentration de glucose, un sucre, dans le sang. Cet indicateur biologique varie au cours de la journée, notamment après les repas, et l’insuline, une hormone produite par le pancréas, contribue à le réguler. Une glycémie trop élevée s’appelle une hyperglycémie ; elle est un effet courant du diabète non maîtrisé. La mesure de la glycémie sert notamment à diagnostiquer le diabète et à étudier la façon dont l’organisme utilise le glucose.",
+  "leadRefs": [
+    "source-f330c9b0767201881f17b791",
+    "source-3174a037853e5372c681900d"
+  ],
+  "policy": {
+    "attribution": "Glycémie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le rôle du glucose et de l’insuline",
+      "refs": [
+        "source-f330c9b0767201881f17b791",
+        "source-3174a037853e5372c681900d"
+      ],
+      "text": "L’organisme utilise le glucose comme source d’énergie. L’insuline favorise son utilisation et intervient ainsi dans la régulation de la glycémie. Lorsque le pancréas ne fabrique pas assez de cette hormone, ou lorsque le corps ne parvient pas à employer efficacement celle qu’il produit, la glycémie peut s’élever durablement : c’est le mécanisme du diabète. On parle de résistance à l’insuline quand cette hormone fait moins bien entrer le glucose dans les tissus.\n\nCette résistance diffère beaucoup d’une personne à l’autre. Une étude publiée en 2018 dans PLoS Biology l’a mesurée chez des adultes sans diagnostic antérieur de diabète et a trouvé des résultats très dispersés, en particulier chez ceux dont la glycémie était normale ou intermédiaire. L’insuline n’explique pas à elle seule tout l’équilibre de la glycémie : d’autres hormones et plusieurs organes y participent, mais leur part respective n’est pas détaillée ici."
+    },
+    {
+      "heading": "Mesures et seuils de diagnostic",
+      "refs": [
+        "source-3174a037853e5372c681900d"
+      ],
+      "text": "La glycémie peut être mesurée à jeun, ou deux heures après l’absorption d’une quantité connue de glucose : c’est l’épreuve d’hyperglycémie provoquée par voie orale. Un troisième examen, le dosage de l’hémoglobine glyquée ou HbA1c, ne donne pas la glycémie du moment, mais un reflet de son niveau moyen.\n\nL’étude publiée en 2018 dans PLoS Biology a classé ses participants, des adultes de 25 à 76 ans, selon les recommandations de l’American Diabetes Association, l’association américaine du diabète. Elle retenait un diabète si l’un de ces critères était atteint : une glycémie à jeun d’au moins 126 mg/dL, une glycémie d’au moins 200 mg/dL deux heures après la prise de 75 grammes de glucose, ou une HbA1c d’au moins 6,5 %. Elle parlait de prédiabète, état intermédiaire, pour une glycémie à jeun de 100 à 125 mg/dL, une glycémie de 140 à 199 mg/dL à deux heures, ou une HbA1c supérieure à 5,7 % et inférieure à 6,5 %. Les participants situés sous ces seuils pour les trois mesures étaient considérés comme ayant une glycémie normale.\n\nCes valeurs décrivent le classement employé dans cette étude, qui ne dit pas si d’autres recommandations retiennent les mêmes bornes. Les conditions de prélèvement et la confirmation du diagnostic relèvent aussi de recommandations professionnelles : un chiffre isolé, lu sans ce cadre, ne suffit pas à interpréter un résultat."
+    },
+    {
+      "heading": "Des variations au fil de la journée",
+      "refs": [
+        "source-3174a037853e5372c681900d"
+      ],
+      "text": "Une mesure unique renseigne sur un instant et laisse échapper les variations entre deux prélèvements. Le suivi continu du glucose, réalisé avec un capteur, permet d’observer ces mouvements dans la vie courante. L’étude publiée en 2018 dans PLoS Biology l’a utilisé chez 57 personnes sans diagnostic antérieur de diabète. Les examens de départ ont toutefois révélé un diabète de type 2 chez 5 d’entre elles et un prédiabète chez 14 autres.\n\nLes auteurs ont observé que la réponse à des repas identiques différait d’une personne à l’autre. Parmi les participants dont les examens classiques étaient normaux, 24 % présentaient le profil le plus variable. Chez certains d’entre eux, le glucose atteignait des niveaux de prédiabète jusqu’à 15 % du temps et des niveaux de diabète 2 % du temps.\n\nCes dépassements ne signifient pas que ces personnes avaient un diabète, puisque leurs examens de diagnostic restaient sous les seuils. Les auteurs y voient un moyen possible de repérer plus tôt un trouble de la régulation. C’est leur interprétation : elle repose sur un petit groupe, et ces résultats ne donnent pas la fréquence du phénomène dans l’ensemble de la population."
+    },
+    {
+      "heading": "Quand la glycémie est trop haute ou trop basse",
+      "refs": [
+        "source-f330c9b0767201881f17b791",
+        "source-31f0ef4657a4359051b8f983"
+      ],
+      "text": "L’Organisation mondiale de la santé (OMS) décrit plusieurs situations d’hyperglycémie. Dans le diabète, l’élévation non maîtrisée provoque avec le temps de graves lésions, surtout dans les nerfs et les vaisseaux sanguins ; le cœur, les yeux et les reins peuvent être touchés. Dans le diabète de type 2, l’organisme utilise mal l’insuline. Les symptômes peuvent être légers et passer inaperçus pendant plusieurs années, si bien que la maladie est parfois découverte alors que des complications sont déjà présentes. Le diabète gestationnel survient pendant la grossesse : la glycémie dépasse la normale, mais reste, selon la définition de l’OMS, inférieure aux valeurs du diagnostic de diabète. Il est très souvent découvert lors du dépistage prénatal plutôt que par des symptômes.\n\nEntre la normale et le diabète, l’OMS distingue l’altération de la glycémie à jeun et l’intolérance au glucose. Ces états intermédiaires exposent à un risque élevé d’évolution vers un diabète de type 2, sans que celle-ci soit inévitable.\n\nÀ l’inverse, une glycémie trop basse s’appelle une hypoglycémie. Selon MedlinePlus, l’encyclopédie médicale de la Bibliothèque nationale de médecine des États-Unis, certains signes, comme la faim ou la transpiration, apparaissent quand la glycémie n’est que légèrement basse. Des signes plus graves, comme une pensée confuse ou des convulsions, peuvent survenir quand elle est beaucoup plus basse. L’hypoglycémie peut aussi passer inaperçue jusqu’à un évanouissement, des convulsions ou un coma. La même encyclopédie qualifie l’hypoglycémie sévère d’urgence médicale, car elle peut provoquer des lésions cérébrales. Les degrés de l’hypoglycémie et sa prise en charge relèvent de recommandations professionnelles et ne sont pas détaillés ici."
+    },
+    {
+      "heading": "Les soins et leur accès",
+      "refs": [
+        "source-f330c9b0767201881f17b791"
+      ],
+      "text": "La prise en charge d’une hyperglycémie dépend de sa cause. Selon l’OMS, les personnes atteintes d’un diabète de type 1 ont besoin d’injections d’insuline pour survivre. Dans le diabète de type 2, certaines personnes doivent prendre des médicaments pour maîtriser leur glycémie ; il peut s’agir d’insuline ou d’autres produits. L’objectif de glycémie et le choix du traitement relèvent de recommandations professionnelles et d’une décision médicale.\n\nL’accès aux soins reste inégal. L’OMS estime qu’en 2022, 59 % des adultes de 30 ans et plus atteints de diabète ne prenaient pas de médicaments pour cette maladie. La couverture par les traitements était la plus faible dans les pays à revenu faible ou intermédiaire."
+    },
+    {
+      "heading": "Un enjeu de santé mondial",
+      "refs": [
+        "source-f330c9b0767201881f17b791"
+      ],
+      "text": "D’après l’OMS, 14 % des adultes de 18 ans et plus vivaient avec un diabète en 2022, contre 7 % en 1990. L’organisation attribue directement au diabète 2 millions de décès en 2023, dont 44 % avant l’âge de 70 ans. Elle y ajoute 390 000 décès par maladie rénale liés au diabète.\n\nLes effets d’une glycémie élevée ne se limitent pas à ces décès : toujours selon l’OMS, l’hyperglycémie est à l’origine d’environ 10 % des décès dus aux maladies cardiovasculaires, c’est-à-dire du cœur et des vaisseaux. Ces chiffres sont des estimations mondiales. Ils ne décrivent ni la situation d’un pays particulier ni le risque d’une personne donnée."
+    },
+    {
+      "heading": "L’histoire des appareils de mesure",
+      "refs": [
+        "source-fe748ae0e153912e88315c89"
+      ],
+      "text": "Une revue publiée en 2020 dans la revue Sensors retrace l’essor des biocapteurs, des appareils qui associent une substance biologique à un détecteur. Le premier capteur de glucose fondé sur une enzyme, une protéine qui accélère une réaction chimique, a été décrit par Clark et Lyons en 1962. Il employait la glucose oxydase, qui fait réagir le glucose avec l’oxygène.\n\nLa technique a été transférée à la société Yellow Springs Instrument, qui a lancé en 1975 un analyseur de glucose sur sang entier. La réaction y produit du peroxyde d’hydrogène en proportion du glucose présent ; une électrode le transforme en courant électrique mesurable. L’électrode de platine rendait toutefois l’appareil assez coûteux.\n\nDeux innovations ont ensuite été réunies : des électrodes imprimées, petites, jetables et bon marché, et des médiateurs, des substances qui transportent les électrons entre l’enzyme et l’électrode. Selon la revue, elles ont donné naissance au premier biocapteur domestique à connaître un très grand succès, commercialisé en 1987 sous le nom d’ExacTech. La revue estime que les lecteurs de glycémie à domicile ont amélioré le contrôle du diabète en réduisant le recours aux laboratoires d’analyses. Ce récit porte sur les biocapteurs et non sur les méthodes de dosage plus anciennes."
+    }
+  ],
+  "slug": "article-a8f13ed5d27e2e3f7867ce58",
+  "sources": [
+    {
+      "edition": "web-966c065766b12cc4 · 2026-12-28 · 0e88f61bab8f95772298105cd64b8a9b9cfb5cceac87c3722576234dd471d651",
+      "id": "source-f330c9b0767201881f17b791",
+      "locator": "https://www.who.int/fr/news-room/fact-sheets/detail/diabetes",
+      "policy": {
+        "attribution": "Diabète · web-966c065766b12cc4 · 2026-12-28 · 0e88f61bab8f95772298105cd64b8a9b9cfb5cceac87c3722576234dd471d651",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Diabète · web-966c065766b12cc4 · 2026-12-28 · 0e88f61bab8f95772298105cd64b8a9b9cfb5cceac87c3722576234dd471d651",
+      "url": ""
+    },
+    {
+      "edition": "PMC6057684 · 2026-12-28 · d89acd65a8bf389f380770adab05ae49d3281953dff3c704cbaf8698d7621140",
+      "id": "source-3174a037853e5372c681900d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6057684.1/PMC6057684.1.xml",
+      "policy": {
+        "attribution": "Glucotypes reveal new patterns of glucose dysregulation · PMC6057684 · 2026-12-28 · d89acd65a8bf389f380770adab05ae49d3281953dff3c704cbaf8698d7621140",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Glucotypes reveal new patterns of glucose dysregulation · PMC6057684 · 2026-12-28 · d89acd65a8bf389f380770adab05ae49d3281953dff3c704cbaf8698d7621140",
+      "url": ""
+    },
+    {
+      "edition": "web-fe3762d9194f237b · 2026-12-28 · 8154f4262d0e12ddf7be5c65586f3a84176c89d6a47cad364e7fdeb71e054872",
+      "id": "source-31f0ef4657a4359051b8f983",
+      "locator": "https://medlineplus.gov/ency/article/000386.htm",
+      "policy": {
+        "attribution": "Low blood sugar: MedlinePlus Medical Encyclopedia · web-fe3762d9194f237b · 2026-12-28 · 8154f4262d0e12ddf7be5c65586f3a84176c89d6a47cad364e7fdeb71e054872",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Low blood sugar: MedlinePlus Medical Encyclopedia · web-fe3762d9194f237b · 2026-12-28 · 8154f4262d0e12ddf7be5c65586f3a84176c89d6a47cad364e7fdeb71e054872",
+      "url": ""
+    },
+    {
+      "edition": "PMC7660208 · 2026-12-28 · 9a5708e9f9e139e4eb4e79e1ae3f9d679cd65e9839b1779ce4a7ccd2d5ec7449",
+      "id": "source-fe748ae0e153912e88315c89",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7660208.1/PMC7660208.1.xml",
+      "policy": {
+        "attribution": "A Critical Review of Electrochemical Glucose Sensing: Evolution of Biosensor Platforms Based on Advanced Nanosystems · PMC7660208 · 2026-12-28 · 9a5708e9f9e139e4eb4e79e1ae3f9d679cd65e9839b1779ce4a7ccd2d5ec7449",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Critical Review of Electrochemical Glucose Sensing: Evolution of Biosensor Platforms Based on Advanced Nanosystems · PMC7660208 · 2026-12-28 · 9a5708e9f9e139e4eb4e79e1ae3f9d679cd65e9839b1779ce4a7ccd2d5ec7449",
+      "url": ""
+    }
+  ],
+  "title": "Glycémie",
+  "type": "Article"
+}
