@@ -20,7 +20,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "d52a59d8ade5bd0add543fa328424d394e324b92b5c8bb1f09c0bd1bf12e8c54": [
+      [
+        526,
+        533,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Valvulopathies mixtes et multivalvulaires",
     "proper": false,
