@@ -1,10 +1,65 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "263ec87d4a72a37b595c363dbcb7de9936552665776f85ff6344b29e03793985": [
+      [
+        60,
+        63,
+        "article-1d457300c940afb3bdbdc407"
+      ],
+      [
+        132,
+        135,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "3c5094606046ab884f079ecfba64de21e83941003f5f0893a6a7de73c0b94e0a": [
+      [
+        632,
+        645,
+        "article-a254445d87e5bbb2d5f752b0"
+      ]
+    ],
+    "573f2f3084467446c6cf3b6e622cfc8e53083a26a8c4efb6b335fc73d375623d": [
+      [
+        757,
+        761,
+        "article-4bec71936933031bb075fe94"
+      ],
+      [
+        841,
+        872,
+        "article-dfb1ac3143ac5953bd62cadf"
+      ]
+    ]
+  },
+  "refused": {
+    "21e5bf408b500d321afe0db9a3298a32048ed1ac08479884caadc08b789217a6": [
+      [
+        90,
+        107,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        703,
+        711,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "3c5094606046ab884f079ecfba64de21e83941003f5f0893a6a7de73c0b94e0a": [
+      [
+        328,
+        336,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
   "names": {
     "title": "Flux RSS",
+    "proper": false,
     "forms": [
+      "Flux RSS",
       "fil RSS",
+      "fils RSS",
       "RSS",
       "Really Simple Syndication"
     ]
