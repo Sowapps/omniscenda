@@ -1031,10 +1031,12 @@ class Exchange:
     def released(self):
         """The catalogue of the release, with its registry kept here: the code folder is never written."""
         marks = sorted((str(path.relative_to(self.release)), info.st_size, info.st_mtime_ns) for path in self.release.rglob("*") if (info := path.lstat()) and path.is_file())
-        name = "release-" + sha(compact([REGISTRY, judged_by(), marks]))[:24]
+        name = "release-" + sha(compact([REGISTRY, judged_by(), sha(tree.read(self.release / tree.MANIFEST)), marks]))[:24]
         place = self.folder / "registry" / f"{name}.json.z"
         catalogue = Catalogue(self.release, registry=stored(place) or None)
-        if not catalogue.registered():
+        if catalogue.registered():
+            os.utime(place)  # Still in use, so the next cleaning leaves it.
+        else:
             place.parent.mkdir(mode=0o700, exist_ok=True)
             write(place, folded(catalogue.registry))
         return catalogue

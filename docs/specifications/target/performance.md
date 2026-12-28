@@ -19,6 +19,8 @@ The operator approved the plan OS-MEMOIRE version 2 on 28 December 2026. [Reader
 - The history of a knowledge reads its own record and its direct neighbours.
 - What a catalogue of a release holds is proved whole at each visit, as before. An edition received beside the instance is named by its content and proved before it is shown. A visit then proves its inventories.
 
+- The files of prepared pages have a bounded number, however many knowledges are written in a day.
+
 ## Receiving and writing
 
 - A new knowledge writes its own files and the lists that name it. The other files of the edition are shared with the former one, on the disk too.

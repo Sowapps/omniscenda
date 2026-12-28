@@ -26,7 +26,10 @@ final class PageEdition
     private const PAUSE = 30;
     /** Seconds after which pages that nobody opened are removed. */
     private const UNUSED = 3 * 86400;
-    private const USED = 3600;
+    /** Files kept at most, the last used ones first. Each study of a new knowledge writes one of its own. */
+    private const MOST = 12;
+    /** Seconds between two notes of the use of a file. */
+    private const USED = 60;
     /** How many times this process prepared pages. */
     public static int $prepared = 0;
 
@@ -259,10 +262,13 @@ final class PageEdition
         return null;
     }
 
-    /** Remove the pages that nobody opened for some days, and those of the former versions of this code. */
+    /** Remove the pages that nobody opened for some days, those above the number that is kept, and those of the former versions of this code. */
     private static function tidy(string $directory, string $new): void
     {
         $old = time() - self::UNUSED;
+        $shelves = array_diff(glob($directory . '/*.shelf') ?: [], [$new]);
+        usort($shelves, static fn(string $a, string $b): int => (int)@filemtime($b) <=> (int)@filemtime($a));
+        array_map(static fn(string $path): bool => @unlink($path), array_slice($shelves, self::MOST - 1));
         foreach (glob($directory . '/*.{shelf,tried}', GLOB_BRACE) ?: [] as $path) {
             if ($path !== $new && (int)@filemtime($path) < $old) {
                 @unlink($path);

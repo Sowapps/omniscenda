@@ -447,6 +447,19 @@ namespace {
                 $save($state);
             }
             check(!file_exists("$directory/en-old.shelf") && !file_exists($former) && $read() === $cold, 'Unused pages must leave the disk.');
+            // A long series of studies writes many files. Only the last used ones stay.
+            foreach (range(1, 20) as $n) {
+                touch("$directory/fr-study$n.shelf", (int)$GLOBALS['editionClock'] - 60 * $n);
+            }
+            $save(['calendarReviews'=>['1901'=>[]]] + $state);
+            try {
+                $read();
+                check(count(glob("$directory/*.shelf")) === 12 && file_exists("$directory/fr-study1.shelf") && !file_exists("$directory/fr-study20.shelf"), 'The number of files must stay bounded.');
+            } finally {
+                array_map(unlink(...), glob("$directory/fr-study*.shelf"));
+                $save($state);
+            }
+            check($read() === $cold, 'The pages in use come back.');
         });
 
         $run('only a catalogue that has grown keeps its former pages', static function () use ($catalogue, $app, $id, $bundle, $policy, $save, $state, $home, &$received, &$deliver): void {
