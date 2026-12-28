@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Élément chimique nutritif présent dans les sols sous formes organique et minérale, étudié en agronomie et en pédologie pour la fertilité et la nutrition des plantes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/sols",
+  "alias": "azote-du-sol",
+  "filename": "article-619c48e38a61fbd11574fc31.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "543c24efd4b23b71973117874cc7463ea1668fed4e1043cfc5c2deaeb7dad0cf",
+    "layout.json": "3f17345b1ce3fd418039df2f30b73fa94e9c16650ff513e6890af18ffeead2b8",
+    "links.json": "d3cdec0095279ed9f3c0c7bc68eb8f891a65ee7816e036f479296cfdfab08b43",
+    "record.json": "9842f944c31441687e7c9379515dd585d878480faaaad0a9d54d31dfe3371d5a"
+  }
+}
