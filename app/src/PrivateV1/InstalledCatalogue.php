@@ -11,10 +11,18 @@ namespace App\PrivateV1;
 final class InstalledCatalogue
 {
     private static ?string $path = null;
+    /** The edition of the prepared pages that this visit reads, while those of the present one are not ready. */
+    private static ?string $followed = null;
 
     public static function path(): string
     {
-        return self::$path ??= self::resolve(self::folder());
+        return self::$followed ?? (self::$path ??= self::resolve(self::folder()));
+    }
+
+    /** A visit reads its pages, their texts and their marks from one edition. Null comes back to the present one. */
+    public static function follow(?string $edition): void
+    {
+        self::$followed = $edition;
     }
 
     /** The knowledge folder of the instance, when one is known. */
@@ -75,7 +83,7 @@ final class InstalledCatalogue
     /** A process that lives longer than one visit starts again from the present edition. */
     public static function forget(): void
     {
-        self::$path = null;
+        self::$path = self::$followed = null;
         clearstatcache();
     }
 }

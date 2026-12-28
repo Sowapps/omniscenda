@@ -16,11 +16,11 @@ final class PageSearch
     private const EXCERPT = 240;
 
     /** Return the same comparison and choices to every reader of a single authorized projection. */
-    public static function lookup(array $pages, string $query, string $lang): array
+    public static function lookup(array|PageRows $pages, string $query, string $lang, ?int $enough = null): array
     {
         $filter = MeasureQuery::parse($query, $lang);
         if ($filter === null) {
-            return ['hits'=>self::textMatches($pages, $query, $lang)];
+            return ['hits'=>self::textMatches($pages, $query, $lang, $enough)];
         }
         if ($filter['property'] === null) {
             return ['hits'=>[], 'comparison'=>$filter, 'choices'=>MeasureGuide::choices($filter, $lang)];
@@ -37,22 +37,44 @@ final class PageSearch
     }
 
     /** @return list<array<string,mixed>> */
-    public static function find(array $pages, string $query, string $lang): array
+    public static function find(array|PageRows $pages, string $query, string $lang): array
     {
         return self::lookup($pages, $query, $lang)['hits'];
     }
 
+    /** What a list, a search or a link shows of one page without opening it. */
+    public static function light(string $id, array $page): array
+    {
+        $article = $page['technical'] ?? null;
+        return [
+            'id'=>$id, 'slug'=>$article['slug'] ?? null, 'title'=>$page['title'], 'lang'=>$page['lang'], 'subject_id'=>$page['subject_id'] ?? null,
+            'technical'=>$article !== null, 'revision'=>$article['revision'] ?? null, 'type'=>$article['type'] ?? null,
+            'typeLang'=>$article['languages']['type']['lang'] ?? $article['lang'] ?? null, 'intro'=>self::introContext($page),
+            'names'=>$page['names'] ?? [], 'year'=>self::isCalendarYear($id, $page), 'parents'=>array_column($page['parents'] ?? [], 'anchor', 'id'),
+        ];
+    }
+
+    /** @return array<string, array> */
+    public static function lights(array|PageRows $pages): array
+    {
+        if ($pages instanceof PageRows) {
+            return $pages->light();
+        }
+        $lights = [];
+        foreach ($pages as $id => $page) {
+            $lights[$id] = self::light((string)$id, $page + ['title'=>'', 'lang'=>null, 'body'=>[]]);
+        }
+        return $lights;
+    }
+
     /** Select comparison examples from the same authorized pages used by lookup. */
-    public static function suggestions(array $pages, string $lang): array
+    public static function suggestions(array|PageRows $pages, string $lang): array
     {
         $byCategory = [];
-        foreach ($pages as $id => $page) {
-            if (!isset($page['technical']['type'])) {
-                continue;
-            }
-            $category = MeasureQuery::category($page['technical']['type']);
+        foreach (self::lights($pages) as $id => $light) {
+            $category = $light['technical'] ? MeasureQuery::category($light['type'] ?? '') : null;
             if ($category !== null) {
-                $byCategory[$category][$id] = $page;
+                $byCategory[$category][$id] = $pages[$id];
             }
         }
         if ($byCategory === []) {
@@ -103,7 +125,7 @@ final class PageSearch
         return $groups;
     }
 
-    private static function textMatches(array $pages, string $query, string $lang): array
+    private static function textMatches(array|PageRows $pages, string $query, string $lang, ?int $enough = null): array
     {
         $phrase = self::tokens($query);
         if ($phrase === []) {
@@ -142,34 +164,50 @@ final class PageSearch
                 self::CONTAINED_PASSAGE => 'Included passage',
             ];
 
+        $lights = self::lights($pages);
         $titles = $calendarYears = [];
-        foreach ($pages as $id => $page) {
-            if (is_string($page['subject_id'] ?? null) && $page['subject_id'] !== '') {
-                $titles[$id] = self::tokens($page['title']);
-            } elseif (($page['subject_id'] ?? null) === null && isset($terms[$page['title']])
-                && self::isCalendarYear((string) $id, $page)) {
-                $titles[$id] = self::tokens($page['title']);
+        foreach ($lights as $id => $light) {
+            if (is_string($light['subject_id']) && $light['subject_id'] !== '') {
+                $titles[$id] = self::tokens($light['title']);
+            } elseif ($light['subject_id'] === null && isset($terms[$light['title']]) && $light['year']) {
+                $titles[$id] = self::tokens($light['title']);
                 $calendarYears[$id] = true;
             }
         }
+        // A term of letters is a whole word or the start of one. A number can also stand inside a measure.
+        $starts = array_map(static fn(string $needle): string => preg_match('/\A\p{L}/u', $needle) === 1 ? ' ' . $needle : $needle, $needles);
 
-        $hits = [];
-        foreach ($titles as $id => $titleTokens) {
-            $page = $pages[$id];
-            // Every term must occur somewhere in the page or in the title of a parent. Otherwise nothing below can match.
-            if (isset($page['words']) && !array_all($needles, static fn(string $needle): bool => str_contains($page['words'], $needle))) {
-                continue;
+        // Every term must occur somewhere in the page or in the title of a parent. Otherwise nothing below can match.
+        $possible = [];
+        foreach ($pages instanceof PageRows ? $pages->words() : array_map(static fn(array $page): ?string => $page['words'] ?? null, $pages) as $id => $known) {
+            if ($known === null || array_all($starts, static fn(string $start): bool => str_contains(' ' . $known, $start))) {
+                $possible[$id] = true;
             }
-            $title = $page['title'];
+        }
+
+        $hits = $within = [];
+        foreach (array_intersect_key($titles, $possible) as $id => $titleTokens) {
+            $light = $lights[$id];
+            $title = $light['title'];
             $titleMatches = self::match($titleTokens, $terms, $prefixes);
-            $best = null;
 
             // « DOM » is also what readers call an overseas department. Only the whole name counts.
-            $named = array_any($page['names'] ?? [], static fn(string $name): bool => self::tokens($name) === $phrase && self::signs($name) === $signs);
-            if ($named || count($titleMatches) === count($terms)) {
+            $named = array_any($light['names'], static fn(string $name): bool => self::tokens($name) === $phrase && self::signs($name) === $signs);
+            $within[$id] = [$light, $title, $titleTokens, $titleMatches, $named, $named || count($titleMatches) === count($terms)];
+        }
+        // A page found by its name comes first and needs no opening. The others are opened in the order of the results.
+        uksort($within, static fn(int|string $a, int|string $b): int => $within[$b][5] <=> $within[$a][5] ?: strcmp((string)$a, (string)$b));
+        $first = 0;
+        foreach ($within as $id => [$light, $title, $titleTokens, $titleMatches, $named, $whole]) {
+            if ($enough !== null && $first >= $enough) {
+                break;  // Nothing that is left can come before these.
+            }
+            $best = null;
+            if ($whole) {
                 $rank = $titleTokens === $phrase && self::signs($title) === $signs ? self::EXACT_TITLE : ($named ? self::OTHER_NAME : self::TITLE_TERMS);
                 $best = [$rank, '', '', $reasons[$rank], null];
             } else {
+                $page = $pages[$id];
                 $parents = [];
                 foreach ($page['parents'] ?? [] as $parent) {
                     $parentId = $parent['id'];
@@ -178,7 +216,7 @@ final class PageSearch
                     }
                     $matches = self::match($titles[$parentId], $terms, $prefixes);
                     if ($matches !== []) {
-                        $parentTitle = $pages[$parentId]['title'];
+                        $parentTitle = $lights[$parentId]['title'];
                         $parents[] = [$matches, $french ? "Dans $parentTitle" : "In $parentTitle"];
                     }
                 }
@@ -188,6 +226,7 @@ final class PageSearch
             }
 
             if ($best !== null) {
+                $first += $best[0] >= self::DIRECT_PASSAGE ? 1 : 0;
                 [$rank, $context, $anchor, $reason, $contextLang] = $best;
                 if (isset($best[5])) {
                     $passage = $best[5];
@@ -196,10 +235,10 @@ final class PageSearch
                     [$context] = self::context($passage, ' › ');
                 }
                 $type = isset($calendarYears[$id]) ? ($french ? 'Année du calendrier' : 'Calendar year')
-                    : ($page['technical']['type'] ?? '');
+                    : ($light['type'] ?? '');
                 $type = trim(preg_replace('/\s+/u', ' ', $type) ?? '');
                 if ($context === '' && !isset($calendarYears[$id])) {
-                    [$context, $contextLang] = self::introContext($page);
+                    [$context, $contextLang] = $light['intro'];
                 }
                 $context = trim(preg_replace('/\s+/u', ' ', $context) ?? '');
                 $hits[] = [$rank, [
@@ -242,23 +281,23 @@ final class PageSearch
     }
 
     /** Enrich just the requested slice using the same public edition index as the reader. */
-    public static function addMeasureSources(array &$hit, array $library, string $requested): void
+    public static function addMeasureSources(array &$hit, PageShelf $library, string $requested): void
     {
         if (!isset($hit['measurement'])) {
             return;
         }
         $lang = substr($requested, 0, 2);
         foreach ($hit['measurement']['sources'] as &$source) {
-            $key = $library['sourceKeys'][$source['id']] ?? null;
+            $key = $library->sourceKey($source['id']);
             if ($key !== null) {
-                $source += $library['sourceEditions'][$key] ?? [];
+                $source += array_intersect_key($library->source($key) ?? [], ['edition'=>true, 'editionLabel'=>true]);
                 $source['url'] = PagePaths::withLanguage("/$lang/sources/$key", $requested);
             }
         }
         unset($source);
     }
 
-    public static function entryPaths(array $pages, string $id): array
+    public static function entryPaths(array|PageRows $pages, string $id): array
     {
         $pending = [[$id, []]];
         $paths = [];

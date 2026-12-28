@@ -21,6 +21,13 @@ final class TextLinks
             is_string($form) && $form !== '' && mb_check_encoding($form, 'UTF-8') && $form !== ($data['names']['title'] ?? null)));
     }
 
+    /** What names the links and the other names of a subject. */
+    public static function digest(string $id): string
+    {
+        $path = InstalledCatalogue::path() . self::DIRECTORY . $id . '.json';
+        return is_file($path) ? (string)hash_file(PageEdition::SEAL, $path) : '';
+    }
+
     private static function file(mixed $id): ?array
     {
         if (!is_string($id) || preg_match('/\A[a-z0-9-]{1,64}\z/', $id) !== 1) {

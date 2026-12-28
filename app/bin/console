@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\PrivateV1\{Application, Http, StoragePath};
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 if (PHP_SAPI !== 'cli') {
     exit(1);
@@ -64,7 +65,12 @@ try {
     $response = Application::call($home, $op, $body, [
         'key'=>$key, 'token'=>$options['--request-id'] ?? null, 'cli'=>true,
     ]);
-    fwrite($response->isSuccessful() ? STDOUT : STDERR, rtrim($response->getContent())."\n");
+    if ($response instanceof StreamedResponse) {
+        $response->sendContent();  // A whole export stands on the disk.
+        echo "\n";
+    } else {
+        fwrite($response->isSuccessful() ? STDOUT : STDERR, rtrim($response->getContent())."\n");
+    }
     exit($response->isSuccessful() ? 0 : 1);
 } catch (InvalidArgumentException $error) {
     fwrite(STDERR, $error->getMessage()."\n");

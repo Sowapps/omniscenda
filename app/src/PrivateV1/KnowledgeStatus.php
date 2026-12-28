@@ -15,13 +15,14 @@ final class KnowledgeStatus
     private const REASONS = ['short'];
 
     /** @return array<string, string> The reason of each given page whose current revision is marked, by identifier. */
-    public static function toComplete(array $pages, ?string $file = null): array
+    public static function toComplete(array|PageRows $pages, ?string $file = null): array
     {
         $file ??= InstalledCatalogue::path() . self::FILE;
         $marks = is_file($file) ? json_decode((string)file_get_contents($file), true, 4) : null;
         $reasons = [];
+        $lights = $pages instanceof PageRows ? $pages->light() : null;
         foreach (is_array($marks) ? $marks : [] as $id => $mark) {
-            $revision = $pages[$id]['technical']['revision'] ?? null;
+            $revision = $lights === null ? $pages[$id]['technical']['revision'] ?? null : $lights[$id]['revision'] ?? null;
             if (is_array($mark) && $revision !== null && ($mark['revision'] ?? null) === $revision
                 && in_array($mark['reason'] ?? null, self::REASONS, true)) {
                 $reasons[$id] = $mark['reason'];

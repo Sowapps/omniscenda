@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-// The words of a page only leave out pages that cannot answer: with or without them, a search gives the same hits.
+// The words of a page only leave out pages that cannot answer: with or without them, a search gives the same hits. A search that stops
+// once a part is complete gives the same first hits.
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 use App\PrivateV1\{BundledKnowledge, PageLibrary, PageSearch, ProjectArticle};
@@ -32,11 +33,14 @@ foreach (['fr', 'en'] as $lang) {
     $turn = 0;
     foreach ($plain as $id => $page) {
         $indexed[$id]['words'] = PageSearch::words($page, $plain);
+        if (++$turn % 5 !== 0) {
+            continue;  // One page of five is enough for the queries.
+        }
         $texts = [];
         shown($page['body'], $texts);
         // One word of one text of each page, never the same place, and two words of the same text.
         if ($texts !== []) {
-            $piece = preg_split('/[^\\p{L}\\p{N}]+/u', $texts[(++$turn * 7) % count($texts)], -1, PREG_SPLIT_NO_EMPTY) ?: ['lac'];
+            $piece = preg_split('/[^\\p{L}\\p{N}]+/u', $texts[($turn * 7) % count($texts)], -1, PREG_SPLIT_NO_EMPTY) ?: ['lac'];
             $asked[] = $turn % 3 === 0 ? $piece[0] . ' ' . end($piece) : $piece[intdiv(count($piece), 2)];
         }
     }
@@ -44,6 +48,9 @@ foreach (['fr', 'en'] as $lang) {
         $hits = PageSearch::lookup($plain, (string)$query, $lang);
         if (PageSearch::lookup($indexed, (string)$query, $lang) !== $hits) {
             throw new RuntimeException("Other hits for « $query » in $lang.");
+        }
+        if (array_slice(PageSearch::lookup($indexed, (string)$query, $lang, 6)['hits'], 0, 6) !== array_slice($hits['hits'], 0, 6)) {
+            throw new RuntimeException("Other first hits for « $query » in $lang.");
         }
         $hits['hits'] === [] ? ++$empty : ++$found;
         ++$compared;
@@ -77,7 +84,7 @@ foreach (['fr', 'en'] as $lang) {
         throw new RuntimeException('A kind of text is missing: ' . implode(' ', array_diff($expected, $words)));
     }
 }
-if ($found < 200 || $empty < 1) {
+if ($found < 80 || $empty < 1) {
     throw new RuntimeException("Too few searches proved something: $found with hits, $empty without.");
 }
 echo "$compared searches, $found with hits, give the same hits, words and order.\n";

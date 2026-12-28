@@ -10,9 +10,8 @@ use JsonException;
 /** Markdown is a reading view of an exact installed revision. Never serve a repository path. */
 final class WikiMarkdown
 {
-    private static function baseline(?array $bundle): array
+    private static function baseline(array $bundle): array
     {
-        $bundle ??= BundledKnowledge::read();
         $project = ProjectArticle::record();
         $bundle['omniscenda'] = ['article'=>$project, 'versions'=>[], 'digest'=>$project['evidenceDigest']];
         return $bundle;
@@ -21,40 +20,64 @@ final class WikiMarkdown
     /** Fail readiness on partial installations, independently of access to individual subjects. */
     public static function checkInstallation(): void
     {
-        $index = self::index();
-        $bundle = self::baseline(null);
-        if (!$index || count($index) !== count($bundle)) {
+        $entries = (static function (): \Generator {
+            yield from BundledKnowledge::each();
+            yield from self::baseline([]);
+        })();
+        if (self::checkCopies($entries) !== self::count()) {
             throw new DomainException('Incomplete Markdown inventory.');
         }
-        foreach ($bundle as $id=>$item) {
-            if (($index[$id]['digest'] ?? null) !== $item['digest']) {
+    }
+
+    /** Check the reading copies of these subjects, one after the other. Returns their number. */
+    public static function checkCopies(iterable $entries): int
+    {
+        $count = 0;
+        $parts = [];
+        foreach ($entries as $id=>$item) {
+            // Only what this check reads stays in memory.
+            $digit = substr((string)$id, -1);
+            $parts[$digit] ??= array_map(static fn(array $row): array => ['digest'=>$row['digest'] ?? null, 'documents'=>array_map(
+                static fn(array $languages): array => array_map(static fn(array $copy): array =>
+                    ['sha256'=>$copy['sha256'] ?? null, 'links'=>is_array($copy['links'] ?? null) ? [] : null], $languages), $row['documents'] ?? [])],
+                self::index($digit) ?? throw new DomainException('Incomplete Markdown inventory.'));
+            if (($parts[$digit][$id]['digest'] ?? null) !== $item['digest']) {
                 throw new DomainException('Mismatched Markdown inventory.');
             }
             foreach ([$item['article'], ...$item['versions']] as $row) {
                 foreach ($id === 'omniscenda' ? ['fr','en'] : [$row['lang']] as $lang) {
-                    if (self::document($index[$id], $id, $row['revision'], $lang) === null) {
+                    if (self::document($parts[$digit][$id], $id, $row['revision'], $lang) === null) {
                         throw new DomainException('Missing or inconsistent reading copy.');
                     }
                 }
             }
+            ++$count;
         }
+        return $count;
+    }
+
+    private static function count(): int
+    {
+        return array_sum(array_map(static fn(string $digit): int => count(self::index($digit) ?? []), str_split('0123456789abcdef')));
     }
 
     /** Run under the edition lock and the same rights window as the normal page builder. */
-    public static function grants(array $state, array $pages, string $locale, ?array $bundle = null): array
+    public static function grants(array $state, array $pages, string $locale, ?array $bundle = null, ?array $known = null): array
     {
         if (!isset($state['catalog']['omniscenda'])) {
             return [];
         }
         $allowed = [];
         $neighbours = new Neighbours($state['catalog']);
-        $installed = self::baseline($bundle);
+        $installed = self::baseline($bundle ?? BundledKnowledge::read());
+        // A group holds the neighbours of its subjects. The whole catalogue still tells which targets exist.
+        $known = $known === null ? $installed : $known + ['omniscenda'=>true];
         foreach ($installed as $id=>$item) {
             $head = $item['article'];
             $visible = $pages[$id]['technical'] ?? null;
             if (!$visible || ($state['catalog'][$id] ?? null) !== $head
                 || ($state['catalogVersions'][$id] ?? []) !== $item['versions']
-                || !self::complete($head, $visible, $installed)) {
+                || !self::complete($head, $visible, $known)) {
                 continue;
             }
             $versions = [$head['revision']=>true];
@@ -64,7 +87,7 @@ final class WikiMarkdown
                 $number = $old['revision'];
                 try {
                     $history = ReadingHistory::read($local, $locale, $id, $number, $number);
-                    if (self::complete($old, $history['article'], $installed)) {
+                    if (self::complete($old, $history['article'], $known)) {
                         $versions[$number] = true;
                     }
                 } catch (DomainException) {
@@ -189,7 +212,13 @@ final class WikiMarkdown
     public static function domains(array $grants): array
     {
         $domains = [];
-        foreach (self::index() ?? [] as $id => $item) {
+        $items = static function (): \Generator {
+            // One part of the index at a time.
+            foreach (str_split('0123456789abcdef') as $digit) {
+                yield from self::index($digit) ?? [];
+            }
+        };
+        foreach ($items() as $id => $item) {
             $number = array_key_last($grants[$id]['revisions'] ?? []) === null ? null : max(array_keys($grants[$id]['revisions']));
             $lang = $number === null ? null : array_key_first($item['documents'][$number] ?? []);
             $document = $lang === null ? null : self::document($item, $id, $number, $lang);
@@ -206,7 +235,7 @@ final class WikiMarkdown
     }
 
     /** The caller resolves the supplied ID through the authorized page registry first. */
-    public static function view(array $library, string $id, string $locale, ?string $mode, array $query): ?array
+    public static function view(array|PageShelf $library, string $id, string $locale, ?string $mode, array $query): ?array
     {
         $grant = $library['markdown'][$id] ?? null;
         $head = $library['pages'][$id]['technical']['revision'] ?? null;

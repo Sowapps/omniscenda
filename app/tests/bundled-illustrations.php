@@ -2,8 +2,29 @@
 
 declare(strict_types=1);
 
+namespace App\PrivateV1 {
+    /** Something can change on the disk while the pages are written. */
+    function gzdeflate(string $data, int $level = -1): string|false
+    {
+        $change = $GLOBALS['whilePreparing'] ?? null;
+        unset($GLOBALS['whilePreparing']);
+        if ($change !== null) {
+            $change();
+        }
+        return \gzdeflate($data, $level);
+    }
+}
+
+namespace {
 use App\PrivateV1\{Application, PageHttp, PageLibrary, PageMedia, PagePackage, ProjectArticle, ReadingHistory, Reconsider, Service, StoragePath, Store, WikiHtml};
 use Symfony\Component\HttpFoundation\Request;
+
+/** The prepared pages, all opened. */
+function library(string $home, string $lang, bool $export): array
+{
+    $shelf = PageHttp::library($home, $lang, $export);
+    return ['pages'=>iterator_to_array($shelf['pages']), 'urls'=>$shelf['urls'], 'assets'=>$shelf['assets'], 'edition'=>$shelf['edition']];
+}
 
 $app = dirname(__DIR__);
 $fixture = '/tmp/os-bundled-illustrations-' . bin2hex(random_bytes(8));
@@ -148,12 +169,12 @@ try {
     });
     $save($state);
     $snapshot = file_get_contents("$home/data/state.json");
-    $read = static fn(string $lang = 'en'): array => PageHttp::library($home, $lang, false);
-    $export = static fn(): array => PageHttp::library($home, 'en', true);
+    $read = static fn(string $lang = 'en'): array => library($home, $lang, false);
+    $export = static fn(): array => library($home, 'en', true);
     $plain = $read();
-    $directory = StoragePath::editionCache($home);
+    $directory = StoragePath::editionCache();
     check($directory !== null, 'Expected a writable fixture edition cache.');
-    $cache = "$directory/en-read.cache";
+    [$cache] = glob("$directory/en-*.shelf");
     check(is_file($cache) && figure($plain, $id) === null, 'Absent inventory must allow an ordinary cached edition.');
     $stableCache = file_get_contents($cache);
     $issue($attachment, $second);
@@ -172,12 +193,23 @@ try {
     }
     $html = WikiHtml::render($en['pages'][$id], $en['urls'], 'en', '', []);
     check(str_contains($html, $url) && str_contains($html, 'One red pixel'), 'Render the reviewed figure and its alternative.');
-    check(file_get_contents($cache) !== $stableCache && is_file("$directory/en-export.cache"),
-        'Public editions may cache text and validated placement metadata.');
-    check(count(glob("$directory/*.cache")) >= 2, 'Both slots must be on disk before they are inspected.');
-    foreach (glob("$directory/*.cache") as $path) {
-        check(!str_contains(file_get_contents($path), base64_encode($bytes)) && !str_contains(file_get_contents($path), $bytes), 'Never cache a public illustration payload.');
-    }
+    check(count(glob("$directory/en-*.shelf")) >= 2 && file_get_contents($cache) === $stableCache, 'Public editions may cache text and validated placement metadata.');
+    // The kept pages are compressed, so each of their parts is opened before it is inspected.
+    $kept = static function () use ($home): string {
+        $shelf = PageHttp::library($home, 'en', false);
+        $index = (new ReflectionProperty($shelf, 'index'))->getValue($shelf);
+        $all = serialize($index);
+        foreach (array_keys($index['sections']) as $name) {
+            $all .= serialize($shelf->section($name));
+            if (str_ends_with($name, ' places')) {
+                foreach (array_keys($shelf->section($name)) as $key) {
+                    $all .= serialize($shelf->part(substr($name, 0, -7), (string)$key));
+                }
+            }
+        }
+        return $all;
+    };
+    check(str_contains($kept(), $url) && !str_contains($kept(), base64_encode($bytes)) && !str_contains($kept(), $bytes), 'Never cache a public illustration payload.');
     check($read() === $en && $export() === $portable, 'Reopen the verified bytes on warm read and export.');
     check(file_get_contents("$home/data/state.json") === $snapshot, 'Reading must preserve persisted state.');
     $cacheRoot = dirname($directory);
@@ -278,9 +310,9 @@ try {
     $articleRelease['id'] = $id;
     check($restoreCommand('reconsider', $articleRelease)['status'] === 'published',
         'Review the article independently after restoration.');
-    check($direct($url, $restored) === null && figure(PageHttp::library($restored, 'en', false), $id) === null,
+    check($direct($url, $restored) === null && figure(library($restored, 'en', false), $id) === null,
         'Restoring the text preserves the independent media hold.');
-    $restoredPackage = package(PageHttp::library($restored, 'en', true), $id);
+    $restoredPackage = package(library($restored, 'en', true), $id);
     check(str_contains($restoredPackage, 'Independent fixture text.')
         && !str_contains($restoredPackage, base64_encode($bytes)), 'Export restored text with the figure still held.');
     check($restoreCommand('reconsider', $decision(5, $restoreCommand('list'), true))['status'] === 'media-released'
@@ -372,10 +404,8 @@ try {
         $issue($attachment, $second);
         $changed = false;
         try {
-            \App\PrivateV1\PageEdition::read($home, $withdrawn === $inventory ? 'en-nz' : 'en-au', false, static function () use ($withdrawn): array {
-                unlink($withdrawn);
-                return ['assets' => []];
-            });
+            $GLOBALS['whilePreparing'] = static fn(): bool => unlink($withdrawn);
+            library($home, $withdrawn === $inventory ? 'en-nz' : 'en-au', false);
         } catch (RuntimeException $exception) {
             $changed = str_contains($exception->getMessage(), 'changed during projection');
         }
@@ -395,10 +425,7 @@ try {
         check(str_contains(json_encode($reloaded['pages'][$id], JSON_THROW_ON_ERROR), 'Replacement after removal.'),
             'A warm cache must not restore the previous text after removing the last diagram.');
     }
-    check(count(glob("$directory/*.cache")) >= 2, 'Both slots must be rebuilt before they are inspected.');
-    foreach (glob("$directory/*.cache") as $path) {
-        check(!str_contains(file_get_contents($path), base64_encode($bytes)) && !str_contains(file_get_contents($path), $bytes), 'No cache slot may contain a figure payload.');
-    }
+    check(!str_contains($kept(), base64_encode($bytes)) && !str_contains($kept(), $bytes), 'No cache slot may contain a figure payload.');
 
     $readHistory = static fn(int $revision): array => $store->transaction(
         static fn(array $saved): array => ReadingHistory::read(Application::merge($saved, []), 'en', $id, to: $revision),
@@ -518,4 +545,5 @@ try {
         }
         rmdir($fixture);
     }
+}
 }

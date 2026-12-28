@@ -134,14 +134,14 @@ class Titles(unittest.TestCase):
         self.assertEqual(popen.call_args.args[0][-7:], ["--complete", "--request", row["id"], "--target", identity, "--", "XML"])
 
     def test_an_ambiguous_or_unreadable_title_never_queues_completion(self):
-        catalogue = unittest.mock.Mock(withdrawn={})
-        catalogue.entries = {key: ("", dict(article=dict(id=key, revision=1, lang="fr", title="Même titre", published=True,
-                                                         allowed=True, policy=dict(read=True, revoked=False)))) for key in ("a", "b")}
+        rows = {key: dict(id=key, revision=1, lang="fr", title="Même titre", published=True, allowed=True, policy=dict(read=True, revoked=False)) for key in ("a", "b")}
+        catalogue = exchange.Catalogue(exchange.RELEASE)
+        catalogue.listed, catalogue.decoded = dict.fromkeys(rows, ""), lambda name: dict(article=rows[name])
         with patch.object(v1_titles, "catalogue", return_value=catalogue):
             with self.assertRaisesRegex(Problem, "Several readable published knowledges"):
                 self.call("K02", FOUNDER, title="Même titre", complete=True)
             catalogue.withdrawn = {"a": True}
-            catalogue.entries["b"][1]["article"]["policy"]["read"] = False
+            rows["b"]["policy"]["read"] = False
             with self.assertRaisesRegex(Problem, "No readable published knowledge"):
                 self.call("K02", FOUNDER, title="Même titre", complete=True)
 
@@ -1038,7 +1038,7 @@ class Titles(unittest.TestCase):
         # After such a fall the present edition is read, and not the one that was loaded before.
         fresh, shown = json.loads(json.dumps(dossiers[keys[0]].entry)), []
         fresh["article"]["lead"] = "Une introduction plus récente."
-        present = {**dossiers, keys[0]: unittest.mock.Mock(withdrawn=False, revision=dossiers[keys[0]].revision, meta=dossiers[keys[0]].meta, entry=fresh, title=dossiers[keys[0]].title)}
+        present = {**dossiers, keys[0]: unittest.mock.Mock(withdrawn=False, revision=dossiers[keys[0]].revision, meta=dossiers[keys[0]].meta, entry=fresh, title=dossiers[keys[0]].title, since=dossiers[keys[0]].since)}
         former = unittest.mock.Mock(dossiers=lambda only=None: dossiers)
         with patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: present[only]} if only else present):
             knowledge_subjects.sort(trade, former, stale, rows, lambda prompt, *rest, usage, **options: shown.extend(row["text"] for row in json.loads(prompt)["rows"]) or dict(moves=[]), 9, lambda text: None, whole="")

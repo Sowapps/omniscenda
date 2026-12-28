@@ -38,10 +38,9 @@ final class ArticleOverlay
             || array_intersect_key($overlays, $applied['catalogVersions'] ?? [])) {
             throw new \RuntimeException('Ambiguous article identity.');
         }
-        foreach ($overlays as $key => $overlay) {
-            self::reservePaths($state, (string) $key, $overlay['origin']['paths']);
-        }
-        $reader = self::reader($state);
+        $state = self::reserved($state, $overlays);
+        // A preparation holds the neighbours only, and gives the addresses that it computed for the whole catalogue.
+        $reader = array_replace(self::reader($state), isset($applied['originPaths']) ? ['paths'=>$applied['originPaths']] : []);
         $bundle = $applied['bundle'] ?? null;
         foreach ($overlays as $key => $overlay) {
             $id = (string) $key;
@@ -83,8 +82,7 @@ final class ArticleOverlay
                 && isset($origin['enrichmentIllustration'])
                 && empty($state['bundleHolds'][$id]) && empty($state['pageBodies'][$id])) {
                 // The pinned, already placed illustration is independent of the added prose.
-                $bundle ??= BundledKnowledge::read();
-                $entry = $bundle[$id] ?? [];
+                $entry = ($bundle ?? iterator_to_array(BundledKnowledge::some([$id=>true])))[$id] ?? [];
                 $illustration = $entry['illustration'] ?? null;
                 if (($illustration['issuedDigest'] ?? null) === $origin['enrichmentIllustration']
                     && $entry['article'] === $reader['raw'][$id]) {
@@ -94,6 +92,15 @@ final class ArticleOverlay
             }
         }
         unset($state['_installedAdditions']);
+        return $state;
+    }
+
+    /** The same state, where each corrected subject keeps the address of its origin. */
+    public static function reserved(array $state, array $overlays): array
+    {
+        foreach ($overlays as $key => $overlay) {
+            self::reservePaths($state, (string) $key, $overlay['origin']['paths']);
+        }
         return $state;
     }
 

@@ -12,7 +12,7 @@ final class ReadingHistory
     private const DIFF_LIMIT = 240;
 
     public static function read(array $state, string $lang, string $id, ?int $from = null, ?int $to = null,
-        ?callable $formatFact = null,
+        ?callable $formatFact = null, ?array $paths = null,
     ): array
     {
         $referenceHolds = [];
@@ -117,7 +117,7 @@ final class ReadingHistory
             $project = static fn(int $revision): array => $revision === $current ? $visible
                 : Subject::index(Visitor::project(array_replace($catalog, [$id => $snapshots[$revision]]), $lang, false));
             [$impact, $unresolved] = ReadingHistoryImpact::compare(
-                $state, $visible, $lang, $id, $project($from), $project($to), $beforeOmissions, $afterOmissions
+                $state, $visible, $lang, $id, $project($from), $project($to), $beforeOmissions, $afterOmissions, $paths
             );
             $impactIncomplete = $comparisonOmitted || $unresolved;
         }
@@ -140,7 +140,7 @@ final class ReadingHistory
         ];
     }
 
-    private static function dates(array $state, string $id, array $visible): object
+    public static function dates(array $state, string $id, array $visible): object
     {
         $dates = [];
         foreach ($state['history'] ?? [] as $event) {

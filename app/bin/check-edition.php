@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
-/** Read a whole edition with the code of the reader before anyone sees it. Usage: php bin/check-edition.php DIRECTORY */
+/**
+ * Read an edition with the code of the reader before anyone sees it. Usage: php bin/check-edition.php DIRECTORY [SUBJECT...]
+ * With subjects, only these texts are read: the same code read the others before. The inventory is always proved whole.
+ */
 
 use App\PrivateV1\{BundledKnowledge, InstalledCatalogue, WikiMarkdown};
 
@@ -22,9 +25,17 @@ if (is_file("$app/vendor/autoload.php")) {
 }
 try {
     InstalledCatalogue::check($argv[1] ?? '');
-    $count = count(BundledKnowledge::read());
     BundledKnowledge::verified();
-    WikiMarkdown::checkInstallation();
+    $only = array_flip(array_slice($argv, 2));
+    if ($only === []) {
+        WikiMarkdown::checkInstallation();
+        $count = iterator_count(BundledKnowledge::each());
+    } else {
+        $count = WikiMarkdown::checkCopies(BundledKnowledge::some($only));
+        if ($count !== count($only)) {
+            throw new RuntimeException('A subject to read is missing.');
+        }
+    }
     echo $count, "\n";
 } catch (Throwable $error) {
     fwrite(STDERR, $error::class . ': ' . $error->getMessage() . "\n");

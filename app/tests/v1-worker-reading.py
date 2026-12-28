@@ -98,7 +98,7 @@ class WorkerReadingTest(unittest.TestCase):
 
         grant = self.grant(worker, "read-grant", "R02")
         self.assertEqual(self.grant(worker, "read-grant", "R02"), grant)
-        with patch("v1_reader.catalogue", return_value=projection):
+        with patch("v1_reader.bridge", return_value=dict(edition=projection["edition"], article=PERSON)):
             self.assertEqual(self.call("R02", actor=worker, id=PERSON["id"], lang="en")["article"], PERSON)
         with patch("v1_requests.catalogue", return_value=projection) as reread:
             claimed = self.call("A27", "claim", actor=worker, **claim)

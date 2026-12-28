@@ -29,6 +29,12 @@ final class Neighbours
     /** The catalogue in its order, limited to what the given revisions of one subject need. The last revision is its head. */
     public function of(string $id, array ...$revisions): array
     {
+        return array_replace(array_intersect_key($this->catalog, $this->keys($id, ...$revisions)), [$id => $revisions[array_key_last($revisions)]]);
+    }
+
+    /** The identifiers of these records only. */
+    public function keys(string $id, array ...$revisions): array
+    {
         $near = $this->incoming[$id] ?? [];
         $addresses = [];
         foreach ($revisions as $row) {
@@ -61,11 +67,15 @@ final class Neighbours
                 $needs = $this->catalog[$needs]['admission']['requires'] ?? null;
             }
         }
-        return array_replace(array_intersect_key($this->catalog, $keys), [$id => $revisions[array_key_last($revisions)]]);
+        return $keys;
     }
 
-    private static function targets(mixed $row): array
+    /** The subjects that a record links to. The list of links of the installed catalogue gives them alone. */
+    public static function targets(mixed $row): array
     {
+        if (is_array($row['targets'] ?? null)) {
+            return $row['targets'];
+        }
         $relations = is_array($row) && is_array($row['relations'] ?? null) ? $row['relations'] : [];
         return array_values(array_filter(array_column($relations, 'target'), 'is_string'));
     }
