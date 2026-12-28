@@ -1,6 +1,49 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "550312e1946f39d0314b342c1ad7291a3558d0e86377509e76f2651ac8aa8322": [
+      [
+        31,
+        48,
+        "article-b9ace65ea47b88b25afbe2a7"
+      ],
+      [
+        54,
+        59,
+        "article-813b424bd0ff951bab69cd84"
+      ],
+      [
+        68,
+        81,
+        "article-a1d24c82bcd3f58e240c632f"
+      ],
+      [
+        146,
+        150,
+        "article-0499164493f19f2b253121f1"
+      ],
+      [
+        530,
+        536,
+        "article-870d7094e32f29dc5c0a271c"
+      ]
+    ]
+  },
+  "refused": {
+    "550312e1946f39d0314b342c1ad7291a3558d0e86377509e76f2651ac8aa8322": [
+      [
+        482,
+        487,
+        "article-813b424bd0ff951bab69cd84"
+      ]
+    ],
+    "2b84db82109958991f56bdd66d873ba2bef301296549d9de2108d12251cadacd": [
+      [
+        1186,
+        1193,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
   "names": {
     "title": "Makizushi",
     "proper": false,
