@@ -1,0 +1,72 @@
+{
+  "texts": {
+    "8082b80dc419fd7a7568326da49a55c93a55a0c235ead2d81f025379bcc5a0da": [
+      [
+        38,
+        46,
+        "article-05c45d5f7aed146846c59d1d"
+      ],
+      [
+        259,
+        267,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "f0ebbfdd72015917b798d5b2bc8ca238e230bc2ae4d693a758f7d1b9334ee72f": [
+      [
+        543,
+        553,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        813,
+        819,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        866,
+        869,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "5be834b02bf3df914e193295c3365b0cb3ff5dc6b3b879f9fec84301e80b1240": [
+      [
+        263,
+        286,
+        "article-a5298034c6ead926b6e934a8"
+      ],
+      [
+        462,
+        466,
+        "article-955b5c56bddf81a25f1c698f"
+      ]
+    ],
+    "32ada2c5f374b54e3bad20d253ed99be275ee9a89991887b1b7c944d67316d01": [
+      [
+        745,
+        755,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "a5d135507db8e5a5b14209303e9328e57f4d4c0fcc5e391d7238a31ee16b1fe5": [
+      [
+        459,
+        493,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        747,
+        759,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Immunologie",
+    "proper": false,
+    "forms": [
+      "Immunologie"
+    ]
+  }
+}
