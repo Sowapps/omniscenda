@@ -1,6 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a4089f4777c27ffef7f9e67277a1d27394b60e31718723e86dff24db08b0f9cf": [
+      [
+        135,
+        155,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ],
+      [
+        174,
+        177,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ],
+    "4f962530b41c0c979d76342892c4a6b7e51b0fb0ed85c965702a29f1beebd733": [
+      [
+        978,
+        983,
+        "article-3a30e7b01697bff36a735c69"
+      ],
+      [
+        1233,
+        1236,
+        "article-724b995e24b24fab37234bfe"
+      ]
+    ],
+    "9e0f14760e8b3f6c5327f8f15b098f97200c51765866fee76367a19620d15e08": [
+      [
+        1122,
+        1132,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "a4089f4777c27ffef7f9e67277a1d27394b60e31718723e86dff24db08b0f9cf": [
+      [
+        16,
+        19,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ],
+    "9e0f14760e8b3f6c5327f8f15b098f97200c51765866fee76367a19620d15e08": [
+      [
+        1594,
+        1597,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
   "names": {
     "title": "Plan de site XML",
     "proper": false,
