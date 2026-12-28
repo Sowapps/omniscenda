@@ -1,5 +1,13 @@
 {
-  "texts": {},
+  "texts": {
+    "4b259edaa83717e97cedc04e7a7c37d45fdce7f29ff85043cb62d33f091950f5": [
+      [
+        938,
+        943,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ]
+  },
   "refused": {
     "0efed22bf79373ebba2bc65fc3a32b88f4f2b03c771f3b1c1e3f9e79895412ed": [
       [
@@ -18,6 +26,13 @@
         635,
         644,
         "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "1743e39f431274f5de24a7ba46f53f1841b616c6cff381ce7fe7d9a9b66ab9fb": [
+      [
+        739,
+        744,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
       ]
     ]
   },
