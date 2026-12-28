@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Procédé de conservation des aliments, en technologie alimentaire, qui emploie une forte concentration de sucre pour réduire l'eau disponible et freiner les micro-organismes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/conservation",
+  "alias": "conservation-par-le-sucre",
+  "filename": "article-1d14162a7ba9c1a8aa80c971.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5554daee97ce6a6db413d4ac2c60a563a949156240e3ec0e45aa5e35a292a896",
+    "layout.json": "e0ba7a2c88a3219228aa966bc60c1cf8e55cdd3b21a951a4cbf4211fe07c6c68",
+    "links.json": "51f25d9254f5100c1800fa55840858963c2b337e0506432d828bf24a4579039a",
+    "record.json": "39f5b33add2263249a48d97db153f0a60c7fc17270418a50a20d3ae35a696167"
+  }
+}
