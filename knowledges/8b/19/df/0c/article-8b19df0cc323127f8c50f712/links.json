@@ -1,9 +1,45 @@
 {
-  "texts": {},
+  "texts": {
+    "a355b761c74b3b0be76f050b395821cc8e032a906a21bac90febaa616f7f11b3": [
+      [
+        56,
+        66,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        69,
+        105,
+        "article-ecd59cc71faaf85b577adf51"
+      ],
+      [
+        226,
+        245,
+        "article-3f46f0e98579479bc1ee15b7"
+      ]
+    ],
+    "a44e088ddfed408d4e76a3480d153db88bf43dcca1b1cd82bcbf110a2e78f480": [
+      [
+        211,
+        227,
+        "article-b38a392d951beed8620ff46d"
+      ],
+      [
+        426,
+        432,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Forêt aléatoire",
+    "proper": false,
     "forms": [
+      "Forêt aléatoire",
+      "forêts aléatoires",
+      "random forest",
+      "forêt d'arbres décisionnels",
+      "forêts d'arbres décisionnels",
       "Forêts aléatoires",
       "Forêt d'arbres décisionnels",
       "Forêts d'arbres décisionnels",
