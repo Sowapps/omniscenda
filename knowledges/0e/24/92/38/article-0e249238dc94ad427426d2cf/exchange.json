@@ -1,0 +1,21 @@
+{
+  "clinical": true,
+  "meaning": "L'immunologie est la discipline de la biologie et de la médecine qui étudie le système immunitaire, son fonctionnement, ses troubles et ses applications.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/disciplines",
+  "alias": "immunologie",
+  "filename": "article-0e249238dc94ad427426d2cf.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "adb145fb9ecb9c5f1a4cd1f464925f19c1445f87f99a07284020d95b23a3e38e",
+    "layout.json": "27bb4f7abbba67e2ccd05bca68c03554286b18841e2d839d3d3e06c28d3f1ce3",
+    "record.json": "96975a16554c4c89ddedee7987e1fdaeb0faee173eebcb4d900bd09ba46a7773"
+  }
+}
