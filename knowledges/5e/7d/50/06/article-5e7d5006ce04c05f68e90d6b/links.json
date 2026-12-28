@@ -1,9 +1,32 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3a0852878177bcc40eae7c897b0afc383d73a23734bd2122ba910e45a265ac05": [
+      [
+        157,
+        164,
+        "article-4e1bc33133ca5d9a87080715"
+      ],
+      [
+        173,
+        181,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ]
+  },
+  "refused": {
+    "3a0852878177bcc40eae7c897b0afc383d73a23734bd2122ba910e45a265ac05": [
+      [
+        173,
+        181,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ]
+  },
   "names": {
     "title": "Causse du Larzac",
+    "proper": true,
     "forms": [
+      "Causse du Larzac",
       "Larzac",
       "plateau du Larzac"
     ]
