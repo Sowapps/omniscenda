@@ -1,0 +1,42 @@
+# Moa géant de l’île du Sud
+
+[Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Espèces disparues](../../../../../navigation/biologie/especes-disparues.md)
+
+Le moa géant de l’île du Sud (Dinornis robustus) est une espèce éteinte de très grand oiseau incapable de voler, qui vivait dans l’île du Sud, en Nouvelle-Zélande. Il appartient à l’ordre des Dinornithiformes, celui des moas, grands herbivores propres à ce pays et parents éloignés de l’émeu d’Australie. Selon le musée national néo-zélandais Te Papa, les femelles pouvaient atteindre 250 kg et pesaient près de trois fois plus que les mâles. Tous les moas ont disparu après l’arrivée des premiers habitants polynésiens, au XIIIe siècle. L’espèce est connue par ses os, par des œufs et par des excréments anciens, qui renseignent sur son alimentation et ses parasites. 〔1, 2, 3, 4, 5〕
+
+## Une branche distincte parmi les moas
+
+Le mot « moa » ne désigne pas un seul oiseau. Le musée Te Papa reconnaît neuf espèces, réparties en trois familles. Le genre Dinornis, celui des moas géants, forme à lui seul l’une d’elles. Il ne compte que deux espèces, séparées par le détroit de Cook : Dinornis novaezealandiae dans l’île du Nord et Dinornis robustus dans l’île du Sud. Les sept autres moas, plus petits, se répartissent entre les deux autres familles. Une étude parue en 2013 dans PLoS ONE rappelle que Dinornis est le deuxième genre à s’être séparé des autres dans l’arbre généalogique des moas, après celui du moa des hautes terres, Megalapteryx. Les genres Pachyornis et Anomalopteryx résultent de séparations plus récentes. Des os et des coquilles de moas vieux de 16 à 19 millions d’années ont aussi été trouvés dans le centre de l’Otago, région de l’île du Sud. D’après Te Papa, aucune espèce de cet âge n’avait encore été décrite et nommée : ces restes ne peuvent donc pas être attribués au moa géant. 〔1, 3, 2〕
+
+## Des femelles bien plus lourdes que les mâles
+
+Le trait le plus frappant des moas géants est l’écart de taille entre les sexes. Les femelles étaient près de trois fois plus lourdes que les mâles. Les 250 kg cités par Te Papa pour l’espèce sont un maximum atteint par des femelles, et non le poids d’un individu ordinaire. Il ne s’agit pas d’une pesée, puisque l’animal est éteint. Une étude de 2012 publiée dans PLoS ONE indique d’ailleurs que certains moas, sans préciser l’espèce, dépassaient 250 kg. Cet écart a longtemps brouillé la classification. Les différences de taille entre les os servaient auparavant à distinguer les espèces, ce qui a créé une grande confusion. La comparaison de l’ADN extrait des os a permis de la lever. Le poids ne dit pas tout de la silhouette. Les données réunies ici ne permettent pas d’indiquer une hauteur fiable pour cette espèce. 〔1, 3〕
+
+## Milieu de vie et alimentation
+
+Des excréments desséchés ou fossilisés, appelés coprolithes, attestent la présence de l’oiseau dans des lieux précis. L’étude parue en 2013 dans PLoS ONE en a examiné 17 attribués à cette espèce grâce à l’ADN ancien. Ils viennent de la vallée de la rivière Dart, dans les montagnes de l’ouest de l’Otago, une zone assez pluvieuse située vers 500 m d’altitude. Ils datent de moins de 3 000 ans avant le présent. Trois autres espèces de moas ont laissé des coprolithes dans la même vallée. Ce site ne représente qu’une partie de l’île et ne suffit pas à décrire toute l’aire de répartition. Le régime alimentaire des moas du genre Dinornis est connu directement par des coprolithes et par le contenu de gésiers, la partie musculeuse de l’estomac, conservé avec des squelettes dans d’anciens bourbiers. L’étude de 2012, qui résume des travaux antérieurs, conclut que des indices montrent chez Dinornis robustus une alimentation mixte : il broutait des arbres et des arbustes, mais aussi des plantes basses. Ce régime semble recouper celui d’autres moas de l’île. Les auteurs jugeaient donc nécessaire de mieux comprendre comment ces espèces se partageaient les ressources. 〔2, 3〕
+
+## Les parasites, témoins de la vie en commun
+
+Les coprolithes conservent aussi des traces de parasites. L’étude de 2013 a porté sur 84 échantillons laissés par quatre espèces, dont le moa géant de l’île du Sud. Le microscope et l’ADN y ont révélé des vers et des organismes unicellulaires de l’appareil digestif. Les auteurs ont trouvé chez Dinornis une diversité de parasites proche de celle des genres Pachyornis et Anomalopteryx. Toutes espèces confondues, 51 % des coprolithes des sites les plus bas contenaient des œufs de vers, contre 17,1 % dans une grotte située vers 1 000 m, où seul le moa des hautes terres était représenté. Les chercheurs expliquent cet écart par une densité probablement plus forte de moas à basse altitude, où plusieurs espèces se côtoyaient. C’est une interprétation : ils signalent que les échantillons de la grotte couvrent aussi une période plus longue, ce qui a pu jouer. 〔2〕
+
+## Des œufs et des os au musée
+
+Le plus grand œuf conservé à Te Papa mesure 240 mm sur 178 mm. Le musée l’attribue au moa géant de l’île du Sud. Il a été trouvé à Kaikoura à la fin des années 1850, mais il avait été pondu des centaines d’années plus tôt, comme tous les œufs de moas découverts. À titre de comparaison, le plus grand œuf d’un oiseau néo-zélandais actuel dans la même collection, celui d’un kiwi, mesure 134 mm sur 83 mm. Un seul œuf ne donne toutefois pas la taille moyenne pour l’espèce. Les os ne se conservent pas tous de la même façon. Les grands os des pattes des moas ont résisté dans des milieux variés, notamment les zones humides et les dunes. Les crânes, plus fragiles, se sont surtout bien conservés dans des grottes, en particulier des gouffres calcaires où ces oiseaux tombaient sans pouvoir ressortir. 〔5, 1〕
+
+## Une disparition rapide liée aux humains
+
+Les moas s’éteignent peu après le peuplement de la Nouvelle-Zélande, au XIIIe siècle. Pour Te Papa, toutes les espèces ont été chassées jusqu’à l’extinction en quelques siècles. Le musée précise que le moa huppé est la seule espèce dont la présence n’est pas encore confirmée dans les amas de déchets laissés par les anciens habitants. Le moa géant de l’île du Sud figure donc parmi celles que l’on y a reconnues. Une autre hypothèse a été avancée. À partir de données génétiques limitées, des chercheurs avaient suggéré que d’immenses populations de moas s’étaient effondrées avant l’arrivée des humains. Une équipe dirigée par Mike Bunce, de l’université Curtin, l’a contestée dans la revue PNAS. Selon le communiqué qui présente ce travail, l’ADN de plus de 250 moas datés au radiocarbone montre des populations génétiquement très stables pendant leurs 5 000 dernières années. L’équipe en conclut que des facteurs humains ont causé l’extinction. L’analyse porte sur quatre espèces, que le communiqué ne nomme pas. Ces travaux décrivent le sort des moas en général. Ils ne permettent pas de fixer une date de disparition propre au moa géant de l’île du Sud. 〔2, 3, 1, 4〕
+
+## Sources
+
+1. Extinct birds of New Zealand – Moa \| Te Papa’s Blog · web-619bfd07f86357a2 · 2026-12-28 · 5946a1461b53370da5db107ec632b3916fb2ed1fc60a173c805199813d1f0cea — https://blog.tepapa.govt.nz/2015/08/26/extinct-birds-of-new-zealand-part-5-moa/
+2. A Megafauna’s Microfauna: Gastrointestinal Parasites of New Zealand’s Extinct Moa (Aves: Dinornithiformes) · PMC3581471 · 2026-12-28 · 16cd997774a0fa85ed3e4838723d5a4740cb609dfdefc5f1eaa9f254973e24de — https://pmc-oa-opendata.s3.amazonaws.com/PMC3581471.1/PMC3581471.1.xml
+3. High-Resolution Coproecology: Using Coprolites to Reconstruct the Habits and Habitats of New Zealand’s Extinct Upland Moa (Megalapteryx didinus) · PMC3386916 · 2026-12-28 · 6c0f7b1573487fd36f5f0fa2d0fb00476b992076c49b3237be87db99201d14c9 — https://pmc-oa-opendata.s3.amazonaws.com/PMC3386916.1/PMC3386916.1.xml
+4. Ancient DNA shows moa were fine until humans arrived \| ScienceDaily · web-b60021dec917e369 · 2026-12-28 · 2a9cee106e2a35ed3dd9721586abd1892a56afdb9d2533e5968c540b5f1baa56 — https://www.sciencedaily.com/releases/2014/03/140319094429.htm
+5. In photos: Giant eggs, tiny eggs, and the eggceptionally rare \| Te Papa’s Blog · web-7f8689da810a1974 · 2026-12-28 · 7b154bd455795a2c287c36a70f08f6c44a4e4af52e62efc7e5f5e89d31af693b — https://blog.tepapa.govt.nz/2017/08/08/in-photos-giant-eggs-tiny-eggs-and-the-eggceptionally-rare/
+
+## Versions et données
+
+- [Fiche structurée (JSON)](record.json)
+- [Historique (JSON)](history.json)
