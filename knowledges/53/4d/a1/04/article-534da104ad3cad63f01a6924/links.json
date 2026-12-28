@@ -1,9 +1,65 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "92b7eaa63e8f67d9df82c1058786984152d1d32d7d9ba9ca4462c86b77ed1b46": [
+      [
+        164,
+        168,
+        "article-fba73214e60ba237adbf99cd"
+      ],
+      [
+        410,
+        420,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ],
+    "74fbb4f1b603930bc337b3bc4ace54038e05a5a914552e704d8ef8bdf5dfbeba": [
+      [
+        740,
+        743,
+        "article-11521fbb3754150c7f2be26d"
+      ],
+      [
+        1249,
+        1257,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "018a7be288683fc942956a4aee68a3ef7490ea57b2465b94ca76526839f9eaba": [
+      [
+        966,
+        976,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "dfe43f03cbeca756ccb1e5b1a46b604467d15000153821532521ef95d5e14669": [
+      [
+        4,
+        24,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ]
+  },
+  "refused": {
+    "018a7be288683fc942956a4aee68a3ef7490ea57b2465b94ca76526839f9eaba": [
+      [
+        1333,
+        1338,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "24e8ff17c68dc8961fce233deae2890b28685bca03afe923bb66ea96d2a2d381": [
+      [
+        258,
+        263,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
   "names": {
     "title": "Rendu côté serveur",
+    "proper": false,
     "forms": [
+      "Rendu côté serveur",
       "SSR",
       "server-side rendering"
     ]
