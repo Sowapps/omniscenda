@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "L'échographie est une technique d'imagerie médicale qui utilise les ultrasons pour visualiser les organes, les tissus mous ou le fœtus.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/histoire-de-la-medecine",
+  "alias": "echographie",
+  "filename": "article-7b3f31b47ccfe9b6fcdb523b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5bf4f1a328e888e97ab73a86fca070efc10f65b0fcf77d5c0cbb7167f405ee18",
+    "layout.json": "b4deb36e603e0bd64cb3209120899c89c311240dd3797ddc79d4df70ae676c88",
+    "links.json": "ab7ede88cbf359dc16f7a2af23c8a31472386434a6c8d48b4083a1dbdaff8027",
+    "record.json": "73d8350d57a0a12822909c236bb2c0f7496591476ac7d528de3239924dc89af0"
+  }
+}

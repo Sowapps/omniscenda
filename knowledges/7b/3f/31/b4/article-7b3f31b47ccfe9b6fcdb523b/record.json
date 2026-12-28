@@ -1,0 +1,183 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-7b3f31b47ccfe9b6fcdb523b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'échographie est une technique d'imagerie médicale qui utilise les ultrasons, des sons inaudibles pour l'être humain, afin de visualiser l'intérieur du corps. Une sonde émet ces ondes et reçoit leur écho, qu'un système informatique transforme en image sur un écran. Connue surtout pour le suivi de la grossesse, elle sert aussi à explorer le cœur, les organes du ventre, les muscles, les articulations et les vaisseaux. Elle peut montrer un organe en mouvement et n'emploie pas de rayonnements ionisants, contrairement à la radiographie. Sa qualité dépend toutefois de la personne qui la réalise et des tissus traversés. Ses usages médicaux se sont développés au cours du XXe siècle, notamment en obstétrique.",
+  "leadRefs": [
+    "source-455b66a5491020dd83da9e74",
+    "source-802c20353cf2e261534f5f92",
+    "source-3d1f1d05b03e00d951d7bc85"
+  ],
+  "policy": {
+    "attribution": "Échographie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l'écho à l'image",
+      "refs": [
+        "source-455b66a5491020dd83da9e74",
+        "source-802c20353cf2e261534f5f92",
+        "source-291a5267f9b3ea10f4d1d111"
+      ],
+      "text": "Le principe rappelle celui du sonar : un appareil envoie un son vers une cible, puis analyse la façon dont il est renvoyé. En échographie, la même sonde, appelée transducteur, produit les ultrasons et capte leur écho. Celui-ci est converti en signaux électriques, puis traité par informatique pour former l'image.\n\nLes tissus ne renvoient pas tous le même écho. Le portail public Santé.fr explique cette différence par leur densité : plus un organe est dense, plus l'écho est important. C'est une présentation simplifiée, destinée au grand public. L'air, lui, conduit mal les ultrasons, d'où l'emploi d'un gel entre la sonde et la peau.\n\nLa finesse de l'image dépend notamment de la fréquence des ultrasons, c'est-à-dire du nombre de vibrations par seconde : plus elle est élevée, plus l'image peut être détaillée. Selon une revue publiée en 2022 dans BME Frontiers, les fréquences courantes en pratique clinique vont de 2 à 15 mégahertz, soit 2 à 15 millions de vibrations par seconde. Le présent article ne précise pas la profondeur que chaque fréquence permet d'explorer.\n\nUne forme particulière, l'échographie Doppler, étudie les vaisseaux et l'écoulement du sang. Elle est utile pour repérer un rétrécissement ou un caillot."
+    },
+    {
+      "heading": "Des détecteurs de défauts à la maternité",
+      "refs": [
+        "source-802c20353cf2e261534f5f92"
+      ],
+      "text": "L'échographie médicale a emprunté une partie de ses outils à l'industrie. Des appareils à ultrasons y servaient à chercher des fissures dans les soudures et les plaques d'acier. Selon l'encyclopédie Embryo Project, l'obstétricien Ian Donald rencontra en 1954 le biologiste John Wild, qui avait déjà visualisé par ultrasons des tissus anormaux du sein. Wild lui suggéra d'utiliser ces détecteurs industriels. Donald en vit un fonctionner dans une usine écossaise en 1955.\n\nÀ Glasgow, il travailla ensuite avec l'ingénieur Thomas Brown et le médecin John MacVicar. En 1957, leur appareil fit apparaître un kyste de l'ovaire chez une femme que l'on croyait atteinte d'un cancer de l'estomac inopérable. L'opération confirma le kyste, qui fut retiré. En juin 1958, les trois hommes publièrent dans la revue The Lancet des images d'un fœtus de quatorze semaines, que l'encyclopédie présente comme les premières du genre.\n\nUn appareil plus maniable, le Diasonograph, suivit en 1963. Toujours selon cette source, les techniques de Donald furent largement adoptées dans la pratique clinique à la fin des années 1970. Ce récit est centré sur un seul pionnier. Il ne retrace pas l'ensemble des recherches menées sur les ultrasons, comme le montre déjà le travail antérieur de Wild."
+    },
+    {
+      "heading": "Le déroulement d'un examen",
+      "refs": [
+        "source-455b66a5491020dd83da9e74"
+      ],
+      "text": "Pendant l'examen décrit par Santé.fr, la personne est allongée ou assise. Un gel est appliqué sur la peau ou la muqueuse, puis le médecin déplace la sonde sur la zone étudiée. Ce mouvement donne plusieurs points de vue et permet de contourner un obstacle qui gênerait l'observation. Le médecin peut demander de changer de position ou de retenir sa respiration.\n\nL'image se construit donc au fil du geste. Des photographies ou de courtes séquences vidéo peuvent être enregistrées. Pour certains organes, comme la prostate, la vessie, les ovaires ou l'utérus, la sonde est parfois introduite dans l'anus ou le vagin. \n\nLa plupart des examens ne demandent pas de préparation particulière. Certaines explorations du ventre se font cependant à jeun ou avec la vessie pleine, selon l'organe étudié."
+    },
+    {
+      "heading": "Les organes explorés",
+      "refs": [
+        "source-455b66a5491020dd83da9e74",
+        "source-3d1f1d05b03e00d951d7bc85"
+      ],
+      "text": "L'échographie du cœur montre les phases du battement et la circulation du sang entre les cavités. Dans le ventre, l'examen porte notamment sur le foie, la rate, le pancréas, la vésicule biliaire, les reins et la vessie. Il peut aussi concerner la prostate, les testicules, les ovaires et l'utérus, ainsi que les muscles, les tendons, les ligaments et les articulations.\n\nChez le nouveau-né prématuré, elle permet d'examiner le cerveau. Une revue publiée en 2025 dans Cureus la juge essentielle pour repérer une hémorragie dans les ventricules cérébraux, les cavités du cerveau, ou une hydrocéphalie, c'est-à-dire une accumulation de liquide dans ces cavités.\n\nL'échographie ne sert pas seulement à observer. Elle peut aussi guider un geste, par exemple la pose d'un cathéter dans un vaisseau ou une ponction lombaire, qui prélève du liquide dans le bas du dos. La revue de 2025 cite une analyse de 2022 portant sur des nourrissons et des nouveau-nés : avec l'échographie, les ponctions lombaires réussissaient plus souvent et provoquaient moins de saignements dus à l'aiguille. Certains essais n'ont toutefois pas trouvé de différence nette du taux global de réussite."
+    },
+    {
+      "heading": "Le suivi de la grossesse",
+      "refs": [
+        "source-455b66a5491020dd83da9e74",
+        "source-4883eee98d760e7f0a682f52"
+      ],
+      "text": "Pendant la grossesse, l'échographie permet de suivre le développement du fœtus et d'observer son environnement : le placenta, le cordon et le liquide amniotique dans lequel il baigne. En France, Santé.fr indique que trois échographies, une par trimestre, font partie de ce suivi.\n\nLa première participe à un dépistage. Dans ses recommandations sur le suivi des femmes enceintes, mises à jour en mai 2016, la Haute Autorité de santé la situe entre 11 semaines d'aménorrhée et 13 semaines d'aménorrhée et 6 jours. Les semaines d'aménorrhée se comptent à partir du début des dernières règles. L'examen mesure alors la clarté nucale, un espace visible à la nuque du fœtus. Cette mesure est associée à un dosage de marqueurs dans le sang de la mère pour dépister des anomalies chromosomiques.\n\nUn dépistage repère une probabilité plus élevée d'anomalie ; il ne constitue pas à lui seul un diagnostic. Le calendrier des deux échographies suivantes relève des recommandations professionnelles et n'est pas détaillé ici."
+    },
+    {
+      "heading": "L'échographie au chevet du patient",
+      "refs": [
+        "source-3d1f1d05b03e00d951d7bc85"
+      ],
+      "text": "L'échographie peut être réalisée directement au lit du malade par l'équipe qui le soigne. Elle aide alors à répondre vite à une question précise. La revue publiée en 2025 dans Cureus décrit cet usage en réanimation pédiatrique et néonatale, par exemple pour évaluer le fonctionnement du cœur ou rechercher du liquide autour des poumons.\n\nElle s'intéresse aussi au pneumothorax, la présence d'air entre le poumon et la paroi du thorax. Pour les pneumothorax dus à un traumatisme et cliniquement significatifs, c'est-à-dire assez sérieux pour compter dans les soins, elle rapporte une sensibilité d'environ 87 % et une spécificité de 100 %, avec de meilleurs résultats que la radiographie du thorax. Ces chiffres concernent des patients blessés dont la revue ne précise pas l'âge à cet endroit ; ils ne décrivent donc pas forcément des enfants en réanimation. La sensibilité est la part des malades que l'examen repère ; la spécificité, la part des personnes non malades chez lesquelles il est bien négatif. À ce niveau de sensibilité, un examen normal n'exclut donc pas toujours la lésion.\n\nCes résultats ne valent ni pour tous les organes ni pour toutes les maladies. Ils proviennent d'une revue narrative, un type de synthèse où le choix des études ne suit pas forcément une méthode systématique."
+    },
+    {
+      "heading": "Les atouts et les limites",
+      "refs": [
+        "source-455b66a5491020dd83da9e74",
+        "source-cc2fadf92585bd0ab24d84bf",
+        "source-3d1f1d05b03e00d951d7bc85"
+      ],
+      "text": "Santé.fr met en avant trois atouts de l'échographie : l'observation des organes en mouvement, une grande sécurité et un coût modeste. Le portail la présente comme la plus sûre des techniques d'imagerie médicale et comme sans danger pour le fœtus. C'est l'appréciation générale d'un service public d'information ; elle ne précise ni la durée ni l'intensité d'exposition aux ultrasons.\n\nLa Haute Autorité de santé est plus prudente. En janvier 2012, le gouvernement l'a saisie au sujet des échographies commerciales, réalisées hors contexte médical pour produire des images souvenirs du fœtus. Dans les conclusions qui ont suivi, elle indique qu'aucune donnée ne confirme ni n'infirme un risque lié à l'exposition aux ultrasons lors d'une échographie fœtale. Cette incertitude a conduit l'Agence nationale de sécurité du médicament à rappeler la nécessité de limiter les durées d'exposition. La Haute Autorité de santé recommande de poursuivre l'évaluation des risques. Cette position n'établit donc ni un danger ni son absence.\n\nPar ailleurs, l'absence de rayonnements ionisants ne garantit pas un résultat exact. La revue de 2025 dans Cureus, consacrée aux soins intensifs de l'enfant et du nouveau-né, souligne que l'échographie des poumons dépend de l'opérateur. Les images des poumons sont aussi moins bonnes en cas d'obésité, car les ultrasons s'affaiblissent en traversant les tissus. L'air présent sous la peau, appelé emphysème sous-cutané, peut même empêcher l'interprétation.\n\nLes gestes guidés par échographie, comme une ponction, dépendent eux aussi de l'opérateur. Selon la même revue, quand l'anatomie du patient est difficile à repérer, une sonde mal maniée, une aiguille mal visualisée ou une structure mal identifiée peut rassurer à tort le soignant."
+    },
+    {
+      "heading": "La formation et les évolutions",
+      "refs": [
+        "source-3d1f1d05b03e00d951d7bc85"
+      ],
+      "text": "Puisque le résultat dépend du geste et de la lecture des images, la formation occupe une place centrale. La revue de 2025 dans Cureus signale, pour la réanimation de l'enfant, des compétences variables, une reconnaissance inégale des qualifications et un manque de formateurs. Elle relève aussi des écarts entre les régions riches et celles qui disposent de peu de moyens.\n\nLes auteurs citent des appareils portables, l'intelligence artificielle et l'échographie à distance parmi les évolutions possibles. Ces outils pourraient élargir l'accès à l'examen et réduire sa dépendance à l'opérateur. En 2025, leur validation chez l'enfant restait limitée. Les auteurs demandaient des études menées dans plusieurs centres, des formations harmonisées et des analyses du rapport entre coût et efficacité."
+    }
+  ],
+  "slug": "article-7b3f31b47ccfe9b6fcdb523b",
+  "sources": [
+    {
+      "edition": "web-47f85bc49aabb0bb · 2026-12-28 · f545fde9abada1ce3a800713f4a0657f593b6f8f4e66fac2d15171348701af69",
+      "id": "source-455b66a5491020dd83da9e74",
+      "locator": "https://www.sante.fr/examens-echographiques-echographie-doppler",
+      "policy": {
+        "attribution": "Examens échographiques (échographie, doppler) | Santé.fr · web-47f85bc49aabb0bb · 2026-12-28 · f545fde9abada1ce3a800713f4a0657f593b6f8f4e66fac2d15171348701af69",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Examens échographiques (échographie, doppler) | Santé.fr · web-47f85bc49aabb0bb · 2026-12-28 · f545fde9abada1ce3a800713f4a0657f593b6f8f4e66fac2d15171348701af69",
+      "url": ""
+    },
+    {
+      "edition": "web-5861c06d5d7db0d2 · 2026-12-28 · da21a582068d056e6febe9b3ef92fc33d19a6b818ac1ca24dde9437735936754",
+      "id": "source-802c20353cf2e261534f5f92",
+      "locator": "https://embryo.asu.edu/pages/ian-donald-1910-1987",
+      "policy": {
+        "attribution": "Ian Donald (1910–1987) | Embryo Project Encyclopedia · web-5861c06d5d7db0d2 · 2026-12-28 · da21a582068d056e6febe9b3ef92fc33d19a6b818ac1ca24dde9437735936754",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ian Donald (1910–1987) | Embryo Project Encyclopedia · web-5861c06d5d7db0d2 · 2026-12-28 · da21a582068d056e6febe9b3ef92fc33d19a6b818ac1ca24dde9437735936754",
+      "url": ""
+    },
+    {
+      "edition": "PMC12742810 · 2026-12-28 · 263609f957bd4574cfb27d8853cd6947894a622a3dd463c4cd65bf82253393e7",
+      "id": "source-3d1f1d05b03e00d951d7bc85",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12742810.1/PMC12742810.1.xml",
+      "policy": {
+        "attribution": "Bringing Imaging to the Bedside: The Growing Impact of Point-of-Care Ultrasound in Pediatric and Neonatal Intensive Care · PMC12742810 · 2026-12-28 · 263609f957bd4574cfb27d8853cd6947894a622a3dd463c4cd65bf82253393e7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bringing Imaging to the Bedside: The Growing Impact of Point-of-Care Ultrasound in Pediatric and Neonatal Intensive Care · PMC12742810 · 2026-12-28 · 263609f957bd4574cfb27d8853cd6947894a622a3dd463c4cd65bf82253393e7",
+      "url": ""
+    },
+    {
+      "edition": "PMC10521713 · 2026-12-28 · 60b989db928ef35cb58337f1ba8688fbac2dd5e372f7a47ce94349b746d958ee",
+      "id": "source-291a5267f9b3ea10f4d1d111",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10521713.1/PMC10521713.1.xml",
+      "policy": {
+        "attribution": "Recent Advancements in Ultrasound Transducer: From Material Strategies to Biomedical Applications · PMC10521713 · 2026-12-28 · 60b989db928ef35cb58337f1ba8688fbac2dd5e372f7a47ce94349b746d958ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Recent Advancements in Ultrasound Transducer: From Material Strategies to Biomedical Applications · PMC10521713 · 2026-12-28 · 60b989db928ef35cb58337f1ba8688fbac2dd5e372f7a47ce94349b746d958ee",
+      "url": ""
+    },
+    {
+      "edition": "web-8532035e746b27b2 · 2026-12-28 · 92fa6c7792c519faf8c6089bc0e06e2409e07f767f81e24b407e6c6fa744b527",
+      "id": "source-4883eee98d760e7f0a682f52",
+      "locator": "https://www.has-sante.fr/jcms/c_547976/",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées · web-8532035e746b27b2 · 2026-12-28 · 92fa6c7792c519faf8c6089bc0e06e2409e07f767f81e24b407e6c6fa744b527",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées · web-8532035e746b27b2 · 2026-12-28 · 92fa6c7792c519faf8c6089bc0e06e2409e07f767f81e24b407e6c6fa744b527",
+      "url": ""
+    },
+    {
+      "edition": "web-78573f8f8b9ebef3 · 2026-12-28 · ea8573f748836ccbece32bec5287264f7cfe384242ac3e831871ea962fd39332",
+      "id": "source-cc2fadf92585bd0ab24d84bf",
+      "locator": "https://www.has-sante.fr/jcms/c_1260057/fr/echographies-foetales-differences-entre-pratiques-medicales-et-commerciales",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Echographies fœtales : différences entre pratiques médicales et commerciales · web-78573f8f8b9ebef3 · 2026-12-28 · ea8573f748836ccbece32bec5287264f7cfe384242ac3e831871ea962fd39332",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Echographies fœtales : différences entre pratiques médicales et commerciales · web-78573f8f8b9ebef3 · 2026-12-28 · ea8573f748836ccbece32bec5287264f7cfe384242ac3e831871ea962fd39332",
+      "url": ""
+    }
+  ],
+  "title": "Échographie",
+  "type": "Article"
+}
