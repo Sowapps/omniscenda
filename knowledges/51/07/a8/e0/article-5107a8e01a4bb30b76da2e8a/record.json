@@ -1,0 +1,262 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-5107a8e01a4bb30b76da2e8a",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le poumon humain est un organe pair logé dans le thorax, de part et d'autre du cœur. Les deux poumons sont les principaux organes de l'appareil respiratoire. L'air inspiré y rejoint de minuscules sacs, les alvéoles, où l'oxygène passe dans le sang tandis que le dioxyde de carbone en sort. Cet échange se fait à travers une paroi de moins de 1 µm d'épaisseur moyenne, dont la surface est estimée entre 120 et 140 m². Les poumons commencent à se former chez l'embryon et de nouvelles alvéoles apparaissent encore après la naissance. Ils peuvent être atteints par des infections, des maladies chroniques des bronches ou des cancers. Selon l'Organisation mondiale de la santé (OMS), la pneumonie, une infection des poumons, est la première cause infectieuse de décès chez l'enfant dans le monde ; elle a tué 740 180 enfants de moins de 5 ans en 2019. Toujours selon l'OMS, le cancer du poumon était en 2022 la première cause de mort par cancer.",
+  "leadRefs": [
+    "source-f493d1a4a5d8329cdf40dc6e",
+    "source-1b48f7c0125d1c93dd9f33f5",
+    "source-67562b2a214251e2d7f14b0a",
+    "source-7393ab188fa2ed5f19ed88ed",
+    "source-34fc13c056096b60efc39f77",
+    "source-e6c9e431fdabcb208cab84c5"
+  ],
+  "policy": {
+    "attribution": "Poumon humain",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Situation et forme générale",
+      "refs": [
+        "source-f493d1a4a5d8329cdf40dc6e",
+        "source-1b48f7c0125d1c93dd9f33f5"
+      ],
+      "text": "Les poumons occupent la cavité thoracique, un de chaque côté du cœur. Ils ne sont pas symétriques. Le poumon droit est divisé en trois lobes, le gauche en deux. Le poumon gauche est aussi un peu plus petit, car le cœur prend une partie de la place de ce côté.\n\nChaque poumon est entouré par la plèvre, une membrane à deux feuillets. Entre ces feuillets se trouve la cavité pleurale, qui contient un liquide lubrifiant. Celui-ci réduit les frottements pendant la respiration.\n\nLe poumon est surtout rempli d'air. Selon une revue scientifique parue dans Frontiers in Physiology, l'air représente plus de 80 % de son volume à la fin de l'inspiration. Le sang contenu dans ses vaisseaux compte pour environ 10 %, et les tissus pour les 10 % restants. La plus grande part du tissu conjonctif, qui sert de charpente, entoure les conduits aériens et les vaisseaux ou se trouve dans la plèvre et les cloisons qui lui sont reliées. La description donnée ici s'arrête aux lobes et ne détaille pas leurs subdivisions internes."
+    },
+    {
+      "heading": "Des bronches aux alvéoles",
+      "refs": [
+        "source-f493d1a4a5d8329cdf40dc6e",
+        "source-67562b2a214251e2d7f14b0a",
+        "source-1b48f7c0125d1c93dd9f33f5"
+      ],
+      "text": "L'air entre par le nez ou la bouche, qui le réchauffent et l'humidifient. Il passe ensuite par le larynx, puis par la trachée, avant de gagner les bronches. Des anneaux de cartilage aident ces conduits à rester ouverts. Dans les poumons, les bronches se ramifient en milliers de tubes plus fins, les bronchioles, qui aboutissent à des grappes d'alvéoles.\n\nCet arbre se divise en moyenne 23 fois chez l'être humain avant d'atteindre les espaces alvéolaires. En raison de la forme du poumon, le nombre de divisions observé va de 18 à 30 selon les trajets. À chaque division, le nombre de conduits double. La section totale offerte à l'air augmente donc fortement et l'écoulement ralentit beaucoup vers la périphérie.\n\nLes alvéoles sont élastiques et changent facilement de taille et de forme. Leur face interne est tapissée de surfactant, une substance qui facilite le gonflement des poumons à l'inspiration et les empêche de s'affaisser à l'expiration."
+    },
+    {
+      "heading": "Échanges entre l'air et le sang",
+      "refs": [
+        "source-34fc13c056096b60efc39f77",
+        "source-f493d1a4a5d8329cdf40dc6e",
+        "source-1b48f7c0125d1c93dd9f33f5"
+      ],
+      "text": "À l'inspiration, le thorax s'agrandit et l'air gagne les alvéoles. Le rôle des muscles et du système nerveux dans ce mouvement n'est pas détaillé ici.\n\nL'artère pulmonaire et ses branches conduisent aux poumons un sang pauvre en oxygène et riche en dioxyde de carbone. Ce sang parcourt les capillaires, de très petits vaisseaux qui forment un réseau autour des alvéoles. L'oxygène passe de l'air vers le sang, et le dioxyde de carbone suit le chemin inverse. L'appareil circulatoire distribue ensuite l'oxygène au reste du corps.\n\nDeux propriétés de la barrière entre l'air et le sang favorisent ces échanges : elle est très étendue et très mince. La revue de Frontiers in Physiology lui attribue chez l'être humain une surface de 120 à 140 m² et une épaisseur moyenne inférieure à 1 µm.\n\nL'air ne progresse pas partout de la même manière. Jusqu'aux dernières bronchioles purement conductrices, il est transporté par un courant. Plus loin, dans les territoires où ont lieu les échanges, la diffusion prend peu à peu le relais : les molécules de gaz se dispersent alors d'elles-mêmes. Lorsque la respiration devient plus ample, par exemple à l'effort, ce relais se fait plus en profondeur.\n\nLa façon exacte dont les parois des alvéoles s'adaptent à chaque respiration n'est pas entièrement établie. Elles pourraient se déplier, s'étirer ou changer de forme. Des plis ont été observés au microscope électronique chez des souris et des rats sains. Chez l'être humain, la même revue fait état d'indices indirects, et précise que ces mouvements ne peuvent pas encore être vus en temps réel."
+    },
+    {
+      "heading": "Formation et croissance",
+      "refs": [
+        "source-67562b2a214251e2d7f14b0a"
+      ],
+      "text": "Une synthèse publiée en 2017 dans Cell and Tissue Research décrit le développement du poumon en étapes qui se chevauchent. Leurs limites sont donc approximatives. Les âges avant la naissance sont comptés à partir de la conception.\n\nLes ébauches des deux poumons, les grandes voies aériennes et la plèvre se forment entre 4 et 7 semaines. Chaque ébauche naît d'un bourgeon de l'intestin antérieur, la partie haute du tube digestif de l'embryon. L'arbre bronchique se ramifie surtout de 5 à 17 semaines. De 16 à 26 semaines apparaissent les conduits les plus fins, la première barrière entre l'air et le sang et le surfactant. Vers la fin de cette période, de premiers échanges gazeux peuvent devenir possibles, ce qui rend envisageable la survie d'enfants nés prématurément. De 24 à 38 semaines, les futurs espaces aériens s'agrandissent.\n\nLes alvéoles se forment ensuite par cloisonnement des espaces existants. Selon cette synthèse, ce processus crée neuf dixièmes de la surface d'échange. Une première phase va d'environ 36 semaines de développement à l'âge de 3 ans. Une seconde s'étend de 2 ans jusqu'au début de l'âge adulte, vers 17 à 21 ans. L'auteur souligne toutefois que la fin de la formation des alvéoles reste incertaine chez l'être humain. Il estime que la capacité d'en former persiste toute la vie, ce qui importerait pour la régénération du poumon."
+    },
+    {
+      "heading": "Micro-organismes du poumon sain",
+      "refs": [
+        "source-8289263ae8fb6e4d1d59b1dd"
+      ],
+      "text": "Les voies respiratoires profondes ont longtemps été considérées comme stériles, en partie parce que les microbes peu abondants étaient difficiles à détecter. Une revue publiée en 2025 dans Microbial Genomics rapporte que le séquençage de l'ADN a révélé dans les poumons sains une population microbienne peu dense mais variée. On y trouve de l'ADN de bactéries, de champignons, d'archées, qui sont des microbes sans noyau distincts des bactéries, et de virus.\n\nCette population se renouvelle sans cesse, car des microbes entrent dans les voies aériennes et en sont éliminés. Des bactéries courantes dans la bouche, comme Streptococcus, Veillonella et Prevotella, semblent dominer, mais la composition diffère nettement d'une personne à l'autre.\n\nL'ADN détecté ne prouve pas à lui seul que les microbes sont vivants. Selon la revue, des travaux combinant plusieurs méthodes indiquent qu'une partie de cette communauté est active. Son rôle précis reste mal connu. Des recherches suggèrent une influence sur les défenses immunitaires et une association entre son déséquilibre et le cancer du poumon. Une association ne suffit pas à établir une cause."
+    },
+    {
+      "heading": "Principales atteintes et leurs signes",
+      "refs": [
+        "source-34fc13c056096b60efc39f77",
+        "source-e6c9e431fdabcb208cab84c5",
+        "source-7393ab188fa2ed5f19ed88ed",
+        "source-be8757ec2e59a3d48f471de3",
+        "source-cc4ef51ae95edb352558e89b"
+      ],
+      "text": "Les maladies du poumon n'ont pas toutes le même mécanisme. La pneumonie, la bronchopneumopathie chronique obstructive (BPCO) et le cancer en donnent trois exemples importants. La liste est bien plus longue : elle comprend aussi l'asthme, la tuberculose, la fibrose, qui est une cicatrisation du tissu, et des maladies de la plèvre ou des vaisseaux pulmonaires.\n\nLa pneumonie est une infection aiguë. Des virus, des bactéries ou des champignons peuvent la provoquer. Les alvéoles se remplissent de pus et de liquide, ce qui rend la respiration douloureuse et limite l'apport d'oxygène. Selon la fiche de l'OMS, qui donne des chiffres de 2019, chez un enfant de moins de 5 ans qui présente une toux, une respiration difficile ou les deux à la fois, avec ou sans fièvre, le diagnostic repose sur une respiration rapide ou sur un creusement du bas du thorax à l'inspiration. L'OMS attribue à la pneumonie la mort de 740 180 enfants de moins de 5 ans en 2019, soit 14 % des décès de cette tranche d'âge dans le monde.\n\nLa BPCO rétrécit les voies aériennes. Des parties du poumon peuvent être détruites, du mucus peut encombrer les conduits et leur paroi peut s'enflammer et gonfler. Selon l'OMS, le tabac et la pollution de l'air en sont les causes les plus courantes. Les signes les plus fréquents sont la difficulté à respirer, une toux chronique, parfois avec des crachats, et la fatigue. Ils apparaissent en général à partir du milieu de la vie et peuvent s'aggraver brusquement lors de poussées.\n\nLe cancer du poumon correspond à une multiplication incontrôlée de cellules anormales. Fumer du tabac en est le premier facteur de risque, mais il en existe d'autres importants. L'OMS estime que le cancer du poumon, toutes causes confondues, a entraîné 1,8 million de décès en 2022 pour 2,5 millions de cas, ce qui en faisait la première cause de mort par cancer. Les signes précoces peuvent être discrets ou pris pour un trouble respiratoire banal, ce qui retarde le diagnostic. Ces signes existent, mais ils ne sont pas énumérés ici : cette description ne suffit donc pas à les reconnaître."
+    },
+    {
+      "heading": "Examens du poumon",
+      "refs": [
+        "source-e6c9e431fdabcb208cab84c5",
+        "source-be8757ec2e59a3d48f471de3",
+        "source-7393ab188fa2ed5f19ed88ed",
+        "source-5e37f6fc43dda536b11a3cd0"
+      ],
+      "text": "Les examens répondent à des questions différentes. Les tests fonctionnels évaluent le travail des poumons. La spirométrie est un test de souffle ; selon la fiche de l'OMS sur la BPCO, dont l'année de publication n'est pas établie ici, elle confirme le diagnostic chez une personne qui présente les signes de cette maladie. L'organisation note que ce test manque souvent dans les pays à revenu faible ou intermédiaire, où la maladie peut donc passer inaperçue.\n\nL'institut américain du cœur, du poumon et du sang (NHLBI) décrit d'autres mesures. Celle des volumes pulmonaires indique combien d'air les poumons peuvent contenir. Celle de la capacité de diffusion évalue le passage de l'oxygène de l'air vers le sang. L'oxymétrie de pouls estime le taux d'oxygène du sang au moyen d'un capteur posé sur la peau, souvent au doigt.\n\nL'imagerie montre la structure. La radiographie du thorax est rapide et peut aider à reconnaître une pneumonie, un cancer ou une fibrose. Le scanner produit des coupes détaillées, qui peuvent être assemblées en images à trois dimensions. L'imagerie par résonance magnétique peut éclairer les résultats de ces deux examens.\n\nPour un cancer, l'OMS cite aussi la bronchoscopie, qui permet d'examiner l'intérieur des bronches, l'analyse d'un fragment de tissu et la recherche d'anomalies génétiques susceptibles d'orienter le traitement. Dans sa fiche sur le cancer du poumon, dont la version française mentionne une résolution de 2025, elle indique que, dans les systèmes de santé bien dotés, un dépistage peut être envisagé pour des groupes à haut risque bien définis, en particulier les gros fumeurs actuels ou anciens. Les critères précis relèvent de recommandations professionnelles."
+    },
+    {
+      "heading": "Soins et évolution des maladies",
+      "refs": [
+        "source-34fc13c056096b60efc39f77",
+        "source-e6c9e431fdabcb208cab84c5",
+        "source-7393ab188fa2ed5f19ed88ed",
+        "source-5e37f6fc43dda536b11a3cd0"
+      ],
+      "text": "Le traitement dépend de la maladie, de sa gravité et de l'état de la personne. Les principes résumés ici sont ceux de trois fiches d'information de l'OMS, dont l'année de publication n'est pas établie ici. Celle sur la pneumonie donne des chiffres de 2019 et la version française de celle sur le cancer du poumon mentionne une résolution de 2025 ; aucun repère de ce type n'est disponible ici pour la BPCO.\n\nPour la pneumonie de l'enfant, la fiche prévoit des antibiotiques, le plus souvent par la bouche. Elle ne recommande l'hospitalisation que pour les formes sévères. La maladie peut aussi être due à des virus ou à des champignons, et ce résumé ne précise pas la prise en charge propre à chaque cause. La vaccination contre plusieurs microbes, dont le pneumocoque et le virus de la rougeole, est présentée comme le moyen de prévention le plus efficace chez l'enfant.\n\nLa BPCO ne se guérit pas, mais ses symptômes peuvent s'atténuer. Les médicaments inhalés qui ouvrent les voies aériennes et réduisent leur gonflement sont le traitement principal. L'oxygène et la réadaptation respiratoire font aussi partie des possibilités. Quand la maladie progresse, l'essoufflement gêne souvent les activités quotidiennes. L'OMS cite l'absence d'exposition au tabac et à la pollution de l'air parmi les facteurs d'amélioration.\n\nPour le cancer, le choix tient compte du type de tumeur, de son étendue, de ses caractéristiques moléculaires et de la santé du patient. Lorsque la tumeur est limitée au poumon, le traitement principal est son ablation chirurgicale. La radiothérapie peut la remplacer si l'opération n'est pas réalisable. Quand la maladie s'est propagée à distance, les traitements visent surtout à prolonger la vie, à soulager les symptômes et à améliorer la qualité de vie. Ils comprennent la chimiothérapie, des thérapies ciblant certaines anomalies de la tumeur et l'immunothérapie, qui mobilise les défenses de l'organisme."
+    },
+    {
+      "heading": "Découverte de la circulation pulmonaire",
+      "refs": [
+        "source-cc4ef51ae95edb352558e89b"
+      ],
+      "text": "Comprendre le poumon a supposé de comprendre comment le sang le traverse. Une revue publiée en 2021 dans Diagnostics retrace cette histoire.\n\nLe médecin antique Galien, puis le savant Avicenne, admettaient que le sang passait d'un côté du cœur à l'autre par des pores de la cloison qui les sépare. Le savant syrien Ibn al-Nafis rejeta cette idée, car ces pores n'existent pas. La revue date son manuscrit de 1232, soit plus de 300 ans avant les premières propositions européennes d'un passage du sang par les poumons. Le texte fut remarqué vers 1930 par un jeune médecin égyptien dans une bibliothèque de Berlin.\n\nDans l'Europe de la Renaissance, Michel Servet et l'anatomiste italien Realdo Colombo proposèrent des idées très proches l'une de l'autre. On ignore si l'un a inspiré l'autre. Un auteur cité par la revue, West, a aussi envisagé que des savants européens aient connu l'œuvre d'Ibn al-Nafis, ce qui demeure une hypothèse.\n\nEn 1628, William Harvey publia ses arguments en faveur d'une circulation du sang. Il supposait l'existence de vaisseaux microscopiques entre l'artère et les veines du poumon, sans pouvoir les montrer. Malpighi les découvrit ensuite grâce au microscope, et Harvey ne vécut pas assez longtemps pour l'apprendre."
+    }
+  ],
+  "slug": "article-5107a8e01a4bb30b76da2e8a",
+  "sources": [
+    {
+      "edition": "web-5fb464c452257f1d · 2026-12-28 · 76f2b4985587e6e92ca5379308ef07572ef62ae856a9b8eff68cff113cb17965",
+      "id": "source-f493d1a4a5d8329cdf40dc6e",
+      "locator": "https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
+      "policy": {
+        "attribution": "How the Lungs Work - The Respiratory System | NHLBI, NIH · web-5fb464c452257f1d · 2026-12-28 · 76f2b4985587e6e92ca5379308ef07572ef62ae856a9b8eff68cff113cb17965",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How the Lungs Work - The Respiratory System | NHLBI, NIH · web-5fb464c452257f1d · 2026-12-28 · 76f2b4985587e6e92ca5379308ef07572ef62ae856a9b8eff68cff113cb17965",
+      "url": ""
+    },
+    {
+      "edition": "web-6c86ace8615e2cb9 · 2026-12-28 · b8f41f3c3854e096d0006adc9ab1250f766dfaaa14ba04b24fb47e55f09a0843",
+      "id": "source-1b48f7c0125d1c93dd9f33f5",
+      "locator": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1142221/full",
+      "policy": {
+        "attribution": "Frontiers | Acinar micromechanics in health and lung injury: what we have learned from quantitative morphology · web-6c86ace8615e2cb9 · 2026-12-28 · b8f41f3c3854e096d0006adc9ab1250f766dfaaa14ba04b24fb47e55f09a0843",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Frontiers | Acinar micromechanics in health and lung injury: what we have learned from quantitative morphology · web-6c86ace8615e2cb9 · 2026-12-28 · b8f41f3c3854e096d0006adc9ab1250f766dfaaa14ba04b24fb47e55f09a0843",
+      "url": ""
+    },
+    {
+      "edition": "PMC5320013 · 2026-12-28 · e0a5fe79f5cde452c2dbad804b73268f5e7a6404ff9832e371e6e1d36b3dd65a",
+      "id": "source-67562b2a214251e2d7f14b0a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5320013.1/PMC5320013.1.xml",
+      "policy": {
+        "attribution": "Development of the lung · PMC5320013 · 2026-12-28 · e0a5fe79f5cde452c2dbad804b73268f5e7a6404ff9832e371e6e1d36b3dd65a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Development of the lung · PMC5320013 · 2026-12-28 · e0a5fe79f5cde452c2dbad804b73268f5e7a6404ff9832e371e6e1d36b3dd65a",
+      "url": ""
+    },
+    {
+      "edition": "web-8aa22ebaec0fa111 · 2026-12-28 · d2c2b4bc5f5a248ce6dfdb4fe482581bb16ba10a61d39f727ea86cec95a0e87e",
+      "id": "source-7393ab188fa2ed5f19ed88ed",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/lung-cancer",
+      "policy": {
+        "attribution": "Lung cancer · web-8aa22ebaec0fa111 · 2026-12-28 · d2c2b4bc5f5a248ce6dfdb4fe482581bb16ba10a61d39f727ea86cec95a0e87e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lung cancer · web-8aa22ebaec0fa111 · 2026-12-28 · d2c2b4bc5f5a248ce6dfdb4fe482581bb16ba10a61d39f727ea86cec95a0e87e",
+      "url": ""
+    },
+    {
+      "edition": "web-a7ea6a9e2d35bbae · 2026-12-28 · 925ecc8e0e85936389f2f13fab1f4826c59853bf38d35f318edf45bf55d74f67",
+      "id": "source-34fc13c056096b60efc39f77",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/pneumonia",
+      "policy": {
+        "attribution": "Pneumonia in children · web-a7ea6a9e2d35bbae · 2026-12-28 · 925ecc8e0e85936389f2f13fab1f4826c59853bf38d35f318edf45bf55d74f67",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pneumonia in children · web-a7ea6a9e2d35bbae · 2026-12-28 · 925ecc8e0e85936389f2f13fab1f4826c59853bf38d35f318edf45bf55d74f67",
+      "url": ""
+    },
+    {
+      "edition": "web-59fd8f63a37da5a1 · 2026-12-28 · 710aad8a08afb88e24fc6747414e2e526a49d371b0694df5e784c5a5772be803",
+      "id": "source-e6c9e431fdabcb208cab84c5",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+      "policy": {
+        "attribution": "Chronic obstructive pulmonary disease (COPD) · web-59fd8f63a37da5a1 · 2026-12-28 · 710aad8a08afb88e24fc6747414e2e526a49d371b0694df5e784c5a5772be803",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chronic obstructive pulmonary disease (COPD) · web-59fd8f63a37da5a1 · 2026-12-28 · 710aad8a08afb88e24fc6747414e2e526a49d371b0694df5e784c5a5772be803",
+      "url": ""
+    },
+    {
+      "edition": "PMC12503387 · 2026-12-28 · 79a0854f121ce3342c275614b767457ae9bee9cac9a0072aaa47c6531f52dc2c",
+      "id": "source-8289263ae8fb6e4d1d59b1dd",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12503387.1/PMC12503387.1.xml",
+      "policy": {
+        "attribution": "Lung microbiome dynamics in health and lung cancer · PMC12503387 · 2026-12-28 · 79a0854f121ce3342c275614b767457ae9bee9cac9a0072aaa47c6531f52dc2c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lung microbiome dynamics in health and lung cancer · PMC12503387 · 2026-12-28 · 79a0854f121ce3342c275614b767457ae9bee9cac9a0072aaa47c6531f52dc2c",
+      "url": ""
+    },
+    {
+      "edition": "web-9918bc972637626c · 2026-12-28 · b9a6b171a51b42ac6f0cc1e63ec1b0dfa8466f797058db312746fc86960ccd9d",
+      "id": "source-be8757ec2e59a3d48f471de3",
+      "locator": "https://www.nhlbi.nih.gov/health/lung-tests",
+      "policy": {
+        "attribution": "Tests for Lung Disease - Tests for Lung Disease | NHLBI, NIH · web-9918bc972637626c · 2026-12-28 · b9a6b171a51b42ac6f0cc1e63ec1b0dfa8466f797058db312746fc86960ccd9d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tests for Lung Disease - Tests for Lung Disease | NHLBI, NIH · web-9918bc972637626c · 2026-12-28 · b9a6b171a51b42ac6f0cc1e63ec1b0dfa8466f797058db312746fc86960ccd9d",
+      "url": ""
+    },
+    {
+      "edition": "PMC7926369 · 2026-12-28 · e550c167c7cdeddd65715a44186af16b74e8ae6d590a047feb1b3537d3ec1389",
+      "id": "source-cc4ef51ae95edb352558e89b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7926369.1/PMC7926369.1.xml",
+      "policy": {
+        "attribution": "Milestones in Understanding Pulmonary Circulation: From Antiquity to Heart-Lung Machine · PMC7926369 · 2026-12-28 · e550c167c7cdeddd65715a44186af16b74e8ae6d590a047feb1b3537d3ec1389",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Milestones in Understanding Pulmonary Circulation: From Antiquity to Heart-Lung Machine · PMC7926369 · 2026-12-28 · e550c167c7cdeddd65715a44186af16b74e8ae6d590a047feb1b3537d3ec1389",
+      "url": ""
+    },
+    {
+      "edition": "web-b96ec768928a8ad2 · 2026-12-28 · 58d483bd35f51f794c8940d9a0a0d95fad38bab52f32d4641dd2eaf5bb6f3f41",
+      "id": "source-5e37f6fc43dda536b11a3cd0",
+      "locator": "https://www.who.int/fr/news-room/fact-sheets/detail/lung-cancer",
+      "policy": {
+        "attribution": "Cancer du poumon · web-b96ec768928a8ad2 · 2026-12-28 · 58d483bd35f51f794c8940d9a0a0d95fad38bab52f32d4641dd2eaf5bb6f3f41",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cancer du poumon · web-b96ec768928a8ad2 · 2026-12-28 · 58d483bd35f51f794c8940d9a0a0d95fad38bab52f32d4641dd2eaf5bb6f3f41",
+      "url": ""
+    }
+  ],
+  "title": "Poumon humain",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Organe pair de l'appareil respiratoire humain, étudié en anatomie, situé dans le thorax et assurant les échanges gazeux entre l'air et le sang.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/anatomie",
+  "alias": "poumon-humain",
+  "filename": "article-5107a8e01a4bb30b76da2e8a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2fff28e92fe21cb966aa152da7dc938f67457a7e9643c936b6c5c78f8460419f",
+    "layout.json": "4be0e4b229d19d6ecb4543dcd1d502eedb8dc290d71ce40578fdbfd7d1222bb8",
+    "links.json": "9a364fd7cf2481f398f38fce4f5b7ea6eea4fea5bf0c1281eb8d32fd3b6d1109",
+    "record.json": "b09fd497d29c4efa1e96827fff318a799856b27c527fdc17c4f313805cdbe238"
+  }
+}
