@@ -1,9 +1,68 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "1b83578c6e494c7780d69166fe078cc06d8ad7afbd50c0a675abfcc524c29f86": [
+      [
+        167,
+        175,
+        "article-15b732b164b68c8b7a2f6254"
+      ],
+      [
+        182,
+        192,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "c40bb3923b13a8ff990a30d6bcc1d2c52df6bd1416140cb657357ef37468857a": [
+      [
+        977,
+        983,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "0abf3c7ae8dd72686ce519787782f5f33c4b98e63d3c588b590a84b72c711991": [
+      [
+        65,
+        75,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "4e73044ec4e0a54623192a764282a1c41068fb2853584335551d19695b0dfca5": [
+      [
+        181,
+        192,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "c5040de1b9a69955d9f8f602812d50adb83cb871f04cbbaad30e768ba705b45f": [
+      [
+        1157,
+        1176,
+        "article-894539f766a1995c4800d222"
+      ]
+    ]
+  },
+  "refused": {
+    "a7d6b41f086c4a1e3d4fbce0e90525875ee7c39e8b53ddf754956ee3e88f18c6": [
+      [
+        354,
+        361,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "50ee8d78f422f636e1dc861b7e809dc1ea1b697eca6fbbda48f2606c2e9d6c07": [
+      [
+        161,
+        167,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ]
+  },
   "names": {
     "title": "Pois chiche",
+    "proper": false,
     "forms": [
+      "Pois chiche",
+      "pois chiches",
       "Cicer arietinum"
     ]
   }
