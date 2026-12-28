@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Indicateur épidémiologique mesurant la proportion de décès parmi les personnes atteintes d'une maladie ou d'une affection donnée, pendant une période déterminée.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/indicateurs",
+  "alias": "taux-de-letalite",
+  "filename": "article-6d37bf7cff9ef43e8b973cc5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3872ae4ddd04228afdd973d9632c2f77693104e4f473331efe31ef383af7d983",
+    "layout.json": "a7771068bf8642627c3f4593997153c8fcf4fe6bb87417ecf0672f6d0c8aa1c2",
+    "links.json": "0f9c2254f0be658dec3248160d5ddfa15699f0e0818079344a6cc5c6e1a40e6b",
+    "record.json": "88c95618db42f4ce33df0fd4b45160b68ff51905c9b19e95039d3cbc55b763d2"
+  }
+}

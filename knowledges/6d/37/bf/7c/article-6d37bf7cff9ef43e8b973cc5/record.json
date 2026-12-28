@@ -1,0 +1,221 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6d37bf7cff9ef43e8b973cc5",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le taux de létalité est un indicateur épidémiologique qui mesure la proportion de personnes atteintes d'une maladie ou d'une affection donnée qui en meurent, pendant une période déterminée. Il s'exprime habituellement en pourcentage et sert d'indice de gravité. Il ne doit pas être confondu avec le taux de mortalité, qui rapporte les décès à l'ensemble d'une population, malade ou non. Sa valeur n'est pas une constante attachée à la maladie : elle dépend notamment de la manière dont les cas et les décès sont définis, recherchés et comptés, du moment du calcul et des soins reçus par les malades.",
+  "leadRefs": [
+    "source-6a0430173cc8e91122d068fd",
+    "source-122c160d34f05102f26a8b4f",
+    "source-e9480d3cb2678f641893a0ce",
+    "source-f665ac24a54855849621fb01",
+    "source-140d3e72d2111dc90a737ff8"
+  ],
+  "policy": {
+    "attribution": "Taux de létalité",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Définition et mode de calcul",
+      "refs": [
+        "source-6a0430173cc8e91122d068fd",
+        "source-122c160d34f05102f26a8b4f"
+      ],
+      "text": "Le calcul est une division. Au numérateur figurent les décès dus à la maladie étudiée, au dénominateur les personnes qui en sont atteintes. Le glossaire d'épidémiologie des Centres pour le contrôle et la prévention des maladies des États-Unis (CDC) précise que les décès comptés doivent être survenus parmi ces mêmes personnes et avoir cette maladie pour cause : un malade mort d'autre chose n'entre donc pas, en principe, dans le numérateur.\n\nLa période a son importance. L'Office québécois de la langue française définit le taux à partir des décès et des malades d'une même période. Il signale un paradoxe : pour une maladie à évolution lente, les décès d'une période peuvent dépasser le nombre de nouveaux cas apparus pendant celle-ci, car les personnes qui meurent sont parfois tombées malades des années plus tôt. Diviser les décès d'une période par ses seuls nouveaux cas ne donne alors plus la part des malades qui meurent."
+    },
+    {
+      "heading": "Un « taux » au sens large",
+      "refs": [
+        "source-6a0430173cc8e91122d068fd",
+        "source-f665ac24a54855849621fb01",
+        "source-60a9dfbd0d2e2bacf8eb5e2d",
+        "source-122c160d34f05102f26a8b4f"
+      ],
+      "text": "En épidémiologie, un taux au sens strict exprime la fréquence d'un événement dans une population par unité de temps. Le glossaire des CDC classe la létalité parmi les proportions que l'on appelle « taux » par commodité. Dans une note publiée au début de la pandémie de Covid-19, l'Organisation mondiale de la santé (OMS) juge elle aussi l'expression inexacte à strictement parler, puisque la mesure ne contient pas de composante temporelle, tout en reconnaissant qu'elle est la plus courante.\n\nPlusieurs termes coexistent donc en anglais. L'OMS retient dans cette note case fatality ratio, ou rapport de létalité. D'autres auteurs parlent de case-fatality risk, ou risque de létalité, comme ceux d'un article de 2015 paru dans PLoS Neglected Tropical Diseases, qui le définissent comme la probabilité qu'un cas meure de l'infection. Le sigle anglais CFR peut désigner toutes ces variantes.\n\nEn français, « létalité » vient du latin letum, la mort. La graphie « léthalité », avec un h, s'explique par l'influence de l'anglais, selon l'Office québécois de la langue française."
+    },
+    {
+      "heading": "Létalité et mortalité",
+      "refs": [
+        "source-e9480d3cb2678f641893a0ce",
+        "source-6a0430173cc8e91122d068fd",
+        "source-122c160d34f05102f26a8b4f",
+        "source-d65a84f23c40ca8c153f53da"
+      ],
+      "text": "Les deux notions diffèrent par leur dénominateur. La létalité se rapporte aux malades, la mortalité à toute la population. Une maladie rare mais souvent mortelle peut ainsi avoir une létalité élevée et peser peu dans la mortalité d'un pays. À l'inverse, une maladie rarement mortelle mais très répandue peut causer de nombreux décès.\n\nDes chiffres de la pandémie de Covid-19, donnés par une chronique de La Revue du praticien, montrent que les deux indicateurs peuvent classer deux pays en sens opposé. À la mi-juin 2020, la France comptait 28 940 morts pour 151 325 cas confirmés, soit une létalité apparente de 19 % et une mortalité de 432 décès par million d'habitants. La Belgique comptait 9 505 morts pour 58 615 cas déclarés, soit une létalité apparente plus basse, de 16 %, mais une mortalité plus forte, de 833 par million. L'auteur appelle à la prudence, car les deux pays ne recensaient pas les cas et les décès de la même façon. Ces écarts ne prouvent donc pas que la maladie était plus dangereuse dans l'un que dans l'autre.\n\nUne troisième mesure prête à confusion : la mortalité proportionnelle, c'est-à-dire la part d'une cause dans l'ensemble des décès. Son dénominateur est le total des morts, et non les malades ni la population."
+    },
+    {
+      "heading": "Cas repérés et personnes infectées",
+      "refs": [
+        "source-f665ac24a54855849621fb01"
+      ],
+      "text": "Pour une maladie infectieuse, tout dépend de ce que l'on appelle un cas. L'OMS distingue deux mesures. La létalité des cas rapporte les décès aux cas repérés et confirmés. La létalité des infections, désignée par le sigle anglais IFR, les rapporte à toutes les personnes infectées, y compris celles qui n'ont aucun symptôme ou qui n'ont jamais été diagnostiquées. Selon l'OMS, c'est la seconde qui peut décrire la gravité réelle d'une maladie, mais elle suppose de connaître le nombre total d'infections et de décès.\n\nPour l'approcher, on peut rechercher dans le sang d'un échantillon représentatif de la population des traces d'une exposition au microbe. Ces enquêtes, dites sérologiques, demandent du temps et des moyens. Au début de la pandémie de Covid-19, certaines suggéraient qu'une part importante des infections échappait au recensement. Les estimations de la létalité des infections convergeaient alors, d'après l'OMS, vers 0,5 à 1 % environ. À la même époque, la létalité des cas calculée selon les pays allait de moins de 0,1 % à plus de 25 %. Ces valeurs décrivent les connaissances de ce moment, et non la gravité de la maladie par la suite."
+    },
+    {
+      "heading": "Les sources d'erreur pendant une épidémie",
+      "refs": [
+        "source-60a9dfbd0d2e2bacf8eb5e2d",
+        "source-f665ac24a54855849621fb01",
+        "source-e9480d3cb2678f641893a0ce"
+      ],
+      "text": "L'article de 2015 de PLoS Neglected Tropical Diseases décrit deux biais, c'est-à-dire deux erreurs systématiques, qui peuvent fausser la létalité globale pendant une flambée.\n\nLe premier tient au repérage préférentiel des cas graves. Les personnes peu malades consultent moins et les tests sont parfois réservés aux formes sévères. Quand les cas bénins manquent au dénominateur, la létalité paraît plus élevée qu'elle ne l'est. Des décès peuvent toutefois aussi échapper au compte, ce qui joue en sens inverse.\n\nLe second vient des délais. Au cours d'une épidémie, une partie des malades recensés n'est ni guérie ni décédée, et les décès sont signalés avec retard. La létalité est alors sous-estimée, surtout quand l'épidémie croît vite. Les auteurs mentionnent une correction simple : ne retenir que les cas suivis assez longtemps pour qu'un décès éventuel ait été enregistré, au risque de n'en garder que très peu au début.\n\nLes définitions comptent également : si un pays inclut les cas probables et un autre seulement les cas confirmés, leurs résultats ne se comparent pas directement. L'OMS considère que les valeurs fiables s'obtiennent en général à la fin de la flambée, quand tous les malades ont guéri ou sont morts."
+    },
+    {
+      "heading": "Des valeurs qui varient pour une même maladie",
+      "refs": [
+        "source-140d3e72d2111dc90a737ff8",
+        "source-b2b327bd6e1101c72d58afc4"
+      ],
+      "text": "La maladie d'Ebola illustre l'ampleur des écarts possibles. L'OMS indique sur sa page consacrée à cette maladie une létalité moyenne d'environ 50 %, mais des valeurs de 25 % à 90 % selon les épidémies passées. La moyenne ne suffit donc pas à prévoir l'issue d'une épidémie particulière, et encore moins celle d'un malade. L'OMS ajoute que des soins de soutien intensifs et précoces, comme la réhydratation, améliorent les chances de survie.\n\nLe choléra, maladie bactérienne que l'OMS décrit comme évitable et traitable, montre le rôle de l'accès aux soins. Dans son bilan mondial, l'OMS rapporte que la létalité en Afrique est passée de 1,4 % en 2023 à 1,9 % en 2024. Elle y voit le signe de graves lacunes dans la prise en charge et de la fragilité de nombreux systèmes de santé. À l'échelle mondiale, un quart des décès est survenu hors des établissements de santé. L'organisation précise que les nombres de cas et de décès déclarés sont inférieurs à la réalité, ce qui rend aussi la létalité incertaine.\n\nUn pourcentage qui paraît faible n'annonce pas forcément un bilan léger : plus de 6 000 personnes sont mortes du choléra dans le monde en 2024, selon les données déclarées."
+    },
+    {
+      "heading": "Usages et précautions d'interprétation",
+      "refs": [
+        "source-f665ac24a54855849621fb01",
+        "source-60a9dfbd0d2e2bacf8eb5e2d"
+      ],
+      "text": "Selon l'OMS, les mesures de létalité aident à comprendre la gravité d'une maladie, à repérer les populations les plus exposées au risque de mourir et à évaluer la qualité des soins. L'article de 2015 souligne aussi leur utilité pour ajuster l'intensité de la réponse à une flambée.\n\nComparer la létalité de malades traités et non traités ne suffit pourtant pas à prouver l'effet d'un traitement. Les auteurs prennent l'exemple de l'hospitalisation. Si l'hôpital accueille surtout les malades les plus graves, on y meurt davantage, et il semble nuisible à tort. À l'inverse, les personnes mortes avant d'avoir pu être admises sont comptées parmi les non-hospitalisées, ce qui avantage artificiellement l'hôpital. Un essai où les traitements sont attribués par tirage au sort éviterait mieux ces pièges, mais il est souvent impossible pendant une flambée."
+    },
+    {
+      "heading": "Ce que la létalité ne mesure pas",
+      "refs": [
+        "source-d65a84f23c40ca8c153f53da",
+        "source-6a0430173cc8e91122d068fd"
+      ],
+      "text": "La létalité ne dit rien, à elle seule, du nombre de personnes touchées ni des décès indirects, par exemple ceux que provoque la saturation des services de santé. Pour estimer le bilan global d'une crise, on peut recourir à la surmortalité : la différence entre les décès observés, toutes causes confondues, et ceux que l'on aurait attendus en temps normal.\n\nDans une étude publiée en 2022 dans Nature, l'OMS a ainsi estimé à 14,83 millions la surmortalité mondiale de 2020 et 2021, contre 5,42 millions de décès déclarés comme dus à la Covid-19. Cette estimation repose en partie sur des modèles, faute de données mensuelles complètes dans tous les pays. Elle ne permet pas de séparer les décès directs, indirects et sans rapport avec la maladie. Surmortalité et létalité répondent donc à des questions différentes : la première estime l'excédent total de décès, la seconde le risque de mourir parmi les personnes atteintes."
+    }
+  ],
+  "slug": "article-6d37bf7cff9ef43e8b973cc5",
+  "sources": [
+    {
+      "edition": "web-08a17374f930fec5 · 2026-12-28 · bc2e08b6327186887add823705842fdc746be97c83e03a734ea0e6319fec106c",
+      "id": "source-6a0430173cc8e91122d068fd",
+      "locator": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/glossary.html",
+      "policy": {
+        "attribution": "Principles of Epidemiology: Glossary · web-08a17374f930fec5 · 2026-12-28 · bc2e08b6327186887add823705842fdc746be97c83e03a734ea0e6319fec106c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Principles of Epidemiology: Glossary · web-08a17374f930fec5 · 2026-12-28 · bc2e08b6327186887add823705842fdc746be97c83e03a734ea0e6319fec106c",
+      "url": ""
+    },
+    {
+      "edition": "web-406976aa159ed443 · 2026-12-28 · 01079c214572b72204d14f729a2394a70a4b6970f69b9c0f51b1e2b2ec5a2d27",
+      "id": "source-122c160d34f05102f26a8b4f",
+      "locator": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/100408/taux-de-letalite",
+      "policy": {
+        "attribution": "taux de létalité | GDT · web-406976aa159ed443 · 2026-12-28 · 01079c214572b72204d14f729a2394a70a4b6970f69b9c0f51b1e2b2ec5a2d27",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "taux de létalité | GDT · web-406976aa159ed443 · 2026-12-28 · 01079c214572b72204d14f729a2394a70a4b6970f69b9c0f51b1e2b2ec5a2d27",
+      "url": ""
+    },
+    {
+      "edition": "web-cbb57270124ee3bf · 2026-12-28 · 83407d0ba998806b1eeb2c21bf523826a1e487ee2cc84d4e3027872138281ad3",
+      "id": "source-e9480d3cb2678f641893a0ce",
+      "locator": "https://www.larevuedupraticien.fr/article/decomptes-macabres",
+      "policy": {
+        "attribution": "Décomptes macabres… | La Revue du Praticien · web-cbb57270124ee3bf · 2026-12-28 · 83407d0ba998806b1eeb2c21bf523826a1e487ee2cc84d4e3027872138281ad3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Décomptes macabres… | La Revue du Praticien · web-cbb57270124ee3bf · 2026-12-28 · 83407d0ba998806b1eeb2c21bf523826a1e487ee2cc84d4e3027872138281ad3",
+      "url": ""
+    },
+    {
+      "edition": "web-33ca4c09e149afa1 · 2026-12-28 · 529ea908b72e7a5927179e88ea650ec001e40687696414d21f9e7e637f243e9c",
+      "id": "source-f665ac24a54855849621fb01",
+      "locator": "https://www.who.int/news-room/commentaries/detail/estimating-mortality-from-covid-19",
+      "policy": {
+        "attribution": "Estimating mortality from COVID-19 · web-33ca4c09e149afa1 · 2026-12-28 · 529ea908b72e7a5927179e88ea650ec001e40687696414d21f9e7e637f243e9c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Estimating mortality from COVID-19 · web-33ca4c09e149afa1 · 2026-12-28 · 529ea908b72e7a5927179e88ea650ec001e40687696414d21f9e7e637f243e9c",
+      "url": ""
+    },
+    {
+      "edition": "web-627986ac81c6c96c · 2026-12-28 · a1f01ac5ec01d5b2a658c1690da703593bbc4b94b047a6672d28007d09c3ccba",
+      "id": "source-140d3e72d2111dc90a737ff8",
+      "locator": "https://www.who.int/fr/health-topics/ebola",
+      "policy": {
+        "attribution": "Maladie d’Ebola · web-627986ac81c6c96c · 2026-12-28 · a1f01ac5ec01d5b2a658c1690da703593bbc4b94b047a6672d28007d09c3ccba",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Maladie d’Ebola · web-627986ac81c6c96c · 2026-12-28 · a1f01ac5ec01d5b2a658c1690da703593bbc4b94b047a6672d28007d09c3ccba",
+      "url": ""
+    },
+    {
+      "edition": "PMC4504518 · 2026-12-28 · 8754108d21d4f767c65c25df60845edccb97db275add454c48ad87e1b9658785",
+      "id": "source-60a9dfbd0d2e2bacf8eb5e2d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4504518.1/PMC4504518.1.xml",
+      "policy": {
+        "attribution": "Potential Biases in Estimating Absolute and Relative Case-Fatality Risks during Outbreaks · PMC4504518 · 2026-12-28 · 8754108d21d4f767c65c25df60845edccb97db275add454c48ad87e1b9658785",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Potential Biases in Estimating Absolute and Relative Case-Fatality Risks during Outbreaks · PMC4504518 · 2026-12-28 · 8754108d21d4f767c65c25df60845edccb97db275add454c48ad87e1b9658785",
+      "url": ""
+    },
+    {
+      "edition": "PMC9812776 · 2026-12-28 · 656036bd590b8c10c09aa81cb1a7ba14b94c58c42ae4238dc7d49f9c18c23e42",
+      "id": "source-d65a84f23c40ca8c153f53da",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9812776.1/PMC9812776.1.xml",
+      "policy": {
+        "attribution": "The WHO estimates of excess mortality associated with the COVID-19 pandemic · PMC9812776 · 2026-12-28 · 656036bd590b8c10c09aa81cb1a7ba14b94c58c42ae4238dc7d49f9c18c23e42",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The WHO estimates of excess mortality associated with the COVID-19 pandemic · PMC9812776 · 2026-12-28 · 656036bd590b8c10c09aa81cb1a7ba14b94c58c42ae4238dc7d49f9c18c23e42",
+      "url": ""
+    },
+    {
+      "edition": "web-23624618563d482b · 2026-12-28 · 5dbad52acc331b5f93f3d6c29a970adc8480b2bd856bf98a413740d3cb18a891",
+      "id": "source-b2b327bd6e1101c72d58afc4",
+      "locator": "https://www.who.int/news/item/12-09-2025-cholera-kills-more-people-for-second-consecutive-year-while-prevention-and-treatment-available",
+      "policy": {
+        "attribution": "Cholera kills more people for second consecutive year, while prevention and treatment available · web-23624618563d482b · 2026-12-28 · 5dbad52acc331b5f93f3d6c29a970adc8480b2bd856bf98a413740d3cb18a891",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cholera kills more people for second consecutive year, while prevention and treatment available · web-23624618563d482b · 2026-12-28 · 5dbad52acc331b5f93f3d6c29a970adc8480b2bd856bf98a413740d3cb18a891",
+      "url": ""
+    }
+  ],
+  "title": "Taux de létalité",
+  "type": "Article"
+}
