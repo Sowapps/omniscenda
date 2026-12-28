@@ -1,9 +1,67 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "597277444014110192f796c8b1e92dd1a9c632eefae751fe0d361444a2189ac2": [
+      [
+        280,
+        314,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "b32d622dd7fa1fb91e84e2ea101a1a194ad2c6462fecbbb6f736a59c398e8855": [
+      [
+        199,
+        209,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        289,
+        297,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        751,
+        756,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        764,
+        773,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        1215,
+        1218,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "42d933402b386d031d68279e7ebb7cccba43ea948646bf6567084952f7f89bf8": [
+      [
+        849,
+        856,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ]
+  },
+  "refused": {
+    "b32d622dd7fa1fb91e84e2ea101a1a194ad2c6462fecbbb6f736a59c398e8855": [
+      [
+        568,
+        576,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        1224,
+        1227,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ]
+  },
   "names": {
     "title": "Vaccination",
+    "proper": false,
     "forms": [
+      "Vaccination",
+      "Vaccinations",
       "vaccinations"
     ]
   }
