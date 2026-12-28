@@ -1,9 +1,43 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "eb1eb6b02e25ca2cf78d3b3d69428a2deacd596d4d8882911e49b59bb9d138c4": [
+      [
+        85,
+        90,
+        "article-f3898148f6ad193d945361c8"
+      ]
+    ],
+    "323cd4a1238f9b70d175908babc783b3adda9b9ba75ecf47571774b3783079eb": [
+      [
+        366,
+        379,
+        "article-446d5c533ac0b5c4169b5323"
+      ]
+    ],
+    "5ec884b3ce18b42825f44cd90df20fc539d916d1fc4ccfeb183e5850436cdbac": [
+      [
+        753,
+        763,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "2af2036ea9268749dad4f95ba93ca8c7610823ff62635dc6515cc3b34a0193a5": [
+      [
+        794,
+        799,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Nénuphar blanc",
+    "proper": false,
     "forms": [
+      "Nénuphar blanc",
+      "nénuphars blancs",
+      "nénufar blanc",
       "Nymphaea alba",
       "nymphéa blanc",
       "lis d'eau",
