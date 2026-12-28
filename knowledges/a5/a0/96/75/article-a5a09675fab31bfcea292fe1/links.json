@@ -1,9 +1,32 @@
 {
-  "texts": {},
+  "texts": {
+    "022da45d25e45e3e4303cc72e209c9e829f9f66d6e58dea8668e946643bb6da3": [
+      [
+        210,
+        218,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "b51d4c09c3bb107f988462bf6d15a422dd362f1c634b50a9648a5e5657ed2ebf": [
+      [
+        794,
+        812,
+        "article-94c2a49b02ced612c3537c7b"
+      ],
+      [
+        846,
+        853,
+        "article-b1dd3a961ab1d5a5eab931bf"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Fréquence cardiaque",
+    "proper": false,
     "forms": [
+      "Fréquence cardiaque",
+      "fréquences cardiaques",
       "rythme cardiaque",
       "FC"
     ]
