@@ -1,0 +1,43 @@
+{
+  "texts": {
+    "a9ba3bc855a7fef58e4dbe91768d707f18dcc1e79d7de3a8a88acb6ee0271682": [
+      [
+        3,
+        28,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "16d4ac4d4e2eb7cfca3019b91a65a1bf2bc38d897bb2dbec5385aae0ce539dab": [
+      [
+        21,
+        55,
+        "article-19713b9265f4454ae4b8fb78"
+      ]
+    ],
+    "75ce933bf38d60a8b461101e165ece8f272cf459305acba13a9ac9424413450c": [
+      [
+        1001,
+        1012,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ],
+    "dd74fca7e5ac92b4d9c9b7ad471229188d7eba2fe109d39bdb0427895169faf6": [
+      [
+        620,
+        646,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Test de robustesse",
+    "proper": false,
+    "forms": [
+      "Test de robustesse",
+      "Tests de robustesse",
+      "évaluation de la robustesse",
+      "évaluation de robustesse"
+    ]
+  }
+}

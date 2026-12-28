@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Méthode d'évaluation, en intelligence artificielle, qui mesure la stabilité des performances d'un modèle face à des données perturbées, décalées ou adverses.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/evaluation",
+  "alias": "test-de-robustesse",
+  "filename": "article-43f64b601cc1857d14860f74.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4ba840fb743e08be4339e17b0eb6d7dc079188b33d36141ffc1606dde854e05b",
+    "layout.json": "1b08f73b819970a010c11814ddd4a1e72ff23669cf2aea2f3dee02e30e7885be",
+    "links.json": "3c1fa891f6793b3b47ff46dbed9a299216e4efb6ccd1fd05dd01001ec852c31e",
+    "record.json": "d0a05a5d58999b8e37f584871fd28600e56bf5f3abd9e1451777889b5980d1c1"
+  }
+}

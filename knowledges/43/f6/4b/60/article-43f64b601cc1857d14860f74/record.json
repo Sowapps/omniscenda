@@ -1,0 +1,222 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-43f64b601cc1857d14860f74",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En intelligence artificielle, un test de robustesse évalue si un modèle conserve des performances stables lorsque les données qu'il reçoit s'écartent de celles de son entraînement. Il complète la mesure classique, faite sur des données de même origine que celles de l'entraînement. L'écart peut être fabriqué, par exemple en ajoutant du bruit à une image, ou provenir du terrain, comme un changement d'hôpital. Il peut aussi être malveillant : on parle alors d'attaque adverse, c'est-à-dire d'une modification conçue pour mettre le modèle en défaut. Le résultat vaut pour les altérations essayées : un test réussi ne garantit pas que le modèle résistera à toutes les autres.",
+  "leadRefs": [
+    "source-f5f639750f5efafd9254653c",
+    "source-f7b689725ef58ee9d5471ac1"
+  ],
+  "policy": {
+    "attribution": "Test de robustesse",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et mesures",
+      "refs": [
+        "source-2fade4df40df264a2e2b890d",
+        "source-2f4685df03628057aa3e9b2a",
+        "source-608877b54fad744bdd4ebc4c"
+      ],
+      "text": "Une synthèse sur le traitement automatique des langues, diffusée sur arXiv, propose une formulation commune : la robustesse se mesure par la performance obtenue sur des données de test dont la distribution, c'est-à-dire la répartition statistique, diffère de celle de l'entraînement. L'une des mesures possibles est l'exactitude robuste, soit la part de réponses justes sur ces données différentes.\n\nCette part ne dit pas tout. Un modèle peut commettre peu d'erreurs sur des données intactes, puis voir ses erreurs bondir dès qu'elles sont altérées. Un autre, moins exact au départ, peut se dégrader plus lentement. C'est pourquoi certains indicateurs mesurent la dégradation elle-même. Le taux de baisse de performance, proposé pour évaluer des modèles de langage, compare ainsi le score obtenu après une attaque au score initial. Une valeur négative signale que la modification a, au contraire, amélioré le résultat."
+    },
+    {
+      "heading": "Images dégradées artificiellement",
+      "refs": [
+        "source-2f4685df03628057aa3e9b2a"
+      ],
+      "text": "ImageNet-C est un jeu de test qui illustre l'approche par corruptions, c'est-à-dire par dégradations courantes et non malveillantes. Ses auteurs l'ont construit à partir d'images de validation d'ImageNet, une base servant à la reconnaissance d'objets. Ils y appliquent 15 types d'altérations relevant du bruit, du flou, de la météo ou du traitement numérique. Chaque type existe en cinq niveaux de sévérité, ce qui donne 75 corruptions. Les modèles testés ne doivent pas avoir été entraînés sur ces images altérées.\n\nLes erreurs sont additionnées sur les cinq niveaux, puis rapportées à celles d'un modèle de référence, AlexNet, car un brouillard gêne souvent davantage qu'un changement de luminosité. La moyenne des 15 résultats forme l'erreur moyenne de corruption : plus elle est basse, mieux le modèle résiste.\n\nCette mesure peut contredire le classement habituel. Dans l'étude qui présente ImageNet-C, le réseau DenseNet-121 se trompe un peu plus que ResNet-50 sur les images intactes, avec 25,6 % d'erreurs contre 23,9 %. Son erreur moyenne de corruption est pourtant plus faible, à 73,4 % contre 76,7 %. Ces deux dernières valeurs sont relatives aux erreurs d'AlexNet : elles ne représentent pas une part d'images mal classées. Les auteurs concluent toutefois que, d'AlexNet à ResNet, les progrès face aux corruptions s'expliquent surtout par la hausse générale de l'exactitude."
+    },
+    {
+      "heading": "Attaques adverses",
+      "refs": [
+        "source-f5f639750f5efafd9254653c",
+        "source-381f2355079236d597155413"
+      ],
+      "text": "Le test adverse recherche le pire cas : une modification petite et bornée, face à laquelle le modèle devrait rester performant, mais choisie pour le faire échouer. Il faut donc préciser le modèle de menace, autrement dit les modifications permises à l'attaquant et leur ampleur maximale.\n\nLa difficulté est qu'une attaque trop faible donne une impression trompeuse de solidité. RobustBench, un banc d'essai présenté à la conférence NeurIPS 2021, a été créé pour limiter ce risque dans la classification d'images. Il soumet les modèles à AutoAttack, un ensemble d'attaques dont certaines exploitent le fonctionnement interne du modèle et d'autres non. Ses auteurs ont constaté que l'exactitude robuste annoncée pour plusieurs défenses publiées était fortement surestimée. Ils acceptent aussi des attaques adaptées à une défense particulière, afin que les concepteurs ne se contentent pas de résister à AutoAttack.\n\nIls observaient également un compromis : les modèles très résistants à l'un des types de perturbations étudiés restaient nettement moins exacts sur des images intactes que les modèles entraînés de façon ordinaire. L'ajout de données d'entraînement atténuait cet écart."
+    },
+    {
+      "heading": "Changements de contexte réels",
+      "refs": [
+        "source-f7b689725ef58ee9d5471ac1",
+        "source-612fb573827878b3a707453a"
+      ],
+      "text": "Un modèle peut aussi échouer sans que personne n'ait altéré ses données, simplement parce que le lieu, l'époque ou la population changent. On parle de décalage de distribution. Le banc d'essai WILDS, présenté à la conférence ICML 2021, réunit 10 jeux de données de ce type, issus par exemple d'hôpitaux, de pièges photographiques pour la faune ou d'images satellitaires. Sur chacun, ses auteurs trouvent des performances nettement plus basses hors du contexte d'entraînement qu'à l'intérieur. Ces jeux ont cependant été retenus parce qu'ils présentaient une forte baisse : ils ne prouvent pas que tout changement de contexte en provoque une.\n\nL'un d'eux porte sur la détection de tumeurs dans des images de ganglions lymphatiques, provenant de 5 hôpitaux. Le modèle est entraîné dans certains établissements et testé dans un autre. En répétant l'entraînement avec 10 tirages aléatoires, les auteurs ont vu l'exactitude dans l'hôpital de test varier fortement, avec un écart type, c'est-à-dire une mesure de la dispersion autour de la moyenne, de 6,4 %.\n\nLes résultats différaient aussi nettement entre l'hôpital de test et un autre hôpital, lui aussi absent de l'entraînement, réservé à la validation, c'est-à-dire aux réglages. Cet écart tient en partie à la méthode, car l'entraînement était arrêté au moment le plus favorable pour l'hôpital de validation. Comme les résultats peuvent varier fortement d'un hôpital à l'autre, les auteurs estiment qu'une évaluation dans un seul autre hôpital peut être insuffisante."
+    },
+    {
+      "heading": "Modèles de langage",
+      "refs": [
+        "source-d2b04cfa6314a50ba5037a0e",
+        "source-608877b54fad744bdd4ebc4c"
+      ],
+      "text": "Pour le texte, la méthode CheckList s'inspire des tests de logiciels et traite le modèle comme une boîte noire, sans accès à sa structure. Son test d'invariance applique une modification qui ne devrait pas changer la réponse. Remplacer un nom de lieu, par exemple, ne devrait pas modifier le sentiment attribué à une phrase. Un autre test vérifie que la réponse évolue dans le sens attendu, et un troisième contrôle des cas simples. Dans l'étude qui présente la méthode, des outils commerciaux d'analyse de sentiment échouaient presque toujours lorsque la négation arrivait en fin de phrase.\n\nAvec les grands modèles de langage, l'altération peut viser la consigne elle-même. L'étude PromptRobust, diffusée sur arXiv, a soumis plusieurs modèles, dont GPT-4 et Llama2, à différentes attaques de ce type. Celles qui portaient sur les mots étaient les plus efficaces. La baisse moyenne qui leur est attribuée varie toutefois dans l'étude elle-même : 39 % dans l'introduction, 33 % dans l'analyse détaillée. Ces résultats valent pour les versions testées, car les auteurs notent que des modèles comme GPT-4 continuent d'évoluer."
+    },
+    {
+      "heading": "Portée et limites des résultats",
+      "refs": [
+        "source-f5f639750f5efafd9254653c",
+        "source-2fade4df40df264a2e2b890d",
+        "source-381f2355079236d597155413",
+        "source-612fb573827878b3a707453a"
+      ],
+      "text": "Ces tests sont empiriques : ils fournissent une estimation statistique à partir des cas essayés. La vérification formelle cherche au contraire à explorer tous les cas possibles pour une propriété donnée. Selon une synthèse sur la robustesse diffusée sur arXiv, son coût de calcul en restreint souvent l'usage à certains types de modèles. De plus, les changements naturels sont difficiles à traduire en règles mathématiques : la plupart de ces méthodes se concentrent donc sur des modifications dont l'ampleur est bornée mathématiquement.\n\nLa modification elle-même peut être mal choisie. La synthèse consacrée aux langues rapporte qu'une part importante des textes perturbés par plusieurs techniques existantes ne gardait pas la même bonne réponse, ou divisait les évaluateurs humains. L'erreur apparente du modèle peut alors venir du test.\n\nEnfin, une bonne note à un banc d'essai ne vaut pas certificat de sécurité. Les auteurs de RobustBench précisent que les perturbations qu'ils mesurent peuvent ne pas représenter toutes les menaces réalistes. Ceux de WILDS rappellent qu'une méthode bénéfique sur un jeu d'images courant peut nuire sur des images satellitaires. La synthèse sur la robustesse recommande donc de concevoir des tests propres à chaque usage, en y intégrant les connaissances du domaine."
+    },
+    {
+      "heading": "Exigence dans le droit européen",
+      "refs": [
+        "source-81bf8d0b6e67b9b19f6d524f"
+      ],
+      "text": "Le règlement européen sur l'intelligence artificielle demande que les systèmes classés à haut risque soient conçus pour atteindre un niveau approprié d'exactitude, de robustesse et de cybersécurité, et pour fonctionner de façon constante tout au long de leur cycle de vie. Parmi les vulnérabilités à traiter au besoin, il cite les entrées destinées à induire le modèle en erreur. Pour la manière de mesurer ces niveaux, il prévoit que la Commission européenne encourage, le cas échéant, l'élaboration de critères de référence et de méthodes de mesure. L'exigence porte donc sur un niveau approprié, sans que ces dispositions fixent un seuil chiffré de robustesse."
+    }
+  ],
+  "slug": "article-43f64b601cc1857d14860f74",
+  "sources": [
+    {
+      "edition": "web-ba5120f83dbe0e26 · 2026-12-28 · dfbbc186c674b91a906b07016be89125c478cdc271b278f302b9d804bda98879",
+      "id": "source-f5f639750f5efafd9254653c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2404.00897",
+      "policy": {
+        "attribution": "[2404.00897] Chapter 1Machine Learning Robustness: A Primer · web-ba5120f83dbe0e26 · 2026-12-28 · dfbbc186c674b91a906b07016be89125c478cdc271b278f302b9d804bda98879",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2404.00897] Chapter 1Machine Learning Robustness: A Primer · web-ba5120f83dbe0e26 · 2026-12-28 · dfbbc186c674b91a906b07016be89125c478cdc271b278f302b9d804bda98879",
+      "url": ""
+    },
+    {
+      "edition": "web-8e56f4e3becab112 · 2026-12-28 · 95c5c79720d232acbd7c75bb9e9f6583bbc1ff97bb90697d67b9fab4f7cd4a5f",
+      "id": "source-f7b689725ef58ee9d5471ac1",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2012.07421",
+      "policy": {
+        "attribution": "[2012.07421] Wilds: A Benchmark of in-the-Wild Distribution Shifts · web-8e56f4e3becab112 · 2026-12-28 · 95c5c79720d232acbd7c75bb9e9f6583bbc1ff97bb90697d67b9fab4f7cd4a5f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2012.07421] Wilds: A Benchmark of in-the-Wild Distribution Shifts · web-8e56f4e3becab112 · 2026-12-28 · 95c5c79720d232acbd7c75bb9e9f6583bbc1ff97bb90697d67b9fab4f7cd4a5f",
+      "url": ""
+    },
+    {
+      "edition": "web-7932639f8b69fd5e · 2026-12-28 · 7fb18ac9986d42fbc36acf3def9c92f9dbde03b76d2ce5bb89e09c4502aa67ee",
+      "id": "source-2fade4df40df264a2e2b890d",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2112.08313",
+      "policy": {
+        "attribution": "[2112.08313] Measure and Improve Robustness in NLP Models: A Survey · web-7932639f8b69fd5e · 2026-12-28 · 7fb18ac9986d42fbc36acf3def9c92f9dbde03b76d2ce5bb89e09c4502aa67ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2112.08313] Measure and Improve Robustness in NLP Models: A Survey · web-7932639f8b69fd5e · 2026-12-28 · 7fb18ac9986d42fbc36acf3def9c92f9dbde03b76d2ce5bb89e09c4502aa67ee",
+      "url": ""
+    },
+    {
+      "edition": "web-19255f31903f5732 · 2026-12-28 · 54d5570304f99cbc0628df26a5d867d3dc22eaa7b817d01fc1b3c5cd786b32e4",
+      "id": "source-2f4685df03628057aa3e9b2a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1903.12261",
+      "policy": {
+        "attribution": "[1903.12261] Benchmarking Neural Network Robustness to Common Corruptions and Perturbations · web-19255f31903f5732 · 2026-12-28 · 54d5570304f99cbc0628df26a5d867d3dc22eaa7b817d01fc1b3c5cd786b32e4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1903.12261] Benchmarking Neural Network Robustness to Common Corruptions and Perturbations · web-19255f31903f5732 · 2026-12-28 · 54d5570304f99cbc0628df26a5d867d3dc22eaa7b817d01fc1b3c5cd786b32e4",
+      "url": ""
+    },
+    {
+      "edition": "web-92fa131e47874077 · 2026-12-28 · 74f6b8c572d752c4029f94ed2755ee3e5c1460b9e882a18776a9fe58547a22ac",
+      "id": "source-608877b54fad744bdd4ebc4c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2306.04528",
+      "policy": {
+        "attribution": "[2306.04528] PromptRobust: Towards Evaluating the Robustness of Large Language Models on Adversarial Prompts · web-92fa131e47874077 · 2026-12-28 · 74f6b8c572d752c4029f94ed2755ee3e5c1460b9e882a18776a9fe58547a22ac",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2306.04528] PromptRobust: Towards Evaluating the Robustness of Large Language Models on Adversarial Prompts · web-92fa131e47874077 · 2026-12-28 · 74f6b8c572d752c4029f94ed2755ee3e5c1460b9e882a18776a9fe58547a22ac",
+      "url": ""
+    },
+    {
+      "edition": "web-344b3f181d106c36 · 2026-12-28 · bb935c8a6220852d73ff37cbf470c81d6d8d2e2bc717cc2084f3db36d4a8e99f",
+      "id": "source-381f2355079236d597155413",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2010.09670",
+      "policy": {
+        "attribution": "[2010.09670] RobustBench: a standardized adversarial robustness benchmark · web-344b3f181d106c36 · 2026-12-28 · bb935c8a6220852d73ff37cbf470c81d6d8d2e2bc717cc2084f3db36d4a8e99f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2010.09670] RobustBench: a standardized adversarial robustness benchmark · web-344b3f181d106c36 · 2026-12-28 · bb935c8a6220852d73ff37cbf470c81d6d8d2e2bc717cc2084f3db36d4a8e99f",
+      "url": ""
+    },
+    {
+      "edition": "web-70907504cd0016c0 · 2026-12-28 · 9f14bc8b6932e0cd22a2678b2e13c1a1505ecce95409621cb66b7fb018b1e739",
+      "id": "source-612fb573827878b3a707453a",
+      "locator": "https://ai.stanford.edu/blog/wilds/",
+      "policy": {
+        "attribution": "WILDS: A Benchmark of in-the-Wild Distribution Shifts | SAIL Blog · web-70907504cd0016c0 · 2026-12-28 · 9f14bc8b6932e0cd22a2678b2e13c1a1505ecce95409621cb66b7fb018b1e739",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WILDS: A Benchmark of in-the-Wild Distribution Shifts | SAIL Blog · web-70907504cd0016c0 · 2026-12-28 · 9f14bc8b6932e0cd22a2678b2e13c1a1505ecce95409621cb66b7fb018b1e739",
+      "url": ""
+    },
+    {
+      "edition": "web-f4ab5e6e4de60781 · 2026-12-28 · 393a36bd10c3b9d23c6abad91046f0f7274d0779705180f18aa9fa2b4615c827",
+      "id": "source-d2b04cfa6314a50ba5037a0e",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2005.04118",
+      "policy": {
+        "attribution": "[2005.04118] Beyond Accuracy: Behavioral Testing of NLP Models with CheckList · web-f4ab5e6e4de60781 · 2026-12-28 · 393a36bd10c3b9d23c6abad91046f0f7274d0779705180f18aa9fa2b4615c827",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2005.04118] Beyond Accuracy: Behavioral Testing of NLP Models with CheckList · web-f4ab5e6e4de60781 · 2026-12-28 · 393a36bd10c3b9d23c6abad91046f0f7274d0779705180f18aa9fa2b4615c827",
+      "url": ""
+    },
+    {
+      "edition": "web-045fb8505fd1d640 · 2026-12-28 · 77ac7d74fcb5335b4eeba8c7d127250c774ba616ea63f5f7a245e70ab4174e45",
+      "id": "source-81bf8d0b6e67b9b19f6d524f",
+      "locator": "https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-15",
+      "policy": {
+        "attribution": "Article 15: Exactitude, robustesse et cybersécurité | AI Act Service Desk · web-045fb8505fd1d640 · 2026-12-28 · 77ac7d74fcb5335b4eeba8c7d127250c774ba616ea63f5f7a245e70ab4174e45",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Article 15: Exactitude, robustesse et cybersécurité | AI Act Service Desk · web-045fb8505fd1d640 · 2026-12-28 · 77ac7d74fcb5335b4eeba8c7d127250c774ba616ea63f5f7a245e70ab4174e45",
+      "url": ""
+    }
+  ],
+  "title": "Test de robustesse",
+  "type": "Article"
+}
