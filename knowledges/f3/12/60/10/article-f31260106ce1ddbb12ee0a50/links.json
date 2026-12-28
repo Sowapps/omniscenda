@@ -1,5 +1,41 @@
 {
-  "texts": {},
+  "texts": {
+    "6602232b61ec182e654b9bb0ed6fb2ff344419cb3959bd9716d8eef1f16baf53": [
+      [
+        499,
+        505,
+        "article-813b424bd0ff951bab69cd84"
+      ]
+    ],
+    "d36b4d809b71d812af6d462f075fe7f5c2d19f3b62135800a32df13e0b617fd8": [
+      [
+        1400,
+        1408,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "a604ade9957752a38957be2fe09a36ccd488ce9889aeffcd65857cf30bfd4435": [
+      [
+        208,
+        214,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "94a031f457405fd5c4b360c853df8386ffb80bceab096090d73b713133c6e6ab": [
+      [
+        1271,
+        1278,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "3721e09f0745962eed6e7f1da201969de4f3efeb5f6074587fddc53a4bc361d3": [
+      [
+        212,
+        222,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Wasabi",
