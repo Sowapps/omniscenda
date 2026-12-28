@@ -1,9 +1,27 @@
 {
-  "texts": {},
+  "texts": {
+    "aabb83712eba049bbe5b30a2b37c7d9e3999beabb36066b437fb9f9d4693db6e": [
+      [
+        280,
+        289,
+        "article-b9715fdcb29ae9efbb456179"
+      ]
+    ],
+    "5a4ccae7423310f2378c46f79202bd533f6f894f180f4fdc679477438bbc4743": [
+      [
+        62,
+        87,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Radiographie",
+    "proper": false,
     "forms": [
+      "Radiographie",
+      "radiographies",
       "radiographie médicale"
     ]
   }
