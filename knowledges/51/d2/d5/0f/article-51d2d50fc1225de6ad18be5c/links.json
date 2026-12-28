@@ -1,10 +1,48 @@
 {
-  "texts": {},
+  "texts": {
+    "70da1b06c1611d640303ad06846fd40f3a9c93b1dc3d142116e9787507c0dacd": [
+      [
+        353,
+        357,
+        "article-eed6d82935c6a9afe5e593e9"
+      ],
+      [
+        361,
+        364,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ],
+    "565f73869414eda8b8c8dce275ad28ca03d74c4480a610a7e2f14cc22c5a1fd5": [
+      [
+        839,
+        843,
+        "article-7c175b1ce6e85eab5e1c2349"
+      ]
+    ],
+    "e0956a0a47265882a09796aafdd2384bad5db82601f3098f606fdb81c896dce6": [
+      [
+        9,
+        27,
+        "article-2c7186fb15448cc0b270b352"
+      ]
+    ],
+    "6de63b17c21c4f806b7da81d9f827e39f9dfb3f094b5f5e6d376edf619f610bd": [
+      [
+        527,
+        537,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Base de données orientée documents",
+    "proper": false,
     "forms": [
+      "Base de données orientée documents",
+      "bases de données orientées documents",
       "base de données orientée document",
+      "bases de données orientées document",
       "base de données documents",
       "base orientée documents",
       "base de données de documents"
