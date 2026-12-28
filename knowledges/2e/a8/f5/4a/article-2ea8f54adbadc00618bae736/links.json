@@ -1,9 +1,61 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "14005766f9d92f023780047376b4ca8ff4df2a0fe4629a856ca0c1e26a0593da": [
+      [
+        51,
+        66,
+        "article-561a3d79c36b1ea734a2969f"
+      ],
+      [
+        415,
+        449,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "ba47a35f60ad709b15e6cab2fc6439c078c72b7564afb57e3648adfcf0feb6c8": [
+      [
+        324,
+        335,
+        "article-dcaf6438218a2a50910066f7"
+      ]
+    ]
+  },
+  "refused": {
+    "14005766f9d92f023780047376b4ca8ff4df2a0fe4629a856ca0c1e26a0593da": [
+      [
+        554,
+        569,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "5bbf61eefa6e154549cccc425f67b6e5edb364fc94f4c1f2a2483941baff777b": [
+      [
+        223,
+        232,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "a3f6d02af096a433c185e83091ec3ad9d2d7bd1f1878e7fa212a762962f17e42": [
+      [
+        1481,
+        1490,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "ba47a35f60ad709b15e6cab2fc6439c078c72b7564afb57e3648adfcf0feb6c8": [
+      [
+        90,
+        100,
+        "article-9060673fb28f8f0db5e9431d"
+      ]
+    ]
+  },
   "names": {
     "title": "Prévention du tabagisme",
+    "proper": false,
     "forms": [
+      "Prévention du tabagisme",
+      "prévention du tabac",
       "Prévention du tabac",
       "Prévention antitabac"
     ]
