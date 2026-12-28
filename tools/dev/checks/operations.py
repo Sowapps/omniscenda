@@ -17,6 +17,7 @@ import re
 import secrets
 import shutil
 import socket
+import stat
 import subprocess as sp
 import sys
 import tempfile
@@ -55,9 +56,11 @@ LIMITS = {
         "look for links": (128, 60, 1), "compare with the plan": (128, 10, 1), "open the texts for a question": (128, 15, 1), "reserve the address of a new text": (128, 60, 1),
     },
 }
-# MiB of temporary files at their largest. They leave nothing after them, so they have a limit of their own beside the disk that stays.
+# MiB of the files that the programs of an operation write at the same moment, whatever their names and whether they stay. This has a limit of its own beside
+# the disk that stays, because a temporary file leaves nothing after it.
 PASSING = 50
-WHOLE = {"export everything": 80, "older list of every text": 80, "older export of every text": 80,
+WHOLE = {"prepare the pages": 80, "prepare the pages beside the visits": 80, "page during a preparation": 80,
+         "export everything": 80, "older list of every text": 80, "older export of every text": 80,
          "R05 of every text by the site": 160, "R05 of the whole edition": 160, "R13 of the whole edition": 160}  # Two copies for R05: the pages, then the answer.
 # The installed subjects as a correction of this site changes them: one more section, with a source of its own.
 ADDITION = """require 'vendor/autoload.php'; use App\\PrivateV1\\{ArticleOverlay, PagePreparation, Store};
@@ -282,11 +285,12 @@ class Table:
 
 
 class Passing(threading.Thread):
-    """The largest size of the temporary files that the measured programs hold: nothing of them is left after the operation."""
+    """The largest size of the files that the measured programs hold open to write. The file of the caller counts with the disk that stays."""
 
     def __init__(self, place):
         super().__init__(daemon=True)
         self.place, self.most, self.over = str(place).encode(), 0, threading.Event()
+        self.caller = f"{place}/written/"
 
     def run(self):
         while not self.over.wait(.02):
@@ -294,15 +298,17 @@ class Passing(threading.Thread):
             for process in Path("/proc").glob("[0-9]*"):
                 try:
                     # Every measured program knows the folder of the measure.
-                    if self.place not in (process / "environ").read_bytes():
-                        continue
-                    for link in (process / "fd").iterdir():
-                        name = os.readlink(link)
-                        if name.endswith(" (deleted)") or re.fullmatch(r"php[0-9A-Za-z]{6,}", os.path.basename(name)):
-                            info = link.stat()
-                            held[info.st_dev, info.st_ino] = info.st_blocks * 512
-                except OSError:  # Another account, or already closed.
+                    links = list((process / "fd").iterdir()) if self.place in (process / "environ").read_bytes() else []
+                except OSError:  # Another account, or already ended.
                     continue
+                for link in links:
+                    try:
+                        info = link.stat()
+                        flags = re.search(r"^flags:\s*([0-7]+)", (process / "fdinfo" / link.name).read_text(), re.M)
+                        if stat.S_ISREG(info.st_mode) and int(flags[1], 8) & os.O_ACCMODE != os.O_RDONLY and not os.readlink(link).startswith(self.caller):
+                            held[info.st_dev, info.st_ino] = info.st_blocks * 512
+                    except OSError:  # Closed meanwhile. The others still count.
+                        continue
             self.most = max(self.most, sum(held.values()))
 
     def __enter__(self):
@@ -418,9 +424,13 @@ def renewed(table, site, facts, place, env, cache):
     limit = LIMITS["reading"]["page during a preparation"]
     fault = fault or ("" if status == 200 else f"answer {status}")
     for _ in range(400):
-        if any(hit["title"] == "Connaissance de mesure de passage" for hit in json.loads(site.get("/api/reader/search?lang=fr&q=connaissance+de+mesure+de+passage")[1])["hits"]):
+        # The preparation goes on after the answer, so it is followed until its end.
+        with Passing(place) as beside:
+            found = json.loads(site.get("/api/reader/search?lang=fr&q=connaissance+de+mesure+de+passage")[1])["hits"]
+            time.sleep(.25)
+        passing = max(passing, beside.most / 1048576)
+        if any(hit["title"] == "Connaissance de mesure de passage" for hit in found):
             break
-        time.sleep(.25)
     else:
         fault = fault or "the next pages never came"
     table.add("page during a preparation", limit, memory, seconds, max(0, disk(*cache()) - before) / 1048576, passing, fault)
