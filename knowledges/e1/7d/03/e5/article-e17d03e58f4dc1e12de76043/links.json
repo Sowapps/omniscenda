@@ -1,6 +1,65 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c1f479871730d5f08ea64d6145a7bb10bf5211860d85a5a572dfa407584d7c81": [
+      [
+        53,
+        57,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ]
+    ],
+    "1033cf113b7c5ab5abdf39dba53bd847299c26a256b0241735ddcf15c6c989ec": [
+      [
+        342,
+        345,
+        "article-03f2d8ff5f353dcf8eb52c92"
+      ],
+      [
+        1040,
+        1045,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        1066,
+        1083,
+        "article-8d6ffd6b86345845738a85a5"
+      ]
+    ],
+    "0eaf02ca97a5902e7d73c49cde050b46bfa675a727a8a25995172f54087fbc6e": [
+      [
+        276,
+        286,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        851,
+        859,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "91f01915477ec1bd12cefa60ac632f697d5a737442c77778c095bc186880302a": [
+      [
+        1494,
+        1497,
+        "article-4874d78a17703ea64739eda7"
+      ]
+    ],
+    "d898b123a6f4a0c4ede8d697c4e8cbad8b8ead84f129b1f1203d2cdf3c8e046c": [
+      [
+        914,
+        919,
+        "article-dfd0ad11778d71ce624f9c42"
+      ]
+    ]
+  },
+  "refused": {
+    "91f01915477ec1bd12cefa60ac632f697d5a737442c77778c095bc186880302a": [
+      [
+        961,
+        968,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
   "names": {
     "title": "FreeBSD",
     "proper": true,
