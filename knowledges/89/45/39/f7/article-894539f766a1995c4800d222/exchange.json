@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Constituant glucidique des végétaux, étudié en nutrition, que l'intestin grêle humain ne digère pas et qui parvient au côlon.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "fibre-alimentaire",
+  "filename": "article-894539f766a1995c4800d222.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6ef6ec9d7e28605ef0eadb22065fe66323ceb746ea1da426549f90f49e2eddb2",
+    "layout.json": "b1c3749aa9062312385ea5f1eecac9c58f93d1b50d29f309e3a9dd9633a8fa1d",
+    "links.json": "dcf625500b31cbc436e1c4a3c4afc7cf9642142755507f09852770478d2636aa",
+    "record.json": "8606486a4227c8ae3cc586910ceaa0418f1cdc5cc11581a2419dcf8b210f5396"
+  }
+}

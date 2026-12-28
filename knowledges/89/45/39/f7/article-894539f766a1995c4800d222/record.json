@@ -1,0 +1,192 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-894539f766a1995c4800d222",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une fibre alimentaire est un glucide constitutif des végétaux que l'intestin humain ne digère pas complètement. Elle parvient ainsi jusqu'au côlon, la dernière grande partie de l'intestin, où des microbes peuvent la dégrader. Cette fermentation produit notamment des acides gras à chaîne courte, qui servent de source d'énergie à la paroi intestinale. Les fruits, les légumes, les légumineuses et les céréales complètes apportent des fibres. Dans ses lignes directrices sur les glucides, qui remplacent notamment les conclusions d'une consultation d'experts de 2002, l'Organisation mondiale de la santé (OMS) recommande aux adultes d'en consommer au moins 25 g par jour, sous la forme naturellement présente dans les aliments. Une consommation plus élevée est associée à une moindre fréquence de plusieurs maladies chroniques, mais une association ne prouve pas à elle seule un lien de cause à effet.",
+  "leadRefs": [
+    "source-47fd1ca12b06d9c7f4c42142",
+    "source-4c8f06783992316d8ecf1196",
+    "source-065b5a06113f0fa1b22aff31",
+    "source-d6dee670d973675284ee45f0"
+  ],
+  "policy": {
+    "attribution": "Fibre alimentaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Définition et sources alimentaires",
+      "refs": [
+        "source-47fd1ca12b06d9c7f4c42142",
+        "source-065b5a06113f0fa1b22aff31",
+        "source-ab2916e775076ab8217e50e4",
+        "source-f8de965ebbceaafa48335538",
+        "source-d2c69fb04fdca8960f3e2d91"
+      ],
+      "text": "Une synthèse publiée en 2022 dans la revue Nutrients décrit les fibres alimentaires naturelles comme une catégorie de glucides entrant dans la constitution des plantes et incomplètement digérés dans l'intestin humain. Le mot désigne donc un ensemble de substances, et non un composé unique. Il ne s'agit pas non plus nécessairement de filaments visibles dans l'aliment.\n\nSelon une synthèse de 2014, l'expression « fibre alimentaire » n'est apparue que dans les années 1940. La même synthèse présente la définition adoptée par la Commission du Codex Alimentarius, qui vise à harmoniser l'étiquetage des aliments entre les pays. Ce texte retient les glucides formés d'au moins 10 unités assemblées en chaîne et que les enzymes de l'intestin grêle humain ne découpent pas. Une note permet d'y inclure des chaînes de 3 à 9 unités. La définition couvre les fibres présentes naturellement dans l'aliment, mais aussi des fibres ajoutées, synthétisées ou modifiées.\n\nL'OMS cite parmi les aliments qui contiennent naturellement des fibres les céréales complètes, les légumes, les fruits et les légumineuses, comme les lentilles ou les haricots secs. Des fibres sont aussi proposées sous forme de suppléments, par exemple le psyllium. Un supplément et un aliment riche en fibres ne sont pas équivalents pour la recherche : l'aliment apporte en même temps d'autres substances, et un résultat obtenu avec l'un ne vaut pas automatiquement pour l'autre.\n\nLes fibres n'ont pas toutes les mêmes propriétés. Une synthèse de 2017 sur les suppléments distingue les fibres insolubles, comme celles du son de blé, qui restent en particules dans l'eau, et les fibres solubles. Parmi ces dernières, le psyllium forme un gel visqueux, retient l'eau et n'est pas fermenté, alors que l'inuline est peu ou pas visqueuse et fermente. Ces exemples ne permettent pas de dresser un classement complet des familles chimiques de fibres.\n\nCertaines fibres sont dites prébiotiques. La synthèse de 2022 réserve ce terme à celles qui favorisent spécifiquement le développement ou l'activité de bactéries intestinales susceptibles d'être liées à la santé de la personne qui les héberge."
+    },
+    {
+      "heading": "Fermentation dans le côlon",
+      "refs": [
+        "source-4c8f06783992316d8ecf1196",
+        "source-47fd1ca12b06d9c7f4c42142"
+      ],
+      "text": "Le côlon abrite une population dense de micro-organismes, le microbiote intestinal, composée surtout de bactéries. Une partie d'entre elles utilisent les glucides que l'organisme n'a pas digérés. Cette dégradation est une fermentation. Ses produits finaux comprennent les acides gras à chaîne courte, de petites molécules telles que l'acétate, le propionate et le butyrate.\n\nCes acides gras fournissent de l'énergie à l'épithélium intestinal, c'est-à-dire à la couche de cellules qui tapisse l'intestin. Une synthèse publiée en 2015 dans Alimentary Pharmacology & Therapeutics les juge importants pour la santé intestinale. Celle de 2022 ajoute que la dégradation des fibres par le microbiote libère des substances antioxydantes ou anti-inflammatoires utilisables par l'organisme. Elle décrit aussi des effets sur la barrière intestinale et sur les réponses immunitaires et hormonales du tube digestif. Ses auteurs précisent toutefois que le mode d'action des fibres n'est pas entièrement compris."
+    },
+    {
+      "heading": "Influence du régime sur le microbiote",
+      "refs": [
+        "source-4c8f06783992316d8ecf1196"
+      ],
+      "text": "La composition du microbiote varie avec l'alimentation, parfois rapidement. La synthèse de 2015 rapporte une expérience, parue dans Nature en 2014, dans laquelle dix personnes ont été suivies au cours de chacun des deux régimes comparés, l'un végétal, l'autre animal. Le premier était riche en céréales, légumineuses, fruits et légumes. Le second, fait de viandes, d'œufs et de fromages, n'apportait presque pas de fibres. Les acides gras à chaîne courte typiques de la fermentation des fibres étaient plus abondants avec le régime végétal. Avec le régime animal, la communauté bactérienne s'éloignait de son état de départ dès le lendemain de l'arrivée des aliments dans l'intestin. La diversité des microbes chez chaque participant, elle, n'a pas changé de façon significative.\n\nCes résultats portent sur un très petit groupe et sur une courte durée. Les deux régimes différaient aussi par leurs teneurs en graisses et en protéines : les écarts ne peuvent donc pas être attribués aux seules fibres. Les auteurs de la synthèse qualifient d'ailleurs de théorique le caractère « mauvais » pour l'intestin des changements liés à une alimentation pauvre en fibres.\n\nUn autre essai, publié en 2012 et résumé dans la même synthèse, concernait le syndrome de l'intestin irritable, un trouble digestif. Pendant 4 semaines, 19 patients ont réduit certains glucides fermentescibles, tandis que 22 personnes gardaient leur alimentation habituelle. Chez les patients qui suivaient le régime restreint, les symptômes ont diminué, mais aussi la proportion de bifidobactéries, un groupe de bactéries intestinales, dans les selles. La quantité totale d'acides gras à chaîne courte n'a pas changé. L'essai visait un ensemble de glucides fermentescibles, dont des glucides prébiotiques, et non toutes les fibres."
+    },
+    {
+      "heading": "Apports recommandés",
+      "refs": [
+        "source-065b5a06113f0fa1b22aff31",
+        "source-d6dee670d973675284ee45f0"
+      ],
+      "text": "Dans la mise à jour de ses lignes directrices sur les graisses et les glucides, l'OMS recommande aux adultes au moins 400 g de fruits et légumes et 25 g de fibres naturellement présentes dans les aliments par jour. Pour les glucides, ce texte remplace les repères antérieurs de l'organisation, notamment ceux d'un groupe d'étude de 1989 et d'une consultation d'experts menée en 2002 avec l'Organisation des Nations unies pour l'alimentation et l'agriculture. L'OMS recommande aussi que les glucides consommés à partir de l'âge de 2 ans proviennent surtout de céréales complètes, de légumes, de fruits et de légumineuses. L'accent porte ainsi sur la qualité des glucides.\n\nCes lignes directrices visent à réduire le risque de prise de poids défavorable à la santé et de maladies non transmissibles liées à l'alimentation, comme le diabète de type 2, les maladies cardiovasculaires et certains cancers. Elles énoncent des repères généraux et ne constituent pas une dose de traitement pour une maladie donnée. L'OMS propose également des apports en fibres pour les enfants et les adolescents, présentés à part de la valeur destinée aux adultes et non détaillés ici."
+    },
+    {
+      "heading": "Liens avec les maladies chroniques",
+      "refs": [
+        "source-47fd1ca12b06d9c7f4c42142"
+      ],
+      "text": "Selon la synthèse de 2022, une consommation plus élevée de fibres naturelles est associée à moins de maladies métaboliques et cardiovasculaires, dont l'obésité et le diabète. Ses auteurs évoquent aussi une baisse de la pression artérielle et de certains marqueurs de l'inflammation, qui pourrait contribuer à la protection du cœur et des vaisseaux. Ils attribuent en outre aux fibres prébiotiques un effet protecteur contre le cancer colorectal. L'ampleur de cet effet n'est pas établie ici.\n\nCes liens demandent de la prudence. Les céréales et les autres produits végétaux contiennent d'autres composés, comme des antioxydants et des phytostérols, auxquels la même synthèse reconnaît un effet favorable au cœur. Il est donc difficile d'isoler la part propre aux fibres. À propos du cœur, les auteurs signalent aussi que les résultats d'une étude qu'ils commentent concernent les fibres de l'alimentation et non les suppléments.\n\nLes auteurs concluent que des études approfondies restent nécessaires sur la composition et la quantité de fibres en jeu, en relation avec le microbiote et avec les différentes maladies."
+    },
+    {
+      "heading": "Place dans la constipation chronique",
+      "refs": [
+        "source-ab2916e775076ab8217e50e4"
+      ],
+      "text": "Les lignes directrices de l'Association britannique de diététique, publiées en 2025, portent sur les adultes atteints de constipation chronique idiopathique, c'est-à-dire sans cause identifiée, et par ailleurs considérés comme en bonne santé. Elles recommandent les suppléments de psyllium pour améliorer certains aspects de la constipation. Parmi les aliments, elles retiennent notamment le kiwi et le pain de seigle. Elles citent aussi des options qui ne sont pas des fibres, comme l'oxyde de magnésium.\n\nEn revanche, elles ne formulent aucune recommandation sur le régime riche en fibres dans son ensemble. Des recommandations médicales antérieures le conseillaient pourtant. Les auteurs invoquent le manque d'essais contrôlés randomisés, c'est-à-dire avec répartition des participants par tirage au sort, évaluant un tel régime composé d'aliments variés. Le document n'est pas cohérent sur leur nombre : un passage en mentionne un seul, un autre aucun. L'essentiel des preuves concerne les suppléments. Cette absence de recommandation traduit un manque de données et ne démontre pas que le régime est inefficace.\n\nLe rôle des boissons reste lui aussi peu étudié. Le document cite une seule étude ayant ajouté 2 L d'eau par jour à une alimentation apportant 25 g de fibres par jour. Chez ces personnes constipées, les selles étaient devenues plus fréquentes et le recours aux laxatifs avait diminué par rapport au groupe témoin. Les auteurs demandent d'autres essais avant de conclure. Ces travaux ne s'appliquent qu'avec prudence aux constipations dues à une autre maladie."
+    },
+    {
+      "heading": "Effets indésirables et situations particulières",
+      "refs": [
+        "source-47fd1ca12b06d9c7f4c42142"
+      ],
+      "text": "Les fibres peuvent aussi provoquer des troubles. La synthèse de 2022 mentionne des ballonnements, des gaz, de la diarrhée, voire une occlusion intestinale, c'est-à-dire un blocage du passage dans l'intestin, lorsque l'apport est excessif chez des personnes qui boivent trop peu. Ces données ne permettent de préciser ni la fréquence de ces complications ni le seuil à partir duquel l'apport devient excessif.\n\nLa même synthèse estime que l'apport en fibres doit être limité et suivi médicalement dans certaines maladies digestives, comme la maladie de Crohn ou l'occlusion intestinale. Elle appelle aussi à la prudence en cas de malabsorption, quand l'intestin absorbe mal les nutriments, ou après une chirurgie de l'intestin. Cette position est celle de ses auteurs, et non une règle valable pour chaque patient ou chaque phase d'une maladie.\n\nLa maladie de Crohn et la rectocolite hémorragique sont des maladies inflammatoires chroniques de l'intestin. Leur cause n'est pas clairement établie. D'après la synthèse, le microbiote de personnes atteintes de maladies inflammatoires de l'intestin s'est montré capable de fermenter les fibres de façon comparable à celui de témoins sains. Un régime riche en fibres ne paraît donc pas suffire, à lui seul, à rétablir un microbiote sain. Les auteurs demandent davantage d'essais randomisés chez l'adulte et plus encore chez l'enfant avant que l'apport de fibres soit largement recommandé dans ces maladies."
+    }
+  ],
+  "slug": "article-894539f766a1995c4800d222",
+  "sources": [
+    {
+      "edition": "PMC9268622 · 2026-12-28 · f745e8a426d6ac547663d244cb71263365deb2e5ad12001480939f6a504d1dc5",
+      "id": "source-47fd1ca12b06d9c7f4c42142",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9268622.1/PMC9268622.1.xml",
+      "policy": {
+        "attribution": "Therapeutic Benefits and Dietary Restrictions of Fiber Intake: A State of the Art Review · PMC9268622 · 2026-12-28 · f745e8a426d6ac547663d244cb71263365deb2e5ad12001480939f6a504d1dc5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Therapeutic Benefits and Dietary Restrictions of Fiber Intake: A State of the Art Review · PMC9268622 · 2026-12-28 · f745e8a426d6ac547663d244cb71263365deb2e5ad12001480939f6a504d1dc5",
+      "url": ""
+    },
+    {
+      "edition": "PMC4949558 · 2026-12-28 · 2c2a93babe7058e99207f0f6fec6780576b796b08d73bd756ad0a4ed17ef94d1",
+      "id": "source-4c8f06783992316d8ecf1196",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4949558.1/PMC4949558.1.xml",
+      "policy": {
+        "attribution": "Review article: dietary fibre–microbiota interactions · PMC4949558 · 2026-12-28 · 2c2a93babe7058e99207f0f6fec6780576b796b08d73bd756ad0a4ed17ef94d1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Review article: dietary fibre–microbiota interactions · PMC4949558 · 2026-12-28 · 2c2a93babe7058e99207f0f6fec6780576b796b08d73bd756ad0a4ed17ef94d1",
+      "url": ""
+    },
+    {
+      "edition": "web-14aa6e2b48ff8425 · 2026-12-28 · 9999bb7b0f5454c87cfd142da3c863ce534238ca229d62f0f4e97b7fd11a2508",
+      "id": "source-065b5a06113f0fa1b22aff31",
+      "locator": "https://www.who.int/news/item//17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates",
+      "policy": {
+        "attribution": "WHO updates guidelines on fats and carbohydrates · web-14aa6e2b48ff8425 · 2026-12-28 · 9999bb7b0f5454c87cfd142da3c863ce534238ca229d62f0f4e97b7fd11a2508",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WHO updates guidelines on fats and carbohydrates · web-14aa6e2b48ff8425 · 2026-12-28 · 9999bb7b0f5454c87cfd142da3c863ce534238ca229d62f0f4e97b7fd11a2508",
+      "url": ""
+    },
+    {
+      "edition": "web-3fd180d4eb5b9b73 · 2026-12-28 · 02d84a4bf54281fe25f37464333a2f6cf1d32925db167a779b753c035a5ea7b9",
+      "id": "source-d6dee670d973675284ee45f0",
+      "locator": "https://www.who.int/publications/i/item/9789240073593",
+      "policy": {
+        "attribution": "Carbohydrate intake for adults and children: WHO guideline · web-3fd180d4eb5b9b73 · 2026-12-28 · 02d84a4bf54281fe25f37464333a2f6cf1d32925db167a779b753c035a5ea7b9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Carbohydrate intake for adults and children: WHO guideline · web-3fd180d4eb5b9b73 · 2026-12-28 · 02d84a4bf54281fe25f37464333a2f6cf1d32925db167a779b753c035a5ea7b9",
+      "url": ""
+    },
+    {
+      "edition": "PMC12623288 · 2026-12-28 · 23917b656f9d5c6c18014c01d45cedca9c839197e73c801e39dba12edf0f51de",
+      "id": "source-ab2916e775076ab8217e50e4",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12623288.1/PMC12623288.1.xml",
+      "policy": {
+        "attribution": "British Dietetic Association Guidelines for the Dietary Management of Chronic Constipation in Adults · PMC12623288 · 2026-12-28 · 23917b656f9d5c6c18014c01d45cedca9c839197e73c801e39dba12edf0f51de",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "British Dietetic Association Guidelines for the Dietary Management of Chronic Constipation in Adults · PMC12623288 · 2026-12-28 · 23917b656f9d5c6c18014c01d45cedca9c839197e73c801e39dba12edf0f51de",
+      "url": ""
+    },
+    {
+      "edition": "PMC4007020 · 2026-12-28 · 275a89b23c19c5631d6373a5a7ccb077fd2806463db46367ddd8944f03ff12ee",
+      "id": "source-f8de965ebbceaafa48335538",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4007020.1/PMC4007020.1.xml",
+      "policy": {
+        "attribution": "CODEX-aligned dietary fiber definitions help to bridge the ‘fiber gap’ · PMC4007020 · 2026-12-28 · 275a89b23c19c5631d6373a5a7ccb077fd2806463db46367ddd8944f03ff12ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CODEX-aligned dietary fiber definitions help to bridge the ‘fiber gap’ · PMC4007020 · 2026-12-28 · 275a89b23c19c5631d6373a5a7ccb077fd2806463db46367ddd8944f03ff12ee",
+      "url": ""
+    },
+    {
+      "edition": "PMC5413815 · 2026-12-28 · a1baae2172d8c2d09b72c2799aada06a60a24602860c7485098c99e9ae4d326b",
+      "id": "source-d2c69fb04fdca8960f3e2d91",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5413815.1/PMC5413815.1.xml",
+      "policy": {
+        "attribution": "Fiber supplements and clinically proven health benefits: How to recognize and recommend an effective fiber therapy · PMC5413815 · 2026-12-28 · a1baae2172d8c2d09b72c2799aada06a60a24602860c7485098c99e9ae4d326b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fiber supplements and clinically proven health benefits: How to recognize and recommend an effective fiber therapy · PMC5413815 · 2026-12-28 · a1baae2172d8c2d09b72c2799aada06a60a24602860c7485098c99e9ae4d326b",
+      "url": ""
+    }
+  ],
+  "title": "Fibre alimentaire",
+  "type": "Article"
+}
