@@ -1,10 +1,58 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "2a7ad00eb52e9a36d23eb83cbbb760bd1458a9ceebf8a3efd0894c490a085a74": [
+      [
+        401,
+        426,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "29f38ef4053abe7575d2db2414710d7303c707af3fdf68f8c3dcb1d01fbcd953": [
+      [
+        533,
+        543,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        581,
+        594,
+        "article-3cec1d46d8d0e7edb6412023"
+      ]
+    ],
+    "804b99fffbe16bb3295244403519e8331535ebb55d5524e788b9d0091f714e70": [
+      [
+        294,
+        326,
+        "article-933e9996a6e12a6193563628"
+      ],
+      [
+        703,
+        724,
+        "article-01d67adf686ad4d8d78d2213"
+      ]
+    ]
+  },
+  "refused": {
+    "f95e40e29bdc07768b85db6cd4c05f08c7a28bd6baa16406f2946ee5871b88d5": [
+      [
+        33,
+        45,
+        "article-18b4f5d933e6965817dedc18"
+      ],
+      [
+        558,
+        583,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
   "names": {
     "title": "Intelligence artificielle symbolique",
+    "proper": false,
     "forms": [
+      "Intelligence artificielle symbolique",
       "IA symbolique",
+      "intelligences artificielles symboliques",
       "approche symbolique de l'intelligence artificielle"
     ]
   }
