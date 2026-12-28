@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "La pénicilline est un médicament antibiotique de la famille des bêta-lactamines, issu de moisissures Penicillium et découvert par Alexander Fleming en 1928.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/histoire-de-la-medecine",
+  "alias": "penicilline",
+  "filename": "article-661f2e47b6d26c4215d9f7f9.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "879ad364f707d922e3aa4463ce1280f911dbae68c250da29556e49d62ae138b1",
+    "layout.json": "1ad661eb783738a8252314d7592bbd9e54b4093cb7dc4b522b329ae35373dceb",
+    "links.json": "d5ea70db80221b79dfdd0a971bec24af9d08e4578bc6e5a49efaa1da300bb6cc",
+    "record.json": "62c176e9b2df0f4704dc4aacde104b1eb9304a36ddaf6bb2683ab86e3ef8307f"
+  }
+}
