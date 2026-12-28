@@ -349,6 +349,12 @@ class Site:
         raise SystemExit("The local site did not start.")
 
     def get(self, path, headers={}, data=None):
+        """The answer with what it used: memory, seconds and temporary files."""
+        with Passing(self.place) as passing:
+            answer = self.asked(path, headers, data)
+        return *answer, passing.most / 1048576
+
+    def asked(self, path, headers, data):
         (self.place / "peak").unlink(missing_ok=True)
         began = time.time()
         opener = urllib.request.build_opener(type("Stay", (urllib.request.HTTPRedirectHandler,), {"redirect_request": lambda *_: None}))
@@ -382,8 +388,8 @@ def reading(table, site, facts, place, env, cache):
     limits, article = LIMITS["reading"], facts["article"]
     (place / "facts.json").write_text(json.dumps(facts))
     before = disk(*cache())
-    status, _, memory, seconds = site.get("/fr/wiki/")
-    table.add("prepare the pages", limits["prepare the pages"], memory, seconds, (disk(*cache()) - before) / 1048576, 0, "" if status == 200 else f"answer {status}")
+    status, _, memory, seconds, passing = site.get("/fr/wiki/")
+    table.add("prepare the pages", limits["prepare the pages"], memory, seconds, (disk(*cache()) - before) / 1048576, passing, "" if status == 200 else f"answer {status}")
     table.add("prepare the pages beside the visits", limits["prepare the pages beside the visits"], *alone(place, env, "prepare the pages beside the visits", [place / "beside"]))
     shutil.rmtree(place / "beside", ignore_errors=True)
     page = json.loads(site.get(f"/api/reader/pages/{article}?lang=fr")[1])
@@ -399,7 +405,7 @@ def reading(table, site, facts, place, env, cache):
             ("older address", "/reader?slug=" + urllib.request.quote(slug), 302), ("page unknown", "/fr/wiki/adresse-inconnue", 404)):
         results = [site.get(path) for _ in range(3)]
         fault = "" if all(status == expected for status, *_ in results) else f"answer {results[0][0]}"
-        table.add(name, limits[name], max(r[2] for r in results), sorted(r[3] for r in results)[1], 0, 0, fault)
+        table.add(name, limits[name], max(r[2] for r in results), sorted(r[3] for r in results)[1], 0, max(r[4] for r in results), fault)
     record = json.loads(site.get(f"/api/reader/sources/{facts['source']}?lang=fr")[1])
     facts |= dict(citation=record["references"][0]["citationId"], sourceEdition=record["edition"] or "unknown")
 
@@ -408,7 +414,7 @@ def renewed(table, site, facts, place, env, cache):
     """A knowledge has just arrived: the visit answers at once, and the next pages are prepared beside it."""
     *_, fault = alone(place, env, "add a knowledge: de passage", ())
     before = disk(*cache())
-    status, _, memory, seconds = site.get("/fr/wiki/")
+    status, _, memory, seconds, passing = site.get("/fr/wiki/")
     limit = LIMITS["reading"]["page during a preparation"]
     fault = fault or ("" if status == 200 else f"answer {status}")
     for _ in range(400):
@@ -417,7 +423,7 @@ def renewed(table, site, facts, place, env, cache):
         time.sleep(.25)
     else:
         fault = fault or "the next pages never came"
-    table.add("page during a preparation", limit, memory, seconds, max(0, disk(*cache()) - before) / 1048576, 0, fault)
+    table.add("page during a preparation", limit, memory, seconds, max(0, disk(*cache()) - before) / 1048576, passing, fault)
 
 
 def measured_code():
@@ -485,13 +491,12 @@ def measure(args):
                                             ("older list of every text", "/api/reader?lang=fr", {}), ("older export of every text", "/api/reader/package?lang=fr", {}),
                                             ("R05 of every text by the site", "/v1/exports", {"Content-Type": "application/json"}, whole),
                                             ("older export of a text", f"/api/reader/export?lang=fr&id={facts['article']}", {})):
-                    with Passing(place) as passing:
-                        status, body, memory, seconds = site.get(path, headers, *data)
+                    status, body, memory, seconds, passing = site.get(path, headers, *data)
                     held = json.loads(body) if status == 200 else {}
                     held = held["package"]["packages"][0] if "package" in held else held
                     rows = held.get("pages") or held.get("articles") or [held]
                     fault = "" if status == 200 and len(rows) > (facts["count"] // 3 if "every" in name else 0) else f"answer {status}"
-                    table.add(name, limits[name], memory, seconds, 0, passing.most / 1048576, fault)
+                    table.add(name, limits[name], memory, seconds, 0, passing, fault)
                 (place / "addition.json").write_text(sp.run(["php", "-r", ADDITION, facts["article"]], cwd=APP, env=env, check=True, capture_output=True, text=True).stdout)
                 for name in [name for name in limits if name not in table.done]:
                     table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge", place / "written"]))
