@@ -1,6 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "927544c4c8167d1818e6cb809800c1931d63418089e36200f75e28b07444973e": [
+      [
+        470,
+        480,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "6caa73819e8cd3e1ec54df0b4aa52110082458c5dbc71e7a256284ae21909c02": [
+      [
+        324,
+        330,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "9040df7896eda1bd76803efe0586e69c9f0f30e38739a5a40dcb3276991d2ae2": [
+      [
+        117,
+        136,
+        "article-34d8f4bef247ec22faa6f5de"
+      ],
+      [
+        2106,
+        2129,
+        "article-78c5bf95a3f4f00b3f7ceda4"
+      ]
+    ]
+  },
+  "refused": {
+    "83db7b2ccea380e54348f918744ea05b2c92b52c35eb673878de362e268a8fad": [
+      [
+        1071,
+        1079,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
   "names": {
     "title": "Régime pauvre en FODMAP",
     "proper": false,
