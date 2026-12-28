@@ -1,9 +1,73 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "45d99c156a96b51bafb5161fa84a4b6d3d7d9f1582e294c264d4534e7528e86e": [
+      [
+        502,
+        509,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        517,
+        532,
+        "article-f3ff1c3073dfb2bbac5524fd"
+      ]
+    ],
+    "15e999cd5a0f10cebcf474d1dda8ee582b19599f6e01ef0f7756d9028e7573fc": [
+      [
+        635,
+        646,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "4c332dff9f3958d873ada3b76e8b0dddb1ba4a1e1056939aa9f8478dea77e9b0": [
+      [
+        619,
+        633,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "38b61c13372eabe960500b34d26ada8afe57e6273767c55cc27dde3d2ed672b9": [
+      [
+        752,
+        769,
+        "article-a2c238e3ca62ce04e6c7f3ef"
+      ]
+    ],
+    "0587fff009cddee41d103e718319eee2c23b733449132a4aef27ca86b90527d5": [
+      [
+        3,
+        7,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "d3a05afc2679ba4cee30fee252273b98258ebeed02adffa75215d54f2542634a": [
+      [
+        178,
+        188,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        241,
+        251,
+        "article-c3945c56e5be4461f4e4f913"
+      ]
+    ]
+  },
+  "refused": {
+    "bb3c1a862bffdbd6e9e3b263cc2be078714f6eebb1fd3075612e1b4cafe69b8e": [
+      [
+        92,
+        98,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
   "names": {
     "title": "File informatique",
+    "proper": false,
     "forms": [
+      "File informatique",
+      "Files informatiques",
       "file",
       "file d'attente",
       "file FIFO",
