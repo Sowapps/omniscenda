@@ -1,9 +1,56 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "4499d36accb69b55dcad6eb29c03518fb33568f10f2eec27ddf800ef03822bcc": [
+      [
+        804,
+        817,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ],
+    "0f979833b803fd8620317ccf539941b1fed206388fc9f95422a253c5d4ee792a": [
+      [
+        75,
+        109,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "d17a2ca946ec2edd1a867cd47613c6335dda0fe96274438e5aa978529fee5b54": [
+      [
+        1207,
+        1230,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ],
+    "35fe3724cb2658ba28e57e6ac3fdb5c352c63e4f59885a03331c77857a5fed81": [
+      [
+        288,
+        305,
+        "article-1d14d1e5b16fac1816d3be30"
+      ]
+    ]
+  },
+  "refused": {
+    "4499d36accb69b55dcad6eb29c03518fb33568f10f2eec27ddf800ef03822bcc": [
+      [
+        1199,
+        1207,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "9cf956f1cc4e84fa872a9ad40713bd305b554530e6d7e6d3cb8171a4df44345e": [
+      [
+        577,
+        584,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Moelle épinière",
+    "proper": false,
     "forms": [
+      "Moelle épinière",
+      "moelles épinières",
       "moelle spinale"
     ]
   }
