@@ -1,6 +1,60 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "6ae1e3732cbbf39f97e9fb237ac9e0750d2962adf445e04ee8bb5d29d42b8b59": [
+      [
+        103,
+        128,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        143,
+        168,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "12763e09c5e00a6ffff6553236d443ab21ee1cace83abf3b695c2c5e051b8ce6": [
+      [
+        7,
+        31,
+        "article-ecd59cc71faaf85b577adf51"
+      ],
+      [
+        1134,
+        1148,
+        "article-7d29ae059ab93809b8ed7f49"
+      ]
+    ],
+    "40ab664be8d5a104d3be614ff34d0abfb7fb90e34521c115e90ac778832d2529": [
+      [
+        21,
+        49,
+        "article-42733f6776308b15ea28f30b"
+      ]
+    ],
+    "d975a9815e86005b774109702e2eef128292dbbac12951d14e7f3c3c5cde4377": [
+      [
+        970,
+        995,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
+  "refused": {
+    "1ed8586603516a540653f55eaaddd9a0a8d388b57b0589f700a60e11bd5cf0dd": [
+      [
+        1052,
+        1057,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "144eea756ba843a2245f71076a91a6a02786444856cd682f3183504826b3dc31": [
+      [
+        336,
+        347,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
   "names": {
     "title": "Apprentissage auto-supervisé",
     "proper": false,
