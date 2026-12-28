@@ -1,9 +1,84 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "09faff416f66e219df7f57f066a5cc16ec4ab39d1a70f5dce9b542a7f297d7ee": [
+      [
+        62,
+        87,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        106,
+        131,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        136,
+        146,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        520,
+        552,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ],
+    "dbbc86addaf3f4221a152a3ede450d1df13d1050592606a96194569152836321": [
+      [
+        22,
+        46,
+        "article-ecd59cc71faaf85b577adf51"
+      ],
+      [
+        587,
+        590,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        871,
+        899,
+        "article-c3b6c04e35fff73611514cde"
+      ]
+    ],
+    "3f3249a98e4a743dd70f92780d210b9c13736bb17e0bbe5bf022d3c2ba19200e": [
+      [
+        1125,
+        1146,
+        "article-01d67adf686ad4d8d78d2213"
+      ]
+    ],
+    "9904f0f01d973562cc9a5c1be5f0ce3c47992d4d834ca52e1758cad2a421f113": [
+      [
+        274,
+        282,
+        "article-05c45d5f7aed146846c59d1d"
+      ],
+      [
+        341,
+        349,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        380,
+        386,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "97de6e4dc5548e707dbf6152cc8491a6caa7f42c570be2982585620f7bfd90fe": [
+      [
+        734,
+        746,
+        "article-c82c1bfcfc57899acf0aa886"
+      ]
+    ]
+  },
   "names": {
     "title": "Apprentissage non supervisé",
+    "proper": false,
     "forms": [
+      "Apprentissage non supervisé",
+      "Apprentissages non supervisés",
       "apprentissage automatique non supervisé",
       "apprentissage machine non supervisé"
     ]
