@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Disque SSD",
+    "proper": false,
     "forms": [
+      "Disque SSD",
+      "disques SSD",
       "SSD",
       "solid-state drive",
       "disque à semi-conducteurs",
