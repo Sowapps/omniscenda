@@ -1,0 +1,65 @@
+{
+  "texts": {
+    "f2836d71c711f0f9a11d9d57a9428097f42569d663e059f7287dbf06829b7516": [
+      [
+        45,
+        71,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "24e9d11ce6a83d16dfc06515790bb6e176893ce504bf6e05147ec54980ca06a4": [
+      [
+        671,
+        690,
+        "article-90e07880847efc3d908bcd91"
+      ]
+    ]
+  },
+  "refused": {
+    "f2836d71c711f0f9a11d9d57a9428097f42569d663e059f7287dbf06829b7516": [
+      [
+        648,
+        655,
+        "article-85b0e558b8e9210818e1ccbd"
+      ]
+    ],
+    "92a2bc68f6b808222c1a7bd7ef48bd9fcffea3e92e0356f593f6648f87331781": [
+      [
+        756,
+        764,
+        "article-8d027e5263c26dd5c337155f"
+      ]
+    ],
+    "24e9d11ce6a83d16dfc06515790bb6e176893ce504bf6e05147ec54980ca06a4": [
+      [
+        294,
+        301,
+        "article-85b0e558b8e9210818e1ccbd"
+      ],
+      [
+        480,
+        498,
+        "article-6240e00c129ecc54312d65f8"
+      ],
+      [
+        656,
+        664,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "9c8d891dcc7464cb34eff75ffafa9621ef837bc27b458f4cd674e5f9007ed61a": [
+      [
+        485,
+        493,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mourèze",
+    "proper": true,
+    "forms": [
+      "Mourèze"
+    ]
+  }
+}
