@@ -2,6 +2,11 @@
   "texts": {
     "a125ce977d92f6bcc271c8b26778967333bc383d80545616bae9b8bd88c1d5b4": [
       [
+        902,
+        909,
+        "article-d3a759033ee070c66ea95b55"
+      ],
+      [
         944,
         954,
         "article-3b7041bf43a3f3a41b54ce53"
@@ -66,6 +71,13 @@
         824,
         835,
         "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "1696c24350a3a597de059292e9d775a8b935febb544bcfe5f8f998d5605f4e37": [
+      [
+        1945,
+        1950,
+        "article-9376358857ba4260ec57dc2c"
       ]
     ]
   },
