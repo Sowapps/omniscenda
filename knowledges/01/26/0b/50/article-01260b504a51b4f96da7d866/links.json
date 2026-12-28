@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "3c786efce136c01fd516471df0331106e5d083b61057a9ab99a522366686095f": [
+      [
+        58,
+        83,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "f18926b5651c3a2b1deee8532d6861bd8513db89ade86f2c5178cb179b9e8cbf": [
+      [
+        3,
+        25,
+        "article-3c7b2a506436b9b52ea96903"
+      ],
+      [
+        1093,
+        1118,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ],
+    "606d2de289a3ab3b5c07698f8c0ebf009443c69c3b36b556bf63f5ecd9faeb86": [
+      [
+        308,
+        329,
+        "article-bc839ecc9d05812a48f84abe"
+      ]
+    ]
+  },
+  "refused": {
+    "b299327731c1ea7954450eff23a4a9be4451eb870ffba345761d3162dc8f5624": [
+      [
+        272,
+        299,
+        "article-695c4cee526074bc97eb1711"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Évaluation humaine",
+    "proper": false,
+    "forms": [
+      "Évaluation humaine",
+      "évaluations humaines",
+      "évaluation par des humains",
+      "évaluation par des juges humains"
+    ]
+  }
+}

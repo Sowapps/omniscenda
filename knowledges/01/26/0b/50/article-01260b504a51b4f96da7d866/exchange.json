@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Méthode d'évaluation en intelligence artificielle où des personnes jugent la qualité des sorties d'un modèle, par notation, comparaison ou annotation.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/evaluation",
+  "alias": "evaluation-humaine",
+  "filename": "article-01260b504a51b4f96da7d866.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ffd999b2604de42d10bb93378ec836afd2f43a36dfdfe145bb4ca77e4ca84b67",
+    "layout.json": "ea352a713b661ede907d3ff94334c9fb9549e246ac31c76a91d60778216279e6",
+    "links.json": "a73506dfff37e04ff7d5ac3ad3057f5e2d3be8010def053a2bb62f29dddf981f",
+    "record.json": "81e2b98eccaa143e92a3ce6f1f9c6693f37035b53135a860d61bb8e1818e07f9"
+  }
+}
