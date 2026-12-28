@@ -13,9 +13,24 @@
         455,
         "article-a254445d87e5bbb2d5f752b0"
       ]
+    ],
+    "0a3c203cd78ffdd20d54697b412261cda000ba90e07b7a59f7d3238ba0d23b70": [
+      [
+        918,
+        962,
+        "article-67aaab8d82524b0c04d5b427"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "47226b4ca83e038f2e0c384c5f91b231689bb9c8fc119ba10b1ba040b933ca64": [
+      [
+        739,
+        742,
+        "article-67aaab8d82524b0c04d5b427"
+      ]
+    ]
+  },
   "names": {
     "title": "Identifiant numérique d’objet",
     "proper": false,
