@@ -1,6 +1,70 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "6f40fbc7dc06bf2d87ff03b276fafcd49d1a5692c6207d233a01d19d52cd74b5": [
+      [
+        376,
+        386,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        546,
+        563,
+        "article-c6e8fdd8150aca97830e5322"
+      ],
+      [
+        592,
+        598,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ],
+    "f3a996b103e48905baa40300492a1c9d491648d4c4745707ceecaa40242b1205": [
+      [
+        49,
+        56,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        1061,
+        1067,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "28fd9e5f62194a05fbfcfca9fc3991c3fc795cf6e57bbcb117d182baaa47a2da": [
+      [
+        919,
+        929,
+        "article-5defb93ffb7bd8e7f85f62fb"
+      ],
+      [
+        954,
+        964,
+        "article-4535780687a764594818cdaa"
+      ]
+    ],
+    "1eb7ba599697fbf495cbed6082adb2b92cffcd799536cf831290798ca3adbc87": [
+      [
+        550,
+        566,
+        "article-ad8ff8f0385137c138f49906"
+      ]
+    ]
+  },
+  "refused": {
+    "6f40fbc7dc06bf2d87ff03b276fafcd49d1a5692c6207d233a01d19d52cd74b5": [
+      [
+        45,
+        52,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "1eb7ba599697fbf495cbed6082adb2b92cffcd799536cf831290798ca3adbc87": [
+      [
+        727,
+        740,
+        "article-6ef089503ce144413f5d0181"
+      ]
+    ]
+  },
   "names": {
     "title": "Pâte à pizza",
     "proper": false,
