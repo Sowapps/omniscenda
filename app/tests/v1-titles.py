@@ -1039,7 +1039,7 @@ class Titles(unittest.TestCase):
         class Between(type(catalogue)):
             def dossiers(self, only=None):
                 found = super().dossiers(**(dict(only=only) if only else {}))
-                return {only: unittest.mock.Mock(withdrawn=False, revision=found[only].revision + 1, meta=found[only].meta)} if only else found
+                return {only: unittest.mock.Mock(withdrawn=False, revision=found[only].revision + 1, meta=found[only].meta, entry=found[only].entry)} if only else found
         kept = {}
         with patch.object(knowledge_subjects, "move", side_effect=AssertionError), patch.object(knowledge_subjects, "Catalogue", Between):
             later = knowledge_subjects.sort(trade, catalogue, {}, rows, invoke, 1, lambda text: None, lambda placed: kept.update(now=dict(placed)), whole="")
@@ -1047,6 +1047,14 @@ class Titles(unittest.TestCase):
         found = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), saved[-1], rows, lambda *rest, **options: self.fail("asked twice"), 9, lambda text: None,
                                         lambda placed: saved.append(dict(placed)), whole="")
         read = exchange.Catalogue(trade.current()).dossiers()
+        # A lost receipt asks nothing more. Another text that came by itself to the chosen place was read by nobody.
+        decided, counted = {**saved[-1], keys[0]: dict(to="medecine/nouvelle-rubrique", since="2026-12-27", revision=dossiers[keys[0]].revision)}, []
+        silent = lambda prompt, *rest, usage, **options: counted.append(len(json.loads(prompt)["rows"])) or dict(moves=[])
+        knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), decided, rows, silent, 9, lambda text: None, whole="")
+        self.assertEqual(counted, [])
+        with patch.dict(read[keys[0]].entry["article"], lead="Un autre texte."), patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: read[only]} if only else read):
+            knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), decided, rows, silent, 9, lambda text: None, whole="")
+        self.assertEqual(counted, [1])
         # Only the added topic takes a text. Its words, translated title, address and earlier editions stay.
         self.assertEqual((found["moved"], found["left"], set(saved[-1])), ([dossiers[keys[0]].title], 0, set(keys)))
         self.assertEqual({key for key in dossiers if read[key].meta["group"] != dossiers[key].meta["group"]}, {keys[0]})
