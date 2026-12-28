@@ -1,0 +1,246 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c3b6c04e35fff73611514cde",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'apprentissage auto-supervisé (en anglais self-supervised learning, abrégé SSL) est une méthode d'apprentissage automatique, branche de l'intelligence artificielle. Un modèle s'y entraîne sur des données que personne n'a étiquetées, en tirant de ces données elles-mêmes les réponses qu'il doit apprendre à trouver. On peut par exemple masquer un mot dans une phrase et demander au modèle de le deviner : la phrase d'origine fournit la bonne réponse. Cet entraînement est le plus souvent une étape préparatoire. Le modèle obtenu est ensuite adapté à une tâche précise, comme classer des textes ou reconnaître des objets, souvent à l'aide d'exemples étiquetés. La méthode sert notamment au traitement du langage, des images et de la parole. Son intérêt principal est de réduire le recours à l'annotation humaine, qui est lente et coûteuse. Elle ne le supprime pas toujours, et elle demande en général beaucoup de données brutes.",
+  "leadRefs": [
+    "source-6f2c56d9f2b5993f008d8875",
+    "source-8d1f885d5d56b49299400fc1",
+    "source-29b4652522670da2f1a65173",
+    "source-0d48cdfa80cf109c4bacfb9b",
+    "source-05911859a8e275c28f984d19",
+    "source-6389ea94ee0f8e6d6f2140c1"
+  ],
+  "policy": {
+    "attribution": "Apprentissage auto-supervisé",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et étapes",
+      "refs": [
+        "source-29b4652522670da2f1a65173",
+        "source-6f2c56d9f2b5993f008d8875",
+        "source-8d1f885d5d56b49299400fc1",
+        "source-0d48cdfa80cf109c4bacfb9b"
+      ],
+      "text": "Dans l'apprentissage supervisé classique, on compare les réponses du modèle à des réponses correctes, généralement fournies par des personnes. L'apprentissage auto-supervisé garde cette comparaison, mais la réponse correcte est déduite des données. L'idée générale est de prédire une partie cachée ou non observée d'un exemple à partir de la partie visible : des mots absents d'un texte, ou les images passées ou futures d'une vidéo.\n\nLe travail se déroule d'ordinaire en deux temps. Le premier est le préentraînement. Le modèle y résout une tâche dite prétexte, dont les réponses, appelées pseudo-étiquettes, sont produites automatiquement. Cette tâche n'est pas forcément utile en elle-même. Elle sert surtout à faire acquérir au modèle des représentations, c'est-à-dire une description interne des données qui en retient des traits réutilisables.\n\nLe second temps est le transfert vers une tâche dite aval, celle qui intéresse vraiment l'utilisateur, par exemple la détection d'objets dans une image. On poursuit souvent l'entraînement du modèle sur cette tâche, ce que l'on appelle l'ajustement fin. C'est à ce stade que des étiquettes humaines peuvent redevenir nécessaires."
+    },
+    {
+      "heading": "Place parmi les autres formes d'apprentissage",
+      "refs": [
+        "source-29b4652522670da2f1a65173",
+        "source-6f2c56d9f2b5993f008d8875",
+        "source-8d1f885d5d56b49299400fc1"
+      ],
+      "text": "La frontière avec l'apprentissage non supervisé, qui travaille lui aussi sans étiquettes, ne fait pas l'accord des auteurs. Une page explicative d'IBM range l'apprentissage auto-supervisé parmi les méthodes non supervisées, tout en le disant proche de l'apprentissage supervisé, puisqu'il mesure ses résultats par rapport à une réponse de référence. Elle réserve plutôt le reste du non supervisé à des usages comme le regroupement d'exemples semblables ou la détection d'anomalies. Un article de Meta, entreprise qui développe de tels modèles, juge au contraire l'expression « non supervisé » mal définie et trompeuse : la méthode reçoit bien des signaux de supervision, et même beaucoup selon lui. D'autres auteurs, cités par une synthèse diffusée sur arXiv, appellent auto-supervisée toute méthode sans étiquettes humaines, ce qui revient presque à confondre les deux notions.\n\nLa différence avec l'apprentissage semi-supervisé est plus nette. Celui-ci combine dès le départ des données étiquetées et non étiquetées. Il peut par exemple se servir d'un petit nombre d'exemples annotés pour deviner les étiquettes des autres."
+    },
+    {
+      "heading": "Origines et essor",
+      "refs": [
+        "source-29b4652522670da2f1a65173",
+        "source-6f2c56d9f2b5993f008d8875",
+        "source-8d1f885d5d56b49299400fc1",
+        "source-02c5fa62f4285a608c12ae48",
+        "source-0d48cdfa80cf109c4bacfb9b"
+      ],
+      "text": "La pratique est plus ancienne que la vogue de son nom. Selon IBM, certaines techniques aujourd'hui rattachées à cette famille ont précédé l'expression de plusieurs années. C'est le cas des autoencodeurs, des modèles qui compressent une donnée puis tentent de la reconstruire. La même page indique que l'expression est souvent attribuée au chercheur Yann LeCun, qui l'a défendue publiquement en 2019, mais que le nom et l'idée formelle pourraient remonter à un article de 2007 de Raina et ses collègues. L'origine exacte du terme reste donc incertaine.\n\nLe traitement du langage a joué un rôle précoce. L'article de Meta y fait figurer un modèle de Collobert et Weston de 2008, puis Word2Vec, qui apprend à représenter les mots par des suites de nombres, et plus tard BERT. Pour les images, les premières méthodes reposaient surtout sur des tâches prétextes conçues à la main. L'apprentissage contrastif, qui compare des exemples entre eux, a ensuite donné de bons résultats, de même que la reconstruction d'images masquées."
+    },
+    {
+      "heading": "Grandes familles de méthodes",
+      "refs": [
+        "source-8d1f885d5d56b49299400fc1",
+        "source-0d48cdfa80cf109c4bacfb9b",
+        "source-e379cb7629f6b4f3fbee6e89",
+        "source-6f2c56d9f2b5993f008d8875",
+        "source-02c5fa62f4285a608c12ae48"
+      ],
+      "text": "Les classements varient selon les auteurs. Trois idées reviennent souvent dans le domaine de l'image.\n\nLa première consiste à inventer un exercice à partir du contexte. Le modèle doit retrouver de quel angle une image a été tournée, remettre en place ses morceaux ou rendre ses couleurs à une version en niveaux de gris. Une synthèse publiée en 2022 dans la revue Entropy souligne la faiblesse de ces exercices : comme ils sont conçus à la main, ce qu'ils apprennent peut mal se généraliser.\n\nLa deuxième est l'apprentissage contrastif. On crée deux variantes d'une même image, par exemple en la recadrant et en modifiant ses couleurs. Le modèle apprend à leur donner des représentations proches, et à éloigner celles d'images différentes. Cette opposition écarte un piège appelé effondrement, où le modèle ignorerait ce qu'il reçoit et donnerait la même représentation à toutes les images. D'autres méthodes évitent ce piège sans comparer explicitement des images différentes.\n\nLa troisième est générative : on cache une partie de la donnée et le modèle la reconstitue. L'autoencodeur masqué, ou MAE, retire ainsi au hasard des carrés d'une image et en prédit les pixels. Des méthodes combinent aussi l'approche contrastive et l'approche générative."
+    },
+    {
+      "heading": "Modèles de langue",
+      "refs": [
+        "source-6f2c56d9f2b5993f008d8875",
+        "source-d211d92b70faafc5f97203fd",
+        "source-8d1f885d5d56b49299400fc1"
+      ],
+      "text": "Le texte se prête bien à la méthode, car les mots manquants se devinent parmi un vocabulaire fini. Le modèle peut attribuer une probabilité à chacun d'eux.\n\nBERT illustre le masquage. Ses auteurs choisissent au hasard 15 % des unités d'un texte, mots ou fragments de mots, et entraînent le modèle à les retrouver d'après ce qui précède et ce qui suit. Un second exercice lui demande si une phrase suit réellement une autre : c'est vrai dans 50 % des cas, et la phrase est tirée au hasard dans les autres. Le corpus comptait 3,3 milliards de mots. Le modèle a ensuite été ajusté et évalué sur 11 tâches de traitement du langage.\n\nLes modèles GPT suivent une autre voie. Ils lisent le texte dans un seul sens et prédisent chaque unité à partir des précédentes. Là encore, le texte fournit lui-même la réponse. D'après la synthèse diffusée sur arXiv, ces approches génératives dominent le traitement du langage, de BERT et GPT jusqu'aux grands modèles de langue plus récents. L'approche contrastive y est plus délicate, car changer un seul mot peut inverser le sens d'une phrase."
+    },
+    {
+      "heading": "Images et parole",
+      "refs": [
+        "source-e379cb7629f6b4f3fbee6e89",
+        "source-02c5fa62f4285a608c12ae48",
+        "source-05911859a8e275c28f984d19"
+      ],
+      "text": "Les progrès en image se mesurent souvent sur ImageNet, une vaste collection de photographies étiquetées. Les auteurs de SimCLR, une méthode contrastive, y rapportent 76,5 % de bonnes réponses. Ce chiffre est obtenu en ajoutant un classifieur simple, entraîné sur les représentations apprises sans étiquettes. C'était, en valeur relative, 7 % de mieux que le meilleur résultat comparable, daté de 2019.\n\nLes auteurs de MAE proposent, eux, de masquer une grande part de l'image, par exemple 75 %. Ils expliquent ce taux élevé par la redondance des images : un petit trou se comble facilement d'après son voisinage, sans comprendre la scène. Un grand modèle ainsi préparé atteint 87,8 % de bonnes réponses, mais après un ajustement fin sur ImageNet. Les deux résultats ne sont donc pas directement comparables. Avec un simple classifieur et un même type de réseau, les auteurs de MAE relèvent d'ailleurs 75,8 % pour leur méthode, contre 77,6 % pour une méthode contrastive. Le classement dépend ainsi de la manière d'évaluer.\n\nPour la parole, wav2vec 2.0 apprend à identifier des portions masquées d'un enregistrement. Meta indique l'avoir préentraîné sur 53 mille heures de livres audio sans transcription, puis ajusté avec 10 minutes de parole transcrite. Le taux d'erreur sur les mots annoncé était de 5,2 % pour une parole claire et de 8,6 % pour une parole bruitée. Ces mesures viennent de l'entreprise elle-même et portent sur un seul jeu de lectures à voix haute, LibriSpeech. Elles ne garantissent pas le même niveau dans une conversation ou dans une autre langue."
+    },
+    {
+      "heading": "Un usage étudié : l'imagerie médicale",
+      "refs": [
+        "source-6389ea94ee0f8e6d6f2140c1",
+        "source-29b4652522670da2f1a65173"
+      ],
+      "text": "En médecine, annoter une image exige du temps d'expert, ce qui rend la méthode attrayante. Une revue systématique publiée en 2023 dans NPJ Digital Medicine a rassemblé les travaux consacrés au classement d'images médicales. Dans la majorité des cas, les modèles préentraînés de façon auto-supervisée faisaient mieux que les mêmes modèles sans ce préentraînement. Le gain relatif d'exactitude allait de 0,440 à 29,2 % selon les études. Cinq études signalaient au contraire une légère baisse, de 0,980 à 4,51 %.\n\nLes auteurs recommandent la méthode lorsque des données adaptées existent, surtout si les annotations sont rares. Ils ne désignent pas de meilleure stratégie, car seule une partie des études en comparent plusieurs. Ils avertissent aussi que l'avantage apparent des stratégies combinées peut tenir à un biais de publication, c'est-à-dire à la tendance à publier surtout les résultats favorables. Ces chiffres décrivent la performance de modèles sur des jeux d'images. Ils ne démontrent pas un bénéfice pour les patients."
+    },
+    {
+      "heading": "Coûts, limites et questions ouvertes",
+      "refs": [
+        "source-6389ea94ee0f8e6d6f2140c1",
+        "source-e379cb7629f6b4f3fbee6e89",
+        "source-6f2c56d9f2b5993f008d8875",
+        "source-8d1f885d5d56b49299400fc1"
+      ],
+      "text": "Se passer d'étiquettes ne signifie pas se passer de ressources. La revue de 2023 cite un travail où réduire le préentraînement de 250 mille à 50 mille images fait généralement perdre plus de 10,0 % d'exactitude sur les tâches finales. Le calcul peut aussi être lourd. Les auteurs de SimCLR ont utilisé de 32 à 128 cœurs de processeurs spécialisés, selon la taille des lots d'images traités ensemble, et leur méthode profite des grands lots. Réutiliser un modèle déjà préentraîné et rendu public permet d'éviter une partie de cette dépense. Réunir des données peut enfin poser un problème de confidentialité, notamment pour les images de patients.\n\nLes images et les vidéos posent une difficulté propre. On ne peut pas dresser la liste de toutes les suites possibles d'une vidéo, comme on le fait des mots d'un vocabulaire. L'article de Meta présentait la représentation de cette incertitude comme un problème non résolu.\n\nLa théorie reste elle aussi incomplète. La synthèse diffusée sur arXiv note qu'il manque un cadre commun pour expliquer les différentes méthodes, en particulier pour relier l'approche contrastive et le masquage d'images. Quant à l'idée que l'auto-supervision rapprocherait les machines d'une forme de sens commun, c'est une conviction exprimée par les auteurs de Meta, et non un résultat établi."
+    }
+  ],
+  "slug": "article-c3b6c04e35fff73611514cde",
+  "sources": [
+    {
+      "edition": "web-13928616b8cb3fbd · 2026-12-28 · 5ac60d0facd7b4e9b14681fa9523ccd2d77a78568e1fc964ce898f0c4299b7dd",
+      "id": "source-6f2c56d9f2b5993f008d8875",
+      "locator": "https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/",
+      "policy": {
+        "attribution": "Self-supervised learning: The dark matter of intelligence · web-13928616b8cb3fbd · 2026-12-28 · 5ac60d0facd7b4e9b14681fa9523ccd2d77a78568e1fc964ce898f0c4299b7dd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Self-supervised learning: The dark matter of intelligence · web-13928616b8cb3fbd · 2026-12-28 · 5ac60d0facd7b4e9b14681fa9523ccd2d77a78568e1fc964ce898f0c4299b7dd",
+      "url": ""
+    },
+    {
+      "edition": "web-950ffa285704fb92 · 2026-12-28 · b081e0a1637676004f73867768d3c9b138fc46e30e58ffbe25dc91f8e5363702",
+      "id": "source-8d1f885d5d56b49299400fc1",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2301.05712",
+      "policy": {
+        "attribution": "[2301.05712] A Survey on Self-supervised Learning: Algorithms, Applications, and Future Trends · web-950ffa285704fb92 · 2026-12-28 · b081e0a1637676004f73867768d3c9b138fc46e30e58ffbe25dc91f8e5363702",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2301.05712] A Survey on Self-supervised Learning: Algorithms, Applications, and Future Trends · web-950ffa285704fb92 · 2026-12-28 · b081e0a1637676004f73867768d3c9b138fc46e30e58ffbe25dc91f8e5363702",
+      "url": ""
+    },
+    {
+      "edition": "web-0026222ed1939294 · 2026-12-28 · 0018e315817631b6e511b5b84d68c6ea38f693b144f15e3d6317a7b3af1d7805",
+      "id": "source-29b4652522670da2f1a65173",
+      "locator": "https://www.ibm.com/think/topics/self-supervised-learning",
+      "policy": {
+        "attribution": "What Is Self-Supervised Learning? | IBM · web-0026222ed1939294 · 2026-12-28 · 0018e315817631b6e511b5b84d68c6ea38f693b144f15e3d6317a7b3af1d7805",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Is Self-Supervised Learning? | IBM · web-0026222ed1939294 · 2026-12-28 · 0018e315817631b6e511b5b84d68c6ea38f693b144f15e3d6317a7b3af1d7805",
+      "url": ""
+    },
+    {
+      "edition": "PMC9029566 · 2026-12-28 · a0090affdf4a4ee81af5cd2c71d6eb3682ffc06197033b8e55c397437a40e62f",
+      "id": "source-0d48cdfa80cf109c4bacfb9b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9029566.1/PMC9029566.1.xml",
+      "policy": {
+        "attribution": "Survey on Self-Supervised Learning: Auxiliary Pretext Tasks and Contrastive Learning Methods in Imaging · PMC9029566 · 2026-12-28 · a0090affdf4a4ee81af5cd2c71d6eb3682ffc06197033b8e55c397437a40e62f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Survey on Self-Supervised Learning: Auxiliary Pretext Tasks and Contrastive Learning Methods in Imaging · PMC9029566 · 2026-12-28 · a0090affdf4a4ee81af5cd2c71d6eb3682ffc06197033b8e55c397437a40e62f",
+      "url": ""
+    },
+    {
+      "edition": "web-f40244b5e6a06420 · 2026-12-28 · f0c6a399b46a877c9ad989fbe7c97c1fec116821ffccbe370c17c47aceae6403",
+      "id": "source-05911859a8e275c28f984d19",
+      "locator": "https://ai.meta.com/blog/wav2vec-20-learning-the-structure-of-speech-from-raw-audio/",
+      "policy": {
+        "attribution": "Wav2vec 2.0: Learning the structure of speech from raw audio · web-f40244b5e6a06420 · 2026-12-28 · f0c6a399b46a877c9ad989fbe7c97c1fec116821ffccbe370c17c47aceae6403",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wav2vec 2.0: Learning the structure of speech from raw audio · web-f40244b5e6a06420 · 2026-12-28 · f0c6a399b46a877c9ad989fbe7c97c1fec116821ffccbe370c17c47aceae6403",
+      "url": ""
+    },
+    {
+      "edition": "PMC10131505 · 2026-12-28 · de5f238de97077553b668e8ab7c7a8f107609ab9f0346843a234a88dfc04c369",
+      "id": "source-6389ea94ee0f8e6d6f2140c1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10131505.1/PMC10131505.1.xml",
+      "policy": {
+        "attribution": "Self-supervised learning for medical image classification: a systematic review and implementation guidelines · PMC10131505 · 2026-12-28 · de5f238de97077553b668e8ab7c7a8f107609ab9f0346843a234a88dfc04c369",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Self-supervised learning for medical image classification: a systematic review and implementation guidelines · PMC10131505 · 2026-12-28 · de5f238de97077553b668e8ab7c7a8f107609ab9f0346843a234a88dfc04c369",
+      "url": ""
+    },
+    {
+      "edition": "web-b71384a693b287a4 · 2026-12-28 · 8ca270f58a8078356f7df5de845849255fbbc00542a058076ef871921563546f",
+      "id": "source-02c5fa62f4285a608c12ae48",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2111.06377",
+      "policy": {
+        "attribution": "[2111.06377] Masked Autoencoders Are Scalable Vision Learners · web-b71384a693b287a4 · 2026-12-28 · 8ca270f58a8078356f7df5de845849255fbbc00542a058076ef871921563546f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2111.06377] Masked Autoencoders Are Scalable Vision Learners · web-b71384a693b287a4 · 2026-12-28 · 8ca270f58a8078356f7df5de845849255fbbc00542a058076ef871921563546f",
+      "url": ""
+    },
+    {
+      "edition": "web-58b8eb1626f22d74 · 2026-12-28 · 296bc437a38083e9874f6aff4bb64dc0f66b84f1b395c7d207383ce3db5fd79e",
+      "id": "source-e379cb7629f6b4f3fbee6e89",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2002.05709",
+      "policy": {
+        "attribution": "[2002.05709] A Simple Framework for Contrastive Learning of Visual Representations · web-58b8eb1626f22d74 · 2026-12-28 · 296bc437a38083e9874f6aff4bb64dc0f66b84f1b395c7d207383ce3db5fd79e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2002.05709] A Simple Framework for Contrastive Learning of Visual Representations · web-58b8eb1626f22d74 · 2026-12-28 · 296bc437a38083e9874f6aff4bb64dc0f66b84f1b395c7d207383ce3db5fd79e",
+      "url": ""
+    },
+    {
+      "edition": "web-0038a3442c4520d3 · 2026-12-28 · 18467be21498a1b30c0ad70cdb0ac3d309368fca643b01b467611adf2e7ae81a",
+      "id": "source-d211d92b70faafc5f97203fd",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1810.04805",
+      "policy": {
+        "attribution": "[1810.04805] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding · web-0038a3442c4520d3 · 2026-12-28 · 18467be21498a1b30c0ad70cdb0ac3d309368fca643b01b467611adf2e7ae81a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1810.04805] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding · web-0038a3442c4520d3 · 2026-12-28 · 18467be21498a1b30c0ad70cdb0ac3d309368fca643b01b467611adf2e7ae81a",
+      "url": ""
+    }
+  ],
+  "title": "Apprentissage auto-supervisé",
+  "type": "Article"
+}
