@@ -34,7 +34,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "1854e4acc98d77473ec30a8e939498c34eb4905cd704d3f221c0be579c54619b": [
+      [
+        1146,
+        1151,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Dodo",
     "proper": false,
