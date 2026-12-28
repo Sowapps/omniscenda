@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Disque dur",
+    "proper": false,
     "forms": [
+      "Disque dur",
+      "disques durs",
       "disque dur magnétique",
       "disque dur mécanique",
       "HDD",
