@@ -1,9 +1,27 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f8ebb513fef9a3ce248c1efeaf421c2053cba77de711fcdaf972a5cb8375d6c6": [
+      [
+        635,
+        658,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {
+    "e1e8665f6a582cef34ec7a84241497f023bbbbca5b50c55f2143ca90f30ccab8": [
+      [
+        1038,
+        1050,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Ergothérapie",
+    "proper": false,
     "forms": [
+      "Ergothérapie",
       "thérapie occupationnelle"
     ]
   }
