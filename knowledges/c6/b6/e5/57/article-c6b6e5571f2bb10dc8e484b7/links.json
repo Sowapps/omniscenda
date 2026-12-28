@@ -1,9 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3b33ab7fb1d4b6a19f9bcc9ecffe7e2571278ff6592e878a234b9ce2cfc7ea03": [
+      [
+        1680,
+        1689,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "b8639af645ebbad49c1d9552485c9953c8ec1fd4910c813b0274c394f5f2892b": [
+      [
+        956,
+        967,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
+  "refused": {
+    "3b33ab7fb1d4b6a19f9bcc9ecffe7e2571278ff6592e878a234b9ce2cfc7ea03": [
+      [
+        88,
+        97,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "7fcd7fafd90f793141cf436316732f9ab8a606c32f0053ea011574740db58626": [
+      [
+        577,
+        588,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
   "names": {
     "title": "Médecine générale",
+    "proper": false,
     "forms": [
+      "Médecine générale",
       "Médecine de famille",
       "Médecine familiale",
       "MG"
