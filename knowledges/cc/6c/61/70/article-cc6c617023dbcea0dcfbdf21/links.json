@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Pizza hawaïenne",
+    "proper": false,
     "forms": [
+      "Pizza hawaïenne",
+      "pizzas hawaïennes",
       "pizza hawaiienne",
       "pizza hawaïenne à l'ananas",
       "pizza Hawaï"
