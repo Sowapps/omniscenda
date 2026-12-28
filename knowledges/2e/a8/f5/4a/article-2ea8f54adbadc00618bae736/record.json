@@ -1,0 +1,205 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2ea8f54adbadc00618bae736",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La prévention du tabagisme réunit les actions de santé publique qui visent à éviter l'entrée dans la consommation de tabac et à en réduire les méfaits dans la population. Elle associe des taxes, des lieux sans fumée, la limitation de la publicité, l'éducation et l'aide à l'arrêt. Elle protège aussi les personnes qui ne fument pas, car la fumée des autres est nocive. L'enjeu est considérable : l'Organisation mondiale de la santé (OMS) attribue au tabac plus de 7 millions de morts par an dans le monde. En France, l'agence nationale Santé publique France lui attribue plus de 68 000 décès prématurés en 2023, soit 11 % de la mortalité totale.",
+  "leadRefs": [
+    "source-b4d365d07c81f27f3c1c8b68",
+    "source-e7cb4247b03a7a7f246a44d4"
+  ],
+  "policy": {
+    "attribution": "Prévention du tabagisme",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les dommages à éviter",
+      "refs": [
+        "source-b4d365d07c81f27f3c1c8b68"
+      ],
+      "text": "Le tabac nuit d'abord à ceux qui le consomment : il provoque des maladies, des incapacités durables et des décès. Il crée aussi une forte dépendance, ce qui rend l'arrêt difficile et donne tout son intérêt au fait de ne pas commencer.\n\nLe tabagisme passif désigne l'exposition d'une personne à la fumée des autres. Selon l'OMS, il cause des maladies cardiovasculaires et respiratoires graves, dont la maladie coronarienne, qui touche les artères du cœur, et le cancer du poumon. L'organisation lui attribue plus de 1,6 million de morts prématurées par an et précise qu'aucun niveau d'exposition n'est sans danger.\n\nLe poids du tabac est inégalement réparti. L'OMS compte 1,2 milliard d'usagers dans le monde, dont environ 80 % vivent dans des pays à revenu faible ou intermédiaire. Elle souligne que cette dépense contribue à la pauvreté, car elle prend la place de besoins essentiels comme l'alimentation et le logement."
+    },
+    {
+      "heading": "Ce qui pousse à commencer",
+      "refs": [
+        "source-b4d365d07c81f27f3c1c8b68",
+        "source-be3c603134b8c475732a32a1"
+      ],
+      "text": "La prévention agit sur l'environnement autant que sur les choix individuels. Pour l'OMS, la publicité, la promotion et le parrainage recrutent de nouveaux consommateurs et dissuadent les fumeurs d'arrêter. Le ministère français de la Santé insiste sur un autre ressort, l'exemple : voir fumer, dans son entourage ou dans les médias, inciterait à fumer, en particulier chez les jeunes.\n\nDe là vient l'idée de « dénormalisation ». Elle consiste à rendre le tabac moins visible et moins banal dans la vie sociale, afin qu'il cesse de paraître comme une habitude ordinaire. Cet objectif s'ajoute à la protection contre la fumée pour justifier les espaces sans tabac.\n\nL'OMS juge enfin que les intérêts de l'industrie du tabac et ceux de la santé publique sont inconciliables, puisque cette industrie fabrique et promeut des produits qui rendent dépendant et qui tuent."
+    },
+    {
+      "heading": "Un cadre international",
+      "refs": [
+        "source-b4d365d07c81f27f3c1c8b68"
+      ],
+      "text": "Les États membres de l'OMS ont adopté en 2003 la Convention-cadre pour la lutte antitabac. D'après l'aide-mémoire de l'organisation, 182 pays et l'Union européenne sont parties à ce traité.\n\nEn 2007, l'OMS a lancé MPOWER, un ensemble de mesures destiné à aider les pays à appliquer les dispositions du traité qui visent à réduire la demande de tabac. Les leviers qu'elle décrit comprennent les lois antifumée, l'aide à l'arrêt, l'interdiction de la publicité et les taxes. Elle en suit l'application dans chaque pays.\n\nPlus de 6 milliards de personnes sont couvertes par au moins une de ces mesures au niveau que l'OMS considère comme la meilleure pratique. Ce total ne signifie pas qu'elles bénéficient de toutes les protections. Ainsi, plus d'un tiers de la population mondiale, dans 79 pays, est protégé par des lois nationales complètes contre la fumée des autres."
+    },
+    {
+      "heading": "Les taxes et les prix",
+      "refs": [
+        "source-b4d365d07c81f27f3c1c8b68",
+        "source-043efd71917a7f9fa28eb338"
+      ],
+      "text": "L'OMS présente les taxes comme le moyen le plus rentable de réduire l'usage du tabac, surtout chez les jeunes et les personnes à faible revenu. Elle recommande que les taxes représentent au moins 75 % du prix de détail. Selon son aide-mémoire, 41 pays, soit 12 % de la population mondiale, atteignent ce niveau.\n\nUne synthèse publiée en 2011 dans l'International Journal of Environmental Research and Public Health a examiné 108 études sur le prix des cigarettes. Elle rappelle un ordre de grandeur issu de travaux antérieurs : dans les pays à revenu élevé, une hausse de 10 % du prix du paquet réduirait la demande des adultes d'environ 4 %. Elle conclut que les jeunes, les jeunes adultes et les personnes défavorisées réagissent davantage que l'ensemble de la population.\n\nCette synthèse signale aussi des inconnues. En 2011, ses auteurs demandaient encore si la hausse des prix empêche les jeunes de commencer, ce qui diffère d'une baisse du nombre de jeunes fumeurs ou de leur consommation. Les preuves manquaient également pour les gros fumeurs de longue date, les personnes atteintes à la fois d'un trouble mental et d'une addiction, et les populations autochtones.\n\nLa contrebande est un effet indésirable possible : deux des études examinées observaient une demande accrue de cigarettes de contrebande chez des fumeurs défavorisés après une hausse des prix. L'OMS estime toutefois, d'après l'expérience de nombreux pays, que ce commerce illicite peut être combattu même lorsque les taxes augmentent."
+    },
+    {
+      "heading": "Les lieux sans fumée",
+      "refs": [
+        "source-42460661bc25f92fc839ad49",
+        "source-be3c603134b8c475732a32a1"
+      ],
+      "text": "L'Irlande a instauré en 2004 la première loi nationale interdisant de fumer à l'intérieur de tous les lieux publics. D'autres pays ont suivi, avant tout pour protéger les non-fumeurs.\n\nLe réseau de chercheurs Cochrane a publié en 2016 une revue de 77 études menées dans 21 pays. D'après la présentation qu'il en donne, 33 des 44 études portant sur les maladies cardiovasculaires rapportaient une baisse significative des maladies du cœur après l'interdiction. La diminution des hospitalisations était la plus marquée chez les non-fumeurs. Ces 44 études étaient observationnelles : elles constatent une évolution après la loi, mais d'autres changements survenus à la même période peuvent y avoir contribué. Les auteurs demandaient des recherches sur les effets à plus long terme, notamment chez les jeunes enfants et les groupes défavorisés.\n\nEn France, l'interdiction de fumer dans les lieux à usage collectif date de 1991. Sa portée a ensuite été précisée. Depuis 2006, elle vise les lieux fermés et couverts qui accueillent du public ou servent de lieux de travail, les transports collectifs et les espaces non couverts des établissements scolaires. En 2016, elle a été étendue aux aires de jeux pour enfants et aux voitures où se trouve un mineur.\n\nLa réglementation a depuis gagné d'autres espaces extérieurs. L'affichage officiel concerne notamment les abords d'écoles, les parcs et jardins et les plages. Le ministère de la Santé indique une amende forfaitaire de 135 € en cas d'infraction. Des communes avaient devancé la règle nationale : plus de 7000 espaces sans tabac avaient été créés par arrêté municipal."
+    },
+    {
+      "heading": "L'action auprès des jeunes",
+      "refs": [
+        "source-e7cb4247b03a7a7f246a44d4",
+        "source-681a710da4f81af1d6af931e"
+      ],
+      "text": "Empêcher la première cigarette de devenir une habitude suppose d'agir tôt. En France, les actions citées par Santé publique France comprennent des programmes de renforcement des compétences psychosociales, c'est-à-dire des aptitudes qui aident à décider, à gérer ses émotions et à vivre avec les autres. Elles s'ajoutent à des mesures qui touchent toute la population, comme la hausse des prix et l'extension des espaces sans tabac.\n\nL'effet des programmes scolaires a été étudié par une revue du réseau Cochrane, dont les recherches s'arrêtent en octobre 2012. Elle a réuni 49 essais avec tirage au sort, portant sur plus de 140 000 élèves qui n'avaient jamais fumé. À un an ou moins, elle ne trouve pas d'effet d'ensemble. Au plus long suivi, l'entrée dans le tabagisme était en moyenne réduite de 12 %, en valeur relative, par rapport aux groupes de comparaison.\n\nTous les programmes ne se valent pas. Les plus efficaces développaient les compétences sociales, seules ou associées à l'apprentissage de la résistance aux influences de l'entourage. Ceux qui se limitaient à informer, ou à apprendre à résister à ces influences, n'ont pas montré d'effet. D'autres essais, moins nombreux, suivaient tous les élèves d'une classe, qu'ils aient déjà fumé ou non. Ils n'ont pas montré de bénéfice : à un an ou moins, un léger avantage allait même aux groupes de comparaison. Ces résultats ne mesurent pas l'effet propre des programmes français.\n\nLe tabagisme des adolescents a en tout cas reculé en France. À 17 ans, la part des fumeurs quotidiens est passée de 25,1 % en 2017 à 15,6 % en 2022. Chez les 18-29 ans, elle est passée de 29 % en 2021 à 18 % en 2024. Cette seconde comparaison demande de la prudence, car la méthode de l'enquête auprès des adultes a changé en 2024, avec l'introduction de réponses par internet. Ces chiffres décrivent une évolution d'ensemble et n'en désignent pas la cause."
+    },
+    {
+      "heading": "L'aide à l'arrêt",
+      "refs": [
+        "source-b4d365d07c81f27f3c1c8b68",
+        "source-e7cb4247b03a7a7f246a44d4",
+        "source-be3c603134b8c475732a32a1"
+      ],
+      "text": "Aider les fumeurs à arrêter réduit les méfaits du tabac dans la population et complète la prévention de l'entrée dans le tabagisme. L'OMS ne recense pourtant que 31 pays, soit un tiers de la population mondiale, qui offrent des services nationaux complets d'aide à l'arrêt dont le coût est pris en charge en totalité ou en partie.\n\nEn France, les traitements de substitution nicotinique, qui fournissent de la nicotine sans fumée de tabac, sont remboursés. L'opération collective Mois sans tabac existe depuis 2016. Un service public d'information et d'accompagnement, Tabac info service, est accessible en ligne et par téléphone.\n\nL'envie d'arrêter est fréquente, mais elle ne suffit pas toujours. En 2024, 55 % des fumeurs quotidiens interrogés par Santé publique France souhaitaient arrêter. La même année, 17,3 % des fumeurs quotidiens de 18 à 79 ans déclaraient avoir tenté d'arrêter pendant au moins une semaine au cours des 12 mois précédents. Les plus diplômés, les cadres et les étudiants étaient ceux qui essayaient le plus. Le choix d'un traitement relève des recommandations professionnelles et n'est pas détaillé ici."
+    },
+    {
+      "heading": "Le recul du tabagisme en France et ses inégalités",
+      "refs": [
+        "source-e7cb4247b03a7a7f246a44d4"
+      ],
+      "text": "Un premier Programme national de réduction du tabagisme a été lancé en 2014. Selon le Baromètre de Santé publique France, une enquête par questionnaire, la part des fumeurs quotidiens parmi les 18-75 ans est passée de 28,6 % en 2014 à 18,2 % en 2024, soit 4 millions de fumeurs quotidiens en moins. Les chiffres de prévalence de 2024, c'est-à-dire la part des fumeurs dans la population, portent sur la France hexagonale, donc sans les outre-mer ; l'agence ne précise pas ici le cas de la Corse. Le programme 2023-2027 visait 20 % en 2027 : ce seuil a été franchi avant l'échéance.\n\nL'agence attribue ce résultat à l'accumulation des mesures : hausse des prix, espaces sans tabac, aide à l'arrêt et paquet neutre, dont la présentation est uniforme et sans logo de marque. Une telle enquête ne permet pas de mesurer la part de chacune. L'agence appelle aussi à la prudence, car la méthode a changé en 2024 avec l'introduction de réponses par internet. Elle relève néanmoins un indice concordant : les livraisons de tabac aux buralistes ont baissé de 24 % entre 2021 et 2024.\n\nLe recul n'a pas effacé les écarts sociaux. En 2024, 25 % des ouvriers fumaient chaque jour, contre près de 12 % des cadres. La proportion atteignait 30 % chez les personnes en difficulté financière, contre 10 % chez celles qui se disaient à l'aise. Réduire ces écarts reste donc un enjeu central de la prévention."
+    },
+    {
+      "heading": "Le tabac chauffé et le vapotage",
+      "refs": [
+        "source-b4d365d07c81f27f3c1c8b68",
+        "source-8eeb3e1a8abe9e55651f4f46"
+      ],
+      "text": "La prévention doit aussi tenir compte de produits autres que la cigarette classique. Le tabac chauffé produit un aérosol, fait de fines particules en suspension, qui contient de la nicotine et des substances toxiques. L'OMS indique que ces émissions ressemblent à celles de la fumée de cigarette et que beaucoup de ces substances peuvent causer un cancer. Elle considère que ces produits n'aident pas à arrêter le tabac et demande qu'ils soient réglementés comme les autres produits du tabac.\n\nLe vapotage, ou usage de la cigarette électronique, est différent : l'appareil chauffe un liquide, avec ou sans nicotine, et non du tabac. Le jugement de l'OMS sur le tabac chauffé ne peut donc pas lui être appliqué tel quel. Cette différence ne signifie pas que le vapotage soit sans danger. L'OMS juge ces produits nocifs et non sûrs : leurs émissions contiennent en général de la nicotine, qui rend dépendant, et d'autres substances toxiques, dont certaines sont connues pour causer un cancer. Elle précise que leurs effets à long terme ne sont pas entièrement connus.\n\nLe rôle éventuel du vapotage dans l'arrêt du tabac ou dans l'entrée des jeunes dans le tabagisme est une question distincte, qui n'est pas tranchée ici."
+    }
+  ],
+  "slug": "article-2ea8f54adbadc00618bae736",
+  "sources": [
+    {
+      "edition": "web-a025010b1eefa561 · 2026-12-28 · 729bb30a0190ee2ac35fb1c52e66bd79d5f579f67191b50150510ebb6f7f74ae",
+      "id": "source-b4d365d07c81f27f3c1c8b68",
+      "locator": "https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco",
+      "policy": {
+        "attribution": "Tobacco and nicotine · web-a025010b1eefa561 · 2026-12-28 · 729bb30a0190ee2ac35fb1c52e66bd79d5f579f67191b50150510ebb6f7f74ae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tobacco and nicotine · web-a025010b1eefa561 · 2026-12-28 · 729bb30a0190ee2ac35fb1c52e66bd79d5f579f67191b50150510ebb6f7f74ae",
+      "url": ""
+    },
+    {
+      "edition": "web-2525c4095ca86bc3 · 2026-12-28 · 6d50a4397ae89815476b4c0091bfb4a37794baaf54a02e33dfb03c7b17e3a481",
+      "id": "source-e7cb4247b03a7a7f246a44d4",
+      "locator": "https://www.santepubliquefrance.fr/presse/forte-baisse-du-tabagisme-en-france-en-10-ans-4-millions-de-fumeurs-quotidiens-en-moins",
+      "policy": {
+        "attribution": "Forte baisse du tabagisme en France : en 10 ans, 4 millions de fumeurs quotidiens en moins | Santé publique France · web-2525c4095ca86bc3 · 2026-12-28 · 6d50a4397ae89815476b4c0091bfb4a37794baaf54a02e33dfb03c7b17e3a481",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Forte baisse du tabagisme en France : en 10 ans, 4 millions de fumeurs quotidiens en moins | Santé publique France · web-2525c4095ca86bc3 · 2026-12-28 · 6d50a4397ae89815476b4c0091bfb4a37794baaf54a02e33dfb03c7b17e3a481",
+      "url": ""
+    },
+    {
+      "edition": "web-d94432d70a8bef89 · 2026-12-28 · b46791c021300d07c51bee4a0b3c120ab93fce82cd29385939ab96a347a97d95",
+      "id": "source-be3c603134b8c475732a32a1",
+      "locator": "https://sante.gouv.fr/espaces-sans-tabac",
+      "policy": {
+        "attribution": "Espaces sans tabac | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-d94432d70a8bef89 · 2026-12-28 · b46791c021300d07c51bee4a0b3c120ab93fce82cd29385939ab96a347a97d95",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Espaces sans tabac | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-d94432d70a8bef89 · 2026-12-28 · b46791c021300d07c51bee4a0b3c120ab93fce82cd29385939ab96a347a97d95",
+      "url": ""
+    },
+    {
+      "edition": "PMC3228562 · 2026-12-28 · 0d634fb4c1bc685e1e289965ad38768d9e41a54bf6a5499768f27786f7e7cafb",
+      "id": "source-043efd71917a7f9fa28eb338",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3228562.1/PMC3228562.1.xml",
+      "policy": {
+        "attribution": "Effects of Tobacco Taxation and Pricing on Smoking Behavior in High Risk Populations: A Knowledge Synthesis · PMC3228562 · 2026-12-28 · 0d634fb4c1bc685e1e289965ad38768d9e41a54bf6a5499768f27786f7e7cafb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Effects of Tobacco Taxation and Pricing on Smoking Behavior in High Risk Populations: A Knowledge Synthesis · PMC3228562 · 2026-12-28 · 0d634fb4c1bc685e1e289965ad38768d9e41a54bf6a5499768f27786f7e7cafb",
+      "url": ""
+    },
+    {
+      "edition": "web-468429ffb0a9aab6 · 2026-12-28 · 1616a724c2cb8bd46139f41ce0605ffcb726e06e2c073730ae726ea2f64d1f15",
+      "id": "source-42460661bc25f92fc839ad49",
+      "locator": "https://www.cochrane.org/about-us/news/have-national-smoking-bans-worked-reducing-harms-passive-smoking",
+      "policy": {
+        "attribution": "Have national smoking bans worked in reducing harms of passive smoking? | Cochrane · web-468429ffb0a9aab6 · 2026-12-28 · 1616a724c2cb8bd46139f41ce0605ffcb726e06e2c073730ae726ea2f64d1f15",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Have national smoking bans worked in reducing harms of passive smoking? | Cochrane · web-468429ffb0a9aab6 · 2026-12-28 · 1616a724c2cb8bd46139f41ce0605ffcb726e06e2c073730ae726ea2f64d1f15",
+      "url": ""
+    },
+    {
+      "edition": "web-aad255ec2bfd4ad8 · 2026-12-28 · c977d6205b1aeb732d5b20c946135d1268480fa74386c6c525c57705761bd150",
+      "id": "source-681a710da4f81af1d6af931e",
+      "locator": "https://www.cochrane.org/evidence/CD001293_can-programmes-delivered-school-prevent-young-people-starting-smoke",
+      "policy": {
+        "attribution": "Can programmes delivered in school prevent young people from starting to smoke? | Cochrane · web-aad255ec2bfd4ad8 · 2026-12-28 · c977d6205b1aeb732d5b20c946135d1268480fa74386c6c525c57705761bd150",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Can programmes delivered in school prevent young people from starting to smoke? | Cochrane · web-aad255ec2bfd4ad8 · 2026-12-28 · c977d6205b1aeb732d5b20c946135d1268480fa74386c6c525c57705761bd150",
+      "url": ""
+    },
+    {
+      "edition": "web-216c37821cb58f49 · 2026-12-28 · fa48538b707a7a24114d73209635af96aae0c2c1312482bb85798e78eaa359e0",
+      "id": "source-8eeb3e1a8abe9e55651f4f46",
+      "locator": "https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes",
+      "policy": {
+        "attribution": "Tobacco: E-cigarettes · web-216c37821cb58f49 · 2026-12-28 · fa48538b707a7a24114d73209635af96aae0c2c1312482bb85798e78eaa359e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tobacco: E-cigarettes · web-216c37821cb58f49 · 2026-12-28 · fa48538b707a7a24114d73209635af96aae0c2c1312482bb85798e78eaa359e0",
+      "url": ""
+    }
+  ],
+  "title": "Prévention du tabagisme",
+  "type": "Article"
+}
