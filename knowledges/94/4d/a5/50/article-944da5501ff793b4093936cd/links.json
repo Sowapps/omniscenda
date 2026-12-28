@@ -1,9 +1,81 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "5437194720751f0d43ca7d7f95237ffd7b43d1c60efac2fcba5198b5c0a1660c": [
+      [
+        53,
+        78,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        109,
+        134,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        748,
+        758,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "47c5fc9eb70aad7bf8b32b7dbab36b7fcd60d079ca205df23d12b15574a58941": [
+      [
+        1304,
+        1338,
+        "article-b910519ffa52b28bf961327d"
+      ]
+    ],
+    "18cf95e5b9337a01a192dd9cafdb7826256d28526eaa454826261574642e7278": [
+      [
+        396,
+        404,
+        "article-05c45d5f7aed146846c59d1d"
+      ],
+      [
+        488,
+        500,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {
+    "47c5fc9eb70aad7bf8b32b7dbab36b7fcd60d079ca205df23d12b15574a58941": [
+      [
+        920,
+        932,
+        "article-18b4f5d933e6965817dedc18"
+      ],
+      [
+        1154,
+        1166,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "2a76dbf64a66c3efcfc24801741230d983ff72c7576c03a9c7bd5a6fd436685b": [
+      [
+        336,
+        346,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "a86eea7503c2f9da41cb81c0c437f5b478a9efee870aa818692ca10686c24eab": [
+      [
+        740,
+        754,
+        "article-15a885479a7fa3ed552e7d6b"
+      ],
+      [
+        952,
+        963,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
   "names": {
     "title": "Modèle de diffusion",
+    "proper": false,
     "forms": [
+      "Modèle de diffusion",
+      "modèles de diffusion",
       "modèle de diffusion probabiliste",
       "modèle probabiliste de diffusion",
       "modèle génératif de diffusion",
