@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "50c35f02fd104442c4bd92feb50c5e7df1e38eb99a408f9cb10ea21f81035458": [
+      [
+        398,
+        401,
+        "article-08d6b340ef82eec2c7dc3538"
+      ]
+    ]
+  },
   "names": {
     "title": "Synthèse vocale",
     "proper": false,
