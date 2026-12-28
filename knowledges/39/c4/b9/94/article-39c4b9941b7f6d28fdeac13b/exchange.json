@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Organe du système digestif, étudié en anatomie, situé entre l'estomac et le gros intestin, formé du duodénum, du jéjunum et de l'iléon.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/anatomie",
+  "alias": "intestin-grele",
+  "filename": "article-39c4b9941b7f6d28fdeac13b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "bb87cfd90ff97df70f215ca6aae6ff21f0737379194cfb2e92a7847030c1f072",
+    "layout.json": "a53c29bf58b7ea5ec303046829f5dfb9e8ce1bdda046e55310c16125658b60e7",
+    "links.json": "a0ee51ee7b645c969677aceff70d0669aae026f6668e8f7920fc210d504aeb46",
+    "record.json": "47373fa28ff6221d09477145afad001e0631a536fde4caba91d121587c4ea085"
+  }
+}
