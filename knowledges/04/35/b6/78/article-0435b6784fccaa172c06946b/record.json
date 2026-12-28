@@ -1,0 +1,154 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0435b6784fccaa172c06946b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La mémoire partagée est un mécanisme de communication entre processus, c’est-à-dire entre programmes en cours d’exécution sur une même machine. Le système d’exploitation donne à plusieurs d’entre eux l’accès à une même zone de mémoire : ce que l’un y écrit peut être lu par les autres, sans qu’il faille leur envoyer un message contenant ces données. Les systèmes dérivés d’Unix et Windows proposent chacun leurs propres fonctions pour créer une telle zone et y accéder. Le mécanisme se prête à l’échange de données volumineuses, mais les processus doivent coordonner leurs accès, ce que le partage n’assure pas à lui seul.",
+  "leadRefs": [
+    "source-2c6704f58b160abf26f55b1b",
+    "source-96aaf55517cb4611fbdb850a",
+    "source-f6dad14c6fffcde06713bad8"
+  ],
+  "policy": {
+    "attribution": "Mémoire partagée",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et comparaison avec l’envoi de messages",
+      "refs": [
+        "source-f6dad14c6fffcde06713bad8"
+      ],
+      "text": "Pour situer la mémoire partagée, on peut suivre le trajet d’une image dans ROS, un logiciel qui fait communiquer les modules d’un robot. Les auteurs de TZC, une technique de communication présentée dans un article déposé sur arXiv, décrivent quatre étapes lorsque ROS transmet cette image par message. Elle est d’abord sérialisée, c’est-à-dire convertie en une suite d’octets transportable. Elle est ensuite copiée dans le noyau, la partie centrale du système d’exploitation, puis copiée vers le processus destinataire. Celui-ci la reconvertit enfin en image utilisable.\n\nAvec une zone partagée, les données peuvent rester en place pendant que plusieurs processus les consultent. Les copies deviennent alors évitables. La sérialisation, elle, ne disparaît pas automatiquement : selon les mêmes auteurs, une donnée à la structure compliquée ne peut pas toujours être déposée telle quelle dans la zone commune.\n\nLes deux approches peuvent se compléter. TZC découpe chaque message en une petite partie de contrôle, envoyée par un canal de communication appelé socket, et une partie de données beaucoup plus grande, placée en mémoire partagée. La première sert aussi à synchroniser les processus."
+    },
+    {
+      "heading": "Création et ouverture d’une zone partagée",
+      "refs": [
+        "source-906a02950afeeec111caa792",
+        "source-b6d562c19369d1c0245c60be",
+        "source-2c6704f58b160abf26f55b1b"
+      ],
+      "text": "Les processus doivent d’abord désigner la même zone. Dans la Single UNIX Specification, norme publiée par The Open Group, la fonction shm_open ouvre un « objet de mémoire partagée » désigné par un nom et, si on le lui demande, le crée. Elle renvoie un descripteur de fichier, numéro par lequel le processus désigne ensuite l’objet. Un objet nouvellement créé a une taille nulle : il faut donc lui en donner une avant d’y ranger des données.\n\nOuvrir l’objet ne suffit pas pour en utiliser le contenu comme de la mémoire. Le processus appelle ensuite la fonction mmap, qui fait correspondre l’objet à une plage de son espace d’adressage, c’est-à-dire de l’ensemble des adresses mémoire qu’il peut utiliser. Il accède alors aux données directement à ces adresses, sans passer par les fonctions de lecture et d’écriture de fichiers. Pour que ses modifications atteignent l’objet commun, il doit demander une correspondance partagée. Avec une correspondance privée, elles ne seraient visibles que de lui.\n\nLors de la création, une option de shm_open permet d’exiger que l’objet n’existe pas encore. La vérification et la création forment alors une opération indivisible par rapport aux autres processus qui demandent la même chose avec le même nom. Deux programmes lancés ensemble ne peuvent donc pas croire tous deux avoir créé l’objet.\n\nSous Windows, le partage passe par un objet de mappage de fichier, qui peut représenter un véritable fichier ou seulement de la mémoire. Dans ce second cas, la zone s’appuie sur le fichier d’échange du système, un espace de stockage qui complète la mémoire vive. Un autre processus peut ouvrir l’objet par son nom ; Microsoft parle alors de mémoire partagée nommée. Si l’objet n’a pas de nom, il faut en obtenir une référence par héritage ou par duplication. Chaque processus doit ensuite créer une « vue » de l’objet pour accéder à son contenu, étape dont le rôle est comparable à celui de mmap."
+    },
+    {
+      "heading": "Coordination des accès",
+      "refs": [
+        "source-2c6704f58b160abf26f55b1b",
+        "source-96aaf55517cb4611fbdb850a"
+      ],
+      "text": "Partager une zone ne dit pas à un processus quand les données sont prêtes, ni si un autre est en train de les modifier. Un programme pourrait ainsi lire un ensemble de valeurs dont une partie seulement a été mise à jour. La documentation de Microsoft demande donc aux processus de coordonner leurs accès.\n\nElle cite plusieurs outils. Le sémaphore est un compteur qui limite le nombre de participants admis en même temps. Le mutex, ou verrou d’exclusion mutuelle, réserve l’accès à un seul à la fois. L’événement signale qu’une situation attendue s’est produite. D’autres techniques d’exclusion mutuelle sont possibles.\n\nLe système de gestion de bases de données PostgreSQL illustre cette association : sa documentation exige du système d’exploitation à la fois de la mémoire partagée et des sémaphores."
+    },
+    {
+      "heading": "Droits d’accès et durée de vie",
+      "refs": [
+        "source-906a02950afeeec111caa792",
+        "source-2c6704f58b160abf26f55b1b",
+        "source-96aaf55517cb4611fbdb850a"
+      ],
+      "text": "Une zone partagée n’est pas nécessairement ouverte à tous les programmes. Dans la norme de The Open Group, un objet reçoit à sa création un utilisateur propriétaire, un groupe et des permissions, comme un fichier. Un processus l’ouvre soit en lecture seule, soit en lecture et écriture.\n\nLa zone peut survivre au processus qui l’a créée. Selon cette norme, l’objet et ses données persistent jusqu’à ce que son nom ait été supprimé et que plus rien n’y fasse référence. Un programme qui oublie de supprimer le nom peut donc laisser l’objet derrière lui. La norme ne précise pas si l’objet reste valide après un redémarrage de la machine : un programme conçu pour fonctionner sur plusieurs systèmes ne peut pas compter dessus.\n\nLa règle diffère sous Windows : l’objet partagé n’est détruit qu’une fois que tous les processus qui l’utilisent ont fermé leur référence.\n\nLe risque inverse existe aussi. La documentation de PostgreSQL avertit que, sur les machines équipées de systemd, un gestionnaire de services, il faut veiller à ce que la mémoire partagée ne soit pas supprimée prématurément par le système."
+    },
+    {
+      "heading": "Interfaces Unix et exemple de PostgreSQL",
+      "refs": [
+        "source-96aaf55517cb4611fbdb850a",
+        "source-906a02950afeeec111caa792"
+      ],
+      "text": "Les systèmes dérivés d’Unix fournissent généralement l’une ou l’autre de deux familles de fonctions, ou les deux : celle dite System V, du nom d’une version d’Unix, et celle de POSIX, une norme de portabilité entre systèmes. La fonction shm_open appartient à la seconde. Les documentations techniques citées ici décrivent l’usage de ces fonctions, mais ne permettent pas d’établir quand ni par qui la mémoire partagée a été introduite dans Unix.\n\nPostgreSQL combine plusieurs formes de partage. D’après sa documentation, il réserve par défaut une très petite quantité de mémoire System V, typiquement 48 octets par serveur sur les plateformes à 64 bits, et une quantité bien plus grande de mémoire partagée dite anonyme, c’est-à-dire sans fichier associé, obtenue par la fonction mmap. Un réglage permet d’utiliser à la place une seule grande zone System V.\n\nCe choix a des conséquences pour l’administrateur, car la mémoire System V est soumise à des plafonds. L’un d’eux, SHMALL, fixe le total autorisé pour l’ensemble du système ; il peut falloir l’augmenter lorsque de nombreux serveurs PostgreSQL fonctionnent sur la même machine. La même documentation mentionne aussi un réglage du noyau qui maintient cette mémoire en mémoire vive et empêche son transfert vers l’espace d’échange, sur le disque. Sans un tel verrouillage, une zone partagée ne réside donc pas forcément en permanence dans la mémoire vive."
+    },
+    {
+      "heading": "Gains mesurés en robotique",
+      "refs": [
+        "source-f6dad14c6fffcde06713bad8"
+      ],
+      "text": "L’article sur TZC donne un ordre de grandeur des gains possibles. Ses auteurs indiquent que, pour des messages de 4 Mo, leur technique ramène le surcoût de communication de ROS de quelques dizaines de millisecondes à quelques centaines de microsecondes. Avec ROS2, il passe de centaines de millisecondes à moins de 1 milliseconde. Ils observent en outre que ce surcoût reste constant quand la taille des messages augmente, puisque les données volumineuses ne sont ni copiées ni sérialisées.\n\nCes résultats ne valent pas pour tout usage de la mémoire partagée. Dans les mêmes essais, d’autres solutions qui y recouraient, mais conservaient la sérialisation, faisaient mieux que ROS par un facteur inférieur à dix. Les auteurs attribuent cet écart au coût de la sérialisation, qu’ils jugent comparable à celui d’une copie. Le gain dépend donc aussi de la manière dont les données sont organisées.\n\nIl s’agit d’une évaluation menée par les concepteurs de la technique, dans le domaine de la robotique et pour des modules placés sur une même machine. Elle ne permet pas de prédire le gain d’une base de données ou d’un autre logiciel."
+    }
+  ],
+  "slug": "article-0435b6784fccaa172c06946b",
+  "sources": [
+    {
+      "edition": "web-83c6b1a49d5a171d · 2026-12-28 · 76d3c862da4d2814d2bb57bf828151019ffd02d6d2c963e3cef056b67573912c",
+      "id": "source-2c6704f58b160abf26f55b1b",
+      "locator": "https://learn.microsoft.com/en-us/windows/win32/Memory/sharing-files-and-memory",
+      "policy": {
+        "attribution": "Sharing Files and Memory - Win32 apps | Microsoft Learn · web-83c6b1a49d5a171d · 2026-12-28 · 76d3c862da4d2814d2bb57bf828151019ffd02d6d2c963e3cef056b67573912c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sharing Files and Memory - Win32 apps | Microsoft Learn · web-83c6b1a49d5a171d · 2026-12-28 · 76d3c862da4d2814d2bb57bf828151019ffd02d6d2c963e3cef056b67573912c",
+      "url": ""
+    },
+    {
+      "edition": "web-a3ba0fb1c84aba12 · 2026-12-28 · 3717ca62ed92f88a80bfa63d86d6048491223c22b5dbb07ffdc7b12fb13cc4b1",
+      "id": "source-96aaf55517cb4611fbdb850a",
+      "locator": "https://www.postgresql.org/docs/15/kernel-resources.html",
+      "policy": {
+        "attribution": "PostgreSQL: Documentation: 15: 19.4. Managing Kernel Resources · web-a3ba0fb1c84aba12 · 2026-12-28 · 3717ca62ed92f88a80bfa63d86d6048491223c22b5dbb07ffdc7b12fb13cc4b1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PostgreSQL: Documentation: 15: 19.4. Managing Kernel Resources · web-a3ba0fb1c84aba12 · 2026-12-28 · 3717ca62ed92f88a80bfa63d86d6048491223c22b5dbb07ffdc7b12fb13cc4b1",
+      "url": ""
+    },
+    {
+      "edition": "web-db94c04dd03fa50e · 2026-12-28 · e2c87ed819c5c913399f9365681802f3d7ddb559acd1cdc7716d4b89010c1d53",
+      "id": "source-f6dad14c6fffcde06713bad8",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1810.00556",
+      "policy": {
+        "attribution": "[1810.00556] TZC: Efficient Inter-Process Communication for Robotics Middleware with Partial Serialization · web-db94c04dd03fa50e · 2026-12-28 · e2c87ed819c5c913399f9365681802f3d7ddb559acd1cdc7716d4b89010c1d53",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1810.00556] TZC: Efficient Inter-Process Communication for Robotics Middleware with Partial Serialization · web-db94c04dd03fa50e · 2026-12-28 · e2c87ed819c5c913399f9365681802f3d7ddb559acd1cdc7716d4b89010c1d53",
+      "url": ""
+    },
+    {
+      "edition": "web-3240bb9426cea18d · 2026-12-28 · 00fb83fe0b9b579ce0c4bd49331fbbfacdc678770707256512a66344436cfb74",
+      "id": "source-906a02950afeeec111caa792",
+      "locator": "https://pubs.opengroup.org/onlinepubs/7908799/xsh/shm_open.html",
+      "policy": {
+        "attribution": "shm_open · web-3240bb9426cea18d · 2026-12-28 · 00fb83fe0b9b579ce0c4bd49331fbbfacdc678770707256512a66344436cfb74",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "shm_open · web-3240bb9426cea18d · 2026-12-28 · 00fb83fe0b9b579ce0c4bd49331fbbfacdc678770707256512a66344436cfb74",
+      "url": ""
+    },
+    {
+      "edition": "web-90dad8c0b36ab54d · 2026-12-28 · 3001c7a6de0f1578a196ea8c3b33e23ebad926fb5d5f65f74703254641c0cfb1",
+      "id": "source-b6d562c19369d1c0245c60be",
+      "locator": "https://pubs.opengroup.org/onlinepubs/7908799/xsh/mmap.html",
+      "policy": {
+        "attribution": "mmap · web-90dad8c0b36ab54d · 2026-12-28 · 3001c7a6de0f1578a196ea8c3b33e23ebad926fb5d5f65f74703254641c0cfb1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "mmap · web-90dad8c0b36ab54d · 2026-12-28 · 3001c7a6de0f1578a196ea8c3b33e23ebad926fb5d5f65f74703254641c0cfb1",
+      "url": ""
+    }
+  ],
+  "title": "Mémoire partagée",
+  "type": "Article"
+}

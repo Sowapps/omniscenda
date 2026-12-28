@@ -1,0 +1,54 @@
+{
+  "texts": {
+    "3e97a2ffe98f6d67b570a4baa3c4b34c8160ea38e5fcbfc9b46978c475bc2334": [
+      [
+        157,
+        182,
+        "article-ea0efb8d62200fbc5ce73187"
+      ],
+      [
+        408,
+        412,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ],
+      [
+        416,
+        423,
+        "article-50747075d67578d24e74ec08"
+      ]
+    ],
+    "4bb94b2c2bd3e7f8291ec339a094337b0c9398a0043e11e4d41a7018419c87f1": [
+      [
+        1657,
+        1670,
+        "article-331ad5ca34586aed064c7b1f"
+      ]
+    ],
+    "12f623f5b5cefbd2710c6a2c78f20ca59127967b5b38c35639627314b72b6b4b": [
+      [
+        693,
+        703,
+        "article-377b91ca0ffca89d6bd44981"
+      ]
+    ]
+  },
+  "refused": {
+    "4bb94b2c2bd3e7f8291ec339a094337b0c9398a0043e11e4d41a7018419c87f1": [
+      [
+        72,
+        76,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mémoire partagée",
+    "proper": false,
+    "forms": [
+      "Mémoire partagée",
+      "mémoires partagées",
+      "segment de mémoire partagée",
+      "shared memory"
+    ]
+  }
+}
