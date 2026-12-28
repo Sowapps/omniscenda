@@ -3,8 +3,8 @@
   "meaning": "Notion d'informatique et de documentation désignant une donnée structurée qui décrit une autre donnée, une page web, un fichier ou un document.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "web/recherche",
+  "revision": 2,
+  "group": "gestion-des-connaissances/representation",
   "alias": "metadonnee",
   "filename": "article-a254445d87e5bbb2d5f752b0.json",
   "order": [
@@ -14,9 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "b4f0b6627cf264bb73c725cd2662d34d6f2a859a690cd00a7d9dcd4990543625",
+    "history.json": "aaf682923c47c3d6b8a324bf3660b2886970018b33ce252521b706691715543d",
     "layout.json": "7a2708bddf7edfa25ea10fab9812e49f10cbcbc808249fe433dd776f7fc5eedc",
     "links.json": "7b84283eb098ad65143dfc081b9b69e226d10b991b8c13a36e40d2e7ce1e3b37",
-    "record.json": "f7129ae8dc721c767be8da88ab5352c01a50ac4f81892f8d9f12f60490f61dec"
+    "record.json": "dbdbeba5d65023c050b97a2cffa6575e23a7e437f28ee36060d7c549f508fc4d",
+    "revisions/1/record.json": "f7129ae8dc721c767be8da88ab5352c01a50ac4f81892f8d9f12f60490f61dec"
   }
 }
