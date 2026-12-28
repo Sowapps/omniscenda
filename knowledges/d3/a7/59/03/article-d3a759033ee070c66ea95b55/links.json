@@ -1,6 +1,58 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "4c3c937a7fdcf092a2a335a443070d75b03ee876fd91761c92666dc129db7697": [
+      [
+        145,
+        156,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "131a5b65609b5f35ce67215634685711751831b2d6a3b89c9fe6fe5c81f2c264": [
+      [
+        1154,
+        1179,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "13a13ec68099fcfd5ef06e3fc5e052f7e3180660dafd8ab390b8c2b77e6653b1": [
+      [
+        1264,
+        1267,
+        "article-03f2d8ff5f353dcf8eb52c92"
+      ],
+      [
+        1403,
+        1430,
+        "article-0680bd7226500bf10be4fd9b"
+      ],
+      [
+        1434,
+        1446,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ],
+      [
+        1594,
+        1602,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "3c18373ce249d4a68d7e6e3a0170e1e85de262c02e4f4af511c1a95043f9d8e7": [
+      [
+        271,
+        290,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ]
+  },
+  "refused": {
+    "1c528a97d093b53f6b95a70f59e17ce0dbce1ec74187d24323642adba4bd3b11": [
+      [
+        153,
+        162,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Android",
     "proper": true,
