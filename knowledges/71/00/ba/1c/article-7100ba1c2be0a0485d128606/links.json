@@ -1,12 +1,95 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "cf44d5d42b18850d886e991a01b6c7d6c4074c798e0adc7548d290dcdf49d45e": [
+      [
+        171,
+        176,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        199,
+        208,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "1d7c227b5d62c254ba32b57e5c904c9cf0948360738f4b183402ac5a8a49f9f0": [
+      [
+        189,
+        192,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "9d4a6d3bcc2f68c425b210115974f3086d80f8a60b1a8d3556a221a6951d05e5": [
+      [
+        126,
+        133,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ],
+    "adcb0336c58c46ff5bbbf7e9ccc6be6d6647daa74c8173f61b112e0010a10838": [
+      [
+        359,
+        371,
+        "article-3cec1d46d8d0e7edb6412023"
+      ]
+    ],
+    "d57938c176815a6446bde1b0e747376ab2eea88a86c7887cd189d137a033759e": [
+      [
+        552,
+        563,
+        "article-f761b394d9a40297b513a8cc"
+      ],
+      [
+        1057,
+        1068,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
+  "refused": {
+    "1d7c227b5d62c254ba32b57e5c904c9cf0948360738f4b183402ac5a8a49f9f0": [
+      [
+        629,
+        638,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "23bd26c7180e0c10f46f0b123bfd70f8f3f678479851e8efc61ad7902e695243": [
+      [
+        22,
+        31,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "7f77a1040d84d77697c05cdb5299ef0babaf8ed970fc345411fa2eec1333b948": [
+      [
+        794,
+        809,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "d57938c176815a6446bde1b0e747376ab2eea88a86c7887cd189d137a033759e": [
+      [
+        171,
+        186,
+        "article-561a3d79c36b1ea734a2969f"
+      ],
+      [
+        800,
+        811,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
   "names": {
     "title": "Gastro-entérite",
+    "proper": false,
     "forms": [
-      "gastroentérite",
-      "gastro",
+      "Gastro-entérite",
+      "gastro-entérites",
       "gastro-entérite aiguë",
+      "gastro",
+      "gastroentérite",
       "GEA"
     ]
   }
