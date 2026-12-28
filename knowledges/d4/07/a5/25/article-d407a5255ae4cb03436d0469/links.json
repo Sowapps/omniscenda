@@ -1,6 +1,36 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "974860c227f0cdcaab35a31db106b5de1566c054e08edaf03e12ac45c39b7cdf": [
+      [
+        35,
+        50,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "aacb7ae480b57f74effbe751ac13621d156ebfb0db7fbc2d3b8f08c5b6d2c2a7": [
+      [
+        976,
+        984,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "25b69b7a148e52ad973508ea4a21ffb1fcf2b9a130d58a2c4098bb6bec35bd6d": [
+      [
+        2098,
+        2132,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "c444830af9695e7b26b6ed2c66421861a1bbe8ad0db84cc3ed004649f71b2887": [
+      [
+        192,
+        207,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
   "names": {
     "title": "Dépistage",
     "proper": false,
