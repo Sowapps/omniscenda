@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Domaine de la santé publique et de l'hygiène qui vise à garantir que les aliments consommés ne rendent pas malade, par prévention des contaminations.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/prevention",
+  "alias": "securite-alimentaire",
+  "filename": "article-74aa59629fe445ec6391cff4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "585d2cb80e4fab61a8cdf0ab8eaf6f1563ed8cf1336b8816ab238c1f6858754f",
+    "layout.json": "128fc2aacfd46d6c855d98094d5ffbffe7100d523753a76e5f870a928104410d",
+    "links.json": "5b04cd08d251313a3307089f7e853ca477b42e0130237e736696e3b8dcb68004",
+    "record.json": "896a72938c928f7ea84be4abc84b34e2c44eaef8b621f02091b69251b7affad9"
+  }
+}

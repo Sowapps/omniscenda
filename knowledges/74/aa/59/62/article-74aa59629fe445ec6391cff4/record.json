@@ -1,0 +1,157 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-74aa59629fe445ec6391cff4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La sécurité alimentaire, au sens de sécurité sanitaire des aliments, est le domaine de la santé publique et de l'hygiène qui vise à éviter que la nourriture rende malade. Elle porte ici sur l'innocuité des aliments, et non sur le fait d'en disposer en quantité suffisante. Elle cherche à prévenir ou à limiter leur contamination par des bactéries, des virus, des parasites ou des substances chimiques, depuis la production jusqu'à la consommation. Selon l'Organisation mondiale de la santé (OMS), les aliments dangereux peuvent provoquer plus de 200 maladies, de la diarrhée au cancer. Ses estimations publiées en 2026 attribuent à l'année 2021 environ 866 millions de cas de maladie et 1,5 million de décès dans le monde.",
+  "leadRefs": [
+    "source-273af76de435603f061c22fb",
+    "source-4b554d0aa11839069be9059d"
+  ],
+  "policy": {
+    "attribution": "Sécurité alimentaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les dangers présents dans les aliments",
+      "refs": [
+        "source-273af76de435603f061c22fb",
+        "source-4b554d0aa11839069be9059d",
+        "source-236fd4cf866b11ab5222b426"
+      ],
+      "text": "Les maladies d'origine alimentaire sont le plus souvent des infections ou des intoxications. L'agent responsable, vivant ou chimique, pénètre dans l'organisme avec l'aliment contaminé.\n\nParmi les bactéries figurent les salmonelles, Campylobacter et certaines souches d'Escherichia coli. Parmi les virus, le norovirus est une cause fréquente d'infection. Le virus de l'hépatite A se transmet notamment par des fruits de mer crus ou insuffisamment cuits et par des produits frais ou surgelés contaminés, comme les baies. Celui de l'hépatite E provient surtout de produits du porc insuffisamment cuits. Certains parasites ne passent à l'être humain que par la nourriture ; pour d'autres, celle-ci est une voie d'infection majeure parmi plusieurs.\n\nLes dangers chimiques ont des origines variées. L'arsenic inorganique, le plomb et le méthylmercure, une forme toxique du mercure, viennent de sources naturelles et d'activités humaines. Une fois entrés dans la chaîne alimentaire, ils sont souvent difficiles, voire impossibles, à retirer. L'OMS range aussi parmi les dangers chimiques les allergènes, les résidus de médicaments, les matières radioactives et les contaminants formés ou introduits involontairement pendant la fabrication, par exemple lors du chauffage.\n\nL'eau joue également un rôle : lorsqu'elle est contaminée, elle peut souiller les aliments. Dans les pays à faible revenu, il est donc difficile de séparer ce qui est transmis par la nourriture, par l'eau et par l'environnement."
+    },
+    {
+      "heading": "Des troubles digestifs aux maladies tardives",
+      "refs": [
+        "source-236fd4cf866b11ab5222b426",
+        "source-273af76de435603f061c22fb",
+        "source-4b554d0aa11839069be9059d"
+      ],
+      "text": "Selon l'étude du groupe d'experts de l'OMS parue en 2015, les maladies diarrhéiques formaient la grande majorité des cas dus aux 31 dangers étudiés pour l'année 2010. L'infection à norovirus, par exemple, se caractérise par des nausées, des vomissements soudains et violents, une diarrhée liquide et des douleurs abdominales. Les maladies diarrhéiques peuvent être mortelles, en particulier chez les jeunes enfants.\n\nD'autres effets apparaissent bien plus tard. De nombreuses infections parasitaires restent silencieuses pendant des années, parfois des décennies. Le ver Taenia solium provoque ainsi la cysticercose, une affection qui conduit souvent à l'épilepsie. Certains vers transmis par le poisson sont associés au cancer des voies biliaires. La toxoplasmose, due à un parasite, peut avoir de graves conséquences pour le fœtus lorsque l'infection survient pendant la grossesse.\n\nLes contaminations chimiques peuvent causer une intoxication aiguë ou une maladie de longue durée. L'exposition à l'arsenic inorganique et au plomb augmente le risque de maladies cardiaques et de cancers. Le méthylmercure et le plomb peuvent léser le cerveau en développement et entraîner chez l'enfant des troubles neurologiques durables.\n\nLa gravité varie donc selon l'agent et la personne touchée. Les nourrissons, les jeunes enfants, les personnes âgées et les malades sont particulièrement concernés. Le diagnostic et le traitement de ces maladies relèvent de recommandations médicales professionnelles, qui ne sont pas détaillées ici."
+    },
+    {
+      "heading": "Le poids mondial des aliments contaminés",
+      "refs": [
+        "source-236fd4cf866b11ab5222b426",
+        "source-273af76de435603f061c22fb",
+        "source-4b554d0aa11839069be9059d"
+      ],
+      "text": "Une première estimation mondiale, réalisée par un groupe d'experts réuni par l'OMS, est parue en 2015 dans PLoS Medicine. Pour l'année 2010, elle attribuait à 31 dangers 600 millions de cas de maladie, avec un intervalle d'incertitude de 420 à 960 millions, et 420 000 décès, avec un intervalle de 310 000 à 600 000. Le norovirus et Campylobacter étaient les causes de maladie les plus fréquentes. Les agents de diarrhée, surtout les salmonelles non typhiques, c'est-à-dire autres que celles de la typhoïde, causaient plus de la moitié des décès.\n\nL'édition de 2026 donne une image différente de la mortalité, car elle couvre 42 dangers et inclut désormais des métaux. En 2021, les dangers biologiques causaient la plupart des maladies, mais les dangers chimiques représentaient 73 % des décès. L'arsenic inorganique et le plomb étaient liés, ensemble, à plus d'un million de morts en un an. L'étude de 2015 avait laissé ces métaux de côté.\n\nLes totaux des deux éditions ne reposent pas sur la même liste de dangers. Leur écart ne prouve donc pas une aggravation : l'OMS indique au contraire que le fardeau total de ces maladies a diminué depuis 2000.\n\nCe fardeau est très inégal. Selon l'édition de 2026, les enfants de moins de cinq ans, soit 9 % de la population mondiale, subissent près d'un tiers des cas. Les régions Afrique et Asie du Sud-Est de l'OMS réunissent près des trois quarts des maladies et 60 % des décès. La perte de productivité due aux arrêts de travail était estimée à environ 310 milliards de dollars américains pour 2021."
+    },
+    {
+      "heading": "Prévenir la contamination de la ferme à la table",
+      "refs": [
+        "source-273af76de435603f061c22fb",
+        "source-4b554d0aa11839069be9059d"
+      ],
+      "text": "La prévention concerne toutes les étapes de la chaîne alimentaire. L'OMS y voit une responsabilité partagée entre les différentes autorités nationales. Elle appelle aussi à une bonne collaboration entre les gouvernements, les producteurs et les consommateurs.\n\nParmi les mesures qui permettraient d'éviter de nombreux cas et décès, elle cite l'amélioration de l'eau, de l'assainissement et de l'hygiène, des procédés comme la pasteurisation, un chauffage modéré qui détruit des microbes, et l'accès aux soins pour les populations vulnérables. Contre l'arsenic inorganique, le plomb et le méthylmercure, l'action se situe surtout en amont, car ces substances sont souvent difficiles, voire impossibles, à retirer ensuite : l'OMS demande de meilleures pratiques agricoles, des contrôles industriels plus stricts et des règles environnementales plus fermes.\n\nLes États doivent, selon l'organisation, fonder leurs politiques sur des preuves et adapter leurs règles au niveau de risque. Dans les entreprises, la maîtrise des dangers s'appuie aussi sur la méthode HACCP, sigle anglais qui signifie « analyse des dangers et maîtrise des points critiques » ; la manière de repérer ces points, les étapes de la méthode et son histoire ne sont pas exposées ici.\n\nEn cuisine, au restaurant ou sur un marché, la sécurité dépend également de la manière de manipuler les aliments. L'OMS diffuse à ce sujet des règles générales, réunies sous le nom de « Cinq clés pour des aliments plus sûrs », dont le contenu n'est pas détaillé ici. Les températures et les durées de conservation ou de cuisson sont fixées par des recommandations officielles, dont les valeurs ne sont pas reprises ici."
+    },
+    {
+      "heading": "Surveiller et contrôler",
+      "refs": [
+        "source-4fedadc34b66d0c6f7536baf",
+        "source-b9925a312d71346fd07a9d21"
+      ],
+      "text": "La surveillance sert à repérer les épisodes, à en chercher l'origine et à orienter les contrôles. En France, l'agence Santé publique France définit, dans la présentation de son bilan 2024, la toxi-infection alimentaire collective, ou TIAC, par l'apparition d'au moins deux cas de symptômes similaires, en général digestifs, que l'on peut rapporter à une même origine alimentaire. Un cas isolé n'entre donc pas dans cette définition.\n\nDans l'Union européenne, l'Autorité européenne de sécurité des aliments et le Centre européen de prévention et de contrôle des maladies publient un rapport commun sur les zoonoses, des maladies transmissibles entre l'animal et l'être humain. Pour 2024, les plus signalées chez l'être humain étaient les infections à Campylobacter, puis à salmonelles, puis à Escherichia coli producteurs de shigatoxines, des bactéries qui libèrent une toxine. La listériose, quatrième par le nombre de cas, était la plus grave : elle avait les plus fortes proportions d'hospitalisations et de décès. Selon ce rapport, les cas signalés de ces quatre maladies suivaient une tendance significative à la hausse sur cinq ans.\n\nLe même rapport relève davantage d'épisodes d'origine alimentaire qu'en 2023, mais moins de décès. L'association des salmonelles avec les œufs et les produits à base d'œufs y est jugée la plus préoccupante. Son résumé n'indique pas quelle part de ces hausses pourrait tenir à une meilleure détection.\n\nLes contrôles ne donnent pas toujours le même résultat selon qui les mène. Pour les salmonelles sur des carcasses de divers animaux et pour la mesure de Campylobacter sur celles de poulets de chair, les échantillons des autorités étaient plus souvent positifs que ceux des entreprises. Le résumé n'en donne pas la raison."
+    },
+    {
+      "heading": "Incertitudes et défis à venir",
+      "refs": [
+        "source-273af76de435603f061c22fb",
+        "source-4b554d0aa11839069be9059d",
+        "source-236fd4cf866b11ab5222b426"
+      ],
+      "text": "Le nombre réel de malades reste mal connu. La plupart de ces maladies échappent à la surveillance, beaucoup de cas ne sont pas déclarés et il est difficile de prouver qu'un aliment précis a causé une maladie. Les chiffres mondiaux sont donc des estimations. Les auteurs de l'étude de 2015 jugeaient les leurs plutôt trop basses, et soulignaient que les données manquaient surtout dans les pays à faible revenu, où le fardeau est le plus lourd.\n\nL'édition de 2026 laisse elle aussi des dangers de côté, faute de données suffisantes. C'est le cas des bactéries résistantes aux antimicrobiens, des résidus de pesticides et des substances perfluoroalkylées et polyfluoroalkylées, ou PFAS, une vaste famille de composés industriels. Leur absence du calcul ne signifie pas qu'ils sont sans effet.\n\nL'OMS s'attend à ce que le changement climatique accroisse les risques, par la hausse des températures de l'air et de l'eau, les phénomènes météorologiques extrêmes et la modification des pluies. La résistance aux antimicrobiens rend quant à elle certaines infections plus difficiles à traiter. Enfin, la rapidité et l'étendue de la distribution des produits peuvent transformer un incident local en urgence internationale.\n\nPour y répondre, l'organisation défend une approche dite « Une seule santé », qui relie la santé des êtres humains, des animaux, des plantes et de l'environnement."
+    }
+  ],
+  "slug": "article-74aa59629fe445ec6391cff4",
+  "sources": [
+    {
+      "edition": "web-8d61189c7d9f8aff · 2026-12-28 · 8508b335728626d22618484901cc71828702f86667b1e76b70c5360c2eea136d",
+      "id": "source-273af76de435603f061c22fb",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+      "policy": {
+        "attribution": "Food safety · web-8d61189c7d9f8aff · 2026-12-28 · 8508b335728626d22618484901cc71828702f86667b1e76b70c5360c2eea136d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Food safety · web-8d61189c7d9f8aff · 2026-12-28 · 8508b335728626d22618484901cc71828702f86667b1e76b70c5360c2eea136d",
+      "url": ""
+    },
+    {
+      "edition": "web-89759ab92c58b8d5 · 2026-12-28 · 8e0b77290ff773816143137c5193004fa86af5913138200086bebfcd9b94fd7f",
+      "id": "source-4b554d0aa11839069be9059d",
+      "locator": "https://www.who.int/news/item/04-06-2026-unsafe-food-causes-866-million-illnesses-and-1.5-million-deaths-annually--young-children-at-highest-risk",
+      "policy": {
+        "attribution": "Unsafe food causes 866 million illnesses and 1.5 million deaths annually, young children at highest risk · web-89759ab92c58b8d5 · 2026-12-28 · 8e0b77290ff773816143137c5193004fa86af5913138200086bebfcd9b94fd7f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Unsafe food causes 866 million illnesses and 1.5 million deaths annually, young children at highest risk · web-89759ab92c58b8d5 · 2026-12-28 · 8e0b77290ff773816143137c5193004fa86af5913138200086bebfcd9b94fd7f",
+      "url": ""
+    },
+    {
+      "edition": "PMC4668832 · 2026-12-28 · a625079df2f0fc1a7cc16e18fa78f1a9fae55336176f3c6d3a95a57c66e78198",
+      "id": "source-236fd4cf866b11ab5222b426",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4668832.1/PMC4668832.1.xml",
+      "policy": {
+        "attribution": "World Health Organization Global Estimates and Regional Comparisons of the Burden of Foodborne Disease in 2010 · PMC4668832 · 2026-12-28 · a625079df2f0fc1a7cc16e18fa78f1a9fae55336176f3c6d3a95a57c66e78198",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "World Health Organization Global Estimates and Regional Comparisons of the Burden of Foodborne Disease in 2010 · PMC4668832 · 2026-12-28 · a625079df2f0fc1a7cc16e18fa78f1a9fae55336176f3c6d3a95a57c66e78198",
+      "url": ""
+    },
+    {
+      "edition": "web-ff942af9183d42cb · 2026-12-28 · 2098d132574197aa35ca7327e9a6b188ff6323c9817029fa2fb2f4d62f6a5edc",
+      "id": "source-4fedadc34b66d0c6f7536baf",
+      "locator": "https://www.santepubliquefrance.fr/toxi-infections-alimentaires-collectives/bulletin-national/toxi-infections-alimentaires-collectives-en-france-bilan-2024",
+      "policy": {
+        "attribution": "Toxi-infections alimentaires collectives en France. Bilan 2024. | Santé publique France · web-ff942af9183d42cb · 2026-12-28 · 2098d132574197aa35ca7327e9a6b188ff6323c9817029fa2fb2f4d62f6a5edc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Toxi-infections alimentaires collectives en France. Bilan 2024. | Santé publique France · web-ff942af9183d42cb · 2026-12-28 · 2098d132574197aa35ca7327e9a6b188ff6323c9817029fa2fb2f4d62f6a5edc",
+      "url": ""
+    },
+    {
+      "edition": "web-7e154dca27fb6673 · 2026-12-28 · 75d161a680954ffe13c3b6d53eac1ab6e1755d44446353ff29877eacd7a564c3",
+      "id": "source-b9925a312d71346fd07a9d21",
+      "locator": "https://www.ecdc.europa.eu/en/publications-data/european-union-one-health-2024-zoonoses-report",
+      "policy": {
+        "attribution": "The European Union One Health 2024 Zoonoses report · web-7e154dca27fb6673 · 2026-12-28 · 75d161a680954ffe13c3b6d53eac1ab6e1755d44446353ff29877eacd7a564c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The European Union One Health 2024 Zoonoses report · web-7e154dca27fb6673 · 2026-12-28 · 75d161a680954ffe13c3b6d53eac1ab6e1755d44446353ff29877eacd7a564c3",
+      "url": ""
+    }
+  ],
+  "title": "Sécurité alimentaire",
+  "type": "Article"
+}
