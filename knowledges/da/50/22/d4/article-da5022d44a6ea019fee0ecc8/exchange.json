@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Espèce de mammifères proboscidiens de la famille des éléphantidés, vivant dans les savanes africaines, le plus grand animal terrestre actuel.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/animaux",
+  "alias": "elephant-de-savane-d-afrique",
+  "filename": "article-da5022d44a6ea019fee0ecc8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "18dc6f2b7f43efa9b3a782c5acc2f738a5347357396cc890929744a216949940",
+    "layout.json": "5d83cefb099005997d1fdef7e958bbe7653cf1f46c58138dfb4a5af8e704388e",
+    "links.json": "bf8488ecce182fecc4bbd29d6fa1a1867ac1fec4fe1a03d847a5c73ed2373a6c",
+    "record.json": "955f15f082fe82875a5d0203f92f2a92f076e1b9c002870296945d51187df472"
+  }
+}
