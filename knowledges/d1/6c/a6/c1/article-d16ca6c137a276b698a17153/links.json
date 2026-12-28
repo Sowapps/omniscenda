@@ -1,6 +1,22 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "0c100c1969cd9d38a5cc3c82f52b303c03873925a801172303c276edf024d365": [
+      [
+        680,
+        685,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ]
+  },
+  "refused": {
+    "014ca4fcdab04fd06d5d00887019815a8ed2117223da2bb8457480357318b7ca": [
+      [
+        336,
+        355,
+        "article-0c7983347e66f04127e66413"
+      ]
+    ]
+  },
   "names": {
     "title": "Tortue verte",
     "proper": false,
