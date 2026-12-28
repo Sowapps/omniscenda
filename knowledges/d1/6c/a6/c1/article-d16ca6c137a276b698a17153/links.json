@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Tortue verte",
+    "proper": false,
     "forms": [
+      "Tortue verte",
+      "tortues vertes",
       "Chelonia mydas",
       "tortue franche"
     ]
