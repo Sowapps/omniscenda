@@ -1,9 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "807adf822b7f2250b791406f1738323c36990336fedb7d2b4aff3474c4f2669a": [
+      [
+        70,
+        92,
+        "article-5df9fc9c414e0b408e0f3283"
+      ]
+    ],
+    "0eb8d41ed7b30fbbafe2063ff3c044276a8b0e8d797799c0d4a9644a74aa972a": [
+      [
+        683,
+        690,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "71c3a448244e85f526ee8be5b4906819268769dc3f3c71aff963955d5aaad0a5": [
+      [
+        368,
+        376,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "d73ab777b97956cd41158411a786b1b11e78a1a1349eb9aaec7c2d209c93be88": [
+      [
+        360,
+        374,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "refused": {
+    "71c3a448244e85f526ee8be5b4906819268769dc3f3c71aff963955d5aaad0a5": [
+      [
+        721,
+        732,
+        "article-60b9f2697fc6885d8205df0c"
+      ]
+    ]
+  },
   "names": {
     "title": "Régime méditerranéen",
+    "proper": false,
     "forms": [
+      "Régime méditerranéen",
       "diète méditerranéenne",
       "alimentation méditerranéenne",
       "régime crétois"
