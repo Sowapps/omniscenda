@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Espèce d'arbre conifère de la famille des Pinacées, à écorce orangée, répandue en Europe et en Asie du Nord, étudiée en botanique et en sylviculture.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/plantes",
+  "alias": "pin-sylvestre",
+  "filename": "article-fff0d499d28e13175d9b2052.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5fddd18105969527fa55b6db5b26d63e42d04332607e4eb649eeba5cd2e151c1",
+    "layout.json": "920b4f8ace65ce10a0d760be6e266335674ae28c90e9716912f9b800733045f5",
+    "links.json": "febcda103f9ce885db212c9f7a7317b32b7cc82d6114f5956755aa3fe4cdf888",
+    "record.json": "42aa3b1db1c03ce6b3eb4a17c7d885b2cafcb4e436da1039c32d26e7323aa386"
+  }
+}
