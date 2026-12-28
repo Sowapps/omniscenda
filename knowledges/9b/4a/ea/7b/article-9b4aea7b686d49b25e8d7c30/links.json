@@ -3,10 +3,13 @@
   "refused": {},
   "names": {
     "title": "Makizushi",
+    "proper": false,
     "forms": [
+      "Makizushi",
+      "makizushis",
       "maki",
-      "maki-zushi",
       "makis",
+      "maki-zushi",
       "norimaki"
     ]
   }
