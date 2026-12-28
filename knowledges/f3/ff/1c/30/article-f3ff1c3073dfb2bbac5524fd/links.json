@@ -1,6 +1,94 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "80c317b89b3dc719a3a2ce558b6b8fae17419338b34cd8384a3d33fbed42b061": [
+      [
+        544,
+        551,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        685,
+        710,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "02064aa07301d012d1542ddb0b3d9afc14bc2a1d2bcacb49376762af2e0cdcdc": [
+      [
+        1512,
+        1516,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ],
+      [
+        1520,
+        1526,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "b8a9082b04896279bf219b708c91ab44cf690db901f9c5a5be2a7a8e8433a662": [
+      [
+        71,
+        75,
+        "article-9376358857ba4260ec57dc2c"
+      ],
+      [
+        187,
+        201,
+        "article-3deef16f545685c6e2f21a90"
+      ],
+      [
+        804,
+        820,
+        "article-edb9af6b37755db8888b0f23"
+      ]
+    ],
+    "e54cf1d7319459ee8caf151c002b08c8994d6935e7b7af56a442378af4507caa": [
+      [
+        623,
+        634,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        648,
+        664,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
+  "refused": {
+    "80c317b89b3dc719a3a2ce558b6b8fae17419338b34cd8384a3d33fbed42b061": [
+      [
+        120,
+        127,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        223,
+        230,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "e0a08248e0530f8e04c7b480d58b8e96c4b43966e813f7ed205d8574857e028a": [
+      [
+        1062,
+        1067,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "b8a9082b04896279bf219b708c91ab44cf690db901f9c5a5be2a7a8e8433a662": [
+      [
+        1016,
+        1021,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "e54cf1d7319459ee8caf151c002b08c8994d6935e7b7af56a442378af4507caa": [
+      [
+        324,
+        329,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
   "names": {
     "title": "Liste chaînée",
     "proper": false,
