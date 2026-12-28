@@ -1,14 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f064da53880f86fa2e775284814b60ce1b65bb00615b0c16720447b2d758debb": [
+      [
+        145,
+        159,
+        "article-487d8733af44692245f15270"
+      ]
+    ],
+    "4772ccd04382f26b60f23777f61432f39f293e04cb71e3cab232d5b7d0417818": [
+      [
+        44,
+        50,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "97503c3027429f2731c5976f462c935405c1dd3cea2f75f1aa73cfe95041e2ba": [
+      [
+        341,
+        352,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "cde8828570c21c069892b658cd5b021abe47872ceb75f989a1e8f85b72072e80": [
+      [
+        556,
+        566,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "e05d138a4f1ede729de925992197e240d5b3b6e2d166f30267234e0bcf299106": [
+      [
+        776,
+        789,
+        "article-446d5c533ac0b5c4169b5323"
+      ]
+    ]
+  },
   "names": {
     "title": "Millet perlé",
+    "proper": false,
     "forms": [
-      "mil perlé",
+      "Millet perlé",
       "mil à chandelle",
+      "Pennisetum glaucum",
+      "mil perlé",
       "millet à chandelle",
       "petit mil",
-      "Pennisetum glaucum",
       "Cenchrus americanus"
     ]
   }
