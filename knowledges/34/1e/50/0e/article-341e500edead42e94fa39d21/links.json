@@ -1,0 +1,57 @@
+{
+  "texts": {
+    "f057b765778655d496d3be39f72d9a4a714ccf3da519d77030e3b4afa860eae3": [
+      [
+        237,
+        242,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "1da39d4ce20e39b28271b11c166d205bc1e65dd0a6c129486a1fb196578313e0": [
+      [
+        984,
+        995,
+        "article-89501becea06330fd9206e8b"
+      ]
+    ],
+    "f7268e5e367947fe286893d5b74283dc3260c8af2641f11c418a5dbf5a692ef2": [
+      [
+        47,
+        50,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "1db866e1eaf22f311a9e88b76ce7ea9df60d5891a568e831d17adcac394132d6": [
+      [
+        383,
+        393,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "f057b765778655d496d3be39f72d9a4a714ccf3da519d77030e3b4afa860eae3": [
+      [
+        567,
+        576,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "eee2c6d2c610a07bea1cfc1866d5113b73a52c1a668a1c8de147d0824e13ed30": [
+      [
+        42,
+        49,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Cocotier",
+    "proper": false,
+    "forms": [
+      "Cocotier",
+      "cocotiers",
+      "Cocos nucifera"
+    ]
+  }
+}
