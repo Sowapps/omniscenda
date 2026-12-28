@@ -1,0 +1,211 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d2c9c0c3c982bb5433c3ed37",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’appertisation est un procédé de conservation des aliments qui consiste à les stériliser par la chaleur dans un récipient hermétiquement clos. Boîtes métalliques, bocaux en verre, sachets et barquettes ainsi traités se gardent à température ambiante : ce sont les conserves au sens courant du terme. Le nom rend hommage au confiseur français Nicolas Appert, qui a mis la méthode au point à partir de 1795 et l’a rendue publique en 1810. Deux conditions sont indissociables : un chauffage suffisant jusqu’au point le plus froid du contenu, et un récipient qui reste étanche ensuite. Pour les aliments peu acides, le principal danger à maîtriser est Clostridium botulinum, la bactérie dont la toxine provoque le botulisme.",
+  "leadRefs": [
+    "source-88afef6ba445bb3603c3bad1",
+    "source-12ac48a67213b1ee87243a50",
+    "source-ee83683be3613c5d2b834210",
+    "source-af68f0e317ed04e115a19f16"
+  ],
+  "policy": {
+    "attribution": "Appertisation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et procédés voisins",
+      "refs": [
+        "source-88afef6ba445bb3603c3bad1",
+        "source-ee83683be3613c5d2b834210",
+        "source-12ac48a67213b1ee87243a50"
+      ],
+      "text": "La chaleur détruit les micro-organismes présents dans l’aliment, aussi bien ceux qui le gâtent que ceux qui rendent malade. La fermeture hermétique, elle, doit être maintenue pendant toute la durée de conservation du produit. Le résultat est appelé « stérilité commerciale » : l’aliment est stable à température ambiante. Cette expression ne désigne pas une absence absolue de tout germe. Un cours de science des aliments de l’Université de la Colombie-Britannique raisonne en probabilité : le traitement doit rendre aussi faible que possible le risque qu’une spore viable de Clostridium botulinum subsiste dans un récipient, sans abîmer inutilement l’aliment.\n\nL’appertisation se distingue de la pasteurisation, qui vise à inactiver les bactéries et les virus responsables de maladies dans des produits comme le lait, et non à obtenir la stérilité commerciale. Elle diffère aussi du conditionnement aseptique, dans lequel l’aliment est chauffé avant d’être emballé. Dans l’appertisation, l’aliment est d’abord enfermé, puis chauffé dans son récipient."
+    },
+    {
+      "heading": "L’invention de Nicolas Appert",
+      "refs": [
+        "source-12ac48a67213b1ee87243a50",
+        "source-615e4ce3c68186db21060a56",
+        "source-e6ca6b81216040e1f7c76b7a"
+      ],
+      "text": "Né à Châlons-en-Champagne, Nicolas Appert est confiseur et cuisinier à Paris lorsqu’il commence ses essais, en 1795. Selon la notice que lui consacre Wikipédia, des ménagères employaient sans doute déjà une technique semblable, et il aurait été le premier à l’appliquer à l’échelle industrielle. La même notice présente l’établissement qu’il ouvre à Massy en 1804 comme la première fabrique d’aliments en bouteilles au monde.\n\nEn 1810, le ministère de l’Intérieur lui verse 12 000 francs à condition qu’il divulgue son procédé. Son livre paraît la même année. Il y décrit des bouteilles de verre épais au goulot élargi, des bouchons de liège enfoncés à coups de batte et retenus par du fil de fer, puis un chauffage au bain-marie. Pour du bœuf aux trois quarts cuit, couvert de bouillon, il indique une heure d’ébullition. Il s’agit d’un témoignage historique et non d’une méthode sûre : on sait aujourd’hui qu’un appareil fonctionnant à la pression ambiante ne convient pas aux conserves non acides.\n\nAppert constatait l’efficacité de sa méthode sans en connaître la cause. Il tenait l’air pour l’agent destructeur à écarter avant tout, d’où son insistance sur le bouchage. Le rôle des micro-organismes n’a été établi que plus tard, notamment par les travaux de Louis Pasteur."
+    },
+    {
+      "heading": "Du verre à la boîte métallique",
+      "refs": [
+        "source-615e4ce3c68186db21060a56",
+        "source-12ac48a67213b1ee87243a50",
+        "source-ee83683be3613c5d2b834210"
+      ],
+      "text": "Appert avait choisi le verre parce qu’il le jugeait la matière la plus imperméable à l’air. La mauvaise qualité du fer-blanc français, une tôle d’acier ou de fer étamée, l’avait aussi détourné du métal. C’est en Grande-Bretagne que la boîte s’impose d’abord : le négociant Peter Durand y fait breveter en 1810 un procédé utilisant des récipients en fer-blanc, et Bryan Donkin et John Hall, qui acquièrent les droits en 1812, se lancent dans la production.\n\nLa fabrique de Massy est détruite en 1814 par les troupes prussiennes et autrichiennes. Appert s’installe ensuite à Paris, où il produit à son tour des boîtes en fer-blanc. Ses produits sont appréciés des marines, dont les équipages dépendaient jusque-là de vivres séchés et salés. Il meurt pourtant pauvre, en 1841. Plus tard dans sa carrière, il avait remplacé le simple bain d’eau bouillante par l’autoclave, une enceinte fermée où la vapeur sous pression dépasse la température d’ébullition ordinaire de l’eau."
+    },
+    {
+      "heading": "Le traitement thermique en usine",
+      "refs": [
+        "source-ee83683be3613c5d2b834210",
+        "source-88afef6ba445bb3603c3bad1"
+      ],
+      "text": "Dans l’industrie, les récipients fermés sont chauffés dans un autoclave. La vapeur se condense à leur surface et leur cède sa chaleur, qui traverse la paroi puis gagne l’aliment. Dans un produit solide, comme le saumon, elle progresse lentement, de proche en proche : c’est la conduction. Dans un liquide fluide, des courants la répartissent : c’est la convection. Le point qui chauffe le moins vite est au centre d’une boîte cylindrique dans le premier cas, plus bas sur l’axe dans le second. C’est lui qui doit recevoir assez de chaleur.\n\nLe traitement est donc établi pour un produit et un récipient précis. L’Agence canadienne d’inspection des aliments recommande de le faire déterminer par des spécialistes, à partir de mesures de pénétration de la chaleur réalisées dans les conditions les plus défavorables de la production. Le nombre de bactéries présentes au départ compte également. Changer la recette ou la taille des morceaux peut ralentir le chauffage, et des cas groupés de botulisme sont déjà survenus après de telles modifications. Le sucre, l’huile, les graisses et le sel peuvent aussi protéger les micro-organismes de la chaleur.\n\nIl n’existe donc pas de durée ni de température uniques valables pour toutes les conserves : elles sont à déterminer par des spécialistes selon le produit et le récipient, et cet article n’en donne pas."
+    },
+    {
+      "heading": "Étanchéité et contrôles",
+      "refs": [
+        "source-88afef6ba445bb3603c3bad1"
+      ],
+      "text": "Un traitement bien calculé ne suffit pas si le récipient fuit. Celui-ci doit supporter le chauffage et rester hermétique jusqu’à la fin de la durée de conservation prévue. Cette exigence vaut pour les emballages rigides, comme les boîtes et les bocaux, et pour les emballages souples ou semi-rigides, comme les sachets. L’examen des fermetures et des défauts demande des compétences particulières.\n\nLes fabricants peuvent aussi pratiquer l’incubation : des échantillons sont maintenus à une température donnée pendant un temps donné, puis examinés à la recherche de signes d’altération. Cet essai aide à valider un traitement ou à comprendre un défaut. Il ne porte toutefois que sur des échantillons. Selon l’Agence canadienne d’inspection des aliments, la conduite de l’autoclave doit en outre être assurée ou surveillée en permanence par une personne compétente, et les contrôles doivent être consignés."
+    },
+    {
+      "heading": "Le risque de botulisme",
+      "refs": [
+        "source-af68f0e317ed04e115a19f16",
+        "source-e6ca6b81216040e1f7c76b7a",
+        "source-ee83683be3613c5d2b834210",
+        "source-7fb230f9930f2293bbba6dfa"
+      ],
+      "text": "Clostridium botulinum vit dans le sol, l’eau et les sédiments, et se développe sans oxygène. Si ses spores, formes résistantes, survivent au chauffage, elle peut se multiplier dans un récipient clos et y produire une toxine qui agit sur les nerfs.\n\nSelon la fiche de l’Organisation mondiale de la santé (OMS) sur le botulisme, elle ne se développe pas à un pH inférieur à 4,6 (plus le pH est bas, plus le milieu est acide). La toxine ne se forme donc pas dans les aliments acides, mais l’acidité ne détruit pas une toxine déjà présente. Ces aliments sont aussi chauffés, pour détruire d’autres micro-organismes. Les aliments peu acides, comme les haricots verts, le maïs, les champignons ou le saumon, exigent en revanche un traitement conçu pour détruire les spores. Selon l’OMS, celles-ci peuvent survivre à plusieurs heures d’ébullition, mais les températures très élevées de la mise en conserve industrielle peuvent les tuer. Le ministère de la Santé signale que certains appareils vendus comme « stérilisateurs » fonctionnent à la pression ambiante et ne peuvent pas servir aux conserves non acides.\n\nEn France, d’après Santé publique France, les formes alimentaires représentaient 79,5 % des foyers de botulisme déclarés entre 2018 et 2024, tous aliments confondus. Les plus souvent en cause sont les salaisons et charcuteries familiales, ainsi que les conserves familiales ou artisanales. Le ministère précise que la toxine n’a ni goût ni odeur et ne fait pas gonfler la conserve.\n\nLa maladie est rare mais grave. Selon la même page de Santé publique France, dont les données vont jusqu’à 2024, le botulisme alimentaire apparaît en moyenne 12 à 72 heures après l’ingestion, avec des extrêmes de 2 heures et de 8 jours, selon la quantité et le type de toxine. L’OMS indique 12 à 36 heures en général, avec des extrêmes de 4 heures et de 8 jours. La maladie touche d’abord les nerfs crâniens, sans fièvre, puis peut entraîner une paralysie descendante qui atteint parfois les muscles respiratoires. D’après Santé publique France, la mise en évidence de la toxine dans le sérum, partie liquide du sang, confirme le diagnostic. Le traitement vise surtout les symptômes, avec parfois une ventilation assistée. Dans sa page d’octobre 2025, le ministère indique que la prise en charge est urgente et qu’une antitoxine peut être administrée en cas de botulisme alimentaire. Il évalue la mortalité du botulisme à 5 à 10 % des cas lorsque le traitement n’est pas donné assez tôt. Il ajoute que la grande majorité des personnes traitées précocement guérissent sans séquelles, parfois après plusieurs mois."
+    },
+    {
+      "heading": "Effets sur la valeur nutritive",
+      "refs": [
+        "source-d27458a4cc07372650befa21"
+      ],
+      "text": "Le chauffage initial peut faire perdre une partie des nutriments solubles dans l’eau et sensibles à l’oxygène, comme la vitamine C et les vitamines B. Une revue de la littérature scientifique signée Rickman, Barrett et Bruhn, consacrée aux fruits et aux légumes, souligne que ces nutriments restent ensuite relativement stables dans la conserve, faute d’oxygène. Les produits surgelés suivent le chemin inverse : ils perdent moins au départ, mais davantage pendant le stockage.\n\nLes auteurs rappellent que les produits frais s’appauvrissent eux aussi, au cours de la conservation et de la cuisson, parfois plus qu’on ne le croit. Ils en concluent que recommander exclusivement le frais revient à négliger l’intérêt nutritionnel des conserves et des surgelés. L’ampleur des pertes varie selon l’aliment, et les variations de teneur en eau compliquent les comparaisons. Ces conclusions ne disent rien des viandes, des poissons ou des plats cuisinés."
+    }
+  ],
+  "slug": "article-d2c9c0c3c982bb5433c3ed37",
+  "sources": [
+    {
+      "edition": "web-eed5e13b38b3bf17 · 2026-12-28 · ebbcb803afb3c285eb503bfedb7c76144758d822d38fe37bba9bde2e7e12d6cc",
+      "id": "source-88afef6ba445bb3603c3bad1",
+      "locator": "https://inspection.canada.ca/en/preventive-controls/controls-food/hermetically-sealed-containers",
+      "policy": {
+        "attribution": "Commercial sterilization of low-acid food in hermetically sealed containers: retort systems - inspection.canada.ca · web-eed5e13b38b3bf17 · 2026-12-28 · ebbcb803afb3c285eb503bfedb7c76144758d822d38fe37bba9bde2e7e12d6cc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Commercial sterilization of low-acid food in hermetically sealed containers: retort systems - inspection.canada.ca · web-eed5e13b38b3bf17 · 2026-12-28 · ebbcb803afb3c285eb503bfedb7c76144758d822d38fe37bba9bde2e7e12d6cc",
+      "url": ""
+    },
+    {
+      "edition": "web-835c3bfe928d3f69 · 2026-12-28 · 9d7f85303b7507b34a1c50a22083192552ed38ba9a94f77c3d34b0aff03beb4e",
+      "id": "source-12ac48a67213b1ee87243a50",
+      "locator": "https://en.wikipedia.org/wiki/Nicolas_Appert",
+      "policy": {
+        "attribution": "Nicolas Appert - Wikipedia · web-835c3bfe928d3f69 · 2026-12-28 · 9d7f85303b7507b34a1c50a22083192552ed38ba9a94f77c3d34b0aff03beb4e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Nicolas Appert - Wikipedia · web-835c3bfe928d3f69 · 2026-12-28 · 9d7f85303b7507b34a1c50a22083192552ed38ba9a94f77c3d34b0aff03beb4e",
+      "url": ""
+    },
+    {
+      "edition": "web-14d623be15599bbc · 2026-12-28 · 3e648f58ac1093e84d59c27e44b535ff81292b8a03919eb3705b124097109e07",
+      "id": "source-ee83683be3613c5d2b834210",
+      "locator": "https://wiki.ubc.ca/Course:FNH200/Lesson_06",
+      "policy": {
+        "attribution": "Course:FNH200/Lessons/Lesson 06 - UBC Wiki · web-14d623be15599bbc · 2026-12-28 · 3e648f58ac1093e84d59c27e44b535ff81292b8a03919eb3705b124097109e07",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Course:FNH200/Lessons/Lesson 06 - UBC Wiki · web-14d623be15599bbc · 2026-12-28 · 3e648f58ac1093e84d59c27e44b535ff81292b8a03919eb3705b124097109e07",
+      "url": ""
+    },
+    {
+      "edition": "web-6260cf8efd0146ee · 2026-12-28 · b97a1bf9bebe7286aea8d895afca4b2ce9805d277d3821cd4f2211a4f6a28578",
+      "id": "source-af68f0e317ed04e115a19f16",
+      "locator": "https://www.santepubliquefrance.fr/botulisme/la-maladie",
+      "policy": {
+        "attribution": "La maladie | Santé publique France · web-6260cf8efd0146ee · 2026-12-28 · b97a1bf9bebe7286aea8d895afca4b2ce9805d277d3821cd4f2211a4f6a28578",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La maladie | Santé publique France · web-6260cf8efd0146ee · 2026-12-28 · b97a1bf9bebe7286aea8d895afca4b2ce9805d277d3821cd4f2211a4f6a28578",
+      "url": ""
+    },
+    {
+      "edition": "web-961d271d926b13df · 2026-12-28 · 4363644ff01bf91118d675ece9fa1ce463f0672b8186d7221a35c3ea507329e3",
+      "id": "source-615e4ce3c68186db21060a56",
+      "locator": "https://www.gutenberg.org/files/52551/52551-h/52551-h.htm",
+      "policy": {
+        "attribution": "The Project Gutenberg eBook of The Art of Preserving All Kinds of Animal and Vegetable Substances For Several Years, by M. Appert. · web-961d271d926b13df · 2026-12-28 · 4363644ff01bf91118d675ece9fa1ce463f0672b8186d7221a35c3ea507329e3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Project Gutenberg eBook of The Art of Preserving All Kinds of Animal and Vegetable Substances For Several Years, by M. Appert. · web-961d271d926b13df · 2026-12-28 · 4363644ff01bf91118d675ece9fa1ce463f0672b8186d7221a35c3ea507329e3",
+      "url": ""
+    },
+    {
+      "edition": "web-b1f4b1c1295a0c73 · 2026-12-28 · e29bf15bd4d95203a9cccc508a0d689b0172ce554633c75dcc6af8a13ee6ec35",
+      "id": "source-e6ca6b81216040e1f7c76b7a",
+      "locator": "https://sante.gouv.fr/botulisme",
+      "policy": {
+        "attribution": "Botulisme | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-b1f4b1c1295a0c73 · 2026-12-28 · e29bf15bd4d95203a9cccc508a0d689b0172ce554633c75dcc6af8a13ee6ec35",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Botulisme | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-b1f4b1c1295a0c73 · 2026-12-28 · e29bf15bd4d95203a9cccc508a0d689b0172ce554633c75dcc6af8a13ee6ec35",
+      "url": ""
+    },
+    {
+      "edition": "web-6c42f00e3c575655 · 2026-12-28 · 852d3bd8f079c33c73723672046331a7051795dc90f303c70fd994679b1b4572",
+      "id": "source-7fb230f9930f2293bbba6dfa",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/botulism",
+      "policy": {
+        "attribution": "Botulism · web-6c42f00e3c575655 · 2026-12-28 · 852d3bd8f079c33c73723672046331a7051795dc90f303c70fd994679b1b4572",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Botulism · web-6c42f00e3c575655 · 2026-12-28 · 852d3bd8f079c33c73723672046331a7051795dc90f303c70fd994679b1b4572",
+      "url": ""
+    },
+    {
+      "edition": "web-d1a678b81056d01f · 2026-12-28 · 963e198ec09d228dd9a20b866a953bfe96b256657ce3135e54d99c14f00e6bbd",
+      "id": "source-d27458a4cc07372650befa21",
+      "locator": "https://agris.fao.org/search/fr/records/65df64bf0f3e94b9e5d81c55",
+      "policy": {
+        "attribution": "Nutritional comparison of fresh, frozen and canned fruits and vegetables. 1. Vitamins C and B and phenolic compounds · web-d1a678b81056d01f · 2026-12-28 · 963e198ec09d228dd9a20b866a953bfe96b256657ce3135e54d99c14f00e6bbd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Nutritional comparison of fresh, frozen and canned fruits and vegetables. 1. Vitamins C and B and phenolic compounds · web-d1a678b81056d01f · 2026-12-28 · 963e198ec09d228dd9a20b866a953bfe96b256657ce3135e54d99c14f00e6bbd",
+      "url": ""
+    }
+  ],
+  "title": "Appertisation",
+  "type": "Article"
+}
