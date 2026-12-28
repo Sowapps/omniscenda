@@ -1,9 +1,66 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c7a584fd80d4d83ee4c9cda49fc8d5e100e723d6bdb4188692a8806cdc1befd6": [
+      [
+        45,
+        79,
+        "article-19713b9265f4454ae4b8fb78"
+      ]
+    ],
+    "4e826e7676da5721538fac588d6d0e29e5696e3a40a94e524e4999d2108b8aa7": [
+      [
+        133,
+        147,
+        "article-8b017b2a99a1d88e28991141"
+      ],
+      [
+        632,
+        664,
+        "article-933e9996a6e12a6193563628"
+      ],
+      [
+        748,
+        770,
+        "article-3c7b2a506436b9b52ea96903"
+      ]
+    ],
+    "11d656c78feb7a375092317bf31c8b6ae6af4275628c2cffae7e6b6fbe320409": [
+      [
+        105,
+        116,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "591e4821c0e05674177556d89bf55eb5b2e3248f6893251d145ebbec3158ecb0": [
+      [
+        1554,
+        1563,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "refused": {
+    "c810d10d229e72b1975f497007e6b00f61c13e7aabde1d56ab4abafe50a70f95": [
+      [
+        1182,
+        1194,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "f7310de761cc8f7d613d46c13948678dfd5eed30a6189eabce8eaa6a1ebee785": [
+      [
+        245,
+        256,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
   "names": {
     "title": "Tokenisation de texte",
+    "proper": false,
     "forms": [
+      "Tokenisation de texte",
+      "tokenisation",
       "Tokénisation de texte",
       "Segmentation en tokens",
       "Segmentation en jetons"
