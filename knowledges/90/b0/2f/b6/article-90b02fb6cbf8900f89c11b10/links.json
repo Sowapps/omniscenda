@@ -1,11 +1,36 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "08c873f494816d9ac1fdd3688671f73eb7667b00f48e7a2748863ebbd8556508": [
+      [
+        662,
+        668,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "4a3cabee6d3a67c05414c79f1fd52952127f5dda884febd6c2a2dc894ebb3644": [
+      [
+        213,
+        219,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ]
+  },
+  "refused": {
+    "4a3cabee6d3a67c05414c79f1fd52952127f5dda884febd6c2a2dc894ebb3644": [
+      [
+        1649,
+        1661,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Migration animale",
+    "proper": false,
     "forms": [
-      "migration des animaux",
-      "migrations animales"
+      "Migration animale",
+      "migrations animales",
+      "migration des animaux"
     ]
   }
 }
