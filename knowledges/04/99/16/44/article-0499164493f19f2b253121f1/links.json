@@ -1,0 +1,57 @@
+{
+  "texts": {
+    "10c09f9aaf7c0d93274f5ffd08d50de1316c44f6f87abba39e169800b72b1126": [
+      [
+        117,
+        134,
+        "article-b9ace65ea47b88b25afbe2a7"
+      ],
+      [
+        159,
+        164,
+        "article-9b4aea7b686d49b25e8d7c30"
+      ],
+      [
+        429,
+        439,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "3161bfe5fbe491bd86e68b95e71a8723ba2f7fd88d671f3023a6a4626edd1f02": [
+      [
+        1188,
+        1194,
+        "article-813b424bd0ff951bab69cd84"
+      ]
+    ],
+    "279a8d94ecbc18af79c693f28f87ef72eb7059af18478f46d8d5a6a71c451ead": [
+      [
+        378,
+        383,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        399,
+        416,
+        "article-7100ba1c2be0a0485d128606"
+      ]
+    ]
+  },
+  "refused": {
+    "279a8d94ecbc18af79c693f28f87ef72eb7059af18478f46d8d5a6a71c451ead": [
+      [
+        670,
+        675,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Nori",
+    "proper": false,
+    "forms": [
+      "Nori",
+      "Noris"
+    ]
+  }
+}
