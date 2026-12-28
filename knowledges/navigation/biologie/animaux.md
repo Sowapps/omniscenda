@@ -9,4 +9,5 @@
 - [Castor d’Europe](../../bc/0d/9a/8e/article-bc0d9a8e20e926b5aecce5ff/README.md)
 - [Hibernation](../../5e/04/85/5e/article-5e04855eb547b2e396680b78/README.md)
 - [Loup gris](../../60/01/d8/96/article-6001d896d6408ff4391fe72a/README.md)
+- [Panda géant](../../cb/53/e4/5f/article-cb53e45ff6ba6c267fe9498b/README.md)
 - [Tortue verte](../../d1/6c/a6/c1/article-d16ca6c137a276b698a17153/README.md)
