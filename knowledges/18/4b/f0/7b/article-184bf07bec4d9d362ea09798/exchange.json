@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Méthode algorithmique, en informatique et en optimisation mathématique, qui résout un problème en combinant les solutions mémorisées de ses sous-problèmes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/algorithmes",
+  "alias": "programmation-dynamique",
+  "filename": "article-184bf07bec4d9d362ea09798.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "577994e659cfd89744c9c39548b399a66352b5435b6a303c07f3e643e17c398c",
+    "layout.json": "1c967941de1901fe13b3631adaf8066b947cb710658d09a04c020212335d8c35",
+    "links.json": "f3563322d7004d22c63f568baf293a3303009e2a9f62bff55e1e761e86276983",
+    "record.json": "7c7cc97819295db3bf27b0cbbd98b9a94b9f93dd18e3b2cfd81d4693d99cdcaf"
+  }
+}

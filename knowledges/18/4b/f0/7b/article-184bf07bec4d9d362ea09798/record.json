@@ -1,0 +1,161 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-184bf07bec4d9d362ea09798",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La programmation dynamique est une méthode algorithmique employée en informatique et en optimisation mathématique. Elle découpe un problème complexe en sous-problèmes, conserve leurs résultats pour ne pas les recalculer, puis les combine pour obtenir la solution du problème de départ. Elle sert surtout à chercher la meilleure solution possible selon un critère donné, par exemple le trajet le plus court. Le mathématicien Richard Bellman l'a développée et nommée dans les années cinquante, et son usage s'étend de l'économie à l'ingénierie et à l'apprentissage automatique. Sa principale faiblesse est que le nombre de situations à examiner peut croître très vite avec la taille du problème.",
+  "leadRefs": [
+    "source-dee53c22af1581beec785f68",
+    "source-33275f2429966b069d68575f",
+    "source-db11619ac29d055628e93f3d",
+    "source-ab599009ee3d19329cae0b22"
+  ],
+  "policy": {
+    "attribution": "Programmation dynamique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le principe de la méthode",
+      "refs": [
+        "source-dee53c22af1581beec785f68",
+        "source-33275f2429966b069d68575f",
+        "source-420a55b8c56708c6f43358c8"
+      ],
+      "text": "La méthode vise les problèmes dont les sous-problèmes se chevauchent, c'est-à-dire dont les mêmes calculs intermédiaires reviennent plusieurs fois. La suite de Fibonacci, où chaque terme est la somme des deux précédents, en donne un exemple simple : un même terme sert à calculer les deux suivants, et un programme naïf le recalcule sans cesse. Au lieu de refaire ces calculs, l'algorithme garde chaque résultat en mémoire et le relit quand il en a besoin. Cette technique s'appelle la mémoïsation.\n\nUne deuxième propriété est nécessaire, la sous-structure optimale : on peut obtenir la meilleure solution du problème en combinant les meilleures solutions de ses sous-problèmes. Ainsi, si le trajet le plus court entre deux villes passe par une troisième, chacune de ses deux parties est elle-même un trajet le plus court entre ses extrémités. Un cours de terminale publié sur le site qkzk en propose une image simplifiée, celle d'un jeu vidéo : un joueur qui sait déjà atteindre le niveau 3 et s'en souvient n'a plus, pour atteindre le niveau 4, qu'à apprendre à franchir le niveau 3. Cette image montre la réutilisation d'un résultat acquis, mais pas la recherche d'une solution meilleure que les autres. Le même cours souligne que la sous-structure optimale n'est pas toujours présente.\n\nLa méthode « diviser pour régner » découpe elle aussi un problème en sous-problèmes, mais ceux-ci ne se chevauchent pas : chacun est distinct, et il n'y a pas de résultat commun à réutiliser. La programmation dynamique s'applique au contraire quand les mêmes sous-problèmes reviennent. Le cours ajoute qu'elle privilégie une progression du bas vers le haut : on traite les sous-problèmes dans un ordre tel que chaque réponse s'appuie sur les précédentes, jusqu'au problème complet.\n\nIl faut enfin distinguer la valeur optimale de la solution qui l'atteint. Connaître la longueur du trajet le plus court ne dit pas encore quelles routes prendre : une étape supplémentaire sert à construire la solution elle-même. Plusieurs solutions différentes peuvent partager la même valeur optimale."
+    },
+    {
+      "heading": "L'origine du nom",
+      "refs": [
+        "source-33275f2429966b069d68575f",
+        "source-420a55b8c56708c6f43358c8",
+        "source-0d0ba82e223803d633673a2a"
+      ],
+      "text": "Le mot « programmation » ne désigne pas ici l'écriture de code. Dans son autobiographie de 1984, Eye of the Hurricane, dont le blog d'économie Conversable Economist reproduit un extrait, Bellman raconte avoir cherché à l'automne 1950 un nom pour les processus de décision en plusieurs étapes. Il travaillait alors à la RAND Corporation, un organisme employé par l'armée de l'air américaine.\n\nBellman s'intéressait à la planification et à la prise de décision. Il dit avoir écarté le mot « planification » et retenu « programmation ». L'adjectif « dynamique » devait évoquer des processus à plusieurs étapes, qui évoluent dans le temps. Il lui trouvait aussi l'avantage de ne pas pouvoir être employé de façon péjorative.\n\nToujours selon lui, ce choix avait un but tactique : masquer le caractère mathématique de ses travaux, car le secrétaire à la Défense, Charles Wilson, aurait détesté le mot « recherche ». Or Wilson n'a occupé ce poste que de 1953 à 1957. Les auteurs Russell et Norvig, cités par l'encyclopédie Wikipédia, en concluent que l'anecdote ne peut pas être strictement exacte : le premier article de Bellman employant l'expression date de 1952, avant l'arrivée de Wilson.\n\nUne autre explication existe. Selon Harold J. Kushner, également cité par Wikipédia, Bellman lui a répondu qu'il cherchait à éclipser la « programmation linéaire » de Dantzig, une autre méthode d'optimisation, en ajoutant le mot « dynamique ». Kushner admettait que les deux motifs aient pu jouer. Le récit de l'autobiographie reste donc un témoignage personnel, publié longtemps après les faits : il renseigne sur la façon dont Bellman présentait son choix, sans établir à lui seul ni la chronologie ni l'attitude du ministre."
+    },
+    {
+      "heading": "L'exemple du voyageur de commerce",
+      "refs": [
+        "source-db11619ac29d055628e93f3d"
+      ],
+      "text": "Le problème du voyageur de commerce consiste à trouver la tournée la plus courte passant par un ensemble de villes. C'est un exemple classique pour découvrir la programmation dynamique. Bellman et, indépendamment, les chercheurs Held et Karp ont proposé une solution qui remplit une table organisée par sous-ensembles de villes.\n\nPour n villes, le temps de calcul de cet algorithme est de l'ordre de 2 puissance n, multiplié par n au carré. La mémoire nécessaire est de l'ordre de 2 puissance n, multiplié par n. Le facteur 2 puissance n double à chaque ville ajoutée : la méthode donne la meilleure tournée, mais devient vite trop coûteuse quand les villes sont nombreuses.\n\nUne prépublication déposée sur arXiv, consacrée à ce problème, affirme avoir battu pour la première fois cette durée dans le cas général, plus de soixante ans après l'algorithme d'origine. Elle reformule les calculs de la table comme un produit particulier de matrices, pour lequel il existe des procédés plus rapides. Elle qualifie elle-même le progrès de modeste, et le temps de calcul reste exponentiel. Des algorithmes plus rapides étaient déjà connus pour certains cas particuliers."
+    },
+    {
+      "heading": "Décider dans l'incertitude",
+      "refs": [
+        "source-ab599009ee3d19329cae0b22"
+      ],
+      "text": "La programmation dynamique s'applique aussi aux décisions successives dont les effets sont en partie aléatoires. On décrit alors le problème par des états, c'est-à-dire les situations possibles, par des actions et par des récompenses. Ce cadre s'appelle un processus de décision markovien.\n\nL'équation de Bellman y relie la valeur d'un état à la récompense immédiate et à la valeur de l'état suivant, affectée d'un coefficient d'actualisation. Pour une politique optimale, c'est-à-dire la meilleure règle de décision, on retient l'action qui rend cette somme moyenne la plus grande.\n\nUn algorithme de programmation dynamique, l'itération sur les valeurs, part d'une estimation et lui applique cette équation de façon répétée. Lorsque les états, les actions et les récompenses sont en nombre fini, les estimations convergent vers les valeurs optimales à mesure que les répétitions se poursuivent sans fin. On en déduit ensuite l'action à choisir dans chaque état.\n\nLa gestion de produits périssables en donne un exemple : il faut décider quelle quantité commander en tenant compte de l'âge des articles en stock. Des travaux théoriques des années soixante-dix ont montré que la programmation dynamique permettait de trouver les meilleures règles de réapprovisionnement."
+    },
+    {
+      "heading": "Le fléau de la dimension",
+      "refs": [
+        "source-ab599009ee3d19329cae0b22"
+      ],
+      "text": "Conserver les résultats évite des calculs répétés, mais ne réduit pas le nombre de situations distinctes à traiter. Lorsque la description d'un état exige de nombreuses variables, ce nombre peut exploser. On parle de « fléau de la dimension ».\n\nLes stocks périssables le montrent bien. Les calculs augmentent de façon exponentielle avec la durée de vie maximale du produit, car il faut tenir compte de l'âge des articles. Une étude parue en 2025 dans Annals of Operations Research rappelle que le chercheur Nahmias jugeait autrefois la méthode impraticable au-delà de deux périodes de vie. Elle ajoute que des travaux plus récents situaient encore la limite à deux ou trois périodes.\n\nLes auteurs de cette étude ont utilisé des processeurs graphiques, capables de mettre à jour de nombreux états en même temps. Ils ont ainsi traité des problèmes de plus de 16 millions d'états. Ils ont aussi comparé les solutions optimales à des règles approchées, dites heuristiques, qui ne garantissent pas le meilleur résultat : dans leurs essais, l'écart n'a pas dépassé 2,49 %. Ce résultat vaut pour les scénarios de stock étudiés et ne se transpose pas automatiquement à d'autres problèmes. Le calcul parallèle repousse la limite sans supprimer la croissance exponentielle."
+    }
+  ],
+  "slug": "article-184bf07bec4d9d362ea09798",
+  "sources": [
+    {
+      "edition": "web-98f75e9e15ae6400 · 2026-12-28 · 7e5a8aa0898ccf87a85d2d0f9885e7a97bc4d565c4056ffa2a3d424531cea849",
+      "id": "source-dee53c22af1581beec785f68",
+      "locator": "https://qkzk.xyz/docs/nsi/cours_terminale/algorithmique/prog_dynamique/cours/",
+      "policy": {
+        "attribution": "Cours | qkzk · web-98f75e9e15ae6400 · 2026-12-28 · 7e5a8aa0898ccf87a85d2d0f9885e7a97bc4d565c4056ffa2a3d424531cea849",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cours | qkzk · web-98f75e9e15ae6400 · 2026-12-28 · 7e5a8aa0898ccf87a85d2d0f9885e7a97bc4d565c4056ffa2a3d424531cea849",
+      "url": ""
+    },
+    {
+      "edition": "web-b9cbeafe9506c1bd · 2026-12-28 · dbf6cd2b36e35ae30c24c0dc7aefc270b118c3ccb5772ebaa6100206fc97a7b5",
+      "id": "source-33275f2429966b069d68575f",
+      "locator": "https://conversableeconomist.com/2022/08/24/why-is-it-called-dynamic-programming/",
+      "policy": {
+        "attribution": "Why Is It Called “Dynamic Programming”? - Conversable Economist · web-b9cbeafe9506c1bd · 2026-12-28 · dbf6cd2b36e35ae30c24c0dc7aefc270b118c3ccb5772ebaa6100206fc97a7b5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Why Is It Called “Dynamic Programming”? - Conversable Economist · web-b9cbeafe9506c1bd · 2026-12-28 · dbf6cd2b36e35ae30c24c0dc7aefc270b118c3ccb5772ebaa6100206fc97a7b5",
+      "url": ""
+    },
+    {
+      "edition": "web-cad1656881e3ac03 · 2026-12-28 · c8d53a0dd7d38b75a65081674658519c983aaafc4e42760dae2fdaf4da10cde8",
+      "id": "source-db11619ac29d055628e93f3d",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2405.03018",
+      "policy": {
+        "attribution": "[2405.03018] TSP Escapes the 𝑂(2^𝑛⁢𝑛²) Curse · web-cad1656881e3ac03 · 2026-12-28 · c8d53a0dd7d38b75a65081674658519c983aaafc4e42760dae2fdaf4da10cde8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2405.03018] TSP Escapes the 𝑂(2^𝑛⁢𝑛²) Curse · web-cad1656881e3ac03 · 2026-12-28 · c8d53a0dd7d38b75a65081674658519c983aaafc4e42760dae2fdaf4da10cde8",
+      "url": ""
+    },
+    {
+      "edition": "PMC12350524 · 2026-12-28 · bdfa9200cedd08e209e5e2d9ffbfa9dbc468bd9fea89f5153cec7c7c109b56d3",
+      "id": "source-ab599009ee3d19329cae0b22",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12350524.1/PMC12350524.1.xml",
+      "policy": {
+        "attribution": "Going faster to see further: graphics processing unit-accelerated value iteration and simulation for perishable inventory control using JAX · PMC12350524 · 2026-12-28 · bdfa9200cedd08e209e5e2d9ffbfa9dbc468bd9fea89f5153cec7c7c109b56d3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Going faster to see further: graphics processing unit-accelerated value iteration and simulation for perishable inventory control using JAX · PMC12350524 · 2026-12-28 · bdfa9200cedd08e209e5e2d9ffbfa9dbc468bd9fea89f5153cec7c7c109b56d3",
+      "url": ""
+    },
+    {
+      "edition": "web-855be5a244a3d3a5 · 2026-12-28 · cc94257b464c02d19437d07cc80c4b9a89ba6d8fe335c616512d069a4afec160",
+      "id": "source-420a55b8c56708c6f43358c8",
+      "locator": "https://en.wikipedia.org/wiki/Dynamic_programming",
+      "policy": {
+        "attribution": "Dynamic programming - Wikipedia · web-855be5a244a3d3a5 · 2026-12-28 · cc94257b464c02d19437d07cc80c4b9a89ba6d8fe335c616512d069a4afec160",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dynamic programming - Wikipedia · web-855be5a244a3d3a5 · 2026-12-28 · cc94257b464c02d19437d07cc80c4b9a89ba6d8fe335c616512d069a4afec160",
+      "url": ""
+    },
+    {
+      "edition": "web-674c32b1d9be78e5 · 2026-12-28 · 26fb4076df67284b84f8bf5a4d73e097b604a97d5998f3c1cda2783fc2d6f60b",
+      "id": "source-0d0ba82e223803d633673a2a",
+      "locator": "https://en.wikipedia.org/wiki/Charles_Erwin_Wilson",
+      "policy": {
+        "attribution": "Charles Erwin Wilson - Wikipedia · web-674c32b1d9be78e5 · 2026-12-28 · 26fb4076df67284b84f8bf5a4d73e097b604a97d5998f3c1cda2783fc2d6f60b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Charles Erwin Wilson - Wikipedia · web-674c32b1d9be78e5 · 2026-12-28 · 26fb4076df67284b84f8bf5a4d73e097b604a97d5998f3c1cda2783fc2d6f60b",
+      "url": ""
+    }
+  ],
+  "title": "Programmation dynamique",
+  "type": "Article"
+}
