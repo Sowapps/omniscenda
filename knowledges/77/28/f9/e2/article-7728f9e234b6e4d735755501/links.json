@@ -1,11 +1,58 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "8763e9d3840e960f6bd9b23f1fb06c0018bcc6159a9b0a90d15fcf05a60e8109": [
+      [
+        52,
+        77,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        92,
+        117,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        460,
+        471,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "e1c85d12182202329d246e2500379c007b2eff4d807bd2f7470c701cd9b9597c": [
+      [
+        2,
+        23,
+        "article-01d67adf686ad4d8d78d2213"
+      ],
+      [
+        36,
+        68,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ],
+    "6de616ea8e5d482f80d4b5beaaa85c5915b1794bda532c984e16903e0e315f7c": [
+      [
+        60,
+        84,
+        "article-ecd59cc71faaf85b577adf51"
+      ]
+    ]
+  },
+  "refused": {
+    "4aa24693554f2d00b0b7958a537ac790f75ebb3293396a222653c837ba616215": [
+      [
+        865,
+        877,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Apprentissage par renforcement",
+    "proper": false,
     "forms": [
-      "RL",
-      "reinforcement learning"
+      "Apprentissage par renforcement",
+      "reinforcement learning",
+      "RL"
     ]
   }
 }
