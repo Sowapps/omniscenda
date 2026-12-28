@@ -3,9 +3,11 @@
   "refused": {},
   "names": {
     "title": "Régime DASH",
+    "proper": false,
     "forms": [
-      "DASH",
+      "Régime DASH",
       "diète DASH",
+      "DASH",
       "régime alimentaire DASH",
       "Dietary Approaches to Stop Hypertension"
     ]
