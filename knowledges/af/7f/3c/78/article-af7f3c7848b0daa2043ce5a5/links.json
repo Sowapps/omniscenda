@@ -1,6 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "dbdde7f6f69c7fab08835295baddb5908fa86e22dbedc31dd5e35f54b092f079": [
+      [
+        79,
+        89,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "3c0f77d1f5a75cb937479dfeb6976c304e690900f68a3358a7d4a24edd828496": [
+      [
+        53,
+        57,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "d303936f1082e91e0702775074a353e0773627aa025ea8b04fb97c33192d2300": [
+      [
+        446,
+        465,
+        "article-522d5ec7c850c110a17f381a"
+      ],
+      [
+        742,
+        767,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "836a07f9eef21fd3ac023c96bf1d9be264f20a08c53cf6e0396164536bf7baf7": [
+      [
+        95,
+        106,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "refused": {
+    "f5d0da8b379dcd64888027413f66967314fb2465700a6d6fca5b5d5139d2ad43": [
+      [
+        158,
+        167,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Parcours en profondeur",
     "proper": false,
