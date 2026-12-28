@@ -1,9 +1,28 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "2db0a6e459382dfb511243ac30f96864161212fde9aeb26310db950a7225dae2": [
+      [
+        688,
+        691,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "f6dda97f24a64d8d75e8e27de4450cfeedaa982601341b5ca53d02f556600c18": [
+      [
+        638,
+        657,
+        "article-5df9fc9c414e0b408e0f3283"
+      ]
+    ]
+  },
   "names": {
     "title": "Moa géant de l’île du Sud",
+    "proper": false,
     "forms": [
+      "Moa géant de l’île du Sud",
+      "moas géants de l’île du Sud",
       "Dinornis robustus"
     ]
   }
