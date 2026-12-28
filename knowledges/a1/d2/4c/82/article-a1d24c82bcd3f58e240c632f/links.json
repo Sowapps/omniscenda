@@ -3,9 +3,11 @@
   "refused": {},
   "names": {
     "title": "Riz à sushi",
+    "proper": false,
     "forms": [
-      "riz vinaigré",
+      "Riz à sushi",
       "shari",
+      "riz vinaigré",
       "sushi-meshi",
       "sumeshi"
     ]
