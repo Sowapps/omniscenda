@@ -1,0 +1,67 @@
+{
+  "texts": {
+    "4c6738137f7df1f4dcf70ab2102bdb7fff77586cd156f537401b1708cb0b62d4": [
+      [
+        1080,
+        1089,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        1522,
+        1539,
+        "article-1d14d1e5b16fac1816d3be30"
+      ]
+    ]
+  },
+  "refused": {
+    "eeeab27e382f4e09a939febf88f2c634df7bf9ec294be3a205ed4c9def4e17a4": [
+      [
+        980,
+        985,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "ed8561ce0e277151fbfe1943b817b7b0e2fb4048e23a6c9f3ba607118032f6e4": [
+      [
+        468,
+        473,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "8333114bf68289198456649e769686ea27e857f2bbe6c5c1b0d7dab5d5a7a45e": [
+      [
+        1503,
+        1506,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "4c6738137f7df1f4dcf70ab2102bdb7fff77586cd156f537401b1708cb0b62d4": [
+      [
+        1300,
+        1303,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "b9edcac4dd4c53bb505d30a5735cf3848f745add3f33ece29ee832a93bf39cac": [
+      [
+        884,
+        896,
+        "article-18b4f5d933e6965817dedc18"
+      ],
+      [
+        1228,
+        1237,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Manchot empereur",
+    "proper": false,
+    "forms": [
+      "Manchot empereur",
+      "manchots empereurs",
+      "Aptenodytes forsteri"
+    ]
+  }
+}
