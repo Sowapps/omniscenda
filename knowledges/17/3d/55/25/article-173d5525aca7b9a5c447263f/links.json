@@ -1,9 +1,67 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "47b557e22ce26242c5516956177081be8a4978b8ffe9ec6d17e29d94a1b5cd3d": [
+      [
+        67,
+        75,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "ceef0c838cdcb016ede2368a284bd6c7eb2be24afc0bcb572e23595a22d37255": [
+      [
+        392,
+        397,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "d22eb87c63d6f01ff9d02af5aba2041b593999276a83dda0581827bad1d58c8a": [
+      [
+        217,
+        226,
+        "article-816cf674d9dfb153c6310f34"
+      ]
+    ]
+  },
+  "refused": {
+    "47b557e22ce26242c5516956177081be8a4978b8ffe9ec6d17e29d94a1b5cd3d": [
+      [
+        67,
+        75,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "ceef0c838cdcb016ede2368a284bd6c7eb2be24afc0bcb572e23595a22d37255": [
+      [
+        1316,
+        1321,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "d22eb87c63d6f01ff9d02af5aba2041b593999276a83dda0581827bad1d58c8a": [
+      [
+        84,
+        93,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "402e500f17f6b7c92fda656d01283e7157adac1094b2db65e09695c5dd54a838": [
+      [
+        554,
+        563,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        863,
+        871,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ]
+  },
   "names": {
     "title": "Pic Saint-Loup",
+    "proper": true,
     "forms": [
+      "Pic Saint-Loup",
       "pic Saint-Loup",
       "Pic St-Loup"
     ]
