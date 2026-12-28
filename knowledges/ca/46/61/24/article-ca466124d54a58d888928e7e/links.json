@@ -1,9 +1,77 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ae3ba1845749ad677d51284d861d84e4067866494d0f7c6e53a866e6961f74a9": [
+      [
+        141,
+        145,
+        "article-955b5c56bddf81a25f1c698f"
+      ],
+      [
+        376,
+        384,
+        "article-cbd6a5726d779912151b60bf"
+      ]
+    ],
+    "4580f8a488d62c46c5405aec9596572ffb261f15e73e6585680714658b782788": [
+      [
+        517,
+        525,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "87bcc9b0124384b6d3fccaac6dbd860345edc8e15f54f934247043cc0b1f4d15": [
+      [
+        105,
+        112,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        129,
+        139,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        362,
+        365,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "2df7805a0acedf3e73f6921bb2ff1586bebb6ba745eebf140f432ee8aec541df": [
+      [
+        939,
+        948,
+        "article-a8f13ed5d27e2e3f7867ce58"
+      ]
+    ],
+    "5ceeb548447b77cb7478c37aa03ec86aa38d09915d07967d161e85ff1d86f8f0": [
+      [
+        794,
+        800,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "203e79634e3cc5d702625eae81ceebbf818a13e9f7140a87153b8057fb48b127": [
+      [
+        387,
+        392,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "4580f8a488d62c46c5405aec9596572ffb261f15e73e6585680714658b782788": [
+      [
+        663,
+        668,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Pancréas",
+    "proper": false,
     "forms": [
+      "Pancréas",
       "glande pancréatique"
     ]
   }
