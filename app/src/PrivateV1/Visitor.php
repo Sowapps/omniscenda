@@ -78,17 +78,26 @@ final class Visitor
         // Only explicitly released subjects can cross the private application boundary.
         // Never derive a visitor response from an operator list or an authentication fallback.
         new Service($home);
-        $applied = Application::catalogue($home);
-        $articles = (new Store($home . '/data'))->transaction(
-            static fn(array $state) => self::project(PageAdmission::catalog(Application::merge($state, $applied)), $lang, $path !== '/api/reader')
-        );
+        $export = $path !== '/api/reader';
+        $shelf = PageEdition::shelf($home, strtolower(substr($lang, 0, 2)), $export);
+        $state = (new Store($home . '/data'))->transaction(static fn(array $state): array => $state);
         if ($single) {
+            $articles = self::project(PageAdmission::catalog(ReadingRecords::around($shelf, $state, $id)), $lang, $export);
             $record = Subject::resolve(Subject::index($articles), $id);
             return $record === null ? $missing : new JsonResponse($record, 200, [
                 'Content-Disposition'=>'attachment; filename="article.json"',
             ]);
         }
-        return new JsonResponse(['lang'=>$lang, 'articles'=>$articles]);
+        return WrittenAnswer::of((static function () use ($shelf, $state, $lang, $export): \Generator {
+            $json = static fn(mixed $value): string => json_encode($value, JsonResponse::DEFAULT_ENCODING_OPTIONS | JSON_THROW_ON_ERROR);
+            yield '{"lang":' . $json($lang) . ',"articles":[';
+            $first = true;
+            foreach (ReadingRecords::visible($shelf, $state, $lang, $export) as $article) {
+                yield ($first ? '' : ',') . $json($article);
+                $first = false;
+            }
+            yield ']}';
+        })(), ['Content-Type'=>'application/json']);
     }
 
     private static function denied(string $path, string $error): Response

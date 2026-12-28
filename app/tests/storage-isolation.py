@@ -308,11 +308,11 @@ with patch.object(sys, 'argv', ['role.py', 'receive', '--wait', '0']):
         result = self.python("-I", "-c", source, str(self.home))
         self.assertEqual(result.returncode, 0, result.stderr)
 
-    def test_cache_is_instance_scoped_and_refuses_redirects(self):
+    def test_cache_is_private_and_refuses_redirects(self):
         path_probe = r"""
         require 'src/PrivateV1/StoragePath.php';
         $home = App\PrivateV1\StoragePath::instance($argv[1], new: true);
-        echo App\PrivateV1\StoragePath::editionCache($home) ?? 'disabled';
+        echo App\PrivateV1\StoragePath::editionCache() ?? 'disabled';
         """
         first = self.php("-r", path_probe, str(self.home))
         second = self.php("-r", path_probe, str(self.durable / "another"))
@@ -321,7 +321,8 @@ with patch.object(sys, 'argv', ['role.py', 'receive', '--wait', '0']):
             path = Path(result.stdout)
             self.assertEqual(path.parent, self.app / "var/cache")
             self.assertEqual(path.stat().st_mode & 0o777, 0o700)
-        self.assertNotEqual(first.stdout, second.stdout)
+        # A file there is named by all that it was prepared from, so two instances share only what is the same.
+        self.assertEqual(first.stdout, second.stdout)
         self.assertFalse(self.home.exists())
         cache_root = self.app / "var/cache"
         shutil.rmtree(cache_root)
@@ -335,7 +336,8 @@ with patch.object(sys, 'argv', ['role.py', 'receive', '--wait', '0']):
     def test_read_only_release_uses_a_private_temporary_cache(self):
         probe = r"""
         require 'src/PrivateV1/StoragePath.php';
-        echo App\PrivateV1\StoragePath::editionCache(App\PrivateV1\StoragePath::instance($argv[1], new: true)) ?? 'disabled';
+        App\PrivateV1\StoragePath::instance($argv[1], new: true);
+        echo App\PrivateV1\StoragePath::editionCache() ?? 'disabled';
         """
         shared = self.durable / "shared-temporary"
         shared.mkdir()
@@ -351,7 +353,7 @@ with patch.object(sys, 'argv', ['role.py', 'receive', '--wait', '0']):
         try:
             path = Path(cache())
             self.assertEqual((path.parent, path.stat().st_mode & 0o777), (shared, 0o700))
-            self.assertIn("omniscenda-page-editions-", path.name)
+            self.assertIn("omniscenda-prepared-pages-", path.name)
             self.assertEqual(cache(), str(path))
             path.chmod(0o750)
             self.assertEqual(cache(), "disabled")

@@ -10,10 +10,10 @@ final class Reconsider
 {
     private const FIELDS = ['id', 'version', 'requestId', 'reason', 'published', 'sourceId', 'assetRevision'];
 
-    public static function mediaRevisions(?array $bundle = null): array
+    public static function mediaRevisions(): array
     {
         return array_map(static fn(array $asset): int => $asset['revision'], PageMedia::assets('en'))
-            + BundledKnowledge::illustrationRevisions($bundle);
+            + BundledKnowledge::illustrationRevisions();
     }
 
     /** A backup cannot prove that a later human withdrawal did not happen. */
@@ -39,15 +39,15 @@ final class Reconsider
                 $held[] = $key;
             }
         }
-        $bundle = null;
         if (isset($state['catalog']['omniscenda'])) {
-            $bundle = BundledKnowledge::read();
-            foreach (array_diff_key($bundle, $state['catalog']) as $id => $entry) {
-                $state['bundleHolds'][$id] = true;
-                $held[] = $id;
+            foreach (BundledKnowledge::each() as $id => $_) {
+                if (!isset($state['catalog'][$id])) {
+                    $state['bundleHolds'][$id] = true;
+                    $held[] = $id;
+                }
             }
         }
-        $media = self::mediaRevisions($bundle);
+        $media = self::mediaRevisions();
         foreach (array_keys($media) as $id) {
             $state['mediaHolds'][$id] = true;
         }
@@ -114,7 +114,7 @@ final class Reconsider
         $article = $state['catalog'][$id] ?? null;
         $bundled = $article === null && isset($state['catalog']['omniscenda']);
         if ($bundled) {
-            $article = BundledKnowledge::read()[$id]['article'] ?? null;
+            $article = iterator_to_array(BundledKnowledge::some([$id=>true]))[$id]['article'] ?? null;
             if ($article !== null && ($state['bundleHolds'][$id] ?? false)) {
                 $article['published'] = false;
             }

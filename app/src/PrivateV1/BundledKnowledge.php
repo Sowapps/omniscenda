@@ -24,7 +24,173 @@ final class BundledKnowledge
         return InstalledCatalogue::path() . '/illustrations';
     }
 
-    public static function read(?array &$originals = null): array
+    /**
+     * Every installed subject, decoded one after the other. The last step proves the inventory, so nothing may be shown before the end.
+     * A file already `known` with the same digest is proved without being decoded.
+     *
+     * @param array<string, array{string, string}> $known Digest and subject by file.
+     * @return \Generator<string, array>
+     */
+    public static function each(array $known = []): \Generator
+    {
+        $inventory = '';
+        foreach (glob(self::root() . '/*.json') ?: throw new RuntimeException('Missing bundled knowledge.') as $path) {
+            $bytes = file_get_contents($path);
+            $digest = hash('sha256', $bytes);
+            $inventory .= $digest . '  ' . basename($path) . "\n";
+            if (($known[basename($path)][0] ?? null) === $digest) {
+                yield $known[basename($path)][1] => ['file' => basename($path), 'digest' => $digest];
+                continue;
+            }
+            $entry = self::entry($bytes, $digest);
+            yield $entry['article']['id'] => $entry + ['file' => basename($path)];
+        }
+        if ($inventory !== file_get_contents(self::root() . '.sha256')) {
+            throw new RuntimeException('Incomplete or inconsistent knowledge inventory.');
+        }
+    }
+
+    /**
+     * These subjects only, for an inventory already proved. A file is named by its subject or by its address.
+     *
+     * @return \Generator<string, array>
+     */
+    public static function some(array $ids): \Generator
+    {
+        foreach (self::inventory() as $file => $digest) {
+            $named = preg_match('/\A(article-[0-9a-f]{24})\.json\z/', $file, $found) === 1;
+            if ($named && !isset($ids[$found[1]])) {
+                continue;
+            }
+            $entry = self::one($file, $digest);
+            if (isset($ids[$entry['article']['id']])) {
+                yield $entry['article']['id'] => $entry;
+            }
+        }
+    }
+
+    /** These subjects as their files hold them, before any address is resolved. A transport keeps their exact records. */
+    public static function originals(array $ids): array
+    {
+        $found = [];
+        foreach (self::inventory() as $file => $digest) {
+            if (preg_match('/\A(article-[0-9a-f]{24})\.json\z/', $file, $named) === 1 && !in_array($named[1], $ids, true)) {
+                continue;
+            }
+            $entry = json_decode((string)@file_get_contents(self::root() . '/' . $file), false, 64, JSON_THROW_ON_ERROR);
+            if (in_array($entry->article->id, $ids, true)) {
+                $found[$entry->article->id] = $entry;
+            }
+        }
+        return $found;
+    }
+
+    /** One installed subject from its file, with its illustration. Its bytes are those of the inventory that was proved before. */
+    public static function one(string $file, string $digest): array
+    {
+        $bytes = (string)@file_get_contents(self::root() . '/' . $file);
+        if (basename($file) !== $file || hash('sha256', $bytes) !== $digest) {
+            throw new RuntimeException('Installed inventory changed during projection.');
+        }
+        $entry = self::entry($bytes, $digest);
+        $id = $entry['article']['id'];
+        $illustration = is_file(self::pictures() . "/$id.json") ? self::illustrations([$id => $entry])[$id] ?? null : null;
+        return $illustration === null ? $entry : $entry + ['illustration' => $illustration];
+    }
+
+    /**
+     * What the pages of the other subjects can show of this one: its name, its type and its place among them. Its text, its facts and its history
+     * stay on the disk. When no source is held here, only the sources that decide whether it can be seen are needed.
+     */
+    public static function outline(array $entry, bool $lean = false): array
+    {
+        $row = $entry['article'];
+        // An impossible date closes a subject.
+        $row['facts'] = array_values(array_filter($row['facts'] ?? [], static fn(mixed $fact): bool => is_string($fact['value'] ?? null)
+            && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $fact['value'], $parts) === 1 && !checkdate((int)$parts[2], (int)$parts[3], (int)$parts[1])));
+        if ($lean) {
+            $cited = array_fill_keys(array_merge($row['leadRefs'] ?? [], ...array_column($row['relations'] ?? [], 'refs')), true);
+            $names = array_count_values(array_column($row['sources'], 'id'));
+            $seen = [];
+            $row['sources'] = array_values(array_filter($row['sources'], static function (array $source) use ($cited, $names, &$seen): bool {
+                // One source of each kind of rights is enough to decide.
+                $rights = serialize([array_diff_key($source['policy'] ?? [], ['attribution'=>true]), array_diff_key($source, array_flip(['id', 'title', 'url', 'locator', 'edition', 'policy']))]);
+                $known = isset($seen[$rights]);
+                $seen[$rights] = true;
+                return !$known || isset($cited[$source['id'] ?? '']) || ($names[$source['id'] ?? ''] ?? 0) !== 1;
+            }));
+        }
+        $row['lead'] = '·';
+        $row['sections'] = [];
+        if (isset($row['variants'])) {
+            $row['variants'] = array_intersect_key(is_array($row['variants']) ? $row['variants'] : [], ['title'=>true, 'type'=>true]);
+        }
+        return ['article'=>$row, 'versions'=>[], 'history'=>[], 'digest'=>$entry['digest']];
+    }
+
+    /** The subjects with a usable illustration, read again from their proved files. Their files are named by their identifier. */
+    public static function pictured(): array
+    {
+        $files = self::inventory();
+        $entries = [];
+        foreach (glob(self::pictures() . '/article-*.json') ?: [] as $path) {
+            $entry = isset($files[basename($path)]) ? self::one(basename($path), $files[basename($path)]) : [];
+            if (isset($entry['illustration'])) {
+                $entries[$entry['article']['id']] = $entry;
+            }
+        }
+        return $entries;
+    }
+
+    /** Whether this subject has an installed illustration, usable or not. */
+    public static function illustrated(string $id): bool
+    {
+        return is_file(self::pictures() . "/$id.json");
+    }
+
+    /** The files of the installed subjects with their digests, as their inventory gives them. */
+    public static function inventory(): array
+    {
+        $files = [];
+        foreach (explode("\n", rtrim((string)file_get_contents(self::root() . '.sha256'), "\n")) as $line) {
+            [$digest, $file] = explode('  ', $line, 2) + [1 => ''];
+            $files[$file] = $digest;
+        }
+        return $files;
+    }
+
+    /**
+     * Whether the present edition holds every subject and every illustration of a former one, byte for byte. It has then only grown: nothing was
+     * withdrawn, corrected or restricted, so the former pages still tell the truth.
+     */
+    public static function grown(string $former): bool
+    {
+        foreach ([self::root() => "$former/knowledges.sha256", self::pictures() => "$former/illustrations.sha256"] as $present => $before) {
+            $lines = static fn(string $path): array => explode("\n", rtrim(is_file($path) ? (string)file_get_contents($path) : '', "\n"));
+            if (array_diff($lines($before), $lines($present . '.sha256'), ['']) !== []) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * What a visit proves. The catalogue of a release is proved whole, as before. An edition received beside the instance is named by its content
+     * and was proved when its pages were prepared, so a visit reads its two inventories: its cost does not grow with the catalogue.
+     */
+    public static function proved(): array
+    {
+        if (InstalledCatalogue::path() === InstalledCatalogue::release()) {
+            return self::verified();
+        }
+        $inventory = (string)@file_get_contents(self::root() . '.sha256');
+        if ($inventory === '') {
+            throw new RuntimeException('Missing bundled knowledge.');
+        }
+        return [hash('sha256', $inventory . "\0" . self::optionalFile(self::pictures() . '.sha256', 1024 * 1024)), []];
+    }
+
+    public static function read(): array
     {
         $paths = glob(self::root() . '/*.json');
         if (!$paths) {
@@ -40,10 +206,6 @@ final class BundledKnowledge
             $id = $entry['article']['id'];
             if (isset($items[$id])) {
                 throw new RuntimeException('Invalid or duplicate bundled article.');
-            }
-            if (isset($originals[$id])) {
-                // Transport must retain exact earlier revisions, before resolving reader URLs.
-                $originals[$id] = json_decode($bytes, false, 64, JSON_THROW_ON_ERROR);
             }
             $items[$id] = $entry;
         }
@@ -134,16 +296,13 @@ final class BundledKnowledge
     }
 
     /** Installed media remain reviewable while a placement or its article is held. */
-    public static function illustrationRevisions(?array $bundle = null): array
+    public static function illustrationRevisions(): array
     {
         $revisions = [];
-        foreach ($bundle ?? (self::hasIllustrationInventory() ? self::read() : []) as $entry) {
-            $illustration = $entry['illustration'] ?? null;
-            if ($illustration !== null) {
-                $asset = $illustration['asset'];
-                // Multiple placements of an asset share its hold at the latest issued revision.
-                $revisions[$asset] = max($revisions[$asset] ?? 0, $illustration['revision']);
-            }
+        foreach (self::hasIllustrationInventory() ? self::pictured() : [] as $entry) {
+            $asset = $entry['illustration']['asset'];
+            // Multiple placements of an asset share its hold at the latest issued revision.
+            $revisions[$asset] = max($revisions[$asset] ?? 0, $entry['illustration']['revision']);
         }
         return $revisions;
     }
@@ -264,6 +423,13 @@ final class BundledKnowledge
     }
 
     /** Respect all local identities, including unpublished, withheld and withdrawn rows. */
+    /** The subjects that this instance took over, even to hide them. The installed edition of these is never shown here. */
+    public static function claimed(array $state, array $applied): array
+    {
+        return ($state['catalog'] ?? []) + ($state['catalogVersions'] ?? []) + ($applied['catalog'] ?? []) + ($applied['catalogVersions'] ?? [])
+            + array_fill_keys($applied['localArticleIds'] ?? [], true);
+    }
+
     public static function includeIn(array $state, array $applied): array
     {
         // This projection belongs to the installed bundle, never to the private store.
@@ -271,9 +437,7 @@ final class BundledKnowledge
         if (!isset($state['catalog']['omniscenda'])) {
             return $state;
         }
-        $claimed = ($state['catalog'] ?? []) + ($state['catalogVersions'] ?? [])
-            + ($applied['catalog'] ?? []) + ($applied['catalogVersions'] ?? [])
-            + array_fill_keys($applied['localArticleIds'] ?? [], true);
+        $claimed = self::claimed($state, $applied);
         $state['history'] ??= [];
         foreach (array_diff_key($applied['bundle'] ?? self::read(), $claimed) as $id => $entry) {
             if ($state['bundleHolds'][$id] ?? false) {

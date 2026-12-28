@@ -65,13 +65,24 @@ final class StoragePath
         return $home;
     }
 
-    public static function editionCache(string $home): ?string
+    /**
+     * Where the prepared pages of this copy of the application stand. Every instance of one account shares them: a file is named by all that it
+     * was prepared from. The host can choose another place.
+     */
+    public static function editionCache(): ?string
     {
         $app = dirname(__DIR__, 2);
         $root = $app . '/var/cache';
-        $name = 'page-editions-' . hash('sha256', $home);
-        $directory = $root . '/' . $name;
+        $directory = $root . '/prepared-pages';
         $uid = posix_geteuid();
+        $chosen = getenv('OS_PAGE_CACHE') ?: '';
+        if ($chosen !== '') {
+            try {
+                return self::owned(self::check($chosen), $uid);
+            } catch (InvalidArgumentException) {
+                return null;
+            }
+        }
         // The installer may own a shared parent. The concrete instance cache belongs to the reader.
         $owners = [0, $uid, @fileowner($app)];
         try {
@@ -84,7 +95,7 @@ final class StoragePath
                 $info = @lstat($path);
                 if ($info === false) {
                     // A read-only release cannot hold a cache. An existing unsafe path is refused below instead.
-                    return self::temporaryCache($name, $uid);
+                    return self::temporaryCache('prepared-pages-' . substr(hash('sha256', $app), 0, 16), $uid);
                 }
                 if (($info['mode'] & 0170022) !== 0040000 || !in_array($info['uid'], $owners, true)) {
                     return null;
@@ -109,7 +120,11 @@ final class StoragePath
             || (($info['mode'] & 0022) !== 0 && ($info['mode'] & 01000) === 0)) {
             return null;
         }
-        $directory = self::check($parent . '/omniscenda-' . $name);
+        return self::owned(self::check($parent . '/omniscenda-' . $name), $uid);
+    }
+
+    private static function owned(string $directory, int $uid): ?string
+    {
         if (@lstat($directory) === false) {
             @mkdir($directory, 0700);
         }

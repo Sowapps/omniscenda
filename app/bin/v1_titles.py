@@ -53,10 +53,8 @@ def catalogue(home):
 
 
 def published(catalogue):
-    for key, (_, entry) in catalogue.entries.items():
-        row = entry["article"]
-        if key not in catalogue.withdrawn and row["published"] and row["allowed"] and row["policy"]["read"] and not row["policy"]["revoked"]:
-            yield row
+    """What readers can open: the title, the language and the number of each edition. Its text stays on the disk."""
+    return catalogue.lights()
 
 
 def matches(rows, title):

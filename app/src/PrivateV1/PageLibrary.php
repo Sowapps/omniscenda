@@ -101,7 +101,12 @@ final class PageLibrary
         return $documents;
     }
 
-    public static function build(array $state, string $lang, bool $export, ?array &$readingSources = null): array
+    /**
+     * What reading and export of one language share: the subjects that can be seen, those that can be taken away and the extracts.
+     *
+     * @return array{array, array, array, array} The catalogue under the present rights, then these three.
+     */
+    public static function frame(array $state, string $lang): array
     {
         $catalog = PageAdmission::catalog($state);
         $readable = Visitor::project($catalog, $lang, false, true);
@@ -117,11 +122,29 @@ final class PageLibrary
                 $partial[$id] = $selection;
             }
         }
+        return [$catalog, $readable, $reusable, $partial];
+    }
+
+    /**
+     * The pages of one language. A preparation asks for one group of subjects at a time: `$only` holds their identifiers and
+     * whether the pages without a subject belong to this group. The state then holds these subjects and their neighbours only: the addresses
+     * of the whole catalogue and its dated facts are given.
+     *
+     * @param array{ids: array<string, true>, rest: bool, frame?: array, sources?: array, registry?: array, calendar?: ?array}|null $only
+     */
+    public static function build(array $state, string $lang, bool $export, ?array &$readingSources = null, ?array $only = null): array
+    {
+        [$catalog, $readable, $reusable, $partial] = $only['frame'] ?? self::frame($state, $lang);
+        $wanted = static fn(int|string $id, bool $subject): bool => $only === null || ($subject ? isset($only['ids'][$id]) : $only['rest']);
         $requested = $lang;
         $lang = substr($lang, 0, 2);
         $articles = Subject::index($export ? $reusable : $readable);
-        $canonical = $requested === $lang ? $articles : Subject::index(Visitor::project($catalog, $lang, $export));
-        $registry = PagePaths::build($canonical, $lang, $state['pageRegistry'][$lang] ?? []);
+        if (isset($only['registry'])) {
+            $registry = $only['registry'];
+        } else {
+            $canonical = $requested === $lang ? $articles : Subject::index(Visitor::project($catalog, $lang, $export));
+            $registry = PagePaths::build($canonical, $lang, $state['pageRegistry'][$lang] ?? []);
+        }
         $assets = self::assets($state, $lang);
         $readArticles = $export ? Subject::index($readable) : $articles;
         $holds = $state['mediaHolds'] ?? [];
@@ -141,10 +164,12 @@ final class PageLibrary
         // Only the private operator's reviewed records can feed the calendar.
         $reviews = $state['calendarReviews'] ?? [];
         $reviews = is_array($reviews) ? $reviews : [];
-        $calendar = PageCalendar::views($articles, $lang, $reviews, $export);
+        $given = $only !== null && array_key_exists('calendar', $only);
+        [$dated, $otherDated] = $given ? $only['calendar'] ?? [[], []] : [$articles, null];
+        $calendar = PageCalendar::views($dated, $lang, $reviews, $export);
         $importance = [];
         if ($reviews !== []) {
-            $otherArticles = Subject::index($export ? $readable : $reusable);
+            $otherArticles = $otherDated ?? Subject::index($export ? $readable : $reusable);
             $other = PageCalendar::views($otherArticles, $lang, $reviews, !$export);
             $importance = $export
                 ? [self::calendarImportance($other), self::calendarImportance($calendar)]
@@ -153,26 +178,19 @@ final class PageLibrary
         // A private job or operator note must not invalidate a visitor's search or download.
         // The private cache fingerprint still covers all state and implementation files.
         $visiblePaths = array_intersect_key($state['pageRegistry'][$lang]['byId'] ?? [], array_column($readable, null, 'id'));
-        $editionInput = [6, $requested, $readable, $reusable, $partial, $visiblePaths, $assets,
-            $importance === [[], []] ? [] : $importance];
-        if ($compositionIdentity !== []) {
-            $editionInput[] = $compositionIdentity;
-        }
+        $identity = ['language'=>[$requested], 'assets'=>$assets, 'importance'=>$importance === [[], []] ? [] : $importance, 'paths'=>$visiblePaths,
+            'compositions'=>$compositionIdentity, 'illustrations'=>[], 'inherited'=>[]];
         if ($bundledFigures !== []) {
             foreach ($bundledFigures as $figure) {
                 $file = $figure['file'];
-                $editionInput['illustrations'][$file['url']] = $file['export'];
+                $identity['illustrations'][$file['url']] = $file['export'];
                 $compositionMedia[$file['url']] = $file;
             }
         }
         // Inherited bodies contribute only on visible articles without a replacement document.
         // Reading and export must compute the same edition for the paired projections.
-        $inherited = array_diff_key(array_intersect_key($state['pageBodies'] ?? [],
+        $identity['inherited'] = array_diff_key(array_intersect_key($state['pageBodies'] ?? [],
             array_column($readable, null, 'id')), $compositions);
-        if ($inherited !== []) {
-            ksort($inherited, SORT_STRING);
-            $editionInput['inherited'] = $inherited;
-        }
         $documents = self::documents($state, $articles, $registry['groups'], $lang, $compositions);
         foreach (array_intersect_key($bundledFigures, $documents) as $id => $figure) {
             $documents[$id]['body'][] = $figure['node'];
@@ -180,6 +198,9 @@ final class PageLibrary
         $pages = [];
         $inclusions = [];
         foreach ($documents as $id => $doc) {
+            if (!$wanted($id, isset($articles[$id]))) {
+                continue;
+            }
             try {
                 $pages[$id] = PageResolver::resolve(
                     (string)$id, $documents, $articles, $registry['groups'], $assets, $lang, $export, $compositions,
@@ -196,7 +217,7 @@ final class PageLibrary
         $sourceKeys = [];
         $sourceEditions = [];
         // A paired export uses the reading edition's bindings. Read builds reuse their resolved pages.
-        $readingSources = $export ? ReadingSource::index($state, $requested)
+        $readingSources = $export ? $only['sources'] ?? ReadingSource::index($state, $requested)
             : ReadingSource::fromPages($catalog, $pages, $requested);
         foreach ($readingSources as $key => $record) {
             foreach ($record['references'] as $ref) {
@@ -206,15 +227,28 @@ final class PageLibrary
                 $sourceEditions[$key] = array_intersect_key($record, ['edition'=>true, 'editionLabel'=>true]);
             }
         }
-        if ($sourceKeys !== []) {
-            ksort($sourceKeys, SORT_STRING);
-            $editionInput['citations'] = $sourceKeys;
+        ksort($sourceKeys, SORT_STRING);
+        // Each subject has its own digest, so that no copy of the whole catalogue is made and a group can be computed alone.
+        $citations = [];
+        foreach ($sourceKeys as $citation => $key) {
+            $citations[rawurldecode(explode(':', $citation, 2)[0])][$citation] = $key;
         }
+        $visible = [array_column($readable, null, 'id'), array_column($reusable, null, 'id'), $partial];
+        $digests = [];
+        foreach (array_keys($visible[0] + $visible[1] + $visible[2] + $citations) as $id) {
+            if ($wanted($id, isset($articles[$id]))) {
+                $digests[$id] = hash('sha256', serialize([$visible[0][$id] ?? null, $visible[1][$id] ?? null, $visible[2][$id] ?? null, $citations[$id] ?? []]));
+            }
+        }
+        unset($visible, $citations);
+        $edition = self::edition($identity, $digests);
         if ($export) {
             $sourceKeys = [];
         }
-        $edition = hash('sha256', serialize($editionInput));
         foreach ($calendar as $id => $view) {
+            if (!$wanted($id, isset($articles[$id]))) {
+                continue;
+            }
             if (isset($pages[$id])) {
                 foreach (['body','sources','credits'] as $field) {
                     array_push($pages[$id][$field], ...$view[$field]);
@@ -232,17 +266,17 @@ final class PageLibrary
                 $reviewedMedia += self::mediaUrls($page['body']);
             }
             $slug = $registry['byId'][$id] ?? null;
-            $path = $slug !== null ? "/$lang/wiki/" . rawurlencode((string)$slug) : "/$lang/help/reading";
-            $page['url'] = $urls[$id] = PagePaths::withLanguage($path, $requested);
+            $page['url'] = $urls[$id] = self::url($slug, $lang, $requested);
             $page['edition'] = $edition;
         }
         unset($page);
         $assets += array_intersect_key($compositionMedia, $reviewedMedia);
+        $parents = [];
         foreach (array_intersect_key($pages, $documents) as $id => $parent) {
             foreach ($inclusions[$id] ?? [] as $anchor => $target) {
+                $parents[$target][] = ['id'=>(string)$id,'title'=>$parent['title'], 'lang'=>$parent['lang'],'anchor'=>(string)$anchor];
                 if (isset($pages[$target])) {
-                    $pages[$target]['parents'][] = ['id'=>(string)$id,'title'=>$parent['title'],
-                        'lang'=>$parent['lang'],'anchor'=>(string)$anchor];
+                    $pages[$target]['parents'][] = end($parents[$target]);
                 }
             }
         }
@@ -252,6 +286,9 @@ final class PageLibrary
         if ($export) {
             // A reviewed composition cannot fall back to a generated extract.
             foreach (array_diff_key($partial, $pages, $compositions) as $id => $article) {
+                if (!$wanted($id, true)) {
+                    continue;
+                }
                 $single = [$id=>$article];
                 $doc = ArticlePages::document($article, $single, $lang);
                 $page = PageResolver::resolve((string)$id, [$id=>$doc], $single, [], [], $lang, true);
@@ -261,7 +298,38 @@ final class PageLibrary
                 $extracts[$id] = $page;
             }
         }
-        return compact('pages','urls','registry','assets','legacy','edition','sourceKeys','sourceEditions','extracts');
+        $library = compact('pages','urls','registry','assets','legacy','edition','sourceKeys','sourceEditions','extracts');
+        return $only === null ? $library : $library + compact('parents', 'digests', 'identity');
+    }
+
+    /** What two groups know of the whole edition. */
+    public static function together(array $one, array $other): array
+    {
+        foreach ($other as $name => $rows) {
+            $one[$name] = ($one[$name] ?? []) + $rows;
+        }
+        return $one;
+    }
+
+    /** The name of an edition: what all its pages share, then every subject. The order in which they were computed does not matter. */
+    public static function edition(array $identity, array $digests): string
+    {
+        ksort($digests, SORT_STRING);
+        foreach ($identity as &$rows) {
+            ksort($rows, SORT_STRING);
+        }
+        unset($rows);
+        $name = hash_init('sha256');
+        hash_update($name, serialize([8, $identity]));
+        foreach ($digests as $id => $digest) {
+            hash_update($name, "\n$id $digest");
+        }
+        return hash_final($name);
+    }
+
+    public static function url(int|string|null $slug, string $lang, string $requested): string
+    {
+        return PagePaths::withLanguage($slug !== null ? "/$lang/wiki/" . rawurlencode((string)$slug) : "/$lang/help/reading", $requested);
     }
 
     private static function mediaUrls(array $nodes): array

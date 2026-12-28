@@ -69,25 +69,13 @@ final class ReadingHttp
                     . (isset($params['schema']) ? "&schema=$schema" : '')]);
         }
         try {
-            $applied = Application::catalogue($home);
-            [$result, $paths] = (new Store($home . '/data'))->transaction(
-                static function (array $state) use ($lang, $requested, $kind, $id, $params, $api, $applied): array {
-                    $state = Application::merge($state, $applied);
-                    $result = $kind === 'history'
-                        ? ReadingHistory::read($state, $requested, $id, isset($params['from']) ? (int)$params['from'] : null,
-                            isset($params['to']) ? (int)$params['to'] : null,
-                            $api ? null : static fn(string $value, array $item): string =>
-                                ReadingHtml::factChangeText($value, $item, $lang === 'fr'))
-                        : (ReadingSource::index($state, $requested)[$id] ?? throw new DomainException('Missing.'));
-                    if ($api) {
-                        return [$result, []];
-                    }
-                    $articles = Subject::index(Visitor::project(PageAdmission::catalog($state), $lang, false));
-                    $paths = PagePaths::build($articles, $lang, $state['pageRegistry'][$lang] ?? []);
-                    return [$result, array_map(static fn($slug) =>
-                        PagePaths::withLanguage("/$lang/wiki/" . rawurlencode((string)$slug), $requested), $paths['byId'])];
-                }
-            );
+            $library = PageHttp::library($home, $requested, false);
+            $result = $kind === 'history'
+                ? ReadingRecords::history($home, $library, $requested, $id, isset($params['from']) ? (int)$params['from'] : null,
+                    isset($params['to']) ? (int)$params['to'] : null,
+                    $api ? null : static fn(string $value, array $item): string =>
+                        ReadingHtml::factChangeText($value, $item, $lang === 'fr'))
+                : ($library->source($id) ?? throw new DomainException('Missing.'));
         } catch (DomainException) {
             throw new DomainException('Unavailable.', 404);
         }
@@ -96,7 +84,7 @@ final class ReadingHttp
         }
         $alternate = ($lang === 'fr' ? '/en/' : '/fr/') . $kind . '/' . $id;
         unset($params['lang']);
-        return new Response(WikiHtml::render(null, $paths, $lang, '', [], [
+        return new Response(WikiHtml::render(null, $library['urls'], $lang, '', [], [
             'contentLanguage'=>$requested,
             'detail'=>$result, 'kind'=>$kind, 'alternate'=>$alternate . ($params ? '?' . http_build_query($params) : ''),
         ]));

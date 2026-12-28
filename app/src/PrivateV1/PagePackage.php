@@ -17,7 +17,7 @@ final class PagePackage
      * The page/media resolvers own per-use clearance and required dependencies.
      */
     public static function make(
-        array $pages,
+        array|PageRows $pages,
         array $assets,
         string $lang,
         string $edition,
@@ -25,6 +25,72 @@ final class PagePackage
         ?string $node = null,
         int $schema = 2
     ): array {
+        $package = self::head($lang, $edition, $pageId, $node, $schema);
+        if ($pageId !== null) {
+            if ($pageId === '' || !isset($pages[$pageId])) {
+                throw new DomainException(self::UNAVAILABLE, 404);
+            }
+            $pages = [$pageId => $pages[$pageId]];
+        }
+
+        $media = [];
+        foreach ($pages as $id => $page) {
+            $package['pages'][] = self::page((string)$id, $page, $assets, $edition, $node, $schema, $media, $package['omissions'], $package['selection']['node_path']);
+        }
+
+        $package['media'] = array_values(array_filter($media, static fn(?array $entry): bool => $entry !== null));
+        $hash = hash_init('sha256');
+        self::hashValue($hash, $package);
+        $package['manifest'] = self::manifest(array_map(self::inventory(...), $package['pages']), $package['media'], $hash);
+
+        return $package;
+    }
+
+    /**
+     * The same package for a whole edition, given in pieces of JSON. One page is held at a time, whatever the number of pages.
+     * Every page is checked before the first piece leaves, so a refusal is still an ordinary answer.
+     *
+     * @return \Generator<string>
+     */
+    public static function pieces(PageRows $pages, array $assets, string $lang, string $edition, int $schema, int $flags): \Generator
+    {
+        $package = self::head($lang, $edition, null, null, $schema);
+        $media = $inventory = $path = [];
+        foreach ($pages as $id => $page) {
+            $inventory[] = self::inventory(self::page((string)$id, $page, $assets, $edition, null, $schema, $media, $package['omissions'], $path));
+        }
+        $package['media'] = array_values(array_filter($media, static fn(?array $entry): bool => $entry !== null));
+        return (static function () use ($pages, $assets, $edition, $schema, $flags, $package, $inventory): \Generator {
+            $json = static fn(mixed $value): string => json_encode($value, $flags | JSON_THROW_ON_ERROR);
+            // The seal covers the members in the order of their names.
+            $hash = hash_init('sha256');
+            hash_update($hash, 'm' . count($package) . ':');
+            foreach (['edition', 'lang', 'media', 'omissions'] as $name) {
+                self::hashValue($hash, $name);
+                self::hashValue($hash, $package[$name]);
+            }
+            self::hashValue($hash, 'pages');
+            hash_update($hash, 'l' . count($inventory) . ':');
+            yield substr($json(array_slice($package, 0, 4)), 0, -1) . ',"pages":[';
+            $media = $omissions = $path = [];
+            $first = true;
+            foreach ($pages as $id => $page) {
+                $page = self::page((string)$id, $page, $assets, $edition, null, $schema, $media, $omissions, $path);
+                self::hashValue($hash, $page);
+                yield ($first ? '' : ',') . $json($page);
+                $first = false;
+            }
+            foreach (['schema_version', 'selection'] as $name) {
+                self::hashValue($hash, $name);
+                self::hashValue($hash, $package[$name]);
+            }
+            yield '],"media":' . $json($package['media']) . ',"omissions":' . $json($package['omissions'])
+                . ',"manifest":' . $json(self::manifest($inventory, $package['media'], $hash)) . '}';
+        })();
+    }
+
+    private static function head(string $lang, string $edition, ?string $pageId, ?string $node, int $schema): array
+    {
         if (!in_array($schema, [2, 3], true)) {
             throw new DomainException('Unsupported package schema.', 400);
         }
@@ -33,14 +99,7 @@ final class PagePackage
             || $edition === '' || ($node !== null && $pageId === null)) {
             throw new DomainException(self::UNAVAILABLE, 404);
         }
-        if ($pageId !== null) {
-            if ($pageId === '' || !isset($pages[$pageId])) {
-                throw new DomainException(self::UNAVAILABLE, 404);
-            }
-            $pages = [$pageId => $pages[$pageId]];
-        }
-
-        $package = [
+        return [
             'schema_version' => $schema,
             'lang' => $lang,
             'edition' => $edition,
@@ -53,83 +112,83 @@ final class PagePackage
             'media' => [],
             'omissions' => [],
         ];
-        $media = [];
-        foreach ($pages as $id => $page) {
-            if (!is_array($page) || (string) $id === '' || ($page['id'] ?? null) !== (string) $id
-                || !is_string($page['edition'] ?? null)) {
-                throw new DomainException(self::UNAVAILABLE, 404);
-            }
-            if ($page['edition'] !== $edition) {
-                throw new DomainException('Page package edition changed.', 409);
-            }
-            if (isset($page['_incompleteSections']) && ($node === null || ($node === 'sections' && $page['_incompleteSections']))) {
-                throw new DomainException(self::UNAVAILABLE, 404);
-            }
-            $metadata = self::strings($page, ['id', 'title', 'lang', 'edition'], required: true);
-            $metadata['revision'] = self::revision($page['revision'] ?? null);
-            $metadata['subject_id'] = isset($page['subject_id']) ? self::string($page['subject_id']) : null;
+    }
 
-            $body = self::list($page['body'] ?? null);
-            $index = [];
-            self::index($body, [], $index);
-            if ($node !== null) {
-                $segments = explode('/', $node);
-                $key = $segments[count($segments) - 1];
-                $match = $index[$key] ?? null;
-                if ($match === null || (count($segments) > 1 && $segments !== $match['path'])) {
-                    throw new DomainException(self::UNAVAILABLE, 404);
-                }
-                $body = [$match['node']];
-                $package['selection']['node_path'] = $match['path'];
-            }
+    private static function page(string $id, mixed $page, array $assets, string $edition, ?string $node, int $schema,
+        array &$media, array &$omitted, array &$path): array
+    {
+        if (!is_array($page) || $id === '' || ($page['id'] ?? null) !== $id || !is_string($page['edition'] ?? null)) {
+            throw new DomainException(self::UNAVAILABLE, 404);
+        }
+        if ($page['edition'] !== $edition) {
+            throw new DomainException('Page package edition changed.', 409);
+        }
+        if (isset($page['_incompleteSections']) && ($node === null || ($node === 'sections' && $page['_incompleteSections']))) {
+            throw new DomainException(self::UNAVAILABLE, 404);
+        }
+        $metadata = self::strings($page, ['id', 'title', 'lang', 'edition'], required: true);
+        $metadata['revision'] = self::revision($page['revision'] ?? null);
+        $metadata['subject_id'] = isset($page['subject_id']) ? self::string($page['subject_id']) : null;
 
-            $references = [];
-            $credits = [];
-            $omissions = [];
-            $metadata['body'] = self::body($body, $assets, $media, $references, $credits, $omissions, $schema);
-            if ($node !== null && $omissions !== [] && !self::hasContent($metadata['body'])) {
+        $body = self::list($page['body'] ?? null);
+        $index = [];
+        self::index($body, [], $index);
+        if ($node !== null) {
+            $segments = explode('/', $node);
+            $key = $segments[count($segments) - 1];
+            $match = $index[$key] ?? null;
+            if ($match === null || (count($segments) > 1 && $segments !== $match['path'])) {
                 throw new DomainException(self::UNAVAILABLE, 404);
             }
-            $metadata['sources'] = self::sources(self::list($page['sources'] ?? null), $references, $node !== null);
-            if ($node === null) {
-                $metadata['credits'] = self::stringList($page['credits'] ?? null);
-                $metadata['parents'] = array_map(
-                    static fn(array $parent): array => self::strings($parent, ['id', 'title', 'anchor'], required: true),
-                    self::rows($page['parents'] ?? null)
-                );
-                $technical = $page['technical'] ?? null;
-                if ($technical !== null && !is_array($technical)) {
-                    throw new DomainException(self::UNAVAILABLE, 404);
-                }
-                $metadata['technical'] = $technical;
-            } else {
-                $attributions = array_filter(array_column($metadata['sources'], 'attribution'), 'strlen');
-                $metadata['credits'] = array_values(array_unique(array_merge($attributions, $credits)));
-            }
-            $package['pages'][] = $metadata;
-            foreach ($omissions as $key) {
-                $package['omissions'][] = ['page_id' => $metadata['id'], 'node_key' => $key, 'reason' => 'media_unavailable'];
-            }
+            $body = [$match['node']];
+            $path = $match['path'];
         }
 
-        $package['media'] = array_values(array_filter($media, static fn(?array $entry): bool => $entry !== null));
-        $hash = hash_init('sha256');
-        self::hashValue($hash, $package);
-        $package['manifest'] = [
-            'pages' => array_map(static fn(array $page): array => [
-                'id' => $page['id'],
-                'revision' => $page['revision'],
-                'source_ids' => array_column($page['sources'], 'id'),
-            ], $package['pages']),
+        $references = [];
+        $credits = [];
+        $omissions = [];
+        $metadata['body'] = self::body($body, $assets, $media, $references, $credits, $omissions, $schema);
+        if ($node !== null && $omissions !== [] && !self::hasContent($metadata['body'])) {
+            throw new DomainException(self::UNAVAILABLE, 404);
+        }
+        $metadata['sources'] = self::sources(self::list($page['sources'] ?? null), $references, $node !== null);
+        if ($node === null) {
+            $metadata['credits'] = self::stringList($page['credits'] ?? null);
+            $metadata['parents'] = array_map(
+                static fn(array $parent): array => self::strings($parent, ['id', 'title', 'anchor'], required: true),
+                self::rows($page['parents'] ?? null)
+            );
+            $technical = $page['technical'] ?? null;
+            if ($technical !== null && !is_array($technical)) {
+                throw new DomainException(self::UNAVAILABLE, 404);
+            }
+            $metadata['technical'] = $technical;
+        } else {
+            $attributions = array_filter(array_column($metadata['sources'], 'attribution'), 'strlen');
+            $metadata['credits'] = array_values(array_unique(array_merge($attributions, $credits)));
+        }
+        foreach ($omissions as $key) {
+            $omitted[] = ['page_id' => $metadata['id'], 'node_key' => $key, 'reason' => 'media_unavailable'];
+        }
+        return $metadata;
+    }
+
+    private static function inventory(array $page): array
+    {
+        return ['id' => $page['id'], 'revision' => $page['revision'], 'source_ids' => array_column($page['sources'], 'id')];
+    }
+
+    private static function manifest(array $pages, array $media, HashContext $hash): array
+    {
+        return [
+            'pages' => $pages,
             'media' => array_map(static fn(array $entry): array => [
                 'url' => $entry['url'],
                 'size' => $entry['size'],
                 'sha256' => $entry['sha256'],
-            ], $package['media']),
+            ], $media),
             'sha256' => hash_final($hash),
         ];
-
-        return $package;
     }
 
     private static function index(array $body, array $parent, array &$index): void

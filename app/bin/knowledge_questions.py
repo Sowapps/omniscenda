@@ -14,6 +14,7 @@ import sys
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
 from knowledge_exchange import Catalogue, Exchange, Later, Refused  # noqa: E402
+from knowledge_edition import Shelf  # noqa: E402
 from study_run import DEFAULTS, private  # noqa: E402
 from v1_core import canonical, Problem  # noqa: E402
 import v1_questions as questions  # noqa: E402
@@ -36,8 +37,9 @@ def kept(folder, invoke, spent):
 
 def library(exchange):
     catalogue = Catalogue(exchange.current(), exchange.origin)
-    names = {key: d.links.get("names", {}).get("forms", []) for key, d in catalogue.dossiers().items()}
-    return questions.Library([row for row in published(catalogue) if row["lang"] == "fr"], names)
+    dossiers = catalogue.dossiers()
+    names = {row["id"]: [row["title"], *dossiers[row["id"]].links.get("names", {}).get("forms", [])] for row in published(catalogue) if row["lang"] == "fr"}
+    return questions.Library(Shelf(names, lambda key: dossiers[key].entry["article"]), names)
 
 
 def main():

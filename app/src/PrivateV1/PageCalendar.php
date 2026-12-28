@@ -130,6 +130,27 @@ final class PageCalendar
         return $views;
     }
 
+    /** Whether this subject is itself a day or a year. */
+    public static function subject(array $article): bool
+    {
+        return self::calendarSubject($article) !== null;
+    }
+
+    /** What the calendar reads of a subject, without its text. Null when nothing of it holds a date. */
+    public static function dated(array $article, bool $sources): ?array
+    {
+        $facts = array_values(array_filter($article['facts'], static fn(array $fact): bool => self::factDate($fact['value'], $fact['presentation'] ?? null) !== null));
+        if ($facts === [] && !$sources && !self::subject($article)) {
+            return null;
+        }
+        $kinds = ['occurred_on'=>true, 'issued_on'=>true, 'includes'=>true];
+        $cited = array_fill_keys(array_merge([], ...array_column($facts, 'refs')), true);
+        return array_replace($article, [
+            'lead'=>'', 'sections'=>[], 'facts'=>$facts, 'relations'=>array_values(array_filter($article['relations'], static fn(array $edge): bool => isset($kinds[$edge['kind']]))),
+            'sources'=>$sources ? $article['sources'] : array_values(array_filter($article['sources'], static fn(array $source): bool => isset($cited[$source['id']]))),
+        ]);
+    }
+
     private static function calendarSubject(array $article): ?string
     {
         $slug = $article['slug'];

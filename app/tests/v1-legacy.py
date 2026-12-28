@@ -171,7 +171,7 @@ class LegacyTest(unittest.TestCase):
         self.assertTrue(overlay["enrichment"])
         self.assertEqual(overlay["article"]["lead"], "")
         self.assertEqual(len(overlay["article"]["sections"]), 1)
-        article, = bridge(ctx, "fr", "catalogue")["articles"]
+        article, = catalogue(ctx, "fr")["articles"]
         self.assertEqual((article["revision"], article["title"], article["lead"], article["type"]),
                          (8, "Ancienne gare", "Original lead", "Building"))
         self.assertEqual([part["text"] for part in article["sections"]],
@@ -193,7 +193,7 @@ class LegacyTest(unittest.TestCase):
         self.assertEqual(self.apply(original)["effects"][1]["status"], "completed")
         key = ctx.get("articleBinding", "native-original")["article"]
         self.assertEqual(check_enrichment(ctx, {"id": key, "revision": 1}), "en")
-        previous = next(row for row in bridge(ctx, "fr", "catalogue")["articles"] if row["id"] == key)
+        previous = next(row for row in catalogue(ctx, "fr")["articles"] if row["id"] == key)
         review = self.assess(self.proposal("native-enrichment", 1, enrichment=True, target=key,
                                            heading="New context"), "approve")
         decision = self.record(review)
@@ -201,7 +201,7 @@ class LegacyTest(unittest.TestCase):
         self.assertEqual(receipt["effects"][1]["status"], "completed", receipt)
         self.assertTrue(receipt["effects"][1]["readerVisibleAtApply"])
         self.assertEqual(self.apply(decision), receipt)
-        article = next(row for row in bridge(ctx, "fr", "catalogue")["articles"] if row["id"] == key)
+        article = next(row for row in catalogue(ctx, "fr")["articles"] if row["id"] == key)
         self.assertEqual((article["revision"], article["lead"], article["type"]),
                          (2, "Introduction française", "Reference"))
         self.assertTrue(previous["facts"])
@@ -242,8 +242,8 @@ class LegacyTest(unittest.TestCase):
         history = bridge(self.context(), "en", "history", id=ID)
         self.assertEqual(history["revisions"], [6, 7, 8])
         self.assertIn("8", history["dates"])
-        self.assertEqual(bridge(self.context(), "en", "catalogue")["articles"][0]["lead"], "Corrected lead")
-        self.assertEqual(catalogue(self.context(), "en", export=True)["articles"], [])
+        self.assertEqual(catalogue(self.context(), "en")["articles"][0]["lead"], "Corrected lead")
+        self.assertEqual(catalogue(self.context(), "en", "export")["articles"], [])
         self.assertEqual(self.preview(self.assess(self.proposal("stale", 7), "approve"))["status"], "blocked")
 
         withdrawal = self.record(self.assess(self.proposal("withdraw", 8, "withdrawal"), "approve"))

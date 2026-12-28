@@ -107,6 +107,20 @@ final class ReadingSource
         return $index;
     }
 
+    /** One source cited by two groups of subjects, as if both had been read together. The first subject in order names it. */
+    public static function join(array $one, array $other): array
+    {
+        if (strcmp($other['references'][0]['id'], $one['references'][0]['id']) < 0) {
+            [$one, $other] = [$other, $one];
+        }
+        array_push($one['references'], ...$other['references']);
+        usort($one['references'], static fn(array $a, array $b): int => strcmp($a['id'], $b['id']));
+        $one['uses'] = array_values(array_intersect($one['uses'], $other['uses']));
+        $credits = array_filter(array_column($one['references'], 'attribution'), static fn(string $credit): bool => trim($credit) !== '');
+        $one['attribution'] = implode(' · ', array_unique($credits));
+        return $one;
+    }
+
     private static function originalUrl(string $url): string
     {
         // The visitor projection has already validated the URL. Keep its scheme,

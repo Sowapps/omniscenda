@@ -46,15 +46,36 @@ namespace App\PrivateV1 {
     class PageEdition {
         public static array $library;
         public static ?array $state = null;
-        public static function read(string $home, string $lang, bool $export, callable $build): array {
+        public const SEAL = 'xxh128';
+        private static array $shelves = [];
+        public static function shelf(string $home, string $lang, bool $export): PageShelf {
             if (isset(self::$state['simulateOutage'])) {
                 ini_set('error_log', '/dev/null');
                 throw new \RuntimeException('Test outage');
             }
-            if (self::$state !== null) {
-                return $build(self::$state);
+            if (!isset(self::$shelves[$lang])) {
+                $writer = new PageShelfWriter($stream = tmpfile());
+                if (self::$state !== null) {
+                    $edition = (new PagePreparation($lang))->write($writer, self::$state, [], static fn(array &$view): bool => true);
+                } else {
+                    $edition = self::$library['edition'];
+                    $about = self::$library['about'];
+                    foreach (self::$library['sourceKeys'] as $citation => $key) {
+                        $about[rawurldecode(explode(':', $citation)[0])]['keys'][$citation] = $key;
+                    }
+                    foreach (['read' => self::$library['pages'], 'about' => $about, 'words' => [array_fill_keys(array_keys(self::$library['pages']), '')]] as $kind => $parts) {
+                        foreach ($parts as $id => $part) {
+                            $writer->part($kind, (string)$id, $part);
+                        }
+                    }
+                    foreach (self::$library['sections'] + ['worded' => array_fill_keys(array_keys(self::$library['pages']), 0)] as $name => $section) {
+                        $writer->section($name, $section);
+                    }
+                }
+                $writer->finish(['lang' => $lang, 'edition' => $edition]);
+                self::$shelves[$lang] = PageShelf::open($stream, false);
             }
-            return $lang === 'en-gb' && !$export ? self::$library : ['edition' => 'other-edition'];
+            return self::$shelves[$lang]->for($export);
         }
     }
 }
@@ -662,15 +683,14 @@ def technical_source_checks():
     detail = "/en/sources/technical-source?lang=en-gb"
     included = "/en/sources/included-source?lang=en-gb"
     library = {
-        "pages": {"child": page}, "registry": {"bySlug": {"echo-mix": "child"}},
-        "urls": {"child": route + "?lang=en-gb"}, "edition": "read-edition",
+        "pages": {"child": page}, "edition": "read-edition",
+        "sections": {"read registry": {"bySlug": {"echo-mix": "child"}}, "read urls": {"child": route + "?lang=en-gb"}, "other urls": {"child": "/fr/wiki/echo-mixage"}},
         "sourceKeys": {
             "child%3Arecord:8:s%3A1": "technical-source",
             "child%3Arecord:7:s2": "stale-source",
             "included:8:s%3A1": "included-source",
         },
-        "near": {"edition": "read-edition", "translations": {"child": ["/fr/wiki/echo-mixage", False]},
-                 "exports": {"child": {"whole": True, "nodes": ["part"]}}},
+        "about": {"child": {"described": False, "exports": {"whole": True, "nodes": ["part"]}}},
     }
 
     def show(path):
@@ -692,9 +712,7 @@ def technical_source_checks():
     export = "/api/reader/pages/child/export?"
     assert linked(route, "/fr/wiki/echo-mixage") and not linked(route + "/technical", "/fr/wiki/echo-mixage")
     assert linked(route, export)
-    library["near"]["edition"] = "another-edition"
-    assert not linked(route, export)
-    library["near"] = {"edition": "read-edition", "translations": {}, "exports": {}}
+    library["about"] = {}
     assert not linked(route, export) and not linked(route, "/fr/wiki/")
 
     del library["sourceKeys"]["child%3Arecord:8:s%3A1"]

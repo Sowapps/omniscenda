@@ -457,6 +457,12 @@ final class PageAdmission
         return $holds;
     }
 
+    /** The addresses of the sources held here. */
+    public static function restrictions(array $state): array
+    {
+        return self::onlineSourceHolds($state);
+    }
+
     public static function heldUrl(array $state, string $url): bool
     {
         return isset(self::onlineSourceHolds($state)[self::urlKey($url)]);

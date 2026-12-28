@@ -155,6 +155,14 @@ def layout_once(folder, record, invoke, say):
     return row
 
 
+def shared(source, target):
+    """An edition never changes, so its files are shared. Another disk receives a copy."""
+    try:
+        os.link(source, target)
+    except OSError:
+        shutil.copy2(source, target)
+
+
 @contextmanager
 def study_catalogue(folder, source):
     """Keep the commissioned reader edition available for a cut study and its public handoff."""
@@ -167,8 +175,12 @@ def study_catalogue(folder, source):
         if not edition.exists():
             staging = edition.with_suffix(".pending")
             shutil.rmtree(staging, ignore_errors=True)
-            shutil.copytree(source, staging)
+            shutil.copytree(source, staging, copy_function=shared)
             staging.rename(edition)
+            registry = source.parent.parent / "registry" / f"{source.name}.json.z"
+            if source.name == name and registry.is_file():
+                (store / "registry").mkdir(mode=0o700, exist_ok=True)
+                shared(registry, store / "registry" / registry.name)
         pending = pointer.with_suffix(".pending")
         pending.write_text(name + "\n")
         pending.replace(pointer)
@@ -305,6 +317,7 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
                 original = Catalogue(pinned, exchange.origin)
                 record = completion(published(original), title, need)
                 base = original.dossiers(only=record["id"])[record["id"]]
+                record = base.entry["article"]
                 group = base.meta["group"]
                 recover = forgotten_records(record, base.entry["versions"])
                 if len(recover) > 40:
@@ -365,7 +378,7 @@ def choose(catalogue, release, title, folder, invoke, precision=None):
     if chosen.exists():
         row = json.loads(chosen.read_bytes())
         # A study already begun keeps its subject. Before that, a title taken meanwhile is chosen again.
-        if (folder.parent / study_of(row) / "state.json").exists() or not any(plain(row["title"]) == plain(entry["article"]["title"]) for _, entry in catalogue.entries.values()):
+        if (folder.parent / study_of(row) / "state.json").exists() or not any(plain(row["title"]) == plain(dossier.title) for dossier in catalogue.dossiers().values()):
             return row
     if not precision:
         reject_published(published(catalogue), title, need)

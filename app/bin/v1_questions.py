@@ -4,6 +4,7 @@ The program searches, numbers, limits and checks. Three roles of the model read 
 answer checker. Each one is a separate call. The words of the question never leave the private store of the instance.
 """
 from collections import Counter
+from collections.abc import Mapping
 import math
 import re
 import unicodedata
@@ -92,8 +93,9 @@ class Library:
     """The published knowledges that a question may use, and the numbers under which the model sees their passages."""
 
     def __init__(self, records, names=None):
-        self.records = {row["id"]: row for row in records}
-        self.names = {key: [row["title"], *(names or {}).get(key, [])] for key, row in self.records.items()}
+        """`records` is a list, or a mapping that opens each text when it is used and then gives every name with its title."""
+        self.records = records if isinstance(records, Mapping) else {row["id"]: row for row in records}
+        self.names = names if isinstance(records, Mapping) else {key: [row["title"], *(names or {}).get(key, [])] for key, row in self.records.items()}
 
     def called(self, title):
         """Published knowledges that bear this name, as a title or as another name."""
@@ -104,11 +106,12 @@ class Library:
         """The knowledges that share the rarest words of the question, the nearest first."""
         asked = words(question)
         own = {key: words(" ".join(known)) for key, known in self.names.items()}
-        held = {key: words(" ".join(text for _, text in passages(row))) | own[key] for key, row in self.records.items()}
-        count = Counter(word for found in held.values() for word in asked & found)
+        # Only the words of the question are kept, one text after the other.
+        held = {key: asked & (words(" ".join(text for _, text in passages(row))) | own[key]) for key, row in self.records.items()}
+        count = Counter(word for found in held.values() for word in found)
         weight = {word: math.log(1 + len(held) / n) for word, n in count.items()}
         # A knowledge whose name is in the question comes before one that only uses the word.
-        score = {key: sum(weight[w] for w in asked & found) + 4 * sum(weight[w] for w in asked & own[key]) / max(1, len(own[key])) for key, found in held.items()}
+        score = {key: sum(weight[w] for w in found) + 4 * sum(weight[w] for w in asked & own[key]) / max(1, len(own[key])) for key, found in held.items()}
         return [key for key in sorted(score, key=lambda key: (-score[key], key)) if score[key] > 0][:most]
 
     def shown(self, question, keys, whole=(), room=SHOWN):

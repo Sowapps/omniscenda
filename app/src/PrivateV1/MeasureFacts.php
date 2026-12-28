@@ -26,7 +26,7 @@ final class MeasureFacts
      *     scope: 'current'|'original', asOf: ?string} $filter
      */
     public static function find(
-        array $pages,
+        array|PageRows $pages,
         array $filter,
         string $lang,
         bool &$comparable = false,
@@ -49,8 +49,14 @@ final class MeasureFacts
         $needsStart = $monument && !$original;
         $undatedPattern = $needsStart ? self::labelPattern($category, $property, false, true) : null;
         $hits = [];
-        ksort($pages, SORT_STRING);
-        foreach ($pages as $id => $page) {
+        $lights = PageSearch::lights($pages);
+        ksort($lights, SORT_STRING);
+        foreach ($lights as $id => $light) {
+            // The type tells which pages can answer. Only these are opened.
+            if (!$light['technical'] || MeasureQuery::category($light['type'] ?? '') !== $category) {
+                continue;
+            }
+            $page = $pages[$id];
             $type = $page['technical']['type'] ?? '';
             if (($page['subject_id'] ?? '') === '' || $type === '') {
                 continue;

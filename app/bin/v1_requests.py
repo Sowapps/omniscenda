@@ -3,7 +3,7 @@ from collections import Counter
 from contextlib import contextmanager
 import json
 
-from v1_catalogue import catalogue
+from v1_catalogue import titles as catalogue
 from v1_core import Problem, canonical, digest, field, identifier, new_id, require
 from requests_store import RequestStore, Conflict, NotFound
 from requests_resolve import _normalize, current_answers, resolve, valid_subject_choices

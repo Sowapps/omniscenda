@@ -230,6 +230,36 @@ class ExchangeTests(unittest.TestCase):
         subjects = self.remote_git("log", "--format=%s", f"{since}..{ref or exchange.LOCAL}").decode().splitlines()
         return [subject for subject in subjects if subject != "Refresh the pages to browse"]
 
+    def test_an_edition_written_from_the_former_one_is_the_same_as_a_whole_one(self):
+        def whole(side):
+            """The edition in use holds what one built from nothing would hold."""
+            shown = exchange.Catalogue(side.current())
+            files, _ = exchange.assemble({**shown.dossiers(), **shown.withdrawn}, project())
+            self.assertEqual(files, tree.scan(side.current()))
+            return side.current()
+
+        self.accept(self.forge, 4, entry(4, target=1))
+        first = whole(self.forge)
+        before = tree.scan(first)
+        self.accept(self.forge, 5, entry(5, target=4))
+        second = whole(self.forge)
+        kept = "markdown/" + identity(1) + ".1.en.md"
+        self.assertEqual((first / kept).stat().st_ino, (second / kept).stat().st_ino)  # Shared on the disk.
+        # Another title changes the copies of the knowledges that name it.
+        self.accept(self.forge, 4, entry(4, revision=2, title="Another title", previous=entry(4, target=1)))
+        whole(self.forge)
+        self.assertEqual(before, tree.scan(first))
+        # A damaged copy, a lost one and a damaged index are written again and never shared.
+        now = self.forge.current()
+        for damage in (lambda: (now / kept).unlink(), lambda: (now / kept).write_bytes(b"x")), (lambda: (now / "markdown/index-0.json").write_bytes(b"{}"),):
+            for step in damage:
+                step()
+            number = 6 if len(damage) == 2 else 7
+            self.accept(self.forge, number, entry(number))
+            now = whole(self.forge)
+        self.forge.accept(exchange.withdraw(exchange.Catalogue(now).dossiers()[identity(5)]))
+        whole(self.forge)
+
     def assert_wire(self, number, dossier, *, commit=None):
         self.assertEqual(dossier.files, self.remote_dossier(number, commit), identity(number))
 
@@ -482,6 +512,54 @@ class ExchangeTests(unittest.TestCase):
         with self.subTest(surface="receiving reader"):
             self.assert_reading(self.production, {n: row for n, row in self.base.items() if n != 1})
         self.assert_wire(1, known, commit=earlier)
+
+    def test_a_release_changed_without_its_dates_gets_its_own_registry(self):
+        self.accept(self.forge, 4, entry(4))
+        first = self.forge.released().registry
+        path, dates = self.forge.release / "meanings.json", self.forge.release.stat()
+        path.write_bytes(tree.encode({identity(1): "one"}))
+        before = self.forge.released().registry["rows"][identity(1)]["meta"]
+        info = path.stat()
+        path.write_bytes(tree.encode({identity(1): "two"}))
+        os.utime(path, ns=(info.st_atime_ns, info.st_mtime_ns))
+        after = self.forge.released().registry["rows"][identity(1)]["meta"]
+        path.unlink()
+        os.utime(self.forge.release, ns=(dates.st_atime_ns, dates.st_mtime_ns))
+        self.assertEqual(("one", "two"), (before["meaning"], after["meaning"]))
+        self.assertEqual(first, self.forge.released().registry)
+
+    def test_two_knowledges_with_the_same_file_name_both_stay(self):
+        """Two instances can choose the same name. The one read first takes it, and the other one gets its own."""
+        def accept(number, name):
+            self.operation(self.forge.accept, exchange.pack(identity(number), entry(number), group="catalogue/fixtures", alias=f"subject-{number}", filename=name, origin="production"))
+
+        # An ordinary name, then the one that another knowledge has from its identity.
+        for installed, incoming, name in ((5, 4, "subject-5.json"), (7, 6, f"{identity(7)}.json")):
+            accept(installed, name)
+            accept(incoming, name)
+            now = self.forge.current()
+            shown = exchange.Catalogue(now)
+            self.assertLessEqual({identity(installed), identity(incoming)}, shown.dossiers().keys())
+            files, _ = exchange.assemble({**shown.dossiers(), **shown.withdrawn}, project())
+            self.assertEqual(files, tree.scan(now))
+
+    def test_another_code_reads_the_present_edition_again(self):
+        self.accept(self.forge, 4, entry(4, target=1))
+        now = self.forge.current()
+        with patch.object(exchange.Exchange, "read_by_the_site") as read:
+            self.operation(self.forge.build)
+            read.assert_not_called()  # Nothing changed, neither the knowledges nor the code.
+            for name in ("read_by", "written_by", "judged_by"):
+                with patch.object(exchange, name, return_value=name):
+                    read.reset_mock()
+                    self.operation(self.forge.build)
+                    if name != "judged_by":
+                        read.assert_called_once()
+                self.assertEqual(self.forge.current(), now)
+        refused = exchange.Refused("this code refuses the edition")
+        with patch.object(exchange, "read_by", return_value="stricter"), patch.object(exchange.Exchange, "read_by_the_site", side_effect=refused):
+            with self.assertRaisesRegex(exchange.Refused, "this code refuses"):
+                self.operation(self.forge.build)
 
     def test_received_withdrawal_overrides_the_release_and_survives_rebuild(self):
         former = self.connect()

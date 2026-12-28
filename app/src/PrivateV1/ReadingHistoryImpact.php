@@ -11,7 +11,7 @@ final class ReadingHistoryImpact
 {
     public static function compare(
         array $state, array $current, string $lang, string $id, array $before, array $after,
-        array $beforeOmissions, array $afterOmissions,
+        array $beforeOmissions, array $afterOmissions, ?array $paths = null,
     ): array {
         $requested = strtolower($lang);
         $lang = substr($requested, 0, 2);
@@ -37,10 +37,13 @@ final class ReadingHistoryImpact
             $after[$id]['sources'] = $retained($after[$id]['sources']);
         }
 
-        $canonical = $requested === $lang ? $current
-            : Subject::index(Visitor::project(PageAdmission::catalog($state), $lang, false));
-        $paths = PagePaths::build($canonical, $lang, $state['pageRegistry'][$lang] ?? []);
-        $groups = $paths['groups'];
+        if ($paths === null) {
+            $canonical = $requested === $lang ? $current
+                : Subject::index(Visitor::project(PageAdmission::catalog($state), $lang, false));
+            $paths = PagePaths::build($canonical, $lang, $state['pageRegistry'][$lang] ?? []);
+        }
+        // The caller can hold the neighbours of this subject only. A group of homonyms never holds a part of another page.
+        $groups = array_filter($paths['groups'], static fn(array $group): bool => array_all($group['members'], static fn(string $member): bool => isset($current[$member])));
         $compositions = PageComposition::prepare(PageAdmission::catalog($state), $current,
             $state['mediaHolds'] ?? [], $lang);
         $currentDocuments = PageLibrary::documents($state, $current, $groups, $lang, $compositions);

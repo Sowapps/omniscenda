@@ -34,49 +34,10 @@ final class PageHttp
             || ($path === '/api/reader/package' && self::requestsPackage($request));
     }
 
-    /** A page also needs its neighbours. The catalogue read by OS and by the search interface does not, and stays light. */
-    public static function library(string $home, string $lang, bool $export, bool $page = false): array
+    /** The prepared pages of one language. Each part is read when it is asked, so a page never loads the others. */
+    public static function library(string $home, string $lang, bool $export): PageShelf
     {
-        return PageEdition::read($home, $lang, $export, static function (
-            array $state, string $edition = '', ?array $bundle = null
-        ) use ($lang, $export, $page): array {
-            $library = PageLibrary::build($state, $lang, $export);
-            if (!$export) {
-                foreach ($library['pages'] as $id => $built) {
-                    if (is_string($built['subject_id'] ?? null)) {
-                        $library['pages'][$id]['names'] = $built['names'] = TextLinks::names((string)$id);
-                    }
-                    $library['pages'][$id]['words'] = PageSearch::words($built, $library['pages']);
-                }
-                $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], $lang, $bundle);
-                $library['domains'] = WikiMarkdown::domains($library['markdown']);
-                if ($page) {
-                    $library['near'] = self::near($state, $lang);
-                }
-            }
-            return $library;
-        }, $page ? 'page' : 'read');
-    }
-
-    /**
-     * What a page links to outside its own library: its address in the other language and the parts that can be exported.
-     * Both come from the state and the rights of the page itself, so they expire and change with it.
-     */
-    private static function near(array $state, string $lang): array
-    {
-        $translated = PageLibrary::build($state, str_starts_with($lang, 'fr') ? 'en' : 'fr', false);
-        $download = PageLibrary::build($state, $lang, true);
-        $near = ['edition'=>$download['edition'], 'translations'=>[], 'exports'=>[]];
-        foreach ($translated['urls'] as $id => $url) {
-            $near['translations'][$id] = [$url, isset($translated['pages'][$id]['technical'])];
-        }
-        foreach ($download['pages'] + $download['extracts'] as $id => $_) {
-            $selection = $download['extracts'][$id] ?? $download['pages'][$id];
-            $nodes = array_filter($selection['body'], static fn(array $node): bool =>
-                !empty($node['heading']) && ($node['key'] !== 'sections' || empty($selection['_incompleteSections'])));
-            $near['exports'][$id] = ['whole'=>isset($download['pages'][$id]), 'nodes'=>array_column($nodes, 'key')];
-        }
-        return $near;
+        return PageEdition::shelf($home, $lang, $export);
     }
 
     public static function serve(Request $request, string $path, string $home): Response
@@ -207,7 +168,7 @@ final class PageHttp
         $api = str_starts_with($path, '/api/');
         $export = $whole || ($api && str_ends_with($path, '/export'));
         $requested = strtolower($params['lang'] ?? $lang);
-        $library = self::library($home, $requested, $export, !$api);
+        $library = self::library($home, $requested, $export);
         ['pages'=>$pages, 'registry'=>$paths, 'urls'=>$urls, 'edition'=>$edition] = $library;
         if (isset($params['edition']) && !hash_equals($edition, $params['edition'])) {
             throw new DomainException('Edition changed.', 409);
@@ -220,7 +181,7 @@ final class PageHttp
             if (isset($params['id']) || isset($params['slug'])) {
                 $id = $params['id'] ?? '';
                 $slug = $params['slug'] ?? '';
-                $articles = array_column(array_filter($pages, static fn($p) => isset($p['technical'])), 'technical', 'id');
+                $articles = array_filter(PageSearch::lights($pages), static fn(array $row): bool => $row['technical']);
                 $resolved = PagePaths::legacy($articles, $id, $slug);
                 if ($resolved === null && isset($library['legacy'][$slug])
                     && ($id === '' || $library['legacy'][$slug] === $id)) {
@@ -249,12 +210,16 @@ final class PageHttp
             if (!in_array($schema, ['2','3'], true)) {
                 throw new DomainException('Invalid schema.', 400);
             }
-            $package = PagePackage::make($pages, $library['assets'], $requested, $edition, $id, $params['node'] ?? null, (int)$schema);
-            return new JsonResponse($package, 200, [
+            $headers = [
                 'Content-Disposition'=>'attachment; filename="omniscenda.json"',
                 'Content-Type'=>$whole ? $type : 'application/json',
                 'Vary'=>'Accept',
-            ]);
+            ];
+            if ($whole) {
+                return WrittenAnswer::of(PagePackage::pieces($pages, $library['assets'], $requested, $edition, (int)$schema, JsonResponse::DEFAULT_ENCODING_OPTIONS), $headers);
+            }
+            return new JsonResponse(PagePackage::make($pages, $library['assets'], $requested, $edition, $id, $params['node'] ?? null, (int)$schema),
+                200, $headers);
         }
         if ($path === "/$lang/wiki") {
             if (isset($params['cursor'])) {
@@ -277,17 +242,21 @@ final class PageHttp
             }
             $options['domain'] = ['slug'=>$params['status'] ?? $params['domain'], 'name'=>$domain['name']];
             $options['alternate'] = PagePaths::withLanguage("/$other/wiki/", $other, array_diff_key($params, ['lang'=>true]));
+            $lights = PageSearch::lights($pages);
             foreach ($domain['ids'] as $id) {
-                [$context, $contextLang] = PageSearch::introContext($pages[$id]);
-                $article = $pages[$id]['technical'];
-                $hits[] = ['id'=>$id, 'title'=>$pages[$id]['title'], 'lang'=>$pages[$id]['lang'], 'type'=>$article['type'],
-                    'type_lang'=>$article['languages']['type']['lang'] ?? $article['lang'], 'context'=>$context, 'context_lang'=>$contextLang];
+                if (!isset($lights[$id])) {
+                    continue;
+                }
+                $row = $lights[$id];
+                $hits[] = ['id'=>$id, 'title'=>$row['title'], 'lang'=>$row['lang'], 'type'=>$row['type'],
+                    'type_lang'=>$row['typeLang'], 'context'=>$row['intro'][0], 'context_lang'=>$row['intro'][1]];
             }
             $order = new \Collator($lang);
             usort($hits, static fn(array $a, array $b): int => $order->compare($a['title'], $b['title']) ?: strcmp($a['id'], $b['id']));
         } elseif ($path === $root || $path === '/api/reader/search') {
             if (!$api) {
                 $options['examples'] = PageSearch::suggestions($pages, $lang);
+                $lights = PageSearch::lights($pages);
             }
             try {
                 [$hits, $next, $details] = self::search($pages, $query, $params, $edition, $requested);
@@ -328,12 +297,11 @@ final class PageHttp
                     'url'=>PagePaths::withLanguage($root, $requested, ['domain'=>$slug])];
             }
             // Let the home view choose diverse subjects from the entire authorized edition.
-            foreach ($query === '' ? $pages : [] as $key => $entry) {
-                if (isset($entry['technical'], $urls[$key])) {
+            foreach ($query === '' ? $lights : [] as $key => $entry) {
+                if ($entry['technical'] && isset($urls[$key])) {
                     $options['home'][] = ['id'=>$key, 'title'=>$entry['title'], 'anchor'=>'',
-                        'lang'=>$entry['lang'], 'context_lang'=>$entry['technical']['languages']['type']['lang']
-                            ?? $entry['technical']['lang'] ?? $lang,
-                        'context'=>$entry['technical']['type'] ?? '', 'reason'=>''];
+                        'lang'=>$entry['lang'], 'context_lang'=>$entry['typeLang'] ?? $lang,
+                        'context'=>$entry['type'] ?? '', 'reason'=>''];
                 }
             }
         } else {
@@ -390,14 +358,14 @@ final class PageHttp
                 $options['history'] = PagePaths::withLanguage("/$lang/history/" . rawurlencode((string)$id), $requested);
             }
             $sourceRoute = "/$lang/sources/";
-            $page['sources'] = self::linkSources($page['sources'], $library['sourceKeys'], $sourceRoute, $requested);
+            $page['sources'] = self::linkSources($page['sources'], $library, $sourceRoute, $requested);
             if ($technical) {
                 $options['toComplete'] = KnowledgeStatus::toComplete([$id=>$page])[$id] ?? null;
                 $article = $page['technical'];
                 // Technical citations have local IDs independent of the composed body.
                 $qualifier = rawurlencode($article['id']) . ':' . $article['revision'] . ':';
                 $page['technical']['sources'] = self::linkSources(
-                    $article['sources'], $library['sourceKeys'], $sourceRoute, $requested, $qualifier
+                    $article['sources'], $library, $sourceRoute, $requested, $qualifier
                 );
             }
             $options['alternate'] = null;
@@ -416,13 +384,13 @@ final class PageHttp
                     }
                 }
             } else {
-                [$address, $described] = $library['near']['translations'][$id] ?? [null, false];
+                [$address, $described] = $library->about((string)$id)['translation'] ?? [null, false];
                 if ($address !== null && (!$technical || $described)) {
                     $alternate = $address . $suffix;
                     $options['alternate'] = PagePaths::withLanguage($alternate, $other, $viewParams);
                 }
             }
-            $download = $mode === null && $edition === $library['near']['edition'] ? $library['near']['exports'][$id] ?? null : null;
+            $download = $mode === null ? $library->about((string)$id)['exports'] ?? null : null;
             if ($download !== null) {
                 $endpoint = '/api/reader/pages/' . rawurlencode((string)$id) . "/export?lang=$requested&edition=$edition";
                 if ($download['whole']) {
@@ -436,20 +404,21 @@ final class PageHttp
         return new Response(WikiHtml::render($page, $urls, $lang, $query, $hits, $options));
     }
 
-    private static function linkSources(array $sources, array $keys, string $route, string $language,
+    private static function linkSources(array $sources, PageShelf $library, string $route, string $language,
         string $qualifier = ''): array
     {
         foreach ($sources as &$source) {
             $id = $qualifier === '' ? $source['id'] : $qualifier . rawurlencode($source['id']);
-            if (isset($keys[$id])) {
-                $source['internal'] = PagePaths::withLanguage($route . $keys[$id], $language);
+            $key = $library->sourceKey($id);
+            if ($key !== null) {
+                $source['internal'] = PagePaths::withLanguage($route . $key, $language);
             }
         }
         unset($source);
         return $sources;
     }
 
-    private static function search(array $pages, string $q, array $params, string $edition, string $lang): array
+    private static function search(array|PageRows $pages, string $q, array $params, string $edition, string $lang): array
     {
         $limit = $params['limit'] ?? '20';
         if (!preg_match('/^(?:[1-9]|[1-4][0-9]|50)$/D', $limit)) {
@@ -457,7 +426,11 @@ final class PageHttp
         }
         $cursor = $params['cursor'] ?? null;
         $offset = 0;
-        $result = PageSearch::lookup($pages, $q, substr($lang, 0, 2));
+        if ($cursor !== null && preg_match('/^[a-f0-9]{64}-[a-f0-9]{64}-([1-9][0-9]{0,8})$/D', $cursor, $parts) === 1) {
+            $offset = (int)$parts[1];
+        }
+        // One more than this page is enough to know whether another one follows.
+        $result = PageSearch::lookup($pages, $q, substr($lang, 0, 2), $offset + (int)$limit + 1);
         $hits = $result['hits'];
         unset($result['hits']);
         $bindingQuery = $q;
