@@ -1,11 +1,53 @@
 {
-  "texts": {},
+  "texts": {
+    "002bfb70cd24149ff7843edf636f85e6425570089756e85634f0daed76345e6f": [
+      [
+        595,
+        620,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        630,
+        651,
+        "article-bc839ecc9d05812a48f84abe"
+      ]
+    ],
+    "747bc109b9c4eb45beb3fb0d051406cd3e5862509c0bb8483ddc0690479168a0": [
+      [
+        452,
+        485,
+        "article-1c6c21944086ac8b068c522f"
+      ]
+    ],
+    "5e49c1d6bcdc5288bf9893fce8d53f74ca9df52eaddfeffc4f0b5a1cb78c16ee": [
+      [
+        1511,
+        1529,
+        "article-b832be404c0ea9c430efb74f"
+      ]
+    ],
+    "81fef7130c2ce8e121bd7788e1b501169df5e864c4ed427e05cab8ee191e041f": [
+      [
+        776,
+        798,
+        "article-3c7b2a506436b9b52ea96903"
+      ],
+      [
+        803,
+        819,
+        "article-d1fa4195043efd0fec2fb88a"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Reconnaissance optique de caractères",
+    "proper": false,
     "forms": [
-      "ROC",
+      "Reconnaissance optique de caractères",
       "OCR",
+      "ROC",
+      "Optical character recognition",
       "optical character recognition",
       "reconnaissance optique des caractères",
       "océrisation"
