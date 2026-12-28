@@ -3,7 +3,9 @@
   "refused": {},
   "names": {
     "title": "Métadonnée",
+    "proper": false,
     "forms": [
+      "Métadonnée",
       "métadonnées",
       "metadata",
       "méta-donnée",
