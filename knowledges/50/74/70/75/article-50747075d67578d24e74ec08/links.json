@@ -1,9 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "eafcddbd902dc11c05dc976fbb31c108002664dc75b231dcac9f32bbbcbef036": [
+      [
+        1030,
+        1040,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "60a5282cb9e2f1b3982d7071ee46422eee355717e237e21d864722d554795f31": [
+      [
+        962,
+        977,
+        "article-8d6ffd6b86345845738a85a5"
+      ]
+    ],
+    "d75f6c7a10e021c91916de2f33b91cbecc627eef422e1cb661b8c272e510f6ed": [
+      [
+        1179,
+        1184,
+        "article-648c8a743a5cc7606a082b99"
+      ]
+    ]
+  },
+  "refused": {
+    "5a20f8d7a4e87ae0deab4ea64a8390baa8ea54258315986cf778002a7bf149cf": [
+      [
+        362,
+        367,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ],
+    "d75f6c7a10e021c91916de2f33b91cbecc627eef422e1cb661b8c272e510f6ed": [
+      [
+        368,
+        373,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        1191,
+        1196,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
   "names": {
     "title": "Microsoft Windows",
+    "proper": true,
     "forms": [
+      "Microsoft Windows",
       "Windows",
       "MS Windows"
     ]
