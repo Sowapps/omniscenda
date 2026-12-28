@@ -33,7 +33,7 @@ The operator approved the plan OS-MEMOIRE version 2 on 28 December 2026. [Reader
 
 ## Qualification
 
-One command measures the memory, the time and the disk of every operation, with the present knowledges and with 2,000 whose words, links and lengths vary. It names the limit of each one. An operation that exceeds it, fails, or has no measure ends the command with an error. The gate before an integration refuses a change of the application without these measures on its exact code. The two measures hold two real numbers of knowledges, the same for every operation, and the second one is the larger. What an operation writes for its caller counts in its disk, and so do its temporary files at their largest. An operation is measured through the entry that people use.
+One command measures the memory, the time and the disk of every operation, with the present knowledges and with 2,000 whose words, links and lengths vary. It names the limit of each one. An operation that exceeds it, fails, or has no measure ends the command with an error. The gate before an integration refuses a change of the application without these measures on its exact code. The two measures hold two real numbers of knowledges, the same for every operation, and the second one is the larger. What an operation writes for its caller counts in its disk. Its temporary files, at their largest, have a limit of their own. An operation is measured through the entry that people use.
 
 ## Finding an operation again
 

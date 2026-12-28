@@ -47,14 +47,18 @@ LIMITS = {
         "send": (128, 40, 10), "receive nothing": (128, 5, 1), "receive a knowledge": (128, 10, 5),
     },
     "management": {
-        "export a page": (64, .3, 0), "export everything": (64, 5, 80), "older list of every text": (64, 8, 80), "older export of every text": (64, 8, 80),
-        "R05 of every text by the site": (64, 10, 240), "older export of a text": (64, .3, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
+        "export a page": (64, .3, 0), "export everything": (64, 5, 0), "older list of every text": (64, 8, 0), "older export of every text": (64, 8, 0),
+        "R05 of every text by the site": (64, 10, 0), "older export of a text": (64, .3, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
         "R07": (128, 1, 0), "R08": (128, 1, 0), "R09": (128, 1, 0), "R10": (128, 2, 0), "R11": (128, 1, 0), "R12": (128, 1, 0), "R13": (128, 1, 0),
-        "R05 of the whole edition": (128, 10, 240), "R13 of the whole edition": (128, 10, 240), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
+        "R05 of the whole edition": (128, 10, 80), "R13 of the whole edition": (128, 10, 80), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
         "K01": (128, 1, 1), "K02": (128, 1, 1), "A19": (128, 6, 1), "A20": (128, 6, 1), "A21": (128, 6, 1), "O24": (128, 2, 5),
         "look for links": (128, 60, 1), "compare with the plan": (128, 10, 1), "open the texts for a question": (128, 15, 1), "reserve the address of a new text": (128, 60, 1),
     },
 }
+# MiB of temporary files at their largest. They leave nothing after them, so they have a limit of their own beside the disk that stays.
+PASSING = 50
+WHOLE = {"export everything": 80, "older list of every text": 80, "older export of every text": 80,
+         "R05 of every text by the site": 160, "R05 of the whole edition": 160, "R13 of the whole edition": 160}  # Two copies for R05: the pages, then the answer.
 # The installed subjects as a correction of this site changes them: one more section, with a source of its own.
 ADDITION = """require 'vendor/autoload.php'; use App\\PrivateV1\\{ArticleOverlay, PagePreparation, Store};
 $id = $argv[1]; $state = (new Store(getenv('OS_PRIVATE_HOME') . '/data'))->transaction(static fn(array $state): array => $state);
@@ -265,12 +269,13 @@ print(json.dumps([resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024,
 class Table:
     def __init__(self, title):
         self.bad, self.done = [], set()
-        print(f"\n{title}\n{'operation':36} {'memory':>9} {'limit':>6}   {'time':>7} {'limit':>6}   {'disk':>8} {'limit':>5}")
+        print(f"\n{title}\n{'operation':36} {'memory':>9} {'limit':>6}   {'time':>7} {'limit':>6}   {'disk':>8} {'limit':>5}   {'passing':>8} {'limit':>5}")
 
-    def add(self, name, limits, memory, seconds, space, fault=""):
-        over = [text for text, value, limit in (("memory", memory, limits[0]), ("time", seconds, limits[1]), ("disk", space, limits[2] + .1)) if value > limit]
+    def add(self, name, limits, memory, seconds, space, passing, fault=""):
+        most = WHOLE.get(name, PASSING)
+        over = [text for text, value, limit in (("memory", memory, limits[0]), ("time", seconds, limits[1]), ("disk", space, limits[2] + .1), ("temporary files", passing, most)) if value > limit]
         verdict = "FAILED " + fault if fault else "EXCEEDS " + " and ".join(over) if over else "ok"
-        print(f"{name:36} {memory:5.0f} MiB {limits[0]:6} {seconds:7.2f} s {limits[1]:6} {space:6.1f} MiB {limits[2]:5}  {verdict}", flush=True)
+        print(f"{name:36} {memory:5.0f} MiB {limits[0]:6} {seconds:7.2f} s {limits[1]:6} {space:6.1f} MiB {limits[2]:5}   {passing:6.1f} MiB {most:5}  {verdict}", flush=True)
         self.done.add(name)
         if fault or over:
             self.bad.append(f"{name}: {verdict}")
@@ -310,10 +315,10 @@ class Passing(threading.Thread):
 
 
 def alone(place, env, name, folders):
-    """Run one step in its own process, then read what it used. Its temporary files count with those that stay."""
+    """Run one step in its own process, then read what it used: memory, seconds, disk that stays and temporary files."""
     with Passing(place) as passing:
         memory, seconds, space, fault = step_alone(place, env, name, folders)
-    return memory, seconds, space + passing.most / 1048576, fault
+    return memory, seconds, space, passing.most / 1048576, fault
 
 
 def step_alone(place, env, name, folders):
@@ -378,7 +383,7 @@ def reading(table, site, facts, place, env, cache):
     (place / "facts.json").write_text(json.dumps(facts))
     before = disk(*cache())
     status, _, memory, seconds = site.get("/fr/wiki/")
-    table.add("prepare the pages", limits["prepare the pages"], memory, seconds, (disk(*cache()) - before) / 1048576, "" if status == 200 else f"answer {status}")
+    table.add("prepare the pages", limits["prepare the pages"], memory, seconds, (disk(*cache()) - before) / 1048576, 0, "" if status == 200 else f"answer {status}")
     table.add("prepare the pages beside the visits", limits["prepare the pages beside the visits"], *alone(place, env, "prepare the pages beside the visits", [place / "beside"]))
     shutil.rmtree(place / "beside", ignore_errors=True)
     page = json.loads(site.get(f"/api/reader/pages/{article}?lang=fr")[1])
@@ -394,7 +399,7 @@ def reading(table, site, facts, place, env, cache):
             ("older address", "/reader?slug=" + urllib.request.quote(slug), 302), ("page unknown", "/fr/wiki/adresse-inconnue", 404)):
         results = [site.get(path) for _ in range(3)]
         fault = "" if all(status == expected for status, *_ in results) else f"answer {results[0][0]}"
-        table.add(name, limits[name], max(r[2] for r in results), sorted(r[3] for r in results)[1], 0, fault)
+        table.add(name, limits[name], max(r[2] for r in results), sorted(r[3] for r in results)[1], 0, 0, fault)
     record = json.loads(site.get(f"/api/reader/sources/{facts['source']}?lang=fr")[1])
     facts |= dict(citation=record["references"][0]["citationId"], sourceEdition=record["edition"] or "unknown")
 
@@ -412,7 +417,7 @@ def renewed(table, site, facts, place, env, cache):
         time.sleep(.25)
     else:
         fault = fault or "the next pages never came"
-    table.add("page during a preparation", limit, memory, seconds, max(0, disk(*cache()) - before) / 1048576, fault)
+    table.add("page during a preparation", limit, memory, seconds, max(0, disk(*cache()) - before) / 1048576, 0, fault)
 
 
 def measured_code():
@@ -486,7 +491,7 @@ def measure(args):
                     held = held["package"]["packages"][0] if "package" in held else held
                     rows = held.get("pages") or held.get("articles") or [held]
                     fault = "" if status == 200 and len(rows) > (facts["count"] // 3 if "every" in name else 0) else f"answer {status}"
-                    table.add(name, limits[name], memory, seconds, passing.most / 1048576, fault)
+                    table.add(name, limits[name], memory, seconds, 0, passing.most / 1048576, fault)
                 (place / "addition.json").write_text(sp.run(["php", "-r", ADDITION, facts["article"]], cwd=APP, env=env, check=True, capture_output=True, text=True).stdout)
                 for name in [name for name in limits if name not in table.done]:
                     table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge", place / "written"]))
