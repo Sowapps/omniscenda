@@ -1,0 +1,53 @@
+{
+  "texts": {
+    "9da3aaa90a3d14670bc938b72a3b160b10cd315385f2c39dddb8d13ac518476b": [
+      [
+        159,
+        193,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "ad5170fa24be91cf0b7a0e36a119a4df8891e0b8b1787cf8da4aa11923159654": [
+      [
+        1800,
+        1810,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "c411966a19c4010b54526c439aa0e5e43d96d7a57c25bd4d03a3c06c50eb98d7": [
+      [
+        359,
+        370,
+        "article-32920eb3915ed3affaccb118"
+      ],
+      [
+        1244,
+        1254,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ]
+  },
+  "refused": {
+    "ad5170fa24be91cf0b7a0e36a119a4df8891e0b8b1787cf8da4aa11923159654": [
+      [
+        54,
+        66,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "e4ea6eb3bea203b7f1635ee8c6958c9594317a4459e413312e26f915c6d0f7f9": [
+      [
+        795,
+        807,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Santé publique",
+    "proper": false,
+    "forms": [
+      "Santé publique"
+    ]
+  }
+}
