@@ -1,9 +1,39 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "6ddd389881e99c6e327faa833b7a4270826be7b731a645419a23fbefc8e99da1": [
+      [
+        92,
+        95,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        364,
+        383,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ],
+    "b75f1ed93a4f2cea80a74080aedf410a6a3f7176df7e4b7f9642de6c7dfb3414": [
+      [
+        212,
+        239,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ]
+  },
+  "refused": {
+    "0a092f6aafdd826deaef2a6172bc1d6067a32f1ca0c853c9b0802a3219ef310b": [
+      [
+        558,
+        562,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
   "names": {
     "title": "Schéma de données structurées Schema.org",
+    "proper": true,
     "forms": [
+      "Schéma de données structurées Schema.org",
       "Schema.org",
       "schema.org",
       "vocabulaire Schema.org",
