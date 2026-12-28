@@ -1,0 +1,194 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-7e5b3bb4012e93e9fa1bbb05",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La mémoire virtuelle est une technique informatique de gestion de la mémoire. Les programmes y emploient des adresses dites virtuelles, que le processeur traduit en adresses physiques, c'est-à-dire en emplacements réels de la mémoire centrale. Le système d'exploitation tient à jour les tables qui guident cette traduction. Un programme n'a donc pas à savoir où ses données se trouvent réellement.\n\nCette séparation rend trois services principaux : elle cache aux applications les détails de la mémoire physique, elle permet de ne garder en mémoire centrale que les informations nécessaires, et elle offre un moyen de protéger les données des programmes ou de les partager de façon contrôlée. On réduit souvent la mémoire virtuelle à une extension de la mémoire centrale sur un disque. Ce n'est qu'un de ses usages.\n\nLe site de vulgarisation Techno-Science situe la mise au point du procédé dans les années 1960. L'ordinateur Atlas, décrit dans un article de 1962, l'appliquait en découpant la mémoire en pages.",
+  "leadRefs": [
+    "source-00aa1ad3515cff698a2d9abd",
+    "source-5d5a2eb2b52b369cd0aa2065"
+  ],
+  "policy": {
+    "attribution": "Mémoire virtuelle",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l'adresse virtuelle à l'adresse physique",
+      "refs": [
+        "source-5d5a2eb2b52b369cd0aa2065",
+        "source-00aa1ad3515cff698a2d9abd",
+        "source-4ae3b0e59b6bb34d53058a1c"
+      ],
+      "text": "Dans la forme la plus courante du procédé, la pagination, l'espace d'adressage d'un programme est divisé en blocs de même taille, les pages. La mémoire centrale est divisée de la même façon en cadres, qui peuvent chacun recevoir une page. Une table des pages indique dans quel cadre se trouve chaque page présente.\n\nUne adresse virtuelle comporte ainsi deux parties : le numéro de la page et le déplacement, c'est-à-dire la position à l'intérieur de cette page. Le site Techno-Science donne l'exemple d'une machine à adresses de 32 bits, capable de désigner 4 Gio de mémoire, avec des pages de 4 Kio. Les 12 bits de poids faible y expriment le déplacement et les 20 bits de poids fort le numéro de page. La traduction remplace le numéro de page par celui du cadre et conserve le déplacement.\n\nDes pages voisines pour le programme peuvent donc occuper des cadres dispersés dans la mémoire physique. La traduction a lieu à chaque accès à la mémoire. Elle est effectuée par un circuit du processeur, l'unité de gestion de la mémoire, ou MMU. Certains systèmes, comme de petits microcontrôleurs, en sont dépourvus.\n\nUne table unique décrivant tout l'espace d'adressage peut devenir très grande. La documentation du noyau Linux décrit une organisation en plusieurs niveaux : les premiers bits de l'adresse désignent une entrée de la table supérieure, qui conduit à une table du niveau suivant, et ainsi de suite jusqu'à la page. Un registre du processeur contient l'adresse de la table supérieure."
+    },
+    {
+      "heading": "Le chargement à la demande",
+      "refs": [
+        "source-040a36e3fc66cdc6d37bf208",
+        "source-4ae3b0e59b6bb34d53058a1c",
+        "source-5d5a2eb2b52b369cd0aa2065",
+        "source-00aa1ad3515cff698a2d9abd"
+      ],
+      "text": "Un programme peut s'exécuter alors qu'une partie seulement de ses pages se trouve en mémoire centrale. Les autres sont chargées lorsqu'il en a besoin : c'est la pagination à la demande. Elle autorise l'exécution de programmes plus grands que la mémoire centrale disponible.\n\nSi le programme vise une page absente, le matériel déclenche un défaut de page. Malgré son nom, cet événement n'est pas forcément une erreur : il interrompt le programme et donne la main au système d'exploitation. Celui-ci trouve un cadre libre, y place la page, au besoin depuis une mémoire de masse telle qu'un disque, puis met à jour la table. Le programme peut alors continuer.\n\nTous les accès à une nouvelle zone ne demandent pas de lecture sur disque. Sous Linux, la pile et le tas, deux zones de travail d'un programme, reposent sur une mémoire dite anonyme, qui ne correspond à aucun fichier. Le système se contente d'abord de définir les adresses autorisées. Une lecture y renvoie à une page spéciale remplie de zéros. Une page physique ordinaire n'est attribuée qu'au moment d'une écriture. La quantité de mémoire réservée par un programme peut ainsi dépasser celle qu'il occupe réellement."
+    },
+    {
+      "heading": "Libérer de la place en mémoire centrale",
+      "refs": [
+        "source-00aa1ad3515cff698a2d9abd",
+        "source-5d5a2eb2b52b369cd0aa2065",
+        "source-040a36e3fc66cdc6d37bf208",
+        "source-4ae3b0e59b6bb34d53058a1c",
+        "source-5e97a6b03446173ac11bf6ec"
+      ],
+      "text": "Quand les cadres libres viennent à manquer, le système doit choisir des pages à retirer. Le contenu d'une page peut être simplement abandonné s'il existe déjà ailleurs. Dans le cas contraire, il faut d'abord l'enregistrer. Les pages anonymes modifiées sont alors écrites dans une zone d'échange, ou swap, souvent située sur un disque.\n\nLe choix de la page à retirer revient à un algorithme de remplacement. L'objectif est d'épargner les pages en cours d'utilisation, qu'il faudrait sinon recharger aussitôt. Ajouter de la mémoire devrait en principe réduire le nombre de défauts de page. Techno-Science signale toutefois que la méthode du « premier entré, premier sorti » ne garantit pas ce résultat dans tous les cas.\n\nMieux vaut ne pas attendre la pénurie. Multics, un ancien système d'exploitation pour gros ordinateurs, commencé en 1965 et utilisé jusqu'en 2000, maintenait une réserve de blocs libres, c'est-à-dire de cadres disponibles. Il retirait des pages dès qu'elle passait sous un minimum fixé, pour éviter d'attendre lors d'un défaut de page. Linux suit un principe comparable, d'après sa documentation : sous un premier seuil de pages libres, un processus de fond commence à en récupérer. Si un second seuil est atteint, le programme qui demande de la mémoire doit attendre que suffisamment de pages soient récupérées. Lorsque cette récupération ne suffit plus, le noyau recourt à un mécanisme d'urgence, l'« OOM killer », qui sacrifie une partie de l'activité en cours pour préserver le reste du système."
+    },
+    {
+      "heading": "Isoler les programmes et partager les données",
+      "refs": [
+        "source-5d5a2eb2b52b369cd0aa2065",
+        "source-00aa1ad3515cff698a2d9abd",
+        "source-040a36e3fc66cdc6d37bf208",
+        "source-b40f4d5b476f54537d377496"
+      ],
+      "text": "La même adresse virtuelle peut désigner des emplacements physiques différents selon le programme qui l'emploie. À l'inverse, une même page physique peut apparaître dans plusieurs espaces d'adressage. Trois exemplaires d'un éditeur de texte peuvent ainsi partager une seule copie de leurs instructions tout en conservant des données distinctes.\n\nLe partage doit s'accompagner de droits d'accès. Dans Multics, le créateur d'un segment, c'est-à-dire d'un bloc de mémoire portant un nom, désignait les utilisateurs autorisés et leurs droits, par exemple la lecture, l'écriture ou l'exécution.\n\nCette isolation dépend aussi du matériel. L'attaque appelée Meltdown a visé l'espace d'adressage que les programmes partageaient avec le noyau, la partie centrale du système d'exploitation. Pour s'en protéger, Linux propose une séparation des tables de pages : pendant l'exécution d'un programme ordinaire, le processeur utilise une table qui ne contient que le minimum de données du noyau. La table complète est rétablie à chaque entrée dans le noyau. La documentation de Linux précise que cette protection a un coût."
+    },
+    {
+      "heading": "D'Atlas à Multics",
+      "refs": [
+        "source-5d5a2eb2b52b369cd0aa2065",
+        "source-4ae3b0e59b6bb34d53058a1c",
+        "source-040a36e3fc66cdc6d37bf208"
+      ],
+      "text": "Selon Techno-Science, le premier ordinateur doté d'une mémoire virtuelle paginée fut l'Atlas, décrit en 1962 dans un article de Kilburn. Sa mémoire centrale, faite de tores de ferrite, était complétée par un tambour magnétique plus lent d'accès. Une page conservée sur le tambour devait être copiée en mémoire centrale avant que le processeur puisse en lire les mots.\n\nUne page de cours de l'université d'Édimbourg détaille son fonctionnement. La mémoire centrale comptait 32 blocs, chacun associé à un registre qui indiquait la page présente. Tous les registres étaient comparés en même temps à l'adresse demandée. Pour choisir les pages à renvoyer sur le tambour, un programme relevait à intervalles réguliers celles qui avaient servi. Cette même page de cours y voit le premier algorithme de remplacement de pages.\n\nUne autre voie consistait à découper le programme en segments, des parties logiques, plutôt qu'en pages de taille fixe. L'ordinateur B5000 l'avait adoptée. Le Honeywell 645, utilisé par Multics, et l'IBM 360/67 combinaient les deux méthodes : les segments étaient eux-mêmes divisés en pages. Selon les concepteurs de Multics, il n'était alors plus nécessaire que les segments soient petits par rapport à la mémoire centrale, puisqu'il suffisait d'y placer la page utilisée.\n\nToujours selon le cours d'Édimbourg, la pagination d'Atlas a profondément influencé des machines ultérieures, parmi lesquelles le PDP-10 de DEC et la série System/370 d'IBM."
+    },
+    {
+      "heading": "Le prix de la traduction et des échanges",
+      "refs": [
+        "source-4ae3b0e59b6bb34d53058a1c",
+        "source-040a36e3fc66cdc6d37bf208",
+        "source-00aa1ad3515cff698a2d9abd",
+        "source-da41794d181c90bf7fd102ca"
+      ],
+      "text": "La mémoire virtuelle ne donne pas à un disque la rapidité de la mémoire centrale. Pour que l'ensemble soit efficace, les pages demandées doivent se trouver la plupart du temps en mémoire centrale. Le procédé tire parti de la localité, la tendance d'un programme à concentrer ses accès sur une partie de ses pages pendant un certain temps. Un programme dont les accès sont très dispersés en profite donc moins.\n\nLe manque de mémoire peut aussi avoir des effets bien plus graves. Lorsque les pages dont les programmes ont besoin au cours d'une même période dépassent nettement la mémoire centrale disponible, les défauts de page se multiplient. Des pages à peine retirées doivent parfois être relues peu après. Au-delà d'un point critique, le système passe plus de temps à traiter ces défauts qu'à exécuter les programmes. Ses performances se dégradent, voire s'effondrent : c'est l'écroulement, ou thrashing en anglais. La situation peut durer tant que des applications ne sont pas fermées ou que des programmes ne libèrent pas de mémoire.\n\nConsulter les tables prend également du temps. Les processeurs disposent pour cela d'un cache de traductions d'adresses, la TLB. L'usage de grandes pages réduit le nombre de traductions à y conserver. La documentation de Linux cite des pages de 2 Mo, et même de 1 Go, sur les processeurs x86, et leur attribue une amélioration des performances générales.\n\nEnfin, la mémoire physique se morcelle à mesure que les programmes prennent et rendent des pages. La traduction masque en grande partie ce désordre, puisqu'elle présente comme continues des pages dispersées. Certains usages exigent pourtant de grandes zones réellement continues, par exemple l'attribution d'une grande page ou les échanges directs de certains périphériques avec la mémoire. Linux peut alors déplacer des pages occupées afin de regrouper l'espace libre, une opération appelée compactage."
+    }
+  ],
+  "slug": "article-7e5b3bb4012e93e9fa1bbb05",
+  "sources": [
+    {
+      "edition": "web-83fb516bd5127981 · 2026-12-28 · c164adea074ff4c966d360432b5d5f597c096395b56f2b34734415db5200a30d",
+      "id": "source-00aa1ad3515cff698a2d9abd",
+      "locator": "https://kernel.org/doc/html/v6.1/admin-guide/mm/concepts.html",
+      "policy": {
+        "attribution": "Concepts overview — The Linux Kernel documentation · web-83fb516bd5127981 · 2026-12-28 · c164adea074ff4c966d360432b5d5f597c096395b56f2b34734415db5200a30d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Concepts overview — The Linux Kernel documentation · web-83fb516bd5127981 · 2026-12-28 · c164adea074ff4c966d360432b5d5f597c096395b56f2b34734415db5200a30d",
+      "url": ""
+    },
+    {
+      "edition": "web-246ba7569de3008c · 2026-12-28 · 3ddc39360c15baa3616f0af585082cc684ec24921f63fbee9ac2a9908d65ab20",
+      "id": "source-5d5a2eb2b52b369cd0aa2065",
+      "locator": "https://www.techno-science.net/fr/definitions/memoire-virtuelle",
+      "policy": {
+        "attribution": "Mémoire virtuelle · web-246ba7569de3008c · 2026-12-28 · 3ddc39360c15baa3616f0af585082cc684ec24921f63fbee9ac2a9908d65ab20",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mémoire virtuelle · web-246ba7569de3008c · 2026-12-28 · 3ddc39360c15baa3616f0af585082cc684ec24921f63fbee9ac2a9908d65ab20",
+      "url": ""
+    },
+    {
+      "edition": "web-e3100191d3013f57 · 2026-12-28 · b5efeb0fbf5ecb27bc66c9c2cd8e0ca9ac10ca25fc4acb0a796de31308cca736",
+      "id": "source-4ae3b0e59b6bb34d53058a1c",
+      "locator": "https://homepages.inf.ed.ac.uk/rni/comp-arch/Stores/atlas.html",
+      "policy": {
+        "attribution": "COMPUTER ARCHITECTURE · web-e3100191d3013f57 · 2026-12-28 · b5efeb0fbf5ecb27bc66c9c2cd8e0ca9ac10ca25fc4acb0a796de31308cca736",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "COMPUTER ARCHITECTURE · web-e3100191d3013f57 · 2026-12-28 · b5efeb0fbf5ecb27bc66c9c2cd8e0ca9ac10ca25fc4acb0a796de31308cca736",
+      "url": ""
+    },
+    {
+      "edition": "web-89668e48e32751af · 2026-12-28 · 8b1c3bb3ec41be23941a90bed46d2fd84e6a3ed3b81a0b50286f724ee6b4faa4",
+      "id": "source-040a36e3fc66cdc6d37bf208",
+      "locator": "https://multicians.org/multics-vm.html",
+      "policy": {
+        "attribution": "The Multics Virtual Memory: Concepts and Design · web-89668e48e32751af · 2026-12-28 · 8b1c3bb3ec41be23941a90bed46d2fd84e6a3ed3b81a0b50286f724ee6b4faa4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Multics Virtual Memory: Concepts and Design · web-89668e48e32751af · 2026-12-28 · 8b1c3bb3ec41be23941a90bed46d2fd84e6a3ed3b81a0b50286f724ee6b4faa4",
+      "url": ""
+    },
+    {
+      "edition": "web-c10563b899f62ee9 · 2026-12-28 · cc1754a054249be4ace37063fc651be9533ca515304ce84a11c8c89a88e6a024",
+      "id": "source-5e97a6b03446173ac11bf6ec",
+      "locator": "https://multicians.org/multics.html",
+      "policy": {
+        "attribution": "Multics · web-c10563b899f62ee9 · 2026-12-28 · cc1754a054249be4ace37063fc651be9533ca515304ce84a11c8c89a88e6a024",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Multics · web-c10563b899f62ee9 · 2026-12-28 · cc1754a054249be4ace37063fc651be9533ca515304ce84a11c8c89a88e6a024",
+      "url": ""
+    },
+    {
+      "edition": "web-88a3808792980b3b · 2026-12-28 · b29f974d061a1b0448d066dd73ae565042a46f8e3f9cf5276c0371e37e170c7a",
+      "id": "source-b40f4d5b476f54537d377496",
+      "locator": "https://kernel.org/doc/html/v5.10/x86/pti.html",
+      "policy": {
+        "attribution": "17. Page Table Isolation (PTI) — The Linux Kernel documentation · web-88a3808792980b3b · 2026-12-28 · b29f974d061a1b0448d066dd73ae565042a46f8e3f9cf5276c0371e37e170c7a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "17. Page Table Isolation (PTI) — The Linux Kernel documentation · web-88a3808792980b3b · 2026-12-28 · b29f974d061a1b0448d066dd73ae565042a46f8e3f9cf5276c0371e37e170c7a",
+      "url": ""
+    },
+    {
+      "edition": "web-70936f5303c1b78d · 2026-12-28 · db9daca798f01cd95ef3e88cb65354bb3f588f353b916aab94f0860a5c8da06b",
+      "id": "source-da41794d181c90bf7fd102ca",
+      "locator": "https://en.wikipedia.org/wiki/Thrashing_(computer_science)",
+      "policy": {
+        "attribution": "Thrashing (computer science) - Wikipedia · web-70936f5303c1b78d · 2026-12-28 · db9daca798f01cd95ef3e88cb65354bb3f588f353b916aab94f0860a5c8da06b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Thrashing (computer science) - Wikipedia · web-70936f5303c1b78d · 2026-12-28 · db9daca798f01cd95ef3e88cb65354bb3f588f353b916aab94f0860a5c8da06b",
+      "url": ""
+    }
+  ],
+  "title": "Mémoire virtuelle",
+  "type": "Article"
+}
