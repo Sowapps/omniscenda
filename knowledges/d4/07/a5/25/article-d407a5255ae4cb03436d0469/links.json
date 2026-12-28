@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Dépistage",
+    "proper": false,
     "forms": [
+      "Dépistage",
+      "dépistages",
       "dépistage médical",
       "dépistage sanitaire"
     ]
