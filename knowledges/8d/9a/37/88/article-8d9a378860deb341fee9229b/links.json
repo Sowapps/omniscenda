@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "65c126c9a3767df3550e95ce98119826dd118e00db3b47864f016838ca33b4e3": [
+      [
+        326,
+        331,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "0cd4673a0a754d01bde823958fb3dd86c1537cc9a4998f55e9fc4aa3c5fdf625": [
+      [
+        2558,
+        2570,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "0cd4673a0a754d01bde823958fb3dd86c1537cc9a4998f55e9fc4aa3c5fdf625": [
+      [
+        236,
+        247,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Argile",
+    "proper": false,
+    "forms": [
+      "Argile",
+      "argiles"
+    ]
+  }
+}
