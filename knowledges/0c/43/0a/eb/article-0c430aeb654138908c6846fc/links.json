@@ -1,12 +1,68 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c9ad3994fcf571084c7294eb57a8f71b8e29b0e5c6ee31ae335b634b1f9d3c52": [
+      [
+        145,
+        170,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        214,
+        238,
+        "article-c263166b8152062440fec7f7"
+      ],
+      [
+        675,
+        694,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ],
+    "323c2a79eb266e9520d5ca0566321a29369e98d8acd164306a940f13dc3cdb2c": [
+      [
+        237,
+        241,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ],
+    "3ea3cc0202667c297c33afa9a29fef694d58172ceee98ad5c8d8665aa470ae2b": [
+      [
+        487,
+        498,
+        "article-7d29ae059ab93809b8ed7f49"
+      ],
+      [
+        739,
+        765,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ],
+    "d7b6408ca5738582526cdfb6a2810da502ee062871708ead847db04269e90c5a": [
+      [
+        334,
+        340,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ]
+  },
+  "refused": {
+    "323c2a79eb266e9520d5ca0566321a29369e98d8acd164306a940f13dc3cdb2c": [
+      [
+        158,
+        162,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ]
+  },
   "names": {
     "title": "Appel de fonction par modèle de langage",
+    "proper": false,
     "forms": [
+      "Appel de fonction par modèle de langage",
+      "function calling",
+      "appel de fonction par un modèle de langage",
+      "appels de fonctions par modèle de langage",
       "appel de fonctions",
       "appel d'outils",
-      "function calling",
       "tool calling"
     ]
   }
