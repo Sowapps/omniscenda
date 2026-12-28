@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
-La pizza est un plat de la cuisine italienne : une pâte à pain étalée en disque ou en plaque, garnie le plus souvent de tomate et de fromage, puis cuite au four. Sa forme moderne, à pâte levée couverte de tomate et de [mozzarella](../../../../../45/35/78/06/article-4535780687a764594818cdaa/README.md), est associée à Naples, dans le sud de l’Italie. Des émigrés italiens l’ont fait connaître aux États-Unis, où elle est devenue très courante et a donné naissance à de nombreux styles régionaux. Elle figure aujourd’hui parmi les aliments les plus populaires du monde. On la mange au restaurant, dans la rue ou chez soi, fraîche ou surgelée. 〔1, 2, 3〕
+La pizza est un plat de la [cuisine italienne](../../../../../7e/45/fd/17/article-7e45fd172ef1f0af37d6e01b/README.md) : une pâte à pain étalée en disque ou en plaque, garnie le plus souvent de tomate et de fromage, puis cuite au four. Sa forme moderne, à pâte levée couverte de tomate et de [mozzarella](../../../../../45/35/78/06/article-4535780687a764594818cdaa/README.md), est associée à Naples, dans le sud de l’Italie. Des émigrés italiens l’ont fait connaître aux États-Unis, où elle est devenue très courante et a donné naissance à de nombreux styles régionaux. Elle figure aujourd’hui parmi les aliments les plus populaires du monde. On la mange au restaurant, dans la rue ou chez soi, fraîche ou surgelée. 〔1, 2, 3〕
 
 ## Une pâte levée et sa garniture
 

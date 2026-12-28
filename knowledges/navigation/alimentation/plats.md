@@ -9,6 +9,7 @@
 - [Hamburger](../../83/17/67/b9/article-831767b98b5315476f265197/README.md)
 - [Hamburger végétarien](../../1e/19/f2/68/article-1e19f268f483072326d78ee1/README.md)
 - [Histoire de la pizza](../../5e/c0/d7/e5/article-5ec0d7e53c8b7a72f65ccd5a/README.md)
+- [Histoire du hamburger](../../83/01/2d/7b/article-83012d7b933b906bba95df4d/README.md)
 - [Makizushi](../../9b/4a/ea/7b/article-9b4aea7b686d49b25e8d7c30/README.md)
 - [Nigirizushi](../../87/0d/70/94/article-870d7094e32f29dc5c0a271c/README.md)
 - [Pizza](../../32/c9/ab/2e/article-32c9ab2e43d0bb3770d732c7/README.md)

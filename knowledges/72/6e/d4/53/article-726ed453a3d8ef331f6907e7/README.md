@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Nutrition](../../../../../navigation/alimentation/nutrition.md)
 
-Le biscuit à la cuillère est un biscuit léger, plutôt sec, bombé et de forme allongée. Il se mange seul, mais il sert aussi souvent à construire des desserts, comme la charlotte, dont il peut former la paroi, ou le tiramisu italien. Il est proche du boudoir, qui en est une version plus sèche. 〔1, 2, 3, 4〕
+Le biscuit à la cuillère est un biscuit léger, plutôt sec, bombé et de forme allongée. Il se mange seul, mais il sert aussi souvent à construire des desserts, comme la charlotte, dont il peut former la paroi, ou le [tiramisu](../../../../../9d/d5/76/75/article-9dd57675362c31de61de2230/README.md) italien. Il est proche du boudoir, qui en est une version plus sèche. 〔1, 2, 3, 4〕
 
 ## Forme, pâte et cuisson
 
@@ -10,7 +10,7 @@ L'Office québécois de la langue française, dans une fiche terminologique, ret
 
 ## Noms et parenté avec le boudoir
 
-On écrit aussi « biscuit à la cuiller », « biscuit cuillère » ou « biscuit cuiller ». Au Québec, l'expression « doigt de dame » est admise. Elle est calquée sur l'anglais ladyfinger et évoque la forme caractéristique du biscuit. Le français distingue le biscuit à la cuillère du boudoir, alors que les termes anglais s'emploient en général indifféremment pour les deux. L'écart est léger : le boudoir est plus sec. Cette nuance n'est pas toujours respectée en français. À propos de la charlotte, l'article de Gault&amp;Millau passe d'un mot à l'autre dans le même paragraphe. 〔1, 2〕
+On écrit aussi « biscuit à la cuiller », « biscuit cuillère » ou « biscuit cuiller ». Au Québec, l'expression « doigt de dame » est admise. Elle est calquée sur l'anglais ladyfinger et évoque la forme caractéristique du biscuit. Le [français](../../../../../21/37/91/58/article-21379158fd4b927223a49c24/README.md) distingue le biscuit à la cuillère du boudoir, alors que les termes anglais s'emploient en général indifféremment pour les deux. L'écart est léger : le boudoir est plus sec. Cette nuance n'est pas toujours respectée en français. À propos de la charlotte, l'article de Gault&amp;Millau passe d'un mot à l'autre dans le même paragraphe. 〔1, 2〕
 
 ## Origines et place dans la charlotte
 

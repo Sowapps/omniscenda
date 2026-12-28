@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
-Le calzone est un plat de la cuisine italienne, originaire de Naples. C’est un disque de [pâte à pizza](../../../../../9a/c1/43/fd/article-9ac143fdaf62a0ad6f37634a/README.md) ou à pain que l’on garnit, que l’on replie en deux et dont on soude les bords, de sorte que la garniture cuit enfermée dans la pâte. La version napolitaine au four renferme notamment de la ricotta et de la [mozzarella](../../../../../45/35/78/06/article-4535780687a764594818cdaa/README.md). Les dictionnaires italiens admettent aussi une cuisson en friture, mais en Campanie, la région de Naples, le chausson frit porte plutôt le nom de pizza fritta, « pizza frite ». 〔1, 2, 3, 4〕
+Le calzone est un plat de la [cuisine italienne](../../../../../7e/45/fd/17/article-7e45fd172ef1f0af37d6e01b/README.md), originaire de Naples. C’est un disque de [pâte à pizza](../../../../../9a/c1/43/fd/article-9ac143fdaf62a0ad6f37634a/README.md) ou à pain que l’on garnit, que l’on replie en deux et dont on soude les bords, de sorte que la garniture cuit enfermée dans la pâte. La version napolitaine au four renferme notamment de la ricotta et de la [mozzarella](../../../../../45/35/78/06/article-4535780687a764594818cdaa/README.md). Les dictionnaires italiens admettent aussi une cuisson en friture, mais en Campanie, la région de Naples, le chausson frit porte plutôt le nom de pizza fritta, « pizza frite ». 〔1, 2, 3, 4〕
 
 ## Forme et taille
 

@@ -14,7 +14,7 @@ Un élément de texte peut réunir plusieurs caractères codés. Ainsi, Unicode 
 
 ## Origine et évolution
 
-Avant Unicode, des systèmes de codage différents pouvaient attribuer le même nombre à des caractères différents ou, à l’inverse, donner des nombres différents à un même caractère. Un texte risquait donc d’être altéré lorsqu’il passait d’un système à un autre. Le Consortium Unicode, organisme à but non lucratif, développe et fait évoluer le standard. Chaque version comprend une spécification de base, des tables de caractères, des annexes et une base de données. 〔3, 2〕
+Avant Unicode, des systèmes de codage différents pouvaient attribuer le même nombre à des caractères différents ou, à l’inverse, donner des nombres différents à un même caractère. Un texte risquait donc d’être altéré lorsqu’il passait d’un système à un autre. Le [Consortium Unicode](../../../../../3a/26/92/2d/article-3a26922d23abf5b9bfd3e306/README.md), organisme à but non lucratif, développe et fait évoluer le standard. Chaque version comprend une spécification de base, des tables de caractères, des annexes et une base de données. 〔3, 2〕
 
 ## Encodage informatique
 
