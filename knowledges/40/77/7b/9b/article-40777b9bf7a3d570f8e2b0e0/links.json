@@ -1,11 +1,24 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "091f103bdd925e16410530c351d521ef326108ea56f96526345ff84d84e596ff": [
+      [
+        1325,
+        1337,
+        "article-c82c1bfcfc57899acf0aa886"
+      ]
+    ]
+  },
   "names": {
     "title": "Baleine bleue",
+    "proper": false,
     "forms": [
-      "rorqual bleu",
-      "Balaenoptera musculus"
+      "Baleine bleue",
+      "Baleines bleues",
+      "Rorqual bleu",
+      "Rorquals bleus",
+      "Balaenoptera musculus",
+      "rorqual bleu"
     ]
   }
 }
