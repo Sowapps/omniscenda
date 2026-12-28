@@ -1,6 +1,51 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3cb9cc9860c3b83148e4ee3cfb57da87915cc061a1e9545fcbb244228c42d0ef": [
+      [
+        805,
+        816,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "192b7f720071b1cb43b851e1a90ff923c585b64952852959c2d343430c78b49e": [
+      [
+        190,
+        204,
+        "article-487d8733af44692245f15270"
+      ],
+      [
+        211,
+        222,
+        "article-89501becea06330fd9206e8b"
+      ],
+      [
+        330,
+        338,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        629,
+        635,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "28138988234bbab8dd4636954807d15960b2b8d2bfe49d75f7afc864fee5a71b": [
+      [
+        1890,
+        1899,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "90cf48347a4d40d0c1f5f7d0a2f49b4d9132f1a95a06c1708a90d29147c8c330": [
+      [
+        588,
+        593,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Ginkgo biloba",
     "proper": false,
