@@ -1,0 +1,64 @@
+{
+  "texts": {
+    "68cba762e6f66106da6645e241a24b9e904d3552051067094a838279a3423df5": [
+      [
+        225,
+        235,
+        "article-4535780687a764594818cdaa"
+      ]
+    ],
+    "7cdf7cf5ea9803c3db790bf4bcf0154a897c29ab5f4dba2be861244477fd3095": [
+      [
+        15,
+        32,
+        "article-c6e8fdd8150aca97830e5322"
+      ],
+      [
+        119,
+        129,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        507,
+        521,
+        "article-9ac143fdaf62a0ad6f37634a"
+      ],
+      [
+        983,
+        993,
+        "article-5defb93ffb7bd8e7f85f62fb"
+      ]
+    ]
+  },
+  "refused": {
+    "68cba762e6f66106da6645e241a24b9e904d3552051067094a838279a3423df5": [
+      [
+        27,
+        34,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "280ca79976bae618a9de1a51f0c9e7619534b8d62d78d500f3e2e1c8c6b12490": [
+      [
+        418,
+        425,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "3f7c2b47295fb9be5954cefbdbebdf20a745628baa7a4a9a51f98b960370e487": [
+      [
+        1294,
+        1303,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Pizza",
+    "proper": false,
+    "forms": [
+      "Pizza",
+      "Pizzas"
+    ]
+  }
+}
