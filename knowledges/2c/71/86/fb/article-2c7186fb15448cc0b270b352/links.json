@@ -20,7 +20,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "449f600c61d49de3104cb85c2d9d5c1ffc3d8ddf65d013f207a4150c5bb004f9": [
+      [
+        32,
+        39,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Base de données relationnelle",
     "proper": false,
