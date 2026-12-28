@@ -40,7 +40,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b125d2953739aa02fe70541959ef5d0537c2bfb0e513adcecaca13a96969248c": [
+      [
+        125,
+        129,
+        "article-f3928f32f18cff6fed5315be"
+      ]
+    ]
+  },
   "names": {
     "title": "Carte mère",
     "proper": false,
