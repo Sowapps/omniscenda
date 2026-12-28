@@ -1,6 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a06b53a1a78c57b652cf1070b5f6264c34b101ec359cb783d0dc9a19918aedce": [
+      [
+        111,
+        128,
+        "article-6d3ff87452114735aa14de97"
+      ],
+      [
+        666,
+        673,
+        "article-d0d77bdbdcc2cc77352c1435"
+      ]
+    ],
+    "0e006a792480f7ae83dbc81e643a4837e94e12748961d9382ac5d1506bc0decc": [
+      [
+        241,
+        267,
+        "article-02fe48f55bdde519bd28d4ff"
+      ]
+    ],
+    "c4df298b4b538c88c165bb82e566287d7e2fc0d7aa907ddf824093c824a133ee": [
+      [
+        588,
+        599,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "8cacf8a008673bd78869baf8c11bf81063724bca5937967903f946f712d843f3": [
+      [
+        39,
+        45,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "88736606c60f12c380a65dda5acf8dced936870e8f53ae4ce25a898688a6cecb": [
+      [
+        889,
+        901,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Prairie tempérée",
     "proper": false,
