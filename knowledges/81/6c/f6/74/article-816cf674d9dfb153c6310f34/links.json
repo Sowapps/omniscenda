@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "bedab317b89735ceaea1262c04026bbcbc4024dce84e5b029428519767a1de4b": [
+      [
+        649,
+        658,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "c4b8b1ad8c122821c8fc037a156457ff473e06c26ddce714f806fd6b318e9073": [
+      [
+        230,
+        237,
+        "article-d321e9d23d6cba642cc77aba"
+      ]
+    ],
+    "b0aabcf6edc02a5148aec3da7be271c75cac710e7a4cee1c64ccd41d3d8e520a": [
+      [
+        389,
+        396,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
+  "refused": {
+    "d3e2db27b5ab6fc9611ab6d5f79518f4b836dccf987228bf345c7f89ba539fa3": [
+      [
+        305,
+        316,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "f22a6f0fe21b5c0ea98db6d0e9a39a479f2ca51104b828ea5faa489295a9978f": [
+      [
+        1491,
+        1502,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Garrigue",
+    "proper": false,
+    "forms": [
+      "Garrigue",
+      "garrigues"
+    ]
+  }
+}
