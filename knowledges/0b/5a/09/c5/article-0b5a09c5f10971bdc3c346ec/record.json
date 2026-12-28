@@ -1,0 +1,189 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0b5a09c5f10971bdc3c346ec",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'histoire de l'anesthésie retrace l'invention et l'évolution des techniques qui suppriment la douleur pendant une opération. L'anesthésie générale rend le patient inconscient, alors que l'anesthésie locale insensibilise une partie du corps. Des breuvages à base de plantes ont été employés bien avant l'époque moderne. Le récit le plus courant retient pourtant une date, le 16 octobre 1846, jour d'une démonstration publique de l'éther dans un hôpital de Boston. La technique gagna l'Europe avant la fin de l'année. Le chloroforme, les anesthésiques locaux, les relaxants musculaires puis la surveillance électronique ont ensuite transformé la pratique. L'attribution de la découverte fut âprement disputée, car plusieurs personnes avaient utilisé des gaz ou des vapeurs contre la douleur avant cette démonstration.",
+  "leadRefs": [
+    "source-7d1006be8daf749219883b1a",
+    "source-2153362a31bca4523c963df8",
+    "source-65b2501a35c82cef639b7980",
+    "source-b6f5db76331d35f8cb64dfb1"
+  ],
+  "policy": {
+    "attribution": "Anesthésie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Opérer avant l'anesthésie moderne",
+      "refs": [
+        "source-7d1006be8daf749219883b1a",
+        "source-65b2501a35c82cef639b7980",
+        "source-2153362a31bca4523c963df8"
+      ],
+      "text": "Avant l'éther, la chirurgie était un dernier recours. Selon le récit historique de la Fédération mondiale des sociétés d'anesthésistes (WFSA), les chirurgiens se limitaient pour l'essentiel aux interventions de surface, aux amputations, aux cancers ulcérés et à l'extraction des calculs de la vessie. L'intérieur de l'abdomen, du thorax et du crâne leur était presque interdit. La plupart des patients étaient maintenus de force ou attachés, et la rapidité du geste comptait avant tout.\n\nOn cherchait déjà à atténuer cette souffrance. Des médecins donnaient des plantes, des opiacés ou de l'alcool fort, et certains saignaient le patient jusqu'à l'évanouissement. Aucun de ces moyens ne venait vraiment à bout de la douleur opératoire, d'après le Science History Institute, un institut américain d'histoire des sciences. Des manuscrits médiévaux de plusieurs régions du monde décrivent aussi des boissons à base de plantes destinées à permettre une opération sans douleur. La WFSA juge très probable que la dose efficace était proche de la dose toxique, et l'on ignore si toutes les recettes agissaient aussi bien.\n\nLa douleur avait par ailleurs une place dans les idées médicales. Selon le Club de l'histoire de l'anesthésie et de la réanimation (CHAR), une association française, elle passait en Europe pour nécessaire à la guérison jusqu'au milieu du XIXe siècle. En 1839, le chirurgien parisien Alfred Velpeau tenait encore pour chimérique l'idée d'opérer sans douleur."
+    },
+    {
+      "heading": "Le précédent japonais",
+      "refs": [
+        "source-7d1006be8daf749219883b1a"
+      ],
+      "text": "Faire commencer l'anesthésie dans les années 1840 revient à oublier le Japon. D'après les historiens japonais dont la WFSA résume les travaux, le chirurgien Seishu Hanaoka mit au point une préparation à boire environ quarante ans avant les premiers usages de l'éther et du protoxyde d'azote. Il consacra des décennies à ce mélange d'alcaloïdes, des substances actives tirées ici de six plantes. La préparation provoquait une anesthésie assez profonde pour des opérations importantes, et le patient se réveillait ensuite.\n\nLa méthode était reproductible et fut enseignée dans tout le Japon, alors isolé du reste du monde. Elle fut abandonnée à l'arrivée des techniques occidentales, vers la fin des années 1840 et le début des années 1850.\n\nD'autres traditions restent peu connues. La WFSA souligne que des textes chinois, indiens et arabes ont souvent été étudiés dans leur seule aire culturelle. Elle avertit aussi que son propre récit est écrit depuis un pays riche."
+    },
+    {
+      "heading": "Des gaz de laboratoire aux premiers essais",
+      "refs": [
+        "source-2cffada6bf6d3bcb33d25f79",
+        "source-65b2501a35c82cef639b7980",
+        "source-2153362a31bca4523c963df8"
+      ],
+      "text": "L'anesthésie par inhalation doit beaucoup à l'étude des gaz. À la fin du XVIIIe siècle et au début du XIXe, le jeune chimiste anglais Humphry Davy étudia le protoxyde d'azote, qu'il surnomma gaz hilarant. Il observa que des animaux perdaient conscience puis se rétablissaient à l'air libre, et nota sur lui-même que le gaz calmait une douleur dentaire. Il suggéra de l'utiliser dans des opérations sans grande perte de sang. Cette idée resta sans suite immédiate. Dans les années 1820, le praticien anglais Henry Hickman opéra des animaux après leur avoir fait inhaler du gaz carbonique ou du protoxyde d'azote, mais son appel aux médecins semble avoir été ignoré.\n\nLe protoxyde d'azote et l'éther servaient aussi à s'amuser, lors de spectacles et de fêtes. C'est dans ce milieu que des Américains remarquèrent leur effet sur la douleur. Le 30 mars 1842, en Géorgie, le médecin Crawford Long retira sous éther une tumeur du cou à un ami. Il recommença plusieurs fois, mais ne publia ses résultats que plus tard.\n\nEn décembre 1844, à Hartford, le dentiste Horace Wells vit un homme se blesser sous l'effet du protoxyde d'azote sans rien sentir. Il se fit alors arracher une dent après avoir inhalé ce gaz. Sa démonstration à l'hôpital général du Massachusetts, à Boston, en janvier 1845, tourna mal : le patient bougea et gémit. L'homme affirma ensuite n'avoir pas eu mal, mais l'assistance ne fut pas convaincue."
+    },
+    {
+      "heading": "La démonstration de Boston et sa diffusion",
+      "refs": [
+        "source-2cffada6bf6d3bcb33d25f79",
+        "source-65b2501a35c82cef639b7980",
+        "source-2153362a31bca4523c963df8",
+        "source-7d1006be8daf749219883b1a"
+      ],
+      "text": "William Morton, dentiste et ancien associé de Wells, choisit l'éther, un liquide volatil et inflammable. Son ancien professeur Charles Jackson l'avait orienté vers une pharmacie dont le produit agissait de façon constante. Le 30 septembre 1846, Morton arracha une dent à un patient sous éther. Le 16 octobre, à l'hôpital général du Massachusetts, il fit inhaler de l'éther à Edward Gilbert Abbott, à qui le chirurgien John Collins Warren retira une tumeur située sous la mâchoire. Le patient ne cria pas. À son réveil, il déclara n'avoir rien senti selon un récit, ou seulement une sorte de grattement selon un autre.\n\nMorton masqua l'odeur de l'éther avec de l'essence d'orange et le nomma « Letheon », dans l'espoir d'obtenir un brevet. Les médecins reconnurent vite le produit, dont l'usage se répandit.\n\nLa nouvelle atteignit l'Angleterre par bateau à la mi-décembre. Le 19 décembre 1846, une dent fut extraite sous éther à Londres. Deux jours plus tard, le chirurgien Robert Liston y amputa une jambe sous éther. En France, un premier essai, le 15 décembre 1846 auprès du chirurgien Jobert de Lamballe, échoua. Son confrère Malgaigne reprit la technique et publia ses premiers cas le 12 janvier 1847. Selon le CHAR, les académies parisiennes reçurent 76 communications sur le sujet en six mois.\n\nLa paternité de la découverte opposa Jackson, Morton et Wells. En 1850, l'Institut de France attribua un prix Montyon à la fois à Jackson, pour ses observations sur l'éther, et à Morton, pour avoir introduit la méthode en chirurgie. Ni Long ni Wells ne partagèrent ce prix."
+    },
+    {
+      "heading": "Le chloroforme, rival dangereux de l'éther",
+      "refs": [
+        "source-2cffada6bf6d3bcb33d25f79",
+        "source-2153362a31bca4523c963df8",
+        "source-65b2501a35c82cef639b7980"
+      ],
+      "text": "L'éther irritait et pouvait s'enflammer, un risque réel à la lueur des bougies. James Young Simpson, professeur d'obstétrique à Édimbourg, chercha donc un autre produit pour soulager les douleurs de l'accouchement. Il essaya diverses substances sur lui-même et ses collègues, puis retint le chloroforme. Le physiologiste français Flourens avait déjà montré que ce produit faisait perdre conscience à des animaux. Le CHAR date du 4 novembre 1847 la première anesthésie au chloroforme de Simpson. Le chloroforme fut presque aussitôt employé lors d'accouchements et devint le concurrent de l'éther.\n\nIl était facile à utiliser, mais un surdosage pouvait tuer. Le Science History Institute le considère comme peut-être le plus dangereux des trois premiers grands anesthésiques inhalés, avec l'éther et le protoxyde d'azote. Ces produits, alors vendus librement, furent aussi détournés comme drogues. Wells lui-même devint dépendant de l'éther et du chloroforme.\n\nLe protoxyde d'azote, d'abord éclipsé par l'éther, trouva vraiment sa place en 1868, lorsqu'il fut disponible comprimé en bouteilles. Des trois, c'est le seul qui soit resté d'usage courant, toujours selon cet institut."
+    },
+    {
+      "heading": "La cocaïne et l'anesthésie locale",
+      "refs": [
+        "source-bf35a2c12378714f554cc167",
+        "source-7d1006be8daf749219883b1a"
+      ],
+      "text": "L'anesthésie locale est née de la cocaïne, extraite des feuilles de coca. Une synthèse historique publiée en 2011 dans Anesthesiology and Pain Medicine en suit les étapes. Le chimiste Albert Niemann isola la substance en 1860 et remarqua qu'elle engourdissait la langue. Cette observation resta longtemps sans application médicale.\n\nLe tournant vint en 1884. Le médecin Carl Koller étudia l'effet de la cocaïne sur l'œil, notamment pour l'opération de la cataracte, et présenta ses résultats à Vienne le 25 octobre. William Halsted est généralement cité comme le premier à avoir utilisé la cocaïne pour un bloc nerveux, qui insensibilise le territoire d'un nerf. Le rôle antérieur de Vassily von Anrep a été évoqué, mais les preuves manquent.\n\nL'anesthésie rachidienne, qui agit au niveau de la colonne vertébrale, a elle aussi plusieurs pionniers. La synthèse de 2011 attribue la première, en 1885, au neurologue américain James Corning. August Bier l'employa avec succès en 1898, après la mise au point de la ponction lombaire en 1891, et décrivit l'année suivante six opérations orthopédiques. Selon la WFSA, les anesthésies rachidienne et péridurale permirent d'opérer un abdomen relâché sans l'anesthésie très profonde qu'exigeaient l'éther et le chloroforme.\n\nLa cocaïne avait cependant un prix. Dans les années 1890, des doses inadaptées provoquèrent des intoxications parfois mortelles. Des anesthésiques locaux moins toxiques apparurent au début du XXe siècle."
+    },
+    {
+      "heading": "Relaxants musculaires et nouveaux produits",
+      "refs": [
+        "source-7d1006be8daf749219883b1a",
+        "source-65b2501a35c82cef639b7980"
+      ],
+      "text": "Les années 1940 apportèrent les relaxants musculaires. Le premier fut le curare, un poison sud-américain. Harold Griffith l'introduisit en anesthésie à Montréal, et le professeur Gray l'employa à Liverpool en 1946. Ces produits relâchent les muscles et s'ajoutent aux anesthésiques, sans les remplacer.\n\nAu milieu des années 1950 arriva l'halothane, un anesthésique inhalé que la WFSA qualifie de révolutionnaire et de beaucoup plus simple d'emploi. Les produits injectés dans les veines, les anesthésiques inhalés, les anesthésiques locaux et les relaxants ont ensuite été perfectionnés pour être plus puissants et moins toxiques.\n\nLa pratique a progressé plus vite que la théorie. Le Science History Institute souligne que le mode d'action exact des anesthésiques dans le corps demeure en grande partie mystérieux."
+    },
+    {
+      "heading": "La sécurité devient une norme",
+      "refs": [
+        "source-b6f5db76331d35f8cb64dfb1"
+      ],
+      "text": "Dans les années 1980, la prévention des accidents fit l'objet de règles communes aux États-Unis. En octobre 1986, la Société américaine des anesthésistes (ASA) adopta des normes de surveillance du patient pendant l'anesthésie. Un article publié en 2020 par la Fondation américaine pour la sécurité des patients en anesthésie (APSF) en retrace l'origine. Il explique que le but était de donner l'alerte le plus tôt possible, avant que le patient ne subisse un dommage.\n\nDeux techniques électroniques alors nouvelles y contribuèrent. L'oxymétrie de pouls évalue l'oxygénation du sang, et la capnographie suit le gaz carbonique expiré. En 1986, les normes américaines les encourageaient seulement. L'oxymétrie continue y devint obligatoire lors de la révision de 1989, et la capnographie dans les années suivantes.\n\nLeur effet a surtout été évalué après coup. L'article de l'APSF cite une analyse de 1989 portant sur 1 001 000 patients des hôpitaux de Harvard, classés aux deux premiers niveaux de l'échelle d'état de santé de l'ASA. Elle suggère que la grande majorité des accidents avec dommage survenus avant ces mesures auraient pu être évités par une telle surveillance. Un bilan ultérieur, également cité, constate que les accidents catastrophiques y ont été divisés par plus de cinq. Ce lien ne repose pas sur un essai comparatif avec tirage au sort, car priver un groupe de surveillance aurait été contraire à l'éthique. Ces résultats américains ne permettent pas de mesurer l'évolution de la mortalité liée à l'anesthésie dans le monde."
+    }
+  ],
+  "slug": "article-0b5a09c5f10971bdc3c346ec",
+  "sources": [
+    {
+      "edition": "web-dbf0c1d4a29567fc · 2026-12-28 · 64a52cdfad41661815b82deffc8248aba51589c1d6fad54b1dea84c1ccea3d4e",
+      "id": "source-7d1006be8daf749219883b1a",
+      "locator": "https://wfsahq.org/about/history/history-of-anaesthesia/",
+      "policy": {
+        "attribution": "History of Anaesthesia - WFSA · web-dbf0c1d4a29567fc · 2026-12-28 · 64a52cdfad41661815b82deffc8248aba51589c1d6fad54b1dea84c1ccea3d4e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Anaesthesia - WFSA · web-dbf0c1d4a29567fc · 2026-12-28 · 64a52cdfad41661815b82deffc8248aba51589c1d6fad54b1dea84c1ccea3d4e",
+      "url": ""
+    },
+    {
+      "edition": "web-8b0d758be858ff07 · 2026-12-28 · f1c4948c8c31cd218d5b9c5fcf790c05f316497ae6cbf3d23ddb2707b4c12a80",
+      "id": "source-2153362a31bca4523c963df8",
+      "locator": "https://www.char-fr.net/Display-2.html",
+      "policy": {
+        "attribution": "Display_2 - CHAR · web-8b0d758be858ff07 · 2026-12-28 · f1c4948c8c31cd218d5b9c5fcf790c05f316497ae6cbf3d23ddb2707b4c12a80",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Display_2 - CHAR · web-8b0d758be858ff07 · 2026-12-28 · f1c4948c8c31cd218d5b9c5fcf790c05f316497ae6cbf3d23ddb2707b4c12a80",
+      "url": ""
+    },
+    {
+      "edition": "web-71ec30ad004cc0b4 · 2026-12-28 · e494eaf8fcb17ebe67f2c93c85942adb81fd3607e58e5b8d6eb0cc346d29cd5b",
+      "id": "source-65b2501a35c82cef639b7980",
+      "locator": "https://www.sciencehistory.org/stories/magazine/painless-dreams/",
+      "policy": {
+        "attribution": "Painless Dreams | Science History Institute · web-71ec30ad004cc0b4 · 2026-12-28 · e494eaf8fcb17ebe67f2c93c85942adb81fd3607e58e5b8d6eb0cc346d29cd5b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Painless Dreams | Science History Institute · web-71ec30ad004cc0b4 · 2026-12-28 · e494eaf8fcb17ebe67f2c93c85942adb81fd3607e58e5b8d6eb0cc346d29cd5b",
+      "url": ""
+    },
+    {
+      "edition": "web-18f8f91cebfd46bb · 2026-12-28 · f891bccd991dd08a269f10369b3833dedadcc42eb42e969cfeb0b23970b88925",
+      "id": "source-b6f5db76331d35f8cb64dfb1",
+      "locator": "https://www.apsf.org/article/asa-1986-monitoring-standards-launched-new-era-of-care-improved-patient-safety/",
+      "policy": {
+        "attribution": "ASA 1986 Monitoring Standards Launched New Era of Care, Improved Patient Safety - Anesthesia Patient Safety Foundation · web-18f8f91cebfd46bb · 2026-12-28 · f891bccd991dd08a269f10369b3833dedadcc42eb42e969cfeb0b23970b88925",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ASA 1986 Monitoring Standards Launched New Era of Care, Improved Patient Safety - Anesthesia Patient Safety Foundation · web-18f8f91cebfd46bb · 2026-12-28 · f891bccd991dd08a269f10369b3833dedadcc42eb42e969cfeb0b23970b88925",
+      "url": ""
+    },
+    {
+      "edition": "web-6fe73d4d5abd0c1d · 2026-12-28 · d53ae3a5f6b69ce9cbe9b27a82cb17627d7639be1c313ba15330961e9d59d560",
+      "id": "source-2cffada6bf6d3bcb33d25f79",
+      "locator": "https://books.openedition.org/obp/1988",
+      "policy": {
+        "attribution": "Animals and Medicine - 15. Early Animal Experiments in Anaesthesia - Open Book Publishers · web-6fe73d4d5abd0c1d · 2026-12-28 · d53ae3a5f6b69ce9cbe9b27a82cb17627d7639be1c313ba15330961e9d59d560",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Animals and Medicine - 15. Early Animal Experiments in Anaesthesia - Open Book Publishers · web-6fe73d4d5abd0c1d · 2026-12-28 · d53ae3a5f6b69ce9cbe9b27a82cb17627d7639be1c313ba15330961e9d59d560",
+      "url": ""
+    },
+    {
+      "edition": "PMC4335732 · 2026-12-28 · 75b2d11b6297e70369547be98189ad772342ead45104a9ef496007f37439a2f7",
+      "id": "source-bf35a2c12378714f554cc167",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4335732.1/PMC4335732.1.xml",
+      "policy": {
+        "attribution": "Cocaine: What is the Crack? A Brief History of the Use of Cocaine as an Anesthetic · PMC4335732 · 2026-12-28 · 75b2d11b6297e70369547be98189ad772342ead45104a9ef496007f37439a2f7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cocaine: What is the Crack? A Brief History of the Use of Cocaine as an Anesthetic · PMC4335732 · 2026-12-28 · 75b2d11b6297e70369547be98189ad772342ead45104a9ef496007f37439a2f7",
+      "url": ""
+    }
+  ],
+  "title": "Anesthésie",
+  "type": "Article"
+}
