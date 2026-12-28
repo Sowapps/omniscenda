@@ -1,6 +1,62 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "5f5e6fc22d697aeb4b92cd6e19542290b2edd72456ab7d035014fcaa6347f31e": [
+      [
+        611,
+        617,
+        "article-813b424bd0ff951bab69cd84"
+      ]
+    ],
+    "5b0d89046cad40b42f2d9302ae66105467ef3967a924a3ad5859db54f461efb5": [
+      [
+        650,
+        657,
+        "article-37032e6815b21787981d3750"
+      ],
+      [
+        669,
+        682,
+        "article-a1d24c82bcd3f58e240c632f"
+      ]
+    ],
+    "2b8c7e3966c726659427cec40210e8f76711b1e4e86e8f0b85dc18333ec340f4": [
+      [
+        1096,
+        1103,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "08c76102e1a3b099bdedb4a93f28f93b8e781b3b18408084bff367a5ac010391": [
+      [
+        880,
+        891,
+        "article-870d7094e32f29dc5c0a271c"
+      ]
+    ],
+    "7128ef319701ba58e182bd8af044500f5ad72ce93e20ec8f673029a5c034f5c2": [
+      [
+        800,
+        810,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "49bd7606e4ee0b5c7c8adfff3aa8142089fe669e59f770db4bb9cc9abb2dd7e8": [
+      [
+        659,
+        682,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {
+    "5f5e6fc22d697aeb4b92cd6e19542290b2edd72456ab7d035014fcaa6347f31e": [
+      [
+        571,
+        578,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
   "names": {
     "title": "Cuisine japonaise",
     "proper": false,
