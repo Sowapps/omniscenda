@@ -1,9 +1,73 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "d5928ff984944a160db11a405197fff3642723d0e058a5fc61ffb3ef873a0a7c": [
+      [
+        67,
+        92,
+        "article-ea0efb8d62200fbc5ce73187"
+      ],
+      [
+        155,
+        165,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "b8147c407218b15c8d54dbd8d16ad46ee9a20f94978cf12483fb4978fa0ea856": [
+      [
+        284,
+        291,
+        "article-50747075d67578d24e74ec08"
+      ],
+      [
+        427,
+        445,
+        "article-a2c238e3ca62ce04e6c7f3ef"
+      ]
+    ],
+    "4e15c0521b0a2fbf769a2b7233631643ceed677987d47a8ad44c1f6596ef927b": [
+      [
+        61,
+        72,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
+  "refused": {
+    "b8147c407218b15c8d54dbd8d16ad46ee9a20f94978cf12483fb4978fa0ea856": [
+      [
+        573,
+        577,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "1dcd9566feb579c0ada6327e4c55e44cd3141db794a07beebdbd87eb53a2e2b1": [
+      [
+        227,
+        231,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "91936f5380ab57dec408f25dbecaa254aa972dbbc84b010ec2daddd67d078ee1": [
+      [
+        96,
+        100,
+        "article-760fb3938308e95e5fd19d3d"
+      ]
+    ],
+    "692a784e2d16a27a8689affd8ea935b0871c4da0766d4abacadeae84edc5b27c": [
+      [
+        413,
+        430,
+        "article-8a4a8eb14dfd87304df27e84"
+      ]
+    ]
+  },
   "names": {
     "title": "Ordonnanceur",
+    "proper": false,
     "forms": [
+      "Ordonnanceur",
+      "ordonnanceurs",
       "ordonnanceur de processus",
       "ordonnanceur de tâches",
       "scheduler"
