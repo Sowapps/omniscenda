@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Technique du génie climatique et de l'hygiène de l'habitat qui consiste à renouveler l'air intérieur des bâtiments, naturellement ou mécaniquement, pour en évacuer humidité et polluants.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/prevention",
+  "alias": "ventilation-des-batiments",
+  "filename": "article-8bee4dc5a8b74dea09ab6395.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "168855fd4a9042761cdf905f69f3bfa71ee3518799ad770e985c44e24b9671a2",
+    "layout.json": "bca7a3581f5fb584917f4e9fc350c32e34baa2f4a1ff4cf5c3a0fda13d1fdce4",
+    "links.json": "5ef897a80d9d1f3daf983883cf47d09407aa016aaa062be1d9be9babdb4ad92f",
+    "record.json": "d2fb5b229c9be42f6ac5fd5fbf918be90d11fb0528dae6c66444df9d9bf3c739"
+  }
+}
