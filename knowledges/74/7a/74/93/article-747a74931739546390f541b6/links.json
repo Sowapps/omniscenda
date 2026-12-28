@@ -1,10 +1,63 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "164368e969f991eb49299cc93980551227d365130f84b7e1ea902a0cf84bfe6c": [
+      [
+        119,
+        144,
+        "article-f4895000f177729e710b434f"
+      ]
+    ],
+    "5bfe2c6f7a96952855f2bf4081776e25d49b2313491579795d082cee52cfe4d6": [
+      [
+        591,
+        611,
+        "article-60fd23c1aff69776dab9631b"
+      ]
+    ],
+    "f24f3f587c630e3d05f1fce42ee34ab4b5407044b15e7b1b87a7cb875e07f193": [
+      [
+        820,
+        841,
+        "article-bc839ecc9d05812a48f84abe"
+      ],
+      [
+        871,
+        905,
+        "article-19713b9265f4454ae4b8fb78"
+      ]
+    ],
+    "ecf94da7d23dce35e204161c734c3079159a2be3a5d3b9cefa6c38bea666c4c8": [
+      [
+        752,
+        773,
+        "article-356cfab9896cba0f58a80a55"
+      ]
+    ]
+  },
+  "refused": {
+    "5bfe2c6f7a96952855f2bf4081776e25d49b2313491579795d082cee52cfe4d6": [
+      [
+        537,
+        544,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "188005d6c7637bccf41edca5fd103e7765996d8f25690a3cc45da017a725d680": [
+      [
+        900,
+        927,
+        "article-695c4cee526074bc97eb1711"
+      ]
+    ]
+  },
   "names": {
     "title": "Score F1",
+    "proper": false,
     "forms": [
+      "Score F1",
+      "F-mesure",
       "F1-score",
+      "scores F1",
       "score F1",
       "mesure F1",
       "F1 score"
