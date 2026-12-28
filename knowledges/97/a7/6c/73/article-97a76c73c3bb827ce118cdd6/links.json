@@ -1,9 +1,78 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c80c0e623f62db80aed12ffe4ef423e281793902d6fbd5f9b35857da5daeaede": [
+      [
+        42,
+        76,
+        "article-19713b9265f4454ae4b8fb78"
+      ],
+      [
+        91,
+        116,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        493,
+        518,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ],
+    "e705c7a4b7de93dba3c41b5ca37a762b195a26c47560fe3c67a8eb800cc86338": [
+      [
+        631,
+        656,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        840,
+        861,
+        "article-01d67adf686ad4d8d78d2213"
+      ],
+      [
+        878,
+        910,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ],
+    "bde1d173a9656051025d7d7edef1025ade4b3c6006f5138c375373203b801b7d": [
+      [
+        353,
+        362,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "refused": {
+    "c80c0e623f62db80aed12ffe4ef423e281793902d6fbd5f9b35857da5daeaede": [
+      [
+        283,
+        295,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "c436b7aede794ef19b2ac9faddd80616022eb8395187b578c32610cd5388ae97": [
+      [
+        113,
+        116,
+        "article-b832be404c0ea9c430efb74f"
+      ]
+    ],
+    "ca3358687586ee0faa8a4d90905366839a74b1e9a5ed4891aa577912b19b4771": [
+      [
+        345,
+        353,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ]
+  },
   "names": {
     "title": "Résumé automatique",
+    "proper": false,
     "forms": [
+      "Résumé automatique",
+      "résumés automatiques",
+      "résumé automatique de texte",
+      "résumé automatique de textes",
       "Résumé automatique de texte",
       "Résumé automatique de textes",
       "Résumé de texte automatique"
