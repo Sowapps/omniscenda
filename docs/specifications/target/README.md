@@ -6,6 +6,7 @@ This directory contains outstanding design work. Its examples are candidate cont
 |---|---|---|
 | Transfer project supervision | [Continuity and recovery](succession.md) | Reconstruct the project from a clean clone, rehearse a reversible handover and reject competing, stale or unapproved transitions. |
 | Exchange knowledges without the code | [Exchange between instances](exchange.md) | Two versions of the application create, send and receive on one branch, with nothing lost, every page open and no code changed. |
+| Ask for the right proofs | [Sources, order and pace](proofs.md) | A dish needs no scientific work, a long queue still gets its links and topics, and OS slows down while someone works. |
 | Ask from the forge site | [Access](access.md) | A question typed on the forge site is answered there, and new subjects have their topics. |
 | Answer a real question | [Questions](questions.md) | A question in plain words gets a written answer from the knowledges alone, and what is missing is written first. |
 | Write for less | [Cost](cost.md) | The weight of a new knowledge drops, with the same rules, length and sources. |

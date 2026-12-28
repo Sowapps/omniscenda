@@ -5,9 +5,10 @@ from v1_core import digest, require
 from v1_note_composition import WritingDefect
 
 METHOD = 10  # First prompt version under these rules. Earlier ledgers keep their two recorded opinions.
-PROMPT = 14  # Current prompt version. 11 gives the correcting author the rules, 12 its own critical review and an answer to each request,
+PROMPT = 15  # Current prompt version. 11 gives the correcting author the rules, 12 its own critical review and an answer to each request,
              # 13 closes a turn with a draft already checked and allows verified unit conversions,
-             # 14 sends a correction and a later reading only the works of the parts concerned.
+             # 14 sends a correction and a later reading only the works of the parts concerned,
+             # 15 asks for sources that suit the kind of subject and welcomes a hypothesis that is named as one.
 SKILL = Path(__file__).resolve().parents[1] / "skills/self-review/SKILL.md"
 
 # Meaning. Only a reader can judge it.
@@ -20,6 +21,20 @@ READING = {
     "R6": "The sources suit what they support and are independent. Each assessment is fair and names a less reliable source as such.",
     "R7": "The French is natural, precise and understandable. Each heading announces its section.",
 }
+# The same rules from version 15 on. A reading already begun keeps the words it was asked with.
+SUITED = {
+    "R2": "A disputed statement, an unsettled hypothesis or theory, a legend, a recommendation or a finding of a single source is presented as what it is and names who holds it, "
+          "with the year when it matters. Presented that way, it is welcome.",
+    "R6": "The sources suit the kind of subject and what they support, and are independent. A site for the general public suits a dish, a place, a craft or a tradition: outside "
+          "science and health no scientific work is required. A copy of another page or an advertisement proves nothing. Each assessment is fair, says why the source is "
+          "convincing here and names a less reliable one as such.",
+}
+PROOFS = (
+    "What proves a statement depends on the subject. Every text rests on at least two independent and convincing sources, one of them primary. In science, primary is a study, "
+    "its data or the body that established them. For a dish, a craft, a place, a work or a tradition, primary is whoever knows it directly, such as a cook, a trade body, a producer, "
+    "a museum, a town or an archive, and a serious site for the general public is a good source: no scientific work is needed. A page that copies another one proves nothing more, "
+    "and an advertisement never proves the merits of what it sells. In each assessment say why the source is convincing for this subject. A relevant hypothesis, an unsettled "
+    "theory, a legend or a disputed origin has its place when the sentence says that it is one and who holds it. Never present it as established. ")
 REVISION = {"R8": "The addition agrees with the original edition and does not repeat it."}
 SUBJECT = {"R11": "The text treats the subject stated in meaning, and no homonym of its title."}
 CLINICAL = {
@@ -41,14 +56,14 @@ PROGRAM = {
 TEXT = ("P1", "P2", "P3", "P4", "P5", "P6")  # What an author can correct.
 
 
-def reading(view, original):
+def reading(view, original, version=PROMPT):
     """The rules a reader must answer for this text."""
-    return {**READING, **(REVISION if original is not None else {}), **(CLINICAL if view.get("clinical") else {}), **(SUBJECT if view.get("meaning") else {})}
+    return {**READING, **(SUITED if version >= 15 else {}), **(REVISION if original is not None else {}), **(CLINICAL if view.get("clinical") else {}), **(SUBJECT if view.get("meaning") else {})}
 
 
-def writing_rules(view, original):
+def writing_rules(view, original, version=PROMPT):
     """What a correcting author must respect, word for word. P7 to P9 concern the readers."""
-    return {**reading(view, original), **{name: PROGRAM[name] for name in TEXT}}
+    return {**reading(view, original, version), **{name: PROGRAM[name] for name in TEXT}}
 
 
 def self_review():

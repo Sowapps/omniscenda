@@ -518,7 +518,7 @@ def answer_schema(*, deferred=True):
 
 def assignment(original, title, clinical=None, recover=None, completion_reason=None, meaning=None, cover=None):
     from v1_deferred import AUTHOR
-    from v1_rules import self_review, writing_rules
+    from v1_rules import PROOFS, self_review, writing_rules
     import v1_clinical
     import v1_recovery_leads
     schema = answer_schema()
@@ -554,7 +554,7 @@ def assignment(original, title, clinical=None, recover=None, completion_reason=N
         "You own discovery, selection and authorship. Choose and submit public HTTPS HTML URLs "
         "of your choice to os_read. Explore beyond any index. Native web search if available and "
         "os_search are optional. If a site is inaccessible, try another. " + objective +
-        "Compare at least two independent sources including direct primary evidence. Aim for 3 to 5 "
+        PROOFS + "Aim for 3 to 5 "
         "complementary works. For each cited source include its exact source ID from os_read once in "
         "sources, role primary or synthesis, and your own short French assessment of its authority, "
         "scope and limitations. Assess independence and suitability for factual reuse. Use no other "
@@ -615,7 +615,7 @@ def examined(study, desk, original, article):
     state = study.state
     try:
         docs = selected_documents(desk.reads, article)
-        assessed, _, notes, _, _ = evidence_package(desk.history, dict(reply=article, answerDigest=""), docs)
+        assessed, _, notes, _, _ = evidence_package(desk.history, dict(reply=article, answerDigest=""), docs, earlier(state))
     except WritingDefect as exc:
         return [str(exc)], []
     view = dict(state, turns=[dict(reply=article)], agentDocuments=docs, agentActions=desk.history, notes=notes,
@@ -684,7 +684,7 @@ def attest(state):
     if state.get("clinical"):
         import v1_clinical
         v1_clinical.check(state["agentDocuments"])
-    return evidence_package(history, turn, state["agentDocuments"])
+    return evidence_package(history, turn, state["agentDocuments"], earlier(state))
 
 
 def same_site(event):
@@ -697,12 +697,31 @@ def same_site(event):
     return (left, reached) == (asked, answered) and "redirect-scope" in reason and not failure
 
 
-def evidence_package(history, turn, documents):
+def confirmed(event, finals, moves):
+    """The address asked leads to this source, or an earlier confirmed read ended there.
+
+    A page read again from memory was not asked again. OS noted its move the first time, for these exact bytes.
+    """
+    key, requested = event["document"], event["requested"]
+    move = (key, requested, event["address"], event["sha256"])
+    if not ((key == "web-" + digest(requested)[:16] or key in finals[requested])
+            and (same_site(event) or event.get("cached") is True and move in moves)):
+        return False
+    moves.add(move)
+    finals[event["address"]].add(key)
+    return True
+
+
+def evidence_package(history, turn, documents, before=()):
+    """`before` holds the attempts put aside. They tell how an address was reached, and never what a passage says."""
     from v1_note_composition import QUESTIONS
     from v1_research import evidence_passage
     listed = set()
     reads = {}
     finals, moves = defaultdict(set), set()
+    for event in before:
+        if event.get("ok") and event["tool"] == "os_read" and event["document"].startswith("web-") and event.get("requested") is not None:
+            confirmed(event, finals, moves)
     for event in history:
         if not event.get("ok"):
             continue
@@ -716,14 +735,7 @@ def evidence_package(history, turn, documents):
             if requested is None:
                 require(key in listed, "No prior discovery.", 409)
             elif key.startswith("web-"):
-                # The final address of an earlier confirmed read designates the same source.
-                # A page read again from memory was not asked again. OS noted its move the first time, for these exact bytes.
-                move = (key, requested, event["address"], event["sha256"])
-                require((key == "web-" + digest(requested)[:16] or key in finals[requested])
-                        and (same_site(event) or event.get("cached") is True and move in moves),
-                        "Unconfirmed public source.", 409)
-                moves.add(move)
-                finals[event["address"]].add(key)
+                require(confirmed(event, finals, moves), "Unconfirmed public source.", 409)
             else:
                 require(requested == key, "Unconfirmed source.", 409)
             for ref, proof in event["segments"].items():

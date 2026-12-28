@@ -81,6 +81,21 @@ class Redirected(unittest.TestCase):
         with self.assertRaisesRegex(Problem, "Unconfirmed public source"):
             package(self.view["agentActions"] + forged)
 
+    def test_an_attempt_put_aside_tells_how_a_page_was_reached_and_proves_nothing_else(self):
+        first, again = self.view["agentActions"], self.review(FINAL, {FINAL: self.key})["agentActions"]
+        turn = dict(answerDigest="x", reply=dict(lead=dict(references=[]), sections=[], sources=[]))
+        with self.assertRaisesRegex(Problem, "Distinct original publications"):
+            research.evidence_package(again, turn, [], first)  # Identity accepted. Only the empty fixture is refused.
+        for before in ((), [dict(first[0], ok=False)], [dict(first[0], address=OTHER)], [dict(first[0], requested=OTHER)]):
+            with self.subTest(before=len(before)), self.assertRaisesRegex(Problem, "Unconfirmed public source"):
+                research.evidence_package(again, turn, [], before)
+        # A passage read in that attempt only is no evidence for the last text.
+        document = self.view["agentDocuments"][0]
+        ref = next(iter(document["passages"]))
+        cited = dict(answerDigest="x", reply=dict(lead=dict(references=[ref]), sections=[], sources=[dict(source=self.key, role="primary", assessment="x")]))
+        with self.assertRaisesRegex(Problem, "Unverified research passage"):
+            research.evidence_package([], cited, [dict(document, passages={ref: document["passages"][ref]})], first)
+
     def test_a_page_moved_to_the_site_that_was_named_is_confirmed(self):
         first, final = "https://journal.example.org/articles/20", "https://www.journal.example.com/20"
 
