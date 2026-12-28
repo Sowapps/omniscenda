@@ -1,0 +1,186 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-02fe48f55bdde519bd28d4ff",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La forêt tropicale humide est un biome, c'est-à-dire un grand ensemble écologique défini par son climat et sa végétation. Elle occupe des régions chaudes et très arrosées situées entre les deux tropiques. Sa végétation dense s'étage du sol obscur jusqu'à la cime de très grands arbres, et chaque niveau abrite des plantes et des animaux différents. Les plus vastes massifs entourent l'Amazone, en Amérique du Sud, et le Congo, en Afrique. D'autres couvrent des îles d'Asie du Sud-Est et une partie de l'Australie. Habitée et transformée par les humains depuis des dizaines de milliers d'années, cette forêt recule aujourd'hui surtout sous l'effet de l'agriculture et, lors d'années comme 2024, d'incendies de grande ampleur.",
+  "leadRefs": [
+    "source-083c15983656c951a76d817c",
+    "source-9f0779599366000dc26ebe85",
+    "source-fb33ef022b771b1bc67397bc",
+    "source-2e491988a4d9debfe707d058"
+  ],
+  "policy": {
+    "attribution": "Forêt tropicale humide",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Chaleur, pluie et étendue",
+      "refs": [
+        "source-083c15983656c951a76d817c",
+        "source-9f0779599366000dc26ebe85",
+        "source-1e6a6b987bc91f787acd214c"
+      ],
+      "text": "Deux traits définissent le climat de cette forêt : une chaleur constante et des pluies abondantes. L'encyclopédie en ligne d'EBSCO donne des températures supérieures à 18 °C. Selon elle, les précipitations annuelles atteignent en général 67 pouces (environ 170 cm) dans les endroits les moins arrosés et 400 pouces (1 016 cm) dans les plus arrosés. Elle indique aussi une humidité moyenne de l'air de 77 à 88 %. Ces valeurs sont des ordres de grandeur, non une frontière reconnue par tous. La pluie n'est pas non plus partout régulière : dans les régions de mousson, où les pluies sont saisonnières, une saison sèche peut amener certains grands arbres à perdre des feuilles.\n\nLe mot anglais « rainforest », ou forêt pluviale, couvre un domaine plus large que les tropiques. Il s'applique aussi à des forêts fraîches et très arrosées, comme celles du nord-ouest de l'Amérique du Nord, qui n'appartiennent pas au biome décrit ici.\n\nLa superficie dépend de la définition retenue. Une cartographie par satellite publiée en 2021 dans Science Advances comptait 1 070 millions d'hectares de forêts tropicales humides dans le monde en 2020. Elle emploie la catégorie anglaise « tropical moist forest », dont les limites ne coïncident pas nécessairement avec celles de la forêt pluviale au sens strict."
+    },
+    {
+      "heading": "Une végétation en étages",
+      "refs": [
+        "source-083c15983656c951a76d817c",
+        "source-9f0779599366000dc26ebe85"
+      ],
+      "text": "On décrit habituellement quatre niveaux, ou strates, même si leurs limites ne sont pas toujours nettes. Ils se distinguent par la hauteur des plantes et par la lumière, l'eau et l'air qui y circulent.\n\nTout en haut, des arbres dits émergents dépassent les autres. Exposés au vent et au soleil, ils sont espacés et portent une large couronne. National Geographic leur attribue jusqu'à 60 mètres de haut, tandis qu'EBSCO donne une fourchette de 100 pieds (30 m) à 240 pieds (73 m).\n\nAu-dessous, la canopée forme le toit de la forêt. EBSCO y place des arbres pouvant atteindre 130 pieds (40 m). Leurs feuilles s'achèvent souvent en une pointe qui évacue l'eau de pluie.\n\nLe sous-bois, plus sombre et plus humide, réunit de petits arbres, des arbustes et des plantes à grandes feuilles, comme des palmiers. Selon EBSCO, il reçoit environ 5 % de la lumière qui atteint la canopée, et le sol environ 1 %. Peu de plantes poussent donc au sol, qui reste assez dégagé. La végétation basse devient épaisse au bord des rivières, dans les marécages et dans les clairières ouvertes par la chute d'un arbre.\n\nCette lutte pour la lumière explique en partie la présence des épiphytes. Ces plantes, dont font partie des orchidées et des broméliacées, poussent sur les arbres et tirent leur eau et leurs nutriments de l'air, de la pluie et des débris accumulés autour d'elles."
+    },
+    {
+      "heading": "Des sols pauvres, un recyclage rapide",
+      "refs": [
+        "source-083c15983656c951a76d817c",
+        "source-9f0779599366000dc26ebe85"
+      ],
+      "text": "Une végétation luxuriante ne signifie pas un sol fertile. EBSCO décrit une couche de sol mince et de qualité médiocre, présentation générale qui ne rend pas compte des différences entre régions.\n\nLa forêt se nourrit en grande partie de ses propres débris. Feuilles et bois morts tombent au sol, où termites, vers et champignons les décomposent. La chaleur et l'humidité accélèrent ce travail. Les racines peu profondes des arbres absorbent les nutriments ainsi libérés, si bien que la matière organique est consommée presque aussi vite qu'elle se dépose.\n\nSur ces sols peu épais, de grands arbres sont soutenus par des contreforts, larges racines en forme d'ailerons à la base du tronc, ou par des racines échasses. Les contreforts aident aussi à capter l'eau et les nutriments et limitent l'érosion.\n\nCe fonctionnement éclaire la fragilité des terres défrichées. Selon EBSCO, une parcelle cultivée puis abandonnée a souvent perdu tout son sol : il n'y reste alors qu'une argile rouge et dure, où de nouveaux arbres poussent difficilement. La même source précise toutefois que cette mise au repos peut permettre à une forêt dite secondaire, c'est-à-dire repoussée après un défrichement, de s'installer et de reconstituer lentement le sol. Cette description générale ne permet pas de conclure que toutes les terres défrichées évoluent ainsi."
+    },
+    {
+      "heading": "Une grande richesse d'espèces",
+      "refs": [
+        "source-4cda3b630774a842f4bbd395",
+        "source-083c15983656c951a76d817c",
+        "source-9f0779599366000dc26ebe85"
+      ],
+      "text": "La diversité du vivant est l'un des traits majeurs de ce biome. Une étude publiée en 2021 dans Science qualifie les forêts pluviales d'Amérique tropicale d'écosystème terrestre le plus diversifié de la planète. Les données réunies ici ne permettent pas de chiffrer le nombre total d'espèces d'arbres ou d'animaux de la forêt tropicale humide.\n\nLa superposition des étages multiplie les milieux de vie. Selon EBSCO, la plupart des animaux vivent dans la canopée, où les fruits abondent, et beaucoup n'ont jamais besoin de descendre au sol. Les chauves-souris, que National Geographic présente comme les mammifères les plus diversifiés de la plupart de ces forêts, circulent entre plusieurs étages. À Madagascar, une grande roussette, chauve-souris amatrice de jus de fruits, contribue à la pollinisation.\n\nPlantes et animaux dépendent ainsi les uns des autres. Les arbres émergents confient souvent leurs graines au vent. Sous eux, l'air circule peu et beaucoup de plantes enferment les leurs dans des fruits. Les animaux les mangent, puis déposent les graines avec leurs excréments. Les figuiers, répandus dans la plupart des forêts tropicales humides, en sont un exemple familier.\n\nLes cours d'eau ajoutent d'autres habitats : l'Amazone abrite un dauphin d'eau douce, le boto, et le caïman noir."
+    },
+    {
+      "heading": "Des origines lisibles dans les fossiles",
+      "refs": [
+        "source-4cda3b630774a842f4bbd395"
+      ],
+      "text": "En Amérique tropicale, la forêt dense actuelle a succédé à une forêt d'allure différente. L'étude parue en 2021 dans Science s'appuie sur plus de 50 000 occurrences de pollen fossile et plus de 6 000 feuilles fossiles provenant de Colombie.\n\nÀ la fin du Crétacé, dernière période de l'ère des dinosaures, ces forêts avaient une canopée ouverte, qui laissait donc passer davantage de lumière. L'extinction massive qui clôt cette période y a fait baisser la diversité des plantes de 45 %. Celle-ci ne s'est rétablie qu'après environ 6 millions d'années.\n\nLes forêts du Paléocène, l'époque qui suit cette crise, ressemblaient déjà à celles d'aujourd'hui dans la région : canopée fermée, plusieurs étages et domination des angiospermes, c'est-à-dire des plantes à fleurs. Les auteurs voient dans l'extinction le point de départ de la mise en place de l'écosystème moderne.\n\nCes fossiles viennent d'un seul pays. Ils éclairent l'histoire des forêts d'Amérique tropicale, mais n'établissent pas que celles d'Afrique ou d'Asie ont suivi le même chemin."
+    },
+    {
+      "heading": "Une forêt habitée de longue date",
+      "refs": [
+        "source-fb33ef022b771b1bc67397bc"
+      ],
+      "text": "L'image d'une forêt restée vierge jusqu'à l'époque moderne est contestée par une synthèse mondiale parue dans Nature Plants et présentée par la Société Max-Planck. Selon elle, les humains modifient les forêts tropicales depuis au moins 45 000 ans. Des chasseurs-cueilleurs en auraient alors brûlé des parties en Asie du Sud-Est, ce qui créait des lisières favorables aux plantes et aux animaux qu'ils consommaient.\n\nLes plus anciennes traces d'agriculture en forêt tropicale que retient cette synthèse viennent de Nouvelle-Guinée. On y cultivait l'igname, la banane et le taro il y a environ 10 000 ans. La patate douce, le piment, le poivre noir, la mangue et la poule figurent aussi parmi les espèces forestières domestiquées.\n\nLes effets ont varié selon les pratiques. D'après les auteurs, les agricultures fondées sur les plantes et les animaux locaux n'ont en général pas causé de dommages importants ou durables. En revanche, l'arrivée d'agriculteurs avec le mil et le bétail, il y a environ 2 400 ans, s'est accompagnée d'érosion et d'incendies en Afrique occidentale et centrale. De vastes réseaux d'habitat ont aussi existé en Amazonie, en Asie du Sud-Est et en Méso-Amérique, région qui s'étend du Mexique à l'Amérique centrale.\n\nLes chercheurs en concluent qu'aucune forêt tropicale intacte de toute influence humaine n'existe depuis des dizaines de milliers d'années. Ils recommandent d'associer les peuples autochtones et leurs savoirs à la conservation."
+    },
+    {
+      "heading": "Déforestation, dégradation et incendies",
+      "refs": [
+        "source-1e6a6b987bc91f787acd214c",
+        "source-2e491988a4d9debfe707d058"
+      ],
+      "text": "Deux atteintes se distinguent. La déforestation remplace la forêt par des cultures ou d'autres usages. La dégradation est une perte temporaire du couvert, liée surtout à l'exploitation du bois, à de petits feux et à des perturbations naturelles comme les tempêtes.\n\nD'après la cartographie publiée en 2021 dans Science Advances et résumée par le Cirad, l'un des organismes participants, 220 millions d'hectares de forêts tropicales humides ont disparu entre 1990 et 2020, soit 17 % de la superficie de départ. Parmi les forêts restantes en 2020, 10 % étaient dégradées. Or près de la moitié des forêts dégradées finissent par être défrichées.\n\nLe World Resources Institute suit une catégorie plus restreinte, les forêts primaires, terme qui désigne des forêts naturelles anciennes. À partir de données de l'université du Maryland, il estime que les tropiques en ont perdu 6,7 millions d'hectares en 2024, un record depuis au moins deux décennies. Sur 24 ans, l'agriculture permanente a été la première cause de perte. En 2024, les incendies l'ont dépassée, avec près de la moitié du total. L'institut précise que ces feux sont presque toujours d'origine humaine et que la chaleur et la sécheresse ont favorisé leur extension.\n\nLa situation diffère selon les pays. Le Brésil a concentré 42 % des pertes de 2024. En Indonésie, elles ont reculé de 11 % par rapport à 2023, alors qu'elles ont augmenté de 150 % en République du Congo.\n\nCes deux suivis ne portent pas sur la même catégorie de forêt : leurs chiffres ne doivent être ni additionnés ni comparés directement."
+    },
+    {
+      "heading": "Enjeux climatiques et protection",
+      "refs": [
+        "source-2e491988a4d9debfe707d058",
+        "source-9f0779599366000dc26ebe85"
+      ],
+      "text": "Ces forêts comptent bien au-delà de leurs lisières. Le World Resources Institute souligne leur rôle dans le stockage du carbone, la fourniture d'eau, la biodiversité et les moyens de subsistance. Quand elles brûlent ou sont défrichées, une partie du carbone stocké rejoint l'atmosphère. L'institut évalue à 3,1 milliards de tonnes les émissions de gaz à effet de serre dues à la perte de forêts primaires tropicales en 2024.\n\nLe lien joue dans les deux sens. Selon la même analyse, le changement climatique et El Niño, un réchauffement périodique du Pacifique tropical, ont contribué aux conditions chaudes et sèches de 2024, qui ont rendu les feux plus vastes et plus fréquents.\n\nLa protection associe des peuples autochtones, des organisations et des États. Un programme des Nations unies, la REDD, encourage ainsi plus de 60 pays membres à réduire les émissions de carbone issues de la déforestation. National Geographic, qui le mentionne, relève aussi des obstacles : la pression des marchés internationaux, notamment celui de la viande, et une application insuffisante des règles imposées aux entreprises. Ces éléments décrivent des efforts et des freins, mais ne mesurent pas l'efficacité du programme."
+    }
+  ],
+  "slug": "article-02fe48f55bdde519bd28d4ff",
+  "sources": [
+    {
+      "edition": "web-92f04e8d77b2a530 · 2026-12-28 · aa5d61bdd7d88d637e207a10c28404715636abe318173447807fe6285142730a",
+      "id": "source-083c15983656c951a76d817c",
+      "locator": "https://www.ebsco.com/research-starters/earth-and-atmospheric-sciences/tropical-rainforests/",
+      "policy": {
+        "attribution": "Tropical rainforests | Earth and Atmospheric Sciences | Research Starters | EBSCOhost · web-92f04e8d77b2a530 · 2026-12-28 · aa5d61bdd7d88d637e207a10c28404715636abe318173447807fe6285142730a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tropical rainforests | Earth and Atmospheric Sciences | Research Starters | EBSCOhost · web-92f04e8d77b2a530 · 2026-12-28 · aa5d61bdd7d88d637e207a10c28404715636abe318173447807fe6285142730a",
+      "url": ""
+    },
+    {
+      "edition": "web-2b02f299df63bd48 · 2026-12-28 · 49bdb9752dc5817d26f49531f1bb0b1fa10f50225fac39ef2f15aa413f4ac733",
+      "id": "source-9f0779599366000dc26ebe85",
+      "locator": "https://education.nationalgeographic.org/resource/rain-forest/",
+      "policy": {
+        "attribution": "Rainforest · web-2b02f299df63bd48 · 2026-12-28 · 49bdb9752dc5817d26f49531f1bb0b1fa10f50225fac39ef2f15aa413f4ac733",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rainforest · web-2b02f299df63bd48 · 2026-12-28 · 49bdb9752dc5817d26f49531f1bb0b1fa10f50225fac39ef2f15aa413f4ac733",
+      "url": ""
+    },
+    {
+      "edition": "web-e99184ee029afbb7 · 2026-12-28 · f9e1c6d3735ae4f68dfa46cfa54ee803fc091627771471e4835da27bb3b13bed",
+      "id": "source-fb33ef022b771b1bc67397bc",
+      "locator": "https://www.mpg.de/11420915/humans-have-been-altering-tropical-forests",
+      "policy": {
+        "attribution": "Humans have been altering tropical forests for at least 45,000 years | Max-Planck-Gesellschaft · web-e99184ee029afbb7 · 2026-12-28 · f9e1c6d3735ae4f68dfa46cfa54ee803fc091627771471e4835da27bb3b13bed",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Humans have been altering tropical forests for at least 45,000 years | Max-Planck-Gesellschaft · web-e99184ee029afbb7 · 2026-12-28 · f9e1c6d3735ae4f68dfa46cfa54ee803fc091627771471e4835da27bb3b13bed",
+      "url": ""
+    },
+    {
+      "edition": "web-873fcd5de530592f · 2026-12-28 · 6094b6a381df743e6a60ad457fc413709051ba4687994479cd89a4bed92433e3",
+      "id": "source-2e491988a4d9debfe707d058",
+      "locator": "https://gfr.wri.org/global-tree-cover-loss-data-2024",
+      "policy": {
+        "attribution": "How much forest was lost in 2024? | World Resources Institute Research · web-873fcd5de530592f · 2026-12-28 · 6094b6a381df743e6a60ad457fc413709051ba4687994479cd89a4bed92433e3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How much forest was lost in 2024? | World Resources Institute Research · web-873fcd5de530592f · 2026-12-28 · 6094b6a381df743e6a60ad457fc413709051ba4687994479cd89a4bed92433e3",
+      "url": ""
+    },
+    {
+      "edition": "web-52c7eb4979782fdf · 2026-12-28 · 1d65203df3419118a8d1e47e4a8d90ad3503b1da055a4455b340e7c94d62188d",
+      "id": "source-1e6a6b987bc91f787acd214c",
+      "locator": "https://www.cirad.fr/en/press-area/press-releases/2021/loss-of-220-million-hectares-of-tropical-moist-forest-since-1990",
+      "policy": {
+        "attribution": "Unprecedented mapping of forest cover change reveals the loss of 220 million hectares of tropical moist forest since 1990 | Cirad · web-52c7eb4979782fdf · 2026-12-28 · 1d65203df3419118a8d1e47e4a8d90ad3503b1da055a4455b340e7c94d62188d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Unprecedented mapping of forest cover change reveals the loss of 220 million hectares of tropical moist forest since 1990 | Cirad · web-52c7eb4979782fdf · 2026-12-28 · 1d65203df3419118a8d1e47e4a8d90ad3503b1da055a4455b340e7c94d62188d",
+      "url": ""
+    },
+    {
+      "edition": "web-15c91dcf942c1ce6 · 2026-12-28 · 09ab2330f21cc2b08a9c0b9aad1f59abdc053ec0a6c454475f5fb3c99129198a",
+      "id": "source-4cda3b630774a842f4bbd395",
+      "locator": "https://scholarworks.boisestate.edu/geo_facpubs/578/",
+      "policy": {
+        "attribution": "\"Extinction at the End-Cretaceous and the Origin of Modern Neotropical \" by James L. Crowley · web-15c91dcf942c1ce6 · 2026-12-28 · 09ab2330f21cc2b08a9c0b9aad1f59abdc053ec0a6c454475f5fb3c99129198a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "\"Extinction at the End-Cretaceous and the Origin of Modern Neotropical \" by James L. Crowley · web-15c91dcf942c1ce6 · 2026-12-28 · 09ab2330f21cc2b08a9c0b9aad1f59abdc053ec0a6c454475f5fb3c99129198a",
+      "url": ""
+    }
+  ],
+  "title": "Forêt tropicale humide",
+  "type": "Article"
+}
