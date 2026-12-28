@@ -1,5 +1,32 @@
 {
-  "texts": {},
+  "texts": {
+    "d5065834a2891d74e978b9bce850ec4638438992f34d32bd29e3fe9892dc0e2d": [
+      [
+        23,
+        32,
+        "article-831767b98b5315476f265197"
+      ]
+    ],
+    "f881a16ca7ca7e19f0465199bbd5e0bcdb4041aa0d4dc5074dda0b77e152243a": [
+      [
+        382,
+        401,
+        "article-4cfb9874a12358a7d93dd6fe"
+      ],
+      [
+        647,
+        657,
+        "article-4535780687a764594818cdaa"
+      ]
+    ],
+    "dd1b2418804eed6b838cbd088f46812aa7797ca548957ee8b37d3a334e305a94": [
+      [
+        48,
+        62,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Cheeseburger",
