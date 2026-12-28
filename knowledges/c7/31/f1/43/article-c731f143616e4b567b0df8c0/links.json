@@ -1,6 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "567d9fc358db1a33b944ae3c1259b2a3c52d602a215642dad7d0a6593b49c12b": [
+      [
+        3,
+        11,
+        "article-9dd57675362c31de61de2230"
+      ],
+      [
+        148,
+        158,
+        "article-16792c2b8f77afad96db817b"
+      ],
+      [
+        605,
+        612,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "a966cbb7d8a0c02e8f68d18af63d3b21c4ff5ac6f0d88125fc2907ea70eb9407": [
+      [
+        246,
+        253,
+        "article-064b57b36bad8d9d404f28a3"
+      ]
+    ],
+    "9d97956e0a698233faf9d02dfe35f1a67c0b7b8cc74597e75c4d2ab1c19fde1c": [
+      [
+        1014,
+        1033,
+        "article-4cfb9874a12358a7d93dd6fe"
+      ]
+    ]
+  },
+  "refused": {
+    "fdc8d020b1953f39497c19567e79611289a58c78b9258f091e1c994f79007b19": [
+      [
+        362,
+        369,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
   "names": {
     "title": "Histoire du tiramisu",
     "proper": false,
