@@ -48,7 +48,7 @@ LIMITS = {
     },
     "management": {
         "export a page": (64, .3, 0), "export everything": (64, 5, 80), "older list of every text": (64, 8, 80), "older export of every text": (64, 8, 80),
-        "older export of a text": (64, .3, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
+        "R05 of every text by the site": (64, 10, 240), "older export of a text": (64, .3, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
         "R07": (128, 1, 0), "R08": (128, 1, 0), "R09": (128, 1, 0), "R10": (128, 2, 0), "R11": (128, 1, 0), "R12": (128, 1, 0), "R13": (128, 1, 0),
         "R05 of the whole edition": (128, 10, 240), "R13 of the whole edition": (128, 10, 240), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
         "K01": (128, 1, 1), "K02": (128, 1, 1), "A19": (128, 6, 1), "A20": (128, 6, 1), "A21": (128, 6, 1), "O24": (128, 2, 5),
@@ -343,12 +343,12 @@ class Site:
             time.sleep(.05)
         raise SystemExit("The local site did not start.")
 
-    def get(self, path, headers={}):
+    def get(self, path, headers={}, data=None):
         (self.place / "peak").unlink(missing_ok=True)
         began = time.time()
         opener = urllib.request.build_opener(type("Stay", (urllib.request.HTTPRedirectHandler,), {"redirect_request": lambda *_: None}))
         try:
-            with opener.open(urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", headers=headers), timeout=180) as reply:
+            with opener.open(urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", data, headers), timeout=180) as reply:
                 body, status = reply.read(), reply.status
         except urllib.error.HTTPError as error:
             body, status = error.read(), error.code
@@ -475,12 +475,15 @@ def measure(args):
                 renewed(table, site, facts, place, env, cache)
             if args.only in (None, "management"):
                 limits = LIMITS["management"]
-                for name, path, headers in (("export a page", f"/api/reader/pages/{facts['article']}/export?lang=fr", {}), ("export everything", "/api/reader/package?lang=fr", PACKAGE),
+                whole = json.dumps(dict(scope="edition")).encode()
+                for name, path, headers, *data in (("export a page", f"/api/reader/pages/{facts['article']}/export?lang=fr", {}), ("export everything", "/api/reader/package?lang=fr", PACKAGE),
                                             ("older list of every text", "/api/reader?lang=fr", {}), ("older export of every text", "/api/reader/package?lang=fr", {}),
+                                            ("R05 of every text by the site", "/v1/exports", {"Content-Type": "application/json"}, whole),
                                             ("older export of a text", f"/api/reader/export?lang=fr&id={facts['article']}", {})):
                     with Passing(place) as passing:
-                        status, body, memory, seconds = site.get(path, headers)
+                        status, body, memory, seconds = site.get(path, headers, *data)
                     held = json.loads(body) if status == 200 else {}
+                    held = held["package"]["packages"][0] if "package" in held else held
                     rows = held.get("pages") or held.get("articles") or [held]
                     fault = "" if status == 200 and len(rows) > (facts["count"] // 3 if "every" in name else 0) else f"answer {status}"
                     table.add(name, limits[name], memory, seconds, passing.most / 1048576, fault)
