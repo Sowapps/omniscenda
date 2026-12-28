@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "La jachère est une pratique agronomique qui consiste à laisser une terre agricole temporairement sans récolte, afin de reconstituer sa fertilité ou de limiter la production.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/agronomie",
+  "alias": "jachere",
+  "filename": "article-8664c1c7b10ebcb44dce3877.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5ecd775542cc04fb06fc82d372639eda2c17c4926fceba03751d8ef1babc1b90",
+    "layout.json": "1695787ccfc13bbd8056dadda8c9ebbfa8d65deebc40456cfd2ac9e62944b828",
+    "links.json": "7158aa57939b250d3f58745b2ebf119970a3371e7d18dc365d78b0a9ae9ff932",
+    "record.json": "708012e64379e25bb9795164a1dae7fd7789da6d2b9ddd5e80225f32c3f3ac48"
+  }
+}

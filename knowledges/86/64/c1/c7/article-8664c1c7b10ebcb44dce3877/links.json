@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "df8aaaadf5c0db941dd2727aa534e7d3f5e7cc8a3f42bbb6b1c45ece7c96f5d4": [
+      [
+        351,
+        378,
+        "article-08d6b340ef82eec2c7dc3538"
+      ]
+    ],
+    "8fc6243148c20302505b8fa7573600b16a36b8da2edcedc2ffb1e52e9cb8f8fb": [
+      [
+        847,
+        859,
+        "article-77615af84ecd957d1a373029"
+      ],
+      [
+        1309,
+        1314,
+        "article-0bde9d7969b462f71361a120"
+      ]
+    ],
+    "95817577b72bb15b63e45e8831f059f4ac6929a7f5b1e06c0fb2d2bf823a2d08": [
+      [
+        1306,
+        1319,
+        "article-84d9fe32fa47644f95c3fa50"
+      ]
+    ]
+  },
+  "refused": {
+    "881cb67b30bffe385dc60e1ed25d8b9db7d7dc1a91664a3ebe677333f2828c50": [
+      [
+        592,
+        601,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "df8aaaadf5c0db941dd2727aa534e7d3f5e7cc8a3f42bbb6b1c45ece7c96f5d4": [
+      [
+        165,
+        174,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Jachère",
+    "proper": false,
+    "forms": [
+      "Jachère",
+      "jachères",
+      "mise en jachère",
+      "terre en jachère"
+    ]
+  }
+}

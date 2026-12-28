@@ -1,0 +1,204 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8664c1c7b10ebcb44dce3877",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La jachère est l'état d'une terre agricole laissée temporairement sans récolte, pendant une ou plusieurs saisons de culture, avant d'être de nouveau ensemencée. Elle peut servir à nettoyer le sol, à lui rendre une partie de sa fertilité, à y garder de l'eau ou, dans les politiques agricoles récentes, à retirer des terres de la production alimentaire. Le mot recouvre donc des réalités très différentes : un sol nu et labouré, un champ où la végétation repousse seule, ou une simple catégorie administrative. Son sens s'est même presque inversé. Pour les cultivateurs français d'autrefois, une terre en jachère était une terre que l'on travaillait beaucoup ; dans le langage courant actuel, c'est une terre que l'on délaisse pour un temps. Ses effets dépendent de la forme qu'elle prend et du climat. La jachère peu perturbée accueille une vie sauvage abondante. La jachère nue, répétée dans la rotation, va de pair avec un sol moins riche en carbone, selon des essais surtout nord-américains réunis par une étude de 2025 sur les régions semi-arides.",
+  "leadRefs": [
+    "source-57be91c3e7f5a0ac2a846979",
+    "source-809cd7a81deb628827319645",
+    "source-17a1b686f87480470dcee1b5",
+    "source-ad756df66dae389d4b761f36"
+  ],
+  "policy": {
+    "attribution": "Jachère",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Jachère ou friche",
+      "refs": [
+        "source-809cd7a81deb628827319645",
+        "source-6d9f7792a2b27577722dc3c9",
+        "source-57be91c3e7f5a0ac2a846979"
+      ],
+      "text": "Les historiens des techniques Pierre Morlon et François Sigaut ont montré, dans un livre paru en 2008, que le mot a changé de sens en deux siècles. Pendant plus de 1000 ans et jusqu'en plein XXe siècle, les cultivateurs ont nommé jachère les travaux de printemps et d'été qui préparaient les semis d'automne, mais aussi la terre qui les recevait et la période qui leur était consacrée.\n\nUn ouvrage d'histoire rurale des Presses universitaires du Midi, qui s'appuie sur ce livre, oppose nettement deux états du sol. La jachère ancienne précède une culture : la terre est labourée et débarrassée de toute végétation. La friche suit une culture : les labours cessent et les plantes reviennent, le plus souvent d'elles-mêmes, parfois après un semis d'herbe, d'ajoncs ou de genêts. Une friche peut durer des années, voire des dizaines d'années, alors que la jachère labourée restait forcément brève. Pour cet auteur, parler de « longue jachère » est donc un contresens.\n\nL'usage moderne ne suit plus cette distinction. Des écologues définissent par exemple la jachère, dans une étude de 2019, comme une terre cultivée qui n'est pas semée pendant une ou plusieurs saisons, ce qui inclut des couverts d'herbe destinés à être labourés plus tard. Il faut donc toujours savoir de quelle jachère parle un texte avant de lui attribuer un effet."
+    },
+    {
+      "heading": "Une année de labours dans la rotation",
+      "refs": [
+        "source-6d9f7792a2b27577722dc3c9",
+        "source-809cd7a81deb628827319645"
+      ],
+      "text": "Dans les anciennes campagnes européennes, la jachère prenait place dans une rotation, c'est-à-dire une succession réglée de cultures sur un même champ. Dans les rotations de deux ans, dites biennales, ou de trois ans, dites triennales, des années de culture alternaient avec une année de jachère. Celle-ci est attestée dès l'Antiquité, et des indices de rotation triennale apparaissent dès le haut Moyen Âge. L'ouvrage des Presses universitaires du Midi met toutefois en garde contre un récit trop simple, qui ferait se succéder un système par grande époque. À la fin du Moyen Âge et à l'époque moderne, dans les grands domaines d'Estrémadure et d'Italie du Sud, le cycle le plus habituel enchaînait ainsi une année de labours de jachère, une année de culture, puis une ou deux années de friche.\n\nLe travail s'étalait sur quatre à six mois, d'avril ou mai jusqu'à octobre. Le schéma habituel comptait trois labours, le dernier servant au semis ; le deuxième était répété autant de fois que la levée des mauvaises herbes l'exigeait. On profitait de la chaleur de l'été pour dessécher les plantes déracinées. Ces passages divisaient aussi finement la terre, afin que la céréale germe et s'enracine bien. Un auteur agricole cité par les spécialistes, Moll, y voyait encore en 1838 la meilleure préparation pour le blé, surtout dans les terres lourdes et collantes."
+    },
+    {
+      "heading": "Ce que la terre y gagne et y perd",
+      "refs": [
+        "source-809cd7a81deb628827319645",
+        "source-6d9f7792a2b27577722dc3c9"
+      ],
+      "text": "L'idée d'une terre qui « reprend des forces » en se reposant est trompeuse dans le cas de la jachère labourée. Selon l'analyse publiée par l'INRAE, l'institut français de recherche agronomique, le gain venait d'abord de la destruction des mauvaises herbes. Il venait aussi de la minéralisation : les labours accélèrent la décomposition des matières organiques du sol, qui libère des éléments, dont l'azote, que les plantes peuvent absorber.\n\nCe second effet a une limite importante. La minéralisation ne crée pas d'éléments nutritifs, elle puise dans une réserve déjà présente. Le bénéfice peut durer quelques années, mais la jachère contribuait à long terme à épuiser le sol si l'on ne lui rendait pas ce que les récoltes avaient prélevé. D'où l'intérêt d'enfouir du fumier pendant les labours, ou de parquer la nuit sur le champ des moutons qui avaient brouté ailleurs dans la journée : ils y transféraient ainsi de la fertilité.\n\nLe cas est différent quand la végétation repousse pendant plusieurs années, comme dans l'agriculture itinérante des régions tropicales, où l'on déplace les cultures d'une parcelle à l'autre. Ce qui est établi ici pour la jachère labourée d'Europe ne permet pas de dire combien d'années de repousse il faut à un sol tropical pour retrouver sa fertilité."
+    },
+    {
+      "heading": "Une pratique combattue",
+      "refs": [
+        "source-809cd7a81deb628827319645",
+        "source-6d9f7792a2b27577722dc3c9"
+      ],
+      "text": "La terre en jachère ne donnait pas de récolte. Des lettrés n'en ont retenu que cet aspect et l'ont assimilée à une terre au repos, donc à la friche ; cette confusion est déjà repérable au XVIe siècle. Au XVIIIe siècle, les réformateurs de l'agriculture faisaient des cultures permanentes leur mot d'ordre et souhaitaient supprimer les périodes jugées improductives.\n\nL'enjeu n'était pas seulement technique. Pour les propriétaires, une année sans production était une année sans rente. Certains, inspirés par les enclosures anglaises, c'est-à-dire la clôture des terres au profit d'un exploitant individuel, voulaient aussi supprimer la vaine pâture, ce droit collectif de faire paître les troupeaux sur les champs non ensemencés. L'historien Marc Bloch a parlé en 1930 de « lutte pour l'individualisme agraire ».\n\nLes adversaires de la jachère proposaient notamment de la remplacer par des prairies temporaires. Ils avançaient que ces prairies demandaient bien moins de travail, alors que des textes de la même époque expliquaient la jachère par le manque de bras. Morlon et Sigaut jugent cette dernière explication absurde, tant les labours de jachère étaient exigeants. La pratique n'a pas disparu d'un coup, puisque les cultivateurs ont employé le mot dans son sens ancien jusqu'au XXe siècle."
+    },
+    {
+      "heading": "Garder l'eau en climat sec",
+      "refs": [
+        "source-e28453cba9cb4d4d2cde94a7",
+        "source-17a1b686f87480470dcee1b5"
+      ],
+      "text": "Dans les régions semi-arides, comme les Grandes Plaines d'Amérique du Nord, l'eau limite les récoltes. La jachère d'été y est une pratique traditionnelle : le champ n'est pas semé pendant une saison, afin que le sol emmagasine une partie de la pluie pour le blé suivant. Les mauvaises herbes, qui consommeraient cette eau, y sont souvent détruites par un travail mécanique du sol.\n\nUne synthèse américaine répertoriée par la FAO, l'organisation des Nations unies pour l'agriculture, et portant sur des essais menés du Montana au Texas, a chiffré les limites du procédé. La part des précipitations réellement stockée pendant la jachère est passée de 19 % à 35 % entre 1916 et 1970, à mesure que des outils perturbant moins la surface remplaçaient les charrues et les disques. Elle a atteint environ 40 % vers 1975 avec le semis direct, qui supprime le labour et laisse les résidus de récolte au sol. Les travaux des années 1980 et 1990 n'ont pas dépassé ce niveau. Même dans ces conditions, plus de la moitié de la pluie tombée pendant la jachère n'était donc pas conservée.\n\nLes auteurs recommandaient de réduire la fréquence des jachères plutôt que de chercher à les perfectionner. Dans le centre et le sud des Grandes Plaines, une rotation de trois ans, avec blé, maïs ou sorgho, puis jachère, valorisait l'eau en moyenne 28 % mieux que l'alternance du blé et de la jachère. Ces chiffres valent pour cette région et pour les techniques de l'époque."
+    },
+    {
+      "heading": "Le carbone du sol nu",
+      "refs": [
+        "source-17a1b686f87480470dcee1b5"
+      ],
+      "text": "Un champ sans culture reçoit moins de résidus végétaux, alors que les microbes continuent de décomposer la matière organique, plus vite encore si le sol est labouré. Une étude publiée en 2025 dans Global Change Biology, consacrée aux régions semi-arides, a rassemblé des essais de plus de quatre ans comparant des rotations avec jachère nue et des cultures continues. Les sols sans jachère contenaient en moyenne 3,2 (±0,3) Mg de carbone organique de plus par hectare, le mégagramme équivalant à une tonne. Rapporté à chaque année de jachère supprimée, le gain était plus fort dans les essais de moins de dix ans que dans les plus longs : le stockage ralentit donc avec le temps.\n\nLes auteurs estiment qu'une forte réduction de la jachère nue dans le monde pourrait permettre de stocker 0,54 Gt (milliard de tonnes) de carbone en 20 ans. C'est un potentiel calculé, et non un résultat observé. Les données viennent surtout d'Amérique du Nord : 97 comparaisons au Canada et 73 aux États-Unis, contre 18 dans d'autres pays. L'étude constate aussi que le degré d'aridité influe sur le stockage du carbone. Ses résultats ne peuvent donc pas être étendus sans précaution à des climats plus humides. Elle a en outre écarté les cas où la jachère est remplacée par un couvert végétal ou un engrais vert, plante cultivée pour être rendue au sol. Ses conclusions ne s'appliquent donc pas aux jachères couvertes de végétation."
+    },
+    {
+      "heading": "Un instrument de la politique européenne",
+      "refs": [
+        "source-60a53baa78f4227168a1bba8",
+        "source-809cd7a81deb628827319645",
+        "source-57be91c3e7f5a0ac2a846979",
+        "source-ad756df66dae389d4b761f36"
+      ],
+      "text": "En Europe, la jachère est devenue une affaire de réglementation. À partir de 1988, la Communauté économique européenne, dont est issue l'Union européenne, a encouragé les agriculteurs à retirer une partie de leurs terres de la production intensive. Elle voulait réduire les excédents importants et coûteux nés des prix garantis par la politique agricole commune (PAC), qui encadre les aides aux agriculteurs. Elle en attendait aussi des bénéfices pour l'environnement, après les dommages causés par l'intensification de l'agriculture. La réforme de 1992 a rendu ce retrait, appelé gel des terres, obligatoire pour les grandes exploitations de terres labourables. Le taux, d'abord fixé à 15 %, a été ramené à 10 % en 1996.\n\nDepuis cette réforme, le mot jachère désigne en France, dans la langue administrative, des terres retirées de la production alimentaire. La catégorie a réuni des situations opposées : des terrains couverts de plantes spontanées, mais aussi des champs de colza, appelés « jachère industrielle ». Des agronomes ont reproché à cette jachère non travaillée de laisser se multiplier les mauvaises herbes, que la jachère ancienne servait justement à détruire.\n\nL'obligation européenne de laisser 10 % des terres en jachère a pris fin en 2008. Après deux récoltes en baisse, la Commission européenne cherchait alors à augmenter l'offre de céréales, et non plus à la contenir. La jachère a ensuite pu compter parmi les surfaces d'intérêt écologique, des espaces favorables à la biodiversité liés à une partie des aides. En 2022, après le début de la guerre en Ukraine, la Commission a permis aux États membres d'autoriser temporairement des cultures sur ces jachères sans perte d'aide, puis la mesure a été prolongée pour 2023. Dans un commentaire paru en 2022 dans Communications Earth & Environment, des chercheurs ont critiqué ce choix : selon eux, le gain de production serait modeste et le coût pour la biodiversité disproportionné. Ces textes ne permettent pas de dire quelles obligations de jachère s'appliquent dans l'Union européenne après 2023."
+    },
+    {
+      "heading": "Un refuge pour la faune des champs",
+      "refs": [
+        "source-57be91c3e7f5a0ac2a846979",
+        "source-ad756df66dae389d4b761f36",
+        "source-6d9f7792a2b27577722dc3c9"
+      ],
+      "text": "Lorsqu'elle est peu perturbée et se couvre d'herbes, la jachère offre des graines, des insectes et des abris pour nicher. Elle compte alors, selon les auteurs d'une étude sur l'Espagne publiée en 2019 dans Scientific Reports, parmi les milieux les plus importants pour les oiseaux des campagnes cultivées. Une jachère nue et souvent labourée ne fournit pas ce couvert.\n\nDans ce pays, la jachère a perdu 1,1 million d'hectares en 15 ans, avec un recul particulièrement marqué après 2008. Entre 2002 et 2017, les années où elle reculait le plus étaient aussi, en général, celles où les indices d'abondance des oiseaux agricoles évoluaient le moins bien. Le lien est fort pour l'outarde canepetière, un oiseau des steppes céréalières très attaché aux jachères, dont les populations ont diminué de 50 % entre 2005 et 2016. Les auteurs parlent d'un lien causal possible : une corrélation ne suffit pas à le démontrer, et ils rattachent plus largement le déclin des oiseaux agricoles européens à l'intensification de l'agriculture.\n\nLe commentaire de 2022 cite aussi une enquête menée dans 169 exploitations de 10 pays européens. Les milieux semi-naturels, dont les jachères ne sont qu'une partie, y occupaient 23 % des terres mais abritaient 49 % des espèces de plantes, de vers de terre, d'araignées et d'abeilles sauvages. Ce résultat ne mesure donc pas l'effet propre de la jachère."
+    }
+  ],
+  "slug": "article-8664c1c7b10ebcb44dce3877",
+  "sources": [
+    {
+      "edition": "PMC6603185 · 2026-12-28 · 01baa22fa66844debe56f5d664855100c4c383f8a6928fe92379aa47bf390215",
+      "id": "source-57be91c3e7f5a0ac2a846979",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6603185.1/PMC6603185.1.xml",
+      "policy": {
+        "attribution": "The decline of farmland birds in Spain is strongly associated to the loss of fallowland · PMC6603185 · 2026-12-28 · 01baa22fa66844debe56f5d664855100c4c383f8a6928fe92379aa47bf390215",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The decline of farmland birds in Spain is strongly associated to the loss of fallowland · PMC6603185 · 2026-12-28 · 01baa22fa66844debe56f5d664855100c4c383f8a6928fe92379aa47bf390215",
+      "url": ""
+    },
+    {
+      "edition": "web-9ee3ec04ff560d09 · 2026-12-28 · a14c4f032c1eeff1040007d8cf88dcff5aba02b4923a8abadd6090265e7176c4",
+      "id": "source-809cd7a81deb628827319645",
+      "locator": "https://mots-agronomie.inrae.fr/index.php/Jach%C3%A8re",
+      "policy": {
+        "attribution": "Jachère — Les Mots de l'agronomie · web-9ee3ec04ff560d09 · 2026-12-28 · a14c4f032c1eeff1040007d8cf88dcff5aba02b4923a8abadd6090265e7176c4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Jachère — Les Mots de l'agronomie · web-9ee3ec04ff560d09 · 2026-12-28 · a14c4f032c1eeff1040007d8cf88dcff5aba02b4923a8abadd6090265e7176c4",
+      "url": ""
+    },
+    {
+      "edition": "PMC12741790 · 2026-12-28 · 846d8105bd4e977e975124df1ee88c588fc3b311bac4b7fae9fd4697869dc09f",
+      "id": "source-17a1b686f87480470dcee1b5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12741790.1/PMC12741790.1.xml",
+      "policy": {
+        "attribution": "Global Potential to Increase Soil Carbon Storage by Reducing Rotational Fallow in Semiarid Regions · PMC12741790 · 2026-12-28 · 846d8105bd4e977e975124df1ee88c588fc3b311bac4b7fae9fd4697869dc09f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global Potential to Increase Soil Carbon Storage by Reducing Rotational Fallow in Semiarid Regions · PMC12741790 · 2026-12-28 · 846d8105bd4e977e975124df1ee88c588fc3b311bac4b7fae9fd4697869dc09f",
+      "url": ""
+    },
+    {
+      "edition": "PMC9487854 · 2026-12-28 · fe3fe5ad133c42e19427d7a9552b14d79956c84facf72c86e48414e1b04bf32c",
+      "id": "source-ad756df66dae389d4b761f36",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9487854.1/PMC9487854.1.xml",
+      "policy": {
+        "attribution": "Protect European green agricultural policies for future food security · PMC9487854 · 2026-12-28 · fe3fe5ad133c42e19427d7a9552b14d79956c84facf72c86e48414e1b04bf32c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Protect European green agricultural policies for future food security · PMC9487854 · 2026-12-28 · fe3fe5ad133c42e19427d7a9552b14d79956c84facf72c86e48414e1b04bf32c",
+      "url": ""
+    },
+    {
+      "edition": "web-d0263f09c32b5361 · 2026-12-28 · e26977db137f7621e3270cef3e1380ba411a7ca56ea27a876c5fd8da21930932",
+      "id": "source-6d9f7792a2b27577722dc3c9",
+      "locator": "https://books.openedition.org/pumi/9706",
+      "policy": {
+        "attribution": "Cultures temporaires et féodalité - Cultures temporaires et féodalité - Presses universitaires du Midi · web-d0263f09c32b5361 · 2026-12-28 · e26977db137f7621e3270cef3e1380ba411a7ca56ea27a876c5fd8da21930932",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cultures temporaires et féodalité - Cultures temporaires et féodalité - Presses universitaires du Midi · web-d0263f09c32b5361 · 2026-12-28 · e26977db137f7621e3270cef3e1380ba411a7ca56ea27a876c5fd8da21930932",
+      "url": ""
+    },
+    {
+      "edition": "web-d63ea2f2ab3e08e1 · 2026-12-28 · 549aa2144db429012ca368970cb05edff33d25d6c3b1e1650c79d6047b39a596",
+      "id": "source-e28453cba9cb4d4d2cde94a7",
+      "locator": "https://agris.fao.org/search/en/records/65e002a84c5aef494fe7893a",
+      "policy": {
+        "attribution": "Precipitation Use Efficiency as Affected by Cropping and Tillage Systems · web-d63ea2f2ab3e08e1 · 2026-12-28 · 549aa2144db429012ca368970cb05edff33d25d6c3b1e1650c79d6047b39a596",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Precipitation Use Efficiency as Affected by Cropping and Tillage Systems · web-d63ea2f2ab3e08e1 · 2026-12-28 · 549aa2144db429012ca368970cb05edff33d25d6c3b1e1650c79d6047b39a596",
+      "url": ""
+    },
+    {
+      "edition": "web-4024b7d6ec4a0e2d · 2026-12-28 · e66892c697697d693ee17807bc2fa0231130ac3c1a88165ae5629463f9a142eb",
+      "id": "source-60a53baa78f4227168a1bba8",
+      "locator": "https://en.wikipedia.org/wiki/Set-aside",
+      "policy": {
+        "attribution": "Set-aside - Wikipedia · web-4024b7d6ec4a0e2d · 2026-12-28 · e66892c697697d693ee17807bc2fa0231130ac3c1a88165ae5629463f9a142eb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Set-aside - Wikipedia · web-4024b7d6ec4a0e2d · 2026-12-28 · e66892c697697d693ee17807bc2fa0231130ac3c1a88165ae5629463f9a142eb",
+      "url": ""
+    }
+  ],
+  "title": "Jachère",
+  "type": "Article"
+}
