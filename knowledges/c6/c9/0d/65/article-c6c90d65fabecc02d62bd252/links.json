@@ -1,10 +1,29 @@
 {
-  "texts": {},
+  "texts": {
+    "8237418e176f462e834e937b3841968b59c3a96a49e7d1cd7f8c77805729db13": [
+      [
+        460,
+        463,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "3c700d3fc533ff4e9668ce2632a0899bba89071c16556b01e44fa0f2ffc80654": [
+      [
+        1403,
+        1409,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Pression artérielle",
+    "proper": false,
     "forms": [
+      "Pression artérielle",
+      "pressions artérielles",
       "tension artérielle",
+      "tensions artérielles",
       "pression artérielle systémique",
       "PA",
       "TA"
