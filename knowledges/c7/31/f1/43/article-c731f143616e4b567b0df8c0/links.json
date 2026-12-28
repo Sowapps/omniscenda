@@ -3,7 +3,9 @@
   "refused": {},
   "names": {
     "title": "Histoire du tiramisu",
+    "proper": false,
     "forms": [
+      "Histoire du tiramisu",
       "Origine du tiramisu",
       "Origines du tiramisu"
     ]
