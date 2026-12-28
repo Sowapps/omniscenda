@@ -1035,6 +1035,14 @@ class Titles(unittest.TestCase):
         with patch.object(knowledge_subjects, "move", side_effect=AssertionError):
             again = knowledge_subjects.sort(trade, catalogue, stale, rows, lambda prompt, *rest, usage, **options: dropped.append(len(json.loads(prompt)["rows"])) or dict(moves=[]), 9, lambda text: None, whole="")
         self.assertEqual((dropped, again["moved"]), ([1], []))
+        # After such a fall the present edition is read, and not the one that was loaded before.
+        fresh, shown = json.loads(json.dumps(dossiers[keys[0]].entry)), []
+        fresh["article"]["lead"] = "Une introduction plus récente."
+        present = {**dossiers, keys[0]: unittest.mock.Mock(withdrawn=False, revision=dossiers[keys[0]].revision, meta=dossiers[keys[0]].meta, entry=fresh, title=dossiers[keys[0]].title)}
+        former = unittest.mock.Mock(dossiers=lambda only=None: dossiers)
+        with patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: present[only]} if only else present):
+            knowledge_subjects.sort(trade, former, stale, rows, lambda prompt, *rest, usage, **options: shown.extend(row["text"] for row in json.loads(prompt)["rows"]) or dict(moves=[]), 9, lambda text: None, whole="")
+        self.assertEqual(shown, ["Une introduction plus récente."])
         # The same between the opinion and its move: the text is counted as still to be looked at.
         class Between(type(catalogue)):
             def dossiers(self, only=None):

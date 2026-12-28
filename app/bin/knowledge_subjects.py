@@ -78,9 +78,9 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
     Inside a domain only an added topic can take a text. Another domain takes one only when a second reader agrees.
 
     A decision is saved before its move, with the edition that was read. After a cut the move is finished as it was decided, and nothing is asked again.
-    An edition published in between was read by nobody: its decision falls and the text is looked at again.
+    Only the edition that was read can move. When another one came in between the decision falls and the text is looked at again. A text that stays is
+    compared once, and its later editions need no other look.
     """
-    dossiers = catalogue.dossiers()
     placed, moved = dict(placed), []
 
     def done(base, row):
@@ -110,7 +110,9 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
                 placed[key] = row["since"]
                 save(placed)
         return fallen
-    finish()
+    if finish() or moved:
+        catalogue = Catalogue(exchange.current(), exchange.origin)  # What is read next is what stands now.
+    dossiers = catalogue.dossiers()
     every, last = topics(rows, dossiers), {}
     for row in rows:
         domain = row["placement"].split("/")[0]
