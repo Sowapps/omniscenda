@@ -1,0 +1,212 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6e7255703317c4a8b2d84a73",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La vitamine A est un micronutriment essentiel, soluble dans les graisses, que l’être humain doit trouver dans son alimentation. Au sens strict, le nom désigne le rétinol. On y rattache ses dérivés actifs, le rétinal et l’acide rétinoïque, que les cellules fabriquent à partir de lui. Elle intervient dans la vision, la croissance, les défenses contre les infections et le développement de l’embryon. Le foie en est le principal lieu de réserve. Le manque de vitamine A, rare dans les pays développés, reste décrit par l’Organisation mondiale de la santé (OMS) comme la première cause évitable de cécité chez l’enfant dans le monde. Les jeunes enfants et les femmes enceintes des pays à faible revenu en subissent les effets les plus graves.",
+  "leadRefs": [
+    "source-499f3dec23d488149598d46c",
+    "source-3007321aa0737abe365ba943",
+    "source-95dcd1ef42a23477a80bd86a",
+    "source-8d26c3fd27680ce8726b3a0d"
+  ],
+  "policy": {
+    "attribution": "Vitamine A",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une famille de molécules apparentées",
+      "refs": [
+        "source-3007321aa0737abe365ba943",
+        "source-499f3dec23d488149598d46c"
+      ],
+      "text": "Le rétinol appartient aux rétinoïdes, un ensemble plus large de substances qui lui ressemblent par leur structure ou par leur action. Certaines sont naturelles, d’autres sont fabriquées en laboratoire. Toutes comportent un anneau de six atomes de carbone prolongé par une chaîne qui repousse l’eau. Dans cette chaîne alternent des liaisons simples et doubles entre atomes de carbone, ce qui rend ces molécules sensibles à la lumière. Elles sont petites, avec une masse d’environ 300 daltons, bien inférieure à celle des protéines qui servent de signaux entre les cellules. Très solubles dans les corps gras, elles peuvent traverser la membrane des cellules.\n\nLes trois formes principales se suivent dans une chaîne de transformations. Le rétinol est d’abord oxydé en rétinal, puis le rétinal est oxydé en acide rétinoïque. Des groupes d’enzymes différents assurent ces deux étapes. La forme dite tout-trans de l’acide rétinoïque est la plus active de la famille pour commander les gènes."
+    },
+    {
+      "heading": "De l’alimentation aux réserves du foie",
+      "refs": [
+        "source-499f3dec23d488149598d46c",
+        "source-3007321aa0737abe365ba943",
+        "source-95dcd1ef42a23477a80bd86a",
+        "source-72d7dbf49c46248101fe2b44",
+        "source-32dd3e84b584223ff4c9ffab"
+      ],
+      "text": "L’organisme humain dépend de son alimentation pour se procurer la vitamine A. Des aliments d’origine animale et végétale en apportent. Le foie des animaux en est une source très riche. Des végétaux fournissent du bêta-carotène, une provitamine A, c’est-à-dire une substance que le corps peut convertir en rétinol. Le bêta-carotène fait partie des caroténoïdes, des pigments d’autant plus abondants dans un fruit ou un légume que sa couleur est profonde ou vive. La liste des autres aliments riches en vitamine A et les quantités conseillées, qui varient selon l’âge et le sexe, ne sont pas détaillées ici.\n\nChez l’être humain, le foie est le principal organe où les rétinoïdes sont stockés et transformés. Le rétinol est la forme qui domine dans le sang. Il y circule attaché à une protéine de transport produite par le foie, la RBP4. Il entre ensuite dans les cellules, surtout grâce à un récepteur placé à leur surface. Là, il suit l’une de deux voies : il est converti en esters de rétinol, une forme de réserve, ou il est transformé en rétinal puis en acide rétinoïque. D’autres enzymes dégradent l’acide rétinoïque.\n\nL’organisme maintient assez stable le taux de rétinol dans le sang. Ce taux ne reflète donc bien les réserves du foie que lorsqu’elles sont presque épuisées ou extrêmement élevées."
+    },
+    {
+      "heading": "Une action directe sur les gènes",
+      "refs": [
+        "source-499f3dec23d488149598d46c",
+        "source-3007321aa0737abe365ba943"
+      ],
+      "text": "Une grande partie des effets de la vitamine A passe par l’acide rétinoïque. Dans le noyau de la cellule, il se fixe sur des protéines appelées récepteurs de l’acide rétinoïque, ou RAR, dont il existe trois types : alpha, bêta et gamma. Chacun s’associe à un second récepteur, le RXR. Le couple ainsi formé se pose sur des séquences précises de l’ADN et modifie l’activité des gènes voisins ou plus éloignés qu’elles contrôlent. Ce mécanisme influence la spécialisation des cellules, l’immunité et l’utilisation de l’énergie.\n\nIl compte aussi très tôt dans la vie. Une synthèse publiée en 2012 dans Cell & Bioscience décrit le rôle de l’acide rétinoïque dans la mise en place des axes du corps et dans la formation du système nerveux, du cœur, du pancréas, des poumons et des yeux. Les preuves expérimentales qu’elle rassemble viennent en grande partie de l’animal. Des souris privées d’une enzyme majeure de sa fabrication meurent avant la naissance. À l’inverse, chez des embryons de xénope, un amphibien, produire cette enzyme là où elle n’est pas attendue provoque des malformations comparables à celles d’un excès d’acide rétinoïque. Chez ces animaux, le développement dépend donc d’un dosage précis, et pas seulement de la présence de la molécule. Ces expériences ne permettent pas de fixer une dose pour l’être humain."
+    },
+    {
+      "heading": "Le manque et ses causes",
+      "refs": [
+        "source-95dcd1ef42a23477a80bd86a",
+        "source-8d26c3fd27680ce8726b3a0d"
+      ],
+      "text": "La carence apparaît quand l’alimentation n’apporte pas assez de vitamine A pour couvrir les besoins. Des infections fréquentes, surtout la diarrhée et la rougeole, peuvent l’aggraver. Or la carence affaiblit elle-même la capacité à combattre les infections : les deux problèmes peuvent ainsi se renforcer.\n\nL’OMS la juge courante dans les pays en développement et rare dans les pays développés. Elle y voit un problème de santé publique dans plus de la moitié des pays, en particulier en Afrique et en Asie du Sud-Est. Une page de l’OMS mise à jour en août 2023 parle d’environ 190 millions d’enfants d’âge préscolaire touchés. Elle ne précise pas à quelles années correspondent les données. Ce nombre donne un ordre de grandeur et ne permet pas de dire si la situation s’améliore."
+    },
+    {
+      "heading": "Les atteintes de l’œil et du reste du corps",
+      "refs": [
+        "source-95dcd1ef42a23477a80bd86a",
+        "source-72d7dbf49c46248101fe2b44"
+      ],
+      "text": "La vitamine A sert à produire les pigments de la rétine, la membrane sensible à la lumière qui tapisse le fond de l’œil. Son manque peut donc gêner la vue. L’un des premiers signes de la carence est la cécité nocturne, c’est-à-dire une grande difficulté ou une impossibilité à voir quand la lumière est faible. L’OMS la dit fréquente pendant la grossesse dans les pays en développement.\n\nElle fait partie de la xérophtalmie, nom donné à l’ensemble des atteintes de l’œil dues au manque de vitamine A. Les stades légers comprennent aussi les taches de Bitot, un autre signe oculaire de la carence. Les stades plus avancés touchent la cornée, la partie transparente à l’avant de l’œil. Elle se dessèche, peut s’ulcérer, puis se détruire, ce que les médecins appellent la kératomalacie. Ces lésions peuvent rendre aveugle.\n\nSelon une estimation de l’OMS, dont la page ne précise pas l’année, 250 000 à 500 000 enfants carencés deviennent aveugles chaque année, et la moitié d’entre eux meurent dans les 12 mois qui suivent la perte de la vue.\n\nLes conséquences dépassent l’œil. Même légère et sans signe visible, la carence peut accroître chez l’enfant le risque d’infections respiratoires et de diarrhées, ralentir la croissance et le développement des os et réduire les chances de survivre à une maladie grave. Elle contribue aussi à la mortalité maternelle et à d’autres complications de la grossesse et de l’allaitement."
+    },
+    {
+      "heading": "Comment la carence est évaluée",
+      "refs": [
+        "source-95dcd1ef42a23477a80bd86a"
+      ],
+      "text": "La carence peut se définir de deux façons. La première repose sur les signes cliniques : les différents stades de la xérophtalmie servent d’indicateurs, à commencer par la cécité nocturne. La seconde repose sur le dosage du rétinol dans le sang, qui permet de repérer une carence avant ces signes. On parle alors de carence subclinique.\n\nL’OMS retient, chez l’enfant comme chez l’adulte, une concentration de rétinol inférieure à 0,70 µmol/L dans le plasma ou le sérum, la partie liquide du sang, comme indice d’une carence subclinique. Une valeur inférieure à 0,35 µmol/L indique une carence grave. Ces seuils figurent dans son système d’information sur la nutrition, qui cite parmi ses références un document de l’OMS de 2011 sur ce dosage.\n\nIls servent surtout à décrire une population. Comme le taux sanguin varie peu tant que les réserves du foie ne sont ni très basses ni très hautes, l’OMS estime que ce dosage convient mieux à l’étude d’un groupe qu’à celle d’une personne isolée."
+    },
+    {
+      "heading": "La supplémentation des jeunes enfants",
+      "refs": [
+        "source-8d26c3fd27680ce8726b3a0d",
+        "source-991ac6d151af4a4647602e67"
+      ],
+      "text": "Pour lutter contre la carence, de nombreux pays ont inscrit la distribution de vitamine A aux nourrissons et aux enfants dans leur politique de santé. L’OMS consacre une fiche à cette mesure et y cite des travaux portant sur les enfants de 6 mois à 5 ans. Les suppléments sont notamment remis lors des visites de santé ordinaires et des vaccinations.\n\nCes programmes s’appuient sur la capacité du corps à stocker la vitamine. Dans cette fiche mise à jour en 2023, l’OMS indique qu’une forte dose peut être donnée sans danger aux enfants à la place de petites doses plus fréquentes, car elle est mise en réserve puis libérée selon les besoins. Cette affirmation concerne une intervention de santé publique encadrée et ne vaut pas pour toute prise de vitamine A.\n\nLe but est de réduire les maladies et les décès liés aux infections de l’enfance. L’effet a été mesuré par une synthèse du réseau Cochrane, spécialisé dans l’évaluation des soins, qui met à jour sa version de 2017. Elle porte sur des enfants de 6 mois à 5 ans vivant hors de l’hôpital et sans maladie ni infection au départ. Dans 19 essais réunissant 1 202 382 enfants, le risque de décès, toutes causes confondues, est réduit de 12 % par rapport au groupe témoin. Les auteurs accordent un haut niveau de confiance à ce résultat.\n\nCette baisse est relative : elle compare deux groupes et n’indique pas combien de décès sont évités pour un nombre donné d’enfants. Elle provient de la mise en commun des essais, et non de chacun d’eux. Le bénéfice est décrit chez des enfants exposés à la carence. La synthèse retrouve une baisse des décès par diarrhée, mais pas de différence démontrée pour ceux dus à la rougeole ou aux maladies respiratoires. Elle signale aussi un risque accru de vomissements dans les 48 heures qui suivent la prise.\n\nLes doses, leur rythme et le traitement d’une carence déclarée sont fixés par des recommandations professionnelles."
+    },
+    {
+      "heading": "La question de l’excès",
+      "refs": [
+        "source-95dcd1ef42a23477a80bd86a",
+        "source-8d26c3fd27680ce8726b3a0d",
+        "source-3007321aa0737abe365ba943",
+        "source-72d7dbf49c46248101fe2b44"
+      ],
+      "text": "La vitamine A n’est pas une substance dont l’effet utile augmenterait sans fin avec la quantité. Chez l’être humain, prise au-delà des besoins, elle peut s’accumuler dans le corps et causer de graves problèmes de santé, indique l’encyclopédie médicale américaine MedlinePlus. Le taux de rétinol dans le sang renseigne sur les réserves du foie lorsqu’elles deviennent extrêmement élevées.\n\nL’expérience animale apporte un élément distinct, qui concerne l’embryon. Chez le xénope, un amphibien, trop d’acide rétinoïque perturbe le développement. Ce résultat ne permet pas de savoir à partir de quelle quantité l’alimentation ou les suppléments deviennent nocifs pour l’être humain. Les limites à ne pas dépasser, notamment pendant la grossesse, sont fixées par les autorités sanitaires et ne peuvent pas se déduire de ces expériences."
+    },
+    {
+      "heading": "Les recherches sur les maladies du foie",
+      "refs": [
+        "source-499f3dec23d488149598d46c"
+      ],
+      "text": "Le foie étant le grand réservoir de la vitamine A, des chercheurs étudient ce qui se passe quand cet équilibre se dérègle. Une synthèse publiée en 2022 dans Nutrients relie la baisse des rétinoïdes du foie, ou un affaiblissement de leurs signaux, à plusieurs maladies : le cancer du foie dit hépatocellulaire et les maladies du foie gras, liées ou non à l’alcool. Ses auteurs reconnaissent que les raisons de ce lien restent mal comprises.\n\nIls jugent prometteurs des rétinoïdes naturels ou synthétiques et des molécules plus récentes qui visent un seul type de récepteur. Une partie des résultats vient toutefois de souris et de rats, et certains se contredisent. Pour la fibrose, c’est-à-dire la formation de tissu cicatriciel dans le foie, des travaux chez l’animal observent une atténuation avec le rétinol ou l’acide rétinoïque, alors qu’un autre décrit une aggravation avec l’acide rétinoïque. La synthèse conclut que d’autres études sont nécessaires sur ce point. Ces travaux ne démontrent pas qu’un supplément de vitamine A soigne une maladie du foie chez l’être humain."
+    }
+  ],
+  "slug": "article-6e7255703317c4a8b2d84a73",
+  "sources": [
+    {
+      "edition": "PMC9002467 · 2026-12-28 · ab0e75ea04ddcdfb1ee707a7bd185a0b865f1e2643459a66ba997a1f9223f808",
+      "id": "source-499f3dec23d488149598d46c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9002467.1/PMC9002467.1.xml",
+      "policy": {
+        "attribution": "Retinoids in the Pathogenesis and Treatment of Liver Diseases · PMC9002467 · 2026-12-28 · ab0e75ea04ddcdfb1ee707a7bd185a0b865f1e2643459a66ba997a1f9223f808",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Retinoids in the Pathogenesis and Treatment of Liver Diseases · PMC9002467 · 2026-12-28 · ab0e75ea04ddcdfb1ee707a7bd185a0b865f1e2643459a66ba997a1f9223f808",
+      "url": ""
+    },
+    {
+      "edition": "PMC3325842 · 2026-12-28 · 5a15c843a01d21dc38987417dc018ebee43b806273baa68f2e5d846c24d96304",
+      "id": "source-3007321aa0737abe365ba943",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3325842.1/PMC3325842.1.xml",
+      "policy": {
+        "attribution": "Retinoic acid synthesis and functions in early embryonic development · PMC3325842 · 2026-12-28 · 5a15c843a01d21dc38987417dc018ebee43b806273baa68f2e5d846c24d96304",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Retinoic acid synthesis and functions in early embryonic development · PMC3325842 · 2026-12-28 · 5a15c843a01d21dc38987417dc018ebee43b806273baa68f2e5d846c24d96304",
+      "url": ""
+    },
+    {
+      "edition": "web-3dd6ee8006da5854 · 2026-12-28 · a40dbefd46eb8af7dda59e268344587deca049361ed29776ca6dc6e65c86b24a",
+      "id": "source-95dcd1ef42a23477a80bd86a",
+      "locator": "https://www.who.int/data/nutrition/nlis/info/vitamin-a-deficiency",
+      "policy": {
+        "attribution": "Vitamin A deficiency · web-3dd6ee8006da5854 · 2026-12-28 · a40dbefd46eb8af7dda59e268344587deca049361ed29776ca6dc6e65c86b24a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vitamin A deficiency · web-3dd6ee8006da5854 · 2026-12-28 · a40dbefd46eb8af7dda59e268344587deca049361ed29776ca6dc6e65c86b24a",
+      "url": ""
+    },
+    {
+      "edition": "web-ad30484a3c738eac · 2026-12-28 · 5c362367eb9de767e36443c0d44a74f2fc17a60b141f7558faf8e42d801e8dbc",
+      "id": "source-8d26c3fd27680ce8726b3a0d",
+      "locator": "https://www.who.int/tools/elena/interventions/vitamina-children",
+      "policy": {
+        "attribution": "Vitamin A supplementation in infants and children 6–59 months of age · web-ad30484a3c738eac · 2026-12-28 · 5c362367eb9de767e36443c0d44a74f2fc17a60b141f7558faf8e42d801e8dbc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vitamin A supplementation in infants and children 6–59 months of age · web-ad30484a3c738eac · 2026-12-28 · 5c362367eb9de767e36443c0d44a74f2fc17a60b141f7558faf8e42d801e8dbc",
+      "url": ""
+    },
+    {
+      "edition": "web-28017e7566499ea1 · 2026-12-28 · f3184f0afd416738591ee62f253418e18b0190f336edf8a1264e48e7210e2f20",
+      "id": "source-72d7dbf49c46248101fe2b44",
+      "locator": "https://medlineplus.gov/ency/article/002400.htm",
+      "policy": {
+        "attribution": "Vitamin A: MedlinePlus Medical Encyclopedia · web-28017e7566499ea1 · 2026-12-28 · f3184f0afd416738591ee62f253418e18b0190f336edf8a1264e48e7210e2f20",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vitamin A: MedlinePlus Medical Encyclopedia · web-28017e7566499ea1 · 2026-12-28 · f3184f0afd416738591ee62f253418e18b0190f336edf8a1264e48e7210e2f20",
+      "url": ""
+    },
+    {
+      "edition": "web-0d98c89b97e4e773 · 2026-12-28 · 75fb5401df459cce4dd11ef7f3b706a439f48290ba20b35af5294a1649e98258",
+      "id": "source-32dd3e84b584223ff4c9ffab",
+      "locator": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-a/",
+      "policy": {
+        "attribution": "Vitamins and minerals - Vitamin A - NHS · web-0d98c89b97e4e773 · 2026-12-28 · 75fb5401df459cce4dd11ef7f3b706a439f48290ba20b35af5294a1649e98258",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vitamins and minerals - Vitamin A - NHS · web-0d98c89b97e4e773 · 2026-12-28 · 75fb5401df459cce4dd11ef7f3b706a439f48290ba20b35af5294a1649e98258",
+      "url": ""
+    },
+    {
+      "edition": "web-0af6c1a0af668576 · 2026-12-28 · 5d8c9eb004f692c032b4fc9c4b65ef805e46254b2b7653fc31d7818821cf1b2a",
+      "id": "source-991ac6d151af4a4647602e67",
+      "locator": "https://www.cochrane.org/evidence/CD008524_vitamin-supplementation-preventing-disease-and-death-children-aged-six-months-five-years",
+      "policy": {
+        "attribution": "Vitamin A supplementation for preventing disease and death in children aged six months to five years | Cochrane · web-0af6c1a0af668576 · 2026-12-28 · 5d8c9eb004f692c032b4fc9c4b65ef805e46254b2b7653fc31d7818821cf1b2a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vitamin A supplementation for preventing disease and death in children aged six months to five years | Cochrane · web-0af6c1a0af668576 · 2026-12-28 · 5d8c9eb004f692c032b4fc9c4b65ef805e46254b2b7653fc31d7818821cf1b2a",
+      "url": ""
+    }
+  ],
+  "title": "Vitamine A",
+  "type": "Article"
+}

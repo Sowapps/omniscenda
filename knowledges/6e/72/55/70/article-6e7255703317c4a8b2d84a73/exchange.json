@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Vitamine liposoluble, étudiée en nutrition et en biochimie, regroupant le rétinol et ses dérivés actifs, nécessaire à la vision, à l'immunité et à la croissance.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "vitamine-a",
+  "filename": "article-6e7255703317c4a8b2d84a73.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "89c2745f1b05378152c7bf8df65cc25682a38d462b1f4b77c66a69e82c62e26a",
+    "layout.json": "e553371f8b38bd44a4083d5cabb7910f4309bd03d3098b84a02a0d98b1431c26",
+    "links.json": "37b4870958151b060527525619c1ba176509c32c0975b1e8c147747cc90aadff",
+    "record.json": "c45cada2218ee68c66b561f7d6f378a25913e1ca37666746da38166fa9d34cac"
+  }
+}

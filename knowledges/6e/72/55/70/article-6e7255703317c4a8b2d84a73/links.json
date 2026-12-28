@@ -1,0 +1,76 @@
+{
+  "texts": {
+    "0af4e9d60face919facb95b8cd94430ed5bdca9d6c09e743c9a609942b3d9862": [
+      [
+        259,
+        267,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        543,
+        577,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "a39626381f63412d12ed4de03ec8023959f864cc54d5251873063a471e661814": [
+      [
+        538,
+        548,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        869,
+        876,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        1019,
+        1025,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "861cc2356e63e4cc15c1747fd45377d9aed7b180d219b9718d48d246185655b9": [
+      [
+        367,
+        370,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        798,
+        807,
+        "article-ca466124d54a58d888928e7e"
+      ]
+    ],
+    "978aeff96db2bb768f0c704abcd375abb10a3161a90bb49684deebf8b5a4884e": [
+      [
+        441,
+        456,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "92d3f833123d42a5cad085e3f7e107b28073290c9c984ac6649e345b792f20cc": [
+      [
+        344,
+        356,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
+  "refused": {
+    "a39626381f63412d12ed4de03ec8023959f864cc54d5251873063a471e661814": [
+      [
+        616,
+        626,
+        "article-f4ae50b94338c8c81f5c5ee5"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Vitamine A",
+    "proper": false,
+    "forms": [
+      "Vitamine A",
+      "vitamines A"
+    ]
+  }
+}
