@@ -1,9 +1,62 @@
 {
-  "texts": {},
+  "texts": {
+    "2ad7082c30dfa67f281fe2a1f45561a6cabae1ac367db11c9dbe9fa47006b3e1": [
+      [
+        333,
+        341,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        1159,
+        1168,
+        "article-ca466124d54a58d888928e7e"
+      ],
+      [
+        1516,
+        1522,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        1636,
+        1644,
+        "article-15b732b164b68c8b7a2f6254"
+      ],
+      [
+        1652,
+        1662,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        2637,
+        2647,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "114d4f04e8e3c0e7676273604dacbf48d3298e9936f51c2b88991e201780c237": [
+      [
+        374,
+        386,
+        "article-ad92b97a58abb8eef17c865f"
+      ],
+      [
+        425,
+        437,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ],
+      [
+        443,
+        446,
+        "article-4a941c9b2a13b70fcfba5089"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Intestin grêle",
+    "proper": false,
     "forms": [
+      "Intestin grêle",
+      "intestins grêles",
       "petit intestin",
       "grêle"
     ]
