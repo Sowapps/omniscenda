@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Processus biologique de transformation profonde de la forme et du mode de vie d'un animal, comme un insecte ou un amphibien, entre larve et adulte.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/mecanismes-du-vivant",
+  "alias": "metamorphose-biologique",
+  "filename": "article-ab9f9c96d6e19176bcc56d2b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5a0cdd6a362c4b64a8cf15f6d6025e907633966950ad509886a3506efc2ecb50",
+    "layout.json": "124cba925881282a0b7a8b79cd89e46a25c80ec2eb0a5f0a69cf2f7cc9034d30",
+    "links.json": "e950b899447a218e2911f8f07cf0d4dc5f4aac87876ef1c258a557ada29e31e3",
+    "record.json": "1c81bc644d222085ee6e14a73d1ff5eb55d0d4671e8baf714c5340d652fdbaeb"
+  }
+}
