@@ -1,6 +1,36 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "8a469ecc6d3914f894722eae3e358d637a8a533e5fa04dd7d0481250df2a14bb": [
+      [
+        70,
+        80,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "341679510d58dd253d6f377cc2c3ff9b63a17f741a2241735128711ab5cb06b1": [
+      [
+        82,
+        93,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "5789b2a3daa9ef1681cb8af08c59741217548f725458009d2a3de2e118a1a0ac": [
+      [
+        1271,
+        1275,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
+  "refused": {
+    "d499117f72f03ce1b00b863cc34b5875c2a5dfce79a25ed9401cd5d800594449": [
+      [
+        504,
+        508,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ]
+  },
   "names": {
     "title": "Interruption matérielle",
     "proper": false,
