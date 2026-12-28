@@ -1,9 +1,98 @@
 {
-  "texts": {},
+  "texts": {
+    "bbbb84f09fca4703c8ae587544856ed3dc5fb8ad8d5209273d744f607489ad05": [
+      [
+        111,
+        130,
+        "article-894539f766a1995c4800d222"
+      ],
+      [
+        416,
+        437,
+        "article-5df9fc9c414e0b408e0f3283"
+      ],
+      [
+        530,
+        537,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "9aa9865da8e29643e20f10294b92e9cec06cf54d461711fc92db2868c78dac6a": [
+      [
+        659,
+        693,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "a67898bea70b7e5b0290c486b708fe79b3639054e06a3378728b6b2476226ca9": [
+      [
+        265,
+        276,
+        "article-89501becea06330fd9206e8b"
+      ],
+      [
+        632,
+        640,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "d2dc01b6e92c6e7318f6aa59c5b40e6b70a8498d37f1953a919782136b2b6cb8": [
+      [
+        956,
+        966,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "ab180d67785144c577bdf4ebfa5cf0c0b47518290c198539a10cd7216ee935cf": [
+      [
+        193,
+        208,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ],
+    "dd6caa630ecc630c3b002b7b587ef5a5314dcf8c9db70ca41879b5d19a90d923": [
+      [
+        155,
+        177,
+        "article-b94c24d9349f79b6e70a5851"
+      ]
+    ],
+    "8244c0ba33414667e0cd501c74846314987ae759be5fea69ea2c9ed294580577": [
+      [
+        626,
+        649,
+        "article-a5298034c6ead926b6e934a8"
+      ],
+      [
+        910,
+        925,
+        "article-a8f13ed5d27e2e3f7867ce58"
+      ],
+      [
+        969,
+        972,
+        "article-70b8e4dfc05d48ada6aa7d28"
+      ]
+    ],
+    "a43092524c8a502a0796355ebb2ff5415a9e10137869f83d42426b24011ddd72": [
+      [
+        35,
+        45,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        1758,
+        1766,
+        "article-cbd6a5726d779912151b60bf"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Glucide",
+    "proper": false,
     "forms": [
+      "Glucide",
       "glucides",
       "hydrate de carbone",
       "hydrates de carbone",
