@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Opération de traitement automatique des langues, en intelligence artificielle, qui découpe un texte en unités appelées tokens, traitées ensuite par un modèle de langage.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/inference",
+  "alias": "tokenisation-de-texte",
+  "filename": "article-905d29dd4dd291535ea6bdb1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "79f57944a43aa29778681340318913a3e6f5bd29220ac18dc49f30149ad3298c",
+    "layout.json": "ed51c24b55ad0c6102c361f12e8fa557c12567d04060114073dae32d49c5c59e",
+    "links.json": "dd58c54a3e4a360f78576ef4d188dc1414f6fac598a320ec5fbedc3993ba4c7e",
+    "record.json": "f30cfcf8e739d799a8227ec5b6d22de03a6fd7c181db708d962f01397c8a85a0"
+  }
+}

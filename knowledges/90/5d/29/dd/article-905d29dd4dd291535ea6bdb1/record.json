@@ -1,0 +1,215 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-905d29dd4dd291535ea6bdb1",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La tokenisation de texte est l'opération de traitement automatique des langues qui découpe un texte en unités appelées tokens, qu'un modèle de langage traite ensuite. Un token peut être un mot, un fragment de mot, un caractère ou un octet. L'octet est une petite unité de données informatiques qui peut prendre 256 valeurs différentes. Dans beaucoup de modèles de langage, le découpage s'appuie sur un vocabulaire, c'est-à-dire une liste finie de tokens fixée avant l'entraînement du modèle. Celui de GPT-2, par exemple, compte 50 257 entrées. Les fragments de mots, ou sous-mots, sont devenus dominants dans de nombreux domaines, car ils permettent de garder un vocabulaire réduit tout en représentant des mots rares ou inconnus. Ce choix technique a des conséquences sur le coût des calculs, sur l'égalité de traitement entre les langues et sur certaines tâches, comme l'arithmétique.",
+  "leadRefs": [
+    "source-11a0350d66319eb9f36d13e4",
+    "source-4da5b54d75da0c10011d1075",
+    "source-48e35235f6a4ac23e35ed02a",
+    "source-ec0982f9a4f4319dc0cf7d20",
+    "source-cf92fe0045c845d084e23bd1"
+  ],
+  "policy": {
+    "attribution": "Tokenisation de texte",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une notion qui a changé de sens",
+      "refs": [
+        "source-11a0350d66319eb9f36d13e4",
+        "source-e7dd5018d7f81fc156762dc0"
+      ],
+      "text": "Le mot « token » a d'abord désigné une unité typographique. Dans les écritures qui séparent les mots par des espaces, comme l'alphabet latin, il s'agissait en gros d'une suite de signes sans espace ni ponctuation, ou d'un signe de ponctuation. Cette unité ne coïncide pas toujours avec le mot au sens linguistique : l'anglais « don't » peut former un seul token alors qu'il réunit deux mots, « do » et « not ».\n\nUne synthèse sur l'histoire de la tokenisation, diffusée en 2021 par Sabrina Mielke et ses coauteurs, décrit un changement de sens lié aux modèles de langage neuronaux, c'est-à-dire fondés sur des réseaux de neurones artificiels. Deux raisons y sont avancées : les bons résultats obtenus avec des sous-mots en traduction automatique et le besoin technique d'un vocabulaire de taille fixe. Le token n'a alors plus eu à ressembler à un mot. L'ancien découpage, selon les espaces et la ponctuation, est souvent appelé « prétokenisation » lorsqu'il précède la division en sous-mots.\n\nUn article de Rico Sennrich et de ses coauteurs, publié en 2016, a joué un rôle important dans cette évolution. Il adaptait à la segmentation des mots un procédé de compression de données décrit en 1994 par Gage, le codage par paires d'octets, en anglais byte pair encoding ou BPE. Le but était de traduire des mots rares ou absents du vocabulaire, notamment des noms propres et des mots composés, en les écrivant comme des suites d'unités plus petites. Aux tâches d'évaluation retenues, de l'anglais vers l'allemand et vers le russe, les modèles à sous-mots ont dépassé un système de référence qui recourait à un dictionnaire pour les mots inconnus."
+    },
+    {
+      "heading": "Du texte aux identifiants",
+      "refs": [
+        "source-811263858a10670c43c207d6",
+        "source-11a0350d66319eb9f36d13e4"
+      ],
+      "text": "Un modèle neuronal ne reçoit pas directement des lettres. Le programme de tokenisation, ou tokeniseur, découpe le texte, puis remplace chaque token par son identifiant, un nombre qui correspond à son entrée dans le vocabulaire. Le modèle travaille sur cette suite d'identifiants. Quand il produit du texte, l'opération inverse, la détokenisation, reconvertit les identifiants en caractères.\n\nLe vocabulaire peut aussi contenir des symboles spéciaux, qui signalent par exemple le début ou la fin d'une séquence, ou encore un élément inconnu.\n\nLe retour au texte de départ n'est pas toujours exact. Certains tokeniseurs normalisent l'écriture ou fusionnent les différents types d'espaces, et cette information est alors perdue. SentencePiece, un outil libre présenté en 2018, limite cette perte en traitant l'espace comme un symbole ordinaire, noté par un signe visible. Il permet ainsi de reconstituer le texte normalisé, qui peut toutefois différer du texte brut si la normalisation l'a modifié."
+    },
+    {
+      "heading": "Un compromis sur la taille des unités",
+      "refs": [
+        "source-48e35235f6a4ac23e35ed02a",
+        "source-11a0350d66319eb9f36d13e4",
+        "source-4da5b54d75da0c10011d1075"
+      ],
+      "text": "Découper en mots entiers donne des séquences courtes, mais chaque forme distincte exige sa propre entrée : « love », « loving » et « loved » en occupent trois. Le vocabulaire devient très grand, ce qui augmente la mémoire et les calculs nécessaires. Un mot absent de la liste est remplacé par un symbole « inconnu », et le modèle ne peut pas le traiter.\n\nDécouper en caractères produit l'effet inverse. Le vocabulaire est petit et presque tout mot peut être écrit, mais les séquences s'allongent beaucoup et chaque unité porte peu de sens.\n\nLes sous-mots occupent une position intermédiaire. Les mots courants restent entiers, tandis que les mots rares sont décomposés. L'anglais « annoyingly » peut ainsi devenir « annoying » et « ly », ou « annoy », « ing » et « ly », selon le vocabulaire. Il n'existe donc pas de découpage unique valable pour tous les modèles, et les morceaux obtenus ne correspondent pas forcément à des unités de sens.\n\nLa longueur des séquences compte, car le coût de calcul dépend surtout du nombre d'étapes que le modèle exécute, donc du nombre de tokens. Agrandir le vocabulaire allonge les tokens en moyenne et réduit ce nombre, mais alourdit d'autres parties du modèle. Selon un article de 2024 sur une architecture concurrente, le passage de Llama 2 à Llama 3, deux modèles de langage, a porté la taille moyenne d'un token de 3,7 à 4,4 octets, au prix d'une table de représentation des tokens 4 fois plus grande."
+    },
+    {
+      "heading": "Les principaux algorithmes de sous-mots",
+      "refs": [
+        "source-a15b1f7a6eafe78830c70c64",
+        "source-48e35235f6a4ac23e35ed02a",
+        "source-e7dd5018d7f81fc156762dc0"
+      ],
+      "text": "La documentation de Transformers, bibliothèque logicielle de la société Hugging Face, présente trois algorithmes : BPE, WordPiece et Unigram. Tous construisent leur vocabulaire à partir d'un corpus, c'est-à-dire d'un ensemble de textes d'entraînement.\n\nBPE part des caractères isolés. Il compte les paires de symboles voisins, fusionne la plus fréquente en un nouveau symbole, puis recommence. Le nombre de fusions, choisi à l'avance, détermine la taille finale du vocabulaire. Une variante part des 256 valeurs possibles d'un octet, ce qui évite tout symbole inconnu. GPT-2 l'emploie : ses 50 257 entrées réunissent ces 256 valeurs, 50 000 fusions et un symbole de fin de texte.\n\nWordPiece, associé au modèle BERT et à sa famille, procède aussi par fusions, mais avec un autre critère. Il privilégie les paires dont les éléments apparaissent ensemble plus souvent que leur fréquence individuelle ne le laisserait attendre. Dans l'exemple de la documentation, « u » et « g » se suivent 20 fois, « g » et « s » seulement 5 fois. BPE préfère la première paire, parce qu'elle est plus fréquente. WordPiece donne un meilleur score à la seconde, 0,050 contre 0,028, parce que « s » n'apparaît qu'avec « g » dans ce petit corpus.\n\nUnigram fonctionne par élimination. Il retire par étapes les tokens les moins utiles pour représenter le corpus, en conservant toujours les caractères de base. Comme un même mot peut alors se découper de plusieurs façons, il retient la plus probable. Il peut aussi varier les découpages pendant l'entraînement, alors que BPE applique des règles de fusion qui donnent toujours le même résultat.\n\nSentencePiece n'est pas un quatrième algorithme, mais un outil qui met en œuvre BPE ou Unigram. D'après la même documentation, BPE est l'algorithme le plus répandu dans la bibliothèque Transformers, devant Unigram. Ce classement ne vaut pas nécessairement pour l'ensemble des modèles existants."
+    },
+    {
+      "heading": "Des langues inégalement découpées",
+      "refs": [
+        "source-48e35235f6a4ac23e35ed02a",
+        "source-11a0350d66319eb9f36d13e4",
+        "source-811263858a10670c43c207d6",
+        "source-ec0982f9a4f4319dc0cf7d20",
+        "source-4da5b54d75da0c10011d1075"
+      ],
+      "text": "Le découpage selon les espaces ne convient pas à toutes les écritures. Le chinois et le japonais n'en placent pas entre les mots. On peut alors prendre chaque caractère pour un token ou apprendre les sous-mots directement sur le texte brut, comme le fait SentencePiece. Les sous-mots sont aussi utiles pour des langues comme le turc, qui forme de longs mots en enchaînant des éléments.\n\nUn vocabulaire partagé entre plusieurs langues ne les sert pas toutes également. Une étude d'Aleksandar Petrov et de ses coauteurs, présentée en 2023 à la conférence NeurIPS, a comparé le nombre d'unités nécessaires pour un même texte traduit dans différentes langues. L'écart atteint jusqu'à 15 fois dans certains cas. Il persiste avec des tokeniseurs conçus pour être multilingues. Les modèles qui travaillent sur des caractères ou des octets n'y échappent pas : pour certaines paires de langues, la longueur varie de plus de 4 fois. Il s'agit de cas extrêmes, et non d'écarts moyens.\n\nSelon les auteurs, les locuteurs des langues défavorisées peuvent payer plus cher les services commerciaux, attendre plus longtemps et fournir moins de texte au modèle, dont la capacité de lecture est limitée. Ils recommandent d'entraîner les futurs modèles avec des tokeniseurs à sous-mots plus équitables entre les langues.\n\nLe découpage peut aussi toucher aux représentations du genre. La synthèse de 2021 rapporte des travaux selon lesquels les vocabulaires BPE favorisent les formes masculines. Celles-ci sont plus fréquentes et, en français ou en italien, la forme féminine s'obtient souvent en ajoutant un élément à la forme masculine. Un traitement par caractères réduirait en partie ce déséquilibre."
+    },
+    {
+      "heading": "Des effets sur le calcul et l'orthographe",
+      "refs": [
+        "source-cf92fe0045c845d084e23bd1",
+        "source-4da5b54d75da0c10011d1075",
+        "source-11a0350d66319eb9f36d13e4"
+      ],
+      "text": "La manière de couper les nombres peut modifier les réponses d'un modèle. Une étude d'Aaditya Singh et DJ Strouse, diffusée en 2024, a porté sur des additions soumises à GPT-3.5 et à GPT-4. Le tokeniseur de ces modèles regroupe les chiffres par blocs de 3 au plus, en partant de la gauche. Un nombre de sept chiffres donne ainsi deux blocs de trois, puis un chiffre isolé, alors que l'usage écrit groupe les chiffres à partir de la droite.\n\nEn insérant des virgules pour imposer un découpage depuis la droite, les auteurs ont obtenu une exactitude jusqu'à 20 % plus élevée. L'écart était plus faible pour les plus grands modèles, sans disparaître. Ces résultats concernent des additions de nombres de 7 à 9 chiffres et des versions précises de ces modèles. Ils ne mesurent pas le niveau en mathématiques des systèmes plus récents. D'autres modèles, comme LLaMa et PaLM, attribuaient alors un token à chaque chiffre.\n\nUn autre effet tient au fait qu'un modèle reçoit des tokens entiers, sans accès direct aux octets qui les composent. Les auteurs d'un article de 2024, qui proposent de se passer de tokeniseur, associent à la tokenisation une faible connaissance de l'orthographe et une sensibilité aux textes bruités, par exemple mal saisis. Ils rapportent que leur propre modèle, qui travaille sur les octets, résiste mieux au bruit que les modèles à tokeniseur et obtient de meilleurs résultats sur des tâches d'orthographe.\n\nL'avantage des unités plus petites face au bruit n'est toutefois pas établi dans tous les cas. La synthèse de 2021 cite un examen de plusieurs systèmes de traduction automatique travaillant sur les caractères, publié la même année : ils ne s'adaptaient pas mieux à de nouveaux domaines. Un autre travail de 2021 aboutit à un constat semblable pour des textes bruités rédigés par des internautes. Ces travaux sont antérieurs au modèle de 2024, et la synthèse n'en tire aucune conclusion sur l'orthographe."
+    },
+    {
+      "heading": "Vers des modèles sans tokeniseur",
+      "refs": [
+        "source-4da5b54d75da0c10011d1075",
+        "source-11a0350d66319eb9f36d13e4"
+      ],
+      "text": "Faire travailler un modèle directement sur les octets supprimerait le vocabulaire fixe. L'obstacle principal est le coût : les séquences deviennent très longues, ce qui rend l'entraînement de grands modèles très onéreux.\n\nLe Byte Latent Transformer, décrit en 2024 par une équipe comprenant des chercheurs de Meta, tente de contourner cette difficulté. Il regroupe les octets en segments de longueur variable, sans liste préétablie. Un petit modèle estime à quel point l'octet suivant est difficile à prévoir. Les passages prévisibles forment de longs segments, qui demandent peu de calcul, et les passages incertains sont coupés plus finement.\n\nSes auteurs annoncent des performances égales à celles de Llama 3 pour un même budget de calcul à l'entraînement, avec jusqu'à 50 % d'opérations en moins à l'utilisation. Leurs essais vont jusqu'à 8 milliards de paramètres, les valeurs ajustées pendant l'entraînement. Ces résultats proviennent des concepteurs du système et n'établissent pas à eux seuls que la méthode convienne à tous les usages.\n\nLa synthèse de 2021, antérieure à ces travaux, concluait qu'aucune solution unique ne conviendrait sans doute jamais à toutes les applications."
+    }
+  ],
+  "slug": "article-905d29dd4dd291535ea6bdb1",
+  "sources": [
+    {
+      "edition": "web-3659160269ff6252 · 2026-12-28 · 17d96579e83c664509980a761dab52193e059ab264abbcaa02a583f190552667",
+      "id": "source-11a0350d66319eb9f36d13e4",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2112.10508",
+      "policy": {
+        "attribution": "[2112.10508] Between words and characters: A Brief History of Open-Vocabulary Modeling and Tokenization in NLP · web-3659160269ff6252 · 2026-12-28 · 17d96579e83c664509980a761dab52193e059ab264abbcaa02a583f190552667",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2112.10508] Between words and characters: A Brief History of Open-Vocabulary Modeling and Tokenization in NLP · web-3659160269ff6252 · 2026-12-28 · 17d96579e83c664509980a761dab52193e059ab264abbcaa02a583f190552667",
+      "url": ""
+    },
+    {
+      "edition": "web-6011c84d96bdc45f · 2026-12-28 · 29773194b4ebee773b62e3b7dfe0d2d34f1b6b609086caa6ab94ba8bfecdd62c",
+      "id": "source-4da5b54d75da0c10011d1075",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2412.09871",
+      "policy": {
+        "attribution": "[2412.09871] Byte Latent Transformer: Patches Scale Better Than Tokens · web-6011c84d96bdc45f · 2026-12-28 · 29773194b4ebee773b62e3b7dfe0d2d34f1b6b609086caa6ab94ba8bfecdd62c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2412.09871] Byte Latent Transformer: Patches Scale Better Than Tokens · web-6011c84d96bdc45f · 2026-12-28 · 29773194b4ebee773b62e3b7dfe0d2d34f1b6b609086caa6ab94ba8bfecdd62c",
+      "url": ""
+    },
+    {
+      "edition": "web-dd1f3c6cae986eef · 2026-12-28 · d413f87eb4d00fc1f29054fa27e524b1b31be6bd99820543e4d5c5110892f0e6",
+      "id": "source-48e35235f6a4ac23e35ed02a",
+      "locator": "https://huggingface.co/docs/transformers/tokenizer_summary",
+      "policy": {
+        "attribution": "Tokenization algorithms · Hugging Face · web-dd1f3c6cae986eef · 2026-12-28 · d413f87eb4d00fc1f29054fa27e524b1b31be6bd99820543e4d5c5110892f0e6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tokenization algorithms · Hugging Face · web-dd1f3c6cae986eef · 2026-12-28 · d413f87eb4d00fc1f29054fa27e524b1b31be6bd99820543e4d5c5110892f0e6",
+      "url": ""
+    },
+    {
+      "edition": "web-145a0e6a7aaf5b6c · 2026-12-28 · 3989ae8bc405bb53456fd294adad2cc1d6992bfc5bdb3b8f6c458ffbb8c66a67",
+      "id": "source-ec0982f9a4f4319dc0cf7d20",
+      "locator": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract.html",
+      "policy": {
+        "attribution": "Language Model Tokenizers Introduce Unfairness Between Languages · web-145a0e6a7aaf5b6c · 2026-12-28 · 3989ae8bc405bb53456fd294adad2cc1d6992bfc5bdb3b8f6c458ffbb8c66a67",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Language Model Tokenizers Introduce Unfairness Between Languages · web-145a0e6a7aaf5b6c · 2026-12-28 · 3989ae8bc405bb53456fd294adad2cc1d6992bfc5bdb3b8f6c458ffbb8c66a67",
+      "url": ""
+    },
+    {
+      "edition": "web-c3bcd4c61dbf3b6c · 2026-12-28 · af492df543b05d4ff924eb401a9b4d517f5110a682e2bf91775db87250f12293",
+      "id": "source-cf92fe0045c845d084e23bd1",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2402.14903",
+      "policy": {
+        "attribution": "[2402.14903] 1Illustrating the dependence of frontier model arithmetic performance on tokenization. We show how using commas can enforce right-to-left (R2L) tokenization for the same addition problem. R2L tokenization leads to improved mode · web-c3bcd4c61dbf3b6c · 2026-12-28 · af492df543b05d4ff924eb401a9b4d517f5110a682e2bf91775db87250f12293",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2402.14903] 1Illustrating the dependence of frontier model arithmetic performance on tokenization. We show how using commas can enforce right-to-left (R2L) tokenization for the same addition problem. R2L tokenization leads to improved mode · web-c3bcd4c61dbf3b6c · 2026-12-28 · af492df543b05d4ff924eb401a9b4d517f5110a682e2bf91775db87250f12293",
+      "url": ""
+    },
+    {
+      "edition": "web-6dcfa4d251fed52c · 2026-12-28 · 4c23b7fa31d9252220499d7900a7db3dc5f3abfde1e9806ec15413812002d7ac",
+      "id": "source-e7dd5018d7f81fc156762dc0",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1508.07909",
+      "policy": {
+        "attribution": "[1508.07909] Neural Machine Translation of Rare Words with Subword Units · web-6dcfa4d251fed52c · 2026-12-28 · 4c23b7fa31d9252220499d7900a7db3dc5f3abfde1e9806ec15413812002d7ac",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1508.07909] Neural Machine Translation of Rare Words with Subword Units · web-6dcfa4d251fed52c · 2026-12-28 · 4c23b7fa31d9252220499d7900a7db3dc5f3abfde1e9806ec15413812002d7ac",
+      "url": ""
+    },
+    {
+      "edition": "web-4ab1f65fbac3a3b0 · 2026-12-28 · 73b90595f5da16316ac5069edbb691b045f08c5c4a860d76771b94137a59d161",
+      "id": "source-811263858a10670c43c207d6",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1808.06226",
+      "policy": {
+        "attribution": "[1808.06226] SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing · web-4ab1f65fbac3a3b0 · 2026-12-28 · 73b90595f5da16316ac5069edbb691b045f08c5c4a860d76771b94137a59d161",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1808.06226] SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing · web-4ab1f65fbac3a3b0 · 2026-12-28 · 73b90595f5da16316ac5069edbb691b045f08c5c4a860d76771b94137a59d161",
+      "url": ""
+    },
+    {
+      "edition": "web-a57db9a437e952bf · 2026-12-28 · cb35f86baa0a63370f179f8e2554af4ea1120ab6f9157e2698ed9d5b7c44c724",
+      "id": "source-a15b1f7a6eafe78830c70c64",
+      "locator": "https://huggingface.co/docs/transformers/v5.13.0/tokenizer_summary",
+      "policy": {
+        "attribution": "Tokenization algorithms · Hugging Face · web-a57db9a437e952bf · 2026-12-28 · cb35f86baa0a63370f179f8e2554af4ea1120ab6f9157e2698ed9d5b7c44c724",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tokenization algorithms · Hugging Face · web-a57db9a437e952bf · 2026-12-28 · cb35f86baa0a63370f179f8e2554af4ea1120ab6f9157e2698ed9d5b7c44c724",
+      "url": ""
+    }
+  ],
+  "title": "Tokenisation de texte",
+  "type": "Article"
+}
