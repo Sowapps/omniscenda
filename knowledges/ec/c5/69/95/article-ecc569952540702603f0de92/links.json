@@ -27,7 +27,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "dd1b2418804eed6b838cbd088f46812aa7797ca548957ee8b37d3a334e305a94": [
+      [
+        48,
+        62,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
   "names": {
     "title": "Cheeseburger",
     "proper": false,
