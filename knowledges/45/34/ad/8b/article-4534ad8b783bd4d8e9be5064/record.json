@@ -1,0 +1,168 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4534ad8b783bd4d8e9be5064",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La température corporelle est la grandeur qui indique le degré de chaleur du corps d'un être humain ou d'un animal. Mesurée avec un thermomètre, elle compte en médecine parmi les signes vitaux, c'est-à-dire les mesures simples qui renseignent sur l'état général d'un patient. On distingue la température centrale, celle des parties profondes du corps, de celle des tissus de la périphérie, qui peuvent être plus froids. Chez l'être humain, la valeur de 37 °C, fixée au XIXe siècle, sert encore de repère courant. Une étude américaine publiée en 2020 dans eLife montre toutefois que la température normale des adultes des États-Unis, prise dans la bouche, est en moyenne plus basse. Le résultat dépend aussi de la personne, de l'heure, de l'endroit du corps et de l'appareil. Une température trop haute peut traduire une fièvre, une température centrale trop basse une hypothermie.",
+  "leadRefs": [
+    "source-d82ea645c574030436fa2d63",
+    "source-edc1c894790431cf4b2f41ab",
+    "source-8d46121fa3964b4b8c62a2d2",
+    "source-719b60401cda8124b9b7ef73"
+  ],
+  "policy": {
+    "attribution": "Température corporelle",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "La chaleur du corps et ses échanges",
+      "refs": [
+        "source-8d46121fa3964b4b8c62a2d2",
+        "source-c579790ef29e28538ef3efa1"
+      ],
+      "text": "Le corps produit de la chaleur par son métabolisme de base, c'est-à-dire l'activité minimale qui le maintient en vie, et en cède à ce qui l'entoure. Une synthèse médicale sur l'hypothermie, publiée en 2022 dans l'International Journal of Environmental Research and Public Health, décrit quatre voies de perte vers un milieu froid. La conduction est le passage de la chaleur par contact. La convection est son transport par l'air ou l'eau en mouvement. Le rayonnement se fait à distance, sans contact. L'évaporation emporte de la chaleur quand l'eau, par exemple celle de la sueur, quitte la peau.\n\nLe système nerveux règle ces échanges. Une synthèse scientifique publiée en 2016, consacrée à la commande de la température par le système nerveux central, décrit un réseau qui combine les signaux venus de la peau, des organes internes et du cerveau. L'hypothalamus, une région du cerveau, y tient une place centrale. Contre le froid, ce réseau resserre les vaisseaux de la peau, ce qui limite les pertes. Il augmente aussi la production de chaleur par le frisson des muscles et par la graisse brune, un tissu spécialisé dans cette tâche. Contre la chaleur, les vaisseaux de la peau s'élargissent et la transpiration refroidit le corps. Les comportements qui limitent ou favorisent les pertes de chaleur complètent ces réponses.\n\nLe détail de ces circuits restait à éclaircir en 2016. Selon une hypothèse présentée dans cette synthèse, des neurones de l'hypothalamus eux-mêmes sensibles à la chaleur joueraient un rôle clé, mais les preuves directes manquaient encore.\n\nLa chaleur circule également à l'intérieur du corps. Après une exposition au froid, le centre encore chaud continue d'en céder à la périphérie refroidie, surtout par la circulation du sang. La température centrale peut donc baisser encore alors que la personne n'est plus dans le froid.\n\nLe frisson freine ce refroidissement. Selon la synthèse de 2022, la température centrale chute plus vite quand il manque, ce qui peut arriver chez une personne épuisée, sous sédatif ou gravement malade. La taille compte aussi : les enfants et les adultes petits et minces ont une grande surface de peau par rapport à leur poids, et perdent plus facilement leur chaleur."
+    },
+    {
+      "heading": "Des repères variables",
+      "refs": [
+        "source-d82ea645c574030436fa2d63",
+        "source-e9b37678d78c2088e9c762a3"
+      ],
+      "text": "Il n'existe pas une température unique qui serait normale pour tous et à toute heure. Une revue systématique publiée en 2019 dans Open Forum Infectious Diseases a réuni 36 études portant sur des adultes en bonne santé de 18 ans et plus. Elle calcule un intervalle pour chaque endroit de mesure : de 36,32 à 37,76 °C dans le rectum, de 35,76 à 37,52 °C dans l'oreille, de 35,73 à 37,41 °C dans la bouche et de 35,01 à 36,93 °C sous l'aisselle.\n\nCes intervalles s'étendent sur deux écarts-types de part et d'autre de la moyenne : ils décrivent la dispersion des mesures. Ce sont des repères statistiques, qui ne suffisent pas à dire si une personne est malade ou en bonne santé. Le repère de 37 °C ne doit pas non plus être lu comme une frontière entre santé et maladie.\n\nL'étude parue en 2020 dans eLife a analysé 677 423 mesures faites aux États-Unis. Elle trouve des températures plus élevées chez les personnes jeunes, chez les femmes, lorsque la masse corporelle est plus grande et lorsque la mesure est prise plus tard dans la journée. Ses auteurs soulignent que ces observations rejoignent de nombreux travaux antérieurs, dont les plus anciens datent du XIXe siècle.\n\nLa revue de 2019 va dans le même sens pour l'âge : à partir de 60 ans, la température est plus basse de 0,23 °C en moyenne que chez les adultes plus jeunes. Elle ne trouve en revanche qu'une différence non significative entre les sexes. L'écart entre femmes et hommes n'est donc pas retrouvé partout.\n\nCe sont des tendances relevées dans de grands groupes. Elles ne disent pas quelle est la température habituelle d'une personne donnée. Elles montrent en revanche pourquoi un même chiffre peut avoir un sens différent selon l'âge, l'heure ou l'endroit de la mesure.\n\nCes résultats portent sur des êtres humains et ne permettent pas d'indiquer la température normale d'autres espèces animales."
+    },
+    {
+      "heading": "Une baisse au fil des générations",
+      "refs": [
+        "source-d82ea645c574030436fa2d63"
+      ],
+      "text": "La même étude de 2020 a cherché à savoir si la température moyenne avait changé aux États-Unis depuis le XIXe siècle. Elle réunit trois ensembles de données : des vétérans de l'armée de l'Union, le camp du Nord pendant la guerre de Sécession, mesurés entre 1860 et 1940 ; une enquête nationale de santé menée de 1971 à 1975 ; et une base de données de Stanford couvrant les années 2007 à 2017.\n\nLes auteurs trouvent une baisse régulière d'environ 0,03 °C par décennie de naissance. Entre les hommes nés au début du XIXe siècle et ceux nés à la fin du XXe, l'écart atteint 0,59 °C. Chez les femmes, pour lesquelles les données ne commencent qu'avec les naissances de 1890, il est de 0,32 °C.\n\nCette baisse pourrait-elle venir des thermomètres ou des méthodes, qui ont changé ? Les auteurs jugent cette explication peu probable, car ils observent aussi une diminution à l'intérieur du seul groupe des vétérans. Ils supposent en outre qu'une partie des mesures de ce groupe a été prise sous l'aisselle, où la température est plus basse que dans la bouche. Selon eux, cette différence conduirait plutôt à sous-estimer la baisse. Ils y voient donc une évolution réelle du corps et rappellent que la température est un indicateur du métabolisme, c'est-à-dire de l'énergie que l'organisme dépense.\n\nL'incertitude ne disparaît pas pour autant. L'heure des mesures faites chez les vétérans n'était pas connue, alors que la température varie au cours de la journée. L'étude ne concerne en outre que les États-Unis : elle ne prouve pas que la même baisse a eu lieu ailleurs."
+    },
+    {
+      "heading": "Mesurer selon l'endroit du corps",
+      "refs": [
+        "source-edc1c894790431cf4b2f41ab"
+      ],
+      "text": "Une synthèse parue en 2020 dans Internal and Emergency Medicine a comparé les thermomètres à partir de 46 études et de plus de 12 000 patients. Elle classe comme centrales les mesures faites dans le rectum, l'œsophage, la vessie ou l'artère pulmonaire. Elle appelle périphériques celles qui sont prises dans l'oreille, sur la tempe, dans la bouche ou sous l'aisselle. La mesure rectale y sert de référence.\n\nPar rapport à un thermomètre rectal à mercure, la température prise sous l'aisselle est plus basse en moyenne de 0,65 °C avec un appareil à mercure et de 0,67 °C avec un appareil numérique. Les appareils infrarouges utilisés dans l'oreille ou sur la tempe s'en écartent moins en moyenne. Mais une bonne moyenne n'empêche pas les erreurs sur une mesure isolée : tous effets réunis, les auteurs évoquent des différences entre mesures de l'ordre de 2 °C.\n\nPour repérer une fièvre au seuil de 38 °C, ces appareils infrarouges donnent peu de fausses alertes, mais manquent des cas. Sur 1 000 patients dont 30 % ont de la fièvre, les auteurs estiment que la mesure à la tempe reconnaît 228 patients fébriles et en manque 72. Elle signale à tort une fièvre chez 28 autres. Ils jugent faible la certitude des résultats sur les cas repérés. Ils concluent qu'une mesure périphérique inférieure à 38 °C ne permet pas d'exclure une fièvre."
+    },
+    {
+      "heading": "La fièvre, une réaction de l'organisme",
+      "refs": [
+        "source-719b60401cda8124b9b7ef73",
+        "source-edc1c894790431cf4b2f41ab",
+        "source-c579790ef29e28538ef3efa1"
+      ],
+      "text": "La fièvre n'est pas une maladie en elle-même. Le service public français d'information en santé, sur son site Santé.fr, la présente chez l'adulte comme le signe d'une réaction de l'organisme. Elle est le plus souvent due à une infection par un virus, une bactérie ou un parasite, mais peut avoir d'autres causes. D'autres signes, liés à la maladie responsable, l'accompagnent souvent.\n\nLe cerveau organise cette réaction. Selon la synthèse de 2016 sur la régulation nerveuse, des neurones de l'hypothalamus répondent aux molécules de signal du système immunitaire lors d'une infection ou d'une inflammation. La réponse passe par une substance, la prostaglandine E2. Les vaisseaux de la peau se resserrent, des frissons apparaissent et la graisse brune produit de la chaleur. Le corps retient donc davantage sa chaleur et en fabrique plus, comme lorsqu'il lutte contre le froid.\n\nLe service public parle en général de fièvre lorsque la température interne dépasse 38 °C. La synthèse de 2020 sur les thermomètres, qui porte sur des enfants et des adultes, retient elle aussi 38 °C pour comparer les appareils. Parmi les études qu'elle réunit et qui prennent la mesure rectale pour référence, la plupart utilisaient ce chiffre, mais quelques-unes employaient des valeurs plus basses ou plus hautes. Le seuil de fièvre est donc une convention répandue, et non une limite identique partout.\n\nLe chiffre seul ne révèle pas la cause de la fièvre. Il doit aussi être rapproché de l'endroit du corps où la mesure a été faite.\n\nLe seuil de 38 °C concerne ici la fièvre et ne définit pas le coup de chaleur, un accident grave lié à la chaleur dont les critères relèvent de recommandations professionnelles."
+    },
+    {
+      "heading": "L'hypothermie, quand le corps se refroidit",
+      "refs": [
+        "source-8d46121fa3964b4b8c62a2d2"
+      ],
+      "text": "La synthèse de 2022 définit l'hypothermie accidentelle comme une baisse involontaire de la température centrale au-dessous de 35 °C. Elle est dite primaire quand une personne en bonne santé perd trop de chaleur dans un milieu froid. Elle est secondaire quand une affection perturbe la production ou la régulation de la chaleur. Selon les auteurs, des milliers de personnes meurent chaque année de la forme primaire dans le monde, et le nombre de décès dus à la forme secondaire est inconnu. L'hypothermie ne se limite pas aux grands froids : dans les climats froids et tempérés, les formes légères ou modérées peuvent survenir en toute saison, en ville comme à la campagne. Les personnes blessées ou intoxiquées se refroidissent vite même dans des régions subtropicales.\n\nQuand la température centrale baisse, les autres signes vitaux diminuent en général eux aussi, et la conscience peut s'altérer. Le frisson n'est pas un indice fiable de gravité, car il peut manquer. Le danger majeur est l'arrêt cardiaque. Les auteurs placent le risque d'arrêt imminent au-dessous de 30 °C chez les patients jeunes et en bonne santé, et au-dessous de 32 °C chez les personnes âgées ou atteintes de plusieurs maladies. Ils retiennent aussi d'autres signes d'alerte, comme certains troubles du rythme cardiaque ou une tension basse.\n\nLes équipes médicales disposent de plusieurs moyens de réchauffement. Le plus souvent, elles agissent depuis l'extérieur du corps. Selon cette synthèse, les techniques internes, par exemple un cathéter chauffant placé dans un vaisseau, ne sont nécessaires que dans les cas qui résistent ou en cas d'arrêt cardiaque. Une machine peut alors assurer la circulation et l'oxygénation du sang hors du corps. Les auteurs indiquent qu'après un arrêt cardiaque, les chances de survie et de bonne récupération neurologique sont plus élevées chez les patients en hypothermie que chez ceux dont la température est normale. Cette comparaison ne vaut que pour l'arrêt cardiaque : l'hypothermie reste une urgence qui peut tuer."
+    }
+  ],
+  "slug": "article-4534ad8b783bd4d8e9be5064",
+  "sources": [
+    {
+      "edition": "PMC6946399 · 2026-12-28 · 66dbed5cb81f8ac8db1037fdfbfe5beeb89a6ec888cb585829b17efc21a3d212",
+      "id": "source-d82ea645c574030436fa2d63",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6946399.1/PMC6946399.1.xml",
+      "policy": {
+        "attribution": "Decreasing human body temperature in the United States since the Industrial Revolution · PMC6946399 · 2026-12-28 · 66dbed5cb81f8ac8db1037fdfbfe5beeb89a6ec888cb585829b17efc21a3d212",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Decreasing human body temperature in the United States since the Industrial Revolution · PMC6946399 · 2026-12-28 · 66dbed5cb81f8ac8db1037fdfbfe5beeb89a6ec888cb585829b17efc21a3d212",
+      "url": ""
+    },
+    {
+      "edition": "PMC7686821 · 2026-12-28 · 8ae84f185c6e67fe285c3d46a96737376d5306213e0a35ebbcce24325efce88e",
+      "id": "source-edc1c894790431cf4b2f41ab",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7686821.1/PMC7686821.1.xml",
+      "policy": {
+        "attribution": "The diagnostic accuracy of digital, infrared and mercury-in-glass thermometers in measuring body temperature: a systematic review and network meta-analysis · PMC7686821 · 2026-12-28 · 8ae84f185c6e67fe285c3d46a96737376d5306213e0a35ebbcce24325efce88e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The diagnostic accuracy of digital, infrared and mercury-in-glass thermometers in measuring body temperature: a systematic review and network meta-analysis · PMC7686821 · 2026-12-28 · 8ae84f185c6e67fe285c3d46a96737376d5306213e0a35ebbcce24325efce88e",
+      "url": ""
+    },
+    {
+      "edition": "PMC8744717 · 2026-12-28 · 4196f59f400cab0c95a5168e7ff39ddfdfa6bc119ad44d1158f73007a1aee16e",
+      "id": "source-8d46121fa3964b4b8c62a2d2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8744717.1/PMC8744717.1.xml",
+      "policy": {
+        "attribution": "Accidental Hypothermia: 2021 Update · PMC8744717 · 2026-12-28 · 4196f59f400cab0c95a5168e7ff39ddfdfa6bc119ad44d1158f73007a1aee16e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Accidental Hypothermia: 2021 Update · PMC8744717 · 2026-12-28 · 4196f59f400cab0c95a5168e7ff39ddfdfa6bc119ad44d1158f73007a1aee16e",
+      "url": ""
+    },
+    {
+      "edition": "web-8e7ef9350fecd85e · 2026-12-28 · 763334ef8a2e2e3b1a943940aaea12a86e0c57271ce99e196abd679263129f1f",
+      "id": "source-719b60401cda8124b9b7ef73",
+      "locator": "https://www.sante.fr/fievre-de-ladulte",
+      "policy": {
+        "attribution": "Fièvre de l’adulte | Santé.fr · web-8e7ef9350fecd85e · 2026-12-28 · 763334ef8a2e2e3b1a943940aaea12a86e0c57271ce99e196abd679263129f1f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fièvre de l’adulte | Santé.fr · web-8e7ef9350fecd85e · 2026-12-28 · 763334ef8a2e2e3b1a943940aaea12a86e0c57271ce99e196abd679263129f1f",
+      "url": ""
+    },
+    {
+      "edition": "PMC4870994 · 2026-12-28 · ae64f7b33399cd96f3f7affbad00701c4793c6e45a09fbaf2d51269fc9215e8f",
+      "id": "source-c579790ef29e28538ef3efa1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4870994.1/PMC4870994.1.xml",
+      "policy": {
+        "attribution": "Central control of body temperature · PMC4870994 · 2026-12-28 · ae64f7b33399cd96f3f7affbad00701c4793c6e45a09fbaf2d51269fc9215e8f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Central control of body temperature · PMC4870994 · 2026-12-28 · ae64f7b33399cd96f3f7affbad00701c4793c6e45a09fbaf2d51269fc9215e8f",
+      "url": ""
+    },
+    {
+      "edition": "PMC6456186 · 2026-12-28 · 815d8ac126bdf345abcd55e7cfb88f41f3e7f0f62a1b99123ae9f0e7db1b4b18",
+      "id": "source-e9b37678d78c2088e9c762a3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6456186.1/PMC6456186.1.xml",
+      "policy": {
+        "attribution": "Normal Body Temperature: A Systematic Review · PMC6456186 · 2026-12-28 · 815d8ac126bdf345abcd55e7cfb88f41f3e7f0f62a1b99123ae9f0e7db1b4b18",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Normal Body Temperature: A Systematic Review · PMC6456186 · 2026-12-28 · 815d8ac126bdf345abcd55e7cfb88f41f3e7f0f62a1b99123ae9f0e7db1b4b18",
+      "url": ""
+    }
+  ],
+  "title": "Température corporelle",
+  "type": "Article"
+}
