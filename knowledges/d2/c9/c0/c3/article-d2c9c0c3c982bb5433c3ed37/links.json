@@ -1,9 +1,81 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "fc002930f759853a99fb2b5c4ca977cb08334cd478e90e79333dddfc91ac4fbe": [
+      [
+        699,
+        708,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "c23a7ad5302d0475f5287084ecdcb765338957454a411bf62d0ad319cd7db535": [
+      [
+        728,
+        742,
+        "article-e16e2e9b282c5eaf3d34c4ca"
+      ],
+      [
+        788,
+        793,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ],
+    "10e1150ff915aa3cee452be847b9b1052143fd02bbe0cd75a828afb194538fb9": [
+      [
+        278,
+        312,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        691,
+        696,
+        "article-0bde9d7969b462f71361a120"
+      ],
+      [
+        1981,
+        1988,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ]
+  },
+  "refused": {
+    "fc002930f759853a99fb2b5c4ca977cb08334cd478e90e79333dddfc91ac4fbe": [
+      [
+        347,
+        356,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "0831fc8fdc7c9f38cd32443aaf28f1d37689d5b2bf4b078fa196e004be9a823c": [
+      [
+        133,
+        142,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "10e1150ff915aa3cee452be847b9b1052143fd02bbe0cd75a828afb194538fb9": [
+      [
+        1172,
+        1187,
+        "article-561a3d79c36b1ea734a2969f"
+      ],
+      [
+        1358,
+        1367,
+        "article-afe9ca677f5f94cb4fd7d813"
+      ],
+      [
+        1600,
+        1615,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
   "names": {
     "title": "Appertisation",
+    "proper": false,
     "forms": [
+      "Appertisation",
+      "appertisations",
       "appertisage"
     ]
   }
