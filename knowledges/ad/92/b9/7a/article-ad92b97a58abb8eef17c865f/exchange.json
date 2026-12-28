@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Technique d'imagerie médicale utilisant les rayons X pour obtenir une image de l'intérieur du corps, née de la découverte de Röntgen en 1895.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/histoire-de-la-medecine",
+  "alias": "radiographie",
+  "filename": "article-ad92b97a58abb8eef17c865f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4aff446d34c7b1146ce125bd4d9a49351dcb540c9b18a9de93908cf6c79c9121",
+    "layout.json": "fa48d968760822b8386f1412163deadf0c18ffcb9ebf07d3bc44ffb6ba9f9937",
+    "links.json": "cb0b5f46944219f485f364622a12cbc346e90b44e24027e96006ad8d38285d28",
+    "record.json": "ad9d96efe5cdfbfed1651a8bbb974c7e2985743f1df6bcdb4a8fa1d74a2e89df"
+  }
+}
