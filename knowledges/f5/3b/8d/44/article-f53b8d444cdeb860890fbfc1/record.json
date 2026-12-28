@@ -1,0 +1,207 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f53b8d444cdeb860890fbfc1",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La reconnaissance automatique de la parole, souvent désignée par le sigle RAP ou par l'anglais ASR (automatic speech recognition), est une technique d'intelligence artificielle et de traitement du signal qui transcrit automatiquement un signal sonore de parole en texte. Elle sert par exemple aux assistants vocaux personnels, à la dictée et aux échanges entre les entreprises et leurs clients. Les premières machines, au milieu du XXe siècle, ne distinguaient que quelques mots isolés. Les méthodes statistiques, puis les réseaux de neurones profonds, ont permis de traiter la parole continue et un vocabulaire étendu. Les résultats restent toutefois inégaux selon les langues, les locuteurs et les conditions d'enregistrement, et un système peut écrire des mots que personne n'a prononcés.",
+  "leadRefs": [
+    "source-4df34d499f00893d9dac72dd",
+    "source-de863d4f5efe8c9502f5efbd",
+    "source-7bd89378e2751754d55d6fe2",
+    "source-424d84a2c6a32de8b1034420",
+    "source-f7f51bc094b4e3323cceddb4"
+  ],
+  "policy": {
+    "attribution": "Reconnaissance automatique de la parole",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Pourquoi la parole est difficile à transcrire",
+      "refs": [
+        "source-4df34d499f00893d9dac72dd"
+      ],
+      "text": "Une même phrase ne produit jamais un signal unique. Un état de l'art en français consacré à l'utilisation de la linguistique en reconnaissance de la parole, antérieur à l'essor de l'apprentissage profond, distingue deux sources de variation chez les personnes qui parlent. La première sépare les locuteurs entre eux : chacun a sa voix, et s'y ajoutent les différences entre hommes et femmes, les particularités régionales et les difficultés de prononciation des locuteurs non natifs. La seconde touche un même individu, dont la voix change avec un rhume ou une émotion et dont l'élocution diffère entre un discours formel et une conversation spontanée.\n\nLes conditions d'enregistrement compliquent encore la tâche. Une ligne téléphonique ne transmet qu'une bande limitée de fréquences. De la musique, d'autres voix, les parasites du micro ou les bruits de bouche peuvent se mêler aux mots.\n\nLa langue pose ses propres pièges. En français, le singulier et le pluriel d'un même mot se prononcent souvent de la même façon : le son seul ne permet alors pas de choisir la bonne orthographe. Le système doit s'appuyer sur les mots voisins."
+    },
+    {
+      "heading": "La chaîne de traitement classique",
+      "refs": [
+        "source-4df34d499f00893d9dac72dd",
+        "source-de863d4f5efe8c9502f5efbd",
+        "source-4c6c06a57bb994eb247362c4"
+      ],
+      "text": "Pendant des décennies, les systèmes ont assemblé plusieurs composants entraînés séparément. Le traitement commence par extraire du son des valeurs numériques pertinentes, appelées vecteurs acoustiques. Il en tire plusieurs suites de mots possibles, puis retient la meilleure.\n\nLe modèle acoustique relie ces valeurs aux phones, c'est-à-dire aux sons effectivement prononcés. Il emploie typiquement des modèles de Markov cachés, des outils probabilistes qui représentent une suite d'états que l'on n'observe pas directement. Ici, chaque phone est généralement découpé en trois états, son début, son milieu et sa fin, et le modèle estime leur probabilité d'après les vecteurs observés. Un dictionnaire de prononciations fait ensuite correspondre les sons et les mots. Il peut contenir plusieurs entrées pour un même mot, car la prononciation varie selon les mots voisins et les habitudes du locuteur.\n\nLe modèle de langage évalue enfin quelles successions de mots sont les plus probables. La forme la plus employée à l'époque de ces systèmes statistiques, le modèle N-gramme, ne regarde qu'un petit nombre de mots précédents. L'état de l'art en français consacré à la linguistique en montre la faiblesse avec « les oiseaux sur l'arbre chantaient » : un modèle limité aux trois mots antérieurs ne voit plus le sujet « oiseaux » et ne dispose pas des éléments utiles pour accorder le verbe.\n\nCes modèles apprennent leurs paramètres sur des corpus, des collections d'enregistrements associés à leur transcription. Cette architecture modulaire a un coût : selon une synthèse sur la reconnaissance vocale à l'ère moderne, diffusée sur arXiv, elle exige une expertise pour chaque composant et les erreurs d'une étape se propagent aux suivantes."
+    },
+    {
+      "heading": "Des chiffres isolés à la dictée continue",
+      "refs": [
+        "source-424d84a2c6a32de8b1034420"
+      ],
+      "text": "Le Computer History Museum, musée américain de l'informatique, fait débuter son récit en 1952 aux laboratoires Bell. La machine Audrey y reconnaît les chiffres de zéro à neuf avec une exactitude de 90 %, mais seulement quand son inventeur les prononce. Dix ans plus tard, IBM présente Shoebox, aux capacités comparables. Des appareils de ce genre sont aussi construits dans d'autres laboratoires, notamment à Londres et au Japon, pendant les années 1950 et la décennie suivante.\n\nDeux approches s'opposent alors. L'une compare le son à des modèles enregistrés, étirés ou comprimés pour suivre le débit. L'autre formule des hypothèses à partir de règles linguistiques. À partir de 1971, la DARPA, agence de recherche de la défense américaine, finance cinq institutions avec un objectif : reconnaître 1 000 mots en 1976. Le système Harpy y parvient grâce à la recherche en faisceau, qui conserve les meilleures hypothèses et écarte les autres.\n\nEn 1974, James et Janet Baker avaient conçu Dragon, fondé sur les modèles de Markov cachés plutôt que sur des règles. Cette voie statistique est également suivie chez IBM par le projet de dictée Tangora, capable de reconnaître jusqu'à 20 000 mots. En 1987, Kai-Fu Lee réunit les modèles de Markov et la recherche en faisceau dans Sphinx-I. Le musée y voit le premier système de parole continue indépendant du locuteur, donc utilisable sans entraînement préalable à une voix donnée.\n\nLe grand public suit : en 1997, le logiciel Dragon NaturallySpeaking reconnaît la parole continue sur ordinateur personnel, à 100 mots par minute, mais il demande encore un entraînement. Ce récit, centré sur les États-Unis, laisse dans l'ombre une partie des travaux menés ailleurs."
+    },
+    {
+      "heading": "Le tournant des réseaux de neurones",
+      "refs": [
+        "source-4c6c06a57bb994eb247362c4",
+        "source-f7f51bc094b4e3323cceddb4",
+        "source-de863d4f5efe8c9502f5efbd"
+      ],
+      "text": "Les réseaux de neurones profonds, des modèles à nombreuses couches de calcul dont les paramètres sont appris sur des données, ont d'abord remplacé une seule pièce de l'ensemble : le calcul statistique des probabilités acoustiques. Le reste de la chaîne demeurait. Dans ces systèmes dits hybrides, le gain dépendait du volume de données. Une étude de 2011, rapportée par les auteurs du modèle Whisper, a ainsi obtenu une réduction de 30 % du taux d'erreur avec un corpus de 2 000 heures. Avec 3 heures d'un autre corpus, ces réseaux faisaient seulement jeu égal avec les méthodes antérieures.\n\nUne seconde rupture a suivi avec les modèles dits de bout en bout, où un réseau unique transforme directement la suite sonore en texte. Trois familles sont les plus répandues. La classification temporelle connexionniste (CTC) suppose que les éléments du texte produit sont indépendants les uns des autres. L'encodeur-décodeur à attention examine, dans sa forme de base, l'énoncé entier avant d'écrire. Le transducteur s'appuie sur ce qu'il a déjà écrit et sur le son reçu jusqu'à l'instant présent. Il convient donc bien à la transcription en direct, où le texte doit apparaître pendant que la personne parle.\n\nLa précision n'a pas suffi à imposer aussitôt ces modèles. Une synthèse de 2021 sur les modèles de bout en bout constatait que les systèmes hybrides équipaient encore une grande part des services commerciaux, notamment parce qu'ils géraient bien les délais et l'adaptation. Une synthèse plus récente sur la reconnaissance vocale à l'ère moderne décrit les architectures de bout en bout comme désormais dominantes."
+    },
+    {
+      "heading": "Le poids des données et des langues",
+      "refs": [
+        "source-de863d4f5efe8c9502f5efbd",
+        "source-ab4ecde96b79a2441c72ee05",
+        "source-f7f51bc094b4e3323cceddb4",
+        "source-424d84a2c6a32de8b1034420"
+      ],
+      "text": "Deux stratégies réduisent le besoin de transcriptions préparées spécialement pour l'entraînement. L'apprentissage autosupervisé exploite d'abord des enregistrements sans transcription, puis ajuste le modèle avec un petit nombre d'exemples transcrits. Les concepteurs du modèle wav2vec 2.0 l'ont ainsi entraîné sur 53 milliers d'heures d'enregistrements sans transcription, puis ajusté avec seulement dix minutes de parole transcrite. Ils l'ont évalué sur LibriSpeech, un corpus de référence, à l'aide du taux d'erreur de mots, une mesure expliquée dans la section suivante. Ce taux était de 4,8 % sur le jeu de test aux enregistrements dits « propres » et de 8,2 % sur l'autre. Avec les 960 heures transcrites de ce corpus, il descendait à 1,8 % et 3,3 %. Les auteurs en concluent qu'une reconnaissance est faisable avec peu de transcriptions, mais leurs meilleurs résultats en demandaient bien davantage.\n\nL'autre stratégie recueille en masse des transcriptions déjà présentes sur internet. Whisper, décrit par ses concepteurs en 2022, a été entraîné sur 680 000 heures d'enregistrements. Parmi elles, 117 000 heures couvrent 96 langues autres que l'anglais, et 125 000 heures associent une parole étrangère à une traduction anglaise.\n\nCette répartition pèse sur les résultats. Les auteurs estiment que, d'une langue à l'autre, le taux d'erreur de Whisper est divisé par deux chaque fois que le volume de données est multiplié par 16. Il s'agit d'une tendance statistique et non d'une règle : l'hébreu, le télougou, le chinois et le coréen obtiennent des résultats moins bons que prévu. Les auteurs avancent plusieurs explications sans trancher, dont l'éloignement de ces langues par rapport aux langues indo-européennes, majoritaires dans les données, un découpage du texte mal adapté et la qualité variable des données.\n\nLe Computer History Museum soulignait de son côté que seule une poignée des milliers de langues humaines était représentée dans les systèmes de reconnaissance."
+    },
+    {
+      "heading": "Mesurer les erreurs",
+      "refs": [
+        "source-de863d4f5efe8c9502f5efbd",
+        "source-f7f51bc094b4e3323cceddb4",
+        "source-424d84a2c6a32de8b1034420",
+        "source-4df34d499f00893d9dac72dd"
+      ],
+      "text": "La mesure la plus courante est le taux d'erreur de mots, ou WER (word error rate). On compare le texte produit à une transcription de référence et l'on additionne trois types de fautes : les mots remplacés, les mots oubliés et les mots ajoutés. Le total est divisé par le nombre de mots de la référence. Plus le taux est bas, plus la transcription est fidèle. Pour les langues dont l'écriture ne sépare pas les mots par des espaces, comme le chinois ou le japonais, on compte plutôt les erreurs de caractères.\n\nCet indicateur ne dit pas si une faute est grave. Toutes comptent autant, alors qu'une confusion peut être anodine ou changer fortement le sens d'une phrase. Il ne renseigne pas non plus sur la rapidité du système, essentielle pour un usage en direct.\n\nLes comparaisons avec l'être humain demandent la même prudence. Le Computer History Museum affirme que les réseaux profonds avaient atteint le niveau humain en 2017, avec environ 5 % d'erreurs, mais ce passage de son récit ne précise pas les conditions de l'épreuve. Les auteurs de Whisper écrivent seulement que leurs modèles s'en approchent. Un bon résultat global ne garantit pas la même qualité dans une pièce bruyante ou avec un accent peu présent dans les données."
+    },
+    {
+      "heading": "Usages et contraintes de déploiement",
+      "refs": [
+        "source-424d84a2c6a32de8b1034420",
+        "source-4c6c06a57bb994eb247362c4",
+        "source-de863d4f5efe8c9502f5efbd"
+      ],
+      "text": "La dictée a été l'un des premiers débouchés, avec des systèmes pensés pour les employés de bureau. Dans les années 2010, des produits à commande vocale comme Siri, Alexa, Cortana et Google Home se sont largement répandus. La transcription n'y est qu'un maillon : il faut encore interpréter la demande et y répondre.\n\nSelon l'usage, les exigences diffèrent. Transcrire un entretien enregistré laisse au système le temps d'examiner toute la phrase. Un service en direct doit au contraire afficher le texte sans attendre la fin de l'énoncé, donc décider avec moins de contexte.\n\nLe lieu du calcul compte aussi. Des serveurs distants peuvent fournir la puissance nécessaire aux appareils mobiles. Le traitement sur l'appareil lui-même suppose des modèles plus économes. La synthèse sur la reconnaissance vocale à l'ère moderne range la protection de la vie privée, avec les délais et les ressources de calcul, parmi les contraintes strictes d'une mise en service réelle."
+    },
+    {
+      "heading": "Phrases inventées et locuteurs désavantagés",
+      "refs": [
+        "source-f7f51bc094b4e3323cceddb4",
+        "source-7bd89378e2751754d55d6fe2"
+      ],
+      "text": "De grands modèles récents peuvent commettre une faute d'un genre particulier, appelée hallucination : ils écrivent un passage sans rapport avec le son. Les concepteurs de Whisper, modèle de la société OpenAI, ont eux-mêmes signalé ce défaut, ainsi que des répétitions en boucle et l'oubli des premiers ou des derniers mots d'un extrait.\n\nUne étude indépendante, intitulée « Careless Whisper », a mesuré le phénomène sur 13 140 extraits de parole en anglais américain, transcrits par Whisper en 2023. Environ 1 % des transcriptions contenaient des phrases ou des expressions entièrement inventées. Les auteurs ont jugé que 38 % de ces inventions comportaient un préjudice explicite, par exemple des propos violents ou de fausses associations.\n\nLe risque n'était pas le même pour tous. Des hallucinations apparaissaient dans 1,7 % des extraits de personnes aphasiques, dont la capacité à s'exprimer par la parole est réduite, contre 1,2 % dans le groupe témoin. Les extraits concernés avaient tendance à comporter une plus grande part de silence ou de son sans voix, ce qui suggère un lien avec les longues pauses sans établir à lui seul la cause.\n\nLe défaut peut reculer avec les mises à jour. En décembre 2023, 12 des 187 extraits qui avaient provoqué des hallucinations au printemps en produisaient encore. Ces chiffres valent pour un service, une langue et une période : ils ne donnent pas le taux d'hallucination des autres systèmes ni celui des versions ultérieures. Ils montrent cependant qu'une transcription peut contenir des phrases jamais prononcées. Une relecture face à l'enregistrement est donc prudente lorsque le texte sert à prendre une décision."
+    }
+  ],
+  "slug": "article-f53b8d444cdeb860890fbfc1",
+  "sources": [
+    {
+      "edition": "web-e9db14ee9a2acd50 · 2026-12-28 · 055bc94b5c2ccc26febe88f6d010aee92db2dcf91c67b3467efd8c988ed310f9",
+      "id": "source-4df34d499f00893d9dac72dd",
+      "locator": "https://ar5iv.arxiv.org/html/cs/0605147",
+      "policy": {
+        "attribution": "[cs/0605147] Table des matières · web-e9db14ee9a2acd50 · 2026-12-28 · 055bc94b5c2ccc26febe88f6d010aee92db2dcf91c67b3467efd8c988ed310f9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[cs/0605147] Table des matières · web-e9db14ee9a2acd50 · 2026-12-28 · 055bc94b5c2ccc26febe88f6d010aee92db2dcf91c67b3467efd8c988ed310f9",
+      "url": ""
+    },
+    {
+      "edition": "web-115d72e27b491129 · 2026-12-28 · b12db5e245e61aa6e502145f0275ca0899bcd09d7e88ff617fa5dc3c2b108b18",
+      "id": "source-de863d4f5efe8c9502f5efbd",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2510.12827",
+      "policy": {
+        "attribution": "[2510.12827] Automatic Speech Recognition in the Modern Era: Architectures, Training, and Evaluation · web-115d72e27b491129 · 2026-12-28 · b12db5e245e61aa6e502145f0275ca0899bcd09d7e88ff617fa5dc3c2b108b18",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2510.12827] Automatic Speech Recognition in the Modern Era: Architectures, Training, and Evaluation · web-115d72e27b491129 · 2026-12-28 · b12db5e245e61aa6e502145f0275ca0899bcd09d7e88ff617fa5dc3c2b108b18",
+      "url": ""
+    },
+    {
+      "edition": "web-ad37964868da931a · 2026-12-28 · 4b88cf6cfede09c061daeb36705b2a2df337662e9d548a47dff60e776075e4bc",
+      "id": "source-7bd89378e2751754d55d6fe2",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2402.08021",
+      "policy": {
+        "attribution": "[2402.08021] Careless Whisper: Speech-to-Text Hallucination Harms · web-ad37964868da931a · 2026-12-28 · 4b88cf6cfede09c061daeb36705b2a2df337662e9d548a47dff60e776075e4bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2402.08021] Careless Whisper: Speech-to-Text Hallucination Harms · web-ad37964868da931a · 2026-12-28 · 4b88cf6cfede09c061daeb36705b2a2df337662e9d548a47dff60e776075e4bc",
+      "url": ""
+    },
+    {
+      "edition": "web-7eac6364b66deb61 · 2026-12-28 · 88d4aa2b7c5074a2c14e6941bd8502f4f3db269ae84485e2af45c7932f2fd359",
+      "id": "source-424d84a2c6a32de8b1034420",
+      "locator": "https://computerhistory.org/blog/audrey-alexa-hal-and-more/",
+      "policy": {
+        "attribution": "Audrey, Alexa, Hal, and More - CHM · web-7eac6364b66deb61 · 2026-12-28 · 88d4aa2b7c5074a2c14e6941bd8502f4f3db269ae84485e2af45c7932f2fd359",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Audrey, Alexa, Hal, and More - CHM · web-7eac6364b66deb61 · 2026-12-28 · 88d4aa2b7c5074a2c14e6941bd8502f4f3db269ae84485e2af45c7932f2fd359",
+      "url": ""
+    },
+    {
+      "edition": "web-20c963933354340f · 2026-12-28 · 29746f4617476ecfda880cf49ff3208aadc602e88ae037f2f91cb38cd8e23a23",
+      "id": "source-f7f51bc094b4e3323cceddb4",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2212.04356",
+      "policy": {
+        "attribution": "[2212.04356] Robust Speech Recognition via Large-Scale Weak Supervision · web-20c963933354340f · 2026-12-28 · 29746f4617476ecfda880cf49ff3208aadc602e88ae037f2f91cb38cd8e23a23",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2212.04356] Robust Speech Recognition via Large-Scale Weak Supervision · web-20c963933354340f · 2026-12-28 · 29746f4617476ecfda880cf49ff3208aadc602e88ae037f2f91cb38cd8e23a23",
+      "url": ""
+    },
+    {
+      "edition": "web-ddc03f53f5b35e64 · 2026-12-28 · 6564bf05f6729989e4d9764f46b04b4a84bec2975581d3ceda3a7501db26fb38",
+      "id": "source-4c6c06a57bb994eb247362c4",
+      "locator": "https://ar5iv.arxiv.org/html/2111.01690",
+      "policy": {
+        "attribution": "[2111.01690] Recent Advances in End-to-End Automatic Speech Recognition · web-ddc03f53f5b35e64 · 2026-12-28 · 6564bf05f6729989e4d9764f46b04b4a84bec2975581d3ceda3a7501db26fb38",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2111.01690] Recent Advances in End-to-End Automatic Speech Recognition · web-ddc03f53f5b35e64 · 2026-12-28 · 6564bf05f6729989e4d9764f46b04b4a84bec2975581d3ceda3a7501db26fb38",
+      "url": ""
+    },
+    {
+      "edition": "web-a9f7a3086f50aa93 · 2026-12-28 · f4f46fa60e9c48b4aff9c60b4893cd917b898319686e177bc6ff7677559f2d7a",
+      "id": "source-ab4ecde96b79a2441c72ee05",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2006.11477",
+      "policy": {
+        "attribution": "[2006.11477] wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations · web-a9f7a3086f50aa93 · 2026-12-28 · f4f46fa60e9c48b4aff9c60b4893cd917b898319686e177bc6ff7677559f2d7a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2006.11477] wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations · web-a9f7a3086f50aa93 · 2026-12-28 · f4f46fa60e9c48b4aff9c60b4893cd917b898319686e177bc6ff7677559f2d7a",
+      "url": ""
+    }
+  ],
+  "title": "Reconnaissance automatique de la parole",
+  "type": "Article"
+}

@@ -1,0 +1,13 @@
+{
+  "texts": {},
+  "refused": {},
+  "names": {
+    "title": "Reconnaissance automatique de la parole",
+    "forms": [
+      "Reconnaissance vocale",
+      "RAP",
+      "Reconnaissance de la parole",
+      "ASR"
+    ]
+  }
+}
