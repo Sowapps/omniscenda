@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "060e06e96cb9c4de3809cff37a056b7fdf961b4d79ebe0e7cde0eb2792b8c216": [
+      [
+        790,
+        798,
+        "article-13998d656e0059ad5d57d0a6"
+      ]
+    ],
+    "6d441ebbabc49e44901c11aa5352c0951f2a3809f8bf71f48d2ff0a771b5cb0f": [
+      [
+        1209,
+        1219,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        1221,
+        1226,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ],
+    "189e5b9defaeb7ee070d11cd5ec82643665de157e931f8f76d9921ce62562d6f": [
+      [
+        705,
+        711,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "8f7b87d236791dc2bd95a614430f08312777ecce20ad023a3ff651a3032ea330": [
+      [
+        754,
+        761,
+        "article-d321e9d23d6cba642cc77aba"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Pomme de terre",
+    "proper": false,
+    "forms": [
+      "Pomme de terre",
+      "pommes de terre",
+      "Solanum tuberosum",
+      "patate"
+    ]
+  }
+}
