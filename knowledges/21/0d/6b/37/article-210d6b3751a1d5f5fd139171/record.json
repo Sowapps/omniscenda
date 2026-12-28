@@ -1,0 +1,156 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-210d6b3751a1d5f5fd139171",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Ecma International est une organisation de normalisation à but non lucratif, fondée en 1961 et établie à Genève. Elle élabore des normes et des rapports techniques pour les technologies de l'information et de la communication et pour l'électronique grand public. Une norme est ici un document de référence que des fabricants ou des éditeurs concurrents peuvent suivre pour que leurs produits se comportent de la même façon. Parmi ses normes figure ECMAScript, publiée sous la référence ECMA-262 : c'est la définition normalisée de JavaScript, un langage de programmation très utilisé sur le web. À la différence des organismes nationaux de normalisation, Ecma repose sur l'adhésion de membres, notamment des entreprises informatiques.",
+  "leadRefs": [
+    "source-716599de590e8186c8647bb2",
+    "source-85aad283ad4fefaab8770ef0",
+    "source-6b2a4f627bde1ca53e0c4d6a"
+  ],
+  "policy": {
+    "attribution": "Ecma International",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "D'une association européenne à une organisation mondiale",
+      "refs": [
+        "source-716599de590e8186c8647bb2",
+        "source-85aad283ad4fefaab8770ef0",
+        "source-6b2a4f627bde1ca53e0c4d6a"
+      ],
+      "text": "L'organisation s'est d'abord appelée European Computer Manufacturers Association, « association européenne des fabricants d'ordinateurs », abrégée en ECMA. Selon l'encyclopédie en ligne Wikipédia, elle a été créée pour normaliser les systèmes informatiques en Europe. Les sources retenues ici ne permettent pas de préciser quelles entreprises l'ont fondée ni dans quelles circonstances.\n\nElle a pris son nom actuel en 1994, afin de refléter la portée mondiale de ses activités. Depuis, « Ecma » n'est plus considéré comme un sigle et ne s'écrit plus tout en capitales. Les références des normes, comme ECMA-262, conservent pourtant cette graphie.\n\nSon domaine dépasse aussi les seuls ordinateurs. Ecma se présente comme une association de concepteurs, de fournisseurs et d'utilisateurs de technologies, active dans l'informatique, les télécommunications et l'électronique grand public."
+    },
+    {
+      "heading": "Membres, comités et assemblée générale",
+      "refs": [
+        "source-716599de590e8186c8647bb2",
+        "source-f895f518c883ca008572a74d",
+        "source-b1f4366ce6c54995b0053118",
+        "source-85aad283ad4fefaab8770ef0"
+      ],
+      "text": "D'après Wikipédia, l'adhésion est ouverte aux entreprises de toute taille et de tous les pays qui produisent, commercialisent ou développent des systèmes informatiques ou de communication. On trouve aussi parmi les membres des associations professionnelles, des universités, des fondations et des institutions publiques.\n\nLe travail est réparti entre des comités techniques, désignés par les lettres TC et un numéro. Chacun suit un domaine : le TC39 rédige la norme ECMAScript, le TC45 s'est occupé des formats de documents bureautiques Office Open XML et le TC54 traite de la transparence des logiciels et des systèmes. Les textes préparés par le TC39 et le TC54 sont soumis à l'assemblée générale d'Ecma, qui les ratifie. Les documents cités ne détaillent toutefois ni les catégories de membres ni la répartition des droits de vote à l'assemblée générale.\n\nLe communiqué de la fondation OWASP sur la norme CycloneDX, qui reprend une présentation d'Ecma, fait état de plus de 400 normes et de 100 rapports techniques publiés. Plus des deux tiers auraient aussi été adoptés comme normes ou rapports techniques internationaux. Ce bilan vient de l'organisation elle-même. Il mesure le volume des publications, non leur usage réel.\n\nToujours selon Wikipédia, les publications d'Ecma peuvent être copiées librement, sans restriction de droit d'auteur. Cela concerne les documents. On ne peut pas en déduire que toute technologie décrite est libre de brevets."
+    },
+    {
+      "heading": "La naissance d'ECMAScript",
+      "refs": [
+        "source-6b2a4f627bde1ca53e0c4d6a"
+      ],
+      "text": "Un article d'histoire des techniques diffusé sur arXiv, qui s'appuie largement sur le récit publié en 2020 par Allen Wirfs-Brock et Brendan Eich, le créateur du langage, retrace cet épisode. JavaScript apparaît en 1995 chez Netscape, éditeur d'un navigateur web. Microsoft en réalise une version compatible, JScript, pour son propre navigateur, Internet Explorer. Une définition commune devient alors souhaitable.\n\nNetscape et son partenaire Sun Microsystems cherchent un lieu où collaborer avec Microsoft sans se laisser dominer par lui. Deux organismes du web et d'Internet, le W3C et l'IETF, sont envisagés, mais aucun ne convient. Netscape s'adresse à Ecma grâce à une relation personnelle.\n\nNetscape, Microsoft et Borland ont alors chacun leur propre spécification. Le comité TC39 part du texte de Microsoft pour une raison pratique : Ecma travaillait habituellement avec le logiciel Word. Pour les cas douteux, il écrit des tests et observe le comportement des logiciels existants qui exécutent le langage, puis cherche un accord là où ils divergent. Le travail s'achève le 2 mai 1997, et la première version de la norme paraît le 10 septembre 1997.\n\nLe comité choisit de s'en tenir aux fonctions indépendantes de toute plateforme. Les outils propres aux pages web, qui différaient d'un navigateur à l'autre, sont laissés au W3C. La norme ECMAScript ne décrit donc pas tout ce qu'un programme JavaScript peut utiliser dans un navigateur."
+    },
+    {
+      "heading": "Un échec, puis des éditions annuelles",
+      "refs": [
+        "source-6b2a4f627bde1ca53e0c4d6a",
+        "source-b1f4366ce6c54995b0053118"
+      ],
+      "text": "L'évolution d'ECMAScript n'a pas été régulière. Au début des années 2000, le TC39 se divise sur la quatrième édition, dite ES4. Brendan Eich défend une version en rupture avec le passé, tandis qu'une partie du groupe préfère des améliorations progressives. Selon l'article diffusé sur arXiv, ce projet échoue. Le comité achève alors une version plus modeste, publiée en 2009 sous le nom d'ES5, dix ans après la troisième édition. Beaucoup des nouveautés prévues pour la suite sont intégrées à la sixième, ES6, aussi appelée ES2015.\n\nDepuis cette période, la norme est publiée sous forme d'éditions annuelles. Le TC39 indique dans son document de procédure qu'il entend soumettre chaque année, en juillet, une spécification à la ratification de l'assemblée générale.\n\nCe document prévoit six étapes, et le comité doit approuver par consensus le passage de l'une à l'autre. À l'étape 0, une idée est librement proposée. À l'étape 1, la proposition est prise en charge par le comité. À l'étape 2, elle doit être rédigée comme une modification du texte de la norme. L'étape 2.7, intermédiaire entre les étapes 2 et 3, ne s'ouvre qu'avec l'accord de relecteurs désignés par le comité. À l'étape 3, la solution est jugée complète, ce qui encourage les éditeurs à la programmer. À l'étape 4, l'entretien du texte passe aux responsables de la rédaction de la norme. Le parcours complet suppose des tests et plusieurs réalisations concrètes.\n\nUne série de tests nommée Test262 aide depuis 2010 à vérifier que les moteurs JavaScript, c'est-à-dire les logiciels qui exécutent ce langage, respectent la norme. L'article diffusé sur arXiv signale que des défauts ont aussi été découverts dans ces tests."
+    },
+    {
+      "heading": "Le passage vers l'ISO et la controverse Office Open XML",
+      "refs": [
+        "source-f895f518c883ca008572a74d",
+        "source-6b2a4f627bde1ca53e0c4d6a"
+      ],
+      "text": "Ecma peut proposer ses normes à l'Organisation internationale de normalisation (ISO) et à la Commission électrotechnique internationale (IEC), par l'intermédiaire de leur comité technique commun. Une procédure accélérée comprend trois phases : le signalement des contradictions, le vote, puis l'examen des commentaires. ECMAScript a suivi cette voie.\n\nLe cas le plus disputé que décrivent les sources est celui d'Office Open XML, un ensemble de formats de documents bureautiques soumis par Microsoft. D'après l'article que Wikipédia consacre à cette normalisation, Ecma a formé en décembre 2005 un comité présidé par deux employés de Microsoft. D'autres entreprises et des bibliothèques nationales y participaient. Ecma a adopté le format en décembre 2006 sous la référence ECMA-376. IBM fut le seul membre à voter contre.\n\nÀ l'ISO, 87 pays membres ont répondu au vote clos en septembre 2007 : 51 approbations, 18 refus et 18 abstentions. Malgré cette majorité apparente, le texte n'a pas été approuvé à ce stade, car deux conditions manquaient. Seuls 17 des 32 votes des membres dits participants étaient favorables, alors qu'il en fallait les deux tiers. Les refus atteignaient en outre 26 % des votes exprimés, au-delà du quart autorisé.\n\nAprès l'examen des commentaires, plusieurs pays ont modifié leur vote. L'approbation a été annoncée le 2 avril 2008, sous réserve d'appels, avec 75 % de votes positifs chez les participants et 14 % de votes négatifs au total. La norme internationale, ISO/IEC 29500, a été publiée en novembre 2008.\n\nLes soutiens venaient surtout d'entreprises liées à Microsoft. IBM, Sun Microsystems, Google et des organisations du logiciel libre s'y opposaient. Selon le même article, IBM a mené une campagne internationale pour que les organismes nationaux demandent au comité commun de l'ISO et de l'IEC de ne même pas examiner le texte, au motif qu'un autre format de documents, ODF, y avait déjà été accepté. Ce motif est attribué à IBM, et non à l'ensemble des opposants. L'organisme allemand DIN, qui avait voté pour, n'a pas constaté de violation grave des règles, mais a estimé que la procédure accélérée devait être modifiée."
+    },
+    {
+      "heading": "D'autres normes, de l'environnement à la sécurité",
+      "refs": [
+        "source-716599de590e8186c8647bb2",
+        "source-85aad283ad4fefaab8770ef0"
+      ],
+      "text": "Les travaux d'Ecma ne se limitent ni au web ni à la bureautique. La norme ECMA-370, préparée avec l'organisation scandinave IT Eco Declaration, propose aux fabricants une présentation commune des caractéristiques environnementales de leurs produits. Elle porte par exemple sur la consommation d'énergie, le bruit, les substances employées et l'emballage. Selon Wikipédia, cette présentation uniforme facilite la comparaison entre fournisseurs.\n\nPlus récemment, l'assemblée générale a ratifié la version 1.6 de CycloneDX, un format développé avec la fondation OWASP, spécialisée dans la sécurité des logiciels. Il sert à établir une nomenclature, c'est-à-dire un inventaire structuré de ce qui compose un produit : logiciels, services, matériel ou éléments de chiffrement. Un tel inventaire doit aider une organisation à repérer les risques dans sa chaîne d'approvisionnement. Ces bénéfices sont ceux qu'annonce OWASP, promotrice du format. Ils ne constituent pas une évaluation indépendante.\n\nToutes les propositions n'aboutissent pas. Sun Microsystems avait soumis à Ecma son langage Java, puis a retiré sa demande. Ecma n'est donc pas responsable de la normalisation de Java, un langage distinct de JavaScript malgré la ressemblance des noms."
+    }
+  ],
+  "slug": "article-210d6b3751a1d5f5fd139171",
+  "sources": [
+    {
+      "edition": "web-3f1b3b2878e8ca97 · 2026-12-28 · f3a3b341cece46f9a895e77910d4cd0afa19d8b36608c2d26e2de3cb5395640b",
+      "id": "source-716599de590e8186c8647bb2",
+      "locator": "https://en.wikipedia.org/wiki/Ecma_International",
+      "policy": {
+        "attribution": "Ecma International - Wikipedia · web-3f1b3b2878e8ca97 · 2026-12-28 · f3a3b341cece46f9a895e77910d4cd0afa19d8b36608c2d26e2de3cb5395640b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ecma International - Wikipedia · web-3f1b3b2878e8ca97 · 2026-12-28 · f3a3b341cece46f9a895e77910d4cd0afa19d8b36608c2d26e2de3cb5395640b",
+      "url": ""
+    },
+    {
+      "edition": "web-4f069bc7628e5170 · 2026-12-28 · 7634df147acb4efffd7dbafb1e5112c63e9e4be28003b4d542ac674ea48940f7",
+      "id": "source-85aad283ad4fefaab8770ef0",
+      "locator": "https://www.cyclonedx.org/news/cyclonedx-v1.6-now-an-ecma-international-standard/",
+      "policy": {
+        "attribution": "CycloneDX v1.6: Now an Ecma International Standard | CycloneDX · web-4f069bc7628e5170 · 2026-12-28 · 7634df147acb4efffd7dbafb1e5112c63e9e4be28003b4d542ac674ea48940f7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CycloneDX v1.6: Now an Ecma International Standard | CycloneDX · web-4f069bc7628e5170 · 2026-12-28 · 7634df147acb4efffd7dbafb1e5112c63e9e4be28003b4d542ac674ea48940f7",
+      "url": ""
+    },
+    {
+      "edition": "web-72404daec18b0112 · 2026-12-28 · 6ec1c0a7d820b88301e905289eeb4e437c5b8c28b2ac48ea43b5f0b85282994d",
+      "id": "source-6b2a4f627bde1ca53e0c4d6a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2305.01373",
+      "policy": {
+        "attribution": "[2305.01373] ECMAScript - The journey of a programming language from an idea to a standard · web-72404daec18b0112 · 2026-12-28 · 6ec1c0a7d820b88301e905289eeb4e437c5b8c28b2ac48ea43b5f0b85282994d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2305.01373] ECMAScript - The journey of a programming language from an idea to a standard · web-72404daec18b0112 · 2026-12-28 · 6ec1c0a7d820b88301e905289eeb4e437c5b8c28b2ac48ea43b5f0b85282994d",
+      "url": ""
+    },
+    {
+      "edition": "web-14bf984f227c6172 · 2026-12-28 · 3c3144377bdda2e5bb0c3e6d68f48b2cf32235817070d382b2b3b8c9c637bd67",
+      "id": "source-f895f518c883ca008572a74d",
+      "locator": "https://en.wikipedia.org/wiki/Standardization_of_Office_Open_XML",
+      "policy": {
+        "attribution": "Standardization of Office Open XML - Wikipedia · web-14bf984f227c6172 · 2026-12-28 · 3c3144377bdda2e5bb0c3e6d68f48b2cf32235817070d382b2b3b8c9c637bd67",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Standardization of Office Open XML - Wikipedia · web-14bf984f227c6172 · 2026-12-28 · 3c3144377bdda2e5bb0c3e6d68f48b2cf32235817070d382b2b3b8c9c637bd67",
+      "url": ""
+    },
+    {
+      "edition": "web-e6d5fa7968cf3110 · 2026-12-28 · 6f20b8b519ce46aa602b84a62ad6f33c428e766fa5ef03c43a85a0a077a9ca6c",
+      "id": "source-b1f4366ce6c54995b0053118",
+      "locator": "https://tc39.es/process-document/",
+      "policy": {
+        "attribution": "The TC39 Process · web-e6d5fa7968cf3110 · 2026-12-28 · 6f20b8b519ce46aa602b84a62ad6f33c428e766fa5ef03c43a85a0a077a9ca6c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The TC39 Process · web-e6d5fa7968cf3110 · 2026-12-28 · 6f20b8b519ce46aa602b84a62ad6f33c428e766fa5ef03c43a85a0a077a9ca6c",
+      "url": ""
+    }
+  ],
+  "title": "Ecma International",
+  "type": "Article"
+}

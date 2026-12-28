@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Organisation internationale de normalisation, fondée en 1961 et établie à Genève, qui élabore des standards informatiques, dont ECMAScript, base du langage JavaScript.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/organismes",
+  "alias": "ecma-international",
+  "filename": "article-210d6b3751a1d5f5fd139171.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "eaa9bc98074f91ef251f25737e277ef7cde883e00fd7731b32339de7330a0414",
+    "layout.json": "690ff637423c067a919744180a79e2505ed3b6df8ea1d7d9cda08162e0171df1",
+    "links.json": "b16ee2a8e38a4d2937c45c04501b3746efa8bcff4b837c892afb52b2fd6c8627",
+    "record.json": "ab1c68cc7016a708abe993841d130754e7658fb84681d09443e14912cd3588b4"
+  }
+}
