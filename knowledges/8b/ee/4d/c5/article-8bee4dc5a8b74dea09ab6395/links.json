@@ -1,11 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "7e30d3ccf5854717d4870a190e720829f3ff5b4a72b6a63dcbd936d213d14083": [
+      [
+        687,
+        721,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "200b34bedce1183fba27f5af32c125a25279aa43f3d61332fb93ba6c3a201bfe": [
+      [
+        580,
+        591,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
+  "refused": {
+    "200b34bedce1183fba27f5af32c125a25279aa43f3d61332fb93ba6c3a201bfe": [
+      [
+        68,
+        73,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        1200,
+        1205,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ]
+  },
   "names": {
     "title": "Ventilation des bâtiments",
+    "proper": false,
     "forms": [
-      "aération des bâtiments",
-      "ventilation des locaux"
+      "Ventilation des bâtiments",
+      "ventilation des locaux",
+      "aération des bâtiments"
     ]
   }
 }
