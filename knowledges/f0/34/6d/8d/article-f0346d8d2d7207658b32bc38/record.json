@@ -1,0 +1,191 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f0346d8d2d7207658b32bc38",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le disque dur est un périphérique informatique de stockage de masse. Il enregistre des données numériques sur un ou plusieurs plateaux rigides, recouverts d'une matière magnétique et entraînés en rotation rapide. Des têtes magnétiques, portées par un bras mobile, y écrivent et y lisent les informations. Celles-ci restent en place lorsque l'appareil n'est plus alimenté : on parle de mémoire non volatile.\n\nLe premier modèle a été présenté par IBM en 1956. Devenu dès le début des années 1960 le principal support de stockage secondaire des ordinateurs polyvalents, c'est-à-dire celui qui conserve les données en dehors de la mémoire de travail, il est concurrencé par la mémoire flash, qui n'a pas de pièces mobiles. Il garde une place importante dans les serveurs, où il représente l'essentiel du volume de stockage produit.",
+  "leadRefs": [
+    "source-1c280eac728154d1dabba326",
+    "source-f7778eb2019a239af3bf7bc9"
+  ],
+  "policy": {
+    "attribution": "Disque dur",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Plateaux, têtes et bras mobile",
+      "refs": [
+        "source-1c280eac728154d1dabba326",
+        "source-f7778eb2019a239af3bf7bc9",
+        "source-8e8c3dd248a1fd9cdd9edf27"
+      ],
+      "text": "Un moteur fait tourner les plateaux sous les têtes de lecture et d'écriture. Pour écrire, la tête modifie l'aimantation de la petite zone qui passe sous elle. Pour lire, elle détecte cette aimantation. Les données sont disposées le long de pistes concentriques, elles-mêmes découpées en secteurs. Le bras déplace les têtes d'une piste à l'autre, et des repères inscrits sur le disque permettent à l'électronique de corriger leur position. L'appareil peut ainsi atteindre un bloc de données sans parcourir tous ceux qui le précèdent : c'est l'accès direct, aussi appelé accès aléatoire.\n\nEn fonctionnement, la tête vole très près de la surface, souvent à une distance de l'ordre de quelques dizaines de nanomètres selon l'article de Wikipédia en anglais consacré au disque dur. Un nanomètre vaut un milliardième de mètre. C'est le gaz présent dans le boîtier qui la soutient. Si l'air est trop peu dense, la tête s'approche trop du plateau, ce qui crée un risque de choc et de perte de données. La plupart des boîtiers communiquent donc avec l'extérieur par un petit orifice, en général muni d'un filtre. D'autres sont hermétiques et remplis d'hélium ; leur première production réussie en grande série date de 2013.\n\nL'électronique ajoute aux données des informations de contrôle, appelées codes correcteurs, qui permettent de réparer de nombreuses erreurs de lecture sans que l'utilisateur s'en aperçoive. Quand un secteur se dégrade, le disque tente aussi d'en transférer le contenu vers un secteur de réserve. L'appareil est relié à l'ordinateur par une interface normalisée, par exemple SATA, SAS ou USB."
+    },
+    {
+      "heading": "De l'armoire d'IBM aux petits formats",
+      "refs": [
+        "source-f7778eb2019a239af3bf7bc9",
+        "source-1c280eac728154d1dabba326"
+      ],
+      "text": "Le disque dur est né chez IBM, à San José, en Californie. L'unité IBM 350, associée au système RAMAC, a été présentée le 4 septembre 1956. Elle empilait cinquante disques sur un même axe et conservait 5 millions de caractères. Un seul mécanisme amenait deux têtes de lecture et d'écriture vers le disque voulu. Des têtes soutenues par de l'air sous pression ont contribué à rendre ce stockage réalisable.\n\nL'American Society of Mechanical Engineers (ASME), société américaine d'ingénieurs mécaniciens, y voit le premier dispositif de stockage donnant un accès direct à de grands volumes de données. Selon elle, le disque a ensuite supplanté les cartes perforées et les bandes magnétiques comme principal support de masse, et rendu possible l'emploi de l'ordinateur dans des domaines comme la réservation aérienne ou la banque automatisée.\n\nDans les années 1960 et 1970, beaucoup de lecteurs utilisaient des piles de disques amovibles, alors que les plateaux des disques durs modernes restent à demeure dans leur boîtier. La hausse de la quantité de données inscrites par unité de surface a ensuite permis de réduire le diamètre des plateaux. Des aimants puissants à base de terres rares, une famille de métaux, ont aussi rendu le mécanisme du bras plus compact.\n\nEn 2025, les deux formats les plus répandus étaient ceux de 3,5 pouces (environ 8,9 cm), courant dans les ordinateurs de bureau, et de 2,5 pouces (environ 6,4 cm), surtout destiné aux portables et aux serveurs. Ces noms sont des désignations usuelles : les dimensions réelles des boîtiers sont fixées en millimètres et ne correspondent pas exactement à ces valeurs."
+    },
+    {
+      "heading": "La course à la densité",
+      "refs": [
+        "source-0ea963f50bfc27aeebffb35c",
+        "source-1c280eac728154d1dabba326",
+        "source-c4d1fda6a312501f3afd75c6"
+      ],
+      "text": "Pour stocker davantage sur une même surface, il faut réduire la taille des zones aimantées. Il devient alors plus difficile de les lire et de les garder stables.\n\nLa lecture a progressé grâce à la magnétorésistance géante. Dans un empilement de couches magnétiques et non magnétiques, une faible variation du champ magnétique modifie fortement la résistance électrique, ce qui donne un capteur très sensible. Albert Fert et Peter Grünberg ont découvert cet effet en 1988, chacun de son côté. La Fondation Nobel, qui présente leur prix de physique, estime qu'il a transformé la lecture des disques durs.\n\nLa stabilité pose une autre difficulté : lorsqu'une zone est très petite, la chaleur peut suffire à lui faire perdre son aimantation. Les ingénieurs parlent de limite superparamagnétique. Plusieurs techniques servent à la repousser ou à gagner de la place :\n\nL'enregistrement perpendiculaire, qui oriente l'aimantation perpendiculairement à la surface, a été commercialisé à partir de 2005.\n\nL'enregistrement à pistes superposées, lancé par Seagate en 2013, fait se chevaucher les pistes comme des bardeaux. Il accroît la densité, mais ralentit l'accès aux données, en particulier l'écriture.\n\nL'enregistrement assisté par la chaleur emploie un matériau qui conserve très bien son aimantation, ce qui garde stables des zones minuscules. En contrepartie, ce matériau est difficile à aimanter à froid. Un laser chauffe donc très brièvement la seule zone à écrire, qui devient plus facile à aimanter. La tête y inscrit aussitôt la donnée, puis la zone refroidit et retrouve sa stabilité. On peut ainsi écrire sur des zones plus petites. Cette technique exige des plateaux et des têtes d'une conception nouvelle. Elle est arrivée sur le marché au début de 2024, avec plus de dix ans de retard sur les premières prévisions.\n\nSelon Wikipédia, les disques durs commercialisés de plus grande capacité atteignaient 36 téraoctets (To) en 2025."
+    },
+    {
+      "heading": "Temps d'accès et capacité affichée",
+      "refs": [
+        "source-8e8c3dd248a1fd9cdd9edf27",
+        "source-1c280eac728154d1dabba326"
+      ],
+      "text": "Les performances d'un disque dur dépendent d'abord de sa mécanique. Avant de lire une donnée isolée, le bras doit rejoindre la bonne piste, puis il faut attendre que la rotation amène le secteur recherché sous la tête. Le transfert proprement dit ne vient qu'ensuite.\n\nUn manuel d'administration système rédigé pour une ancienne version de Red Hat Enterprise Linux donne des ordres de grandeur. Il évalue le temps d'accès moyen d'un disque typique à environ 8,5 millisecondes. Le déplacement du bras en demande 5,5 en moyenne, et l'attente due à la rotation environ 3 pour un disque tournant à 10 000 tours par minute. Le passage du secteur sous la tête ne prend, lui, qu'une infime fraction de milliseconde. Ces chiffres décrivent le matériel de l'époque du manuel et varient selon les modèles.\n\nL'emplacement des données compte donc beaucoup. Le disque répond à bien plus de demandes lorsque le bras n'a pas à bouger que lorsque les données sont dispersées sur toute la surface. Une rotation plus rapide réduit l'attente. Le manuel cite des vitesses allant de 5 400 tours par minute pour l'entrée de gamme à 15 000 pour les modèles les plus performants.\n\nLa capacité prête souvent à confusion. Les fabricants comptent en puissances de 1 000 : un téraoctet vaut 1 000 gigaoctets. Or les systèmes d'exploitation les plus courants comptent en puissances de 1 024 et affichent donc un nombre plus petit pour le même disque. Une partie de l'espace est en outre occupée par le système de fichiers, qui organise les données, et par le système d'exploitation."
+    },
+    {
+      "heading": "Pannes et signes avant-coureurs",
+      "refs": [
+        "source-1c280eac728154d1dabba326",
+        "source-d198ea64eac73000ba2da29c"
+      ],
+      "text": "Beaucoup de disques durs surveillent leur propre état grâce à un dispositif appelé SMART. Il relève par exemple les erreurs rencontrées et le nombre de secteurs remplacés. Une forte accumulation de ces incidents peut annoncer une panne, mais leur absence ne garantit rien.\n\nUne étude déjà ancienne, présentée à la cinquième conférence de l'association USENIX sur les fichiers et le stockage, l'a mesuré sur le parc de disques de ses auteurs. Plus de 56 % des disques tombés en panne n'avaient enregistré aucun incident sur les quatre indicateurs les plus liés aux défaillances. Même en ajoutant tous les autres paramètres sauf la température, plus de 36 % n'avaient donné aucun signe. Les auteurs jugent donc improbable qu'on puisse prédire précisément les pannes à partir de ces seuls signaux.\n\nLa même étude nuance le rôle de la chaleur. Pendant neuf mois d'observation, les pannes n'augmentaient pas avec la température moyenne ; elles étaient même plus fréquentes aux températures basses. La tendance s'inversait légèrement aux températures très élevées, et les disques de trois et quatre ans tombaient davantage en panne lorsqu'ils étaient plus chauds. Une utilisation intense n'était pas non plus associée de façon constante à davantage de pannes. Il s'agit de corrélations relevées dans un seul parc, qui ne prouvent pas que le froid abîme les disques et ne décrivent pas forcément les modèles récents.\n\nUn disque peut donc cesser de fonctionner sans avertissement. Conserver une copie des données importantes sur un autre support limite les conséquences d'une telle panne."
+    },
+    {
+      "heading": "Face à la mémoire flash",
+      "refs": [
+        "source-1c280eac728154d1dabba326"
+      ],
+      "text": "Le principal concurrent du disque dur est le disque à semi-conducteurs, ou SSD, qui conserve les données dans des puces de mémoire flash. Sans bras à déplacer ni plateau à attendre, il accède beaucoup plus vite aux données et les transfère à un débit supérieur. À partir des années 2000, la mémoire flash a commencé à remplacer le disque dur là où comptent la portabilité ou les hautes performances. Les téléphones mobiles et les tablettes l'utilisent.\n\nL'écart de fiabilité est moins net. L'article de Wikipédia en anglais attribue aux SSD une fiabilité un peu meilleure, mais rapporte aussi que l'entreprise de stockage Backblaze a constaté en 2021 des taux de panne semblables à âge égal.\n\nD'après le même article, les livraisons de disques durs ont culminé à 651 millions d'unités en 2010, puis sont tombées à 166 millions en 2022. Cette baisse du nombre d'appareils ne signifie pas que la capacité totale livrée diminue : celle-ci continue d'augmenter lentement, et les disques durs dominent toujours le volume de stockage produit pour les serveurs.\n\nLe secteur s'est fortement concentré. Plus de 200 entreprises ont fabriqué des disques durs au fil du temps ; Wikipédia n'en compte plus que trois en activité : Seagate, Toshiba et Western Digital."
+    },
+    {
+      "heading": "Fin de vie et recyclage",
+      "refs": [
+        "source-c589970b660dd2804009b61a"
+      ],
+      "text": "Un disque retiré du service n'est pas forcément hors d'usage. Un article du média Siècle Digital, publié en octobre 2022 et mis à jour en décembre 2023, qui s'appuie en partie sur une enquête du Financial Times, indique que les centres de données remplacent leurs appareils de stockage tous les 3 à 5 ans pour préserver les performances. Les entreprises interrogées par le journal disaient préférer les détruire plutôt que les revendre, notamment pour protéger la confidentialité des données de leurs clients.\n\nCe choix a un coût matériel. L'article cite une étude du laboratoire national des énergies renouvelables des États-Unis, selon laquelle 20 millions de disques durs y sont mis hors service chaque année. Ces appareils contiennent des composants fabriqués avec des terres rares, qui ne sont plus exploitables une fois le composant détruit, toujours selon l'article.\n\nLa réutilisation suppose d'effacer les données de façon sûre. L'article rapporte que des spécialistes jugent cela possible sur un disque dur, mais que la destruction restait la pratique courante au moment de sa parution. Microsoft annonçait alors vouloir réutiliser 80 % de ses disques déclassés d'ici 2024, un objectif que l'article jugeait difficile à atteindre. Cette annonce ne permet pas de savoir s'il l'a été."
+    }
+  ],
+  "slug": "article-f0346d8d2d7207658b32bc38",
+  "sources": [
+    {
+      "edition": "web-f0f65651cc9b5be8 · 2026-12-28 · 44bd4589fc024228588d16e5cd3a6c391bc408a32ff8707d687b6d5c42a0a175",
+      "id": "source-1c280eac728154d1dabba326",
+      "locator": "https://en.wikipedia.org/wiki/Hard_disk_drive",
+      "policy": {
+        "attribution": "Hard disk drive - Wikipedia · web-f0f65651cc9b5be8 · 2026-12-28 · 44bd4589fc024228588d16e5cd3a6c391bc408a32ff8707d687b6d5c42a0a175",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hard disk drive - Wikipedia · web-f0f65651cc9b5be8 · 2026-12-28 · 44bd4589fc024228588d16e5cd3a6c391bc408a32ff8707d687b6d5c42a0a175",
+      "url": ""
+    },
+    {
+      "edition": "web-95f9bfea48abe074 · 2026-12-28 · 988437b8ad209490bae9281f55e7d1b73909ae24fc136e6ebf81c9fc44c30160",
+      "id": "source-f7778eb2019a239af3bf7bc9",
+      "locator": "https://www.asme.org/about-asme/engineering-history/landmarks/90-ibm-350-ramac-disk-file",
+      "policy": {
+        "attribution": "IBM 350 RAMAC Disk File - ASME · web-95f9bfea48abe074 · 2026-12-28 · 988437b8ad209490bae9281f55e7d1b73909ae24fc136e6ebf81c9fc44c30160",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "IBM 350 RAMAC Disk File - ASME · web-95f9bfea48abe074 · 2026-12-28 · 988437b8ad209490bae9281f55e7d1b73909ae24fc136e6ebf81c9fc44c30160",
+      "url": ""
+    },
+    {
+      "edition": "web-f0c569f6cd336a14 · 2026-12-28 · 4a9c7229529dc25e9f88c1ea5841fb6d2c46f800478514c0ff939b14915965f2",
+      "id": "source-8e8c3dd248a1fd9cdd9edf27",
+      "locator": "https://vault.centos.org/4.2/docs/html/rhel-isa-en-4/s1-storage-perf.html",
+      "policy": {
+        "attribution": "Hard Drive Performance Characteristics · web-f0c569f6cd336a14 · 2026-12-28 · 4a9c7229529dc25e9f88c1ea5841fb6d2c46f800478514c0ff939b14915965f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hard Drive Performance Characteristics · web-f0c569f6cd336a14 · 2026-12-28 · 4a9c7229529dc25e9f88c1ea5841fb6d2c46f800478514c0ff939b14915965f2",
+      "url": ""
+    },
+    {
+      "edition": "web-80548fd29485e391 · 2026-12-28 · df540e4becf1a27c4941b0bc60b68dd515ac9d7625f640cc2663a0ed6be95626",
+      "id": "source-0ea963f50bfc27aeebffb35c",
+      "locator": "https://www.nobelprize.org/prizes/physics/2007/9698-magnetic-sandwich-behind-it-revolution/",
+      "policy": {
+        "attribution": "The Nobel Prize in Physics 2007 - NobelPrize.org · web-80548fd29485e391 · 2026-12-28 · df540e4becf1a27c4941b0bc60b68dd515ac9d7625f640cc2663a0ed6be95626",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Nobel Prize in Physics 2007 - NobelPrize.org · web-80548fd29485e391 · 2026-12-28 · df540e4becf1a27c4941b0bc60b68dd515ac9d7625f640cc2663a0ed6be95626",
+      "url": ""
+    },
+    {
+      "edition": "web-9686ca17a0779819 · 2026-12-28 · 4f2862b09ff3e90f647cd7501a68a6492a9f378adbda97a20e01f51291c6777a",
+      "id": "source-c4d1fda6a312501f3afd75c6",
+      "locator": "https://en.wikipedia.org/wiki/Heat-assisted_magnetic_recording",
+      "policy": {
+        "attribution": "Heat-assisted magnetic recording - Wikipedia · web-9686ca17a0779819 · 2026-12-28 · 4f2862b09ff3e90f647cd7501a68a6492a9f378adbda97a20e01f51291c6777a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Heat-assisted magnetic recording - Wikipedia · web-9686ca17a0779819 · 2026-12-28 · 4f2862b09ff3e90f647cd7501a68a6492a9f378adbda97a20e01f51291c6777a",
+      "url": ""
+    },
+    {
+      "edition": "web-14f7b7b31eb464bc · 2026-12-28 · bee283d96fcf39508e03b686072f7dd03819c21a765642fddd8f82eb32ee1a64",
+      "id": "source-d198ea64eac73000ba2da29c",
+      "locator": "https://static.usenix.org/events/fast07/tech/full_papers/pinheiro/pinheiro_html/index.html",
+      "policy": {
+        "attribution": "5th USENIX Conference on File and Storage Technologies - Paper · web-14f7b7b31eb464bc · 2026-12-28 · bee283d96fcf39508e03b686072f7dd03819c21a765642fddd8f82eb32ee1a64",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "5th USENIX Conference on File and Storage Technologies - Paper · web-14f7b7b31eb464bc · 2026-12-28 · bee283d96fcf39508e03b686072f7dd03819c21a765642fddd8f82eb32ee1a64",
+      "url": ""
+    },
+    {
+      "edition": "web-7080e1348c0835ca · 2026-12-28 · 479415f6a36bd7aa1099fb67a29694ca0f7b0282018f9fd00d16da66f44a4621",
+      "id": "source-c589970b660dd2804009b61a",
+      "locator": "https://siecledigital.fr/2022/10/12/les-geants-technologiques-a-la-traine-sur-le-recyclage-de-leurs-vieux-disques-durs/",
+      "policy": {
+        "attribution": "Les géants technologiques à la traine sur le recyclage de leurs vieux disques durs · web-7080e1348c0835ca · 2026-12-28 · 479415f6a36bd7aa1099fb67a29694ca0f7b0282018f9fd00d16da66f44a4621",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les géants technologiques à la traine sur le recyclage de leurs vieux disques durs · web-7080e1348c0835ca · 2026-12-28 · 479415f6a36bd7aa1099fb67a29694ca0f7b0282018f9fd00d16da66f44a4621",
+      "url": ""
+    }
+  ],
+  "title": "Disque dur",
+  "type": "Article"
+}

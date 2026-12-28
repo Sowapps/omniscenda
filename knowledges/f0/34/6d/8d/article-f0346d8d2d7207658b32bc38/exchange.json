@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le disque dur est un périphérique informatique de stockage de masse qui enregistre les données sur des plateaux magnétiques en rotation.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/materiel",
+  "alias": "disque-dur",
+  "filename": "article-f0346d8d2d7207658b32bc38.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "50aa21ad43ae13ef36e42466fbf3edb408408d4a7d2157311cc460deb7b26214",
+    "layout.json": "b6838cf6ee86beee62fdee9219db368c5cfbdf8a6312cc77bdd02f191d2307d7",
+    "links.json": "0df1350a142f2e006704d8996bff154f8a47a9b18306d44933e91e32138cff2b",
+    "record.json": "ba497b3b5cd826cc7b9eed733cd029d383b5564dc0fd19df2273bde2cfb3eafd"
+  }
+}
