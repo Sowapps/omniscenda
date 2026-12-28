@@ -9,3 +9,4 @@
 - [Lyophilisation](../../bf/b2/d7/9e/article-bfb2d79ed137689218667ee0/README.md)
 - [Pasteurisation](../../e1/6e/2e/9b/article-e16e2e9b282c5eaf3d34c4ca/README.md)
 - [Salaison](../../af/e9/ca/67/article-afe9ca677f5f94cb4fd7d813/README.md)
+- [Séchage alimentaire](../../50/9e/13/24/article-509e1324074ad378542a7c9a/README.md)
