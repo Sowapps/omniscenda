@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Le nénuphar blanc est une plante aquatique vivace à fleurs blanches flottantes, de la famille des Nymphéacées, étudiée en botanique sous le nom de Nymphaea alba.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/plantes",
+  "alias": "nenuphar-blanc",
+  "filename": "article-0b6429b5ecf3d36aef61641b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "deb146f8360e1334e971ff15bac45ccb0cb6d45afec21a97785c9dc24907125e",
+    "layout.json": "099818528f8eab691e39a91a75113ac9005a9161637d6d012d8face371292ee8",
+    "links.json": "fcd3648f371e980c0720d2ab43b92647a3b20ddd092d0939960f8584367aed18",
+    "record.json": "66e8121f9af0f57024300c8de250f48685fcf681da12bf94ccf9db3548f05969"
+  }
+}
