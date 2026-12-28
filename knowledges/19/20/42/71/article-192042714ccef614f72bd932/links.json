@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "edd4611b59d6c201574da8e36b0ee3cc2e031309965be44294c6fa6ac7b5c6b0": [
+      [
+        1159,
+        1163,
+        "article-f3928f32f18cff6fed5315be"
+      ]
+    ]
+  },
   "names": {
     "title": "Sismomètre",
     "proper": false,
