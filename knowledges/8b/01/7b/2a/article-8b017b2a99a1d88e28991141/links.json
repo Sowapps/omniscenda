@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "35403275149460fa81e38de29cc2cb7fb09d52af2a35f4fb5821d9c71ea1e913": [
+      [
+        787,
+        797,
+        "article-5defb93ffb7bd8e7f85f62fb"
+      ]
+    ]
+  },
   "names": {
     "title": "Alphabet latin",
     "proper": false,
