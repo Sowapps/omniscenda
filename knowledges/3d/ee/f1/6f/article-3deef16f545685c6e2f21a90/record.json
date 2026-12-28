@@ -1,0 +1,159 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3deef16f545685c6e2f21a90",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En informatique, une file, ou file d'attente (queue en anglais), est une collection d'éléments dont on ne peut retirer que le plus ancien. Les éléments en sortent donc dans l'ordre où ils y sont entrés. Ce principe est appelé « premier entré, premier sorti », ou FIFO, de l'anglais first in, first out. La file est un type abstrait : elle se définit par les opérations qu'elle permet, et non par la façon dont les données sont rangées en mémoire. On peut la réaliser notamment avec un tableau ou une liste chaînée. Elle sert surtout à conserver des éléments pour les reprendre dans leur ordre d'arrivée, par exemple des tâches à exécuter.",
+  "leadRefs": [
+    "source-772173589d7c59e9fc1c40ab",
+    "source-18844fcee6ef3a402d07d0da",
+    "source-c365f46943a2a89cae130c6b",
+    "source-beaa3a8560dacb43e00a7588"
+  ],
+  "policy": {
+    "attribution": "File informatique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et opérations",
+      "refs": [
+        "source-18844fcee6ef3a402d07d0da",
+        "source-c365f46943a2a89cae130c6b",
+        "source-772173589d7c59e9fc1c40ab",
+        "source-beaa3a8560dacb43e00a7588"
+      ],
+      "text": "Une file fonctionne comme une queue devant un guichet : les nouveaux venus se placent à l'arrière et la personne qui se trouve à l'avant est servie la première. L'extrémité où l'on retire les éléments se nomme la tête, celle où l'on ajoute les nouveaux est la queue.\n\nDeux opérations sont fondamentales. Enfiler (enqueue) ajoute un élément en queue. Défiler (dequeue) retire l'élément de tête et le renvoie. Si l'on enfile A, puis B, puis C dans une file vide, le premier défilement donne A, le deuxième B et le troisième C. La file est alors de nouveau vide, et il n'y a plus rien à défiler.\n\nLe dictionnaire d'algorithmes et de structures de données du NIST, l'institut américain des normes et de la technologie, propose dans sa fiche de 2020 une description plus formelle. Elle repose sur quatre opérations : créer une file, ajouter une valeur, désigner l'élément de tête et supprimer cet élément. Défiler revient alors à combiner les deux dernières. Beaucoup de réalisations pratiques permettent aussi de consulter la tête sans la retirer ou de savoir si la file est vide."
+    },
+    {
+      "heading": "Réalisation et coût des opérations",
+      "refs": [
+        "source-c365f46943a2a89cae130c6b",
+        "source-726b31e4bf0357c66a89d7e2"
+      ],
+      "text": "Le comportement d'une file ne dépend pas de sa représentation en mémoire, mais sa rapidité en dépend. On exprime ce coût selon le nombre n d'éléments présents : O(1) désigne un temps qui n'augmente pas avec n, O(n) un temps qui peut croître en proportion de n.\n\nLa solution la plus simple place les éléments côte à côte dans un tableau, la tête dans la première case. Ajouter à la fin est rapide, mais chaque retrait oblige à décaler tous les éléments restants. Le wiki pédagogique Brilliant attribue ainsi à cette version un ajout en O(1) et un retrait en O(n). La documentation officielle du langage Python signale le même défaut pour ses listes ordinaires : retirer leur premier élément entraîne des déplacements en mémoire en O(n).\n\nAvec une liste chaînée, où chaque élément indique où se trouve le suivant, il n'y a rien à décaler. Brilliant donne O(1) pour l'ajout comme pour le retrait. Ce résultat suppose que le programme garde un accès direct aux deux extrémités. Sinon, il faudrait parcourir la liste pour atteindre l'une d'elles."
+    },
+    {
+      "heading": "Le tableau circulaire",
+      "refs": [
+        "source-18844fcee6ef3a402d07d0da"
+      ],
+      "text": "Un tableau peut aussi servir de support sans décalage, à condition de l'utiliser comme un cercle : après la dernière case, on revient à la première. OpenDSA, manuel en ligne de l'université Virginia Tech, décrit cette méthode. Deux repères indiquent l'avant et l'arrière de la file. Enfiler avance le repère arrière, défiler avance le repère avant. Le retour au début s'obtient par un calcul de reste, dit modulo, sur la taille du tableau. Les éléments ne bougent pas, seuls les repères se déplacent, et les cases libérées peuvent resservir.\n\nCette technique comporte un piège. Un tableau de n cases peut contenir de zéro à n éléments, soit n+1 situations possibles. Or, pour un repère avant donné, le repère arrière ne peut prendre que n positions. Deux situations se confondent donc : sans précaution, une file pleine peut avoir les mêmes repères qu'une file vide.\n\nLe manuel propose plusieurs remèdes. On peut tenir le compte des éléments, ou au moins noter dans une variable si la file est vide. On peut aussi prévoir un tableau de n+1 cases et n'y ranger que n éléments. Selon ses auteurs, le choix est affaire de goût ; ils retiennent la case supplémentaire."
+    },
+    {
+      "heading": "Capacité limitée et programmes simultanés",
+      "refs": [
+        "source-772173589d7c59e9fc1c40ab",
+        "source-beaa3a8560dacb43e00a7588",
+        "source-726b31e4bf0357c66a89d7e2"
+      ],
+      "text": "Une file peut être bornée, c'est-à-dire limitée à un nombre maximal d'éléments. Il faut alors décider de ce qui se passe lorsqu'elle est pleine. La bibliothèque standard de Python illustre plusieurs réponses. Sa classe Queue met par défaut l'ajout en attente jusqu'à ce qu'une place se libère. Le programme peut aussi fixer un délai maximal ou refuser d'attendre : une erreur signale alors que la file est restée pleine. Une autre structure du langage, deque, accepte à sa création une longueur maximale. Ajouter un élément à une extrémité quand elle est pleine en élimine un à l'extrémité opposée. Ce choix convient lorsque seule l'activité la plus récente compte.\n\nLes files servent également d'intermédiaire entre des fils d'exécution (threads), c'est-à-dire des suites d'instructions menées en parallèle ou en alternance dans un même programme. Certains, les producteurs, déposent des éléments ; d'autres, les consommateurs, les retirent. Sans coordination, des accès simultanés pourraient perturber la structure. La classe Queue emploie donc des verrous, qui font patienter brièvement les fils concurrents.\n\nUne précaution demeure : selon la documentation de Python, constater que la file n'est pas vide ne garantit pas que le retrait suivant se fera sans attente."
+    },
+    {
+      "heading": "Structures voisines",
+      "refs": [
+        "source-beaa3a8560dacb43e00a7588",
+        "source-726b31e4bf0357c66a89d7e2",
+        "source-772173589d7c59e9fc1c40ab"
+      ],
+      "text": "La pile suit la règle inverse : le dernier élément ajouté est le premier retiré, ce que résume le sigle anglais LIFO (last in, first out). Avec A, B et C ajoutés dans cet ordre, une pile rend d'abord C.\n\nLa file à double extrémité, ou deque, permet d'ajouter et de retirer des deux côtés. Elle généralise la pile et la file : en ajoutant toujours d'un côté et en retirant toujours de l'autre, on retrouve une file ordinaire. La documentation de Python annonce pour son type deque un coût d'environ O(1) aux deux bouts.\n\nMalgré son nom, la file de priorité ne respecte pas en général l'ordre d'arrivée. Elle choisit l'élément à retirer selon une valeur de priorité. Dans le module queue de Python, c'est la plus petite valeur qui sort d'abord ; un élément arrivé tard peut donc passer devant les autres."
+    },
+    {
+      "heading": "Usages et origine du principe",
+      "refs": [
+        "source-c365f46943a2a89cae130c6b",
+        "source-726b31e4bf0357c66a89d7e2",
+        "source-18844fcee6ef3a402d07d0da"
+      ],
+      "text": "La file convient lorsqu'il faut mettre des éléments en attente sans modifier leur ordre. Brilliant cite parmi ses domaines d'emploi les systèmes d'exploitation, le partage du processeur entre les programmes, les services de courrier, les ascenseurs et la mémoire tampon du clavier. Dans ce dernier cas, conserver l'ordre permet de traiter les frappes comme elles ont été saisies.\n\nUne file peut aussi organiser un traitement à tour de rôle. La documentation de Python en donne un exemple avec une deque : la source de données placée en tête fournit une valeur, puis elle est renvoyée à la fin. Une source épuisée est retirée. Chacune progresse ainsi à son tour, sans attendre que la précédente soit terminée.\n\nLe principe n'est pas né avec l'ordinateur. Selon le manuel OpenDSA, les comptables employaient des files bien avant son apparition. Le manuel ajoute qu'ils les désignent par le sigle FIFO, sans préciser depuis quand. Le nom anglais queue est, lui, le mot qui désigne en Grande-Bretagne une file de personnes. Ces indications éclairent l'idée et son nom, mais ne disent pas qui a, le premier, programmé une file ni à quelle date."
+    }
+  ],
+  "slug": "article-3deef16f545685c6e2f21a90",
+  "sources": [
+    {
+      "edition": "web-543f5d83b456d7da · 2026-12-28 · 7a1f12b7ab11eeacd943ae91ef2c9d56e26bf95a7f7d1e39920041d74db60f81",
+      "id": "source-772173589d7c59e9fc1c40ab",
+      "locator": "https://xlinux.nist.gov/dads/HTML/queue.html",
+      "policy": {
+        "attribution": "queue · web-543f5d83b456d7da · 2026-12-28 · 7a1f12b7ab11eeacd943ae91ef2c9d56e26bf95a7f7d1e39920041d74db60f81",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "queue · web-543f5d83b456d7da · 2026-12-28 · 7a1f12b7ab11eeacd943ae91ef2c9d56e26bf95a7f7d1e39920041d74db60f81",
+      "url": ""
+    },
+    {
+      "edition": "web-acab74b7d8aa4dc5 · 2026-12-28 · 910d0861392bfcf246e73e4858660e0ce35701f1abdf15153c38efd5e005c060",
+      "id": "source-18844fcee6ef3a402d07d0da",
+      "locator": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/Queue.html",
+      "policy": {
+        "attribution": "5.12. Queues — CS3 Data Structures & Algorithms · web-acab74b7d8aa4dc5 · 2026-12-28 · 910d0861392bfcf246e73e4858660e0ce35701f1abdf15153c38efd5e005c060",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "5.12. Queues — CS3 Data Structures & Algorithms · web-acab74b7d8aa4dc5 · 2026-12-28 · 910d0861392bfcf246e73e4858660e0ce35701f1abdf15153c38efd5e005c060",
+      "url": ""
+    },
+    {
+      "edition": "web-b8e4aa0b2209898f · 2026-12-28 · 54ccaaf8ba50cf96b50ebf5efda57c6d236ddd6a49c29f7c2861863488447bf3",
+      "id": "source-c365f46943a2a89cae130c6b",
+      "locator": "https://brilliant.org/wiki/queues-basic/",
+      "policy": {
+        "attribution": "Queues | Brilliant Math & Science Wiki · web-b8e4aa0b2209898f · 2026-12-28 · 54ccaaf8ba50cf96b50ebf5efda57c6d236ddd6a49c29f7c2861863488447bf3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Queues | Brilliant Math & Science Wiki · web-b8e4aa0b2209898f · 2026-12-28 · 54ccaaf8ba50cf96b50ebf5efda57c6d236ddd6a49c29f7c2861863488447bf3",
+      "url": ""
+    },
+    {
+      "edition": "web-f7414238629b008f · 2026-12-28 · ec9e3c8d6536d088e0deab8f0131fc1967fe9a2e51322bff437e714b5aac4b2f",
+      "id": "source-beaa3a8560dacb43e00a7588",
+      "locator": "https://docs.python.org/3/library/queue.html",
+      "policy": {
+        "attribution": "queue — A synchronized queue class — Python 3.15.3 documentation · web-f7414238629b008f · 2026-12-28 · ec9e3c8d6536d088e0deab8f0131fc1967fe9a2e51322bff437e714b5aac4b2f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "queue — A synchronized queue class — Python 3.15.3 documentation · web-f7414238629b008f · 2026-12-28 · ec9e3c8d6536d088e0deab8f0131fc1967fe9a2e51322bff437e714b5aac4b2f",
+      "url": ""
+    },
+    {
+      "edition": "web-d23f921c7b75c12a · 2026-12-28 · 829a4e099d06dd644fe857fb0d806e3b8a282f56c9cb2ab639c17b3a3db700b2",
+      "id": "source-726b31e4bf0357c66a89d7e2",
+      "locator": "https://docs.python.org/3/library/collections.html",
+      "policy": {
+        "attribution": "collections — Container datatypes — Python 3.15.3 documentation · web-d23f921c7b75c12a · 2026-12-28 · 829a4e099d06dd644fe857fb0d806e3b8a282f56c9cb2ab639c17b3a3db700b2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "collections — Container datatypes — Python 3.15.3 documentation · web-d23f921c7b75c12a · 2026-12-28 · 829a4e099d06dd644fe857fb0d806e3b8a282f56c9cb2ab639c17b3a3db700b2",
+      "url": ""
+    }
+  ],
+  "title": "File informatique",
+  "type": "Article"
+}

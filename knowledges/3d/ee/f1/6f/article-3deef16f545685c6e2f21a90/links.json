@@ -1,0 +1,13 @@
+{
+  "texts": {},
+  "refused": {},
+  "names": {
+    "title": "File informatique",
+    "forms": [
+      "file",
+      "file d'attente",
+      "file FIFO",
+      "queue"
+    ]
+  }
+}
