@@ -1,0 +1,44 @@
+{
+  "texts": {
+    "1f258d24aa23b8d186f3101342827ff05530b47a5a8d924809ccd9ec97d5f2af": [
+      [
+        429,
+        463,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "5dd00e5d6b13be2f0b4cbeb26a20d334022a8fbecc23777742dfa919beeab3d4": [
+      [
+        259,
+        267,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        646,
+        653,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        1118,
+        1128,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "dc65ae21c5c15a1bcc86230c34353b2784581321929b2f90f794eeca36419cb0": [
+      [
+        1405,
+        1428,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Insuline",
+    "proper": false,
+    "forms": [
+      "Insuline",
+      "Insulines"
+    ]
+  }
+}

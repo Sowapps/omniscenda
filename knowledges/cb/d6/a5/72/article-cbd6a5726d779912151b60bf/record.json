@@ -1,0 +1,154 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-cbd6a5726d779912151b60bf",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’insuline est une hormone protéique produite par le pancréas. Elle abaisse la glycémie, c’est-à-dire la concentration de glucose, un sucre, dans le sang. Elle aide ainsi l’organisme à utiliser et à stocker ce carburant. Le diabète apparaît lorsque le pancréas n’en fabrique pas assez ou lorsque le corps n’utilise pas efficacement celle qu’il produit. L’insuline est donc aussi un médicament : selon l’Organisation mondiale de la santé, les personnes atteintes de diabète de type 1 ont besoin d’injections d’insuline pour survivre. Les travaux menés à Toronto à partir de mai 1921, suivis d’un premier traitement réussi chez un jeune patient en janvier 1922, ont valu à Frederick Banting et John Macleod le prix Nobel de physiologie ou médecine de 1923. Le principal danger d’un excès d’insuline est l’hypoglycémie, une baisse trop forte du sucre sanguin.",
+  "leadRefs": [
+    "source-679c2d41d8107eba816f5c5d",
+    "source-54e476681a46ca2d378fd561",
+    "source-df89f6e45da3ebbd1f24868b"
+  ],
+  "policy": {
+    "attribution": "Insuline",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 2,
+  "sections": [
+    {
+      "heading": "Une hormone du pancréas",
+      "refs": [
+        "source-df89f6e45da3ebbd1f24868b",
+        "source-a9a664e73deca12eb7586f8c"
+      ],
+      "text": "Une hormone est une substance chimique qu’une glande déverse dans le sang et qui agit à distance. Le pancréas remplit deux fonctions. Par un canal, il envoie dans l’intestin un liquide qui participe à la digestion. Il contient aussi de petits amas de cellules sans lien direct avec ce canal, les îlots de Langerhans, dont la description remonte à 1869. Vers la fin du XIXe siècle, le chercheur Laguesse supposa que ces îlots produisaient la sécrétion interne nécessaire à l’utilisation du sucre. À Toronto, des extraits efficaces furent ensuite préparés par une méthode qui visait à détruire les cellules productrices d’enzymes en épargnant les îlots.\n\nLe discours Nobel de 1923, qui rapporte l’idée de Laguesse comme une supposition, reflète les connaissances de cette époque et non celles d’aujourd’hui. La production de l’insuline est désormais attribuée à des cellules spécialisées du pancréas, les cellules bêta, comme l’indique MedlinePlus, service de la Bibliothèque nationale de médecine des États-Unis.\n\nLa trypsine, une enzyme du pancréas qui découpe les protéines, détruit l’insuline en milieu alcalin. Ce fait, établi lors des premiers travaux, concorde avec la nature protéique de l’hormone. Les documents utilisés ici décrivent l’action de l’insuline, mais ne permettent pas de détailler sa structure ni les étapes de sa fabrication dans la cellule."
+    },
+    {
+      "heading": "Son action sur le glucose",
+      "refs": [
+        "source-679c2d41d8107eba816f5c5d",
+        "source-df89f6e45da3ebbd1f24868b"
+      ],
+      "text": "Les glucides des aliments sont transformés en glucose et en d’autres sucres, puis le glucose passe de l’intestin dans le sang. L’insuline permet à ce glucose de quitter le sang pour entrer notamment dans les cellules des muscles et du tissu graisseux. Il y sert de carburant ou y est mis en réserve.\n\nL’hormone agit aussi sur le foie. Cet organe contient du glycogène, une réserve comparable à l’amidon, à partir de laquelle il libère du sucre dans le sang. À jeun, l’insuline règle la quantité de glucose que le foie produit. Les expériences menées à Toronto avaient déjà montré son effet sur la capacité du foie à former du glycogène.\n\nLe manque d’insuline ne perturbe pas seulement les sucres. Dans les formes graves de diabète, le métabolisme des graisses se dérègle et des substances nocives s’accumulent : c’est l’acidose, décrite en 1923 comme un état d’empoisonnement général."
+    },
+    {
+      "heading": "Quand l’insuline manque ou agit mal",
+      "refs": [
+        "source-54e476681a46ca2d378fd561"
+      ],
+      "text": "Dans le diabète de type 1, le pancréas produit trop peu d’insuline. L’Organisation mondiale de la santé estime qu’environ 9,5 millions de personnes vivaient avec cette maladie en 2025, et que plus de 500 000 nouveaux cas avaient été diagnostiqués. Selon elle, on ne connaît ni ses causes ni les moyens de la prévenir.\n\nDans le diabète de type 2, l’organisme utilise mal l’insuline. Cette forme touche plus de 95 % des personnes diabétiques. Le surpoids, le manque d’exercice et une prédisposition génétique contribuent à son apparition. Ses signes peuvent être légers et passer inaperçus pendant plusieurs années.\n\nDans les deux cas, le sucre sanguin peut trop s’élever : c’est l’hyperglycémie. Lorsque le diabète n’est pas maîtrisé, elle provoque avec le temps de graves lésions, en particulier des nerfs et des vaisseaux sanguins. La mesure de la glycémie permet un diagnostic précoce."
+    },
+    {
+      "heading": "La découverte à Toronto",
+      "refs": [
+        "source-df89f6e45da3ebbd1f24868b"
+      ],
+      "text": "La découverte couronne une longue recherche. Von Mering et Minkowski avaient montré l’importance du pancréas dans l’utilisation du sucre et dans le diabète. Plusieurs équipes cherchèrent ensuite à en tirer un remède. En 1908, Zuelzer obtint un extrait efficace, mais ses effets nocifs en limitèrent l’emploi. Le discours de remise du prix Nobel, prononcé en décembre 1923, cite aussi Paulesco, Scott, Kleiner et d’autres parmi ces précurseurs.\n\nFrederick Banting pensait que la trypsine détruisait l’hormone dans les extraits. Il proposa de ligaturer le canal du pancréas, afin que les cellules productrices d’enzymes dégénèrent et que les îlots subsistent. Les travaux commencèrent en mai 1921 dans le laboratoire de John Macleod, avec notamment Best et Collip. Les extraits agirent chez des chiens diabétiques, puis Collip améliora leur préparation.\n\nSelon ce même discours, un adolescent de quatorze ans gravement diabétique reçut l’insuline le 23 janvier 1922 et les jours suivants. Sa glycémie revint à la normale et son acidose fut enrayée. Le prix Nobel de 1923 ne récompensa que Banting et Macleod, bien que le discours souligne le rôle de Best et de Collip. Ce récit est celui de l’institution qui décernait le prix, non une enquête d’historien. Prononcé en 1923, il ne renseigne pas sur les procédés de fabrication adoptés par la suite."
+    },
+    {
+      "heading": "La place du médicament dans les soins",
+      "refs": [
+        "source-679c2d41d8107eba816f5c5d",
+        "source-54e476681a46ca2d378fd561",
+        "source-a9a664e73deca12eb7586f8c",
+        "source-8d78ff2b2ecf53a608554823"
+      ],
+      "text": "Le traitement remplace l’insuline que le corps produirait normalement. Dans le diabète de type 1, l’Organisation mondiale de la santé indique qu’elle doit être administrée chaque jour. Dans le diabète de type 2, elle n’est pas systématique : d’après la fiche de MedlinePlus, service de la Bibliothèque nationale de médecine des États-Unis, elle devient nécessaire lorsque les autres traitements ne suffisent pas à maîtriser la glycémie. Elle peut être associée à d’autres médicaments du diabète.\n\nL’insuline ne se prend pas par la bouche, car l’acidité de l’estomac la détruit. Elle est le plus souvent injectée sous la peau, dans le tissu graisseux. Une pompe peut aussi l’administrer.\n\nIl existe plusieurs types d’insuline. Selon MedlinePlus, la plupart des personnes atteintes de diabète de type 1 ont besoin de deux d’entre eux. L’insuline basale assure une action de fond prolongée : elle règle la quantité de sucre que le corps produit lui-même en dehors des repas. L’insuline dite bolus, ou prandiale, agit rapidement et accompagne les repas. Elle aide le sucre qui en provient à entrer dans les cellules des muscles et du tissu graisseux. Une méta-analyse publiée en 2025 rappelle que les adultes atteints de diabète de type 1 doivent s’injecter cette insuline bolus plusieurs fois par jour, en plus de l’insuline basale.\n\nCertaines insulines basales sont des analogues, c’est-à-dire des versions modifiées de l’insuline humaine. Les délais et durées d’action propres à chaque produit, comme les doses, sont précisés par les documents professionnels et ne sont pas indiqués ici. Les soignants établissent la dose et les horaires pour chaque patient."
+    },
+    {
+      "heading": "Le risque d’hypoglycémie et les insulines hebdomadaires",
+      "refs": [
+        "source-df89f6e45da3ebbd1f24868b",
+        "source-8d78ff2b2ecf53a608554823"
+      ],
+      "text": "Dès les expériences animales de Toronto, les chercheurs constatèrent qu’une dose excessive pouvait faire trop baisser le sucre sanguin. Ce risque pèse encore sur l’évaluation des nouvelles insulines.\n\nDes insulines basales à action très prolongée, l’icodec et l’efsitora, ont été conçues pour une injection par semaine au lieu d’une par jour. En 2025, la première était autorisée dans quelques pays. Une méta-analyse, c’est-à-dire une analyse regroupant plusieurs études, publiée en 2025 dans Diabetes, Obesity & Metabolism, a réuni cinq essais et 1629 adultes atteints de diabète de type 1. Trois de ces essais, totalisant 1523 personnes, ont mesuré l’effet sur l’hémoglobine glyquée, un marqueur du contrôle de la glycémie. Cet effet était similaire avec les insulines hebdomadaires et avec l’insuline quotidienne à laquelle elles étaient comparées, le dégludec. L’effet sur le poids était lui aussi similaire entre insulines hebdomadaires et quotidiennes.\n\nEn revanche, les auteurs concluent que les insulines hebdomadaires peuvent augmenter le risque d’hypoglycémies, sévères ou non, chez les personnes atteintes de diabète de type 1. Pour les seules hypoglycémies sévères, le taux de survenue sous insuline hebdomadaire dépassait deux fois et demie celui observé sous insuline quotidienne : le rapport entre les deux était de 2,532. L’intervalle de confiance à 95 %, qui exprime l’incertitude statistique de cette estimation, va de 1,758 à 3,645. Les auteurs jugent modérée la certitude de ce résultat sur les formes sévères.\n\nCes résultats comparent deux rythmes d’insuline basale chez des adultes atteints de diabète de type 1. Ils ne mesurent pas le risque de l’insuline en général et ne s’étendent pas d’office au diabète de type 2. Les auteurs demandent aussi d’autres recherches sur la satisfaction des patients, car deux essais donnent des résultats contradictoires."
+    }
+  ],
+  "slug": "article-cbd6a5726d779912151b60bf",
+  "sources": [
+    {
+      "edition": "web-0c265b2412ad33b1 · 2026-12-28 · aaea691f130e6b25b8154f3d5f8a4d070dbdac513fe04f9187c0b4762bb07606",
+      "id": "source-679c2d41d8107eba816f5c5d",
+      "locator": "https://medlineplus.gov/ency/patientinstructions/000965.htm",
+      "policy": {
+        "attribution": "Diabetes - insulin therapy: MedlinePlus Medical Encyclopedia · web-0c265b2412ad33b1 · 2026-12-28 · aaea691f130e6b25b8154f3d5f8a4d070dbdac513fe04f9187c0b4762bb07606",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Diabetes - insulin therapy: MedlinePlus Medical Encyclopedia · web-0c265b2412ad33b1 · 2026-12-28 · aaea691f130e6b25b8154f3d5f8a4d070dbdac513fe04f9187c0b4762bb07606",
+      "url": ""
+    },
+    {
+      "edition": "web-fa896c9602fdd5e2 · 2026-12-28 · 0e88f61bab8f95772298105cd64b8a9b9cfb5cceac87c3722576234dd471d651",
+      "id": "source-54e476681a46ca2d378fd561",
+      "locator": "https://www.who.int/fr/news-room/fact-sheets/detail/diabetes",
+      "policy": {
+        "attribution": "Diabète · web-fa896c9602fdd5e2 · 2026-12-28 · 0e88f61bab8f95772298105cd64b8a9b9cfb5cceac87c3722576234dd471d651",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Diabète · web-fa896c9602fdd5e2 · 2026-12-28 · 0e88f61bab8f95772298105cd64b8a9b9cfb5cceac87c3722576234dd471d651",
+      "url": ""
+    },
+    {
+      "edition": "web-909b486ba1f30eb2 · 2026-12-28 · 742e4bbd633aaa8ee5251ce127b6b138b266530619f850b710893c0cb5ca1e38",
+      "id": "source-df89f6e45da3ebbd1f24868b",
+      "locator": "https://www.nobelprize.org/prizes/medicine/1923/ceremony-speech/",
+      "policy": {
+        "attribution": "Physiology or Medicine 1923 - Presentation Speech - NobelPrize.org · web-909b486ba1f30eb2 · 2026-12-28 · 742e4bbd633aaa8ee5251ce127b6b138b266530619f850b710893c0cb5ca1e38",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Physiology or Medicine 1923 - Presentation Speech - NobelPrize.org · web-909b486ba1f30eb2 · 2026-12-28 · 742e4bbd633aaa8ee5251ce127b6b138b266530619f850b710893c0cb5ca1e38",
+      "url": ""
+    },
+    {
+      "edition": "web-247dd46b52de6b00 · 2026-12-28 · 6e7452f3329f8abcbe0e81a22f02bd909f9686e8670939f7ffe37f435148b92b",
+      "id": "source-a9a664e73deca12eb7586f8c",
+      "locator": "https://medlineplus.gov/ency/article/000305.htm",
+      "policy": {
+        "attribution": "Type 1 diabetes: MedlinePlus Medical Encyclopedia · web-247dd46b52de6b00 · 2026-12-28 · 6e7452f3329f8abcbe0e81a22f02bd909f9686e8670939f7ffe37f435148b92b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Type 1 diabetes: MedlinePlus Medical Encyclopedia · web-247dd46b52de6b00 · 2026-12-28 · 6e7452f3329f8abcbe0e81a22f02bd909f9686e8670939f7ffe37f435148b92b",
+      "url": ""
+    },
+    {
+      "edition": "PMC12673469 · 2026-12-28 · 61b1f0b2c456225e000533bf865c2c4ddfe17b4c46a34f34094a391650ee8141",
+      "id": "source-8d78ff2b2ecf53a608554823",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12673469.1/PMC12673469.1.xml",
+      "policy": {
+        "attribution": "Efficacy and safety of once‐weekly basal insulin therapy in people with type 1 diabetes: A systematic review and meta‐analysis · PMC12673469 · 2026-12-28 · 61b1f0b2c456225e000533bf865c2c4ddfe17b4c46a34f34094a391650ee8141",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Efficacy and safety of once‐weekly basal insulin therapy in people with type 1 diabetes: A systematic review and meta‐analysis · PMC12673469 · 2026-12-28 · 61b1f0b2c456225e000533bf865c2c4ddfe17b4c46a34f34094a391650ee8141",
+      "url": ""
+    }
+  ],
+  "title": "Insuline",
+  "type": "Article"
+}
