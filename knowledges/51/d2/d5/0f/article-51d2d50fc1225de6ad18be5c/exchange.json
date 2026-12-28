@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Type de base de données NoSQL, en informatique, qui stocke et interroge des données semi-structurées sous forme de documents, souvent en JSON ou XML.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/structures-de-donnees",
+  "alias": "base-de-donnees-orientee-documents",
+  "filename": "article-51d2d50fc1225de6ad18be5c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2d2627074ad93218f5aaa24818fa166b0c6c4b21109c03f8bc4cb6b2578617ba",
+    "layout.json": "76eeee3ef1fb6e26270111ea80e92f0efe1b7c8117d3e82501bd84900beaa327",
+    "links.json": "dbfa6e6646a8e1cfd0acc1c629717de3b2f3c8d0df7b42128bbc8e0c8cd4f272",
+    "record.json": "1dad8e767acb20bdcb82e4125a69826ec42f0b0811910def2203f1f243647327"
+  }
+}

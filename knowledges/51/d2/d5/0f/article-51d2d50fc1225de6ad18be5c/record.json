@@ -1,0 +1,219 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-51d2d50fc1225de6ad18be5c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une base de données orientée documents, ou base documentaire, est un système informatique qui enregistre, retrouve et gère des données semi-structurées sous forme de documents. Un document est ici un ensemble de données organisé, et non une page à lire : il réunit des informations et les noms qui les désignent, souvent dans un format comme JSON ou XML. Les données sont dites semi-structurées parce qu'elles ont une organisation interne, sans devoir toutes suivre un même modèle fixé à l'avance. Ces bases font partie de la famille NoSQL, qui rassemble des systèmes s'écartant du modèle relationnel, où les données sont rangées en tables. MongoDB, CouchDB et Couchbase utilisent JSON ; BaseX, eXist-db et Sedna utilisent XML. Leur souplesse a une contrepartie : il faut décider avec soin quelles données regrouper, et les garanties de cohérence varient d'un produit à l'autre.",
+  "leadRefs": [
+    "source-4f8007fa56c37930a38cdb68",
+    "source-54e2bd4e66ddcca2556322ce",
+    "source-9a72138ee4f8d3be896bfa0b"
+  ],
+  "policy": {
+    "attribution": "Base de données orientée documents",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Documents, identifiants et collections",
+      "refs": [
+        "source-54e2bd4e66ddcca2556322ce",
+        "source-4f8007fa56c37930a38cdb68",
+        "source-9a72138ee4f8d3be896bfa0b"
+      ],
+      "text": "Chaque document possède un identifiant unique, qui permet de le retrouver directement. Les documents sont habituellement réunis en collections, un peu comme des lignes dans une table. La ressemblance s'arrête là : deux documents d'une même collection peuvent avoir des champs différents, et un champ peut être ajouté aux nouveaux documents sans modifier les anciens.\n\nCette liberté est souvent résumée par l'expression « sans schéma », le schéma étant la description de la structure attendue des données. Le mot peut tromper. Une étude comparative diffusée sur arXiv, consacrée aux bases documentaires XML et JSON, remarque à propos de MongoDB que les documents d'une collection ont en pratique presque la même structure. MongoDB permet aussi de définir des règles de validation, qui peuvent ne porter que sur certains champs.\n\nLa base documentaire se distingue également de la base clé-valeur, autre type de système NoSQL. Celle-ci associe une clé à un contenu que le système n'interprète généralement pas. La base documentaire exploite au contraire l'intérieur du document : elle peut chercher tous ceux dont un champ donné a une certaine valeur. Dans la pratique, la frontière entre les deux est parfois mince."
+    },
+    {
+      "heading": "JSON et XML, deux façons d'écrire un document",
+      "refs": [
+        "source-9e8233bcd31a277f85805948",
+        "source-4f8007fa56c37930a38cdb68"
+      ],
+      "text": "JSON et XML permettent tous deux d'emboîter des informations les unes dans les autres, ce qui donne au document la forme d'un arbre. Ils ne sont pas pour autant interchangeables. Un article théorique sur JSON, diffusé sur arXiv, relève plusieurs différences. Dans un objet JSON, chaque clé, c'est-à-dire chaque nom de champ, n'apparaît qu'une fois et l'ordre des clés ne compte pas. JSON possède aussi des tableaux, des listes ordonnées de valeurs, que XML ne prévoit pas explicitement. XML repose, lui, sur des éléments ordonnés. Les auteurs jugent possible, mais peu commode, de traduire systématiquement JSON en XML.\n\nLe format visible n'est pas toujours celui de l'enregistrement. MongoDB conserve ses documents en BSON, une forme binaire de documents semblables à ceux de JSON. D'autres bases documentaires emploient YAML, un autre format de données structurées."
+    },
+    {
+      "heading": "Des origines multiples",
+      "refs": [
+        "source-4f8007fa56c37930a38cdb68",
+        "source-757be63be25e95e824b2a662"
+      ],
+      "text": "L'étude comparative d'arXiv présente les bases documentaires comme une évolution des bases clé-valeur. Elle signale aussi une autre filiation : les bases XML dites natives, conçues d'abord pour manipuler des données XML, ont ensuite été rebaptisées bases NoSQL orientées documents. Selon ses auteurs, la plupart de ces solutions ont depuis été remplacées par des systèmes fondés sur JSON.\n\nCouchDB illustre la naissance de cette seconde génération. D'après l'encyclopédie en ligne Database of Databases, Damien Katz, ancien développeur de Lotus Notes chez IBM, a créé le projet en avril 2005. Il l'a financé lui-même pendant près de deux ans, puis l'a publié comme logiciel libre. Le projet a rejoint l'incubateur de la fondation Apache en février 2008, et sa première version stable a paru en juillet 2010. Cet exemple ne résume pas toute l'histoire du domaine et ne prouve pas que CouchDB ait été la première base documentaire."
+    },
+    {
+      "heading": "Imbriquer ou relier les données",
+      "refs": [
+        "source-54e2bd4e66ddcca2556322ce",
+        "source-9a72138ee4f8d3be896bfa0b"
+      ],
+      "text": "Dans une base relationnelle, la normalisation consiste à placer dans des tables séparées les données qui se répéteraient, puis à les relier par des clés. Une base documentaire invite souvent à la démarche inverse, la dénormalisation : des informations liées sont imbriquées dans un même document. La documentation de MongoDB prend l'exemple d'une plateforme d'enseignement, où un cours contient la liste de ses leçons, chacune avec un titre, une description et des diapositives.\n\nLire le cours donne alors accès à ses leçons sans rassembler plusieurs tables. Mais l'imbrication a ses limites. La même documentation avertit que le document deviendrait trop complexe si l'on y ajoutait aussi vidéos, questionnaires, devoirs et liens. L'imbrication peut en outre conduire à dupliquer des données, qu'il faut alors tenir à jour à plusieurs endroits.\n\nL'autre solution consiste à garder des documents distincts et à y inscrire des références. Selon cette documentation, l'application doit alors lancer des lectures et des écritures séparées pour retrouver et modifier les éléments liés. Le choix dépend donc surtout de la manière dont l'application utilise les données."
+    },
+    {
+      "heading": "Interroger le contenu",
+      "refs": [
+        "source-4f8007fa56c37930a38cdb68",
+        "source-9e8233bcd31a277f85805948",
+        "source-47d63b623b8706fa5270bbec",
+        "source-757be63be25e95e824b2a662",
+        "source-54e2bd4e66ddcca2556322ce"
+      ],
+      "text": "Les moyens d'interrogation varient selon les produits. Les bases XML natives s'appuient sur XPath et XQuery, deux langages normalisés. Pour JSON, les auteurs de l'article théorique cité plus haut constataient qu'aucun langage de requête ne faisait alors l'unanimité. Ce constat vaut pour l'époque de leur article et ne permet pas de conclure sur la situation actuelle.\n\nCouchDB propose par exemple des vues. Une vue est une présentation calculée des documents, qui ne modifie pas les originaux. Une fonction écrite en JavaScript examine chaque document et en tire zéro, une ou plusieurs lignes de résultat. Depuis sa version 2.0.0, CouchDB offre aussi Mango, un outil de requête plus simple, fondé sur JSON.\n\nPour éviter de relire toute la base, ces systèmes utilisent des index, des structures annexes qui accélèrent la recherche. Lorsqu'une vue de CouchDB est consultée, son index est mis à jour en examinant seulement les documents modifiés depuis la dernière actualisation."
+    },
+    {
+      "heading": "Répartition, copies et conflits",
+      "refs": [
+        "source-4f8007fa56c37930a38cdb68",
+        "source-f15777a904f16499f99f2f3c",
+        "source-47d63b623b8706fa5270bbec"
+      ],
+      "text": "Une base peut être répartie sur plusieurs machines de deux façons complémentaires. La réplication conserve des copies des mêmes données, afin qu'elles restent disponibles. Le partitionnement, ou sharding, distribue des portions différentes des données entre les machines. MongoDB et CouchDB pratiquent les deux. Parmi les trois bases XML de l'étude comparative d'arXiv, seule eXist-db disposait d'une réplication, et aucune d'un partitionnement.\n\nLes copies peuvent diverger un moment. CouchDB accepte cette situation pour rester disponible : c'est la cohérence à terme, où les modifications se propagent peu à peu entre les copies. Il permet ainsi de travailler hors ligne sur un ordinateur portable, puis de synchroniser. Si un même document a été modifié des deux côtés, CouchDB signale un conflit et choisit la même version gagnante partout. L'autre version reste accessible jusqu'à sa suppression, et l'application peut décider de les fusionner. Ce fonctionnement est propre à CouchDB et ne vaut pas pour toutes les bases documentaires."
+    },
+    {
+      "heading": "La fiabilité des transactions",
+      "refs": [
+        "source-9a72138ee4f8d3be896bfa0b",
+        "source-69e6444ed3752ad92cfe89de"
+      ],
+      "text": "Une écriture est dite atomique lorsqu'elle réussit entièrement ou n'a aucun effet. MongoDB l'assure pour un document isolé, même si plusieurs de ses parties changent. C'est un argument en faveur de l'imbrication. Pour modifier plusieurs documents d'un seul tenant, il faut une transaction. MongoDB en propose, mais sa documentation précise qu'elles coûtent généralement plus cher en performances et ne remplacent pas une bonne organisation des données.\n\nLes promesses des éditeurs méritent d'être vérifiées. Jepsen, spécialiste des essais de systèmes répartis, a examiné la version 4.2.6 de MongoDB. Son rapport conclut que, même avec les réglages les plus stricts, les transactions ne respectaient pas toujours l'isolation annoncée, dite « par instantané », qui doit faire travailler chaque transaction sur un état cohérent des données. En l'absence de panne, des essais sommaires n'avaient pas révélé ce défaut. Le rapport critique aussi des réglages par défaut qui pouvaient faire perdre des écritures. Ces résultats concernent cette version précise et ne permettent de juger ni les suivantes ni les autres bases documentaires."
+    },
+    {
+      "heading": "Ce que montrent les comparaisons de vitesse",
+      "refs": [
+        "source-4f8007fa56c37930a38cdb68"
+      ],
+      "text": "L'étude comparative d'arXiv a mesuré six bases documentaires, trois en XML et trois en JSON, sur un vaste ensemble de notices issues de DBLP, un catalogue de publications en informatique. MongoDB, testé dans sa version 4.2.7, a obtenu les meilleurs temps pour les requêtes de filtrage, c'est-à-dire de sélection d'enregistrements selon des mots-clés. Pour ces mêmes requêtes, BaseX était la plus rapide des bases XML. L'étude a aussi testé des requêtes d'agrégation, qui calculent un résultat, par exemple un total, à partir de plusieurs enregistrements ; leurs résultats ne sont pas présentés ici.\n\nL'écart entre les deux formats n'est toutefois pas systématique : pour l'une des requêtes de filtrage par mot-clé, à l'une des tailles de données testées, eXist-db, qui utilise XML, obtenait un temps proche de celui de Couchbase, qui utilise JSON. Ces mesures dépendent des données, des requêtes et des versions choisies. Elles comparent des bases documentaires entre elles et ne disent pas si celles-ci sont plus rapides que les bases relationnelles."
+    }
+  ],
+  "slug": "article-51d2d50fc1225de6ad18be5c",
+  "sources": [
+    {
+      "edition": "web-593cc3ea0c4195fb · 2026-12-28 · a627bc701ce3641fcf1ccfcdca77865337fca79bd1345b79413cf606ac971e5c",
+      "id": "source-4f8007fa56c37930a38cdb68",
+      "locator": "https://ar5iv.arxiv.org/html/2102.02246",
+      "policy": {
+        "attribution": "[2102.02246] The Forgotten Document-Oriented Database Management Systems: An Overview and Benchmark of Native XML DODBMSes in Comparison with JSON DODBMSes · web-593cc3ea0c4195fb · 2026-12-28 · a627bc701ce3641fcf1ccfcdca77865337fca79bd1345b79413cf606ac971e5c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2102.02246] The Forgotten Document-Oriented Database Management Systems: An Overview and Benchmark of Native XML DODBMSes in Comparison with JSON DODBMSes · web-593cc3ea0c4195fb · 2026-12-28 · a627bc701ce3641fcf1ccfcdca77865337fca79bd1345b79413cf606ac971e5c",
+      "url": ""
+    },
+    {
+      "edition": "web-b6d9fb3b0567d925 · 2026-12-28 · 21227ef5e95e244b2ea737d10378f95de491d976bc76742c582ba82b3e7037db",
+      "id": "source-54e2bd4e66ddcca2556322ce",
+      "locator": "https://en.wikipedia.org/wiki/Document-oriented_database",
+      "policy": {
+        "attribution": "Document-oriented database - Wikipedia · web-b6d9fb3b0567d925 · 2026-12-28 · 21227ef5e95e244b2ea737d10378f95de491d976bc76742c582ba82b3e7037db",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Document-oriented database - Wikipedia · web-b6d9fb3b0567d925 · 2026-12-28 · 21227ef5e95e244b2ea737d10378f95de491d976bc76742c582ba82b3e7037db",
+      "url": ""
+    },
+    {
+      "edition": "web-0e84bc46e0812b92 · 2026-12-28 · d5d6800d1aa0cd3f030edba5c6cce833b0008f37c26bec2312e7e86233d8e632",
+      "id": "source-9a72138ee4f8d3be896bfa0b",
+      "locator": "https://www.mongodb.com/docs/manual/data-modeling/best-practices/",
+      "policy": {
+        "attribution": "Best Practices for Data Modeling in MongoDB - Database Manual - MongoDB Docs · web-0e84bc46e0812b92 · 2026-12-28 · d5d6800d1aa0cd3f030edba5c6cce833b0008f37c26bec2312e7e86233d8e632",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Best Practices for Data Modeling in MongoDB - Database Manual - MongoDB Docs · web-0e84bc46e0812b92 · 2026-12-28 · d5d6800d1aa0cd3f030edba5c6cce833b0008f37c26bec2312e7e86233d8e632",
+      "url": ""
+    },
+    {
+      "edition": "web-c950d2f18791b095 · 2026-12-28 · 3796825aacac311e3c144d30e42a8f6967fe3a97996a2b282527b076daccd4c9",
+      "id": "source-9e8233bcd31a277f85805948",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1701.02221",
+      "policy": {
+        "attribution": "[1701.02221] JSON: data model, query languages and schema specification · web-c950d2f18791b095 · 2026-12-28 · 3796825aacac311e3c144d30e42a8f6967fe3a97996a2b282527b076daccd4c9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1701.02221] JSON: data model, query languages and schema specification · web-c950d2f18791b095 · 2026-12-28 · 3796825aacac311e3c144d30e42a8f6967fe3a97996a2b282527b076daccd4c9",
+      "url": ""
+    },
+    {
+      "edition": "web-3e7bdd3568a9be53 · 2026-12-28 · 4ddec5748624ab6fff528dfe050c8dcf410cfc578c9f97c84012950591ad9d9c",
+      "id": "source-757be63be25e95e824b2a662",
+      "locator": "https://dbdb.io/db/couchdb/revisions/8",
+      "policy": {
+        "attribution": "CouchDB · Database of Databases · web-3e7bdd3568a9be53 · 2026-12-28 · 4ddec5748624ab6fff528dfe050c8dcf410cfc578c9f97c84012950591ad9d9c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CouchDB · Database of Databases · web-3e7bdd3568a9be53 · 2026-12-28 · 4ddec5748624ab6fff528dfe050c8dcf410cfc578c9f97c84012950591ad9d9c",
+      "url": ""
+    },
+    {
+      "edition": "web-10a4bf31f98c0331 · 2026-12-28 · a2d4b661c7959e81cf6db6962742221ca2ee97d3c2ac26bbc2f5e561177f18ce",
+      "id": "source-47d63b623b8706fa5270bbec",
+      "locator": "https://docs.couchdb.org/en/latest/intro/overview.html",
+      "policy": {
+        "attribution": "1.1. Technical Overview — Apache CouchDB® 3.5 Documentation · web-10a4bf31f98c0331 · 2026-12-28 · a2d4b661c7959e81cf6db6962742221ca2ee97d3c2ac26bbc2f5e561177f18ce",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1.1. Technical Overview — Apache CouchDB® 3.5 Documentation · web-10a4bf31f98c0331 · 2026-12-28 · a2d4b661c7959e81cf6db6962742221ca2ee97d3c2ac26bbc2f5e561177f18ce",
+      "url": ""
+    },
+    {
+      "edition": "web-e3bccceaa3fe88c3 · 2026-12-28 · d9523405a7047158f968dc5b4142929c45a894dfa3bef4aba2c5764402519f34",
+      "id": "source-f15777a904f16499f99f2f3c",
+      "locator": "https://docs.couchdb.org/en/latest/intro/consistency.html",
+      "policy": {
+        "attribution": "1.3. Eventual Consistency — Apache CouchDB® 3.5 Documentation · web-e3bccceaa3fe88c3 · 2026-12-28 · d9523405a7047158f968dc5b4142929c45a894dfa3bef4aba2c5764402519f34",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1.3. Eventual Consistency — Apache CouchDB® 3.5 Documentation · web-e3bccceaa3fe88c3 · 2026-12-28 · d9523405a7047158f968dc5b4142929c45a894dfa3bef4aba2c5764402519f34",
+      "url": ""
+    },
+    {
+      "edition": "web-bd4542fd8fc365d5 · 2026-12-28 · 5eed33185626e333e27507d3bbb3b43665fe0391c4575a7cf50525c5b7a0a0aa",
+      "id": "source-69e6444ed3752ad92cfe89de",
+      "locator": "https://jepsen.io/analyses/mongodb-4.2.6",
+      "policy": {
+        "attribution": "Jepsen: MongoDB 4.2.6 · web-bd4542fd8fc365d5 · 2026-12-28 · 5eed33185626e333e27507d3bbb3b43665fe0391c4575a7cf50525c5b7a0a0aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Jepsen: MongoDB 4.2.6 · web-bd4542fd8fc365d5 · 2026-12-28 · 5eed33185626e333e27507d3bbb3b43665fe0391c4575a7cf50525c5b7a0a0aa",
+      "url": ""
+    }
+  ],
+  "title": "Base de données orientée documents",
+  "type": "Article"
+}
