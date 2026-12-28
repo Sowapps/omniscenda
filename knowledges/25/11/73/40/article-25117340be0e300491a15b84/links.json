@@ -1,9 +1,34 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "5807a5b6f87055de8d5b99bb5e2ccc5b5693c631533b6f494946555474de8519": [
+      [
+        485,
+        495,
+        "article-19f145857554f60ea0360329"
+      ]
+    ]
+  },
+  "refused": {
+    "6b454ae19b1c30ad1d7bfe281a76ddd47e3196ca69870d7efc057f67b49dc1c1": [
+      [
+        2,
+        12,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "9de824fa55924a40c452d83ba312a6117c7fea80696c93b6d9121314303d180b": [
+      [
+        213,
+        217,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Algorithme de Dijkstra",
+    "proper": true,
     "forms": [
+      "Algorithme de Dijkstra",
       "algorithme du plus court chemin de Dijkstra"
     ]
   }
