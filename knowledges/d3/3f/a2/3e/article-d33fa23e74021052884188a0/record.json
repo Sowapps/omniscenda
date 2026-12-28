@@ -1,0 +1,205 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d33fa23e74021052884188a0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La santé bucco-dentaire désigne l'état des dents, des gencives et de l'ensemble de la bouche. Le terme couvre aussi la prévention et le traitement des maladies qui les touchent. Elle fait partie intégrante de la santé générale. Selon l'Organisation mondiale de la santé (OMS), les affections les plus fréquentes sont la carie, les maladies parodontales, qui atteignent les tissus entourant et soutenant les dents, la perte des dents et les cancers de la bouche. S'y ajoutent les traumatismes, les fentes de la lèvre ou du palais et le noma, une gangrène grave du visage. Une étude parue en 2026 dans BMC Oral Health rappelle une estimation de la charge mondiale de morbidité : 3,69 milliards de personnes seraient touchées par des maladies bucco-dentaires. L'OMS juge la plupart de ces affections en grande partie évitables et traitables à un stade précoce.",
+  "leadRefs": [
+    "source-541f90cda9b187848f738d7e",
+    "source-56e6a7335569e92c646b0300"
+  ],
+  "policy": {
+    "attribution": "Santé bucco-dentaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "La carie, une perte de minéraux de la dent",
+      "refs": [
+        "source-7d2c31c92e697048eaf6f863",
+        "source-fa1a8006f41ea19e934538b5",
+        "source-56e6a7335569e92c646b0300",
+        "source-001fb49e88ed37674197a919",
+        "source-0c58a2722fa75fcd4e3bd858"
+      ],
+      "text": "La carie naît dans la plaque dentaire, un film collant de bactéries qui se dépose sur les dents. Au contact des sucres et de l'amidon des aliments et des boissons, ces bactéries produisent des acides. L'émail, la surface de la dent, perd alors des minéraux. Quand les attaques acides se répètent, une tache blanche peut apparaître : c'est un signe de carie débutante. L'atteinte peut ensuite aboutir à un trou, appelé cavité.\n\nL'OMS met en avant trois facteurs : une consommation durablement élevée de sucres libres, une exposition insuffisante au fluor et une plaque mal éliminée par le brossage. Les sucres libres sont ceux que l'on ajoute aux aliments et aux boissons, ainsi que ceux du miel, des sirops et des jus de fruits. En France, la Haute Autorité de santé (HAS) soulignait aussi, dans des recommandations de 2010 actualisées depuis, le rôle du grignotage et des aliments collants, qui prolongent le contact des sucres avec la dent. Pendant les repas, la salive aide au contraire à éliminer les sucres et à neutraliser les acides.\n\nLa carie débutante ne provoque en général aucun symptôme. En progressant, elle peut causer des douleurs ou une sensibilité au sucré, au chaud et au froid. Si la dent s'infecte, un abcès, c'est-à-dire une poche de pus, peut se former, avec douleur, gonflement du visage et fièvre. Sans traitement, la dent peut être perdue.\n\nLa carie peut survenir à tout âge dès l'apparition des dents. Chez le jeune enfant, une forme sévère débute sur les dents de devant puis s'étend vers l'arrière. Chez beaucoup de personnes âgées, le recul des gencives découvre les racines, qui peuvent se carier à leur tour."
+    },
+    {
+      "heading": "Les maladies des gencives et du soutien des dents",
+      "refs": [
+        "source-7d2c31c92e697048eaf6f863",
+        "source-56e6a7335569e92c646b0300",
+        "source-541f90cda9b187848f738d7e"
+      ],
+      "text": "Les maladies parodontales commencent par une inflammation, la gingivite : la gencive est rouge, gonflée et saigne. La plaque qui n'est pas retirée peut durcir et former du tartre. Plaque et tartre contiennent des bactéries capables de déclencher l'inflammation.\n\nSans traitement, l'atteinte peut gagner l'os qui soutient les dents. On parle alors de parodontite, une maladie inflammatoire chronique. La mastication peut devenir douloureuse, et les dents peuvent se déchausser, bouger et parfois tomber. Une mauvaise haleine est également possible.\n\nLes bactéries n'expliquent pas tout. La parodontite résulte de l'interaction entre un film bactérien déséquilibré et des facteurs propres à la personne. L'institut américain de recherche dentaire et craniofaciale (NIDCR) considère le tabac comme le facteur de risque le plus important. Il cite aussi l'âge, le diabète et la génétique. D'autres maladies, dont la polyarthrite rhumatoïde et les maladies cardiovasculaires, sont associées aux maladies des gencives. Une telle association ne prouve pas, à elle seule, que l'une cause l'autre."
+    },
+    {
+      "heading": "Cancers, traumatismes et autres atteintes de la bouche",
+      "refs": [
+        "source-56e6a7335569e92c646b0300"
+      ],
+      "text": "Les cancers de la lèvre et de la cavité buccale ont représenté, selon l'estimation de l'OMS, 389 846 nouveaux cas et 188 438 décès dans le monde en 2022. Le tabac, l'alcool et la noix d'arec, présente dans la chique de bétel, figurent parmi leurs principales causes. En Amérique du Nord et en Europe, les papillomavirus humains sont responsables d'une part croissante des cancers de la bouche chez les jeunes. Au sens large retenu par l'OMS, ces cancers comprennent aussi ceux de l'oropharynx, la partie de la gorge située derrière la bouche. Ils sont plus fréquents chez les hommes et chez les personnes âgées.\n\nLes traumatismes des dents et de la bouche concerneraient 1 milliard de personnes. Ils peuvent venir d'accidents de la route, de violences, d'aires de jeux dangereuses ou être favorisés par un mauvais alignement des dents.\n\nLe noma touche surtout des enfants de 2 à 6 ans souffrant de malnutrition ou d'une maladie infectieuse, vivant dans l'extrême pauvreté ou dont les défenses immunitaires sont affaiblies. Les fentes orofaciales, elles, sont présentes dès la naissance : la lèvre ou le palais présente une ouverture anormale. Leur fréquence est estimée entre 1 cas pour 1 000 et 1 cas pour 1 500 naissances, avec de fortes variations selon les études. La prédisposition génétique y joue un rôle majeur. L'OMS cite aussi, pendant la grossesse, une mauvaise nutrition de la mère, le tabac, l'alcool et l'obésité. Selon elle, une chirurgie bien conduite peut permettre une réadaptation complète."
+    },
+    {
+      "heading": "Un poids mondial inégalement réparti",
+      "refs": [
+        "source-8b7f1e6a000ee7a878aba883",
+        "source-56e6a7335569e92c646b0300"
+      ],
+      "text": "L'OMS estime que 2 milliards de personnes ont des caries sur leurs dents permanentes et que 510 millions d'enfants en ont sur leurs dents de lait. Les formes sévères de maladie parodontale représenteraient plus de 1 milliard de cas. Ces nombres ne s'additionnent pas, car une même personne peut avoir plusieurs affections.\n\nLa perte des dents est généralement l'aboutissement d'une longue histoire de caries avancées et de maladie parodontale sévère, même si un traumatisme peut aussi en être la cause. La perte de toutes les dents toucherait près de 7 % des personnes de 20 ans ou plus, et 23 % de celles de 60 ans ou plus. Elle peut gêner les fonctions de la bouche et avoir des effets psychologiques et sociaux.\n\nLe statut socioéconomique est nettement associé à la fréquence et à la gravité des caries. Les personnes à faible revenu, handicapées, réfugiées, détenues ou vivant dans des zones rurales isolées figurent parmi les plus exposées, tout comme les personnes âgées seules ou en établissement. Dans les milieux à faible revenu, la plupart des caries ne sont pas soignées, et les dents atteintes sont souvent arrachées lorsqu'elles font mal ou s'infectent.\n\nL'OMS indique que les principales maladies bucco-dentaires continuent de progresser dans le monde. Elle l'explique surtout par un apport insuffisant de fluor, par l'accès facile à des aliments très sucrés et par le manque de services de soins de proximité."
+    },
+    {
+      "heading": "Prévenir par le fluor, l'hygiène et l'alimentation",
+      "refs": [
+        "source-56e6a7335569e92c646b0300",
+        "source-7d2c31c92e697048eaf6f863",
+        "source-001fb49e88ed37674197a919",
+        "source-0c58a2722fa75fcd4e3bd858",
+        "source-8b7f1e6a000ee7a878aba883"
+      ],
+      "text": "La prévention agit sur les causes : la plaque, les sucres, le tabac et l'alcool. Plusieurs de ces facteurs sont communs à d'autres maladies chroniques, comme les maladies cardiovasculaires, les cancers et le diabète. Des mesures de santé publique peuvent donc agir sur plusieurs maladies à la fois.\n\nLe brossage retire la plaque, dont les bactéries produisent les acides de la carie et peuvent enflammer la gencive. Selon le NIDCR, la plaque qui n'est pas retirée chaque jour peut durcir en tartre, que seul un nettoyage professionnel élimine.\n\nPour l'OMS, une exposition suffisante au fluor est essentielle contre la carie. Il peut être apporté par l'eau ou par des produits d'hygiène comme le dentifrice.\n\nEn France, la HAS a publié en 2010 des recommandations sur la prévention de la carie, qu'elle a actualisées depuis. La nouvelle version vise une prévention précoce, personnalisée et accessible. Ses conclusions sur chaque produit fluoré, sur le sel et sur les sucres ne sont pas détaillées ici. Les appréciations qui suivent sont donc celles de 2010.\n\nSur l'alimentation, la HAS indiquait que la prévention passe par une réduction de la quantité et surtout de la fréquence de consommation des sucres que les bactéries de la plaque transforment en acides.\n\nElle jugeait les produits fluorés appliqués sur les dents (dentifrice, bain de bouche, vernis et gel) efficaces sur les dents permanentes des enfants et des adolescents, avec un niveau de preuve élevé. Elle aboutissait à la même appréciation pour le scellement des sillons, qui consiste à recouvrir de résine les creux des molaires permanentes.\n\nLes preuves étaient plus fragiles pour d'autres moyens. La HAS les estimait insuffisantes pour conclure sur le sel fluoré et sur les comprimés ou gouttes de fluor, et faibles pour les gommes à mâcher au xylitol. Comme mesure de prévention collective, elle recommandait néanmoins le sel iodé et fluoré plutôt que le sel non fluoré, dans le respect du Plan national nutrition santé, un programme public qui émet des recommandations sur l'alimentation. Elle relevait que le sel permet d'atteindre une large population, et demandait de le compter dans les apports en fluor des enfants. La fluoration de l'eau était exclue de son évaluation.\n\nÀ l'échelle des populations, l'OMS recommande aussi de taxer les boissons sucrées."
+    },
+    {
+      "heading": "Évaluer la gravité d'une parodontite",
+      "refs": [
+        "source-541f90cda9b187848f738d7e"
+      ],
+      "text": "Le diagnostic d'une parodontite s'appuie sur l'examen clinique, sur des radiographies et sur l'historique des dents perdues à cause de la maladie. La classification internationale de 2018 décrit chaque cas selon trois dimensions. Le stade, de I à IV, traduit la gravité et la complexité de la prise en charge. Le grade, de A à C, estime le risque et la vitesse d'aggravation. L'étendue indique comment la maladie se répartit dans la bouche. Les seuils qui séparent ces stades et ces grades sont fixés par la classification professionnelle et ne sont pas détaillés ici.\n\nCe cadre a remplacé la distinction entre parodontites chroniques et agressives, désormais vues comme un même continuum. Il laisse une part d'interprétation. Dans l'étude de 2026 parue dans BMC Oral Health, deux examinateurs, un interne en première année de parodontologie et un spécialiste expérimenté, ont évalué séparément 148 patients d'un seul centre. Leur accord était modéré pour le stade et élevé pour le grade et l'étendue. Ce résultat ne concerne que deux praticiens et ne peut pas être étendu à tous les cabinets."
+    },
+    {
+      "heading": "Les soins et la manière dont ils sont choisis",
+      "refs": [
+        "source-fa1a8006f41ea19e934538b5",
+        "source-8b7f1e6a000ee7a878aba883",
+        "source-7d2c31c92e697048eaf6f863",
+        "source-541f90cda9b187848f738d7e"
+      ],
+      "text": "Le traitement dépend de la maladie et de son avancement. Pour une carie qui a creusé la dent, le soin courant est l'obturation : le dentiste retire le tissu carié puis comble la cavité. L'OMS signale aussi des traitements simples et peu invasifs, réalisables dans un centre de soins primaires sans fauteuil dentaire.\n\nPour les gencives, l'objectif principal est de maîtriser l'infection. Selon le NIDCR, une atteinte précoce due à la plaque est souvent réversible grâce au nettoyage quotidien des dents et des espaces qui les séparent. Une maladie plus avancée relève de soins professionnels, comme le détartrage et le surfaçage radiculaire, un nettoyage en profondeur de la dent atteinte. La chirurgie peut être nécessaire dans les cas avancés.\n\nLa Fédération européenne de parodontologie organise ces soins en étapes, que résume l'étude de 2026 parue dans BMC Oral Health. La première associe le contrôle de la plaque et celui des facteurs de risque, notamment le tabac et la glycémie, c'est-à-dire le taux de sucre dans le sang. La deuxième est le nettoyage sous la gencive, avec ou sans traitement complémentaire : un produit chimique ou des antibiotiques agissant dans tout l'organisme. La troisième est la chirurgie, qui retire ou cherche à régénérer des tissus. La quatrième est le suivi parodontal. Les recommandations sont liées à la gravité et à la complexité de la maladie.\n\nDans cette étude, les deux examinateurs s'accordaient largement sur les soins non chirurgicaux, mais moins sur la chirurgie et les traitements complémentaires. Ses auteurs rappellent qu'un excès d'antibiotiques peut favoriser la résistance des bactéries."
+    },
+    {
+      "heading": "Un regain d'attention dans les politiques mondiales de santé",
+      "refs": [
+        "source-8b7f1e6a000ee7a878aba883"
+      ],
+      "text": "L'Assemblée mondiale de la Santé, qui réunit les États membres de l'OMS, a adopté en 2021 une résolution consacrée à la santé bucco-dentaire. Selon l'OMS, les politiques menées dans ce domaine connaissent depuis un nouvel élan. Une stratégie mondiale a suivi en mai 2022, puis un plan d'action pour la période 2023-2030, présenté à l'Assemblée en 2023. Ce plan s'adresse aux États, à l'OMS, à ses partenaires, à la société civile et au secteur privé.\n\nL'un des enjeux est l'accès aux soins. L'OMS observe que la prévention et le traitement des caries sont le plus souvent absents des prestations de santé prises en charge par les pays, ce qui peut entraîner des dépenses très lourdes pour les familles. Elle défend l'intégration de soins essentiels à la couverture santé universelle. Elle reproche à de nombreuses politiques de privilégier des traitements coûteux au détriment de la prévention collective, et met en cause la promotion commerciale des produits très sucrés.\n\nCes textes fixent des orientations. Leur adoption ne permet pas, à elle seule, de savoir si la santé bucco-dentaire des populations s'est améliorée."
+    }
+  ],
+  "slug": "article-d33fa23e74021052884188a0",
+  "sources": [
+    {
+      "edition": "PMC13757175 · 2026-12-28 · 25fa0ffd63e7fba663bb6564d36e6ffb92c540c033b0f945ff22bb67be68a3e5",
+      "id": "source-541f90cda9b187848f738d7e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13757175.1/PMC13757175.1.xml",
+      "policy": {
+        "attribution": "Inter-examiner reliability in periodontal diagnosis and treatment planning using the 2018 classification and the EFP S3 clinical guideline · PMC13757175 · 2026-12-28 · 25fa0ffd63e7fba663bb6564d36e6ffb92c540c033b0f945ff22bb67be68a3e5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Inter-examiner reliability in periodontal diagnosis and treatment planning using the 2018 classification and the EFP S3 clinical guideline · PMC13757175 · 2026-12-28 · 25fa0ffd63e7fba663bb6564d36e6ffb92c540c033b0f945ff22bb67be68a3e5",
+      "url": ""
+    },
+    {
+      "edition": "web-01d0abce4fe3b889 · 2026-12-28 · 7ba27a6354a7139cdc9ca804cf93ebe515f551db7eb3b5c0e1d922dc8bbf7d46",
+      "id": "source-56e6a7335569e92c646b0300",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/oral-health",
+      "policy": {
+        "attribution": "Oral health · web-01d0abce4fe3b889 · 2026-12-28 · 7ba27a6354a7139cdc9ca804cf93ebe515f551db7eb3b5c0e1d922dc8bbf7d46",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Oral health · web-01d0abce4fe3b889 · 2026-12-28 · 7ba27a6354a7139cdc9ca804cf93ebe515f551db7eb3b5c0e1d922dc8bbf7d46",
+      "url": ""
+    },
+    {
+      "edition": "web-e6012c7cd653ba45 · 2026-12-28 · e8d14cb9fbcd608d0876785b6e1c78413a8e5c43410e60a6d5e6724d794ae95d",
+      "id": "source-7d2c31c92e697048eaf6f863",
+      "locator": "https://www.nidcr.nih.gov/health-info/gum-disease",
+      "policy": {
+        "attribution": "Periodontal (Gum) Disease | NIDCR · web-e6012c7cd653ba45 · 2026-12-28 · e8d14cb9fbcd608d0876785b6e1c78413a8e5c43410e60a6d5e6724d794ae95d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Periodontal (Gum) Disease | NIDCR · web-e6012c7cd653ba45 · 2026-12-28 · e8d14cb9fbcd608d0876785b6e1c78413a8e5c43410e60a6d5e6724d794ae95d",
+      "url": ""
+    },
+    {
+      "edition": "web-8188ce78ad987b97 · 2026-12-28 · c1083fe39b3050be5d37b0806b67df620e1a3e6b8129763b258ebb160e21ab5e",
+      "id": "source-fa1a8006f41ea19e934538b5",
+      "locator": "https://www.nidcr.nih.gov/health-info/tooth-decay",
+      "policy": {
+        "attribution": "Tooth Decay | NIDCR · web-8188ce78ad987b97 · 2026-12-28 · c1083fe39b3050be5d37b0806b67df620e1a3e6b8129763b258ebb160e21ab5e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tooth Decay | NIDCR · web-8188ce78ad987b97 · 2026-12-28 · c1083fe39b3050be5d37b0806b67df620e1a3e6b8129763b258ebb160e21ab5e",
+      "url": ""
+    },
+    {
+      "edition": "web-257186f5a0d3788f · 2026-12-28 · 7d70474c108905dc86c608c046310f293c981f64e9ab22f062c9ce732aa6f3e5",
+      "id": "source-001fb49e88ed37674197a919",
+      "locator": "https://has-sante.fr/jcms/c_991247/fr/strategies-de-prevention-de-la-carie-dentaire",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Stratégies de prévention de la carie dentaire · web-257186f5a0d3788f · 2026-12-28 · 7d70474c108905dc86c608c046310f293c981f64e9ab22f062c9ce732aa6f3e5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Stratégies de prévention de la carie dentaire · web-257186f5a0d3788f · 2026-12-28 · 7d70474c108905dc86c608c046310f293c981f64e9ab22f062c9ce732aa6f3e5",
+      "url": ""
+    },
+    {
+      "edition": "web-4d06955b50f9b911 · 2026-12-28 · 77a2684af9e0c938edd7757f552f38bf89db5b3b1987ff998e1ea49188ce27e2",
+      "id": "source-0c58a2722fa75fcd4e3bd858",
+      "locator": "https://has-sante.fr/jcms/p_3737852/fr/strategies-de-prevention-de-la-carie-dentaire-actualisation-des-recommandations-de-sante-publique-note-de-cadrage",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Évaluation des stratégies de prévention de la carie dentaire · web-4d06955b50f9b911 · 2026-12-28 · 77a2684af9e0c938edd7757f552f38bf89db5b3b1987ff998e1ea49188ce27e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Évaluation des stratégies de prévention de la carie dentaire · web-4d06955b50f9b911 · 2026-12-28 · 77a2684af9e0c938edd7757f552f38bf89db5b3b1987ff998e1ea49188ce27e2",
+      "url": ""
+    },
+    {
+      "edition": "web-3b21cacff8de66e0 · 2026-12-28 · 349bc2336353aa5c65e1d386390eb4369db23b4baa95daf2d8b38857f0b68c60",
+      "id": "source-8b7f1e6a000ee7a878aba883",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries",
+      "policy": {
+        "attribution": "Sugars and dental caries · web-3b21cacff8de66e0 · 2026-12-28 · 349bc2336353aa5c65e1d386390eb4369db23b4baa95daf2d8b38857f0b68c60",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sugars and dental caries · web-3b21cacff8de66e0 · 2026-12-28 · 349bc2336353aa5c65e1d386390eb4369db23b4baa95daf2d8b38857f0b68c60",
+      "url": ""
+    }
+  ],
+  "title": "Santé bucco-dentaire",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Domaine de la santé et de la médecine dentaire concernant l'état des dents, des gencives et de la bouche, ainsi que la prévention de leurs maladies.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/prevention",
+  "alias": "sante-bucco-dentaire",
+  "filename": "article-d33fa23e74021052884188a0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b4b83d3cc4f09fc8c93ce9406f9f3a73a34fcd697071b9e770b0a407f6327d82",
+    "layout.json": "7610bb6448de59ede614b0e36dcfdc084268ab705b7a408f138f22fe5c0250fb",
+    "links.json": "9a484b8a80c119d40b9942707802885ac74ced00ec86272c5349c3910d807d04",
+    "record.json": "96d9828edc333afe4e8d1dfb7ebab0ce48494894992cc485a0da4a5684c8383e"
+  }
+}
