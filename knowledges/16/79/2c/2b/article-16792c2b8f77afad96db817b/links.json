@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "ac5d39d679803e619dbe1b979c1e845b90f1392f1fc4893fa1c2163f9b1d26c4": [
+      [
+        427,
+        434,
+        "article-ce5f05226b39a08e10833910"
+      ],
+      [
+        500,
+        508,
+        "article-9dd57675362c31de61de2230"
+      ]
+    ],
+    "749bb461f85da8a28047397a19bfd2c164061efdfdc589eb037a18b5a7329016": [
+      [
+        468,
+        478,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "5c5e4d6196761e210661079e5272132371b5afe3405fccc8960adce6a7fa8a3c": [
+      [
+        123,
+        132,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        194,
+        202,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
+  "refused": {
+    "749bb461f85da8a28047397a19bfd2c164061efdfdc589eb037a18b5a7329016": [
+      [
+        905,
+        908,
+        "article-7100ba1c2be0a0485d128606"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mascarpone",
+    "proper": false,
+    "forms": [
+      "Mascarpone",
+      "Mascarpones"
+    ]
+  }
+}
