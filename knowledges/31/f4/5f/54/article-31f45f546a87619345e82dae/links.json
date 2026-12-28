@@ -1,9 +1,39 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "5bb1b0198c83284bb422069ae722c6d6c47121bac36bb6d773203df83eae39b7": [
+      [
+        845,
+        855,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "6fd04e505b7fe556a0e2f61d9e828e7ef822cf1ca3779a8d9df18b6b78825400": [
+      [
+        244,
+        254,
+        "article-f0346d8d2d7207658b32bc38"
+      ]
+    ]
+  },
+  "refused": {
+    "01a862d008e9b080e3828d06b2f994b585bbada3651ef60cc315317e75868454": [
+      [
+        704,
+        711,
+        "article-50747075d67578d24e74ec08"
+      ],
+      [
+        763,
+        770,
+        "article-50747075d67578d24e74ec08"
+      ]
+    ]
+  },
   "names": {
     "title": "MS-DOS",
+    "proper": true,
     "forms": [
+      "MS-DOS",
       "Microsoft Disk Operating System",
       "MS DOS"
     ]
