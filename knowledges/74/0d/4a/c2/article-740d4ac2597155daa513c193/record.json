@@ -1,0 +1,162 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-740d4ac2597155daa513c193",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un URI, sigle de l'anglais Uniform Resource Identifier (« identifiant uniforme de ressource »), est une courte chaîne de caractères normalisée qui identifie une ressource. Cette ressource peut être une page web, une boîte aux lettres électronique ou un objet physique, comme un spécimen d'herbier. Les adresses web qui commencent par « http: » en sont l'exemple le plus familier, mais elles ne forment qu'une partie des URI. Le World Wide Web Consortium (W3C), organisme qui élabore des standards du Web, présente l'URI comme le système unique et mondial d'identification sur lequel repose le Web. Un même URI est censé désigner la même ressource, quel que soit l'endroit où il apparaît. Cette règle ne garantit toutefois pas que la ressource restera accessible, ni que tous les logiciels liront l'identifiant de la même façon.",
+  "leadRefs": [
+    "source-c03655c3b340c0c602ace5ee",
+    "source-945a830adfbaf98bf70f6015",
+    "source-404ff5a485d11f01198fd215",
+    "source-e9f40454f39c996570842c56",
+    "source-c6a3296177642a3e9b479cfb"
+  ],
+  "policy": {
+    "attribution": "URI",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une identification à portée mondiale",
+      "refs": [
+        "source-c03655c3b340c0c602ace5ee"
+      ],
+      "text": "Dans le vocabulaire du Web, une « ressource » est tout élément d'intérêt que l'on veut désigner. Le document du W3C sur l'architecture du Web explique que l'essentiel n'est pas la forme choisie pour les identifiants, qu'il juge en partie arbitraire, mais leur portée mondiale. La ressource identifiée ne dépend pas du contexte où l'URI est écrit : le même identifiant peut être placé dans une page, un courriel ou une base de données sans changer de sens.\n\nSelon ce document, un identifiant prend d'autant plus de valeur qu'il est employé souvent et de manière cohérente, par exemple dans des liens. Partager un système commun permet de relier des pages, de les enregistrer dans des signets, d'en garder une copie temporaire pour les afficher plus vite et de les indexer dans des moteurs de recherche. Le W3C en conclut que créer un système concurrent doté des mêmes propriétés coûterait cher."
+    },
+    {
+      "heading": "Schéma, chemin et fragment",
+      "refs": [
+        "source-945a830adfbaf98bf70f6015",
+        "source-c03655c3b340c0c602ace5ee",
+        "source-404ff5a485d11f01198fd215"
+      ],
+      "text": "Un URI débute par le nom d'un schéma, suivi de deux-points. Le schéma indique la famille à laquelle appartient l'identifiant : « http: » pour des ressources du Web, « mailto: » pour une boîte aux lettres électronique, « urn: » pour des noms. Le schéma « data » est particulier : l'URI y contient les données elles-mêmes, au lieu d'indiquer où les trouver.\n\nLa suite varie selon le schéma. Dans une adresse web, on trouve notamment un chemin. D'après la comparaison technique de Daniel Stenberg, la norme RFC 3986 n'y admet que des caractères ASCII, c'est-à-dire un jeu réduit de lettres non accentuées, de chiffres et de signes. Les autres caractères doivent être encodés ; une espace peut ainsi être transmise sous la forme « %20 ». Une barre oblique, un point d'interrogation ou un croisillon (#) peuvent marquer le passage à une autre partie de l'adresse. Cette description ne couvre que certains éléments d'un URI et ne remplace pas la grammaire complète fixée par la norme.\n\nLe fragment permet de désigner indirectement une ressource secondaire à partir d'une ressource principale, par exemple une portion d'un document. Seul le logiciel qui consulte l'URI l'interprète : le fragment n'est pas transmis aux autres systèmes pendant la récupération de la ressource."
+    },
+    {
+      "heading": "Des débuts du Web à la distinction entre URL et URN",
+      "refs": [
+        "source-c03655c3b340c0c602ace5ee",
+        "source-945a830adfbaf98bf70f6015"
+      ],
+      "text": "Le W3C indique que les URI sont déployés depuis la création du Web. Une note publiée par cet organisme en 2001 situe les premières discussions sur ces identifiants entre le début et le milieu des années 90. Ces éléments ne suffisent pas à dater précisément la première spécification des URI.\n\nLa note distingue deux conceptions. Dans la vision dite classique, celle de ces premières années, on pensait que chaque type d'identifiant entrerait dans une classe : l'URL indiquait l'emplacement d'une ressource, l'URN donnait son nom indépendamment de cet emplacement. Une classe supplémentaire, l'URC, destinée à désigner des informations décrivant la ressource, a été proposée sans être adoptée.\n\nDans la vision que la note appelle contemporaine, c'est-à-dire celle de 2001, ce découpage perd de son importance. « http: » et « urn: » sont tous deux des schémas d'URI. L'URL devient une notion utile mais informelle : c'est un URI qui identifie une ressource par son principal moyen d'accès, par exemple son emplacement sur le réseau. Un URI en « http: » est donc une URL. Le schéma « urn: » se divise, lui, en espaces de noms, dont « isbn », lié à la numérotation des livres.\n\nLa note constatait que les spécialistes employaient souvent URL et URI comme des termes interchangeables, ce qui entretenait la confusion auprès du public. Elle recommandait alors que le W3C et l'IETF, groupe qui élabore des normes techniques d'Internet, définissent et adoptent ensemble un modèle conforme à cette vision contemporaine."
+    },
+    {
+      "heading": "Attribution et risque de collision",
+      "refs": [
+        "source-c03655c3b340c0c602ace5ee"
+      ],
+      "text": "Pour qu'un identifiant reste sans ambiguïté, il faut savoir qui a le droit de l'attribuer. Avec « http: », cette autorité est déléguée. Elle passe par le registre des schémas tenu par l'IANA, organisme qui gère des registres techniques d'Internet, et par le DNS, le système des noms de domaine. Le titulaire d'un domaine peut ainsi créer les URI qui partagent le même début. Le document sur l'architecture du Web souligne la contrepartie de ce choix : le Web dépend fortement du registre central du DNS. Les URN suivent une autre voie, avec des espaces de noms inscrits dans un registre tenu par l'IANA.\n\nOn parle de collision lorsque le même URI sert à désigner directement plusieurs ressources. Le même document donne l'exemple de l'adresse « mailto: » d'une personne nommée Nadia. Affirmer que cet URI identifie à la fois la boîte aux lettres et Nadia crée une collision. On peut en revanche s'en servir pour désigner Nadia indirectement, usage que le document juge courant. La responsabilité d'éviter les collisions revient aux propriétaires des URI.\n\nLe document invite aussi à se demander si un nouveau schéma est utile. Un service météorologique n'a pas besoin d'un schéma propre si le logiciel finit par récupérer ses informations par HTTP, le protocole d'échange du Web : un URI « http » suffit alors."
+    },
+    {
+      "heading": "Des lectures divergentes selon les logiciels",
+      "refs": [
+        "source-404ff5a485d11f01198fd215"
+      ],
+      "text": "Une syntaxe normalisée n'empêche pas les désaccords. Dans son document comparatif, Daniel Stenberg confronte la RFC 3986, la RFC 3987 et la spécification des URL du WHATWG, groupe qui publie des standards suivis par les navigateurs. Les RFC sont des documents techniques numérotés qui comprennent des normes d'Internet. Sa comparaison porte surtout sur les adresses qui servent à utiliser un réseau, et non sur tous les URI.\n\nLe traitement des espaces illustre l'écart. Selon lui, la RFC 3986 n'admet pas d'espace dans le chemin : elle marque la fin de l'adresse. La spécification du WHATWG l'accepte et l'encode au moment de l'envoi. Un même texte peut donc être compris de deux manières.\n\nLes logiciels ajoutent leurs propres variations. Stenberg cite le cas d'une adresse qui contient par erreur deux numéros de port, le port étant le nombre qui oriente la connexion vers un service d'une machine. Beaucoup d'analyseurs retiennent le second, d'autres le premier, et certains signalent une erreur. Ces observations viennent d'un seul auteur et ne mesurent pas la fréquence de ces situations."
+    },
+    {
+      "heading": "Identifier des objets et des vocabulaires",
+      "refs": [
+        "source-e9f40454f39c996570842c56",
+        "source-c03655c3b340c0c602ace5ee"
+      ],
+      "text": "Un URI ne sert pas seulement à ouvrir une page. En 2013, le Consortium of European Taxonomic Facilities (CETAF), qui réunit des institutions européennes d'histoire naturelle, a convenu de créer un système commun d'identifiants fondé sur des URI HTTP. Un article paru en 2017 dans la revue Database décrit son fonctionnement. Chaque spécimen physique, par exemple une plante d'herbier, reçoit un URI. Celui-ci associe généralement le domaine web de l'institution à un identifiant local déjà existant, comme un code-barres.\n\nL'objet lui-même ne peut évidemment pas être envoyé par le réseau. Une demande est donc redirigée vers une représentation : une page lisible par un humain ou des données exploitables par une machine. Au moment de l'article, le système fonctionnait dans 13 institutions membres. Ses auteurs présentent leur propre initiative, et non une évaluation extérieure.\n\nLes URI servent également à éviter des confusions de vocabulaire. En XML, un langage qui structure des données à l'aide de balises, deux formats peuvent employer le même nom d'élément pour des choses différentes. Associer chaque nom à un URI permet de les distinguer."
+    },
+    {
+      "heading": "La fragilité des liens dans le temps",
+      "refs": [
+        "source-c6a3296177642a3e9b479cfb",
+        "source-e9f40454f39c996570842c56"
+      ],
+      "text": "Un URI peut survivre à ce qu'il désigne. Le lien est dit rompu lorsque la ressource n'est plus accessible. Il peut aussi fonctionner encore alors que le contenu a changé : c'est la dérive du contenu. Une étude publiée en 2014 dans PLoS ONE réunit ces deux phénomènes sous le nom de « reference rot », la dégradation des références.\n\nSes auteurs ont examiné plus d'un million de références à des ressources web, tirées de plus de 3,5 millions d'articles de sciences, de techniques et de médecine publiés de 1997 à 2012. Selon eux, un article sur cinq était touché, au sens où l'on ne pouvait plus retrouver le contexte web qui l'entourait. Parmi les seuls articles contenant de telles références, la proportion atteignait sept sur dix. Ces résultats concernent des publications savantes, et non l'ensemble du Web.\n\nDes remèdes existent. Le DOI, un identifiant attribué notamment aux articles de revues, possède une version sous forme d'URI. Un service de résolution conduit le lecteur vers l'article, même si celui-ci a changé d'adresse. Les archives du Web peuvent, elles, conserver une copie du contenu d'origine. Pour les collections naturelles, l'article de 2017 demande aux institutions de maintenir leurs noms de domaine à long terme et, si un spécimen change de collection, de préserver l'ancien identifiant. La stabilité d'un URI dépend donc aussi de l'engagement de ceux qui le gèrent."
+    }
+  ],
+  "slug": "article-740d4ac2597155daa513c193",
+  "sources": [
+    {
+      "edition": "web-1e8b9bc769e2a3da · 2026-12-28 · 4a0c3ddc4f71c348dc8b4d8796ffe62a1763e19f49442bd14fa5f9e44a5a492d",
+      "id": "source-c03655c3b340c0c602ace5ee",
+      "locator": "https://www.w3.org/TR/webarch/",
+      "policy": {
+        "attribution": "Architecture of the World Wide Web, Volume One · web-1e8b9bc769e2a3da · 2026-12-28 · 4a0c3ddc4f71c348dc8b4d8796ffe62a1763e19f49442bd14fa5f9e44a5a492d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Architecture of the World Wide Web, Volume One · web-1e8b9bc769e2a3da · 2026-12-28 · 4a0c3ddc4f71c348dc8b4d8796ffe62a1763e19f49442bd14fa5f9e44a5a492d",
+      "url": ""
+    },
+    {
+      "edition": "web-621d29a9f50e4d26 · 2026-12-28 · 9d297fc28b22e5e966a6743f3597e2fe98831acb3a1a51de0ba85eb82edf965c",
+      "id": "source-945a830adfbaf98bf70f6015",
+      "locator": "https://www.w3.org/TR/2001/NOTE-uri-clarification-20010921/",
+      "policy": {
+        "attribution": "URIs, URLs, and URNs: Clarifications and Recommendations 1.0 · web-621d29a9f50e4d26 · 2026-12-28 · 9d297fc28b22e5e966a6743f3597e2fe98831acb3a1a51de0ba85eb82edf965c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "URIs, URLs, and URNs: Clarifications and Recommendations 1.0 · web-621d29a9f50e4d26 · 2026-12-28 · 9d297fc28b22e5e966a6743f3597e2fe98831acb3a1a51de0ba85eb82edf965c",
+      "url": ""
+    },
+    {
+      "edition": "web-72b6edf08a810515 · 2026-12-28 · f7bf8f7c84ce61b24497a757817643c7d18f8f33810089221be407f6900b7333",
+      "id": "source-404ff5a485d11f01198fd215",
+      "locator": "https://daniel.haxx.se/docs/URL-interop.html",
+      "policy": {
+        "attribution": "The URL Interop Situation · web-72b6edf08a810515 · 2026-12-28 · f7bf8f7c84ce61b24497a757817643c7d18f8f33810089221be407f6900b7333",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The URL Interop Situation · web-72b6edf08a810515 · 2026-12-28 · f7bf8f7c84ce61b24497a757817643c7d18f8f33810089221be407f6900b7333",
+      "url": ""
+    },
+    {
+      "edition": "PMC5467547 · 2026-12-28 · 1205e537dbed858403a7d0be2ae45242cd91b037cbdea262a23e9753584fbb8d",
+      "id": "source-e9f40454f39c996570842c56",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5467547.1/PMC5467547.1.xml",
+      "policy": {
+        "attribution": "Actionable, long-term stable and semantic web compatible identifiers for access to biological collection objects · PMC5467547 · 2026-12-28 · 1205e537dbed858403a7d0be2ae45242cd91b037cbdea262a23e9753584fbb8d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Actionable, long-term stable and semantic web compatible identifiers for access to biological collection objects · PMC5467547 · 2026-12-28 · 1205e537dbed858403a7d0be2ae45242cd91b037cbdea262a23e9753584fbb8d",
+      "url": ""
+    },
+    {
+      "edition": "PMC4277367 · 2026-12-28 · 46df34189a789a3d5e19a94ecafc7cf35a1d66e1ee9026a8856e2e7e67e74786",
+      "id": "source-c6a3296177642a3e9b479cfb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4277367.1/PMC4277367.1.xml",
+      "policy": {
+        "attribution": "Scholarly Context Not Found: One in Five Articles Suffers from Reference Rot · PMC4277367 · 2026-12-28 · 46df34189a789a3d5e19a94ecafc7cf35a1d66e1ee9026a8856e2e7e67e74786",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Scholarly Context Not Found: One in Five Articles Suffers from Reference Rot · PMC4277367 · 2026-12-28 · 46df34189a789a3d5e19a94ecafc7cf35a1d66e1ee9026a8856e2e7e67e74786",
+      "url": ""
+    }
+  ],
+  "title": "URI",
+  "type": "Article"
+}

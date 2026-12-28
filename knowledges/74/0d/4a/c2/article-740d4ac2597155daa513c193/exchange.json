@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Un URI est une courte chaîne de caractères normalisée qui identifie une ressource, physique ou abstraite, sur le Web et les réseaux informatiques.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/technologies",
+  "alias": "uri",
+  "filename": "article-740d4ac2597155daa513c193.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7ce97826f70ae79f21a040756b5ca5a64dcc808fb7937850ddd11e42e8b131c9",
+    "layout.json": "3dfb45e3da6882ce01f33ee4961123cef65e191ce35e512149806f4704f0bb3b",
+    "links.json": "4e67033e8dab9599ba8ce3f558231dac740c5cb849d836cb29f4f24ac4bd8382",
+    "record.json": "6ad1926e5470819ac3c9acc21cdaf2d5d777c03d1a3da36211e19e7a47b2af59"
+  }
+}
