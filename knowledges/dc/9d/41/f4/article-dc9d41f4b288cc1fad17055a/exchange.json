@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Fichier informatique au format XML, utilisé en référencement web, qui liste les adresses des pages d'un site pour aider les moteurs de recherche à les explorer.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/recherche",
+  "alias": "plan-de-site-xml",
+  "filename": "article-dc9d41f4b288cc1fad17055a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a75fb095feb4076cb294c8d2424a7dab8b15d1e234c988028b0de67da8738ebe",
+    "layout.json": "14772d3c6ef0abaab8b30b44371e9cfb7f9ef2b7e98143c3b70f43cca5b18e97",
+    "links.json": "c19d6386681c07c429a3d493b7ea1edeaf4ce3e1e62a64b66377bfda2522d901",
+    "record.json": "e0575107451e95ad3e09d2559e6861f1fccf7112ae6304bdf283e30da3894287"
+  }
+}
