@@ -8,4 +8,5 @@
 - [Maïs](../../0b/de/9d/79/article-0bde9d7969b462f71361a120/README.md)
 - [Millet perlé](../../4a/e9/fd/d3/article-4ae9fdd3ce40f74e2ad47075/README.md)
 - [Riz cultivé](../../b2/d8/98/b9/article-b2d898b9fe6c1e31b30f1eff/README.md)
+- [Sorgho commun](../../b3/9c/9e/03/article-b39c9e03e616e8b0773ccc6d/README.md)
 - [Wasabi](../../f3/12/60/10/article-f31260106ce1ddbb12ee0a50/README.md)
