@@ -1,0 +1,199 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b933da93afa8101e04fbbbad",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un engrais vert est une culture temporaire que l'on sème pour nourrir et protéger le sol, et non d'abord pour la récolter. On la fauche, on la couche ou on l'enfouit sur place, encore verte ou peu après sa floraison. En se décomposant, elle restitue au sol de la matière organique et des éléments nutritifs, dont l'azote, que la culture suivante peut en partie utiliser. Le terme désigne donc à la fois des plantes, comme le trèfle, la vesce, la moutarde ou le seigle, et une manière de les employer. La pratique concerne les champs comme les potagers. Elle est ancienne : des auteurs romains conseillaient déjà d'enfouir des lupins à la charrue. Ses effets varient selon l'espèce semée, le climat, le sol et la date de destruction.",
+  "leadRefs": [
+    "source-263579c582a781a09470a0a0",
+    "source-b5b54681147af210993bb8be",
+    "source-34abdfc26554155e4b4de349",
+    "source-f3d0b8dd89307c5e75aca4b5",
+    "source-b728397d2b192a9b8cc9a05b"
+  ],
+  "policy": {
+    "attribution": "Engrais vert",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Engrais vert et couvert végétal",
+      "refs": [
+        "source-263579c582a781a09470a0a0",
+        "source-6086d841f6898dcc9d1a10f6"
+      ],
+      "text": "L'engrais vert est proche du couvert végétal, une culture installée pour ne pas laisser la terre nue. Le NCAT, organisme américain de conseil en agriculture durable, distingue les deux par leur fonction : l'engrais vert recycle les éléments nutritifs en alimentant les microbes du sol, tandis que le couvert protège la terre contre l'érosion et les pertes d'éléments. Une même culture peut remplir les deux rôles, d'abord en couvrant le sol, puis en le fertilisant une fois détruite. C'est aussi le cas de certaines prairies semées, pâturées ou fauchées pour le foin avant d'être enfouies.\n\nL'enfouissement n'est pas obligatoire. Les plantes peuvent être fauchées ou couchées, puis laissées en surface comme un paillis. Cette proximité a une conséquence pour la lecture des études : beaucoup portent sur les couverts végétaux en général, et leurs moyennes ne décrivent pas uniquement des plantes enfouies pour servir d'engrais."
+    },
+    {
+      "heading": "Des lupins romains aux engrais de synthèse",
+      "refs": [
+        "source-34abdfc26554155e4b4de349",
+        "source-f3d0b8dd89307c5e75aca4b5",
+        "source-263579c582a781a09470a0a0"
+      ],
+      "text": "Dans son traité d'agriculture, le Romain Caton écrit que les lupins, les fèves et les vesces fument les terres à céréales. Varron est plus explicite : l'un des personnages de son ouvrage explique que, dans les terres maigres, on enfouit à la charrue des lupins qui n'ont pas encore formé leurs gousses, ou des fèves encore trop jeunes pour être récoltées. Ces auteurs s'appuyaient sur l'expérience ; ils ignoraient le rôle des bactéries associées aux racines.\n\nLe Cours d'agriculture de Rozier, écrit lorsque la France était un royaume, rapporte que Columelle, autre agronome romain, conseillait ce procédé aux cultivateurs manquant de fumier. L'ouvrage le recommande à son tour. Pour les provinces méridionales, trop sèches après la moisson, il propose de semer des grains de rebut, de faire pâturer les jeunes plantes en hiver, puis de les enterrer à l'approche de la floraison. Il admet que la semence est perdue, mais juge que l'engrais et le fourrage obtenus compensent cette perte.\n\nAux États-Unis, selon le NCAT, l'emploi des engrais verts a nettement reculé à partir des années 1940 environ. L'organisme cite parmi les causes l'arrivée des engrais nitrés fabriqués industriellement. Ce constat ne vaut que pour ce pays."
+    },
+    {
+      "heading": "Les plantes employées",
+      "refs": [
+        "source-b728397d2b192a9b8cc9a05b",
+        "source-263579c582a781a09470a0a0",
+        "source-34abdfc26554155e4b4de349",
+        "source-b5b54681147af210993bb8be"
+      ],
+      "text": "Les légumineuses, comme les trèfles, les vesces, la féverole, la luzerne ou le lupin, tirent une partie de leur azote de l'air grâce à des bactéries qui vivent dans des renflements de leurs racines, les nodosités. Elles peuvent ainsi apporter au sol un azote qui n'y était pas. La quantité accumulée varie beaucoup selon l'espèce et la masse de plantes produite. D'après le NCAT, un semis tardif, une levée médiocre ou la sécheresse la réduisent.\n\nLes graminées, comme le seigle et l'avoine, et les crucifères, comme la moutarde et le radis fourrager, ne fixent pas l'azote de l'air de cette façon. Elles prélèvent surtout celui qui reste dans le sol après une récolte, puis en rendent une partie en se décomposant. Elles le recyclent donc plus qu'elles n'en ajoutent, et en accumulent peu dans une terre pauvre.\n\nD'autres familles sont utilisées au jardin. Le guide en ligne Jardiner Malin mentionne la phacélie et le sarrasin, dont les fleurs attirent les insectes butineurs. L'azote n'est pas le seul but recherché : ce guide range aussi parmi les utilités principales de l'avoine la lutte contre les adventices, c'est-à-dire les herbes qui poussent sans avoir été semées. Il ne cite pas d'essais à l'appui. Les mélanges associent souvent une légumineuse, riche en azote, et une graminée, qui produit beaucoup de matière végétale."
+    },
+    {
+      "heading": "La libération de l'azote",
+      "refs": [
+        "source-b728397d2b192a9b8cc9a05b",
+        "source-263579c582a781a09470a0a0"
+      ],
+      "text": "L'azote contenu dans les plantes n'est pas aussitôt disponible. Des microbes doivent d'abord décomposer les tissus, plus vite dans un sol chaud et humide, sans être détrempé, que dans un sol froid et sec. La composition des plantes compte aussi, en particulier le rapport entre leur carbone et leur azote.\n\nLes végétaux jeunes et les légumineuses contiennent relativement beaucoup d'azote et se décomposent vite. Leur azote risque alors d'être perdu, par exemple entraîné par l'eau, avant que la culture suivante n'en profite. Les graminées mûres sont plus fibreuses. D'après le NCAT, au-delà d'environ 24 parts de carbone pour une d'azote, les microbes puisent de l'azote dans le sol pour digérer ce surplus de carbone. Les cultures peuvent en manquer pendant plusieurs semaines : c'est ce que les jardiniers appellent la « faim d'azote ». Associer une légumineuse et une graminée permet de modérer ces deux effets.\n\nLa part réellement utile à la culture suivante reste difficile à prévoir. Le programme américain SARE, consacré à l'agriculture durable, signale qu'une règle approximative retenait la moitié de l'azote total présent dans le couvert au moment de l'enfouir. Il présente aussi un outil de calcul plus fin, qui tient compte de la masse et de la qualité des plantes, de la température et de l'humidité du sol."
+    },
+    {
+      "heading": "Du semis à la destruction",
+      "refs": [
+        "source-b5b54681147af210993bb8be",
+        "source-263579c582a781a09470a0a0",
+        "source-b728397d2b192a9b8cc9a05b"
+      ],
+      "text": "La date de semis dépend de l'espèce et de la place libre entre deux cultures. Jardiner Malin indique par exemple mars à septembre pour la phacélie, mai à juillet pour le sarrasin et août à octobre pour la moutarde blanche ou la vesce commune. Ce guide français ne précise pas ici de région : ces périodes sont des repères à adapter au climat local. Il déconseille aussi de semer de la moutarde ou du colza juste avant des choux, des radis ou des navets, plantes de la même famille sensibles aux mêmes maladies.\n\nLe moment de la destruction est un compromis, et les conseils divergent. Le NCAT et le SARE recommandent d'intervenir vers le milieu de la floraison pour les légumineuses, car elles contiennent alors le plus d'azote selon le SARE. Jardiner Malin conseille d'agir plus tôt pour deux d'entre elles, la vesce commune et la féverole, à broyer avant la floraison ; il n'en donne pas ici la raison. Pour le lupin, il recommande de broyer avant la montée en graines. Une graminée peut être détruite plus tôt, avant qu'elle ne devienne trop fibreuse. Certaines espèces, dont la phacélie et l'avoine, peuvent aussi être détruites par le gel.\n\nSi l'on enfouit les plantes, le NCAT préconise de les mêler seulement aux premiers centimètres du sol. Il conseille ensuite d'attendre au moins une semaine avant de planter après une légumineuse, une à deux semaines après un mélange avec une graminée, et jusqu'à trois semaines après des plantes riches en carbone. Ces délais s'allongent lorsque les nuits de printemps sont froides."
+    },
+    {
+      "heading": "Protection de l'eau et du sol",
+      "refs": [
+        "source-f387a1fd8f041b9873452199",
+        "source-6086d841f6898dcc9d1a10f6"
+      ],
+      "text": "Un sol sans culture peut perdre son nitrate, une forme d'azote très mobile que l'eau entraîne en profondeur, parfois jusqu'aux nappes. En l'absorbant pendant leur croissance, les couverts limitent cette fuite. Une méta-analyse, c'est-à-dire un calcul regroupant les résultats de nombreuses études, publiée en 2022 dans Global Change Biology à partir de 41 articles, estime la baisse moyenne à 69 % par rapport à un sol laissé sans couvert. Elle atteint 75 % avec les crucifères et 52 % avec les graminées.\n\nL'effet des légumineuses est moins net. Les synthèses antérieures citées par ces auteurs se contredisent : celle de Tonitto et de ses collègues leur attribuait une réduction de 40 %, contre 70 % pour les autres plantes ; celle de Thapa et de ses collègues, plus récente, ne trouvait pas d'effet significatif des légumineuses. L'espèce qui apporte le plus d'azote n'est donc pas forcément celle qui le retient le mieux.\n\nUne synthèse publiée en 2019 dans la même revue conclut que les couverts augmentent aussi le stockage de carbone organique dans le sol. Elle rappelle que d'autres travaux leur attribuent une meilleure rétention d'eau, des agrégats de terre plus stables et une vie microbienne plus active. Elle n'a pas décelé d'effet significatif sur les émissions directes de protoxyde d'azote, un gaz à effet de serre. Les études qu'elle réunit durent surtout de deux à trois ans, ce qui renseigne peu sur les effets à long terme."
+    },
+    {
+      "heading": "Rendements et contraintes",
+      "refs": [
+        "source-6086d841f6898dcc9d1a10f6",
+        "source-263579c582a781a09470a0a0",
+        "source-b728397d2b192a9b8cc9a05b"
+      ],
+      "text": "Un engrais vert n'augmente pas toujours la récolte suivante. La synthèse de 2019, qui réunit 106 études menées sur 372 sites, trouve en moyenne une baisse d'environ 4 % du rendement en grain de la culture principale après des couverts végétaux. Avec des mélanges de légumineuses et d'autres plantes, elle relève au contraire une hausse d'environ 13 %. Ces moyennes mondiales concernent des cultures de grain et ne permettent pas de prévoir le résultat dans un potager ou une parcelle donnée.\n\nPlusieurs mécanismes peuvent expliquer un effet défavorable. L'azote peut être bloqué un temps dans le sol, comme après des graminées trop mûres. Un couvert semé au printemps sous une culture déjà en place peut aussi lui disputer l'eau, la lumière et les éléments nutritifs.\n\nL'engrais vert peut réduire le besoin d'engrais azotés. Le NCAT estime même qu'en maraîchage diversifié il peut, dans bien des cas, remplacer ceux de synthèse. Il s'agit de l'avis d'un organisme qui promeut ces pratiques, et non d'une règle générale : le résultat dépend de la réussite du couvert et des besoins de la culture. La synthèse de 2019 juge les avantages suffisants pour justifier une large adoption des couverts, à condition d'adapter leur conduite au sol et au climat de chaque région."
+    }
+  ],
+  "slug": "article-b933da93afa8101e04fbbbad",
+  "sources": [
+    {
+      "edition": "web-32cd397efca93bb2 · 2026-12-28 · 43c17a1845560fba0e71502efe8c46458b422441ab818d2262749ede8ec06380",
+      "id": "source-263579c582a781a09470a0a0",
+      "locator": "https://www.ncat.org/publication/overview-of-cover-crops-and-green-manures/",
+      "policy": {
+        "attribution": "Overview of Cover Crops and Green Manures – NCAT · web-32cd397efca93bb2 · 2026-12-28 · 43c17a1845560fba0e71502efe8c46458b422441ab818d2262749ede8ec06380",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Overview of Cover Crops and Green Manures – NCAT · web-32cd397efca93bb2 · 2026-12-28 · 43c17a1845560fba0e71502efe8c46458b422441ab818d2262749ede8ec06380",
+      "url": ""
+    },
+    {
+      "edition": "web-e874299b6b8d3217 · 2026-12-28 · 6dbd8556b86ef00fb1ca821be5207609e140a663acb7eb1598cf2dd03a2e42ab",
+      "id": "source-b5b54681147af210993bb8be",
+      "locator": "https://www.jardiner-malin.fr/fiche/engrais-vert.html",
+      "policy": {
+        "attribution": "Engrais vert : une façon bio de fertiliser le potager · web-e874299b6b8d3217 · 2026-12-28 · 6dbd8556b86ef00fb1ca821be5207609e140a663acb7eb1598cf2dd03a2e42ab",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Engrais vert : une façon bio de fertiliser le potager · web-e874299b6b8d3217 · 2026-12-28 · 6dbd8556b86ef00fb1ca821be5207609e140a663acb7eb1598cf2dd03a2e42ab",
+      "url": ""
+    },
+    {
+      "edition": "web-57bfa9d3de4de665 · 2026-12-28 · d377c732a8fb6977360dd48183b81cf50d5a4a64b06bb29ca1fc3ed991607f88",
+      "id": "source-34abdfc26554155e4b4de349",
+      "locator": "https://www.gutenberg.org/cache/epub/12140/pg12140-images.html",
+      "policy": {
+        "attribution": "The Project Gutenberg eBook of Roman Farm Management: The Treatises of Cato and Varro, by Marcus Porcius Cato and Marcus Terentius Varro · web-57bfa9d3de4de665 · 2026-12-28 · d377c732a8fb6977360dd48183b81cf50d5a4a64b06bb29ca1fc3ed991607f88",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Project Gutenberg eBook of Roman Farm Management: The Treatises of Cato and Varro, by Marcus Porcius Cato and Marcus Terentius Varro · web-57bfa9d3de4de665 · 2026-12-28 · d377c732a8fb6977360dd48183b81cf50d5a4a64b06bb29ca1fc3ed991607f88",
+      "url": ""
+    },
+    {
+      "edition": "web-522514f471c1f043 · 2026-12-28 · d3c5f20c5658031866b4e78fc1654428587e11b40e835fbb98b32e012a88e9a7",
+      "id": "source-f3d0b8dd89307c5e75aca4b5",
+      "locator": "https://fr.wikisource.org/wiki/Cours_d%E2%80%99agriculture_(Rozier)/CULTURE",
+      "policy": {
+        "attribution": "Cours d’agriculture (Rozier)/CULTURE - Wikisource · web-522514f471c1f043 · 2026-12-28 · d3c5f20c5658031866b4e78fc1654428587e11b40e835fbb98b32e012a88e9a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cours d’agriculture (Rozier)/CULTURE - Wikisource · web-522514f471c1f043 · 2026-12-28 · d3c5f20c5658031866b4e78fc1654428587e11b40e835fbb98b32e012a88e9a7",
+      "url": ""
+    },
+    {
+      "edition": "web-c2255eaceb1740ee · 2026-12-28 · a9721015862a08d67d725012199e98daea069de6660db23fcde11ce7fb4215a7",
+      "id": "source-b728397d2b192a9b8cc9a05b",
+      "locator": "https://southern.sare.org/resources/nitrogen-release-from-cover-crops/",
+      "policy": {
+        "attribution": "Nitrogen Release from Cover Crops - SARE Southern · web-c2255eaceb1740ee · 2026-12-28 · a9721015862a08d67d725012199e98daea069de6660db23fcde11ce7fb4215a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Nitrogen Release from Cover Crops - SARE Southern · web-c2255eaceb1740ee · 2026-12-28 · a9721015862a08d67d725012199e98daea069de6660db23fcde11ce7fb4215a7",
+      "url": ""
+    },
+    {
+      "edition": "PMC6851768 · 2026-12-28 · 926905de875c2a10f9c42e84bea15ca67154589879af9f12b91831ecfbcfdc45",
+      "id": "source-6086d841f6898dcc9d1a10f6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6851768.1/PMC6851768.1.xml",
+      "policy": {
+        "attribution": "A critical review of the impacts of cover crops on nitrogen leaching, net greenhouse gas balance and crop productivity · PMC6851768 · 2026-12-28 · 926905de875c2a10f9c42e84bea15ca67154589879af9f12b91831ecfbcfdc45",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A critical review of the impacts of cover crops on nitrogen leaching, net greenhouse gas balance and crop productivity · PMC6851768 · 2026-12-28 · 926905de875c2a10f9c42e84bea15ca67154589879af9f12b91831ecfbcfdc45",
+      "url": ""
+    },
+    {
+      "edition": "PMC9328130 · 2026-12-28 · f8095bca84daa7bbab17fb3f90f688980f45247934092ccd108d0e5a97e97377",
+      "id": "source-f387a1fd8f041b9873452199",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9328130.1/PMC9328130.1.xml",
+      "policy": {
+        "attribution": "When do cover crops reduce nitrate leaching? A global meta‐analysis · PMC9328130 · 2026-12-28 · f8095bca84daa7bbab17fb3f90f688980f45247934092ccd108d0e5a97e97377",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "When do cover crops reduce nitrate leaching? A global meta‐analysis · PMC9328130 · 2026-12-28 · f8095bca84daa7bbab17fb3f90f688980f45247934092ccd108d0e5a97e97377",
+      "url": ""
+    }
+  ],
+  "title": "Engrais vert",
+  "type": "Article"
+}
