@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Plat de pâtes de la cuisine italienne, originaire de Rome, préparé avec des œufs, du guanciale, du pecorino et du poivre noir.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plats",
+  "alias": "pates-a-la-carbonara",
+  "filename": "article-7bc221b1f6cf3bd5bdf59ca6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9f5e9901d2e91a6b1f6eb10444000cc19b39f1a88f55043f7960ad3a64bf9dfa",
+    "layout.json": "c8fc56cdb6865ba777bf0c9ce68f090e2d172037e61e90589ab93ea51c1947dc",
+    "links.json": "48af7a366df4368879947b9a5ed537bd52deb4749c7c92ff87eeea471a269e0d",
+    "record.json": "4a8a7645ee19bf6f1a6a38d57dadb6992aced597b6ac445f3b9cb6780e405842"
+  }
+}
