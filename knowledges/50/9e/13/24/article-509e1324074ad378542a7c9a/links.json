@@ -1,9 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "900f1016cc8260a3b41ca49d7657e6e3aebf8a48e71b9540e50ace63d5779e1e": [
+      [
+        1056,
+        1063,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "1fc4d452585464e6307d77cd72a08012123002da7a561bd83f6f345a2fd7c437": [
+      [
+        742,
+        756,
+        "article-bfb2d79ed137689218667ee0"
+      ]
+    ],
+    "3708d59195e56b39658670465ab9dd542782d4bfb0511075ef7b5038061703cc": [
+      [
+        152,
+        162,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "900f1016cc8260a3b41ca49d7657e6e3aebf8a48e71b9540e50ace63d5779e1e": [
+      [
+        502,
+        509,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "3708d59195e56b39658670465ab9dd542782d4bfb0511075ef7b5038061703cc": [
+      [
+        817,
+        828,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
   "names": {
     "title": "Séchage alimentaire",
+    "proper": false,
     "forms": [
+      "Séchage alimentaire",
       "séchage des aliments",
       "dessiccation des aliments"
     ]
