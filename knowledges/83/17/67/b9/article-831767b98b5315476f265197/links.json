@@ -1,10 +1,51 @@
 {
-  "texts": {},
+  "texts": {
+    "70f0deaf2428b8e7ca5d89a9219b216e65cf6143a392b7be47e59d45388f2dfc": [
+      [
+        643,
+        662,
+        "article-4cfb9874a12358a7d93dd6fe"
+      ]
+    ],
+    "08505b49cd236694b4e5c49ae6c8220af4d406278e73ef7061eaa3698cff5643": [
+      [
+        147,
+        159,
+        "article-ecc569952540702603f0de92"
+      ],
+      [
+        978,
+        988,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "2dfc33fbfcb98c493246288407cfe920ceed3914db57127d3c266a2debe25ad0": [
+      [
+        123,
+        131,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        574,
+        577,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        960,
+        970,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Hamburger",
+    "proper": false,
     "forms": [
-      "burger"
+      "Hamburger",
+      "hamburgers",
+      "burger",
+      "burgers"
     ]
   }
 }
