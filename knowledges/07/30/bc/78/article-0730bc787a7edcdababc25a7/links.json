@@ -1,9 +1,57 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ed17100d23e2c0f634fc9fa6226d247b0c5e61ec55b6208915f57cabc63a2234": [
+      [
+        59,
+        78,
+        "article-5df9fc9c414e0b408e0f3283"
+      ]
+    ],
+    "9a8d8bae8989f6491db7bbf0b5365d16577caecab8118ee4653308e5e3f8de97": [
+      [
+        1207,
+        1217,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "2374e8149f0c7aee596fe2aa2f9bc39a96cb2ac7f0177eb8bfa29ca5f5e50e2a": [
+      [
+        1475,
+        1478,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "ffde071573bb3ca6fc4cd547036d5ba2f66596a78687de01131a4b494e833f1d": [
+      [
+        152,
+        175,
+        "article-78c5bf95a3f4f00b3f7ceda4"
+      ]
+    ]
+  },
+  "refused": {
+    "9a8d8bae8989f6491db7bbf0b5365d16577caecab8118ee4653308e5e3f8de97": [
+      [
+        654,
+        663,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "2374e8149f0c7aee596fe2aa2f9bc39a96cb2ac7f0177eb8bfa29ca5f5e50e2a": [
+      [
+        2244,
+        2252,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
   "names": {
     "title": "Régime paléolithique",
+    "proper": false,
     "forms": [
+      "Régime paléolithique",
+      "Régime paléo",
+      "Régimes paléolithiques",
       "régime paléo",
       "diète paléo",
       "diète paléolithique",
