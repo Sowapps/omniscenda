@@ -1,0 +1,57 @@
+{
+  "texts": {
+    "07bf2f897500b71da52cdc9269156c9b2b2d903fb09ed98ff35d7dd9c8d4b072": [
+      [
+        255,
+        268,
+        "article-446d5c533ac0b5c4169b5323"
+      ],
+      [
+        340,
+        354,
+        "article-487d8733af44692245f15270"
+      ]
+    ],
+    "f28e41b42dc1d684dd2f33ec4f3e2c5a9b68093fd5b1298486033cf55fef1897": [
+      [
+        823,
+        845,
+        "article-52a6db50fb0d41a84c610531"
+      ]
+    ]
+  },
+  "refused": {
+    "07bf2f897500b71da52cdc9269156c9b2b2d903fb09ed98ff35d7dd9c8d4b072": [
+      [
+        435,
+        444,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "f28e41b42dc1d684dd2f33ec4f3e2c5a9b68093fd5b1298486033cf55fef1897": [
+      [
+        148,
+        157,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "7d90fc7c7cb8975d7f03f0bb3e77e0f2824909d520a24c1dfa768394914a4608": [
+      [
+        619,
+        625,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Herbier marin",
+    "proper": false,
+    "forms": [
+      "Herbier marin",
+      "herbiers marins",
+      "herbier sous-marin",
+      "herbier de phanérogames marines",
+      "prairie sous-marine"
+    ]
+  }
+}

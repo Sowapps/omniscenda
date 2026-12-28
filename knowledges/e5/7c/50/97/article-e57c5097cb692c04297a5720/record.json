@@ -1,0 +1,165 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-e57c5097cb692c04297a5720",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un herbier marin est un écosystème côtier formé par une prairie sous-marine de plantes à fleurs, comme les posidonies ou les zostères. Ces plantes à fleurs ne sont pas des algues. Elles accomplissent tout leur cycle de vie sous l'eau, y compris la pollinisation. Elles poussent à faible profondeur, là où la lumière suffit à la photosynthèse, le long de la plupart des côtes du monde, sauf en Antarctique. Selon l'Office français de la biodiversité, les herbiers n'occupent que 0,15 % des fonds marins. Ils offrent pourtant un habitat à diverses espèces, soutiennent la pêche, stockent du carbone et contribuent à protéger les côtes. À l'échelle mondiale, ils ont fortement reculé, même si la tendance s'est améliorée en Europe à partir de la fin du XXe siècle.",
+  "leadRefs": [
+    "source-a2413f21aede14da7b345de0",
+    "source-90e81def50c6fa7a288a461a",
+    "source-78685440eb4514ce2b1f4ccb"
+  ],
+  "policy": {
+    "attribution": "Herbier marin",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des plantes qui bâtissent un milieu",
+      "refs": [
+        "source-a2413f21aede14da7b345de0",
+        "source-3438fa11df0706a64f408305",
+        "source-88e8dad039be0b50833f8446"
+      ],
+      "text": "Les plantes des herbiers appartiennent à quatre familles : les Zosteraceae, les Posidoniaceae, les Cymodoceaceae et les Hydrocharitaceae. L'Office français de la biodiversité rappelle qu'on les qualifie souvent d'ingénieurs d'écosystème. Cette expression désigne des êtres vivants dont la présence et l'activité modifient nettement leur environnement : ici, les plantes créent elles-mêmes l'habitat appelé herbier.\n\nL'étendue d'un herbier en profondeur dépend en général de deux contraintes. L'agitation de l'eau et le manque de lumière fixent le plus souvent ses limites supérieure et inférieure. Certains herbiers se trouvent ainsi très près de la surface. Dans les baies côtières de Virginie, aux États-Unis, où des zostères marines ont été semées, le fond n'est qu'à 0,8 à 1,6 m sous le niveau moyen de la mer. Cet exemple ne vaut pas pour toutes les espèces ni pour toutes les mers."
+    },
+    {
+      "heading": "Répartition et principales espèces",
+      "refs": [
+        "source-90e81def50c6fa7a288a461a",
+        "source-78685440eb4514ce2b1f4ccb",
+        "source-3438fa11df0706a64f408305"
+      ],
+      "text": "Les herbiers existent dans toutes les zones climatiques, hormis l'Antarctique. Quatre espèces indigènes vivent le long des côtes européennes : la posidonie de Méditerranée (Posidonia oceanica), la zostère marine (Zostera marina), la zostère naine (Zostera noltei) et la cymodocée (Cymodocea nodosa). La première est endémique de la Méditerranée, c'est-à-dire qu'elle ne pousse naturellement que là. Une autre posidonie, Posidonia australis, forme des herbiers en Australie.\n\nLa troisième Évaluation mondiale de l'océan, publiée par les Nations unies, recense 18 espèces dans l'ensemble formé par l'Atlantique Sud et la grande région des Caraïbes. Thalassia testudinum y forme des herbiers vastes, denses et stables. Lorsqu'ils sont perturbés, des espèces à croissance plus rapide la remplacent. Dans les îles du Pacifique, le même rapport signale la plus grande richesse en Papouasie-Nouvelle-Guinée, avec 13 espèces.\n\nLa surface mondiale reste mal connue. L'évaluation des Nations unies juge dépassée la carte mondiale disponible et souligne des lacunes, surtout dans les eaux profondes ou troubles. Elle rapporte qu'en 2022 un vaste ensemble d'herbiers, estimé entre 66 000 et 92 000 km², a été découvert sur les bancs des Bahamas. L'écart entre ces deux valeurs montre l'incertitude de telles mesures."
+    },
+    {
+      "heading": "La faune et les échanges avec d'autres milieux",
+      "refs": [
+        "source-90e81def50c6fa7a288a461a",
+        "source-a2413f21aede14da7b345de0"
+      ],
+      "text": "Les herbiers servent d'habitat à diverses espèces marines. L'hippocampe moucheté, par exemple, a été photographié dans un herbier de zostères marines. D'autres animaux se nourrissent des plantes elles-mêmes. Selon l'Évaluation mondiale de l'océan, le broutage par les tortues marines et les poissons joue un rôle majeur dans la dynamique des herbiers. Les dugongs, de grands mammifères marins, dépendent eux aussi de ces milieux.\n\nCet équilibre peut se rompre. Sur la plateforme des Bermudes, le même rapport attribue une chute très forte de l'abondance des herbiers à un broutage excessif par les tortues marines. La présence d'herbivores n'est donc pas à elle seule un signe de bonne santé du milieu.\n\nLes herbiers ne sont pas non plus isolés. Les liens entre habitats permettent aux organismes de se déplacer et favorisent les échanges génétiques, ce qui renforce la résistance de l'ensemble. Du carbone produit dans les herbiers peut aussi être exporté, parfois à des centaines de kilomètres. Ces éléments ne permettent pas de dresser la liste des animaux qui vivent dans les herbiers ni d'en chiffrer l'abondance."
+    },
+    {
+      "heading": "La matte et le stockage du carbone",
+      "refs": [
+        "source-3438fa11df0706a64f408305",
+        "source-88e8dad039be0b50833f8446"
+      ],
+      "text": "Sous les feuilles de la posidonie de Méditerranée s'accumule une structure très riche en matière organique, la matte. Elle se compose de débris de gaines de feuilles, de racines et de rhizomes, c'est-à-dire de tiges souterraines. Ces dépôts peuvent atteindre 13 m d'épaisseur et 6 000 ans d'âge. Il s'agit de valeurs maximales, non de la situation ordinaire.\n\nUne étude publiée en 2016 dans Frontiers in Marine Science a comparé les mattes de deux posidonies. Les sédiments s'accumulent en moyenne de 2,1 mm par an sous Posidonia oceanica, contre 0,8 mm sous Posidonia australis. Les auteurs avancent une explication : les rhizomes de la première poussent surtout à la verticale, ceux de la seconde à l'horizontale. Pour des mattes ramenées à 2 m d'épaisseur, ils trouvent de 15 à 176 kg de carbone organique par mètre carré, accumulés en 300 à 3 000 ans. Ils y voient les plus grands puits de carbone connus parmi les herbiers. Ces chiffres ne peuvent donc pas être étendus à toutes les espèces.\n\nCe stock n'est pas définitivement à l'abri. Lorsqu'un herbier est perturbé, une partie du carbone enfoui peut se décomposer et repartir sous forme de dioxyde de carbone. La matte peut aussi être mise à nu par les vagues, les courants de marée ou des dragages. Elle forme alors des murs hauts de 3 m au plus."
+    },
+    {
+      "heading": "Un recul mondial, une évolution plus nuancée en Europe",
+      "refs": [
+        "source-90e81def50c6fa7a288a461a",
+        "source-a2413f21aede14da7b345de0",
+        "source-78685440eb4514ce2b1f4ccb"
+      ],
+      "text": "L'Évaluation mondiale de l'océan estime que 29 % de l'étendue mondiale des herbiers a disparu depuis le début des relevés, en 1879. Elle cite comme causes principales la mauvaise qualité de l'eau, les perturbations physiques, l'aménagement des côtes et la surpêche. L'Office français de la biodiversité, qui s'appuie sur le rapport mondial de l'IPBES publié en 2019 et consacré à la biodiversité, indique une perte de plus de 10 % par décennie entre 1970 et 2000. Comme la répartition mondiale est mal cartographiée, ces chiffres sont des ordres de grandeur.\n\nEn Europe, une étude parue en 2019 dans Nature Communications a réuni des relevés de 737 sites dans 25 pays, de 1869 à 2016. Les pertes y totalisent 40 411 hectares et les gains 4 727 hectares. La perte nette équivaut à 29 % de la surface maximale recensée dans cette compilation, qui ne couvre pas forcément tous les herbiers du continent. Les auteurs citent notamment une maladie des plantes, dite du dépérissement, la dégradation de l'eau et l'aménagement du littoral.\n\nLes pertes européennes ont culminé dans les années 1970 et 1980, puis ralenti. Dans les années 2000, le bilan net s'est inversé, surtout grâce à l'expansion de zostères sur les côtes atlantiques. Dans le nord de la mer des Wadden, le plus fort gain de cette décennie est lié à la baisse des apports de nutriments. Cette reprise n'efface pas les pertes passées. La posidonie de Méditerranée a peu regagné de terrain : sur l'ensemble de la période 1869-2016, ses gains ne représentent que 0,5 % de sa surface maximale recensée, contre 19 % de pertes."
+    },
+    {
+      "heading": "L'effet des vagues de chaleur marines",
+      "refs": [
+        "source-88e8dad039be0b50833f8446"
+      ],
+      "text": "Le réchauffement menace particulièrement les espèces qui vivent déjà près de leur limite de température. Des vagues de chaleur marines, périodes d'au moins cinq jours consécutifs de températures anormalement élevées, peuvent s'y ajouter. Des travaux antérieurs ont décrit, après des chaleurs extrêmes, la mort de pieds atteignant jusqu'à 90 % dans des herbiers d'Australie et de Méditerranée.\n\nUne étude publiée en 2021 dans Frontiers in Marine Science a suivi, avant et après un tel épisode, une zone de 7 km² au sein d'un herbier de zostères marines plus vaste, en Virginie. Au centre, la densité des pousses a chuté de 90 % et les sédiments de surface ont perdu 20 % de leur carbone en trois ans. Dans les zones extérieures, les pousses n'ont guère diminué et le carbone des sédiments de surface a augmenté de 60 % sur la même durée. Les effets d'un même épisode peuvent donc être inégaux à l'intérieur d'un seul herbier. Selon les auteurs, les zones extérieures ont peut-être été moins touchées, ou se sont rétablies plus vite. L'étude porte sur un site unique, restauré par l'homme, et ne permet pas de prévoir la réaction des autres herbiers."
+    },
+    {
+      "heading": "Usages humains, protection et restauration",
+      "refs": [
+        "source-a2413f21aede14da7b345de0",
+        "source-78685440eb4514ce2b1f4ccb",
+        "source-88e8dad039be0b50833f8446"
+      ],
+      "text": "Leur faible profondeur expose les herbiers à la pêche, à la plaisance et aux loisirs nautiques. L'ancrage des bateaux est particulièrement destructeur, car il dégrade et arrache les plantes. Pour préserver les herbiers de posidonies, l'Office français de la biodiversité conseille de ne pas y jeter l'ancre et de préférer les fonds de sable.\n\nLa posidonie est protégée en France par un arrêté ministériel du 19 juillet 1988. Ses herbiers figurent aussi parmi les habitats prioritaires de la directive européenne de 1992 sur les habitats, la faune et la flore, et relèvent des conventions de Berne et de Barcelone. Les plantes des herbiers servent par ailleurs à évaluer la santé des eaux côtières dans le cadre de la directive européenne sur l'eau, adoptée en 2000.\n\nUn herbier peut parfois être recréé. À South Bay, en Virginie, des parcelles de 0,4 hectare ont été ensemencées de zostères marines en 2001. Elles se sont étendues jusqu'à former une prairie continue d'environ 20 km² en 2018. Les parcelles suivies ont mis six à huit ans pour atteindre une densité stable. Ce succès local ne garantit pas le même résultat ailleurs. En Europe, des gains ont aussi suivi une amélioration de l'eau, due ou non à l'action humaine, comme à l'étang du Vaccarès, en France, où la clarté et la salinité se sont rétablies naturellement après deux crues."
+    }
+  ],
+  "slug": "article-e57c5097cb692c04297a5720",
+  "sources": [
+    {
+      "edition": "web-3acc8a7458cdbe4c · 2026-12-28 · 64a037d1f930037ea4725bd2bd342af82591616d6ef4216cdd611da459fab7e5",
+      "id": "source-a2413f21aede14da7b345de0",
+      "locator": "https://ofb.gouv.fr/les-herbiers-marins",
+      "policy": {
+        "attribution": "Les herbiers marins | Office français de la biodiversité · web-3acc8a7458cdbe4c · 2026-12-28 · 64a037d1f930037ea4725bd2bd342af82591616d6ef4216cdd611da459fab7e5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les herbiers marins | Office français de la biodiversité · web-3acc8a7458cdbe4c · 2026-12-28 · 64a037d1f930037ea4725bd2bd342af82591616d6ef4216cdd611da459fab7e5",
+      "url": ""
+    },
+    {
+      "edition": "web-a721371725e6d294 · 2026-12-28 · 339c1fcfc3a3df6d7fc612ac6b156d2c565aa1171266c2fe5bb3e35bdeb4719d",
+      "id": "source-90e81def50c6fa7a288a461a",
+      "locator": "https://woa.un.org/third-world-ocean-assessment/changes-second-world-ocean-assessment/habitats/chapter-5-subchapter-5g-seagrass-meadows",
+      "policy": {
+        "attribution": "Seagrass meadows | World Ocean Assessment · web-a721371725e6d294 · 2026-12-28 · 339c1fcfc3a3df6d7fc612ac6b156d2c565aa1171266c2fe5bb3e35bdeb4719d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Seagrass meadows | World Ocean Assessment · web-a721371725e6d294 · 2026-12-28 · 339c1fcfc3a3df6d7fc612ac6b156d2c565aa1171266c2fe5bb3e35bdeb4719d",
+      "url": ""
+    },
+    {
+      "edition": "PMC6659699 · 2026-12-28 · c18e9b712e9d02f09f261f57fbc57aebfad044dd161c62eeb7655b5b97b2684a",
+      "id": "source-78685440eb4514ce2b1f4ccb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6659699.1/PMC6659699.1.xml",
+      "policy": {
+        "attribution": "Recent trend reversal for declining European seagrass meadows · PMC6659699 · 2026-12-28 · c18e9b712e9d02f09f261f57fbc57aebfad044dd161c62eeb7655b5b97b2684a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Recent trend reversal for declining European seagrass meadows · PMC6659699 · 2026-12-28 · c18e9b712e9d02f09f261f57fbc57aebfad044dd161c62eeb7655b5b97b2684a",
+      "url": ""
+    },
+    {
+      "edition": "web-3fd0462d0de1083d · 2026-12-28 · 0d9d40468595556756a7cc1977beb935e4c1910876d5d3a724f2a5e54f3bf65b",
+      "id": "source-3438fa11df0706a64f408305",
+      "locator": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2016.00042/full",
+      "policy": {
+        "attribution": "Frontiers | Location and Associated Carbon Storage of Erosional Escarpments of Seagrass Posidonia Mats · web-3fd0462d0de1083d · 2026-12-28 · 0d9d40468595556756a7cc1977beb935e4c1910876d5d3a724f2a5e54f3bf65b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Frontiers | Location and Associated Carbon Storage of Erosional Escarpments of Seagrass Posidonia Mats · web-3fd0462d0de1083d · 2026-12-28 · 0d9d40468595556756a7cc1977beb935e4c1910876d5d3a724f2a5e54f3bf65b",
+      "url": ""
+    },
+    {
+      "edition": "web-5e7751a48a79317c · 2026-12-28 · 243bf0be61a60fde4225c0c3dad48ae89c620ae3e0dd56232da301e8ec3c2b51",
+      "id": "source-88e8dad039be0b50833f8446",
+      "locator": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.576784/full",
+      "policy": {
+        "attribution": "Frontiers | Seagrass Recovery Following Marine Heat Wave Influences Sediment Carbon Stocks · web-5e7751a48a79317c · 2026-12-28 · 243bf0be61a60fde4225c0c3dad48ae89c620ae3e0dd56232da301e8ec3c2b51",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Frontiers | Seagrass Recovery Following Marine Heat Wave Influences Sediment Carbon Stocks · web-5e7751a48a79317c · 2026-12-28 · 243bf0be61a60fde4225c0c3dad48ae89c620ae3e0dd56232da301e8ec3c2b51",
+      "url": ""
+    }
+  ],
+  "title": "Herbier marin",
+  "type": "Article"
+}
