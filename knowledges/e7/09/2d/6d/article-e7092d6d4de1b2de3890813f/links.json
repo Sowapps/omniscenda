@@ -8,7 +8,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "bdca2d501ab39768088db357bc1c6feadb1575df7816726d82660dbfbdea3cd9": [
+      [
+        133,
+        140,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "ebfa5ec67a6332ad44f3ab1294912feabea427614e4f0de88cf59a0d50c0328c": [
+      [
+        322,
+        329,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "La Ronde de nuit",
     "proper": true,
