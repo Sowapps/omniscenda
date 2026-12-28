@@ -1,9 +1,31 @@
 {
-  "texts": {},
+  "texts": {
+    "20196cd1baefa66309e64752f30c23813e5e27363a648f9be3ab82bc3f308ca0": [
+      [
+        171,
+        196,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        209,
+        219,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "0e5c6791fd3e4e8f832e2b55be7abeb252b5fb87c7f5819883a37a224bdc6b64": [
+      [
+        694,
+        704,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Évaluation de l’équité algorithmique",
+    "proper": false,
     "forms": [
+      "Évaluation de l’équité algorithmique",
       "Évaluation de l’équité des algorithmes",
       "Mesure de l’équité algorithmique"
     ]
