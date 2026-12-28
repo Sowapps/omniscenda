@@ -1,0 +1,213 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2e9d7a826c57eb3b8392f877",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Les Server-Sent Events (SSE), ou « événements envoyés par le serveur », sont une technologie web définie dans la norme HTML. Elle permet à un serveur de transmettre des messages textuels à une page ouverte dans un navigateur, au moment où ils deviennent disponibles, par une connexion HTTP maintenue ouverte. HTTP est le protocole qui sert ordinairement à demander et à recevoir des pages web. La circulation se fait dans un seul sens, du serveur vers le navigateur. La technologie réunit deux éléments : EventSource, l'interface de programmation utilisée par la page, et un format de texte appelé flux d'événements. Elle convient par exemple aux notifications et aux mises à jour en temps réel.",
+  "leadRefs": [
+    "source-aac60bc3c2aa8498744dd6cb",
+    "source-c89af16a23a07330530d364b",
+    "source-c5a162a4e6e7289d509a4916"
+  ],
+  "policy": {
+    "attribution": "Server-Sent Events",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ouverture et fonctionnement du flux",
+      "refs": [
+        "source-c5a162a4e6e7289d509a4916",
+        "source-c89af16a23a07330530d364b",
+        "source-aac60bc3c2aa8498744dd6cb"
+      ],
+      "text": "L'échange commence du côté du navigateur. Un programme JavaScript de la page crée un objet EventSource en lui indiquant l'adresse du flux. Le navigateur envoie alors une requête HTTP ordinaire. Le serveur répond en annonçant le type de contenu « text/event-stream », puis transmet les données au fur et à mesure au lieu de clore aussitôt sa réponse. Si le code de la réponse n'est pas 200, qui signale un succès, ou si le type de contenu annoncé est différent, la norme demande en principe au navigateur de considérer la connexion comme échouée ; les redirections sont toutefois admises.\n\nLe navigateur gère la connexion, découpe le flux et présente chaque message au programme sous la forme d'un événement, c'est-à-dire d'un signal auquel une fonction peut réagir. Le développeur n'a donc pas à analyser lui-même le texte reçu. La page met fin à l'échange en appelant la méthode close().\n\nAvant de disposer de cette interface, ou en s'en passant, on peut imiter ce comportement avec XMLHttpRequest, un autre outil de requête du navigateur. L'ouvrage High Performance Browser Networking, d'Ilya Grigorik, publié chez O'Reilly, relève une différence de consommation de mémoire : une requête XMLHttpRequest brute conserve toute la réponse reçue jusqu'à la fin de la connexion, alors qu'une connexion SSE peut se débarrasser des messages déjà traités."
+    },
+    {
+      "heading": "Format des messages",
+      "refs": [
+        "source-aac60bc3c2aa8498744dd6cb",
+        "source-c5a162a4e6e7289d509a4916"
+      ],
+      "text": "Le flux est un texte simple, toujours lu selon l'encodage UTF-8, qui représente les caractères sous forme d'octets. Aucun autre encodage ne peut être choisi. Chaque message se compose d'une ou de plusieurs lignes et se termine par une ligne vide.\n\nQuatre champs ont un rôle défini. Le champ « data » porte le contenu du message. Le champ « event » donne un nom au type d'événement, ce qui permet à la page de réserver un traitement à chaque type ; sans ce nom, l'événement prend le type « message ». Le champ « id » attribue un identifiant, utile en cas de coupure. Le champ « retry » fixe le délai de reconnexion, exprimé en millisecondes par un nombre entier ; une valeur qui n'est pas un entier est ignorée. Un même flux peut mêler des messages nommés et d'autres sans nom.\n\nUne ligne qui commence par un deux-points est un commentaire : elle ne déclenche aucun événement. Elle sert notamment à montrer que la connexion reste active lorsque le serveur n'a rien à annoncer.\n\nLe contenu de « data » peut lui-même suivre une structure plus riche. Le guide de MDN, la documentation pour développeurs de Mozilla, donne ainsi l'exemple d'un objet JSON, une notation textuelle de données, qui contient l'heure de l'événement."
+    },
+    {
+      "heading": "Reconnexion et reprise",
+      "refs": [
+        "source-c5a162a4e6e7289d509a4916",
+        "source-c89af16a23a07330530d364b",
+        "source-aac60bc3c2aa8498744dd6cb"
+      ],
+      "text": "Lorsque la connexion se ferme, le navigateur cherche par défaut à la rétablir sans intervention du programme. Selon High Performance Browser Networking, une attente de 2 à 3 secondes est courante dans la plupart des navigateurs, et le serveur peut la modifier. La norme autorise aussi le navigateur à patienter davantage après un échec, afin de ne pas surcharger un serveur déjà en difficulté.\n\nLes identifiants servent à reprendre le fil. Le navigateur retient le dernier reçu et le communique au serveur, lors de la reconnexion, dans un en-tête HTTP nommé « Last-Event-ID ». Le serveur peut ainsi savoir où la réception s'est arrêtée. Ce mécanisme ne garantit pas à lui seul que rien ne soit perdu : le navigateur signale un point de reprise, mais c'est au serveur de renvoyer les messages manquants. Si le serveur n'a attribué aucun identifiant, cet en-tête n'est pas envoyé.\n\nUn serveur qui souhaite mettre fin aux tentatives peut répondre avec le code HTTP 204, qui signifie « pas de contenu ». Le navigateur cesse alors de se reconnecter."
+    },
+    {
+      "heading": "Origine et normalisation",
+      "refs": [
+        "source-e6042b5b070e0fd8a7523df1",
+        "source-80c89df2f86f35b1dbc97fea",
+        "source-aac60bc3c2aa8498744dd6cb",
+        "source-c5a162a4e6e7289d509a4916"
+      ],
+      "text": "Un billet de la société de développement Bocoup, écrit à l'annonce d'Opera 10.70, présente Opera comme le premier navigateur moderne à avoir pris en charge les Server-Sent Events, en 2006. Il juge cette première version, expérimentale, peu commode, car elle exigeait un élément placé dans la structure de la page. Opera 10.70 devait la remplacer par une nouvelle réalisation de l'interface EventSource.\n\nLe W3C, un consortium qui élabore des normes du web, a publié le 23 avril 2009 un premier projet public de spécification consacré à cette technologie. Ce document décrivait déjà l'objet EventSource, le type « text/event-stream » et l'en-tête « Last-Event-ID ». Une de ses remarques mentionnait encore un élément « eventsource ».\n\nLa description de référence figure désormais dans la norme HTML tenue à jour par le WHATWG, un groupe qui fait évoluer ce texte en continu. La comparaison des deux documents montre que certains détails ont changé. En 2009, la fin du flux suffisait à déclencher le dernier événement ; dans la norme actuelle, un message que ne suit aucune ligne vide n'est pas transmis à la page. De même, le projet de 2009 nommait disconnect() la méthode de fermeture, appelée maintenant close().\n\nSelon MDN, la fonction est disponible dans l'ensemble des navigateurs depuis janvier 2020. Cette date concerne une disponibilité générale : plusieurs années la séparent des premières réalisations."
+    },
+    {
+      "heading": "Différences avec WebSocket",
+      "refs": [
+        "source-a537c0fa0c33b553fb4be875",
+        "source-c5a162a4e6e7289d509a4916",
+        "source-c89af16a23a07330530d364b"
+      ],
+      "text": "WebSocket est une autre technique de communication durable entre un navigateur et un serveur. Elle débute par un échange HTTP, puis passe à son propre protocole. Les Server-Sent Events, eux, restent une réponse HTTP qui se prolonge. Pour la réception des messages, le code de la page est presque semblable dans les deux cas.\n\nLa différence principale tient au sens de circulation. Une connexion WebSocket permet au navigateur et au serveur de s'envoyer des messages dans les deux sens, par cette même connexion. Avec les Server-Sent Events, la page ne peut rien envoyer par le flux ouvert. Pour transmettre une commande ou un message, elle doit adresser une autre requête au serveur. Cette séparation convient à un affichage surtout alimenté par le serveur, mais se prête moins bien à une application où les deux côtés s'écrivent sans cesse.\n\nLa nature des données compte aussi. Le format est conçu pour du texte : High Performance Browser Networking estime que la transmission de données binaires, comme celles d'une image, reste possible mais inefficace. L'ouvrage propose d'annoncer par un message qu'un fichier est prêt, puis de laisser la page le télécharger séparément, au prix d'un aller-retour supplémentaire.\n\nUn article de Smashing Magazine raconte le choix des Server-Sent Events, après des essais, pour alimenter les différents blocs d'une page. Son auteur situe la complexité de WebSocket dans l'infrastructure et le code du serveur. Ce retour d'expérience porte sur un projet particulier et ne démontre pas la supériorité générale d'une technique."
+    },
+    {
+      "heading": "Contraintes de déploiement",
+      "refs": [
+        "source-c5a162a4e6e7289d509a4916",
+        "source-a537c0fa0c33b553fb4be875",
+        "source-aac60bc3c2aa8498744dd6cb"
+      ],
+      "text": "Une connexion durable occupe une place parmi celles que le navigateur accepte d'ouvrir. MDN signale que, sans HTTP/2, la limite est de 6 connexions par navigateur et par domaine, tous onglets confondus. Un utilisateur qui ouvre plusieurs pages du même site peut donc l'atteindre. HTTP/2, une version plus récente du protocole, fait passer plusieurs échanges dans une même connexion ; le nombre de flux simultanés y est négocié entre le navigateur et le serveur, avec une valeur par défaut de 100 selon MDN. La norme HTML suggère d'autres remèdes, dont le partage d'un seul objet EventSource entre les pages au moyen d'un programme commun exécuté en arrière-plan.\n\nLes équipements intermédiaires peuvent également gêner la diffusion. Certains serveurs mandataires anciens, qui relaient le trafic, coupent les connexions après un court délai. La norme conseille, pour s'en protéger, d'envoyer une ligne de commentaire toutes les 15 secondes environ. Par ailleurs, une mise en mémoire tampon inadaptée, qui retient le texte avant de le livrer, peut retarder les événements.\n\nCôté serveur, l'article de Smashing Magazine met en garde contre les logiciels qui consacrent un fil d'exécution à chaque client : 1000 connexions mobilisent alors 1000 fils. Il recommande plutôt une boucle d'événements, dans laquelle un seul fil s'occupe de nombreuses connexions.\n\nPour les appareils mobiles, la norme envisage qu'un relais du réseau prenne en charge la connexion à la place du téléphone. Elle y voit un moyen d'économiser la batterie, à condition que le concepteur du navigateur et l'opérateur se coordonnent. Il s'agit d'une possibilité, et non d'un gain assuré pour tout usage."
+    },
+    {
+      "heading": "Exemples d'utilisation",
+      "refs": [
+        "source-79296c1b8f42e9127587e316",
+        "source-339596591e0ad0900b60b64a"
+      ],
+      "text": "EventStreams, un service lié à MediaWiki, le logiciel de Wikipédia, diffuse en continu des données structurées dans ce format. Il donne notamment accès aux modifications récentes des wikis. Sa documentation indique qu'il remplace un service antérieur, RCStream. Elle précise qu'on peut le lire directement par HTTP, mais qu'on emploie plus souvent une bibliothèque cliente EventSource. Le format n'est donc pas réservé aux pages affichées dans un navigateur.\n\nIl a aussi trouvé une place dans les outils d'intelligence artificielle. Le Model Context Protocol (MCP) est un protocole qui relie des agents, c'est-à-dire des programmes fondés sur l'intelligence artificielle, à des services extérieurs. Un billet de l'entreprise Cloudflare explique que ses premières communications à distance utilisaient deux adresses : l'une maintenait un flux SSE pour recevoir les réponses, l'autre recevait les demandes du client. Un nouveau mode de transport, nommé Streamable HTTP, a ensuite réuni ces fonctions à une seule adresse.\n\nCe remplacement n'a pas supprimé les Server-Sent Events du protocole. D'après le même billet, le serveur peut répondre immédiatement ou choisir un flux SSE pour livrer des résultats progressifs. Cloudflare reprochait à l'ancienne organisation d'exiger des connexions longues et de faire perdre des réponses en cas de coupure prématurée. Le billet explique cette durée par la nature même des Server-Sent Events : un canal à sens unique, maintenu ouvert pour que le serveur y envoie ses mises à jour. Cette analyse vient d'une entreprise qui propose elle-même des outils pour ce protocole."
+    }
+  ],
+  "slug": "article-2e9d7a826c57eb3b8392f877",
+  "sources": [
+    {
+      "edition": "web-a24bf1fc1d2be0b8 · 2026-12-28 · d8134a818e6feda0ea6243091e81a9a83539f7aaa9a6e67fa725ebe8cf8c15e0",
+      "id": "source-aac60bc3c2aa8498744dd6cb",
+      "locator": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "policy": {
+        "attribution": "HTML Standard · web-a24bf1fc1d2be0b8 · 2026-12-28 · d8134a818e6feda0ea6243091e81a9a83539f7aaa9a6e67fa725ebe8cf8c15e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTML Standard · web-a24bf1fc1d2be0b8 · 2026-12-28 · d8134a818e6feda0ea6243091e81a9a83539f7aaa9a6e67fa725ebe8cf8c15e0",
+      "url": ""
+    },
+    {
+      "edition": "web-2c5773e367df27ac · 2026-12-28 · 55d36f71bb826a235e94e563976b6adae0e0713eeab2f36b33c197f8a3176ab5",
+      "id": "source-c89af16a23a07330530d364b",
+      "locator": "https://hpbn.co/server-sent-events-sse/",
+      "policy": {
+        "attribution": "Browser APIs and Protocols: Server-Sent Events (SSE) - High Performance Browser Networking (O'Reilly) · web-2c5773e367df27ac · 2026-12-28 · 55d36f71bb826a235e94e563976b6adae0e0713eeab2f36b33c197f8a3176ab5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Browser APIs and Protocols: Server-Sent Events (SSE) - High Performance Browser Networking (O'Reilly) · web-2c5773e367df27ac · 2026-12-28 · 55d36f71bb826a235e94e563976b6adae0e0713eeab2f36b33c197f8a3176ab5",
+      "url": ""
+    },
+    {
+      "edition": "web-7f346ec70cf3f281 · 2026-12-28 · 28d8dc5eaac812f29c93bd8ceb32580266992267efcb7f4e9e4533a7f39d3bbb",
+      "id": "source-c5a162a4e6e7289d509a4916",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "policy": {
+        "attribution": "Using server-sent events - Web APIs | MDN · web-7f346ec70cf3f281 · 2026-12-28 · 28d8dc5eaac812f29c93bd8ceb32580266992267efcb7f4e9e4533a7f39d3bbb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Using server-sent events - Web APIs | MDN · web-7f346ec70cf3f281 · 2026-12-28 · 28d8dc5eaac812f29c93bd8ceb32580266992267efcb7f4e9e4533a7f39d3bbb",
+      "url": ""
+    },
+    {
+      "edition": "web-0df86a24e71a9f52 · 2026-12-28 · 66d7d391a89944f224d2b89dcdcd63702dfef9ab2ffc92f7efd022cdef939dec",
+      "id": "source-e6042b5b070e0fd8a7523df1",
+      "locator": "https://www.bocoup.com/blog/javascript-eventsource-support-updated-in-opera-10-70",
+      "policy": {
+        "attribution": "JavaScript: EventSource Support Updated in Opera 10.70 - Bocoup · web-0df86a24e71a9f52 · 2026-12-28 · 66d7d391a89944f224d2b89dcdcd63702dfef9ab2ffc92f7efd022cdef939dec",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "JavaScript: EventSource Support Updated in Opera 10.70 - Bocoup · web-0df86a24e71a9f52 · 2026-12-28 · 66d7d391a89944f224d2b89dcdcd63702dfef9ab2ffc92f7efd022cdef939dec",
+      "url": ""
+    },
+    {
+      "edition": "web-84941ba02cc1987a · 2026-12-28 · bcd4a258aa92848914518e1fd7e0adefb6869867b70ab0aecc8b7e8fc7b06647",
+      "id": "source-80c89df2f86f35b1dbc97fea",
+      "locator": "https://www.w3.org/TR/2009/WD-eventsource-20090423/",
+      "policy": {
+        "attribution": "Server-Sent Events · web-84941ba02cc1987a · 2026-12-28 · bcd4a258aa92848914518e1fd7e0adefb6869867b70ab0aecc8b7e8fc7b06647",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Server-Sent Events · web-84941ba02cc1987a · 2026-12-28 · bcd4a258aa92848914518e1fd7e0adefb6869867b70ab0aecc8b7e8fc7b06647",
+      "url": ""
+    },
+    {
+      "edition": "web-0606d0cc3f4503fe · 2026-12-28 · 8a3c91bb8e58d95fec208c95b7981ab9325dadc8f1dbd61ccc35e946c2a4b830",
+      "id": "source-a537c0fa0c33b553fb4be875",
+      "locator": "https://www.smashingmagazine.com/2018/02/sse-websockets-data-flow-http2/",
+      "policy": {
+        "attribution": "Using SSE Instead Of WebSockets For Unidirectional Data Flow Over HTTP/2 — Smashing Magazine · web-0606d0cc3f4503fe · 2026-12-28 · 8a3c91bb8e58d95fec208c95b7981ab9325dadc8f1dbd61ccc35e946c2a4b830",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Using SSE Instead Of WebSockets For Unidirectional Data Flow Over HTTP/2 — Smashing Magazine · web-0606d0cc3f4503fe · 2026-12-28 · 8a3c91bb8e58d95fec208c95b7981ab9325dadc8f1dbd61ccc35e946c2a4b830",
+      "url": ""
+    },
+    {
+      "edition": "web-2461117ec39c29c8 · 2026-12-28 · 7f6ac6f73f10871d0516fabebd6bdf6fb30a094501dbb4cc93e4550cee86b92e",
+      "id": "source-79296c1b8f42e9127587e316",
+      "locator": "https://www.mediawiki.org/wiki/EventStreams",
+      "policy": {
+        "attribution": "EventStreams - MediaWiki · web-2461117ec39c29c8 · 2026-12-28 · 7f6ac6f73f10871d0516fabebd6bdf6fb30a094501dbb4cc93e4550cee86b92e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "EventStreams - MediaWiki · web-2461117ec39c29c8 · 2026-12-28 · 7f6ac6f73f10871d0516fabebd6bdf6fb30a094501dbb4cc93e4550cee86b92e",
+      "url": ""
+    },
+    {
+      "edition": "web-8cb90401a4ae1d76 · 2026-12-28 · a0922c6b3119d576cb0e921d0813c36ee8accd9ef01fe6f4ed3ccbadacbc74f0",
+      "id": "source-339596591e0ad0900b60b64a",
+      "locator": "https://blog.cloudflare.com/streamable-http-mcp-servers-python/",
+      "policy": {
+        "attribution": "Bringing streamable HTTP transport and Python language support to MCP servers | Cloudflare Blog · web-8cb90401a4ae1d76 · 2026-12-28 · a0922c6b3119d576cb0e921d0813c36ee8accd9ef01fe6f4ed3ccbadacbc74f0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bringing streamable HTTP transport and Python language support to MCP servers | Cloudflare Blog · web-8cb90401a4ae1d76 · 2026-12-28 · a0922c6b3119d576cb0e921d0813c36ee8accd9ef01fe6f4ed3ccbadacbc74f0",
+      "url": ""
+    }
+  ],
+  "title": "Server-Sent Events",
+  "type": "Article"
+}
