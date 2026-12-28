@@ -1,0 +1,75 @@
+{
+  "texts": {
+    "1a3f8fd7690f8bb992be6a7a76f0f8fa20de0b96dd301e8c53214f32220ab1e5": [
+      [
+        123,
+        126,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "74a55ea90242937651e8dc38ac95e6ced1f44d915feae126218f81e8c72e0e51": [
+      [
+        123,
+        130,
+        "article-d3a759033ee070c66ea95b55"
+      ]
+    ],
+    "5aea1d05f13fa1ec4cc5a8848d9fd2904989cd88603d1d6e8b1fdd38e7ad7cc9": [
+      [
+        1091,
+        1106,
+        "article-30a33ea8f73c50f3c1e7a831"
+      ]
+    ],
+    "73cdbb2c6b79b664025bac0d51155923de6ec352c6e1aca3812ff17fb322427f": [
+      [
+        38,
+        42,
+        "article-eed6d82935c6a9afe5e593e9"
+      ],
+      [
+        1123,
+        1128,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ]
+  },
+  "refused": {
+    "73cdbb2c6b79b664025bac0d51155923de6ec352c6e1aca3812ff17fb322427f": [
+      [
+        559,
+        564,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ],
+      [
+        846,
+        850,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "0a2108fed4dd646f35f32269e3b6c07c7be2c1b2c82687ab430d971193d20a61": [
+      [
+        578,
+        583,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ],
+      [
+        1049,
+        1060,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Progressive Web App",
+    "proper": false,
+    "forms": [
+      "Progressive Web App",
+      "PWA",
+      "progressive web apps",
+      "application web progressive",
+      "applications web progressives",
+      "Progressive Web Application"
+    ]
+  }
+}

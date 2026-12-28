@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Application web, en développement informatique, qui s'exécute dans un navigateur et peut s'installer, fonctionner hors ligne et envoyer des notifications comme une application native.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/navigateurs",
+  "alias": "progressive-web-app",
+  "filename": "article-8b1e642d52c1e5cbd7b9912f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "096de8fe6479de96d182536da7d10b9e5a06d8cdb488b33ed843d42d93358f71",
+    "layout.json": "98de1d5e1a92b55ef03d0d650f9169c36304831ff8bda6da22d413a20704708e",
+    "links.json": "ecc5b5e356bd33c6da3312f61b4ad0b6996ec3ed67e57ba949813cbbe5e608a4",
+    "record.json": "2838dd0518e1514aa72dcb99b4e3d4dd11eb92f52cff2a450331d44238c37c67"
+  }
+}

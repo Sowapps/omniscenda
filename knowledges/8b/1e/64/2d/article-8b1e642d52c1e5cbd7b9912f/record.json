@@ -1,0 +1,232 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8b1e642d52c1e5cbd7b9912f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une progressive web app, ou PWA (« application web progressive »), est une application construite avec les techniques du Web, mais conçue pour offrir une expérience proche de celle d'une application native, c'est-à-dire développée pour un système d'exploitation précis. Elle s'ouvre à une adresse web, comme un site ordinaire. Si le navigateur le permet, elle peut aussi être installée : elle reçoit alors sa propre icône et s'ouvre dans sa propre fenêtre. Selon la façon dont elle est programmée et selon l'appareil, elle peut continuer à fonctionner sans connexion et envoyer des notifications. Le concept a été présenté en 2015 par Alex Russell. Le terme ne désigne ni un langage ni un logiciel particulier, mais une manière de concevoir une application web.",
+  "leadRefs": [
+    "source-a6cf3549878d9afd8ebb0399",
+    "source-156bf0b6797b92ecf5228f3a",
+    "source-a7c2945d2b15807a2ffe35e9"
+  ],
+  "policy": {
+    "attribution": "Progressive Web App",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Entre le site web et l'application native",
+      "refs": [
+        "source-a6cf3549878d9afd8ebb0399",
+        "source-b03696d2aec0bbe092d79629",
+        "source-a7c2945d2b15807a2ffe35e9"
+      ],
+      "text": "Une application native est généralement écrite avec les outils fournis par l'éditeur d'un système, par exemple iOS ou Android, et distribuée le plus souvent par la boutique de cet éditeur. C'est le système d'exploitation qui la fait fonctionner. Une PWA, elle, reste techniquement un site web : même lorsqu'elle s'affiche sans barre d'adresse ni boutons de navigation, un moteur de navigateur travaille en arrière-plan pour l'exécuter.\n\nLe site web.dev, qui présente les techniques du Web aux développeurs, résume l'objectif par trois qualités. L'application doit être capable, c'est-à-dire tirer parti des fonctions modernes des navigateurs. Elle doit être fiable, donc rester utilisable quand le réseau est lent ou absent. Elle doit enfin être installable. Le même site met en avant l'intérêt d'un code unique pour tous les appareils, tout en reconnaissant que certaines fonctions restent hors de portée du Web.\n\nUne PWA est souvent réalisée sous la forme d'une application monopage, dont seules les parties utiles sont mises à jour au fil des actions de l'utilisateur. Ce choix rapproche l'expérience de celle d'une application native, mais il n'a rien d'obligatoire."
+    },
+    {
+      "heading": "Origine du terme et premières années",
+      "refs": [
+        "source-a7c2945d2b15807a2ffe35e9",
+        "source-87cb65ddd6629ba42eb9a7f6",
+        "source-fadf020e23473e77c5f8c5ef"
+      ],
+      "text": "Dans un article du magazine en ligne A List Apart, le spécialiste du Web Aaron Gustafson attribue l'expression « Progressive Web App » à Frances Berriman, qui cherchait à nommer une nouvelle catégorie de sites. Il rappelle qu'Alex Russell, le mari de Frances Berriman, a présenté le concept en 2015 en énumérant dix caractéristiques que ces applications partageaient, ou pouvaient du moins posséder. Aaron Gustafson juge la plupart d'entre elles valables pour tout le Web, et les autres moins universelles. Il y voit une source possible de la confusion qui entourait le terme.\n\nCertains éléments existaient déjà. L'article signale que Microsoft avait introduit un stockage de données côté navigateur dès 1999. Il restait difficile, en revanche, de maîtriser précisément la conservation des fichiers d'un site pour les réutiliser hors connexion.\n\nLe même texte décrit aussi une étape ancienne de l'adoption : beaucoup des premières PWA visaient les mobiles et ne fonctionnaient que sur Android. À la date de sa rédaction, iOS ne prenait pas encore en charge les service workers, les scripts qui rendent possible le fonctionnement hors ligne, et Apple venait seulement d'annoncer son intention de les adopter. Cette situation a changé depuis."
+    },
+    {
+      "heading": "Le manifeste, le service worker et la connexion sécurisée",
+      "refs": [
+        "source-156bf0b6797b92ecf5228f3a",
+        "source-a6cf3549878d9afd8ebb0399",
+        "source-a7c2945d2b15807a2ffe35e9",
+        "source-d80e9c173f05c68e14e8459a",
+        "source-0475558b260fb709367f38cc"
+      ],
+      "text": "Le manifeste est un fichier au format JSON, un format de texte structuré. Il indique au navigateur comment l'application doit se présenter et se comporter sur l'appareil. Pour MDN, la documentation destinée aux développeurs web, une PWA doit être installable et doit donc posséder un manifeste.\n\nLe service worker est un script que le navigateur peut lancer en arrière-plan, séparément des pages affichées. Il peut intercepter les demandes adressées au réseau et y répondre avec des fichiers conservés sur l'appareil, dans une mémoire appelée cache. Il peut aussi être réveillé pour traiter une notification. MDN précise qu'il n'est pas nécessaire à l'installation, même s'il est souvent employé.\n\nLa règle a évolué sur ce point. Selon l'édition 2025 du Web Almanac, une étude annuelle de l'état du Web publiée par HTTP Archive, Chrome, Edge et les navigateurs de la même famille exigeaient autrefois un manifeste, un service worker et une connexion sécurisée avant de proposer l'installation. Ils ne demandent plus que le manifeste et la connexion sécurisée.\n\nCette connexion passe par HTTPS, qui protège les échanges contre une interception ou une modification en chemin, par exemple sur le réseau d'un hôtel. HTTPS est aussi indispensable pour utiliser un service worker. Il ne garantit pas pour autant que l'application elle-même soit honnête ou sans défaut."
+    },
+    {
+      "heading": "Installation et distribution",
+      "refs": [
+        "source-156bf0b6797b92ecf5228f3a",
+        "source-b03696d2aec0bbe092d79629",
+        "source-fadf020e23473e77c5f8c5ef",
+        "source-a6cf3549878d9afd8ebb0399"
+      ],
+      "text": "Lorsqu'une PWA remplit les conditions d'un navigateur compatible, celui-ci peut proposer de l'installer. Le site peut aussi afficher son propre bouton d'installation. L'application se lance ensuite depuis l'écran d'accueil, le dock ou la barre des tâches, et apparaît parmi les autres applications ouvertes. La prise en charge varie toutefois selon le navigateur et la plateforme.\n\nSur iPhone et iPad, l'utilisateur ajoute l'application à l'écran d'accueil. D'après WebKit, le projet qui développe le moteur de Safari, un site dont le manifeste demande un affichage autonome ou en plein écran s'ouvre alors comme une application, et non dans un onglet. À partir de la version 16.4 d'iOS et d'iPadOS, des navigateurs autres que Safari peuvent eux aussi proposer cet ajout.\n\nLe passage par une boutique d'applications n'est pas obligatoire, mais il reste possible. Des outils préparent une PWA pour le Google Play Store, le Microsoft Store ou l'App Store d'iOS, chaque boutique ayant sa propre procédure.\n\nMDN juge l'amélioration progressive particulièrement importante pour les PWA. Selon ce principe, l'application doit rester utilisable sur des appareils très divers et offrir davantage là où le navigateur le permet. Une personne dont le navigateur ne sait pas installer la PWA peut ainsi s'en servir comme d'un site normal."
+    },
+    {
+      "heading": "Usage hors ligne et notifications",
+      "refs": [
+        "source-b03696d2aec0bbe092d79629",
+        "source-a7c2945d2b15807a2ffe35e9",
+        "source-d80e9c173f05c68e14e8459a",
+        "source-a6cf3549878d9afd8ebb0399",
+        "source-fadf020e23473e77c5f8c5ef"
+      ],
+      "text": "Le fonctionnement hors ligne n'est pas automatique. Le développeur choisit ce qui est conservé sur l'appareil : seulement l'interface, les derniers contenus consultés ou les articles que le lecteur demande à garder. Ce qui n'a pas été enregistré et doit venir du serveur reste inaccessible sans réseau. L'application devrait alors signaler le problème plutôt que d'échouer en silence. Certains navigateurs peuvent afficher une page hors ligne par défaut lorsque l'application n'a rien prévu.\n\nLa synchronisation en arrière-plan complète ce mécanisme. Un message rédigé sans connexion peut être envoyé dès que le réseau revient. Tous les appareils ne la prennent pas en charge. Dans ce cas, l'application doit prévenir l'utilisateur que l'envoi a échoué.\n\nLes notifications permettent à un service de joindre l'utilisateur même quand il n'est pas en train de consulter l'application. Sur iPhone et iPad, WebKit a annoncé leur arrivée avec la version 16.4 du système, pour les applications web placées sur l'écran d'accueil. L'autorisation ne peut y être demandée qu'à la suite d'un geste de l'utilisateur, par exemple un appui sur un bouton d'abonnement. Elle se règle ensuite application par application."
+    },
+    {
+      "heading": "Diffusion mesurée sur le Web",
+      "refs": [
+        "source-d80e9c173f05c68e14e8459a",
+        "source-156bf0b6797b92ecf5228f3a"
+      ],
+      "text": "Le Web Almanac de 2025 estime que les grands navigateurs, à savoir Edge, Chrome, Firefox et Safari, prennent tous en charge les applications web, à des degrés divers. Parmi les sites qu'il a analysés, environ un cinquième utilisent un service worker et environ un dixième un manifeste. Près d'un quart possèdent au moins l'un des deux.\n\nLes service workers sont plus fréquents sur les pages les plus visitées. Parmi les 1 000 premières, 30,3 % en utilisent un dans la version pour ordinateur et 28,9 % dans la version mobile. Pour l'ensemble, la part relevée est passée d'environ 1,7 % dans l'édition de 2022 à 19,2 % en 2025.\n\nCes chiffres ne donnent pas le nombre de PWA. Un site peut employer un service worker sans être installable, et un manifeste lisible n'est pas forcément complet. Ils ne disent pas non plus combien de personnes installent ces applications. Les fonctions les plus avancées restent d'ailleurs minoritaires : parmi les sites dotés d'un service worker, environ 7 % recourent au mécanisme des notifications envoyées par un serveur et 2 % à la synchronisation en arrière-plan."
+    },
+    {
+      "heading": "Risques pour la sécurité et consommation d'énergie",
+      "refs": [
+        "source-0475558b260fb709367f38cc",
+        "source-6477a02ca6b8c2610711b52b"
+      ],
+      "text": "Les fonctions qui rapprochent une PWA d'une application native créent aussi des risques. Le laboratoire de sécurité du Web du KAIST, un institut de recherche sud-coréen, présente ses travaux comme la première étude systématique du sujet. D'après le résumé qu'il en publie, les chercheurs ont trouvé des failles dans de grands navigateurs et des défauts de conception dans des services tiers de notifications, qui aggravent le risque d'hameçonnage, c'est-à-dire de tromperie destinée à soutirer des informations. Ils décrivent aussi une attaque qui exploite le cache pour deviner quelles PWA une personne a visitées, et une autre qui détourne un service worker pour produire de la cryptomonnaie. Ils proposent des parades. Ces résultats décrivent des attaques possibles au moment de l'étude. Ils ne mesurent pas leur fréquence et ne montrent pas que ces failles existent encore.\n\nLe bilan énergétique dépend de la programmation. Sur un blog de Microsoft, David Rousset, présenté comme responsable d'un projet qui aide à transformer des applications web en PWA, rapporte avoir économisé, dans un cas extrême, 12 % d'énergie au niveau du réseau grâce à un service worker conçu pour limiter les requêtes. Il ajoute, en s'appuyant sur une étude distincte qui n'a pas été consultée ici, que conserver simplement toutes les pages telles quelles n'apporte aucun gain. Le chiffre de 12 % vient, lui, de ses propres essais. Il ne permet pas de conclure qu'une PWA consomme moins qu'une application native."
+    }
+  ],
+  "slug": "article-8b1e642d52c1e5cbd7b9912f",
+  "sources": [
+    {
+      "edition": "web-afa8beb72d12320d · 2026-12-28 · 0ede39a1ce35860e156446325c12f16bf6ebfcc35a42c671022f399482c2aaee",
+      "id": "source-a6cf3549878d9afd8ebb0399",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/What_is_a_progressive_web_app",
+      "policy": {
+        "attribution": "What is a progressive web app? - Progressive web apps | MDN · web-afa8beb72d12320d · 2026-12-28 · 0ede39a1ce35860e156446325c12f16bf6ebfcc35a42c671022f399482c2aaee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is a progressive web app? - Progressive web apps | MDN · web-afa8beb72d12320d · 2026-12-28 · 0ede39a1ce35860e156446325c12f16bf6ebfcc35a42c671022f399482c2aaee",
+      "url": ""
+    },
+    {
+      "edition": "web-aee522113b2b40bd · 2026-12-28 · 9fa64de509d52159666ffc9d70bb9a353cf6e9442778826d7dddf2eee0e12cb3",
+      "id": "source-156bf0b6797b92ecf5228f3a",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable",
+      "policy": {
+        "attribution": "Making PWAs installable - Progressive web apps | MDN · web-aee522113b2b40bd · 2026-12-28 · 9fa64de509d52159666ffc9d70bb9a353cf6e9442778826d7dddf2eee0e12cb3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Making PWAs installable - Progressive web apps | MDN · web-aee522113b2b40bd · 2026-12-28 · 9fa64de509d52159666ffc9d70bb9a353cf6e9442778826d7dddf2eee0e12cb3",
+      "url": ""
+    },
+    {
+      "edition": "web-afbeed649e1cdaa6 · 2026-12-28 · bde15e8aca36f75f5a0c07a94870d134b203f1ec8076ae380d7ddd0cdc4c79fe",
+      "id": "source-a7c2945d2b15807a2ffe35e9",
+      "locator": "https://alistapart.com/article/yes-that-web-project-should-be-a-pwa/",
+      "policy": {
+        "attribution": "Yes, That Web Project Should Be a PWA – A List Apart · web-afbeed649e1cdaa6 · 2026-12-28 · bde15e8aca36f75f5a0c07a94870d134b203f1ec8076ae380d7ddd0cdc4c79fe",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Yes, That Web Project Should Be a PWA – A List Apart · web-afbeed649e1cdaa6 · 2026-12-28 · bde15e8aca36f75f5a0c07a94870d134b203f1ec8076ae380d7ddd0cdc4c79fe",
+      "url": ""
+    },
+    {
+      "edition": "web-f2549c759ba07de4 · 2026-12-28 · b14a7d104b99191412a05cce0c905f98a4c05f5a379311c2fac39b01ec1e6bc8",
+      "id": "source-b03696d2aec0bbe092d79629",
+      "locator": "https://web.dev/articles/what-are-pwas",
+      "policy": {
+        "attribution": "What are Progressive Web Apps? | web.dev · web-f2549c759ba07de4 · 2026-12-28 · b14a7d104b99191412a05cce0c905f98a4c05f5a379311c2fac39b01ec1e6bc8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What are Progressive Web Apps? | web.dev · web-f2549c759ba07de4 · 2026-12-28 · b14a7d104b99191412a05cce0c905f98a4c05f5a379311c2fac39b01ec1e6bc8",
+      "url": ""
+    },
+    {
+      "edition": "web-d336a0347deff473 · 2026-12-28 · c799792ddc3cf7aed9e77730d67819d52f47bcd52adf709d4925e2aeeabd3dda",
+      "id": "source-87cb65ddd6629ba42eb9a7f6",
+      "locator": "https://alistapart.com/author/agustafson/",
+      "policy": {
+        "attribution": "Aaron Gustafson – A List Apart · web-d336a0347deff473 · 2026-12-28 · c799792ddc3cf7aed9e77730d67819d52f47bcd52adf709d4925e2aeeabd3dda",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aaron Gustafson – A List Apart · web-d336a0347deff473 · 2026-12-28 · c799792ddc3cf7aed9e77730d67819d52f47bcd52adf709d4925e2aeeabd3dda",
+      "url": ""
+    },
+    {
+      "edition": "web-5633798244b1edf6 · 2026-12-28 · 1c4499a5fce718ac54de5f9e927c814f6b7596f26cebb4a40f557d9d47e225f9",
+      "id": "source-fadf020e23473e77c5f8c5ef",
+      "locator": "https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/",
+      "policy": {
+        "attribution": "Web Push for Web Apps on iOS and iPadOS | WebKit · web-5633798244b1edf6 · 2026-12-28 · 1c4499a5fce718ac54de5f9e927c814f6b7596f26cebb4a40f557d9d47e225f9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Web Push for Web Apps on iOS and iPadOS | WebKit · web-5633798244b1edf6 · 2026-12-28 · 1c4499a5fce718ac54de5f9e927c814f6b7596f26cebb4a40f557d9d47e225f9",
+      "url": ""
+    },
+    {
+      "edition": "web-9a6013500a0ca1f5 · 2026-12-28 · 673448a0a1d26fc9ceb2dc5a8718a09a8d3f3a9a268cd968712902d83d07fffb",
+      "id": "source-d80e9c173f05c68e14e8459a",
+      "locator": "https://almanac.httparchive.org/en/2025/pwa",
+      "policy": {
+        "attribution": "PWA | 2025 | The Web Almanac by HTTP Archive · web-9a6013500a0ca1f5 · 2026-12-28 · 673448a0a1d26fc9ceb2dc5a8718a09a8d3f3a9a268cd968712902d83d07fffb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PWA | 2025 | The Web Almanac by HTTP Archive · web-9a6013500a0ca1f5 · 2026-12-28 · 673448a0a1d26fc9ceb2dc5a8718a09a8d3f3a9a268cd968712902d83d07fffb",
+      "url": ""
+    },
+    {
+      "edition": "web-db3debcf4f75f4bb · 2026-12-28 · b691aa3d30e755c4c426801c7d9ab9a322faa2b692a5c1a32936fa02015d1fee",
+      "id": "source-0475558b260fb709367f38cc",
+      "locator": "https://wsp-lab.github.io/progressive-webapps/",
+      "policy": {
+        "attribution": "Pride and Prejudice in Progressive Web Apps – KAIST WSP Lab – KAIST Web Security & Privacy Lab · web-db3debcf4f75f4bb · 2026-12-28 · b691aa3d30e755c4c426801c7d9ab9a322faa2b692a5c1a32936fa02015d1fee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pride and Prejudice in Progressive Web Apps – KAIST WSP Lab – KAIST Web Security & Privacy Lab · web-db3debcf4f75f4bb · 2026-12-28 · b691aa3d30e755c4c426801c7d9ab9a322faa2b692a5c1a32936fa02015d1fee",
+      "url": ""
+    },
+    {
+      "edition": "web-e3034dfef520512a · 2026-12-28 · 2c54b05dd448fe159d62b02c3db149946e8db3f303c08f54d2085e980e83f202",
+      "id": "source-6477a02ca6b8c2610711b52b",
+      "locator": "https://devblogs.microsoft.com/sustainable-software/green-energy-efficient-progressive-web-apps/",
+      "policy": {
+        "attribution": "Green Energy Efficient Progressive Web Apps - Sustainable Software · web-e3034dfef520512a · 2026-12-28 · 2c54b05dd448fe159d62b02c3db149946e8db3f303c08f54d2085e980e83f202",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Green Energy Efficient Progressive Web Apps - Sustainable Software · web-e3034dfef520512a · 2026-12-28 · 2c54b05dd448fe159d62b02c3db149946e8db3f303c08f54d2085e980e83f202",
+      "url": ""
+    }
+  ],
+  "title": "Progressive Web App",
+  "type": "Article"
+}
