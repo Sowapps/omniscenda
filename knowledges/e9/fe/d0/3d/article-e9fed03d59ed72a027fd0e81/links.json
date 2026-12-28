@@ -1,6 +1,22 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "d8ad994deb09872e1ce7efee392d34d679e0f83d56ca47a166f1b8a7c8b2b736": [
+      [
+        270,
+        304,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "76bcf0f633bc0307998f534fdc99745426f64bcedeb59a2d070369b7c025a5ae": [
+      [
+        916,
+        923,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
   "names": {
     "title": "Régime DASH",
     "proper": false,
