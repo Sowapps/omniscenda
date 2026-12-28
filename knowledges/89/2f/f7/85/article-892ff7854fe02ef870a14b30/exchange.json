@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Organisation internationale à but non lucratif, fondée en 1992, qui promeut le développement, l'ouverture et la normalisation du réseau informatique Internet.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/organismes",
+  "alias": "internet-society",
+  "filename": "article-892ff7854fe02ef870a14b30.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c67606ed779d6e7e3338730f4d1ee3e656b9e3108f05aeb02d666b0979c24507",
+    "layout.json": "b98a5747d1a4cd874e202b987dedccaf40f0739a9d3d553d679856fa95b37aba",
+    "links.json": "7d1b16e7d00987522ce3c9922089bf359ed62ee3a79d42a07e58ebe9e2fb3f72",
+    "record.json": "6754f6d82c92141292c6fe34705738134b1879b9e51dda47ead13c61006a011a"
+  }
+}
