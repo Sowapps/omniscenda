@@ -1,0 +1,160 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-e778313615a2298050223c85",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'ophtalmologie est la spécialité médicale et chirurgicale consacrée à l'œil, à ses annexes, comme les paupières et les voies lacrymales, et à la vision. Elle étudie, diagnostique et traite des affections très diverses : défauts optiques corrigés par des lunettes, opacification du cristallin, maladies de la rétine ou du nerf optique, mais aussi irritations et inflammations de la surface de l'œil. Son enjeu de santé publique est considérable. Une étude publiée en 2020 dans The Lancet Global Health estime à 33,6 millions le nombre de personnes aveugles âgées de 50 ans et plus dans le monde cette année-là, dont environ 45 % à cause de la cataracte. Discipline ancienne par ses gestes, elle s'est constituée en domaine distinct au début du XIXe siècle, puis a été transformée par l'ophtalmoscope, instrument qui permet d'observer l'intérieur de l'œil.",
+  "leadRefs": [
+    "source-650da5e18271b20a6f04a659",
+    "source-f78e9c486508223254abf6e4",
+    "source-6808541159a32b42608fbe99",
+    "source-c536d768c3b3e68fec1f6666"
+  ],
+  "policy": {
+    "attribution": "Ophtalmologie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un champ plus large que la perte de vue",
+      "refs": [
+        "source-f78e9c486508223254abf6e4",
+        "source-c536d768c3b3e68fec1f6666"
+      ],
+      "text": "Les stratégies de soins oculaires visent d'abord les affections capables d'altérer la vue. L'Organisation mondiale de la santé (OMS) cite parmi elles la cataracte, perte de transparence du cristallin, la lentille naturelle de l'œil, et les défauts de réfraction, qui empêchent l'image de se former nettement sur la rétine. La presbytie, difficulté à voir de près liée à l'âge, est selon elle la principale cause de déficience visuelle de près.\n\nD'autres maladies touchent des structures plus profondes. Le glaucome atteint le nerf optique, qui relie l'œil au cerveau. La dégénérescence maculaire liée à l'âge altère la macula, zone centrale de la rétine utile à la vision fine. La rétinopathie diabétique est une atteinte de la rétine due au diabète. L'ophtalmologie rencontre ainsi des maladies générales, dont certaines laissent des signes visibles au fond de l'œil.\n\nLa spécialité ne se limite pourtant pas à la prévention de la cécité. L'OMS souligne que la sécheresse oculaire et la conjonctivite, inflammation de la membrane qui recouvre le blanc de l'œil, ne provoquent généralement pas de déficience visuelle, mais comptent souvent parmi les premiers motifs de recours aux services de soins oculaires. Avec la blépharite, inflammation des paupières, elles peuvent causer gêne et douleur.\n\nLes maladies varient aussi avec l'âge et le lieu. Chez l'enfant, l'OMS indique que la cataracte congénitale, présente dès la naissance, est une cause majeure de déficience visuelle dans les pays à faible revenu. Dans les pays à revenu intermédiaire, il s'agit plus souvent de la rétinopathie du prématuré, une maladie de la rétine de l'enfant né trop tôt."
+    },
+    {
+      "heading": "Des premiers gestes à une discipline autonome",
+      "refs": [
+        "source-c536d768c3b3e68fec1f6666"
+      ],
+      "text": "Le soin des yeux est bien plus ancien que la spécialité. L'histoire publiée par EyeWiki, l'encyclopédie en ligne de l'Académie américaine d'ophtalmologie, rappelle que le papyrus Ebers, manuscrit médical de l'Égypte ancienne, consacre neuf pages aux affections oculaires et y associe formules magiques et remèdes populaires. En Inde, l'Uttara Tantra, partie d'un traité sanskrit, la Sushruta Samhita, décrit 76 maladies des yeux, dont 51 relevant de la chirurgie. On y trouve l'abaissement de la cataracte : une aiguille écarte le cristallin opaque du champ de vision, sans le retirer de l'œil.\n\nPendant des siècles, la cataracte fut prise pour une opacité située devant le cristallin. Vers 1600, Fabricius ab Aquapendente montra la position réelle de cette lentille, mais l'idée ne gagna du terrain qu'au XVIIIe siècle, notamment grâce au Français Antoine Maître-Jan. Selon la même histoire, Charles Saint-Yves réalisa en 1707 la première extraction complète d'une cataracte dans le monde occidental, après le déplacement accidentel d'un cristallin. Jacques Daviel perfectionna ensuite la technique et contribua beaucoup à la répandre.\n\nLa discipline s'organisa au début du XIXe siècle. Un hôpital consacré aux yeux, l'actuel Moorfields Eye Hospital, ouvrit à Londres en 1805. À Vienne, Georg Joseph Beer fonda en 1812 ce qu'EyeWiki présente comme le premier service universitaire d'ophtalmologie. En 1851, l'Allemand Hermann von Helmholtz inventa l'ophtalmoscope direct. Les médecins purent alors examiner l'intérieur de l'œil et relier certaines lésions à des maladies générales. Albrecht von Graefe décrivit en 1855 l'excavation de la papille, c'est-à-dire le creusement de la tête du nerf optique dans le glaucome, puis en 1857 un traitement chirurgical de cette maladie par iridectomie, l'ablation d'un fragment de l'iris."
+    },
+    {
+      "heading": "Les causes de cécité dans le monde",
+      "refs": [
+        "source-6808541159a32b42608fbe99",
+        "source-f78e9c486508223254abf6e4"
+      ],
+      "text": "L'étude publiée en 2020 dans The Lancet Global Health porte sur les personnes de 50 ans et plus. Elle attribue à la cataracte 15,2 millions de cas de cécité en 2020. Viennent ensuite le glaucome (3,6 millions), les défauts de réfraction insuffisamment corrigés (2,3 millions), la dégénérescence maculaire liée à l'âge (1,8 million) et la rétinopathie diabétique (0,86 million).\n\nL'ordre change pour les déficiences visuelles modérées à sévères, moins graves que la cécité. Les défauts de réfraction mal corrigés passent en tête, avec 86,1 millions de cas, devant la cataracte, avec 78,8 millions. Ces nombres sont des estimations issues d'un modèle nourri par 376 sources, et chacun s'accompagne d'une marge d'incertitude.\n\nL'évolution se lit à deux niveaux. À structure d'âge comparable, la fréquence des atteintes a reculé en trois décennies pour toutes les causes étudiées, sauf la rétinopathie diabétique. Le nombre de personnes aveugles a pourtant augmenté pour chacune de ces causes. Les auteurs y voient le signe que les services de soins ont progressé sans suivre la croissance et le vieillissement de la population.\n\nLes écarts géographiques sont marqués. L'OMS estime que la déficience visuelle de loin est quatre fois plus fréquente dans les régions à revenu faible ou intermédiaire que dans les régions à revenu élevé. La part due à la cataracte non opérée y est aussi plus grande, tandis que le glaucome et la dégénérescence maculaire sont plus courants dans les pays à revenu élevé. L'organisation relie ces différences à l'offre de soins, à leur coût et à l'information du public."
+    },
+    {
+      "heading": "Observer l'œil et apprécier la gravité",
+      "refs": [
+        "source-c536d768c3b3e68fec1f6666",
+        "source-7d71b0190b99c732ab0557de"
+      ],
+      "text": "L'examen de l'œil a ceci de particulier qu'il donne une vue directe sur des tissus internes. L'ophtalmoscope en est l'outil historique. Une version binoculaire indirecte, qui s'utilise avec les deux yeux, fut inventée en 1945 par Charles Schepens. La photographie du fond d'œil conserve une image de la rétine. La tomographie par cohérence optique, ou OCT, fournit des images en coupe, notamment de la macula.\n\nLa rétinopathie diabétique montre comment ces images servent à classer une maladie. Un essai américain publié en 2018 dans npj Digital Medicine a utilisé des photographies du fond d'œil, une OCT et l'échelle ETDRS, un classement qui gradue les lésions de la rétine. Il recherchait aussi l'œdème maculaire diabétique, un gonflement de la macula.\n\nLe degré d'atteinte oriente la surveillance. Cet essai rapporte les recommandations de l'Académie américaine d'ophtalmologie, dans leur révision de 2017, pour les personnes diabétiques. Elles prévoyaient un suivi annuel en l'absence de rétinopathie ou en cas de forme légère, sans œdème maculaire. Le suivi était plus fréquent pour une forme modérée sans œdème. Une atteinte plus que modérée, ou la présence d'un œdème, appelait une évaluation immédiate. Ces repères sont ceux d'une société savante américaine à une date donnée et peuvent différer ailleurs.\n\nD'autres examens, comme la mesure de l'acuité visuelle, du champ visuel ou de la pression de l'œil, font partie de la pratique. Leur choix et leur fréquence relèvent de recommandations professionnelles que cet article ne détaille pas."
+    },
+    {
+      "heading": "Corriger, opérer, préserver, réadapter",
+      "refs": [
+        "source-f78e9c486508223254abf6e4",
+        "source-6808541159a32b42608fbe99"
+      ],
+      "text": "Les soins poursuivent des buts différents selon la maladie. Corriger un défaut de réfraction par des lunettes ou opérer une cataracte peut améliorer la vue. L'OMS range ces deux interventions parmi les plus rentables de toute la médecine, au regard de leur coût et de leurs effets.\n\nPour d'autres affections, il s'agit surtout d'éviter une perte définitive. L'OMS juge la détection précoce et le traitement au bon moment essentiels dans la rétinopathie diabétique, par exemple. L'étude du Lancet Global Health de 2020 estime que la grande majorité des atteintes visuelles dues à la cataracte, aux défauts de réfraction, à la rétinopathie diabétique et au glaucome pourraient être évitées ainsi. Elle précise toutefois que le glaucome, la dégénérescence maculaire et la rétinopathie diabétique ne sont pas faciles à traiter. Les traitements de ces maladies et leurs conditions d'emploi sont fixés par des recommandations professionnelles que cet article ne détaille pas.\n\nDans la sécheresse oculaire, la conjonctivite ou la blépharite, le traitement cherche à soulager les symptômes et à empêcher l'évolution vers des formes plus sévères.\n\nQuand la perte de vision est irréversible, la réadaptation visuelle aide la personne à tirer le meilleur parti de ses capacités, à préserver sa qualité de vie et à participer à la vie sociale. L'OMS la considère comme une composante essentielle des soins oculaires.\n\nL'accès reste très inégal. Dans une fiche qui s'appuie sur des travaux allant jusqu'en 2025, l'OMS indique que deux personnes sur trois ayant besoin de lunettes dans les pays à faible revenu n'y ont pas accès. À l'échelle mondiale, une personne sur deux ayant besoin d'une opération de la cataracte ne peut pas en bénéficier."
+    },
+    {
+      "heading": "La formation des spécialistes en France",
+      "refs": [
+        "source-650da5e18271b20a6f04a659"
+      ],
+      "text": "En France, l'ophtalmologie s'apprend au cours d'un diplôme d'études spécialisées, ou DES, préparé par les futurs médecins spécialistes. La présentation qu'en donne l'Université Paris Cité, sans date indiquée, fixe sa durée à 12 semestres, dont au moins 10 dans la spécialité. Au moins 6 semestres se déroulent dans un lieu de stage avec encadrement universitaire et au moins 3 dans un lieu qui en est dépourvu.\n\nLe programme reflète la double nature, médicale et chirurgicale, du métier. Il propose une option de chirurgie ophtalmopédiatrique et strabologique, c'est-à-dire consacrée à l'enfant et au strabisme, le défaut d'alignement des yeux. L'étudiant peut aussi se porter candidat à une formation transversale en chirurgie orbito-palpébro-lacrymale. Celle-ci concerne l'orbite, cavité osseuse qui abrite l'œil, les paupières et l'appareil des larmes. Cette organisation est propre à la France et ne permet pas de conclure sur la formation dans d'autres pays."
+    },
+    {
+      "heading": "Le dépistage par intelligence artificielle",
+      "refs": [
+        "source-7d71b0190b99c732ab0557de"
+      ],
+      "text": "L'image occupe une place importante dans l'étude de la rétine, ce qui se prête à l'analyse automatique. L'essai publié en 2018 dans npj Digital Medicine a évalué un système autonome, qui rend son résultat sans relecture par un spécialiste. Il a recruté 900 personnes diabétiques sans antécédent connu de rétinopathie, dans des cabinets de soins primaires. Les réponses de la machine ont été comparées à celles d'un centre de lecture spécialisé.\n\nChez les 819 participants dont les données étaient analysables, la sensibilité, capacité à repérer les personnes atteintes d'une forme plus que légère, a été estimée à 87,2 %. La spécificité, capacité à écarter celles qui ne le sont pas, a été estimée à 90,7 %. Concrètement, le système a reconnu 173 des 198 participants atteints à ce degré. Il en a donc manqué certains et a aussi signalé à tort des personnes qui n'avaient pas cette forme.\n\nAu vu de ces résultats, l'agence américaine du médicament, la FDA, a autorisé ce système. Selon les auteurs, c'était le premier outil de diagnostic autonome par intelligence artificielle qu'elle autorisait, toutes disciplines médicales confondues.\n\nSon rôle est limité : il repère les personnes à adresser à un professionnel de la vue pour une évaluation plus poussée. L'essai mesure la justesse du dépistage d'une seule maladie. Ces résultats ne démontrent pas, à eux seuls, une baisse du nombre de cécités, et ne valent pas pour les autres maladies de l'œil."
+    }
+  ],
+  "slug": "article-e778313615a2298050223c85",
+  "sources": [
+    {
+      "edition": "web-bce0d0b1dabe9b30 · 2026-12-28 · ffd5542fcc3356bb64a2f4a741e61d67eb7c82a53b55cba7243f5579bc4e860d",
+      "id": "source-650da5e18271b20a6f04a659",
+      "locator": "https://odf.u-paris.fr/fr/offre-de-formation/diplome-d-etudes-specialisees-d-e-s-DES/sciences-technologies-sante-STS/diplomes-d-etudes-specialisees-d-e-s-de-la-discipline-chirurgicale-KCUBOWHX/des-ophtalmologie-KCUBZUF7.html",
+      "policy": {
+        "attribution": "DES Ophtalmologie - Paris Cité · web-bce0d0b1dabe9b30 · 2026-12-28 · ffd5542fcc3356bb64a2f4a741e61d67eb7c82a53b55cba7243f5579bc4e860d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "DES Ophtalmologie - Paris Cité · web-bce0d0b1dabe9b30 · 2026-12-28 · ffd5542fcc3356bb64a2f4a741e61d67eb7c82a53b55cba7243f5579bc4e860d",
+      "url": ""
+    },
+    {
+      "edition": "web-ac4fbc41c13f0718 · 2026-12-28 · dc1991a2432b944ff8fd22a3d3876a9b69877b53d72d35f19eea65ac0593327a",
+      "id": "source-f78e9c486508223254abf6e4",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment",
+      "policy": {
+        "attribution": "Blindness and vision impairment · web-ac4fbc41c13f0718 · 2026-12-28 · dc1991a2432b944ff8fd22a3d3876a9b69877b53d72d35f19eea65ac0593327a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Blindness and vision impairment · web-ac4fbc41c13f0718 · 2026-12-28 · dc1991a2432b944ff8fd22a3d3876a9b69877b53d72d35f19eea65ac0593327a",
+      "url": ""
+    },
+    {
+      "edition": "PMC7820391 · 2026-12-28 · 5daac1010786c0b053525b3ff48446a9186ed6b01ffc86553c28f57605a34592",
+      "id": "source-6808541159a32b42608fbe99",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7820391.1/PMC7820391.1.xml",
+      "policy": {
+        "attribution": "Causes of blindness and vision impairment in 2020 and trends over 30 years, and prevalence of avoidable blindness in relation to VISION 2020: the Right to Sight: an analysis for the Global Burden of Disease Study · PMC7820391 · 2026-12-28 · 5daac1010786c0b053525b3ff48446a9186ed6b01ffc86553c28f57605a34592",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Causes of blindness and vision impairment in 2020 and trends over 30 years, and prevalence of avoidable blindness in relation to VISION 2020: the Right to Sight: an analysis for the Global Burden of Disease Study · PMC7820391 · 2026-12-28 · 5daac1010786c0b053525b3ff48446a9186ed6b01ffc86553c28f57605a34592",
+      "url": ""
+    },
+    {
+      "edition": "web-6b200153979e1d1b · 2026-12-28 · 505d47ac06f34ccbfc5e2ac321d9bda271def3577d674a2d007136b6243fe98d",
+      "id": "source-c536d768c3b3e68fec1f6666",
+      "locator": "https://eyewiki.aao.org/History_of_Ophthalmology",
+      "policy": {
+        "attribution": "History of Ophthalmology - EyeWiki · web-6b200153979e1d1b · 2026-12-28 · 505d47ac06f34ccbfc5e2ac321d9bda271def3577d674a2d007136b6243fe98d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Ophthalmology - EyeWiki · web-6b200153979e1d1b · 2026-12-28 · 505d47ac06f34ccbfc5e2ac321d9bda271def3577d674a2d007136b6243fe98d",
+      "url": ""
+    },
+    {
+      "edition": "PMC6550188 · 2026-12-28 · e84199ca6a28fd69dabac76fa3b3728c7f4caac5a9040d7b11ab32022b89e40f",
+      "id": "source-7d71b0190b99c732ab0557de",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6550188.1/PMC6550188.1.xml",
+      "policy": {
+        "attribution": "Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic retinopathy in primary care offices · PMC6550188 · 2026-12-28 · e84199ca6a28fd69dabac76fa3b3728c7f4caac5a9040d7b11ab32022b89e40f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic retinopathy in primary care offices · PMC6550188 · 2026-12-28 · e84199ca6a28fd69dabac76fa3b3728c7f4caac5a9040d7b11ab32022b89e40f",
+      "url": ""
+    }
+  ],
+  "title": "Ophtalmologie",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Spécialité médicale et chirurgicale consacrée à l'étude, au diagnostic et au traitement des maladies de l'œil, de ses annexes et de la vision.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/disciplines",
+  "alias": "ophtalmologie",
+  "filename": "article-e778313615a2298050223c85.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "81640997ac639d81df8f2800240c9ee625de282a5e305888bc70115b62db36c7",
+    "layout.json": "6165f0a533a13bfbd11bc653a6517d50f3a9304c64ea6f0730890e065e816928",
+    "links.json": "a4cdc7c9fea27b95fd78ea16681767bc619d0051c44537fe6d2f799587eca273",
+    "record.json": "ba3c3003670046488b6fee8511cadc89a55f3d7a797f112a71e137c4264dc0ff"
+  }
+}
