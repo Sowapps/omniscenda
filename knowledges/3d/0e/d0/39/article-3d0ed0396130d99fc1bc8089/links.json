@@ -1,9 +1,68 @@
 {
-  "texts": {},
+  "texts": {
+    "438ca9d6e5bc8c998262143492caf1205384c459c279db5e67f97eab644133a5": [
+      [
+        83,
+        92,
+        "article-f2a61374096be85527d0fec4"
+      ],
+      [
+        285,
+        289,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ],
+      [
+        686,
+        697,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        1219,
+        1229,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        1245,
+        1251,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "4fb8e712a24d7c15287189a09674893fcc269fc1e65db33d038ac7112580500f": [
+      [
+        52,
+        59,
+        "article-d3a759033ee070c66ea95b55"
+      ]
+    ],
+    "5c8968fa9ccde1530ab7ffbd4986bb0b745c3fc377d6e7dcb233858ddd455c7f": [
+      [
+        1328,
+        1341,
+        "article-c6d5d219983cf7334873ed74"
+      ]
+    ],
+    "63c108bd94d97ff641d6b77d3c908333f25c842a802b4308f5ccc12a4903db84": [
+      [
+        95,
+        98,
+        "article-03f2d8ff5f353dcf8eb52c92"
+      ],
+      [
+        1691,
+        1716,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Analyse statique",
+    "proper": false,
     "forms": [
+      "Analyse statique",
+      "Analyses statiques",
+      "Analyse statique de programmes",
+      "Analyse statique de code",
       "analyse statique de programmes",
       "analyse statique de code",
       "analyse statique du code"
