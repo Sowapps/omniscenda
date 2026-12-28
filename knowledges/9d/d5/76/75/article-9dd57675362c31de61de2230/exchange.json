@@ -3,8 +3,8 @@
   "meaning": "Le tiramisu est un dessert italien sans cuisson, en cuisine, composé de mascarpone, d’œufs, de sucre, de biscuits imbibés de café et de cacao.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "alimentation/nutrition",
+  "revision": 2,
+  "group": "alimentation/plats",
   "alias": "tiramisu",
   "filename": "article-9dd57675362c31de61de2230.json",
   "order": [
@@ -14,9 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "beba0eb51b8ab7aa9219a86f92b7090f0e8f389ccb3c46d4d744dbfe79172bc4",
+    "history.json": "c841fa090782e3910a33cfb575afda35648c65db00d8220519d951c3a7fc81d8",
     "layout.json": "423a531526ab662c4662fc1a3769bef091a4a2e679a8e92f5648927dbb86f3b5",
     "links.json": "f413d1ed545a029d3fd7faa73bb4677ff93b7c7241c987cf6afbd936235ba0a9",
-    "record.json": "66e73d1408e5a1d5a32a150020c77dbe823eb444e096d949c1fbe09f9f043360"
+    "record.json": "bad95813f9d190ae597bb8a227703f6edb846b1ee642abd85118523c4e9636ab",
+    "revisions/1/record.json": "66e73d1408e5a1d5a32a150020c77dbe823eb444e096d949c1fbe09f9f043360"
   }
 }
