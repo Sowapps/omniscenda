@@ -6,9 +6,24 @@
         678,
         "article-e09e438f6065c1da0bfde11d"
       ]
+    ],
+    "b573e9b563e77357b250fdc2e6dca95e38ed1b73d0f505912935a63928a45923": [
+      [
+        146,
+        159,
+        "article-a254445d87e5bbb2d5f752b0"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b5e0a34f6f840a58a4d105cf17d233614d303223a849a4a13aeb42d111517886": [
+      [
+        248,
+        252,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "JPEG",
     "proper": true,
