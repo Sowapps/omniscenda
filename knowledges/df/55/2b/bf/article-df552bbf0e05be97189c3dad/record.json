@@ -1,0 +1,260 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-df552bbf0e05be97189c3dad",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En informatique, un tableau est une structure de données qui regroupe des éléments, généralement de même type, et désigne chacun d'eux par un indice, c'est-à-dire un numéro indiquant sa position. Dans sa forme classique, il occupe des cases de mémoire contiguës, placées les unes à la suite des autres. L'emplacement d'un élément se calcule donc à partir de son indice, sans parcourir ceux qui le précèdent. Un tableau peut avoir une seule dimension, comme une suite de nombres, ou plusieurs, comme une grille de lignes et de colonnes. Cette organisation rend l'accès par position très direct, mais elle a une contrepartie : insérer un élément au milieu oblige à en déplacer d'autres, et la taille d'un tableau traditionnel ne change plus après sa création. Les tableaux dynamiques lèvent cette dernière contrainte en recopiant au besoin leur contenu lorsqu'ils grandissent.",
+  "leadRefs": [
+    "source-7fce9f3a5671727c8ac9dece",
+    "source-e964a59633e6353a12846d4b",
+    "source-eedc2e9810ed8d9b1fa86963",
+    "source-28a5fc1ad9b342ccaaa86439",
+    "source-50516a0c726281876252204a"
+  ],
+  "policy": {
+    "attribution": "Tableau informatique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Type, forme et dimensions",
+      "refs": [
+        "source-7fce9f3a5671727c8ac9dece",
+        "source-36b7831a625eb091b1f35c79",
+        "source-28a5fc1ad9b342ccaaa86439"
+      ],
+      "text": "Un tableau se décrit d'abord par la nature de ses éléments, par le nombre de ses dimensions et par le nombre d'éléments le long de chacune. Un article paru en 2020 dans Nature détaille ces notions pour NumPy, une bibliothèque de calcul du langage Python. Un tableau NumPy possède un seul type de données, par exemple des nombres réels, des nombres complexes ou des chaînes de caractères, et chaque élément y occupe le même nombre d'octets, l'octet étant une petite unité de mémoire.\n\nLa forme du tableau indique combien d'éléments se trouvent sur chaque axe. Une suite de nombres, ou vecteur, tient dans un tableau à une dimension. Une grille en demande deux : par convention, le premier indice donne habituellement la ligne et le second la colonne. Une vidéo en couleurs peut être rangée dans un tableau à quatre dimensions.\n\nL'uniformité des cases n'interdit pas de regrouper des objets variés. Dans des langages comme Python ou Java, un tableau dynamique contient généralement des références, c'est-à-dire des indications de l'endroit où se trouvent les objets, plutôt que les objets eux-mêmes. Les références se suivent alors en mémoire, mais les objets peuvent être dispersés."
+    },
+    {
+      "heading": "De l'indice à l'adresse",
+      "refs": [
+        "source-eedc2e9810ed8d9b1fa86963",
+        "source-e964a59633e6353a12846d4b",
+        "source-7fce9f3a5671727c8ac9dece",
+        "source-28a5fc1ad9b342ccaaa86439",
+        "source-ba54e6fce649a573f0e7a1ab"
+      ],
+      "text": "La mémoire d'un ordinateur se présente aux programmes comme une longue suite de cases numérotées. Le numéro d'une case est son adresse. Pour atteindre un élément, il suffit de connaître l'adresse du début du tableau et d'y ajouter un décalage.\n\nLe langage B, ancêtre du C, montre ce principe à nu. Dennis Ritchie, créateur du C, l'explique dans son histoire de ce langage, publiée sur le site des Bell Labs. Déclarer un tableau V de 10 cases y réservait 10 cases contiguës, et une case supplémentaire, nommée V, recevait la position de la première. La notation V[i] signifiait simplement : additionner V et i, puis consulter la case ainsi désignée.\n\nLorsque les éléments occupent plusieurs octets et que les adresses se comptent en octets, l'indice doit être multiplié par la taille d'un élément avant l'addition. Ce calcul est possible parce que tous les éléments ont la même taille. Il ne dépend pas du rang recherché : consulter un élément éloigné ne demande pas de traverser les précédents. On parle d'accès en temps constant, car le nombre d'opérations n'augmente pas avec la longueur du tableau. Cette expression ne signifie pas que chaque lecture dure exactement le même temps sur une machine réelle."
+    },
+    {
+      "heading": "Ranger une grille dans une mémoire linéaire",
+      "refs": [
+        "source-eedc2e9810ed8d9b1fa86963",
+        "source-36b7831a625eb091b1f35c79",
+        "source-7fce9f3a5671727c8ac9dece"
+      ],
+      "text": "Comme la mémoire est linéaire, un tableau à plusieurs dimensions doit y être mis à plat. Deux conventions principales existent. L'ordre par lignes place toute la première ligne, puis la deuxième, et ainsi de suite. L'ordre par colonnes range d'abord la première colonne, puis les suivantes. Un cours de C++ de l'université Weber State décrit la première méthode, tandis que le manuel de Fortran publié par Oracle indique la seconde pour ce langage.\n\nDans l'ordre par lignes, si l'on compte à partir de zéro, la position d'un élément s'obtient en multipliant le numéro de sa ligne par le nombre de colonnes, puis en ajoutant le numéro de sa colonne.\n\nL'article de 2020 sur NumPy donne un exemple en octets. Dans un tableau de 4 lignes et 3 colonnes dont chaque nombre occupe 8 octets, passer à la colonne voisine revient à avancer de 8 octets, et passer à la ligne suivante, de 24 octets. NumPy accepte les deux ordres de rangement, ce qui permet à des bibliothèques écrites en C ou en Fortran d'utiliser directement ses données. Le choix ne modifie pas le contenu mathématique de la grille, mais il détermine quels éléments sont voisins en mémoire."
+    },
+    {
+      "heading": "Commencer à zéro ou à un",
+      "refs": [
+        "source-e964a59633e6353a12846d4b",
+        "source-68bd175e63e3448c126bc2cf",
+        "source-36b7831a625eb091b1f35c79",
+        "source-c75d0e45bf734ed1980133fb"
+      ],
+      "text": "Le premier élément ne porte pas le même numéro dans tous les langages. En B, l'indice s'ajoutait à la position de la première case : celle-ci correspondait donc à un décalage nul, soit l'indice 0.\n\nL'informaticien Edsger Dijkstra a défendu ce choix dans une note conservée par l'université du Texas. Pour une suite de N éléments, compter à partir de 0 donne des indices supérieurs ou égaux à 0 et strictement inférieurs à N. L'indice d'un élément est alors égal au nombre d'éléments qui le précèdent. Dijkstra jugeait cette écriture plus élégante que celle qui part de 1. Il s'agit d'un argument de clarté, non d'une obligation technique.\n\nDans la même note, il regrettait que les indices de Fortran commencent toujours à 1. La note ne précise pas de quelle version du langage il s'agit, et ce « toujours » ne vaut pas pour toutes. Le manuel de FORTRAN 77 publié par Oracle décrit en effet des tableaux dont le programmeur peut fixer la borne inférieure et la borne supérieure, c'est-à-dire le premier et le dernier indice, par exemple de -5 à 5."
+    },
+    {
+      "heading": "Accès rapide, insertion coûteuse",
+      "refs": [
+        "source-50516a0c726281876252204a",
+        "source-ba54e6fce649a573f0e7a1ab"
+      ],
+      "text": "Pour juger un tableau, on le compare souvent à la liste chaînée, une structure où chaque élément est accompagné d'un pointeur, c'est-à-dire de l'adresse du suivant. Le manuel universitaire en ligne OpenDSA résume le compromis. Le tableau est plus rapide pour l'accès par position, car dans une liste chaînée il faut avancer de maillon en maillon. En revanche, insérer ou supprimer un élément dans un tableau impose de décaler la suite de son contenu, un travail qui croît en moyenne avec le nombre d'éléments. La liste chaînée évite ce décalage, à condition que l'on dispose déjà d'un pointeur vers le bon endroit.\n\nL'espace occupé dépend du remplissage. Un tableau réserve toute sa capacité, même s'il est presque vide, alors qu'une liste chaînée ajoute un pointeur à chaque élément.\n\nLa mémoire réelle intervient aussi. Les processeurs disposent d'une mémoire cache, petite et rapide, dans laquelle ils chargent une donnée avec ses voisines. Parcourir des éléments contigus en tire profit. Un article technique du site DZone en conclut que le tableau l'emporte le plus souvent pour de petits éléments, même avec des insertions, mais que la liste chaînée peut reprendre l'avantage au-delà de 32 octets par élément. Ce seuil provient d'une seule source, qui s'appuie sur les mesures d'un tiers, et ne constitue pas une règle générale."
+    },
+    {
+      "heading": "Quand le tableau doit grandir",
+      "refs": [
+        "source-50516a0c726281876252204a",
+        "source-28a5fc1ad9b342ccaaa86439"
+      ],
+      "text": "La taille d'un tableau traditionnel ne peut plus changer une fois celui-ci créé. Le tableau dynamique contourne cette limite. Il distingue sa longueur, soit le nombre d'éléments présents, de sa capacité, soit le nombre de places réservées. Tant qu'il reste des places, un ajout à la fin est simple. Quand la capacité est épuisée, il faut l'agrandir et recopier le contenu.\n\nAgrandir d'une seule place à chaque ajout multiplierait les copies. OpenDSA propose donc une règle simple : doubler la taille lorsque le tableau est plein, et la réduire de moitié lorsqu'il n'est plus rempli qu'au quart. D'autres facteurs de croissance sont employés. Un ajout isolé peut alors coûter cher, mais ce coût, réparti sur une longue série d'ajouts à la fin, reste en moyenne constant. Les spécialistes parlent de coût amorti. Le prix à payer est une réserve de places inutilisées.\n\nCette structure est courante : la classe Vector de Java et son équivalent en C++ en sont des exemples, et les tableaux de JavaScript sont toujours dynamiques. Elle ne supprime pas le coût d'une insertion au milieu, qui exige toujours de décaler les éléments suivants."
+    },
+    {
+      "heading": "Les dangers d'un indice hors limites",
+      "refs": [
+        "source-806f038d834009e7b848a688",
+        "source-68bd175e63e3448c126bc2cf"
+      ],
+      "text": "Un indice n'a de sens que s'il désigne une case du tableau. Trop grand ou trop petit, par exemple négatif dans un tableau numéroté à partir de zéro, il peut conduire un programme à lire ou à modifier une zone de mémoire étrangère au tableau. Le catalogue de faiblesses logicielles CWE, publié par l'organisation américaine MITRE, consacre une fiche à l'absence de vérification des indices. Il cite parmi les conséquences possibles l'accès non autorisé à des adresses de mémoire et l'arrêt brutal du système.\n\nLe risque est particulièrement net lorsque l'indice vient de l'extérieur, par exemple d'un utilisateur ou d'un message reçu par le réseau. La fiche recommande de contrôler à la fois le minimum et le maximum autorisés. Dans un tableau numéroté à partir de zéro, vérifier seulement que l'indice est inférieur à la longueur laisserait passer une valeur négative.\n\nLa réaction à une erreur varie selon les langages. Java et Ruby, par exemple, permettent au programme de traiter une exception, c'est-à-dire un signal d'erreur, lorsqu'un indice sort des limites. Cette protection évite de poursuivre l'accès fautif, mais une exception non prévue peut encore interrompre l'application."
+    },
+    {
+      "heading": "L'héritage de BCPL et de B dans le langage C",
+      "refs": [
+        "source-e964a59633e6353a12846d4b"
+      ],
+      "text": "Le traitement des tableaux a varié selon les langages. Le récit de Ritchie éclaire une lignée particulière, celle qui mène de BCPL à B, puis au C. Il ne retrace pas l'invention du tableau lui-même.\n\nBCPL et B ne connaissaient qu'un seul type de donnée, le mot, et un tableau y passait par une case contenant la position de son premier élément. Ce modèle s'est révélé gênant quand Ritchie a voulu placer des tableaux à l'intérieur de structures, des ensembles qui réunissent plusieurs données : il n'y avait pas de bon endroit où loger cette position. Sa solution fut de ne plus la conserver en mémoire. En C, le nom d'un tableau employé dans une expression est converti en pointeur vers son premier élément.\n\nRitchie reconnaissait que ce lien entre tableaux et pointeurs était inhabituel, tout en lui trouvant de réelles qualités. Les chaînes de caractères du C, par exemple, sont des tableaux terminés par un caractère nul. Il comparait ce choix à ceux de deux langages presque contemporains : le Pascal d'origine n'avait que des tableaux de taille fixe, tandis qu'Algol 68 prévoyait aussi des tableaux flexibles, au prix de mécanismes complexes."
+    },
+    {
+      "heading": "Un outil du calcul scientifique",
+      "refs": [
+        "source-7fce9f3a5671727c8ac9dece"
+      ],
+      "text": "Les tableaux servent aussi à manipuler de grands ensembles de mesures. Dans la programmation dite vectorisée, on écrit une opération sur un tableau entier, par exemple l'addition de deux grilles, et la bibliothèque se charge de parcourir les éléments. Le code est plus court, et le parcours peut être adapté à la mémoire cache.\n\nL'histoire de NumPy, racontée par ses auteurs en 2020, illustre cet usage. Une première bibliothèque, Numeric, est apparue pour Python au milieu des années 1990. Une autre, Numarray, a été conçue pour traiter les grandes images du télescope spatial Hubble. NumPy a réuni leurs qualités en 2005.\n\nExtraire une partie d'un tableau NumPy ne crée pas toujours une copie. Quand c'est possible, la bibliothèque fournit une vue, qui partage les données de l'original et économise la mémoire.\n\nLes auteurs signalaient aussi une limite : en 2020, NumPy travaillait dans la mémoire d'une seule machine et n'exploitait pas directement les processeurs graphiques. D'autres bibliothèques ont donc proposé leurs propres tableaux, capables de fonctionner sur ces processeurs ou répartis entre plusieurs machines. Il existe aussi des tableaux creux, qui ne conservent en mémoire que les valeurs non nulles lorsque celles-ci sont rares."
+    }
+  ],
+  "slug": "article-df552bbf0e05be97189c3dad",
+  "sources": [
+    {
+      "edition": "PMC7759461 · 2026-12-28 · f680e7b8a407813f30dd8a134414e5a8c638f7781f65adcb5c1969218c5a38a8",
+      "id": "source-7fce9f3a5671727c8ac9dece",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7759461.1/PMC7759461.1.xml",
+      "policy": {
+        "attribution": "Array programming with NumPy · PMC7759461 · 2026-12-28 · f680e7b8a407813f30dd8a134414e5a8c638f7781f65adcb5c1969218c5a38a8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Array programming with NumPy · PMC7759461 · 2026-12-28 · f680e7b8a407813f30dd8a134414e5a8c638f7781f65adcb5c1969218c5a38a8",
+      "url": ""
+    },
+    {
+      "edition": "web-f3e7912a84ddeaa1 · 2026-12-28 · 314872b3e5c6aeb0f46e47b0c11775f4e1cafc2a8eec10bc6dbaa47c13fcaca6",
+      "id": "source-e964a59633e6353a12846d4b",
+      "locator": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html",
+      "policy": {
+        "attribution": "Chistory · web-f3e7912a84ddeaa1 · 2026-12-28 · 314872b3e5c6aeb0f46e47b0c11775f4e1cafc2a8eec10bc6dbaa47c13fcaca6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chistory · web-f3e7912a84ddeaa1 · 2026-12-28 · 314872b3e5c6aeb0f46e47b0c11775f4e1cafc2a8eec10bc6dbaa47c13fcaca6",
+      "url": ""
+    },
+    {
+      "edition": "web-1eb1d9045d3a3459 · 2026-12-28 · 554a6d8ed73d66de5355d3c1c657c8ec131e8d9e1390ce35c7f34b277d84ba5c",
+      "id": "source-eedc2e9810ed8d9b1fa86963",
+      "locator": "https://icarus.cs.weber.edu/~dab/cs1410/textbook/7.Arrays/row_major.html",
+      "policy": {
+        "attribution": "7.10. Row-Major Ordering · web-1eb1d9045d3a3459 · 2026-12-28 · 554a6d8ed73d66de5355d3c1c657c8ec131e8d9e1390ce35c7f34b277d84ba5c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "7.10. Row-Major Ordering · web-1eb1d9045d3a3459 · 2026-12-28 · 554a6d8ed73d66de5355d3c1c657c8ec131e8d9e1390ce35c7f34b277d84ba5c",
+      "url": ""
+    },
+    {
+      "edition": "web-aa1356b251ea08cd · 2026-12-28 · bf8eeaf54621a901930cc3bfbaadae847f25de508744a6ecf084d6b13e3e6f89",
+      "id": "source-28a5fc1ad9b342ccaaa86439",
+      "locator": "https://en.wikipedia.org/wiki/Dynamic_array",
+      "policy": {
+        "attribution": "Dynamic array - Wikipedia · web-aa1356b251ea08cd · 2026-12-28 · bf8eeaf54621a901930cc3bfbaadae847f25de508744a6ecf084d6b13e3e6f89",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dynamic array - Wikipedia · web-aa1356b251ea08cd · 2026-12-28 · bf8eeaf54621a901930cc3bfbaadae847f25de508744a6ecf084d6b13e3e6f89",
+      "url": ""
+    },
+    {
+      "edition": "web-63e82551044aa99a · 2026-12-28 · 8c94e8d84e96592a0729aca6689dd2d0ba3c0ee6136448c9645bab0ee86559c8",
+      "id": "source-50516a0c726281876252204a",
+      "locator": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/ListAnalysis.html",
+      "policy": {
+        "attribution": "5.5. Comparison of List Implementations — CS3 Data Structures & Algorithms · web-63e82551044aa99a · 2026-12-28 · 8c94e8d84e96592a0729aca6689dd2d0ba3c0ee6136448c9645bab0ee86559c8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "5.5. Comparison of List Implementations — CS3 Data Structures & Algorithms · web-63e82551044aa99a · 2026-12-28 · 8c94e8d84e96592a0729aca6689dd2d0ba3c0ee6136448c9645bab0ee86559c8",
+      "url": ""
+    },
+    {
+      "edition": "web-a816ecb33fd5c262 · 2026-12-28 · 5f761bd16d777f8a9b2be56c6fd13773ee6302ed08b1403443484b51e2c9659b",
+      "id": "source-36b7831a625eb091b1f35c79",
+      "locator": "https://docs.oracle.com/cd/E19957-01/805-4939/6j4m0vn6r/index.html",
+      "policy": {
+        "attribution": "Arrays (FORTRAN 77 Language Reference) · web-a816ecb33fd5c262 · 2026-12-28 · 5f761bd16d777f8a9b2be56c6fd13773ee6302ed08b1403443484b51e2c9659b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Arrays (FORTRAN 77 Language Reference) · web-a816ecb33fd5c262 · 2026-12-28 · 5f761bd16d777f8a9b2be56c6fd13773ee6302ed08b1403443484b51e2c9659b",
+      "url": ""
+    },
+    {
+      "edition": "web-97fdf6c9f19886cb · 2026-12-28 · 47f97725c6c1573d831579e5acf0575f04e443dab52e52d0750e04fbe62ba0f5",
+      "id": "source-ba54e6fce649a573f0e7a1ab",
+      "locator": "https://dzone.com/articles/performance-of-array-vs-linked-list-on-modern-comp",
+      "policy": {
+        "attribution": "Performance of Array vs. Linked-List on Modern Computers · web-97fdf6c9f19886cb · 2026-12-28 · 47f97725c6c1573d831579e5acf0575f04e443dab52e52d0750e04fbe62ba0f5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Performance of Array vs. Linked-List on Modern Computers · web-97fdf6c9f19886cb · 2026-12-28 · 47f97725c6c1573d831579e5acf0575f04e443dab52e52d0750e04fbe62ba0f5",
+      "url": ""
+    },
+    {
+      "edition": "web-857419234c07d3e6 · 2026-12-28 · 365cce08a61fc3c9fa0bd50fab5fbe64688f91ecf62633ccf37b2dde9958c86c",
+      "id": "source-68bd175e63e3448c126bc2cf",
+      "locator": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html",
+      "policy": {
+        "attribution": "E.W. Dijkstra Archive: Why numbering should start at zero (EWD 831) · web-857419234c07d3e6 · 2026-12-28 · 365cce08a61fc3c9fa0bd50fab5fbe64688f91ecf62633ccf37b2dde9958c86c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "E.W. Dijkstra Archive: Why numbering should start at zero (EWD 831) · web-857419234c07d3e6 · 2026-12-28 · 365cce08a61fc3c9fa0bd50fab5fbe64688f91ecf62633ccf37b2dde9958c86c",
+      "url": ""
+    },
+    {
+      "edition": "web-253d31bc6bdcabbe · 2026-12-28 · 7455e3fd92fde8ab9ea36c354a33df032a8fbb7eef8a757f41bee2158a632458",
+      "id": "source-c75d0e45bf734ed1980133fb",
+      "locator": "https://docs.oracle.com/cd/E19957-01/805-4939/6j4m0vn6m/index.html",
+      "policy": {
+        "attribution": "Chapter 2 Data Types and Data Items (FORTRAN 77 Language Reference) · web-253d31bc6bdcabbe · 2026-12-28 · 7455e3fd92fde8ab9ea36c354a33df032a8fbb7eef8a757f41bee2158a632458",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chapter 2 Data Types and Data Items (FORTRAN 77 Language Reference) · web-253d31bc6bdcabbe · 2026-12-28 · 7455e3fd92fde8ab9ea36c354a33df032a8fbb7eef8a757f41bee2158a632458",
+      "url": ""
+    },
+    {
+      "edition": "web-ef4a6af50f400e00 · 2026-12-28 · 8b29803651d606c864f4f3f354d0e68b7cc552ffcd9bc1228e45c10cdc5519db",
+      "id": "source-806f038d834009e7b848a688",
+      "locator": "https://cwe.mitre.org/data/definitions/129.html",
+      "policy": {
+        "attribution": "CWE - CWE-129: Improper Validation of Array Index (5.1) · web-ef4a6af50f400e00 · 2026-12-28 · 8b29803651d606c864f4f3f354d0e68b7cc552ffcd9bc1228e45c10cdc5519db",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CWE - CWE-129: Improper Validation of Array Index (5.1) · web-ef4a6af50f400e00 · 2026-12-28 · 8b29803651d606c864f4f3f354d0e68b7cc552ffcd9bc1228e45c10cdc5519db",
+      "url": ""
+    }
+  ],
+  "title": "Tableau informatique",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Structure de données informatique regroupant des éléments, généralement de même type, rangés en mémoire et accessibles directement par leur indice.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/structures-de-donnees",
+  "alias": "tableau-informatique",
+  "filename": "article-df552bbf0e05be97189c3dad.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0bd8ead4330b9e1a240e4c39275db6f773996c05383b476c77d465c8450f4838",
+    "layout.json": "1790412cb81732b4bc7fc8b2407659e026248e9b61027f39be50c84c7a0e9577",
+    "links.json": "ee116f65c113e87834184404fbb91218d5f564016eb02f724d3f30dbfd7ec395",
+    "record.json": "d151ef1948bee1aab357a7ca9915a9bde2c7fc6cd2cb7f317920b13be90d442d"
+  }
+}
