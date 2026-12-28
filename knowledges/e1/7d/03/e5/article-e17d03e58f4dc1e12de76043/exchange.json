@@ -1,0 +1,21 @@
+{
+  "clinical": false,
+  "meaning": "FreeBSD est un système d'exploitation libre de type Unix, issu de BSD, utilisé en informatique surtout sur les serveurs et les équipements réseau.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/systemes",
+  "alias": "freebsd",
+  "filename": "article-e17d03e58f4dc1e12de76043.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "729599bad17f6148370a15083575a52ed2b1201612ce8c1145ad4ec75163b629",
+    "layout.json": "a5ab3bcab6b710f9b1ebbcf3e918ceba53b284250ea07183fe067c69ec01f18e",
+    "record.json": "eb22b68cc37bc9affffef76d66c3fe1e2d574ab8c309419e6baf4fe8f4613384"
+  }
+}
