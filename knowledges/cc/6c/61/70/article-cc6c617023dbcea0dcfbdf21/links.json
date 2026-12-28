@@ -1,6 +1,34 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "efcba58754aae7b2dc479bfc1265f25a2d6e37fcdde7c6361ce7fe9adb43991a": [
+      [
+        28,
+        33,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ],
+      [
+        131,
+        141,
+        "article-4535780687a764594818cdaa"
+      ]
+    ]
+  },
+  "refused": {
+    "f4914c54cbb88fba8076bdc0b7889b59e0a6007a09084c5fb62778c97dd62098": [
+      [
+        829,
+        836,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "dcadc7bc02292f20af132dc00e7c330806eba7da7bc1cd9097581904131206ad": [
+      [
+        1638,
+        1645,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
   "names": {
     "title": "Pizza hawaïenne",
     "proper": false,
