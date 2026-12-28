@@ -1,9 +1,47 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "4ffe0c33b74dd9706952adeee3d8c4223097b864fade0f45874b0da0b8d3d4c1": [
+      [
+        847,
+        854,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ],
+    "9d1794a7d3bdea66f6ffc4debfb8cc59beed477fdd4b87208c9aae48a8e165be": [
+      [
+        496,
+        509,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ],
+    "498c5041a2a7fa4f98635a2aafc241c28d3840b85921cba0286609dd4aab2ccb": [
+      [
+        252,
+        257,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        263,
+        272,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "498c5041a2a7fa4f98635a2aafc241c28d3840b85921cba0286609dd4aab2ccb": [
+      [
+        66,
+        75,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Température corporelle",
+    "proper": false,
     "forms": [
+      "Température corporelle",
+      "températures corporelles",
       "température du corps",
       "température du corps humain"
     ]
