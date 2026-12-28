@@ -3,7 +3,9 @@
   "refused": {},
   "names": {
     "title": "Imagerie par résonance magnétique",
+    "proper": false,
     "forms": [
+      "Imagerie par résonance magnétique",
       "IRM",
       "imagerie par résonance magnétique nucléaire"
     ]
