@@ -23,10 +23,8 @@ from v1_core import Problem
 
 READ = r"""
 require $argv[1] . '/vendor/autoload.php';
-use App\PrivateV1\{Application, PageEdition, PageLibrary, WikiMarkdown};
-$pages = PageEdition::read(getenv('OS_PRIVATE_HOME'), 'fr', false,
-    static fn(array $state, string $edition, array $bundle): array => PageLibrary::build($state, 'fr', false));
-echo json_encode(array_map(static fn(array $page): array => [$page['technical']['title'], $page['technical']['revision'], $page['technical']['lead']], $pages['pages']));
+$pages = App\PrivateV1\PageEdition::prepare(getenv('OS_PRIVATE_HOME'), 'fr')['pages'];
+echo json_encode(array_map(static fn(array $page): array => [$page['technical']['title'], $page['technical']['revision'], $page['technical']['lead']], iterator_to_array($pages)));
 """
 
 
@@ -84,8 +82,12 @@ class Rehearsal(unittest.TestCase):
         def model(prompt, schema, *rest, research=None, usage=None, telemetry=None, quota=None):
             data, _ = json.JSONDecoder().raw_decode(prompt)
             (usage if usage is not None else {}).update(requests=1, total_tokens=200)
+            if "expected" in data:
+                return dict(subject=title, treats=True)
+            if "rows" in data:
+                return dict(same=[])
             if "topics" in data:
-                return dict(number=1, health="no")
+                return dict(meanings=[dict(meaning=f"{title} est un lieu imaginaire.", qualifier="", forms=[], health="no", topic=1)], chosen=1)
             if research is None:
                 raise RuntimeError("no layout in this rehearsal")
             if "article" in data:
@@ -144,12 +146,8 @@ class Rehearsal(unittest.TestCase):
     def test_a_withdrawn_target_or_a_new_place_closes_no_page(self):
         library = r"""
 require $argv[1] . '/vendor/autoload.php';
-use App\\PrivateV1\\{PageEdition, PageLibrary, WikiMarkdown};
-echo json_encode(PageEdition::read(getenv('OS_PRIVATE_HOME'), 'fr', false, static function (array $state, string $edition, array $bundle): array {
-    $library = PageLibrary::build($state, 'fr', false);
-    $grants = WikiMarkdown::grants($state, $library['pages'], 'fr', $bundle);
-    return ['markdown' => array_keys($grants), 'places' => array_map(static fn(array $domain): array => $domain['ids'], WikiMarkdown::domains($grants))];
-}));
+$library = App\\PrivateV1\\PageEdition::prepare(getenv('OS_PRIVATE_HOME'), 'fr');
+echo json_encode(['markdown' => array_keys($library['markdown']), 'places' => array_map(static fn(array $domain): array => $domain['ids'], $library['domains'])]);
 """.replace("\\\\", "\\")
         trade, home = self.instance("reader", "forge")
 

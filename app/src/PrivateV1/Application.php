@@ -204,7 +204,7 @@ final class Application
         $env = ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'OS_PRIVATE_HOME'=>$home,
                 'OS_READER_MODE'=>getenv('OS_READER_MODE') ?: 'public',
                 'OS_SUBMISSIONS'=>self::submissionsOpen() ? 'open' : 'closed'];
-        foreach (['OS_KNOWLEDGE_HOME', 'OS_KNOWLEDGE_ORIGIN'] as $name) {
+        foreach (['OS_KNOWLEDGE_HOME', 'OS_KNOWLEDGE_ORIGIN', 'OS_PAGE_CACHE'] as $name) {
             $value = getenv($name, true) ?: getenv($name);
             if ($value !== false) {
                 $env[$name] = $value;

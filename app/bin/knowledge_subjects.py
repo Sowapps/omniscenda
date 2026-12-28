@@ -120,7 +120,7 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
     for row in rows:
         domain = row["placement"].split("/")[0]
         last[domain] = max(last.get(domain, ""), row.get("since") or "")
-    written = {key: dossier.entry["history"][0]["at"][:10] for key, dossier in dossiers.items()}
+    written = {key: dossier.since[:10] for key, dossier in dossiers.items()}
     seen_whole = lambda key: placed.get(key, "") >= whole or written[key] > whole
 
     def new(key, since):

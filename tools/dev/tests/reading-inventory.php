@@ -40,8 +40,8 @@ foreach (['fr', 'en'] as $lang) {
         }
     }
     $title = null;
-    foreach (array_keys($library['sourceEditions']) as $key) {
-        $add('source', "/$lang/sources/" . rawurlencode((string) $key));
+    foreach ($library->sources() as $key) {
+        $add('source', "/$lang/sources/" . rawurlencode($key));
     }
 }
 echo json_encode($inventory, JSON_THROW_ON_ERROR);

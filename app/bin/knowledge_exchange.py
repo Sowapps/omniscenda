@@ -4,21 +4,28 @@ python3 -IB bin/knowledge_exchange.py start|receive|send|build|status [--home IN
 The code folder is never written. Everything lives in the knowledge folder, beside the private instance.
 """
 import argparse
+from contextlib import closing, contextmanager
 import ctypes
-from contextlib import contextmanager
 import fcntl
+from functools import cache
+import hashlib
+from itertools import chain
 import json
 import os
 from pathlib import Path
 import posixpath
 import re
 import shutil
+import sqlite3
 import subprocess as sp
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue_tree as tree  # noqa: E402
+from knowledge_edition import (compact, compose, content, described, digests_of, Dossier, few, folded, Light, read_by, readable, Reading,  # noqa: E402
+                               REGISTRY, sha, Shelf, stored, written_by)
 from v1_core import Problem  # noqa: E402
 from catalogue_navigation import _plain as written  # noqa: E402
 from v1_links import browsed, joined, kept, verified  # noqa: E402
@@ -39,6 +46,7 @@ KNOWN = re.compile(r"(?:record|history|layout|links|exchange)\.json|revisions/[0
 PAGE = re.compile(r"README\.md|navigation/.+\.md|omniscenda/README(?:\.en)?\.md|(?:[0-9a-f]{2}/)+article-[0-9a-f]{24}/(?:revisions/[0-9]+/)?README\.md")
 NETWORK = 120    # Seconds for one exchange with the remote repository.
 KEPT = 3600      # Seconds a former edition stays, for the visits that began on it.
+TOGETHER = 32    # Knowledges of the branch read at the same time.
 SENDING, WAITING = 10, 1800  # Knowledges, or seconds, after which waiting knowledges leave without being asked.
 
 
@@ -81,31 +89,6 @@ def settle(folder):
 
 def plain(title):
     return " ".join(title.replace("’", "'").casefold().split())
-
-
-class Dossier:
-    """One knowledge as it travels: its records, attachments and layout, with a list of digests."""
-
-    def __init__(self, identity, meta, entry=None, assets=None, layout=None, files=None):
-        self.identity, self.meta, self.entry = identity, meta, entry
-        self.assets, self.layout, self.files = assets or {}, layout, files or {}
-
-    @property
-    def revision(self):
-        return self.meta["revision"]
-
-    @property
-    def withdrawn(self):
-        return self.meta["status"] == "withdrawn"
-
-    @property
-    def title(self):
-        return None if self.withdrawn else self.entry["article"]["title"]
-
-    @property
-    def links(self):
-        """What it opens in its own text, with the names that other texts give it."""
-        return json.loads(self.files["links.json"]) if "links.json" in self.files else {}
 
 
 def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout=None, mark=None, extra=None, links=None):
@@ -191,7 +174,7 @@ def reciprocal(one, other):
 
 
 def same(one, other):
-    return one.files == other.files
+    return one.stamp == other.stamp
 
 
 def linked(dossier, links):
@@ -236,6 +219,8 @@ def carried(former, dossier):
 
 def seals(dossier):
     """A digest of each accepted revision. A withdrawal carries them."""
+    if isinstance(dossier, Light):
+        return dossier.row["seals"]
     if dossier.withdrawn:
         return dossier.meta.get("accepted", {})
     rows = tree.DELIVERY["entry_revisions"](dossier.entry, dossier.identity)
@@ -251,46 +236,154 @@ def continues(former, dossier):
 
 
 class Catalogue:
-    """An installed catalogue folder, from the release or from an edition."""
+    """An installed catalogue folder, from the release or from an edition. Its registry lists what it holds, and a text is read when it is used."""
 
-    def __init__(self, path, origin="forge"):
-        self.path = path
-        _, self.files, entries = tree.DELIVERY["load_inventory"](path)
-        self.entries = entries
-        self.origin = origin
+    def __init__(self, path, origin="forge", *, registry=None):
+        self.path, self.origin = path, origin
+        self._registry, self._named = registry, None
+        self._entry, self._whole = few(self.read_entry), few(self.read_whole)
+        tree.require(path.is_dir() and not path.is_symlink() and (path / "knowledges").is_dir(), "Expected a catalogue directory with a real knowledges directory.")
+        self.listed = {name: digest for digest, name in (line.split("  ", 1) for line in tree.read(path / tree.MANIFEST).decode("ascii").splitlines())}
         self.withdrawn = {key: Dossier(key, meta, files={"exchange.json": tree.encode(meta)})
                           for key, meta in json.loads(self.optional("withdrawn.json") or b"{}").items()}
 
+    # The registry
+
+    @property
+    def registry(self):
+        """Read beside an edition, which is named by its content. Computed again when it is missing or older than this code."""
+        if not self.registered():
+            self._registry = self.described({}, ())
+            self.keep(self._registry)
+        return self._registry
+
+    def registered(self):
+        """Whether the registry stands ready. Without it a list of titles only reads the texts, and computes nothing."""
+        if self._registry is None:
+            place = self.place()
+            found = stored(place) if place else {}
+            if (found.get("registry"), found.get("folder")) == (REGISTRY, self.path.name):
+                self._registry = found
+        return self._registry is not None
+
+    def place(self):
+        return self.path.parent.parent / "registry" / f"{self.path.name}.json.z" if EDITION.fullmatch(self.path.name) and self.path.parent.name == "editions" else None
+
+    def keep(self, registry):
+        """A reader without the right to write there computes it again. Nothing else depends on it."""
+        place = self.place()
+        try:
+            if place:
+                place.parent.mkdir(mode=0o700, exist_ok=True)
+                pending = place.with_name(f".{place.name}.{os.getpid()}")
+                pending.write_bytes(folded(registry))
+                os.replace(pending, place)
+        except OSError:
+            pass
+
+    def described(self, known, changed, *, files=None, site=None):
+        """One row for each knowledge, in order. A row already `known` serves again unless its knowledge changed."""
+        side = {name: json.loads(self.optional(f"{name}.json") or b"{}") for name in ("to-complete", "clinical", "meanings")}
+        used, rows, owners = {"omniscenda"}, {}, {row["meta"]["filename"]: key for key, row in known.items() if key not in changed}
+        for name in self.listed:
+            if name not in owners:
+                key = self.decoded(name)["article"]["id"]
+                tree.require(key not in owners.values(), "Invalid or duplicate repository identity.")
+                owners[name] = key
+        for name, key in sorted(owners.items(), key=lambda row: row[1]):
+            if name not in self.listed:
+                continue
+            if key in known and key not in changed:
+                rows[key] = known[key]
+                used.add(rows[key]["meta"]["alias"])
+                continue
+            entry = self.decoded(name)
+            tree.DELIVERY["entry_revisions"](entry, key)
+            article, alias = entry["article"], name.removesuffix(".json")
+            # The place of each one is at the head of its reading copy.
+            copy = self.optional(f"markdown/{key}.{article['revision']}.{article['lang']}.md") or b""
+            place = re.search(rb"\]\((?:\.\./)+navigation/([a-z0-9-]+/[a-z0-9-]+)\.md\)", copy[:2000])
+            if alias == key or alias in used:
+                alias = tree.folder(article["title"], key, used)
+            used.add(alias)
+            mark = side["to-complete"].get(key, {})
+            rows[key] = described(self.packed(key, entry, group=place[1].decode() if place else "catalogue/non-classe", alias=alias, filename=name,
+                                              mark=mark.get("reason") if mark.get("revision") == article["revision"] else None,
+                                              extra={field: side[of][key] for field, of in (("clinical", "clinical"), ("meaning", "meanings")) if key in side[of]}), seals)
+        tree.require(rows and len(rows) == len(self.listed), "Repository inventory mismatch.")
+        return dict(registry=REGISTRY, folder=self.path.name, by=written_by() if files is not None else "", site=site, files=digests_of(self.path) if files is None else files, rows=rows)
+
+    def packed(self, key, entry, **fields):
+        return pack(key, entry, origin="forge", assets=self.illustration(key), layout=self.optional(f"layouts/{key}.json"),
+                    links=json.loads(self.optional(f"links/{key}.json") or b"{}"), **fields)
+
+    # The texts
+
+    def decoded(self, name):
+        tree.require(tree.DELIVERY["FILENAME"].fullmatch(name), "Invalid repository filename.")
+        raw = tree.read(self.path / "knowledges" / name)
+        tree.require(sha(raw) == self.listed[name], "Repository inventory mismatch.")
+        return tree.decode(raw)
+
+    def read_entry(self, key):
+        meta = self.registry["rows"][key]["meta"]
+        entry = self.decoded(meta["filename"])
+        return {name: entry[name] for name in meta["order"]}
+
+    def read_whole(self, key):
+        meta = self.registry["rows"][key]["meta"]
+        dossier = self.packed(key, self._entry(key), group=meta["group"], alias=meta["alias"], filename=meta["filename"], mark=meta.get("reason"),
+                              extra={name: meta[name] for name in ("clinical", "meaning") if name in meta})
+        meta = dict(dossier.meta, origin=self.origin)
+        return Dossier(key, meta, dossier.entry, dossier.assets, dossier.layout, dossier.files | {"exchange.json": tree.encode(meta)})
+
+    @property
+    def entries(self):
+        """File name and text of each knowledge."""
+        if self.registered():
+            rows = self.registry["rows"]
+            return Shelf(rows, lambda key: (rows[key]["meta"]["filename"], self._entry(key)))
+        names = self.named()
+        return Shelf(names, lambda key: (names[key], self.decoded(names[key])))
+
+    def named(self):
+        """The file of each knowledge."""
+        if self._named is None:
+            self._named = dict(sorted((self.decoded(name)["article"]["id"], name) for name in self.listed))
+        return self._named
+
+    def lights(self):
+        """What a list shows of the knowledges that readers can open, without their text."""
+        if self.registered():
+            for key, row in self.registry["rows"].items():
+                if key not in self.withdrawn and row["readable"]:
+                    yield dict(id=key, title=row["title"], lang=row["lang"], revision=row["meta"]["revision"])
+            return
+        found = {}
+        for name in self.listed:
+            article = self.decoded(name)["article"]
+            if article["id"] not in self.withdrawn and readable(article):
+                found[article["id"]] = dict(id=article["id"], title=article["title"], lang=article["lang"], revision=article["revision"])
+        yield from (found[key] for key in sorted(found))
+
     def dossiers(self, index=None, *, only=None):
-        """Read it back as knowledges. The place of each one is at the head of its reading copy.
+        """Read it back as knowledges.
 
         The forge gives the index of its reference once, to start the branch with the exact addresses.
         """
-        exact = {key: (alias, order) for alias, key, _, order in (index or {}).get("entries", [])}
-        marks = json.loads(self.optional("to-complete.json") or b"{}")
-        clinical = json.loads(self.optional("clinical.json") or b"{}")
-        meanings = json.loads(self.optional("meanings.json") or b"{}")
-        used, result = {"omniscenda"}, {}
-        for identity, (filename, entry) in sorted(self.entries.items()):
-            article = entry["article"]
-            copy = self.optional(f"markdown/{identity}.{article['revision']}.{article['lang']}.md") or b""
-            place = re.search(rb"\]\((?:\.\./)+navigation/([a-z0-9-]+/[a-z0-9-]+)\.md\)", copy[:2000])
-            alias = filename.removesuffix(".json")
-            if identity in exact:
-                alias, order = exact[identity]
-                entry = {name: entry[name] for name in order}
-            elif alias == identity or alias in used:
-                alias = tree.folder(article["title"], identity, used)
-            used.add(alias)
-            if only is not None and identity != only:
-                continue
-            mark = marks.get(identity, {})
-            result[identity] = pack(identity, entry, group=place[1].decode() if place else "catalogue/non-classe", alias=alias, filename=filename,
-                                    origin=self.origin, assets=self.illustration(identity), layout=self.optional(f"layouts/{identity}.json"),
-                                    links=json.loads(self.optional(f"links/{identity}.json") or b"{}"),
-                                    mark=mark.get("reason") if mark.get("revision") == article["revision"] else None,
-                                    extra={name: rows[identity] for name, rows in (("clinical", clinical), ("meaning", meanings)) if identity in rows})
-        return result
+        rows, exact = self.registry["rows"], {key: (alias, order) for alias, key, _, order in (index or {}).get("entries", [])}
+        if exact:
+            used = {"omniscenda"}
+            for key, row in rows.items():
+                alias, order = exact.get(key) or (row["meta"]["alias"], row["meta"]["order"])
+                alias = alias if key in exact or alias not in used else tree.folder(row["title"], key, used)
+                used.add(alias)
+                row["meta"] = dict(row["meta"], alias=alias, order=list(order))
+
+        def light(key):
+            row = {name: value for name, value in rows[key].items() if name != "stamp"}  # It names the origin too.
+            return Light(key, row, dict(row["meta"], origin=self.origin), self._whole, self._entry)
+        return Shelf(rows if only is None else [only] if only in rows else [], light)
 
     def optional(self, name):
         path = self.path / name
@@ -305,6 +398,13 @@ class Catalogue:
         image = base64.b64decode(placement["file"].pop("bytes"))
         parts = {"diagram.json": tree.encode(placement), "diagram.png": image}
         return parts | {"index.json": tree.encode({name: tree.DELIVERY["sha"](data) for name, data in parts.items()})}
+
+
+@cache
+def judged_by():
+    """The code that accepts a knowledge of the branch. What it said of the same bytes stays true while it does not change."""
+    names = ("knowledge_exchange.py", "knowledge_edition.py", "catalogue_tree.py", "catalogue_delivery.py", "v1_links.py")
+    return sha(b"\0".join((Path(__file__).with_name(name)).read_bytes() for name in names))
 
 
 def marks_file(marks):
@@ -361,6 +461,7 @@ class Exchange:
         need(not re.match(r"https?://[^/]*@", self.remote), "the address of the remote repository must not hold a login")
         self.say = say
         self.repository = self.folder / "repository"
+        self.judged = {}  # Rows of the branch already read by this process.
 
     # The folder
 
@@ -403,14 +504,14 @@ class Exchange:
 
     # Git, as a store of files only
 
-    def git(self, *args, data=None, network=False):
+    def git(self, *args, data=None, network=False, source=None):
         env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": os.environ.get("HOME", "/tmp"), "LANG": "C.UTF-8", "GIT_TERMINAL_PROMPT": "0",
                "GIT_CONFIG_NOSYSTEM": "1"}
         key = os.environ.get("OS_KNOWLEDGE_KEY")
         if network:
             env["GIT_SSH_COMMAND"] = "ssh -o BatchMode=yes" + (f" -i {key} -o IdentitiesOnly=yes" if key else "")
         try:
-            done = sp.run(["git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null", "-C", str(self.repository), *args], input=data,
+            done = sp.run(["git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null", "-C", str(self.repository), *args], **(dict(stdin=source) if source else dict(input=data)),
                           capture_output=True, env=env, timeout=NETWORK)
         except (OSError, sp.TimeoutExpired) as error:
             raise Later(f"git {args[0]}: {type(error).__name__}") from None
@@ -427,8 +528,8 @@ class Exchange:
     def tip(self, ref):
         return self.git("for-each-ref", "--format=%(objectname)", ref).decode().strip() or None
 
-    def files(self, commit):
-        """Every file of the branch. One path that is not a plain knowledge file refuses the whole reception."""
+    def listing(self, commit):
+        """The place of every file of the branch. One path that is not a plain knowledge file refuses the whole reception."""
         blobs = {}
         for row in self.git("ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
             if row:
@@ -436,8 +537,12 @@ class Exchange:
                 mode, kind, digest = meta.split()
                 path = name.decode("utf-8", errors="replace")
                 need(mode == b"100644" and kind == b"blob" and PATH.fullmatch(path), f"the branch holds something else than knowledges: {path[:120]}")
-                blobs[path] = digest
-        raw, at, result = self.git("cat-file", "--batch", data=b"".join(d + b"\n" for d in blobs.values())), 0, {}
+                blobs[path] = digest.decode()
+        return blobs
+
+    def contents(self, blobs):
+        """The bytes of these places."""
+        raw, at, result = self.git("cat-file", "--batch", data=b"".join(d.encode() + b"\n" for d in blobs.values())), 0, {}
         for path in blobs:
             end = raw.index(b"\n", at)
             size = int(raw[at:end].split()[2])
@@ -446,39 +551,96 @@ class Exchange:
         return result
 
     def knowledges(self, commit):
-        """Readable knowledges of a commit, then those set aside with their reason."""
-        grouped, good, aside = {}, {}, {}
-        for path, raw in (self.files(commit) if commit else {}).items():
+        """Readable knowledges of a commit, then those set aside with their reason. A knowledge already judged is only opened when its text is used."""
+        grouped, rows, aside = {}, {}, {}
+        for path, blob in (self.listing(commit) if commit else {}).items():
             found = DOSSIER.fullmatch(path)
-            if found and path == f"knowledges/{tree.dossier(found[1], tree.DEFAULT_DEPTH)}/{found[2]}":
-                grouped.setdefault(found[1], {})[found[2]] = raw
-        for identity, files in grouped.items():
-            try:
-                good[identity] = unpack(identity, files)
-            except Later:
-                raise  # Nothing changes, the next reception looks again.
-            except Refused as reason:
-                aside[identity] = str(reason)
-        return good, aside
+            # The pages to browse are no part of a knowledge.
+            if found and path == f"knowledges/{tree.dossier(found[1], tree.DEFAULT_DEPTH)}/{found[2]}" and not PAGE.fullmatch(path.removeprefix("knowledges/")):
+                grouped.setdefault(found[1], {})[found[2]] = blob
+        read = few(lambda key: unpack(key, self.contents(grouped[key])))
+        names = {key: sha(compact([FORMAT, judged_by(), key, sorted(files.items())])) for key, files in grouped.items()}
+        with self.judgements() as known:
+            for key, name in names.items():
+                # The local and the remote tips hold mostly the same knowledges, so their rows are held once.
+                row = self.judged.get(name)
+                if row is None and (found := known.execute("SELECT row FROM judged WHERE name=?", (name,)).fetchone()):
+                    row = json.loads(found[0])
+                if row is not None:
+                    rows[key] = row
+            waiting = [key for key in names if key not in rows]
+            for start in range(0, len(waiting), TOGETHER):
+                batch = waiting[start:start + TOGETHER]
+                blobs = self.contents({(key, name): blob for key in batch for name, blob in grouped[key].items()})
+                for key in batch:
+                    try:
+                        # A later knowledge or a cut raises Later. Nothing changes then, the next reception looks again.
+                        rows[key] = described(unpack(key, {name: blobs[key, name] for name in grouped[key]}), seals)
+                    except Later:
+                        raise
+                    except Refused as reason:
+                        rows[key] = dict(aside=str(reason))
+                known.executemany("INSERT OR REPLACE INTO judged VALUES (?, ?, 0)", [(names[key], json.dumps(rows[key], ensure_ascii=False)) for key in batch])
+            now = int(time.time())
+            known.executemany("UPDATE judged SET seen=? WHERE name=? AND seen<?", [(now, name, now - KEPT) for name in names.values()])
+            known.execute("DELETE FROM judged WHERE seen<?", (now - 24 * KEPT,))
+        fresh = {name: rows[key] for key, name in names.items()}
+        self.judged = fresh | self.judged if len(self.judged) < 2 * len(fresh) else fresh
+        for key in [key for key, row in rows.items() if "aside" in row]:
+            aside[key] = rows.pop(key)["aside"]
+        return Shelf((key for key in names if key in rows), lambda key: Light(key, rows[key], rows[key]["meta"], read)), aside
 
-    def commit(self, parent, dossiers, message, *, pages=None):
-        """Write one commit without any working copy. Pages are the reading copies that people browse on GitHub."""
+    @contextmanager
+    def judgements(self):
+        """What this code already said of each knowledge of the branch, by the digests of its files. It can be lost without harm."""
+        path = self.folder / "registry" / "branch.sqlite"
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        for last in (False, True):
+            try:
+                with closing(sqlite3.connect(path, timeout=NETWORK)) as known, known:
+                    known.execute("CREATE TABLE IF NOT EXISTS judged (name TEXT PRIMARY KEY, row TEXT NOT NULL, seen INTEGER NOT NULL)")
+                    known.execute("SELECT count(*) FROM judged").fetchone()
+                break
+            except sqlite3.DatabaseError as error:
+                if last or isinstance(error, sqlite3.OperationalError):
+                    raise Later(f"the registry of the branch is not available: {error}") from None
+                path.unlink(missing_ok=True)  # Damaged, so everything is judged again.
+        try:
+            with closing(sqlite3.connect(path, timeout=NETWORK)) as known, known:
+                yield known
+        except sqlite3.Error as error:
+            raise Later(f"the registry of the branch is not available: {error}") from None
+
+    def commit(self, parent, dossiers, message, *, pages=()):
+        """Write one commit without any working copy. Pages are the reading copies that people browse on GitHub, given one after the other.
+
+        Everything goes through a file, so that a commit of the whole catalogue needs no more memory than a small one.
+        """
         name = self.author("name", "OmniScenda " + self.origin)
         mail = self.author("email", self.origin + "@omniscenda.invalid")
         body = message.encode()
-        out = [f"commit refs/exchange/next\ncommitter {name} <{mail}> {int(time.time())} +0000\ndata {len(body)}\n".encode(), body, b"\n"]
-        out.append(f"from {parent}\n".encode() if parent else b"")
-        for dossier in dossiers:
-            base = f"knowledges/{tree.dossier(dossier.identity, tree.DEFAULT_DEPTH)}"
-            # The page to browse stays until the forge computes the next one, so that no link breaks meanwhile.
-            present = self.git("ls-tree", "-r", "-z", "--name-only", parent, "--", base + "/").decode().split("\0") if parent else []
-            out += [f"D {name}\n".encode() for name in present if name and (dossier.withdrawn or not PAGE.fullmatch(name.removeprefix("knowledges/")))]
-            for path, raw in sorted(dossier.files.items()):
-                out += [f"M 100644 inline {base}/{path}\ndata {len(raw)}\n".encode(), raw, b"\n"]
-        for path, raw in sorted((pages or {}).items()):
-            out += [f"D knowledges/{path}\n".encode()] if raw is None else [f"M 100644 inline knowledges/{path}\ndata {len(raw)}\n".encode(), raw, b"\n"]
-        self.git("fast-import", "--quiet", "--force", "--date-format=raw", data=b"".join(out))
+        with tempfile.TemporaryFile(dir=self.folder) as out:
+            out.write(f"commit refs/exchange/next\ncommitter {name} <{mail}> {int(time.time())} +0000\ndata {len(body)}\n".encode() + body + b"\n")
+            out.write(f"from {parent}\n".encode() if parent else b"")
+            for dossier in dossiers:
+                base = f"knowledges/{tree.dossier(dossier.identity, tree.DEFAULT_DEPTH)}"
+                # The page to browse stays until the forge computes the next one, so that no link breaks meanwhile.
+                present = self.git("ls-tree", "-r", "-z", "--name-only", parent, "--", base + "/").decode().split("\0") if parent else []
+                out.writelines(f"D {name}\n".encode() for name in present if name and (dossier.withdrawn or not PAGE.fullmatch(name.removeprefix("knowledges/"))))
+                for path, raw in sorted(dossier.files.items()):
+                    out.write(f"M 100644 inline {base}/{path}\ndata {len(raw)}\n".encode() + raw + b"\n")
+            for path, raw in pages:
+                out.write(f"D knowledges/{path}\n".encode() if raw is None else f"M 100644 inline knowledges/{path}\ndata {len(raw)}\n".encode() + raw + b"\n")
+            out.flush()
+            out.seek(0)
+            self.git("fast-import", "--quiet", "--force", "--date-format=raw", source=out)
         return self.tip("refs/exchange/next")
+
+    def refreshed(self, commit):
+        """The same commit with its pages to browse. Nothing is written when they are already right."""
+        pages = self.pages(commit)
+        first = next(pages, None)
+        return commit if first is None else self.commit(commit, [], "Refresh the pages to browse", pages=chain([first], pages))
 
     def author(self, field, default):
         value = os.environ.get("OS_KNOWLEDGE_AUTHOR_" + field.upper(), default)
@@ -493,8 +655,7 @@ class Exchange:
             self.prepare()
             tip, shown = self.tip(LOCAL), self.current()
             known, _ = self.knowledges(tip)
-            present = Catalogue(shown, self.origin).dossiers()
-            changed = []
+            present, changed = Catalogue(shown, self.origin).dossiers(), []
             for key, links in rows.items():
                 mine = known.get(key) or present.get(key)
                 if mine and not mine.withdrawn:
@@ -581,7 +742,7 @@ class Exchange:
         for meta, name in zip(rows[::2], rows[1::2]):
             path = name.decode("utf-8", errors="replace")
             need(meta.split()[1] in (b"100644", b"000000") and PATH.fullmatch(path), f"the history of the branch holds something else than knowledges: {path[:120]}")
-        self.files(tip)
+        self.listing(tip)
         return tip
 
     def join(self, tip):
@@ -691,8 +852,7 @@ class Exchange:
                     return 0
                 count = len(self.waiting())
                 if self.origin == "forge":
-                    changes = self.pages(local)
-                    local = self.commit(local, [], "Refresh the pages to browse", pages=changes) if changes else local
+                    local = self.refreshed(local)
                 if local == remote:
                     self.status(pagesOf=local)
                     return 0
@@ -715,31 +875,53 @@ class Exchange:
         raise Refused("the other side keeps sending, try later")
 
     def pages(self, commit):
-        """What people browse on GitHub, computed by the forge alone. Only the differences travel, and an instance ignores them."""
+        """What people browse on GitHub, computed by the forge alone. Only the differences travel, one after the other, and an instance ignores them."""
         good, unread = self.knowledges(commit)
         last = Catalogue(self.current()).dossiers()
-        # What the site refused to show is not shown here either. Its former page stays.
-        refused = {key for key, d in good.items() if (key in last if d.withdrawn else key not in last or last[key].entry != d.entry)}
-        kept = unread.keys() | refused
-        used = {key: d for key, d in good.items() if key not in kept} | {key: last[key] for key in kept if key in last}
-        _, source = assemble(used, tree.read(self.release / tree.PROJECT), contribution_link=False)
-        places = {key: tree.dossier(key, tree.DEFAULT_DEPTH) for key, d in used.items() if not d.withdrawn}
-        for key, place in places.items():
-            if used[key].links.get("texts"):
-                page = f"{place}/README.md"
-                source[page] = browsed(source[page].decode(), used[key].entry["article"], used[key].links, written,
-                                       lambda target: posixpath.relpath(f"{places[target]}/README.md", place) if target in places else None).encode()
 
-        held = {name.removeprefix("knowledges/"): raw for name, raw in self.files(commit).items()}
+        def differ(one, other):
+            """The digests of two texts tell that they are the same. Two forms of one text are compared as read."""
+            records = [{name: digest for name, digest in d.meta["files"].items() if name.endswith("record.json") or name == "history.json"} for d in (one, other)]
+            return records[0] != records[1] and one.entry != other.entry
+
+        # What the site refused to show is not shown here either. Its former page stays.
+        refused = {key for key, d in good.items() if (key in last if d.withdrawn else key not in last or differ(last[key], d))}
+        kept = unread.keys() | refused
+        used = {key: d for key, d in good.items() if key not in kept and not d.withdrawn} | {key: last[key] for key in kept if key in last}
+        used = dict(sorted(used.items()))
+        need(used, "no knowledge to read")
+        groups = {key: d.meta["group"] for key, d in used.items()}
+        tree.check_groups(groups, used)
+        reading = Reading(lambda key: used[key].entry, {key: d.title for key, d in used.items()}, groups)
+        places = reading.paths
+        held = {name.removeprefix("knowledges/"): blob for name, blob in self.listing(commit).items()}
 
         def ours(name):
             """Its own page stays as it is, or comes back from its last readable edition. Without any, the lists that name it stay too."""
             inside = DOSSIER.fullmatch("knowledges/" + name)
             return PAGE.fullmatch(name) and (inside[1] not in kept or name not in held if inside else unread.keys() <= last.keys())
 
-        wanted = {name: raw for name, raw in source.items() if ours(name)}
-        present = {name: raw for name, raw in held.items() if ours(name)}
-        return {name: wanted.get(name) for name in wanted.keys() | present.keys() if wanted.get(name) != present.get(name)}
+        def source():
+            """Every page, one knowledge at a time."""
+            yield from ((name, raw) for name, raw in tree.project_files(tree.read(self.release / tree.PROJECT)).items() if name.endswith(".md"))
+            yield reading.catalogue(contribution_link=False)
+            yield from (reading.domain(domain) for domain in sorted(reading.domains))
+            yield from (reading.topic(group) for group in sorted(reading.members))
+            for key, dossier in used.items():
+                pages = reading.reading(key)
+                if dossier.links.get("texts"):
+                    page = f"{places[key]}/README.md"
+                    pages[page] = browsed(pages[page].decode(), dossier.entry["article"], dossier.links, written,
+                                          lambda target: posixpath.relpath(f"{places[target]}/README.md", places[key]) if target in places else None).encode()
+                yield from pages.items()
+
+        wanted = set()
+        for name, raw in source():
+            if ours(name):
+                wanted.add(name)
+                if held.get(name) != hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest():
+                    yield name, raw
+        yield from ((name, None) for name in held if name not in wanted and ours(name))
 
     def start(self, index=None):
         """Open the branch once, with every knowledge of the release and its exact address. Only the forge does it."""
@@ -777,7 +959,7 @@ class Exchange:
                                                    tree.DELIVERY["sha"](project)]))
         if required is None and self.status().get("inputs") == inputs and self.status().get("edition") == now.name:
             return False
-        release = Catalogue(self.release)
+        release = self.released()
         former = release if now == self.release else Catalogue(now)
         good, aside = self.knowledges(commit)
         hidden -= good.keys()
@@ -799,7 +981,7 @@ class Exchange:
                     allowed = dossier.revision > kept.revision or source == "branch" and dossier.revision == kept.revision and not kept.withdrawn
                     if allowed and not continues(kept, dossier):
                         aside[key], allowed = f"the {source} changes or omits an accepted revision", False
-                if allowed and (kept is None or not same(kept, dossier)) and source == "branch" and not dossier.withdrawn:
+                if allowed and source == "branch" and not dossier.withdrawn and (kept is None or not same(kept, dossier) and (kept.withdrawn or content(kept.meta) != content(dossier.meta))):
                     try:
                         assemble({key: dossier}, project)
                     except Later:
@@ -812,26 +994,32 @@ class Exchange:
         if required is not None:
             key = required.identity
             need(key in chosen and same(chosen[key], required), aside.get(key, "The completed edition cannot be shown."))
-        lost = [key for key, (_, entry) in former.entries.items()
-                if key not in gone | dropped | hidden and (key not in chosen or chosen[key].revision < entry["article"]["revision"])]
+        lost = [key for key, row in former.registry["rows"].items()
+                if key not in gone | dropped | hidden and (key not in chosen or chosen[key].revision < row["meta"]["revision"])]
         need(not lost, "a knowledge would be lost: " + ", ".join(lost[:3]))
-        files, _ = assemble(chosen, project)
-        name = tree.DELIVERY["sha"](tree.DELIVERY["inventory"](files))[:24]
-        edition = self.folder / "editions" / name
-        if edition.is_dir() and tree.scan(edition) != files:
-            need(edition != now, "the edition in use was changed on the disk")
-            shutil.rmtree(edition)
-        if not edition.is_dir():
-            pending = self.folder / "editions" / f".{name}.pending"
+        pending = self.folder / "editions" / ".next.pending"
+        shutil.rmtree(pending, ignore_errors=True)
+        pending.mkdir(mode=0o700)
+        try:
+            files, changed = compose(chosen, project, former, pending, former.registry["files"], need)
+            name = sha(tree.DELIVERY["inventory_from_digests"](files))[:24]
+            edition = self.folder / "editions" / name
+            if edition.is_dir() and digests_of(edition) != files:
+                need(edition != now, "the edition in use was changed on the disk")
+                shutil.rmtree(edition)
+            shown = edition if edition.is_dir() else pending
+            known = Catalogue(edition).registry if shown == edition else {}
+            if (known.get("by"), known.get("site")) != (written_by(), read_by()):
+                # What was written is read again from the disk. The rest was, when it was written.
+                same_writer, same_reader = former.registry["by"] == written_by(), former.registry["site"] == read_by()
+                registry = Catalogue(shown).described(former.registry["rows"] if same_writer else {}, changed, files=files, site=read_by())
+                self.read_by_the_site(shown, sorted(changed) if same_writer and same_reader else ())
+                if shown == pending:
+                    settle(pending)
+                    os.replace(pending, edition)
+                Catalogue(edition).keep(registry | dict(folder=name))
+        finally:
             shutil.rmtree(pending, ignore_errors=True)
-            pending.mkdir(mode=0o700)
-            for path, raw in files.items():
-                (pending / path).parent.mkdir(parents=True, exist_ok=True)
-                (pending / path).write_bytes(raw)
-            Catalogue(pending)
-            self.read_by_the_site(pending)
-            settle(pending)
-            os.replace(pending, edition)
         if edition != now:
             if now != self.release:
                 os.utime(now)  # Before the change, so that a cut never shortens the hour of its readers.
@@ -840,10 +1028,21 @@ class Exchange:
         self.clean(name)
         return edition != now
 
-    def read_by_the_site(self, edition):
-        """The code that serves the pages reads everything once. What it refuses is never shown."""
+    def released(self):
+        """The catalogue of the release, with its registry kept here: the code folder is never written."""
+        marks = sorted((str(path.relative_to(self.release)), info.st_size, info.st_mtime_ns) for path in self.release.rglob("*") if (info := path.lstat()) and path.is_file())
+        name = "release-" + sha(compact([REGISTRY, judged_by(), marks]))[:24]
+        place = self.folder / "registry" / f"{name}.json.z"
+        catalogue = Catalogue(self.release, registry=stored(place) or None)
+        if not catalogue.registered():
+            place.parent.mkdir(mode=0o700, exist_ok=True)
+            write(place, folded(catalogue.registry))
+        return catalogue
+
+    def read_by_the_site(self, edition, only=()):
+        """The code that serves the pages reads every new text once. What it refuses is never shown. `only` names them when it read the others before."""
         try:
-            done = sp.run(["php", str(RELEASE.parent / "bin/check-edition.php"), str(edition)], capture_output=True, text=True, timeout=NETWORK,
+            done = sp.run(["php", str(RELEASE.parent / "bin/check-edition.php"), str(edition), *only], capture_output=True, text=True, timeout=NETWORK,
                           env={"PATH": os.environ.get("PATH", "/usr/bin:/bin")})
         except (OSError, sp.TimeoutExpired) as error:
             raise Later(f"the site could not read the new edition: {type(error).__name__}") from None
@@ -855,6 +1054,10 @@ class Exchange:
         for path in (self.folder / "editions").iterdir():
             if path.name != name and time.time() - path.stat().st_mtime > KEPT and not path.is_symlink():
                 shutil.rmtree(path, ignore_errors=True)
+        shown = {path.name for path in (self.folder / "editions").iterdir()}
+        for path in (self.folder / "registry").glob("*.json.z"):
+            if path.name.removesuffix(".json.z") not in shown and time.time() - path.stat().st_mtime > KEPT:
+                path.unlink(missing_ok=True)
 
 
 def main():

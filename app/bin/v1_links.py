@@ -52,6 +52,10 @@ def ask_names(rows, invoke, usage):
     return {key: named(title, given.get(n, dict(proper=True, forms=[]))) for n, (key, title, _) in enumerate(rows, 1)}
 
 
+HEAD = 3  # Letters that sort the names.
+WITHIN = re.compile(r"[\w-]")
+
+
 class Names:
     """Every name of every subject, the longest first."""
 
@@ -64,8 +68,27 @@ class Names:
                 table = self.exact if proper else self.loose
                 table.setdefault(form if proper else form[0].casefold() + form[1:], set()).add(key)
         written = {*self.exact, *self.loose, *(f[0].upper() + f[1:] for f in self.loose)}
-        ordered = sorted(written, key=lambda f: (-len(f), f))
-        self.pattern = re.compile(r"(?<![\w-])(?:" + "|".join(map(re.escape, ordered)) + r")(?![\w-])") if ordered else None
+        # Names by their first letters: a word is compared with the few that begin like it, whatever their number.
+        self.begin = {}
+        for form in sorted(written, key=lambda f: (-len(f), f)):
+            self.begin.setdefault(form[:HEAD], []).append(form)
+        first = "".join(map(re.escape, sorted({form[0] for form in written})))
+        self.starts = re.compile(rf"(?<![\w-])(?=[{first}])") if written else None
+
+    def found(self, text):
+        """Where a whole name stands, from left to right, the longest one first."""
+        after = 0
+        for m in self.starts.finditer(text) if self.starts else ():
+            start = m.start()
+            if start < after:
+                continue
+            for size in range(HEAD, 0, -1):
+                name = next((n for n in self.begin.get(text[start:start + size], ()) if (len(n) == size or size == HEAD) and text.startswith(n, start)
+                             and not WITHIN.match(text, start + len(n))), None)
+                if name:
+                    after = start + len(name)
+                    yield start, after
+                    break
 
     def targets(self, name):
         return self.exact.get(name, set()) | self.loose.get(name[0].casefold() + name[1:], set())
@@ -78,8 +101,6 @@ def closed(text, breaks=()):
 
 def passages(identity, record, names, layout=None):
     """Every passage that names another subject, in reading order: text number, position, name and possible targets."""
-    if names.pattern is None:
-        return
     for number, raw in enumerate(texts(record)):
         text = raw.strip()
         shut = closed(text)
@@ -88,11 +109,10 @@ def passages(identity, record, names, layout=None):
         for block in rebuilt(text, breaks) if text else []:
             at = text.index(block, at) + len(block)
             cuts.append(at)
-        for m in names.pattern.finditer(text):
-            start, end = m.span()
+        for start, end in names.found(text):
             if any(a < end and start < b for a, b in shut) or any(start < cut < end for cut in cuts):
                 continue
-            found = names.targets(m.group()) - {identity}
+            found = names.targets(text[start:end]) - {identity}
             if found:
                 yield number, start, end, sorted(found)
 

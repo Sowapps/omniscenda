@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 
@@ -37,12 +38,24 @@ def verify(folder, issue, head, fingerprint):
     return hashlib.sha256(report).hexdigest()
 
 
+def measured():
+    """Every operation was measured with this very code, with the present knowledges and with 2,000, and none exceeded its limit."""
+    tool = runpy.run_path(str(ROOT / "tools/dev/checks/operations.py"))
+    code = tool["measured_code"]()
+    path = ROOT / "local/state/measures" / f"{code}.json"
+    found = json.loads(path.read_bytes()) if code and path.is_file() else {}
+    missing = [f"{group} with {size} knowledges" for group in tool["LIMITS"] for size in ("present", "2000") if size not in found.get(group, {})]
+    require(not missing, "Operations not measured with this code, or over their limit: " + ", ".join(missing) + ". Run tools/dev/checks/operations.py")
+
+
 def gate(base, path, issue, git):
     require(issue and issue > 0 and path, "Supply the private contract and review issue")
     head = git("rev-parse", "HEAD").decode().strip()
     require(not git("status", "--porcelain"), "Review the clean candidate")
     report = verify(ROOT / "local/state/waves" / str(issue), issue, head, contract(path))
     changes = git("diff", "--name-only", base+"..."+head, "--").decode().splitlines()
+    if any(re.match(r"app/(bin|src|config)/", p) for p in changes):
+        measured()
     if any(re.match(r"app/bin/(v1_(agent|source|note_composition)|investigate|model_adapter)", p) for p in changes):
         subprocess.run([sys.executable, "-IB", "tools/verify-v1.py", "agent-research"], cwd=ROOT, check=True)
     require(git("rev-parse", "HEAD").decode().strip() == head and not git("status", "--porcelain"),

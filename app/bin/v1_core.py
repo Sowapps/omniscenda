@@ -30,7 +30,7 @@ def catalogue_seconds():
 def catalogue_env(home):
     """Keep the PHP reader on the same edition as the Python caller."""
     env = {"OS_PRIVATE_HOME": str(home), "PATH": os.environ.get("PATH", os.defpath)}
-    return env | {key: os.environ[key] for key in ("OS_KNOWLEDGE_HOME", "OS_KNOWLEDGE_ORIGIN") if key in os.environ}
+    return env | {key: os.environ[key] for key in ("OS_KNOWLEDGE_HOME", "OS_KNOWLEDGE_ORIGIN", "OS_PAGE_CACHE") if key in os.environ}
 
 
 def installed_reading(read):

@@ -38,10 +38,9 @@ final class ArticleOverlay
             || array_intersect_key($overlays, $applied['catalogVersions'] ?? [])) {
             throw new \RuntimeException('Ambiguous article identity.');
         }
-        foreach ($overlays as $key => $overlay) {
-            self::reservePaths($state, (string) $key, $overlay['origin']['paths']);
-        }
-        $reader = self::reader($state);
+        $state = self::reserved($state, $overlays);
+        // A preparation holds the neighbours only, and gives the addresses that it computed for the whole catalogue.
+        $reader = array_replace(self::reader($state), isset($applied['originPaths']) ? ['paths'=>$applied['originPaths']] : []);
         $bundle = $applied['bundle'] ?? null;
         foreach ($overlays as $key => $overlay) {
             $id = (string) $key;
@@ -94,6 +93,15 @@ final class ArticleOverlay
             }
         }
         unset($state['_installedAdditions']);
+        return $state;
+    }
+
+    /** The same state, where each corrected subject keeps the address of its origin. */
+    public static function reserved(array $state, array $overlays): array
+    {
+        foreach ($overlays as $key => $overlay) {
+            self::reservePaths($state, (string) $key, $overlay['origin']['paths']);
+        }
         return $state;
     }
 

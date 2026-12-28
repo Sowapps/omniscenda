@@ -82,9 +82,11 @@ Keep the old path out of application arguments, environment and mounts.
    files or restore the private backup to a separate durable path. Preserve
    any new writes before a rollback.
 
-Page editions are generated in `app/var/cache/` when it is writable. That
-directory is disposable and may be cleared with services stopped. The
-application keeps editions in a private directory of the system temporary folder on a
+Prepared pages are kept in `app/var/cache/prepared-pages/` when it is writable, or
+in the folder that `OS_PAGE_CACHE` names. That
+directory is disposable and may be cleared with services stopped. Pages that nobody
+opened for three days leave it. The
+application keeps them in a private directory of the system temporary folder on a
 read-only deployment, or in memory when that folder is not safe. Old
 `.page-editions/` directories are expendable after the copy is verified.
 

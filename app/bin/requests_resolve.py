@@ -202,7 +202,8 @@ def _catalogue(pages):
     for page in pages:
         if not isinstance(page, dict):
             continue
-        article = page.get("technical", page)
+        # A field is asked only when it is there: any other one opens the text of the knowledge.
+        article = page["technical"] if "technical" in page else page
         if not isinstance(article, dict):
             continue
         fields = ("id", "title", "type", "slug", "lang")
@@ -214,7 +215,7 @@ def _catalogue(pages):
         url = page.get("url")
         if not isinstance(url, str) or not re.fullmatch(r"/(?:fr|en)/wiki/[^/?#\s\\]+", url):
             url = None
-        candidates.append({**article, "url": url})
+        candidates.append(article | {"url": url})
 
     counts = Counter(article["id"] for article in candidates)
     return {

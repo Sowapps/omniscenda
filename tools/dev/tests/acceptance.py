@@ -4,6 +4,7 @@ from pathlib import Path
 import runpy
 import tempfile
 import unittest
+from unittest.mock import patch
 
 api = runpy.run_path(str(Path(__file__).resolve().parents[1] / "git/acceptance.py"))
 
@@ -28,6 +29,23 @@ class Review(unittest.TestCase):
                 report.write_text(verdict)
                 with self.assertRaises(ValueError):
                     verify(folder,1,"head","contract")
+
+    def test_the_same_code_must_be_measured_with_both_sizes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "tools/dev/checks").mkdir(parents=True)
+            (root / "local/state/measures").mkdir(parents=True)
+            (root / "tools/dev/checks/operations.py").write_text('LIMITS = {"reading": {}, "exchange": {}}\ndef measured_code():\n    return "abc"\n')
+            measured = api["measured"]
+            receipt = root / "local/state/measures/abc.json"
+            with patch.dict(measured.__globals__, ROOT=root):
+                with self.assertRaisesRegex(ValueError, "not measured with this code"):
+                    measured()
+                receipt.write_text(json.dumps(dict(reading={"present": 1, "2000": 1}, exchange={"present": 1})))
+                with self.assertRaisesRegex(ValueError, "exchange with 2000 knowledges"):
+                    measured()
+                receipt.write_text(json.dumps(dict(reading={"present": 1, "2000": 1}, exchange={"present": 1, "2000": 1})))
+                measured()
 
 
 if __name__ == "__main__":

@@ -10,162 +10,299 @@ use InvalidArgumentException;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
-use UnexpectedValueException;
 
 final class PageEdition
 {
-    private const VERSION = 3;
+    private const VERSION = 4;
     // It detects a damaged entry. The slot is already private to the account of the site, so a slower digest would add nothing.
     public const SEAL = 'xxh128';
-    private const SEAL_LENGTH = 32;
     private const JSON = JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION;
 
+    /** Tries of a preparation, when what it depends on changes meanwhile. */
+    private const PREPARING = 3;
+    /** A visit without any page waits for them longer than for an ordinary answer. */
+    private const SECONDS = 180;
+    /** Seconds before a preparation that failed beside the visits is tried again. */
+    private const PAUSE = 30;
+    /** Seconds after which pages that nobody opened are removed. */
+    private const UNUSED = 3 * 86400;
+    private const USED = 3600;
+    /** How many times this process prepared pages. */
+    public static int $prepared = 0;
+
     /**
-     * The builder uses the supplied state for one locale and use and returns
-     * an array of public JSON data. Store and PageEdition calls must stay
-     * outside the builder.
+     * The prepared pages of one language. A visit opens the parts it needs.
+     *
+     * When only the installed catalogue changed, a visit reads the former edition while the next one is prepared beside it. Subjects that left
+     * the catalogue are closed at once. Any change of the rights, of the decisions, of the private records or of the code waits for its own pages.
      */
-    public static function read(string $home, string $lang, bool $export, callable $build, string $purpose = 'read'): array
+    public static function shelf(string $home, string $lang, bool $export): PageShelf
     {
         if (!preg_match('/^(fr|en)(-(?:[a-z]{2}|[0-9]{3}))?$/D', $lang)) {
             throw new InvalidArgumentException('Unsupported edition language.');
         }
-        if (!in_array($purpose, ['read', 'page'], true)) {
-            throw new InvalidArgumentException('Unsupported edition purpose.');
-        }
-
         $home = StoragePath::instance($home);
-        $data = StoragePath::check($home . '/data');
-        self::requirePrivateDirectory($home);
-        self::requirePrivateDirectory($data);
-        $directory = StoragePath::editionCache($home);
-        $inventories = BundledKnowledge::inventories();
-        // A visit proves the installed bytes and reads the current decisions. Only a rebuild decodes the whole catalogue.
-        [$seal, $illustrated] = BundledKnowledge::verified();
-        $decisions = Application::decisions($home);
-        $verifyBundle = static function () use ($inventories, $illustrated): void {
-            BundledKnowledge::requireUnchanged($inventories, $illustrated);
-        };
-        $projection = hash('sha256', $seal . "\0" . InstalledCatalogue::seal() . "\0" . $decisions);
-        $fingerprint = static fn(): string => hash('sha256', self::fingerprint($data, $lang) . $projection);
-        // Use the current verified bundle for bytes, never a cached rendition.
-        $issued = PageComposition::issuedFiles($illustrated, substr($lang, 0, 2));
-        $rebuild = static function (?callable $publish = null) use ($data, $fingerprint, $lang, $export, $build, $decisions, $issued, $verifyBundle): array {
-            $applied = ['bundle'=>BundledKnowledge::read()] + ($decisions === '' ? [] : json_decode($decisions, true, 64, JSON_THROW_ON_ERROR));
-            $store = new Store($data);
-            for ($attempt = 0; $attempt < 3; ++$attempt) {
-                [$result, $from, $until] = $store->transaction(static function (array $state) use ($fingerprint, $lang, $export, $build, $applied, $issued, $publish, $verifyBundle): array {
-                    $view = Application::merge($state, $applied);
-                    $input = $fingerprint();
-                    $now = microtime(true);
-                    $from = PHP_INT_MIN;
-                    $until = null;
-                    self::limitRights($view, $now, $from, $until);
-                    if (class_exists(PageMedia::class)) {
-                        $assets = PageMedia::assets(substr($lang, 0, 2));
-                        self::limitRights($assets, $now, $from, $until);
-                    }
-
-                    $edition = hash('sha256', json_encode([$input, $from, $until], self::JSON));
-                    $result = $build($view, $edition, $applied['bundle']);
-                    if (!is_array($result)) {
-                        throw new UnexpectedValueException('The edition builder must return an array.');
-                    }
-                    if ($input !== $fingerprint()) {
-                        throw new RuntimeException('Edition dependencies changed during projection.');
-                    }
-                    if ($publish !== null && self::inWindow(microtime(true), $from, $until)
-                        && !PageComposition::present($view['catalog'] ?? [])) {
-                        $record = self::cacheRecord($result, $issued, $input, $export, $from, $until);
-                        if ($record !== null) {
-                            $publish($record);
-                        }
-                    }
-                    $verifyBundle();
-                    return [$result, $from, $until];
-                });
-                if (self::inWindow(microtime(true), $from, $until)) {
-                    return $result;
-                }
+        [$found, $fresh] = self::kept($home, $lang, StoragePath::editionCache());
+        if ($found !== null) {
+            if (!$fresh) {
+                self::prepareBeside($home, $lang, $found->path);
             }
-            throw new RuntimeException('Rights changed repeatedly during edition projection.');
-        };
-
-        if ($directory === null) {
-            return $rebuild();
+            return $found->for($export);
         }
+        return self::prepare($home, $lang)->for($export);
+    }
 
-        // One regional slot per family and purpose. The fingerprint still binds the exact tag.
-        $slot = $directory . '/' . substr($lang, 0, 2) . (strlen($lang) > 2 ? '-regional' : '')
-            . ($export ? '-export' : '-' . $purpose);
-        $path = $slot . '.cache';
-        $lockPath = $slot . '.lock';
-        $lock = self::openPrivateFile($lockPath, create: true);
-        if ($lock === null) {
-            return $rebuild();
-        }
-        $usable = static fn(): bool => StoragePath::editionCache($home) === $directory
-            && self::matchesPrivateFile($lockPath, $lock);
-        $lookup = static function () use ($data, $path, $fingerprint, $export, $issued, $verifyBundle, $usable): ?array {
-            // Store locks the data directory itself for publication and recovery.
-            $storeLock = @fopen($data, 'rb');
-            if ($storeLock === false) {
-                throw new RuntimeException('Cannot open the store directory for edition lookup.');
-            }
-            try {
-                if (!flock($storeLock, LOCK_SH)) {
-                    throw new RuntimeException('Cannot lock the store for edition lookup.');
-                }
-                $input = $fingerprint();
-                $record = $usable() ? self::cached($path, $input, $export) : null;
-                if ($record === null) {
-                    return null;
-                }
-                $result = $record['result'];
-                foreach ($result['assets'] ?? [] as $url => $file) {
-                    if (str_starts_with((string) $url, '/media/composition/')) {
-                        $current = $issued[$url] ?? null;
-                        if ($current === null || array_diff_key($current, ['bytes'=>true]) !== $file) {
-                            return null;
-                        }
-                        $result['assets'][$url] = $current;
-                    }
-                }
-                $verifyBundle();
-                return self::inWindow(microtime(true), $record['from'], $record['until']) ? $result : null;
-            } finally {
-                fclose($storeLock);
-            }
-        };
-
-        // Per-slot single flight. Readers can use a complete atomic publication
-        // without acquiring the slot lock.
+    /** Prepare the pages of one language now, unless they are ready. One preparation at a time: the others wait for it. */
+    public static function prepare(string $home, string $lang): PageShelf
+    {
+        $home = StoragePath::instance($home);
+        $directory = StoragePath::editionCache();
+        // One preparation of one language at a time, so that the next one takes what the first one made.
+        $lock = $directory === null ? null : self::openPrivateFile($directory . '/' . substr($lang, 0, 2) . '.lock', create: true);
         try {
-            $result = $lookup();
-            if ($result !== null) {
-                return $result;
-            }
-            if (!$usable() || !@flock($lock, LOCK_EX)) {
-                return $rebuild();
-            }
-            return $lookup() ?? $rebuild(static function (string $record) use ($path, $usable): void {
-                if ($usable()) {
-                    self::publish($path, hash(self::SEAL, $record) . "\n" . $record);
+            if ($lock !== null && flock($lock, LOCK_EX)) {
+                [$found, $fresh] = self::kept($home, $lang, $directory);
+                if ($fresh) {
+                    return $found;
                 }
-            });
+            }
+            if (PHP_SAPI !== 'cli') {
+                set_time_limit(self::SECONDS);
+            }
+            for ($attempt = 0; $attempt < self::PREPARING; ++$attempt) {
+                $shelf = self::write($home, $lang, $lock === null ? null : $directory);
+                if ($shelf !== null) {
+                    return $shelf;
+                }
+            }
+            throw new RuntimeException('What the pages depend on changed repeatedly during their preparation.');
         } finally {
-            fclose($lock);
+            if ($lock !== null) {
+                fclose($lock);
+            }
         }
     }
 
-    private static function fingerprint(string $data, string $lang): string
+    /** A file is named by all that its pages depend on, except the installed knowledges. */
+    private static function slot(string $directory, string $lang, string $own): string
+    {
+        return $directory . '/' . $lang . '-' . substr($own, 0, 32) . '.shelf';
+    }
+
+    /** Everything that a prepared page depends on: first what closes it at once, then the installed catalogue. */
+    private static function dependencies(string $home, string $lang): array
+    {
+        $data = StoragePath::check($home . '/data');
+        self::requirePrivateDirectory($home);
+        self::requirePrivateDirectory($data);
+        $inventories = BundledKnowledge::inventories();
+        [$seal, $illustrated] = BundledKnowledge::proved();
+        $decisions = Application::decisions($home);
+        $issued = PageComposition::issuedFiles($illustrated, substr($lang, 0, 2));
+        $files = array_map(static fn(array $file): array => array_diff_key($file, ['bytes'=>true]), $issued);
+        $issued = json_encode($files, self::JSON);
+        return [
+            'own'=>static fn(): string => hash('sha256', self::code($lang) . "\0" . self::record($data) . "\0" . $decisions . "\0" . $issued),
+            'code'=>self::code($lang) . "\0" . $issued,
+            'catalogue'=>hash('sha256', $seal . "\0" . InstalledCatalogue::path() . "\0" . InstalledCatalogue::seal()),
+            'verify'=>static function () use ($inventories, $illustrated): void {
+                BundledKnowledge::requireUnchanged($inventories, $illustrated);
+            },
+            'data'=>$data, 'applied'=>$decisions === '' ? [] : json_decode($decisions, true, 64, JSON_THROW_ON_ERROR),
+        ];
+    }
+
+    /** @return array{?PageShelf, bool} The kept pages that this visit may read, and whether they are those of the present catalogue. */
+    private static function kept(string $home, string $lang, ?string $directory): array
+    {
+        InstalledCatalogue::follow(null);
+        $needs = self::dependencies($home, $lang);
+        // The store is locked by its writers only for the time of a write.
+        $lock = @fopen($needs['data'], 'rb');
+        if ($lock === false || !flock($lock, LOCK_SH)) {
+            throw new RuntimeException('Cannot lock the store for edition lookup.');
+        }
+        try {
+            $own = $needs['own']();
+        } finally {
+            fclose($lock);
+        }
+        $needs['verify']();
+        $path = $directory === null ? null : self::slot($directory, $lang, $own);
+        $stream = $path === null ? null : self::openPrivateFile($path);
+        $shelf = $stream === null ? null : PageShelf::open($stream, false);
+        if ($shelf === null) {
+            return [null, false];
+        }
+        $shelf->applied = $needs['applied'];
+        $shelf->path = $path;
+        if (time() - (int)@filemtime($path) > self::USED) {
+            @touch($path);
+        }
+        $from = $shelf->meta('from');
+        $until = $shelf->meta('until');
+        if ($shelf->meta('own') !== $own || $shelf->meta('lang') !== $lang || !is_int($from) && !is_float($from) || !self::inWindow(microtime(true), $from, $until)) {
+            return [null, false];
+        }
+        if ($shelf->meta('catalogue') === $needs['catalogue']) {
+            return [$shelf, true];
+        }
+        $folder = (string)$shelf->meta('folder');
+        // A release is replaced in its place, with its code. Only a received edition stays as it was, for a while.
+        if ($folder === InstalledCatalogue::release() || !is_file($folder . '/knowledges.sha256')) {
+            return [null, false];
+        }
+        $gone = BundledKnowledge::missing($shelf->section('graph'));
+        InstalledCatalogue::follow($folder);
+        return [$shelf->without($gone), false];
+    }
+
+    /** Null when something changed meanwhile. The former pages stay in place until the new ones are complete. */
+    private static function write(string $home, string $lang, ?string $directory): ?PageShelf
+    {
+        InstalledCatalogue::follow(null);
+        ++self::$prepared;
+        $needs = self::dependencies($home, $lang);
+        // The state is read once. Writers never wait for a preparation.
+        [$state, $own] = (new Store($needs['data']))->transaction(static fn(array $state): array => [$state, $needs['own']()]);
+        $pending = $directory === null ? null : $directory . '/' . substr($lang, 0, 2) . '.pending';
+        $stream = false;
+        if ($pending !== null) {
+            clearstatcache(true, $pending);
+            if (@lstat($pending) === false || @unlink($pending)) {
+                $mask = umask(0077);
+                $stream = @fopen($pending, 'x+b');
+                umask($mask);
+            }
+        }
+        if ($stream === false) {
+            $pending = null;
+            $stream = tmpfile() ?: throw new RuntimeException('Cannot prepare the pages.');
+        }
+        try {
+            $from = PHP_INT_MIN;
+            $until = null;
+            $now = microtime(true);
+            $rights = static function (array &$view) use ($now, $lang, &$from, &$until): void {
+                self::limitRights($view, $now, $from, $until);
+            };
+            $assets = PageMedia::assets(substr($lang, 0, 2));
+            $rights($assets);
+            $writer = new PageShelfWriter($stream);
+            $ground = self::ground($lang, $state, $needs['applied'], $needs['code']);
+            $edition = (new PagePreparation($lang, $directory === null ? null : self::former($directory, $lang, $ground, $now)))->write($writer, $state, $needs['applied'], $rights);
+            $writer->finish(['lang'=>$lang, 'own'=>$own, 'ground'=>$ground, 'catalogue'=>$needs['catalogue'], 'folder'=>InstalledCatalogue::path(),
+                'from'=>$from, 'until'=>$until, 'edition'=>$edition]);
+            $needs['verify']();
+            if ($needs['own']() !== $own || !self::inWindow(microtime(true), $from, $until)) {
+                return null;
+            }
+            // A reviewed composition holds private files. Its pages are prepared again at each visit and never kept.
+            if ($pending !== null && !PageComposition::present(($state['catalog'] ?? []) + ($needs['applied']['catalog'] ?? []))
+                && @rename($pending, self::slot($directory, $lang, $own))) {
+                $pending = null;
+                self::tidy($directory, self::slot($directory, $lang, $own));
+            }
+            $shelf = PageShelf::open($stream, false) ?? throw new RuntimeException('Cannot read the prepared pages.');
+            $shelf->applied = $needs['applied'];
+            return $shelf;
+        } finally {
+            if ($pending !== null) {
+                @unlink($pending);
+            }
+        }
+    }
+
+    /**
+     * What this site adds to every page: the code, its holds and its corrections. The subjects of this site are left out: the pages of their
+     * neighbours name them one by one.
+     */
+    private static function ground(string $lang, array $state, array $applied, string $code): string
+    {
+        return hash('sha256', $code . "\0" . serialize([$lang, array_diff_key($state, array_flip(['version', 'catalog', 'catalogVersions', 'pageRegistry', 'legacyPaths'])),
+            array_diff_key($applied, array_flip(['catalog', 'catalogVersions', 'history', 'localArticleIds', 'reservedPaths'])),
+            // An event that only tells an edition of a subject of this site changes no other page. Any other one can hold a source.
+            array_values(array_filter($applied['history'] ?? [], static fn(array $event): bool => !in_array($event['op'] ?? null, ['publish', 'correct'], true) || isset($event['sourceReplacement'])))]));
+    }
+
+    /** The last pages prepared on the same ground, whatever the instance. Those whose subject and neighbours did not change serve again. */
+    private static function former(string $directory, string $lang, string $ground, float $now): ?PageShelf
+    {
+        $paths = glob($directory . '/' . $lang . '-*.shelf') ?: [];
+        usort($paths, static fn(string $a, string $b): int => (int)@filemtime($b) <=> (int)@filemtime($a));
+        foreach ($paths as $path) {
+            $stream = self::openPrivateFile($path);
+            $shelf = $stream === null ? null : PageShelf::open($stream, false);
+            if ($shelf?->meta('ground') === $ground && self::inWindow($now, $shelf->meta('from'), $shelf->meta('until'))) {
+                $shelf->path = $path;
+                return $shelf;
+            }
+        }
+        return null;
+    }
+
+    /** Remove the pages that nobody opened for some days, and those of the former versions of this code. */
+    private static function tidy(string $directory, string $new): void
+    {
+        $old = time() - self::UNUSED;
+        foreach (glob($directory . '/*.{shelf,tried}', GLOB_BRACE) ?: [] as $path) {
+            if ($path !== $new && (int)@filemtime($path) < $old) {
+                @unlink($path);
+            }
+        }
+        foreach (glob(dirname($directory) . '/{omniscenda-,}page-editions-*', GLOB_BRACE) ?: [] as $folder) {
+            $files = glob($folder . '/{fr,en}*.{cache,lock,pending}', GLOB_BRACE) ?: [];
+            if (!is_link($folder) && max([0, ...array_map(static fn(string $file): int => (int)@filemtime($file), $files)]) < time() - 86400) {
+                array_map(static fn(string $file): bool => @unlink($file), $files);
+                @rmdir($folder);
+            }
+        }
+    }
+
+    /** Start one preparation in its own process, with its own memory. The visit does not wait for it. */
+    private static function prepareBeside(string $home, string $lang, string $path): void
+    {
+        $lock = self::openPrivateFile(dirname($path) . '/' . substr($lang, 0, 2) . '.lock', create: true);
+        if ($lock === null) {
+            return;
+        }
+        $free = flock($lock, LOCK_EX | LOCK_NB);
+        fclose($lock);
+        $tried = substr($path, 0, -strlen('.shelf')) . '.tried';
+        clearstatcache(true, $tried);
+        if (!$free || time() - (int)@filemtime($tried) < self::PAUSE) {
+            return;  // Another process prepares them already, or the last one failed a moment ago.
+        }
+        @touch($tried);
+        $env = ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'OS_PRIVATE_HOME'=>$home];
+        foreach (['OS_KNOWLEDGE_HOME', 'OS_KNOWLEDGE_ORIGIN', 'OS_PAGE_CACHE', 'TMPDIR', 'PHP_INI_SCAN_DIR'] as $name) {
+            $value = getenv($name);
+            if ($value !== false) {
+                $env[$name] = $value;
+            }
+        }
+        $app = dirname(__DIR__, 2);
+        $null = ['file', '/dev/null', 'r'];
+        $process = @proc_open(['/bin/sh', '-c', 'nice -n 10 php "$0" "$1" </dev/null >/dev/null 2>&1 &', "$app/bin/prepare-pages.php", $lang],
+            [$null, ['file', '/dev/null', 'a'], ['file', '/dev/null', 'a']], $pipes, $app, $env);
+        if (is_resource($process)) {
+            proc_close($process);  // The shell ends at once and leaves the preparation behind it.
+        }
+    }
+
+    /** The private records, as they stand on the disk. */
+    private static function record(string $data): string
     {
         clearstatcache(true);
         $state = $data . '/state.json';
         if (is_link($state)) {
             throw new RuntimeException('The store state file must be a regular file.');
         }
+        return file_exists($state) ? self::digestFile($state) : '';
+    }
 
+    private static function code(string $lang): string
+    {
         $root = dirname(__DIR__, 2);
         $files = [];
         foreach (['src/PrivateV1', 'public/media'] as $tree) {
@@ -192,9 +329,7 @@ final class PageEdition
         }
         ksort($files, SORT_STRING);
 
-        return hash('sha256', json_encode([
-            self::VERSION, $lang, file_exists($state) ? self::digestFile($state) : null, $files,
-        ], self::JSON));
+        return hash('sha256', json_encode([self::VERSION, $lang, $files], self::JSON));
     }
 
     private static function digestFile(string $path): string
@@ -252,66 +387,6 @@ final class PageEdition
         return $from <= $now && ($until === null || $now < $until);
     }
 
-    private static function cacheRecord(
-        array $result, array $issued, string $input, bool $export, int|float $from, int|float|null $until,
-    ): ?string {
-        // Only public, bundle-bound placements may cache their metadata.
-        foreach ($result['assets'] ?? [] as $url => $file) {
-            if (str_starts_with((string) $url, '/media/composition/')) {
-                if (!isset($issued[$url]) || $issued[$url] !== $file) {
-                    return null;
-                }
-                unset($result['assets'][$url]['bytes']);
-            }
-        }
-        $portable = json_encode($result, self::JSON);
-        if (json_decode($portable, true, 512, JSON_THROW_ON_ERROR) !== $result) {
-            throw new UnexpectedValueException('The edition builder must return JSON-compatible arrays and scalars.');
-        }
-        // Only arrays and scalars get here. This form reads three times faster than JSON.
-        return serialize(compact('input', 'export', 'from', 'until', 'result'));
-    }
-
-    private static function cached(string $path, string $input, bool $export): ?array
-    {
-        $stream = self::openPrivateFile($path);
-        if ($stream === null) {
-            return null;
-        }
-        try {
-            $bytes = @stream_get_contents($stream);
-        } finally {
-            fclose($stream);
-        }
-        if ($bytes === false || ($bytes[self::SEAL_LENGTH] ?? '') !== "\n") {
-            return null;
-        }
-        $sealed = substr($bytes, self::SEAL_LENGTH + 1);
-        if (!hash_equals(hash(self::SEAL, $sealed), substr($bytes, 0, self::SEAL_LENGTH))) {
-            return null;
-        }
-        try {
-            // No class of the application is ever instantiated from an entry. Any object makes its shape invalid below.
-            $record = @unserialize($sealed, ['allowed_classes' => false]);
-            if (!is_array($record)) {
-                return null;
-            }
-            $from = $record['from'] ?? null;
-            $until = $record['until'] ?? null;
-            if (($record['input'] ?? null) !== $input || ($record['export'] ?? null) !== $export
-                || !(is_int($from) || is_float($from))
-                || !is_finite($from)
-                || !array_key_exists('until', $record) || !($until === null || is_int($until) || is_float($until))
-                || ($until !== null && !is_finite($until))
-                || !is_array($record['result'] ?? null) || !is_array($record['result']['assets'] ?? [])) {
-                return null;
-            }
-            return self::inWindow(microtime(true), $from, $until) ? $record : null;
-        } catch (\Throwable) {
-            return null;
-        }
-    }
-
     private static function requirePrivateDirectory(string $path): void
     {
         clearstatcache(true, $path);
@@ -357,36 +432,5 @@ final class PageEdition
             return null;
         }
         return $stream;
-    }
-
-    private static function publish(string $path, string $bytes): void
-    {
-        $pending = $path . '.pending';
-        // The slot lock excludes any other owner of this staging name.
-        clearstatcache(true, $pending);
-        if (@lstat($pending) !== false && !@unlink($pending)) {
-            return;
-        }
-        $mask = umask(0077);
-        try {
-            $stream = @fopen($pending, 'xb');
-        } finally {
-            umask($mask);
-        }
-        if ($stream === false) {
-            return;
-        }
-        try {
-            try {
-                $complete = @fwrite($stream, $bytes) === strlen($bytes) && @fflush($stream);
-            } finally {
-                $closed = @fclose($stream);
-            }
-            if ($complete && $closed) {
-                @rename($pending, $path);
-            }
-        } finally {
-            @unlink($pending);
-        }
     }
 }

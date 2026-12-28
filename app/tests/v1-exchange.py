@@ -230,6 +230,36 @@ class ExchangeTests(unittest.TestCase):
         subjects = self.remote_git("log", "--format=%s", f"{since}..{ref or exchange.LOCAL}").decode().splitlines()
         return [subject for subject in subjects if subject != "Refresh the pages to browse"]
 
+    def test_an_edition_written_from_the_former_one_is_the_same_as_a_whole_one(self):
+        def whole(side):
+            """The edition in use holds what one built from nothing would hold."""
+            shown = exchange.Catalogue(side.current())
+            files, _ = exchange.assemble({**shown.dossiers(), **shown.withdrawn}, project())
+            self.assertEqual(files, tree.scan(side.current()))
+            return side.current()
+
+        self.accept(self.forge, 4, entry(4, target=1))
+        first = whole(self.forge)
+        before = tree.scan(first)
+        self.accept(self.forge, 5, entry(5, target=4))
+        second = whole(self.forge)
+        kept = "markdown/" + identity(1) + ".1.en.md"
+        self.assertEqual((first / kept).stat().st_ino, (second / kept).stat().st_ino)  # Shared on the disk.
+        # Another title changes the copies of the knowledges that name it.
+        self.accept(self.forge, 4, entry(4, revision=2, title="Another title", previous=entry(4, target=1)))
+        whole(self.forge)
+        self.assertEqual(before, tree.scan(first))
+        # A damaged copy, a lost one and a damaged index are written again and never shared.
+        now = self.forge.current()
+        for damage in (lambda: (now / kept).unlink(), lambda: (now / kept).write_bytes(b"x")), (lambda: (now / "markdown/index-0.json").write_bytes(b"{}"),):
+            for step in damage:
+                step()
+            number = 6 if len(damage) == 2 else 7
+            self.accept(self.forge, number, entry(number))
+            now = whole(self.forge)
+        self.forge.accept(exchange.withdraw(exchange.Catalogue(now).dossiers()[identity(5)]))
+        whole(self.forge)
+
     def assert_wire(self, number, dossier, *, commit=None):
         self.assertEqual(dossier.files, self.remote_dossier(number, commit), identity(number))
 

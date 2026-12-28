@@ -14,7 +14,6 @@ import subprocess
 import sys
 from urllib.parse import quote
 
-from v1_catalogue import catalogue
 from v1_core import catalogue_env, Problem, canonical, digest, require
 
 HEX = re.compile(r"[0-9a-f]{64}")
@@ -108,10 +107,6 @@ def check_snapshot(data, edition):
         require(sha(data["snapshot"]) == edition, "Snapshot unavailable. Restart with the current snapshot.", 409)
 
 
-def public_catalogue(ctx, lang):
-    return catalogue(ctx, lang) if len(lang) == 2 else bridge(ctx, lang, "catalogue")
-
-
 def search(ctx, data, lang):
     query = alias(data, "q", "text")
     require(("id" in data) != (query is not None), "Select text or an identifier.")
@@ -195,9 +190,9 @@ def walk(view, start, direction, role, depth, bound):
 def show(ctx, data, lang):
     target = subject(data.get("id"))
     depth = number({"depth": alias(data, "depth", "maxDepth", 0)}, "depth", 0, 3)
-    view = public_catalogue(ctx, lang)
+    view = bridge(ctx, lang, "article", id=target)
     check_snapshot(data, view["edition"])
-    article = article_index(view).get(target)
+    article = view["article"]
     require(article is not None, "Article unavailable.", 404)
     article = dict(article, sources=[
         dict(ref, citationId=citation_key(target, article["revision"], ref["id"]))
@@ -226,7 +221,7 @@ def traverse(ctx, data, lang):
 def snapshots(ctx, data, lang):
     scope = choice(data, "scope", ("current", "general"), "general")
     selected = iso_day(data["date"]) if "date" in data else None
-    view = bridge(ctx, lang, "timeline") if scope == "general" else public_catalogue(ctx, lang)
+    view = bridge(ctx, lang, "timeline" if scope == "general" else "edition")
     edition = view["edition"]
     entries = [] if selected else [{"id": edition, "lang": lang, "current": True}]
     for day, revisions in sorted(view.get("days", {}).items(), reverse=True):
@@ -300,10 +295,10 @@ def history(ctx, data, lang):
 def citation(ctx, data, lang):
     target = string(data, "id", maximum=512)
     # Do not silently substitute the current citation for a historical snapshot.
-    edition = public_catalogue(ctx, lang)["edition"]
+    edition = bridge(ctx, lang, "edition")["edition"]
     check_snapshot(data, edition)
     result = bridge(ctx, lang, "citation", id=target)
-    require(public_catalogue(ctx, lang)["edition"] == edition, "Reading selection changed. Retry the request.", 409)
+    require(bridge(ctx, lang, "edition")["edition"] == edition, "Reading selection changed. Retry the request.", 409)
     return dict(result, snapshot=edition)
 
 

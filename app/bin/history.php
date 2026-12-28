@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-use App\PrivateV1\{PageAdmission, PageHttp, PageLibrary, PagePackage, PageSearch, PublicRead, Citations,
-    ReadingHistory, ReadingHttp, ReadingSource, Service, Store};
+use App\PrivateV1\{PageHttp, PagePackage, PageSearch, PageShelf, ReadingHttp, ReadingRecords, Service};
 
 if (PHP_SAPI !== 'cli') {
     exit(1);
@@ -12,7 +11,7 @@ umask(0077);
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 /** Return only public page data, with root-to-match paths through visible inclusions. */
-function searchPages(array $view, array $input): array
+function searchPages(PageShelf $view, array $input): array
 {
     $pages = $view['pages'];
     $lang = substr($input['lang'], 0, 2);
@@ -47,66 +46,32 @@ function searchPages(array $view, array $input): array
 }
 
 /** Keep the stored edge direction. The standard technical view already adds inverse edges. */
-function graph(array $state, string $lang): array
+function graph(PageShelf $view): array
 {
-    $view = PageLibrary::build($state, $lang, false);
-    $articles = array_values(array_filter(array_column($view['pages'], 'technical')));
-    $projected = array_column($articles, null, 'id');
-    $visible = array_fill_keys(array_column($articles, 'id'), true);
-    $catalog = array_intersect_key(PageAdmission::catalog($state), $visible);
-    $candidates = [];
-    foreach ($catalog as $row) {
-        $candidate = Citations::project($row, false);
-        if ($candidate !== null) {
-            $candidates[] = $candidate;
-        }
-    }
+    $articles = array_filter($view['pages']->light(), static fn(array $row): bool => $row['technical']);
     $edges = [];
-    foreach (PublicRead::project($candidates) as $article) {
-        $rawEdges = [];
-        foreach ($catalog[$article['id']]['relations'] as $row) {
-            if (is_array($row) && is_string($row['kind'] ?? null) && is_string($row['target'] ?? null)) {
-                $rawEdges[$row['kind']][$row['target']][] = $row;
+    foreach ($view->section('edges') as $source => $rows) {
+        foreach ($rows as [$target, $kind, $refs]) {
+            if (isset($articles[$source], $articles[$target])) {
+                $edges[] = ['source'=>(string)$source, 'target'=>$target, 'kind'=>$kind,
+                    'label'=>$articles[$target]['title'], 'revision'=>$articles[$source]['revision'],
+                    'refs'=>$refs, 'evidenceCoverage'=>$refs === [] ? 'unavailable' : 'cited'];
             }
-        }
-        $sources = array_column($article['sources'], 'id');
-        $visibleRelations = [];
-        foreach ($projected[$article['id']]['relations'] as $relation) {
-            $visibleRelations[$relation['kind']][$relation['target']] = true;
-        }
-        foreach ($article['relations'] as $edge) {
-            $kind = strtolower(str_replace([' ', '-'], '_', trim($edge['kind'])));
-            if (!isset($visibleRelations[$kind][$edge['target']])) {
-                continue;
-            }
-            $matches = $rawEdges[$edge['kind']][$edge['target']];
-            $refs = (count($matches) === 1) ? ($matches[0]['refs'] ?? []) : [];
-            $refs = array_values(array_intersect($refs, $sources));
-            $edges[] = ['source'=>$article['id'], 'target'=>$edge['target'], 'kind'=>$kind,
-                'label'=>$view['pages'][$edge['target']]['title'], 'revision'=>$article['revision'],
-                'refs'=>$refs, 'evidenceCoverage'=>$refs === [] ? 'unavailable' : 'cited'];
         }
     }
-    return ['edition'=>$view['edition'], 'articles'=>$articles, 'edges'=>$edges];
+    $names = array_flip(['id', 'title', 'type', 'revision']);
+    return ['edition'=>$view['edition'], 'articles'=>array_values(array_map(static fn(array $row): array => array_intersect_key($row, $names), $articles)), 'edges'=>$edges];
 }
 
-function timeline(array $state, string $lang): array
+function timeline(PageShelf $view): array
 {
-    $view = PageLibrary::build($state, $lang, false);
     $days = [];
-    foreach ($view['pages'] as $id=>$page) {
-        if (!isset($page['technical'])) {
-            continue;
-        }
-        try {
-            $history = ReadingHistory::read($state, $lang, (string)$id);
-        } catch (DomainException) {
-            continue;
-        }
-        foreach ($history['dates'] as $revision=>$at) {
+    $lights = $view['pages']->light();
+    foreach (array_intersect_key($view->section('dates'), $lights) as $id => $dates) {
+        foreach ($dates as $revision=>$at) {
             $day = substr($at, 0, 10);
             if (preg_match('/^\d{4}-\d{2}-\d{2}$/D', $day)) {
-                $days[$day][] = ['id'=>(string)$id, 'revision'=>(int)$revision, 'title'=>$page['title']];
+                $days[$day][] = ['id'=>(string)$id, 'revision'=>(int)$revision, 'title'=>$lights[$id]['title']];
             }
         }
     }
@@ -118,20 +83,28 @@ function citationKey(string $id): string
     return preg_match('/\A[A-Za-z0-9_.:-]{1,128}\z/', $id) ? $id : 'citation-' . hash('sha256', $id);
 }
 
-function sourceRecord(array $state, string $lang, array $input): array
+function sourceRecord(PageShelf $view, array $input): array
 {
-    $index = ReadingSource::index($state, $lang);
     if ($input['op'] === 'source') {
-        $source = $index[$input['id']] ?? throw new DomainException('Source unavailable.', 404);
+        $source = $view->source($input['id']) ?? throw new DomainException('Source unavailable.', 404);
         foreach ($source['references'] as &$reference) {
             $reference['readerCitationId'] = citationKey($reference['citationId']);
         }
         unset($reference);
         return $source;
     }
-    foreach ($index as $source) {
+    $id = $input['id'];
+    $citation = $view->sourceKey($id) !== null ? $id : null;
+    if ($citation === null && str_starts_with($id, 'citation-')) {
+        // Only a citation too long for an address has such a name. Its subject is looked for.
+        foreach ($view->keys('about') as $subject) {
+            $citation ??= array_find_key($view->about($subject)['keys'] ?? [], static fn(string $key, int|string $named): bool => citationKey((string)$named) === $id);
+        }
+    }
+    if ($citation !== null) {
+        $source = $view->source($view->sourceKey($citation)) ?? throw new DomainException('Citation unavailable.', 404);
         foreach ($source['references'] as $ref) {
-            if ($ref['citationId'] === $input['id'] || citationKey($ref['citationId']) === $input['id']) {
+            if ($ref['citationId'] === $citation) {
                 // The citation ID binds the subject revision. The backlink describes the resolved page.
                 $revision = (int) explode(':', $ref['citationId'], 3)[1];
                 return ['id'=>citationKey($ref['citationId']), 'article'=>$ref['id'], 'revision'=>$revision,
@@ -144,7 +117,7 @@ function sourceRecord(array $state, string $lang, array $input): array
     throw new DomainException('Citation unavailable.', 404);
 }
 
-function exportPackages(array $library, string $lang, array $input): array
+function exportPackages(PageShelf $library, string $lang, array $input): array
 {
     $packages = [];
     foreach ($input['targets'] as $id) {
@@ -208,35 +181,23 @@ try {
     }
     new Service($home);
     $result = match ($operation) {
-        'search', 'catalogue' => (static function () use ($home, $lang, $request, $operation): array {
+        'edition' => ['edition'=>PageHttp::library($home, $lang, false)['edition']],
+        'article' => (static function () use ($home, $lang, $request): array {
             $view = PageHttp::library($home, $lang, false);
-            return ['edition'=>$view['edition']] + ($operation === 'search'
-                ? searchPages($view, $request)
-                : ['articles'=>array_values(array_map(
-                    static fn(array $page): array => $page['technical'] + ['url'=>$page['url']],
-                    array_filter($view['pages'], static fn(array $page): bool => isset($page['technical']))))]);
+            $page = $view['pages'][$request['id']] ?? null;
+            return ['edition'=>$view['edition'], 'article'=>isset($page['technical']) ? $page['technical'] + ['url'=>$page['url']] : null];
+        })(),
+        'search' => (static function () use ($home, $lang, $request): array {
+            $view = PageHttp::library($home, $lang, false);
+            return ['edition'=>$view['edition']] + searchPages($view, $request);
         })(),
         'export' => exportPackages(PageHttp::library($home, $lang, true), $lang, $request),
         'notices' => exportNotices($home, $lang, $request),
-        'history', 'source', 'citation', 'graph', 'timeline' => (new Store($home . '/data'))->transaction(
-            static function (array $state) use ($home, $lang, $request, $operation): array {
-                $state = App\PrivateV1\Application::merge($state, App\PrivateV1\Application::catalogue($home));
-                if ($operation === 'timeline') {
-                    return timeline($state, $lang);
-                }
-                if ($operation === 'graph') {
-                    return graph($state, $lang);
-                }
-                if ($operation !== 'history') {
-                    return sourceRecord($state, $lang, $request);
-                }
-                $id = $request['id'];
-                $history = ReadingHistory::read($state, $lang, $id, $request['from'] ?? null, $request['to'] ?? null);
-                if (($request['toHead'] ?? false) && $history['to'] !== $history['current']) {
-                    $history = ReadingHistory::read($state, $lang, $id, $history['to'], $history['current']);
-                }
-                return $history;
-            }),
+        'timeline' => timeline(PageHttp::library($home, $lang, false)),
+        'graph' => graph(PageHttp::library($home, $lang, false)),
+        'source', 'citation' => sourceRecord(PageHttp::library($home, $lang, false), $request),
+        'history' => ReadingRecords::history($home, PageHttp::library($home, $lang, false), $lang, $request['id'],
+            $request['from'] ?? null, $request['to'] ?? null, null, $request['toHead'] ?? false),
         default => throw new DomainException('Invalid reading request.', 400),
     };
     echo json_encode(['result'=>$result], JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);

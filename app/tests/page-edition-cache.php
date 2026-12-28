@@ -25,7 +25,7 @@ namespace App\PrivateV1 {
 }
 
 namespace {
-    use App\PrivateV1\{PageEdition, PageHttp, PageLibrary, PageMedia, ReusePolicy, StoragePath, Store};
+    use App\PrivateV1\{InstalledCatalogue, PageEdition, PageHttp, PageShelf, ProjectArticle, ReusePolicy, StoragePath, Store};
 
     function check(bool $condition, string $message): void
     {
@@ -44,6 +44,19 @@ namespace {
             'sources'=>[['id'=>'source','title'=>"Source for $id",'locator'=>'Page 1',
                 'url'=>"https://example.invalid/$id",'policy'=>$sourcePolicy]],
         ];
+    }
+
+    /** Everything that a visit can read of these pages. */
+    function plain(PageShelf $shelf, bool $export): array
+    {
+        $library = ['edition'=>$shelf['edition'], 'pages'=>iterator_to_array($shelf['pages']), 'about'=>[]];
+        foreach (['urls', 'registry', 'assets', 'legacy', ...$export ? [] : ['markdown', 'domains']] as $name) {
+            $library[$name] = $shelf[$name];
+        }
+        foreach ($shelf->keys('about') as $id) {
+            $library['about'][$id] = $shelf->about($id);
+        }
+        return $library;
     }
 
     function removeTree(string $directory): void
@@ -79,7 +92,6 @@ namespace {
     $timed = $policy + ['expires_at'=>$end];
     $timedIso = $policy + ['expires_at'=>gmdate('Y-m-d\TH:i:s\Z', $end)];
     $undated = $policy + ['expires_at'=>null];
-    $mediaRights = ['withdrawn'=>false,'expires_at'=>$end,'display'=>true,'download'=>true,'redistribute'=>true];
     $failures = [];
     $checks = 0;
     $run = static function (string $name, callable $case) use (&$failures, &$checks): void {
@@ -125,7 +137,6 @@ namespace {
                 'missing-revoked'=>article('missing-revoked', $policy, array_diff_key($timed, ['revoked'=>true])),
             ],
             'mediaHolds'=>['guide-tones'=>true,'guide-citation'=>true],
-            'placementRights'=>$mediaRights,
         ];
         $store = new Store("$home/data");
         $save = static fn(array $next): array => $store->transaction(static function (array &$value) use ($next): array {
@@ -134,23 +145,11 @@ namespace {
         });
         $save($state);
         $stateBytes = file_get_contents("$home/data/state.json");
-        $count = 0;
-        $read = static function (bool $export = false, string $lang = 'en') use ($home, &$count): array {
-            return PageEdition::read($home, $lang, $export, static function (array $view) use ($lang, $export, &$count): array {
-                ++$count;
-                $library = PageLibrary::build($view, $lang, $export);
-                $library['placement'] = PageMedia::resolve(PageMedia::assets('en'), [
-                    'kind'=>'figure','source'=>['provider'=>'media.asset','asset_id'=>'guide-citation'],
-                    'select'=>['rendition'=>'responsive_image'],'_media_placement_rights'=>$view['placementRights'],
-                ], 'en', $export);
-                return $library;
-            });
-        };
-        $directory = StoragePath::editionCache($home);
+        $count = &PageEdition::$prepared;
+        $read = static fn(bool $export = false, string $lang = 'en'): array => plain(PageHttp::library($home, $lang, $export), $export);
+        $directory = StoragePath::editionCache();
         check($directory !== null, 'Expected a private cache in the fixture.');
-        $slot = "$directory/en-read.cache";
-        $exportSlot = "$directory/en-export.cache";
-        $lock = "$directory/en-read.lock";
+        $lock = "$directory/en.lock";
         $coldTime = hrtime(true);
         $cold = $read();
         $coldMs = (hrtime(true) - $coldTime) / 1e6;
@@ -159,8 +158,9 @@ namespace {
         $warmMs = (hrtime(true) - $warmTime) / 1e6;
         check($warm === $cold && $count === 1, 'Warm read must avoid rebuilding.');
         $portable = $read(true);
+        check($count === 1, 'Reading and export share one preparation.');
+        [$slot] = glob("$directory/en-*.shelf");
         $before = file_get_contents($slot);
-        $beforeExport = file_get_contents($exportSlot);
 
         $run('pre-expiry rights', static function () use ($cold, $portable, $undated): void {
             check(ReusePolicy::allows($undated, 'visitor', 'export'), 'Nullable expiry is open-ended.');
@@ -170,21 +170,17 @@ namespace {
                 }
                 check(!isset($edition['pages']['invalid']) && !isset($edition['pages']['missing-revoked']),
                     'An invalid date or missing article-policy revocation flag must deny reading.');
-                check($edition['placement'] !== null, 'Media rights do not require a revocation flag.');
             }
             check(isset($cold['pages']['read-only']) && !isset($portable['pages']['read-only']),
                 'Read and export must apply their own permissions.');
         });
 
-        $run('missing and corrupt entries', static function () use ($slot, $read, $cold, $before, &$count): void {
-            $envelope = unserialize(explode("\n", $before, 2)[1], ['allowed_classes'=>false]);
-            $envelope['result']['assets'] = 'Invalid assets';
-            $wrongShape = serialize($envelope);
-            $envelope['result'] = new ArrayObject(['assets'=>[]]);
-            $object = serialize($envelope);
+        $run('missing and corrupt entries', static function () use ($home, $slot, $read, $cold, $before, &$count): void {
             unlink($slot);
-            foreach ([null, 'truncated', str_repeat('0', 32) . "\n{}", hash(PageEdition::SEAL, '{') . "\n{", substr_replace($before, 'x', -9, 1),
-                hash(PageEdition::SEAL, 'N;') . "\nN;", hash(PageEdition::SEAL, $object) . "\n" . $object, hash(PageEdition::SEAL, $wrongShape) . "\n" . $wrongShape] as $bytes) {
+            $footer = static fn(string $index): string => sprintf("%020d %018d %s\n", strlen(PageShelf::MAGIC), strlen($index), hash(PageEdition::SEAL, $index));
+            $of = static fn(mixed $index): string => PageShelf::MAGIC . ($packed = gzdeflate(serialize($index))) . $footer($packed);
+            foreach ([null, 'truncated', str_repeat('0', 32) . "\n{}", PageShelf::MAGIC . $footer(''), substr($before, 0, -9), substr_replace($before, 'x', -9, 1),
+                $of(null), $of(new ArrayObject(['meta'=>[], 'sections'=>[]])), $of(['meta'=>[], 'sections'=>'Invalid']), $of(['meta'=>['lang'=>'en'], 'sections'=>[]])] as $bytes) {
                 if ($bytes !== null) {
                     file_put_contents($slot, $bytes);
                 }
@@ -192,9 +188,20 @@ namespace {
                 check($read() === $cold && $count === $previous + 1, 'Missing or corrupt slot must rebuild.');
                 check($read() === $cold && $count === $previous + 1, 'Rebuilt slot must be reusable.');
             }
+            // A part damaged later closes these pages. The next visit prepares them again.
+            [$at] = explode(',', PageHttp::library($home, 'en', false)->section('read places')['stable']);
+            file_put_contents($slot, substr_replace(file_get_contents($slot), str_repeat('x', 40), (int)$at, 40));
+            $previous = $count;
+            try {
+                $read();
+                $refused = false;
+            } catch (RuntimeException) {
+                $refused = true;
+            }
+            check($refused && $read() === $cold && $count === $previous + 1, 'A damaged part must never be shown, and must not last.');
         });
 
-        $run('installed bytes stay proved on a warm visit', static function () use ($catalogue, $id, $bundle, $read, $cold, &$count): void {
+        $run('installed bytes stay proved on a warm visit', static function () use ($home, $catalogue, $id, $bundle, $read, $cold, &$count): void {
             $previous = $count;
             check($read() === $cold && $count === $previous, 'The slot must be warm.');
             $inventory = file_get_contents("$catalogue/knowledges.sha256");
@@ -210,12 +217,12 @@ namespace {
                 }
                 check($refused, 'Bytes that differ from the inventory must never be served, even from the cache.');
             }
-            // A consistent new delivery is another catalogue: the slot is not reused.
+            // A consistent new release is another catalogue: the slot is not reused.
             file_put_contents("$catalogue/knowledges/$id.json", $changed);
             file_put_contents("$catalogue/knowledges.sha256", hash('sha256', $changed) . "  $id.json\n");
             $previous = $count;
             $read();
-            check($count === $previous + 1, 'A new delivery must rebuild.');
+            check($count === $previous + 1, 'A new release must prepare its pages.');
             file_put_contents("$catalogue/knowledges/$id.json", $bundle);
             file_put_contents("$catalogue/knowledges.sha256", $inventory);
             check($read() === $cold, 'The first catalogue must read as before.');
@@ -252,8 +259,8 @@ namespace {
                 $hit = $read();
                 unlink($slot);
                 $miss = $read();
-                check($hit === $cold && $miss === $cold && $count === $previous + 2 && !file_exists($slot),
-                    'An unsafe lock must disable both lookup and publication.');
+                check($hit === $cold && $miss === $cold && $count === $previous + 1 && !file_exists($slot),
+                    'An unsafe lock must disable publication.');
             } finally {
                 chmod($lock, 0600);
             }
@@ -290,7 +297,7 @@ namespace {
         });
 
         $run('publication problems', static function () use ($slot, $read, $cold, &$count): void {
-            foreach ([$slot . '.pending', $slot] as $obstruction) {
+            foreach ([dirname($slot) . '/en.pending', $slot] as $obstruction) {
                 if (is_file($slot)) {
                     unlink($slot);
                 }
@@ -305,23 +312,21 @@ namespace {
         });
 
         $run('expiry on hot and cold paths', static function () use (
-            $end, $start, $read, $slot, $exportSlot, $before, $beforeExport, &$count,
+            $end, $start, $read, $slot, $before, &$count,
         ): void {
             $GLOBALS['editionClock'] = (float)$end;
             try {
                 foreach ([false, true] as $export) {
-                    $path = $export ? $exportSlot : $slot;
-                    file_put_contents($path, $export ? $beforeExport : $before);
+                    file_put_contents($slot, $before);
                     $previous = $count;
                     $after = $read($export);
                     foreach (['timed-article', 'timed-source'] as $id) {
                         check(!isset($after['pages'][$id]), "Expired article or evidence leaked: $id.");
                     }
-                    check($after['placement'] === null && isset($after['pages']['stable']),
-                        'Expired placement must disappear while unaffected pages survive.');
+                    check(isset($after['pages']['stable']), 'Unaffected pages survive.');
                     check($count === $previous + 1 && $read($export) === $after && $count === $previous + 1,
                         'Crossing a deadline must rebuild once.');
-                    unlink($path);
+                    unlink($slot);
                     check($read($export) === $after, 'Cold and rebuilt warm projections must agree.');
                 }
             } finally {
@@ -343,8 +348,7 @@ namespace {
                 $GLOBALS['editionInventoryReads'] = 2;
                 try {
                     $after = $read();
-                    check($GLOBALS['editionClock'] >= $end && $after['placement'] === null
-                        && !isset($after['pages']['timed-source']), "Final $mode verification crossed expiry.");
+                    check($GLOBALS['editionClock'] >= $end && !isset($after['pages']['timed-source']), "Final $mode verification crossed expiry.");
                 } finally {
                     $GLOBALS['editionClock'] = (float)$start;
                     $GLOBALS['editionInventoryReads'] = -1;
@@ -354,10 +358,9 @@ namespace {
         });
 
         $run('late restriction and normal entry point', static function () use (
-            $home, $read, $save, $state, $slot, $exportSlot, $before, $beforeExport, $directory,
+            $home, $read, $save, $state, $slot, $before, $directory,
         ): void {
             file_put_contents($slot, $before);
-            file_put_contents($exportSlot, $beforeExport);
             $restricted = $state;
             $restricted['catalog']['timed-source']['sources'][0]['held'] = true;
             $restricted['catalog']['timed-article']['policy']['revoked'] = true;
@@ -365,7 +368,6 @@ namespace {
             try {
                 // A regional tag uses a separate slot from the test builder.
                 $library = PageHttp::library($home, 'en-gb', false);
-                check(!isset($library['near']) && isset(PageHttp::library($home, 'en-gb', false, true)['near']), 'Only a page carries its neighbours.');
                 check(isset($library['pages']['stable']) && !isset($library['pages']['timed-source'])
                     && !isset($library['pages']['timed-article']), 'Normal reading must apply the new restrictions.');
                 foreach ([false, true] as $export) {
@@ -385,11 +387,11 @@ namespace {
         });
 
         $run('exact tag in the regional slot', static function () use ($home): void {
-            $british = PageHttp::library($home, 'en-gb', false);
-            $australian = PageHttp::library($home, 'en-au', false);
+            $british = plain(PageHttp::library($home, 'en-gb', false), false);
+            $australian = plain(PageHttp::library($home, 'en-au', false), false);
             check(str_ends_with($british['urls']['stable'], '?lang=en-gb')
                 && str_ends_with($australian['urls']['stable'], '?lang=en-au')
-                && PageHttp::library($home, 'en-gb', false) === $british,
+                && plain(PageHttp::library($home, 'en-gb', false), false) === $british,
                 'A regional slot must not reuse a different language tag.');
         });
 
@@ -416,6 +418,90 @@ namespace {
                         rename($path . '.saved', $path);
                     }
                 }
+            }
+        });
+
+        $run('instances share pages only when they would be the same', static function () use ($home, $state, $directory, $read, $cold, $save, &$count): void {
+            $twin = "$home-twin";
+            mkdir("$twin/data", 0700, true);
+            copy("$home/data/state.json", "$twin/data/state.json");
+            chmod("$twin/data/state.json", 0600);
+            $read();
+            $previous = $count;
+            check($read() === $cold && plain(PageHttp::library($twin, 'en', false), false) === $cold && $count === $previous, 'The same records give the same pages.');
+            $closed = $state;
+            $closed['catalog']['stable']['policy']['read'] = false;
+            (new Store("$twin/data"))->transaction(static function (array &$value) use ($closed): array {
+                $value = $closed;
+                return [];
+            });
+            check(!isset(PageHttp::library($twin, 'en', false)['pages']['stable']) && isset(PageHttp::library($home, 'en', false)['pages']['stable']),
+                'A restriction of one instance belongs to it alone.');
+            touch("$directory/en-old.shelf", time() - 4 * 86400);
+            mkdir($former = dirname($directory) . '/page-editions-' . str_repeat('0', 64));
+            touch("$former/fr-read.cache", time() - 4 * 86400);
+            $save(['calendarReviews'=>['1900'=>[]]] + $state);
+            try {
+                $read();
+            } finally {
+                $save($state);
+            }
+            check(!file_exists("$directory/en-old.shelf") && !file_exists($former) && $read() === $cold, 'Unused pages must leave the disk.');
+        });
+
+        $run('a withdrawn subject is closed at once', static function () use ($catalogue, $app, $id, $bundle, $policy, $save, $state, $home): void {
+            copy("$app/catalogue/omniscenda.json", "$catalogue/omniscenda.json");
+            $other = 'article-' . str_repeat('2', 24);
+            $linked = json_decode($bundle, true);
+            $linked['article']['relations'] = [['kind'=>'related_to', 'target'=>$other, 'label'=>'Other', 'refs'=>['source']]];
+            $second = json_encode(['article'=>['slug'=>$other] + article($other, $policy, $policy), 'versions'=>[], 'history'=>[['id'=>$other,'revision'=>1]]], JSON_THROW_ON_ERROR);
+            // Editions received beside the instance, each one named by its content.
+            $received = "$home-knowledge";
+            putenv("OS_KNOWLEDGE_HOME=$received");
+            $deliver = static function (array $files) use ($received, $catalogue): void {
+                ksort($files, SORT_STRING);
+                $list = '';
+                foreach ($files as $name => $bytes) {
+                    $list .= hash('sha256', $bytes) . "  $name.json\n";
+                }
+                $edition = substr(hash('sha256', $list), 0, 24);
+                if (!is_dir("$received/editions/$edition")) {
+                    mkdir("$received/editions/$edition/knowledges", 0700, true);
+                    foreach ($files as $name => $bytes) {
+                        file_put_contents("$received/editions/$edition/knowledges/$name.json", $bytes);
+                    }
+                    file_put_contents("$received/editions/$edition/knowledges.sha256", $list);
+                    copy("$catalogue/omniscenda.json", "$received/editions/$edition/omniscenda.json");
+                }
+                file_put_contents("$received/current", "$edition\n");
+                InstalledCatalogue::forget();
+            };
+            // The file of a release is named by the address of its subject, and written on several lines.
+            $first = ['first-subject'=>json_encode($linked, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT)];
+            $deliver($first + [$other=>$second]);
+            $save(['catalog'=>$state['catalog'] + ['omniscenda'=>ProjectArticle::record()]] + $state);
+            $source = null;
+            try {
+                $shelf = PageEdition::prepare($home, 'en');
+                $source = $shelf->sourceKey("$other:1:source");
+                check(isset($shelf['pages'][$other], $shelf['urls'][$other]) && $source !== null && $shelf->source($source) !== null, 'The fixture must show both subjects.');
+                $deliver($first);
+                $previous = PageEdition::$prepared;
+                foreach ([false, true] as $export) {
+                    $shelf = PageHttp::library($home, 'en', $export);
+                    check(isset($shelf['pages'][$id]) && !isset($shelf['pages'][$other]) && !isset($shelf['urls'][$other]) && !isset($shelf['pages']->light()[$other])
+                        && !isset(iterator_to_array($shelf['pages'])[$other]) && $shelf->source($source) === null && $shelf->about($other) === [], 'A withdrawn subject stayed readable.');
+                }
+                check(PageEdition::$prepared === $previous, 'Its closing waits for no preparation.');
+                $partial = plain(PageEdition::prepare($home, 'en'), false);
+                foreach (glob(StoragePath::editionCache() . '/en-*.shelf') as $file) {
+                    unlink($file);
+                }
+                check($partial === plain(PageEdition::prepare($home, 'en'), false), 'A partial preparation must give the same pages as a whole one.');
+            } finally {
+                putenv('OS_KNOWLEDGE_HOME');
+                InstalledCatalogue::forget();
+                $save($state);
             }
         });
 
