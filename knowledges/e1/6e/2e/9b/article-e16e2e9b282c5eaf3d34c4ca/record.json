@@ -1,0 +1,152 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-e16e2e9b282c5eaf3d34c4ca",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La pasteurisation est un procédé de conservation des aliments. Elle consiste à porter un produit à une température inférieure à son point d'ébullition, à l'y maintenir pendant une durée déterminée, puis à le refroidir. Ce traitement vise à détruire les microbes capables de rendre malade et à réduire le nombre de ceux qui altèrent l'aliment, sans chercher à éliminer tous les micro-organismes. Son nom vient du chimiste français Louis Pasteur, qui a déposé en 1865 un brevet pour la conservation du vin par la chaleur. Elle s'applique aujourd'hui surtout au lait et à la bière, mais aussi au fromage, au cidre, aux jus de fruits ou à la purée de tomate.",
+  "leadRefs": [
+    "source-e5635fe9cc2a5b649e92c6e3",
+    "source-c879b3b0f6281d55da677627"
+  ],
+  "policy": {
+    "attribution": "Pasteurisation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du vin au lait",
+      "refs": [
+        "source-c879b3b0f6281d55da677627"
+      ],
+      "text": "L'histoire du procédé commence par un problème commercial. En 1863, des vins français exportés vers la Grande-Bretagne arrivaient souvent imbuvables. Napoléon III demanda à Louis Pasteur, connu pour ses recherches sur la fermentation, de trouver la cause de ces « maladies » du vin et le moyen de les prévenir. Dans les vignobles d'Arbois, dans le Jura, Pasteur les attribua à des contaminations microbiennes.\n\nLe 11 avril 1865, il déposa un brevet pour un procédé de conservation du vin, fondé sur un chauffage entre 60 et 100 °C. Il n'était pas le premier à chauffer un aliment pour le conserver : le principe était déjà connu. Selon l'Institut Pasteur, son apport fut de lui donner une base scientifique, en reliant l'altération du vin à des microbes que la chaleur peut tuer.\n\nLe mot « pasteurisation » ne vient pas de lui. Toujours selon l'Institut Pasteur, il serait apparu vers 1867 en Allemagne ou en Hongrie. L'institution fait remonter à 1866 la recommandation, par un chimiste allemand, d'appliquer la méthode au lait. Des machines variées furent ensuite conçues, jusqu'aux applications industrielles du début du XXe siècle. Paradoxalement, le vin n'est plus que rarement pasteurisé, car le chauffage peut en modifier le goût."
+    },
+    {
+      "heading": "Comment la chaleur détruit les microbes",
+      "refs": [
+        "source-e5635fe9cc2a5b649e92c6e3"
+      ],
+      "text": "La chaleur est mortelle pour les micro-organismes, mais chaque espèce y résiste plus ou moins. L'effet dépend à la fois de la température et du temps pendant lequel elle est maintenue.\n\nLa destruction suit une loi logarithmique : à température constante, une même proportion des bactéries présentes disparaît à chaque intervalle de temps. Les spécialistes appellent « valeur D » le temps nécessaire, à une température donnée, pour détruire 90 % du microbe visé. Le manuel de technologie laitière de l'Université de Guelph, au Canada, en donne un exemple théorique : si la valeur D est de 1 minute à 72 °C, chaque minute passée à cette température élimine 90 % des bactéries restantes. Une réduction de 90 % s'appelle « 1 log ».\n\nCette loi a une conséquence pratique. Plus le produit est contaminé au départ, plus il faut chauffer longtemps pour ramener les microbes à un niveau acceptable. La qualité de la matière première compte donc aussi."
+    },
+    {
+      "heading": "Le choix de la température et de la durée",
+      "refs": [
+        "source-e5635fe9cc2a5b649e92c6e3",
+        "source-ca8f58ded47f25ed9bdec0fb",
+        "source-d63d5a97112801e05d22125e"
+      ],
+      "text": "L'intensité du traitement se règle sur le microbe ou l'enzyme le plus résistant à la chaleur dans l'aliment considéré. Selon le manuel de l'Université de Guelph, les exigences minimales pour le lait reposent sur Coxiella burnetii, présentée comme la bactérie pathogène du lait la plus résistante à la chaleur. Mycobacterium tuberculosis, l'agent de la tuberculose, a aussi servi historiquement de référence. Ces relations entre température et durée sont réexaminées à mesure que de nouveaux agents pathogènes sont reconnus.\n\nLes combinaisons minimales imposées pour le lait relèvent de la réglementation, et leurs valeurs ne sont pas détaillées ici. Les températures citées dans cet article, qu'elles soient historiques, théoriques ou expérimentales, ne sont pas des consignes de traitement.\n\nUn aliment pasteurisé n'est pas nécessairement stérile : le calcul du traitement admet qu'il reste des micro-organismes d'altération, mais vise à ne laisser aucun agent pathogène. C'est un objectif, non une garantie absolue. Une étude publiée en 2017, fondée sur les épidémies recensées aux États-Unis de 2009 à 2014, a ainsi associé des cas de maladie à du fromage pasteurisé. Cette association n'indique pas si les bactéries avaient survécu au chauffage ou contaminé le fromage ensuite.\n\nCertaines bactéries forment en outre des spores, des formes de survie très résistantes. C'est le cas d'Alicyclobacillus acidoterrestris, qui n'est pas pathogène mais peut gâter les jus acides comme le jus de pomme. Cet exemple ne vaut que pour cette bactérie : il ne permet pas de juger inoffensives toutes celles qui forment des spores. La résistance des spores de bactéries pathogènes n'est pas traitée ici."
+    },
+    {
+      "heading": "Le parcours du lait dans un pasteurisateur",
+      "refs": [
+        "source-e5635fe9cc2a5b649e92c6e3",
+        "source-d2a3fc553db1642a9ef7fa4d"
+      ],
+      "text": "Une méthode industrielle répandue traite le lait en continu, à température élevée et pendant un temps court. Elle est désignée par le sigle anglais HTST. Le lait cru froid passe d'abord entre de minces plaques d'acier inoxydable. De l'autre côté circule, à contre-courant, le lait déjà pasteurisé et encore chaud : le premier se réchauffe pendant que le second refroidit, ce qui récupère une partie de la chaleur.\n\nDe l'eau chaude amène ensuite le lait à la température voulue. Il traverse alors un tube dit de chambrage, dont la longueur, le diamètre et le débit garantissent que chaque particule reste chaude assez longtemps. L'Agence canadienne d'inspection des aliments souligne que de l'air dans ce tube accélérerait le passage du lait et raccourcirait le traitement.\n\nÀ la sortie, des capteurs contrôlent la température. Si elle est insuffisante, une vanne renvoie le lait vers le réservoir de lait cru. Sinon, il cède sa chaleur au lait entrant, puis est refroidi et stocké avant le conditionnement. Une pression plus forte du côté pasteurisé de l'échangeur limite le risque que du lait cru vienne contaminer le lait traité."
+    },
+    {
+      "heading": "Effets sur les maladies d'origine alimentaire",
+      "refs": [
+        "source-d63d5a97112801e05d22125e"
+      ],
+      "text": "La pasteurisation a fortement réduit les maladies attribuées aux produits laitiers. Une étude publiée en 2017 dans Emerging Infectious Diseases a estimé ce qui subsiste aux États-Unis, à partir des épidémies recensées de 2009 à 2014. Elle porte sur le lait et le fromage de vache et sur quatre groupes de bactéries : Salmonella, Campylobacter, Listeria monocytogenes et les Escherichia coli productrices de shigatoxines.\n\nSelon son modèle, ces épidémies causaient en moyenne 761 cas de maladie et 22 hospitalisations par an. Les produits non pasteurisés étaient à l'origine de 96 % des cas, alors que 3,2 % de la population buvait du lait cru et 1,6 % mangeait du fromage non pasteurisé. À nombre de portions égal, le risque de maladie liée à une épidémie était en moyenne 838,8 fois plus élevé avec ces produits. L'intervalle de crédibilité à 95 %, c'est-à-dire la fourchette où le modèle situe la valeur avec une probabilité de 95 %, allait de 611 à 1 158.\n\nLe résultat n'est pas uniforme. Les cas dus à Listeria monocytogenes étaient plus souvent associés à du fromage pasteurisé, avec environ un cas supplémentaire par an, et l'écart restait incertain. Un aliment peut être contaminé après le chauffage, mais ces chiffres n'indiquent pas si ce fut le cas. Les auteurs signalent aussi que leurs taux dépendent beaucoup de la correction appliquée aux cas non déclarés. Ces chiffres décrivent un pays et une période, et non le risque de chaque consommateur."
+    },
+    {
+      "heading": "Qualité des aliments et procédés concurrents",
+      "refs": [
+        "source-ca8f58ded47f25ed9bdec0fb",
+        "source-c879b3b0f6281d55da677627",
+        "source-e5635fe9cc2a5b649e92c6e3"
+      ],
+      "text": "Le chauffage peut modifier le goût ou certains composants d'un aliment. Une revue publiée en 2020 dans Foods rapporte ainsi un essai sur du jus de myrtille : un traitement à 80 °C inactivait bien la bactérie E. coli O157:H7 et conservait 80 % des anthocyanes, des pigments du fruit. Une combinaison d'ultrasons, de pression et de chaleur douce en préservait 98 %. Ces résultats sur un jus de fruits ne permettent pas de conclure sur les vitamines du lait pasteurisé.\n\nD'autres techniques cherchent à détruire les microbes en chauffant moins : hautes pressions, champs électriques pulsés ou ultrasons de forte puissance. Dans un essai sur du jus de fraise décrit par la même revue, chacune, avec des réglages adaptés, a réduit E. coli de plus de 5 log, soit cinq baisses successives de 90 %. Le traitement thermique à 72 °C ne laissait, lui, aucune bactérie détectable. Pour les ultrasons, l'essai associait une chaleur modérée, de 55 °C.\n\nCes essais ne suffisent pas à établir une équivalence pour tous les aliments. Les ultrasons ne garantissent pas la destruction des spores, et leur passage à l'échelle industrielle reste difficile selon cette revue. Celle-ci juge aussi que l'intérêt écologique et économique d'une association des ultrasons et des champs électriques, pour remplacer la pasteurisation des jus, n'a pas été assez étudié."
+    }
+  ],
+  "slug": "article-e16e2e9b282c5eaf3d34c4ca",
+  "sources": [
+    {
+      "edition": "web-b0e9778b22b161c7 · 2026-12-28 · 11762324dd9ae2fd6774500756a7e904562676f1d18ff37bb4ab8b45dea8034b",
+      "id": "source-e5635fe9cc2a5b649e92c6e3",
+      "locator": "https://books.lib.uoguelph.ca/dairyscienceandtechnologyebook/chapter/pasteurization/",
+      "policy": {
+        "attribution": "Pasteurization – Dairy Science and Technology eBook · web-b0e9778b22b161c7 · 2026-12-28 · 11762324dd9ae2fd6774500756a7e904562676f1d18ff37bb4ab8b45dea8034b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pasteurization – Dairy Science and Technology eBook · web-b0e9778b22b161c7 · 2026-12-28 · 11762324dd9ae2fd6774500756a7e904562676f1d18ff37bb4ab8b45dea8034b",
+      "url": ""
+    },
+    {
+      "edition": "web-96ce07d12544d31a · 2026-12-28 · 5d1d9a47806d57b038e386cfd4c3ef2bd4d7ae06e893807fedd602ea14dd0eea",
+      "id": "source-c879b3b0f6281d55da677627",
+      "locator": "https://www.pasteur.fr/en/whats-new/latest-news/features/louis-pasteur-universal-legacy",
+      "policy": {
+        "attribution": "Louis Pasteur: a universal legacy | Pasteur.fr · web-96ce07d12544d31a · 2026-12-28 · 5d1d9a47806d57b038e386cfd4c3ef2bd4d7ae06e893807fedd602ea14dd0eea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Louis Pasteur: a universal legacy | Pasteur.fr · web-96ce07d12544d31a · 2026-12-28 · 5d1d9a47806d57b038e386cfd4c3ef2bd4d7ae06e893807fedd602ea14dd0eea",
+      "url": ""
+    },
+    {
+      "edition": "PMC7353510 · 2026-12-28 · 4a3094fab012655193dd589695efff781266ee8ed66d2eb4d23f1b73c362ef32",
+      "id": "source-ca8f58ded47f25ed9bdec0fb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7353510.1/PMC7353510.1.xml",
+      "policy": {
+        "attribution": "Innovative Hurdle Technologies for the Preservation of Functional Fruit Juices · PMC7353510 · 2026-12-28 · 4a3094fab012655193dd589695efff781266ee8ed66d2eb4d23f1b73c362ef32",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Innovative Hurdle Technologies for the Preservation of Functional Fruit Juices · PMC7353510 · 2026-12-28 · 4a3094fab012655193dd589695efff781266ee8ed66d2eb4d23f1b73c362ef32",
+      "url": ""
+    },
+    {
+      "edition": "PMC5443421 · 2026-12-28 · d9993627bde25164f2f1fce836e753e6af4617bc64d2b71eee7820b7f6273c0e",
+      "id": "source-d63d5a97112801e05d22125e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5443421.1/PMC5443421.1.xml",
+      "policy": {
+        "attribution": "Outbreak-Related Disease Burden Associated with Consumption of Unpasteurized Cow’s Milk and Cheese, United States, 2009–2014 · PMC5443421 · 2026-12-28 · d9993627bde25164f2f1fce836e753e6af4617bc64d2b71eee7820b7f6273c0e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Outbreak-Related Disease Burden Associated with Consumption of Unpasteurized Cow’s Milk and Cheese, United States, 2009–2014 · PMC5443421 · 2026-12-28 · d9993627bde25164f2f1fce836e753e6af4617bc64d2b71eee7820b7f6273c0e",
+      "url": ""
+    },
+    {
+      "edition": "web-bb4d92a5918c0706 · 2026-12-28 · c99d73c5e3198f885b01bc29bce21cfd8eb7c7e1d9926e7934bf1ab48626a68f",
+      "id": "source-d2a3fc553db1642a9ef7fa4d",
+      "locator": "https://inspection.canada.ca/fr/controles-preventifs/produits-laitiers/htst",
+      "policy": {
+        "attribution": "Transformation des produits laitiers : Systèmes de pasteurisation à haute température courte durée (HTST) - inspection.canada.ca · web-bb4d92a5918c0706 · 2026-12-28 · c99d73c5e3198f885b01bc29bce21cfd8eb7c7e1d9926e7934bf1ab48626a68f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Transformation des produits laitiers : Systèmes de pasteurisation à haute température courte durée (HTST) - inspection.canada.ca · web-bb4d92a5918c0706 · 2026-12-28 · c99d73c5e3198f885b01bc29bce21cfd8eb7c7e1d9926e7934bf1ab48626a68f",
+      "url": ""
+    }
+  ],
+  "title": "Pasteurisation",
+  "type": "Article"
+}

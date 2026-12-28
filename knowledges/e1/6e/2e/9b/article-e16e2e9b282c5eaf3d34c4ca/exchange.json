@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Procédé de conservation des aliments, en technologie alimentaire, qui chauffe un produit à température modérée puis le refroidit pour détruire les microbes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/conservation",
+  "alias": "pasteurisation",
+  "filename": "article-e16e2e9b282c5eaf3d34c4ca.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e0ea7f8cd3b17bd2a7699942d168d30ad1f87f64db891cb658ed66e3357a2595",
+    "layout.json": "86f2db58dd06dfa36e15dcb04d01a6949ade33d3e4b1e9aa1f84f555f9489b14",
+    "links.json": "6a60b0f748b21366ae01d26cd34d807bcca11b631f33bc3f3b1ae687038b7328",
+    "record.json": "fc320539d666cd63e3f71e1e198b874e13f270b1d7c8b0a6790f2fb7493ae7a0"
+  }
+}
