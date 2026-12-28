@@ -1,6 +1,22 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "4423e48e2c0ea0e195296cbcf1fe7b78f5d81865cd0c60f0f0b3ef75194ea2cc": [
+      [
+        1881,
+        1887,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "67816deb7aec12a68588d38d6b8c2a890831d2dcd30eeaa85500337c74d42785": [
+      [
+        520,
+        539,
+        "article-5df9fc9c414e0b408e0f3283"
+      ]
+    ]
+  },
   "names": {
     "title": "Aurochs",
     "proper": false,
