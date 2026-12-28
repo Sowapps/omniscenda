@@ -1,9 +1,63 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3549c798a76f353c00f2bbce60a84b8f2d8d74dddf24243f56d76a2f5ae0ecb7": [
+      [
+        199,
+        203,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ],
+      [
+        484,
+        495,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        700,
+        707,
+        "article-50747075d67578d24e74ec08"
+      ]
+    ],
+    "3b78d46c0360ebee788738870627b610bc64bdd990d666ed77e62efe4894f812": [
+      [
+        403,
+        410,
+        "article-e17d03e58f4dc1e12de76043"
+      ]
+    ],
+    "ab212c19f017bad7c44bbd0e5f4e4601488f10a648bc14ee5c6cf4a2dd238627": [
+      [
+        316,
+        319,
+        "article-f22584050fe935c87bd05147"
+      ]
+    ],
+    "e28115a89e7e8778ef268ccbb4ef4b62e0e494e1771d2ce2b69fdcf40f0f2802": [
+      [
+        1107,
+        1132,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        1268,
+        1281,
+        "article-331ad5ca34586aed064c7b1f"
+      ]
+    ]
+  },
+  "refused": {
+    "e28115a89e7e8778ef268ccbb4ef4b62e0e494e1771d2ce2b69fdcf40f0f2802": [
+      [
+        1262,
+        1264,
+        "article-294728bb68b42cd1e309a1c1"
+      ]
+    ]
+  },
   "names": {
     "title": "macOS",
+    "proper": true,
     "forms": [
+      "macOS",
       "Mac OS X",
       "OS X"
     ]
