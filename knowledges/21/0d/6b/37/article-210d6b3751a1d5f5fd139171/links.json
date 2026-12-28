@@ -1,12 +1,85 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "1dcaf9fc727c7567c6d65fa65b80668a2c1ea60aa90917739605a19664456dfc": [
+      [
+        460,
+        470,
+        "article-7fb9c3478d5ac0ab473fc5b7"
+      ],
+      [
+        548,
+        558,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ],
+    "a325d9b7e4ad8f224d3d1c9bd59a45a13e4620ba8121f72f0d0b0c7c482db431": [
+      [
+        254,
+        268,
+        "article-57abe7d759bcffb4f040ce45"
+      ],
+      [
+        577,
+        585,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        590,
+        593,
+        "article-98cade58155cd017710310bf"
+      ],
+      [
+        599,
+        603,
+        "article-dfb1ac3143ac5953bd62cadf"
+      ]
+    ],
+    "3a8332a77e37edb50135b40fd469e988f354a918e20ad05d01ee9b7ae05521ac": [
+      [
+        1112,
+        1124,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ]
+  },
+  "refused": {
+    "1dcaf9fc727c7567c6d65fa65b80668a2c1ea60aa90917739605a19664456dfc": [
+      [
+        501,
+        509,
+        "article-7fb9c3478d5ac0ab473fc5b7"
+      ]
+    ],
+    "9c1644f19a65914d316810681f0b44cc038f40b0a93fcc70a838e4a56d3d5a14": [
+      [
+        562,
+        565,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ],
+    "a325d9b7e4ad8f224d3d1c9bd59a45a13e4620ba8121f72f0d0b0c7c482db431": [
+      [
+        353,
+        361,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "f659db0da9895d39805cb51576c04f39b94495ceb3b7db3562fea4c1c7cd4cb8": [
+      [
+        436,
+        439,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ]
+  },
   "names": {
     "title": "Ecma International",
+    "proper": true,
     "forms": [
-      "Ecma",
+      "Ecma International",
       "ECMA",
-      "European Computer Manufacturers Association"
+      "European Computer Manufacturers Association",
+      "Ecma"
     ]
   }
 }
