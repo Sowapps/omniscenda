@@ -1,0 +1,43 @@
+{
+  "texts": {
+    "1928640a2126e9e59c9c40e0c4f5326b483e7b71b65be45f8b46e2c32f655d3c": [
+      [
+        80,
+        105,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        665,
+        686,
+        "article-bc839ecc9d05812a48f84abe"
+      ],
+      [
+        696,
+        730,
+        "article-19713b9265f4454ae4b8fb78"
+      ]
+    ],
+    "241321e6c527f18e0b48fbed9a43592c339197eb6c8634e14c2a209dcb8dffae": [
+      [
+        7,
+        28,
+        "article-01d67adf686ad4d8d78d2213"
+      ],
+      [
+        374,
+        385,
+        "article-7d29ae059ab93809b8ed7f49"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Apprentissage par transfert",
+    "proper": false,
+    "forms": [
+      "Apprentissage par transfert",
+      "transfer learning",
+      "apprentissage par transfert de connaissances"
+    ]
+  }
+}

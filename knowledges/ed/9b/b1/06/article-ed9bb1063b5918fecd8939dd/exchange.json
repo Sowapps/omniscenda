@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Méthode d'apprentissage automatique, en intelligence artificielle, qui réutilise les connaissances acquises par un modèle sur une tâche pour en améliorer une autre.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/fondements",
+  "alias": "apprentissage-par-transfert",
+  "filename": "article-ed9bb1063b5918fecd8939dd.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "331d68b2924a52e2371b0f1d881f167f5bee0495a8d66226bdbf0598644cf5ab",
+    "layout.json": "4ef64eb7e79702dd6d2daf10589b96acbe292a0779e6e80207ef3b1cb3bafea7",
+    "links.json": "9759f02f3c2a3be02d11403eba539424c8b5b004f4dbb3fb2e3afa455a0226f8",
+    "record.json": "1c8e981596d5f2b2fb3720c909cf2e0af4e74a8e113871f7ed70a7a3622d133c"
+  }
+}

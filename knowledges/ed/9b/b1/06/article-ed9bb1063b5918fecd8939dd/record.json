@@ -1,0 +1,231 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ed9bb1063b5918fecd8939dd",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'apprentissage par transfert, en anglais transfer learning, est une méthode d'apprentissage automatique qui réutilise ce qu'un modèle a appris sur une première tâche pour en améliorer une autre. Un modèle entraîné à reconnaître des objets sur des images peut par exemple servir de point de départ pour reconnaître des activités dans des vidéos. On appelle domaine source celui d'où viennent les connaissances, et domaine cible celui où on les applique. La méthode est particulièrement utile quand le domaine cible offre très peu d'exemples étiquetés, c'est-à-dire accompagnés de la réponse attendue, ou n'en offre aucun. Elle a marqué la vision par ordinateur, puis le traitement automatique des langues, et constitue l'une des bases techniques des grands modèles dits de fondation. Son succès n'est pas garanti : un transfert mal choisi peut dégrader les résultats.",
+  "leadRefs": [
+    "source-d1ff0220392cfb861a1b9ca2",
+    "source-5aa461a25a8ce455bee88afe",
+    "source-d164a734567c65d5fbb65b34",
+    "source-589d88d05ed70b03e430aa75",
+    "source-9273d930837982cc4e433f92"
+  ],
+  "policy": {
+    "attribution": "Apprentissage par transfert",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et conditions de réussite",
+      "refs": [
+        "source-22a9ff4d2f6b3869c43da561",
+        "source-e147e4b9c03303bebcff5374",
+        "source-d164a734567c65d5fbb65b34",
+        "source-5aa461a25a8ce455bee88afe"
+      ],
+      "text": "Un modèle d'apprentissage automatique règle ses paramètres, des valeurs numériques internes, à partir d'exemples. Un réseau de neurones entraîné sans transfert part le plus souvent de valeurs tirées au hasard et doit tout apprendre des données de la tâche visée. Or l'étiquetage de ces données coûte cher, et la protection de la vie privée peut en limiter l'usage. Le transfert cherche à obtenir de meilleurs résultats dans le domaine cible ou à réduire le nombre d'exemples étiquetés nécessaires.\n\nL'idée est souvent rapprochée de l'apprentissage humain. Une synthèse déposée sur arXiv, « A Comprehensive Survey on Transfer Learning », estime que la notion pourrait venir de la psychologie de l'éducation. Elle prend l'exemple d'une personne qui a appris le violon et apprend ensuite le piano plus vite que d'autres, car les deux instruments peuvent partager des connaissances. Il s'agit d'une comparaison éclairante, non d'une preuve que les machines apprennent comme les humains.\n\nUne autre synthèse, « A Survey on Negative Transfer », énonce trois hypothèses de base : les tâches des deux domaines sont apparentées, leurs données ne sont pas réparties de façon trop différente, et un même modèle peut convenir aux deux. Quand ces hypothèses ne sont pas respectées, le transfert risque d'être nuisible."
+    },
+    {
+      "heading": "Grandes catégories",
+      "refs": [
+        "source-5aa461a25a8ce455bee88afe"
+      ],
+      "text": "Les spécialistes classent ces méthodes selon plusieurs critères. Un premier classement, présenté ici sous la forme simplifiée qu'en donne « A Comprehensive Survey on Transfer Learning », regarde où se trouvent les étiquettes. Le transfert est dit inductif lorsque des exemples étiquetés sont disponibles dans le domaine cible. Il est transductif lorsque les étiquettes viennent seulement du domaine source. Il est non supervisé lorsqu'il n'y en a dans aucun des deux.\n\nUn deuxième classement compare la forme des données et des réponses. Le transfert est homogène si les deux domaines décrivent leurs exemples avec les mêmes caractéristiques et utilisent les mêmes étiquettes. Il est hétérogène si l'un de ces éléments diffère, ou les deux.\n\nUn troisième classement porte sur ce qui est transféré. Certaines méthodes réutilisent des exemples du domaine source en leur donnant plus ou moins de poids. D'autres transforment les caractéristiques des données pour rapprocher les deux domaines. D'autres encore transmettent le modèle lui-même ou ses paramètres. Les dernières, dites relationnelles, transportent des relations logiques ou des règles apprises dans le domaine source. Ces trois classements se complètent : une même méthode peut être décrite selon chacun d'eux."
+    },
+    {
+      "heading": "Préentraînement et ajustement",
+      "refs": [
+        "source-d1ff0220392cfb861a1b9ca2",
+        "source-22a9ff4d2f6b3869c43da561",
+        "source-589d88d05ed70b03e430aa75",
+        "source-9273d930837982cc4e433f92"
+      ],
+      "text": "Dans l'apprentissage profond, qui emploie des réseaux de neurones à plusieurs couches, la voie dominante est décrite ainsi en 2021 par le rapport « On the Opportunities and Risks of Foundation Models » : le modèle est d'abord préentraîné sur une tâche qui sert souvent de simple moyen, puis adapté à la tâche voulue. Cette adaptation s'appelle l'ajustement, ou fine-tuning.\n\nUne pratique classique consiste à copier les premières couches du réseau d'origine et à réinitialiser les suivantes. Les couches copiées peuvent être gelées, c'est-à-dire laissées inchangées, ou ajustées à leur tour. Le choix dépend du nombre de paramètres et de la quantité de données. Avec peu d'exemples et beaucoup de paramètres, tout ajuster expose au surapprentissage : le modèle colle trop à ses exemples et généralise mal. Avec un très grand jeu de données cible, le transfert perd une bonne part de son utilité.\n\nUn autre risque est l'oubli catastrophique, soit la perte des connaissances acquises au préentraînement lorsque l'ajustement est trop brutal. Pour l'éviter, les auteurs de la méthode ULMFiT ont proposé en 2018 de dégeler les couches une à une, en commençant par la dernière.\n\nIl existe aussi des adaptations légères, qui ne modifient qu'une petite partie des paramètres ou ajoutent de petits modules à un modèle gelé. Selon le rapport de 2021, elles égalent parfois l'ajustement complet, mais leur comportement sur des modèles toujours plus grands restait alors incertain."
+    },
+    {
+      "heading": "Ce que transmettent les couches d'un réseau",
+      "refs": [
+        "source-22a9ff4d2f6b3869c43da561",
+        "source-589d88d05ed70b03e430aa75"
+      ],
+      "text": "Une étude de 2014, « How transferable are features in deep neural networks? », a mesuré ce qui se transfère dans un réseau de neurones entraîné sur ImageNet, un grand ensemble d'images étiquetées. Les premières couches y repèrent des motifs simples, comme des taches de couleur ou des contrastes orientés, utiles à de nombreuses tâches. Les couches hautes se spécialisent dans la tâche d'origine.\n\nDans cette expérience, les deux premières couches se transfèrent presque parfaitement entre deux tâches proches. Au-delà, les résultats baissent si les couches copiées restent gelées. La spécialisation n'explique pas tout : des couches voisines se sont réglées ensemble pendant l'entraînement, et les séparer rend l'apprentissage plus difficile.\n\nLa distance entre les tâches compte aussi. Lorsque presque tout le réseau est copié et gelé, la baisse atteint 8 % pour des tâches semblables et 25 % pour des tâches dissemblables. Les caractéristiques issues d'une tâche éloignée restent pourtant préférables à des caractéristiques aléatoires. Enfin, partir de couches transférées puis les ajuster peut améliorer la capacité du réseau à traiter de nouvelles images. Ces mesures portent sur un type précis de réseau et sur des images : les pourcentages ne valent pas pour tous les modèles."
+    },
+    {
+      "heading": "Origines et essor",
+      "refs": [
+        "source-dd01bb8ef6a28b0e253e975f",
+        "source-d1ff0220392cfb861a1b9ca2",
+        "source-9273d930837982cc4e433f92",
+        "source-ae7e3c9efbd781036a9b76ea"
+      ],
+      "text": "La date de naissance de la méthode dépend de ce que l'on retient comme premier travail. Un article de la revue Informatica, qui ne peut être antérieur à juin 2020 d'après sa bibliographie, affirme dans son titre que le premier article sur le transfert dans les réseaux de neurones date de 1976. Il renvoie à une communication en croate de Stevo Bozinovski et Ante Fulgosi, présentée à Bled, sur l'entraînement d'un perceptron, une forme ancienne et simple de réseau de neurones. Cette priorité est la thèse de cet article, et non un fait admis par tous. La bibliographie comprend d'ailleurs de nombreux travaux de Bozinovski lui-même : elle ne permet pas de tenir cette thèse pour l'avis d'un tiers indépendant. Un atelier consacré à la consolidation et au transfert des connaissances s'est ensuite tenu à Vail, dans le Colorado, à la suite de la conférence NIPS 95.\n\nAu début des années 2010, ImageNet a favorisé une démarche devenue courante en vision par ordinateur : préentraîner un modèle sur une vaste collection d'images annotées, puis l'ajuster à des tâches particulières.\n\nLe traitement automatique des langues a suivi plus tard. Une synthèse de 2021 attribue ce retard à l'arrivée plus tardive des réseaux profonds dans ce domaine, à la difficulté de choisir une tâche de préentraînement et, surtout, au besoin de modèles et de corpus beaucoup plus grands. Elle situe la percée en 2018, avec les modèles ELMo et ULMFiT. Le modèle BERT a ensuite été préentraîné sur des textes sans étiquettes. Ses auteurs indiquent qu'une seule couche de sortie supplémentaire suffit pour l'ajuster à des tâches variées, comme répondre à des questions."
+    },
+    {
+      "heading": "Des résultats variables selon les usages",
+      "refs": [
+        "source-589d88d05ed70b03e430aa75",
+        "source-9273d930837982cc4e433f92",
+        "source-e147e4b9c03303bebcff5374"
+      ],
+      "text": "Le classement de textes montre l'intérêt de la méthode. Les auteurs d'ULMFiT ont préentraîné en 2018 un modèle sur 28 595 articles de Wikipédia, puis l'ont ajusté à six tâches. Ils rapportent une réduction de l'erreur de 18 à 24 % sur la majorité des jeux de données, par rapport aux meilleurs résultats antérieurs. Sur des critiques de films du corpus IMDb, cent exemples étiquetés leur ont suffi pour égaler un entraînement sans transfert disposant de dix fois plus d'exemples. L'écart montait à cent fois lorsque le modèle exploitait aussi cinquante mille textes non étiquetés de la même tâche.\n\nL'imagerie médicale invite à plus de prudence. L'étude « Transfusion », également déposée sur arXiv, a examiné l'usage courant qui consiste à partir de modèles formés sur les photographies d'ImageNet. Elle portait sur deux tâches : repérer une atteinte de la rétine liée au diabète et reconnaître cinq anomalies sur des radiographies du thorax. Le transfert n'y a pas nettement amélioré les performances, et des réseaux plus petits ont fait à peu près aussi bien que les grands modèles habituels. Il a en revanche accéléré l'entraînement. Avec seulement cinq mille images de rétine, il aidait davantage, mais surtout les grands modèles.\n\nCes deux travaux ne se contredisent pas, car leurs données, leurs modèles et leurs tâches diffèrent. Ils montrent que le gain doit être mesuré pour chaque usage. L'étude médicale compare des méthodes d'entraînement et ne dit pas si un outil est sûr ou utile pour soigner des patients."
+    },
+    {
+      "heading": "Transfert négatif et défauts hérités",
+      "refs": [
+        "source-d164a734567c65d5fbb65b34",
+        "source-5aa461a25a8ce455bee88afe",
+        "source-d1ff0220392cfb861a1b9ca2"
+      ],
+      "text": "On parle de transfert négatif lorsque les connaissances du domaine source font baisser les performances dans le domaine cible. Pour le constater, on compare l'erreur obtenue avec le transfert à celle du même procédé privé des données sources. La synthèse « A Survey on Negative Transfer » retient quatre facteurs : l'écart entre les domaines, le procédé de transfert, la qualité des données sources et celle des données cibles. Des données sources très bruitées, par exemple, peuvent produire un modèle peu fiable dont les défauts se transmettent.\n\nUne ressemblance apparente ne suffit pas à écarter le danger, car elle peut être trompeuse. Les auteurs de cette synthèse conseillent d'estimer d'abord la proximité des domaines. Si elle est forte, les données peuvent être réunies directement. Si elle est moyenne, il convient d'employer une technique qui limite le transfert négatif. Si elle est faible, mieux vaut renoncer au transfert ou recourir à des méthodes conçues pour des domaines éloignés.\n\nLa réutilisation à grande échelle pose un autre problème. Le rapport de 2021 sur les modèles de fondation, ces modèles entraînés sur des données très larges et adaptables à de nombreuses tâches, avertit que leurs défauts sont hérités par tous les modèles qui en dérivent. Un même modèle de départ épargne donc du travail à beaucoup d'utilisateurs, mais il peut aussi répandre ses erreurs."
+    }
+  ],
+  "slug": "article-ed9bb1063b5918fecd8939dd",
+  "sources": [
+    {
+      "edition": "web-596e878c8bd668ee · 2026-12-28 · 3833167248682b7f6e5d1ea9d84847342a9c067aeafe9e910a47b3d0f682245c",
+      "id": "source-d1ff0220392cfb861a1b9ca2",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2108.07258",
+      "policy": {
+        "attribution": "[2108.07258] On the Opportunities and Risks of Foundation Models · web-596e878c8bd668ee · 2026-12-28 · 3833167248682b7f6e5d1ea9d84847342a9c067aeafe9e910a47b3d0f682245c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2108.07258] On the Opportunities and Risks of Foundation Models · web-596e878c8bd668ee · 2026-12-28 · 3833167248682b7f6e5d1ea9d84847342a9c067aeafe9e910a47b3d0f682245c",
+      "url": ""
+    },
+    {
+      "edition": "web-d6d44b8eab466a33 · 2026-12-28 · a9c559fad6a7b7ced8c4668e252f295570ae35979786d3efc48f5dce6e64342d",
+      "id": "source-5aa461a25a8ce455bee88afe",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1911.02685",
+      "policy": {
+        "attribution": "[1911.02685] A Comprehensive Survey on Transfer Learning · web-d6d44b8eab466a33 · 2026-12-28 · a9c559fad6a7b7ced8c4668e252f295570ae35979786d3efc48f5dce6e64342d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1911.02685] A Comprehensive Survey on Transfer Learning · web-d6d44b8eab466a33 · 2026-12-28 · a9c559fad6a7b7ced8c4668e252f295570ae35979786d3efc48f5dce6e64342d",
+      "url": ""
+    },
+    {
+      "edition": "web-9a1a11cb1e83de0f · 2026-12-28 · 32d667e1dfa5bf9349e40cd639144cffbf60fb5942c2a47bb9f4d04c1709ec22",
+      "id": "source-d164a734567c65d5fbb65b34",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2009.00909",
+      "policy": {
+        "attribution": "[2009.00909] A Survey on Negative Transfer · web-9a1a11cb1e83de0f · 2026-12-28 · 32d667e1dfa5bf9349e40cd639144cffbf60fb5942c2a47bb9f4d04c1709ec22",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2009.00909] A Survey on Negative Transfer · web-9a1a11cb1e83de0f · 2026-12-28 · 32d667e1dfa5bf9349e40cd639144cffbf60fb5942c2a47bb9f4d04c1709ec22",
+      "url": ""
+    },
+    {
+      "edition": "web-4160d1f2b5081a4a · 2026-12-28 · 94988124dd536e09d976f2db6a9b8680c5a87bdafe045b78a16fbe5e16b30745",
+      "id": "source-589d88d05ed70b03e430aa75",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1801.06146",
+      "policy": {
+        "attribution": "[1801.06146] Universal Language Model Fine-tuning for Text Classification · web-4160d1f2b5081a4a · 2026-12-28 · 94988124dd536e09d976f2db6a9b8680c5a87bdafe045b78a16fbe5e16b30745",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1801.06146] Universal Language Model Fine-tuning for Text Classification · web-4160d1f2b5081a4a · 2026-12-28 · 94988124dd536e09d976f2db6a9b8680c5a87bdafe045b78a16fbe5e16b30745",
+      "url": ""
+    },
+    {
+      "edition": "web-4ca2ff5ba3fb2867 · 2026-12-28 · dbbbf62554ae73f32079245afa2feaac3373ced92c5b8852efa981c967a70a89",
+      "id": "source-9273d930837982cc4e433f92",
+      "locator": "https://ar5iv.arxiv.org/html/2111.01243",
+      "policy": {
+        "attribution": "[2111.01243] Recent Advances in Natural Language Processing via Large Pre-Trained Language Models: A Survey · web-4ca2ff5ba3fb2867 · 2026-12-28 · dbbbf62554ae73f32079245afa2feaac3373ced92c5b8852efa981c967a70a89",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2111.01243] Recent Advances in Natural Language Processing via Large Pre-Trained Language Models: A Survey · web-4ca2ff5ba3fb2867 · 2026-12-28 · dbbbf62554ae73f32079245afa2feaac3373ced92c5b8852efa981c967a70a89",
+      "url": ""
+    },
+    {
+      "edition": "web-7c7513d834ff63b5 · 2026-12-28 · 8d4e1e03e8e0a88498f61bfd4842227db5ba0300646fd207ed6b9ffe3473c975",
+      "id": "source-22a9ff4d2f6b3869c43da561",
+      "locator": "https://ar5iv.arxiv.org/html/1411.1792",
+      "policy": {
+        "attribution": "[1411.1792] How transferable are features in deep neural networks? · web-7c7513d834ff63b5 · 2026-12-28 · 8d4e1e03e8e0a88498f61bfd4842227db5ba0300646fd207ed6b9ffe3473c975",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1411.1792] How transferable are features in deep neural networks? · web-7c7513d834ff63b5 · 2026-12-28 · 8d4e1e03e8e0a88498f61bfd4842227db5ba0300646fd207ed6b9ffe3473c975",
+      "url": ""
+    },
+    {
+      "edition": "web-7217ab468360296e · 2026-12-28 · 91af2a9d51bd99d93b7b5f062292f9225e8943cacc7e272a466af897eb51f233",
+      "id": "source-e147e4b9c03303bebcff5374",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1902.07208",
+      "policy": {
+        "attribution": "[1902.07208] Transfusion: Understanding Transfer Learning for Medical Imaging · web-7217ab468360296e · 2026-12-28 · 91af2a9d51bd99d93b7b5f062292f9225e8943cacc7e272a466af897eb51f233",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1902.07208] Transfusion: Understanding Transfer Learning for Medical Imaging · web-7217ab468360296e · 2026-12-28 · 91af2a9d51bd99d93b7b5f062292f9225e8943cacc7e272a466af897eb51f233",
+      "url": ""
+    },
+    {
+      "edition": "web-7242fd5fca514547 · 2026-12-28 · 9f2951fcbafca3b635eed8ea2baf86fecdc5887cf3409cbd99f2f073624847b0",
+      "id": "source-dd01bb8ef6a28b0e253e975f",
+      "locator": "https://www.informatica.si/index.php/informatica/article/view/2828",
+      "policy": {
+        "attribution": "Reminder of the First Paper on Transfer Learning in Neural Networks, 1976 | Informatica · web-7242fd5fca514547 · 2026-12-28 · 9f2951fcbafca3b635eed8ea2baf86fecdc5887cf3409cbd99f2f073624847b0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Reminder of the First Paper on Transfer Learning in Neural Networks, 1976 | Informatica · web-7242fd5fca514547 · 2026-12-28 · 9f2951fcbafca3b635eed8ea2baf86fecdc5887cf3409cbd99f2f073624847b0",
+      "url": ""
+    },
+    {
+      "edition": "web-a1ea757999d762ff · 2026-12-28 · 9e6f934014f1f2fcaed79251fbde6ec1b91a8bf1290e3da274f46a81515bb809",
+      "id": "source-ae7e3c9efbd781036a9b76ea",
+      "locator": "https://aclanthology.org/N19-1423/",
+      "policy": {
+        "attribution": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding - ACL Anthology · web-a1ea757999d762ff · 2026-12-28 · 9e6f934014f1f2fcaed79251fbde6ec1b91a8bf1290e3da274f46a81515bb809",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding - ACL Anthology · web-a1ea757999d762ff · 2026-12-28 · 9e6f934014f1f2fcaed79251fbde6ec1b91a8bf1290e3da274f46a81515bb809",
+      "url": ""
+    }
+  ],
+  "title": "Apprentissage par transfert",
+  "type": "Article"
+}
