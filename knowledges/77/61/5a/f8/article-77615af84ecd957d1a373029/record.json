@@ -1,0 +1,155 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-77615af84ecd957d1a373029",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le semis direct est une technique culturale qui consiste à semer une culture sans travailler le sol au préalable, à travers les résidus de la culture précédente ou un couvert végétal. Il s'oppose au travail du sol classique, dont le labour à la charrue, qui retourne la terre, est la forme la plus poussée. Il constitue aussi l'un des trois principes de l'agriculture de conservation, avec la couverture du sol et la rotation des cultures. Pratiqué sur de très grandes surfaces, notamment en Amérique du Sud et aux États-Unis, il est recherché pour protéger les sols de l'érosion et pour économiser du temps et du carburant. Ses effets sur les rendements et sur le climat varient en revanche selon le milieu et les pratiques qui l'accompagnent.",
+  "leadRefs": [
+    "source-13d433d0b329f86d2267c149",
+    "source-e28495f3500c1af621fbf90a",
+    "source-cbfa7ca6950d64b31d9d934a",
+    "source-02ccb5d73537b60f5a339387"
+  ],
+  "policy": {
+    "attribution": "Semis direct",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et notions voisines",
+      "refs": [
+        "source-cbfa7ca6950d64b31d9d934a",
+        "source-13d433d0b329f86d2267c149",
+        "source-e28495f3500c1af621fbf90a",
+        "source-02ccb5d73537b60f5a339387"
+      ],
+      "text": "Préparer un sol peut signifier des choses très différentes. La charrue à versoir le retourne et enfouit les débris végétaux. D'autres outils, à dents ou à disques, le mélangent sans le retourner, souvent moins profondément. Ces méthodes allégées relèvent du travail réduit, à ne pas confondre avec le semis direct, qui supprime la préparation du sol.\n\nLe semis direct ne se confond pas non plus avec l'agriculture de conservation. Celle-ci associe trois principes : perturber le moins possible le sol, le protéger par des plantes de couverture ou des résidus de récolte, et faire se succéder des cultures différentes. Un champ peut donc être semé directement sans respecter les deux autres principes, par exemple lorsque le soja y revient sans cesse et sans couvert intermédiaire.\n\nEnfin, la technique peut être permanente ou occasionnelle. Dans le premier cas, le sol n'est plus jamais travaillé une fois le système en place. Dans le second, l'agriculteur sème directement une culture, puis travaille de nouveau la terre pour une autre. Cette distinction compte, car certains effets n'apparaissent qu'après plusieurs années.\n\nLa couverture laissée en surface joue un rôle physique. Selon une synthèse internationale fondée sur des données de 2013, elle évite la formation de croûtes sur les sols qui y sont sujets lorsqu'ils sont travaillés. La même synthèse signale des emplois sur des sols très sableux comme sur des sols très argileux, à condition, pour les argiles collantes du Brésil, de disposer d'un matériel adapté."
+    },
+    {
+      "heading": "Des débuts commerciaux au Kentucky",
+      "refs": [
+        "source-e6c8f78ba6339a8fe785fac6"
+      ],
+      "text": "L'université du Kentucky fait remonter la pratique commerciale du semis direct dans cet État américain à un agriculteur de Herndon, Harry Young. Au début des années 1960, il sème ainsi une petite parcelle de maïs dans le comté de Christian. Les sols de la région s'érodaient alors et devenaient de plus en plus difficiles à cultiver.\n\nHarry Young n'a pas inventé l'idée. Selon son fils, il l'avait découverte en 1961, lors d'une visite d'agriculteurs à Dixon Springs, dans l'Illinois, et en lisant « Plowman's Folly », un livre d'Edward H. Faulkner dont le titre signifie « la folie du laboureur ». Il choisit une parcelle au bord de la route pour que chacun puisse voir le résultat, même en cas d'échec.\n\nIl travaille aussi à faire connaître la méthode avec Shirley Phillips, agronome de l'université. Des voisins l'essaient à leur tour au cours de la décennie. L'un d'eux, Howard Martin, dit en avoir attendu une économie de main-d'œuvre et une meilleure conservation du sol. Ce récit, publié par l'université qui a accompagné ces agriculteurs, éclaire l'histoire locale. Il ne suffit pas à établir qui a pratiqué le premier le semis direct dans le monde."
+    },
+    {
+      "heading": "Une diffusion mondiale inégale",
+      "refs": [
+        "source-e28495f3500c1af621fbf90a"
+      ],
+      "text": "Les statistiques mondiales portent surtout sur l'agriculture de conservation, et non sur le seul semis direct. Une synthèse parue dans la revue Field Actions Science Reports évalue les terres cultivées selon ce système à 106 millions d'hectares en 2008-2009, puis à 157 millions en 2013. Ces totaux réunissent des statistiques officielles et des estimations d'associations d'agriculteurs, d'industriels ou d'experts. Ils donnent donc un ordre de grandeur, et ne décrivent pas la situation actuelle.\n\nL'Amérique du Sud se distinguait nettement en 2013, avec 66,4 millions d'hectares. D'après la même synthèse, le semis direct approchait alors 100 % des surfaces en Argentine, au Paraguay, en Uruguay et dans le sud du Brésil. Ses auteurs s'inquiétaient cependant de la qualité de cette adoption : beaucoup d'exploitants, poussés par le marché, cultivaient du soja en continu sans couvert entre deux récoltes. Malgré l'absence de labour, cette conduite entraînait érosion et dégradation des sols.\n\nAux États-Unis, l'agriculture de conservation couvrait 35,6 millions d'hectares, soit 21,5 % des terres cultivées, mais la technique n'était appliquée en permanence que sur environ 10 à 12 % des surfaces en semis direct. Dans la plaine indo-gangétique, en Asie du Sud, elle concernait quelque 5 millions d'hectares de blé, le plus souvent sans que tout le système de culture soit conduit ainsi."
+    },
+    {
+      "heading": "Des rendements variables selon le climat",
+      "refs": [
+        "source-13d433d0b329f86d2267c149",
+        "source-e28495f3500c1af621fbf90a"
+      ],
+      "text": "Une vaste méta-analyse, c'est-à-dire une étude qui combine statistiquement les résultats de nombreux essais, a comparé le semis direct au travail du sol conventionnel. Parue dans la revue Nature et présentée par l'université de Californie à Davis, elle s'appuie sur 610 études et plus de 5 000 comparaisons côte à côte. À l'échelle mondiale, le semis direct y réduit en moyenne les rendements.\n\nCette moyenne cache de forts contrastes. Dans les régions humides où la pluie suffit, les rendements étaient inférieurs de 6 à 9 % en moyenne à ceux du travail conventionnel. En climat sec, le semis direct faisait au contraire nettement mieux lorsqu'il était associé au maintien des résidus et à la rotation des cultures. Les auteurs attribuent ce gain, comme une explication probable, à une meilleure conservation de l'humidité du sol. Sans ces deux pratiques, les rendements baissaient aussi en zone sèche.\n\nLes auteurs en concluent que la généralisation de l'agriculture de conservation ne se justifie peut-être pas partout, surtout là où il est difficile de garder les résidus au champ ou de varier les cultures. D'autres spécialistes sont plus optimistes : la synthèse internationale fondée sur des données de 2013 cite des rendements plus élevés et plus stables, à long terme, parmi les raisons d'adopter l'agriculture de conservation. Un rendement plus faible ne signifie pas non plus forcément un revenu plus faible, puisque les charges diminuent également."
+    },
+    {
+      "heading": "Carbone du sol et gaz à effet de serre",
+      "refs": [
+        "source-cbfa7ca6950d64b31d9d934a",
+        "source-02ccb5d73537b60f5a339387"
+      ],
+      "text": "Le semis direct a été présenté comme un moyen de stocker du carbone dans les sols, donc de limiter le réchauffement. Les résultats sont plus nuancés. Une étude publiée en 2019 dans Scientific Reports a modélisé les différences observées sur vingt ans. Elle trouve davantage de carbone organique dans les 20 premiers centimètres en semis direct, mais davantage en dessous lorsque le sol est pleinement travaillé, car la charrue enfouit les résidus. Mesurer la seule surface peut donc faire croire à un gain qui résulte en partie d'une répartition différente. Le bilan dépend du climat et de la texture du sol. Il peut même être défavorable si les cultures produisent moins et restituent moins de matière végétale, un risque signalé surtout sous les climats frais et humides.\n\nLe sol échange aussi du méthane et du protoxyde d'azote, deux puissants gaz à effet de serre. Une méta-analyse publiée en 2018 dans PLoS ONE a réuni 49 articles et 196 comparaisons issues de sept pays. Pour le semis direct et le travail réduit pris ensemble, elle estime que l'effet de réchauffement cumulé de ces deux gaz baisse de 6,6 % par rapport au travail conventionnel, un résultat que ses auteurs jugent à la limite de la signification statistique. Pour le semis direct seul, hors rizières, la baisse atteint 11,6 % en moyenne, toutes durées de pratique confondues. Mais lorsque les essais y sont classés selon cette durée, ni le protoxyde d'azote ni l'effet cumulé des deux gaz ne diminuent de façon significative avant plus de 10 ans de pratique. Dans les rizières, le méthane tendait à baisser mais le protoxyde d'azote augmentait, sans bénéfice global significatif.\n\nCes pourcentages ne concernent que le méthane et le protoxyde d'azote. Ils n'intègrent ni le carbone stocké dans le sol, ni le carburant économisé."
+    },
+    {
+      "heading": "Motifs d'adoption et obstacles",
+      "refs": [
+        "source-e28495f3500c1af621fbf90a",
+        "source-e6c8f78ba6339a8fe785fac6"
+      ],
+      "text": "La synthèse internationale fondée sur des données de 2013 place l'économie de l'exploitation en tête des raisons d'adopter l'agriculture de conservation : moins de dépenses en machines et en carburant, et du temps libéré pour d'autres activités. Elle cite aussi une plus grande souplesse dans les dates d'intervention, la protection contre l'érosion par l'eau et le vent, et un meilleur usage de l'eau en zone sèche. Ces avantages sont attribués au système entier, et non au seul semis direct. L'un des auteurs exerce en outre comme consultant spécialisé dans ce domaine, ce qui invite à confronter ce bilan à d'autres travaux.\n\nSur le terrain, des agriculteurs du Kentucky cités par l'université de cet État décrivent un sol plus résistant aux fortes pluies, avec moins de ruissellement et de ravines que dans les champs travaillés. Il s'agit de témoignages, non de mesures.\n\nLes obstacles sont également concrets. Il faut acquérir un savoir-faire, disposer de machines appropriées et rompre avec des habitudes. La maîtrise des mauvaises herbes compte aussi parmi les difficultés : la synthèse relève le manque d'herbicides adaptés et d'autres méthodes de gestion, surtout pour les grandes exploitations des pays en développement. En zone semi-aride, elle mentionne le désherbage manuel des premières années. Les travaux cités ici ne permettent pas de chiffrer l'usage d'herbicides, dont le glyphosate, associé au semis direct. Dans ces mêmes zones, les résidus sont d'abord peu abondants, et ils servent aussi à nourrir le bétail. Les laisser au sol entre alors en concurrence avec l'alimentation des animaux."
+    }
+  ],
+  "slug": "article-77615af84ecd957d1a373029",
+  "sources": [
+    {
+      "edition": "web-d6d48a67cfbdb75b · 2026-12-28 · 55464f5d0403dbdbf8ce2db90a6023b910019e20447f984c8450e45f3212bbde",
+      "id": "source-13d433d0b329f86d2267c149",
+      "locator": "https://www.ucdavis.edu/news/no-till-agriculture-may-not-bring-hoped-boost-global-crop-yields-study-finds",
+      "policy": {
+        "attribution": "No-till agriculture may not bring hoped-for boost in global crop yields, study finds | UC Davis · web-d6d48a67cfbdb75b · 2026-12-28 · 55464f5d0403dbdbf8ce2db90a6023b910019e20447f984c8450e45f3212bbde",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "No-till agriculture may not bring hoped-for boost in global crop yields, study finds | UC Davis · web-d6d48a67cfbdb75b · 2026-12-28 · 55464f5d0403dbdbf8ce2db90a6023b910019e20447f984c8450e45f3212bbde",
+      "url": ""
+    },
+    {
+      "edition": "web-0d01e30cbd0e0827 · 2026-12-28 · 54d7bab8be46ba5b48254fcb3044933a4ef4de562d8d8dc5cf1e0ff7ba2914e2",
+      "id": "source-e28495f3500c1af621fbf90a",
+      "locator": "https://journals.openedition.org/factsreports/3966",
+      "policy": {
+        "attribution": "Overview of the Worldwide Spread of Conservation Agriculture · web-0d01e30cbd0e0827 · 2026-12-28 · 54d7bab8be46ba5b48254fcb3044933a4ef4de562d8d8dc5cf1e0ff7ba2914e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Overview of the Worldwide Spread of Conservation Agriculture · web-0d01e30cbd0e0827 · 2026-12-28 · 54d7bab8be46ba5b48254fcb3044933a4ef4de562d8d8dc5cf1e0ff7ba2914e2",
+      "url": ""
+    },
+    {
+      "edition": "PMC6691111 · 2026-12-28 · e3033e0907fe041e8a7509774756bc2ce6d51e978d844a1a176e5195e109a0a2",
+      "id": "source-cbfa7ca6950d64b31d9d934a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6691111.1/PMC6691111.1.xml",
+      "policy": {
+        "attribution": "Climate and Soil Characteristics Determine Where No-Till Management Can Store Carbon in Soils and Mitigate Greenhouse Gas Emissions · PMC6691111 · 2026-12-28 · e3033e0907fe041e8a7509774756bc2ce6d51e978d844a1a176e5195e109a0a2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Climate and Soil Characteristics Determine Where No-Till Management Can Store Carbon in Soils and Mitigate Greenhouse Gas Emissions · PMC6691111 · 2026-12-28 · e3033e0907fe041e8a7509774756bc2ce6d51e978d844a1a176e5195e109a0a2",
+      "url": ""
+    },
+    {
+      "edition": "PMC5962074 · 2026-12-28 · 12912559e58b33e05a644903a712c2e8b1f65a92b5ab394b61ed60428293cc1b",
+      "id": "source-02ccb5d73537b60f5a339387",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5962074.1/PMC5962074.1.xml",
+      "policy": {
+        "attribution": "Impact of agronomy practices on the effects of reduced tillage systems on CH4 and N2O emissions from agricultural fields: A global meta-analysis · PMC5962074 · 2026-12-28 · 12912559e58b33e05a644903a712c2e8b1f65a92b5ab394b61ed60428293cc1b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Impact of agronomy practices on the effects of reduced tillage systems on CH4 and N2O emissions from agricultural fields: A global meta-analysis · PMC5962074 · 2026-12-28 · 12912559e58b33e05a644903a712c2e8b1f65a92b5ab394b61ed60428293cc1b",
+      "url": ""
+    },
+    {
+      "edition": "web-07019358500b5057 · 2026-12-28 · caf4fb3a56f61ed2932c472ad472ac4f23d5c9cfc46e5140b51b20f54fddd4e4",
+      "id": "source-e6c8f78ba6339a8fe785fac6",
+      "locator": "https://news.mgcafe.uky.edu/article/no-tillage-agriculture-legacy-born-kentucky",
+      "policy": {
+        "attribution": "No-tillage agriculture: A legacy born in Kentucky | College News · web-07019358500b5057 · 2026-12-28 · caf4fb3a56f61ed2932c472ad472ac4f23d5c9cfc46e5140b51b20f54fddd4e4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "No-tillage agriculture: A legacy born in Kentucky | College News · web-07019358500b5057 · 2026-12-28 · caf4fb3a56f61ed2932c472ad472ac4f23d5c9cfc46e5140b51b20f54fddd4e4",
+      "url": ""
+    }
+  ],
+  "title": "Semis direct",
+  "type": "Article"
+}

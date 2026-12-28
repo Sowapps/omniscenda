@@ -1,0 +1,66 @@
+{
+  "texts": {
+    "6f29300e435fc91080e36ec40390819fbe27fa14a1a95ff1a6d9e32d5e794431": [
+      [
+        427,
+        448,
+        "article-e243d7032b8896bb547845cf"
+      ]
+    ],
+    "591cbd96eea6b479c3bbcabcfe0241645f7d4ea42c1daa8d83553fe48e65dc16": [
+      [
+        749,
+        753,
+        "article-4fac6bd04c479c7f657129b7"
+      ]
+    ],
+    "14399a79972723424ceb24055471f3d76ac26cd1aca94c1a191928e24af01081": [
+      [
+        215,
+        220,
+        "article-0bde9d7969b462f71361a120"
+      ]
+    ],
+    "a65802e99257dcc2fa1c2cce3ea8587e2aace5ceaa759aa84e0d23ffcf373ccd": [
+      [
+        187,
+        199,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "481f686ca62beb9d947cf2ada94e34f7e907d4fc27114866c6bf2b98504b99d6": [
+      [
+        884,
+        898,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "refused": {
+    "591cbd96eea6b479c3bbcabcfe0241645f7d4ea42c1daa8d83553fe48e65dc16": [
+      [
+        1507,
+        1514,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "a65802e99257dcc2fa1c2cce3ea8587e2aace5ceaa759aa84e0d23ffcf373ccd": [
+      [
+        425,
+        430,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Semis direct",
+    "proper": false,
+    "forms": [
+      "Semis direct",
+      "semis directs",
+      "semis sans labour préalable du sol",
+      "semis direct sans travail du sol",
+      "SD"
+    ]
+  }
+}
