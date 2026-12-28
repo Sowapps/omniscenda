@@ -1,0 +1,223 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2217b18e1ee67f73ea0e9969",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le stockage web, en anglais Web Storage, est un mécanisme normalisé qui permet à un site d'enregistrer des données dans le navigateur de l'internaute. Ces données prennent la forme de paires clé-valeur : un nom, la clé, sert à retrouver l'information qui lui est associée. Les programmes JavaScript des pages y accèdent par deux objets. Le premier, sessionStorage, conserve les données pour une fenêtre ou un onglet, jusqu'à sa fermeture. Le second, localStorage, les partage entre les fenêtres ouvertes sur le même site et les garde en principe au-delà de la session. Contrairement aux cookies, ces données ne sont pas envoyées automatiquement au serveur. Simple à employer, le mécanisme convient à de petites quantités de texte. Il pose aussi des questions de vie privée, car il peut servir à reconnaître un internaute d'une visite à l'autre.",
+  "leadRefs": [
+    "source-6ff5c84aa65fa4df4b99ff6b",
+    "source-2a3e1c5f0daa51cfe4da3f5b",
+    "source-bea72624f2f7a5ddc4672cb2",
+    "source-9cb60e387530479ffe6a6b60",
+    "source-4a6a89a7b16e8667926f90d6",
+    "source-aa35aba4ef7bbcf07e19e8c6"
+  ],
+  "policy": {
+    "attribution": "Stockage web",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des paires de clés et de valeurs",
+      "refs": [
+        "source-6ff5c84aa65fa4df4b99ff6b",
+        "source-bea72624f2f7a5ddc4672cb2",
+        "source-4a6a89a7b16e8667926f90d6"
+      ],
+      "text": "Un site peut, par exemple, associer à la clé « couleur » la valeur « bleu », puis relire ce choix plus tard. Les deux objets, localStorage et sessionStorage, offrent la même interface de programmation, c'est-à-dire le même jeu de commandes. Un script peut écrire, lire ou supprimer un élément. La méthode setItem enregistre une valeur sous une clé, removeItem retire un élément et clear vide la zone de stockage.\n\nLes zones de stockage contiennent des chaînes de caractères, autrement dit du texte. Pour y placer une donnée structurée, comme une liste ou une fiche à plusieurs champs, le programme doit d'abord la convertir en texte. Un article publié par Mozilla en 2009 propose d'employer pour cela JSON, un format textuel de représentation des données, puis de faire la conversion inverse à la lecture."
+    },
+    {
+      "heading": "Portée et durée de conservation",
+      "refs": [
+        "source-bea72624f2f7a5ddc4672cb2",
+        "source-2a3e1c5f0daa51cfe4da3f5b",
+        "source-4a6a89a7b16e8667926f90d6",
+        "source-6ff5c84aa65fa4df4b99ff6b",
+        "source-aa35aba4ef7bbcf07e19e8c6"
+      ],
+      "text": "Chaque espace est rattaché à une origine, c'est-à-dire à la combinaison du protocole, du nom d'hôte et du port d'une adresse web. Une page chargée en http ne voit donc pas les données enregistrées par le même site en https.\n\nAvec sessionStorage, chaque fenêtre possède sa propre copie des données. Elles restent disponibles quand l'internaute suit des liens dans cette fenêtre, puis disparaissent à sa fermeture. Ce fonctionnement convient à une opération menée en parallèle dans plusieurs fenêtres, comme deux achats distincts, sans que les informations se mélangent.\n\nAvec localStorage, les données sont communes aux onglets de la même origine et subsistent après le redémarrage du navigateur. Cette persistance n'est pourtant pas une garantie. En navigation privée, selon la documentation MDN, localStorage se comporte comme sessionStorage et son contenu est effacé à la fermeture. La même documentation indique que Safari, lorsque sa protection contre le suivi entre sites est active, supprime les données créées par script si l'internaute n'a pas interagi avec l'origine au cours des sept derniers jours d'utilisation du navigateur. Une interaction est par exemple un clic ou un toucher."
+    },
+    {
+      "heading": "Capacité et effets sur la rapidité",
+      "refs": [
+        "source-aa35aba4ef7bbcf07e19e8c6",
+        "source-2a3e1c5f0daa51cfe4da3f5b",
+        "source-6ff5c84aa65fa4df4b99ff6b"
+      ],
+      "text": "L'espace disponible est réduit. La documentation MDN donne, pour chaque origine, un maximum de 5 MiB en stockage local et de 5 MiB en stockage de session. Le mébioctet, ou MiB, est une unité légèrement supérieure au mégaoctet. Lorsqu'une écriture échoue parce que ce quota est dépassé, ou parce que l'internaute a désactivé le stockage pour le site, le navigateur signale l'erreur QuotaExceededError. MDN conseille donc aux développeurs de prévoir ce cas dans leurs programmes.\n\nLes opérations sont en outre synchrones : le reste du code JavaScript attend que la lecture ou l'écriture soit terminée. Avec beaucoup de données, cette attente peut ralentir la page et retarder ses réactions aux actions de l'internaute."
+    },
+    {
+      "heading": "Communication et conflits entre fenêtres",
+      "refs": [
+        "source-2a3e1c5f0daa51cfe4da3f5b",
+        "source-4a6a89a7b16e8667926f90d6",
+        "source-6ff5c84aa65fa4df4b99ff6b"
+      ],
+      "text": "Quand un script modifie une zone de stockage, le navigateur envoie un événement nommé storage aux autres documents qui partagent cette zone. Ce signal indique notamment la clé touchée, l'ancienne valeur, la nouvelle et l'adresse de la page concernée. Un réglage changé dans un onglet peut ainsi être pris en compte dans un autre.\n\nCe partage comporte un risque. Si deux fenêtres lisent un même compteur, l'augmentent puis l'enregistrent en même temps, elles peuvent obtenir le même numéro alors qu'il devait être unique. Le projet de norme de 2009 imposait au navigateur d'obtenir un verrou, c'est-à-dire un droit d'accès exclusif, avant de consulter ou de modifier localStorage. La norme HTML actuelle invite au contraire les auteurs de sites à supposer qu'aucun verrouillage n'existe."
+    },
+    {
+      "heading": "Des solutions dispersées à une norme commune",
+      "refs": [
+        "source-9cb60e387530479ffe6a6b60",
+        "source-4a6a89a7b16e8667926f90d6",
+        "source-5a5af21f2df45d4a2039a424",
+        "source-bea72624f2f7a5ddc4672cb2",
+        "source-2a3e1c5f0daa51cfe4da3f5b"
+      ],
+      "text": "Avant cette norme, les sites recouraient à des solutions dispersées, que retrace le guide Dive Into HTML5, dont le texte se situe en février 2011. Microsoft avait doté Internet Explorer d'une fonction appelée userData. En 2002, Flash 6 a introduit ses propres objets de stockage, surnommés « cookies Flash ». En 2007, Google a lancé Gears, un module d'extension comprenant une base de données. Une bibliothèque, dojox.storage, tentait de réunir plusieurs de ces outils sous une interface unique. Selon ce guide, toutes ces solutions dépendaient d'un seul navigateur ou d'un module tiers. La nouvelle interface devait au contraire être intégrée directement aux navigateurs.\n\nLe mécanisme a d'abord fait partie de la spécification HTML5, avant d'en être séparé. Le W3C, organisme de normalisation du web, en a publié le premier projet public le 23 avril 2009. Un article de Mozilla paru en 2009 signalait déjà la prise en charge de localStorage et de sessionStorage par Firefox 3.5, Safari 4.0 et Internet Explorer 8. En 2011, le guide jugeait que presque tous les navigateurs les plus récents reconnaissaient localStorage. Le W3C a adopté la norme en 2013 comme recommandation, c'est-à-dire comme texte approuvé par l'organisme, qui le présentait alors comme stable et pouvant servir de référence. La norme HTML actuelle contient de nouveau la définition des deux objets."
+    },
+    {
+      "heading": "Usages et solutions voisines",
+      "refs": [
+        "source-6ff5c84aa65fa4df4b99ff6b",
+        "source-9cb60e387530479ffe6a6b60",
+        "source-2a3e1c5f0daa51cfe4da3f5b",
+        "source-aa35aba4ef7bbcf07e19e8c6",
+        "source-c0cd60d4d20877ae7e7e45e3"
+      ],
+      "text": "Le stockage web sert par exemple à mémoriser des préférences d'affichage, comme une couleur ou une police, ou à retrouver une partie de jeu interrompue. La norme HTML évoque même des documents entiers rédigés par l'internaute, mais les quotas des navigateurs limitent cette ambition.\n\nLes cookies répondent à un autre besoin. Ils accompagnent chaque requête envoyée au serveur et conviennent au partage de petites informations entre celui-ci et le navigateur. Y placer des données qui pourraient être conservées autrement alourdit inutilement les échanges. À l'inverse, une valeur conservée dans localStorage n'est transmise que si un programme l'envoie.\n\nD'autres techniques existent dans le navigateur, comme IndexedDB, qui organise les données dans de véritables bases. Leur espace est géré par un système propre à chaque navigateur, avec des limites distinctes de celles du stockage web. Selon MDN, le quota de ces autres techniques peut atteindre, dans Safari, plusieurs centaines de gibioctets par origine sur un ordinateur doté d'un grand disque. Elles conviennent donc mieux aux gros volumes."
+    },
+    {
+      "heading": "Vie privée et sécurité",
+      "refs": [
+        "source-2a3e1c5f0daa51cfe4da3f5b",
+        "source-6ff5c84aa65fa4df4b99ff6b",
+        "source-c0cd60d4d20877ae7e7e45e3"
+      ],
+      "text": "La norme HTML reconnaît qu'un annonceur présent sur plusieurs sites pourrait placer un identifiant unique dans son stockage local pour suivre un internaute et établir son profil. Elle avertit aussi qu'effacer les seuls cookies ne suffit pas : un site peut utiliser les cookies et le stockage local comme copies de secours l'un de l'autre. Elle recommande donc aux navigateurs de permettre l'effacement simultané de tous les stockages persistants. Selon MDN, un site tiers affiché dans un cadre intégré à la page n'a pas accès au stockage web si l'internaute a désactivé les cookies tiers.\n\nLe cas d'un script tiers inséré directement dans la page est différent. Il dispose du même accès au stockage du site que les scripts de ce dernier. S'il est malveillant, il peut lire ou modifier des informations privées qui s'y trouvent. Une étude fondée sur des mesures de mars et avril 2024 a examiné les 10 000 premiers sites du classement Tranco. Elle attribue à des scripts tiers 90,98 % des accès à localStorage relevés. Environ 10 % de ces accès tiers portaient sur des données créées par le site visité lui-même. Ces proportions décrivent des accès, et non des abus : les scripts tiers apportent aussi des fonctions utiles aux sites. Les auteurs de l'étude proposent d'étiqueter chaque donnée pour préciser quels domaines peuvent la lire ou la modifier."
+    }
+  ],
+  "slug": "article-2217b18e1ee67f73ea0e9969",
+  "sources": [
+    {
+      "edition": "web-831461b7d9460a87 · 2026-12-28 · 51f9367e4344902e6050d8587493935038b117ec356efdb91ddd6e324784f8c4",
+      "id": "source-6ff5c84aa65fa4df4b99ff6b",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+      "policy": {
+        "attribution": "Web Storage API - Web APIs | MDN · web-831461b7d9460a87 · 2026-12-28 · 51f9367e4344902e6050d8587493935038b117ec356efdb91ddd6e324784f8c4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Web Storage API - Web APIs | MDN · web-831461b7d9460a87 · 2026-12-28 · 51f9367e4344902e6050d8587493935038b117ec356efdb91ddd6e324784f8c4",
+      "url": ""
+    },
+    {
+      "edition": "web-d036b53389c68a3f · 2026-12-28 · 23d75d142dc1f28840a251b61f79a013dc775e93c9c12f1c75da3269f13e2101",
+      "id": "source-2a3e1c5f0daa51cfe4da3f5b",
+      "locator": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "policy": {
+        "attribution": "HTML Standard · web-d036b53389c68a3f · 2026-12-28 · 23d75d142dc1f28840a251b61f79a013dc775e93c9c12f1c75da3269f13e2101",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTML Standard · web-d036b53389c68a3f · 2026-12-28 · 23d75d142dc1f28840a251b61f79a013dc775e93c9c12f1c75da3269f13e2101",
+      "url": ""
+    },
+    {
+      "edition": "web-ff5265271a9be980 · 2026-12-28 · 79025aadf0b23eb137c1be2f4328f914c03990bfbeca53aa59aa6b95aa712db5",
+      "id": "source-bea72624f2f7a5ddc4672cb2",
+      "locator": "https://hacks.mozilla.org/2009/06/localstorage/",
+      "policy": {
+        "attribution": "saving data with localStorage - Mozilla Hacks - the Web developer blog · web-ff5265271a9be980 · 2026-12-28 · 79025aadf0b23eb137c1be2f4328f914c03990bfbeca53aa59aa6b95aa712db5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "saving data with localStorage - Mozilla Hacks - the Web developer blog · web-ff5265271a9be980 · 2026-12-28 · 79025aadf0b23eb137c1be2f4328f914c03990bfbeca53aa59aa6b95aa712db5",
+      "url": ""
+    },
+    {
+      "edition": "web-9cc117c0f191d234 · 2026-12-28 · 6093aca56fa6c44130ef6826e1740a2506158126a499fc9a2129abebe9c6b6e2",
+      "id": "source-9cb60e387530479ffe6a6b60",
+      "locator": "https://diveinto.html5doctor.com/storage.html",
+      "policy": {
+        "attribution": "Local Storage - Dive Into HTML5 · web-9cc117c0f191d234 · 2026-12-28 · 6093aca56fa6c44130ef6826e1740a2506158126a499fc9a2129abebe9c6b6e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Local Storage - Dive Into HTML5 · web-9cc117c0f191d234 · 2026-12-28 · 6093aca56fa6c44130ef6826e1740a2506158126a499fc9a2129abebe9c6b6e2",
+      "url": ""
+    },
+    {
+      "edition": "web-bc37a27361043867 · 2026-12-28 · 6b7962d7c1bfec26256ad2aaee26d86cc46753a544f63c0782bb8f6f765e625c",
+      "id": "source-4a6a89a7b16e8667926f90d6",
+      "locator": "https://www.w3.org/TR/2009/WD-webstorage-20090423/",
+      "policy": {
+        "attribution": "Web Storage · web-bc37a27361043867 · 2026-12-28 · 6b7962d7c1bfec26256ad2aaee26d86cc46753a544f63c0782bb8f6f765e625c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Web Storage · web-bc37a27361043867 · 2026-12-28 · 6b7962d7c1bfec26256ad2aaee26d86cc46753a544f63c0782bb8f6f765e625c",
+      "url": ""
+    },
+    {
+      "edition": "web-5589663d8a0ab7db · 2026-12-28 · b8c553c7d3a47c0a9c188cdd508fb14aecd0eb61be66b1b96824f12dde8b799c",
+      "id": "source-aa35aba4ef7bbcf07e19e8c6",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "policy": {
+        "attribution": "Storage quotas and eviction criteria - Web APIs | MDN · web-5589663d8a0ab7db · 2026-12-28 · b8c553c7d3a47c0a9c188cdd508fb14aecd0eb61be66b1b96824f12dde8b799c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Storage quotas and eviction criteria - Web APIs | MDN · web-5589663d8a0ab7db · 2026-12-28 · b8c553c7d3a47c0a9c188cdd508fb14aecd0eb61be66b1b96824f12dde8b799c",
+      "url": ""
+    },
+    {
+      "edition": "web-0dc399a9f5837eab · 2026-12-28 · dabbaeb44f232836123c7df0cd746de23ea0abe5d582a40b023bc23f83212d24",
+      "id": "source-5a5af21f2df45d4a2039a424",
+      "locator": "https://www.w3.org/TR/2013/REC-webstorage-20130730/",
+      "policy": {
+        "attribution": "Web Storage · web-0dc399a9f5837eab · 2026-12-28 · dabbaeb44f232836123c7df0cd746de23ea0abe5d582a40b023bc23f83212d24",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Web Storage · web-0dc399a9f5837eab · 2026-12-28 · dabbaeb44f232836123c7df0cd746de23ea0abe5d582a40b023bc23f83212d24",
+      "url": ""
+    },
+    {
+      "edition": "web-f9968230e473b308 · 2026-12-28 · 2455037a6fb17cd533dfd7537424b81739d1e2bbf52467ff7ff4c3f9dafe27b9",
+      "id": "source-c0cd60d4d20877ae7e7e45e3",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2411.15416",
+      "policy": {
+        "attribution": "[2411.15416] Least Privilege Access for Persistent Storage Mechanisms in Web Browsers · web-f9968230e473b308 · 2026-12-28 · 2455037a6fb17cd533dfd7537424b81739d1e2bbf52467ff7ff4c3f9dafe27b9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2411.15416] Least Privilege Access for Persistent Storage Mechanisms in Web Browsers · web-f9968230e473b308 · 2026-12-28 · 2455037a6fb17cd533dfd7537424b81739d1e2bbf52467ff7ff4c3f9dafe27b9",
+      "url": ""
+    }
+  ],
+  "title": "Stockage web",
+  "type": "Article"
+}

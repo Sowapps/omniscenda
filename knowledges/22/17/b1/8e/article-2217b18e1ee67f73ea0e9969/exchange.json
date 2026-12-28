@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Mécanisme informatique normalisé des navigateurs web permettant aux sites d'enregistrer localement des données sous forme de paires clé-valeur, par localStorage et sessionStorage.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/navigateurs",
+  "alias": "stockage-web",
+  "filename": "article-2217b18e1ee67f73ea0e9969.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f0ec72e495a53e0e0cadf30feb3e03c913902bb1445010a9c1a733245b59d593",
+    "layout.json": "773af1aceb6f23ebb364832e06040d5dc8b84e4beec2e47fb8fcfa056e130cab",
+    "links.json": "92f273623d1877ab9f08067e959ef115656560ca075ea6cba5aab8f58cef0af2",
+    "record.json": "c091fab451daa0a8977eab5576cc6d6ff50f0ed9aa3a79c792cde3809c05b57f"
+  }
+}
