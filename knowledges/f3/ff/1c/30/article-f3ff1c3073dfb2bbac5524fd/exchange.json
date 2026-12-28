@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Structure de données informatique représentant une suite ordonnée d'éléments, dont chaque cellule contient une valeur et un pointeur vers la cellule suivante.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/structures-de-donnees",
+  "alias": "liste-chainee",
+  "filename": "article-f3ff1c3073dfb2bbac5524fd.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "38ce38b11a6b769983b3e87f1b1ec3ac12dc1f89440c24eed18e330c5c6e0b8b",
+    "layout.json": "7a69473e642e283f4be2c21e6d9fa95f3908607fcb6d92510a8030056e5c455f",
+    "links.json": "4112e63413b0de01499966ef3f6f703239c1601bd90a1a37a6a0fe288707436c",
+    "record.json": "95a51eda80f015ea03320134e5e0d7460d5a159761b5ef8cacac5c03cbecb889"
+  }
+}
