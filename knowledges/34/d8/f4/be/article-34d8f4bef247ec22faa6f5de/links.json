@@ -44,7 +44,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "06a7cf4638ee92e4cd7f891f4e8ac131b8371245fb3b25743bfdba5e1acc393c": [
+      [
+        722,
+        726,
+        "article-4fac6bd04c479c7f657129b7"
+      ]
+    ]
+  },
   "names": {
     "title": "Régime sans gluten",
     "proper": false,
