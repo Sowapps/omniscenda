@@ -1,11 +1,49 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "cc77cbf30cc14a03fcea567c00b99808ffce95307423ba2c77fe342c31a7d0ca": [
+      [
+        586,
+        592,
+        "article-87ecf97e3ea8c39fad14ff2b"
+      ],
+      [
+        594,
+        600,
+        "article-8c8473ca8efd8cacda4ef31b"
+      ]
+    ],
+    "7e464246d116c1b7c503ef664928ad78c00debae62de59f4257b37a56e1e5c48": [
+      [
+        1233,
+        1244,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "4cd876775b5ee4f8dbc9f5f8b2dbecf6a245d3fdf5e2ba70a0d0b840fa067180": [
+      [
+        26,
+        52,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
+  "refused": {
+    "de73e100c8cdfcbaaed6f1e2eb42e46a72b0edf34f80973cf5f379d78a3741e6": [
+      [
+        378,
+        382,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Revue de code",
+    "proper": false,
     "forms": [
-      "Relecture de code",
-      "Code review"
+      "Revue de code",
+      "Revues de code",
+      "Code review",
+      "Relecture de code"
     ]
   }
 }
