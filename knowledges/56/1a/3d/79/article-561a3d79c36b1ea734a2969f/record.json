@@ -1,0 +1,205 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-561a3d79c36b1ea734a2969f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La santé publique est à la fois une discipline de la médecine et un domaine d'action collective. Elle étudie, protège et améliore la santé de populations entières, par la prévention, l'organisation des soins et les politiques sanitaires. Là où la médecine clinique s'occupe d'abord d'un patient, elle considère un quartier, un pays ou le monde. Un bénéfice trop faible pour être remarqué par chacun peut ainsi devenir considérable lorsqu'il s'additionne sur toute une population. Son champ dépasse l'hôpital et le cabinet médical : l'éducation, l'alimentation, le logement et les conditions de travail influencent aussi la santé.",
+  "leadRefs": [
+    "source-8262c64b3f0ad770dd859c7a",
+    "source-00cbc115c0a0aa6bd7020803",
+    "source-00f19922bb332d5ec2725be3",
+    "source-8df6cc9ebef9385036b76ce4"
+  ],
+  "policy": {
+    "attribution": "Santé publique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les causes sociales de la santé",
+      "refs": [
+        "source-00f19922bb332d5ec2725be3"
+      ],
+      "text": "La santé publique ne cherche pas seulement pourquoi une personne tombe malade. Elle cherche aussi pourquoi certains groupes le sont davantage que d'autres. L'Organisation mondiale de la santé (OMS) appelle « déterminants sociaux de la santé » les conditions dans lesquelles les gens naissent, grandissent, travaillent, vivent et vieillissent. Elle y ajoute les forces plus larges qui façonnent ces conditions, comme les politiques économiques et sociales, les normes sociales et les systèmes politiques.\n\nDans sa fiche consacrée à ce sujet, l'OMS décrit un gradient social. Plus le lieu de vie est défavorisé, plus le revenu est bas et plus la scolarité a été courte, plus la santé est mauvaise et plus le nombre d'années de vie en bonne santé attendu diminue. Il s'agit d'une tendance observée entre des groupes : elle ne permet pas de prédire la santé d'une personne donnée.\n\nSelon la même fiche, ces déterminants pèsent davantage sur les résultats de santé que les facteurs génétiques ou l'accès aux soins. L'OMS attribue les inégalités de santé à la répartition des ressources et des possibilités dans la société, que renforcent les choix politiques. Elle en tire une conséquence pratique : agir sur la santé demande la participation des gouvernements nationaux et locaux, de la recherche, de la société civile et du secteur privé, et pas seulement celle des soignants."
+    },
+    {
+      "heading": "Des villes assainies à l'enquête épidémiologique",
+      "refs": [
+        "source-9780d3f261ae29dfcb01f830",
+        "source-5d54df076975f01d46371ef7"
+      ],
+      "text": "L'action collective contre la maladie a précédé la connaissance des microbes. D'après l'encyclopédie en ligne Encyclopedia.com, des autorités italiennes cherchèrent dès les années 1350 à améliorer l'hygiène et les conditions de vie, après la peste qui ravagea les grandes villes d'Europe entre 1348 et 1350. Aux États-Unis, une loi de 1798 organisa des secours pour les marins malades ; l'institution qui en est issue prit en 1912 le nom de Public Health Service, le service fédéral de santé publique.\n\nAu XIXe siècle, beaucoup de médecins attribuaient le choléra aux miasmes, des vapeurs nocives issues de matières en décomposition. Le médecin londonien John Snow soutenait au contraire que la maladie se transmettait par l'eau. En 1854, il reporta sur une carte les décès du quartier de Soho : ils se concentraient autour de la pompe de Broad Street. Il interrogea les habitants, puis examina les cas qui semblaient contredire son hypothèse. Les autorités locales firent retirer la poignée de la pompe.\n\nLe Science History Institute, un organisme américain d'histoire des sciences, met en garde contre la légende d'un homme arrêtant seul l'épidémie. La poignée fut remise après celle-ci et la théorie de Snow resta alors négligée. L'institut souligne plutôt une autre enquête de 1854, qui comparait les logements selon leur fournisseur d'eau. La mortalité par choléra y était six fois plus élevée chez les clients de la compagnie Southwark and Vauxhall que chez ceux de la compagnie Lambeth. Ce travail a contribué à fonder les méthodes statistiques de l'épidémiologie, l'étude de la répartition des maladies dans les populations et de leurs causes.\n\nAu cours du même siècle, Louis Pasteur et Robert Koch, entre autres, montrèrent le rôle de bactéries dans des maladies. La coopération internationale se dota plus tard d'institutions durables, dont l'OMS, créée en 1948."
+    },
+    {
+      "heading": "Les grands champs d'action",
+      "refs": [
+        "source-00cbc115c0a0aa6bd7020803",
+        "source-8df6cc9ebef9385036b76ce4"
+      ],
+      "text": "Les interventions de santé publique sont très diverses. Une revue publiée en 2017 dans le Journal of Epidemiology and Community Health les range en plusieurs domaines. C'est un classement parmi d'autres, mais il donne une idée de l'étendue du sujet.\n\nLa protection de la santé vise à mettre la population à l'abri de menaces, par exemple grâce à la vaccination. La législation agit par des règles communes ou par des taxes. La promotion de la santé rassemble des actions qui favorisent des conditions et des habitudes de vie plus saines ; la revue y classe notamment la prévention des chutes, au moyen de programmes d'exercices pour les personnes exposées à ce risque. L'action sur les déterminants plus larges porte sur le cadre de vie. Un dernier domaine concerne les services de soins eux-mêmes.\n\nCes domaines n'ont pas le même mode d'action. Selon la revue, la protection de la santé et la législation passent souvent par une mesure nationale et ponctuelle. Les autres interventions sont souvent plus complexes, demandent davantage de moyens et doivent durer.\n\nPrévenir et soigner ne s'opposent pas pour autant. Pour les maladies de longue durée, l'OMS associe la réduction des facteurs de risque, la détection, le dépistage, le traitement et l'accès aux soins palliatifs, destinés à soulager les malades. Elle juge que les soins de premier recours, les plus proches de la population, peuvent favoriser une détection et un traitement précoces."
+    },
+    {
+      "heading": "Surveiller, expertiser, intervenir : l'exemple français",
+      "refs": [
+        "source-8df6cc9ebef9385036b76ce4",
+        "source-8262c64b3f0ad770dd859c7a"
+      ],
+      "text": "Pour agir, les autorités doivent savoir quelles maladies progressent, où et dans quels groupes. L'OMS considère que le suivi des maladies non transmissibles et de leurs facteurs de risque aide à orienter les politiques et à fixer les priorités. L'organisation de ce travail varie selon les pays ; la France en offre un exemple.\n\nSanté publique France y est l'agence nationale de santé publique. Cet établissement public, placé sous la tutelle du ministère chargé de la Santé, a été créé en mai 2016. Il a réuni quatre organismes, chargés respectivement de la veille sanitaire, de la prévention et de l'éducation pour la santé, de la préparation aux urgences sanitaires, et de l'information sur les drogues et l'alcool. Ce regroupement traduit une idée simple : relier la connaissance à l'intervention.\n\nL'agence résume son rôle en trois verbes : anticiper, comprendre et agir. Elle produit une expertise scientifique, qu'elle présente comme indépendante, et la met à la disposition des autorités pour éclairer leurs décisions. Elle dit aussi placer les inégalités sociales de santé au cœur de sa démarche. Ces formules décrivent les missions que l'agence se reconnaît ; elles ne constituent pas une évaluation de ses résultats."
+    },
+    {
+      "heading": "La vaccination, un effet estimé à l'échelle mondiale",
+      "refs": [
+        "source-f433482fc57ff0d652bbc3c9"
+      ],
+      "text": "La vaccination illustre ce que peut produire une action collective prolongée. En 1974, l'OMS a lancé le Programme élargi de vaccination. Une étude publiée en 2024 dans The Lancet a estimé les effets de la vaccination contre 14 agents infectieux, dont ceux de la rougeole, du tétanos, de la coqueluche et de la poliomyélite, dans 194 États membres de l'OMS, entre juin 1974 et mai 2024.\n\nSes auteurs aboutissent à 154 millions de décès évités, dont 146 millions chez des enfants de moins de 5 ans. Parmi ces derniers, 101 millions étaient des nourrissons de moins de 1 an. La vaccination contre la rougeole représente à elle seule 93,7 millions de décès évités, soit 60,8 % du total. L'étude attribue aussi à la vaccination 40 % de la baisse observée de la mortalité infantile dans le monde, et 52 % dans la région africaine de l'OMS.\n\nCes nombres ne proviennent pas d'un décompte direct. Les chercheurs ont combiné 22 modèles et comparé la situation réelle à un monde hypothétique où aucune de ces vaccinations n'aurait eu lieu. Ils ont aussi dû compléter par le calcul les données manquantes pour certains lieux et certaines périodes. Les résultats sont donc des estimations, qui dépendent des hypothèses et des données retenues.\n\nLes auteurs insistent enfin sur les enfants non vaccinés ou incomplètement vaccinés, que les programmes doivent encore atteindre pour prolonger ces gains."
+    },
+    {
+      "heading": "Le poids des maladies non transmissibles",
+      "refs": [
+        "source-8df6cc9ebef9385036b76ce4",
+        "source-2a4eff7c22be39876f429460"
+      ],
+      "text": "La santé publique ne se limite pas aux épidémies. Les maladies non transmissibles, comme l'accident vasculaire cérébral, certaines maladies du cœur, la bronchopneumopathie chronique obstructive (une maladie durable des bronches et des poumons) ou le cancer du poumon, durent en général longtemps. Elles résultent d'une combinaison de facteurs génétiques, physiologiques, comportementaux, environnementaux, sociaux, économiques et commerciaux.\n\nSelon l'OMS, elles ont causé 45 millions de décès en 2023, tous âges confondus, soit les trois quarts des décès dans le monde. Environ 18 millions de ces décès ont touché des personnes de moins de 70 ans. C'est plus que toutes les autres causes réunies dans cette tranche d'âge. Le risque de mort prématurée est plus élevé dans les pays à revenu faible ou intermédiaire que dans les pays riches.\n\nQuatre groupes de maladies pèsent le plus dans ce bilan, tous âges confondus. Les maladies cardiovasculaires viennent en tête, avec environ 20 millions de décès par an. Suivent les cancers, avec 10 millions, les maladies respiratoires chroniques, avec plus de 4 millions, et le diabète, avec 2 millions.\n\nPlusieurs leviers relèvent de décisions collectives. Selon une fiche de l'OMS consacrée à ces maladies, la pollution de l'air a causé 6,7 millions de décès dans le monde en 2023, dont environ 5,5 millions par maladies non transmissibles. L'hypertension artérielle, c'est-à-dire une pression trop élevée du sang dans les artères, contribue à 25 % des décès dus à ces maladies. L'OMS estime que de nombreux décès liés à l'hypertension et à l'excès de sucre dans le sang pourraient être évités si davantage de personnes recevaient un traitement efficace.\n\nLes progrès restent lents. L'OMS suit le risque de mourir, entre 30 et 70 ans, de l'une des quatre principales maladies non transmissibles, qui correspondent aux quatre groupes cités plus haut. Dans le monde, ce risque est passé de 18 % en 2015 à 17 % en 2023. Ce rythme est insuffisant pour atteindre l'objectif international d'une réduction d'un tiers d'ici à 2030."
+    },
+    {
+      "heading": "Coûts, bénéfices et choix politiques",
+      "refs": [
+        "source-00cbc115c0a0aa6bd7020803"
+      ],
+      "text": "Les moyens étant limités, la santé publique suppose des arbitrages. La revue publiée en 2017 dans le Journal of Epidemiology and Community Health a rassemblé des études sur le rendement économique de ces interventions dans des pays à revenu élevé. Elle s'inscrivait dans un débat précis : la réduction des budgets de santé publique en Angleterre, que ses auteurs critiquent.\n\nLe retour sur investissement médian y atteint 14,3. Cela signifie que, dans l'étude médiane, le bénéfice net représente environ 14 fois la somme dépensée. Pour les programmes locaux, la médiane est de 4,1, avec des valeurs allant de −0,9 à 19,3. Une valeur négative indique que les bénéfices n'ont pas couvert les coûts : toutes les interventions ne sont donc pas rentables. Les mesures législatives nationales obtiennent les rendements les plus élevés, en moyenne 46.\n\nCes chiffres demandent de la prudence. Les études regroupées n'adoptent ni la même durée ni le même point de vue. Un programme australien de prévention des chutes a été évalué sur 18 mois, quand l'étude de salles d'injection supervisée à Vancouver, au Canada, portait sur la vie entière. Certaines ne comptent que les coûts médicaux, d'autres y ajoutent les coûts pour la société. De plus, ces résultats ne peuvent pas être étendus sans vérification aux pays à faible revenu.\n\nL'intérêt économique ne suffit pas à faire adopter une mesure. Les auteurs de la revue avancent deux explications : l'opposition fréquente d'intérêts commerciaux puissants et des gains individuels perçus comme trop faibles pour peser sur le vote. La décision finale relève ainsi de la politique autant que de la science."
+    }
+  ],
+  "slug": "article-561a3d79c36b1ea734a2969f",
+  "sources": [
+    {
+      "edition": "web-00e5e07da82a1d89 · 2026-12-28 · 5e6324195a7725d0a1c04a21c5a4924bd35b9e5f62d9ae9cd7430d7c28afe4c4",
+      "id": "source-8262c64b3f0ad770dd859c7a",
+      "locator": "https://www.santepubliquefrance.fr/a-propos/sante-publique-france-qui-sommes-nous",
+      "policy": {
+        "attribution": "Santé publique France : qui sommes nous ? | Santé publique France · web-00e5e07da82a1d89 · 2026-12-28 · 5e6324195a7725d0a1c04a21c5a4924bd35b9e5f62d9ae9cd7430d7c28afe4c4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Santé publique France : qui sommes nous ? | Santé publique France · web-00e5e07da82a1d89 · 2026-12-28 · 5e6324195a7725d0a1c04a21c5a4924bd35b9e5f62d9ae9cd7430d7c28afe4c4",
+      "url": ""
+    },
+    {
+      "edition": "PMC5537512 · 2026-12-28 · 89245dd92ec1361992e807707735dbaef24dbd5766ad8ac30bd91b70e7136240",
+      "id": "source-00cbc115c0a0aa6bd7020803",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5537512.1/PMC5537512.1.xml",
+      "policy": {
+        "attribution": "Return on investment of public health interventions: a systematic review · PMC5537512 · 2026-12-28 · 89245dd92ec1361992e807707735dbaef24dbd5766ad8ac30bd91b70e7136240",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Return on investment of public health interventions: a systematic review · PMC5537512 · 2026-12-28 · 89245dd92ec1361992e807707735dbaef24dbd5766ad8ac30bd91b70e7136240",
+      "url": ""
+    },
+    {
+      "edition": "web-82cfcdd8ffa6ce25 · 2026-12-28 · e296d77881dc4c472d51f07d417d6f3f56e2160c44cf576d798199a01ab51aa9",
+      "id": "source-00f19922bb332d5ec2725be3",
+      "locator": "https://www.who.int/en/news-room/fact-sheets/detail/social-determinants-of-health",
+      "policy": {
+        "attribution": "Social determinants of health · web-82cfcdd8ffa6ce25 · 2026-12-28 · e296d77881dc4c472d51f07d417d6f3f56e2160c44cf576d798199a01ab51aa9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Social determinants of health · web-82cfcdd8ffa6ce25 · 2026-12-28 · e296d77881dc4c472d51f07d417d6f3f56e2160c44cf576d798199a01ab51aa9",
+      "url": ""
+    },
+    {
+      "edition": "web-29c68c272bc86edc · 2026-12-28 · 2e56baa53892811d3ef1a4592122d522eea39a96ffcdcc0183a9344097e369da",
+      "id": "source-8df6cc9ebef9385036b76ce4",
+      "locator": "https://www.who.int/en/news-room/fact-sheets/detail/noncommunicable-diseases",
+      "policy": {
+        "attribution": "Noncommunicable diseases · web-29c68c272bc86edc · 2026-12-28 · 2e56baa53892811d3ef1a4592122d522eea39a96ffcdcc0183a9344097e369da",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Noncommunicable diseases · web-29c68c272bc86edc · 2026-12-28 · 2e56baa53892811d3ef1a4592122d522eea39a96ffcdcc0183a9344097e369da",
+      "url": ""
+    },
+    {
+      "edition": "web-cd702e0cfc2b6a4b · 2026-12-28 · 107d2e8fe6897f41938167ffa6ef1b088b3dc2f3c740535269838393ee5030c6",
+      "id": "source-9780d3f261ae29dfcb01f830",
+      "locator": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/history-public-health",
+      "policy": {
+        "attribution": "History of Public Health | Encyclopedia.com · web-cd702e0cfc2b6a4b · 2026-12-28 · 107d2e8fe6897f41938167ffa6ef1b088b3dc2f3c740535269838393ee5030c6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Public Health | Encyclopedia.com · web-cd702e0cfc2b6a4b · 2026-12-28 · 107d2e8fe6897f41938167ffa6ef1b088b3dc2f3c740535269838393ee5030c6",
+      "url": ""
+    },
+    {
+      "edition": "web-1e29739d8db94f8d · 2026-12-28 · 4a70e2e099447d892c160820079d6c3248ed4d2283a1b035c9c7c3220da0590d",
+      "id": "source-5d54df076975f01d46371ef7",
+      "locator": "https://www.sciencehistory.org/stories/magazine/john-snow-hunts-the-blue-death/",
+      "policy": {
+        "attribution": "John Snow Hunts the Blue Death | Science History Institute · web-1e29739d8db94f8d · 2026-12-28 · 4a70e2e099447d892c160820079d6c3248ed4d2283a1b035c9c7c3220da0590d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "John Snow Hunts the Blue Death | Science History Institute · web-1e29739d8db94f8d · 2026-12-28 · 4a70e2e099447d892c160820079d6c3248ed4d2283a1b035c9c7c3220da0590d",
+      "url": ""
+    },
+    {
+      "edition": "PMC11140691 · 2026-12-28 · f4a82fe6583d459ec0bfe5dac864a2f852e6bb33dc733bc1cd2fb90ed5f907d7",
+      "id": "source-f433482fc57ff0d652bbc3c9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11140691.1/PMC11140691.1.xml",
+      "policy": {
+        "attribution": "Contribution of vaccination to improved survival and health: modelling 50 years of the Expanded Programme on Immunization · PMC11140691 · 2026-12-28 · f4a82fe6583d459ec0bfe5dac864a2f852e6bb33dc733bc1cd2fb90ed5f907d7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Contribution of vaccination to improved survival and health: modelling 50 years of the Expanded Programme on Immunization · PMC11140691 · 2026-12-28 · f4a82fe6583d459ec0bfe5dac864a2f852e6bb33dc733bc1cd2fb90ed5f907d7",
+      "url": ""
+    },
+    {
+      "edition": "web-7bce896091f67463 · 2026-12-28 · 2778883631b8b0227234cf7472d9d79d2ceee4fd7eb570c1663fb8f2be2b12b9",
+      "id": "source-2a4eff7c22be39876f429460",
+      "locator": "https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/ncd-mortality",
+      "policy": {
+        "attribution": "Noncommunicable diseases: Mortality · web-7bce896091f67463 · 2026-12-28 · 2778883631b8b0227234cf7472d9d79d2ceee4fd7eb570c1663fb8f2be2b12b9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Noncommunicable diseases: Mortality · web-7bce896091f67463 · 2026-12-28 · 2778883631b8b0227234cf7472d9d79d2ceee4fd7eb570c1663fb8f2be2b12b9",
+      "url": ""
+    }
+  ],
+  "title": "Santé publique",
+  "type": "Article"
+}
