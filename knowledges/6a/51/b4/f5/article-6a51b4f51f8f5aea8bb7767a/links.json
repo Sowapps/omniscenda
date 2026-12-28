@@ -1,9 +1,76 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3f6b7cff316db35ea8a39b030764a1abbf218b6f146d93d531e9393440df79ef": [
+      [
+        60,
+        85,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        132,
+        163,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ],
+    "a56bfe9bbc1927f2d4ed8140439f589e2c5257ad5df25a62973ec6c08d78713b": [
+      [
+        273,
+        285,
+        "article-c82c1bfcfc57899acf0aa886"
+      ]
+    ],
+    "2bd8cfc2fdac2d75f19dfe2c856a2d5e58d8e69255abca35343e527714ed37fe": [
+      [
+        668,
+        687,
+        "article-4bce9ce670eda72e17ced67a"
+      ],
+      [
+        905,
+        916,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "c99ad494ae8e22d08fd358db24d39f029721faf1053d7a1032e34747d7b50c73": [
+      [
+        658,
+        668,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "6d2867dda4d6922209e6090cec66ad61ff198997ce7e24663f19729ce05d0c3d": [
+      [
+        4,
+        30,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
+  "refused": {
+    "2bd8cfc2fdac2d75f19dfe2c856a2d5e58d8e69255abca35343e527714ed37fe": [
+      [
+        828,
+        839,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "6d2867dda4d6922209e6090cec66ad61ff198997ce7e24663f19729ce05d0c3d": [
+      [
+        169,
+        172,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
   "names": {
     "title": "Quantification de réseau neuronal",
+    "proper": false,
     "forms": [
+      "Quantification de réseau neuronal",
+      "quantification d'un réseau neuronal",
+      "quantification de réseaux neuronaux",
+      "quantification d'un réseau de neurones",
+      "quantification de réseaux de neurones",
       "Quantification de réseaux de neurones",
       "Quantification d'un réseau de neurones",
       "Quantification des réseaux de neurones",
