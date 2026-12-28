@@ -14,6 +14,11 @@
         "article-ecc569952540702603f0de92"
       ],
       [
+        942,
+        950,
+        "article-15b732b164b68c8b7a2f6254"
+      ],
+      [
         978,
         988,
         "article-725f4b428c55c3520ec52d19"
@@ -37,7 +42,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "08505b49cd236694b4e5c49ae6c8220af4d406278e73ef7061eaa3698cff5643": [
+      [
+        744,
+        759,
+        "article-f4ae50b94338c8c81f5c5ee5"
+      ],
+      [
+        916,
+        931,
+        "article-f4ae50b94338c8c81f5c5ee5"
+      ]
+    ]
+  },
   "names": {
     "title": "Hamburger",
     "proper": false,
