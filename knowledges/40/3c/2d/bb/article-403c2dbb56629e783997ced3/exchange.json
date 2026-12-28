@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Vocabulaire informatique partagé du Web, lancé par Google, Bing et Yahoo, servant à baliser le contenu des pages pour les moteurs de recherche.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/recherche",
+  "alias": "schema-de-donnees-structurees-schema-org",
+  "filename": "article-403c2dbb56629e783997ced3.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "65483a911bc897b75eb59502c6ed229d6be6560ef3b360227e768d58c3d75c59",
+    "layout.json": "28fa10a2cdde8aab89fad0bfa68b6797b389c8750e6db602deb5708797aa84c2",
+    "links.json": "9610e3c6cf37d9c4f1d85a393f9d0cfe41fcd3857de6bbb9055bc4b0f806a833",
+    "record.json": "cf0d810e4e833ee55b81993b61876cb01f9a619572a736ccb403d95e81760737"
+  }
+}
