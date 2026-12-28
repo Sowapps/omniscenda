@@ -27,7 +27,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "181bd574720431ebc45ff9104d6928cf84c09a7c784bdec3505009dc7e70bc59": [
+      [
+        401,
+        406,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
   "names": {
     "title": "Saturne",
     "proper": true,
