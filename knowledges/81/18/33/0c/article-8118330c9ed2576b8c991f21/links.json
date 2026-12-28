@@ -11,9 +11,31 @@
         990,
         "article-d81b012d130fb42ae7b3890a"
       ]
+    ],
+    "a82ff49de0b121db499661c7d0415cfa2b804fa8f751a461e77ec06d0fc85696": [
+      [
+        1062,
+        1082,
+        "article-c6c90d65fabecc02d62bd252"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "2ef63e09f650732fb1f1acd3c5663be8ab17c7a0a7472c31d3b731e15465dd87": [
+      [
+        2314,
+        2326,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ]
+    ],
+    "13f3f2645a0e651cb1c73769358b596641ec8ca4c1ac3104cee656df1fa61b22": [
+      [
+        886,
+        898,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ]
+    ]
+  },
   "names": {
     "title": "Insuffisance mitrale",
     "proper": false,
