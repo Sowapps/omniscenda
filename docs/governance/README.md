@@ -56,6 +56,18 @@ Review explicit staged paths, access boundaries, authorship, rights and sensitiv
 
 A migration must account for each required capability in the destination or name its replacement or approved exclusion. Verify a fresh checkout without workstation state. Keep a rollback path until the destination can perform the same work. Do not turn optional experiments into installation prerequisites.
 
+## Version numbers
+
+The operator chose the convention of SoHub on 28 December 2026: `vMAJOR.MINOR.PATCH-rN`.
+
+- An incompatibility raises the major number, a feature the minor one, a correction the patch one.
+- Each candidate delivery, such as one to the site of the forge, raises `rN` and nothing else. The number before it stays the same until a stable version ends it.
+- The stable version drops the suffix. Only the operator decides it, and what goes to production.
+- One version is common to all the components. The last change of each one is followed internally.
+- Knowledges travel without the code and never change a version. A number already used is never given again.
+
+The [register of the versions](../project/versions.md) holds the state of each one.
+
 ## Baselines and transfer
 
 Before using a migrated contract, identify its revision, source register, authority and acceptance evidence. Compare all expected paths and digests, including design studies and original current and target chapters. Classify each absent or changed item, the replacement, any narrowing and the affected behavior. Preserve source evidence separately from disclosure decisions. Record an unresolved dependency immediately and continue unaffected work.
