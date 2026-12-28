@@ -1,0 +1,60 @@
+{
+  "texts": {
+    "486816c289e6f8c8197aa9bac04ba25440d4af32fea8388b881572177c9ed685": [
+      [
+        145,
+        155,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "0349bad4448fb5a73aabae11727f775b62c649878c56e761496f4608fedd6928": [
+      [
+        1246,
+        1257,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "9e699e625e2ca4fa7294792cdbf396c2d9709a4dd1729993f3061848bb742eb3": [
+      [
+        392,
+        402,
+        "article-19f145857554f60ea0360329"
+      ]
+    ]
+  },
+  "refused": {
+    "486816c289e6f8c8197aa9bac04ba25440d4af32fea8388b881572177c9ed685": [
+      [
+        466,
+        471,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "ef6fd8b2f601209afc2d578f117d4839f16649750060fb2625a3aa5d7c7e1f19": [
+      [
+        766,
+        770,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "528a7ecaa1fdf50e01b77eb613a0d042f359d22035ebc5c47bc7f1db285d19fc": [
+      [
+        1164,
+        1169,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ],
+      [
+        1343,
+        1345,
+        "article-294728bb68b42cd1e309a1c1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mémoire virtuelle",
+    "proper": false,
+    "forms": [
+      "Mémoire virtuelle"
+    ]
+  }
+}
