@@ -7,6 +7,11 @@
         "article-03f2d8ff5f353dcf8eb52c92"
       ],
       [
+        830,
+        837,
+        "article-d3a759033ee070c66ea95b55"
+      ],
+      [
         849,
         860,
         "article-fc312dee9697585c4efc145c"
@@ -45,9 +50,31 @@
         788,
         "article-3e8b292365131ae1eaa42695"
       ]
+    ],
+    "fa26058efb9991878dd3de7962a858465fb68701061ff65ed3b14442951877f5": [
+      [
+        1929,
+        1936,
+        "article-df552bbf0e05be97189c3dad"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "27649bb42c8a2e18164d3e5d7f5972083ab3288736f70c46617f725224f7989e": [
+      [
+        1473,
+        1478,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "e6ec6ed669d1fd9ccce26b0581b7537a3e23a8de118c340c0e69d44ceaa04cb5": [
+      [
+        1363,
+        1368,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ]
+  },
   "names": {
     "title": "Rust (langage)",
     "proper": true,
