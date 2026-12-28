@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Animal invertébré annélide au corps segmenté, vivant dans le sol qu'il creuse, aère et enrichit, étudié en zoologie et en science des sols.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/sols",
+  "alias": "ver-de-terre",
+  "filename": "article-84d9fe32fa47644f95c3fa50.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9e6ab6706ecac99b01da3c3e2f548d65feba8349c700c19017c68ac7562386e0",
+    "layout.json": "602fb48cfa18de9d05dfe0a10266b1d98c0f0cebf8597c4a3ecdc6182a62bebf",
+    "links.json": "600a1d0c285ae514af3dd35c63f03f9f2eb814856ab4987287db7af86e02ed41",
+    "record.json": "799f929e3fede220fcf50df7a6d8a8e194dfdc5a154be6e4229f94a44719d0ca"
+  }
+}

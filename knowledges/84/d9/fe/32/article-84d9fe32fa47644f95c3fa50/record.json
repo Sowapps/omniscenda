@@ -1,0 +1,173 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-84d9fe32fa47644f95c3fa50",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le ver de terre est un animal invertébré au corps allongé, sans pattes et divisé en nombreux anneaux, qui vit dans le sol ou à sa surface. Il appartient aux annélides, l'embranchement des vers segmentés. Le nom ne désigne pas une seule espèce, mais un ensemble d'espèces aux modes de vie différents. En se nourrissant de débris végétaux, en avalant de la terre et, pour beaucoup, en creusant des galeries, ces animaux mélangent le sol, facilitent la circulation de l'air et de l'eau et remettent des éléments nutritifs à la portée des plantes. Leur action a été décrite en détail au XIXe siècle par le naturaliste Charles Darwin. Elle dépend toutefois du milieu : utile à de nombreuses cultures, elle peut bouleverser des forêts où des vers ont été introduits par l'être humain.",
+  "leadRefs": [
+    "source-29df272bf488840d641cee08",
+    "source-f32d05b77deee42eff1685a5",
+    "source-33723a254172525f2e91f6b6",
+    "source-72353cb208c96d20130d4c88"
+  ],
+  "policy": {
+    "attribution": "Ver de terre",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un corps fait d'anneaux",
+      "refs": [
+        "source-29df272bf488840d641cee08",
+        "source-f32d05b77deee42eff1685a5"
+      ],
+      "text": "Les vers de terre sont classés parmi les clitellates, dans le groupe des oligochètes. Le premier nom renvoie au clitellum, un renflement du corps qui apparaît chez l'adulte et sert à la reproduction. Le second correspond à la présence de soies peu nombreuses : ces petits poils raides aident l'animal à se déplacer et à s'agripper aux particules du sol.\n\nLe ver n'a pas de squelette. Ses anneaux sont formés de nombreux muscles, assez puissants pour lui permettre de s'enfoncer dans la terre. Son tube digestif comprend un gésier, une poche musculaire où de petites pierres avalées servent de meules. Il respire par la peau, à travers laquelle il capte l'oxygène.\n\nLa taille varie selon le mode de vie : les vers qui creusent des galeries verticales sont décrits comme grands, les autres comme généralement petits. Cette opposition ne suffit pas à fixer une longueur type, ni à dire combien d'espèces existent dans le monde.\n\nUn ver coupé en deux ne donne pas deux vers. Seule la partie avant, qui contient les organes les plus vitaux, peut parfois survivre en formant de nouveaux anneaux, ce qui reste assez rare. L'autre partie meurt."
+    },
+    {
+      "heading": "Trois façons d'habiter le sol",
+      "refs": [
+        "source-29df272bf488840d641cee08"
+      ],
+      "text": "Les scientifiques distinguent trois grandes catégories écologiques, fondées sur l'habitat et le rôle des vers plutôt que sur leur parenté.\n\nLes épigés vivent près de la surface, dans des milieux riches en matière organique comme la litière de feuilles mortes ou le compost. Généralement petits, ils sont pigmentés, ce qui les aide à échapper à la vue des prédateurs.\n\nLes anéciques sont de grands vers à l'avant du corps sombre. Ils creusent des galeries surtout verticales, qui peuvent descendre jusqu'à 1 mètre. Ils sortent principalement la nuit pour manger des feuilles de la litière, et relient ainsi la surface à la profondeur.\n\nLes endogés vivent dans le sol et fuient la lumière. Petits et peu colorés, ils se nourrissent de terre et rejettent leurs déjections dans des galeries surtout horizontales.\n\nCes catégories ne sont pas étanches : certaines espèces vivent comme des épigés quand elles sont jeunes, puis comme des anéciques, et d'autres s'adaptent à un sol particulier."
+    },
+    {
+      "heading": "Reproduction et durée de vie",
+      "refs": [
+        "source-29df272bf488840d641cee08"
+      ],
+      "text": "Chaque ver de terre est hermaphrodite, c'est-à-dire à la fois mâle et femelle, mais la reproduction décrite ici se fait à deux. Pendant l'accouplement, le clitellum maintient les partenaires ensemble tandis qu'ils échangent leurs spermatozoïdes. Chacun conserve ceux de l'autre dans une poche. Le clitellum produit ensuite un cocon, dans lequel a lieu la fécondation. Ce cocon glisse le long du corps, puis il est déposé dans le sol, où il éclot.\n\nSelon une fiche de l'institut français de recherche INRAE, les jeunes deviennent adultes en 3 mois en moyenne. La reproduction est surtout active au printemps et en automne, quand le sol est humide et que la température se situe entre 12 et 25 °C. Le ver du fumier et du compost, Eisenia fetida, peut se reproduire souvent si ces conditions sont réunies et si la nourriture abonde.\n\nLa même fiche indique que certaines espèces, comme Lumbricus terrestris, peuvent théoriquement vivre jusqu'à 6 ans. Beaucoup d'individus meurent pourtant jeunes, victimes des prédateurs."
+    },
+    {
+      "heading": "Humidité, sécheresse et répartition",
+      "refs": [
+        "source-29df272bf488840d641cee08",
+        "source-72353cb208c96d20130d4c88",
+        "source-33723a254172525f2e91f6b6"
+      ],
+      "text": "Les vers de terre recherchent les sols humides, mais quittent ceux qui sont inondés. Pendant la sécheresse ou le froid, ils s'enfoncent et peuvent entrer en vie ralentie dans de petites loges. Ils perdent alors jusqu'à 50 % de leur eau. Leur sortie après de fortes pluies est expliquée par l'INRAE par le manque d'oxygène dans les galeries remplies d'eau : les grands anéciques remonteraient pour respirer à l'air libre.\n\nSelon l'INRAE, on trouve des vers dans tous les types de sols. Cela ne signifie pas qu'ils soient partout abondants, ni que toutes les régions aient des espèces indigènes : de vastes parties des forêts du nord de l'Amérique du Nord en sont dépourvues depuis la dernière glaciation. Une étude publiée en 2023 dans Nature Communications s'appuie sur une carte mondiale de densités estimées. La plupart des cellules de cette carte comptent moins de 100 vers par mètre carré, et l'Europe figure parmi les régions où l'abondance prévue est plus élevée. Il s'agit d'estimations, non d'un recensement. Ces éléments ne permettent pas de dire où la diversité des espèces est la plus forte."
+    },
+    {
+      "heading": "Un brasseur de terre",
+      "refs": [
+        "source-29df272bf488840d641cee08"
+      ],
+      "text": "Le travail du ver modifie le sol de plusieurs manières. Ses galeries augmentent la porosité, c'est-à-dire la part de vides, ce qui améliore le drainage et l'aération. Elles offrent aussi des passages aux racines et peuvent compenser, au moins en partie, le tassement causé par les machines agricoles.\n\nLe ver enfouit de la matière organique et remonte de la terre minérale. Ses déjections, dont certaines forment de petites tours en surface, sont riches en éléments nutritifs et améliorent la structure du sol. Il ne travaille pas seul : son activité stimule des micro-organismes, ce qui accélère le recyclage des débris végétaux. Le ver ne crée donc pas ces éléments nutritifs à partir de rien ; il contribue à les remettre en circulation.\n\nIl nourrit également de nombreux animaux, dont des taupes, des hérissons, des oiseaux, des amphibiens et des arthropodes carnivores. Il accumule aussi certains polluants présents dans le sol."
+    },
+    {
+      "heading": "Les observations de Darwin",
+      "refs": [
+        "source-f32d05b77deee42eff1685a5"
+      ],
+      "text": "En 1837, Charles Darwin présente à la Société géologique de Londres une courte communication sur la formation de la terre végétale, la couche sombre de surface. Il y montre que des cendres et des fragments de marne répandus sur des prairies se retrouvent, quelques années plus tard, sous l'herbe. Il reprend une explication que lui avait suggérée un certain M. Wedgwood : les objets ne s'enfoncent pas d'eux-mêmes, ils sont recouverts par la terre fine que les vers rejettent en surface.\n\nIl développe cette idée dans un livre consacré aux vers, qui rapporte notamment des pesées de déjections faites entre 1870 et 1871 sur deux terrains anglais. Les résultats diffèrent nettement d'un terrain à l'autre. Darwin estime que, dans de nombreuses parties de l'Angleterre, plus de 10 516 kilogrammes de terre sèche par acre, une surface d'environ quatre dixièmes d'hectare, passent chaque année par le corps des vers et arrivent à la surface. Ce calcul ancien ne vaut pas pour tous les sols du monde.\n\nDarwin en tire une image restée parlante : bien avant l'invention de la charrue, la terre était déjà labourée par les vers."
+    },
+    {
+      "heading": "Une aide variable pour les cultures",
+      "refs": [
+        "source-33723a254172525f2e91f6b6"
+      ],
+      "text": "L'étude publiée en 2023 dans Nature Communications estime que les vers de terre contribuent à environ 6,5 % de la production mondiale de quatre céréales, le maïs, le riz, le blé et l'orge, et à 2,3 % de celle des légumineuses. L'ensemble représenterait plus de 140 millions de tonnes par an. La part estimée pour les céréales atteint 10 % en Afrique subsaharienne et 8 % en Amérique latine et dans les Caraïbes.\n\nCes chiffres ne sont pas des récoltes mesurées. Les auteurs ont croisé des cartes de rendements, de sols et d'abondance des vers avec une synthèse de 58 études, menées en serre ou dans de petites parcelles expérimentales. Dans cette synthèse, la présence de vers augmentait en moyenne de 23,3 % la masse des parties aériennes des plantes.\n\nL'effet change avec les conditions. Il est plus fort dans les sols argileux que dans les sols sableux, et plus faible dans les sols dont le pH dépasse 7, donc basiques. Il diminue aussi quand l'apport d'engrais azoté est élevé. Ajouter des vers ne garantit donc pas le même gain partout."
+    },
+    {
+      "heading": "Labour et signes de déclin",
+      "refs": [
+        "source-9606b7515f79b3234fab72e9"
+      ],
+      "text": "Le labour peut tuer des vers, les exposer aux prédateurs et modifier leur habitat. Les résultats varient avec le sol, le climat et la technique employée. Les anéciques, qui creusent profondément, sont les plus susceptibles de diminuer, alors que les endogés peuvent au contraire augmenter. Réduire le travail du sol peut favoriser les vers, mais l'effet peut demander jusqu'à trois ans.\n\nUne étude publiée en 2023 dans PLOS ONE a réuni les données de plus de 100 travaux menés au Royaume-Uni sur près de 100 ans. Elle suggère une baisse de l'abondance des vers de 1,6 à 2,1 % par an, soit 33 à 41 % sur 25 ans. Le recul semble le plus fort dans les bois de feuillus et les milieux agricoles. Parmi ces derniers, il apparaît plus marqué dans les pâturages que dans les terres arables, c'est-à-dire celles que l'on travaille pour les cultiver. Les pâturages semblent pourtant rester, avec les espaces verts urbains, parmi les milieux où les vers sont les plus abondants.\n\nSes auteurs restent prudents : les données proviennent d'études anciennes qui n'avaient pas été conçues comme un suivi commun, et les causes restent à préciser. Ils envisagent l'intensification agricole et, dans les bois, l'assèchement des sols. Ils demandent une surveillance à grande échelle, à laquelle le public pourrait participer. Ce résultat britannique ne prouve pas un déclin mondial."
+    },
+    {
+      "heading": "Quand le ver devient envahissant",
+      "refs": [
+        "source-72353cb208c96d20130d4c88"
+      ],
+      "text": "Le commerce mondial et la pêche à la ligne ont favorisé l'introduction de vers de terre hors de leur région d'origine. Leurs effets sont particulièrement bien étudiés dans les forêts du nord de l'Amérique du Nord, là où les vers indigènes manquent. Les nouveaux venus y font disparaître une grande partie de la litière de feuilles, mélangent les couches du sol et déplacent les éléments nutritifs. Les qualités appréciées dans un champ deviennent alors une perturbation pour les plantes, les animaux et les microbes déjà en place.\n\nUne étude publiée en 2024 dans iScience a comparé des zones peu et fortement envahies dans trois forêts, deux en Alberta, au Canada, et une au Minnesota, aux États-Unis. La diversité des microbes du sol était plus faible dans les zones fortement envahies, surtout chez les bactéries. Chez les champignons, c'est plutôt la composition des communautés qui changeait. Cette étude repose sur des observations dans trois sites : elle montre des différences associées à l'invasion, sans suffire à prédire ce qui se passe dans toutes les forêts."
+    }
+  ],
+  "slug": "article-84d9fe32fa47644f95c3fa50",
+  "sources": [
+    {
+      "edition": "web-9764eef267fdbf64 · 2026-12-28 · efa6c4dd52cd117eda0993eb6b11198b8e579d4ed99c38570b46fd5e87fac8ad",
+      "id": "source-29df272bf488840d641cee08",
+      "locator": "https://ephytia.inrae.fr/en/C/25158/JardiBiodiv-Earthworms",
+      "policy": {
+        "attribution": "JardiBiodiv - Earthworms · web-9764eef267fdbf64 · 2026-12-28 · efa6c4dd52cd117eda0993eb6b11198b8e579d4ed99c38570b46fd5e87fac8ad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "JardiBiodiv - Earthworms · web-9764eef267fdbf64 · 2026-12-28 · efa6c4dd52cd117eda0993eb6b11198b8e579d4ed99c38570b46fd5e87fac8ad",
+      "url": ""
+    },
+    {
+      "edition": "web-c21091db714c7bee · 2026-12-28 · 37fc4987d566d9082f688193b0b7f85f07761514b33f57c24e524d7e182ff35a",
+      "id": "source-f32d05b77deee42eff1685a5",
+      "locator": "https://www.gutenberg.org/cache/epub/2355/pg2355-images.html",
+      "policy": {
+        "attribution": "The Project Gutenberg eBook of The Formation of Vegetable Mould, by Charles Darwin · web-c21091db714c7bee · 2026-12-28 · 37fc4987d566d9082f688193b0b7f85f07761514b33f57c24e524d7e182ff35a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Project Gutenberg eBook of The Formation of Vegetable Mould, by Charles Darwin · web-c21091db714c7bee · 2026-12-28 · 37fc4987d566d9082f688193b0b7f85f07761514b33f57c24e524d7e182ff35a",
+      "url": ""
+    },
+    {
+      "edition": "PMC10522571 · 2026-12-28 · 1f2a14af604c5b47072c961d416e76e8218998d9724363ade281a38b5380ab6a",
+      "id": "source-33723a254172525f2e91f6b6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10522571.1/PMC10522571.1.xml",
+      "policy": {
+        "attribution": "Earthworms contribute significantly to global food production · PMC10522571 · 2026-12-28 · 1f2a14af604c5b47072c961d416e76e8218998d9724363ade281a38b5380ab6a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Earthworms contribute significantly to global food production · PMC10522571 · 2026-12-28 · 1f2a14af604c5b47072c961d416e76e8218998d9724363ade281a38b5380ab6a",
+      "url": ""
+    },
+    {
+      "edition": "PMC10844042 · 2026-12-28 · 83f9b85acfb714d14161be3cd363d74ccec7dc021fa0815af4f5ebefa61a0e38",
+      "id": "source-72353cb208c96d20130d4c88",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10844042.1/PMC10844042.1.xml",
+      "policy": {
+        "attribution": "Invasive earthworms shift soil microbial community structure in northern North American forest ecosystems · PMC10844042 · 2026-12-28 · 83f9b85acfb714d14161be3cd363d74ccec7dc021fa0815af4f5ebefa61a0e38",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Invasive earthworms shift soil microbial community structure in northern North American forest ecosystems · PMC10844042 · 2026-12-28 · 83f9b85acfb714d14161be3cd363d74ccec7dc021fa0815af4f5ebefa61a0e38",
+      "url": ""
+    },
+    {
+      "edition": "PMC10069791 · 2026-12-28 · fa2dad0c09f1863a40c321883d3e0d5700bcf8d0277b66fbc359789f10037ae4",
+      "id": "source-9606b7515f79b3234fab72e9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10069791.1/PMC10069791.1.xml",
+      "policy": {
+        "attribution": "Collation of a century of soil invertebrate abundance data suggests long-term declines in earthworms but not tipulids · PMC10069791 · 2026-12-28 · fa2dad0c09f1863a40c321883d3e0d5700bcf8d0277b66fbc359789f10037ae4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Collation of a century of soil invertebrate abundance data suggests long-term declines in earthworms but not tipulids · PMC10069791 · 2026-12-28 · fa2dad0c09f1863a40c321883d3e0d5700bcf8d0277b66fbc359789f10037ae4",
+      "url": ""
+    }
+  ],
+  "title": "Ver de terre",
+  "type": "Article"
+}
