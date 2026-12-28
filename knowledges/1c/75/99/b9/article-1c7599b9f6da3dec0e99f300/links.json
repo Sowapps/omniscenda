@@ -1,9 +1,68 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "73265330ae98e3767f6f8dd7c06e37d5c8fb7820e6f881304577b47a4f14f987": [
+      [
+        255,
+        262,
+        "article-4e1bc33133ca5d9a87080715"
+      ],
+      [
+        276,
+        283,
+        "article-85b0e558b8e9210818e1ccbd"
+      ],
+      [
+        292,
+        300,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "8f505fbca70d67ed9fc3fc4ed033bde196fc630d44e56167c59b9b5680b86da3": [
+      [
+        209,
+        218,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        373,
+        379,
+        "article-f3898148f6ad193d945361c8"
+      ]
+    ],
+    "73c9cb281bdd1fdf650d75b745c808fe77c25ac27eae4db61470d45b91556086": [
+      [
+        757,
+        770,
+        "article-ab9f9c96d6e19176bcc56d2b"
+      ]
+    ]
+  },
+  "refused": {
+    "73265330ae98e3767f6f8dd7c06e37d5c8fb7820e6f881304577b47a4f14f987": [
+      [
+        292,
+        300,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ],
+      [
+        352,
+        359,
+        "article-85b0e558b8e9210818e1ccbd"
+      ]
+    ],
+    "6c3d5d89164a36efde9f7f47d83abb45120b84163da5d5ebfa20fa972674ab7a": [
+      [
+        82,
+        94,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Ruffes du Lodévois",
+    "proper": true,
     "forms": [
+      "Ruffes du Lodévois",
       "Ruffes de Lodève",
       "Ruffes du bassin de Lodève"
     ]
