@@ -1,0 +1,191 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-dfb1ac3143ac5953bd62cadf",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'Internet Engineering Task Force (IETF, littéralement « groupe de travail sur l'ingénierie d'Internet ») est un organisme international ouvert qui élabore des normes techniques pour Internet. Fondée en 1986, elle réunit des concepteurs de réseaux, des opérateurs, des développeurs, des chercheurs et d'autres personnes intéressées. Ses textes sont publiés sous le nom de RFC, sigle de Requests for Comments (« demandes de commentaires »). Ils décrivent les bases du réseau, comme l'adressage, le routage et le transport des données, et des protocoles, c'est-à-dire des règles communes qui permettent aux machines de communiquer. L'IETF n'a pas de membres au sens formel et ne dirige pas Internet : ses normes sont d'application volontaire.",
+  "leadRefs": [
+    "source-e3938036555673d57c9023df",
+    "source-0c87842a05abdc2f251d0f2c"
+  ],
+  "policy": {
+    "attribution": "Internet Engineering Task Force",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Mission et portée des normes",
+      "refs": [
+        "source-e3938036555673d57c9023df"
+      ],
+      "text": "L'IETF résume son but par une formule : faire en sorte qu'Internet fonctionne mieux. Sa mission est de produire des documents techniques de qualité, capables d'influencer la façon dont on conçoit, utilise et gère le réseau.\n\nSon pouvoir est indirect. Selon sa propre présentation, ses normes sont souvent adoptées par les utilisateurs, les opérateurs de réseaux et les fabricants d'équipements, mais elle ne contrôle pas Internet et n'en assure pas la police. Une norme de l'IETF ne s'impose donc pas parce que l'organisme l'a publiée : elle compte dans la mesure où des acteurs choisissent de l'appliquer.\n\nL'IETF délimite aussi sa responsabilité. Lorsqu'elle prend en charge un protocole, elle dit en assumer tous les aspects. Elle ne cherche pas, en revanche, à régir ceux qui ne relèvent pas d'elle, même s'ils touchent à Internet.\n\nElle ne se présente pas comme neutre. Elle affirme que des notions techniques telles que le contrôle décentralisé, l'autonomie des utilisateurs en périphérie du réseau et le partage des ressources correspondent aux valeurs de sa communauté. Elle y voit un choix, plus qu'une contrainte de la technique."
+    },
+    {
+      "heading": "Des débuts américains à l'essor mondial",
+      "refs": [
+        "source-896bdf00e478a8f30d98e7a5",
+        "source-8c6c9d4548ba0db7b32cc9a4"
+      ],
+      "text": "La réunion considérée après coup comme la première de l'IETF s'est tenue les 16 et 17 janvier 1986 à San Diego, en Californie, devant 21 personnes. Internet ne comptait alors que quelques milliers de machines raccordées. Il servait à envoyer du courrier électronique, à se connecter à distance et à transférer des fichiers ; le Web n'existait pas encore.\n\nRoss Callon, qui y participait, en a livré ses souvenirs à l'Internet Society pour le trentième anniversaire de l'IETF. Il pense que tous les présents étaient établis aux États-Unis. La plupart travaillaient pour l'État américain ou pour ses sous-traitants, et d'autres venaient de trois universités. Toujours selon lui, des participants d'au moins quatre continents étaient présents dès 1989.\n\nLors du même anniversaire, l'IETF indiquait tenir trois réunions par an et y rassembler régulièrement plus de 1000 personnes, soit une fréquentation multipliée par 50 environ. Elle soulignait que la croissance d'Internet était bien plus forte encore, avec plus de trois milliards d'utilisateurs à cette date. Les réunions se poursuivent : la 127e a eu lieu à San Francisco du 14 au 20 novembre 2026."
+    },
+    {
+      "heading": "Groupes de travail et instances de direction",
+      "refs": [
+        "source-0c87842a05abdc2f251d0f2c",
+        "source-e3938036555673d57c9023df"
+      ],
+      "text": "L'essentiel du travail se fait dans des groupes de travail. Chacun est animé par un président, chargé de faciliter les échanges et de veiller au respect des engagements du groupe. Ces groupes sont rattachés à des domaines techniques, et chacun dépend d'un directeur de domaine, qui aide au besoin le président à apprécier l'accord obtenu et relit les documents approuvés par le groupe.\n\nLes directeurs de domaine et le président de l'IETF forment l'IESG (Internet Engineering Steering Group), le comité de pilotage. Il gère les activités techniques, approuve la création des groupes de travail et donne l'accord final aux documents de l'IETF. Le président de l'IETF le préside également.\n\nUn second organe, l'IAB (Internet Architecture Board), veille à l'architecture d'ensemble d'Internet et de ses protocoles. Il examine aussi les projets de mandat des groupes de travail.\n\nLes désignations font intervenir plusieurs instances. Un comité de nomination, surnommé NomCom, propose les membres de l'IESG, que l'IAB confirme. Il propose aussi ceux de l'IAB, que confirme le conseil d'administration de l'Internet Society, une organisation distincte liée à l'IETF."
+    },
+    {
+      "heading": "Du brouillon à la RFC",
+      "refs": [
+        "source-e3938036555673d57c9023df",
+        "source-0c87842a05abdc2f251d0f2c"
+      ],
+      "text": "Un projet commence par un document de discussion appelé Internet-Draft, ou brouillon Internet. Toute personne peut en rédiger un sur un sujet qu'elle juge pertinent. Si un groupe de travail l'adopte, il le remanie peu à peu, surtout par des échanges sur sa liste de diffusion, où se déroule tout son travail officiel.\n\nLes décisions se prennent par « consensus approximatif » (rough consensus) et non par un vote. À ce principe s'ajoute celui du « code qui fonctionne » (running code) : les normes doivent s'appuyer sur le jugement technique des participants et sur l'expérience acquise en réalisant et en déployant les spécifications. Les textes de présentation de l'IETF ne donnent pas de seuil chiffré à partir duquel ce consensus serait atteint.\n\nLorsque le groupe a terminé, le directeur de domaine relit le texte, puis coordonne son examen par l'IESG et une dernière consultation, nommée Last Call. Le document doit recueillir l'accord des responsables techniques et le consensus de l'IETF dans son ensemble avant de paraître comme RFC.\n\nToutes les RFC ne sont pas des normes. L'IETF publie aussi des recommandations de bonnes pratiques et des documents d'information. Une RFC peut en outre provenir d'un autre circuit, comme celui de la recherche."
+    },
+    {
+      "heading": "Protocoles issus de ces travaux",
+      "refs": [
+        "source-e3938036555673d57c9023df",
+        "source-8fa0d02caa148613e7e4cc41",
+        "source-896bdf00e478a8f30d98e7a5"
+      ],
+      "text": "Les RFC couvrent plusieurs niveaux du fonctionnement d'Internet. À la base se trouvent l'adressage, qui identifie les machines, le routage, qui détermine le chemin des données, et le transport, qui organise leur échange.\n\nTCP, qui relève du transport, est plus ancien que l'IETF, fondée en 1986. La RFC 793, publiée dès 1981, en remplaçait déjà des spécifications antérieures. L'IETF a ensuite adopté des modifications de ce protocole dans le cadre de son processus de normalisation. Elle les a réunies en 2022 dans une nouvelle RFC, qui remplace le texte de 1981.\n\nPour envoyer et recevoir des informations sur le réseau, TCP s'appuie sur un autre protocole, IP, qui utilise des adresses. Les deux ont donné leur nom à la famille TCP/IP. IP a deux versions normalisées actuelles, IPv4 et IPv6. Le rôle de l'IETF dans l'élaboration d'IPv4 n'est pas précisé ici.\n\nIPv6 répond notamment à un besoin que des participants de l'IETF avaient anticipé : disposer à long terme de davantage d'adresses. Dans un bilan publié trente ans après sa première réunion, tenue en janvier 1986, l'IETF rappelait que la première spécification d'IPv6 datait de vingt ans et que le déploiement avait d'abord été lent. L'usage observé venait alors de dépasser 10 % dans le monde ; ce chiffre, vieux de plus de dix ans, ne renseigne pas sur l'usage actuel. Cet exemple montre qu'une norme peut attendre longtemps avant d'être largement appliquée.\n\nD'autres protocoles sont plus proches des usages quotidiens. L'IETF cite HTTP et TLS, sur lesquels reposent les communications du Web, et RTP, employé pour les conversations multimédias en temps réel. Elle mentionne aussi QUIC et WebRTC parmi les techniques décrites par des RFC.\n\nLe champ continue de s'étendre. À la fin de 2026, l'IETF signalait la formation récente d'un groupe de travail, agentproto, dans le cadre d'efforts visant à permettre à des agents d'intelligence artificielle de coopérer de façon sûre. Il s'agit d'un chantier en cours et non d'une norme achevée."
+    },
+    {
+      "heading": "Une participation ouverte mais inégale",
+      "refs": [
+        "source-e3938036555673d57c9023df",
+        "source-304ce379f4edc2a80ec82232"
+      ],
+      "text": "Pour participer, il suffit de s'inscrire à la liste de diffusion d'un groupe de travail ou à une réunion. Chacun est censé intervenir à titre individuel, même s'il est payé pour le faire. Les documents, les listes de diffusion, les listes de présence et les comptes rendus sont publics. Selon la page de présentation de l'IETF, plus de 7000 personnes contribuent activement au cours d'une année, comme auteurs, dans les discussions ou lors des réunions.\n\nCette ouverture de principe ne produit pas une assemblée représentative. D'après l'enquête menée par l'IETF auprès de sa communauté en 2024, les participants restent en majorité des hommes assez âgés d'Europe et d'Amérique du Nord, et les femmes n'en forment qu'une très faible part. Les nouveaux venus se distinguent nettement par l'âge et le sexe, mais peu par la région.\n\nDans cette même enquête, les femmes font état d'une moins bonne expérience que les hommes en matière d'égalité de traitement, de possibilité de s'exprimer et de sentiment d'appartenance. Aucun écart n'apparaît pour la compréhension des procédures ni pour le traitement au sein des groupes de travail.\n\nLe temps nécessaire est un autre enjeu : les participants réguliers y consacrent une durée médiane de 9 heures par semaine, contre 2 heures pour ceux qui se bornent à lire les listes. Les répondants jugent bonnes la qualité et la pertinence des documents, mais seulement acceptable l'efficacité des procédures. Ces résultats reflètent l'avis de personnes déjà en contact avec l'IETF, non celui de tous les utilisateurs d'Internet."
+    },
+    {
+      "heading": "Organismes associés",
+      "refs": [
+        "source-0c87842a05abdc2f251d0f2c",
+        "source-66fe31a7024776d0060eb27d"
+      ],
+      "text": "L'IETF s'appuie sur plusieurs entités aux rôles distincts. L'IRTF (Internet Research Task Force) regroupe des équipes de recherche sur Internet. Ses résultats paraissent souvent dans des revues ou des colloques scientifiques. Certaines techniques qu'elle met au point peuvent ensuite être proposées à la normalisation, mais ses avis n'ont généralement pas plus de poids que les autres contributions.\n\nL'IANA (Internet Assigned Numbers Authority) attribue les valeurs qui doivent être uniques dans les protocoles, par exemple les numéros de port, et tient les registres correspondants. Sans cette coordination, deux logiciels pourraient donner des sens différents à une même valeur. Des accords formels encadrent ses relations avec l'IETF.\n\nLa mise en forme et la publication des RFC reviennent à un centre de production spécialisé, le RFC Production Center. L'IETF Trust détient quant à lui la propriété intellectuelle, notamment les marques et les droits d'auteur sur les RFC.\n\nEnfin, une société, l'IETF Administration LLC, sert de structure juridique à l'IETF, à l'IAB et à l'IRTF. Elle assure le soutien administratif de l'IETF et la collecte de fonds, mais n'a aucune autorité sur l'élaboration des normes. Elle finance aussi, par exemple, un poste d'expert consacré à la série des RFC. Un texte particulier fixe ses liens juridiques avec l'Internet Society."
+    }
+  ],
+  "slug": "article-dfb1ac3143ac5953bd62cadf",
+  "sources": [
+    {
+      "edition": "web-49d79ef0c347a327 · 2026-12-28 · 31e53cc647ca628dd38b1069e438acd080a2b71d2a6511810544e5188377420c",
+      "id": "source-e3938036555673d57c9023df",
+      "locator": "https://www.ietf.org/about/introduction/",
+      "policy": {
+        "attribution": "IETF | Introduction · web-49d79ef0c347a327 · 2026-12-28 · 31e53cc647ca628dd38b1069e438acd080a2b71d2a6511810544e5188377420c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "IETF | Introduction · web-49d79ef0c347a327 · 2026-12-28 · 31e53cc647ca628dd38b1069e438acd080a2b71d2a6511810544e5188377420c",
+      "url": ""
+    },
+    {
+      "edition": "web-fa23850cb990ffe3 · 2026-12-28 · 61f33f3b8086d1462affd3e7d2232c4d9f691606bf60065edcdeba1e522f63a8",
+      "id": "source-0c87842a05abdc2f251d0f2c",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9281.html",
+      "policy": {
+        "attribution": "RFC 9281: Entities Involved in the IETF Standards Process · web-fa23850cb990ffe3 · 2026-12-28 · 61f33f3b8086d1462affd3e7d2232c4d9f691606bf60065edcdeba1e522f63a8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9281: Entities Involved in the IETF Standards Process · web-fa23850cb990ffe3 · 2026-12-28 · 61f33f3b8086d1462affd3e7d2232c4d9f691606bf60065edcdeba1e522f63a8",
+      "url": ""
+    },
+    {
+      "edition": "web-1812985c98e583f0 · 2026-12-28 · 76f78e703396ca2f243a406ed9c34d0acada90aec115eae6e0239eb370817561",
+      "id": "source-896bdf00e478a8f30d98e7a5",
+      "locator": "https://www.ietf.org/blog/30-years-engineering-internet/",
+      "policy": {
+        "attribution": "IETF | 30 Years of Engineering the Internet · web-1812985c98e583f0 · 2026-12-28 · 76f78e703396ca2f243a406ed9c34d0acada90aec115eae6e0239eb370817561",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "IETF | 30 Years of Engineering the Internet · web-1812985c98e583f0 · 2026-12-28 · 76f78e703396ca2f243a406ed9c34d0acada90aec115eae6e0239eb370817561",
+      "url": ""
+    },
+    {
+      "edition": "web-642d2503c2a46c08 · 2026-12-28 · e20be8eff74b03d1eae77bee7fc96b777c5ca5023c4cf9a00e8595fcfa695e79",
+      "id": "source-8c6c9d4548ba0db7b32cc9a4",
+      "locator": "https://www.internetsociety.org/blog/2016/02/interview-ross-callon-celebrates-the-ietfs-30th-anniversary/",
+      "policy": {
+        "attribution": "Interview: Ross Callon Celebrates the IETF’s 30th Anniversary - Internet Society · web-642d2503c2a46c08 · 2026-12-28 · e20be8eff74b03d1eae77bee7fc96b777c5ca5023c4cf9a00e8595fcfa695e79",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Interview: Ross Callon Celebrates the IETF’s 30th Anniversary - Internet Society · web-642d2503c2a46c08 · 2026-12-28 · e20be8eff74b03d1eae77bee7fc96b777c5ca5023c4cf9a00e8595fcfa695e79",
+      "url": ""
+    },
+    {
+      "edition": "web-87ee435ca81e9a2a · 2026-12-28 · 0be501b21b790ae4fa1db0cfe3d3ee935a94f69dc8e0ef7e32a04250eaa30f13",
+      "id": "source-8fa0d02caa148613e7e4cc41",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "policy": {
+        "attribution": "RFC 9293: Transmission Control Protocol (TCP) · web-87ee435ca81e9a2a · 2026-12-28 · 0be501b21b790ae4fa1db0cfe3d3ee935a94f69dc8e0ef7e32a04250eaa30f13",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9293: Transmission Control Protocol (TCP) · web-87ee435ca81e9a2a · 2026-12-28 · 0be501b21b790ae4fa1db0cfe3d3ee935a94f69dc8e0ef7e32a04250eaa30f13",
+      "url": ""
+    },
+    {
+      "edition": "web-7a044a834014568b · 2026-12-28 · 81b18784666466e96505b9cb0bb7339f6f555c04d10454dee9a46509372776dc",
+      "id": "source-304ce379f4edc2a80ec82232",
+      "locator": "https://www.ietf.org/blog/ietf-community-survey-2024/",
+      "policy": {
+        "attribution": "IETF | IETF Community Survey 2024 · web-7a044a834014568b · 2026-12-28 · 81b18784666466e96505b9cb0bb7339f6f555c04d10454dee9a46509372776dc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "IETF | IETF Community Survey 2024 · web-7a044a834014568b · 2026-12-28 · 81b18784666466e96505b9cb0bb7339f6f555c04d10454dee9a46509372776dc",
+      "url": ""
+    },
+    {
+      "edition": "web-4bbea2532557990a · 2026-12-28 · cc917fe765812fa4f47efa86652cc468308a1a612e9d6512a1f1f32c989b724a",
+      "id": "source-66fe31a7024776d0060eb27d",
+      "locator": "https://www.rfc-editor.org/rfc/rfc8711.html",
+      "policy": {
+        "attribution": "RFC 8711: Structure of the IETF Administrative Support Activity, Version 2.0 · web-4bbea2532557990a · 2026-12-28 · cc917fe765812fa4f47efa86652cc468308a1a612e9d6512a1f1f32c989b724a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 8711: Structure of the IETF Administrative Support Activity, Version 2.0 · web-4bbea2532557990a · 2026-12-28 · cc917fe765812fa4f47efa86652cc468308a1a612e9d6512a1f1f32c989b724a",
+      "url": ""
+    }
+  ],
+  "title": "Internet Engineering Task Force",
+  "type": "Article"
+}

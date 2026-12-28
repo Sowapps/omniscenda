@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Organisme international ouvert de normalisation informatique, qui élabore les standards techniques d'Internet, notamment les protocoles TCP/IP, publiés sous forme de RFC.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/organismes",
+  "alias": "internet-engineering-task-force",
+  "filename": "article-dfb1ac3143ac5953bd62cadf.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a641549a6e2a3d35c8c82e444b62b3257e9a8f9fd7ebc53b066f0109f7f47cbe",
+    "layout.json": "a2642ec695e63d95ced56eec1534f3ea38eb1cbf520f6e0fa5248e8bb0a483aa",
+    "links.json": "aaaf00c9ba8b98689792a1a7c63dba9d04b05c083291e8cf8a839e6915a5ef56",
+    "record.json": "4b3996b79b7076acecf8b2292663ee8318db1326492d1d965e173523de6df349"
+  }
+}
