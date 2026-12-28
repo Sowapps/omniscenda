@@ -1,9 +1,112 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "cabe4caa5972bea74b251a4df4d0f7184b5d08190f56f8531f6a1ce6485979c0": [
+      [
+        79,
+        84,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        299,
+        306,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ],
+    "12b31cdbb35455909d2fa3ce7ee4b18c11f1192f9be19ae8aec3c1350cf3dcc3": [
+      [
+        108,
+        111,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        139,
+        142,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        182,
+        216,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        1466,
+        1478,
+        "article-32920eb3915ed3affaccb118"
+      ],
+      [
+        1630,
+        1636,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "4a1f662efd45b7a9d8498719a90cff86411c8173a718a3aec9b40c882eaa8979": [
+      [
+        452,
+        460,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "198250459e9c7511384eaef34dd4e423036b6eef2e6a46283b67c8f274d3dc76": [
+      [
+        175,
+        185,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        664,
+        674,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "222f8304523d5d58db7f42a6f640e39fa5ee058db5b971bfb76a7e153315168d": [
+      [
+        383,
+        396,
+        "article-3cec1d46d8d0e7edb6412023"
+      ],
+      [
+        573,
+        579,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ]
+  },
+  "refused": {
+    "12b31cdbb35455909d2fa3ce7ee4b18c11f1192f9be19ae8aec3c1350cf3dcc3": [
+      [
+        677,
+        692,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "30acc632514b9381873af777532bd4cd9fa9194373b1b5d68b43d717731c6648": [
+      [
+        437,
+        444,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "198250459e9c7511384eaef34dd4e423036b6eef2e6a46283b67c8f274d3dc76": [
+      [
+        357,
+        369,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "ab13b85acd9d618d7cea036b61c8c4f3bc38e27c6f738a31149839a1a02208f4": [
+      [
+        1943,
+        1958,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
   "names": {
     "title": "Grippe",
+    "proper": false,
     "forms": [
+      "Grippe",
+      "grippes",
       "influenza",
       "grippe saisonnière"
     ]
