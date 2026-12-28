@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Année de vie en bonne santé](../../41/ae/7e/23/article-41ae7e23e246b1ca2903e2d0/README.md)
 - [Espérance de vie](../../1d/14/d1/e5/article-1d14d1e5b16fac1816d3be30/README.md)
 - [Fréquence cardiaque](../../a5/a0/96/75/article-a5a09675fab31bfcea292fe1/README.md)
 - [Glycémie](../../a8/f1/3e/d5/article-a8f13ed5d27e2e3f7867ce58/README.md)
