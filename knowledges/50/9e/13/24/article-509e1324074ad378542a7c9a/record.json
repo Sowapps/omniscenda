@@ -1,0 +1,196 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-509e1324074ad378542a7c9a",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le séchage alimentaire est un procédé de conservation qui retire l'eau des aliments grâce à l'air, au soleil ou à une source de chaleur. Privés d'une grande partie de cette eau, les micro-organismes se développent difficilement, et le produit devient plus léger et moins volumineux. Fruits, légumes, céréales, viandes, poissons, herbes et poudres de lait peuvent être séchés. Le procédé va de l'exposition au soleil, pratiquée depuis l'Antiquité, aux installations industrielles à air chaud ou sous vide. Il a deux limites importantes : il ne détruit pas à lui seul tous les microbes, et il peut faire perdre une partie des vitamines, surtout la vitamine C.",
+  "leadRefs": [
+    "source-186eaa9e682efaacfcd2dab6",
+    "source-c49420c454832acb29548ee8",
+    "source-17622fcdbb5ea00e7a1351d1",
+    "source-86feab77f6f975cc2292f681",
+    "source-c57f25c8bd149fcee810826f"
+  ],
+  "policy": {
+    "attribution": "Séchage alimentaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Pourquoi retirer l'eau conserve les aliments",
+      "refs": [
+        "source-f13243e8248ffe98f01ef4bf",
+        "source-17622fcdbb5ea00e7a1351d1",
+        "source-186eaa9e682efaacfcd2dab6"
+      ],
+      "text": "Les micro-organismes ont besoin d'eau pour croître, et de nombreuses réactions chimiques des aliments en dépendent aussi. Toute l'eau d'un aliment n'est cependant pas disponible : une partie est liée au sucre, au sel ou à la matière même du produit. Les spécialistes mesurent donc l'activité de l'eau, c'est-à-dire le rapport entre la pression de vapeur de l'eau dans l'aliment et celle de l'eau pure à la même température. L'eau pure a une activité de 1, une solution saturée de sel de cuisine une activité de 0,755. Plus la valeur est basse, moins l'eau est accessible aux microbes.\n\nLe séchage abaisse cette valeur en enlevant physiquement de l'eau. La congélation ou l'ajout de sel et de sucre l'abaissent par d'autres voies, ce qui explique que ces techniques puissent se compléter. Les valeurs d'activité de l'eau à ne pas dépasser pour chaque type d'aliment relèvent des autorités sanitaires et des règles professionnelles, et ne sont pas détaillées ici.\n\nLe manque d'eau freine les microbes, mais ne règle pas tout. Les enzymes naturellement présentes dans les fruits et les légumes peuvent encore altérer le goût et la couleur. C'est pourquoi un traitement préalable vise souvent à les inactiver."
+    },
+    {
+      "heading": "Le rôle de la chaleur et de l'air",
+      "refs": [
+        "source-86feab77f6f975cc2292f681",
+        "source-186eaa9e682efaacfcd2dab6"
+      ],
+      "text": "Deux actions se combinent : la chaleur fait évaporer l'eau, et l'air emporte la vapeur. Un air qui ne se renouvelle pas se charge d'humidité et ne peut plus en absorber. La circulation de l'air compte donc autant que son échauffement, et les morceaux sont étalés en une seule couche pour que chacun y soit exposé.\n\nLa vitesse demande un équilibre. Selon le service de vulgarisation de l'université d'État de l'Utah, une température trop basse laisse le produit surir. À l'inverse, une chaleur trop forte ou un air trop sec peuvent durcir la surface avant que l'intérieur ait séché. Ce phénomène, appelé croûtage, retient l'humidité au cœur de l'aliment.\n\nLe produit rétrécit et s'allège à mesure que l'eau part. La même source indique que vingt-cinq livres de pommes donnent environ 4 livres de pommes séchées. Le résultat dépend directement de la quantité d'eau présente au départ."
+    },
+    {
+      "heading": "Une pratique très ancienne",
+      "refs": [
+        "source-c49420c454832acb29548ee8"
+      ],
+      "text": "Le soleil et le vent ont probablement séché des aliments avant que l'être humain n'en fasse une technique. Dans une synthèse de 2002, Brian Nummer, du centre américain consacré à la conservation domestique des aliments, fait remonter le séchage volontaire au soleil à 12 000 av. J.-C., au Moyen-Orient et en Orient. Il ne décrit pas les vestiges sur lesquels repose cette date, qui doit donc être lue comme une estimation de cet auteur.\n\nLa même synthèse rapporte que les Romains appréciaient beaucoup les fruits secs. Au Moyen Âge, dans des régions trop peu ensoleillées, des bâtiments spéciaux servaient à sécher fruits, légumes et herbes à la chaleur d'un feu. Certains aliments y étaient aussi fumés. Le séchage s'est ainsi adapté aux climats comme aux ressources locales, poisson, gibier ou animaux d'élevage.\n\nPour cet auteur, conserver une partie de la récolte ou de la chasse a aidé les sociétés anciennes à se fixer en un lieu. Le séchage y a contribué parmi d'autres méthodes, comme le froid et la fermentation."
+    },
+    {
+      "heading": "Du soleil aux séchoirs industriels",
+      "refs": [
+        "source-86feab77f6f975cc2292f681",
+        "source-0d6fd097a21f4ef6db68a436",
+        "source-c49420c454832acb29548ee8",
+        "source-186eaa9e682efaacfcd2dab6"
+      ],
+      "text": "Le séchage au soleil demande peu de matériel, mais dépend de l'ensoleillement. Les séchoirs solaires en sont une forme équipée : un capteur chauffe l'air, que des conduits mènent vers une chambre où se trouve le produit. Ils comportent généralement aussi un système de réglage et un stockage de chaleur.\n\nLe séchage à l'air chaud est l'une des techniques les plus employées pour les grains. Une revue publiée en 2025 dans Foods situe sa température habituelle entre 40 et 90 °C, selon le grain et la vitesse voulue. Le procédé est simple, mais il peut consommer beaucoup d'énergie et dégrader la qualité. Récupérer la chaleur de l'air sortant et mieux répartir le flux d'air permettent de réduire ces défauts.\n\nLa lyophilisation consiste à congeler l'aliment, puis à en retirer l'eau sous vide. L'eau restant à l'état solide, la forme du produit est mieux préservée. Une revue parue en 2020 dans Foods évalue toutefois ses besoins en énergie à quatre à dix fois ceux de l'air chaud ordinaire. Longtemps associée aux vols spatiaux, aux rations militaires et au café, elle sert aussi, selon cette revue, à produire des fruits pour céréales du matin et confiseries.\n\nD'autres techniques recourent aux micro-ondes, aux infrarouges ou au vide, parfois en combinaison. La revue de 2025 juge ces systèmes combinés prometteurs, mais note que leur coût et leur stabilité freinent encore l'usage à grande échelle."
+    },
+    {
+      "heading": "La préparation des fruits et des légumes",
+      "refs": [
+        "source-186eaa9e682efaacfcd2dab6",
+        "source-c57f25c8bd149fcee810826f"
+      ],
+      "text": "La qualité finale dépend d'abord du produit de départ : un fruit abîmé risque de se gâter avant la fin du séchage, et un légume trop mûr reste dur. Les légumes sont souvent blanchis, c'est-à-dire brièvement cuits à la vapeur ou à l'eau bouillante. Ce passage vise à inactiver les enzymes responsables de changements de goût et de couleur.\n\nPour les fruits, le service de vulgarisation de l'Utah mentionne la vapeur, le soufrage ou le trempage dans une solution de sel, de sulfite ou d'acide. Le soufrage et les sulfites ont recours à des composés du soufre.\n\nLe blanchiment peut réduire la teneur en vitamine C. Dans une étude publiée en 2020 dans Foods, le brocoli blanchi à la vapeur contenait environ 50,2 % de vitamine C en moins que la valeur de référence américaine du brocoli frais. Cet écart est une estimation, car les deux valeurs ne proviennent pas du même lot de légumes."
+    },
+    {
+      "heading": "Ce que deviennent les nutriments",
+      "refs": [
+        "source-186eaa9e682efaacfcd2dab6",
+        "source-0d6fd097a21f4ef6db68a436",
+        "source-c57f25c8bd149fcee810826f"
+      ],
+      "text": "Un aliment séché apporte plus de calories à poids égal que le même aliment frais, parce que ses nutriments sont concentrés. Certaines vitamines diminuent pourtant. La vitamine C est sensible à la chaleur et à l'oxygène. Les caroténoïdes, pigments dont fait partie le bêta-carotène, s'oxydent et se dégradent aussi à la chaleur.\n\nL'étude de 2020 sur le brocoli, l'orange et la carotte illustre l'effet de la méthode. Pour du brocoli déjà blanchi, le séchage à l'air à 70 °C a fait perdre 66,4 % de la vitamine C. Un séchage sous vide par énergie rayonnante n'en a fait perdre que 4,6 %. Le brocoli lyophilisé en contenait presque autant qu'avant séchage, soit 3,77 contre 3,79 mg par gramme d'échantillon sec. Ces résultats valent pour les réglages testés. Les auteurs qualifient eux-mêmes leur mesure du bêta-carotène de semi-quantitative.\n\nLa revue de 2020 sur la lyophilisation va dans le même sens. Elle cite un essai sur la goyave où cette méthode conservait 63 % de la vitamine C, contre 25 % avec un séchoir à pompe à chaleur réglé à 45 °C. L'avantage n'est pas systématique : elle rapporte aussi une baisse nette de la vitamine C dans des myrtilles lyophilisées.\n\nLes pertes peuvent se poursuivre pendant le stockage. Dans l'étude de 2020, les valeurs nutritives des produits séchés sous vide baissaient au cours d'un essai de vieillissement accéléré, alors que leur humidité restait stable."
+    },
+    {
+      "heading": "Sec ne veut pas dire stérile",
+      "refs": [
+        "source-17622fcdbb5ea00e7a1351d1"
+      ],
+      "text": "Un aliment sec se garde longtemps, mais il peut porter des microbes vivants. Une revue publiée en 2013 dans Frontiers in Microbiology rappelle que des bactéries et leurs spores, formes de résistance, peuvent rester viables des mois, voire des années, dans des aliments séchés. Elles ne s'y multiplient pas, mais certaines peuvent rendre malade même en petit nombre.\n\nCette revue porte surtout sur Salmonella, une bactérie impliquée dans de nombreuses épidémies d'origine alimentaire signalées avec des aliments pauvres en eau. La catégorie des aliments pauvres en eau est plus large que celle des produits séchés : elle comprend aussi le chocolat et le beurre de cacahuète. La contamination peut survenir après l'étape de chauffage, par l'environnement de l'usine ou par un ingrédient ajouté.\n\nLa sécheresse rend en outre ces bactéries plus résistantes à la chaleur. La revue cite une expérience de 1968 sur du lait en poudre : à 85 °C, deux heures ne suffisaient pas lorsque l'humidité était de 4 ou 7 %, alors que 30 minutes éliminaient les bactéries à 25 % d'humidité. Ces chiffres décrivent un essai de laboratoire et ne constituent pas une consigne.\n\nLe risque change aussi quand l'eau revient. Une préparation infantile en poudre, une fois reconstituée puis laissée longtemps à température ambiante, peut permettre aux microbes de proliférer."
+    }
+  ],
+  "slug": "article-509e1324074ad378542a7c9a",
+  "sources": [
+    {
+      "edition": "web-94c68e9bd5fc5b13 · 2026-12-28 · d290bd219166533134fed20df80d886dd3b2751e93bdb79468f10e872d61467f",
+      "id": "source-186eaa9e682efaacfcd2dab6",
+      "locator": "https://extension.usu.edu/preserve-the-harvest/research/home-drying-foods",
+      "policy": {
+        "attribution": "Home Drying Foods | USU · web-94c68e9bd5fc5b13 · 2026-12-28 · d290bd219166533134fed20df80d886dd3b2751e93bdb79468f10e872d61467f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Home Drying Foods | USU · web-94c68e9bd5fc5b13 · 2026-12-28 · d290bd219166533134fed20df80d886dd3b2751e93bdb79468f10e872d61467f",
+      "url": ""
+    },
+    {
+      "edition": "web-ca4715bffd936f0b · 2026-12-28 · 7a0b292e61f6aec48da866d7ef63a951e18bd9fe8ace039c15f1540b8b3a8847",
+      "id": "source-c49420c454832acb29548ee8",
+      "locator": "https://nchfp.uga.edu/resources/entry/historical-origins-of-food-preservation",
+      "policy": {
+        "attribution": "Historical Origins of Food Preservation - National Center for Home Food Preservation · web-ca4715bffd936f0b · 2026-12-28 · 7a0b292e61f6aec48da866d7ef63a951e18bd9fe8ace039c15f1540b8b3a8847",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Historical Origins of Food Preservation - National Center for Home Food Preservation · web-ca4715bffd936f0b · 2026-12-28 · 7a0b292e61f6aec48da866d7ef63a951e18bd9fe8ace039c15f1540b8b3a8847",
+      "url": ""
+    },
+    {
+      "edition": "PMC3827549 · 2026-12-28 · b2dd79cade0589e15ce15b398e8de08f8f23983c6c0dcf7b060e6696249e0104",
+      "id": "source-17622fcdbb5ea00e7a1351d1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3827549.1/PMC3827549.1.xml",
+      "policy": {
+        "attribution": "Mechanisms of survival, responses and sources of Salmonella in low-moisture environments · PMC3827549 · 2026-12-28 · b2dd79cade0589e15ce15b398e8de08f8f23983c6c0dcf7b060e6696249e0104",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mechanisms of survival, responses and sources of Salmonella in low-moisture environments · PMC3827549 · 2026-12-28 · b2dd79cade0589e15ce15b398e8de08f8f23983c6c0dcf7b060e6696249e0104",
+      "url": ""
+    },
+    {
+      "edition": "PMC12295816 · 2026-12-28 · ac8ccaf0183e7dbf081173944490bbe4077c25edd01445c521d595a023354c27",
+      "id": "source-86feab77f6f975cc2292f681",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12295816.1/PMC12295816.1.xml",
+      "policy": {
+        "attribution": "Current Status of Grain Drying Technology and Equipment Development: A Review · PMC12295816 · 2026-12-28 · ac8ccaf0183e7dbf081173944490bbe4077c25edd01445c521d595a023354c27",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Current Status of Grain Drying Technology and Equipment Development: A Review · PMC12295816 · 2026-12-28 · ac8ccaf0183e7dbf081173944490bbe4077c25edd01445c521d595a023354c27",
+      "url": ""
+    },
+    {
+      "edition": "PMC7602416 · 2026-12-28 · 89c4b84991dbcd56711baede541124eb82bd67ed6fa5ec304b85103d06db92d2",
+      "id": "source-c57f25c8bd149fcee810826f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7602416.1/PMC7602416.1.xml",
+      "policy": {
+        "attribution": "Impact of Three Different Dehydration Methods on Nutritional Values and Sensory Quality of Dried Broccoli, Oranges, and Carrots · PMC7602416 · 2026-12-28 · 89c4b84991dbcd56711baede541124eb82bd67ed6fa5ec304b85103d06db92d2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Impact of Three Different Dehydration Methods on Nutritional Values and Sensory Quality of Dried Broccoli, Oranges, and Carrots · PMC7602416 · 2026-12-28 · 89c4b84991dbcd56711baede541124eb82bd67ed6fa5ec304b85103d06db92d2",
+      "url": ""
+    },
+    {
+      "edition": "web-a3588347f2c7d226 · 2026-12-28 · 64c47017d54e5d192cee14e97aef70eb631728f14fac1ffbb998fcd0b2351cf2",
+      "id": "source-f13243e8248ffe98f01ef4bf",
+      "locator": "https://www.fao.org/4/Y4358E/y4358e06.htm",
+      "policy": {
+        "attribution": "CHAPTER 3. GENERAL CONSIDERATIONS FOR PRESERVATION OF FRUITS AND VEGETABLES · web-a3588347f2c7d226 · 2026-12-28 · 64c47017d54e5d192cee14e97aef70eb631728f14fac1ffbb998fcd0b2351cf2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CHAPTER 3. GENERAL CONSIDERATIONS FOR PRESERVATION OF FRUITS AND VEGETABLES · web-a3588347f2c7d226 · 2026-12-28 · 64c47017d54e5d192cee14e97aef70eb631728f14fac1ffbb998fcd0b2351cf2",
+      "url": ""
+    },
+    {
+      "edition": "PMC7022747 · 2026-12-28 · c8dd7b5ea0421ec7c14ebd6c0ce56cbcc97fa81d4cb493076a984ce9e0cfc5f8",
+      "id": "source-0d6fd097a21f4ef6db68a436",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7022747.1/PMC7022747.1.xml",
+      "policy": {
+        "attribution": "Freeze-Drying of Plant-Based Foods · PMC7022747 · 2026-12-28 · c8dd7b5ea0421ec7c14ebd6c0ce56cbcc97fa81d4cb493076a984ce9e0cfc5f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Freeze-Drying of Plant-Based Foods · PMC7022747 · 2026-12-28 · c8dd7b5ea0421ec7c14ebd6c0ce56cbcc97fa81d4cb493076a984ce9e0cfc5f8",
+      "url": ""
+    }
+  ],
+  "title": "Séchage alimentaire",
+  "type": "Article"
+}
