@@ -1,9 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f6ee4b792f3730f561ad64ca30a13669f224103713543785e8be248423cf528a": [
+      [
+        3,
+        8,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ],
+      [
+        675,
+        685,
+        "article-5defb93ffb7bd8e7f85f62fb"
+      ]
+    ],
+    "8376e5cc7bce8946eb31341ba9bc741356bde2216e2e16322c1f15882dceeca9": [
+      [
+        1011,
+        1028,
+        "article-c6e8fdd8150aca97830e5322"
+      ]
+    ],
+    "213d5479bebaba719c1fb6e07ef2fa3160203643c283fb4da34fb431b8a63d3c": [
+      [
+        279,
+        289,
+        "article-4535780687a764594818cdaa"
+      ]
+    ],
+    "ccde93b3bbd02136ed55885cb225f519f3dbb8a90fd21be4f9160a055cedc841": [
+      [
+        701,
+        710,
+        "article-831767b98b5315476f265197"
+      ]
+    ]
+  },
+  "refused": {
+    "433a665c3830a20c3907089e4b92aacb26bb7449290caa19fdedc6b3e5e01277": [
+      [
+        12,
+        21,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Histoire de la pizza",
+    "proper": false,
     "forms": [
+      "Histoire de la pizza",
       "Origine de la pizza",
       "Origines de la pizza"
     ]
