@@ -1,0 +1,246 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f2032ef4a531e45678394d0c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le cœur humain est l'organe musculaire creux qui pompe le sang vers les poumons et vers le reste du corps. Il se trouve dans le thorax, entre les deux poumons, et sa taille est proche de celle d'un poing. Il comprend quatre cavités : deux oreillettes, qui reçoivent le sang, et deux ventricules, qui l'expulsent. Des valves maintiennent l'écoulement dans un seul sens. Le cœur produit lui-même le signal électrique qui déclenche ses battements, tandis que le système nerveux et les hormones en règlent la fréquence. Il peut être touché par des maladies très différentes, qui concernent son muscle, ses valves, son rythme ou les vaisseaux sanguins.",
+  "leadRefs": [
+    "source-999df14daf4a924d67242880",
+    "source-1a075ee77467fc0f8b2c5eff",
+    "source-7c0ebefcd066aabf73ebd25e"
+  ],
+  "policy": {
+    "attribution": "Cœur humain",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Situation, forme et dimensions",
+      "refs": [
+        "source-1a075ee77467fc0f8b2c5eff"
+      ],
+      "text": "Le cœur occupe le médiastin, la région centrale du thorax située entre les poumons. Il est placé derrière le sternum et les cartilages des côtes, en avant de la colonne vertébrale. Une enveloppe résistante, le péricarde, le sépare des structures voisines.\n\nSa forme rappelle une pomme de pin. La partie large, appelée base, est tournée vers le haut : c'est là que s'attachent les grands vaisseaux. La pointe, ou apex, est dirigée vers le bas et se trouve juste à gauche du sternum. Le cœur n'est donc pas entièrement logé dans la moitié gauche de la poitrine, même si sa pointe dévie légèrement vers la gauche.\n\nUn manuel ouvert de l'Université d'Hawaï donne comme dimensions typiques 12 cm de long, 8 cm de large et 6 cm d'épaisseur. Il situe le poids entre 250 et 300 grammes environ chez la femme et entre 300 et 350 grammes environ chez l'homme. Ce sont des ordres de grandeur, et non des limites entre un cœur sain et un cœur malade. Le cœur d'un sportif très entraîné, surtout en endurance, peut être nettement plus volumineux."
+    },
+    {
+      "heading": "Cavités, valves et trajet du sang",
+      "refs": [
+        "source-999df14daf4a924d67242880",
+        "source-1a075ee77467fc0f8b2c5eff",
+        "source-c6d5303b9070455676b8aa20"
+      ],
+      "text": "Une cloison interne, le septum, sépare le côté droit du côté gauche. Chaque côté comprend une oreillette en haut et un ventricule en bas. La paroi du cœur est formée de trois couches de tissu, dont le myocarde, qui est le muscle cardiaque.\n\nL'oreillette droite reçoit le sang pauvre en oxygène qui revient du corps, notamment par deux grandes veines, les veines caves. Ce sang passe dans le ventricule droit, qui l'envoie vers les poumons par le tronc pulmonaire. Les poumons lui apportent de l'oxygène. Devenu riche en oxygène, il arrive dans l'oreillette gauche, puis dans le ventricule gauche, qui le propulse dans l'aorte, l'artère qui alimente le reste du corps. Les deux côtés pompent en même temps : le droit envoie le sang se charger en oxygène dans les poumons, le gauche le distribue à l'organisme.\n\nLe muscle cardiaque a lui aussi besoin de sang pour recevoir de l'oxygène et des nutriments. Ce sang lui parvient par les artères coronaires, qui partent de l'aorte.\n\nQuatre valves empêchent le sang de refluer. La valve tricuspide se trouve entre l'oreillette et le ventricule droits, la valve mitrale entre l'oreillette et le ventricule gauches. La valve pulmonaire est placée à la sortie du ventricule droit et la valve aortique à celle du ventricule gauche. Leur ouverture et leur fermeture suivent les différences de pression entre les compartiments qu'elles séparent."
+    },
+    {
+      "heading": "Origine électrique du battement",
+      "refs": [
+        "source-1a075ee77467fc0f8b2c5eff"
+      ],
+      "text": "Le muscle cardiaque peut engendrer lui-même une impulsion électrique, sans attendre un ordre du cerveau. D'après le manuel de l'Université d'Hawaï, environ 1 % de ses cellules musculaires sont spécialisées dans la création et la conduction de ce signal. Les autres, soit 99 %, se contractent.\n\nLe signal naît normalement dans le nœud sinusal, un petit amas de cellules situé dans la paroi de l'oreillette droite. Il parcourt les oreillettes, puis atteint le nœud atrioventriculaire, où il est retardé d'environ 100 millisecondes. Ce délai laisse aux oreillettes le temps d'achever leur contraction. L'impulsion descend ensuite par un faisceau et ses branches jusqu'aux fibres de Purkinje, qui la distribuent au muscle des ventricules. Ceux-ci se contractent à partir de la pointe, ce qui pousse le sang vers les artères situées en haut.\n\nLe nœud sinusal sert de stimulateur naturel parce que son rythme propre est le plus rapide de tout ce réseau. Le système nerveux et les hormones modulent ensuite la fréquence. Un défaut de ce circuit peut être à l'origine d'une arythmie, c'est-à-dire d'un battement irrégulier."
+    },
+    {
+      "heading": "Remplissage, éjection et débit",
+      "refs": [
+        "source-1a075ee77467fc0f8b2c5eff"
+      ],
+      "text": "Chaque battement associe une phase de relâchement, la diastole, et une phase de contraction, la systole. Lorsque les cavités sont relâchées, le sang passe des veines aux oreillettes, puis aux ventricules. Selon le manuel de l'Université d'Hawaï, environ 70 à 80 % du remplissage des ventricules se fait ainsi, avant même que les oreillettes se contractent.\n\nQuand les ventricules se contractent à leur tour, la pression y monte et ferme les valves tricuspide et mitrale. Pendant un court instant, le volume de sang enfermé ne change pas. Puis la pression ouvre les valves pulmonaire et aortique, et le sang est éjecté. Le même manuel évalue la durée d'un cycle complet à environ 0,8 seconde.\n\nLe débit cardiaque est la quantité de sang qu'un ventricule pompe en une minute. Il s'obtient en multipliant la fréquence des battements par le volume éjecté à chacun d'eux. Le manuel prend l'exemple de jeunes en bonne santé : à l'effort, la fréquence peut atteindre 150 battements par minute et le volume éjecté passer de 70 à environ 130 mL. Le débit approche alors 19,5 litres par minute, soit quatre à cinq fois celui du repos. Cet exemple ne vaut pas pour tous les âges ni pour tous les états de santé."
+    },
+    {
+      "heading": "Variations d'une personne à l'autre",
+      "refs": [
+        "source-46509efcf0312fbdb6a1814f",
+        "source-ede5e3735fbcabb12db2b01b"
+      ],
+      "text": "Une étude publiée en 2020 dans PLoS ONE a analysé la fréquence cardiaque au repos de 92 457 adultes des États-Unis. Ils portaient un capteur au poignet, et les données ont été recueillies entre mars 2016 et février 2018. La moyenne était de 65 battements par minute, mais les moyennes individuelles allaient de 40 à 109. Dans ce groupe, 95 % des hommes se situaient entre 50 et 80 battements par minute et 95 % des femmes entre 53 et 82. Pour la plupart des participants, la fréquence restait assez stable à court terme. Toutefois, 20 % ont connu au moins une semaine où elle a fluctué de 10 battements par minute ou plus.\n\nCes chiffres décrivent des utilisateurs assidus d'un appareil commercial, qui ne représentent pas forcément toute la population. Ils ne suffisent pas à dire si une fréquence donnée est bonne ou mauvaise pour la santé.\n\nLes dimensions des cavités varient aussi. Une étude publiée en 2017 dans le Journal of Cardiovascular Magnetic Resonance les a mesurées par imagerie par résonance magnétique chez des participants de la cohorte britannique UK Biobank. Ce groupe avait été sélectionné : sur 4 975 examens exploitables, seuls 804, soit 16,2 %, répondaient aux critères d'inclusion de l'étude, qui ne sont pas détaillés ici. Après le retrait de valeurs extrêmes, l'analyse des oreillettes a porté sur 363 hommes et 432 femmes.\n\nLe volume maximal de l'oreillette gauche était en moyenne de 71 ml chez les hommes et de 62 ml chez les femmes. Rapporté à la surface du corps, il ne différait plus nettement entre les sexes : 36 contre 37 ml par mètre carré. La différence de volume brut tient donc en grande partie à la taille du corps. Ces moyennes ne décrivent pas toute la cohorte : elles portent sur des personnes sélectionnées, dites caucasiennes et âgées de 45 à 74 ans. Elles ne peuvent pas être étendues sans précaution à d'autres populations."
+    },
+    {
+      "heading": "Maladies et facteurs de risque",
+      "refs": [
+        "source-7c0ebefcd066aabf73ebd25e",
+        "source-1a075ee77467fc0f8b2c5eff",
+        "source-a6af0636b761efd1de0a074d",
+        "source-b58db4f2e2b91a6666fd203d",
+        "source-c6d5303b9070455676b8aa20",
+        "source-148b3e4392051095dcc0cc84"
+      ],
+      "text": "L'Organisation mondiale de la santé (OMS) regroupe sous le nom de maladies cardiovasculaires les troubles du cœur et des vaisseaux sanguins. Cet ensemble dépasse donc le cœur seul : il comprend aussi l'accident vasculaire cérébral, qui touche le cerveau.\n\nLes mécanismes diffèrent selon la partie atteinte. L'infarctus du myocarde survient lorsque l'arrivée du sang qui apporte l'oxygène à une partie du muscle cardiaque est soudainement bloquée. Si la circulation n'est pas rétablie rapidement, ce muscle commence à mourir : c'est une urgence vitale. La plupart des infarctus sont dus à une maladie des artères coronaires, les vaisseaux qui alimentent le cœur. L'OMS signale qu'une maladie des vaisseaux sanguins ne donne souvent aucun symptôme et que l'infarctus en est parfois le premier signe.\n\nD'autres affections touchent directement le muscle. Dans la cardiomyopathie hypertrophique, le myocarde s'épaissit, les ventricules peuvent devenir rigides et le cœur pompe moins efficacement. Son origine peut être génétique, mais elle reste parfois inconnue. Cette maladie se distingue de l'adaptation du cœur à un entraînement intense, où la cavité s'agrandit avec le muscle.\n\nLes maladies des valves touchent une ou plusieurs des quatre valves. Une valve peut fuir et laisser refluer le sang : c'est la régurgitation. Elle peut être trop étroite et freiner son passage : c'est la sténose. Elle peut aussi être dépourvue d'ouverture normale : c'est l'atrésie. Le problème peut être présent dès la naissance, ou être dû à l'âge ou à une infection.\n\nParmi les principaux facteurs de risque liés au comportement, l'OMS cite une mauvaise alimentation, le manque d'activité physique, le tabac et l'usage nocif de l'alcool. Elle y ajoute la pollution de l'air, la pauvreté, le stress et l'hérédité. L'hypertension artérielle, l'excès de sucre ou de graisses dans le sang et l'excès de poids signalent un risque accru d'infarctus et d'insuffisance cardiaque, un trouble de la fonction de pompe du cœur. Un facteur de risque augmente une probabilité ; il ne permet pas de prédire ce qui arrivera à une personne.\n\nToujours selon l'OMS, environ 80 % des décès par maladie cardiovasculaire dans le monde surviennent dans des pays à revenu faible ou intermédiaire, où la maladie est souvent détectée tard."
+    },
+    {
+      "heading": "Évaluation et prise en charge",
+      "refs": [
+        "source-a6af0636b761efd1de0a074d",
+        "source-7c0ebefcd066aabf73ebd25e"
+      ],
+      "text": "L'exemple de l'insuffisance cardiaque montre comment plusieurs informations se complètent. Selon l'Institut national américain du cœur, des poumons et du sang (NHLBI), le diagnostic repose sur les antécédents, l'examen physique et les résultats de tests. Des analyses de sang peuvent mesurer le peptide natriurétique de type B, une molécule dont le taux monte dans cette maladie. L'échocardiographie, qui produit des images du cœur par ultrasons, ou un autre examen d'imagerie peut servir à mesurer la fraction d'éjection.\n\nCette fraction est la part du sang du ventricule gauche qui est expulsée à chaque battement. Elle renseigne sur l'efficacité de la pompe, aide à reconnaître le type d'insuffisance cardiaque et oriente le traitement. Les seuils qui servent à la classer sont fixés par des recommandations professionnelles et ne sont pas chiffrés ici.\n\nLes soins dépendent de la maladie en cause. L'OMS indique que le traitement médicamenteux de l'hypertension, du diabète et de l'excès de graisses dans le sang est nécessaire pour prévenir les infarctus chez les personnes atteintes de ces maladies. Certaines maladies cardiovasculaires demandent une intervention chirurgicale. D'autres nécessitent un dispositif : un stimulateur cardiaque, une valve artificielle ou une pièce qui ferme une ouverture anormale dans le cœur. L'accès à ces soins reste inégal selon les pays, et l'OMS souligne qu'il est moindre dans les pays à revenu faible ou intermédiaire."
+    },
+    {
+      "heading": "Découverte de son rôle dans la circulation",
+      "refs": [
+        "source-05bbdc84289750842b78b230"
+      ],
+      "text": "La compréhension du cœur a longtemps été dominée par Galien, médecin du IIe siècle. Selon un article historique de l'Association américaine pour l'avancement des sciences (AAAS), il pensait que le foie fabriquait le sang à partir des aliments et que les tissus le consommaient. Une partie du sang devait passer du côté droit au côté gauche du cœur par des pores invisibles.\n\nAu XIIIe siècle, le médecin arabe Ibn al-Nafis rejeta l'existence de ces passages et décrivit correctement la circulation entre le cœur et les poumons. D'après le même article, ses écrits restèrent ignorés jusqu'au XXe siècle.\n\nLe médecin William Harvey publia en 1628 l'ouvrage connu sous le titre De motu cordis. Il était parti d'une question de quantité : si le sang pompé à chaque battement était réellement consommé, le foie devrait en produire chaque jour plusieurs fois le poids du corps. Harvey en conclut, expériences à l'appui, que le même sang circule en boucle. Ses idées lui valurent de vives critiques, et les pratiques médicales fondées sur Galien, comme la saignée, persistèrent encore pendant des générations."
+    }
+  ],
+  "slug": "article-f2032ef4a531e45678394d0c",
+  "sources": [
+    {
+      "edition": "web-d49d0ad226cb413d · 2026-12-28 · b458a8f90b4d931ad833a79af9d49362c8817bdcb31619bf2dec05a70ed49687",
+      "id": "source-999df14daf4a924d67242880",
+      "locator": "https://www.nhlbi.nih.gov/health/heart/anatomy",
+      "policy": {
+        "attribution": "How the Heart Works - What the Heart Looks Like | NHLBI, NIH · web-d49d0ad226cb413d · 2026-12-28 · b458a8f90b4d931ad833a79af9d49362c8817bdcb31619bf2dec05a70ed49687",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How the Heart Works - What the Heart Looks Like | NHLBI, NIH · web-d49d0ad226cb413d · 2026-12-28 · b458a8f90b4d931ad833a79af9d49362c8817bdcb31619bf2dec05a70ed49687",
+      "url": ""
+    },
+    {
+      "edition": "web-182b8a39e2571018 · 2026-12-28 · 9a808207062a7f77a2a30d13767f949dcd5ad01e58474dce97bf09953e63388e",
+      "id": "source-1a075ee77467fc0f8b2c5eff",
+      "locator": "https://pressbooks-dev.oer.hawaii.edu/anatomyandphysiology2021/chapter/19-the-heart/",
+      "policy": {
+        "attribution": "The Heart – Anatomy and Physiology · web-182b8a39e2571018 · 2026-12-28 · 9a808207062a7f77a2a30d13767f949dcd5ad01e58474dce97bf09953e63388e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Heart – Anatomy and Physiology · web-182b8a39e2571018 · 2026-12-28 · 9a808207062a7f77a2a30d13767f949dcd5ad01e58474dce97bf09953e63388e",
+      "url": ""
+    },
+    {
+      "edition": "web-17d5ada1769e0ca6 · 2026-12-28 · a97318d6c59105ea7333e6e0e7aa32f76f5e766e15b414b1fb60126889466464",
+      "id": "source-7c0ebefcd066aabf73ebd25e",
+      "locator": "https://www.who.int/fr/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+      "policy": {
+        "attribution": "Maladies cardiovasculaires · web-17d5ada1769e0ca6 · 2026-12-28 · a97318d6c59105ea7333e6e0e7aa32f76f5e766e15b414b1fb60126889466464",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Maladies cardiovasculaires · web-17d5ada1769e0ca6 · 2026-12-28 · a97318d6c59105ea7333e6e0e7aa32f76f5e766e15b414b1fb60126889466464",
+      "url": ""
+    },
+    {
+      "edition": "web-a71655562ed8836b · 2026-12-28 · ac6e4815ec54263536de1e27e819f56a24a8e43c61df949f198b9d316bb4037d",
+      "id": "source-c6d5303b9070455676b8aa20",
+      "locator": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+      "policy": {
+        "attribution": "How the Heart Works - How Blood Flows through the Heart | NHLBI, NIH · web-a71655562ed8836b · 2026-12-28 · ac6e4815ec54263536de1e27e819f56a24a8e43c61df949f198b9d316bb4037d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How the Heart Works - How Blood Flows through the Heart | NHLBI, NIH · web-a71655562ed8836b · 2026-12-28 · ac6e4815ec54263536de1e27e819f56a24a8e43c61df949f198b9d316bb4037d",
+      "url": ""
+    },
+    {
+      "edition": "PMC7001906 · 2026-12-28 · b59aeb43f50ea899af58cb44c22bd7d82faf7cb50817aeb0b85745a3f3ed4fa3",
+      "id": "source-46509efcf0312fbdb6a1814f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7001906.1/PMC7001906.1.xml",
+      "policy": {
+        "attribution": "Inter- and intraindividual variability in daily resting heart rate and its associations with age, sex, sleep, BMI, and time of year: Retrospective, longitudinal cohort study of 92,457 adults · PMC7001906 · 2026-12-28 · b59aeb43f50ea899af58cb44c22bd7d82faf7cb50817aeb0b85745a3f3ed4fa3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Inter- and intraindividual variability in daily resting heart rate and its associations with age, sex, sleep, BMI, and time of year: Retrospective, longitudinal cohort study of 92,457 adults · PMC7001906 · 2026-12-28 · b59aeb43f50ea899af58cb44c22bd7d82faf7cb50817aeb0b85745a3f3ed4fa3",
+      "url": ""
+    },
+    {
+      "edition": "PMC5304550 · 2026-12-28 · bcd67fd0c9fde6174bcc2a35253a4e8916a50dad221a15032980636adb421e00",
+      "id": "source-ede5e3735fbcabb12db2b01b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5304550.1/PMC5304550.1.xml",
+      "policy": {
+        "attribution": "Reference ranges for cardiac structure and function using cardiovascular magnetic resonance (CMR) in Caucasians from the UK Biobank population cohort · PMC5304550 · 2026-12-28 · bcd67fd0c9fde6174bcc2a35253a4e8916a50dad221a15032980636adb421e00",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Reference ranges for cardiac structure and function using cardiovascular magnetic resonance (CMR) in Caucasians from the UK Biobank population cohort · PMC5304550 · 2026-12-28 · bcd67fd0c9fde6174bcc2a35253a4e8916a50dad221a15032980636adb421e00",
+      "url": ""
+    },
+    {
+      "edition": "web-887e1c3d79ac3aad · 2026-12-28 · 0a2d78530ddf1216dfaf2bc5d2595879fbaf5581980cb821dcde13a78cb02172",
+      "id": "source-a6af0636b761efd1de0a074d",
+      "locator": "https://www.nhlbi.nih.gov/health/heart-failure/diagnosis",
+      "policy": {
+        "attribution": "Heart Failure - Diagnosis | NHLBI, NIH · web-887e1c3d79ac3aad · 2026-12-28 · 0a2d78530ddf1216dfaf2bc5d2595879fbaf5581980cb821dcde13a78cb02172",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Heart Failure - Diagnosis | NHLBI, NIH · web-887e1c3d79ac3aad · 2026-12-28 · 0a2d78530ddf1216dfaf2bc5d2595879fbaf5581980cb821dcde13a78cb02172",
+      "url": ""
+    },
+    {
+      "edition": "web-c4717d92285b26de · 2026-12-28 · 2399d795e44710451fed98e77cd1f456fa2eaf6da98e4edf705d141da8da4288",
+      "id": "source-b58db4f2e2b91a6666fd203d",
+      "locator": "https://www.nhlbi.nih.gov/health/heart-attack",
+      "policy": {
+        "attribution": "Heart Attack - What Is a Heart Attack? | NHLBI, NIH · web-c4717d92285b26de · 2026-12-28 · 2399d795e44710451fed98e77cd1f456fa2eaf6da98e4edf705d141da8da4288",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Heart Attack - What Is a Heart Attack? | NHLBI, NIH · web-c4717d92285b26de · 2026-12-28 · 2399d795e44710451fed98e77cd1f456fa2eaf6da98e4edf705d141da8da4288",
+      "url": ""
+    },
+    {
+      "edition": "web-20f181546e71fa15 · 2026-12-28 · 5a70da3a78013e74fa3db6c824cc1df7814e2078deebebbe37e6177dd956f6fd",
+      "id": "source-148b3e4392051095dcc0cc84",
+      "locator": "https://www.nhlbi.nih.gov/health/heart-valve-diseases",
+      "policy": {
+        "attribution": "Heart Valve Diseases - What Are Heart Valve Diseases? | NHLBI, NIH · web-20f181546e71fa15 · 2026-12-28 · 5a70da3a78013e74fa3db6c824cc1df7814e2078deebebbe37e6177dd956f6fd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Heart Valve Diseases - What Are Heart Valve Diseases? | NHLBI, NIH · web-20f181546e71fa15 · 2026-12-28 · 5a70da3a78013e74fa3db6c824cc1df7814e2078deebebbe37e6177dd956f6fd",
+      "url": ""
+    },
+    {
+      "edition": "web-b14e080ab7d52e15 · 2026-12-28 · 428a3b6eadaeec641013066e91f2771da450b96c45c1f9cbde2213103104def5",
+      "id": "source-05bbdc84289750842b78b230",
+      "locator": "https://www.aaas.org/membership/scientia/circulatory-system-galen-harvey",
+      "policy": {
+        "attribution": "The circulatory system, from Galen to Harvey | American Association for the Advancement of Science (AAAS) · web-b14e080ab7d52e15 · 2026-12-28 · 428a3b6eadaeec641013066e91f2771da450b96c45c1f9cbde2213103104def5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The circulatory system, from Galen to Harvey | American Association for the Advancement of Science (AAAS) · web-b14e080ab7d52e15 · 2026-12-28 · 428a3b6eadaeec641013066e91f2771da450b96c45c1f9cbde2213103104def5",
+      "url": ""
+    }
+  ],
+  "title": "Cœur humain",
+  "type": "Article"
+}
