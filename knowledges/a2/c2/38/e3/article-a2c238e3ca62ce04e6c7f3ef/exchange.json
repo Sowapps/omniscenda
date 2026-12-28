@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Un thread est, en informatique, une unité d’exécution d’un processus, ordonnancée par le système d’exploitation et partageant la mémoire du processus avec les autres.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/systeme-d-exploitation",
+  "alias": "thread-informatique",
+  "filename": "article-a2c238e3ca62ce04e6c7f3ef.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e3d8b84f1f96b5a1405946c7340e6df53312fff4ea3ac6b2863ac5e683ca7a46",
+    "layout.json": "1de23e927bb19247ffd5fc18a81e012a0bc2aa6dd65e0dae60f8b855812adb3a",
+    "links.json": "49f07b5395e4d16918abdc361e11d60b6d9f19df0be0aa0269babbdb3b67f88e",
+    "record.json": "1db2a98b5aa074be274b004d4eda73090dd944a46ab52361060d8f32be26074b"
+  }
+}
