@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Procédé de conservation des aliments, relevant de la technologie alimentaire, qui consiste à les refroidir jusqu'à transformer en glace l'eau qu'ils contiennent.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/conservation",
+  "alias": "congelation",
+  "filename": "article-b6b32fbe03e260bc929071f9.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8521b4ecf05c7e6364a2dbb62f752f87c5dfaf37b705887d805f634d84ef97c4",
+    "layout.json": "d3bdfe3985c2a7310d0775d424a0a78c508a9188d6f649727fa6e4cb0327e31c",
+    "links.json": "5f13e6d1cfeb021dcd3f763f424610792a811252f9474daaea95768a5c317d35",
+    "record.json": "547ff1ce76c66af719903d0751a10180c74462558d0a7a5116eac0414ce894df"
+  }
+}
