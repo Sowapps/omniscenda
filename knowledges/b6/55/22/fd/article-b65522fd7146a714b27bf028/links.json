@@ -20,7 +20,27 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "947f492903c009ef657697c3032952e79c0f79826995c1666028e399824c3edc": [
+      [
+        1442,
+        1447,
+        "article-9376358857ba4260ec57dc2c"
+      ],
+      [
+        2108,
+        2113,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "a5d669905c56c7e7932a31d0e48f2277b89afccbba9686fb6b921b461edb9032": [
+      [
+        510,
+        517,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Gestion de versions",
     "proper": false,
