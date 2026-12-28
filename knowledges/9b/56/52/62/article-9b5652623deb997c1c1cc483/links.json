@@ -1,6 +1,22 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "74a4edc5678a2d8419b0d31adfbb66ecfc0c3b1651aff4e96e8e4ffabc272fc4": [
+      [
+        644,
+        647,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "36bde92f7e9a33dd3b38267f602aea01ff1ec198028f12d9d9b4360e3fe0bed1": [
+      [
+        785,
+        790,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Mammouth laineux",
     "proper": false,
