@@ -1,9 +1,60 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a273062934c7b27a9def6bc541770cd09157568b8c25b589bbe16794382b936b": [
+      [
+        620,
+        639,
+        "article-79ae5c7f555620c3e18541d9"
+      ]
+    ],
+    "8d702a7686c9b9ec06604693b94f5d6a5e4349823f7f94fb422d18fab7804974": [
+      [
+        1253,
+        1261,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ]
+  },
+  "refused": {
+    "4246e38249b80b69e4ab5fee593b169406f0386cba46e315d0fc37857753c2f9": [
+      [
+        95,
+        110,
+        "article-561a3d79c36b1ea734a2969f"
+      ],
+      [
+        111,
+        120,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "eaea6286d39f84985f3c5bd715d7efd57e8f4c588ae51625aab6789852587ef5": [
+      [
+        65,
+        74,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "79f73164f5542f6216d6c8b4052f6d2dba833ec7aae7d772d4b5bf846b487cc5": [
+      [
+        1107,
+        1122,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "8d702a7686c9b9ec06604693b94f5d6a5e4349823f7f94fb422d18fab7804974": [
+      [
+        1253,
+        1261,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ]
+  },
   "names": {
     "title": "Orthophonie",
+    "proper": false,
     "forms": [
+      "Orthophonie",
       "logopédie"
     ]
   }
