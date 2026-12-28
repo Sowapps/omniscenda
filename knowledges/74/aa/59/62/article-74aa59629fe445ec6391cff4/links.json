@@ -1,9 +1,61 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f4ebc4c75a94986a631740aa90949f270ce4309d8e5b3cff04fc9827388f21f3": [
+      [
+        94,
+        109,
+        "article-561a3d79c36b1ea734a2969f"
+      ],
+      [
+        350,
+        360,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        366,
+        371,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        471,
+        505,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "d2e3238ece84fb3d82937398af9e2ab7ea9fc94f896b9f92d253cabefbf2d20c": [
+      [
+        1292,
+        1299,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "80d94848710793679b841f1a8614bf3fc35a7ee9ac23047f3afd1a731308da5b": [
+      [
+        124,
+        139,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "cb1554f6f460f2b54d611dd54612fb6a7aa05417353bed5fd62b5d9b5a2e45f5": [
+      [
+        3,
+        15,
+        "article-c82c1bfcfc57899acf0aa886"
+      ],
+      [
+        1193,
+        1204,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
   "names": {
     "title": "Sécurité alimentaire",
+    "proper": false,
     "forms": [
+      "Sécurité alimentaire",
       "sécurité sanitaire des aliments",
       "sécurité sanitaire alimentaire",
       "sécurité des aliments"
