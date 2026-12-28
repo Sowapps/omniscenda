@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Structure de données informatique qu'un système de gestion de base de données entretient pour retrouver rapidement les enregistrements d'une table.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/structures-de-donnees",
+  "alias": "index-de-base-de-donnees",
+  "filename": "article-751cf7e2766e8fd35a065683.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1f5a3e9e4bf4367a0d4c223a0d30786b06f26c61821c43912ee820e1fc85f5dc",
+    "layout.json": "ce2f1aa5ccdb7512a94864aeeda6309ef5f5a00e49a1fc7b8b9a94c987dd4aad",
+    "links.json": "257d78fdae63785cd31ebbf6641f79058b966320b857e4da9e0f9e9584081f0d",
+    "record.json": "e423b74d515676e33aa1f85dae377040648bcc683a3bb907d0e438ba403b58eb"
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-751cf7e2766e8fd35a065683",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un index de base de données est une structure de données qu'un système de gestion de base de données (SGBD) entretient en complément d'une table pour en retrouver rapidement les enregistrements, c'est-à-dire les lignes. Il range les valeurs d'une ou de plusieurs colonnes dans une organisation propice à la recherche et les associe à l'emplacement ou à l'identifiant des lignes correspondantes. Le système évite ainsi, dans de nombreux cas, de lire la table entière. Dans certains SGBD, un index peut même contenir les lignes elles-mêmes. La forme la plus répandue est l'arbre B, un arbre de recherche équilibré ; d'autres formes conviennent à des besoins particuliers, comme les tableaux de valeurs ou les données géométriques. Ce gain a un prix : l'index doit être mis à jour quand la table change, ce qui alourdit les écritures.",
+  "leadRefs": [
+    "source-dfcd42470eb45bc4394fd7ee",
+    "source-3b822023819fa0fd5a3eacd4",
+    "source-1cd5120d89f8c447f42c5d0c",
+    "source-eacd0b35595f83dcf6e6eaf3",
+    "source-65183992b0c197515d42830e",
+    "source-22eacf636d9744f7a4912a4f"
+  ],
+  "policy": {
+    "attribution": "Index de base de données",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "À quoi sert un index",
+      "refs": [
+        "source-dfcd42470eb45bc4394fd7ee",
+        "source-3b822023819fa0fd5a3eacd4",
+        "source-22eacf636d9744f7a4912a4f"
+      ],
+      "text": "Sans préparation, un SGBD qui cherche les lignes répondant à une condition doit examiner la table ligne après ligne. Cette lecture complète, appelée parcours séquentiel, reste acceptable pour une très petite table. Elle devient peu efficace lorsque la table compte beaucoup de lignes et que la requête n'en retient que quelques-unes.\n\nLa documentation de PostgreSQL, un SGBD libre, compare l'index à celui qui figure à la fin d'un livre : le lecteur y repère un terme dans une liste alphabétique, puis se rend à la page indiquée. De même que l'auteur du livre prévoit les mots que l'on cherchera, le programmeur doit prévoir quels index seront utiles.\n\nDans PostgreSQL, une fois l'index créé par la commande CREATE INDEX, le système le tient lui-même à jour. Il décide aussi, pour chaque requête, s'il vaut la peine de s'en servir. Ce choix revient au planificateur de requêtes, le composant qui compare les manières possibles d'exécuter une demande. Il s'appuie sur des statistiques qu'il faut parfois actualiser. L'existence d'un index ne garantit donc pas son emploi.\n\nLes index ne servent pas qu'à la consultation. Ils peuvent accélérer les modifications et les suppressions qui comportent une condition de recherche, ainsi que les jointures, opérations qui rapprochent les lignes de plusieurs tables."
+    },
+    {
+      "heading": "Le déroulement d'une recherche",
+      "refs": [
+        "source-3b822023819fa0fd5a3eacd4"
+      ],
+      "text": "La documentation de SQLite, un autre SGBD, illustre le mécanisme avec une petite table de fruits. Chaque ligne y possède un numéro unique, le « rowid ». L'index créé sur la colonne des fruits se présente comme une seconde table : il contient le nom du fruit suivi du numéro de ligne, le tout trié par fruit.\n\nPour connaître le prix des pêches, le système procède en deux temps. Il cherche d'abord « Peach » dans l'index par dichotomie, méthode qui réduit progressivement la zone à explorer et qui n'est possible que parce que les entrées sont triées. Il y lit le numéro de ligne, puis effectue une seconde recherche, cette fois dans la table, pour obtenir le prix.\n\nQuand plusieurs lignes portent la même valeur, leurs entrées se suivent dans l'index. Passer de l'une à la suivante coûte peu, car elles se trouvent souvent sur la même page, l'unité dans laquelle la base range ses données. En revanche, chaque entrée trouvée entraîne ici un nouvel accès à la table. Le nombre de lignes à rapporter pèse donc lourd dans le coût total."
+    },
+    {
+      "heading": "L'arbre B, structure de référence",
+      "refs": [
+        "source-22eacf636d9744f7a4912a4f",
+        "source-64b7531a9579ad5fb8283219",
+        "source-65183992b0c197515d42830e",
+        "source-47ea60ff94fa218f6b73800d"
+      ],
+      "text": "L'arbre B, « B-tree » en anglais, est le type d'index que PostgreSQL crée par défaut. Il convient aux données que l'on peut ordonner. Il traite les recherches d'égalité, comme un nom précis, et les recherches par intervalle, comme les dates comprises entre deux bornes. Il peut aussi restituer les lignes dans l'ordre, ce qui n'est pas toujours plus rapide que de les lire puis de les trier.\n\nSa structure comporte plusieurs niveaux de nœuds, c'est-à-dire de blocs de clés. Dans la forme que décrit Markus Winand, spécialiste de SQL, les feuilles, au niveau le plus bas, contiennent les entrées de l'index et sont reliées entre elles dans l'ordre logique. Au-dessus, des nœuds intermédiaires orientent la recherche, jusqu'au nœud unique du sommet, la racine. La recherche part de cette racine et descend vers la bonne feuille. L'arbre est dit équilibré parce que toutes les feuilles sont à la même distance de la racine.\n\nLa profondeur augmente beaucoup plus lentement que le nombre d'entrées. Dans l'exemple volontairement réduit de Winand, où un nœud reçoit au plus quatre entrées, trois niveaux suffisent pour 64 entrées et un niveau de plus permet d'en atteindre 256. Les nœuds réels en contiennent davantage : l'auteur indique que des index de plusieurs millions d'enregistrements ont une profondeur de quatre ou cinq. Un arbre peu profond est particulièrement utile lorsque les données résident sur disque, car il limite le nombre d'accès à ce support lent."
+    },
+    {
+      "heading": "Index groupé et index secondaires",
+      "refs": [
+        "source-1cd5120d89f8c447f42c5d0c",
+        "source-d8877e9c088dbe3f1cc1ad77",
+        "source-3b822023819fa0fd5a3eacd4"
+      ],
+      "text": "L'index n'est pas toujours séparé des données. Dans InnoDB, un moteur de stockage de MySQL, chaque table possède un index dit groupé (« clustered index ») qui contient les lignes elles-mêmes. Il correspond en général à la clé primaire, la colonne ou le groupe de colonnes qui identifie chaque ligne. À défaut, InnoDB retient le premier index déclaré UNIQUE, c'est-à-dire interdisant les doublons, dont toutes les colonnes sont obligatoirement renseignées. S'il n'y en a pas, il crée un index groupé caché fondé sur un numéro de ligne interne.\n\nLa recherche dans l'index groupé mène directement à la page où se trouve la ligne. Selon le manuel de MySQL, cette organisation épargne souvent une lecture ou une écriture sur disque pour les grandes tables, par rapport à un stockage qui place l'index et les lignes sur des pages différentes.\n\nTous les autres index de la table sont appelés secondaires. Leurs entrées contiennent les colonnes indexées et la clé primaire de la ligne ; InnoDB utilise ensuite cette clé pour retrouver la ligne dans l'index groupé. Une clé primaire longue augmente donc la taille de tous les index secondaires, et le manuel recommande de la garder courte. Ces règles sont propres à InnoDB : dans l'exemple de SQLite décrit plus haut, l'index renvoie au numéro de ligne."
+    },
+    {
+      "heading": "Index sur plusieurs colonnes et index couvrants",
+      "refs": [
+        "source-3b822023819fa0fd5a3eacd4"
+      ],
+      "text": "Un index peut porter sur plusieurs colonnes, et leur ordre compte. Dans l'exemple de SQLite, un index sur le fruit puis sur l'État de production trie d'abord les entrées par fruit. Les États ne sont rangés qu'à l'intérieur de chaque fruit. Toutes les oranges sont donc voisines et déjà classées par État : une requête qui les demande dans cet ordre n'exige aucun tri supplémentaire. En revanche, les lignes d'un même État sont dispersées entre les différents fruits.\n\nSi l'on ajoute le prix à cet index, il contient tout ce dont a besoin une requête qui cherche un prix selon le fruit et l'État. On parle alors d'index couvrant : SQLite répond à partir de l'index seul, sans consulter la table. Un index n'est pas couvrant en soi, mais pour une requête donnée, puisque tout dépend des colonnes que celle-ci utilise."
+    },
+    {
+      "heading": "D'autres familles d'index",
+      "refs": [
+        "source-22eacf636d9744f7a4912a4f"
+      ],
+      "text": "Aucune structure ne convient à toutes les recherches. Outre l'arbre B, la documentation de PostgreSQL énumère cinq types intégrés et une extension nommée bloom, dont le fonctionnement n'est pas détaillé ici.\n\nL'index de hachage enregistre un code de 32 bits calculé à partir de la valeur de la colonne. Ce code ne conserve pas l'ordre des valeurs : l'index ne sert qu'aux comparaisons d'égalité.\n\nGIN est un index inversé, adapté aux valeurs composées de plusieurs éléments, comme les tableaux. Il crée une entrée pour chaque élément, ce qui permet de retrouver efficacement les lignes qui en contiennent un donné.\n\nGiST et SP-GiST sont des cadres généraux dans lesquels on peut réaliser diverses stratégies d'indexation. GiST s'applique par exemple à des données géométriques en deux dimensions et peut accélérer la recherche des plus proches voisins. SP-GiST permet de construire des structures non équilibrées, comme les arbres qui découpent un plan en quadrants.\n\nBRIN, enfin, ne décrit pas chaque ligne. Il résume des groupes de blocs consécutifs de la table, par exemple par leur valeur minimale et leur valeur maximale lorsque les données peuvent être ordonnées. Il est surtout efficace si les valeurs suivent de près l'ordre physique des lignes.\n\nCette liste est propre à PostgreSQL : d'autres systèmes peuvent proposer un choix différent."
+    },
+    {
+      "heading": "Le coût des index et leurs limites",
+      "refs": [
+        "source-47ea60ff94fa218f6b73800d",
+        "source-dfcd42470eb45bc4394fd7ee",
+        "source-731238ecf0d41c78b992bea3"
+      ],
+      "text": "Un index doit rester conforme à la table. À chaque insertion, le système ajoute en principe une entrée dans chacun des index concernés. L'opération est plus coûteuse que l'ajout d'une ligne dans une table sans ordre particulier, car l'entrée doit prendre place dans une feuille précise de l'arbre et l'équilibre de celui-ci doit être maintenu.\n\nDans un test présenté par Markus Winand sur son site, le premier index multiplie par cent environ le temps d'insertion, et chaque index supplémentaire le rallonge encore. Ce résultat vaut pour son essai et n'est pas une règle générale. L'auteur conseille de limiter le nombre d'index et d'éviter les doublons. La documentation de PostgreSQL recommande de supprimer ceux qui ne servent jamais ou presque. Elle signale aussi que la création d'un index sur une grande table peut durer longtemps et que, par défaut, elle bloque les écritures dans cette table, mais pas les lectures.\n\nUne recherche peut rester lente malgré un index. Winand rejette l'idée répandue selon laquelle l'arbre se serait alors « dégradé » et qu'il suffirait de le reconstruire. Selon lui, la descente dans l'arbre est bornée par sa profondeur ; la lenteur vient des deux étapes suivantes, la lecture des feuilles voisines et l'accès aux lignes, souvent dispersées dans de nombreux blocs de la table."
+    },
+    {
+      "heading": "Origine de l'arbre B et proposition d'index appris",
+      "refs": [
+        "source-eacd0b35595f83dcf6e6eaf3",
+        "source-65183992b0c197515d42830e",
+        "source-471c2ad0d4bda22ecfd4dc86"
+      ],
+      "text": "L'arbre B a été inventé par Rudolf Bayer et Edward M. McCreight, qui travaillaient alors dans les laboratoires de recherche de Boeing. Ils voulaient gérer les index de grands fichiers, trop volumineux pour tenir en entier dans la mémoire principale. Leur article a circulé dès juillet 1970, puis a paru en 1972 dans la revue Acta Informatica. Ils n'ont jamais expliqué précisément ce que signifie la lettre B : on a proposé notamment Boeing, « balanced » (équilibré) ou Bayer. Interrogé à ce sujet, McCreight a évoqué l'équilibre, mais sa réponse ne tranche pas la question.\n\nD'autres voies ont été proposées. Un article de recherche diffusé sur arXiv, « The Case for Learned Index Structures », partait de l'idée qu'un index peut être vu comme un modèle : à partir d'une clé, la valeur recherchée, un arbre B donne la position d'un enregistrement. Ses auteurs avançaient l'hypothèse que des modèles d'apprentissage automatique, dont les réseaux de neurones, pourraient remplir ce rôle ; ils les nommaient « index appris ». Leurs premiers résultats, présentés dans un travail qu'ils qualifiaient d'exploratoire, faisaient état d'une vitesse supérieure de 70 % au maximum à celle d'arbres B optimisés, avec une mémoire réduite d'un ordre de grandeur, c'est-à-dire environ dix fois moindre, sur plusieurs jeux de données réels.\n\nCes mesures portaient sur des charges d'analyse en lecture seule. Les auteurs classaient les situations où les écritures sont nombreuses parmi les difficultés à résoudre, et précisaient qu'ils ne plaidaient pas pour un remplacement complet des index traditionnels. La date de cet article n'est pas établie ici et les travaux qui l'ont suivi ne sont pas traités : ces résultats ne décrivent donc pas l'état actuel de la recherche."
+    }
+  ],
+  "slug": "article-751cf7e2766e8fd35a065683",
+  "sources": [
+    {
+      "edition": "web-079136d2ea89cc29 · 2026-12-28 · 7348885ac5bbd9ff0c28a5ae91abece899c04b7aff3183182ec4e8a36f8066ec",
+      "id": "source-dfcd42470eb45bc4394fd7ee",
+      "locator": "https://www.postgresql.org/docs/18/indexes-intro.html",
+      "policy": {
+        "attribution": "PostgreSQL: Documentation: 18: 11.1. Introduction · web-079136d2ea89cc29 · 2026-12-28 · 7348885ac5bbd9ff0c28a5ae91abece899c04b7aff3183182ec4e8a36f8066ec",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PostgreSQL: Documentation: 18: 11.1. Introduction · web-079136d2ea89cc29 · 2026-12-28 · 7348885ac5bbd9ff0c28a5ae91abece899c04b7aff3183182ec4e8a36f8066ec",
+      "url": ""
+    },
+    {
+      "edition": "web-829c2a2ac27f3ac5 · 2026-12-28 · f5e810a7c03401a3f9b2eda309ff55c22389c2a6d5eae33afbb969eb024437d6",
+      "id": "source-3b822023819fa0fd5a3eacd4",
+      "locator": "https://sqlite.org/queryplanner.html",
+      "policy": {
+        "attribution": "Query Planning · web-829c2a2ac27f3ac5 · 2026-12-28 · f5e810a7c03401a3f9b2eda309ff55c22389c2a6d5eae33afbb969eb024437d6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Query Planning · web-829c2a2ac27f3ac5 · 2026-12-28 · f5e810a7c03401a3f9b2eda309ff55c22389c2a6d5eae33afbb969eb024437d6",
+      "url": ""
+    },
+    {
+      "edition": "web-d92180e5e795dfe3 · 2026-12-28 · 8d77dec42744251d5ff88c2655b73917370b24a860eea3e37920c4adfabb7dc7",
+      "id": "source-1cd5120d89f8c447f42c5d0c",
+      "locator": "https://docs.oracle.com/cd/E17952_01/mysql-9.7-en/innodb-index-types.html",
+      "policy": {
+        "attribution": "17.6.2.1 Clustered and Secondary Indexes · web-d92180e5e795dfe3 · 2026-12-28 · 8d77dec42744251d5ff88c2655b73917370b24a860eea3e37920c4adfabb7dc7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "17.6.2.1 Clustered and Secondary Indexes · web-d92180e5e795dfe3 · 2026-12-28 · 8d77dec42744251d5ff88c2655b73917370b24a860eea3e37920c4adfabb7dc7",
+      "url": ""
+    },
+    {
+      "edition": "web-c54ead3590dbb760 · 2026-12-28 · 697d7aff45bfee7307818c125103bf25cfdd4da9789f38bbabff0de9d81893d4",
+      "id": "source-eacd0b35595f83dcf6e6eaf3",
+      "locator": "https://en.wikipedia.org/wiki/B-tree",
+      "policy": {
+        "attribution": "B-tree - Wikipedia · web-c54ead3590dbb760 · 2026-12-28 · 697d7aff45bfee7307818c125103bf25cfdd4da9789f38bbabff0de9d81893d4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "B-tree - Wikipedia · web-c54ead3590dbb760 · 2026-12-28 · 697d7aff45bfee7307818c125103bf25cfdd4da9789f38bbabff0de9d81893d4",
+      "url": ""
+    },
+    {
+      "edition": "web-992e3f1a52cdec4d · 2026-12-28 · d1e0e8d807d60c2047065cafb4631725037f219346ac3b5e3de1082803a0de19",
+      "id": "source-65183992b0c197515d42830e",
+      "locator": "https://xlinux.nist.gov/dads/HTML/btree.html",
+      "policy": {
+        "attribution": "B-tree · web-992e3f1a52cdec4d · 2026-12-28 · d1e0e8d807d60c2047065cafb4631725037f219346ac3b5e3de1082803a0de19",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "B-tree · web-992e3f1a52cdec4d · 2026-12-28 · d1e0e8d807d60c2047065cafb4631725037f219346ac3b5e3de1082803a0de19",
+      "url": ""
+    },
+    {
+      "edition": "web-0b1096e0cb76f5b8 · 2026-12-28 · 4772164e9697d63c2dbab991e87a0134b8939efdb767df82bf7b45f928706fcd",
+      "id": "source-22eacf636d9744f7a4912a4f",
+      "locator": "https://www.postgresql.org/docs/18/indexes-types.html",
+      "policy": {
+        "attribution": "PostgreSQL: Documentation: 18: 11.2. Index Types · web-0b1096e0cb76f5b8 · 2026-12-28 · 4772164e9697d63c2dbab991e87a0134b8939efdb767df82bf7b45f928706fcd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PostgreSQL: Documentation: 18: 11.2. Index Types · web-0b1096e0cb76f5b8 · 2026-12-28 · 4772164e9697d63c2dbab991e87a0134b8939efdb767df82bf7b45f928706fcd",
+      "url": ""
+    },
+    {
+      "edition": "web-fcd0f730712db19a · 2026-12-28 · 5e7f2893c5c3348b3499dd044b9b4c95a0884bdba2477c7076d1dd66e1fcd094",
+      "id": "source-64b7531a9579ad5fb8283219",
+      "locator": "https://use-the-index-luke.com/sql/anatomy/the-tree",
+      "policy": {
+        "attribution": "The Balanced Search Tree (B-Tree) in SQL Databases · web-fcd0f730712db19a · 2026-12-28 · 5e7f2893c5c3348b3499dd044b9b4c95a0884bdba2477c7076d1dd66e1fcd094",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Balanced Search Tree (B-Tree) in SQL Databases · web-fcd0f730712db19a · 2026-12-28 · 5e7f2893c5c3348b3499dd044b9b4c95a0884bdba2477c7076d1dd66e1fcd094",
+      "url": ""
+    },
+    {
+      "edition": "web-966e57a1507e476a · 2026-12-28 · 70b9f85d29161b2170ed33c7f5f038f010f9122b6a8889595061244877736a47",
+      "id": "source-47ea60ff94fa218f6b73800d",
+      "locator": "https://use-the-index-luke.com/sql/dml/insert",
+      "policy": {
+        "attribution": "More indexes, slower INSERT · web-966e57a1507e476a · 2026-12-28 · 70b9f85d29161b2170ed33c7f5f038f010f9122b6a8889595061244877736a47",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "More indexes, slower INSERT · web-966e57a1507e476a · 2026-12-28 · 70b9f85d29161b2170ed33c7f5f038f010f9122b6a8889595061244877736a47",
+      "url": ""
+    },
+    {
+      "edition": "web-c33f1ebe7430769c · 2026-12-28 · f0f21888b7f1478cd2e642409b5d48f23bda5ccc17a7fc9bc7537759cadce4c2",
+      "id": "source-d8877e9c088dbe3f1cc1ad77",
+      "locator": "https://docs.oracle.com/cd/E17952_01/mysql-9.7-en/create-index.html",
+      "policy": {
+        "attribution": "15.1.18 CREATE INDEX Statement · web-c33f1ebe7430769c · 2026-12-28 · f0f21888b7f1478cd2e642409b5d48f23bda5ccc17a7fc9bc7537759cadce4c2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "15.1.18 CREATE INDEX Statement · web-c33f1ebe7430769c · 2026-12-28 · f0f21888b7f1478cd2e642409b5d48f23bda5ccc17a7fc9bc7537759cadce4c2",
+      "url": ""
+    },
+    {
+      "edition": "web-69eb3287aa4218c0 · 2026-12-28 · 37c76a5cb02c6bfbbfb2aafaa16713503a7bf368265777290d9dcdf3da2587df",
+      "id": "source-731238ecf0d41c78b992bea3",
+      "locator": "https://use-the-index-luke.com/sql/anatomy/slow-indexes",
+      "policy": {
+        "attribution": "Slow Indexes in RDBMS · web-69eb3287aa4218c0 · 2026-12-28 · 37c76a5cb02c6bfbbfb2aafaa16713503a7bf368265777290d9dcdf3da2587df",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Slow Indexes in RDBMS · web-69eb3287aa4218c0 · 2026-12-28 · 37c76a5cb02c6bfbbfb2aafaa16713503a7bf368265777290d9dcdf3da2587df",
+      "url": ""
+    },
+    {
+      "edition": "web-012bfa424b20403f · 2026-12-28 · e386d1175d8b22c9ec82e50571315c5bb08b5127a139b7b8812ccbfd6a0e5397",
+      "id": "source-471c2ad0d4bda22ecfd4dc86",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1712.01208",
+      "policy": {
+        "attribution": "[1712.01208] The Case for Learned Index Structures · web-012bfa424b20403f · 2026-12-28 · e386d1175d8b22c9ec82e50571315c5bb08b5127a139b7b8812ccbfd6a0e5397",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1712.01208] The Case for Learned Index Structures · web-012bfa424b20403f · 2026-12-28 · e386d1175d8b22c9ec82e50571315c5bb08b5127a139b7b8812ccbfd6a0e5397",
+      "url": ""
+    }
+  ],
+  "title": "Index de base de données",
+  "type": "Article"
+}
