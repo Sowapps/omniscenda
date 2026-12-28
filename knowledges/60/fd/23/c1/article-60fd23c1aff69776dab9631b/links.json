@@ -1,9 +1,63 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "4300ddbb6a6f890c146dbc655fcde609bc5f89938458f2ffef53695539f5f562": [
+      [
+        429,
+        454,
+        "article-f4895000f177729e710b434f"
+      ]
+    ],
+    "5b3061373d80ca61a4cd0b87a2cb81f9f76ba2827778a014133ff215ae4d9e69": [
+      [
+        620,
+        628,
+        "article-747a74931739546390f541b6"
+      ]
+    ],
+    "2530e1349c6994d69c465e41be012937b5b34f7c7922df068a93e53f0eefbc75": [
+      [
+        1410,
+        1420,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ]
+  },
+  "refused": {
+    "4300ddbb6a6f890c146dbc655fcde609bc5f89938458f2ffef53695539f5f562": [
+      [
+        32,
+        39,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "39286a2cef5e0162a32999a5ffb292ca3231b499ed7f266a76679cefa21df9de": [
+      [
+        1140,
+        1147,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "5b3061373d80ca61a4cd0b87a2cb81f9f76ba2827778a014133ff215ae4d9e69": [
+      [
+        1105,
+        1132,
+        "article-695c4cee526074bc97eb1711"
+      ]
+    ],
+    "0f6346c1e051346c9bd297fee717ee95f7e40fcd2f1d722b1f9bf17f687984c7": [
+      [
+        829,
+        832,
+        "article-3bd31de3959db0b305f21028"
+      ]
+    ]
+  },
   "names": {
     "title": "Matrice de confusion",
+    "proper": false,
     "forms": [
+      "Matrice de confusion",
+      "matrices de confusion",
       "tableau de confusion"
     ]
   }
