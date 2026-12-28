@@ -1,0 +1,238 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-9cb537fa7cb839ffdc51b7eb",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un pilote de périphérique est un programme informatique qui permet au système d’exploitation d’un ordinateur de communiquer avec un matériel, comme une imprimante, un disque dur ou un clavier, et de le commander. Le système d’exploitation est l’ensemble de programmes qui gère l’ordinateur et sert d’intermédiaire aux applications. Le pilote traduit ses demandes générales, par exemple lire des données, en opérations propres à l’appareil. Les applications n’ont donc pas à connaître le fonctionnement interne de chaque matériel. Beaucoup de pilotes s’exécutent au cœur du système, avec des droits étendus : leurs défauts peuvent alors compromettre la stabilité et la sécurité de toute la machine.",
+  "leadRefs": [
+    "source-c86a538c86846556e509e57a",
+    "source-00a592fd03fd0e19d2832d1f",
+    "source-cc8e6288397a9d254e61b6ea",
+    "source-59a6f400b151783bb7fa7a1f",
+    "source-a314ec0f73f127a19fa56170"
+  ],
+  "policy": {
+    "attribution": "Pilote de périphérique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Nom et définition",
+      "refs": [
+        "source-00a592fd03fd0e19d2832d1f",
+        "source-c86a538c86846556e509e57a"
+      ],
+      "text": "En France, « pilote de périphérique » est le terme recommandé officiellement par la Commission d’enrichissement de la langue française, dans le Journal officiel du 22 septembre 2000. L’Office québécois de la langue française emploie la forme courte « pilote » et déconseille l’anglicisme « driver », pourtant fréquent. Il donne l’exemple du pilote d’imprimante, qui convertit des commandes et des données en messages que l’imprimante peut comprendre.\n\nLa documentation de Microsoft pour Windows retient un sens plus large. Elle appelle pilote tout composant logiciel qui observe la communication entre le système et un appareil, ou qui y participe. Elle signale même des « pilotes logiciels » qui ne sont associés à aucun matériel et servent à atteindre des données protégées du système. Ces derniers sortent du sens strict du pilote de périphérique."
+    },
+    {
+      "heading": "De l’application au matériel",
+      "refs": [
+        "source-c86a538c86846556e509e57a"
+      ],
+      "text": "La documentation de Windows décrit le trajet d’une lecture de données. L’application appelle une fonction du système d’exploitation, qui appelle à son tour une fonction du pilote. Celui-ci obtient les données auprès de l’appareil et les rend au système, qui les remet à l’application.\n\nPour dialoguer avec un appareil relié directement au bus PCI, une liaison interne de l’ordinateur, le pilote reçoit des adresses qui correspondent à des ressources de cet appareil. Il le commande en écrivant à ces adresses. D’autres appareils passent par un intermédiaire. Dans le cas d’un appareil USB, le pilote adresse sa demande à celui du contrôleur USB, et c’est ce second pilote qui s’adresse directement au contrôleur.\n\nPlusieurs pilotes peuvent ainsi se superposer en une pile. Sous Windows, le pilote de fonction est celui qui assure la communication avec l’appareil, directement ou par l’intermédiaire d’un autre. Les pilotes de filtre effectuent des traitements auxiliaires. Certains pilotes de la pile se bornent à changer le format d’une demande avant de la transmettre plus bas."
+    },
+    {
+      "heading": "Des interfaces communes pour des appareils variés",
+      "refs": [
+        "source-951fb72f7008ba4ec1777025",
+        "source-c517f63f87921eaab11002dc"
+      ],
+      "text": "Un système doit gérer des appareils très différents sans être réécrit pour chacun. Un cours de l’université de Californie à Los Angeles (UCLA) explique la solution : regrouper les appareils en classes, comme les disques, les interfaces réseau ou les cartes graphiques, et imposer à tous les pilotes d’une classe les mêmes fonctions de base. Le code commun du système s’appuie sur ces fonctions, tandis que chaque pilote cache les particularités de son matériel.\n\nSelon ce cours, les premières versions d’Unix distinguaient déjà deux grandes classes. Les périphériques en mode bloc, comme les disques, donnent accès à des blocs de taille fixe, dans n’importe quel ordre. Les périphériques en mode caractère donnent accès aux données soit à la suite, dans l’ordre, soit à partir d’un octet précis, l’octet étant une petite unité de données. Ils forment la catégorie de base, d’où sont issues des sous-classes de plus en plus spécialisées. Les deux classes ne s’excluaient pas : un même pilote de disque pouvait offrir les deux accès, l’accès par blocs au système de fichiers, l’accès en mode caractère à des logiciels de sauvegarde.\n\nLa séparation entre pilotes et reste du système a aussi facilité l’adaptation à des machines différentes. D’après l’article de Wikipédia sur DOS, MS-DOS, lancé en 1981, plaçait les pilotes propres à la machine dans un fichier distinct de son noyau, la partie centrale du système. Les constructeurs pouvaient ainsi adapter ces pilotes à leurs ordinateurs, qui n’étaient pas tous entièrement compatibles avec l’IBM PC."
+    },
+    {
+      "heading": "Conception et chargement",
+      "refs": [
+        "source-c86a538c86846556e509e57a",
+        "source-cc8e6288397a9d254e61b6ea",
+        "source-b8fbfb598594a452fcf419a6"
+      ],
+      "text": "Selon Microsoft, le pilote est généralement développé par le fabricant de l’appareil. Si l’appareil suit une norme matérielle publiée, Microsoft peut toutefois écrire lui-même le pilote, et le concepteur n’a pas à en fournir un.\n\nSous Linux, un pilote peut être construit séparément du noyau, puis y être ajouté pendant que le système fonctionne. Le manuel Linux Device Drivers, dont LWN.net publie la deuxième édition, appelle « module » tout morceau de code ajouté de cette façon. Il précise qu’un module compilé doit en général être recompilé pour chaque version du noyau à laquelle il est destiné.\n\nEncore faut-il associer le bon pilote au bon appareil. D’après la documentation du noyau Linux, lorsqu’un appareil est ajouté, le système parcourt la liste des pilotes enregistrés pour le même type de bus. Il compare l’identifiant de l’appareil à ceux que chaque pilote déclare prendre en charge. En cas de correspondance, le pilote vérifie qu’il gère réellement ce matériel et que celui-ci est en état de marche, puis il l’initialise. La recherche se fait aussi dans l’autre sens : quand un pilote est ajouté, le système cherche les appareils encore sans pilote qui lui conviennent."
+    },
+    {
+      "heading": "Mode noyau et mode utilisateur",
+      "refs": [
+        "source-59a6f400b151783bb7fa7a1f",
+        "source-c86a538c86846556e509e57a"
+      ],
+      "text": "Sous Windows, le processeur alterne entre deux modes. Les applications fonctionnent en mode utilisateur : chacune dispose de son propre espace de mémoire, de sorte que la panne de l’une n’atteint ni les autres ni le système. Les composants centraux du système fonctionnent en mode noyau, où tout le code partage un même espace de mémoire.\n\nDe nombreux pilotes s’exécutent en mode noyau. Microsoft en décrit la conséquence : un tel pilote n’est isolé ni du système ni des autres pilotes. S’il écrit par erreur à la mauvaise adresse, il peut altérer des données qui ne lui appartiennent pas. S’il plante, tout le système d’exploitation s’arrête avec lui. Certains pilotes de périphériques n’ont pas besoin d’accéder aux données et aux ressources du noyau et peuvent fonctionner en mode utilisateur."
+    },
+    {
+      "heading": "Fiabilité du code dans Linux",
+      "refs": [
+        "source-29e9cd36a9a934b45abced81"
+      ],
+      "text": "Vers 2001, Chou et ses collègues ont publié une étude des fautes repérées par un analyseur automatique dans les versions 1.0 à 2.4.1 de Linux. Le répertoire des pilotes contenait jusqu’à 7 fois plus de fautes de certains types que les autres répertoires. Ce résultat, connu ici par le résumé qu’en donne une étude ultérieure de Nicolas Palix et ses collègues, a suscité de nombreux travaux pour rendre les pilotes plus fiables.\n\nL’étude de Nicolas Palix et ses collègues, publiée en 2014 et diffusée sur arXiv, a repris l’expérience sur les versions 2.6 de Linux, sorties entre 2003 et 2011. Le tableau avait changé. Les pilotes comptaient toujours le plus grand nombre de fautes, mais ils représentaient aussi plus de la moitié du code source du noyau. Rapporté à la quantité de code, leur taux de fautes n’était plus le plus élevé : il se situait dans la moyenne depuis la version 2.6.19. Les auteurs y voient un signe de l’attention portée aux pilotes lors de la relecture du code. Un répertoire séparé, créé avec la version 2.6.28 pour accueillir des pilotes encore immatures, présentait en revanche un taux élevé.\n\nCes travaux recensent des erreurs de programmation d’un nombre limité de types dans le code de Linux. Ils ne mesurent pas la fréquence des pannes chez les utilisateurs et ne disent rien des pilotes de Windows ou d’autres systèmes."
+    },
+    {
+      "heading": "Pilotes vulnérables et attaques",
+      "refs": [
+        "source-a314ec0f73f127a19fa56170",
+        "source-a646efb67cb8bb743472f31f"
+      ],
+      "text": "Les droits d’un pilote du noyau intéressent aussi les pirates informatiques. Avant Windows Vista, Windows n’exigeait pas que les pilotes soient signés, c’est-à-dire munis d’une signature numérique, rappelle Talos, l’équipe de recherche en sécurité de Cisco. Des logiciels malveillants pouvaient donc y charger leur propre code.\n\nMicrosoft impose désormais des règles strictes au code du noyau. Des attaquants les contournent en installant un pilote authentique et signé, mais dont une faille est connue, puis en exploitant cette faille. Cette technique est appelée en anglais « Bring Your Own Vulnerable Driver », ou « apportez votre propre pilote vulnérable ». Talos cite une campagne de septembre 2024 dans laquelle un pilote vulnérable de Dell servait à neutraliser des outils de sécurité.\n\nMicrosoft tient une liste de pilotes vulnérables à bloquer, activée par défaut depuis la mise à jour 2022 de Windows 11. L’entreprise reconnaît que cette liste ne garantit pas le blocage de tous les pilotes vulnérables. Elle explique devoir souvent retarder certains blocages, le temps que les utilisateurs soient invités à installer une version corrigée. Interdire un pilote peut en effet perturber un appareil ou un logiciel et, dans de rares cas, provoquer un arrêt du système sur écran bleu."
+    }
+  ],
+  "slug": "article-9cb537fa7cb839ffdc51b7eb",
+  "sources": [
+    {
+      "edition": "web-84c9c0a5cb268926 · 2026-12-28 · 9d661c99234b0f3d3607eb98110c662550bf933ec6597812e5d761e59dbff8f4",
+      "id": "source-c86a538c86846556e509e57a",
+      "locator": "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-",
+      "policy": {
+        "attribution": "What is a Driver? - Windows drivers | Microsoft Learn · web-84c9c0a5cb268926 · 2026-12-28 · 9d661c99234b0f3d3607eb98110c662550bf933ec6597812e5d761e59dbff8f4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is a Driver? - Windows drivers | Microsoft Learn · web-84c9c0a5cb268926 · 2026-12-28 · 9d661c99234b0f3d3607eb98110c662550bf933ec6597812e5d761e59dbff8f4",
+      "url": ""
+    },
+    {
+      "edition": "web-326032af7a922b4b · 2026-12-28 · ef157bf8e0ac1a31d9c15272663dcc5c14d2b205f2e8728730a1026d56945b01",
+      "id": "source-00a592fd03fd0e19d2832d1f",
+      "locator": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8393100/pilote",
+      "policy": {
+        "attribution": "pilote | GDT · web-326032af7a922b4b · 2026-12-28 · ef157bf8e0ac1a31d9c15272663dcc5c14d2b205f2e8728730a1026d56945b01",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "pilote | GDT · web-326032af7a922b4b · 2026-12-28 · ef157bf8e0ac1a31d9c15272663dcc5c14d2b205f2e8728730a1026d56945b01",
+      "url": ""
+    },
+    {
+      "edition": "web-e1f66b63cec148d9 · 2026-12-28 · a26ab23ccccd606df10f6cccf07fec852f5fb0453ea4688cb8bb596e9320a6e7",
+      "id": "source-cc8e6288397a9d254e61b6ea",
+      "locator": "https://lwn.net/lwn/kernel/LDD2/ch01.html",
+      "policy": {
+        "attribution": "Linux Device Drivers, 2nd Edition: Chapter 1: An Introduction to Device Drivers · web-e1f66b63cec148d9 · 2026-12-28 · a26ab23ccccd606df10f6cccf07fec852f5fb0453ea4688cb8bb596e9320a6e7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Linux Device Drivers, 2nd Edition: Chapter 1: An Introduction to Device Drivers · web-e1f66b63cec148d9 · 2026-12-28 · a26ab23ccccd606df10f6cccf07fec852f5fb0453ea4688cb8bb596e9320a6e7",
+      "url": ""
+    },
+    {
+      "edition": "web-8df6e172954fb221 · 2026-12-28 · 64edb4fffaf3b4d5d01900beb7631024699065d6c873e2eabc767f3cf0c27d1f",
+      "id": "source-59a6f400b151783bb7fa7a1f",
+      "locator": "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode",
+      "policy": {
+        "attribution": "User Mode and Kernel Mode - Windows drivers | Microsoft Learn · web-8df6e172954fb221 · 2026-12-28 · 64edb4fffaf3b4d5d01900beb7631024699065d6c873e2eabc767f3cf0c27d1f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "User Mode and Kernel Mode - Windows drivers | Microsoft Learn · web-8df6e172954fb221 · 2026-12-28 · 64edb4fffaf3b4d5d01900beb7631024699065d6c873e2eabc767f3cf0c27d1f",
+      "url": ""
+    },
+    {
+      "edition": "web-51daf22c62db9fad · 2026-12-28 · eccf0903a0c199842c4eef8da4abc8f989bb96b875c1dddb51438a5dfb6d16a9",
+      "id": "source-a314ec0f73f127a19fa56170",
+      "locator": "https://blog.talosintelligence.com/exploring-vulnerable-windows-drivers/",
+      "policy": {
+        "attribution": "Exploring vulnerable Windows drivers · web-51daf22c62db9fad · 2026-12-28 · eccf0903a0c199842c4eef8da4abc8f989bb96b875c1dddb51438a5dfb6d16a9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Exploring vulnerable Windows drivers · web-51daf22c62db9fad · 2026-12-28 · eccf0903a0c199842c4eef8da4abc8f989bb96b875c1dddb51438a5dfb6d16a9",
+      "url": ""
+    },
+    {
+      "edition": "web-f170beecfbda77d8 · 2026-12-28 · 5d730dc45f3848472be175e787747eebeb51531761e8eacff1843d207a0a9b3e",
+      "id": "source-951fb72f7008ba4ec1777025",
+      "locator": "https://web.cs.ucla.edu/classes/spring16/cs111/supp/driverclasses.html",
+      "policy": {
+        "attribution": "Device Drivers: Classes and Services · web-f170beecfbda77d8 · 2026-12-28 · 5d730dc45f3848472be175e787747eebeb51531761e8eacff1843d207a0a9b3e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Device Drivers: Classes and Services · web-f170beecfbda77d8 · 2026-12-28 · 5d730dc45f3848472be175e787747eebeb51531761e8eacff1843d207a0a9b3e",
+      "url": ""
+    },
+    {
+      "edition": "web-b8b149381214a84d · 2026-12-28 · f048583f341fcda0264ec0b41213a092204184acb8b59ee13691bccf12fe2fd0",
+      "id": "source-c517f63f87921eaab11002dc",
+      "locator": "https://en.wikipedia.org/wiki/DOS",
+      "policy": {
+        "attribution": "DOS - Wikipedia · web-b8b149381214a84d · 2026-12-28 · f048583f341fcda0264ec0b41213a092204184acb8b59ee13691bccf12fe2fd0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "DOS - Wikipedia · web-b8b149381214a84d · 2026-12-28 · f048583f341fcda0264ec0b41213a092204184acb8b59ee13691bccf12fe2fd0",
+      "url": ""
+    },
+    {
+      "edition": "web-b54c52efbe749294 · 2026-12-28 · a41f6f14e72cbce062a2e9b31afd072fc85c335d98a16e60e19b77fb364b71fc",
+      "id": "source-b8fbfb598594a452fcf419a6",
+      "locator": "https://docs.kernel.org/driver-api/driver-model/binding.html",
+      "policy": {
+        "attribution": "Driver Binding — The Linux Kernel documentation · web-b54c52efbe749294 · 2026-12-28 · a41f6f14e72cbce062a2e9b31afd072fc85c335d98a16e60e19b77fb364b71fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Driver Binding — The Linux Kernel documentation · web-b54c52efbe749294 · 2026-12-28 · a41f6f14e72cbce062a2e9b31afd072fc85c335d98a16e60e19b77fb364b71fc",
+      "url": ""
+    },
+    {
+      "edition": "web-308f03e0e117abab · 2026-12-28 · 82111d360748c85518684b5a58addaed924ad02b35dedb173a0e723cbc583799",
+      "id": "source-29e9cd36a9a934b45abced81",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1407.4346",
+      "policy": {
+        "attribution": "[1407.4346] Faults in Linux 2.6 · web-308f03e0e117abab · 2026-12-28 · 82111d360748c85518684b5a58addaed924ad02b35dedb173a0e723cbc583799",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1407.4346] Faults in Linux 2.6 · web-308f03e0e117abab · 2026-12-28 · 82111d360748c85518684b5a58addaed924ad02b35dedb173a0e723cbc583799",
+      "url": ""
+    },
+    {
+      "edition": "web-bc7f6a485ed6479b · 2026-12-28 · 904f2fb453e93d3edfebb1a990f13356fed8ec145471dca289dee3d3357b12a5",
+      "id": "source-a646efb67cb8bb743472f31f",
+      "locator": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules",
+      "policy": {
+        "attribution": "Microsoft recommended driver block rules | Microsoft Learn · web-bc7f6a485ed6479b · 2026-12-28 · 904f2fb453e93d3edfebb1a990f13356fed8ec145471dca289dee3d3357b12a5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Microsoft recommended driver block rules | Microsoft Learn · web-bc7f6a485ed6479b · 2026-12-28 · 904f2fb453e93d3edfebb1a990f13356fed8ec145471dca289dee3d3357b12a5",
+      "url": ""
+    }
+  ],
+  "title": "Pilote de périphérique",
+  "type": "Article"
+}
