@@ -38,9 +38,31 @@
         236,
         "article-fdb5115dc5e1aaed408b4882"
       ]
+    ],
+    "940575296ffb39d15fd55cf0e93e55000d47848d0961074100191356b8c7da3e": [
+      [
+        520,
+        537,
+        "article-a2c238e3ca62ce04e6c7f3ef"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "e0010a7b6382746f89865671d2a2b9da07c9a31e3b2cdaf24ad98d9b68c58a03": [
+      [
+        684,
+        691,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "940575296ffb39d15fd55cf0e93e55000d47848d0961074100191356b8c7da3e": [
+      [
+        270,
+        274,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ]
+  },
   "names": {
     "title": "Go (langage)",
     "proper": true,
