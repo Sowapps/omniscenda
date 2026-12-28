@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Démarche d’évaluation, en intelligence artificielle, qui mesure par des critères et des métriques si un système algorithmique traite équitablement les individus et les groupes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/evaluation",
+  "alias": "evaluation-de-l-equite-algorithmique",
+  "filename": "article-5f192a6725fa275df2e5acee.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "91b6ac565fd394b1c68220c0a28928c9583fcef7c23f7a8be1fff5e9e3712285",
+    "layout.json": "3cd90682f23e4c4ee25ef563569f99e300885783de1503ee862732d225e526d9",
+    "links.json": "3e5d0d001fa92a14e9c6fa3c0ecf9b176a8c229ae357f46fcacba8a896a21461",
+    "record.json": "32ad501f38be44d34c86462cd1a805a7cad0e02fc25b82ce07d2b8c6a2dd0f9d"
+  }
+}
