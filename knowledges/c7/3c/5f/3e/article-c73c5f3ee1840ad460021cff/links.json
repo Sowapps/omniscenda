@@ -1,0 +1,64 @@
+{
+  "texts": {
+    "200adadea1914ece3ae4bd02cce5b84e445fad737dafd54e66bfcfe85aeac361": [
+      [
+        322,
+        336,
+        "article-487d8733af44692245f15270"
+      ]
+    ],
+    "64094e740d14651b984c8e63cdb97d1db60e79a3b521995c30038808a94077cf": [
+      [
+        162,
+        170,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "e72f236a5359e9c09d03570df55d3dd9d03817148c3e89c6e12e7ca5f0b9cd99": [
+      [
+        236,
+        262,
+        "article-02fe48f55bdde519bd28d4ff"
+      ]
+    ],
+    "f6f9f2861518b56498a16b07ab9f54e80d42ae66e6fec2ff516fc3d06f4e3de3": [
+      [
+        919,
+        926,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ]
+  },
+  "refused": {
+    "200adadea1914ece3ae4bd02cce5b84e445fad737dafd54e66bfcfe85aeac361": [
+      [
+        442,
+        448,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        687,
+        695,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "11def97e5ea3dac25ce66e0755ea3296c8f07101d7b09ec953f097aa00ee09df": [
+      [
+        28,
+        34,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mycorhize",
+    "proper": false,
+    "forms": [
+      "Mycorhize",
+      "mycorhizes",
+      "Mycorhizes",
+      "Symbiose mycorhizienne",
+      "Association mycorhizienne"
+    ]
+  }
+}
