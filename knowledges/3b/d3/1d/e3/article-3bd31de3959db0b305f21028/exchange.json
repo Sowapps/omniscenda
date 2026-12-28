@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Technique informatique relevant de l'intelligence artificielle, qui convertit automatiquement des images de textes imprimés, dactylographiés ou manuscrits en texte numérique modifiable.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/usages",
+  "alias": "reconnaissance-optique-de-caracteres",
+  "filename": "article-3bd31de3959db0b305f21028.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "98d797598b038e4b5d2457254da32aae31a514f049ff2b857b395481a537af88",
+    "layout.json": "ddbe1685b2f3d5e38606cac1f689c21e9505744b4e4e10bb100e4a32fd0340ee",
+    "links.json": "738b78e8dc18e6fd7b852d831539814db474ac6e08188cdb83649853ca1ca47d",
+    "record.json": "a15c0a3cc4ec9e5b293a43d16b67b0f04d927b44cafeb7e9b87bfb6ed4d3c8bd"
+  }
+}

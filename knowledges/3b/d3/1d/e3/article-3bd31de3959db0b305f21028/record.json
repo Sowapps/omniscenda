@@ -1,0 +1,217 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3bd31de3959db0b305f21028",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La reconnaissance optique de caractères, souvent désignée par le sigle anglais OCR (optical character recognition), est la conversion automatique d'images de textes imprimés, dactylographiés ou manuscrits en texte codé, lisible par une machine. L'image peut être la numérisation d'une page, la photographie d'un document ou celle d'une scène contenant des mots, comme une enseigne. Une fois converti, le texte peut être modifié, recherché, stocké sous une forme plus compacte ou transmis à d'autres programmes. Ce domaine de recherche relève de la reconnaissance des formes, de l'intelligence artificielle et de la vision par ordinateur, c'est-à-dire de l'interprétation des images par des machines. Issu d'appareils conçus au début du XXe siècle pour la télégraphie et pour la lecture par les aveugles, il s'appuie désormais largement sur des réseaux de neurones entraînés à partir d'exemples. Ses résultats dépendent beaucoup du document et de la qualité de son image : un texte ainsi obtenu peut contenir des erreurs.",
+  "leadRefs": [
+    "source-12b4836b618a6c2ae153be50",
+    "source-9e1557e57492cce0ca616a9f",
+    "source-9b8af9668cc2f3dd80902a10",
+    "source-8c78b71c043b70a132ff1dfb",
+    "source-21e253a76a4d90d623ae838e"
+  ],
+  "policy": {
+    "attribution": "Reconnaissance optique de caractères",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l'image au texte exploitable",
+      "refs": [
+        "source-9e1557e57492cce0ca616a9f",
+        "source-12b4836b618a6c2ae153be50",
+        "source-8c78b71c043b70a132ff1dfb",
+        "source-9b8af9668cc2f3dd80902a10"
+      ],
+      "text": "Pour un ordinateur, une page numérisée n'est d'abord qu'un ensemble de pixels. Un système d'OCR doit donc accomplir deux grandes tâches : trouver où se situe le texte, puis déterminer ce qui y est écrit. La première, la détection, délimite des mots ou des lignes. La seconde, la reconnaissance proprement dite, transcrit le contenu de ces zones. Le logiciel traite souvent l'image au préalable afin d'augmenter les chances de réussite.\n\nLa Bibliothèque nationale de France (BnF) décrit un principe voisin pour ses collections. Les différentes zones de la page sont repérées, opération appelée segmentation, puis les caractères sont identifiés dans les zones de texte. Le logiciel les compare à des formes qu'il a mémorisées et s'aide des mots présents dans son dictionnaire.\n\nLe résultat ne se limite pas toujours à une suite de lettres. La BnF l'enregistre au format ALTO, qui conserve aussi les coordonnées des contenus dans l'image. Le texte peut ainsi être superposé à la page d'origine, et les mots recherchés par un lecteur y être surlignés. Certains systèmes restituent également une présentation proche de l'original, avec ses colonnes et ses images."
+    },
+    {
+      "heading": "Des gabarits aux réseaux de neurones",
+      "refs": [
+        "source-08e6d9b7dc4dbc790875df95",
+        "source-9913f213bee93508ff090cdf",
+        "source-9e1557e57492cce0ca616a9f"
+      ],
+      "text": "Une méthode ancienne, la comparaison à un gabarit, confronte l'image d'un signe à un modèle de lettre. L'ingénieur Thomas J. Hartley en a décrit une version électrique, mise au point chez l'entreprise américaine Philco à partir de 1960. Des résistances formaient le modèle pondéré d'une lettre ; si le courant total dépassait un seuil, la lettre était considérée comme reconnue.\n\nUne autre approche consiste à extraire des caractéristiques de l'image, puis à les classer, c'est-à-dire à attribuer le signe à une catégorie connue, telle qu'une lettre ou un chiffre. Le programme apprend ce classement sur des exemples déjà identifiés. Une revue de la littérature consacrée à l'écriture manuscrite, qui examine des travaux de 2000 à 2018, y recense notamment des modèles statistiques, des machines à vecteurs de support, une méthode de classement automatique, et des réseaux de neurones. Certains de ces réseaux extraient eux-mêmes les caractéristiques utiles.\n\nLes auteurs du modèle TrOCR, présenté en 2021 dans un article diffusé sur arXiv, décrivent l'étape suivante. Les systèmes antérieurs associaient d'ordinaire un réseau dit convolutif, pour analyser l'image, à un réseau dit récurrent, pour produire le texte caractère par caractère. Un modèle de langue s'y ajoutait souvent pour améliorer le résultat. TrOCR confie l'analyse de l'image et la production du texte à des Transformers, une autre famille de réseaux de neurones. Il se passe ainsi de réseau convolutif et n'a pas besoin d'un modèle de langue ajouté à part. L'image est découpée en petits carrés, puis le texte est généré par fragments de mots. Ses auteurs rapportent de meilleurs résultats que les méthodes de pointe de l'époque sur des textes imprimés, manuscrits et photographiés dans des scènes. Leur travail porte toutefois sur la reconnaissance seule et laisse de côté la détection du texte."
+    },
+    {
+      "heading": "Les premières machines à lire",
+      "refs": [
+        "source-12b4836b618a6c2ae153be50",
+        "source-56455865761a91c9b4c792d6",
+        "source-08e6d9b7dc4dbc790875df95",
+        "source-9913f213bee93508ff090cdf"
+      ],
+      "text": "Il est difficile de désigner un inventeur unique, car les appareils anciens ne remplissaient pas tous la même fonction. En 1915, Hyman Eli Goldberg obtint un brevet pour un dispositif qui lisait des caractères perforés ou tracés à l'encre conductrice et les convertissait en code télégraphique. À la même époque, Edmund Fournier d'Albe mit au point l'optophone. Déplacé sur une page imprimée, cet appareil émettait des sons correspondant aux lettres : il ne produisait pas de texte modifiable, mais une lecture par l'oreille.\n\nL'usage commercial apparut après la Seconde Guerre mondiale. Selon un article du magazine Vice, la première machine d'OCR installée dans une entreprise le fut en 1954, chez l'éditeur américain Reader's Digest. Elle ne servait pas à numériser des livres : elle transférait sur cartes perforées des données de vente liées aux abonnés.\n\nLe courrier offrit un autre terrain d'application. D'après le témoignage de Thomas J. Hartley, publié par l'association d'ingénieurs IEEE, Philco livra 30 lecteurs aux services postaux des États-Unis. Ces machines lisaient la ville et l'État sur des enveloppes imprimées à la machine, puis transmettaient la destination à une trieuse. L'auteur ayant participé au projet, son récit est direct, mais il ne précise pas l'année de la mise en service.\n\nLa lecture de l'écriture à la main fut d'abord plus restreinte. La revue de la littérature déjà évoquée présente l'IBM 1287, montré à New York en 1965, comme le premier lecteur optique capable de reconnaître des chiffres manuscrits."
+    },
+    {
+      "heading": "Des polices spéciales à la lecture multipolice",
+      "refs": [
+        "source-12b4836b618a6c2ae153be50",
+        "source-56455865761a91c9b4c792d6"
+      ],
+      "text": "Les premiers systèmes devaient être entraînés avec l'image de chaque caractère et ne traitaient qu'une police à la fois. Une solution fut d'adapter l'écriture à la machine. Créée en 1966, la police OCR-A emploie des traits d'épaisseur uniforme et accentue les différences entre des signes proches, comme la lettre O et le zéro. Elle restait lisible pour les humains, mais son dessin très stylisé ne plaisait pas à tous. Une association européenne de constructeurs d'ordinateurs confia donc au typographe Adrian Frutiger une police plus proche des caractères habituels, OCR-B.\n\nL'autre voie consistait à rendre la machine moins exigeante. L'OCR dite « omnifont », ou multipolice, vise à reconnaître un texte imprimé dans pratiquement n'importe quelle police. L'Américain Ray Kurzweil, qui fonda son entreprise en 1974, est souvent présenté comme son inventeur. L'article de Wikipédia en anglais consacré à l'OCR conteste cette attribution : selon lui, d'autres sociétés, dont CompuScan, utilisaient ce type de technique à la fin des années 1960 et dans les années 1970. Cette seule source ne suffit pas à établir qui en fut le premier inventeur.\n\nKurzweil l'appliqua à une machine destinée aux aveugles, dévoilée le 13 janvier 1976. Elle associait un numériseur à plat et un synthétiseur vocal pour lire les pages à voix haute. Son entreprise commercialisa ensuite, en 1978, un programme d'OCR, dont l'un des premiers clients, LexisNexis, se servit pour alimenter ses bases de documents juridiques et d'actualité."
+    },
+    {
+      "heading": "Le cas de l'écriture manuscrite",
+      "refs": [
+        "source-9b8af9668cc2f3dd80902a10",
+        "source-9913f213bee93508ff090cdf"
+      ],
+      "text": "Dans un texte imprimé, les caractères sont généralement séparés et leurs formes se répètent. Dans un manuscrit, les lettres sont souvent liées et chaque personne a sa propre écriture. La reconnaissance des manuscrits est donc parfois distinguée de l'OCR sous le sigle HTR (handwritten text recognition), tandis que d'autres auteurs la considèrent comme une branche de l'OCR.\n\nLes spécialistes séparent aussi deux situations. La reconnaissance « hors ligne » part de l'image d'un texte déjà écrit. La reconnaissance « en ligne » exploite le mouvement de la pointe d'un stylet pendant l'écriture. Elle dispose ainsi d'informations, comme la vitesse et la position, qui manquent dans une simple image numérisée.\n\nPour les fonds patrimoniaux, la BnF explique que l'on entraîne des modèles sur des écritures similaires ou, mieux, sur celle de la même personne. Des transcriptions établies et vérifiées par des humains, appelées « vérités terrain », permettent ensuite de mesurer les résultats. Dans une page qui annonce des formations pour 2025, l'établissement estime qu'un modèle généraliste donne autour de 50 % de fidélité au mot, avant d'être entraîné sur le corpus étudié. Les projets accueillis concernent des écritures latines, mais aussi chinoises, arméniennes ou syriaques.\n\nDes taux bien plus élevés existent pour des tâches plus étroites. La revue de la littérature sur l'OCR manuscrite cite ainsi une étude de 2018 qui atteint 98,86 % d'exactitude sur des caractères arabes. Il s'agit de reconnaître des caractères, et non de transcrire des pages entières : ce chiffre ne se compare donc pas à celui de la BnF."
+    },
+    {
+      "heading": "Mesurer la qualité et comprendre les erreurs",
+      "refs": [
+        "source-9b8af9668cc2f3dd80902a10",
+        "source-8c78b71c043b70a132ff1dfb",
+        "source-9e1557e57492cce0ca616a9f",
+        "source-21e253a76a4d90d623ae838e"
+      ],
+      "text": "La qualité se mesure couramment par le taux d'erreur sur les caractères ou sur les mots, en comparant la transcription automatique à une version de référence. Le logiciel peut aussi estimer lui-même sa fiabilité. À la BnF, il attribue à chaque mot une valeur de 0 à 10, qui sert à calculer un taux de qualité. Un contrôle manuel, mené sur un échantillon de mots, vérifie ensuite ce taux.\n\nPour une partie de ses documents numérisés, la BnF exige un taux supérieur à 99,9 %. Ce seuil ne décrit pas la performance du logiciel seul : le prestataire doit l'atteindre par tous les moyens de correction nécessaires, y compris manuels.\n\nLes imprimés anciens sont plus difficiles à lire que les documents modernes. Au XVIIIe siècle, l'orthographe n'était pas fixée, certaines lettres avaient des formes aujourd'hui disparues et l'encre ou le papier ont pu se dégrader. Une étude diffusée sur arXiv, postérieure à l'article de 2021 qui présentait TrOCR, a comparé ce modèle à Qwen, un modèle généraliste qui traite à la fois les images et le langage. L'essai portait sur des lignes de textes anglais du XVIIIe siècle. Qwen commettait moins d'erreurs, mais pouvait normaliser l'orthographe sans le signaler. TrOCR respectait mieux les graphies d'origine, mais ses erreurs avaient davantage tendance à s'enchaîner.\n\nDeux taux d'erreur semblables peuvent donc cacher des défauts différents. Une faute visible se repère assez facilement ; un mot plausible mais modifié risque de passer inaperçu et de fausser une recherche ou une interprétation historique. Cette comparaison ne porte que sur deux modèles et sur des lignes déjà découpées. Elle ne permet pas de classer tous les systèmes d'OCR."
+    },
+    {
+      "heading": "Des usages administratifs, culturels et quotidiens",
+      "refs": [
+        "source-12b4836b618a6c2ae153be50",
+        "source-8c78b71c043b70a132ff1dfb",
+        "source-21e253a76a4d90d623ae838e"
+      ],
+      "text": "L'OCR sert d'abord à éviter de ressaisir des informations déjà écrites. Elle s'applique par exemple aux passeports, aux factures, aux relevés bancaires, aux reçus, aux cartes de visite et au courrier. Des logiciels ont été spécialisés pour certains de ces documents.\n\nDans les bibliothèques, elle rend possible la recherche d'un mot à l'intérieur de documents conservés sous forme d'images. La BnF souligne que cette conversion évite une retranscription manuelle beaucoup plus chère. La machine ne remplace pas pour autant toute intervention humaine : la Bibliothèque nationale de Finlande a, par exemple, créé une interface qui permet aux internautes de corriger des textes issus de l'OCR.\n\nLe texte reconnu peut enfin alimenter d'autres outils, comme la traduction automatique, la synthèse vocale ou l'analyse de grands ensembles de textes. Dans les années 2000, l'OCR est devenue accessible par des services en ligne et des applications mobiles. Un téléphone peut ainsi photographier un panneau en langue étrangère et en afficher la traduction. Dans une telle chaîne, une erreur de lecture peut se répercuter sur les traitements suivants."
+    }
+  ],
+  "slug": "article-3bd31de3959db0b305f21028",
+  "sources": [
+    {
+      "edition": "web-ee1261ea5bfe9a80 · 2026-12-28 · 6325a722b5703949eee63d9d0a413588cb20837d799ddbd731452e8d904cbeda",
+      "id": "source-12b4836b618a6c2ae153be50",
+      "locator": "https://en.wikipedia.org/wiki/Optical_character_recognition",
+      "policy": {
+        "attribution": "Optical character recognition - Wikipedia · web-ee1261ea5bfe9a80 · 2026-12-28 · 6325a722b5703949eee63d9d0a413588cb20837d799ddbd731452e8d904cbeda",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Optical character recognition - Wikipedia · web-ee1261ea5bfe9a80 · 2026-12-28 · 6325a722b5703949eee63d9d0a413588cb20837d799ddbd731452e8d904cbeda",
+      "url": ""
+    },
+    {
+      "edition": "web-25b5f23562fa1c8f · 2026-12-28 · 0bb8240972a4cab32311cd13544d6504087bd4b3f8ac147a954ecd688650edb9",
+      "id": "source-9e1557e57492cce0ca616a9f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2109.10282",
+      "policy": {
+        "attribution": "[2109.10282] TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models · web-25b5f23562fa1c8f · 2026-12-28 · 0bb8240972a4cab32311cd13544d6504087bd4b3f8ac147a954ecd688650edb9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2109.10282] TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models · web-25b5f23562fa1c8f · 2026-12-28 · 0bb8240972a4cab32311cd13544d6504087bd4b3f8ac147a954ecd688650edb9",
+      "url": ""
+    },
+    {
+      "edition": "web-986a52509958da66 · 2026-12-28 · f740cb8a0dbe48413c848ab1679775efabf51185ad02671ff5cac3ef1a90d5fb",
+      "id": "source-9b8af9668cc2f3dd80902a10",
+      "locator": "https://www.bnf.fr/fr/intelligence-artificielle-et-collections-de-la-bnf-lexemple-de-lhtr-handwritten-text-recognition",
+      "policy": {
+        "attribution": "Intelligence artificielle et collections de la BnF : l’exemple de l’HTR (Handwritten Text Recognition) | BnF - Site institutionnel · web-986a52509958da66 · 2026-12-28 · f740cb8a0dbe48413c848ab1679775efabf51185ad02671ff5cac3ef1a90d5fb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Intelligence artificielle et collections de la BnF : l’exemple de l’HTR (Handwritten Text Recognition) | BnF - Site institutionnel · web-986a52509958da66 · 2026-12-28 · f740cb8a0dbe48413c848ab1679775efabf51185ad02671ff5cac3ef1a90d5fb",
+      "url": ""
+    },
+    {
+      "edition": "web-d4697e14dca359e8 · 2026-12-28 · c9294129145810ff905ee3a45689f665a3c2efb883f9e4a43c416ded072259b4",
+      "id": "source-8c78b71c043b70a132ff1dfb",
+      "locator": "https://www.bnf.fr/fr/techniques-et-formats-de-conversion-en-mode-texte",
+      "policy": {
+        "attribution": "Techniques et formats de conversion en mode texte | BnF - Site institutionnel · web-d4697e14dca359e8 · 2026-12-28 · c9294129145810ff905ee3a45689f665a3c2efb883f9e4a43c416ded072259b4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Techniques et formats de conversion en mode texte | BnF - Site institutionnel · web-d4697e14dca359e8 · 2026-12-28 · c9294129145810ff905ee3a45689f665a3c2efb883f9e4a43c416ded072259b4",
+      "url": ""
+    },
+    {
+      "edition": "web-1ed6a29cb079d4c5 · 2026-12-28 · 4d616c82e6ed79d5f6b9f03931cf23bf8d288b87e47402705ddd6712e4e5fee9",
+      "id": "source-21e253a76a4d90d623ae838e",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2602.14524",
+      "policy": {
+        "attribution": "[2602.14524] Error Patterns in Historical OCR: A Comparative Analysis of TrOCR and a Vision–Language Model · web-1ed6a29cb079d4c5 · 2026-12-28 · 4d616c82e6ed79d5f6b9f03931cf23bf8d288b87e47402705ddd6712e4e5fee9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2602.14524] Error Patterns in Historical OCR: A Comparative Analysis of TrOCR and a Vision–Language Model · web-1ed6a29cb079d4c5 · 2026-12-28 · 4d616c82e6ed79d5f6b9f03931cf23bf8d288b87e47402705ddd6712e4e5fee9",
+      "url": ""
+    },
+    {
+      "edition": "web-3a579f16fe64a02e · 2026-12-28 · a292017324a511b6d85b67580bd506e86243e97b46e60f07c371e2c673aeaff2",
+      "id": "source-08e6d9b7dc4dbc790875df95",
+      "locator": "https://life.ieee.org/2026/06/tales-from-the-vault-p-picker-led-to-postal-ocr-system/",
+      "policy": {
+        "attribution": "Tales from the Vault: “P” Picker Led to Postal OCR System | IEEE Life Members · web-3a579f16fe64a02e · 2026-12-28 · a292017324a511b6d85b67580bd506e86243e97b46e60f07c371e2c673aeaff2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tales from the Vault: “P” Picker Led to Postal OCR System | IEEE Life Members · web-3a579f16fe64a02e · 2026-12-28 · a292017324a511b6d85b67580bd506e86243e97b46e60f07c371e2c673aeaff2",
+      "url": ""
+    },
+    {
+      "edition": "web-28d65c1a17bab89e · 2026-12-28 · 0f137e6d2212cd78fdf617277157fee932f0c1de8110f1741d9627c8b3ca5581",
+      "id": "source-9913f213bee93508ff090cdf",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2001.00139",
+      "policy": {
+        "attribution": "[2001.00139] Handwritten Optical Character Recognition (OCR): A Comprehensive Systematic Literature Review (SLR) · web-28d65c1a17bab89e · 2026-12-28 · 0f137e6d2212cd78fdf617277157fee932f0c1de8110f1741d9627c8b3ca5581",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2001.00139] Handwritten Optical Character Recognition (OCR): A Comprehensive Systematic Literature Review (SLR) · web-28d65c1a17bab89e · 2026-12-28 · 0f137e6d2212cd78fdf617277157fee932f0c1de8110f1741d9627c8b3ca5581",
+      "url": ""
+    },
+    {
+      "edition": "web-c714da7ffccf7334 · 2026-12-28 · 44e8e9a317e5696a3d3da6da22f46f6894dda4dbc0e2bf0b3f565f1e41a09a00",
+      "id": "source-56455865761a91c9b4c792d6",
+      "locator": "https://www.vice.com/en/article/how-computers-learned-to-read/",
+      "policy": {
+        "attribution": "How Computers Learned to Read · web-c714da7ffccf7334 · 2026-12-28 · 44e8e9a317e5696a3d3da6da22f46f6894dda4dbc0e2bf0b3f565f1e41a09a00",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How Computers Learned to Read · web-c714da7ffccf7334 · 2026-12-28 · 44e8e9a317e5696a3d3da6da22f46f6894dda4dbc0e2bf0b3f565f1e41a09a00",
+      "url": ""
+    }
+  ],
+  "title": "Reconnaissance optique de caractères",
+  "type": "Article"
+}
