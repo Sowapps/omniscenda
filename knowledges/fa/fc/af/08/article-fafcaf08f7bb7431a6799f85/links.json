@@ -1,9 +1,41 @@
 {
-  "texts": {},
+  "texts": {
+    "35e1390233996c67436c17a04fb5032b671a68b86c128924126eecbb08f1d9a1": [
+      [
+        389,
+        424,
+        "article-4a941c9b2a13b70fcfba5089"
+      ]
+    ],
+    "8b3ab24ae1edd5a4e781f2f8d6a988cc8df1fa84390955daae0755c2e256e9aa": [
+      [
+        154,
+        159,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "56d4afa616c2eb18cab41dbba3880eed10ab0710d0c44631bdac0ef1196dbc29": [
+      [
+        2,
+        36,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "a524ebf9bad791f9776bb861fd2d3c9b27cf39df52ebe45f805f9838dcfdff09": [
+      [
+        329,
+        338,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Rein humain",
+    "proper": false,
     "forms": [
+      "Rein humain",
+      "reins humains",
       "rein de l'homme",
       "rein chez l'homme"
     ]
