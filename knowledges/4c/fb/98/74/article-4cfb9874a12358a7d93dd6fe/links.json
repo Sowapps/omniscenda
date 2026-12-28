@@ -1,10 +1,51 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "09182911212dda44282a53ff7621ccccf56ac6cbe5e595517541483a843b990b": [
+      [
+        328,
+        337,
+        "article-831767b98b5315476f265197"
+      ]
+    ],
+    "a803a87351448e097eb09b897b35330b431d68a2fb1ab049eb82cdbfc8c22b9b": [
+      [
+        1029,
+        1035,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ],
+      [
+        1039,
+        1045,
+        "article-813b424bd0ff951bab69cd84"
+      ]
+    ]
+  },
+  "refused": {
+    "39272fede9faca4c932c0456a4df734012fa7dfb7caa321a3e1b558715a28c07": [
+      [
+        199,
+        208,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        606,
+        613,
+        "article-ce5f05226b39a08e10833910"
+      ],
+      [
+        1078,
+        1087,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Restauration rapide",
+    "proper": false,
     "forms": [
+      "Restauration rapide",
       "fast-food",
+      "restauration rapide",
       "restauration à service rapide"
     ]
   }
