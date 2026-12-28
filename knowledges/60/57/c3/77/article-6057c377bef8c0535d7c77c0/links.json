@@ -1,9 +1,38 @@
 {
-  "texts": {},
+  "texts": {
+    "96d68452afba1b4cbded6520f0d65c28817ac15b65856009266ea6b2ffd11ee1": [
+      [
+        727,
+        771,
+        "article-67aaab8d82524b0c04d5b427"
+      ]
+    ],
+    "f82438b3862530a373e006747eb93e5b7672934d610570cd54c0465801d38b22": [
+      [
+        493,
+        496,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ],
+    "a342a619625e0fc289bf89b7ed229f49b9a6c4c25693cb47cddd9a641880f9de": [
+      [
+        246,
+        254,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        977,
+        1002,
+        "article-98cade58155cd017710310bf"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "OASIS (organisation)",
+    "proper": true,
     "forms": [
+      "OASIS",
       "Organization for the Advancement of Structured Information Standards",
       "OASIS Open",
       "SGML Open"
