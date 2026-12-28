@@ -1,9 +1,52 @@
 {
-  "texts": {},
+  "texts": {
+    "f612756ca6c40c325e583cf2e176fc67b46b279441bdc8961fc18f0300e29e2c": [
+      [
+        79,
+        87,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "f361150efedf1dcdf6b08e7d1c667a6c8542c3548487a76bb867c05360780856": [
+      [
+        1215,
+        1249,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        1505,
+        1508,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "bbb2dd1f4d6a809f9516e59b996fdcccc502ed4f7094c9b75d9ff7dc03c72d19": [
+      [
+        172,
+        182,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "58bba2e5230534c2e1f4792ff08c90d380cfe7fe8afff548cef84ebec6280c41": [
+      [
+        1629,
+        1635,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "17ef941ac2fcffec79a2c66acf814614483d1fafe23a4d1814d0df74ece8d8d1": [
+      [
+        413,
+        418,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Peau humaine",
+    "proper": false,
     "forms": [
+      "Peau humaine",
       "peau de l'être humain",
       "peau de l'homme"
     ]
