@@ -1,15 +1,27 @@
 {
-  "texts": {},
+  "texts": {
+    "758efe0952a805e1f83972acb22d990b37897fb4a9dd67417311b7a79ff0af58": [
+      [
+        130,
+        155,
+        "article-f4895000f177729e710b434f"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Réseau antagoniste génératif",
+    "proper": false,
     "forms": [
+      "Réseau antagoniste génératif",
+      "réseaux antagonistes génératifs",
       "GAN",
       "generative adversarial network",
+      "generative adversarial networks",
       "réseau génératif antagoniste",
+      "réseaux génératifs antagonistes",
       "réseau adverse génératif",
-      "réseau génératif adverse",
-      "réseaux antagonistes génératifs"
+      "réseau génératif adverse"
     ]
   }
 }
