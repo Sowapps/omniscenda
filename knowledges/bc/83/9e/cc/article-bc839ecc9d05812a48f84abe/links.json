@@ -1,6 +1,58 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e0cdd4df523505e5c6f5530b6f4035f953894058ba18368713002d9b19ce79a9": [
+      [
+        46,
+        71,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        438,
+        463,
+        "article-f4895000f177729e710b434f"
+      ]
+    ],
+    "80c51311b7fcb65a1d4a07ad6e2232ea6f172e13d13534784eda234e595f63fb": [
+      [
+        1634,
+        1645,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        1816,
+        1848,
+        "article-b832be404c0ea9c430efb74f"
+      ]
+    ],
+    "663310b556b668cb0a4cdd9aaaada5eda333c854ef6e1292d7a1c1e05590e249": [
+      [
+        235,
+        259,
+        "article-ecd59cc71faaf85b577adf51"
+      ],
+      [
+        611,
+        642,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ]
+  },
+  "refused": {
+    "663310b556b668cb0a4cdd9aaaada5eda333c854ef6e1292d7a1c1e05590e249": [
+      [
+        1332,
+        1343,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "c8839a29506c6ccfdd3ed6131ed1bb6290228a338cfd5b2c57d7b48197de3893": [
+      [
+        1305,
+        1316,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
   "names": {
     "title": "Vision par ordinateur",
     "proper": false,
