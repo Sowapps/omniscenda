@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le disque SSD est un support de stockage informatique qui conserve les données sur de la mémoire flash, sans pièce mécanique mobile.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/materiel",
+  "alias": "disque-ssd",
+  "filename": "article-b214d822e3a741879ad689ae.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6f0538998cb1f784b3e7d481433bc1bb24d1f71bd8cfd3020e44216500811f10",
+    "layout.json": "d139f5854e6e1f794691f41112213aecc7f52ff9396adaeae19edbb7b6c1de80",
+    "links.json": "9ec00024326e7f3b3479471c52331edbeb1db418d8ea2a8cf8fe1a178e66a22b",
+    "record.json": "5361ba3070b7e72dcd0599444982ff117a4a6b9653dfe58613a28c4235062d68"
+  }
+}
