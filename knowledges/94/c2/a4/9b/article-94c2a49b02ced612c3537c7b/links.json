@@ -1,0 +1,46 @@
+{
+  "texts": {
+    "90513037809c73e51d43cad07b728bade23c596d61107cdec9677b7d6f5d77dd": [
+      [
+        331,
+        365,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "475aa1a1eddfb3aacae512e424b26a7ed22011302438a1290bcca2863bf42593": [
+      [
+        695,
+        701,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        820,
+        827,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        941,
+        951,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "475aa1a1eddfb3aacae512e424b26a7ed22011302438a1290bcca2863bf42593": [
+      [
+        192,
+        199,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Activité physique",
+    "proper": false,
+    "forms": [
+      "Activité physique",
+      "activités physiques",
+      "activité corporelle"
+    ]
+  }
+}
