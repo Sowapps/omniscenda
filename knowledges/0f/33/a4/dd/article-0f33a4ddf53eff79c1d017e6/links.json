@@ -1,9 +1,61 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "7ab23225acaa17e24b486de700bd23b30bf1707481af3946d8ce24f7fcaf929a": [
+      [
+        9,
+        13,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ],
+    "1c8d645e516787f05ce01699488b2f4e8de6389b8a69bf84c99997c43ac78ce5": [
+      [
+        918,
+        921,
+        "article-98cade58155cd017710310bf"
+      ]
+    ],
+    "5b24e686774cf597977577e81a700de3b034fbcd98a8458dadacc801fef54e5d": [
+      [
+        185,
+        188,
+        "article-77f356d21011ed66427eda33"
+      ]
+    ]
+  },
+  "refused": {
+    "1c8d645e516787f05ce01699488b2f4e8de6389b8a69bf84c99997c43ac78ce5": [
+      [
+        1026,
+        1034,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "2d2bdd5e9ec020d2fccd3f58b6ec746a1496c7e0e9b1a693b470510e74cb35d0": [
+      [
+        164,
+        172,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        696,
+        699,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        755,
+        759,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
   "names": {
     "title": "Conception web adaptative",
+    "proper": false,
     "forms": [
+      "Conception web adaptative",
+      "Responsive web design",
+      "Site web adaptatif",
+      "Sites web adaptatifs",
       "responsive web design",
       "RWD",
       "responsive design",
