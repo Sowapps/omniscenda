@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Système normalisé d’identification pérenne de ressources numériques, surtout les articles scientifiques et jeux de données, utilisé dans l’édition et la documentation en ligne.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/recherche",
+  "alias": "identifiant-numerique-d-objet",
+  "filename": "article-d265fc45d902c864c59a0ce3.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2375b2dc9f3265536452bf2771aa8feb33826d5cece390b52ef78698465d5e89",
+    "layout.json": "995537aeea8917a9a50cbfe912f682e03a460d8c8ceab92891435b4d8b2d16c8",
+    "links.json": "d90d60e82067ce8f6bfb550421d9fe4ca0de1dd3b3368841a7996a29a9c05ac1",
+    "record.json": "19db92da151d27061d382d4d9860fe0bb938657bd4974352c98ab87122cc9d5a"
+  }
+}

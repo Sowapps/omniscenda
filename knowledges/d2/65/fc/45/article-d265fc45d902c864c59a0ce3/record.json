@@ -1,0 +1,231 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d265fc45d902c864c59a0ce3",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’identifiant numérique d’objet, plus connu sous son sigle anglais DOI (digital object identifier), est un code unique et durable attribué à un objet pour le désigner et le retrouver sur Internet. Il sert surtout à identifier des articles scientifiques, des livres et des jeux de données. Contrairement à une adresse web, il ne dit pas où se trouve l’objet : il le nomme, et un service informatique associe ce nom à des informations à jour, dont l’adresse où consulter l’objet ou sa description. Si le document change de site, son DOI reste le même ; le lien ne mène toutefois au nouvel emplacement que si l’organisme responsable a signalé la nouvelle adresse. Le système est décrit par la norme internationale ISO 26324 et géré par une organisation à but non lucratif, la Fondation internationale DOI.",
+  "leadRefs": [
+    "source-cb95cc16389812305cef30cd",
+    "source-cbb56116692f9c5eed01c28a",
+    "source-d5ee30fd1b8932de33cdd079",
+    "source-878b9a59628f2ddc3d88c0e8"
+  ],
+  "policy": {
+    "attribution": "Identifiant numérique d’objet",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce que désigne un DOI",
+      "refs": [
+        "source-cb95cc16389812305cef30cd",
+        "source-2df1bdf998a6380761696705"
+      ],
+      "text": "Le nom prête à confusion. Selon le manuel de la Fondation internationale DOI, il faut comprendre « identifiant numérique d’un objet », et non « identifiant d’un objet numérique ». L’adjectif qualifie donc le code, pas la chose identifiée. Un DOI peut désigner un fichier, mais aussi un objet matériel ou une abstraction, comme une œuvre textuelle considérée indépendamment de ses exemplaires.\n\nLe code est accompagné de métadonnées, c’est-à-dire d’informations descriptives déclarées par celui qui l’enregistre, appelé le déposant. Ce sont elles, et non la suite de caractères, qui permettent de savoir avec certitude ce qui est identifié. Le DOI peut aussi coexister avec d’autres systèmes, tels que l’ISBN des livres ou l’ISSN des revues : ces numéros peuvent figurer dans les métadonnées ou être repris dans le code lui-même."
+    },
+    {
+      "heading": "La composition du code",
+      "refs": [
+        "source-2df1bdf998a6380761696705",
+        "source-cb95cc16389812305cef30cd"
+      ],
+      "text": "Un DOI comprend deux parties séparées par une barre oblique. Dans l’exemple 10.123/456, donné par le manuel de la Fondation, le préfixe est 10.123 et le suffixe 456. Le manuel précise que les préfixes commençant par « 10. » sont réservés aux DOI au sein d’un système d’identification plus large. Les caractères qui suivent le point correspondent au déposant, par exemple un éditeur.\n\nLe déposant choisit librement le suffixe, dont la longueur n’est pas fixée. Il peut utiliser un numéro d’ordre ou y intégrer un identifiant existant. Sa seule obligation d’unicité est de ne pas employer deux fois le même suffixe avec un même préfixe. Chacun peut ainsi créer ses codes sans consulter les autres et sans risque de doublon.\n\nIl ne faut pourtant rien déduire de cette suite de caractères. Le préfixe ne prouve pas, en particulier, qui détient les droits sur une œuvre ni qui la gère actuellement : si elle change de propriétaire, son DOI demeure. Les majuscules et les minuscules ne sont pas distinguées ; la norme américaine a été révisée en ce sens en 2005."
+    },
+    {
+      "heading": "Du code à la page web",
+      "refs": [
+        "source-7b86ed4a6210e5751f743dbe",
+        "source-2df1bdf998a6380761696705",
+        "source-cb95cc16389812305cef30cd",
+        "source-d5ee30fd1b8932de33cdd079",
+        "source-878b9a59628f2ddc3d88c0e8"
+      ],
+      "text": "Passer du DOI à l’information correspondante s’appelle la « résolution ». L’opération repose sur le Handle System, un service général de noms pour Internet que le système DOI complète par ses propres règles. Pour l’utilisateur, il suffit de placer l’adresse du serveur public doi.org devant le code afin d’obtenir un lien cliquable. L’ancienne forme, qui commençait par dx.doi.org, reste acceptée selon le manuel, mais n’est plus recommandée.\n\nLe serveur retrouve alors les données associées au code : une adresse web, par exemple, mais aussi d’autres identifiants ou des métadonnées. La page atteinte n’est pas toujours le document complet : Crossref, grand organisme d’enregistrement du monde savant, indique que la ressource est souvent, mais pas toujours, une copie de l’œuvre.\n\nLa consultation d’un DOI existant est gratuite. L’enregistrement d’un nouveau code peut en revanche être payant, selon les services et le modèle économique de l’organisme choisi."
+    },
+    {
+      "heading": "De l’édition à la norme internationale",
+      "refs": [
+        "source-cb95cc16389812305cef30cd",
+        "source-d3c87047dec9989c41205231"
+      ],
+      "text": "Le DOI est né d’une initiative commune de trois associations professionnelles de l’édition : l’Union internationale des éditeurs, l’Association internationale des éditeurs scientifiques, techniques et médicaux et l’Association des éditeurs américains. Il a été annoncé à la Foire du livre de Francfort en 1997. Le manuel situe la création de la Fondation la même année, mais un texte repris de la norme date de 1998 le lancement du système par celle-ci.\n\nUn projet pilote mené en 1999, DOI-X, a préparé la naissance de Crossref, enregistrée dans l’État de New York le 19 janvier 2000. Cette association d’éditeurs devait relier entre elles les références des articles de revues. Elle prévoyait au départ 60 éditeurs participants et 3 millions de DOI ; fin 2003, elle comptait 300 membres et 12 millions de DOI.\n\nLa syntaxe du code est devenue une norme américaine en 2000. L’Organisation internationale de normalisation a ensuite approuvé la norme ISO 26324 en novembre 2010 et l’a publiée en mai 2012. Celle-ci fixe la forme des codes, leur description, leur résolution et les principes de leur enregistrement, sans imposer de technologie particulière."
+    },
+    {
+      "heading": "Les agences et leurs domaines",
+      "refs": [
+        "source-cb95cc16389812305cef30cd",
+        "source-878b9a59628f2ddc3d88c0e8",
+        "source-d5ee30fd1b8932de33cdd079"
+      ],
+      "text": "On ne crée pas un DOI valable en imitant simplement sa forme : il faut l’enregistrer auprès d’un organisme habilité, appelé agence d’enregistrement. Chaque agence adopte des règles adaptées à son public, dans le cadre commun fixé par la Fondation.\n\nCrossref occupe la première place dans la recherche. La page que la Fondation consacre aux agences lui attribue plus de 90 % de l’utilisation des DOI. Crossref déclare, dans son bilan de 2026, plus de 26 500 organisations membres dans 172 pays et 190 millions de notices de métadonnées. Ces données ne concernent que Crossref et ne permettent pas de connaître le nombre total de DOI, toutes agences confondues.\n\nDataCite, organisation mondiale à but non lucratif, fournit des DOI pour les données de recherche et les autres productions scientifiques. D’autres agences ont une vocation nationale ou régionale, notamment en Chine, au Japon et en Corée, tandis que l’Office des publications de l’Union européenne sert les institutions européennes. Le système déborde aussi le monde savant : l’agence EIDR identifie des films, des émissions et d’autres contenus audiovisuels."
+    },
+    {
+      "heading": "Les usages dans la recherche",
+      "refs": [
+        "source-cbb56116692f9c5eed01c28a",
+        "source-d3c87047dec9989c41205231",
+        "source-163098b3ae0204345985bd0a"
+      ],
+      "text": "Dans une bibliographie, le DOI donne au lecteur un lien destiné à survivre aux réorganisations des sites. Les auteurs d’une étude diffusée sur arXiv, un site de prépublications scientifiques, le décrivent comme la norme de fait pour citer les ressources savantes. Ils rappellent toutefois que des chercheurs ne l’emploient pas toujours lorsqu’ils le devraient. L’outil sert aussi aux machines, qui suivent les liens et échangent les métadonnées : Crossref faisait état, en janvier 2020, de plus de 400 millions de résolutions par mois, contre environ 470 millions pour toute l’année 2010.\n\nPour les jeux de données, l’usage est moins uniforme. Une étude publiée en 2024 dans PLOS ONE a examiné 2166 liens vers des données partagées par les chercheurs d’une seule université, Caltech, aux États-Unis. Environ deux tiers étaient de simples adresses web et un tiers des DOI. L’étude recommande de citer le DOI de la notice d’un dépôt, c’est-à-dire d’un site d’archivage de données, plutôt qu’un lien direct vers un fichier. Elle conseille aussi de viser le jeu précis utilisé, et non une base entière."
+    },
+    {
+      "heading": "Une pérennité sous conditions",
+      "refs": [
+        "source-7b86ed4a6210e5751f743dbe",
+        "source-f862e5635ba469ec3c79dbf3",
+        "source-cbb56116692f9c5eed01c28a",
+        "source-163098b3ae0204345985bd0a",
+        "source-d5ee30fd1b8932de33cdd079"
+      ],
+      "text": "La permanence du code ne garantit pas celle du contenu. La Fondation elle-même souligne que la persistance dépend des organisations et non de la technique : quelqu’un doit tenir à jour le lien entre le DOI et l’emplacement de l’objet.\n\nLes mesures disponibles sont plutôt favorables, mais partielles. Dans l’étude de 2024 sur Caltech, 1,7 % des DOI ne donnaient plus accès aux données, contre 5,9 % des adresses web ordinaires. Ce résultat concerne une seule université et ne prouve pas que le DOI explique à lui seul l’écart.\n\nCrossref a testé de son côté un échantillon de 5000 DOI. Un programme simple n’a obtenu une page correctement chargée que dans 66,02 % des cas, ce que l’organisme attribue notamment au blocage des robots par des éditeurs. Une autre mesure du même billet atteint 97,04 %, soit près de 3 échecs pour 100 DOI. Une page qui se charge peut néanmoins afficher autre chose que l’objet attendu, par exemple si le nom de domaine a été racheté.\n\nL’étude diffusée sur arXiv, antérieure à celle sur Caltech, est plus critique. Ses auteurs ont constaté que les réponses des éditeurs variaient selon la méthode de connexion et le réseau utilisé. Plus de la moitié des requêtes échouaient depuis un réseau extérieur, contre environ un tiers depuis celui d’une institution. Ils y voient une raison de douter de la persistance des DOI. Ces taux décrivent le comportement des sites au moment des essais, non la situation actuelle. Ces requêtes automatisées ne mesurent pas non plus la part de liens définitivement perdus pour un lecteur."
+    }
+  ],
+  "slug": "article-d265fc45d902c864c59a0ce3",
+  "sources": [
+    {
+      "edition": "web-5fafe1c669f84f56 · 2026-12-28 · 08d642bc7719c2b716e8cd67a54d7dacccefbf91629505daa2856cafd337a71f",
+      "id": "source-cb95cc16389812305cef30cd",
+      "locator": "https://www-old.doi.org/doi_handbook/1_Introduction.html",
+      "policy": {
+        "attribution": "DOI Handbook Introduction · web-5fafe1c669f84f56 · 2026-12-28 · 08d642bc7719c2b716e8cd67a54d7dacccefbf91629505daa2856cafd337a71f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "DOI Handbook Introduction · web-5fafe1c669f84f56 · 2026-12-28 · 08d642bc7719c2b716e8cd67a54d7dacccefbf91629505daa2856cafd337a71f",
+      "url": ""
+    },
+    {
+      "edition": "web-902a7a85c7bf4f0a · 2026-12-28 · d69bc8e9ce159247ebc438256f830d7d3e3980869f232371b6f4bcbacf17224e",
+      "id": "source-cbb56116692f9c5eed01c28a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2004.03011",
+      "policy": {
+        "attribution": "[2004.03011] On the Persistence of Persistent Identifiers of the Scholarly Web · web-902a7a85c7bf4f0a · 2026-12-28 · d69bc8e9ce159247ebc438256f830d7d3e3980869f232371b6f4bcbacf17224e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2004.03011] On the Persistence of Persistent Identifiers of the Scholarly Web · web-902a7a85c7bf4f0a · 2026-12-28 · d69bc8e9ce159247ebc438256f830d7d3e3980869f232371b6f4bcbacf17224e",
+      "url": ""
+    },
+    {
+      "edition": "web-c63dab157078a0cd · 2026-12-28 · e0d94b42aba821a0a021f1ee679810de7fe81af25a1f65b225245f83b91d66e0",
+      "id": "source-d5ee30fd1b8932de33cdd079",
+      "locator": "https://www.crossref.org/blog/what-do-we-know-about-dois/",
+      "policy": {
+        "attribution": "What do we know about DOIs - Crossref · web-c63dab157078a0cd · 2026-12-28 · e0d94b42aba821a0a021f1ee679810de7fe81af25a1f65b225245f83b91d66e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What do we know about DOIs - Crossref · web-c63dab157078a0cd · 2026-12-28 · e0d94b42aba821a0a021f1ee679810de7fe81af25a1f65b225245f83b91d66e0",
+      "url": ""
+    },
+    {
+      "edition": "web-8173f6da18a008b8 · 2026-12-28 · 3c65008f61ba0cda3a8744abab7fa1b5e087a5fd3c083d91a899577844fcf779",
+      "id": "source-878b9a59628f2ddc3d88c0e8",
+      "locator": "https://www.doi.org/the-community/existing-registration-agencies/",
+      "policy": {
+        "attribution": "Existing Registration Agencies · web-8173f6da18a008b8 · 2026-12-28 · 3c65008f61ba0cda3a8744abab7fa1b5e087a5fd3c083d91a899577844fcf779",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Existing Registration Agencies · web-8173f6da18a008b8 · 2026-12-28 · 3c65008f61ba0cda3a8744abab7fa1b5e087a5fd3c083d91a899577844fcf779",
+      "url": ""
+    },
+    {
+      "edition": "web-c380aedc7cfffdc8 · 2026-12-28 · 5c13f3d3f8d32cdd055abf72279cd99af34d5df4b0611a39b11d7fdf5c5a7795",
+      "id": "source-2df1bdf998a6380761696705",
+      "locator": "https://www-old.doi.org/doi_handbook/2_Numbering.html",
+      "policy": {
+        "attribution": "DOI Handbook - Numbering · web-c380aedc7cfffdc8 · 2026-12-28 · 5c13f3d3f8d32cdd055abf72279cd99af34d5df4b0611a39b11d7fdf5c5a7795",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "DOI Handbook - Numbering · web-c380aedc7cfffdc8 · 2026-12-28 · 5c13f3d3f8d32cdd055abf72279cd99af34d5df4b0611a39b11d7fdf5c5a7795",
+      "url": ""
+    },
+    {
+      "edition": "web-74ef69b792af963a · 2026-12-28 · 0be1037c2a4afae27992e64afaf599ccb384b7640a7fa22f1557990967e0c8f3",
+      "id": "source-7b86ed4a6210e5751f743dbe",
+      "locator": "https://www.doi.org/the-identifier/resources/factsheets/doi-system-and-the-handle-system",
+      "policy": {
+        "attribution": "DOI® System and the Handle System® · web-74ef69b792af963a · 2026-12-28 · 0be1037c2a4afae27992e64afaf599ccb384b7640a7fa22f1557990967e0c8f3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "DOI® System and the Handle System® · web-74ef69b792af963a · 2026-12-28 · 0be1037c2a4afae27992e64afaf599ccb384b7640a7fa22f1557990967e0c8f3",
+      "url": ""
+    },
+    {
+      "edition": "web-6d3073bd020951eb · 2026-12-28 · 45465ac078c19553dc663390ee6be57cc03b354c89b18d90982f9e1fa3aeee41",
+      "id": "source-d3c87047dec9989c41205231",
+      "locator": "https://www.crossref.org/blog/crossref-is-20/",
+      "policy": {
+        "attribution": "Crossref is 20 - Crossref · web-6d3073bd020951eb · 2026-12-28 · 45465ac078c19553dc663390ee6be57cc03b354c89b18d90982f9e1fa3aeee41",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Crossref is 20 - Crossref · web-6d3073bd020951eb · 2026-12-28 · 45465ac078c19553dc663390ee6be57cc03b354c89b18d90982f9e1fa3aeee41",
+      "url": ""
+    },
+    {
+      "edition": "PMC11152257 · 2026-12-28 · 11cc65a2587af0d806541c95dcb70d538f655f0f0a92d0d7385aa3dd064c2f9f",
+      "id": "source-163098b3ae0204345985bd0a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11152257.1/PMC11152257.1.xml",
+      "policy": {
+        "attribution": "Measuring data rot: An analysis of the continued availability of shared data from a Single University · PMC11152257 · 2026-12-28 · 11cc65a2587af0d806541c95dcb70d538f655f0f0a92d0d7385aa3dd064c2f9f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Measuring data rot: An analysis of the continued availability of shared data from a Single University · PMC11152257 · 2026-12-28 · 11cc65a2587af0d806541c95dcb70d538f655f0f0a92d0d7385aa3dd064c2f9f",
+      "url": ""
+    },
+    {
+      "edition": "web-dacb3c6500460380 · 2026-12-28 · 442e3795536bf6c7cc7a12c2df9976e2b8b74c9ef9de9e0da23fa59df28256b4",
+      "id": "source-f862e5635ba469ec3c79dbf3",
+      "locator": "https://www.doi.org/the-foundation/about-us",
+      "policy": {
+        "attribution": "About Us · web-dacb3c6500460380 · 2026-12-28 · 442e3795536bf6c7cc7a12c2df9976e2b8b74c9ef9de9e0da23fa59df28256b4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About Us · web-dacb3c6500460380 · 2026-12-28 · 442e3795536bf6c7cc7a12c2df9976e2b8b74c9ef9de9e0da23fa59df28256b4",
+      "url": ""
+    }
+  ],
+  "title": "Identifiant numérique d’objet",
+  "type": "Article"
+}
