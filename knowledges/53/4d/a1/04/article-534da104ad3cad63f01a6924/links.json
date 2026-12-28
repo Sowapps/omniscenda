@@ -1,0 +1,11 @@
+{
+  "texts": {},
+  "refused": {},
+  "names": {
+    "title": "Rendu côté serveur",
+    "forms": [
+      "SSR",
+      "server-side rendering"
+    ]
+  }
+}

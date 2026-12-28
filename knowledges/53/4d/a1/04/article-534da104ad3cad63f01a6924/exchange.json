@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Technique de développement web où le serveur génère le HTML complet d'une page avant de l'envoyer au navigateur, par opposition au rendu côté client.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/navigateurs",
+  "alias": "rendu-cote-serveur",
+  "filename": "article-534da104ad3cad63f01a6924.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ff281411bac160f6a9456bfac2a5832b4ce85b4340a9f5e4f6d97a0d4ebf1eef",
+    "layout.json": "0ef86bb9145fd408f2e740ad890e85a31108b94a3cf38afb60fb6c8b3464cce5",
+    "links.json": "7a7a194c61ca7327eb483050f316faca39106df4841d0467d10698baaeb399da",
+    "record.json": "5018c05a5865ad3a0bac14cb62c9a54ce74f2df7ba2af0b16237003eef3881ca"
+  }
+}
