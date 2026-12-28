@@ -2,6 +2,11 @@
   "texts": {
     "5f5e6fc22d697aeb4b92cd6e19542290b2edd72456ab7d035014fcaa6347f31e": [
       [
+        410,
+        414,
+        "article-4fac6bd04c479c7f657129b7"
+      ],
+      [
         611,
         617,
         "article-813b424bd0ff951bab69cd84"
@@ -50,6 +55,11 @@
   },
   "refused": {
     "5f5e6fc22d697aeb4b92cd6e19542290b2edd72456ab7d035014fcaa6347f31e": [
+      [
+        380,
+        384,
+        "article-4fac6bd04c479c7f657129b7"
+      ],
       [
         571,
         578,
