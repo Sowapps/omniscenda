@@ -1,9 +1,65 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "457d507b3f77b9afce4139dff645e85eda077ca818de81e3f3a9e490e13e19ed": [
+      [
+        148,
+        161,
+        "article-306d557e19ad71acbe11cba7"
+      ]
+    ],
+    "b59cf744385a20414ad24d23975bbf0cd31d61e86c162add5b31110f39a4b8bc": [
+      [
+        1211,
+        1223,
+        "article-a021cefa1db73701b1c21bf2"
+      ]
+    ],
+    "c14c08928380cef4ef2d2137b018157df7148bc85502bfdf1f1cbead35adccd8": [
+      [
+        505,
+        528,
+        "article-a5298034c6ead926b6e934a8"
+      ],
+      [
+        1104,
+        1114,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "1514e8a3a2d56e289a6e5888cf87be666788cca06622c3c7c6f7bad2fd90301e": [
+      [
+        58,
+        80,
+        "article-5df9fc9c414e0b408e0f3283"
+      ],
+      [
+        603,
+        617,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "refused": {
+    "724dddc42bdbd72d27041d0aec69c64f2b168467ac4276314c99b65ebb239e40": [
+      [
+        640,
+        649,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "1514e8a3a2d56e289a6e5888cf87be666788cca06622c3c7c6f7bad2fd90301e": [
+      [
+        33,
+        39,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Véganisme",
+    "proper": false,
     "forms": [
+      "Véganisme",
       "Mode de vie végane"
     ]
   }
