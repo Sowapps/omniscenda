@@ -1,9 +1,64 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "1d56159f341106738c82e6e21d3b973cbb00601a4ef1a95f10165f43dfd9e9e3": [
+      [
+        207,
+        211,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ],
+      [
+        1558,
+        1570,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "68ac6f3882e5f818dd7ef816e16e13d9f220c61dcd95240ca85a57b3f23d5077": [
+      [
+        462,
+        465,
+        "article-4874d78a17703ea64739eda7"
+      ],
+      [
+        1038,
+        1064,
+        "article-0680bd7226500bf10be4fd9b"
+      ],
+      [
+        1199,
+        1213,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "d57becf306c68a783b3b3b99cf79c97a15b493d9d97182a8f42c906a45783564": [
+      [
+        806,
+        812,
+        "article-87ecf97e3ea8c39fad14ff2b"
+      ]
+    ],
+    "2298e2e3a7f8f61edd513a09e82d8f07c34c9fe154a2dadfd0425c3c8ff386fd": [
+      [
+        4,
+        30,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
+  "refused": {
+    "7c74058166c8e22e57eabff34e19674d6d8fee79dfc566d45edd617f47d86bc6": [
+      [
+        654,
+        666,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Documentation logicielle",
+    "proper": false,
     "forms": [
+      "Documentation logicielle",
+      "Documentations logicielles",
       "Documentation de logiciel",
       "Documentation d'un logiciel",
       "Documentation des logiciels"
