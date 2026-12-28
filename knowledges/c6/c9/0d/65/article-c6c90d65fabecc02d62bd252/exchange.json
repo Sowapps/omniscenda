@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Grandeur physiologique mesurée en médecine, correspondant à la pression exercée par le sang sur la paroi des artères.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/indicateurs",
+  "alias": "pression-arterielle",
+  "filename": "article-c6c90d65fabecc02d62bd252.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d4cda233c2e4f3d9ae11e673b0d8a9dfd96b5934662857a9aa2e401aa19e979a",
+    "layout.json": "6c5d414b463e4c903e1fba91f665522fbb39c824076633625f90bb867e7a5d20",
+    "links.json": "8b048dc0eb0f8349298e4f4064bc61d5212d6e597844f4d4b9080def6ad2cf36",
+    "record.json": "0ad056251a6b8ef5dd73c8a05e1ca736521ce746bc867a063def6e0c42f8ce67"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c6c90d65fabecc02d62bd252",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La pression artérielle, souvent appelée tension artérielle, est la pression que le sang exerce sur la paroi des artères. Elle s'exprime en millimètres de mercure (mmHg) et se note par deux chiffres : le premier correspond à la contraction du cœur, le second à son relâchement. C'est une grandeur présente chez chacun, à ne pas confondre avec l'hypertension artérielle, qui désigne une pression trop élevée. L'Organisation mondiale de la Santé (OMS) et la Haute Autorité de Santé (HAS), en France, situent toutes deux l'hypertension à partir de 140/90 mmHg, à condition que l'élévation soit retrouvée dans le temps. Le plus souvent, cette élévation ne provoque aucun symptôme : seule la mesure la révèle.",
+  "leadRefs": [
+    "source-b4cbd25270b28be4e61519a4",
+    "source-45cc524d8e6fa89370f7ab09"
+  ],
+  "policy": {
+    "attribution": "Pression artérielle",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Deux chiffres et un réglage permanent",
+      "refs": [
+        "source-b4cbd25270b28be4e61519a4",
+        "source-84684ea3f0aa00944f19db48",
+        "source-924521629c0beacf7fa9f58c"
+      ],
+      "text": "Le cœur envoie le sang dans les artères par à-coups, et la pression y varie donc à chaque battement. La pression systolique, premier chiffre annoncé, est celle qui règne dans les artères lorsque le cœur se contracte. La pression diastolique, second chiffre, est celle qui y subsiste lorsque le cœur se relâche. Une valeur de 140/90 mmHg signifie ainsi 140 mmHg pour la première et 90 mmHg pour la seconde.\n\nLa respiration intervient aussi. Avec son manomètre à mercure, le physiologiste Poiseuille avait constaté que la pression monte à l'expiration et descend à l'inspiration. Avant lui, Stephen Hales s'était intéressé à la capacité du cœur, à la vitesse du sang et à la résistance périphérique, c'est-à-dire à l'opposition que les vaisseaux offrent à l'écoulement.\n\nL'organisme ajuste la pression en permanence. Des capteurs sensibles à l'étirement, les barorécepteurs, sont situés surtout dans la paroi de l'aorte et des artères carotides, qui montent dans le cou. Ils renseignent un centre nerveux du bulbe rachidien, à la base du cerveau, qui déclenche un réflexe tendant à rétablir l'équilibre. Lors d'une perte de sang, par exemple, ce réflexe accélère le cœur et resserre les vaisseaux, ce qui aide à faire remonter la pression.\n\nLes reins et les hormones interviennent également. Quand la pression baisse, les reins libèrent de la rénine, une enzyme qui amorce une suite de réactions aboutissant à l'angiotensine II. Cette substance resserre fortement les vaisseaux et stimule la libération d'aldostérone, une hormone qui fait retenir du sodium et de l'eau par les reins. Le volume de sang augmente et la pression remonte. À l'inverse, lorsque le volume de sang est assez élevé pour étirer fortement les parois du cœur, celui-ci sécrète des hormones qui favorisent l'élimination de sodium et d'eau : la pression diminue."
+    },
+    {
+      "heading": "Du tube de verre au brassard",
+      "refs": [
+        "source-84684ea3f0aa00944f19db48"
+      ],
+      "text": "Le Royal College of Physicians of Edinburgh retrace cette histoire à partir des ouvrages de ses collections. William Harvey, qui décrit la circulation du sang, remarque qu'une artère coupée le laisse jaillir comme s'il était sous pression. Plus de cent ans après, Stephen Hales, homme d'Église chargé d'une paroisse de campagne, relie l'artère d'un cheval à un long tube de verre vertical. Le sang s'y élève bien au-dessus du ventricule gauche, la cavité du cœur qui alimente les artères du corps. L'institution y voit la première démonstration connue d'une mesure de la pression artérielle.\n\nPoiseuille remplace ensuite ce long tube par un manomètre à mercure, bien plus court. L'appareil reste toutefois relié directement à l'artère. Vierordt établit un autre principe : on peut estimer la pression du sang en cherchant la contre-pression qui efface le pouls. Samuel von Basch l'applique au poignet, sans percer la peau, avec un ballon que l'on comprime jusqu'à la disparition du pouls. La valeur obtenue approche raisonnablement la pression systolique.\n\nEn 1896, le médecin italien Scipione Riva-Rocci présente un brassard gonflable qui comprime l'artère du bras. L'appareil reste peu connu jusqu'à la visite du neurochirurgien américain Harvey Cushing à Pavie, en 1901. Celui-ci l'emploie dans ses opérations et le fait connaître aux États-Unis. Le tensiomètre à mercure devient peu après l'instrument de référence."
+    },
+    {
+      "heading": "Mesurer et confirmer une élévation",
+      "refs": [
+        "source-b4cbd25270b28be4e61519a4",
+        "source-45cc524d8e6fa89370f7ab09"
+      ],
+      "text": "Une seule valeur élevée ne suffit pas à définir l'hypertension. Pour l'OMS, il faut constater à deux reprises, des jours différents, une pression systolique d'au moins 140 mmHg, une pression diastolique d'au moins 90 mmHg, ou les deux. La fiche de la HAS sur l'adulte retient le même seuil de 140/90 mmHg, mesuré en consultation et persistant dans le temps. Elle précise que cette définition est consensuelle : le seuil résulte d'un accord entre spécialistes.\n\nLa HAS recommande aussi de confirmer le diagnostic hors du cabinet médical, avant tout traitement médicamenteux, sauf en cas d'urgence hypertensive. Deux méthodes le permettent. L'automesure tensionnelle est réalisée par la personne elle-même. La mesure ambulatoire repose sur un appareil qui enregistre la pression au cours de la vie courante.\n\nCette étape distingue notamment l'« hypertension blouse blanche » : la pression est élevée en consultation, mais sa moyenne de jour reste inférieure à 135/85 mmHg en dehors. Le seuil n'est donc pas le même selon le lieu de la mesure. D'après la HAS, cette situation ne requiert habituellement pas de médicament contre l'hypertension. Elle appelle cependant une surveillance annuelle et des mesures portant sur le mode de vie, car le risque d'évoluer vers une hypertension permanente est élevé."
+    },
+    {
+      "heading": "Ce qui favorise une pression élevée",
+      "refs": [
+        "source-b4cbd25270b28be4e61519a4"
+      ],
+      "text": "L'OMS sépare les facteurs de risque sur lesquels il est possible d'agir de ceux qui ne se modifient pas. Les premiers comprennent une alimentation trop riche en sel, en graisses saturées ou en acides gras trans, le manque de fruits et de légumes, la sédentarité, le tabac, l'alcool, ainsi que le surpoids et l'obésité. Les seconds regroupent les antécédents familiaux, l'âge supérieur à 65 ans et la présence d'autres maladies, comme le diabète ou une maladie rénale.\n\nL'environnement compte également : l'organisation cite la pollution de l'air comme principal facteur de ce type. Un facteur de risque augmente la probabilité d'avoir une pression élevée. Il ne permet pas, à lui seul, de dire pourquoi une personne donnée est hypertendue ni de prévoir qu'elle le deviendra."
+    },
+    {
+      "heading": "Signes et niveaux de gravité",
+      "refs": [
+        "source-b4cbd25270b28be4e61519a4",
+        "source-45cc524d8e6fa89370f7ab09"
+      ],
+      "text": "La plupart des personnes hypertendues ne ressentent rien, selon l'OMS. Sans traitement, l'hypertension peut pourtant entraîner, d'après la même organisation, des maladies des reins, des maladies du cœur et des accidents vasculaires cérébraux. Elle peut provoquer ces derniers en bouchant ou en faisant éclater une artère qui irrigue le cerveau.\n\nUne pression très élevée peut aussi s'accompagner de maux de tête, d'une vision floue, de douleurs thoraciques ou d'autres symptômes. L'organisation situe habituellement ces formes à 180/120 mmHg ou plus, et indique que la présence de tels symptômes avec une pression élevée relève d'une consultation immédiate.\n\nLa HAS emploie un autre repère. Chez l'adulte, elle parle d'hypertension sévère au-dessus de 180 mmHg pour la pression systolique, au-dessus de 110 mmHg pour la diastolique, ou les deux. Une fois cette sévérité confirmée, elle recommande un traitement médicamenteux sans délai. Les deux repères n'ont pas le même objet : le premier accompagne une description de symptômes, le second une décision de traitement.\n\nLa pression peut aussi être trop basse : on parle d'hypotension. Les repères présentés ici concernent l'hypertension et ne permettent pas de dire à partir de quelle valeur une pression basse devient préoccupante."
+    },
+    {
+      "heading": "Prise en charge de l'hypertension",
+      "refs": [
+        "source-45cc524d8e6fa89370f7ab09"
+      ],
+      "text": "La fiche de la HAS, destinée d'abord aux médecins généralistes, prévoit une consultation consacrée à l'annonce des risques, des bénéfices du traitement et des objectifs. Le plan de soins y est établi dans le cadre d'une décision partagée entre le médecin et le patient. Des mesures dites hygiéno-diététiques, qui portent sur l'alimentation et l'hygiène de vie, sont recommandées dès cette étape.\n\nLe moment où commence un éventuel traitement médicamenteux dépend du profil du patient, de la sévérité de l'hypertension, de ses préférences et de son adhésion à ces mesures. L'objectif général fixé par la HAS chez l'adulte de moins de 80 ans est d'obtenir, à 6 mois, une pression systolique comprise entre 130 et 139 mmHg et une pression diastolique inférieure à 90 mmHg au cabinet. Des mesures de jour à domicile inférieures à 135/85 mmHg doivent le confirmer.\n\nÀ partir de 80 ans, la HAS recommande une pression systolique inférieure à 150 mmHg, sans hypotension orthostatique, c'est-à-dire sans chute de la pression au passage à la position debout. En automesure ou en mesure ambulatoire, la pression systolique de jour correspondante est inférieure à 145 mmHg.\n\nLe suivi porte sur les symptômes, le niveau de pression, la tolérance des médicaments et l'adhésion au traitement. Si la valeur relevée en consultation dépasse encore l'objectif à 6 mois, la HAS recommande de nouveau une mesure hors du cabinet. L'hypertension n'est dite non contrôlée que si cette mesure confirme l'écart."
+    },
+    {
+      "heading": "Ce que les essais disent du risque",
+      "refs": [
+        "source-fca2c1acbaf6a6e98cbf5a20"
+      ],
+      "text": "Une analyse publiée en 2021 dans The Lancet a réuni les données individuelles de 344 716 participants à 48 essais cliniques randomisés, où le traitement comparé est attribué par tirage au sort. Elle s'intéresse aux événements cardiovasculaires majeurs : accident vasculaire cérébral, infarctus ou autre maladie des artères du cœur, et insuffisance cardiaque ayant entraîné un décès ou une hospitalisation. Au cours d'un suivi médian de 4,15 ans, 12,3 % des participants en ont connu au moins un.\n\nUne baisse de 5 mmHg de la pression systolique obtenue par médicament y réduit ce risque d'environ 10 %. Cette réduction est relative : elle s'applique au risque de départ de chacun. Chez les participants sans maladie cardiovasculaire antérieure, les essais ont compté 25,9 événements pour 1 000 personnes suivies pendant un an dans les groupes traités plus intensément, contre 31,9 dans les groupes de comparaison. Chez ceux qui avaient déjà une telle maladie, les taux étaient de 36,0 contre 39,7.\n\nCes taux sont ceux observés dans les groupes, sans être ramenés à une baisse de 5 mmHg. Pour l'ensemble des essais, l'écart moyen de pression systolique entre les groupes était de 6,3 mmHg, sans compter les 12 premiers mois. La réduction d'environ 10 %, elle, provient d'un modèle statistique et correspond à une baisse ramenée à 5 mmHg. Elle ne se déduit donc pas directement des taux.\n\nLes auteurs rapportent un effet relatif semblable même pour des pressions de départ normales ou normales hautes, à des niveaux pour lesquels un traitement n'était alors pas envisagé. Ils en concluent que l'enjeu est la réduction du risque cardiovasculaire plus que celle du chiffre lui-même. Ce résultat décrit des moyennes sur quelques années. Il ne fixe pas, à lui seul, qui doit être traité, et ne remplace pas les seuils des recommandations."
+    },
+    {
+      "heading": "Un enjeu de santé publique",
+      "refs": [
+        "source-b4cbd25270b28be4e61519a4"
+      ],
+      "text": "L'hypertension est fréquente et peut devenir grave en l'absence de traitement, rappelle l'OMS, car elle peut alors atteindre les reins, le cœur et le cerveau. Sa fréquence varie selon les régions du monde et le niveau de revenu des pays. Parmi les régions définies par l'organisation, la Méditerranée orientale présente la proportion la plus élevée, 38 %, et le Pacifique occidental la plus faible, 29 %. Ces moyennes régionales ne renseignent pas sur les écarts entre les pays d'une même région.\n\nEn septembre 2016, l'OMS et les Centers for Disease Control and Prevention, l'agence sanitaire fédérale des États-Unis, ont lancé la Global Hearts Initiative pour aider les gouvernements à lutter contre les maladies cardiovasculaires. Son guide technique, HEARTS, traite notamment des modes de vie, des protocoles de traitement, de l'accès aux médicaments et du suivi. En 2021, l'OMS a aussi publié des lignes directrices sur le traitement médicamenteux de l'hypertension chez l'adulte."
+    }
+  ],
+  "slug": "article-c6c90d65fabecc02d62bd252",
+  "sources": [
+    {
+      "edition": "web-e503d5291ffd939b · 2026-12-28 · 13a992bbd862801515321d7aec49d751c01c43c9f2f8738f3d41ce9b80388346",
+      "id": "source-b4cbd25270b28be4e61519a4",
+      "locator": "https://www.who.int/fr/news-room/fact-sheets/detail/hypertension",
+      "policy": {
+        "attribution": "Hypertension artérielle · web-e503d5291ffd939b · 2026-12-28 · 13a992bbd862801515321d7aec49d751c01c43c9f2f8738f3d41ce9b80388346",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hypertension artérielle · web-e503d5291ffd939b · 2026-12-28 · 13a992bbd862801515321d7aec49d751c01c43c9f2f8738f3d41ce9b80388346",
+      "url": ""
+    },
+    {
+      "edition": "web-71148d0a8dd76d2f · 2026-12-28 · c0c4007c3e4aef148208e05066519a39ddacb9ee9811dbdfaed5f95a0b35c8cb",
+      "id": "source-45cc524d8e6fa89370f7ab09",
+      "locator": "https://www.has-sante.fr/jcms/c_2059286/fr/prise-en-charge-de-l-hypertension-arterielle-de-l-adulte",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Prise en charge de l’hypertension artérielle de l’adulte · web-71148d0a8dd76d2f · 2026-12-28 · c0c4007c3e4aef148208e05066519a39ddacb9ee9811dbdfaed5f95a0b35c8cb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Prise en charge de l’hypertension artérielle de l’adulte · web-71148d0a8dd76d2f · 2026-12-28 · c0c4007c3e4aef148208e05066519a39ddacb9ee9811dbdfaed5f95a0b35c8cb",
+      "url": ""
+    },
+    {
+      "edition": "web-a5ec55414c3f381f · 2026-12-28 · 8cd5e6d2bcd9ec76d3e8359a664aeebe6a95bad2a6658479dd25ea6103d79e14",
+      "id": "source-84684ea3f0aa00944f19db48",
+      "locator": "https://www.rcpe.ac.uk/heritage/heritage-blog/blood-pressure-college-collections",
+      "policy": {
+        "attribution": "Blood Pressure in the College Collections | Royal College of Physicians of Edinburgh · web-a5ec55414c3f381f · 2026-12-28 · 8cd5e6d2bcd9ec76d3e8359a664aeebe6a95bad2a6658479dd25ea6103d79e14",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Blood Pressure in the College Collections | Royal College of Physicians of Edinburgh · web-a5ec55414c3f381f · 2026-12-28 · 8cd5e6d2bcd9ec76d3e8359a664aeebe6a95bad2a6658479dd25ea6103d79e14",
+      "url": ""
+    },
+    {
+      "edition": "web-de26107256fd3c3e · 2026-12-28 · 34c7f406124dcab0755e201801dfac97df78bfbaa360acec3cf753052a59a9eb",
+      "id": "source-924521629c0beacf7fa9f58c",
+      "locator": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system",
+      "policy": {
+        "attribution": "20.4 Homeostatic Regulation of the Vascular System - Anatomy and Physiology 2e | OpenStax · web-de26107256fd3c3e · 2026-12-28 · 34c7f406124dcab0755e201801dfac97df78bfbaa360acec3cf753052a59a9eb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "20.4 Homeostatic Regulation of the Vascular System - Anatomy and Physiology 2e | OpenStax · web-de26107256fd3c3e · 2026-12-28 · 34c7f406124dcab0755e201801dfac97df78bfbaa360acec3cf753052a59a9eb",
+      "url": ""
+    },
+    {
+      "edition": "PMC8102467 · 2026-12-28 · 4b1a0c6f88ef190d5ecb76c6d98b596adf68578100fa804899f30e69146a68e0",
+      "id": "source-fca2c1acbaf6a6e98cbf5a20",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8102467.1/PMC8102467.1.xml",
+      "policy": {
+        "attribution": "Pharmacological blood pressure lowering for primary and secondary prevention of cardiovascular disease across different levels of blood pressure: an individual participant-level data meta-analysis · PMC8102467 · 2026-12-28 · 4b1a0c6f88ef190d5ecb76c6d98b596adf68578100fa804899f30e69146a68e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pharmacological blood pressure lowering for primary and secondary prevention of cardiovascular disease across different levels of blood pressure: an individual participant-level data meta-analysis · PMC8102467 · 2026-12-28 · 4b1a0c6f88ef190d5ecb76c6d98b596adf68578100fa804899f30e69146a68e0",
+      "url": ""
+    }
+  ],
+  "title": "Pression artérielle",
+  "type": "Article"
+}
