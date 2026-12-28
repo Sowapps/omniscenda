@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "cd3c0cb5cee99c3a742c1bf8e6d0c848acf55c9e87d8af0b48b7cb2114339b0a": [
+      [
+        765,
+        772,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Moyenne arithmétique",
     "proper": false,
