@@ -1,0 +1,83 @@
+{
+  "texts": {
+    "55e202c587c1499c9dca9176a40da8bf77bf508d6b25dfb4ac8eb148b3fa88aa": [
+      [
+        245,
+        250,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "648128f739c9f1815fb06bae074d717e71a980ed0afe82e398de640c09ca2efe": [
+      [
+        129,
+        137,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        527,
+        530,
+        "article-e09e438f6065c1da0bfde11d"
+      ],
+      [
+        534,
+        537,
+        "article-b13664b51f14622a08212faf"
+      ]
+    ],
+    "b8bed9792e154d508867f7c0027e460879b8c57696f988d7f7243244e7687f49": [
+      [
+        629,
+        656,
+        "article-0680bd7226500bf10be4fd9b"
+      ],
+      [
+        985,
+        994,
+        "article-6a90db1ad56111a67a3a5807"
+      ],
+      [
+        1064,
+        1068,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ],
+    "bb63eaa853bcf4a7d9c1c8e2f4eb201561786711dcf1ddfc342c435a881ddf48": [
+      [
+        554,
+        598,
+        "article-67aaab8d82524b0c04d5b427"
+      ]
+    ]
+  },
+  "refused": {
+    "55e202c587c1499c9dca9176a40da8bf77bf508d6b25dfb4ac8eb148b3fa88aa": [
+      [
+        513,
+        516,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "b8bed9792e154d508867f7c0027e460879b8c57696f988d7f7243244e7687f49": [
+      [
+        223,
+        226,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        579,
+        582,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Open Geospatial Consortium",
+    "proper": true,
+    "forms": [
+      "Open Geospatial Consortium",
+      "OGC",
+      "Open GIS Consortium",
+      "OpenGIS Consortium"
+    ]
+  }
+}
