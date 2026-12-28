@@ -3,8 +3,8 @@
   "meaning": "Ensemble des versions du tiramisu, dessert italien au mascarpone, distinguées en cuisine par leurs ingrédients, comme les fruits, l’alcool ou les biscuits, et leurs usages.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "alimentation/nutrition",
+  "revision": 2,
+  "group": "alimentation/plats",
   "alias": "variantes-du-tiramisu",
   "filename": "article-f8b8b071709486a7a16aed49.json",
   "order": [
@@ -14,9 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "bc99c085250fc18b69dd1cf232089f4e69a297ba199e83cf0ec88c606cb19d0c",
+    "history.json": "aed2d571e49e128c60772b336f549fd4d21d49f823cb2f9d19ae115ebdf0d76f",
     "layout.json": "377f38500d8cbb2942b2b85fe67f410c12f9d40b56d51d5acbf4b96c47f1bbf9",
     "links.json": "c7eb78ce730527ff7ad09c31dd3b9152f0deab5336592fdd6dcbeca8fb7c02b7",
-    "record.json": "40bf6a138ef835c2f0afe13996e0febf9364b33a47e078ddd90e819c4611beea"
+    "record.json": "97fe29abef8602f4b472eb6981c9d94a0b8115d03b24d2d7d340a350d43e7986",
+    "revisions/1/record.json": "40bf6a138ef835c2f0afe13996e0febf9364b33a47e078ddd90e819c4611beea"
   }
 }
