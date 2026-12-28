@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le tigre de Tasmanie est un mammifère marsupial carnivore d'Australie et de Tasmanie, au dos rayé, espèce éteinte au XXe siècle, étudiée en zoologie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/especes-disparues",
+  "alias": "tigre-de-tasmanie",
+  "filename": "article-02b3217d1dd7601c0099176a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5983ae7cb0e7f9a47c38b188928da67e3c54dcbc7e757624eb85c3b17d0b5ea6",
+    "layout.json": "68f4feabea065f49cd6effa493f62682050d5233371886a225a226711b63ad0c",
+    "links.json": "c0dc0a4440d97bc90a34a4bc6e70476c4b5540c5444088ae6da0a15d5ffd86db",
+    "record.json": "84ab783f9465c7509988914ed09142a3ef56b9cc2c950af432f25d42cc89ff0f"
+  }
+}
