@@ -13,7 +13,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "1a552f387fbe76325b636bc672614de7d7e2c4339a525e66cd57748e356bf641": [
+      [
+        58,
+        63,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Radiotélescope",
     "proper": false,
