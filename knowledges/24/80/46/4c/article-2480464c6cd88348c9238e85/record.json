@@ -1,0 +1,231 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2480464c6cd88348c9238e85",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La documentation logicielle désigne à la fois une pratique du génie logiciel et son résultat : l'ensemble des textes qui expliquent comment un logiciel est construit, ce qu'il fait et comment s'en servir. Elle s'adresse aux personnes qui l'utilisent comme à celles qui le programment ou l'entretiennent. Elle va du commentaire glissé dans le code source, c'est-à-dire le texte du programme écrit par les développeurs, jusqu'au manuel, au tutoriel et à la description technique détaillée.\n\nLa rédaction n'en est que la première moitié. Un logiciel change, et un texte exact à une date donnée peut devenir faux à la version suivante. Tenir la documentation en accord avec le programme est l'une des grandes difficultés du domaine, et plusieurs méthodes visent à rapprocher le travail sur les textes du travail sur le code.",
+  "leadRefs": [
+    "source-9ff129e24d37295ae836679f",
+    "source-a3d8c7ec1b89f7fca837a53d",
+    "source-a6029bf24647c6d224ecc6d6",
+    "source-3571275c191d76c13bd4414a",
+    "source-86119b902d41394ea2e306a2",
+    "source-59a8b5bf7528bf1ef57f57e7"
+  ],
+  "policy": {
+    "attribution": "Documentation logicielle",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des textes pour plusieurs publics",
+      "refs": [
+        "source-a6029bf24647c6d224ecc6d6",
+        "source-59a8b5bf7528bf1ef57f57e7",
+        "source-54851f93e933516242b635fb"
+      ],
+      "text": "Une première partie de la documentation est destinée aux programmeurs. Les commentaires, placés dans le code source, aident à comprendre ce que fait un passage et à retrouver le raisonnement de son auteur. Un article de conseils sur les logiciels scientifiques, paru en 2018 dans PLoS Computational Biology, les tient pour l'aspect le plus important de la documentation. Il recommande toutefois de n'en mettre ni trop ni trop peu.\n\nD'autres textes accueillent la personne qui découvre le logiciel. Le fichier appelé README, « lisez-moi » en anglais, en est l'exemple courant. Le même article conseille de le rédiger comme s'il devait être le seul document lu : installation, configuration, licence, moyen de vérifier que le logiciel fonctionne et adresse de la documentation complète. Pour un programme commandé par des lignes de texte, il préconise aussi une commande d'aide qui affiche le mode d'emploi. Un journal des modifications signale enfin ce qui change d'une version à l'autre.\n\nL'utilisateur final, celui qui se sert du produit sans le concevoir ni l'entretenir, a surtout besoin de manuels et de guides. Ces documents peuvent manquer leur but : trop longs, chargés de jargon ou supposant des connaissances que le lecteur n'a pas, ils risquent de ne pas être consultés.\n\nD'autres documents portent sur le projet lui-même. Le document d'exigences décrit ce que le logiciel fait ou doit faire. Il sert tout au long du développement et peut fonder un accord entre les personnes concernées, des clients aux développeurs et aux testeurs. Le document d'architecture relève de la conception, c'est-à-dire des choix qui déterminent l'organisation du logiciel. Il en donne une vue d'ensemble : il expose les besoins généraux qui justifient l'existence des éléments du programme, sans dire comment les programmer. L'examen détaillé des solutions possibles est laissé à d'autres documents."
+    },
+    {
+      "heading": "Classer les documents selon le besoin du lecteur",
+      "refs": [
+        "source-86119b902d41394ea2e306a2"
+      ],
+      "text": "On peut aussi classer ces textes d'après ce que le lecteur cherche à faire. C'est le principe de Diátaxis, une méthode de rédaction qui distingue quatre sortes de documentation.\n\nLe tutoriel fait apprendre par la pratique. Le guide pratique aide une personne déjà compétente à accomplir une tâche dans son travail. La référence décrit les faits techniques de manière exacte et complète, sans interprétation. L'explication, enfin, donne le contexte et répond à la question « pourquoi ? ».\n\nCes quatre sortes se répartissent selon deux oppositions. Tutoriels et guides pratiques portent sur l'action, référence et explication sur la connaissance. Tutoriels et explications servent l'étude, guides pratiques et référence servent le travail. La méthode en tire une règle d'écriture : ne pas surcharger un tutoriel d'explications, mais renvoyer le lecteur vers un texte séparé qu'il lira quand il sera prêt.\n\nIl s'agit d'un modèle proposé par ses auteurs, et non d'une norme générale. Il part des besoins des utilisateurs et n'est donc pas un inventaire de tous les documents qu'un projet peut produire, par exemple ceux qui fixent les exigences ou la conception avant l'écriture du code."
+    },
+    {
+      "heading": "Des manuels Unix à la programmation lettrée",
+      "refs": [
+        "source-349bdd945cd10e656a1091df",
+        "source-4da6aa127e822cca8011b8a4"
+      ],
+      "text": "Deux épisodes montrent comment la documentation s'est rapprochée du logiciel. Ils ne résument pas toute son histoire, et des manuels existaient déjà pour des systèmes antérieurs.\n\nLe premier concerne Unix, un système d'exploitation, c'est-à-dire le logiciel de base qui fait fonctionner un ordinateur. Son manuel du programmeur, signé Ken Thompson et Dennis Ritchie, date de 1971. Selon l'étude en ligne « History of Unix Manpages », sa structure s'inspirait des manuels du système Multics, eux-mêmes inspirés de ceux de CTSS. En 1972, la deuxième version d'Unix ajoute une petite commande, man, qui affiche à l'écran une page choisie du manuel. L'auteur de cette étude y voit le premier système à avoir permis de consulter sur la machine même la documentation complète de ses outils et de ses interfaces.\n\nLe second est la programmation lettrée, idée présentée en 1984 par l'informaticien Donald Knuth. Le programme y est rédigé comme une explication en langue naturelle, dans laquelle s'insèrent des morceaux de code. Un outil en extrait ensuite le code à traiter par la machine, un autre le texte mis en forme. Knuth avait publié dès 1981 un premier environnement de ce type, WEB, pour son logiciel de composition TeX. Il soutient que la documentation naît ainsi de l'écriture du programme au lieu d'y être ajoutée, et que les autres programmeurs en comprennent mieux la construction.\n\nCette approche ne doit pas être confondue avec les outils qui extraient une documentation des commentaires, comme Javadoc pour le langage Java. Dans ceux-ci, le texte suit l'ordre du code ; dans la programmation lettrée, le code suit l'ordre de l'exposé."
+    },
+    {
+      "heading": "Faire évoluer les textes avec le code",
+      "refs": [
+        "source-3571275c191d76c13bd4414a",
+        "source-a6029bf24647c6d224ecc6d6"
+      ],
+      "text": "Une façon de garder les textes à jour consiste à les traiter comme le programme. Cette démarche, appelée « docs as code », est définie par la communauté de rédacteurs Write the Docs comme le fait d'écrire la documentation avec les mêmes outils que le code. Dans son guide en ligne, cette communauté la dit largement répandue dans l'industrie du logiciel ; elle en est aussi une promotrice.\n\nL'outil central est le gestionnaire de versions, tel que Git, qui conserve l'historique des modifications. L'article de 2018 dans PLoS Computational Biology recommande d'y ranger la documentation à côté du code et de conserver ses anciennes versions. La raison est concrète : si un réglage par défaut change, l'utilisateur d'une version plus ancienne qui lit la notice la plus récente y trouvera des indications qui ne valent pas pour son installation.\n\nUne partie du travail peut être automatisée. Des logiciels comme Sphinx, Doxygen ou Javadoc lisent les commentaires du code et en tirent une description détaillée de l'interface de programmation, ou API, c'est-à-dire des fonctions qu'un logiciel met à la disposition d'autres programmes. D'autres outils, comme doctest pour le langage Python, exécutent les exemples donnés dans la documentation et vérifient que le résultat est bien celui annoncé. L'article précise cependant qu'aucun logiciel ne pouvait alors produire toute la documentation à la place des auteurs."
+    },
+    {
+      "heading": "Erreurs, lacunes et textes périmés",
+      "refs": [
+        "source-9ff129e24d37295ae836679f",
+        "source-a3d8c7ec1b89f7fca837a53d"
+      ],
+      "text": "Les défauts de la documentation se mesurent de plusieurs façons. Une étude diffusée sur arXiv, un site de prépublications scientifiques, a examiné un grand produit de l'entreprise Ericsson à partir des signalements d'anomalies. Sur un échantillon de 101 défauts de documentation, 86 tenaient au contenu même de l'information, et non à la façon de la présenter. D'après le résumé de l'étude, les textes manquants étaient les plus nombreux (35), devant les exemples de code erronés (23) et les contenus périmés (19). Les auteurs parlent de « dette documentaire » : les défauts accumulés peuvent alourdir plus tard le coût d'entretien. Leur constat porte sur un seul produit industriel.\n\nUne autre étude diffusée sur arXiv a cherché, dans des projets hébergés sur la plateforme GitHub, les textes qui citent encore un élément de code supprimé. Elle a examiné deux ensembles, dont les listes ont été relevées en juin 2022. Le premier réunissait les 1 000 projets les plus populaires de GitHub, classés d'après le nombre d'étoiles, marques d'intérêt laissées par les utilisateurs. Sur les 991 projets analysés avec succès, 265 contenaient au moins une référence périmée dans leur version du moment. Le second réunissait les projets publiés par Google sur GitHub : c'était le cas de 101 projets sur les 2277 analysés. Les deux ensembles étant constitués différemment, l'écart ne dit pas à lui seul quelle pratique est la meilleure.\n\nCette détection a ses limites. Elle repère les noms disparus du code, pas une explication devenue fausse ou obscure. Elle se trompe aussi : sur 15 projets avertis par les auteurs, 4 ont réagi favorablement, 4 ont jugé l'alerte infondée et 7 n'avaient pas répondu au moment de la rédaction. Les auteurs avancent une explication possible au vieillissement des textes : les développeurs ne se rendent pas compte que leur modification du code rend la documentation caduque."
+    },
+    {
+      "heading": "La rédaction confiée aux modèles de langage",
+      "refs": [
+        "source-0926790883f826feb45f612f"
+      ],
+      "text": "Les grands modèles de langage, programmes capables de produire du texte à partir d'une consigne, peuvent aussi rédiger de la documentation de code. Une étude diffusée sur arXiv en a comparé cinq : GPT-3.5, GPT-4, Bard, Llama 2 et StarChat. Les textes produits étaient notés notamment sur leur exactitude, leur caractère complet et leur lisibilité, à l'aide de listes de points à vérifier.\n\nÀ l'exception de StarChat, les modèles ont obtenu des résultats équivalents ou supérieurs à ceux de la documentation d'origine, écrite par des humains. La qualité baissait nettement lorsqu'il fallait décrire un fichier entier plutôt qu'une ligne ou une fonction, c'est-à-dire un bloc de code chargé d'une tâche précise.\n\nLa portée de ce résultat est étroite. L'essai reposait sur 14 extraits de code, tous en langage Python. Les auteurs n'ont pas évalué la description de dossiers entiers, que la plupart de ces modèles ne pouvaient pas traiter à l'époque. On ne peut donc pas en conclure que ces outils savent documenter un logiciel complet, ni qu'ils maintiennent les textes à jour dans la durée. Le résultat ne vaut pas non plus pour des modèles plus récents."
+    }
+  ],
+  "slug": "article-2480464c6cd88348c9238e85",
+  "sources": [
+    {
+      "edition": "web-e8a344483e67e92e · 2026-12-28 · 9c67b6a444c2b8d04ae06baccd928ffd53ef2d7a937ef3432652d57fa89ff20d",
+      "id": "source-9ff129e24d37295ae836679f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2402.11048",
+      "policy": {
+        "attribution": "[2402.11048] Towards identifying and minimizing customer-facing documentation debt · web-e8a344483e67e92e · 2026-12-28 · 9c67b6a444c2b8d04ae06baccd928ffd53ef2d7a937ef3432652d57fa89ff20d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2402.11048] Towards identifying and minimizing customer-facing documentation debt · web-e8a344483e67e92e · 2026-12-28 · 9c67b6a444c2b8d04ae06baccd928ffd53ef2d7a937ef3432652d57fa89ff20d",
+      "url": ""
+    },
+    {
+      "edition": "web-5724321833b3a6e0 · 2026-12-28 · 15ae15942510fd3d5a598f2181a5eb4d5eae04d80875f8e7e255b292abb0d4e4",
+      "id": "source-a3d8c7ec1b89f7fca837a53d",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2212.01479",
+      "policy": {
+        "attribution": "[2212.01479] Detecting Outdated Code Element References in Software Repository Documentation · web-5724321833b3a6e0 · 2026-12-28 · 15ae15942510fd3d5a598f2181a5eb4d5eae04d80875f8e7e255b292abb0d4e4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2212.01479] Detecting Outdated Code Element References in Software Repository Documentation · web-5724321833b3a6e0 · 2026-12-28 · 15ae15942510fd3d5a598f2181a5eb4d5eae04d80875f8e7e255b292abb0d4e4",
+      "url": ""
+    },
+    {
+      "edition": "PMC6301674 · 2026-12-28 · 0b3ae1ed317b76f3a9900d0ec78dc3f418ee98eef44cd89040fd185c688811bc",
+      "id": "source-a6029bf24647c6d224ecc6d6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6301674.1/PMC6301674.1.xml",
+      "policy": {
+        "attribution": "Ten simple rules for documenting scientific software · PMC6301674 · 2026-12-28 · 0b3ae1ed317b76f3a9900d0ec78dc3f418ee98eef44cd89040fd185c688811bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ten simple rules for documenting scientific software · PMC6301674 · 2026-12-28 · 0b3ae1ed317b76f3a9900d0ec78dc3f418ee98eef44cd89040fd185c688811bc",
+      "url": ""
+    },
+    {
+      "edition": "web-7e4a37d5e111a583 · 2026-12-28 · b81c587cb5b13b07c185d1fb1a2c352b92a5531b9a106cfb55cb67836a4c6734",
+      "id": "source-3571275c191d76c13bd4414a",
+      "locator": "https://www.writethedocs.org/guide/docs-as-code/",
+      "policy": {
+        "attribution": "Docs as code — Write the Docs · web-7e4a37d5e111a583 · 2026-12-28 · b81c587cb5b13b07c185d1fb1a2c352b92a5531b9a106cfb55cb67836a4c6734",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Docs as code — Write the Docs · web-7e4a37d5e111a583 · 2026-12-28 · b81c587cb5b13b07c185d1fb1a2c352b92a5531b9a106cfb55cb67836a4c6734",
+      "url": ""
+    },
+    {
+      "edition": "web-2c4d4e3ed924dc65 · 2026-12-28 · f1086db9f3501bb33cd030fed93f72e97ef22be88fa7064e76945ee5493df9ed",
+      "id": "source-86119b902d41394ea2e306a2",
+      "locator": "https://www.diataxis.fr/start-here/",
+      "policy": {
+        "attribution": "Start here - Diátaxis in five minutes - Diátaxis · web-2c4d4e3ed924dc65 · 2026-12-28 · f1086db9f3501bb33cd030fed93f72e97ef22be88fa7064e76945ee5493df9ed",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Start here - Diátaxis in five minutes - Diátaxis · web-2c4d4e3ed924dc65 · 2026-12-28 · f1086db9f3501bb33cd030fed93f72e97ef22be88fa7064e76945ee5493df9ed",
+      "url": ""
+    },
+    {
+      "edition": "web-8863a08a20d95447 · 2026-12-28 · 5a85d82c7c4d1de8ae67bfd929d9eebcb000a794bcacf588302a0d86266433d0",
+      "id": "source-59a8b5bf7528bf1ef57f57e7",
+      "locator": "https://en.wikipedia.org/wiki/User_documentation",
+      "policy": {
+        "attribution": "End user - Wikipedia · web-8863a08a20d95447 · 2026-12-28 · 5a85d82c7c4d1de8ae67bfd929d9eebcb000a794bcacf588302a0d86266433d0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "End user - Wikipedia · web-8863a08a20d95447 · 2026-12-28 · 5a85d82c7c4d1de8ae67bfd929d9eebcb000a794bcacf588302a0d86266433d0",
+      "url": ""
+    },
+    {
+      "edition": "web-f83ca00e82f47705 · 2026-12-28 · df4b4f4cf3d8d72ad81bb1ff331c8ce98f360e90e043a730e5fc5b74cc6bdc89",
+      "id": "source-54851f93e933516242b635fb",
+      "locator": "https://en.wikipedia.org/wiki/Software_documentation",
+      "policy": {
+        "attribution": "Software documentation - Wikipedia · web-f83ca00e82f47705 · 2026-12-28 · df4b4f4cf3d8d72ad81bb1ff331c8ce98f360e90e043a730e5fc5b74cc6bdc89",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Software documentation - Wikipedia · web-f83ca00e82f47705 · 2026-12-28 · df4b4f4cf3d8d72ad81bb1ff331c8ce98f360e90e043a730e5fc5b74cc6bdc89",
+      "url": ""
+    },
+    {
+      "edition": "web-839d497a91d5be72 · 2026-12-28 · 446c3e3bbc18e5de0197c3ab905038499e80e07390c75013bf8f315e0b7326f3",
+      "id": "source-349bdd945cd10e656a1091df",
+      "locator": "https://manpages.bsd.lv/history.html",
+      "policy": {
+        "attribution": "History of Unix Manpages · web-839d497a91d5be72 · 2026-12-28 · 446c3e3bbc18e5de0197c3ab905038499e80e07390c75013bf8f315e0b7326f3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Unix Manpages · web-839d497a91d5be72 · 2026-12-28 · 446c3e3bbc18e5de0197c3ab905038499e80e07390c75013bf8f315e0b7326f3",
+      "url": ""
+    },
+    {
+      "edition": "web-0ae9e5d87ea44b22 · 2026-12-28 · e402475ff1c1740f6d695194232412a3beb81b98dc252b3002bc53ebf85cc4d4",
+      "id": "source-4da6aa127e822cca8011b8a4",
+      "locator": "https://en.wikipedia.org/wiki/Literate_programming",
+      "policy": {
+        "attribution": "Literate programming - Wikipedia · web-0ae9e5d87ea44b22 · 2026-12-28 · e402475ff1c1740f6d695194232412a3beb81b98dc252b3002bc53ebf85cc4d4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Literate programming - Wikipedia · web-0ae9e5d87ea44b22 · 2026-12-28 · e402475ff1c1740f6d695194232412a3beb81b98dc252b3002bc53ebf85cc4d4",
+      "url": ""
+    },
+    {
+      "edition": "web-5ea84ad8d43ae082 · 2026-12-28 · 1f16fc5aaab8eaad10ad788a60a72e16ebf977be4ed5bea3431418a5270fa789",
+      "id": "source-0926790883f826feb45f612f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2312.10349",
+      "policy": {
+        "attribution": "[2312.10349] A Comparative Analysis of Large Language Models for Code Documentation Generation · web-5ea84ad8d43ae082 · 2026-12-28 · 1f16fc5aaab8eaad10ad788a60a72e16ebf977be4ed5bea3431418a5270fa789",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2312.10349] A Comparative Analysis of Large Language Models for Code Documentation Generation · web-5ea84ad8d43ae082 · 2026-12-28 · 1f16fc5aaab8eaad10ad788a60a72e16ebf977be4ed5bea3431418a5270fa789",
+      "url": ""
+    }
+  ],
+  "title": "Documentation logicielle",
+  "type": "Article"
+}
