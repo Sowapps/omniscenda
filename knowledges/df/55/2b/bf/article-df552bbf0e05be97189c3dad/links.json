@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Tableau informatique",
+    "proper": false,
     "forms": [
+      "Tableau informatique",
+      "tableaux informatiques",
       "tableau",
       "array"
     ]
