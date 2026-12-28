@@ -1,9 +1,43 @@
 {
-  "texts": {},
+  "texts": {
+    "516c15efc018decaa537473b52a9f84cbf3fc49364c84f79c69c9a1b56244de7": [
+      [
+        171,
+        181,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "4a436a56e36b3fa0890fedeae5e21d32cb2d03fabf37bce8683bb8b4fed7d15d": [
+      [
+        616,
+        621,
+        "article-0bde9d7969b462f71361a120"
+      ],
+      [
+        889,
+        895,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        1214,
+        1224,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "8d48236dd7777b5b4e413ea2c64dbb277ee3a9576aa85a0bab0dd6fa82ba69e3": [
+      [
+        609,
+        613,
+        "article-4fac6bd04c479c7f657129b7"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Azote du sol",
+    "proper": false,
     "forms": [
+      "Azote du sol",
       "azote des sols",
       "azote dans le sol"
     ]
