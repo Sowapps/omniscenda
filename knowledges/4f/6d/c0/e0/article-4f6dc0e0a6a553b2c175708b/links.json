@@ -45,6 +45,11 @@
     ],
     "0c5b7084c5b992c01e0518ac0d0105e3b1b22acadb94e660ba1add4620c862f3": [
       [
+        43,
+        47,
+        "article-dfb1ac3143ac5953bd62cadf"
+      ],
+      [
         566,
         573,
         "article-f0e0da4f6a9e6bd9938fd14f"
@@ -69,6 +74,25 @@
         108,
         122,
         "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "f9134733d0d9fb1c64f2542c6eff4ea48243aafc4c0baf8b7b316552616b673a": [
+      [
+        3,
+        8,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ],
+      [
+        231,
+        236,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "1413aac93a4a9db8e1432f95f6b6963cdc2ad1e03ede1c870ae5c72a3d13062a": [
+      [
+        191,
+        194,
+        "article-c3b6c04e35fff73611514cde"
       ]
     ]
   },
