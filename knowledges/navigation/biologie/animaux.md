@@ -11,3 +11,4 @@
 - [Loup gris](../../60/01/d8/96/article-6001d896d6408ff4391fe72a/README.md)
 - [Panda géant](../../cb/53/e4/5f/article-cb53e45ff6ba6c267fe9498b/README.md)
 - [Tortue verte](../../d1/6c/a6/c1/article-d16ca6c137a276b698a17153/README.md)
+- [Éléphant de savane d’Afrique](../../da/50/22/d4/article-da5022d44a6ea019fee0ecc8/README.md)
