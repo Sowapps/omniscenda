@@ -1,6 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "09ec8b4410f197bea2e4de0b53512331a51a080abbae525887cfafd0c13bd75e": [
+      [
+        663,
+        666,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        809,
+        815,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        827,
+        837,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "6865973760b1246a315edec377c5e75a1e5de9540d9f1d29c4c03e2fa585fad8": [
+      [
+        1106,
+        1112,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "47c7013894afc2205904c16336e188ad83eb2b7d1bc87a7a83f25c8eb52fe245": [
+      [
+        917,
+        923,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "e45e37faabb6c6094c81d82693df58e591b9e814e8bb9d6debde25b08ad510c4": [
+      [
+        968,
+        974,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Séquoia géant",
     "proper": false,
