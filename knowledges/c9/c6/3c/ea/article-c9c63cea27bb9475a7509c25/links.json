@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "113d27b93e0bc2a7b3860b76a37c740ae23c38140100d1a129280d38cebaeff3": [
+      [
+        1303,
+        1308,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
   "names": {
     "title": "Ben Nevis",
     "proper": true,
