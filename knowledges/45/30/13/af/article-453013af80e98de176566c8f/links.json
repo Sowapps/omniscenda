@@ -1,11 +1,41 @@
 {
-  "texts": {},
+  "texts": {
+    "75a88e9f5df4b7948f783b22a6e6c78069d2d8e24e45dde766874b107a46d4f6": [
+      [
+        337,
+        345,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        562,
+        596,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "6c4069f9fc6725e3accf3883ac62e3aacff57a0a3f94a288181bc300545ede21": [
+      [
+        782,
+        792,
+        "article-44b160fc1739e065f1e2710e"
+      ],
+      [
+        990,
+        1007,
+        "article-4bce9ce670eda72e17ced67a"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Prothèse auditive",
+    "proper": false,
     "forms": [
-      "appareil auditif",
+      "Prothèse auditive",
+      "prothèses auditives",
       "aide auditive",
+      "aides auditives",
+      "appareil auditif",
+      "appareils auditifs",
       "audioprothèse",
       "appareil de correction auditive"
     ]
