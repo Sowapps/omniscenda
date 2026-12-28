@@ -1,9 +1,73 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ceb33236ebff79414ac86a576500f51f1802534942b9f2bc0a71292bf28a12c6": [
+      [
+        428,
+        443,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "6c59fe0457d08926add11fc3ccd5b7f21f97c207ddf782ff80741a04c191269a": [
+      [
+        95,
+        129,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "bca5e9a50556d22297f389a089d3387914537858b14f9e68edb0d7df4e5db02d": [
+      [
+        1107,
+        1132,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        1353,
+        1363,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ]
+  },
+  "refused": {
+    "6c59fe0457d08926add11fc3ccd5b7f21f97c207ddf782ff80741a04c191269a": [
+      [
+        256,
+        267,
+        "article-ab8ebc7fd053152ff46f334e"
+      ],
+      [
+        1001,
+        1012,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "c7cbb3ad3a0c94294b7076b245af43dcf2148c9226385a491ecc41ca304a85ed": [
+      [
+        860,
+        869,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "4c4a380977ba70c4c035208af1ffa7ee69adb3540442cb28030c907f9953633d": [
+      [
+        232,
+        243,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ],
+    "ac753730bd418d8d6a0735ace0b045680a1d8bcfc63c0732a43ba7db7def0136": [
+      [
+        1012,
+        1023,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
   "names": {
     "title": "Ophtalmologie",
+    "proper": false,
     "forms": [
+      "Ophtalmologie",
+      "ophtalmologie médicale et chirurgicale",
       "ophtalmo"
     ]
   }
