@@ -1,9 +1,39 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9cf2aa00718c52a7151292b2859b133c60447e52f11cd18b8ecc02094ce19cd3": [
+      [
+        188,
+        203,
+        "article-561a3d79c36b1ea734a2969f"
+      ],
+      [
+        374,
+        408,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "6dadc56bab3b2e42de72ce8391a78da484edc304f4642f2294a0f4cd0a57f1b1": [
+      [
+        113,
+        124,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
+  "refused": {
+    "6090400e14537fd560243cd71df04527aa94df59cf4bf6a905a75a0fd8a0bb1d": [
+      [
+        77,
+        86,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Mortalité infantile",
+    "proper": false,
     "forms": [
+      "Mortalité infantile",
       "taux de mortalité infantile",
       "TMI"
     ]
