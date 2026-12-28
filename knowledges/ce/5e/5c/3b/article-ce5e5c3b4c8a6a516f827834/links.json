@@ -1,6 +1,22 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "8896b19bd46fa1cedbb5e83ab608eeed0ba1627efdc582b421dfaa66f38dfd34": [
+      [
+        134,
+        144,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "52c0c6205822b5b5ea036e2d15cf40b00cb506626e901507f4af735ec425e66a": [
+      [
+        351,
+        359,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
   "names": {
     "title": "Régime cétogène",
     "proper": false,
