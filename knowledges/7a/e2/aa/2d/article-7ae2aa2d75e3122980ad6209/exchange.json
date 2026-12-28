@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Modèle d'apprentissage automatique, en intelligence artificielle, dont les connexions forment des boucles conservant un état interne pour traiter des données séquentielles comme le texte.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/modeles",
+  "alias": "reseau-de-neurones-recurrent",
+  "filename": "article-7ae2aa2d75e3122980ad6209.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "40b4aa01f46a9fbf6a33f8a8676b541c79a66a450fbbc3ca7feb29638f809380",
+    "layout.json": "15f7b673b609dce09f399677925718614e3161b1097229bda302b7dc20f872f6",
+    "links.json": "352e0419cb628632d51ef297ee2f03bf2d335622b5fd27657a8f8d0dee27edc1",
+    "record.json": "911252651baaf3eba37252bc385f6753dd104f962c5f74300bda55be3adcb9ea"
+  }
+}
