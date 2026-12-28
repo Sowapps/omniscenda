@@ -41,7 +41,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "2f8c7ae010977402498cd621a916c024ccb0f316ce24faa38928650f9b16651f": [
+      [
+        131,
+        138,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        649,
+        656,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Plongement lexical",
     "proper": false,
