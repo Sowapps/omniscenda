@@ -1,9 +1,54 @@
 {
-  "texts": {},
+  "texts": {
+    "62ef6acba8f0304ab3abdda4cdf85c583310ee240a42d9aba3a7a5a26cbdddb7": [
+      [
+        96,
+        106,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        137,
+        150,
+        "article-331ad5ca34586aed064c7b1f"
+      ]
+    ],
+    "8a5464b352af9a0d4b4ee36a717d7cec808a786a786a42a7e49f6e6aa4f09f9b": [
+      [
+        667,
+        682,
+        "article-8d6ffd6b86345845738a85a5"
+      ],
+      [
+        766,
+        771,
+        "article-dfd0ad11778d71ce624f9c42"
+      ],
+      [
+        904,
+        916,
+        "article-f0346d8d2d7207658b32bc38"
+      ],
+      [
+        924,
+        927,
+        "article-b214d822e3a741879ad689ae"
+      ],
+      [
+        1663,
+        1670,
+        "article-50747075d67578d24e74ec08"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Carte mère",
+    "proper": false,
     "forms": [
+      "Carte mère",
+      "cartes mères",
+      "carte-mère",
+      "cartes-mères",
       "carte principale",
       "motherboard",
       "mainboard"
