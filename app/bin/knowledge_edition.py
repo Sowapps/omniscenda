@@ -51,7 +51,7 @@ def written_by():
 @cache
 def read_by():
     """The code that serves the pages. What it accepted once needs no other look while it stays the same."""
-    return sha(b"\0".join(path.read_bytes() for path in (APP / "bin/check-edition.php", *sorted((APP / "src/PrivateV1").glob("*.php")))))
+    return sha(b"\0".join(path.read_bytes() for path in (APP / "bin/check-edition.php", *sorted((APP / "src/PrivateV1").glob("*.php")), *sorted((APP / "packages/php-service/src").rglob("*.php")))))
 
 
 class Dossier:
@@ -224,6 +224,12 @@ class Reading(tree.NAVIGATION["Navigation"]):
         return files, documents
 
 
+def named(filename, key, taken, shown):
+    """The file name of a knowledge. Two instances can choose the same one, so the name made of an identity always stays free for its own knowledge."""
+    own = key + ".json"
+    return filename if filename == own or filename not in taken and filename.removesuffix(".json") not in shown else own
+
+
 def proved(folder, name, digests):
     """Whether a file still holds the bytes that were written."""
     try:
@@ -246,9 +252,8 @@ def compose(chosen, project, former, pending, digests, need):
     held = Files(digests, {key: row["meta"]["filename"] for key, row in before.items()}) if base else Files({}, {})
     filenames, taken, aliases = {}, set(), {"omniscenda"}
     for key, dossier in shown.items():
-        # Two instances can choose the same address. The identity always gives a free one.
         filename, alias = dossier.meta["filename"], dossier.meta["alias"]
-        filename = filename if filename not in taken else key + ".json"
+        filename = named(filename, key, taken, shown)
         alias = alias if alias not in aliases else tree.folder(dossier.title, key, aliases)
         tree.require(tree.NAME.fullmatch(alias) and filename not in taken, "Duplicate or unsafe folder.")
         taken.add(filename)

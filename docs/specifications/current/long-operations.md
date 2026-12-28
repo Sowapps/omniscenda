@@ -11,7 +11,7 @@ The [target](../target/performance.md#finding-an-operation-again) keeps the requ
 | Prepare the pages of a language | `bin/prepare-pages.php LANG`, or the first visit, through `PageEdition::prepare` | One file `LANG-….shelf` in the page folder, shown in one operation | The command prints pages, seconds and memory. `LANG.lock` is held meanwhile |
 | Prepare them beside the visits | `PageEdition::prepareBeside`, when a received edition only holds more | The same file | `….tried` tells the last attempt. A failed one starts again after 30 seconds |
 | Export the whole edition | `GET /api/reader/package` with the type of the composed pages, through `PagePackage::pieces` | The JSON file, complete before its first byte leaves | The answer: a fault gives an error and never a cut file |
-| Export it by the program | R05 with `scope: edition`, through `whole` in `bin/v1_reader.py` and `bin/history.php` | The same package with its receipt | The answer, stopped after 60 seconds |
+| Export it by the program | R05 with `scope: edition`, through `whole` in `bin/v1_reader.py` and `bin/history.php` | The same package with its receipt | The answer, stopped after 60 seconds. It needs the size of the package twice in the temporary folder meanwhile |
 | List or export every text for an older client | `GET /api/reader` and `GET /api/reader/package`, through `ReadingRecords::visible` | One JSON file | The answer |
 
 ## Exchange

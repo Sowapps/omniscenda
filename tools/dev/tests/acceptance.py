@@ -45,8 +45,11 @@ class Review(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "exchange with 2,000 knowledges"):
                     measured()
                 # Twice the same size proves nothing of the growth.
-                receipt.write_text(json.dumps(dict(reading={"present": 583, "more": 2000}, exchange={"present": 2000, "more": 2000})))
+                receipt.write_text(json.dumps(dict(reading={"present": 2000, "more": 2000}, exchange={"present": 2000, "more": 2000})))
                 with self.assertRaisesRegex(ValueError, "more knowledges than the first"):
+                    measured()
+                receipt.write_text(json.dumps(dict(reading={"present": 583, "more": 2000}, exchange={"present": 721, "more": 2001})))
+                with self.assertRaisesRegex(ValueError, "same two numbers"):
                     measured()
                 receipt.write_text(json.dumps(dict(reading={"present": 583, "more": 2000}, exchange={"present": 583, "more": 2000})))
                 measured()

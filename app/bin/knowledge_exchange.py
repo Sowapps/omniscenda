@@ -25,7 +25,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue_tree as tree  # noqa: E402
 from knowledge_edition import (compact, compose, content, described, digests_of, Dossier, few, folded, Light, read_by, readable, Reading,  # noqa: E402
-                               REGISTRY, sha, Shelf, stored, written_by)
+                               named, REGISTRY, sha, Shelf, stored, written_by)
 from v1_core import Problem  # noqa: E402
 from catalogue_navigation import _plain as written  # noqa: E402
 from v1_links import browsed, joined, kept, verified  # noqa: E402
@@ -419,8 +419,7 @@ def assemble(dossiers, project, *, contribution_link=True):
     entries, names, filenames, aliases = {}, {}, set(), {"omniscenda"}
     for key, dossier in shown.items():
         filename, alias = dossier.meta["filename"], dossier.meta["alias"]
-        # Two instances can choose the same address. The identity always gives a free one.
-        filename = filename if filename not in filenames else key + ".json"
+        filename = named(filename, key, filenames, shown)
         alias = alias if alias not in aliases else tree.folder(dossier.title, key, aliases)
         filenames.add(filename)
         aliases.add(alias)

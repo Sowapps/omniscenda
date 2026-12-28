@@ -49,7 +49,7 @@ LIMITS = {
         "export a page": (64, .3, 0), "export everything": (64, 5, 0), "older list of every text": (64, 8, 0), "older export of every text": (64, 8, 0),
         "older export of a text": (64, .3, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
         "R07": (128, 1, 0), "R08": (128, 1, 0), "R09": (128, 1, 0), "R10": (128, 2, 0), "R11": (128, 1, 0), "R12": (128, 1, 0), "R13": (128, 1, 0),
-        "R05 of the whole edition": (128, 10, 1), "R13 of the whole edition": (128, 10, 1), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
+        "R05 of the whole edition": (128, 10, 80), "R13 of the whole edition": (128, 10, 80), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
         "K01": (128, 1, 1), "K02": (128, 1, 1), "A19": (128, 6, 1), "A20": (128, 6, 1), "A21": (128, 6, 1), "O24": (128, 2, 5),
         "look for links": (128, 60, 1), "compare with the plan": (128, 10, 1), "open the texts for a question": (128, 15, 1), "reserve the address of a new text": (128, 60, 1),
     },
@@ -227,7 +227,8 @@ def step(place, name):
         if name.endswith("whole edition"):
             # Through the console, as an operator asks for it.
             (place / "asked.json").write_text(json.dumps(dict(scope="edition")))
-            with open(place / "whole.json", "w+b") as out:
+            (place / "written").mkdir(exist_ok=True)
+            with open(place / "written/whole.json", "w+b") as out:
                 php("bin/console", "export:create", "--key-file", str(home / "keys/founder.key"), "--input", str(place / "asked.json"), keep=out)
                 out.seek(0)
                 receipt = json.loads(out.read(4096).split(b',"package":')[0] + b"}")  # Its head only: the rest stays on the disk.
@@ -444,7 +445,8 @@ def measure(args):
                     table.add(name, limits[name], memory, seconds, 0, fault)
                 (place / "addition.json").write_text(sp.run(["php", "-r", ADDITION, facts["article"]], cwd=APP, env=env, check=True, capture_output=True, text=True).stdout)
                 for name in [name for name in limits if name not in table.done]:
-                    table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge"]))
+                    table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge", place / "written"]))
+                    shutil.rmtree(place / "written", ignore_errors=True)
             if args.only in (None, "exchange"):
                 sp.run(["git", "clone", "-q", "--bare", str(place / "knowledge/repository"), str(place / "remote.git")], check=True, capture_output=True)
                 for name, limit in LIMITS["exchange"].items():

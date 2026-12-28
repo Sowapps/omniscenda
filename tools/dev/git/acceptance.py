@@ -47,7 +47,9 @@ def measured():
     missing = [f"{group} with {name}" for group in tool["LIMITS"] for size, name in (("present", "the present knowledges"), ("more", f"{tool['SIZE']:,} knowledges"))
                if size not in found.get(group, {})]
     require(not missing, "Operations not measured with this code, or over their limit: " + ", ".join(missing) + ". Run tools/dev/checks/operations.py")
-    require(all(row["more"] >= tool["SIZE"] and row["more"] > row["present"] for row in found.values()),
+    sizes = {(row["present"], row["more"]) for row in found.values()}
+    require(len(sizes) == 1, "Every part must be measured with the same two numbers of knowledges.")
+    require(all(more >= tool["SIZE"] and more > present for present, more in sizes),
             "The second measure must hold more knowledges than the first one. Give a larger number to --knowledges.")
 
 

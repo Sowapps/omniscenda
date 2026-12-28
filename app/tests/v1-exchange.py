@@ -515,15 +515,18 @@ class ExchangeTests(unittest.TestCase):
 
     def test_two_knowledges_with_the_same_file_name_both_stay(self):
         """Two instances can choose the same name. The one read first takes it, and the other one gets its own."""
-        self.accept(self.forge, 5, entry(5))
-        name = f"{identity(5)}.json" if (self.forge.current() / f"knowledges/{identity(5)}.json").is_file() else "subject-5.json"
-        incoming = exchange.pack(identity(4), entry(4), group="catalogue/fixtures", alias="subject-4", filename=name, origin="production")
-        self.operation(self.forge.accept, incoming)
-        now = self.forge.current()
-        shown = exchange.Catalogue(now)
-        self.assertLessEqual({identity(4), identity(5)}, shown.dossiers().keys())
-        files, _ = exchange.assemble({**shown.dossiers(), **shown.withdrawn}, project())
-        self.assertEqual(files, tree.scan(now))
+        def accept(number, name):
+            self.operation(self.forge.accept, exchange.pack(identity(number), entry(number), group="catalogue/fixtures", alias=f"subject-{number}", filename=name, origin="production"))
+
+        # An ordinary name, then the one that another knowledge has from its identity.
+        for installed, incoming, name in ((5, 4, "subject-5.json"), (7, 6, f"{identity(7)}.json")):
+            accept(installed, name)
+            accept(incoming, name)
+            now = self.forge.current()
+            shown = exchange.Catalogue(now)
+            self.assertLessEqual({identity(installed), identity(incoming)}, shown.dossiers().keys())
+            files, _ = exchange.assemble({**shown.dossiers(), **shown.withdrawn}, project())
+            self.assertEqual(files, tree.scan(now))
 
     def test_another_code_reads_the_present_edition_again(self):
         self.accept(self.forge, 4, entry(4, target=1))
