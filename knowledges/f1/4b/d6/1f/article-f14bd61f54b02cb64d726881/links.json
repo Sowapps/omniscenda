@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Rhume",
+    "proper": false,
     "forms": [
+      "Rhume",
+      "rhumes",
       "rhume banal",
       "rhume commun",
       "rhinopharyngite virale",
