@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Espèce éteinte de rhinocéros à épaisse toison, mammifère herbivore des steppes froides d'Eurasie au Pléistocène, étudiée en paléontologie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/especes-disparues",
+  "alias": "rhinoceros-laineux",
+  "filename": "article-24ee0909d4969c125dab73ca.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f4d560f8efe4b7443b0819c511f9656f64b6fb597fb7ff982722e0ed580ddd4a",
+    "layout.json": "11f2627ebbc3650ba3a77baa9d792efd73bf8b834b49856c49dc8e03da2a0189",
+    "links.json": "15b34f6b24a17cfc4034686ecdc877287ab555a82e0abadf1c78c1f474020b70",
+    "record.json": "14f658a7d268e911efd775f531342e73e24cc040e7eb4dc6993747858b435215"
+  }
+}
