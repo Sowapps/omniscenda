@@ -1,6 +1,69 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "58d0565b452f092eb7015643b1406a232722abfce52a2089f1ce52b6d853a1e0": [
+      [
+        213,
+        223,
+        "article-f0346d8d2d7207658b32bc38"
+      ]
+    ],
+    "8713fcbd4978c8dab03c7e36dfc92e9648adc3c7783b54d889ac505180f9b4b5": [
+      [
+        132,
+        142,
+        "article-44b160fc1739e065f1e2710e"
+      ]
+    ],
+    "c7670d812b11afdbe9672cd948d29f0685e2e96114f95dba3af492296c981c8d": [
+      [
+        668,
+        681,
+        "article-331ad5ca34586aed064c7b1f"
+      ]
+    ],
+    "768e82ebaef13b5551836247b9a338523476cf51ba1c548b601f638f560a4766": [
+      [
+        234,
+        248,
+        "article-3deef16f545685c6e2f21a90"
+      ],
+      [
+        403,
+        423,
+        "article-4674f83280560ede034d9450"
+      ]
+    ],
+    "77625135737d9ecfd819f1142ca40a22b819b254356b78ad6fbb9f1f21c19e5b": [
+      [
+        714,
+        728,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "refused": {
+    "58d0565b452f092eb7015643b1406a232722abfce52a2089f1ce52b6d853a1e0": [
+      [
+        608,
+        616,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "8713fcbd4978c8dab03c7e36dfc92e9648adc3c7783b54d889ac505180f9b4b5": [
+      [
+        100,
+        108,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "8160c788b479c3da1624cd5d4d901fcf02c4517a51f43643f15efddd674ba1da": [
+      [
+        952,
+        954,
+        "article-294728bb68b42cd1e309a1c1"
+      ]
+    ]
+  },
   "names": {
     "title": "Disque SSD",
     "proper": false,
