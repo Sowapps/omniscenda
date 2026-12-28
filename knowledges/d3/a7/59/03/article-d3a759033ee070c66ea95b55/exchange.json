@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Système d'exploitation mobile fondé sur le noyau Linux, développé principalement par Google pour les smartphones, tablettes et autres appareils connectés.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/systemes",
+  "alias": "android",
+  "filename": "article-d3a759033ee070c66ea95b55.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c4df840f6ef93d9ba6a61ab1a527b65a46e6fc9caabf946848eeac1ba543a547",
+    "layout.json": "33d82e3fb145a363ecfcce96b58014e0f25e07de74d7833e8b9bcaa7d55d9738",
+    "links.json": "63395df4b409394db57a4408162cdfc653931f7a531c282dd6ee7ae6a0ac0305",
+    "record.json": "0923532fb2c644ce909a08e809ab8225c5b3270b85bd2d7c83428a8cdd6e27a5"
+  }
+}
