@@ -13,9 +13,24 @@
         624,
         "article-ac02e56205951015b811f1ea"
       ]
+    ],
+    "bffecec2179fa09fb76cd3c30d88a77b4912a9b59d908b9b2efb62392887a996": [
+      [
+        1086,
+        1096,
+        "article-d407a5255ae4cb03436d0469"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "226d2c12e8809a46a4c4f0921b083a7bcdded53b078dcdbbd94924b8d177af4b": [
+      [
+        1994,
+        2001,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Cardiologie",
     "proper": false,
