@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "La pédiatrie est la spécialité médicale consacrée à la santé, au développement et aux maladies de l'enfant, de la naissance à l'adolescence.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/disciplines",
+  "alias": "pediatrie",
+  "filename": "article-9a56502f141b0cdce5c66dd2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3915e2883a8e54b1b4ea0782b49fe760899ac55812b8cf1c1fc3a871e86811f6",
+    "layout.json": "e2e6fc455d04338af425abe41d140f26c717e9f7d5488842b322cedc144c2598",
+    "links.json": "0dc0a5b5885d9662e9c689daa7346a1f06173a552b7ed98982239312383263f2",
+    "record.json": "7bd66b2073e1ad48e71ebcef2145b8a4bc4b987ea7794c9e3ebd0764f3dfc7d4"
+  }
+}

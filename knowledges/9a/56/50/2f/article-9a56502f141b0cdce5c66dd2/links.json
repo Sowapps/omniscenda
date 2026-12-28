@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "1fa732345593c93dbcdd0041e2ab2702d153a53f7dbf0dad3b1aa406c754d564": [
+      [
+        1430,
+        1445,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "9dc9357c88b5325af757d6365c2f7e54f4492c728ffe615f4977ff06e7db2041": [
+      [
+        90,
+        124,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        262,
+        273,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ],
+    "28837e19bddbfe589f50090a9634a506b4e6cf38a9693cb1c15f8b7f9ac65752": [
+      [
+        133,
+        143,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ]
+  },
+  "refused": {
+    "1fa732345593c93dbcdd0041e2ab2702d153a53f7dbf0dad3b1aa406c754d564": [
+      [
+        395,
+        404,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "a9df9dd621ee92025be0aa25eb38a58b65e68ea3d8f4f52a1d8255f2238cf00c": [
+      [
+        330,
+        337,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Pédiatrie",
+    "proper": false,
+    "forms": [
+      "Pédiatrie",
+      "médecine pédiatrique",
+      "médecine des enfants",
+      "médecine infantile"
+    ]
+  }
+}
