@@ -1,0 +1,169 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3cec1d46d8d0e7edb6412023",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un antibiotique est un médicament, d'origine naturelle ou synthétique, employé contre les infections causées par des bactéries. Il tue ces bactéries ou empêche leur multiplication. Il appartient à l'ensemble plus vaste des antimicrobiens, qui comprend aussi les antiviraux, les antifongiques et les antiparasitaires. Les antimicrobiens servent à prévenir et à traiter des maladies infectieuses chez l'être humain, l'animal et le végétal. L'efficacité des antibiotiques est menacée par la résistance, c'est-à-dire la capacité de bactéries à ne plus réagir au traitement. Selon l'Organisation mondiale de la santé (OMS), une infection bactérienne courante sur six, parmi celles confirmées en laboratoire dans le monde en 2023, était résistante aux traitements antibiotiques.",
+  "leadRefs": [
+    "source-782f7c5eebe4b2b1d2070a78",
+    "source-853330332bc28c366236fc6e",
+    "source-36324d00988e8e4a92e0a449"
+  ],
+  "policy": {
+    "attribution": "Antibiotique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une catégorie d'antimicrobiens",
+      "refs": [
+        "source-782f7c5eebe4b2b1d2070a78",
+        "source-22dc2a46d2b5a420642448ab",
+        "source-853330332bc28c366236fc6e"
+      ],
+      "text": "Les antimicrobiens se distinguent par le type d'organisme qu'ils visent. Les antibiotiques concernent les bactéries et n'ont aucun effet sur les virus ni sur les champignons. Les virus, les champignons et les parasites relèvent d'autres médicaments : antiviraux, antifongiques et antiparasitaires. Le mot « antimicrobien » n'est donc pas un synonyme d'« antibiotique », même si les deux termes voisinent souvent dans les textes de santé publique.\n\nÀ l'origine, les antibiotiques sont des molécules que des microorganismes fabriquent pour lutter contre des bactéries concurrentes. La médecine emploie aujourd'hui des produits naturels, semi-synthétiques ou entièrement synthétiques. L'histoire de leur découverte n'est pas retracée ici.\n\nSelon l'Institut national de la santé et de la recherche médicale (Inserm), les antibiotiques se fixent sur des cibles précises de la bactérie et s'opposent à sa croissance. Ils peuvent empêcher la fabrication de sa paroi, de son matériel génétique ou de protéines dont elle a besoin. Ils peuvent aussi bloquer certaines voies de son métabolisme, c'est-à-dire des réactions chimiques nécessaires à son fonctionnement. Chaque antibiotique vise une bactérie ou un groupe de bactéries, et non toutes les bactéries.\n\nLes antibiotiques forment ainsi un groupe varié. Le rapport de surveillance publié par l'OMS en 2025 en suit 22, utilisés contre des infections urinaires, digestives ou sanguines et contre la gonorrhée, une infection sexuellement transmissible. Il cite plusieurs familles, dont les céphalosporines, les carbapénèmes et les fluoroquinolones. La correspondance entre chaque famille et son mode d'action n'est pas détaillée ici."
+    },
+    {
+      "heading": "Le choix du traitement",
+      "refs": [
+        "source-782f7c5eebe4b2b1d2070a78",
+        "source-6eb77ab24fd95ab0b8c14036",
+        "source-36324d00988e8e4a92e0a449"
+      ],
+      "text": "Tous les antibiotiques n'ont pas la même place dans les soins. L'OMS distingue notamment deux groupes. Le groupe « Access » réunit des produits dont l'accessibilité est jugée essentielle et qui sont recommandés en première intention, c'est-à-dire comme premier choix, pour la plupart des infections courantes. Le groupe « Watch » rassemble des produits à utiliser de façon sélective, car ils présentent un risque plus élevé de résistance.\n\nD'après l'OMS, le groupe Access ne représentait en 2022 qu'environ 53 % des antibiotiques à usage humain utilisés dans le monde, contre environ 45 % pour le groupe Watch. Dans près d'un tiers des pays, ce second groupe dépassait 70 % de l'utilisation totale. La cible mondiale est qu'au moins 70 % des antibiotiques utilisés proviennent du groupe Access d'ici à 2030.\n\nEn France, la Haute Autorité de santé publie des fiches destinées aux professionnels pour les infections bactériennes courantes de ville. Élaborées avec des sociétés savantes d'infectiologie, elles préconisent le choix du médicament et les durées de traitement les plus courtes possibles. Cette démarche s'inscrit dans un plan national de maîtrise de la résistance. Le produit et la durée propres à chaque infection sont fixés par ces recommandations professionnelles et ne sont pas détaillés ici.\n\nComme tout médicament, les antibiotiques peuvent provoquer des effets indésirables. Le service public de santé britannique (NHS) cite des douleurs d'estomac, de la diarrhée et des nausées ou vomissements. Il signale aussi des réactions allergiques chez certaines personnes, surtout avec la pénicilline et les céphalosporines. Il qualifie de rares les effets graves, sans que cela renseigne sur un produit donné. La fréquence des effets indésirables de chaque antibiotique n'est pas précisée ici."
+    },
+    {
+      "heading": "L'apparition et la diffusion des résistances",
+      "refs": [
+        "source-782f7c5eebe4b2b1d2070a78"
+      ],
+      "text": "La résistance concerne les microbes et non la personne soignée : ce sont les bactéries qui ne réagissent plus au médicament. L'infection devient alors plus difficile à traiter, parfois impossible. Le risque de propagation, de forme grave, de handicap et de décès augmente.\n\nL'OMS place l'usage abusif ou impropre des antibiotiques parmi les principaux responsables. Il peut s'agir d'une prise inutile ou du recours à un produit inadapté. D'autres facteurs interviennent : le manque d'eau potable, d'assainissement et d'hygiène, une prévention insuffisante des infections dans les habitations, les établissements de santé et les exploitations agricoles, ou encore un accès limité aux vaccins, aux outils de diagnostic et aux médicaments.\n\nLes conséquences touchent aussi le système de santé. Selon l'OMS, les hospitalisations s'allongent, les besoins en soins intensifs augmentent et les médecins recourent davantage à des antibiotiques de deuxième intention, employés quand le premier choix ne convient pas."
+    },
+    {
+      "heading": "La surveillance mondiale",
+      "refs": [
+        "source-22dc2a46d2b5a420642448ab"
+      ],
+      "text": "Le rapport de l'OMS publié en 2025 porte sur huit bactéries fréquentes. Entre 2018 et 2023, la résistance y progresse dans plus de 40 % des couples formés par une bactérie et un antibiotique qui ont été suivis, avec une hausse annuelle moyenne de 5 à 15 %. Les écarts entre régions sont marqués : une infection déclarée sur trois était résistante en Asie du Sud-Est et en Méditerranée orientale, contre une sur cinq en Afrique.\n\nLe rapport s'inquiète surtout des bactéries dites à Gram négatif, une grande catégorie qui comprend Escherichia coli et Klebsiella pneumoniae. Dans les infections du sang, ces deux espèces peuvent conduire à une défaillance d'organes et au décès. À l'échelle mondiale, plus de 40 % des E. coli et plus de 55 % des K. pneumoniae résistent aux céphalosporines de troisième génération, que l'OMS présente comme le traitement de premier choix de ces infections. Dans la Région africaine de l'OMS, cette résistance dépasse même 70 %. La résistance aux carbapénèmes, autrefois rare, devient plus fréquente et oblige à employer des antibiotiques de dernier recours, coûteux et souvent indisponibles dans les pays à revenu faible ou intermédiaire.\n\nCes résultats ont des limites. Le nombre de pays participant à la surveillance est passé de 25 en 2016 à 104 en 2023, mais 48 % des pays n'ont transmis aucune donnée cette année-là. Environ la moitié des pays déclarants n'avaient pas encore les moyens de produire des données fiables."
+    },
+    {
+      "heading": "Les décès liés à la résistance",
+      "refs": [
+        "source-6758b804d56be9641fe378fd"
+      ],
+      "text": "Une étude publiée en 2024 dans The Lancet a estimé la mortalité liée à la résistance bactérienne dans 204 pays et territoires de 1990 à 2021. Elle distingue deux mesures. Les décès attribuables sont ceux qui auraient été évités si l'infection résistante avait été remplacée par une infection sensible au traitement. Les décès associés se calculent en imaginant qu'il n'y ait eu aucune infection. Cette seconde mesure est donc plus large et inclut la première.\n\nPour 2021, les auteurs estiment à 1,14 million les décès attribuables, avec un intervalle d'incertitude de 1,00 à 1,28 million. Ils estiment à 4,71 millions les décès associés, avec un intervalle de 4,23 à 5,19 millions. Les tendances divergent selon l'âge. De 1990 à 2021, les décès dus à la résistance ont diminué de plus de 50 % chez les enfants de moins de 5 ans, mais augmenté de plus de 80 % chez les adultes de 70 ans et plus.\n\nLe scénario de référence de l'étude prévoit 1,91 million de décès attribuables en 2050, avec un intervalle d'incertitude de 1,56 à 2,26 millions. Un autre scénario suppose à la fois de meilleurs soins des infections graves et un meilleur accès aux antibiotiques : il éviterait au total 92,0 millions de décès entre 2025 et 2050. Comme il combine ces deux améliorations, ce total ne permet pas d'isoler la part qui reviendrait au seul accès aux médicaments.\n\nIl s'agit d'estimations issues de modèles statistiques, y compris pour des lieux sans données, et non d'un décompte. Les projections dépendent des hypothèses retenues."
+    },
+    {
+      "heading": "Préserver l'efficacité des antibiotiques",
+      "refs": [
+        "source-782f7c5eebe4b2b1d2070a78",
+        "source-22dc2a46d2b5a420642448ab",
+        "source-6758b804d56be9641fe378fd"
+      ],
+      "text": "Selon l'OMS, trop peu de nouveaux antibiotiques sont mis au point pour remplacer ceux qui n'agissent plus. La réponse ne repose pourtant pas uniquement sur de nouveaux médicaments. L'organisation appelle aussi à un usage responsable, à l'accès aux bons produits, à des diagnostics de qualité et à la vaccination.\n\nSon plan d'action mondial pour 2026-2036 suit une approche dite « Une seule santé », qui relie la santé humaine, la santé animale et l'environnement. Il vise à la fois un accès équitable à des antimicrobiens efficaces et leur utilisation appropriée. Il reprend une cible fixée par l'Assemblée générale des Nations unies en 2024 : réduire de 10 % d'ici à 2030 les décès humains associés à la résistance aux antimicrobiens. L'année à partir de laquelle cette baisse se mesure n'est pas précisée ici. Le plan prévoit également de diminuer l'emploi des antimicrobiens dans les systèmes agroalimentaires et de limiter la pollution par leurs résidus.\n\nL'étude du Lancet de 2024 a évalué l'effet possible de nouveaux médicaments actifs contre les bactéries à Gram négatif. Dans ce scénario, projeté jusqu'en 2050, 11,1 millions de décès dus à la résistance pourraient être évités au total. Ce résultat reste une projection et ne préjuge pas du succès de la recherche."
+    }
+  ],
+  "slug": "article-3cec1d46d8d0e7edb6412023",
+  "sources": [
+    {
+      "edition": "web-b25fa162c2d89c20 · 2026-12-28 · 4d31013a05c718999715be764eb80d94621a76c9a5130064db8194ebd38e3e15",
+      "id": "source-782f7c5eebe4b2b1d2070a78",
+      "locator": "https://www.who.int/fr/news-room/fact-sheets/detail/antimicrobial-resistance",
+      "policy": {
+        "attribution": "Principaux repères sur la résistance aux antimicrobiens · web-b25fa162c2d89c20 · 2026-12-28 · 4d31013a05c718999715be764eb80d94621a76c9a5130064db8194ebd38e3e15",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Principaux repères sur la résistance aux antimicrobiens · web-b25fa162c2d89c20 · 2026-12-28 · 4d31013a05c718999715be764eb80d94621a76c9a5130064db8194ebd38e3e15",
+      "url": ""
+    },
+    {
+      "edition": "web-a9abd3fd7dee3bad · 2026-12-28 · e5b91b27f2518e847640b2eb9b5127e49ddcec5f961f1414988ef382625621a0",
+      "id": "source-853330332bc28c366236fc6e",
+      "locator": "https://www.inserm.fr/dossier/resistance-antibiotiques/",
+      "policy": {
+        "attribution": "Résistance aux antibiotiques · Inserm, La science pour la santé · web-a9abd3fd7dee3bad · 2026-12-28 · e5b91b27f2518e847640b2eb9b5127e49ddcec5f961f1414988ef382625621a0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Résistance aux antibiotiques · Inserm, La science pour la santé · web-a9abd3fd7dee3bad · 2026-12-28 · e5b91b27f2518e847640b2eb9b5127e49ddcec5f961f1414988ef382625621a0",
+      "url": ""
+    },
+    {
+      "edition": "web-700a62986bba1394 · 2026-12-28 · 7a85453c10fc5188dc097ec6025999f329ebffab4f68dcc4eb81d16148754d1f",
+      "id": "source-36324d00988e8e4a92e0a449",
+      "locator": "https://www.nhs.uk/medicines/antibiotics/",
+      "policy": {
+        "attribution": "Antibiotics - NHS · web-700a62986bba1394 · 2026-12-28 · 7a85453c10fc5188dc097ec6025999f329ebffab4f68dcc4eb81d16148754d1f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Antibiotics - NHS · web-700a62986bba1394 · 2026-12-28 · 7a85453c10fc5188dc097ec6025999f329ebffab4f68dcc4eb81d16148754d1f",
+      "url": ""
+    },
+    {
+      "edition": "web-c3b8fd3b271da331 · 2026-12-28 · 38f5f6aef97b03d108a4a859915d67371490e71c04fbaeec4f881bdd8299066b",
+      "id": "source-22dc2a46d2b5a420642448ab",
+      "locator": "https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide",
+      "policy": {
+        "attribution": "WHO warns of widespread resistance to common antibiotics worldwide · web-c3b8fd3b271da331 · 2026-12-28 · 38f5f6aef97b03d108a4a859915d67371490e71c04fbaeec4f881bdd8299066b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WHO warns of widespread resistance to common antibiotics worldwide · web-c3b8fd3b271da331 · 2026-12-28 · 38f5f6aef97b03d108a4a859915d67371490e71c04fbaeec4f881bdd8299066b",
+      "url": ""
+    },
+    {
+      "edition": "web-c6a54ff022b9a246 · 2026-12-28 · 0e12edfd166815d79f858164d5304239da802d6120fdda23f2fe07baa03e95e7",
+      "id": "source-6eb77ab24fd95ab0b8c14036",
+      "locator": "https://www.has-sante.fr/jcms/p_3278764/fr/choix-et-durees-d-antibiotherapies-preconisees-dans-les-infections-bacteriennes-courantes",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Choix et durées d’antibiothérapies préconisées dans les infections bactériennes courantes · web-c6a54ff022b9a246 · 2026-12-28 · 0e12edfd166815d79f858164d5304239da802d6120fdda23f2fe07baa03e95e7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Choix et durées d’antibiothérapies préconisées dans les infections bactériennes courantes · web-c6a54ff022b9a246 · 2026-12-28 · 0e12edfd166815d79f858164d5304239da802d6120fdda23f2fe07baa03e95e7",
+      "url": ""
+    },
+    {
+      "edition": "PMC11718157 · 2026-12-28 · c488c21c468101ff84a93d294e16e0f64e293362961c4ee025c8151aaebd65c7",
+      "id": "source-6758b804d56be9641fe378fd",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11718157.1/PMC11718157.1.xml",
+      "policy": {
+        "attribution": "Global burden of bacterial antimicrobial resistance 1990–2021: a systematic analysis with forecasts to 2050 · PMC11718157 · 2026-12-28 · c488c21c468101ff84a93d294e16e0f64e293362961c4ee025c8151aaebd65c7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global burden of bacterial antimicrobial resistance 1990–2021: a systematic analysis with forecasts to 2050 · PMC11718157 · 2026-12-28 · c488c21c468101ff84a93d294e16e0f64e293362961c4ee025c8151aaebd65c7",
+      "url": ""
+    }
+  ],
+  "title": "Antibiotique",
+  "type": "Article"
+}

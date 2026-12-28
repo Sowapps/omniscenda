@@ -1,0 +1,57 @@
+{
+  "texts": {
+    "a72364020593384cd0db75a244a0144689e17c9f61cc6d3f3393ccaee79be567": [
+      [
+        121,
+        131,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        600,
+        634,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "1a56a25f9bb1782aaa7a848500770ba144a2cbe322c9b6be10543a71fac29a7c": [
+      [
+        146,
+        151,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        439,
+        454,
+        "article-561a3d79c36b1ea734a2969f"
+      ],
+      [
+        1019,
+        1029,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "79cdee22776ac802f2c58125303dba964b82d4e396251bdde3389fdef4400d45": [
+      [
+        494,
+        505,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ],
+    "f65b242a51188c8a439fada7ecd789c167ef9b6087485f3a0ead8c553e0c9c7a": [
+      [
+        308,
+        319,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Antibiotique",
+    "proper": false,
+    "forms": [
+      "Antibiotique",
+      "Antibiotiques",
+      "antibiotiques"
+    ]
+  }
+}
