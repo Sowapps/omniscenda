@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Algorithme d'apprentissage automatique supervisé, en intelligence artificielle, qui combine les prédictions de nombreux arbres de décision entraînés sur des échantillons tirés au hasard.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/modeles",
+  "alias": "foret-aleatoire",
+  "filename": "article-8b19df0cc323127f8c50f712.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b9d6200f4ab30a7c52d3ca87cb34fd7ab3bd36149f964b128cc1c308e90dda50",
+    "layout.json": "95f21368ce6d1e7cb15f13f530dd7f1adcf7ef1eb70a0dd4bbf4cf87a4e4bf16",
+    "links.json": "d8163e441033e1f578e7985dd73253184f33e319b0199cb74302c5e9eb92c978",
+    "record.json": "4439afebbd0ad5bdca3385a364aa15b1dc7ac35eca6ef87ca1d3efd56031800a"
+  }
+}
