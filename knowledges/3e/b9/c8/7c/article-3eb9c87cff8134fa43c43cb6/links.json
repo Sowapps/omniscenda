@@ -1,6 +1,26 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "defdc3f9f602be464123d28fddcc87dd07a3f892afed182c095b3dd8d5e36f1a": [
+      [
+        457,
+        464,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        1161,
+        1168,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "40e4130ee1827ce4279bcc9b9febbb78b74cb2c75c7009a5a08c51aa4e2f7466": [
+      [
+        654,
+        659,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
   "names": {
     "title": "La Vierge aux rochers",
     "proper": true,
