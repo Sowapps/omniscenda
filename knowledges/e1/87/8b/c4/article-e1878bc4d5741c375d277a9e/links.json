@@ -3,8 +3,11 @@
   "refused": {},
   "names": {
     "title": "Parc naturel régional du Haut-Languedoc",
+    "proper": true,
     "forms": [
+      "Parc naturel régional du Haut-Languedoc",
       "PNR du Haut-Languedoc",
+      "parc régional du Haut-Languedoc",
       "PNRHL"
     ]
   }
