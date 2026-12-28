@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Espèce d'arbre à feuilles caduques de la famille des Fagacées, répandue en Europe, dont les glands sont portés par de longs pédoncules.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/plantes",
+  "alias": "chene-pedoncule",
+  "filename": "article-57b8995cda7b6c612e3fb2a4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6f5fe983282b46161ace9be8a47c315e654e1ae16d37556bc9749825d5160451",
+    "layout.json": "7426b04ba984b9facdd1c2f731d2d47254b69a3502ce483b2ba03c38a2a72760",
+    "links.json": "a4cd6dc96c32a4c385507778af525a37bdd836a1777376ece1c92cbbf0c5a3e4",
+    "record.json": "1b34fd2d098d3ac3f8073bfa38915447738449f792517c6b56035231a89e3b4c"
+  }
+}
