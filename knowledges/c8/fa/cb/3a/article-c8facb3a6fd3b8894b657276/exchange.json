@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Ensemble des opérations logistiques, dans le domaine alimentaire et pharmaceutique, maintenant sans interruption des produits réfrigérés ou surgelés à basse température, de la production à la consommation.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/conservation",
+  "alias": "chaine-du-froid",
+  "filename": "article-c8facb3a6fd3b8894b657276.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8889b81e3848480e004b6b6c822973d7951a01163a3d5e3cd5c088f3124f4475",
+    "layout.json": "836ba0274398ca7fe5f33eaf26d1adcd1d69ef706fe7fb16205c05d191f83872",
+    "links.json": "973ba485282186905edc09f2964cf4bf0d06366b0cd4bd354fa1e9b336ca8c51",
+    "record.json": "838fb8cd13248da395740308c13b18188d20a733ca9b1d2653accf6ca2c641b2"
+  }
+}

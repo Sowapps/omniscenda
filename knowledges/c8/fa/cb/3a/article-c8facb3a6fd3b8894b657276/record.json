@@ -1,0 +1,137 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c8facb3a6fd3b8894b657276",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La chaîne du froid est l'ensemble des opérations qui maintiennent sans interruption des produits réfrigérés ou surgelés à basse température, de leur fabrication à leur consommation ou à leur utilisation. Elle concerne surtout les aliments périssables et certains produits de santé, en particulier les vaccins. Pour les aliments, le froid limite ou arrête la multiplication des micro-organismes. Pour les vaccins, il aide à conserver l'activité, c'est-à-dire la capacité à protéger la personne ou l'animal vacciné. Le terme de chaîne souligne que chaque étape compte : fabrication, stockage, transport, distribution, puis conservation chez l'utilisateur final. Une hausse de température à une seule étape peut suffire à abîmer un produit, et un froid trop intense peut aussi endommager les vaccins sensibles au gel.",
+  "leadRefs": [
+    "source-99cc8dd9a7211d9e909d0654",
+    "source-4db8189fcd02a716320f404b",
+    "source-6f29872ce4fc83da1f8e104b",
+    "source-7e359efe61beae00baf90333"
+  ],
+  "policy": {
+    "attribution": "Chaîne du froid",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Froid positif et froid négatif",
+      "refs": [
+        "source-99cc8dd9a7211d9e909d0654",
+        "source-4db8189fcd02a716320f404b"
+      ],
+      "text": "Les professionnels distinguent deux grands régimes. Le froid positif, au-dessus de zéro degré Celsius, est celui des produits réfrigérés. Le froid négatif, au-dessous de zéro, est celui des produits surgelés. Respecter la chaîne du froid ne consiste donc pas à refroidir le plus possible, mais à garder chaque produit dans la plage de température prévue pour lui.\n\nLes vaccins illustrent bien cette nuance. L'Organisation panaméricaine de la santé, bureau régional de l'Organisation mondiale de la santé pour les Amériques, sépare ceux que le gel abîme, conservés au froid positif, de certains vaccins à base de virus ou lyophilisés, c'est-à-dire séchés à froid, qui peuvent être stockés congelés. Les températures exactes dépendent du produit : elles sont fixées par la réglementation, l'étiquetage ou les recommandations professionnelles."
+    },
+    {
+      "heading": "Les maillons, de la fabrication au réfrigérateur",
+      "refs": [
+        "source-99cc8dd9a7211d9e909d0654",
+        "source-6f29872ce4fc83da1f8e104b"
+      ],
+      "text": "Dans l'alimentation, la chaîne commence chez le fabricant et se poursuit par le stockage, le transport et la distribution. Santé.fr, le service public français d'information en santé, rappelle que les exploitants du secteur doivent respecter à ces différents niveaux les températures prescrites par la réglementation ou fixées sous leur responsabilité. Des règles françaises et européennes encadrent leur activité.\n\nLe consommateur en est le dernier acteur. Le trajet entre le magasin et le domicile, puis le réfrigérateur et le congélateur, prolongent le travail des professionnels. L'intérieur d'un réfrigérateur n'est pas uniforme : il comporte une zone plus froide que les autres, que la réglementation française prévoit de rendre repérable par un indicateur.\n\nLa rupture peut survenir à tout moment du parcours. Le site français d'information juridique Weblex invite ainsi les transporteurs à repérer les zones à risque et insiste sur l'entretien des véhicules et la formation du personnel. La continuité du froid dépend donc autant de l'organisation que des machines."
+    },
+    {
+      "heading": "L'effet du froid sur les aliments",
+      "refs": [
+        "source-99cc8dd9a7211d9e909d0654"
+      ],
+      "text": "Un aliment peut porter des micro-organismes, dont certains provoquent des intoxications alimentaires. Le froid freine leur multiplication et peut l'arrêter. Arrêter la multiplication ne signifie pas stériliser : le froid n'est pas présenté ici comme un moyen de rendre sain un aliment déjà contaminé.\n\nQuand la température monte, la croissance microbienne s'accélère et la durée de vie du produit diminue. La date inscrite sur l'étiquette perd alors sa valeur, car elle suppose que la température de conservation indiquée a été respectée. L'aspect, le goût, l'odeur ou la texture peuvent aussi se dégrader.\n\nSanté.fr cite parmi les germes susceptibles de proliférer les salmonelles, le staphylocoque doré et Listeria monocytogenes, la bactérie responsable de la listériose. Selon ce service, la majorité des intoxications liées à une rupture de la chaîne du froid sont bénignes, mais la prolifération de certains germes peut rendre un produit impropre à la consommation. Bénigne en majorité ne veut pas dire toujours sans gravité."
+    },
+    {
+      "heading": "L'organisation du froid pour les vaccins",
+      "refs": [
+        "source-6f29872ce4fc83da1f8e104b",
+        "source-4db8189fcd02a716320f404b"
+      ],
+      "text": "La chaîne du froid s'applique aussi aux médicaments. Celle des vaccins est définie par l'Organisation panaméricaine de la santé comme un ensemble de règles et de procédures assurant leur bon stockage et leur bonne distribution, du niveau national jusqu'au niveau local. Elle s'appuie sur des équipements de réfrigération. L'organisation la distingue de la chaîne d'approvisionnement, qui veille à ce que chaque centre de santé reçoive ses vaccins au bon moment, en quantité voulue et dans de bonnes conditions.\n\nPendant le transport, les vaccins peuvent voyager dans des conteneurs isothermes garnis d'accumulateurs de froid, des blocs remplis d'eau gelée. La préparation de ces blocs est un point délicat, car un contenu trop froid menace les vaccins sensibles au gel.\n\nL'organisation indique que, lors de la création de son unité de vaccination en 1977, ses équipes et celles des programmes nationaux voyaient déjà dans la chaîne du froid la colonne vertébrale du programme. Cette date concerne la vaccination dans les Amériques et ne marque pas la naissance de la chaîne du froid, dont l'histoire alimentaire n'est pas retracée ici."
+    },
+    {
+      "heading": "Pertes et dommages invisibles",
+      "refs": [
+        "source-7e359efe61beae00baf90333"
+      ],
+      "text": "Un vaccin mal conservé peut perdre de son activité sans que personne ne s'en aperçoive. Une revue systématique publiée en 2022 dans la revue Vaccines, consacrée aux vaccins vétérinaires, souligne ce danger : des doses affaiblies risquent alors d'être administrées, et les personnes qui les reçoivent restent plus exposées à l'infection.\n\nLa même revue rapporte, d'après un travail antérieur, que la moitié des vaccins humains fournis seraient gaspillés faute de capacités suffisantes dans la chaîne du froid. Ce chiffre est une estimation reprise par les auteurs, et non un résultat de leur étude. Il ne permet pas de connaître la situation d'un pays donné. Pour les vaccins vétérinaires, les auteurs précisent qu'il n'existe pas d'étude équivalente et supposent seulement des proportions voisines."
+    },
+    {
+      "heading": "Vers des vaccins moins dépendants du froid",
+      "refs": [
+        "source-7e359efe61beae00baf90333"
+      ],
+      "text": "Une autre voie consiste à rendre les produits plus résistants. On appelle thermostable un vaccin qui supporte mieux la chaleur. Selon la revue de 2022, un approvisionnement suffisant en vaccins stables à la chaleur a été indispensable à l'éradication de la variole chez l'humain et de la peste bovine chez le bétail. Pourtant, ses auteurs constatent qu'en 2021 la grande majorité des vaccins humains et animaux dépendait encore de la chaîne du froid.\n\nLes auteurs ont retenu 78 études vétérinaires. Certaines ne donnaient pas d'information sur la résistance des vaccins à la chaleur. D'autres l'ont évaluée dans des conditions très diverses, de 3 à 4 jours à 40 °C jusqu'à 12 mois à 25 °C. Le séchage, associé à des stabilisants, était la méthode la plus utilisée pour améliorer cette résistance. Une seule étude portait sur l'exposition au gel, ce qui laisse ce risque mal connu dans cet ensemble de travaux.\n\nLa revue cite aussi une simulation menée pour le Niger : un seul vaccin rendu thermostable y libérerait une place notable dans les stockages froids pour les autres. Il s'agit d'un modèle informatique, pas d'une observation de terrain. Enfin, deux études de terrain ont montré que des vaccins vétérinaires du commerce provoquaient encore une réponse immunitaire après une conservation bien plus chaude que prévu. Les auteurs parlent de résultats préliminaires, qui ne valent pas pour tous les vaccins."
+    }
+  ],
+  "slug": "article-c8facb3a6fd3b8894b657276",
+  "sources": [
+    {
+      "edition": "web-9dd9858acd87ea32 · 2026-12-28 · a1844521b27702e2661d587dc0a928f8519384f65b5e7f2ca869cad80a54cc01",
+      "id": "source-99cc8dd9a7211d9e909d0654",
+      "locator": "https://www.sante.fr/la-chaine-du-froid-adoptez-les-bons-reflexes",
+      "policy": {
+        "attribution": "La chaîne du froid : adoptez les bons réflexes ! | Santé.fr · web-9dd9858acd87ea32 · 2026-12-28 · a1844521b27702e2661d587dc0a928f8519384f65b5e7f2ca869cad80a54cc01",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La chaîne du froid : adoptez les bons réflexes ! | Santé.fr · web-9dd9858acd87ea32 · 2026-12-28 · a1844521b27702e2661d587dc0a928f8519384f65b5e7f2ca869cad80a54cc01",
+      "url": ""
+    },
+    {
+      "edition": "web-21a9c76947c71ecf · 2026-12-28 · 324301aeb11214622cb4c76ee1f4a626998aaa944363ab5ad7a0edb379ec15d9",
+      "id": "source-4db8189fcd02a716320f404b",
+      "locator": "https://www.paho.org/en/immunization/cold-chain",
+      "policy": {
+        "attribution": "Cold Chain - PAHO/WHO | Pan American Health Organization · web-21a9c76947c71ecf · 2026-12-28 · 324301aeb11214622cb4c76ee1f4a626998aaa944363ab5ad7a0edb379ec15d9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cold Chain - PAHO/WHO | Pan American Health Organization · web-21a9c76947c71ecf · 2026-12-28 · 324301aeb11214622cb4c76ee1f4a626998aaa944363ab5ad7a0edb379ec15d9",
+      "url": ""
+    },
+    {
+      "edition": "web-ae5471b9382a9e2b · 2026-12-28 · 11cf6816a234dcc4604e44e6684d4f4b7ed8c9a075867d7dfd77a1f5e9b2c146",
+      "id": "source-6f29872ce4fc83da1f8e104b",
+      "locator": "https://www.weblex.fr/fiches-conseils/chaine-du-froid-transporteur",
+      "policy": {
+        "attribution": "Chaîne du froid : ce qu’il faut savoir | Weblex · web-ae5471b9382a9e2b · 2026-12-28 · 11cf6816a234dcc4604e44e6684d4f4b7ed8c9a075867d7dfd77a1f5e9b2c146",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chaîne du froid : ce qu’il faut savoir | Weblex · web-ae5471b9382a9e2b · 2026-12-28 · 11cf6816a234dcc4604e44e6684d4f4b7ed8c9a075867d7dfd77a1f5e9b2c146",
+      "url": ""
+    },
+    {
+      "edition": "PMC8876287 · 2026-12-28 · 4c953c8547fc0ff64c00a4c4577c23a9c5526164441b3d0731cf226a480e9a30",
+      "id": "source-7e359efe61beae00baf90333",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8876287.1/PMC8876287.1.xml",
+      "policy": {
+        "attribution": "Thermostable Vaccines in Veterinary Medicine: State of the Art and Opportunities to Be Seized · PMC8876287 · 2026-12-28 · 4c953c8547fc0ff64c00a4c4577c23a9c5526164441b3d0731cf226a480e9a30",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Thermostable Vaccines in Veterinary Medicine: State of the Art and Opportunities to Be Seized · PMC8876287 · 2026-12-28 · 4c953c8547fc0ff64c00a4c4577c23a9c5526164441b3d0731cf226a480e9a30",
+      "url": ""
+    }
+  ],
+  "title": "Chaîne du froid",
+  "type": "Article"
+}
