@@ -1,0 +1,21 @@
+{
+  "clinical": false,
+  "meaning": "Structure de mathématiques discrètes et d'informatique, formée de sommets reliés par des arêtes, étudiée en théorie des graphes et servant à modéliser des réseaux.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/structures-de-donnees",
+  "alias": "graphe-mathematiques",
+  "filename": "article-50c0e44979242ee880c9e7ad.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8efb437080369086dcdfdb47e5df9281d2cb81e0ca0166628cd8e3a8409a0d81",
+    "layout.json": "441e17a9bc9c42349ea2dbc4d782b6da13896e16c57e81cfa5256c81eedc54d1",
+    "record.json": "452b42d0d05f1d6fd7dc910d86ecb8c9ecae9ecb74c97fee602bb105a1a088ca"
+  }
+}

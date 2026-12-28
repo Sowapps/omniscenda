@@ -1,0 +1,192 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-50c0e44979242ee880c9e7ad",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En mathématiques discrètes et en informatique, un graphe est une structure formée d'un ensemble de sommets, aussi appelés nœuds, et d'un ensemble d'arêtes qui relient ces sommets deux à deux. Il indique quels objets sont en relation, sans tenir compte de leur distance réelle ni de la forme du dessin. Cette simplicité permet de représenter aussi bien les ponts d'une ville qu'un circuit électrique ou un réseau de communication. La théorie des graphes, branche des mathématiques discrètes, étudie les propriétés de ces structures. L'informatique s'en sert pour organiser des données et pour résoudre des problèmes de parcours.",
+  "leadRefs": [
+    "source-f672a35f91f5461fcc110f90",
+    "source-959f4fd8a75fc4dbf446f815",
+    "source-8d3d5915e74298d0bb9a3e2d",
+    "source-2553e0de459378b1ddac7bfd"
+  ],
+  "policy": {
+    "attribution": "Graphe (mathématiques)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Sommets, arêtes et principales familles",
+      "refs": [
+        "source-2553e0de459378b1ddac7bfd",
+        "source-959f4fd8a75fc4dbf446f815",
+        "source-69a56f1358c4a7b7cbc38325",
+        "source-8d3d5915e74298d0bb9a3e2d",
+        "source-4ee00502b57581d140bf0f17",
+        "source-f672a35f91f5461fcc110f90"
+      ],
+      "text": "Deux sommets joints par une arête sont dits adjacents. Le degré d'un sommet est le nombre d'arêtes qui y aboutissent. Un graphe est connexe si, en suivant les arêtes, on peut aller de n'importe quel sommet à n'importe quel autre. Sinon, il se décompose de façon unique en morceaux connexes.\n\nLa définition varie selon les besoins. Le mathématicien Dénes Kőnig, dans un article dont une traduction anglaise est diffusée sur arXiv, part d'un nombre fini de points et admet plusieurs arêtes entre deux mêmes points. D'autres énoncés excluent ces arêtes multiples, ainsi que les boucles, c'est-à-dire les arêtes qui relient un sommet à lui-même.\n\nDans un graphe non orienté, une arête n'a pas de sens de parcours. Dans un graphe orienté, elle va d'un sommet vers un autre, comme une rue à sens unique. On distingue alors le degré entrant, nombre d'arêtes qui arrivent au sommet, et le degré sortant, nombre d'arêtes qui en partent. Un graphe est pondéré lorsque ses arêtes portent un nombre, appelé poids, qui peut exprimer une distance ou un temps de trajet.\n\nCertaines familles reviennent souvent. Un graphe complet contient toutes les arêtes possibles. Un arbre est un graphe connexe sans cycle, autrement dit sans trajet fermé qui ramène au départ par des arêtes toutes différentes. Un graphe est biparti si ses sommets se répartissent en deux classes de telle sorte que chaque arête joigne une classe à l'autre. Kőnig donne pour exemple les arêtes d'un cube."
+    },
+    {
+      "heading": "Des ponts de Königsberg à une discipline",
+      "refs": [
+        "source-959f4fd8a75fc4dbf446f815",
+        "source-2553e0de459378b1ddac7bfd",
+        "source-8d3d5915e74298d0bb9a3e2d"
+      ],
+      "text": "L'origine de la théorie est généralement rattachée à une énigme. La ville de Königsberg, aujourd'hui Kaliningrad, en Russie, comptait sept ponts sur la rivière Pregel. Pouvait-on se promener en franchissant chaque pont une seule fois ? Leonhard Euler montra en 1736 que non, grâce à une règle valable pour toutes les configurations de ce type. Son article est considéré comme le premier de l'histoire de la théorie des graphes.\n\nEn langage actuel, chaque rive et chaque île devient un sommet, et chaque pont une arête. Les quatre sommets obtenus sont de degré trois ou cinq, donc tous impairs. Or, dans un graphe connexe, un trajet qui emprunte chaque arête exactement une fois n'est possible que si aucun sommet, ou exactement deux, est de degré impair. S'il n'y en a aucun, on peut revenir à son point de départ. S'il y en a deux, le trajet va de l'un à l'autre.\n\nAu XIXe siècle, d'autres questions menèrent à des idées voisines. Les équations de Gustav Kirchhoff sur les courants et les tensions reviennent à représenter un circuit électrique par un graphe. Arthur Cayley, qui cherchait à compter les isomères d'hydrocarbures saturés, molécules de même formule mais d'agencement différent, fut conduit à dénombrer des arbres.\n\nAu début du XXe siècle, on disait aussi carte, réseau, diagramme ou labyrinthe. Selon l'Encyclopedia of Mathematics, le mot « graphe » a pris le dessus après la monographie que Kőnig publia en 1936 et qui passait en revue les faits alors connus. La même encyclopédie relie l'élargissement du domaine, à la fin des années 1940 et au début des années 1950, surtout à l'essor de la cybernétique, science de la commande et de la communication, et des techniques de calcul."
+    },
+    {
+      "heading": "Quelques grandes questions de la théorie",
+      "refs": [
+        "source-2553e0de459378b1ddac7bfd",
+        "source-8d3d5915e74298d0bb9a3e2d",
+        "source-69a56f1358c4a7b7cbc38325"
+      ],
+      "text": "Parcourir toutes les arêtes et visiter tous les sommets sont deux problèmes d'apparence proche, mais de nature différente. Pour le premier, il suffit d'examiner la connexité et les degrés. Pour le second, qui consiste à trouver un cycle passant une fois par chaque sommet, dit hamiltonien, l'Encyclopedia of Mathematics ne signale que des conditions suffisantes : elles garantissent qu'un tel cycle existe, mais leur absence ne prouve pas le contraire. Le problème du voyageur de commerce en est une version pondérée : on y cherche le cycle hamiltonien de poids total minimal.\n\nUne autre famille de questions porte sur le dessin. Un graphe est planaire si on peut le tracer dans le plan sans que ses arêtes se croisent. Le critère de Pontriaguine-Kuratowski ramène cette propriété à deux obstacles : le graphe complet à cinq sommets et le graphe biparti complet, où chacun des trois sommets d'une classe est relié aux trois sommets de l'autre. Un graphe est planaire si, et seulement si, il ne contient aucun des deux, même sous une forme où des sommets supplémentaires ont été insérés sur les arêtes.\n\nLes liens entre deux classes d'objets forment un troisième thème. Kőnig appelle régulier un graphe dont tous les sommets ont le même degré. Il énonce que, dans un graphe biparti régulier, on peut choisir des arêtes de façon que chaque sommet en touche exactement une. Il en tire des résultats sur les tableaux de nombres appelés matrices."
+    },
+    {
+      "heading": "La coloration et le théorème des quatre couleurs",
+      "refs": [
+        "source-8d3d5915e74298d0bb9a3e2d",
+        "source-ea0df8a17ca0b2a044eafa62"
+      ],
+      "text": "Colorer les sommets d'un graphe consiste à donner des couleurs différentes aux sommets adjacents. Si aucun sommet n'a un degré supérieur à un certain nombre, une couleur de plus que ce nombre suffit toujours, pour un graphe sans boucle ni arête multiple.\n\nUn problème qui a occupé les mathématiciens pendant plus d'un siècle vient des cartes géographiques. En 1852, Francis Guthrie coloriait une carte des comtés d'Angleterre lorsqu'il supposa que quatre couleurs suffisaient pour toute carte plane, sans que deux régions ayant une frontière commune aient la même couleur. L'analogie avec les sommets adjacents est directe, et cette question a stimulé l'étude des graphes.\n\nKenneth Appel et Wolfgang Haken en obtinrent une démonstration en 1976, en faisant examiner par ordinateur 1 936 configurations. Ce recours à la machine laissa sceptiques une partie des mathématiciens, car ils doutaient de la fiabilité d'une telle vérification. En 1997, un groupe de chercheurs ramena le nombre de configurations à environ six cents, toujours avec l'aide du calcul. En 2004, Georges Gonthier contrôla cette seconde preuve étape par étape avec le logiciel de logique Coq, ce qui confirma le théorème. La vérification formelle n'a donc pas supprimé l'ordinateur : elle lui a confié le contrôle du raisonnement lui-même."
+    },
+    {
+      "heading": "Représentation en mémoire et algorithmes",
+      "refs": [
+        "source-f672a35f91f5461fcc110f90",
+        "source-2553e0de459378b1ddac7bfd"
+      ],
+      "text": "Pour traiter un graphe, un programme doit d'abord le stocker. Deux méthodes sont courantes. La matrice d'adjacence est un tableau carré qui possède une ligne et une colonne par sommet, et dont chaque case indique si une arête relie les deux sommets concernés. La place occupée croît comme le carré du nombre de sommets, même si les arêtes sont rares. La liste d'adjacence associe à chaque sommet la liste de ses voisins. Sa taille croît comme la somme du nombre de sommets et du nombre d'arêtes.\n\nLe choix dépend donc de la densité. Un graphe creux, qui a relativement peu d'arêtes, occupe en général moins de place sous forme de listes. Plus le graphe est dense, plus la matrice devient avantageuse, car elle évite de stocker les liens internes nécessaires aux listes. Les listes accélèrent aussi les algorithmes qui examinent tous les voisins de chaque sommet, surtout quand le graphe est creux.\n\nPlusieurs algorithmes servent de base à d'autres calculs. Le parcours en largeur visite d'abord les voisins du point de départ, puis les voisins de ceux-ci, et ainsi de suite. Il donne ainsi les plus courts chemins lorsque la longueur se mesure en nombre d'arêtes. Le parcours en profondeur va au contraire aussi loin que possible avant d'explorer les autres voisins. Tous deux permettent de repérer les morceaux connexes d'un graphe non orienté.\n\nDans un graphe pondéré connexe, l'algorithme de Prim construit un arbre couvrant de poids minimal, c'est-à-dire un arbre qui relie tous les sommets avec le plus petit poids total. Il ajoute à chaque étape l'arête la moins coûteuse qui prolonge l'arbre sans créer de cycle. Cette stratégie de proche en proche atteint ici le meilleur résultat global, ce qui n'est pas garanti pour tous les problèmes."
+    },
+    {
+      "heading": "Modéliser des réseaux réels, et avec quelles réserves",
+      "refs": [
+        "source-8d3d5915e74298d0bb9a3e2d",
+        "source-959f4fd8a75fc4dbf446f815",
+        "source-4ee00502b57581d140bf0f17"
+      ],
+      "text": "Au XXe siècle, les graphes se sont répandus en physique, en chimie, en électrotechnique, en biologie, en économie et en sociologie. L'analyse de fiabilité en donne un exemple concret. Pour savoir si un réseau de communication résiste à des pannes, on cherche combien de chemins sans sommet intermédiaire commun relient deux points. Pour deux sommets non adjacents, le plus grand nombre de tels chemins est égal au plus petit nombre de sommets à retirer pour les séparer.\n\nLe modèle ne retient toutefois que ce qu'on y inscrit. Un graphe sans poids ni orientation ne dit rien des distances ni des sens uniques.\n\nL'existence de lois communes à des réseaux très divers reste, elle, débattue. Beaucoup d'analyses anciennes ont soutenu que les degrés y suivent souvent une loi de puissance : pour les degrés élevés, la proportion de sommets d'un degré donné diminue alors à peu près comme l'inverse d'une puissance de ce degré. Des travaux ultérieurs, dont ceux de Broido et Clauset, ont jugé les indices souvent faibles. Une étude publiée en 2020 dans les Proceedings de la Royal Society, série consacrée aux sciences mathématiques, physiques et de l'ingénieur, a réexaminé les 4482 distributions de degrés de ces deux auteurs. Parmi les réseaux pour lesquels son test était assez sensible pour déceler un écart notable à cette loi, elle en classe environ 64 % comme lois de puissance, et conclut que ces lois ne sont pas rares. Ce résultat dépend du test choisi, qui ne porte que sur les degrés les plus élevés et les compare à un modèle précis de loi de puissance, celui de de Solla Price. Il ne signifie donc pas que l'ensemble des degrés de ces réseaux suit une telle loi. Les auteurs rappellent d'ailleurs qu'au sens strict, parler de loi de puissance pour un réseau fini n'a pas de sens, puisque le degré y est borné par le nombre de sommets."
+    }
+  ],
+  "slug": "article-50c0e44979242ee880c9e7ad",
+  "sources": [
+    {
+      "edition": "web-8561a0bc014873d7 · 2026-12-28 · bc43b23a44e7609d15129450933f7d22ed7efd9f873db7aa89d9c5ca00cc1831",
+      "id": "source-f672a35f91f5461fcc110f90",
+      "locator": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/GraphIntro.html",
+      "policy": {
+        "attribution": "14.1. Graphs Chapter Introduction — CS3 Data Structures & Algorithms · web-8561a0bc014873d7 · 2026-12-28 · bc43b23a44e7609d15129450933f7d22ed7efd9f873db7aa89d9c5ca00cc1831",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "14.1. Graphs Chapter Introduction — CS3 Data Structures & Algorithms · web-8561a0bc014873d7 · 2026-12-28 · bc43b23a44e7609d15129450933f7d22ed7efd9f873db7aa89d9c5ca00cc1831",
+      "url": ""
+    },
+    {
+      "edition": "web-1c01039b7e6acea6 · 2026-12-28 · ac6ccde2d7f91858521c84d85b2f6bb18403833f5eb663bc59a93ec17d899c16",
+      "id": "source-959f4fd8a75fc4dbf446f815",
+      "locator": "https://scilogs.spektrum.de/hlf/the-bridges-of-konigsberg/",
+      "policy": {
+        "attribution": "The Bridges of Königsberg - Heidelberg Laureate Forum - SciLogs - Wissenschaftsblogs · web-1c01039b7e6acea6 · 2026-12-28 · ac6ccde2d7f91858521c84d85b2f6bb18403833f5eb663bc59a93ec17d899c16",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Bridges of Königsberg - Heidelberg Laureate Forum - SciLogs - Wissenschaftsblogs · web-1c01039b7e6acea6 · 2026-12-28 · ac6ccde2d7f91858521c84d85b2f6bb18403833f5eb663bc59a93ec17d899c16",
+      "url": ""
+    },
+    {
+      "edition": "web-4941e4c0d3eda074 · 2026-12-28 · 5dcba016eda08a11be401fc2ae13fff39f85d1537a6346606a0e0374e50f97bf",
+      "id": "source-8d3d5915e74298d0bb9a3e2d",
+      "locator": "https://encyclopediaofmath.org/wiki/Graph_theory",
+      "policy": {
+        "attribution": "Graph theory - Encyclopedia of Mathematics · web-4941e4c0d3eda074 · 2026-12-28 · 5dcba016eda08a11be401fc2ae13fff39f85d1537a6346606a0e0374e50f97bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Graph theory - Encyclopedia of Mathematics · web-4941e4c0d3eda074 · 2026-12-28 · 5dcba016eda08a11be401fc2ae13fff39f85d1537a6346606a0e0374e50f97bf",
+      "url": ""
+    },
+    {
+      "edition": "web-f789577557d73b6c · 2026-12-28 · 5d6179da0a356a4d812f0c6879d9698ed19b3546fc3f7b481e6e9662958125c3",
+      "id": "source-2553e0de459378b1ddac7bfd",
+      "locator": "https://ar5iv.labs.arxiv.org/html/cond-mat/0602129",
+      "policy": {
+        "attribution": "[cond-mat/0602129] Phase Transitions in Combinatorial Optimization Problems · web-f789577557d73b6c · 2026-12-28 · 5d6179da0a356a4d812f0c6879d9698ed19b3546fc3f7b481e6e9662958125c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[cond-mat/0602129] Phase Transitions in Combinatorial Optimization Problems · web-f789577557d73b6c · 2026-12-28 · 5d6179da0a356a4d812f0c6879d9698ed19b3546fc3f7b481e6e9662958125c3",
+      "url": ""
+    },
+    {
+      "edition": "web-28af9977372c1e57 · 2026-12-28 · e79c2b83a162f25e38d52cf1f58fcbbbc417170c87112a5dde32f47bc80844ff",
+      "id": "source-69a56f1358c4a7b7cbc38325",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2412.17140",
+      "policy": {
+        "attribution": "[2412.17140] On graphs and their application to determinant and set theory · web-28af9977372c1e57 · 2026-12-28 · e79c2b83a162f25e38d52cf1f58fcbbbc417170c87112a5dde32f47bc80844ff",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2412.17140] On graphs and their application to determinant and set theory · web-28af9977372c1e57 · 2026-12-28 · e79c2b83a162f25e38d52cf1f58fcbbbc417170c87112a5dde32f47bc80844ff",
+      "url": ""
+    },
+    {
+      "edition": "PMC7544363 · 2026-12-28 · e207a39f3c8ad1370f09e2df5893a022a03139bf0befdebc329f7a5fe9c35ecc",
+      "id": "source-4ee00502b57581d140bf0f17",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7544363.1/PMC7544363.1.xml",
+      "policy": {
+        "attribution": "How rare are power-law networks really? · PMC7544363 · 2026-12-28 · e207a39f3c8ad1370f09e2df5893a022a03139bf0befdebc329f7a5fe9c35ecc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How rare are power-law networks really? · PMC7544363 · 2026-12-28 · e207a39f3c8ad1370f09e2df5893a022a03139bf0befdebc329f7a5fe9c35ecc",
+      "url": ""
+    },
+    {
+      "edition": "web-cb1d1ee5699d1ec7 · 2026-12-28 · b4e1b5ac9e29eb05d90eb6be90966db1c414888c2631c92d075d304bc440b858",
+      "id": "source-ea0df8a17ca0b2a044eafa62",
+      "locator": "https://www.ebsco.com/research-starters/science/four-color-theorem-mathematics/",
+      "policy": {
+        "attribution": "Four color theorem (mathematics) | Science | Research Starters | EBSCOhost · web-cb1d1ee5699d1ec7 · 2026-12-28 · b4e1b5ac9e29eb05d90eb6be90966db1c414888c2631c92d075d304bc440b858",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Four color theorem (mathematics) | Science | Research Starters | EBSCOhost · web-cb1d1ee5699d1ec7 · 2026-12-28 · b4e1b5ac9e29eb05d90eb6be90966db1c414888c2631c92d075d304bc440b858",
+      "url": ""
+    }
+  ],
+  "title": "Graphe (mathématiques)",
+  "type": "Article"
+}
