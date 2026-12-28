@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Le foie humain est un organe abdominal du corps humain, étudié en anatomie, qui assure des fonctions digestives, métaboliques et d'épuration du sang.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/anatomie",
+  "alias": "foie-humain",
+  "filename": "article-e3c18cda2de5093fc0517751.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "61f8f981d81bd7ee328d2884f3a5fb4914fd0714d5d244cf459f434bb0a3bd58",
+    "layout.json": "3d60563364c84ed2f01c495e5c299cbd16099888427dadac49d6d70ca833c782",
+    "links.json": "b9d6e3cc460038b4bc990dc539e11b74dd30d87be72b706adcba0a6db0e27eb9",
+    "record.json": "e1b270fa500a1ced731caa11e6a46e7276230b08127615e0b518f9bad71ac22c"
+  }
+}
