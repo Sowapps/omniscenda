@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Organisation internationale à but non lucratif, basée en Californie, qui élabore et publie le standard informatique Unicode de codage des caractères.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/organismes",
+  "alias": "consortium-unicode",
+  "filename": "article-3a26922d23abf5b9bfd3e306.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c4c6dad6a5fafcb53e67338b5425e60619292dd92b4f8e72617c04a578359be7",
+    "layout.json": "03c40ca6bf16a2e8644e41e5cd93061fe4da49d659fa3d48b011ce5ebf83faa5",
+    "links.json": "48c559a105f6380105e0ff5d2aac14131013d2a8b192921ffe6308c07be14334",
+    "record.json": "ed7f36513a000b3cd20be1fbe5b68b862fe17c4b6967900ff3ada8e8a007981a"
+  }
+}

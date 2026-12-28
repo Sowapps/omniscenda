@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "b6430c1aff6e02fc446f35ffe6e8c3c80d0ed22a141fb606bc9a52b1a32e62e9": [
+      [
+        140,
+        156,
+        "article-50ff6f923c6c6d89ec460c52"
+      ]
+    ],
+    "e301c724ddc9e0076e0965293959d58d2659756935144d7b85c00705eebe7c3d": [
+      [
+        1050,
+        1058,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "13cfd2f4f09190fa567806380014adfcd6488436ba4277016ce9061848d9255c": [
+      [
+        137,
+        140,
+        "article-1d457300c940afb3bdbdc407"
+      ],
+      [
+        172,
+        176,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ]
+  },
+  "refused": {
+    "d0b3b57466501eced18f4e8a0d97c48887c95f7a089130e8654a8c152df16f5b": [
+      [
+        56,
+        63,
+        "article-50ff6f923c6c6d89ec460c52"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Consortium Unicode",
+    "proper": true,
+    "forms": [
+      "Consortium Unicode",
+      "Unicode, Inc.",
+      "Unicode Consortium",
+      "The Unicode Consortium"
+    ]
+  }
+}
