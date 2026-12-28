@@ -46,7 +46,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "c2ef42487c59e85561c9eb89631d8b7a58ac595ead19745ad09c538d87847310": [
+      [
+        202,
+        224,
+        "article-97a76c73c3bb827ce118cdd6"
+      ]
+    ]
+  },
   "names": {
     "title": "Moteur de recherche",
     "proper": false,
