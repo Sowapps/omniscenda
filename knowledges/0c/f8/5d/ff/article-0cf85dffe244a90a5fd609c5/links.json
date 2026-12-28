@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "c93ed6de9f8dacd221fbf211a0ed2bf9042086dc179f12ccb0112156fa213c49": [
+      [
+        499,
+        506,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Variance",
     "proper": false,
