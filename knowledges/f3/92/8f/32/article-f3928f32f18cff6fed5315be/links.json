@@ -3,11 +3,12 @@
   "refused": {},
   "names": {
     "title": "IEEE",
+    "proper": true,
     "forms": [
+      "IEEE",
       "Institute of Electrical and Electronics Engineers",
       "Institut des ingénieurs électriciens et électroniciens",
-      "I.E.E.E.",
-      "IEEE"
+      "I.E.E.E."
     ]
   }
 }
