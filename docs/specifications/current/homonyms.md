@@ -4,9 +4,9 @@ The [target](../target/homonyms.md) keeps the requests of the operator and what 
 
 ## The subject of a title
 
-[One question](../../../app/bin/v1_subjects.py) lists the subjects that French readers look for under a title, each stated in one sentence with a short qualifier, its other names and whether it touches health. The answer is kept beside the study and never asked twice. A precision given with K02 decides. Without it, the place of the title in the programme decides. Without a place, only a meaning that nearly every reader expects is taken.
+[One question](../../../app/bin/v1_subjects.py) lists the subjects that French readers look for under a title, each stated in one sentence with a short qualifier, its other names and whether it touches health. When it says no and a word of the title or of the place suggests the contrary, a second question decides. A doubt keeps the health rules, and a medical place always has them. The answer is kept beside the study and never asked twice. A precision given with K02 decides. Without it, the place of the title in the programme decides. Without a place, only a meaning that nearly every reader expects is taken.
 
-The topics offered are those of the plan, then those that published knowledges already use without being in it. A date in `since` marks a topic added later. After the check of the subjects, the texts of its domain first published before that date, or on it, are compared with it once, twenty at a time. Only an added topic can take one, as a new edition with the same text. `knowledge-topics.json` in the private instance remembers what was compared, and each move before it is done.
+The topics offered are those of the plan, then those that published knowledges already use without being in it. A date in `since` marks a topic added later. After the check of the subjects, the texts of its domain first published before that date, or on it, are compared with it once, twenty at a time. Only an added topic can take one, as a new edition with the same text. Those written until 28 December 2026 are compared once with the whole plan instead. Another domain takes one only when a second reader, shown both places in no order, chooses it. `knowledge-topics.json` in the private instance remembers what was compared, and each move before it is done.
 
 When nothing decides, the request takes the status `choice`. It holds its title, uses no place at work and shows its meanings in `/admin/knowledges`. K04 answers with the number of a meaning or a free precision, and the request returns to the queue. `scripts/dev/knowledges.py choose` does the same on the forge.
 
@@ -22,7 +22,7 @@ Between two instances no model is asked. When each title is one of the names of 
 
 ## The published knowledges
 
-When nothing is at work, [the service](../../../app/bin/knowledge_service.py) checks by groups of twenty the knowledges that state no subject. A doubt goes to a second opinion on the whole text. A confirmed one becomes a request in the status `choice`, with a proposed title and place or the choice to keep the knowledge as it is. Each knowledge is checked once in each instance.
+When nothing is at work, or at the [pause of a long queue](exchange.md#acquiring-by-title), [the service](../../../app/bin/knowledge_service.py) checks by groups of twenty the knowledges that state no subject. A doubt goes to a second opinion on the whole text. A confirmed one becomes a request in the status `choice`, with a proposed title and place or the choice to keep the knowledge as it is. Each knowledge is checked once in each instance.
 
 [An accepted correction](../../../app/bin/knowledge_subjects.py) publishes a new edition whose text, sources, image, layout and links are the same, under the right title and place. The former edition becomes a version, and the former title stays one of the names of the knowledge. The address in the branch stays. The freed title can be asked again.
 

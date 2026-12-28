@@ -130,7 +130,7 @@ def rebuilt(state, turn, fresh_reads, fresh_actions, version, *, draft=False):
     if not draft:
         for check in evidence_checks(dict(state, turns=[turn], agentDocuments=docs, attempts=attempts)):
             check()
-    assessed, _, notes, _, _ = evidence_package(actions, turn, docs)
+    assessed, _, notes, _, _ = evidence_package(actions, turn, docs, research.earlier(state))
     # Retain exact earlier evidence grants even when fewer of their passages are cited.
     existing = {key(doc):i for i,doc in enumerate(state["agentDocuments"])}
     for i, doc in enumerate(docs):
@@ -373,7 +373,7 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
         if repair:
             payload["technicalRejection"] = repair
         if version >= 11:
-            payload["rules"] = standard.writing_rules(view, original)
+            payload["rules"] = standard.writing_rules(view, original, version)
         if answers:
             payload["requests"] = answers
         task = common + (
@@ -397,7 +397,7 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
             "passage keys or keys returned by your own os_read calls. " + (
             "No rounding, citation or URL in prose. " + research.UNITS + (research.CLOSE if partial else "") if version >= 13 else
             "No calculation, rounding, citation or URL in prose. ") + "Keep each text under 3000 characters. Short unique headings without digits. At least two "
-            "independent works including primary evidence. " + ("" if partial else
+            "independent works including primary evidence. " + (standard.PROOFS if version >= 15 else "") + ("" if partial else
             "List every cited source ID exactly once in sources, and no other. ") + "Each source has role "
             "primary or synthesis and your assessment. Keep real gaps in limits. Do not copy publisher "
             "wording. Leave unsafe empty unless the text cannot be supported. ") + gaps.AUTHOR + (
@@ -438,7 +438,7 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
 
 def numbered(view, role, original, payload, common, issues, documents, second, version, answers=None, scoped=None, attached=None):
     """Version 10. A reader answers the numbered rules. OS draws the decision and validates by program."""
-    rules = standard.reading(view, original)
+    rules = standard.reading(view, original, version)
     parts = scoped or ["lead"] + [f"section{i+1}" for i in range(len(payload["article"]["sections"]))]
     if scoped:
         documents = {name:documents[name] for name in attached}

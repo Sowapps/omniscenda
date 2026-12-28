@@ -1,11 +1,14 @@
 """Ask OS on the forge for knowledges, and see what it does. OS writes, reads, publishes, links and sends by itself.
 
 python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
+python3 -IB scripts/dev/knowledges.py pace [work | rest]
 python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] | answer REQUEST | allow REQUEST [NUMBER ...]
 python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
 `ask` adds titles to the queue of OS and starts it when it rests. `complete` asks for more text in published ones. `choose` tells OS which
 subject a title means: `status` shows the request and its numbered meanings. `start` changes nothing when OS already runs.
 `stop` cuts the writings where they stand. They go on at the next start.
+`pace` tells how many titles OS writes at once: one while the supervisor works, as many as the host carries after 30 minutes without any activity. OS looks at the
+time of the conversation file of the holder. `work` declares an activity for 90 minutes, `rest` ends it at once.
 `question` asks in plain words. OS answers from the published knowledges, and writes or completes what is missing. `answer` shows where it stands.
 `allow` starts the writings chosen among those that `answer` proposes, or none.
 `invite` opens an account that asks questions and launches writings. It leaves a page in share/, behind the sign-in of the forge, with a link that
@@ -67,6 +70,7 @@ def call(op, **data):
 
 def start():
     prepared()
+    pace()
     RESTS.unlink(missing_ok=True)
     if runs():
         return "OS already runs"
@@ -97,11 +101,37 @@ def stop():
     sys.exit("OS is still closing its writings")
 
 
+def conversation():
+    """The file that the client of the supervisor changes at each message and each action, or None."""
+    sys.path.insert(0, str(Path(__file__).parent / "agents"))
+    import succession
+    folder = succession.home()
+    client = succession.holder(folder)
+    thread = succession.binding(folder, client)
+    places = (succession.claude_home() / "projects").glob(f"*/{thread}.jsonl") if client == "claude" else (Path(os.getenv("CODEX_HOME") or Path.home() / ".codex") / "sessions").rglob(f"*{thread}.jsonl")
+    found = sorted(places, key=lambda path: path.stat().st_mtime)
+    return str(found[-1]) if found else None
+
+
+def pace(said=None):
+    import activity
+    prepared()
+    try:
+        watch = conversation()
+    except (OSError, ValueError):
+        watch = None
+    now = int(time.time())
+    fields = dict(works=now, rests=None) if said == "work" else dict(rests=now, works=None) if said == "rest" else {}
+    if watch or fields:  # Another holder has another file. An unreadable record keeps the last known one.
+        activity.declare(HOME, **(dict(watch=watch) if watch else {}), **fields)
+    return "one title at a time, someone works here" if activity.busy(HOME) else "as many titles as the host and the quota carry"
+
+
 def status():
     if not HOME.exists():
         return "OS was never started here"
     data = call("K01")
-    lines = [f"OS {'runs' if runs() else 'rests'} | model {data['service']['model']} {data['service']['blockers'] or ''} | exchange {json.dumps(data['service']['exchange'])}"]
+    lines = ["pace: " + pace(), f"OS {'runs' if runs() else 'rests'} | model {data['service']['model']} {data['service']['blockers'] or ''} | exchange {json.dumps(data['service']['exchange'])}"]
     for row in data["items"]:
         when = time.strftime("%H:%M", time.localtime(row["updated"] if row["status"] not in ("queued",) else row["at"]))
         lines.append(f"{row['status']:9} {when} {row['title']}" + (f" | {row['seconds']} s, {row['tokens']:,} tokens" if row.get("tokens") else "") + (f" | {row['reason']}" if row.get("reason") else ""))
@@ -153,12 +183,14 @@ def told(row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow", "invite"))
+    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow", "invite", "pace"))
     parser.add_argument("titles", nargs="*")
     parser.add_argument("--meaning", help="Which subject one asked title means, when another one bears it")
     parser.add_argument("--site", help="The site where an invited person signs in")
     args = parser.parse_args()
-    if bool(args.titles) != (args.action in ("ask", "complete", "choose", "question", "answer", "allow", "invite")) or args.action == "choose" and len(args.titles) != 2 or args.action == "invite" and len(args.titles) != 1:
+    if args.action == "pace" and (len(args.titles) > 1 or set(args.titles) - {"work", "rest"}):
+        parser.error("pace takes work, rest or nothing")
+    if args.action != "pace" and bool(args.titles) != (args.action in ("ask", "complete", "choose", "question", "answer", "allow", "invite")) or args.action == "choose" and len(args.titles) != 2 or args.action == "invite" and len(args.titles) != 1:
         parser.error("ask and complete need titles, question needs words, choose needs a request and an answer, answer and allow need a request, the others take nothing")
     if args.meaning and (args.action != "ask" or len(args.titles) != 1):
         parser.error("--meaning goes with one asked title")
@@ -198,6 +230,8 @@ def main():
         print(start())
     elif args.action == "invite":
         print("https://share.forge.sowapps.com/omniscenda/" + invite(args.titles[0], args.site))
+    elif args.action == "pace":
+        print(pace(*args.titles))
     elif args.action == "resume":
         # After a cut of the host or of the supervisor. An OS that was stopped on purpose, or never used, rests.
         if HOME.exists() and not RESTS.exists() and not runs():

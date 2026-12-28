@@ -26,6 +26,7 @@ sys.path.insert(0, str(BIN))
 from knowledge_exchange import Exchange, Later, Refused, write  # noqa: E402
 from study_run import DEFAULTS, adopt, end  # noqa: E402
 from v1_core import Context, Problem, connect  # noqa: E402
+import activity  # noqa: E402
 import host_room  # noqa: E402
 import study_run  # noqa: E402
 import v1_questions as questions  # noqa: E402
@@ -40,6 +41,8 @@ PROBE = 900       # Seconds between two checks of the model client, which starts
 BUSY = 120        # Seconds to try again when the store is locked by the site.
 SETTLE = 60       # Seconds that a new writing needs before the host shows what it costs.
 LINKING = 900     # Seconds between two looks for links when nothing new was delivered.
+TIDY_AFTER = 40   # Deliveries after which the links and the topics no longer wait for an empty queue.
+TIDY_TIME = 7200  # Seconds after which a single delivery is enough for that.
 LONGEST = 3600    # Most seconds between two tries of a delivery that meets a fault of the host.
 ACTOR = {"id": "knowledge-service", "kind": "service"}
 FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
@@ -56,6 +59,7 @@ class Service:
         self.surveyed = (None, 0)  # The edition whose subjects are all checked, and when it was looked at.
         self.probed = self.launched = 0
         self.linked = (None, 0)    # The edition whose links are all judged, and when it was looked at.
+        self.delivered, self.tidied, self.tidy = 0, self.clock(), set()  # What still has to be put in order before the next writing.
         self.working, self.closing, self.lock = {}, threading.Event(), threading.RLock()
         self.holder = secrets.token_hex(8)
         self.model = dict(available=False, blockers=["not checked yet"])
@@ -298,6 +302,22 @@ class Service:
             raise Later(f"{program}: {last}")
         return json.loads(last.removeprefix(mark))
 
+    def tidying(self):
+        """Links and topics need a moment without any writing. A long queue leaves none, so the next titles wait for it once in a while."""
+        now = self.clock()
+        if not self.tidy and self.delivered and (self.delivered >= TIDY_AFTER or now - self.tidied >= TIDY_TIME):
+            self.tidy = {"links", "subjects"}
+            self.linked, self.surveyed = (None, 0), (None, 0)
+            self.say(f"puts {self.delivered} knowledges in order before the next title")
+        return bool(self.tidy) and self.model["available"]  # Without the model nothing can be put in order, and only a title asks for it again.
+
+    def ordered(self, part):
+        """One part is done, or cannot be done now. Either way the titles go on: it is tried again with the next ones."""
+        if part in self.tidy:
+            self.tidy.discard(part)
+            if not self.tidy:
+                self.delivered, self.tidied = 0, self.clock()
+
     def step_survey(self):
         """Check once that each published text treats the subject of its title. A doubt becomes a question on the page of the requests."""
         edition, now = self.exchange.current().name, self.clock()
@@ -314,12 +334,15 @@ class Service:
             places = found.get("places") or dict(asked=0, tokens=0, left=0, moved=[])
         except FAULTS as reason:
             self.say(f"subjects wait: {reason}")
+            self.ordered("subjects")
             return False
         self.say(f"subjects: {found['asked']} questions, {found['tokens']} tokens, {len(found['doubts'])} doubts, {found['left']} left")
         if places["asked"]:
             self.say(f"topics: {places['asked']} questions, {places['tokens']} tokens, {len(places['moved'])} knowledges moved, {places['left']} left")
         left = found["left"] or places["left"]
         self.surveyed = (self.exchange.current().name if not left else None, now if not left else 0)
+        if not left:
+            self.ordered("subjects")
         return bool(left)
 
     def step_link(self):
@@ -333,8 +356,11 @@ class Service:
             self.say(f"links: {done}")
         except FAULTS as reason:
             self.say(f"links wait: {reason}")
+            self.ordered("links")
             return False
         self.linked = (self.exchange.current().name if not done["left"] else None, now if not done["left"] else 0)
+        if not done["left"]:
+            self.ordered("links")
         return bool(done["left"])
 
     def refuse(self, row, reason):
@@ -363,7 +389,8 @@ class Service:
                 del self.working[key]
         self.pulse()
         now = self.clock()
-        reason = "the last one has just begun" if self.working and now - self.launched < SETTLE else self.room(len(self.working), self.model.get("windows"))
+        reason = ("the knowledges are put in order" if self.tidying() else "the last one has just begun" if self.working and now - self.launched < SETTLE else
+                  "someone works here" if self.working and activity.busy(self.home, now) else self.room(len(self.working), self.model.get("windows")))
         if reason:
             return False
         row = self.take()
@@ -419,6 +446,8 @@ class Service:
             self.close(row["id"], status="stopped", reason="Stopped by request")
         else:
             self.close(row["id"], status="delivered", article=done["article"], seconds=done["seconds"], tokens=done["tokens"], reason="", stop=False)
+            with self.lock:
+                self.delivered += 1
         self.pulse()
         return True
 

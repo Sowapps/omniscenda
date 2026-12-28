@@ -23,6 +23,7 @@ import v1_subjects as subjects  # noqa: E402
 from v1_titles import published, reject_published  # noqa: E402
 
 MOST = 8  # Questions in one run. The next run goes on.
+WHOLE = "2026-12-28"  # Every text written until this day is compared once with the whole plan, and not only with its domain.
 
 
 def checked(home):
@@ -71,8 +72,10 @@ def topics(rows, dossiers):
     return [*rows, *(dict(named(group), group="", placement=group, since="") for group in used)]
 
 
-def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda placed: None):
-    """Look once at the knowledges written before a topic was added to their domain. Only an added topic can take one, with the same text.
+def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda placed: None, whole=WHOLE):
+    """Look once at the knowledges written before a topic was added to their domain, then at the older ones across the plan. The text stays the same.
+
+    Inside a domain only an added topic can take a text. Another domain takes one only when a second reader agrees.
 
     A decision is saved before its move. After a cut the move is finished as it was decided, and nothing is asked again.
     """
@@ -94,28 +97,38 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
     for row in rows:
         domain = row["placement"].split("/")[0]
         last[domain] = max(last.get(domain, ""), row.get("since") or "")
+    written = {key: dossier.entry["history"][0]["at"][:10] for key, dossier in dossiers.items()}
+    seen_whole = lambda key: placed.get(key, "") >= whole or written[key] > whole
 
     def new(key, since):
         """A topic added since the last look, and not before the text was written: that one was already offered to it."""
-        return (since or "") > placed.get(key, "") and dossiers[key].entry["history"][0]["at"][:10] <= since
+        return (since or "") > placed.get(key, "") and written[key] <= since
     waiting = {}
     for row in published(catalogue):
         domain = dossiers[row["id"]].meta["group"].split("/")[0]
-        if row["lang"] == "fr" and new(row["id"], last.get(domain)):
+        if row["lang"] == "fr" and not seen_whole(row["id"]):
+            waiting.setdefault("", []).append(row["id"])  # The whole plan holds the added topics of its domain too.
+        elif row["lang"] == "fr" and new(row["id"], last.get(domain)):
             waiting.setdefault(domain, []).append(row["id"])
     asked, tokens, seen = 0, 0, 0
     for domain, keys in sorted(waiting.items()):
-        mine = [row for row in every if row["placement"].split("/")[0] == domain]
+        mine = [row for row in every if not domain or row["placement"].split("/")[0] == domain]
         for start in range(0, len(keys), subjects.BATCH):
             if asked >= most:
                 break
             batch, usage = sorted(keys)[start:start + subjects.BATCH], {}
-            found = subjects.sort([(key, dossiers[key].entry["article"], named(dossiers[key].meta["group"])["topic_fr"]) for key in batch], mine, invoke, usage)
+            found = subjects.sort([(key, dossiers[key].entry["article"], named(dossiers[key].meta["group"])) for key in batch], mine, invoke, usage, across=not domain)
             asked, tokens = asked + 1, tokens + (usage.get("total_tokens") or 0)
             for key in batch:
-                topic = found.get(key)
-                wanted = topic and new(key, topic.get("since")) and topic["placement"] != dossiers[key].meta["group"]
-                placed[key] = dict(to=topic["placement"], since=last[domain]) if wanted else last[domain]
+                topic, group = found.get(key), dossiers[key].meta["group"]
+                home = group.split("/")[0]
+                looked = max(whole, last.get(home, "")) if not domain else last[domain]
+                wanted = topic and topic["placement"] != group and new(key, topic.get("since"))
+                if topic and topic["placement"].split("/")[0] != home:
+                    usage = {}
+                    wanted = subjects.between(dossiers[key].entry["article"], named(group), topic, invoke, usage)
+                    asked, tokens = asked + 1, tokens + (usage.get("total_tokens") or 0)
+                placed[key] = dict(to=topic["placement"], since=looked) if wanted else looked
             save(placed)
             finish()
             seen += len(batch)

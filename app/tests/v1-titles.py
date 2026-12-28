@@ -37,7 +37,7 @@ def edition(identity, title, template, revision=1, lead=None):
     return dict(template, article=article, versions=[], history=[dict(id=identity, revision=revision, op="publish", at="2026-12-27T08:00:00+00:00")])
 
 
-def model(topic=1, health="no", forms=(), same=(), treats=True, tokens=0, asked=None):
+def model(topic=1, health="no", forms=(), same=(), treats=True, tokens=0, asked=None, second="yes"):
     """Answers for one title: a single meaning, then whether published ones treat it, then whether the text does."""
     def invoke(prompt, schema, *rest, usage=None, **options):
         data = json.loads(prompt)
@@ -47,6 +47,8 @@ def model(topic=1, health="no", forms=(), same=(), treats=True, tokens=0, asked=
             return dict(subject="Un autre sujet.", treats=treats)
         if "meaning" in data and "rows" in data:
             return dict(same=list(same))
+        if "reason" in schema["properties"] and "health" in schema["properties"]:
+            return dict(health=second, reason="Une raison.")
         if "meanings" not in schema["properties"]:
             raise RuntimeError("no layout today")
         usage.update(total_tokens=tokens)
@@ -552,19 +554,132 @@ class Titles(unittest.TestCase):
     def test_a_medical_title_keeps_its_two_readers_whatever_its_place(self):
         programme = title_acquisition.Programme(exchange.RELEASE)
 
-        def place(title, health):
-            return programme.place(title, model(health=health), {})["clinical"]
+        def place(title, health, **more):
+            return programme.place(title, model(health=health, **more), {})["clinical"]
 
         self.assertTrue(place("Traitement de l’hypoglycémie sévère", "no"))
         self.assertTrue(place("Sujet douteux", "unsure"))
         self.assertTrue(place("Sujet douteux", "yes"))
         self.assertFalse(place("Tectonique des plaques", "no"))
+        # The look of a word asks a second agent and decides nothing. A doubt keeps the health rules, and a medical place always does.
+        for title in ("Granite", "Satellite", "Régime politique"):
+            self.assertEqual([place(title, "no", second=answer) for answer in ("no", "unsure", "yes")], [False, True, True])
+        medical = next(n for n, row in enumerate(programme.rows, 1) if row["group"] == "health.terms")
+        self.assertTrue(place("Indice", "no", topic=medical, second="no"))
         nutrition = next(n for n, row in enumerate(programme.rows, 1) if row["group"] == "food.nutrition")
         self.assertTrue(programme.place("Aspirine", model(nutrition), {})["clinical"])
         known = next(row["subject_fr"] for row in programme.subjects if row["group"] == "food.nutrition")
         self.assertTrue(programme.place(known, model(), {})["clinical"])
+        self.assertFalse(programme.place("Tiramisu", model(nutrition, second="no"), {})["clinical"])
         run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/eau-potable", clinical=True), 0, self.root / "study", self.root)
         self.assertTrue(run_.clinical())
+
+    def test_a_completion_judges_the_mark_of_a_dish_again_and_never_the_one_of_a_begun_study(self):
+        asked = []
+
+        def base(group, marked=None, title="Tiramisu"):
+            return unittest.mock.Mock(title=title, meta=dict(group=group, **({} if marked is None else dict(clinical=marked))), entry=dict(article=dict(lead="Un dessert italien.")))
+
+        def judged(name, row, second="no"):
+            folder = self.root / name
+            folder.mkdir(exist_ok=True)
+            return title_acquisition.judged(folder, row, model(second=second, asked=asked))[0]
+
+        self.assertFalse(judged("dish", base("alimentation/nutrition", True)))
+        self.assertFalse(judged("dish", base("alimentation/nutrition", True), "yes"))  # Judged once.
+        self.assertTrue(judged("diet", base("alimentation/nutrition", True, "Régime cétogène"), "unsure"))
+        self.assertEqual(len(asked), 2)
+        self.assertTrue(judged("care", base("medecine/disciplines", False)))
+        self.assertFalse(judged("rock", base("terre/roches", title="Basalte")))
+        (self.root / "begun").mkdir()
+        (self.root / "begun/state.json").write_text("{}")
+        self.assertTrue(judged("begun", base("alimentation/nutrition", True)))
+        self.assertEqual(len(asked), 2)
+
+    def test_a_long_queue_makes_room_for_the_links_and_the_topics(self):
+        clock, log = [time.time()], []
+        self.call("K02", FOUNDER, titles=["Levure", "Enzyme", "Virus", "Gène"])
+        service = self.service(clock=lambda: clock[0], room=lambda running, windows: None, acquire=lambda row: log.append(row["title"]) or dict(article="a", seconds=1, tokens=1),
+                               link=lambda: log.append("links") or dict(left=0), survey=unittest.mock.Mock(side_effect=exchange.Later("quota")))
+        service.exchange.current.return_value = Path("/edition/one")
+
+        def turn():
+            for step in (service.step_writes, service.step_link, service.step_survey):
+                step()
+                for thread in list(service.working.values()):
+                    thread.join(10)
+        with patch.object(knowledge_service, "TIDY_AFTER", 2):
+            for _ in range(5):
+                clock[0] += knowledge_service.SETTLE + 1
+                turn()
+        # Two deliveries, then the order, which fails on the topics and still lets the titles go on.
+        self.assertEqual((len(log), log.index("links")), (5, 2))
+        self.assertEqual({row["status"] for row in self.call("K01", FOUNDER)["items"]}, {"delivered"})
+        # One delivery is enough after a while, and without the model the pause holds nothing.
+        service.delivered, service.tidied, service.tidy = 1, clock[0], set()
+        self.assertFalse(service.tidying())
+        clock[0] += knowledge_service.TIDY_TIME
+        self.assertTrue(service.tidying())
+        service.model = dict(available=False)
+        self.assertFalse(service.tidying())
+
+    def test_one_title_at_a_time_while_someone_works(self):
+        import activity
+        import threading
+        now, gate, talk = time.time(), threading.Event(), self.root / "talk"
+        clock = [now]
+        self.assertFalse(activity.busy(self.home, now))  # Nobody is waited for where nothing was declared.
+        talk.write_text("")
+        os.utime(talk, (now, now))
+        activity.declare(self.home, watch=str(talk))
+        self.call("K02", FOUNDER, titles=["Levure", "Enzyme", "Virus"])
+        service = self.service(clock=lambda: clock[0], room=lambda running, windows: None, acquire=lambda row: gate.wait(20) and dict(article="a", seconds=1, tokens=1))
+        try:
+            for _ in range(3):
+                service.step_writes()
+                clock[0] += knowledge_service.SETTLE + 1
+            self.assertEqual(len(service.working), 1)
+            clock[0] = now + activity.QUIET + 1  # The conversation is silent: the full pace comes back alone.
+            service.step_writes()
+            self.assertEqual(len(service.working), 2)
+        finally:
+            gate.set()
+            for thread in list(service.working.values()):
+                thread.join(10)
+        later = now + 2 * activity.QUIET
+        activity.declare(self.home, works=later)
+        self.assertEqual([activity.busy(self.home, later + seconds) for seconds in (0, activity.DECLARED - 1, activity.DECLARED)], [True, True, False])
+        activity.declare(self.home, works=None, rests=now)
+        self.assertFalse(activity.busy(self.home, now + 1))
+        os.utime(talk, (now + activity.CLOSING + 1,) * 2)  # A new message ends the rest that was declared.
+        self.assertTrue(activity.busy(self.home, now + activity.CLOSING + 2))
+        (self.home / activity.SIGN).write_text("[1]")
+        self.assertFalse(activity.busy(self.home, now))
+
+    def test_a_text_in_a_wrong_domain_moves_only_when_a_second_reader_agrees(self):
+        trade = self.trade()
+        catalogue = exchange.Catalogue(trade.current())
+        dossiers = catalogue.dossiers()
+        rows = title_acquisition.table(exchange.RELEASE, "placements.tsv")
+        keys = sorted(row["id"] for row in v1_titles.published(catalogue) if row["lang"] == "fr")
+        batch, seen = keys[:v1_subjects.BATCH], []
+
+        def invoke(prompt, schema, *rest, usage, **options):
+            data = json.loads(prompt)
+            seen.append(data)
+            if "places" in data:
+                return dict(place=next(row["number"] for row in data["places"] if (row["topic"] == "Optique") == (data["title"] == dossiers[batch[0]].title)))
+            optics = next(t["number"] for t in data["topics"] if t["topic"] == "Optique")
+            return dict(moves=[dict(number=n, topic=optics) for n in (1, 2)])
+
+        found = knowledge_subjects.sort(trade, catalogue, {}, rows, invoke, 1, lambda text: None, whole="2027-01-01")
+        read = exchange.Catalogue(trade.current()).dossiers()
+        self.assertEqual((found["moved"], found["asked"], found["left"]), ([dossiers[batch[0]].title], 3, len(keys) - len(batch)))
+        self.assertEqual((read[batch[0]].meta["group"], read[batch[1]].meta["group"]), ("physique/optique", dossiers[batch[1]].meta["group"]))
+        self.assertEqual(read[batch[0]].entry["article"]["sections"], dossiers[batch[0]].entry["article"]["sections"])
+        self.assertNotIn("proposed", json.dumps(seen[1]))  # The second reader never learns which place is the present one.
+        done = dict.fromkeys(keys, "2027-01-01")
+        self.assertEqual(knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), done, rows, lambda *rest, **options: self.fail("asked twice"), 9, lambda text: None, whole="2027-01-01")["asked"], 0)
 
     def test_a_busy_host_is_tried_again_before_a_title_is_refused(self):
         import study_run
@@ -903,10 +1018,10 @@ class Titles(unittest.TestCase):
         saved = []
         # Cut right after the first decision was saved, before its move.
         with patch.object(knowledge_subjects, "move", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
-            knowledge_subjects.sort(trade, catalogue, {}, rows, invoke, 9, lambda text: None, lambda placed: saved.append(json.loads(json.dumps(placed))))
+            knowledge_subjects.sort(trade, catalogue, {}, rows, invoke, 9, lambda text: None, lambda placed: saved.append(json.loads(json.dumps(placed))), whole="")
         self.assertEqual(saved[-1][keys[0]], dict(to="medecine/nouvelle-rubrique", since="2026-12-27"))
         found = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), saved[-1], rows, lambda *rest, **options: self.fail("asked twice"), 9, lambda text: None,
-                                        lambda placed: saved.append(dict(placed)))
+                                        lambda placed: saved.append(dict(placed)), whole="")
         read = exchange.Catalogue(trade.current()).dossiers()
         # Only the added topic takes a text. Its words, translated title, address and earlier editions stay.
         self.assertEqual((found["moved"], found["left"], set(saved[-1])), ([dossiers[keys[0]].title], 0, set(keys)))
@@ -917,11 +1032,11 @@ class Titles(unittest.TestCase):
         # A later topic is compared again, and an older one never takes the text back.
         later = [*rows, dict(group="health.later", placement="medecine/plus-tard", domain_fr="Médecine", topic_fr="Plus tard", since="2027-01-01")]
         again = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), saved[-1], later,
-                                        lambda prompt, schema, *rest, usage, **options: dict(moves=[dict(number=n, topic=next(t["number"] for t in json.loads(prompt)["topics"] if t["topic"] == "Nouvelle rubrique")) for n in (1, 2)]), 9, lambda text: None)
+                                        lambda prompt, schema, *rest, usage, **options: dict(moves=[dict(number=n, topic=next(t["number"] for t in json.loads(prompt)["topics"] if t["topic"] == "Nouvelle rubrique")) for n in (1, 2)]), 9, lambda text: None, whole="")
         self.assertEqual((again["asked"], again["moved"]), (1, []))
         # A topic older than the text was already offered to it. Nothing is asked.
         ancient = [dict(row, since="2000-01-02" if row["since"] else "") for row in rows]
-        none = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), {}, ancient, lambda *rest, **options: self.fail("asked"), 9, lambda text: None)
+        none = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), {}, ancient, lambda *rest, **options: self.fail("asked"), 9, lambda text: None, whole="")
         self.assertEqual((none["asked"], none["left"]), (0, 0))
         # An English title stays with the same title.
         base = dossiers[keys[1]]
