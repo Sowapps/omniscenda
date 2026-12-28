@@ -3,7 +3,11 @@
   "refused": {},
   "names": {
     "title": "Reconnaissance automatique de la parole",
+    "proper": false,
     "forms": [
+      "Reconnaissance automatique de la parole",
+      "reconnaissance vocale",
+      "reconnaissance de la parole",
       "Reconnaissance vocale",
       "RAP",
       "Reconnaissance de la parole",
