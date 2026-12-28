@@ -1,12 +1,53 @@
 {
-  "texts": {},
+  "texts": {
+    "4d99f562ae46c6f7ea1fbadd02f393e88762e5635238c33fc0c8d44029c1898d": [
+      [
+        98,
+        108,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        449,
+        463,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "473e0fe127c855f9c8fedb560bf1d6daeafcef2ab956116bc72c2eca5f2d21e9": [
+      [
+        50,
+        72,
+        "article-af7f3c7848b0daa2043ce5a5"
+      ],
+      [
+        168,
+        172,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "9c3baa5c2b01baa5ec8b2467cec4326f2d2017d2ac92a7bb3eb0af1abd00fd85": [
+      [
+        343,
+        368,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "7761160304227b13df7ea22dfe71385915272a04428391ea3a904cee23a395d7": [
+      [
+        70,
+        81,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Parcours en largeur",
+    "proper": false,
     "forms": [
-      "algorithme de parcours en largeur",
+      "Parcours en largeur",
       "BFS",
-      "breadth-first search"
+      "breadth-first search",
+      "algorithme de parcours en largeur"
     ]
   }
 }
