@@ -9,6 +9,11 @@
     ],
     "b1cc4f081ce96e26243a58cf2aed6e1820b6ae658c59579e259870791e4f0ada": [
       [
+        797,
+        800,
+        "article-67aaab8d82524b0c04d5b427"
+      ],
+      [
         1020,
         1023,
         "article-ffbab4fdc5c21d34b15fc5a1"
@@ -27,7 +32,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "106b3f84a3f81a1554c79492b648ccb2c24dad82bc14f1fa1f2f59c9c5fa1467": [
+      [
+        476,
+        479,
+        "article-67aaab8d82524b0c04d5b427"
+      ]
+    ]
+  },
   "names": {
     "title": "Unicode",
     "proper": true,
