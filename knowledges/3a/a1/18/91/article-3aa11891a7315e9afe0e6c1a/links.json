@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "9c31fe45081e301a3332a5f2f254d1afb567aed41e3a9ed3aaa7d02267e1b20b": [
+      [
+        721,
+        728,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Lac Tanganyika",
     "proper": true,
