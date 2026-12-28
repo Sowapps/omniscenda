@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Espèce d'arbre originaire de Chine, seule survivante de la famille des Ginkgoacées en botanique, reconnaissable à ses feuilles en éventail et utilisée en phytothérapie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/plantes",
+  "alias": "ginkgo-biloba",
+  "filename": "article-be708da2992d1b215f6ad935.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "34864f93120e67bbe9a6c7dbee487b4bf494f7a161ed67a0ca3c13786d9bbde8",
+    "layout.json": "2f5ddd4029bb198a7f8b65073eebf184df45b5018e63440207627261ad9dc470",
+    "links.json": "5843ca99619af05cf8f93df9f9d1d03a7a4fc7658ad51e74406dececdfa8f65a",
+    "record.json": "e81350f39e561b31b188b9da34409bcc0fc7d507e29738fb820c63c699ce362f"
+  }
+}
