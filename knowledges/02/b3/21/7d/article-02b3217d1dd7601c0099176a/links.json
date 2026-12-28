@@ -1,13 +1,42 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "829ae4d2b82c79356d70d264b9d639b72004c2295869d0886d69f60ce7e7165a": [
+      [
+        212,
+        217,
+        "article-3deef16f545685c6e2f21a90"
+      ],
+      [
+        429,
+        434,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "620f6b265c9f038ca1840097eae4dcf40f49d3838b75cf4eecc4b736a773905a": [
+      [
+        25,
+        30,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        805,
+        810,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
   "names": {
     "title": "Tigre de Tasmanie",
+    "proper": false,
     "forms": [
+      "Tigre de Tasmanie",
+      "Tigres de Tasmanie",
       "Thylacine",
+      "Thylacines",
       "Loup de Tasmanie",
-      "Loup marsupial",
-      "Thylacinus cynocephalus"
+      "Thylacinus cynocephalus",
+      "Loup marsupial"
     ]
   }
 }
