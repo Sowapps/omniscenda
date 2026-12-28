@@ -1,9 +1,93 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c3547917a345edd7847da0d8ea408cd16ed97774b74228938066902b37aced47": [
+      [
+        96,
+        121,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        256,
+        287,
+        "article-933e9996a6e12a6193563628"
+      ],
+      [
+        809,
+        831,
+        "article-3c7b2a506436b9b52ea96903"
+      ],
+      [
+        1025,
+        1036,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "b64e39e3b99c5d3df8be1b15be88a8f3e76be92c7541cc1b2d80e4a70e76537d": [
+      [
+        96,
+        132,
+        "article-ecd59cc71faaf85b577adf51"
+      ]
+    ],
+    "b5795d94af66669278f89b29ee1995601e599a0b1c6a5a30386b9d04ac77f9cc": [
+      [
+        444,
+        466,
+        "article-fac68d3fd9afa64bb856f6c1"
+      ],
+      [
+        1403,
+        1425,
+        "article-d1fa4195043efd0fec2fb88a"
+      ]
+    ],
+    "e117948c5932eaf5823c7d1cf7f93347df153394df081d5f8987eef4aa8147cc": [
+      [
+        710,
+        719,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "refused": {
+    "45781449c6ec417b45dfe7d3a1ef8b15b58259ce62c4596c6d328635325a02b3": [
+      [
+        210,
+        214,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "9af113e5f003f3baf5e7947b621f058c6fe4c901f73d8895def0dac8b1fcfed4": [
+      [
+        145,
+        153,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        529,
+        536,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "0be8fa84b44c0dfdbdad3be3d0cafbad6451e697e9113164decb31d5e717dde4": [
+      [
+        597,
+        607,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        1617,
+        1643,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
   "names": {
     "title": "Réseau de neurones récurrent",
+    "proper": false,
     "forms": [
+      "Réseau de neurones récurrent",
+      "réseaux de neurones récurrents",
       "RNN",
       "réseau neuronal récurrent",
       "réseau de neurones artificiels récurrent",
