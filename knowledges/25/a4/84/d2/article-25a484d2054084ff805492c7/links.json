@@ -1,9 +1,59 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "2ee6e9c42cf2ed3151bc2bbf26c94c3a281bbe143210a425fcb0ad9c31b0a8ab": [
+      [
+        90,
+        100,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        133,
+        140,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "3088c221105a6028bf3b4fb926c046e0095a89a5618d3f65cca4245507cfc6db": [
+      [
+        1088,
+        1092,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "02699971f9f30cf90ba90bab051d6e5c0726e6fe6e47a78043942d969d692f21": [
+      [
+        428,
+        442,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "6424fe0a658ccd21ff26030adf8589cb5fdf5051f5306987ff0efe87155966d6": [
+      [
+        1546,
+        1551,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
+  "refused": {
+    "6424fe0a658ccd21ff26030adf8589cb5fdf5051f5306987ff0efe87155966d6": [
+      [
+        667,
+        682,
+        "article-3e79612b077c2c6abda97287"
+      ],
+      [
+        1312,
+        1327,
+        "article-3e79612b077c2c6abda97287"
+      ]
+    ]
+  },
   "names": {
     "title": "Recherche dichotomique",
+    "proper": false,
     "forms": [
+      "Recherche dichotomique",
+      "Recherches dichotomiques",
       "Recherche par dichotomie",
       "Recherche binaire"
     ]
