@@ -1,11 +1,45 @@
 {
-  "texts": {},
+  "texts": {
+    "d2916729b9f56d5c355d94de5c1a1205ed3b4246af8eebbf84812dc016da2285": [
+      [
+        473,
+        479,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        484,
+        491,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "3993f30ed05b75cdcc172da993451ae1c5bdef6bfab33dd466af6a25dfb89603": [
+      [
+        569,
+        572,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        614,
+        622,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        638,
+        652,
+        "article-487d8733af44692245f15270"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Dionée attrape-mouche",
+    "proper": false,
     "forms": [
-      "Dionaea muscipula",
+      "Dionée attrape-mouche",
+      "dionées attrape-mouches",
       "dionée",
+      "dionées",
+      "Dionaea muscipula",
       "dionée gobe-mouches",
       "attrape-mouche de Vénus"
     ]
