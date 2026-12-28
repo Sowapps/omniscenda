@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "La gériatrie est la spécialité médicale consacrée à la prévention, au diagnostic et au traitement des maladies des personnes âgées.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/disciplines",
+  "alias": "geriatrie",
+  "filename": "article-0d6e186448dbeaf1990be883.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "09ba77588afae3dc338175eb515bc73676e1a36e77c2ba1dc47680c53145e480",
+    "layout.json": "b37a4f6020a0f78b350adc85386ad6de0bd3b3d70f54cee07c82c682d4a319a8",
+    "links.json": "d5c5f34fe4f4ea6981b32b4895c7c0c6ef5d5c5f89366731c7c4875b26be4de0",
+    "record.json": "ad9b7ecec99375f89711ba58d64c9435b7be6bb4a04dc8cb8c96ba03fd937b0c"
+  }
+}
