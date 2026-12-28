@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Organe glandulaire de l'abdomen, étudié en anatomie, situé derrière l'estomac, qui sécrète le suc pancréatique et des hormones comme l'insuline.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/anatomie",
+  "alias": "pancreas",
+  "filename": "article-ca466124d54a58d888928e7e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8b3cefcec3c9fa334c507a02e5a5434b855fec4f51068bd178fe4531173ae571",
+    "layout.json": "cbae072efbf7dae1d2d4c923f25ef8687b49f3d7b94465796d0ac00bc1356590",
+    "links.json": "facee61964c0646bd8e592c290d0aed5264fcfbc43ca740d362b13124e9ddda8",
+    "record.json": "c547a6ba8bb2e71fe5bd4ac9f9ace2d414b3351ac5d2879f516d694473500e78"
+  }
+}
