@@ -1,9 +1,52 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "be821ce50ddb1e6df9bd9ac898f9b0d80f885348905648cb94960bf1b83df253": [
+      [
+        487,
+        521,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        635,
+        640,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ],
+    "bda3bf134174fd02df2e1972133e355ad5b173a0a11172f28dbdc3689143f381": [
+      [
+        758,
+        767,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "c723e4fca763b79b0841ab9c8d2aa1b731cf9224b25dc388aa6a96ade65aa19f": [
+      [
+        855,
+        866,
+        "article-32920eb3915ed3affaccb118"
+      ]
+    ]
+  },
+  "refused": {
+    "ea0a3fa56fd1d99828e27ad5c4b51232a670047106efb1f7c5f18b79630bbc94": [
+      [
+        153,
+        162,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        850,
+        859,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Chaîne du froid",
+    "proper": false,
     "forms": [
+      "Chaîne du froid",
+      "chaînes du froid",
       "chaîne frigorifique"
     ]
   }
