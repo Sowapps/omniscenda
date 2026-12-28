@@ -1,9 +1,34 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "8c638a6bcad048a3d2e2ad47a64fd40cb48fec3d4cb1944203229a43f4196a17": [
+      [
+        399,
+        433,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "b9505b03bd303ab76925514e7ee28efae6a0d24b8b3a277399127f28f84fc9a8": [
+      [
+        838,
+        845,
+        "article-b1dd3a961ab1d5a5eab931bf"
+      ]
+    ]
+  },
+  "refused": {
+    "101b8db9f3dbce59efe7145cd9399dba26b5fe8347c7af23bbfdc5d50a6b5cfa": [
+      [
+        119,
+        134,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
   "names": {
     "title": "Psychiatrie",
+    "proper": false,
     "forms": [
+      "Psychiatrie",
       "médecine psychiatrique"
     ]
   }
