@@ -1,9 +1,68 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "19d67945b9aa36e3dce7a1bdffc5218de9f16f58502ac62205ab5bd1be86073a": [
+      [
+        55,
+        58,
+        "article-1d457300c940afb3bdbdc407"
+      ],
+      [
+        172,
+        175,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        482,
+        485,
+        "article-724b995e24b24fab37234bfe"
+      ],
+      [
+        572,
+        576,
+        "article-dfb1ac3143ac5953bd62cadf"
+      ],
+      [
+        621,
+        629,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "d32fcff30c4df21eed0faee97a682274b6d4cbdf6222d26bdf01c23a02340a53": [
+      [
+        96,
+        100,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "dc4d718bdee61a47df62b62890038acbe55da1fb13d3fbf17c104a8f9eef559a": [
+      [
+        269,
+        273,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ]
+  },
+  "refused": {
+    "1583c63d44a05a761f1f8c8c4ef7a3e84be5c4a97ec6fcbc4f38c109573aeca5": [
+      [
+        184,
+        187,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "8b15d9437fe8f07d8d332b709bb3dfc3914ae27a68a4eda891adb9677e75c8b0": [
+      [
+        665,
+        669,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
   "names": {
     "title": "Atom (format)",
+    "proper": true,
     "forms": [
+      "Atom",
       "Atom Syndication Format",
       "format Atom",
       "format de syndication Atom"
