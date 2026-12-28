@@ -1,9 +1,50 @@
 {
-  "texts": {},
+  "texts": {
+    "38d73ff5ec3d108a334d3a58937916c61aa6514277e074c6cfad0032d7a3ab22": [
+      [
+        688,
+        722,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "1362dd15fc7e02248fe99778338f6084f96750413232d57673e4744f3474d1d4": [
+      [
+        168,
+        177,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        249,
+        257,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        458,
+        462,
+        "article-955b5c56bddf81a25f1c698f"
+      ]
+    ],
+    "afe40c7e35f0fa0fb033e20bcd18182f529c9f366e9f84472f9d8df2cad0539a": [
+      [
+        79,
+        94,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ],
+    "cd8b649d09ac78578d5ad9679cba74dee1c698dd93e3b3506b46dab8d30b16e8": [
+      [
+        356,
+        362,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Fer alimentaire",
+    "proper": false,
     "forms": [
+      "Fer alimentaire",
       "fer d'origine alimentaire"
     ]
   }
