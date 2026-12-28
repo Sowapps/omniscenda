@@ -1,0 +1,229 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-25a484d2054084ff805492c7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La recherche dichotomique, ou recherche par dichotomie (binary search en anglais), est un algorithme qui localise une valeur dans un tableau trié, c'est-à-dire une suite d'éléments numérotés et rangés dans l'ordre. Elle compare la valeur cherchée à l'élément situé au milieu du tableau. Si les deux diffèrent, l'ordre indique dans quelle moitié la valeur peut encore se trouver, et l'autre moitié est écartée. L'opération recommence sur la partie restante jusqu'à ce que la valeur soit trouvée ou qu'il ne reste plus rien à examiner. Le nombre d'étapes croît ainsi très lentement avec la taille du tableau : au pire, il suit le logarithme du nombre d'éléments. Le principe est simple, mais sa programmation exacte a longtemps donné lieu à des erreurs.",
+  "leadRefs": [
+    "source-93ce6a35806d2b5e7543b9e5",
+    "source-95ef1327346ec28f117657a4",
+    "source-be3124c26d7ae36746c1bfb4"
+  ],
+  "policy": {
+    "attribution": "Recherche dichotomique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et déroulement",
+      "refs": [
+        "source-93ce6a35806d2b5e7543b9e5",
+        "source-95ef1327346ec28f117657a4"
+      ],
+      "text": "L'algorithme conserve deux bornes, qui délimitent la zone du tableau où la valeur peut encore se trouver. Au départ, cette zone couvre tout le tableau. À chaque étape, il calcule la position du milieu et lit l'élément qui s'y trouve. Si cet élément est la valeur cherchée, sa position, appelée indice, est renvoyée. Si la valeur cherchée est plus petite, la borne supérieure passe juste avant le milieu ; si elle est plus grande, la borne inférieure passe juste après.\n\nPrenons le tableau [1, 2, 3, 4, 4, 5, 6, 7] et cherchons 6. La zone compte un nombre pair d'éléments : il n'y a pas de milieu exact, et l'on retient ici celui de gauche. Le premier élément examiné est un 4, trop petit : toute la partie gauche, 4 examiné compris, est écartée. Le milieu de la partie restante est 5, encore trop petit. Il ne reste que 6 et 7 ; l'élément examiné est alors 6, et la recherche s'arrête après trois lectures.\n\nLorsque la valeur est absente, les bornes finissent par se croiser et la zone devient vide. Le programme le signale par une réponse convenue. Le code Java publié par Robert Sedgewick et Kevin Wayne, auteurs d'un manuel d'algorithmique, renvoie par exemple -1."
+    },
+    {
+      "heading": "Pourquoi le résultat est juste",
+      "refs": [
+        "source-93ce6a35806d2b5e7543b9e5"
+      ],
+      "text": "La méthode repose sur une condition : le tableau doit être trié selon l'ordre utilisé pour les comparaisons. C'est ce tri qui permet d'écarter une moitié sans la lire. Si l'élément du milieu est trop petit dans un tableau croissant, tous ceux qui le précèdent le sont aussi, ou lui sont égaux. Dans un tableau en désordre, ce raisonnement ne vaut plus et l'algorithme peut manquer une valeur pourtant présente.\n\nLe raisonnement s'appuie sur un invariant, c'est-à-dire une propriété qui reste vraie à chaque tour de boucle : la valeur cherchée se trouve entre les deux bornes, ou bien elle n'est pas dans le tableau. Quand la zone est vide, l'absence est donc établie. La recherche se termine toujours, car chaque étape sans succès retire au moins l'élément examiné et la zone rétrécit."
+    },
+    {
+      "heading": "Nombre d'étapes et efficacité",
+      "refs": [
+        "source-95ef1327346ec28f117657a4",
+        "source-93ce6a35806d2b5e7543b9e5",
+        "source-1e24695111687c8f82c6ec23",
+        "source-c0903749d50a801394ed5d80"
+      ],
+      "text": "Dans le meilleur cas, la valeur cherchée occupe le milieu du tableau et une seule étape suffit. Dans le pire cas, le nombre d'étapes pour n éléments est égal au logarithme binaire de n, arrondi à l'entier inférieur, plus un. Le logarithme binaire indique, en substance, combien de fois on peut diviser un nombre par deux avant d'arriver à un. Pour 32 éléments, il faut ainsi au plus 6 étapes, et doubler la taille du tableau n'en ajoute qu'une. Les informaticiens notent cette croissance O(log n). Une recherche séquentielle, qui lit les éléments un par un, peut devoir les parcourir tous.\n\nSelon l'article de l'encyclopédie en ligne HandWiki, aucun algorithme procédant uniquement par comparaisons d'éléments ne fait mieux en nombre d'étapes, ni en moyenne ni dans le pire cas. Ce résultat ne vaut pas pour les méthodes qui exploitent d'autres informations que des comparaisons.\n\nLe nombre d'étapes ne donne pas à lui seul le temps de calcul. Dans la version décrite plus haut, une étape comporte une ou deux comparaisons, selon que la première suffit ou non à décider de la suite. Une variante n'en fait qu'une par étape et ne vérifie l'égalité qu'à la fin ; en contrepartie, elle ne s'arrête pas dès qu'elle rencontre la valeur. De plus, comparer de longues chaînes de caractères coûte plus cher que comparer de petits nombres."
+    },
+    {
+      "heading": "Doublons et points d'insertion",
+      "refs": [
+        "source-95ef1327346ec28f117657a4",
+        "source-c0903749d50a801394ed5d80"
+      ],
+      "text": "Un tableau trié peut contenir plusieurs fois la même valeur. La version courante renvoie alors la position de l'une des occurrences, qui n'est pas forcément la première. Des variantes continuent la recherche afin de trouver l'occurrence la plus à gauche ou la plus à droite.\n\nD'autres répondent à une question un peu différente : où placer une valeur pour que l'ordre soit conservé ? Le module bisect, fourni avec le langage Python, est conçu ainsi. Sa fonction bisect_left donne un point d'insertion situé avant les éléments égaux déjà présents, et bisect_right un point situé après eux. La réponse a un sens même si la valeur est absente. En revanche, le programme doit ensuite vérifier lui-même si la valeur se trouve à cet endroit."
+    },
+    {
+      "heading": "Naissance et mise au point",
+      "refs": [
+        "source-95ef1327346ec28f117657a4",
+        "source-52d28617b00526e0502961bc",
+        "source-be3124c26d7ae36746c1bfb4"
+      ],
+      "text": "La première mention connue de la méthode en informatique est attribuée à l'Américain John Mauchly, l'un des concepteurs de l'ordinateur ENIAC. Elle remonte à 1946, dans les cours de la Moore School, à l'université de Pennsylvanie. D'après HandWiki, les versions publiées ensuite ne fonctionnaient que pour certaines tailles de tableau, inférieures d'une unité à une puissance de deux. Avec ces tailles, le milieu tombe toujours juste et les deux moitiés sont égales. Derrick Henry Lehmer aurait levé cette restriction en 1960. En 1962, Hermann Bottenbruch a présenté une version en ALGOL 60, un langage de programmation de l'époque, où l'égalité n'est testée qu'à la fin. Chaque étape ne demande alors qu'une comparaison, au prix d'une étape supplémentaire en moyenne.\n\nLa première version correcte ne fait pas l'unanimité. Selon un cours de programmation transcrit en ligne, « Efficient Programming with Components », l'informaticien Donald Knuth l'attribue à Lehmer, tandis que l'auteur du cours préfère Bottenbruch. Jon Bentley, dans son livre Programming Pearls, cité par Joshua Bloch, retient lui aussi l'année 1962 pour la première version valable à toutes les tailles."
+    },
+    {
+      "heading": "Une erreur longtemps inaperçue",
+      "refs": [
+        "source-be3124c26d7ae36746c1bfb4",
+        "source-93ce6a35806d2b5e7543b9e5"
+      ],
+      "text": "En 2006, Joshua Bloch, ingénieur chez Google, a décrit sur le blog de recherche de l'entreprise un défaut présent dans la version que Bentley avait pourtant démontrée et testée. Bloch avait commis la même erreur dans le programme qu'il avait écrit pour la bibliothèque standard de Java, où elle était restée environ neuf ans avant d'être signalée.\n\nLe défaut tient au calcul du milieu. Le programme additionnait les deux bornes, puis divisait la somme par deux. Or un entier de taille fixe ne peut pas dépasser une certaine valeur. Si la somme la dépasse, il se produit un débordement : en Java, le résultat devient négatif et le programme s'interrompt sur une erreur ; en C, les conséquences sont imprévisibles. Avec les entiers utilisés, le problème n'apparaît qu'à partir d'environ un milliard d'éléments, ce qui explique qu'il ait échappé aux essais.\n\nUne correction consiste à ajouter à la borne inférieure la moitié de l'écart entre les deux bornes. Le résultat mathématique est le même, sans la somme trop grande. C'est ce que fait le code de Sedgewick et Wayne. Bloch en tire une leçon plus générale : ni la preuve, ni les tests, pris isolément, ne suffisent à éliminer toutes les erreurs."
+    },
+    {
+      "heading": "Usages et limites pratiques",
+      "refs": [
+        "source-93ce6a35806d2b5e7543b9e5",
+        "source-c0903749d50a801394ed5d80",
+        "source-0bd9649c4c3ecb0f940d3507",
+        "source-f630b0a35085ae1d5f8433b8",
+        "source-95ef1327346ec28f117657a4",
+        "source-2e052b7f1f8eda4ee416d9b2",
+        "source-1e24695111687c8f82c6ec23"
+      ],
+      "text": "La recherche dichotomique convient surtout à des données consultées souvent et peu modifiées. Le programme de Sedgewick et Wayne en donne un exemple : il trie une liste de nombres autorisés, puis vérifie pour chaque nombre reçu s'il y figure. Si les données ne sont pas déjà triées, le coût du tri s'ajoute à celui des recherches ; pour une recherche unique, une lecture séquentielle peut donc être préférable.\n\nLes ajouts sont un autre point faible. La documentation de Python rappelle que trouver la place d'un nouvel élément est rapide, mais que l'insérer dans la liste est lent, car ce travail croît en proportion du nombre d'éléments. Les arbres binaires de recherche, où chaque élément renvoie à deux groupes, celui des éléments plus petits que lui et celui des éléments plus grands, se prêtent mieux aux ajouts. D'après le site du manuel de Sedgewick et Wayne, il suffit, une fois la place trouvée, d'y accrocher le nouvel élément. Cette place peut toutefois être longue à trouver si l'arbre est très déséquilibré, c'est-à-dire si ses branches sont de longueurs très inégales. Certains arbres se réorganisent pour l'éviter : le même site en présente un type dont les coûts restent, de façon garantie, logarithmiques. En contrepartie, selon HandWiki, les arbres binaires de recherche occupent plus de place qu'un tableau trié et la recherche y est en général un peu moins efficace.\n\nEnfin, la mémoire de l'ordinateur compte. Les données lues passent par une mémoire rapide, appelée cache, où elles sont rangées par petits blocs d'éléments voisins. Or, comme l'explique le manuel en ligne Algorithmica, l'élément du milieu, lu au début de chaque recherche, y partage son bloc avec des voisins presque jamais demandés : le cache est donc mal employé. La page d'un projet de mesure hébergée par le site cglab.ca, sans date indiquée, conclut que l'ordre trié n'est en général pas la disposition la plus efficace pour chercher. Le meilleur choix y dépend de la quantité de données et de la machine."
+    }
+  ],
+  "slug": "article-25a484d2054084ff805492c7",
+  "sources": [
+    {
+      "edition": "web-8d7a0d676fa5027b · 2026-12-28 · 6cc72b533a39d3ef6d3c7e16e6c483174b8ee35f88f9826ed32f24cbd94ad9b3",
+      "id": "source-93ce6a35806d2b5e7543b9e5",
+      "locator": "https://algs4.cs.princeton.edu/11model/BinarySearch.java.html",
+      "policy": {
+        "attribution": "BinarySearch.java · web-8d7a0d676fa5027b · 2026-12-28 · 6cc72b533a39d3ef6d3c7e16e6c483174b8ee35f88f9826ed32f24cbd94ad9b3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BinarySearch.java · web-8d7a0d676fa5027b · 2026-12-28 · 6cc72b533a39d3ef6d3c7e16e6c483174b8ee35f88f9826ed32f24cbd94ad9b3",
+      "url": ""
+    },
+    {
+      "edition": "web-cac13fc56b326607 · 2026-12-28 · 7834be310a590752c657c976f0e0a4191b81f88ff91f89b98386b9e0c183b927",
+      "id": "source-95ef1327346ec28f117657a4",
+      "locator": "https://handwiki.org/wiki/Binary_search",
+      "policy": {
+        "attribution": "Binary search - HandWiki · web-cac13fc56b326607 · 2026-12-28 · 7834be310a590752c657c976f0e0a4191b81f88ff91f89b98386b9e0c183b927",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Binary search - HandWiki · web-cac13fc56b326607 · 2026-12-28 · 7834be310a590752c657c976f0e0a4191b81f88ff91f89b98386b9e0c183b927",
+      "url": ""
+    },
+    {
+      "edition": "web-96ad9aa144b4d90a · 2026-12-28 · 98b0482d8737a71e50b2d957f13a4bec5632a38b10da14d52bfc16ede6b3e575",
+      "id": "source-be3124c26d7ae36746c1bfb4",
+      "locator": "https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/",
+      "policy": {
+        "attribution": "Extra, Extra - Read All About It: Nearly All Binary Searches and Mergesorts are · web-96ad9aa144b4d90a · 2026-12-28 · 98b0482d8737a71e50b2d957f13a4bec5632a38b10da14d52bfc16ede6b3e575",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Extra, Extra - Read All About It: Nearly All Binary Searches and Mergesorts are · web-96ad9aa144b4d90a · 2026-12-28 · 98b0482d8737a71e50b2d957f13a4bec5632a38b10da14d52bfc16ede6b3e575",
+      "url": ""
+    },
+    {
+      "edition": "web-ce2212c205d1254f · 2026-12-28 · 6bdf68f4d0b864a3b6ba128429ecac3cbbc104f96e4f5d70290bbb09d3c53f0b",
+      "id": "source-1e24695111687c8f82c6ec23",
+      "locator": "https://cglab.ca/~morin/misc/arraylayout/",
+      "policy": {
+        "attribution": "Memory Layouts for Binary Search · web-ce2212c205d1254f · 2026-12-28 · 6bdf68f4d0b864a3b6ba128429ecac3cbbc104f96e4f5d70290bbb09d3c53f0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Memory Layouts for Binary Search · web-ce2212c205d1254f · 2026-12-28 · 6bdf68f4d0b864a3b6ba128429ecac3cbbc104f96e4f5d70290bbb09d3c53f0b",
+      "url": ""
+    },
+    {
+      "edition": "web-9b3a8b8baf6c1d15 · 2026-12-28 · bb08e64bfc03caee2f208fccab0dc25005784ff4339458971a9d0ce5a0760ca0",
+      "id": "source-c0903749d50a801394ed5d80",
+      "locator": "https://docs.python.org/3/library/bisect.html",
+      "policy": {
+        "attribution": "bisect — Array bisection algorithm — Python 3.15.3 documentation · web-9b3a8b8baf6c1d15 · 2026-12-28 · bb08e64bfc03caee2f208fccab0dc25005784ff4339458971a9d0ce5a0760ca0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "bisect — Array bisection algorithm — Python 3.15.3 documentation · web-9b3a8b8baf6c1d15 · 2026-12-28 · bb08e64bfc03caee2f208fccab0dc25005784ff4339458971a9d0ce5a0760ca0",
+      "url": ""
+    },
+    {
+      "edition": "web-95902361e7518554 · 2026-12-28 · 5f97c58c5eb8a1342ea2698700543f239d7804c7d6b0af1955234ee2e61b146a",
+      "id": "source-52d28617b00526e0502961bc",
+      "locator": "https://www.jmeiners.com/efficient-programming-with-components/13_searching.html",
+      "policy": {
+        "attribution": "13. Searching · web-95902361e7518554 · 2026-12-28 · 5f97c58c5eb8a1342ea2698700543f239d7804c7d6b0af1955234ee2e61b146a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "13. Searching · web-95902361e7518554 · 2026-12-28 · 5f97c58c5eb8a1342ea2698700543f239d7804c7d6b0af1955234ee2e61b146a",
+      "url": ""
+    },
+    {
+      "edition": "web-e8acf714bf730f21 · 2026-12-28 · d76c366efe3263227e8832440d347821911388556a36ae8aec61ab31d35332bc",
+      "id": "source-0bd9649c4c3ecb0f940d3507",
+      "locator": "https://algs4.cs.princeton.edu/32bst/",
+      "policy": {
+        "attribution": "Binary Search Trees · web-e8acf714bf730f21 · 2026-12-28 · d76c366efe3263227e8832440d347821911388556a36ae8aec61ab31d35332bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Binary Search Trees · web-e8acf714bf730f21 · 2026-12-28 · d76c366efe3263227e8832440d347821911388556a36ae8aec61ab31d35332bc",
+      "url": ""
+    },
+    {
+      "edition": "web-eaf59e8acfa940c9 · 2026-12-28 · be54c05d4616160a84eb7393c1467b914bcd8525e60e17d80e632157d9abdbd5",
+      "id": "source-f630b0a35085ae1d5f8433b8",
+      "locator": "https://algs4.cs.princeton.edu/33balanced/",
+      "policy": {
+        "attribution": "Balanced Search Trees · web-eaf59e8acfa940c9 · 2026-12-28 · be54c05d4616160a84eb7393c1467b914bcd8525e60e17d80e632157d9abdbd5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Balanced Search Trees · web-eaf59e8acfa940c9 · 2026-12-28 · be54c05d4616160a84eb7393c1467b914bcd8525e60e17d80e632157d9abdbd5",
+      "url": ""
+    },
+    {
+      "edition": "web-0c1ab05f65889b97 · 2026-12-28 · c11c5b0555571231831a607cd89d6d19c08f3ae36930fd311ab12cc09e99e0eb",
+      "id": "source-2e052b7f1f8eda4ee416d9b2",
+      "locator": "https://en.algorithmica.org/hpc/data-structures/binary-search/",
+      "policy": {
+        "attribution": "Binary Search - Algorithmica · web-0c1ab05f65889b97 · 2026-12-28 · c11c5b0555571231831a607cd89d6d19c08f3ae36930fd311ab12cc09e99e0eb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Binary Search - Algorithmica · web-0c1ab05f65889b97 · 2026-12-28 · c11c5b0555571231831a607cd89d6d19c08f3ae36930fd311ab12cc09e99e0eb",
+      "url": ""
+    }
+  ],
+  "title": "Recherche dichotomique",
+  "type": "Article"
+}

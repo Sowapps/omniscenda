@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Algorithme informatique qui localise un élément dans un tableau trié en comparant la valeur cherchée à l'élément médian, puis en éliminant chaque fois une moitié.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/algorithmes",
+  "alias": "recherche-dichotomique",
+  "filename": "article-25a484d2054084ff805492c7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9cce8029078b192d24858d26fd3e8b154f4fdfbacc525270c4eabd452a92e29e",
+    "layout.json": "2f8d02221fd7f7e94d1f5008eaf3ce9ea9937d5a55ff929789de67f89a9a3323",
+    "links.json": "4bd349774672c445234605166f0664b88d6bacd38d1ac3b151fe8140d52b07f2",
+    "record.json": "13b86866847502843789922fec54077f37d8318dfa808963d926f2b518523a45"
+  }
+}
