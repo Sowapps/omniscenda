@@ -1,0 +1,200 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-53c3f9f957066c3082583b1e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un système de recommandation est un outil informatique de filtrage de l'information : il estime ce qui peut intéresser une personne, puis lui propose des contenus, des produits ou des services. Il s'appuie sur des traces comme les achats, les notes ou les clics, sur les caractéristiques des objets proposés, ou sur les deux. Beaucoup de ces systèmes recourent à l'apprentissage automatique, c'est-à-dire à des modèles dont les réglages sont déduits de données. De grandes plateformes de commerce et de vidéo, comme Amazon, YouTube et Netflix, les utilisent. Leur fonctionnement soulève aussi des questions de diversité, d'équité, de vie privée et de transparence.",
+  "leadRefs": [
+    "source-945a894044602cc359b60cbe",
+    "source-3695e581776a582c87e83d6e",
+    "source-9755ff6a15e143c65d9d6e05",
+    "source-3024b123953af684675363bf"
+  ],
+  "policy": {
+    "attribution": "Système de recommandation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "À quoi servent les recommandations",
+      "refs": [
+        "source-3695e581776a582c87e83d6e",
+        "source-945a894044602cc359b60cbe"
+      ],
+      "text": "Ces systèmes répondent d'abord à la surcharge d'information : un catalogue en ligne contient plus d'objets qu'une personne ne peut en examiner. Ils peuvent composer une liste d'écoute, suggérer un article à un client ou un texte à un lecteur. L'entreprise y trouve aussi un intérêt commercial, car une suggestion pertinente peut augmenter ses revenus.\n\nLa forme la plus étudiée s'adresse à un individu et part de ses préférences et comportements passés. D'autres systèmes visent un groupe : ils combinent les goûts de plusieurs personnes et cherchent une proposition qui limite les désaccords. Une synthèse diffusée sur arXiv, consacrée aux recommandations fondées sur de grandes masses de données, décrit en outre des applications au marketing, à l'action publique et à la santé, par exemple pour aider à la décision clinique. Cet inventaire montre l'étendue des usages. Il ne prouve pas, à lui seul, leur efficacité dans chaque domaine."
+    },
+    {
+      "heading": "Des messages filtrés au concours de Netflix",
+      "refs": [
+        "source-948abeaa5b0313e5cd41ce50",
+        "source-9755ff6a15e143c65d9d6e05",
+        "source-945a894044602cc359b60cbe"
+      ],
+      "text": "Une synthèse diffusée sur arXiv présente Tapestry, conçu au centre de recherche Xerox PARC, comme le premier système d'aide à la recommandation. Elle attribue aussi à Goldberg, à propos de Tapestry, l'expression « filtrage collaboratif », qui désigne un tri fondé sur les avis d'autres utilisateurs. Dans cette messagerie, chacun pouvait juger un message bon ou mauvais, ou l'annoter, et partager ces avis. Il fallait toutefois rédiger soi-même des requêtes compliquées pour en tirer parti.\n\nToujours selon cette synthèse, le premier système à produire des recommandations automatiques fut GroupLens, décrit dans une publication de 1994. Il conseillait des messages d'Usenet, un vaste ensemble mondial de forums de discussion, en repérant ceux qu'avaient appréciés des lecteurs aux goûts proches.\n\nLe 2 octobre 2006, Netflix, alors service de location de DVD en ligne, annonça un prix d'un million de dollars pour améliorer ses recommandations de films. L'entreprise mit à la disposition des participants un vaste ensemble de notes données par ses abonnés. Ce jeu de données a ensuite servi à évaluer des algorithmes de recommandation."
+    },
+    {
+      "heading": "Le filtrage collaboratif",
+      "refs": [
+        "source-945a894044602cc359b60cbe",
+        "source-948abeaa5b0313e5cd41ce50",
+        "source-3695e581776a582c87e83d6e"
+      ],
+      "text": "Le filtrage collaboratif exploite le comportement d'un ensemble d'utilisateurs pour conseiller l'un d'eux. On peut se le représenter comme un grand tableau qui croise les personnes et les objets, avec dans les cases les préférences connues. Deux méthodes classiques s'en servent. La première cherche des utilisateurs aux goûts semblables et propose ce qu'ils ont aimé. La seconde compare les objets entre eux et suggère ceux qui ressemblent à ce que la personne a déjà choisi.\n\nLes préférences peuvent être explicites, comme une note, ou implicites, comme une navigation. L'un des atouts de l'approche est de ne pas avoir à analyser le contenu : elle s'applique à un texte, à une musique ou à une œuvre d'art, et peut faire découvrir un objet inattendu.\n\nElle a aussi des faiblesses. Le tableau est souvent presque vide, car chacun n'évalue qu'une petite partie du catalogue. Le calcul des ressemblances entre utilisateurs devient lourd quand leur nombre augmente. Enfin, un nouvel inscrit ou un nouvel objet n'a pas encore d'historique : c'est le « démarrage à froid ». Une synthèse diffusée sur arXiv juge que la comparaison entre objets donne en général de meilleurs résultats que la comparaison entre utilisateurs, mais que toutes deux restent exposées à ce dernier problème."
+    },
+    {
+      "heading": "Contenu, connaissances et méthodes hybrides",
+      "refs": [
+        "source-945a894044602cc359b60cbe",
+        "source-3695e581776a582c87e83d6e"
+      ],
+      "text": "Une deuxième famille part du contenu. Le système analyse la description des objets qu'une personne apprécie, en tire un profil, puis cherche des objets proches de ce profil. Il peut ainsi proposer un objet que personne n'a encore noté, ou un objet rare, et expliquer son choix par les caractéristiques retenues. En revanche, il doit connaître quelques goûts de la personne et tend à l'enfermer dans ses intérêts déjà connus.\n\nUne troisième famille utilise des connaissances sur les besoins, les objets et leurs relations. Elle convient à des biens achetés rarement, comme une voiture ou un appartement, pour lesquels l'historique est maigre. Sa difficulté principale est de rassembler ces connaissances spécialisées.\n\nLes systèmes hybrides combinent plusieurs approches afin que l'une compense les défauts de l'autre. L'association la plus courante unit le filtrage collaboratif à une autre méthode, fondée par exemple sur le contenu. Les frontières entre familles varient d'un auteur à l'autre : certains classements ne retiennent pas les connaissances comme une catégorie à part."
+    },
+    {
+      "heading": "L'apport de l'apprentissage automatique",
+      "refs": [
+        "source-3695e581776a582c87e83d6e"
+      ],
+      "text": "Au lieu de comparer directement des lignes ou des colonnes de notes, un modèle peut apprendre une représentation numérique de chaque utilisateur et de chaque objet. Ses paramètres sont ajustés pour réduire l'écart entre les préférences prédites et celles qui ont été observées. Les réseaux de neurones, des modèles faits de couches de calcul successives, permettent d'y intégrer d'autres données, comme le texte des avis. D'autres modèles représentent les liens entre utilisateurs et objets sous la forme d'un graphe, c'est-à-dire d'un réseau de points reliés.\n\nLe contexte peut également compter : l'heure, le jour, le lieu ou la météo. Il sert à trier les données avant le calcul, à corriger la liste après coup, ou entre directement dans le modèle.\n\nLes réseaux de neurones n'ont pas rendu inutiles les techniques plus anciennes. Une synthèse sur les développements récents, diffusée sur arXiv, signale des travaux où une factorisation de matrice bien réglée obtient des résultats comparables à ceux d'autres techniques. Cette méthode résume le tableau des préférences par un petit nombre de facteurs calculés."
+    },
+    {
+      "heading": "Comment juger une recommandation",
+      "refs": [
+        "source-3695e581776a582c87e83d6e",
+        "source-948abeaa5b0313e5cd41ce50"
+      ],
+      "text": "Une première façon d'évaluer un système consiste à comparer les notes qu'il prédit aux notes réellement données. L'erreur absolue moyenne, par exemple, mesure l'écart moyen entre les deux. Une autre façon porte sur la liste proposée : on regarde si elle contient les objets pertinents et s'ils y sont bien placés.\n\nUn bon score ne suffit pas toujours. Une synthèse diffusée sur arXiv considère la satisfaction de l'utilisateur comme le facteur de réussite le plus important : il faut une suggestion juste, fournie dans un délai raisonnable. Dans le commerce, elle propose de l'approcher par les objets recommandés qui ont été achetés et non retournés ; ailleurs, en interrogeant les utilisateurs. Elle rappelle aussi qu'un algorithme efficace sur un jeu de données peut échouer sur un autre, notamment selon le rapport entre le nombre d'utilisateurs et celui d'objets. Un classement des méthodes ne vaut donc que pour les conditions du test."
+    },
+    {
+      "heading": "Biais, équité et manipulations",
+      "refs": [
+        "source-3695e581776a582c87e83d6e"
+      ],
+      "text": "Les données d'usage ne reflètent pas fidèlement tous les goûts. Quelques objets populaires reçoivent une grande part des clics et des achats. Un modèle entraîné sur ces données tend alors à leur donner de meilleurs scores, au détriment des objets peu connus : c'est le biais de popularité. Le biais d'exposition tient à une autre cause. Une personne ne réagit qu'à ce qui lui a été montré, si bien que l'absence de clic ne signifie pas forcément un manque d'intérêt.\n\nLa question de l'équité se pose des deux côtés. Pour les utilisateurs, une recommandation ne devrait pas conduire à une discrimination liée, par exemple, au genre. Pour les objets, ceux d'une même catégorie devraient avoir des chances comparables d'être proposés. Des chercheurs mettent au point des corrections statistiques pour réduire ces biais.\n\nLe système peut enfin être trompé volontairement. Des travaux ont montré comment de fausses notes et de faux liens sociaux peuvent servir à pousser un objet auprès d'un groupe choisi. La robustesse désigne la capacité à rester fiable malgré de telles attaques ou des données inattendues."
+    },
+    {
+      "heading": "Le débat sur les bulles de filtres",
+      "refs": [
+        "source-3293e21de01eaf1599f841b5"
+      ],
+      "text": "On reproche souvent à l'algorithme de YouTube de créer des « bulles de filtres », où chacun verrait surtout des contenus conformes à ses opinions, et de mener vers des vidéos de plus en plus radicales. Les études ne s'accordent pas.\n\nUn audit publié en 2023 dans les Proceedings of the National Academy of Sciences a employé 100 000 comptes simulés, entraînés à regarder des vidéos de diverses tendances politiques. Les recommandations faites aux profils partisans allaient souvent dans le sens de leurs opinions, sans exclure les contenus modérés ou opposés. Les auteurs n'ont pas observé de hausse notable de l'extrémisme idéologique des vidéos proposées. Ils ont cependant constaté qu'en suivant les suggestions successives, une part croissante venait de chaînes extrémistes, complotistes ou autrement problématiques, surtout pour les profils de droite.\n\nCe même article rappelle qu'une étude antérieure de Hosseinmardi et ses collègues, fondée sur les traces de vrais utilisateurs, avait trouvé peu d'indices que l'algorithme dirige l'attention vers des contenus radicaux. Les méthodes expliquent en partie ces divergences : un compte simulé isole l'effet de l'algorithme, mais n'est pas une personne ; les traces réelles mêlent les suggestions et les choix de chacun. Ces résultats concernent YouTube et ne s'étendent pas d'office aux autres plateformes."
+    },
+    {
+      "heading": "Des goûts qui révèlent l'identité",
+      "refs": [
+        "source-948abeaa5b0313e5cd41ce50",
+        "source-9755ff6a15e143c65d9d6e05"
+      ],
+      "text": "Dans le filtrage collaboratif, plus une personne exprime de préférences, plus les suggestions peuvent être précises. Cette personnalisation suppose donc de confier des données au service.\n\nLe concours de Netflix, annoncé en octobre 2006, a montré qu'ôter les noms ne suffit pas toujours à les protéger. Une étude diffusée sur arXiv à la suite de ce concours a examiné les notes de films d'environ 500 000 abonnés, publiées sans leur identité. Ses auteurs ont montré qu'avec 2 à 8 notes connues, même approximatives, on pouvait souvent retrouver la ligne d'un abonné si elle figurait dans le fichier. En rapprochant ces données d'avis publics laissés sur le site de cinéma IMDb, ils ont retrouvé dans le fichier les notes d'abonnés dont les avis sur IMDb n'étaient pas anonymes, et mis au jour leurs préférences politiques apparentes. Ce rapprochement n'a été tenté que pour quelques dizaines d'utilisateurs d'IMDb : les auteurs le présentent comme une preuve de faisabilité.\n\nLa démonstration n'établit pas que tous les abonnés ont été identifiés, ni quelle proportion des utilisateurs d'IMDb pourrait l'être. L'attaque exige en effet de disposer d'informations extérieures sur la personne visée."
+    },
+    {
+      "heading": "Les obligations de transparence dans l'Union européenne",
+      "refs": [
+        "source-3024b123953af684675363bf"
+      ],
+      "text": "Le règlement européen sur les services numériques vise explicitement ces systèmes. D'après une analyse publiée sur Verfassungsblog dans les mois qui ont suivi son entrée en vigueur, son article 27 impose à toutes les plateformes en ligne concernées d'indiquer, dans un langage clair, les principaux paramètres de leurs recommandations et les moyens éventuels de les modifier.\n\nLes très grandes plateformes et les très grands moteurs de recherche, définis par leur nombre d'utilisateurs mensuels dans l'Union, ont des devoirs supplémentaires. L'article 38 leur demande de proposer au moins une version qui ne repose pas sur le profilage, au sens du règlement européen sur la protection des données. Le profilage désigne, en substance, l'emploi automatisé de données personnelles pour évaluer ou prédire des traits d'une personne, comme ses goûts. L'article 34 leur impose aussi d'évaluer les risques qu'elles font peser sur la société, en tenant compte de la conception de leurs recommandations.\n\nLes auteurs de cette analyse y voient un progrès, mais jugent floue la notion de « principaux paramètres » et craignent une transparence de façade. Leur avis date des débuts du texte et ne permet pas de mesurer ses effets ultérieurs."
+    }
+  ],
+  "slug": "article-53c3f9f957066c3082583b1e",
+  "sources": [
+    {
+      "edition": "web-4ca4980165b79f84 · 2026-12-28 · e38abfc5a47974e983bfa06359fa8cb02fabf4fb90c07b040c6d9d6ec18521cc",
+      "id": "source-945a894044602cc359b60cbe",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2206.02631",
+      "policy": {
+        "attribution": "[2206.02631] Contemporary Recommendation Systems on Big Data and Their Applications: A Survey · web-4ca4980165b79f84 · 2026-12-28 · e38abfc5a47974e983bfa06359fa8cb02fabf4fb90c07b040c6d9d6ec18521cc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2206.02631] Contemporary Recommendation Systems on Big Data and Their Applications: A Survey · web-4ca4980165b79f84 · 2026-12-28 · e38abfc5a47974e983bfa06359fa8cb02fabf4fb90c07b040c6d9d6ec18521cc",
+      "url": ""
+    },
+    {
+      "edition": "web-bac6d5d6bc9bf4ca · 2026-12-28 · 3ac1c1701fb77021c6a5349c7f5b506ab2c678b6b9b71d46dba3aa0f184a95ea",
+      "id": "source-3695e581776a582c87e83d6e",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2306.12680",
+      "policy": {
+        "attribution": "[2306.12680] Recent Developments in Recommender Systems: A Survey · web-bac6d5d6bc9bf4ca · 2026-12-28 · 3ac1c1701fb77021c6a5349c7f5b506ab2c678b6b9b71d46dba3aa0f184a95ea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2306.12680] Recent Developments in Recommender Systems: A Survey · web-bac6d5d6bc9bf4ca · 2026-12-28 · 3ac1c1701fb77021c6a5349c7f5b506ab2c678b6b9b71d46dba3aa0f184a95ea",
+      "url": ""
+    },
+    {
+      "edition": "web-de91983ff7e4bcf1 · 2026-12-28 · 650a4bb29901d3e4772c7fca4254adcb759c91d2c49c640abe1b3186d914581d",
+      "id": "source-9755ff6a15e143c65d9d6e05",
+      "locator": "https://ar5iv.labs.arxiv.org/html/cs/0610105",
+      "policy": {
+        "attribution": "[cs/0610105] Robust De-anonymization of Large Datasets (How to Break Anonymity of the Netflix Prize Dataset) · web-de91983ff7e4bcf1 · 2026-12-28 · 650a4bb29901d3e4772c7fca4254adcb759c91d2c49c640abe1b3186d914581d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[cs/0610105] Robust De-anonymization of Large Datasets (How to Break Anonymity of the Netflix Prize Dataset) · web-de91983ff7e4bcf1 · 2026-12-28 · 650a4bb29901d3e4772c7fca4254adcb759c91d2c49c640abe1b3186d914581d",
+      "url": ""
+    },
+    {
+      "edition": "web-b6cfb9cf8a69d41c · 2026-12-28 · 7371e7e43bce6e754dbc346de42dcba31859c9f6866f305dd790c7d89c85e6f1",
+      "id": "source-3024b123953af684675363bf",
+      "locator": "https://verfassungsblog.de/action-recommended/",
+      "policy": {
+        "attribution": "Action Recommended · web-b6cfb9cf8a69d41c · 2026-12-28 · 7371e7e43bce6e754dbc346de42dcba31859c9f6866f305dd790c7d89c85e6f1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Action Recommended · web-b6cfb9cf8a69d41c · 2026-12-28 · 7371e7e43bce6e754dbc346de42dcba31859c9f6866f305dd790c7d89c85e6f1",
+      "url": ""
+    },
+    {
+      "edition": "web-86ea6f972e4768f8 · 2026-12-28 · 53e39f4ed05cbf2b3d5b6b80ef5b600ed4493ab1f0647ac57e9025c208375ee6",
+      "id": "source-948abeaa5b0313e5cd41ce50",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1006.5278",
+      "policy": {
+        "attribution": "[1006.5278] A Survey Paper on Recommender Systems · web-86ea6f972e4768f8 · 2026-12-28 · 53e39f4ed05cbf2b3d5b6b80ef5b600ed4493ab1f0647ac57e9025c208375ee6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1006.5278] A Survey Paper on Recommender Systems · web-86ea6f972e4768f8 · 2026-12-28 · 53e39f4ed05cbf2b3d5b6b80ef5b600ed4493ab1f0647ac57e9025c208375ee6",
+      "url": ""
+    },
+    {
+      "edition": "PMC10723127 · 2026-12-28 · edc63cf5e873b03b6e89d2a1842433a0c1878cb576ac63bd6ab29b1c2402f9d2",
+      "id": "source-3293e21de01eaf1599f841b5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10723127.1/PMC10723127.1.xml",
+      "policy": {
+        "attribution": "Auditing YouTube’s recommendation system for ideologically congenial, extreme, and problematic recommendations · PMC10723127 · 2026-12-28 · edc63cf5e873b03b6e89d2a1842433a0c1878cb576ac63bd6ab29b1c2402f9d2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Auditing YouTube’s recommendation system for ideologically congenial, extreme, and problematic recommendations · PMC10723127 · 2026-12-28 · edc63cf5e873b03b6e89d2a1842433a0c1878cb576ac63bd6ab29b1c2402f9d2",
+      "url": ""
+    }
+  ],
+  "title": "Système de recommandation",
+  "type": "Article"
+}

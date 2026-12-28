@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Technique informatique de filtrage de l'information, souvent fondée sur l'apprentissage automatique, qui propose à un utilisateur des contenus ou produits susceptibles de l'intéresser.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/usages",
+  "alias": "systeme-de-recommandation",
+  "filename": "article-53c3f9f957066c3082583b1e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5669a51aea2f7c64c0681ecf9ec220c4c388dbe449e4d70e6be0749bacb222f4",
+    "layout.json": "db634857c52b57b17137175985e63caf4474cd679f064443e2c1b3d80e4fe2cb",
+    "links.json": "ab8ee00ed4d0d0f9e75dcf09344bbd49cbcb096d4690c0d93c0e47ca852bf1d1",
+    "record.json": "8322dfc0c52865ef00e55b2cfb39120c67fda540ed2a50f2c2e4322dcdfa4a00"
+  }
+}
