@@ -32,7 +32,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "595f3d61c258df55923a3c0dd2e7a2c4835ae172ccb28adf224f77f703d0651f": [
+      [
+        367,
+        371,
+        "article-f3928f32f18cff6fed5315be"
+      ]
+    ]
+  },
   "names": {
     "title": "Table de hachage",
     "proper": false,
