@@ -1,0 +1,187 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b27757232e321da9f758cbed",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le séquoia géant (Sequoiadendron giganteum) est un très grand conifère de la famille des Cupressacées. Il ne pousse à l'état naturel que dans la Sierra Nevada, une chaîne de montagnes de Californie, où il forme des peuplements séparés appelés bosquets. Certains individus dépassent 90 mètres de haut et 1 000 mètres cubes de bois, et l'espèce peut vivre plus de 3 200 ans. Son écorce épaisse et la libération de ses graines favorisée par le feu l'ont adapté à des incendies fréquents, mais peu violents. En 2020 et 2021, des feux beaucoup plus sévères ont tué une part importante des grands arbres. L'espèce est aussi plantée hors de son aire d'origine, notamment au Royaume-Uni.",
+  "leadRefs": [
+    "source-c3f18f08a3a07b5f1d66c3a5",
+    "source-67d3f1d793aef9e733820643",
+    "source-180e4d5ccada0aa49a813235",
+    "source-7f855c7b1840b25cd8ac3dc1",
+    "source-d69eca8af46070ed4c042aae"
+  ],
+  "policy": {
+    "attribution": "Séquoia géant",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Identité et parenté",
+      "refs": [
+        "source-c3f18f08a3a07b5f1d66c3a5"
+      ],
+      "text": "Le nom scientifique complet, Sequoiadendron giganteum (Lindl.) J.Buchh., garde la trace de deux botanistes : les abréviations placées à la fin désignent Lindley, qui a nommé l'espèce, et Buchholz, qui l'a placée dans le genre Sequoiadendron.\n\nLe séquoia géant est l'une des deux espèces californiennes que les anglophones appellent « redwoods ». L'autre est le séquoia à feuilles d'if, ou séquoia côtier (Sequoia sempervirens), un proche parent qu'il ne faut pas confondre avec lui. Les deux partagent le titre d'arbre emblème de la Californie.\n\nUne étude publiée en 2020 dans la revue G3 a décrit son génome, c'est-à-dire l'ensemble de son ADN. Les auteurs ont reconstitué 11 grands ensembles, qui correspondent aux 11 chromosomes du jeu de base de l'espèce, et y ont repéré 41 632 gènes codant des protéines. Ils présentaient ce génome comme le premier séquencé dans la famille des Cupressacées. Ils y voyaient une base pour mettre l'étude de l'ADN au service de la conservation et de la gestion de l'espèce."
+    },
+    {
+      "heading": "Taille, croissance et longévité",
+      "refs": [
+        "source-c3f18f08a3a07b5f1d66c3a5",
+        "source-cdaac7bc70060aa35366e6bd"
+      ],
+      "text": "Le séquoia géant se distingue surtout par la masse de son tronc. Selon les travaux rassemblés dans l'étude génomique de 2020, des individus peuvent dépasser 90 mètres de haut, 10 mètres de diamètre et 1 000 mètres cubes de bois. Il s'agit de valeurs extrêmes, et non de la taille d'un arbre ordinaire.\n\nLe General Sherman, dans le parc national de Sequoia, en donne un exemple. Le Service des parcs nationaux américain estime son volume à 1 486,6 mètres cubes. Son tronc pèserait à lui seul près de 1 400 tonnes courtes (1 270 t). Le même organisme décrit le General Grant, un autre séquoia géant, comme le deuxième plus gros arbre du monde.\n\nUn arbre adulte continue de produire beaucoup de bois. D'après le Service des parcs nationaux, un séquoia géant mûr moyen ajoute en une seule année autant de bois qu'en contient un chêne de belle taille.\n\nL'étude de 2020 range l'espèce parmi les arbres qui vivent le plus longtemps : des individus peuvent dépasser 3 200 ans. Cet âge est un maximum connu, pas une durée de vie moyenne. La forme des feuilles et les dimensions des cônes, utiles pour reconnaître l'arbre, ne peuvent pas être précisées ici."
+    },
+    {
+      "heading": "Aire naturelle et climat",
+      "refs": [
+        "source-180e4d5ccada0aa49a813235",
+        "source-d69eca8af46070ed4c042aae"
+      ],
+      "text": "Les bosquets naturels occupent une bande étroite sur le versant occidental de la Sierra Nevada. Leur répartition est inégale. Au sud, ils se suivent presque sans interruption. Au nord de Kings Canyon, ils sont isolés et éloignés les uns des autres.\n\nLe climat y est contrasté. En hiver, les températures descendent régulièrement à 0 °C ou au-dessous et la neige couvre le sol. Les étés sont doux à chauds, avec très peu de pluie. La fonte de la neige joue alors un rôle essentiel, car elle garde le sol humide pendant les mois secs. L'eau influence fortement la croissance : les années plus sèches correspondent à des cernes, les couches de bois formées chaque année, plus minces.\n\nCette dépendance à l'humidité aide à comprendre pourquoi les auteurs d'une étude génétique de 2016 s'inquiètent d'une aridité croissante."
+    },
+    {
+      "heading": "Une histoire de recul",
+      "refs": [
+        "source-180e4d5ccada0aa49a813235"
+      ],
+      "text": "Les scientifiques qualifient le séquoia géant de paléoendémique : c'est une espèce ancienne, aujourd'hui confinée à un petit territoire. Les fossiles suggèrent qu'au Pliocène, une époque antérieure aux grandes glaciations du Quaternaire, des populations vivaient sur le flanc oriental de la Sierra Nevada, dans l'actuel Nevada.\n\nUne étude publiée en 2016 dans Ecology and Evolution a cherché à reconstituer cette histoire à partir de l'ADN d'arbres actuels. Son scénario le plus probable comprend un déclin de long terme sur les 2 derniers millions d'années, lié à une aridité croissante, puis une contraction juste avant le dernier maximum glaciaire, la période où les glaces ont été le plus étendues. Il s'agit d'une reconstitution statistique, et non d'une observation directe.\n\nLes pollens anciens racontent une histoire en partie différente. Leur rareté dans certains bosquets du sud, avant une date située il y a environ 4,5 milliers d'années, a fait penser que l'arbre n'occupait sa répartition actuelle que depuis cette époque. Les calculs de l'étude de 2016 suggèrent bien une hausse des effectifs, mais depuis une séparation des populations bien plus ancienne, il y a environ 21 milliers d'années. Cette hausse est probablement plus faible que ne l'indique le modèle. En revanche, des essais préliminaires, dont les résultats ne sont pas présentés dans l'article, ne montrent aucun signe d'une expansion très récente, au cours des 5 à 8 derniers milliers d'années. Les auteurs proposent une conciliation : l'espèce se serait déplacée sur de courtes distances, disparaissant ici et s'installant là.\n\nLa même étude constate une faible diversité génétique, qui diminue vers le nord. Elle l'explique par la petite taille des populations du nord plutôt que par la latitude elle-même. Les auteurs craignent que cette faible diversité limite la capacité de l'arbre à supporter un climat plus sec."
+    },
+    {
+      "heading": "Vivre avec le feu",
+      "refs": [
+        "source-cdaac7bc70060aa35366e6bd",
+        "source-67d3f1d793aef9e733820643",
+        "source-7f855c7b1840b25cd8ac3dc1"
+      ],
+      "text": "Le Service des parcs nationaux américain décrit le séquoia géant comme une espèce dépendante du feu. Son écorce épaisse isole le tronc de la chaleur, et son feuillage placé haut échappe souvent aux flammes basses. Le feu facilite aussi la libération des graines. Les grands arbres portent parfois des cicatrices laissées par les nombreux incendies auxquels ils ont survécu.\n\nSelon le même organisme, des feux de sévérité faible à modérée passaient autrefois dans les bosquets tous les 6 à 35 ans. Ils tuaient des arbustes et de petits arbres. Par endroits, des flammes plus fortes ouvraient des trouées dans la voûte des arbres, où de jeunes plants pouvaient s'enraciner et grandir. Le feu servait donc à la fois à nettoyer le sous-bois et à renouveler le bosquet.\n\nCes adaptations ont des limites. Un feu très violent peut tuer les arbres adultes qui portent les graines et détruire les cônes. Une étude de 2026 signale que, dans certaines zones brûlées, la régénération est tombée bien au-dessous des niveaux passés. À l'inverse, le Service des parcs nationaux rapporte que ses premiers relevés de terrain ont trouvé de très jeunes plants de séquoia en train de s'installer dans le bosquet de Garfield, touché surtout par un feu faible à modéré en 2020. Ces relevés n'étaient pas achevés au moment de ce bilan."
+    },
+    {
+      "heading": "Les grands incendies récents",
+      "refs": [
+        "source-7f855c7b1840b25cd8ac3dc1",
+        "source-67d3f1d793aef9e733820643"
+      ],
+      "text": "Au XXe siècle, l'exclusion du feu a laissé s'accumuler la végétation combustible. Selon le Service des parcs nationaux, plus de 85 % de la surface des bosquets a brûlé entre 2015 et 2021, contre un quart seulement au cours du siècle précédent. Une surface brûlée n'est pas une surface détruite : une partie n'a connu qu'un feu de faible sévérité.\n\nL'organisme a estimé les pertes parmi les grands séquoias, ceux dont le tronc dépasse 1,2 mètre de diamètre :\n\nL'incendie Castle, en 2020, en aurait tué entre 7 500 et 10 600, soit 10 à 14 % de tous les grands séquoias de l'aire naturelle.\n\nLes incendies KNP Complex et Windy, en 2021, en auraient tué ou condamné à brève échéance entre 2 261 et 3 637, soit 3 à 5 % du total.\n\nCes estimations provisoires peuvent augmenter, car des arbres blessés meurent parfois des années plus tard. Des coléoptères qui s'attaquent à l'écorce peuvent y contribuer.\n\nUne étude publiée en 2026 dans Nature Communications a suivi un autre ensemble : 26 403 séquoias de 19 bosquets des parcs de Sequoia et de Kings Canyon, touchés par Castle ou par KNP Complex. Elle estime que 30,2 % sont morts. Ce taux concerne les bosquets étudiés, et non l'espèce entière."
+    },
+    {
+      "heading": "Exploitation et protection",
+      "refs": [
+        "source-67d3f1d793aef9e733820643",
+        "source-7f855c7b1840b25cd8ac3dc1",
+        "source-cdaac7bc70060aa35366e6bd"
+      ],
+      "text": "L'être humain a d'abord marqué certains bosquets par la coupe. Dans celui de General Grant, la partie située en forêt nationale comprend des séquoias qui ont poussé après une exploitation forestière. Ce cas montre que l'abattage a touché l'espèce, sans permettre d'en établir ici l'étendue ni l'époque.\n\nLa protection passe aujourd'hui en partie par le brûlage dirigé, un feu allumé volontairement dans des conditions modérées pour réduire la végétation combustible. Les parcs de Sequoia et de Kings Canyon le pratiquent dans leurs bosquets depuis les années 1960.\n\nL'étude de 2026 en a mesuré l'effet lors des incendies Castle et KNP Complex. Un brûlage réalisé au cours des 10 années précédentes était associé à une cote de mortalité, c'est-à-dire au rapport entre les morts et les survivants, inférieure de 77 %. Par simulation, les auteurs estiment que ces brûlages ont évité au moins 1 888 morts. Ce nombre dépend de leur modèle et des bosquets de ces deux parcs.\n\nEn 2021, les pompiers ont aussi enveloppé le General Sherman et d'autres arbres d'un matériau en aluminium. Ils voulaient empêcher le feu d'atteindre leur base et d'enflammer d'anciennes cicatrices."
+    },
+    {
+      "heading": "Un arbre planté au Royaume-Uni",
+      "refs": [
+        "source-d69eca8af46070ed4c042aae",
+        "source-67d3f1d793aef9e733820643"
+      ],
+      "text": "Introduit au Royaume-Uni au milieu du XIXe siècle, le séquoia géant y compte déjà parmi les plus grands arbres. Une étude publiée en 2024 dans Royal Society Open Science cite une estimation d'un demi-million d'arbres dans le pays, mais ce total réunit le séquoia géant et le séquoia côtier.\n\nLes chercheurs ont mesuré 97 séquoias géants au laser sur trois sites. À Benmore et à Wakehurst, leur croissance semble au moins égale à celle d'arbres d'âge comparable aux États-Unis, avec jusqu'à 81 kilogrammes de carbone stockés par an et par arbre. À Havering, plus sec et moins entretenu, le rythme n'est que de 16,2 kilogrammes. La pluie, la concurrence des arbres voisins et l'entretien expliquent probablement cet écart.\n\nLes auteurs jugent l'espèce intéressante pour le stockage du carbone, surtout quand les arbres ont de l'espace et des soins. Ils rappellent cependant qu'il faut aussi considérer les effets écologiques et la résistance au climat futur. Ces plantations ne remplacent pas les vieux bosquets de Californie, seuls peuplements naturels de l'espèce."
+    }
+  ],
+  "slug": "article-b27757232e321da9f758cbed",
+  "sources": [
+    {
+      "edition": "PMC7642918 · 2026-12-28 · 4b916aaf991156290cffe187ede556ecfd62370286f4209ff5a21c76c7006d1e",
+      "id": "source-c3f18f08a3a07b5f1d66c3a5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7642918.1/PMC7642918.1.xml",
+      "policy": {
+        "attribution": "A Reference Genome Sequence for Giant Sequoia · PMC7642918 · 2026-12-28 · 4b916aaf991156290cffe187ede556ecfd62370286f4209ff5a21c76c7006d1e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Reference Genome Sequence for Giant Sequoia · PMC7642918 · 2026-12-28 · 4b916aaf991156290cffe187ede556ecfd62370286f4209ff5a21c76c7006d1e",
+      "url": ""
+    },
+    {
+      "edition": "web-9b08f99c6d803d74 · 2026-12-28 · 5709a4dd4f5d46ce539b8e1d9943fa610bbe4c3477c28eff8c80cc92b4440785",
+      "id": "source-67d3f1d793aef9e733820643",
+      "locator": "https://www.nps.gov/articles/000/wildfires-kill-unprecedented-numbers-of-large-sequoia-trees.htm",
+      "policy": {
+        "attribution": "Wildfires Kill Unprecedented Numbers of Large Sequoia Trees (U.S. National Park Service) · web-9b08f99c6d803d74 · 2026-12-28 · 5709a4dd4f5d46ce539b8e1d9943fa610bbe4c3477c28eff8c80cc92b4440785",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wildfires Kill Unprecedented Numbers of Large Sequoia Trees (U.S. National Park Service) · web-9b08f99c6d803d74 · 2026-12-28 · 5709a4dd4f5d46ce539b8e1d9943fa610bbe4c3477c28eff8c80cc92b4440785",
+      "url": ""
+    },
+    {
+      "edition": "PMC4870217 · 2026-12-28 · bed344ccea17cf004da39c0b8cefd52cfdd44272460bbefd81e2446c618694b4",
+      "id": "source-180e4d5ccada0aa49a813235",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4870217.1/PMC4870217.1.xml",
+      "policy": {
+        "attribution": "Long‐term demographic decline and late glacial divergence in a Californian paleoendemic: Sequoiadendron giganteum (giant sequoia) · PMC4870217 · 2026-12-28 · bed344ccea17cf004da39c0b8cefd52cfdd44272460bbefd81e2446c618694b4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Long‐term demographic decline and late glacial divergence in a Californian paleoendemic: Sequoiadendron giganteum (giant sequoia) · PMC4870217 · 2026-12-28 · bed344ccea17cf004da39c0b8cefd52cfdd44272460bbefd81e2446c618694b4",
+      "url": ""
+    },
+    {
+      "edition": "PMC13483421 · 2026-12-28 · 01a486bbf5f90c475f0ec037b19720428fe5dd891fc119d57f4eff9a9a8fb43c",
+      "id": "source-7f855c7b1840b25cd8ac3dc1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13483421.1/PMC13483421.1.xml",
+      "policy": {
+        "attribution": "Previous prescribed burns saved thousands of ancient sequoias during historically unprecedented wildfires · PMC13483421 · 2026-12-28 · 01a486bbf5f90c475f0ec037b19720428fe5dd891fc119d57f4eff9a9a8fb43c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Previous prescribed burns saved thousands of ancient sequoias during historically unprecedented wildfires · PMC13483421 · 2026-12-28 · 01a486bbf5f90c475f0ec037b19720428fe5dd891fc119d57f4eff9a9a8fb43c",
+      "url": ""
+    },
+    {
+      "edition": "PMC10933539 · 2026-12-28 · d10256cf7d22b26122ffa15b45a77a9a0b52fee13192267f37b36058c4298b5c",
+      "id": "source-d69eca8af46070ed4c042aae",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10933539.1/PMC10933539.1.xml",
+      "policy": {
+        "attribution": "Giant sequoia (Sequoiadendron giganteum) in the UK: carbon storage potential and growth rates · PMC10933539 · 2026-12-28 · d10256cf7d22b26122ffa15b45a77a9a0b52fee13192267f37b36058c4298b5c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Giant sequoia (Sequoiadendron giganteum) in the UK: carbon storage potential and growth rates · PMC10933539 · 2026-12-28 · d10256cf7d22b26122ffa15b45a77a9a0b52fee13192267f37b36058c4298b5c",
+      "url": ""
+    },
+    {
+      "edition": "web-6a0911bc0f2dbd56 · 2026-12-28 · b937ec4551b0b9fc6b3a40047cbb3d3d9be7de072a2cf9ab1eb01b9e4a667529",
+      "id": "source-cdaac7bc70060aa35366e6bd",
+      "locator": "https://www.nps.gov/seki/learn/nature/sherman.htm",
+      "policy": {
+        "attribution": "The General Sherman Tree - Sequoia & Kings Canyon National Parks (U.S. National Park Service) · web-6a0911bc0f2dbd56 · 2026-12-28 · b937ec4551b0b9fc6b3a40047cbb3d3d9be7de072a2cf9ab1eb01b9e4a667529",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The General Sherman Tree - Sequoia & Kings Canyon National Parks (U.S. National Park Service) · web-6a0911bc0f2dbd56 · 2026-12-28 · b937ec4551b0b9fc6b3a40047cbb3d3d9be7de072a2cf9ab1eb01b9e4a667529",
+      "url": ""
+    }
+  ],
+  "title": "Séquoia géant",
+  "type": "Article"
+}

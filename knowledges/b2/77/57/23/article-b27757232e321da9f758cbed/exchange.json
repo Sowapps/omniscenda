@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Espèce de très grand conifère de la famille des Cupressacées, originaire de la Sierra Nevada en Californie, étudiée en botanique.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/plantes",
+  "alias": "sequoia-geant",
+  "filename": "article-b27757232e321da9f758cbed.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "de7ba1061d40399629120db56a16fad5275cf52a13e4fb37ab75671b5a79b386",
+    "layout.json": "2734393c67ed70d2d7964c3ace5e1170133575476bc8ca8e21d03947786973bc",
+    "links.json": "9c8d3afe332730a0fb4500424338fa3dc377e9ac84ccf0a24fb7be535f3eff77",
+    "record.json": "dad887a84e72f790bbceee64d9577dd30c2ec8f13e97652d29e757db75f6c95b"
+  }
+}
