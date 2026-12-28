@@ -3,8 +3,8 @@
   "meaning": "Le sashimi est un mets de la cuisine japonaise composé de poisson ou de fruits de mer crus, coupés en tranches fines.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "alimentation/nutrition",
+  "revision": 2,
+  "group": "alimentation/plats",
   "alias": "sashimi",
   "filename": "article-37032e6815b21787981d3750.json",
   "order": [
@@ -14,8 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "0f09b113a172993d059611ec65c4b359b1d80d20cd722c68a14ff8106b8e95fb",
+    "history.json": "1dd32443d6aa07538477ff5789c83e4c8150f613c53dc724695d3911ced16de0",
     "layout.json": "3a39ff66efffaf88443a4669b20f3e0510868dd8d05e3babff65c1fb1a1afbce",
-    "record.json": "f41f5b4f987fd1860c76cd2371e6efd8b576c32f6135858e4a4db1db4fb13774"
+    "links.json": "7239dbf870d254ebc9cbd530d9360829f499d03a056f376c8db7c05cc8a0468a",
+    "record.json": "df06431ef04d8b254219b6537955d1373e9fe386e9cb9bf287b5e58cae7ab1b7",
+    "revisions/1/record.json": "f41f5b4f987fd1860c76cd2371e6efd8b576c32f6135858e4a4db1db4fb13774"
   }
 }

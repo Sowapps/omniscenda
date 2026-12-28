@@ -1,0 +1,50 @@
+{
+  "texts": {
+    "001f34fb31077b779b744b07d54ed52f4ceb731111b1b803776378ea410272ac": [
+      [
+        29,
+        46,
+        "article-b9ace65ea47b88b25afbe2a7"
+      ],
+      [
+        279,
+        285,
+        "article-f31260106ce1ddbb12ee0a50"
+      ],
+      [
+        337,
+        342,
+        "article-813b424bd0ff951bab69cd84"
+      ],
+      [
+        611,
+        621,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "10cb45ffd6fb7ba04ca9ff026af2de9dff79e467126661180ae1bcc4571829b0": [
+      [
+        668,
+        675,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
+  "refused": {
+    "10cb45ffd6fb7ba04ca9ff026af2de9dff79e467126661180ae1bcc4571829b0": [
+      [
+        1183,
+        1188,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Sashimi",
+    "proper": false,
+    "forms": [
+      "Sashimi",
+      "Sashimis"
+    ]
+  }
+}
