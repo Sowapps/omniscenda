@@ -1,11 +1,58 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "6b52ea8d3eb6d287d9a1f6d2969c155c7eba631e0d4122b209d8fad40d9926ac": [
+      [
+        43,
+        69,
+        "article-b1a4052f4b5e2455379b681c"
+      ],
+      [
+        207,
+        222,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "5f9dc3ada7df1afa9a7c14bb78ee974ac3f2d2d6d6079d786f6367a209809cd5": [
+      [
+        214,
+        233,
+        "article-90e07880847efc3d908bcd91"
+      ],
+      [
+        244,
+        252,
+        "article-8d027e5263c26dd5c337155f"
+      ]
+    ]
+  },
+  "refused": {
+    "5f9dc3ada7df1afa9a7c14bb78ee974ac3f2d2d6d6079d786f6367a209809cd5": [
+      [
+        36,
+        44,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ],
+      [
+        828,
+        836,
+        "article-33c8958f32a75d4af33bef11"
+      ]
+    ],
+    "a715f7dfb2b0419ae2e546a0f129abd4bfd92f8433f3a8d2d5ed1025a954a931": [
+      [
+        404,
+        412,
+        "article-33c8958f32a75d4af33bef11"
+      ]
+    ]
+  },
   "names": {
     "title": "Lac du Salagou",
+    "proper": true,
     "forms": [
-      "lac de Salagou",
+      "Lac du Salagou",
       "Salagou",
+      "lac de Salagou",
       "retenue du Salagou"
     ]
   }
