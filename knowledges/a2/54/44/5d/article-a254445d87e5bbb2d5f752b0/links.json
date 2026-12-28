@@ -1,6 +1,27 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f86a87323a1fbae1b224557898e0912fb879ca6d3419692f7dd790ddc9774dcb": [
+      [
+        114,
+        147,
+        "article-1c6c21944086ac8b068c522f"
+      ],
+      [
+        1128,
+        1131,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ]
+  },
+  "refused": {
+    "9feb8a53214e0931772ee3fe3432d065627a511a6b389654e5270f04184302e9": [
+      [
+        324,
+        340,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ]
+  },
   "names": {
     "title": "Métadonnée",
     "proper": false,
