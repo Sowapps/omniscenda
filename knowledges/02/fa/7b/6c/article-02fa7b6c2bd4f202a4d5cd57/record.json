@@ -1,0 +1,218 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-02fa7b6c2bd4f202a4d5cd57",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'intelligence artificielle symbolique, ou symbolisme, est une approche de l'informatique qui représente les connaissances par des symboles explicites, lisibles par un humain, et raisonne sur eux au moyen de règles et d'opérations logiques. Elle repose sur une conjecture : penser reviendrait, pour l'essentiel, à manipuler des symboles qui désignent les choses du monde. De nombreux systèmes d'intelligence artificielle construits entre le milieu des années 1950 et la fin des années 1980 relèvent de cette approche, des programmes de démonstration de théorèmes aux systèmes experts. On l'oppose d'ordinaire au connexionnisme, qui s'inspire des neurones et de leurs connexions. Des travaux dits neuro-symboliques cherchent à réunir les deux.",
+  "leadRefs": [
+    "source-eb0bae7ab87db15bf1926a74",
+    "source-4ad8653e97df78a9058f9597",
+    "source-035acc38b94c3fc89e8288ea",
+    "source-f4fb5ff70457af86c2eeeccf"
+  ],
+  "policy": {
+    "attribution": "Intelligence artificielle symbolique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des symboles et des règles",
+      "refs": [
+        "source-eb0bae7ab87db15bf1926a74",
+        "source-0f270d3d39f4c45f8a619e1b",
+        "source-035acc38b94c3fc89e8288ea"
+      ],
+      "text": "Dans un système symbolique, une connaissance est écrite sous une forme déclarative : on énonce ce qui est vrai ou ce qu'il faut faire dans un cas donné, et le programme exploite ces énoncés. Prenons un exemple inventé. Si la machine dispose de la règle « tout oiseau a des plumes » et du fait « le merle est un oiseau », elle peut en déduire que le merle a des plumes. Chaque étape de ce raisonnement peut être relue.\n\nLa logique mathématique offre un langage possible pour ces énoncés. Dans ce que l'informaticien John McCarthy appelle l'intelligence artificielle logique, des phrases de logique décrivent le monde d'un agent, c'est-à-dire du programme qui doit agir, ainsi que ses buts et la situation présente. McCarthy y distingue des problèmes épistémologiques, qui touchent aux connaissances, et des problèmes heuristiques, qui touchent à la conduite de la recherche d'une solution.\n\nUne autre forme répandue est le système de production, un ensemble de règles à deux volets : un motif et une action. Le programme compare le motif aux données dont il dispose. S'ils correspondent, il exécute l'action ; sinon, il essaie une autre règle."
+    },
+    {
+      "heading": "Le Logic Theorist, un programme fondateur",
+      "refs": [
+        "source-4ad8653e97df78a9058f9597",
+        "source-dd6bc5d6f821bff1bd9e107a"
+      ],
+      "text": "Le Logic Theorist, créé en 1955-1956 par Allen Newell, J. C. Shaw et Herbert Simon, est souvent considéré comme le premier programme d'intelligence artificielle. Ce titre se discute : le programme de jeu de dames d'Arthur Samuel existait environ deux ans plus tôt, mais il ne visait pas à modéliser la pensée humaine dans plusieurs domaines.\n\nLe Logic Theorist cherchait des démonstrations de logique à partir de cinq axiomes tirés des Principia Mathematica, l'ouvrage de Whitehead et Russell. Il employait des stratégies heuristiques, c'est-à-dire des procédés qui orientent la recherche, comme la décomposition d'un but en sous-buts.\n\nLa date de ses débuts sur machine n'est pas fixée avec certitude. Selon l'auteur d'une étude diffusée sur arXiv, « Executable Archaeology », le programme ne tournait pas encore sur un ordinateur lors de l'atelier de Dartmouth consacré à l'intelligence artificielle, à l'été 1956 : ses créateurs en avaient simulé des parties à la main, avec l'aide de proches et d'étudiants. La même étude le présente pourtant, dans un autre passage, comme déjà opérationnel à cette date. Elle situe les premières preuves produites par une machine, l'ordinateur JOHNNIAC, à la fin de 1956 et au début de 1957. Une étude ultérieure sur le même programme avance la première preuve à août 1956. Le résultat le plus cité, 38 théorèmes démontrés sur les 52 premiers du chapitre 2, provient d'essais sur cette machine, que la première étude date de 1957. Pour le théorème 2.85, le programme trouva une preuve plus courte que celle du livre.\n\nL'auteur d'« Executable Archaeology » a aussi remis en marche une version du programme publiée en 1963. Sa reconstitution a démontré 16 des 23 théorèmes tentés, ce qu'il juge compatible avec le comportement connu de l'original. Il ne s'agit pas de la répétition exacte des essais de 1957, puisque le code de 1963 avait été réécrit à des fins pédagogiques."
+    },
+    {
+      "heading": "MYCIN et les systèmes experts",
+      "refs": [
+        "source-035acc38b94c3fc89e8288ea",
+        "source-43c2d3f9f4316ac35b6cc375"
+      ],
+      "text": "Un système expert est un programme destiné à reproduire le savoir et le savoir-faire d'un spécialiste dans un domaine délimité. L'un des plus connus, MYCIN, décrit dans des publications dès 1976, conseillait les médecins sur le traitement des infections bactériennes du sang et des méningites. Ses concepteurs ont tiré le bilan de près d'une décennie de travaux dans un ouvrage collectif paru en 1984, « Rule-Based Expert Systems ».\n\nMYCIN interrogeait le médecin sur le patient, les symptômes, les analyses et les bactéries soupçonnées, puis recommandait des antibiotiques. L'utilisateur ne répondait que par des mots isolés ou des formules convenues, ce qui évitait au programme de devoir comprendre un anglais libre. Dans une conférence dont la page en ligne porte la date de 1996, sans indiquer quand elle a été prononcée, McCarthy relève deux nouveautés majeures par rapport à beaucoup de systèmes antérieurs : MYCIN attachait à ses diagnostics des mesures d'incertitude, distinctes de probabilités, et pouvait expliquer son raisonnement au médecin, qui restait libre de l'accepter ou non.\n\nToujours selon McCarthy, MYCIN, utilisé comme prévu, obtenait de meilleurs résultats que des étudiants en médecine, des internes et des praticiens, et égalait des experts des maladies bactériennes placés dans les mêmes conditions de travail. Au moment de cette conférence, il n'avait pourtant pas été mis en service courant. Certains spécialistes demandaient un moyen de tenir ses connaissances à jour ; d'autres le jugeaient inutilisable hors de l'expérimentation, faute de connaître ses propres limites."
+    },
+    {
+      "heading": "Atouts, fragilités et recul",
+      "refs": [
+        "source-eb0bae7ab87db15bf1926a74",
+        "source-4ad8653e97df78a9058f9597",
+        "source-035acc38b94c3fc89e8288ea",
+        "source-c8296047cad6242ded292b3d"
+      ],
+      "text": "Une synthèse diffusée sur arXiv, « Towards Data- and Knowledge-Driven AI », résume les qualités des méthodes symboliques : elles demandent peu d'exemples, disposent de langages puissants pour exprimer les connaissances et ont un fonctionnement interne clair. Les mêmes auteurs leur reprochent d'exiger beaucoup de réglages manuels, de ne pas véritablement apprendre et de mal supporter les données ambiguës ou bruitées, fréquentes dans les problèmes réels. Ce jugement général connaît des nuances : le Logic Theorist réutilisait les théorèmes déjà démontrés dans ses recherches suivantes, ce que l'auteur de sa reconstitution décrit comme une forme primitive d'apprentissage.\n\nMcCarthy insistait sur un autre obstacle, le sens commun. Il qualifiait les systèmes experts de « cassants » : difficiles à étendre au-delà du domaine prévu, ils ignorent en général leurs propres limites. Il en donnait un exemple avec MYCIN. Informé de la présence du vibrion du choléra dans l'intestin d'un patient, le programme recommandait deux semaines d'un antibiotique et rien d'autre. Or le malade risquait de mourir du choléra bien avant la fin de ce traitement si la diarrhée n'était pas soignée, ce qu'un médecin sait.\n\nMcCarthy défendait depuis un article de 1958 l'idée de programmes dotés de sens commun. Il reconnaissait que traduire ce savoir ordinaire en termes formels s'était révélé très difficile.\n\nLes systèmes experts ont pourtant connu un essor commercial, porté par des entreprises désireuses de conserver le savoir de leurs spécialistes. L'encyclopédie collaborative Wikipédia situe cette vague entre 1969 et 1986. Elle fait commencer en 1988 un « hiver de l'intelligence artificielle », c'est-à-dire une période de déception et de recul des financements. Parmi les difficultés apparues, elle cite l'acquisition des connaissances, l'entretien de grandes bases et les cas hors du domaine prévu. Dans un texte qu'elle reproduit, le chercheur Kautz explique que beaucoup de systèmes experts commerciaux furent abandonnés parce que leur entretien coûtait trop cher. Il ajoute que des fabricants de matériel spécialisé échouèrent face à des ordinateurs plus économiques et que le capital-risque quitta brusquement le domaine."
+    },
+    {
+      "heading": "La rivalité avec le connexionnisme",
+      "refs": [
+        "source-eb0bae7ab87db15bf1926a74",
+        "source-a6f40d4ce70f06b2ee34ca25"
+      ],
+      "text": "Le connexionnisme part d'une autre intuition : puisque la pensée a pour support physique le cerveau, simuler des neurones et leurs connexions pourrait faire apparaître l'intelligence dans une machine. Là où l'approche symbolique code directement des connaissances et des raisonnements, les réseaux de neurones artificiels apprennent à partir de données.\n\nUn article du site d'information FrenchWeb, « Que devient l'IA symbolique ? », décrit une rivalité de six décennies, faite de renversements successifs, et estime que les connexionnistes avaient nettement pris le dessus au moment de sa rédaction.\n\nLe désaccord porte notamment sur la place des symboles. Geoffrey Hinton, pionnier de l'apprentissage profond, soutient que les réseaux peuvent acquérir de nombreuses propriétés des symboles sans les représenter explicitement. Gary Marcus, lors d'un débat tenu à Montréal en 2019 avec Yoshua Bengio, autre pionnier de l'apprentissage profond, a plaidé pour des systèmes hybrides, capables d'acquérir et de manipuler des connaissances abstraites.\n\nL'opposition n'est pas totale. Selon la synthèse « Towards Data- and Knowledge-Driven AI », qui rapporte ces positions, les désaccords portent par exemple sur la façon de représenter les symboles dans les réseaux et de réunir les deux approches. Ces chercheurs s'accordent en revanche, dans les grandes lignes, sur la nécessité de systèmes capables de manier des concepts abstraits et de raisonner correctement."
+    },
+    {
+      "heading": "Les systèmes neuro-symboliques",
+      "refs": [
+        "source-f4fb5ff70457af86c2eeeccf",
+        "source-eb0bae7ab87db15bf1926a74"
+      ],
+      "text": "L'intelligence artificielle neuro-symbolique associe l'apprentissage à partir de données et le raisonnement sur des connaissances explicites. AlphaGeometry, un système de Google conçu pour des problèmes de géométrie plane du niveau des olympiades, en donne un exemple : un modèle de langage neuronal y guide un moteur de déduction symbolique.\n\nUne revue systématique consacrée à l'état du domaine en 2024 observe une forte hausse des travaux depuis 2020. Sur Google Scholar, elle relève 53 publications pour 2020 et 236 pour 2023. Parmi les 158 articles finalement retenus, 63 % traitent de l'apprentissage et de l'inférence, 44 % de la représentation des connaissances et 35 % de la logique et du raisonnement ; un même article peut compter dans plusieurs catégories. L'explicabilité et la fiabilité, présentes dans 28 % des articles, y apparaissent moins étudiées. Ces proportions ne décrivent pas tout le domaine, car la revue a surtout gardé les travaux dont le code informatique est public.\n\nLa combinaison ne règle pas toutes les difficultés. La synthèse « Towards Data- and Knowledge-Driven AI », antérieure à cette revue, constatait que la plupart des systèmes alors existants étaient bons soit pour l'apprentissage, soit pour le raisonnement, rarement pour les deux. Ce constat ne tient donc pas compte des travaux parus depuis. Ses auteurs voyaient aussi un goulet d'étranglement dans l'acquisition des connaissances nécessaires à chaque domaine, une question déjà ancienne en intelligence artificielle."
+    }
+  ],
+  "slug": "article-02fa7b6c2bd4f202a4d5cd57",
+  "sources": [
+    {
+      "edition": "web-cd1ba6d75ea1ba07 · 2026-12-28 · 2b1c1545d9d0d01bdf362ba1d8929f99e45ddb2ef1e92aec24f333a502e9f7fd",
+      "id": "source-eb0bae7ab87db15bf1926a74",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2210.15889",
+      "policy": {
+        "attribution": "[2210.15889] Towards Data-and Knowledge-Driven AI: A Survey on Neuro-Symbolic Computing · web-cd1ba6d75ea1ba07 · 2026-12-28 · 2b1c1545d9d0d01bdf362ba1d8929f99e45ddb2ef1e92aec24f333a502e9f7fd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2210.15889] Towards Data-and Knowledge-Driven AI: A Survey on Neuro-Symbolic Computing · web-cd1ba6d75ea1ba07 · 2026-12-28 · 2b1c1545d9d0d01bdf362ba1d8929f99e45ddb2ef1e92aec24f333a502e9f7fd",
+      "url": ""
+    },
+    {
+      "edition": "web-021657f6eeb8a882 · 2026-12-28 · 7427a39a8b27c32cdbb170f5f1d0bb3efc8b57ebaca1e46ad2c77f29e13f0838",
+      "id": "source-4ad8653e97df78a9058f9597",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2603.13514",
+      "policy": {
+        "attribution": "[2603.13514] Executable Archaeology: Reanimating the Logic Theorist from its IPL-V Source · web-021657f6eeb8a882 · 2026-12-28 · 7427a39a8b27c32cdbb170f5f1d0bb3efc8b57ebaca1e46ad2c77f29e13f0838",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2603.13514] Executable Archaeology: Reanimating the Logic Theorist from its IPL-V Source · web-021657f6eeb8a882 · 2026-12-28 · 7427a39a8b27c32cdbb170f5f1d0bb3efc8b57ebaca1e46ad2c77f29e13f0838",
+      "url": ""
+    },
+    {
+      "edition": "web-433b7b27f3eac56b · 2026-12-28 · 153ff3b36760cfddf3f33599360825edb38a2274cf349f8466dfc538c1d3961f",
+      "id": "source-035acc38b94c3fc89e8288ea",
+      "locator": "https://www-formal.stanford.edu/jmc/someneed/someneed.html",
+      "policy": {
+        "attribution": "SOME EXPERT SYSTEM NEED COMMON SENSE · web-433b7b27f3eac56b · 2026-12-28 · 153ff3b36760cfddf3f33599360825edb38a2274cf349f8466dfc538c1d3961f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SOME EXPERT SYSTEM NEED COMMON SENSE · web-433b7b27f3eac56b · 2026-12-28 · 153ff3b36760cfddf3f33599360825edb38a2274cf349f8466dfc538c1d3961f",
+      "url": ""
+    },
+    {
+      "edition": "web-4cba78fccc9046ee · 2026-12-28 · 832a272722753eeddf27d873674f4ed948d9b96c1daf4f538b6b4d9f87d28348",
+      "id": "source-f4fb5ff70457af86c2eeeccf",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2501.05435",
+      "policy": {
+        "attribution": "[2501.05435] Neuro-Symbolic AI in 2024: A Systematic Review · web-4cba78fccc9046ee · 2026-12-28 · 832a272722753eeddf27d873674f4ed948d9b96c1daf4f538b6b4d9f87d28348",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2501.05435] Neuro-Symbolic AI in 2024: A Systematic Review · web-4cba78fccc9046ee · 2026-12-28 · 832a272722753eeddf27d873674f4ed948d9b96c1daf4f538b6b4d9f87d28348",
+      "url": ""
+    },
+    {
+      "edition": "web-f5e378b4caaedcdb · 2026-12-28 · 8b8c38d701e19cdb4fbf1b20c95cc17e2f8fd45908ac44aa154af6774f6f96dc",
+      "id": "source-0f270d3d39f4c45f8a619e1b",
+      "locator": "https://eu.swi-prolog.org/pack/file_details/narsese/jmc/concepts-ai.md",
+      "policy": {
+        "attribution": "Pack narsese -- jmc/concepts-ai.md · web-f5e378b4caaedcdb · 2026-12-28 · 8b8c38d701e19cdb4fbf1b20c95cc17e2f8fd45908ac44aa154af6774f6f96dc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pack narsese -- jmc/concepts-ai.md · web-f5e378b4caaedcdb · 2026-12-28 · 8b8c38d701e19cdb4fbf1b20c95cc17e2f8fd45908ac44aa154af6774f6f96dc",
+      "url": ""
+    },
+    {
+      "edition": "web-b12ee628b18abec7 · 2026-12-28 · 4e766a5b8bd69f07af93722b7481d8841c947ea4e2b036879acd2e9d28050788",
+      "id": "source-dd6bc5d6f821bff1bd9e107a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2611.19167",
+      "policy": {
+        "attribution": "[2611.19167] Executable Archaeology: Reanimating the Logic Theorist · web-b12ee628b18abec7 · 2026-12-28 · 4e766a5b8bd69f07af93722b7481d8841c947ea4e2b036879acd2e9d28050788",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2611.19167] Executable Archaeology: Reanimating the Logic Theorist · web-b12ee628b18abec7 · 2026-12-28 · 4e766a5b8bd69f07af93722b7481d8841c947ea4e2b036879acd2e9d28050788",
+      "url": ""
+    },
+    {
+      "edition": "web-13a314275cbad98e · 2026-12-28 · 6d0133ba225b97ea56076f3848becbb24311fa88d932af73c7fdab90fd80adea",
+      "id": "source-43c2d3f9f4316ac35b6cc375",
+      "locator": "https://people.dbmi.columbia.edu/~ehs7001/Buchanan-Shortliffe-1984/MYCIN%20Book.htm",
+      "policy": {
+        "attribution": "Rule-Based Expert Systems: MYCIN · web-13a314275cbad98e · 2026-12-28 · 6d0133ba225b97ea56076f3848becbb24311fa88d932af73c7fdab90fd80adea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rule-Based Expert Systems: MYCIN · web-13a314275cbad98e · 2026-12-28 · 6d0133ba225b97ea56076f3848becbb24311fa88d932af73c7fdab90fd80adea",
+      "url": ""
+    },
+    {
+      "edition": "web-441f6779c8547c29 · 2026-12-28 · 4703435bbaa37668db3c7991b0c79c39615bd2a12bd349796d65091dcfb67ca1",
+      "id": "source-c8296047cad6242ded292b3d",
+      "locator": "https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence",
+      "policy": {
+        "attribution": "Symbolic artificial intelligence - Wikipedia · web-441f6779c8547c29 · 2026-12-28 · 4703435bbaa37668db3c7991b0c79c39615bd2a12bd349796d65091dcfb67ca1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Symbolic artificial intelligence - Wikipedia · web-441f6779c8547c29 · 2026-12-28 · 4703435bbaa37668db3c7991b0c79c39615bd2a12bd349796d65091dcfb67ca1",
+      "url": ""
+    },
+    {
+      "edition": "web-9a7199998d973919 · 2026-12-28 · a3a414cecdf179266f0fb0bbe882de053ca1c090637e8aae475e115eb992d8d3",
+      "id": "source-a6f40d4ce70f06b2ee34ca25",
+      "locator": "https://www.frenchweb.fr/que-devient-lia-symbolique/322592",
+      "policy": {
+        "attribution": "Que devient l’IA symbolique ? · web-9a7199998d973919 · 2026-12-28 · a3a414cecdf179266f0fb0bbe882de053ca1c090637e8aae475e115eb992d8d3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Que devient l’IA symbolique ? · web-9a7199998d973919 · 2026-12-28 · a3a414cecdf179266f0fb0bbe882de053ca1c090637e8aae475e115eb992d8d3",
+      "url": ""
+    }
+  ],
+  "title": "Intelligence artificielle symbolique",
+  "type": "Article"
+}
