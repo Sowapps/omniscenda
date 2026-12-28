@@ -3,10 +3,12 @@
   "refused": {},
   "names": {
     "title": "Parcours en profondeur",
+    "proper": false,
     "forms": [
+      "Parcours en profondeur",
       "algorithme de parcours en profondeur",
-      "recherche en profondeur",
       "DFS",
+      "recherche en profondeur",
       "depth-first search"
     ]
   }
