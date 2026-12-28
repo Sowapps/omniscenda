@@ -1,9 +1,46 @@
 {
-  "texts": {},
+  "texts": {
+    "f449b226dca8d58fa3556c4c7f0946644f8c25cdfadb5398bcfad1b0a0acefd8": [
+      [
+        21,
+        31,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        590,
+        610,
+        "article-ce5e5c3b4c8a6a516f827834"
+      ]
+    ],
+    "da0faa3b3e2e931a7ab7e165611d35116b979159d994b3642e5ea989c47ac001": [
+      [
+        646,
+        669,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ],
+    "bbaa47cd929c42d19b05279868e6afe3229afe9eaf5298e90d4aa2aac9a94332": [
+      [
+        1191,
+        1214,
+        "article-78c5bf95a3f4f00b3f7ceda4"
+      ]
+    ],
+    "b97da8f7bbe45533c026be0280e7534d07d2458137f4512072c7703d47dfc87d": [
+      [
+        325,
+        347,
+        "article-5df9fc9c414e0b408e0f3283"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Régime hypocalorique",
+    "proper": false,
     "forms": [
+      "Régime hypocalorique",
+      "régimes hypocaloriques",
       "Régime basses calories",
       "Diète hypocalorique",
       "Alimentation hypocalorique",
