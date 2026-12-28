@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Dispositif matériel de transmission de données, en architecture des ordinateurs, partagé entre plusieurs composants comme le processeur, la mémoire et les périphériques.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/materiel",
+  "alias": "bus-informatique",
+  "filename": "article-4674f83280560ede034d9450.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2c9ef014dbbfcf3a88e117334189ee39e1fabb05b12c5b71644e4a316c53cc7a",
+    "layout.json": "ba65599e4eeda493fc0e3de14095658fe3d5b50f4ff87a0dc8066db8578cbc67",
+    "links.json": "ae85c29451966aeaeafc1800537eefc2ea303f47991a65a4d30f04ae80164fe3",
+    "record.json": "5943aaa5b4d6ded7d39490a3d26d7d13312b0c59acbe26b11b7bc79875f3634d"
+  }
+}

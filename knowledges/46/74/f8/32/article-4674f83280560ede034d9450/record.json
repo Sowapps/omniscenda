@@ -1,0 +1,208 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4674f83280560ede034d9450",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un bus informatique est un dispositif matériel qui transporte des données entre les composants d'un ordinateur, par exemple le processeur, la mémoire et les périphériques. Au sens strict, il se distingue d'une liaison point à point, qui ne joint que deux éléments : plusieurs appareils y sont reliés par un même ensemble de fils. Ce partage simplifie les connexions, mais il oblige à désigner celui qui peut émettre et à répartir le débit. Le mot s'emploie aussi dans un sens plus large, pour des liaisons série ou commutées qui rendent le même service sans être un simple faisceau de fils communs. On trouve des bus à plusieurs échelles : entre le processeur et la mémoire vive, vers les cartes d'extension, vers des appareils externes et jusqu'à l'intérieur d'une puce.",
+  "leadRefs": [
+    "source-bc6722f8dde5ab8636f71c7f",
+    "source-c6c0bc773a07fb296dd0df81",
+    "source-a1238de6a820f0684d721ebc",
+    "source-c35d793bd520ab758ca762e0"
+  ],
+  "policy": {
+    "attribution": "Bus informatique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Lignes et informations transportées",
+      "refs": [
+        "source-bc6722f8dde5ab8636f71c7f",
+        "source-8f182646ebe1be62bf929fc0",
+        "source-c6c0bc773a07fb296dd0df81"
+      ],
+      "text": "Un bus parallèle réunit des conducteurs aux rôles différents. Les lignes de données portent le contenu échangé. Les lignes d'adresse désignent l'emplacement à lire ou à écrire, par exemple une cellule de la mémoire. Les lignes de contrôle servent à gérer l'échange et l'état du bus : elles peuvent indiquer le type d'opération ou le moment où les données sont prêtes. On parle couramment de bus de données et de bus d'adresse pour nommer ces groupes de lignes.\n\nL'Unibus des ordinateurs PDP-11, de l'entreprise Digital Equipment Corporation (DEC), en donne un exemple concret. Il comptait 16 lignes de données, 18 lignes d'adresse et plusieurs lignes de contrôle. Deux de ces dernières permettaient de choisir entre quatre types de transfert. Cette répartition n'est pas universelle. Sur la nappe de disques durs SCSI décrite par le site Techno-Science, les commandes et les données circulent tour à tour."
+    },
+    {
+      "heading": "Largeur, cadence et débit",
+      "refs": [
+        "source-bc6722f8dde5ab8636f71c7f",
+        "source-a1238de6a820f0684d721ebc",
+        "source-8f182646ebe1be62bf929fc0"
+      ],
+      "text": "La largeur d'un bus est le nombre de bits, les unités élémentaires d'information, qu'il transmet en un cycle, sans compter les signaux de contrôle. Sa fréquence indique la cadence. Ce second chiffre demande de la prudence : il désigne tantôt la fréquence du signal électrique, tantôt le rythme de transmission des informations, qui peut en être un multiple.\n\nLe débit dépend de ces deux grandeurs. Le bus d'extension PCI d'origine fonctionnait à 33 MHz sur 32 bits, pour un maximum théorique de 132 Mo/s. Ce maximum était partagé entre les appareils raccordés : l'un d'eux, très gourmand, pouvait en priver les autres.\n\nLa largeur des lignes d'adresse joue un autre rôle : elle limite la quantité de mémoire que l'on peut désigner directement. Avec ses 18 lignes d'adresse, l'Unibus atteignait au plus 256 kilooctets. Cette limite devint un lourd handicap lorsque les machines reçurent davantage de mémoire. Il fallut alors un mécanisme de correspondance pour que les périphériques puissent accéder à toute la mémoire."
+    },
+    {
+      "heading": "Synchronisation des échanges",
+      "refs": [
+        "source-bc6722f8dde5ab8636f71c7f",
+        "source-c6c0bc773a07fb296dd0df81",
+        "source-8f182646ebe1be62bf929fc0",
+        "source-c35d793bd520ab758ca762e0"
+      ],
+      "text": "Un composant qui lit le bus doit savoir à quel instant les données sont valables. Dans un bus synchrone, les appareils suivent une horloge commune. Le procédé est simple, mais tous doivent alors communiquer à la même vitesse.\n\nUn bus asynchrone remplace cette horloge par des signaux échangés entre les deux participants. L'Unibus fonctionnait ainsi. Le maître, c'est-à-dire l'appareil qui conduit le transfert, et l'esclave, celui qui lui répond, disposaient chacun d'une ligne de synchronisation. Ces signaux indiquaient que les données étaient prêtes à être lues ou qu'elles avaient été écrites. Des appareils lents et rapides pouvaient donc cohabiter.\n\nLes délais physiques comptent également. Dans un livre blanc non daté, le fabricant de circuits d'interconnexion Arteris estime à environ 2,7 nanosecondes le temps de transport sur un bus interne à une puce, pour 9 mm de fils et une douzaine d'étages logiques. Il y ajoute un décalage d'horloge d'environ 1,0 nanoseconde entre les points du circuit. Ce calcul porte sur un exemple théorique, mais il montre pourquoi la longueur d'un bus synchrone limite sa fréquence."
+    },
+    {
+      "heading": "Partage de l'accès",
+      "refs": [
+        "source-8f182646ebe1be62bf929fc0",
+        "source-c6c0bc773a07fb296dd0df81",
+        "source-c35d793bd520ab758ca762e0"
+      ],
+      "text": "Lorsque plusieurs appareils peuvent prendre la conduite du bus, il faut choisir le prochain. Cette opération s'appelle l'arbitrage. Sur l'Unibus, un appareil envoyait une demande au processeur, qui lui répondait par un signal d'autorisation. Les lignes d'autorisation étaient câblées en série : le signal partait du processeur et passait d'un appareil au suivant. L'appareil servi en accusait ensuite réception. L'arbitrage pouvait se dérouler pendant que le maître précédent terminait ses transferts, ce qui superposait les deux tâches.\n\nL'attente augmente avec la charge. Dans son livre blanc non daté, Arteris modélise un bus partagé par 9 émetteurs, chacun réclamant 10 % de la capacité. L'arbitrage y ajoute en moyenne une attente égale à 3 fois la durée d'une transaction, avec des pointes de plus de 10 fois. Ce résultat suppose des demandes aléatoires, de même type, et un arbitrage équitable. Il ne donne donc pas l'attente de n'importe quel bus. Arteris vend en outre une technologie concurrente."
+    },
+    {
+      "heading": "Transferts directs et adresses",
+      "refs": [
+        "source-c6c0bc773a07fb296dd0df81",
+        "source-8f182646ebe1be62bf929fc0",
+        "source-fcd29f5c97dae240d237989e"
+      ],
+      "text": "Si le processeur doit déplacer lui-même toutes les données, le débit réel du bus peut chuter dès qu'il est occupé ailleurs. L'accès direct à la mémoire, souvent désigné par le sigle anglais DMA, évite cette dépendance : un périphérique lit ou écrit dans la mémoire en conduisant lui-même l'échange. Il peut aussi envoyer une interruption, un signal qui demande l'attention du processeur.\n\nLe périphérique n'emploie pas forcément les mêmes adresses que le processeur. La documentation officielle du noyau Linux, le cœur de ce système d'exploitation, distingue les adresses virtuelles des programmes, les adresses physiques du processeur et les adresses de bus utilisées par les périphériques. Dans certains systèmes, les deux dernières sont identiques, mais ce n'est pas le cas général. Des circuits peuvent établir une correspondance entre elles. L'un d'eux, l'IOMMU, traduit les adresses présentées par le périphérique. Sous Linux, le pilote, c'est-à-dire le logiciel qui commande l'appareil, demande donc au noyau une adresse utilisable avant de lancer le transfert."
+    },
+    {
+      "heading": "Des premiers faisceaux aux bus d'extension",
+      "refs": [
+        "source-c6c0bc773a07fb296dd0df81",
+        "source-8f182646ebe1be62bf929fc0"
+      ],
+      "text": "Selon l'encyclopédie en ligne Computer History Wiki, les premiers bus étaient des faisceaux de fils reliant la mémoire et les périphériques. Leur nom vient des barres conductrices employées en électricité. Il y avait presque toujours un bus pour la mémoire et un autre pour les périphériques, avec des instructions distinctes.\n\nDEC jugea ce doublement coûteux pour de petites machines produites en série. L'entreprise plaça les périphériques sur le bus de la mémoire, où ils apparaissaient comme des emplacements à lire ou à écrire. L'Unibus fut ainsi le seul bus de la plupart des PDP-11 jusqu'à l'arrivée du QBUS. Un manuel de 1975 décrit son arbitrage, mais cela n'indique pas la date de sa création.\n\nLes premiers micro-ordinateurs prolongeaient essentiellement les broches du processeur vers des connecteurs. La même encyclopédie cite le bus S-100 de l'Altair, puis l'IBM PC dans les années 1980. L'ajout d'une carte exigeait souvent de régler à la main ses adresses et ses interruptions. Une génération suivante, illustrée par NuBus, sépara le processeur et la mémoire des autres appareils au moyen d'un contrôleur. Le processeur pouvait alors gagner en vitesse sans modifier le bus, et la configuration devenait logicielle, au prix de cartes plus complexes. La chronologie précise des bus d'extension des PC n'est pas établie ici."
+    },
+    {
+      "heading": "Du parallèle partagé aux liaisons série",
+      "refs": [
+        "source-bc6722f8dde5ab8636f71c7f",
+        "source-a1238de6a820f0684d721ebc",
+        "source-c6c0bc773a07fb296dd0df81",
+        "source-4f303379c24b65187c36ce29"
+      ],
+      "text": "Un bus parallèle transmet plusieurs bits à la fois, un bus série les envoie l'un après l'autre. L'émetteur découpe alors chaque mot en une suite de bits, que le récepteur recompose. Transmettre bit par bit ne signifie pas être plus lent : avec peu de conducteurs et des composants électroniques de qualité, une liaison série peut dépasser le débit de bus parallèles.\n\nPCI Express illustre ce changement. Le fabricant d'instruments de mesure NI explique que le bus partagé de PCI y est remplacé par un commutateur et que chaque appareil dispose de sa propre liaison. Les données voyagent en paquets sur des voies, formées de paires de signaux d'émission et de réception. Plusieurs voies peuvent être regroupées pour augmenter le débit. Les connecteurs diffèrent de ceux de PCI, mais la compatibilité logicielle est conservée.\n\nLe débit par voie a augmenté au fil des versions. Le chiffre donné par NI, 250 Mo/s dans chaque sens, est celui de la première génération, introduite en 2003 selon Wikipédia. D'après la même encyclopédie, la version 2.0, publiée en 2007, l'a porté à 500 Mo/s, et des versions plus rapides ont suivi. Ces valeurs anciennes ne représentent donc pas les capacités des versions ultérieures.\n\nPCI Express garde le nom de bus alors que ses liaisons sont point à point. L'USB, qui relie des appareils par des concentrateurs, est lui aussi rangé parmi les bus. Le terme désigne donc parfois une fonction plutôt qu'un câblage."
+    },
+    {
+      "heading": "Bus et réseaux sur puce",
+      "refs": [
+        "source-c35d793bd520ab758ca762e0"
+      ],
+      "text": "Une puce peut réunir plusieurs blocs, tels que des processeurs et des mémoires, qui doivent eux aussi communiquer. Un bus partagé peut assurer cette fonction. Quand ses limites apparaissent, les concepteurs le découpent en segments ou en couches.\n\nLe réseau sur puce est une autre solution. Des interfaces placées à sa périphérie transforment les demandes des blocs en échanges qui circulent entre des commutateurs, un peu comme dans un réseau de données. Dans son livre blanc non daté, Arteris lui attribue des avantages sur les bus et s'attend à une consommation dynamique, liée à l'activité du circuit, généralement plus faible à performances équivalentes. L'entreprise y présente son propre produit. Elle reconnaît aussi qu'une comparaison équitable demanderait des essais d'implantation sur une application réelle. Ces arguments ne prouvent donc pas qu'un réseau soit préférable dans toutes les puces."
+    }
+  ],
+  "slug": "article-4674f83280560ede034d9450",
+  "sources": [
+    {
+      "edition": "web-1d5ecd3440a409b2 · 2026-12-28 · 8a361d7b53568654ce0759a4d59f38d1061f8d609e02b90a81130dafc21c15b2",
+      "id": "source-bc6722f8dde5ab8636f71c7f",
+      "locator": "https://www.techno-science.net/fr/definitions/bus-informatique",
+      "policy": {
+        "attribution": "Bus informatique · web-1d5ecd3440a409b2 · 2026-12-28 · 8a361d7b53568654ce0759a4d59f38d1061f8d609e02b90a81130dafc21c15b2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bus informatique · web-1d5ecd3440a409b2 · 2026-12-28 · 8a361d7b53568654ce0759a4d59f38d1061f8d609e02b90a81130dafc21c15b2",
+      "url": ""
+    },
+    {
+      "edition": "web-89211ee0e81b6a33 · 2026-12-28 · 806f4da39403f3e7e33b29847783fec99d2ee82d8bc16db4bc9c6badaaf0990e",
+      "id": "source-c6c0bc773a07fb296dd0df81",
+      "locator": "https://gunkies.org/wiki/Bus",
+      "policy": {
+        "attribution": "Bus - Computer History Wiki · web-89211ee0e81b6a33 · 2026-12-28 · 806f4da39403f3e7e33b29847783fec99d2ee82d8bc16db4bc9c6badaaf0990e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bus - Computer History Wiki · web-89211ee0e81b6a33 · 2026-12-28 · 806f4da39403f3e7e33b29847783fec99d2ee82d8bc16db4bc9c6badaaf0990e",
+      "url": ""
+    },
+    {
+      "edition": "web-4d9d4fd67883dc9a · 2026-12-28 · 231c35bcc8293eb30be79f55e0c55c968a45ece80bac1d58d5777aeb9d91178c",
+      "id": "source-a1238de6a820f0684d721ebc",
+      "locator": "https://www.ni.com/en/shop/introduction-to-pci-express.html",
+      "policy": {
+        "attribution": "Introduction to PCI Express - What is PCIe Bus? - NI · web-4d9d4fd67883dc9a · 2026-12-28 · 231c35bcc8293eb30be79f55e0c55c968a45ece80bac1d58d5777aeb9d91178c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Introduction to PCI Express - What is PCIe Bus? - NI · web-4d9d4fd67883dc9a · 2026-12-28 · 231c35bcc8293eb30be79f55e0c55c968a45ece80bac1d58d5777aeb9d91178c",
+      "url": ""
+    },
+    {
+      "edition": "web-7f203b4e5bb0d1fb · 2026-12-28 · 35ddb952900a8dc466c83e96e196eaab3584985ba1f0fd535e1e58a8ebfb67c8",
+      "id": "source-c35d793bd520ab758ca762e0",
+      "locator": "https://us.design-reuse.com/articles/10496/a-comparison-of-network-on-chip-and-busses.html",
+      "policy": {
+        "attribution": "A comparison of Network-on-Chip and Busses · web-7f203b4e5bb0d1fb · 2026-12-28 · 35ddb952900a8dc466c83e96e196eaab3584985ba1f0fd535e1e58a8ebfb67c8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A comparison of Network-on-Chip and Busses · web-7f203b4e5bb0d1fb · 2026-12-28 · 35ddb952900a8dc466c83e96e196eaab3584985ba1f0fd535e1e58a8ebfb67c8",
+      "url": ""
+    },
+    {
+      "edition": "web-bed9228837f90a1e · 2026-12-28 · ca0a3409fd50c7a0d8b03f59fbc60c6c0244d0ad50c93889afaab1d52848b2f2",
+      "id": "source-8f182646ebe1be62bf929fc0",
+      "locator": "https://gunkies.org/wiki/UNIBUS",
+      "policy": {
+        "attribution": "UNIBUS - Computer History Wiki · web-bed9228837f90a1e · 2026-12-28 · ca0a3409fd50c7a0d8b03f59fbc60c6c0244d0ad50c93889afaab1d52848b2f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "UNIBUS - Computer History Wiki · web-bed9228837f90a1e · 2026-12-28 · ca0a3409fd50c7a0d8b03f59fbc60c6c0244d0ad50c93889afaab1d52848b2f2",
+      "url": ""
+    },
+    {
+      "edition": "web-b9f74f972383df1e · 2026-12-28 · a02c25b615038fbb8ad6df5b8bb80eb7777b5bfb6b2924270444b6cfd224cc09",
+      "id": "source-fcd29f5c97dae240d237989e",
+      "locator": "https://www.kernel.org/doc/html/v5.14/core-api/dma-api-howto.html",
+      "policy": {
+        "attribution": "Dynamic DMA mapping Guide — The Linux Kernel documentation · web-b9f74f972383df1e · 2026-12-28 · a02c25b615038fbb8ad6df5b8bb80eb7777b5bfb6b2924270444b6cfd224cc09",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dynamic DMA mapping Guide — The Linux Kernel documentation · web-b9f74f972383df1e · 2026-12-28 · a02c25b615038fbb8ad6df5b8bb80eb7777b5bfb6b2924270444b6cfd224cc09",
+      "url": ""
+    },
+    {
+      "edition": "web-853f13de4a966144 · 2026-12-28 · d11b760fdd44c36751344c5860008de5e842a0707492def4efc5e6605310300b",
+      "id": "source-4f303379c24b65187c36ce29",
+      "locator": "https://en.wikipedia.org/wiki/PCI_Express",
+      "policy": {
+        "attribution": "PCI Express - Wikipedia · web-853f13de4a966144 · 2026-12-28 · d11b760fdd44c36751344c5860008de5e842a0707492def4efc5e6605310300b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PCI Express - Wikipedia · web-853f13de4a966144 · 2026-12-28 · d11b760fdd44c36751344c5860008de5e842a0707492def4efc5e6605310300b",
+      "url": ""
+    }
+  ],
+  "title": "Bus informatique",
+  "type": "Article"
+}

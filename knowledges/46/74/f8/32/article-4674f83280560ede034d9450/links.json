@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "1e6679c9cacbde348c109d325cdbf72c5816cf1ed0408db3a27c0074eef10fae": [
+      [
+        129,
+        139,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        688,
+        701,
+        "article-331ad5ca34586aed064c7b1f"
+      ]
+    ],
+    "e56b0deb20569c62703272befbdd1a0fd39db1745432fb40ef3d05c1b6cc0899": [
+      [
+        826,
+        838,
+        "article-f0346d8d2d7207658b32bc38"
+      ]
+    ],
+    "4a5ab4122a52a228cdbcd22fa10a77a33b8d826cfc350fa611b7d9acfb95dc5a": [
+      [
+        522,
+        533,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
+  "refused": {
+    "e56b0deb20569c62703272befbdd1a0fd39db1745432fb40ef3d05c1b6cc0899": [
+      [
+        204,
+        211,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Bus informatique",
+    "proper": false,
+    "forms": [
+      "Bus informatique",
+      "Bus informatiques",
+      "bus de communication"
+    ]
+  }
+}
