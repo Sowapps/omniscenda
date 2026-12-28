@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le sorgho commun est une plante céréalière de la famille des Poacées, Sorghum bicolor, cultivée pour ses grains, son fourrage et ses tiges.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plantes-cultivees",
+  "alias": "sorgho-commun",
+  "filename": "article-b39c9e03e616e8b0773ccc6d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "304d9b6ad7d8b1c05d33b8612c2188ea71ea21791f3fb4b99f3f96b5e5e5e864",
+    "layout.json": "fdea8491810719f3ef263e3772919d405437efbcb4d1931e910bc391500c503f",
+    "links.json": "95e2b93f0684bcdac312534de341774ac35e096eb76d3b4982ec57f6b8ab32cd",
+    "record.json": "c40d3e86623672d9904892c22c9525edefe4654fd554b3b0e81e31b11f1e07b3"
+  }
+}
