@@ -15,7 +15,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "3a3a6b07df053404172b7b0bb2a0dbc7a5a72367271cc5383094c8ae000bbde7": [
+      [
+        3,
+        12,
+        "article-07444726d5a3054ed9b8dc50"
+      ],
+      [
+        826,
+        835,
+        "article-07444726d5a3054ed9b8dc50"
+      ]
+    ]
+  },
   "names": {
     "title": "Réflexion optique",
     "proper": false,
