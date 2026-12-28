@@ -5,10 +5,23 @@
         1004,
         1009,
         "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        1699,
+        1714,
+        "article-561a3d79c36b1ea734a2969f"
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "fbadd9466386b4dfbd7da7415953377fdc30e5fb2ef1b3b207ee8d5e1966f46a": [
+      [
+        1171,
+        1186,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
   "names": {
     "title": "Organisation mondiale de la santé",
     "proper": true,
