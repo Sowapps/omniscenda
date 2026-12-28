@@ -3,7 +3,11 @@
   "refused": {},
   "names": {
     "title": "Pizza de Chicago",
+    "proper": false,
     "forms": [
+      "Pizza de Chicago",
+      "pizzas de Chicago",
+      "deep-dish pizza",
       "Chicago-style pizza",
       "pizza à la Chicago",
       "pizza façon Chicago",
