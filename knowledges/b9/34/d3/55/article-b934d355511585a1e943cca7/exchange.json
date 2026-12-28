@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Espèce d'oiseau disparue de la famille des Columbidés, pigeon migrateur d'Amérique du Nord autrefois très abondant, éteint en 1914.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/especes-disparues",
+  "alias": "tourte-voyageuse",
+  "filename": "article-b934d355511585a1e943cca7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "fe6bf400f43348af291b6b8098c2c2da9615d7ad7e37d9b2fd1d54b09456be92",
+    "layout.json": "03e4e73b0688f56a3c7740a5153544d506bce8faf31208bfe2ba2210e2eeece8",
+    "links.json": "fe53c92d8963b8ddde484ad0cbb16b52c5760039e5ab68f2d4f11962d249d347",
+    "record.json": "7890dfb891241566dca408f9bd1d4288c681ca43cf88c7def2e75ba98452eb94"
+  }
+}
