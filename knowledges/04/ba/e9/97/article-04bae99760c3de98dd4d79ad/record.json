@@ -1,0 +1,229 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-04bae99760c3de98dd4d79ad",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Composer est un logiciel libre de gestion des dépendances pour le langage de programmation PHP. Une dépendance est un composant écrit par d'autres, le plus souvent une bibliothèque de code, dont un projet a besoin pour fonctionner. Le développeur déclare ces composants ; Composer se charge de les installer et de les mettre à jour, projet par projet. L'outil s'utilise en ligne de commande. Il a été créé par Nils Adermann et Jordi Boggiano, qui ont commencé à y travailler en 2011, et il a été publié en mars 2012. Son dépôt principal, c'est-à-dire le catalogue où il cherche les paquets par défaut, s'appelle Packagist. L'éditeur de logiciels Zend décrit Composer comme le standard de fait de la gestion des dépendances en PHP.",
+  "leadRefs": [
+    "source-bb8483a02620d7d45105c891",
+    "source-a386d8550fd47da9ad89d002",
+    "source-d004490f67afbdf5bab643ce",
+    "source-a3f8ea6da08910f1267f8b5f",
+    "source-090f4b40d755b1a50cf58248"
+  ],
+  "policy": {
+    "attribution": "Composer (gestionnaire de dépendances)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un outil attaché à chaque projet",
+      "refs": [
+        "source-bb8483a02620d7d45105c891"
+      ],
+      "text": "La documentation officielle distingue Composer des gestionnaires de paquets comme Apt ou Yum, qui installent des logiciels sur un système d'exploitation. Composer manipule lui aussi des paquets, mais il les place dans un répertoire du projet, généralement nommé « vendor ». Par défaut, il n'installe rien pour l'ensemble de la machine ; une commande « global » existe toutefois par commodité.\n\nLe programme est distribué sous la forme d'une archive PHAR, un format qui réunit une application PHP dans un seul fichier exécutable en ligne de commande. Il est conçu pour Windows, Linux et macOS. On peut le placer dans un projet donné ou le rendre accessible depuis tout le système. Selon la documentation officielle, dont la page n'est pas datée, la version la plus récente demande PHP 7.2.5, tandis que la branche 2.2, maintenue à long terme, accepte encore PHP à partir de la version 5.3.2. Composer fait aussi appel à des programmes extérieurs, par exemple pour décompresser des archives ou pour dialoguer avec des logiciels de gestion de versions tels que Git, qui conservent l'historique du code."
+    },
+    {
+      "heading": "Origines et création",
+      "refs": [
+        "source-090f4b40d755b1a50cf58248",
+        "source-a386d8550fd47da9ad89d002",
+        "source-d004490f67afbdf5bab643ce",
+        "source-bb8483a02620d7d45105c891"
+      ],
+      "text": "Avant Composer, PHP était fourni avec l'installeur de PEAR, sigle de « PHP Extension and Application Repository ». Les auteurs de logiciels libres pouvaient proposer leurs paquets à ce dépôt ; une fois acceptés, ceux-ci s'installaient globalement sur le système. Une refonte a ensuite permis à chacun d'ouvrir son propre serveur PEAR. D'après Zend, Nils Adermann et Jordi Boggiano ont jugé en 2011 cet installeur trop contraignant et ont entrepris ce qui allait devenir Composer.\n\nWikipédia situe le début du développement en avril 2011 et la première publication au 1er mars 2012. Today Software Magazine donne aussi mars 2012, en parlant d'une première version stable, qualificatif que l'encyclopédie ne reprend pas. Les deux sources s'accordent donc sur le mois, non sur le degré d'achèvement de cette version.\n\nL'idée n'était pas neuve : la documentation du projet reconnaît une forte inspiration de npm, l'outil de Node.js, et de Bundler, celui du langage Ruby. Selon Wikipédia, le calcul des dépendances est parti d'une adaptation en PHP d'un composant de la distribution Linux openSUSE, libzypp."
+    },
+    {
+      "heading": "Déclarer, résoudre et verrouiller les versions",
+      "refs": [
+        "source-a3f8ea6da08910f1267f8b5f",
+        "source-d004490f67afbdf5bab643ce",
+        "source-090f4b40d755b1a50cf58248"
+      ],
+      "text": "Un projet décrit ses besoins dans un fichier nommé composer.json, normalement placé à sa racine. Sa rubrique « require » associe chaque nom de paquet à une contrainte de version. La contrainte « 1.0.* », par exemple, laisse ouvert le dernier numéro de la version.\n\nComposer cherche ensuite des versions compatibles entre elles. La tâche peut être ardue, car les paquets dépendent souvent les uns des autres et chacun pose ses propres conditions. Today Software Magazine explique que l'outil la traite comme un problème de satisfaisabilité booléenne : il s'agit de trouver une combinaison de choix qui respecte toutes les conditions à la fois. Composer installe aussi les dépendances des dépendances, et signale les conflits au développeur. Par défaut, il ne retient que les versions déclarées stables.\n\nLe résultat est inscrit dans un second fichier, composer.lock, qui enregistre les versions exactes. Quand ce fichier est présent, la commande « install » reprend ces versions, même si de plus récentes sont parues. Tous les membres d'une équipe qui partagent ce fichier travaillent ainsi avec les mêmes versions des paquets. La commande « update », elle, recherche les versions les plus récentes admises par composer.json, puis met à jour le fichier de verrouillage."
+    },
+    {
+      "heading": "Le chargement automatique du code",
+      "refs": [
+        "source-090f4b40d755b1a50cf58248",
+        "source-a3f8ea6da08910f1267f8b5f"
+      ],
+      "text": "Installer une bibliothèque ne suffit pas : l'application doit encore pouvoir en charger les fichiers. Composer produit pour cela un fichier de chargement automatique, qui rend les paquets installés utilisables sans autre configuration. PHP sait déjà charger des classes, c'est-à-dire des modèles d'objets, au moment où le programme les demande. Composer prend en charge plusieurs façons de les retrouver. Un paquet peut aussi désigner des fichiers à charger systématiquement, ce qui convient aux fonctions et aux constantes. Le développeur peut ajouter son propre code à ce mécanisme par la rubrique « autoload » de composer.json.\n\nL'outil sépare en outre les besoins du développement de ceux de l'exploitation. Les logiciels de test ou d'analyse du code peuvent être déclarés à part, puis écartés avec l'option « --no-dev » lorsqu'on prépare l'application pour sa mise en service."
+    },
+    {
+      "heading": "Packagist et l'écosystème PHP",
+      "refs": [
+        "source-a3f8ea6da08910f1267f8b5f",
+        "source-9c141f210be1554f1d172015",
+        "source-090f4b40d755b1a50cf58248",
+        "source-d581fb7e935f23820f0f0069"
+      ],
+      "text": "Packagist.org est interrogé par défaut lorsqu'un paquet n'est pas trouvé dans un autre dépôt indiqué par le projet. Pour y publier, un auteur ajoute un fichier composer.json à son code, ouvre un compte et fournit l'adresse de son dépôt de code. Le service en tire une fiche qui indique, pour chaque version, où récupérer le code source ou une archive prête à l'emploi. Une organisation peut aussi employer ses propres dépôts.\n\nEn 2021, la société de sécurité Sonar évaluait à environ 1,4 milliard le nombre de demandes de téléchargement traitées en un mois par l'infrastructure publique de Packagist. Ce chiffre mesure des requêtes, pas des utilisateurs.\n\nUne synthèse diffusée en 2024 sur arXiv revient sur une étude de sept grands registres de paquets, dont Packagist, pour la période 2012 – 2016. Tous les réseaux de dépendances avaient grandi, mais le nombre de dépendances rapporté au nombre de paquets était resté stable pour Packagist, alors qu'il tendait à augmenter pour npm. Dans l'ensemble des registres étudiés, les liens étaient très concentrés : moins de 30 % des paquets étaient requis par d'autres. La défaillance d'un paquet très utilisé peut donc se propager largement. Ces observations anciennes ne décrivent pas forcément la situation actuelle."
+    },
+    {
+      "heading": "La refonte de la version deux",
+      "refs": [
+        "source-76a9ae4d00f5e96841f03c1d",
+        "source-9c141f210be1554f1d172015"
+      ],
+      "text": "Composer 2.0 a remanié les échanges avec Packagist, le calcul des dépendances et le téléchargement des fichiers, désormais mené en parallèle. Dans leur annonce, les responsables du projet font état de gains importants de vitesse et de mémoire. Ils citent des améliorations signalées de plus de 50 % dans certains projets, tout en refusant d'avancer un chiffre général, car l'effet dépend de l'usage. Il s'agit de leur propre appréciation, non d'une mesure indépendante.\n\nL'annonce attribue cette version à 28 personnes et à plus de 1100 modifications enregistrées, les premières remontant à environ deux ans. Pour faciliter la transition, la version 2.0 acceptait encore PHP 5.3, déjà très dépassé, et permettait de revenir à la branche précédente. La version 2.0 circulait déjà en avril 2021, puisque son correctif 2.0.13 est paru à ce moment-là, mais le jour exact de sa sortie n'est pas établi ici."
+    },
+    {
+      "heading": "Sécurité de la chaîne d'approvisionnement",
+      "refs": [
+        "source-9c141f210be1554f1d172015",
+        "source-0b862754897b20d94c7c54f1",
+        "source-d581fb7e935f23820f0f0069"
+      ],
+      "text": "Un outil qui télécharge du code tiers pour de nombreux projets est une cible sensible. En 2021, Sonar a décrit une faille de Composer, référencée CVE-2021-29472, qui lui avait permis d'exécuter des commandes sur le serveur de Packagist.org. L'adresse d'un dépôt de code pouvait contenir des options cachées, transmises ensuite à un programme extérieur. Un attaquant aurait pu voler les identifiants de responsables de paquets ou détourner des téléchargements vers des versions piégées. L'un des défauts en cause datait de novembre 2011. Le service a été corrigé en moins de 12 heures, puis les versions 1.10.22 et 2.0.13 de Composer ont été publiées. Selon Sonar, l'équipe de Packagist n'avait pas connaissance d'une exploitation de la faille.\n\nLe risque vient aussi des paquets eux-mêmes. La commande « audit » examine le fichier composer.lock et signale les paquets touchés par des vulnérabilités connues. Depuis la version 2.9.0, Composer bloque en outre par défaut les mises à jour vers des versions visées par un avis de sécurité ; ce comportement est réglable. Cette protection ne porte que sur les failles déjà répertoriées.\n\nEncore faut-il qu'un correctif soit utilisable. La synthèse de 2024 diffusée sur arXiv rapporte une étude de quatre registres, dont Packagist : les corrections y étaient peu souvent reportées sur les anciennes versions majeures, même très employées. Des milliers de paquets restaient ainsi exposés alors qu'un correctif existait. Ce total réunit les quatre registres et ne mesure pas la part propre à PHP."
+    }
+  ],
+  "slug": "article-04bae99760c3de98dd4d79ad",
+  "sources": [
+    {
+      "edition": "web-79f8e01d80d185e2 · 2026-12-28 · 669f9d2bf963986f99190b1c37fe18acf79def8d7efba379350d6f43f5bd4543",
+      "id": "source-bb8483a02620d7d45105c891",
+      "locator": "https://getcomposer.org/doc/00-intro.md",
+      "policy": {
+        "attribution": "Introduction - Composer · web-79f8e01d80d185e2 · 2026-12-28 · 669f9d2bf963986f99190b1c37fe18acf79def8d7efba379350d6f43f5bd4543",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Introduction - Composer · web-79f8e01d80d185e2 · 2026-12-28 · 669f9d2bf963986f99190b1c37fe18acf79def8d7efba379350d6f43f5bd4543",
+      "url": ""
+    },
+    {
+      "edition": "web-4556c2777b61b232 · 2026-12-28 · 7c75714b1be76be31fb4ade316f719949e29169480467d51ce1f64291c790761",
+      "id": "source-a386d8550fd47da9ad89d002",
+      "locator": "https://en.wikipedia.org/wiki/Composer_(software)",
+      "policy": {
+        "attribution": "Composer (software) - Wikipedia · web-4556c2777b61b232 · 2026-12-28 · 7c75714b1be76be31fb4ade316f719949e29169480467d51ce1f64291c790761",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Composer (software) - Wikipedia · web-4556c2777b61b232 · 2026-12-28 · 7c75714b1be76be31fb4ade316f719949e29169480467d51ce1f64291c790761",
+      "url": ""
+    },
+    {
+      "edition": "web-3cb60bf595a53b78 · 2026-12-28 · 332bd3adef33e1b0f32af311648c73d7bce6fc5f0458cc5b3d0ba23a1d4df3d3",
+      "id": "source-d004490f67afbdf5bab643ce",
+      "locator": "https://www.todaysoftmag.com/article/1812/composer-and-packagist-php-s-superstars",
+      "policy": {
+        "attribution": "TSM - Composer and Packagist – PHP’s Superstars · web-3cb60bf595a53b78 · 2026-12-28 · 332bd3adef33e1b0f32af311648c73d7bce6fc5f0458cc5b3d0ba23a1d4df3d3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "TSM - Composer and Packagist – PHP’s Superstars · web-3cb60bf595a53b78 · 2026-12-28 · 332bd3adef33e1b0f32af311648c73d7bce6fc5f0458cc5b3d0ba23a1d4df3d3",
+      "url": ""
+    },
+    {
+      "edition": "web-c3a2ecbdac8c253e · 2026-12-28 · 75f592cc879a98acace9b3bbe2d7cabcd02171f194feda0f72cadc1e17e3f018",
+      "id": "source-a3f8ea6da08910f1267f8b5f",
+      "locator": "https://getcomposer.org/doc/01-basic-usage.md",
+      "policy": {
+        "attribution": "Basic usage - Composer · web-c3a2ecbdac8c253e · 2026-12-28 · 75f592cc879a98acace9b3bbe2d7cabcd02171f194feda0f72cadc1e17e3f018",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Basic usage - Composer · web-c3a2ecbdac8c253e · 2026-12-28 · 75f592cc879a98acace9b3bbe2d7cabcd02171f194feda0f72cadc1e17e3f018",
+      "url": ""
+    },
+    {
+      "edition": "web-5323772588c76c07 · 2026-12-28 · b44fe4159c931666bb6feed456485f6c0f6cc0ddfdc40e56ae195f13ef0a3657",
+      "id": "source-090f4b40d755b1a50cf58248",
+      "locator": "https://www.zend.com/blog/php-dependency-management",
+      "policy": {
+        "attribution": "Guide to PHP Dependency Management Using Composer | Zend · web-5323772588c76c07 · 2026-12-28 · b44fe4159c931666bb6feed456485f6c0f6cc0ddfdc40e56ae195f13ef0a3657",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Guide to PHP Dependency Management Using Composer | Zend · web-5323772588c76c07 · 2026-12-28 · b44fe4159c931666bb6feed456485f6c0f6cc0ddfdc40e56ae195f13ef0a3657",
+      "url": ""
+    },
+    {
+      "edition": "web-c2093537fa64288b · 2026-12-28 · 5af54b1ce341577e4e3c61aa45a6504c68f80d2d851afa78d188fb69d07d717d",
+      "id": "source-9c141f210be1554f1d172015",
+      "locator": "https://www.sonarsource.com/blog/php-supply-chain-attack-on-composer/",
+      "policy": {
+        "attribution": "PHP Supply Chain Attack on Composer | Sonar · web-c2093537fa64288b · 2026-12-28 · 5af54b1ce341577e4e3c61aa45a6504c68f80d2d851afa78d188fb69d07d717d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PHP Supply Chain Attack on Composer | Sonar · web-c2093537fa64288b · 2026-12-28 · 5af54b1ce341577e4e3c61aa45a6504c68f80d2d851afa78d188fb69d07d717d",
+      "url": ""
+    },
+    {
+      "edition": "web-9cd2a20634f5ff50 · 2026-12-28 · de81aad514f5df4c9f4ab052a49e675cf9cb411a80c6c4de23bfba8028bdade6",
+      "id": "source-d581fb7e935f23820f0f0069",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2409.18884",
+      "policy": {
+        "attribution": "[2409.18884] An Overview and Catalogue of Dependency Challenges in Open Source Software Package Registries · web-9cd2a20634f5ff50 · 2026-12-28 · de81aad514f5df4c9f4ab052a49e675cf9cb411a80c6c4de23bfba8028bdade6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2409.18884] An Overview and Catalogue of Dependency Challenges in Open Source Software Package Registries · web-9cd2a20634f5ff50 · 2026-12-28 · de81aad514f5df4c9f4ab052a49e675cf9cb411a80c6c4de23bfba8028bdade6",
+      "url": ""
+    },
+    {
+      "edition": "web-f517c450f59b85f6 · 2026-12-28 · 044b88ca5231eb42ac3c467788afa15b214f19d3b994661fae24e558935bf90f",
+      "id": "source-76a9ae4d00f5e96841f03c1d",
+      "locator": "https://blog.packagist.com/composer-2-0-is-now-available/",
+      "policy": {
+        "attribution": "Composer 2.0 is now available! · web-f517c450f59b85f6 · 2026-12-28 · 044b88ca5231eb42ac3c467788afa15b214f19d3b994661fae24e558935bf90f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Composer 2.0 is now available! · web-f517c450f59b85f6 · 2026-12-28 · 044b88ca5231eb42ac3c467788afa15b214f19d3b994661fae24e558935bf90f",
+      "url": ""
+    },
+    {
+      "edition": "web-e62d9799c40c9c34 · 2026-12-28 · 8990c31ddf7b3efd53b58dae27021f02129d9f734d4e8109c2464b9acd1da0e1",
+      "id": "source-0b862754897b20d94c7c54f1",
+      "locator": "https://blog.packagist.com/composer-2-9/",
+      "policy": {
+        "attribution": "Composer 2.9 Release · web-e62d9799c40c9c34 · 2026-12-28 · 8990c31ddf7b3efd53b58dae27021f02129d9f734d4e8109c2464b9acd1da0e1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Composer 2.9 Release · web-e62d9799c40c9c34 · 2026-12-28 · 8990c31ddf7b3efd53b58dae27021f02129d9f734d4e8109c2464b9acd1da0e1",
+      "url": ""
+    }
+  ],
+  "title": "Composer (gestionnaire de dépendances)",
+  "type": "Article"
+}

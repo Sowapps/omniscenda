@@ -1,0 +1,11 @@
+{
+  "texts": {},
+  "refused": {},
+  "names": {
+    "title": "Composer (gestionnaire de dépendances)",
+    "forms": [
+      "PHP Composer",
+      "Composer PHP"
+    ]
+  }
+}
