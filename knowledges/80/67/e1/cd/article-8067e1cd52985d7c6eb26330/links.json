@@ -5,6 +5,11 @@
         57,
         82,
         "article-ea0efb8d62200fbc5ce73187"
+      ],
+      [
+        157,
+        167,
+        "article-f0346d8d2d7207658b32bc38"
       ]
     ],
     "88653eb1dcc3af6931696867e7a95d7f46d5609ac045b71c512f19918324d352": [
@@ -25,9 +30,53 @@
         1134,
         "article-331ad5ca34586aed064c7b1f"
       ]
+    ],
+    "bdd902acabae560ebb766aa47527c88254d13d7701eff3cdfc628dcd10bcdeba": [
+      [
+        97,
+        110,
+        "article-a254445d87e5bbb2d5f752b0"
+      ]
+    ],
+    "cf2d88d9e92e974bd428852c4e2b281e44b55b2c0522fcf1c8c0c02e25b28d38": [
+      [
+        1029,
+        1032,
+        "article-b214d822e3a741879ad689ae"
+      ]
+    ],
+    "a1e68ce0b69c17f269a40686275bb2282317b63ac53d71e5e3a09a9ca97f4e47": [
+      [
+        1942,
+        1947,
+        "article-648c8a743a5cc7606a082b99"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "a1e68ce0b69c17f269a40686275bb2282317b63ac53d71e5e3a09a9ca97f4e47": [
+      [
+        42,
+        49,
+        "article-50747075d67578d24e74ec08"
+      ],
+      [
+        191,
+        198,
+        "article-50747075d67578d24e74ec08"
+      ],
+      [
+        523,
+        530,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        925,
+        932,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Système de fichiers",
     "proper": false,
