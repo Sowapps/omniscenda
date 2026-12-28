@@ -1,0 +1,70 @@
+{
+  "texts": {
+    "1455daa12065da650f822409eeab6a85613e820a69dce339723761130e4b730d": [
+      [
+        113,
+        123,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "34ec22754ead49284261927e33bea1c61d86b59dda2eb1a3881c2525922b0660": [
+      [
+        1388,
+        1396,
+        "article-13998d656e0059ad5d57d0a6"
+      ]
+    ],
+    "b610296d96112257cbcc2dbe332ab9ec5930773cab17cf63c64361d57f119836": [
+      [
+        92,
+        100,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        135,
+        145,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "513eee19c530b785ca7b4741afc12fbc147b7ea6e4135fbe98446bcfa8271ac3": [
+      [
+        196,
+        210,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "refused": {
+    "1455daa12065da650f822409eeab6a85613e820a69dce339723761130e4b730d": [
+      [
+        218,
+        225,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "74970484d902b5debc6093c0f371689e6577543004c79ec7218fa654973b27e9": [
+      [
+        69,
+        76,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "1b89038900760b28ebbafdf63039b64593c39c35f4d217322a25a7bebea77452": [
+      [
+        373,
+        382,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Compostage",
+    "proper": false,
+    "forms": [
+      "Compostage",
+      "compostages",
+      "compostage des déchets organiques",
+      "compostage aérobie"
+    ]
+  }
+}
