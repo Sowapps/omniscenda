@@ -1,11 +1,43 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e23f3322f6c23efd8388d978b969e8d1012313a498dd5c2b934fb9867421628d": [
+      [
+        951,
+        959,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
+  "refused": {
+    "5c05fdeca464beaeb90f681ecfc001cc0aba7cd4dd9966f63f48da6a3f3eaa3e": [
+      [
+        207,
+        210,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        806,
+        809,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "0a441891cc821aeb8ae3776ff928055d2a2937b0d44915078e27bce91d88f7f6": [
+      [
+        214,
+        223,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Poulpe commun",
+    "proper": false,
     "forms": [
-      "Octopus vulgaris",
-      "pieuvre commune"
+      "Poulpe commun",
+      "poulpes communs",
+      "pieuvre commune",
+      "pieuvres communes",
+      "Octopus vulgaris"
     ]
   }
 }
