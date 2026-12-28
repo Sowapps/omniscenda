@@ -1,6 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f2b44ef34f4ffa7659e5f7b656f3038b40549f2fdaf6a39b15dd85c1b2e8bdc1": [
+      [
+        153,
+        178,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "61c30c87626ee03e6280be61fa5e2a7db949ab470471558603a8930d61cf39f2": [
+      [
+        74,
+        83,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        189,
+        210,
+        "article-01d67adf686ad4d8d78d2213"
+      ],
+      [
+        562,
+        567,
+        "article-f14bd61f54b02cb64d726881"
+      ]
+    ],
+    "81ca86a55567464ce3ed21b8cfe3066f221437287f7de395f18246d353f41da1": [
+      [
+        106,
+        134,
+        "article-c3b6c04e35fff73611514cde"
+      ]
+    ]
+  },
+  "refused": {
+    "ed8749112d5ce978a745137b7beab3dd041215f0cc60a558175ad0c0b8c3330d": [
+      [
+        76,
+        80,
+        "article-955b5c56bddf81a25f1c698f"
+      ]
+    ]
+  },
   "names": {
     "title": "Reconnaissance automatique de la parole",
     "proper": false,
