@@ -13,9 +13,24 @@
         821,
         "article-1d14d1e5b16fac1816d3be30"
       ]
+    ],
+    "6713f93a20af0ac9bc0f1bfe14b8e5c9a611fd83ef7434eba2a5440a1aedf87e": [
+      [
+        1062,
+        1074,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "be51b05d59377368e8966211fdb68e1b5c5a11aff00e657cde6300e60acd0f3f": [
+      [
+        208,
+        220,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ]
+    ]
+  },
   "names": {
     "title": "Rétrécissement valvulaire pulmonaire",
     "proper": false,
