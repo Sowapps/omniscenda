@@ -1,9 +1,52 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "52ca548d38543e5875b7e92aef0cb471594b12eee6873c52dc599c907503cce6": [
+      [
+        576,
+        588,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "c892139a1297f392b21f9bb225da892b13fb47b599526e29d0927ba211d9c9b9": [
+      [
+        517,
+        520,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        559,
+        567,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        599,
+        613,
+        "article-487d8733af44692245f15270"
+      ]
+    ]
+  },
+  "refused": {
+    "377a489b19b723898f0bf903fe9a3c22f88422215970e45e21df8ea5468ae4b4": [
+      [
+        423,
+        428,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "eef9fbb2ec4c9bd032ae6195de5b5ca5f15731466fd3d8499b52e5e375e67d85": [
+      [
+        1280,
+        1289,
+        "article-91f9e39064e22793cb226e1b"
+      ]
+    ]
+  },
   "names": {
     "title": "Chêne pédonculé",
+    "proper": false,
     "forms": [
+      "Chêne pédonculé",
+      "chênes pédonculés",
       "Quercus robur",
       "Quercus pedunculata"
     ]
