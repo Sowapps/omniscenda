@@ -49,7 +49,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "31c739c688370e71db2918dfb8398c0098d6ee9ae3af0072380ca2c27de81731": [
+      [
+        1071,
+        1094,
+        "article-74aa59629fe445ec6391cff4"
+      ]
+    ]
+  },
   "names": {
     "title": "Sushi",
     "proper": false,
