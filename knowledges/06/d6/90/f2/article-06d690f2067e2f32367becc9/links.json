@@ -1,9 +1,87 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e194f34a4236e8b20cf971db0c191a15def9efdfe8ee7319ce37b2335eca44e1": [
+      [
+        93,
+        127,
+        "article-19713b9265f4454ae4b8fb78"
+      ],
+      [
+        142,
+        167,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "766c8a93e3a1f2773a3d7826bf4c2132f4bb6fe476839859f9ad470308b256c6": [
+      [
+        783,
+        787,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ]
+    ],
+    "378e3b675d16735ddb43f0d25941420ca82c0d8578a3c47b2cdc1eaf7fa9f341": [
+      [
+        1177,
+        1185,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        1297,
+        1308,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "90c02e9ba0a090623bf870db1fa45593ef206bb91b6b884f7d785baad5185bad": [
+      [
+        358,
+        379,
+        "article-01d67adf686ad4d8d78d2213"
+      ],
+      [
+        402,
+        434,
+        "article-933e9996a6e12a6193563628"
+      ],
+      [
+        771,
+        794,
+        "article-c263166b8152062440fec7f7"
+      ],
+      [
+        1148,
+        1190,
+        "article-9f801f14a2a3f5770253c5fd"
+      ]
+    ],
+    "29a4071748973d9585b0f0dac648e4e6131f62a90d8853a19e064adc3efb53cd": [
+      [
+        1023,
+        1031,
+        "article-747a74931739546390f541b6"
+      ]
+    ],
+    "3562a43bce835638b23a6ac14b2f5cf796b7b90071c166c36cebc6a3cf67303f": [
+      [
+        70,
+        79,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "refused": {
+    "766c8a93e3a1f2773a3d7826bf4c2132f4bb6fe476839859f9ad470308b256c6": [
+      [
+        620,
+        624,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ]
+    ]
+  },
   "names": {
     "title": "Réponse automatique aux questions",
+    "proper": false,
     "forms": [
+      "Réponse automatique aux questions",
       "système de questions-réponses",
       "systèmes de questions-réponses",
       "question answering",
