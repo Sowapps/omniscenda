@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Élément chimique présent dans les sols sous formes minérales et organiques, nutriment essentiel des plantes, étudié en pédologie et en agronomie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/sols",
+  "alias": "phosphore-du-sol",
+  "filename": "article-ad761a573c15b09ee1b25812.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a2e8de5c6d9f543967f16538062b1d87e866c9349c91cea1db565e12b8b13b7e",
+    "layout.json": "924f84a0df2020e35244fa4a2bb29fb4e89c995d1068bf7620804ede6c6cb534",
+    "links.json": "c5535dc416ba9e5b43b1d653821a8e86dc10fc0e58b335cb5f54307c8ac4fe56",
+    "record.json": "264f246c6c52071c665a1cb1317d740144f0b5f08ad1b310526aa2198d1b8d99"
+  }
+}

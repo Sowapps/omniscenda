@@ -1,0 +1,154 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ad761a573c15b09ee1b25812",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le phosphore du sol est l'ensemble du phosphore, élément chimique de symbole P, contenu dans un sol sous des formes minérales et organiques. Nutriment indispensable aux plantes, il est étudié par la pédologie, science des sols, et par l'agronomie. Les sols en constituent le plus grand stock des écosystèmes terrestres. Sa quantité totale ne suffit pourtant pas à dire ce qu'une plante peut utiliser : une part importante se trouve dans des formes très stables, inaccessibles à court terme. Sa répartition dépend de la roche d'origine, du climat, de la matière organique et du degré d'altération du sol. Dans les terres cultivées, elle dépend aussi des engrais, des récoltes et de l'érosion.",
+  "leadRefs": [
+    "source-280179743fae2cb98846d560",
+    "source-8ad520692d5014f2f1aa9839",
+    "source-365d87eff2afa6210adf55cf"
+  ],
+  "policy": {
+    "attribution": "Phosphore du sol",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Formes minérales et organiques",
+      "refs": [
+        "source-365d87eff2afa6210adf55cf",
+        "source-8ad520692d5014f2f1aa9839"
+      ],
+      "text": "Le phosphore minéral, dit aussi inorganique, comprend plusieurs ensembles. Une partie appartient à des minéraux primaires, hérités de la roche, dont le principal est l'apatite. Une autre est liée à des minéraux secondaires, formés pendant l'altération. Une troisième, dite labile, est la plus facile à extraire. Une dernière, dite occluse, est très stable. Le phosphore organique, associé à la matière organique, comporte lui aussi une fraction labile et une fraction plus stable.\n\nCes catégories reposent en grande partie sur des manipulations de laboratoire. La méthode de Hedley soumet un échantillon de sol à plusieurs extractions. Une résine et du bicarbonate retirent le phosphore labile. L'hydroxyde extrait le phosphore organique stable et celui que retiennent les minéraux secondaires. L'acide chlorhydrique sert à mesurer celui de l'apatite. Le reste, appelé phosphore résiduel, est assimilé au phosphore occlus. Les fractions sont donc définies par le réactif qui les extrait, et leur correspondance avec ce que les plantes prélèvent reste très incertaine, comme le souligne une étude publiée en 2020 dans Nature Communications.\n\nCe classement décrit la répartition du phosphore. Il n'explique pas, à lui seul, comment les propriétés chimiques d'un sol, telles que son acidité, modifient sa capacité à le retenir."
+    },
+    {
+      "heading": "Teneurs et stocks dans le monde",
+      "refs": [
+        "source-280179743fae2cb98846d560"
+      ],
+      "text": "La teneur totale varie énormément d'un sol à l'autre. Une étude de 2021, parue dans Earth System Science Data, a réuni 5 275 mesures de sols naturels ou semi-naturels tirées de 761 publications. Les valeurs vont de 1,4 à 9 630,0 mg de phosphore par kilogramme de sol. La médiane est de 430,0 mg/kg et la moyenne de 570,0 mg/kg : quelques sols très riches tirent la moyenne vers le haut. Ces chiffres décrivent les sites rassemblés, dont 84,4 % des mesures concernent les 30 premiers centimètres. Ils ne sont pas des normes pour un champ cultivé.\n\nLes auteurs ont ensuite établi une carte mondiale au moyen d'un modèle statistique. Ils estiment le stock des sols des écosystèmes naturels, hors Antarctique, à 26,8 ± 3,1 Pg entre 0 et 30 cm de profondeur, et à 62,2 ± 8,9 Pg entre 30 et 100 cm. Le nombre placé après le signe ± est l'écart type, une mesure de dispersion. Un pétagramme (Pg) équivaut à un milliard de tonnes. Cette estimation ne porte donc pas sur les terres cultivées. La couche inférieure contient davantage de phosphore au total, mais elle est aussi plus épaisse : dans la base de données, sa teneur moyenne est plus faible, avec 495,2 mg/kg contre 583,7 mg/kg en surface.\n\nAucun facteur ne suffit à prévoir la teneur d'un sol. Les 13 variables retenues expliquent ensemble environ 65 % des variations mondiales. Les plus importantes sont le carbone organique, le matériau d'origine du sol, la température moyenne annuelle et la proportion de sable. La teneur tend à être plus élevée dans les sols riches en carbone organique, plus faible dans les sols sableux et sous climat chaud. Elle augmente avec la latitude dans les prévisions du modèle, avec de forts écarts entre régions de latitude semblable. Il s'agit de corrélations, qui ne prouvent pas à elles seules une relation de cause à effet."
+    },
+    {
+      "heading": "Transformations au cours de la formation du sol",
+      "refs": [
+        "source-8ad520692d5014f2f1aa9839",
+        "source-280179743fae2cb98846d560"
+      ],
+      "text": "Le phosphore change de forme à mesure qu'un sol vieillit. Le cadre de référence est un modèle théorique proposé en 1976 par Walker et Syers. Il prévoit que le phosphore des minéraux primaires, surtout l'apatite, diminue jusqu'à s'épuiser. Le phosphore occlus augmente au contraire et finit par dominer, tandis que la quantité totale baisse.\n\nUne synthèse de mesures obtenues par la méthode de Hedley, publiée dans la revue Biogeosciences, confirme dans l'ensemble ces tendances. Elle s'écarte cependant du modèle sur un point : le phosphore minéral labile et celui des minéraux secondaires gardent une part importante du total à tous les stades d'altération étudiés.\n\nCette synthèse compare des types de sols plus ou moins altérés ; elle ne suit pas un même sol pendant toute son histoire. L'âge exact des sols est d'ailleurs rarement connu. L'étude mondiale de 2021 utilise pour cette raison le type de sol comme indice approximatif. Elle range par exemple les andisols parmi les sols faiblement altérés, les mollisols parmi les sols intermédiaires et les oxisols parmi les sols fortement altérés.\n\nLa synthèse de Biogeosciences montre aussi que le carbone et l'azote de la matière organique restent étroitement liés dans tous les types de sols. Le phosphore organique suit moins fidèlement ces deux éléments dans les sols fortement altérés, où le rapport entre azote et phosphore organique est en moyenne plus élevé et plus variable."
+    },
+    {
+      "heading": "Disponibilité pour les plantes",
+      "refs": [
+        "source-365d87eff2afa6210adf55cf",
+        "source-8ad520692d5014f2f1aa9839",
+        "source-280179743fae2cb98846d560"
+      ],
+      "text": "Un sol peut contenir beaucoup de phosphore et en fournir peu à la végétation. L'étude publiée en 2020 dans Nature Communications classe le phosphore de l'apatite et le phosphore occlus parmi les réserves très stables, inutilisables par les plantes à court terme. Elle estime leur part à 52 % du phosphore total des sols à l'échelle mondiale. Le reste est considéré comme pouvant participer à la nutrition des plantes en quelques mois au plus. Les auteurs reconnaissent toutefois que ce découpage est très incertain.\n\nLa synthèse de Biogeosciences invite à la même prudence. Elle constate que le phosphore labile dépasse largement les besoins de la végétation, même dans des sols fortement altérés que l'on juge souvent pauvres en phosphore utilisable. Ses auteurs en concluent que labile ne veut pas dire disponible pour les plantes. Selon eux, l'essentiel de cette fraction est probablement immobilisé par les microbes du sol, c'est-à-dire incorporé à leur propre matière.\n\nLes couches profondes comptent également : des travaux cités par l'étude mondiale de 2021 indiquent qu'elles contribuent à nourrir les plantes. Les teneurs mesurées dans le sol ne permettent pas, à elles seules, de préciser le rôle des racines et des champignons qui leur sont associés dans le prélèvement du phosphore."
+    },
+    {
+      "heading": "Engrais et réserves des sols cultivés",
+      "refs": [
+        "source-dd690e4cacd7a5d8f66a9df0"
+      ],
+      "text": "Les essais de longue durée de Rothamsted, au Royaume-Uni, ont apporté beaucoup à la connaissance du phosphore agricole. J. B. Lawes a lancé les premiers en 1843, et d'autres chercheurs les ont poursuivis. Un bilan de ces recherches, diffusé par cette institution, en résume les résultats.\n\nUne idée répandue voulait que les résidus de phosphore soient fixés dans le sol de façon irréversible. Selon ce bilan, les résultats obtenus à partir des années 1940 l'ont réfutée : ces résidus forment une réserve que les plantes peuvent utiliser. Elle est suivie au moyen du phosphore Olsen, un indicateur obtenu par analyse du sol.\n\nLe bilan constate une relation forte entre le rendement des cultures et cet indicateur. Les auteurs en tirent la notion de niveau critique, déterminé à partir de cette relation. Ils recommandent de maintenir le sol à ce niveau pour utiliser au mieux le phosphore. L'efficacité de l'apport est élevée lorsque la quantité épandue est presque égale à celle que la récolte emporte. Sans nouvel apport, le phosphore Olsen décline selon une courbe régulière.\n\nLe bilan propose enfin de se représenter le phosphore minéral en quatre réservoirs, de tailles et de disponibilités très différentes, entre lesquels les échanges sont réversibles. Cette représentation nuance l'image d'un stock figé, mais elle vient des chercheurs d'une seule institution, à partir d'expériences menées à Rothamsted et sur d'autres sols. Elle ne fournit pas ici de seuil valable pour toutes les cultures et tous les sols."
+    },
+    {
+      "heading": "Érosion et déséquilibres agricoles",
+      "refs": [
+        "source-365d87eff2afa6210adf55cf",
+        "source-280179743fae2cb98846d560",
+        "source-0d93df11dc0da2ab34177a67"
+      ],
+      "text": "Un sol cultivé gagne du phosphore par les engrais, le fumier et les résidus de culture. Il en perd par les récoltes et par le départ de terre. L'étude de 2020 parue dans Nature Communications a croisé des cartes mondiales de l'érosion et du phosphore des terres cultivées. Elle évalue la perte nette due à l'érosion par l'eau à environ 6,3 Tg par an, pour un apport moyen d'engrais chimiques de 9,2 Tg par an. Un téragramme (Tg) équivaut à un million de tonnes. L'érosion n'est pas la seule perte : en moyenne mondiale, les plantes prélèvent plus de phosphore que le fumier et les résidus n'en rendent. Les auteurs concluent que les sols du monde s'appauvrissent en phosphore malgré des apports élevés d'engrais chimiques.\n\nLes situations sont inégales. Selon cette étude, les baisses les plus rapides touchent l'Afrique, où le coût des engrais limite leur emploi, l'Amérique du Sud, où la gestion du phosphore organique est peu efficace, et l'Europe de l'Est, où les deux causes se combinent. En moyenne, l'érosion emporte 1,2 kg de phosphore par hectare et par an dans les terres cultivées d'Europe et 0,9 kg en Australie, les valeurs les plus basses parmi les continents. Dans un scénario où les engrais minéraux manqueraient totalement, les sols agricoles perdraient de 4 à 19 kg par hectare et par an.\n\nUn autre calcul, rapporté par la même étude, porte sur l'année 2000 et laisse l'érosion de côté. Il trouvait un déficit de phosphore sur 29 % des terres cultivées et un excédent sur 71 %. Le bilan change donc selon les pertes prises en compte.\n\nCes estimations proviennent de modèles et restent très incertaines. Celle de 2020 ne retient que le ruissellement en nappe ou en petites rigoles. Elle néglige le lessivage, c'est-à-dire l'entraînement du phosphore par l'eau qui s'infiltre, jugé très mineur par ses auteurs. L'étude mondiale de 2021 rappelle pourtant que les couches profondes contribuent au transfert de phosphore vers les eaux souterraines. Elle range aussi la réduction des nutriments entraînés vers les milieux aquatiques parmi les grands enjeux qui exigent de bonnes cartes du phosphore des sols.\n\nSelon l'Agence américaine de protection de l'environnement (EPA), la pluie et la fonte des neiges peuvent emporter vers les cours d'eau l'azote et le phosphore que les cultures n'ont pas utilisés. À forte concentration, ces nutriments peuvent provoquer l'eutrophisation, c'est-à-dire le déséquilibre d'une eau trop riche en nutriments. L'eau peut alors manquer d'oxygène, ce qui tue des poissons. En eau douce, l'excès de nutriments peut aussi causer des proliférations d'algues nuisibles, dont certaines produisent des toxines dangereuses pour l'être humain."
+    }
+  ],
+  "slug": "article-ad761a573c15b09ee1b25812",
+  "sources": [
+    {
+      "edition": "web-9f867d3afb8826cf · 2026-12-28 · b4709f32ddc93b61b82e5da56bf21848aecbc9737bd39505fb002aea08375f21",
+      "id": "source-280179743fae2cb98846d560",
+      "locator": "https://essd.copernicus.org/articles/13/5831/2021/",
+      "policy": {
+        "attribution": "ESSD - Global patterns and drivers of soil total phosphorus concentration · web-9f867d3afb8826cf · 2026-12-28 · b4709f32ddc93b61b82e5da56bf21848aecbc9737bd39505fb002aea08375f21",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ESSD - Global patterns and drivers of soil total phosphorus concentration · web-9f867d3afb8826cf · 2026-12-28 · b4709f32ddc93b61b82e5da56bf21848aecbc9737bd39505fb002aea08375f21",
+      "url": ""
+    },
+    {
+      "edition": "web-4b7d1882969c4283 · 2026-12-28 · d6fda41e96ba89ab187b50eed9a45e782821f65396747e1aa84fe4dae2551831",
+      "id": "source-8ad520692d5014f2f1aa9839",
+      "locator": "https://bg.copernicus.org/articles/8/2907/2011/",
+      "policy": {
+        "attribution": "BG - Phosphorus transformations as a function of pedogenesis: A synthesis of soil phosphorus data using Hedley fractionation method · web-4b7d1882969c4283 · 2026-12-28 · d6fda41e96ba89ab187b50eed9a45e782821f65396747e1aa84fe4dae2551831",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BG - Phosphorus transformations as a function of pedogenesis: A synthesis of soil phosphorus data using Hedley fractionation method · web-4b7d1882969c4283 · 2026-12-28 · d6fda41e96ba89ab187b50eed9a45e782821f65396747e1aa84fe4dae2551831",
+      "url": ""
+    },
+    {
+      "edition": "PMC7486398 · 2026-12-28 · b51a91bda156e432c3715472bcc716fe097877992128983102b4a05961c502f3",
+      "id": "source-365d87eff2afa6210adf55cf",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7486398.1/PMC7486398.1.xml",
+      "policy": {
+        "attribution": "Global phosphorus shortage will be aggravated by soil erosion · PMC7486398 · 2026-12-28 · b51a91bda156e432c3715472bcc716fe097877992128983102b4a05961c502f3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global phosphorus shortage will be aggravated by soil erosion · PMC7486398 · 2026-12-28 · b51a91bda156e432c3715472bcc716fe097877992128983102b4a05961c502f3",
+      "url": ""
+    },
+    {
+      "edition": "web-2dde28d711e49220 · 2026-12-28 · be2747d24f438806396d7a406e1fce4247984ffe7a7a68287d0803ad67786a0c",
+      "id": "source-dd690e4cacd7a5d8f66a9df0",
+      "locator": "https://repository.rothamsted.ac.uk/id/eprint/25310/",
+      "policy": {
+        "attribution": "Phosphorus in agriculture: a review of results from 175 years research at Rothamsted, UK · web-2dde28d711e49220 · 2026-12-28 · be2747d24f438806396d7a406e1fce4247984ffe7a7a68287d0803ad67786a0c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Phosphorus in agriculture: a review of results from 175 years research at Rothamsted, UK · web-2dde28d711e49220 · 2026-12-28 · be2747d24f438806396d7a406e1fce4247984ffe7a7a68287d0803ad67786a0c",
+      "url": ""
+    },
+    {
+      "edition": "web-90002a46797718c4 · 2026-12-28 · e0b8a1211c54bc9c77aef30ae5d3ad9a2565515503c918d8fb6a9848fe378e1d",
+      "id": "source-0d93df11dc0da2ab34177a67",
+      "locator": "https://www.epa.gov/nutrientpollution/sources-and-solutions-agriculture",
+      "policy": {
+        "attribution": "Sources and Solutions: Agriculture | US EPA · web-90002a46797718c4 · 2026-12-28 · e0b8a1211c54bc9c77aef30ae5d3ad9a2565515503c918d8fb6a9848fe378e1d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sources and Solutions: Agriculture | US EPA · web-90002a46797718c4 · 2026-12-28 · e0b8a1211c54bc9c77aef30ae5d3ad9a2565515503c918d8fb6a9848fe378e1d",
+      "url": ""
+    }
+  ],
+  "title": "Phosphore du sol",
+  "type": "Article"
+}
