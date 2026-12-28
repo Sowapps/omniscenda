@@ -1,9 +1,83 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "75f8bc287da5dfd7b5b1a07491924599cd26e49ed1116dd0d8da5a6889166548": [
+      [
+        64,
+        77,
+        "article-ab9f9c96d6e19176bcc56d2b"
+      ],
+      [
+        1691,
+        1697,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "77582f5a8995fea1c542d75aa38c633cb29dfab5bdf650ceff54025316e727a8": [
+      [
+        144,
+        152,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "ba10b4e6f44753f662673ec2ee8a3b50b21f1e4a28ab89337303700973fb9f69": [
+      [
+        330,
+        336,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        915,
+        918,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "9332d3f884220cb8f872cb1b99353dd9a8c5351d2a5926dbfbe6652e61f33023": [
+      [
+        413,
+        424,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "c85f87b3d14a7f3f4e1e1dfe47923fb0af7861d50a83811219b4bd811da88fb0": [
+      [
+        1035,
+        1054,
+        "article-5df9fc9c414e0b408e0f3283"
+      ]
+    ],
+    "75f8bc287da5dfd7b5b1a07491924599cd26e49ed1116dd0d8da5a6889166548": [
+      [
+        418,
+        423,
+        "article-3deef16f545685c6e2f21a90"
+      ],
+      [
+        762,
+        765,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        1291,
+        1302,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "77582f5a8995fea1c542d75aa38c633cb29dfab5bdf650ceff54025316e727a8": [
+      [
+        756,
+        762,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Axolotl",
+    "proper": false,
     "forms": [
+      "Axolotl",
+      "axolotls",
       "Ambystoma mexicanum",
       "axolotl mexicain"
     ]
