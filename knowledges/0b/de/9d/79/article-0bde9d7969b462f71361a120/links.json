@@ -1,9 +1,19 @@
 {
-  "texts": {},
+  "texts": {
+    "67deddab7a9dd63e08b2b941e6b84a1a9f5482869ddddcf6c6ee65da62295e28": [
+      [
+        837,
+        847,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Maïs",
+    "proper": false,
     "forms": [
+      "Maïs",
       "Zea mays",
       "Zea mays subsp. mays",
       "blé d'Inde"
