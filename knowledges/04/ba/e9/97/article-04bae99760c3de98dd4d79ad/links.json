@@ -1,9 +1,70 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "2039aebf99f233dae7871682339cb929525aa34755bc57c88d28a1be7ad7fd41": [
+      [
+        92,
+        95,
+        "article-11521fbb3754150c7f2be26d"
+      ]
+    ],
+    "b082ead457bb35333335a471f16feea59d47ec2dabd15768d8db92f9abcec607": [
+      [
+        583,
+        590,
+        "article-50747075d67578d24e74ec08"
+      ],
+      [
+        601,
+        606,
+        "article-648c8a743a5cc7606a082b99"
+      ],
+      [
+        1053,
+        1072,
+        "article-b65522fd7146a714b27bf028"
+      ],
+      [
+        1082,
+        1085,
+        "article-4874d78a17703ea64739eda7"
+      ]
+    ],
+    "196a9d34f6d00b8326e3ffb04a59249ba693343d15bcdc373ea5c8f0b16b93f5": [
+      [
+        942,
+        949,
+        "article-44fa3a5219a87ebff5533fe7"
+      ]
+    ]
+  },
+  "refused": {
+    "b082ead457bb35333335a471f16feea59d47ec2dabd15768d8db92f9abcec607": [
+      [
+        592,
+        597,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "196a9d34f6d00b8326e3ffb04a59249ba693343d15bcdc373ea5c8f0b16b93f5": [
+      [
+        1102,
+        1107,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "25070ae7ab0e4ca78625956097264d5d116ff91465baf95e96d0f56606cf45d8": [
+      [
+        723,
+        735,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Composer (gestionnaire de dépendances)",
+    "proper": true,
     "forms": [
+      "Composer",
       "PHP Composer",
       "Composer PHP"
     ]
