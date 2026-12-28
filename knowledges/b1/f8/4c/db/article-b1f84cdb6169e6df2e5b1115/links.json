@@ -1,6 +1,57 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "0f75b24a3118753b3cbad0a25fc42572f6b9c90b4fde2954192b6a499cd8d8a0": [
+      [
+        225,
+        251,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "0034e6b02eb73d470b8fa20bd38d69d2a13a06ee25dd89b5089559f00c3320df": [
+      [
+        1050,
+        1069,
+        "article-90e07880847efc3d908bcd91"
+      ]
+    ],
+    "96ea0098f07f46756cbf95bd2c66e006626792505a52132cbe99dc4940fda9a3": [
+      [
+        310,
+        316,
+        "article-5e7d5006ce04c05f68e90d6b"
+      ]
+    ]
+  },
+  "refused": {
+    "0f75b24a3118753b3cbad0a25fc42572f6b9c90b4fde2954192b6a499cd8d8a0": [
+      [
+        2,
+        10,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "bcf95cc9cf92053eed445de9d959cc168a88c70dd3612f8ca6dc2951fc0c0aad": [
+      [
+        403,
+        408,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "0034e6b02eb73d470b8fa20bd38d69d2a13a06ee25dd89b5089559f00c3320df": [
+      [
+        1038,
+        1045,
+        "article-85b0e558b8e9210818e1ccbd"
+      ]
+    ],
+    "96ea0098f07f46756cbf95bd2c66e006626792505a52132cbe99dc4940fda9a3": [
+      [
+        329,
+        336,
+        "article-85b0e558b8e9210818e1ccbd"
+      ]
+    ]
+  },
   "names": {
     "title": "Hérault (fleuve)",
     "proper": true,
