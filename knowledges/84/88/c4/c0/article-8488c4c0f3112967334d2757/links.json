@@ -1,9 +1,54 @@
 {
-  "texts": {},
+  "texts": {
+    "3d99aeea18271eb2aa258ce053ca690cc5e9f1b51fc117ef1a4048ef78a1a13e": [
+      [
+        294,
+        304,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "b56dccf80a2041dc9d0a65bfbedeea143d60939f180bcf34eb73a1bfa7dd3936": [
+      [
+        37,
+        45,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        891,
+        897,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "8f4063b319461873ffe147d797071801e47f80d33eac76b9121192789fdca12e": [
+      [
+        167,
+        178,
+        "article-89501becea06330fd9206e8b"
+      ]
+    ],
+    "55a8613cd4c639ca1fd600ecd792972746951c9bea0ca395ecdc4ab041cd3f91": [
+      [
+        1443,
+        1454,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "7eedd02c1aed44a494be081c0288d6056690004f142388967a2d32e25701179d": [
+      [
+        1252,
+        1255,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Blé tendre",
+    "proper": false,
     "forms": [
+      "Blé tendre",
+      "blés tendres",
+      "blé commun",
       "froment",
       "Triticum aestivum",
       "blé froment"
