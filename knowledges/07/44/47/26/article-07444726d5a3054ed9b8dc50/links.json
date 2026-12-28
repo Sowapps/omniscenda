@@ -1,9 +1,55 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c5085bb5cf9b7b7cd863009f664c7c517b18a9fbf2ab7b36c50f8695073fa23d": [
+      [
+        35,
+        50,
+        "article-df6099f12ed71ede7b932d19"
+      ],
+      [
+        516,
+        550,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "f33b24bad445fb52a90e55ee3278259535d1e398fc5eb8cfd7b606017e77f4b0": [
+      [
+        602,
+        617,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "bc2bfa406d3aafe6b1dd9a19c5b675deba3463be8220b7aa38dd80d6701e9f23": [
+      [
+        383,
+        392,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "89346848340cbcaa65a5b334bf8be844bb5bf49299f0543b1f134203ecaea47f": [
+      [
+        1017,
+        1027,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ]
+  },
+  "refused": {
+    "f33b24bad445fb52a90e55ee3278259535d1e398fc5eb8cfd7b606017e77f4b0": [
+      [
+        175,
+        192,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Incidence épidémiologique",
+    "proper": false,
     "forms": [
+      "Incidence épidémiologique",
+      "incidences épidémiologiques",
+      "taux d'incidence",
       "incidence",
       "incidence d'une maladie"
     ]
