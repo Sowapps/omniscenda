@@ -12,10 +12,47 @@
         1331,
         1340,
         "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        1364,
+        1380,
+        "article-7100ba1c2be0a0485d128606"
+      ]
+    ],
+    "0b2a53f6b3ad3e47ec3976a5afa6d75a720f1fd5e06b725a7b38688257e04f70": [
+      [
+        217,
+        227,
+        "article-16792c2b8f77afad96db817b"
+      ]
+    ],
+    "5c5362ef4cb4a120583847d2da1c1cecaaa8dd734b7889d0a2d38916bc69c1fa": [
+      [
+        4,
+        23,
+        "article-c731f143616e4b567b0df8c0"
+      ],
+      [
+        298,
+        305,
+        "article-064b57b36bad8d9d404f28a3"
+      ],
+      [
+        1635,
+        1642,
+        "article-ce5f05226b39a08e10833910"
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "0a0e7c68a8d2f516caf9428792f6a32b03bfc2165e229947e8f7146e366c8258": [
+      [
+        1382,
+        1397,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
   "names": {
     "title": "Variantes du tiramisu",
     "proper": false,
