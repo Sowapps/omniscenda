@@ -1,6 +1,58 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "bff5b51dd96ee105123bff2d50e565f77ff5cad6ae981818b0b33ecf1328d395": [
+      [
+        536,
+        553,
+        "article-6d3ff87452114735aa14de97"
+      ],
+      [
+        595,
+        607,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "34ab6492d10ed3ffd6a4f09ce8dc5516d578b58b18dac46ce13461be83db6192": [
+      [
+        475,
+        488,
+        "article-446d5c533ac0b5c4169b5323"
+      ]
+    ],
+    "cabd50f674d40e2a6de8b4cdf9d353ac911e30014bc45bfa6fcdd40009e37772": [
+      [
+        801,
+        809,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        1262,
+        1268,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "86f07ef46e4a2f71ae63f3a04beaea4c59f6c787d03ffc5c63daa1f081ddfc8f": [
+      [
+        99,
+        108,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "refused": {
+    "34ab6492d10ed3ffd6a4f09ce8dc5516d578b58b18dac46ce13461be83db6192": [
+      [
+        82,
+        88,
+        "article-122d34af10005ee3c924f384"
+      ],
+      [
+        173,
+        179,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ]
+  },
   "names": {
     "title": "Pin sylvestre",
     "proper": false,
