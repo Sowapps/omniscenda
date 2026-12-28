@@ -1,9 +1,58 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9705f0c3367d7be6ce0d6f23d61e3cb936238e335b80d60b160ceed103bab507": [
+      [
+        3,
+        12,
+        "article-831767b98b5315476f265197"
+      ]
+    ],
+    "e94a2c92b56d9f58e7cff16c3c87fdc522c375e2be766499959dedd84354fcbe": [
+      [
+        1538,
+        1550,
+        "article-ecc569952540702603f0de92"
+      ]
+    ],
+    "e39eabc15f16a850fb3c612e82476f750c09f1a633b0d423b3c77033a540a61e": [
+      [
+        639,
+        658,
+        "article-4cfb9874a12358a7d93dd6fe"
+      ],
+      [
+        791,
+        806,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
+  "refused": {
+    "8a2c5f105a3d133c1e78e41516747e1381bb49b24b8e252fac959a0709b0dc98": [
+      [
+        102,
+        109,
+        "article-ce5f05226b39a08e10833910"
+      ],
+      [
+        1172,
+        1179,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "e39eabc15f16a850fb3c612e82476f750c09f1a633b0d423b3c77033a540a61e": [
+      [
+        1122,
+        1136,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
   "names": {
     "title": "Histoire du hamburger",
+    "proper": false,
     "forms": [
+      "Histoire du hamburger",
       "Origine du hamburger",
       "Origines du hamburger"
     ]
