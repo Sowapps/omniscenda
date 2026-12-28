@@ -1,9 +1,49 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f3f0dae31e42a5b57dbc617f00f8891f2186d96b7f90e35625a47fbe8673e5c3": [
+      [
+        228,
+        238,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "76d6fef651bf3aa524b96308df7cd399535d06f1d9f1f0d2d4b670d0b6874131": [
+      [
+        338,
+        345,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "9ec3a2a7c5c4bc129c7c9c6d400a9a4d83556a9c1db3ba1928b794060df391da": [
+      [
+        619,
+        630,
+        "article-89501becea06330fd9206e8b"
+      ]
+    ],
+    "19ed252480fec7bff07be4705a40e669c4b133eecdbc8561732e95ec2a6f2419": [
+      [
+        939,
+        973,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "9ec3a2a7c5c4bc129c7c9c6d400a9a4d83556a9c1db3ba1928b794060df391da": [
+      [
+        10,
+        17,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
   "names": {
     "title": "Salaison",
+    "proper": false,
     "forms": [
+      "Salaison",
+      "salaisons",
       "salage des aliments"
     ]
   }
