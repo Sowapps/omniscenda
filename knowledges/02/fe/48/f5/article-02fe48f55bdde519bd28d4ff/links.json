@@ -1,9 +1,42 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9a007cec00d6a44b95ad77ac1533982325aa20e40a000c3edaed3969028a89d1": [
+      [
+        812,
+        825,
+        "article-446d5c533ac0b5c4169b5323"
+      ]
+    ],
+    "f1c3ee878326402cbd20ef12093aeb2078ee8ba53ff1655c1c03c680472da6d5": [
+      [
+        1228,
+        1239,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "f46be1676be3db4575aeebbb5e55855fd82a1a1d943e0f15a38f188f0c1fe377": [
+      [
+        116,
+        122,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "9ef7e5ab743ad32ae53b54c1dcbafdcb597aeaa4caafc560d0f448a6232fc14f": [
+      [
+        368,
+        382,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
   "names": {
     "title": "Forêt tropicale humide",
+    "proper": false,
     "forms": [
+      "Forêt tropicale humide",
+      "Forêts tropicales humides",
       "forêt tropicale humide sempervirente",
       "forêt ombrophile tropicale",
       "forêt pluviale tropicale"
