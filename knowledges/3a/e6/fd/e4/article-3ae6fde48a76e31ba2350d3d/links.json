@@ -1,9 +1,27 @@
 {
-  "texts": {},
+  "texts": {
+    "c80fc13378bb4239b63b09eb54214d20c0b311aa035cdb2cea29be828b52df1e": [
+      [
+        375,
+        388,
+        "article-f2a98d54029a4703f9288bf6"
+      ]
+    ],
+    "4a7e3b550ac65da7046b0097bef5ad90eac02bd6b6303897b963d24672b42e9b": [
+      [
+        128,
+        149,
+        "article-ade8c597375e52927268cf2d"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Test d’intégration",
+    "proper": false,
     "forms": [
+      "Test d’intégration",
+      "Tests d’intégration",
       "test d'intégration logicielle",
       "integration testing"
     ]
