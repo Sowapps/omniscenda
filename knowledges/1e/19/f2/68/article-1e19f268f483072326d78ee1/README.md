@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
-Un hamburger végétarien est un sandwich chaud servi dans un pain rond, dont la galette ne contient pas de viande. Cette galette peut être faite de légumineuses comme le soja, de céréales, de légumes, de champignons, de noix ou de graines. On l'appelle aussi burger végétarien ou, en anglais, « veggie burger », un nom qui désigne parfois la galette seule. Le plat se prépare à la maison, se commande au restaurant et se vend sous forme de galettes prêtes à cuire. Il recouvre des produits très différents, de la galette de céréales et de légumes à l'imitation élaborée du bœuf haché. Leur composition nutritionnelle varie donc beaucoup d'une recette à l'autre. 〔1, 2〕
+Un hamburger végétarien est un sandwich chaud servi dans un pain rond, dont la galette ne contient pas de viande. Cette galette peut être faite de légumineuses comme le [soja](../../../../../4f/ac/6b/d0/article-4fac6bd04c479c7f657129b7/README.md), de céréales, de légumes, de champignons, de noix ou de graines. On l'appelle aussi burger végétarien ou, en anglais, « veggie burger », un nom qui désigne parfois la galette seule. Le plat se prépare à la maison, se commande au restaurant et se vend sous forme de galettes prêtes à cuire. Il recouvre des produits très différents, de la galette de céréales et de légumes à l'imitation élaborée du bœuf haché. Leur composition nutritionnelle varie donc beaucoup d'une recette à l'autre. 〔1, 2〕
 
 ## Végétarien ou végétalien
 

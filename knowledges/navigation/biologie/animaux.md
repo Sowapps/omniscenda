@@ -14,4 +14,5 @@
 - [Panda géant](../../cb/53/e4/5f/article-cb53e45ff6ba6c267fe9498b/README.md)
 - [Poulpe commun](../../2c/4e/0e/a8/article-2c4e0ea80f3884373e9777fd/README.md)
 - [Tortue verte](../../d1/6c/a6/c1/article-d16ca6c137a276b698a17153/README.md)
+- [Ver de terre](../../84/d9/fe/32/article-84d9fe32fa47644f95c3fa50/README.md)
 - [Éléphant de savane d’Afrique](../../da/50/22/d4/article-da5022d44a6ea019fee0ecc8/README.md)

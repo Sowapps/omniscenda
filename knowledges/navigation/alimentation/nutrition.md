@@ -5,6 +5,7 @@
 ## Articles
 
 - [Biscuit à la cuillère](../../72/6e/d4/53/article-726ed453a3d8ef331f6907e7/README.md)
+- [Calcium alimentaire](../../a0/2b/a1/a4/article-a02ba1a4676248052bba00f0/README.md)
 - [Fer alimentaire](../../78/73/eb/03/article-7873eb03b08cba4a64ccf961/README.md)
 - [Fibre alimentaire](../../89/45/39/f7/article-894539f766a1995c4800d222/README.md)
 - [Flexitarisme](../../a0/21/ce/fa/article-a021cefa1db73701b1c21bf2/README.md)
