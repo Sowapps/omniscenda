@@ -1,0 +1,50 @@
+{
+  "texts": {
+    "f43f0142ba711df88b5fda6a9d365e4a01c354f34a6765deab836cfe2d4c346f": [
+      [
+        291,
+        301,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        314,
+        318,
+        "article-78a147c3a297c0f0d9c84537"
+      ],
+      [
+        383,
+        386,
+        "article-11521fbb3754150c7f2be26d"
+      ]
+    ],
+    "ebf28bc99a4ddc5bc26ecb90829df57a5d329176959212c945e3b0705f98a23b": [
+      [
+        695,
+        701,
+        "article-87ecf97e3ea8c39fad14ff2b"
+      ],
+      [
+        942,
+        946,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "85d08cb206f927356ca7d9c189e8202dcd17c6a73d04510dd4d9dc179eafea57": [
+      [
+        120,
+        126,
+        "article-e0ad6c24353d6f5dbc1dfe8d"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Gestion des dépendances",
+    "proper": false,
+    "forms": [
+      "Gestion des dépendances",
+      "gestion de dépendances",
+      "Gestion des dépendances logicielles"
+    ]
+  }
+}

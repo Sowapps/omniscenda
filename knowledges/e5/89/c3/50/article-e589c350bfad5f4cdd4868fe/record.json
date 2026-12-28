@@ -1,0 +1,236 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-e589c350bfad5f4cdd4868fe",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La gestion des dépendances est la pratique du génie logiciel qui consiste à déclarer, installer, verrouiller et mettre à jour les bibliothèques externes dont un programme a besoin. Une dépendance est du code publié séparément, que le programme réutilise au lieu de le réécrire. Un outil spécialisé, le gestionnaire de dépendances ou gestionnaire de paquets, automatise le téléchargement et l'installation. Il ne supprime pas toutes les difficultés : les bibliothèques dépendent souvent d'autres bibliothèques, elles évoluent, et leurs défauts peuvent toucher les programmes qui les emploient.",
+  "leadRefs": [
+    "source-a98a7a92f2ad5a613f3915bb",
+    "source-b907faee908ba4ef132e2761",
+    "source-ab4c804f1c43c997a048f116",
+    "source-619fba6c2d03e5527caa12f0"
+  ],
+  "policy": {
+    "attribution": "Gestion des dépendances",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Dépendances directes et indirectes",
+      "refs": [
+        "source-a98a7a92f2ad5a613f3915bb",
+        "source-619fba6c2d03e5527caa12f0"
+      ],
+      "text": "Une bibliothèque est souvent distribuée sous forme de paquet, un ensemble de code publié sous un nom et un numéro de version. Les paquets sont réunis dans des registres, des catalogues que l'outil interroge et qui sont souvent propres à un langage. Le gestionnaire npm sert ainsi pour JavaScript, Cargo pour Rust et RubyGems pour Ruby, tandis que Packagist réunit des paquets PHP. Début 2019, l'ingénieur Russ Cox comptait plus de 750 000 paquets sur npm, et plus de 100 000 sur chacun des registres Maven Central, NuGet, Packagist, PyPI et RubyGems.\n\nUne dépendance est directe quand le programme la demande lui-même. Elle est indirecte, ou transitive, quand elle est requise par une autre dépendance. L'ensemble peut être bien plus vaste que la liste rédigée par le développeur. Une étude universitaire diffusée sur arXiv, fondée sur les données du site libraries.io arrêtées pour l'essentiel au 1er janvier 2017, a comparé sept écosystèmes de paquets, dont npm, Cargo et CRAN, celui du langage R. Dans chacun, la plupart des paquets qui avaient des dépendances en avaient peu de directes, mais beaucoup de transitives. Une petite part des paquets concentrait en outre l'essentiel des liens de dépendance. Les auteurs relevaient aussi des différences : CRAN présentait moins de dépendances transitives par dépendance directe, ce qu'ils attribuaient très probablement à des règles plus strictes envers les responsables de paquets."
+    },
+    {
+      "heading": "Déclarer les versions acceptées",
+      "refs": [
+        "source-b907faee908ba4ef132e2761",
+        "source-969ca3bfd661caabfecd2da1",
+        "source-8740392fc2faf62bdb8247ca",
+        "source-ade5de9a723286cbdeb032ab",
+        "source-619fba6c2d03e5527caa12f0"
+      ],
+      "text": "Le développeur inscrit ses dépendances dans un fichier de configuration du projet, par exemple package.json avec npm. Il y indique le nom de chaque bibliothèque et, selon les outils, une version précise ou un intervalle de versions acceptables.\n\nPour que cet intervalle ait un sens, les numéros doivent renseigner sur la nature des changements. C'est le but de la gestion sémantique de version, une convention publique qui recommande trois nombres : majeur, mineur et correctif. Le premier augmente lors d'un changement incompatible avec l'usage antérieur, le deuxième lors d'un ajout compatible, le troisième lors d'une correction qui ne modifie pas l'interface publique, c'est-à-dire les fonctions offertes aux autres programmes. Un projet qui utilise une nouveauté de la version 3.1.0 peut donc accepter toute version à partir de 3.1.0 et inférieure à 4.0.0.\n\nLe texte de cette convention décrit deux excès. Des contraintes trop serrées empêchent de mettre à jour un paquet sans republier ceux qui en dépendent. Des contraintes trop lâches supposent une compatibilité que rien ne garantit. Le numéro reste une promesse de l'auteur : des mises à jour incompatibles comptent parmi les problèmes courants des écosystèmes de paquets."
+    },
+    {
+      "heading": "Trouver une combinaison compatible et l'installer",
+      "refs": [
+        "source-8740392fc2faf62bdb8247ca",
+        "source-3d52768d92e34ac60b7637ad"
+      ],
+      "text": "Avant d'installer, l'outil doit choisir une version de chaque paquet, direct ou indirect. Cette étape s'appelle la résolution des dépendances. Le résultat doit être complet, sans exigence oubliée, et cohérent, sans versions incompatibles entre elles. L'outil établit ensuite la liste des opérations à mener, comme télécharger, installer ou retirer une version.\n\nLe conflit classique est dit en losange. Un programme A utilise B et C ; B exige la version 1 de D, tandis que C exige la version 2. Si les deux versions de D ne peuvent pas coexister, A ne peut pas être construit. Les développeurs appellent familièrement « enfer des dépendances » les blocages de ce genre.\n\nDans sa forme générale, le problème est dit NP-complet : on ne connaît pas de méthode qui garantisse une réponse rapide dans tous les cas, et il est jugé très improbable d'en trouver une. Certains outils emploient donc des solveurs, des programmes conçus pour explorer de grandes combinaisons de contraintes logiques. D'autres voies simplifient le problème. Dans un billet de son blog, Russ Cox envisage de n'autoriser que des versions minimales, ou de traiter deux versions majeures comme deux paquets distincts. Les environnements virtuels et les conteneurs, qui isolent les paquets de chaque projet, permettent aussi de faire cohabiter sur une même machine des versions incompatibles."
+    },
+    {
+      "heading": "Verrouiller pour reproduire l'installation",
+      "refs": [
+        "source-b907faee908ba4ef132e2761",
+        "source-a98a7a92f2ad5a613f3915bb",
+        "source-ab4c804f1c43c997a048f116"
+      ],
+      "text": "Avec un intervalle de versions, deux installations faites à des dates différentes peuvent donner des résultats différents, puisque de nouvelles versions paraissent entre-temps. Le verrouillage répond à ce problème : un fichier enregistre les versions exactes retenues pour tout l'arbre des dépendances, y compris les indirectes.\n\nAvec npm, ce fichier se nomme package-lock.json et il est produit automatiquement. Selon la documentation de l'outil, il permet aux membres d'une équipe, aux serveurs de test et aux déploiements d'installer les mêmes dépendances. Il rend aussi les changements visibles dans l'historique du code source et aide à revenir à un état antérieur. Il indique l'origine de chaque paquet et une empreinte cryptographique, une courte suite de caractères calculée à partir du contenu. Si le contenu reçu ne correspond plus à l'empreinte, la modification peut être détectée.\n\nLe verrouillage fixe donc un état connu, mais il ne le rend pas sûr. Une version défectueuse ou vulnérable reste en place tant que personne ne la remplace."
+    },
+    {
+      "heading": "Mettre à jour, entre bénéfice et risque",
+      "refs": [
+        "source-ab4c804f1c43c997a048f116",
+        "source-969ca3bfd661caabfecd2da1"
+      ],
+      "text": "Mettre à jour une dépendance apporte des fonctions nouvelles, des corrections d'erreurs et des correctifs de sécurité. L'opération peut aussi introduire un changement incompatible, qui oblige à adapter le programme. Il arrive que des responsables de paquets reviennent à une version plus ancienne pour éviter un défaut. Reporter un correctif sur les anciennes versions majeures aiderait ceux qui ne peuvent pas migrer, mais une étude portant sur Cargo, npm, Packagist et RubyGems a constaté que cette pratique était peu fréquente.\n\nLe retard peut être très répandu. Une étude déjà ancienne, celle de Kula et de ses collègues, portant sur plus de 4 600 projets hébergés sur GitHub et 2 700 bibliothèques, a trouvé des dépendances périmées dans 81,5 % des systèmes examinés. Ce chiffre ne décrit pas la situation actuelle. L'étude s'appuyait en outre sur les fichiers de configuration de Maven, un outil du monde Java ; son résultat ne vaut donc pas pour tous les langages. Parmi les développeurs interrogés au sujet d'une dépendance vulnérable, 69 % disaient ignorer le problème. Ce dernier chiffre est fragile, car seuls 16 projets avaient répondu. Les développeurs évoquaient aussi l'effort supplémentaire et la responsabilité ajoutée.\n\nLes chercheurs mesurent ce décalage sous le nom de retard technique. Il peut s'exprimer en temps écoulé, en nombre de versions, ou en corrections de défauts et de failles manquées."
+    },
+    {
+      "heading": "Quand un petit paquet disparaît",
+      "refs": [
+        "source-ae831e28184d88a678731118",
+        "source-a98a7a92f2ad5a613f3915bb"
+      ],
+      "text": "En mars 2016, un incident a montré l'effet des dépendances indirectes. À la suite d'un différend avec l'entreprise Kik sur l'usage du nom de paquet kik, le développeur Azer Koçulu a retiré de npm son paquet ainsi nommé et 272 autres. L'un d'eux, left-pad, tenait en une seule fonction de huit lignes. Des projets très utilisés, dont Babel et React, en dépendaient sans l'appeler directement.\n\nSelon le récit publié par l'entreprise npm, qui gérait le registre, des centaines d'échecs par minute ont été observés et plusieurs milliers de projets ont été touchés. Un autre développeur a publié en moins de dix minutes une copie équivalente, sous le numéro 1.0.0. Des erreurs ont pourtant continué, car une dépendance intermédiaire demandait précisément la version 0.0.3. L'entreprise npm a alors remis en ligne cette version d'origine à partir d'une sauvegarde, une mesure qu'elle disait sans précédent. La perturbation avait duré 2,5 heures.\n\nL'épisode montre qu'une version exacte ne protège pas si le registre cesse de la fournir. L'entreprise npm a ensuite annoncé qu'un paquet entièrement retiré, mais dont d'autres dépendent, serait remplacé par un paquet provisoire empêchant la reprise immédiate de son nom."
+    },
+    {
+      "heading": "Failles et paquets malveillants",
+      "refs": [
+        "source-ab4c804f1c43c997a048f116",
+        "source-a98a7a92f2ad5a613f3915bb"
+      ],
+      "text": "Une faille dans une bibliothèque très employée peut atteindre un grand nombre de programmes. En décembre 2021, la vulnérabilité dite Log4Shell, dans l'outil de journalisation Log4j pour Java, a causé des dégâts étendus. Il s'agit là d'un défaut involontaire ; d'autres menaces sont délibérées.\n\nLa fondation OWASP, consacrée à la sécurité des logiciels, a décrit en 2022 quatre voies d'attaque. La confusion de dépendances fait télécharger un paquet public à la place d'un paquet interne du même nom. Le détournement vise ceux qui passent à une nouvelle version devenue malveillante. Le typosquattage mise sur un nom presque identique à celui du paquet voulu. L'usurpation de marque imite les paquets d'un éditeur reconnu.\n\nPour réduire ces risques, Russ Cox recommandait en 2019 d'examiner une dépendance avant de l'adopter, si possible avec ses dépendances indirectes, puis de vérifier l'empreinte du code téléchargé. Il conseillait aussi de garder la trace des versions présentes dans les programmes effectivement mis en service, afin de repérer celles qu'il faut mettre à jour. Le gestionnaire connaît en effet les versions employées lors de la construction du programme, mais il faut d'autres moyens pour suivre cette information jusqu'à la mise en service. L'attention à porter dépend, selon lui, de l'usage : une erreur coûte peu dans un projet de loisir, mais peut coûter très cher dans un logiciel exploité pendant des années."
+    },
+    {
+      "heading": "Évolution des outils",
+      "refs": [
+        "source-3d52768d92e34ac60b7637ad",
+        "source-8740392fc2faf62bdb8247ca",
+        "source-a98a7a92f2ad5a613f3915bb"
+      ],
+      "text": "La gestion des dépendances ne concerne pas seulement les langages de programmation. Des systèmes d'exploitation comme Debian ou Red Hat ont aussi leurs gestionnaires de paquets, et une partie de la théorie est née de leur étude. Un article de 2020 fait remonter à 2006 la première démonstration que la résolution est un problème NP-complet, pour des dépendances comme celles de Debian. Russ Cox signale pour sa part des preuves dans un rapport de 2005.\n\nLe même article rappelle qu'entre 2005 et 2015, la plupart des gestionnaires pouvaient échouer à trouver une solution qui existait pourtant. Son recensement constate ensuite des progrès : un nombre notable d'outils s'appuient sur des solveurs spécialisés. Les auteurs n'en concluent pas que le problème est réglé.\n\nLa pratique de la réutilisation a changé elle aussi. En rendant la publication presque gratuite, les gestionnaires ont rendu économiquement viables de très petits paquets. Russ Cox y voyait en 2019 l'un des changements les plus importants du développement logiciel des deux décennies précédentes. Il regrettait que les garanties commerciales, juridiques et de réputation n'aient pas suivi."
+    }
+  ],
+  "slug": "article-e589c350bfad5f4cdd4868fe",
+  "sources": [
+    {
+      "edition": "web-22b87eed761ece13 · 2026-12-28 · ba7f67753cea849d3bfec1e8c4f3dcd8180690649582f42ec40ddeb953e5caad",
+      "id": "source-a98a7a92f2ad5a613f3915bb",
+      "locator": "https://research.swtch.com/deps",
+      "policy": {
+        "attribution": "research!rsc: Our Software Dependency Problem · web-22b87eed761ece13 · 2026-12-28 · ba7f67753cea849d3bfec1e8c4f3dcd8180690649582f42ec40ddeb953e5caad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "research!rsc: Our Software Dependency Problem · web-22b87eed761ece13 · 2026-12-28 · ba7f67753cea849d3bfec1e8c4f3dcd8180690649582f42ec40ddeb953e5caad",
+      "url": ""
+    },
+    {
+      "edition": "web-1fb3f9485f33e86a · 2026-12-28 · d8d9790685d275eb7007ef14824dc8ef342ee76b46f8a6b44892e902832e1b0b",
+      "id": "source-b907faee908ba4ef132e2761",
+      "locator": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "policy": {
+        "attribution": "package-lock.json | npm Docs · web-1fb3f9485f33e86a · 2026-12-28 · d8d9790685d275eb7007ef14824dc8ef342ee76b46f8a6b44892e902832e1b0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "package-lock.json | npm Docs · web-1fb3f9485f33e86a · 2026-12-28 · d8d9790685d275eb7007ef14824dc8ef342ee76b46f8a6b44892e902832e1b0b",
+      "url": ""
+    },
+    {
+      "edition": "web-9cd2a20634f5ff50 · 2026-12-28 · de81aad514f5df4c9f4ab052a49e675cf9cb411a80c6c4de23bfba8028bdade6",
+      "id": "source-ab4c804f1c43c997a048f116",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2409.18884",
+      "policy": {
+        "attribution": "[2409.18884] An Overview and Catalogue of Dependency Challenges in Open Source Software Package Registries · web-9cd2a20634f5ff50 · 2026-12-28 · de81aad514f5df4c9f4ab052a49e675cf9cb411a80c6c4de23bfba8028bdade6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2409.18884] An Overview and Catalogue of Dependency Challenges in Open Source Software Package Registries · web-9cd2a20634f5ff50 · 2026-12-28 · de81aad514f5df4c9f4ab052a49e675cf9cb411a80c6c4de23bfba8028bdade6",
+      "url": ""
+    },
+    {
+      "edition": "web-05d120d5c062e7b6 · 2026-12-28 · 1cfceff56bef623ce1aa7cdc56b66eecfa96387eb27602541b49874f951150a0",
+      "id": "source-619fba6c2d03e5527caa12f0",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1710.04936",
+      "policy": {
+        "attribution": "[1710.04936] An Empirical Comparison of Dependency Network Evolution in Seven Software Packaging Ecosystems · web-05d120d5c062e7b6 · 2026-12-28 · 1cfceff56bef623ce1aa7cdc56b66eecfa96387eb27602541b49874f951150a0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1710.04936] An Empirical Comparison of Dependency Network Evolution in Seven Software Packaging Ecosystems · web-05d120d5c062e7b6 · 2026-12-28 · 1cfceff56bef623ce1aa7cdc56b66eecfa96387eb27602541b49874f951150a0",
+      "url": ""
+    },
+    {
+      "edition": "web-9b16e737cf389b21 · 2026-12-28 · 5fd06b794d8e08bb1c813459754d0123fb34db9febec9468784b86a029ba5394",
+      "id": "source-969ca3bfd661caabfecd2da1",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1709.04621",
+      "policy": {
+        "attribution": "[1709.04621] Do Developers Update Their Library Dependencies? · web-9b16e737cf389b21 · 2026-12-28 · 5fd06b794d8e08bb1c813459754d0123fb34db9febec9468784b86a029ba5394",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1709.04621] Do Developers Update Their Library Dependencies? · web-9b16e737cf389b21 · 2026-12-28 · 5fd06b794d8e08bb1c813459754d0123fb34db9febec9468784b86a029ba5394",
+      "url": ""
+    },
+    {
+      "edition": "web-976697019b9b7ad7 · 2026-12-28 · a65c877778d274e043dbc04b05e5e78d9dd46cb48487c7a884a18e6e2fe9fcdb",
+      "id": "source-8740392fc2faf62bdb8247ca",
+      "locator": "https://research.swtch.com/version-sat",
+      "policy": {
+        "attribution": "research!rsc: Version SAT · web-976697019b9b7ad7 · 2026-12-28 · a65c877778d274e043dbc04b05e5e78d9dd46cb48487c7a884a18e6e2fe9fcdb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "research!rsc: Version SAT · web-976697019b9b7ad7 · 2026-12-28 · a65c877778d274e043dbc04b05e5e78d9dd46cb48487c7a884a18e6e2fe9fcdb",
+      "url": ""
+    },
+    {
+      "edition": "web-aabc085a60c04cf0 · 2026-12-28 · 1d282f7eb59a4e4d0199f30431e333d43181149cac41f77a0b46ab7229089c25",
+      "id": "source-ade5de9a723286cbdeb032ab",
+      "locator": "https://semver.org/",
+      "policy": {
+        "attribution": "Semantic Versioning 2.0.0 | Semantic Versioning · web-aabc085a60c04cf0 · 2026-12-28 · 1d282f7eb59a4e4d0199f30431e333d43181149cac41f77a0b46ab7229089c25",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Semantic Versioning 2.0.0 | Semantic Versioning · web-aabc085a60c04cf0 · 2026-12-28 · 1d282f7eb59a4e4d0199f30431e333d43181149cac41f77a0b46ab7229089c25",
+      "url": ""
+    },
+    {
+      "edition": "web-192212b4169e177a · 2026-12-28 · a525e16304bde2c0e296d724e7e648f4a76fecd466a8045061a1ef698f422b8e",
+      "id": "source-3d52768d92e34ac60b7637ad",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2011.07851",
+      "policy": {
+        "attribution": "[2011.07851] Dependency Solving Is Still Hard, but We Are Getting Better at It · web-192212b4169e177a · 2026-12-28 · a525e16304bde2c0e296d724e7e648f4a76fecd466a8045061a1ef698f422b8e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2011.07851] Dependency Solving Is Still Hard, but We Are Getting Better at It · web-192212b4169e177a · 2026-12-28 · a525e16304bde2c0e296d724e7e648f4a76fecd466a8045061a1ef698f422b8e",
+      "url": ""
+    },
+    {
+      "edition": "web-e8c01b97b37a1b9b · 2026-12-28 · c8c7f13a9b419cb6a19a70a8103b869a04c19322174ba8456173af56c54949c3",
+      "id": "source-ae831e28184d88a678731118",
+      "locator": "https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm",
+      "policy": {
+        "attribution": "npm Blog Archive: kik, left-pad, and npm · web-e8c01b97b37a1b9b · 2026-12-28 · c8c7f13a9b419cb6a19a70a8103b869a04c19322174ba8456173af56c54949c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "npm Blog Archive: kik, left-pad, and npm · web-e8c01b97b37a1b9b · 2026-12-28 · c8c7f13a9b419cb6a19a70a8103b869a04c19322174ba8456173af56c54949c3",
+      "url": ""
+    }
+  ],
+  "title": "Gestion des dépendances",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Pratique du génie logiciel consistant à déclarer, installer, verrouiller et mettre à jour les bibliothèques externes dont un programme informatique a besoin.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/pratiques",
+  "alias": "gestion-des-dependances",
+  "filename": "article-e589c350bfad5f4cdd4868fe.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6cadf0144b704abb97d0df9a9e3357537fc9ab6b9ecaac40f2ced82836599e7c",
+    "layout.json": "e61f7655908ea784b08417fd5eb9e33a6a1b625caba64097176c7cf823ae368a",
+    "links.json": "a561d37fb6e1a0a9799d46165c0c3239a8350da1235bfe8e0b088107843d302c",
+    "record.json": "1dca7e956615b1523896425bceae8e0ee4ba1f6d0243bd1a3f835eab9a808c59"
+  }
+}
