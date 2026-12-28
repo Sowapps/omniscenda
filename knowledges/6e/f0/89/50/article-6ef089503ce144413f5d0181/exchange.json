@@ -3,8 +3,8 @@
   "meaning": "Style de pizza de la cuisine italienne, originaire de Rome, à pâte fine et croustillante, servie ronde ou cuite en plaque et vendue à la coupe.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "alimentation/nutrition",
+  "revision": 2,
+  "group": "alimentation/plats",
   "alias": "pizza-romaine",
   "filename": "article-6ef089503ce144413f5d0181.json",
   "order": [
@@ -14,9 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "ef162877b8e01ef93ba8b267e6d9ec526bfa8de4f342f464adb725c81913f346",
+    "history.json": "cdfc0564103401de057a3e6956624fc0af866a8542927c0cc43e321e539898d7",
     "layout.json": "1a1ca8b24166928e208b243107c7cfeea07b4a28b783d6281234c71ae5c51c19",
-    "links.json": "10acbcef20c4a03e16649e6065fc161bfca3efb703d457b741f7550e8cc10d04",
-    "record.json": "8baac0519bfc86ca0e949aa8043087faa246e0d25991eedb9017f8dfa87e7702"
+    "links.json": "8bbeeda6d15b1328d9c37fa96c7d55337d382ecdf9a30735bfa80dcc224f8930",
+    "record.json": "7d5b8c6663b78d04e7dbf35133cfea68e42d75bd8103947fe03c97497a7d850a",
+    "revisions/1/record.json": "8baac0519bfc86ca0e949aa8043087faa246e0d25991eedb9017f8dfa87e7702"
   }
 }
