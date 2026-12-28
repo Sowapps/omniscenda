@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Indicateur physiologique, en médecine, qui mesure le nombre de battements du cœur par unité de temps, généralement exprimé en battements par minute.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/indicateurs",
+  "alias": "frequence-cardiaque",
+  "filename": "article-a5a09675fab31bfcea292fe1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "469995ec5ca42aec2c4682380ba5178da19c6bb53ce9f18e8bb1e2e7ceb5d8ec",
+    "layout.json": "38ed3439bfd9c75ebceb542c6aea1d821ecfbe861e6898f0e0bcba099135a679",
+    "links.json": "8ef84fdaae4483697e4d25e0d1b5b139e3276600b425b3a8ad414beca0cf0181",
+    "record.json": "f85bb96c6b40f189c02abbf445ec425239ed8d0debe339bfff6a5a17949e7292"
+  }
+}
