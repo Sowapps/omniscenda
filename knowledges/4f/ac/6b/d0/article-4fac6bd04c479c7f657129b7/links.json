@@ -1,0 +1,65 @@
+{
+  "texts": {
+    "d4600ca711143b3eef768243077df1270732e559b165ecc6b15121717f872f7e": [
+      [
+        179,
+        189,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        408,
+        418,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        600,
+        606,
+        "article-d0d77bdbdcc2cc77352c1435"
+      ]
+    ],
+    "cc7a36cd1a42d735ad69e9e57efbb85dcf3daa58ecab939a3d1b17765a79cce2": [
+      [
+        1180,
+        1191,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "5a99b3b3f91086ad548be642dfc771918103adf5a9791eeef37530df7545f701": [
+      [
+        640,
+        646,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "44f7991d308c146c37d96f77d62fe6599a6a2e5c89b84f897a7273484c5e7966": [
+      [
+        423,
+        443,
+        "article-c6c90d65fabecc02d62bd252"
+      ]
+    ]
+  },
+  "refused": {
+    "82200351424fa12056e2acfd2b6f44f44b09d28d8e9da0d9bb46bc7f398bba54": [
+      [
+        774,
+        780,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        1375,
+        1381,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Soja",
+    "proper": false,
+    "forms": [
+      "Soja",
+      "Glycine max",
+      "soya"
+    ]
+  }
+}

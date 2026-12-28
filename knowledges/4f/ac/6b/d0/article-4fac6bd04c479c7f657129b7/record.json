@@ -1,0 +1,223 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4fac6bd04c479c7f657129b7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le soja (Glycine max) est une plante cultivée annuelle de la famille des légumineuses, originaire d'Asie orientale. Ses graines, qui se forment dans des gousses, sont riches en protéines et en huile. Elles servent à nourrir les animaux d'élevage et les humains, et fournissent une huile végétale. Comme la plupart des légumineuses, la plante peut tirer une partie de son azote de l'air grâce à des bactéries logées dans ses racines. Domestiqué en Asie il y a plusieurs millénaires, le soja est devenu une grande culture des Amériques. Son extension en Amazonie et dans le Cerrado, une savane brésilienne, a soulevé la question de la destruction de la végétation naturelle.",
+  "leadRefs": [
+    "source-58f12e10350019d88e9742d4",
+    "source-dd4d29f49f9242bd98b97f3b",
+    "source-e3067d482e3e8c7a21570e5c",
+    "source-6a5cc6a83496a1af8b28b857",
+    "source-893a33ad90c8b2750ad5d284"
+  ],
+  "policy": {
+    "attribution": "Soja",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "La plante et son cycle",
+      "refs": [
+        "source-58f12e10350019d88e9742d4"
+      ],
+      "text": "Après la levée, la jeune plante déploie une première paire de feuilles simples, puis des feuilles à trois folioles. Vient ensuite la phase reproductive : floraison, formation des gousses, remplissage des graines et maturité. Selon le guide de culture de l'université d'État de Caroline du Nord, un pied peut produire 600 gousses, mais 50 à 100 en moyenne donnent des graines, à raison d'environ trois par gousse.\n\nLe soja est une plante de jours courts : il ne fleurit que lorsque la durée du jour passe sous une valeur critique. Cette sensibilité explique qu'une variété ne convienne pas à toutes les latitudes. Les variétés sont donc classées en 13 grands groupes de maturité, du groupe 000, le plus précoce, au groupe 10, le plus tardif. En Amérique du Nord, les plus précoces ont été traditionnellement cultivées au nord et les plus tardives vers le sud. La température et l'humidité du sol modifient aussi le calendrier.\n\nOn distingue enfin deux ports. Chez les variétés dites déterminées, la tige principale cesse de croître quand la reproduction commence. Chez les variétés indéterminées, la floraison débute plusieurs semaines avant l'arrêt de la croissance."
+    },
+    {
+      "heading": "Une alliance avec des bactéries du sol",
+      "refs": [
+        "source-58f12e10350019d88e9742d4",
+        "source-645bc05a89f4dff28938a425"
+      ],
+      "text": "Des bactéries du sol, surtout Bradyrhizobium japonicum, pénètrent dans les racines et s'y multiplient. Elles provoquent la formation de petits renflements, les nodosités. La plante leur fournit des nutriments et de l'énergie. En échange, elles transforment l'azote de l'air en une forme que la plante peut utiliser.\n\nCet apport compte, car le soja est exigeant : un article publié en 2019 dans Scientific Reports rappelle qu'il doit absorber 80 kg d'azote par tonne de graines produite. D'après les travaux que cet article cite, la fixation biologique en fournit en moyenne 50 à 60 %, et jusqu'à 90 %. Le reste doit venir d'ailleurs, notamment du sol.\n\nLes agriculteurs peuvent apporter ces bactéries avec la semence ou dans le sol : c'est l'inoculation. Son intérêt dépend du terrain. Les essais de l'étude de 2019, menés dans 11 environnements de quatre États des États-Unis, n'ont montré aucun effet sur le rendement ni sur la composition des graines. Ces sols avaient déjà porté du soja et les plantes n'y subissaient pas de stress sévère. Les auteurs signalent des résultats positifs dans d'autres situations, par exemple au Brésil en conditions de sécheresse, de chaleur ou de sol acide."
+    },
+    {
+      "heading": "Une domestication encore discutée",
+      "refs": [
+        "source-e3067d482e3e8c7a21570e5c",
+        "source-6a5cc6a83496a1af8b28b857"
+      ],
+      "text": "L'origine asiatique du soja cultivé est admise, mais le nombre de foyers de domestication est débattu. Une synthèse de 2017 parue dans Theoretical and Applied Genetics retient une première domestication en Chine, suivie d'une diffusion vers le Japon et la Corée. Une étude archéologique publiée en 2011 dans PLoS ONE défend au contraire plusieurs domestications en Asie orientale.\n\nCette étude a comparé 949 graines carbonisées provenant de 22 sites. De petites graines sont associées à des sites humains dès 9000 à 8600 ans avant le présent dans le nord de la Chine, et dès 7000 ans avant le présent au Japon. Cette présence ancienne ne prouve pas à elle seule une culture. De grandes graines, que les auteurs attribuent à une sélection, apparaissent au Japon il y a environ 5000 ans et en Corée il y a environ 3000 ans. Les auteurs jugent que la domestication était également bien engagée en Chine à l'époque Shang, l'une des anciennes dynasties du pays.\n\nLa taille reste un indice imparfait : les longueurs des plus petites graines d'une variété domestique moderne recoupent celles de graines sauvages."
+    },
+    {
+      "heading": "L'essor américain",
+      "refs": [
+        "source-6a5cc6a83496a1af8b28b857"
+      ],
+      "text": "La synthèse de 2017 situe le début de la culture en 1765 en Amérique du Nord et en 1882 en Amérique du Sud. Aux États-Unis, le soja a d'abord servi surtout de fourrage et, dans une certaine mesure, d'engrais vert, c'est-à-dire de plante cultivée pour enrichir le sol. La production de graines s'y est développée à partir des années 1940, avec la demande d'huile et de lubrifiants. Dans les années 1950 et 1960, la hausse de la consommation de viande a accru le besoin de tourteau, la matière riche en protéines qui reste après l'extraction de l'huile.\n\nLa production a ensuite grandi rapidement au Brésil et en Argentine. D'après des données de 2014 reprises par cette synthèse, les États-Unis assuraient 34 % de la production mondiale, soit 108 millions de tonnes, le Brésil 30 % et l'Argentine 18 %. La production brésilienne se rapprochait alors de celle des États-Unis. Ces chiffres sont anciens et ne permettent pas de connaître le classement actuel des pays producteurs."
+    },
+    {
+      "heading": "Usages et sélection des variétés",
+      "refs": [
+        "source-dd4d29f49f9242bd98b97f3b",
+        "source-6a5cc6a83496a1af8b28b857",
+        "source-dc483d1429005171cfa4d3fd"
+      ],
+      "text": "Le soja est à la fois une source de protéines et d'huile. Une synthèse publiée en 2022 dans l'International Journal of Molecular Sciences le présente comme la première source de protéines végétales consommées dans le monde et la deuxième culture pour l'huile végétale. Une grande partie de ces protéines passe par l'alimentation du bétail et des volailles, sous forme de tourteau. L'alimentation humaine directe comprend notamment le tofu et la boisson au soja.\n\nAméliorer la graine demande des compromis. Sa teneur en protéines tend à baisser quand sa teneur en huile ou le rendement augmentent. Elle dépend de nombreux gènes, mais aussi du milieu de culture. L'adaptation à la durée du jour est un autre objectif : sous les jours courts des basses latitudes, des variétés venues d'ailleurs mûrissent trop tôt et produisent peu. Des formes de gènes qui retardent la floraison aident à étendre la culture sous les tropiques.\n\nLe premier génome de référence du soja, publié en 2010, facilite la recherche de ces gènes. La tâche reste complexe, car le génome a été dupliqué au moins deux fois au cours des 60 derniers millions d'années : de nombreux gènes y existent en deux ou quatre exemplaires."
+    },
+    {
+      "heading": "Le soja et la végétation naturelle au Brésil",
+      "refs": [
+        "source-893a33ad90c8b2750ad5d284",
+        "source-dc483d1429005171cfa4d3fd",
+        "source-2b9ff6e604f133a3e9a54e14"
+      ],
+      "text": "En juillet 2006, des producteurs et des négociants ont signé un moratoire, un engagement visant à écarter le soja cultivé sur des terres amazoniennes nouvellement déboisées. Selon la NASA, environ 30 % de l'expansion du soja en Amazonie se faisait alors aux dépens de la forêt, contre environ 1 % en 2013. La surface cultivée a pourtant augmenté de 1,3 million d'hectares pendant cette période, sur des pâturages ou des terres déjà défrichées.\n\nLe Cerrado voisin n'était pas couvert par cet accord. Pendant la même période, 11 à 23 % des nouvelles terres ouvertes chaque année au soja y ont remplacé une végétation naturelle, et environ 40 % dans sa partie appelée Mapitoba.\n\nL'effet propre du moratoire est discuté. Une étude parue en 2020 dans Nature Food, rapportée par le média Mongabay, estime que la déforestation entre 2006 et 2016 a été inférieure de 35 % à ce qu'elle aurait été sans lui, soit environ 18 000 kilomètres carrés préservés. Il s'agit d'un modèle, et un critique cité dans le même article, Nepstad, juge que l'on ne sait pas encore si l'effet a été positif ou négatif. Un déplacement des défrichements vers le Cerrado est aussi évoqué : les auteurs de l'étude le trouvent moins marqué que ne l'affirment les critiques. Les chiffres cités s'arrêtent en 2013 pour la NASA et en 2016 pour l'étude de Nature Food.\n\nL'accord a depuis été remis en cause. Fin décembre 2025, l'Abiove, association brésilienne des industries d'huiles végétales qui représente de grands négociants en soja, a annoncé qu'elle se retirait du moratoire, selon un article de Mongabay paru le mois suivant. Une loi de l'État du Mato Grosso, premier producteur de soja du Brésil, était sur le point de supprimer les avantages fiscaux des entreprises signataires. L'article précisait que l'on ne savait pas encore si toutes les entreprises quitteraient définitivement l'accord."
+    },
+    {
+      "heading": "Isoflavones et santé",
+      "refs": [
+        "source-0e02b298ea0f2e23509bacc1"
+      ],
+      "text": "Le soja contient des isoflavones, des composés dont les effets sur l'organisme font l'objet de recherches. Le NCCIH, l'organisme public des États-Unis chargé des approches de santé complémentaires, répertorie plusieurs synthèses d'essais cliniques publiées de 2021 à 2024. Elles portent notamment sur les symptômes de la ménopause, la perte osseuse et les graisses du sang après la ménopause, ainsi que sur la pression artérielle. L'existence de ces synthèses montre quels effets ont été étudiés, mais elle ne permet pas de dire s'ils sont avérés, ni quelle quantité d'isoflavones serait sans risque. L'allergie au soja est une question distincte, que ces synthèses n'ont pas pour objet."
+    }
+  ],
+  "slug": "article-4fac6bd04c479c7f657129b7",
+  "sources": [
+    {
+      "edition": "web-61bac4348796216e · 2026-12-28 · 1b4b033d2ec46e5d78b212533677bae306d2fa0d48555a23f28e140f0d6b5921",
+      "id": "source-58f12e10350019d88e9742d4",
+      "locator": "https://content.ces.ncsu.edu/north-carolina-soybean-production-guide/the-soybean-plant",
+      "policy": {
+        "attribution": "1. The Soybean Plant | NC State Extension Publications · web-61bac4348796216e · 2026-12-28 · 1b4b033d2ec46e5d78b212533677bae306d2fa0d48555a23f28e140f0d6b5921",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1. The Soybean Plant | NC State Extension Publications · web-61bac4348796216e · 2026-12-28 · 1b4b033d2ec46e5d78b212533677bae306d2fa0d48555a23f28e140f0d6b5921",
+      "url": ""
+    },
+    {
+      "edition": "PMC9099442 · 2026-12-28 · 4ff61722e075e035f73c833411d9e42ef380b100430492b60726134e9efa6465",
+      "id": "source-dd4d29f49f9242bd98b97f3b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9099442.1/PMC9099442.1.xml",
+      "policy": {
+        "attribution": "Multi-Omics Techniques for Soybean Molecular Breeding · PMC9099442 · 2026-12-28 · 4ff61722e075e035f73c833411d9e42ef380b100430492b60726134e9efa6465",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Multi-Omics Techniques for Soybean Molecular Breeding · PMC9099442 · 2026-12-28 · 4ff61722e075e035f73c833411d9e42ef380b100430492b60726134e9efa6465",
+      "url": ""
+    },
+    {
+      "edition": "PMC3208558 · 2026-12-28 · 0e6007719ae2b5f6e25c66c9731008afc42d894e1b26529696c6fc33d7e2755d",
+      "id": "source-e3067d482e3e8c7a21570e5c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3208558.1/PMC3208558.1.xml",
+      "policy": {
+        "attribution": "Archaeological Soybean (Glycine max) in East Asia: Does Size Matter? · PMC3208558 · 2026-12-28 · 0e6007719ae2b5f6e25c66c9731008afc42d894e1b26529696c6fc33d7e2755d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Archaeological Soybean (Glycine max) in East Asia: Does Size Matter? · PMC3208558 · 2026-12-28 · 0e6007719ae2b5f6e25c66c9731008afc42d894e1b26529696c6fc33d7e2755d",
+      "url": ""
+    },
+    {
+      "edition": "PMC5606949 · 2026-12-28 · eea876a580f22371c678f2bd939f0e4b72bfd20d0f75a7c5c47928f38e1aaefb",
+      "id": "source-6a5cc6a83496a1af8b28b857",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5606949.1/PMC5606949.1.xml",
+      "policy": {
+        "attribution": "Molecular mapping and genomics of soybean seed protein: a review and perspective for the future · PMC5606949 · 2026-12-28 · eea876a580f22371c678f2bd939f0e4b72bfd20d0f75a7c5c47928f38e1aaefb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Molecular mapping and genomics of soybean seed protein: a review and perspective for the future · PMC5606949 · 2026-12-28 · eea876a580f22371c678f2bd939f0e4b72bfd20d0f75a7c5c47928f38e1aaefb",
+      "url": ""
+    },
+    {
+      "edition": "web-f8deb46877acfbc1 · 2026-12-28 · 880a966bd902667f580ee3b1f6e6b9cbbaf54c230c034e4585e2b0d5333a125e",
+      "id": "source-893a33ad90c8b2750ad5d284",
+      "locator": "https://science.nasa.gov/earth/earth-observatory/soybeans-in-the-brazilian-cerrado-85364/",
+      "policy": {
+        "attribution": "Soybeans in the Brazilian Cerrado - NASA Science · web-f8deb46877acfbc1 · 2026-12-28 · 880a966bd902667f580ee3b1f6e6b9cbbaf54c230c034e4585e2b0d5333a125e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Soybeans in the Brazilian Cerrado - NASA Science · web-f8deb46877acfbc1 · 2026-12-28 · 880a966bd902667f580ee3b1f6e6b9cbbaf54c230c034e4585e2b0d5333a125e",
+      "url": ""
+    },
+    {
+      "edition": "PMC6934618 · 2026-12-28 · cb3556bbc2bf972d5d435b212f0a722358df54520af1eac5cac715f037b52d7e",
+      "id": "source-645bc05a89f4dff28938a425",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6934618.1/PMC6934618.1.xml",
+      "policy": {
+        "attribution": "Soybean yield, biological N2 fixation and seed composition responses to additional inoculation in the United States · PMC6934618 · 2026-12-28 · cb3556bbc2bf972d5d435b212f0a722358df54520af1eac5cac715f037b52d7e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Soybean yield, biological N2 fixation and seed composition responses to additional inoculation in the United States · PMC6934618 · 2026-12-28 · cb3556bbc2bf972d5d435b212f0a722358df54520af1eac5cac715f037b52d7e",
+      "url": ""
+    },
+    {
+      "edition": "web-951f18620f4c39f8 · 2026-12-28 · 28b4ae283c5b17a068802ea7f7eb91a1d31ba2bc402a78c08fda9a141a133407",
+      "id": "source-dc483d1429005171cfa4d3fd",
+      "locator": "https://news.mongabay.com/2020/12/soy-moratorium-averted-new-jersey-size-loss-of-amazon-rainforest-study/",
+      "policy": {
+        "attribution": "Soy moratorium averted New Jersey-size loss of Amazon rainforest: Study · web-951f18620f4c39f8 · 2026-12-28 · 28b4ae283c5b17a068802ea7f7eb91a1d31ba2bc402a78c08fda9a141a133407",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Soy moratorium averted New Jersey-size loss of Amazon rainforest: Study · web-951f18620f4c39f8 · 2026-12-28 · 28b4ae283c5b17a068802ea7f7eb91a1d31ba2bc402a78c08fda9a141a133407",
+      "url": ""
+    },
+    {
+      "edition": "web-63106dbc08af1cb4 · 2026-12-28 · 5b2af4a42244f4b08c3475fa4e8632527a95c2f58196c4d05a37ef499d4d48fe",
+      "id": "source-2b9ff6e604f133a3e9a54e14",
+      "locator": "https://news.mongabay.com/short-article/2026/01/soy-giants-drop-amazon-no-deforestation-pledge-as-subsidies-come-under-threat/",
+      "policy": {
+        "attribution": "Soy giants drop Amazon no-deforestation pledge as subsidies come under threat · web-63106dbc08af1cb4 · 2026-12-28 · 5b2af4a42244f4b08c3475fa4e8632527a95c2f58196c4d05a37ef499d4d48fe",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Soy giants drop Amazon no-deforestation pledge as subsidies come under threat · web-63106dbc08af1cb4 · 2026-12-28 · 5b2af4a42244f4b08c3475fa4e8632527a95c2f58196c4d05a37ef499d4d48fe",
+      "url": ""
+    },
+    {
+      "edition": "web-a10261eec4bd858a · 2026-12-28 · 77d59b4c449da1e18a0a43a7568872e8d6072b3da0b9acde0dec56708440dcd0",
+      "id": "source-0e02b298ea0f2e23509bacc1",
+      "locator": "https://www.nccih.nih.gov/health/soy",
+      "policy": {
+        "attribution": "Soy: Usefulness and Safety | NCCIH · web-a10261eec4bd858a · 2026-12-28 · 77d59b4c449da1e18a0a43a7568872e8d6072b3da0b9acde0dec56708440dcd0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Soy: Usefulness and Safety | NCCIH · web-a10261eec4bd858a · 2026-12-28 · 77d59b4c449da1e18a0a43a7568872e8d6072b3da0b9acde0dec56708440dcd0",
+      "url": ""
+    }
+  ],
+  "title": "Soja",
+  "type": "Article"
+}

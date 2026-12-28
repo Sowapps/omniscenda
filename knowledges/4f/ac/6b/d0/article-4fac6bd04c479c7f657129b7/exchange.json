@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Le soja est une plante cultivée annuelle de la famille des légumineuses, originaire d'Asie orientale, dont les graines sont riches en protéines et en huile.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plantes-cultivees",
+  "alias": "soja",
+  "filename": "article-4fac6bd04c479c7f657129b7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6bef33d25998d57377283615ef9b6b4fca14a414a53ca680a704af331da9eea5",
+    "layout.json": "2990a33046c20884162cfa2983d45deed18634b9011f6c6a7dd03678226dc2f9",
+    "links.json": "22f7ba010e4b9da742d3b0e1f4a877323e2d4520162d4e0c5c79078206add8b9",
+    "record.json": "37973f8cd8c41b603f61da99ff82119925a856a21bd8cb6487d2976b6531567a"
+  }
+}
