@@ -84,7 +84,7 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
     placed, moved = dict(placed), []
 
     def done(base, row):
-        """This very move, whose receipt was lost: the next edition, in the chosen place, with the words that were read."""
+        """This very move: the next edition, in the chosen place, with the words that were read."""
         article, former = base.entry["article"], (base.entry["versions"] or [{}])[-1]
         return base.meta["group"] == row["to"] and former.get("revision") == row.get("revision") and all(article[name] == former.get(name) for name in ("title", "lead", "sections", "sources"))
 
@@ -94,15 +94,19 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
         for key, row in list(placed.items()):
             if isinstance(row, dict):
                 base = Catalogue(exchange.current(), exchange.origin).dossiers(only=key).get(key)
-                if base and not base.withdrawn and base.revision != row.get("revision") and not done(base, row):
-                    del placed[key]
-                    save(placed)
-                    fallen += 1
-                    continue
-                if base and not base.withdrawn and base.meta["group"] != row["to"]:
-                    move(exchange, key, base.revision, base.title, row["to"])
-                    moved.append(base.title)
-                    say(f"{base.title} goes to {named(row['to'])['topic_fr']}")
+                if base and not base.withdrawn:
+                    begun = base.revision == row.get("revision")
+                    if begun:
+                        base = move(exchange, key, base.revision, base.title, row["to"])
+                    # The result decides, whatever came before the move or during it.
+                    if not done(base, row):
+                        del placed[key]
+                        save(placed)
+                        fallen += 1
+                        continue
+                    if begun:
+                        moved.append(base.title)
+                        say(f"{base.title} goes to {named(row['to'])['topic_fr']}")
                 placed[key] = row["since"]
                 save(placed)
         return fallen

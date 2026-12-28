@@ -1055,6 +1055,11 @@ class Titles(unittest.TestCase):
         with patch.dict(read[keys[0]].entry["article"], lead="Un autre texte."), patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: read[only]} if only else read):
             knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), decided, rows, silent, 9, lambda text: None, whole="")
         self.assertEqual(counted, [1])
+        # The same when it comes at the very moment of the move, which then finds the place already taken.
+        other = unittest.mock.Mock(title=read[keys[0]].title, meta=read[keys[0]].meta, entry=dict(read[keys[0]].entry, article=dict(read[keys[0]].entry["article"], lead="Un autre texte.")))
+        with patch.object(knowledge_subjects, "move", return_value=other), patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: dossiers[only]} if only else dossiers):
+            during = knowledge_subjects.sort(trade, catalogue, {}, rows, invoke, 1, lambda text: None, whole="")
+        self.assertEqual((during["moved"], during["left"]), ([], len(keys) - min(len(keys), v1_subjects.BATCH) + 1))
         # Only the added topic takes a text. Its words, translated title, address and earlier editions stay.
         self.assertEqual((found["moved"], found["left"], set(saved[-1])), ([dossiers[keys[0]].title], 0, set(keys)))
         self.assertEqual({key for key in dossiers if read[key].meta["group"] != dossiers[key].meta["group"]}, {keys[0]})
