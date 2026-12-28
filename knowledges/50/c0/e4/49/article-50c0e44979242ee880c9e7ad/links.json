@@ -1,0 +1,43 @@
+{
+  "texts": {
+    "cd73d1e748c0bcd1dc45e61faa7da5578dd86364f66a44c30fded72ae2773146": [
+      [
+        123,
+        130,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        824,
+        835,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        983,
+        1002,
+        "article-522d5ec7c850c110a17f381a"
+      ],
+      [
+        1192,
+        1214,
+        "article-af7f3c7848b0daa2043ce5a5"
+      ]
+    ],
+    "47c6b1529ba2c4f1a12e60be288c0016b49344e0673b1ddd457b5f9fdc6dc3fd": [
+      [
+        95,
+        103,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Graphe (mathématiques)",
+    "proper": false,
+    "forms": [
+      "Graphe",
+      "graphe",
+      "graphes"
+    ]
+  }
+}
