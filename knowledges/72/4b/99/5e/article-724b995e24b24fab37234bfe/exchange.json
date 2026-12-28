@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Un flux RSS est un fichier XML de syndication de contenu, utilisé sur le Web pour signaler automatiquement les nouveautés d'un site aux abonnés.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/interfaces",
+  "alias": "flux-rss",
+  "filename": "article-724b995e24b24fab37234bfe.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f87635830ffd113965aa29265c03986c1194d3634d7972f90bec6000d1542ddc",
+    "layout.json": "0c0bbcd908f1c6bc9d6fd38eb11c64d7270c6eede8cbcf1cbfb9b03438f6883d",
+    "links.json": "c49e46a29de6a4592fdb7139ce9c125c6f5f27b6a58aad0afba13065414db98c",
+    "record.json": "edfce8c2b4a674ad51f04e3460f27a83310f3ed1750db54f955e592e10a9d052"
+  }
+}
