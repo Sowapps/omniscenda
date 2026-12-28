@@ -1,9 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "0ab41489043085dbc3c55d6063e75ba69ff692854c7981991812d69edb5d9782": [
+      [
+        63,
+        89,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "678456366c0250937e66aea6ce52ddd25273de4f4b9c4329fb805f8d7ea2a24f": [
+      [
+        1235,
+        1242,
+        "article-4e1bc33133ca5d9a87080715"
+      ]
+    ]
+  },
+  "refused": {
+    "0ab41489043085dbc3c55d6063e75ba69ff692854c7981991812d69edb5d9782": [
+      [
+        130,
+        137,
+        "article-85b0e558b8e9210818e1ccbd"
+      ]
+    ],
+    "fb5bf32a94cf63075abe6a74fc044f0b8e04341421ea7ec28d685f29cce7e758": [
+      [
+        373,
+        380,
+        "article-85b0e558b8e9210818e1ccbd"
+      ]
+    ],
+    "86c62780222b95d13ee24b043ced840b83d0902b1ab6a2cf2ad4d517e3d2bd16": [
+      [
+        546,
+        554,
+        "article-33c8958f32a75d4af33bef11"
+      ]
+    ]
+  },
   "names": {
     "title": "Clermont-l'Hérault",
+    "proper": true,
     "forms": [
+      "Clermont-l'Hérault",
       "Clermont-l’Hérault",
       "Clermont l'Hérault"
     ]
