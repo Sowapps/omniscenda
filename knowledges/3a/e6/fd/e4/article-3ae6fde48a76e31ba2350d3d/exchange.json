@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Phase de test logiciel, en informatique, qui vérifie le bon fonctionnement de plusieurs modules ou composants une fois assemblés.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/pratiques",
+  "alias": "test-d-integration",
+  "filename": "article-3ae6fde48a76e31ba2350d3d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c5484cfeed73e7217e0ec1ba3eca1b1e3e67f32812ea944b1db365a858725def",
+    "layout.json": "6958e3a8c29fbb21350cb9313d2e0c00a3a4d9accef6c9f5b9c4d71e81f326c2",
+    "links.json": "819b7f20ddef4ff325275ffdb776a8e12b35e2b811b951163fefb3eeadce299b",
+    "record.json": "7dacfd81bbd7c007d53228b6610be9aed3d60cd4e999253581fbf7daf7565297"
+  }
+}
