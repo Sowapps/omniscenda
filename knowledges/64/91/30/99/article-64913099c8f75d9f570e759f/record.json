@@ -1,0 +1,197 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-64913099c8f75d9f570e759f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le déploiement continu est une pratique de développement logiciel dans laquelle chaque modification du code qui réussit une série de tests automatisés est mise en production automatiquement, c'est-à-dire installée sur le système utilisé par le public, sans qu'une personne ait à en donner l'ordre. Il prolonge l'intégration continue, qui assemble et teste le code au fur et à mesure de son écriture, et se distingue de la livraison continue, où le logiciel est toujours prêt à être publié mais où le moment de la publication reste un choix. Les entreprises qui l'appliquent peuvent mettre en production de nombreuses petites modifications chaque jour. La pratique repose sur des tests fiables, une surveillance du système et des moyens d'arrêter ou d'annuler une mise en production défectueuse.",
+  "leadRefs": [
+    "source-dbdc9beec160425825bf2047",
+    "source-33d2d299ce8a745d6a03552b",
+    "source-556ce120d56f303cb0965fee",
+    "source-bd2eaa224b74b0ca60f81149",
+    "source-379463dd8cccadeb8e47f66a"
+  ],
+  "policy": {
+    "attribution": "Déploiement continu",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une notion à distinguer de ses voisines",
+      "refs": [
+        "source-dbdc9beec160425825bf2047",
+        "source-33d2d299ce8a745d6a03552b"
+      ],
+      "text": "Trois expressions proches désignent des degrés d'automatisation différents. L'intégration continue consiste généralement à réunir, assembler et tester le code dans l'environnement de développement. La livraison continue y ajoute les étapes finales nécessaires à la mise en production : le logiciel est gardé dans un état tel qu'il pourrait être publié à tout moment. Le déploiement continu franchit le dernier pas, puisque chaque modification qui traverse la chaîne avec succès part effectivement en production.\n\nLa différence entre les deux dernières pratiques tient donc à une décision. En livraison continue, l'entreprise peut publier souvent, mais elle peut aussi préférer un rythme plus lent. L'informaticien Martin Fowler, dans une page mise à jour en 2014, précise qu'il faut pratiquer la livraison continue pour faire du déploiement continu. L'inverse n'est pas vrai, selon Jez Humble, coauteur avec Dave Farley d'un livre sur la livraison continue.\n\nHumble signale aussi une ambiguïté du mot « déploiement ». On peut installer sans cesse un logiciel dans un environnement d'essai sans que le public y ait accès. Ce qui caractérise le déploiement continu, c'est l'envoi en production ; à ses yeux, « publication continue » aurait peut-être été un nom plus exact. Sa définition est un peu plus souple que la définition stricte, car elle admet, en option, un bref contrôle de qualité après les tests automatisés."
+    },
+    {
+      "heading": "Le parcours d'une modification",
+      "refs": [
+        "source-dbdc9beec160425825bf2047",
+        "source-379463dd8cccadeb8e47f66a",
+        "source-bd2eaa224b74b0ca60f81149"
+      ],
+      "text": "Le trajet du code entre le poste du développeur et le public est appelé chaîne ou « pipeline » de déploiement. Le logiciel y est d'abord assemblé, puis soumis à des tests automatiques. Il peut ensuite passer dans des environnements de plus en plus proches de la production, afin de vérifier qu'il y fonctionnera.\n\nL'entreprise IMVU offre un exemple ancien et documenté. Selon un article du site InfoQ paru lors des premiers débats sur la pratique, elle répartissait ses tests sur un groupe de machines pour que l'ensemble s'exécute en moins de 10 minutes. Le déploiement commençait une fois tous les tests réussis. La rapidité compte, car chaque modification doit franchir cette étape ; la fiabilité aussi, puisque aucun responsable ne donne ensuite de feu vert.\n\nLe contrôle ne s'arrête pas à la mise en production. IMVU avait mis en place une surveillance en temps réel et un dispositif surnommé « système immunitaire », capable de repérer un déploiement problématique et de revenir automatiquement en arrière. L'automatisation ne concerne donc pas seulement l'envoi du code : elle peut aussi en assurer le retrait."
+    },
+    {
+      "heading": "Limiter les effets d'une erreur",
+      "refs": [
+        "source-f6f5325fb640b8e64d09fefa",
+        "source-bd2eaa224b74b0ca60f81149"
+      ],
+      "text": "Des tests réussis ne garantissent pas l'absence de défaut. Une nouvelle version peut donc être exposée d'abord à une petite partie du trafic ou des utilisateurs. Cette technique est appelée déploiement « canari ». Le manuel d'ingénierie de la fiabilité publié par Google la définit comme un déploiement partiel et limité dans le temps, suivi d'une évaluation : on compare la partie modifiée au reste du service avant de décider de poursuivre.\n\nCe manuel en donne un exemple théorique. Si une version défectueuse fait échouer 20 % des requêtes et qu'elle ne reçoit que 5 % du trafic, le taux d'erreur global est de 1 %. Tout déployer d'un coup exposerait l'ensemble du trafic au défaut. La méthode a ses contraintes : plus les mises en production sont fréquentes, plus la période d'observation doit être courte, et des critères mal choisis peuvent conduire à de fausses alertes ou laisser passer une mauvaise version.\n\nUne autre solution, dite « bleu-vert », consiste à entretenir deux exemplaires du système. L'un sert le public pendant que l'autre reçoit la nouvelle version, puis le trafic bascule. Le retour en arrière est simple, mais il faut deux fois plus de ressources que pour un déploiement classique. Ces deux techniques ne sont pas propres au déploiement continu : le canari peut aussi servir à des équipes qui publient une fois par semaine."
+    },
+    {
+      "heading": "Des débuts accueillis avec scepticisme",
+      "refs": [
+        "source-33d2d299ce8a745d6a03552b",
+        "source-379463dd8cccadeb8e47f66a",
+        "source-bd2eaa224b74b0ca60f81149",
+        "source-556ce120d56f303cb0965fee"
+      ],
+      "text": "La pratique a été décrite publiquement par Timothy Fitz, qui a exposé la façon de faire d'IMVU. Son billet a précédé de plus d'un an le livre de Humble et Farley sur la livraison continue. Le site InfoQ, qui en rendait compte peu après sa parution, donc avant celle du livre, résumait ainsi son argument : plus une erreur est découverte tard, plus elle coûte cher à corriger ; mieux vaut donc la voir apparaître vite. Selon cet article d'InfoQ, IMVU comptait 60 salariés et 30 millions d'utilisateurs inscrits au moment de ces premiers débats.\n\nLes réactions rapportées par InfoQ étaient en bonne partie incrédules. Un commentateur jugeait que la méthode convenait peut-être à un développeur seul, mais qu'elle provoquerait de fréquentes pannes dans un système complexe modifié par plusieurs personnes. L'article mentionnait aussi un examen mené par Michael Bolton et James Bach, d'après lequel le système d'IMVU n'était pas parfait ; il ajoutait, en citant Elisabeth Hendrickson, que la perfection n'en était probablement pas le but. James Birchler, qui a dirigé des équipes techniques chez IMVU, rapporte pour sa part qu'en 2010 l'entreprise mettait du code en production plus de 50 fois par jour, à une époque où la pratique passait encore pour radicale.\n\nEn 2016, une étude présentée à une conférence internationale de génie logiciel citait parmi les adeptes Amazon, Etsy, Facebook, Flickr, Google et Netflix. Il s'agit d'entreprises d'Internet très connues : cette liste ne renseigne pas sur la diffusion de la pratique dans l'ensemble du secteur informatique."
+    },
+    {
+      "heading": "Facebook, un cas à très grande échelle",
+      "refs": [
+        "source-4c1a1240135c3c5a950f8fe8"
+      ],
+      "text": "Un article publié en 2017 par les ingénieurs de Facebook montre comment le principe s'adapte à un très grand nombre de modifications. Le site était auparavant mis à jour trois fois par jour, à partir de changements sélectionnés, et une version plus complète partait chaque semaine. En 2016, plus de 1 000 modifications arrivaient chaque jour dans la branche principale, c'est-à-dire la version commune du code. L'effort manuel de coordination n'était plus tenable.\n\nL'entreprise a engagé la transition en avril 2016 et l'a achevée en avril 2017 pour tous ses serveurs web de production. Les modifications ayant réussi les tests étaient d'abord proposées aux employés, puis à 2 % de la production, enfin à 100 %. Des alertes et un bouton d'arrêt d'urgence permettaient d'interrompre l'opération.\n\nFacebook qualifiait ce système de « quasi continu ». Un système réellement continu enverrait chaque changement séparément, peu après son intégration ; le sien regroupait des dizaines à des centaines de modifications toutes les quelques heures. Le cas montre aussi une limite technique : l'entreprise maîtrisait toute son infrastructure web, mais les outils disponibles pour les applications mobiles rendaient les mises à jour rapides plus difficiles. En 2017, celles-ci n'étaient publiées qu'une fois par semaine."
+    },
+    {
+      "heading": "Bénéfices avancés et degré de preuve",
+      "refs": [
+        "source-4c1a1240135c3c5a950f8fe8",
+        "source-556ce120d56f303cb0965fee"
+      ],
+      "text": "Le premier avantage mis en avant est la rapidité du retour d'information. Dans leur article de 2017, les ingénieurs de Facebook expliquent qu'un développeur qui attend des jours ou des semaines pour voir le comportement de son code est peut-être déjà passé à autre chose. Des envois rapprochés lui apprennent plus tôt ce qui ne marche pas. Ils réduisent aussi le besoin de correctifs d'urgence, puisque la prochaine mise en production n'est jamais loin.\n\nL'étude de 2016 porte sur deux entreprises très différentes, Facebook et OANDA. Ses auteurs concluent, d'après le résumé, que le déploiement continu ne nuit ni à la productivité des développeurs ni à la qualité du logiciel, même quand les équipes et le code grossissent fortement. Ils affirment qu'il est possible de multiplier par 20 la taille d'une équipe d'ingénieurs et par 50 le volume de code sans effet négatif sur ces deux points. Le résumé ne précise pas si cette croissance a été observée dans l'une des deux entreprises ou dans les deux. Les auteurs estiment aussi, d'après leur expérience, que le soutien de la direction est nécessaire et que les développeurs, s'ils ont le choix, préfèrent déployer plus vite.\n\nCes résultats ont une portée limitée. Ils concernent deux entreprises seulement, et ne pas constater de dégradation n'équivaut pas à démontrer une amélioration. L'étude s'appuie en outre, pour une part, sur l'expérience de ses auteurs et sur des observations tirées de la pratique du déploiement continu ; son résumé ne la présente pas comme une évaluation extérieure. Les avantages décrits par Facebook en 2017 sont également le jugement d'une entreprise sur son propre système. On ne peut en déduire que toute organisation obtiendrait les mêmes effets."
+    },
+    {
+      "heading": "Limites de la pratique et place du contrôle humain",
+      "refs": [
+        "source-33d2d299ce8a745d6a03552b",
+        "source-bd2eaa224b74b0ca60f81149",
+        "source-dbdc9beec160425825bf2047"
+      ],
+      "text": "Publier chaque version valide n'est pas toujours souhaitable. Jez Humble cite les produits embarqués, ces logiciels intégrés à un appareil : lorsqu'un changement de programme dépend d'un changement de matériel, l'envoi immédiat est en général impossible. Pour les logiciels vendus prêts à l'emploi, des raisons commerciales et d'assistance poussent à ne maintenir que quelques versions publiées à la fois. Il insiste sur le fait que le choix de ne pas tout publier doit répondre à des raisons liées à l'activité de l'entreprise.\n\nL'automatisation ne supprime pas non plus le travail humain. Chez IMVU, d'après le récit de l'entreprise, les ingénieurs chargés de la qualité consacraient au moins la moitié de leur temps à des essais manuels, car certains usages sont trop complexes pour être testés automatiquement. Ces essais portaient autant que possible sur les fonctionnalités en cours d'élaboration, si bien que celles-ci avaient en général déjà été essayées lorsqu'elles étaient jugées prêtes pour le contrôle de qualité ; ils ne constituaient pas une autorisation à donner pour chaque envoi de code. L'entreprise reconnaissait que sa vitesse lui faisait parfois introduire de nouveaux défauts en production.\n\nLe déploiement continu déplace donc le contrôle plus qu'il ne l'abolit : au lieu d'une validation humaine avant chaque publication, il s'appuie sur la qualité des tests, sur l'observation du système en service et sur la capacité de réagir vite."
+    }
+  ],
+  "slug": "article-64913099c8f75d9f570e759f",
+  "sources": [
+    {
+      "edition": "web-d37c629fc320d94e · 2026-12-28 · a1291f2ed6ace9081091dea9d4f76398845c3f9678119546d41dae35fcc3475d",
+      "id": "source-dbdc9beec160425825bf2047",
+      "locator": "https://martinfowler.com/bliki/ContinuousDelivery.html",
+      "policy": {
+        "attribution": "Continuous Delivery · web-d37c629fc320d94e · 2026-12-28 · a1291f2ed6ace9081091dea9d4f76398845c3f9678119546d41dae35fcc3475d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Continuous Delivery · web-d37c629fc320d94e · 2026-12-28 · a1291f2ed6ace9081091dea9d4f76398845c3f9678119546d41dae35fcc3475d",
+      "url": ""
+    },
+    {
+      "edition": "web-fb47c340ce326ab2 · 2026-12-28 · 473b20083fef02e2161d21868270b1bef914fcc62b7f1e74c6a76ca65e94e860",
+      "id": "source-33d2d299ce8a745d6a03552b",
+      "locator": "https://continuousdelivery.com/2010/08/continuous-delivery-vs-continuous-deployment/",
+      "policy": {
+        "attribution": "Continuous Delivery vs Continuous Deployment - Continuous Delivery · web-fb47c340ce326ab2 · 2026-12-28 · 473b20083fef02e2161d21868270b1bef914fcc62b7f1e74c6a76ca65e94e860",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Continuous Delivery vs Continuous Deployment - Continuous Delivery · web-fb47c340ce326ab2 · 2026-12-28 · 473b20083fef02e2161d21868270b1bef914fcc62b7f1e74c6a76ca65e94e860",
+      "url": ""
+    },
+    {
+      "edition": "web-873e90a36010d85b · 2026-12-28 · 32ab8ec5d60379fef28307f45c17bb5975bbe8fefb3deece0429fbb5b814bf90",
+      "id": "source-556ce120d56f303cb0965fee",
+      "locator": "https://www.eecg.utoronto.ca/~stumm/Savor-ICSE16.html",
+      "policy": {
+        "attribution": "Publication Details · web-873e90a36010d85b · 2026-12-28 · 32ab8ec5d60379fef28307f45c17bb5975bbe8fefb3deece0429fbb5b814bf90",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Publication Details · web-873e90a36010d85b · 2026-12-28 · 32ab8ec5d60379fef28307f45c17bb5975bbe8fefb3deece0429fbb5b814bf90",
+      "url": ""
+    },
+    {
+      "edition": "web-1503151d867866f3 · 2026-12-28 · bb76e277d987e203fef813c3d88f8b8c228489912735523584848e0740d2f7dd",
+      "id": "source-bd2eaa224b74b0ca60f81149",
+      "locator": "https://jamesbirchler.substack.com/p/imvus-approach-to-integrating-quality-assurance-with-continuous-deployment-for-imvu-engineering-blog",
+      "policy": {
+        "attribution": "Speed AND Quality: Lean Startup Infrastructure Lessons from Deploying 50 Times a Day at IMVU · web-1503151d867866f3 · 2026-12-28 · bb76e277d987e203fef813c3d88f8b8c228489912735523584848e0740d2f7dd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Speed AND Quality: Lean Startup Infrastructure Lessons from Deploying 50 Times a Day at IMVU · web-1503151d867866f3 · 2026-12-28 · bb76e277d987e203fef813c3d88f8b8c228489912735523584848e0740d2f7dd",
+      "url": ""
+    },
+    {
+      "edition": "web-c4c90d9a9766e520 · 2026-12-28 · 8c8fe46d19c99d18e7ce54dbb8bc5d7d3823ef9b14c7f4fc878fefde1355c32e",
+      "id": "source-379463dd8cccadeb8e47f66a",
+      "locator": "https://www.infoq.com/news/2009/03/Continuous-Deployment/",
+      "policy": {
+        "attribution": "Beyond Continuous Integration: Continuous Deployment - InfoQ · web-c4c90d9a9766e520 · 2026-12-28 · 8c8fe46d19c99d18e7ce54dbb8bc5d7d3823ef9b14c7f4fc878fefde1355c32e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Beyond Continuous Integration: Continuous Deployment - InfoQ · web-c4c90d9a9766e520 · 2026-12-28 · 8c8fe46d19c99d18e7ce54dbb8bc5d7d3823ef9b14c7f4fc878fefde1355c32e",
+      "url": ""
+    },
+    {
+      "edition": "web-539c81d73ac809b0 · 2026-12-28 · 2129ec6fefdb7807073a7877344e7f0409c27e4fde1021d30114a38338fd039f",
+      "id": "source-f6f5325fb640b8e64d09fefa",
+      "locator": "https://sre.google/workbook/canarying-releases/",
+      "policy": {
+        "attribution": "Google SRE - Canary Release: Deployment Safety and Efficiency · web-539c81d73ac809b0 · 2026-12-28 · 2129ec6fefdb7807073a7877344e7f0409c27e4fde1021d30114a38338fd039f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Google SRE - Canary Release: Deployment Safety and Efficiency · web-539c81d73ac809b0 · 2026-12-28 · 2129ec6fefdb7807073a7877344e7f0409c27e4fde1021d30114a38338fd039f",
+      "url": ""
+    },
+    {
+      "edition": "web-a690ecfcf25503f0 · 2026-12-28 · c094504cdfa5a751a7ee9aeb793b626eb2f8a2fbf503fd49c7acc09a13da8f2f",
+      "id": "source-4c1a1240135c3c5a950f8fe8",
+      "locator": "https://engineering.fb.com/2017/08/31/web/rapid-release-at-massive-scale/",
+      "policy": {
+        "attribution": "Rapid release at massive scale - Engineering at Meta · web-a690ecfcf25503f0 · 2026-12-28 · c094504cdfa5a751a7ee9aeb793b626eb2f8a2fbf503fd49c7acc09a13da8f2f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rapid release at massive scale - Engineering at Meta · web-a690ecfcf25503f0 · 2026-12-28 · c094504cdfa5a751a7ee9aeb793b626eb2f8a2fbf503fd49c7acc09a13da8f2f",
+      "url": ""
+    }
+  ],
+  "title": "Déploiement continu",
+  "type": "Article"
+}

@@ -1,0 +1,27 @@
+{
+  "texts": {
+    "9c1d77a2d655999fdf50b1266f1c45f134bdd522ce34f94ddcd5700bcb0cf4cb": [
+      [
+        322,
+        343,
+        "article-ade8c597375e52927268cf2d"
+      ]
+    ],
+    "f41d43a1327c9f604fd8a3f9c2ece5c08535e8a78ff7a82fca45ecfddbd00504": [
+      [
+        1483,
+        1491,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Déploiement continu",
+    "proper": false,
+    "forms": [
+      "Déploiement continu",
+      "continuous deployment"
+    ]
+  }
+}
