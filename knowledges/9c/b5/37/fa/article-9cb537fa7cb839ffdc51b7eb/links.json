@@ -3,7 +3,11 @@
   "refused": {},
   "names": {
     "title": "Pilote de périphérique",
+    "proper": false,
     "forms": [
+      "Pilote de périphérique",
+      "pilotes de périphérique",
+      "pilotes de périphériques",
       "pilote informatique",
       "pilote de matériel",
       "gestionnaire de périphérique",
