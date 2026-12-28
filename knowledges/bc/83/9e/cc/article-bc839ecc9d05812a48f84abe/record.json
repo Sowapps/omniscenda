@@ -1,0 +1,262 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-bc839ecc9d05812a48f84abe",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La vision par ordinateur est une branche de l'intelligence artificielle, au croisement des mathématiques et de l'informatique. Elle cherche à extraire d'images ou de vidéos numériques des informations utiles, qu'un ordinateur ou un robot peut ensuite interpréter et exploiter : quels objets sont présents, où ils se trouvent, comment la scène est disposée dans l'espace. Une grande partie de ses méthodes récentes repose sur l'apprentissage automatique, dans lequel un programme règle ses paramètres à partir d'exemples. Elle sert notamment dans les transports, l'industrie, la sécurité et la santé. Ses résultats dépendent toutefois des images utilisées pour l'entraînement et l'évaluation : un système performant dans un essai peut l'être moins dans un autre lieu ou pour d'autres personnes.",
+  "leadRefs": [
+    "source-7b1fb93d4f544b9131e9eafa",
+    "source-ba04e05521959d4f8346a2fb",
+    "source-f042d06722cd67b7298484b9",
+    "source-be4bb18bfc0ee4f9a6c4e18e",
+    "source-540c1ee5bd138500b2faa92a"
+  ],
+  "policy": {
+    "attribution": "Vision par ordinateur",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Reconnaître, reconstruire et relier",
+      "refs": [
+        "source-ba04e05521959d4f8346a2fb",
+        "source-4728ecf9b10164c69757be8c",
+        "source-f042d06722cd67b7298484b9",
+        "source-7b1fb93d4f544b9131e9eafa"
+      ],
+      "text": "Une page de présentation d'IBM distingue trois grands processus, qui se complètent. La reconnaissance identifie des objets, des personnes, des lieux, des actions ou de l'écriture. La reconstruction retrouve les caractéristiques en trois dimensions de ce qui est représenté. La réorganisation déduit les relations entre les éléments de la scène.\n\nLa reconnaissance se décline en tâches de précision croissante. La classification attribue une ou plusieurs catégories à une image, par exemple « chien ». La détection d'objets repère plusieurs éléments et donne approximativement la largeur et la hauteur de chacun. La segmentation travaille au niveau du pixel, c'est-à-dire du point élémentaire de l'image : elle délimite les contours exacts, ce qui aide à séparer des objets serrés les uns contre les autres.\n\nD'autres tâches portent sur le mouvement et sur les personnes : suivre un déplacement, reconnaître une action ou estimer la posture d'un corps.\n\nRepérer des objets ne suffit pas toujours à comprendre une scène. Dans un entretien publié en 2022 par Sorbonne Université, le chercheur Matthieu Cord donne l'exemple d'une machine qui devrait compter les personnes assises près d'une fenêtre. Elle doit détecter les personnes et la fenêtre, mais aussi saisir ce que signifient « assis » et « près de », ce qui suppose une forme de raisonnement."
+    },
+    {
+      "heading": "De la géométrie à l'apprentissage",
+      "refs": [
+        "source-9bfc1dcb50487569aa7badfc",
+        "source-b58d3c4f8b5de79908ae492e",
+        "source-7b1fb93d4f544b9131e9eafa",
+        "source-ba04e05521959d4f8346a2fb",
+        "source-f042d06722cd67b7298484b9"
+      ],
+      "text": "Les sources ne font pas toutes commencer la discipline au même moment. L'article de Wikipédia en anglais consacré à la vision par ordinateur situe ses débuts à la fin des années 1960, dans des universités pionnières de l'intelligence artificielle. Il s'agissait d'imiter la vision humaine, une étape vers des robots au comportement intelligent.\n\nDes travaux un peu plus anciens sont pourtant connus. Foundations of Computer Vision, un manuel de 2024 mis en ligne par le MIT, mentionne la thèse de Larry Roberts, datée de juin 1963. Son « monde de blocs », composé de figures géométriques simples en trois dimensions, réduisait la complexité du monde visible. Le manuel rapporte aussi qu'en 1966, Seymour Papert proposa de faire construire une partie importante d'un système visuel par des étudiants du MIT, le temps d'un été. Il y voit un signe de l'optimisme des débuts : la tâche se révéla plus difficile que prévu.\n\nDans son entretien de 2022, Matthieu Cord fait, lui, débuter la discipline dans les années 1980, avec une compréhension géométrique des images qui ne demandait aucun entraînement. Il s'agissait d'associer à chaque pixel la profondeur correspondante dans la scène. Au cours des deux décennies suivantes, toujours selon lui, les chercheurs ont voulu reconnaître des formes et des objets, et la rencontre avec l'apprentissage statistique est devenue décisive.\n\nUne autre filiation passe par l'étude de la vision biologique. La page de présentation d'IBM cite, pour 1982, le neuroscientifique David Marr : il décrit la vision comme un traitement hiérarchisé et présente des algorithmes permettant à une machine de repérer des coins, des courbes ou des contours.\n\nSelon une synthèse publiée en 2018 dans Computational Intelligence and Neuroscience, les réseaux de neurones convolutifs s'inspirent eux aussi de modèles du système visuel. Ces programmes appliquent les mêmes réglages à différents endroits de l'image, ce qui les aide à reconnaître un motif même s'il est déplacé. La synthèse en voit l'un des premiers modèles informatiques dans le Neocognitron, un réseau capable de reconnaître des motifs, dû à l'informaticien Kunihiko Fukushima. La page d'IBM le situe dans les années 1980 et renvoie à un article scientifique de 1980 ; Wikipédia fait remonter sa mise au point aux années 1970. Yann LeCun et ses collaborateurs ont ensuite conçu des réseaux convolutifs qui se corrigent en fonction de l'erreur commise, avec de très bons résultats en reconnaissance de formes."
+    },
+    {
+      "heading": "Comment la machine apprend à voir",
+      "refs": [
+        "source-7b1fb93d4f544b9131e9eafa",
+        "source-f042d06722cd67b7298484b9",
+        "source-edd7174e2017fc76fe8d5b6a",
+        "source-ba04e05521959d4f8346a2fb"
+      ],
+      "text": "Pour passer d'une image à une description de son contenu, le programme calcule une fonction mathématique dotée de nombreux coefficients. Modifier ces coefficients change la réponse. L'apprentissage consiste à les ajuster.\n\nDans l'apprentissage supervisé, on présente à la machine des images étiquetées, dont la réponse attendue est connue. Elle compare sa réponse à l'étiquette, corrige ses paramètres et réduit peu à peu ses erreurs. Le but est qu'elle traite aussi correctement des images qu'elle n'a jamais vues. L'apprentissage est dit « profond » lorsque la fonction prend la forme d'un réseau de neurones artificiels à nombreuses couches superposées.\n\nLes réseaux convolutifs apprennent eux-mêmes les caractéristiques visuelles utiles, au lieu de dépendre de critères définis à la main. Leurs dernières couches rassemblent ces informations, par exemple pour choisir une catégorie. La synthèse de 2018 relève deux contreparties : ils ont besoin de données étiquetées et leur entraînement est long.\n\nUne autre famille, celle des transformeurs, vient du traitement des langues. Un article de chercheurs, dont arXiv diffuse une version de juin 2021, propose de découper l'image en petits carreaux et de les traiter comme une suite, à la manière des mots d'une phrase. Ce modèle, le Vision Transformer, contient moins d'hypothèses préalables sur la structure des images qu'un réseau convolutif et doit donc en apprendre davantage. Dans les essais des auteurs, une de ses versions faisait nettement moins bien qu'un réseau convolutif de coût de calcul comparable après un entraînement sur 9 millions d'images, mais mieux à partir de 90 millions. L'avantage dépend donc de la quantité de données."
+    },
+    {
+      "heading": "ImageNet, un concours pour mesurer les progrès",
+      "refs": [
+        "source-4728ecf9b10164c69757be8c",
+        "source-ba04e05521959d4f8346a2fb",
+        "source-e7f4bed35dd5ced4ab4ebc02"
+      ],
+      "text": "Comparer des méthodes exige de les tester sur les mêmes images. Le concours ILSVRC, fondé sur la base d'images ImageNet, a joué ce rôle à grande échelle. Son édition de 2010 réunissait 1 461 406 images et 1 000 catégories d'objets, contre 19 737 images et 20 catégories pour PASCAL VOC, une autre collection de référence, la même année. Il a fallu faire appel à un grand nombre de contributeurs en ligne pour étiqueter autant d'images.\n\nDans l'épreuve de classification, le programme proposait pour chaque image une liste de catégories, et non une réponse unique. Les taux d'erreur qui suivent ne sont donc pas ceux d'un système qui n'aurait droit qu'à une seule réponse.\n\nLe bilan dressé par les organisateurs pour la période 2010-2014 montre une forte baisse de ces erreurs : le meilleur taux est passé de 28,2 % à 6,7 % parmi les équipes qui n'utilisaient que les données fournies. En 2012, le système SuperVision obtenait 16,42 % d'erreurs, alors que l'équipe suivante en comptait 26,17 %.\n\nLes organisateurs voient dans cette victoire la percée majeure de la période et situent en 2012 un tournant, marqué par le développement de réseaux convolutifs de grande taille. Selon eux, l'abondance d'images d'entraînement, une programmation efficace et la puissance des processeurs graphiques ont permis à ces réseaux d'apprendre directement à partir des images, sans longue chaîne de réglages manuels. La page de présentation d'IBM nomme AlexNet le réseau convolutif créé cette année-là par une équipe de l'université de Toronto, entraîné sur ImageNet et qui a nettement réduit les erreurs. En 2014, tous les concurrents les mieux classés s'appuyaient fortement sur des réseaux convolutifs ; le meilleur résultat en classification revenait à l'un d'eux, GoogLeNet.\n\nCes chiffres valent pour les images, les catégories et les règles du concours. Ils ne donnent pas le taux d'erreur d'un appareil utilisé dans la rue ou à l'hôpital. Les organisateurs notaient eux-mêmes que les performances restaient faibles pour de nombreuses catégories, malgré de bons résultats d'ensemble."
+    },
+    {
+      "heading": "Des usages dans de nombreux secteurs",
+      "refs": [
+        "source-7b1fb93d4f544b9131e9eafa",
+        "source-ba04e05521959d4f8346a2fb"
+      ],
+      "text": "Dans l'industrie, la vision par ordinateur équipe des robots et automatise l'inspection des produits. La détection d'objets signale un défaut, et la segmentation peut en préciser l'emplacement. Des robots sont aussi envoyés sur des sites dangereux.\n\nLes véhicules autonomes montrent comment plusieurs tâches se combinent. Selon la présentation d'IBM, ils construisent un modèle en trois dimensions de leur environnement, puis y repèrent les piétons, les autres véhicules, les voies, les feux et les panneaux. Les caméras n'y travaillent pas seules : leurs images sont associées aux mesures d'autres capteurs, comme le radar et le lidar, qui sonde l'espace avec un laser.\n\nEn médecine, ces techniques peuvent repérer des signes possibles de maladie sur des radiographies, des scanners, des IRM ou des échographies, ou tracer les limites d'un organe ou d'une tumeur. Matthieu Cord évoque une aide au diagnostic ou pendant une opération : l'outil assiste alors le médecin.\n\nLa sécurité et la défense y ont également recours, notamment avec la reconnaissance faciale. Il existe enfin des usages plus légers, comme une application qui propose une recette à partir de la photo d'un plat."
+    },
+    {
+      "heading": "Quand le modèle change d'hôpital",
+      "refs": [
+        "source-be4bb18bfc0ee4f9a6c4e18e"
+      ],
+      "text": "Un bon résultat sur des images semblables à celles de l'entraînement ne garantit pas la même qualité ailleurs. Une étude publiée en 2018 dans PLoS Medicine l'a vérifié avec des réseaux convolutifs chargés de repérer des signes de pneumonie. Elle portait sur 158 323 radiographies du thorax issues de trois ensembles hospitaliers des États-Unis.\n\nLes auteurs mesuraient l'AUC, un indicateur qui résume la capacité d'un modèle à distinguer les clichés avec et sans signes de pneumonie ; plus il est élevé, meilleur est le tri. Le modèle entraîné sur les données de deux établissements atteignait 0,931 sur de nouveaux clichés de ces mêmes établissements, mais 0,815 sur ceux du troisième. La performance était significativement meilleure en interne dans trois des cinq comparaisons ; la baisse n'était donc pas systématique.\n\nUne explication possible tient au contexte des images. Les réseaux reconnaissaient presque toujours lequel des deux établissements d'entraînement avait produit un cliché. Or la pneumonie touchait 34,2 % des clichés dans l'un et 1,2 % dans l'autre. Un classement fondé sur cette seule différence de fréquence, sans regarder les images, atteignait déjà 0,861 sur les clichés réunis des deux établissements. Un modèle pouvait ainsi s'appuyer sur la provenance de l'image, et pas seulement sur les signes de la maladie. Les auteurs précisent qu'ils ne pouvaient pas évaluer tous les facteurs propres à chaque hôpital. Ils appellent à la prudence ceux qui envisagent un déploiement rapide de ces systèmes sans les avoir d'abord évalués dans des conditions cliniques réelles et variées."
+    },
+    {
+      "heading": "Des erreurs inégalement réparties",
+      "refs": [
+        "source-540c1ee5bd138500b2faa92a",
+        "source-72c5e73648b4378ee0da097c",
+        "source-7b1fb93d4f544b9131e9eafa"
+      ],
+      "text": "Une moyenne élevée peut masquer de fortes différences entre groupes. En février 2018, MIT News a rendu compte d'une étude de Joy Buolamwini et Timnit Gebru sur trois systèmes commerciaux d'analyse de visages. La tâche consistait à déterminer le genre d'une personne à partir de sa photo, et non à retrouver son identité. Joy Buolamwini avait réuni plus de 1 200 images où les femmes et les personnes à la peau foncée étaient mieux représentées que dans les collections d'évaluation habituelles.\n\nPour les hommes à la peau claire, le taux d'erreur ne dépassait jamais 0,8 %. Pour les femmes à la peau foncée, il atteignait 20,8 %, 34,5 % et 34,7 % selon le système. Ces mesures décrivent les trois produits au moment de l'essai ; elles ne disent rien de leurs versions ultérieures ni des autres logiciels.\n\nLa composition des tests compte autant que le score affiché. Le même article cite un système de reconnaissance faciale présenté comme exact à plus de 97 %, mais évalué sur un ensemble composé à plus de 77 % d'hommes et à plus de 83 % de personnes blanches. Pour Joy Buolamwini, de telles références peuvent donner une fausse impression de progrès.\n\nMatthieu Cord souligne lui aussi, en 2022, que le choix des données n'est pas neutre et peut introduire des biais, c'est-à-dire des déséquilibres qui faussent les résultats. Il mentionne des recherches destinées à les détecter et à en corriger certains."
+    }
+  ],
+  "slug": "article-bc839ecc9d05812a48f84abe",
+  "sources": [
+    {
+      "edition": "web-8ca0388791b669e0 · 2026-12-28 · 0ed1505de3465a4945c89689364de464b90495edcaaa5cb957ac67cab20ac39c",
+      "id": "source-7b1fb93d4f544b9131e9eafa",
+      "locator": "https://www.sorbonne-universite.fr/en/news/computer-vision-growing-field-research",
+      "policy": {
+        "attribution": "Computer Vision: A Growing Field of Research | Sorbonne Université| Sorbonne université · web-8ca0388791b669e0 · 2026-12-28 · 0ed1505de3465a4945c89689364de464b90495edcaaa5cb957ac67cab20ac39c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Computer Vision: A Growing Field of Research | Sorbonne Université| Sorbonne université · web-8ca0388791b669e0 · 2026-12-28 · 0ed1505de3465a4945c89689364de464b90495edcaaa5cb957ac67cab20ac39c",
+      "url": ""
+    },
+    {
+      "edition": "web-921d52d2b8d23b58 · 2026-12-28 · d6928ead95e0da80e6acece12aa6d3ce42e7ebf91225d390855399fb9b93445f",
+      "id": "source-ba04e05521959d4f8346a2fb",
+      "locator": "https://www.ibm.com/think/topics/computer-vision",
+      "policy": {
+        "attribution": "What Is Computer Vision? | IBM · web-921d52d2b8d23b58 · 2026-12-28 · d6928ead95e0da80e6acece12aa6d3ce42e7ebf91225d390855399fb9b93445f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Is Computer Vision? | IBM · web-921d52d2b8d23b58 · 2026-12-28 · d6928ead95e0da80e6acece12aa6d3ce42e7ebf91225d390855399fb9b93445f",
+      "url": ""
+    },
+    {
+      "edition": "PMC5816885 · 2026-12-28 · a3c174c8654cb71b23d6a66f0a3260862e610acca5bf8391d1a03159ebe83ad3",
+      "id": "source-f042d06722cd67b7298484b9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5816885.1/PMC5816885.1.xml",
+      "policy": {
+        "attribution": "Deep Learning for Computer Vision: A Brief Review · PMC5816885 · 2026-12-28 · a3c174c8654cb71b23d6a66f0a3260862e610acca5bf8391d1a03159ebe83ad3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Deep Learning for Computer Vision: A Brief Review · PMC5816885 · 2026-12-28 · a3c174c8654cb71b23d6a66f0a3260862e610acca5bf8391d1a03159ebe83ad3",
+      "url": ""
+    },
+    {
+      "edition": "PMC6219764 · 2026-12-28 · 0ee55d79f197ca59045456c893d3c5da183ec5f63418a5f6e60483acbe4d5259",
+      "id": "source-be4bb18bfc0ee4f9a6c4e18e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6219764.1/PMC6219764.1.xml",
+      "policy": {
+        "attribution": "Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study · PMC6219764 · 2026-12-28 · 0ee55d79f197ca59045456c893d3c5da183ec5f63418a5f6e60483acbe4d5259",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study · PMC6219764 · 2026-12-28 · 0ee55d79f197ca59045456c893d3c5da183ec5f63418a5f6e60483acbe4d5259",
+      "url": ""
+    },
+    {
+      "edition": "web-51a4879980832579 · 2026-12-28 · de1dc8b5a8a2e005fd7e387c09bc4141db883bef8aa6b8463d8fefd246d70d25",
+      "id": "source-540c1ee5bd138500b2faa92a",
+      "locator": "https://news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212",
+      "policy": {
+        "attribution": "Study finds gender and skin-type bias in commercial artificial-intelligence systems | MIT News | Massachusetts Institute of Technology · web-51a4879980832579 · 2026-12-28 · de1dc8b5a8a2e005fd7e387c09bc4141db883bef8aa6b8463d8fefd246d70d25",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Study finds gender and skin-type bias in commercial artificial-intelligence systems | MIT News | Massachusetts Institute of Technology · web-51a4879980832579 · 2026-12-28 · de1dc8b5a8a2e005fd7e387c09bc4141db883bef8aa6b8463d8fefd246d70d25",
+      "url": ""
+    },
+    {
+      "edition": "web-eb8e7e66eba5afbf · 2026-12-28 · 6ad058d5b752c8d3a2ab277694012fa2f83fb9b140e4b1e3fdb34bcfe963d462",
+      "id": "source-4728ecf9b10164c69757be8c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1409.0575",
+      "policy": {
+        "attribution": "[1409.0575] ImageNet Large Scale Visual Recognition Challenge · web-eb8e7e66eba5afbf · 2026-12-28 · 6ad058d5b752c8d3a2ab277694012fa2f83fb9b140e4b1e3fdb34bcfe963d462",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1409.0575] ImageNet Large Scale Visual Recognition Challenge · web-eb8e7e66eba5afbf · 2026-12-28 · 6ad058d5b752c8d3a2ab277694012fa2f83fb9b140e4b1e3fdb34bcfe963d462",
+      "url": ""
+    },
+    {
+      "edition": "web-cbbedaaf855bfc38 · 2026-12-28 · 8c16d5e31bf9b43a7f1df2c0a08dccd6d6c801d45a32e53bae57f8e1b4d3df0b",
+      "id": "source-9bfc1dcb50487569aa7badfc",
+      "locator": "https://en.wikipedia.org/wiki/Computer_vision",
+      "policy": {
+        "attribution": "Computer vision - Wikipedia · web-cbbedaaf855bfc38 · 2026-12-28 · 8c16d5e31bf9b43a7f1df2c0a08dccd6d6c801d45a32e53bae57f8e1b4d3df0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Computer vision - Wikipedia · web-cbbedaaf855bfc38 · 2026-12-28 · 8c16d5e31bf9b43a7f1df2c0a08dccd6d6c801d45a32e53bae57f8e1b4d3df0b",
+      "url": ""
+    },
+    {
+      "edition": "web-97bdecf533f792a0 · 2026-12-28 · d70a2ec14476a056ee28c56379c92e9a83dc77b617345d6fd52f78d0861a073b",
+      "id": "source-b58d3c4f8b5de79908ae492e",
+      "locator": "https://visionbook.mit.edu/simplesystem.html",
+      "policy": {
+        "attribution": "2 A Simple Vision System – Foundations of Computer Vision · web-97bdecf533f792a0 · 2026-12-28 · d70a2ec14476a056ee28c56379c92e9a83dc77b617345d6fd52f78d0861a073b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2 A Simple Vision System – Foundations of Computer Vision · web-97bdecf533f792a0 · 2026-12-28 · d70a2ec14476a056ee28c56379c92e9a83dc77b617345d6fd52f78d0861a073b",
+      "url": ""
+    },
+    {
+      "edition": "web-58ea32f283919152 · 2026-12-28 · 0b227dc7e6d022a908af8db1d8c8d043960cd0e85bcc9a3d7f65c5c305dc01fc",
+      "id": "source-edd7174e2017fc76fe8d5b6a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2010.11929",
+      "policy": {
+        "attribution": "[2010.11929] An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale · web-58ea32f283919152 · 2026-12-28 · 0b227dc7e6d022a908af8db1d8c8d043960cd0e85bcc9a3d7f65c5c305dc01fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2010.11929] An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale · web-58ea32f283919152 · 2026-12-28 · 0b227dc7e6d022a908af8db1d8c8d043960cd0e85bcc9a3d7f65c5c305dc01fc",
+      "url": ""
+    },
+    {
+      "edition": "web-0c7d1ac2f0c0f5c5 · 2026-12-28 · e5b05ddb32ba4841502dc09f8976328031cd453bb92cc773b8b5beb62dd2d47f",
+      "id": "source-e7f4bed35dd5ced4ab4ebc02",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2211.06004",
+      "policy": {
+        "attribution": "[2211.06004] A Comprehensive Survey on Transformers for Computer Vision Applications · web-0c7d1ac2f0c0f5c5 · 2026-12-28 · e5b05ddb32ba4841502dc09f8976328031cd453bb92cc773b8b5beb62dd2d47f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2211.06004] A Comprehensive Survey on Transformers for Computer Vision Applications · web-0c7d1ac2f0c0f5c5 · 2026-12-28 · e5b05ddb32ba4841502dc09f8976328031cd453bb92cc773b8b5beb62dd2d47f",
+      "url": ""
+    },
+    {
+      "edition": "web-60796a7dd2d09f6f · 2026-12-28 · b092bcec3e06968e735c4bd1ac9a3d6c260af12dece331a24864abf469a87b47",
+      "id": "source-72c5e73648b4378ee0da097c",
+      "locator": "https://en.wikipedia.org/wiki/Joy_Buolamwini",
+      "policy": {
+        "attribution": "Joy Buolamwini - Wikipedia · web-60796a7dd2d09f6f · 2026-12-28 · b092bcec3e06968e735c4bd1ac9a3d6c260af12dece331a24864abf469a87b47",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Joy Buolamwini - Wikipedia · web-60796a7dd2d09f6f · 2026-12-28 · b092bcec3e06968e735c4bd1ac9a3d6c260af12dece331a24864abf469a87b47",
+      "url": ""
+    }
+  ],
+  "title": "Vision par ordinateur",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Domaine de l'intelligence artificielle, en informatique, qui vise à faire analyser et interpréter par des machines des images et des vidéos.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/usages",
+  "alias": "vision-par-ordinateur",
+  "filename": "article-bc839ecc9d05812a48f84abe.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0f2ba2d45919768653ed5ed71aa35f16478488b6bd0bb6c9b34d559e5c89e131",
+    "layout.json": "77de084796ecbb767b63b6ff202e81c5f4f58716deb65f9beb98e1de75d345e0",
+    "links.json": "c90e1aa33df6e6fd21d2f18dc71015ab4ad24c2d83de90b367041864dba1cbd4",
+    "record.json": "bd7445e61ae0cb86fe8a7a7553104cd7fd9a95819d01e9ad9b332bad1ecb276f"
+  }
+}
