@@ -15,7 +15,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b689e13a803d514426086a0b065146f300cd610f7ed055c6dfe71197a20384bd": [
+      [
+        185,
+        192,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "f5349d7c397bd234a0d22507e9b1269f42763828418d4c54cd09ae5efd35b6ed": [
+      [
+        1105,
+        1112,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "La Joconde",
     "proper": true,
