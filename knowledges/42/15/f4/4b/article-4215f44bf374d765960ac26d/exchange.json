@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le WHATWG est un groupe de travail fondé en 2004 par des éditeurs de navigateurs, qui élabore des standards du Web comme HTML et DOM.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/organismes",
+  "alias": "whatwg",
+  "filename": "article-4215f44bf374d765960ac26d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "306b599a48348688974e8fcf0dd649ad8998a5c9147514a966269f3b7effc3e9",
+    "layout.json": "b0ac107fc2517ffff3b0484f7409b39475bcf173e56434e44d5c0672d67ac8c6",
+    "links.json": "e1aaec39ac499410a4ab0e20c7a9a8345d679c01ab51c41ce65544d8ed8ee48b",
+    "record.json": "165c553b02ef3c4fc59146e6291069d8bc53d11d11463a22d16cdb2f04908aa3"
+  }
+}
