@@ -1,10 +1,83 @@
 {
-  "texts": {},
+  "texts": {
+    "a44d3156686224e75d5a33eb5676d19dcab360e86e3e2ec732d342f033d5b6b2": [
+      [
+        439,
+        464,
+        "article-98cade58155cd017710310bf"
+      ],
+      [
+        512,
+        515,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "3812ebd3eb25e30721530063b8d08bf68b9256be23c4cb7e650d2e3c3f43292e": [
+      [
+        800,
+        820,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ],
+    "43a295938db32170af0eff91699189f9e50cbe51cf910836a6e90548fffa54ec": [
+      [
+        524,
+        532,
+        "article-cc3659ab8a79db48c24e74a7"
+      ]
+    ],
+    "5769c331308b7107f1270174a4cec5be0451e64689eaaee250b00ce81f2a6644": [
+      [
+        478,
+        481,
+        "article-29363043df3c92a80c5bc667"
+      ],
+      [
+        1418,
+        1422,
+        "article-dfb1ac3143ac5953bd62cadf"
+      ],
+      [
+        1468,
+        1476,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "fa999f3756317a8855ecc88d6eadb1466a0e929f0a1c5aeef5579b5ec1bfe76a": [
+      [
+        268,
+        271,
+        "article-1f0b3572741d6b68cb3b9036"
+      ],
+      [
+        1279,
+        1283,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "26616a1685345d13fbad643e03a0ce959fe16845fb27a4e48867e47f102d15ea": [
+      [
+        169,
+        175,
+        "article-4215f44bf374d765960ac26d"
+      ]
+    ],
+    "8fcc54334e221e7eff2d97eb915de370c83c70ea081b72402fbe52ef5537f925": [
+      [
+        981,
+        984,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "URI",
+    "proper": true,
     "forms": [
+      "URI",
       "Uniform Resource Identifier",
+      "URIs",
       "identifiant uniforme de ressource"
     ]
   }
