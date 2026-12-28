@@ -1,0 +1,158 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-a7de5c9a787044c87f88309b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le quagga (Equus quagga quagga) est un zèbre éteint d'Afrique du Sud, généralement considéré comme une sous-espèce du zèbre des plaines. Il se reconnaissait à ses rayures, visibles surtout sur la tête, le cou et l'avant du corps, tandis que l'arrière était brun et presque uni. Il vivait en grands troupeaux dans les plaines sèches du Karoo et dans le sud de l'État libre d'Orange. La chasse et l'expansion de l'élevage colonial l'ont fait disparaître à l'état sauvage dans les années 1870. Le dernier individu connu, une femelle, est mort au zoo d'Amsterdam le 12 août 1883.",
+  "leadRefs": [
+    "source-211da374db1e0cdb38d0298b",
+    "source-3e615003046c9973e7128af4",
+    "source-d50c456d46ea515337397d3b"
+  ],
+  "policy": {
+    "attribution": "Quagga",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un zèbre à demi rayé",
+      "refs": [
+        "source-211da374db1e0cdb38d0298b",
+        "source-3e615003046c9973e7128af4"
+      ],
+      "text": "Le quagga aurait mesuré environ 257 cm de long et de 125 à 135 cm de haut à l'épaule. Ses rayures brunes et blanches se limitaient pour l'essentiel à l'avant du corps. L'arrière, brun et sans rayures, rappelait plutôt un cheval, alors que le ventre et les pattes étaient blancs.\n\nCe portrait type cache de fortes différences entre individus. Certains n'avaient presque aucune rayure ; d'autres en portaient sur la plus grande partie du corps, sauf l'arrière-train, les pattes et le ventre. La lecture même du pelage est discutée. D'après des photographies et des descriptions écrites, beaucoup d'observateurs y ont vu des rayures claires sur un fond sombre. Le naturaliste allemand Reinhold Rau y voyait une illusion d'optique : pour lui, le fond était blanc crème et les rayures, sombres et épaisses.\n\nLes femelles étaient plus grandes que les mâles. Selon une étude de 2020 résumée par Wikipédia, cet écart pourrait s'expliquer par le froid et les sécheresses du plateau du Karoo : une plus grande taille aurait donné davantage de réserves aux juments gestantes ou allaitantes. Il s'agit d'une hypothèse, et le hasard génétique dans une population isolée a aussi pu jouer."
+    },
+    {
+      "heading": "Une place débattue parmi les zèbres",
+      "refs": [
+        "source-211da374db1e0cdb38d0298b",
+        "source-5edb0d0895567aaa3c6484f9"
+      ],
+      "text": "Le naturaliste néerlandais Pieter Boddaert a d'abord classé le quagga comme une espèce à part entière. En 1902, le zoologiste britannique Reginald Innes Pocock fut peut-être le premier à proposer d'en faire une sous-espèce du zèbre des plaines. Comme le quagga avait reçu son nom scientifique avant ce dernier, c'est le nom Equus quagga qui désigne aujourd'hui l'espèce entière dans cette classification.\n\nLa génétique a relancé la question. Le prélèvement de tissus sur la peau d'un quagga de musée a ouvert la voie à l'étude de l'ADN ancien, c'est-à-dire de l'ADN tiré de restes d'êtres morts depuis longtemps. Une étude publiée en 2005 dans Biology Letters a ensuite comparé l'ADN mitochondrial, une petite partie du matériel génétique, de 13 spécimens de musée. Selon le communiqué qui la présente, le quagga se serait séparé du zèbre des plaines il y a environ 120 000 à 290 000 ans, pendant une période glaciaire. Il descendrait d'une population de zèbres des plaines devenue isolée, dont la silhouette et le pelage auraient évolué rapidement. Pour Gisella Caccone, coauteure de l'étude, l'isolement géographique, l'adaptation à un milieu plus sec ou les deux à la fois pourraient expliquer ce changement de robe.\n\nUne étude plus récente, citée par Wikipédia, va plus loin dans le rapprochement : le quagga n'aurait été que la forme la plus méridionale du zèbre des plaines, au bout d'une variation graduelle de l'espèce."
+    },
+    {
+      "heading": "Les plaines du Karoo et la vie en troupeau",
+      "refs": [
+        "source-211da374db1e0cdb38d0298b",
+        "source-57396a78c3b681dc8d167911"
+      ],
+      "text": "Le quagga n'a vécu que dans l'actuelle Afrique du Sud. La plupart des auteurs le situent dans le Karoo, une région semi-désertique, et dans le sud de l'ancien État libre d'Orange. Le zoologiste néerlandais Adolph Cornelis van Bruggen jugeait toutefois en 1959 que les limites exactes de cette aire restaient incertaines, surtout au nord. L'animal ne semble pas avoir dépassé la rivière Vaal.\n\nSon comportement est mal connu, d'autant que les vieux récits ne précisent pas toujours de quel zèbre ils parlent. Il se rassemblait peut-être en troupeaux de 30 à 50 têtes. Dans un récit de 1840, l'officier et chasseur britannique William Cornwallis Harris décrit des bandes de plusieurs centaines d'animaux en migration vers de meilleurs pâturages d'été. Il les dit presque toujours accompagnés de gnous à queue blanche et d'autruches.\n\nHarris rapporte aussi un cri aigu, proche de l'aboiement, que le nom de l'animal imiterait. Une origine khoekhoe, langue d'Afrique australe, a également été proposée pour ce nom. Quant au caractère, les témoignages se contredisent en partie : on disait le quagga vif et nerveux, mais plus docile que le zèbre de Burchell, une autre forme du zèbre des plaines. Des colons s'en seraient servis pour garder leur bétail, car il s'attaquait volontiers aux intrus."
+    },
+    {
+      "heading": "Chasse, élevage et effondrement",
+      "refs": [
+        "source-d50c456d46ea515337397d3b",
+        "source-57396a78c3b681dc8d167911",
+        "source-211da374db1e0cdb38d0298b"
+      ],
+      "text": "Plusieurs pressions économiques se sont additionnées. Pendant des siècles, les fermiers de la région du Cap ont abattu des quaggas pour nourrir leurs ouvriers agricoles africains. Avec l'extension des terres coloniales, l'animal est devenu un concurrent du bétail, à éliminer des pâturages. Enfin, un commerce des peaux s'est développé au XIXe siècle. On en tirait notamment des chaussures et des sacs pour le grain ou la viande séchée. Le naturaliste Henry Anderson Bryden rapporte en 1889 que des fermiers de l'État libre d'Orange organisaient dans les années 1860 de véritables expéditions pour répondre à la demande de peaux.\n\nL'aire réduite de l'animal le rendait vulnérable. Reinhold Rau ajoutait en 1974 que les clôtures des fermes séparaient les groupes les uns des autres. Il signalait aussi que l'on parlait parfois d'une « extermination planifiée » par les colons.\n\nLe déclin a frappé par sa rapidité. Les troupeaux étaient encore qualifiés d'immenses dans les années 1830, mais le quagga avait disparu d'une grande partie de son aire dès les années 1850. L'État libre d'Orange fut son dernier refuge. La date de la fin y varie selon les auteurs : Bryden la place entre 1870 et 1873, tandis que d'autres situent la mort du dernier animal sauvage connu en 1878."
+    },
+    {
+      "heading": "Une fin passée inaperçue",
+      "refs": [
+        "source-211da374db1e0cdb38d0298b",
+        "source-57396a78c3b681dc8d167911",
+        "source-d50c456d46ea515337397d3b",
+        "source-3e615003046c9973e7128af4"
+      ],
+      "text": "Quelques quaggas avaient été envoyés dans des ménageries et des zoos d'Europe. À Londres, un essai de reproduction échoua après la mort de l'étalon, qui s'était jeté contre un mur. Le quagga de Londres mourut en 1872 et celui de Berlin en 1875.\n\nLa femelle d'Amsterdam vivait au zoo Artis depuis le 9 mai 1867. Son origine et la cause de sa mort restent obscures. Lorsqu'elle s'éteignit, personne ne comprit qu'elle était la dernière : le zoo demanda même un autre exemplaire. La confusion venait en partie du vocabulaire, car en Afrique du Sud le mot « quagga » s'appliquait à tous les zèbres. On pouvait donc croire que l'animal existait encore.\n\nLa protection arriva trop tard. Une loi sud-africaine interdit sa chasse en 1886, trois ans après la mort de la dernière femelle. Son extinction ne fut reconnue à l'échelle internationale qu'en 1900, dans le cadre d'une convention sur la protection de la faune africaine."
+    },
+    {
+      "heading": "Vestiges et tentative de recréation",
+      "refs": [
+        "source-3e615003046c9973e7128af4",
+        "source-211da374db1e0cdb38d0298b",
+        "source-57396a78c3b681dc8d167911"
+      ],
+      "text": "Il reste peu de traces matérielles du quagga. Un article de l'organisation The Nature Conservancy comptait, à sa parution, 23 peaux dans les musées du monde. La femelle d'Amsterdam, naturalisée, est conservée au centre Naturalis de Leyde, aux Pays-Bas.\n\nReinhold Rau, qui avait prélevé des tissus sur des peaux de quagga, pensait que l'on pouvait recréer l'animal à partir du zèbre des plaines. Le Quagga Project, lancé en Afrique du Sud en 1987, repose sur cette idée. Il ne pratique pas le clonage : il choisit des zèbres peu rayés et les fait se reproduire entre eux, génération après génération. Lorsque The Nature Conservancy a publié son article, des zèbres issus de ce programme vivaient notamment dans les parcs nationaux du Karoo et de Mokala. Les résultats étaient inégaux, mais à chaque génération certains animaux paraissaient plus proches du quagga.\n\nLe but est une ressemblance extérieure, qui ne prouve pas que ces zèbres soient identiques à l'animal disparu. L'article laisse d'ailleurs la question ouverte : projet de conservation novateur ou diversion coûteuse ?"
+    }
+  ],
+  "slug": "article-a7de5c9a787044c87f88309b",
+  "sources": [
+    {
+      "edition": "web-d018b5bc0bbe6330 · 2026-12-28 · 9a646313024f91189b472806cb432c0139cc044117a19c622a3f3b5bab799b9f",
+      "id": "source-211da374db1e0cdb38d0298b",
+      "locator": "https://en.wikipedia.org/wiki/Quagga",
+      "policy": {
+        "attribution": "Quagga - Wikipedia · web-d018b5bc0bbe6330 · 2026-12-28 · 9a646313024f91189b472806cb432c0139cc044117a19c622a3f3b5bab799b9f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quagga - Wikipedia · web-d018b5bc0bbe6330 · 2026-12-28 · 9a646313024f91189b472806cb432c0139cc044117a19c622a3f3b5bab799b9f",
+      "url": ""
+    },
+    {
+      "edition": "web-b2d62fb229f6889c · 2026-12-28 · fc486b1e0b7bcdcd65923e061b84a8c418a99e8fe29faa87b220112c27e44c5a",
+      "id": "source-3e615003046c9973e7128af4",
+      "locator": "https://blog.nature.org/2014/10/13/quagga-can-an-extinct-animal-be-bred-back-into-existence/",
+      "policy": {
+        "attribution": "Quagga: Can an Extinct Animal be Bred Back into Existence? · web-b2d62fb229f6889c · 2026-12-28 · fc486b1e0b7bcdcd65923e061b84a8c418a99e8fe29faa87b220112c27e44c5a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quagga: Can an Extinct Animal be Bred Back into Existence? · web-b2d62fb229f6889c · 2026-12-28 · fc486b1e0b7bcdcd65923e061b84a8c418a99e8fe29faa87b220112c27e44c5a",
+      "url": ""
+    },
+    {
+      "edition": "web-ee32346c99c54178 · 2026-12-28 · 738deaeca39b73f9f4d4fa6cb0c21181a412545e7b94cbd721fbda001608c3dc",
+      "id": "source-d50c456d46ea515337397d3b",
+      "locator": "https://histecon.fas.harvard.edu/climate-loss/extinction/quagga.html",
+      "policy": {
+        "attribution": "Visualizing Climate and Loss: Extinction · web-ee32346c99c54178 · 2026-12-28 · 738deaeca39b73f9f4d4fa6cb0c21181a412545e7b94cbd721fbda001608c3dc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Visualizing Climate and Loss: Extinction · web-ee32346c99c54178 · 2026-12-28 · 738deaeca39b73f9f4d4fa6cb0c21181a412545e7b94cbd721fbda001608c3dc",
+      "url": ""
+    },
+    {
+      "edition": "web-c4253ddd96d1b7e8 · 2026-12-28 · 8bfa08ddea7aefac11d56d853fc55797f7ff6438a83c877f64b141f6f38463c0",
+      "id": "source-5edb0d0895567aaa3c6484f9",
+      "locator": "https://www.eurekalert.org/news-releases/797257",
+      "policy": {
+        "attribution": "How a zebra lost its stripes: Rapid evolution of the quagga | EurekAlert! · web-c4253ddd96d1b7e8 · 2026-12-28 · 8bfa08ddea7aefac11d56d853fc55797f7ff6438a83c877f64b141f6f38463c0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How a zebra lost its stripes: Rapid evolution of the quagga | EurekAlert! · web-c4253ddd96d1b7e8 · 2026-12-28 · 8bfa08ddea7aefac11d56d853fc55797f7ff6438a83c877f64b141f6f38463c0",
+      "url": ""
+    },
+    {
+      "edition": "web-3c600691ebe76ee7 · 2026-12-28 · 699259d283609d52559b11cce480dc5f0f6871df553bc10e44bc87194099714a",
+      "id": "source-57396a78c3b681dc8d167911",
+      "locator": "https://www.artensterben.de/en/quagga/",
+      "policy": {
+        "attribution": "Quagga (Equus quagga quagga) - extinct mammals · web-3c600691ebe76ee7 · 2026-12-28 · 699259d283609d52559b11cce480dc5f0f6871df553bc10e44bc87194099714a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quagga (Equus quagga quagga) - extinct mammals · web-3c600691ebe76ee7 · 2026-12-28 · 699259d283609d52559b11cce480dc5f0f6871df553bc10e44bc87194099714a",
+      "url": ""
+    }
+  ],
+  "title": "Quagga",
+  "type": "Article"
+}

@@ -1,0 +1,63 @@
+{
+  "texts": {
+    "7819765e723573085bfb57cdefb2f73695ec8fbb4bcff48e088799fd5be6a28f": [
+      [
+        974,
+        986,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "3fe4822f85bcf4e207d2c4af8711e9ba5f3bd8ff1b94f11bf8bad163bd5aa271": [
+      [
+        584,
+        587,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "7819765e723573085bfb57cdefb2f73695ec8fbb4bcff48e088799fd5be6a28f": [
+      [
+        305,
+        310,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "3fe4822f85bcf4e207d2c4af8711e9ba5f3bd8ff1b94f11bf8bad163bd5aa271": [
+      [
+        553,
+        556,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "9e5932936373b269cf0903c2187c4700a04fc42a86a52be098e600651523626a": [
+      [
+        822,
+        827,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "21d078aed5a7d09c998adf3e049df917c207bfc578cd2efc05dc121ddd1de903": [
+      [
+        80,
+        86,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        631,
+        637,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Quagga",
+    "proper": false,
+    "forms": [
+      "Quagga",
+      "quaggas",
+      "Equus quagga quagga",
+      "couagga"
+    ]
+  }
+}

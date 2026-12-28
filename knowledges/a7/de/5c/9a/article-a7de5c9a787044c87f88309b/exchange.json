@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le quagga est un zèbre d'Afrique australe, sous-espèce éteinte du zèbre des plaines, dont le dernier individu est mort en 1883.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/especes-disparues",
+  "alias": "quagga",
+  "filename": "article-a7de5c9a787044c87f88309b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2ee7c5b27d5e0c65dca03da4283f976b31e4a7f4c33148d9a895ac36a6c7c6fa",
+    "layout.json": "d0fbcb84f522ed701164366fd6384175fa985e4813eab61043de5cf1e8e4ff9d",
+    "links.json": "b75a3ffdf25759966affe457493809bb08776df22730114a003a0dcea6aa1473",
+    "record.json": "3021e41e69bd796b7e23d0d9992a85d537d70ed6e4a02ea732effbb5037ae886"
+  }
+}
