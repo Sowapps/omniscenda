@@ -34,7 +34,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "08a8145f7d6d169b6c1ec7db02784ef5f503816a9dff07d3bde6ba85da48f747": [
+      [
+        202,
+        207,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ],
+      [
+        1211,
+        1216,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
   "names": {
     "title": "Domain Name System",
     "proper": true,
