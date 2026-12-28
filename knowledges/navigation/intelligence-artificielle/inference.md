@@ -9,3 +9,4 @@
 - [Mécanisme d’attention](../../fa/c6/8d/3f/article-fac68d3fd9afa64bb856f6c1/README.md)
 - [Plongement lexical](../../e9/40/e0/da/article-e940e0da0bd7e58087319f3e/README.md)
 - [Recherche vectorielle](../../4b/3b/76/33/article-4b3b7633e290d5503dd96e52/README.md)
+- [Réglage fin](../../7d/29/ae/05/article-7d29ae059ab93809b8ed7f49/README.md)
