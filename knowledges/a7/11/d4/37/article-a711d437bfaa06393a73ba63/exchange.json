@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Technique agricole consistant à aménager les terrains en pente en paliers horizontaux, souvent soutenus par des murets, pour cultiver et limiter l'érosion.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/agronomie",
+  "alias": "culture-en-terrasses",
+  "filename": "article-a711d437bfaa06393a73ba63.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "aeb8752ca485eb8678ba111f0e6fcc35935db845cdeefcc2bb376ee03d41bad5",
+    "layout.json": "0904d9e128787d19061acc834362c2d160a9aca6a0f753f48244449a00339f52",
+    "links.json": "2104e607219486c4bc584f9a3961d4152d0d89e546b6eda4d8b426495deb8326",
+    "record.json": "70d01ebfb0f7c0b7d5dea0ee154d7819b5cbf9456b4f713f5034a50b702540bf"
+  }
+}
