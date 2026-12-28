@@ -1,6 +1,44 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "de369a8d93a646d8fdecfce47da532f21dfd94cdba43afec8b74ad553526f66d": [
+      [
+        220,
+        224,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ],
+    "22a7edcd0d3787c958f23fd81a9f1b20a9f5171f8bb6a21e8e862895c5f94f5f": [
+      [
+        83,
+        87,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        105,
+        108,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        128,
+        131,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ],
+      [
+        630,
+        635,
+        "article-3a30e7b01697bff36a735c69"
+      ]
+    ]
+  },
+  "refused": {
+    "e180a8ddb3efccf39dd34b4dc4fb880bd4a89a93388c8712c1339dfa422cc5b6": [
+      [
+        239,
+        246,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "JSON-RPC",
     "proper": true,
