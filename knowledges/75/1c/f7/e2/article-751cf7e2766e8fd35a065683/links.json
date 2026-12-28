@@ -1,11 +1,49 @@
 {
-  "texts": {},
+  "texts": {
+    "3165e05c9922deca837c13cc4dc3e189d9416e3b0b33a9ed02cd0cfb1b16100b": [
+      [
+        364,
+        374,
+        "article-377b91ca0ffca89d6bd44981"
+      ]
+    ],
+    "4f0eb876df82fcc7303af6d4e82b43efa5d00e08eea15762b6d083709cdd153c": [
+      [
+        20,
+        26,
+        "article-6ac8e14aa94484eb044b0d1c"
+      ]
+    ],
+    "d2ff5e9beb6ac2f4beb3988e2aa845f211e794613b387a494bbb9a3a932f6eb9": [
+      [
+        542,
+        545,
+        "article-f6f890c36eca8f49325f6ff4"
+      ]
+    ],
+    "b3f908cab1ad0acdb16c296d69c15498df6151ce8c2347b41312ae50f125eced": [
+      [
+        420,
+        434,
+        "article-96625b967e4d609485d74c7e"
+      ]
+    ],
+    "74ea109c2d2983a77bc16c647debf5bfa84888ec045573927ac8977fb630ea0a": [
+      [
+        938,
+        963,
+        "article-f4895000f177729e710b434f"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Index de base de données",
+    "proper": false,
     "forms": [
-      "index de base de données",
-      "index de bases de données"
+      "Index de base de données",
+      "index de bases de données",
+      "index de base de données"
     ]
   }
 }
