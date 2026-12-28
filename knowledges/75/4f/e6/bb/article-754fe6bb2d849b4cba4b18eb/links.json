@@ -1,0 +1,58 @@
+{
+  "texts": {
+    "0666e5d381517840803298ae5e9c0f9005aab7466cac0b746eccb87e61171779": [
+      [
+        158,
+        166,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "612d84656bfb95ef8c8dc139959a2b7ab55b44284b1d9ca3e5842e1d44e87dde": [
+      [
+        121,
+        129,
+        "article-816cf674d9dfb153c6310f34"
+      ],
+      [
+        511,
+        517,
+        "article-5e7d5006ce04c05f68e90d6b"
+      ]
+    ],
+    "36bb8d783288d18bf6402bfb2a2378d178ced502e0da87d9c890736c557c927c": [
+      [
+        406,
+        415,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        840,
+        846,
+        "article-f3898148f6ad193d945361c8"
+      ]
+    ]
+  },
+  "refused": {
+    "0666e5d381517840803298ae5e9c0f9005aab7466cac0b746eccb87e61171779": [
+      [
+        158,
+        166,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "99fb16f0eeb83d326cc8525853bdc66c62167d099fbed07d19d8f477e3d9b882": [
+      [
+        280,
+        287,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Cirque de Navacelles",
+    "proper": true,
+    "forms": [
+      "Cirque de Navacelles"
+    ]
+  }
+}
