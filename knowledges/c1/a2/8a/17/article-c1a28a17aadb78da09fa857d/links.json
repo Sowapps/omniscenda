@@ -1,9 +1,76 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "cb0b427cbd26231eeca3d1c626c7bbcbafe596d5b9613d9bae2948f1bc5fd370": [
+      [
+        49,
+        83,
+        "article-19713b9265f4454ae4b8fb78"
+      ],
+      [
+        100,
+        125,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        680,
+        705,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ],
+    "0bd7f2e0bbb74ff0a5a879d9b1df57e461954648197842c1e5e33a510d98d4cd": [
+      [
+        340,
+        359,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ],
+    "576d2adfa03fdf8ad6fc7a534890549be845458006defc6bb6d21a50a14bcd6c": [
+      [
+        400,
+        424,
+        "article-ecd59cc71faaf85b577adf51"
+      ]
+    ],
+    "322606f574dae3bc435aa5b2f38d27363483684706a1eb3c58c9558721a24865": [
+      [
+        320,
+        328,
+        "article-747a74931739546390f541b6"
+      ],
+      [
+        374,
+        394,
+        "article-ac64669a09fcc4880a29077e"
+      ]
+    ]
+  },
+  "refused": {
+    "322606f574dae3bc435aa5b2f38d27363483684706a1eb3c58c9558721a24865": [
+      [
+        861,
+        870,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "509e7422449da3b059d060106ba2c32eb1b9c2f2a4339c7047db9f469656a6c2": [
+      [
+        38,
+        45,
+        "article-50c0e44979242ee880c9e7ad"
+      ],
+      [
+        791,
+        800,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Extraction d’information",
+    "proper": false,
     "forms": [
+      "Extraction d’information",
+      "extraction d’informations",
       "extraction d'informations",
       "information extraction"
     ]
