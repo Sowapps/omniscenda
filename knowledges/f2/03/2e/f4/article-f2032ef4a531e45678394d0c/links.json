@@ -1,9 +1,27 @@
 {
-  "texts": {},
+  "texts": {
+    "7103c44ccb632c47af48b9164edb0ee0dc4bdf796d670bebd74d6443494bef47": [
+      [
+        172,
+        180,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "1c9309c285fa0eaabfa03471be6b92719d8406c434223d59295243dd36315f65": [
+      [
+        2,
+        36,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Cœur humain",
+    "proper": false,
     "forms": [
+      "Cœur humain",
+      "cœurs humains",
       "cœur de l'être humain",
       "cœur de l'homme"
     ]
