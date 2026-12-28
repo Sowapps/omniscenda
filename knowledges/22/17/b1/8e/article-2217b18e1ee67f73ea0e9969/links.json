@@ -1,9 +1,63 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e9f1dc2fd4772c952c5c8f561986e468df1e40c1a70053f7c0dc7225c3142808": [
+      [
+        297,
+        307,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        603,
+        610,
+        "article-f0e0da4f6a9e6bd9938fd14f"
+      ]
+    ],
+    "3719535c53705cddc7cce662c455918734ecb8ab78bacb6ce48a119c7331ae4a": [
+      [
+        181,
+        207,
+        "article-0680bd7226500bf10be4fd9b"
+      ],
+      [
+        723,
+        727,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ],
+    "e0d8bfc34084d41f25bdb85a4fee05cbb322343cc984304fc71315b8e7bad766": [
+      [
+        706,
+        710,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ],
+    "ac72dc714ecc150994bf024893560849b1dc383315dda1293776695703a30064": [
+      [
+        784,
+        787,
+        "article-98cade58155cd017710310bf"
+      ]
+    ]
+  },
+  "refused": {
+    "ac72dc714ecc150994bf024893560849b1dc383315dda1293776695703a30064": [
+      [
+        172,
+        180,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        1019,
+        1027,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
   "names": {
     "title": "Stockage web",
+    "proper": false,
     "forms": [
+      "Stockage web",
       "Web Storage",
       "API Web Storage",
       "stockage DOM",
