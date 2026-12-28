@@ -32,7 +32,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "d160ac4d6c6edadbc8c35047f463fedb9564a043ec8893b09e2922377c440584": [
+      [
+        774,
+        788,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ],
+      [
+        1025,
+        1030,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
   "names": {
     "title": "RFC 1035 — Formats des messages et des enregistrements DNS",
     "proper": true,
