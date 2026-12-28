@@ -3,10 +3,14 @@
   "refused": {},
   "names": {
     "title": "Réseau de neurones convolutif",
+    "proper": false,
     "forms": [
+      "Réseau de neurones convolutif",
+      "réseaux de neurones convolutifs",
+      "réseau neuronal convolutif",
+      "réseaux neuronaux convolutifs",
       "CNN",
       "ConvNet",
-      "réseau neuronal convolutif",
       "réseau de neurones à convolution",
       "réseau neuronal à convolution",
       "réseau convolutif"
