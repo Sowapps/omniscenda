@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Méthode de conception de sites web, en informatique, dont la mise en page s'ajuste automatiquement à la taille de l'écran et à l'appareil utilisé.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/navigateurs",
+  "alias": "conception-web-adaptative",
+  "filename": "article-0f33a4ddf53eff79c1d017e6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9bca0ffca5b069b8022246f386455d9d49d6eddc6f253d46710cd1e2ce927199",
+    "layout.json": "98c14ba4dad0055e2755fa8f1a9a1202eb942988138b1c823ad06ac3770e0afd",
+    "links.json": "4e4ca8d0a0f62d59e613b8922a96eb96369a2375aca962e1044de358d7c9e730",
+    "record.json": "217fce192462ca725d63a50d0d212d5a74d8d7590d120e297f2bc927e87a180c"
+  }
+}

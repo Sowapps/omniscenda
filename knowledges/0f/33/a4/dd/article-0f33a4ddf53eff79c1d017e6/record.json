@@ -1,0 +1,194 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0f33a4ddf53eff79c1d017e6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La conception web adaptative, souvent désignée par l'expression anglaise « responsive web design », est une manière de concevoir les sites web pour que leur mise en page s'ajuste d'elle-même à la taille de l'écran et à l'appareil utilisé : téléphone, tablette, ordinateur ou téléviseur, par exemple. Il ne s'agit pas d'une technologie unique, mais d'une démarche qui réunit plusieurs bonnes pratiques. Le concepteur web Ethan Marcotte a forgé l'expression anglaise en 2010. Il décrivait alors trois ingrédients techniques : une grille fluide, des images flexibles et des requêtes média, c'est-à-dire des règles de présentation appliquées seulement si l'affichage remplit certaines conditions.",
+  "leadRefs": [
+    "source-2bea119ce9ede9edf5770cb7",
+    "source-88653049b8f2cebbc8110b3e",
+    "source-65ff1e322d2b07ffdf772811"
+  ],
+  "policy": {
+    "attribution": "Conception web adaptative",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le problème des largeurs fixes",
+      "refs": [
+        "source-2bea119ce9ede9edf5770cb7",
+        "source-88653049b8f2cebbc8110b3e"
+      ],
+      "text": "Une page HTML sans aucune mise en forme est déjà fluide : quand on rétrécit la fenêtre, le navigateur répartit de nouveau le texte sur la largeur disponible. Les difficultés viennent ensuite. Sur un grand écran, des lignes très longues se lisent mal. Si l'on répartit le texte en colonnes pour les raccourcir, ces colonnes risquent d'être écrasées sur un téléphone. Une largeur fixe ne règle rien : elle oblige à faire défiler la page sur un petit écran et laisse de grands vides sur un écran large.\n\nLa fluidité seule ne suffit pas non plus. Dans son article fondateur, Marcotte prend l'exemple d'une page de magazine fictive bâtie sur une grille souple. Dans une petite fenêtre, l'illustration est coupée et les images du bas deviennent trop petites pour être lisibles. Sur un écran large, au contraire, les images grandissent au point d'étouffer ce qui les entoure. Il faut donc pouvoir changer l'organisation de la page, et pas seulement l'étirer."
+    },
+    {
+      "heading": "Naissance de l'expression",
+      "refs": [
+        "source-2bea119ce9ede9edf5770cb7",
+        "source-88653049b8f2cebbc8110b3e"
+      ],
+      "text": "Avant que cette démarche ne devienne courante, les développeurs parlaient plutôt de conception web mobile, avec un but proche : faire fonctionner un site sur des appareils aux écrans différents. Dans son article de 2010, publié par le magazine en ligne A List Apart, Marcotte raconte que des clients lui demandaient de plus en plus « un site pour iPhone ». Il doute qu'on puisse continuer à créer une version particulière pour chaque nouvel appareil et propose de traiter ces affichages comme les facettes d'une même expérience.\n\nIl rapproche son idée de l'architecture dite réactive, qui étudie comment un lieu peut réagir à la présence des personnes, par exemple en réglant la température ou l'éclairage d'une pièce qui se remplit. Certaines techniques existaient déjà : des concepteurs avaient expérimenté des mises en page sensibles à la résolution, surtout au moyen de scripts, et le W3C, l'organisme qui élabore des standards du web, avait créé les requêtes média. Marcotte précise qu'Internet Explorer ne les prenait pas encore en charge à l'époque, mais que Microsoft s'était engagé à le faire dans la version 9."
+    },
+    {
+      "heading": "Grilles, images et requêtes média",
+      "refs": [
+        "source-88653049b8f2cebbc8110b3e",
+        "source-8d97d2e0c9158a7b050d69a2",
+        "source-65ff1e322d2b07ffdf772811"
+      ],
+      "text": "La grille fluide définit la largeur des colonnes en proportions, par exemple en pourcentages, et non en dimensions figées. Les images flexibles suivent le même principe : une règle CSS, le langage qui décrit la présentation des pages, fixe leur largeur maximale à 100 % de l'élément qui les contient, de sorte qu'elles rétrécissent avec lui.\n\nLes requêtes média permettent d'aller plus loin. Elles appliquent des styles seulement si une condition est remplie, par exemple si la zone d'affichage dépasse une certaine largeur. Le seuil où la mise en page change s'appelle un point de rupture. Une page peut ainsi passer de trois colonnes à deux, ou déplacer son menu. Les requêtes peuvent aussi porter sur d'autres caractéristiques, comme l'usage d'un écran tactile plutôt que d'une souris.\n\nUne indication placée dans le code de la page, la balise « viewport », complète l'ensemble. Elle demande au navigateur mobile d'utiliser la largeur réelle de l'appareil. MDN, la documentation pour développeurs de Mozilla, donne l'exemple d'un navigateur qui, sans elle, composerait la page comme sur une zone large de 980 pixels : les règles prévues pour les petits écrans ne se déclencheraient alors pas comme voulu."
+    },
+    {
+      "heading": "Du petit écran au grand",
+      "refs": [
+        "source-65ff1e322d2b07ffdf772811",
+        "source-2bea119ce9ede9edf5770cb7"
+      ],
+      "text": "Deux démarches sont possibles. On peut partir de la version la plus large, puis réorganiser les éléments à mesure que l'espace diminue. On peut aussi commencer par le plus petit affichage et enrichir la mise en page quand la place augmente : c'est l'approche dite « mobile d'abord » (« mobile first »), que MDN juge assez souvent préférable.\n\nLes outils ont aussi évolué depuis l'article de Marcotte. Deux systèmes de mise en page du langage CSS, Flexbox et Grid, permettent de créer des composants souples sans requête média. Flexbox répartit l'espace entre des éléments qui peuvent s'étirer ou se resserrer. Grid organise une grille : on peut, par exemple, lui demander de placer côte à côte autant de fiches d'au moins 200 pixels de large que la colonne peut en contenir. Le nombre de fiches dépend alors de l'espace offert au composant, et non de la largeur de l'écran. MDN conseille de combiner ces méthodes avec les requêtes média plutôt que de les opposer."
+    },
+    {
+      "heading": "Le poids des images",
+      "refs": [
+        "source-8d97d2e0c9158a7b050d69a2",
+        "source-7c9fb8c276b6819a386aed36"
+      ],
+      "text": "Réduire une image à l'écran ne réduit pas le fichier téléchargé. Un article de MSDN Magazine, revue de Microsoft, posait déjà la question à l'époque où Internet Explorer 10 n'existait qu'en version préliminaire : pourquoi consommer la connexion d'un visiteur mobile faute d'avoir préparé une image plus petite ? Des fonctions du langage HTML, apparues en 2014, répondent à ce besoin. L'attribut « srcset » propose au navigateur plusieurs fichiers, l'attribut « sizes » lui indique la largeur que l'image doit occuper, et l'élément « picture » permet à l'auteur de préciser quel fichier charger selon le contexte.\n\nCes outils demandent du soin. Selon l'édition 2024 du Web Almanac, bilan de l'état du web publié par le projet HTTP Archive, un attribut « sizes » sur cinq était assez inexact sur ordinateur pour que le navigateur choisisse un fichier mal adapté. Les auteurs estiment qu'un quart des pages pour ordinateur utilisant des fichiers décrits par leur largeur chargeaient ainsi au moins 180 Ko (kilooctets) de données d'image inutiles. Cette estimation ne vaut que pour ces pages, et non pour l'ensemble du web."
+    },
+    {
+      "heading": "Lecture agrandie et accessibilité",
+      "refs": [
+        "source-2005dee054b163b532e67669"
+      ],
+      "text": "La conception adaptative ne sert pas qu'aux téléphones. Quand une personne malvoyante agrandit une page sur son ordinateur, le contenu grossit et la zone d'affichage rétrécit d'autant. Une page capable de se réorganiser peut alors passer sur une seule colonne et se lire par simple défilement vertical.\n\nLes règles internationales d'accessibilité du web, appelées WCAG et publiées par le World Wide Web Consortium, contiennent un critère sur ce point, nommé « Reflow » (redistribution du contenu). Pour les langues écrites horizontalement, il demande que le contenu, sauf exceptions, se réorganise dans une largeur équivalant à 320 pixels CSS. Le pixel CSS est une unité de référence du web, distincte des points physiques de l'écran. Cette largeur correspond à une zone d'affichage de 1280 pixels CSS agrandie à 400 %. Le document explicatif du consortium la présente comme un minimum raisonnable, qui correspondait à la largeur d'affichage de petits téléphones courants lors de la rédaction du critère. Déplacer un contenu n'est pas considéré comme une perte tant que l'utilisateur peut encore y accéder. L'agrandissement peut toutefois révéler des défauts : une publicité maintenue à une position fixe peut, par exemple, masquer une partie de la page."
+    },
+    {
+      "heading": "Un seul site ou des versions séparées",
+      "refs": [
+        "source-ee1137571e5fa9b5dee99eb8",
+        "source-88653049b8f2cebbc8110b3e",
+        "source-2bea119ce9ede9edf5770cb7",
+        "source-8d97d2e0c9158a7b050d69a2"
+      ],
+      "text": "L'autre solution consiste à maintenir une version mobile distincte, parfois à une adresse différente. La documentation de Google destinée aux éditeurs de sites souligne une conséquence pratique : avec la conception adaptative, le contenu est le même sur mobile et sur ordinateur, alors que des versions séparées doivent être gardées équivalentes. L'enjeu touche la visibilité des sites, car ce moteur s'appuie sur la version mobile des pages pour les indexer et les classer. Google recommande très fortement que les pages existent en version mobile, sans en faire une condition pour figurer dans ses résultats. Un site adaptatif répond aussi à cette recommandation : il n'est pas nécessaire de créer un site mobile séparé.\n\nUn site unique n'est pas pour autant toujours le meilleur choix. Marcotte admettait dès 2010 que des sites séparés peuvent se justifier, notamment quand les visiteurs mobiles ont des objectifs plus limités. L'article de MSDN Magazine, écrit alors que la méthode en était encore à ses débuts, invitait lui aussi à examiner les besoins avant de se lancer. Il mettait cependant en garde contre l'idée qu'un visiteur mobile n'aurait pas besoin de toutes les informations. Selon lui, s'adapter signifie aussi réfléchir à l'ordre des contenus et à la taille des zones à toucher, et pas seulement à la largeur de l'écran."
+    }
+  ],
+  "slug": "article-0f33a4ddf53eff79c1d017e6",
+  "sources": [
+    {
+      "edition": "web-42125ae10b82709d · 2026-12-27 · 37480129cb82b557686286250953f67cfbac20af5ca32d9f8b7f1d22e2e55e34",
+      "id": "source-2bea119ce9ede9edf5770cb7",
+      "locator": "https://developer.mozilla.org/ja/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+      "policy": {
+        "attribution": "レスポンシブウェブデザイン - ウェブ開発の学習 | MDN · web-42125ae10b82709d · 2026-12-27 · 37480129cb82b557686286250953f67cfbac20af5ca32d9f8b7f1d22e2e55e34",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "レスポンシブウェブデザイン - ウェブ開発の学習 | MDN · web-42125ae10b82709d · 2026-12-27 · 37480129cb82b557686286250953f67cfbac20af5ca32d9f8b7f1d22e2e55e34",
+      "url": ""
+    },
+    {
+      "edition": "web-197db42156b0b0ab · 2026-12-27 · e1fc04a3cf51418975fd40725f2996ac1a9a7027ef9a066f3de39163de5f439d",
+      "id": "source-88653049b8f2cebbc8110b3e",
+      "locator": "https://alistapart.com/article/responsive-web-design/",
+      "policy": {
+        "attribution": "Responsive Web Design – A List Apart · web-197db42156b0b0ab · 2026-12-27 · e1fc04a3cf51418975fd40725f2996ac1a9a7027ef9a066f3de39163de5f439d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Responsive Web Design – A List Apart · web-197db42156b0b0ab · 2026-12-27 · e1fc04a3cf51418975fd40725f2996ac1a9a7027ef9a066f3de39163de5f439d",
+      "url": ""
+    },
+    {
+      "edition": "web-289d81b194d06ce2 · 2026-12-27 · 1728b1b84adb619fed5359aacc4fa4da10117d402bb49348351de409e4834d95",
+      "id": "source-65ff1e322d2b07ffdf772811",
+      "locator": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Media_queries",
+      "policy": {
+        "attribution": "Media query fundamentals - Learn web development | MDN · web-289d81b194d06ce2 · 2026-12-27 · 1728b1b84adb619fed5359aacc4fa4da10117d402bb49348351de409e4834d95",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Media query fundamentals - Learn web development | MDN · web-289d81b194d06ce2 · 2026-12-27 · 1728b1b84adb619fed5359aacc4fa4da10117d402bb49348351de409e4834d95",
+      "url": ""
+    },
+    {
+      "edition": "web-b99f6285e0980918 · 2026-12-27 · fb17e4529487b8ba96d041a721ba97cd0b2f2d61b26ef1881f0669a6522dd8c5",
+      "id": "source-8d97d2e0c9158a7b050d69a2",
+      "locator": "https://learn.microsoft.com/en-us/archive/msdn-magazine/2011/november/html5-responsive-web-design",
+      "policy": {
+        "attribution": "HTML5 - Responsive Web Design | Microsoft Learn · web-b99f6285e0980918 · 2026-12-27 · fb17e4529487b8ba96d041a721ba97cd0b2f2d61b26ef1881f0669a6522dd8c5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTML5 - Responsive Web Design | Microsoft Learn · web-b99f6285e0980918 · 2026-12-27 · fb17e4529487b8ba96d041a721ba97cd0b2f2d61b26ef1881f0669a6522dd8c5",
+      "url": ""
+    },
+    {
+      "edition": "web-6407ca821fbb413b · 2026-12-27 · c3c38bb1d4a2b23c3e61f577e4c5b28abd5e2ab40fc2eac2d39cdc682d057e98",
+      "id": "source-7c9fb8c276b6819a386aed36",
+      "locator": "https://almanac.httparchive.org/en/2024/media",
+      "policy": {
+        "attribution": "Media | 2024 | The Web Almanac by HTTP Archive · web-6407ca821fbb413b · 2026-12-27 · c3c38bb1d4a2b23c3e61f577e4c5b28abd5e2ab40fc2eac2d39cdc682d057e98",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Media | 2024 | The Web Almanac by HTTP Archive · web-6407ca821fbb413b · 2026-12-27 · c3c38bb1d4a2b23c3e61f577e4c5b28abd5e2ab40fc2eac2d39cdc682d057e98",
+      "url": ""
+    },
+    {
+      "edition": "web-027513b28a488ff1 · 2026-12-27 · 56ffb853d767f05fe4f362f5b189e7c0e50c523d330238a246c6a069fef00364",
+      "id": "source-2005dee054b163b532e67669",
+      "locator": "https://www.w3.org/WAI/WCAG21/Understanding/reflow",
+      "policy": {
+        "attribution": "Understanding Success Criterion 1.4.10: Reflow | WAI | W3C · web-027513b28a488ff1 · 2026-12-27 · 56ffb853d767f05fe4f362f5b189e7c0e50c523d330238a246c6a069fef00364",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Understanding Success Criterion 1.4.10: Reflow | WAI | W3C · web-027513b28a488ff1 · 2026-12-27 · 56ffb853d767f05fe4f362f5b189e7c0e50c523d330238a246c6a069fef00364",
+      "url": ""
+    },
+    {
+      "edition": "web-e63fd17bbddea440 · 2026-12-27 · 134d1e00742b1d0f6acc96b5255807855648635b85d2ceb80ebe153352dc9b3c",
+      "id": "source-ee1137571e5fa9b5dee99eb8",
+      "locator": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+      "policy": {
+        "attribution": "Mobile-first Indexing Best Practices | Google Search Central | Documentation | Google for Developers · web-e63fd17bbddea440 · 2026-12-27 · 134d1e00742b1d0f6acc96b5255807855648635b85d2ceb80ebe153352dc9b3c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mobile-first Indexing Best Practices | Google Search Central | Documentation | Google for Developers · web-e63fd17bbddea440 · 2026-12-27 · 134d1e00742b1d0f6acc96b5255807855648635b85d2ceb80ebe153352dc9b3c",
+      "url": ""
+    }
+  ],
+  "title": "Conception web adaptative",
+  "type": "Article"
+}
