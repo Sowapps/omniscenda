@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Pizza new-yorkaise",
+    "proper": false,
     "forms": [
+      "Pizza new-yorkaise",
+      "pizzas new-yorkaises",
       "pizza de style new-yorkais",
       "pizza style New York",
       "New York-style pizza"
