@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Le fumage alimentaire est un procédé de conservation et d'aromatisation des aliments, surtout viandes et poissons, par exposition à la fumée de bois.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/conservation",
+  "alias": "fumage-alimentaire",
+  "filename": "article-8ffab89e9ba9efdb3a6b092d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8476e31c0103a2f8663f7c50f8d28abf70b2abdf5b701c5b13129ed498a1503d",
+    "layout.json": "1de293b32125550c596aac0b47c14de09080b228b178b1db1ba0363e62bc492f",
+    "links.json": "19ddd14942d935f75baa3e782e63f2801840cad8348d6c53e9559374ccba835f",
+    "record.json": "7ba7fcf767f2f92544b28b6675633ff23e4c8324e7cb00094626d59b9de33a92"
+  }
+}
