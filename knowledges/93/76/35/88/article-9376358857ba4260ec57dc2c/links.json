@@ -1,9 +1,66 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c46a373bad844486f28c5ccdc3cd6c7ca2c2d99ed0d6eab08628782e32080048": [
+      [
+        860,
+        864,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "b70d52bb5c6e44f767c629b018c5c4072ed5c30d13d9caa278b468332e95ef73": [
+      [
+        646,
+        658,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "ce949bf396f0f72a328f6e5933bba574b06adfeeb2c9f6cd4f4cae5c78d232db": [
+      [
+        77,
+        84,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        1210,
+        1225,
+        "article-f3ff1c3073dfb2bbac5524fd"
+      ]
+    ],
+    "79d48a40bb9abab7b46ab49bbc13a65f1421b9fdcfef3185b53fb56facbb919a": [
+      [
+        308,
+        324,
+        "article-a2c238e3ca62ce04e6c7f3ef"
+      ]
+    ]
+  },
+  "refused": {
+    "dd07f2494d132a815193cd68f8dd3b29c57fa27222aaf49a800c5290dc68233a": [
+      [
+        126,
+        143,
+        "article-8a4a8eb14dfd87304df27e84"
+      ],
+      [
+        144,
+        148,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "79d48a40bb9abab7b46ab49bbc13a65f1421b9fdcfef3185b53fb56facbb919a": [
+      [
+        261,
+        278,
+        "article-8a4a8eb14dfd87304df27e84"
+      ]
+    ]
+  },
   "names": {
     "title": "Pile informatique",
+    "proper": false,
     "forms": [
+      "Pile informatique",
+      "piles informatiques",
       "pile",
       "stack",
       "pile LIFO"
