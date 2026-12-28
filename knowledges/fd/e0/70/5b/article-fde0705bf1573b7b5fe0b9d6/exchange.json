@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "La prairie tempérée est un biome terrestre des régions de climat tempéré, étudié en écologie, dominé par les graminées et presque dépourvu d'arbres.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/ecosystemes",
+  "alias": "prairie-temperee",
+  "filename": "article-fde0705bf1573b7b5fe0b9d6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c60caf89c1daad5ecf1a2e4affbb5fcb5429fffe87db0afa779d2b56fae5a61d",
+    "layout.json": "6fb465cbcdf9389732f765926459b6ad38f9e7837cff5b736285ed34947b6890",
+    "links.json": "76a3b40ff5ab9d14c0eb7e5ceab7fe6967d98c270b92b8b849c02523f1e08762",
+    "record.json": "9cdd60f042105bb71da9dde5d2756e023be62401757336249ea3bee89e9ecf64"
+  }
+}
