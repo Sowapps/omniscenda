@@ -1,0 +1,13 @@
+{
+  "texts": {},
+  "refused": {},
+  "names": {
+    "title": "Appel de fonction par modèle de langage",
+    "forms": [
+      "appel de fonctions",
+      "appel d'outils",
+      "function calling",
+      "tool calling"
+    ]
+  }
+}
