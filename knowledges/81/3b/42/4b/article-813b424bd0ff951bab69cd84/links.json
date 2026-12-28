@@ -1,9 +1,60 @@
 {
-  "texts": {},
+  "texts": {
+    "b5d6c31094a434347571c0239a811a6ed77e10b5616a39c0a2549cc2ed16c88b": [
+      [
+        27,
+        44,
+        "article-b9ace65ea47b88b25afbe2a7"
+      ],
+      [
+        250,
+        256,
+        "article-870d7094e32f29dc5c0a271c"
+      ],
+      [
+        406,
+        413,
+        "article-37032e6815b21787981d3750"
+      ]
+    ],
+    "2450016f65e7cde8abfefcc9f47188f69cf45feb769a2fb87f6b73834830d383": [
+      [
+        369,
+        379,
+        "article-9b4aea7b686d49b25e8d7c30"
+      ],
+      [
+        416,
+        420,
+        "article-0499164493f19f2b253121f1"
+      ],
+      [
+        1131,
+        1137,
+        "article-f31260106ce1ddbb12ee0a50"
+      ]
+    ],
+    "aaf807875a048b71e3a3968fe596d022ebb6488e8ccc033db353b874dc935d49": [
+      [
+        796,
+        806,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "efd3374d0f28afa2b45f97d9db101f669464073ca67434d85101ed5eb981017b": [
+      [
+        811,
+        814,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Sushi",
+    "proper": false,
     "forms": [
+      "Sushi",
       "sushis",
       "zushi",
       "寿司"
