@@ -1,9 +1,85 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "93f2a8b81530207d1716b26af24c6a17a5727bf07b290f7832d85e0f0fdefad3": [
+      [
+        107,
+        115,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "a3871a2c3694456a0ebd293e9a21e44878de88b394167e59b57a3db92900f2f5": [
+      [
+        1158,
+        1175,
+        "article-35989a4fc91ae636ddab79f4"
+      ],
+      [
+        1315,
+        1335,
+        "article-c6c90d65fabecc02d62bd252"
+      ]
+    ],
+    "3f8c2f38b3f932bf78ea99c4bd20ef3386e1da52e4933d1bdef0b238e411e945": [
+      [
+        349,
+        361,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        435,
+        470,
+        "article-4a941c9b2a13b70fcfba5089"
+      ]
+    ],
+    "c9511f4071c2f7e7b031e59da2ea8fdfdcee786afd07b2c7323ca0f9982f2753": [
+      [
+        298,
+        332,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "a3871a2c3694456a0ebd293e9a21e44878de88b394167e59b57a3db92900f2f5": [
+      [
+        1292,
+        1308,
+        "article-a5a09675fab31bfcea292fe1"
+      ]
+    ],
+    "82236d459e748c98db749f5856d592236484aee05ceb36fa3adc67e1d3a5bb92": [
+      [
+        297,
+        309,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "c9511f4071c2f7e7b031e59da2ea8fdfdcee786afd07b2c7323ca0f9982f2753": [
+      [
+        924,
+        954,
+        "article-41ae7e23e246b1ca2903e2d0"
+      ]
+    ],
+    "e661f56221677ee18db168b9a15dac63b1a031590224a08c5fccd4e50743bb9e": [
+      [
+        150,
+        170,
+        "article-c6c90d65fabecc02d62bd252"
+      ],
+      [
+        379,
+        394,
+        "article-a8f13ed5d27e2e3f7867ce58"
+      ]
+    ]
+  },
   "names": {
     "title": "Cerveau humain",
+    "proper": false,
     "forms": [
+      "Cerveau humain",
+      "cerveaux humains",
       "cerveau de l'homme",
       "cerveau de l'être humain"
     ]
