@@ -1,9 +1,105 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "759096b6d6dcda83e48bb266bd89e6a50af282651f780f0624fe8b007d2e8f8a": [
+      [
+        50,
+        64,
+        "article-57abe7d759bcffb4f040ce45"
+      ],
+      [
+        182,
+        186,
+        "article-fba73214e60ba237adbf99cd"
+      ],
+      [
+        234,
+        237,
+        "article-77f356d21011ed66427eda33"
+      ]
+    ],
+    "848d24b4ec3c57566441d0f6d1801b131e5ab15004787737b2bd567465046923": [
+      [
+        732,
+        735,
+        "article-fd03f2a1084fb5d7f1dbf4d8"
+      ],
+      [
+        803,
+        813,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ],
+    "db9c7901b1062835d98c32767ef8a18047b49a4461cb188b25d3a7f0b4961cb3": [
+      [
+        47,
+        63,
+        "article-a2c238e3ca62ce04e6c7f3ef"
+      ],
+      [
+        79,
+        83,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "0f1e35dd76f1e0c430219b60526e028ce5ad05b4f0e7f3004aac929bc06cf91a": [
+      [
+        1189,
+        1196,
+        "article-50747075d67578d24e74ec08"
+      ]
+    ]
+  },
+  "refused": {
+    "848d24b4ec3c57566441d0f6d1801b131e5ab15004787737b2bd567465046923": [
+      [
+        732,
+        735,
+        "article-c04befbb7f43009576bfbb0e"
+      ],
+      [
+        933,
+        936,
+        "article-c04befbb7f43009576bfbb0e"
+      ]
+    ],
+    "db9c7901b1062835d98c32767ef8a18047b49a4461cb188b25d3a7f0b4961cb3": [
+      [
+        720,
+        730,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "0f1e35dd76f1e0c430219b60526e028ce5ad05b4f0e7f3004aac929bc06cf91a": [
+      [
+        842,
+        850,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        913,
+        920,
+        "article-50747075d67578d24e74ec08"
+      ],
+      [
+        1336,
+        1344,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "90f0b4bc7e243cf9386b88fcec8a479d6a4369463c77ec86b24a3f2fae730de7": [
+      [
+        569,
+        572,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
   "names": {
     "title": "Moteur de rendu",
+    "proper": false,
     "forms": [
+      "Moteur de rendu",
+      "moteurs de rendu",
       "moteur de rendu HTML",
       "moteur de rendu web"
     ]
