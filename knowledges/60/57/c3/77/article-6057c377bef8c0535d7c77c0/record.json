@@ -1,0 +1,187 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6057c377bef8c0535d7c77c0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "OASIS, sigle de l'anglais Organization for the Advancement of Structured Information Standards (« organisation pour l'avancement des normes d'information structurée »), est un consortium international à but non lucratif qui élabore des normes techniques pour l'informatique. Aussi appelé OASIS Open, il réunit des organisations et des membres individuels. Il est né en 1993 sous le nom de SGML Open et a changé de nom en 1998. Ses travaux portent notamment sur les documents bureautiques, avec le format OpenDocument, sur la sécurité, sur les services web, c'est-à-dire les échanges entre programmes à travers le réseau, et sur le commerce électronique. Certaines de ses normes ont ensuite été reprises par l'Organisation internationale de normalisation (ISO).",
+  "leadRefs": [
+    "source-90f3021f20e4e59960fcee9d",
+    "source-a2a47ab908c3e991776bde76",
+    "source-a06a0b0b1a3d2721231b26c7",
+    "source-58089615c7e640a806aa41f3"
+  ],
+  "policy": {
+    "attribution": "OASIS (organisation)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De SGML Open à OASIS",
+      "refs": [
+        "source-90f3021f20e4e59960fcee9d",
+        "source-33af68bc414933678335ac5f"
+      ],
+      "text": "L'organisation porte d'abord le nom de la technologie qu'elle défend. Le SGML (Standard Generalized Markup Language) est un langage de balisage : il sert à marquer la structure d'un document au moyen de balises. Selon Wikipédia, SGML Open est à l'origine, en 1993, une association professionnelle de vendeurs d'outils SGML. Elle cherche surtout à faire adopter ce langage par des activités pédagogiques, tout en menant quelques travaux techniques.\n\nLe secteur se tourne ensuite vers le XML, un autre langage de balisage. En 1998, l'association élargit donc son domaine et prend le nom d'OASIS. Toujours selon Wikipédia, son activité se déplace alors de la promotion vers la rédaction de spécifications, c'est-à-dire de descriptions techniques que les logiciels doivent suivre. Une nouvelle procédure, approuvée en juillet 2000, encadre la création et le fonctionnement des comités techniques.\n\nLe rôle pédagogique ne disparaît pas aussitôt. En mars 1998, OASIS annonce son intention d'héberger une vaste collection de références en ligne sur le SGML et le XML, tenue par Robin Cover. Le site rejoint les serveurs du consortium en septembre 1998, puis devient « The XML Cover Pages » en septembre 1999."
+    },
+    {
+      "heading": "Membres et organisation",
+      "refs": [
+        "source-a2a47ab908c3e991776bde76",
+        "source-33af68bc414933678335ac5f",
+        "source-90f3021f20e4e59960fcee9d"
+      ],
+      "text": "OASIS se présente comme un consortium dont les membres fixent eux-mêmes le programme technique. Le travail se fait dans des comités consacrés chacun à un sujet. En février 2005, le consortium en comptait plus de 60. Il déclarait alors plus de 4 000 participants, représentant plus de 600 organisations et membres individuels dans 100 pays. Ces chiffres viennent d'OASIS et décrivent sa situation à cette date, non sa taille actuelle.\n\nDes entreprises du logiciel et des services informatiques ont soutenu le consortium à titre de « Foundational Sponsor », une catégorie de membres apparue vers 2005. En octobre 2005, ce groupe comprenait BEA Systems, EDS, Innodata Isogen, SAP et Sun Microsystems. IBM l'a rejoint en mai 2006 et Oracle en juin 2008. Cette liste ne concerne que cette catégorie et cette période : elle ne donne pas la composition de l'ensemble des membres.\n\nSelon Wikipédia, le siège se trouve à Woburn, dans le Massachusetts, aux États-Unis, où OASIS occupe ses locaux depuis décembre 2020. Il était auparavant à Burlington, dans le même État."
+    },
+    {
+      "heading": "Le parcours d'une norme : l'exemple d'OpenDocument",
+      "refs": [
+        "source-a06a0b0b1a3d2721231b26c7"
+      ],
+      "text": "OpenDocument, ou ODF, est une famille de formats de fichiers fondés sur le XML. Elle sert à créer, modifier, échanger et archiver des textes, des feuilles de calcul, des présentations ou des dessins, sans dépendre d'un logiciel ni d'un système particulier. Une fiche de la Bibliothèque du Congrès des États-Unis en retrace l'histoire.\n\nLe comité chargé du projet est parti d'un format existant, celui de la suite OpenOffice.org. Un projet de texte a vu le jour en mars 2004 et OASIS a publié la version 1.0 en mai 2005. Le texte a ensuite été soumis à l'ISO et à la Commission électrotechnique internationale (IEC), qui l'ont approuvé en mai 2006 et publié à la fin de la même année sous la référence ISO/IEC 26300:2006. OASIS a continué d'en assurer la maintenance. La version 1.1, de février 2007, a surtout amélioré l'accessibilité. La version 1.2, de septembre 2011, a ajouté notamment les signatures numériques et un langage de formules pour les tableurs ; elle est devenue norme ISO/IEC en juin 2015.\n\nCet exemple montre aussi qu'un texte franchit plusieurs étapes au sein même d'OASIS. En décembre 2020, la version 1.3 a été approuvée comme « spécification de comité ». Ce statut précède celui de norme OASIS. Selon la fiche, l'étape suivante consistait à réunir trois déclarations écrites attestant que la spécification avait été utilisée ou mise en œuvre avec succès. La fiche ne décrit pas la suite donnée à cette version."
+    },
+    {
+      "heading": "Le commerce électronique avec les Nations unies",
+      "refs": [
+        "source-90f3021f20e4e59960fcee9d",
+        "source-58089615c7e640a806aa41f3"
+      ],
+      "text": "En 1999, l'UN/CEFACT, l'organe des Nations unies chargé de faciliter le commerce et les échanges électroniques, propose à OASIS un travail commun. Leur projet, nommé ebXML, se réunit pour la première fois en novembre 1999. Il vise à donner aux entreprises une méthode commune pour échanger des messages commerciaux, conduire leurs relations d'affaires et décrire leurs processus. Ses promoteurs le présentent comme une solution plus accessible que l'échange de données informatisé classique (EDI), que beaucoup d'entreprises jugeaient, selon eux, coûteux et difficile à mettre en place.\n\nÀ l'issue de la première phase, les deux partenaires se partagent le travail restant. Un communiqué du 29 mars 2004 annonce que l'ISO a approuvé quatre normes ebXML d'OASIS, destinées à paraître comme spécifications techniques sous la référence ISO/TS 15000. Les comités d'OASIS en gardent la maintenance et l'évolution.\n\nCette reprise relie deux types d'organismes. L'ISO est formée d'instituts nationaux de normalisation, alors qu'OASIS réunit directement des organisations et des particuliers. Pour Patrick Gannon, alors président d'OASIS, l'approbation de l'ISO rassurait les utilisateurs, en particulier ceux qui travaillent pour des administrations, sur la pérennité des normes. Ce jugement est celui d'une partie intéressée."
+    },
+    {
+      "heading": "Sécurité et services web",
+      "refs": [
+        "source-a2a47ab908c3e991776bde76",
+        "source-c0f8207335bdfa4dbde20947",
+        "source-0f89e4fa55af9fcd07d87a4a"
+      ],
+      "text": "Deux normes, déjà citées par OASIS parmi ses textes approuvés en février 2005, illustrent son travail sur la sécurité. SAML (Security Assertion Markup Language) est un cadre ouvert qui permet de partager des informations de sécurité sur Internet au moyen de documents XML.\n\nWS-Security protège les messages que s'envoient des services web. La norme complète SOAP, un format utilisé pour ces messages. Elle recourt au chiffrement pour préserver leur confidentialité et à la signature numérique pour garantir l'intégrité des données. Elle précise aussi comment joindre à un message des jetons de sécurité, c'est-à-dire des éléments servant à authentifier l'expéditeur et à vérifier ses droits. Un jeton peut notamment contenir des informations au format SAML : les deux normes peuvent donc se combiner.\n\nOASIS ne travaille pas isolément dans ce domaine. La signature XML dont se sert WS-Security est décrite par une spécification publiée par le World Wide Web Consortium (W3C), un autre organisme de normalisation. Ces mécanismes sont expliqués ici d'après la documentation technique d'Oracle, un éditeur de logiciels. Elle ne permet pas de mesurer leur diffusion dans l'ensemble du secteur."
+    },
+    {
+      "heading": "Brevets et controverse sur l'ouverture",
+      "refs": [
+        "source-a2a47ab908c3e991776bde76",
+        "source-90f3021f20e4e59960fcee9d",
+        "source-0f89e4fa55af9fcd07d87a4a"
+      ],
+      "text": "Une norme peut décrire une technique protégée par un brevet. Il faut alors savoir à quelles conditions chacun pourra l'appliquer. Le 7 février 2005, OASIS annonce une révision de ses règles et laisse chaque comité choisir entre trois régimes. Le premier, dit RAND, oblige le détenteur du brevet à accorder une licence raisonnable et non discriminatoire, mais n'exclut pas une redevance. Le deuxième reprend ces conditions en interdisant toute redevance. Le troisième, également gratuit, fixe en plus les termes exacts de la licence, sans autre négociation.\n\nLa possibilité d'une licence payante provoque une protestation la même année. Dans une lettre ouverte rapportée par le magazine eWeek, plus de deux douzaines de responsables du logiciel libre et open source, dont Richard Stallman, fondateur de la Free Software Foundation, et l'éditeur Tim O'Reilly, soutiennent que le régime RAND aboutit à exclure leurs logiciels. Ils appellent à ne pas mettre en œuvre les normes d'OASIS qui ne seraient pas ouvertes et demandent une révision des règles. Les signataires disent aussi s'être battus pour que le W3C adopte une politique de brevets sans redevance. Selon eux, certaines entreprises membres de cet organisme, qu'ils qualifient d'adversaires résolues de la liberté du logiciel, ont ensuite déplacé leurs travaux vers OASIS. Il s'agit de leur interprétation.\n\nOASIS avait défendu la liberté de choix de ses comités dès l'annonce du 7 février 2005, donc avant cette lettre. Patrick Gannon, son président, y affirmait que presque toutes les normes du consortium pouvaient déjà être appliquées sans redevance. Selon eWeek, OASIS n'avait pas répondu aux demandes de commentaire du magazine avant la publication de l'article sur la lettre.\n\nLa controverse touche au sens même d'une norme « ouverte ». OASIS emploie ce mot pour les normes qu'il produit ; pour les signataires, une norme qui ne peut pas être appliquée dans un logiciel libre ne le mérite pas. Ces documents de 2005 ne permettent pas de dire si l'appel a eu un effet sur l'adoption des normes, ni quelles règles s'appliquent aujourd'hui."
+    }
+  ],
+  "slug": "article-6057c377bef8c0535d7c77c0",
+  "sources": [
+    {
+      "edition": "web-76714fc2b53ef7e0 · 2026-12-28 · 854dde89184cfb151b4c5d23957c07f017360963d650aa027c3d357e22229f2d",
+      "id": "source-90f3021f20e4e59960fcee9d",
+      "locator": "https://en.wikipedia.org/wiki/OASIS_Open",
+      "policy": {
+        "attribution": "OASIS Open - Wikipedia · web-76714fc2b53ef7e0 · 2026-12-28 · 854dde89184cfb151b4c5d23957c07f017360963d650aa027c3d357e22229f2d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OASIS Open - Wikipedia · web-76714fc2b53ef7e0 · 2026-12-28 · 854dde89184cfb151b4c5d23957c07f017360963d650aa027c3d357e22229f2d",
+      "url": ""
+    },
+    {
+      "edition": "web-233b465001552b8a · 2026-12-28 · 09a1f2ec5d1258cfe2856f1b8917b8026b81c9283e889411dee09c30ea0da032",
+      "id": "source-a2a47ab908c3e991776bde76",
+      "locator": "https://www.oasis-open.org/2005/02/06/oasis-revises-intellectual-property-rights-policy/",
+      "policy": {
+        "attribution": "OASIS Revises Intellectual Property Rights Policy - OASIS Open · web-233b465001552b8a · 2026-12-28 · 09a1f2ec5d1258cfe2856f1b8917b8026b81c9283e889411dee09c30ea0da032",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OASIS Revises Intellectual Property Rights Policy - OASIS Open · web-233b465001552b8a · 2026-12-28 · 09a1f2ec5d1258cfe2856f1b8917b8026b81c9283e889411dee09c30ea0da032",
+      "url": ""
+    },
+    {
+      "edition": "web-cdb8b9b7262386e5 · 2026-12-28 · 6901c4c29c954b780cde9530a5e45b5dc8e65db0d62cfed10c98904402a7c927",
+      "id": "source-a06a0b0b1a3d2721231b26c7",
+      "locator": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000247.shtml",
+      "policy": {
+        "attribution": "OpenDocument Format (ODF) Family, OASIS and ISO/IEC 26300 · web-cdb8b9b7262386e5 · 2026-12-28 · 6901c4c29c954b780cde9530a5e45b5dc8e65db0d62cfed10c98904402a7c927",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OpenDocument Format (ODF) Family, OASIS and ISO/IEC 26300 · web-cdb8b9b7262386e5 · 2026-12-28 · 6901c4c29c954b780cde9530a5e45b5dc8e65db0d62cfed10c98904402a7c927",
+      "url": ""
+    },
+    {
+      "edition": "web-0ea56673f364eca6 · 2026-12-28 · 6fd076382f6fb7826c23c4ab6c1eb714e7a59331468357c0f78ed8c463214ee6",
+      "id": "source-58089615c7e640a806aa41f3",
+      "locator": "https://xml.coverpages.org/ISO-ebXML.html",
+      "policy": {
+        "attribution": "The Cover Pages: ebXML OASIS Standards Approved Under ISO 15000 Designation · web-0ea56673f364eca6 · 2026-12-28 · 6fd076382f6fb7826c23c4ab6c1eb714e7a59331468357c0f78ed8c463214ee6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Cover Pages: ebXML OASIS Standards Approved Under ISO 15000 Designation · web-0ea56673f364eca6 · 2026-12-28 · 6fd076382f6fb7826c23c4ab6c1eb714e7a59331468357c0f78ed8c463214ee6",
+      "url": ""
+    },
+    {
+      "edition": "web-5336dadc42833638 · 2026-12-28 · cde7beff90f5a26987b9bc038a0efbcd54bd69423a35cc37bc09fb7708adbe2c",
+      "id": "source-33af68bc414933678335ac5f",
+      "locator": "https://www.coverpages.org/siteHistory.html",
+      "policy": {
+        "attribution": "Cover Pages: Web Site Historical Sketch · web-5336dadc42833638 · 2026-12-28 · cde7beff90f5a26987b9bc038a0efbcd54bd69423a35cc37bc09fb7708adbe2c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cover Pages: Web Site Historical Sketch · web-5336dadc42833638 · 2026-12-28 · cde7beff90f5a26987b9bc038a0efbcd54bd69423a35cc37bc09fb7708adbe2c",
+      "url": ""
+    },
+    {
+      "edition": "web-36a7aba92eb6c770 · 2026-12-28 · 28f53814213521fc65d215a9969e23e364486948465f7c5d0d166e16d2ebbff4",
+      "id": "source-c0f8207335bdfa4dbde20947",
+      "locator": "https://docs.oracle.com/middleware/1212/owsm/OWSMC/ws-security-standards.htm",
+      "policy": {
+        "attribution": "A Web Service Security Standards · web-36a7aba92eb6c770 · 2026-12-28 · 28f53814213521fc65d215a9969e23e364486948465f7c5d0d166e16d2ebbff4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Web Service Security Standards · web-36a7aba92eb6c770 · 2026-12-28 · 28f53814213521fc65d215a9969e23e364486948465f7c5d0d166e16d2ebbff4",
+      "url": ""
+    },
+    {
+      "edition": "web-a0079a9f05aa6233 · 2026-12-28 · cb687bf991429c9802832ec07dad033cbb481ba7b7498a880cbad9797d45e2a2",
+      "id": "source-0f89e4fa55af9fcd07d87a4a",
+      "locator": "https://www.eweek.com/development/leaders-denounce-oasis-patent-policies/",
+      "policy": {
+        "attribution": "Leaders Denounce OASIS Patent Policies | eWeek · web-a0079a9f05aa6233 · 2026-12-28 · cb687bf991429c9802832ec07dad033cbb481ba7b7498a880cbad9797d45e2a2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Leaders Denounce OASIS Patent Policies | eWeek · web-a0079a9f05aa6233 · 2026-12-28 · cb687bf991429c9802832ec07dad033cbb481ba7b7498a880cbad9797d45e2a2",
+      "url": ""
+    }
+  ],
+  "title": "OASIS (organisation)",
+  "type": "Article"
+}
