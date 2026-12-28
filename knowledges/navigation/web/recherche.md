@@ -8,4 +8,5 @@
 - [Moteur de recherche](../../41/94/da/bb/article-4194dabb4b4a2b7e8ca793ec/README.md)
 - [PageRank](../../e6/14/14/2d/article-e614142dc28304a0c5679c56/README.md)
 - [Permalien](../../eb/9e/6a/c0/article-eb9e6ac0ad21ba75f7825485/README.md)
+- [Plan de site XML](../../dc/9d/41/f4/article-dc9d41f4b288cc1fad17055a/README.md)
 - [Robot d’indexation](../../8c/d8/a6/73/article-8cd8a67304b75b340a59f370/README.md)
