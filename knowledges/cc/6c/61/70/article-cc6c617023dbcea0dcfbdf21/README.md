@@ -1,6 +1,6 @@
 # Pizza hawaïenne
 
-[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Nutrition](../../../../../navigation/alimentation/nutrition.md)
+[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
 La pizza hawaïenne est une pizza garnie d'ananas et de jambon, parfois remplacé par du bacon, sur une base de sauce tomate et de mozzarella. Malgré son nom, elle ne vient pas d'Hawaï : son invention est généralement attribuée à Sam Panopoulos, un restaurateur canadien né en Grèce, qui l'aurait préparée pour la première fois en 1962 à Chatham, dans la province canadienne de l'Ontario. Présente sur les cartes de pizzerias du monde entier, elle est aussi connue pour le débat, souvent humoristique, que suscite la présence d'un fruit sucré sur un plat salé. 〔1, 2, 3〕
 
@@ -43,3 +43,4 @@ Le débat a pris une dimension internationale en 2017. Lors d'un échange avec d
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)

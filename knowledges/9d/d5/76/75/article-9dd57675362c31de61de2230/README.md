@@ -1,6 +1,6 @@
 # Tiramisu
 
-[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Nutrition](../../../../../navigation/alimentation/nutrition.md)
+[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
 Le tiramisu est un dessert italien fait de biscuits imbibés de café, disposés en couches avec une crème au mascarpone, aux œufs et au sucre, puis saupoudrés de cacao. Le mascarpone est un fromage frais très crémeux. L’assemblage décrit dans les recettes classiques ne comporte pas de cuisson : le dessert repose au réfrigérateur avant d’être servi. Son nom, « tiramisù » en italien, peut se traduire par « tire-moi vers le haut » ou « remonte-moi ». Deux régions du nord-est de l’Italie, la Vénétie et le Frioul-Vénétie julienne, s’en disputent la création, que les récits les plus suivis situent entre 1959 et le début des années 1970. Il a connu un grand essor à partir des années 1980, en Italie comme à l’étranger. 〔1, 2, 3〕
 
@@ -41,3 +41,4 @@ Dans les recettes classiques, les œufs sont battus avec le sucre et le mascarpo
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)

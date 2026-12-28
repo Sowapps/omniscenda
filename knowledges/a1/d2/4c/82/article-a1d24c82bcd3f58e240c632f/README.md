@@ -1,6 +1,6 @@
 # Riz à sushi
 
-[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Cuisines du monde](../../../../../navigation/alimentation/cuisines-du-monde.md)
+[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Ingrédients](../../../../../navigation/alimentation/ingredients.md)
 
 Le riz à sushi est du riz blanc cuit que l'on assaisonne de vinaigre de riz, de sucre et de sel. Dans le vocabulaire des sushis, on l'appelle aussi shari. Il est l'élément commun des sushis : le poisson cru n'est qu'une garniture parmi d'autres, alors que le riz vinaigré définit le plat. Son goût acidulé rappelle une histoire plus ancienne, celle de poissons conservés dans du riz qui fermentait. Le vinaigre a remplacé cette acidité lente par une acidité immédiate. Il rend aussi le riz moins favorable aux bactéries, sans le mettre à l'abri de toute contamination. 〔1, 2, 3, 4〕
 
@@ -44,3 +44,4 @@ Dans leurs consignes aux entreprises alimentaires, les autorités du Queensland,
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)

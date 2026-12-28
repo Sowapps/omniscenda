@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Villes](../../../../../navigation/geographie/villes.md)
 
-Saint-Guilhem-le-Désert est une commune française du département de l'Hérault, en Occitanie. Son village médiéval, bâti autour de l'abbaye de Gellone, se trouve à 40 km au nord-ouest de Montpellier, dans la vallée du Verdus. L'installation de ce monastère bénédictin est datée de 804 ; son fondateur est Guilhem, comte de Toulouse et proche de Charlemagne, honoré comme saint, dont le village porte le nom. L'abbaye n'existe plus comme communauté de moines : son église, dédiée au Sauveur, est devenue paroissiale après la Révolution. Le site est aussi connu des naturalistes pour ses dépôts de travertin, une roche calcaire formée par l'eau, et pour sa forêt de pins de Salzmann, un pin noir rare et menacé en France. 〔1, 2, 3, 4〕
+Saint-Guilhem-le-Désert est une commune française du [département de l'Hérault](../../../../../b1/a4/05/2f/article-b1a4052f4b5e2455379b681c/README.md), en Occitanie. Son village médiéval, bâti autour de l'abbaye de Gellone, se trouve à 40 km au nord-ouest de Montpellier, dans la vallée du Verdus. L'installation de ce monastère bénédictin est datée de 804 ; son fondateur est Guilhem, comte de Toulouse et proche de Charlemagne, honoré comme saint, dont le village porte le nom. L'abbaye n'existe plus comme communauté de moines : son église, dédiée au Sauveur, est devenue paroissiale après la Révolution. Le site est aussi connu des naturalistes pour ses dépôts de travertin, une roche calcaire formée par l'eau, et pour sa forêt de pins de Salzmann, un pin noir rare et menacé en France. 〔1, 2, 3, 4〕
 
 ## Un village au pied de la Séranne
 

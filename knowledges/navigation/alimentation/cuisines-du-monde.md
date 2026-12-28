@@ -5,4 +5,4 @@
 ## Articles
 
 - [Cuisine](../../ce/5f/05/22/article-ce5f05226b39a08e10833910/README.md)
-- [Riz à sushi](../../a1/d2/4c/82/article-a1d24c82bcd3f58e240c632f/README.md)
+- [Cuisine japonaise](../../b9/ac/e6/5e/article-b9ace65ea47b88b25afbe2a7/README.md)

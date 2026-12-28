@@ -7,7 +7,7 @@
 - [Anatomie](anatomie.md)
 - [Cardiologie](cardiologie.md)
 - [Disciplines](disciplines.md)
-- [Indicateurs](indicateurs.md)
+- [Histoire de la médecine](histoire-de-la-medecine.md)
 - [Maladies et symptômes](maladies-et-symptomes.md)
 - [Prévention](prevention.md)
 - [Rhumatologie](rhumatologie.md)

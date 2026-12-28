@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Villes](../../../../../navigation/geographie/villes.md)
 
-Lodève est une ville et une commune française de l’Hérault, en région Occitanie. Elle se trouve au pied du plateau du Larzac, à environ 54 km au nord-ouest de Montpellier. Ville antique d’origine celte, elle fut le siège d’un évêché probablement fondé vers la fin du IVe siècle et supprimé pendant la Révolution française. Son principal témoin est l’ancienne cathédrale Saint-Fulcran, exemple du gothique méridional. Lodève possède aussi un atelier national de tapis, dont les débuts sont liés à l’arrivée de familles de harkis après la guerre d’Algérie. Son nom désigne enfin un bassin géologique, connu pour ses insectes fossiles. 〔1, 2, 3, 4〕
+Lodève est une ville et une commune française de l’[Hérault](../../../../../b1/a4/05/2f/article-b1a4052f4b5e2455379b681c/README.md), en région Occitanie. Elle se trouve au pied du [plateau du Larzac](../../../../../5e/7d/50/06/article-5e7d5006ce04c05f68e90d6b/README.md), à environ 54 km au nord-ouest de Montpellier. Ville antique d’origine celte, elle fut le siège d’un évêché probablement fondé vers la fin du IVe siècle et supprimé pendant la Révolution française. Son principal témoin est l’ancienne cathédrale Saint-Fulcran, exemple du gothique méridional. Lodève possède aussi un atelier national de tapis, dont les débuts sont liés à l’arrivée de familles de harkis après la guerre d’Algérie. Son nom désigne enfin un bassin géologique, connu pour ses insectes fossiles. 〔1, 2, 3, 4〕
 
 ## Situation et intercommunalité
 

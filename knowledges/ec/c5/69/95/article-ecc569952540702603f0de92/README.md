@@ -1,6 +1,6 @@
 # Cheeseburger
 
-[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Nutrition](../../../../../navigation/alimentation/nutrition.md)
+[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
 Le cheeseburger est un hamburger auquel on ajoute du fromage, posé sur la viande vers la fin de la cuisson pour qu'il fonde. Ce sandwich chaud réunit donc un pain rond coupé en deux, un steak haché, le plus souvent de bœuf, et du fromage fondu, avec parfois des crudités et une sauce. Né aux États-Unis, où il devient populaire dans les années 1920, il y figure à la carte de presque tous les restaurants qui vendent des hamburgers. Plusieurs établissements américains revendiquent son invention, sans qu'aucun ait pu la prouver de façon certaine. Le cheeseburger intéresse aussi les chercheurs, qui ont étudié la valeur nutritionnelle des menus dont il fait partie et le poids du bœuf dans son empreinte climatique. 〔1, 2, 3, 4〕
 
@@ -39,3 +39,4 @@ La production de bœuf émet beaucoup de gaz à effet de serre, surtout parce qu
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)

@@ -8,5 +8,6 @@
 - [Dodo](../../8b/07/22/76/article-8b072276a444a1f651ca75ed/README.md)
 - [Grand Pingouin](../../ca/e1/94/2a/article-cae1942ac471fec72e54a461/README.md)
 - [Mammouth laineux](../../9b/56/52/62/article-9b5652623deb997c1c1cc483/README.md)
+- [Rhytine de Steller](../../77/da/8c/ea/article-77da8ceacd3e94b3660a6f91/README.md)
 - [Tigre de Tasmanie](../../02/b3/21/7d/article-02b3217d1dd7601c0099176a/README.md)
 - [Tourte voyageuse](../../b9/34/d3/55/article-b934d355511585a1e943cca7/README.md)

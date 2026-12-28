@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Villes](../../../../../navigation/geographie/villes.md)
 
-Liausson est une commune française du département de l’Hérault, en région Occitanie, dans le sud de la France. Elle se trouve près du lac du Salagou, un lac artificiel créé à la fin des années 1960. Son territoire est concerné par le classement, décidé en 2003, de la vallée et du lac du Salagou, du cirque de Mourèze et de leurs abords. Il fait aussi partie du Grand Site « Salagou-Cirque de Mourèze », qui a reçu en 2024 le label Grand Site de France. 〔1, 2, 3, 4〕
+Liausson est une commune française du département de l’[Hérault](../../../../../b1/a4/05/2f/article-b1a4052f4b5e2455379b681c/README.md), en région Occitanie, dans le sud de la France. Elle se trouve près du lac du Salagou, un lac artificiel créé à la fin des années 1960. Son territoire est concerné par le classement, décidé en 2003, de la vallée et du lac du Salagou, du cirque de Mourèze et de leurs abords. Il fait aussi partie du Grand Site « Salagou-Cirque de Mourèze », qui a reçu en 2024 le label Grand Site de France. 〔1, 2, 3, 4〕
 
 ## Administration et intercommunalité
 
-Liausson appartient à la communauté de communes du Clermontais, un groupement qui permet à plusieurs communes d’exercer ensemble certaines compétences. La base nationale sur l’intercommunalité, tenue par le ministère de l’Intérieur, attribue 29 714 habitants à ce groupement. Ce nombre porte sur toutes les communes membres et non sur Liausson seule. La même base rattache la commune à des structures bien plus vastes, comme le syndicat mixte Hérault énergies et un centre de formation des maires et des élus locaux. Selon l’article de Wikipédia en français, Liausson est une commune rurale de 141 habitants en 2025. Sa population a fortement augmenté depuis 1975, mais elle a légèrement diminué entre 2019 et 2025. La superficie et les altitudes de la commune ne sont pas établies par les documents retenus ici. 〔5, 2〕
+Liausson appartient à la communauté de communes du Clermontais, un groupement qui permet à plusieurs communes d’exercer ensemble certaines compétences. La base nationale sur l’intercommunalité, tenue par le ministère de l’Intérieur, attribue 29 714 habitants à ce groupement. Ce nombre porte sur toutes les communes membres et non sur Liausson seule. La même base rattache la commune à des structures bien plus vastes, comme le syndicat mixte Hérault énergies et un centre de formation des maires et des élus locaux. Selon l’article de Wikipédia en [français](../../../../../21/37/91/58/article-21379158fd4b927223a49c24/README.md), Liausson est une commune rurale de 141 habitants en 2025. Sa population a fortement augmenté depuis 1975, mais elle a légèrement diminué entre 2019 et 2025. La superficie et les altitudes de la commune ne sont pas établies par les documents retenus ici. 〔5, 2〕
 
 ## Le lac et les paysages voisins
 
@@ -14,7 +14,7 @@ Le lac du Salagou n’est pas un lac naturel. Selon le ministère de la Transiti
 
 ## Le classement du site
 
-Le décret du 21 août 2003 a classé, parmi les sites du département de l’Hérault, l’ensemble formé par la vallée et le lac du Salagou, le cirque de Mourèze et leurs abords. Liausson figure parmi les communes concernées, avec notamment Celles, Clermont-l’Hérault, Mourèze, Octon et Salasc. Ce décret est connu ici par le rappel qu’en fait la décision ministérielle de 2024 sur le label. Ce rappel nomme les communes, mais il n’indique pas quelle part de chacune est classée. On ne peut donc pas en conclure que tout le territoire de Liausson est protégé à ce titre. 〔4〕
+Le décret du 21 août 2003 a classé, parmi les sites du département de l’Hérault, l’ensemble formé par la vallée et le lac du Salagou, le cirque de Mourèze et leurs abords. Liausson figure parmi les communes concernées, avec notamment Celles, [Clermont-l’Hérault](../../../../../90/e0/78/80/article-90e07880847efc3d908bcd91/README.md), Mourèze, Octon et [Salasc](../../../../../68/9d/a2/df/article-689da2dfa5fcd51044508417/README.md). Ce décret est connu ici par le rappel qu’en fait la décision ministérielle de 2024 sur le label. Ce rappel nomme les communes, mais il n’indique pas quelle part de chacune est classée. On ne peut donc pas en conclure que tout le territoire de Liausson est protégé à ce titre. 〔4〕
 
 ## Le label Grand Site de France
 

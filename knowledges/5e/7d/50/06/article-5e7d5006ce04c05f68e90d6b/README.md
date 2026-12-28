@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Paysages](../../../../../navigation/geographie/paysages.md)
 
-Le causse du Larzac, ou simplement le Larzac, est un haut plateau calcaire du sud du Massif central, en France. Il s'étend entre Millau, dans l'Aveyron, et Lodève, dans l'Hérault. C'est un plateau karstique : l'eau dissout peu à peu la roche, s'y infiltre et circule sous terre avant de ressortir par des sources. Le sol y est caillouteux et peu fertile. L'agriculture a longtemps reposé surtout sur l'élevage de brebis, dont le lait sert à fabriquer le roquefort. Le plateau est aussi connu pour ses villages fortifiés liés aux Templiers et aux Hospitaliers. Il l'est enfin pour la lutte non violente que des paysans y ont menée de 1971 à 1981 contre l'agrandissement d'un camp militaire. 〔1, 2, 3〕
+Le causse du Larzac, ou simplement le Larzac, est un haut plateau calcaire du sud du Massif central, en France. Il s'étend entre Millau, dans l'Aveyron, et [Lodève](../../../../../4e/1b/c3/31/article-4e1bc33133ca5d9a87080715/README.md), dans l'[Hérault](../../../../../b1/a4/05/2f/article-b1a4052f4b5e2455379b681c/README.md). C'est un plateau karstique : l'eau dissout peu à peu la roche, s'y infiltre et circule sous terre avant de ressortir par des sources. Le sol y est caillouteux et peu fertile. L'agriculture a longtemps reposé surtout sur l'élevage de brebis, dont le lait sert à fabriquer le roquefort. Le plateau est aussi connu pour ses villages fortifiés liés aux Templiers et aux Hospitaliers. Il l'est enfin pour la lutte non violente que des paysans y ont menée de 1971 à 1981 contre l'agrandissement d'un camp militaire. 〔1, 2, 3〕
 
 ## Relief et roches
 

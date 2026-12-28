@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
-La pizza Margherita est une spécialité de la cuisine napolitaine, en Italie. C'est une galette de pâte cuite au four et garnie de tomate, de mozzarella et de basilic, trois ingrédients dont le rouge, le blanc et le vert rappellent le drapeau italien. Selon un récit très répandu, le pizzaïolo Raffaele Esposito l'aurait nommée en 1889 en l'honneur de la reine Marguerite de Savoie. Cette histoire est contestée : une pizza portant les mêmes garnitures est signalée à Naples dès 1853, et l'authenticité de la lettre censée prouver l'épisode royal est mise en doute. 〔1, 2〕
+La pizza Margherita est une spécialité de la cuisine napolitaine, en Italie. C'est une galette de pâte cuite au four et garnie de tomate, de [mozzarella](../../../../../45/35/78/06/article-4535780687a764594818cdaa/README.md) et de basilic, trois ingrédients dont le rouge, le blanc et le vert rappellent le drapeau italien. Selon un récit très répandu, le pizzaïolo Raffaele Esposito l'aurait nommée en 1889 en l'honneur de la reine Marguerite de Savoie. Cette histoire est contestée : une [pizza](../../../../../32/c9/ab/2e/article-32c9ab2e43d0bb3770d732c7/README.md) portant les mêmes garnitures est signalée à Naples dès 1853, et l'authenticité de la lettre censée prouver l'épisode royal est mise en doute. 〔1, 2〕
 
 ## Une garniture simple et codifiée
 

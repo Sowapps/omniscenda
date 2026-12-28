@@ -1,8 +1,8 @@
 # Marsala (vin)
 
-[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Nutrition](../../../../../navigation/alimentation/nutrition.md)
+[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Ingrédients](../../../../../navigation/alimentation/ingredients.md)
 
-Le marsala est un vin muté de Sicile, c'est-à-dire un vin auquel on ajoute de l'alcool d'origine viticole. Il porte le nom de la ville de Marsala, sur la côte ouest de l'île. Selon la loi italienne qui le régit, il est produit et vieilli dans la province de Trapani, à l'exception de trois communes. Il peut être sec, demi-sec ou doux, de couleur or, ambre ou rubis, et vieillir d'un an à plus de dix ans. Le négoce britannique a lancé sa carrière internationale au XVIIIe siècle. Il se boit à l'apéritif, avec des mets salés ou au dessert, et sert aussi en cuisine, usage qui a longtemps éclipsé sa réputation de vin de dégustation. 〔1, 2, 3〕
+Le marsala est un vin muté de Sicile, c'est-à-dire un vin auquel on ajoute de l'alcool d'origine viticole. Il porte le nom de la ville de Marsala, sur la côte ouest de l'île. Selon la loi italienne qui le régit, il est produit et vieilli dans la province de Trapani, à l'exception de trois communes. Il peut être sec, demi-sec ou doux, de couleur or, ambre ou rubis, et vieillir d'un an à plus de dix ans. Le négoce britannique a lancé sa carrière internationale au XVIIIe siècle. Il se boit à l'apéritif, avec des mets salés ou au dessert, et sert aussi en [cuisine](../../../../../ce/5f/05/22/article-ce5f05226b39a08e10833910/README.md), usage qui a longtemps éclipsé sa réputation de vin de dégustation. 〔1, 2, 3〕
 
 ## Territoire et cépages
 
@@ -42,3 +42,4 @@ En Sicile, le marsala se boit traditionnellement à l'apéritif, souvent entre l
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)

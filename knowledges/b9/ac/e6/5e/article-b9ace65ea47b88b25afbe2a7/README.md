@@ -1,6 +1,6 @@
 # Cuisine japonaise
 
-[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Nutrition](../../../../../navigation/alimentation/nutrition.md)
+[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Cuisines du monde](../../../../../navigation/alimentation/cuisines-du-monde.md)
 
 La cuisine japonaise réunit les aliments, les plats, les techniques et les usages de table du Japon. Dans sa forme traditionnelle, appelée washoku, elle s’organise autour du riz, accompagné d’une soupe et de plats de poisson, de légumes ou d’algues, avec une attention marquée aux saisons. Un bouillon léger, le dashi, et des assaisonnements fermentés comme la sauce soja et le miso, une pâte de soja, lui donnent une grande part de son goût. Le poisson cru n’en est qu’un aspect : on y grille, mijote, frit et fait aussi fermenter les aliments. Cette cuisine n’est pas restée figée. Les sushis descendent d’une méthode de conservation venue d’Asie du Sud-Est, la viande y a pris une place bien plus grande après 1868, et les nouilles ramen sont un apport moderne. En décembre 2013, l’Unesco a inscrit le washoku au patrimoine culturel immatériel. 〔1, 2, 3, 4, 5〕
 
@@ -51,3 +51,4 @@ Le 4 décembre 2013, à Bakou, l’Unesco a inscrit le washoku au patrimoine cul
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)

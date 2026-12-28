@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Bus informatique](../../46/74/f8/32/article-4674f83280560ede034d9450/README.md)
 - [Carte graphique](../../8d/6f/fd/6b/article-8d6ffd6b86345845738a85a5/README.md)
 - [Carte mère](../../8f/c5/a7/d3/article-8fc5a7d39ea31759666602f6/README.md)
 - [Circuit intégré](../../4b/ce/9c/e6/article-4bce9ce670eda72e17ced67a/README.md)

@@ -1,6 +1,6 @@
 # Variantes du tiramisu
 
-[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Nutrition](../../../../../navigation/alimentation/nutrition.md)
+[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
 Les variantes du tiramisu sont les versions de ce dessert italien qui s’écartent de sa recette classique ou l’interprètent autrement. La forme classique superpose des biscuits imbibés de café et une crème de mascarpone, un fromage frais et crémeux, enrichie de jaunes d’œufs et de sucre ; le tout est poudré de cacao. Les variantes changent surtout le parfum, par exemple avec des fruits ou du chocolat, le liquide d’imbibage, parfois alcoolisé, le biscuit ou la composition de la crème. Elles sont nombreuses depuis longtemps : en 1985, le New York Times en estimait le nombre à plus de 200, en s’appuyant sur une source qu’il disait autorisée. Il n’existe pas de frontière unique entre variante et autre dessert : elle dépend de la recette prise pour référence, elle-même discutée. 〔1, 2, 3〕
 
@@ -51,3 +51,4 @@ Jusqu’où peut-on changer la recette sans changer le nom ? En 2013, le présid
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)
