@@ -1,9 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a945fbdd9cd73728a3b64ecebe23e15d95efea1a1e1304b1e64aaa13a570c367": [
+      [
+        55,
+        63,
+        "article-b1a4052f4b5e2455379b681c"
+      ],
+      [
+        113,
+        130,
+        "article-5e7d5006ce04c05f68e90d6b"
+      ]
+    ]
+  },
+  "refused": {
+    "a945fbdd9cd73728a3b64ecebe23e15d95efea1a1e1304b1e64aaa13a570c367": [
+      [
+        55,
+        63,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "ac0623ff39c972643692230114d248eead123db6417fa279e6596d02ffb6cc37": [
+      [
+        895,
+        903,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "fe375f209fe720072ef1710bdca22ee02e358c911458e2d357e5f310f2d0847d": [
+      [
+        210,
+        217,
+        "article-85b0e558b8e9210818e1ccbd"
+      ]
+    ]
+  },
   "names": {
     "title": "Lodève",
+    "proper": true,
     "forms": [
+      "Lodève",
       "Lodeva"
     ]
   }
