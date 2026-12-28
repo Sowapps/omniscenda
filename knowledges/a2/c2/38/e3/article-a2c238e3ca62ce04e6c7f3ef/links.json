@@ -1,6 +1,77 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3788e5cf92dc6488c4f79b991870ef1ab0e0a4558f2a59ad7f9cf59918a62cd2": [
+      [
+        238,
+        263,
+        "article-ea0efb8d62200fbc5ce73187"
+      ],
+      [
+        319,
+        329,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "fa17c9a64cae9ad28ebe0ae8f9d2ea4d6fcf52bb6187798847fb38efe5508060": [
+      [
+        83,
+        90,
+        "article-50747075d67578d24e74ec08"
+      ]
+    ],
+    "72fc2b8ab60e4c4ada07164f9d4e47dc2c509af5fb272b4ff8646a53ea63ca10": [
+      [
+        460,
+        465,
+        "article-648c8a743a5cc7606a082b99"
+      ],
+      [
+        500,
+        505,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        1055,
+        1062,
+        "article-e17d03e58f4dc1e12de76043"
+      ]
+    ],
+    "7cb2132ab3a9ec2d89a6209c2ba13846f3208cde3abd05942551df346984ef86": [
+      [
+        355,
+        373,
+        "article-7e5b3bb4012e93e9fa1bbb05"
+      ],
+      [
+        833,
+        837,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "ea473c8f959f1d231f8ba198ed0c4708cb497f17299cf7be81aa6985a43a9b2c": [
+      [
+        524,
+        551,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ],
+    "f10113d99fd1ffcd24347201afc20f4bc31ed8610efe0ce098fbf022e3da069b": [
+      [
+        199,
+        203,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ]
+    ]
+  },
+  "refused": {
+    "fa17c9a64cae9ad28ebe0ae8f9d2ea4d6fcf52bb6187798847fb38efe5508060": [
+      [
+        1019,
+        1023,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ]
+  },
   "names": {
     "title": "Thread informatique",
     "proper": false,
