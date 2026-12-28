@@ -1,5 +1,34 @@
 {
-  "texts": {},
+  "texts": {
+    "6c1b824123f8eb468a3718349fa3429fc9775581263e6e86aaf77d1bb1abed2a": [
+      [
+        255,
+        266,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "597c992b0e637da393334ede9199d5322e5c0af17fb4e6da0ea58f75de883e2e": [
+      [
+        305,
+        313,
+        "article-816cf674d9dfb153c6310f34"
+      ]
+    ],
+    "6b37ce30ce26bda7f91d3e422d69d8bdb8f6dfab8280a9a08df47ae9cb83206c": [
+      [
+        317,
+        326,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "1dabcf60c27f785bcd121d01dceb9848c87dfddc30b93851c58e8e46ff97ee9f": [
+      [
+        933,
+        947,
+        "article-487d8733af44692245f15270"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Olivier européen",
