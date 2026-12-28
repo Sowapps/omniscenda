@@ -1,5 +1,63 @@
 {
-  "texts": {},
+  "texts": {
+    "168f9656fb867219b0ea3a02aeb66fa101ff6e358afde68e9481dd11cf5b2d0f": [
+      [
+        122,
+        128,
+        "article-813b424bd0ff951bab69cd84"
+      ],
+      [
+        522,
+        532,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "47b8d2f8f01145e7eed20dd5d6783ac3ea146ba2486d1dbc2bdfff102ac75f96": [
+      [
+        793,
+        798,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        1134,
+        1147,
+        "article-b2d898b9fe6c1e31b30f1eff"
+      ]
+    ],
+    "914ccdfd80a54b4c2c476dedd4279dee2f53d2fe55c381b17f25ea3c4813092e": [
+      [
+        1138,
+        1145,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "4c72850d6a109fecf4caa274efdd36329d4704cdee1a372928bdab7509998532": [
+      [
+        3,
+        9,
+        "article-870d7094e32f29dc5c0a271c"
+      ]
+    ],
+    "3f47ba878dfa6861f08ec9d1183977bef71015c878000f845c869b24b5d0ead6": [
+      [
+        185,
+        194,
+        "article-9b4aea7b686d49b25e8d7c30"
+      ],
+      [
+        244,
+        248,
+        "article-0499164493f19f2b253121f1"
+      ]
+    ],
+    "3308a04876cf676331ed8092d08803cd1d6632294a75a588a32d800e5732ec0f": [
+      [
+        1082,
+        1087,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Riz à sushi",
