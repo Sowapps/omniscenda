@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Microsoft Windows est une famille de systèmes d'exploitation à interface graphique, développée et commercialisée par l'entreprise américaine Microsoft depuis 1985, surtout pour les ordinateurs personnels.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/systemes",
+  "alias": "microsoft-windows",
+  "filename": "article-50747075d67578d24e74ec08.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7df2535bb1573706d99fb7c9dc23cd9b3e48ff6d1db5c212716da5a91fcf8065",
+    "layout.json": "e7cfb1b6b3dfdaadc3b73ae10dc1d7c2c5fb57265850a831b5f0fcd28b3dd46e",
+    "links.json": "a324b083da34886a21602a477e2cb733565d210699917cda45c97db7ab899ae2",
+    "record.json": "b782a90a36b251adbf73a56e2e9a17d7988ae6e2a768a36a540d97015a32a4f9"
+  }
+}

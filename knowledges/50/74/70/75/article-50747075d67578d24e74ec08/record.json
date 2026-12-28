@@ -1,0 +1,183 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-50747075d67578d24e74ec08",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Microsoft Windows est une famille de systèmes d'exploitation à interface graphique que l'entreprise américaine Microsoft développe et commercialise depuis 1985, surtout pour les ordinateurs personnels. Un système d'exploitation est le logiciel de base qui fait fonctionner la machine et permet d'y lancer des applications. Avec Windows, l'utilisateur agit au moyen de fenêtres, d'icônes et de menus plutôt qu'en tapant des commandes. Les premières versions étaient une interface posée sur un système plus ancien, MS-DOS. À partir de 1993, une seconde lignée, Windows NT, a proposé un système complet, vendu pour les postes de travail et pour les serveurs. Windows 11, lancé en octobre 2021, a succédé à Windows 10, dont l'assistance ordinaire a pris fin le 14 octobre 2025.",
+  "leadRefs": [
+    "source-7ceb5e2aceb92bed5153f87a",
+    "source-237ae758ac23e82c7fa26f1f",
+    "source-48b565d1695274cabbdd2b1a"
+  ],
+  "policy": {
+    "attribution": "Microsoft Windows",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les débuts sur MS-DOS",
+      "refs": [
+        "source-7ceb5e2aceb92bed5153f87a",
+        "source-237ae758ac23e82c7fa26f1f"
+      ],
+      "text": "Avant Windows, Microsoft vendait déjà MS-DOS, un système pour PC que l'on pilotait en tapant des commandes. Windows 1.0, sorti en 1985 au prix de 99 dollars, ne le remplaçait pas : il lui ajoutait une interface graphique, avec des icônes, des menus déroulants et des boîtes de dialogue. L'idée n'était pas nouvelle. Xerox avait présenté son ordinateur Star en 1981 et Apple son Lisa en 1983, tous deux dotés d'une interface de ce type.\n\nWindows 2.0 apporte en 1987 les fenêtres qui se chevauchent et se redimensionnent. Les premières versions de Word et d'Excel pour Windows paraissent à la même époque. Windows 3.0, en 1990, est généralement considéré comme le point de départ du succès mondial de Windows, selon le magazine en ligne Digital Trends. Windows 3.1 suit en 1992. Il s'en serait vendu plus de 3 millions d'exemplaires en trois mois, d'après une histoire de Windows NT signée Bradford Morgan White.\n\nWindows 95, sorti en 1995, change nettement l'aspect du système. Il introduit la barre des tâches, le menu Démarrer, les noms de fichiers longs et le « plug and play », qui permet d'utiliser un périphérique dès qu'il est branché. L'ordinateur peut désormais démarrer directement sous Windows, même si celui-ci fonctionne encore avec MS-DOS."
+    },
+    {
+      "heading": "La lignée Windows NT",
+      "refs": [
+        "source-237ae758ac23e82c7fa26f1f",
+        "source-7ceb5e2aceb92bed5153f87a"
+      ],
+      "text": "En parallèle, Microsoft prépare un système qui ne repose pas sur MS-DOS. L'histoire de ce projet est racontée ici d'après Bradford Morgan White, auteur du site spécialisé Abort Retry Fail. En 1988, Microsoft recrute Dave Cutler et plusieurs de ses collègues de Digital Equipment Corporation (DEC), un constructeur informatique pour lequel Cutler avait codirigé la création du système VMS. Le projet doit d'abord aboutir à une version d'OS/2, le système développé avec IBM. Après le succès de Windows 3.1, Microsoft le rebaptise Windows NT et l'oriente vers les programmes Windows.\n\nLa première version, numérotée 3.1, sort le 27 juillet 1993. Elle existe en deux éditions, l'une pour les postes de travail, l'autre pour les serveurs, c'est-à-dire les machines qui fournissent des services à d'autres ordinateurs. Le système est entièrement en 32 bits : il traite les données et les adresses de mémoire par blocs plus grands que les versions précédentes, en 16 bits. Il répartit lui-même le temps du processeur entre les programmes. Il a aussi été conçu pour être adapté à plusieurs familles de processeurs, et pas seulement à celles d'Intel.\n\nLe démarrage est modeste, avec environ 300 000 exemplaires vendus la première année. L'auteur l'attribue, à titre d'hypothèse, au matériel puissant exigé et au manque d'applications en 32 bits. Il souligne pourtant la continuité de cette lignée : selon lui, un programme écrit pour NT en 1993 peut encore fonctionner sans modification sous Windows 11 en 2023, alors que les couches internes du système ont beaucoup changé.\n\nDigital Trends présente Windows 95 comme la première version de Windows en 32 bits. Cette affirmation ne tient pas compte de NT, paru deux ans plus tôt."
+    },
+    {
+      "heading": "Applications et noyau : deux niveaux séparés",
+      "refs": [
+        "source-719703dcc995aec701b0d22a"
+      ],
+      "text": "La documentation technique de Microsoft décrit deux modes de fonctionnement du processeur sous Windows. Les applications s'exécutent en mode utilisateur. Les composants centraux du système s'exécutent en mode noyau. Le processeur passe de l'un à l'autre selon le code à traiter.\n\nLorsqu'une application démarre en mode utilisateur, Windows crée pour elle un processus, c'est-à-dire un cadre d'exécution qui dispose de son propre espace d'adresses en mémoire. Une application ne peut donc pas modifier les données d'une autre ni atteindre les adresses réservées au système. Si elle s'arrête brutalement, cette séparation est prévue pour que les autres programmes et le système continuent de fonctionner.\n\nLe mode noyau n'offre pas la même protection, car tout le code y partage un seul espace d'adresses. Cela concerne notamment de nombreux pilotes, les logiciels qui font le lien entre le système et un matériel comme une imprimante ou une carte graphique. Un pilote défaillant peut y altérer les données du système ou d'un autre pilote. S'il plante, tout le système plante avec lui. Certains pilotes peuvent toutefois fonctionner en mode utilisateur."
+    },
+    {
+      "heading": "Les versions grand public depuis Windows XP",
+      "refs": [
+        "source-7ceb5e2aceb92bed5153f87a",
+        "source-cd67574e6532611412f68e7d",
+        "source-237ae758ac23e82c7fa26f1f"
+      ],
+      "text": "Windows XP, sorti en 2001, est proposé en deux éditions principales, l'une pour la maison, l'autre pour le travail. C'est la première version grand public fondée sur le noyau de Windows NT, c'est-à-dire sur la partie centrale de ce système, et non plus sur MS-DOS ou sur le noyau de Windows 95. Elle réunit ainsi sur une même base deux gammes jusque-là distinctes : elle succède à Windows Me chez les particuliers et à Windows 2000 dans les entreprises. Windows 11 prolonge encore cette lignée NT.\n\nDigital Trends range Windows XP parmi les versions les plus appréciées et relie en partie son succès à la forte hausse des ventes de PC à la même époque. Microsoft ne cesse de l'assister qu'en 2014. Son successeur, Windows Vista, est jugé trop ambitieux par le même magazine. Windows 7, publié deux ans après Vista, est plus épuré et retire plusieurs programmes fournis auparavant.\n\nWindows 8, en 2012, modifie davantage les habitudes en plaçant un écran d'accueil à l'ouverture. Dès 2013, Windows 8.1 rétablit un bouton Démarrer dans la barre des tâches et permet d'arriver directement sur le bureau. Windows 10, en 2015, abandonne cet écran d'accueil au profit d'un menu Démarrer agrandi.\n\nWindows 11 arrive en octobre 2021 avec une interface redessinée, dont un menu Démarrer et une barre des tâches centrés. Ce choix a été critiqué, et un réglage permet de changer leur position. Cette version améliore aussi l'usage de Windows sur les ordinateurs à processeur ARM, une famille de puces différente de celle des PC classiques : elle peut y faire tourner, par émulation, c'est-à-dire en imitant l'autre type de processeur, des applications 64 bits conçues pour ces PC."
+    },
+    {
+      "heading": "Quand l'assistance d'une version prend fin",
+      "refs": [
+        "source-48b565d1695274cabbdd2b1a"
+      ],
+      "text": "L'assistance d'une version de Windows peut prendre fin alors que le logiciel reste utilisable. Pour Windows 10, Microsoft a mis fin le 14 octobre 2025 à l'assistance technique, aux nouvelles fonctions et aux mises à jour de sécurité ordinaires. Les ordinateurs concernés continuent de fonctionner. L'éditeur avertit cependant qu'ils sont plus exposés aux virus et aux autres logiciels malveillants.\n\nMicrosoft recommande de passer à Windows 11. La mise à niveau est gratuite, mais elle n'est offerte qu'aux PC sous Windows 10, version 22H2, qui ont le matériel minimal exigé. Pour les autres, l'entreprise propose de remplacer l'appareil ou de s'inscrire à un programme de mises à jour de sécurité prolongées. La page d'assistance de Microsoft indique que ce programme peut protéger les appareils des particuliers jusqu'au 12 octobre 2027. Ces conseils viennent du vendeur lui-même, qui a un intérêt commercial au renouvellement des machines et des logiciels."
+    },
+    {
+      "heading": "Une présence mondiale et ses risques",
+      "refs": [
+        "source-2fc68e65b30d42b28a9f6469",
+        "source-0350030cd804d702e47d544e"
+      ],
+      "text": "La panne mondiale du 19 juillet 2024, liée à l'entreprise CrowdStrike et dont le site d'information TechCrunch a rendu compte le lendemain, montre à quel point des services essentiels dépendent de Windows. Une mise à jour du logiciel de sécurité de CrowdStrike, société distincte de Microsoft, a fait planter des machines sous Windows. Les ordinateurs Mac et Linux n'ont pas été touchés. Des banques, des commerces et des réseaux ferroviaires ont été perturbés, et des compagnies aériennes ont interrompu leurs vols à travers le monde.\n\nMicrosoft a alors estimé le nombre d'appareils atteints à environ 8,5 millions, soit moins de 1 % des machines Windows dans le monde, selon TechCrunch. Cette estimation, qui vient de l'éditeur, laisse supposer un parc total de plusieurs centaines de millions d'appareils au moins à cette date. Microsoft a précisé que l'incident n'était pas de son fait et a expliqué l'ampleur des conséquences par l'emploi de CrowdStrike dans des entreprises qui assurent des services critiques.\n\nCes données ne permettent pas de chiffrer la part actuelle de Windows parmi les ordinateurs de bureau, ni de la comparer à celle de macOS ou de Linux. Elles ne renseignent pas non plus sur la place de Windows dans les affaires de concurrence qui ont visé Microsoft, un aspect important que cet article ne retrace pas."
+    }
+  ],
+  "slug": "article-50747075d67578d24e74ec08",
+  "sources": [
+    {
+      "edition": "web-e6f9396a0f4ce408 · 2026-12-28 · b5bea4b768a2087aabdef48816469893e64c4f3b6cc5d8d3afde4dc815412824",
+      "id": "source-7ceb5e2aceb92bed5153f87a",
+      "locator": "https://www.digitaltrends.com/computing/the-history-of-windows/",
+      "policy": {
+        "attribution": "The history of Windows: How the OS has changed over time - Digital Trends · web-e6f9396a0f4ce408 · 2026-12-28 · b5bea4b768a2087aabdef48816469893e64c4f3b6cc5d8d3afde4dc815412824",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The history of Windows: How the OS has changed over time - Digital Trends · web-e6f9396a0f4ce408 · 2026-12-28 · b5bea4b768a2087aabdef48816469893e64c4f3b6cc5d8d3afde4dc815412824",
+      "url": ""
+    },
+    {
+      "edition": "web-80aae200b3553f4e · 2026-12-28 · 7181d368cae7799705aace8e6f8f7d3e1400c4de868252bd3a97f528c2394e74",
+      "id": "source-237ae758ac23e82c7fa26f1f",
+      "locator": "https://www.abortretry.fail/p/the-history-of-windows-nt-31",
+      "policy": {
+        "attribution": "The History of Windows NT 3.1 - by Bradford Morgan White · web-80aae200b3553f4e · 2026-12-28 · 7181d368cae7799705aace8e6f8f7d3e1400c4de868252bd3a97f528c2394e74",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The History of Windows NT 3.1 - by Bradford Morgan White · web-80aae200b3553f4e · 2026-12-28 · 7181d368cae7799705aace8e6f8f7d3e1400c4de868252bd3a97f528c2394e74",
+      "url": ""
+    },
+    {
+      "edition": "web-cfeb00b36fb16b55 · 2026-12-28 · 1bea927b6c27264655ca2248791055cb9e518a61ec0709fccca5a0cc8f8316ed",
+      "id": "source-48b565d1695274cabbdd2b1a",
+      "locator": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+      "policy": {
+        "attribution": "Windows 10 support has ended on October 14, 2025 | Microsoft Support · web-cfeb00b36fb16b55 · 2026-12-28 · 1bea927b6c27264655ca2248791055cb9e518a61ec0709fccca5a0cc8f8316ed",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Windows 10 support has ended on October 14, 2025 | Microsoft Support · web-cfeb00b36fb16b55 · 2026-12-28 · 1bea927b6c27264655ca2248791055cb9e518a61ec0709fccca5a0cc8f8316ed",
+      "url": ""
+    },
+    {
+      "edition": "web-2e2d585dfb2fbc19 · 2026-12-28 · 8a85e852c42144ec3817d7bb72ddc57d8f425b7a016171a2230251682aef2e46",
+      "id": "source-719703dcc995aec701b0d22a",
+      "locator": "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode",
+      "policy": {
+        "attribution": "User Mode and Kernel Mode - Windows drivers | Microsoft Learn · web-2e2d585dfb2fbc19 · 2026-12-28 · 8a85e852c42144ec3817d7bb72ddc57d8f425b7a016171a2230251682aef2e46",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "User Mode and Kernel Mode - Windows drivers | Microsoft Learn · web-2e2d585dfb2fbc19 · 2026-12-28 · 8a85e852c42144ec3817d7bb72ddc57d8f425b7a016171a2230251682aef2e46",
+      "url": ""
+    },
+    {
+      "edition": "web-662dd71186c10d3a · 2026-12-28 · dc11c2e10c966068314bde9d1deb047d53238bffdc44c9abfb9721fbe95d4f82",
+      "id": "source-cd67574e6532611412f68e7d",
+      "locator": "https://en.wikipedia.org/wiki/Windows_XP",
+      "policy": {
+        "attribution": "Windows XP - Wikipedia · web-662dd71186c10d3a · 2026-12-28 · dc11c2e10c966068314bde9d1deb047d53238bffdc44c9abfb9721fbe95d4f82",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Windows XP - Wikipedia · web-662dd71186c10d3a · 2026-12-28 · dc11c2e10c966068314bde9d1deb047d53238bffdc44c9abfb9721fbe95d4f82",
+      "url": ""
+    },
+    {
+      "edition": "web-b574cba8785bbfcf · 2026-12-28 · 4373ecf346304dec6292ead6afb131284caac6782359c25a3e4cbfc3698f641e",
+      "id": "source-2fc68e65b30d42b28a9f6469",
+      "locator": "https://www.cisa.gov/news-events/alerts/2024/07/19/widespread-it-outage-due-crowdstrike-update",
+      "policy": {
+        "attribution": "Widespread IT Outage Due to CrowdStrike Update | CISA · web-b574cba8785bbfcf · 2026-12-28 · 4373ecf346304dec6292ead6afb131284caac6782359c25a3e4cbfc3698f641e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Widespread IT Outage Due to CrowdStrike Update | CISA · web-b574cba8785bbfcf · 2026-12-28 · 4373ecf346304dec6292ead6afb131284caac6782359c25a3e4cbfc3698f641e",
+      "url": ""
+    },
+    {
+      "edition": "web-2d2c68c5020ee1b4 · 2026-12-28 · 9cce706f86189fb92f76ebd795c58e1c1af78fa0f70b58799a0d96133e1aa7c5",
+      "id": "source-0350030cd804d702e47d544e",
+      "locator": "https://techcrunch.com/2024/07/20/microsoft-says-8-5m-windows-devices-were-affected-by-crowdstrike-outage/",
+      "policy": {
+        "attribution": "Microsoft says 8.5M Windows devices were affected by CrowdStrike outage | TechCrunch · web-2d2c68c5020ee1b4 · 2026-12-28 · 9cce706f86189fb92f76ebd795c58e1c1af78fa0f70b58799a0d96133e1aa7c5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Microsoft says 8.5M Windows devices were affected by CrowdStrike outage | TechCrunch · web-2d2c68c5020ee1b4 · 2026-12-28 · 9cce706f86189fb92f76ebd795c58e1c1af78fa0f70b58799a0d96133e1aa7c5",
+      "url": ""
+    }
+  ],
+  "title": "Microsoft Windows",
+  "type": "Article"
+}
