@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Tableau d'évaluation, en apprentissage automatique, qui croise les classes réelles et les classes prédites par un modèle de classification pour compter ses erreurs.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/evaluation",
+  "alias": "matrice-de-confusion",
+  "filename": "article-60fd23c1aff69776dab9631b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4ee39e8b696db89559391f5bf3b3b58284d7cb4b8d380e073a2dc33d34c4024d",
+    "layout.json": "dba9b83aec979b43c7340d6d0a39f5a7086644840ab9ae959fbeac2ecd1a9fdc",
+    "links.json": "41b581d20fe9acae6119c53ff28b2726933af13247525a644ab6a077aca5156d",
+    "record.json": "7a03504052d884dfdd6b83d410d6a12b5765e5b4fd20a19e23c9389b32159385"
+  }
+}

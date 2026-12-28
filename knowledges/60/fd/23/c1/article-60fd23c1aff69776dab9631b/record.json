@@ -1,0 +1,237 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-60fd23c1aff69776dab9631b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une matrice de confusion est un tableau qui sert à évaluer un modèle de classification, c'est-à-dire un programme qui range des cas dans des catégories appelées classes. Elle croise la classe réelle de chaque cas avec la classe prédite par le modèle, puis compte les cas correspondant à chaque combinaison. On y voit donc combien de fois le modèle se trompe, mais aussi quelles classes il prend l'une pour l'autre. En apprentissage automatique, elle est établie sur un jeu de test dont les bonnes réponses sont connues, et elle sert de base au calcul de mesures courantes comme l'exactitude, la précision et le rappel.",
+  "leadRefs": [
+    "source-fe4bb1c1350c091bbd204052",
+    "source-afcf074eafaa41d43394a605",
+    "source-9def371416ac19fe951b582e"
+  ],
+  "policy": {
+    "attribution": "Matrice de confusion",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Lire le tableau",
+      "refs": [
+        "source-fe4bb1c1350c091bbd204052",
+        "source-9def371416ac19fe951b582e",
+        "source-4c2af996b4ab0b0adb6c7a09"
+      ],
+      "text": "Dans la présentation retenue par la bibliothèque logicielle scikit-learn, chaque ligne correspond à une classe réelle et chaque colonne à une classe prédite. La case située au croisement d'une ligne et d'une colonne contient le nombre de cas qui appartiennent à la première classe et que le modèle a rangés dans la seconde. Quand les classes suivent le même ordre dans les deux sens, les bonnes réponses se trouvent sur la diagonale et les erreurs partout ailleurs.\n\nCette disposition n'est pas universelle. Le cours en ligne de Google sur l'apprentissage automatique place au contraire les classes réelles en colonnes et les prédictions en lignes. Il faut donc vérifier les intitulés des axes avant toute lecture, faute de quoi on risque d'interpréter une erreur à l'envers.\n\nLes cases contiennent d'ordinaire des effectifs. Elles peuvent aussi être normalisées, c'est-à-dire exprimées en proportion. Le logiciel scikit-learn permet de rapporter les nombres au total de chaque classe réelle, au total de chaque classe prédite ou à l'ensemble des cas. Ces trois choix ne répondent pas à la même question, et un tableau normalisé doit indiquer celui qui a été fait."
+    },
+    {
+      "heading": "Les quatre issues d'une classification à deux classes",
+      "refs": [
+        "source-4c2af996b4ab0b0adb6c7a09"
+      ],
+      "text": "Le cas le plus simple est la classification binaire, qui ne comporte que deux classes. On appelle « positive » la classe recherchée et « négative » l'autre, sans jugement de valeur. Pour un filtre de messagerie, la classe positive est ainsi celle des courriels indésirables.\n\nLa matrice compte alors quatre issues. Un vrai positif est un message indésirable reconnu comme tel. Un vrai négatif est un message légitime laissé dans la boîte de réception. Un faux positif est un message légitime envoyé par erreur dans le dossier des indésirables. Un faux négatif est un message indésirable que le filtre a laissé passer.\n\nLes totaux ont aussi un sens. Les vrais positifs et les faux négatifs réunis donnent tous les cas réellement positifs. Les vrais positifs et les faux positifs réunis donnent tous les cas que le modèle a déclarés positifs, à tort ou à raison. Le même raisonnement vaut pour les négatifs : les vrais négatifs s'ajoutent aux faux positifs pour former les négatifs réels, et aux faux négatifs pour former les négatifs prédits."
+    },
+    {
+      "heading": "Les mesures tirées des cases",
+      "refs": [
+        "source-56f540c7c3a7f63c2656ba9a",
+        "source-86806dcdd29dbe974fb996f1",
+        "source-85bcb08598c514c80397d468"
+      ],
+      "text": "Plusieurs indicateurs résument la matrice en un nombre. L'exactitude est la part des cas bien classés parmi tous les cas. Le rappel, ou taux de vrais positifs, est la part des positifs réels que le modèle a retrouvés. Le taux de faux positifs est la part des négatifs réels déclarés positifs à tort : c'est le taux de fausses alarmes.\n\nLa précision, au sens technique, ne se confond pas avec l'exactitude. C'est la part des cas réellement positifs parmi tous ceux que le modèle a déclarés positifs. Elle s'améliore quand les faux positifs diminuent et atteint son maximum, 1, quand il n'y en a aucun. Le score F1 est la moyenne harmonique de la précision et du rappel, une moyenne qui reste proche de la plus faible des deux valeurs quand elles sont très éloignées.\n\nLe choix dépend du coût des erreurs. Le cours de Google conseille de privilégier le rappel quand les faux négatifs coûtent plus cher que les faux positifs. Il cite la prédiction de maladies, où manquer un cas a généralement des conséquences plus graves que donner une fausse alerte.\n\nUn autre indicateur, le coefficient de corrélation de Matthews, varie de –1 à +1 et tient compte des deux classes. Une valeur proche de +1 signifie que les réponses positives et négatives sont fiables et que les cas des deux classes sont bien retrouvés."
+    },
+    {
+      "heading": "Le piège des classes déséquilibrées",
+      "refs": [
+        "source-4c2af996b4ab0b0adb6c7a09",
+        "source-85bcb08598c514c80397d468",
+        "source-86806dcdd29dbe974fb996f1"
+      ],
+      "text": "Un jeu de données est déséquilibré quand une classe y est beaucoup plus nombreuse que l'autre. Un bon score global peut alors cacher un échec complet sur la classe rare.\n\nUn article publié en 2020 dans BMC Genomics l'illustre par un exemple fictif de 91 personnes malades et 9 personnes en bonne santé. Le modèle reconnaît 90 malades et en manque 1, mais il déclare malades les 9 personnes saines. Son exactitude atteint pourtant 0,90 et son score F1 0,95. Le coefficient de Matthews, lui, tombe à –0,03. La matrice montre directement le problème : la case des vrais négatifs contient 0.\n\nLes auteurs de cet article recommandent ce coefficient de préférence à l'exactitude et au score F1. Ce choix ne fait pas l'unanimité. Dans un article de 2021 paru dans BioData Mining, qui défend lui aussi ce coefficient, il est reconnu que la communauté scientifique ne s'est pas accordée sur un indicateur unique. Ce second texte décrit aussi des situations où une autre mesure convient mieux, par exemple pour comparer des modèles évalués sur des jeux de données différents. Il rappelle enfin qu'aucun des indicateurs uniques qu'il étudie n'est aussi informatif que la matrice entière."
+    },
+    {
+      "heading": "L'effet du seuil de décision",
+      "refs": [
+        "source-4c2af996b4ab0b0adb6c7a09",
+        "source-56f540c7c3a7f63c2656ba9a",
+        "source-1b2b98f973395bfe5c80c281"
+      ],
+      "text": "Beaucoup de modèles ne donnent pas directement une classe, mais un score, par exemple une probabilité. Il faut alors fixer un seuil au-dessus duquel un cas est déclaré positif. La matrice décrit donc le modèle pour un seuil donné, et un autre seuil produit en général d'autres nombres.\n\nLe cours de Google prend l'exemple de deux courriels, notés 0,99 et 0,51. Avec un seuil de 0,5, les deux sont classés indésirables. Avec un seuil de 0,95, seul le premier l'est. Relever le seuil tend à réduire les faux positifs et à augmenter les faux négatifs ; l'abaisser a l'effet inverse. Un seuil de 0,5 paraît naturel, mais il convient mal lorsqu'une erreur coûte plus cher que l'autre ou que les classes sont déséquilibrées.\n\nPour examiner un modèle sans s'en tenir à un seul réglage, on peut tracer une courbe ROC. Elle met en regard le taux de faux positifs et le taux de vrais positifs. Selon un article de Foster Provost et Tom Fawcett diffusé sur arXiv, ce type de graphique décrit le comportement d'un modèle indépendamment de la fréquence des classes et du coût des erreurs. Les auteurs soulignent toutefois qu'il aide mal, à lui seul, à choisir entre plusieurs modèles, sauf si l'un domine nettement les autres."
+    },
+    {
+      "heading": "Au-delà de deux classes",
+      "refs": [
+        "source-9def371416ac19fe951b582e",
+        "source-fe4bb1c1350c091bbd204052",
+        "source-56f540c7c3a7f63c2656ba9a",
+        "source-c7343bfbe003a31524cb90bb"
+      ],
+      "text": "La matrice s'étend à un nombre quelconque de classes : elle compte alors autant de lignes et de colonnes qu'il y a de catégories. Les notions de faux positif et de faux négatif n'ont plus de sens que par rapport à une classe choisie. Pour cette classe, les cas manqués sont des faux négatifs, et les cas des autres classes qui lui sont attribués sont des faux positifs.\n\nUne étude de 2025 parue dans la revue Diagnostics en donne un exemple. Un modèle y répartit des mammographies, des radiographies du sein, entre quatre catégories du système BIRADS, qui sert à évaluer le risque de cancer : les catégories 1, 3, 4 et 5. Les réponses correctes sont au nombre de 286, 293, 262 et 311 respectivement. La matrice révèle que les confusions les plus nombreuses, 25 dans un sens et 4 dans l'autre, opposent les catégories 1 et 3. L'exactitude globale, de 0,97 dans le rapport de classification de l'étude, n'aurait pas montré cette concentration.\n\nLe sens de ces erreurs reste pourtant incertain. Le texte de l'étude place les classes réelles en lignes et compte 286 réponses correctes et 4 erreurs pour la catégorie 1, alors que son tableau de résultats attribue 323 cas à cette catégorie. Ces nombres ne concordent pas. De plus, les auteurs avaient ajouté des exemples synthétiques pour équilibrer les classes : ces résultats ne disent donc pas ce que vaudrait le modèle dans un dépistage réel."
+    },
+    {
+      "heading": "Une origine antérieure à l'informatique",
+      "refs": [
+        "source-afcf074eafaa41d43394a605",
+        "source-9def371416ac19fe951b582e"
+      ],
+      "text": "La matrice de confusion est une forme particulière de tableau de contingence, un tableau statistique qui croise deux caractéristiques d'une même population. Sa particularité est que les mêmes classes figurent sur les deux axes. Un article diffusé sur arXiv, consacré à la comparaison de modèles, fait remonter cette origine à un travail de Karl Pearson de 1904, puis signale l'emploi de l'expression « matrice de confusion » en psychologie.\n\nL'article de Wikipédia en anglais met l'accent sur une autre étape : des études de la perception des sons par des personnes. Il ajoute que Frank Rosenblatt, parmi d'autres pionniers, a repris l'outil pour comparer les classements faits par des humains et par des machines. Le nom viendrait de ce que le tableau montre facilement si deux classes sont confondues.\n\nCes récits portent l'un sur la forme du tableau, l'autre sur son usage, et ne s'excluent pas. Ils ne permettent pas d'établir qui a employé le premier l'expression « matrice de confusion », ni à quelle date."
+    },
+    {
+      "heading": "Ce que la matrice ne montre pas",
+      "refs": [
+        "source-afcf074eafaa41d43394a605",
+        "source-4c2af996b4ab0b0adb6c7a09",
+        "source-9def371416ac19fe951b582e",
+        "source-86806dcdd29dbe974fb996f1"
+      ],
+      "text": "La matrice additionne des cas et ne garde pas la trace de chacun. Deux modèles peuvent ainsi avoir le même nombre de vrais positifs sans avoir réussi sur les mêmes exemples. L'article d'arXiv sur la comparaison de modèles y voit un défaut majeur et propose de confronter leurs réponses cas par cas, dans un tableau distinct.\n\nElle ne dit pas non plus de combien un score dépassait le seuil : un courriel noté 0,99 et un autre noté 0,51 comptent de la même façon si tous deux sont déclarés indésirables. Selon des chercheurs cités par l'article de Wikipédia en anglais, elle ne permet pas davantage de savoir si une bonne réponse vient d'un raisonnement valable ou du simple hasard.\n\nEnfin, ses résultats dépendent des données de test. Certaines mesures varient avec la prévalence, c'est-à-dire la part des positifs réels dans le jeu de données. L'article de 2021 paru dans BioData Mining souligne que cela complique la comparaison de modèles évalués sur des jeux différents."
+    }
+  ],
+  "slug": "article-60fd23c1aff69776dab9631b",
+  "sources": [
+    {
+      "edition": "web-cd64f2dafa14cb30 · 2026-12-28 · a925beb78f4958c3fdb85fc7159f32787324fec17be1c5299bea1f3d157e3c42",
+      "id": "source-fe4bb1c1350c091bbd204052",
+      "locator": "https://scikit-learn.org/1.10/modules/generated/sklearn.metrics.confusion_matrix.html",
+      "policy": {
+        "attribution": "confusion_matrix — scikit-learn 1.10.0 documentation · web-cd64f2dafa14cb30 · 2026-12-28 · a925beb78f4958c3fdb85fc7159f32787324fec17be1c5299bea1f3d157e3c42",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "confusion_matrix — scikit-learn 1.10.0 documentation · web-cd64f2dafa14cb30 · 2026-12-28 · a925beb78f4958c3fdb85fc7159f32787324fec17be1c5299bea1f3d157e3c42",
+      "url": ""
+    },
+    {
+      "edition": "web-05af2d584ce78306 · 2026-12-28 · 00d2d42546cec83a37c12e78c7d8646cf50982691517537689b345a2e4758e01",
+      "id": "source-afcf074eafaa41d43394a605",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2209.12728",
+      "policy": {
+        "attribution": "[2209.12728] Prayatul Matrix: A Direct Comparison Approach to Evaluate Performance of Supervised Machine Learning Models · web-05af2d584ce78306 · 2026-12-28 · 00d2d42546cec83a37c12e78c7d8646cf50982691517537689b345a2e4758e01",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2209.12728] Prayatul Matrix: A Direct Comparison Approach to Evaluate Performance of Supervised Machine Learning Models · web-05af2d584ce78306 · 2026-12-28 · 00d2d42546cec83a37c12e78c7d8646cf50982691517537689b345a2e4758e01",
+      "url": ""
+    },
+    {
+      "edition": "web-14dd37efbd28c579 · 2026-12-28 · b4afcd873e7af70adb0e187b9d9ce09e4e3385926894bebf599368099a2e24a2",
+      "id": "source-9def371416ac19fe951b582e",
+      "locator": "https://en.wikipedia.org/wiki/Confusion_matrix",
+      "policy": {
+        "attribution": "Confusion matrix - Wikipedia · web-14dd37efbd28c579 · 2026-12-28 · b4afcd873e7af70adb0e187b9d9ce09e4e3385926894bebf599368099a2e24a2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Confusion matrix - Wikipedia · web-14dd37efbd28c579 · 2026-12-28 · b4afcd873e7af70adb0e187b9d9ce09e4e3385926894bebf599368099a2e24a2",
+      "url": ""
+    },
+    {
+      "edition": "web-88d6cd04f7950739 · 2026-12-28 · 1b0667789cea9dc847e54594b8a2ed50abf81ae9857639e5eb589eb6f6a18791",
+      "id": "source-4c2af996b4ab0b0adb6c7a09",
+      "locator": "https://developers.google.com/machine-learning/crash-course/classification/thresholding?hl=en",
+      "policy": {
+        "attribution": "Thresholds and the confusion matrix | Machine Learning | Google for Developers · web-88d6cd04f7950739 · 2026-12-28 · 1b0667789cea9dc847e54594b8a2ed50abf81ae9857639e5eb589eb6f6a18791",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Thresholds and the confusion matrix | Machine Learning | Google for Developers · web-88d6cd04f7950739 · 2026-12-28 · 1b0667789cea9dc847e54594b8a2ed50abf81ae9857639e5eb589eb6f6a18791",
+      "url": ""
+    },
+    {
+      "edition": "web-7a6a01cab31f1ef6 · 2026-12-28 · d636e43befff19f252498f681306c5c41211173e28546018751b29fcbd96360a",
+      "id": "source-56f540c7c3a7f63c2656ba9a",
+      "locator": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "policy": {
+        "attribution": "Classification: Accuracy, recall, precision, and related metrics | Machine Learning | Google for Developers · web-7a6a01cab31f1ef6 · 2026-12-28 · d636e43befff19f252498f681306c5c41211173e28546018751b29fcbd96360a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Classification: Accuracy, recall, precision, and related metrics | Machine Learning | Google for Developers · web-7a6a01cab31f1ef6 · 2026-12-28 · d636e43befff19f252498f681306c5c41211173e28546018751b29fcbd96360a",
+      "url": ""
+    },
+    {
+      "edition": "PMC7863449 · 2026-12-28 · 663d8546903990044d905787d6c23196f8f61189c5cff83f2e6e4f7158a657d3",
+      "id": "source-86806dcdd29dbe974fb996f1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7863449.1/PMC7863449.1.xml",
+      "policy": {
+        "attribution": "The Matthews correlation coefficient (MCC) is more reliable than balanced accuracy, bookmaker informedness, and markedness in two-class confusion matrix evaluation · PMC7863449 · 2026-12-28 · 663d8546903990044d905787d6c23196f8f61189c5cff83f2e6e4f7158a657d3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Matthews correlation coefficient (MCC) is more reliable than balanced accuracy, bookmaker informedness, and markedness in two-class confusion matrix evaluation · PMC7863449 · 2026-12-28 · 663d8546903990044d905787d6c23196f8f61189c5cff83f2e6e4f7158a657d3",
+      "url": ""
+    },
+    {
+      "edition": "PMC6941312 · 2026-12-28 · 952ca988444cf3d66f8d96716276c9d70ede03b905ecce50db7b5d2cef27a1f6",
+      "id": "source-85bcb08598c514c80397d468",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6941312.1/PMC6941312.1.xml",
+      "policy": {
+        "attribution": "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation · PMC6941312 · 2026-12-28 · 952ca988444cf3d66f8d96716276c9d70ede03b905ecce50db7b5d2cef27a1f6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation · PMC6941312 · 2026-12-28 · 952ca988444cf3d66f8d96716276c9d70ede03b905ecce50db7b5d2cef27a1f6",
+      "url": ""
+    },
+    {
+      "edition": "web-7dc9499b3259507e · 2026-12-28 · 03a7957ae959dcfa766428e445758139f93e4a4f08ebb459bbbba5222a80ad49",
+      "id": "source-1b2b98f973395bfe5c80c281",
+      "locator": "https://ar5iv.labs.arxiv.org/html/cs/0009007",
+      "policy": {
+        "attribution": "[cs/0009007] 1Introduction · web-7dc9499b3259507e · 2026-12-28 · 03a7957ae959dcfa766428e445758139f93e4a4f08ebb459bbbba5222a80ad49",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[cs/0009007] 1Introduction · web-7dc9499b3259507e · 2026-12-28 · 03a7957ae959dcfa766428e445758139f93e4a4f08ebb459bbbba5222a80ad49",
+      "url": ""
+    },
+    {
+      "edition": "PMC11817779 · 2026-12-28 · 8ec550e661edbc2eaeef4a18c43a2f93ddb92041c1f1a2a4811a0f0987b67645",
+      "id": "source-c7343bfbe003a31524cb90bb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11817779.1/PMC11817779.1.xml",
+      "policy": {
+        "attribution": "MammoViT: A Custom Vision Transformer Architecture for Accurate BIRADS Classification in Mammogram Analysis · PMC11817779 · 2026-12-28 · 8ec550e661edbc2eaeef4a18c43a2f93ddb92041c1f1a2a4811a0f0987b67645",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "MammoViT: A Custom Vision Transformer Architecture for Accurate BIRADS Classification in Mammogram Analysis · PMC11817779 · 2026-12-28 · 8ec550e661edbc2eaeef4a18c43a2f93ddb92041c1f1a2a4811a0f0987b67645",
+      "url": ""
+    }
+  ],
+  "title": "Matrice de confusion",
+  "type": "Article"
+}
