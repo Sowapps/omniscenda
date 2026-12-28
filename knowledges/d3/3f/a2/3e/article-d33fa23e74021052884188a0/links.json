@@ -1,9 +1,63 @@
 {
-  "texts": {},
+  "texts": {
+    "783944413a16aa0f860b1899c144da33d18ff00f6f609e99ad2b4092477a4de8": [
+      [
+        244,
+        278,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "7bb7118937c6805a66bd3d46ee9d7741dc0cd5b609f2e728bffebe714cd0518a": [
+      [
+        59,
+        69,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        1346,
+        1353,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ],
+    "93ee3d8219b21fcb21bd8c4faa85f3dd14b085e473e19ccfbfc837cba77b5992": [
+      [
+        235,
+        250,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "a0ec87b18cf579e910747c87a9ddce8dbf0250d62ed52a0e85d692779e8afa80": [
+      [
+        47,
+        62,
+        "article-6f18a961a589ba2ebd83c143"
+      ],
+      [
+        72,
+        85,
+        "article-ad92b97a58abb8eef17c865f"
+      ]
+    ],
+    "9e1ef92c58711c84d3ee9f7946858f4f5f73ae5115f11be565671ca7f593104a": [
+      [
+        1004,
+        1013,
+        "article-a8f13ed5d27e2e3f7867ce58"
+      ],
+      [
+        1176,
+        1189,
+        "article-3cec1d46d8d0e7edb6412023"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Santé bucco-dentaire",
+    "proper": false,
     "forms": [
+      "Santé bucco-dentaire",
+      "santé buccodentaire",
       "Santé buccodentaire",
       "Santé orale"
     ]
