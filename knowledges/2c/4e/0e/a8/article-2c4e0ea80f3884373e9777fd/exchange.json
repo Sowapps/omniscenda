@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le poulpe commun est une espèce de mollusque céphalopode marin à huit bras, Octopus vulgaris, étudiée en zoologie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/animaux",
+  "alias": "poulpe-commun",
+  "filename": "article-2c4e0ea80f3884373e9777fd.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "bd4936856b29b2f6d8011baf48410344667d6397916abc4384566cfd21a64f44",
+    "layout.json": "1651087622d2b68b194ff540af918db258bdb79d7605bf4294ca597763dbfb97",
+    "links.json": "a0c98fa8b83d5c6956eab095b3b239d6ed9cdf10ff6ba242bf596494498cf0cd",
+    "record.json": "b8d80f3c5dbefe0fb4c91ff4283feff20236e61421e33cf116d1810a56a0e033"
+  }
+}

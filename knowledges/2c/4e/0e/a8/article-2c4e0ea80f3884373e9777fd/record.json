@@ -1,0 +1,205 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2c4e0ea80f3884373e9777fd",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le poulpe commun, ou pieuvre, est un mollusque céphalopode marin à huit bras, nommé Octopus vulgaris par les zoologistes. Il vit près des côtes, sur des fonds rocheux ou sableux. Selon une fiche de l'Organisation des Nations unies pour l'alimentation et l'agriculture (FAO), son manteau, la partie du corps en forme de sac qui contient les organes, mesure couramment 10 à 20 cm, pour un poids de 1 à 3 kg. Prédateur opportuniste, il mange des crustacés, qui forment une part importante de son régime, mais aussi des coquillages et des poissons. Sa ponte compte au moins 100 000 œufs selon la même fiche, et ses jeunes flottent en pleine eau avant de gagner le fond. L'espèce a une grande valeur commerciale et fait l'objet de pêches industrielles et artisanales.",
+  "leadRefs": [
+    "source-3bbd2ca256983093ed971cde",
+    "source-b7a83b3fbb62c3b8aeee3ae1",
+    "source-cd56f548e81c5d58ec6d8d2a",
+    "source-24c5362dc511cb611dd28d70"
+  ],
+  "policy": {
+    "attribution": "Poulpe commun",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Anatomie et taille",
+      "refs": [
+        "source-3bbd2ca256983093ed971cde"
+      ],
+      "text": "Le manteau du poulpe commun est robuste et musculeux. Ses bras, forts et assez longs, n'ont pas tous la même taille : les bras latéraux dépassent les bras ventraux, et les bras dorsaux sont les plus courts. La peau du dos dessine le plus souvent un réseau de mailles et porte de petites bosses, les tubercules. La couleur varie avec l'état de l'animal, du gris au jaune et au brun rougeâtre.\n\nLa fiche de la FAO donne une longueur maximale du manteau de 23 cm, pour un poids de 10 kg. Ces longueurs ne comprennent pas les bras : l'animal étalé est donc bien plus grand que ces chiffres ne le suggèrent.\n\nLes mâles deviennent plus grands que les femelles. Ils se reconnaissent aussi à des ventouses agrandies sur les bras latéraux et à un bras transformé pour la reproduction, appelé hectocotyle. Il s'agit du troisième bras droit, dont la longueur équivaut à 75 % de celle du bras opposé."
+    },
+    {
+      "heading": "Milieux de vie et présence géographique",
+      "refs": [
+        "source-3bbd2ca256983093ed971cde",
+        "source-24c5362dc511cb611dd28d70",
+        "source-b7a83b3fbb62c3b8aeee3ae1",
+        "source-cd56f548e81c5d58ec6d8d2a"
+      ],
+      "text": "Le poulpe commun est benthique, c'est-à-dire qu'il vit sur le fond ou à son contact. La fiche de la FAO le décrit comme un animal côtier et solitaire, présent jusqu'à 100 m de profondeur environ, sur des fonds rocheux ou sableux. Ses migrations saisonnières y sont jugées peu importantes.\n\nL'espèce est indigène en Méditerranée. Elle vit aussi dans l'Atlantique, notamment en Bretagne et au large de l'Afrique du Nord-Ouest. Les documents de pêche de la FAO emploient également le nom Octopus vulgaris pour des poulpes capturés au Japon et dans l'Atlantique centre-ouest, où se trouve la côte atlantique du Mexique. Ces mentions indiquent où des captures ont été enregistrées sous ce nom. Elles ne suffisent pas à tracer les limites exactes de l'aire de l'espèce."
+    },
+    {
+      "heading": "Reproduction et cycle de vie",
+      "refs": [
+        "source-3bbd2ca256983093ed971cde",
+        "source-9160dbb903f73fabc22fc8fa",
+        "source-0e059983d3a8c17bbdf732da",
+        "source-b7a83b3fbb62c3b8aeee3ae1"
+      ],
+      "text": "La fiche de la FAO, tournée vers la Méditerranée, situe la période de reproduction de mars à octobre. Dans les eaux tropicales et subtropicales, la ponte a lieu toute l'année, selon l'Animal Diversity Web. Une ponte compte de 100 000 à 500 000 œufs, longs de 2 mm d'après la FAO. Ils forment des cordons tressés, déposés dans les rochers, mais aussi dans des objets immergés comme des pots ou des pneus.\n\nLa femelle veille sur ses œufs : elle les nettoie du bout des bras et les irrigue en dirigeant sur eux des jets d'eau. Selon Larousse, l'incubation dure de 24 à 125 jours, en fonction de la température. Pendant ce temps, la femelle cesse pratiquement de se nourrir. Elle meurt généralement peu après l'éclosion, après avoir perdu environ un tiers de son poids. L'Animal Diversity Web donne à l'espèce une durée de vie de 12 à 24 mois. Larousse retient la même durée pour les femelles et juge que les mâles vivent sans doute un peu plus longtemps.\n\nLes jeunes ne vivent pas d'emblée comme les adultes. Ils sont d'abord planctoniques, c'est-à-dire qu'ils flottent en pleine eau, pendant 1 à 3 mois. Ils deviennent ensuite benthiques.\n\nUne ponte aussi nombreuse permet à une population d'augmenter fortement lorsque beaucoup de jeunes survivent. Les spécialistes des pêches appellent « recrutement » l'arrivée de ces nouveaux individus dans la population. En 2021, Dominique Barthélémy, conservateur à Océanopolis, à Brest, notait que le poulpe semblait profiter en Bretagne de températures plus clémentes. L'article de l'Espace des sciences qui le cite ajoute que ces conditions plus douces sont favorables à la survie des juvéniles."
+    },
+    {
+      "heading": "Alimentation, défense et prédateurs",
+      "refs": [
+        "source-24c5362dc511cb611dd28d70",
+        "source-9160dbb903f73fabc22fc8fa",
+        "source-0e059983d3a8c17bbdf732da",
+        "source-b7a83b3fbb62c3b8aeee3ae1"
+      ],
+      "text": "Les crustacés, en particulier les crabes, forment une part importante du régime du poulpe commun. Il consomme aussi des bivalves, des gastéropodes et des poissons comme les anchois, les sardines et les gobies. En Bretagne, il s'attaque aux homards, aux langoustes et aux coquilles Saint-Jacques.\n\nUne étude publiée en 2025 dans Ecology and Evolution décrit une scène de chasse près d'Ibiza. Un poulpe d'environ 850 g y recouvre un crabe bleu de sa couronne de bras, le mange pendant une quinzaine de minutes, puis emporte une partie des restes vers son abri, à environ 40 m de là. Dans une autre scène de la même étude, un poulpe approché par un chasseur sous-marin lâche ses proies, rejette de l'encre et se propulse au loin.\n\nLe poulpe sait aussi passer inaperçu. Il se dissimule sur des fonds très variés en modifiant la couleur et la texture de sa peau, ainsi que sa posture. La couleur dépend notamment des chromatophores, des cellules pigmentaires de la peau. Selon leur état de contraction, ces cellules masquent ou dévoilent d'autres cellules situées en dessous, qui réfléchissent ou dispersent la lumière. Le dessin visible sur la peau change alors.\n\nLe poulpe est lui-même une proie. De gros poissons carnivores, dont des requins, ainsi que des dauphins et des phoques mangent des céphalopodes."
+    },
+    {
+      "heading": "Face au crabe bleu invasif",
+      "refs": [
+        "source-24c5362dc511cb611dd28d70"
+      ],
+      "text": "Le crabe bleu de l'Atlantique, Callinectes sapidus, est une espèce invasive en Méditerranée, où il a peu de prédateurs. L'étude publiée en 2025 rapporte trois observations de poulpes communs mangeant des crabes bleus adultes sur les côtes espagnoles, en 2019 et en 2022. Deux viennent de chasseurs sous-marins et une d'un plongeur. Selon ses auteurs, c'est le premier signalement de ce comportement en milieu naturel en Méditerranée. L'étude cite toutefois des travaux antérieurs qui décrivaient des restes de crabes bleus près d'abris de poulpes, sur la côte sud-est de la Sicile.\n\nLa taille des proies a retenu l'attention des auteurs : ces crabes mesuraient de 16 à 17 cm de large, alors que le poulpe commun s'en prend rarement à des crabes de plus de 10 cm. Les auteurs y voient un allié possible de la pêche pour limiter l'invasion. Trois observations montrent que le poulpe peut capturer ces crabes, mais elles ne mesurent pas son effet sur leur nombre."
+    },
+    {
+      "heading": "Pêche et état des stocks",
+      "refs": [
+        "source-3bbd2ca256983093ed971cde",
+        "source-cd56f548e81c5d58ec6d8d2a"
+      ],
+      "text": "Le poulpe commun se pêche au chalut de fond, à la ligne à main, à la senne de plage, en plongée ou avec des pièges tels que nasses, casiers et pots. La fiche de la FAO signale une pêche industrielle dirigée, c'est-à-dire visant cette espèce, au Japon et sur la côte nord-ouest de l'Afrique. En Méditerranée, il est pris par la pêche artisanale ou capturé en même temps que d'autres espèces. Il est vendu frais, réfrigéré, congelé ou séché.\n\nUn bilan mondial de la FAO, fondé sur des données allant jusqu'à 2002 environ, distingue trois stocks au large de l'Afrique du Nord-Ouest. Ceux de Dakhla et du cap Blanc étaient alors jugés surexploités, avec des captures proches de 50 000 tonnes et de 19 000 tonnes. L'état du troisième, au large du Sénégal et de la Gambie, restait incertain. Le Maroc avait notamment instauré une fermeture de la pêche de deux mois et réduit le nombre de navires étrangers. Ce constat ancien ne renseigne pas sur l'état actuel de ces stocks.\n\nDans l'Atlantique centre-ouest, le même bilan relève un maximum de plus de 28 000 tonnes débarquées en 1996, puis un peu plus de 16 000 tonnes en 2002. Sur la côte atlantique du Mexique, ces débarquements mêlaient toutefois le poulpe commun et une espèce locale, Octopus maya."
+    },
+    {
+      "heading": "Le retour du poulpe en Bretagne",
+      "refs": [
+        "source-b7a83b3fbb62c3b8aeee3ae1"
+      ],
+      "text": "Selon Dominique Barthélémy, le poulpe avait presque disparu de Bretagne dans les années 60, à cause d'hivers trop rigoureux. En 2021, il y est redevenu très abondant. Lionel Pawlowski, chercheur à l'Institut français de recherche pour l'exploitation de la mer (Ifremer), chiffrait alors les captures à environ 1 100 tonnes entre La Rochelle et la pointe de Bretagne. Elles avaient varié de 84 à 259 tonnes entre 2014 et 2020.\n\nLa cause de ce pic n'était pas établie en 2021. Une première piste est l'adoucissement des températures. Lionel Pawlowski jugeait cependant l'épisode trop isolé et trop soudain pour y voir un lien clair avec le changement climatique, dont il attendrait un effet plus progressif. Une autre piste, encore à l'étude à cette date, est la raréfaction des prédateurs, due en partie à la surpêche.\n\nCette abondance posait problème aux pêcheurs de coquilles Saint-Jacques, car le poulpe mange ce coquillage, qui rapporte plus que lui."
+    },
+    {
+      "heading": "Système nerveux, sens et apprentissage",
+      "refs": [
+        "source-257307b1f8fad620194e3dfe",
+        "source-0e059983d3a8c17bbdf732da",
+        "source-9160dbb903f73fabc22fc8fa"
+      ],
+      "text": "Le poulpe a un cerveau développé, situé dans la tête, mais la plupart des neurones, ou cellules nerveuses, recensés dans son cerveau central et ses bras se trouvent dans les bras. Une étude publiée en 2019 dans Journal of Comparative Physiology A reprend à ce sujet les chiffres du chercheur J. Z. Young : 180 millions de neurones dans le cerveau central et plus de 40 millions dans chacun des huit bras. Ensemble, les bras en compteraient donc nettement plus que le cerveau central. Les auteurs de l'étude estiment que cette organisation laisse penser qu'une grande partie des informations sensorielles et des commandes motrices est traitée dans les bras, tandis que le cerveau envoie des signaux qui déclenchent des actions précises.\n\nL'encyclopédie Larousse souligne de son côté que le développement du système nerveux et des organes des sens du poulpe évoque le cerveau des vertébrés.\n\nLe poulpe peut apprendre. D'après l'Animal Diversity Web, une encyclopédie zoologique en ligne, il fait des distinctions à partir de ce qu'il voit, de ce qu'il touche et d'indices chimiques. Larousse, qui mentionne les recherches menées en Grande-Bretagne par l'équipe du professeur J. Z. Young, donne deux exemples. Le poulpe apprend à se méfier d'un crabe lorsqu'un objet particulier l'accompagne : il associe alors une forme à une sensation. Il peut aussi apprendre à tirer sur une ficelle pour ouvrir un distributeur de crabes, donc à accomplir un geste qui lui donne accès à la nourriture.\n\nCes exemples montrent une capacité d'apprentissage. Ils ne permettent pas de conclure que son intelligence est comparable à celle des vertébrés."
+    }
+  ],
+  "slug": "article-2c4e0ea80f3884373e9777fd",
+  "sources": [
+    {
+      "edition": "web-f69abe680b7cfa92 · 2026-12-28 · b49f9d3b3a43ea96c94a9fbc3ad6ad5b8e74bc56bbe1ce4f321fb1144ebb35d8",
+      "id": "source-3bbd2ca256983093ed971cde",
+      "locator": "https://www.fao.org/fishery/docs/CDrom/ARTFIMED/ArtFiWeb/descript/Species/OCTOCVUL.HTML",
+      "policy": {
+        "attribution": "octocvul.htm · web-f69abe680b7cfa92 · 2026-12-28 · b49f9d3b3a43ea96c94a9fbc3ad6ad5b8e74bc56bbe1ce4f321fb1144ebb35d8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "octocvul.htm · web-f69abe680b7cfa92 · 2026-12-28 · b49f9d3b3a43ea96c94a9fbc3ad6ad5b8e74bc56bbe1ce4f321fb1144ebb35d8",
+      "url": ""
+    },
+    {
+      "edition": "web-f49e87471bd4ae8d · 2026-12-28 · a479d048ee2aa9ab74dc41362394349239d94c77d503e96ad0c0fbb36129eeca",
+      "id": "source-b7a83b3fbb62c3b8aeee3ae1",
+      "locator": "https://www.espace-sciences.org/sciences-ouest/395/actualite/le-poulpe-fait-son-grand-retour",
+      "policy": {
+        "attribution": "Le poulpe fait son grand retour | Espace des sciences · web-f49e87471bd4ae8d · 2026-12-28 · a479d048ee2aa9ab74dc41362394349239d94c77d503e96ad0c0fbb36129eeca",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le poulpe fait son grand retour | Espace des sciences · web-f49e87471bd4ae8d · 2026-12-28 · a479d048ee2aa9ab74dc41362394349239d94c77d503e96ad0c0fbb36129eeca",
+      "url": ""
+    },
+    {
+      "edition": "web-4f4b190149c7a77f · 2026-12-28 · 6ce2697d3581d44ea4fafa0fae15cede0f1651831e54f48546e18ad86ed5996b",
+      "id": "source-cd56f548e81c5d58ec6d8d2a",
+      "locator": "https://www.fao.org/4/y5852e/Y5852E03.htm",
+      "policy": {
+        "attribution": "Review of the state of world marine fishery resources · web-4f4b190149c7a77f · 2026-12-28 · 6ce2697d3581d44ea4fafa0fae15cede0f1651831e54f48546e18ad86ed5996b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Review of the state of world marine fishery resources · web-4f4b190149c7a77f · 2026-12-28 · 6ce2697d3581d44ea4fafa0fae15cede0f1651831e54f48546e18ad86ed5996b",
+      "url": ""
+    },
+    {
+      "edition": "PMC11806378 · 2026-12-28 · 28f5d9755d434a578b6bf00b9cafb221e4fa613dbcd51b2aa9497ac16c79eb10",
+      "id": "source-24c5362dc511cb611dd28d70",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11806378.1/PMC11806378.1.xml",
+      "policy": {
+        "attribution": "First Records of Wild Octopus ( Octopus vulgaris ) Preying on Adult Invasive Blue Crabs ( Callinectes sapidus ) · PMC11806378 · 2026-12-28 · 28f5d9755d434a578b6bf00b9cafb221e4fa613dbcd51b2aa9497ac16c79eb10",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "First Records of Wild Octopus ( Octopus vulgaris ) Preying on Adult Invasive Blue Crabs ( Callinectes sapidus ) · PMC11806378 · 2026-12-28 · 28f5d9755d434a578b6bf00b9cafb221e4fa613dbcd51b2aa9497ac16c79eb10",
+      "url": ""
+    },
+    {
+      "edition": "web-1f03634cb06fb062 · 2026-12-28 · f25f44dce912f4439e2b8a2fca3021497310bb18a5ccfc133018be884f911fe8",
+      "id": "source-9160dbb903f73fabc22fc8fa",
+      "locator": "https://animaldiversity.org/accounts/Octopus_vulgaris/",
+      "policy": {
+        "attribution": "Octopus vulgaris | INFORMATION | Animal Diversity Web · web-1f03634cb06fb062 · 2026-12-28 · f25f44dce912f4439e2b8a2fca3021497310bb18a5ccfc133018be884f911fe8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Octopus vulgaris | INFORMATION | Animal Diversity Web · web-1f03634cb06fb062 · 2026-12-28 · f25f44dce912f4439e2b8a2fca3021497310bb18a5ccfc133018be884f911fe8",
+      "url": ""
+    },
+    {
+      "edition": "web-93983a7a9f9be58d · 2026-12-28 · 7c0515b2bc7e06b36892cd95478dfae3d32e7087c4cf6c0a7e34a05159ddab45",
+      "id": "source-0e059983d3a8c17bbdf732da",
+      "locator": "https://www.larousse.fr/encyclopedie/vie-sauvage/pieuvre_ou_poulpe/184019",
+      "policy": {
+        "attribution": "pieuvre ou poulpe - LAROUSSE · web-93983a7a9f9be58d · 2026-12-28 · 7c0515b2bc7e06b36892cd95478dfae3d32e7087c4cf6c0a7e34a05159ddab45",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "pieuvre ou poulpe - LAROUSSE · web-93983a7a9f9be58d · 2026-12-28 · 7c0515b2bc7e06b36892cd95478dfae3d32e7087c4cf6c0a7e34a05159ddab45",
+      "url": ""
+    },
+    {
+      "edition": "PMC6478645 · 2026-12-28 · c3353534a3601c54e228ba6d2b20f1025fad8b77aa0585b90267610ee3496817",
+      "id": "source-257307b1f8fad620194e3dfe",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6478645.1/PMC6478645.1.xml",
+      "policy": {
+        "attribution": "Motor control pathways in the nervous system of Octopus vulgaris arm · PMC6478645 · 2026-12-28 · c3353534a3601c54e228ba6d2b20f1025fad8b77aa0585b90267610ee3496817",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Motor control pathways in the nervous system of Octopus vulgaris arm · PMC6478645 · 2026-12-28 · c3353534a3601c54e228ba6d2b20f1025fad8b77aa0585b90267610ee3496817",
+      "url": ""
+    }
+  ],
+  "title": "Poulpe commun",
+  "type": "Article"
+}
