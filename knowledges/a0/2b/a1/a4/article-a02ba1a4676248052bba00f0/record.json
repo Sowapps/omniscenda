@@ -1,0 +1,151 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-a02ba1a4676248052bba00f0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le calcium alimentaire est le calcium apporté par les aliments et les boissons. C'est un nutriment minéral essentiel : l'organisme ne sait pas le fabriquer et doit le recevoir de l'extérieur, surtout par l'alimentation. Il est notamment nécessaire aux os, et c'est sur la santé osseuse que l'Institut de médecine des États-Unis a fondé en 2010 ses valeurs d'apport. Les produits laitiers en sont la première source dans de nombreux pays, mais des légumes, des légumineuses, des céréales et certaines eaux en fournissent aussi. La quantité inscrite dans la composition d'un aliment ne dit pas tout, car seule une partie du calcium avalé est absorbée. Les apports varient beaucoup dans le monde : une synthèse portant sur 74 pays, rapportée par une revue de 2019, donne des moyennes nationales allant de 175 à 1233 mg par jour.",
+  "leadRefs": [
+    "source-ea21a587b78f3d6bc0e5a16c",
+    "source-4bb5568c9f7e4729de852fd2"
+  ],
+  "policy": {
+    "attribution": "Calcium alimentaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un minéral en équilibre avec les os",
+      "refs": [
+        "source-ea21a587b78f3d6bc0e5a16c",
+        "source-4bb5568c9f7e4729de852fd2"
+      ],
+      "text": "Le calcium ne sert pas qu'aux os : une revue de 2021 rappelle qu'il joue un rôle dans de nombreuses fonctions vitales, à condition d'être absorbé. Ces autres fonctions ne sont pas détaillées ici.\n\nLe corps perd du calcium chaque jour et l'alimentation doit compenser ces pertes. Les apports conseillés sont nettement plus élevés que les pertes elles-mêmes, parce que l'intestin n'absorbe pas tout le calcium ingéré.\n\nL'os n'est pas un tissu figé. Il peut libérer une partie de ses minéraux, un phénomène appelé résorption osseuse. L'hormone parathyroïdienne, ou parathormone, participe à cet équilibre. Une revue de 2019 rapporte l'hypothèse avancée par les auteurs d'un essai mené dans une région rurale de Gambie, auprès de femmes à l'alimentation très pauvre en calcium qui avaient reçu un supplément de calcium pendant leur grossesse. Après l'arrêt de ce supplément, la hausse de cette hormone pousserait le rein à retenir davantage de calcium, l'intestin à en absorber plus et l'os à en libérer.\n\nLa même revue compte la prévention de l'ostéoporose, une maladie qui fragilise les os, parmi les bénéfices attribués à un apport approprié. Les éléments réunis ici ne permettent pas de dire si augmenter le calcium des repas réduit, à lui seul, le nombre de fractures chez l'adulte."
+    },
+    {
+      "heading": "De l'assiette à l'intestin",
+      "refs": [
+        "source-ea21a587b78f3d6bc0e5a16c"
+      ],
+      "text": "Dans les aliments, le calcium est souvent lié à d'autres substances, comme le phosphate, le citrate ou des protéines. Pour être absorbé, il doit d'abord se dissoudre et prendre une forme libre et chargée électriquement, dite ionisée. L'acidité de l'estomac joue ici un rôle déterminant.\n\nLe calcium traverse ensuite la paroi intestinale par deux voies. La première passe à travers les cellules, dans la partie haute de l'intestin grêle. Elle est active, peut se saturer et est stimulée par la vitamine D. La seconde, passive, se fait entre les cellules et ne se sature pas.\n\nLa part d'un nutriment réellement absorbée et utilisée s'appelle la biodisponibilité. Pour le calcium, elle dépend de l'âge, du statut en vitamine D, de la grossesse, de certaines maladies et de la composition de l'aliment. Selon une revue publiée en 2021 dans Nutrients, l'absorption va de moins de 10 % à plus de 50 % du calcium présent, d'un aliment à l'autre. Un passage plus lent dans l'estomac, qui libère le calcium par étapes, peut l'augmenter."
+    },
+    {
+      "heading": "Les aliments qui en apportent",
+      "refs": [
+        "source-ea21a587b78f3d6bc0e5a16c"
+      ],
+      "text": "Le lait, le yaourt et le fromage fournissent beaucoup de calcium absorbable en une seule portion. D'après la revue de 2021, le lait et ses dérivés représentent environ 75 % du calcium alimentaire aux États-Unis et 58 % aux Pays-Bas. Cette place n'est pas universelle. En Chine, les laitages n'en apportent que 6,7 %, loin derrière les légumes (30,2 %), les légumineuses (16,7 %) et les céréales (14,6 %).\n\nTous les végétaux ne se valent pas. Les oxalates, présents dans certains d'entre eux, forment avec le calcium des complexes insolubles, donc mal absorbés. Les légumes pauvres en oxalates, comme le chou kale, le brocoli ou le pak-choï, offrent au contraire un calcium bien mieux absorbé. Les phytates, abondants notamment dans le son de blé, gênent aussi l'absorption, mais dans une moindre mesure. Dans une comparaison citée par cette revue, l'absorption atteint 41,4 % avec un soja pauvre en phytates, contre 31,0 % avec un soja qui en est riche.\n\nLes fruits et les poissons contribuent à l'apport total sans en être en général le pilier : même pour les figues sèches, le fruit le mieux placé du classement de 2021, il faudrait 111 g par jour pour couvrir un cinquième de l'apport de référence. Le calcium des eaux minérales est absorbable, mais les auteurs jugent les teneurs relativement faibles et estiment qu'il faudrait en boire beaucoup pour que la contribution soit notable."
+    },
+    {
+      "heading": "Des apports de référence qui diffèrent",
+      "refs": [
+        "source-ea21a587b78f3d6bc0e5a16c",
+        "source-4bb5568c9f7e4729de852fd2"
+      ],
+      "text": "Les autorités sanitaires fixent des apports de référence destinés à couvrir la croissance, le développement et le maintien de la santé. Ce sont des repères généraux, et non une mesure du besoin de chaque personne.\n\nSelon la revue de 2021, l'Organisation mondiale de la santé (OMS) propose 1000 mg par jour pour les jeunes adultes. Elle retient 1300 mg par jour pour les enfants et adolescents de 9 à 18 ans, les femmes ménopausées et les hommes de plus de 65 ans.\n\nDes limites supérieures existent aussi. D'après la revue de 2019, l'Institut de médecine des États-Unis a retenu en 2010 un plafond de 2500 mg par jour de 19 à 50 ans et de 2000 mg par jour au-delà. Pour la grossesse, il l'a fixé à 3000 mg de 14 à 18 ans et à 2500 mg ensuite, alors que la recommandation de 2001 de l'OMS et de l'Organisation des Nations unies pour l'alimentation et l'agriculture (FAO) donne 3000 mg quel que soit l'âge.\n\nCes valeurs dépendent du critère de santé choisi pour le calcul. Pour les besoins, l'institut américain s'est appuyé sur les os, car il jugeait les données sur le cancer, les maladies cardiovasculaires et le diabète trop incohérentes ou insuffisantes. La France et l'Union européenne ont leurs propres valeurs de référence, établies par leurs agences sanitaires, qui ne sont pas détaillées ici."
+    },
+    {
+      "heading": "Une consommation très inégale",
+      "refs": [
+        "source-ea21a587b78f3d6bc0e5a16c",
+        "source-4bb5568c9f7e4729de852fd2"
+      ],
+      "text": "Les enquêtes dessinent une carte contrastée. La revue de 2021 relève 1039 mg par jour en Grèce, 1033 mg aux Pays-Bas et 1011 mg au Danemark. Elle donne 369 mg en Chine et, en Inde, 269 mg en zone rurale et 308 mg en ville. La revue de 2019 situe la plupart des pays d'Afrique et d'Amérique du Sud pour lesquels il existe des données entre 400 et 700 mg environ. Pour de nombreux pays, l'information manque.\n\nLes faibles apports ne concernent pas seulement les pays à revenu faible ou intermédiaire. On en observe aussi chez les adolescents de pays riches.\n\nUne autre approche part des quantités de nourriture disponibles dans chaque pays, et non de ce que les habitants mangent réellement. Un travail de ce type, cité par la revue de 2019, estime que le risque mondial d'insuffisance en calcium est passé de 76 % en 1992 à 51 % en 2011. En 2011, 90 % des pays à risque se trouvaient en Afrique et en Asie. Ces chiffres sont des estimations et ne décrivent pas la situation actuelle.\n\nPour réduire l'écart, les auteurs de la revue de 2019 avancent l'idée d'enrichir en calcium des aliments ou l'eau. Ceux de la revue de 2021 rappellent qu'un tel ajout n'est utile que si le calcium ajouté peut être absorbé."
+    },
+    {
+      "heading": "Grossesse et tension artérielle",
+      "refs": [
+        "source-4bb5568c9f7e4729de852fd2",
+        "source-847c291a74d6ab90752be17d"
+      ],
+      "text": "La grossesse accroît la demande en calcium. Les recommandations divergent pourtant : certaines relèvent l'apport conseillé, d'autres estiment que l'organisme s'adapte.\n\nPlusieurs essais ont porté sur la prééclampsie, une complication de la grossesse marquée par une tension artérielle élevée. Une synthèse de 13 essais portant sur 15730 femmes, citée par la revue de 2019, associe les suppléments de calcium à une baisse de 55 % du risque par rapport au placebo. La qualité de ces preuves est toutefois jugée faible. L'effet paraît plus marqué dans les populations dont l'apport est inférieur à 800 mg par jour.\n\nSelon la revue de 2019, l'OMS recommande depuis 2013 un supplément de 1500 à 2000 mg de calcium par jour, à partir de 20 semaines de grossesse, pour les femmes enceintes des régions où l'alimentation est pauvre en calcium. Une page de l'OMS mise à jour en août 2023 indique la même quantité quotidienne pour ces populations, en s'appuyant sur ses recommandations de 2016, qui ont remplacé le texte de 2013. Cette recommandation de santé publique vise ces populations précises. Elle repose sur des essais de suppléments et ne démontre pas que des aliments riches en calcium auraient le même effet.\n\nLa revue de 2019 évoque aussi une baisse de la tension en dehors de la grossesse, surtout chez les jeunes. Le mécanisme avancé fait intervenir la parathormone, qui s'élève quand l'apport en calcium est faible et favoriserait le resserrement des vaisseaux."
+    },
+    {
+      "heading": "Le cancer colorectal, une piste solide mais discutée",
+      "refs": [
+        "source-98e2621bdce09855ef42f962"
+      ],
+      "text": "Une étude publiée en 2025 dans Nature Communications a suivi 542 778 femmes au Royaume-Uni sur 16,6 ans. Chaque tranche supplémentaire de 300 mg de calcium par jour y était associée à un risque de cancer colorectal plus bas de 17 %. Les auteurs en concluent que les produits laitiers aident à protéger contre ce cancer, en grande partie ou entièrement grâce à leur calcium.\n\nCe type d'étude observe des habitudes sans les modifier. Il peut donc être influencé par d'autres différences entre les participantes, même si les chercheurs ont tenu compte notamment de l'âge, du tabac, de l'alcool et de la corpulence. Une analyse génétique menée en complément, dans une population européenne, va dans le même sens pour le lait.\n\nD'autres résultats invitent à la prudence. Le Fonds mondial de recherche contre le cancer juge l'effet protecteur « probable », et son analyse de 2018 trouvait une baisse plus modeste, de 9 % pour la même quantité. En Chine, une grande cohorte où l'on consomme peu de laitages suggère à l'inverse un risque légèrement plus élevé avec ces produits. Les auteurs de 2025 avancent une explication possible : le lien entre le lait et ce cancer pourrait être différent là où une grande majorité de la population ne digère pas le lactose, le sucre du lait. Enfin, un essai mené auprès de 36 282 femmes ménopausées, avec un supplément de calcium et de vitamine D pris pendant 7 ans, n'a pas montré d'effet significatif sur ce risque. Selon les mêmes auteurs, les apports de ces femmes étaient peut-être déjà suffisants au départ, ou le suivi trop court."
+    },
+    {
+      "heading": "Calculs rénaux et suppléments",
+      "refs": [
+        "source-ea21a587b78f3d6bc0e5a16c",
+        "source-4bb5568c9f7e4729de852fd2"
+      ],
+      "text": "Les calculs rénaux contiennent surtout du calcium combiné à de l'oxalate ou à du phosphate. On pourrait en déduire que manger du calcium les favorise. La revue de 2019 rapporte plutôt l'inverse : le calcium resté dans l'intestin y retiendrait des oxalates, qui passeraient alors moins dans l'organisme. Selon elle, la restriction du calcium alimentaire n'est plus recommandée aux personnes sujettes à ces calculs, et une alimentation qui en fournit plus de 1 g par jour pourrait être protectrice. Cette protection reste une possibilité, et non un fait établi.\n\nLes suppléments posent une question distincte. Ils apportent du calcium sous forme de sels et peuvent aider à prévenir ou à traiter une carence quand l'alimentation ne suffit pas. La revue de 2019 affirme dans son résumé que des études ont réfuté leur rôle dans la formation de calculs rénaux. Elle rapporte pourtant que l'examen américain de 2010 avait relevé un essai, un seul, montrant davantage de calculs. Il portait sur des femmes de 50 à 79 ans prenant 1000 mg de calcium associés à de la vitamine D. Parmi les 63 essais examinés, 10 signalaient des effets indésirables, surtout des troubles digestifs.\n\nLes effets peuvent aussi dépendre de la population. En Gambie, des femmes à l'alimentation très pauvre en calcium ont reçu 1,5 g par jour pendant la grossesse. Leur densité osseuse à la hanche était ensuite plus basse que sous placebo durant les 12 mois d'allaitement. Des essais menés aux États-Unis, au Mexique et au Brésil ont donné des résultats opposés. Tous ces essais portent sur des suppléments : ils ne suffisent pas à prévoir l'effet du calcium des aliments, et leurs résultats peuvent varier d'une population à l'autre."
+    }
+  ],
+  "slug": "article-a02ba1a4676248052bba00f0",
+  "sources": [
+    {
+      "edition": "PMC8746734 · 2026-12-28 · 18702c1f05fb6a3e6d7767b74e34e8c44112195a97480aaa870a41b30361bdcc",
+      "id": "source-ea21a587b78f3d6bc0e5a16c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8746734.1/PMC8746734.1.xml",
+      "policy": {
+        "attribution": "Calcium Absorption from Food Products: Food Matrix Effects · PMC8746734 · 2026-12-28 · 18702c1f05fb6a3e6d7767b74e34e8c44112195a97480aaa870a41b30361bdcc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Calcium Absorption from Food Products: Food Matrix Effects · PMC8746734 · 2026-12-28 · 18702c1f05fb6a3e6d7767b74e34e8c44112195a97480aaa870a41b30361bdcc",
+      "url": ""
+    },
+    {
+      "edition": "PMC6683260 · 2026-12-28 · 24c60cec10c6b25aa626ec14cf8e8d7c8ec3d8b7ec018806f91747382e6546bb",
+      "id": "source-4bb5568c9f7e4729de852fd2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6683260.1/PMC6683260.1.xml",
+      "policy": {
+        "attribution": "Calcium Intake and Health · PMC6683260 · 2026-12-28 · 24c60cec10c6b25aa626ec14cf8e8d7c8ec3d8b7ec018806f91747382e6546bb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Calcium Intake and Health · PMC6683260 · 2026-12-28 · 24c60cec10c6b25aa626ec14cf8e8d7c8ec3d8b7ec018806f91747382e6546bb",
+      "url": ""
+    },
+    {
+      "edition": "web-e3a2877a32bad474 · 2026-12-28 · 0f1dfa1f7b9b24ec8a630e5935cb3ab65e6d12765e66868300534b4858b3f5da",
+      "id": "source-847c291a74d6ab90752be17d",
+      "locator": "https://www.who.int/tools/elena/interventions/calcium-pregnancy",
+      "policy": {
+        "attribution": "Calcium supplementation during pregnancy to reduce the risk of pre-eclampsia · web-e3a2877a32bad474 · 2026-12-28 · 0f1dfa1f7b9b24ec8a630e5935cb3ab65e6d12765e66868300534b4858b3f5da",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Calcium supplementation during pregnancy to reduce the risk of pre-eclampsia · web-e3a2877a32bad474 · 2026-12-28 · 0f1dfa1f7b9b24ec8a630e5935cb3ab65e6d12765e66868300534b4858b3f5da",
+      "url": ""
+    },
+    {
+      "edition": "PMC11711514 · 2026-12-28 · 87ccb7a9fec832a74530a9cbc41a959b2f5c2977f6ffc7f9e15ba047f7b2b993",
+      "id": "source-98e2621bdce09855ef42f962",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11711514.1/PMC11711514.1.xml",
+      "policy": {
+        "attribution": "Diet-wide analyses for risk of colorectal cancer: prospective study of 12,251 incident cases among 542,778 women in the UK · PMC11711514 · 2026-12-28 · 87ccb7a9fec832a74530a9cbc41a959b2f5c2977f6ffc7f9e15ba047f7b2b993",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Diet-wide analyses for risk of colorectal cancer: prospective study of 12,251 incident cases among 542,778 women in the UK · PMC11711514 · 2026-12-28 · 87ccb7a9fec832a74530a9cbc41a959b2f5c2977f6ffc7f9e15ba047f7b2b993",
+      "url": ""
+    }
+  ],
+  "title": "Calcium alimentaire",
+  "type": "Article"
+}

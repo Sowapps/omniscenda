@@ -1,0 +1,64 @@
+{
+  "texts": {
+    "252e2bd1791bc5121a89009e78807f57f03b1b2398a7fdbdc54c9d32a0288945": [
+      [
+        109,
+        119,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        398,
+        406,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        434,
+        449,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ],
+    "d038c13dc5cb5cbfc37be2fad6dee9674d86459c634413b55efed64c8c3e216b": [
+      [
+        904,
+        908,
+        "article-4fac6bd04c479c7f657129b7"
+      ]
+    ],
+    "21c943ba257535fc18e77c7539debc67c07a806f69351e8d78abc9dfb6a356b8": [
+      [
+        251,
+        285,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "4f4ba6cd2e88a5c0403404f9432661c8aedacb7326589ced1ed5b120b74f590b": [
+      [
+        273,
+        292,
+        "article-c6c90d65fabecc02d62bd252"
+      ],
+      [
+        1074,
+        1089,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
+  "refused": {
+    "99257a31482467e26d62eebba98723bec411be365665633fd0fae7a7d1841eff": [
+      [
+        33,
+        39,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Calcium alimentaire",
+    "proper": false,
+    "forms": [
+      "Calcium alimentaire",
+      "calcium d'origine alimentaire"
+    ]
+  }
+}
