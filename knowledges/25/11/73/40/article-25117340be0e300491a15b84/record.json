@@ -1,0 +1,205 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-25117340be0e300491a15b84",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'algorithme de Dijkstra est une méthode de la théorie des graphes, la branche qui étudie les réseaux de points reliés entre eux. À partir d'un point de départ, il calcule la longueur du plus court chemin vers les autres points du réseau, lorsque les liaisons portent des valeurs positives ou nulles. Il porte le nom de l'informaticien néerlandais Edsger Dijkstra, qui l'a imaginé en 1956 et publié en 1959. Son principe consiste à traiter les points un par un, en choisissant toujours le plus proche du départ parmi ceux qui restent. Des variantes de cette méthode ont servi dans des logiciels d'itinéraire, et son efficacité théorique fait encore l'objet de travaux au XXIe siècle.",
+  "leadRefs": [
+    "source-8b9eee68452291899fa1a61a",
+    "source-97d4c13c705cf08d2fe65da3",
+    "source-1ec8bf535a74443d24cf0914",
+    "source-291a7331dbb4e7e6c651bf68"
+  ],
+  "policy": {
+    "attribution": "Algorithme de Dijkstra",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le problème posé",
+      "refs": [
+        "source-8b9eee68452291899fa1a61a",
+        "source-291a7331dbb4e7e6c651bf68",
+        "source-1ec8bf535a74443d24cf0914",
+        "source-cc863b419f0c85db806014ce"
+      ],
+      "text": "Un graphe est un ensemble de points, appelés sommets, reliés par des liaisons. On parle d'arêtes, ou d'arcs lorsque la liaison a un sens, comme une rue à sens unique. Chaque liaison reçoit un nombre, son poids, qui peut représenter par exemple le temps nécessaire pour parcourir une route. La longueur d'un chemin est la somme des poids rencontrés. Le plus court chemin est donc celui dont le total est le plus faible, et non forcément celui qui compte le moins d'étapes.\n\nL'algorithme répond à la question dite des plus courts chemins à origine unique : on fixe un sommet de départ, puis on cherche sa distance à chacun des autres. Il ne se limite donc pas à un trajet entre deux lieux, même s'il peut aussi servir à cela.\n\nSon cadre est celui des poids positifs ou nuls, condition naturelle pour des durées ou des longueurs. Les garanties présentées dans cet article valent sous cette condition. Avec des poids négatifs, la version qui ne met chaque sommet qu'une seule fois dans la liste d'attente peut donner des résultats faux, indique une page d'enseignement de l'université de Princeton. Une version qui permet de l'y remettre reste correcte, à condition qu'aucun circuit, c'est-à-dire un chemin qui revient à son point de départ, n'ait un poids total négatif. Son temps de calcul peut toutefois, dans le pire des cas, croître de façon exponentielle avec la taille du graphe, donc devenir vite impraticable. Quant aux circuits de poids total négatif, ils privent de sens la notion même de plus court chemin : chaque tour supplémentaire ferait encore baisser le total."
+    },
+    {
+      "heading": "Le déroulement du calcul",
+      "refs": [
+        "source-291a7331dbb4e7e6c651bf68"
+      ],
+      "text": "Au début, la distance du départ à lui-même vaut zéro et toutes les autres sont considérées comme infinies, faute de chemin connu. Ces valeurs sont provisoires. Les sommets à examiner sont rangés dans une file de priorité, une structure de données qui permet de retirer d'abord celui dont la distance provisoire est la plus petite.\n\nÀ chaque étape, l'algorithme retire ce sommet et regarde les liaisons qui en partent. Pour chaque voisin, il additionne la distance du sommet retiré et le poids de la liaison. Si le total est inférieur à la distance connue du voisin, il remplace l'ancienne valeur : cette mise à jour s'appelle le relâchement. Une route directe mais lente peut ainsi être supplantée par un détour plus rapide, découvert plus tard.\n\nLe point essentiel est qu'une fois un sommet retiré et traité, sa distance est exacte et n'a plus à être corrigée. Si l'on ne s'intéresse qu'à une destination, on peut donc arrêter le calcul dès qu'elle est traitée. Le calcul ainsi décrit fournit des longueurs. Pour retrouver aussi l'itinéraire, il suffit de noter, pour chaque sommet, celui qui le précède sur le meilleur chemin connu, et d'actualiser cette indication à chaque amélioration."
+    },
+    {
+      "heading": "Une invention au café",
+      "refs": [
+        "source-8b9eee68452291899fa1a61a",
+        "source-97d4c13c705cf08d2fe65da3",
+        "source-94b2527fe2b09e4680f20af3"
+      ],
+      "text": "En 1956, Dijkstra travaille au Centre mathématique d'Amsterdam. Il cherche un programme capable de montrer à un public les possibilités d'un nouvel ordinateur, l'ARMAC. Dans un entretien accordé en 2001 à Philip L. Frana pour le Charles Babbage Institute, il explique qu'il fallait un problème dont des non-mathématiciens puissent comprendre l'énoncé et même la réponse.\n\nSelon les magazines Quanta et Chalkdust, l'idée lui vient lors d'une pause dans un café d'Amsterdam, pendant des achats avec sa fiancée. Il met la méthode au point en vingt minutes, sans papier ni crayon. D'après Quanta, il attribuait en partie le succès durable de son algorithme à cette contrainte, qui oblige presque à écarter toute complication évitable. Chalkdust ajoute qu'il a pris pour guide des villes des Pays-Bas, dont le nombre a été ramené à 64 pour faciliter la programmation.\n\nLes récits ne concordent pas sur tout. Chalkdust rattache la démonstration à l'inauguration de la machine, tandis qu'une page hébergée par l'université de New York évoque un congrès international de mathématiques en 1956. La publication n'intervient qu'en 1959. D'après Quanta, cet article d'origine employait une structure de données simple, que d'autres chercheurs ont ensuite améliorée."
+    },
+    {
+      "heading": "Le temps de calcul",
+      "refs": [
+        "source-8b9eee68452291899fa1a61a",
+        "source-1ec8bf535a74443d24cf0914"
+      ],
+      "text": "Le coût de l'algorithme dépend beaucoup de la façon dont on retrouve le sommet provisoirement le plus proche. Les structures appelées tas sont conçues pour livrer très vite cet élément. Quanta situe en 1984 la mise au point, par deux informaticiens, d'un tas particulièrement efficace pour cet usage.\n\nPour décrire ce coût, les informaticiens notent n le nombre de sommets et m le nombre de liaisons. Avec une structure avancée comme le tas de Fibonacci, le temps est de l'ordre de m + n log n au maximum. Le terme log n, le logarithme de n, croît beaucoup plus lentement que n lui-même. Cette expression indique comment le temps augmente avec la taille du réseau, et non une durée en secondes.\n\nLe terme n log n s'explique par un effet du procédé : en retirant les sommets du plus proche au plus lointain, l'algorithme les trie par distance. Or un tri fondé sur des comparaisons a lui-même un coût minimal de cet ordre. L'algorithme de Bellman-Ford, autre méthode classique, suit une voie différente : il relâche toutes les liaisons à plusieurs reprises et se passe de ce tri. Son temps est de l'ordre de m multiplié par k si l'on se limite aux chemins d'au plus k liaisons."
+    },
+    {
+      "heading": "Est-ce la meilleure méthode possible ?",
+      "refs": [
+        "source-1ec8bf535a74443d24cf0914",
+        "source-cfc9fc69712da947f1dca735",
+        "source-8b9eee68452291899fa1a61a"
+      ],
+      "text": "La réponse dépend de ce que l'on demande. Si le résultat doit comporter le classement des sommets par distance, l'algorithme est optimal. Ce résultat est dû à Bernhard Haeupler, Richard Hladík, Václav Rozhoň, Robert Tarjan et Jakub Tětek. Il concerne une version dotée d'un tas spécialement conçu, qui accède rapidement aux éléments ajoutés récemment. Quanta précise la portée de cette optimalité, dite universelle : elle vaut pour chaque disposition du réseau, en supposant à chaque fois les poids les plus défavorables. Le magazine juge toutefois des retombées pratiques peu probables.\n\nSi l'on veut seulement les distances, sans leur classement, on peut faire mieux en théorie. Un article de 2025, diffusé sur arXiv et consacré au franchissement de la « barrière du tri », présente un algorithme pour les graphes dont les liaisons ont un sens et des poids positifs ou nuls. Ses auteurs annoncent un temps de l'ordre de m multiplié par la puissance deux tiers du logarithme de n. Selon eux, c'est la première méthode à passer sous la borne de Dijkstra pour les graphes peu denses dont les liaisons ont un sens, lorsque les seules opérations permises sur les poids sont la comparaison et l'addition. Un graphe est dit peu dense quand il a peu de liaisons par rapport au nombre de sommets. Le même article signale un résultat antérieur, qui recourt au hasard et passait déjà sous cette borne pour des graphes peu denses dont les liaisons n'ont pas de sens.\n\nL'optimalité et ces progrès ne se contredisent donc pas, car ils ne portent pas sur le même résultat à fournir. Il s'agit en outre de bornes mathématiques : elles ne disent pas quel programme sera le plus rapide sur une carte donnée."
+    },
+    {
+      "heading": "Des cartes routières aux variantes",
+      "refs": [
+        "source-8b9eee68452291899fa1a61a",
+        "source-97d4c13c705cf08d2fe65da3",
+        "source-f8b2c78813fa9a9889869c9b",
+        "source-291a7331dbb4e7e6c651bf68"
+      ],
+      "text": "Le calcul d'itinéraire est l'usage le plus parlant. Quanta signale que des variantes de l'algorithme ont été employées dans des logiciels comme Google Maps, et Chalkdust cite aussi les réseaux téléphoniques. Sur de grands réseaux, la méthode d'origine peut cependant devenir lente. Une page de Frans de Ruiter, datée de septembre 2021, décrit un réseau cyclable néerlandais de 3 739 585 arêtes. Il fallait y calculer 1,6 milliard de trajets entre deux points, et l'auteur estime que l'emploi direct de l'algorithme aurait pris beaucoup de temps. L'équipe a donc préparé la carte à l'avance, en la découpant en 37 771 zones que l'on peut remplacer par des représentations simplifiées sans perdre le chemin optimal.\n\nUne synthèse sur les réseaux de transport, diffusée sur arXiv, présente d'autres accélérations. La recherche bidirectionnelle part à la fois du départ et de l'arrivée ; sur les réseaux routiers, elle visite environ moitié moins de sommets que la recherche dans un seul sens. D'autres techniques estiment par avance une distance minimale jusqu'au but, ce qui permet d'écarter des pistes inutiles.\n\nLa même synthèse décrit des extensions à plusieurs critères, par exemple pour un voyageur prêt à allonger un peu son trajet afin de profiter d'une route plus pittoresque. Il n'existe alors plus forcément un seul meilleur chemin : l'algorithme conserve pour chaque sommet plusieurs solutions, dont aucune n'est surpassée par une autre sur l'ensemble des critères."
+    }
+  ],
+  "slug": "article-25117340be0e300491a15b84",
+  "sources": [
+    {
+      "edition": "web-e85b599a039c8ac6 · 2026-12-28 · 3834ba7fbaa2d8b8e3cdfb7ba79e06e0894c113c66d7e220f3b4b8b627a17d8f",
+      "id": "source-8b9eee68452291899fa1a61a",
+      "locator": "https://www.quantamagazine.org/computer-scientists-establish-the-best-way-to-traverse-a-graph-20241025/",
+      "policy": {
+        "attribution": "Computer Scientists Establish the Best Way to Traverse a Graph | Quanta Magazine · web-e85b599a039c8ac6 · 2026-12-28 · 3834ba7fbaa2d8b8e3cdfb7ba79e06e0894c113c66d7e220f3b4b8b627a17d8f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Computer Scientists Establish the Best Way to Traverse a Graph | Quanta Magazine · web-e85b599a039c8ac6 · 2026-12-28 · 3834ba7fbaa2d8b8e3cdfb7ba79e06e0894c113c66d7e220f3b4b8b627a17d8f",
+      "url": ""
+    },
+    {
+      "edition": "web-624979021a80a329 · 2026-12-28 · 3720530a686128ce8161747bdc507b51a93a8e2f94c91bafa6e83d710becad97",
+      "id": "source-97d4c13c705cf08d2fe65da3",
+      "locator": "https://chalkdustmagazine.com/biographies/routes-edsger-dijkstra/",
+      "policy": {
+        "attribution": "Routes: Edsger Dijkstra - Chalkdust · web-624979021a80a329 · 2026-12-28 · 3720530a686128ce8161747bdc507b51a93a8e2f94c91bafa6e83d710becad97",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Routes: Edsger Dijkstra - Chalkdust · web-624979021a80a329 · 2026-12-28 · 3720530a686128ce8161747bdc507b51a93a8e2f94c91bafa6e83d710becad97",
+      "url": ""
+    },
+    {
+      "edition": "web-17901d11f27796bd · 2026-12-28 · 231e8b5cfe9d8d62a5c0fa7920798220132eb568c080ec4493dff8e54eeec177",
+      "id": "source-1ec8bf535a74443d24cf0914",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2504.17033",
+      "policy": {
+        "attribution": "[2504.17033] Breaking the Sorting Barrier for Directed Single-Source Shortest Paths · web-17901d11f27796bd · 2026-12-28 · 231e8b5cfe9d8d62a5c0fa7920798220132eb568c080ec4493dff8e54eeec177",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2504.17033] Breaking the Sorting Barrier for Directed Single-Source Shortest Paths · web-17901d11f27796bd · 2026-12-28 · 231e8b5cfe9d8d62a5c0fa7920798220132eb568c080ec4493dff8e54eeec177",
+      "url": ""
+    },
+    {
+      "edition": "web-79cb1fa43f475fbd · 2026-12-28 · 9f7647ac9ec571534fc3b716b759ba687ee31d55c9cb5239d71b8c082b76abd8",
+      "id": "source-291a7331dbb4e7e6c651bf68",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1504.05140",
+      "policy": {
+        "attribution": "[1504.05140] Route Planning in Transportation Networks · web-79cb1fa43f475fbd · 2026-12-28 · 9f7647ac9ec571534fc3b716b759ba687ee31d55c9cb5239d71b8c082b76abd8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1504.05140] Route Planning in Transportation Networks · web-79cb1fa43f475fbd · 2026-12-28 · 9f7647ac9ec571534fc3b716b759ba687ee31d55c9cb5239d71b8c082b76abd8",
+      "url": ""
+    },
+    {
+      "edition": "web-e373a03d93c448f8 · 2026-12-28 · b0e16d6f535e94de1593186152ca922516d0665bdb7f6b80599496bc1334e402",
+      "id": "source-cc863b419f0c85db806014ce",
+      "locator": "https://algs4.cs.princeton.edu/44sp/",
+      "policy": {
+        "attribution": "Shortest Paths · web-e373a03d93c448f8 · 2026-12-28 · b0e16d6f535e94de1593186152ca922516d0665bdb7f6b80599496bc1334e402",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Shortest Paths · web-e373a03d93c448f8 · 2026-12-28 · b0e16d6f535e94de1593186152ca922516d0665bdb7f6b80599496bc1334e402",
+      "url": ""
+    },
+    {
+      "edition": "web-532353ff413a9387 · 2026-12-28 · 22bc1625cc998649b3487f15bdfd44a6e448f233e2eef90376a5de4b18e00baa",
+      "id": "source-94b2527fe2b09e4680f20af3",
+      "locator": "https://cs.nyu.edu/~shasha/outofmind/dijkstracafe.html",
+      "policy": {
+        "attribution": "Cafe · web-532353ff413a9387 · 2026-12-28 · 22bc1625cc998649b3487f15bdfd44a6e448f233e2eef90376a5de4b18e00baa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cafe · web-532353ff413a9387 · 2026-12-28 · 22bc1625cc998649b3487f15bdfd44a6e448f233e2eef90376a5de4b18e00baa",
+      "url": ""
+    },
+    {
+      "edition": "web-416093c1bef8f7a5 · 2026-12-28 · 86ad4121005dc1a3acba5a87eb00b97302b427f5ab29e39b80ab8914d21ca1d1",
+      "id": "source-cfc9fc69712da947f1dca735",
+      "locator": "https://www.mpi-inf.mpg.de/news/detail/stoc-best-paper-award-how-to-find-the-shortest-path-faster",
+      "policy": {
+        "attribution": "STOC Best Paper Award: How to Find the Shortest Path—Faster - Max Planck Institute for Informatics · web-416093c1bef8f7a5 · 2026-12-28 · 86ad4121005dc1a3acba5a87eb00b97302b427f5ab29e39b80ab8914d21ca1d1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "STOC Best Paper Award: How to Find the Shortest Path—Faster - Max Planck Institute for Informatics · web-416093c1bef8f7a5 · 2026-12-28 · 86ad4121005dc1a3acba5a87eb00b97302b427f5ab29e39b80ab8914d21ca1d1",
+      "url": ""
+    },
+    {
+      "edition": "web-8eac3cddeeee15cc · 2026-12-28 · 1d955e00f3cf65dd3c14a18b77c5c276531541922a2fb85141e3522ecfa1414d",
+      "id": "source-f8b2c78813fa9a9889869c9b",
+      "locator": "https://math.uwaterloo.ca/tsp/nl/paths.html",
+      "policy": {
+        "attribution": "NL57912 Paths · web-8eac3cddeeee15cc · 2026-12-28 · 1d955e00f3cf65dd3c14a18b77c5c276531541922a2fb85141e3522ecfa1414d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NL57912 Paths · web-8eac3cddeeee15cc · 2026-12-28 · 1d955e00f3cf65dd3c14a18b77c5c276531541922a2fb85141e3522ecfa1414d",
+      "url": ""
+    }
+  ],
+  "title": "Algorithme de Dijkstra",
+  "type": "Article"
+}
