@@ -31,7 +31,7 @@ import v1_subjects as subjects  # noqa: E402
 
 MINUTES, TOKENS = 15, 1_500_000
 LAYOUT = 120  # Seconds for the layout, never a reason to refuse.
-# Words of a title that call the second reader whatever the model answers.
+# Words of a title or of a place that ask for a second look before a subject is said not to touch health.
 HEALTH = re.compile(
     r"\b(?:m[ée]dec|m[ée]dic|malad|patholog|syndrom|sympt[ôo]m|diagnos|traitement|th[ée]rap|chirurg|vaccin|infect|cancer|tumeur|douleur|dose|posolog|toxi|poison|"
     r"nutrition|pharmac|allerg|grossesse|n[ée]onat|p[ée]diatr|psychiatr|psycholog|d[ée]pression|suicid|addict|drogue|alcool|tabac|diab[èe]t|glyc[ée]m|hypertens|cardi|insuffisance|"
@@ -59,23 +59,27 @@ class Programme:
     def place(self, title, invoke, usage, precision=None):
         """The subject that the title means, and its place. The programme knows its own subjects, a precision given with the request comes before it.
 
-        The second reader of a clinical subject never depends on that place alone: a doubt or a word of the title is enough.
+        The second reader of a clinical subject never depends on that place alone. A doubt is enough, and a word such as « traitement » is looked at twice.
         """
         planned = None if precision else self.find(title)
         row = planned and next(row for row in self.rows if row["group"] == planned["group"])
         try:
             found = subjects.senses(title, invoke, usage, precision=precision, place=row and dict(domain=row["domain_fr"], topic=row["topic_fr"]), topics=None if row else self.rows)
+            if row is None:
+                need(1 <= found["topic"] <= len(self.rows), "no place was chosen for this title")
+                row = self.rows[found["topic"] - 1]
+            clinical = found["health"] != "no" or self.health(title, found["meaning"], row, invoke, usage)
         except RuntimeError as error:
             raise Stop(f"no place was chosen: {error}") from None
-        if row is None:
-            need(1 <= found["topic"] <= len(self.rows), "no place was chosen for this title")
-            row = self.rows[found["topic"] - 1]
-        return dict(group=row["placement"], clinical=found["health"] != "no" or self.health(title, row["placement"]), meaning=found["meaning"], qualifier=found["qualifier"] or row["topic_fr"].lower(),
+        return dict(group=row["placement"], clinical=clinical, meaning=found["meaning"], qualifier=found["qualifier"] or row["topic_fr"].lower(),
                     forms=found["forms"])
 
     @staticmethod
-    def health(title, placement):
-        return placement.startswith("medecine/") or bool(HEALTH.search(title) or HEALTH.search(placement))
+    def health(title, meaning, row, invoke, usage):
+        """Every medical place follows the health rules. Elsewhere a word only asks the question, and an agent answers it."""
+        if row["placement"].startswith("medecine/"):
+            return True
+        return bool(HEALTH.search(title) or HEALTH.search(row["placement"])) and subjects.health(title, meaning, dict(domain=row["domain_fr"], topic=row["topic_fr"]), invoke, usage)
 
 
 def names_of(dossiers):
@@ -306,8 +310,9 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
                 if len(recover) > 40:
                     say(f"{len(recover) - 40} more earlier statements wait for the next edition")
                 article = dict(id=record["id"], revision=record["revision"], title=record["title"], group=group,
-                               clinical=base.meta.get("clinical", Programme.health(record["title"], group)),
+                               clinical=None,
                                reason=base.meta.get("reason"), recover=recover[:40], **({"meaning": base.meta["meaning"]} if base.meta.get("meaning") else {}))
+                article["clinical"], placement_tokens = judged(folder, base, invoke)
             else:
                 begun = folder / "state.json"
                 if (folder / "place").exists() and begun.exists() and not json.loads(begun.read_bytes()).get("delivered"):
@@ -326,6 +331,27 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
             if cover:
                 article["cover"] = cover
             return write_title(article, exchange, folder, folder if complete else place, started, minutes, tokens, invoke, say, run, base, placement_tokens)
+
+
+def judged(folder, base, invoke):
+    """Whether a completion follows the health rules. A missing mark, or one set by the look of a title, is judged once by an agent before the study begins."""
+    path, group = folder / "health.json", base.meta["group"]
+    if path.exists():
+        row = json.loads(path.read_bytes())
+        return row["clinical"], row["tokens"]
+    marked, usage = base.meta.get("clinical"), {}
+    if group.startswith("medecine/") or marked is False:
+        return group.startswith("medecine/") or marked, 0
+    if (folder / "state.json").exists():  # A study already begun keeps the rules it was given.
+        return bool(marked or marked is None and (HEALTH.search(base.title) or HEALTH.search(group))), 0
+    from knowledge_subjects import named
+    place = named(group)
+    try:
+        clinical = subjects.health(base.title, base.meta.get("meaning") or base.entry["article"]["lead"][:subjects.LEAD], dict(domain=place["domain_fr"], topic=place["topic_fr"]), invoke, usage)
+    except RuntimeError:
+        clinical = True  # Without an answer the stricter rules apply. They are recorded, because the study keeps them after a cut.
+    private(path, dict(clinical=clinical, tokens=usage.get("total_tokens") or 0))
+    return clinical, usage.get("total_tokens") or 0
 
 
 def study_of(chosen):
