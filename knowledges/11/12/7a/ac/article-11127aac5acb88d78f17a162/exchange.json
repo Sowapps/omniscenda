@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Organe principal du système nerveux central de l'être humain, logé dans la boîte crânienne, étudié en anatomie et en neurosciences.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/anatomie",
+  "alias": "cerveau-humain",
+  "filename": "article-11127aac5acb88d78f17a162.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1bf7bd7ad308c69f8d7e44ad57e86bce34d773e6d795e119dfa7362d5f5c7b74",
+    "layout.json": "6076776fc4df3888e9702bd0865ea9cda70ac61836615d4972e27e6c168f240e",
+    "links.json": "7f4bd1777fd45234f3f6aba85ede0d2b2b2c0b1500c60bcf6e432af3bf70e705",
+    "record.json": "ab5d4ec9bcbc2acd475df771082adf635a76cba83f8e3382e6c9b10534bc9c2c"
+  }
+}
