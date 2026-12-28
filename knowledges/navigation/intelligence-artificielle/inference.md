@@ -5,6 +5,7 @@
 ## Articles
 
 - [Agent intelligent](../../40/ed/82/a4/article-40ed82a450f45d081cf137b8/README.md)
+- [Appel de fonction par modèle de langage](../../0c/43/0a/eb/article-0c430aeb654138908c6846fc/README.md)
 - [Fenêtre de contexte](../../53/a9/21/61/article-53a92161bb62e9e6d223dd39/README.md)
 - [Génération augmentée par récupération](../../9f/80/1f/14/article-9f801f14a2a3f5770253c5fd/README.md)
 - [Mécanisme d’attention](../../fa/c6/8d/3f/article-fac68d3fd9afa64bb856f6c1/README.md)
