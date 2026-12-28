@@ -1,0 +1,80 @@
+{
+  "texts": {
+    "3d2ae337f14e52e69ef5f8d7df08ad8d7e64e04be42b742b59a19402492b93a2": [
+      [
+        59,
+        67,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "24360046b4d6a5a47f3d14e2911088314911f94c40049742b0f06ea772568f87": [
+      [
+        572,
+        581,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "01fbef0975d03d450fefc2e49359c1a0690be8bd79a40ad99e7fb540e1103c73": [
+      [
+        255,
+        276,
+        "article-90e07880847efc3d908bcd91"
+      ],
+      [
+        297,
+        303,
+        "article-689da2dfa5fcd51044508417"
+      ]
+    ]
+  },
+  "refused": {
+    "3d2ae337f14e52e69ef5f8d7df08ad8d7e64e04be42b742b59a19402492b93a2": [
+      [
+        59,
+        67,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ],
+      [
+        148,
+        155,
+        "article-85b0e558b8e9210818e1ccbd"
+      ],
+      [
+        303,
+        310,
+        "article-85b0e558b8e9210818e1ccbd"
+      ],
+      [
+        325,
+        333,
+        "article-33c8958f32a75d4af33bef11"
+      ]
+    ],
+    "24360046b4d6a5a47f3d14e2911088314911f94c40049742b0f06ea772568f87": [
+      [
+        459,
+        467,
+        "article-b1a4052f4b5e2455379b681c"
+      ],
+      [
+        459,
+        467,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "2c42416eeed96c998714507dd80cba0323a0e55034965c8668d81e5ab08237f4": [
+      [
+        407,
+        415,
+        "article-33c8958f32a75d4af33bef11"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Liausson",
+    "proper": true,
+    "forms": [
+      "Liausson"
+    ]
+  }
+}
