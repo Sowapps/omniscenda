@@ -1,6 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "77f374ca6a40a919319355d2f940f9f77ced4f8952fad014054d7015946ccb26": [
+      [
+        64,
+        69,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ],
+    "44970f681078795fcac1dd4e3fc74f1545cfccb2ad33e7ee7e41045ec2116e7f": [
+      [
+        791,
+        801,
+        "article-4535780687a764594818cdaa"
+      ]
+    ]
+  },
+  "refused": {
+    "77f374ca6a40a919319355d2f940f9f77ced4f8952fad014054d7015946ccb26": [
+      [
+        3,
+        8,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ],
+      [
+        115,
+        122,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "794d465ce6ebb6b5d86984ac83e237f9223797db0982ec1bd18ca4153354b567": [
+      [
+        1374,
+        1385,
+        "article-fe4f14083d878cda66d26950"
+      ]
+    ]
+  },
   "names": {
     "title": "Pizza de Chicago",
     "proper": false,
