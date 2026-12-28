@@ -1,0 +1,208 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b07847ec5b5b6ab5d72486e0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un estuaire est l'embouchure d'un fleuve, généralement évasée et peu profonde, où les eaux douces se mélangent aux eaux marines. Il subit à la fois l'influence du fleuve et celle de la marée, dans des proportions qui varient beaucoup d'un site à l'autre. L'eau y est souvent saumâtre, c'est-à-dire d'une salinité intermédiaire entre celle de l'eau douce et celle de la mer. Son étude relève de la géographie, pour la forme et l'évolution des rivages, et de l'écologie, pour les organismes qui supportent ce milieu changeant. Ports, villes, industries et agriculture s'y sont installés, au point de transformer profondément certains estuaires.",
+  "leadRefs": [
+    "source-b1e64c01f6ff9f2151f228ad",
+    "source-5ac2fada32246ed6653e27ab"
+  ],
+  "policy": {
+    "attribution": "Estuaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Étendue et limites",
+      "refs": [
+        "source-b1e64c01f6ff9f2151f228ad",
+        "source-48eadf5720fac82cd1fe2e27"
+      ],
+      "text": "Un estuaire n'a pas de frontière nette, car la rencontre du fleuve et de la mer se déplace sans cesse. Selon l'Office français de la biodiversité, il s'étend latéralement jusqu'aux bords de la zone de balancement des marées, dite intertidale, que la mer couvre et découvre. Vers l'amont, l'eau salée peut remonter très loin : dans l'Hudson, aux États-Unis, les courants de marée la portent à plus de 200 km, d'après l'agence océanique américaine, la NOAA. Cet exemple ne représente pas une longueur moyenne.\n\nL'estuaire se distingue du delta par la force qui façonne l'embouchure. L'Office oppose ainsi les estuaires français de la Manche et de l'Atlantique, principalement dominés par la marée, aux deltas de la Méditerranée, dont la forme dépend surtout de la dynamique du fleuve.\n\nLe mot a parfois un sens plus large. La NOAA l'applique aussi à des fjords, à des baies et même à des embouchures des Grands Lacs américains, où se mêlent des eaux de rivière et de lac sans eau salée. Dans ces estuaires d'eau douce, ce sont surtout les tempêtes, et non les marées, qui animent les échanges."
+    },
+    {
+      "heading": "Origine géologique",
+      "refs": [
+        "source-5ac2fada32246ed6653e27ab",
+        "source-7eeac75c384437bf0035c674"
+      ],
+      "text": "Les estuaires actuels sont liés à la montée de la mer qui a suivi la dernière glaciation. Le manuel d'océanographie de Paul Webb l'évalue à environ 130 m au cours des 18 000 dernières années. Cette montée a inondé des terres côtières et empêché les sédiments des fleuves de combler entièrement les embouchures. À l'échelle géologique, ces milieux sont donc souvent éphémères. La NOAA estime que la plupart ont moins de 10 000 ans, tout en faisant remonter la majorité des estuaires de plaine côtière d'Amérique du Nord à une période comprise entre 10 000 et 18 000 ans avant nous : il s'agit d'ordres de grandeur.\n\nOn distingue couramment quatre origines. La vallée fluviale ennoyée, ou estuaire de plaine côtière, est une ancienne vallée envahie par la mer ; la Seine, la Tamise et la baie de Chesapeake en sont des exemples. L'estuaire à barrière est séparé du large par des plages ou des îles de sable accumulées par les vagues. L'estuaire tectonique occupe une dépression née de mouvements de l'écorce terrestre, comme la baie de San Francisco. Le fjord, enfin, est une vallée profonde aux parois raides, creusée par un glacier puis envahie par la mer. Il est souvent fermé vers le large par un seuil, c'est-à-dire un haut-fond étroit qui freine l'entrée de l'eau marine."
+    },
+    {
+      "heading": "Mélange des eaux",
+      "refs": [
+        "source-48eadf5720fac82cd1fe2e27",
+        "source-5ac2fada32246ed6653e27ab"
+      ],
+      "text": "L'eau douce, moins dense que l'eau de mer, tend à flotter au-dessus d'elle. La marée montante, une ou deux fois par jour, pousse l'eau salée vers l'amont, puis le courant s'inverse. Le mélange dépend du débit du fleuve, de l'amplitude de la marée, du vent et de la forme de l'estuaire. Il peut donc changer avec les saisons dans un même lieu.\n\nLorsque le fleuve est puissant et la marée faible, l'eau salée forme un coin au fond, sous une couche d'eau douce ; la NOAA cite l'exemple du Columbia, sur la côte ouest des États-Unis. Dans un estuaire partiellement mélangé, les eaux se mêlent à toutes les profondeurs, mais le fond reste plus salé que la surface. Quand le débit est faible et que les courants de marée sont modérés à forts, le mélange devient complet sur la verticale : en un point donné, la salinité est la même de la surface au fond, alors qu'elle diminue toujours de la mer vers l'amont. Dans les fjords, le seuil et la profondeur limitent le brassage, et les couches restent bien séparées.\n\nCe classement selon la circulation ne recoupe pas toujours l'origine géologique. Le Puget Sound, dans l'État de Washington, est un fjord par sa formation, mais la NOAA le range parmi les estuaires partiellement mélangés."
+    },
+    {
+      "heading": "Sédiments et bouchon vaseux",
+      "refs": [
+        "source-3d0234d3efc8912f2efe9391"
+      ],
+      "text": "Certains estuaires possèdent une zone où l'eau est particulièrement chargée en particules fines, le bouchon vaseux. Dans la Gironde, un chapitre d'ouvrage des Presses universitaires de Bordeaux le définit par une concentration de matières en suspension supérieure à 1 g par litre. La vase s'y dépose, est remise en suspension, puis transportée au rythme de la marée.\n\nLa position du bouchon dépend beaucoup du fleuve. En saison humide, les forts débits de la Garonne et de la Dordogne le repoussent vers l'aval. En étiage, la période de basses eaux, il est présent dans l'estuaire fluvial, la partie amont soumise à la marée. Sa durée et sa concentration y dépendent du nombre de jours d'étiage, mais aussi du volume d'eau écoulé pendant les périodes de forts débits.\n\nCette charge a des effets concrets : elle contribue à envaser les chenaux, peut accumuler des polluants et s'accompagne d'une consommation d'oxygène dissous. Les auteurs relèvent de fortes baisses d'oxygène lors d'étés secs et chauds, surtout dans la partie de la Garonne soumise à la marée, avec des situations d'hypoxie, c'est-à-dire de manque d'oxygène, comme en juillet 2006. Ils prévoient que ce risque augmentera avec la multiplication attendue de tels étés. Ces résultats concernent la Gironde et ne se transposent pas directement à tous les estuaires."
+    },
+    {
+      "heading": "Vie dans un milieu variable",
+      "refs": [
+        "source-5ac2fada32246ed6653e27ab",
+        "source-b1e64c01f6ff9f2151f228ad",
+        "source-2fd9500a5106659e5fdc846a"
+      ],
+      "text": "Les variations de salinité et de température sélectionnent les organismes. Selon l'Office français de la biodiversité, les eaux saumâtres abritent peu d'espèces, surtout des espèces peu exigeantes et résistantes, mais chacune peut y compter de nombreux individus. Le nombre d'espèces y diminue vers l'amont, le long du gradient de salinité. Cette pauvreté naturelle ressemble à celle que provoquent de fortes pressions humaines. Il est donc difficile de distinguer les deux causes à partir du seul nombre d'espèces, de l'abondance ou de la biomasse, la masse totale des êtres vivants.\n\nPeu d'espèces ne signifie pas peu d'importance. De nombreux poissons, oiseaux et invertébrés se reproduisent dans les estuaires, et les zones intertidales sont essentielles au développement de jeunes poissons.\n\nD'autres habitats jouent un rôle comparable, comme les herbiers, des prairies de plantes marines. Une étude publiée en 2022 dans PLoS ONE a suivi ceux de Back Sound, en Caroline du Nord, de 2010 à 2020. La très grande majorité des poissons capturés y avaient une taille de juvéniles. Malgré dix cyclones tropicaux, les auteurs n'ont pas constaté de bouleversement de cette fonction de nourricerie, probablement parce que les herbiers ont, pour l'essentiel, persisté. Les cyclones les plus intenses étaient toutefois associés à de plus fortes baisses des captures. Les relevés d'herbiers étaient limités, et l'étude ne porte que sur ce site."
+    },
+    {
+      "heading": "Aménagements et pertes",
+      "refs": [
+        "source-b1e64c01f6ff9f2151f228ad",
+        "source-6c6cb46cf4c1321291a7b62a",
+        "source-d8f36eaf0b1c37cdd235c2ce"
+      ],
+      "text": "Lieux de passage entre la mer et l'intérieur des terres, les estuaires concentrent ports, industries, agriculture, pêche et villes. Ces usages peuvent réduire les zones intertidales. Des apports excessifs d'azote favorisent en outre la prolifération d'algues microscopiques et le manque d'oxygène dans les eaux marines.\n\nLa Seine montre l'ampleur possible des changements. Une étude parue dans les Comptes rendus de l'Académie des sciences compare les fonds de son embouchure du milieu du XIXe siècle à 2009. Digues et endiguements ont contribué à combler les zones latérales, réduit l'espace disponible et accru l'énergie du fleuve canalisé. L'indicateur de surface vaseuse des auteurs passe de 16 % dans les années 1970, sable vaseux compris, à environ 50 % dans les années 1990, puis à 5 % en 2009. Ce recul ne marque pas un retour à l'état ancien : des mélanges de sable et de vase ont remplacé une partie des vases. Les auteurs relient ces variations aux débits du fleuve et aux travaux.\n\nÀ l'échelle mondiale, une étude parue dans Earth's Future a examiné par satellite 2 396 estuaires dont l'embouchure dépasse 90 m de largeur. D'après le communiqué de l'American Geophysical Union, qui édite la revue, 1 027 km² ont été convertis en terres urbaines ou agricoles entre 1984 et 2019, et 44 % des estuaires ont été modifiés par des barrages, par des conquêtes de terres sur l'eau ou par les deux. Ces conquêtes n'expliquent que 20 % des pertes de surface, et près de 90 % d'entre elles ont eu lieu dans des pays à revenu intermédiaire. Les petits estuaires échappent à ce bilan."
+    },
+    {
+      "heading": "Protection et restauration",
+      "refs": [
+        "source-6c6cb46cf4c1321291a7b62a",
+        "source-3d0234d3efc8912f2efe9391",
+        "source-b1e64c01f6ff9f2151f228ad"
+      ],
+      "text": "La dégradation d'un estuaire peut altérer la qualité de l'eau, morceler les habitats et priver la côte d'une protection contre les tempêtes. Dans l'Union européenne, la directive-cadre sur l'eau fixe pour objectif le bon état écologique des milieux aquatiques.\n\nPour la Gironde, les auteurs du chapitre bordelais recommandent d'agir notamment sur les débits des fleuves et les dragages, afin de limiter le manque d'oxygène pendant les périodes critiques. Ils demandent aussi une meilleure surveillance des zones amont et aval, où les variations sont les plus fortes et le suivi le plus faible. L'Office français de la biodiversité souligne pour sa part que la restauration écologique est complexe à mettre en œuvre. Pour aider les gestionnaires à définir leurs projets, des retours d'expérience tirés de la littérature scientifique ont été rassemblés et analysés. L'Office rappelle aussi que la forme des estuaires et le comportement de leurs eaux varient beaucoup, selon que domine l'influence du fleuve ou celle de la marée."
+    }
+  ],
+  "slug": "article-b07847ec5b5b6ab5d72486e0",
+  "sources": [
+    {
+      "edition": "web-123b48ec01846b5a · 2026-12-28 · 7b73bfd03c9937d93deb10c9b0c3531c9ecbab5011ce22863f2dcba2ffdfada0",
+      "id": "source-b1e64c01f6ff9f2151f228ad",
+      "locator": "https://ofb.gouv.fr/comprendre-les-milieux-estuariens-pour-mieux-les-preserver",
+      "policy": {
+        "attribution": "Comprendre les milieux estuariens pour mieux les préserver | Office français de la biodiversité · web-123b48ec01846b5a · 2026-12-28 · 7b73bfd03c9937d93deb10c9b0c3531c9ecbab5011ce22863f2dcba2ffdfada0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comprendre les milieux estuariens pour mieux les préserver | Office français de la biodiversité · web-123b48ec01846b5a · 2026-12-28 · 7b73bfd03c9937d93deb10c9b0c3531c9ecbab5011ce22863f2dcba2ffdfada0",
+      "url": ""
+    },
+    {
+      "edition": "web-23c366e7ea9fa2e4 · 2026-12-28 · aba609736defc83c69c2a2df241ea2c862437b1b2c80ca486bbc0ec4d7dc61c3",
+      "id": "source-5ac2fada32246ed6653e27ab",
+      "locator": "https://rwu.pressbooks.pub/webboceanography/chapter/13-6-estuaries/",
+      "policy": {
+        "attribution": "13.6 Estuaries – Introduction to Oceanography · web-23c366e7ea9fa2e4 · 2026-12-28 · aba609736defc83c69c2a2df241ea2c862437b1b2c80ca486bbc0ec4d7dc61c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "13.6 Estuaries – Introduction to Oceanography · web-23c366e7ea9fa2e4 · 2026-12-28 · aba609736defc83c69c2a2df241ea2c862437b1b2c80ca486bbc0ec4d7dc61c3",
+      "url": ""
+    },
+    {
+      "edition": "web-af806c3e0c806f64 · 2026-12-28 · d38151b1f18a9b8bb5eecb2f47491bb0f08fa8503db5bbe2d5f9ca891c22f683",
+      "id": "source-48eadf5720fac82cd1fe2e27",
+      "locator": "https://oceanservice.noaa.gov/education/tutorial_estuaries/est05_circulation.html",
+      "policy": {
+        "attribution": "Classifying Estuaries: By Water Circulation - Estuaries Tutorial · web-af806c3e0c806f64 · 2026-12-28 · d38151b1f18a9b8bb5eecb2f47491bb0f08fa8503db5bbe2d5f9ca891c22f683",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Classifying Estuaries: By Water Circulation - Estuaries Tutorial · web-af806c3e0c806f64 · 2026-12-28 · d38151b1f18a9b8bb5eecb2f47491bb0f08fa8503db5bbe2d5f9ca891c22f683",
+      "url": ""
+    },
+    {
+      "edition": "web-e23aa7a4991623d6 · 2026-12-28 · 41322ba94ead69bc55315709c395f1f3512eff8125828dcaff1783ab187c191a",
+      "id": "source-7eeac75c384437bf0035c674",
+      "locator": "https://oceanservice.noaa.gov/education/tutorial_estuaries/est04_geology.html",
+      "policy": {
+        "attribution": "Classifying Estuaries: By Geology - Estuaries Tutorial · web-e23aa7a4991623d6 · 2026-12-28 · 41322ba94ead69bc55315709c395f1f3512eff8125828dcaff1783ab187c191a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Classifying Estuaries: By Geology - Estuaries Tutorial · web-e23aa7a4991623d6 · 2026-12-28 · 41322ba94ead69bc55315709c395f1f3512eff8125828dcaff1783ab187c191a",
+      "url": ""
+    },
+    {
+      "edition": "web-9d5c85d3df3f7e85 · 2026-12-28 · b74321b13979c9e5b28789e508b668363a65d597444d7b5d700c5567cb024af2",
+      "id": "source-3d0234d3efc8912f2efe9391",
+      "locator": "https://books.openedition.org/pub/44993",
+      "policy": {
+        "attribution": "L'estuaire de la Gironde : un écosystème altéré ? - Qualité des eaux de surface : vers un bouchon vaseux et des désoxygénations plus prononcés dans l’estuaire fluvial ? - Presses Universitaires de Bordeaux · web-9d5c85d3df3f7e85 · 2026-12-28 · b74321b13979c9e5b28789e508b668363a65d597444d7b5d700c5567cb024af2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "L'estuaire de la Gironde : un écosystème altéré ? - Qualité des eaux de surface : vers un bouchon vaseux et des désoxygénations plus prononcés dans l’estuaire fluvial ? - Presses Universitaires de Bordeaux · web-9d5c85d3df3f7e85 · 2026-12-28 · b74321b13979c9e5b28789e508b668363a65d597444d7b5d700c5567cb024af2",
+      "url": ""
+    },
+    {
+      "edition": "PMC9560482 · 2026-12-28 · cb6f7de9d590ba8c7ca27343f196c67f88905ddc9d77ada83df88cccf75b31cb",
+      "id": "source-2fd9500a5106659e5fdc846a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9560482.1/PMC9560482.1.xml",
+      "policy": {
+        "attribution": "Tropical cyclone impacts on seagrass-associated fishes in a temperate-subtropical estuary · PMC9560482 · 2026-12-28 · cb6f7de9d590ba8c7ca27343f196c67f88905ddc9d77ada83df88cccf75b31cb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tropical cyclone impacts on seagrass-associated fishes in a temperate-subtropical estuary · PMC9560482 · 2026-12-28 · cb6f7de9d590ba8c7ca27343f196c67f88905ddc9d77ada83df88cccf75b31cb",
+      "url": ""
+    },
+    {
+      "edition": "web-79a8aac9b73f75e2 · 2026-12-28 · c7bbd6270a6b7e0eb7851664257658e70811b60bd889cac67b62ff6738af5c8c",
+      "id": "source-6c6cb46cf4c1321291a7b62a",
+      "locator": "https://news.agu.org/press-release/humans-converted-at-least-250000-acres-of-estuaries-to-cities-farms-in-last-35-years/",
+      "policy": {
+        "attribution": "Humans converted at least 250,000 acres of estuaries to cities, farms in last 35 years - AGU Newsroom · web-79a8aac9b73f75e2 · 2026-12-28 · c7bbd6270a6b7e0eb7851664257658e70811b60bd889cac67b62ff6738af5c8c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Humans converted at least 250,000 acres of estuaries to cities, farms in last 35 years - AGU Newsroom · web-79a8aac9b73f75e2 · 2026-12-28 · c7bbd6270a6b7e0eb7851664257658e70811b60bd889cac67b62ff6738af5c8c",
+      "url": ""
+    },
+    {
+      "edition": "web-a92c56382c57a513 · 2026-12-28 · 8c759fd6042d731d5a5ef86b606284641c2cb202534c3c65541016b867f5ac5e",
+      "id": "source-d8f36eaf0b1c37cdd235c2ce",
+      "locator": "https://comptes-rendus.academie-sciences.fr/geoscience/articles/10.1016/j.crte.2015.08.001/",
+      "policy": {
+        "attribution": "Sediment evolution in the mouth of the Seine estuary (France): A long-term monitoring during the last 150 years · web-a92c56382c57a513 · 2026-12-28 · 8c759fd6042d731d5a5ef86b606284641c2cb202534c3c65541016b867f5ac5e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sediment evolution in the mouth of the Seine estuary (France): A long-term monitoring during the last 150 years · web-a92c56382c57a513 · 2026-12-28 · 8c759fd6042d731d5a5ef86b606284641c2cb202534c3c65541016b867f5ac5e",
+      "url": ""
+    }
+  ],
+  "title": "Estuaire",
+  "type": "Article"
+}
