@@ -1,9 +1,42 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "1ea2414fb17123e668ae444e1b594de4d6f81ac32923e3a41b7f60e3dd9ff874": [
+      [
+        107,
+        117,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "94523c08722a8972b115ecdef3767db610b2225ddd37f7015f7245d0fdc7cc9f": [
+      [
+        323,
+        345,
+        "article-14d52c3ad62f5755e6b3d07d"
+      ],
+      [
+        773,
+        795,
+        "article-5df9fc9c414e0b408e0f3283"
+      ]
+    ]
+  },
+  "refused": {
+    "af56df3d4b7bfadc8595c17c0b98cbef63d0a26841c0328f3b38e0521f0b5971": [
+      [
+        29,
+        38,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Régime hyperprotéiné",
+    "proper": false,
     "forms": [
+      "Régime hyperprotéiné",
+      "Régimes hyperprotéinés",
+      "Régime riche en protéines",
+      "Régimes riches en protéines",
       "régime riche en protéines",
       "diète hyperprotéinée",
       "alimentation hyperprotéinée"
