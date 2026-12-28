@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Ensemble des méthodes médicales et chirurgicales qui détruisent ou freinent les microbes sur les tissus vivants pour prévenir l'infection, développées au XIXe siècle notamment par Joseph Lister.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/histoire-de-la-medecine",
+  "alias": "antisepsie",
+  "filename": "article-3fae4476ddfe9ede5fb8e3d6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f8905f62f99ef4c372b3b93126b2f1dabc30882eccf1665605ffadcb8fc5b491",
+    "layout.json": "0abbb6528ba665086ab9bfaecf37d9e4b32a64e4c2598a252a577e7317a76466",
+    "links.json": "9a2959255a4e210b393cb8cd1d4e77c9743400e11cd851692bc7953395b7b6a0",
+    "record.json": "531dab89cba54ec4f4291641598f15c733d3a0c554b8b05bf6178822975657af"
+  }
+}
