@@ -3,9 +3,11 @@
   "refused": {},
   "names": {
     "title": "Précision et rappel",
+    "proper": false,
     "forms": [
-      "Rappel et précision",
       "Précision et rappel",
+      "rappel et précision",
+      "Rappel et précision",
       "Précision-rappel",
       "Precision and recall"
     ]
