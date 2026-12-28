@@ -1,9 +1,20 @@
 {
-  "texts": {},
+  "texts": {
+    "27814e570d6af38c7a1b716be071b85ef1e15064329d513c7f3eb8b5549ba3ce": [
+      [
+        1142,
+        1152,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Examen clinique",
+    "proper": false,
     "forms": [
+      "Examen clinique",
+      "examens cliniques",
       "examen médical clinique"
     ]
   }
