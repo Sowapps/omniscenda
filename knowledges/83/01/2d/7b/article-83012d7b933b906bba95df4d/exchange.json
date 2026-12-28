@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Histoire culinaire du hamburger, sandwich de viande hachée : son origine, ses inventeurs revendiqués et sa diffusion dans le monde.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/evenements",
+  "alias": "histoire-du-hamburger",
+  "filename": "article-83012d7b933b906bba95df4d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9b7b05dbbc99e0925a3f654be4e6871c8e1e420d832b0c7ec82abc4672f91555",
+    "layout.json": "eee694a10a553b1aeca15bfe8437dc4df26ea7bdef6efba74bad16a7d8800032",
+    "links.json": "3b67c92ee5f03b5019b77544c57e205b6a4adc2ed11f5a8d50120bdc1dae6418",
+    "record.json": "8cf3c6b44ceb525a824e4eaa6c1c2a73b6b4b6010e3e7b0cf472c2422e610d46"
+  }
+}
