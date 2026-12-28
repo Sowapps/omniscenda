@@ -1,9 +1,47 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f7a2bf111971e9557dbb6ff12bbabc051aa0fc8d83bf8022062b3ae9cd1de06a": [
+      [
+        162,
+        177,
+        "article-df6099f12ed71ede7b932d19"
+      ]
+    ],
+    "4d613dbf3320a4e2b80208644b20044453ee3f8b658944e7acbc6cdd1e7bc0ca": [
+      [
+        295,
+        329,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        917,
+        926,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "790f9f2da8cc2bd36662275dc52428a4f1f2ae405f26e10234fe23a9c84c746d": [
+      [
+        409,
+        415,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {
+    "f7a2bf111971e9557dbb6ff12bbabc051aa0fc8d83bf8022062b3ae9cd1de06a": [
+      [
+        520,
+        537,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Taux de létalité",
+    "proper": false,
     "forms": [
+      "Taux de létalité",
+      "taux de létalité",
       "létalité",
       "taux de fatalité",
       "risque de létalité"
