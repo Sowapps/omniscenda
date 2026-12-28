@@ -1,9 +1,39 @@
 {
-  "texts": {},
+  "texts": {
+    "4431d003f67fe8f152c5d52db4865d3eff918f46787809fa73e9cf769406d7f3": [
+      [
+        30,
+        49,
+        "article-5df9fc9c414e0b408e0f3283"
+      ],
+      [
+        87,
+        97,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "06a7cf4638ee92e4cd7f891f4e8ac131b8371245fb3b25743bfdba5e1acc393c": [
+      [
+        284,
+        309,
+        "article-14d52c3ad62f5755e6b3d07d"
+      ]
+    ],
+    "4aebd5747f9bcdf081b6e5fb1944b2fc7153c2d8259736cd514586e3481ccc0b": [
+      [
+        1096,
+        1102,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Régime sans gluten",
+    "proper": false,
     "forms": [
+      "Régime sans gluten",
+      "Régimes sans gluten",
       "Alimentation sans gluten",
       "Diète sans gluten"
     ]
