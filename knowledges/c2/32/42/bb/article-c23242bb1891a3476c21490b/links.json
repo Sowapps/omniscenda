@@ -1,0 +1,58 @@
+{
+  "texts": {
+    "674a781f9baa569fe6e7e740ac03c825fd7e22188fa80fc19c5b61f80e95f3a4": [
+      [
+        993,
+        996,
+        "article-d265fc45d902c864c59a0ce3"
+      ]
+    ]
+  },
+  "refused": {
+    "73577b8a4f2bad3c32bd9d586dd5f74e58caf97df5ca798355ee03994eb33114": [
+      [
+        561,
+        564,
+        "article-67aaab8d82524b0c04d5b427"
+      ],
+      [
+        903,
+        906,
+        "article-67aaab8d82524b0c04d5b427"
+      ]
+    ],
+    "764ce6b8fb9f5f3cfd251c018d4081c02c03c49864d2492e4f7978c15022d9f8": [
+      [
+        696,
+        699,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "9e67f1f3b6450253ec55b3d75993083af6c13e3be9fe83ebc06697a1d5fe3437": [
+      [
+        1577,
+        1582,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "b9a29eb45ae732fd3fe87d7c6df4f5fc8b2c3d80b84e16bc752030dd6c872c49": [
+      [
+        1348,
+        1373,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Identifiant ORCID",
+    "proper": true,
+    "forms": [
+      "Identifiant ORCID",
+      "ORCID",
+      "identifiants ORCID",
+      "Open Researcher and Contributor ID",
+      "ORCID iD",
+      "identifiant ORCID iD"
+    ]
+  }
+}
