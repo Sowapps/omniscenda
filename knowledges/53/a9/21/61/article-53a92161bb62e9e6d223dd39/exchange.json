@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Quantité maximale de texte, mesurée en jetons, qu'un grand modèle de langage peut prendre en compte à la fois, en intelligence artificielle.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/inference",
+  "alias": "fenetre-de-contexte",
+  "filename": "article-53a92161bb62e9e6d223dd39.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f93808b2217a27a4505ab7b17395e32c0d05194a84cda883895c64de025e8bf9",
+    "layout.json": "66b1ec7963bccc00871a30109a64fa8aedf07b491407e481930d639e246f3448",
+    "links.json": "fe1101b12cffa0f416198883d747006fd21843627881ffdbab33f06470e2535f",
+    "record.json": "0ab2474a35d7c06b8aecb18186f7d208c5e9a21715ba33d9c4d99056756bc2de"
+  }
+}
