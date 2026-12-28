@@ -1,9 +1,39 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ff1b40854761c4dcd3fa83c5becda8662f119dd40c06e5eb2751c5d64bce8574": [
+      [
+        8,
+        42,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        172,
+        180,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "c888b9d7619d3819f2cd2de445b9145acbc64346fdc4e78ec3835a5c43b99995": [
+      [
+        2243,
+        2258,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
+  "refused": {
+    "c0fcf66fd13b9951f75b4feb35e83d5f4b8b5f1de335d77ba9f17df1f8b0fec3": [
+      [
+        135,
+        146,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ]
+  },
   "names": {
     "title": "Gériatrie",
+    "proper": false,
     "forms": [
+      "Gériatrie",
       "médecine gériatrique"
     ]
   }
