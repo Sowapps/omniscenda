@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Cheeseburger",
+    "proper": false,
     "forms": [
+      "Cheeseburger",
+      "cheeseburgers",
       "hamburger au fromage"
     ]
   }
