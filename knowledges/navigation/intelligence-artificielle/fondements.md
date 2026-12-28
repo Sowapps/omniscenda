@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Apprentissage auto-supervisé](../../c3/b6/c0/4e/article-c3b6c04e35fff73611514cde/README.md)
 - [Apprentissage automatique](../../f4/89/50/00/article-f4895000f177729e710b434f/README.md)
 - [Apprentissage non supervisé](../../42/73/3f/67/article-42733f6776308b15ea28f30b/README.md)
 - [Apprentissage par renforcement](../../77/28/f9/e2/article-7728f9e234b6e4d735755501/README.md)
