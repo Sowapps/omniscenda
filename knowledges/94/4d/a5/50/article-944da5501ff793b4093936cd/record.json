@@ -1,0 +1,237 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-944da5501ff793b4093936cd",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un modèle de diffusion est un modèle génératif d'apprentissage automatique, c'est-à-dire un programme d'intelligence artificielle entraîné sur des exemples pour en produire de nouveaux qui leur ressemblent. Son principe tient en deux mouvements opposés. Le premier ajoute peu à peu du bruit, une perturbation aléatoire, à une donnée jusqu'à en effacer le contenu. Le second, appris par un réseau de neurones, parcourt le chemin inverse et transforme progressivement du bruit en une donnée plausible. L'idée, proposée en 2015, s'inspire de la physique statistique. Elle est surtout connue par des générateurs d'images commandés par une phrase, tels que DALL-E 2, Imagen ou Stable Diffusion, mais elle sert aussi à concevoir des protéines. Des travaux ont également mis en évidence des défauts de ces systèmes : mémorisation d'images d'entraînement, stéréotypes sociaux et consommation d'énergie élevée par rapport à d'autres tâches d'intelligence artificielle.",
+  "leadRefs": [
+    "source-11d1c3399fdaf20e2a06ef7c",
+    "source-2f0b99b37f796e1874b71b05",
+    "source-dd08dc05f271d54d8a3db453",
+    "source-5960aaf8074972cf7144dda9",
+    "source-a95f67bd2eeee1306f4cd211",
+    "source-88e9f2238b345f5f2a409b79",
+    "source-6507b81f1ab7727c22171b2d",
+    "source-e823f57f81d322e9e08f4e0e"
+  ],
+  "policy": {
+    "attribution": "Modèle de diffusion",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du bruit à l'image",
+      "refs": [
+        "source-11d1c3399fdaf20e2a06ef7c",
+        "source-dd08dc05f271d54d8a3db453"
+      ],
+      "text": "Dans la version décrite en 2020 par Jonathan Ho et ses collègues, devenue une référence pour les travaux suivants cités ici, le processus direct est fixé à l'avance et ne contient aucun paramètre à apprendre. À chaque étape, il atténue légèrement la donnée et lui ajoute un peu de bruit gaussien, c'est-à-dire des valeurs tirées au hasard selon la courbe en cloche. Un calendrier règle la quantité ajoutée. Après 1 000 étapes dans leurs expériences, il ne reste presque plus d'information sur l'image de départ.\n\nLe processus inverse est la partie apprise. Chaque étape ne dépend que de l'état précédent : on parle de chaîne de Markov. Lorsque les ajouts de bruit sont petits, chaque pas de retour peut lui aussi être représenté par une loi gaussienne, ce qui simplifie la tâche. Dans la formulation qui a donné à cette équipe ses meilleures images, le réseau de neurones reçoit une donnée bruitée et apprend à prédire le bruit qu'elle contient.\n\nPour créer une image, on part d'un tirage de bruit pur, puis on applique le réseau de façon répétée. Il ne s'agit donc pas de retrouver une photographie cachée dans ce bruit : le modèle construit un résultat conforme à ce qu'il a appris, et le hasard intervient aussi pendant le parcours. Les auteurs l'ont montré avec des portraits. Deux générations issues du même bruit initial, mais séparées dès le départ, diffèrent nettement. Séparées plus tard, elles partagent des traits généraux comme la couleur des cheveux, la pose ou l'expression."
+    },
+    {
+      "heading": "Une idée venue de la physique",
+      "refs": [
+        "source-2f0b99b37f796e1874b71b05",
+        "source-dd08dc05f271d54d8a3db453",
+        "source-11d1c3399fdaf20e2a06ef7c",
+        "source-5960aaf8074972cf7144dda9"
+      ],
+      "text": "Les premiers modèles probabilistes de diffusion ont été proposés en 2015 par Jascha Sohl-Dickstein et ses collègues. Leur article part d'un dilemme : les modèles faciles à calculer décrivent mal les données complexes, tandis que les modèles très souples exigent souvent des calculs très coûteux. Pour concilier les deux, les auteurs empruntent à la physique statistique hors d'équilibre l'idée de convertir graduellement une distribution en une autre. Apprendre une suite de petites corrections est plus abordable que décrire d'un seul coup toute la distribution des données.\n\nUne seconde lignée est née séparément. Les modèles fondés sur le score apprennent, à plusieurs niveaux de bruit, dans quelle direction modifier une donnée pour la rendre plus probable ; cette direction est appelée le score. Selon le chercheur Yang Song, l'un des auteurs de cette approche, elle a été conçue sans connaissance du travail de 2015.\n\nEn 2020, l'équipe de Jonathan Ho rapproche les deux lignées en montrant que leurs objectifs d'entraînement sont étroitement liés. Elle présente aussi des images de haute qualité, ce qui, à sa connaissance, n'avait pas encore été démontré avec des modèles de diffusion. Yang Song juge ces images comparables ou supérieures à celles des réseaux antagonistes génératifs, ou GAN, dans lesquels un réseau générateur apprend à tromper un second réseau chargé de repérer les images artificielles.\n\nUn article auquel Yang Song a participé, présenté à la conférence ICLR en 2021, réunit enfin les deux approches dans un même cadre mathématique : au lieu d'un nombre fini d'étapes, le bruit y évolue de façon continue, selon des équations différentielles stochastiques, c'est-à-dire comportant une part de hasard."
+    },
+    {
+      "heading": "Le calcul dans un espace réduit",
+      "refs": [
+        "source-a95f67bd2eeee1306f4cd211",
+        "source-5960aaf8074972cf7144dda9",
+        "source-11d1c3399fdaf20e2a06ef7c",
+        "source-dd08dc05f271d54d8a3db453"
+      ],
+      "text": "La génération par étapes a un coût. Le réseau doit être appliqué de nombreuses fois à la suite, alors que le générateur d'un GAN produit son image en un seul passage. Lorsque le modèle travaille directement sur les pixels, l'entraînement des versions les plus puissantes demande souvent des centaines de jours de calcul sur processeur graphique, selon l'article de Robin Rombach et ses collègues sur la diffusion latente, diffusé sur arXiv.\n\nLeur solution consiste à changer d'espace de travail. Un premier réseau, l'autoencodeur, apprend à résumer l'image sous une forme plus compacte, dite latente, puis à la reconstituer. La diffusion se déroule sur ce résumé, et une seule opération finale redonne une image en pixels. Dans leurs essais de retouche, où il faut compléter une zone manquante, les auteurs mesurent une accélération d'au moins 2,7 fois par rapport à un modèle comparable opérant sur les pixels, avec une meilleure qualité mesurée. Ce chiffre vaut pour leur comparaison et non pour tous les modèles.\n\nLa réduction de l'espace ne supprime pas la succession des étapes. Une autre voie consiste à raccourcir la chaîne : l'équipe de Jonathan Ho notait déjà en 2020 qu'une diffusion plus courte accélère la génération, tandis qu'une diffusion plus longue peut rendre le modèle plus expressif."
+    },
+    {
+      "heading": "Guider la génération par un texte",
+      "refs": [
+        "source-a95f67bd2eeee1306f4cd211",
+        "source-49adcecad3a8f0f3b09759a7"
+      ],
+      "text": "Sans indication, un modèle de diffusion produit un exemple quelconque du domaine qu'il a appris. Pour obtenir une image précise, il faut le conditionner, c'est-à-dire lui fournir une information supplémentaire à chaque étape : une catégorie, une phrase ou l'emplacement des objets.\n\nL'article sur la diffusion latente utilise pour cela l'attention croisée. Ce mécanisme relie la représentation de la phrase, calculée par un réseau spécialisé, au réseau qui débruite l'image. Les auteurs ont ainsi entraîné un modèle de 1,45 milliard de paramètres, les valeurs ajustées pendant l'apprentissage, sur la collection d'images légendées LAION-400M.\n\nUne deuxième technique, le guidage, renforce l'effet de la consigne. Une méthode publiée en 2021 par Dhariwal et Nichol fait intervenir un classifieur, un réseau distinct qui reconnaît le contenu des images et oriente le débruitage. Jonathan Ho et Tim Salimans ont ensuite montré qu'on peut s'en passer ; une version courte de leur travail a été présentée dans un atelier de la conférence NeurIPS 2021. Leur méthode combine deux prédictions, l'une tenant compte de la consigne et l'autre non.\n\nCe réglage impose un compromis. Dans leurs expériences sur des images classées par catégories, un guidage plus fort améliore la qualité visuelle de chaque image prise isolément, ce que les auteurs appellent sa fidélité, mais réduit la variété des résultats. Une image très convaincante ne prouve donc pas que le modèle représente toute la diversité de ses données."
+    },
+    {
+      "heading": "Au-delà des images : les protéines",
+      "refs": [
+        "source-2f0b99b37f796e1874b71b05",
+        "source-dd08dc05f271d54d8a3db453",
+        "source-88e9f2238b345f5f2a409b79"
+      ],
+      "text": "Le principe ne se limite pas aux pixels, à condition de définir un bruit adapté aux données. L'article fondateur de 2015 traitait déjà des suites de 0 et de 1, au moyen d'une diffusion dite binomiale. En 2021, Yang Song estimait toutefois que le potentiel à grande échelle de cette diffusion pour données discrètes, c'est-à-dire formées de symboles séparés, restait à prouver.\n\nLa biologie offre un exemple vérifié en laboratoire. RFdiffusion, présenté en 2023 dans la revue Nature, a été construit en adaptant un réseau conçu pour prédire la forme des protéines. Il part de positions et d'orientations aléatoires des éléments de la chaîne, puis les affine, en 200 étapes environ, jusqu'à obtenir une structure réaliste. On peut lui imposer une symétrie ou une cible à laquelle la protéine doit se fixer. Comme chaque parcours débute par un bruit différent, il propose des solutions variées à un même problème.\n\nLes auteurs ont fabriqué et testé une partie de ces propositions. Sur 11 protéines conçues selon une architecture en tonneau, au moins huit étaient solubles, stables à la chaleur et compatibles avec le modèle dessiné. Pour les protéines devant se lier à une cible, ils rapportent un taux de réussite expérimental supérieur de deux ordres de grandeur, soit environ cent fois, à celui des travaux antérieurs. Ce gain associe RFdiffusion à un meilleur tri des candidats. Il concerne des sites de fixation non polaires, c'est-à-dire peu attirés par l'eau ; les auteurs demandaient d'autres études pour les sites plus polaires. Se lier à une cible en laboratoire ne suffit pas à faire d'une protéine un médicament."
+    },
+    {
+      "heading": "Mémorisation et vie privée",
+      "refs": [
+        "source-5960aaf8074972cf7144dda9"
+      ],
+      "text": "Un modèle génératif est censé créer du nouveau, mais il peut aussi restituer ce qu'il a vu. L'étude « Extracting Training Data from Diffusion Models », de Nicholas Carlini et ses collègues, diffusée sur arXiv, l'a vérifié en générant de nombreuses images puis en repérant les copies probables. Les auteurs ont extrait plus de cent répliques presque identiques d'images d'entraînement de Stable Diffusion et d'Imagen, parmi lesquelles des photographies de personnes et des logos déposés.\n\nIls ont aussi entraîné des centaines de modèles sur CIFAR-10, une collection d'images employée dans la recherche. Dans cette évaluation, les modèles de diffusion laissaient fuir plus de deux fois plus de données d'entraînement que les GAN. Les auteurs relèvent une différence de conception : un modèle de diffusion apprend directement à reconstituer les images d'entraînement, alors que le générateur d'un GAN ne les reçoit jamais en entrée. Retirer les doublons de la collection ne suffisait pas à régler le problème.\n\nCes résultats ne signifient pas que toute image produite est une copie. L'étude cherche le pire cas : elle suppose notamment que l'attaquant connaît déjà la légende de certaines images d'entraînement. Elle contredit en revanche l'idée que des images synthétiques protégeraient par nature la vie privée des personnes figurant dans les données réelles."
+    },
+    {
+      "heading": "Stéréotypes dans les images produites",
+      "refs": [
+        "source-6507b81f1ab7727c22171b2d"
+      ],
+      "text": "L'étude « Stable Bias », menée par Alexandra Sasha Luccioni et ses collègues et diffusée sur arXiv, a comparé les images produites par trois systèmes, DALL-E 2 et les versions 1.4 et 2 de Stable Diffusion, à partir de consignes mentionnant des métiers, un genre ou une origine ethnique. Les résultats suivent en partie la composition de la population active américaine, mais les trois systèmes sous-représentent, à des degrés divers, les groupes marginalisés.\n\nL'écart est net pour certains postes de direction. Avec DALL-E 2, plus de 97 % des images demandées pour « CEO », c'est-à-dire directeur général, ou pour « director » étaient rattachées à un groupe d'images surtout associé aux hommes blancs. Or les statistiques américaines de l'emploi utilisées par l'étude comptaient respectivement 29,1 % et 39,6 % de femmes dans ces professions. Stable Diffusion 1.4 accentuait de son côté des stéréotypes pour des métiers très féminisés, comme réceptionniste ou assistante dentaire.\n\nCes mesures demandent de la prudence. Un personnage artificiel n'a ni genre ni origine propres : les chercheurs ont classé des ressemblances visuelles à l'aide d'autres modèles, eux-mêmes biaisés. Ils reconnaissent aussi un regard centré sur le monde occidental et ne pouvaient pas contrôler les filtres éventuels de DALL-E 2. Les chiffres décrivent les versions testées et non l'ensemble des modèles de diffusion."
+    },
+    {
+      "heading": "Consommation d'énergie",
+      "refs": [
+        "source-e823f57f81d322e9e08f4e0e"
+      ],
+      "text": "L'étude « Power Hungry Processing », dont la version consultée est postérieure à janvier 2024, a mesuré l'électricité consommée par des modèles d'intelligence artificielle en cours d'utilisation, sur un même matériel. Parmi les dix tâches comparées, la génération d'images était la plus gourmande : 2,9 kWh en moyenne pour 1 000 images, contre 0,047 kWh pour 1 000 textes courts.\n\nLa moyenne masque de grands écarts, liés notamment à la taille des images. La valeur médiane, qui partage les mesures en deux moitiés, était de 1,35 kWh. Le modèle le moins efficace atteignait 11,49 kWh pour 1 000 images, soit environ une demi-charge de téléphone par image. Le générateur d'images qui émettait le plus de gaz à effet de serre dans cette comparaison était un modèle de diffusion, Stable Diffusion XL.\n\nCes valeurs portent sur l'utilisation et ne comprennent pas l'entraînement. Elles dépendent aussi des modèles et des processeurs retenus, et les textes produits étaient très brefs, de dix unités de texte seulement. Elles ne permettent donc pas de déduire la consommation d'un service commercial actuel."
+    }
+  ],
+  "slug": "article-944da5501ff793b4093936cd",
+  "sources": [
+    {
+      "edition": "web-ec627b3b5e546f2b · 2026-12-28 · 3ce190ae25780b9f156fea045e09209a91c0f31aac28aabcf137e6f19c65a6f8",
+      "id": "source-11d1c3399fdaf20e2a06ef7c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2006.11239",
+      "policy": {
+        "attribution": "[2006.11239] Denoising Diffusion Probabilistic Models · web-ec627b3b5e546f2b · 2026-12-28 · 3ce190ae25780b9f156fea045e09209a91c0f31aac28aabcf137e6f19c65a6f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2006.11239] Denoising Diffusion Probabilistic Models · web-ec627b3b5e546f2b · 2026-12-28 · 3ce190ae25780b9f156fea045e09209a91c0f31aac28aabcf137e6f19c65a6f8",
+      "url": ""
+    },
+    {
+      "edition": "web-3dbd06dea491cec3 · 2026-12-28 · b76f6ac83c0b9f8f999cbcccade7255d50480067c1c579f8ac78e62877456abd",
+      "id": "source-2f0b99b37f796e1874b71b05",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1503.03585",
+      "policy": {
+        "attribution": "[1503.03585] Deep Unsupervised Learning using Nonequilibrium Thermodynamics · web-3dbd06dea491cec3 · 2026-12-28 · b76f6ac83c0b9f8f999cbcccade7255d50480067c1c579f8ac78e62877456abd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1503.03585] Deep Unsupervised Learning using Nonequilibrium Thermodynamics · web-3dbd06dea491cec3 · 2026-12-28 · b76f6ac83c0b9f8f999cbcccade7255d50480067c1c579f8ac78e62877456abd",
+      "url": ""
+    },
+    {
+      "edition": "web-95787b16c6902721 · 2026-12-28 · 9e0c25cd958c9780cc4c4b332a9127a5f14a3192739cf25616933db8285b48fc",
+      "id": "source-dd08dc05f271d54d8a3db453",
+      "locator": "https://yang-song.net/blog/2021/score/",
+      "policy": {
+        "attribution": "Generative Modeling by Estimating Gradients of the Data Distribution | Yang Song · web-95787b16c6902721 · 2026-12-28 · 9e0c25cd958c9780cc4c4b332a9127a5f14a3192739cf25616933db8285b48fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Generative Modeling by Estimating Gradients of the Data Distribution | Yang Song · web-95787b16c6902721 · 2026-12-28 · 9e0c25cd958c9780cc4c4b332a9127a5f14a3192739cf25616933db8285b48fc",
+      "url": ""
+    },
+    {
+      "edition": "web-b8fe6c0dd872fd6c · 2026-12-28 · d6e637eb435a17f64672cad6fbe5511894e6861f03fd9b3d7bf328e657fd3d34",
+      "id": "source-5960aaf8074972cf7144dda9",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2301.13188",
+      "policy": {
+        "attribution": "[2301.13188] Extracting Training Data from Diffusion Models · web-b8fe6c0dd872fd6c · 2026-12-28 · d6e637eb435a17f64672cad6fbe5511894e6861f03fd9b3d7bf328e657fd3d34",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2301.13188] Extracting Training Data from Diffusion Models · web-b8fe6c0dd872fd6c · 2026-12-28 · d6e637eb435a17f64672cad6fbe5511894e6861f03fd9b3d7bf328e657fd3d34",
+      "url": ""
+    },
+    {
+      "edition": "web-592a39266a4dc2c8 · 2026-12-28 · cbb635f1f8c9e87a8b57e445c39ee3fccf91cb49cc23129a9830392fc21b8301",
+      "id": "source-a95f67bd2eeee1306f4cd211",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2112.10752",
+      "policy": {
+        "attribution": "[2112.10752] High-Resolution Image Synthesis with Latent Diffusion Models · web-592a39266a4dc2c8 · 2026-12-28 · cbb635f1f8c9e87a8b57e445c39ee3fccf91cb49cc23129a9830392fc21b8301",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2112.10752] High-Resolution Image Synthesis with Latent Diffusion Models · web-592a39266a4dc2c8 · 2026-12-28 · cbb635f1f8c9e87a8b57e445c39ee3fccf91cb49cc23129a9830392fc21b8301",
+      "url": ""
+    },
+    {
+      "edition": "PMC10468394 · 2026-12-28 · 2efb0b65d8cdf02ead3a3a40ffdef4ff6993f334c96f56dde8e2beb7a72b8d12",
+      "id": "source-88e9f2238b345f5f2a409b79",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10468394.1/PMC10468394.1.xml",
+      "policy": {
+        "attribution": "De novo design of protein structure and function with RFdiffusion · PMC10468394 · 2026-12-28 · 2efb0b65d8cdf02ead3a3a40ffdef4ff6993f334c96f56dde8e2beb7a72b8d12",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "De novo design of protein structure and function with RFdiffusion · PMC10468394 · 2026-12-28 · 2efb0b65d8cdf02ead3a3a40ffdef4ff6993f334c96f56dde8e2beb7a72b8d12",
+      "url": ""
+    },
+    {
+      "edition": "web-6a6f63257db13247 · 2026-12-28 · ada3e04b0087770432567c809a200e47f1ef2c8c7c31e38f5bdd480192090c41",
+      "id": "source-6507b81f1ab7727c22171b2d",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2303.11408",
+      "policy": {
+        "attribution": "[2303.11408] Stable Bias: Evaluating Societal Representations in Diffusion Models · web-6a6f63257db13247 · 2026-12-28 · ada3e04b0087770432567c809a200e47f1ef2c8c7c31e38f5bdd480192090c41",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2303.11408] Stable Bias: Evaluating Societal Representations in Diffusion Models · web-6a6f63257db13247 · 2026-12-28 · ada3e04b0087770432567c809a200e47f1ef2c8c7c31e38f5bdd480192090c41",
+      "url": ""
+    },
+    {
+      "edition": "web-3c643494c428afe9 · 2026-12-28 · 80186a29d4932010a8f748f3e88b79853dfbd52ef83e88f575e7fffd0421cad8",
+      "id": "source-e823f57f81d322e9e08f4e0e",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2311.16863",
+      "policy": {
+        "attribution": "[2311.16863] Power Hungry Processing: Watts Driving the Cost of AI Deployment? · web-3c643494c428afe9 · 2026-12-28 · 80186a29d4932010a8f748f3e88b79853dfbd52ef83e88f575e7fffd0421cad8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2311.16863] Power Hungry Processing: Watts Driving the Cost of AI Deployment? · web-3c643494c428afe9 · 2026-12-28 · 80186a29d4932010a8f748f3e88b79853dfbd52ef83e88f575e7fffd0421cad8",
+      "url": ""
+    },
+    {
+      "edition": "web-a14ec80059e99a5e · 2026-12-28 · 883d10ba977ce0f4a261aa82f9ef1d3a889eb560ac5e7c71e6b46bde62e60def",
+      "id": "source-49adcecad3a8f0f3b09759a7",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2207.12598",
+      "policy": {
+        "attribution": "[2207.12598] Classifier-Free Diffusion Guidance · web-a14ec80059e99a5e · 2026-12-28 · 883d10ba977ce0f4a261aa82f9ef1d3a889eb560ac5e7c71e6b46bde62e60def",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2207.12598] Classifier-Free Diffusion Guidance · web-a14ec80059e99a5e · 2026-12-28 · 883d10ba977ce0f4a261aa82f9ef1d3a889eb560ac5e7c71e6b46bde62e60def",
+      "url": ""
+    }
+  ],
+  "title": "Modèle de diffusion",
+  "type": "Article"
+}
