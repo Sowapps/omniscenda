@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Pâte à pizza",
+    "proper": false,
     "forms": [
+      "Pâte à pizza",
+      "pâtes à pizza",
       "pâte à pizzas"
     ]
   }
