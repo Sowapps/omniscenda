@@ -1,11 +1,56 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9049df5c9135204bdc9074a5f3ef5e157fc0e71d3bdb34926934f20da5ae3465": [
+      [
+        55,
+        79,
+        "article-c263166b8152062440fec7f7"
+      ],
+      [
+        212,
+        237,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "e9cd4fcde676e923dfe7185736715665a234e4522f529728f73d33dc1f508784": [
+      [
+        55,
+        67,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "36c4a9d148ce121c058993e734ddad0c9fba6eeb5c6b91c4b8abdf16aa3c739f": [
+      [
+        146,
+        188,
+        "article-9f801f14a2a3f5770253c5fd"
+      ]
+    ]
+  },
+  "refused": {
+    "e9cd4fcde676e923dfe7185736715665a234e4522f529728f73d33dc1f508784": [
+      [
+        600,
+        605,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "6b88cc489fe3505ba8bafd65fbc972b0e7f8e5dc8af9c236aaeeabd535719033": [
+      [
+        930,
+        935,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
   "names": {
     "title": "Fenêtre de contexte",
+    "proper": false,
     "forms": [
-      "fenêtre contextuelle",
+      "Fenêtre de contexte",
+      "fenêtres de contexte",
       "longueur de contexte",
+      "fenêtre contextuelle",
       "context window"
     ]
   }
