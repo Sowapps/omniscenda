@@ -1,9 +1,42 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f0917bcdaa24286561405c8aac466630d791154420e99b95f963275e6f54b483": [
+      [
+        287,
+        297,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "5f43ff8ef4a7f97df1a1c327d3e0317ebe034028acc3a6c3d6a097eb11a378b2": [
+      [
+        57,
+        63,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ]
+  },
+  "refused": {
+    "f180c2e7a00e7bc21f7b82909e5e2ba5eeeaa37ca069ff7a309b1884473a03a6": [
+      [
+        441,
+        450,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "ce728e9ccdfba8e14797baf7e17c2ea3de6c36cef6584f9a82b1f05aa0f2b595": [
+      [
+        80,
+        89,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Pasteurisation",
+    "proper": false,
     "forms": [
+      "Pasteurisation",
+      "pasteurisations",
       "pasteurisation des aliments"
     ]
   }
