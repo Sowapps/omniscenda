@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "e4cdfadeb9843032f18e35452b108376715b4986c8a27cdaf31bedc21b5c2f86": [
+      [
+        357,
+        374,
+        "article-6d3ff87452114735aa14de97"
+      ]
+    ],
+    "12853d1f95925cbae4fd99f7e9af3debe1ef9d66da100ca1adb7ae7f516950c5": [
+      [
+        1049,
+        1056,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "f3b88d314389939a13d7f1e584282906ec87e5b4311e84eb09f18dd55629aefb": [
+      [
+        373,
+        385,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "79274433578551ec126a6ec6905d8d092e1b2b2d4dedc586cab0d91177b5e788": [
+      [
+        582,
+        587,
+        "article-0bde9d7969b462f71361a120"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Humus",
+    "proper": false,
+    "forms": [
+      "Humus"
+    ]
+  }
+}
