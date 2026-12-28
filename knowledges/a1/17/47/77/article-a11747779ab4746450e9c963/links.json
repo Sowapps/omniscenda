@@ -1,6 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "722915f0f5a2022d2242c6f9d848ada72a6ae8141273c3033620176eeba9592f": [
+      [
+        38,
+        43,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ],
+      [
+        121,
+        138,
+        "article-c6e8fdd8150aca97830e5322"
+      ],
+      [
+        427,
+        437,
+        "article-4535780687a764594818cdaa"
+      ]
+    ],
+    "70b77dcef01a3b09f76f7536e8198fceb2719795b6db55989235a25c5f7ebb8b": [
+      [
+        151,
+        161,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "0d112b51de2fde7a14e8f290b3a3e08278c6f55d7fe1622b44fc0c3a44d5518f": [
+      [
+        606,
+        613,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
+  "refused": {
+    "722915f0f5a2022d2242c6f9d848ada72a6ae8141273c3033620176eeba9592f": [
+      [
+        238,
+        247,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "a0b464f2b7d492a18909472c8f937ee4fb20e114aa9455b10cf53ecbf617c9d2": [
+      [
+        755,
+        759,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Pizza new-yorkaise",
     "proper": false,
