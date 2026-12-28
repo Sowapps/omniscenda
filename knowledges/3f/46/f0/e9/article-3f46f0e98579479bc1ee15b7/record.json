@@ -1,0 +1,237 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3f46f0e98579479bc1ee15b7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un arbre de décision est un modèle d'apprentissage automatique supervisé, c'est-à-dire construit à partir d'exemples dont la réponse est déjà connue. Pour traiter un nouveau cas, il lui fait passer une suite de tests. Le résultat de chaque test détermine le suivant, jusqu'à une réponse finale. Si cette réponse est une catégorie, on parle d'arbre de classification. Si c'est un nombre, on parle d'arbre de régression. Comme la réponse découle d'une série de tests relativement courte, ce modèle est réputé interprétable. Un arbre isolé est en revanche instable : de petites variations des exemples d'apprentissage peuvent le modifier fortement. On réunit donc souvent de nombreux arbres dans des ensembles, comme les forêts aléatoires, afin d'obtenir des prédictions plus exactes.",
+  "leadRefs": [
+    "source-877e71ea9fdf664ca5363d90",
+    "source-012ce1214cd735d3632fe459",
+    "source-8a453244478bc8d3415746de"
+  ],
+  "policy": {
+    "attribution": "Arbre de décision",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Structure et lecture",
+      "refs": [
+        "source-012ce1214cd735d3632fe459",
+        "source-8a453244478bc8d3415746de",
+        "source-877e71ea9fdf664ca5363d90",
+        "source-b0effaaf5574d2ed46b8dafc",
+        "source-22a43cc327f560cdcc43483d",
+        "source-437b17cc265286f5d5d85640"
+      ],
+      "text": "L'arbre se représente comme un schéma ramifié. Il part d'un premier nœud, la racine, qui contient le premier test. Les branches mènent ensuite à des nœuds internes, où se trouvent d'autres tests. Les nœuds terminaux, appelés feuilles, portent la réponse. Pour obtenir une prédiction, on suit les résultats des tests depuis la racine jusqu'à une feuille.\n\nDans la méthode CART, l'une des plus répandues, chaque test sépare les données en deux groupes. La valeur associée à une feuille vient des exemples d'apprentissage qui y sont arrivés : c'est la classe majoritaire en classification et la moyenne des valeurs observées en régression. Tous les cas qui aboutissent à la même feuille reçoivent donc la même prédiction. L'arbre découpe ainsi l'ensemble des cas possibles en zones, avec une réponse constante dans chacune. D'une zone à sa voisine, la prédiction peut changer brusquement.\n\nUn test peut consister à comparer une seule variable, comme une mesure, à un seuil. Dans les arbres dits obliques, un même test combine plusieurs variables, ce qui peut rendre le modèle moins facile à interpréter."
+    },
+    {
+      "heading": "Construction à partir des données",
+      "refs": [
+        "source-877e71ea9fdf664ca5363d90",
+        "source-012ce1214cd735d3632fe459",
+        "source-437b17cc265286f5d5d85640",
+        "source-22a43cc327f560cdcc43483d",
+        "source-b0effaaf5574d2ed46b8dafc"
+      ],
+      "text": "Les algorithmes classiques procèdent par partition récursive. Ils choisissent un test, répartissent les exemples selon son résultat, puis recommencent dans chacun des groupes formés. Ils s'arrêtent quand aucune division n'est plus utile ou possible.\n\nLe choix du test repose sur une mesure du mélange des réponses dans un groupe. En classification, deux mesures sont courantes. L'indice de Gini, généralement employé par CART, est d'autant plus bas que le groupe est homogène. L'entropie, utilisée par l'algorithme ID3, est nulle quand tous les exemples appartiennent à la même classe. Avec deux classes, elle atteint son maximum, 1, quand chacune compte la moitié des exemples. Le gain d'information mesure la baisse d'entropie apportée par un test, et l'on retient le test qui donne le gain le plus élevé.\n\nUn exemple de cours de l'université James Madison montre un test qui n'apporte rien à l'étape où il est posé. Un groupe contient 4 cas positifs et 2 cas négatifs. Le test le divise en deux groupes qui comptent chacun 2 cas positifs et 1 cas négatif. Le mélange reste le même qu'au départ, et le gain est donc nul.\n\nCette recherche est dite gloutonne : elle prend à chaque étape le meilleur choix local, sans revenir en arrière. Rien ne garantit que l'arbre obtenu soit le meilleur possible dans son ensemble."
+    },
+    {
+      "heading": "Surapprentissage et élagage",
+      "refs": [
+        "source-877e71ea9fdf664ca5363d90",
+        "source-8a453244478bc8d3415746de"
+      ],
+      "text": "Un arbre que l'on laisse grandir sans limite finit par coller aux particularités de ses exemples d'apprentissage. C'est le surapprentissage : le modèle paraît excellent sur les données qu'il connaît, mais cela ne prouve pas qu'il réponde bien à de nouveaux cas. À l'inverse, un arbre réduit à sa racine est trop grossier.\n\nIl existe deux grandes parades. La première consiste à arrêter tôt les divisions, par exemple quand un groupe contient trop peu d'exemples. La seconde, l'élagage, laisse l'arbre se développer puis en retire des branches. CART produit ainsi une suite d'arbres de plus en plus réduits. On peut choisir parmi eux grâce à la validation croisée, qui estime l'erreur de chacun sur des exemples laissés de côté pendant sa construction. Selon une revue publiée en 2023 dans Frontiers in Artificial Intelligence, qui s'appuie ici sur un travail plus ancien de Murthy, aucune variante de ces procédures ne surpasse régulièrement les autres, même si les écarts peuvent être importants sur un jeu de données précis.\n\nUn article de synthèse en français sur CART, diffusé sur arXiv, donne un exemple portant sur des données de spam, les courriels indésirables. L'arbre complet ne commet aucune erreur sur les exemples d'apprentissage, ce qui ne renseigne pas sur ses erreurs face à de nouveaux courriels. L'arbre élagué retenu n'a que 17 feuilles et n'utilise que 14 des 57 variables disponibles, dont certaines concernent le point d'exclamation ou le signe dollar."
+    },
+    {
+      "heading": "Histoire des principaux algorithmes",
+      "refs": [
+        "source-84bc221ad49f4cbc3530017f",
+        "source-b0effaaf5574d2ed46b8dafc",
+        "source-012ce1214cd735d3632fe459",
+        "source-877e71ea9fdf664ca5363d90",
+        "source-8a453244478bc8d3415746de"
+      ],
+      "text": "L'origine de ces méthodes est difficile à fixer. L'un des premiers jalons est AID, une méthode d'analyse de régression par divisions successives, publiée par Morgan et Sonquist en 1963. Dans les années 1960 également, l'algorithme de Hunt servait en psychologie à modéliser l'apprentissage humain. Le site History of Data Science situe en 1972 le premier arbre de classification, issu du projet THAID de Messenger et Mandell. CHAID, une autre adaptation d'AID à la classification, date de 1980.\n\nLes arbres de décision prennent une place importante autour des années 1980, grâce à deux communautés qui travaillent à peu près en parallèle. Du côté des statistiques, Leo Breiman et ses collègues publient CART en 1984. Ce nom abrège l'expression anglaise pour « arbres de classification et de régression ». Du côté de l'informatique, Ross Quinlan présente ID3 en 1986, puis son successeur C4.5 en 1993. Ces algorithmes diffèrent par des détails, mais tous reposent sur la partition récursive.\n\nLes ensembles d'arbres s'ajoutent ensuite. Le même site attribue à Tin Kam Ho le premier algorithme de forêt aléatoire, en 1995. Breiman prolonge ce travail et publie sa propre version en 2001."
+    },
+    {
+      "heading": "Des arbres isolés aux ensembles",
+      "refs": [
+        "source-877e71ea9fdf664ca5363d90",
+        "source-8a453244478bc8d3415746de",
+        "source-a1853b6f3ba5d9b68e1d6104",
+        "source-4c908441e9a4bc25cc42ff72"
+      ],
+      "text": "L'instabilité d'un arbre isolé devient un atout quand on en combine plusieurs, car l'ensemble réduit l'effet des hasards propres à chaque apprentissage. Dans le bagging, chaque arbre est construit sur un échantillon tiré au hasard, avec remise, parmi les exemples d'apprentissage. L'ensemble répond par la moyenne des prédictions en régression, ou par la réponse la plus fréquente en classification. La forêt aléatoire ajoute une part de hasard : à chaque nœud, le test est choisi parmi une partie seulement des tests possibles. Le boosting de gradient suit une autre logique. Il ajoute des arbres successifs pour améliorer peu à peu la prédiction de l'ensemble. XGBoost en est une réalisation très employée. Le gain d'exactitude que l'on attend de ces ensembles a une contrepartie : leur réponse ne se lit plus en suivant une seule série de tests relativement courte, puisqu'elle réunit les prédictions de plusieurs arbres.\n\nCes ensembles ont été comparés aux réseaux de neurones sur des données tabulaires, c'est-à-dire rangées en lignes et en colonnes. Une étude de Shwartz-Ziv et Armon, datée de 2021, donne l'avantage à XGBoost dans la plupart des cas, sur onze jeux de données. Elle obtient toutefois ses meilleurs résultats en associant XGBoost à des réseaux profonds. Une étude de Grinsztajn et ses collègues, postérieure à celle de 2021, qu'elle cite, et antérieure à la revue de 2023, porte sur 45 jeux de données. Elle conclut que les modèles à base d'arbres restaient alors au meilleur niveau pour des jeux de taille moyenne, de l'ordre de dix mille exemples. Ces conclusions valent pour des ensembles, pas pour un arbre seul, et pour les modèles testés à cette époque."
+    },
+    {
+      "heading": "Recherche d'arbres optimaux",
+      "refs": [
+        "source-b0effaaf5574d2ed46b8dafc",
+        "source-8a453244478bc8d3415746de",
+        "source-22a43cc327f560cdcc43483d"
+      ],
+      "text": "Au lieu d'avancer choix par choix, on peut chercher l'arbre qui répond le mieux à un critère global, par exemple l'exactitude pour une taille limitée. Le problème est dit NP-difficile, un résultat attribué à Hyafil et Rivest en 1976. En pratique, le nombre d'arbres à envisager explose et le calcul peut devenir trop lourd. C'est pourquoi la plupart des premières méthodes étaient gloutonnes.\n\nDes algorithmes plus récents écartent sans les examiner de grandes parties des solutions possibles. Les auteurs de l'un d'eux, OSDT, le présentent comme le premier algorithme pratique capable de trouver des arbres optimaux pour des variables binaires, c'est-à-dire à deux valeurs.\n\nUne étude comparative diffusée sur arXiv a examiné les deux approches sur 180 jeux de données, réels et synthétiques. Pour des arbres limités à quatre niveaux de tests au plus, les arbres optimaux y sont en moyenne plus exacts sur de nouveaux cas que les arbres gloutons, de 1 à 2 %. Cet écart modeste ne peut pas être étendu d'office à des arbres plus profonds. Les auteurs soulignent aussi l'importance des réglages et rappellent que les travaux antérieurs se contredisaient. « Optimal » signifie donc le meilleur selon le critère choisi et les données d'apprentissage. Le mot ne garantit pas la meilleure prédiction dans chaque situation."
+    },
+    {
+      "heading": "Usages, atouts et limites",
+      "refs": [
+        "source-012ce1214cd735d3632fe459",
+        "source-877e71ea9fdf664ca5363d90",
+        "source-22a43cc327f560cdcc43483d",
+        "source-8a453244478bc8d3415746de"
+      ],
+      "text": "Les arbres servent à l'exploration de données et à la prédiction. Certaines variantes estiment des probabilités, établissent des classements ou analysent des durées de survie. Les créateurs d'OSDT ont testé leur méthode sur des données de récidive criminelle et de risque de crédit, deux domaines où ils jugent l'interprétabilité particulièrement nécessaire.\n\nLe principal atout d'un arbre est qu'on peut suivre les tests qui mènent à sa réponse. Une fois élagué, un arbre CART peut aussi traiter des cas dont certaines valeurs manquent. Les forêts aléatoires perdent en grande partie cette propriété.\n\nLa lecture demande pourtant de la prudence. On est tenté de juger les variables les plus importantes d'après leur proximité avec la racine, mais cette intuition donne des résultats biaisés. De plus, un arbre appris sur des exemples légèrement différents peut avoir une tout autre forme. IBM estime par ailleurs, dans sa présentation générale, que d'autres algorithmes font habituellement mieux qu'un arbre de décision.\n\nPouvoir lire un arbre ne suffit pas non plus à le rendre équitable. Une question type est de savoir si l'origine d'une personne influe sur l'accord d'un prêt. Des chercheurs ont donc conçu des méthodes qui imposent des contraintes d'équité pendant la construction."
+    }
+  ],
+  "slug": "article-3f46f0e98579479bc1ee15b7",
+  "sources": [
+    {
+      "edition": "PMC10411911 · 2026-12-28 · 87fb0537735e1aba82c1189a82731fea798dff0be3e69406a70c4b51db5b23bc",
+      "id": "source-877e71ea9fdf664ca5363d90",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10411911.1/PMC10411911.1.xml",
+      "policy": {
+        "attribution": "Decision trees: from efficient prediction to responsible AI · PMC10411911 · 2026-12-28 · 87fb0537735e1aba82c1189a82731fea798dff0be3e69406a70c4b51db5b23bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Decision trees: from efficient prediction to responsible AI · PMC10411911 · 2026-12-28 · 87fb0537735e1aba82c1189a82731fea798dff0be3e69406a70c4b51db5b23bc",
+      "url": ""
+    },
+    {
+      "edition": "web-31e25a19d4366a9b · 2026-12-28 · b1c1f1a900d113aa92bfc12a167b24972d520e544b03e9268904a4067156c819",
+      "id": "source-012ce1214cd735d3632fe459",
+      "locator": "https://www.ibm.com/think/topics/decision-trees",
+      "policy": {
+        "attribution": "What is a Decision Tree? | IBM · web-31e25a19d4366a9b · 2026-12-28 · b1c1f1a900d113aa92bfc12a167b24972d520e544b03e9268904a4067156c819",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is a Decision Tree? | IBM · web-31e25a19d4366a9b · 2026-12-28 · b1c1f1a900d113aa92bfc12a167b24972d520e544b03e9268904a4067156c819",
+      "url": ""
+    },
+    {
+      "edition": "web-3a1d017d61abb973 · 2026-12-28 · 217b75eaf47c776eb12f433a89cb0f11870749233e2097a7ff973bd27ab179d1",
+      "id": "source-8a453244478bc8d3415746de",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1610.08203",
+      "policy": {
+        "attribution": "[1610.08203] Arbres CART et Forêts aléatoires Importance et sélection de variables · web-3a1d017d61abb973 · 2026-12-28 · 217b75eaf47c776eb12f433a89cb0f11870749233e2097a7ff973bd27ab179d1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1610.08203] Arbres CART et Forêts aléatoires Importance et sélection de variables · web-3a1d017d61abb973 · 2026-12-28 · 217b75eaf47c776eb12f433a89cb0f11870749233e2097a7ff973bd27ab179d1",
+      "url": ""
+    },
+    {
+      "edition": "web-b69af9103005aab7 · 2026-12-28 · 3f482808114cc5763fdd1a5119377e6927d53793b5e4ddd22a08193561322261",
+      "id": "source-b0effaaf5574d2ed46b8dafc",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2409.12788",
+      "policy": {
+        "attribution": "[2409.12788] Optimal or Greedy Decision Trees? Revisiting their Objectives, Tuning, and Performance · web-b69af9103005aab7 · 2026-12-28 · 3f482808114cc5763fdd1a5119377e6927d53793b5e4ddd22a08193561322261",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2409.12788] Optimal or Greedy Decision Trees? Revisiting their Objectives, Tuning, and Performance · web-b69af9103005aab7 · 2026-12-28 · 3f482808114cc5763fdd1a5119377e6927d53793b5e4ddd22a08193561322261",
+      "url": ""
+    },
+    {
+      "edition": "web-0617283c856560d4 · 2026-12-28 · f7e6c5871fe550ac469c1a46ca73ee3382640ad204f634872c86fdc3deed19dd",
+      "id": "source-22a43cc327f560cdcc43483d",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1904.12847",
+      "policy": {
+        "attribution": "[1904.12847] Optimal Sparse Decision Trees · web-0617283c856560d4 · 2026-12-28 · f7e6c5871fe550ac469c1a46ca73ee3382640ad204f634872c86fdc3deed19dd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1904.12847] Optimal Sparse Decision Trees · web-0617283c856560d4 · 2026-12-28 · f7e6c5871fe550ac469c1a46ca73ee3382640ad204f634872c86fdc3deed19dd",
+      "url": ""
+    },
+    {
+      "edition": "web-5be8a0f1f12eb671 · 2026-12-28 · cef7d3c37a1f63f912656f0d695958b00d59b04499d4826a95e8040f5ad915c6",
+      "id": "source-437b17cc265286f5d5d85640",
+      "locator": "https://w3.cs.jmu.edu/spragunr/CS445/lectures/decision_trees/decision_trees.html",
+      "policy": {
+        "attribution": "CS 445: Decision Trees · web-5be8a0f1f12eb671 · 2026-12-28 · cef7d3c37a1f63f912656f0d695958b00d59b04499d4826a95e8040f5ad915c6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CS 445: Decision Trees · web-5be8a0f1f12eb671 · 2026-12-28 · cef7d3c37a1f63f912656f0d695958b00d59b04499d4826a95e8040f5ad915c6",
+      "url": ""
+    },
+    {
+      "edition": "web-8291fcae4cafa01e · 2026-12-28 · d7fcc246db5996cc2c5a2f2e8cbda106d583c3254b6281bfb030ba97b4d4ac82",
+      "id": "source-84bc221ad49f4cbc3530017f",
+      "locator": "https://www.historyofdatascience.com/decision-tree-and-random-forest-algorithms-decision-drivers/",
+      "policy": {
+        "attribution": "Decision Tree and Random Forest Algorithms: Decision Drivers - History of Data Science · web-8291fcae4cafa01e · 2026-12-28 · d7fcc246db5996cc2c5a2f2e8cbda106d583c3254b6281bfb030ba97b4d4ac82",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Decision Tree and Random Forest Algorithms: Decision Drivers - History of Data Science · web-8291fcae4cafa01e · 2026-12-28 · d7fcc246db5996cc2c5a2f2e8cbda106d583c3254b6281bfb030ba97b4d4ac82",
+      "url": ""
+    },
+    {
+      "edition": "web-603c72a983472036 · 2026-12-28 · 7e3f04ebea68a587b4f4e80a5fe4dbb0ced069e0785481004bc0b5efbeca7b54",
+      "id": "source-a1853b6f3ba5d9b68e1d6104",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2207.08815",
+      "policy": {
+        "attribution": "[2207.08815] Why do tree-based models still outperform deep learning on tabular data? · web-603c72a983472036 · 2026-12-28 · 7e3f04ebea68a587b4f4e80a5fe4dbb0ced069e0785481004bc0b5efbeca7b54",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2207.08815] Why do tree-based models still outperform deep learning on tabular data? · web-603c72a983472036 · 2026-12-28 · 7e3f04ebea68a587b4f4e80a5fe4dbb0ced069e0785481004bc0b5efbeca7b54",
+      "url": ""
+    },
+    {
+      "edition": "web-9b6c437bbacd6e0e · 2026-12-28 · b9ab063b01a268763389568f2e3805fbecc624c383fb9e12f8ea79bfc95d4332",
+      "id": "source-4c908441e9a4bc25cc42ff72",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2106.03253",
+      "policy": {
+        "attribution": "[2106.03253] Tabular Data: Deep Learning is Not All You Need · web-9b6c437bbacd6e0e · 2026-12-28 · b9ab063b01a268763389568f2e3805fbecc624c383fb9e12f8ea79bfc95d4332",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2106.03253] Tabular Data: Deep Learning is Not All You Need · web-9b6c437bbacd6e0e · 2026-12-28 · b9ab063b01a268763389568f2e3805fbecc624c383fb9e12f8ea79bfc95d4332",
+      "url": ""
+    }
+  ],
+  "title": "Arbre de décision",
+  "type": "Article"
+}
