@@ -10,7 +10,7 @@ Le moule donne sa forme au plat. National Geographic décrit un récipient en fo
 
 ## Une cuisson longue
 
-Une pizza aussi chargée demande du temps. Le musée d'histoire de Chicago indique, pour le style d'origine, cinquante à soixante minutes de cuisson pour une pizza de taille moyenne, dans un four très chaud. De la semoule de maïs, répandue en abondance dans le moule, aidait à isoler la pâte. Le musée ajoute que cette attente laissait aux clients le loisir de boire du vin italien. Ces indications ne valent pas pour toutes les recettes actuelles, car la durée dépend du four, du moule et de la taille. La longueur de la cuisson éclaire aussi la place de la sauce. D'après la chaîne de pizzerias Giordano's, on la verse sur le fromage pour empêcher celui-ci de brûler. C'est l'explication d'un professionnel, et non le résultat d'un essai comparatif. 〔4, 2, 5〕
+Une pizza aussi chargée demande du temps. Le musée d'histoire de Chicago indique, pour le style d'origine, cinquante à soixante minutes de cuisson pour une pizza de taille moyenne, dans un four très chaud. De la semoule de [maïs](../../../../../0b/de/9d/79/article-0bde9d7969b462f71361a120/README.md), répandue en abondance dans le moule, aidait à isoler la pâte. Le musée ajoute que cette attente laissait aux clients le loisir de boire du vin italien. Ces indications ne valent pas pour toutes les recettes actuelles, car la durée dépend du four, du moule et de la taille. La longueur de la cuisson éclaire aussi la place de la sauce. D'après la chaîne de pizzerias Giordano's, on la verse sur le fromage pour empêcher celui-ci de brûler. C'est l'explication d'un professionnel, et non le résultat d'un essai comparatif. 〔4, 2, 5〕
 
 ## Naissance dans une ancienne taverne
 

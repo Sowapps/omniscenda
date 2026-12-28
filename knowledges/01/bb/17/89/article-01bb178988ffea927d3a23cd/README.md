@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Médecine](../../../../../navigation/medecine/README.md) · [Histoire de la médecine](../../../../../navigation/medecine/histoire-de-la-medecine.md)
 
-Les lunettes de vue sont un dispositif médical d'optique composé d'une monture et de verres correcteurs, porté devant les yeux pour compenser un défaut de la vision. Elles servent surtout à corriger les défauts de réfraction, situations très courantes dans lesquelles la lumière ne se concentre pas correctement sur la rétine, la membrane sensible du fond de l'œil, et produit une image floue. Selon l'Organisation mondiale de la santé (OMS), elles sont le moyen le plus employé dans le monde contre ces défauts. Leur intérêt dépend de la justesse de la correction, du type et du matériau des verres, mais aussi de la possibilité d'en obtenir, encore très inégale selon les pays. 〔1, 2, 3〕
+Les lunettes de vue sont un dispositif médical d'optique composé d'une monture et de verres correcteurs, porté devant les yeux pour compenser un défaut de la vision. Elles servent surtout à corriger les défauts de réfraction, situations très courantes dans lesquelles la lumière ne se concentre pas correctement sur la rétine, la membrane sensible du fond de l'œil, et produit une image floue. Selon l'[Organisation mondiale de la santé](../../../../../ac/02/e5/62/article-ac02e56205951015b811f1ea/README.md) (OMS), elles sont le moyen le plus employé dans le monde contre ces défauts. Leur intérêt dépend de la justesse de la correction, du type et du matériau des verres, mais aussi de la possibilité d'en obtenir, encore très inégale selon les pays. 〔1, 2, 3〕
 
 ## Défauts de la vision concernés
 

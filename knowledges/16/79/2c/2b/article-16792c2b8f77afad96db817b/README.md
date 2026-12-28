@@ -18,7 +18,7 @@ La fabrication repose sur l'acidification directe : on ajoute un acide à la cr�
 
 ## Composition et valeur nutritive
 
-Le mascarpone est avant tout un aliment gras. La table norvégienne de composition des aliments indique, pour 100 g, 44,5 g de lipides et 4,6 g de protéines. Les lipides fournissent 91 % de son énergie, contre 4 % pour les protéines et 4 % pour les glucides. Cette richesse vient de la matière première, la crème. La teneur de 44,5 g est un peu inférieure aux quelque 50 % donnés par Lex. Ces chiffres sont des repères : ils ne décrivent pas chaque produit vendu. L'étude de Molecules de 2020 a d'ailleurs examiné des mascarpones classiques et d'autres sans lactose, le sucre naturel du lait. 〔7, 2, 1〕
+Le mascarpone est avant tout un aliment gras. La table norvégienne de composition des aliments indique, pour 100 g, 44,5 g de lipides et 4,6 g de protéines. Les lipides fournissent 91 % de son énergie, contre 4 % pour les protéines et 4 % pour les [glucides](../../../../../15/b7/32/b1/article-15b732b164b68c8b7a2f6254/README.md). Cette richesse vient de la matière première, la crème. La teneur de 44,5 g est un peu inférieure aux quelque 50 % donnés par Lex. Ces chiffres sont des repères : ils ne décrivent pas chaque produit vendu. L'étude de Molecules de 2020 a d'ailleurs examiné des mascarpones classiques et d'autres sans lactose, le sucre naturel du lait. 〔7, 2, 1〕
 
 ## Un arôme discret
 
