@@ -1,9 +1,94 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "0f1e7eb9a8acb24b7c97e996b3f60f37fb81e362fa7c18ce143c91483fa1b05f": [
+      [
+        88,
+        91,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        140,
+        144,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ],
+    "3a8028a771e0abe2a75369c33bfe374ade7c730e35d0da17d40780b4e16c4817": [
+      [
+        77,
+        87,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        572,
+        586,
+        "article-8b017b2a99a1d88e28991141"
+      ],
+      [
+        770,
+        773,
+        "article-fcb835a64cf11e03a1edd279"
+      ]
+    ],
+    "bd4a6474a6d84c2d7cfba71cb7b83f389386689aae0208162051676e5473b98e": [
+      [
+        77,
+        80,
+        "article-fd03f2a1084fb5d7f1dbf4d8"
+      ]
+    ],
+    "6a2f9ff79d3dcc652eebd21db159eaef63164be0ecb61b3182d35948e35d59c1": [
+      [
+        178,
+        198,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ]
+  },
+  "refused": {
+    "0f1e7eb9a8acb24b7c97e996b3f60f37fb81e362fa7c18ce143c91483fa1b05f": [
+      [
+        523,
+        526,
+        "article-c04befbb7f43009576bfbb0e"
+      ],
+      [
+        523,
+        526,
+        "article-fd03f2a1084fb5d7f1dbf4d8"
+      ]
+    ],
+    "bd4a6474a6d84c2d7cfba71cb7b83f389386689aae0208162051676e5473b98e": [
+      [
+        77,
+        80,
+        "article-c04befbb7f43009576bfbb0e"
+      ]
+    ],
+    "6c0ea9481f754de13664c31558953fdf210904527e76b18ecd385316f752a575": [
+      [
+        701,
+        706,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "3b5a9986cff9dbb541ef149619c5378740b45634dfbe180be69c8eac00ff50a9": [
+      [
+        587,
+        590,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        609,
+        613,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
   "names": {
     "title": "Web Components",
+    "proper": false,
     "forms": [
+      "Web Components",
       "Web Component",
       "composants web",
       "composant web"
