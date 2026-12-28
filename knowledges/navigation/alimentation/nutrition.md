@@ -7,6 +7,7 @@
 - [Biscuit à la cuillère](../../72/6e/d4/53/article-726ed453a3d8ef331f6907e7/README.md)
 - [Fibre alimentaire](../../89/45/39/f7/article-894539f766a1995c4800d222/README.md)
 - [Flexitarisme](../../a0/21/ce/fa/article-a021cefa1db73701b1c21bf2/README.md)
+- [Glucide](../../15/b7/32/b1/article-15b732b164b68c8b7a2f6254/README.md)
 - [Jeûne intermittent](../../5b/05/ca/81/article-5b05ca816a4cb411d62e3d43/README.md)
 - [Lipide](../../f4/ae/50/b9/article-f4ae50b94338c8c81f5c5ee5/README.md)
 - [Protéine alimentaire](../../3f/76/e4/dc/article-3f76e4dcfbfcb0da73a30030/README.md)
