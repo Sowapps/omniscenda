@@ -1,9 +1,54 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "5c0f42ca1179bc988fe5a6db998a1e5ca214b2fb5bceb40726d71a841b3bbbad": [
+      [
+        537,
+        549,
+        "article-ad92b97a58abb8eef17c865f"
+      ]
+    ],
+    "121ae68d08eb1604a6b884cd4e3f1c66ddf641047733c033cea7acbf4cf467f1": [
+      [
+        158,
+        162,
+        "article-955b5c56bddf81a25f1c698f"
+      ],
+      [
+        167,
+        176,
+        "article-ca466124d54a58d888928e7e"
+      ]
+    ],
+    "1cac798416051436c3e111fe2952b0f16138703a206bfb88aeb67abceb17eb09": [
+      [
+        315,
+        325,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ],
+    "cbb0f54128fc741d00a4318ec120818cf8695def3abc0a17fd1696965be6ede6": [
+      [
+        428,
+        453,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
+  "refused": {
+    "1b7ad731bb150efb203d9aff1566d3dad95d69ec06afb341b83dd29171d06635": [
+      [
+        699,
+        711,
+        "article-ad92b97a58abb8eef17c865f"
+      ]
+    ]
+  },
   "names": {
     "title": "Échographie",
+    "proper": false,
     "forms": [
+      "Échographie",
+      "échographies",
       "échographie médicale",
       "ultrasonographie"
     ]
