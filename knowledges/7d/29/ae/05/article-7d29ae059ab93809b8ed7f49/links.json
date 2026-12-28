@@ -1,9 +1,82 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "98c49ccc9ff403ed15d34ddc57b5e095fd95c1c1ab976a894d73d58302c322c3": [
+      [
+        89,
+        114,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        175,
+        200,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        550,
+        576,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ],
+    "f8439ef70a2dcf0c67745a56430635fc952ec89399c97a4105ef4603d2157747": [
+      [
+        3,
+        34,
+        "article-933e9996a6e12a6193563628"
+      ],
+      [
+        495,
+        519,
+        "article-ecd59cc71faaf85b577adf51"
+      ]
+    ],
+    "2a9749df25bdface220b57413f43310807f5c46f23a47932fb3faa6de7e95fb7": [
+      [
+        39,
+        60,
+        "article-bc839ecc9d05812a48f84abe"
+      ]
+    ],
+    "d13719055c0d14eebf0abf290970fe80c669cc2f995a12ea32bda9d40898e66e": [
+      [
+        76,
+        118,
+        "article-9f801f14a2a3f5770253c5fd"
+      ]
+    ]
+  },
+  "refused": {
+    "f8439ef70a2dcf0c67745a56430635fc952ec89399c97a4105ef4603d2157747": [
+      [
+        1210,
+        1220,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "33d767503919b48db80e0909dfe9ac4db41b921f9ed8bf8f810389f49b10c046": [
+      [
+        733,
+        735,
+        "article-294728bb68b42cd1e309a1c1"
+      ],
+      [
+        818,
+        820,
+        "article-294728bb68b42cd1e309a1c1"
+      ]
+    ],
+    "d13719055c0d14eebf0abf290970fe80c669cc2f995a12ea32bda9d40898e66e": [
+      [
+        367,
+        375,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
   "names": {
     "title": "Réglage fin",
+    "proper": false,
     "forms": [
+      "Réglage fin",
       "fine-tuning",
       "ajustement fin",
       "peaufinage"
