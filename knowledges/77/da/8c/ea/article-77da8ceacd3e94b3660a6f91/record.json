@@ -1,0 +1,187 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-77da8ceacd3e94b3660a6f91",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La rhytine de Steller (Hydrodamalis gigas), ou vache de mer de Steller, est une espèce éteinte de grand mammifère marin. Elle appartenait aux siréniens, l'ordre d'herbivores aquatiques qui comprend aussi les dugongs et les lamantins. Géante de ce groupe et adaptée au froid, elle broutait les algues le long des côtes du Pacifique Nord. Les Européens la découvrirent en 1741, lorsque l'expédition de Vitus Béring fit naufrage sur une île de l'actuel archipel russe du Commandeur, où vivait sa dernière population connue. Des marins et des marchands de fourrures chassèrent ces animaux pour leur viande et leur graisse, et firent disparaître cette population dans la seconde moitié du XVIIIe siècle. Des travaux génétiques suggèrent que le déclin de l'espèce avait commencé bien avant, mais son ancienneté et ses causes restent discutées.",
+  "leadRefs": [
+    "source-893e821c6c4cab614f7074f3",
+    "source-f00d8784429c61374717ed17",
+    "source-676d4779b23eba16411aa022",
+    "source-2f1f72aec44f81f384cdd905",
+    "source-29a76e6d596946cf74cbfdcf"
+  ],
+  "policy": {
+    "attribution": "Rhytine de Steller",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un géant parmi les siréniens",
+      "refs": [
+        "source-893e821c6c4cab614f7074f3",
+        "source-2f1f72aec44f81f384cdd905",
+        "source-29a76e6d596946cf74cbfdcf",
+        "source-1924a6075b0d344ce87cfc2f"
+      ],
+      "text": "Parmi les siréniens actuels, le dugong est le plus proche parent de la rhytine. Celle-ci se distinguait par sa vie en eau froide. Selon National Geographic, sa lignée s'y est adaptée en gagnant en taille et en épaississant sa couche de graisse.\n\nLes dimensions varient selon les sources et selon les populations. Une étude génétique parue en 2021 dans Nature Communications indique que l'espèce pouvait atteindre 10 mètres et 11 tonnes. Elle précise que les adultes de la dernière population, celle des îles du Commandeur, étaient nettement plus petits. Le naturaliste Georg Wilhelm Steller, qui les a vus vivants, leur attribuait une longueur d'environ 750 cm et un poids d'environ 4 500 à 5 900 kg. D'après l'encyclopédie en ligne Animal Diversity Web, cette longueur est celle d'une femelle qu'il avait examinée.\n\nLe corps était couvert d'une peau épaisse, sous laquelle National Geographic décrit une couche de graisse de près de huit pouces, soit une vingtaine de centimètres. L'œil était minuscule pour un animal de cette taille. Atlas Obscura compare la face à celle d'un morse et la queue à celle d'un dauphin.\n\nLa notice d'Animal Diversity Web, qui s'appuie notamment sur Steller, décrit une bouche entourée de grosses soies. Les adultes n'avaient pas de dents. Ils possédaient en revanche, à l'avant de la bouche, des coussinets de kératine, la matière des ongles, que l'on trouve aussi chez d'autres siréniens. Les membres antérieurs différaient beaucoup des nageoires de la plupart des siréniens : assez courts et en forme de crochet, ils étaient dépourvus de phalanges, les os des doigts. Selon Steller, l'animal s'en servait pour se tirer en avant lorsqu'il broutait en eau peu profonde."
+    },
+    {
+      "heading": "Une vie près du rivage",
+      "refs": [
+        "source-893e821c6c4cab614f7074f3",
+        "source-f00d8784429c61374717ed17",
+        "source-2f1f72aec44f81f384cdd905",
+        "source-676d4779b23eba16411aa022"
+      ],
+      "text": "La rhytine se nourrissait d'algues, surtout de kelp, nom donné aux grandes algues brunes qui forment de véritables forêts sous-marines près des côtes. Un commentaire scientifique publié en 2022 dans Nature Communications en déduit une répartition strictement côtière, étirée le long des rivages riches en kelp. Ses auteurs rappellent aussi que l'animal s'immergeait difficilement et ne disposait pas de l'écholocation, c'est-à-dire du repérage par l'écho des sons émis. Selon eux, les chenaux profonds constituaient donc probablement des obstacles à ses déplacements.\n\nLe comportement n'est connu que par les observations de Steller à l'île Béring, que National Geographic résume ainsi. Les rhytines vivaient en troupeaux et passaient leurs journées à brouter. Les petits nageaient au centre du groupe, entourés par les adultes. Lorsqu'un membre d'un couple était harponné, l'autre tentait de rompre la corde et pouvait s'attarder longtemps près du rivage. À marée haute, les animaux s'approchaient assez pour que Steller puisse leur caresser le dos.\n\nCe récit porte sur une seule population, observée pendant quelques mois. Il ne permet pas de savoir si toutes les rhytines du Pacifique Nord se comportaient de la même façon."
+    },
+    {
+      "heading": "Du Pacifique Nord à un dernier refuge",
+      "refs": [
+        "source-893e821c6c4cab614f7074f3",
+        "source-2f1f72aec44f81f384cdd905",
+        "source-29a76e6d596946cf74cbfdcf"
+      ],
+      "text": "L'espèce a vécu au Pléistocène, l'époque des grandes glaciations, puis à l'Holocène, l'époque qui lui a succédé et dure encore. Selon l'étude génétique de 2021, pendant les glaciations de la fin du Pléistocène, la baisse du niveau de la mer de Béring lui a probablement ouvert de nouveaux habitats côtiers. Son aire s'étendait à cette période du Japon à la Californie, en passant par les îles Aléoutiennes.\n\nAu passage du Pléistocène à l'Holocène, l'aire des siréniens s'est fortement morcelée. La même étude y voit un effet possible du réchauffement et de la montée des mers. Des humains ont aussi mangé des rhytines bien avant l'arrivée des Européens, d'après les traces archéologiques évoquées par National Geographic. La part de cette chasse ancienne dans le recul de l'espèce n'est pas établie avec certitude.\n\nAu XVIIIe siècle, la dernière population connue occupait les îles du Commandeur, au large du Kamtchatka. L'étude de 2021 reprend une estimation d'environ 2 000 animaux. Il s'agit d'un ordre de grandeur, et non d'un recensement."
+    },
+    {
+      "heading": "Le naufrage et le témoignage de Steller",
+      "refs": [
+        "source-893e821c6c4cab614f7074f3",
+        "source-676d4779b23eba16411aa022",
+        "source-2f1f72aec44f81f384cdd905"
+      ],
+      "text": "En novembre 1741, au retour des côtes de l'Alaska, le navire de Vitus Béring fit naufrage sur une île inhabitée qui porte aujourd'hui son nom. Les survivants y restèrent jusqu'en août 1742. Steller, naturaliste de l'expédition, prit d'abord les masses sombres qui flottaient au large pour des troncs à la dérive, avant d'entendre leur souffle.\n\nLes naufragés manquaient de vivres. Ils apprirent à harponner les rhytines, puis à les haler jusqu'au rivage avec des cordes. Selon National Geographic, cette viande nourrissante, qui se conservait bien, aida les hommes à passer l'hiver : quarante-six des soixante-dix-sept membres de l'équipage survécurent au séjour sur l'île.\n\nMalgré le froid, la pluie et les renards qui emportaient ses outils, Steller mesura l'animal et étudia son anatomie. Il prépara le squelette et la peau d'un petit, mais ne put les rapporter. Son ouvrage De bestiis marinis (« Des bêtes de la mer ») parut en latin en 1751, après sa mort survenue en 1746, puis en allemand en 1753. L'université du Nebraska à Lincoln, qui en diffuse une traduction anglaise, le présente comme la seule description scientifique de l'espèce faite d'après des animaux vivants."
+    },
+    {
+      "heading": "Une disparition en moins de trois décennies",
+      "refs": [
+        "source-893e821c6c4cab614f7074f3",
+        "source-676d4779b23eba16411aa022",
+        "source-2f1f72aec44f81f384cdd905"
+      ],
+      "text": "La nouvelle d'une viande abondante et savoureuse se répandit vite. Les marchands de fourrures qui naviguaient de la Sibérie vers l'Alaska prirent l'habitude de s'arrêter à l'île Béring pour s'en approvisionner. D'après National Geographic, ils tiraient sur les animaux ou les transperçaient, puis comptaient sur les vagues pour ramener une partie des carcasses. L'espèce se reproduisait lentement et ne craignait pas l'homme. Selon ce magazine, le dernier individu connu avait disparu au bout de vingt-sept ans seulement. L'université du Nebraska à Lincoln situe l'extinction en 1768 au plus tard.\n\nUn second mécanisme a pu s'ajouter à la chasse directe. Les loutres de mer, elles aussi chassées, limitent le nombre des oursins, qui dévorent le kelp. Leur élimination autour de l'île aurait laissé les oursins se multiplier et détruire la nourriture des rhytines. L'étude de 2021 signale que, pour certains chercheurs, cette perte aurait condamné l'espèce même sans chasse directe. C'est une hypothèse : la chasse reste la cause que cette étude retient pour l'élimination de la dernière population.\n\nLes naturalistes de l'époque ne concevaient pas qu'une espèce puisse s'éteindre. L'idée dominante, selon National Geographic, était que les rhytines s'étaient retirées près d'une île lointaine."
+    },
+    {
+      "heading": "Ce que dit et ne dit pas le génome",
+      "refs": [
+        "source-893e821c6c4cab614f7074f3",
+        "source-f00d8784429c61374717ed17"
+      ],
+      "text": "L'étude de 2021 a reconstitué le génome d'une rhytine des îles du Commandeur. Elle y trouve une faible diversité génétique, avec environ 1,19 site hétérozygote pour 1 000 nucléotides. Un tel site est un point de l'ADN où les deux copies héritées des parents diffèrent. La valeur est de 2,19 chez le dugong et de 1,00 chez l'un des derniers mammouths de l'île Wrangel. Elle n'est toutefois que de 0,4 chez l'ours polaire, qui existe toujours.\n\nÀ partir de ce génome, un modèle statistique estime l'évolution passée de la population. Les auteurs en concluent à un effondrement unique, dont le point bas se situe il y a environ 400 000 ans. L'espèce aurait donc été engagée vers l'extinction bien avant l'arrivée des premiers chasseurs-cueilleurs en Béringie, région qui reliait l'Asie à l'Amérique. Ils situent cette arrivée il y a au moins 25 000 à 30 000 ans.\n\nLe commentaire de 2022 conteste cette lecture. Ses auteurs jugent qu'un seul individu, issu d'un archipel entouré de chenaux profonds, ne peut représenter toute l'espèce. Le signal génétique daterait plutôt l'isolement de cette population que le recul de l'ensemble des rhytines. Ils ajoutent qu'une autre étude génétique, aux résultats comparables, ne portait elle aussi que sur des animaux de ces îles. Leur propre argument s'appuie sur des cartes de répartition qu'ils qualifient de préliminaires. L'histoire des populations disparues ailleurs dans le Pacifique Nord reste donc incertaine."
+    },
+    {
+      "heading": "Des squelettes rares",
+      "refs": [
+        "source-893e821c6c4cab614f7074f3",
+        "source-2f1f72aec44f81f384cdd905",
+        "source-29a76e6d596946cf74cbfdcf"
+      ],
+      "text": "L'espèce n'est plus connue que par le témoignage de Steller et par des restes, surtout des os. Les squelettes complets sont peu nombreux. Atlas Obscura en cite un, trouvé en 1987 à l'île Béring et conservé au musée de Nikolskoïe.\n\nLe même média rapporte une découverte plus récente sur cette île. Une chercheuse de la réserve naturelle du Commandeur, Marina Shitova, y remarqua des côtes qui dépassaient du sol comme une clôture. Son équipe dégagea le squelette en quatre heures. Le crâne manquait, mais la longueur de l'animal a été estimée à près de 20 pieds (environ 6 m).\n\nCes restes servent aussi à la génétique : l'ADN analysé dans l'étude de 2021 provient d'un os pétreux, une partie du crâne qui entoure l'oreille interne."
+    }
+  ],
+  "slug": "article-77da8ceacd3e94b3660a6f91",
+  "sources": [
+    {
+      "edition": "PMC8044168 · 2026-12-28 · 295a9e74a6fb4886af24f8f99c2b76a892309dccf50b6834cc3d65eb865bce02",
+      "id": "source-893e821c6c4cab614f7074f3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8044168.1/PMC8044168.1.xml",
+      "policy": {
+        "attribution": "Steller’s sea cow genome suggests this species began going extinct before the arrival of Paleolithic humans · PMC8044168 · 2026-12-28 · 295a9e74a6fb4886af24f8f99c2b76a892309dccf50b6834cc3d65eb865bce02",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Steller’s sea cow genome suggests this species began going extinct before the arrival of Paleolithic humans · PMC8044168 · 2026-12-28 · 295a9e74a6fb4886af24f8f99c2b76a892309dccf50b6834cc3d65eb865bce02",
+      "url": ""
+    },
+    {
+      "edition": "PMC9240004 · 2026-12-28 · 01b27d2fa5229435e653837647e506d3cb87b0e635ddba11f9d3aa9e693b3616",
+      "id": "source-f00d8784429c61374717ed17",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9240004.1/PMC9240004.1.xml",
+      "policy": {
+        "attribution": "Steller’s sea cow uncertain history illustrates importance of ecological context when interpreting demographic histories from genomes · PMC9240004 · 2026-12-28 · 01b27d2fa5229435e653837647e506d3cb87b0e635ddba11f9d3aa9e693b3616",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Steller’s sea cow uncertain history illustrates importance of ecological context when interpreting demographic histories from genomes · PMC9240004 · 2026-12-28 · 01b27d2fa5229435e653837647e506d3cb87b0e635ddba11f9d3aa9e693b3616",
+      "url": ""
+    },
+    {
+      "edition": "web-02af9edd336a37a1 · 2026-12-28 · 8fb3942213a4d35680d4e588beb24c5eb06fe5581bed7a019f568be07f16e43b",
+      "id": "source-676d4779b23eba16411aa022",
+      "locator": "https://digitalcommons.unl.edu/zeabook/1/",
+      "policy": {
+        "attribution": "\"De bestiis marinis, or, The Beasts of the Sea\" by Georg Wilhelm Steller, Walter Miller Translator et al. · web-02af9edd336a37a1 · 2026-12-28 · 8fb3942213a4d35680d4e588beb24c5eb06fe5581bed7a019f568be07f16e43b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "\"De bestiis marinis, or, The Beasts of the Sea\" by Georg Wilhelm Steller, Walter Miller Translator et al. · web-02af9edd336a37a1 · 2026-12-28 · 8fb3942213a4d35680d4e588beb24c5eb06fe5581bed7a019f568be07f16e43b",
+      "url": ""
+    },
+    {
+      "edition": "web-1fd91ce4c4b0771b · 2026-12-28 · e8e9cddaa3000bdd910c2d375516d39befdb4d25f09c582f20ff9c95b55b4ceb",
+      "id": "source-2f1f72aec44f81f384cdd905",
+      "locator": "https://www.nationalgeographic.com/history/article/stellers-sea-cow-30-foot-hunted-extinction",
+      "policy": {
+        "attribution": "The 30-foot sea cow quickly hunted to extinction because of its tasty meat | National Geographic · web-1fd91ce4c4b0771b · 2026-12-28 · e8e9cddaa3000bdd910c2d375516d39befdb4d25f09c582f20ff9c95b55b4ceb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The 30-foot sea cow quickly hunted to extinction because of its tasty meat | National Geographic · web-1fd91ce4c4b0771b · 2026-12-28 · e8e9cddaa3000bdd910c2d375516d39befdb4d25f09c582f20ff9c95b55b4ceb",
+      "url": ""
+    },
+    {
+      "edition": "web-4d401b9330800518 · 2026-12-28 · 30d3b31f39ca9b2f1c446144512bb6b91978d5f1ac0bed2f81edd59ad532bdf8",
+      "id": "source-29a76e6d596946cf74cbfdcf",
+      "locator": "https://www.atlasobscura.com/articles/found-skeleton-extinct-stellers-sea-cow-commander-islands-bering",
+      "policy": {
+        "attribution": "Found: The Massive Skeleton of a Steller's Sea Cow - Atlas Obscura · web-4d401b9330800518 · 2026-12-28 · 30d3b31f39ca9b2f1c446144512bb6b91978d5f1ac0bed2f81edd59ad532bdf8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Found: The Massive Skeleton of a Steller's Sea Cow - Atlas Obscura · web-4d401b9330800518 · 2026-12-28 · 30d3b31f39ca9b2f1c446144512bb6b91978d5f1ac0bed2f81edd59ad532bdf8",
+      "url": ""
+    },
+    {
+      "edition": "web-7e3ddc5ff14fa0ac · 2026-12-28 · 6cc2fb142e62b2840ef3e47ae8729492a05006ac7cc699debc572dc4ae07f134",
+      "id": "source-1924a6075b0d344ce87cfc2f",
+      "locator": "https://animaldiversity.org/accounts/Hydrodamalis_gigas/",
+      "policy": {
+        "attribution": "Hydrodamalis gigas (Steller's sea cow) | INFORMATION | Animal Diversity Web · web-7e3ddc5ff14fa0ac · 2026-12-28 · 6cc2fb142e62b2840ef3e47ae8729492a05006ac7cc699debc572dc4ae07f134",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hydrodamalis gigas (Steller's sea cow) | INFORMATION | Animal Diversity Web · web-7e3ddc5ff14fa0ac · 2026-12-28 · 6cc2fb142e62b2840ef3e47ae8729492a05006ac7cc699debc572dc4ae07f134",
+      "url": ""
+    }
+  ],
+  "title": "Rhytine de Steller",
+  "type": "Article"
+}

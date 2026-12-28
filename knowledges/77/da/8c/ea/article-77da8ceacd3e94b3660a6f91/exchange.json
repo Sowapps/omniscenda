@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Grand mammifère marin herbivore de l'ordre des siréniens, découvert en 1741 dans le Pacifique Nord et exterminé par la chasse au XVIIIe siècle.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/especes-disparues",
+  "alias": "rhytine-de-steller",
+  "filename": "article-77da8ceacd3e94b3660a6f91.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2b6c2a35aba6132d81c0fd8063a34f2129d8a20a62b204148c4768214839c18d",
+    "layout.json": "bc1d662e9b03958804280433ea6c4a33299eaedf80cd9615beae7ccb5fbfeb71",
+    "links.json": "e519d3d28c03c85aba232da6d20757ac58db85602a64854fc1697cb6d43a1462",
+    "record.json": "321c837778ce3456d6e2a546aab384cb82ad469ce404617ba900b43099cfc3e2"
+  }
+}
