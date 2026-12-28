@@ -13,6 +13,7 @@
 - [Climat](navigation/climat/README.md)
 - [Eau](navigation/eau/README.md)
 - [Géographie](navigation/geographie/README.md)
+- [Gestion des connaissances](navigation/gestion-des-connaissances/README.md)
 - [Histoire](navigation/histoire/README.md)
 - [Informatique](navigation/informatique/README.md)
 - [Intelligence artificielle](navigation/intelligence-artificielle/README.md)

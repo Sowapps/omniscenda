@@ -1,6 +1,6 @@
 # Métadonnée
 
-[Catalogue](../../../../../README.md) · [Web](../../../../../navigation/web/README.md) · [Recherche](../../../../../navigation/web/recherche.md)
+[Catalogue](../../../../../README.md) · [Gestion des connaissances](../../../../../navigation/gestion-des-connaissances/README.md) · [Représentation](../../../../../navigation/gestion-des-connaissances/representation.md)
 
 Une métadonnée est une donnée qui en décrit une autre, ou qui décrit une ressource telle qu'un livre, une page web, une photographie, un fichier ou un échantillon de laboratoire. Le titre d'un document, le nom de son auteur ou sa date de création en sont des exemples courants. Dans un guide paru en 2017, l'organisme de normalisation NISO, spécialisé dans l'information, présente les métadonnées comme l'information que l'on crée, conserve et partage pour décrire les choses. Elles servent notamment à retrouver une ressource, à l'identifier, à la gérer et à la conserver. Pour qu'un ordinateur puisse les exploiter, elles prennent souvent la forme de champs nommés, chacun recevant une valeur. Leur utilité dépend alors du respect de règles communes et du soin apporté à leur saisie. 〔1, 2, 3〕
 
@@ -47,3 +47,4 @@ L'existence de champs ne garantit pas leur qualité. L'étude de 2019 parue dans
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)

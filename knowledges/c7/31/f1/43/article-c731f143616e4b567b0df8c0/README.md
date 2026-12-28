@@ -1,6 +1,6 @@
 # Histoire du tiramisu
 
-[Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Événements](../../../../../navigation/histoire/evenements.md)
+[Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
 Le [tiramisu](../../../../../9d/d5/76/75/article-9dd57675362c31de61de2230/README.md) est un dessert italien fait de [biscuits à la cuillère](../../../../../72/6e/d4/53/article-726ed453a3d8ef331f6907e7/README.md) imbibés de café et recouverts d'une crème aux jaunes d'œufs, au sucre et au [mascarpone](../../../../../16/79/2c/2b/article-16792c2b8f77afad96db817b/README.md), un fromage frais très crémeux, puis saupoudrés de cacao. Il est né dans le nord-est de l'Italie, mais son origine exacte reste disputée. Deux régions voisines la revendiquent : la Vénétie, avec le restaurant Le Beccherie de Trévise, et le Frioul-Vénétie julienne, avec un hôtel de Tolmezzo et un restaurant de Pieris. Malgré des légendes qui le font remonter à plusieurs siècles, la recette moderne ne figure dans aucun livre de [cuisine](../../../../../ce/5f/05/22/article-ce5f05226b39a08e10833910/README.md) antérieur aux années 1960, selon Wikipédia. Popularisé par les restaurants à partir des années 1970, il est devenu l'un des desserts italiens les plus connus dans le monde. 〔1, 2, 3, 4〕
 
@@ -49,3 +49,4 @@ Le Japon offre un exemple bien daté de mode du tiramisu à l'étranger. L'écri
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)
