@@ -1,10 +1,37 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c1a3eb6b1ff8e50b7f8a99b38e785cdbe558f0d83bc77c0142ba57e7e0fc0e64": [
+      [
+        222,
+        230,
+        "article-9dd57675362c31de61de2230"
+      ]
+    ],
+    "8c72f19f94142d606b2e53e73ba17a62b4420b32992a30df3cedb05d689f0d2e": [
+      [
+        248,
+        257,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "refused": {
+    "4b464acb22f7173227bbcb9aa202d806c09f9de3a0740b804799292ed017996e": [
+      [
+        27,
+        44,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Biscuit à la cuillère",
+    "proper": false,
     "forms": [
+      "Biscuit à la cuillère",
+      "biscuits à la cuillère",
       "biscuit à la cuiller",
+      "biscuits à la cuiller",
       "boudoir à la cuillère"
     ]
   }
