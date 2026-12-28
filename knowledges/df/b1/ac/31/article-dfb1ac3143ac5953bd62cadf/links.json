@@ -3,7 +3,9 @@
   "refused": {},
   "names": {
     "title": "Internet Engineering Task Force",
+    "proper": true,
     "forms": [
+      "Internet Engineering Task Force",
       "IETF"
     ]
   }
