@@ -1,6 +1,39 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "8ce6add31c0fbca74768f1a3f585003c4509f12bb04795b2c2b764205b54708f": [
+      [
+        669,
+        674,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ],
+      [
+        1250,
+        1260,
+        "article-5defb93ffb7bd8e7f85f62fb"
+      ],
+      [
+        1283,
+        1293,
+        "article-4535780687a764594818cdaa"
+      ]
+    ],
+    "86045462c9831af1921185f0044afbeb506fc9769aed3d81e2d6d1de9b4b0051": [
+      [
+        363,
+        373,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "8ce6add31c0fbca74768f1a3f585003c4509f12bb04795b2c2b764205b54708f": [
+      [
+        88,
+        93,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ]
+  },
   "names": {
     "title": "Pizza napolitaine",
     "proper": false,
