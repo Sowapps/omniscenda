@@ -1,0 +1,196 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d7b963605b7e429848956c00",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le contrôle de la fidélité des citations est une méthode d'évaluation en intelligence artificielle. Il vérifie que les sources citées par un modèle de langage, c'est-à-dire un programme qui produit du texte, appuient réellement les affirmations auxquelles elles sont attachées. Il concerne notamment les moteurs de recherche génératifs, qui rédigent une réponse accompagnée de renvois vers des pages. Le contrôle pose deux questions : chaque affirmation est-elle entièrement soutenue par ses citations, et chaque citation soutient-elle l'affirmation qu'elle accompagne ? Il peut être confié à des personnes ou à un programme. Il ne dit pas, à lui seul, si une affirmation est vraie, ni si le modèle s'est réellement servi du document cité.",
+  "leadRefs": [
+    "source-b87d4ca1298e2c75d10ca1ca",
+    "source-3efe410bc418adefa5683cb5",
+    "source-edda6177b62a21ac73aec164",
+    "source-fd1bd8f2dcf917ce41dc4f95"
+  ],
+  "policy": {
+    "attribution": "Contrôle de la fidélité des citations",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Origines et principe",
+      "refs": [
+        "source-edda6177b62a21ac73aec164",
+        "source-e5257855eae2f9283aac3c89"
+      ],
+      "text": "La question est née en partie de l'étude des « hallucinations », ces contenus générés que les données de départ ne soutiennent pas. Des chercheurs les ont d'abord mesurées dans des tâches comme le résumé automatique, où la source est le texte à résumer. Rashkin et ses collègues constataient cependant qu'il n'existait pas de façon unifiée d'évaluer le soutien apporté par les documents : les consignes et le vocabulaire changeaient d'un article à l'autre.\n\nLeur cadre, publié en 2023 et nommé AIS (« attribuable à des sources identifiées »), propose un test simple. Une phrase est attribuable à un document si un lecteur ordinaire accepte de dire : « selon ce document, » suivi de la phrase. Le test se fait en deux temps. L'évaluateur vérifie d'abord que la phrase se comprend, sans regarder la source. Il cherche ensuite si toute l'information qu'elle transmet peut être rattachée au document. Le contexte compte : « il avait vingt-cinq ans » ne peut être jugé que si l'on sait de qui et de quel moment il s'agit.\n\nCe cadre évite volontairement de se prononcer sur la vérité des phrases. Une affirmation fausse peut être fidèle à une source qui se trompe. Ses auteurs estiment donc qu'il faut aussi évaluer la qualité des sources pour juger de l'exactitude des faits."
+    },
+    {
+      "heading": "Les deux mesures courantes",
+      "refs": [
+        "source-b87d4ca1298e2c75d10ca1ca",
+        "source-e5257855eae2f9283aac3c89",
+        "source-ecbb871d939d0b7153893cf4"
+      ],
+      "text": "Une étude de Liu et de ses collègues, publiée en 2023, a défini deux mesures complémentaires pour les moteurs de recherche génératifs. Le rappel des citations est la part des affirmations à vérifier qui sont entièrement soutenues par leurs citations. Il baisse quand une affirmation reste sans appui suffisant. La précision des citations est la part des citations qui soutiennent l'affirmation associée. Elle baisse quand des renvois sont hors sujet.\n\nAucune des deux ne suffit seule. Un système qui citerait toutes les pages du Web après chaque phrase aurait un excellent rappel, mais une très mauvaise précision.\n\nLe soutien partiel est le cas délicat. Supposons qu'une phrase attribue au vélo deux bienfaits, l'un pour le cœur, l'autre pour le cholestérol, et que chaque source n'en confirme qu'un. Aucune ne suffit, mais leur réunion soutient toute la phrase. Dans la méthode de Liu, ces deux citations sont alors comptées comme correctes.\n\nD'autres travaux comptent autrement. SourceCheckup, un outil décrit en 2024 pour les réponses médicales, juge une affirmation soutenue si au moins une des sources de la réponse contient un texte qui l'appuie. Il calcule aussi la part des réponses dont toutes les affirmations sont soutenues, un critère plus exigeant. Des pourcentages issus de méthodes différentes ne se comparent donc pas directement."
+    },
+    {
+      "heading": "Juges humains et juges automatiques",
+      "refs": [
+        "source-3efe410bc418adefa5683cb5",
+        "source-e5257855eae2f9283aac3c89",
+        "source-4242d5cf587b193c705f42b7",
+        "source-d071afe6da2f1e2fb5497a7c"
+      ],
+      "text": "L'évaluation humaine est coûteuse, d'où la recherche de juges automatiques. Une première voie utilise un modèle d'inférence en langage naturel, entraîné à dire si un texte en implique un autre. C'est le choix d'ALCE, un banc d'essai publié en 2023 par Gao et ses collègues. Comparé aux annotations humaines, il donne la même réponse dans 85,1 % des cas pour le rappel et 77,6 % pour la précision. Ses auteurs signalent qu'il ne reconnaît pas le soutien partiel et sanctionne donc à tort certaines citations.\n\nUne seconde voie confie le jugement à un grand modèle de langage. Une étude menée sur la campagne d'évaluation TREC 2024 a comparé le modèle GPT-4o à des évaluateurs humains, avec trois niveaux : soutien complet, partiel ou nul. Leurs avis coïncidaient dans 56 % des cas lorsque les humains jugeaient sans aide, et dans 72 % lorsqu'ils corrigeaient les réponses du modèle. Ce second taux ne mesure pas l'accord de deux jugements indépendants, puisque l'évaluateur partait de la réponse du modèle. Le modèle se montrait en général plus indulgent. Les classements des systèmes restaient néanmoins proches, et les auteurs y voient une solution de remplacement possible.\n\nD'autres résultats invitent à la prudence. AttributionBench, un banc d'essai publié en 2024, réunit plusieurs jeux de données. Même un modèle GPT-3.5 spécialement entraîné n'y atteignait qu'environ 80 % de macro-F1, une note qui résume la capacité à distinguer les affirmations entièrement soutenues de celles qui ne le sont pas. Cette note n'est pas une part de bonnes réponses. Ses auteurs jugeaient ce niveau loin d'un usage pratique. Sur plus de 300 erreurs d'un modèle GPT-3.5 examinées, plus de 66 % venaient d'informations fines mal traitées : des détails négligés, comme des faits, des événements ou des nombres, mais aussi une synthèse ou une déduction que le modèle n'avait pas faite.\n\nLes humains se trompent aussi. L'étude sur TREC relève des passages lus trop vite et des cas où l'évaluateur semble s'être fié à ses propres connaissances plutôt qu'au texte cité."
+    },
+    {
+      "heading": "Ce que les contrôles ont révélé",
+      "refs": [
+        "source-b87d4ca1298e2c75d10ca1ca",
+        "source-e5257855eae2f9283aac3c89",
+        "source-ecbb871d939d0b7153893cf4"
+      ],
+      "text": "L'étude de Liu, publiée en 2023, a fait examiner par des humains quatre moteurs : Bing Chat, NeevaAI, perplexity.ai et YouChat. En moyenne, 51,5 % des phrases générées étaient entièrement soutenues par leurs citations, et 74,5 % des citations soutenaient la phrase associée. Les réponses paraissaient pourtant fluides et instructives. Celles qui semblaient les plus utiles étaient même souvent celles dont les citations étaient les moins exactes. Les auteurs avancent une explication : certains systèmes recopient ou paraphrasent de près les pages, ce qui améliore la précision mais rend la réponse moins utile aux yeux des lecteurs.\n\nEn médecine, la prépublication de 2024 sur SourceCheckup a testé cinq modèles à l'aide de 1200 questions. Selon les modèles, environ 50 % à 90 % des réponses n'étaient pas entièrement soutenues par leurs sources. Pour GPT-4 relié à un moteur de recherche, environ 30 % des affirmations prises une à une restaient sans appui. Les modèles sans accès au Web avaient un problème supplémentaire : seules 40 % à 70 % des adresses qu'ils donnaient étaient valides. Le juge était ici GPT-4 lui-même. Sur un échantillon de 284 paires formées d'une affirmation et d'une source, il s'accordait à 88 % avec l'avis majoritaire de trois médecins.\n\nCes chiffres décrivent des versions précises de systèmes, interrogées avec des questions choisies. Ils ne donnent pas le niveau des outils sortis depuis."
+    },
+    {
+      "heading": "Citation correcte ou citation fidèle",
+      "refs": [
+        "source-fd1bd8f2dcf917ce41dc4f95",
+        "source-4242d5cf587b193c705f42b7"
+      ],
+      "text": "Le mot « fidélité » a deux sens dans ce domaine. Au sens de cet article, une citation est fidèle si la source dit bien ce que le texte lui fait dire. Wallat et ses collègues, dans un travail publié en 2025, préfèrent parler alors de citation « correcte ». Ils réservent le mot « fidèle » à une autre exigence : que le modèle se soit réellement appuyé sur le document pour répondre.\n\nLes deux peuvent diverger. Un modèle peut tirer une réponse de ce qu'il a mémorisé pendant son entraînement, puis lui accoler un document qui convient. La citation est correcte, mais elle ne montre pas d'où vient la réponse. Les auteurs appellent ce comportement « post-rationalisation ».\n\nPour le repérer, ils ont ajouté de courts fragments de réponse à trois sortes de documents : des documents pris au hasard, des documents jugés pertinents mais que le modèle n'avait pas cités, et des documents qu'il avait cités pour une autre information. Ils ont ensuite regardé si le modèle citait ces documents modifiés à l'appui des fragments ajoutés. Selon eux, quelques mots sans contexte ne devraient pas suffire à justifier une citation. Jusqu'à 57 % des citations présentaient ce défaut. Ce chiffre est un maximum, et non un taux valable pour chaque sorte de document. L'expérience portait sur un seul modèle, Command-R+, et ses auteurs reconnaissent qu'elle est limitée.\n\nUne prépublication ultérieure, signalée sur arXiv, a repris ce test avec une vérification supplémentaire, sur un modèle ouvert et trois variantes entraînées à donner la bonne réponse. Environ une phrase citée sur sept était concernée pour des questions fondées sur Wikipédia, et nettement moins pour un corpus de textes du Web. Récompenser les bonnes réponses n'améliorait pas ce point. L'essai se limitait à l'anglais et à une seule consigne. Un contrôle qui compare seulement la phrase et sa source ne suffit donc pas à détecter ce défaut."
+    }
+  ],
+  "slug": "article-d7b963605b7e429848956c00",
+  "sources": [
+    {
+      "edition": "web-e1785fb4f5eb9ec4 · 2026-12-28 · 2d1c668a532f063911e3566e3ad519caab42200a692e3d00be257b27de03b79b",
+      "id": "source-b87d4ca1298e2c75d10ca1ca",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2304.09848",
+      "policy": {
+        "attribution": "[2304.09848] Evaluating Verifiability in Generative Search Engines · web-e1785fb4f5eb9ec4 · 2026-12-28 · 2d1c668a532f063911e3566e3ad519caab42200a692e3d00be257b27de03b79b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2304.09848] Evaluating Verifiability in Generative Search Engines · web-e1785fb4f5eb9ec4 · 2026-12-28 · 2d1c668a532f063911e3566e3ad519caab42200a692e3d00be257b27de03b79b",
+      "url": ""
+    },
+    {
+      "edition": "web-d98c7d7f2e79026a · 2026-12-28 · 980f81740cec439a7737d73f70316710ae1bb109f849df6611272154274b9284",
+      "id": "source-3efe410bc418adefa5683cb5",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2402.15089",
+      "policy": {
+        "attribution": "[2402.15089] AttributionBench: How Hard is Automatic Attribution Evaluation? · web-d98c7d7f2e79026a · 2026-12-28 · 980f81740cec439a7737d73f70316710ae1bb109f849df6611272154274b9284",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2402.15089] AttributionBench: How Hard is Automatic Attribution Evaluation? · web-d98c7d7f2e79026a · 2026-12-28 · 980f81740cec439a7737d73f70316710ae1bb109f849df6611272154274b9284",
+      "url": ""
+    },
+    {
+      "edition": "web-d0c27aeb0de4770f · 2026-12-28 · ec04f7001ef1929d41c64ae7c9252b67f73c72ace01c76fee944b65aafde5a4e",
+      "id": "source-edda6177b62a21ac73aec164",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2112.12870",
+      "policy": {
+        "attribution": "[2112.12870] Measuring Attribution in Natural Language Generation Models · web-d0c27aeb0de4770f · 2026-12-28 · ec04f7001ef1929d41c64ae7c9252b67f73c72ace01c76fee944b65aafde5a4e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2112.12870] Measuring Attribution in Natural Language Generation Models · web-d0c27aeb0de4770f · 2026-12-28 · ec04f7001ef1929d41c64ae7c9252b67f73c72ace01c76fee944b65aafde5a4e",
+      "url": ""
+    },
+    {
+      "edition": "web-e0afa012cf2f9aa4 · 2026-12-28 · 3c8f2e25971d94ab1add2fe1b6de600a8b78d6fae57024b83735cf6536392d69",
+      "id": "source-fd1bd8f2dcf917ce41dc4f95",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2412.18004",
+      "policy": {
+        "attribution": "[2412.18004] Correctness is not Faithfulness in RAG Attributions · web-e0afa012cf2f9aa4 · 2026-12-28 · 3c8f2e25971d94ab1add2fe1b6de600a8b78d6fae57024b83735cf6536392d69",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2412.18004] Correctness is not Faithfulness in RAG Attributions · web-e0afa012cf2f9aa4 · 2026-12-28 · 3c8f2e25971d94ab1add2fe1b6de600a8b78d6fae57024b83735cf6536392d69",
+      "url": ""
+    },
+    {
+      "edition": "web-033938c35d334345 · 2026-12-28 · e9a2b0bad6d62cb7cfbeca2b36410c2a10f30233acd26d45921a06c3d026adef",
+      "id": "source-e5257855eae2f9283aac3c89",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2305.14627",
+      "policy": {
+        "attribution": "[2305.14627] Enabling Large Language Models to Generate Text with Citations · web-033938c35d334345 · 2026-12-28 · e9a2b0bad6d62cb7cfbeca2b36410c2a10f30233acd26d45921a06c3d026adef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2305.14627] Enabling Large Language Models to Generate Text with Citations · web-033938c35d334345 · 2026-12-28 · e9a2b0bad6d62cb7cfbeca2b36410c2a10f30233acd26d45921a06c3d026adef",
+      "url": ""
+    },
+    {
+      "edition": "web-a9799fd379ce5ef4 · 2026-12-28 · 8437d73aa345530b1efd8051c0388b97745bb6b343823fc5765024634bff93f6",
+      "id": "source-ecbb871d939d0b7153893cf4",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2402.02008",
+      "policy": {
+        "attribution": "[2402.02008] How well do LLMs cite relevant medical references? An evaluation framework and analyses · web-a9799fd379ce5ef4 · 2026-12-28 · 8437d73aa345530b1efd8051c0388b97745bb6b343823fc5765024634bff93f6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2402.02008] How well do LLMs cite relevant medical references? An evaluation framework and analyses · web-a9799fd379ce5ef4 · 2026-12-28 · 8437d73aa345530b1efd8051c0388b97745bb6b343823fc5765024634bff93f6",
+      "url": ""
+    },
+    {
+      "edition": "web-a6878cbc51ef790e · 2026-12-28 · 52b1da732328d8295afe38448f7634d901acd3267eb12b73a122e1c5357506ec",
+      "id": "source-4242d5cf587b193c705f42b7",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2609.23053",
+      "policy": {
+        "attribution": "[2609.23053] Attributable Post-Rationalization in RAG Citations: A Controlled Reproduction and an RLVR Comparison · web-a6878cbc51ef790e · 2026-12-28 · 52b1da732328d8295afe38448f7634d901acd3267eb12b73a122e1c5357506ec",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2609.23053] Attributable Post-Rationalization in RAG Citations: A Controlled Reproduction and an RLVR Comparison · web-a6878cbc51ef790e · 2026-12-28 · 52b1da732328d8295afe38448f7634d901acd3267eb12b73a122e1c5357506ec",
+      "url": ""
+    },
+    {
+      "edition": "web-022d0733331f5ca3 · 2026-12-28 · f033af7e5922e69b46a2bbb1cdf887a58ff30b9c6a4a8634da423fef1350a6bc",
+      "id": "source-d071afe6da2f1e2fb5497a7c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2504.15205",
+      "policy": {
+        "attribution": "[2504.15205] Support Evaluation for the TREC 2024 RAG Track: Comparing Human versus LLM Judges · web-022d0733331f5ca3 · 2026-12-28 · f033af7e5922e69b46a2bbb1cdf887a58ff30b9c6a4a8634da423fef1350a6bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2504.15205] Support Evaluation for the TREC 2024 RAG Track: Comparing Human versus LLM Judges · web-022d0733331f5ca3 · 2026-12-28 · f033af7e5922e69b46a2bbb1cdf887a58ff30b9c6a4a8634da423fef1350a6bc",
+      "url": ""
+    }
+  ],
+  "title": "Contrôle de la fidélité des citations",
+  "type": "Article"
+}
