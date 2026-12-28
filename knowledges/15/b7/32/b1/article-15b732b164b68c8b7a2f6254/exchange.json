@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Classe de molécules organiques étudiée en biochimie et en nutrition, comprenant les sucres, l'amidon et les fibres, nutriments énergétiques majeurs de l'alimentation humaine.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "glucide",
+  "filename": "article-15b732b164b68c8b7a2f6254.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d6ed3252fb7f242d5501bd4c1e93eeddb5cc67e2e40566763080de965f2b28cb",
+    "layout.json": "90561c59368528ee35e7fba8bb0ac3390cb191c30fa7e1df8a1c9c820daa66be",
+    "links.json": "2265f8bba7dc7af9acd788d21dcec20e87e33adf2e9a022e181b6a67b6219105",
+    "record.json": "cd3b80e67b0e3e53bd5c53880fc4942778932488f43633d828ecebfe7c9de078"
+  }
+}

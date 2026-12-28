@@ -1,0 +1,252 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-15b732b164b68c8b7a2f6254",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Les glucides sont une vaste classe de molécules organiques qui réunit les sucres, l'amidon et la plupart des fibres alimentaires. Les plus simples, comme le glucose, sont formés d'une seule unité. Les plus grands, comme l'amidon ou la cellulose, sont de longues chaînes de ces unités. Les êtres vivants s'en servent comme source d'énergie, comme réserve et comme matériau de structure. Dans la plupart des régimes alimentaires humains, sucres et amidons constituent la première source de calories. Les fibres, que les enzymes digestives humaines ne découpent pas, se comportent autrement : elles atteignent le gros intestin, où des microbes peuvent en fermenter une partie. Cette différence explique pourquoi la nutrition s'intéresse à la nature des glucides autant qu'à leur quantité.",
+  "leadRefs": [
+    "source-2996fbfee748d69bb5a3b282",
+    "source-0d531a00eb6492dd5df42816",
+    "source-8a0cc5a616f4014c44d4a697",
+    "source-2847f714c31eeacb55e70033",
+    "source-012ccf2b3163b091881fcde2"
+  ],
+  "policy": {
+    "attribution": "Glucide",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Définition et grandes familles",
+      "refs": [
+        "source-0d531a00eb6492dd5df42816",
+        "source-8a0cc5a616f4014c44d4a697",
+        "source-2996fbfee748d69bb5a3b282",
+        "source-397103ecf0dc2976d250857e"
+      ],
+      "text": "Beaucoup de glucides contiennent du carbone, de l'hydrogène et de l'oxygène dans des proportions qui évoquent du carbone associé à de l'eau, soit CH2O. Cette formule ne suffit pas à les définir : la chitine, par exemple, contient aussi de l'azote. Les chimistes retiennent plutôt la présence de plusieurs groupes hydroxyle, faits d'un oxygène et d'un hydrogène, sur une molécule de type aldéhyde ou cétone. Ils y ajoutent les dérivés simples et les chaînes formées à partir de ces molécules.\n\nUn rapport de l'Organisation des Nations unies pour l'alimentation et l'agriculture (FAO), issu d'une consultation d'experts tenue en 1997 avec l'Organisation mondiale de la santé (OMS), les classe selon le nombre d'unités assemblées. Les sucres comprennent les monosaccharides, à une unité, et les disaccharides, à deux unités. Un chapitre du même rapport y range aussi les polyols, ou sucres-alcools. Les oligosaccharides comptent de trois à neuf unités. Les polysaccharides en comptent dix ou plus et se partagent entre l'amidon et les polysaccharides non amylacés, comme la cellulose, les hémicelluloses et les pectines. En laboratoire, la frontière entre les deux derniers groupes reste approximative, car la séparation repose sur la solubilité dans l'alcool, qui ne dépend pas seulement de la longueur des chaînes.\n\nDans l'usage courant, « le sucre » au singulier désigne le saccharose purifié, c'est-à-dire le sucre de table. « Les sucres » désignent l'ensemble des monosaccharides et des disaccharides."
+    },
+    {
+      "heading": "Structure des molécules",
+      "refs": [
+        "source-0d531a00eb6492dd5df42816"
+      ],
+      "text": "Un monosaccharide possède généralement de trois à sept atomes de carbone. On parle d'aldose s'il porte un groupe aldéhyde et de cétose s'il porte un groupe cétone. Le glucose, le fructose et le galactose sont des isomères : ils contiennent les mêmes atomes, disposés différemment. La formule du glucose est C6H12O6.\n\nDeux monosaccharides peuvent s'unir en libérant une molécule d'eau. Le lien qui se forme s'appelle une liaison glycosidique et peut être de type alpha ou bêta. Ce détail de géométrie a de grandes conséquences. L'amidon et la cellulose sont tous deux faits de glucose, mais les liaisons sont alpha dans l'amidon et bêta dans la cellulose. Les enzymes digestives humaines découpent les premières et non les secondes.\n\nL'amidon est un mélange d'amylose, aux chaînes non ramifiées, et d'amylopectine, ramifiée. Dans la cellulose, une unité de glucose sur deux est retournée et les longues chaînes sont étroitement serrées, ce qui rend le matériau rigide et résistant à la traction."
+    },
+    {
+      "heading": "Rôles dans le monde vivant",
+      "refs": [
+        "source-0d531a00eb6492dd5df42816"
+      ],
+      "text": "Les plantes fabriquent du glucose à partir de dioxyde de carbone et d'eau. Elles en consomment une partie pour leurs propres besoins et rangent l'excédent sous forme d'amidon, notamment dans les racines et les graines. Cette réserve nourrit l'embryon lors de la germination, mais aussi les humains et les animaux qui mangent la plante.\n\nLes humains et les autres vertébrés stockent le glucose sous forme de glycogène, une molécule très ramifiée présente surtout dans le foie et les muscles. Assembler le glucose en grandes molécules le rend moins immédiatement disponible. En contrepartie, cela l'empêche de sortir des cellules ou d'y attirer trop d'eau.\n\nD'autres glucides servent d'armature. La cellulose est le composant principal de la paroi des cellules végétales et un manuel universitaire d'OpenStax la présente comme le biopolymère naturel le plus abondant. La chitine forme le squelette externe des insectes. Les vaches et d'autres herbivores tirent parti de la cellulose grâce à des microbes de leur tube digestif, qui produisent l'enzyme capable de la découper."
+    },
+    {
+      "heading": "Présence dans les aliments",
+      "refs": [
+        "source-2847f714c31eeacb55e70033",
+        "source-8a0cc5a616f4014c44d4a697"
+      ],
+      "text": "Les glucides viennent surtout des céréales, des fruits, des légumes, des légumineuses et des produits laitiers. Les fruits et le lait contiennent naturellement des sucres. Le lactose est ainsi le sucre du lait, tandis que le glucose se trouve en quantité variable dans le miel, les fruits et les légumes. L'oignon, l'asperge, le blé et le topinambour renferment des fructo-oligosaccharides, de courtes chaînes riches en fructose.\n\nDes sucres sont aussi ajoutés lors de la fabrication ou de la préparation des aliments. Ils apportent le goût sucré, mais participent également à la conservation, à la texture et au brunissement.\n\nDe nombreuses cuisines reposent sur un aliment de base riche en glucides. Une synthèse publiée en 2024 dans Advances in Nutrition cite les pommes de terre en Irlande, les pâtes en Italie, les tortillas au Mexique, le riz en Asie et le pain en France. Elle rappelle que les glucides coûtent moins cher que les protéines et les graisses comme source de calories."
+    },
+    {
+      "heading": "Digestion et fermentation",
+      "refs": [
+        "source-0d531a00eb6492dd5df42816",
+        "source-8a0cc5a616f4014c44d4a697",
+        "source-2996fbfee748d69bb5a3b282",
+        "source-2847f714c31eeacb55e70033"
+      ],
+      "text": "Les enzymes digestives, dont l'amylase de la salive, découpent l'amidon en molécules plus petites, comme le maltose et le glucose. Les disaccharides doivent eux aussi être scindés : dans l'intestin grêle, la lactase sépare le lactose en glucose et en galactose. Les monosaccharides obtenus sont absorbés dans l'intestin grêle et rejoignent les voies du métabolisme.\n\nTous les amidons ne sont pas digérés de la même façon. Certains sont absorbés rapidement. D'autres, dits résistants, échappent à la digestion dans l'intestin grêle. La FAO en décrit trois types : l'amidon enfermé dans des grains entiers ou grossièrement broyés, celui de certains granules crus, comme dans la pomme de terre ou la banane verte, et celui qui se réorganise après la cuisson. La transformation compte donc : la mouture peut réduire la première forme, et la cuisson rend généralement l'amidon bien plus facile à digérer.\n\nLes glucides non digérés arrivent dans le gros intestin, où ils sont fermentés à des degrés variables. Cette fermentation produit des acides gras à chaîne courte, de petites molécules qui fournissent un peu d'énergie à l'organisme."
+    },
+    {
+      "heading": "Énergie et réserves du corps",
+      "refs": [
+        "source-2847f714c31eeacb55e70033",
+        "source-0d531a00eb6492dd5df42816",
+        "source-2996fbfee748d69bb5a3b282"
+      ],
+      "text": "Le glucose est la principale source d'énergie du cerveau, du système nerveux central et des globules rouges. Les cellules en libèrent l'énergie par la respiration cellulaire et l'utilisent pour produire l'ATP, molécule qui alimente leurs activités.\n\nPar convention, les glucides alimentaires apportent 4 kcal/g (17 kJ/g). Cette valeur convient aux sucres et aux amidons digérés. Pour les fibres fermentées, la synthèse de 2024 retient une estimation d'environ 2 kcal/g, car la fermentation est moins efficace que l'absorption dans l'intestin grêle.\n\nLe glucose qui n'est pas utilisé aussitôt peut être stocké en glycogène dans le foie et les muscles. L'excès de calories, quelle que soit son origine, peut être converti en graisse. Lorsque le taux de glucose dans le sang diminue, la dégradation du glycogène libère de nouveau du glucose."
+    },
+    {
+      "heading": "Des mots et des classements discutés",
+      "refs": [
+        "source-2996fbfee748d69bb5a3b282",
+        "source-397103ecf0dc2976d250857e"
+      ],
+      "text": "En 1929, McCance et Lawrence cherchaient à établir des tables d'aliments destinées aux régimes des personnes diabétiques. Ils séparèrent les glucides « disponibles », soit l'amidon et les sucres solubles, des glucides « non disponibles », surtout l'hémicellulose et la cellulose. L'idée a fait comprendre que le lieu de digestion importe. Le rapport de la FAO juge toutefois le second terme trompeur, puisque ces glucides peuvent fournir de l'énergie par fermentation.\n\nL'expression « glucides complexes » apparaît en 1977 dans un rapport américain sur les objectifs alimentaires. Elle y désignait les fruits, les légumes et les céréales complètes, puis elle a pris des sens différents selon les auteurs. La FAO lui reproche notamment de ne rien dire de la vitesse de digestion, très variable d'un amidon à l'autre.\n\nLe mot « fibres » n'avait pas non plus de contour unanime dans le rapport de la FAO, issu d'une consultation d'experts FAO/OMS tenue en avril 1997. Selon ce rapport, on s'accordait généralement à y voir surtout les polysaccharides non amylacés, mais pas à y inclure l'amidon résistant ou les oligosaccharides non digestibles. Ce constat décrit le débat de l'époque et ne permet pas de dire comment le terme est défini aujourd'hui. La lignine, souvent comptée parmi les fibres, n'est pas un glucide."
+    },
+    {
+      "heading": "Fibres et santé",
+      "refs": [
+        "source-2847f714c31eeacb55e70033",
+        "source-424ab2752ba784e1972a5988"
+      ],
+      "text": "La synthèse de 2024 associe les régimes riches en fibres à un risque plus faible de maladie coronarienne, de diabète et d'obésité. Les fibres favorisent aussi la satiété et le transit.\n\nUne méta-analyse publiée en 2020 dans PLoS Medicine a étudié plus précisément des adultes atteints de prédiabète ou de diabète. Ses auteurs ont exploité deux cohortes, réunissant 8 300 adultes diabétiques suivis en moyenne 8,8 ans, pour comparer un apport de 35 g de fibres par jour à l'apport moyen de 19 g. L'apport élevé correspondait à 14 décès de moins pour 1 000 participants sur la durée du suivi, avec un intervalle de confiance à 95 % de 4 à 19. Ce résultat vient d'une observation : il ne prouve pas à lui seul que les fibres ont évité ces décès.\n\nLe même travail a réuni 42 essais, soit 1 789 adultes. Dans 33 d'entre eux, l'hémoglobine glyquée, un marqueur du contrôle du glucose sanguin, était en moyenne plus basse de 2,00 mmol/mol avec davantage de fibres. Les résultats variaient beaucoup d'un essai à l'autre. Les auteurs signalent aussi le manque d'essais d'au moins 12 mois et de cohortes hors d'Europe. Ces chiffres ne se transposent donc pas directement à l'ensemble de la population."
+    },
+    {
+      "heading": "Repères des autorités de santé",
+      "refs": [
+        "source-012ccf2b3163b091881fcde2",
+        "source-5567e7a9f6b2298e17291411",
+        "source-2847f714c31eeacb55e70033"
+      ],
+      "text": "Dans la mise à jour de ses lignes directrices sur les graisses et les glucides, l'Organisation mondiale de la santé (OMS) met l'accent sur la qualité des glucides. Elle recommande qu'à partir de 2 ans ils proviennent principalement des céréales complètes, des légumes, des fruits et des légumineuses. Pour les adultes, cette mise à jour recommande au moins 400 g de légumes et de fruits et 25 g de fibres naturellement présentes dans les aliments par jour.\n\nLa même mise à jour comporte, pour la première fois, des repères destinés aux enfants et aux adolescents. Pour les fibres naturellement présentes dans les aliments, la fiche de l'OMS sur l'alimentation saine indique au moins 15 g par jour de 2 à 5 ans, 21 g de 6 à 9 ans et 25 g au-delà de 10 ans.\n\nAux États-Unis, le rapport de 2002 de l'Institute of Medicine, cité par une synthèse parue en 2024 dans Advances in Nutrition, a fixé un apport recommandé de 130 g de glucides par jour pour les adultes et les enfants dès 1 an. Ce chiffre repose sur la quantité de sucres et d'amidons nécessaire pour fournir assez de glucose au cerveau. Le même rapport situe la part des glucides entre 45 % et 65 % des calories totales et l'apport adéquat en fibres à 14 g pour 1000 kcal. La synthèse de 2024 juge toutefois ce mode de calcul des fibres problématique chez l'enfant : il aboutit à 19 g par jour à 2 ans, une valeur qu'elle estime invraisemblable.\n\nCes repères visent des populations et n'ont pas le même objet. Ils ne sont donc pas interchangeables. La synthèse de 2024 souligne en outre que les besoins varient selon la personne et son mode de vie."
+    },
+    {
+      "heading": "Excès, restrictions et débats",
+      "refs": [
+        "source-2847f714c31eeacb55e70033",
+        "source-3137a1569ae2d6b1be835263"
+      ],
+      "text": "Les glucides servent d'aliment aux bactéries de la bouche, dont la fermentation contribue à la carie dentaire. La synthèse de 2024 cite deux autres raisons de limiter les sucres ajoutés : la prise de poids et le risque qu'ils prennent la place d'aliments plus nutritifs.\n\nL'OMS raisonne sur les « sucres libres », une catégorie plus large. Elle réunit les sucres ajoutés par le fabricant, le cuisinier ou le consommateur et ceux naturellement présents dans le miel, les sirops, les jus de fruits et leurs concentrés. La ligne directrice de l'OMS sur les sucres ne vise pas ceux des fruits et légumes frais ni ceux du lait. Elle recommande aux adultes et aux enfants un apport en sucres libres inférieur à 10 % de l'énergie totale, seuil qu'un groupe d'étude de l'OMS avait déjà recommandé en 1989 et qu'une consultation OMS/FAO avait repris en 2002. Elle y ajoute une recommandation dite conditionnelle, en raison de la nature des études existantes : descendre sous 5 %.\n\nAux États-Unis, la synthèse de 2024 rapporte que les Dietary Guidelines for Americans, les recommandations alimentaires officielles du pays, plaçaient alors la limite des sucres ajoutés sous 10 % des calories. Elle ne précise pas de quelle édition il s'agit, et ce seuil a pu changer depuis.\n\nCertaines situations médicales amènent à surveiller des glucides précis. La synthèse de 2024, centrée sur les États-Unis, cite la limitation du lactose chez les personnes qui y sont intolérantes et le suivi des glucides digestibles chez les personnes diabétiques.\n\nLes régimes pauvres en glucides restent discutés. La synthèse de 2024 fait état de données cliniques favorables chez l'adulte sur plusieurs facteurs de risque liés à la résistance à l'insuline et aux maladies cardiovasculaires. Elle note cependant que réduire les glucides diminue souvent aussi les calories, ce qui empêche de savoir lequel des deux changements agit. Elle juge également limitées les données chez les personnes en bonne santé."
+    }
+  ],
+  "slug": "article-15b732b164b68c8b7a2f6254",
+  "sources": [
+    {
+      "edition": "web-694c4a8e460f2c36 · 2026-12-28 · 93b5b94647f9d4e3aa0178a6e8e63019eb1229f44fabe33849717e5a4fad9919",
+      "id": "source-2996fbfee748d69bb5a3b282",
+      "locator": "https://www.fao.org/4/W8079E/w8079e07.htm",
+      "policy": {
+        "attribution": "Chapter 1 - The role of carbohydrates in nutrition · web-694c4a8e460f2c36 · 2026-12-28 · 93b5b94647f9d4e3aa0178a6e8e63019eb1229f44fabe33849717e5a4fad9919",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chapter 1 - The role of carbohydrates in nutrition · web-694c4a8e460f2c36 · 2026-12-28 · 93b5b94647f9d4e3aa0178a6e8e63019eb1229f44fabe33849717e5a4fad9919",
+      "url": ""
+    },
+    {
+      "edition": "web-0a171d74d66ac5b6 · 2026-12-28 · 1090a3682fd32b11e788fa97216c64ec5357b74ed791d899ec6c33dd635440d7",
+      "id": "source-0d531a00eb6492dd5df42816",
+      "locator": "https://openstax.org/books/biology-ap-courses-2e/pages/3-2-carbohydrates",
+      "policy": {
+        "attribution": "3.2 Carbohydrates - Biology for AP® Courses 2e | OpenStax · web-0a171d74d66ac5b6 · 2026-12-28 · 1090a3682fd32b11e788fa97216c64ec5357b74ed791d899ec6c33dd635440d7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "3.2 Carbohydrates - Biology for AP® Courses 2e | OpenStax · web-0a171d74d66ac5b6 · 2026-12-28 · 1090a3682fd32b11e788fa97216c64ec5357b74ed791d899ec6c33dd635440d7",
+      "url": ""
+    },
+    {
+      "edition": "web-31379477aa6ddce7 · 2026-12-28 · 0da4aca3347b9920989e1aced67f443fb9ed74048b12b81e9e420b3cde12499f",
+      "id": "source-8a0cc5a616f4014c44d4a697",
+      "locator": "https://www.fao.org/4/w8079E/w8079e0h.htm",
+      "policy": {
+        "attribution": "Dietary carbohydrate composition · web-31379477aa6ddce7 · 2026-12-28 · 0da4aca3347b9920989e1aced67f443fb9ed74048b12b81e9e420b3cde12499f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dietary carbohydrate composition · web-31379477aa6ddce7 · 2026-12-28 · 0da4aca3347b9920989e1aced67f443fb9ed74048b12b81e9e420b3cde12499f",
+      "url": ""
+    },
+    {
+      "edition": "PMC11555338 · 2026-12-28 · 4e971c98fa6fa7e1ec697181fe29632998a8c529624ba880f641c068b121ce75",
+      "id": "source-2847f714c31eeacb55e70033",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11555338.1/PMC11555338.1.xml",
+      "policy": {
+        "attribution": "Carbohydrates☆ · PMC11555338 · 2026-12-28 · 4e971c98fa6fa7e1ec697181fe29632998a8c529624ba880f641c068b121ce75",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Carbohydrates☆ · PMC11555338 · 2026-12-28 · 4e971c98fa6fa7e1ec697181fe29632998a8c529624ba880f641c068b121ce75",
+      "url": ""
+    },
+    {
+      "edition": "web-14aa6e2b48ff8425 · 2026-12-28 · 9999bb7b0f5454c87cfd142da3c863ce534238ca229d62f0f4e97b7fd11a2508",
+      "id": "source-012ccf2b3163b091881fcde2",
+      "locator": "https://www.who.int/news/item//17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates",
+      "policy": {
+        "attribution": "WHO updates guidelines on fats and carbohydrates · web-14aa6e2b48ff8425 · 2026-12-28 · 9999bb7b0f5454c87cfd142da3c863ce534238ca229d62f0f4e97b7fd11a2508",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WHO updates guidelines on fats and carbohydrates · web-14aa6e2b48ff8425 · 2026-12-28 · 9999bb7b0f5454c87cfd142da3c863ce534238ca229d62f0f4e97b7fd11a2508",
+      "url": ""
+    },
+    {
+      "edition": "web-5c8c0002b9baa7b2 · 2026-12-28 · 8a1d7aaf0aa5e97ec170a904a1ef0d1f36e595866ea3936b27817aa12555cd14",
+      "id": "source-397103ecf0dc2976d250857e",
+      "locator": "https://www.fao.org/4/w8079e/w8079e00.htm",
+      "policy": {
+        "attribution": "Table of Contents · web-5c8c0002b9baa7b2 · 2026-12-28 · 8a1d7aaf0aa5e97ec170a904a1ef0d1f36e595866ea3936b27817aa12555cd14",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Table of Contents · web-5c8c0002b9baa7b2 · 2026-12-28 · 8a1d7aaf0aa5e97ec170a904a1ef0d1f36e595866ea3936b27817aa12555cd14",
+      "url": ""
+    },
+    {
+      "edition": "PMC7059907 · 2026-12-28 · a6642852355112560b9dbce435021bc4edc1ab7874f1ee7b476c26ac682cdebd",
+      "id": "source-424ab2752ba784e1972a5988",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7059907.1/PMC7059907.1.xml",
+      "policy": {
+        "attribution": "Dietary fibre and whole grains in diabetes management: Systematic review and meta-analyses · PMC7059907 · 2026-12-28 · a6642852355112560b9dbce435021bc4edc1ab7874f1ee7b476c26ac682cdebd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dietary fibre and whole grains in diabetes management: Systematic review and meta-analyses · PMC7059907 · 2026-12-28 · a6642852355112560b9dbce435021bc4edc1ab7874f1ee7b476c26ac682cdebd",
+      "url": ""
+    },
+    {
+      "edition": "web-b835c31d05c2fdc1 · 2026-12-28 · 00b160a645c0553ef32a09ebf249e2120a7ee246b5d7df9f10305610300a29a6",
+      "id": "source-5567e7a9f6b2298e17291411",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "policy": {
+        "attribution": "Healthy diet · web-b835c31d05c2fdc1 · 2026-12-28 · 00b160a645c0553ef32a09ebf249e2120a7ee246b5d7df9f10305610300a29a6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Healthy diet · web-b835c31d05c2fdc1 · 2026-12-28 · 00b160a645c0553ef32a09ebf249e2120a7ee246b5d7df9f10305610300a29a6",
+      "url": ""
+    },
+    {
+      "edition": "web-0e82fee12e126e56 · 2026-12-28 · 960281ad0b8c77064bcd5fdd721ed8029a12d3814dd10c1aecb0300a54a1611f",
+      "id": "source-3137a1569ae2d6b1be835263",
+      "locator": "https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+      "policy": {
+        "attribution": "WHO calls on countries to reduce sugars intake among adults and children · web-0e82fee12e126e56 · 2026-12-28 · 960281ad0b8c77064bcd5fdd721ed8029a12d3814dd10c1aecb0300a54a1611f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WHO calls on countries to reduce sugars intake among adults and children · web-0e82fee12e126e56 · 2026-12-28 · 960281ad0b8c77064bcd5fdd721ed8029a12d3814dd10c1aecb0300a54a1611f",
+      "url": ""
+    }
+  ],
+  "title": "Glucide",
+  "type": "Article"
+}
