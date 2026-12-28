@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Ensemble des mesures de prévention en santé qui protègent la peau et les yeux des personnes contre les rayons ultraviolets du soleil.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/prevention",
+  "alias": "protection-solaire",
+  "filename": "article-10189c08aa25507ef14e66a5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0e51ac1cc9f775657453dd7a11f204fe5746047c772b635dd1466819dcbb3552",
+    "layout.json": "be34da2a43156f06298c81b2afa03cd0b96cf84379dc0b8b8bfd6a4012e3c4c9",
+    "links.json": "514370b718944beeb18e6dab8a20c3ad1c6616449911f6ff4b21b0955fb63d42",
+    "record.json": "5522fc068ac860cf1a26fc57f71faee0cbd239529714984515f09f0ecd25c77a"
+  }
+}
