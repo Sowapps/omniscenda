@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Le rein humain est un organe pair de l'appareil urinaire, étudié en anatomie, qui filtre le sang et produit l'urine chez l'être humain.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/anatomie",
+  "alias": "rein-humain",
+  "filename": "article-fafcaf08f7bb7431a6799f85.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a42009398ae13b21b98b5306b259e91fe0c14a9a77268e582db98913362c3a33",
+    "layout.json": "d9b25697a8b589fee45d28ade805ea00945effd96296dd1d184daf7467f292fa",
+    "links.json": "3ce5eef21da544a368fd3d5197e8d491fa1487c2fbe688fb3fdbb93ea9bd850b",
+    "record.json": "e619cba493c1e96ab295cfb933fd204468a730356e9cefa522c74eb1d01de7fa"
+  }
+}
