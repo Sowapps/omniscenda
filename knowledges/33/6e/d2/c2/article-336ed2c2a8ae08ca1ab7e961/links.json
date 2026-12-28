@@ -1,9 +1,39 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "79a93b611cd607508ee98184696b7277addd50fbbb3e8502df961d5c7fdd8abc": [
+      [
+        45,
+        70,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        85,
+        110,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "a9a816ee5f7850bd5870a7a0bd6d955b137388d6f7864a6bb372d5c3384b9e2e": [
+      [
+        206,
+        233,
+        "article-f53b8d444cdeb860890fbfc1"
+      ]
+    ]
+  },
+  "refused": {
+    "2403601e9f1119335ddadef7c4da799ea990697f0af1f6b3998c94a33087689b": [
+      [
+        686,
+        692,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Apprentissage fédéré",
+    "proper": false,
     "forms": [
+      "Apprentissage fédéré",
       "apprentissage fédératif",
       "federated learning"
     ]
