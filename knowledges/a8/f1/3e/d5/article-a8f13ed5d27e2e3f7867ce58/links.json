@@ -1,9 +1,49 @@
 {
-  "texts": {},
+  "texts": {
+    "cbc9ddbb6a9b6ca91eb18bfd01df54a53265f808052de89e7bd04084d7805a7d": [
+      [
+        162,
+        170,
+        "article-cbd6a5726d779912151b60bf"
+      ],
+      [
+        200,
+        209,
+        "article-ca466124d54a58d888928e7e"
+      ]
+    ],
+    "e2a92084a26058068aff481378b98961aea6149ed69a10944f632dc59acdbc42": [
+      [
+        4,
+        38,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        773,
+        783,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ],
+    "417c71966e4d84af0d8646faab0190d6504d1920b501d5f46537f78a29bc287f": [
+      [
+        200,
+        206,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        212,
+        221,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Glycémie",
+    "proper": false,
     "forms": [
+      "Glycémie",
+      "glycémies",
       "taux de glucose sanguin",
       "glucose sanguin",
       "taux de sucre dans le sang"
