@@ -1,6 +1,29 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ff117d0325424e6e9d994beb3912cf2349ccbf582b80f0b74f0f0eb873582aee": [
+      [
+        1511,
+        1531,
+        "article-8067e1cd52985d7c6eb26330"
+      ]
+    ],
+    "df523c6e3fdf248296d3875ab7351a9661bb47c4bcf359f4b0f706b4931abad5": [
+      [
+        45,
+        71,
+        "article-b214d822e3a741879ad689ae"
+      ]
+    ]
+  },
+  "refused": {
+    "ff117d0325424e6e9d994beb3912cf2349ccbf582b80f0b74f0f0eb873582aee": [
+      [
+        369,
+        374,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
   "names": {
     "title": "Disque dur",
     "proper": false,
