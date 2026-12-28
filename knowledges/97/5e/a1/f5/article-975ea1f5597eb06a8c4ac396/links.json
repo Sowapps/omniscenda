@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Interruption matérielle",
+    "proper": false,
     "forms": [
+      "Interruption matérielle",
+      "interruptions matérielles",
       "interruption hardware",
       "IRQ",
       "requête d'interruption"
