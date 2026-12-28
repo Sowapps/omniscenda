@@ -54,7 +54,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "4fb8e712a24d7c15287189a09674893fcc269fc1e65db33d038ac7112580500f": [
+      [
+        742,
+        748,
+        "article-50c0e44979242ee880c9e7ad"
+      ]
+    ]
+  },
   "names": {
     "title": "Analyse statique",
     "proper": false,
