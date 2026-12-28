@@ -1,0 +1,204 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-7873eb03b08cba4a64ccf961",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le fer alimentaire est le fer apporté par les aliments. C'est un oligoélément, c'est-à-dire un élément minéral dont l'organisme n'a besoin qu'en petites quantités, mais qui lui est indispensable. Il intervient notamment dans le transport de l'oxygène par le sang, et la moelle osseuse, qui fabrique les globules rouges, en est la principale consommatrice. Les aliments le contiennent sous deux formes, héminique et non héminique, que l'intestin n'absorbe pas avec la même efficacité. Le corps humain ne dispose d'aucun mécanisme actif pour éliminer le fer : l'équilibre dépend donc surtout du contrôle de son absorption. Le manque comme l'excès sont nuisibles. Selon l'Organisation mondiale de la santé, la carence en fer est considérée comme la carence nutritionnelle qui conduit le plus souvent à l'anémie, c'est-à-dire à une concentration trop basse d'hémoglobine dans le sang.",
+  "leadRefs": [
+    "source-faa8e565e6f64a4d83dbd65b",
+    "source-6a8b85a2f879126428a4b567",
+    "source-45a3a3c46eb0ddea05691eac"
+  ],
+  "policy": {
+    "attribution": "Fer alimentaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Rôle du fer dans l'organisme",
+      "refs": [
+        "source-faa8e565e6f64a4d83dbd65b",
+        "source-6a8b85a2f879126428a4b567"
+      ],
+      "text": "Le fer sert d'abord au transport de l'oxygène. Il entre dans la production des globules rouges, qui a lieu dans la moelle osseuse, et dans celle de la myoglobine, une protéine des muscles. Il participe aussi à l'utilisation de l'oxygène par les cellules qui respirent, à la multiplication cellulaire, à l'immunité et à de nombreuses réactions chimiques du corps.\n\nLe fer circule en grande partie en circuit fermé. Des cellules spécialisées de la rate, du foie et de la moelle osseuse, les macrophages, captent les globules rouges vieillis et en récupèrent le fer. Celui-ci repart dans le sang, lié à une protéine de transport, la transferrine, ou reste en réserve dans une protéine de stockage, la ferritine. Le fer absorbé au cours de la digestion s'ajoute à ce recyclage et compense les pertes quotidiennes."
+    },
+    {
+      "heading": "Formes et sources alimentaires",
+      "refs": [
+        "source-6a8b85a2f879126428a4b567"
+      ],
+      "text": "Le fer héminique ne se trouve que dans des produits animaux, comme la viande, le poisson et la volaille. Le fer non héminique est présent dans les fruits, les légumes, les haricots secs, les fruits à coque et les produits céréaliers, mais aussi dans la viande. Un aliment animal peut donc apporter les deux formes. L'intestin absorbe mieux le fer héminique que l'autre.\n\nUne revue publiée en 2022 dans ACS Omega rapporte des ordres de grandeur de cette absorption : de 25 à 30 % pour les abats, de 7 à 9 % pour les légumes verts à feuilles, 4 % pour les céréales et 2 % pour les légumineuses sèches. Ces pourcentages décrivent la part du fer absorbée, et non la quantité de fer contenue dans l'aliment. Ils ne suffisent donc pas à classer les aliments selon le fer qu'ils fournissent réellement."
+    },
+    {
+      "heading": "Quantités ingérées et quantités absorbées",
+      "refs": [
+        "source-6a8b85a2f879126428a4b567"
+      ],
+      "text": "La plus grande partie du fer avalé n'est pas absorbée. La revue parue en 2022 dans ACS Omega situe l'apport alimentaire moyen entre 10 et 15 mg par jour, dont seulement 1 à 2 mg franchissent la paroi de l'intestin. Il s'agit d'une moyenne générale, que la revue ne présente pas comme un objectif à atteindre. Des autorités sanitaires publient par ailleurs des repères d'apport quotidien et de niveau d'apport sûr, mais les travaux cités ici ne permettent pas d'en donner les valeurs."
+    },
+    {
+      "heading": "Influence du reste du repas",
+      "refs": [
+        "source-6a8b85a2f879126428a4b567"
+      ],
+      "text": "L'absorption du fer non héminique dépend beaucoup des aliments consommés en même temps. L'acide ascorbique, ou vitamine C, et les tissus animaux peuvent l'améliorer. Les phytates, des composés naturels des végétaux, et les polyphénols, présents entre autres dans le thé, le café, le cacao et le vin rouge, la réduisent, probablement parce qu'ils se lient au fer dans le tube digestif. Certaines protéines la favorisent et d'autres la freinent. Le calcium diminue l'absorption des deux formes de fer, par un mécanisme encore mal expliqué selon la revue publiée en 2022 dans ACS Omega.\n\nCette revue décrit des essais chez l'être humain qui donnent une idée de l'ampleur de ces effets. Dans l'un d'eux, l'ajout de phytate de sodium à des petits pains de blé a réduit l'absorption du fer de 18 % avec 2 mg et de 82 % avec 250 mg ; la vitamine C contrecarrait cet effet. Dans un autre, mené auprès de mères et d'enfants sénégalais, un thé riche en polyphénols a abaissé de 56 à 72 % l'absorption du fer d'un pain enrichi.\n\nCes essais portent sur des repas précis. À eux seuls, ils ne montrent pas qu'une habitude alimentaire provoque une carence. Le rôle des fibres reste débattu, et la même revue signale que, sur des cellules cultivées en laboratoire, quelques polyphénols favorisent au contraire l'absorption."
+    },
+    {
+      "heading": "Régulation par l'intestin et le foie",
+      "refs": [
+        "source-faa8e565e6f64a4d83dbd65b"
+      ],
+      "text": "L'absorption du fer a surtout lieu dans le duodénum, la première partie de l'intestin grêle. Les cellules de sa paroi peuvent garder le fer en réserve dans la ferritine ou le laisser passer dans le sang par une protéine, la ferroportine. Comme ces cellules se détachent et se renouvellent en quelques jours, le fer qu'elles ont gardé est perdu avec elles.\n\nUne hormone produite par le foie, l'hepcidine, commande ce passage. Lorsque le fer du corps augmente, le foie en produit davantage : la ferroportine est détruite, l'intestin laisse entrer moins de fer et les macrophages retiennent celui qu'ils recyclent. En cas de carence, la production d'hepcidine baisse et l'absorption augmente. L'infection et l'inflammation influent aussi sur cette hormone, dont l'action ne dépend donc pas seulement de l'alimentation."
+    },
+    {
+      "heading": "Causes et conséquences de la carence",
+      "refs": [
+        "source-45a3a3c46eb0ddea05691eac",
+        "source-6a8b85a2f879126428a4b567"
+      ],
+      "text": "Selon l'Organisation mondiale de la santé, la carence en fer vient principalement d'un apport alimentaire insuffisant. D'autres mécanismes peuvent s'y ajouter ou jouer un rôle dans l'anémie : pertes de sang liées aux règles, à l'accouchement ou à des parasites, mauvaise absorption, faibles réserves à la naissance.\n\nCarence en fer et anémie ne sont pas synonymes. L'anémie peut aussi résulter d'un manque de vitamine A, de vitamine B12, de folates ou de riboflavine, d'infections comme le paludisme, de maladies chroniques ou de maladies héréditaires des globules rouges.\n\nL'Organisation mondiale de la santé qualifie de non spécifiques les symptômes courants de l'anémie : ils ne permettent pas, à eux seuls, d'en reconnaître la cause. Dans les cas graves, l'anémie peut nuire au développement cognitif et moteur des enfants et entraîner des problèmes pour les femmes enceintes et leur bébé. La revue publiée en 2022 dans ACS Omega associe la carence en fer à des effets défavorables sur le développement cognitif des nourrissons, des enfants et des adolescents. Elle indique aussi que l'anémie par carence en fer de la mère peut causer un faible poids de naissance et un accouchement prématuré."
+    },
+    {
+      "heading": "Fréquence dans le monde",
+      "refs": [
+        "source-681c1d93b820b461001b5bbe"
+      ],
+      "text": "Une étude de la charge mondiale de morbidité, publiée en 2023 dans The Lancet Haematology, estime que 24,3 % de la population mondiale était anémique en 2021, contre 28,2 % en 1990. Le nombre de personnes touchées est pourtant passé de 1,50 à 1,92 milliard. Les enfants de moins de 5 ans, les femmes, l'Afrique subsaharienne et l'Asie du Sud étaient particulièrement concernés.\n\nL'étude attribue 66,2 % des cas d'anémie de 2021 à la carence en fer alimentaire, soit 825 millions de cas féminins et 444 millions de cas masculins. Ces nombres ne comptent que les personnes anémiques.\n\nCes résultats proviennent d'un modèle statistique et non d'un recensement. Chaque cas y est rattaché à une seule cause, alors que plusieurs peuvent coexister. De plus, une partie des cas dus à des causes mal documentées a été répartie selon des proportions fixes, le plus souvent au profit de la carence en fer alimentaire. La part attribuée à l'alimentation doit donc être lue comme une estimation."
+    },
+    {
+      "heading": "Évaluation par les analyses de sang",
+      "refs": [
+        "source-45a3a3c46eb0ddea05691eac",
+        "source-7f64825c57312dd84c95c5e6",
+        "source-ebd5f0a83ebdf3264f4eb2e0"
+      ],
+      "text": "L'anémie se diagnostique par la concentration d'hémoglobine dans le sang, comparée à des seuils qui, selon l'Organisation mondiale de la santé, tiennent compte de l'âge, du sexe et de l'état physiologique. Ce dosage ne dit pas à lui seul quelle en est la cause.\n\nPour rechercher une carence en fer, la Haute Autorité de Santé, en France, recommandait en 2011 de doser en premier lieu la ferritine sérique dans les cas courants de suspicion. Une valeur abaissée suffisait, selon elle, à affirmer la carence. Dans des situations plus rares, comme une inflammation, une insuffisance rénale chronique ou une ferritine non abaissée malgré une forte suspicion, elle proposait de doser le fer et la transferrine. Ces deux mesures servent à calculer le coefficient de saturation de la transferrine, qui renseigne sur la part de cette protéine chargée en fer. Dans ce même avis de 2011, la Haute Autorité de Santé relevait que les normes de la ferritine variaient d'un laboratoire à l'autre et demandait leur standardisation."
+    },
+    {
+      "heading": "Principes de la prise en charge",
+      "refs": [
+        "source-45a3a3c46eb0ddea05691eac",
+        "source-681c1d93b820b461001b5bbe"
+      ],
+      "text": "L'Organisation mondiale de la santé rappelle que le traitement et la prévention de l'anémie dépendent de sa cause. Une alimentation saine et variée fait partie des moyens de prévention qu'elle cite. En cas de règles abondantes, elle indique que les médecins peuvent recommander des compléments de fer ou une contraception hormonale. Les doses et la durée d'une supplémentation en fer relèvent de recommandations professionnelles et ne sont pas détaillées ici.\n\nApporter du fer ne règle pas toujours le problème. Les auteurs de l'étude publiée en 2023 dans The Lancet Haematology estiment qu'une grande partie de l'anémie liée au fer pourrait ne pas répondre à ce traitement si les causes profondes de la carence ne sont pas prises en charge. Ils citent, parmi les grandes causes d'anémie à traiter, la maladie rénale chronique, les troubles digestifs, le paludisme et certaines maladies parasitaires."
+    },
+    {
+      "heading": "Excès de fer",
+      "refs": [
+        "source-faa8e565e6f64a4d83dbd65b"
+      ],
+      "text": "Le fer en excès est lui aussi nuisible. Une revue publiée en 2019 dans Medicines explique que des maladies génétiques ou acquises, touchant les organes qui gèrent le fer, peuvent dérégler son cycle et conduire à une carence ou à une surcharge. Une surcharge ne s'explique donc pas forcément par l'alimentation.\n\nQuand le fer s'accumule, les macrophages en stockent une part croissante sous une forme insoluble, l'hémosidérine. D'après cette revue, ce stockage prévient des dommages oxydatifs, c'est-à-dire des lésions causées par des réactions chimiques que le fer libre, très réactif, peut favoriser."
+    },
+    {
+      "heading": "Questions ouvertes",
+      "refs": [
+        "source-6a8b85a2f879126428a4b567",
+        "source-681c1d93b820b461001b5bbe"
+      ],
+      "text": "Plusieurs points restaient discutés dans les travaux cités. La revue parue en 2022 dans ACS Omega juge incomplètement compris le mécanisme par lequel les polyphénols réduisent l'absorption du fer non héminique. Elle signale aussi des recherches en cours pour rendre le fer des aliments plus facile à absorber, par exemple grâce à la phytase, une enzyme qui dégrade les phytates.\n\nÀ l'échelle des populations, les auteurs de l'étude publiée en 2023 dans The Lancet Haematology demandent des définitions de l'anémie fondées sur ses effets réels sur la santé. Ils souhaitent aussi une meilleure mesure des maladies et des décès associés à une hémoglobine basse."
+    }
+  ],
+  "slug": "article-7873eb03b08cba4a64ccf961",
+  "sources": [
+    {
+      "edition": "PMC6789448 · 2026-12-28 · 77c9bafe917ddf3d50b7c20e1cbe87f2bcd31f8d451f8cdd70eb2a5eb31fd8c3",
+      "id": "source-faa8e565e6f64a4d83dbd65b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6789448.1/PMC6789448.1.xml",
+      "policy": {
+        "attribution": "A Short Review of Iron Metabolism and Pathophysiology of Iron Disorders · PMC6789448 · 2026-12-28 · 77c9bafe917ddf3d50b7c20e1cbe87f2bcd31f8d451f8cdd70eb2a5eb31fd8c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Short Review of Iron Metabolism and Pathophysiology of Iron Disorders · PMC6789448 · 2026-12-28 · 77c9bafe917ddf3d50b7c20e1cbe87f2bcd31f8d451f8cdd70eb2a5eb31fd8c3",
+      "url": ""
+    },
+    {
+      "edition": "PMC9219084 · 2026-12-28 · 71882f7a3a3355c5367c4995d68eaebaeccf6235787adac00c5e415b8d1ad1c8",
+      "id": "source-6a8b85a2f879126428a4b567",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9219084.1/PMC9219084.1.xml",
+      "policy": {
+        "attribution": "Iron Absorption: Factors, Limitations, and Improvement Methods · PMC9219084 · 2026-12-28 · 71882f7a3a3355c5367c4995d68eaebaeccf6235787adac00c5e415b8d1ad1c8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Iron Absorption: Factors, Limitations, and Improvement Methods · PMC9219084 · 2026-12-28 · 71882f7a3a3355c5367c4995d68eaebaeccf6235787adac00c5e415b8d1ad1c8",
+      "url": ""
+    },
+    {
+      "edition": "web-4f7fae7e7294454a · 2026-12-28 · 753cd3f4c0ab1991a32d238b0c7ada1e1acc0bd602f0f29b47a388f02ec2f2e9",
+      "id": "source-45a3a3c46eb0ddea05691eac",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+      "policy": {
+        "attribution": "Anaemia · web-4f7fae7e7294454a · 2026-12-28 · 753cd3f4c0ab1991a32d238b0c7ada1e1acc0bd602f0f29b47a388f02ec2f2e9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Anaemia · web-4f7fae7e7294454a · 2026-12-28 · 753cd3f4c0ab1991a32d238b0c7ada1e1acc0bd602f0f29b47a388f02ec2f2e9",
+      "url": ""
+    },
+    {
+      "edition": "PMC10465717 · 2026-12-28 · b69ef9b5715f71601c88a7c83810e25a6eb7ca7631919424d8cb86096b57cc6c",
+      "id": "source-681c1d93b820b461001b5bbe",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10465717.1/PMC10465717.1.xml",
+      "policy": {
+        "attribution": "Prevalence, years lived with disability, and trends in anaemia burden by severity and cause, 1990–2021: findings from the Global Burden of Disease Study 2021 · PMC10465717 · 2026-12-28 · b69ef9b5715f71601c88a7c83810e25a6eb7ca7631919424d8cb86096b57cc6c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Prevalence, years lived with disability, and trends in anaemia burden by severity and cause, 1990–2021: findings from the Global Burden of Disease Study 2021 · PMC10465717 · 2026-12-28 · b69ef9b5715f71601c88a7c83810e25a6eb7ca7631919424d8cb86096b57cc6c",
+      "url": ""
+    },
+    {
+      "edition": "web-543ddf34f15f5573 · 2026-12-28 · 8da28e78731eca13d5c8decbd08b0177982898f1336afa7c34bde4633663362a",
+      "id": "source-7f64825c57312dd84c95c5e6",
+      "locator": "https://www.has-sante.fr/jcms/c_1062859/fr/suspicion-de-carence-en-fer-quels-examens-prescrire",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Suspicion de carence en fer : quels examens prescrire ? · web-543ddf34f15f5573 · 2026-12-28 · 8da28e78731eca13d5c8decbd08b0177982898f1336afa7c34bde4633663362a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Suspicion de carence en fer : quels examens prescrire ? · web-543ddf34f15f5573 · 2026-12-28 · 8da28e78731eca13d5c8decbd08b0177982898f1336afa7c34bde4633663362a",
+      "url": ""
+    },
+    {
+      "edition": "PMC7486365 · 2026-12-28 · 66f435e921768126a61516ea31a1ac06cf9e1ea5eb0f24cd657663250ade3a0c",
+      "id": "source-ebd5f0a83ebdf3264f4eb2e0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7486365.1/PMC7486365.1.xml",
+      "policy": {
+        "attribution": "Iron deficiency markers in patients undergoing iron replacement therapy: a 9-year retrospective real-world evidence study using healthcare databases · PMC7486365 · 2026-12-28 · 66f435e921768126a61516ea31a1ac06cf9e1ea5eb0f24cd657663250ade3a0c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Iron deficiency markers in patients undergoing iron replacement therapy: a 9-year retrospective real-world evidence study using healthcare databases · PMC7486365 · 2026-12-28 · 66f435e921768126a61516ea31a1ac06cf9e1ea5eb0f24cd657663250ade3a0c",
+      "url": ""
+    }
+  ],
+  "title": "Fer alimentaire",
+  "type": "Article"
+}
