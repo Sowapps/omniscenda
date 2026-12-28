@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Liste chaînée",
+    "proper": false,
     "forms": [
+      "Liste chaînée",
+      "listes chaînées",
       "liste liée"
     ]
   }
