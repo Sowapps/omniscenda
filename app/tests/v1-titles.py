@@ -1060,9 +1060,11 @@ class Titles(unittest.TestCase):
         silent = lambda prompt, *rest, usage, **options: counted.append(len(json.loads(prompt)["rows"])) or dict(moves=[])
         knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), decided, rows, silent, 9, lambda text: None, whole="")
         self.assertEqual(counted, [])
-        with patch.dict(read[keys[0]].entry["article"], lead="Un autre texte."), patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: read[only]} if only else read):
-            knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), decided, rows, silent, 9, lambda text: None, whole="")
-        self.assertEqual(counted, [1])
+        article = read[keys[0]].entry["article"]
+        for changed in (dict(lead="Un autre texte."), dict(facts=[*article["facts"], dict(label="Un fait de plus")])):
+            with patch.dict(article, changed), patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: read[only]} if only else read):
+                knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), decided, rows, silent, 9, lambda text: None, whole="")
+        self.assertEqual(counted, [1, 1])
         # The same when it comes at the very moment of the move, which then finds the place already taken.
         other = unittest.mock.Mock(title=read[keys[0]].title, meta=read[keys[0]].meta, entry=dict(read[keys[0]].entry, article=dict(read[keys[0]].entry["article"], lead="Un autre texte.")))
         with patch.object(knowledge_subjects, "move", return_value=other), patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: dossiers[only]} if only else dossiers):

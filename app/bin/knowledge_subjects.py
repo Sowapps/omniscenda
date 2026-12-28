@@ -84,9 +84,12 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
     placed, moved = dict(placed), []
 
     def done(base, row):
-        """This very move: the next edition, in the chosen place, with the words that were read."""
-        article, former = base.entry["article"], (base.entry["versions"] or [{}])[-1]
-        return base.meta["group"] == row["to"] and former.get("revision") == row.get("revision") and all(article[name] == former.get(name) for name in ("title", "lead", "sections", "sources"))
+        """This very move: the next edition, in the chosen place, with everything that was read. Only the numbers of the edition differ."""
+        def content(article):
+            variants = {path: [{**value, "revision": 0} for value in values] for path, values in article.get("variants", {}).items()}
+            return {**article, "revision": 0, "variants": variants}
+        former = (base.entry["versions"] or [{}])[-1]
+        return base.meta["group"] == row["to"] and former.get("revision") == row.get("revision") and content(base.entry["article"]) == content(former)
 
     def finish():
         """The moves decided and not done. Returns how many fell because another edition came in between."""
