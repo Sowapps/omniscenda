@@ -1,0 +1,204 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-bfb2d79ed137689218667ee0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La lyophilisation est un procédé de séchage à froid qui sert à conserver des produits fragiles. Le produit est d'abord congelé. Sa glace est ensuite éliminée par sublimation, c'est-à-dire qu'elle passe directement de l'état solide à l'état de vapeur, sans fondre. L'opération se fait le plus souvent sous vide. On obtient un produit sec et léger, qui garde en grande partie sa forme et auquel on peut rendre de l'eau au moment de l'emploi. L'industrie alimentaire l'applique notamment au café, aux fruits et aux plats destinés aux randonneurs ou aux astronautes. L'industrie pharmaceutique s'en sert pour des substances sensibles à la chaleur, comme la pénicilline, des hormones, le plasma sanguin ou des protéines médicamenteuses. Le procédé est lent, coûteux et gourmand en énergie. Il ne stérilise pas non plus ce qu'il dessèche : des bactéries peuvent y survivre.",
+  "leadRefs": [
+    "source-f889cdb10165922d839d1f30",
+    "source-218770e62b0aeb2ea1861615",
+    "source-0b86fbeb537a69280bb6a98e",
+    "source-325c5b71cb3ab64442697e86"
+  ],
+  "policy": {
+    "attribution": "Lyophilisation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Origine et diffusion",
+      "refs": [
+        "source-f889cdb10165922d839d1f30",
+        "source-53da574545c37e931bae5f08"
+      ],
+      "text": "L'Institute of Food Technologists, une société savante américaine consacrée à l'alimentation, attribue l'invention du procédé à Arsène d'Arsonval, qui l'aurait mis au point au Collège de France, à Paris, en 1906. Né en 1851 et formé à la médecine, d'Arsonval n'a jamais exercé en cabinet ni à l'hôpital. Il s'est consacré à la recherche et à une activité d'ingénieur. Il a occupé la chaire de médecine du Collège de France de 1894 à 1930.\n\nSelon la même société savante, la technique a été largement employée pendant la Seconde Guerre mondiale pour conserver le sérum sanguin, puis la lyophilisation industrielle des aliments a commencé dans les années 1950. Ce récit résume une histoire plus longue : il n'établit pas que personne n'avait desséché de matière congelée avant 1906."
+    },
+    {
+      "heading": "Les étapes du séchage",
+      "refs": [
+        "source-f889cdb10165922d839d1f30",
+        "source-9c897e699dd0a9874c9a2c8a",
+        "source-c75b6ea5d6c83ebe3672eb78"
+      ],
+      "text": "Le procédé comprend trois étapes : la congélation, la dessiccation primaire et la dessiccation secondaire.\n\nLa congélation fige l'eau en cristaux de glace. Pour les aliments, l'Institute of Food Technologists la juge déterminante et recommande qu'elle soit rapide, car de gros cristaux dégradent le produit fini.\n\nPendant la dessiccation primaire, on abaisse fortement la pression et on apporte de la chaleur. La basse pression accélère la sublimation, ce qui en fait un moyen de séchage utilisable en pratique. La chaleur, elle, ne doit pas faire fondre la glace : elle fournit l'énergie nécessaire à sa sublimation. Une revue consacrée aux fruits et légumes, publiée en 2023 dans Foods, estime que cette étape retire environ 90 à 95 % de l'eau et qu'elle dure typiquement jusqu'à 8 ou 9 heures. L'Institute of Food Technologists donne une fourchette plus large, de plusieurs heures à deux jours.\n\nLa dessiccation secondaire enlève l'eau qui n'avait pas gelé et qui reste retenue dans la matière. On élève pour cela la température au-dessus de celle de l'étape précédente. Ce départ de l'eau retenue s'appelle la désorption. D'après la même société savante, un aliment lyophilisé contient généralement entre 1 et 4 % d'humidité à la fin."
+    },
+    {
+      "heading": "L'appareil",
+      "refs": [
+        "source-f889cdb10165922d839d1f30"
+      ],
+      "text": "Un lyophilisateur réunit une enceinte où l'on place le produit, un système de réfrigération, une pompe à vide, un condenseur et des commandes qui surveillent en général la température et la pression. Le condenseur est une surface très froide : la vapeur sortie du produit s'y redépose en glace.\n\nDans certains appareils, des flacons sont raccordés à un collecteur. Dans d'autres, le produit repose sur des plateaux ou des étagères, qui peuvent servir à le congeler puis à lui transmettre de la chaleur. Le condenseur se trouve dans l'enceinte même ou dans une chambre voisine."
+    },
+    {
+      "heading": "Le risque d'effondrement",
+      "refs": [
+        "source-0b86fbeb537a69280bb6a98e",
+        "source-9c897e699dd0a9874c9a2c8a",
+        "source-218770e62b0aeb2ea1861615"
+      ],
+      "text": "La structure poreuse laissée par la glace ne se maintient que si le produit reste assez froid pendant le séchage. Au-dessus d'une certaine température, dite température d'effondrement, la matière perd sa structure et s'affaisse. Pour les fruits et légumes, la revue publiée en 2023 dans Foods décrit un phénomène voisin, lié au point eutectique, c'est-à-dire à la température à laquelle un mélange cristallisé fond. Si la zone où la glace se sublime dépasse ce point, les parois des pores se ramollissent, les canaux se ferment et le produit risque de fondre.\n\nLa température d'effondrement dépend de la composition. Il n'existe donc pas de réglage valable pour tous les produits. Une revue publiée en 2024 dans Antibody Therapeutics, consacrée aux médicaments à base de protéines, indique que le produit doit généralement être maintenu 2 à 3 °C au-dessous de sa température d'effondrement. Elle souligne aussi l'intérêt de s'en approcher : une hausse de 1 °C de la température du produit peut réduire de 13 % la durée de la dessiccation primaire. Le réglage est donc un compromis entre la rapidité et la tenue du produit.\n\nPasser trop tôt à la dessiccation secondaire est une autre cause d'échec. S'il reste de la glace, elle peut fondre. Le produit risque alors de s'effondrer ou de rester trop humide, ce qui favorise sa dégradation chimique."
+    },
+    {
+      "heading": "Usages alimentaires",
+      "refs": [
+        "source-f889cdb10165922d839d1f30",
+        "source-218770e62b0aeb2ea1861615",
+        "source-325c5b71cb3ab64442697e86"
+      ],
+      "text": "On lyophilise couramment du café, des fruits, des jus, des légumes, des herbes, des produits de la mer, des œufs et des produits laitiers, mais aussi des plats composés comme les soupes. Ces aliments légers conviennent à la randonnée, aux rations militaires et aux voyages spatiaux. On les retrouve également dans des céréales du matin, des confiseries et des boissons instantanées.\n\nLeur principal atout est la qualité. Comme l'eau reste solide et que la température est basse, le produit rétrécit peu, et ses arômes et ses nutriments sont mieux préservés que par d'autres séchages. Sa porosité facilite la réhydratation. Une étude sur la goyave, rapportée par une revue publiée en 2020 dans Foods, a mesuré 63 % de vitamine C conservée après lyophilisation, contre 25 % avec un séchoir à pompe à chaleur. Ces valeurs concernent un seul fruit et des réglages précis. La revue rappelle que certaines pertes de vitamines existent aussi avec la lyophilisation.\n\nTous les aliments ne s'y prêtent pas. Selon un guide de l'université d'État de l'Utah, les produits très gras posent problème parce que la graisse ne gèle pas comme l'eau. Les produits très sucrés retiennent l'eau et sèchent plus lentement. Les croûtes et les enveloppes denses, comme celles des saucisses, peuvent emprisonner l'humidité."
+    },
+    {
+      "heading": "Usages pharmaceutiques",
+      "refs": [
+        "source-218770e62b0aeb2ea1861615",
+        "source-0b86fbeb537a69280bb6a98e"
+      ],
+      "text": "La revue publiée en 2020 dans Foods présente la lyophilisation comme une pratique courante pour la pénicilline, les hormones, le plasma sanguin et les préparations vitaminées. Elle sert aussi à fabriquer des médicaments à base de protéines, tels que des anticorps. Le liquide est souvent séché directement dans un flacon de verre. Il y laisse une masse poreuse que les spécialistes appellent un gâteau, puis on le reconstitue, c'est-à-dire qu'on remet le produit en solution avant l'administration.\n\nLe froid ne garantit pas à lui seul la stabilité d'une protéine. La revue publiée en 2024 dans Antibody Therapeutics rappelle que la congélation et la perte d'eau peuvent altérer sa structure, tout comme le contact avec l'air ou la glace. La composition du mélange compte donc autant que la conduite du séchage. Les fabricants y associent la protéine à des excipients, des substances sans rôle thérapeutique propre, dont certaines servent à la stabiliser. Ils examinent ensuite l'humidité restante, l'aspect du gâteau, les particules et le temps de reconstitution."
+    },
+    {
+      "heading": "Microbes et conservation",
+      "refs": [
+        "source-325c5b71cb3ab64442697e86",
+        "source-f889cdb10165922d839d1f30"
+      ],
+      "text": "La lyophilisation bloque la multiplication des microbes en les privant d'eau, mais elle ne les élimine pas. Le guide de l'université d'État de l'Utah explique que des bactéries peuvent survivre au séchage et redevenir actives quand l'aliment est réhydraté ou prend l'humidité. Un aliment contaminé avant le traitement peut donc le rester après. La sécurité dépend aussi de la matière première, de la propreté du matériel et de l'emballage.\n\nLa durée de conservation varie avec l'emballage. Pour des aliments scellés sous azote, un gaz qui prend la place de l'air dans l'emballage, l'Institute of Food Technologists indique de 6 mois à 3 ans en sachets plastiques et 25 ans ou plus en boîtes de conserve. Le guide de l'Utah est plus réservé : 10 à 15 ans, parfois jusqu'à 25, dans un emballage étanche à l'air et à l'humidité, muni d'absorbeurs d'oxygène, qui captent l'oxygène resté à l'intérieur, et conservé au frais, au sec et à l'abri de la lumière. Une boîte ou un sachet simplement refermés ne répondent pas à ces conditions. Ces ordres de grandeur portent sur des aliments, et non sur des médicaments. Ils ne signifient pas que la valeur nutritive reste intacte : selon ce guide, la vitamine C peut nettement diminuer en 1 à 3 ans."
+    },
+    {
+      "heading": "Coût, énergie et recherches",
+      "refs": [
+        "source-218770e62b0aeb2ea1861615",
+        "source-f889cdb10165922d839d1f30",
+        "source-9c897e699dd0a9874c9a2c8a"
+      ],
+      "text": "Le coût est le principal frein. Il faut à la fois refroidir, chauffer, maintenir le vide et recondenser la vapeur, pendant longtemps et le plus souvent lot par lot. Les estimations de la dépense d'énergie divergent. La revue publiée en 2020 dans Foods l'évalue à quatre à dix fois celle d'un séchage classique à l'air chaud. L'Institute of Food Technologists parle de près du double. Ces écarts interdisent de retenir un rapport unique. La technique est donc surtout réservée aux produits de valeur élevée.\n\nPlusieurs recherches visent à raccourcir le séchage. La revue publiée en 2023 dans Foods décrit l'emploi de micro-ondes, qui chauffent le produit dans sa masse, et celui d'ultrasons. Elle présente aussi une lyophilisation à pression atmosphérique, qui se passe de vide. Dans un essai sur des champignons qu'elle rapporte, cette variante consommait le moins d'énergie, mais demandait le plus de temps. Les gains observés sur un aliment ne valent donc pas forcément pour un autre, ni pour un médicament."
+    }
+  ],
+  "slug": "article-bfb2d79ed137689218667ee0",
+  "sources": [
+    {
+      "edition": "web-de66a02d0c1745d6 · 2026-12-28 · 37e5c264b907ca130515e60e3e8ec7054f3a77dd809cad8e3229aab89fc30568",
+      "id": "source-f889cdb10165922d839d1f30",
+      "locator": "https://www.ift.org/food-technology-magazine/freeze-drying-fundamentals",
+      "policy": {
+        "attribution": "Freeze-Drying Fundamentals · web-de66a02d0c1745d6 · 2026-12-28 · 37e5c264b907ca130515e60e3e8ec7054f3a77dd809cad8e3229aab89fc30568",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Freeze-Drying Fundamentals · web-de66a02d0c1745d6 · 2026-12-28 · 37e5c264b907ca130515e60e3e8ec7054f3a77dd809cad8e3229aab89fc30568",
+      "url": ""
+    },
+    {
+      "edition": "PMC7022747 · 2026-12-28 · c8dd7b5ea0421ec7c14ebd6c0ce56cbcc97fa81d4cb493076a984ce9e0cfc5f8",
+      "id": "source-218770e62b0aeb2ea1861615",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7022747.1/PMC7022747.1.xml",
+      "policy": {
+        "attribution": "Freeze-Drying of Plant-Based Foods · PMC7022747 · 2026-12-28 · c8dd7b5ea0421ec7c14ebd6c0ce56cbcc97fa81d4cb493076a984ce9e0cfc5f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Freeze-Drying of Plant-Based Foods · PMC7022747 · 2026-12-28 · c8dd7b5ea0421ec7c14ebd6c0ce56cbcc97fa81d4cb493076a984ce9e0cfc5f8",
+      "url": ""
+    },
+    {
+      "edition": "PMC11744310 · 2026-12-28 · e920442c07785ad400f894ed5765a9dfa0672553adbab38665f4cfd684c9e64a",
+      "id": "source-0b86fbeb537a69280bb6a98e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11744310.1/PMC11744310.1.xml",
+      "policy": {
+        "attribution": "Practical advice in the development of a lyophilized protein drug product · PMC11744310 · 2026-12-28 · e920442c07785ad400f894ed5765a9dfa0672553adbab38665f4cfd684c9e64a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Practical advice in the development of a lyophilized protein drug product · PMC11744310 · 2026-12-28 · e920442c07785ad400f894ed5765a9dfa0672553adbab38665f4cfd684c9e64a",
+      "url": ""
+    },
+    {
+      "edition": "web-a5ce500c5aaa2b76 · 2026-12-28 · 644b4f3483be1229e3863751358278ee67f08718e4dbbd645ff916b48db4557f",
+      "id": "source-325c5b71cb3ab64442697e86",
+      "locator": "https://extension.usu.edu/foodsafety/articles/can-i-freeze-dry-that-a-practical-guide-to-safe-and-effective-freeze-drying",
+      "policy": {
+        "attribution": "Can I Freeze-Dry That? A Practical Guide to Safe and Effective Freeze-Drying | USU · web-a5ce500c5aaa2b76 · 2026-12-28 · 644b4f3483be1229e3863751358278ee67f08718e4dbbd645ff916b48db4557f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Can I Freeze-Dry That? A Practical Guide to Safe and Effective Freeze-Drying | USU · web-a5ce500c5aaa2b76 · 2026-12-28 · 644b4f3483be1229e3863751358278ee67f08718e4dbbd645ff916b48db4557f",
+      "url": ""
+    },
+    {
+      "edition": "web-62349837373f0493 · 2026-12-28 · 563e2f5eb6156491d2cbd90d347250830ca8a3786141a8f6cd4904d6c634ad84",
+      "id": "source-53da574545c37e931bae5f08",
+      "locator": "https://www.college-de-france.fr/en/chair/arsene-arsonval-medicine-statutory-chair/biography",
+      "policy": {
+        "attribution": "Biography and publications | Arsène d’Arsonval - Medicine | Collège de France · web-62349837373f0493 · 2026-12-28 · 563e2f5eb6156491d2cbd90d347250830ca8a3786141a8f6cd4904d6c634ad84",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Biography and publications | Arsène d’Arsonval - Medicine | Collège de France · web-62349837373f0493 · 2026-12-28 · 563e2f5eb6156491d2cbd90d347250830ca8a3786141a8f6cd4904d6c634ad84",
+      "url": ""
+    },
+    {
+      "edition": "PMC10705994 · 2026-12-28 · bbd79f758b9db328dd53dbe0f9b5d10a1583ebf2f7b1540773b1460beb5a8585",
+      "id": "source-9c897e699dd0a9874c9a2c8a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10705994.1/PMC10705994.1.xml",
+      "policy": {
+        "attribution": "Novel Efficient Physical Technologies for Enhancing Freeze Drying of Fruits and Vegetables: A Review · PMC10705994 · 2026-12-28 · bbd79f758b9db328dd53dbe0f9b5d10a1583ebf2f7b1540773b1460beb5a8585",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Novel Efficient Physical Technologies for Enhancing Freeze Drying of Fruits and Vegetables: A Review · PMC10705994 · 2026-12-28 · bbd79f758b9db328dd53dbe0f9b5d10a1583ebf2f7b1540773b1460beb5a8585",
+      "url": ""
+    },
+    {
+      "edition": "web-84a45c282edee1c4 · 2026-12-28 · 6aa8b72cc224a8dc95cb6727b4ec0cf2a0b9dfb246818aa6178ba7b05d991537",
+      "id": "source-c75b6ea5d6c83ebe3672eb78",
+      "locator": "https://en.wikipedia.org/wiki/Freeze-drying",
+      "policy": {
+        "attribution": "Freeze drying - Wikipedia · web-84a45c282edee1c4 · 2026-12-28 · 6aa8b72cc224a8dc95cb6727b4ec0cf2a0b9dfb246818aa6178ba7b05d991537",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Freeze drying - Wikipedia · web-84a45c282edee1c4 · 2026-12-28 · 6aa8b72cc224a8dc95cb6727b4ec0cf2a0b9dfb246818aa6178ba7b05d991537",
+      "url": ""
+    }
+  ],
+  "title": "Lyophilisation",
+  "type": "Article"
+}

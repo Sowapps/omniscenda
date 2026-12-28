@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "19ee1718e31c2f172e8c70f5f283de8b3e27a899205aa372ddcefeee0f3c1aea": [
+      [
+        670,
+        682,
+        "article-661f2e47b6d26c4215d9f7f9"
+      ],
+      [
+        723,
+        733,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        864,
+        874,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "b3d779ef5140af1d80dfa4052c7f568bfe4a24df58b5b7cb7ff3ad927eda1f5e": [
+      [
+        366,
+        376,
+        "article-8cd8a67304b75b340a59f370"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Lyophilisation",
+    "proper": false,
+    "forms": [
+      "Lyophilisation",
+      "lyophilisations",
+      "cryodessiccation",
+      "séchage à froid"
+    ]
+  }
+}
