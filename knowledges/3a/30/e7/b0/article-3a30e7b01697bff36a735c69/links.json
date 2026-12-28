@@ -30,7 +30,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "bd36327fe0ec6600360bb020f3f1ca0726312b33650484f1d337dd14dba64d3b": [
+      [
+        931,
+        934,
+        "article-67aaab8d82524b0c04d5b427"
+      ]
+    ]
+  },
   "names": {
     "title": "UTF-8",
     "proper": true,
