@@ -1,0 +1,152 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-1af94e9ccdc70f4c25a20bd2",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'humus est la matière organique sombre du sol, issue de la décomposition des végétaux et des animaux. Il intéresse la pédologie, la science des sols, comme l'agronomie. En forêt, le mot désigne aussi les couches superficielles riches en cette matière. La matière organique aide le sol à retenir l'eau et les éléments nutritifs, lui donne une structure aérée et limite l'érosion. Elle renferme aussi du carbone, qui peut rejoindre l'atmosphère quand elle se décompose. La manière dont l'humus se forme est discutée : en 2015, deux chercheurs ont contesté l'idée classique selon laquelle les débris végétaux se recombineraient dans le sol en grandes molécules particulières, dites humiques.",
+  "leadRefs": [
+    "source-e4da1603b860d13b2303f51d",
+    "source-927316ffddbe7d1d60b25231",
+    "source-5cdc58b21173b43f7695c5c3"
+  ],
+  "policy": {
+    "attribution": "Humus",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un mot, plusieurs usages",
+      "refs": [
+        "source-5cdc58b21173b43f7695c5c3",
+        "source-e4da1603b860d13b2303f51d"
+      ],
+      "text": "Le mot humus n'a pas exactement le même sens selon les travaux. Au sens général, il s'agit de la matière organique décomposée du sol. Les forestiers l'emploient aussi pour une couche entière : une étude suédoise publiée en 2017 dans Scientific Reports appelle ainsi « couche d'humus » l'horizon organique aéré qui recouvre le sol minéral des forêts boréales, celles des hautes latitudes nordiques. Un horizon est une couche du sol, à peu près parallèle à la surface.\n\nLes agronomes, eux, parlent souvent de matière organique du sol. Ils peuvent la suivre au moyen du carbone organique, exprimé en pourcentage du sol. C'est le cas d'une méta-analyse, c'est-à-dire une synthèse statistique de résultats déjà publiés, parue dans la revue scientifique SOIL. Ces grandeurs sont voisines, mais elles ne sont pas interchangeables : un pourcentage de carbone n'est pas un pourcentage d'humus, et la matière organique totale peut comprendre des débris encore peu transformés."
+    },
+    {
+      "heading": "Entre apports et décomposition",
+      "refs": [
+        "source-5cdc58b21173b43f7695c5c3",
+        "source-e4da1603b860d13b2303f51d"
+      ],
+      "text": "La quantité d'humus dépend d'un équilibre. D'un côté, les feuilles mortes, les racines et d'autres restes apportent de la matière fraîche. De l'autre, les organismes du sol la décomposent. Une partie finit minéralisée, c'est-à-dire transformée en composés simples, dont des éléments nutritifs que les plantes peuvent absorber.\n\nL'étude suédoise de 2017 rappelle que, selon un nombre croissant d'indices, une décomposition freinée compte davantage pour le stockage durable du carbone dans le sol qu'une forte production végétale. À partir de 2 378 relevés d'inventaire forestier, elle a cherché ce qui expliquait le mieux le carbone de la couche d'humus. Le meilleur indicateur était le manganèse échangeable, la part de ce métal facilement mobilisable dans le sol : plus il était abondant, moins l'humus stockait de carbone. Il ne rendait toutefois compte que d'environ un quart des écarts entre parcelles (R² = 0,26).\n\nLes auteurs avancent une explication : certains champignons utilisent le manganèse grâce à des enzymes, les manganèse-peroxydases, qui permettent d'attaquer les composés résistants. Ils précisent que le sens de la relation reste à établir, car des champignons très actifs pourraient eux-mêmes modifier la disponibilité du métal. Ce résultat porte sur les couches d'humus de forêts boréales de Suède et ne s'étend pas au sol minéral situé dessous.\n\nD'autres mécanismes jouent dans les sols minéraux. La matière organique peut s'y fixer à la surface des particules. Selon la méta-analyse de la revue SOIL, les sols sableux offrent moins de surface que les sols argileux et la stabilisent donc moins bien."
+    },
+    {
+      "heading": "Mor et mull, deux humus forestiers",
+      "refs": [
+        "source-5cdc58b21173b43f7695c5c3",
+        "source-c3b0e5c1298cddfd6ed66ccc"
+      ],
+      "text": "Les spécialistes distinguent plusieurs types d'humus forestiers. Le mor est moins décomposé et s'accumule en couche organique. Dans le mull, la matière organique se trouve dans l'horizon A, la partie supérieure du sol minéral, et l'activité biologique est plus forte.\n\nDans les forêts boréales de conifères, l'étude suédoise de 2017 indique que les couches de mor contiennent environ un tiers du carbone souterrain. Leur renouvellement moyen y prend de 30 à 40 ans. Ces forêts ont des sols acides et pauvres en azote disponible. L'azote retenu dans l'humus y manque aux plantes, ce qui limite leur croissance : une épaisse couche d'humus n'est donc pas toujours le signe d'un sol fertile.\n\nUne étude polonaise publiée en 2018 dans Water, Air, and Soil Pollution a comparé dix parcelles de chaque type. Le mor contenait en moyenne 35,98 % de carbone, contre 8,11 % pour le mull. L'activité de la déshydrogénase, une enzyme qui reflète celle des microbes, était environ cinq fois plus élevée dans le mull. Ces moyennes ne valent pas pour toutes les forêts : les parcelles, situées dans le sud de la Pologne près d'installations industrielles, étaient fortement polluées par des métaux et des hydrocarbures. Les teneurs en polluants étaient les plus élevées dans le mor.\n\nLe mor et le mull ne forment pas une classification complète, et ces deux études ne permettent pas de décrire les autres formes ni le rôle qu'y jouent les vers de terre."
+    },
+    {
+      "heading": "La controverse des substances humiques",
+      "refs": [
+        "source-927316ffddbe7d1d60b25231"
+      ],
+      "text": "Selon l'explication classique, les débris végétaux sont d'abord dégradés, puis leurs fragments se recombinent en grandes molécules complexes, les substances humiques. Cette transformation est appelée humification.\n\nEn novembre 2015, Johannes Lehmann, de l'université Cornell, et Markus Kleber, de l'université d'État de l'Oregon, ont contesté ce schéma dans la revue Nature. D'après la présentation qu'en a donnée l'université Cornell, Lehmann juge ce modèle erroné et affirme que les outils d'analyse modernes n'ont pas confirmé la formation de ces grandes molécules dans le sol. Les deux chercheurs proposent de nouvelles conceptions, dont un « modèle du continuum », qui tiennent compte du travail des microbes.\n\nL'enjeu est aussi pratique. Lehmann estime qu'un modèle juste est nécessaire pour prévoir ce que deviendra le carbone du sol dans 50 ou 100 ans, sous un climat plus chaud. Il s'agit ici de la position de ces auteurs, et non d'un consensus établi. Le titre même de leur article présente la nature de la matière organique du sol comme un sujet de controverse.\n\nL'histoire plus ancienne des idées sur l'humus, en particulier la place qu'on lui a prêtée dans la nutrition des plantes avant l'essor des engrais minéraux, ne peut pas être établie à partir de ces seuls éléments."
+    },
+    {
+      "heading": "Fertilité des sols cultivés",
+      "refs": [
+        "source-e4da1603b860d13b2303f51d"
+      ],
+      "text": "La matière organique agit sur plusieurs propriétés du sol à la fois. Elle aide à retenir l'eau et les éléments nutritifs, favorise une structure qui laisse circuler l'air et s'écouler l'excès d'eau, et réduit la perte de terre par érosion. Une partie de ses bienfaits suppose pourtant qu'elle se décompose : elle libère des éléments nutritifs en se minéralisant. Des apports organiques fréquents peuvent donc être nécessaires pour en maintenir la teneur, surtout dans les sols sableux.\n\nLa méta-analyse de la revue SOIL a examiné le lien avec les rendements du maïs et du blé dans le monde. En moyenne, ceux-ci sont plus élevés quand le sol contient plus de carbone organique, mais le gain plafonne vers 2 %. Selon les auteurs, environ deux tiers des terres cultivées en maïs et en blé se trouvaient sous ce seuil.\n\nIls ont estimé qu'un relèvement de ces teneurs jusqu'à des cibles régionales pourrait accroître les rendements de 10 ± 11 % pour le maïs et de 23 ± 37 % pour le blé. Le second nombre mesure la dispersion : elle dépasse la moyenne, si bien que le gain possible est très inégal. Il s'agit, selon eux, du meilleur cas possible. Ils ajoutent que des expériences restent nécessaires pour séparer les causes des effets, car de meilleures récoltes peuvent aussi restituer davantage de résidus au sol.\n\nL'humus ne remplace pas simplement les engrais. Dans cette analyse, l'azote apporté avait plus d'effet là où le sol était plus riche en carbone, et les auteurs jugent l'association des deux leviers particulièrement importante dans les sols dégradés."
+    },
+    {
+      "heading": "Réserve de carbone et effets de l'agriculture",
+      "refs": [
+        "source-927316ffddbe7d1d60b25231",
+        "source-107c6ad861f8004892ad1f5c"
+      ],
+      "text": "La matière organique des sols contient, selon Johannes Lehmann en 2015, plus de carbone que la végétation et l'atmosphère réunies. De faibles variations de cette réserve peuvent donc peser sur le climat.\n\nL'agriculture l'a entamée. Une étude parue en 2017 dans les Proceedings of the National Academy of Sciences, présentée par le site spécialisé Carbon Brief, évalue la perte à 133 milliards de tonnes de carbone depuis les débuts de l'agriculture. Ce chiffre n'est pas une mesure directe. Les chercheurs ont construit un modèle reliant le carbone des sols au climat, au relief, à la géologie et à l'usage des terres, puis ils y ont remplacé l'usage actuel par des reconstitutions du passé, jusqu'à un monde sans empreinte humaine placé en 10 000 avant notre ère.\n\nUne bonne part de la perte serait antérieure à la révolution industrielle, et elle se répartit inégalement entre les régions. Tout ce carbone n'a pas gagné l'atmosphère : une part a été déplacée par l'érosion, sans qu'on sache exactement laquelle.\n\nRestaurer une partie de ces stocks est envisagé comme un moyen d'atténuer le changement climatique. Le même article de Carbon Brief précise toutefois que les 133 milliards de tonnes représentent sans doute un maximum, qui supposerait de renoncer à l'agriculture et de rétablir complètement les écosystèmes naturels. Le potentiel réel serait bien plus faible, puisqu'il faut nourrir la population."
+    }
+  ],
+  "slug": "article-1af94e9ccdc70f4c25a20bd2",
+  "sources": [
+    {
+      "edition": "web-e3305b3ba3731a18 · 2026-12-28 · 50e33a876580cceb8dea5ad6f54c610cdf01be04e4c017c1d1714d4f94de35c0",
+      "id": "source-e4da1603b860d13b2303f51d",
+      "locator": "https://soil.copernicus.org/articles/5/15/2019/",
+      "policy": {
+        "attribution": "SOIL - Global meta-analysis of the relationship between soil organic matter and crop yields · web-e3305b3ba3731a18 · 2026-12-28 · 50e33a876580cceb8dea5ad6f54c610cdf01be04e4c017c1d1714d4f94de35c0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SOIL - Global meta-analysis of the relationship between soil organic matter and crop yields · web-e3305b3ba3731a18 · 2026-12-28 · 50e33a876580cceb8dea5ad6f54c610cdf01be04e4c017c1d1714d4f94de35c0",
+      "url": ""
+    },
+    {
+      "edition": "web-7752070d101c14cf · 2026-12-28 · cbbd75608234321d32758108739ba4700850e0677e5ae40a04cb0bfa39f5621f",
+      "id": "source-927316ffddbe7d1d60b25231",
+      "locator": "https://news.cornell.edu/stories/2015/11/scientists-urge-new-soil-carbon-model-climate-change-era",
+      "policy": {
+        "attribution": "Scientists urge new soil-carbon model for climate change era | Cornell Chronicle · web-7752070d101c14cf · 2026-12-28 · cbbd75608234321d32758108739ba4700850e0677e5ae40a04cb0bfa39f5621f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Scientists urge new soil-carbon model for climate change era | Cornell Chronicle · web-7752070d101c14cf · 2026-12-28 · cbbd75608234321d32758108739ba4700850e0677e5ae40a04cb0bfa39f5621f",
+      "url": ""
+    },
+    {
+      "edition": "PMC5686207 · 2026-12-28 · b674cf62e5cda0839f475510d43a5156af2cafd857311bf0150dca24faad525d",
+      "id": "source-5cdc58b21173b43f7695c5c3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5686207.1/PMC5686207.1.xml",
+      "policy": {
+        "attribution": "Manganese availability is negatively associated with carbon storage in northern coniferous forest humus layers · PMC5686207 · 2026-12-28 · b674cf62e5cda0839f475510d43a5156af2cafd857311bf0150dca24faad525d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Manganese availability is negatively associated with carbon storage in northern coniferous forest humus layers · PMC5686207 · 2026-12-28 · b674cf62e5cda0839f475510d43a5156af2cafd857311bf0150dca24faad525d",
+      "url": ""
+    },
+    {
+      "edition": "PMC5994215 · 2026-12-28 · 8a015f00bfa27d07434e7e29878e0a9f44f54c1e1929bd579f85284476cf1b11",
+      "id": "source-c3b0e5c1298cddfd6ed66ccc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5994215.1/PMC5994215.1.xml",
+      "policy": {
+        "attribution": "Polycyclic Aromatic Hydrocarbons Content in Contaminated Forest Soils with Different Humus Types · PMC5994215 · 2026-12-28 · 8a015f00bfa27d07434e7e29878e0a9f44f54c1e1929bd579f85284476cf1b11",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Polycyclic Aromatic Hydrocarbons Content in Contaminated Forest Soils with Different Humus Types · PMC5994215 · 2026-12-28 · 8a015f00bfa27d07434e7e29878e0a9f44f54c1e1929bd579f85284476cf1b11",
+      "url": ""
+    },
+    {
+      "edition": "web-0d49f022051c31aa · 2026-12-28 · b9ae2702cfa66d54d44d3bd65c2f1f30b44fe4243f96459c87de63b35e523b19",
+      "id": "source-107c6ad861f8004892ad1f5c",
+      "locator": "https://www.carbonbrief.org/worlds-soils-have-lost-133bn-tonnes-of-carbon-since-the-dawn-of-agriculture",
+      "policy": {
+        "attribution": "World’s soils have lost 133bn tonnes of carbon since the dawn of agriculture - Carbon Brief · web-0d49f022051c31aa · 2026-12-28 · b9ae2702cfa66d54d44d3bd65c2f1f30b44fe4243f96459c87de63b35e523b19",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "World’s soils have lost 133bn tonnes of carbon since the dawn of agriculture - Carbon Brief · web-0d49f022051c31aa · 2026-12-28 · b9ae2702cfa66d54d44d3bd65c2f1f30b44fe4243f96459c87de63b35e523b19",
+      "url": ""
+    }
+  ],
+  "title": "Humus",
+  "type": "Article"
+}
