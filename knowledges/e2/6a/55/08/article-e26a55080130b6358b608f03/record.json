@@ -1,0 +1,173 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-e26a55080130b6358b608f03",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La peau humaine est l'organe qui enveloppe le corps et forme sa première ligne de défense face au milieu extérieur. Elle comprend trois couches principales : l'épiderme en surface, le derme au milieu et l'hypoderme en profondeur. Une revue scientifique publiée en 2026 dans Frontiers in Bioengineering and Biotechnology la présente comme le plus grand organe du corps humain. Elle lui attribue une surface d'environ 1,5 à 2 mètres carrés et près de 15 % du poids corporel. La peau est aussi un organe actif : elle participe à la régulation de la température, à la perception de l'environnement, à l'immunité et à la production de vitamine D.",
+  "leadRefs": [
+    "source-ac3f3ed0f3dbce3dee7c4d10"
+  ],
+  "policy": {
+    "attribution": "Peau humaine",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "L'épiderme, une surface en renouvellement",
+      "refs": [
+        "source-ac3f3ed0f3dbce3dee7c4d10",
+        "source-c69398c6353930147441cc6d"
+      ],
+      "text": "L'épiderme est un épithélium, c'est-à-dire un tissu de revêtement fait de cellules serrées, disposées ici en plusieurs strates. Il ne contient pas de vaisseaux sanguins : ses nutriments lui parviennent par diffusion depuis le derme. Son épaisseur change selon la région du corps. Il est plus mince sur les paupières, plus épais sur la paume des mains et la plante des pieds.\n\nSelon la revue de 2026, les kératinocytes représentent près de 95 % de ses cellules. Ils se renouvellent en permanence. Ils naissent dans la couche la plus profonde, dite basale, puis montent vers la surface en se transformant peu à peu. Ils traversent ainsi la couche épineuse et la couche granuleuse, avant d'atteindre la couche cornée, qui forme la barrière la plus externe.\n\nL'épiderme abrite aussi trois autres types de cellules. Les mélanocytes, situés dans la couche basale, produisent la mélanine. Ce pigment donne à la peau sa teinte brune ou hâlée et contribue à protéger les couches profondes des effets nocifs du soleil. Les cellules de Langerhans, présentes dans la couche épineuse, participent à l'immunité : elles se fixent aux antigènes, des éléments que le système immunitaire peut reconnaître comme étrangers, lorsque ceux-ci pénètrent dans une peau abîmée, et elles alertent ce système. Les cellules de Merkel, logées dans la couche basale, sont des cellules tactiles, c'est-à-dire liées au toucher."
+    },
+    {
+      "heading": "Le derme et l'hypoderme, les couches profondes",
+      "refs": [
+        "source-ac3f3ed0f3dbce3dee7c4d10"
+      ],
+      "text": "Une zone de jonction, la membrane basale, relie l'épiderme au derme. Le derme se divise en deux parties, dites papillaire et réticulaire. Il renferme des vaisseaux sanguins, dont dépend la nutrition de l'épiderme, ainsi que des annexes cutanées, c'est-à-dire des structures logées dans la peau, comme les follicules pileux d'où sortent les poils.\n\nEntre les cellules de la peau s'étend la matrice extracellulaire, un réseau qui contient notamment du collagène. Ce n'est pas un simple échafaudage. Elle met en réserve des molécules de signalisation et influence l'activité des cellules voisines, dont les fibroblastes et les cellules immunitaires. La revue de 2026 souligne que sa composition et son organisation varient d'un endroit à l'autre de la peau.\n\nL'hypoderme est la couche sous-cutanée. Il contient des adipocytes, des cellules qui stockent la graisse. Il amortit les chocs, isole le corps et contribue à son métabolisme. Ces éléments décrivent l'organisation générale des couches profondes, sans permettre de préciser leur épaisseur selon les régions du corps."
+    },
+    {
+      "heading": "Une barrière aux fonctions multiples",
+      "refs": [
+        "source-ac3f3ed0f3dbce3dee7c4d10",
+        "source-355b148457fb98c941bb78f5",
+        "source-c69398c6353930147441cc6d",
+        "source-923fd3e4e5fdb05ea32cc9fd"
+      ],
+      "text": "Ensemble, les trois couches protègent le corps des agressions mécaniques et empêchent une perte d'eau excessive. La peau intervient aussi dans la régulation de la température, la perception des stimulations extérieures, la défense immunitaire et la signalisation hormonale.\n\nLa régulation de la température repose en partie sur les vaisseaux sanguins du derme. En se dilatant ou en se resserrant, ils règlent la quantité de sang qui traverse la peau. La chaleur du corps est ainsi évacuée quand la peau est chaude, ou conservée quand elle est froide. Pour le toucher, l'épiderme contient des nerfs sensitifs et des cellules tactiles, les cellules de Merkel. La transpiration et le mécanisme détaillé du toucher ne sont pas décrits ici.\n\nLa peau produit de la vitamine D lorsqu'elle est exposée au rayonnement ultraviolet. Ce même rayonnement peut y dégrader le folate, une autre vitamine. Une revue publiée en 2018 dans Nutrients rappelle qu'une exposition prolongée pourrait également dégrader la vitamine D. Les ultraviolets figurent en outre, avec la chaleur et les microbes, parmi les agressions contre lesquelles la peau se défend.\n\nLe risque majeur est toutefois le cancer. Selon l'Organisation mondiale de la santé, de petites quantités d'ultraviolets jouent un rôle essentiel dans la production de vitamine D, mais une exposition excessive est nocive, car ce rayonnement est cancérogène pour l'être humain. Il peut provoquer des coups de soleil, des lésions de l'ADN et des cancers de la peau. Parmi eux figure le mélanome, qui se développe à partir des mélanocytes. L'organisation précise que le risque de cancer de la peau est plus élevé chez les personnes à peau claire, mais que celles à peau foncée peuvent aussi en être atteintes."
+    },
+    {
+      "heading": "Les bactéries de la peau et la puberté",
+      "refs": [
+        "source-a517e4f20c8a8f6b08291c9c"
+      ],
+      "text": "Une peau saine héberge une communauté de microbes, appelée microbiote cutané. Une étude publiée en 2012 dans Genome Medicine a comparé, par analyse génétique, les bactéries de 28 personnes en bonne santé, âgées de 2 à 40 ans et recrutées dans la région de Washington. Elle portait sur les narines et sur des zones de peau comme le pli du coude, l'arrière du genou et l'avant-bras.\n\nLes bactéries étaient plus diverses chez les jeunes enfants, avec notamment des streptocoques. Chez les adultes dominaient des bactéries lipophiles, qui ont une affinité pour les corps gras, comme Propionibacterium et Corynebacterium. Les auteurs situent le changement autour de la puberté, période où la production de sébum, la matière grasse de la peau, évolue elle aussi.\n\nCes résultats proviennent d'un petit groupe d'une seule région, avec peu de participants aux stades intermédiaires de la puberté. Ils ne suffisent pas à décrire la peau de toutes les populations. La présence de ces bactéries chez des personnes en bonne santé montre toutefois qu'elle n'est pas, en soi, le signe d'une maladie."
+    },
+    {
+      "heading": "L'origine de la diversité des couleurs",
+      "refs": [
+        "source-355b148457fb98c941bb78f5",
+        "source-c69398c6353930147441cc6d"
+      ],
+      "text": "La teinte brune de la peau vient notamment de la mélanine, le pigment produit par les mélanocytes de l'épiderme. L'exposition au soleil augmente cette production, ce qui provoque le bronzage. À cette variation individuelle s'ajoutent des différences entre populations, liées à leur origine géographique.\n\nLa revue de 2018 parue dans Nutrients décrit une tendance générale : les pigmentations les plus foncées sont apparues dans des régions proches de l'équateur, très exposées aux ultraviolets, et les plus claires dans des régions moins exposées, plus proches des pôles. Selon ses auteurs, une peau foncée a d'abord évolué chez des ancêtres humains vivant en Afrique. Une dépigmentation, c'est-à-dire un éclaircissement de la peau au fil de l'évolution, a ensuite eu lieu lors de migrations hors de ce continent.\n\nL'explication reste discutée. L'hypothèse dite « vitamine D-folate », que cette revue défend comme l'une des principales, voit dans la pigmentation un équilibre : assez de rayonnement pour produire la vitamine D, mais pas au point de dégrader trop de folate. D'autres hypothèses existent. Deux d'entre elles expliquent la peau foncée, l'une par la protection contre les mutations, l'autre par le renforcement de la barrière cutanée. Une troisième relie l'éclaircissement ultérieur à une économie d'énergie.\n\nLes auteurs jugent probable une explication combinant plusieurs de ces idées. Ils soulignent que des pressions exercées pendant des milliers d'années sont difficiles à tester chez les populations actuelles. La couleur de la peau dépend en outre de nombreux gènes."
+    },
+    {
+      "heading": "La réparation après une blessure",
+      "refs": [
+        "source-ac3f3ed0f3dbce3dee7c4d10"
+      ],
+      "text": "Lorsque la peau est blessée, l'organisme déclenche une réparation en quatre phases qui se chevauchent. L'hémostase arrête le saignement. L'inflammation mobilise des cellules immunitaires. La prolifération correspond à la multiplication des cellules qui reconstruisent le tissu. Le remodelage réorganise enfin la matrice : des éléments abîmés sont éliminés et du nouveau collagène est déposé. Kératinocytes, fibroblastes, cellules des vaisseaux et cellules immunitaires doivent agir de façon coordonnée.\n\nLa revue de 2026 distingue deux grandes situations. Les plaies aiguës, comme les incisions chirurgicales, les écorchures et les brûlures superficielles, suivent en général une évolution prévisible vers la guérison. Les plaies chroniques, comme les ulcères du pied liés au diabète, les escarres dues à la pression et les ulcères de jambe d'origine veineuse ou artérielle, ne franchissent pas normalement ces étapes. L'inflammation y persiste et les nouveaux vaisseaux se forment mal. Ces plaies sont difficiles à traiter et exposent à des infections, à une amputation, voire à un décès.\n\nUne réparation perturbée peut aussi laisser une cicatrice excessive."
+    },
+    {
+      "heading": "Les maladies de la peau dans le monde",
+      "refs": [
+        "source-30e962e4a8e36952575ffddb"
+      ],
+      "text": "En mars 2023, l'Organisation mondiale de la santé (OMS) estimait que les affections cutanées touchaient 1,8 milliard de personnes à un moment donné. Cet ensemble réunit des maladies d'origine et de gravité très différentes. Dans les régions tropicales et les milieux pauvres en ressources, les infections de la peau en sont la cause la plus fréquente. Elles peuvent être dues à des bactéries, à des virus, à des champignons ou à des parasites.\n\nL'OMS suit en particulier des maladies tropicales négligées qui se manifestent sur la peau, parmi lesquelles la lèpre, la leishmaniose cutanée et la gale, l'une des plus courantes. Dans la plupart des communautés, ce groupe représente environ 10 % des maladies de la peau.\n\nLes conséquences ne sont pas seulement physiques. Faute de diagnostic et de traitement précoces, selon l'OMS, les maladies de la peau peuvent entraîner un handicap durable, une stigmatisation et des troubles de la santé mentale. En 2023, l'organisation signalait aussi le besoin de nouveaux tests de diagnostic pour la plupart de ces maladies négligées."
+    }
+  ],
+  "slug": "article-e26a55080130b6358b608f03",
+  "sources": [
+    {
+      "edition": "PMC13272179 · 2026-12-28 · bd87824f072a7a0f19eb0eca2ff78da3ff0089a3109e529783b12b0e0cdb5b15",
+      "id": "source-ac3f3ed0f3dbce3dee7c4d10",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13272179.1/PMC13272179.1.xml",
+      "policy": {
+        "attribution": "Deciphering skin architecture, wound pathophysiology and molecular mechanisms of healing: insights into immune response and therapeutic strategies · PMC13272179 · 2026-12-28 · bd87824f072a7a0f19eb0eca2ff78da3ff0089a3109e529783b12b0e0cdb5b15",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Deciphering skin architecture, wound pathophysiology and molecular mechanisms of healing: insights into immune response and therapeutic strategies · PMC13272179 · 2026-12-28 · bd87824f072a7a0f19eb0eca2ff78da3ff0089a3109e529783b12b0e0cdb5b15",
+      "url": ""
+    },
+    {
+      "edition": "web-fc122ffb3c6e5054 · 2026-12-28 · 515819aac81c3dc0da45f1d5b0b4f90ff53028ec197407714e71ccd3892b1207",
+      "id": "source-c69398c6353930147441cc6d",
+      "locator": "https://training.seer.cancer.gov/melanoma/anatomy/layers.html",
+      "policy": {
+        "attribution": "Layers of the Skin | SEER Training · web-fc122ffb3c6e5054 · 2026-12-28 · 515819aac81c3dc0da45f1d5b0b4f90ff53028ec197407714e71ccd3892b1207",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Layers of the Skin | SEER Training · web-fc122ffb3c6e5054 · 2026-12-28 · 515819aac81c3dc0da45f1d5b0b4f90ff53028ec197407714e71ccd3892b1207",
+      "url": ""
+    },
+    {
+      "edition": "PMC5986434 · 2026-12-28 · e294abc1b81134915e85c8296d40e799589fe90235af798b23df19c9bfb04555",
+      "id": "source-355b148457fb98c941bb78f5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5986434.1/PMC5986434.1.xml",
+      "policy": {
+        "attribution": "The Vitamin D–Folate Hypothesis as an Evolutionary Model for Skin Pigmentation: An Update and Integration of Current Ideas · PMC5986434 · 2026-12-28 · e294abc1b81134915e85c8296d40e799589fe90235af798b23df19c9bfb04555",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Vitamin D–Folate Hypothesis as an Evolutionary Model for Skin Pigmentation: An Update and Integration of Current Ideas · PMC5986434 · 2026-12-28 · e294abc1b81134915e85c8296d40e799589fe90235af798b23df19c9bfb04555",
+      "url": ""
+    },
+    {
+      "edition": "web-cab5ddcd21d028d8 · 2026-12-28 · 6af507c91e5b2a1cb8bb0942ee3b20223073cf512aa3597070c0508ee8650d6f",
+      "id": "source-923fd3e4e5fdb05ea32cc9fd",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation",
+      "policy": {
+        "attribution": "Ultraviolet radiation · web-cab5ddcd21d028d8 · 2026-12-28 · 6af507c91e5b2a1cb8bb0942ee3b20223073cf512aa3597070c0508ee8650d6f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ultraviolet radiation · web-cab5ddcd21d028d8 · 2026-12-28 · 6af507c91e5b2a1cb8bb0942ee3b20223073cf512aa3597070c0508ee8650d6f",
+      "url": ""
+    },
+    {
+      "edition": "PMC3580446 · 2026-12-28 · 433e73ea6c8bf006d4e411b9e95c17c31ccad40915feec91aae122be36f0011d",
+      "id": "source-a517e4f20c8a8f6b08291c9c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3580446.1/PMC3580446.1.xml",
+      "policy": {
+        "attribution": "Shifts in human skin and nares microbiota of healthy children and adults · PMC3580446 · 2026-12-28 · 433e73ea6c8bf006d4e411b9e95c17c31ccad40915feec91aae122be36f0011d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Shifts in human skin and nares microbiota of healthy children and adults · PMC3580446 · 2026-12-28 · 433e73ea6c8bf006d4e411b9e95c17c31ccad40915feec91aae122be36f0011d",
+      "url": ""
+    },
+    {
+      "edition": "web-91b227615de942e5 · 2026-12-28 · 88c45f19d3cb84824e75c3e073dca6ef9731eb6986cd3b8e54baca24f8ab5893",
+      "id": "source-30e962e4a8e36952575ffddb",
+      "locator": "https://www.who.int/news/item/31-03-2023-who-first-global-meeting-on-skin-ntds-calls-for-greater-efforts-to-address-their-burden",
+      "policy": {
+        "attribution": "WHO’s first global meeting on skin NTDs calls for greater efforts to address their burden · web-91b227615de942e5 · 2026-12-28 · 88c45f19d3cb84824e75c3e073dca6ef9731eb6986cd3b8e54baca24f8ab5893",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WHO’s first global meeting on skin NTDs calls for greater efforts to address their burden · web-91b227615de942e5 · 2026-12-28 · 88c45f19d3cb84824e75c3e073dca6ef9731eb6986cd3b8e54baca24f8ab5893",
+      "url": ""
+    }
+  ],
+  "title": "Peau humaine",
+  "type": "Article"
+}

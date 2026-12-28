@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "La peau humaine est l'organe du corps humain, étudié en anatomie, qui enveloppe et protège l'organisme, formé de l'épiderme, du derme et de l'hypoderme.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/anatomie",
+  "alias": "peau-humaine",
+  "filename": "article-e26a55080130b6358b608f03.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4a16ba84631969c4a56a3c685b54ff6f5f38e291c64916063b96f96c94b5669c",
+    "layout.json": "bc707cc3778ef95b2877294825bbaf489568be7546c8ebf63b1a64ad2a8ae01e",
+    "links.json": "2782a218378027b808236f7fe47630f6d58b5a4747d31de3bf3bf9b64b63cf64",
+    "record.json": "a8865e8bdf81cb344ed36f5d124c05c8a0162f58c24efdfeb1ed6e8fe467579e"
+  }
+}
