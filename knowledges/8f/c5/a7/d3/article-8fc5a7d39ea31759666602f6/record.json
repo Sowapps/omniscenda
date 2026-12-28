@@ -1,0 +1,158 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8fc5a7d39ea31759666602f6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La carte mère est le circuit imprimé principal d'un ordinateur. Elle accueille ou raccorde le processeur, qui exécute les calculs, la mémoire vive, le stockage et les périphériques, et fait circuler entre eux des signaux électriques. Sa taille et sa disposition varient selon la machine. Pour les ordinateurs de bureau, une norme importante est l'ATX, dont Intel a publié la première version en juillet 1995 et qui permet d'associer plus facilement cartes, boîtiers et alimentations de fabricants différents. La carte mère détermine aussi quels processeurs l'ordinateur peut recevoir et combien d'éléments on peut lui ajouter.",
+  "leadRefs": [
+    "source-427a2dfec2b96a89b825afb1",
+    "source-deb91e9587178e12192dd17d"
+  ],
+  "policy": {
+    "attribution": "Carte mère",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le support du processeur et de la mémoire",
+      "refs": [
+        "source-427a2dfec2b96a89b825afb1",
+        "source-deb91e9587178e12192dd17d"
+      ],
+      "text": "Sur une carte de PC de bureau destinée à l'assemblage, l'élément le plus visible est le socket, c'est-à-dire le support dans lequel se loge le processeur. Chaque socket est conçu pour un ensemble précis de processeurs. Selon le guide du site How-To Geek, un processeur AMD ne peut pas entrer dans une carte prévue pour Intel, et inversement. La marque ne suffit pourtant pas à garantir la compatibilité : le type de socket peut changer d'une génération à l'autre, alors qu'une même carte peut parfois accepter plusieurs générations de processeurs.\n\nLes emplacements de la mémoire vive, où l'ordinateur garde les données en cours d'utilisation, se trouvent juste à côté du processeur. Le même guide en compte généralement deux ou quatre, selon la taille et le prix de la carte. Cette description vaut pour les cartes de bureau courantes. Les ordinateurs portables et certains serveurs montés en armoire utilisent des cartes propres à chaque produit, dont la disposition peut être différente."
+    },
+    {
+      "heading": "Le chipset, les connexions et le démarrage",
+      "refs": [
+        "source-427a2dfec2b96a89b825afb1",
+        "source-463adbcbc0afce5611d95f41"
+      ],
+      "text": "Le chipset est la partie de la carte qui organise une partie des échanges. How-To Geek le compare à un centre de communication qui règle la circulation. Il gère les entrées et les sorties des composants qui ne dialoguent pas directement avec le processeur, comme les ports USB ou les contrôleurs SATA, une interface de raccordement des unités de stockage. Tout ne passe donc pas par lui. Plusieurs chipsets peuvent convenir à une même génération de processeurs : ils servent généralement à distinguer des cartes haut de gamme, économiques et d'entrée de gamme.\n\nDes emplacements appelés PCIe reçoivent les cartes d'extension. On y place surtout une carte graphique, mais aussi une carte son, une carte de réception de la télévision ou une carte Wi-Fi et Bluetooth lorsque la carte mère n'intègre pas ces liaisons sans fil. Des connecteurs SATA, situés vers les bords, relient les disques durs et les SSD de 2,5 pouces (environ 64 mm), des unités de stockage. Le stockage ne passe pas toujours par ces connecteurs : certaines cartes ont aussi un emplacement M.2, dans lequel se loge un SSD de type NVMe. Selon How-To Geek, ces SSD sont beaucoup plus rapides que les disques durs et les SSD de 2,5 pouces, et il vaut mieux disposer d'au moins un emplacement de ce type. Ces indications décrivent les cartes de PC présentées par le guide, et non tous les ordinateurs.\n\nLes cartes mères modernes contiennent aussi un micrologiciel, c'est-à-dire un programme conservé dans une mémoire qui ne s'efface pas quand le courant est coupé. À l'allumage, il teste et prépare le matériel, puis charge le système d'exploitation, par exemple Windows, depuis une unité de stockage ou un autre support de démarrage. Sur les PC, ce micrologiciel est soit un BIOS, comme sur le premier IBM PC, soit un UEFI, son successeur."
+    },
+    {
+      "heading": "L'alimentation électrique des composants",
+      "refs": [
+        "source-427a2dfec2b96a89b825afb1",
+        "source-cd652264b4e0b4c8029cf621"
+      ],
+      "text": "La carte mère de bureau reçoit son courant du bloc d'alimentation du PC, notamment par un connecteur à 24 broches. Elle porte aussi un module régulateur de tension, souvent désigné par le sigle anglais VRM. Ce n'est pas une pièce unique, mais un groupe de composants qui travaillent ensemble. Il abaisse la tension fournie par le bloc d'alimentation pour l'adapter au processeur. Selon le guide de How-To Geek, celui-ci demande environ 1,2 à 1,3 volt. Cette valeur peut être plus haute ou plus basse selon la consommation du processeur et son éventuel surcadencement, qui consiste à le faire fonctionner au-delà de sa fréquence prévue. D'après le même guide, la qualité du module influe sur la durée de vie de la carte et sur sa capacité à supporter le surcadencement.\n\nLes condensateurs électrolytiques à l'aluminium font partie des composants utilisés sur les cartes. Les modèles à faible résistance interne servent généralement à lisser l'alimentation des puces, c'est-à-dire à en réduire les irrégularités. Une défaillance de ces petites pièces peut mettre toute la carte hors service."
+    },
+    {
+      "heading": "L'exemple de l'IBM Personal Computer",
+      "refs": [
+        "source-1ba503d4c6f57acd494b4a2e"
+      ],
+      "text": "L'IBM Personal Computer, modèle 5150, montre comment une carte mère pouvait être configurée à la main. Selon le wiki technique Lo-tech, il a reçu au cours de sa production l'une ou l'autre de deux révisions de sa carte principale, appelée « system board ». La configuration se réglait au moyen de deux blocs de petits interrupteurs, dits DIP.\n\nDans le bloc le plus proche du processeur, les interrupteurs 1 à 5 indiquaient la quantité totale de mémoire installée, y compris celle des cartes d'extension. Les interrupteurs 6 à 8 restaient toujours sur arrêt. Pour déclarer 128 K de mémoire, par exemple, il fallait mettre le deuxième sur arrêt et laisser les quatre autres du groupe de réglage sur marche. La lettre K désigne ici des kilo-octets. Cet exemple concerne un seul modèle : il n'établit ni l'origine de la carte mère ni les pratiques des autres constructeurs."
+    },
+    {
+      "heading": "La normalisation des formats de bureau",
+      "refs": [
+        "source-deb91e9587178e12192dd17d"
+      ],
+      "text": "Le format d'une carte ne se réduit pas à ses dimensions. La norme ATX fixe aussi les points de fixation au boîtier, le panneau des entrées et sorties, la place des emplacements d'extension et les connecteurs d'alimentation. Selon l'article de Wikipédia en anglais sur le sujet, elle visait à améliorer des standards de fait antérieurs, dont l'AT, et a rendu les pièces plus facilement interchangeables. Les formats AT de pleine taille et Baby-AT étaient jugés obsolètes en 1999. Il existait aussi des cartes propres à des marques comme Compaq ou Hewlett Packard, qui n'étaient pas interchangeables avec les cartes et boîtiers communs à plusieurs fabricants.\n\nUne carte ATX de pleine taille mesure 12 pouces (305 mm) sur 9,6 pouces (244 mm) et le format prévoit sept emplacements d'extension. Le microATX, apparu en 1997, est un carré d'au plus 9,6 pouces (244 mm) de côté, avec quatre emplacements. Il entre dans de nombreux boîtiers ATX. D'autres formats réduits existent, dont le FlexATX et le mini-ITX. À l'inverse, l'appellation E-ATX désigne des cartes plus grandes que l'ATX, typiques des machines à deux processeurs ou à nombreux emplacements de mémoire, mais ses dimensions ne sont pas garanties. Le même article présentait l'ATX comme le modèle de carte mère le plus courant en 2012, ce qui ne renseigne pas sur sa part actuelle."
+    },
+    {
+      "heading": "La crise des condensateurs défectueux",
+      "refs": [
+        "source-cd652264b4e0b4c8029cf621"
+      ],
+      "text": "Au cours de l'année 2002, des condensateurs se sont ouverts et sont tombés en panne sur certains PC de bureau. Le magazine IEEE Spectrum a consacré à cette affaire une enquête contemporaine des faits. Un réparateur de l'Utah, aux États-Unis, y raconte que des utilisateurs de cartes ABIT se plaignaient de fuites dès la fin de 2001. Il estimait avoir réparé 1200 cartes. Ce chiffre est celui d'un seul atelier et ne mesure pas l'ampleur totale du problème.\n\nAu moment de l'enquête, ABIT était le seul fabricant de cartes mères à reconnaître le défaut, et IBM le seul grand constructeur de PC à se dire touché. Des réparateurs disaient toutefois avoir vu des cartes endommagées d'autres marques, dont ASUSTek, Gigabyte et Micro-Star.\n\nLe magazine attribuait les ruptures à un électrolyte défectueux, la substance conductrice contenue dans le condensateur. Selon l'éditeur d'une revue spécialisée qu'il citait, le composant produisait de l'hydrogène, éclatait et laissait fuir son contenu sur le circuit. Une source anonyme à Taïwan évoquait une formule volée au Japon et vendue incomplète. Ce récit n'est pas une preuve : l'entreprise taïwanaise accusée d'avoir acheté la formule et vendu l'électrolyte niait les faits, et de grands fabricants de condensateurs de l'île rejetaient aussi les accusations."
+    },
+    {
+      "heading": "Le choix d'une carte pour un PC assemblé",
+      "refs": [
+        "source-427a2dfec2b96a89b825afb1",
+        "source-deb91e9587178e12192dd17d"
+      ],
+      "text": "Pour une personne qui monte son PC, le choix commence par l'usage prévu. How-To Geek conseille de recenser d'abord les fonctions voulues : carte graphique, carte son ou futur adaptateur Wi-Fi demandent assez d'emplacements PCIe. Il faut en outre vérifier que la carte accepte le processeur choisi et que le boîtier convient à son format.\n\nLe guide oriente la plupart des acheteurs vers une carte ATX, sauf s'ils veulent une machine compacte. Il déconseille les petites cartes aux débutants, parce que le manque de place complique le montage. Il s'agit de l'avis d'un site de vulgarisation, non d'une règle technique : une petite carte peut convenir si ses connexions suffisent à l'usage prévu."
+    }
+  ],
+  "slug": "article-8fc5a7d39ea31759666602f6",
+  "sources": [
+    {
+      "edition": "web-97ac57ed577100db · 2026-12-28 · 9ddc1e1832f6c7b7eb30e1848af7c5407bb12fd85ccc31c37da37bb79d1fa5e1",
+      "id": "source-427a2dfec2b96a89b825afb1",
+      "locator": "https://www.howtogeek.com/713333/what-is-a-motherboard/",
+      "policy": {
+        "attribution": "What Is a Motherboard? · web-97ac57ed577100db · 2026-12-28 · 9ddc1e1832f6c7b7eb30e1848af7c5407bb12fd85ccc31c37da37bb79d1fa5e1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Is a Motherboard? · web-97ac57ed577100db · 2026-12-28 · 9ddc1e1832f6c7b7eb30e1848af7c5407bb12fd85ccc31c37da37bb79d1fa5e1",
+      "url": ""
+    },
+    {
+      "edition": "web-cb3b102bb8ed4df1 · 2026-12-28 · de6ba7459c1083fc1cf230c413582cb580ed874b27fc9f4b35b83f82d66c0430",
+      "id": "source-deb91e9587178e12192dd17d",
+      "locator": "https://en.wikipedia.org/wiki/ATX",
+      "policy": {
+        "attribution": "ATX - Wikipedia · web-cb3b102bb8ed4df1 · 2026-12-28 · de6ba7459c1083fc1cf230c413582cb580ed874b27fc9f4b35b83f82d66c0430",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ATX - Wikipedia · web-cb3b102bb8ed4df1 · 2026-12-28 · de6ba7459c1083fc1cf230c413582cb580ed874b27fc9f4b35b83f82d66c0430",
+      "url": ""
+    },
+    {
+      "edition": "web-1cf69056a28a3796 · 2026-12-28 · cac2b52e3f0e2227adb6bd8d72d4e11fb998f5ae3aa009d0f789fec8e97cc18f",
+      "id": "source-463adbcbc0afce5611d95f41",
+      "locator": "https://en.wikipedia.org/wiki/Motherboard",
+      "policy": {
+        "attribution": "Motherboard - Wikipedia · web-1cf69056a28a3796 · 2026-12-28 · cac2b52e3f0e2227adb6bd8d72d4e11fb998f5ae3aa009d0f789fec8e97cc18f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Motherboard - Wikipedia · web-1cf69056a28a3796 · 2026-12-28 · cac2b52e3f0e2227adb6bd8d72d4e11fb998f5ae3aa009d0f789fec8e97cc18f",
+      "url": ""
+    },
+    {
+      "edition": "web-6eb0e28303199adf · 2026-12-28 · 458b5c0b5781e76b43b86b9c5b8dce2aadf1914cace43ca91bf3c37049fd16a6",
+      "id": "source-cd652264b4e0b4c8029cf621",
+      "locator": "https://spectrum.ieee.org/leaking-capacitors-muck-up-motherboards",
+      "policy": {
+        "attribution": "Leaking Capacitors Muck up Motherboards - IEEE Spectrum · web-6eb0e28303199adf · 2026-12-28 · 458b5c0b5781e76b43b86b9c5b8dce2aadf1914cace43ca91bf3c37049fd16a6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Leaking Capacitors Muck up Motherboards - IEEE Spectrum · web-6eb0e28303199adf · 2026-12-28 · 458b5c0b5781e76b43b86b9c5b8dce2aadf1914cace43ca91bf3c37049fd16a6",
+      "url": ""
+    },
+    {
+      "edition": "web-24d2c9a336642d8d · 2026-12-28 · 9904ffd1a2866ce69ede0b751a996f7028c513aeddeae05262266318b6dce5fb",
+      "id": "source-1ba503d4c6f57acd494b4a2e",
+      "locator": "https://www.lo-tech.co.uk/wiki/IBM_Personal_Computer_System_Board",
+      "policy": {
+        "attribution": "IBM Personal Computer System Board - Lo-tech Wiki · web-24d2c9a336642d8d · 2026-12-28 · 9904ffd1a2866ce69ede0b751a996f7028c513aeddeae05262266318b6dce5fb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "IBM Personal Computer System Board - Lo-tech Wiki · web-24d2c9a336642d8d · 2026-12-28 · 9904ffd1a2866ce69ede0b751a996f7028c513aeddeae05262266318b6dce5fb",
+      "url": ""
+    }
+  ],
+  "title": "Carte mère",
+  "type": "Article"
+}
