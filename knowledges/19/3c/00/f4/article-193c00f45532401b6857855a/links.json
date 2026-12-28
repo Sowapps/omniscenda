@@ -28,6 +28,11 @@
         "article-7fb9c3478d5ac0ab473fc5b7"
       ],
       [
+        372,
+        376,
+        "article-dfb1ac3143ac5953bd62cadf"
+      ],
+      [
         412,
         420,
         "article-5de570dd7ee9a22e97a244f3"
@@ -39,9 +44,31 @@
         20,
         "article-1d457300c940afb3bdbdc407"
       ]
+    ],
+    "771ca4e76f74af611d2071691552047f6bb984f75f0b372fea02c0adbe0e3e86": [
+      [
+        103,
+        107,
+        "article-210d6b3751a1d5f5fd139171"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "355ad2ee374e99d99e0e51911012f402679e2d90997964f743181bbb4817c2bc": [
+      [
+        66,
+        73,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "c8d3e1ba7965a1537028c592da6f46c339c85cabbab43d49f1836c0d1e1a642c": [
+      [
+        191,
+        198,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "RFC 8259 Format d’échange de données JSON",
     "proper": true,
