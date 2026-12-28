@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Technique d'irrigation agricole et horticole qui apporte l'eau lentement et localement au pied des plantes, par des tuyaux munis de goutteurs.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/agronomie",
+  "alias": "irrigation-au-goutte-a-goutte",
+  "filename": "article-5d3a229e310a1657093f92a0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "58ab890ce24e1ffb1fed9a9d2407143776dada408996be269c7e2085abb21682",
+    "layout.json": "e89dec009e4a73d3ad1493bdac7ae2eb937ea09d3c80a34568117a5392640944",
+    "links.json": "78612d3a561c25b21387f8da72a27e4cc13617359bec314a0b688b8fba7ba854",
+    "record.json": "2dcc781f64ff1d8036379558f91803e68fc4de1c5b6b0b272fce596142002619"
+  }
+}
