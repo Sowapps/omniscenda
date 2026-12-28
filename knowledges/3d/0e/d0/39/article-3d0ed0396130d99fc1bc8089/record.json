@@ -1,0 +1,177 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3d0ed0396130d99fc1bc8089",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'analyse statique est une méthode de génie logiciel qui consiste à examiner le code d'un programme informatique sans l'exécuter, afin d'y repérer des erreurs ou d'en vérifier certaines propriétés. Elle est confiée à des outils automatiques, appelés analyseurs statiques, qui étudient le texte du programme ou une forme déjà traduite pour la machine. Leurs ambitions varient beaucoup : certains signalent des écritures suspectes ou des écarts de style, d'autres recherchent des failles de sécurité, d'autres encore visent à démontrer l'absence d'une catégorie précise d'erreurs. Aucun ne peut répondre à coup sûr à toutes les questions sur tous les programmes. Un analyseur peut donc signaler un problème qui n'existe pas ou, selon sa conception, laisser passer un défaut réel.",
+  "leadRefs": [
+    "source-17467b3511ab3341e17ee587",
+    "source-aa669ec536a378860d3cd489",
+    "source-ead539619d7e9d034f61d8d9",
+    "source-4a346c733c79a61d6aea8233"
+  ],
+  "policy": {
+    "attribution": "Analyse statique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Différence avec le test",
+      "refs": [
+        "source-17467b3511ab3341e17ee587"
+      ],
+      "text": "Tester un logiciel, c'est le faire fonctionner avec des données choisies et observer le résultat. Chaque essai ne suit qu'un seul chemin dans le programme, c'est-à-dire une seule suite d'instructions et de décisions. L'analyse statique raisonne au contraire sur le code lui-même. Les ingénieurs de Facebook, entreprise devenue Meta, décrivent ainsi leur outil Zoncolan : lorsqu'il rencontre un embranchement, par exemple une instruction « si », il étudie séparément les deux branches, puis réunit les résultats. Il considère de cette façon l'ensemble des chemins, mais n'en retient que les propriétés utiles à sa recherche.\n\nCette couverture ne signifie pas que tous les défauts sont trouvés. Les mêmes ingénieurs précisent que leur outil ne peut pas découvrir tous les problèmes possibles et qu'il se concentre sur ceux qui se prêtent à ce type d'examen. Pour chaque nouvelle catégorie de défauts, ils se demandent si une autre approche conviendrait mieux, comme le fuzzing, une technique de test qui soumet au programme un grand nombre de données inhabituelles. Chez eux, l'analyse statique complète aussi les relectures de sécurité, les revues de conception et les primes versées aux personnes qui signalent des failles."
+    },
+    {
+      "heading": "Le programme lint et ses héritiers",
+      "refs": [
+        "source-aa669ec536a378860d3cd489",
+        "source-ead539619d7e9d034f61d8d9"
+      ],
+      "text": "Un outil a donné son nom à toute une famille d'analyseurs : lint, conçu pour le langage C. Selon l'article que Wikipédia lui consacre, Stephen C. Johnson, informaticien aux Bell Labs, choisit ce nom en 1978, alors qu'il traitait des difficultés liées à l'adaptation du système Unix à une machine 32 bits. Le mot anglais désigne les peluches des vêtements : le programme devait retenir les petits défauts comme le filtre d'un sèche-linge retient les fibres. Il fut diffusé hors des Bell Labs en 1979, avec la version 7 d'Unix.\n\nToujours d'après cet article, Johnson défendait en 1978 l'emploi de deux programmes distincts. Le programmeur pouvait d'abord se consacrer aux algorithmes et à l'exactitude de son travail, puis s'aider de lint pour rendre le code plus facile à transporter d'une machine à l'autre.\n\nLa frontière s'est ensuite déplacée. Les compilateurs, qui traduisent le code en instructions pour la machine, ont repris une partie de ces contrôles, comme la détection de variables inutilisées, de variables lues avant d'avoir reçu une valeur ou de portions de code inaccessibles. Le terme « linter » s'applique désormais à des outils pour de nombreux langages, dont ESLint pour JavaScript et Pylint pour Python. Beaucoup vérifient le respect de règles d'écriture, et certains corrigent eux-mêmes les écarts. L'histoire de lint n'est toutefois qu'une branche de celle de l'analyse statique, dont les fondements mathématiques ont d'autres origines."
+    },
+    {
+      "heading": "Principales techniques",
+      "refs": [
+        "source-4a346c733c79a61d6aea8233",
+        "source-17467b3511ab3341e17ee587",
+        "source-ead539619d7e9d034f61d8d9"
+      ],
+      "text": "Une étude consacrée aux outils de sécurité pour Android, diffusée sur arXiv, distingue deux grandes approches. Son classement porte sur les outils qu'elle a retenus, mais il aide à comprendre le domaine.\n\nL'approche syntaxique s'intéresse à la forme du code. Elle y cherche des motifs connus d'avance, comme l'appel à une fonction sensible. Elle peut comparer de simples chaînes de caractères ou parcourir un arbre syntaxique abstrait, une représentation qui restitue la structure grammaticale du programme.\n\nL'approche sémantique s'intéresse à ce que le code fait. L'analyse du flot de contrôle suit l'ordre dans lequel les instructions peuvent s'enchaîner. L'analyse du flot de données suit la circulation des valeurs. Un graphe d'appels, qui indique quelles fonctions en utilisent d'autres, permet de poursuivre ce raisonnement d'une fonction à la suivante.\n\nL'examen peut porter sur le code source, écrit par les programmeurs, ou sur le bytecode, une forme intermédiaire produite à partir de ce code.\n\nL'interprétation abstraite fournit un cadre mathématique à une partie de ces méthodes. Au lieu de calculer chaque exécution avec ses valeurs exactes, l'analyseur manipule une description simplifiée qui les englobe. Il peut par exemple remplacer les valeurs possibles d'une variable par un intervalle. Si aucune valeur de cet intervalle ne provoque un dépassement de capacité, c'est-à-dire un résultat trop grand pour la mémoire prévue, cette erreur est exclue pour l'opération étudiée."
+    },
+    {
+      "heading": "Limites théoriques et fausses alarmes",
+      "refs": [
+        "source-ead539619d7e9d034f61d8d9",
+        "source-17467b3511ab3341e17ee587",
+        "source-39923b86f289f63e498d504b"
+      ],
+      "text": "Les limites de l'analyse statique ne tiennent pas seulement à la qualité des outils. La vérification des programmes est un problème indécidable : aucune méthode mécanique ne peut toujours dire, sans se tromper, si un programme quelconque possède ou non une propriété donnée de son exécution, par exemple l'absence d'erreur. Les concepteurs de l'analyseur Astrée rattachent ce résultat aux travaux d'Alonzo Church, de Kurt Gödel et d'Alan Turing dans les années 1930. Cela n'empêche pas d'obtenir une réponse sûre pour certains programmes.\n\nLes analyseurs recourent donc à des approximations. Une surapproximation englobe tous les comportements réels du programme, mais peut y ajouter des comportements impossibles. Si l'erreur recherchée n'apparaît nulle part dans cet ensemble élargi, son absence est démontrée. Si elle y apparaît, elle peut être réelle ou provenir de l'approximation. Dans ce second cas, l'alerte est une fausse alarme, ou faux positif. À l'inverse, un défaut réel que l'outil ne signale pas est un faux négatif.\n\nUne analyse dite sûre, ou correcte, ne doit manquer aucune erreur de la catégorie qu'elle couvre, sous les hypothèses retenues. D'autres outils acceptent des oublis. Une description plus fine peut réduire les fausses alarmes, mais elle a un coût. Dans les programmes de commande automatique, qui manient des milliers de variables valant vrai ou faux, examiner toutes les combinaisons exigerait un temps et une mémoire prohibitifs."
+    },
+    {
+      "heading": "Preuve et logiciels critiques",
+      "refs": [
+        "source-ead539619d7e9d034f61d8d9"
+      ],
+      "text": "Dans un système embarqué, c'est-à-dire intégré à un appareil, une erreur d'exécution peut avoir des conséquences bien plus graves que la fermeture d'une application sur un ordinateur personnel. Astrée a été conçu pour prouver l'absence de telles erreurs dans des programmes écrits en C. Son développement a commencé en novembre 2001 au laboratoire d'informatique de l'École normale supérieure, avec le soutien du Centre national de la recherche scientifique. L'entreprise AbsInt le propose depuis décembre 2009.\n\nSelon la page officielle du projet, l'objectif de zéro fausse alarme a été atteint pour la première fois, dans le domaine des logiciels critiques qui réagissent en continu à leur environnement, avec le programme des commandes de vol primaires de l'Airbus A340. L'absence de toute erreur d'exécution a ainsi été prouvée. Cette affirmation vient des concepteurs de l'outil et ne constitue pas une évaluation indépendante.\n\nLa portée de cette preuve est délimitée. Elle concerne les erreurs d'exécution, et non toutes les façons dont un logiciel peut s'écarter de ce que l'on attend de lui. L'outil décrit par cette page traite en outre des programmes C structurés, sans allocation dynamique de mémoire, c'est-à-dire sans réservation de mémoire en cours d'exécution, et sans récursivité, procédé par lequel une fonction s'appelle elle-même. Ces restrictions conviennent à de nombreux logiciels embarqués, notamment dans les transports, l'énergie nucléaire, les instruments médicaux et l'aérospatiale."
+    },
+    {
+      "heading": "Recherche de failles à grande échelle",
+      "refs": [
+        "source-17467b3511ab3341e17ee587",
+        "source-116d221505fb3bd6435bac7b"
+      ],
+      "text": "La sécurité informatique utilise l'analyse statique pour repérer des vulnérabilités, c'est-à-dire des défauts qu'un attaquant pourrait exploiter. Une méthode courante consiste à suivre une donnée depuis une source, par exemple un texte saisi par un utilisateur, jusqu'à un point sensible du programme, appelé puits. Si la donnée peut atteindre ce point dans des conditions jugées dangereuses, l'outil émet une alerte et peut décrire le trajet suivi.\n\nZoncolan a été conçu pour appliquer ce principe au code web de Facebook. Dans le billet où elle présentait l'outil pour la première fois, l'entreprise indiquait que ce code dépassait 100 millions de lignes en langage Hack et changeait des milliers de fois par jour. Elle affirmait pouvoir l'analyser entièrement en moins de 30 minutes et avoir évité des milliers de problèmes de sécurité potentiels. Cette présentation est postérieure à 2018, année au cours de laquelle l'outil avait repéré 1500 problèmes, selon un article du site chinois Secrss qui renvoie au magazine Wired. Les chiffres du billet proviennent de l'entreprise elle-même, sans permettre de comparaison avec d'autres outils. Ils décrivent son environnement au moment de cette présentation et ne renseignent pas sur sa situation actuelle.\n\nSelon le même billet, les règles de détection restaient l'œuvre de spécialistes. L'équipe était partie de centaines de rapports sur d'anciennes failles pour déterminer lesquelles se prêtaient à une détection automatique. Un ingénieur examinait les premiers résultats de chaque nouvelle règle et aidait à éliminer les faux positifs. La règle n'était appliquée à chaque modification du code qu'une fois jugée assez précise."
+    },
+    {
+      "heading": "Efficacité mesurée sur des projets réels",
+      "refs": [
+        "source-39923b86f289f63e498d504b"
+      ],
+      "text": "Une étude diffusée sur arXiv a mis à l'épreuve cinq outils courants pour les langages C et C++ : Cppcheck, CodeChecker, CodeQL, Flawfinder et Infer. Elle porte sur 815 modifications de code ayant contribué à introduire des vulnérabilités, dans 92 projets. Ses résultats valent pour les outils tels qu'ils ont été testés alors, et ne permettent pas de juger leurs versions ultérieures.\n\nFlawfinder, qui a réagi au plus grand nombre de ces modifications, a émis une alerte dans au moins une fonction vulnérable pour 52 % d'entre elles. En réunissant les alertes des cinq outils, les auteurs obtiennent un taux de 78 %. Ils l'associent à 541 modifications, ce qui ne correspond pas à 78 % des 815 retenues au départ : le pourcentage est donc donné ici tel qu'ils le publient. Les 22 % restants n'ont donné lieu à aucune alerte dans les fonctions vulnérables modifiées.\n\nUne alerte au bon endroit ne désigne pas forcément le bon problème. Au moins 76 % des alertes émises dans les fonctions vulnérables pouvaient être sans rapport avec la faille étudiée. Les taux de détection mesurent donc la présence d'un signal, et non un diagnostic exact. L'échantillon ne comprend que des modifications liées à des failles, dans deux langages : ces pourcentages ne s'étendent pas à tous les outils ni à tous les types d'erreurs.\n\nLes auteurs concluent que les alertes peuvent aider à choisir les fonctions à relire en premier, à condition que les relecteurs les examinent avec soin. Associer plusieurs outils améliore la détection, mais demande des ressources de calcul dont tous les projets ne disposent pas. Ils envisagent aussi le recours à des modèles d'intelligence artificielle pour des failles que les règles existantes ne prévoient pas, tout en signalant que leur compréhension du code complexe pourrait être insuffisante."
+    }
+  ],
+  "slug": "article-3d0ed0396130d99fc1bc8089",
+  "sources": [
+    {
+      "edition": "web-074e1c5546ec44e0 · 2026-12-28 · 4fca5c0eeff651b586941c963475e7a1ec8f8a5968a6c92bdf6fba621b6c02f2",
+      "id": "source-17467b3511ab3341e17ee587",
+      "locator": "https://engineering.fb.com/2019/08/15/security/zoncolan/",
+      "policy": {
+        "attribution": "Zoncolan: Using static analysis to prevent security issues - Engineering at Meta · web-074e1c5546ec44e0 · 2026-12-28 · 4fca5c0eeff651b586941c963475e7a1ec8f8a5968a6c92bdf6fba621b6c02f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Zoncolan: Using static analysis to prevent security issues - Engineering at Meta · web-074e1c5546ec44e0 · 2026-12-28 · 4fca5c0eeff651b586941c963475e7a1ec8f8a5968a6c92bdf6fba621b6c02f2",
+      "url": ""
+    },
+    {
+      "edition": "web-52d97ab6ae82b3fc · 2026-12-28 · 0f28fb80fa4f953c914f7a3453a2ce850a9d3c409e9f6913531ab62e3090bb9f",
+      "id": "source-aa669ec536a378860d3cd489",
+      "locator": "https://en.wikipedia.org/wiki/Lint_(software)",
+      "policy": {
+        "attribution": "Lint (software) - Wikipedia · web-52d97ab6ae82b3fc · 2026-12-28 · 0f28fb80fa4f953c914f7a3453a2ce850a9d3c409e9f6913531ab62e3090bb9f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lint (software) - Wikipedia · web-52d97ab6ae82b3fc · 2026-12-28 · 0f28fb80fa4f953c914f7a3453a2ce850a9d3c409e9f6913531ab62e3090bb9f",
+      "url": ""
+    },
+    {
+      "edition": "web-9a280f4465c18155 · 2026-12-28 · e812b84f51971ade41419640c1f6f290816177f2a96c3a2ff424f5469c207000",
+      "id": "source-ead539619d7e9d034f61d8d9",
+      "locator": "https://www.astree.ens.fr/",
+      "policy": {
+        "attribution": "The Astrée Static Analyzer · web-9a280f4465c18155 · 2026-12-28 · e812b84f51971ade41419640c1f6f290816177f2a96c3a2ff424f5469c207000",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Astrée Static Analyzer · web-9a280f4465c18155 · 2026-12-28 · e812b84f51971ade41419640c1f6f290816177f2a96c3a2ff424f5469c207000",
+      "url": ""
+    },
+    {
+      "edition": "web-6f28fafa70793b8d · 2026-12-28 · 9a30405441a66ef8f481e67fa45645a606f8c9a940d629d9324ad60341b5b14e",
+      "id": "source-4a346c733c79a61d6aea8233",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2410.20740",
+      "policy": {
+        "attribution": "[2410.20740] A Comprehensive Study on Static Application Security Testing (SAST) Tools for Android · web-6f28fafa70793b8d · 2026-12-28 · 9a30405441a66ef8f481e67fa45645a606f8c9a940d629d9324ad60341b5b14e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2410.20740] A Comprehensive Study on Static Application Security Testing (SAST) Tools for Android · web-6f28fafa70793b8d · 2026-12-28 · 9a30405441a66ef8f481e67fa45645a606f8c9a940d629d9324ad60341b5b14e",
+      "url": ""
+    },
+    {
+      "edition": "web-a412597af76db211 · 2026-12-28 · 89c94e0910b20524a22b3f92007f56221507f9227070eeb1a228e4c55602d2ce",
+      "id": "source-39923b86f289f63e498d504b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2407.12241",
+      "policy": {
+        "attribution": "[2407.12241] An Empirical Study of Static Analysis Tools for Secure Code Review · web-a412597af76db211 · 2026-12-28 · 89c94e0910b20524a22b3f92007f56221507f9227070eeb1a228e4c55602d2ce",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2407.12241] An Empirical Study of Static Analysis Tools for Secure Code Review · web-a412597af76db211 · 2026-12-28 · 89c94e0910b20524a22b3f92007f56221507f9227070eeb1a228e4c55602d2ce",
+      "url": ""
+    },
+    {
+      "edition": "web-a1492ce597c6edfe · 2026-12-28 · 6fb85aeb8016dc7f430d54365c8b9d35da2ffb64e6f6623b9653e9c51a456fd2",
+      "id": "source-116d221505fb3bd6435bac7b",
+      "locator": "https://www.secrss.com/articles/13146",
+      "policy": {
+        "attribution": "Zoncolan：Facebook内部代码静态分析工具介绍 - 安全内参 | 决策者的网络安全知识库 · web-a1492ce597c6edfe · 2026-12-28 · 6fb85aeb8016dc7f430d54365c8b9d35da2ffb64e6f6623b9653e9c51a456fd2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Zoncolan：Facebook内部代码静态分析工具介绍 - 安全内参 | 决策者的网络安全知识库 · web-a1492ce597c6edfe · 2026-12-28 · 6fb85aeb8016dc7f430d54365c8b9d35da2ffb64e6f6623b9653e9c51a456fd2",
+      "url": ""
+    }
+  ],
+  "title": "Analyse statique",
+  "type": "Article"
+}

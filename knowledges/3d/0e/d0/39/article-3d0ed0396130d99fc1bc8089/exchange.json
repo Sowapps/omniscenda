@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Méthode de génie logiciel qui examine le code d'un programme informatique sans l'exécuter, afin d'y détecter des erreurs ou d'en vérifier des propriétés.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/pratiques",
+  "alias": "analyse-statique",
+  "filename": "article-3d0ed0396130d99fc1bc8089.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e81f099ca6d076665a3d7c954cf0a6abdf5b4c52d5678b4e59800846d7c34760",
+    "layout.json": "1d55a7e2686b6c40524c84f7b295b7e854cbc58f59a7f390e3af9cb45acfe279",
+    "links.json": "e9592b02413a6041e68867818665c20f5d13f1ab579966c22d5301d6f6100733",
+    "record.json": "3138233b942031b37c1852bbbd7d7c426605ef400f0867a463d4b46e8c81508c"
+  }
+}
