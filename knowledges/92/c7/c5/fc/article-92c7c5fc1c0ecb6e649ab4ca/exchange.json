@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le sable est une roche sédimentaire meuble formée de petits grains minéraux, constituant des sols étudié en géologie et en pédologie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/sols",
+  "alias": "sable",
+  "filename": "article-92c7c5fc1c0ecb6e649ab4ca.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a543c95406e7dba1983d4436d090bfd61e62851a5150e98b7202e7a2fa872cf5",
+    "layout.json": "87d5e19a21abcb233a42f4a2b09e8d6e30612bfdbf6e44e5b6f60a78620d07eb",
+    "links.json": "8b141453a5fee77e7bb41abfc8f788276772bbfa226ed565632980ed13370ad2",
+    "record.json": "3008d5e33a0a5a600e8555b78be21054cb8358b88a3ef5c329271dcac3663cab"
+  }
+}

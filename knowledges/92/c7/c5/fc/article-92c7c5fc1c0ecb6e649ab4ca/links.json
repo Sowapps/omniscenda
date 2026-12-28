@@ -1,0 +1,45 @@
+{
+  "texts": {
+    "650c06ece11f92694b22f01aa651205bfebeaf10e9a41110a8231ec8d1e9703e": [
+      [
+        618,
+        623,
+        "article-f3898148f6ad193d945361c8"
+      ],
+      [
+        629,
+        635,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "1e3b8722d0c0755ad7dda008a097291368354ba27bd33e82ea08eb59d0fbe824": [
+      [
+        61,
+        71,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        294,
+        302,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
+  "refused": {
+    "2d0daa7dd11ff15fa19a7db6005c94fc86026c745b81c85902980d648364ec25": [
+      [
+        141,
+        150,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Sable",
+    "proper": false,
+    "forms": [
+      "Sable",
+      "sables"
+    ]
+  }
+}
