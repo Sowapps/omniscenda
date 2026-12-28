@@ -1,6 +1,56 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "24cbe61c659e2ab907aa8d82f779c0d6a0e223e6e3b70634e1ae7bcbad4202d3": [
+      [
+        134,
+        139,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        166,
+        175,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        287,
+        294,
+        "article-8497396e7682c087e70a9158"
+      ],
+      [
+        677,
+        689,
+        "article-3cec1d46d8d0e7edb6412023"
+      ]
+    ],
+    "146938c0c73506ad974f41ded954c0146a96f7eb046c762682f5ea27ae7b6280": [
+      [
+        615,
+        621,
+        "article-77f103ae412dc49e3a0a276c"
+      ],
+      [
+        700,
+        705,
+        "article-f14bd61f54b02cb64d726881"
+      ]
+    ],
+    "2d882db17468bc51f075d22ff3ca4193f463e7a160885a0d5b625365f9d74ffb": [
+      [
+        707,
+        722,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
+  "refused": {
+    "24cbe61c659e2ab907aa8d82f779c0d6a0e223e6e3b70634e1ae7bcbad4202d3": [
+      [
+        358,
+        367,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Angine",
     "proper": false,
