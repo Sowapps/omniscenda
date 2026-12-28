@@ -29,7 +29,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "6b37ce30ce26bda7f91d3e422d69d8bdb8f6dfab8280a9a08df47ae9cb83206c": [
+      [
+        702,
+        711,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
   "names": {
     "title": "Olivier européen",
     "proper": false,
