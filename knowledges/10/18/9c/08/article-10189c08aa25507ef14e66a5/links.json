@@ -1,9 +1,68 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "6420d312932db97ec64668c450a4cc9540ce5449d80e87cdcbf46cdea64f170b": [
+      [
+        547,
+        581,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "1692e2900d779ec47db8410a2c30f3e9e2db405f6be01b3142cbcc2dfa098290": [
+      [
+        433,
+        436,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        441,
+        449,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        547,
+        552,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ],
+    "0b298aedbfe1778c88008cb7f181969c04f48de22b5452bb28a8e7c6db5887bc": [
+      [
+        95,
+        100,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        731,
+        746,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
+  "refused": {
+    "1692e2900d779ec47db8410a2c30f3e9e2db405f6be01b3142cbcc2dfa098290": [
+      [
+        82,
+        91,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        578,
+        585,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ],
+    "0b298aedbfe1778c88008cb7f181969c04f48de22b5452bb28a8e7c6db5887bc": [
+      [
+        685,
+        700,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
   "names": {
     "title": "Protection solaire",
+    "proper": false,
     "forms": [
+      "Protection solaire",
       "photoprotection",
       "protection contre le soleil"
     ]
