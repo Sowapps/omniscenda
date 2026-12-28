@@ -1,11 +1,50 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "d8360a89eeb1f9a93a98da4aa1944e0d80638f4567458adfeb6d4774885cb4e0": [
+      [
+        371,
+        396,
+        "article-f4895000f177729e710b434f"
+      ]
+    ],
+    "530fcc803cf0cb598eacee39043e74cf3aef230a0550180087fc4b720c7c9f61": [
+      [
+        1137,
+        1148,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "9a7e8c5233a23720c4ee0fa19c279a467954658014242d347f50412a12496b6a": [
+      [
+        438,
+        458,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ]
+  },
+  "refused": {
+    "4711ff034921952434f6b7ad45869a5898be9966b14704893593dd7e5f0c9ef8": [
+      [
+        149,
+        156,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        807,
+        814,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Système de recommandation",
+    "proper": false,
     "forms": [
-      "système de recommandations",
+      "Système de recommandation",
+      "systèmes de recommandation",
       "moteur de recommandation",
+      "moteurs de recommandation",
+      "système de recommandations",
       "moteur de recommandations",
       "algorithme de recommandation"
     ]
