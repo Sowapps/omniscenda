@@ -1,0 +1,226 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b910519ffa52b28bf961327d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un réseau antagoniste génératif, souvent désigné par le sigle anglais GAN (generative adversarial network), est un modèle d'apprentissage automatique qui met en concurrence deux réseaux de neurones, c'est-à-dire deux programmes de calcul inspirés de loin du cerveau. Le premier, le générateur, fabrique des données artificielles, par exemple des photographies. Le second, le discriminateur, tente de les distinguer de données réelles. Chacun progresse en réaction à l'autre, et le générateur apprend ainsi à produire des résultats de plus en plus vraisemblables. La méthode a été présentée sous ce nom en 2014 par Ian Goodfellow et ses coauteurs. Elle a surtout marqué la création d'images, avec des usages qui vont de la recherche médicale aux faux visages. Son entraînement reste réputé délicat, et une autre famille de méthodes, les modèles de diffusion, la concurrence pour la synthèse d'images.",
+  "leadRefs": [
+    "source-f517aac9969f85f2fd171256",
+    "source-97b12ea83ac6e6bb2bdef31b",
+    "source-777c11129eda83acf625b1b0",
+    "source-83b2a8d3ee51d5688b8cc437",
+    "source-4d8c451935def4fdf21babd9"
+  ],
+  "policy": {
+    "attribution": "Réseau antagoniste génératif",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le duel entre générateur et discriminateur",
+      "refs": [
+        "source-97b12ea83ac6e6bb2bdef31b"
+      ],
+      "text": "Dans l'article fondateur, le générateur reçoit du bruit, c'est-à-dire des valeurs tirées au hasard, et le transforme en un échantillon semblable aux données étudiées. Le discriminateur examine tantôt un exemple réel, tantôt une production du générateur. Il rend un seul nombre : la probabilité que l'objet examiné vienne des données réelles.\n\nLes auteurs comparent le générateur à des faux-monnayeurs et le discriminateur à la police qui cherche à repérer les faux billets. La concurrence pousse les deux camps à s'améliorer. L'image a ses limites, car le générateur ne copie pas directement les exemples réels. Il n'est corrigé que par les indications qui lui parviennent à travers le discriminateur. Ces corrections passent par la rétropropagation, un calcul qui remonte le réseau pour déterminer comment ajuster ses réglages internes.\n\nEn termes mathématiques, il s'agit d'un jeu « minimax » à deux joueurs : l'un cherche à augmenter une quantité que l'autre cherche à réduire. En théorie, si les deux modèles ne sont soumis à aucune contrainte de forme, ce jeu possède une solution unique. Le générateur reproduit alors exactement la répartition des données d'entraînement, et le discriminateur attribue partout une probabilité d'une chance sur deux. Les auteurs précisent que cette garantie ne s'étend pas aux réseaux de neurones employés en pratique, dont les capacités sont limitées."
+    },
+    {
+      "heading": "Une invention à la paternité discutée",
+      "refs": [
+        "source-f517aac9969f85f2fd171256",
+        "source-97b12ea83ac6e6bb2bdef31b",
+        "source-25eecbe2b354172147764d88"
+      ],
+      "text": "Selon le récit publié par la MIT Technology Review, l'idée est venue à Ian Goodfellow un soir de 2014, dans un bar de Montréal. Des amis lui demandaient de l'aide pour un ordinateur capable de créer seul des photographies. Il aurait imaginé d'opposer deux réseaux de neurones, puis programmé et testé l'idée dans la nuit. La première étude, signée avec plusieurs collègues, a paru la même année. Les essais portaient notamment sur MNIST, le Toronto Face Database et CIFAR-10, trois jeux d'images de référence.\n\nLe chercheur Jürgen Schmidhuber conteste la nouveauté du principe. Dans un article de synthèse déposé sur la plateforme arXiv, il soutient que les GAN sont un cas particulier de la « curiosité artificielle », qu'il fait remonter à 1990. Dans ce dispositif, un premier réseau produit des sorties, un second apprend à en prévoir les effets, et le premier cherche à mettre le second en difficulté. Il rapproche aussi les GAN d'une autre de ses méthodes des années 1990, la minimisation de la prédictibilité. Ce point de vue est celui d'un auteur qui défend l'antériorité de ses propres travaux. Il ne porte pas sur le nom de GAN, dont il situe lui-même l'emploi à partir de 2014."
+    },
+    {
+      "heading": "Un entraînement difficile à équilibrer",
+      "refs": [
+        "source-97b12ea83ac6e6bb2bdef31b",
+        "source-777c11129eda83acf625b1b0",
+        "source-e79e19531ad9d05ac47f26b7",
+        "source-83b2a8d3ee51d5688b8cc437"
+      ],
+      "text": "En pratique, on améliore les deux réseaux tour à tour. Dans la procédure d'origine, le discriminateur est ajusté pendant une ou plusieurs étapes, puis le générateur pendant une seule. Les auteurs de 2014 signalaient déjà que les deux devaient rester bien synchronisés.\n\nLe défaut le plus connu est l'effondrement de modes. Le générateur se contente alors de quelques types de résultats au lieu de refléter toute la variété des données : un modèle entraîné sur de nombreux visages en produirait par exemple toujours de très semblables. Une synthèse consacrée à l'imagerie biomédicale, déposée sur arXiv, décrit deux autres difficultés. La non-convergence survient quand les deux réseaux n'atteignent pas d'équilibre. L'instabilité est attribuée par ses auteurs à la disparition du gradient, c'est-à-dire à un signal de correction devenu trop faible pour guider l'apprentissage.\n\nPlusieurs remèdes existent. L'un d'eux, le GAN de Wasserstein, change la façon de mesurer l'écart entre données réelles et données produites. D'autres modifient l'architecture des réseaux ou le rythme de leurs mises à jour. Pour l'imagerie biomédicale, la même synthèse conclut que ces techniques n'atténuent les problèmes qu'en partie.\n\nJuger le résultat est également délicat. Des scores automatiques, comme la distance de Fréchet-Inception (FID), servent à évaluer la qualité et la diversité des images. Une étude de 2021 sur les modèles de diffusion rappelle toutefois que certaines mesures rendent mal compte de la diversité."
+    },
+    {
+      "heading": "Des variantes pour guider et affiner les images",
+      "refs": [
+        "source-777c11129eda83acf625b1b0",
+        "source-0353339eda369a09ccd09da7",
+        "source-845ae59025b59abdad256c2b"
+      ],
+      "text": "Le GAN d'origine ne permet pas de choisir ce qu'il produit. Le GAN conditionnel ajoute une information de départ, qui oriente le résultat vers les propriétés voulues. Cette information est souvent une image. Le modèle pix2pix traduit ainsi une image en une autre, à partir de paires d'exemples qui se correspondent. CycleGAN relie deux générateurs et se passe de ces paires.\n\nD'autres travaux visent la finesse des images. La croissance progressive commence l'entraînement à basse résolution, puis passe par étapes à des résolutions plus élevées, ce qui le stabilise. StyleGAN, conçu ensuite, règle le « style » de l'image à chaque niveau de détail. Entraîné sur des visages, il sépare sans consigne humaine les traits généraux, comme la pose ou l'identité, de variations fortuites, comme les taches de rousseur ou la position des cheveux.\n\nCes images avaient leurs défauts. Les auteurs de la version suivante, StyleGAN2, ont observé sur la plupart des images de StyleGAN des taches semblables à des gouttes d'eau, parfois peu visibles dans l'image finale. Ils les ont attribuées à un défaut de conception du générateur, qu'ils ont corrigé. Ils ont aussi remplacé la croissance progressive, qui pouvait laisser des détails comme les dents ou les yeux figés au même endroit quand le visage bougeait."
+    },
+    {
+      "heading": "Des usages en médecine et en physique",
+      "refs": [
+        "source-777c11129eda83acf625b1b0",
+        "source-f517aac9969f85f2fd171256"
+      ],
+      "text": "Une revue de la littérature sur l'imagerie médicale, déposée sur arXiv, distingue deux emplois. Le premier exploite le générateur pour créer de nouvelles images. Ses auteurs y voient une piste prometteuse lorsque les données sont rares ou que la vie privée des patients doit être protégée. Le second exploite le discriminateur : habitué aux images normales, il peut aider à signaler une image anormale. Les travaux recensés concernent aussi la reconstruction d'images et la segmentation, c'est-à-dire la délimitation de zones dans une image.\n\nLa revue cite une étude où des images artificielles de lésions du foie, ajoutées aux images réelles, ont amélioré le classement automatique de ces lésions. Elle mentionne aussi des images de résonance magnétique jugées de qualité comparable aux vraies par des neuroradiologues, mais qui comportaient des écarts d'exactitude anatomique. Une image convaincante n'est donc pas forcément fidèle au corps humain. Ces résultats viennent de travaux de recherche et ne prouvent pas un bénéfice pour les patients.\n\nEn physique des particules, des chercheurs de l'université Yale et du laboratoire national Lawrence-Berkeley ont entraîné un GAN sur des simulations existantes. Selon la MIT Technology Review, il prédit assez exactement le comportement d'une particule, bien plus vite que les calculs habituels. Le magazine cite aussi le jeu vidéo et la mode parmi les applications envisagées. Il souligne une limite : un GAN dépend de ses données d'entraînement. Un modèle nourri de photos de chats légendées, prises sur internet, s'est mis à ajouter des lettres sans logique à ses images."
+    },
+    {
+      "heading": "Faux visages et risques de tromperie",
+      "refs": [
+        "source-4d8c451935def4fdf21babd9",
+        "source-845ae59025b59abdad256c2b"
+      ],
+      "text": "Le réalisme des GAN facilite la fabrication d'hypertrucages (deepfakes), des contenus artificiels qui peuvent passer pour authentiques. Sophie Nightingale, de l'université de Lancaster, et Hany Farid, de l'université de Californie à Berkeley, ont mesuré cet effet avec des visages créés par StyleGAN2. D'après le compte rendu de l'université de Lancaster, 315 participants devaient dire si 128 visages étaient réels ou artificiels. Ils ont donné la bonne réponse dans 48 % des cas, un score proche des 50 % attendus au hasard. Un autre groupe de 219 personnes, formé à l'exercice, n'a atteint que 59 %.\n\nDans une troisième expérience, 223 participants ont noté la confiance que leur inspiraient les visages. Les visages artificiels ont obtenu une note moyenne supérieure de 7,7 % à celle des vrais. Les chercheurs avancent une explication, sans la tenir pour démontrée : ces visages ressembleraient davantage à un visage moyen, jugé plus digne de confiance. Ces résultats valent pour des portraits d'un seul générateur et ne s'étendent pas d'office aux vidéos ou à d'autres modèles. Les deux chercheurs demandent des garde-fous.\n\nUn programme peut réussir là où l'œil échoue. Les concepteurs de StyleGAN2 estimaient, à la parution de leur article, que des classificateurs automatiques repéraient assez sûrement les images générées. Ils avertissaient que cette situation pourrait ne pas durer. Selon eux, une image créée par StyleGAN2 peut aussi être rattachée de façon fiable au réseau précis qui l'a produite : on vérifie pour cela que ce réseau est capable de la recréer. Cette vérification est plus limitée qu'une détection générale des fausses images, car elle porte sur un réseau donné et ne révèle pas l'origine de n'importe quelle image artificielle."
+    },
+    {
+      "heading": "La concurrence des modèles de diffusion",
+      "refs": [
+        "source-83b2a8d3ee51d5688b8cc437"
+      ],
+      "text": "Les modèles de diffusion créent une image autrement : ils partent d'un signal bruité et en retirent le bruit peu à peu. Une étude de 2021, intitulée « Diffusion Models Beat GANs on Image Synthesis », les a comparés aux GAN. Ses auteurs rappelaient que ces derniers obtenaient jusque-là les meilleurs scores de qualité pour la plupart des tâches de génération d'images. Ils leur reprochaient une moindre diversité, un entraînement souvent difficile et une adaptation malaisée à de nouveaux domaines.\n\nLes modèles de diffusion améliorés dans cette étude ont pris la tête sur les épreuves de synthèse d'images retenues par les auteurs. Les GAN gardaient cependant un avantage : la vitesse. Pour produire une image, un modèle de diffusion doit en retirer le bruit en plusieurs passages successifs, ce qui le rendait, en 2021, plus lent qu'un GAN. Cette comparaison décrit l'état des techniques en 2021. Elle ne suffit pas à établir la place qu'occupent les GAN depuis lors, ni leur valeur pour d'autres données que les images."
+    }
+  ],
+  "slug": "article-b910519ffa52b28bf961327d",
+  "sources": [
+    {
+      "edition": "web-c1d31bc29c4c398a · 2026-12-28 · de6fb762c1001b8086b4dc54dd91771aab2b816bed29a0d955659c093e92f4d0",
+      "id": "source-f517aac9969f85f2fd171256",
+      "locator": "https://www.technologyreview.com/2018/02/21/145289/the-ganfather-the-man-whos-given-machines-the-gift-of-imagination/",
+      "policy": {
+        "attribution": "The GANfather: The man who’s given machines the gift of imagination | MIT Technology Review · web-c1d31bc29c4c398a · 2026-12-28 · de6fb762c1001b8086b4dc54dd91771aab2b816bed29a0d955659c093e92f4d0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The GANfather: The man who’s given machines the gift of imagination | MIT Technology Review · web-c1d31bc29c4c398a · 2026-12-28 · de6fb762c1001b8086b4dc54dd91771aab2b816bed29a0d955659c093e92f4d0",
+      "url": ""
+    },
+    {
+      "edition": "web-e55de7be1ca59873 · 2026-12-28 · 1f5b900a96938d31116f134d674a94ddfee6b38d413d6c1fc635f7cb6ea1660c",
+      "id": "source-97b12ea83ac6e6bb2bdef31b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1406.2661",
+      "policy": {
+        "attribution": "[1406.2661] Generative Adversarial Nets · web-e55de7be1ca59873 · 2026-12-28 · 1f5b900a96938d31116f134d674a94ddfee6b38d413d6c1fc635f7cb6ea1660c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1406.2661] Generative Adversarial Nets · web-e55de7be1ca59873 · 2026-12-28 · 1f5b900a96938d31116f134d674a94ddfee6b38d413d6c1fc635f7cb6ea1660c",
+      "url": ""
+    },
+    {
+      "edition": "web-7549a5c2a79ed48e · 2026-12-28 · ec7e6d3544ef304328fe01b874be04dd1ee5b8146386472ad6c6bf5962469f78",
+      "id": "source-777c11129eda83acf625b1b0",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1809.07294",
+      "policy": {
+        "attribution": "[1809.07294] Generative Adversarial Network in Medical Imaging: A Review · web-7549a5c2a79ed48e · 2026-12-28 · ec7e6d3544ef304328fe01b874be04dd1ee5b8146386472ad6c6bf5962469f78",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1809.07294] Generative Adversarial Network in Medical Imaging: A Review · web-7549a5c2a79ed48e · 2026-12-28 · ec7e6d3544ef304328fe01b874be04dd1ee5b8146386472ad6c6bf5962469f78",
+      "url": ""
+    },
+    {
+      "edition": "web-77e492f6ecf8aa3f · 2026-12-28 · 40e19408624885279e4e274fe908b076d695106680201c281a9107164668e16c",
+      "id": "source-83b2a8d3ee51d5688b8cc437",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2105.05233",
+      "policy": {
+        "attribution": "[2105.05233] Diffusion Models Beat GANs on Image Synthesis · web-77e492f6ecf8aa3f · 2026-12-28 · 40e19408624885279e4e274fe908b076d695106680201c281a9107164668e16c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2105.05233] Diffusion Models Beat GANs on Image Synthesis · web-77e492f6ecf8aa3f · 2026-12-28 · 40e19408624885279e4e274fe908b076d695106680201c281a9107164668e16c",
+      "url": ""
+    },
+    {
+      "edition": "web-fdee375bf32abf08 · 2026-12-28 · 4af6257e0886c38db2c5a210c7a8a7c90e48d77e4a28cd83bd8f17b4af6ac251",
+      "id": "source-4d8c451935def4fdf21babd9",
+      "locator": "https://www.lancaster.ac.uk/news/ai-generated-faces-are-more-trustworthy-than-real-faces-say-researchers-who-warn-of-deep-fakes",
+      "policy": {
+        "attribution": "AI generated faces are MORE trustworthy than real faces say researchers who warn of “deep fakes” - Lancaster University · web-fdee375bf32abf08 · 2026-12-28 · 4af6257e0886c38db2c5a210c7a8a7c90e48d77e4a28cd83bd8f17b4af6ac251",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "AI generated faces are MORE trustworthy than real faces say researchers who warn of “deep fakes” - Lancaster University · web-fdee375bf32abf08 · 2026-12-28 · 4af6257e0886c38db2c5a210c7a8a7c90e48d77e4a28cd83bd8f17b4af6ac251",
+      "url": ""
+    },
+    {
+      "edition": "web-3da02188e47efcfb · 2026-12-28 · 2de6c3f7d411c160c54d4bf34441bc11bf6f745c12624515346b2c72deaff96d",
+      "id": "source-25eecbe2b354172147764d88",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1906.04493",
+      "policy": {
+        "attribution": "[1906.04493] Generative Adversarial Networks are Special Cases of Artificial Curiosity (1990) and also Closely Related to Predictability Minimization (1991) · web-3da02188e47efcfb · 2026-12-28 · 2de6c3f7d411c160c54d4bf34441bc11bf6f745c12624515346b2c72deaff96d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1906.04493] Generative Adversarial Networks are Special Cases of Artificial Curiosity (1990) and also Closely Related to Predictability Minimization (1991) · web-3da02188e47efcfb · 2026-12-28 · 2de6c3f7d411c160c54d4bf34441bc11bf6f745c12624515346b2c72deaff96d",
+      "url": ""
+    },
+    {
+      "edition": "web-c7106b27c38c9e78 · 2026-12-28 · 5b82f7fcb104bfd4da149fa0998b977fede66e5491592998b3081bfd2a0a29e8",
+      "id": "source-e79e19531ad9d05ac47f26b7",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2201.07646",
+      "policy": {
+        "attribution": "[2201.07646] A Survey on Training Challenges in Generative Adversarial Networks for Biomedical Image Analysis · web-c7106b27c38c9e78 · 2026-12-28 · 5b82f7fcb104bfd4da149fa0998b977fede66e5491592998b3081bfd2a0a29e8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2201.07646] A Survey on Training Challenges in Generative Adversarial Networks for Biomedical Image Analysis · web-c7106b27c38c9e78 · 2026-12-28 · 5b82f7fcb104bfd4da149fa0998b977fede66e5491592998b3081bfd2a0a29e8",
+      "url": ""
+    },
+    {
+      "edition": "web-e46512c093a6bc70 · 2026-12-28 · 85f613e84910b0c620921e5960e7f139567653d5544eeebb00cc3bc9f3152efc",
+      "id": "source-0353339eda369a09ccd09da7",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1812.04948",
+      "policy": {
+        "attribution": "[1812.04948] A Style-Based Generator Architecture for Generative Adversarial Networks · web-e46512c093a6bc70 · 2026-12-28 · 85f613e84910b0c620921e5960e7f139567653d5544eeebb00cc3bc9f3152efc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1812.04948] A Style-Based Generator Architecture for Generative Adversarial Networks · web-e46512c093a6bc70 · 2026-12-28 · 85f613e84910b0c620921e5960e7f139567653d5544eeebb00cc3bc9f3152efc",
+      "url": ""
+    },
+    {
+      "edition": "web-e94800176c5ddef0 · 2026-12-28 · df647b24a635aab58048c99ef0a2eb30f20d976c936d9e573d95e306a628bb22",
+      "id": "source-845ae59025b59abdad256c2b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1912.04958",
+      "policy": {
+        "attribution": "[1912.04958] Analyzing and Improving the Image Quality of StyleGAN · web-e94800176c5ddef0 · 2026-12-28 · df647b24a635aab58048c99ef0a2eb30f20d976c936d9e573d95e306a628bb22",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1912.04958] Analyzing and Improving the Image Quality of StyleGAN · web-e94800176c5ddef0 · 2026-12-28 · df647b24a635aab58048c99ef0a2eb30f20d976c936d9e573d95e306a628bb22",
+      "url": ""
+    }
+  ],
+  "title": "Réseau antagoniste génératif",
+  "type": "Article"
+}
