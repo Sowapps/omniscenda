@@ -1,6 +1,60 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "8ed5a96eaef2daa7106bcdc3b98204c7e72a81a25e2489495f87fb4c4509528a": [
+      [
+        827,
+        861,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "0d439fa66b3b9098d6d9ac9f97f463edbedd4087e2de6a3bbd81f22e85110cdc": [
+      [
+        867,
+        873,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "82267f9a45d2007e0fe25d8b37df7064ad2aa9fbb8d0de92ef5942a706a022e2": [
+      [
+        39,
+        49,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        55,
+        60,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ]
+  },
+  "refused": {
+    "4c6a5b0d27c799bc72ad0c8a6d2a74af4a385cb2b3670ded2c0c555a7b908dd9": [
+      [
+        21,
+        32,
+        "article-a064badbfdf74a3afc803454"
+      ],
+      [
+        1061,
+        1070,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "698d88a236f8d9d3beff7747ac1d6a39945c493c2d2c2f5f75384b79e9e1c95b": [
+      [
+        100,
+        109,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "26aa7a17475c34675612a5530d72cbd1b60e59edb88e94b6189d58d0b7ab5907": [
+      [
+        963,
+        971,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ]
+  },
   "names": {
     "title": "Cuisine",
     "proper": false,
