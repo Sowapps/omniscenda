@@ -1,0 +1,213 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-55b0f0f832c6b49d0491a354",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En informatique, l’ordonnanceur est le composant du noyau d’un système d’exploitation qui décide quel programme en cours d’exécution utilise le processeur, à quel moment et pendant combien de temps. Le noyau est la partie centrale du système, celle qui gère les ressources de la machine. Un programme en cours d’exécution s’appelle un processus. Un ordinateur en compte souvent bien plus qu’il n’a de processeurs : l’ordonnanceur les fait donc avancer tour à tour, ce qui donne l’illusion qu’ils disposent chacun d’un processeur. Ses choix influent sur la rapidité des réponses, sur le partage du temps de calcul et, dans certains systèmes, sur le respect d’échéances strictes.",
+  "leadRefs": [
+    "source-b399bef1e40228db965e8570",
+    "source-e7919a14935401d3c824db67",
+    "source-515d79601955eae3710ef4b3",
+    "source-add4101e30dd0e80885b4330"
+  ],
+  "policy": {
+    "attribution": "Ordonnanceur",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du processus prêt au processus exécuté",
+      "refs": [
+        "source-65ecef63cddffedd994a9540",
+        "source-dd98ffac3f0f0b04a009ac18",
+        "source-e7919a14935401d3c824db67"
+      ],
+      "text": "L’ordonnanceur ne choisit que parmi les tâches prêtes, c’est-à-dire celles qui pourraient s’exécuter immédiatement. Une tâche bloquée ou suspendue ne reçoit pas de temps de processeur avant de redevenir prête, quelle que soit son importance. C’est ainsi que procède Windows, d’après la documentation de Microsoft.\n\nDans ce système, l’unité que l’on ordonnance n’est pas le processus entier mais le fil d’exécution, ou « thread » : une suite d’instructions qui se déroule à l’intérieur d’un processus. L’ordonnanceur y tient une file de fils prêts pour chaque niveau de priorité.\n\nLe passage d’une tâche à une autre sur un même processeur s’appelle une commutation de contexte. Une tâche peut rendre la main d’elle-même : lorsqu’un fil de Windows doit attendre, il abandonne le reste du temps qui lui était accordé. Le système peut aussi l’interrompre avant qu’elle ait fini. On parle alors de préemption."
+    },
+    {
+      "heading": "Ordre d’arrivée ou tour de rôle",
+      "refs": [
+        "source-e7919a14935401d3c824db67",
+        "source-515d79601955eae3710ef4b3"
+      ],
+      "text": "La règle la plus simple consiste à servir les processus dans leur ordre d’arrivée. Elle est claire et facile à programmer, mais chacun doit attendre que les précédents aient terminé.\n\nLe tourniquet, « round robin » en anglais, découpe au contraire l’exécution en tranches de temps. À la fin de sa tranche, un processus inachevé cède la place au suivant, puis attend son prochain tour. Un tutoriel du site Baeldung montre par un exemple que ce découpage peut réduire le temps de réponse moyen. On ne peut pas en tirer une règle valable pour tous les ensembles de tâches. La longueur des tranches varie selon les systèmes et les réglages, et aucune durée type ne peut être avancée ici.\n\nPour comparer ces méthodes, on examine notamment la quantité de travail accomplie dans un temps donné, le taux d’utilisation du processeur, la durée totale de traitement, le temps d’attente et le temps de réponse."
+    },
+    {
+      "heading": "Les priorités, l’exemple de Windows",
+      "refs": [
+        "source-dd98ffac3f0f0b04a009ac18"
+      ],
+      "text": "Toutes les tâches n’ont pas la même urgence. Selon la documentation de Microsoft, chaque fil d’exécution de Windows reçoit une priorité comprise entre zéro, la plus basse, et 31, la plus haute. Le niveau zéro est réservé à un fil du système qui efface des pages de mémoire libres quand rien d’autre ne doit s’exécuter. La priorité de base d’un fil combine la classe de priorité de son processus et son propre niveau à l’intérieur de cette classe.\n\nLe système distribue les tranches de temps à tour de rôle entre les fils prêts dont la priorité est la plus élevée. Il ne passe au niveau inférieur que si aucun d’eux n’est prêt. Si un fil plus prioritaire devient prêt, le système interrompt le fil moins prioritaire sans le laisser finir sa tranche.\n\nCette règle comporte un risque : un fil qui occupe longtemps le niveau le plus élevé prive les autres de processeur. Microsoft conseille donc de réserver la classe de priorité haute aux fils qui doivent réagir à des événements urgents, et de ne les faire travailler que brièvement."
+    },
+    {
+      "heading": "Aux origines, le temps partagé",
+      "refs": [
+        "source-e7919a14935401d3c824db67",
+        "source-c21a85b91ff2cb929cc2197b"
+      ],
+      "text": "L’ordonnancement est plus ancien que l’informatique : ses premières techniques ont été adaptées de la gestion de la production.\n\nLe besoin de répartir un ordinateur entre plusieurs personnes apparaît nettement avec le CTSS, ou « Compatible Time-Sharing System ». Fernando Corbató lance au printemps 1961 le projet dont ce système est issu. En novembre 1961, son équipe présente un prototype rudimentaire qui gère quatre machines à écrire reliées à un IBM 709. Le système est ensuite adapté à l’IBM 7090, dont le matériel offre les capacités d’interruption nécessaires, absentes de la machine précédente.\n\nL’article présenté en 1962 décrit un partage entre quatre utilisateurs : trois travaillent chacun devant une machine à écrire, le quatrième correspond aux travaux exécutés en arrière-plan. Ses auteurs cherchent d’abord l’efficacité des personnes, et non la seule occupation maximale du matériel. La notice historique qui en cite des extraits apporte une correction : l’article laissait entendre que le système fonctionnait déjà sur l’IBM 7090, alors qu’il n’y a été opérationnel qu’à l’automne 1962."
+    },
+    {
+      "heading": "Linux et la recherche d’équité",
+      "refs": [
+        "source-515d79601955eae3710ef4b3",
+        "source-b399bef1e40228db965e8570"
+      ],
+      "text": "Pour partager le processeur entre les tâches ordinaires, le noyau Linux reposait auparavant sur un ordonnanceur nommé CFS, « Completely Fair Scheduler ». À partir de la version 6.6, il a commencé à le remplacer par une méthode appelée EEVDF. Celle-ci a été décrite dans une publication scientifique en 1995, et Peter Zijlstra en a proposé une version pour Linux en 2023. D’après le média spécialisé Heise, cette transition s’est achevée avec la version 6.12.\n\nLes deux méthodes visent à partager également le temps de processeur entre les tâches prêtes de même priorité. EEVDF calcule pour chacune un retard. S’il est positif, la tâche a reçu moins que sa part ; s’il est négatif, elle l’a dépassée. L’ordonnanceur ne retient que les tâches dont le retard est positif ou nul, puis choisit celle dont l’échéance virtuelle est la plus proche. Cette échéance est un repère calculé pour le classement, et non une date limite fixée par l’utilisateur.\n\nUne tâche qui doit réagir vite peut demander des tranches plus courtes. Elle passe alors plus souvent, mais ne reçoit pas davantage de temps au total que les autres tâches de même priorité."
+    },
+    {
+      "heading": "Répartir le travail entre plusieurs cœurs",
+      "refs": [
+        "source-facdcc274c7b6fd49bb586fe"
+      ],
+      "text": "Un processeur peut contenir plusieurs cœurs, c’est-à-dire plusieurs unités capables d’exécuter chacune une tâche. L’ordonnanceur doit alors choisir aussi l’endroit où chaque tâche s’exécute. Linux utilise une file d’attente par cœur, ce qui permet des commutations rapides. Mais ces files peuvent se déséquilibrer. Le noyau compare donc périodiquement leur charge et déplace des tâches. Il peut aussi le faire quand un cœur devient inactif.\n\nCe rééquilibrage a un coût. Il doit également tenir compte de l’organisation de la machine, car les cœurs ne partagent pas tous les mêmes mémoires.\n\nUne étude présentée à la conférence EuroSys en 2016, connue ici par un compte rendu détaillé qui en cite de longs extraits, a relevé quatre défauts dans l’ordonnanceur de Linux de l’époque. Des tâches prêtes pouvaient rester en attente pendant des secondes alors que des cœurs étaient libres. Les auteurs attribuent cette fragilité à la complexité du code, conçu pour s’adapter au matériel moderne. Ils indiquent avoir mis au point des correctifs et annoncent leur mise à disposition. Cela ne signifie pas que ces correctifs ont été intégrés à Linux. Les résultats portent sur l’ordonnanceur étudié à l’époque et ne permettent pas de juger les versions ultérieures."
+    },
+    {
+      "heading": "Quand une échéance ne peut être manquée",
+      "refs": [
+        "source-add4101e30dd0e80885b4330"
+      ],
+      "text": "Un système temps réel doit terminer certaines tâches avant une échéance précise. La sonde Mars Pathfinder, dont un seul processeur assurait le contrôle, montre ce qui peut mal tourner. Le récit technique d’un membre de l’équipe du JPL, le laboratoire de la NASA chargé de la mission, décrit une inversion de priorité.\n\nUne tâche météorologique peu prioritaire détenait un verrou, un mécanisme qui réserve une ressource à une seule tâche à la fois. Des tâches de priorité moyenne l’ont interrompue avant qu’elle le libère. Or une tâche très prioritaire, chargée de distribuer des données, attendait ce verrou. Elle a donc manqué son échéance. La sonde a réagi en redémarrant son ordinateur. Les données déjà recueillies n’ont pas été perdues, mais la suite des activités du jour a été reportée au lendemain.\n\nL’équipe a corrigé le problème en activant l’héritage de priorité : la tâche qui détient le verrou reçoit provisoirement la priorité de celle qui l’attend, ce qui lui permet de le libérer plus tôt. L’ordonnanceur avait appliqué les priorités fixées ; le défaut venait de la configuration du verrou."
+    },
+    {
+      "heading": "Un ordonnanceur que l’on peut adapter",
+      "refs": [
+        "source-b399bef1e40228db965e8570"
+      ],
+      "text": "Un même réglage ne convient pas forcément à un centre de données et à un jeu vidéo. Selon Heise, la version 6.12 de Linux introduit Sched_Ext, un mécanisme qui permet de confier de nombreuses décisions d’ordonnancement à des programmes chargés dans le noyau pendant son fonctionnement. Il n’est pas nécessaire de modifier le code source de Linux. Ces programmes, dits BPF, sont exécutés par une machine virtuelle intégrée au noyau et soumis à certaines restrictions de sécurité.\n\nLe projet a été porté en grande partie par des développeurs de Meta, qui l’utilisait déjà dans ses centres de données. Il a été contesté : plusieurs développeurs de l’ordonnanceur de Linux s’y sont opposés. Ses partisans faisaient valoir qu’il facilite l’essai de nouvelles méthodes. Linus Torvalds, longtemps favorable à un ordonnanceur unique pour tous les usages, a fini par soutenir son intégration.\n\nHeise signale aussi un risque : des extensions pourraient contourner des défauts qu’il vaudrait mieux corriger dans l’ordonnanceur lui-même, ou mal fonctionner ensemble."
+    }
+  ],
+  "slug": "article-55b0f0f832c6b49d0491a354",
+  "sources": [
+    {
+      "edition": "web-132e56a24be70808 · 2026-12-28 · 68a23a2e624dfa0d6b6bd38e60f889b08324eeb46fc20d0b48fe14d1d4fd51b9",
+      "id": "source-b399bef1e40228db965e8570",
+      "locator": "https://www.heise.de/en/news/Linux-6-12-Scheduler-now-expandable-and-EEVDF-conversion-complete-9949941.html",
+      "policy": {
+        "attribution": "Linux 6.12: Scheduler now expandable and EEVDF conversion complete | heise online · web-132e56a24be70808 · 2026-12-28 · 68a23a2e624dfa0d6b6bd38e60f889b08324eeb46fc20d0b48fe14d1d4fd51b9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Linux 6.12: Scheduler now expandable and EEVDF conversion complete | heise online · web-132e56a24be70808 · 2026-12-28 · 68a23a2e624dfa0d6b6bd38e60f889b08324eeb46fc20d0b48fe14d1d4fd51b9",
+      "url": ""
+    },
+    {
+      "edition": "web-8e0b2cbca6b42d1d · 2026-12-28 · c3ff18b44ac223e7ea671c04e6a0867c437fa73d06ca09e0cd7d2a4ef2caa2eb",
+      "id": "source-e7919a14935401d3c824db67",
+      "locator": "https://www.baeldung.com/cs/process-scheduling",
+      "policy": {
+        "attribution": "Process Scheduling | Baeldung on Computer Science · web-8e0b2cbca6b42d1d · 2026-12-28 · c3ff18b44ac223e7ea671c04e6a0867c437fa73d06ca09e0cd7d2a4ef2caa2eb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Process Scheduling | Baeldung on Computer Science · web-8e0b2cbca6b42d1d · 2026-12-28 · c3ff18b44ac223e7ea671c04e6a0867c437fa73d06ca09e0cd7d2a4ef2caa2eb",
+      "url": ""
+    },
+    {
+      "edition": "web-c3a6a999896f14c9 · 2026-12-28 · 4e3deb48ee0202eb087999c53cf6a9ed03b45e89ae4e85387eaa9f5ef0e61e90",
+      "id": "source-515d79601955eae3710ef4b3",
+      "locator": "https://docs.kernel.org/6.12/scheduler/sched-eevdf.html",
+      "policy": {
+        "attribution": "EEVDF Scheduler — The Linux Kernel documentation · web-c3a6a999896f14c9 · 2026-12-28 · 4e3deb48ee0202eb087999c53cf6a9ed03b45e89ae4e85387eaa9f5ef0e61e90",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "EEVDF Scheduler — The Linux Kernel documentation · web-c3a6a999896f14c9 · 2026-12-28 · 4e3deb48ee0202eb087999c53cf6a9ed03b45e89ae4e85387eaa9f5ef0e61e90",
+      "url": ""
+    },
+    {
+      "edition": "web-586b7aaae54fb9b6 · 2026-12-28 · 2f1858f0e3b89d5a003166cb33c9072c39100bcd0f98e9514c4f029826ce797c",
+      "id": "source-add4101e30dd0e80885b4330",
+      "locator": "https://www.cs.unc.edu/~anderson/teach/comp790/papers/mars_pathfinder_long_version.html",
+      "policy": {
+        "attribution": "What really happened on Mars? -- Authoritative Account · web-586b7aaae54fb9b6 · 2026-12-28 · 2f1858f0e3b89d5a003166cb33c9072c39100bcd0f98e9514c4f029826ce797c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What really happened on Mars? -- Authoritative Account · web-586b7aaae54fb9b6 · 2026-12-28 · 2f1858f0e3b89d5a003166cb33c9072c39100bcd0f98e9514c4f029826ce797c",
+      "url": ""
+    },
+    {
+      "edition": "web-a77c6f14338895a3 · 2026-12-28 · f10517e9f4b2752e771e58686bff815df509cb6883e8b1b17ecf96a52b88eb37",
+      "id": "source-65ecef63cddffedd994a9540",
+      "locator": "https://learn.microsoft.com/en-us/windows/win32/procthread/context-switches",
+      "policy": {
+        "attribution": "Context Switches - Win32 apps | Microsoft Learn · web-a77c6f14338895a3 · 2026-12-28 · f10517e9f4b2752e771e58686bff815df509cb6883e8b1b17ecf96a52b88eb37",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Context Switches - Win32 apps | Microsoft Learn · web-a77c6f14338895a3 · 2026-12-28 · f10517e9f4b2752e771e58686bff815df509cb6883e8b1b17ecf96a52b88eb37",
+      "url": ""
+    },
+    {
+      "edition": "web-711d1fb1be95a052 · 2026-12-28 · 4860553d96dcaa51c5645ccf4cd9b04626cf6ff6439b2ab3a5e1c560d14d8d7b",
+      "id": "source-dd98ffac3f0f0b04a009ac18",
+      "locator": "https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities",
+      "policy": {
+        "attribution": "Scheduling Priorities - Win32 apps | Microsoft Learn · web-711d1fb1be95a052 · 2026-12-28 · 4860553d96dcaa51c5645ccf4cd9b04626cf6ff6439b2ab3a5e1c560d14d8d7b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Scheduling Priorities - Win32 apps | Microsoft Learn · web-711d1fb1be95a052 · 2026-12-28 · 4860553d96dcaa51c5645ccf4cd9b04626cf6ff6439b2ab3a5e1c560d14d8d7b",
+      "url": ""
+    },
+    {
+      "edition": "web-b61129d88a32ac4a · 2026-12-28 · 659edcc202132caf06eff11a250a67981e932affc1ddb6e202595d8690c4683a",
+      "id": "source-c21a85b91ff2cb929cc2197b",
+      "locator": "https://history.computer.org/corbato.html",
+      "policy": {
+        "attribution": "Computer Pioneers - Fernando Jose Corbató · web-b61129d88a32ac4a · 2026-12-28 · 659edcc202132caf06eff11a250a67981e932affc1ddb6e202595d8690c4683a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Computer Pioneers - Fernando Jose Corbató · web-b61129d88a32ac4a · 2026-12-28 · 659edcc202132caf06eff11a250a67981e932affc1ddb6e202595d8690c4683a",
+      "url": ""
+    },
+    {
+      "edition": "web-b457ced98074ba40 · 2026-12-28 · 3b690bb88e8f86812b252af6955df7d9e3bda121439a94f14cddf46563c3684c",
+      "id": "source-facdcc274c7b6fd49bb586fe",
+      "locator": "https://blog.acolyer.org/2016/04/26/the-linux-scheduler-a-decade-of-wasted-cores/",
+      "policy": {
+        "attribution": "The Linux Scheduler: a Decade of Wasted Cores – the morning paper · web-b457ced98074ba40 · 2026-12-28 · 3b690bb88e8f86812b252af6955df7d9e3bda121439a94f14cddf46563c3684c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Linux Scheduler: a Decade of Wasted Cores – the morning paper · web-b457ced98074ba40 · 2026-12-28 · 3b690bb88e8f86812b252af6955df7d9e3bda121439a94f14cddf46563c3684c",
+      "url": ""
+    }
+  ],
+  "title": "Ordonnanceur",
+  "type": "Article"
+}
