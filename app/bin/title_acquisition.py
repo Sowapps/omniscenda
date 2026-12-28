@@ -349,7 +349,7 @@ def judged(folder, base, invoke):
     try:
         clinical = subjects.health(base.title, base.meta.get("meaning") or base.entry["article"]["lead"][:subjects.LEAD], dict(domain=place["domain_fr"], topic=place["topic_fr"]), invoke, usage)
     except RuntimeError:
-        return True, 0  # Without an answer the stricter rules apply, and nothing is recorded.
+        clinical = True  # Without an answer the stricter rules apply. They are recorded, because the study keeps them after a cut.
     private(path, dict(clinical=clinical, tokens=usage.get("total_tokens") or 0))
     return clinical, usage.get("total_tokens") or 0
 

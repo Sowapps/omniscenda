@@ -591,6 +591,12 @@ class Titles(unittest.TestCase):
         self.assertEqual(len(asked), 2)
         self.assertTrue(judged("care", base("medecine/disciplines", False)))
         self.assertTrue(judged("drug", base("chimie/molecules", title="Aspirine"), "yes"))  # An old text without a mark, whose title shows nothing.
+        # Without an answer the health rules apply, and the study that began with them keeps them after a cut.
+        (self.root / "silent").mkdir()
+        silent = base("chimie/molecules", title="Aspirine")
+        self.assertEqual(title_acquisition.judged(self.root / "silent", silent, unittest.mock.Mock(side_effect=RuntimeError)), (True, 0))
+        (self.root / "silent/state.json").write_text("{}")
+        self.assertTrue(judged("silent", silent))
         (self.root / "begun").mkdir()
         (self.root / "begun/state.json").write_text("{}")
         self.assertTrue(judged("begun", base("alimentation/nutrition", True)))
@@ -1029,6 +1035,15 @@ class Titles(unittest.TestCase):
         with patch.object(knowledge_subjects, "move", side_effect=AssertionError):
             again = knowledge_subjects.sort(trade, catalogue, stale, rows, lambda prompt, *rest, usage, **options: dropped.append(len(json.loads(prompt)["rows"])) or dict(moves=[]), 9, lambda text: None, whole="")
         self.assertEqual((dropped, again["moved"]), ([1], []))
+        # The same between the opinion and its move: the text is counted as still to be looked at.
+        class Between(type(catalogue)):
+            def dossiers(self, only=None):
+                found = super().dossiers(**(dict(only=only) if only else {}))
+                return {only: unittest.mock.Mock(withdrawn=False, revision=found[only].revision + 1, meta=found[only].meta)} if only else found
+        kept = {}
+        with patch.object(knowledge_subjects, "move", side_effect=AssertionError), patch.object(knowledge_subjects, "Catalogue", Between):
+            later = knowledge_subjects.sort(trade, catalogue, {}, rows, invoke, 1, lambda text: None, lambda placed: kept.update(now=dict(placed)), whole="")
+        self.assertEqual((later["moved"], later["left"], keys[0] in kept["now"]), ([], len(keys) - min(len(keys), v1_subjects.BATCH) + 1, False))
         found = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), saved[-1], rows, lambda *rest, **options: self.fail("asked twice"), 9, lambda text: None,
                                         lambda placed: saved.append(dict(placed)), whole="")
         read = exchange.Catalogue(trade.current()).dossiers()

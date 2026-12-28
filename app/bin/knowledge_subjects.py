@@ -84,12 +84,15 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
     placed, moved = dict(placed), []
 
     def finish():
+        """The moves decided and not done. Returns how many fell because another edition came in between."""
+        fallen = 0
         for key, row in list(placed.items()):
             if isinstance(row, dict):
                 base = Catalogue(exchange.current(), exchange.origin).dossiers(only=key).get(key)
                 if base and not base.withdrawn and base.meta["group"] != row["to"] and base.revision != row.get("revision"):
                     del placed[key]
                     save(placed)
+                    fallen += 1
                     continue
                 if base and not base.withdrawn and base.meta["group"] != row["to"]:
                     move(exchange, key, base.revision, base.title, row["to"])
@@ -97,6 +100,7 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
                     say(f"{base.title} goes to {named(row['to'])['topic_fr']}")
                 placed[key] = row["since"]
                 save(placed)
+        return fallen
     finish()
     every, last = topics(rows, dossiers), {}
     for row in rows:
@@ -135,8 +139,7 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
                     asked, tokens = asked + 1, tokens + (usage.get("total_tokens") or 0)
                 placed[key] = dict(to=topic["placement"], since=looked, revision=dossiers[key].revision) if wanted else looked
             save(placed)
-            finish()
-            seen += len(batch)
+            seen += len(batch) - finish()  # A text whose decision fell is still to be looked at.
     return dict(asked=asked, tokens=tokens, left=sum(map(len, waiting.values())) - seen, moved=moved)
 
 
