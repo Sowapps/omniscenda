@@ -3,8 +3,8 @@
   "meaning": "Animal invertébré annélide au corps segmenté, vivant dans le sol qu'il creuse, aère et enrichit, étudié en zoologie et en science des sols.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "alimentation/sols",
+  "revision": 2,
+  "group": "biologie/animaux",
   "alias": "ver-de-terre",
   "filename": "article-84d9fe32fa47644f95c3fa50.json",
   "order": [
@@ -14,9 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "9e6ab6706ecac99b01da3c3e2f548d65feba8349c700c19017c68ac7562386e0",
+    "history.json": "8946bf9a8c991a113da642b9e6f6ead99e801758097ac500ab4c261ba9cbadc2",
     "layout.json": "602fb48cfa18de9d05dfe0a10266b1d98c0f0cebf8597c4a3ecdc6182a62bebf",
-    "links.json": "600a1d0c285ae514af3dd35c63f03f9f2eb814856ab4987287db7af86e02ed41",
-    "record.json": "799f929e3fede220fcf50df7a6d8a8e194dfdc5a154be6e4229f94a44719d0ca"
+    "links.json": "f945bc1a959bf26acaa77f1ab1fb31f0ab902a47297729e385cbfff2608dc1b2",
+    "record.json": "3d1767a078598c54450059ee98ce46e777f55494c7fd0329e28700e42dec983f",
+    "revisions/1/record.json": "799f929e3fede220fcf50df7a6d8a8e194dfdc5a154be6e4229f94a44719d0ca"
   }
 }

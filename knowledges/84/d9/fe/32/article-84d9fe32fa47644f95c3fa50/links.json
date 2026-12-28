@@ -1,9 +1,66 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e3be9004bca68336f675806ac0618ed6e409e7fa57a8a74510277d8dcbe58158": [
+      [
+        97,
+        108,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "794f74fb814ae13be9ceb46f7b51bf71100349b0a80e4da98d18d15a66070b50": [
+      [
+        162,
+        167,
+        "article-0bde9d7969b462f71361a120"
+      ]
+    ],
+    "4f6afd65237cb37a0f920ef651e5f8397ce79753280d16eed293272f7e57bffa": [
+      [
+        835,
+        845,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "0b02fa20693dc488bd07cd1bb5e17b5099408f6b457fd6dc09099393c79b4fca": [
+      [
+        490,
+        499,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "e3be9004bca68336f675806ac0618ed6e409e7fa57a8a74510277d8dcbe58158": [
+      [
+        159,
+        171,
+        "article-13998d656e0059ad5d57d0a6"
+      ],
+      [
+        752,
+        758,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        845,
+        853,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "794f74fb814ae13be9ceb46f7b51bf71100349b0a80e4da98d18d15a66070b50": [
+      [
+        31,
+        37,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Ver de terre",
+    "proper": false,
     "forms": [
+      "Ver de terre",
+      "vers de terre",
       "lombric",
       "lombric terrestre"
     ]
