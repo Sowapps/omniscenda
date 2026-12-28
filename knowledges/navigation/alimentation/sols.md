@@ -4,4 +4,6 @@
 
 ## Articles
 
+- [Argile](../../8d/9a/37/88/article-8d9a378860deb341fee9229b/README.md)
+- [Humus](../../1a/f9/4e/9c/article-1af94e9ccdc70f4c25a20bd2/README.md)
 - [Limon](../../f3/89/81/48/article-f3898148f6ad193d945361c8/README.md)
