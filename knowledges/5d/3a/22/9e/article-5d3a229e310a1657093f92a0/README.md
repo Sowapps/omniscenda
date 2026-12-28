@@ -18,7 +18,7 @@ La technique convient surtout aux cultures en rangs, comme les légumes et les p
 
 ## Le bouchage des goutteurs
 
-L'obstruction des goutteurs est l'un des principaux problèmes de la technique. L'eau y traverse des passages très étroits, de 0,2 à 2,0 mm de diamètre selon la FAO, que des impuretés peuvent fermer. L'eau doit donc être débarrassée de ses sédiments, au besoin par filtration. Les filtres courants sont des tamis ou des couches de sable de grosseur graduée, qui retiennent les fines particules en suspension. Une eau salée et une eau chargée de particules posent ainsi des questions différentes : la première peut convenir au goutte-à-goutte, la seconde doit d'abord être filtrée. 〔1〕
+L'obstruction des goutteurs est l'un des principaux problèmes de la technique. L'eau y traverse des passages très étroits, de 0,2 à 2,0 mm de diamètre selon la FAO, que des impuretés peuvent fermer. L'eau doit donc être débarrassée de ses sédiments, au besoin par filtration. Les filtres courants sont des tamis ou des couches de [sable](../../../../../92/c7/c5/fc/article-92c7c5fc1c0ecb6e649ab4ca/README.md) de grosseur graduée, qui retiennent les fines particules en suspension. Une eau salée et une eau chargée de particules posent ainsi des questions différentes : la première peut convenir au goutte-à-goutte, la seconde doit d'abord être filtrée. 〔1〕
 
 ## Les origines du goutte-à-goutte moderne et de Netafim
 

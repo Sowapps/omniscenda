@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Sols](../../../../../navigation/alimentation/sols.md)
 
-Le limon est une formation sédimentaire meuble, faite surtout de grains plus fins que le sable et plus gros que l'argile. Le mot désigne à la fois un dépôt naturel, laissé notamment par les cours d'eau, les lagunes ou le vent, et une classe de grains, que les géologues situent, selon les auteurs, entre 2 ou 4 microns et 63 microns (millièmes de millimètre). Ces grains sont pour la plupart des éclats de quartz. Les limons abondent dans de nombreux deltas et dans les lœss, dépôts apportés par le vent, dont certains portent des terres agricoles parmi les plus fertiles du globe. Ils sont en contrepartie très vulnérables à l'érosion et posent des difficultés aux constructeurs. 〔1, 2〕
+Le limon est une formation sédimentaire meuble, faite surtout de grains plus fins que le [sable](../../../../../92/c7/c5/fc/article-92c7c5fc1c0ecb6e649ab4ca/README.md) et plus gros que l'argile. Le mot désigne à la fois un dépôt naturel, laissé notamment par les cours d'eau, les lagunes ou le vent, et une classe de grains, que les géologues situent, selon les auteurs, entre 2 ou 4 microns et 63 microns (millièmes de millimètre). Ces grains sont pour la plupart des éclats de quartz. Les limons abondent dans de nombreux deltas et dans les lœss, dépôts apportés par le vent, dont certains portent des terres agricoles parmi les plus fertiles du globe. Ils sont en contrepartie très vulnérables à l'érosion et posent des difficultés aux constructeurs. 〔1, 2〕
 
 ## Un mot, plusieurs définitions
 
