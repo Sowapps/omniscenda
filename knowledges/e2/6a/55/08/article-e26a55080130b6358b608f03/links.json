@@ -41,7 +41,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "bbb2dd1f4d6a809f9516e59b996fdcccc502ed4f7094c9b75d9ff7dc03c72d19": [
+      [
+        582,
+        592,
+        "article-f4ae50b94338c8c81f5c5ee5"
+      ],
+      [
+        736,
+        751,
+        "article-f4ae50b94338c8c81f5c5ee5"
+      ]
+    ]
+  },
   "names": {
     "title": "Peau humaine",
     "proper": false,
