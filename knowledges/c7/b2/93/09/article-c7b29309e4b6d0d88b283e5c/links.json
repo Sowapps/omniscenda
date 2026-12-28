@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Forêt méditerranéenne",
+    "proper": false,
     "forms": [
+      "Forêt méditerranéenne",
+      "forêts méditerranéennes",
       "forêt de type méditerranéen"
     ]
   }
