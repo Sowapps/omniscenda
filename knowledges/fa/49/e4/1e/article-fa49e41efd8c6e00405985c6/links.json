@@ -1,6 +1,22 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "689f5e0aaf0f0736e661231d9aaf290d8e7bc02178f7099a19cf3708239ecb4e": [
+      [
+        498,
+        506,
+        "article-b07847ec5b5b6ab5d72486e0"
+      ]
+    ]
+  },
+  "refused": {
+    "689f5e0aaf0f0736e661231d9aaf290d8e7bc02178f7099a19cf3708239ecb4e": [
+      [
+        1007,
+        1011,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ]
+  },
   "names": {
     "title": "Pont du Forth",
     "proper": true,
