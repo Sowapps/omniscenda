@@ -187,7 +187,14 @@ final class PageEdition
             $rights($assets);
             $writer = new PageShelfWriter($stream);
             $ground = self::ground($lang, $state, $needs['applied'], $needs['code']);
-            $edition = (new PagePreparation($lang, $directory === null ? null : self::former($directory, $lang, $ground, $now)))->write($writer, $state, $needs['applied'], $rights);
+            $former = $directory === null ? null : self::former($directory, $lang, $ground, $now);
+            if ($former !== null) {
+                // A page taken again brings the moment when its rights end.
+                $from = max($from, $former->meta('from'));
+                $until = min($until ?? INF, $former->meta('until') ?? INF);
+                $until = $until === INF ? null : $until;
+            }
+            $edition = (new PagePreparation($lang, $former))->write($writer, $state, $needs['applied'], $rights);
             $writer->finish(['lang'=>$lang, 'own'=>$own, 'ground'=>$ground, 'catalogue'=>$needs['catalogue'], 'folder'=>InstalledCatalogue::path(),
                 'from'=>$from, 'until'=>$until, 'edition'=>$edition]);
             $needs['verify']();

@@ -30,6 +30,8 @@ sys.path.insert(0, str(APP / "bin"))
 sys.dont_write_bytecode = True
 PRODUCTION = 128  # MiB that the production gives to PHP.
 SIZE = 2000  # Knowledges of the second measure.
+# What a receipt proves: another version of one of these needs its own measures.
+MEASURED = ("app/bin", "app/src", "app/config", "app/public", "app/packages", "app/composer.lock", "tools/dev/checks/operations.py")
 PACKAGE = {"Accept": "application/vnd.os.pages+json"}
 
 # Operation: MiB, seconds, MiB of new disk. The same limits hold for the present knowledges and for 2,000.
@@ -223,9 +225,10 @@ def step(place, name):
             "O24": dict(scope="instance", destination=str(place / "site/backup.zip")),
         }
         if name.endswith("whole edition"):
-            made = call(home, "R05", scope="edition")
+            # Through the console, as an operator asks for it.
+            (place / "asked.json").write_text(json.dumps(dict(scope="edition")))
             with open(place / "whole.json", "w+b") as out:
-                made.write(out)
+                php("bin/console", "export:create", "--key-file", str(home / "keys/founder.key"), "--input", str(place / "asked.json"), keep=out)
                 out.seek(0)
                 receipt = json.loads(out.read(4096).split(b',"package":')[0] + b"}")  # Its head only: the rest stays on the disk.
             if name.startswith("R13"):
@@ -372,26 +375,26 @@ def renewed(table, site, facts, place, env, cache):
 
 
 def measured_code():
-    """What a measure proves: the programs and the settings of the application, as they are committed. Nothing when something is not."""
+    """The programs and the settings of the application, and this command, as they are committed. Nothing when something is not."""
     def git(*args):
         return sp.run(["git", "--no-optional-locks", *args], cwd=ROOT, capture_output=True, text=True)
-    parts = [f"HEAD:app/{name}" for name in ("bin", "src", "config")]
-    if git("status", "--porcelain", "--", *(part.removeprefix("HEAD:") for part in parts)).stdout:
+    if git("status", "--porcelain", "--", *MEASURED).stdout:
         return None
-    named = git("rev-parse", *parts)
+    named = git("rev-parse", *("HEAD:" + name for name in MEASURED))
     return hashlib.sha256(named.stdout.encode()).hexdigest() if named.returncode == 0 else None
 
 
-def receipt(only, size):
+def receipt(only, size, count):
+    """Keep how many knowledges were measured, so that the gate compares two real sizes."""
     code = measured_code()
     if code is None:
-        print("No receipt: the code of the application is not committed.")
+        print("No receipt: the measured code is not committed.")
         return
     path = ROOT / "local/state/measures" / f"{code}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     found = json.loads(path.read_bytes()) if path.exists() else {}
     for group in [only] if only else LIMITS:
-        found.setdefault(group, {})[size] = int(time.time())
+        found.setdefault(group, {})[size] = count
     path.write_text(json.dumps(found, indent=1) + "\n")
     print("Receipt", path.relative_to(ROOT))
 
@@ -458,8 +461,8 @@ def measure(args):
         expected = {name for group, rows in LIMITS.items() if args.only in (None, group) for name in rows}
         bad += table.bad + [f"{name}: no measure" for name in sorted(expected - table.done)]
     print("\nEvery operation holds its limits." if not bad else "\nREFUSED\n" + "\n".join(bad))
-    if not bad and (args.knowledges in (0, SIZE)):
-        receipt(args.only, "2000" if args.knowledges else "present")
+    if not bad and (not args.knowledges or args.knowledges >= SIZE):
+        receipt(args.only, "more" if args.knowledges else "present", facts["count"])
     return bool(bad)
 
 

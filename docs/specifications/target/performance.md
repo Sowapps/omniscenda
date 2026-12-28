@@ -14,7 +14,7 @@ The operator approved the plan OS-MEMOIRE version 2 on 28 December 2026. [Reader
 
 - A visit opens the page it shows and a light index. It never reads the text of the other pages. 64 MiB at most with 2,000 knowledges, under the 128 MiB of the production.
 - The pages of a language are prepared once for reading and for export, in groups, and shown in one operation. A visit that began on the former pages ends on them: its texts, copies and marks come from one edition.
-- When the installed knowledges only gained some, a visit is served at once with the former pages while the next ones are prepared beside it. A knowledge that was withdrawn, corrected or restricted waits for its own pages, and is never shown as it was. A change of a right, a decision, a private record or the code waits too, and so does a right that ends.
+- When the installed knowledges only gained some, a visit is served at once with the former pages while the next ones are prepared beside it. A knowledge that was withdrawn, corrected or restricted waits for its own pages, and is never shown as it was. A change of a right, a decision, a private record or the code waits too. A right that ends closes its pages at that moment, even when they were taken again from a former preparation.
 - A search reads the different words of each page, then opens the pages that can answer, in the order of the results, and stops when the asked part is complete. The results and their order stay the same.
 - The history of a knowledge reads its own record and its direct neighbours.
 - What a catalogue of a release holds is proved whole at each visit, as before. An edition received beside the instance is named by its content and proved before it is shown. A visit then proves its inventories.
@@ -31,7 +31,7 @@ The operator approved the plan OS-MEMOIRE version 2 on 28 December 2026. [Reader
 
 ## Qualification
 
-One command measures the memory, the time and the disk of every operation, with the present knowledges and with 2,000 whose words, links and lengths vary. It names the limit of each one. An operation that exceeds it, fails, or has no measure ends the command with an error. The gate before an integration refuses a change of the application without these measures on its exact code.
+One command measures the memory, the time and the disk of every operation, with the present knowledges and with 2,000 whose words, links and lengths vary. It names the limit of each one. An operation that exceeds it, fails, or has no measure ends the command with an error. The gate before an integration refuses a change of the application without these measures on its exact code. The two measures hold two real numbers of knowledges, and the second one is the larger. An operation is measured through the entry that people use.
 
 ## Finding an operation again
 

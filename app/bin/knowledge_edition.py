@@ -51,7 +51,7 @@ def written_by():
 @cache
 def read_by():
     """The code that serves the pages. What it accepted once needs no other look while it stays the same."""
-    return sha(b"\0".join(path.read_bytes() for path in sorted((APP / "src/PrivateV1").glob("*.php"))))
+    return sha(b"\0".join(path.read_bytes() for path in (APP / "bin/check-edition.php", *sorted((APP / "src/PrivateV1").glob("*.php")))))
 
 
 class Dossier:
@@ -303,8 +303,11 @@ def compose(chosen, project, former, pending, digests, need):
         made.add(key)
 
     for key in shown:
-        if key in again or not all([keep(name) for name in held.owned.get(key, ())]):
-            for name in [name for name in held.owned.get(key, ()) if name in files]:
+        owned = () if key in again else held.owned.get(key, ())
+        shared = [name for name in owned if keep(name)]
+        if key in again or len(shared) < len(owned):
+            # Only what was just shared leaves. Another knowledge can already have taken a former name of this one.
+            for name in shared:
                 (pending / name).unlink()
                 del files[name]
             render(key)

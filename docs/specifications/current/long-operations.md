@@ -40,4 +40,4 @@ The [target](../target/performance.md#finding-an-operation-again) keeps the requ
 | Back up and restore | O24 to O26 in `bin/v1_maintenance.py`, `bin/private.php backup` and `restore` | An archive proved after its writing, or an instance whose publications wait for a decision | The receipt of the operation |
 | Measure every operation | `tools/dev/checks/operations.py` | The table, then a receipt in `local/state/measures/` for the committed code | The output, line by line. Exit 1 names what exceeds |
 
-R12 checks a package that the caller sends, so it holds that package whole. Its size is limited to 64 MiB by the entry of the service, and not by the number of knowledges. The measure covers a selection. For a whole edition, `bin/page-package.py` checks the file on the computer that holds it.
+R12 checks a package that the caller supplies, so it holds that package whole, and its memory follows the size of that package. `bin/console` refuses more than 64 MiB. `bin/v1_reader.py --verify` reads a local file of any size. The measure covers a selection, and the check of a whole edition is not made lighter yet.

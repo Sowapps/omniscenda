@@ -35,16 +35,20 @@ class Review(unittest.TestCase):
             root = Path(d)
             (root / "tools/dev/checks").mkdir(parents=True)
             (root / "local/state/measures").mkdir(parents=True)
-            (root / "tools/dev/checks/operations.py").write_text('LIMITS = {"reading": {}, "exchange": {}}\ndef measured_code():\n    return "abc"\n')
+            (root / "tools/dev/checks/operations.py").write_text('SIZE = 2000\nLIMITS = {"reading": {}, "exchange": {}}\ndef measured_code():\n    return "abc"\n')
             measured = api["measured"]
             receipt = root / "local/state/measures/abc.json"
             with patch.dict(measured.__globals__, ROOT=root):
                 with self.assertRaisesRegex(ValueError, "not measured with this code"):
                     measured()
-                receipt.write_text(json.dumps(dict(reading={"present": 1, "2000": 1}, exchange={"present": 1})))
-                with self.assertRaisesRegex(ValueError, "exchange with 2000 knowledges"):
+                receipt.write_text(json.dumps(dict(reading={"present": 583, "more": 2000}, exchange={"present": 583})))
+                with self.assertRaisesRegex(ValueError, "exchange with 2,000 knowledges"):
                     measured()
-                receipt.write_text(json.dumps(dict(reading={"present": 1, "2000": 1}, exchange={"present": 1, "2000": 1})))
+                # Twice the same size proves nothing of the growth.
+                receipt.write_text(json.dumps(dict(reading={"present": 583, "more": 2000}, exchange={"present": 2000, "more": 2000})))
+                with self.assertRaisesRegex(ValueError, "more knowledges than the first"):
+                    measured()
+                receipt.write_text(json.dumps(dict(reading={"present": 583, "more": 2000}, exchange={"present": 583, "more": 2000})))
                 measured()
 
 

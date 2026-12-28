@@ -513,6 +513,18 @@ class ExchangeTests(unittest.TestCase):
             self.assert_reading(self.production, {n: row for n, row in self.base.items() if n != 1})
         self.assert_wire(1, known, commit=earlier)
 
+    def test_two_knowledges_with_the_same_file_name_both_stay(self):
+        """Two instances can choose the same name. The one read first takes it, and the other one gets its own."""
+        self.accept(self.forge, 5, entry(5))
+        name = f"{identity(5)}.json" if (self.forge.current() / f"knowledges/{identity(5)}.json").is_file() else "subject-5.json"
+        incoming = exchange.pack(identity(4), entry(4), group="catalogue/fixtures", alias="subject-4", filename=name, origin="production")
+        self.operation(self.forge.accept, incoming)
+        now = self.forge.current()
+        shown = exchange.Catalogue(now)
+        self.assertLessEqual({identity(4), identity(5)}, shown.dossiers().keys())
+        files, _ = exchange.assemble({**shown.dossiers(), **shown.withdrawn}, project())
+        self.assertEqual(files, tree.scan(now))
+
     def test_another_code_reads_the_present_edition_again(self):
         self.accept(self.forge, 4, entry(4, target=1))
         now = self.forge.current()

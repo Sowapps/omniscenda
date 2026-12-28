@@ -527,6 +527,32 @@ namespace {
             }
         });
 
+        $run('a page taken again keeps the end of its rights', static function () use ($id, $bundle, $policy, $save, $state, $home, $end, &$received, &$deliver): void {
+            $before = $GLOBALS['editionClock'];
+            $limited = 'article-' . str_repeat('5', 24);
+            $timed = $policy + ['expires_at'=>$end];
+            $files = [$id=>$bundle, $limited=>json_encode(['article'=>['slug'=>$limited] + article($limited, $timed, $timed), 'versions'=>[], 'history'=>[['id'=>$limited,'revision'=>1]]], JSON_THROW_ON_ERROR)];
+            putenv("OS_KNOWLEDGE_HOME=$received");
+            $save(['catalog'=>['omniscenda'=>ProjectArticle::record()] + array_intersect_key($state['catalog'], ['stable'=>true])] + $state);
+            try {
+                $GLOBALS['editionClock'] = $end - 1;
+                $deliver($files);
+                check(isset(PageEdition::prepare($home, 'en')['pages'][$limited]), 'The fixture must show the subject before its end.');
+                $new = 'article-' . str_repeat('6', 24);
+                $deliver($files + [$new=>str_replace($limited, $new, json_encode(['article'=>['slug'=>$limited] + article($limited, $policy, $policy), 'versions'=>[], 'history'=>[['id'=>$limited,'revision'=>1]]], JSON_THROW_ON_ERROR))]);
+                check(isset(PageEdition::prepare($home, 'en')['pages'][$limited]), 'A partial preparation keeps the subject before its end.');
+                $GLOBALS['editionClock'] = $end;
+                foreach ([false, true] as $export) {
+                    check(!isset(PageHttp::library($home, 'en', $export)['pages'][$limited]), 'A subject stayed readable after the end of its rights.');
+                }
+            } finally {
+                $GLOBALS['editionClock'] = $before;
+                putenv('OS_KNOWLEDGE_HOME');
+                InstalledCatalogue::forget();
+                $save($state);
+            }
+        });
+
         $run('a subject that closes another one changes the pages that name it', static function () use ($id, $bundle, $policy, $save, $state, $home, &$received, &$deliver): void {
             [$local, $needed] = ['local-subject', 'article-' . str_repeat('4', 24)];
             $named = json_decode($bundle, true);

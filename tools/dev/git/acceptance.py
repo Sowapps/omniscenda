@@ -44,8 +44,11 @@ def measured():
     code = tool["measured_code"]()
     path = ROOT / "local/state/measures" / f"{code}.json"
     found = json.loads(path.read_bytes()) if code and path.is_file() else {}
-    missing = [f"{group} with {size} knowledges" for group in tool["LIMITS"] for size in ("present", "2000") if size not in found.get(group, {})]
+    missing = [f"{group} with {name}" for group in tool["LIMITS"] for size, name in (("present", "the present knowledges"), ("more", f"{tool['SIZE']:,} knowledges"))
+               if size not in found.get(group, {})]
     require(not missing, "Operations not measured with this code, or over their limit: " + ", ".join(missing) + ". Run tools/dev/checks/operations.py")
+    require(all(row["more"] >= tool["SIZE"] and row["more"] > row["present"] for row in found.values()),
+            "The second measure must hold more knowledges than the first one. Give a larger number to --knowledges.")
 
 
 def gate(base, path, issue, git):
@@ -54,7 +57,7 @@ def gate(base, path, issue, git):
     require(not git("status", "--porcelain"), "Review the clean candidate")
     report = verify(ROOT / "local/state/waves" / str(issue), issue, head, contract(path))
     changes = git("diff", "--name-only", base+"..."+head, "--").decode().splitlines()
-    if any(re.match(r"app/(bin|src|config)/", p) for p in changes):
+    if any(p == part or p.startswith(part + "/") for p in changes for part in runpy.run_path(str(ROOT / "tools/dev/checks/operations.py"))["MEASURED"]):
         measured()
     if any(re.match(r"app/bin/(v1_(agent|source|note_composition)|investigate|model_adapter)", p) for p in changes):
         subprocess.run([sys.executable, "-IB", "tools/verify-v1.py", "agent-research"], cwd=ROOT, check=True)
