@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Tâche du traitement automatique des langues, en intelligence artificielle, qui consiste à produire par ordinateur une version abrégée d'un ou plusieurs textes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/usages",
+  "alias": "resume-automatique",
+  "filename": "article-97a76c73c3bb827ce118cdd6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c54c9bdd7adbb07c119de83e48f3cd21061da648b8a41829ddbbc046f9b7e9ef",
+    "layout.json": "e8291a4bfb20c1f28dff95b729337d1188f997bac9bb0a79b2e5e3e82d870b8e",
+    "links.json": "9cc8fe4241e5a701273ac56b8267d94b533d483b1dec056d3713759827a8af5d",
+    "record.json": "57b4ca18c6c547d2c47dcfd00fa036434511d0e2c0912330d202ab8df93e1094"
+  }
+}

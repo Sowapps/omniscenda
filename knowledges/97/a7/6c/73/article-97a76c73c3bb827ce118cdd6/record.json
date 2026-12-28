@@ -1,0 +1,268 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-97a76c73c3bb827ce118cdd6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le résumé automatique est une tâche du traitement automatique des langues, branche de l'intelligence artificielle consacrée au langage humain. Un programme y produit une version courte et fidèle d'un ou de plusieurs textes, afin de réduire l'effort nécessaire pour en prendre connaissance. Les recherches commencent dans les années 1950. On distingue deux grandes approches : l'extraction, qui reprend des phrases du texte d'origine, et l'abstraction, qui en formule de nouvelles. Les grands modèles de langue, programmes entraînés sur de vastes ensembles de textes, peuvent pratiquer l'une, l'autre ou un mélange des deux. Leurs résumés sont souvent fluides, mais un texte bien écrit peut contenir des informations absentes de la source. Vérifier la fidélité d'un résumé reste donc l'une des principales difficultés du domaine.",
+  "leadRefs": [
+    "source-31ad9d1a0e754578f07ab1df",
+    "source-e10c7c87bb7f95387416336c",
+    "source-deddbe1a7d20c7bf23973939",
+    "source-2e2d852c766793b0b2eb2f9c"
+  ],
+  "policy": {
+    "attribution": "Résumé automatique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des résumés pour différents besoins",
+      "refs": [
+        "source-50511f6373885a819a5102ff",
+        "source-31ad9d1a0e754578f07ab1df",
+        "source-2e2d852c766793b0b2eb2f9c"
+      ],
+      "text": "Il n'existe pas de définition précise de ce qu'un résumé doit contenir : une synthèse consacrée au domaine et diffusée sur arXiv, un site de prépublications scientifiques, y voit l'un des obstacles à son progrès. La réponse dépend de l'usage prévu.\n\nUne première distinction porte sur la source. Le système peut traiter un seul document, comme les tout premiers programmes, ou en réunir plusieurs. Une deuxième porte sur la demande. Un résumé générique cherche à rendre l'essentiel de ce que dit l'auteur. Un résumé orienté par une requête privilégie ce qui intéresse l'utilisateur, par exemple les événements liés à un personnage d'un récit.\n\nUne troisième distinction concerne la fonction. Un résumé dit indicatif décrit globalement un document, son but ou sa portée, sans en livrer le contenu. Il aide à décider s'il faut consulter l'original. D'autres résumés visent au contraire à transmettre les informations principales en évitant les redites.\n\nLes textes concernés sont variés : articles de presse, publications scientifiques, documents juridiques ou dossiers médicaux."
+    },
+    {
+      "heading": "Extraire ou reformuler",
+      "refs": [
+        "source-e10c7c87bb7f95387416336c",
+        "source-31ad9d1a0e754578f07ab1df",
+        "source-cebcfc68e7015501c0a2a65f",
+        "source-deddbe1a7d20c7bf23973939"
+      ],
+      "text": "Le résumé par extraction repère les phrases ou les passages jugés les plus importants et les assemble. Comme les mots viennent directement de la source, le résultat peut être exact, mais les phrases choisies ne s'enchaînent pas toujours bien.\n\nLe résumé par abstraction rédige de nouvelles phrases qui reformulent et regroupent les idées principales. Il se rapproche davantage d'une réécriture. Il est aussi plus complexe à réaliser, et les systèmes de ce type ont souvent eu du mal à rester cohérents et exacts.\n\nLa frontière n'est pas étanche. Un modèle présenté en 2017, appelé réseau pointeur-générateur, peut soit copier un mot du texte, soit en produire un autre. Ses auteurs le décrivent comme un équilibre entre les deux approches. Un second mécanisme garde la trace de ce qui a déjà été résumé, pour limiter les répétitions auxquelles les réseaux de neurones de cette génération étaient sujets."
+    },
+    {
+      "heading": "Des fréquences de mots aux réseaux de neurones",
+      "refs": [
+        "source-e84bb8425cdf55cce15f176b",
+        "source-31ad9d1a0e754578f07ab1df",
+        "source-e10c7c87bb7f95387416336c",
+        "source-50511f6373885a819a5102ff"
+      ],
+      "text": "Une revue de la littérature diffusée sur arXiv fait commencer le domaine avec un travail de Luhn paru en 1958. Sa méthode écarte les mots grammaticaux, comme les pronoms, les prépositions et les articles, ainsi que les mots les plus rares. Les autres sont tenus pour significatifs. Elle retient ensuite les phrases où ces mots sont nombreux et proches les uns des autres.\n\nUne autre synthèse distingue de grandes périodes. Avant les années 2000, les méthodes sont surtout statistiques et s'appuient sur des indices de surface, comme la fréquence des mots ou la position des phrases. Des années 2000 aux années 2010, l'apprentissage automatique, dans lequel le programme tire ses règles d'exemples, prend de l'importance. Il dépend encore beaucoup d'indices choisis à la main par des spécialistes.\n\nDans les années 2010, l'apprentissage profond, fondé sur des réseaux de neurones artificiels à plusieurs couches, permet de mieux tenir compte du contexte. Il fait progresser aussi bien l'extraction que l'abstraction. Ce découpage simplifie une évolution progressive : les méthodes d'une période ne disparaissent pas forcément à la suivante."
+    },
+    {
+      "heading": "Apprendre à partir d'exemples",
+      "refs": [
+        "source-cebcfc68e7015501c0a2a65f",
+        "source-deddbe1a7d20c7bf23973939",
+        "source-31ad9d1a0e754578f07ab1df",
+        "source-e4fec34461b94dd1865af25a",
+        "source-88565b7c09822eda95b9cc40",
+        "source-bc89ed6ea18f6afe106c32f3"
+      ],
+      "text": "Beaucoup de systèmes neuronaux apprennent à partir de paires formées d'un texte et de son résumé. Le corpus CNN/Daily Mail en est un exemple. Dans la version utilisée par l'étude de 2017 sur le réseau pointeur-générateur, il compte 287 226 paires pour l'entraînement. Ses articles de presse en ligne ont en moyenne 39 phrases, et leurs résumés 3,75.\n\nLes modèles préentraînés acquièrent d'abord des connaissances générales sur de grandes quantités de textes. BART apprend ainsi à reconstituer des phrases volontairement altérées. Pegasus, conçu pour le résumé, apprend à retrouver des phrases supprimées d'un document.\n\nLes grands modèles de langue peuvent aussi résumer à partir d'une simple consigne, sans exemple préalable. Une étude de Tianyi Zhang et de ses collègues, diffusée sur arXiv en 2023 puis parue dans la revue Transactions of the Association for Computational Linguistics, a comparé dix de ces modèles sur des articles de presse. Selon elle, l'élément décisif est l'entraînement à suivre des instructions, et non la taille du modèle. Ce constat porte sur les modèles testés alors et sur le résumé d'actualités. Il ne dit rien des modèles apparus depuis."
+    },
+    {
+      "heading": "Mesurer la qualité d'un résumé",
+      "refs": [
+        "source-50511f6373885a819a5102ff",
+        "source-e84bb8425cdf55cce15f176b",
+        "source-cebcfc68e7015501c0a2a65f",
+        "source-e4fec34461b94dd1865af25a",
+        "source-deddbe1a7d20c7bf23973939",
+        "source-88565b7c09822eda95b9cc40",
+        "source-2e2d852c766793b0b2eb2f9c"
+      ],
+      "text": "Une famille de mesures automatiques très employée, ROUGE, compare le résumé produit à un ou plusieurs résumés de référence, généralement écrits par des humains. Sa forme la plus simple calcule la part des mots, ou des suites de mots, de la référence qui se retrouvent dans le résumé.\n\nCe calcul mesure une ressemblance et non la vérité du contenu. Un même texte admet plusieurs bons résumés. Les auteurs de l'étude de 2017 sur le réseau pointeur-générateur citent une phrase valable qui obtient un score de 0 par rapport à la référence. Ils constatent aussi que reprendre simplement les trois premières phrases d'un article de presse donne un score très difficile à dépasser.\n\nLa référence elle-même peut être mauvaise. Dans l'étude de Tianyi Zhang et de ses collègues, des évaluateurs ont jugé les résumés de référence de deux corpus courants inférieurs à ceux de la plupart des systèmes automatiques.\n\nOn recourt donc aussi au jugement humain, qui varie d'une personne à l'autre. Une autre voie consiste à observer si le résumé permet d'accomplir une tâche. Dans l'évaluation SUMMAC, décrite en 1999, des participants devaient dire si un document correspondait à un sujet donné, en lisant soit le texte, soit son résumé."
+    },
+    {
+      "heading": "Les informations inventées",
+      "refs": [
+        "source-deddbe1a7d20c7bf23973939"
+      ],
+      "text": "On appelle « hallucination » un contenu du résumé que le texte source ne justifie pas. Elle est intrinsèque quand le système déforme des informations présentes dans la source, et extrinsèque quand il en ajoute qu'on ne peut pas en déduire directement. Une information ajoutée peut être vraie : le résumé est alors infidèle au texte sans être faux.\n\nUne étude publiée en 2020 par Joshua Maynez et ses collègues a fait examiner par des annotateurs des résumés d'une seule phrase portant sur 500 articles de la BBC. Plus de 70 % de ces résumés contenaient des hallucinations. La plupart étaient extrinsèques, et plus de 90 % de ces ajouts étaient erronés. Les résumés de référence du corpus, tirés des phrases d'introduction des articles, comportaient eux aussi souvent des éléments absents du reste du texte.\n\nCes proportions ne valent pas pour tous les outils. Elles concernent les modèles testés à cette date, et un exercice extrême, puisqu'il fallait tout dire en une phrase. L'étude observe d'ailleurs que les modèles préentraînés produisaient des résumés plus fidèles que les autres. Elle montre aussi que ROUGE reflète moins bien la fidélité que des outils qui vérifient si le résumé découle logiquement du texte."
+    },
+    {
+      "heading": "Face aux rédacteurs humains",
+      "refs": [
+        "source-e4fec34461b94dd1865af25a",
+        "source-88565b7c09822eda95b9cc40"
+      ],
+      "text": "Tianyi Zhang et ses collègues ont aussi demandé à des rédacteurs indépendants de résumer une centaine d'articles issus de deux corpus de presse. Le meilleur modèle testé, Instruct Davinci, a été jugé d'un niveau comparable à celui de ces rédacteurs. Son style différait pourtant : il reformulait beaucoup moins et assemblait davantage de passages copiés.\n\nCe résultat ne signifie pas que la machine égale l'être humain pour tout type de résumé. Les jugements variaient nettement selon les évaluateurs, et l'essai se limitait à des articles de presse pris un par un. Il ne renseigne ni sur les textes spécialisés, ni sur la synthèse de plusieurs sources."
+    },
+    {
+      "heading": "Le cas sensible des dossiers médicaux",
+      "refs": [
+        "source-2e2d852c766793b0b2eb2f9c"
+      ],
+      "text": "Résumer des dossiers de patients pourrait faire gagner du temps aux médecins, mais une erreur sur les antécédents, les analyses ou les médicaments peut les induire en erreur et nuire au malade.\n\nUne étude pilote publiée en 2025 dans la revue Diagnostics a examiné 180 résumés, produits par six modèles à partir de 30 dossiers. Les spécialistes ont donné des notes assez élevées à la grammaire et à la cohérence de la plupart des modèles. En revanche, ni les mesures automatiques ni d'autres modèles de langue employés comme juges ne repéraient les hallucinations de façon fiable.\n\nLes auteurs jugent la technique prometteuse, mais estiment difficile d'automatiser entièrement son contrôle. Ils envisagent plutôt un premier tri automatique qui signale les défauts possibles à un expert. L'échantillon est petit et ses conclusions sont présentées comme préliminaires."
+    },
+    {
+      "heading": "La diversité des langues",
+      "refs": [
+        "source-50511f6373885a819a5102ff",
+        "source-cebcfc68e7015501c0a2a65f",
+        "source-deddbe1a7d20c7bf23973939",
+        "source-e4fec34461b94dd1865af25a"
+      ],
+      "text": "Une grande partie des résultats cités plus haut provient de textes de presse en anglais. Ils ne suffisent pas à prédire la qualité obtenue dans une autre langue.\n\nDes campagnes d'évaluation ont cherché à élargir le champ. En 2013, l'atelier MultiLing a proposé une épreuve de résumé de plusieurs documents, dont les langues comprenaient le français, le chinois, l'hindi, le roumain et l'espagnol. Une autre épreuve, consacrée au résumé d'un seul document, portait sur 40 langues, avec 30 textes par langue tirés de Wikipédia. Ces corpus restaient petits et servaient à comparer des systèmes de l'époque. Ils ne disent rien des performances des grands modèles de langue apparus depuis."
+    }
+  ],
+  "slug": "article-97a76c73c3bb827ce118cdd6",
+  "sources": [
+    {
+      "edition": "web-7ded9b90c9e74890 · 2026-12-28 · a7e48e9b3d99ce0b33e5f17897e081b8e68bef3c06877a926aad46a2b1b8de33",
+      "id": "source-31ad9d1a0e754578f07ab1df",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2403.02901",
+      "policy": {
+        "attribution": "[2403.02901] 1Introduction · web-7ded9b90c9e74890 · 2026-12-28 · a7e48e9b3d99ce0b33e5f17897e081b8e68bef3c06877a926aad46a2b1b8de33",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2403.02901] 1Introduction · web-7ded9b90c9e74890 · 2026-12-28 · a7e48e9b3d99ce0b33e5f17897e081b8e68bef3c06877a926aad46a2b1b8de33",
+      "url": ""
+    },
+    {
+      "edition": "web-23e0196bcdfc23f7 · 2026-12-28 · c88819fd55eda86ca42fc95993af78f2d650e2ef183ec1a5648bfb6d3d6f2c68",
+      "id": "source-e10c7c87bb7f95387416336c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2310.09411",
+      "policy": {
+        "attribution": "[2310.09411] Surveying the Landscape of Text Summarization with Deep Learning: A Comprehensive Review · web-23e0196bcdfc23f7 · 2026-12-28 · c88819fd55eda86ca42fc95993af78f2d650e2ef183ec1a5648bfb6d3d6f2c68",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2310.09411] Surveying the Landscape of Text Summarization with Deep Learning: A Comprehensive Review · web-23e0196bcdfc23f7 · 2026-12-28 · c88819fd55eda86ca42fc95993af78f2d650e2ef183ec1a5648bfb6d3d6f2c68",
+      "url": ""
+    },
+    {
+      "edition": "web-54bbfda0cff7127a · 2026-12-28 · 04f8365a9a117e663ad7fb11d32d74599d4e75e3744a92db5dcbf9041ff59aae",
+      "id": "source-deddbe1a7d20c7bf23973939",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2005.00661",
+      "policy": {
+        "attribution": "[2005.00661] On Faithfulness and Factuality in Abstractive Summarization · web-54bbfda0cff7127a · 2026-12-28 · 04f8365a9a117e663ad7fb11d32d74599d4e75e3744a92db5dcbf9041ff59aae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2005.00661] On Faithfulness and Factuality in Abstractive Summarization · web-54bbfda0cff7127a · 2026-12-28 · 04f8365a9a117e663ad7fb11d32d74599d4e75e3744a92db5dcbf9041ff59aae",
+      "url": ""
+    },
+    {
+      "edition": "PMC12786185 · 2026-12-28 · cbb62e7ea24703e58670e32f0c4cb28ea8f41da46e05ec3d66959b9da6dc00df",
+      "id": "source-2e2d852c766793b0b2eb2f9c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12786185.1/PMC12786185.1.xml",
+      "policy": {
+        "attribution": "Evaluating Medical Text Summaries Using Automatic Evaluation Metrics and LLM-as-a-Judge Approach: A Pilot Study · PMC12786185 · 2026-12-28 · cbb62e7ea24703e58670e32f0c4cb28ea8f41da46e05ec3d66959b9da6dc00df",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Evaluating Medical Text Summaries Using Automatic Evaluation Metrics and LLM-as-a-Judge Approach: A Pilot Study · PMC12786185 · 2026-12-28 · cbb62e7ea24703e58670e32f0c4cb28ea8f41da46e05ec3d66959b9da6dc00df",
+      "url": ""
+    },
+    {
+      "edition": "web-7d7448642f792472 · 2026-12-28 · 7a5dee7a7a818a035406ba974d65addf994a4e67da8fa2bd5b153d3a7f092d66",
+      "id": "source-50511f6373885a819a5102ff",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1904.00688",
+      "policy": {
+        "attribution": "[1904.00688] Automatic text summarization: What has been done and what has to be done · web-7d7448642f792472 · 2026-12-28 · 7a5dee7a7a818a035406ba974d65addf994a4e67da8fa2bd5b153d3a7f092d66",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1904.00688] Automatic text summarization: What has been done and what has to be done · web-7d7448642f792472 · 2026-12-28 · 7a5dee7a7a818a035406ba974d65addf994a4e67da8fa2bd5b153d3a7f092d66",
+      "url": ""
+    },
+    {
+      "edition": "web-a41074f0ec1babce · 2026-12-28 · 69da1e3c5f45477092a9ab278ec943cf2f424a3c2acd0a83e0a8a31c23c410d3",
+      "id": "source-cebcfc68e7015501c0a2a65f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1704.04368",
+      "policy": {
+        "attribution": "[1704.04368] Get To The Point: Summarization with Pointer-Generator Networks · web-a41074f0ec1babce · 2026-12-28 · 69da1e3c5f45477092a9ab278ec943cf2f424a3c2acd0a83e0a8a31c23c410d3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1704.04368] Get To The Point: Summarization with Pointer-Generator Networks · web-a41074f0ec1babce · 2026-12-28 · 69da1e3c5f45477092a9ab278ec943cf2f424a3c2acd0a83e0a8a31c23c410d3",
+      "url": ""
+    },
+    {
+      "edition": "web-facbec9421c1255c · 2026-12-28 · a32ba1e0d071807f0ba5a3164fa29c981bd897742a295ba1ccd84994eaa1537e",
+      "id": "source-e84bb8425cdf55cce15f176b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2301.03403",
+      "policy": {
+        "attribution": "[2301.03403] A comprehensive review of automatic text summarization techniques: method, data, evaluation and coding · web-facbec9421c1255c · 2026-12-28 · a32ba1e0d071807f0ba5a3164fa29c981bd897742a295ba1ccd84994eaa1537e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2301.03403] A comprehensive review of automatic text summarization techniques: method, data, evaluation and coding · web-facbec9421c1255c · 2026-12-28 · a32ba1e0d071807f0ba5a3164fa29c981bd897742a295ba1ccd84994eaa1537e",
+      "url": ""
+    },
+    {
+      "edition": "web-44f5488b662743ce · 2026-12-28 · 277cf3d32b273b8fc5f50560389d836be9de3dd7d0c6c26377bfee42617d2fe1",
+      "id": "source-e4fec34461b94dd1865af25a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2301.13848",
+      "policy": {
+        "attribution": "[2301.13848] Benchmarking Large Language Models for News Summarization · web-44f5488b662743ce · 2026-12-28 · 277cf3d32b273b8fc5f50560389d836be9de3dd7d0c6c26377bfee42617d2fe1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2301.13848] Benchmarking Large Language Models for News Summarization · web-44f5488b662743ce · 2026-12-28 · 277cf3d32b273b8fc5f50560389d836be9de3dd7d0c6c26377bfee42617d2fe1",
+      "url": ""
+    },
+    {
+      "edition": "web-b2e1a19245d15275 · 2026-12-28 · 856cb3bc4e9a632a2318f6b10b6b9f123eb6763e3053f141e53e94527865dc1a",
+      "id": "source-88565b7c09822eda95b9cc40",
+      "locator": "https://aclanthology.org/2024.tacl-1.3/",
+      "policy": {
+        "attribution": "Benchmarking Large Language Models for News Summarization - ACL Anthology · web-b2e1a19245d15275 · 2026-12-28 · 856cb3bc4e9a632a2318f6b10b6b9f123eb6763e3053f141e53e94527865dc1a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Benchmarking Large Language Models for News Summarization - ACL Anthology · web-b2e1a19245d15275 · 2026-12-28 · 856cb3bc4e9a632a2318f6b10b6b9f123eb6763e3053f141e53e94527865dc1a",
+      "url": ""
+    },
+    {
+      "edition": "web-dc615dd1fe44e08e · 2026-12-28 · dec0a8a8b915bd74267c18918a664e5f1f29f613d4d6bfe520e85093f8199e08",
+      "id": "source-bc89ed6ea18f6afe106c32f3",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2501.18128",
+      "policy": {
+        "attribution": "[2501.18128] Unraveling the Capabilities of Language Models in News Summarization · web-dc615dd1fe44e08e · 2026-12-28 · dec0a8a8b915bd74267c18918a664e5f1f29f613d4d6bfe520e85093f8199e08",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2501.18128] Unraveling the Capabilities of Language Models in News Summarization · web-dc615dd1fe44e08e · 2026-12-28 · dec0a8a8b915bd74267c18918a664e5f1f29f613d4d6bfe520e85093f8199e08",
+      "url": ""
+    }
+  ],
+  "title": "Résumé automatique",
+  "type": "Article"
+}
