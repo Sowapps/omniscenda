@@ -1,6 +1,57 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9dc7285c431e35b4b6d04130cfae3dd4b662ee6d86f7b0f57fc52cd5a66c7049": [
+      [
+        107,
+        132,
+        "article-f4895000f177729e710b434f"
+      ]
+    ],
+    "295a43a9ed3abb5b288e2b0dfa532de9f47be8bdcdeca8f459d8d86a862218f7": [
+      [
+        37,
+        44,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "e4b34cbe397a9627ed4b9eb7ae53b894b8e563002412c68b12e99a4e6f07538e": [
+      [
+        1484,
+        1494,
+        "article-d407a5255ae4cb03436d0469"
+      ]
+    ],
+    "1e4e8b81c6be6860b0b80902d32a6b14a5a75cd443b7d0b4181e7903ed57f352": [
+      [
+        1055,
+        1067,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
+  "refused": {
+    "cabde3beb88c4cfa2fa1b5ec20941917f8dafe566e595158b5d357240f01a50b": [
+      [
+        73,
+        84,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "e4b34cbe397a9627ed4b9eb7ae53b894b8e563002412c68b12e99a4e6f07538e": [
+      [
+        980,
+        983,
+        "article-3bd31de3959db0b305f21028"
+      ]
+    ],
+    "1e4e8b81c6be6860b0b80902d32a6b14a5a75cd443b7d0b4181e7903ed57f352": [
+      [
+        277,
+        288,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
   "names": {
     "title": "Réseau de neurones convolutif",
     "proper": false,
