@@ -1,6 +1,61 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "362e6451a5c0fcf87c3142e30893d991a15d50dae4664f62771f908042751862": [
+      [
+        188,
+        196,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "49c6995f632adc03ea65df0634a319ec31391ec4958d2ac39c5e58a849248a27": [
+      [
+        341,
+        344,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "d0a8a2f5f8c9a69ee064a4f1e28386ac5aa296fc6d820fa05a102ccc3117f904": [
+      [
+        226,
+        229,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ],
+      [
+        676,
+        678,
+        "article-cc06ccd6187ad3c265c97c6a"
+      ],
+      [
+        808,
+        812,
+        "article-92e43fa1622ea551ef80d51b"
+      ],
+      [
+        1537,
+        1541,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        1545,
+        1548,
+        "article-0dfc92aca02920fc93b90f67"
+      ],
+      [
+        1936,
+        1961,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
+  "refused": {
+    "d0a8a2f5f8c9a69ee064a4f1e28386ac5aa296fc6d820fa05a102ccc3117f904": [
+      [
+        753,
+        755,
+        "article-cc06ccd6187ad3c265c97c6a"
+      ]
+    ]
+  },
   "names": {
     "title": "Internet Engineering Task Force",
     "proper": true,
