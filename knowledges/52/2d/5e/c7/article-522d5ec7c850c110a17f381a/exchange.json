@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Algorithme de parcours de graphe ou d'arbre, en informatique, qui explore les sommets par distance croissante depuis une source, au moyen d'une file.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/algorithmes",
+  "alias": "parcours-en-largeur",
+  "filename": "article-522d5ec7c850c110a17f381a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8738da827fb6832fdd9a4abd8650624692b2f1a4bb16b8584879c48bbc4d8a84",
+    "layout.json": "c0aa12fdc4a16e6a287ac033e930b8808636f5f50f8f7bd286fe72fb7e1981b5",
+    "links.json": "070089883b1b19072ab3bd1e60f85c69dbcaf7afcda229651c48712d7ae014ed",
+    "record.json": "4ef4729cdf41c4d43b1183b04c122e74bd65bd7a11708e942d53343220c9e103"
+  }
+}

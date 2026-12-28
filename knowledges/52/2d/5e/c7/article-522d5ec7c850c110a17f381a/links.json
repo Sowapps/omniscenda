@@ -1,0 +1,12 @@
+{
+  "texts": {},
+  "refused": {},
+  "names": {
+    "title": "Parcours en largeur",
+    "forms": [
+      "algorithme de parcours en largeur",
+      "BFS",
+      "breadth-first search"
+    ]
+  }
+}
