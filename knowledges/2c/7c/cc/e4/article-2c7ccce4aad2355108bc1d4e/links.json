@@ -3,9 +3,21 @@
   "refused": {
     "cae94666861eb0ca4c0e631595894824f0ed297750e60d7b38a6bad1a2c6672b": [
       [
+        3,
+        10,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
         142,
         151,
         "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "bb398bfeb8387af6fe704b7d778ba69983066acd0f5c2288bf8b5777c05dfe3d": [
+      [
+        214,
+        221,
+        "article-df552bbf0e05be97189c3dad"
       ]
     ]
   },
