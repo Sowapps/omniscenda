@@ -28,9 +28,29 @@
         1589,
         "article-3cec1d46d8d0e7edb6412023"
       ]
+    ],
+    "d4a1c3d425e1eabab9bea694ea30fefb164e197ff2a15317679b5641fd62b964": [
+      [
+        1172,
+        1184,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "d4a1c3d425e1eabab9bea694ea30fefb164e197ff2a15317679b5641fd62b964": [
+      [
+        4,
+        16,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ],
+      [
+        364,
+        384,
+        "article-c6c90d65fabecc02d62bd252"
+      ]
+    ]
+  },
   "names": {
     "title": "Rétrécissement mitral",
     "proper": false,
