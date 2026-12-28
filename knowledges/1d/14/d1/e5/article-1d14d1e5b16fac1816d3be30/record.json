@@ -1,0 +1,151 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-1d14d1e5b16fac1816d3be30",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'espérance de vie est un indicateur statistique qui estime la durée moyenne de vie d'une population. Dans son usage le plus courant, dit « du moment » ou « de période », elle répond à une question théorique : combien d'années vivraient en moyenne des nouveau-nés s'ils étaient exposés, tout au long de leur existence, aux taux de mortalité observés pendant une période donnée, souvent une année ? C'est donc un résumé de la mortalité de cette période, et non une prédiction de la durée de vie d'une personne. Selon une étude internationale parue en 2025 dans The Lancet, l'espérance de vie mondiale à la naissance est passée de 49,5 ans en 1950 à 73,8 ans en 2023, avec de fortes différences entre les sexes et entre les régions.",
+  "leadRefs": [
+    "source-69ef7c832f017ed3b23e2ba5",
+    "source-a1641f0985098ed90c7ac79a"
+  ],
+  "policy": {
+    "attribution": "Espérance de vie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le calcul à partir d'une table de mortalité",
+      "refs": [
+        "source-128176dbdfccfc699de1ec74",
+        "source-69ef7c832f017ed3b23e2ba5"
+      ],
+      "text": "Le calcul repose sur une table de mortalité. Ce tableau donne, pour chaque âge, la probabilité de mourir, le nombre de survivants et l'espérance de vie. Pour l'indicateur de période, on applique à une génération fictive les taux de mortalité relevés au même moment chez des personnes d'âges différents. L'espérance de vie est la durée moyenne vécue par cette génération imaginaire.\n\nLa période retenue n'est pas toujours une année unique. L'Office for National Statistics, l'institut statistique britannique, établit ses tables nationales sur trois années consécutives. Il atténue ainsi les variations annuelles du nombre de décès dues à des événements saisonniers comme la grippe.\n\nL'indicateur peut se calculer à tout âge. À la naissance, il dépend beaucoup de la mortalité des premières années de la vie. À un âge plus élevé, il ne concerne que les personnes déjà parvenues à cet âge. Le site Our World in Data cite ainsi une estimation des Nations unies pour 2005 : dans le monde, un jeune de 15 ans pouvait espérer vivre encore 58,6 ans en moyenne, donc atteindre 73,6 ans, si la mortalité de 2005 restait inchangée."
+    },
+    {
+      "heading": "Période et génération, deux mesures distinctes",
+      "refs": [
+        "source-128176dbdfccfc699de1ec74",
+        "source-69ef7c832f017ed3b23e2ba5"
+      ],
+      "text": "L'espérance de vie de période se distingue de celle de génération, aussi appelée « de cohorte ». La seconde porte sur un groupe réel de personnes nées la même année. Elle n'est connue avec certitude qu'une fois tout le groupe décédé. Avant cela, les statisticiens complètent les taux observés par des projections, qui comportent une part de jugement.\n\nPrenons l'espérance de vie à 65 ans en 2020. La mesure de période utilise les taux de 2020 pour tous les âges à partir de 65 ans. La mesure de génération prend le taux de 2020 à 65 ans, celui de 2021 à 66 ans, celui de 2022 à 67 ans, et ainsi de suite.\n\nLes deux résultats ne coïncideraient que si la mortalité à chaque âge ne changeait jamais. Quand elle recule, la mesure de période est la plus basse. Pour les générations nées entre 1950 et 2000 en Angleterre et au pays de Galles, l'Office for National Statistics évalue l'écart à la naissance à environ 8 à 10 ans. Ce chiffre dépend en partie de projections, puisque ces générations ne sont pas éteintes.\n\nChaque mesure a son usage. L'institut britannique juge celle de génération plus appropriée pour estimer combien de temps vivront en moyenne des personnes d'un âge donné. Celle de période permet de comparer objectivement la mortalité passée entre dates, régions ou pays."
+    },
+    {
+      "heading": "Les erreurs de lecture fréquentes",
+      "refs": [
+        "source-69ef7c832f017ed3b23e2ba5"
+      ],
+      "text": "La première erreur consiste à prendre cette moyenne pour l'âge habituel du décès. Our World in Data donne l'exemple de l'Afrique du Sud, où l'espérance de vie était de 52,2 ans en 2009. Très peu des enfants nés cette année-là mourront à cet âge précis : la plupart mourront bien plus tôt ou bien plus tard.\n\nUne deuxième erreur est de croire qu'une faible espérance de vie à la naissance signifie l'absence de personnes âgées. Lorsque beaucoup d'enfants meurent très jeunes, la moyenne baisse fortement, alors que ceux qui survivent à l'enfance vivent souvent bien plus longtemps.\n\nUne troisième erreur est de lire le chiffre d'une année comme le destin des enfants nés cette année-là. Au Japon, l'espérance de vie de période était de 82,3 ans en 2005 et de 84,6 ans en 2019. La mortalité ayant reculé entre ces deux dates, le chiffre de 2005 tend à sous-estimer la durée de vie moyenne des enfants nés alors.\n\nEnfin, l'indicateur décrit un groupe. Il ne tient pas compte des caractéristiques propres à une personne, comme son mode de vie, et ne permet donc pas de prévoir la durée de sa vie."
+    },
+    {
+      "heading": "La progression mondiale depuis le milieu du vingtième siècle",
+      "refs": [
+        "source-a1641f0985098ed90c7ac79a"
+      ],
+      "text": "L'étude de 2025 parue dans The Lancet, issue du programme sur la charge mondiale de morbidité (Global Burden of Disease), couvre 204 pays et territoires à partir de 1950. Elle ne renseigne donc pas sur les progrès antérieurs. De 1950 à 2023, l'espérance de vie mondiale à la naissance y passe de 51,2 à 76,3 ans pour les femmes et de 47,9 à 71,5 ans pour les hommes. Elle a augmenté dans tous les pays et territoires étudiés.\n\nCette hausse n'a pas été régulière. L'étude relève une stagnation entre 1970 et 2000 dans l'ensemble formé par l'Europe centrale, l'Europe orientale et l'Asie centrale, puis une autre entre 1980 et 2000 en Afrique subsaharienne. En 1960, une famine a fait reculer l'indicateur dans l'ensemble regroupant l'Asie du Sud-Est, l'Asie de l'Est et l'Océanie.\n\nLa mortalité n'évolue pas non plus de la même façon à tous les âges. Entre 2011 et 2023, celle des moins de 5 ans a baissé de 67,7 % en Asie de l'Est. Dans la même période, celle des 25-29 ans a augmenté de 31,7 % dans la région que l'étude nomme Amérique du Nord à haut revenu. Une même espérance de vie peut ainsi recouvrir des situations différentes selon l'âge."
+    },
+    {
+      "heading": "Le choc de la pandémie de Covid",
+      "refs": [
+        "source-e10066a11ff117f98642dd9e",
+        "source-69ef7c832f017ed3b23e2ba5",
+        "source-a1641f0985098ed90c7ac79a"
+      ],
+      "text": "La pandémie de Covid-19 montre comment une crise se répercute sur l'indicateur. L'Organisation mondiale de la santé (OMS), dans son rapport statistique de 2024, estime que l'espérance de vie mondiale a perdu 1,8 an entre 2019 et 2021. Elle est alors tombée à 71,4 ans, son niveau de 2012. Le recul a atteint environ 3 ans dans les régions OMS des Amériques et de l'Asie du Sud-Est, contre moins de 0,1 an dans celle du Pacifique occidental.\n\nUne telle baisse ne signifie pas que chaque personne a perdu 1,8 an de vie. L'indicateur de période applique la mortalité exceptionnelle de 2021 à toute une existence fictive. Il réagit donc vite à une crise et peut remonter quand la mortalité redescend.\n\nC'est ce que constate l'étude de 2025 parue dans The Lancet. L'espérance de vie mondiale y retrouve globalement en 2023 son niveau de 2019 : 76,3 ans pour les femmes aux deux dates, et 71,5 ans pour les hommes, contre 71,4 ans en 2019. Cette moyenne masque des trajectoires inégales. Si l'on considère les taux de mortalité corrigés des différences d'âge entre populations, 126 pays et territoires sur 204 étaient revenus en 2023 au niveau d'avant la pandémie ou à un niveau plus bas."
+    },
+    {
+      "heading": "Les écarts entre régions, pays et sexes",
+      "refs": [
+        "source-a1641f0985098ed90c7ac79a"
+      ],
+      "text": "En 2023, selon l'étude parue dans The Lancet en 2025, l'espérance de vie à la naissance atteignait 83,7 ans pour les femmes et 78,5 ans pour les hommes dans le groupe de pays que l'étude classe à haut revenu. En Afrique subsaharienne, elle était de 66,1 ans pour les femmes et de 62,2 ans pour les hommes. Parmi les pays et territoires de plus de 1 million d'habitants, les valeurs les plus élevées étaient celles de Singapour, avec 87,5 ans pour les femmes et 83,1 ans pour les hommes. Les plus basses étaient de 55,9 ans pour les femmes, en République centrafricaine, et de 54,1 ans pour les hommes, au Soudan du Sud.\n\nLes auteurs comparent aussi ces résultats à un indice sociodémographique, qui situe le niveau de développement social et économique d'un territoire. En 2023, l'espérance de vie était de 66,3 ans dans le groupe où cet indice est le plus faible et de 79,5 ans dans celui où il est le plus élevé. Le lien n'est pas mécanique : 123 des 204 pays et territoires avaient une espérance de vie supérieure à celle que laissait attendre leur indice. Cette association ne suffit pas à prouver une relation de cause à effet.\n\nÀ l'échelle mondiale, les femmes ont une espérance de vie plus longue que les hommes en 1950 comme en 2023. Ces chiffres mesurent l'écart, mais n'en donnent pas les causes."
+    },
+    {
+      "heading": "Vivre longtemps et vivre en bonne santé",
+      "refs": [
+        "source-128176dbdfccfc699de1ec74",
+        "source-e10066a11ff117f98642dd9e"
+      ],
+      "text": "L'espérance de vie compte les années vécues, quel que soit l'état de santé. Un indicateur complémentaire, l'espérance de vie en bonne santé, estime combien de temps une population peut espérer vivre en bonne santé.\n\nPour 2021, l'OMS estimait l'espérance de vie mondiale à 71,4 ans et l'espérance de vie en bonne santé à 61,9 ans. Une partie de l'existence moyenne se déroule donc avec une santé altérée. La différence entre les deux chiffres ne dit pas à quel âge les problèmes surviennent ni comment ils se répartissent entre les personnes.\n\nLa pandémie de Covid-19 a fait reculer les deux indicateurs. Selon le rapport de l'OMS de 2024, entre 2019 et 2021, l'espérance de vie mondiale a perdu 1,8 an et l'espérance de vie en bonne santé 1,5 an. L'une et l'autre sont ainsi revenues à leur niveau de 2012.\n\nAucun des deux indicateurs ne précise de quoi meurt une population. Il faut pour cela des statistiques sur les causes de décès. Selon le même rapport, les maladies non transmissibles, comme les maladies cardiaques, les accidents vasculaires cérébraux, les cancers ou le diabète, représentaient 74 % des décès dans le monde en 2019."
+    },
+    {
+      "heading": "La fiabilité des estimations",
+      "refs": [
+        "source-a1641f0985098ed90c7ac79a"
+      ],
+      "text": "La qualité du résultat dépend de celle des données sur les décès et sur la population. L'étude de 2025 parue dans The Lancet réunit 24 025 sources, dont des registres d'état civil, des recensements et des enquêtes. Un modèle statistique en tire des estimations par sexe et par territoire, pour 25 groupes d'âge. Il s'agit donc d'estimations, et non d'un simple décompte des décès.\n\nLes auteurs accompagnent leurs résultats d'intervalles d'incertitude à 95 %, qui indiquent une plage de valeurs plausibles d'après leur modèle. Pour les femmes, en 2023, cet intervalle va de 76,0 à 76,6 ans dans le monde. Il est plus large en République centrafricaine : de 54,6 à 57,1 ans.\n\nLes méthodes évoluent également. Par rapport à la version précédente de ces travaux, la mortalité des 5-14 ans en Afrique subsaharienne a été réévaluée à la hausse de 87,3 % en moyenne pour la période 1950-2021. Celle des personnes de 50 ans et plus y a été revue à la baisse de 13,2 %. Une différence entre deux publications peut donc venir du calcul autant que d'un changement réel de la mortalité. Pour cette raison, une évolution se lit mieux au sein d'une même série qu'en rapprochant des chiffres d'organismes différents."
+    }
+  ],
+  "slug": "article-1d14d1e5b16fac1816d3be30",
+  "sources": [
+    {
+      "edition": "web-db8efd7b86f97301 · 2026-12-28 · 5100d8967d806d576b8ba8761345c5df46201e1180cf9fb058606a16c7816fe8",
+      "id": "source-69ef7c832f017ed3b23e2ba5",
+      "locator": "https://ourworldindata.org/life-expectancy-how-is-it-calculated-and-how-should-it-be-interpreted",
+      "policy": {
+        "attribution": "Life expectancy: what does this actually mean? | Our World in Data · web-db8efd7b86f97301 · 2026-12-28 · 5100d8967d806d576b8ba8761345c5df46201e1180cf9fb058606a16c7816fe8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Life expectancy: what does this actually mean? | Our World in Data · web-db8efd7b86f97301 · 2026-12-28 · 5100d8967d806d576b8ba8761345c5df46201e1180cf9fb058606a16c7816fe8",
+      "url": ""
+    },
+    {
+      "edition": "PMC12535839 · 2026-12-28 · 572eed23d4fa30ccac7f6adc36fae90b2e7cb89c82b4d56e68f53457bddbe26c",
+      "id": "source-a1641f0985098ed90c7ac79a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12535839.1/PMC12535839.1.xml",
+      "policy": {
+        "attribution": "Global age-sex-specific all-cause mortality and life expectancy estimates for 204 countries and territories and 660 subnational locations, 1950–2023: a demographic analysis for the Global Burden of Disease Study 2023 · PMC12535839 · 2026-12-28 · 572eed23d4fa30ccac7f6adc36fae90b2e7cb89c82b4d56e68f53457bddbe26c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global age-sex-specific all-cause mortality and life expectancy estimates for 204 countries and territories and 660 subnational locations, 1950–2023: a demographic analysis for the Global Burden of Disease Study 2023 · PMC12535839 · 2026-12-28 · 572eed23d4fa30ccac7f6adc36fae90b2e7cb89c82b4d56e68f53457bddbe26c",
+      "url": ""
+    },
+    {
+      "edition": "web-80f634bc79cbecbc · 2026-12-28 · c4386a1cb964f778205004fb7c46acdfe671d6f37858bdb9205299921fcbbb30",
+      "id": "source-128176dbdfccfc699de1ec74",
+      "locator": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/methodologies/periodandcohortlifeexpectancyexplained",
+      "policy": {
+        "attribution": "Period and cohort life expectancy explained - Office for National Statistics · web-80f634bc79cbecbc · 2026-12-28 · c4386a1cb964f778205004fb7c46acdfe671d6f37858bdb9205299921fcbbb30",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Period and cohort life expectancy explained - Office for National Statistics · web-80f634bc79cbecbc · 2026-12-28 · c4386a1cb964f778205004fb7c46acdfe671d6f37858bdb9205299921fcbbb30",
+      "url": ""
+    },
+    {
+      "edition": "web-d1a8268c4f194375 · 2026-12-28 · 9ccf9fa3573f8fcfc5615839288f0eb7352d7ea58b914611cc1e14a63b17e289",
+      "id": "source-e10066a11ff117f98642dd9e",
+      "locator": "https://www.who.int/news/item/24-05-2024-covid-19-eliminated-a-decade-of-progress-in-global-level-of-life-expectancy",
+      "policy": {
+        "attribution": "COVID-19 eliminated a decade of progress in global level of life expectancy · web-d1a8268c4f194375 · 2026-12-28 · 9ccf9fa3573f8fcfc5615839288f0eb7352d7ea58b914611cc1e14a63b17e289",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "COVID-19 eliminated a decade of progress in global level of life expectancy · web-d1a8268c4f194375 · 2026-12-28 · 9ccf9fa3573f8fcfc5615839288f0eb7352d7ea58b914611cc1e14a63b17e289",
+      "url": ""
+    }
+  ],
+  "title": "Espérance de vie",
+  "type": "Article"
+}
