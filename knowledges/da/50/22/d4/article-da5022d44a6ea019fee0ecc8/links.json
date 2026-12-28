@@ -1,6 +1,57 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "0d006bce595999d5499263def6b47cdcc8a3023246fe1c053aeae3a1f2396fd3": [
+      [
+        736,
+        742,
+        "article-d0d77bdbdcc2cc77352c1435"
+      ]
+    ],
+    "fe271813cbd65a38e4c34015a65cf59e859699bb76e0b9be07718762a1838368": [
+      [
+        1403,
+        1429,
+        "article-02fe48f55bdde519bd28d4ff"
+      ]
+    ],
+    "acdddff5c83f218a98ff536b61d330916d1ea6393c54de1396bcaa3e5bb5fe26": [
+      [
+        291,
+        303,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "dcb7c2800db59545661c847e0730ccf5444ca3773b8e3a4bcbc6b29a9bff55a2": [
+      [
+        94,
+        97,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "0d006bce595999d5499263def6b47cdcc8a3023246fe1c053aeae3a1f2396fd3": [
+      [
+        535,
+        541,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "fe271813cbd65a38e4c34015a65cf59e859699bb76e0b9be07718762a1838368": [
+      [
+        1133,
+        1136,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "786f04f96120e1f145ef1fc90e2c1e0da5fd4f9a3101b5dc0d74458c555e2746": [
+      [
+        434,
+        440,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Éléphant de savane d’Afrique",
     "proper": false,
