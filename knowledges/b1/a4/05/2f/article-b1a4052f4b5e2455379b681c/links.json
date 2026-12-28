@@ -1,6 +1,75 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3e8549cca080e180e60287d2a394593c89b3d6a161bb2a424a1ab8ec704bb9f0": [
+      [
+        301,
+        310,
+        "article-816cf674d9dfb153c6310f34"
+      ],
+      [
+        377,
+        385,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "09625bab648e58378b833bbfb3e0036e1a259403d09024e0bfd9bc95eae33c3e": [
+      [
+        143,
+        149,
+        "article-8f595c94144cb606ae3d6703"
+      ],
+      [
+        227,
+        233,
+        "article-5e7d5006ce04c05f68e90d6b"
+      ]
+    ],
+    "c0e8fca6cf9cbee644f53a7818948d94d4819c6f891414d383626ecacee8fe13": [
+      [
+        196,
+        203,
+        "article-4e1bc33133ca5d9a87080715"
+      ]
+    ]
+  },
+  "refused": {
+    "3e8549cca080e180e60287d2a394593c89b3d6a161bb2a424a1ab8ec704bb9f0": [
+      [
+        2,
+        10,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ],
+      [
+        31,
+        40,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        633,
+        640,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "09625bab648e58378b833bbfb3e0036e1a259403d09024e0bfd9bc95eae33c3e": [
+      [
+        368,
+        376,
+        "article-816cf674d9dfb153c6310f34"
+      ]
+    ],
+    "4c99b443e1b5b4357c924e64d27210fc0f413ceb6d216982bc932c7dcfdd2563": [
+      [
+        145,
+        154,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        1441,
+        1448,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Hérault (département)",
     "proper": true,
