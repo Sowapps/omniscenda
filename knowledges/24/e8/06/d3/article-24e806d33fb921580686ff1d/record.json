@@ -1,0 +1,213 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-24e806d33fb921580686ff1d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La matière noire est une forme hypothétique de matière invisible, dont l’existence est déduite de ses effets gravitationnels sur les galaxies, les amas de galaxies et l’Univers dans son ensemble. Elle ne semble ni absorber, ni réfléchir, ni émettre de lumière. Selon les estimations présentées par la NASA et le CERN, elle représenterait environ 27 % du contenu de l’Univers, contre environ 5 % pour la matière ordinaire, celle qui compose tout ce que nous voyons ; le reste est attribué à l’énergie noire, un phénomène distinct associé à l’accélération de l’expansion cosmique. Son existence est largement admise par les astronomes, mais sa nature reste inconnue : aucun des signaux ni aucune des recherches présentés ici n’a permis d’identifier de façon confirmée ce qui la compose. Des chercheurs étudient aussi une autre voie, qui consiste à modifier les lois du mouvement ou de la gravitation.",
+  "leadRefs": [
+    "source-ee6ea6573b66f281d4f236a3",
+    "source-04e038733e6d8a41b35bab5e",
+    "source-8e4f6aed5fd50a05b1c077f2",
+    "source-58d0f468b73dc518d903a7b6",
+    "source-8e548a53bc91443e6e71e9b8"
+  ],
+  "policy": {
+    "attribution": "Matière noire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une masse manquante dans les amas",
+      "refs": [
+        "source-5fe04b42a8a59dce336891f5",
+        "source-ee6ea6573b66f281d4f236a3"
+      ],
+      "text": "L’expression « matière noire » existait déjà lorsque l’astronome Fritz Zwicky s’intéressa, en 1933, à l’amas de Coma, un vaste groupe de galaxies liées par la gravité. Il retint 800 galaxies observées, attribua à chacune une masse d’un milliard de soleils et calcula l’agitation que leur gravité commune pouvait contenir. Il obtint des vitesses dispersées d’environ 80 km/s, alors que les observations indiquaient environ 1 000 km/s. À de telles vitesses, les galaxies auraient dû s’échapper si l’amas ne contenait que la matière visible.\n\nCes chiffres dépendaient des connaissances de l’époque. Dans un article de 1937, Zwicky utilisait une valeur du taux d’expansion de l’Univers bien plus élevée que celle retenue ensuite. Selon une histoire de la matière noire diffusée sur arXiv, il surestimait ainsi d’un facteur 8,3 environ le rapport entre la masse et la lumière de l’amas. Même après cette correction, notent les auteurs, ce rapport reste très élevé et suggère une matière invisible. L’idée resta pourtant marginale pendant plusieurs décennies, et les anomalies des amas et celles des galaxies furent longtemps discutées séparément."
+    },
+    {
+      "heading": "La rotation des galaxies",
+      "refs": [
+        "source-8e4f6aed5fd50a05b1c077f2",
+        "source-5fe04b42a8a59dce336891f5",
+        "source-3dc06d5f68dbaa0beba4931c"
+      ],
+      "text": "La courbe de rotation d’une galaxie indique la vitesse à laquelle étoiles et gaz tournent selon leur distance au centre. On s’attendait à voir cette vitesse diminuer loin de la région brillante. Or elle reste à peu près constante jusqu’à de grandes distances : la courbe est dite « plate ». L’explication la plus simple, selon une synthèse spécialisée diffusée sur arXiv, est que les galaxies baignent dans un halo, une immense enveloppe de matière noire.\n\nVera Rubin est souvent associée à cette découverte. Avec Ford et Norbert Thonnard, elle publia dans les années 1970 les courbes de dix galaxies spirales très lumineuses, plates jusqu’au dernier point mesuré. L’histoire de la matière noire déjà citée rappelle que les observations radio allaient plus loin du centre que ces mesures optiques, et que les auteurs reconnaissaient eux-mêmes le mérite de travaux antérieurs.\n\nL’acceptation de l’idée ne tient pas à une observation unique. Un article historique de Physics Today met en avant deux publications de 1974, l’une américaine, l’autre estonienne. En combinant plusieurs types de mesures, elles soutenaient que les galaxies étaient dix fois plus massives et étendues qu’on ne le croyait. Pour James Peebles, l’un des auteurs américains, aucun argument n’était décisif à lui seul, mais beaucoup allaient dans le même sens."
+    },
+    {
+      "heading": "Les lentilles gravitationnelles et l’amas de la Balle",
+      "refs": [
+        "source-135955869001ac68cf8c8ecd",
+        "source-ee6ea6573b66f281d4f236a3"
+      ],
+      "text": "La gravité dévie la lumière. Une masse située devant des galaxies lointaines déforme donc leur image : c’est l’effet de lentille gravitationnelle. En mesurant ces déformations sur un grand nombre de galaxies, les astronomes peuvent cartographier la masse, qu’elle brille ou non.\n\nUn exemple marquant est l’amas de la Balle, né de la collision de deux amas à environ 3,8 milliards d’années-lumière de la Terre. Dans un amas, le gaz chaud pèse nettement plus que les étoiles. Lors du choc, les nuages de gaz se sont freinés, tandis que les galaxies ont poursuivi leur route. Une étude de 2006 montre que la masse totale est centrée près des galaxies, et non sur le gaz. L’équipe évalue la signification statistique de ce décalage à 8 sigmas, un niveau qui rend un simple hasard de mesure très improbable. Elle en conclut que la majeure partie de la matière du système est invisible, et qu’une modification de la gravité ne suffit pas à expliquer le décalage. Elle précise toutefois que l’existence de matière noire n’interdit pas une gravité différente de la théorie habituelle.\n\nCe résultat éclaire la répartition de la masse, pas sa nature : il ne dit pas de quoi la matière noire est faite."
+    },
+    {
+      "heading": "Son rôle dans l’histoire de l’Univers",
+      "refs": [
+        "source-8e4f6aed5fd50a05b1c077f2",
+        "source-ee6ea6573b66f281d4f236a3",
+        "source-04e038733e6d8a41b35bab5e"
+      ],
+      "text": "Le fond diffus cosmologique est un rayonnement hérité de la jeunesse chaude de l’Univers. Ses petites irrégularités gardent la trace d’oscillations anciennes, dont l’ampleur dépend notamment des quantités de matière ordinaire et de matière noire. La synthèse spécialisée diffusée sur arXiv en tire une composition d’environ 5 % de matière ordinaire, 26 % de matière noire et 69 % d’énergie noire, très proche des valeurs citées par la NASA et le CERN. Ces proportions se déduisent d’un modèle cosmologique confronté aux observations ; ce ne sont pas des pesées directes.\n\nLa matière noire aurait aussi façonné la répartition des galaxies à grande échelle. Pour le vérifier, des scientifiques comparent des univers simulés. D’après la NASA, une matière noire « froide », c’est-à-dire lente, produit des structures semblables à celles que l’on observe. Avec une matière « tiède » ou « chaude », plus rapide, ces structures ne parviennent pas à se maintenir comme dans l’Univers réel. Une simulation montre ainsi quelle hypothèse s’accorde le mieux avec le ciel ; elle ne prouve pas à elle seule l’existence d’une particule."
+    },
+    {
+      "heading": "De quoi pourrait-elle être faite ?",
+      "refs": [
+        "source-8e4f6aed5fd50a05b1c077f2",
+        "source-58d0f468b73dc518d903a7b6"
+      ],
+      "text": "Une piste fait appel à des astres très peu lumineux, comme les naines blanches, qui sont des restes d’étoiles. On les regroupe sous le sigle anglais MACHO, pour « objets compacts massifs du halo ». Selon la synthèse spécialisée diffusée sur arXiv, ils formeraient au plus 15 % de la matière noire des galaxies.\n\nLa même synthèse juge que les données sur le fond diffus et sur la formation des premiers noyaux atomiques imposent une matière noire non baryonique, donc différente de celle des atomes. Les neutrinos ordinaires, des particules connues qui interagissent très peu, sont trop légers pour convenir.\n\nDeux familles de particules hypothétiques sont, d’après elle, les plus populaires. Les WIMP, ou particules massives interagissant faiblement, apparaissent dans plusieurs théories qui prolongent la physique actuelle. Les axions, bien plus légers, ont été imaginés pour résoudre un problème de la théorie de l’interaction forte, la force qui lie les constituants des noyaux. D’autres idées circulent, comme les neutrinos stériles, cousins supposés des neutrinos connus, ou les trous noirs primordiaux, qui se seraient formés au début de l’Univers. Aucun de ces candidats n’est confirmé comme constituant de la matière noire."
+    },
+    {
+      "heading": "La recherche en laboratoire et dans le ciel",
+      "refs": [
+        "source-58d0f468b73dc518d903a7b6",
+        "source-04e038733e6d8a41b35bab5e",
+        "source-8e4f6aed5fd50a05b1c077f2"
+      ],
+      "text": "Une première méthode, la détection directe, guette le choc d’une particule de matière noire contre un noyau atomique. L’expérience LUX-ZEPLIN (LZ) emploie pour cela du xénon. Son analyse diffusée en 2024, qui réunit les campagnes nommées WS2022 et WS2024, porte sur 280 jours de fonctionnement et une exposition de 4,2 tonnes-années, grandeur qui combine la masse de xénon exploitée et la durée. Elle n’a relevé aucun excès de signaux par rapport au bruit attendu. Ce résultat n’exclut pas l’existence des WIMP : il limite la probabilité qu’ils heurtent la matière ordinaire. L’équipe présentait alors ces contraintes comme les plus sévères au monde pour les masses d’au moins 9 GeV/c², une unité de masse propre à la physique des particules.\n\nUne deuxième méthode cherche à produire ces particules. Au Grand collisionneur de hadrons du CERN, elles traverseraient les détecteurs sans être vues, mais emporteraient de l’énergie et de la quantité de mouvement. Leur passage se devinerait à ce qui manque dans le bilan d’une collision. Le CERN, dans sa page de présentation, décrit la matière noire comme une chose encore jamais détectée directement.\n\nD’autres travaux examinent des signaux indirects dans le ciel, comme un surplus de rayons gamma venu du centre de la Galaxie. Ce surplus et la variation annuelle enregistrée par le détecteur DAMA ont été rapprochés des WIMP. La synthèse spécialisée diffusée sur arXiv, antérieure de plusieurs années à l’analyse de LZ décrite plus haut, les qualifiait de controversés et jugeait nécessaire une confirmation par d’autres expériences ou d’autres données. Pour les axions, certaines expériences utilisent des cavités à micro-ondes ; l’une d’elles, ADMX, avait déjà écarté une partie des masses possibles lors de la rédaction de cette synthèse."
+    },
+    {
+      "heading": "L’hypothèse d’une autre dynamique",
+      "refs": [
+        "source-8e548a53bc91443e6e71e9b8",
+        "source-135955869001ac68cf8c8ecd",
+        "source-8e4f6aed5fd50a05b1c077f2"
+      ],
+      "text": "Les écarts observés pourraient aussi signaler que nos lois sont incomplètes. Une proposition très étudiée est MOND, sigle anglais de « dynamique newtonienne modifiée », avancée par le physicien Milgrom. Elle suppose que les règles de Newton changent lorsque l’accélération devient extrêmement faible.\n\nUne synthèse consacrée à MOND, diffusée sur arXiv, souligne son principal succès : dans les galaxies, une seule relation rattache le champ de gravité à la matière visible. Ses auteurs estiment que cette régularité s’explique très difficilement avec la matière noire habituelle, et qu’il faudra en rendre compte même si une particule est un jour détectée.\n\nLa théorie rencontre cependant de sérieux obstacles. La synthèse spécialisée sur la matière noire considère que ces modèles échouent, en particulier face au fond diffus cosmologique, tout en leur accordant un intérêt descriptif à petite échelle. L’équipe qui a étudié l’amas de la Balle juge aussi qu’une gravité modifiée ne dispense pas d’y supposer de la matière invisible. Les deux idées ne s’excluent d’ailleurs pas totalement : les auteurs de la synthèse sur MOND envisagent qu’une dynamique modifiée coexiste avec une forme de matière noire."
+    }
+  ],
+  "slug": "article-24e806d33fb921580686ff1d",
+  "sources": [
+    {
+      "edition": "web-76a26dc16e5e4400 · 2026-12-28 · 069c5dd0b0e0e77018798ad80c024ab064d77d0cf58f12c57e7ed9f3ef112551",
+      "id": "source-ee6ea6573b66f281d4f236a3",
+      "locator": "https://science.nasa.gov/dark-matter/",
+      "policy": {
+        "attribution": "Dark Matter - NASA Science · web-76a26dc16e5e4400 · 2026-12-28 · 069c5dd0b0e0e77018798ad80c024ab064d77d0cf58f12c57e7ed9f3ef112551",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dark Matter - NASA Science · web-76a26dc16e5e4400 · 2026-12-28 · 069c5dd0b0e0e77018798ad80c024ab064d77d0cf58f12c57e7ed9f3ef112551",
+      "url": ""
+    },
+    {
+      "edition": "web-ac47f0dabd7fc32a · 2026-12-28 · cc6bb2948153fb186724276c33593b43225cd3345e5287d0d4c122bbddc59782",
+      "id": "source-04e038733e6d8a41b35bab5e",
+      "locator": "https://home.cern/science/physics/dark-matter",
+      "policy": {
+        "attribution": "Dark matter – Home | CERN · web-ac47f0dabd7fc32a · 2026-12-28 · cc6bb2948153fb186724276c33593b43225cd3345e5287d0d4c122bbddc59782",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dark matter – Home | CERN · web-ac47f0dabd7fc32a · 2026-12-28 · cc6bb2948153fb186724276c33593b43225cd3345e5287d0d4c122bbddc59782",
+      "url": ""
+    },
+    {
+      "edition": "web-c3311632255f5f16 · 2026-12-28 · cb7f4f704590bbcea24221ca9517de2ddd049e1f998f0470e023fd9db725af0b",
+      "id": "source-8e4f6aed5fd50a05b1c077f2",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1701.01840",
+      "policy": {
+        "attribution": "[1701.01840] Status of dark matter in the universe · web-c3311632255f5f16 · 2026-12-28 · cb7f4f704590bbcea24221ca9517de2ddd049e1f998f0470e023fd9db725af0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1701.01840] Status of dark matter in the universe · web-c3311632255f5f16 · 2026-12-28 · cb7f4f704590bbcea24221ca9517de2ddd049e1f998f0470e023fd9db725af0b",
+      "url": ""
+    },
+    {
+      "edition": "web-a90679acd6f2a151 · 2026-12-28 · cdd3afe3fac4e5c4369434f994c1e288b76f8901a56c1c6d2029d531df16748e",
+      "id": "source-58d0f468b73dc518d903a7b6",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2410.17036",
+      "policy": {
+        "attribution": "[2410.17036] Dark Matter Search Results from 4.2 Tonne-Years of Exposure of the LUX-ZEPLIN (LZ) Experiment · web-a90679acd6f2a151 · 2026-12-28 · cdd3afe3fac4e5c4369434f994c1e288b76f8901a56c1c6d2029d531df16748e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2410.17036] Dark Matter Search Results from 4.2 Tonne-Years of Exposure of the LUX-ZEPLIN (LZ) Experiment · web-a90679acd6f2a151 · 2026-12-28 · cdd3afe3fac4e5c4369434f994c1e288b76f8901a56c1c6d2029d531df16748e",
+      "url": ""
+    },
+    {
+      "edition": "web-fc33c82aac242731 · 2026-12-28 · ae9f0680076c7e1475edbc10b66390d1bcdd11f63504b74072c115304ed4c8cd",
+      "id": "source-8e548a53bc91443e6e71e9b8",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1112.3960",
+      "policy": {
+        "attribution": "[1112.3960] Modified Newtonian Dynamics (MOND): Observational Phenomenology and Relativistic Extensions · web-fc33c82aac242731 · 2026-12-28 · ae9f0680076c7e1475edbc10b66390d1bcdd11f63504b74072c115304ed4c8cd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1112.3960] Modified Newtonian Dynamics (MOND): Observational Phenomenology and Relativistic Extensions · web-fc33c82aac242731 · 2026-12-28 · ae9f0680076c7e1475edbc10b66390d1bcdd11f63504b74072c115304ed4c8cd",
+      "url": ""
+    },
+    {
+      "edition": "web-9d0fe1e25c51750a · 2026-12-28 · 7868bc39372464b14ff573d903c38a99db635504d78f54e7a95d9575623d8c83",
+      "id": "source-5fe04b42a8a59dce336891f5",
+      "locator": "https://ar5iv.arxiv.org/html/1605.04909",
+      "policy": {
+        "attribution": "[1605.04909] A History of Dark Matter · web-9d0fe1e25c51750a · 2026-12-28 · 7868bc39372464b14ff573d903c38a99db635504d78f54e7a95d9575623d8c83",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1605.04909] A History of Dark Matter · web-9d0fe1e25c51750a · 2026-12-28 · 7868bc39372464b14ff573d903c38a99db635504d78f54e7a95d9575623d8c83",
+      "url": ""
+    },
+    {
+      "edition": "web-f4c08cf0b1ba4c3b · 2026-12-28 · 86294c4624e1e01de1d145018235d63bcc78fff4bab923b55582f8732cf9c91d",
+      "id": "source-3dc06d5f68dbaa0beba4931c",
+      "locator": "https://physicstoday.aip.org/features/five-decades-of-missing-matter",
+      "policy": {
+        "attribution": "Five decades of missing matter - Physics Today · web-f4c08cf0b1ba4c3b · 2026-12-28 · 86294c4624e1e01de1d145018235d63bcc78fff4bab923b55582f8732cf9c91d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Five decades of missing matter - Physics Today · web-f4c08cf0b1ba4c3b · 2026-12-28 · 86294c4624e1e01de1d145018235d63bcc78fff4bab923b55582f8732cf9c91d",
+      "url": ""
+    },
+    {
+      "edition": "web-c13faa3a1ff5895c · 2026-12-28 · 2761c51563b75726f84c916b08fe28ce00e35246a27f5b9b7a69e3cc9a33822b",
+      "id": "source-135955869001ac68cf8c8ecd",
+      "locator": "https://ar5iv.labs.arxiv.org/html/astro-ph/0608407",
+      "policy": {
+        "attribution": "[astro-ph/0608407] A direct empirical proof of the existence of dark matter · web-c13faa3a1ff5895c · 2026-12-28 · 2761c51563b75726f84c916b08fe28ce00e35246a27f5b9b7a69e3cc9a33822b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[astro-ph/0608407] A direct empirical proof of the existence of dark matter · web-c13faa3a1ff5895c · 2026-12-28 · 2761c51563b75726f84c916b08fe28ce00e35246a27f5b9b7a69e3cc9a33822b",
+      "url": ""
+    }
+  ],
+  "title": "Matière noire",
+  "type": "Article"
+}
