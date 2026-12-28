@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "En informatique, signal électronique émis par un périphérique ou un composant vers le processeur, qui suspend le programme en cours pour exécuter une routine de traitement.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/systeme-d-exploitation",
+  "alias": "interruption-materielle",
+  "filename": "article-975ea1f5597eb06a8c4ac396.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "31722420ac488791dff19661a2b6e97b2ce905a1c438e2b66f22d3fe5e763fd7",
+    "layout.json": "acd1da62209c622b43f305efd533b8da1722a4537c0d2e3e1fa3c29e234a3857",
+    "links.json": "b8f9e2525e44f5c29d9cea21f39f84b08effec3558e188fd65d3a3b7eeb81900",
+    "record.json": "db76f604307075bf814a2a661457628398f1fd26b0bd3e178de01ae2ae295869"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "texts": {},
+  "refused": {},
+  "names": {
+    "title": "Interruption matérielle",
+    "forms": [
+      "interruption hardware",
+      "IRQ",
+      "requête d'interruption"
+    ]
+  }
+}
