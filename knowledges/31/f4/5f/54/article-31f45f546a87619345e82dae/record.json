@@ -1,0 +1,240 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-31f45f546a87619345e82dae",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "MS-DOS est un système d'exploitation, c'est-à-dire le logiciel de base qui fait fonctionner un ordinateur et permet d'y lancer des programmes. Développé par Microsoft à partir de 1981, il était destiné aux ordinateurs personnels compatibles avec l'IBM PC. DOS signifie « Disk Operating System », ou système d'exploitation de disque. On l'utilise au clavier, en tapant des commandes, et non au moyen d'une interface graphique. Né d'un logiciel acheté à une petite société de Seattle, il a d'abord été livré par IBM sous le nom de PC DOS, puis vendu par Microsoft à d'autres constructeurs. Il est devenu dominant sur ce type de machines dans les années 1980, avant de servir de base à Windows 95. Sa dernière version officielle, intégrée à Windows Me, date de 2000.",
+  "leadRefs": [
+    "source-807dd6df37303cd8afd7200c",
+    "source-8d955daa8de8a4a7011704f4",
+    "source-a6268a94e0caebc8f00fca9e"
+  ],
+  "policy": {
+    "attribution": "MS-DOS",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une naissance liée à l'IBM PC",
+      "refs": [
+        "source-807dd6df37303cd8afd7200c"
+      ],
+      "text": "À la fin des années 1970, le système le plus répandu sur les petits micro-ordinateurs était CP/M, écrit par Gary Kildall et vendu par sa société, Digital Research. En août 1980, IBM rendit visite à cette entreprise pour étudier l'emploi d'une version de CP/M sur l'ordinateur personnel qu'il préparait. Les deux parties ne s'entendirent pas sur les conditions de licence. IBM se tourna alors vers Microsoft, déjà chargé de lui fournir un interpréteur pour le langage de programmation BASIC.\n\nMicrosoft signa le contrat en novembre 1980 sans posséder de système de ce genre. Il en trouva un chez Seattle Computer Products : 86-DOS, aussi appelé QDOS, pour « Quick and Dirty Operating System », soit un système « vite fait, mal fait ». Tim Paterson l'avait écrit pour l'ordinateur en kit de cette société, fondé sur le processeur Intel 8086, parce que la version de CP/M adaptée à ce type de puce tardait à paraître.\n\nSelon le Computer History Museum, musée américain de l'informatique, Microsoft paya 25 000 dollars en décembre 1980 pour une licence, puis 50 000 dollars supplémentaires l'été suivant pour acquérir tous les droits. Paterson rejoignit Microsoft en 1981 et travailla avec les ingénieurs d'IBM. PC DOS 1.0 fut achevé en juillet 1981 et livré en août avec le premier IBM PC."
+    },
+    {
+      "heading": "PC DOS et MS-DOS, deux noms pour une même base",
+      "refs": [
+        "source-807dd6df37303cd8afd7200c",
+        "source-a6268a94e0caebc8f00fca9e"
+      ],
+      "text": "Microsoft avait conservé les droits sur le système. Il pouvait donc le concéder à d'autres fabricants d'ordinateurs, sous le nom de MS-DOS, tandis qu'IBM distribuait PC DOS. D'après le site d'informatique allemand ComputerBase, MS-DOS 1.25, proposé à partir d'août 1982, fut la première version vendue par Microsoft sous son propre nom. Elle correspondait à PC DOS 1.1. Le même site indique que les deux produits restèrent pour l'essentiel identiques de la version 2.0 à la version 6.\n\nSur l'IBM PC, le système de Microsoft avait un concurrent direct, car IBM proposait aussi CP/M. Selon un récit repris par le Computer History Museum, CP/M était facturé 240 dollars l'exemplaire, contre 40 dollars pour DOS. C'est ce dernier qui s'imposa. ComputerBase situe au milieu des années 1980 le début de sa domination sur les ordinateurs compatibles."
+    },
+    {
+      "heading": "Travailler à la ligne de commande",
+      "refs": [
+        "source-8d955daa8de8a4a7011704f4",
+        "source-babd0310d7472bb7ce0ba64f",
+        "source-694c76014e2e041700d6d8c5"
+      ],
+      "text": "Au démarrage, MS-DOS affiche une invite, courte ligne de texte qui signale que l'ordinateur attend un ordre. L'utilisateur tape une commande et le résultat s'affiche à son tour. L'invite indique le lecteur utilisé : la lettre C désigne le disque dur principal, la lettre A le premier lecteur de disquettes.\n\nCe que l'on tape est soit une commande fournie avec le système, soit le nom d'un programme à exécuter. Le site spécialisé TechTarget compte environ 100 commandes, un nombre qui varie selon les versions. La plupart des premiers utilisateurs de PC se servaient surtout d'applications, comme les tableurs et les traitements de texte.\n\nL'absence d'interface graphique propre n'interdisait pas les programmes graphiques. Une fois lancé, un tel programme prenait le contrôle de l'affichage et du clavier, puis le rendait à MS-DOS quand il se terminait. Le système n'était en revanche pas conçu pour le multitâche, c'est-à-dire pour faire fonctionner plusieurs programmes en même temps. Microsoft créa bien une branche multitâche de DOS, mais elle ne connut pas de large diffusion."
+    },
+    {
+      "heading": "Des disquettes aux disques durs : l'évolution des versions",
+      "refs": [
+        "source-807dd6df37303cd8afd7200c",
+        "source-a6268a94e0caebc8f00fca9e"
+      ],
+      "text": "La première version ne gérait que les disquettes. La version 2.0, largement réécrite et livrée en mars 1983 avec l'IBM PC-XT, apporta deux changements majeurs : la prise en charge des disques durs et les sous-répertoires, des dossiers emboîtés qui permettent de classer les fichiers. Elle occupait 28 Ko de mémoire, contre 12 Ko pour la première. Elle acceptait aussi des pilotes chargeables, petits programmes ajoutés au système pour commander un matériel.\n\nComputerBase retrace ainsi la suite. La version 3.1 introduisit la prise en charge des réseaux. La version 4.0 fut la première à accepter des partitions, ou divisions d'un disque dur, de plus de 32 Mo ; de graves erreurs la firent vite remplacer par la version 4.01. La version 5.00 améliora l'éditeur de texte et la gestion de la mémoire, et ajouta une aide consultable à l'écran. La version 6.22 fut la dernière à exister comme produit distinct : la suivante, 7.00, fut livrée avec Windows 95."
+    },
+    {
+      "heading": "La barrière de la mémoire",
+      "refs": [
+        "source-babd0310d7472bb7ce0ba64f"
+      ],
+      "text": "Sous MS-DOS, les programmes ordinaires travaillaient dans les 640 premiers Ko de mémoire, appelés mémoire conventionnelle. Les ordinateurs dotés du processeur Intel 80286 pouvaient recevoir davantage de mémoire, dite étendue, mais MS-DOS ne permettait pas aux programmes d'y accéder directement. Le blog d'histoire de l'informatique The Digital Antiquarian impute cette faiblesse moins au matériel du premier PC qu'au système choisi par le marché ; c'est l'analyse de son auteur.\n\nPlusieurs procédés permirent de contourner l'obstacle. La mémoire dite EMS rendait accessibles, par petits blocs, des données placées hors de la zone conventionnelle. La norme XMS, définie en 1988 pour les processeurs 80386 et suivants, recopiait des blocs plus grands entre la mémoire étendue et la mémoire conventionnelle. Les deux exigeaient un pilote et des programmes prévus pour s'en servir, et l'accès y était plus lent.\n\nLes jeux, très sensibles à la vitesse, réclamaient donc surtout de la mémoire conventionnelle. Cette contrainte se fit sentir quand les PC, longtemps réservés au travail, entrèrent dans les foyers avec de meilleurs graphismes, des cartes son et des souris."
+    },
+    {
+      "heading": "Copie de CP/M ou œuvre originale ?",
+      "refs": [
+        "source-807dd6df37303cd8afd7200c",
+        "source-47de6108270fd1ba2bff6f3e",
+        "source-e6da1ce447c734a5fe02ac8d"
+      ],
+      "text": "Gary Kildall estimait que MS-DOS violait les droits d'auteur de CP/M. Il s'en plaignit à Microsoft et à IBM, mais renonça à un procès sur le conseil de son avocat et accepta de concéder CP/M à IBM. Le site de Digital Research a présenté MS-DOS comme un « clone non autorisé » de CP/M.\n\nUne étude de Zeidman, spécialiste de la comparaison de logiciels, parue en 2014 dans le Journal of Software Engineering and Applications, a confronté par logiciel des versions anciennes des deux systèmes. Il y conclut qu'aucun code n'a été copié. Il reconnaît toutefois une limite : faute de code source de MS-DOS, c'est-à-dire du texte écrit par les programmeurs, il a examiné sa forme binaire, directement exécutable par la machine. Or l'absence de ressemblance dans une telle comparaison ne prouve rien à elle seule. Il disposait en revanche du code source de QDOS, l'ancêtre du système.\n\nEn 2016, le même auteur a repris la comparaison avec le code source de DOS 1.1 et 2.0, devenu accessible. Il conclut encore qu'aucun code n'a été copié, et que les commandes ne l'ont pas été non plus. Il juge en revanche qu'un nombre important d'appels système ont été repris de CP/M. Ce sont les fonctions numérotées par lesquelles un programme demande un service au système : au moins 22 ont le même numéro et le même rôle dans les deux cas, alors que le code qui les réalise est très différent. Zeidman en déduit que Tim Paterson s'était servi du manuel de CP/M. À son avis, Digital Research aurait pu agir en justice pour cette reprise, et Microsoft aurait eu des arguments pour se défendre. Ces conclusions restent celles d'un seul auteur, qui a aussi travaillé comme expert judiciaire pour et contre Microsoft."
+    },
+    {
+      "heading": "Le procès de la compression de données",
+      "refs": [
+        "source-8d59150efd49c5dc6762df6c",
+        "source-32b8dd109ba37201d30ef69b"
+      ],
+      "text": "MS-DOS 6.0, sorti en 1993, comprenait DoubleSpace, un utilitaire qui compressait les données pour en loger davantage sur un disque. La société Stac Electronics, éditrice du logiciel de compression Stacker, attaqua Microsoft pour violation de ses brevets. La lettre d'information TidBITS rapporta le verdict à la fin de février 1994, environ un an après la plainte : un jury accorda à Stac 120 millions de dollars. Il donna aussi raison à Microsoft sur une seule de ses sept demandes reconventionnelles, c'est-à-dire des plaintes présentées en retour, et lui accorda 13,6 millions de dollars parce que Stac s'était approprié des secrets commerciaux.\n\nMicrosoft diffusa une version de MS-DOS privée de DoubleSpace et prévoyait de faire appel. Le récit de TidBITS, antérieur à cet appel, ne dit pas comment le litige s'est terminé."
+    },
+    {
+      "heading": "De Windows à la fin du système",
+      "refs": [
+        "source-8d955daa8de8a4a7011704f4",
+        "source-a6268a94e0caebc8f00fca9e",
+        "source-babd0310d7472bb7ce0ba64f"
+      ],
+      "text": "La première version de Windows était en réalité une application lancée depuis MS-DOS. Plus tard, MS-DOS 7.00 fut livré avec Windows 95, qui s'appuyait sur lui, tout en restant capable de fonctionner seul. Il acceptait les noms de fichiers longs, mais seulement pendant que Windows 95 tournait.\n\nMS-DOS 8.00, paru en septembre 2000, fut la dernière version officielle. Intégré à Windows Me, il ne pouvait plus fonctionner de façon autonome. The Digital Antiquarian voit dans la sortie de Windows XP, en 2001, la disparition des derniers héritages de MS-DOS dans l'informatique grand public. L'habitude de la ligne de commande a pourtant survécu : Windows a gardé une invite de commandes."
+    },
+    {
+      "heading": "Un code source devenu document historique",
+      "refs": [
+        "source-807dd6df37303cd8afd7200c",
+        "source-694c76014e2e041700d6d8c5",
+        "source-32b8dd109ba37201d30ef69b"
+      ],
+      "text": "Microsoft a remis au Computer History Museum le code source de versions anciennes, c'est-à-dire le texte des programmes tel que les développeurs l'ont écrit. Ce code a été rendu public en mars 2014 ; le musée le propose pour un usage non commercial. En avril 2024, dix ans après cette première ouverture, Microsoft, en partenariat avec IBM, a publié le code de MS-DOS 4.00 sous licence MIT, une licence de logiciel libre. Des versions d'essai inédites et de la documentation numérisée l'accompagnaient.\n\nMicrosoft rappelle à cette occasion que les premières versions publiées étaient entièrement écrites en assembleur, un langage très proche des instructions du processeur, ici le 8086. L'entreprise dit avoir fait fonctionner le logiciel sur un IBM PC XT d'origine, sur un Pentium plus récent et dans des émulateurs, des logiciels qui imitent une machine ancienne."
+    }
+  ],
+  "slug": "article-31f45f546a87619345e82dae",
+  "sources": [
+    {
+      "edition": "web-8849e49a81ef3eed · 2026-12-28 · 706b5243236cd5140871e1125c56797e4afd03e30892762cff0b98080094d5cc",
+      "id": "source-807dd6df37303cd8afd7200c",
+      "locator": "https://computerhistory.org/blog/microsoft-ms-dos-early-source-code/",
+      "policy": {
+        "attribution": "Microsoft MS-DOS early source code - CHM · web-8849e49a81ef3eed · 2026-12-28 · 706b5243236cd5140871e1125c56797e4afd03e30892762cff0b98080094d5cc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Microsoft MS-DOS early source code - CHM · web-8849e49a81ef3eed · 2026-12-28 · 706b5243236cd5140871e1125c56797e4afd03e30892762cff0b98080094d5cc",
+      "url": ""
+    },
+    {
+      "edition": "web-108a0c45476f2d8e · 2026-12-28 · 46d338c913c245d29c3aa87eba85d154b11ec908e1bcd8160bd4977eaaaf178e",
+      "id": "source-8d955daa8de8a4a7011704f4",
+      "locator": "https://www.techtarget.com/news/MS-DOS-Microsoft-Disk-Operating-System/851653/",
+      "policy": {
+        "attribution": "MS-DOS (Microsoft Disk Operating System) | TechTarget · web-108a0c45476f2d8e · 2026-12-28 · 46d338c913c245d29c3aa87eba85d154b11ec908e1bcd8160bd4977eaaaf178e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "MS-DOS (Microsoft Disk Operating System) | TechTarget · web-108a0c45476f2d8e · 2026-12-28 · 46d338c913c245d29c3aa87eba85d154b11ec908e1bcd8160bd4977eaaaf178e",
+      "url": ""
+    },
+    {
+      "edition": "web-efeb17672935ebfd · 2026-12-28 · a8afc70f3fc720d6a54d02a042a7306d6b8d962a8e0c6a0c7249b98764d8778a",
+      "id": "source-a6268a94e0caebc8f00fca9e",
+      "locator": "https://www.computerbase.de/artikel/betriebssysteme/ms-dos-retro.72580/",
+      "policy": {
+        "attribution": "C:\\B_retro\\Ausgabe_35\\: MS-DOS - ComputerBase · web-efeb17672935ebfd · 2026-12-28 · a8afc70f3fc720d6a54d02a042a7306d6b8d962a8e0c6a0c7249b98764d8778a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "C:\\B_retro\\Ausgabe_35\\: MS-DOS - ComputerBase · web-efeb17672935ebfd · 2026-12-28 · a8afc70f3fc720d6a54d02a042a7306d6b8d962a8e0c6a0c7249b98764d8778a",
+      "url": ""
+    },
+    {
+      "edition": "web-32c80093ae1b5dd2 · 2026-12-28 · 55743512c75e0070332e68fa945951f27b3b582fb220f1c5e982831eddd8043f",
+      "id": "source-babd0310d7472bb7ce0ba64f",
+      "locator": "https://www.filfre.net/2017/04/the-640-k-barrier/",
+      "policy": {
+        "attribution": "» The 640 K Barrier The Digital Antiquarian · web-32c80093ae1b5dd2 · 2026-12-28 · 55743512c75e0070332e68fa945951f27b3b582fb220f1c5e982831eddd8043f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "» The 640 K Barrier The Digital Antiquarian · web-32c80093ae1b5dd2 · 2026-12-28 · 55743512c75e0070332e68fa945951f27b3b582fb220f1c5e982831eddd8043f",
+      "url": ""
+    },
+    {
+      "edition": "web-fa39d57add609d6d · 2026-12-28 · a95007980bdcad55b250717800d83a61c4921109340cb5a6dd568ac3a9e852bf",
+      "id": "source-694c76014e2e041700d6d8c5",
+      "locator": "https://opensource.microsoft.com/blog/2024/04/25/open-sourcing-ms-dos-4-0/",
+      "policy": {
+        "attribution": "Open sourcing MS-DOS 4.0 | Microsoft Open Source Blog · web-fa39d57add609d6d · 2026-12-28 · a95007980bdcad55b250717800d83a61c4921109340cb5a6dd568ac3a9e852bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Open sourcing MS-DOS 4.0 | Microsoft Open Source Blog · web-fa39d57add609d6d · 2026-12-28 · a95007980bdcad55b250717800d83a61c4921109340cb5a6dd568ac3a9e852bf",
+      "url": ""
+    },
+    {
+      "edition": "web-4834da490b3c0099 · 2026-12-28 · eaa2f3c1a0f76a761aca4c94a952ee0e864c816afbb146debdee4149f14b7a38",
+      "id": "source-47de6108270fd1ba2bff6f3e",
+      "locator": "https://www.scirp.org/html/4-9301871_46362.htm",
+      "policy": {
+        "attribution": "A Code Correlation Comparison of the DOS and CP/M Operating Systems · web-4834da490b3c0099 · 2026-12-28 · eaa2f3c1a0f76a761aca4c94a952ee0e864c816afbb146debdee4149f14b7a38",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Code Correlation Comparison of the DOS and CP/M Operating Systems · web-4834da490b3c0099 · 2026-12-28 · eaa2f3c1a0f76a761aca4c94a952ee0e864c816afbb146debdee4149f14b7a38",
+      "url": ""
+    },
+    {
+      "edition": "web-d20700b440d8e47b · 2026-12-28 · 5a831cda93a6bb45f808daa689af21a1c97bc557effbc06c559141dc0fb67b37",
+      "id": "source-e6da1ce447c734a5fe02ac8d",
+      "locator": "https://file.scirp.org/Html/1-1730440_71259.htm",
+      "policy": {
+        "attribution": "Source Code Comparison of DOS and CP/M · web-d20700b440d8e47b · 2026-12-28 · 5a831cda93a6bb45f808daa689af21a1c97bc557effbc06c559141dc0fb67b37",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Source Code Comparison of DOS and CP/M · web-d20700b440d8e47b · 2026-12-28 · 5a831cda93a6bb45f808daa689af21a1c97bc557effbc06c559141dc0fb67b37",
+      "url": ""
+    },
+    {
+      "edition": "web-fc9238165689cde6 · 2026-12-28 · 2c61461a7aacc04126a26f18ddec6dbc61ac33baea4741f33f3bba42e9fca558",
+      "id": "source-8d59150efd49c5dc6762df6c",
+      "locator": "https://tidbits.com/1994/02/28/stac-wins-suit-against-microsoft/",
+      "policy": {
+        "attribution": "Stac Wins Suit Against Microsoft - TidBITS · web-fc9238165689cde6 · 2026-12-28 · 2c61461a7aacc04126a26f18ddec6dbc61ac33baea4741f33f3bba42e9fca558",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Stac Wins Suit Against Microsoft - TidBITS · web-fc9238165689cde6 · 2026-12-28 · 2c61461a7aacc04126a26f18ddec6dbc61ac33baea4741f33f3bba42e9fca558",
+      "url": ""
+    },
+    {
+      "edition": "web-fc5569ce49c78650 · 2026-12-28 · f6553bc4077ae443ad806ff58b8b786f5f77d8c731c807bff13f75dbb5535043",
+      "id": "source-32b8dd109ba37201d30ef69b",
+      "locator": "https://en.wikipedia.org/wiki/MS-DOS",
+      "policy": {
+        "attribution": "MS-DOS - Wikipedia · web-fc5569ce49c78650 · 2026-12-28 · f6553bc4077ae443ad806ff58b8b786f5f77d8c731c807bff13f75dbb5535043",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "MS-DOS - Wikipedia · web-fc5569ce49c78650 · 2026-12-28 · f6553bc4077ae443ad806ff58b8b786f5f77d8c731c807bff13f75dbb5535043",
+      "url": ""
+    }
+  ],
+  "title": "MS-DOS",
+  "type": "Article"
+}

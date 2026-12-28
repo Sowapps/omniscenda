@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "MS-DOS est un système d'exploitation en ligne de commande, développé par Microsoft à partir de 1981 pour les ordinateurs compatibles IBM PC.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/systemes",
+  "alias": "ms-dos",
+  "filename": "article-31f45f546a87619345e82dae.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6cfdee4058095c9a9153dd988192c919099cbbb2948f2d8c2e368ee888c4c933",
+    "layout.json": "26c38568f60da0e7bc516cf2ab80a4e3a170d47a5dae9b7e38164f2edfa02e56",
+    "links.json": "d905da5b3d0060a4074f31d12c7c61e8b98f8d6bdff9f0a934e33299e2633f2d",
+    "record.json": "161f6bd4bc05eb2cb1ee22bbe772a3fe13d54aff263f07054224b817ff312d1d"
+  }
+}
