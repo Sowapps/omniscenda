@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Médecine](../../../../../navigation/medecine/README.md) · [Maladies et symptômes](../../../../../navigation/medecine/maladies-et-symptomes.md)
 
-La fièvre est une élévation de la température du corps, réglée par l'organisme, au-dessus de ses variations quotidiennes normales. C'est un symptôme et non une maladie en soi. Chez l'enfant, les infections en sont les causes les plus courantes, mais d'autres maladies ou un médicament peuvent aussi la provoquer. L'interpréter suppose de savoir que la température habituelle varie selon les personnes et l'heure, de tenir compte de la méthode de mesure et de rechercher la cause. 〔1, 2〕
+La fièvre est une élévation de la [température du corps](../../../../../45/34/ad/8b/article-4534ad8b783bd4d8e9be5064/README.md), réglée par l'organisme, au-dessus de ses variations quotidiennes normales. C'est un symptôme et non une maladie en soi. Chez l'enfant, les infections en sont les causes les plus courantes, mais d'autres maladies ou un médicament peuvent aussi la provoquer. L'interpréter suppose de savoir que la température habituelle varie selon les personnes et l'heure, de tenir compte de la méthode de mesure et de rechercher la cause. 〔1, 2〕
 
 ## Une définition générale et des seuils
 
