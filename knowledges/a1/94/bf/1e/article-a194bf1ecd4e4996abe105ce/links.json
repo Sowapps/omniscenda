@@ -3,7 +3,9 @@
   "refused": {},
   "names": {
     "title": "JSON-RPC",
+    "proper": true,
     "forms": [
+      "JSON-RPC",
       "JSON Remote Procedure Call"
     ]
   }
