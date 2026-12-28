@@ -3,7 +3,9 @@
   "refused": {},
   "names": {
     "title": "Cuisine",
+    "proper": false,
     "forms": [
+      "Cuisine",
       "art culinaire"
     ]
   }
