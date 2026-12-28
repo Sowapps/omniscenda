@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "La psychiatrie est la spécialité médicale qui étudie, diagnostique, traite et prévient les maladies mentales et les troubles psychiques.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/disciplines",
+  "alias": "psychiatrie",
+  "filename": "article-82170f7192d7d566af434c1b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "98ac388e951d549f4cecea63c8ab2413a671464c4c96a15e203d0ee6dd118c64",
+    "layout.json": "245c0684c7d4f461800b79d945a52d3c9bf164316a0ce91ea02b35f80b6185c4",
+    "links.json": "fa08468a16757110308db3cea440b39ffc56675b01f637f4c12f7e059811ba17",
+    "record.json": "332d5aa538f65f4746ff0b622b1ded77a132c8e394ccc548955c8d3e605af637"
+  }
+}

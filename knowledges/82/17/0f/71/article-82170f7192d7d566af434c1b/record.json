@@ -1,0 +1,232 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-82170f7192d7d566af434c1b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La psychiatrie est la spécialité médicale consacrée au diagnostic, au traitement et à la prévention des troubles mentaux, c'est-à-dire des troubles qui touchent les émotions, la pensée ou le comportement. Le médecin qui l'exerce est le psychiatre. Son champ est vaste : il va de la dépression et des troubles anxieux à la schizophrénie, en passant par les troubles de l'alimentation. L'Organisation mondiale de la santé (OMS) estime qu'en 2023, 1,2 milliard de personnes dans le monde, soit près d'une sur sept, présentaient un trouble mental. La discipline associe des soins psychologiques, des médicaments et un accompagnement social. Elle soulève aussi des questions particulières, comme la définition même des maladies et le respect des libertés des patients.",
+  "leadRefs": [
+    "source-f1cee7ab61b029ad3b2b05a5",
+    "source-2e8da8ef186648396c7cc138",
+    "source-59161557f0d6708375818f3c",
+    "source-8d73dcd288514686a56d6175"
+  ],
+  "policy": {
+    "attribution": "Psychiatrie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le métier de psychiatre et les débuts de la discipline",
+      "refs": [
+        "source-f1cee7ab61b029ad3b2b05a5",
+        "source-32bb365bb42e0bfe52f88986",
+        "source-bac884f2150abe1830524798",
+        "source-a0f776375cce51c817119243"
+      ],
+      "text": "Le psychiatre est d'abord un médecin. À ce titre, il peut demander des examens médicaux, prescrire des médicaments et tenir compte des liens entre les maladies du corps et la souffrance psychique. Il peut aussi pratiquer la psychothérapie, un traitement fondé sur des échanges avec le patient.\n\nIl ne faut pas le confondre avec le psychologue. Selon la présentation qu'en donne l'Association américaine de psychiatrie, qui décrit la situation aux États-Unis, le psychologue a une formation universitaire approfondie en recherche ou en pratique clinique. Il évalue la santé mentale, peut faire passer des tests psychologiques et soigne par la psychothérapie. Des infirmiers spécialisés participent également aux soins.\n\nToujours aux États-Unis, il faut en général 12 ans d'études après le lycée pour devenir psychiatre d'adultes, et jusqu'à 14 ans pour devenir psychiatre de l'enfant et de l'adolescent. Ces durées ne valent pas pour les autres pays, où l'organisation des études peut différer.\n\nLe mot « psychiatrie » apparaît au début du XIXe siècle sous la plume du médecin allemand Johann Christian Reil. Les ouvrages de référence ne s'accordent pas sur l'année : l'encyclopédie Larousse indique 1802, tandis que le dictionnaire biographique allemand BIAPSY renvoie à un essai de 1808, dont il cite un extrait. D'après Larousse, le regard sur la folie change à cette époque : elle cesse d'être l'objet d'un jugement moral et devient un état dont on peut guérir. En France, Pinel suppose que les malades gardent assez de raison pour bénéficier d'un traitement dit « moral ». BIAPSY décrit cette approche comme paternaliste et précise qu'elle prétendait réadapter les malades à la vie en société.\n\nAu XIXe siècle, les asiles, des établissements où sont internées des personnes considérées comme folles, se développent fortement. Selon l'encyclopédie Wikipédia, l'Angleterre et la France réunies y comptaient des centaines de milliers de personnes vers la fin des années 1890 et le début des années 1900. La loi française de 1838 accorde une protection juridique à ceux qu'on appelle alors les « aliénés », mais elle donne aussi aux médecins experts le pouvoir de restreindre leur liberté. Larousse souligne qu'elle a suscité des doutes, que développera plus tard l'antipsychiatrie, un courant critique envers la psychiatrie."
+    },
+    {
+      "heading": "Les principaux troubles",
+      "refs": [
+        "source-2e8da8ef186648396c7cc138",
+        "source-becc03afe8e97cc4ff226f3a"
+      ],
+      "text": "Selon l'OMS, un trouble mental se caractérise par une altération majeure de l'état cognitif (la pensée, l'attention, la mémoire), de la régulation des émotions ou du comportement. Il s'accompagne généralement de détresse ou de difficultés importantes dans la vie quotidienne. Les estimations qui suivent sont celles de l'OMS pour le monde entier en 2023.\n\nLes troubles anxieux, marqués par une peur ou une inquiétude excessives, touchaient 470 millions de personnes. La dépression en touchait 322 millions. Elle se distingue des baisses de moral passagères : l'OMS décrit l'épisode dépressif comme une humeur morose, ou une perte de plaisir ou d'intérêt, présente la majeure partie de la journée, presque tous les jours, pendant au moins deux semaines. D'autres symptômes peuvent s'y ajouter, comme des troubles du sommeil, une grande fatigue ou des pensées liées à la mort.\n\nLe trouble bipolaire, qui concernait 36 millions de personnes, fait alterner des épisodes dépressifs et des épisodes maniaques, où dominent l'euphorie ou l'irritabilité, une énergie décuplée et des conduites impulsives. La schizophrénie touchait environ 27 millions de personnes. Elle altère la perception et le comportement, avec notamment des idées délirantes, des hallucinations ou une pensée désorganisée. Les troubles de l'alimentation, comme l'anorexie mentale et la boulimie, concernaient 18 millions de personnes.\n\nCette liste n'est pas complète. Le trouble de stress post-traumatique peut suivre un événement particulièrement menaçant ou horrible. Les troubles neurodéveloppementaux apparaissent au cours du développement et gênent l'acquisition de fonctions intellectuelles, motrices, langagières ou sociales. La classification de l'OMS comprend aussi, entre autres, les troubles obsessionnels compulsifs, les troubles liés à l'usage de substances, les troubles de la personnalité et les troubles neurocognitifs."
+    },
+    {
+      "heading": "Des causes multiples",
+      "refs": [
+        "source-59161557f0d6708375818f3c",
+        "source-efeef985e59046aadf636967"
+      ],
+      "text": "Les troubles mentaux ne s'expliquent pas par une cause unique. L'Institut national américain de la santé mentale (NIMH) indiquait en 2017 que les recherches de nombreuses disciplines vont dans le sens d'une interaction complexe entre des processus biologiques, sociaux et environnementaux et le développement de la personne.\n\nL'OMS cite des facteurs personnels, dont la génétique, les compétences émotionnelles et l'usage de substances psychoactives. Elle y ajoute des facteurs sociaux et environnementaux, comme la pauvreté, la violence et les inégalités. Les risques présents pendant les périodes critiques du développement, en particulier la petite enfance, sont jugés spécialement préjudiciables. À l'inverse, des relations sociales positives, une éducation de qualité, un travail décent ou un quartier sûr ont un effet protecteur.\n\nCes facteurs modifient un risque, ils ne fixent pas un destin. L'OMS souligne qu'aucun d'eux ne permet, à lui seul, de prédire de manière fiable la santé mentale d'une personne. Beaucoup de gens exposés ne présentent jamais de trouble, et d'autres sont atteints sans facteur de risque connu."
+    },
+    {
+      "heading": "L'âge d'apparition",
+      "refs": [
+        "source-becc03afe8e97cc4ff226f3a"
+      ],
+      "text": "Beaucoup de troubles mentaux commencent tôt. Une méta-analyse publiée en 2021 dans Molecular Psychiatry, c'est-à-dire une étude qui combine les résultats de travaux antérieurs, a réuni 192 études menées en population générale, avec 708 561 participants. Parmi les personnes ayant eu un trouble mental, 34,6 % l'avaient vu débuter avant 14 ans, 48,4 % avant 18 ans et 62,5 % avant 25 ans. Ces pourcentages ne désignent donc pas la part de tous les jeunes qui seraient malades. Calculés tous troubles confondus, ils reposent sur 14 jeux de données seulement, et non sur l'ensemble des études réunies.\n\nL'âge varie beaucoup selon le trouble. Les troubles neurodéveloppementaux avaient commencé avant 14 ans dans 61,5 % des cas. Pour les troubles du groupe de la schizophrénie, le début précédait 25 ans dans 47,8 % des cas. Pour les troubles de l'humeur, dont la dépression, cette proportion n'était que de 34,5 % : ils peuvent donc souvent débuter plus tard dans la vie adulte.\n\nLes auteurs en tirent un argument pour une intervention précoce et critiquent la coupure entre services pour enfants et services pour adultes à 18 ans. Leurs estimations ont une limite : les études d'origine ne découpaient pas les âges de la même façon, et les auteurs ont dû mettre au point leur propre méthode pour les combiner."
+    },
+    {
+      "heading": "Évaluation et diagnostic",
+      "refs": [
+        "source-f1cee7ab61b029ad3b2b05a5",
+        "source-2e8da8ef186648396c7cc138",
+        "source-59161557f0d6708375818f3c"
+      ],
+      "text": "Pour évaluer un patient, le psychiatre s'appuie sur des entretiens. Il peut y associer des examens médicaux et des tests psychologiques, afin de se faire une idée de l'état physique et mental de la personne. Il tient compte aussi des antécédents familiaux, puis pose un diagnostic et élabore avec le patient un projet de soins.\n\nDeux grands ouvrages servent de guides : la Classification internationale des maladies (CIM) de l'OMS, dont la onzième révision est la CIM-11, et le Manuel diagnostique et statistique des troubles mentaux, connu sous le sigle DSM. Tous deux rangent les troubles en catégories et définissent chacun par un ensemble de critères à remplir. La gravité entre aussi en ligne de compte : pour les troubles anxieux, par exemple, l'OMS précise que les symptômes doivent être assez graves pour entraîner une détresse importante ou une gêne majeure dans la vie de la personne.\n\nCes catégories facilitent et uniformisent le diagnostic, mais elles sont discutées. Dans un article de 2017, le NIMH relevait qu'elles conduisent souvent à attribuer plusieurs troubles à une même personne et que la frontière tracée entre le trouble et son absence est parfois jugée arbitraire. Pour Bruce Cuthbert, chercheur de cet institut, il s'agit moins de maladies précises que de syndromes, c'est-à-dire de groupes de symptômes qui tendent à survenir ensemble.\n\nLe NIMH a élaboré un autre cadre, appelé RDoC, qui étudie de grandes fonctions, comme la cognition, sur un continuum allant du normal à l'anormal. C'est un outil de recherche. Il n'est pas destiné à établir un diagnostic ni à remplacer les classifications en usage."
+    },
+    {
+      "heading": "Les traitements",
+      "refs": [
+        "source-2e8da8ef186648396c7cc138",
+        "source-f1cee7ab61b029ad3b2b05a5"
+      ],
+      "text": "Les soins combinent, selon les besoins, plusieurs approches. Les psychothérapies en sont une composante importante. L'OMS affirme que des traitements psychologiques efficaces existent pour les troubles anxieux, la dépression et le trouble de stress post-traumatique. Pour les deux premiers, elle indique que des médicaments peuvent aussi être envisagés, en fonction de l'âge et de la gravité.\n\nPour la schizophrénie, l'OMS cite les médicaments, la psychoéducation, qui aide la personne à comprendre son trouble, les interventions auprès de la famille et la réadaptation psychosociale. Pour le trouble bipolaire, elle mentionne les médicaments, la psychoéducation et le renforcement du fonctionnement social. Pour les troubles de l'alimentation, elle cite notamment des thérapies familiales et cognitives.\n\nLe mode d'action des médicaments psychiatriques n'est pas entièrement compris. D'après l'Association américaine de psychiatrie, ils pourraient modifier la communication chimique dans le cerveau et réduire ainsi certains symptômes. Les traitements prolongés font l'objet d'un suivi médical, qui porte sur leur efficacité et sur leurs éventuels effets indésirables.\n\nIl existe aussi des techniques qui agissent directement sur le cerveau. L'électroconvulsivothérapie utilise des courants électriques, la stimulation magnétique transcrânienne de puissantes impulsions magnétiques. Leurs indications relèvent de recommandations professionnelles, que cet article ne détaille pas.\n\nDire qu'un traitement est efficace ne signifie pas qu'il agit chez tous les patients. Les documents cités ici ne permettent pas de chiffrer l'ampleur des bénéfices, ni de comparer les psychothérapies aux médicaments."
+    },
+    {
+      "heading": "Gravité et accès aux soins",
+      "refs": [
+        "source-2e8da8ef186648396c7cc138",
+        "source-efeef985e59046aadf636967"
+      ],
+      "text": "Certains troubles mentaux menacent la vie. L'OMS signale un risque de suicide accru chez les personnes atteintes de dépression ou de trouble bipolaire. Elle associe l'anorexie mentale à une mort prématurée, due à des complications médicales ou au suicide. Les personnes atteintes de schizophrénie meurent en moyenne neuf ans plus tôt que la population générale. Cette moyenne ne prédit pas la durée de vie d'une personne donnée.\n\nParmi les moyens de prévenir le suicide à l'échelle d'une population, l'OMS retient la limitation de l'accès aux moyens de se suicider, une couverture médiatique responsable, l'apprentissage social et émotionnel des adolescents et une intervention rapide.\n\nToujours selon l'OMS, la plupart des personnes concernées n'ont pas accès à des soins efficaces. Seulement 40 % des personnes présentant une psychose, un état dans lequel le rapport à la réalité est altéré, et un tiers des personnes atteintes de dépression reçoivent des soins de santé mentale structurés. Ce sont des chiffres mondiaux, qui ne décrivent pas la situation d'un pays en particulier. La stigmatisation et les discriminations s'ajoutent souvent au manque de moyens.\n\nL'organisation défend des soins proposés au plus près des lieux de vie plutôt qu'en institution. Elle les juge plus accessibles, mieux acceptés, plus respectueux des droits humains et associés à de meilleurs résultats en matière de guérison."
+    },
+    {
+      "heading": "Contrainte et libertés en France",
+      "refs": [
+        "source-8d73dcd288514686a56d6175"
+      ],
+      "text": "En psychiatrie, des soins peuvent parfois être imposés à une personne qui n'y consent pas. En France, le code de la santé publique exige que les restrictions de liberté des personnes hospitalisées en soins psychiatriques soient adaptées, nécessaires et proportionnées à leur état mental et au traitement requis. Il impose aussi de respecter leur dignité et de rechercher leur réinsertion.\n\nDeux pratiques sont particulièrement encadrées. L'isolement consiste à enfermer un patient, séparé des autres, dans un espace prévu à cet effet. La contention mécanique restreint ses mouvements à l'aide de matériels ou de vêtements. La loi du 26 janvier 2016 en a fait des pratiques de dernier recours. Elles ne peuvent servir qu'à prévenir un dommage immédiat ou imminent pour le patient ou pour autrui, sur décision d'un psychiatre et pour une durée limitée.\n\nDans une page qui présente ses recommandations et cite cette loi, la Haute Autorité de santé (HAS) précise que seuls les patients en soins sans consentement peuvent être isolés, et que la contention mécanique n'est possible que dans le cadre d'un isolement. Ces mesures supposent que des solutions moins restrictives aient été inefficaces. Elles ne doivent jamais servir à punir ni à résoudre un problème d'organisation, et prennent fin dès que leur maintien n'est plus cliniquement justifié. Chaque établissement doit les inscrire dans un registre.\n\nCes règles sont propres à la France et correspondent au cadre décrit par la HAS après la loi de 2016. Elles ont pu être complétées depuis."
+    }
+  ],
+  "slug": "article-82170f7192d7d566af434c1b",
+  "sources": [
+    {
+      "edition": "web-fcbae0a96b57a69b · 2026-12-28 · f6c1dae692ddf6b1ae19265287fc7ab2bf35e9333e4f3db4f1abf5e1b55b4d12",
+      "id": "source-f1cee7ab61b029ad3b2b05a5",
+      "locator": "https://www.psychiatry.org/patients-families/what-is-psychiatry",
+      "policy": {
+        "attribution": "Psychiatry.org - What is Psychiatry? · web-fcbae0a96b57a69b · 2026-12-28 · f6c1dae692ddf6b1ae19265287fc7ab2bf35e9333e4f3db4f1abf5e1b55b4d12",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Psychiatry.org - What is Psychiatry? · web-fcbae0a96b57a69b · 2026-12-28 · f6c1dae692ddf6b1ae19265287fc7ab2bf35e9333e4f3db4f1abf5e1b55b4d12",
+      "url": ""
+    },
+    {
+      "edition": "web-f104feba61c4f01e · 2026-12-28 · 35449afa85eb714cc6bd8c08b68958fe669c38a802be9d14f32911a5d28df181",
+      "id": "source-2e8da8ef186648396c7cc138",
+      "locator": "https://www.who.int/fr/news-room/fact-sheets/detail/mental-disorders",
+      "policy": {
+        "attribution": "Troubles mentaux · web-f104feba61c4f01e · 2026-12-28 · 35449afa85eb714cc6bd8c08b68958fe669c38a802be9d14f32911a5d28df181",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Troubles mentaux · web-f104feba61c4f01e · 2026-12-28 · 35449afa85eb714cc6bd8c08b68958fe669c38a802be9d14f32911a5d28df181",
+      "url": ""
+    },
+    {
+      "edition": "web-30283fe701b9145c · 2026-12-28 · 5f62bfd82c5d9566d9f2d6ab698110a04f7e81e16bad8c5dd2ea6586fa6a3e48",
+      "id": "source-59161557f0d6708375818f3c",
+      "locator": "https://www.nimh.nih.gov/news/science-updates/2017/different-approaches-to-understanding-and-classifying-mental-disorders",
+      "policy": {
+        "attribution": "Different Approaches to Understanding and Classifying Mental Disorders - National Institute of Mental Health (NIMH) · web-30283fe701b9145c · 2026-12-28 · 5f62bfd82c5d9566d9f2d6ab698110a04f7e81e16bad8c5dd2ea6586fa6a3e48",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Different Approaches to Understanding and Classifying Mental Disorders - National Institute of Mental Health (NIMH) · web-30283fe701b9145c · 2026-12-28 · 5f62bfd82c5d9566d9f2d6ab698110a04f7e81e16bad8c5dd2ea6586fa6a3e48",
+      "url": ""
+    },
+    {
+      "edition": "web-4acb009b8206e895 · 2026-12-28 · 2725c7d1e82dc9a00d44e5b200b687ebfb2c57b33d74fa8cb9c855e285cf38b7",
+      "id": "source-8d73dcd288514686a56d6175",
+      "locator": "https://www.has-sante.fr/jcms/pprd_2974270/fr/isolement-contention-pratiques-de-dernier-recours",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Isolement & contention – Pratiques de dernier recours · web-4acb009b8206e895 · 2026-12-28 · 2725c7d1e82dc9a00d44e5b200b687ebfb2c57b33d74fa8cb9c855e285cf38b7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Isolement & contention – Pratiques de dernier recours · web-4acb009b8206e895 · 2026-12-28 · 2725c7d1e82dc9a00d44e5b200b687ebfb2c57b33d74fa8cb9c855e285cf38b7",
+      "url": ""
+    },
+    {
+      "edition": "web-4a5feecb963dca8c · 2026-12-28 · f1f4bbf083707839f27ab11aa06787d4df780e10967021f4f445f6b72d8839bc",
+      "id": "source-32bb365bb42e0bfe52f88986",
+      "locator": "https://www.larousse.fr/encyclopedie/philosophie/psychiatrie/192084",
+      "policy": {
+        "attribution": "psychiatrie - LAROUSSE · web-4a5feecb963dca8c · 2026-12-28 · f1f4bbf083707839f27ab11aa06787d4df780e10967021f4f445f6b72d8839bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "psychiatrie - LAROUSSE · web-4a5feecb963dca8c · 2026-12-28 · f1f4bbf083707839f27ab11aa06787d4df780e10967021f4f445f6b72d8839bc",
+      "url": ""
+    },
+    {
+      "edition": "web-3d157c6e9dc7dc87 · 2026-12-28 · 659ec2641e3b43998782b7583dba9f189d358f43b6f66f14c449f2eb1672cb0b",
+      "id": "source-bac884f2150abe1830524798",
+      "locator": "https://biapsy.de/en/reil-johann-christian/",
+      "policy": {
+        "attribution": "Reil, Johann Christian - BIAPSY · web-3d157c6e9dc7dc87 · 2026-12-28 · 659ec2641e3b43998782b7583dba9f189d358f43b6f66f14c449f2eb1672cb0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Reil, Johann Christian - BIAPSY · web-3d157c6e9dc7dc87 · 2026-12-28 · 659ec2641e3b43998782b7583dba9f189d358f43b6f66f14c449f2eb1672cb0b",
+      "url": ""
+    },
+    {
+      "edition": "web-62923a9f5016a97a · 2026-12-28 · 76a7d93a7b05e0e0d145be5332de407345a604364104cd9794951ffc3c01a8a8",
+      "id": "source-a0f776375cce51c817119243",
+      "locator": "https://en.wikipedia.org/wiki/History_of_psychiatry",
+      "policy": {
+        "attribution": "History of psychiatry - Wikipedia · web-62923a9f5016a97a · 2026-12-28 · 76a7d93a7b05e0e0d145be5332de407345a604364104cd9794951ffc3c01a8a8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of psychiatry - Wikipedia · web-62923a9f5016a97a · 2026-12-28 · 76a7d93a7b05e0e0d145be5332de407345a604364104cd9794951ffc3c01a8a8",
+      "url": ""
+    },
+    {
+      "edition": "PMC8960395 · 2026-12-28 · 0d444ae89c7ff7d81797d8c6ca23e242255d5e318244d966a6dca6e3901cf0a5",
+      "id": "source-becc03afe8e97cc4ff226f3a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8960395.1/PMC8960395.1.xml",
+      "policy": {
+        "attribution": "Age at onset of mental disorders worldwide: large-scale meta-analysis of 192 epidemiological studies · PMC8960395 · 2026-12-28 · 0d444ae89c7ff7d81797d8c6ca23e242255d5e318244d966a6dca6e3901cf0a5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Age at onset of mental disorders worldwide: large-scale meta-analysis of 192 epidemiological studies · PMC8960395 · 2026-12-28 · 0d444ae89c7ff7d81797d8c6ca23e242255d5e318244d966a6dca6e3901cf0a5",
+      "url": ""
+    },
+    {
+      "edition": "web-09b1238d1a63e3cf · 2026-12-28 · 881450ade3ffe71e30eb02f04474dc70e913c20e0223d9d535de025e5ecd2bcf",
+      "id": "source-efeef985e59046aadf636967",
+      "locator": "https://www.who.int/fr/news-room/fact-sheets/detail/mental-health-strengthening-our-response",
+      "policy": {
+        "attribution": "Santé mentale · web-09b1238d1a63e3cf · 2026-12-28 · 881450ade3ffe71e30eb02f04474dc70e913c20e0223d9d535de025e5ecd2bcf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Santé mentale · web-09b1238d1a63e3cf · 2026-12-28 · 881450ade3ffe71e30eb02f04474dc70e913c20e0223d9d535de025e5ecd2bcf",
+      "url": ""
+    }
+  ],
+  "title": "Psychiatrie",
+  "type": "Article"
+}
