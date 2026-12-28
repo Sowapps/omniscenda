@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "ea383add91439ee733d7753a4444807b32087f2b2930aecd97126b3f09ecb90e": [
+      [
+        320,
+        329,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "b9acccd843b2d434ec83ca09c11858176a30cf725fa41977e9ff22278c5dd7f1": [
+      [
+        43,
+        58,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ],
+    "da486b663083f1fee66ab083314441e02609f0075273d2dd0500aa66730b6f96": [
+      [
+        706,
+        711,
+        "article-f14bd61f54b02cb64d726881"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Vitamine C",
+    "proper": false,
+    "forms": [
+      "Vitamine C",
+      "acide ascorbique",
+      "vitamines C",
+      "acide L-ascorbique"
+    ]
+  }
+}
