@@ -1,10 +1,60 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "0e80f158f54bc9a68f845ff4508403e673f8e7d2cb76c2c4593563d37a0c5d00": [
+      [
+        123,
+        159,
+        "article-ecd59cc71faaf85b577adf51"
+      ]
+    ],
+    "c205e4d16de13d66ee5df6332d30df9b994a1a4ecf7ebf5dff790799ae5825a2": [
+      [
+        1012,
+        1031,
+        "article-8285a85c391e622b94cdb8dc"
+      ]
+    ],
+    "ff8134ac05b36a0b054eb3b9862eeebf24390135f3594fe5345f3f6020177603": [
+      [
+        169,
+        179,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "cb1d0b6dd1da86796a6a3eb021069b1a2cba8a681fff4d8dafe086afc54fe676": [
+      [
+        203,
+        209,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "cb1d0b6dd1da86796a6a3eb021069b1a2cba8a681fff4d8dafe086afc54fe676": [
+      [
+        144,
+        147,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "7ac627c8740a1380bf213044832ee7b681c5a38e932b275d0aaa5d8a6f92e855": [
+      [
+        1320,
+        1339,
+        "article-3f46f0e98579479bc1ee15b7"
+      ]
+    ]
+  },
   "names": {
     "title": "Machine à vecteurs de support",
+    "proper": false,
     "forms": [
+      "Machine à vecteurs de support",
+      "machines à vecteurs de support",
       "SVM",
+      "support vector machine",
+      "séparateur à vaste marge",
+      "séparateurs à vaste marge",
       "Support vector machine",
       "Séparateur à vaste marge",
       "Machine à vecteurs supports"
