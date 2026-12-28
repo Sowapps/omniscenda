@@ -1,9 +1,31 @@
 {
-  "texts": {},
+  "texts": {
+    "60194e711788a2f9a06eaeebd6debd7fb1acac61103d693d052fe2cf9b36008a": [
+      [
+        134,
+        143,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "d5c672769d8400a5ff0e8c883ff8c2a0fea990c620908ac44ac2a6e65c8f032a": [
+      [
+        1127,
+        1158,
+        "article-dfb1ac3143ac5953bd62cadf"
+      ],
+      [
+        1164,
+        1172,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Organisation internationale de normalisation",
+    "proper": true,
     "forms": [
+      "Organisation internationale de normalisation",
       "ISO",
       "International Organization for Standardization"
     ]
