@@ -1,9 +1,59 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "5329c7c24f89cff05c8fb3047a83919fdc6ebfa49319766bcbcf30cf8f64a908": [
+      [
+        91,
+        105,
+        "article-9ac143fdaf62a0ad6f37634a"
+      ],
+      [
+        319,
+        329,
+        "article-4535780687a764594818cdaa"
+      ]
+    ],
+    "69b00bf34c34e05e2c6f106a0a07a5364d96178ad53695cd0a9c3dfe49a781e5": [
+      [
+        30,
+        35,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ],
+    "92793c7ca62107947b51f85ea566f8db75ec5d1c1d00f62bd382ed7b6ccc9f50": [
+      [
+        606,
+        613,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "1d3781a6c3bd62cc1dda82f6ed45af915c34e969409032428631c4ab72e6c6c2": [
+      [
+        250,
+        258,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ]
+  },
+  "refused": {
+    "5329c7c24f89cff05c8fb3047a83919fdc6ebfa49319766bcbcf30cf8f64a908": [
+      [
+        29,
+        36,
+        "article-ce5f05226b39a08e10833910"
+      ],
+      [
+        479,
+        484,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ]
+  },
   "names": {
     "title": "Calzone",
+    "proper": false,
     "forms": [
+      "Calzone",
+      "calzones",
       "pizza calzone"
     ]
   }
