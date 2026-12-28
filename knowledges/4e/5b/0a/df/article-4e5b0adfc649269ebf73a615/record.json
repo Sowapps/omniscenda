@@ -1,0 +1,145 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4e5b0adfc649269ebf73a615",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La dionée attrape-mouche (Dionaea muscipula) est une plante carnivore terrestre de la famille des Droséracées, originaire des Carolines, dans le sud-est des États-Unis. Elle est la seule espèce de son genre. L'extrémité de ses feuilles forme un piège à deux lobes, qui se referme sur les petits animaux lorsque ceux-ci touchent des poils sensibles. La plante les digère ensuite et en tire un complément de nourriture, utile dans les milieux pauvres en éléments nutritifs. À l'état sauvage, elle n'occupe qu'une petite région autour de la ville de Wilmington, en Caroline du Nord. Signalée aux naturalistes européens au XVIIIe siècle, elle a aussi servi à étudier la façon dont une plante perçoit un contact et y répond.",
+  "leadRefs": [
+    "source-4c80a49ba4fb0e5d3390743f",
+    "source-c4e3d270786bd424a99ca096",
+    "source-f7a20ea3ee8f072ba36c97a6",
+    "source-4038e212be4d087a5f81f53c"
+  ],
+  "policy": {
+    "attribution": "Dionée attrape-mouche",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une feuille transformée en piège",
+      "refs": [
+        "source-f7a20ea3ee8f072ba36c97a6",
+        "source-4038e212be4d087a5f81f53c",
+        "source-c4e3d270786bd424a99ca096"
+      ],
+      "text": "Le piège de la dionée n'est pas une fleur : c'est la partie terminale d'une feuille. Il se compose de deux lobes munis de rangées de pointes, qui s'entrecroisent à la fermeture. L'intérieur est tapissé de glandes rouges. Selon l'université de Wurtzbourg, en Allemagne, cet aspect de fleur et une odeur fruitée attirent de nombreux insectes. Chaque lobe porte aussi trois poils sensibles, que les visiteurs en quête de nectar finissent par toucher.\n\nLes vraies fleurs s'ouvrent bien plus haut, sur des tiges qui dépassent nettement les pièges. La plante peut aussi se diviser et former des rosettes distinctes, c'est-à-dire de nouvelles touffes de feuilles, au cours de la saison de croissance. Ces descriptions ne précisent ni la taille de la plante ni celle de ses pièges."
+    },
+    {
+      "heading": "Le déclenchement de la fermeture",
+      "refs": [
+        "source-f7a20ea3ee8f072ba36c97a6",
+        "source-4038e212be4d087a5f81f53c"
+      ],
+      "text": "Lorsqu'un poil sensible est touché, il émet un signal électrique. Un seul signal ne provoque pas de réaction : pour le biophysicien Rainer Hedrich, de l'université de Wurtzbourg, il pourrait s'agir d'une fausse alerte. Une deuxième stimulation suffit en revanche à fermer le piège en un clin d'œil.\n\nLa fondation américaine Oak Spring Garden, qui résume des recherches sur le sujet, précise que ce second contact doit survenir dans les 20 secondes. Il provoque alors une brusque hausse des ions calcium, des particules chargées électriquement. De l'eau afflue dans la feuille et le piège se ferme en un dixième de seconde. Ce résumé ne suffit pas à expliquer toute la mécanique du mouvement, en particulier la façon dont les lobes se déforment aussi vite.\n\nSi la proie reste ensuite immobile, aucun nouveau signal n'est émis et le piège se rouvre au bout d'une demi-journée."
+    },
+    {
+      "heading": "Compter pour digérer",
+      "refs": [
+        "source-f7a20ea3ee8f072ba36c97a6"
+      ],
+      "text": "Un animal capturé se débat le plus souvent et continue de toucher les poils. L'équipe de Wurtzbourg a mesuré environ 60 signaux par heure pour un insecte piégé. Elle a ensuite imité ces contacts pour observer la réponse de la plante, dans un travail publié par la revue Current Biology.\n\nÀ partir de deux stimulations, la plante met en route la voie du jasmonate, une hormone végétale liée au contact et aux blessures. À partir de cinq, elle active aussi les gènes des enzymes digestives, les substances qui décomposent la proie, dans les 37 000 glandes du piège. Quand les chercheurs bloquent la voie du jasmonate, cette activation n'a pas lieu. Ils en concluent que le signal électrique est converti en signal hormonal dans les glandes.\n\nCinq signaux ou davantage stimulent également les transporteurs qui font entrer dans la plante les produits de la digestion. L'équipe a identifié parmi eux un canal qui laisse passer le sodium, un élément libéré en grande quantité par les insectes digérés. Une grosse proie se débat davantage : la plante fabrique alors plus de canaux que pour un animal peu remuant. Selon Rainer Hedrich, elle garde la trace du nombre de contacts pendant au moins quatre heures. C'est en ce sens que les chercheurs disent qu'elle « compte » : sa réponse dépend du nombre de signaux."
+    },
+    {
+      "heading": "Des proies et des pollinisateurs distincts",
+      "refs": [
+        "source-c4e3d270786bd424a99ca096"
+      ],
+      "text": "Malgré son nom, la dionée ne capture pas que des mouches. Une étude menée par l'université d'État de Caroline du Nord et ses partenaires, parue dans la revue American Naturalist, a examiné les proies de plus de 200 plantes. Les araignées, les coléoptères et les fourmis y étaient les plus fréquents.\n\nLa plante dépend pourtant aussi de petits animaux pour transporter son pollen et risque donc, en théorie, de manger ses alliés. Les chercheurs ont capturé les visiteurs des fleurs sur plusieurs sites pendant les cinq semaines de floraison. Parmi une centaine de types d'insectes, quelques-uns seulement étaient à la fois communs et chargés de beaucoup de pollen : une petite abeille verte (Augochlorella gratiosa) et deux coléoptères (Trichodes apivorus et Typocerus sinuatus). Aucune de ces trois espèces n'a été trouvée dans les pièges.\n\nLes auteurs avancent une explication possible, la hauteur des fleurs. Parmi les visiteurs capturés, 87 % pouvaient voler, contre 20 % des proies. Les pollinisateurs passeraient donc au-dessus du danger. L'effet éventuel des couleurs ou des odeurs restait à étudier, de même que le rôle de ces pollinisateurs dans d'autres parties de l'aire naturelle."
+    },
+    {
+      "heading": "Une parenté avec les droséras",
+      "refs": [
+        "source-4c80a49ba4fb0e5d3390743f"
+      ],
+      "text": "La famille des Droséracées compte trois genres actuels. Les droséras (Drosera), au nombre d'environ 250 espèces, retiennent leurs proies avec des poils gluants. La dionée et l'aldrovandie (Aldrovanda vesiculosa) possèdent, elles, des pièges à fermeture rapide. L'aldrovandie vit immergée et flotte librement dans l'eau ; on la trouve en Europe, en Asie, en Australie et en Afrique.\n\nLes spécialistes se sont souvent demandé si ces deux pièges rapides étaient apparus séparément. Une étude publiée en 2019 dans Genome Biology and Evolution a comparé l'ADN des chloroplastes, les compartiments des cellules où se fait la photosynthèse. Elle conclut que la dionée et l'aldrovandie sont les plus proches parentes l'une de l'autre et que leurs pièges ont une origine commune. Des travaux antérieurs, fondés sur l'ADN du noyau, allaient dans le même sens, tandis que certaines analyses limitées aux chloroplastes rapprochaient l'aldrovandie des droséras.\n\nLa même étude rapporte une estimation de 2006 selon laquelle la famille s'est séparée des plantes non carnivores voisines il y a environ 65 millions d'années. Elle observe aussi que ces plantes ont perdu plusieurs gènes de leurs chloroplastes, comme certaines plantes parasites. Les auteurs y voient l'indice d'un changement comparable de mode de nutrition."
+    },
+    {
+      "heading": "Du signalement au nom scientifique",
+      "refs": [
+        "source-4038e212be4d087a5f81f53c"
+      ],
+      "text": "La fondation Oak Spring Garden, dont la bibliothèque conserve un manuscrit du naturaliste John Ellis, retrace l'arrivée de la plante dans la science européenne. Selon ce récit, le gouverneur Arthur Dobbs, botaniste amateur, la remarque dans le comté de Brunswick, en Caroline du Nord. En 1759, une lettre transmise au naturaliste Peter Collinson, en Angleterre, décrit une plante sensible qui se ferme sur tout ce qui la touche. Ce récit porte sur les premiers écrits européens ; il ne dit pas ce que les peuples autochtones de la région savaient de la plante.\n\nCollinson écrit de nombreuses lettres pour obtenir un pied vivant. En 1768, William Young, botaniste royal, en importe enfin en Angleterre, où Ellis peut les voir. Celui-ci forge le nom Dionaea muscipula et propose de le rendre en anglais par « attrape-mouche de Vénus » ou « souricière de Vénus ». En 1769, il rédige une description destinée à Carl von Linné, le grand classificateur des espèces.\n\nEllis suppose déjà que la feuille sert à nourrir la plante. Il croit en revanche que les petites épines dressées au milieu des lobes achèvent l'insecte. On sait désormais que ces poils servent à détecter la proie."
+    },
+    {
+      "heading": "Milieu naturel et culture",
+      "refs": [
+        "source-c4e3d270786bd424a99ca096",
+        "source-4038e212be4d087a5f81f53c"
+      ],
+      "text": "L'aire naturelle de la dionée tient dans un rayon de 100 miles (161 km) autour de Wilmington, selon l'université d'État de Caroline du Nord. Au XVIIIe siècle, Ellis la disait propre aux terrains marécageux et aux lieux humides et ombragés. Ce témoignage ancien ne doit pas servir de guide de culture : la fondation Oak Spring Garden indique qu'il lui faut au moins quatre heures de plein soleil par jour, une eau pauvre en minéraux et un sol ni trop humide ni trop sec. Elle conseille aussi de couper les fleurs quand les conditions sont médiocres, afin que la plante consacre son énergie à sa croissance.\n\nDans la nature, la dionée a besoin d'incendies périodiques pour prospérer, indique la chercheuse Irwin, de l'équipe qui a étudié ses pollinisateurs. L'effet de ces feux sur sa reproduction restait à éclaircir au moment de cette étude. Elsa Youngsteadt, première autrice de ce travail, qualifie l'écosystème de la plante de petit et menacé. Ces observations n'indiquent ni le nombre de plantes sauvages, ni son évolution, ni l'efficacité des mesures de protection."
+    }
+  ],
+  "slug": "article-4e5b0adfc649269ebf73a615",
+  "sources": [
+    {
+      "edition": "PMC6380313 · 2026-12-28 · 2a2c261a67064ea5c775ea40be6697cbd361da8bf38df6aecd2911bce7ce6ee1",
+      "id": "source-4c80a49ba4fb0e5d3390743f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6380313.1/PMC6380313.1.xml",
+      "policy": {
+        "attribution": "Plastome-Wide Rearrangements and Gene Losses in Carnivorous Droseraceae · PMC6380313 · 2026-12-28 · 2a2c261a67064ea5c775ea40be6697cbd361da8bf38df6aecd2911bce7ce6ee1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Plastome-Wide Rearrangements and Gene Losses in Carnivorous Droseraceae · PMC6380313 · 2026-12-28 · 2a2c261a67064ea5c775ea40be6697cbd361da8bf38df6aecd2911bce7ce6ee1",
+      "url": ""
+    },
+    {
+      "edition": "web-e2e282eb5ae89e76 · 2026-12-28 · 94d7e1719e2df6da450d17735400e38bc07e793a8cc2804604fedde1e2c897f8",
+      "id": "source-c4e3d270786bd424a99ca096",
+      "locator": "https://news.ncsu.edu/2018/02/venus-flytraps-2018/",
+      "policy": {
+        "attribution": "Venus Flytraps Don’t Eat The Insects That Pollinate Them | NC State News · web-e2e282eb5ae89e76 · 2026-12-28 · 94d7e1719e2df6da450d17735400e38bc07e793a8cc2804604fedde1e2c897f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Venus Flytraps Don’t Eat The Insects That Pollinate Them | NC State News · web-e2e282eb5ae89e76 · 2026-12-28 · 94d7e1719e2df6da450d17735400e38bc07e793a8cc2804604fedde1e2c897f8",
+      "url": ""
+    },
+    {
+      "edition": "web-d926e749fe8831fd · 2026-12-28 · e9bc109793a15713135843668245aba3386180aea286f2a96c318deef738fcc3",
+      "id": "source-f7a20ea3ee8f072ba36c97a6",
+      "locator": "https://www.biozentrum.uni-wuerzburg.de/en/news/archive/news-single/news/plants-can-do-maths-2/",
+      "policy": {
+        "attribution": "Plants can do maths - THE BIOCENTER OF THE UNIVERSITY OF WÜRZBURG · web-d926e749fe8831fd · 2026-12-28 · e9bc109793a15713135843668245aba3386180aea286f2a96c318deef738fcc3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Plants can do maths - THE BIOCENTER OF THE UNIVERSITY OF WÜRZBURG · web-d926e749fe8831fd · 2026-12-28 · e9bc109793a15713135843668245aba3386180aea286f2a96c318deef738fcc3",
+      "url": ""
+    },
+    {
+      "edition": "web-a6e850173fb188d5 · 2026-12-28 · 10be2ade6f2753d047dafe7ecc10dd54423f01f94b83286de59202186da63056",
+      "id": "source-4038e212be4d087a5f81f53c",
+      "locator": "https://www.osgf.org/blog/venusflytrap",
+      "policy": {
+        "attribution": "Oak Spring Garden Foundation - John Ellis and the Venus Flytrap · web-a6e850173fb188d5 · 2026-12-28 · 10be2ade6f2753d047dafe7ecc10dd54423f01f94b83286de59202186da63056",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Oak Spring Garden Foundation - John Ellis and the Venus Flytrap · web-a6e850173fb188d5 · 2026-12-28 · 10be2ade6f2753d047dafe7ecc10dd54423f01f94b83286de59202186da63056",
+      "url": ""
+    }
+  ],
+  "title": "Dionée attrape-mouche",
+  "type": "Article"
+}

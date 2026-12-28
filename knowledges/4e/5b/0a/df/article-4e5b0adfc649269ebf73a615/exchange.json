@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Espèce de plante carnivore de la famille des Droséracées, originaire des Carolines aux États-Unis, dont les feuilles forment des pièges à fermeture rapide.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/plantes",
+  "alias": "dionee-attrape-mouche",
+  "filename": "article-4e5b0adfc649269ebf73a615.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "342fa1a49014dc4d0277eea60d7e6c3d7a9cf456295730c4e821a108c84aa7e6",
+    "layout.json": "7d7a5e02d9995c2e51aa302de422c87a80d899fae9684f35db7de5a973f39691",
+    "links.json": "ec9b56a161ef2144458a28c315ad0ecf31818f310ff42cd54973cf671781d211",
+    "record.json": "35aa9435bca9809d416e9d63200ad63aa955e1b95109a54d2fdce9971f8567c2"
+  }
+}
