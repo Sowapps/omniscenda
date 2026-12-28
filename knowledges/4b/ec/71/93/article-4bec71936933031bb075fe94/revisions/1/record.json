@@ -1,0 +1,158 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4bec71936933031bb075fe94",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Atom est un format de document informatique fondé sur XML, un langage de balisage qui structure des données au moyen de balises. Il sert à la syndication de contenus du Web : un site, par exemple un blog ou un service d'actualités, publie un fichier appelé flux, que d'autres logiciels peuvent lire pour en reprendre ou en signaler les contenus. Né en 2003 d'une discussion ouverte entre développeurs, Atom devait offrir une solution de rechange aux différentes versions de RSS, la famille de formats alors en usage. Il est devenu en décembre 2005 une norme de l'IETF, organisme international de normalisation d'Internet, sous le nom de RFC 4287. Les deux formats coexistent depuis. Dans les relevés cités ici, Atom est nettement moins répandu que RSS.",
+  "leadRefs": [
+    "source-901550d518f8229c2c679c80",
+    "source-e00e95c2e8ec5657137fb5ef",
+    "source-4b97a42db8fd59d90bce03a7",
+    "source-0457d44f581bd7cbd71a5905"
+  ],
+  "policy": {
+    "attribution": "Atom (format)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le contexte des versions de RSS",
+      "refs": [
+        "source-27ca88a47bf7728fa38e5029",
+        "source-e00e95c2e8ec5657137fb5ef",
+        "source-4b97a42db8fd59d90bce03a7"
+      ],
+      "text": "Avant Atom, la syndication reposait surtout sur RSS, apparu chez Netscape puis développé notamment par la société UserLand Software de Dave Winer. Selon le site The History of the Web, la propriété de RSS n'avait jamais été clairement établie et ses développeurs se sont divisés en deux camps. En décembre 2000, chacun a publié presque simultanément sa propre version : RSS 1.0, marquée par RDF, un modèle de description de données, et RSS 0.92, issue du camp de Winer.\n\nLe même site compte sept versions incompatibles en 2002. RSS 2.0, publiée à la fin de cette année-là, a été adoptée par une large majorité, mais aucun organisme officiel de normalisation ne la soutenait. Sa spécification se déclarait en outre pratiquement figée : elle n'admettait plus que des clarifications et renvoyait les travaux ultérieurs à des modules ou à des formats entièrement nouveaux, portant d'autres noms. Améliorer RSS sous le même nom aurait donc été contraire à ses propres règles, comme le soulignait en 2006 Tim Bray, coauteur de la spécification XML et l'un des responsables du projet Atom."
+    },
+    {
+      "heading": "Une conception collective",
+      "refs": [
+        "source-27ca88a47bf7728fa38e5029",
+        "source-e00e95c2e8ec5657137fb5ef"
+      ],
+      "text": "Le 16 juin 2003, Sam Ruby, contributeur de la fondation Apache, demande sur son blog ce qui constitue une entrée de blog bien formée. Il ouvre un wiki, c'est-à-dire un site modifiable par ses participants, où la discussion porte d'abord sur les principes et non sur une technologie précise. Plus de 150 personnes soutiennent l'initiative dans les premiers jours, et une première ébauche du format est prête au début de juillet, d'après The History of the Web.\n\nLe RSS Advisory Board, un organisme consacré à RSS, a raconté cette histoire à l'occasion des 20 ans du projet. Il évoque des centaines de participants et un wiki de plus de 1 500 pages, où tout était soumis au vote. Le choix du nom a occupé quatre mois : Pie, Echo ou Phaistos ont été proposés avant qu'Atom ne l'emporte."
+    },
+    {
+      "heading": "La normalisation",
+      "refs": [
+        "source-4b97a42db8fd59d90bce03a7",
+        "source-e00e95c2e8ec5657137fb5ef",
+        "source-27ca88a47bf7728fa38e5029"
+      ],
+      "text": "Les créateurs d'Atom ont ensuite confié leur projet à l'IETF, qui a aussi publié les normes HTTP et SMTP, protocoles du Web et du courrier électronique. L'un des buts était qu'aucune personne ne possède seule le format. Le document final, la RFC 4287, a paru en décembre 2005 sous la direction de Mark Nottingham et Robert Sayre. Une RFC est un document de la série dans laquelle l'IETF publie ses normes.\n\nLe travail fut long. Tim Bray, qui coprésidait le groupe avec Paul Hoffman, a indiqué en 2006 que la production de ce texte avait demandé 17 944 courriels. Il a également décrit des débats interminables sur le nom, l'organisme à choisir et les dates, ainsi que des comportements agressifs qui ont fait fuir certains participants. Son récit est celui d'un acteur direct, et non d'un observateur extérieur."
+    },
+    {
+      "heading": "Les difficultés techniques visées",
+      "refs": [
+        "source-4b97a42db8fd59d90bce03a7"
+      ],
+      "text": "Dans son exposé de 2006, Tim Bray énumère quatre défauts de RSS 2.0. Le premier concerne les fichiers joints à un article : on ne sait pas clairement si un même article peut en comporter plusieurs. Le deuxième touche les titres. Un titre peut contenir ou non du HTML, le langage des pages Web, sans que rien ne l'indique au logiciel de lecture, ce qui peut faire disparaître une partie du texte sans avertissement. Le troisième tient aux liens relatifs, ces adresses abrégées qui omettent le nom du serveur : ils ne fonctionnent pas, et il faut donc écrire chaque adresse en entier. Le quatrième est l'impossibilité d'employer dans les adresses des caractères extérieurs à l'ASCII, jeu limité pour l'essentiel aux lettres latines sans accent, aux chiffres et à quelques signes.\n\nBray affirme que le groupe a fini par résoudre tous ces problèmes dans Atom. Il précise cependant que ces défauts n'empêchaient pas RSS 2.0 de bien fonctionner pour les blogs. Cet exposé explique les objectifs du format, mais ne permet pas de dresser la liste des éléments obligatoires d'un document Atom."
+    },
+    {
+      "heading": "Le protocole de publication associé",
+      "refs": [
+        "source-4b97a42db8fd59d90bce03a7",
+        "source-27ca88a47bf7728fa38e5029"
+      ],
+      "text": "Le projet comprenait aussi un protocole, l'Atom Publishing Protocol. Le format décrit des contenus à lire ; le protocole, lui, doit permettre à un logiciel d'en publier sur un site en lui envoyant des données Atom. Tim Bray le jugeait en 2006 plus important que le format, car RSS 2.0 rendait déjà des services satisfaisants pour la lecture, alors que MetaWeblog, une interface de publication existante, fonctionnait mal selon lui d'un logiciel à l'autre. Il imaginait que l'on puisse écrire sur le Web depuis une messagerie, un appareil photo, un tableur ou un téléphone.\n\nÀ cette date, l'ensemble du travail sur Atom n'était pas tout à fait terminé. Ce témoignage de 2006 ne permet pas de dire quand le protocole a été achevé ni quel usage il a connu ensuite."
+    },
+    {
+      "heading": "La diffusion face à RSS",
+      "refs": [
+        "source-4b97a42db8fd59d90bce03a7",
+        "source-e00e95c2e8ec5657137fb5ef",
+        "source-0457d44f581bd7cbd71a5905",
+        "source-901550d518f8229c2c679c80"
+      ],
+      "text": "Atom n'a pas remplacé RSS. Dès 2006, Tim Bray prévoyait que de nombreux flux RSS subsisteraient dix ou vingt ans plus tard. The History of the Web note que les deux formats coexistent et que la plupart des systèmes de gestion de contenu épargnent à leurs utilisateurs la complexité de cette dualité.\n\nDeux sources donnent un ordre de grandeur. Le lecteur de flux Feeder a examiné des flux suivis par ses utilisateurs, dans une édition portant sur juillet à septembre 2026. Parmi les 830 flux dont le format a pu être identifié, 86,1 % étaient en RSS 2.0, 10,2 % en Atom et 3,6 % en RSS 1.0.\n\nL'autre source est une discussion publiée sur le forum de HTTP Archive, projet qui recense les techniques employées par les pages Web. Un premier calcul y porte sur un échantillon d'environ 10 % des pages de la base : 50 % d'entre elles signalaient un flux RSS et 8 % un flux Atom. L'auteur de ce premier calcul ne tirait de conclusion générale que si l'échantillon était représentatif. Dans la même discussion, un second comptage, réalisé par une autre méthode sur 16 539 169 pages dans leur version mobile, donne des parts plus faibles : 37,79 % pour RSS et 4,54 % pour Atom. Ces chiffres ne permettent pas, à eux seuls, d'expliquer l'écart entre les deux résultats.\n\nLes pourcentages de Feeder et de HTTP Archive ne se comparent pas directement. Le relevé de Feeder compte des flux suivis dans un seul service ; les comptages de HTTP Archive portent sur des pages, dont certaines peuvent signaler plusieurs flux. Aucun ne mesure le nombre total de lecteurs d'Atom."
+    }
+  ],
+  "slug": "article-4bec71936933031bb075fe94",
+  "sources": [
+    {
+      "edition": "web-d47f08c06f002b9d · 2026-12-28 · f138d65e3424d9f37dda399ee96ffcf3e0abaaba38a81a281886812ca808052c",
+      "id": "source-901550d518f8229c2c679c80",
+      "locator": "https://discuss.httparchive.org/t/what-is-the-most-popular-feed-format-rss-atom-or-json/2577",
+      "policy": {
+        "attribution": "What is the most popular feed format: rss, atom, or JSON? - Analysis - HTTP Archive · web-d47f08c06f002b9d · 2026-12-28 · f138d65e3424d9f37dda399ee96ffcf3e0abaaba38a81a281886812ca808052c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is the most popular feed format: rss, atom, or JSON? - Analysis - HTTP Archive · web-d47f08c06f002b9d · 2026-12-28 · f138d65e3424d9f37dda399ee96ffcf3e0abaaba38a81a281886812ca808052c",
+      "url": ""
+    },
+    {
+      "edition": "web-ead4e63d22e0252b · 2026-12-28 · d0bcb69b1d7586ed56c0a8761de2dec9a8224e87361da318a1045ee81660683a",
+      "id": "source-e00e95c2e8ec5657137fb5ef",
+      "locator": "https://thehistoryoftheweb.com/rss-well-formed-log-entry/",
+      "policy": {
+        "attribution": "RSS: A Well Formed Log Entry - The History of the Web · web-ead4e63d22e0252b · 2026-12-28 · d0bcb69b1d7586ed56c0a8761de2dec9a8224e87361da318a1045ee81660683a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RSS: A Well Formed Log Entry - The History of the Web · web-ead4e63d22e0252b · 2026-12-28 · d0bcb69b1d7586ed56c0a8761de2dec9a8224e87361da318a1045ee81660683a",
+      "url": ""
+    },
+    {
+      "edition": "web-39afebf891ee8f11 · 2026-12-28 · 75c5f84d1b19171b0f271e3d2cbb08e0db055871b624076f7c839c7116ad91a7",
+      "id": "source-4b97a42db8fd59d90bce03a7",
+      "locator": "https://www.tbray.org/ongoing/When/200x/2006/03/20/Atom-as-a-Case-Study",
+      "policy": {
+        "attribution": "ongoing by Tim Bray · Atom as a Case Study · web-39afebf891ee8f11 · 2026-12-28 · 75c5f84d1b19171b0f271e3d2cbb08e0db055871b624076f7c839c7116ad91a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ongoing by Tim Bray · Atom as a Case Study · web-39afebf891ee8f11 · 2026-12-28 · 75c5f84d1b19171b0f271e3d2cbb08e0db055871b624076f7c839c7116ad91a7",
+      "url": ""
+    },
+    {
+      "edition": "web-4ea5b544bb35b6e5 · 2026-12-28 · aa28b0a3ce0fe2683c380a18082e1a9673b56bcb93f6aeaac2d8ea67d3c6887e",
+      "id": "source-0457d44f581bd7cbd71a5905",
+      "locator": "https://feeder.co/state-of-rss/2026-q4",
+      "policy": {
+        "attribution": "The State of RSS: Q4 2026 edition | Feeder – RSS Feed Reader · web-4ea5b544bb35b6e5 · 2026-12-28 · aa28b0a3ce0fe2683c380a18082e1a9673b56bcb93f6aeaac2d8ea67d3c6887e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The State of RSS: Q4 2026 edition | Feeder – RSS Feed Reader · web-4ea5b544bb35b6e5 · 2026-12-28 · aa28b0a3ce0fe2683c380a18082e1a9673b56bcb93f6aeaac2d8ea67d3c6887e",
+      "url": ""
+    },
+    {
+      "edition": "web-bc1ade7b4c3ad1a0 · 2026-12-28 · c6d64100eebb3c2e7bb2a8ac57f0c4b6b20a2d278b40cb62e31965567c3beace",
+      "id": "source-27ca88a47bf7728fa38e5029",
+      "locator": "https://www.rssboard.org/news/213/atom-feed-format-born-20-years-ago",
+      "policy": {
+        "attribution": "Atom Feed Format Was Born 20 Years Ago · web-bc1ade7b4c3ad1a0 · 2026-12-28 · c6d64100eebb3c2e7bb2a8ac57f0c4b6b20a2d278b40cb62e31965567c3beace",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Atom Feed Format Was Born 20 Years Ago · web-bc1ade7b4c3ad1a0 · 2026-12-28 · c6d64100eebb3c2e7bb2a8ac57f0c4b6b20a2d278b40cb62e31965567c3beace",
+      "url": ""
+    }
+  ],
+  "title": "Atom (format)",
+  "type": "Article"
+}

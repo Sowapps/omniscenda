@@ -3,8 +3,8 @@
   "meaning": "Atom est un format de document informatique fondé sur XML, conçu pour la syndication de contenus du Web, tels que blogs et actualités.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "web/interfaces",
+  "revision": 2,
+  "group": "informatique/formats",
   "alias": "atom-format",
   "filename": "article-4bec71936933031bb075fe94.json",
   "order": [
@@ -14,9 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "ff6eedc28631f26723336c7428774f2d55debcc22165ab15d4271ecc54d3c951",
+    "history.json": "dd311de2de59924fe6bfaa3824c5e94a36e3f1fba15e534321e0d226127555b0",
     "layout.json": "cd08985ec9af23ed1514cb0bdf02100172ddd0c062354e2d6f4865ac811a9409",
     "links.json": "48f62b275718df84f6995605320eefb25974a9a9da0758a34063ee47a7b68c29",
-    "record.json": "2c7787fd134d37593bce387660c6e65fc7ba0a6aa3f73fe11e6e4206ef457003"
+    "record.json": "67de53a8f220552b85c0189fcdc08126ba5cccf37e0342bb04829bda4a879a6e",
+    "revisions/1/record.json": "2c7787fd134d37593bce387660c6e65fc7ba0a6aa3f73fe11e6e4206ef457003"
   }
 }
