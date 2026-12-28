@@ -8,7 +8,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "177e98265b2adfa71d0eab7e00cc3b9a69c2eb9cfb9f0e4bf82d92d5dcc499d7": [
+      [
+        506,
+        509,
+        "article-67aaab8d82524b0c04d5b427"
+      ]
+    ],
+    "5475d53767f234279fc4ef950d74a8355a4b0c467607087153534110407f0b02": [
+      [
+        1164,
+        1167,
+        "article-67aaab8d82524b0c04d5b427"
+      ]
+    ]
+  },
   "names": {
     "title": "PDF",
     "proper": true,
