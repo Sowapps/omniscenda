@@ -1,0 +1,149 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-790ac197a82546d1e66c3984",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une machine à vecteurs de support, souvent désignée par le sigle anglais SVM (support vector machine), est un modèle d'apprentissage automatique supervisé : il apprend à partir d'exemples dont la réponse est déjà connue. Il sert surtout à classer des données. Pour cela, il cherche la frontière, appelée hyperplan, qui sépare deux catégories en laissant la plus grande distance possible entre elle et les exemples les plus proches. Cette distance est la marge. Les exemples qui fixent la position de la frontière sont les vecteurs de support, d'où le nom de la méthode. Des extensions permettent aussi de prédire des valeurs numériques, de repérer des observations atypiques et de tracer des frontières courbes. La méthode moderne s'est constituée dans les années 1990 autour de Vladimir Vapnik et de ses collègues.",
+  "leadRefs": [
+    "source-2c368d1a38d63b79eab45ff7",
+    "source-af87d0c208c984d83dfd7ba3",
+    "source-b9dbe337cc8317d639dab68e"
+  ],
+  "policy": {
+    "attribution": "Machine à vecteurs de support",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Hyperplan et marge maximale",
+      "refs": [
+        "source-2c368d1a38d63b79eab45ff7",
+        "source-af87d0c208c984d83dfd7ba3"
+      ],
+      "text": "Chaque donnée est décrite par des variables numériques et peut être vue comme un point dans un espace qui compte autant de dimensions que de variables. Avec deux variables, la frontière entre deux classes est une droite. Avec davantage de variables, on parle de plan, puis d'hyperplan. Lorsque deux classes peuvent être séparées ainsi, plusieurs frontières conviennent en général. La machine à vecteurs de support retient celle dont la distance aux points d'entraînement les plus proches est la plus grande.\n\nCe choix vise la généralisation, c'est-à-dire la capacité à bien classer des données nouvelles. En règle générale, une marge plus large va de pair avec une erreur de généralisation plus faible. C'est une tendance, et non l'assurance que chaque prédiction sera juste.\n\nDans le cas parfaitement séparable, les vecteurs de support sont les points situés sur les bords de la marge. Les autres exemples n'interviennent pas dans la règle de décision finale. Pour classer un nouveau point, le modèle calcule un score à partir des seuls vecteurs de support, et le signe de ce score indique la classe. Sur le plan mathématique, l'entraînement est un problème d'optimisation quadratique : il s'agit de minimiser une expression où les inconnues figurent au carré, tout en respectant des contraintes liées aux exemples."
+    },
+    {
+      "heading": "Tolérer des erreurs : la marge souple",
+      "refs": [
+        "source-2c368d1a38d63b79eab45ff7",
+        "source-af87d0c208c984d83dfd7ba3"
+      ],
+      "text": "Les données réelles se laissent rarement séparer sans faute. La version dite à marge souple accepte donc que certains exemples se trouvent à l'intérieur de la marge, voire du mauvais côté de la frontière. Chacun de ces écarts entraîne une pénalité. L'entraînement recherche alors un compromis entre une marge large et un faible total de pénalités. Dans ce cas, les points situés à l'intérieur de la marge ou mal classés comptent aussi parmi les vecteurs de support.\n\nUn réglage choisi par l'utilisateur, noté C, fixe le poids de la pénalité. Une valeur élevée pousse le modèle à classer correctement tous les exemples d'entraînement, au prix d'une marge plus étroite. Une valeur faible élargit la marge, donne une frontière plus régulière et tolère davantage d'erreurs. Aucune des deux options n'est bonne en soi. Coller de trop près aux exemples expose au surapprentissage, défaut d'un modèle qui réussit sur les données connues mais échoue sur les nouvelles."
+    },
+    {
+      "heading": "Des frontières courbes grâce aux noyaux",
+      "refs": [
+        "source-2c368d1a38d63b79eab45ff7",
+        "source-af87d0c208c984d83dfd7ba3"
+      ],
+      "text": "Certaines classes ne peuvent pas être séparées convenablement par une frontière droite. L'idée est alors de représenter les données dans un espace comptant davantage de dimensions, où une séparation par un hyperplan devient envisageable. Ramenée à l'espace de départ, cette frontière peut être courbe.\n\nLe calcul explicite des nouvelles coordonnées serait lourd, voire impossible si l'espace a une infinité de dimensions. L'astuce du noyau l'évite. Un noyau est une fonction qui, pour deux exemples, donne directement le produit scalaire qu'ils auraient dans le grand espace. Or la forme dite duale du problème d'optimisation n'a besoin que de ces produits. La transformation reste donc implicite.\n\nLes noyaux courants sont le noyau linéaire, qui conserve une frontière droite, ainsi que les noyaux polynomial, sigmoïde et à fonction de base radiale. Ce dernier, appelé RBF, donne une valeur d'autant plus faible que les deux points sont éloignés. Un paramètre nommé gamma règle la portée de chaque exemple : plus il est grand, plus un autre point doit être proche pour en subir l'influence. Le choix du noyau dépend des données et de l'usage prévu."
+    },
+    {
+      "heading": "Plusieurs classes, valeurs numériques et probabilités",
+      "refs": [
+        "source-2c368d1a38d63b79eab45ff7"
+      ],
+      "text": "Sous sa forme de base, la méthode oppose deux classes. Pour en distinguer davantage, on combine plusieurs modèles. La stratégie « un contre un » entraîne un classifieur pour chaque paire de classes. La stratégie « un contre le reste » en entraîne un par classe, chargé de la distinguer de toutes les autres. La bibliothèque logicielle libre scikit-learn propose les deux, selon l'outil choisi.\n\nLa régression à vecteurs de support prédit une valeur numérique au lieu d'une catégorie. Pendant l'apprentissage, elle ne tient pas compte des exemples dont la prédiction est déjà proche de la valeur attendue. Comme en classification, le modèle obtenu ne dépend donc que d'une partie des données d'entraînement.\n\nLe score produit par le classifieur n'est pas une probabilité. Pour en tirer une, scikit-learn ajoute une étape de calibrage, dite de Platt dans le cas de deux classes : une régression logistique, modèle qui convertit un score en probabilité, est ajustée sur les scores par validation croisée, c'est-à-dire en découpant plusieurs fois les données d'entraînement."
+    },
+    {
+      "heading": "Une histoire liée à la théorie de l'apprentissage",
+      "refs": [
+        "source-a32fb8034e8ffb2b5a1757e2",
+        "source-af87d0c208c984d83dfd7ba3",
+        "source-b9dbe337cc8317d639dab68e"
+      ],
+      "text": "Selon un billet non daté du site A History of AI, Vladimir Vapnik a travaillé de 1961 à 1990 sur une question centrale : à quelles conditions peut-on garantir qu'un algorithme généralise à partir de ses données d'entraînement ? Il a ensuite rejoint, au début des années 1990, les Bell Labs, laboratoires de recherche américains. La méthode s'appuie sur les idées qu'il a développées avec Chervonenkis, en particulier la dimension VC, qui porte leurs initiales et mesure la richesse d'une famille de modèles.\n\nLe même billet recense deux publications importantes. La première, présentée en 1992 par Boser, Guyon et Vapnik, porte sur un algorithme d'entraînement pour des classifieurs à marge optimale. La seconde, signée par Corinna Cortes et Vapnik, date de 1995 et s'intitule « Support-Vector Networks ». La page d'IBM consacrée à la méthode situe elle aussi sa naissance dans les années 1990, mais met en avant un autre article, sur l'approximation de fonctions et la régression, qu'elle date de 1995.\n\nLe billet raconte également que Vapnik aurait d'abord résisté à l'astuce du noyau, parce qu'elle venait de rivaux moscovites, avant que ses collègues ne l'essaient avec succès. Cette anecdote ne repose ici que sur ce récit. Ces présentations ne permettent pas d'établir précisément quelle part revient à chaque chercheur dans la marge souple et l'emploi des noyaux."
+    },
+    {
+      "heading": "Usages, de la génétique au tri des textes",
+      "refs": [
+        "source-b9dbe337cc8317d639dab68e",
+        "source-af87d0c208c984d83dfd7ba3",
+        "source-a32fb8034e8ffb2b5a1757e2"
+      ],
+      "text": "La méthode peut traiter des données comportant un très grand nombre de variables, ce qui explique son intérêt en génétique. Les puces à ADN mesurent en effet l'activité de plusieurs milliers de gènes à la fois, souvent pour peu de patients. Une étude publiée en 2006 dans BMC Bioinformatics présente un logiciel fondé sur ces modèles et l'essaie sur des données de cancer du sein : 22 puces portant chacune sur 3226 gènes. Les tumeurs provenaient de 7 patientes porteuses d'une mutation du gène BRCA1, de 8 porteuses d'une mutation du gène BRCA2 et de 7 cas sporadiques, c'est-à-dire sans mutation héréditaire identifiée. Avec un noyau RBF, les auteurs annoncent 100 % de classements exacts entre les échantillons BRCA1 et BRCA2. Un score parfait sur un si petit effectif ne démontre pas une fiabilité clinique ni la supériorité générale de ce noyau.\n\nD'autres domaines sont concernés. IBM cite le classement de textes et l'analyse d'images, par exemple la détection d'objets. Le site A History of AI mentionne, pour le début des années 2000, l'évaluation du risque de crédit, la recherche de médicaments et le filtrage des courriels indésirables. Ces deux présentations générales ne mesurent pas l'ampleur de ces usages."
+    },
+    {
+      "heading": "Atouts, coût de calcul et précautions",
+      "refs": [
+        "source-2c368d1a38d63b79eab45ff7",
+        "source-af87d0c208c984d83dfd7ba3",
+        "source-b9dbe337cc8317d639dab68e"
+      ],
+      "text": "La documentation de scikit-learn présente la méthode comme efficace même lorsque les variables sont plus nombreuses que les exemples. Elle précise toutefois que, si l'écart est très grand, le choix du noyau et de la pénalité devient crucial pour éviter le surapprentissage. Le modèle final est par ailleurs économe en mémoire, puisqu'il ne conserve que les vecteurs de support pour décider.\n\nL'entraînement constitue la principale difficulté sur de grands volumes de données. Pour l'algorithme général utilisé par scikit-learn, le temps de calcul croît, selon les cas, entre le carré et le cube du nombre d'exemples. Une variante réservée au noyau linéaire est plus rapide. L'étude de 2006 dans BMC Bioinformatics jugeait pourtant que la méthode s'adaptait bien à des ensembles relativement grands : l'appréciation dépend de la taille visée, du noyau et du logiciel.\n\nLa méthode est aussi sensible à l'échelle des variables. Il est donc vivement recommandé de les ramener à des ordres de grandeur comparables, puis d'appliquer exactement la même transformation aux données nouvelles. Enfin, IBM conseille d'essayer plusieurs types de modèles sur un même problème. Les éléments réunis ici ne permettent pas de classer la machine à vecteurs de support par rapport aux forêts d'arbres de décision ou aux réseaux de neurones."
+    }
+  ],
+  "slug": "article-790ac197a82546d1e66c3984",
+  "sources": [
+    {
+      "edition": "web-62fff8c0225211ee · 2026-12-28 · 3e72ed74f17d3558e9386d1d50c9d2352a9e205f252286838668f2e4a6041e4b",
+      "id": "source-2c368d1a38d63b79eab45ff7",
+      "locator": "https://scikit-learn.org/1.1/modules/svm.html",
+      "policy": {
+        "attribution": "1.4. Support Vector Machines — scikit-learn 1.1.3 documentation · web-62fff8c0225211ee · 2026-12-28 · 3e72ed74f17d3558e9386d1d50c9d2352a9e205f252286838668f2e4a6041e4b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1.4. Support Vector Machines — scikit-learn 1.1.3 documentation · web-62fff8c0225211ee · 2026-12-28 · 3e72ed74f17d3558e9386d1d50c9d2352a9e205f252286838668f2e4a6041e4b",
+      "url": ""
+    },
+    {
+      "edition": "web-4bcf8f71634cd98d · 2026-12-28 · c061e72a341fac5110f3c15fafd800720240bf4445d83d681b093a4182cf36e1",
+      "id": "source-af87d0c208c984d83dfd7ba3",
+      "locator": "https://www.ibm.com/think/topics/support-vector-machine",
+      "policy": {
+        "attribution": "What Is Support Vector Machine? | IBM · web-4bcf8f71634cd98d · 2026-12-28 · c061e72a341fac5110f3c15fafd800720240bf4445d83d681b093a4182cf36e1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Is Support Vector Machine? | IBM · web-4bcf8f71634cd98d · 2026-12-28 · c061e72a341fac5110f3c15fafd800720240bf4445d83d681b093a4182cf36e1",
+      "url": ""
+    },
+    {
+      "edition": "PMC1780131 · 2026-12-28 · 13e1d4615fe8208aa9472e1109bdb0c31fe09bdd6ebc597eae5d6f9cf031d655",
+      "id": "source-b9dbe337cc8317d639dab68e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC1780131.1/PMC1780131.1.xml",
+      "policy": {
+        "attribution": "SVM Classifier – a comprehensive java interface for support vector machine classification of microarray data · PMC1780131 · 2026-12-28 · 13e1d4615fe8208aa9472e1109bdb0c31fe09bdd6ebc597eae5d6f9cf031d655",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SVM Classifier – a comprehensive java interface for support vector machine classification of microarray data · PMC1780131 · 2026-12-28 · 13e1d4615fe8208aa9472e1109bdb0c31fe09bdd6ebc597eae5d6f9cf031d655",
+      "url": ""
+    },
+    {
+      "edition": "web-663ce3ddda0fc7fb · 2026-12-28 · bd2e98650dcba99e333f95745a2060db7cfe73f07957e4cf4ed6a3704eb68300",
+      "id": "source-a32fb8034e8ffb2b5a1757e2",
+      "locator": "https://a-history-of-ai.github.io/blog/SVMs/",
+      "policy": {
+        "attribution": "SVMs: Practical Theory | A History of AI · web-663ce3ddda0fc7fb · 2026-12-28 · bd2e98650dcba99e333f95745a2060db7cfe73f07957e4cf4ed6a3704eb68300",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SVMs: Practical Theory | A History of AI · web-663ce3ddda0fc7fb · 2026-12-28 · bd2e98650dcba99e333f95745a2060db7cfe73f07957e4cf4ed6a3704eb68300",
+      "url": ""
+    }
+  ],
+  "title": "Machine à vecteurs de support",
+  "type": "Article"
+}

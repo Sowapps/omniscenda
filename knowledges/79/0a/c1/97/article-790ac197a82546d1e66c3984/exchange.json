@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Modèle d'apprentissage automatique supervisé, en intelligence artificielle, qui classe des données ou prédit des valeurs en cherchant l'hyperplan de marge maximale.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/modeles",
+  "alias": "machine-a-vecteurs-de-support",
+  "filename": "article-790ac197a82546d1e66c3984.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0e6f4aacdae1b91fbae25b949f2ef54b00b38c36e9b0c47ab738301cbe932f75",
+    "layout.json": "2cd0efa8aa724dafda3bdd43cd97e3538dcc7aba01e6ab187ffc0879d505db5c",
+    "links.json": "21f046556de18b5f4775943065108adb2b33c1d47fbc06295cdb060742a22705",
+    "record.json": "fd02d0cbc3baffa2d8750ba8a445b3bd9b0987e5d53c67c6a6d3095f87e9b2d4"
+  }
+}
