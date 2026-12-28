@@ -513,6 +513,21 @@ class ExchangeTests(unittest.TestCase):
             self.assert_reading(self.production, {n: row for n, row in self.base.items() if n != 1})
         self.assert_wire(1, known, commit=earlier)
 
+    def test_a_release_changed_without_its_dates_gets_its_own_registry(self):
+        self.accept(self.forge, 4, entry(4))
+        first = self.forge.released().registry
+        path, dates = self.forge.release / "meanings.json", self.forge.release.stat()
+        path.write_bytes(tree.encode({identity(1): "one"}))
+        before = self.forge.released().registry["rows"][identity(1)]["meta"]
+        info = path.stat()
+        path.write_bytes(tree.encode({identity(1): "two"}))
+        os.utime(path, ns=(info.st_atime_ns, info.st_mtime_ns))
+        after = self.forge.released().registry["rows"][identity(1)]["meta"]
+        path.unlink()
+        os.utime(self.forge.release, ns=(dates.st_atime_ns, dates.st_mtime_ns))
+        self.assertEqual(("one", "two"), (before["meaning"], after["meaning"]))
+        self.assertEqual(first, self.forge.released().registry)
+
     def test_two_knowledges_with_the_same_file_name_both_stay(self):
         """Two instances can choose the same name. The one read first takes it, and the other one gets its own."""
         def accept(number, name):

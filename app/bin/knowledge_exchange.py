@@ -1030,8 +1030,8 @@ class Exchange:
 
     def released(self):
         """The catalogue of the release, with its registry kept here: the code folder is never written."""
-        marks = sorted((str(path.relative_to(self.release)), info.st_size, info.st_mtime_ns) for path in self.release.rglob("*") if (info := path.lstat()) and path.is_file())
-        name = "release-" + sha(compact([REGISTRY, judged_by(), sha(tree.read(self.release / tree.MANIFEST)), marks]))[:24]
+        # Named by every byte: a new release can keep the sizes and the dates of the former one.
+        name = "release-" + sha(compact([REGISTRY, judged_by(), sorted(digests_of(self.release).items())]))[:24]
         place = self.folder / "registry" / f"{name}.json.z"
         catalogue = Catalogue(self.release, registry=stored(place) or None)
         if catalogue.registered():

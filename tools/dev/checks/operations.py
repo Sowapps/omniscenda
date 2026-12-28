@@ -20,6 +20,7 @@ import socket
 import subprocess as sp
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -46,10 +47,10 @@ LIMITS = {
         "send": (128, 40, 10), "receive nothing": (128, 5, 1), "receive a knowledge": (128, 10, 5),
     },
     "management": {
-        "export a page": (64, .3, 0), "export everything": (64, 5, 0), "older list of every text": (64, 8, 0), "older export of every text": (64, 8, 0),
+        "export a page": (64, .3, 0), "export everything": (64, 5, 80), "older list of every text": (64, 8, 80), "older export of every text": (64, 8, 80),
         "older export of a text": (64, .3, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
         "R07": (128, 1, 0), "R08": (128, 1, 0), "R09": (128, 1, 0), "R10": (128, 2, 0), "R11": (128, 1, 0), "R12": (128, 1, 0), "R13": (128, 1, 0),
-        "R05 of the whole edition": (128, 10, 80), "R13 of the whole edition": (128, 10, 80), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
+        "R05 of the whole edition": (128, 10, 240), "R13 of the whole edition": (128, 10, 240), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
         "K01": (128, 1, 1), "K02": (128, 1, 1), "A19": (128, 6, 1), "A20": (128, 6, 1), "A21": (128, 6, 1), "O24": (128, 2, 5),
         "look for links": (128, 60, 1), "compare with the plan": (128, 10, 1), "open the texts for a question": (128, 15, 1), "reserve the address of a new text": (128, 60, 1),
     },
@@ -275,8 +276,47 @@ class Table:
             self.bad.append(f"{name}: {verdict}")
 
 
+class Passing(threading.Thread):
+    """The largest size of the temporary files that the measured programs hold: nothing of them is left after the operation."""
+
+    def __init__(self, place):
+        super().__init__(daemon=True)
+        self.place, self.most, self.over = str(place).encode(), 0, threading.Event()
+
+    def run(self):
+        while not self.over.wait(.02):
+            held = {}
+            for process in Path("/proc").glob("[0-9]*"):
+                try:
+                    # Every measured program knows the folder of the measure.
+                    if self.place not in (process / "environ").read_bytes():
+                        continue
+                    for link in (process / "fd").iterdir():
+                        name = os.readlink(link)
+                        if name.endswith(" (deleted)") or re.fullmatch(r"php[0-9A-Za-z]{6,}", os.path.basename(name)):
+                            info = link.stat()
+                            held[info.st_dev, info.st_ino] = info.st_blocks * 512
+                except OSError:  # Another account, or already closed.
+                    continue
+            self.most = max(self.most, sum(held.values()))
+
+    def __enter__(self):
+        self.start()
+        return self
+
+    def __exit__(self, *_):
+        self.over.set()
+        self.join()
+
+
 def alone(place, env, name, folders):
-    """Run one step in its own process, then read what it used."""
+    """Run one step in its own process, then read what it used. Its temporary files count with those that stay."""
+    with Passing(place) as passing:
+        memory, seconds, space, fault = step_alone(place, env, name, folders)
+    return memory, seconds, space + passing.most / 1048576, fault
+
+
+def step_alone(place, env, name, folders):
     before = disk(*folders)
     # A new process counts the memory of the one that started it. A small one stands between them.
     done = sp.run([sys.executable, "-ISB", "-c", WATCH, sys.executable, "-IB", __file__, "--place", str(place), "--step", name], env=env, capture_output=True, text=True)
@@ -438,11 +478,12 @@ def measure(args):
                 for name, path, headers in (("export a page", f"/api/reader/pages/{facts['article']}/export?lang=fr", {}), ("export everything", "/api/reader/package?lang=fr", PACKAGE),
                                             ("older list of every text", "/api/reader?lang=fr", {}), ("older export of every text", "/api/reader/package?lang=fr", {}),
                                             ("older export of a text", f"/api/reader/export?lang=fr&id={facts['article']}", {})):
-                    status, body, memory, seconds = site.get(path, headers)
+                    with Passing(place) as passing:
+                        status, body, memory, seconds = site.get(path, headers)
                     held = json.loads(body) if status == 200 else {}
                     rows = held.get("pages") or held.get("articles") or [held]
                     fault = "" if status == 200 and len(rows) > (facts["count"] // 3 if "every" in name else 0) else f"answer {status}"
-                    table.add(name, limits[name], memory, seconds, 0, fault)
+                    table.add(name, limits[name], memory, seconds, passing.most / 1048576, fault)
                 (place / "addition.json").write_text(sp.run(["php", "-r", ADDITION, facts["article"]], cwd=APP, env=env, check=True, capture_output=True, text=True).stdout)
                 for name in [name for name in limits if name not in table.done]:
                     table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge", place / "written"]))
