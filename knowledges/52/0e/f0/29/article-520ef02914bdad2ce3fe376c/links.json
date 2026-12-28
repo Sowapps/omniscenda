@@ -1,0 +1,69 @@
+{
+  "texts": {
+    "5d4901bd31b1cf6b59d44847759a1080cba1e910712ec3cc8f4c3d8ede501b10": [
+      [
+        14,
+        39,
+        "article-ea0efb8d62200fbc5ce73187"
+      ],
+      [
+        212,
+        223,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        351,
+        357,
+        "article-e0ad6c24353d6f5dbc1dfe8d"
+      ]
+    ],
+    "bf507a7f94e4c9832d787f90bbbd460bb1f4c29d368a62f6c0e5be4b743947b9": [
+      [
+        953,
+        963,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        1006,
+        1019,
+        "article-331ad5ca34586aed064c7b1f"
+      ]
+    ],
+    "38262882af9a7b5f749565da6d53a67f745a1bfa6abd9f2ee1c31d72ead6a1ad": [
+      [
+        780,
+        787,
+        "article-50747075d67578d24e74ec08"
+      ]
+    ]
+  },
+  "refused": {
+    "5d4901bd31b1cf6b59d44847759a1080cba1e910712ec3cc8f4c3d8ede501b10": [
+      [
+        188,
+        193,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "bf507a7f94e4c9832d787f90bbbd460bb1f4c29d368a62f6c0e5be4b743947b9": [
+      [
+        1000,
+        1002,
+        "article-294728bb68b42cd1e309a1c1"
+      ],
+      [
+        1026,
+        1028,
+        "article-294728bb68b42cd1e309a1c1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Ubuntu (système d’exploitation)",
+    "proper": true,
+    "forms": [
+      "Ubuntu",
+      "Ubuntu Linux"
+    ]
+  }
+}

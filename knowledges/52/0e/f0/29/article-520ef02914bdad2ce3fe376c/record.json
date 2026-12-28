@@ -1,0 +1,209 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-520ef02914bdad2ce3fe376c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Ubuntu est un système d’exploitation libre, c’est-à-dire un ensemble de logiciels de base qui fait fonctionner un ordinateur et dont le code est ouvert. C’est une distribution GNU/Linux : elle réunit le noyau Linux, cœur du système, et de nombreux programmes prêts à être installés. Elle est fondée sur une distribution plus ancienne, Debian, et publiée par la société Canonical, avec la participation d’autres entreprises et de bénévoles. Sa première version officielle date d’octobre 2004. Ubuntu se télécharge et s’utilise gratuitement. Il existe pour les ordinateurs de bureau, les serveurs, l’informatique en nuage et les objets connectés. Une nouvelle version paraît tous les six mois, et une sur quatre bénéficie d’une maintenance prolongée.",
+  "leadRefs": [
+    "source-80ad6d268f759e1c93cf4700",
+    "source-0afd13df6362e7affe340675",
+    "source-128e969dbe4e7769536bf71e"
+  ],
+  "policy": {
+    "attribution": "Ubuntu (système d’exploitation)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Naissance et lien avec Debian",
+      "refs": [
+        "source-80ad6d268f759e1c93cf4700",
+        "source-0afd13df6362e7affe340675"
+      ],
+      "text": "Selon le récit publié par le projet, Linux était déjà bien établi en 2004, mais partagé entre des éditions commerciales propriétaires et des éditions communautaires sans assistance. Mark Shuttleworth réunit alors une petite équipe de développeurs de Debian. Ensemble, ils fondent Canonical et entreprennent de créer un système Linux de bureau facile à utiliser. La version 4.10, surnommée « Warty Warthog », sort en octobre 2004. Le projet présente le mot « ubuntu » comme un ancien mot africain signifiant « humanité envers les autres ».\n\nDebian est un projet bénévole qui élabore son propre système GNU/Linux. La documentation d’Ubuntu lui attribue plus de 1 000 membres officiels et plus de 50 000 paquets, c’est-à-dire des logiciels ou de la documentation préparés pour l’installation. Ubuntu s’appuie sur l’architecture et l’infrastructure de Debian. Il s’en distingue par son interface, par son calendrier de publication et par une communauté de développeurs séparée, même si de nombreuses personnes participent aux deux projets."
+    },
+    {
+      "heading": "Rythme des versions et maintenance",
+      "refs": [
+        "source-80ad6d268f759e1c93cf4700",
+        "source-128e969dbe4e7769536bf71e",
+        "source-576157466738275c6d37e581",
+        "source-c1362461471af338cec4f82f"
+      ],
+      "text": "Le numéro d’une version indique l’année puis le mois de sa sortie : 4.10 correspond ainsi à octobre 2004. Deux types de versions coexistent. Les versions à maintenance prolongée, dites LTS (Long Term Support), existent depuis 2006. Elles paraissent tous les deux ans, en avril des années paires ; la 6.06 fait seule exception à cette règle. Les versions intermédiaires sortent entre deux LTS. Elles donnent accès plus tôt à des logiciels récents, mais ne sont prises en charge que neuf mois.\n\nUne LTS reçoit pendant cinq ans des correctifs de sécurité pour tous les paquets de l’ensemble appelé « main ». L’abonnement Ubuntu Pro, proposé par Canonical, étend ces correctifs à un autre ensemble de paquets, « universe », et les poursuit au-delà de cinq ans. Selon Canonical, cet abonnement est gratuit pour un usage personnel, dans la limite de cinq machines physiques, ou de 50 machines pour les membres officiels de la communauté Ubuntu. Pour la version 26.04 LTS, nommée « Resolute Raccoon », la maintenance ordinaire court jusqu’en avril 2031 et l’abonnement donne accès à dix ans de mises à jour de sécurité. La documentation du projet estime que 95 % environ des installations d’Ubuntu sont des versions LTS."
+    },
+    {
+      "heading": "Interface graphique et matériel",
+      "refs": [
+        "source-2263636678eda8aa31755f54",
+        "source-0a211f32bdeb70746e97df9f",
+        "source-576157466738275c6d37e581"
+      ],
+      "text": "L’interface de bureau a changé au cours de l’histoire d’Ubuntu. Canonical a développé la sienne, Unity, et voulait en étendre une nouvelle version, Unity8, aux téléphones. Le 5 avril 2017, Mark Shuttleworth annonce la fin de cet investissement. Le magazine spécialisé Linux Magazine explique alors que les téléphones et tablettes Ubuntu n’ont jamais vraiment percé, faute notamment de grandes marques partenaires. Il rapporte aussi que Canonical s’est séparée de plus de 80 salariés affectés aux projets abandonnés. L’annonce prévoit le retour à GNOME, un environnement de bureau libre, pour la version 18.04.\n\nGNOME équipe encore l’édition de bureau 26.04 LTS. Sa session ne fonctionne plus qu’avec Wayland, le système chargé de l’affichage des fenêtres, et non plus avec l’ancien X.org. Cette version repose sur le noyau Linux 7.0. Ses notes de publication demandent, pour un usage confortable du bureau, un processeur à deux cœurs de 2 GHz, au moins 6 Go de mémoire vive et 25 Go d’espace libre. L’édition pour serveurs peut se contenter de 1,5 Go de mémoire et de 4 Go de stockage, selon l’usage. Pour les machines plus modestes, le projet conseille des variantes officielles comme Xubuntu ou Lubuntu, utilisables à partir de 2 Go de mémoire."
+    },
+    {
+      "heading": "Gouvernance et financement",
+      "refs": [
+        "source-80ad6d268f759e1c93cf4700",
+        "source-b7e55e4de8f635ad4008f6ae"
+      ],
+      "text": "Canonical publie Ubuntu, et ses équipes dirigent plusieurs domaines, dont le noyau, le bureau par défaut et la sécurité. L’entreprise tire des revenus de services destinés aux professionnels : assistance, conseil, outils de gestion et maintenance de sécurité étendue. Selon le projet, ces services financent l’amélioration du système, qui reste gratuit.\n\nLe projet se dit « quelque peu indépendant » de Canonical dans sa gouvernance. Deux instances y jouent un rôle central. Le conseil de la communauté supervise la vie collective, fait respecter le code de conduite et tranche les différends. Le conseil technique décide notamment du choix des paquets, du noyau et des règles de préparation des logiciels. Cette autonomie a des limites : Mark Shuttleworth établit la liste restreinte des candidats aux deux conseils, avant une consultation des membres concernés, et sa voix est prépondérante en cas de vote. La page de gouvernance assure qu’il n’en use pas à la légère."
+    },
+    {
+      "heading": "Usages et exemple de la gendarmerie",
+      "refs": [
+        "source-80ad6d268f759e1c93cf4700",
+        "source-b0e157428fa891d976bb032e"
+      ],
+      "text": "Le projet affirme qu’Ubuntu est la plateforme Linux la plus utilisée sur les postes de travail et qu’il est très répandu sur les services en nuage d’Amazon, de Microsoft et de Google. Il ajoute que des fabricants comme Dell, HP ou Lenovo le proposent préinstallé. Ces affirmations viennent du projet lui-même et ne suffisent pas à établir le nombre d’utilisateurs d’Ubuntu ni sa part face aux autres systèmes.\n\nEn France, la Gendarmerie nationale offre un exemple documenté de déploiement. Une étude de cas du portail Interoperable Europe raconte qu’elle introduit des logiciels libres à partir de 2001 pour gagner en indépendance et en souplesse. En janvier 2008, elle décide d’équiper d’Ubuntu tous ses nouveaux postes de travail, à la place de Windows. Ses serveurs fonctionnaient déjà sous Debian, et une partie de ses logiciels courants, comme Firefox et OpenOffice, existait aussi pour Ubuntu. En 2008, 5 000 nouveaux postes sont déployés, et une migration plus large est prévue pour 2009. La transition a rencontré quelques difficultés, par exemple pour remplacer l’agenda partagé de Microsoft Outlook. La Gendarmerie estimait alors économiser près de 7 millions d’euros par an grâce aux logiciels libres dans leur ensemble, et non au seul Ubuntu. Cette étude décrit les débuts de la migration, pas la situation actuelle."
+    }
+  ],
+  "slug": "article-520ef02914bdad2ce3fe376c",
+  "sources": [
+    {
+      "edition": "web-37ed8c325b73c6e7 · 2026-12-28 · 646f377bd340aab35c605b0c966173c07d20758551e0860242c6d1e136c7c8e1",
+      "id": "source-80ad6d268f759e1c93cf4700",
+      "locator": "https://ubuntu.com/about",
+      "policy": {
+        "attribution": "About the Ubuntu project | Ubuntu · web-37ed8c325b73c6e7 · 2026-12-28 · 646f377bd340aab35c605b0c966173c07d20758551e0860242c6d1e136c7c8e1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About the Ubuntu project | Ubuntu · web-37ed8c325b73c6e7 · 2026-12-28 · 646f377bd340aab35c605b0c966173c07d20758551e0860242c6d1e136c7c8e1",
+      "url": ""
+    },
+    {
+      "edition": "web-807a1491db401be3 · 2026-12-28 · 21e1ed4f1482d8ecec64ac8950f55249a60443c4baa82798bbf8255c32d065ad",
+      "id": "source-0afd13df6362e7affe340675",
+      "locator": "https://ubuntu.com/project/docs/community/governance/debian/",
+      "policy": {
+        "attribution": "Debian - Ubuntu project documentation · web-807a1491db401be3 · 2026-12-28 · 21e1ed4f1482d8ecec64ac8950f55249a60443c4baa82798bbf8255c32d065ad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Debian - Ubuntu project documentation · web-807a1491db401be3 · 2026-12-28 · 21e1ed4f1482d8ecec64ac8950f55249a60443c4baa82798bbf8255c32d065ad",
+      "url": ""
+    },
+    {
+      "edition": "web-30bf9734d30e50fe · 2026-12-28 · 4dcdd4215e916d4c964e50089f5aa8007e34af72444146bca013e1364f5a0616",
+      "id": "source-128e969dbe4e7769536bf71e",
+      "locator": "https://ubuntu.com/project/docs/release-team/ubuntu-releases/",
+      "policy": {
+        "attribution": "Ubuntu releases - Ubuntu project documentation · web-30bf9734d30e50fe · 2026-12-28 · 4dcdd4215e916d4c964e50089f5aa8007e34af72444146bca013e1364f5a0616",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ubuntu releases - Ubuntu project documentation · web-30bf9734d30e50fe · 2026-12-28 · 4dcdd4215e916d4c964e50089f5aa8007e34af72444146bca013e1364f5a0616",
+      "url": ""
+    },
+    {
+      "edition": "web-3e92519ea5e79902 · 2026-12-28 · ce07e7f4a5e29d62814a87d5408ddf3475c3ecec371eb5668eeb3f87b6218afa",
+      "id": "source-576157466738275c6d37e581",
+      "locator": "https://documentation.ubuntu.com/release-notes/26.04/",
+      "policy": {
+        "attribution": "Ubuntu 26.04 LTS release notes - Ubuntu release notes · web-3e92519ea5e79902 · 2026-12-28 · ce07e7f4a5e29d62814a87d5408ddf3475c3ecec371eb5668eeb3f87b6218afa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ubuntu 26.04 LTS release notes - Ubuntu release notes · web-3e92519ea5e79902 · 2026-12-28 · ce07e7f4a5e29d62814a87d5408ddf3475c3ecec371eb5668eeb3f87b6218afa",
+      "url": ""
+    },
+    {
+      "edition": "web-3fd8be57e706a3f7 · 2026-12-28 · 93b9d8af0092752dfb721ae4ae17b0ac32c0aa3b85cc2418b7df483707b2bc7a",
+      "id": "source-c1362461471af338cec4f82f",
+      "locator": "https://ubuntu.com/pro",
+      "policy": {
+        "attribution": "Ubuntu Pro | Ubuntu · web-3fd8be57e706a3f7 · 2026-12-28 · 93b9d8af0092752dfb721ae4ae17b0ac32c0aa3b85cc2418b7df483707b2bc7a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ubuntu Pro | Ubuntu · web-3fd8be57e706a3f7 · 2026-12-28 · 93b9d8af0092752dfb721ae4ae17b0ac32c0aa3b85cc2418b7df483707b2bc7a",
+      "url": ""
+    },
+    {
+      "edition": "web-76c32712e4e3cb01 · 2026-12-28 · ef0f44f35f39079ee2d6c83bcca2a3ca2cc8c83ef2df35675e2567dac710a076",
+      "id": "source-2263636678eda8aa31755f54",
+      "locator": "https://www.linux-magazine.com/Online/News/Ubuntu-Returns-to-Gnome-as-Its-Mobile-Plans-Shatter?category=13443",
+      "policy": {
+        "attribution": "Ubuntu Returns to Gnome as Its Mobile Plans Sha... » Linux Magazine · web-76c32712e4e3cb01 · 2026-12-28 · ef0f44f35f39079ee2d6c83bcca2a3ca2cc8c83ef2df35675e2567dac710a076",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ubuntu Returns to Gnome as Its Mobile Plans Sha... » Linux Magazine · web-76c32712e4e3cb01 · 2026-12-28 · ef0f44f35f39079ee2d6c83bcca2a3ca2cc8c83ef2df35675e2567dac710a076",
+      "url": ""
+    },
+    {
+      "edition": "web-4ff6b045f236d736 · 2026-12-28 · edd0957046a4ce70db66efaffa1573d7cc502d107879298d96cd5c28c7be03e0",
+      "id": "source-0a211f32bdeb70746e97df9f",
+      "locator": "https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/",
+      "policy": {
+        "attribution": "Ubuntu 26.04 LTS summary - Ubuntu release notes · web-4ff6b045f236d736 · 2026-12-28 · edd0957046a4ce70db66efaffa1573d7cc502d107879298d96cd5c28c7be03e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ubuntu 26.04 LTS summary - Ubuntu release notes · web-4ff6b045f236d736 · 2026-12-28 · edd0957046a4ce70db66efaffa1573d7cc502d107879298d96cd5c28c7be03e0",
+      "url": ""
+    },
+    {
+      "edition": "web-c2d6441a491ca32d · 2026-12-28 · fadd91754ca7f6baaf113d939eeac569cfb7e4f9689273039e9b6e4c23dd2bdc",
+      "id": "source-b7e55e4de8f635ad4008f6ae",
+      "locator": "https://ubuntu.com/community/docs/governance",
+      "policy": {
+        "attribution": "Project Governance | Ubuntu · web-c2d6441a491ca32d · 2026-12-28 · fadd91754ca7f6baaf113d939eeac569cfb7e4f9689273039e9b6e4c23dd2bdc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Project Governance | Ubuntu · web-c2d6441a491ca32d · 2026-12-28 · fadd91754ca7f6baaf113d939eeac569cfb7e4f9689273039e9b6e4c23dd2bdc",
+      "url": ""
+    },
+    {
+      "edition": "web-e84924af8a633fa9 · 2026-12-28 · a510287e8ac29f8f78d87b4c03de5f836e68b785e66b760981dc7f44a1820698",
+      "id": "source-b0e157428fa891d976bb032e",
+      "locator": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/towards-freedom-operating-system-french-gendarmerie-goes-ubuntu",
+      "policy": {
+        "attribution": "Towards the freedom of the operating system: the French Gendarmerie goes for Ubuntu | Interoperable Europe Portal · web-e84924af8a633fa9 · 2026-12-28 · a510287e8ac29f8f78d87b4c03de5f836e68b785e66b760981dc7f44a1820698",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Towards the freedom of the operating system: the French Gendarmerie goes for Ubuntu | Interoperable Europe Portal · web-e84924af8a633fa9 · 2026-12-28 · a510287e8ac29f8f78d87b4c03de5f836e68b785e66b760981dc7f44a1820698",
+      "url": ""
+    }
+  ],
+  "title": "Ubuntu (système d’exploitation)",
+  "type": "Article"
+}
