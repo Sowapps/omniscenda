@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Mesure de prévention des infections, en médecine et santé publique, consistant à laver ou désinfecter les mains pour éliminer saletés et microbes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/prevention",
+  "alias": "hygiene-des-mains",
+  "filename": "article-d58db944acfa22f495b5d4c0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "caff13b1f2c2bd60e80e2a021c0e3dd13adb471c62688f67e22162cd4ae2d0f8",
+    "layout.json": "65d7689047e4b262fe208a3e1657d627cc447714ca8a6c89b05a50f16f22d017",
+    "links.json": "772babd54033791f09daca76342c08869c4f2c7c1aebbb5c92a3884be61da62a",
+    "record.json": "60a6d581aa10d9b2839e1910f8ff49c7de1dd1885609c208ba3fcbcc12792963"
+  }
+}

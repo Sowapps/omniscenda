@@ -1,0 +1,111 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d58db944acfa22f495b5d4c0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'hygiène des mains est une mesure de prévention des infections. Elle consiste à laver ou à désinfecter les mains pour en éliminer les saletés et les microbes. Elle concerne aussi bien la vie quotidienne, à la maison, à l'école ou dans les lieux publics, que les soins aux malades. L'Organisation mondiale de la santé (OMS) et l'UNICEF, le Fonds des Nations unies pour l'enfance, la présentent comme un moyen de réduire les maladies diarrhéiques et les infections respiratoires aiguës. Elle dépend des gestes de chacun, mais aussi de l'accès à l'eau, au savon et à une installation adaptée.",
+  "leadRefs": [
+    "source-ffad9d021f341b9dd5367a4e",
+    "source-e26aed68f81de72ef75b14b5"
+  ],
+  "policy": {
+    "attribution": "Hygiène des mains",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le rôle des mains dans la transmission",
+      "refs": [
+        "source-e26aed68f81de72ef75b14b5"
+      ],
+      "text": "Les mains se contaminent au contact de surfaces que beaucoup de personnes touchent, comme les poignées de porte ou les rampes. Une étude publiée en 2011 dans l'International Journal of Environmental Research and Public Health l'a vérifié dans des lieux publics. Des volontaires ont frotté exprès leurs mains sur ce type de surfaces, afin de les contaminer, dans un grand musée britannique très fréquenté, dans un bus ou dans le métro. Sans lavage ensuite, 44 % des prélèvements contenaient des bactéries pouvant provenir de matières fécales. Ce taux ne mesure donc pas la contamination habituelle des mains au quotidien.\n\nCes bactéries servent d'indicateurs. Leur présence signale une contamination possible par des matières fécales, mais ne signifie pas que la personne est malade ni qu'elle le deviendra. Le lavage des mains vise à interrompre le passage des microbes responsables de diarrhées d'une personne à l'autre. Les bactéries ne sont pas seules en cause : les auteurs de l'étude rappellent que les mains jouent un rôle dans la propagation des norovirus, une famille de virus."
+    },
+    {
+      "heading": "L'eau seule et le savon comparés",
+      "refs": [
+        "source-e26aed68f81de72ef75b14b5"
+      ],
+      "text": "La même étude de 2011 a comparé trois situations : un lavage à l'eau seule, un lavage à l'eau et au savon ordinaire, sans agent antibactérien, et l'absence de lavage. Les 20 volontaires ont répété l'expérience 24 fois chacun, dans un ordre tiré au hasard, ce qui a donné 480 prélèvements.\n\nDes bactéries d'origine fécale possible ont été retrouvées dans 44 % des prélèvements sans lavage, dans 23 % après un lavage à l'eau seule et dans 8 % après un lavage au savon. L'eau seule réduisait donc déjà nettement la contamination, et le savon la réduisait davantage. Aucune des deux méthodes ne la supprimait dans tous les cas.\n\nLes participants se lavaient les mains comme d'habitude, sans consigne de durée ni de soin. Ils y consacraient en moyenne 12 secondes à l'eau seule et 14 secondes avec du savon. Ces durées décrivent un comportement observé et ne constituent pas une recommandation. La durée et la technique conseillées relèvent des recommandations des autorités sanitaires.\n\nL'étude a des limites. Elle porte sur peu de personnes, recherche des bactéries et non des virus, et ne mesure pas le nombre de maladies évitées."
+    },
+    {
+      "heading": "La désinfection et l'hygiène lors des soins",
+      "refs": [
+        "source-e26aed68f81de72ef75b14b5"
+      ],
+      "text": "Désinfecter les mains avec un produit à base d'alcool est l'autre grande forme d'hygiène des mains. L'étude de 2011 ne permet pas de la comparer au lavage : le gel alcoolisé y était seulement remis aux volontaires après le prélèvement. Ses auteurs citent un autre travail, dans lequel le lavage au savon éliminait mieux le virus grippal A H1N1 que plusieurs désinfectants pour les mains. Ce résultat concerne un seul virus, déposé volontairement sur les mains, et ne permet pas de classer les deux méthodes dans toutes les situations.\n\nLes hôpitaux ont fait l'objet de plusieurs comparaisons entre méthodes d'hygiène des mains, alors que les études menées dans la population générale étaient peu nombreuses selon ces mêmes auteurs en 2011. Dans les établissements de soins, le choix entre friction alcoolisée et lavage, ainsi que les moments où l'hygiène des mains est requise, sont fixés par des recommandations professionnelles."
+    },
+    {
+      "heading": "Les effets attendus sur la santé",
+      "refs": [
+        "source-ffad9d021f341b9dd5367a4e",
+        "source-e26aed68f81de72ef75b14b5"
+      ],
+      "text": "Un communiqué de l'OMS, publié au plus tôt en 2024 pour présenter des lignes directrices établies avec l'UNICEF, attribue à l'hygiène des mains une réduction de 30 % des diarrhées et de 17 % des infections respiratoires aiguës. Il la range parmi les investissements de santé ayant le meilleur rapport entre coût et efficacité.\n\nCes pourcentages sont des estimations générales. Le communiqué ne précise ni l'année à laquelle ils se rapportent, ni les populations étudiées, ni la situation à laquelle l'hygiène des mains est comparée. Ils ne donnent donc pas le degré de protection d'une personne en particulier, et ils montrent aussi qu'une partie des infections survient malgré cette mesure.\n\nCes chiffres ne se confondent pas avec ceux de l'étude britannique de 2011. Celle-ci mesurait la présence de bactéries sur les mains, tandis que l'OMS parle de maladies. Les auteurs de l'étude estiment que le savon devrait mieux prévenir la transmission des maladies diarrhéiques que l'eau seule, mais il s'agit d'une déduction tirée de leurs prélèvements."
+    },
+    {
+      "heading": "Un accès inégal dans le monde",
+      "refs": [
+        "source-ffad9d021f341b9dd5367a4e",
+        "source-e26aed68f81de72ef75b14b5"
+      ],
+      "text": "Se laver les mains suppose de disposer du nécessaire. Selon l'OMS, 1,7 milliard de personnes n'avaient toujours pas de service élémentaire d'hygiène des mains à domicile en 2024. Parmi elles, 611 millions n'avaient aucune installation.\n\nL'OMS estime que, pour atteindre l'objectif fixé pour 2030, le rythme mondial des progrès devrait à peu près doubler. L'effort serait bien plus grand dans certaines régions : le rythme devrait être multiplié par un facteur allant jusqu'à 11 dans les pays les moins avancés et par 8 dans les contextes fragiles.\n\nD'autres moyens que le savon sont parfois employés. L'étude de 2011 cite des travaux menés dans des milieux pauvres, où le savon, la cendre et la boue réduisaient tous la présence de bactéries coliformes sur les mains. Ces bactéries servent elles aussi d'indicateurs de contamination. Ce constat ne prouve pas que ces moyens se valent ni qu'ils préviennent autant de maladies."
+    },
+    {
+      "heading": "Les politiques publiques",
+      "refs": [
+        "source-ffad9d021f341b9dd5367a4e"
+      ],
+      "text": "L'OMS et l'UNICEF ont publié leurs premières lignes directrices mondiales sur l'hygiène des mains hors des établissements de soins à l'occasion de la Journée mondiale du lavage des mains. Leur parution date au plus tôt de 2024, car le communiqué qui les présente donne des chiffres pour cette année-là, sans indiquer l'année de publication dans son texte. Elles visent les foyers, les espaces publics et les institutions. Le communiqué décrit l'hygiène des mains comme un bien public et une responsabilité des gouvernements.\n\nOutre leurs recommandations, qui ne sont pas détaillées ici, ces lignes directrices énoncent sept principes de mise en œuvre. Ils consistent à assurer d'abord le minimum matériel, à comprendre ce qui favorise ou freine les comportements, à associer les populations, à tenir compte des différences entre les femmes et les hommes, à progresser par étapes, à renforcer les systèmes, enfin à suivre et évaluer les résultats pour s'améliorer.\n\nL'OMS critique aussi les réponses limitées aux crises. Pendant une épidémie, les moyens sont souvent mobilisés rapidement, puis les budgets diminuent et l'attention politique se déplace. L'organisation plaide pour des services durables, avec un entretien des installations et un travail continu sur les habitudes."
+    },
+    {
+      "heading": "Mesurer les pratiques et leurs résultats",
+      "refs": [
+        "source-e26aed68f81de72ef75b14b5"
+      ],
+      "text": "Il est difficile de savoir si les gens se lavent réellement les mains. Les auteurs de l'étude de 2011 soulignent que les personnes observées tendent à modifier leur comportement et que, interrogées, elles exagèrent souvent leurs bonnes pratiques.\n\nChercher des bactéries sur les mains offre une mesure plus indirecte, mais moins dépendante des déclarations. Les auteurs jugent que cette méthode pourrait aider à suivre l'effet de campagnes d'hygiène. Ils précisent toutefois que son emploi à grande échelle dans les pays à faibles revenus restait à évaluer. Dans un essai antérieur qu'ils citent, une autre technique de prélèvement n'avait pas permis de distinguer les foyers ayant reçu du savon des autres. La technique pouvait être en cause, mais aussi un usage insuffisant du savon distribué.\n\nEn 2011, l'effet des différentes méthodes sur les virus digestifs et respiratoires figurait parmi les questions que ces auteurs proposaient d'étudier."
+    }
+  ],
+  "slug": "article-d58db944acfa22f495b5d4c0",
+  "sources": [
+    {
+      "edition": "web-145b8a755071ad66 · 2026-12-28 · c1d842944877c3a5e24d40ae56f8c9bf6f09050d2e9df8f07d98bad858962ff9",
+      "id": "source-ffad9d021f341b9dd5367a4e",
+      "locator": "https://www.who.int/news/item/15-10-2025-new-guidelines-on-community-hand-hygiene-to-help-governments-reduce-the-spread-of-infectious-diseases",
+      "policy": {
+        "attribution": "New guidelines on community hand hygiene to help governments reduce the spread of infectious diseases · web-145b8a755071ad66 · 2026-12-28 · c1d842944877c3a5e24d40ae56f8c9bf6f09050d2e9df8f07d98bad858962ff9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "New guidelines on community hand hygiene to help governments reduce the spread of infectious diseases · web-145b8a755071ad66 · 2026-12-28 · c1d842944877c3a5e24d40ae56f8c9bf6f09050d2e9df8f07d98bad858962ff9",
+      "url": ""
+    },
+    {
+      "edition": "PMC3037063 · 2026-12-28 · df9e5c04aca99f12991184c8ba4e13b27c2eac7e6e798f700faea83f9ecf65dc",
+      "id": "source-e26aed68f81de72ef75b14b5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3037063.1/PMC3037063.1.xml",
+      "policy": {
+        "attribution": "The Effect of Handwashing with Water or Soap on Bacterial Contamination of Hands · PMC3037063 · 2026-12-28 · df9e5c04aca99f12991184c8ba4e13b27c2eac7e6e798f700faea83f9ecf65dc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Effect of Handwashing with Water or Soap on Bacterial Contamination of Hands · PMC3037063 · 2026-12-28 · df9e5c04aca99f12991184c8ba4e13b27c2eac7e6e798f700faea83f9ecf65dc",
+      "url": ""
+    }
+  ],
+  "title": "Hygiène des mains",
+  "type": "Article"
+}
