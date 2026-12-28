@@ -1,6 +1,68 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "df5e2e3a75ef2cc59585e0db4cd37e0ac739004363eb544051f9e9d75da417a6": [
+      [
+        174,
+        180,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        246,
+        260,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ],
+      [
+        330,
+        344,
+        "article-c82c1bfcfc57899acf0aa886"
+      ],
+      [
+        958,
+        962,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "f8bcd90d85855fed955d2cfd97986744ddb85cb353ac5706f4741c46380d818e": [
+      [
+        311,
+        314,
+        "article-03f2d8ff5f353dcf8eb52c92"
+      ]
+    ],
+    "f2d7ad389fca8cac77424a1b1e58fa325b3b225409bcba9157bddd63c4156fe4": [
+      [
+        51,
+        66,
+        "article-f3ff1c3073dfb2bbac5524fd"
+      ],
+      [
+        864,
+        875,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        892,
+        906,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "bf06a6efc89fd102b99c2d406967a40ed90777279eb5ab1744cef5bde7718551": [
+      [
+        1018,
+        1028,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ]
+  },
+  "refused": {
+    "e1bc871942370fbe8c1e7f37f2a85dfcda5930489a63eeb30ab154d40fb19457": [
+      [
+        984,
+        995,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
   "names": {
     "title": "Tableau informatique",
     "proper": false,
