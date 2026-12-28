@@ -1,0 +1,164 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c6b6e5571f2bb10dc8e484b7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La médecine générale est la spécialité médicale de premier recours. Elle assure le suivi global, continu et coordonné d'une personne, à tout âge et pour tout problème de santé. Le médecin qui l'exerce est appelé médecin généraliste, ou parfois médecin de famille. En France, 101 000 généralistes étaient en activité au 1er janvier 2026, soit 42 % de l'ensemble des médecins, selon la Direction de la recherche, des études, de l'évaluation et des statistiques (DREES), un service statistique public. À l'échelle européenne, la société scientifique des généralistes, WONCA Europe, indique réunir 47 organisations membres. Cet article s'appuie surtout sur des données françaises : l'organisation du métier peut être différente dans d'autres pays.",
+  "leadRefs": [
+    "source-71941b44e436a1bcfe66ebc7",
+    "source-2fd36caed10b5480746234a8"
+  ],
+  "policy": {
+    "attribution": "Médecine générale",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Champ, compétences et outils de la discipline",
+      "refs": [
+        "source-f65c701ddc9fa3d05c995bbd",
+        "source-1609f5ce6e3112076bde7c4d"
+      ],
+      "text": "Selon un article historique de La Revue du Praticien, les premiers travaux de recherche français propres à la discipline décrivaient notamment son champ : les maladies et les malades pris en charge par les généralistes.\n\nLes compétences attendues d'un généraliste ont aussi été formulées à l'échelle internationale. Un article paru en 2023 dans la revue Education for Primary Care en rappelle six, d'après une synthèse publiée en 2018. Elles sont mises en avant, pour la formation des généralistes, par la WONCA, organisation mondiale des médecins de famille, et par EURACT, académie européenne des enseignants de médecine générale et familiale. Il s'agit de la gestion des soins primaires, c'est-à-dire des soins de premier recours, des soins centrés sur la personne, de la résolution de problèmes propre à la discipline, d'une approche d'ensemble, de l'orientation vers la communauté et de l'approche dite holistique.\n\nL'article de 2023 apporte des précisions sur deux de ces compétences. Les soins centrés sur la personne comprennent des aspects de la communication, de la relation entre médecin et patient et de l'individualisation des soins. L'approche holistique consiste à considérer les problèmes dans leurs dimensions physique, psychologique, sociale, culturelle et existentielle. Les quatre autres compétences sont seulement nommées dans les passages cités ici. Ce cadre fixe des objectifs de formation : il ne mesure pas ce que les généralistes font réellement en consultation.\n\nPour décrire l'activité des généralistes, il existe des outils particuliers. La Classification internationale des soins primaires, publiée en français en 1992, comprend les diagnostics, mais aussi les actes, les procédures, l'état fonctionnel de la personne et une évaluation de la gravité. L'article de La Revue du Praticien estime que la Classification internationale des maladies, plus répandue dans les logiciels médicaux, ne correspond pas à la pratique des généralistes."
+    },
+    {
+      "heading": "La consultation observée",
+      "refs": [
+        "source-ce39988a6b43d04d84adff01"
+      ],
+      "text": "L'étude française ECOGEN donne une image concrète du travail des généralistes. Des internes, c'est-à-dire des médecins en formation, y ont observé 128 généralistes formateurs. Le recueil a duré 20 jours ouvrés, entre décembre 2011 et avril 2012, et a porté sur 20 613 consultations, au cabinet ou au domicile du patient.\n\nLes observateurs notaient notamment le motif de la rencontre, le ou les problèmes de santé pris en charge, et les soins réalisés ou prévus. Ces éléments ne se confondent pas. Une toux est un motif de consultation ; une bronchite aiguë est un problème de santé que le médecin peut retenir ; une prescription de médicament relève des soins. Une même consultation peut réunir plusieurs problèmes.\n\nL'analyse de ces données parue dans la revue Rural and Remote Health mentionne des affections aiguës, comme la bronchite, des maladies chroniques, comme l'hypertension artérielle et le diabète de type 2, mais aussi la prévention et des situations sans maladie. Ces exemples ne forment pas un classement des problèmes les plus fréquents. Les médecins observés étaient tous formateurs : leur pratique ne reflète pas forcément celle de l'ensemble des généralistes. Ces observations ne disent pas non plus comment la pratique a évolué depuis 2012."
+    },
+    {
+      "heading": "Des pratiques variables selon les territoires",
+      "refs": [
+        "source-ce39988a6b43d04d84adff01"
+      ],
+      "text": "L'analyse d'ECOGEN parue dans Rural and Remote Health, fondée sur des consultations de 2011 et 2012, compare les généralistes selon leur lieu d'exercice. Après prise en compte d'autres facteurs, la consultation durait en moyenne 17,02 minutes en zone rurale, 17,88 minutes dans les petites agglomérations et 19,18 minutes en zone urbaine. Le nombre moyen de maladies chroniques prises en charge par consultation était de 0,68 en zone rurale et de 0,70 dans les petites agglomérations, contre 0,64 en zone urbaine. Les visites à domicile étaient plus fréquentes en zone rurale.\n\nLes généralistes ruraux de l'étude réalisaient aussi 31,7 % d'actes de prévention en moins. Les auteurs avancent plusieurs explications possibles, dont une charge de travail plus lourde et l'éloignement du cabinet. Ils signalent toutefois qu'une étude antérieure, fondée sur des données de 2003, avait trouvé davantage de prévention cardiovasculaire et de vaccination en zone rurale.\n\nCes résultats décrivent des différences observées à un moment donné. Ils ne prouvent pas que le lieu d'exercice en soit la cause, et ils ne suffisent pas à juger la qualité des soins reçus."
+    },
+    {
+      "heading": "Une reconnaissance tardive en France",
+      "refs": [
+        "source-f65c701ddc9fa3d05c995bbd",
+        "source-ce39988a6b43d04d84adff01"
+      ],
+      "text": "L'article de La Revue du Praticien retrace la lente affirmation de la discipline en France. Après les ordonnances de 1958, seul le corps enseignant hospitalo-universitaire assumait la triple fonction de soins, d'enseignement et de recherche. Les généralistes n'avaient de statut ni dans l'enseignement ni dans la recherche. Toujours selon cet article, la première mention de la médecine générale dans la convention médicale date de 1985. Cette convention est l'accord qui encadre les relations entre les médecins libéraux et l'assurance maladie.\n\nAu début des années 1970, plusieurs généralistes, pour la plupart engagés dans le syndicalisme, ont choisi de défendre leur métier par la voie scientifique. Ils se sont investis dans la recherche au sein de la Société française de médecine générale et dans un enseignement expérimental à Bobigny. L'Observatoire de la médecine générale a été créé en 1994. Cette base de données a concerné 700 000 patients sur la période 1993-2008 et permettait notamment de suivre l'évolution des motifs de recours.\n\nLa réforme du médecin traitant a été mise en place en 2004. L'étude parue dans Rural and Remote Health évoque l'instauration en France, après 2003, d'un système où un généraliste oriente l'accès aux autres soins. Elle lui attribue une baisse des visites aux spécialistes et du recours à plusieurs généralistes. La recherche est restée fragile : l'article de La Revue du Praticien juge que l'insuffisance du soutien institutionnel freine son développement en France."
+    },
+    {
+      "heading": "Une profession qui se renouvelle",
+      "refs": [
+        "source-71941b44e436a1bcfe66ebc7"
+      ],
+      "text": "Selon la DREES, le nombre de généralistes en France a diminué de 0,5 % par an en moyenne entre début 2018 et début 2024. Il a ensuite augmenté : au 1er janvier 2026, la hausse était de 1,0 % en un an, comme l'année précédente. La baisse s'expliquait en partie par un changement de classement. Des spécialités comme la médecine d'urgence et l'allergologie ont été créées en 2017. Elles étaient auparavant exercées essentiellement par des médecins comptés parmi les généralistes.\n\nLa profession s'est aussi féminisée et légèrement rajeunie. La part des femmes parmi les généralistes est passée de 41 % début 2012 à 53 % début 2026, et l'âge moyen de 51,1 à 50,2 ans.\n\nUne hausse de l'effectif national ne garantit pas un accès plus facile à un médecin. Elle ne dit rien, à elle seule, de la répartition des généralistes sur le territoire ni du temps qu'ils consacrent aux consultations."
+    },
+    {
+      "heading": "Le généraliste au sein d'une équipe de soins",
+      "refs": [
+        "source-c8c0e2a6dd66f9d0d50a4c6e"
+      ],
+      "text": "Le généraliste peut exercer seul ou avec d'autres professionnels de santé. Sur sa page consacrée à la coordination des soins, la Haute Autorité de santé (HAS), une autorité sanitaire française, juge essentielle l'organisation des soins primaires autour de la médecine générale. Elle y voit un moyen d'optimiser le parcours de santé, c'est-à-dire l'enchaînement des soins et des accompagnements dont une personne a besoin. La HAS reconnaît aussi que le passage d'un exercice isolé à un exercice regroupé n'est pas toujours facile : les professionnels doivent transformer leur pratique et l'organisation de leur travail.\n\nParmi les outils que présente la HAS figure le protocole pluriprofessionnel de soins de premier recours. Ce document décrit la prise en charge jugée optimale par une équipe réunissant plusieurs professions. Selon la HAS, il facilite le travail en équipe à l'échelle locale ou régionale et l'appropriation des bonnes pratiques. Il vise aussi à mieux articuler les soins de premier recours et ceux du niveau suivant, dits de deuxième recours. La HAS propose par ailleurs aux équipes un référentiel pour évaluer et améliorer leur propre organisation.\n\nCes éléments expriment la position d'une institution et les objectifs de ses outils. Ils ne mesurent ni la part des généralistes qui travaillent en équipe, ni l'effet de cette organisation sur la santé des patients."
+    }
+  ],
+  "slug": "article-c6b6e5571f2bb10dc8e484b7",
+  "sources": [
+    {
+      "edition": "web-eb642a60d5a6b84f · 2026-12-28 · b7a33470e09d3897140ef1ea2dd7ad4a2121cd545855f997cd7b07cc388e2e90",
+      "id": "source-71941b44e436a1bcfe66ebc7",
+      "locator": "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/260702-medecins-supplementaires-en-activite-en-France-au-1er-janvier-2026",
+      "policy": {
+        "attribution": "5 000 médecins supplémentaires en activité en France au 1er janvier 2026 | Direction de la recherche, des études, de l'évaluation et des statistiques · web-eb642a60d5a6b84f · 2026-12-28 · b7a33470e09d3897140ef1ea2dd7ad4a2121cd545855f997cd7b07cc388e2e90",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "5 000 médecins supplémentaires en activité en France au 1er janvier 2026 | Direction de la recherche, des études, de l'évaluation et des statistiques · web-eb642a60d5a6b84f · 2026-12-28 · b7a33470e09d3897140ef1ea2dd7ad4a2121cd545855f997cd7b07cc388e2e90",
+      "url": ""
+    },
+    {
+      "edition": "web-8fca8e015a9b6cc2 · 2026-12-28 · 7bd95d5ea412dd418979e6bcd362ed27765f3dbabbe1a10a765019a2ce204211",
+      "id": "source-2fd36caed10b5480746234a8",
+      "locator": "https://www.woncaeurope.org/",
+      "policy": {
+        "attribution": "World family doctors. Caring for people. | WONCA Europe · web-8fca8e015a9b6cc2 · 2026-12-28 · 7bd95d5ea412dd418979e6bcd362ed27765f3dbabbe1a10a765019a2ce204211",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "World family doctors. Caring for people. | WONCA Europe · web-8fca8e015a9b6cc2 · 2026-12-28 · 7bd95d5ea412dd418979e6bcd362ed27765f3dbabbe1a10a765019a2ce204211",
+      "url": ""
+    },
+    {
+      "edition": "web-1957837e469bf412 · 2026-12-28 · a5c21f164e9870772fe52d74cc9847cb3502e138b7797f03c77649676f8a563b",
+      "id": "source-f65c701ddc9fa3d05c995bbd",
+      "locator": "https://www.larevuedupraticien.fr/article/recherche-en-medecine-generale-toute-une-histoire",
+      "policy": {
+        "attribution": "Recherche en médecine générale, toute une histoire | La Revue du Praticien · web-1957837e469bf412 · 2026-12-28 · a5c21f164e9870772fe52d74cc9847cb3502e138b7797f03c77649676f8a563b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Recherche en médecine générale, toute une histoire | La Revue du Praticien · web-1957837e469bf412 · 2026-12-28 · a5c21f164e9870772fe52d74cc9847cb3502e138b7797f03c77649676f8a563b",
+      "url": ""
+    },
+    {
+      "edition": "PMC10763570 · 2026-12-28 · 451064cb5913d7d2d167d5ca2d5d31409fba0c4d5f472641df0eacb541c9ab4d",
+      "id": "source-1609f5ce6e3112076bde7c4d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10763570.1/PMC10763570.1.xml",
+      "policy": {
+        "attribution": "What competencies do European general practice trainees value the most? A prioritisation exercise using a Delphi-informed approach · PMC10763570 · 2026-12-28 · 451064cb5913d7d2d167d5ca2d5d31409fba0c4d5f472641df0eacb541c9ab4d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What competencies do European general practice trainees value the most? A prioritisation exercise using a Delphi-informed approach · PMC10763570 · 2026-12-28 · 451064cb5913d7d2d167d5ca2d5d31409fba0c4d5f472641df0eacb541c9ab4d",
+      "url": ""
+    },
+    {
+      "edition": "web-9ca21cf0acf5bc9a · 2026-12-28 · ce41c428017666842df6030f04e8f997b3457c45a88e403830192ea5a3e9cd13",
+      "id": "source-ce39988a6b43d04d84adff01",
+      "locator": "https://www.rrh.org.au/journal/article/5865",
+      "policy": {
+        "attribution": "RRH: Rural and Remote Health article: 5865 - Comparison of rural and urban French GPs’ activity: a cross-sectional study · web-9ca21cf0acf5bc9a · 2026-12-28 · ce41c428017666842df6030f04e8f997b3457c45a88e403830192ea5a3e9cd13",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RRH: Rural and Remote Health article: 5865 - Comparison of rural and urban French GPs’ activity: a cross-sectional study · web-9ca21cf0acf5bc9a · 2026-12-28 · ce41c428017666842df6030f04e8f997b3457c45a88e403830192ea5a3e9cd13",
+      "url": ""
+    },
+    {
+      "edition": "web-55b232f0f5f60cfb · 2026-12-28 · e8623497989794038a5bef55aa10a9d5eedb519e016e3aacb616f0fbbb378873",
+      "id": "source-c8c0e2a6dd66f9d0d50a4c6e",
+      "locator": "https://has-sante.fr/jcms/p_3029265/fr/coordination-des-soins",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Coordination des soins · web-55b232f0f5f60cfb · 2026-12-28 · e8623497989794038a5bef55aa10a9d5eedb519e016e3aacb616f0fbbb378873",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Coordination des soins · web-55b232f0f5f60cfb · 2026-12-28 · e8623497989794038a5bef55aa10a9d5eedb519e016e3aacb616f0fbbb378873",
+      "url": ""
+    }
+  ],
+  "title": "Médecine générale",
+  "type": "Article"
+}
