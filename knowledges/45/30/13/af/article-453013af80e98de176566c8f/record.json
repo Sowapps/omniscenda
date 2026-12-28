@@ -1,0 +1,216 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-453013af80e98de176566c8f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une prothèse auditive, ou aide auditive, est un petit appareil électronique porté dans l'oreille ou derrière elle. Elle rend certains sons plus forts afin qu'une personne malentendante puisse mieux écouter, communiquer et prendre part à la vie quotidienne. Elle ne répare pas l'oreille : elle lui envoie un son amplifié, que les cellules encore actives de l'oreille interne doivent pouvoir capter. Elle se distingue ainsi de l'implant cochléaire, qui stimule directement le nerf auditif. Les besoins sont considérables : dans sa fiche d'information, l'Organisation mondiale de la santé (OMS) estime que 430 millions de personnes, soit plus de 5 % de la population mondiale, ont besoin d'une réadaptation pour une perte d'audition qu'elle qualifie de handicapante. Cette réadaptation ne se limite pas aux appareils.",
+  "leadRefs": [
+    "source-408a4c5247c462c3286f024e",
+    "source-3cd5b74cea02eb198c716f6f",
+    "source-564cb0ef803c839d24f660ac"
+  ],
+  "policy": {
+    "attribution": "Prothèse auditive",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du son capté au son amplifié",
+      "refs": [
+        "source-408a4c5247c462c3286f024e"
+      ],
+      "text": "Une prothèse auditive comporte trois éléments de base. Un microphone capte les ondes sonores et les convertit en signaux électriques. Un amplificateur augmente la puissance de ces signaux. Un haut-parleur les restitue ensuite dans l'oreille sous forme de son.\n\nLa suite dépend de l'oreille interne. Des cellules sensorielles, dites cellules ciliées, y détectent les vibrations et les traduisent en signaux nerveux transmis au cerveau. Quand une partie d'entre elles est endommagée, celles qui restent peuvent encore réagir à des vibrations plus amples. Plus les dégâts sont importants, plus la perte est sévère et plus l'amplification nécessaire est grande.\n\nCe principe fixe aussi la limite de l'appareil. L'Institut national américain de la surdité et des autres troubles de la communication (NIDCD) rappelle que l'amplification possible n'est pas infinie. Si l'oreille interne est trop abîmée, même de fortes vibrations ne deviennent plus des signaux nerveux, et la prothèse est alors inefficace."
+    },
+    {
+      "heading": "Les pertes d'audition concernées",
+      "refs": [
+        "source-408a4c5247c462c3286f024e",
+        "source-3cd5b74cea02eb198c716f6f",
+        "source-3a60d61acf89abc0eb32fadb",
+        "source-564cb0ef803c839d24f660ac"
+      ],
+      "text": "Selon le NIDCD, ces appareils sont surtout utiles dans la surdité dite neurosensorielle, ou de perception, due à une lésion des cellules ciliées. L'âge, une maladie, le bruit ou certains médicaments peuvent en être la cause. La forme liée à l'âge s'appelle la presbyacousie. L'Institut Pasteur y voit l'effet combiné de facteurs génétiques et de l'environnement, en premier lieu l'exposition excessive au bruit.\n\nLa surdité de transmission est différente : elle vient d'un problème mécanique dans l'oreille externe ou moyenne. Elle fait souvent suite à des otites et peut aussi venir d'une atteinte des osselets de l'oreille moyenne, comme dans l'otospongiose. L'encyclopédie médicale américaine MedlinePlus indique que ses causes peuvent souvent être traitées, alors que la surdité neurosensorielle est souvent irréversible. Le traitement propre à chaque cause n'est pas détaillé dans cet article.\n\nPour décrire la gravité, l'OMS part de l'audition normale, définie par un seuil de 20 décibels (dB) ou mieux dans les deux oreilles. Ce seuil correspond au son le plus faible que l'on perçoit : plus il est élevé, moins on entend. La perte est ensuite dite légère, modérée, modérément sévère, sévère ou profonde. Dans ce dernier cas, la personne entend très peu ou pas du tout. L'OMS parle de perte handicapante au-delà de 35 dB dans la meilleure oreille, et estime que plus de 25 % des personnes de plus de 60 ans sont dans cette situation. Ce repère décrit une population : il n'indique pas, à lui seul, qui doit être appareillé."
+    },
+    {
+      "heading": "Contours, intra-auriculaires et dispositifs voisins",
+      "refs": [
+        "source-408a4c5247c462c3286f024e",
+        "source-3cd5b74cea02eb198c716f6f",
+        "source-564cb0ef803c839d24f660ac"
+      ],
+      "text": "Le NIDCD distingue trois grands formats, qui diffèrent par la taille, l'emplacement et la puissance. Le contour d'oreille loge l'électronique dans un boîtier placé derrière le pavillon, relié à un embout qui conduit le son dans l'oreille. Cet institut le décrit comme utilisé à tout âge, pour des pertes légères à profondes.\n\nL'intra-auriculaire tient entièrement dans la partie externe de l'oreille et sert aux pertes légères à sévères. Les jeunes enfants en portent rarement, car la coque doit être remplacée à mesure que l'oreille grandit. Les modèles logés dans le conduit auditif, dont certains sont presque invisibles, servent à des pertes légères à modérément sévères.\n\nCertains appareils contiennent une bobine d'induction, qui reçoit le son par voie magnétique sans passer par le microphone. Elle facilite les conversations téléphoniques et l'écoute dans les lieux équipés d'une boucle magnétique, comme des écoles, des aéroports ou des auditoriums.\n\nD'autres dispositifs suivent un principe différent. La prothèse à ancrage osseux, fixée à l'os derrière l'oreille, transmet les vibrations par le crâne en contournant l'oreille moyenne. Elle est généralement employée en cas d'atteinte de l'oreille moyenne ou de surdité d'une seule oreille. Sa pose demande une opération, et le NIDCD signale que de nombreux spécialistes estiment que les bénéfices pourraient ne pas l'emporter sur les risques. L'implant cochléaire, lui, court-circuite les cellules sensorielles ; certaines personnes atteintes de surdité profonde peuvent y avoir recours."
+    },
+    {
+      "heading": "Traitement analogique et traitement numérique",
+      "refs": [
+        "source-408a4c5247c462c3286f024e",
+        "source-3cd5b74cea02eb198c716f6f"
+      ],
+      "text": "Un appareil analogique transforme le son en signal électrique, puis amplifie ce signal. Certains modèles proposent plusieurs programmes, par exemple pour une petite pièce calme, un restaurant bondé ou une grande salle.\n\nUn appareil numérique convertit d'abord le son en une suite de codes chiffrés, comme le fait un ordinateur. Ces codes renseignent sur la hauteur et l'intensité du son. L'appareil peut donc renforcer certaines fréquences plus que d'autres, ce qui permet d'adapter le réglage à la perte de chaque personne. Il peut aussi être programmé pour privilégier les sons venant d'une direction donnée.\n\nLe NIDCD décrit le numérique comme plus souple à régler et l'analogique comme généralement moins cher. L'Institut Pasteur estime que le traitement numérique a nettement amélioré l'efficacité des prothèses. Ces deux présentations générales ne mesurent pas l'écart obtenu par un utilisateur donné."
+    },
+    {
+      "heading": "Du cornet acoustique à la puce",
+      "refs": [
+        "source-1c7582116527bd2fe8fb1544"
+      ],
+      "text": "Les premières aides n'avaient rien d'électrique. L'encyclopédie en ligne Wikipédia, dont provient la chronologie suivante, les fait remonter au XVIIe siècle. Le cornet acoustique dirigeait le son vers l'oreille ; une entreprise fondée à Londres par Frederick C. Rein en aurait lancé la production commerciale en 1800.\n\nLe téléphone et le microphone à charbon ouvrent la voie à l'amplification électrique, avec un premier appareil daté de 1898. Celui que Siemens fabrique en 1913 a encore la taille d'une haute boîte à cigares. En 1920, l'ingénieur Earl Hanson brevette un modèle à tube à vide, composant électronique qui amplifie le signal mais qui chauffe et reste fragile. Un modèle à tubes que l'on peut porter sur soi est vendu en Angleterre en 1936.\n\nLe transistor, mis au point en 1948 par les laboratoires Bell, remplit le même rôle dans un volume bien plus petit et avec moins d'énergie. Des aides entièrement à transistors sont proposées dès 1952. Le circuit intégré, créé en 1958, prend ensuite le relais.\n\nLe passage au numérique est progressif, et le titre de « premier » dépend de ce que l'on compte. En 1982, un prototype de l'université de la ville de New York traite le son en temps réel, mais dépend d'un ordinateur externe très lourd. Une autre équipe, celle d'Engebretson, Morley et Popelka, brevette son appareil en 1984. Le premier modèle commercial, vendu par la société Nicolet en 1987, comporte un boîtier porté sur le corps et n'a pas de succès. Un contour d'oreille numérique suit en 1989."
+    },
+    {
+      "heading": "Bénéfices et effets indésirables",
+      "refs": [
+        "source-af63d550e15b7b89531967fb"
+      ],
+      "text": "L'organisation Cochrane, qui publie des synthèses d'études cliniques, a comparé les prothèses à d'autres options chez des adultes ayant une perte légère à modérée. Sa conclusion est favorable mais prudente. Les appareils améliorent probablement beaucoup la participation à la vie quotidienne, d'après 8 études et 1683 personnes. Ils améliorent probablement beaucoup aussi la capacité à écouter les autres, d'après 5 études et 622 personnes.\n\nD'autres effets sont plus modestes ou incertains. Le bien-être général lié à la santé pourrait s'améliorer légèrement. La solitude pourrait changer peu ou pas du tout. Pour la mémoire de travail, qui sert à garder une information à l'esprit un court instant, les données sont trop limitées pour conclure. La revue ne permet pas de dire si l'appareillage protège à long terme les capacités mentales.\n\nLes effets indésirables sont eux aussi mal connus. Une seule étude signale deux cas de douleur ou de gêne, et aucune ne rapporte d'effet dû à une exposition excessive au bruit. Ce silence ne prouve pas l'absence de risque. Les auteurs demandent des études plus longues, qui distinguent les âges, les degrés de perte et les types d'appareils. Ces résultats ne s'appliquent ni aux enfants ni aux pertes sévères ou profondes."
+    },
+    {
+      "heading": "Choix, réglage et usage",
+      "refs": [
+        "source-408a4c5247c462c3286f024e",
+        "source-564cb0ef803c839d24f660ac",
+        "source-3cd5b74cea02eb198c716f6f"
+      ],
+      "text": "Dans le parcours décrit par le NIDCD, le choix se fait avec un audiologiste, spécialiste de l'audition, selon les besoins et le mode de vie. Le format, les fonctions et le prix entrent en compte, sans qu'un appareil plus cher convienne nécessairement mieux. Une phase d'apprentissage suit : mise en place, nettoyage, piles, volume et essais dans les situations où l'écoute est difficile. Les examens, les critères d'appareillage et le calendrier du suivi relèvent de recommandations professionnelles, que cet article ne détaille pas.\n\nL'appareil n'est qu'une partie de la prise en charge. L'OMS le replace dans une réadaptation qui vise l'autonomie à l'école, au travail et dans la vie sociale. Chez l'enfant malentendant, l'Institut Pasteur décrit un accompagnement à la fois éducatif, orthophonique et prothétique, car la surdité peut gêner fortement l'acquisition du langage oral.\n\nBeaucoup de personnes concernées restent pourtant sans appareil. Le NIDCD estime qu'environ une personne sur cinq parmi celles qui en tireraient un bénéfice en utilise un. Cette estimation ne dit pas, à elle seule, pourquoi les autres n'en portent pas."
+    },
+    {
+      "heading": "Réglementation, remboursement et vente libre",
+      "refs": [
+        "source-2c03f2b90119659017a09032",
+        "source-f9a2035d2423b7d8e02c8e7d"
+      ],
+      "text": "Les règles d'accès varient selon les pays. L'Union européenne range les prothèses auditives parmi les dispositifs médicaux de classe IIa, une catégorie qui impose une évaluation de conformité. En France, un arrêté du 14 novembre 2018 prévoit leur référencement : le fabricant dépose un dossier technique, et seuls les modèles validés en classe I ou en classe II peuvent être remboursés par l'Assurance maladie. Ces deux classes françaises servent à la prise en charge et ne doivent pas être confondues avec la classe européenne. Pour chaque type d'appareil, un fabricant ne peut proposer un modèle de classe II que s'il en référence au moins un de classe I.\n\nAux États-Unis, une règle de 2022 a créé une catégorie en vente libre pour les adultes ayant une perte légère à modérée. Une revue publiée en 2026 dans Frontiers in Digital Health en examine les résultats. Le plus grand essai qu'elle cite portait sur 584 adultes de 50 à 79 ans qui disaient avoir des difficultés à entendre, dans quatre centres américains. Aux tests, leur audition était normale ou présentait une perte légère ou modérée. À 6 semaines et à 6 mois, le réglage par l'utilisateur n'y était pas inférieur au réglage par un professionnel, selon l'avis des participants sur le bénéfice et la gêne.\n\nSelon la revue, la plupart des essais comparatifs avec tirage au sort vont dans le même sens. Elle apporte toutefois des nuances : un essai a donné l'avantage aux appareils réglés par un audiologiste, et de nombreuses personnes âgées avaient du mal à effectuer le réglage sans erreur. La revue étudie aussi les capteurs de santé intégrés à certains appareils, qui mesurent par exemple la marche. Leur précision technique est démontrée, mais aucune étude recensée ne montre qu'ils améliorent l'état des patients."
+    }
+  ],
+  "slug": "article-453013af80e98de176566c8f",
+  "sources": [
+    {
+      "edition": "web-3f1d5d61e7a4a842 · 2026-12-28 · 397cce142bf2ed71b04d6e4168dd47c426d142332b11458f9f3fb468aa564215",
+      "id": "source-408a4c5247c462c3286f024e",
+      "locator": "https://www.nidcd.nih.gov/health/hearing-aids",
+      "policy": {
+        "attribution": "Hearing Aids — Styles/Types & How They Work | NIDCD · web-3f1d5d61e7a4a842 · 2026-12-28 · 397cce142bf2ed71b04d6e4168dd47c426d142332b11458f9f3fb468aa564215",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hearing Aids — Styles/Types & How They Work | NIDCD · web-3f1d5d61e7a4a842 · 2026-12-28 · 397cce142bf2ed71b04d6e4168dd47c426d142332b11458f9f3fb468aa564215",
+      "url": ""
+    },
+    {
+      "edition": "web-d3c9813011464471 · 2026-12-28 · c1e998bbee342b51280ccebec05159d6c2591312ead759ef9b53bfb53ba397f0",
+      "id": "source-3cd5b74cea02eb198c716f6f",
+      "locator": "https://www.pasteur.fr/fr/votre-sante/comprendre-les-maladies/les-maladies-de-z/surdite",
+      "policy": {
+        "attribution": "Surdité : symptômes, traitement, prévention - Institut Pasteur · web-d3c9813011464471 · 2026-12-28 · c1e998bbee342b51280ccebec05159d6c2591312ead759ef9b53bfb53ba397f0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Surdité : symptômes, traitement, prévention - Institut Pasteur · web-d3c9813011464471 · 2026-12-28 · c1e998bbee342b51280ccebec05159d6c2591312ead759ef9b53bfb53ba397f0",
+      "url": ""
+    },
+    {
+      "edition": "web-de075e1241f91efa · 2026-12-28 · 7c15cd862abb049932c27cf5e78d9e999f80bd472e0cc21acc59bf8a9927a5ea",
+      "id": "source-564cb0ef803c839d24f660ac",
+      "locator": "https://www.who.int/es/news-room/fact-sheets/detail/deafness-and-hearing-loss",
+      "policy": {
+        "attribution": "Sordera y pérdida de la audición · web-de075e1241f91efa · 2026-12-28 · 7c15cd862abb049932c27cf5e78d9e999f80bd472e0cc21acc59bf8a9927a5ea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sordera y pérdida de la audición · web-de075e1241f91efa · 2026-12-28 · 7c15cd862abb049932c27cf5e78d9e999f80bd472e0cc21acc59bf8a9927a5ea",
+      "url": ""
+    },
+    {
+      "edition": "web-20dda624b6b1aa5a · 2026-12-28 · 57170893e03910b13d54d586fde5a541e3edd3bdcaaff5cd9de31d7b563396e1",
+      "id": "source-3a60d61acf89abc0eb32fadb",
+      "locator": "https://medlineplus.gov/ency/article/003044.htm",
+      "policy": {
+        "attribution": "Hearing loss: MedlinePlus Medical Encyclopedia · web-20dda624b6b1aa5a · 2026-12-28 · 57170893e03910b13d54d586fde5a541e3edd3bdcaaff5cd9de31d7b563396e1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hearing loss: MedlinePlus Medical Encyclopedia · web-20dda624b6b1aa5a · 2026-12-28 · 57170893e03910b13d54d586fde5a541e3edd3bdcaaff5cd9de31d7b563396e1",
+      "url": ""
+    },
+    {
+      "edition": "web-fd1ff5ed7779c6e9 · 2026-12-28 · ec4f809002f80e8e42288aa7532c47bc509bcf44c2b7e5ca4be463c9997f50bc",
+      "id": "source-1c7582116527bd2fe8fb1544",
+      "locator": "https://en.wikipedia.org/wiki/History_of_hearing_aids",
+      "policy": {
+        "attribution": "History of hearing aids - Wikipedia · web-fd1ff5ed7779c6e9 · 2026-12-28 · ec4f809002f80e8e42288aa7532c47bc509bcf44c2b7e5ca4be463c9997f50bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of hearing aids - Wikipedia · web-fd1ff5ed7779c6e9 · 2026-12-28 · ec4f809002f80e8e42288aa7532c47bc509bcf44c2b7e5ca4be463c9997f50bc",
+      "url": ""
+    },
+    {
+      "edition": "web-198d5579b6c26934 · 2026-12-28 · fccdc4a614d09d49cde57884ae8d3568f1ef0c100b8be2edad853b3e86036af7",
+      "id": "source-af63d550e15b7b89531967fb",
+      "locator": "https://www.cochrane.org/evidence/CD012023_hearing-aids-mild-moderate-hearing-loss-adults",
+      "policy": {
+        "attribution": "What are the benefits of hearing aids for mild to moderate hearing loss in adults and do they cause unwanted effects? | Cochrane · web-198d5579b6c26934 · 2026-12-28 · fccdc4a614d09d49cde57884ae8d3568f1ef0c100b8be2edad853b3e86036af7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What are the benefits of hearing aids for mild to moderate hearing loss in adults and do they cause unwanted effects? | Cochrane · web-198d5579b6c26934 · 2026-12-28 · fccdc4a614d09d49cde57884ae8d3568f1ef0c100b8be2edad853b3e86036af7",
+      "url": ""
+    },
+    {
+      "edition": "PMC13463186 · 2026-12-28 · 6c9241e40f670f5e3c9378a30bc5e3f411432a5d086937b253dfb0e7efa7b675",
+      "id": "source-2c03f2b90119659017a09032",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13463186.1/PMC13463186.1.xml",
+      "policy": {
+        "attribution": "Over-the-counter hearing aids and integrated health-monitoring sensors: a review of clinical evidence and implementation · PMC13463186 · 2026-12-28 · 6c9241e40f670f5e3c9378a30bc5e3f411432a5d086937b253dfb0e7efa7b675",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Over-the-counter hearing aids and integrated health-monitoring sensors: a review of clinical evidence and implementation · PMC13463186 · 2026-12-28 · 6c9241e40f670f5e3c9378a30bc5e3f411432a5d086937b253dfb0e7efa7b675",
+      "url": ""
+    },
+    {
+      "edition": "web-7aaa47dc620c8c79 · 2026-12-28 · 0e9d8f80876749f61739bf30475239702417acb08bb53f0abf21acb713bacbc2",
+      "id": "source-f9a2035d2423b7d8e02c8e7d",
+      "locator": "https://sante.gouv.fr/le-referencement-des-aides-auditives",
+      "policy": {
+        "attribution": "Le référencement des aides auditives | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-7aaa47dc620c8c79 · 2026-12-28 · 0e9d8f80876749f61739bf30475239702417acb08bb53f0abf21acb713bacbc2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le référencement des aides auditives | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-7aaa47dc620c8c79 · 2026-12-28 · 0e9d8f80876749f61739bf30475239702417acb08bb53f0abf21acb713bacbc2",
+      "url": ""
+    }
+  ],
+  "title": "Prothèse auditive",
+  "type": "Article"
+}
