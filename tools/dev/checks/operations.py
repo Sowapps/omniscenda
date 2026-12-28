@@ -4,7 +4,9 @@ python3 -IB tools/dev/checks/operations.py [--knowledges N] [--only reading|exch
 
 It works on a private copy in memory and sends nothing. Without --knowledges it takes the present knowledges, else it adds some until N: their words, their
 links and their lengths vary, so that no index gains from a repetition. Each operation runs alone, under the memory limit of the production.
-The memory of a page is what PHP asked for. The memory of a program is the largest resident size, its own programs included.
+The memory of a page is what PHP asked for. The memory of a program is the resident size of the largest of its processes, those that it starts included.
+The time of a page is the middle one of three visits, because another program of the computer can delay one. None may take twice the limit.
+What is being written is looked at every 20 milliseconds: a shorter peak is not seen.
 A run without any excess leaves a private receipt for the committed code. The acceptance before an integration asks for the two sizes of each part.
 """
 import argparse
@@ -59,7 +61,7 @@ LIMITS = {
 # MiB of the files that the programs of an operation write at the same moment, whatever their names and whether they stay. This has a limit of its own beside
 # the disk that stays, because a temporary file leaves nothing after it.
 PASSING = 50
-WHOLE = {"prepare the pages": 80, "prepare the pages beside the visits": 80, "page during a preparation": 80,
+WHOLE = {"prepare the pages": 80, "prepare the pages beside the visits": 80, "page during a preparation": 80, "build the edition again": 250,
          "export everything": 80, "older list of every text": 80, "older export of every text": 80,
          "R05 of every text by the site": 160, "R05 of the whole edition": 160, "R13 of the whole edition": 160}  # Two copies for R05: the pages, then the answer.
 # The installed subjects as a correction of this site changes them: one more section, with a source of its own.
@@ -285,12 +287,16 @@ class Table:
 
 
 class Passing(threading.Thread):
-    """The largest size of the files that the measured programs hold open to write. The file of the caller counts with the disk that stays."""
+    """The largest size of what the measured programs are writing: the files open to write, and the new files of an edition that waits to be shown.
+
+    The file of the caller counts with the disk that stays.
+    """
 
     def __init__(self, place):
         super().__init__(daemon=True)
         self.place, self.most, self.over = str(place).encode(), 0, threading.Event()
         self.caller = f"{place}/written/"
+        self.editions = [Path(place) / name / "editions/.next.pending" for name in ("knowledge", "other")]
 
     def run(self):
         while not self.over.wait(.02):
@@ -309,6 +315,14 @@ class Passing(threading.Thread):
                             held[info.st_dev, info.st_ino] = info.st_blocks * 512
                     except OSError:  # Closed meanwhile. The others still count.
                         continue
+            for folder, _, names in (step for edition in self.editions for step in os.walk(edition)):
+                for name in names:
+                    try:
+                        info = os.lstat(os.path.join(folder, name))
+                    except OSError:
+                        continue
+                    if info.st_nlink == 1:  # The others are shared with the former edition.
+                        held[info.st_dev, info.st_ino] = info.st_blocks * 512
             self.most = max(self.most, sum(held.values()))
 
     def __enter__(self):
@@ -410,7 +424,8 @@ def reading(table, site, facts, place, env, cache):
             ("search a measure", "/fr/wiki/?q=montagnes+de+plus+de+4+000+m", 200), ("history", f"/fr/history/{facts['revised']}", 200), ("source", f"/fr/sources/{facts['source']}", 200),
             ("older address", "/reader?slug=" + urllib.request.quote(slug), 302), ("page unknown", "/fr/wiki/adresse-inconnue", 404)):
         results = [site.get(path) for _ in range(3)]
-        fault = "" if all(status == expected for status, *_ in results) else f"answer {results[0][0]}"
+        slowest = max(r[3] for r in results)
+        fault = f"answer {results[0][0]}" if any(status != expected for status, *_ in results) else f"one visit took {slowest:.2f} s" if slowest > 2 * limits[name][1] else ""
         table.add(name, limits[name], max(r[2] for r in results), sorted(r[3] for r in results)[1], 0, max(r[4] for r in results), fault)
     record = json.loads(site.get(f"/api/reader/sources/{facts['source']}?lang=fr")[1])
     facts |= dict(citation=record["references"][0]["citationId"], sourceEdition=record["edition"] or "unknown")
