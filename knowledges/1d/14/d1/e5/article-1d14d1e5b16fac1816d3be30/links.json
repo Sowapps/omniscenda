@@ -1,9 +1,35 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e4828f60b794bf40055b522d89166ac9a7d080b0259e877776327438fb966a51": [
+      [
+        703,
+        709,
+        "article-77f103ae412dc49e3a0a276c"
+      ]
+    ],
+    "5d26191e0f5925276e22dda106403a74be0c53baa6571687ed523c86131c66ff": [
+      [
+        84,
+        118,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "e4828f60b794bf40055b522d89166ac9a7d080b0259e877776327438fb966a51": [
+      [
+        49,
+        56,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Espérance de vie",
+    "proper": false,
     "forms": [
+      "Espérance de vie",
+      "espérances de vie",
       "espérance de vie à la naissance",
       "EVN"
     ]
