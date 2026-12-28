@@ -5,6 +5,7 @@
 ## Articles
 
 - [Identifiant numérique d’objet](../../d2/65/fc/45/article-d265fc45d902c864c59a0ce3/README.md)
+- [Identifiant ORCID](../../c2/32/42/bb/article-c23242bb1891a3476c21490b/README.md)
 - [Index inversé](../../96/62/5b/96/article-96625b967e4d609485d74c7e/README.md)
 - [Moteur de recherche](../../41/94/da/bb/article-4194dabb4b4a2b7e8ca793ec/README.md)
 - [PageRank](../../e6/14/14/2d/article-e614142dc28304a0c5679c56/README.md)

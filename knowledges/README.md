@@ -22,6 +22,7 @@
 - [Médecine](navigation/medecine/README.md)
 - [Philosophie](navigation/philosophie/README.md)
 - [Physique](navigation/physique/README.md)
+- [Société](navigation/societe/README.md)
 - [Sources et preuves](navigation/sources-et-preuves/README.md)
 - [Techniques](navigation/techniques/README.md)
 - [Web](navigation/web/README.md)

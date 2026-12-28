@@ -1,12 +1,12 @@
 # Organisation internationale de normalisation
 
-[Catalogue](../../../../../README.md) · [Web](../../../../../navigation/web/README.md) · [Organismes](../../../../../navigation/web/organismes.md)
+[Catalogue](../../../../../README.md) · [Société](../../../../../navigation/societe/README.md) · [Institutions](../../../../../navigation/societe/institutions.md)
 
 L'Organisation internationale de normalisation, connue partout sous le nom d'ISO, est une organisation internationale non gouvernementale dont le siège est à Genève, en Suisse. Elle élabore et publie des normes internationales, c'est-à-dire des documents qui fixent des exigences, des spécifications, des lignes directrices ou des caractéristiques pour des produits, des services ou des façons de travailler. Ses membres sont des organismes nationaux de normalisation, à raison d'un seul par pays. Décidée à Londres en octobre 1946, elle est officiellement née le 23 février 1947. Son domaine couvre presque tous les aspects de la technique, de la gestion et de la fabrication. 〔1, 2, 3〕
 
 ## Un nom identique dans toutes les langues
 
-« ISO » n'est pas un sigle, explique l'organisation. Les initiales de son nom complet auraient changé d'une langue à l'autre : le français dit « Organisation internationale de normalisation », l'anglais « International Organization for Standardization ». Toujours selon l'ISO, ses fondateurs ont donc retenu une forme courte unique, inspirée du mot grec isos, qui signifie « égal ». Cette explication est celle que l'organisation donne d'elle-même. 〔1〕
+« ISO » n'est pas un sigle, explique l'organisation. Les initiales de son nom complet auraient changé d'une langue à l'autre : le [français](../../../../../21/37/91/58/article-21379158fd4b927223a49c24/README.md) dit « Organisation internationale de normalisation », l'anglais « International Organization for Standardization ». Toujours selon l'ISO, ses fondateurs ont donc retenu une forme courte unique, inspirée du mot grec isos, qui signifie « égal ». Cette explication est celle que l'organisation donne d'elle-même. 〔1〕
 
 ## De la conférence de Londres aux débuts à Genève
 
@@ -34,7 +34,7 @@ Le conteneur de transport montre ce qu'une norme peut changer. Un article de la 
 
 ## Des normes volontaires, entre États et entreprises
 
-L'article du MIT range l'ISO parmi les organismes qui élaborent des normes volontaires : une norme n'oblige pas par elle-même. Un État peut toutefois la rendre obligatoire. Selon JoAnne Yates, professeure à la MIT Sloan School of Management, les entreprises préféraient que les pouvoirs publics ne réglementent pas ce travail, tandis que les gouvernements préféraient laisser des organisations privées négocier des textes largement acceptés. Yates souligne aussi que les promoteurs de la normalisation voulaient la placer au-dessus de la politique. Dès la conférence de Londres, le russe fut accepté comme langue officielle à côté de l'anglais et du français ; selon l'article du MIT, l'Union soviétique payait les traductions. De nombreux anciens pays de l'Axe sont entrés à l'ISO avant d'être admis à l'ONU, et des réunions se sont tenues derrière le rideau de fer. Dans ce même article, écrit avant la sortie du Royaume-Uni de l'Union européenne, Yates juge le système traditionnel quelque peu affaibli. L'industrie réclame des normes plus rapides, et de nouveaux organismes privés, dont l'Internet Engineering Task Force pour Internet, privilégient la vitesse. Le système ancien passe pour lent. Elle estime que ce qui le rend lent fait aussi sa valeur, car l'équilibre entre producteurs et utilisateurs favorise l'adoption volontaire des normes. C'est le jugement d'une spécialiste, et non un constat établi pour toutes les normes. 〔7, 3〕
+L'article du MIT range l'ISO parmi les organismes qui élaborent des normes volontaires : une norme n'oblige pas par elle-même. Un État peut toutefois la rendre obligatoire. Selon JoAnne Yates, professeure à la MIT Sloan School of Management, les entreprises préféraient que les pouvoirs publics ne réglementent pas ce travail, tandis que les gouvernements préféraient laisser des organisations privées négocier des textes largement acceptés. Yates souligne aussi que les promoteurs de la normalisation voulaient la placer au-dessus de la politique. Dès la conférence de Londres, le russe fut accepté comme langue officielle à côté de l'anglais et du français ; selon l'article du MIT, l'Union soviétique payait les traductions. De nombreux anciens pays de l'Axe sont entrés à l'ISO avant d'être admis à l'ONU, et des réunions se sont tenues derrière le rideau de fer. Dans ce même article, écrit avant la sortie du Royaume-Uni de l'Union européenne, Yates juge le système traditionnel quelque peu affaibli. L'industrie réclame des normes plus rapides, et de nouveaux organismes privés, dont l'[Internet Engineering Task Force](../../../../../df/b1/ac/31/article-dfb1ac3143ac5953bd62cadf/README.md) pour [Internet](../../../../../5d/e5/70/dd/article-5de570dd7ee9a22e97a244f3/README.md), privilégient la vitesse. Le système ancien passe pour lent. Elle estime que ce qui le rend lent fait aussi sa valeur, car l'équilibre entre producteurs et utilisateurs favorise l'adoption volontaire des normes. C'est le jugement d'une spécialiste, et non un constat établi pour toutes les normes. 〔7, 3〕
 
 ## Sources
 
@@ -50,3 +50,4 @@ L'article du MIT range l'ISO parmi les organismes qui élaborent des normes volo
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)
