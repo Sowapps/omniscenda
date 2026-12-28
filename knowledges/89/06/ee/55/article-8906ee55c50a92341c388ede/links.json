@@ -1,0 +1,76 @@
+{
+  "texts": {
+    "f0837875f765034c2eec48e09d648c7b13d2555977b0a6f04f24ac2f1c13cec4": [
+      [
+        703,
+        726,
+        "article-184bf07bec4d9d362ea09798"
+      ]
+    ],
+    "9f4a534aaff0a0e79a4074e7bf621788769fd8adc7c6378a46b067a7576788a1": [
+      [
+        56,
+        81,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        246,
+        271,
+        "article-f4895000f177729e710b434f"
+      ]
+    ],
+    "7450f7c0f405b2c0532cb451330aeda082770baf2fe9785057924c789a78a856": [
+      [
+        653,
+        663,
+        "article-c6d5d219983cf7334873ed74"
+      ]
+    ],
+    "8e3747f9c55f1d3252216e6ba5bfe1776021df0c97a02806d4962d0d89523e7d": [
+      [
+        326,
+        332,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "37fb44107bfb7251551a60ed6d477bc6d9efdd827b01345084f5d922be37e1c4": [
+      [
+        690,
+        700,
+        "article-19f145857554f60ea0360329"
+      ]
+    ]
+  },
+  "refused": {
+    "9f4a534aaff0a0e79a4074e7bf621788769fd8adc7c6378a46b067a7576788a1": [
+      [
+        205,
+        210,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ],
+      [
+        623,
+        630,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "8e3747f9c55f1d3252216e6ba5bfe1776021df0c97a02806d4962d0d89523e7d": [
+      [
+        542,
+        547,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mémoïsation",
+    "proper": false,
+    "forms": [
+      "Mémoïsation",
+      "mémoïsations",
+      "mémoisation",
+      "mémoization",
+      "memoization"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8906ee55c50a92341c388ede",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La mémoïsation est une technique d'optimisation en informatique qui conserve les résultats d'une fonction afin d'éviter de les recalculer pour les mêmes arguments, c'est-à-dire pour les mêmes valeurs fournies en entrée. Au premier appel, le programme effectue le calcul et range le résultat. Lors d'un nouvel appel identique, il lui suffit de le relire. La technique échange ainsi de la mémoire contre du temps. Elle est surtout utile lorsque les mêmes calculs reviennent souvent, comme dans certaines fonctions récursives, qui s'appellent elles-mêmes. En 1968, le chercheur Donald Michie en avait fait un outil de programmation sous le nom de « memo functions ». Elle sert notamment en programmation dynamique et dans l'analyse syntaxique, qui reconnaît la structure d'un texte.",
+  "leadRefs": [
+    "source-8e72db04e3d8524bda57cccb",
+    "source-188c1647813152c3b8ef5885",
+    "source-3560c3dbd4defd6650e49894"
+  ],
+  "policy": {
+    "attribution": "Mémoïsation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le principe par l'exemple",
+      "refs": [
+        "source-188c1647813152c3b8ef5885"
+      ],
+      "text": "La suite de Fibonacci illustre bien le problème à résoudre. Ses deux premiers termes sont 0 et 1, puis chaque terme est la somme des deux précédents. Cette définition se traduit presque mot pour mot en une fonction récursive : pour obtenir un terme, la fonction demande les deux termes qui le précèdent, et ainsi de suite.\n\nCette version simple refait pourtant sans cesse le même travail. Pour calculer un terme, elle calcule le précédent et l'antéprécédent. Or le calcul du précédent exige déjà l'antéprécédent, qui est donc obtenu deux fois, et la répétition s'amplifie à chaque niveau. Le nombre d'appels croît de façon exponentielle. Le cours de Terminale de SchoolMouv indique que son programme met plus d'une heure à déterminer le terme de rang 50. Cette durée dépend de la machine et du langage employés, mais l'explosion du nombre d'appels tient à la méthode elle-même.\n\nAvec la mémoïsation, la fonction garde sa logique récursive. Avant de calculer, elle regarde si le résultat demandé figure déjà dans une table. S'il y est, elle le renvoie. Sinon, elle le calcule, l'inscrit dans la table, puis le renvoie. Chaque terme conservé n'a plus à être recalculé, ce qui améliore très nettement la vitesse par rapport à la version de départ."
+    },
+    {
+      "heading": "Les « memo functions » de Donald Michie",
+      "refs": [
+        "source-8e72db04e3d8524bda57cccb",
+        "source-94da2a88c9cbe66d328bae53"
+      ],
+      "text": "Le curriculum vitae de Donald Michie, spécialiste de l'intelligence artificielle à Édimbourg, situe en 1968 la mise au point de ses « memo functions », aussi appelées « function caching » (mise en cache de fonctions). L'idée venait de l'apprentissage automatique, le domaine où des programmes améliorent leurs résultats avec l'expérience. Il s'agissait d'une forme d'apprentissage par cœur : la fonction s'accélérait peu à peu en retenant ce qu'elle avait déjà calculé.\n\nMichie s'appuyait sur une double représentation des fonctions calculables. On peut les décrire par une règle de calcul ou par un tableau de résultats. Des notes de cours publiées sur le site de Poplog, un environnement de programmation, résument son image : une personne qui doit souvent évaluer une fonction mathématique à partir d'une règle gagnerait à se constituer un fichier de cartes portant les réponses. Michie examinait aussi l'effet de ce procédé sur les fonctions récursives, avec l'exemple de la factorielle, dans laquelle chaque valeur se déduit de la précédente.\n\nSelon le même curriculum vitae, ces fonctions furent ajoutées à la bibliothèque du système de programmation POP-2, puis intégrées à ce langage et au langage LISP. Le document leur attribue aussi un rôle décisif dans FREDDY, un robot d'assemblage de l'université d'Édimbourg au début des années 1970, dont le matériel était beaucoup trop lent pour la tâche. Cette appréciation vient d'un document consacré à la carrière de Michie. Elle ne constitue pas une mesure indépendante du gain obtenu."
+    },
+    {
+      "heading": "Mémoïsation et programmation dynamique",
+      "refs": [
+        "source-188c1647813152c3b8ef5885"
+      ],
+      "text": "La programmation dynamique résout un problème à partir de sous-problèmes plus simples dont elle conserve les résultats. Elle peut suivre deux chemins.\n\nL'approche descendante, de haut en bas, part du problème complet et appelle la fonction sur les sous-problèmes rencontrés en route. C'est elle que l'on nomme mémoïsation dans ce contexte. L'approche ascendante, de bas en haut, est appelée tabulation. Elle fixe d'abord l'ordre de traitement, résout le cas le plus simple, puis remonte jusqu'au problème complet en stockant les résultats intermédiaires.\n\nPour la suite de Fibonacci, les deux approches sont nettement plus rapides que la récursion simple. Leur différence tient surtout à l'organisation du calcul. La mémoïsation conserve l'écriture récursive, alors que la tabulation demande de déterminer à l'avance l'ordre des étapes."
+    },
+    {
+      "heading": "La mise en œuvre dans un programme",
+      "refs": [
+        "source-188c1647813152c3b8ef5885",
+        "source-640eb57283a86b33e1acf024",
+        "source-730fd45a5ef6a2a7227642e6"
+      ],
+      "text": "Le programmeur peut gérer lui-même la table, souvent un dictionnaire, structure qui associe une clé à une valeur. Ici, la clé représente les arguments et la valeur est le résultat. Il peut aussi confier ce travail à une fonction générale, qui reçoit une fonction ordinaire et en renvoie une version mémoïsée. En Python, cette transformation peut s'écrire avec un décorateur, une annotation placée devant la définition de la fonction. La bibliothèque standard du langage en propose dans son module functools.\n\nLa récursion cache un piège, décrit par Matthew Towers sur son site hébergé par l'University College London. Si l'on crée une version mémoïsée sous un nouveau nom, les appels internes continuent de viser l'ancienne fonction. Après le calcul du terme de rang 10, la table ne contient alors que ce terme, et aucun des résultats intermédiaires. Il faut que le nom utilisé par les appels internes désigne la version mémoïsée, ce que fait un décorateur.\n\nIl faut également décider quand deux appels sont identiques. La documentation de backports.functools_lru_cache, un module qui reprend un outil de cache de Python, exige des arguments « hachables », c'est-à-dire utilisables comme clés de recherche dans la table. Une option permet de ranger séparément des arguments de types différents, même lorsqu'ils représentent le même nombre."
+    },
+    {
+      "heading": "Un usage en analyse syntaxique",
+      "refs": [
+        "source-3560c3dbd4defd6650e49894"
+      ],
+      "text": "Un analyseur syntaxique vérifie qu'un texte, par exemple un programme, respecte une grammaire et en dégage la structure. Certains analyseurs procèdent par retour sur trace : ils essaient une possibilité, puis reviennent en arrière si elle échoue. Ils risquent alors d'examiner plusieurs fois le même passage avec la même fonction.\n\nL'article « Packrat Parsing: Simple, Powerful, Lazy, Linear Time », diffusé sur arXiv, présente une méthode qui conserve tous les résultats intermédiaires. Aucun n'est évalué plus d'une fois. La durée d'analyse devient linéaire : elle croît au plus en proportion de la longueur du texte. L'article précise que les bases théoriques de l'algorithme remontent aux années 1970, mais que sa version linéaire n'avait apparemment pas été mise en pratique, faute de mémoire suffisante dans les ordinateurs de l'époque.\n\nCette garantie ne vaut pas pour toutes les grammaires. Dans les langues naturelles, une même phrase peut admettre plusieurs structures. Selon l'article, un analyseur qui renverrait toutes ces lectures pourrait être mémoïsé de façon semblable, mais son temps de calcul ne serait plus linéaire. La mémoïsation supprime les répétitions. Elle ne rend pas rapide tout ce qui reste à calculer."
+    },
+    {
+      "heading": "Le coût en mémoire et les limites",
+      "refs": [
+        "source-3560c3dbd4defd6650e49894",
+        "source-730fd45a5ef6a2a7227642e6",
+        "source-ad504d92dc319c74e6fa949d"
+      ],
+      "text": "Chaque résultat conservé occupe de la place. L'article sur l'analyse packrat fait de cette consommation le principal inconvénient de sa méthode. Dans ses essais, un premier analyseur utilisait en moyenne 695 octets de mémoire par octet de texte lu, et une version hybride 301 octets. Ces valeurs concernent deux programmes précis et ne se transposent pas à toute fonction mémoïsée. L'article juge néanmoins ce coût raisonnable pour de nombreuses applications.\n\nOn peut limiter la taille de la table. Un cache dit LRU, de l'anglais « least recently used », écarte les résultats restés le plus longtemps sans être utilisés lorsque la place manque. Un résultat écarté devra être recalculé si on le redemande. La documentation de backports.functools_lru_cache avertit que, sans taille maximale, le cache peut croître indéfiniment. Elle prévoit aussi une commande pour le vider et des statistiques qui comptent les appels ayant trouvé ou non leur résultat dans le cache. Ces chiffres aident à voir si la mémoïsation sert vraiment : si les mêmes arguments ne reviennent jamais, rien n'est réutilisé.\n\nToutes les fonctions ne se prêtent pas à la mémoïsation. La documentation officielle de Python, à propos du cache LRU de ce langage, le réserve en général aux cas où l'on veut réutiliser des valeurs déjà calculées. Selon elle, mettre en cache une fonction à effets de bord n'a donc pas de sens. Une telle fonction agit en dehors d'elle-même, par exemple en écrivant dans un fichier : relire le résultat conservé ne répéterait pas cette action. La documentation écarte aussi les fonctions dont le résultat peut changer sans que les arguments changent, comme celles qui donnent l'heure ou un nombre aléatoire. Le cache pourrait alors renvoyer une heure dépassée. Elle exclut enfin les fonctions qui doivent créer à chaque appel un nouvel objet modifiable, car le cache rendrait l'objet déjà créé au lieu d'en fournir un autre."
+    }
+  ],
+  "slug": "article-8906ee55c50a92341c388ede",
+  "sources": [
+    {
+      "edition": "web-babd4febf06a6637 · 2026-12-28 · 26d64c873edcb806ffeb362835b0524453efe4b5b262da0d824eab4f12805f8c",
+      "id": "source-8e72db04e3d8524bda57cccb",
+      "locator": "https://www.aiai.ed.ac.uk/~dm/dmcv.html",
+      "policy": {
+        "attribution": "D. Michie CV · web-babd4febf06a6637 · 2026-12-28 · 26d64c873edcb806ffeb362835b0524453efe4b5b262da0d824eab4f12805f8c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "D. Michie CV · web-babd4febf06a6637 · 2026-12-28 · 26d64c873edcb806ffeb362835b0524453efe4b5b262da0d824eab4f12805f8c",
+      "url": ""
+    },
+    {
+      "edition": "web-fbce17d35c6b536a · 2026-12-28 · b22b920f04d7d732dfdd5c52559189630ed19c300987932586d37843f3759fa4",
+      "id": "source-188c1647813152c3b8ef5885",
+      "locator": "https://www.schoolmouv.fr/cours/programmation-dynamique/fiche-de-cours",
+      "policy": {
+        "attribution": "Programmation dynamique : cours de Terminale - NSI · web-fbce17d35c6b536a · 2026-12-28 · b22b920f04d7d732dfdd5c52559189630ed19c300987932586d37843f3759fa4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Programmation dynamique : cours de Terminale - NSI · web-fbce17d35c6b536a · 2026-12-28 · b22b920f04d7d732dfdd5c52559189630ed19c300987932586d37843f3759fa4",
+      "url": ""
+    },
+    {
+      "edition": "web-632026189a26e165 · 2026-12-28 · 7ee3abb51814e310b6517ff968f376efa6861694652ab638b47c971f761f7d24",
+      "id": "source-3560c3dbd4defd6650e49894",
+      "locator": "https://ar5iv.labs.arxiv.org/html/cs/0603077",
+      "policy": {
+        "attribution": "[cs/0603077] Packrat Parsing: Simple, Powerful, Lazy, Linear Time · web-632026189a26e165 · 2026-12-28 · 7ee3abb51814e310b6517ff968f376efa6861694652ab638b47c971f761f7d24",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[cs/0603077] Packrat Parsing: Simple, Powerful, Lazy, Linear Time · web-632026189a26e165 · 2026-12-28 · 7ee3abb51814e310b6517ff968f376efa6861694652ab638b47c971f761f7d24",
+      "url": ""
+    },
+    {
+      "edition": "web-07f7fa3ba585da2d · 2026-12-28 · abd1fa100bbe8fd58fdf78d0d2d1d13cbaf1820abec1e828bbd9f99bb9edf5f1",
+      "id": "source-94da2a88c9cbe66d328bae53",
+      "locator": "https://poplog.fricas.org/bham/paradigms_lectures/michie.html",
+      "policy": {
+        "attribution": "Memo Functions and Machine Learning · web-07f7fa3ba585da2d · 2026-12-28 · abd1fa100bbe8fd58fdf78d0d2d1d13cbaf1820abec1e828bbd9f99bb9edf5f1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Memo Functions and Machine Learning · web-07f7fa3ba585da2d · 2026-12-28 · abd1fa100bbe8fd58fdf78d0d2d1d13cbaf1820abec1e828bbd9f99bb9edf5f1",
+      "url": ""
+    },
+    {
+      "edition": "web-1ac94505f2dff533 · 2026-12-28 · 94c095e5dbe3d81cb7f83f67db92464c244a607572771204f0531941907304b6",
+      "id": "source-640eb57283a86b33e1acf024",
+      "locator": "https://www.homepages.ucl.ac.uk/~ucahmto/programming/2024/08/22/memoization-and-closures-in-scheme-and-python.html",
+      "policy": {
+        "attribution": "Memoization and closures in Scheme and Python | Matthew Towers’ homepage · web-1ac94505f2dff533 · 2026-12-28 · 94c095e5dbe3d81cb7f83f67db92464c244a607572771204f0531941907304b6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Memoization and closures in Scheme and Python | Matthew Towers’ homepage · web-1ac94505f2dff533 · 2026-12-28 · 94c095e5dbe3d81cb7f83f67db92464c244a607572771204f0531941907304b6",
+      "url": ""
+    },
+    {
+      "edition": "web-a306e642bf20c213 · 2026-12-28 · b7454dfe09685d6949643af513a0bd2d4919ceebdbedf0fabf93178ca974d42e",
+      "id": "source-730fd45a5ef6a2a7227642e6",
+      "locator": "https://backportsfunctools-lru-cache.readthedocs.io/en/latest/",
+      "policy": {
+        "attribution": "backports.functools_lru_cache 2.0.1.dev126+g22ad4cd0e documentation · web-a306e642bf20c213 · 2026-12-28 · b7454dfe09685d6949643af513a0bd2d4919ceebdbedf0fabf93178ca974d42e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "backports.functools_lru_cache 2.0.1.dev126+g22ad4cd0e documentation · web-a306e642bf20c213 · 2026-12-28 · b7454dfe09685d6949643af513a0bd2d4919ceebdbedf0fabf93178ca974d42e",
+      "url": ""
+    },
+    {
+      "edition": "web-c446ccf068f5f087 · 2026-12-28 · 86d1ca7c37ec3541e7ef63f326a74830eb42b003bfe39e1a307f7b339230eb62",
+      "id": "source-ad504d92dc319c74e6fa949d",
+      "locator": "https://docs.python.org/3/library/functools.html",
+      "policy": {
+        "attribution": "functools — Higher-order functions and operations on callable objects — Python 3.15.3 documentation · web-c446ccf068f5f087 · 2026-12-28 · 86d1ca7c37ec3541e7ef63f326a74830eb42b003bfe39e1a307f7b339230eb62",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "functools — Higher-order functions and operations on callable objects — Python 3.15.3 documentation · web-c446ccf068f5f087 · 2026-12-28 · 86d1ca7c37ec3541e7ef63f326a74830eb42b003bfe39e1a307f7b339230eb62",
+      "url": ""
+    }
+  ],
+  "title": "Mémoïsation",
+  "type": "Article"
+}
