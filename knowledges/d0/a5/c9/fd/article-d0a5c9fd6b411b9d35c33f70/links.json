@@ -3,9 +3,13 @@
   "refused": {},
   "names": {
     "title": "Mémoire cache",
+    "proper": false,
     "forms": [
-      "cache",
+      "Mémoire cache",
+      "mémoires caches",
+      "mémoires cache",
       "antémémoire",
+      "cache",
       "mémoire-cache"
     ]
   }
