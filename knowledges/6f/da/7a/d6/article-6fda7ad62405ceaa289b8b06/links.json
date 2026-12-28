@@ -1,9 +1,79 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "24e483f9e10e8614e53ce5df6b20bff8a7ca34ba962a2fe599bccad835c8c5b6": [
+      [
+        63,
+        89,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ],
+    "d9f5925586409330a732975420ae1ee447d5902ce610c3323d14870330eaae41": [
+      [
+        896,
+        908,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "6c1f64d61eca7dd9273e7fd406207672e6ad5a312f6fad9523d1ab9dd0b15eeb": [
+      [
+        1498,
+        1501,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        1570,
+        1578,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "f1bbca15985837016c17d71e5bfef6c4777e2b564458c5ce633d9279286f44ac": [
+      [
+        916,
+        926,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "47d83fadd80589f42e7d233542b77a69cc92c6e88e81de806beb12bf6b4d5353": [
+      [
+        326,
+        342,
+        "article-7100ba1c2be0a0485d128606"
+      ],
+      [
+        360,
+        365,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ]
+  },
+  "refused": {
+    "24e483f9e10e8614e53ce5df6b20bff8a7ca34ba962a2fe599bccad835c8c5b6": [
+      [
+        506,
+        515,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "7482891a936cf97c3030976878bc574c854c1ad2c02793b485c9dc70ead57c26": [
+      [
+        385,
+        394,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "47d83fadd80589f42e7d233542b77a69cc92c6e88e81de806beb12bf6b4d5353": [
+      [
+        406,
+        421,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ]
+  },
   "names": {
     "title": "Étang de Thau",
+    "proper": true,
     "forms": [
+      "Étang de Thau",
       "bassin de Thau",
       "lagune de Thau"
     ]
