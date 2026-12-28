@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
-La pizza hawaïenne est une pizza garnie d'ananas et de jambon, parfois remplacé par du bacon, sur une base de sauce tomate et de mozzarella. Malgré son nom, elle ne vient pas d'Hawaï : son invention est généralement attribuée à Sam Panopoulos, un restaurateur canadien né en Grèce, qui l'aurait préparée pour la première fois en 1962 à Chatham, dans la province canadienne de l'Ontario. Présente sur les cartes de pizzerias du monde entier, elle est aussi connue pour le débat, souvent humoristique, que suscite la présence d'un fruit sucré sur un plat salé. 〔1, 2, 3〕
+La pizza hawaïenne est une [pizza](../../../../../32/c9/ab/2e/article-32c9ab2e43d0bb3770d732c7/README.md) garnie d'ananas et de jambon, parfois remplacé par du bacon, sur une base de sauce tomate et de [mozzarella](../../../../../45/35/78/06/article-4535780687a764594818cdaa/README.md). Malgré son nom, elle ne vient pas d'Hawaï : son invention est généralement attribuée à Sam Panopoulos, un restaurateur canadien né en Grèce, qui l'aurait préparée pour la première fois en 1962 à Chatham, dans la province canadienne de l'Ontario. Présente sur les cartes de pizzerias du monde entier, elle est aussi connue pour le débat, souvent humoristique, que suscite la présence d'un fruit sucré sur un plat salé. 〔1, 2, 3〕
 
 ## Composition et saveurs
 

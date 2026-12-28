@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Paysages](../../../../../navigation/geographie/paysages.md)
 
-Les gorges de l'Hérault sont des canyons creusés dans des massifs calcaires par le fleuve Hérault, dans le département français du même nom. Au sens large, elles s'étendent de Ganges, en amont, jusqu'à Aniane, en aval. Leur partie inférieure passe par Saint-Guilhem-le-Désert, village connu pour son abbaye médiévale de Gellone. Un décret de 2001 a classé le site des gorges, et un label national, « Grand Site de France », a été accordé à leur partie inférieure en 2010. Le village concentre l'essentiel des visiteurs de ce Grand Site, selon un article de la revue Patrimoines du Sud dont les sources en ligne ont été consultées en 2019. 〔1, 2, 3〕
+Les gorges de l'Hérault sont des canyons creusés dans des massifs calcaires par le [fleuve Hérault](../../../../../b1/f8/4c/db/article-b1f84cdb6169e6df2e5b1115/README.md), dans le département français du même nom. Au sens large, elles s'étendent de Ganges, en amont, jusqu'à Aniane, en aval. Leur partie inférieure passe par [Saint-Guilhem-le-Désert](../../../../../1f/5d/66/33/article-1f5d6633960e717a3f7282ec/README.md), village connu pour son abbaye médiévale de Gellone. Un décret de 2001 a classé le site des gorges, et un label national, « Grand Site de France », a été accordé à leur partie inférieure en 2010. Le village concentre l'essentiel des visiteurs de ce Grand Site, selon un article de la revue Patrimoines du Sud dont les sources en ligne ont été consultées en 2019. 〔1, 2, 3〕
 
 ## Situation et tracé
 

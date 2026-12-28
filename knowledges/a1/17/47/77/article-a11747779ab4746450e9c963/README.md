@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
-La pizza new-yorkaise est un style de pizza né à New York, dans les communautés d'immigrés italiens, à partir de la pizza napolitaine. Elle se reconnaît à sa pâte fine et souple, à son grand diamètre et à sa découpe en larges triangles. On l'achète entière ou à la part, appelée « slice » en anglais, que l'on plie souvent pour la manger. Dans sa version la plus simple, elle est garnie de sauce tomate et de mozzarella râpée. Ce style domine dans l'agglomération new-yorkaise et il est apprécié dans l'ensemble des États-Unis. 〔1, 2〕
+La pizza new-yorkaise est un style de [pizza](../../../../../32/c9/ab/2e/article-32c9ab2e43d0bb3770d732c7/README.md) né à New York, dans les communautés d'immigrés italiens, à partir de la [pizza napolitaine](../../../../../c6/e8/fd/d8/article-c6e8fdd8150aca97830e5322/README.md). Elle se reconnaît à sa pâte fine et souple, à son grand diamètre et à sa découpe en larges triangles. On l'achète entière ou à la part, appelée « slice » en anglais, que l'on plie souvent pour la manger. Dans sa version la plus simple, elle est garnie de sauce tomate et de [mozzarella](../../../../../45/35/78/06/article-4535780687a764594818cdaa/README.md) râpée. Ce style domine dans l'agglomération new-yorkaise et il est apprécié dans l'ensemble des États-Unis. 〔1, 2〕
 
 ## Forme et garniture
 
@@ -10,7 +10,7 @@ La pizza new-yorkaise est ronde et nettement plus grande qu'une pizza individuel
 
 ## Pâte et cuisson
 
-La pâte est traditionnellement étirée à la main. Wikipédia attribue la texture de la croûte à une farine à pain riche en gluten, le réseau de protéines qui rend une pâte élastique. Le guide de Yahoo signale aussi l'ajout de sucre et d'huile, qui l'éloigne des recettes italiennes et aide la croûte à rester à la fois pliable et croustillante. Le même guide oppose deux cuissons. La pizza napolitaine passe dans un four à bois très chaud, qui tachette la croûte de noir. La pizza new-yorkaise cuit dans un four à gaz moins chaud, qui la dore de façon régulière. Cette opposition décrit la version courante, car des pizzerias de la ville utilisent aussi des fours à bois ou à charbon. 〔1, 2, 3〕
+La pâte est traditionnellement étirée à la main. Wikipédia attribue la texture de la croûte à une farine à pain riche en gluten, le réseau de [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md) qui rend une pâte élastique. Le guide de Yahoo signale aussi l'ajout de sucre et d'huile, qui l'éloigne des recettes italiennes et aide la croûte à rester à la fois pliable et croustillante. Le même guide oppose deux cuissons. La pizza napolitaine passe dans un four à bois très chaud, qui tachette la croûte de noir. La pizza new-yorkaise cuit dans un four à gaz moins chaud, qui la dore de façon régulière. Cette opposition décrit la version courante, car des pizzerias de la ville utilisent aussi des fours à bois ou à charbon. 〔1, 2, 3〕
 
 ## Des origines révisées
 
@@ -30,7 +30,7 @@ Pendant des décennies, une part nature, au fromage et sans autre garniture, a c
 
 ## Le débat sur l'eau
 
-Beaucoup de New-Yorkais attribuent la qualité de leur pizza à l'eau du robinet. La radio new-yorkaise WNYC a présenté des avis opposés. Paul Errigo, dont l'entreprise vend un appareil censé reproduire l'eau de New York, lui prête un effet majeur sur le goût de la croûte. Il a donc un intérêt commercial dans la question. Scott Wiener, guide et historien de la pizza, répond que toutes les pizzerias de la ville emploient la même eau sans être toutes remarquables. Il rappelle aussi que la composition de cette eau change. Jansen Chan, alors responsable de la pâtisserie dans une école de cuisine, adopte une position intermédiaire : dans une pâte aussi simple, l'eau compte, mais le lieu de fabrication joue également. Ce sont des avis de professionnels, et non des mesures. Ils ne prouvent pas que l'eau explique à elle seule le caractère de cette pizza. 〔10, 2〕
+Beaucoup de New-Yorkais attribuent la qualité de leur pizza à l'eau du robinet. La radio new-yorkaise WNYC a présenté des avis opposés. Paul Errigo, dont l'entreprise vend un appareil censé reproduire l'eau de New York, lui prête un effet majeur sur le goût de la croûte. Il a donc un intérêt commercial dans la question. Scott Wiener, guide et historien de la pizza, répond que toutes les pizzerias de la ville emploient la même eau sans être toutes remarquables. Il rappelle aussi que la composition de cette eau change. Jansen Chan, alors responsable de la pâtisserie dans une école de [cuisine](../../../../../ce/5f/05/22/article-ce5f05226b39a08e10833910/README.md), adopte une position intermédiaire : dans une pâte aussi simple, l'eau compte, mais le lieu de fabrication joue également. Ce sont des avis de professionnels, et non des mesures. Ils ne prouvent pas que l'eau explique à elle seule le caractère de cette pizza. 〔10, 2〕
 
 ## Fumées et réglementation
 

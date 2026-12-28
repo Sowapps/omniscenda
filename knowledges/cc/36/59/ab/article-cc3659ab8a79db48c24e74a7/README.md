@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
 
-La RFC 3986 définit une grammaire commune aux identifiants de ressources uniformes, appelés URI. Elle décrit aussi comment déterminer l’URI cible d’une référence relative à partir d’un URI de base. Un URI sert à désigner une ressource, par exemple une page web. L’adresse web courante, ou [URL](../../../../../29/36/30/43/article-29363043df3c92a80c5bc667/README.md), en est un type, mais une autre spécification, appelée WHATWG URL, indique comment les navigateurs doivent la traiter et s’écarte de la RFC 3986 sur plusieurs points. 〔1, 2, 3, 4, 5, 6〕
+La RFC 3986 définit une grammaire commune aux identifiants de ressources uniformes, appelés [URI](../../../../../74/0d/4a/c2/article-740d4ac2597155daa513c193/README.md). Elle décrit aussi comment déterminer l’URI cible d’une référence relative à partir d’un URI de base. Un URI sert à désigner une ressource, par exemple une page web. L’adresse web courante, ou [URL](../../../../../29/36/30/43/article-29363043df3c92a80c5bc667/README.md), en est un type, mais une autre spécification, appelée WHATWG URL, indique comment les navigateurs doivent la traiter et s’écarte de la RFC 3986 sur plusieurs points. 〔1, 2, 3, 4, 5, 6〕
 
 ## Portée de la grammaire
 
