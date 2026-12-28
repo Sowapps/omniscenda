@@ -1,0 +1,140 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c06d3048e2952adb6b477581",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La mortalité infantile désigne les décès d'enfants survenus avant l'âge d'un an. Son taux rapporte ces décès à mille naissances vivantes. C'est un indicateur de démographie et de santé publique : il renseigne sur la survie des tout-petits et, à travers elle, sur l'accès aux soins et les conditions de vie. Une grande part de l'enjeu se joue très tôt. Selon l'Organisation mondiale de la santé (OMS), 2,3 millions d'enfants sont morts dans leurs 28 premiers jours en 2022. Le risque varie fortement selon le lieu de naissance. En Europe, la mortalité infantile était très élevée au XVIIIe siècle, avec de grands écarts entre régions. En France, des travaux récents ont signalé une hausse depuis 2012, liée surtout aux décès du premier mois.",
+  "leadRefs": [
+    "source-1a900adabba853268ac89b75",
+    "source-b1ab9c0372c31d8a62511af6",
+    "source-a564772eeb4501153c9fd061",
+    "source-128357e2fa2e3bd26dc85be1"
+  ],
+  "policy": {
+    "attribution": "Mortalité infantile",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce que mesure le taux",
+      "refs": [
+        "source-a564772eeb4501153c9fd061",
+        "source-1a900adabba853268ac89b75",
+        "source-128357e2fa2e3bd26dc85be1",
+        "source-b1ab9c0372c31d8a62511af6"
+      ],
+      "text": "Le taux de mortalité infantile ne compte que des enfants nés vivants et morts avant leur premier anniversaire. Les enfants mort-nés n'y figurent donc pas. Le résultat s'exprime en « pour mille », noté ‰.\n\nLa mortalité infantile se distingue de deux indicateurs voisins. La mortalité néonatale porte sur les 28 premiers jours de vie : elle est une partie de la mortalité infantile. La mortalité des moins de cinq ans est plus large, puisqu'elle ajoute les décès survenus entre un et cinq ans. Confondre ces trois mesures fausse les comparaisons.\n\nLa qualité du taux dépend aussi de l'enregistrement des naissances et des décès. L'histoire en donne un exemple : selon une estimation de Jacques Houdaille, citée dans un chapitre publié par les Presses universitaires du Midi, 31 % des décès n'étaient pas enregistrés en 1750-1779. Un sous-enregistrement des décès d'enfants fait paraître la mortalité plus basse qu'elle ne l'est. Les historiens disposent de méthodes pour corriger les valeurs apparentes."
+    },
+    {
+      "heading": "Les causes des décès précoces",
+      "refs": [
+        "source-1a900adabba853268ac89b75",
+        "source-128357e2fa2e3bd26dc85be1"
+      ],
+      "text": "Les premiers jours sont les plus dangereux. D'après l'OMS, dans des données mondiales portant sur 2022, 75 % des décès néonatals surviennent pendant la première semaine, et environ un million de nouveau-nés meurent dans leurs 24 premières heures.\n\nL'OMS cite quatre grandes causes de décès du nouveau-né : la naissance prématurée, c'est-à-dire trop précoce ; les complications de l'accouchement, comme le manque d'oxygène (asphyxie) ou les traumatismes ; les infections ; et les anomalies congénitales, présentes à la naissance. Une autre fiche de l'OMS, qui contient des données de 2024, regroupe autrement les causes les plus fréquentes : prématurité, complications de l'accouchement, infections respiratoires basses telles que la pneumonie, et sepsis, une réaction grave de l'organisme à une infection. Ensemble, ces dernières représentent près de 8 décès néonatals sur 10.\n\nÀ ces causes médicales s'ajoutent des conditions qui augmentent le risque. Pour l'ensemble des moins de cinq ans, l'OMS mentionne la pauvreté du ménage, la vie en milieu rural, la faible instruction de la mère, son jeune âge et des naissances rapprochées. Ce sont des associations observées dans des populations : elles ne permettent pas d'expliquer un décès particulier. Les causes décrites ici sont celles du premier mois et ne peuvent pas être étendues telles quelles aux décès survenus entre un mois et un an."
+    },
+    {
+      "heading": "De fortes inégalités dans le monde",
+      "refs": [
+        "source-1a900adabba853268ac89b75",
+        "source-128357e2fa2e3bd26dc85be1"
+      ],
+      "text": "L'écart entre pays apparaît nettement dans les décès du premier mois. En 2022, selon l'OMS, l'Afrique subsaharienne avait le taux de mortalité néonatale le plus élevé, avec 27 décès pour 1 000 naissances vivantes, devant l'Asie centrale et méridionale, à 21. Entre pays, les valeurs allaient de 0,7 à 39,4 pour 1 000. Un enfant né dans le pays le plus touché avait environ 60 fois plus de risque de mourir avant son 28e jour qu'un enfant né dans le pays le moins touché.\n\nLes progrès sont pourtant importants. Le nombre mondial de décès néonatals est passé de 5,0 millions en 1990 à 2,3 millions en 2022. Cette baisse a été plus lente que celle des décès survenus entre la fin du premier mois et cinq ans. Le premier mois pèse donc davantage dans l'ensemble : il réunissait 47 % des décès avant cinq ans en 2022.\n\nL'OMS observe aussi un ralentissement. Entre 2015 et 2024, la mortalité des moins de cinq ans a reculé chaque année plus de deux fois moins vite qu'entre 2000 et 2015. Les pays fragiles ou touchés par un conflit et les pays à faible revenu sont particulièrement exposés, en raison notamment de systèmes de santé faibles et d'un accès limité aux services essentiels.\n\nCes chiffres mondiaux concernent le premier mois ou les cinq premières années de vie : ils ne donnent pas le taux mondial de mortalité avant un an."
+    },
+    {
+      "heading": "Les moyens de réduire ces décès",
+      "refs": [
+        "source-128357e2fa2e3bd26dc85be1",
+        "source-1a900adabba853268ac89b75"
+      ],
+      "text": "L'OMS attribue la baisse mondiale de la mortalité des moins de cinq ans depuis 1990 à plusieurs progrès : une vaccination plus étendue, une meilleure nutrition, une prise en charge améliorée des maladies de l'enfance et la présence plus fréquente de personnel qualifié à la naissance.\n\nPour le nouveau-né, elle met l'accent sur une chaîne de soins de qualité, pendant la grossesse, pendant l'accouchement puis après la naissance. Deux interventions lui paraissent à la fois très efficaces et coûteuses : les soins aux nouveau-nés petits ou malades et les soins obstétricaux d'urgence. Elles réduisent aussi les décès maternels et les naissances d'enfants mort-nés.\n\nL'organisation du suivi compte également. Selon l'OMS, là où les programmes de sages-femmes fonctionnent bien, un suivi assuré par une même sage-femme ou une même équipe, de la grossesse à la période qui suit la naissance, peut réduire les naissances prématurées de 24 % au maximum. Ce résultat ne vaut pas d'office pour des pays où ces programmes sont fragiles.\n\nAccoucher dans un établissement de santé ne suffit pas. Près de 80 % des naissances dans le monde y ont lieu, d'après la même organisation, mais des nouveau-nés meurent encore à domicile après une sortie précoce, faute d'accès aux soins ou parce que ceux-ci ont été demandés trop tard."
+    },
+    {
+      "heading": "Une longue histoire européenne",
+      "refs": [
+        "source-b1ab9c0372c31d8a62511af6"
+      ],
+      "text": "Les données du XVIIIe siècle sont rares. Le chapitre des Presses universitaires du Midi consacré à l'Europe occidentale rappelle qu'avant le XIXe siècle, seuls cinq pays nordiques disposaient de séries annuelles de décès.\n\nLes valeurs réunies par ce chapitre montrent une mortalité considérable et très inégale. L'Angleterre se situait entre 170 et 200 ‰. En France, le Sud-Ouest était à 191 ‰, contre 246 ‰ dans le Nord-Ouest et 249 ‰ dans le Nord-Est. En Bavière, encore en 1840, 3 enfants sur 10 mouraient avant un an.\n\nLe recul n'a été ni simultané ni régulier. La Suède a commencé une baisse continue dans les années 1750. La Norvège, l'Angleterre et la France sont aussi entrées dans ce mouvement dès le XVIIIe siècle, la France en partant de taux élevés.\n\nL'alimentation du nourrisson explique une partie des écarts, selon le même chapitre, qui rapporte deux exemples de l'historien Arthur Imhof. À Gabelbach, village bavarois où les bébés recevaient des bouillies et des soupes mais pas de lait, la mortalité atteignait 339 ‰. À Hesel, dans le Hanovre, où les mères allaitaient, elle était de 130 ‰. Deux villages illustrent un lien, mais ne suffisent pas à mesurer l'effet propre de l'allaitement.\n\nLes raisons du recul à la fin du XVIIIe siècle restent débattues dans ce chapitre. Il évoque la baisse de la fécondité, un allaitement peut-être prolongé et de meilleures récoltes, idée rapprochée des travaux de Mac Keown et de Patrick Galloway. Il ne traite pas de la forte baisse ultérieure."
+    },
+    {
+      "heading": "La hausse observée en France",
+      "refs": [
+        "source-a564772eeb4501153c9fd061"
+      ],
+      "text": "La baisse n'est pas acquise une fois pour toutes. Selon l'Inserm, l'institut français de recherche médicale, une étude de 2022 a révélé une augmentation significative de la mortalité infantile en France depuis 2012. Elle désignait la mortalité néonatale comme la principale composante de cette hausse, sans pouvoir dire quels territoires étaient les plus touchés.\n\nUne étude ultérieure de l'Inserm et de ses partenaires, parue dans BMJ Medicine, a comparé les périodes 2001-2008 et 2015-2020 en France hexagonale. Elle classe les communes selon un indice de défavorisation sociale, qui combine le chômage, le revenu médian, la part de locataires, celle de familles monoparentales et celle d'immigrés.\n\nEn 2015-2020, la mortalité néonatale atteignait 3,34 pour 1 000 naissances vivantes chez les 20 % d'enfants dont la mère vivait dans les communes les plus défavorisées, contre 1,95 chez les 20 % des communes les moins défavorisées. Entre les deux périodes, la hausse se concentrait dans les groupes les plus défavorisés, tandis que le taux restait stable ailleurs. Les auteurs estiment qu'environ un quart des décès néonatals de 2015-2020, soit 2 496, auraient pu être évités si toute la population avait eu le risque du groupe le plus favorisé.\n\nL'indice décrit la commune et non la situation de chaque famille. L'étude établit donc un lien, pas une cause. Un accès plus difficile aux soins, des services de soins aux nouveau-nés très occupés et le manque de personnel sont des hypothèses avancées par les chercheurs. Ces résultats renseignent sur le premier mois de vie et sur le sens de l'évolution, sans fournir le taux national de mortalité infantile de chaque année."
+    }
+  ],
+  "slug": "article-c06d3048e2952adb6b477581",
+  "sources": [
+    {
+      "edition": "web-b27a27b5de3d72b7 · 2026-12-28 · 33787a6b0a48786307af83f04fe4b546f393a28aa18324f844f94e8b57bff6c6",
+      "id": "source-1a900adabba853268ac89b75",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/newborn-mortality",
+      "policy": {
+        "attribution": "Newborn mortality · web-b27a27b5de3d72b7 · 2026-12-28 · 33787a6b0a48786307af83f04fe4b546f393a28aa18324f844f94e8b57bff6c6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Newborn mortality · web-b27a27b5de3d72b7 · 2026-12-28 · 33787a6b0a48786307af83f04fe4b546f393a28aa18324f844f94e8b57bff6c6",
+      "url": ""
+    },
+    {
+      "edition": "web-6e12a0626cacafcf · 2026-12-28 · d9c0bd4045925133713253d4ce0b48c03c003bcab8fa3050d6fc04fec4991ab8",
+      "id": "source-b1ab9c0372c31d8a62511af6",
+      "locator": "https://books.openedition.org/pumi/23672",
+      "policy": {
+        "attribution": "La petite enfance - La mortalité infantile en Europe occidentale au xviiie siècle - Presses universitaires du Midi · web-6e12a0626cacafcf · 2026-12-28 · d9c0bd4045925133713253d4ce0b48c03c003bcab8fa3050d6fc04fec4991ab8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La petite enfance - La mortalité infantile en Europe occidentale au xviiie siècle - Presses universitaires du Midi · web-6e12a0626cacafcf · 2026-12-28 · d9c0bd4045925133713253d4ce0b48c03c003bcab8fa3050d6fc04fec4991ab8",
+      "url": ""
+    },
+    {
+      "edition": "web-c7aef9090f824943 · 2026-12-28 · 66ca5d4e1db0c53038e1ad877869604ff73408376c095d0973a31bea2b0be154",
+      "id": "source-a564772eeb4501153c9fd061",
+      "locator": "https://presse.inserm.fr/en/les-inegalites-economiques-pourraient-contribuer-a-la-hausse-recente-de-la-mortalite-neonatale-en-france/70999/",
+      "policy": {
+        "attribution": "Economic inequalities could contribute to France’s recent rise in neonatal mortality - Inserm Newsroom · web-c7aef9090f824943 · 2026-12-28 · 66ca5d4e1db0c53038e1ad877869604ff73408376c095d0973a31bea2b0be154",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Economic inequalities could contribute to France’s recent rise in neonatal mortality - Inserm Newsroom · web-c7aef9090f824943 · 2026-12-28 · 66ca5d4e1db0c53038e1ad877869604ff73408376c095d0973a31bea2b0be154",
+      "url": ""
+    },
+    {
+      "edition": "web-c8b4e3298c3931f1 · 2026-12-28 · 4a761370fb3acb86bb47460844100e909323a06755ef51b0349fd691c633ab2b",
+      "id": "source-128357e2fa2e3bd26dc85be1",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/child-mortality-under-5-years",
+      "policy": {
+        "attribution": "Child mortality (under 5 years) · web-c8b4e3298c3931f1 · 2026-12-28 · 4a761370fb3acb86bb47460844100e909323a06755ef51b0349fd691c633ab2b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Child mortality (under 5 years) · web-c8b4e3298c3931f1 · 2026-12-28 · 4a761370fb3acb86bb47460844100e909323a06755ef51b0349fd691c633ab2b",
+      "url": ""
+    }
+  ],
+  "title": "Mortalité infantile",
+  "type": "Article"
+}

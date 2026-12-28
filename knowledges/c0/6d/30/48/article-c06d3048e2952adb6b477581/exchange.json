@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Indicateur démographique et de santé publique mesurant les décès d'enfants de moins d'un an, rapportés à mille naissances vivantes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/indicateurs",
+  "alias": "mortalite-infantile",
+  "filename": "article-c06d3048e2952adb6b477581.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "818c49c4a1bfd348e2e9afc6bf05fc5d20279a4ee02f07a6d6becca0e3759a03",
+    "layout.json": "e751d1bcc263048bcad5f8fbd9981eed679949cf83ad303a2b6362f2eac2ab48",
+    "links.json": "331572476d3e8fd1c26acd7cab07e7bd1fca681418e69a6b80f8b6e99ca1e681",
+    "record.json": "38a1a08bc174f5c984204ff3f292f51a6200618a4ddcaecbae6cbf3a3ed9699a"
+  }
+}
