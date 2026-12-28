@@ -1,6 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "059698296a2fa1a64b3ae800ed27485bb782ec9973178a2f5600198a31c87e6f": [
+      [
+        299,
+        305,
+        "article-d0d77bdbdcc2cc77352c1435"
+      ],
+      [
+        477,
+        485,
+        "article-816cf674d9dfb153c6310f34"
+      ]
+    ],
+    "d39d53156c90a821af35fc52579b2280b83cd764f8786208b87100a14613c05e": [
+      [
+        999,
+        1010,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "44299c3903341aaf9e19bfc4e3924a7f27f84b5a397a9c3572d24b8e1dba03b3": [
+      [
+        751,
+        758,
+        "article-d321e9d23d6cba642cc77aba"
+      ]
+    ]
+  },
+  "refused": {
+    "059698296a2fa1a64b3ae800ed27485bb782ec9973178a2f5600198a31c87e6f": [
+      [
+        136,
+        147,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "7040e67f67e714d687e616f4e0d09144cc3629f5a0bf176305998947cc7ada51": [
+      [
+        511,
+        517,
+        "article-d0d77bdbdcc2cc77352c1435"
+      ]
+    ]
+  },
   "names": {
     "title": "Forêt méditerranéenne",
     "proper": false,
