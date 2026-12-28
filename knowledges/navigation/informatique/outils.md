@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Composer (gestionnaire de dépendances)](../../04/ba/e9/97/article-04bae99760c3de98dd4d79ad/README.md)
 - [Docker](../../c0/17/19/64/article-c017196467a7d3c37d207199/README.md)
 - [Git](../../48/74/d7/8a/article-4874d78a17703ea64739eda7/README.md)
 - [GitHub](../../87/ec/f9/7e/article-87ecf97e3ea8c39fad14ff2b/README.md)

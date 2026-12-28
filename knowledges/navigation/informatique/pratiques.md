@@ -8,4 +8,5 @@
 - [Gestion de versions](../../b6/55/22/fd/article-b65522fd7146a714b27bf028/README.md)
 - [Intégration continue](../../ad/e8/c5/97/article-ade8c597375e52927268cf2d/README.md)
 - [Refactorisation](../../bd/a1/7b/90/article-bda17b90c818e30e187f067d/README.md)
+- [Test d’intégration](../../3a/e6/fd/e4/article-3ae6fde48a76e31ba2350d3d/README.md)
 - [Test unitaire](../../f2/a9/8d/54/article-f2a98d54029a4703f9288bf6/README.md)

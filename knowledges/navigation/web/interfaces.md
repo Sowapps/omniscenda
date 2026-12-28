@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Atom (format)](../../4b/ec/71/93/article-4bec71936933031bb075fe94/README.md)
 - [Flux RSS](../../72/4b/99/5e/article-724b995e24b24fab37234bfe/README.md)
 - [GraphQL](../../02/a1/36/2a/article-02a1362a0026d99607f7cb07/README.md)
 - [Interface de programmation](../../06/80/bd/72/article-0680bd7226500bf10be4fd9b/README.md)
