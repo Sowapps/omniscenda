@@ -1,0 +1,197 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-648c8a743a5cc7606a082b99",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "macOS est le système d'exploitation des ordinateurs Mac d'Apple, c'est-à-dire le logiciel de base qui gère la machine et fait fonctionner les applications. Ce système propriétaire de la famille Unix est issu des techniques de la société NeXT, rachetée par Apple. Sa première version de bureau destinée au grand public, Mac OS X 10.0, est sortie en mars 2001. Il s'est ensuite appelé OS X, puis macOS à partir de 2016. Il a fonctionné successivement sur trois familles de processeurs : PowerPC, Intel, puis les puces conçues par Apple. Selon l'encyclopédie Wikipédia, il était en avril 2026 le deuxième système le plus utilisé sur les ordinateurs de bureau et portables, derrière Windows de Microsoft. La version 27, nommée Golden Gate, est sortie le 14 septembre 2026.",
+  "leadRefs": [
+    "source-f668288743ee8110e07be7d2",
+    "source-2c8d24b81230f1a0a31e345e",
+    "source-b7de021629482161e0d2af64"
+  ],
+  "policy": {
+    "attribution": "macOS",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De NeXT au Macintosh",
+      "refs": [
+        "source-f668288743ee8110e07be7d2",
+        "source-2c8d24b81230f1a0a31e345e",
+        "source-4e37ba8dbfbd2ffe7fb2772a"
+      ],
+      "text": "L'histoire du système commence hors d'Apple. Steve Jobs quitte l'entreprise en 1985 et fonde NeXT, qui lance en 1989 le système NeXTSTEP. Celui-ci associe un noyau dérivé de Mach, conçu à l'université Carnegie Mellon, des éléments des systèmes Unix de la lignée BSD et une interface graphique.\n\nSelon l'article de Wikipédia consacré aux versions de macOS, Apple acquiert NeXT le 4 février 1997 pour 427 millions de dollars. OPENSTEP, issu de ces travaux, sert alors de base au futur Mac OS X. Il en reste des traces visibles pour les programmeurs : dans Cocoa, un environnement de développement de macOS, les noms de classes, c'est-à-dire de modèles d'objets logiciels, commencent par « NS ».\n\nUne version pour serveurs, Mac OS X Server 1.0, paraît dès 1999, sans la nouvelle interface graphique Aqua. Le système de bureau est présenté par Steve Jobs au salon Macworld Expo en janvier 2000. Il n'arrive en magasin qu'environ 15 mois plus tard, sur un CD vendu 129 dollars. Un article rétrospectif publié en 2021 par le site MacStories relève qu'il est alors accompagné de trois applications d'Apple et d'environ 350 applications d'autres éditeurs, tandis que plus de 20 000 autres sont annoncées."
+    },
+    {
+      "heading": "Un noyau hérité d'Unix",
+      "refs": [
+        "source-ea08b59506a4cb6de629ce36",
+        "source-01879076cb2acaa67ca41213"
+      ],
+      "text": "Le noyau est la partie centrale du système, celle qui répartit le temps de calcul et la mémoire entre les programmes. La documentation archivée d'Apple, rédigée à l'époque où le système s'appelait OS X, y distingue trois composants de base. Mach s'occupe notamment de la mémoire et de la communication entre processus, les programmes en cours d'exécution. La couche BSD, fondée surtout sur FreeBSD, un système Unix libre, s'y superpose et offre des services aux logiciels. Le troisième est l'I/O Kit, dont le nom renvoie aux entrées et sorties de l'ordinateur.\n\nCette documentation explique la rupture avec Mac OS 9. Dans l'ancien système, les applications devaient coopérer pour partager le processeur, et une seule application peu coopérative pouvait ralentir toutes les autres. Elles se partageaient aussi la mémoire. Avec OS X, le noyau impose lui-même le partage du temps : c'est le multitâche préemptif. Il attribue en outre à chaque processus son propre espace de mémoire, ce qui empêche une application de modifier par accident celle d'une autre.\n\nLe noyau et d'autres éléments centraux forment un ensemble appelé Darwin, dont Apple publie le code source. Cette ouverture ne s'étend pas à tout le système : les couches graphiques et applicatives propres à Apple, comme Quartz et Cocoa, n'en font pas partie.\n\nLa parenté avec Unix a aussi un aspect officiel. The Open Group, qui détient la marque UNIX, inscrit macOS 26.0 Tahoe dans son registre des produits enregistrés selon la norme UNIX 03. Cette fiche porte seulement sur cette version, installée sur des Mac à puce Apple."
+    },
+    {
+      "heading": "L'interface graphique et ses refontes",
+      "refs": [
+        "source-f668288743ee8110e07be7d2",
+        "source-4e37ba8dbfbd2ffe7fb2772a",
+        "source-2c8d24b81230f1a0a31e345e"
+      ],
+      "text": "À son lancement, Mac OS X se distingue par Aqua, une interface faite de contours adoucis, de couleurs translucides et de fines rayures, qui rappelle les premiers iMac. Elle s'appuie sur Quartz, le système d'Apple chargé des images en deux dimensions. Le modèle d'image de Quartz est proche du format de document PDF. C'est pourquoi l'affichage et la création de fichiers PDF sont intégrés au système.\n\nAqua n'a pas fait l'unanimité. Bruce Tognazzini, fondateur du premier groupe d'Apple consacré à l'interface humaine, a estimé que la version 10.0 marquait un recul de la facilité d'emploi par rapport à l'interface d'origine du Mac.\n\nL'apparence a ensuite été remaniée plusieurs fois. En 2014, OS X Yosemite abandonne l'imitation d'objets réels au profit de formes plates et d'effets de flou translucide, dans l'esprit d'iOS 7, le système de l'iPhone. En 2020, macOS Big Sur modifie de nouveau l'interface et les icônes. En 2025, macOS Tahoe adopte Liquid Glass, un style visuel qu'Apple applique à l'ensemble de ses systèmes."
+    },
+    {
+      "heading": "Les changements de processeurs",
+      "refs": [
+        "source-f668288743ee8110e07be7d2",
+        "source-164ddb07c0d37cf0ccd203b6",
+        "source-2c8d24b81230f1a0a31e345e",
+        "source-b7de021629482161e0d2af64"
+      ],
+      "text": "Un logiciel compilé pour une famille de processeurs ne fonctionne pas directement sur une autre. Chaque changement de puces a donc obligé Apple à adapter le système et à ménager une transition pour les applications existantes.\n\nLes premières versions fonctionnaient uniquement sur des Mac à processeur PowerPC. Apple annonce en 2005 le passage aux puces Intel, et les premiers Mac ainsi équipés sont livrés au début de 2006 avec la version 10.4.4. Un outil de traduction, Rosetta, permet d'y utiliser une grande partie des programmes écrits pour PowerPC, mais pas les instructions propres au processeur G5. La version 10.6, sortie en août 2009, ne s'installe plus que sur les Mac Intel. Rosetta est abandonné en juillet 2011.\n\nLe deuxième passage, vers les puces conçues par Apple et fondées sur l'architecture ARM, est annoncé en juin 2020. Les premiers modèles sont livrés en novembre de la même année avec macOS 11. Un nouveau traducteur, Rosetta 2, y fait fonctionner les applications Intel de 64 bits. L'inverse n'est pas possible : un Mac Intel ne peut pas exécuter une application conçue pour ARM.\n\nmacOS Tahoe, sorti en 2025, est la dernière version compatible avec des Mac Intel. Golden Gate, qui lui succède en 2026, exige une puce Apple. Les applications Intel peuvent encore y fonctionner grâce à Rosetta 2, mais c'est la dernière version qui offre ce traducteur avec toutes ses fonctions."
+    },
+    {
+      "heading": "Noms, numéros et mode de diffusion",
+      "refs": [
+        "source-2c8d24b81230f1a0a31e345e",
+        "source-164ddb07c0d37cf0ccd203b6",
+        "source-f668288743ee8110e07be7d2"
+      ],
+      "text": "Le nom raccourci OS X apparaît parfois avec la version Lion, puis devient la seule appellation officielle avec Mountain Lion, en 2012. Le nom macOS est adopté avec la version Sierra. À partir de Mavericks, en 2013, les versions portent des noms de lieux de Californie.\n\nLa numérotation a longtemps gardé le même premier nombre, 10. Big Sur passe à 11 en 2020, et chaque version majeure suivante augmente ce nombre. Le saut de macOS 15, sorti en 2024, à macOS 26, sorti en 2025, ne signifie pas que des versions ont été sautées : Apple a choisi de désigner tous ses systèmes par l'année qui suit leur sortie.\n\nLa distribution a changé elle aussi. Snow Leopard (version 10.6), en 2009, est la dernière version proposée sur disque optique. Une de ses mises à jour ajoute le Mac App Store, boutique en ligne d'applications qui sert ensuite à installer des versions du système. Les prix baissent progressivement à partir de Snow Leopard. Mavericks devient ensuite gratuit pour tous les utilisateurs d'un ordinateur compatible équipé de Snow Leopard ou d'une version plus récente. Apple inaugure ainsi une politique de mises à niveau gratuites de son système.\n\nLa gratuité ne rend pas l'usage libre. Installer macOS sur un ordinateur d'une autre marque enfreint le contrat de licence d'Apple. Des passionnés l'ont pourtant fait sur des machines surnommées « Hackintosh ». Apple a généralement laissé faire ceux qui n'en tiraient pas de profit, mais a poursuivi en justice en 2008 l'entreprise Psystar, qui cherchait à en faire commerce."
+    },
+    {
+      "heading": "Fonctions et liens avec l'iPhone",
+      "refs": [
+        "source-2c8d24b81230f1a0a31e345e",
+        "source-f668288743ee8110e07be7d2",
+        "source-b7de021629482161e0d2af64"
+      ],
+      "text": "Au fil des versions, Apple a enrichi le système de fonctions d'usage courant. Leopard, en 2007, introduit par exemple Time Machine, qui réalise des sauvegardes. La même version étend la prise en charge des applications de 64 bits à celles qui possèdent une interface graphique.\n\nLe système du Mac a aussi servi de point de départ à d'autres produits. iOS, pour l'iPhone, iPadOS, pour l'iPad, et watchOS, pour la montre d'Apple, en sont dérivés. L'influence s'est ensuite exercée dans l'autre sens. En 2012, Mountain Lion reprend de l'iPhone les rappels, les notes et le centre de notifications, qui rassemble les alertes des applications. L'assistant vocal Siri, apparu sur iOS, arrive sur Mac avec la version 10.12.\n\nLes appareils ont également appris à travailler ensemble. Depuis Yosemite, en 2014, les fonctions Continuité et Handoff permettent de répondre à un appel téléphonique depuis le Mac ou de modifier un même document sur le Mac et sur l'iPad.\n\nLes fonctions les plus récentes ne sont pas offertes à tous. Golden Gate propose Apple Intelligence, l'ensemble de fonctions d'intelligence artificielle d'Apple, sur tous les Mac compatibles. Son modèle avancé pour Siri exige toutefois une puce M3 ou plus récente et au moins 12 Go de mémoire vive."
+    },
+    {
+      "heading": "Sécurité et logiciels malveillants",
+      "refs": [
+        "source-f668288743ee8110e07be7d2"
+      ],
+      "text": "Dans ses premières années, Mac OS X a été presque épargné par les logiciels malveillants et espions qui touchaient les utilisateurs de Windows. Cette quasi-absence ne prouvait pas que le système était invulnérable. Dès 2006, des vers informatiques, programmes capables de se propager, et des failles potentielles ont conduit des analystes et des éditeurs d'antivirus à lancer des avertissements.\n\nLes attaques se sont multipliées au début de 2011, avec des programmes comme Mac Defender. L'installateur demandait d'abord le mot de passe d'administration, mais des variantes ultérieures s'en passaient. Selon une estimation rapportée par Wikipédia, environ 100 000 utilisateurs ont été touchés. Le service d'assistance d'Apple avait d'abord reçu la consigne de ne pas aider à supprimer le programme. L'entreprise a ensuite publié un document d'aide et annoncé une mise à jour corrective.\n\nLa protection repose en partie sur XProtect, présent depuis Snow Leopard. Cet outil s'appuie sur des signatures, c'est-à-dire des empreintes de logiciels malveillants déjà connus, qu'Apple actualise. Apple publie aussi régulièrement des correctifs de sécurité. Les Mac à puce Apple disposent en outre de protections supplémentaires intégrées au matériel."
+    }
+  ],
+  "slug": "article-648c8a743a5cc7606a082b99",
+  "sources": [
+    {
+      "edition": "web-16969b78654e3a30 · 2026-12-28 · 21e359a2f6d5cf54f11cedb1509a691997e2b4b922032c67107ef716894c95a7",
+      "id": "source-f668288743ee8110e07be7d2",
+      "locator": "https://en.wikipedia.org/wiki/OSX",
+      "policy": {
+        "attribution": "macOS - Wikipedia · web-16969b78654e3a30 · 2026-12-28 · 21e359a2f6d5cf54f11cedb1509a691997e2b4b922032c67107ef716894c95a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "macOS - Wikipedia · web-16969b78654e3a30 · 2026-12-28 · 21e359a2f6d5cf54f11cedb1509a691997e2b4b922032c67107ef716894c95a7",
+      "url": ""
+    },
+    {
+      "edition": "web-9350a85f51bb291e · 2026-12-28 · 6f389147e31493b6af997d2edad61cee48136b24e3faf4f132085225ba961876",
+      "id": "source-2c8d24b81230f1a0a31e345e",
+      "locator": "https://en.wikipedia.org/wiki/MacOS_version_history",
+      "policy": {
+        "attribution": "macOS version history - Wikipedia · web-9350a85f51bb291e · 2026-12-28 · 6f389147e31493b6af997d2edad61cee48136b24e3faf4f132085225ba961876",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "macOS version history - Wikipedia · web-9350a85f51bb291e · 2026-12-28 · 6f389147e31493b6af997d2edad61cee48136b24e3faf4f132085225ba961876",
+      "url": ""
+    },
+    {
+      "edition": "web-9d2ee60a2eede0ec · 2026-12-28 · 1f8a36df06893f653665d767f0dc6eaf4cc3deefc1fa12ce78934ca1134c9449",
+      "id": "source-b7de021629482161e0d2af64",
+      "locator": "https://en.wikipedia.org/wiki/MacOS_Golden_Gate",
+      "policy": {
+        "attribution": "macOS Golden Gate - Wikipedia · web-9d2ee60a2eede0ec · 2026-12-28 · 1f8a36df06893f653665d767f0dc6eaf4cc3deefc1fa12ce78934ca1134c9449",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "macOS Golden Gate - Wikipedia · web-9d2ee60a2eede0ec · 2026-12-28 · 1f8a36df06893f653665d767f0dc6eaf4cc3deefc1fa12ce78934ca1134c9449",
+      "url": ""
+    },
+    {
+      "edition": "web-68b60ef776f4aa4a · 2026-12-28 · c8e6a1496958367fc244f8aa14729f1102b730eec2b637776d6e72494e67f6a3",
+      "id": "source-4e37ba8dbfbd2ffe7fb2772a",
+      "locator": "https://www.macstories.net/stories/20-years-ago-mac-os-x-set-the-stage-for-todays-apple/",
+      "policy": {
+        "attribution": "20 Years Ago, Mac OS X Set the Stage for Today's Apple - MacStories · web-68b60ef776f4aa4a · 2026-12-28 · c8e6a1496958367fc244f8aa14729f1102b730eec2b637776d6e72494e67f6a3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "20 Years Ago, Mac OS X Set the Stage for Today's Apple - MacStories · web-68b60ef776f4aa4a · 2026-12-28 · c8e6a1496958367fc244f8aa14729f1102b730eec2b637776d6e72494e67f6a3",
+      "url": ""
+    },
+    {
+      "edition": "web-310dc300830a0115 · 2026-12-28 · 1e198548a9f8512bfe01729917f5ddb06e9e77ecb8dc60c979dceeb595e0db06",
+      "id": "source-ea08b59506a4cb6de629ce36",
+      "locator": "https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Architecture/Architecture.html",
+      "policy": {
+        "attribution": "Kernel Architecture Overview · web-310dc300830a0115 · 2026-12-28 · 1e198548a9f8512bfe01729917f5ddb06e9e77ecb8dc60c979dceeb595e0db06",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Kernel Architecture Overview · web-310dc300830a0115 · 2026-12-28 · 1e198548a9f8512bfe01729917f5ddb06e9e77ecb8dc60c979dceeb595e0db06",
+      "url": ""
+    },
+    {
+      "edition": "web-08048a05617443ef · 2026-12-28 · fcdb4004dd3e248ff37bc5205082f8c5a2f6924bf4b31c1161f896b67e774007",
+      "id": "source-01879076cb2acaa67ca41213",
+      "locator": "https://www.opengroup.org/openbrand/register/brand3725.htm",
+      "policy": {
+        "attribution": "Open Brand · web-08048a05617443ef · 2026-12-28 · fcdb4004dd3e248ff37bc5205082f8c5a2f6924bf4b31c1161f896b67e774007",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Open Brand · web-08048a05617443ef · 2026-12-28 · fcdb4004dd3e248ff37bc5205082f8c5a2f6924bf4b31c1161f896b67e774007",
+      "url": ""
+    },
+    {
+      "edition": "web-c64c085c6380427f · 2026-12-28 · 7437ec697eed44fb7f030d3d9bc97137d454b68d53bad5a8f4d076d13b94f8e6",
+      "id": "source-164ddb07c0d37cf0ccd203b6",
+      "locator": "https://eclecticlight.co/2025/05/17/a-brief-history-of-architecture-transitions/",
+      "policy": {
+        "attribution": "A brief history of architecture transitions – The Eclectic Light Company · web-c64c085c6380427f · 2026-12-28 · 7437ec697eed44fb7f030d3d9bc97137d454b68d53bad5a8f4d076d13b94f8e6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A brief history of architecture transitions – The Eclectic Light Company · web-c64c085c6380427f · 2026-12-28 · 7437ec697eed44fb7f030d3d9bc97137d454b68d53bad5a8f4d076d13b94f8e6",
+      "url": ""
+    }
+  ],
+  "title": "macOS",
+  "type": "Article"
+}
