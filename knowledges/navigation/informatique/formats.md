@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Atom (format)](../../4b/ec/71/93/article-4bec71936933031bb075fe94/README.md)
 - [CSV](../../30/b0/27/1d/article-30b0271d384b11bb6a9335bf/README.md)
 - [JPEG](../../b1/36/64/b5/article-b13664b51f14622a08212faf/README.md)
 - [JSON](../../ee/d6/d8/29/article-eed6d82935c6a9afe5e593e9/README.md)

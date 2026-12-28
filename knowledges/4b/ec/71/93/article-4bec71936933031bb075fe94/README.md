@@ -1,6 +1,6 @@
 # Atom (format)
 
-[Catalogue](../../../../../README.md) · [Web](../../../../../navigation/web/README.md) · [Interfaces](../../../../../navigation/web/interfaces.md)
+[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Formats](../../../../../navigation/informatique/formats.md)
 
 Atom est un format de document informatique fondé sur [XML](../../../../../1d/45/73/00/article-1d457300c940afb3bdbdc407/README.md), un langage de balisage qui structure des données au moyen de balises. Il sert à la syndication de contenus du [Web](../../../../../ff/ba/b4/fd/article-ffbab4fdc5c21d34b15fc5a1/README.md) : un site, par exemple un blog ou un service d'actualités, publie un fichier appelé flux, que d'autres logiciels peuvent lire pour en reprendre ou en signaler les contenus. Né en 2003 d'une discussion ouverte entre développeurs, Atom devait offrir une solution de rechange aux différentes versions de [RSS](../../../../../72/4b/99/5e/article-724b995e24b24fab37234bfe/README.md), la famille de formats alors en usage. Il est devenu en décembre 2005 une norme de l'[IETF](../../../../../df/b1/ac/31/article-dfb1ac3143ac5953bd62cadf/README.md), organisme international de normalisation d'[Internet](../../../../../5d/e5/70/dd/article-5de570dd7ee9a22e97a244f3/README.md), sous le nom de RFC 4287. Les deux formats coexistent depuis. Dans les relevés cités ici, Atom est nettement moins répandu que RSS. 〔1, 2, 3, 4〕
 
@@ -40,3 +40,4 @@ Atom n'a pas remplacé RSS. Dès 2006, Tim Bray prévoyait que de nombreux flux 
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)
