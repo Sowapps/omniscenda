@@ -1,9 +1,39 @@
 {
-  "texts": {},
+  "texts": {
+    "659a45c116984c52a5cdb5f439850d886c9a7d34c4deac8868752094872928e3": [
+      [
+        39,
+        75,
+        "article-ecd59cc71faaf85b577adf51"
+      ]
+    ],
+    "b9bc481323af3326b2498948892fd0e1d6dfd4d1e89720c334969476ee63b084": [
+      [
+        4,
+        15,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "f70d623667597c6a36c4c7bb31c90c2389fe2400af1f4af7cb5a1d18fa646499": [
+      [
+        663,
+        682,
+        "article-8285a85c391e622b94cdb8dc"
+      ],
+      [
+        1087,
+        1096,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Arbre de décision",
+    "proper": false,
     "forms": [
+      "Arbre de décision",
+      "Arbres de décision",
       "arbre de décision binaire de classification et de régression"
     ]
   }
