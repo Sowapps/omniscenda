@@ -3,8 +3,12 @@
   "refused": {},
   "names": {
     "title": "Plan de site XML",
+    "proper": false,
     "forms": [
+      "Plan de site XML",
+      "plans de site XML",
       "sitemap XML",
+      "sitemaps XML",
       "fichier sitemap XML",
       "sitemap.xml",
       "XML sitemap"
