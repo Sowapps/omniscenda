@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "L'olivier européen (Olea europaea) est une espèce d'arbre fruitier méditerranéen de la famille des Oléacées, étudiée en botanique et cultivée pour ses olives.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/plantes",
+  "alias": "olivier-europeen",
+  "filename": "article-d321e9d23d6cba642cc77aba.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1565a519239c2ea9ccc04bdced74afc2c5c27d93fbb054be94543b1ecc52de4c",
+    "layout.json": "0b9219b8bcc2fd42356f2dae22980505a437942e8e5488019f4ad879971058cf",
+    "links.json": "3726315b650a527c670b6f1666a1d755011187fb6a13241f02da9924ae6dbd16",
+    "record.json": "a08e0fab02988883985edd04ff816f55aa906a8dd82e59453d484bdae8fd7e60"
+  }
+}
