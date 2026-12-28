@@ -25,7 +25,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "2571f38d87449fe311e10a2659e1fde18d06ebc032c6e285ca3ebba4351c4d87": [
+      [
+        389,
+        396,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "41d855dcaa1527656bf67f2b150f4f79b2ce830c9303a26fdc92d788b3bb3fd0": [
+      [
+        369,
+        376,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Diagnostic médical",
     "proper": false,
