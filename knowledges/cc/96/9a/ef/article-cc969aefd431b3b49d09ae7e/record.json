@@ -1,0 +1,244 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-cc969aefd431b3b49d09ae7e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'aurochs (Bos primigenius) est une espèce disparue de grand bovin sauvage, qui vivait en Eurasie et en Afrique du Nord. Il est l'ancêtre des deux grands groupes de bovins domestiques actuels : les taurins, comme les vaches européennes, et les zébus, ou bovins à bosse. C'était l'un des plus grands herbivores d'Europe après la dernière période glaciaire. Les plus grands mâles de cette époque mesuraient environ 180 centimètres à l'épaule, et les deux sexes portaient de longues cornes recourbées. Chassé dès la Préhistoire et peint dans les grottes, l'aurochs a été domestiqué il y a environ 10 000 ans au Proche-Orient, puis dans la vallée de l'Indus. La forme sauvage a pourtant subsisté longtemps à côté du bétail. Sa dernière population bien documentée, réfugiée dans une forêt de Pologne, s'est éteinte en 1627.",
+  "leadRefs": [
+    "source-cae3c71defe4550b3664bd13",
+    "source-c6957ec79aa8a4d91542a693",
+    "source-863fa1cea9d64e6b8d18dbc8",
+    "source-9dbee9c19c038870584dfdc2"
+  ],
+  "policy": {
+    "attribution": "Aurochs",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Taille et apparence",
+      "refs": [
+        "source-863fa1cea9d64e6b8d18dbc8",
+        "source-cae3c71defe4550b3664bd13"
+      ],
+      "text": "La taille de l'aurochs variait selon les régions et les époques. Le site spécialisé Artensterben donne, pour l'Holocène, c'est-à-dire la période qui a suivi la dernière glaciation, des mâles de 155 à 180 centimètres à l'épaule au Danemark et dans le nord de l'Allemagne, et des femelles de 135 à 155 centimètres. En Pologne, les mâles auraient atteint 170 à 185 centimètres, contre 155 à 160 centimètres en Hongrie. Selon la même source, les individus de deux mètres ne sont connus qu'au Pléistocène, l'époque précédente, marquée par les glaciations.\n\nL'animal ne ressemblait pas simplement à une grosse vache. Ses pattes étaient longues et fines, si bien que sa hauteur à l'épaule égalait presque la longueur de son corps. Son crâne était plus grand et plus allongé que celui de la plupart des races domestiques. Le cou et les épaules étaient puissamment musclés, surtout chez le mâle, et le pis de la femelle restait peu visible.\n\nLes cornes pouvaient atteindre 80 centimètres de long. Elles partaient vers le haut et l'extérieur, se courbaient vers l'avant et l'intérieur, puis se relevaient. Cette courbure était plus marquée chez le mâle.\n\nLa couleur du pelage est moins bien établie que la forme du squelette, car elle se déduit en grande partie de représentations anciennes et de comparaisons avec des races actuelles. D'après la synthèse de Wikipédia, les veaux naissaient probablement brun châtain. Les jeunes mâles devenaient ensuite noirs, avec une raie claire le long du dos, tandis que les femelles gardaient une robe brun rougeâtre. Le museau était clair chez les deux sexes."
+    },
+    {
+      "heading": "Répartition et milieux de vie",
+      "refs": [
+        "source-9dbee9c19c038870584dfdc2",
+        "source-a464b00eb02b530486ebc85b",
+        "source-f10d8edb09cd441b6e023ef3",
+        "source-7136a008768fc680dc1f74e4",
+        "source-863fa1cea9d64e6b8d18dbc8"
+      ],
+      "text": "Entre la fin du Pléistocène et le début de l'Holocène, l'aurochs occupait un territoire immense, de l'Afrique du Nord aux côtes atlantique et pacifique de l'Eurasie. Les os ne sont pas les seuls témoins de sa présence. Une étude publiée en 2022 dans Scientific Reports a décrit de grandes empreintes de sabots sur deux sites côtiers du sud-ouest de l'Espagne, datés du Pléistocène supérieur. Ses auteurs les attribuent à des aurochs et y voient l'indice d'une fréquentation répétée du littoral.\n\nSon régime alimentaire se lit en partie dans ses os. Les proportions de certaines formes du carbone et de l'azote, appelées isotopes stables, y gardent la trace des plantes mangées et du milieu fréquenté. Une étude parue en 2015 dans PLoS ONE a appliqué cette méthode à des herbivores du début de l'Holocène, dans le nord de l'Europe. L'aurochs y apparaît surtout comme un mangeur d'herbe, avec un régime toutefois assez diversifié. L'élan consommait davantage de feuilles et de végétaux ligneux, et le bison d'Europe avait une alimentation intermédiaire. Ces différences ont probablement limité la concurrence entre les espèces.\n\nPour cette période, les mesures n'indiquent pas de vie en forêt dense dans le nord de l'Allemagne et la plus grande partie du Danemark, où le paysage était encore assez ouvert. Ce résultat ne vaut pas pour toute l'aire de l'espèce ni pour toute son histoire. Une étude de 2025 sur la péninsule Ibérique, parue dans eLife, rappelle d'ailleurs que des données danoises suggèrent un changement de milieu au fil du temps, signe d'une certaine capacité d'adaptation. Le fait que les derniers aurochs aient vécu en forêt ne prouve donc pas que la forêt était leur milieu d'origine."
+    },
+    {
+      "heading": "Vie sociale et reproduction",
+      "refs": [
+        "source-63fb97e09bb26c51c4fc328b",
+        "source-cae3c71defe4550b3664bd13"
+      ],
+      "text": "Aucun zoologiste moderne n'a pu observer l'aurochs. Son comportement est reconstitué à partir de témoignages historiques, en particulier sur les derniers troupeaux d'Europe, et de comparaisons avec des bovins domestiques retournés à l'état sauvage. Une étude publiée en 2025 dans Scientific Reports résume ainsi ces indices : les femelles formaient des groupes stables, alors que les mâles adultes se déplaçaient davantage et les rejoignaient par moments à la saison des amours. Ses auteurs ne supposent qu'avec prudence la même organisation chez les aurochs bien plus anciens du Proche-Orient.\n\nSelon la synthèse de Wikipédia, l'accouplement avait lieu en septembre et les naissances au printemps. Les mâles en rut se livraient des combats parfois mortels, d'après des témoignages venus de la forêt polonaise de Jaktorów. Les jeunes restaient avec leur mère jusqu'à ce qu'ils puissent suivre le troupeau. Ils étaient sans doute exposés aux loups et aux ours bruns, tandis qu'un adulte en bonne santé avait probablement peu à craindre de la plupart des prédateurs. Les descriptions historiques évoquent un animal rapide, peu craintif envers l'homme et très agressif lorsqu'il était provoqué."
+    },
+    {
+      "heading": "Chasse et représentations",
+      "refs": [
+        "source-63fb97e09bb26c51c4fc328b",
+        "source-cae3c71defe4550b3664bd13",
+        "source-863fa1cea9d64e6b8d18dbc8"
+      ],
+      "text": "L'aurochs a été un gibier bien avant l'apparition de l'élevage. Sur le site de Nesher Ramla, en Israël, une couche vieille d'environ 120 000 ans a livré de nombreux restes d'aurochs portant des marques de boucherie. L'étude de 2025 parue dans Scientific Reports y reconnaît au moins 13 individus. Un tibia contient encore un éclat de silex entouré d'os cicatrisé : l'animal avait donc survécu à une première blessure de chasse. Les auteurs concluent à plusieurs chasses distinctes, préparées et sélectives, et non à l'abattage massif d'un troupeau. Cette conclusion porte sur un seul site.\n\nL'animal a aussi marqué l'imaginaire. Il figure sur les parois des grottes Chauvet et Lascaux, en France, dont Wikipédia date les peintures de 36 000 et 21 000 ans respectivement. Des gravures paléolithiques le montrent également en Italie et dans la péninsule Ibérique. Une coupe découverte à Vaphio, en Grèce, porte une scène de capture où un taureau renverse un chasseur.\n\nJules César décrit l'aurochs dans ses Commentaires sur la guerre des Gaules. Les Romains en capturaient pour les spectacles de chasse des amphithéâtres et faisaient de ses cornes des cors de chasse, dans lesquels on soufflait. Au Moyen Âge, ces cornes servaient de coupes à boire. Quand l'animal est devenu rare, sa chasse a de plus en plus été un privilège de la noblesse. Une tête d'aurochs surmontée d'une étoile entre les cornes est restée l'emblème de la Moldavie."
+    },
+    {
+      "heading": "Domestication et métissages",
+      "refs": [
+        "source-9dbee9c19c038870584dfdc2",
+        "source-2431f9f88f722ded11ccf082",
+        "source-7136a008768fc680dc1f74e4"
+      ],
+      "text": "La domestication est le grand héritage de l'aurochs. Les taurins (Bos taurus) proviennent d'aurochs domestiqués il y a plus de 10 000 ans dans le Croissant fertile, une région du Proche-Orient. Environ 1 500 ans plus tard, une autre population d'aurochs, séparée de la première depuis très longtemps, a été domestiquée dans la vallée de l'Indus. Elle est à l'origine des zébus (Bos indicus).\n\nUne troisième domestication, en Afrique du Nord-Est, a été proposée pour expliquer les particularités des taurins africains. Une étude publiée en 2018 dans Evolutionary Applications a comparé les scénarios à partir de 3 196 animaux de 180 populations. Elle juge plus probable un modèle à deux domestications, suivi en Afrique de croisements entre le bétail venu du Proche-Orient et des aurochs locaux. Il s'agit d'une comparaison de modèles, qui ne clôt pas à elle seule le débat.\n\nEn Europe, le bétail est surtout d'origine proche-orientale, mais il s'est aussi mêlé aux aurochs du continent. En 2015, une équipe a publié dans Genome Biology le génome d'un aurochs britannique vieux d'environ 6 750 ans. Les races traditionnelles britanniques et irlandaises partagent avec lui plus de variants génétiques que les autres populations européennes. Les auteurs y voient l'indice de croisements locaux, peut-être voulus par les premiers éleveurs. L'un de leurs tests n'a toutefois pas détecté de mélange significatif.\n\nL'étude ibérique de 2025 parue dans eLife a suivi ces échanges sur huit millénaires. Les croisements étaient fréquents au Néolithique et au Chalcolithique, l'âge du cuivre, et unissaient surtout des aurochs mâles à des vaches domestiques. La part d'ascendance sauvage est ensuite restée assez constante depuis environ 4 000 ans. Les auteurs l'estiment à environ 20 % dans les races modernes d'Europe occidentale. Les gènes de l'aurochs n'ont donc pas entièrement disparu avec lui."
+    },
+    {
+      "heading": "Déclin et extinction",
+      "refs": [
+        "source-c6957ec79aa8a4d91542a693",
+        "source-863fa1cea9d64e6b8d18dbc8",
+        "source-7136a008768fc680dc1f74e4"
+      ],
+      "text": "La disparition de l'aurochs a été progressive et ne s'explique pas par une seule cause. Le Centre d'histoire et d'économie de l'université Harvard met en avant la chasse, mais aussi les effets de la domestication : l'agriculture a transformé l'habitat de l'animal, et les éleveurs cherchaient en général à éliminer les parents sauvages de leur bétail, vus comme des concurrents ou des menaces. Le site Artensterben ajoute les maladies et la concurrence du bétail pour la nourriture. Ces sources ne mesurent pas le poids respectif de chaque facteur.\n\nL'espèce ne s'est pas éteinte partout au même moment. Dans la péninsule Ibérique, par exemple, elle a probablement subsisté jusqu'à l'époque romaine. L'un de ses derniers refuges fut la forêt de Jaktorów, à environ 55 kilomètres au sud-ouest de Varsovie. Les ducs de Mazovie, la région qui entoure cette ville, y protégeaient les aurochs. Des gardiens les surveillaient, et les animaux recevaient un complément de nourriture en hiver.\n\nCette protection n'a pas suffi. Les relevés étudiés plus tard par le zoologiste Otto Antonius, tels que les rapporte Artensterben, font état de onze mâles, 22 femelles et cinq veaux en 1564. Il ne restait que 24 animaux en 1599 et quatre en 1602. Le dernier mâle a disparu en 1620, ce qui condamnait la population. La dernière femelle est morte en 1627. Les récits divergent sur sa fin : la page de Harvard affirme qu'elle a été tuée, tandis qu'Artensterben indique seulement qu'elle est morte.\n\nDans un groupe aussi réduit, chaque perte comptait, faute de jeunes en nombre suffisant pour remplacer les morts."
+    },
+    {
+      "heading": "Tentatives de reconstitution",
+      "refs": [
+        "source-c6957ec79aa8a4d91542a693",
+        "source-b73c69525f13b6364106979a"
+      ],
+      "text": "Dans les années 1920 et 1930, les frères Heinz et Lutz Heck, directeurs de zoos allemands, ont voulu recréer l'aurochs. Ils croisaient des races domestiques jugées primitives afin de réunir chez leurs descendants des traits de l'ancêtre sauvage. Cette méthode est appelée élevage à rebours. Leur projet a reçu le soutien du parti nazi, dont l'idéologie a repris la symbolique attachée à cet animal présenté comme originel.\n\nLe résultat, connu sous le nom de bovin de Heck, est une race domestique rustique et non un aurochs. Le Centre d'histoire et d'économie de Harvard rapporte deux critiques de méthode : les deux frères s'attachaient à des caractères superficiels, comme la couleur et la forme des cornes, et ils n'ont pas tenu de registres précis des animaux utilisés.\n\nÀ partir des années 1980, des descendants de ces bovins ont été introduits dans la réserve néerlandaise d'Oostvaardersplassen. Le but était de rétablir, grâce à de grands herbivores, un paysage proche de celui d'avant l'agriculture. Un programme plus récent, mené depuis les Pays-Bas et appelé Tauros, cherche à s'approcher davantage de l'animal disparu. La page de Harvard, qui cite un ouvrage de 2013, signale des introductions au Portugal, en Italie, en Roumanie et en Croatie. Là encore, il s'agit de bovins domestiques sélectionnés pour ressembler à l'aurochs : l'espèce sauvage reste éteinte."
+    }
+  ],
+  "slug": "article-cc969aefd431b3b49d09ae7e",
+  "sources": [
+    {
+      "edition": "web-ed536723cb100c26 · 2026-12-28 · 523f51791403dfdfd890898903e30f52cf672c62f675118c4df7234d332b551b",
+      "id": "source-cae3c71defe4550b3664bd13",
+      "locator": "https://en.wikipedia.org/wiki/Aurochs",
+      "policy": {
+        "attribution": "Aurochs - Wikipedia · web-ed536723cb100c26 · 2026-12-28 · 523f51791403dfdfd890898903e30f52cf672c62f675118c4df7234d332b551b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aurochs - Wikipedia · web-ed536723cb100c26 · 2026-12-28 · 523f51791403dfdfd890898903e30f52cf672c62f675118c4df7234d332b551b",
+      "url": ""
+    },
+    {
+      "edition": "web-7061bb5e94806eb0 · 2026-12-28 · 911ac7b009de2e4b27409a89c15d1afa7ac8f9904d353d873f782b97499098b1",
+      "id": "source-c6957ec79aa8a4d91542a693",
+      "locator": "https://histecon.fas.harvard.edu/climate-loss/extinction/aurochs.html",
+      "policy": {
+        "attribution": "Visualizing Climate and Loss: Extinction · web-7061bb5e94806eb0 · 2026-12-28 · 911ac7b009de2e4b27409a89c15d1afa7ac8f9904d353d873f782b97499098b1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Visualizing Climate and Loss: Extinction · web-7061bb5e94806eb0 · 2026-12-28 · 911ac7b009de2e4b27409a89c15d1afa7ac8f9904d353d873f782b97499098b1",
+      "url": ""
+    },
+    {
+      "edition": "web-49b4ff80ce9c63dc · 2026-12-28 · e81ce39aef2b27fff46769c165cc68305ddc6bcb654d57355d0a3ebb744a694d",
+      "id": "source-863fa1cea9d64e6b8d18dbc8",
+      "locator": "https://www.artensterben.de/en/aurochs/",
+      "policy": {
+        "attribution": "Aurochs: Appearance, Habitat and Extinction in 1627 · web-49b4ff80ce9c63dc · 2026-12-28 · e81ce39aef2b27fff46769c165cc68305ddc6bcb654d57355d0a3ebb744a694d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aurochs: Appearance, Habitat and Extinction in 1627 · web-49b4ff80ce9c63dc · 2026-12-28 · e81ce39aef2b27fff46769c165cc68305ddc6bcb654d57355d0a3ebb744a694d",
+      "url": ""
+    },
+    {
+      "edition": "PMC6304694 · 2026-12-28 · 8bf9f3031034f910e9f82e0012b91ff578333e2f6026a6eaec5dd33089fd2840",
+      "id": "source-9dbee9c19c038870584dfdc2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6304694.1/PMC6304694.1.xml",
+      "policy": {
+        "attribution": "Domestication of cattle: Two or three events? · PMC6304694 · 2026-12-28 · 8bf9f3031034f910e9f82e0012b91ff578333e2f6026a6eaec5dd33089fd2840",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Domestication of cattle: Two or three events? · PMC6304694 · 2026-12-28 · 8bf9f3031034f910e9f82e0012b91ff578333e2f6026a6eaec5dd33089fd2840",
+      "url": ""
+    },
+    {
+      "edition": "PMC9198092 · 2026-12-28 · 762b9606142058d97f3597e55ef8c6bb7e31cf88eb733cdea7f3b915511a039b",
+      "id": "source-a464b00eb02b530486ebc85b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9198092.1/PMC9198092.1.xml",
+      "policy": {
+        "attribution": "Aurochs roamed along the SW coast of Andalusia (Spain) during Late Pleistocene · PMC9198092 · 2026-12-28 · 762b9606142058d97f3597e55ef8c6bb7e31cf88eb733cdea7f3b915511a039b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aurochs roamed along the SW coast of Andalusia (Spain) during Late Pleistocene · PMC9198092 · 2026-12-28 · 762b9606142058d97f3597e55ef8c6bb7e31cf88eb733cdea7f3b915511a039b",
+      "url": ""
+    },
+    {
+      "edition": "PMC4324907 · 2026-12-28 · ab8bbd42955e8383cf9fa95e03f7ac7de69b76ca0eb47dfb5b6865159f0df103",
+      "id": "source-f10d8edb09cd441b6e023ef3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4324907.1/PMC4324907.1.xml",
+      "policy": {
+        "attribution": "European Bison as a Refugee Species? Evidence from Isotopic Data on Early Holocene Bison and Other Large Herbivores in Northern Europe · PMC4324907 · 2026-12-28 · ab8bbd42955e8383cf9fa95e03f7ac7de69b76ca0eb47dfb5b6865159f0df103",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "European Bison as a Refugee Species? Evidence from Isotopic Data on Early Holocene Bison and Other Large Herbivores in Northern Europe · PMC4324907 · 2026-12-28 · ab8bbd42955e8383cf9fa95e03f7ac7de69b76ca0eb47dfb5b6865159f0df103",
+      "url": ""
+    },
+    {
+      "edition": "PMC11922504 · 2026-12-28 · 3a187c1ac976d39221c36f696803736688c96c1821bf496c3620ca7baa292ad6",
+      "id": "source-7136a008768fc680dc1f74e4",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11922504.1/PMC11922504.1.xml",
+      "policy": {
+        "attribution": "The genomic legacy of aurochs hybridisation in ancient and modern Iberian cattle · PMC11922504 · 2026-12-28 · 3a187c1ac976d39221c36f696803736688c96c1821bf496c3620ca7baa292ad6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The genomic legacy of aurochs hybridisation in ancient and modern Iberian cattle · PMC11922504 · 2026-12-28 · 3a187c1ac976d39221c36f696803736688c96c1821bf496c3620ca7baa292ad6",
+      "url": ""
+    },
+    {
+      "edition": "PMC12658198 · 2026-12-28 · a3b608a5e1cc60c07b23b5bb1218c4c630e81da301696aa2b4c8fcecfd6b9dcc",
+      "id": "source-63fb97e09bb26c51c4fc328b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12658198.1/PMC12658198.1.xml",
+      "policy": {
+        "attribution": "Archaic humans in the Middle Palaeolithic Levant conducted planned and selective intercepts of aurochs, but not mass hunting · PMC12658198 · 2026-12-28 · a3b608a5e1cc60c07b23b5bb1218c4c630e81da301696aa2b4c8fcecfd6b9dcc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Archaic humans in the Middle Palaeolithic Levant conducted planned and selective intercepts of aurochs, but not mass hunting · PMC12658198 · 2026-12-28 · a3b608a5e1cc60c07b23b5bb1218c4c630e81da301696aa2b4c8fcecfd6b9dcc",
+      "url": ""
+    },
+    {
+      "edition": "PMC4620651 · 2026-12-28 · 21eada7db49e8ea0c2ab61d05b160daf106e4a23dd80b8f618020b3f6a8a3145",
+      "id": "source-2431f9f88f722ded11ccf082",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4620651.1/PMC4620651.1.xml",
+      "policy": {
+        "attribution": "Genome sequencing of the extinct Eurasian wild aurochs, Bos primigenius, illuminates the phylogeography and evolution of cattle · PMC4620651 · 2026-12-28 · 21eada7db49e8ea0c2ab61d05b160daf106e4a23dd80b8f618020b3f6a8a3145",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Genome sequencing of the extinct Eurasian wild aurochs, Bos primigenius, illuminates the phylogeography and evolution of cattle · PMC4620651 · 2026-12-28 · 21eada7db49e8ea0c2ab61d05b160daf106e4a23dd80b8f618020b3f6a8a3145",
+      "url": ""
+    },
+    {
+      "edition": "web-2ca9b6206d22d398 · 2026-12-28 · dfda30830cfeaed73ea89e2ce8db5986cf185d664f21b918b19dbbdc29d40cd8",
+      "id": "source-b73c69525f13b6364106979a",
+      "locator": "https://daily.jstor.org/cows-gone-wild-the-cattle-of-heck/",
+      "policy": {
+        "attribution": "Cows Gone Wild: The Cattle of Heck - JSTOR Daily · web-2ca9b6206d22d398 · 2026-12-28 · dfda30830cfeaed73ea89e2ce8db5986cf185d664f21b918b19dbbdc29d40cd8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cows Gone Wild: The Cattle of Heck - JSTOR Daily · web-2ca9b6206d22d398 · 2026-12-28 · dfda30830cfeaed73ea89e2ce8db5986cf185d664f21b918b19dbbdc29d40cd8",
+      "url": ""
+    }
+  ],
+  "title": "Aurochs",
+  "type": "Article"
+}

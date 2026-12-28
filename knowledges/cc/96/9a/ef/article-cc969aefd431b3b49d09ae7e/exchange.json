@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "L'aurochs est une espèce disparue de grand bovin sauvage d'Eurasie et d'Afrique du Nord, ancêtre des bovins domestiques, étudiée en zoologie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/especes-disparues",
+  "alias": "aurochs",
+  "filename": "article-cc969aefd431b3b49d09ae7e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c3e74c078af709d15c9e4f8998994a1c707e07e17585f52f36bbb4a216d6e3de",
+    "layout.json": "3448c01afe4ffe0db88277f53b89e17f733d92c1b71bdada28c3471cd0f1e247",
+    "links.json": "a782b86dbd92ffa52b52110665e5337d11e85db67a20e6929a75e38bec8c815c",
+    "record.json": "2e64ed047721b9acc571c8e46739e42d988bc669c31014c68dcaa2e707d9e5b1"
+  }
+}
