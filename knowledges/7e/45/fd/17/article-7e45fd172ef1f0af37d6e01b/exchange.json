@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Ensemble des plats, des produits et des traditions culinaires d'Italie, relevant du domaine de la gastronomie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/cuisines-du-monde",
+  "alias": "cuisine-italienne",
+  "filename": "article-7e45fd172ef1f0af37d6e01b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b725d693a268826aa820c3784601335c1b034187ed1d6cd2ea0d8bef0d687692",
+    "layout.json": "cf64fc15873d5ec871b37cb6d97ef4747f1be08e91c1bb767f07483fbb906392",
+    "links.json": "2dc99b9aef3bbe88aaf4a44325815bfe69ff21014323a2ac83a2caaacd2153f9",
+    "record.json": "c5f41e92b223f111b084e5c99d63d8fb1efc1001c9bf55a24f86ff1ddceee8b9"
+  }
+}
