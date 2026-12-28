@@ -1,9 +1,65 @@
 {
-  "texts": {},
+  "texts": {
+    "22534cafa490c520eb08da4267b3d3c0bb872cb64a7a4b130840da706930cb11": [
+      [
+        517,
+        523,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ],
+    "c53e0663ce47f06ec0d104e077059f5d468cb4cdc2339b201f94264138ae6660": [
+      [
+        797,
+        807,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "d548b2a78e0f999427c91281513b2701df63fa427b19de30ef8759ba91da51b2": [
+      [
+        90,
+        97,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        115,
+        125,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "ceffc680457aad8594a174a216f8a02a246981ce7804d4b112cd28e02b07b994": [
+      [
+        922,
+        929,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "f1435c934e213db06c1157746a72e82b58906ec82a3296176cf36ce837aa3733": [
+      [
+        505,
+        522,
+        "article-c6e8fdd8150aca97830e5322"
+      ],
+      [
+        582,
+        592,
+        "article-5defb93ffb7bd8e7f85f62fb"
+      ]
+    ],
+    "1c5c4b83000f2966c46a309cc19d63fb3d52a8e3bf71c3072e9fb39b145dbabf": [
+      [
+        1326,
+        1329,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Mozzarella",
+    "proper": false,
     "forms": [
+      "Mozzarella",
+      "Mozzarellas",
       "mozzarelle"
     ]
   }
