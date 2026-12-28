@@ -1,9 +1,20 @@
 {
-  "texts": {},
+  "texts": {
+    "cb3b12d8c8c0e1f774c631f5230c24bbadc48b50a9b23c868b63591538c4c98e": [
+      [
+        573,
+        580,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Marsala (vin)",
+    "proper": false,
     "forms": [
+      "Marsala",
+      "Vin de Marsala",
       "vin de Marsala"
     ]
   }
