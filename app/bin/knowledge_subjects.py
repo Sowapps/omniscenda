@@ -87,9 +87,9 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
         """This very move: the next edition, in the chosen place, with everything that was read. Only the numbers of the edition differ."""
         def content(article):
             variants = {path: [{**value, "revision": 0} for value in values] for path, values in article.get("variants", {}).items()}
-            return {**article, "revision": 0, "variants": variants}
-        former = (base.entry["versions"] or [{}])[-1]
-        return base.meta["group"] == row["to"] and former.get("revision") == row.get("revision") and content(base.entry["article"]) == content(former)
+            return tree.encode({**article, "revision": 0, "variants": variants})  # As written: 1 and true are two values.
+        former = (base.entry["versions"] or [None])[-1]
+        return bool(former) and base.meta["group"] == row["to"] and former["revision"] == row.get("revision") and content(base.entry["article"]) == content(former)
 
     def finish():
         """The moves decided and not done. Returns how many fell because another edition came in between."""

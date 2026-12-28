@@ -1061,10 +1061,12 @@ class Titles(unittest.TestCase):
         knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), decided, rows, silent, 9, lambda text: None, whole="")
         self.assertEqual(counted, [])
         article = read[keys[0]].entry["article"]
-        for changed in (dict(lead="Un autre texte."), dict(facts=[*article["facts"], dict(label="Un fait de plus")])):
+        article["versions-test"] = read[keys[0]].entry["versions"][-1]["versions-test"] = 1
+        for changed in (dict(lead="Un autre texte."), dict(facts=[*article["facts"], dict(label="Un fait de plus")]), {"versions-test": True}):
             with patch.dict(article, changed), patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: read[only]} if only else read):
                 knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), decided, rows, silent, 9, lambda text: None, whole="")
-        self.assertEqual(counted, [1, 1])
+        self.assertEqual(counted, [1, 1, 1])
+        del article["versions-test"], read[keys[0]].entry["versions"][-1]["versions-test"]
         # The same when it comes at the very moment of the move, which then finds the place already taken.
         other = unittest.mock.Mock(title=read[keys[0]].title, meta=read[keys[0]].meta, entry=dict(read[keys[0]].entry, article=dict(read[keys[0]].entry["article"], lead="Un autre texte.")))
         with patch.object(knowledge_subjects, "move", return_value=other), patch.object(knowledge_subjects.Catalogue, "dossiers", lambda self, only=None: {only: dossiers[only]} if only else dossiers):

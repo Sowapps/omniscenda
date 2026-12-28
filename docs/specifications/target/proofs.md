@@ -24,7 +24,7 @@ The operator approved the plan OS-PREUVES version 1 on 28 December 2026. [Questi
 ## Order without an empty queue
 
 - After 40 deliveries, or two hours after the last time, the next titles wait until the writings at work have ended. The links, the subjects and the topics are then looked at, and the titles go on. A quota or a fault never holds the titles for that.
-- Every text written until 28 December 2026 is compared once with the whole plan. A text changes its domain only when a second agent, who does not know which place is the present one, chooses the other. A doubt changes nothing. A move belongs to the edition that was read, with all its content: when another one came in between, the move falls and the text is looked at again. A text that stays is compared once, and its later editions need no other look. Its words, sources, address and editions stay.
+- Every text written until 28 December 2026 is compared once with the whole plan. A text changes its domain only when a second agent, who does not know which place is the present one, chooses the other. A doubt changes nothing. A move belongs to the edition that was read, with all its content as written: when another one came in between, the move falls and the text is looked at again. A text that stays is compared once, and its later editions need no other look. Its words, sources, address and editions stay.
 
 ## Pace
 
