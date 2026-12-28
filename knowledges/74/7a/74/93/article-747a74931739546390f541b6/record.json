@@ -1,0 +1,172 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-747a74931739546390f541b6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le score F1, aussi appelé F-mesure, est une mesure statistique qui sert à évaluer les modèles de classification en apprentissage automatique, c'est-à-dire les programmes qui attribuent une catégorie à chaque objet. Il est égal à la moyenne harmonique de deux grandeurs. La précision est la part des objets signalés par le modèle qui le sont à juste titre. Le rappel est la part des objets recherchés que le modèle a effectivement retrouvés. Le score varie de 0, la pire valeur, à 1, la meilleure. Issu de la recherche d'information, il est très employé lorsque la catégorie recherchée est rare. Il est aussi critiqué, notamment parce qu'il ne tient pas compte des objets correctement écartés.",
+  "leadRefs": [
+    "source-1032556b48920a3452d34bb7",
+    "source-7094da90c31d27d2715931a6",
+    "source-ebaab52541853e375c351cc3"
+  ],
+  "policy": {
+    "attribution": "Score F1",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Définition et calcul",
+      "refs": [
+        "source-1032556b48920a3452d34bb7"
+      ],
+      "text": "Dans le cas le plus simple, le modèle répond par oui ou par non : l'objet appartient ou non à la classe recherchée, dite positive. On compare ses réponses aux catégories réelles sur des données de test, normalement distinctes de celles qui ont servi à l'entraîner. Quatre résultats sont possibles. Un vrai positif est un objet de la classe positive reconnu comme tel. Un faux positif est signalé à tort. Un faux négatif est un objet positif que le modèle a manqué. Un vrai négatif est un objet correctement écarté. Le tableau qui réunit ces quatre effectifs s'appelle la matrice de confusion.\n\nLa précision P est le nombre de vrais positifs divisé par le nombre total d'objets signalés, vrais et faux positifs réunis. Le rappel R est le nombre de vrais positifs divisé par le nombre d'objets réellement positifs, c'est-à-dire les vrais positifs et les faux négatifs. Le score F1 est le double du produit de P et de R, divisé par leur somme.\n\nLa moyenne harmonique est plus proche de la plus petite des deux valeurs que de la plus grande. Un très bon rappel ne compense donc pas entièrement une mauvaise précision, et inversement. Si l'une des deux est nulle, le score est nul, quelle que soit l'autre."
+    },
+    {
+      "heading": "Origine et diffusion",
+      "refs": [
+        "source-1032556b48920a3452d34bb7",
+        "source-4d381ef20df61115991834d9"
+      ],
+      "text": "La F-mesure a d'abord été conçue pour la recherche d'information, le domaine qui étudie la façon de retrouver des documents répondant à une requête. Un article de David Hand et de ses collègues, publié en 2021 dans la revue Machine Learning, la rattache à un ouvrage antérieur du chercheur Van Rijsbergen. Ce livre définit aussi une version pondérée, qui donne plus ou moins d'importance à la précision ou au rappel.\n\nL'origine du nom est moins sûre. D'après l'encyclopédie collaborative Wikipédia, il viendrait d'une autre fonction F du livre de Van Rijsbergen et aurait été adopté lors de la quatrième conférence MUC, consacrée à la compréhension automatique de messages, en 1992.\n\nL'usage s'est ensuite étendu à la classification. L'article de 2021 cite l'apprentissage automatique, la vision par ordinateur, l'analyse de données et le traitement automatique des langues. Il relève un intérêt croissant pour l'évaluation des problèmes déséquilibrés, où une classe est beaucoup plus fréquente que l'autre."
+    },
+    {
+      "heading": "Intérêt et pièges des données déséquilibrées",
+      "refs": [
+        "source-7094da90c31d27d2715931a6",
+        "source-4d381ef20df61115991834d9"
+      ],
+      "text": "L'exactitude, c'est-à-dire la part de toutes les réponses qui sont correctes, peut tromper quand une classe domine : elle donne une image trop favorable d'un modèle qui réussit surtout sur la classe majoritaire. Le score F1 se concentre sur la classe positive. Il peut donc révéler qu'un modèle retrouve mal une classe positive rare, même si son exactitude est élevée.\n\nCet avantage dépend toutefois de la classe choisie comme positive. Une étude de Davide Chicco et Giuseppe Jurman, publiée en 2020 dans BMC Genomics, le montre par un exemple fictif de 91 malades et 9 personnes en bonne santé. Le modèle reconnaît 90 malades et en manque 1, mais il déclare malades les 9 personnes saines. Le score F1 atteint pourtant 0,95, car les malades, ici majoritaires, forment la classe positive. Rien dans ce chiffre n'indique que le modèle n'a reconnu aucune personne saine.\n\nCela tient à deux propriétés. Le score ne dépend pas du nombre de vrais négatifs, et il change en général si l'on échange les classes positive et négative. Il faut donc préciser quelle classe est considérée comme positive."
+    },
+    {
+      "heading": "Choix du seuil de décision",
+      "refs": [
+        "source-1032556b48920a3452d34bb7",
+        "source-ebaab52541853e375c351cc3",
+        "source-4d381ef20df61115991834d9"
+      ],
+      "text": "Beaucoup de modèles ne répondent pas directement par oui ou par non. Ils produisent une valeur numérique, et l'objet est classé positif si elle dépasse un seuil. Changer ce seuil modifie les réponses, et donc le score F1.\n\nUn article théorique diffusé sur arXiv, « Thresholding Classifiers to Maximize F1 Score », établit un lien entre le meilleur score possible et le seuil qui permet de l'atteindre. Si les valeurs produites sont des probabilités bien calibrées, c'est-à-dire conformes aux fréquences réelles, le seuil optimal est égal à la moitié du meilleur score F1 possible.\n\nLe même article signale un effet paradoxal. Quand un modèle n'apporte aucune information sur la classe, la stratégie qui maximise le score F1 attendu consiste à déclarer tous les objets positifs. Les auteurs jugent ce comportement peu souhaitable, car les cas positifs sont en général rares. Rechercher le score le plus élevé ne garantit donc pas des prédictions utiles.\n\nLe score obtenu en déclarant tout positif augmente avec la proportion de cas positifs. Une même valeur n'a donc pas le même sens selon les données, et comparer des scores F1 entre des problèmes où cette proportion diffère est délicat."
+    },
+    {
+      "heading": "Extension à plusieurs classes",
+      "refs": [
+        "source-4d381ef20df61115991834d9",
+        "source-ebaab52541853e375c351cc3",
+        "source-d28cb06535c90d0a8f2e5a55",
+        "source-09aaee95071dee4bcd9554e8"
+      ],
+      "text": "Lorsqu'il y a plus de deux classes, on peut calculer un score F1 pour chacune, puis les résumer. Le « macro F1 » vise à donner le même poids aux classes rares et aux classes fréquentes. Le « F1 pondéré » donne à chaque classe un poids lié à sa fréquence. Le « micro F1 » repose sur une précision et un rappel calculés globalement, toutes classes confondues ; les classes rares y pèsent moins que dans le macro F1. Selon une analyse des mesures de classification diffusée sur arXiv, il est égal à l'exactitude dans l'évaluation à plusieurs classes.\n\nLe terme « macro F1 » est ambigu. Une note intitulée « Macro F1 and Macro F1 », également diffusée sur arXiv, montre que deux formules portent ce nom. La première fait la moyenne arithmétique des scores F1 de toutes les classes. La seconde calcule d'abord la précision moyenne et le rappel moyen, puis leur moyenne harmonique. L'écart entre les deux peut aller jusqu'à 0,5, et elles peuvent classer différemment les mêmes modèles. Les auteurs recommandent la première, moins favorable aux modèles fortement biaisés, et demandent au minimum d'indiquer la formule employée."
+    },
+    {
+      "heading": "Critiques et mesures voisines",
+      "refs": [
+        "source-1032556b48920a3452d34bb7",
+        "source-4d381ef20df61115991834d9",
+        "source-7094da90c31d27d2715931a6"
+      ],
+      "text": "Une première critique porte sur le sens du score. La précision et le rappel peuvent chacun se lire comme l'estimation d'une probabilité, mais pas leur moyenne, soulignent Hand et ses collègues dans leur article de 2021. Ils rapportent que certains chercheurs préféreraient une moyenne arithmétique ou géométrique. Eux-mêmes proposent une transformation du score, nommée F*, qu'ils jugent plus facile à interpréter.\n\nUne deuxième critique vise le poids égal donné à la précision et au rappel. Or les différentes erreurs n'ont pas toujours le même coût : manquer un cas peut être plus grave que donner une fausse alerte, ou l'inverse. Le score Fβ, forme générale du score F1, permet de privilégier l'une des deux grandeurs.\n\nEnfin, l'oubli des vrais négatifs conduit certains auteurs à préférer d'autres mesures. Dans leur étude de 2020, Chicco et Jurman recommandent le coefficient de corrélation de Matthews, qui n'est élevé que si le modèle réussit à la fois sur la majorité des cas positifs et sur la majorité des cas négatifs. Cette recommandation est la leur et concerne la classification en deux classes. Ils constatent eux-mêmes que le score F1 reste l'une des mesures les plus répandues parmi les chercheurs."
+    }
+  ],
+  "slug": "article-747a74931739546390f541b6",
+  "sources": [
+    {
+      "edition": "PMC7958589 · 2026-12-28 · ea022dfb76438c8585e7b26d70d39ec746073c3742375e4e93db2abd56f45974",
+      "id": "source-1032556b48920a3452d34bb7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7958589.1/PMC7958589.1.xml",
+      "policy": {
+        "attribution": "F*: an interpretable transformation of the F-measure · PMC7958589 · 2026-12-28 · ea022dfb76438c8585e7b26d70d39ec746073c3742375e4e93db2abd56f45974",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "F*: an interpretable transformation of the F-measure · PMC7958589 · 2026-12-28 · ea022dfb76438c8585e7b26d70d39ec746073c3742375e4e93db2abd56f45974",
+      "url": ""
+    },
+    {
+      "edition": "PMC6941312 · 2026-12-28 · 952ca988444cf3d66f8d96716276c9d70ede03b905ecce50db7b5d2cef27a1f6",
+      "id": "source-7094da90c31d27d2715931a6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6941312.1/PMC6941312.1.xml",
+      "policy": {
+        "attribution": "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation · PMC6941312 · 2026-12-28 · 952ca988444cf3d66f8d96716276c9d70ede03b905ecce50db7b5d2cef27a1f6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation · PMC6941312 · 2026-12-28 · 952ca988444cf3d66f8d96716276c9d70ede03b905ecce50db7b5d2cef27a1f6",
+      "url": ""
+    },
+    {
+      "edition": "web-831dc3305e7c6441 · 2026-12-28 · 83dda60eeda68dff45e420992eb093636fc5ba1ce994caf64b98043a46ac62db",
+      "id": "source-ebaab52541853e375c351cc3",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1402.1892",
+      "policy": {
+        "attribution": "[1402.1892] Thresholding Classifiers to Maximize F1 Score · web-831dc3305e7c6441 · 2026-12-28 · 83dda60eeda68dff45e420992eb093636fc5ba1ce994caf64b98043a46ac62db",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1402.1892] Thresholding Classifiers to Maximize F1 Score · web-831dc3305e7c6441 · 2026-12-28 · 83dda60eeda68dff45e420992eb093636fc5ba1ce994caf64b98043a46ac62db",
+      "url": ""
+    },
+    {
+      "edition": "web-8e048da8727ee85d · 2026-12-28 · 25614e84bb7f5209b4bb2cf088a375e4b1e6840c21ae6ff0b692a4d92883f317",
+      "id": "source-4d381ef20df61115991834d9",
+      "locator": "https://en.wikipedia.org/wiki/F-score",
+      "policy": {
+        "attribution": "F-score - Wikipedia · web-8e048da8727ee85d · 2026-12-28 · 25614e84bb7f5209b4bb2cf088a375e4b1e6840c21ae6ff0b692a4d92883f317",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "F-score - Wikipedia · web-8e048da8727ee85d · 2026-12-28 · 25614e84bb7f5209b4bb2cf088a375e4b1e6840c21ae6ff0b692a4d92883f317",
+      "url": ""
+    },
+    {
+      "edition": "web-ed27c86f5ed80713 · 2026-12-28 · f702ae7a2001d232d1d807b0e5c9a26a01f726af9ab97344d98d78be76c97dc3",
+      "id": "source-d28cb06535c90d0a8f2e5a55",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2404.16958",
+      "policy": {
+        "attribution": "[2404.16958] A Closer Look at Classification Evaluation Metrics and a Critical Reflection of Common Evaluation Practice · web-ed27c86f5ed80713 · 2026-12-28 · f702ae7a2001d232d1d807b0e5c9a26a01f726af9ab97344d98d78be76c97dc3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2404.16958] A Closer Look at Classification Evaluation Metrics and a Critical Reflection of Common Evaluation Practice · web-ed27c86f5ed80713 · 2026-12-28 · f702ae7a2001d232d1d807b0e5c9a26a01f726af9ab97344d98d78be76c97dc3",
+      "url": ""
+    },
+    {
+      "edition": "web-fccf43ba8cd6a3d3 · 2026-12-28 · 5fe7a9936da5885b706977cbf99872113555db380b5685e53b8f783712e8deb1",
+      "id": "source-09aaee95071dee4bcd9554e8",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1911.03347",
+      "policy": {
+        "attribution": "[1911.03347] Macro F1 and Macro F1 · web-fccf43ba8cd6a3d3 · 2026-12-28 · 5fe7a9936da5885b706977cbf99872113555db380b5685e53b8f783712e8deb1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1911.03347] Macro F1 and Macro F1 · web-fccf43ba8cd6a3d3 · 2026-12-28 · 5fe7a9936da5885b706977cbf99872113555db380b5685e53b8f783712e8deb1",
+      "url": ""
+    }
+  ],
+  "title": "Score F1",
+  "type": "Article"
+}

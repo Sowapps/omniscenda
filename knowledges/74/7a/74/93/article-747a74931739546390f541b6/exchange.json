@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Mesure statistique d'évaluation des modèles de classification en apprentissage automatique, égale à la moyenne harmonique de la précision et du rappel.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/evaluation",
+  "alias": "score-f1",
+  "filename": "article-747a74931739546390f541b6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "56f4b6289eaed92c035f35522b5bc48e5213cd3118e04bee56b692bc4445e55f",
+    "layout.json": "ff814b2caeb03beb5b028c497d2fc1af10ab4a06f15a3306cc2652fb7dadf6a5",
+    "links.json": "884904395f686a58fd18d0fb735a9c88cfb1b11b7214fea18341825d65656502",
+    "record.json": "232d97a4d6a19f81dd48f75bda2d99e1643a70214a5f2a15f92ea8226d344ae7"
+  }
+}
