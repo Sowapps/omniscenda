@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Ensemble de standards du Web, en développement informatique, permettant de créer des éléments HTML personnalisés, encapsulés et réutilisables dans les pages et applications.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/technologies",
+  "alias": "web-components",
+  "filename": "article-6ce679d2c5700333bfdd6d34.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "74abf86c0315a10bc7cfa353e101d844963a9e4225aa820b0cbff3c17bc4b09e",
+    "layout.json": "c438286159b72c72fcf5560ba411e88d4d2ac7534f21b7079944a0c4cf26bb27",
+    "links.json": "6283ad764e0b4bc385466ddc23f0507dda8ae0925019bda3be8efc70765a3397",
+    "record.json": "04f81a265a5a174687fb42fdd98777af28a888145b7c767e04a0bad099d68052"
+  }
+}

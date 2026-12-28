@@ -1,0 +1,256 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6ce679d2c5700333bfdd6d34",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Les Web Components, ou composants web, sont un ensemble de technologies normalisées du Web qui permettent de créer ses propres éléments HTML et de les réutiliser dans des pages ou des applications. HTML est le langage de balises qui structure les pages web. Un développeur peut ainsi définir une balise comme <my-button>, dotée de son comportement et de son apparence, puis l'employer à côté des balises ordinaires. L'ensemble repose sur trois technologies principales : les éléments personnalisés, le Shadow DOM, qui isole l'intérieur d'un composant du reste de la page, et les modèles HTML. Elles sont complémentaires, mais leurs spécifications sont séparées et peuvent servir l'une sans l'autre.",
+  "leadRefs": [
+    "source-53fc19f7d42b7f1fe6cd8b58",
+    "source-9eeb2ff5f09a9fbabe6cde75",
+    "source-d78f0a57ec25c4070983d0ea",
+    "source-48621aa9de6baf6909b4b66c",
+    "source-11cd2826db64908f3104e80d"
+  ],
+  "policy": {
+    "attribution": "Web Components",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des balises définies par le développeur",
+      "refs": [
+        "source-9eeb2ff5f09a9fbabe6cde75",
+        "source-53fc19f7d42b7f1fe6cd8b58",
+        "source-744a058ffb35d709a29b8a5f"
+      ],
+      "text": "Un élément personnalisé associe un nom de balise à une classe écrite en JavaScript, le langage de programmation des pages web. Cette classe décrit ce que fait l'élément. Le développeur l'enregistre auprès du navigateur par la méthode define(), et la balise devient alors utilisable dans le document. Le navigateur peut ensuite appeler des fonctions prévues par l'auteur à certains moments, par exemple quand l'élément est rattaché au document ou quand il en est retiré.\n\nLe nom obéit à des règles. Il comporte un trait d'union et aucune majuscule de l'alphabet latin de base. Le standard HTML, texte de référence du langage, justifie le trait d'union par la distinction des noms et par la compatibilité future : aucun nouvel élément de HTML, de SVG ou de MathML ne doit recevoir un nom qui en contient. SVG et MathML sont les langages de balises du dessin vectoriel et des mathématiques.\n\nLe standard distingue deux familles. L'élément autonome est une balise entièrement nouvelle, sans signification particulière pour le navigateur. L'élément intégré personnalisé étend une balise existante, par exemple un bouton. Il en garde le nom et le sens, et l'attribut « is » indique quel comportement lui est ajouté."
+    },
+    {
+      "heading": "Isoler l'intérieur et préparer la structure",
+      "refs": [
+        "source-53fc19f7d42b7f1fe6cd8b58"
+      ],
+      "text": "Le navigateur représente une page sous la forme d'un arbre d'éléments, le DOM. Dans une page classique, les règles de style et les identifiants d'un morceau de code peuvent entrer en conflit avec ceux d'un autre. Le Shadow DOM répond à ce problème en attachant à un élément un arbre distinct, dit « fantôme ». Les styles et les identifiants placés dans cet arbre n'entrent pas en collision avec ceux du reste du document. L'élément qui porte l'arbre est appelé son hôte.\n\nLes modèles HTML fournissent la structure de départ. La balise <template> contient un fragment qui n'est pas affiché au chargement, mais qui peut être repris plusieurs fois comme base d'un composant. La balise <slot> marque, à l'intérieur du composant, un emplacement que le développeur qui emploie ce composant peut remplir avec son propre balisage. Une même carte de présentation peut ainsi garder sa mise en forme tout en accueillant des textes différents."
+    },
+    {
+      "heading": "D'une proposition à des normes partagées",
+      "refs": [
+        "source-d78f0a57ec25c4070983d0ea",
+        "source-9eeb2ff5f09a9fbabe6cde75",
+        "source-11cd2826db64908f3104e80d"
+      ],
+      "text": "Selon un article publié par Mozilla en 2015, l'idée a été présentée pour la première fois par Alex Russell à la conférence Fronteers de 2011. En 2013, Google a diffusé Polymer, une bibliothèque destinée à éprouver ces interfaces et à recueillir l'avis des développeurs. Une première version des spécifications, dite v0, est apparue dans Chrome 33.\n\nLes éditeurs de navigateurs ne s'accordaient pas sur tout. En 2015, Mozilla constatait que Chrome était le seul navigateur à proposer une version de ces technologies, et jugeait les premières interfaces complexes à mettre en œuvre. Le même article rapporte un débat sur le Shadow DOM : Apple voulait un mode « fermé », qui cache l'intérieur du composant au code extérieur, alors que Google craignait de gêner l'accessibilité et les outils. Mozilla n'entendait pas non plus adopter les HTML Imports, un mécanisme de chargement de fichiers HTML alors associé aux composants.\n\nUne version révisée, la v1, a ensuite servi de base commune. Chrome a pris en charge son Shadow DOM à partir de la version 53 et ses éléments personnalisés à partir de la version 54. Safari a intégré le Shadow DOM v1 dans sa version 10. Un billet ultérieur de l'équipe de Chrome indique que la v1 était disponible dans Chrome, Safari et Firefox, et le serait bientôt dans Edge. Il annonce le retrait de la v0, HTML Imports compris, visé pour Chrome 80, vers février 2020."
+    },
+    {
+      "heading": "Le désaccord sur les balises existantes",
+      "refs": [
+        "source-0af49cbed5576a5a4956ec74",
+        "source-d78f0a57ec25c4070983d0ea",
+        "source-744a058ffb35d709a29b8a5f"
+      ],
+      "text": "La prise en charge n'est pas identique pour les deux familles d'éléments personnalisés. La documentation MDN, dans une page modifiée en avril 2026, signale que Safari ne prévoit pas de reconnaître les éléments intégrés personnalisés, ceux qui reposent sur l'attribut « is ». Elle ajoute que les éditeurs de navigateurs étudient d'autres solutions.\n\nCe désaccord est ancien. En 2015, l'article de Mozilla décrivait déjà cet attribut comme une verrue de la spécification. Google l'avait mis en œuvre à titre provisoire, tandis que Mozilla et Apple préféraient livrer plus vite une première version et traiter la question ensuite.\n\nL'enjeu est pratique. Le standard HTML reconnaît que beaucoup de comportements des balises d'origine ne peuvent pas être reproduits avec les seuls éléments autonomes. Un auteur qui vise tous les grands navigateurs ne peut donc pas compter sur l'attribut « is » seul pour enrichir une balise existante."
+    },
+    {
+      "heading": "Produire les composants côté serveur",
+      "refs": [
+        "source-3a1643cf9e449cd571f62116",
+        "source-ece188d1a9ce3cafb9f472aa"
+      ],
+      "text": "À l'origine, un arbre fantôme se créait uniquement par du code JavaScript exécuté dans le navigateur. Or beaucoup de sites envoient depuis leur serveur des pages déjà construites, pour les visiteurs dont l'appareil n'exécute pas JavaScript ou dont la connexion est lente. Rien ne permettait alors d'écrire l'arbre fantôme dans le HTML envoyé. L'ajouter après coup pouvait déplacer des blocs de la page ou montrer brièvement un contenu sans style.\n\nLe Shadow DOM déclaratif lève cette limite. Une balise <template> munie de l'attribut shadowrootmode est transformée en arbre fantôme par le navigateur au moment où il lit la page. Un article du site web.dev, édité par Google, précise que la fonction existait dans Chrome dès la version 90 sous une forme non normalisée. La spécification a changé en 2023, et l'attribut actuel est reconnu à partir de Chrome 111 et d'Edge 111. Ces navigateurs ne sont pas les seuls concernés : WebKit, le projet qui développe le moteur de Safari, annonce la prise en charge du Shadow DOM déclaratif dans Safari 16.4. L'article de web.dev ne donne pas de version pour Firefox, ce qui ne permet pas de conclure que ce navigateur ignore l'attribut. Seule la structure est ainsi fournie : le comportement interactif du composant dépend toujours du code chargé ensuite."
+    },
+    {
+      "heading": "Usages et place parmi les outils",
+      "refs": [
+        "source-93d89d6a2cd39a8f79b7acbc",
+        "source-48621aa9de6baf6909b4b66c"
+      ],
+      "text": "Des outils comme React ou Vue.js proposent aussi des composants, mais un composant conçu pour l'un ne fonctionne pas dans l'autre, relève un article scientifique publié en 2018 par les concepteurs d'Epiviz. Ces auteurs ont choisi les composants web pour bâtir cette bibliothèque de graphiques interactifs destinée aux données de génomique. Leurs balises s'insèrent dans une page HTML et peuvent, selon eux, s'intégrer à la plupart des bibliothèques JavaScript conçues pour HTML. Il s'agit du témoignage des concepteurs du logiciel, non d'une comparaison indépendante.\n\nLe Web Almanac, bilan de HTTP Archive sur l'état du Web, donne une idée de la diffusion. Dans son édition 2024, des éléments personnalisés figurent sur 7,9 % des pages mobiles étudiées, contre 3,6 % en 2022. Ces chiffres ne disent pas combien de ces pages emploient aussi le Shadow DOM ou les modèles.\n\nLa même édition observe que la page médiane contenant des éléments personnalisés charge 1 286 ko de JavaScript, contre 522 ko pour la page médiane qui n'en contient pas. Cet écart ne prouve pas que les composants en soient la seule cause, car les deux groupes de pages peuvent différer par bien d'autres aspects."
+    },
+    {
+      "heading": "Rester accessible à tous",
+      "refs": [
+        "source-744a058ffb35d709a29b8a5f",
+        "source-9e59dbdf19399bd83ec1303e"
+      ],
+      "text": "Créer une balise ne suffit pas à lui donner un sens. Le standard HTML prévient qu'un élément nommé taco-button ne sera pas traité comme un bouton par les navigateurs, les moteurs de recherche ou les outils d'assistance, tels que les lecteurs d'écran, du seul fait de son nom. L'auteur doit indiquer le rôle et l'état de l'élément, notamment avec ARIA, un vocabulaire d'attributs destiné à ces outils.\n\nLe Shadow DOM ajoute une difficulté, exposée en 2022 par le développeur Nolan Lawson sur son blog Read the Tea Leaves. Certains attributs ARIA relient deux éléments au moyen d'un identifiant, par exemple un champ et le texte qui le nomme. Or un identifiant placé dans un arbre fantôme n'est valable qu'à l'intérieur de celui-ci. L'isolement qui évite les conflits peut donc aussi rompre ce lien quand les deux éléments se trouvent dans des arbres différents. À cette date, l'auteur décrivait des solutions partielles et des travaux de normalisation en cours, sans tenir le problème pour entièrement résolu. Ce constat ne renseigne pas sur les progrès accomplis depuis."
+    }
+  ],
+  "slug": "article-6ce679d2c5700333bfdd6d34",
+  "sources": [
+    {
+      "edition": "web-ec8e205532f416df · 2026-12-28 · 3736b2e82deb019e0c2ebb9c50c4f5de5a95249b3c287d42a8421d10681eac47",
+      "id": "source-53fc19f7d42b7f1fe6cd8b58",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components",
+      "policy": {
+        "attribution": "Web Components - Web APIs | MDN · web-ec8e205532f416df · 2026-12-28 · 3736b2e82deb019e0c2ebb9c50c4f5de5a95249b3c287d42a8421d10681eac47",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Web Components - Web APIs | MDN · web-ec8e205532f416df · 2026-12-28 · 3736b2e82deb019e0c2ebb9c50c4f5de5a95249b3c287d42a8421d10681eac47",
+      "url": ""
+    },
+    {
+      "edition": "web-2c5a5255e9dac582 · 2026-12-28 · 90b5e406c63b57b38fe9f8b13553bc47794beaa137d17451b4115d4ef84acc0c",
+      "id": "source-9eeb2ff5f09a9fbabe6cde75",
+      "locator": "https://web.dev/articles/webcomponents-org?hl=en",
+      "policy": {
+        "attribution": "Web Components v1 - The next generation | Articles | web.dev · web-2c5a5255e9dac582 · 2026-12-28 · 90b5e406c63b57b38fe9f8b13553bc47794beaa137d17451b4115d4ef84acc0c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Web Components v1 - The next generation | Articles | web.dev · web-2c5a5255e9dac582 · 2026-12-28 · 90b5e406c63b57b38fe9f8b13553bc47794beaa137d17451b4115d4ef84acc0c",
+      "url": ""
+    },
+    {
+      "edition": "web-0547309b84406072 · 2026-12-28 · c1aefd8cabb7dd9a4c80ae92ee6e9227006bc72dd8190efbf22a2b3a0bc22cc8",
+      "id": "source-d78f0a57ec25c4070983d0ea",
+      "locator": "https://hacks.mozilla.org/2015/06/the-state-of-web-components/",
+      "policy": {
+        "attribution": "The state of Web Components - Mozilla Hacks - the Web developer blog · web-0547309b84406072 · 2026-12-28 · c1aefd8cabb7dd9a4c80ae92ee6e9227006bc72dd8190efbf22a2b3a0bc22cc8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The state of Web Components - Mozilla Hacks - the Web developer blog · web-0547309b84406072 · 2026-12-28 · c1aefd8cabb7dd9a4c80ae92ee6e9227006bc72dd8190efbf22a2b3a0bc22cc8",
+      "url": ""
+    },
+    {
+      "edition": "web-4e9d114ed2e95fc7 · 2026-12-28 · de6c48d0771694ac2bb50fd095825c6717156233c7ef73fa1174329981e17906",
+      "id": "source-48621aa9de6baf6909b4b66c",
+      "locator": "https://almanac.httparchive.org/en/2024/markup",
+      "policy": {
+        "attribution": "Markup | 2024 | The Web Almanac by HTTP Archive · web-4e9d114ed2e95fc7 · 2026-12-28 · de6c48d0771694ac2bb50fd095825c6717156233c7ef73fa1174329981e17906",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Markup | 2024 | The Web Almanac by HTTP Archive · web-4e9d114ed2e95fc7 · 2026-12-28 · de6c48d0771694ac2bb50fd095825c6717156233c7ef73fa1174329981e17906",
+      "url": ""
+    },
+    {
+      "edition": "web-8d3ef35fa2b30c4b · 2026-12-28 · 167a5108f2ff0a4c72458e80e228a894d625f268918facea7fb309c86bd4325b",
+      "id": "source-11cd2826db64908f3104e80d",
+      "locator": "https://developer.chrome.com/blog/web-components-time-to-upgrade/",
+      "policy": {
+        "attribution": "Web Components update - more time to upgrade to v1 APIs | Blog | Chrome for Developers · web-8d3ef35fa2b30c4b · 2026-12-28 · 167a5108f2ff0a4c72458e80e228a894d625f268918facea7fb309c86bd4325b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Web Components update - more time to upgrade to v1 APIs | Blog | Chrome for Developers · web-8d3ef35fa2b30c4b · 2026-12-28 · 167a5108f2ff0a4c72458e80e228a894d625f268918facea7fb309c86bd4325b",
+      "url": ""
+    },
+    {
+      "edition": "web-207ef96571903180 · 2026-12-28 · 3e984264ed4b2f1e1b8d0cf81e66ffa2f4a9400f05e014653bfdd208ae242287",
+      "id": "source-744a058ffb35d709a29b8a5f",
+      "locator": "https://html.spec.whatwg.org/multipage/custom-elements.html",
+      "policy": {
+        "attribution": "HTML Standard · web-207ef96571903180 · 2026-12-28 · 3e984264ed4b2f1e1b8d0cf81e66ffa2f4a9400f05e014653bfdd208ae242287",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTML Standard · web-207ef96571903180 · 2026-12-28 · 3e984264ed4b2f1e1b8d0cf81e66ffa2f4a9400f05e014653bfdd208ae242287",
+      "url": ""
+    },
+    {
+      "edition": "web-985e3973a90481bc · 2026-12-28 · 3ce4a5b400f7185db6f53913c2a84d0429ffe25cb1a3a2bed5786600012c6042",
+      "id": "source-0af49cbed5576a5a4956ec74",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/is",
+      "policy": {
+        "attribution": "is HTML global attribute - HTML | MDN · web-985e3973a90481bc · 2026-12-28 · 3ce4a5b400f7185db6f53913c2a84d0429ffe25cb1a3a2bed5786600012c6042",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "is HTML global attribute - HTML | MDN · web-985e3973a90481bc · 2026-12-28 · 3ce4a5b400f7185db6f53913c2a84d0429ffe25cb1a3a2bed5786600012c6042",
+      "url": ""
+    },
+    {
+      "edition": "web-944986119d1b7aab · 2026-12-28 · c7d33808cbf9ab352d838aaec8004609afacd3d2040c1001f67ea8a6d4d6bc14",
+      "id": "source-3a1643cf9e449cd571f62116",
+      "locator": "https://web.dev/articles/declarative-shadow-dom",
+      "policy": {
+        "attribution": "Declarative Shadow DOM | web.dev · web-944986119d1b7aab · 2026-12-28 · c7d33808cbf9ab352d838aaec8004609afacd3d2040c1001f67ea8a6d4d6bc14",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Declarative Shadow DOM | web.dev · web-944986119d1b7aab · 2026-12-28 · c7d33808cbf9ab352d838aaec8004609afacd3d2040c1001f67ea8a6d4d6bc14",
+      "url": ""
+    },
+    {
+      "edition": "web-23ec570b5c021389 · 2026-12-28 · 7d796080c4c81e59908a8a851f4668f0dcdd19e8561bae02e1014321a82df01a",
+      "id": "source-ece188d1a9ce3cafb9f472aa",
+      "locator": "https://webkit.org/blog/13966/webkit-features-in-safari-16-4/",
+      "policy": {
+        "attribution": "WebKit Features in Safari 16.4 | WebKit · web-23ec570b5c021389 · 2026-12-28 · 7d796080c4c81e59908a8a851f4668f0dcdd19e8561bae02e1014321a82df01a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WebKit Features in Safari 16.4 | WebKit · web-23ec570b5c021389 · 2026-12-28 · 7d796080c4c81e59908a8a851f4668f0dcdd19e8561bae02e1014321a82df01a",
+      "url": ""
+    },
+    {
+      "edition": "PMC6092909 · 2026-12-28 · 8044a513aec4d75b4f4c395c34cc56d0bd0af91500aa8baf22b1bd662b735052",
+      "id": "source-93d89d6a2cd39a8f79b7acbc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6092909.1/PMC6092909.1.xml",
+      "policy": {
+        "attribution": "Epiviz Web Components: reusable and extensible component library to visualize functional genomic datasets · PMC6092909 · 2026-12-28 · 8044a513aec4d75b4f4c395c34cc56d0bd0af91500aa8baf22b1bd662b735052",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Epiviz Web Components: reusable and extensible component library to visualize functional genomic datasets · PMC6092909 · 2026-12-28 · 8044a513aec4d75b4f4c395c34cc56d0bd0af91500aa8baf22b1bd662b735052",
+      "url": ""
+    },
+    {
+      "edition": "web-5c707a487ddeb6af · 2026-12-28 · 030dae2ffa2c179d235ac5190a7efb9cc5e305f4a029246690b0cbef1f47e874",
+      "id": "source-9e59dbdf19399bd83ec1303e",
+      "locator": "https://nolanlawson.com/2022/11/28/shadow-dom-and-accessibility-the-trouble-with-aria/",
+      "policy": {
+        "attribution": "Shadow DOM and accessibility: the trouble with ARIA | Read the Tea Leaves · web-5c707a487ddeb6af · 2026-12-28 · 030dae2ffa2c179d235ac5190a7efb9cc5e305f4a029246690b0cbef1f47e874",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Shadow DOM and accessibility: the trouble with ARIA | Read the Tea Leaves · web-5c707a487ddeb6af · 2026-12-28 · 030dae2ffa2c179d235ac5190a7efb9cc5e305f4a029246690b0cbef1f47e874",
+      "url": ""
+    }
+  ],
+  "title": "Web Components",
+  "type": "Article"
+}
