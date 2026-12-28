@@ -1,6 +1,103 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9f2d23bc968f9f280c8176346049c2da75bd1112fe40f2afb32bda1c869cf931": [
+      [
+        72,
+        97,
+        "article-ea0efb8d62200fbc5ce73187"
+      ],
+      [
+        175,
+        185,
+        "article-f0346d8d2d7207658b32bc38"
+      ]
+    ],
+    "b5508959554acac7ec50043035b99155b0be02818fcfc69028c6c8372d4cf12a": [
+      [
+        515,
+        522,
+        "article-50747075d67578d24e74ec08"
+      ]
+    ],
+    "63fc4709aaffebc7f5019681f39680f03b3b25153a5adddb52a8878bcb10349f": [
+      [
+        262,
+        279,
+        "article-8d6ffd6b86345845738a85a5"
+      ],
+      [
+        528,
+        532,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ],
+      [
+        1115,
+        1135,
+        "article-8067e1cd52985d7c6eb26330"
+      ]
+    ],
+    "76cd15b0dd7ac393730e3ba80366de85e6a64b1553811cfa01d7573887ded855": [
+      [
+        250,
+        255,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "5301ec1023f855eaa3a42282166b83797d68f8c367f7601da053506fb46dcd6f": [
+      [
+        17,
+        27,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "refused": {
+    "b5508959554acac7ec50043035b99155b0be02818fcfc69028c6c8372d4cf12a": [
+      [
+        125,
+        142,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        220,
+        237,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "07a1900ab5eb83b1ccfa4ff7f0b1dab240036b7752149248989e920cc0a55d54": [
+      [
+        804,
+        808,
+        "article-9376358857ba4260ec57dc2c"
+      ],
+      [
+        1040,
+        1044,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "63fc4709aaffebc7f5019681f39680f03b3b25153a5adddb52a8878bcb10349f": [
+      [
+        439,
+        444,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "76cd15b0dd7ac393730e3ba80366de85e6a64b1553811cfa01d7573887ded855": [
+      [
+        378,
+        383,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "5098019274974ea916c3ce5550733f69f25f474def7cdcad24629f2c7ddd545a": [
+      [
+        624,
+        631,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Pilote de périphérique",
     "proper": false,
