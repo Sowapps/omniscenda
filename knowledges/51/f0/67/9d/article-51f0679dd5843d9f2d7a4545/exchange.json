@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Composant logiciel d'un navigateur web qui interprète le HTML et le CSS d'une page pour l'afficher à l'écran, comme Blink, Gecko ou WebKit.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/navigateurs",
+  "alias": "moteur-de-rendu",
+  "filename": "article-51f0679dd5843d9f2d7a4545.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0760e7d83dca7adde282bdbf7a387e44e7a45e81a40fc01ea1c9e429100f8492",
+    "layout.json": "20814803cf0a64e89f7c1a1153928953861885edea7102bf12e36d99b7f4f967",
+    "links.json": "fa344af9548af1ef802643dad580192e23e3461721ffa213abeb5b960379467b",
+    "record.json": "190284f9d9f0eefc72ac4fc2b4623e05faaa4e13dae1d0807191c8d56d7a97ac"
+  }
+}
