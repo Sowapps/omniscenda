@@ -1,9 +1,37 @@
 {
-  "texts": {},
+  "texts": {
+    "1251ed8aee0cf50d809386e0ce1d9a53104c9b3f873e373c57caa5c1636cc85a": [
+      [
+        23,
+        35,
+        "article-3cec1d46d8d0e7edb6412023"
+      ],
+      [
+        109,
+        119,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        635,
+        669,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "1a1bdc30ae558a64efec1430db4279caace475e6c4bec57eeb0d8f4e23b5ac83": [
+      [
+        1047,
+        1053,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Pénicilline",
+    "proper": false,
     "forms": [
+      "Pénicilline",
+      "pénicillines",
       "Pénicillines"
     ]
   }
