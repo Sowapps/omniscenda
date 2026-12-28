@@ -1,0 +1,204 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-5b05ca816a4cb411d62e3d43",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le jeûne intermittent est une manière d'organiser les repas dans le temps : des périodes sans manger, ou presque, alternent régulièrement avec des périodes d'alimentation habituelle. Il se définit par un rythme et non par une liste d'aliments. Il est surtout étudié chez des adultes en surpoids ou obèses, pour ses effets sur le poids et sur des marqueurs comme la glycémie, les lipides sanguins ou la tension artérielle. Une synthèse publiée en 2021 dans JAMA Network Open associe certaines formes à une baisse modérée du poids. La plupart des publications ne montrent cependant pas de supériorité sur les autres régimes pour maigrir, selon un article de l'Inserm repris par Santé.fr. Les effets à long terme sur les maladies cardiovasculaires et la mortalité restent à établir.",
+  "leadRefs": [
+    "source-e9265344cc3923ab425bf670",
+    "source-438bf75508de59124fad2829",
+    "source-cb4a45c6530360a79799d5de"
+  ],
+  "policy": {
+    "attribution": "Jeûne intermittent",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une définition aux contours variables",
+      "refs": [
+        "source-e9265344cc3923ab425bf670",
+        "source-438bf75508de59124fad2829",
+        "source-cb4a45c6530360a79799d5de"
+      ],
+      "text": "Il n'existe pas de définition unique du jeûne intermittent. Une revue parue en 2023 dans Nutrition Reviews le décrit comme une succession de cycles, avec des jeûnes de 12 à 24 heures séparés par des périodes d'alimentation normale. Elle y voit un mode d'alimentation, sans lien avec un type particulier de régime. Ses auteurs réservent le mot jeûne à des intervalles qui n'entraînent pas de carence nutritionnelle durable. Au-delà de 24 heures, ils parlent d'inanition, un état qu'ils jugent différent et nocif. Cette limite est celle de leur revue.\n\nD'autres travaux emploient le terme plus largement. Ils y incluent des jours où l'apport en calories est seulement réduit. L'article de l'Inserm repris par Santé.fr parle ainsi de « régimes intermittents » et retient comme point commun l'alternance entre restriction et alimentation normale. Cette diversité rend difficile d'étendre à toutes les formes un résultat obtenu avec une seule."
+    },
+    {
+      "heading": "Les principaux rythmes",
+      "refs": [
+        "source-e9265344cc3923ab425bf670",
+        "source-438bf75508de59124fad2829",
+        "source-2a4dbff0d9a540760b27f599"
+      ],
+      "text": "Trois grandes familles reviennent dans les études. La première est l'alimentation limitée dans le temps : tous les repas du jour sont pris dans une plage réduite. La revue de 2023 cite des jeûnes quotidiens de 12 à 16 heures.\n\nLa deuxième est hebdomadaire. Dans le régime dit 5:2, la personne mange normalement cinq jours et réduit ses apports les deux autres jours.\n\nLa troisième est le jeûne un jour sur deux, que la même revue range parmi les formes les plus intenses. Il existe en version stricte, sans aucune calorie les jours de jeûne, et en version dite modifiée, qui ne supprime pas tout apport. Un article publié en 2013 dans Nutrition Journal décrit ainsi des jours de jeûne où l'on consomme 25 % de ses besoins en énergie.\n\nCes descriptions correspondent à des protocoles d'étude. Elles ne constituent pas des recommandations."
+    },
+    {
+      "heading": "Ce qui change dans l'organisme",
+      "refs": [
+        "source-e9265344cc3923ab425bf670"
+      ],
+      "text": "Après un repas contenant des glucides, le corps utilise surtout le glucose. Il puise ensuite dans le glycogène, la réserve de glucose stockée dans le foie. Quand cette réserve diminue, il tire davantage son énergie des graisses. Il produit alors des corps cétoniques, des molécules que plusieurs organes, dont le cerveau, peuvent utiliser comme carburant.\n\nSelon la revue de 2023, cette bascule survient chez l'être humain entre 12 et 36 heures après l'apport de glucides, selon les réserves de glycogène et l'énergie dépensée. Elle précise que les corps cétoniques n'augmentent que très peu pendant les 24 premières heures. Un jeûne quotidien court ne garantit donc pas une bascule marquée.\n\nLes auteurs attribuent les bénéfices du jeûne surtout à une meilleure sensibilité à l'insuline, l'hormone qui aide les cellules à capter le glucose. Ils évoquent aussi l'autophagie, c'est-à-dire l'élimination par la cellule de ses propres déchets. L'existence de ces mécanismes ne prouve pas, à elle seule, un bénéfice pour la santé des personnes."
+    },
+    {
+      "heading": "Effets sur le poids et la masse maigre",
+      "refs": [
+        "source-438bf75508de59124fad2829",
+        "source-cb4a45c6530360a79799d5de",
+        "source-2a4dbff0d9a540760b27f599",
+        "source-395b80ac1d17a94fd5ea28b0",
+        "source-6edf36e637ae28131c297413"
+      ],
+      "text": "La synthèse de 2021 parue dans JAMA Network Open a réuni 11 méta-analyses d'essais randomisés, c'est-à-dire d'essais où le hasard décide du régime suivi. Sur 104 associations examinées, 28 étaient statistiquement significatives. Une seule de ces 28 reposait sur des preuves de haute qualité : le jeûne modifié un jour sur deux, suivi pendant 1 à 2 mois, était associé à un indice de masse corporelle (le poids rapporté à la taille) plus bas de 1,20 point en moyenne qu'avec une alimentation habituelle. Ce résultat concerne des adultes en bonne santé, en surpoids, obèses ou ayant un excès de graisse dans le foie.\n\nFace à une réduction continue des calories, cette forme de jeûne était associée, après 2 à 3 mois, à un poids inférieur de 1,65 kg en moyenne chez des adultes en surpoids ou obèses, avec des preuves de qualité modérée. Chez des adultes obèses qui la suivaient 2 à 6 mois, la masse non grasse, qui comprend les muscles, était aussi plus faible de 0,70 kg en moyenne.\n\nTrois petits essais originaux portent chacun sur un rythme différent. Le premier, publié en 2013 dans Nutrition Journal, a réparti 32 adultes de poids normal ou en surpoids entre un jeûne modifié un jour sur deux et un groupe témoin. Après 12 semaines, la perte de poids atteignait 5,2 kg en moyenne par rapport aux témoins, sans changement de la masse non grasse.\n\nLe deuxième, publié en 2025 dans BMC Nutrition, a comparé deux régimes réduisant chacun les calories de 25 % chez 28 femmes obèses non ménopausées, à risque accru de cancer du sein. Après 8 semaines, la perte moyenne était de 6,7 kg avec deux jours de forte restriction par semaine et de 6,2 kg avec une restriction quotidienne, des baisses jugées comparables. La masse non grasse a diminué de 1,2 kg en moyenne dans les deux groupes. Seules 9 et 11 participantes, respectivement, sont allées au bout.\n\nLe troisième, italien, publié en 2024 dans Journal of Translational Medicine, a suivi 8 semaines 41 adultes sans maladie métabolique ou cardiovasculaire diagnostiquée. Le poids a baissé de 2,46 % en moyenne dans le groupe qui devait jeûner 16 heures par jour. Il n'a pas changé significativement avec 14 ou 12 heures, ni sans restriction. Ces trois essais sont trop courts pour renseigner sur le maintien du poids.\n\nSur une durée plus longue, l'article de l'Inserm cite un essai chez 332 personnes obèses, réparties entre une réduction quotidienne des calories, une restriction une semaine sur deux et le régime 5:2. Après 12 mois, seules 146 étaient allées au bout, avec une perte modérée et similaire dans les trois groupes. Il rapporte des résultats semblables chez 109 personnes suivies 24 mois : perte similaire la première année pour les trois types de régimes, puis stabilisation. Il précise que ces données ne permettent pas de conclure pour d'autres régimes intermittents."
+    },
+    {
+      "heading": "Glycémie, cœur et autres pistes",
+      "refs": [
+        "source-438bf75508de59124fad2829",
+        "source-e9265344cc3923ab425bf670",
+        "source-cb4a45c6530360a79799d5de"
+      ],
+      "text": "La synthèse de 2021 relève aussi des associations favorables avec la glycémie à jeun, l'insuline à jeun, le cholestérol, les triglycérides et la tension artérielle, surtout chez des adultes en surpoids ou obèses. Ces mesures sont des marqueurs de risque. Leur amélioration ne démontre pas une baisse des infarctus ou des décès, et les auteurs demandent des essais plus longs sur ces questions.\n\nParmi ces marqueurs, seule l'insuline à jeun figure dans les résultats significatifs appuyés sur des preuves de qualité au moins modérée. Elle était plus basse chez des femmes en surpoids ou obèses ayant suivi le régime 5:2 pendant 3 à 6 mois que chez celles qui réduisaient leurs calories en continu.\n\nPour la maladie d'Alzheimer, la revue de 2023 s'appuie en grande partie sur des travaux chez l'animal et formule une hypothèse à tester. Pour le cancer, l'article de l'Inserm rappelle que des résultats favorables ont été obtenus chez des souris et qu'ils ne peuvent pas être généralisés à l'être humain. Chez les patients atteints de cancer, il souligne que les risques, notamment de dénutrition, l'emportent sur le bénéfice suggéré par les études précliniques."
+    },
+    {
+      "heading": "Effets indésirables et précautions",
+      "refs": [
+        "source-230cb96d51d9f63351c92bd2"
+      ],
+      "text": "Une méta-analyse publiée en 2024 dans Nutrition Journal a regroupé 15 essais randomisés et 1 365 adultes en surpoids ou obèses. Dans les groupes de jeûne intermittent, les effets les plus fréquents étaient la fatigue (14,5 %), les maux de tête (13,5 %), la constipation (10,2 %), les vertiges (9,8 %) et la diarrhée (7,8 %).\n\nLa fatigue, les maux de tête et les abandons n'étaient pas significativement plus fréquents que dans les groupes témoins. Les vertiges tendaient à l'être davantage quand les repas étaient pris dans une plage qui n'était pas avancée tôt dans la journée, mais l'écart n'était pas statistiquement significatif. Des événements graves ont été relevés chez 0,3 % des participants qui jeûnaient et 0,5 % des témoins. Les auteurs jugent toutefois la certitude faible pour la plupart de ces résultats. Les essais précisaient rarement comment la gravité des effets était classée, et la nature du régime empêchait de les mener en double insu, c'est-à-dire sans que participants et chercheurs sachent qui jeûne.\n\nCes chiffres mêlent des participants avec et sans diabète. L'un des essais, publié en 2023, portait ainsi sur 46 adultes ayant un diabète de type 2 traité par insuline. Les résultats globaux n'indiquent pas le risque propre aux personnes traitées pour un diabète, notamment celui d'hypoglycémie, une baisse excessive du sucre sanguin. Ils ne portent pas sur les enfants et ne permettent pas de préciser le risque pour les femmes enceintes ou les personnes ayant un trouble du comportement alimentaire. Les situations où le jeûne est déconseillé et l'adaptation éventuelle d'un traitement relèvent des recommandations professionnelles et d'une évaluation médicale."
+    },
+    {
+      "heading": "Suivre le rythme dans la durée",
+      "refs": [
+        "source-e9265344cc3923ab425bf670",
+        "source-cb4a45c6530360a79799d5de"
+      ],
+      "text": "La régularité est l'une des difficultés du jeûne intermittent. D'après la revue de 2023, la part de participants déclarant respecter le programme allait de 29 % à 92 % selon les essais. Elle était meilleure avec un jeûne quotidien de 16 heures, accompagné d'un rappel par application, qu'avec deux jours de restriction par semaine. Sur 12 mois, les abandons variaient de 18 % à 34 % dans les essais qu'elle cite, contre 26 % dans les groupes témoins.\n\nLe comportement pendant les périodes de repas compte aussi. L'article de l'Inserm indique que l'on ne sait pas encore clairement si les personnes compensent en mangeant davantage. Il signale des résultats suggérant qu'une restriction continue pourrait s'accompagner d'une alimentation plus variée que les régimes intermittents, mais il juge ces données hétérogènes."
+    },
+    {
+      "heading": "Ce que la recherche doit encore préciser",
+      "refs": [
+        "source-438bf75508de59124fad2829",
+        "source-cb4a45c6530360a79799d5de"
+      ],
+      "text": "Les méta-analyses réunies en 2021 portaient souvent sur des jeûnes de quelques mois. Elles mêlent aussi des rythmes, des populations et des régimes de comparaison différents. Un résultat face à une alimentation habituelle n'a pas le même sens qu'un résultat face à un autre régime : le premier indique si la méthode agit, le second si elle fait mieux.\n\nDeux questions dominent. La première est l'effet sur les accidents cardiovasculaires et la mortalité, pour lequel la synthèse de 2021 réclame un suivi prolongé. La seconde est de savoir quel rythme convient à quelle population, car les études solides manquent encore selon l'article de l'Inserm. Celui-ci estime que les régimes intermittents semblent globalement sûrs chez des personnes en bonne santé, sans que leur supériorité soit confirmée. Il donne la priorité à une alimentation équilibrée associée à une activité physique régulière."
+    }
+  ],
+  "slug": "article-5b05ca816a4cb411d62e3d43",
+  "sources": [
+    {
+      "edition": "PMC10413426 · 2026-12-27 · f5da080462a587ba01f5a2f584ca7d5bb5b7c2b1e457a9eea84f11f006a60959",
+      "id": "source-e9265344cc3923ab425bf670",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10413426.1/PMC10413426.1.xml",
+      "policy": {
+        "attribution": "Effects of intermittent fasting on cognitive health and Alzheimer’s disease · PMC10413426 · 2026-12-27 · f5da080462a587ba01f5a2f584ca7d5bb5b7c2b1e457a9eea84f11f006a60959",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Effects of intermittent fasting on cognitive health and Alzheimer’s disease · PMC10413426 · 2026-12-27 · f5da080462a587ba01f5a2f584ca7d5bb5b7c2b1e457a9eea84f11f006a60959",
+      "url": ""
+    },
+    {
+      "edition": "PMC8683964 · 2026-12-27 · e45b3e7c3b04e0c755911a2d0d480ef5a7ec4e6487383bf5c43dc04af147a345",
+      "id": "source-438bf75508de59124fad2829",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8683964.1/PMC8683964.1.xml",
+      "policy": {
+        "attribution": "Intermittent Fasting and Obesity-Related Health Outcomes · PMC8683964 · 2026-12-27 · e45b3e7c3b04e0c755911a2d0d480ef5a7ec4e6487383bf5c43dc04af147a345",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Intermittent Fasting and Obesity-Related Health Outcomes · PMC8683964 · 2026-12-27 · e45b3e7c3b04e0c755911a2d0d480ef5a7ec4e6487383bf5c43dc04af147a345",
+      "url": ""
+    },
+    {
+      "edition": "web-4b28a58da1445e4b · 2026-12-28 · a34dd8e0e1355e5df68c5b2f732bc3d8cd1520ff2db31b0d0ce201539c3e0808",
+      "id": "source-cb4a45c6530360a79799d5de",
+      "locator": "https://www.sante.fr/decryptage/nos-reponses/les-regimes-intermittents-plus-efficaces-pour-la-perte-de-poids-vraiment",
+      "policy": {
+        "attribution": "Les régimes intermittents, plus efficaces pour la perte de poids, vraiment ? | Santé.fr · web-4b28a58da1445e4b · 2026-12-28 · a34dd8e0e1355e5df68c5b2f732bc3d8cd1520ff2db31b0d0ce201539c3e0808",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les régimes intermittents, plus efficaces pour la perte de poids, vraiment ? | Santé.fr · web-4b28a58da1445e4b · 2026-12-28 · a34dd8e0e1355e5df68c5b2f732bc3d8cd1520ff2db31b0d0ce201539c3e0808",
+      "url": ""
+    },
+    {
+      "edition": "PMC3833266 · 2026-12-27 · 46b725386e797d5c052a4254400f6f59953fda3fca4fdd6a0bdd73ddebd070f2",
+      "id": "source-2a4dbff0d9a540760b27f599",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3833266.1/PMC3833266.1.xml",
+      "policy": {
+        "attribution": "Alternate day fasting for weight loss in normal weight and overweight subjects: a randomized controlled trial · PMC3833266 · 2026-12-27 · 46b725386e797d5c052a4254400f6f59953fda3fca4fdd6a0bdd73ddebd070f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Alternate day fasting for weight loss in normal weight and overweight subjects: a randomized controlled trial · PMC3833266 · 2026-12-27 · 46b725386e797d5c052a4254400f6f59953fda3fca4fdd6a0bdd73ddebd070f2",
+      "url": ""
+    },
+    {
+      "edition": "PMC12557943 · 2026-12-27 · 682fa81a04ccfe3b80c7ef4650936f7e0801ca8d86def782f31c87e2c0711c58",
+      "id": "source-395b80ac1d17a94fd5ea28b0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12557943.1/PMC12557943.1.xml",
+      "policy": {
+        "attribution": "A randomised controlled trial of short-term Intermittent Energy Restriction [IER] versus Continuous Energy Restriction [CER] on body fat stores and measures of insulin resistance in women with obesity at increased risk of breast cancer · PMC12557943 · 2026-12-27 · 682fa81a04ccfe3b80c7ef4650936f7e0801ca8d86def782f31c87e2c0711c58",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A randomised controlled trial of short-term Intermittent Energy Restriction [IER] versus Continuous Energy Restriction [CER] on body fat stores and measures of insulin resistance in women with obesity at increased risk of breast cancer · PMC12557943 · 2026-12-27 · 682fa81a04ccfe3b80c7ef4650936f7e0801ca8d86def782f31c87e2c0711c58",
+      "url": ""
+    },
+    {
+      "edition": "PMC11607941 · 2026-12-27 · 887dee32338309f54996a4ae5501167a3856d7cf74826a1918ebb0d996b792d6",
+      "id": "source-6edf36e637ae28131c297413",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11607941.1/PMC11607941.1.xml",
+      "policy": {
+        "attribution": "Impact of daily fasting duration on body composition and cardiometabolic risk factors during a time-restricted eating protocol: a randomized controlled trial · PMC11607941 · 2026-12-27 · 887dee32338309f54996a4ae5501167a3856d7cf74826a1918ebb0d996b792d6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Impact of daily fasting duration on body composition and cardiometabolic risk factors during a time-restricted eating protocol: a randomized controlled trial · PMC11607941 · 2026-12-27 · 887dee32338309f54996a4ae5501167a3856d7cf74826a1918ebb0d996b792d6",
+      "url": ""
+    },
+    {
+      "edition": "PMC11234547 · 2026-12-27 · 05d8cc548838b190e20ed206e99c33a27325dfb3866073f5b4f6079497bb0ef8",
+      "id": "source-230cb96d51d9f63351c92bd2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11234547.1/PMC11234547.1.xml",
+      "policy": {
+        "attribution": "Adverse events profile associated with intermittent fasting in adults with overweight or obesity: a systematic review and meta-analysis of randomized controlled trials · PMC11234547 · 2026-12-27 · 05d8cc548838b190e20ed206e99c33a27325dfb3866073f5b4f6079497bb0ef8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Adverse events profile associated with intermittent fasting in adults with overweight or obesity: a systematic review and meta-analysis of randomized controlled trials · PMC11234547 · 2026-12-27 · 05d8cc548838b190e20ed206e99c33a27325dfb3866073f5b4f6079497bb0ef8",
+      "url": ""
+    }
+  ],
+  "title": "Jeûne intermittent",
+  "type": "Article"
+}
