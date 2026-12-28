@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Apprentissage auto-supervisé",
+    "proper": false,
     "forms": [
+      "Apprentissage auto-supervisé",
+      "apprentissage autosupervisé",
       "Apprentissage autosupervisé",
       "Auto-apprentissage supervisé",
       "Self-supervised learning",
