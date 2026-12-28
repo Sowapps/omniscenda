@@ -1,9 +1,35 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "094093220256ae37040e560a12f6a0c69685e3b2d82a7ee182f5464cad00ca6f": [
+      [
+        544,
+        547,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "de601ab84e56a8d3fbbf089e70ce56214efda7244130d934a58fa2d3c5fa5292": [
+      [
+        785,
+        790,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "73681f7b96e3470faceff973cb68ab64406b526b3617746bbf43519baf11d08a": [
+      [
+        158,
+        161,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
   "names": {
     "title": "Rhinocéros laineux",
+    "proper": false,
     "forms": [
+      "Rhinocéros laineux",
+      "rhinocéros laineux",
       "Coelodonta antiquitatis",
       "Rhinocéros à narines cloisonnées"
     ]
