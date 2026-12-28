@@ -1,6 +1,26 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "0efed22bf79373ebba2bc65fc3a32b88f4f2b03c771f3b1c1e3f9e79895412ed": [
+      [
+        617,
+        628,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "e03c80ce854d8164b208a646f2ade6ef44cb8cb8cbc886e28df6872dd98cb2d2": [
+      [
+        120,
+        129,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        635,
+        644,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Estuaire",
     "proper": false,
