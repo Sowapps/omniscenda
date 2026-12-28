@@ -7,6 +7,7 @@
 - [Aquaporine](../../b6/13/e9/0d/article-b613e90d60192e5c510d112a/README.md)
 - [Dormance](../../13/99/8d/65/article-13998d656e0059ad5d57d0a6/README.md)
 - [Germination](../../89/50/1b/ec/article-89501becea06330fd9206e8b/README.md)
+- [Insuline](../../cb/d6/a5/72/article-cbd6a5726d779912151b60bf/README.md)
 - [Migration animale](../../90/b0/2f/b6/article-90b02fb6cbf8900f89c11b10/README.md)
 - [Mue](../../94/af/ae/fe/article-94afaefe8f75174da4a7caf2/README.md)
 - [Métamorphose biologique](../../ab/9f/9c/96/article-ab9f9c96d6e19176bcc56d2b/README.md)
