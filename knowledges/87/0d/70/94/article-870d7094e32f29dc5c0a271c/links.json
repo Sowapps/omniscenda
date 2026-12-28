@@ -1,10 +1,72 @@
 {
-  "texts": {},
+  "texts": {
+    "edf617ad46a8079c0e80cf6f0c419dbb7a3a52af0592286298d5cc06ea18f976": [
+      [
+        51,
+        56,
+        "article-813b424bd0ff951bab69cd84"
+      ],
+      [
+        107,
+        120,
+        "article-a1d24c82bcd3f58e240c632f"
+      ]
+    ],
+    "fc4fa7c60bf4a6a3f4e643be6d9b35266ba44b1a79cc7adedc746e32e1e88492": [
+      [
+        497,
+        506,
+        "article-9b4aea7b686d49b25e8d7c30"
+      ],
+      [
+        563,
+        567,
+        "article-0499164493f19f2b253121f1"
+      ]
+    ],
+    "b13321c913878ab935aede84051cfebf96766040bc0ce0ccb231db8d8232bd77": [
+      [
+        156,
+        166,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        818,
+        825,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "2acd4979d123202537705f78a7b8e2aa66f1a9d60b7d20f1777f4ee50a9a3a21": [
+      [
+        754,
+        760,
+        "article-f31260106ce1ddbb12ee0a50"
+      ]
+    ],
+    "a05ed2f435fa4750d30b51c8c781818be98e65287a243eaa65b5e9f2b8ec6e10": [
+      [
+        47,
+        66,
+        "article-4cfb9874a12358a7d93dd6fe"
+      ]
+    ],
+    "533fc8ab243ad0d5d4c863c213ad065ce2d61ba7773b733981f167af70cf6497": [
+      [
+        439,
+        444,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Nigirizushi",
+    "proper": false,
     "forms": [
+      "Nigirizushi",
+      "nigirizushis",
       "nigiri",
+      "nigiris",
       "nigiri-zushi",
       "nigiri sushi"
     ]
