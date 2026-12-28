@@ -3,8 +3,8 @@
   "meaning": "Symptôme médical, la fièvre est une élévation de la température du corps régulée par l'organisme, souvent en réponse à une infection.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "medecine/indicateurs",
+  "revision": 2,
+  "group": "medecine/maladies-et-symptomes",
   "alias": "fievre",
   "filename": "article-8497396e7682c087e70a9158.json",
   "order": [
@@ -14,9 +14,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "d11f29565dcc310e8099ce735a7949ad9e113885bc9e45f3772130421ee7f2e0",
+    "history.json": "69bef165e7046020ee26b25ac816b49957f04fa5448783a583488014eca0cce1",
     "layout.json": "ce67a3726f2d4bb68a98856a809bd894cdeaa2d89bf08768a46e9dc460e3cf60",
-    "links.json": "7140e1a2763d297c6486f1c20c10edd6efb1ef430a76876e3a6c88f23f2553d7",
-    "record.json": "190fae4b82263441bdba96deabaa2c9b26df60e052bf6999453534e67dafce6a"
+    "links.json": "8acbd21694ae305a1cb926b590b56d03791df6595419e8eb1c8d8f8563a6b920",
+    "record.json": "7d853fc2ece2bb006f537e4a7c479cc1a687e1f008d29c712fbf2e7d518bd4e4",
+    "revisions/1/record.json": "190fae4b82263441bdba96deabaa2c9b26df60e052bf6999453534e67dafce6a"
   }
 }

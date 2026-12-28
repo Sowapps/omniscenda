@@ -1,0 +1,182 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8497396e7682c087e70a9158",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La fièvre est une élévation de la température du corps, réglée par l'organisme, au-dessus de ses variations quotidiennes normales. C'est un symptôme et non une maladie en soi. Chez l'enfant, les infections en sont les causes les plus courantes, mais d'autres maladies ou un médicament peuvent aussi la provoquer. L'interpréter suppose de savoir que la température habituelle varie selon les personnes et l'heure, de tenir compte de la méthode de mesure et de rechercher la cause.",
+  "leadRefs": [
+    "source-533db5deefc3bd8bc0c59c39",
+    "source-8f752570377223e58c36ac67"
+  ],
+  "policy": {
+    "attribution": "Fièvre",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une définition générale et des seuils",
+      "refs": [
+        "source-533db5deefc3bd8bc0c59c39",
+        "source-be613335648e49b75ec64f85",
+        "source-b686952b719e1cc836a9d9c7"
+      ],
+      "text": "La température du corps change d'une personne à l'autre et au fil de la journée, avec un minimum le matin et un maximum en fin d'après-midi. Une revue médicale sur la fièvre de l'enfant, parue en 2017 dans Children, en déduit qu'aucune limite supérieure normale ne vaut pour tous. Elle définit donc la fièvre, de façon générale, comme une élévation réglée par l'organisme au-dessus des variations quotidiennes normales.\n\nDes seuils servent néanmoins de repères. Selon cette revue, la fièvre est souvent définie, pour les soins et la recherche, par une température centrale, celle des parties profondes du corps, de 38 °C ou plus. La Haute Autorité de santé, autorité sanitaire française, retient pour l'enfant une température centrale au-dessus de 38 °C, dans une fiche dont l'année n'est pas affichée. Elle ajoute des conditions : pas d'activité physique intense, un enfant normalement couvert et une pièce tempérée. Ces conditions écartent les situations où le corps s'échauffe à cause de l'exercice, des vêtements ou du milieu.\n\nChez l'adulte gravement malade, le repère est différent. Un document de consensus publié en 2024 par un comité de l'American Association for the Surgery of Trauma, société américaine de chirurgie des traumatismes, retient une température supérieure à 38,3 °C. Il renvoie aux recommandations publiées en 2023 par deux sociétés savantes américaines de réanimation et d'infectiologie. Il utilise une autre définition en cas de neutropénie, un manque de certains globules blancs. Le seuil de fièvre de l'adulte vu hors de l'hôpital n'est pas donné ici."
+    },
+    {
+      "heading": "Une température normale qui n'est pas immuable",
+      "refs": [
+        "source-8f752570377223e58c36ac67"
+      ],
+      "text": "Le repère de 37 °C date du XIXe siècle. En 1851, le médecin allemand Carl Wunderlich l'a établi à partir de mesures prises sous l'aisselle chez 25 000 patients de Leipzig, avec des valeurs normales allant de 36,2 à 37,5 °C. Une analyse plus récente de plus de 35 000 patients britanniques, citée par une étude parue en 2020 dans eLife, trouve une moyenne plus basse, de 36,6 °C dans la bouche.\n\nCette étude de 2020 a comparé trois groupes suivis aux États-Unis : d'anciens combattants de la guerre de Sécession, mesurés entre 1860 et 1940, les participants d'une enquête nationale de 1971 à 1975 et des patients enregistrés de 2007 à 2017. Elle estime que la température moyenne a diminué de 0,03 °C par décennie de naissance. Ses auteurs y voient un changement réel du corps humain. D'autres chercheurs avaient plutôt attribué l'écart à des défauts dans les mesures de Wunderlich. Les auteurs jugent cette explication peu probable, car la baisse apparaît aussi à l'intérieur du groupe le plus ancien.\n\nL'étude retrouve également des températures plus élevées chez les plus jeunes, chez les femmes, chez les personnes de plus forte corpulence et plus tard dans la journée. Elle porte sur la température habituelle, non sur la fièvre. Elle montre qu'une moyenne ne décrit pas chaque personne à chaque heure, mais elle ne fixe pas de nouvelle limite pour définir la fièvre."
+    },
+    {
+      "heading": "Le mécanisme et les causes",
+      "refs": [
+        "source-533db5deefc3bd8bc0c59c39",
+        "source-be613335648e49b75ec64f85",
+        "source-d7097045e922cf48dab75349",
+        "source-b686952b719e1cc836a9d9c7"
+      ],
+      "text": "La revue de 2017 sur l'enfant relie la fièvre à un changement de réglage. Des substances présentes dans l'organisme, les pyrogènes endogènes, modifient le niveau de température fixé par l'hypothalamus, une région du cerveau. L'hyperthermie est différente : le corps s'échauffe parce que sa régulation est dépassée ou défaillante, par exemple sous l'effet d'une chaleur intense. Selon cette revue, elle peut avoir des conséquences graves. La Haute Autorité de santé présente, elle, la fièvre de l'enfant comme un témoin de la réponse immunitaire, par laquelle l'organisme se défend.\n\nChez l'enfant, d'après la même revue, les infections sont les causes les plus courantes. Dans les pays industrialisés, quand ni l'histoire de la maladie ni l'examen n'expliquent la fièvre, il s'agit en majorité de maladies virales bénignes. Une minorité de ces enfants a une infection bactérienne grave, surtout urinaire. Les signes d'une infection virale ne suffisent pas à l'exclure, car les deux peuvent coexister.\n\nLa revue cite aussi des causes non infectieuses : des maladies où intervient le système immunitaire, des maladies inflammatoires, des tumeurs et la réaction à un médicament. La vaccination est une autre cause courante de fièvre chez le nourrisson. Cette liste n'est pas complète et la fréquence de chaque groupe n'est pas donnée ici.\n\nChez l'adulte en réanimation, les recommandations américaines de 2023 décrivent la fièvre comme fréquemment un indicateur précoce d'infection. Le consensus américain de 2024, consacré à la réanimation chirurgicale, précise que l'infection n'y est en cause que la moitié du temps. Les lésions des tissus sont une autre cause bien connue. À l'inverse, une personne âgée infectée peut ne pas avoir de fièvre. La fièvre ne désigne donc pas, à elle seule, le microbe ou l'organe en cause."
+    },
+    {
+      "heading": "Manifestations et signes de gravité chez l'enfant",
+      "refs": [
+        "source-be613335648e49b75ec64f85",
+        "source-533db5deefc3bd8bc0c59c39",
+        "source-62fb1be3997841d69543eb81"
+      ],
+      "text": "Un enfant fébrile peut changer de comportement : il est parfois abattu, mange moins, a mal à la tête ou réduit ses activités. Selon la Haute Autorité de santé, ces changements témoignent eux aussi de la réponse immunitaire et peuvent s'accompagner d'un inconfort.\n\nLa gravité ne se lit pas seulement sur le thermomètre. La revue de 2017 sur l'enfant signale qu'une température supérieure à 39 °C est associée à un risque plus élevé d'infection bactérienne grave, mais qu'une température plus basse ne permet pas de l'écarter. Elle range parmi les signes d'alerte une peau pâle, marbrée, grisâtre ou bleutée, une respiration ou un cœur rapides et des urines moins abondantes. Elle y ajoute une activité réduite : l'enfant s'alimente mal, ne sourit pas, réagit peu, est léthargique ou pousse un cri faible et aigu. Le renflement de la fontanelle, zone souple du crâne du bébé, peut signaler une méningite bactérienne, infection des enveloppes du cerveau, mais aussi avoir une cause plus bénigne.\n\nLa fiche de la Haute Autorité de santé, reprise par le portail public Santé.fr, mentionne également parmi les signes de gravité une respiration difficile, une conscience altérée, des grognements et une raideur de la nuque. Elle accorde aussi une place à la perception des parents.\n\nLe très jeune âge compte. D'après la revue de 2017, le risque d'infection bactérienne grave est plus élevé avant 3 mois qu'à tout autre âge de l'enfance, et les signes inquiétants peuvent alors manquer. Ces éléments concernent l'enfant et ne peuvent pas être transposés tels quels à l'adulte."
+    },
+    {
+      "heading": "Des mesures plus ou moins fiables",
+      "refs": [
+        "source-533db5deefc3bd8bc0c59c39",
+        "source-b686952b719e1cc836a9d9c7",
+        "source-d7097045e922cf48dab75349"
+      ],
+      "text": "La valeur affichée dépend de l'endroit du corps où l'on mesure. Chez l'enfant, la revue de 2017 considère la voie rectale comme la plus exacte pour estimer la température centrale. Les recommandations professionnelles qu'elle rapporte divergent pourtant. L'American Academy of Pediatrics, société savante américaine de pédiatrie, recommande cette voie avant 4 ans. D'autres la déconseillent pour des raisons de sécurité, de commodité et d'inconfort. La revue l'indique comme contre-indiquée chez l'enfant dont les défenses immunitaires sont affaiblies.\n\nToujours selon cette revue, la bouche compte parmi les endroits les plus exacts, mais ne convient pas avant 5 ans. La mesure sous l'aisselle est pratique et raisonnablement exacte, mais elle repère moins bien la fièvre que la mesure rectale. Chez le nouveau-né, elle est jugée aussi fiable que celle-ci, même si les valeurs tendent à être plus basses de 0,25 °C à 0,5 °C.\n\nChez l'adulte gravement malade, le consensus américain de 2024 tient les sondes placées dans l'œsophage et les capteurs des sondes urinaires pour plus exacts que l'aisselle ou le tympan. Il précise qu'une mesure centrale n'est pas toujours nécessaire. Les recommandations américaines de 2023 jugent elles aussi moins fiables l'aisselle, le tympan et les thermomètres appliqués sur la tempe. Ces jugements sur l'aisselle ne portent pas sur les mêmes personnes : l'un concerne le nouveau-né, les autres l'adulte gravement malade. Le choix de la méthode relève de recommandations professionnelles et varie selon l'âge et la situation."
+    },
+    {
+      "heading": "La recherche de la cause",
+      "refs": [
+        "source-be613335648e49b75ec64f85",
+        "source-533db5deefc3bd8bc0c59c39",
+        "source-b686952b719e1cc836a9d9c7",
+        "source-d7097045e922cf48dab75349"
+      ],
+      "text": "Mesurer la fièvre ne donne pas son origine. Pour l'enfant, la Haute Autorité de santé rappelle qu'un examen complet est nécessaire, notamment pour rechercher une infection bactérienne sévère. Elle en donne pour exemple le purpura, des taches rouges ou violacées dues à du sang présent dans la peau. Avant 3 mois, l'examen ne suffit pas à repérer les nourrissons à risque : la revue de 2017 rapporte qu'une observation à l'hôpital et des analyses, dont celles des urines et du sang, sont recommandées.\n\nChez l'adulte en réanimation chirurgicale, le consensus américain de 2024 préconise d'envisager toutes les origines possibles, infectieuses ou non, puis de choisir les examens selon les signes et les risques du patient. Il met en cause les séries systématiques de cultures, des analyses qui cherchent à faire pousser des microbes. Selon lui, la fièvre seule ne doit pas déclencher de cultures de sang. Celles-ci peuvent en revanche être motivées par un sepsis, c'est-à-dire l'atteinte d'organes provoquée par une infection.\n\nLes recommandations américaines de 2023 portent sur l'adulte en réanimation dont l'immunité n'est pas sévèrement affaiblie. Leurs auteurs reconnaissent que la plupart d'entre elles reposent sur des preuves faibles. Ils appellent à améliorer la mesure non invasive de la température centrale, l'imagerie et les tests microbiologiques. Ces textes sur la réanimation ne décrivent pas ce qui se fait pour toute fièvre en ville."
+    },
+    {
+      "heading": "Traiter l'inconfort plutôt que le chiffre",
+      "refs": [
+        "source-be613335648e49b75ec64f85",
+        "source-533db5deefc3bd8bc0c59c39"
+      ],
+      "text": "Il faut distinguer la prise en charge de la cause et celle de la fièvre elle-même. Les antipyrétiques sont des médicaments qui abaissent la température. Chez l'enfant, la revue de 2017 souligne que la réponse à ces médicaments ne permet pas de prédire la gravité de la maladie, car elle est semblable dans les infections bactériennes et virales.\n\nPour l'enfant, la Haute Autorité de santé fixe comme objectif du traitement la disparition de l'inconfort et non le retour à une température normale. La revue de 2017 fait elle aussi de l'inconfort la cible principale.\n\nCette revue traite de deux antipyrétiques, le paracétamol et l'ibuprofène, un anti-inflammatoire. Elle les considère comme sûrs lorsqu'ils sont utilisés de manière appropriée, avec des effets indésirables rares. Les plus graves sont une atteinte du foie pour le paracétamol, une atteinte aiguë des reins et des saignements digestifs pour l'ibuprofène. Des erreurs de dose ou de fréquence sont souvent en cause, mais ces effets peuvent aussi survenir à dose correcte, surtout en présence de facteurs de risque comme la déshydratation. Le choix du médicament, sa dose et ses contre-indications relèvent de recommandations professionnelles et dépendent notamment de l'âge.\n\nL'emploi des antipyrétiques chez l'adulte n'est pas détaillé ici."
+    }
+  ],
+  "slug": "article-8497396e7682c087e70a9158",
+  "sources": [
+    {
+      "edition": "PMC5615271 · 2026-12-27 · f0d0bd1b079810df28ac8b85e87661d111ce24d724e9b97405d6e2095a3dcab0",
+      "id": "source-533db5deefc3bd8bc0c59c39",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5615271.1/PMC5615271.1.xml",
+      "policy": {
+        "attribution": "Fever in Children: Pearls and Pitfalls · PMC5615271 · 2026-12-27 · f0d0bd1b079810df28ac8b85e87661d111ce24d724e9b97405d6e2095a3dcab0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fever in Children: Pearls and Pitfalls · PMC5615271 · 2026-12-27 · f0d0bd1b079810df28ac8b85e87661d111ce24d724e9b97405d6e2095a3dcab0",
+      "url": ""
+    },
+    {
+      "edition": "PMC6946399 · 2026-12-27 · 66dbed5cb81f8ac8db1037fdfbfe5beeb89a6ec888cb585829b17efc21a3d212",
+      "id": "source-8f752570377223e58c36ac67",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6946399.1/PMC6946399.1.xml",
+      "policy": {
+        "attribution": "Decreasing human body temperature in the United States since the Industrial Revolution · PMC6946399 · 2026-12-27 · 66dbed5cb81f8ac8db1037fdfbfe5beeb89a6ec888cb585829b17efc21a3d212",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Decreasing human body temperature in the United States since the Industrial Revolution · PMC6946399 · 2026-12-27 · 66dbed5cb81f8ac8db1037fdfbfe5beeb89a6ec888cb585829b17efc21a3d212",
+      "url": ""
+    },
+    {
+      "edition": "web-22bce6e29f18f82c · 2026-12-27 · 58f544aa6bd17e8d41281621df4451631ebce48814c977d547a3c109efc8169c",
+      "id": "source-be613335648e49b75ec64f85",
+      "locator": "https://www.has-sante.fr/jcms/c_2674284/fr/prise-en-charge-de-la-fievre-chez-l-enfant",
+      "policy": {
+        "attribution": "Haute Autorité de Santé - Prise en charge de la fièvre chez l'enfant · web-22bce6e29f18f82c · 2026-12-27 · 58f544aa6bd17e8d41281621df4451631ebce48814c977d547a3c109efc8169c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haute Autorité de Santé - Prise en charge de la fièvre chez l'enfant · web-22bce6e29f18f82c · 2026-12-27 · 58f544aa6bd17e8d41281621df4451631ebce48814c977d547a3c109efc8169c",
+      "url": ""
+    },
+    {
+      "edition": "PMC11149120 · 2026-12-27 · 3cd861530b68682250401519668f966b1dd6d03e3b206293002d69b977f9aa70",
+      "id": "source-b686952b719e1cc836a9d9c7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11149120.1/PMC11149120.1.xml",
+      "policy": {
+        "attribution": "Fever and infections in surgical intensive care: an American Association for the Surgery of Trauma Critical Care Committee clinical consensus document · PMC11149120 · 2026-12-27 · 3cd861530b68682250401519668f966b1dd6d03e3b206293002d69b977f9aa70",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fever and infections in surgical intensive care: an American Association for the Surgery of Trauma Critical Care Committee clinical consensus document · PMC11149120 · 2026-12-27 · 3cd861530b68682250401519668f966b1dd6d03e3b206293002d69b977f9aa70",
+      "url": ""
+    },
+    {
+      "edition": "web-1d044cf6ceb2fdf3 · 2026-12-27 · 86732ec78a7fda6ce0ca44362771de3d2bd40ebb706700688708f7329853eeff",
+      "id": "source-d7097045e922cf48dab75349",
+      "locator": "https://sccm.org/clinical-resources/guidelines/guidelines/guidelines-for-evaluating-new-fever-adult-icu",
+      "policy": {
+        "attribution": "SCCM and IDSA Guidelines for Evaluating New Fever in Adult Patients in the ICU · web-1d044cf6ceb2fdf3 · 2026-12-27 · 86732ec78a7fda6ce0ca44362771de3d2bd40ebb706700688708f7329853eeff",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SCCM and IDSA Guidelines for Evaluating New Fever in Adult Patients in the ICU · web-1d044cf6ceb2fdf3 · 2026-12-27 · 86732ec78a7fda6ce0ca44362771de3d2bd40ebb706700688708f7329853eeff",
+      "url": ""
+    },
+    {
+      "edition": "web-28dd266924293b65 · 2026-12-27 · 90c51d013ac8d5f8749fb9155fc8d437cf5a36d223b6492034a84c4f7388e412",
+      "id": "source-62fb1be3997841d69543eb81",
+      "locator": "https://www.sante.fr/prise-en-charge-de-la-fievre-chez-lenfant",
+      "policy": {
+        "attribution": "Prise en charge de la fièvre chez l'enfant | Santé.fr · web-28dd266924293b65 · 2026-12-27 · 90c51d013ac8d5f8749fb9155fc8d437cf5a36d223b6492034a84c4f7388e412",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Prise en charge de la fièvre chez l'enfant | Santé.fr · web-28dd266924293b65 · 2026-12-27 · 90c51d013ac8d5f8749fb9155fc8d437cf5a36d223b6492034a84c4f7388e412",
+      "url": ""
+    }
+  ],
+  "title": "Fièvre",
+  "type": "Article"
+}
