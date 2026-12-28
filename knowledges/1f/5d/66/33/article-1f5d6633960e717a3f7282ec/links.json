@@ -1,9 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "919b95ed4ee12e8f998c492283926f18da9105b04c8b081f88d6b9e40b04a396": [
+      [
+        55,
+        81,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ]
+  },
+  "refused": {
+    "cc19ff1adf86e81674c8fd1a502827b0063f959eae79819efd96cf2d9cd2b236": [
+      [
+        889,
+        897,
+        "article-b1a4052f4b5e2455379b681c"
+      ],
+      [
+        889,
+        897,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ],
+    "37ec1c98a716670409a7763a0a50aafe89ccfb7efd16b6eaa1909bcb729654e8": [
+      [
+        1140,
+        1146,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "49431cc761d723080e06170b2319787de2eb9745784106410d4c13f96ed3764a": [
+      [
+        501,
+        507,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ]
+  },
   "names": {
     "title": "Saint-Guilhem-le-Désert",
+    "proper": true,
     "forms": [
+      "Saint-Guilhem-le-Désert",
       "Sant Guilhèm dau Desèrt"
     ]
   }
