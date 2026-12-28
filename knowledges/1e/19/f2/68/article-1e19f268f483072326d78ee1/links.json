@@ -1,9 +1,54 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ae6fc07a4b587df05fada54247e711d4a6efec484d85d0898ccaa9d02913467b": [
+      [
+        779,
+        788,
+        "article-831767b98b5315476f265197"
+      ]
+    ],
+    "0f8b0d5e26b8011594a71c9772b1eaa8f888841ea43d299f5f6054d21ab963f8": [
+      [
+        613,
+        632,
+        "article-4cfb9874a12358a7d93dd6fe"
+      ],
+      [
+        992,
+        1005,
+        "article-306d557e19ad71acbe11cba7"
+      ]
+    ],
+    "ea43267595ad4b27fa9ae91aeb9a85cfaf1b332ef05775b6e0e9d17cea6a6b43": [
+      [
+        305,
+        315,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "0f8b0d5e26b8011594a71c9772b1eaa8f888841ea43d299f5f6054d21ab963f8": [
+      [
+        42,
+        49,
+        "article-ce5f05226b39a08e10833910"
+      ],
+      [
+        663,
+        669,
+        "article-831767b98b5315476f265197"
+      ]
+    ]
+  },
   "names": {
     "title": "Hamburger végétarien",
+    "proper": false,
     "forms": [
+      "Hamburger végétarien",
+      "Hamburgers végétariens",
+      "Burger végétarien",
+      "Burgers végétariens",
       "burger végétarien",
       "hamburger sans viande",
       "burger sans viande",
