@@ -1,9 +1,26 @@
 {
-  "texts": {},
+  "texts": {
+    "da1b0d757e75783a64eddf8d8227d8f038fca74c992675e8f27e141bf4037948": [
+      [
+        425,
+        437,
+        "article-e26a55080130b6358b608f03"
+      ]
+    ],
+    "2347a5c674251edd7b446ae3710236ce30d83f1e05ff1494e39e3f11b7252adf": [
+      [
+        65,
+        73,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Antisepsie",
+    "proper": false,
     "forms": [
+      "Antisepsie",
       "méthode antiseptique"
     ]
   }
