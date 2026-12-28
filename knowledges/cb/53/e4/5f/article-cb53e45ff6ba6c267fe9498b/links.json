@@ -1,6 +1,35 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "d1e98e34f63a4687921092c76d4c5144ab00c226c4111b52b2685aede205860e": [
+      [
+        55,
+        60,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "864dd4695d1c4a6e45ec8608c2f8ba8e8f3766715be44a224185a152c1e0f4d5": [
+      [
+        186,
+        189,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "7e9c1c0e960baa2843ea4383b5f553d399e33899c7bf036270dc4a9eba071012": [
+      [
+        1221,
+        1224,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "227dcfbdde1768d15c50b463cf3c4afe2ce4bfc07cc8a5255f82370238bf2ab2": [
+      [
+        183,
+        192,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Panda géant",
     "proper": false,
