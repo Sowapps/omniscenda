@@ -3,8 +3,11 @@
   "refused": {},
   "names": {
     "title": "Synthèse vocale",
+    "proper": false,
     "forms": [
+      "Synthèse vocale",
       "synthèse de la parole",
+      "synthèses vocales",
       "synthèse de parole",
       "text-to-speech",
       "TTS"
