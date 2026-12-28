@@ -334,7 +334,7 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
 
 
 def judged(folder, base, invoke):
-    """Whether a completion follows the health rules. A mark set by the look of a title is judged again, once, before the study begins."""
+    """Whether a completion follows the health rules. A missing mark, or one set by the look of a title, is judged once by an agent before the study begins."""
     path, group = folder / "health.json", base.meta["group"]
     if path.exists():
         row = json.loads(path.read_bytes())
@@ -344,8 +344,6 @@ def judged(folder, base, invoke):
         return group.startswith("medecine/") or marked, 0
     if (folder / "state.json").exists():  # A study already begun keeps the rules it was given.
         return bool(marked or marked is None and (HEALTH.search(base.title) or HEALTH.search(group))), 0
-    if marked is None and not (HEALTH.search(base.title) or HEALTH.search(group)):
-        return False, 0
     from knowledge_subjects import named
     place = named(group)
     try:

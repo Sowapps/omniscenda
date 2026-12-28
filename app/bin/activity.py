@@ -10,7 +10,7 @@ import time
 
 SIGN = "activity.json"
 QUIET = 1800     # Seconds without any change after which nobody works any more. The end of an answer is not the end of a conversation.
-DECLARED = 5400  # Seconds for which a declared work holds without another sign.
+DECLARED = 5400  # Seconds for which a declared work holds where no file can tell the silence.
 CLOSING = 300    # Seconds in which a conversation still changes after its rest was declared.
 
 
@@ -42,4 +42,5 @@ def busy(home, now=None):
     seen, works, rests = last(row), *(row.get(key) if isinstance(row.get(key), (int, float)) else 0 for key in ("works", "rests"))
     if rests and rests >= works and seen <= rests + CLOSING:
         return False
-    return now - seen < QUIET or 0 <= now - works < DECLARED
+    # Where a conversation is known its silence alone decides, so that a session that was cut never holds the pace longer.
+    return now - max(seen, works) < (QUIET if seen else DECLARED)

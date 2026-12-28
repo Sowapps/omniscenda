@@ -105,9 +105,13 @@ class Completion(unittest.TestCase):
             self.assertIn("catalogue", os.environ["OS_KNOWLEDGE_HOME"])
             return self.result
 
+        def answered(prompt, schema, *rest, **options):
+            # The mark of a text outside medicine is judged again before its completion. Here the agent keeps it.
+            return dict(health="yes", reason="Le sujet reste suivi.") if "health" in schema["properties"] else (invoke or self.invoke)(prompt, schema, *rest, **options)
+
         with patch.object(writer, "accepted", accepted), patch.object(writer, "laid_out", layout or self.layout):
             return writer.acquire(TITLE, self.trade, self.root, complete=True, request="title-test", target=KEY,
-                                  run=self.draft, invoke=invoke or self.invoke, say=lambda text: None)
+                                  run=self.draft, invoke=answered, say=lambda text: None)
 
     def test_completion_clears_the_mark_and_rebinds_the_same_image_after_acceptance(self):
         basis = self.install(image=True)

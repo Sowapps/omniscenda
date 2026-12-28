@@ -8,7 +8,7 @@ python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
 subject a title means: `status` shows the request and its numbered meanings. `start` changes nothing when OS already runs.
 `stop` cuts the writings where they stand. They go on at the next start.
 `pace` tells how many titles OS writes at once: one while the supervisor works, as many as the host carries after 30 minutes without any activity. OS looks at the
-time of the conversation file of the holder. `work` declares an activity for 90 minutes, `rest` ends it at once.
+time of the conversation file of the holder. `work` declares an activity, for 90 minutes when there is no such file, and `rest` ends it at once.
 `question` asks in plain words. OS answers from the published knowledges, and writes or completes what is missing. `answer` shows where it stands.
 `allow` starts the writings chosen among those that `answer` proposes, or none.
 `invite` opens an account that asks questions and launches writings. It leaves a page in share/, behind the sign-in of the forge, with a link that

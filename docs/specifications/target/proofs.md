@@ -24,13 +24,13 @@ The operator approved the plan OS-PREUVES version 1 on 28 December 2026. [Questi
 ## Order without an empty queue
 
 - After 40 deliveries, or two hours after the last time, the next titles wait until the writings at work have ended. The links, the subjects and the topics are then looked at, and the titles go on. A quota or a fault never holds the titles for that.
-- Every text written until 28 December 2026 is compared once with the whole plan. A text changes its domain only when a second agent, who does not know which place is the present one, chooses the other. A doubt changes nothing. Its words, sources, address and editions stay.
+- Every text written until 28 December 2026 is compared once with the whole plan. A text changes its domain only when a second agent, who does not know which place is the present one, chooses the other. A doubt changes nothing. Only the edition that was read can move: when another one came in between, the text is looked at again. Its words, sources, address and editions stay.
 
 ## Pace
 
 - While someone works on the host, one title is written at a time. A writing at work is never cut for that. The host and quota limits stay as they are.
 - The program reads the time of the last change of one file and never its content. An instance without this file, such as production, waits for nobody.
-- A command declares a work or a rest. A session that is cut declares nothing, so the silence alone brings the pace back.
+- A command declares a work or a rest. A session that is cut declares nothing, so the silence alone brings the pace back, also after a declared work.
 
 ## Acceptance
 

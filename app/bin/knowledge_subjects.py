@@ -77,7 +77,8 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
 
     Inside a domain only an added topic can take a text. Another domain takes one only when a second reader agrees.
 
-    A decision is saved before its move. After a cut the move is finished as it was decided, and nothing is asked again.
+    A decision is saved before its move, with the edition that was read. After a cut the move is finished as it was decided, and nothing is asked again.
+    An edition published in between was read by nobody: its decision falls and the text is looked at again.
     """
     dossiers = catalogue.dossiers()
     placed, moved = dict(placed), []
@@ -86,6 +87,10 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
         for key, row in list(placed.items()):
             if isinstance(row, dict):
                 base = Catalogue(exchange.current(), exchange.origin).dossiers(only=key).get(key)
+                if base and not base.withdrawn and base.meta["group"] != row["to"] and base.revision != row.get("revision"):
+                    del placed[key]
+                    save(placed)
+                    continue
                 if base and not base.withdrawn and base.meta["group"] != row["to"]:
                     move(exchange, key, base.revision, base.title, row["to"])
                     moved.append(base.title)
@@ -128,7 +133,7 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
                     usage = {}
                     wanted = subjects.between(dossiers[key].entry["article"], named(group), topic, invoke, usage)
                     asked, tokens = asked + 1, tokens + (usage.get("total_tokens") or 0)
-                placed[key] = dict(to=topic["placement"], since=looked) if wanted else looked
+                placed[key] = dict(to=topic["placement"], since=looked, revision=dossiers[key].revision) if wanted else looked
             save(placed)
             finish()
             seen += len(batch)

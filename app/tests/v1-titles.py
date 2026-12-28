@@ -590,11 +590,11 @@ class Titles(unittest.TestCase):
         self.assertTrue(judged("diet", base("alimentation/nutrition", True, "Régime cétogène"), "unsure"))
         self.assertEqual(len(asked), 2)
         self.assertTrue(judged("care", base("medecine/disciplines", False)))
-        self.assertFalse(judged("rock", base("terre/roches", title="Basalte")))
+        self.assertTrue(judged("drug", base("chimie/molecules", title="Aspirine"), "yes"))  # An old text without a mark, whose title shows nothing.
         (self.root / "begun").mkdir()
         (self.root / "begun/state.json").write_text("{}")
         self.assertTrue(judged("begun", base("alimentation/nutrition", True)))
-        self.assertEqual(len(asked), 2)
+        self.assertEqual(len(asked), 3)
 
     def test_a_long_queue_makes_room_for_the_links_and_the_topics(self):
         clock, log = [time.time()], []
@@ -648,7 +648,11 @@ class Titles(unittest.TestCase):
                 thread.join(10)
         later = now + 2 * activity.QUIET
         activity.declare(self.home, works=later)
+        # A declared work ends with the silence of a known conversation, and later only where no file can tell it.
+        self.assertEqual([activity.busy(self.home, later + seconds) for seconds in (0, activity.QUIET - 1, activity.QUIET)], [True, True, False])
+        activity.declare(self.home, watch=str(self.root / "none"))
         self.assertEqual([activity.busy(self.home, later + seconds) for seconds in (0, activity.DECLARED - 1, activity.DECLARED)], [True, True, False])
+        activity.declare(self.home, watch=str(talk))
         activity.declare(self.home, works=None, rests=now)
         self.assertFalse(activity.busy(self.home, now + 1))
         os.utime(talk, (now + activity.CLOSING + 1,) * 2)  # A new message ends the rest that was declared.
@@ -1019,7 +1023,12 @@ class Titles(unittest.TestCase):
         # Cut right after the first decision was saved, before its move.
         with patch.object(knowledge_subjects, "move", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
             knowledge_subjects.sort(trade, catalogue, {}, rows, invoke, 9, lambda text: None, lambda placed: saved.append(json.loads(json.dumps(placed))), whole="")
-        self.assertEqual(saved[-1][keys[0]], dict(to="medecine/nouvelle-rubrique", since="2026-12-27"))
+        self.assertEqual(saved[-1][keys[0]], dict(to="medecine/nouvelle-rubrique", since="2026-12-27", revision=dossiers[keys[0]].revision))
+        # An edition that nobody read never moves on an earlier opinion. The text is looked at again.
+        stale, dropped = {**saved[-1], keys[0]: dict(saved[-1][keys[0]], revision=dossiers[keys[0]].revision - 1)}, []
+        with patch.object(knowledge_subjects, "move", side_effect=AssertionError):
+            again = knowledge_subjects.sort(trade, catalogue, stale, rows, lambda prompt, *rest, usage, **options: dropped.append(len(json.loads(prompt)["rows"])) or dict(moves=[]), 9, lambda text: None, whole="")
+        self.assertEqual((dropped, again["moved"]), ([1], []))
         found = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), saved[-1], rows, lambda *rest, **options: self.fail("asked twice"), 9, lambda text: None,
                                         lambda placed: saved.append(dict(placed)), whole="")
         read = exchange.Catalogue(trade.current()).dossiers()
