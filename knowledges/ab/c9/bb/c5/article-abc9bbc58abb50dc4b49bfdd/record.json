@@ -1,0 +1,159 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-abc9bbc58abb50dc4b49bfdd",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le paillage est une technique agricole et horticole qui consiste à couvrir le sol d'une couche de matériaux : paille, compost ou copeaux de bois, mais aussi graviers, papier ou film plastique. Cette couverture s'appelle un paillis. Elle sert surtout à ralentir l'évaporation de l'eau, à modifier la température du sol et à gêner les adventices, c'est-à-dire les plantes qui poussent sans avoir été semées ou plantées, couramment appelées mauvaises herbes. La technique se pratique au pied d'un arbuste comme sur de vastes cultures. En Chine, environ 13 % des terres cultivées étaient ainsi couvertes de film plastique en 2012, selon une synthèse publiée en 2020 dans la National Science Review. Les effets d'un paillis dépendent de sa matière, de la culture et du climat. Le plastique, souvent efficace pour les rendements, peut aussi laisser des résidus durables dans la terre.",
+  "leadRefs": [
+    "source-c73f3c0eafff821fe8165b6a",
+    "source-ede0addaee280b36f520e4dc",
+    "source-0bda75f25dd3ff1618b3c1bc",
+    "source-0c324417b514bd9be545241b"
+  ],
+  "policy": {
+    "attribution": "Paillage",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des paillis qui se décomposent, d'autres non",
+      "refs": [
+        "source-ede0addaee280b36f520e4dc",
+        "source-0c324417b514bd9be545241b"
+      ],
+      "text": "On distingue d'ordinaire deux familles. Les paillis organiques proviennent de matières végétales ou animales : paille, feuilles mortes, tontes de gazon, écorces, copeaux, sciure, fumier ou compost. Les organismes du sol les décomposent peu à peu, et il faut donc s'attendre à les voir disparaître. Selon une revue scientifique parue en 2022 dans Polymers, des apports répétés de compost pendant plusieurs années peuvent accroître la teneur du sol en matière organique. Les paillis inertes, eux, ne se décomposent pas ou très difficilement. Ce groupe réunit des matériaux minéraux, comme le gravier, les galets, la pierre ponce ou la brique concassée, et des produits fabriqués, comme le verre, le caoutchouc et le plastique.\n\nLa frontière n'est pas toujours nette à l'usage. Les écorces de pin et certains bois de conifères se dégradent lentement. Le papier, fait de fibres de cellulose, se dégrade au contraire vite : il se déchire facilement lorsqu'il est humide et convient mal aux cultures longues.\n\nL'auteur du blog horticole Laidback Gardener propose un autre classement, fondé sur l'usage. Il sépare les paillis surtout décoratifs, posés là où l'on ne compte plus semer ni planter régulièrement, des paillis destinés d'abord à aider les cultures. Les premiers limitent aussi les mauvaises herbes et les arrosages, mais enrichissent peu le sol, du moins dans l'immédiat."
+    },
+    {
+      "heading": "De la paille des fraisiers au film de polyéthylène",
+      "refs": [
+        "source-ede0addaee280b36f520e4dc",
+        "source-0c324417b514bd9be545241b",
+        "source-3482999ede852616537e84f7",
+        "source-0bda75f25dd3ff1618b3c1bc"
+      ],
+      "text": "La revue publiée en 2022 dans Polymers situe vers 500 avant notre ère la première preuve documentée de l'emploi de matières organiques comme paillis. Elle ne permet pas de dire quand la pratique a réellement commencé. Elle mentionne ensuite, au XVIIe siècle, des pierres, des galets et des cendres volcaniques, surtout dans des régions arides.\n\nLe mot français garde la trace de la paille. Des maraîchers parisiens en étendaient entre leurs fraisiers. Selon le blog horticole Laidback Gardener, elle freinait les mauvaises herbes et réduisait le pourrissement des fruits au contact de la terre. L'époque est discutée : le blog parle de la fin du XVIIIe siècle, la revue de 2022 du XIXe siècle.\n\nDes feuilles de papier apparaissent dans les années 1920, d'après cette même revue. Vient ensuite le polyéthylène, une matière plastique bon marché, étanche et résistante, commercialisée pour cet usage à la fin des années 1950. Aux États-Unis, Emery Myers Emmert, professeur à l'université du Kentucky, a contribué à cet essor par ses recherches sur les serres, les voiles de protection et les paillis. Dès les années 1960, le film plastique servait à la production commerciale de légumes. Il a ensuite gagné d'autres cultures. En Chine, la surface ainsi couverte est passée de près de cinq millions d'hectares en 1992 à environ dix-huit millions en 2012, selon la synthèse de la National Science Review publiée en 2020."
+    },
+    {
+      "heading": "Comment un paillis agit sur l'eau, la chaleur et la lumière",
+      "refs": [
+        "source-c73f3c0eafff821fe8165b6a",
+        "source-3482999ede852616537e84f7",
+        "source-0c324417b514bd9be545241b"
+      ],
+      "text": "Le paillis forme un écran entre la terre et l'air. Il réduit d'abord l'évaporation. Une analyse de 2015 parue dans Scientific Reports, consacrée au blé et au maïs, indique que le film plastique y parvient mieux que la paille. Elle rappelle aussi que le paillage peut réduire l'érosion.\n\nSur la température, les matériaux s'opposent. La paille rafraîchit souvent le sol, tandis que le plastique le réchauffe en général. La couleur du film compte beaucoup. Une fiche technique de l'université du Vermont, conçue pour les producteurs de légumes, compare des films à un sol nu, à 2 pouces (environ 5 cm) de profondeur. Un film noir y élève la température d'environ 5 °F. Un film transparent la fait monter d'environ 7 à 13 °F pendant la journée. Un film blanc, qui renvoie la majeure partie du rayonnement, la baisse légèrement. Un écart d'un degré Fahrenheit équivaut à un peu plus d'un demi-degré Celsius.\n\nLa lutte contre les adventices tient en grande partie à la lumière. Le film noir l'arrête et gêne donc leur croissance, sauf dans les trous de plantation. Le film transparent la laisse passer : les herbes peuvent alors prospérer dessous, malgré le gain de chaleur.\n\nLes pierres montrent l'importance du climat. D'après le blog Laidback Gardener, elles limitent l'évaporation, le ruissellement et les écarts de température en région aride. Sous un climat plus humide, elles auraient plutôt tendance à assécher et à réchauffer le sol."
+    },
+    {
+      "heading": "Des rendements souvent meilleurs, mais pas partout",
+      "refs": [
+        "source-c73f3c0eafff821fe8165b6a",
+        "source-0bda75f25dd3ff1618b3c1bc"
+      ],
+      "text": "Deux analyses, qui regroupent chacune de nombreux essais, permettent de chiffrer les gains. Celle de 2015 a réuni 1310 observations de rendement, tirées de 74 études menées dans 19 pays, sur le blé et le maïs. Par rapport à un sol non paillé, le paillage augmentait le rendement et l'efficacité d'utilisation de l'eau et de l'azote, avec des gains allant jusqu'à 60 %. Ce chiffre est un maximum, non une moyenne. L'effet était plus fort pour le maïs que pour le blé, et pour le plastique que pour la paille. Il tendait à diminuer lorsque les cultures recevaient davantage d'eau.\n\nLa synthèse de 2020 sur la Chine porte uniquement sur le film plastique et couvre 51 espèces cultivées. Elle calcule une hausse moyenne du rendement de 45,5 %. Là où il tombe moins de 400 mm de pluie par an, le gain atteint 86 %. Il est d'environ 40 % dans les régions plus arrosées. Ces moyennes chinoises ne permettent pas de prédire le résultat d'un potager européen.\n\nLe paillage peut aussi desservir une culture. En refroidissant le sol, la paille risque de retarder la germination et les premiers stades de croissance. L'analyse de 2015 cite ainsi, pour le blé d'hiver de la plaine de Chine du Nord, une perte de rendement possible de 5 à 7 %. Ses auteurs concluent que la technique demande une bonne connaissance des conditions locales."
+    },
+    {
+      "heading": "Choisir et poser un paillis",
+      "refs": [
+        "source-3482999ede852616537e84f7",
+        "source-0c324417b514bd9be545241b",
+        "source-ede0addaee280b36f520e4dc"
+      ],
+      "text": "Le choix dépend du but recherché. Pour avancer une récolte de printemps, un film foncé qui chauffe le sol peut convenir. La fiche de l'université du Vermont précise que le plastique noir doit être posé à plat et bien tendu contre la terre pour transmettre au mieux sa chaleur. Elle signale aussi le prix du film, le travail et le matériel nécessaires pour le poser et le retirer, puis les frais d'élimination.\n\nPour le jardin, le blog Laidback Gardener donne des conseils de praticien, qui ne reposent pas sur des essais présentés au lecteur. Il recommande de faire sécher les tontes de gazon avant de les étendre, car elles tendent sinon à former une croûte presque imperméable. Là où l'on ne veut aucune plante, par exemple autour d'un bâtiment ou d'une piscine, il décrit une couche d'environ 2 pouces (5 cm) de paillis décoratif, étalée d'ordinaire sur une toile qui freine les mauvaises herbes. Au pied des arbres et des arbustes, il juge préférable de se passer de toile. Il avertit que la poussière finit par s'accumuler dans les paillis décoratifs et que des herbes s'y installent, parfois après des années. Il conseille enfin de garder un peu humides les paillis d'écorce et de cèdre pendant les sécheresses, parce qu'ils peuvent s'enflammer une fois secs. L'épaisseur citée ne vaut pas pour tous les matériaux.\n\nLe compost divise les auteurs. Le blog l'admet comme paillis, alors que la revue de 2022 le juge délaissé : il peut contenir des métaux lourds selon son origine et, placé près des tiges, retenir une humidité favorable aux maladies et aux ravageurs."
+    },
+    {
+      "heading": "Les résidus de plastique et la recherche de substituts",
+      "refs": [
+        "source-0bda75f25dd3ff1618b3c1bc",
+        "source-ede0addaee280b36f520e4dc"
+      ],
+      "text": "Le principal reproche adressé au film plastique concerne ce qui reste dans le champ. En Chine, l'accumulation de fragments est appelée « pollution blanche ». La synthèse de 2020 rapporte qu'elle a, dans certains cas, réduit la fertilité du sol puis la production. Les résidus peuvent aussi gêner l'infiltration de l'eau. Le même travail associe le paillage plastique prolongé à une hausse de la teneur en sel de la couche superficielle. Il précise que le devenir des produits de dégradation et leurs effets sur la santé des sols restaient largement inconnus à cette date.\n\nLes premiers substituts ont déçu. Des plastiques conçus pour se fragmenter sous l'effet de la lumière ou de l'oxygène sont apparus au début des années 1980. D'après la revue de 2022, ils ne se dégradaient pas réellement au champ et produisaient des microplastiques, c'est-à-dire de très petits fragments de plastique. La revue date de 2006 le premier film biodégradable vendu dans le commerce. Elle ajoute que l'Organisation des Nations unies pour l'alimentation et l'agriculture a recommandé en 2021 de remplacer les plastiques classiques par des matériaux biosourcés, donc tirés de ressources vivantes, et biodégradables.\n\nLe remplacement n'a rien d'automatique. Chaque matière impose un compromis entre la solidité, le coût et la capacité à se dégrader dans des conditions naturelles sans laisser de composés toxiques. La synthèse sur la Chine envisageait, elle, des films plus épais ou dégradables."
+    }
+  ],
+  "slug": "article-abc9bbc58abb50dc4b49bfdd",
+  "sources": [
+    {
+      "edition": "PMC4653642 · 2026-12-28 · 8fcbea1b78943cafc14fefdc7bb213e372dc9e4175b9a21df95ca8f44ec2e714",
+      "id": "source-c73f3c0eafff821fe8165b6a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4653642.1/PMC4653642.1.xml",
+      "policy": {
+        "attribution": "Soil mulching significantly enhances yields and water and nitrogen use efficiencies of maize and wheat: a meta-analysis · PMC4653642 · 2026-12-28 · 8fcbea1b78943cafc14fefdc7bb213e372dc9e4175b9a21df95ca8f44ec2e714",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Soil mulching significantly enhances yields and water and nitrogen use efficiencies of maize and wheat: a meta-analysis · PMC4653642 · 2026-12-28 · 8fcbea1b78943cafc14fefdc7bb213e372dc9e4175b9a21df95ca8f44ec2e714",
+      "url": ""
+    },
+    {
+      "edition": "PMC9740682 · 2026-12-28 · d7dbd52c097e8211ef70c0325fae69e758736e87ed4ab31cf04874344263e188",
+      "id": "source-ede0addaee280b36f520e4dc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9740682.1/PMC9740682.1.xml",
+      "policy": {
+        "attribution": "Polymers Use as Mulch Films in Agriculture—A Review of History, Problems and Current Trends · PMC9740682 · 2026-12-28 · d7dbd52c097e8211ef70c0325fae69e758736e87ed4ab31cf04874344263e188",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Polymers Use as Mulch Films in Agriculture—A Review of History, Problems and Current Trends · PMC9740682 · 2026-12-28 · d7dbd52c097e8211ef70c0325fae69e758736e87ed4ab31cf04874344263e188",
+      "url": ""
+    },
+    {
+      "edition": "PMC8290964 · 2026-12-28 · 9d0877634b4583efaed6382a77ad8c965b60cd50660a9f65c70d3cf2748a424a",
+      "id": "source-0bda75f25dd3ff1618b3c1bc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8290964.1/PMC8290964.1.xml",
+      "policy": {
+        "attribution": "An overview of the use of plastic-film mulching in China to increase crop yield and water-use efficiency · PMC8290964 · 2026-12-28 · 9d0877634b4583efaed6382a77ad8c965b60cd50660a9f65c70d3cf2748a424a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "An overview of the use of plastic-film mulching in China to increase crop yield and water-use efficiency · PMC8290964 · 2026-12-28 · 9d0877634b4583efaed6382a77ad8c965b60cd50660a9f65c70d3cf2748a424a",
+      "url": ""
+    },
+    {
+      "edition": "web-1883623822d27f4d · 2026-12-28 · 16db4d2b3f74f4eee9774e8479bcda668b9612cce3e4876a3d5c0333e6261326",
+      "id": "source-0c324417b514bd9be545241b",
+      "locator": "https://laidbackgardener.blog/2020/07/21/the-story-of-mulch/",
+      "policy": {
+        "attribution": "The Story of Mulch - Laidback Gardener · web-1883623822d27f4d · 2026-12-28 · 16db4d2b3f74f4eee9774e8479bcda668b9612cce3e4876a3d5c0333e6261326",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Story of Mulch - Laidback Gardener · web-1883623822d27f4d · 2026-12-28 · 16db4d2b3f74f4eee9774e8479bcda668b9612cce3e4876a3d5c0333e6261326",
+      "url": ""
+    },
+    {
+      "edition": "web-b41afc09370bf13b · 2026-12-28 · 8eb6984de277b9c7d53eda45c68f65e7c4c2f17164dbff87169171b10bed0043",
+      "id": "source-3482999ede852616537e84f7",
+      "locator": "https://www.uvm.edu/vtvegandberry/factsheets/plasticprimer.html",
+      "policy": {
+        "attribution": "Plastic Mulch Primer · web-b41afc09370bf13b · 2026-12-28 · 8eb6984de277b9c7d53eda45c68f65e7c4c2f17164dbff87169171b10bed0043",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Plastic Mulch Primer · web-b41afc09370bf13b · 2026-12-28 · 8eb6984de277b9c7d53eda45c68f65e7c4c2f17164dbff87169171b10bed0043",
+      "url": ""
+    }
+  ],
+  "title": "Paillage",
+  "type": "Article"
+}
