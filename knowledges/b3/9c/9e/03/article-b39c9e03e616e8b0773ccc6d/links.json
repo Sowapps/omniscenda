@@ -1,10 +1,59 @@
 {
-  "texts": {},
+  "texts": {
+    "16d3d5af7d3e5df3a5e9604292be30e358b483301e3eddffd734950b094fcd97": [
+      [
+        379,
+        384,
+        "article-0bde9d7969b462f71361a120"
+      ]
+    ],
+    "74600a56a2df1127c543be1672071fc991c0eea68a61676931207f21a57ae0dd": [
+      [
+        1014,
+        1022,
+        "article-13998d656e0059ad5d57d0a6"
+      ],
+      [
+        1048,
+        1059,
+        "article-89501becea06330fd9206e8b"
+      ]
+    ],
+    "78bc931557462ddbcf4899a5493e39d01732e2daa3f819e91b23f845b2834b2a": [
+      [
+        219,
+        235,
+        "article-4ae9fdd3ce40f74e2ad47075"
+      ]
+    ],
+    "4de9d88ca526ab2a07f4ef917de00a70331ec68d9c4cbea15943c7db91716691": [
+      [
+        68,
+        82,
+        "article-487d8733af44692245f15270"
+      ]
+    ],
+    "3268c6d45b162017c95121baf23cb279b1c1e15b7bdd0a75645c58d8bd2516ea": [
+      [
+        32,
+        40,
+        "article-15b732b164b68c8b7a2f6254"
+      ],
+      [
+        78,
+        88,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Sorgho commun",
+    "proper": false,
     "forms": [
+      "Sorgho commun",
       "Sorghum bicolor",
+      "sorghos communs",
       "gros mil"
     ]
   }
