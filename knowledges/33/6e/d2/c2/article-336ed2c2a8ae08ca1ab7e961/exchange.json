@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Méthode d'apprentissage automatique, en intelligence artificielle, où plusieurs appareils ou organisations entraînent ensemble un modèle commun sans partager leurs données locales.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/fondements",
+  "alias": "apprentissage-federe",
+  "filename": "article-336ed2c2a8ae08ca1ab7e961.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b848e2c3fbe309f3f88ff99681f5d9fd30d2a4d09a4e43b9f108323fa1bdf08c",
+    "layout.json": "828878c6102ded135ef77abe3eb176da428067814a53feaa7d6f7cb40003da0b",
+    "links.json": "d8a31123882665399e805666ac84f4e539a23e81dc3f3b59d7a48aadcab7d7ee",
+    "record.json": "57fa09273e448befb2f04431d6d8acce54b7605fa5766a54f8529304f2ab315b"
+  }
+}
