@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "0b53f213edd7ecbf8f86c62914f655948e4e9994fbafe7459e212c11e05a7cd9": [
+      [
+        487,
+        494,
+        "article-b1dd3a961ab1d5a5eab931bf"
+      ]
+    ]
+  },
   "names": {
     "title": "Hibernation",
     "proper": false,
