@@ -9,6 +9,11 @@
     ],
     "7a6f47295d0811276e808498c632584868f58fe9f433932ce46a1ae1db0f07bf": [
       [
+        653,
+        665,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ],
+      [
         1663,
         1676,
         "article-3cec1d46d8d0e7edb6412023"
@@ -25,7 +30,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "70dcb7ca43c83664e6c2824f708c2a21560452c2cb7dbc35972c156bb0e4fc0c": [
+      [
+        782,
+        794,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ]
+    ]
+  },
   "names": {
     "title": "Dysfonction des prothèses valvulaires cardiaques",
     "proper": false,
