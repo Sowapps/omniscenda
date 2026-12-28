@@ -1,6 +1,43 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "27e1b761b40c9f4ee26d2afc8fdfef2b7b34254cabdfa493766cb5d0878401b5": [
+      [
+        703,
+        706,
+        "article-94afaefe8f75174da4a7caf2"
+      ]
+    ],
+    "0ba3397ccf6444dd47334cbe94fe762802c0d67404cdcc2960307cc9de8d79e9": [
+      [
+        135,
+        143,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "ea740dbae00694eb3594c4fa159b1af20eed0e0e1d6101e2ccea5c29e6f8b47a": [
+      [
+        733,
+        739,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "3e8c9b2c74b91c2e33df8772b53ac3363160d43cb83e5e4812332144d87b8d1d": [
+      [
+        383,
+        388,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ],
+    "0a3617d429a2b72560f943319628bfda9a94e1c7105d71d1cd642ced5b6a6700": [
+      [
+        543,
+        548,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Métamorphose biologique",
     "proper": false,
