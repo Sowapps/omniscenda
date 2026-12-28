@@ -1,6 +1,29 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "8d08c04b55c5fe773e469ddca5a27b11e62cd44daced768923e961815f9a6d08": [
+      [
+        1181,
+        1200,
+        "article-522d5ec7c850c110a17f381a"
+      ]
+    ],
+    "841ce8657d384926f906cd492394c2a8dafc74ff7ea13c300dea54475e60cf34": [
+      [
+        403,
+        410,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
+  "refused": {
+    "5f8b0cb9f9a4d70151b804a3d5af7733721028bc2fc3ba75665acfcf0c0847c1": [
+      [
+        121,
+        125,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Arbre binaire",
     "proper": false,
