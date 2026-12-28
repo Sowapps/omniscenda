@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Organisation non gouvernementale internationale, fondée en 1947 et sise à Genève, qui élabore et publie des normes techniques, industrielles et commerciales avec ses membres nationaux.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/organismes",
+  "alias": "organisation-internationale-de-normalisation",
+  "filename": "article-67aaab8d82524b0c04d5b427.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a86b3acb543b0648ad0f6a319d400fb8b26265e9df0f21ed52441c04e7d7b5b1",
+    "layout.json": "07a1e9c645aa00493faf8c7d3ebef0c4c1ba352f9e6d67790a45674e97e7434b",
+    "links.json": "4d382b582102e640faeb7ebccffcc0b8c7eea7690a9ab56772cb87671693bfd2",
+    "record.json": "187449a7100e2a944f9605de26ade2d60e9d5327357fe66a6ccee09cbedd5dbd"
+  }
+}
