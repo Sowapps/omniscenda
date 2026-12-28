@@ -1,9 +1,80 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "605c6ee4e3b3637bb02349909c63c928ef820cc22b0f7e42d964fef1b6c5227a": [
+      [
+        748,
+        756,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        959,
+        974,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "adfce3e8dcf05417ca3266841b8ffeb332293866d89d99aa7642ddf085dfd181": [
+      [
+        584,
+        598,
+        "article-11127aac5acb88d78f17a162"
+      ]
+    ],
+    "f434edfce39df4ce61aabf8e5e98eb1bfc1de321d4726ec2bc710e9f1fc1f545": [
+      [
+        169,
+        184,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ],
+      [
+        314,
+        321,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        348,
+        357,
+        "article-ca466124d54a58d888928e7e"
+      ],
+      [
+        719,
+        729,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "b68c8dbe38befa50b12b82aca4a5169972d40bef20121620268d9b9b3f4ff746": [
+      [
+        2,
+        36,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "1416cc891b84fddafa64d00554577adf48dc84a351539424cd7656f7ab70ca69": [
+      [
+        61,
+        69,
+        "article-15b732b164b68c8b7a2f6254"
+      ]
+    ]
+  },
+  "refused": {
+    "7cc77be68caa72763d51a70a6f7bf2314e3f4423a9529da9b9778ece99a632b8": [
+      [
+        86,
+        95,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        823,
+        832,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Lipide",
+    "proper": false,
     "forms": [
+      "Lipide",
       "lipides",
       "corps gras",
       "matière grasse"
