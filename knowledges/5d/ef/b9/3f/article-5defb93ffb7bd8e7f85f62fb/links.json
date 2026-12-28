@@ -1,9 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f7a353a1fae86b00eccdaad09beedab49ca3f05ae8aaa06841cb0e5e0cca739d": [
+      [
+        144,
+        154,
+        "article-4535780687a764594818cdaa"
+      ],
+      [
+        427,
+        432,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ]
+  },
+  "refused": {
+    "f7a353a1fae86b00eccdaad09beedab49ca3f05ae8aaa06841cb0e5e0cca739d": [
+      [
+        3,
+        8,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ],
+      [
+        47,
+        54,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ],
+    "2bbd485e1d924abb876cb4a2bee2661e35460122b8176472c4d2483d1fa17910": [
+      [
+        442,
+        449,
+        "article-ce5f05226b39a08e10833910"
+      ]
+    ]
+  },
   "names": {
     "title": "Pizza Margherita",
+    "proper": false,
     "forms": [
+      "Pizza Margherita",
+      "pizzas Margherita",
+      "pizza margherita",
       "pizza Margarita",
       "pizza Marguerite",
       "Margherita"
