@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Panda géant",
+    "proper": false,
     "forms": [
+      "Panda géant",
+      "pandas géants",
       "Ailuropoda melanoleuca",
       "grand panda"
     ]
