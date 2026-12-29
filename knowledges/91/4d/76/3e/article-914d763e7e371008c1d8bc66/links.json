@@ -20,9 +20,31 @@
         261,
         "article-b0844c5ec26683bf39109760"
       ]
+    ],
+    "f654d412345ff0c1e8f735222d683384e7adfee1fdbce47d1115ec3999bb87c0": [
+      [
+        215,
+        225,
+        "article-3b2cc88dd2879e353d4d6ebc"
+      ]
+    ],
+    "ef837acb6e9336331744bed933848d6c9dee056ef5df01f1a240c918667db7e1": [
+      [
+        511,
+        518,
+        "article-b1bfda279b4e8b51560da730"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "ef837acb6e9336331744bed933848d6c9dee056ef5df01f1a240c918667db7e1": [
+      [
+        468,
+        475,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Lune",
     "proper": true,
