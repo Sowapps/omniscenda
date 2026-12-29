@@ -92,7 +92,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f7393d0bef29975912b794e79ed1d2f4714c1aa1324570bc2d3843a3eddcfb6d": [
+      [
+        781,
+        788,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Glucide",
     "proper": false,
