@@ -189,7 +189,7 @@ def inventory(dossiers, studies):
     if topics:
         # A longer proposal reserves its full span, even before a lower-case
         # form has enough evidence to count it as a mention in its own right.
-        reserved = sorted({form for entry in names.values() for form in entry["forms"] if " " in form})
+        reserved = sorted({form for label in topics for form in names[label]["forms"] if " " in form})
         if reserved:
             names["reserved"] = dict(proper=False, forms=reserved)
         matcher = Names(names)

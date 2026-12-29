@@ -112,10 +112,7 @@ def combined_reference(sid, current, incoming):
         if new > old:
             out.update({field: incoming[field], stamp: new})
     for field in ("proof", "sense", "kind", "anchor"):
-        if field == "anchor" and (current[field] is None or incoming[field] is None):
-            out[field] = current[field] or incoming[field]
-        else:
-            check(current[field] == incoming[field], "Conflicting decisions for " + sid)
+        check(current[field] == incoming[field], "Conflicting decisions for " + sid)
     if "original_title" in incoming:
         check(out.setdefault("original_title", incoming["original_title"]) == incoming["original_title"],
               "Conflicting original names for " + sid)

@@ -591,6 +591,8 @@ class ExchangeTests(unittest.TestCase):
         a = dict(initial, name="Label", label_generation=1)
         b = dict(initial, title="New name", generation=2)
         both = dest.combined_reference(sid, a, b)
+        with self.assertRaisesRegex(ValueError, "Conflicting decisions"):
+            dest.combined_reference(sid, initial, dict(initial, anchor=None))
         self.assertEqual(both, dest.combined_reference(sid, b, a))
         self.assertEqual((both["title"], both["name"]), ("New name", "Label"))
         first = exchange.navigated(first, {"references": {sid: both}})

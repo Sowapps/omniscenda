@@ -14,6 +14,8 @@ Renames and edge labels advance independently. A new layout break removes only t
 
 The original title stays on the reference across renames so the inventory can still recognize evidenced spellings without an inline link. Layout is checked against the selected edition even when two instances send the same revision. Both Europe PMC and S3 XML locators lead to a readable public copy and to the file consulted.
 
+On the same layout, conflicting inline decisions require reconciliation. Only proposed names reserve additional case variants for long titles. A publisher URL and a different consulted XML address are both visible when authorized.
+
 ## Links between readable texts
 
 The [target](../target/links.md) keeps the requests of the operator and what remains.

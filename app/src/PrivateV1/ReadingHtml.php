@@ -334,20 +334,20 @@ final class ReadingHtml
     private static function source(array $data, array $urls, bool $fr, string $language): string
     {
         $html = $data['attribution'] === '' ? '' : '<p>' . self::escape($data['attribution']) . '</p>';
-        if (empty($data['url'])) {
-            foreach ($data['references'] as $reference) {
-                if (isset($urls[$reference['id']]) && SourceName::readableCopy($reference['locator'])) {
-                    $data['url'] = $reference['locator'];
-                    break;
-                }
+        $addresses = [];
+        if (preg_match('~^https?://~i', $data['url']) && filter_var($data['url'], FILTER_VALIDATE_URL)) {
+            $addresses[$data['url']] = SourceName::readableCopy($data['url']);
+        }
+        foreach ($data['references'] as $reference) {
+            if (isset($urls[$reference['id']]) && ($copy = SourceName::readableCopy($reference['locator']))) {
+                $addresses[$reference['locator']] = $copy;
             }
         }
-        if (preg_match('~^https?://~i', $data['url']) && filter_var($data['url'], FILTER_VALIDATE_URL)) {
-            $copy = SourceName::readableCopy($data['url']);
+        foreach ($addresses as $address => $copy) {
             $html .= $copy === null
-                ? '<p>' . self::link($data['url'], $fr ? 'Consulter l’original' : 'Open the original') . '</p>'
+                ? '<p>' . self::link($address, $fr ? 'Consulter l’original' : 'Open the original') . '</p>'
                 : '<p>' . self::link($copy, $fr ? 'Lire sur PubMed Central' : 'Read on PubMed Central') . ' · '
-                    . self::link($data['url'], $fr ? 'Fichier XML consulté' : 'Consulted XML file') . '</p>';
+                    . self::link($address, $fr ? 'Fichier XML consulté' : 'Consulted XML file') . '</p>';
         }
         $html .= '<p class="context">' . ($data['edition'] === null
             ? ($fr ? 'Édition non identifiée. Plusieurs mentions peuvent renvoyer au même original.'

@@ -112,6 +112,15 @@ class Inventory(unittest.TestCase):
         checked = inventory({"one": one, "longer": longer}, self.studies)
         self.assertEqual([p["source"] for p in checked["passages"]], ["one", "one"])
 
+    def test_lower_case_mention_is_not_a_classified_proper_name(self):
+        body = "Le soleil levant éclaire la vallée."
+        one = dossier("one", body)
+        self.study("light", one, (topic("Soleil"), supported("Le soleil levant")))
+        title = "Soleil levant"
+        work = dossier("work", "Peinture.", title=title, names=dict(title=title, proper=True, forms=[title]))
+        report = inventory({"one": one, "work": work}, self.studies)
+        self.assertEqual([p["text"] for p in report["passages"]], ["soleil"])
+
     def test_senses_full_names_and_places_allowed_by_the_passage_finder(self):
         lead = ('Mercure (planète), puis Mercure et Mercure (élément). '
                 '« Mercure », [Mercure](https://example.test) et Mercure-Atlas. '

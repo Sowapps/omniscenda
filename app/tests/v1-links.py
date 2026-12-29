@@ -84,6 +84,13 @@ class Links(unittest.TestCase):
         html = shown({key(1): "/wiki/example"})
         self.assertIn(ref["locator"], html)
         self.assertIn("https://pmc.ncbi.nlm.nih.gov/articles/PMC11509039/", html)
+        data["url"] = "https://publisher.example.org/issue"
+        html = shown({key(1): "/wiki/example"})
+        self.assertIn(data["url"], html)
+        self.assertIn(ref["locator"], html)
+        self.assertNotIn(ref["locator"], shown({}))
+        data["url"] = ref["locator"]
+        self.assertEqual(shown({key(1): "/wiki/example"}).count(ref["locator"]), 1)
 
     def test_ancestry_and_published_address_without_referrers(self):
         sid = "subject-" + "0" * 24
