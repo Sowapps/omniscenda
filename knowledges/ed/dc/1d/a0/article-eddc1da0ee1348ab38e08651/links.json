@@ -6,9 +6,29 @@
         308,
         "article-eee0d6f05eb14b3dc4c7743d"
       ]
+    ],
+    "d4dc15da35a90f339e4e76817f7a5a92a563d5e556553e4767b5f1143dab5949": [
+      [
+        28,
+        34,
+        "article-5da765ee39ffac074e923321"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "e84441e7764b90ccd6e2f3f0bb30815494edf791406330f4d1b404084ac80a65": [
+      [
+        217,
+        224,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        344,
+        351,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Poulie",
     "proper": false,
