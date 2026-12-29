@@ -20,7 +20,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "cd5eed527914c35143b8d1905bbc26ae81a6e8193823b444a7418d75ec6f2104": [
+      [
+        514,
+        520,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ],
+      [
+        762,
+        768,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Étoile",
     "proper": false,
