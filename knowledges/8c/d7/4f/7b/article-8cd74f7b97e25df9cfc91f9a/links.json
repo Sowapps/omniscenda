@@ -2,6 +2,11 @@
   "texts": {
     "d0aaffa7b0e87c5cba178cf07d3190351fb10f25bba289e90ceba8cc00345d42": [
       [
+        262,
+        270,
+        "article-73059835c2b9a602faed9ea1"
+      ],
+      [
         281,
         287,
         "article-b0844c5ec26683bf39109760"
@@ -10,6 +15,13 @@
         892,
         897,
         "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "ab8a5848fbf210eb8ad08bcb0dbb8cea7b123570fd674fdb280992fb88422f3e": [
+      [
+        666,
+        673,
+        "article-5da765ee39ffac074e923321"
       ]
     ]
   },
