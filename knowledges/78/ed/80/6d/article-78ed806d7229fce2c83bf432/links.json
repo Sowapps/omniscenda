@@ -1,9 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "d458256f8f36f8d8c83d9ec0864d1a600620ee7694cc795914a7738ed90de570": [
+      [
+        511,
+        516,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "refused": {
+    "d458256f8f36f8d8c83d9ec0864d1a600620ee7694cc795914a7738ed90de570": [
+      [
+        430,
+        439,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "a1765e6f2793fcb5c469f6170901a09f0f736683fef95f3a13796295dbb9c0f2": [
+      [
+        365,
+        373,
+        "article-3de52726b17a932febc368c2"
+      ],
+      [
+        784,
+        792,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ],
+    "89f3baa636cdcb04a0ecfd6f2883b400e758ebe1c855d700c6412f0302bae075": [
+      [
+        634,
+        643,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Principe de Pascal",
+    "proper": false,
     "forms": [
+      "Principe de Pascal",
       "loi de Pascal",
       "théorème de Pascal"
     ]
