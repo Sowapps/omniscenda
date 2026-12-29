@@ -28,7 +28,6 @@ Every item of the project that is delivered, with the version that brought it an
 | D22 | Écrire | Compléter une fiche publiée sans rien perdre | 1.5.0 | [v1-completion.py](../../../app/tests/v1-completion.py) |
 | D23 | Écrire | Homonymes distingués | 1.5.0 | [homonyms.md](homonyms.md) |
 | D24 | Écrire | Rubriques et rangement des fiches | 1.6.0 | [homonyms.md](homonyms.md) |
-| D25 | Écrire | Écriture moins coûteuse à qualité égale | 1.6.0 | [cost.md](../target/cost.md) |
 | D26 | Questions | Répondre à une vraie question | 1.6.0 | [v1-questions.py](../../../app/tests/v1-questions.py) |
 | D27 | Questions | Écrire ce qui manque pour répondre | 1.6.0 | [v1-questions.py](../../../app/tests/v1-questions.py) |
 | D28 | Questions | Poser une question depuis le site avec son compte | 1.6.0 | [access.md](access.md) |

@@ -33,3 +33,4 @@ Version in progress: 1.6.0
 | T26 | Socle | Suivre la version commune et la dernière modification de chaque composant | | [versions.md](../../project/versions.md) |
 | T27 | Socle | Rester léger jusqu'à 5 000 fiches | | [performance.md](performance.md) |
 | T28 | Questions | Comptes et questions du projet sur le site de la forge | | [access.md](access.md) |
+| D25 | Écrire | Écriture moins coûteuse à qualité égale | 1.6.0 | [cost.md](cost.md) |

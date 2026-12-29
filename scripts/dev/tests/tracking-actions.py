@@ -49,6 +49,7 @@ with tempfile.TemporaryDirectory() as folder:
     assert (args["contact"], args["message_id"], args["resolution"]) == (operator, message, "handled")
     refused(lambda: cards.prepare(private, operator, message, "new"))
     refused(lambda: cards.question("v1.2.0-r1", "Candidate"))
+    assert cards.question("v1.2.10", "Stable")["form"][0]["action"]["key"] == "os-mep-1-2-10"
     assert cards.question("v1.2.0", "Stable")["form"][0]["options"] == ["Mettre en production la 1.2.0"]
     with patch.object(cards.sp, "run", return_value=sp.CompletedProcess([], 1, "paired contact " + operator)):
         refused(lambda: cards.contact([]))
@@ -61,11 +62,15 @@ with tempfile.TemporaryDirectory() as folder:
             wrong[i] = ""
             refused(lambda: approvemep.deliver(*wrong))
         post.assert_not_called()
-        approvemep.deliver(*answer)
+        with patch.object(approvemep, "status", side_effect=[row, dict(row, status="approved")]):
+            approvemep.deliver(*answer)
         post.assert_called_once_with("--data-urlencode", "id=fixture", "--data-urlencode", "approval=Exact answer")
         row["status"] = "done"
         refused(lambda: approvemep.deliver(*answer))
         assert post.call_count == 1
+        for after in (dict(row, id="other"), dict(row, status="waiting"), dict(row, status="failed")):
+            with patch.object(approvemep, "status", side_effect=[dict(row, status="waiting"), after]):
+                refused(lambda: approvemep.deliver(*answer))
 
 private = runpy.run_path(str(ROOT / "tools/dev/git/git-check.py"))["private_host_path"]
 assert private(b"/srv/forge/" + b"projects/example") and not private(b"/project")

@@ -80,11 +80,38 @@ def prepare(data):
     return {path: text.encode() for path, text in edits.items()}
 
 
+def recover(payload, apply):
+    """Complete only the exact note whose validated writes were interrupted."""
+    marker = c.pending()
+    if not marker.exists():
+        return False
+    c.require(apply, "Interrupted note. Reapply it before previewing another one")
+    pending = json.loads(c.read(marker.relative_to(c.ROOT)))
+    c.require(pending["request"] == payload, "Reapply the interrupted note first")
+    current = c.read("MANIFEST.json")
+    edits = {name: text.encode() for name, text in pending["edits"].items()}
+    c.require(all(name in c.TRACKED or c.EVIDENCE.fullmatch(name) for name in edits), "Unsafe note recovery")
+    if c.fingerprint(current) != pending["manifest"]:
+        check("handoff")
+        c.require(all(c.read(k) == v for k, v in edits.items()), "Manifest changed during note")
+    else:
+        for name, content in edits.items():
+            previous = c.fingerprint(c.read(name)) if (c.ROOT / name).exists() else None
+            c.require(previous in (pending["before"][name], c.fingerprint(content)), "Conflicting interrupted note")
+        for name, content in edits.items():
+            c.publish(c.ROOT / name, content)
+        check("record", list(edits))
+    marker.unlink()
+    return True
+
+
 def save(data, apply):
     c.require(c.ROOT.resolve() == c.ROOT, "Unsafe private root")
     lock = os.open(c.ROOT, os.O_DIRECTORY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        if recover(data, apply):
+            return "Recovered interrupted note"
         check("handoff")
         edits = prepare(data)
         if not edits:
@@ -97,6 +124,12 @@ def save(data, apply):
         c.validate(c.parse(files[c.INDEX]), files)
         if not apply:
             return "Preview " + ", ".join(sorted(edits))
+        marker = c.pending()
+        marker.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        transaction = dict(request=data, manifest=c.fingerprint(manifest),
+                           before={k:c.fingerprint(v) if v is not None else None for k,v in before.items()},
+                           edits={k:v.decode() for k,v in edits.items()})
+        c.publish(marker, json.dumps(transaction).encode())
         written = []
         try:
             for name, value in edits.items():
@@ -106,6 +139,7 @@ def save(data, apply):
                 written.append(name)
                 c.require(c.read(name) == value, "Read-back mismatch")
             check("record", list(edits))
+            marker.unlink()
         except Exception:
             if c.read("MANIFEST.json") == manifest:
                 for name in reversed(written):
@@ -114,6 +148,7 @@ def save(data, apply):
                             (c.ROOT / name).unlink()
                         else:
                             c.publish(c.ROOT / name, before[name])
+                marker.unlink(missing_ok=True)
             raise
         return check("handoff") + " · recorded " + ", ".join(sorted(edits))
     finally:

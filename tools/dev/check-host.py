@@ -114,7 +114,8 @@ if args.claude:
     if help_text and required - declared:
         print("INFO  Claude options missing from help: " + ", ".join(sorted(required - declared)))
 if args.browser:
-    check("Node and Playwright", output("node", str(DEV / "tests/wiki.cjs"), "--check") == "ready")
+    if not args.supervisor:
+        check("Node and Playwright", output("node", str(DEV / "tests/wiki.cjs"), "--check") == "ready")
     if args.supervisor:
         try:
             ok = sp.run(["node", str(DEV / "tests/check-browser.cjs")], timeout=35).returncode == 0

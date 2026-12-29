@@ -35,7 +35,11 @@ def deliver(identity, tag, commit, words):
     if not words.strip() or not re.fullmatch(r"v\d+\.\d+\.\d+", tag) or not re.fullmatch("[0-9a-f]{40}", commit):
         raise ValueError("Invalid answer, tag or commit. Nothing sent.")
     request("--data-urlencode", "id=" + identity, "--data-urlencode", "approval=" + words)
-    status()
+    result = status()
+    if (result.get("id"), result.get("tag"), result.get("commit")) != (identity, tag, commit):
+        raise ValueError("Another request shown. Verify delivery before any retry.")
+    if result.get("status") not in {"approved", "deploying", "running", "deployed", "done"}:
+        raise ValueError("Approval not confirmed. Verify delivery before any retry.")
 
 
 if __name__ == "__main__":

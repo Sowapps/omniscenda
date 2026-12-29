@@ -13,14 +13,8 @@ def fixture(folder):
     root = folder / 'local'
     source = 'evidence/2026-12-22-continuity.md'
     files = {
-        'AGENTS.md': 'docs/follow-up.md continuity.py handoff',
         'README.md': 'docs/follow-up.md ../scripts/dev/agents/initial.md',
-        'docs/agents.md': '## Article acquisition guide\nfollow-up.md',
         'docs/state.md': '# Checkpoint\nfollow-up.md',
-        'docs/decisions.md': 'follow-up.md',
-        'docs/hosting.md': 'Host pointer',
-        'docs/product.md': 'Product pointer',
-        'docs/specifications.md': 'Specification pointer',
         'docs/work-example.md': 'Test work',
         'docs/follow-up.md': f"""# Test
 | Priority | Outstanding outcome | First step or dependency |
@@ -28,7 +22,9 @@ def fixture(folder):
 
 | ID | State | Scope and next step | Record | Receipt |
 | --- | --- | --- | --- | --- |
+| BASE-02 | standing | Another rule | [rule]({source}#rule) | - |
 | PLAN-01 | standing | Rule | [rule]({source}#rule) | - |
+| WORK-02 | open | [example](work-example.md) | [rule]({source}#rule) | - |
 | CONT-01 | verified | Test | [plan]({source}#approval) | [receipt]({source}#receipt) |
 ## Procedure
 """,

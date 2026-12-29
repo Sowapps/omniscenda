@@ -11,9 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / 'local'
 INDEX = 'docs/follow-up.md'
-GUIDE = 'docs/agents.md'
-TRACKED = {'AGENTS.md', INDEX, 'docs/state.md', 'docs/decisions.md', GUIDE}
-FIXED = {'README.md', 'docs/specifications.md', 'docs/product.md', 'docs/hosting.md'}
+TRACKED = {INDEX, 'docs/state.md'}
+FIXED = {'README.md'}
 WORK = re.compile(r'docs/work-[a-z0-9-]+\.md')
 EVIDENCE = re.compile(r'docs/evidence/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+\.md')
 LINK = re.compile(r'\[[^][]+\]\((evidence/[a-z0-9-]+\.md)#([a-z0-9-]+)\)')
@@ -94,11 +93,8 @@ def validate(rows, data):
                     for label in ('Scope', 'Checks', 'Result', 'Limits')), f'{key} incomplete receipt')
         else:
             require(proof == '-', f'{key} unexpected closure receipt')
-    require(data[GUIDE].decode().splitlines().count('## Article acquisition guide') == 1,
-            'Missing or duplicate acquisition guide heading')
-    for name in ('AGENTS.md', 'docs/state.md', 'docs/decisions.md', 'README.md', GUIDE):
+    for name in ('docs/state.md', 'README.md'):
         require(b'follow-up.md' in data[name], f'Missing handoff link in {name}')
-    require(b'continuity.py' in data['AGENTS.md'] and b' handoff' in data['AGENTS.md'], 'Missing check in AGENTS.md')
     require(b'../scripts/dev/agents/initial.md' in data['README.md'], 'Missing tracked launch reference')
     require(not os.path.lexists(ROOT / 'launch/initial.md'), 'Duplicate private launch prompt')
 
@@ -159,6 +155,12 @@ def record(manifest, data, changes, names, original):
         publish(ROOT / 'MANIFEST.json', (json.dumps(manifest, indent=2, sort_keys=True) + '\n').encode())
 
 
+def pending():
+    file = ROOT / 'state/continuity/note.pending'
+    require(file.resolve() == file, 'Unsafe pending note')
+    return file
+
+
 def check(mode, names):
     raw = read('MANIFEST.json')
     manifest = json.loads(raw)
@@ -197,6 +199,7 @@ def main():
     fd = os.open(ROOT, os.O_DIRECTORY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX if args.mode == 'record' else fcntl.LOCK_SH)
+        require(not pending().exists(), 'Interrupted note. Reapply the same note before changing the register.')
         check(args.mode, args.paths)
     finally:
         os.close(fd)

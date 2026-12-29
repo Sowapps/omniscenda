@@ -12,6 +12,8 @@ Run `python3 -IB tools/dev/inspect-local.py` in the checkout containing local/. 
 
 ## Transfer the supervisor
 
+Before any transfer or `--open`, complete the [read-only preflight](../../../notes/operations.md#read-only-preflight), including expiry and supersession on the same revision.
+
 After an interrupted first launch the interactive launcher finishes a sole Codex binding from the existing thread. This also migrates a single legacy thread. Status remains read-only. A missing holder with another client, active transfer or receipt requires reconciliation. Never infer ownership from a lost record.
 
 This is the SoHub launcher protocol (scripts/dev/adp.py at c9a193c), adapted for this checkout, first launch, agent dispatch and emergency recovery. Use the same holder, snapshot, caller verification, plan and transfer receipt. The operator changes the holder by naming a client, as described above. The planned transfer below remains for an outgoing supervisor that hands over with a published checkpoint. The operator owns trust, permissions and remote pairing. A handover never changes the application or its editorial votes.

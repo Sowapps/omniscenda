@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as folder:
         path.parent.mkdir(parents=True)
         path.write_text("Version in progress: 1.0.0\n\n| ID | Domain | Title | Version | Source |\n| --- | --- | --- | --- | --- |\n")
     (root / "proof.md").write_text("Example")
-    for args in (["init", "-q"], ["add", "proof.md"]):
+    for args in (["init", "-q"], ["add", "proof.md", "docs"], ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "base"], ["update-ref", "refs/remotes/origin/main", "HEAD"]):
         sp.run(["git", *args], cwd=root, check=True, timeout=10)
 
     def invoke(*args, ok=True):
@@ -29,9 +29,15 @@ with tempfile.TemporaryDirectory() as folder:
     invoke("add", "Reading", "Other", "../unknown", ok=False)
     invoke("plan", "1.1.0", "T01")
     invoke("next", "1.1.0")
-    for attempt in range(2):
+    todo = root / "docs/specifications/target/progress.md"
+    pending = todo.read_bytes()
+    for attempt in range(3):
         assert "1 faits + 0" in invoke("done", "T01", "proof.md")
+        if not attempt:
+            todo.write_bytes(pending)  # interrupted after the current list was written
+    assert "1 faits + 0" in invoke("--preview")
+    assert "1 faits + 0" not in invoke()
     with path.open("a") as out:
         out.write("malformed\n")
-    invoke(ok=False)
+    invoke("--preview", ok=False)
 print("PASS add, plan, working version, idempotent delivery, bad proof and malformed list")

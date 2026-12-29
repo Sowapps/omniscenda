@@ -1,6 +1,6 @@
 """How far the development is, from two lists whose sum is the whole project, for everything and for one version.
 
-python3 -IB tools/dev/progress.py [VERSION] [--all]   the whole project, then the version in progress or the given one. --all names what is done
+python3 -IB tools/dev/progress.py [VERSION] [--all] [--preview]   the whole project, then the version in progress or the given one. --all names what is done
 python3 -IB tools/dev/progress.py done ID PROOF       move one item, once its proof exists in the repository
 python3 -IB tools/dev/progress.py add DOMAIN TITLE SOURCE [VERSION]   add something to do
 python3 -IB tools/dev/progress.py plan VERSION ID ... put items in a version. « none » takes them out
@@ -38,6 +38,8 @@ def rows(text, name):
             if name == "done" and not row[4]:
                 raise ValueError(f"no version in {LISTS[name]}: {line[:80]}")
             source = os.path.normpath(os.path.join(os.path.dirname(LISTS[name]), unquote(row[5])))
+            if any(c in source for c in ("\n", "\r", "\0")) or os.path.isabs(source):
+                raise ValueError("Invalid proof path")
             real = (ROOT / source).resolve()
             if not real.is_relative_to(ROOT) or real.relative_to(ROOT).parts[:1] in (("local",), (".git",)):
                 raise ValueError(f"Outside the public repository: {row[1]}")
@@ -100,7 +102,7 @@ def write(name, items):
     place = os.path.dirname(LISTS[name])
     label = lambda source: re.sub(r"[\[\]|]", " ", os.path.basename(source))
     body = "".join(f"| {r['id']} | {r['domain']} | {r['title']} | {r['version'] + ' ' if r['version'] else ''}| [{label(r['source'])}]({quote(os.path.relpath(r['source'], place))}) |\n" for r in items)
-    if rows(body, name) != [dict(r) for r in items]:
+    if rows(head + body, name) != [dict(r) for r in items]:
         sys.exit("This would not be read again as it is written. Nothing changed.")
     replace(path, head + body)
 
@@ -177,21 +179,50 @@ def finished(args):
     return True
 
 
+def delivered():
+    """Only a fetched main revision can supply delivered counts."""
+    revision = sp.run(["git", "rev-parse", "--verify", "refs/remotes/origin/main^{commit}"],
+                      cwd=ROOT, text=True, capture_output=True)
+    if revision.returncode:
+        sys.exit("No origin/main. Fetch the delivery or use --preview for working lists.")
+    sha = revision.stdout.strip()
+    data = {}
+    for key, name in LISTS.items():
+        result = sp.run(["git", "show", f"{sha}:{name}"], cwd=ROOT, text=True, capture_output=True)
+        if result.returncode:
+            sys.exit("Lists absent from origin/main. Use --preview for working lists.")
+        data[key] = result.stdout
+    todo, done = (rows(data[key], key) for key in ("todo", "done"))
+    names = [row["source"] for row in todo + done]
+    check = sp.run(["git", "cat-file", "--batch-check=%(objecttype)"], cwd=ROOT,
+                   input="".join(f"{sha}:{name}\n" for name in names), text=True, capture_output=True)
+    if check.returncode or check.stdout.splitlines() != ["blob"] * len(names):
+        sys.exit("Missing proof on origin/main")
+    if len({r["id"] for r in todo + done}) != len(names):
+        sys.exit("Duplicate item on origin/main")
+    print("Référence origin/main", sha[:12])
+    return todo, done, data["todo"]
+
+
 def main():
-    changes = next((a for a in sys.argv[1:] if a != "--all"), "") in ("done", "add", "plan", "next")
+    changes = next((a for a in sys.argv[1:] if a not in ("--all", "--preview")), "") in ("done", "add", "plan", "next")
     with alone(changes):
         tell(changes)
 
 
 def tell(changes):
-    if changes and finished([a for a in sys.argv[1:] if a != "--all"]):
+    if changes and finished([a for a in sys.argv[1:] if a not in ("--all", "--preview")]):
         sys.argv[1:] = []
-    todo, done = checked()
     path = ROOT / LISTS["todo"]
-    text = path.read_text()
+    if changes or "--preview" in sys.argv[1:]:
+        print("Aperçu de travail, hors bilan livré")
+        todo, done = checked()
+        text = path.read_text()
+    else:
+        todo, done, text = delivered()
     current, = re.findall(r"^Version in progress: (.+)$", text, re.M)
     following = numbered(current)
-    args = [a for a in sys.argv[1:] if a != "--all"]
+    args = [a for a in sys.argv[1:] if a not in ("--all", "--preview")]
     if len(args) == 2 and args[0] == "next":
         following = numbered(args[1])
         replace(path, text.replace("Version in progress: " + current, "Version in progress: " + following, 1))

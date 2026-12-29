@@ -18,3 +18,24 @@ These commands belong to the supervisor. They do not grant publication authority
 - `approvemep.py --status` checks the server request. Only after verifying operator approval use `approvemep.py ID TAG COMMIT APPROVAL_FILE` for exactly that waiting request. Provide the authorized host access file path via `OS_DEPLOY_NETRC`. The client passes the path to curl. Keep all access and approval files outside Git. If the result is uncertain, check status before any retry.
 
 The synthetic checks are in [the test index](../README.md). Live production, billing and message delivery are separate qualifications.
+
+## Cutover inventory
+
+These are the fourteen former host tools. Keep their source history in the private rollback set. After verification use only the tracked entry points below. All paths are relative to the repository.
+
+| Former tool | Maintained responsibility | Dependencies and limitations |
+| --- | --- | --- |
+| continuity.py | [Register](continuity.py) | Private inventory, state, evidence and workstream files. No old rule books required |
+| note.py | [Note writer](note.py) | Register lock and private transaction receipt. After a cut, supply exactly the same input with `--apply`. A conflicting change requires manual reconciliation |
+| test-continuity.py | [Register checks](../tests/tracking.py) | Disposable [fixture](../tests/tracking_fixture.py) |
+| test-note.py | [Writer checks](../tests/note.py) | Same fixture, including interrupted writes |
+| verify-transfer.py | [Inventory](../../../tools/dev/inspect-local.py) with `--transfer` | Host manifest, excludes live state and bindings |
+| check-host.py | [Prerequisites](../../../tools/dev/check-host.py) | Add `--supervisor` for host checks. Reader mode needs a separately available script in the test container |
+| check-browser.cjs | [Two-channel smoke test](../../../tools/dev/tests/check-browser.cjs) | Shared browser module and Playwright |
+| wave/check-agent.py | [DNS and quota](../agents/check-agent.py) | Native supervisor environment and shared quota reader |
+| git-check.py | [Git checks](../../../tools/dev/git/git-check.py) | Shared staged guard includes the private host prefix |
+| check-github.py | [Approval drift](../../../tools/dev/git/check-github.py) | Authorized local policy access only |
+| progress.py | [Progress](../../../tools/dev/progress.py) | Fetched main for delivered results. Working lists are previews |
+| askmep.py | [Release question](cards.py) with `ask` | Verified SoHub contact, stable request identifier and release-specific action key |
+| closecard.py | [Resolution input](cards.py) with `resolve` | Same client and private one-shot input folder |
+| approvemep.py | [Approval handoff](approvemep.py) | Exact pending request and explicit host access configuration. Unknown return states require reconciliation |

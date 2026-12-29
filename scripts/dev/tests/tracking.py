@@ -13,7 +13,7 @@ from tracking_fixture import fixture
 INDEX = 'docs/follow-up.md'
 PLAN = 'docs/evidence/2026-12-22-continuity.md'
 SCRIPT = '../scripts/dev/tracking/continuity.py'
-GUIDE = 'docs/agents.md'
+GUIDE = 'docs/work-example.md'
 
 
 class Handoff(unittest.TestCase):
@@ -80,18 +80,18 @@ class Handoff(unittest.TestCase):
         original = self.manifest.read_bytes()
         with (self.root / GUIDE).open('ab') as out:
             out.write(b'\nReviewed fixture.\n')
-        for name in ('README.md', 'docs/specifications.md',
-                     'docs/hosting.md', 'docs/product.md'):
+        for name in ('README.md',):
             with self.subTest(name=name):
                 self.invoke('record', GUIDE, name, failure='Only explicit tracking paths')
-        with (self.root / 'docs/specifications.md').open('ab') as out:
+        with (self.root / 'README.md').open('ab') as out:
             out.write(b'\nUnrelated fixture.\n')
         self.invoke('record', GUIDE, failure='name every changed path')
         self.assertEqual(original, self.manifest.read_bytes())
 
-    def test_guide_handoff_anchor(self):
-        self.replace(GUIDE, '## Article acquisition guide', '## Missing section')
-        self.invoke('record', GUIDE, failure='acquisition guide heading')
+    def test_workstream_without_old_guides(self):
+        for name in ("AGENTS.md", "docs/agents.md", "docs/decisions.md"):
+            self.assertFalse((self.root / name).exists())
+        self.assertIn("work-example.md", self.invoke("handoff"))
 
     def test_guide_cannot_replace_evidence(self):
         self.replace(PLAN, 'SUP-004', 'Damaged')

@@ -12,7 +12,7 @@ from tracking_fixture import fixture
 with tempfile.TemporaryDirectory() as temporary:
     temp = fixture(Path(temporary))
     guides = [temp/'AGENTS.md', temp/'docs/decisions.md']
-    before_guides = [p.read_bytes() for p in guides]
+    assert not any(p.exists() for p in guides)
     def run(payload, apply=True, ok=True):
         cmd=[sys.executable,'-IB','../scripts/dev/tracking/note.py']+(['--apply'] if apply else [])
         p=subprocess.run(cmd,cwd=temp,input=json.dumps(payload),text=True,capture_output=True,timeout=20)
@@ -34,8 +34,28 @@ with tempfile.TemporaryDirectory() as temporary:
     run(dict(case,heading="Existing",id="EXAMPLENOTE-13",rule="Do not overwrite."),ok=False)
     assert index.read_text().count("EXAMPLENOTE-13")==2
     assert state.read_bytes().count(b'Latest checkpoint')==1
-    assert [p.read_bytes() for p in guides] == before_guides
+    assert not any(p.exists() for p in guides)
     assert index.read_text().count("Use a real check.") == 1
+    # Simulate termination just after the evidence write. A fresh interpreter recovers the rest.
+    import runpy
+    module = runpy.run_path(str(temp.parent / "scripts/dev/tracking/note.py"))
+    lib = module["c"]
+    original = lib.publish
+    def interrupt(path, data):
+        original(path, data)
+        if path.parent.name == "evidence":
+            raise KeyboardInterrupt
+    lib.publish = interrupt
+    interrupted = dict(case, heading="Cut", id="CUT-99", rule="Recorded once")
+    try:
+        module["save"](interrupted, True)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        lib.publish = original
+    run(case, ok=False)
+    assert "Recovered" in run(interrupted) and "Already" in run(interrupted)
+    assert index.read_text().count("CUT-99") == 1
     state.write_bytes(state.read_bytes()+b'Drift')
     run(dict(case,heading="Unknown"),ok=False)
     print("PASS preview, parallel replay, collision, path, standing rule, open item, repeat ID, checkpoint and drift")

@@ -45,7 +45,7 @@ for name in roots:
         if hashlib.sha256(data).hexdigest() != expected.get("sha256") or (args.transfer and len(data) != expected.get("bytes")):
             changed.append(path)
 if args.transfer:
-    changed.extend(set(baseline) - actual)
+    changed.extend(name for name in set(baseline) - actual if name.split('/')[0] not in ('state', 'supervisor'))
 for name in (() if args.transfer else baseline):
     if (name in roots or name.startswith(("tools/", "hooks/", "launch/", "docs/"))) and ".." not in Path(name).parts:
         if not (local / name).is_file():

@@ -25,13 +25,13 @@ def question(tag, summary):
     if not re.fullmatch(r"v\d+\.\d+\.\d+", tag) or not 0 < len(summary.strip()) <= 1500:
         raise ValueError("Expected a stable tag and a short summary")
     version = tag[1:]
-    major, minor, patch = map(int, version.split("."))
-    number = major * 1000 + minor * 10 + patch
-    if not 0 < number <= 9999 or minor >= 100 or patch >= 10:
-        raise ValueError("Release outside the action numbering range")
+    # SoHub versions the action, not the software. Scope its key to the release.
+    key = "os-mep-" + version.replace(".", "-")
+    if len(key) > 32:
+        raise ValueError("Release too long for a SoHub action key")
     return dict(text=f"**Demande de MEP · OmniScenda {version}**\n\n{summary.strip()}",
                 form=[dict(id="action", label=f"MEP d'OmniScenda {version}", kind="single", required=True,
-                           options=[f"Mettre en production la {version}"], action=dict(key="os-mep", version=number))])
+                           options=[f"Mettre en production la {version}"], action=dict(key=key, version=1))])
 
 
 def expiry(minutes):
