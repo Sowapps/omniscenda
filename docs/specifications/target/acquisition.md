@@ -8,7 +8,7 @@ Check the allowance before each dispatch. A pending reading can resume on a deli
 
 Include initial title selection in the preflight. Keep observed costs and account conservatively for a confirmed turn without a measurement, even when discovery fails. A repeated direct completion with an outstanding reading must not start another edition to recover that reading.
 
-Account for an unambiguous Codex usage notification on the isolated thread even when it precedes the start reply. Never attribute a conflicting turn's measurement.
+Account for an unambiguous Codex usage notification on the isolated thread even when it precedes the start reply. Never attribute a conflicting turn's measurement, including when its item list is malformed.
 
 Qualify the isolated example through the application's own adapter with the exact installed Codex 0.180.0 protocol. Keep 0.179.0 compatibility, account, isolation, quota and unknown-version checks.
 

@@ -596,6 +596,18 @@ class _Turn:
             raise _Unavailable("codex_turn_mismatch")
         self.observed_id = turn_id
 
+    def _turn_snapshot(self, envelope):
+        """Check conflicting identity before the item list, without charging an invalid first snapshot."""
+        turn = envelope.get("turn")
+        if type(turn) is not dict:
+            raise _Unavailable("codex_protocol_invalid")
+        if self.observed_id is not None:
+            self._observe_id(turn.get("id"))
+        if type(turn.get("items")) is not list:
+            raise _Unavailable("codex_protocol_invalid")
+        self._observe_id(turn.get("id"))
+        return turn
+
     def _token_usage(self, usage):
         if type(usage) is not dict:
             return
@@ -636,10 +648,7 @@ class _Turn:
             self._observe_id(params.get("turnId"))
             self._item(params.get("item"), method == "item/completed")
             return
-        turn = params.get("turn")
-        if type(turn) is not dict or type(turn.get("items")) is not list:
-            raise _Unavailable("codex_protocol_invalid")
-        self._observe_id(turn.get("id"))
+        turn = self._turn_snapshot(params)
         for item in turn["items"]:
             self._item(item, False, snapshot=method == "turn/completed")
         if method == "turn/completed":
@@ -671,10 +680,7 @@ class _Turn:
             "threadId": self.thread_id, "input": [{"type": "text", "text": prompt, "text_elements": []}],
             **options, "effort": effort, "environments": [], "serviceTierForTurn": "default",
         }, self.notification)
-        turn = result.get("turn")
-        if type(turn) is not dict or type(turn.get("items")) is not list:
-            raise _Unavailable("codex_protocol_invalid")
-        self._observe_id(turn.get("id"))
+        turn = self._turn_snapshot(result)
         self.turn_id = turn["id"]
         if turn.get("status") not in ("inProgress", "completed") or turn.get("error") is not None:
             raise _Unavailable("codex_turn_rejected")

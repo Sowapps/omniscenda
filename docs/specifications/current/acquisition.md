@@ -4,7 +4,7 @@
 
 The title worker checks the initial allowance before choosing a subject. Both discovery stages keep measured tokens and a separate accounting total for confirmed dispatches without a reading, including failures. An implicit completion first resumes a pending reading of its just-delivered edition. A scheduled completion keeps the explicit request identity.
 
-For non-web Codex turns an early notification from the isolated thread establishes usage even on loss of the start reply. A conflicting turn identifier invalidates that attribution. No early notification is accepted as an editorial answer.
+For non-web Codex turns an early notification from the isolated thread establishes usage even on loss of the start reply. The worker checks for a conflicting identifier before validating the item list in a start reply or a turn notification. A conflict invalidates the attribution. No early notification is accepted as an editorial answer.
 
 The [title worker](../../../app/bin/title_acquisition.py) asks for a private outline before the first draft of a new title or a completion. This includes writings opened for unanswered points. A covered question has no writing. Work already drafted without an outline keeps its mandate. The [scope agent](../../../app/bin/v1_granularity.py) shares the common discovery questions and representation choices with draft discovery. A study keeps its answers and up to twelve proposals in `outline.json`. The author receives them as research leads alongside the requested point. The point does not define the whole subject.
 

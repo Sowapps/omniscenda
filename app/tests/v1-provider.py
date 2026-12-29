@@ -347,7 +347,7 @@ class QuotaMeasurement(unittest.TestCase):
 
 class LiveSearch(unittest.TestCase):
     def test_usage_before_interrupted_start_reply_requires_one_matching_turn(self):
-        for conflict, expected in ((False, dict(requests=1, total_tokens=12)), (True, {})):
+        for conflict, expected in (("lost", dict(requests=1, total_tokens=12)), ("other", {}), ("invalid", {}), ("event", {})):
             service, usage = Service(), {}
             request = service.request
 
@@ -355,8 +355,10 @@ class LiveSearch(unittest.TestCase):
                 if method != "turn/start":
                     return request(method, params, notify)
                 notify(dict(method="thread/tokenUsage/updated", params=dict(threadId="sample", turnId="turn", tokenUsage=service.usage)))
-                if conflict:
-                    return dict(turn=dict(id="different", items=[]))
+                if conflict == "event":
+                    notify(dict(method="turn/started", params=dict(threadId="sample", turn=dict(id="different", items=None))))
+                if conflict != "lost":
+                    return dict(turn=dict(id="different", items=[] if conflict == "other" else None))
                 raise RuntimeError("interrupted before start reply")
 
             with self.subTest(conflict=conflict), offline_service(service), patch.object(service, "request", early), self.assertRaises(RuntimeError):
