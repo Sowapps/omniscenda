@@ -18,5 +18,40 @@
     "layout.json": "bfa9a748c419a4c22cb68076926d18e417f788728acb53aff021a942cf138a58",
     "links.json": "ede11f9770dd43cbaf465dc0d0e30c777d438f53b83464b644d71ff4d421312b",
     "record.json": "2b845db0db8df6f6d96083eb9e81355e88ff15860bd44a8708784bd14ac23d45"
+  },
+  "navigation": {
+    "trails": {
+      "source-15180668bc573265d1cdd01f": {
+        "passage": "PMC6582955 abstract 1",
+        "pmc": "PMC6582955",
+        "doi": "10.15252/msb.20188746",
+        "journal": "Molecular Systems Biology",
+        "year": "2019"
+      },
+      "source-332e1af0db08c861ae06766c": {
+        "via": "europepmc",
+        "passage": "PMC8415599 abstract 1",
+        "pmc": "PMC8415599",
+        "doi": "10.1371/journal.pcbi.1009290",
+        "journal": "PLoS Computational Biology",
+        "year": "2021"
+      },
+      "source-c10acac2f8b9a98a1afb8e42": {
+        "via": "europepmc",
+        "passage": "PMC10980355 body 6",
+        "pmc": "PMC10980355",
+        "doi": "10.1093/plcell/koae003",
+        "journal": "The Plant Cell",
+        "year": "2024"
+      },
+      "source-d43b9a68b061478861cfa27e": {
+        "via": "europepmc",
+        "passage": "PMC6789098 body 1",
+        "pmc": "PMC6789098",
+        "doi": "10.1038/s41467-019-12266-7",
+        "journal": "Nature Communications",
+        "year": "2019"
+      }
+    }
   }
 }
