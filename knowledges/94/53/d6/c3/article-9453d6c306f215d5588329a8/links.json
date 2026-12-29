@@ -1,0 +1,41 @@
+{
+  "texts": {
+    "fda05db67ce78c25776e2799e3bfc28faf874e0665d13a7421e88d21d06b66f7": [
+      [
+        339,
+        345,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "c3ec1f3c3076798a2ec5d398d913ddfa35d821d9b419c1f2095bb2e5ef933782": [
+      [
+        196,
+        203,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "1aa09d80651f3cf97aa4f27c9ccfdec7c545fe1d9066571daf726deef843f52d": [
+      [
+        839,
+        847,
+        "article-abc9bbc58abb50dc4b49bfdd"
+      ]
+    ]
+  },
+  "refused": {
+    "90178cbcd4d3de8d8eae7aca659ead4cd00f8b0e30ed615a2c997689bae1745b": [
+      [
+        33,
+        39,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Évaporation",
+    "proper": false,
+    "forms": [
+      "Évaporation"
+    ]
+  }
+}
