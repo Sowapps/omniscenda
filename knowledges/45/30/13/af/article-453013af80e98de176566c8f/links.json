@@ -25,7 +25,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "75a88e9f5df4b7948f783b22a6e6c78069d2d8e24e45dde766874b107a46d4f6": [
+      [
+        802,
+        808,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "b7fae4b7414eb5d8c7dd2cca590a0b69574e5268bb9209eae1af55fb85a57f87": [
+      [
+        700,
+        706,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Prothèse auditive",
     "proper": false,
