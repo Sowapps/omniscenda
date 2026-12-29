@@ -49,7 +49,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "8c3c97567e7de8517394a5786bce0edb00333e33c8ba8c1ddd04b04d0f5f0b27": [
+      [
+        558,
+        566,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "54fc84b0b3c76808caa8a66901ab5eee7db6140ab44539a9e519b10dfd631dd8": [
+      [
+        563,
+        571,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "ARN",
     "proper": true,
