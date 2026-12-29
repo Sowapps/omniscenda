@@ -1,0 +1,66 @@
+{
+  "texts": {
+    "2b7b1f4ad209f4f1383154498d5f5226f4c8b9338bb496219e255a9f08af60ae": [
+      [
+        423,
+        457,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "98d5b00ecf798f634dae163199df373b6b468dd4e028d86eba67ea2879297af2": [
+      [
+        138,
+        143,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "8b129c302937323c4592da288d4bf3f41463305d451c922a500a3f925399290b": [
+      [
+        554,
+        569,
+        "article-561a3d79c36b1ea734a2969f"
+      ],
+      [
+        1121,
+        1133,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "3298360902e015093bc33a6140f6519c967f715419183eeffee7c19085ad6b61": [
+      [
+        554,
+        566,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ]
+  },
+  "refused": {
+    "f99638c666421f897b5d16721022f71ab2e6c02e756a78780e0e2c03853543d3": [
+      [
+        230,
+        239,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        1115,
+        1122,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "76c47caddebfd9dbb7dccca302a6d88178accc9ac1aef81a4f1f89a26ff3c781": [
+      [
+        1003,
+        1012,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Inondation",
+    "proper": false,
+    "forms": [
+      "Inondation",
+      "inondations"
+    ]
+  }
+}
