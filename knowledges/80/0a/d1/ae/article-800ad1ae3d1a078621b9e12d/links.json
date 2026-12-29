@@ -1,9 +1,54 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "5ba39b727afd4585466b6128e5deac6a7c9974be04d2df0e266e1eda6ba38ec2": [
+      [
+        77,
+        85,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ],
+    "fb37518304da71a5fad4aa36e5b75c792bc70faf80f416b03e3c5168c8c33de6": [
+      [
+        728,
+        744,
+        "article-46e93e58c4116f34d793b66e"
+      ],
+      [
+        806,
+        824,
+        "article-1e1c61bada82036e0fe25ee4"
+      ]
+    ],
+    "4baf14ee638aed1e99079f45f8b1934622ce8eb34866f9d86d6af79e7a727575": [
+      [
+        231,
+        238,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        363,
+        371,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ]
+  },
+  "refused": {
+    "914e8fe13b5e2e8448b12c0ba9c2d894e293d5b786c158a174ac31145424dd79": [
+      [
+        1275,
+        1283,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Démonstration mathématique",
+    "proper": false,
     "forms": [
+      "Démonstration mathématique",
+      "démonstrations mathématiques",
+      "preuve mathématique",
+      "preuves mathématiques",
       "Preuve mathématique"
     ]
   }
