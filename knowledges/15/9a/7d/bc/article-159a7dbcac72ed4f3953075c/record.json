@@ -1,0 +1,176 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-159a7dbcac72ed4f3953075c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La polyculture est un système de production agricole qui consiste à cultiver plusieurs espèces végétales sur une même exploitation ou dans une même région. Elle s'oppose à la monoculture, où une seule culture occupe le terrain. Elle peut prendre la forme d'un mélange de plantes dans un même champ, comme dans la milpa, système traditionnel de Mésoamérique qui associe le maïs à d'autres espèces, ou dans certaines petites plantations de palmiers à huile de Malaisie. Des recherches archéologiques en décrivent une forme vieille de 4 500 ans dans l'est de l'Amazonie. En France, de nombreux paysans l'ont abandonnée au profit de productions spécialisées à partir du XIXe siècle. Ses effets sur les récoltes, le travail et la biodiversité dépendent des espèces associées, du lieu et de la conduite des cultures.",
+  "leadRefs": [
+    "source-2493b82c63182c71fdf6a669",
+    "source-2a6e9c5b1ae7597694d7489f",
+    "source-951af89b8602914ff70d8098",
+    "source-62b52b1af7e9c50d0d6a9a1d",
+    "source-7489c3dd38882d8f87195276",
+    "source-30b8e199b102e87c5e938b90"
+  ],
+  "policy": {
+    "attribution": "Polyculture",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De la région à la parcelle",
+      "refs": [
+        "source-2493b82c63182c71fdf6a669",
+        "source-2a6e9c5b1ae7597694d7489f",
+        "source-951af89b8602914ff70d8098"
+      ],
+      "text": "L'Office québécois de la langue française définit la polyculture comme la culture simultanée de produits différents sur un même domaine, dans une même région. Cette définition ne précise pas si les plantes partagent la même parcelle. Une ferme dont chaque champ porte une culture différente peut donc y répondre, tout comme un champ où plusieurs espèces poussent ensemble.\n\nCe second cas porte un nom plus étroit : on parle de cultures associées, ou de cultures intercalaires. La distinction compte pour lire les études. Celles qui comparent un champ mélangé à un champ d'une seule espèce mesurent l'effet du voisinage entre plantes. Elles ne renseignent pas directement sur une ferme qui répartit ses cultures dans des champs séparés. Les travaux présentés plus loin sur la milpa et sur les palmiers à huile portent sur des associations de plantes, et non sur toutes les formes de polyculture."
+    },
+    {
+      "heading": "La milpa et le partage des ressources",
+      "refs": [
+        "source-2a6e9c5b1ae7597694d7489f",
+        "source-30b8e199b102e87c5e938b90"
+      ],
+      "text": "La milpa est un système agricole traditionnel dans lequel le maïs est cultivé avec d'autres plantes, comme le haricot, la fève, la courge ou la pomme de terre. Dans sa forme classique, elle réunit le maïs, le haricot et la courge. Chaque espèce y joue un rôle. La tige du maïs sert de tuteur au haricot grimpant, qui accède ainsi mieux à la lumière. Le haricot enrichit le sol en azote, un élément nutritif des plantes. La courge ombrage le sol, ce qui limite la perte d'humidité et gêne la pousse des mauvaises herbes.\n\nLes racines peuvent aussi se compléter. Lorsqu'elles se développent à des profondeurs différentes, les plantes puisent dans un plus grand volume de sol qu'une culture seule. La répartition exacte n'est pas fixe : une revue de travaux sur la milpa, publiée par Frontiers, rapporte qu'une étude de 2014 a trouvé les racines du maïs surtout en surface, alors qu'une autre, de 2015, a observé des haricots enracinés plus superficiellement que le maïs. Selon cette revue, ces interactions dépendent probablement de l'état du sol et des éléments nutritifs disponibles.\n\nLa milpa n'est pas figée. La même revue souligne qu'elle a intégré au fil du temps de nouvelles plantes, de nouveaux outils et de nouvelles pratiques, et que certaines milpas reçoivent des herbicides et des engrais. Une polyculture n'est donc pas nécessairement une agriculture sans produits de synthèse."
+    },
+    {
+      "heading": "Une pratique ancienne en Amazonie",
+      "refs": [
+        "source-62b52b1af7e9c50d0d6a9a1d"
+      ],
+      "text": "Des chercheurs ont étudié des charbons, des pollens et des restes végétaux provenant de sites archéologiques et des sédiments d'un lac voisin, dans l'est du Brésil. D'après l'université d'Exeter, dont une chercheuse a dirigé l'étude, ces indices montrent que le maïs, la patate douce, le manioc et la courge y étaient cultivés il y a déjà 4 500 ans. Les auteurs parlent d'agroforesterie en polyculture, c'est-à-dire de cultures variées menées au sein d'un milieu boisé.\n\nCes agriculteurs amélioraient le sol par le feu et par l'apport de fumier et de déchets alimentaires. Ils ont ainsi formé des sols fertiles, appelés terres noires amazoniennes, qu'ils réutilisaient au lieu de défricher sans cesse de nouvelles surfaces. Selon la responsable de l'étude, ils ont probablement éclairci le sous-bois, mais ils ont conservé une forêt au couvert fermé, enrichie en plantes comestibles. L'équipe y voit l'explication de la concentration plus élevée de plantes comestibles dans les forêts qui entourent aujourd'hui les sites archéologiques.\n\nCes résultats concernent une partie de l'Amazonie. Ils n'indiquent ni où ni quand la polyculture est apparue pour la première fois dans le monde."
+    },
+    {
+      "heading": "Le recul face à la spécialisation en France",
+      "refs": [
+        "source-7489c3dd38882d8f87195276"
+      ],
+      "text": "L'historien Jean-Luc Mayaud relie le recul de la polyculture en France à l'essor des villes et de l'industrie. Dès les années 1850, la demande alimentaire urbaine offre de nouveaux débouchés aux agriculteurs. Les routes et le chemin de fer désenclavent les campagnes et permettent d'adapter davantage les cultures aux sols et aux climats de chaque région. De nombreux paysans délaissent alors la polyculture pour des productions spécialisées. La rupture n'est pas immédiate : pendant un temps, les éleveurs continuent par exemple de produire les fourrages de leurs animaux.\n\nAprès la Seconde Guerre mondiale, les mesures de modernisation favorisent, toujours selon cet historien, un type précis d'exploitation : deux personnes au travail, beaucoup de machines, des engrais et des produits phytosanitaires, qui protègent les cultures contre les maladies, les ravageurs et les mauvaises herbes. Chaque ferme tend à se concentrer sur une seule production, tandis que la politique agricole commune européenne garantit des prix et des débouchés. La France devient un grand exportateur de produits agricoles. Dans le même temps, le nombre total d'exploitations passe de 3 millions en 1946 à moins de 500 000 au début du XXIe siècle. Ce chiffre concerne toutes les fermes, et non les seules fermes en polyculture : il ne mesure donc pas à lui seul le recul de celle-ci."
+    },
+    {
+      "heading": "Récoltes et nutrition",
+      "refs": [
+        "source-2a6e9c5b1ae7597694d7489f"
+      ],
+      "text": "Une étude publiée en 2021 dans Scientific Reports a porté sur 989 foyers de petits agriculteurs des hautes terres de l'ouest du Guatemala. Plus des deux tiers des 1 205 parcelles recensées étaient conduites en milpa. Les rendements détaillés étaient connus pour 357 parcelles. Sur celles-ci, les milpas produisaient au total plus d'énergie alimentaire que le maïs cultivé seul, et couvraient mieux les besoins recommandés en quatorze nutriments essentiels. Il s'agit d'un potentiel calculé à partir des récoltes, et non d'une mesure de ce que les familles mangeaient ou de leur santé.\n\nCe gain global ne signifie pas que chaque plante produit davantage. Le rendement moyen du maïs dans les différentes milpas allait de 1 233 kg par hectare avec la pomme de terre à 2 320 kg par hectare avec le haricot et la fève. Dans deux associations, maïs et pomme de terre d'une part, maïs, haricot et courge d'autre part, il était nettement inférieur à celui du maïs seul. Les auteurs appellent à la prudence, car le nombre de parcelles variait beaucoup d'une association à l'autre.\n\nL'intérêt d'un mélange dépend donc de ce que l'on compte : la récolte d'une seule plante, ou l'ensemble des aliments tirés du champ. Ces observations régionales ne permettent pas de chiffrer un effet moyen de la polyculture sur les rendements ou sur les ravageurs des cultures dans le monde."
+    },
+    {
+      "heading": "Le poids du travail",
+      "refs": [
+        "source-30b8e199b102e87c5e938b90"
+      ],
+      "text": "Mélanger les espèces complique les travaux des champs. La revue publiée par Frontiers sur la milpa cite la forte charge de travail parmi les raisons qui poussent des agriculteurs à l'abandonner. Dans la Mixteca Alta, une région de l'État mexicain d'Oaxaca, une étude de 2021 rapporte que des agriculteurs préfèrent la monoculture parce qu'elle demande moins de main-d'œuvre.\n\nLes travaux réunis par cette revue donnent pour la milpa de 27 à 401 jours de travail par hectare et par cycle de culture. L'écart tient à l'intensité des soins et à la durée depuis laquelle le champ est cultivé. Les valeurs les plus hautes correspondent à un désherbage manuel très poussé, dont le coût n'est pas justifié, selon les auteurs, par le faible gain de récolte.\n\nLes semis et la récolte sont particulièrement difficiles à mécaniser. Des solutions partielles existent : certains agriculteurs mexicains sèment le maïs au tracteur, puis le haricot et la courge à la main après la levée du maïs. Un semoir adapté à la milpa, tiré par un petit tracteur à deux roues, a aussi été mis au point avec des agriculteurs. Les auteurs estiment toutefois que les freins techniques et économiques à cette mécanisation restent à étudier."
+    },
+    {
+      "heading": "Les oiseaux des palmeraies",
+      "refs": [
+        "source-951af89b8602914ff70d8098"
+      ],
+      "text": "La polyculture peut aussi modifier l'habitat des animaux sauvages. Une étude publiée en 2017 dans Ecology and Evolution a comparé des palmeraies à huile en monoculture et en polyculture dans 120 petites exploitations de Malaisie péninsulaire. Les oiseaux y étaient capturés au filet. Le nombre d'espèces était plus élevé dans les exploitations en polyculture. Pour les auteurs, une végétation plus variée y fournit probablement davantage de nourriture et d'abris.\n\nCe résultat a des limites. Les captures n'ont révélé que 52,8 % de la richesse en espèces estimée. La composition des communautés d'oiseaux ne différait pas de façon significative entre les deux types d'exploitation, et peu d'espèces forestières spécialisées profitaient de la polyculture. Une étude antérieure, de 2014, menée elle aussi dans des palmeraies à huile, avait même trouvé plus d'espèces en monoculture, mais des oiseaux plus nombreux en polyculture. Pour les auteurs de 2017, cet écart vient probablement de méthodes de relevé différentes : l'étude de 2014 comptait les oiseaux à partir de points d'observation, ce qui peut révéler plus d'espèces que la capture au filet. Cette explication reste une hypothèse, et la contradiction entre les deux études n'est pas tranchée.\n\nLes auteurs de 2017 avancent aussi un argument économique, tiré de travaux plus anciens : associer d'autres cultures alimentaires au palmier peut améliorer la sécurité alimentaire et amortir pour l'agriculteur les variations de prix."
+    }
+  ],
+  "slug": "article-159a7dbcac72ed4f3953075c",
+  "sources": [
+    {
+      "edition": "web-9c43fff432c22340 · 2026-12-28 · 84e7c4c518ae665e70d28472aaf9224d56125285b32531bb7acfa277708b3eb9",
+      "id": "source-2493b82c63182c71fdf6a669",
+      "locator": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8423874/polyculture",
+      "policy": {
+        "attribution": "polyculture | GDT · web-9c43fff432c22340 · 2026-12-28 · 84e7c4c518ae665e70d28472aaf9224d56125285b32531bb7acfa277708b3eb9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "polyculture | GDT · web-9c43fff432c22340 · 2026-12-28 · 84e7c4c518ae665e70d28472aaf9224d56125285b32531bb7acfa277708b3eb9",
+      "url": ""
+    },
+    {
+      "edition": "PMC7881131 · 2026-12-28 · 367679934c8a52ceb581c098e28583c3da20aca802aeb4c6c03700e1bb41e30d",
+      "id": "source-2a6e9c5b1ae7597694d7489f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7881131.1/PMC7881131.1.xml",
+      "policy": {
+        "attribution": "Maize intercropping in the milpa system. Diversity, extent and importance for nutritional security in the Western Highlands of Guatemala · PMC7881131 · 2026-12-28 · 367679934c8a52ceb581c098e28583c3da20aca802aeb4c6c03700e1bb41e30d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Maize intercropping in the milpa system. Diversity, extent and importance for nutritional security in the Western Highlands of Guatemala · PMC7881131 · 2026-12-28 · 367679934c8a52ceb581c098e28583c3da20aca802aeb4c6c03700e1bb41e30d",
+      "url": ""
+    },
+    {
+      "edition": "PMC5574735 · 2026-12-28 · 83f0e4d709739031d6302de2181bad41a43a2d0123724415cb910de39b652186",
+      "id": "source-951af89b8602914ff70d8098",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5574735.1/PMC5574735.1.xml",
+      "policy": {
+        "attribution": "Switching from monoculture to polyculture farming benefits birds in oil palm production landscapes: Evidence from mist netting data · PMC5574735 · 2026-12-28 · 83f0e4d709739031d6302de2181bad41a43a2d0123724415cb910de39b652186",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Switching from monoculture to polyculture farming benefits birds in oil palm production landscapes: Evidence from mist netting data · PMC5574735 · 2026-12-28 · 83f0e4d709739031d6302de2181bad41a43a2d0123724415cb910de39b652186",
+      "url": ""
+    },
+    {
+      "edition": "web-150dd624da792113 · 2026-12-28 · 6a490c1b45eedae1787527000f8ce08754fc3d6a0c333377ea519cf4b3231dc1",
+      "id": "source-62b52b1af7e9c50d0d6a9a1d",
+      "locator": "https://news-archive.exeter.ac.uk/2018/july/title_672088_en.html",
+      "policy": {
+        "attribution": "July - Ancient farmers transformed Amazon and left an enduring legacy on the rainforest - University of Exeter · web-150dd624da792113 · 2026-12-28 · 6a490c1b45eedae1787527000f8ce08754fc3d6a0c333377ea519cf4b3231dc1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "July - Ancient farmers transformed Amazon and left an enduring legacy on the rainforest - University of Exeter · web-150dd624da792113 · 2026-12-28 · 6a490c1b45eedae1787527000f8ce08754fc3d6a0c333377ea519cf4b3231dc1",
+      "url": ""
+    },
+    {
+      "edition": "web-a53ab20e537dcba2 · 2026-12-28 · 7aef0c54fa39c2cb639437929dc1c0e88225bea4ee8cde174e6b057d4750d09b",
+      "id": "source-7489c3dd38882d8f87195276",
+      "locator": "https://books.openedition.org/editionscnrs/10681?lang=en",
+      "policy": {
+        "attribution": "Le développement durable à découvert - 13. De nouvelles ruralités - CNRS Éditions · web-a53ab20e537dcba2 · 2026-12-28 · 7aef0c54fa39c2cb639437929dc1c0e88225bea4ee8cde174e6b057d4750d09b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le développement durable à découvert - 13. De nouvelles ruralités - CNRS Éditions · web-a53ab20e537dcba2 · 2026-12-28 · 7aef0c54fa39c2cb639437929dc1c0e88225bea4ee8cde174e6b057d4750d09b",
+      "url": ""
+    },
+    {
+      "edition": "web-68484bf6c98105d9 · 2026-12-28 · cb977f8f279fda2ce954663931a398d6d4a92c372ab6426ecb2a85cde2654b95",
+      "id": "source-30b8e199b102e87c5e938b90",
+      "locator": "https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2023.1115490/full",
+      "policy": {
+        "attribution": "Frontiers | Review of agronomic research on the milpa, the traditional polyculture system of Mesoamerica · web-68484bf6c98105d9 · 2026-12-28 · cb977f8f279fda2ce954663931a398d6d4a92c372ab6426ecb2a85cde2654b95",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Frontiers | Review of agronomic research on the milpa, the traditional polyculture system of Mesoamerica · web-68484bf6c98105d9 · 2026-12-28 · cb977f8f279fda2ce954663931a398d6d4a92c372ab6426ecb2a85cde2654b95",
+      "url": ""
+    }
+  ],
+  "title": "Polyculture",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "La polyculture est un système de production agricole, étudié en agronomie, qui consiste à cultiver plusieurs espèces végétales sur une même exploitation ou une même région.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/agronomie",
+  "alias": "polyculture",
+  "filename": "article-159a7dbcac72ed4f3953075c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6a7f677a5d019c5e36e495e052cc527cd6836530575d8a63b20014d7aa71c7c9",
+    "layout.json": "aae1ad0a28940687e2007f68f767adccdd90596c1e2c71b5f4ca184bf4986343",
+    "links.json": "547e3201ed5f4fce6fda62894a0860d7e6b33edaf8677429538c3ca08f7a043e",
+    "record.json": "af7eda08dbac8a2167e9219fcb7d4be96aae5da08ee62bfcf725413bc722d51c"
+  }
+}
