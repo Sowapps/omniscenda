@@ -27,7 +27,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "1c52009cf849c3e21517c180e3d0c4b3e1fd368c11049786dcec864b6e2d8e13": [
+      [
+        371,
+        378,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "ba9aec0f211e9df7b60645120802abe958b57a078c4cb78a6d0bcc684d26b900": [
+      [
+        3,
+        10,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Congélation",
     "proper": false,
