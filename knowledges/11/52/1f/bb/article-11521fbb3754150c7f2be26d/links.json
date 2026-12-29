@@ -34,7 +34,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "e7e3a5bf4b122e1e25cb1b76795d389ae1f6713cc2d525917799560069fcac58": [
+      [
+        1451,
+        1459,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "PHP",
     "proper": true,
