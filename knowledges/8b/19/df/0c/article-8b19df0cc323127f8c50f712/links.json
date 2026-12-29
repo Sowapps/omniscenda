@@ -30,7 +30,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "45d61585f70b1468dffc8f887112c50b6d084880e7fa4ef3de4c5bb8a8ae3c3e": [
+      [
+        588,
+        596,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Forêt aléatoire",
     "proper": false,
