@@ -59,7 +59,7 @@ def version_at(revision):
     return tags[0] if tags else None
 
 
-def places(name):
+def places(name, revision="HEAD"):
     """Where the sources of a component stand, for Git. It follows the same rule as `owner`."""
     own = dict(COMPONENTS)[name]
     exchange, texts = dict(COMPONENTS)["échange"], [f":(exclude,glob){part}**/*.md" for part in own if part.endswith("/") and part not in ("app/skills/", "app/config/")]
@@ -70,7 +70,7 @@ def places(name):
     if name == "site":
         return [*own, ":(glob)app/bin/**/*.php", ":(exclude)app/bin/acquire.php", *taken, *texts]
     if name == "écriture":
-        return [*own, *taken, ":(exclude)app/bin/console", *[f":(exclude){path}" for path in dict(COMPONENTS)["site"] if path.startswith(("app/config/", "app/bin/v1_"))], *[f":(exclude){path}" for path in git("ls-files", "--", ":(glob)app/bin/**/*.php").split() if path != "app/bin/acquire.php"], *texts]
+        return [*own, *taken, ":(exclude)app/bin/console", *[f":(exclude){path}" for path in dict(COMPONENTS)["site"] if path.startswith(("app/config/", "app/bin/v1_"))], *[f":(exclude){path}" for path in git("ls-tree", "-r", "--name-only", "--full-tree", revision, "--", "app/bin/").split() if path.endswith(".php") and path != "app/bin/acquire.php"], *texts]
     return [*own, *texts]
 
 
@@ -85,7 +85,7 @@ def components(revision):
     last = {}
     for name in held:
         # Git follows the side of a merge that these sources come from. A merge counts only when its resolution itself changed them.
-        if name != "sans composant" and (found := git("log", "-1", "--format=%H %cs", revision, "--", *places(name)).split()):
+        if name != "sans composant" and (found := git("log", "-1", "--format=%H %cs", revision, "--", *places(name, revision)).split()):
             last[name] = dict(commit=found[0][:8], day=found[1], version=version_at(found[0]))
     return {name: dict(digest=hashlib.sha256(repr(sorted(rows)).encode()).hexdigest()[:16], **last.get(name, {})) for name, rows in sorted(held.items())}
 

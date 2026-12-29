@@ -17,7 +17,7 @@ class Review(unittest.TestCase):
             job = dict(type="reviewer", id="R", base="head", against="start", issue=1, brief="contract")
             status = dict(issue=1, mission="R", fingerprint=api["sha"](job), state="exited",
                           exit_code=0, report_bytes=0)
-            read = "## Fichiers relus\n- app/a.py : lu en entier avec ses appels\n- `app/b.py` : lu en entier avec ses essais\n- [app/c d.py](x) : non\n"
+            read = "## Fichiers relus\n- app/a.py : lu en entier avec ses appels et ses fichiers\n- `app/b.py` : lu en entier avec ses essais et leurs données\n- [app/c d.py](x) : non\n"
 
             def write(text, whole=True):
                 report.write_text(text)
@@ -33,10 +33,11 @@ class Review(unittest.TestCase):
             for changes in [(1,"other","contract","start",names), (2,"head","contract","start",names), (1,"head","changed","start",names), (1,"head","contract","other",names)]:
                 with self.assertRaises(ValueError):
                     verify(folder,*changes)
-            spaced = "- app/new file.py : lu en entier avec ses appels\n"
+            spaced = "- app/new file.py : lu en entier avec ses appels et leurs effets\n"
             write(read + spaced + "ACCEPT")
             self.assertTrue(verify(folder,1,"head","contract","start",[*names,"app/new file.py"]))
-            for text in (read.replace("## Fichiers relus", "## Limites") + "ACCEPT", read.replace("lu en entier avec ses essais", "fichier jamais ouvert, faute de temps") + "ACCEPT", read.replace("lu en entier avec ses essais", "Je n’ai consulté que le diff pour ce fichier.") + "ACCEPT"):
+            for text in (read.replace("## Fichiers relus", "## Limites") + "ACCEPT", read.replace("lu en entier avec ses essais", "fichier jamais ouvert, faute de temps") + "ACCEPT", read.replace("lu en entier avec ses essais", "Je n’ai consulté que le diff pour ce fichier.") + "ACCEPT",
+                         read.replace("lu en entier avec ses essais", "lu en entier") + "ACCEPT", read.replace("avec ses essais", "sauf les deux dernières fonctions du fichier") + "ACCEPT", read.replace("`app/b.py`", "app/b.py(copie)") + "ACCEPT"):
                 write(text)
                 with self.assertRaisesRegex(ValueError, "what was read of"):
                     verify(folder,1,"head","contract","start",names)

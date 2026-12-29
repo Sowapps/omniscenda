@@ -31,9 +31,10 @@ def unread(report, names):
     found = re.search(r"^## Fichiers relus *\n(.*?)(?=^## |\Z)", report, re.M | re.S)
     lines, missed = found[1].splitlines() if found else [], []
     for name in names:
-        row = re.compile(rf"\s*[-*]\s+\[?`?{re.escape(name)}`?\]?(?:\([^()]*\))?\s*:\s*(\S.{{9,}})")
+        row = re.compile(rf"\s*[-*]\s+(?:`?{re.escape(name)}`?|\[`?{re.escape(name)}`?\]\([^()]*\))\s*:\s*lu en entier\b(.*)", re.I)
         said = [m[1] for line in lines if (m := row.match(line))]
-        if len(said) != 1 or not said[0].casefold().startswith("lu en entier"):  # The words that the assignment asks for. A part, or the difference alone, is no reading.
+        # The words that the assignment asks for, then what was checked. A part is no whole reading.
+        if len(said) != 1 or len(re.findall(r"\w{3,}", said[0])) < 3 or re.search(r"\b(?:sauf|except|hormis|partiel|part de|seulement une|jusqu)", said[0], re.I):
             missed.append(name)
     return missed
 

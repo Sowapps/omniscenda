@@ -15,6 +15,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess as sp
 import sys
 from urllib.parse import quote, unquote
 
@@ -26,9 +27,11 @@ NUMBER = re.compile(r"\d+\.\d+\.\d+")
 
 def rows(text, name):
     """The items of one list, from its text."""
-    found = []
+    found, table = [], False
     for line in text.splitlines():
-        if re.match(r"\s*\|?\s*[A-Za-z]\s*\d+\s*\|", line):  # Any line that a reader takes for an item is read or refused, never skipped.
+        if re.fullmatch(r"\|[ :-]+\|[ :|-]*", line):
+            table = True
+        elif table and line.strip() or ROW.fullmatch(line):  # The list ends its file. Each of its lines is read or refused, never skipped.
             row = ROW.fullmatch(line)
             if row is None:
                 raise ValueError(f"unreadable line in {LISTS[name]}: {line[:80]}")
@@ -131,7 +134,11 @@ def finished(args):
     if len(args) == 3 and args[0] == "done":
         todo, done, proof = read("todo"), read("done"), os.path.relpath(ROOT / args[2], ROOT)
         # The very same item stands in both. Another one that bears its number is a collision, which the next check names.
-        if any((row["id"], row["domain"], row["title"]) == (args[1], made["domain"], made["title"]) for row in todo for made in done if made["id"] == args[1] and os.path.normpath(made["source"]) == proof):
+        # Once committed, two items with one number are a collision, whatever they say.
+        former = sp.run(["git", "show", "HEAD:" + LISTS["done"]], cwd=ROOT, capture_output=True, text=True).stdout
+        if any(row["id"] == args[1] for row in rows(former, "done")):
+            pass
+        elif any((row["id"], row["domain"], row["title"]) == (args[1], made["domain"], made["title"]) for row in todo for made in done if made["id"] == args[1] and os.path.normpath(made["source"]) == proof):
             write("todo", [row for row in todo if row["id"] != args[1]])
             return True
         # The same command again, after a move that ended without its answer.

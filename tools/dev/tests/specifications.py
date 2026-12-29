@@ -63,9 +63,9 @@ class Gate(unittest.TestCase):
             self.assertTrue(self.refused([CODE], message), message)
 
     def test_what_is_no_product_needs_nothing(self):
-        for names in (["app/tests/x.py"], ["docs/project/README.md"], ["tools/dev/progress.py"], ["app/manual/x.md"], ["app/config/version.json"], ["scripts/dev/agents/README.md"]):
+        for names in (["app/tests/x.py"], ["docs/project/README.md"], ["tools/dev/progress.py"], ["app/manual/x.md"], ["app/config/version.json"], ["scripts/dev/agents/README.md"], ["scripts/dev/tests/x.py"], ["scripts/dev/README.md"]):
             self.assertEqual(self.refused(names), [], names)
-        for name in ("app/skills/self-review/SKILL.md", "app/config/guides/acquisition-author.md", "scripts/dev/agents/initial.md", "docker/runtime/php.ini"):  # What an agent follows is a source.
+        for name in ("app/skills/self-review/SKILL.md", "app/config/guides/acquisition-author.md", "scripts/dev/agents/initial.md", "docker/runtime/php.ini", "scripts/dev/adp.sh"):  # What an agent follows is a source.
             self.assertTrue(self.refused([name]), name)
 
     def test_a_repository_without_lists_keeps_the_former_rule(self):
@@ -214,6 +214,35 @@ exec {sys.executable} -IB -c 'import sys; sys.path.insert(0, "tools/dev/git"); i
         self.commit("Main")
         self.git("merge", "-q", "--no-ff", "-m", "Merge", "side")
         self.assertEqual(self.specs["committed"]("HEAD"), [])
+        # A former reason that only speaks of an item gives up nothing.
+        self.git("checkout", "-qb", "other")
+        self.write("c.txt", "other")
+        self.commit("Other\n\nSpecs: up to date - part of T02, still open")
+        self.git("checkout", "-q", "main")
+        self.write("d.txt", "main")
+        self.commit("Main again")
+        self.git("merge", "-q", "--no-commit", "--no-ff", "other")
+        self.write(self.lists["todo"], HEAD)
+        self.git("add", "-A")
+        self.assertIn("disappeared from both lists: T02", self.specs["staged"]("Merge")[0])
+
+    def test_git_merges_two_checked_changes_of_one_file_alone(self):
+        lines = [f"line {n}\n" for n in range(40)]
+        self.write(CODE, "".join(lines))
+        self.commit("Code\n\nSpecs: up to date - part of T01")
+        for branch, at in (("side", 2), ("main", 35)):
+            self.git("checkout", "-q", *(["-b"] if branch == "side" else []), branch)
+            text = (self.root / CODE).read_text().replace(f"line {at}\n", f"changed {at}\n")
+            self.write(CODE, text)
+            self.commit("Change\n\nSpecs: up to date - part of T01")
+        self.git("merge", "-q", "--no-commit", "side")
+        self.assertEqual(self.specs["staged"]("Merge"), [])
+        self.git("commit", "-qm", "Merge")
+        self.assertEqual(self.specs["committed"]("HEAD"), [])
+        (self.root / CODE).write_text("another\n")  # What the resolution itself writes answers for itself.
+        self.git("add", "-A")
+        self.git("commit", "-q", "--amend", "-m", "Merge")
+        self.assertEqual(len(self.specs["committed"]("HEAD")), 2)
 
     def test_a_new_title_on_one_side_is_no_second_request(self):
         self.git("checkout", "-qb", "side")
@@ -352,7 +381,7 @@ class Lists(unittest.TestCase):
     def test_a_cut_is_not_mistaken_for_two_requests_with_one_number(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            for name, text in (("a.md", "x"), ("target.md", HEAD + row("T29", "Beta")), ("current.md", HEAD + row("T29", "Alpha"))):
+            for name, text in (("a.md", "x"), ("b.md", "x"), ("target.md", HEAD + row("T29", "Beta")), ("current.md", HEAD + row("T29", "Alpha"))):
                 (root / name).write_text(text)
             tool = runpy.run_path(str(DEV / "progress.py"))
             tool["finished"].__globals__.update(ROOT=root, LISTS=dict(todo="target.md", done="current.md"))
@@ -360,6 +389,12 @@ class Lists(unittest.TestCase):
             self.assertIn("Beta", (root / "target.md").read_text())
             with self.assertRaisesRegex(SystemExit, "written twice: T29"):
                 tool["checked"]()
+            # Both even bear one title: once committed, that is no cut.
+            (root / "target.md").write_text(HEAD + row("T29", "Alpha").replace("(a.md)", "(b.md)"))
+            for words in (("init", "-qb", "main"), ("add", "-A"), ("-c", "user.name=T", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null", "commit", "-qm", "Both")):
+                sp.run(["git", *words], cwd=root, check=True, capture_output=True)
+            tool["finished"](["done", "T29", "a.md"])
+            self.assertIn("b.md", (root / "target.md").read_text())
 
     def test_what_is_written_is_always_read_again(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -394,7 +429,7 @@ class Lists(unittest.TestCase):
             runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + "| T01 | Lire | Un point |\n", "todo")
         with self.assertRaisesRegex(ValueError, "unreadable line"):
             runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + row("T01").replace("| T01", "|  T01"), "todo")
-        for wrong in (row("T01")[2:], row("t01"), row("T01", version="1.6..0")):
+        for wrong in (row("T01")[2:], row("t01"), row("T0l"), "A sentence after the list.\n", row("T01", version="1.6..0")):
             with self.assertRaisesRegex(ValueError, "unreadable line"):
                 runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + wrong, "todo")
 
