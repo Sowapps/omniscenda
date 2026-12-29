@@ -89,11 +89,11 @@ final class StoragePath
             return '';
         }
         $setting = $info['uid'] === posix_geteuid() && ($info['mode'] & 0170077) === 0100000 && $info['nlink'] === 1 ? (string)@file_get_contents($var . '/site.json') : '';
-        $setting = substr_count($setting, '"instance"') === 1 ? json_decode($setting, true, 4) : null;  // Two names say nothing sure.
-        $name = is_array($setting) ? $setting['instance'] ?? null : null;
-        if (!is_string($name) || preg_match('~\A(?!cache/)[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*\z~', $name) !== 1) {
+        // One name, written as the command writes it. Anything else says nothing sure.
+        if (preg_match('~\A\s*\{\s*"instance"\s*:\s*"(?<name>(?!cache/)[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*)"\s*\}\s*\z~', $setting, $parts) !== 1) {
             return '';
         }
+        $name = $parts['name'];
         try {
             $home = self::check("$var/$name");
         } catch (InvalidArgumentException) {

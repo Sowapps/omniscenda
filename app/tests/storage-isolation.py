@@ -191,6 +191,7 @@ class StorageIsolation(unittest.TestCase):
         self.prepare_fixture(other)
         inside = self.app / "var/forge-os/instance"
         inside.parent.mkdir(parents=True, mode=0o700)
+        (self.app / "var").chmod(0o700)
         self.addCleanup(shutil.rmtree, self.app / "var")
         self.prepare_fixture(inside)
         setting = self.app / "var/site.json"
@@ -211,7 +212,7 @@ class StorageIsolation(unittest.TestCase):
         self.assertEqual(served(), (str(inside), "200"))
         # A setting that names nothing usable closes the site. It never falls back on other accounts.
         for value, mode in ((json.dumps(dict(instance="forge-os/instance")), 0o644), ("{", 0o600), (json.dumps(dict(instance="../of-the-host")), 0o600),
-                            (json.dumps(dict(instance="cache/pages")), 0o600), ('{"instance": "forge-os/absent", "instance": "forge-os/instance"}', 0o600), (json.dumps(dict(instance="forge-os/absent")), 0o600)):
+                            (json.dumps(dict(instance="cache/pages")), 0o600), ('{"instance": "forge-os/absent", "instance": "forge-os/instance"}', 0o600), ('{"instance": "forge-os/absent", "inst\\u0061nce": "forge-os/instance"}', 0o600), (json.dumps(dict(instance="forge-os/absent")), 0o600)):
             write(value, mode)
             self.assertEqual(served()[1], "503", value)
         # A folder that others write in, or that nobody can look into, closes the site too.
@@ -236,6 +237,7 @@ class StorageIsolation(unittest.TestCase):
         tool = runpy.run_path(str(command))
         home = self.app / "var/forge-os/instance"
         home.parent.mkdir(parents=True, mode=0o700)
+        (self.app / "var").chmod(0o700)
         self.addCleanup(shutil.rmtree, self.app / "var")
         self.prepare_fixture(home)
         tool["served"].__globals__.update(APP=self.app, HOME=home)
@@ -251,6 +253,10 @@ class StorageIsolation(unittest.TestCase):
         (home / "requests/requests.sqlite3").rename(home / "aside")
         with self.assertRaisesRegex(SystemExit, "is closed"):
             tool["served"]()
+        (home / "requests/requests.sqlite3").mkdir()  # A folder with that name serves no request.
+        with self.assertRaisesRegex(SystemExit, "Missing: requests/requests.sqlite3"):
+            tool["served"]("on")
+        (home / "requests/requests.sqlite3").rmdir()
         (home / "aside").rename(home / "requests/requests.sqlite3")
         setting.write_text("{")
         with self.assertRaisesRegex(SystemExit, "is closed"):

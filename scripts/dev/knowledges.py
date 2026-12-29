@@ -153,10 +153,10 @@ def served(wanted=None):
     path = APP / "var/site.json"
     if path.parent.is_symlink():
         sys.exit("app/var is a link to another place. Nothing was changed.")
-    absent = lambda: [name for name in NEEDED if not (HOME / name).exists()]
+    absent = lambda home: [name for name in NEEDED if not ((home / name).is_dir() if name == "keys" else (home / name).is_file())]
     if wanted == "on":
         prepared()
-        if missing := absent():
+        if missing := absent(HOME):
             sys.exit(f"The instance of OS is not whole, so its site would stay closed. Missing: {', '.join(missing)}. Nothing was changed.")
         if path.parent.stat().st_mode & 0o777 != 0o700:
             sys.exit("app/var is open to other accounts, who could then change the site. Nothing was changed.")
@@ -174,7 +174,7 @@ def served(wanted=None):
     home = sp.run(["php", "-r", "require $argv[1]; echo json_encode(App\\PrivateV1\\StoragePath::working());", str(APP / "src/PrivateV1/StoragePath.php")],
                   capture_output=True, text=True, check=True, timeout=30).stdout
     found = json.loads(home)
-    if found == "" or found and absent():
+    if found == "" or found and absent(Path(found)):
         sys.exit("the site of this copy is closed: app/var/site.json names no usable instance, or app/var is open to other accounts")
     return "the site of this copy serves the accounts and the questions of OS" if found else "the site of this copy serves the instance of its host"
 
