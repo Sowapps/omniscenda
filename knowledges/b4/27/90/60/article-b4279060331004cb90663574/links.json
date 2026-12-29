@@ -25,7 +25,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b1ef12ff468a7cd248bd107ece2eeb2a4de266dead8950e021e57609978960c9": [
+      [
+        1616,
+        1622,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Médiane statistique",
     "proper": false,
