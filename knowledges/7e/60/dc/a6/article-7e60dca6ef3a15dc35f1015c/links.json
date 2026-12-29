@@ -1,9 +1,70 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "7c497bdf7b2712536dfe6ca8f08fed4472dae0b5e01a249c0f4a14df371a96b4": [
+      [
+        411,
+        425,
+        "article-487d8733af44692245f15270"
+      ]
+    ],
+    "a8d016a3aa48e961229fb5f125521b33c83023aad202cac98e236f2379d91eb7": [
+      [
+        129,
+        138,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ],
+    "5f167db4d0a44e47f6f3be6532d49217df5af16c9a1568bcdb860fd5a4ed6bce": [
+      [
+        1294,
+        1306,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "1fdd127ed70095412223de748309d7f1f73ca793e74bb5ebae634f96fb1eee52": [
+      [
+        138,
+        144,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "48eba7ea7f33e863c70d2b6c379bfdf16aab55c5dc74c298d58832981acc1a57": [
+      [
+        1409,
+        1418,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "7c497bdf7b2712536dfe6ca8f08fed4472dae0b5e01a249c0f4a14df371a96b4": [
+      [
+        990,
+        999,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "f35f1eadd50b7cd04c97b9e2a6810c0f9fb3f3f2e4e3e08e927f6a357059a885": [
+      [
+        41,
+        55,
+        "article-15a885479a7fa3ed552e7d6b"
+      ],
+      [
+        176,
+        182,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "names": {
     "title": "Concentration atmosphérique de CO₂",
+    "proper": false,
     "forms": [
+      "Concentration atmosphérique de CO₂",
+      "concentration atmosphérique en CO₂",
+      "concentration atmosphérique de dioxyde de carbone",
+      "concentration de CO₂ dans l'atmosphère",
       "Concentration atmosphérique de dioxyde de carbone",
       "Concentration atmosphérique en CO₂",
       "Concentration atmosphérique en dioxyde de carbone",
