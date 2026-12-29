@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Texte international sur les droits fondamentaux de toute personne, adopté par l’Assemblée générale des Nations unies à Paris le 10 décembre 1948.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/textes-fondateurs",
+  "alias": "declaration-universelle-des-droits-de-l-homme",
+  "filename": "article-654d4134c8373e29df402f3c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2a7509df0ca26239bba3949f5b8869c6e4817fedcabd4555cf157b58e750fb8d",
+    "layout.json": "9232d4930bd2ebad7189b9dc1f136848f0186152c3f46e1e562d2c42f07056d3",
+    "links.json": "8a605c4fbb9fb8a22d49702b5a9fc410dd3541f1c8922d1e3cb0c455ffef55b0",
+    "record.json": "6108411f644dd182fdbfa1f8fdf558c54de638201c0092f113c188c193ce6dcd"
+  }
+}
