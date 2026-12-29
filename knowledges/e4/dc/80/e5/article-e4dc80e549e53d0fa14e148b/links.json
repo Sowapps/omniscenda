@@ -6,9 +6,24 @@
         306,
         "article-73f6587bf3db0c986127be53"
       ]
+    ],
+    "cd7d1500530a0d1836fb8eb4189b9fbd9c5f8514b1ec140839fcf71045d30543": [
+      [
+        557,
+        564,
+        "article-b1bfda279b4e8b51560da730"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "4c2cec23ef3d280c30e18e3ef028755be6c35c65eb2a071f45d95974e13036e3": [
+      [
+        682,
+        687,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
   "names": {
     "title": "Horloge atomique",
     "proper": false,
