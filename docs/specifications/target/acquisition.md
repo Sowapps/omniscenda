@@ -1,5 +1,7 @@
 # Acquisition policy and scale
 
+Reconcile review and final passages according to [subjects before publication](links.md#subjects-before-publication). Keep the documented discovery trail of each selected source distinct from private research activity.
+
 ## Granularity before automatic writing
 
 The [current private decision](../current/acquisition.md#granularity-before-automatic-writing) covers title writing and completion. Publication of links and requests for additional subjects retain their own authorization paths.

@@ -1,5 +1,9 @@
 # Decision register
 
+## Missing destinations and source trails
+
+On 29 December 2026 the operator approved [subjects before publication](../specifications/target/links.md#subjects-before-publication) for the forge. A reader needs to distinguish catalogue placement, parentage and inclusion, and to trace a reference beyond a technical file. The supervisor needs an inventory of missing destinations by distinct source. An automatic threshold remains a future option. No acquisition is authorized by this decision.
+
 ## One source for supervision · 29 December 2026
 
 The operator chose Git as the durable authority for the ADP. Writing each instruction independently into several guides caused conflicting takeover and release instructions. Follow the [workstream method](../governance/README.md#workstreams-and-plans) and the [operating rules](../governance/supervision.md). Original private evidence, client bindings and active operations remain on the host. Archival requires proven disuse and verified recovery. This decision grants no authority to dispose of unmerged work.
