@@ -1,9 +1,51 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c2f9f3383385ee994c7b0486bfcb4877e1667a288fe1c6d009d3ecbbc93c6c5f": [
+      [
+        238,
+        249,
+        "article-03c60666cae628eef97dee01"
+      ]
+    ],
+    "f0b40ddeaad8ae8a363ab6e455592e022035c567f7573ec1de42e42af4b558cb": [
+      [
+        997,
+        1003,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        1017,
+        1022,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "db6ea7094540da9432a6fc8c61d8d3b4341787c584ccd0d60ae49945168922c3": [
+      [
+        824,
+        831,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
+  "refused": {
+    "fb202192820aab61460dfbd186bebe995e5113a501b25827b84d07e76261c915": [
+      [
+        649,
+        660,
+        "article-ab8ebc7fd053152ff46f334e"
+      ],
+      [
+        795,
+        806,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ]
+  },
   "names": {
     "title": "Interférence lumineuse",
+    "proper": false,
     "forms": [
+      "Interférence lumineuse",
       "interférences lumineuses",
       "interférence optique",
       "interférences optiques",
