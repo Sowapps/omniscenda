@@ -209,7 +209,8 @@ def step(place, name):
     elif name == "withdraw a knowledge":
         trade.accept(exchange.withdraw(exchange.Catalogue(trade.current(), "forge").dossiers()[key]))
     elif name == "send":
-        trade.send()
+        sent = trade.send()
+        assert sent == 1, f"expected one knowledge to send, got {sent}"
     elif name == "receive nothing":
         trade.receive()
     elif name == "receive a knowledge":
@@ -538,10 +539,10 @@ def measure(args):
                     table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge", place / "written"]))
                     shutil.rmtree(place / "written", ignore_errors=True)
             if args.only in (None, "exchange"):
-                sp.run(["git", "clone", "-q", "--bare", str(place / "knowledge/repository"), str(place / "remote.git")], check=True, capture_output=True)
                 for name, limit in LIMITS["exchange"].items():
                     if name == "send":
-                        # The other instance holds everything except what is about to leave.
+                        # The remote and the other instance also have the withdrawal just measured.
+                        sp.run(["git", "clone", "-q", "--bare", str(place / "knowledge/repository"), str(place / "remote.git")], check=True, capture_output=True)
                         shutil.copytree(place / "knowledge", place / "other", copy_function=os.link)
                         *_, fault = alone(place, env, "add a knowledge: des autres", ())
                         if fault:
