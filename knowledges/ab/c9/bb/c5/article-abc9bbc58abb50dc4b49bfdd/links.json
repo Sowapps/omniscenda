@@ -1,9 +1,49 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "04f3188455ad679665cbe382e7642a506735f3cb9ff5c705151a8c1955dbd06c": [
+      [
+        361,
+        370,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "f7c2e0746ddaff3b1c18e98a8fd252747e4e7e919548cc451ecea38ea0bdd703": [
+      [
+        163,
+        168,
+        "article-0bde9d7969b462f71361a120"
+      ]
+    ],
+    "e709da2be7c46268f305e5eee729527d3f94254de53763ef6099681f66dd4ccc": [
+      [
+        1079,
+        1090,
+        "article-89501becea06330fd9206e8b"
+      ]
+    ],
+    "526a2bf7a9d8841cdf260925315a70465e0c362d2421f18e3a441f15462ed9d6": [
+      [
+        1239,
+        1251,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "e709da2be7c46268f305e5eee729527d3f94254de53763ef6099681f66dd4ccc": [
+      [
+        1313,
+        1325,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Paillage",
+    "proper": false,
     "forms": [
+      "Paillage",
+      "paillages",
       "mulching"
     ]
   }
