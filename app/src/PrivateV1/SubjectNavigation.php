@@ -102,7 +102,7 @@ final class SubjectNavigation
             return '';
         }
         $fr = $lang === 'fr';
-        $unknown = $fr ? 'Parent non établi' : 'No parent established';
+        $unknown = $fr ? 'Ascendance inconnue' : 'Earlier ancestry unknown';
         $root = $fr ? 'Racine' : 'Root';
         $paths = [];
         $queue = [];
@@ -142,7 +142,7 @@ final class SubjectNavigation
             $html .= $row['root'] ? ($fr ? 'Sujet sans parent.' : 'Top-level subject.')
                 : ($fr ? 'Aucun parent établi.' : 'No parent established.');
         } else {
-            $html .= ($fr ? (count($paths) === 1 ? 'Sujet parent' : 'Sujets parents') : 'Broader subjects') . ' <ul>';
+            $html .= ($fr ? (count($paths) === 1 ? 'Sujet parent' : 'Sujets parents') : 'Broader subjects') . ' · <ul>';
             foreach ($paths as $path) {
                 $html .= '<li>' . implode(' › ', $path) . '</li>';
             }

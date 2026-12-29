@@ -11,7 +11,7 @@ PMC = re.compile(r"PMC[1-9][0-9]{0,10}")
 WEB = re.compile(r"web-[0-9a-f]{16}")
 DOI = re.compile(r"10\.[0-9]{4,}/[a-zA-Z0-9._;()/+:-]{1,150}")
 ORDINAL = r"[1-9][0-9]*"
-WEB_LOCATOR = re.compile(rf"(?:paragraph {ORDINAL}|table {ORDINAL} / row {ORDINAL}|#[a-zA-Z0-9_-]{{1,120}})")
+WEB_LOCATOR = re.compile(rf"(?:paragraph {ORDINAL}|table {ORDINAL} / row {ORDINAL})")
 
 
 def _matches(pattern, value):

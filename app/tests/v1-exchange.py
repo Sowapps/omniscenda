@@ -575,9 +575,43 @@ class ExchangeTests(unittest.TestCase):
         with self.assertRaises(exchange.Refused):
             exchange.navigated(first, dict(trails={"register": {"query": "private"}}))
         for field in ({"passage": "internal query"}, {"passage": "PMC123 body 1", "pmc": "PMC999"},
+                      {"passage": "#private"}, {"passage": "PMC123 body 1", "pmc": "PMC123", "via": "europepmc"},
                       {"journal": "https://private.invalid/"}, {"doi": "10.1234/https://private"}):
             with self.assertRaises(exchange.Refused):
                 exchange.navigated(first, dict(trails={"register": field}))
+
+    def test_label_rename_and_layout_break(self):
+        import knowledge_destinations as dest
+        first = packed(1, self.base[1])
+        body = first.entry["article"]["lead"]
+        stamp = dest.links.digest(body)
+        sid = dest.identity("Subject")
+        initial = dict(title="Subject", sense="Subject", kind="related", generation=1, name="",
+                       proof=dict(digest=stamp, refs=["register"]), anchor=[stamp, 0, len(b"Original lead")])
+        a = dict(initial, name="Label", label_generation=1)
+        b = dict(initial, title="New name", generation=2)
+        both = dest.combined_reference(sid, a, b)
+        self.assertEqual(both, dest.combined_reference(sid, b, a))
+        self.assertEqual((both["title"], both["name"]), ("New name", "Label"))
+        first = exchange.navigated(first, {"references": {sid: both}})
+        retained = dest.retained(first, first.entry["article"], {"texts": {stamp: [[1, "p"]]}})
+        self.assertEqual(retained["references"][sid], dict(both, anchor=None))
+
+    def test_withdrawal_from_before_a_binding_keeps_the_address_hidden(self):
+        from knowledge_destinations import identity as subject_id, graph
+        self.connect()
+        sid = subject_id("One destination")
+        item = packed(1, self.base[1])
+        self.operation(self.forge.accept, exchange.navigated(item, {"binding": sid}))
+        self.operation(self.forge.send)
+        self.operation(self.production.accept, exchange.withdraw(item))
+        self.operation(self.production.send)
+        self.operation(self.forge.receive)
+        for side in (self.forge, self.production):
+            catalogue = exchange.Catalogue(side.current())
+            gone = catalogue.withdrawn[item.identity]
+            self.assertEqual(gone.meta["navigation"]["binding"], sid)
+            self.assertNotIn(sid, graph(catalogue.dossiers() | catalogue.withdrawn)[1])
 
     def test_competing_bindings_are_reported(self):
         from knowledge_destinations import identity as subject_id, graph

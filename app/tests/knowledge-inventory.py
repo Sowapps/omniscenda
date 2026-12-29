@@ -100,6 +100,14 @@ class Inventory(unittest.TestCase):
         row, = report["topics"]
         self.assertEqual((row["subjects"], row["passage_count"], row["mention_source_count"]), (["s1"], 3, 2))
         self.assertEqual(row["proposals"], [])
+        ref = one.meta["navigation"]["references"]["s1"]
+        ref.update(anchor=None, proof={"digest": text_digest(body)})
+        restored = inventory({"one": one, "two": two}, self.studies / "unavailable")
+        self.assertEqual(restored["passages"], report["passages"])
+        self.study("open", one, (topic("Piston à vapeur"), {}))
+        longer = dossier("longer", "Le piston à vapeur fonctionne.")
+        checked = inventory({"one": one, "longer": longer}, self.studies)
+        self.assertEqual([p["source"] for p in checked["passages"]], ["one", "one"])
 
     def test_senses_full_names_and_places_allowed_by_the_passage_finder(self):
         lead = ('Mercure (planète), puis Mercure et Mercure (élément). '

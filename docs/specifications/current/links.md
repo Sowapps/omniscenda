@@ -10,6 +10,8 @@ The first confirmed source, an additional mention, a relabel and a binding are d
 
 Restoration reconstructs confirmed names and anchored spellings from the public edition. Missing study files do not reconstruct unconfirmed proposals. A published address survives the loss of its last incoming link. Each parent path ends in a root or a notice that the higher parent is not established. A competing publication of the same destination is set aside on exchange. Corrections retain a reference only when its proof and supporting sources survive. The import checks a public passage locator against the same patterns used when it was collected.
 
+Renames and edge labels advance independently. A new layout break removes only the inline placement. A withdrawal arriving from before the binding keeps the hidden identity. A lower-case longer proposal reserves its span even when it cannot itself be counted. On import, a PMC trail must match the cited document. The reader also opens repository copies that have only a locator.
+
 ## Links between readable texts
 
 The [target](../target/links.md) keeps the requests of the operator and what remains.

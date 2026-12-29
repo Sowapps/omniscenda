@@ -91,7 +91,7 @@ def changes(shelf, studies, decisions):
         elif op == "label":
             ref = row["references"][action["subject"]]
             if ref["name"] != action["name"]:
-                ref.update(name=action["name"], generation=ref["generation"] + 1)
+                ref.update(name=action["name"], label_generation=ref.get("label_generation", 0) + 1)
         elif op == "mention":
             # A reviewed mention adds no classification or other factual assertion.
             if report is None:

@@ -160,6 +160,11 @@ def inventory(dossiers, studies):
                     if digest(text.strip()) == stamp:
                         term = text.strip().encode()[start:end].decode()
                         spellings.setdefault(sid, set()).add(term)
+            elif ref.get("proof"):
+                for text in texts(record):
+                    if digest(text.strip()) == ref["proof"]["digest"]:
+                        names_in_proof = proposed_names(ref["title"], [{"evidence": {"quote": text.strip()}}])
+                        spellings.setdefault(sid, set()).update(names_in_proof["forms"])
     identities = {}
     for sid, ref in sorted(confirmed.items()):
         identities.setdefault(ref["title"], []).append(sid)
@@ -181,6 +186,11 @@ def inventory(dossiers, studies):
 
     found = []
     if topics:
+        # A longer proposal reserves its full span, even before a lower-case
+        # form has enough evidence to count it as a mention in its own right.
+        reserved = [t["title"] for t in topics.values() if " " in t["title"]]
+        if reserved:
+            names["reserved"] = dict(proper=False, forms=reserved)
         matcher = Names(names)
         for key, record in records.items():
             raw = dossiers[key].layout
@@ -196,7 +206,7 @@ def inventory(dossiers, studies):
                                   start=len(body[:start].encode()), end=len(body[:end].encode()),
                                   text=body[start:end], passage=around(body, start, end),
                                   topics=[topics[label]["title"] for label in labels],
-                                  catalogue_matches=[target for target in targets if target not in topics]))
+                                  catalogue_matches=[target for target in targets if target in records]))
                 for label in labels:
                     mention_sources[label].add(key)
                     counts[label] += 1

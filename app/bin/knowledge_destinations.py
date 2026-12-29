@@ -37,7 +37,8 @@ def validate(nav, record, layout=None):
     if "root" in nav:
         check(type(nav["root"]) is bool)
     for source, fields in nav.get("trails", {}).items():
-        check(any(s["id"] == source and s["policy"]["read"] and not s["policy"]["revoked"] for s in record["sources"]))
+        sources = [s for s in record["sources"] if s["id"] == source and s["policy"]["read"] and not s["policy"]["revoked"]]
+        check(len(sources) == 1)
         check(isinstance(fields, dict) and fields.keys() <= TRAILS and all(label(v) for v in fields.values()))
         check("via" not in fields or fields["via"] == "europepmc")
         for key, pattern in (("pmc", trails.PMC), ("year", r"[0-9]{4}"), ("doi", trails.DOI)):
@@ -46,8 +47,12 @@ def validate(nav, record, layout=None):
         check("passage" not in fields or trails.public_locator(fields["passage"], fields.get("pmc")))
         check("://" not in fields.get("doi", ""))
         check("via" not in fields or "pmc" in fields)
+        if "pmc" in fields:
+            address = sources[0].get("url") or sources[0].get("locator") or ""
+            check(trails.accession(address) == fields["pmc"], "Source and repository do not match")
     for sid, ref in nav.get("references", {}).items():
-        check(set(ref) == {"sense", "title", "kind", "generation", "name", "anchor", "proof"})
+        check(set(ref) - {"label_generation"} == {"sense", "title", "kind", "generation", "name", "anchor", "proof"})
+        check(type(ref.get("label_generation", 0)) is int and ref.get("label_generation", 0) >= 0)
         check(identity(ref["sense"]) == sid and label(ref["title"]) and ref["kind"] in (*KINDS, "mention"))
         check(supported(record, ref), "No matching evidence in this edition")
         check(type(ref["generation"]) is int and ref["generation"] > 0)
@@ -74,7 +79,7 @@ def supported(record, ref):
         for p in passages(record).values()))
 
 
-def retained(before, record):
+def retained(before, record, layout=None):
     """Keep decisions only when the supporting text and its sources are unchanged."""
     nav = before.meta.get("navigation", {})
     out = {k: v for k, v in nav.items() if k == "binding"}
@@ -83,12 +88,30 @@ def retained(before, record):
     same = {s["id"] for s in record["sources"] if s == known.get(s["id"])}
     for sid, ref in nav.get("references", {}).items():
         if set(ref["proof"]["refs"]) <= same and supported(record, ref):
+            if ref["anchor"]:
+                try:
+                    validate({"references": {sid: ref}}, record, layout)
+                except ValueError:
+                    ref = dict(ref, anchor=None)
             out.setdefault("references", {})[sid] = ref
     for sid, trail in nav.get("trails", {}).items():
         if sid in same:
             out.setdefault("trails", {})[sid] = trail
     if "root" in nav and record == former:
         out["root"] = nav["root"]
+    return out
+
+
+def combined_reference(sid, current, incoming):
+    """A title belongs to a destination. Its label belongs to this one edge."""
+    out = dict(current)
+    for field, stamp in (("title", "generation"), ("name", "label_generation")):
+        old, new = current.get(stamp, 0), incoming.get(stamp, 0)
+        check(new != old or current[field] == incoming[field], "Conflicting decisions for " + sid)
+        if new > old:
+            out.update({field: incoming[field], stamp: new})
+    for field in ("proof", "sense", "kind", "anchor"):
+        check(current[field] == incoming[field], "Conflicting decisions for " + sid)
     return out
 
 
@@ -101,10 +124,8 @@ def merged(left, right):
             for sid, incoming in value.items():
                 current = rows.get(sid)
                 if current is not None and current != incoming:
-                    check(key == "references" and current["generation"] != incoming["generation"],
-                          "Conflicting decisions for " + sid)
-                    if current["generation"] > incoming["generation"]:
-                        continue
+                    check(key == "references", "Conflicting decisions for " + sid)
+                    incoming = combined_reference(sid, current, incoming)
                 rows[sid] = incoming
             out[key] = dict(sorted(rows.items()))
         else:

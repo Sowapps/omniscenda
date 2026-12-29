@@ -334,6 +334,14 @@ final class ReadingHtml
     private static function source(array $data, array $urls, bool $fr, string $language): string
     {
         $html = $data['attribution'] === '' ? '' : '<p>' . self::escape($data['attribution']) . '</p>';
+        if (empty($data['url'])) {
+            foreach ($data['references'] as $reference) {
+                if (isset($urls[$reference['id']]) && SourceName::readableCopy($reference['locator'])) {
+                    $data['url'] = $reference['locator'];
+                    break;
+                }
+            }
+        }
         if (preg_match('~^https?://~i', $data['url']) && filter_var($data['url'], FILTER_VALIDATE_URL)) {
             $copy = SourceName::readableCopy($data['url']);
             $html .= $copy === null

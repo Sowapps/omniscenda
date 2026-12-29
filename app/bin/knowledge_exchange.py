@@ -218,6 +218,11 @@ def unchanged(one, other):
 
 def carried(former, dossier):
     """Fields and files that this application does not know stay with their knowledge through a correction."""
+    binding = former.meta.get("navigation", {}).get("binding")
+    if binding and dossier.withdrawn:
+        dest = dossier.meta.get("navigation", {})
+        destinations.check(dest.get("binding", binding) == binding, "Conflicting withdrawal identity")
+        return navigated(dossier, {"binding": binding}) if not dest else dossier
     if former.withdrawn or dossier.withdrawn:
         return dossier
     if former.links and former.title == dossier.title:
@@ -227,7 +232,7 @@ def carried(former, dossier):
                if not KNOWN.fullmatch(name) and name.removeprefix("assets/") not in former.assets and name not in dossier.files}
     fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key not in ("reason", "navigation")}
     if former.meta.get("navigation"):
-        retained = destinations.retained(former, dossier.entry["article"])
+        retained = destinations.retained(former, dossier.entry["article"], json.loads(dossier.layout) if dossier.layout else None)
         if retained:
             fields["navigation"] = destinations.merged(retained, dossier.meta.get("navigation", {}))
     if not unknown and not fields:
@@ -811,7 +816,7 @@ class Exchange:
                 conflicts.append((mine, theirs[twin], "the same subject was created under two names"))
             else:
                 try:
-                    ours.append(carried(other, mine) if other and not mine.withdrawn else mine)
+                    ours.append(carried(other, mine) if other else mine)
                 except ValueError as reason:
                     conflicts.append((mine, other, str(reason)))
         for mine, other, reason in conflicts:
@@ -820,6 +825,10 @@ class Exchange:
         done = {mine.identity for mine in ours} | {mine.identity for mine, _, _ in conflicts}
         for key, mine in self.knowledges(self.tip(LOCAL))[0].items():
             other = theirs.get(key)
+            if (other and other.withdrawn and mine.meta.get("navigation", {}).get("binding")
+                    and not other.meta.get("navigation", {}).get("binding") and continues(mine, other)):
+                ours.append(carried(mine, other))
+                continue
             if other and key not in done and not mine.withdrawn and not other.withdrawn and (
                     (mine.links and mine.links != other.links) or
                     (mine.meta.get("navigation") and other.revision > mine.revision and continues(mine, other))):
@@ -1060,6 +1069,8 @@ class Exchange:
                     except (Refused, KeyError, TypeError, ValueError, IndexError, AttributeError) as reason:
                         aside[key], allowed = f"it cannot be assembled: {str(reason)[:160]}", False
                 if allowed:
+                    if kept and dossier.withdrawn:
+                        dossier = carried(kept, dossier)
                     chosen[key] = dossier
         gone = {key for key, d in chosen.items() if d.withdrawn}
         if required is not None:

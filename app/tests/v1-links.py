@@ -65,6 +65,22 @@ def linked(text, *refused, more=()):
 
 
 class Links(unittest.TestCase):
+    def test_locator_only_xml_remains_readable(self):
+        xml = "https://pmc-oa-opendata.s3.amazonaws.com/PMC11509039.1/PMC11509039.1.xml"
+        ref = dict(id=key(1), locator=xml, title="Example", facts=[])
+        data = dict(references=[ref], attribution="", title="Example", edition=None, url="")
+        code = r'''
+            require 'vendor/autoload.php';
+            echo App\PrivateV1\ReadingHtml::render("sources", json_decode($argv[1], true),
+                json_decode($argv[2], true), "fr");
+        '''
+        def shown(urls):
+            return sp.check_output(['php', '-r', code, json.dumps(data), json.dumps(urls)], cwd=APP, text=True)
+        html = shown({key(1): "/wiki/example"})
+        self.assertIn(xml, html)
+        self.assertIn("https://pmc.ncbi.nlm.nih.gov/articles/PMC11509039/", html)
+        self.assertNotIn("PMC11509039", shown({}))
+
     def test_ancestry_and_published_address_without_referrers(self):
         sid = "subject-" + "0" * 24
         top, left, right, child = [key(n) for n in range(1, 5)]
@@ -95,7 +111,7 @@ class Links(unittest.TestCase):
             self.assertEqual(html.count('Racine'), 2)
             self.assertTrue(html.endswith('302' + urls[child]))
             pages[top]['root'] = False
-            self.assertEqual(rendered().count('Parent non établi'), 2)
+            self.assertEqual(rendered().count('Ascendance inconnue'), 2)
             del urls[top]
             self.assertNotIn('Shared', rendered())
             pages[top] = {"title": "Pending", "incoming": [left], "parents": []}
