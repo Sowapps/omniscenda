@@ -36,7 +36,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "74ea109c2d2983a77bc16c647debf5bfa84888ec045573927ac8977fb630ea0a": [
+      [
+        1177,
+        1184,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Index de base de données",
     "proper": false,
