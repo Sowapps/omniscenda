@@ -1,10 +1,95 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "81e1530b1ec412b77283685173c00a7c7bec9caa13f92d7c93df512d0593513e": [
+      [
+        467,
+        472,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        613,
+        619,
+        "article-023c9b697325d866caa11c7e"
+      ],
+      [
+        624,
+        628,
+        "article-760fb3938308e95e5fd19d3d"
+      ],
+      [
+        633,
+        640,
+        "article-8fc26da5f7ac02028fd4fc69"
+      ],
+      [
+        650,
+        654,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ],
+    "7a1ae7aa7b91bb10f5ffdc3ca8e779adb2ecf826e0d02de536317564befdc6e6": [
+      [
+        1289,
+        1311,
+        "article-52a6db50fb0d41a84c610531"
+      ]
+    ],
+    "7c595e6fbb16cd356b5c5a663e13c855ef69ea1c8afbd59fae0187db30c9a0e7": [
+      [
+        690,
+        697,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
+  "refused": {
+    "a4b3b855cd72e88dead915d898ede9f8f64918c4bdc77c4e6e1d25daa7b06974": [
+      [
+        224,
+        231,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        325,
+        334,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "7a1ae7aa7b91bb10f5ffdc3ca8e779adb2ecf826e0d02de536317564befdc6e6": [
+      [
+        5,
+        16,
+        "article-a064badbfdf74a3afc803454"
+      ],
+      [
+        178,
+        185,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "d3529d0577a34e65f0baf214efea88da1f0ec07810b5f64406b8019a913bee75": [
+      [
+        781,
+        790,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "7c595e6fbb16cd356b5c5a663e13c855ef69ea1c8afbd59fae0187db30c9a0e7": [
+      [
+        371,
+        379,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Altimètre",
+    "proper": false,
     "forms": [
-      "altimètre spatial"
+      "Altimètre",
+      "altimètres",
+      "altimètre spatial",
+      "altimètres spatiaux"
     ]
   }
 }
