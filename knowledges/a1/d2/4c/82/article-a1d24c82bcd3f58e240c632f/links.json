@@ -58,7 +58,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "3308a04876cf676331ed8092d08803cd1d6632294a75a588a32d800e5732ec0f": [
+      [
+        585,
+        591,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Riz à sushi",
     "proper": false,
