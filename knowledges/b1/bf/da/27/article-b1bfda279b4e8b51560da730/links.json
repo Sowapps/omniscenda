@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "7071eb17031e2b121e0df3283269c2a2213d483358ca45ea63f59a8073829450": [
+      [
+        7,
+        16,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "e5412688a49ba44a97d84b425e1d70b9e3ce2d8005da7211ffb98591d1e13403": [
+      [
+        278,
+        284,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
+  "refused": {
+    "0be079e3c321c893bd3f9977f4f41bfef7770b7f2be883e55b2c4ab8a0ddad24": [
+      [
+        371,
+        377,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "3e639a64efe6ff7e7132a457f275a56ed2c369bf5f87f4cfcf69378973cefc09": [
+      [
+        465,
+        473,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "69f387675eb449ebc71d03c739c71082df587c03df53552c23a6de33acae9f64": [
+      [
+        891,
+        896,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "02f1a125ef6e49af7825ad629f4b45bb49e1c9ccb24472badb42257bfe35848a": [
+      [
+        136,
+        142,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Vitesse",
+    "proper": false,
+    "forms": [
+      "Vitesse",
+      "vitesses"
+    ]
+  }
+}
