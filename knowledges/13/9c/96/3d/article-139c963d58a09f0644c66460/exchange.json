@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le Nil est un grand fleuve d’Afrique du Nord-Est, long d’environ 6 700 kilomètres, qui traverse notamment le Soudan et l’Égypte avant la Méditerranée.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/cours-d-eau",
+  "alias": "nil",
+  "filename": "article-139c963d58a09f0644c66460.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a790be5195ecbbf93e7aa338b9d50094a01d73ee123a361c120521e1b30c128d",
+    "layout.json": "bb14adda26e5685260d41b46fb16ac72966e635545e53705ca2e4277adefcb7e",
+    "links.json": "57058e048faaa38ff5f9f6e268c3b9bb056c44886625cbd248db2623dd063db9",
+    "record.json": "a31142c9d35908de554e3497952a14ebd3b58a1dd4e5e630624f2c7ae9cf0db5"
+  }
+}

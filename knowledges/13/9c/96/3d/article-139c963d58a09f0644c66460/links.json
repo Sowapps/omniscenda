@@ -1,0 +1,58 @@
+{
+  "texts": {
+    "ae458b9a4a540de00415d3a13b89180bb487ba3152065804755cb0a833214d9d": [
+      [
+        133,
+        144,
+        "article-0fd8c78cb3275b0949081d5e"
+      ],
+      [
+        481,
+        493,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ],
+    "8b32e7529d77b8afaf7ce8ea186993862d89770697e9c91b3a1d6ac2aa330929": [
+      [
+        260,
+        265,
+        "article-f3898148f6ad193d945361c8"
+      ],
+      [
+        700,
+        706,
+        "article-5da765ee39ffac074e923321"
+      ],
+      [
+        2006,
+        2036,
+        "article-5d3a229e310a1657093f92a0"
+      ]
+    ]
+  },
+  "refused": {
+    "3148fa77db6029d6160dd65823c309cc86d2167f23ae0f0118c9af147c1366d1": [
+      [
+        905,
+        911,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "464bd818a6e811dfb5954673febc105775218c75448b8b6bb5885c3b544c1bd1": [
+      [
+        281,
+        288,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Nil",
+    "proper": true,
+    "forms": [
+      "Nil",
+      "le Nil",
+      "fleuve Nil"
+    ]
+  }
+}
