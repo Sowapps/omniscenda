@@ -1,0 +1,37 @@
+{
+  "texts": {
+    "71f9e7c6684a22bed99d6461455796ff8f3b10a7ce21676ec8e93b8c22e3213e": [
+      [
+        203,
+        215,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {
+    "240536b3b6c2e5cb3ad96b126ab596aa225314ac699a4a36367206156005a910": [
+      [
+        856,
+        862,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        2081,
+        2095,
+        "article-15a885479a7fa3ed552e7d6b"
+      ],
+      [
+        2249,
+        2263,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Protocole de Montréal",
+    "proper": true,
+    "forms": [
+      "Protocole de Montréal"
+    ]
+  }
+}
