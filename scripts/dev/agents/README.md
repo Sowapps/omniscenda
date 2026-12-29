@@ -1,6 +1,6 @@
 # Supervision and engineering assignments
 
-The launcher, its supervision modules and their tests are tracked in `scripts/dev/` at the project root and nowhere else. `local/` holds state only. Never create a private copy, wrapper or alternative launcher.
+The launcher, its supervision modules and their tests are tracked in `scripts/dev/` at the project root and nowhere else. Keep host state in `local/` and temporary experiments in `local/scripts/`. Never create a private copy, wrapper or alternative launcher.
 
 ## Resume without copying a session
 

@@ -13,3 +13,7 @@ The supervisor must never saturate the shared host. Its heavy works run one at a
 The client status line must name the project from its declared configuration when the supervisor works at the project root.
 
 The [client controls](../../../scripts/dev/agents/README.md#transfer-the-supervisor) and offline tests cover selection, concurrency, failure and reversal. They do not prove an actual takeover. Require an effective authorized model, high effort and verification of the one-million-token auto-compaction window on the new process, an independent explanation of the checkpoint from the live incoming supervisor, notification routing verification and acknowledgement from the new holder. Confirm the original binding remains available for reversal. Verify these on each host and record the results privately.
+
+## Supervisor tools
+
+The operator requires a single tracked implementation of every permanent operation, tested on disposable inputs. A note must never rewrite multiple rule books. Preserve private source references, corrections and historical receipts. Report drift or a missing private register without fabricating a mandate. Reconcile delivered work with the current and target lists, independently of unfinished branches. A production action or acquisition cannot serve as a tooling test.

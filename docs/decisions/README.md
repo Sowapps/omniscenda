@@ -98,3 +98,7 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 The initial records summarize older evidence by date. They do not reconstruct exact approval times or claim that all historic proposals were accepted.
 
 Consult the [original decision scope and chronology](recovered.md) before acting on an earlier decision.
+
+## Reconciliation of development counts · 29 December 2026
+
+The [pending list](../specifications/target/progress.md) and [delivered list](../specifications/current/progress.md) replace the former private counts. Keep all 74 existing items. Add T26–T28 as pending. The tooling candidate marked T24 and T26 done, but the integrated revision lacks its commit and push checks and component tracking. Recheck proof when considering that branch. The candidate proposed 1.6.0 for T05, T06, T14, T15, T17, T18, T21, T22 and T26–T28. Preserve those proposals here pending reconciliation of the stopped plan. Keep the existing version denominator meanwhile. The additional pending items change the project denominator without removing delivered work.

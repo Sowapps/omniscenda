@@ -36,6 +36,8 @@ From app/ run `php bin/console list` for the installed console catalogue and `ph
 
 Consult the [specification register](../README.md) for the distinction between the active text and the historical editions. A command in a historical appendix may refer to a different application generation.
 
+The [tracking commands](../../../scripts/dev/tracking/README.md) operate on host evidence independently of Git instructions. See the [development deliveries](progress.md).
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

@@ -72,6 +72,15 @@ class HostClientTests(unittest.TestCase):
                 runpy.run_path(script, run_name="__main__")
         return result.exception.code, stdout.getvalue()
 
+    def test_missing_reader(self):
+        with patch("pathlib.Path.is_file", return_value=False):
+            with patch("subprocess.check_output", return_value="8.5"):
+                code, report = self.run_check("--reader")
+        self.assertEqual(code, 1)
+        self.assertIn("Hosted product files", report)
+        self.assertIn("Composer application", report)
+        self.assertFalse(self.commands)
+
     def test_claude_is_opt_in(self):
         self.assertEqual(self.run_check()[0], 0)
         self.assertFalse(any(argv[0] == "claude" for argv in self.commands))

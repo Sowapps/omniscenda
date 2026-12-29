@@ -7,11 +7,12 @@ import sys
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--baseline", type=Path, help="Compare against a saved delivery inventory")
+parser.add_argument("--transfer", action="store_true", help="Verify every transferred file, excluding state and supervisor")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 local = root / "local"
 manifest = args.baseline or local / "MANIFEST.json"
-if args.baseline and not manifest.is_file():
+if (args.baseline or args.transfer) and not manifest.is_file():
     sys.exit("Missing comparison inventory.")
 if local.is_symlink() or manifest.is_symlink():
     sys.exit("Linked installation. Review manually.")
@@ -19,6 +20,10 @@ baseline = json.loads(manifest.read_text()) if manifest.is_file() else {}
 # Only look at former program and documentation paths. State stays private.
 changed = []
 roots = ("adp.sh", "probe.py", "AGENTS.md", "README.md", "tools", "hooks", "launch", "docs")
+if args.transfer:
+    roots = tuple(entry.name for entry in local.iterdir() if entry.name not in ("state", "supervisor", "MANIFEST.json"))
+actual = set()
+total = 0
 for name in roots:
     top = local / name
     if top.is_symlink():
@@ -29,13 +34,19 @@ for name in roots:
         path = item.relative_to(local).as_posix()
         if item.is_symlink():
             sys.exit("Linked file. Review manually.")
-        if item.suffix == ".pyc" or item.is_dir():
+        if (not args.transfer and item.suffix == ".pyc") or item.is_dir():
             continue
         if not item.is_file():
             sys.exit("Unexpected private file type. Review manually.")
-        if hashlib.sha256(item.read_bytes()).hexdigest() != baseline.get(path, {}).get("sha256"):
+        actual.add(path)
+        data = item.read_bytes()
+        total += len(data)
+        expected = baseline.get(path, {})
+        if hashlib.sha256(data).hexdigest() != expected.get("sha256") or (args.transfer and len(data) != expected.get("bytes")):
             changed.append(path)
-for name in baseline:
+if args.transfer:
+    changed.extend(set(baseline) - actual)
+for name in (() if args.transfer else baseline):
     if (name in roots or name.startswith(("tools/", "hooks/", "launch/", "docs/"))) and ".." not in Path(name).parts:
         if not (local / name).is_file():
             changed.append(name)
@@ -45,7 +56,10 @@ for name in sorted(set(changed)):
     print("Review private change", name)
 if changed:
     sys.exit(2)
-if baseline:
+if args.transfer:
+    print("Checked", len(actual), "files,", total, "bytes excluding manifest")
+    print("Manifest SHA-256", hashlib.sha256(manifest.read_bytes()).hexdigest())
+elif baseline:
     print("Private files checked against", manifest)
     if not args.baseline:
         print("For migration, also compare the original delivery with --baseline FILE.")
