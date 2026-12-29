@@ -89,13 +89,34 @@ def marked(catalogue):
     return sorted(rows, key=lambda row: plain(row["title"]))
 
 
+def proposed(catalogue, waiting, most=40):
+    """Subjects that published texts name and that nobody wrote, the most cited first. A person asks for them: nothing starts from here."""
+    from v1_subjects import bare
+    if not catalogue.registered():
+        return []
+    have, found = {bare(plain(title))[0] for title in waiting}, {}
+    for key, row in catalogue.registry["rows"].items():  # One row at a time: the whole of them would weigh on each visit of this list.
+        if key not in catalogue.withdrawn and row["readable"]:
+            have.update(bare(plain(name))[0] for name in [row["title"], *row["links"].get("names", {}).get("forms", [])])
+            for name in row.get("missing", []):
+                bared = bare(plain(name))[0]
+                found.setdefault(bared.rstrip("s"), dict(title=name[0].upper() + name[1:], names=set(), cited=[]))
+                found[bared.rstrip("s")]["names"] |= {bared, bared.rstrip("s")}
+                found[bared.rstrip("s")]["cited"].append(row["title"])
+    found = {key: row for key, row in found.items() if not row["names"] & have}
+    best = sorted(found.values(), key=lambda row: (-len(row["cited"]), plain(row["title"])))[:most]
+    return [dict(title=row["title"], count=len(row["cited"]), cited=row["cited"][:3]) for row in best]
+
+
 def handle(ctx, data):
     require(ctx.domain == "general", "New knowledges are acquired in the general domain.")
     if ctx.op == "K01":
         rows = [view(row) for _, row in ctx.scan(KIND)]
         rows.sort(key=lambda row: (row["status"] not in OPEN, row["at"] if row["status"] in OPEN else -row["updated"]))
         ended = sum(row["status"] in OPEN for row in rows)
-        return dict(items=rows[:ended + 200], total=len(rows), service=service(ctx), now=ctx.now, toComplete=marked(catalogue(ctx.home)))
+        shown = catalogue(ctx.home)
+        return dict(items=rows[:ended + 200], total=len(rows), service=service(ctx), now=ctx.now, toComplete=marked(shown),
+                    proposed=proposed(shown, [row["title"] for row in rows[:ended]]))
     if ctx.op == "K02":
         at = data.get("at", ctx.now)
         require(type(at) is int and ctx.now - 300 <= at <= ctx.now + HORIZON, "Choose a time within a year.")

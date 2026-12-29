@@ -15,6 +15,7 @@ The [list of what is still to do](progress.md) names every open item with its ve
 | Write for less | [Cost](cost.md) | The weight of a new knowledge drops, with the same rules, length and sources. |
 | Tell homonyms apart | [Homonyms](homonyms.md) | Every text treats the subject that was asked, and two subjects with one name have each their knowledge. |
 | Link and complete knowledges | [Links and completion](links.md) | A reader goes from one knowledge to another, no word changes, and a completed knowledge loses nothing. |
+| Give each knowledge its facts and relations | [Facts](facts.md) | Every value stands word for word in its text, two agents agree, and no address moves. |
 | Find precise facts in context | [Reader and page evolution](reader.md) | Compare multilingual search, detail, parent and export against the same edition. |
 | Select useful, lasting subjects at scale | [Acquisition](acquisition.md) | Reconcile repeated and partially satisfied requests without duplicate work. |
 | Explain decisions over time | [Evidence and oversight](decisions.md) | Reproduce an assessment and distinguish its changed inputs. |

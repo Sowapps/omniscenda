@@ -30,6 +30,7 @@ The [target](../target/performance.md#finding-an-operation-again) keeps the requ
 | Write or complete a knowledge | K02, or `scripts/dev/knowledges.py ask` and `complete`, taken by `bin/knowledge_service.py write` | `bin/title_acquisition.py` hands an approved text to `Exchange.accept` | K01, or `scripts/dev/knowledges.py status`. The study keeps its own files |
 | Answer a question | `scripts/dev/knowledges.py question`, or A19 from the site, taken by the same service | The written answer, or the subjects to write first | `scripts/dev/knowledges.py answer`, A21 |
 | Look for links, compare with the plan | `bin/knowledge_links.py` and `bin/knowledge_subjects.py`, between two writings | `Exchange.link`, or a proposed place | `scripts/dev/knowledges.py status` |
+| Collect the facts of the published texts | `bin/knowledge_details.py`, after the links, between two writings | `Exchange.detail`, by groups of 5 texts | The line « facts: » of the service, with what is left |
 | Reserve the address of a new text | `reserve` in `bin/v1_public.py`, through `bin/catalogue.php reserve` | The addresses kept with the decision | The decision that asked for it: an address refused leaves it unpublished |
 | Deliver an addition to a published knowledge | `bin/publication-handoff.py`, through `bin/catalogue.php delivery` | One sealed packet | Its digest, printed at the end |
 

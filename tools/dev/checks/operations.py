@@ -55,7 +55,7 @@ LIMITS = {
         "R07": (128, 1, 0), "R08": (128, 1, 0), "R09": (128, 1, 0), "R10": (128, 2, 0), "R11": (128, 1, 0), "R12": (128, 1, 0), "R13": (128, 1, 0),
         "R05 of the whole edition": (128, 10, 80), "R13 of the whole edition": (128, 10, 80), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
         "K01": (128, 1, 1), "K02": (128, 1, 1), "A19": (128, 6, 1), "A20": (128, 6, 1), "A21": (128, 6, 1), "O24": (128, 2, 5),
-        "look for links": (128, 60, 1), "compare with the plan": (128, 10, 1), "open the texts for a question": (128, 15, 1), "reserve the address of a new text": (128, 60, 1),
+        "look for links": (128, 60, 1), "look for facts": (128, 60, 1), "compare with the plan": (128, 10, 1), "open the texts for a question": (128, 15, 1), "reserve the address of a new text": (128, 60, 1),
     },
 }
 # MiB of the files that the programs of an operation write at the same moment, whatever their names and whether they stay. This has a limit of its own beside
@@ -209,6 +209,10 @@ def step(place, name):
         exchange, trade = exchange_of(place)
         linker = knowledge_links.Linker(exchange.Catalogue(trade.current(), "forge").dossiers(), None)
         linker.waiting()
+    elif name == "look for facts":
+        import knowledge_details
+        exchange, trade = exchange_of(place)
+        assert knowledge_details.Reader(exchange.Catalogue(trade.current(), "forge").dossiers(), None).waiting()
     elif name == "compare with the plan":
         import knowledge_subjects
         from title_acquisition import table

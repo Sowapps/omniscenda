@@ -538,6 +538,40 @@ class Titles(unittest.TestCase):
         self.assertFalse(service.step_link())
         service.link.assert_called_once()
 
+    def test_facts_come_after_the_links_and_a_long_queue_waits_for_one_group_only(self):
+        clock, answers = [time.time()], [dict(left=30), dict(left=20), dict(left=0)]
+        service = self.service(clock=lambda: clock[0], detail=lambda: answers.pop(0), link=lambda: dict(left=0))
+        service.model = dict(available=True)
+        service.exchange.current.return_value = Path("/edition/one")
+        service.tidy = {"links", "details"}
+        self.assertFalse(service.step_detail())
+        service.step_link()
+        self.assertTrue(service.step_detail())
+        self.assertEqual((service.tidy, len(answers)), (set(), 2))  # The titles go on.
+        self.assertFalse(service.step_detail())
+        # An empty queue lets every text be read, one group after the other.
+        service.detailed = (None, 0)
+        self.assertTrue(service.step_detail())
+        self.assertFalse(service.step_detail())
+        self.assertEqual(answers, [])
+        self.assertFalse(service.step_detail())
+        service.exchange.current.return_value = Path("/edition/two")
+        service.detail = unittest.mock.Mock(side_effect=exchange.Later("quota"))
+        service.step_detail()
+        service.step_detail()
+        service.detail.assert_called_once()
+
+    def test_subjects_that_texts_name_are_proposed_and_never_asked(self):
+        def row(title, missing, forms=()):
+            return dict(title=title, readable=True, missing=missing, links=dict(names=dict(forms=list(forms))))
+
+        catalogue = unittest.mock.Mock(withdrawn={}, registry=dict(rows={"a": row("Mangrove", ["palétuvier", "Estran", "carbone bleu"]), "b": row("Marée", ["Palétuviers", "mangroves"]),
+                                                                         "c": row("Zone intertidale", ["Marée"], ["estran"])}))
+        catalogue.registered.return_value = True
+        self.assertEqual(v1_titles.proposed(catalogue, ["Carbone bleu"]), [dict(title="Palétuvier", count=2, cited=["Mangrove", "Marée"])])
+        catalogue.registered.return_value = False
+        self.assertEqual(v1_titles.proposed(catalogue, []), [])
+
     def test_the_writer_never_sees_the_key(self):
         seen = {}
         real = sp.Popen
@@ -606,11 +640,12 @@ class Titles(unittest.TestCase):
         clock, log = [time.time()], []
         self.call("K02", FOUNDER, titles=["Levure", "Enzyme", "Virus", "Gène"])
         service = self.service(clock=lambda: clock[0], room=lambda running, windows: None, acquire=lambda row: log.append(row["title"]) or dict(article="a", seconds=1, tokens=1),
-                               link=lambda: log.append("links") or dict(left=0), survey=unittest.mock.Mock(side_effect=exchange.Later("quota")))
+                               link=lambda: log.append("links") or dict(left=0), survey=unittest.mock.Mock(side_effect=exchange.Later("quota")),
+                               detail=unittest.mock.Mock(side_effect=exchange.Later("quota")))
         service.exchange.current.return_value = Path("/edition/one")
 
         def turn():
-            for step in (service.step_writes, service.step_link, service.step_survey):
+            for step in (service.step_writes, service.step_link, service.step_detail, service.step_survey):
                 step()
                 for thread in list(service.working.values()):
                     thread.join(10)

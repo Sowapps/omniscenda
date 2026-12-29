@@ -641,6 +641,38 @@ class ExchangeTests(unittest.TestCase):
             read = exchange.Catalogue(side.current()).dossiers()[identity(1)]
             self.assertEqual((read.revision, list(read.links["texts"])), (2, [mark(body)]))
 
+    def test_what_a_text_states_travels_beside_it_and_leaves_with_a_corrected_passage(self):
+        self.connect()
+        lead, body = self.base[1]["article"]["lead"], self.base[1]["article"]["sections"][0]["text"]
+        digest = exchange.details.digest
+
+        def stated(text, label, passages):
+            at = text.index("1")
+            return dict(task=1, read=sorted(map(digest, passages)), facts=[[digest(text), at, at + 1, label]], relations=[], missing=[[digest(text), "body"]], nature=[digest(text), "Test"])
+
+        self.operation(self.forge.detail, {identity(1): stated(body, "Number", (lead, body))})
+        before = exchange.Catalogue(self.forge.current())
+        self.assertEqual(before.entries[identity(1)][1], self.base[1])  # The accepted edition is the same.
+        self.assertEqual((before.registry["rows"][identity(1)]["missing"], before.dossiers()[identity(1)].details["nature"][1]), (["body"], "Test"))
+        self.assertTrue((self.forge.current() / f"details/{identity(1)}.json").is_file())
+        # The other side read one passage only: the fuller reading wins on both sides.
+        self.operation(self.production.receive)
+        self.operation(self.production.detail, {identity(2): dict(stated(self.base[2]["article"]["lead"].replace("2", "1"), "x", ()), facts=[], read=[digest(self.base[2]["article"]["lead"])])})
+        self.operation(self.forge.send)
+        self.operation(self.production.send)
+        for side in (self.forge, self.production):
+            self.operation(side.receive)
+            self.assertEqual([row[3] for row in exchange.Catalogue(side.current()).dossiers()[identity(1)].details["facts"]], ["Number"])
+        # A corrected passage takes its fact away, and the other passages stay read.
+        row = entry(1, revision=2, text="Original", previous=self.base[1])
+        row["article"]["sections"][0]["text"] = "Another body 1."
+        self.operation(self.forge.accept, packed(1, row))
+        read = exchange.Catalogue(self.forge.current()).dossiers()[identity(1)]
+        self.assertEqual((read.details["facts"], read.details["read"]), ([], [digest(lead)]))
+        self.assertTrue(exchange.details.waiting(read.entry["article"], read.details))
+        with self.assertRaisesRegex(exchange.Refused, "invalid details"):
+            exchange.beside(read, "details.json", dict(read.details, facts=[[digest(lead), 0, 999, "Label"]]))
+
     def test_a_withdrawal_without_its_proof_hides_nothing(self):
         self.connect()
         second = entry(1, revision=2, text="Second", previous=self.base[1])

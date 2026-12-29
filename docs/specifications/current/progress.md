@@ -57,3 +57,6 @@ Every item of the project that is delivered, with the version that brought it an
 | T24 | Socle | Specs et listes contrôlées à chaque commit et push | 1.6.0 | [specifications.py](../../../tools/dev/tests/specifications.py) |
 | T26 | Socle | Suivre la version commune et la dernière modification de chaque composant | 1.6.0 | [versions.py](../../../tools/dev/versions.py) |
 | T28 | Questions | Comptes et questions du projet sur le site de la forge | 1.6.0 | [storage-isolation.py](../../../app/tests/storage-isolation.py) |
+| T01 | Écrire | Chiffres et dates structurés dans les nouvelles fiches | 1.6.0 | [v1-details.py](../../../app/tests/v1-details.py) |
+| T02 | Écrire | Relations typées entre sujets, avec ce qui manque signalé | 1.6.0 | [stated-facts.php](../../../app/tests/stated-facts.php) |
+| T06 | Écrire | Proposer les sujets liés qui manquent | 1.6.0 | [facts.md](facts.md) |

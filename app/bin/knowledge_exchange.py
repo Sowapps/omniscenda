@@ -28,6 +28,7 @@ from knowledge_edition import (compact, compose, content, described, digests_of,
                                named, REGISTRY, sha, Shelf, stored, written_by)
 from v1_core import Problem  # noqa: E402
 from catalogue_navigation import _plain as written  # noqa: E402
+import v1_details as details  # noqa: E402
 from v1_links import browsed, joined, kept, verified  # noqa: E402
 
 FORMAT = 1       # Highest format of a knowledge that this application reads.
@@ -42,7 +43,7 @@ PATH = re.compile(r"(?!(?i:.*\.(?:php\d?|phtml|phar|py[cw]?|[cm]?js|ts|sh|bash|p
                   r"(?:extensions|(?:[0-9a-f]{2}/){1,12}article-[0-9a-f]{24})/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*)")
 DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
 EDITION = re.compile(r"[0-9a-f]{24}")
-KNOWN = re.compile(r"(?:record|history|layout|links|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
+KNOWN = re.compile(r"(?:record|history|layout|links|details|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
 PAGE = re.compile(r"README\.md|navigation/.+\.md|omniscenda/README(?:\.en)?\.md|(?:[0-9a-f]{2}/)+article-[0-9a-f]{24}/(?:revisions/[0-9]+/)?README\.md")
 NETWORK = 120    # Seconds for one exchange with the remote repository.
 KEPT = 3600      # Seconds a former edition stays, for the visits that began on it.
@@ -91,7 +92,7 @@ def plain(title):
     return " ".join(title.replace("’", "'").casefold().split())
 
 
-def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout=None, mark=None, extra=None, links=None):
+def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout=None, mark=None, extra=None, links=None, stated=None):
     """Files of a knowledge, relative to its folder. Unknown fields and files of an earlier edition go on with it."""
     need(origin in ORIGINS, "unknown origin")
     files = tree.subject_files("", entry, False)
@@ -100,6 +101,8 @@ def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout
         files["layout.json"] = layout
     if links:
         files["links.json"] = tree.encode(kept(entry["article"], links))
+    if stated and (stated := details.kept(entry["article"], stated)):
+        files["details.json"] = tree.encode(stated)
     meta = dict(extra or {}, format=FORMAT, origin=origin, revision=entry["article"]["revision"], group=group, alias=alias,
                 filename=filename, order=list(entry), status="to-complete" if mark else "published",
                 files={name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())})
@@ -147,11 +150,12 @@ def unpack(identity, files):
         layout = listed.get("layout.json")
         if layout is not None:
             need(isinstance(json.loads(layout).get("texts"), dict), "invalid layout")
-        if "links.json" in listed:
-            try:
-                verified(identity, entry["article"], json.loads(listed["links.json"]))
-            except Problem as error:
-                raise Refused(f"invalid links: {error}") from None
+        for name, check in (("links", verified), ("details", details.verified)):
+            if f"{name}.json" in listed:
+                try:
+                    check(identity, entry["article"], json.loads(listed[f"{name}.json"]))
+                except Problem as error:
+                    raise Refused(f"invalid {name}: {error}") from None
         assets = tree.read_assets(listed, "")
         tree.illustration_files({identity: (meta["filename"], entry)}, {identity: assets}, {meta["filename"]: tree.DELIVERY["sha"](tree.encode(entry))})
         return Dossier(identity, meta, entry, assets, layout, listed | {"exchange.json": files["exchange.json"]})
@@ -179,19 +183,31 @@ def same(one, other):
 
 def linked(dossier, links):
     """The same knowledge with other links. Its text, its revision and its marks stay."""
-    files = {name: raw for name, raw in dossier.files.items() if name not in ("exchange.json", "links.json")}
     links = kept(dossier.entry["article"], links)
-    if any(links.values()):
-        files["links.json"] = tree.encode(links)
+    return beside(dossier, "links.json", links if any(links.values()) else {})
+
+
+def detailed(dossier, stated):
+    """The same knowledge with other details."""
+    return beside(dossier, "details.json", details.kept(dossier.entry["article"], stated))
+
+
+def beside(dossier, name, value):
+    """The same knowledge with another file beside its text, or without it."""
+    files = {other: raw for other, raw in dossier.files.items() if other not in ("exchange.json", name)}
+    if value:
+        files[name] = tree.encode(value)
     meta = dict(dossier.meta, files={name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())})
     return unpack(dossier.identity, files | {"exchange.json": tree.encode(meta)})
 
 
 def together(one, other):
-    """Two copies of one edition, whose links were found on two sides. Nothing else may differ between them."""
-    if one.withdrawn or other.withdrawn or one.entry != other.entry or one.links == other.links:
+    """Two copies of one edition, whose links and details were found on two sides. Nothing else may differ between them."""
+    if one.withdrawn or other.withdrawn or one.entry != other.entry:
         return one
-    return linked(one, joined(one.links, other.links))
+    if one.links != other.links:
+        one = linked(one, joined(one.links, other.links))
+    return one if one.details == other.details else detailed(one, details.joined(one.details, other.details))
 
 
 def unchanged(one, other):
@@ -206,6 +222,9 @@ def carried(former, dossier):
     if former.links and former.title == dossier.title:
         # The links of the texts that did not change stay, and so do the names of the title.
         dossier = linked(dossier, joined(dossier.links, kept(dossier.entry["article"], former.links)))
+    if former.details and not dossier.details:
+        # What the passages that did not change state stays too. The others are read again.
+        dossier = detailed(dossier, former.details)
     unknown = {name: raw for name, raw in former.files.items()
                if not KNOWN.fullmatch(name) and name.removeprefix("assets/") not in former.assets and name not in dossier.files}
     fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key != "reason"}
@@ -315,7 +334,7 @@ class Catalogue:
 
     def packed(self, key, entry, **fields):
         return pack(key, entry, origin="forge", assets=self.illustration(key), layout=self.optional(f"layouts/{key}.json"),
-                    links=json.loads(self.optional(f"links/{key}.json") or b"{}"), **fields)
+                    links=json.loads(self.optional(f"links/{key}.json") or b"{}"), stated=json.loads(self.optional(f"details/{key}.json") or b"{}"), **fields)
 
     # The texts
 
@@ -403,7 +422,7 @@ class Catalogue:
 @cache
 def judged_by():
     """The code that accepts a knowledge of the branch. What it said of the same bytes stays true while it does not change."""
-    names = ("knowledge_exchange.py", "knowledge_edition.py", "catalogue_tree.py", "catalogue_delivery.py", "v1_links.py")
+    names = ("knowledge_exchange.py", "knowledge_edition.py", "catalogue_tree.py", "catalogue_delivery.py", "v1_links.py", "v1_details.py")
     return sha(b"\0".join((Path(__file__).with_name(name)).read_bytes() for name in names))
 
 
@@ -432,7 +451,7 @@ def assemble(dossiers, project, *, contribution_link=True):
     except sp.SubprocessError as error:
         raise Later(f"the check of the edition was cut ({type(error).__name__})") from None
     files |= {f"layouts/{key}.json": d.layout for key, d in shown.items() if d.layout is not None}
-    files |= {f"links/{key}.json": d.files["links.json"] for key, d in shown.items() if "links.json" in d.files}
+    files |= {f"{name}/{key}.json": d.files[f"{name}.json"] for key, d in shown.items() for name in ("links", "details") if f"{name}.json" in d.files}
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
     files["to-complete.json"] = marks_file(marks)
     clinical = {key: d.meta["clinical"] for key, d in shown.items() if "clinical" in d.meta}
@@ -649,21 +668,29 @@ class Exchange:
     # Accepting, receiving and sending
 
     def link(self, rows):
-        """Keep the links found in several knowledges as one change. `rows` gives new links by identity. A text that changed meanwhile is left for later."""
+        """Keep the links found in several knowledges as one change. `rows` gives new links by identity."""
+        return self.complete(rows, lambda mine, links: linked(mine, joined(kept(mine.entry["article"], links), mine.links)), "Link {} knowledges")
+
+    def detail(self, rows):
+        """Keep what several texts state as one change. `rows` gives the details by identity."""
+        return self.complete(rows, lambda mine, stated: detailed(mine, details.kept(mine.entry["article"], stated) or mine.details), "Give the facts of {} knowledges")
+
+    def complete(self, rows, change, message):
+        """Add what stands beside several texts. A text that changed meanwhile keeps what still belongs to it, and the rest is found again later."""
         with self.held(patience=4 * NETWORK):
             self.prepare()
             tip, shown = self.tip(LOCAL), self.current()
             known, _ = self.knowledges(tip)
             present, changed = Catalogue(shown, self.origin).dossiers(), []
-            for key, links in rows.items():
+            for key, found in rows.items():
                 mine = known.get(key) or present.get(key)
                 if mine and not mine.withdrawn:
-                    new = linked(mine, joined(kept(mine.entry["article"], links), mine.links))
+                    new = change(mine, found)
                     if not same(new, mine):
                         changed.append(new)
             if not changed:
                 return 0
-            self.keep(tip, changed, f"Link {len(changed)} knowledges")
+            self.keep(tip, changed, message.format(len(changed)))
             return len(changed)
 
     def keep(self, tip, dossiers, message, *, required=None):

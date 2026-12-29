@@ -50,7 +50,7 @@ final class InstalledCatalogue
         }
         return hash('sha256', implode("\0", array_map(
             static fn(string $file): string => is_file("$path/$file") ? (string)hash_file('sha256', "$path/$file") : '', ['markdown/index.json', 'to-complete.json'],
-        )));
+        )) . StatedFacts::seal());
     }
 
     public static function release(): string
