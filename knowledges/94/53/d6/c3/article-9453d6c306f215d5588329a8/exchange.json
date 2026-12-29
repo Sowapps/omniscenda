@@ -1,0 +1,21 @@
+{
+  "clinical": false,
+  "meaning": "L'évaporation est un phénomène physique, passage progressif d'un liquide à l'état gazeux par sa surface, étape essentielle du cycle de l'eau.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/cycle",
+  "alias": "evaporation",
+  "filename": "article-9453d6c306f215d5588329a8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1af1b1c803e59bb84317636cf8762778ac82d490bd2e8c4a8f2d362191a88d6c",
+    "layout.json": "a22ddc020592adafe05fa6e0df54ebb1a1741afb0d821143176cbec0cc27f2bb",
+    "record.json": "b4a7f6a91b3367a8c392cb8c6edd9c19265685da3662fcf8563173c464ecec9b"
+  }
+}
