@@ -1,0 +1,21 @@
+{
+  "clinical": true,
+  "meaning": "Le thermomètre est un instrument de mesure, relevant de la physique, qui sert à repérer et à afficher la température d’un milieu ou d’un corps.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/instruments-d-observation",
+  "alias": "thermometre",
+  "filename": "article-380786c8af7b746d0421074a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2108300b9b7d520c8bbe01c12ca813cd00835209fb69e8467d8096218694657e",
+    "layout.json": "35c280f010acf43aa6a29f4d75bdb560389b3984fdd123da39919aae129feffa",
+    "record.json": "c8e1f456c8586e1583507d4e502fb562de35a3b47902ada42419d7cc436a0443"
+  }
+}
