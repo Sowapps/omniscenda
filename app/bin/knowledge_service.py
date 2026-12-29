@@ -153,13 +153,16 @@ class Service:
         try:
             return getattr(self.exchange, action)()
         except FAULTS as reason:
-            self.say(f"exchange {action}: {reason}")
-            try:
-                problem = titles.readable(reason)
-                self.exchange.status(problem=problem, **({"sendProblem": problem} if action == "send" else {}))
-            except (OSError, ValueError):
-                pass
+            self.exchange_problem(action, reason)
             return None
+
+    def exchange_problem(self, action, reason):
+        self.say(f"exchange {action}: {reason}")
+        try:
+            problem = titles.readable(reason)
+            self.exchange.status(problem=problem, **({"sendProblem": problem} if action == "send" else {}))
+        except (OSError, ValueError):
+            pass
 
     def finish_batch(self):
         """Only the exchange owner, under its role lock. Never consult or resume the title queue."""
@@ -179,7 +182,7 @@ class Service:
                 return "publication unconfirmed, check exchange status"
             return "publication confirmed" if pending else "nothing to send"
         except FAULTS as reason:
-            self.say(f"publication unconfirmed: {reason}")
+            self.exchange_problem("send", reason)
             return "publication unconfirmed, retry pending"
         finally:
             self.exchange.deadline = None
@@ -440,17 +443,17 @@ class Service:
     def close_all(self):
         """Every text at work is cut where it stands and goes on at the next start."""
         self.closing.set()
-        limit = time.monotonic() + 60
-        threads = [*self.working.values(), *([self.asking] if self.asking else [])]
-        for thread in threads:
-            thread.join(max(0, limit - time.monotonic()))
-        return not any(thread.is_alive() for thread in threads)
+        # A thread can still be closing its transaction. Keep the role locks until it exits.
+        for thread in [*self.working.values(), *([self.asking] if self.asking else [])]:
+            if thread.is_alive():
+                thread.join()
+        self.working.clear()
 
     def shutdown(self, role):
         signal.signal(signal.SIGTERM, lambda *_: None)
-        closed = self.close_all()
+        self.close_all()
         if role != "write":
-            result = self.finish_batch() if closed else "writers still active, publication deferred"
+            result = self.finish_batch()
             self.say(result)
             if role == "both":
                 self.sign(stopped=result)

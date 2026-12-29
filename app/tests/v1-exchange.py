@@ -449,6 +449,47 @@ class ExchangeTests(unittest.TestCase):
         self.assert_conflict(self.forge, second, identity(1), "corrected on both sides")
         self.assertIn("conflict", service.titles.last_sign(self.root)["exchange"]["publication"])
 
+    def test_a_missing_confirmed_branch_is_not_recreated_at_shutdown(self):
+        self.connect()
+        self.forge.send()
+        self.remote_git("update-ref", "-d", exchange.LOCAL)
+        self.forge.status(pagesOf=None)  # Only the generated pages need checking.
+        self.stop_service(lambda: None)
+        status = service.titles.last_sign(self.root)["exchange"]
+        self.assertIn("unconfirmed", status["publication"])
+        self.assertIn("branch is missing", status["problem"])
+        self.assertIsNone(self.remote_tip())
+
+    def test_failed_detection_survives_the_next_pulse_and_reception(self):
+        self.connect()
+        worker = service.Service(self.root, exchange=self.forge)
+        with patch.object(self.forge, "outstanding", side_effect=exchange.Later("cannot inspect batch")):
+            self.assertIn("unconfirmed", worker.finish_batch())
+        self.forge.receive()
+        worker.pulse()
+        self.assertEqual(service.titles.last_sign(self.root)["exchange"]["problem"], "cannot inspect batch")
+        worker.finish_batch()
+        worker.pulse()
+        self.assertIsNone(service.titles.last_sign(self.root)["exchange"]["problem"])
+
+    def test_writer_keeps_its_lock_until_the_transaction_closes(self):
+        worker = service.Service(self.root, exchange=self.forge)
+        other = service.Service(self.root, exchange=self.forge)
+        with worker.alone("both"), patch.object(service.signal, "signal"), patch.object(worker, "finish_batch", return_value="nothing to send") as send:
+            def close_transaction():
+                self.assertTrue(worker.closing.is_set())
+                send.assert_not_called()
+                self.assertFalse(service.titles.last_sign(self.root).get("stopped"))
+                with self.assertRaises(SystemExit), other.alone("write"):
+                    self.fail("writer admitted during closure")
+            writer = unittest.mock.Mock()
+            writer.join.side_effect = close_transaction
+            worker.working["closing"] = writer
+            worker.shutdown("both")
+            writer.join.assert_called_once_with()
+            send.assert_called_once()
+            self.assertTrue(service.titles.last_sign(self.root)["stopped"])
+
     def test_first_boot_then_send_and_receive_in_both_directions(self):
         for instance in (self.forge, self.production):
             self.assertEqual(instance.release, instance.current())

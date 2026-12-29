@@ -780,6 +780,7 @@ class Exchange:
         self.prepare()
         listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
         if not listed:
+            need(not self.tip(REMOTE), "the previously confirmed knowledge branch is missing")
             return None
         self.git("fetch", "-q", "--no-tags", "--no-write-fetch-head", "--", self.remote, f"+{LOCAL}:refs/exchange/incoming", network=True)
         tip = self.tip("refs/exchange/incoming")
@@ -902,7 +903,8 @@ class Exchange:
 
     def outstanding(self):
         """Include a lost reply and page-only changes, even when the batch counters are old."""
-        if self.status().get("sending"):
+        state = self.status()
+        if state.get("sending") or state.get("sendProblem"):
             return True
         if not (self.repository / "HEAD").exists():
             return False
