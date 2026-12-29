@@ -20,7 +20,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "01004a2b3fde29600f1a92b8b26b1f6342d64520e2c0dd2929afaf131dcaa3c1": [
+      [
+        616,
+        622,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Évaluation de l’équité algorithmique",
     "proper": false,
