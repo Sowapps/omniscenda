@@ -1,9 +1,39 @@
 {
-  "texts": {},
+  "texts": {
+    "c7884e9967ed289c87d794e62c540fb248cc4d6ca8c83879525690724080fa4c": [
+      [
+        676,
+        684,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "b3a364bd5decc6403ea66dcf95d3af55cf8cb7aaf00a27fe87c0978454e1669c": [
+      [
+        806,
+        815,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "f05cd9d16d9e9c80c561e5d4b198218ce360655075f334d2bc1a1a8f5d7403bd": [
+      [
+        103,
+        110,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        116,
+        126,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Congélation",
+    "proper": false,
     "forms": [
+      "Congélation",
+      "congélations",
       "congélation des aliments",
       "congélation alimentaire"
     ]
