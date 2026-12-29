@@ -1,11 +1,36 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "1f57ced3afdd5bf41127a6638cfb18a8f72ee3e25f87ec225832697d1742b916": [
+      [
+        73,
+        87,
+        "article-c82c1bfcfc57899acf0aa886"
+      ]
+    ],
+    "280e1197b14576c09abe3795dde04ebbaafed1ef4a87aba2e9e4bf8118b75fe2": [
+      [
+        348,
+        354,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {
+    "1a3b23488e4e1852b1d102f106aa7865ef57df8249776b2c5ba75b1cf4011552": [
+      [
+        457,
+        466,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Nombre complexe",
+    "proper": false,
     "forms": [
-      "nombre imaginaire complexe",
-      "nombres complexes"
+      "Nombre complexe",
+      "nombres complexes",
+      "nombre imaginaire complexe"
     ]
   }
 }
