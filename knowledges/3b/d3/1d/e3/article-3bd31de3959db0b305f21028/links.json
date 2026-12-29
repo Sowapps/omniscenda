@@ -54,9 +54,24 @@
         1029,
         "article-f3928f32f18cff6fed5315be"
       ]
+    ],
+    "83082d2e59c2257f5457aa786400e553b2ab999c3da7ad208d8c1ca91c2e9c2c": [
+      [
+        661,
+        668,
+        "article-b1bfda279b4e8b51560da730"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "76f11454003e80f25bc9b5138b009a8c6effbf26b26a7d5586b93ba4a2ac452d": [
+      [
+        112,
+        120,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Reconnaissance optique de caractères",
     "proper": false,
