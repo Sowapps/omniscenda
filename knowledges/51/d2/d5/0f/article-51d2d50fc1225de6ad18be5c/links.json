@@ -34,7 +34,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "6de63b17c21c4f806b7da81d9f827e39f9dfb3f094b5f5e6d376edf619f610bd": [
+      [
+        507,
+        515,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Base de données orientée documents",
     "proper": false,
