@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "0b51dce880c85c7b3fe6fdbda9268d09513e692b87610642d5fd1eabd0a72764": [
+      [
+        15,
+        21,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "IEEE",
     "proper": true,
