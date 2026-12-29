@@ -5,5 +5,6 @@
 ## Thèmes
 
 - [Géométrie](geometrie.md)
+- [Logique](logique.md)
 - [Nombres](nombres.md)
 - [Statistiques](statistiques.md)
