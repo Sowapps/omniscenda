@@ -152,6 +152,8 @@ def served(wanted=None):
         sys.exit("app/var is a link to another place. Nothing was changed.")
     if wanted == "on":
         prepared()
+        if missing := [name for name in ("keys", "application.sqlite", "requests/requests.sqlite3", "data/state.json") if not (HOME / name).exists()]:
+            sys.exit(f"The instance of OS is not whole, so its site would stay closed. Missing: {', '.join(missing)}. Nothing was changed.")
         # The site refuses a setting that another account could change, so the file is private from its first byte.
         handle, pending = tempfile.mkstemp(prefix="site.", dir=path.parent)
         try:
@@ -183,37 +185,47 @@ def every(op, **data):
 
 LINK = 600        # Seconds of an invitation, as in the accounts.
 LASTS = 30 * 86400  # Seconds that a right still holds, or it is given again.
-ASKER = ["R02", "A19", "A20", "A21", "A22", "K01", "K02", "K03", "K04", "K05"]
+ASKER = ["A19", "A20", "A21", "A22", "K01", "K02", "K03", "K04", "K05"]
 
 
 def invite(name, site):
     """An account for a person, with a key of ten minutes. Only the digest of that key is kept."""
     import hashlib
-    if not site or not re.fullmatch(r"https://[A-Za-z0-9.-]+(?::\d+)?", site):
+    if not site or not re.fullmatch(r"https://[A-Za-z0-9.-]+", site):
         sys.exit("Give --site https://NAME, without a path")
     served("on")
     now, folder, mark = int(time.time()), ROOT / "share", "connexion-" + hashlib.sha256(name.encode()).hexdigest()[:8]
     # The page of another person stays as long as its link.
     for old in folder.glob("connexion-*.html"):
-        if now - old.stat().st_mtime >= LINK:
+        if now - old.lstat().st_mtime >= LINK or old.is_symlink():
             old.unlink()  # Only this command writes them.
-    if open_ := next(folder.glob(mark + "-*.html"), None):
-        return open_.name  # A former answer was lost, or the link was not used yet. No second key can be made before it ends.
+    # A page is written whole and after its key, so one that is there opens an access. No second key can be made before it ends.
+    if open_ := next((path for path in folder.glob(mark + "-*.html") if f'"{site}/' in path.read_text(encoding="utf-8")), None):
+        return open_.name
     key = secrets.token_hex(32)
     digest = hashlib.sha256(key.encode()).hexdigest()
     known = next((row for row in every("O02") if row["identityRef"] == name), None)
+    if known and known["kind"] != "human":
+        sys.exit("This name belongs to a program, not to a person. Nothing was changed.")
     # The rights come first for a known person, so that a refusal leaves no key without them.
-    if known and not set(ASKER) <= {action for grant in every("O06", principal=known["id"]) if grant["status"] == "active" and grant["expires"] > now + LASTS for action in grant["actions"]}:
+    if known and not set(ASKER) <= {action for grant in every("O06", principal=known["id"]) if grant["status"] == "active" and min(grant["expires"], grant.get("revokedAt") or grant["expires"]) > now + LASTS for action in grant["actions"]}:
         call("O07", principal=known["id"], actions=ASKER, ceiling=0, expires=min(now + 365 * 86400, known.get("expires") or now + 365 * 86400))
     page = folder / f"{mark}-{secrets.token_hex(6)}.html"
-    account = call("O03", kind="human", identityRef=name, fingerprint=digest, temporary=True, **(dict(recoverActor=known["id"], revision=known["revision"]) if known else {}))
+    try:
+        account = call("O03", kind="human", identityRef=name, fingerprint=digest, temporary=True, **(dict(recoverActor=known["id"], revision=known["revision"]) if known else {}))
+    except Exception as refusal:
+        if known and "already has a key" in str(refusal):
+            sys.exit("This person already has a key, or a link of less than ten minutes. Without a key, ask again in ten minutes.")
+        raise
     if not known:
         call("O07", principal=account["id"], actions=ASKER, ceiling=0, expires=now + 365 * 86400)
-    page.write_text(f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Première connexion</title>
+    pending = folder / f".{page.name}"
+    pending.write_text(f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Première connexion</title>
 <body style="font:1.1rem/1.6 system-ui;max-width:34rem;margin:3rem auto;padding:0 1rem"><h1>OmniScenda</h1><p>Ce lien ouvre votre accès une seule fois, pendant dix minutes.</p>
 <p><a href="{site}/welcome/?lang=fr#{key}" rel="noreferrer">Ouvrir mon accès</a></p></body></html>
 """, encoding="utf-8")
-    page.chmod(0o644)  # The forge serves this folder behind its own sign-in.
+    pending.chmod(0o644)  # The forge serves this folder behind its own sign-in.
+    os.replace(pending, page)
     return page.name
 
 

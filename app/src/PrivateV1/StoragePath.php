@@ -76,17 +76,16 @@ final class StoragePath
         $var = dirname(__DIR__, 2) . '/var';
         clearstatcache(true);
         $folder = @lstat($var);
-        if ($folder === false) {
+        if ($folder === false || !is_dir($var)) {
             return null;
         }
-        $own = ($folder['mode'] & 0170000) === 0040000 && $folder['uid'] === posix_geteuid();
         $info = @lstat($var . '/site.json');
         if ($info === false) {
             // Behind a folder that this account cannot open, nobody knows whether the file is there.
             return is_executable($var) ? null : '';
         }
-        // Whoever writes in the folder chooses the file, so the folder is as private as the file.
-        if (!$own || ($folder['mode'] & 0022) !== 0 || is_link($var . '/knowledge')) {
+        // Whoever enters this folder could change what stands below it, so it is as private as the file.
+        if (($folder['mode'] & 0170777) !== 0040700 || $folder['uid'] !== posix_geteuid() || is_link($var . '/knowledge') || is_link($var . '/knowledge/editions')) {
             return '';
         }
         $setting = $info['uid'] === posix_geteuid() && ($info['mode'] & 0170077) === 0100000 && $info['nlink'] === 1 ? json_decode((string)@file_get_contents($var . '/site.json'), true, 4) : null;

@@ -217,7 +217,7 @@ class StorageIsolation(unittest.TestCase):
         # A folder that others write in, or that nobody can look into, closes the site too.
         write(json.dumps(dict(instance="forge-os/instance")))
         var = self.app / "var"
-        for mode in (0o777, 0o600):
+        for mode in (0o777, 0o755, 0o600):
             var.chmod(mode)
             self.assertEqual(served()[1], "503", oct(mode))
         var.chmod(0o700)
@@ -239,7 +239,11 @@ class StorageIsolation(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.app / "var")
         self.prepare_fixture(home)
         tool["served"].__globals__.update(APP=self.app, HOME=home)
-        (self.app / "var/site.new").write_text("a former try")
+        (home / "application.sqlite").rename(home / "aside")
+        with self.assertRaisesRegex(SystemExit, "Missing: application.sqlite"):
+            tool["served"]("on")
+        self.assertFalse((self.app / "var/site.json").exists())
+        (home / "aside").rename(home / "application.sqlite")
         self.assertIn("serves the accounts", tool["served"]("on"))
         setting = self.app / "var/site.json"
         self.assertEqual((json.loads(setting.read_text()), setting.stat().st_mode & 0o777), (dict(instance="forge-os/instance"), 0o600))
@@ -256,7 +260,8 @@ class StorageIsolation(unittest.TestCase):
         # An invitation gives lasting rights before its key, keeps the page of another person and gives the same page again.
         share, calls, soon = self.root / "share", [], int(time.time()) + 60
         share.mkdir()
-        people = [dict(id="actor-1", identityRef="known", revision=3)]
+        people = [dict(id="actor-1", identityRef="known", revision=3, kind="human"), dict(id="actor-2", identityRef="robot", revision=1, kind="service")]
+        (share / "connexion-old.html").symlink_to("nowhere")
         grants = [dict(status="active", expires=soon, actions=tool["ASKER"])]
 
         def call(op, **data):
@@ -268,10 +273,19 @@ class StorageIsolation(unittest.TestCase):
         calls.clear()
         self.assertEqual((tool["invite"]("known", "https://wiki.example.test"), calls), (first, []))
         grants[0]["expires"] = soon + 90 * 86400
-        self.assertNotEqual(tool["invite"]("other", "https://wiki.example.test:8443"), first)
+        self.assertNotEqual(tool["invite"]("other", "https://wiki.example.test"), first)
         self.assertEqual(calls, ["O02", "O03", "O07"])
         self.assertEqual(len(list(share.glob("*.html"))), 2)
-        for wrong in ("https://wiki.example.test?mode=1", "https://wiki.example.test/x", "http://wiki.example.test"):
+        calls.clear()
+        with self.assertRaisesRegex(SystemExit, "belongs to a program"):
+            tool["invite"]("robot", "https://wiki.example.test")
+        self.assertEqual(calls, ["O02"])
+        (share / first).unlink()
+        calls.clear()
+        grants[0]["revokedAt"] = soon  # A right that will be taken back soon is given again.
+        tool["invite"]("known", "https://wiki.example.test")
+        self.assertEqual(calls, ["O02", "O06", "O07", "O03"])
+        for wrong in ("https://wiki.example.test:8443", "https://wiki.example.test?mode=1", "https://wiki.example.test/x", "http://wiki.example.test"):
             with self.assertRaises(SystemExit):
                 tool["invite"]("known", wrong)
 
