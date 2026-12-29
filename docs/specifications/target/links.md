@@ -15,6 +15,7 @@ The [decision](../../decisions/README.md#missing-destinations-and-source-trails)
 - Test equal-revision layout changes as well as a changed revision, the full and shortened forms of a qualified name, spellings after a rename without retained studies, and both supported XML address formats.
 - Keep an intentional decision against inline placement distinct from a layout constraint. Respect case on classified proper names. Preserve a publisher's URL and a distinct consulted XML locator together.
 - Layout may hide an approved anchor but never changes the decision. Verify both orders of receipt. A subject bound to a proper name inherits its case rules. Attribute discovery to the exact XML read, independently of a separate publisher link.
+- Reject invalid cuts at import, before building navigation. When a subject is bound, the classified spelling of the published name takes precedence over variants inferred from a passage.
 
 Acceptance includes the eight proposals from three reviewed outlines. The two sources naming one missing subject count twice even if there are three admissible occurrences. A rejected or ambiguous sense counts as no approved link. Replaying a publication must not duplicate it. A document found through a search index and read as XML must identify the work independently of the file. The legacy case with no trace must remain honest.
 

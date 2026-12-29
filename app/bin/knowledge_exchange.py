@@ -25,6 +25,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue_tree as tree  # noqa: E402
 import knowledge_destinations as destinations  # noqa: E402
+from v1_layout import faithful, texts, digest as layout_digest  # noqa: E402
 from knowledge_edition import (compact, compose, content, described, digests_of, Dossier, few, folded, Light, read_by, readable, Reading,  # noqa: E402
                                named, REGISTRY, sha, Shelf, stored, written_by)
 from v1_core import Problem  # noqa: E402
@@ -153,7 +154,17 @@ def unpack(identity, files):
         need(entry["article"]["revision"] == meta["revision"], "the revision differs from its record")
         layout = listed.get("layout.json")
         if layout is not None:
-            need(isinstance(json.loads(layout).get("texts"), dict), "invalid layout")
+            breaks = json.loads(layout).get("texts")
+            need(isinstance(breaks, dict), "invalid layout")
+            if breaks:
+                try:
+                    for text in texts(entry["article"]):
+                        stamp = layout_digest(text.strip())
+                        if stamp in breaks:
+                            need(isinstance(breaks[stamp], list), "invalid layout")
+                            faithful(text.strip(), breaks[stamp])
+                except Problem as error:
+                    raise Refused("invalid layout positions") from error
         if "navigation" in meta:
             destinations.validate(meta["navigation"], entry["article"])
         if "links.json" in listed:

@@ -18,6 +18,8 @@ On the same layout, conflicting inline decisions require reconciliation. Only pr
 
 The edition applies layout cuts only when displaying an anchor. The approved location still travels in both directions. The inventory respects classified names even after binding. For a citation with a publisher URL and a separate PMC XML locator, the latter must match the exact read receipt, title and edition. Two different repository URLs are ambiguous.
 
+On import, current layout positions are checked against the exact text before use. A classified proper name on a bound knowledge takes precedence over lower-case forms inferred from a sentence.
+
 ## Links between readable texts
 
 The [target](../target/links.md) keeps the requests of the operator and what remains.

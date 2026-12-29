@@ -121,7 +121,13 @@ class Inventory(unittest.TestCase):
         report = inventory({"one": one, "work": work}, self.studies)
         self.assertEqual([p["text"] for p in report["passages"]], ["soleil"])
         work.meta["navigation"] = {"binding": "painting"}
-        one.meta["navigation"] = dict(references={"painting": dict(title=title, generation=1, anchor=None)})
+        sentence = "La toile Soleil levant dépeint le soleil levant."
+        painting = dossier("painting", sentence)
+        painting.meta["navigation"] = dict(references={"painting": dict(title=title, generation=1, anchor=None,
+                                                                        proof={"digest": text_digest(sentence)})})
+        report = inventory({"one": one, "painting": painting, "work": work}, self.studies)
+        mentions = [p for p in report["passages"] if title in p["topics"]]
+        self.assertEqual([(p["text"], p["source"]) for p in mentions], [(title, "painting")])
         report = inventory({"one": one, "work": work}, self.studies)
         self.assertEqual([p["text"] for p in report["passages"]], ["soleil"])
 

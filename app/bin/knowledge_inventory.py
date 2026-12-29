@@ -172,13 +172,19 @@ def inventory(dossiers, studies):
         grouped.setdefault(ref["title"], [])
     catalogue = Names(names)
     proper = {form for entry in names.values() if entry["proper"] for form in entry["forms"]}
+    classified = {dossiers[key].meta["navigation"]["binding"]: entry for key, entry in names.items()
+                  if entry["proper"] and "binding" in dossiers[key].meta.get("navigation", {})}
     topics, mention_sources, counts = {}, {}, {}
     for title, rows in sorted(grouped.items()):
         label = "proposal:" + title
-        names[label] = proposed_names(title, rows)
         subjects = identities.get(title, [])
+        constrained = [classified[sid] for sid in subjects if sid in classified]
+        names[label] = dict(names_for(title, {}), proper=True) if constrained else proposed_names(title, rows)
         for sid in subjects:
-            for term in sorted(spellings.get(sid, ())):
+            forms = classified[sid]["forms"] if sid in classified else sorted(spellings.get(sid, ()))
+            for term in forms:
+                if constrained and term not in proper and term[:1].islower():
+                    continue
                 if term not in names[label]["forms"]:
                     names[label]["forms"].append(term)
         matches = {key for form in names[label]["forms"] for key in catalogue.targets(form)}

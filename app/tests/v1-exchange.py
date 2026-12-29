@@ -607,6 +607,10 @@ class ExchangeTests(unittest.TestCase):
         shown = exchange.together(first, hidden)
         self.assertEqual(shown.meta["navigation"], retained)
         self.assertTrue(dest.graph({shown.identity: shown})[0][shown.identity]["links"])
+        with self.assertRaises(exchange.Refused):
+            exchange.pack(first.identity, first.entry, group=first.meta["group"], alias=first.meta["alias"],
+                          filename=first.meta["filename"], origin="forge", extra={"navigation": retained},
+                          layout=json.dumps({"texts": {stamp: [[999, "p"]]}}).encode())
 
     def test_withdrawal_from_before_a_binding_keeps_the_address_hidden(self):
         from knowledge_destinations import identity as subject_id, graph
