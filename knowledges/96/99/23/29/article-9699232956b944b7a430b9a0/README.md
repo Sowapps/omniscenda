@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Bio-informatique](../../../../../navigation/bio-informatique/README.md) · [Méthodes et ressources](../../../../../navigation/bio-informatique/methodes-et-ressources.md)
 
-La protéomique en cellule unique est la branche de la protéomique qui étudie les protéines à l’échelle de la cellule individuelle. Parmi les approches omiques en cellule unique, elle se distingue de la transcriptomique, qui mesure les ARN. Selon la méthode, on mesure un ensemble de protéines choisies à l’avance ou l’on cherche à identifier et à quantifier un éventail plus large de protéines. En conservant un profil par cellule plutôt qu’un signal moyen pour tout l’échantillon, on peut étudier la diversité des types et des états cellulaires. 〔1, 2〕
+La protéomique en cellule unique est la branche de la [protéomique](../../../../../extensions/subjects/63/a6/5d/c5/subject-63a65dc5e9b9a866320f5a37/README.md) qui étudie les protéines à l’échelle de la cellule individuelle. Parmi les approches omiques en cellule unique, elle se distingue de la transcriptomique, qui mesure les ARN. Selon la méthode, on mesure un ensemble de protéines choisies à l’avance ou l’on cherche à identifier et à quantifier un éventail plus large de protéines. En conservant un profil par cellule plutôt qu’un signal moyen pour tout l’échantillon, on peut étudier la diversité des types et des états cellulaires. 〔1, 2〕
 
 ## Mesurer cellule par cellule
 
@@ -36,3 +36,5 @@ Une fois les mesures préparées, on peut comparer statistiquement l’abondance
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+
+- [Protéomique](../../../../../extensions/subjects/63/a6/5d/c5/subject-63a65dc5e9b9a866320f5a37/README.md) (fiche à venir)
