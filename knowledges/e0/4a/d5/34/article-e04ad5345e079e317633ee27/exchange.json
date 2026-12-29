@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Une nappe phréatique est, en hydrogéologie, une nappe d'eau souterraine peu profonde, contenue dans les pores ou fissures des roches et alimentée par l'infiltration des pluies.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/ressources",
+  "alias": "nappe-phreatique",
+  "filename": "article-e04ad5345e079e317633ee27.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "170abd335df47012774956371b90119547ea53c61368fb7e3229a7dde2e78844",
+    "layout.json": "077cf0293661b194367e04b7ceb7ccf0faed418e71d7be07633240bb169751ad",
+    "links.json": "022a4add699eff8618578cc167f83fef65bc76ebe28771cd534edd3bb6a82649",
+    "record.json": "b9f3eff63f2b29a2d0dcc642b4ae2e8c0c20132f9ae3944ea3ac698755839293"
+  }
+}
