@@ -61,7 +61,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "6a6da4dd6bcf6bc52c031da581f7c35f8b33a67a5078439f03c5fbd4167a0777": [
+      [
+        496,
+        504,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
   "names": {
     "title": "Ellipse",
     "proper": false,
