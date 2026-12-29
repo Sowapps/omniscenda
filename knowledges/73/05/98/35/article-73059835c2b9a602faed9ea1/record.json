@@ -1,0 +1,254 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-73059835c2b9a602faed9ea1",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une étoile est un astre qui produit sa propre lumière grâce à la fusion nucléaire : dans son cœur, des noyaux d'hydrogène s'unissent pour former de l'hélium et libèrent de l'énergie. C'est une énorme boule de matière très chaude, surtout de l'hydrogène et de l'hélium, retenue par sa propre gravité. Cette matière est un plasma, c'est-à-dire un gaz chaud dont au moins une partie des atomes a perdu des électrons. Le Soleil est l'étoile la plus proche de la Terre et la mieux étudiée. La masse d'une étoile est sa caractéristique déterminante : d'elle dépendent surtout son éclat, sa température, la durée de sa vie et la façon dont elle s'éteint. Les éléments chimiques que les étoiles rejettent en fin de vie enrichissent les nuages où d'autres étoiles se forment.",
+  "leadRefs": [
+    "source-035b61c9ff300e3eb213e26b",
+    "source-1e77cdf3562d340bedcb255b",
+    "source-c65ae0cdaf7d0f983ec21b85",
+    "source-1177faadcb49312383b2cb7f",
+    "source-5efd66a7829009e78b702193",
+    "source-8065818dd5c73f10364f19bd"
+  ],
+  "policy": {
+    "attribution": "Étoile",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce qui distingue une étoile des autres astres",
+      "refs": [
+        "source-c65ae0cdaf7d0f983ec21b85",
+        "source-035b61c9ff300e3eb213e26b",
+        "source-8065818dd5c73f10364f19bd"
+      ],
+      "text": "Pour être une étoile, un astre doit tirer, pendant au moins une partie de son existence, toute son énergie de la fusion de l'hydrogène en hélium. C'est la définition que donne le manuel universitaire Astronomy, de l'éditeur OpenStax. Elle permet de compter parmi les étoiles des astres vieillis dont le cœur n'a plus d'hydrogène à fusionner.\n\nLa fusion exige une masse minimale. En dessous, la gravité ne comprime pas assez le centre pour qu'il atteigne la température nécessaire. Ce manuel place la limite à environ 0,075 fois la masse du Soleil, tandis que le Centre national d'études spatiales (CNES), l'agence spatiale française, indique 0,085. Vers le haut, le CNES donne des masses allant jusqu'à 250 fois celle du Soleil.\n\nJuste sous la limite inférieure se trouvent les naines brunes, de masse intermédiaire entre les planètes et les étoiles. Elles n'entretiennent pas la fusion de l'hydrogène ordinaire. Certaines peuvent seulement fusionner, pour un temps, leur modeste réserve de deutérium, une forme rare d'hydrogène. Leur spectre, c'est-à-dire leur lumière décomposée en couleurs, peut ressembler à celui d'une toute petite étoile : il faut alors connaître leur masse pour trancher.\n\nUne planète, elle, brille en renvoyant la lumière d'une étoile. Vénus est ainsi parfois appelée « étoile du berger », mais ce n'est pas une étoile."
+    },
+    {
+      "heading": "Nombre et distances",
+      "refs": [
+        "source-1177faadcb49312383b2cb7f",
+        "source-035b61c9ff300e3eb213e26b",
+        "source-e606381318c44a433e725f64"
+      ],
+      "text": "Le nombre total d'étoiles n'est connu que par des estimations. Pour la Voie lactée, la galaxie qui contient le Soleil, la NASA, l'agence spatiale américaine, parle de plus de 100 milliards d'étoiles, et le CNES de 200 à 400 milliards. Pour l'Univers entier, le CNES avance un nombre qui s'écrit avec le chiffre un suivi de 23 zéros. La NASA évoque un maximum dix fois plus élevé, avec 24 zéros. De tels écarts montrent qu'il s'agit d'ordres de grandeur et non de comptages.\n\nÀ l'œil nu, on n'en voit qu'une infime partie : jusqu'à 6 000 dans de bonnes conditions, selon le CNES. Les instruments vont bien plus loin. D'après cet organisme, un satellite européen qui a commencé à cartographier notre galaxie en 2013 a recensé plus de 2 milliards d'étoiles, avec leur position et leur luminosité.\n\nLe Soleil se trouve à 150 millions de kilomètres de la Terre. L'étoile suivante, Proxima du Centaure, est à plus de 4 années-lumière, une année-lumière étant la distance que la lumière parcourt en un an.\n\nLa distance change beaucoup l'aspect d'une étoile. Son éclat apparent, celui que l'on perçoit depuis la Terre, dépend à la fois de son éloignement et de sa luminosité, qui est l'énergie totale qu'elle émet chaque seconde. Une étoile qui paraît faible peut donc être très lumineuse mais lointaine. Quant au scintillement, il ne vient pas de l'étoile : ce sont les turbulences de l'atmosphère terrestre qui dévient légèrement sa lumière."
+    },
+    {
+      "heading": "La fusion, source d'énergie et d'équilibre",
+      "refs": [
+        "source-035b61c9ff300e3eb213e26b",
+        "source-5efd66a7829009e78b702193",
+        "source-1e77cdf3562d340bedcb255b"
+      ],
+      "text": "Au centre d'une étoile, la température atteint plusieurs millions de degrés et la pression est extrême. Les noyaux d'hydrogène y fusionnent en hélium. L'énergie libérée gagne la surface, puis s'échappe sous forme de lumière et de chaleur.\n\nCette énergie empêche aussi l'étoile de s'effondrer. La gravité attire toute la matière vers le centre, tandis que la pression du gaz chaud la repousse vers l'extérieur. Tant que les deux effets se compensent, l'étoile reste stable. On parle d'équilibre hydrostatique.\n\nLa transformation de l'hydrogène en hélium suit deux voies. La première, la chaîne proton-proton, part directement des noyaux d'hydrogène, qui sont des protons. Elle domine dans les étoiles légères et fournit environ 99 % de l'énergie du Soleil. La seconde, le cycle CNO, utilise le carbone, l'azote et l'oxygène comme catalyseurs, c'est-à-dire comme intermédiaires qui facilitent la réaction. Elle l'emporte dans les étoiles dont la masse dépasse environ 1,3 fois celle du Soleil.\n\nCes réactions émettent des neutrinos, des particules qui renseignent directement sur le cœur du Soleil, inaccessible aux télescopes ordinaires. La collaboration internationale Borexino, avec un détecteur souterrain installé au Gran Sasso, en Italie, a annoncé la première détection directe des neutrinos solaires issus du cycle CNO. Selon ses auteurs, ce cycle ne fournit qu'environ 1 % de l'énergie du Soleil. La mesure porte sur le seul Soleil : le rôle dominant du cycle CNO dans les étoiles massives reste déduit de la théorie."
+    },
+    {
+      "heading": "Couleur, température et taille",
+      "refs": [
+        "source-e606381318c44a433e725f64",
+        "source-c65ae0cdaf7d0f983ec21b85",
+        "source-8065818dd5c73f10364f19bd",
+        "source-035b61c9ff300e3eb213e26b"
+      ],
+      "text": "La couleur d'une étoile renseigne sur la température de sa surface : les plus chaudes paraissent bleues, les plus froides rouges. Les astronomes les rangent en classes spectrales, d'après les raies visibles dans leur lumière décomposée. Les températures s'expriment en kelvins (K), une échelle qui part du zéro absolu.\n\nDe la plus chaude à la plus froide, les sept classes habituelles sont O, B, A, F, G, K et M. Les étoiles O, bleues, dépassent environ 30 000 K. Viennent les B, d'un blanc bleuté, entre 10 000 et 30 000 K, les A, blanches, entre 7 500 et 10 000 K, puis les F, blanc-jaune, entre 6 000 et 7 500 K. Les G, dont fait partie le Soleil, vont de 5 200 à 6 000 K. Les M sont sous 3 500 K et les K occupent l'intervalle entre G et M. Trois classes plus froides, L, T et Y, ont été ajoutées ensuite, surtout pour des naines brunes.\n\nLe diagramme de Hertzsprung-Russell place chaque étoile selon sa température et sa luminosité. La plupart s'alignent sur une bande, la séquence principale : ce sont les étoiles qui fusionnent l'hydrogène dans leur cœur. Selon le manuel d'OpenStax, elles représentent environ 90 % des étoiles de notre région de l'espace. Les naines blanches, restes denses d'étoiles mortes, comptent pour environ 10 %, les géantes et supergéantes pour moins de 1 %.\n\nLes tailles varient énormément. D'après le CNES, les plus petites étoiles mesurent environ 150 000 km de diamètre, alors que Stephenson 2-1 atteindrait environ 3 milliards de kilomètres. Les naines blanches sont plus petites encore : 40 Eridani B a presque le rayon de la Terre, mais 0,57 fois la masse du Soleil."
+    },
+    {
+      "heading": "Naissance et vie adulte",
+      "refs": [
+        "source-1177faadcb49312383b2cb7f",
+        "source-5efd66a7829009e78b702193",
+        "source-8065818dd5c73f10364f19bd"
+      ],
+      "text": "Les étoiles naissent dans des nuages moléculaires, de vastes étendues froides de gaz et de poussières. Ces nuages contiennent de 1 000 à 10 millions de fois la masse du Soleil. Des amas plus denses s'y forment, grossissent, puis certains s'effondrent sous leur propre gravité. La matière s'échauffe alors et donne une protoétoile, une étoile en formation qui brille d'abord surtout grâce à la chaleur de cet effondrement. Après des millions d'années, le centre devient assez chaud et comprimé pour que la fusion de l'hydrogène commence.\n\nL'étoile entre alors dans la séquence principale, la phase la plus longue de son existence. Sa luminosité, sa taille et sa température n'y changent que lentement. Selon les modèles informatiques cités par le manuel d'OpenStax, une étoile typique y passe environ 90 % de sa vie.\n\nLa durée dépend surtout de la masse, dans un sens qui peut surprendre. Une étoile massive possède plus de combustible, mais elle le consomme beaucoup plus vite pour résister à son propre poids. Certaines ne vivent que quelques millions d'années. Le Soleil doit passer environ 10 milliards d'années dans la séquence principale, et il en est à peu près à la moitié. Les étoiles les moins massives peuvent briller pendant des milliers de milliards d'années, plus que l'âge actuel de l'Univers. Leur fin est donc prévue par la théorie et n'a pas pu être observée."
+    },
+    {
+      "heading": "Vieillesse et mort",
+      "refs": [
+        "source-51c63b0311292deef22f312a",
+        "source-1177faadcb49312383b2cb7f",
+        "source-5efd66a7829009e78b702193"
+      ],
+      "text": "Quand l'hydrogène vient à manquer dans le cœur d'une étoile comme le Soleil ou plus massive, ce cœur se contracte et s'échauffe, tandis que les couches externes se dilatent. L'étoile devient une géante rouge ou, si elle est très massive, une supergéante rouge.\n\nLes naines rouges, les étoiles les plus petites et les plus froides de la séquence principale, suivent une autre voie. Selon la NASA, leur matière est sans cesse brassée, ce qui apporte de l'hydrogène frais au cœur. Elles peuvent ainsi consommer toute leur réserve, sur des milliers de milliards d'années, sans changer de structure interne. Ce qu'elles deviennent ensuite relève de la prévision, car une telle durée dépasse l'âge actuel de l'Univers. Leur cas n'a rien de marginal : toujours selon la NASA, elles forment environ 75 % des étoiles de la Voie lactée.\n\nPour les autres étoiles, la suite dépend de la masse. Les seuils qui suivent sont ceux d'une présentation simplifiée de la NASA.\n\nUne étoile moyenne, comme le Soleil et jusqu'à environ 7 fois sa masse, fusionne son hélium en carbone une fois devenue géante rouge. Une autre page de la NASA place cette limite à huit fois la masse du Soleil. L'étoile perd ensuite ses couches externes, qui forment une nébuleuse planétaire. Malgré son nom, ce nuage de gaz et de poussières vient de l'étoile et non de planètes. Il reste le cœur, une naine blanche de la taille approximative de la Terre, qui se refroidit pendant des milliards d'années. Tel est le destin attendu du Soleil, dans plusieurs milliards d'années.\n\nUne étoile plus massive, au stade de supergéante rouge, fusionne des éléments de plus en plus lourds. Chez les plus grosses, la chaîne va jusqu'au fer. Fusionner le fer consommerait de l'énergie au lieu d'en fournir : le cœur n'est plus soutenu et s'effondre, puis rebondit. L'onde de choc fait exploser l'étoile en supernova.\n\nLe cœur qui subsiste est extrêmement dense. D'après la présentation simplifiée de la NASA, il devient une étoile à neutrons si l'étoile de départ avait environ 7 à 20 fois la masse du Soleil, et un trou noir au-delà de 20. Un trou noir est un astre dont la gravité retient même la lumière.\n\nLa matière dispersée par ces explosions et par d'autres événements stellaires enrichit les nuages moléculaires. Elle entre ainsi dans la composition des générations suivantes d'étoiles."
+    },
+    {
+      "heading": "Étoiles seules, étoiles en couple",
+      "refs": [
+        "source-f6bbcfab69cf2b70e497d6e0"
+      ],
+      "text": "Le Soleil n'a pas d'étoile compagne connue, mais beaucoup d'autres étoiles en ont. Liées par la gravité, deux étoiles ou davantage peuvent former un système binaire ou multiple. La synthèse scientifique intitulée The Origin and Evolution of Multiple Star Systems, qui rassemble de nombreux relevés, montre que la présence de compagnons est d'autant plus fréquente que l'étoile principale du système est massive.\n\nLa proportion de systèmes multiples est d'environ 20 % quand l'astre principal est une naine brune ou une des plus petites naines rouges, les étoiles froides et peu massives de classe M. Elle avoisine 50 % pour les étoiles semblables au Soleil et dépasse 90 % pour les étoiles très massives de classes O et B.\n\nPour l'ensemble des étoiles qui entrent dans la séquence principale, les auteurs calculent que seuls 35 % des systèmes sont multiples. Pourtant, 58 % des étoiles de la séquence principale appartiendraient à un tel système. Les deux résultats sont compatibles, car un système multiple compte au moins deux étoiles. Ce sont des calculs, corrigés pour tenir compte des compagnons qui ont échappé aux relevés, et non un recensement direct.\n\nToujours selon cette synthèse, la plupart des systèmes naissent multiples. Une partie se disloque ensuite, surtout parmi les étoiles de faible masse, moins solidement liées entre elles."
+    },
+    {
+      "heading": "Regards humains sur les étoiles",
+      "refs": [
+        "source-035b61c9ff300e3eb213e26b",
+        "source-bed5364b11c9d7a63bc4e87b"
+      ],
+      "text": "Les humains ont relié les étoiles en figures imaginaires, les constellations. On en compte 88, parmi lesquelles la Grande Ourse et Cassiopée. Ces dessins tiennent à l'aspect du ciel vu de la Terre.\n\nComprendre de quoi les étoiles sont faites a demandé l'étude de leur spectre. Chaque élément chimique y laisse des raies caractéristiques, comparables à une empreinte. Quand l'astronome d'origine britannique Cecilia Payne arriva à Harvard, en 1923, l'idée dominante était que les étoiles se composaient surtout de métaux, comme la Terre. Dans sa thèse de 1925, elle établit qu'elles sont faites surtout d'hydrogène, puis d'hélium. Elle nota aussi que leurs différences de couleur viennent de leur température et non d'une composition différente.\n\nL'astrophysicien Henry Norris Russell, membre de son jury, contesta ce résultat. Payne ajouta alors à sa thèse une réserve selon laquelle l'abondance trouvée n'était presque certainement pas réelle. Des études ultérieures lui ont donné raison. Le Science History Institute, un institut américain d'histoire des sciences, retrace cet épisode."
+    }
+  ],
+  "slug": "article-73059835c2b9a602faed9ea1",
+  "sources": [
+    {
+      "edition": "web-bddf64b72e457bb6 · 2026-12-29 · 45a1f748247197663fd9718111aca555d92175f6eae50f803db4a4f4de0473f2",
+      "id": "source-035b61c9ff300e3eb213e26b",
+      "locator": "https://cnes.fr/dossiers/etoiles",
+      "policy": {
+        "attribution": "Les étoiles | CNES · web-bddf64b72e457bb6 · 2026-12-29 · 45a1f748247197663fd9718111aca555d92175f6eae50f803db4a4f4de0473f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les étoiles | CNES · web-bddf64b72e457bb6 · 2026-12-29 · 45a1f748247197663fd9718111aca555d92175f6eae50f803db4a4f4de0473f2",
+      "url": ""
+    },
+    {
+      "edition": "web-ca0565de176ef50c · 2026-12-29 · 0719370486ff64776dcfd53240e73783a1703731d2b06c161ca5cfaa8e833d2c",
+      "id": "source-1e77cdf3562d340bedcb255b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2006.15115",
+      "policy": {
+        "attribution": "[2006.15115] Experimental evidence of neutrinos produced in the CNO fusion cycle in the Sun The Borexino Collaboration · web-ca0565de176ef50c · 2026-12-29 · 0719370486ff64776dcfd53240e73783a1703731d2b06c161ca5cfaa8e833d2c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2006.15115] Experimental evidence of neutrinos produced in the CNO fusion cycle in the Sun The Borexino Collaboration · web-ca0565de176ef50c · 2026-12-29 · 0719370486ff64776dcfd53240e73783a1703731d2b06c161ca5cfaa8e833d2c",
+      "url": ""
+    },
+    {
+      "edition": "web-c374ffd9abfdd20a · 2026-12-29 · 4fa0f454c799d7463f33950aedcca723cbd6fc079643c4e1e7fa71e452c0e46f",
+      "id": "source-c65ae0cdaf7d0f983ec21b85",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs",
+      "policy": {
+        "attribution": "17.3 The Spectra of Stars (and Brown Dwarfs) - Astronomy 2e | OpenStax · web-c374ffd9abfdd20a · 2026-12-29 · 4fa0f454c799d7463f33950aedcca723cbd6fc079643c4e1e7fa71e452c0e46f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "17.3 The Spectra of Stars (and Brown Dwarfs) - Astronomy 2e | OpenStax · web-c374ffd9abfdd20a · 2026-12-29 · 4fa0f454c799d7463f33950aedcca723cbd6fc079643c4e1e7fa71e452c0e46f",
+      "url": ""
+    },
+    {
+      "edition": "web-f6fa4aeafb7f629b · 2026-12-29 · 0bd1899c5ad6d4f81ab5cd5b55ee21de13bd2ed151b3574b8aaf8435b3005a29",
+      "id": "source-1177faadcb49312383b2cb7f",
+      "locator": "https://science.nasa.gov/universe/stars/",
+      "policy": {
+        "attribution": "Stars - NASA Science · web-f6fa4aeafb7f629b · 2026-12-29 · 0bd1899c5ad6d4f81ab5cd5b55ee21de13bd2ed151b3574b8aaf8435b3005a29",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Stars - NASA Science · web-f6fa4aeafb7f629b · 2026-12-29 · 0bd1899c5ad6d4f81ab5cd5b55ee21de13bd2ed151b3574b8aaf8435b3005a29",
+      "url": ""
+    },
+    {
+      "edition": "web-b1478ef7d97d274c · 2026-12-29 · 77eb041def121f2dcbca51f29ae250c44f3b23c9c02144c8396d1ced1df21762",
+      "id": "source-5efd66a7829009e78b702193",
+      "locator": "https://imagine.gsfc.nasa.gov/science/objects/stars1.html",
+      "policy": {
+        "attribution": "Imagine the Universe! · web-b1478ef7d97d274c · 2026-12-29 · 77eb041def121f2dcbca51f29ae250c44f3b23c9c02144c8396d1ced1df21762",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Imagine the Universe! · web-b1478ef7d97d274c · 2026-12-29 · 77eb041def121f2dcbca51f29ae250c44f3b23c9c02144c8396d1ced1df21762",
+      "url": ""
+    },
+    {
+      "edition": "web-374770bf891fd13f · 2026-12-29 · d286ec2ed31032cced4f3b0e0777764e94feb7ac1bfb3c94d7a114d0a5f0ae94",
+      "id": "source-8065818dd5c73f10364f19bd",
+      "locator": "https://openstax.org/books/astronomy/pages/18-4-the-h-r-diagram",
+      "policy": {
+        "attribution": "18.4 The H–R Diagram - Astronomy | OpenStax · web-374770bf891fd13f · 2026-12-29 · d286ec2ed31032cced4f3b0e0777764e94feb7ac1bfb3c94d7a114d0a5f0ae94",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "18.4 The H–R Diagram - Astronomy | OpenStax · web-374770bf891fd13f · 2026-12-29 · d286ec2ed31032cced4f3b0e0777764e94feb7ac1bfb3c94d7a114d0a5f0ae94",
+      "url": ""
+    },
+    {
+      "edition": "web-78a91ff804482616 · 2026-12-29 · 990b0734ce213b21d21bc0e3a6cc63a86044768421f7817c4842bffbb1f92170",
+      "id": "source-e606381318c44a433e725f64",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/17-summary",
+      "policy": {
+        "attribution": "Ch. 17 Summary - Astronomy 2e | OpenStax · web-78a91ff804482616 · 2026-12-29 · 990b0734ce213b21d21bc0e3a6cc63a86044768421f7817c4842bffbb1f92170",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ch. 17 Summary - Astronomy 2e | OpenStax · web-78a91ff804482616 · 2026-12-29 · 990b0734ce213b21d21bc0e3a6cc63a86044768421f7817c4842bffbb1f92170",
+      "url": ""
+    },
+    {
+      "edition": "web-4aa589890a81deee · 2026-12-29 · 15f05cedbf98e1622875bd008ac291d261be1c5ddaca9c126ff629423ae5f4aa",
+      "id": "source-51c63b0311292deef22f312a",
+      "locator": "https://science.nasa.gov/universe/stars/types/",
+      "policy": {
+        "attribution": "Types - NASA Science · web-4aa589890a81deee · 2026-12-29 · 15f05cedbf98e1622875bd008ac291d261be1c5ddaca9c126ff629423ae5f4aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Types - NASA Science · web-4aa589890a81deee · 2026-12-29 · 15f05cedbf98e1622875bd008ac291d261be1c5ddaca9c126ff629423ae5f4aa",
+      "url": ""
+    },
+    {
+      "edition": "web-42a6e0221796972f · 2026-12-29 · 61757a3163eb1718f950b5d1705964e69e4509fcedc5e93c4f4ad8f7e37f7a99",
+      "id": "source-f6bbcfab69cf2b70e497d6e0",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2203.10066",
+      "policy": {
+        "attribution": "[2203.10066] 1INTRODUCTION · web-42a6e0221796972f · 2026-12-29 · 61757a3163eb1718f950b5d1705964e69e4509fcedc5e93c4f4ad8f7e37f7a99",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2203.10066] 1INTRODUCTION · web-42a6e0221796972f · 2026-12-29 · 61757a3163eb1718f950b5d1705964e69e4509fcedc5e93c4f4ad8f7e37f7a99",
+      "url": ""
+    },
+    {
+      "edition": "web-267724be8e6d3ba2 · 2026-12-29 · 8baced2b0e5cc2553308d523ba5059a9b348dd6515b62c64d4599f2cb912a287",
+      "id": "source-bed5364b11c9d7a63bc4e87b",
+      "locator": "https://www.sciencehistory.org/education/scientific-biographies/cecilia-payne-gaposchkin/",
+      "policy": {
+        "attribution": "Cecilia Payne-Gaposchkin | Science History Institute · web-267724be8e6d3ba2 · 2026-12-29 · 8baced2b0e5cc2553308d523ba5059a9b348dd6515b62c64d4599f2cb912a287",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cecilia Payne-Gaposchkin | Science History Institute · web-267724be8e6d3ba2 · 2026-12-29 · 8baced2b0e5cc2553308d523ba5059a9b348dd6515b62c64d4599f2cb912a287",
+      "url": ""
+    }
+  ],
+  "title": "Étoile",
+  "type": "Article"
+}
