@@ -48,6 +48,10 @@ ACTOR = {"id": "knowledge-service", "kind": "service"}
 FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
 
 
+# The look at the client of the model, apart from the service. It starts no turn.
+LOOK = "import json, sys; sys.path.insert(0, sys.argv[1]); import model_adapter; print(json.dumps(model_adapter.check()))"
+
+
 class Service:
     def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=None, link=None, survey=None, reader=None):
         self.home, self.clock = Path(home), clock
@@ -176,7 +180,7 @@ class Service:
         for name, value in DEFAULTS.items():
             os.environ.setdefault(name, value)
         with tempfile.TemporaryFile("w+") as log:
-            child = self.launch([sys.executable, "-IB", str(BIN / "model_adapter.py")], cwd=BIN.parent, stdout=log, stderr=sp.DEVNULL,
+            child = self.launch([sys.executable, "-IB", "-c", LOOK, str(BIN)], cwd=BIN.parent, stdout=log, stderr=sp.DEVNULL,
                                 env={k: v for k, v in os.environ.items() if k not in ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")})
             self.follow(child)
             log.seek(0)
@@ -245,7 +249,8 @@ class Service:
         """Wait for one command. Nothing that it started goes on, and spends, once nobody follows it."""
         try:
             while child.poll() is None and not stopped() and not self.closing.is_set():
-                time.sleep(5)
+                with contextlib.suppress(sp.TimeoutExpired):
+                    child.wait(5)  # A short command is answered as soon as it ends.
                 self.pulse()
         finally:
             end(child, 40)  # Still followed while it closes its own work, so that no other end cuts it.

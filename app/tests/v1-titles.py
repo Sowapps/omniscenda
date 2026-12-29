@@ -490,12 +490,18 @@ class Titles(unittest.TestCase):
 
         def launch(command, **options):
             child = real([sys.executable, "-c", answers.pop(0)], **options)
-            followed.append(child.pid in knowledge_service.study_run.OURS and command[-1].endswith("model_adapter.py"))
+            followed.append(child.pid in knowledge_service.study_run.OURS and "model_adapter.check()" in command[-2])
             return child
         service.launch = launch
         answers = ["print('noise'); print('{\"available\": true, \"windows\": {}}')", "print('noise')", "raise SystemExit(3)", "print('[]')"]
         self.assertEqual([service.check()["available"] for _ in range(4)], [True, False, False, False])
         self.assertEqual((followed, len(knowledge_service.study_run.OURS)), ([True] * 4, 0))
+        # The real command reaches the real adapter: without a login it says why, and never that it broke.
+        service.launch = real
+        with patch.dict(os.environ, {"OS_MODEL_PROVIDER": "claude", "OS_MODEL_LOGIN": "nowhere"}):
+            found = service.check()
+        self.assertFalse(found["available"])
+        self.assertNotIn("isolated_probe_failed", found["blockers"])
 
     def test_two_writings_that_close_together_keep_their_own_delay(self):
         import study_run
