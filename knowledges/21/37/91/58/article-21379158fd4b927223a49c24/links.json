@@ -6,9 +6,43 @@
         853,
         "article-5de570dd7ee9a22e97a244f3"
       ]
+    ],
+    "e67cd0e668265ff7c092152a09ad1ca54dc49b9cbd54aa1f3d824c6b53c1d7a3": [
+      [
+        190,
+        195,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "5e5d35fe96ec644dd51d5c58bfaec946c15f3ed3094c44ba401f871f32284e05": [
+      [
+        1425,
+        1430,
+        "article-3aa48dcee1bcb32f8672381c"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "e67cd0e668265ff7c092152a09ad1ca54dc49b9cbd54aa1f3d824c6b53c1d7a3": [
+      [
+        106,
+        111,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "9f8d17b3e2d8ed2409fc975a2f772d7a58f37593d172010ef4d24f40c2386d7e": [
+      [
+        544,
+        552,
+        "article-0b3efa61993d8635bc8f8d94"
+      ],
+      [
+        588,
+        596,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Français (langue)",
     "proper": false,
