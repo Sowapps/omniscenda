@@ -22,7 +22,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "7a440211520023787608129c6a6b19a38557f52398a4389536a1005c5511a579": [
+      [
+        139,
+        147,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "09dc4f53c91aa0af037e9497e87b9d8ca146924441567e4f840e4bd5152b19ad": [
+      [
+        291,
+        299,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Test unitaire",
     "proper": false,
