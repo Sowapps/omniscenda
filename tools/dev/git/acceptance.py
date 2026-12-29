@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts/dev/agents"))
-from mission import sha
+from mission import changed, sha
 
 
 def require(ok, message):
@@ -26,15 +26,27 @@ def contract(path):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
-def verify(folder, issue, head, fingerprint):
+def unread(report, names):
+    """The changed files that a report does not name with what was read of them."""
+    said = {}
+    for line in report.splitlines():
+        if found := re.match(r"\s*[-*]\s+(?:\[?`?)([^\s`\]]+)`?\]?(?:\([^)\s]*\))?\s*:\s*(\S.*)", line):
+            said[found[1]] = found[2]
+    return [name for name in names if len(said.get(name, "")) < 10]
+
+
+def verify(folder, issue, head, fingerprint, against, names):
     job = json.loads((folder / "mandate.json").read_bytes())
     state = json.loads((folder / "status.json").read_bytes())
     report = (folder / "REPORT.md").read_bytes()
     require(job["type"] == "reviewer" and job["base"] == head and state["issue"] == job["issue"] == issue
             and job["id"] == state["mission"] and fingerprint in job["brief"]
             and sha(job) == state["fingerprint"], "Missing or stale independent assignment")
+    require(job.get("against") == against, "The reviewer did not receive the whole change")
     require(state["state"] == "exited" and state["exit_code"] == 0 and state["report_bytes"] == len(report)
             and report.decode().strip().splitlines()[-1:] == ["ACCEPT"], "Reviewer did not accept the candidate")
+    missed = unread(report.decode(), names)
+    require(not missed, "The report does not say what was read of: " + ", ".join(missed[:20]))
     return hashlib.sha256(report).hexdigest()
 
 
@@ -57,9 +69,11 @@ def gate(base, path, issue, git):
     require(issue and issue > 0 and path, "Supply the private contract and review issue")
     head = git("rev-parse", "HEAD").decode().strip()
     require(not git("status", "--porcelain"), "Review the clean candidate")
-    report = verify(ROOT / "local/state/waves" / str(issue), issue, head, contract(path))
+    start = git("merge-base", base, "HEAD").decode().strip()
+    report = verify(ROOT / "local/state/waves" / str(issue), issue, head, contract(path), start, changed(start, head, ROOT))
     changes = git("diff", "--name-only", base+"..."+head, "--").decode().splitlines()
-    if any(p == part or p.startswith(part + "/") for p in changes for part in runpy.run_path(str(ROOT / "tools/dev/checks/operations.py"))["MEASURED"]):
+    # The number of the version changes nothing that can be measured.
+    if any(p == part or p.startswith(part + "/") for p in changes if p != "app/config/version.json" for part in runpy.run_path(str(ROOT / "tools/dev/checks/operations.py"))["MEASURED"]):
         measured()
     if any(re.match(r"app/bin/(v1_(agent|source|note_composition)|investigate|model_adapter)", p) for p in changes):
         subprocess.run([sys.executable, "-IB", "tools/verify-v1.py", "agent-research"], cwd=ROOT, check=True)

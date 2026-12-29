@@ -16,11 +16,23 @@ import time
 import telemetry
 import capacity
 import coordinator
-from mission import ROOT,require,resolve,sha,source
+from mission import ROOT,changed,require,resolve,sha,source
 
 role=runpy.run_path(str(Path(__file__).with_name('launch-role.py')))
 command=role['command']
 quota=runpy.run_path(str(Path(__file__).with_name('quota.py')))['record']
+
+
+def difference(against,base,work):
+    """The archive has no Git, so the whole change stands in it as two files."""
+    place=work/'REVIEW'
+    require(not place.exists(),'The product holds a REVIEW folder')
+    names=changed(against,base,ROOT)
+    require(names,'Nothing changed to review')
+    place.mkdir()
+    (place/'files.txt').write_text('\n'.join(names)+'\n')
+    with (place/'changes.diff').open('wb') as output:
+        sp.run(['git','diff','--no-color','--no-ext-diff','--no-renames',against,base,'--'],stdout=output,cwd=ROOT,check=True,timeout=60)
 
 
 def checkout(base,work):
@@ -157,6 +169,8 @@ def execute(args):
                     (delivery/'work').mkdir(parents=True)
                 else:
                     checkout(job['base'],delivery/'work')
+                    if 'against' in job:
+                        difference(job['against'],job['base'],delivery/'work')
                 (delivery/'mandate.json').write_text(json.dumps(job,ensure_ascii=False,indent=2)+'\n')
                 delivery.rename(folder)
         usage = telemetry.empty()

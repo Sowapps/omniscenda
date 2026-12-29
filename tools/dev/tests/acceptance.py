@@ -13,22 +13,29 @@ class Review(unittest.TestCase):
     def test_exact_mandate(self):
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)
-            job = dict(type="reviewer", id="R", base="head", issue=1, brief="contract")
+            job = dict(type="reviewer", id="R", base="head", against="start", issue=1, brief="contract")
             status = dict(issue=1, mission="R", fingerprint=api["sha"](job), state="exited",
-                          exit_code=0, report_bytes=6)
+                          exit_code=0, report_bytes=0)
+            read = "## Fichiers relus\n- app/a.py : lu en entier avec ses appels\n- `app/b.py` : lu en entier avec ses essais\n- [app/c d.py](x) : non\n"
+
+            def write(text):
+                report.write_text(text)
+                (folder / "status.json").write_text(json.dumps(dict(status, report_bytes=len(text.encode()))))
             (folder / "mandate.json").write_text(json.dumps(job))
             (folder / "status.json").write_text(json.dumps(status))
             report = folder / "REPORT.md"
-            report.write_text("ACCEPT")
-            verify = api["verify"]
-            self.assertTrue(verify(folder,1,"head","contract"))
-            for changes in [(1,"other","contract"), (2,"head","contract"), (1,"head","changed")]:
+            write(read + "ACCEPT")
+            verify, names = api["verify"], ["app/a.py", "app/b.py"]
+            self.assertTrue(verify(folder,1,"head","contract","start",names))
+            with self.assertRaisesRegex(ValueError, "what was read of: app/c.py"):  # One file left out is no review.
+                verify(folder,1,"head","contract","start",[*names,"app/c.py"])
+            for changes in [(1,"other","contract","start",names), (2,"head","contract","start",names), (1,"head","changed","start",names), (1,"head","contract","other",names)]:
                 with self.assertRaises(ValueError):
                     verify(folder,*changes)
             for verdict in ["REVISE", "ACCEPT\nREVISE"]:
-                report.write_text(verdict)
+                write(read + verdict)
                 with self.assertRaises(ValueError):
-                    verify(folder,1,"head","contract")
+                    verify(folder,1,"head","contract","start",names)
 
     def test_the_same_code_must_be_measured_with_both_sizes(self):
         with tempfile.TemporaryDirectory() as d:

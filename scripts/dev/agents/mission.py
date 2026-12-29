@@ -42,6 +42,9 @@ def validate(manifest):
         ids.add(job['id'])
         require(job['type'] in ['executor','reviewer'],'Only delivery and review tasks can be delegated')
         require(re.fullmatch('[a-f0-9]{40}',job['base']),'Specify the reviewed product commit')
+        if 'against' in job:
+            require(job['type']=='reviewer' and isinstance(job['against'],str) and re.fullmatch('[a-f0-9]{40}',job['against']) and job['against']!=job['base'],
+                    'Specify the integrated commit that the reviewed change starts from')
         require(job['provider'] in ('codex','claude'),'Explicit provider required')
         require(job.setdefault('isolation','native')=='native','Native client required')
         job.setdefault('seconds',900)
@@ -56,6 +59,12 @@ def validate(manifest):
         require(job['effort'] in ('low','medium','high','xhigh'),'Invalid effort')
         require(isinstance(job['brief'],str) and 0<len(job['brief'].strip())<=24000,'Missing task brief')
     return jobs
+
+
+def changed(against, base, cwd=None):
+    """Every file of a change, as its reviewer receives them and as the acceptance asks for them."""
+    raw=sp.check_output(['git','diff','--name-only','--no-renames','-z',against,base,'--'],cwd=cwd or ROOT,timeout=60)
+    return [name.decode() for name in raw.split(b'\0') if name]
 
 
 def issue(number):
@@ -82,7 +91,7 @@ def resolve(args):
     host='github.com'
     require(origin in {f'https://{host}/{PRODUCT}',f'https://{host}/{PRODUCT}.git',
             f'git@{host}:{PRODUCT}.git',f'ssh://git@{host}/{PRODUCT}.git'},'Unexpected product origin')
-    for base in {j['base'] for j in jobs}:
+    for base in {j['base'] for j in jobs}|{j['against'] for j in jobs if 'against' in j}:
         require(run('git','cat-file','-t',base)=='commit','Unavailable commit')
     return jobs
 

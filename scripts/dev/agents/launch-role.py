@@ -40,6 +40,12 @@ def command(job, work, interactive):
     cli+=['--sandbox',mode,'-m',job['model'],'-c','approval_policy="never"',
           '-c','model_reasoning_effort="'+job['effort']+'"']
     report = 'Présente les résultats, preuves et limites dans ta réponse finale.'
+    if 'against' in job:
+        report += (' REVIEW/changes.diff contient toutes les différences depuis '+job['against']+' et REVIEW/files.txt la liste des fichiers modifiés. '
+                   'Lis tout le diff, puis chaque fichier de la liste avec le code qui l’appelle, avant de conclure. Cette première lecture doit suffire : '
+                   'donne tous les défauts d’un coup, sans t’arrêter aux premiers trouvés. '
+                   'Avant le verdict, écris une section « ## Fichiers relus » avec une ligne par fichier de la liste, sous la forme exacte '
+                   '`- chemin/du/fichier : ce que tu y as lu et vérifié`. S’il en manque un, la review est nulle.')
     prompt=('Mission '+job['id']+' ('+job['type']+'). Travaille dans le dossier courant, copie du commit '+job['base']+
             '. Aucun sous-agent, aucun envoi, aucun accès opérateur ni publication. Respecte le périmètre. '
             'Ne consulte ni les fichiers du client, ni ses accès. N’utilise aucun crédit supplémentaire. '

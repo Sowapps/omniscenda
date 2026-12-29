@@ -16,10 +16,12 @@ hooks = Path(sp.check_output(["git", "rev-parse", "--path-format=absolute", "--g
 if hooks.is_symlink() or not hooks.is_dir():
     sys.exit("Expected a local Git hooks directory.")
 pending = {}
-for event in ("pre-commit", "commit-msg"):
+for event in ("pre-commit", "commit-msg", "pre-push"):
     path = hooks / event
     # Git runs these events at the worktree root, including in linked worktrees.
     script = '#!/bin/sh\nexec python3 -IB tools/dev/git/' + event + '.py "$@"\n'
+    if event == "pre-push":  # An older branch does not hold it yet.
+        script = script.replace("exec", "[ -f tools/dev/git/pre-push.py ] || exit 0\nexec")
     if path.is_symlink() or (path.exists() and
             (path.read_text() != script or not path.stat().st_mode & 0o100)):
         sys.exit(f"Preserve and review existing {event} hook.")

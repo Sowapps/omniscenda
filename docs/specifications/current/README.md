@@ -14,6 +14,10 @@ The supervisor uses the SoHub holder, native caller, checkpoint inventory and tr
 
 The [1.0.0 release notes](../../project/v1.0.0.md) identify the source baseline, reader changes and boundaries of the qualification. Continue to verify deployment, scale and optional providers separately.
 
+## What is done and what remains
+
+[What is done](progress.md) and [what is still to do](../target/progress.md) make the whole project. `python3 -IB tools/dev/progress.py [VERSION]` counts both. A commit of the product [keeps them up to date](../../governance/README.md#specification-review).
+
 ## Find the exact contract
 
 `python3 -IB tools/dev/docs.py find request:create` returns the operation ID, CLI name, HTTP method and path, required access, input and response schemas and related views. Search by ID, path or view title. This local file lookup needs no account. Example for a view: `python3 -IB tools/dev/docs.py find /admin/roles`.

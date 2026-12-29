@@ -2,6 +2,8 @@
 
 This directory contains outstanding design work. Its examples are candidate contracts. They confer no access or implementation status. Check the [current specification](../current/README.md) before implementing a proposal. Remove delivered portions here when their contracts, tests and user instructions land.
 
+The [list of what is still to do](progress.md) names every open item with its version.
+
 | Outcome | Proposed change | Evidence required |
 |---|---|---|
 | Transfer project supervision | [Continuity and recovery](succession.md) | Reconstruct the project from a clean clone, rehearse a reversible handover and reject competing, stale or unapproved transitions. |
