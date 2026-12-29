@@ -141,6 +141,16 @@ def _fields(doc, receipts):
     return fields
 
 
+def consulted(source):
+    """Resolve the consulted copy. A second publisher address is not a research receipt."""
+    url, locator = source.get("url") or "", source.get("locator") or ""
+    if not url or not locator or url == locator:
+        return url or locator
+    if accession(locator) and not accession(url) and url.startswith(("https://", "http://")):
+        return locator
+    return ""
+
+
 def trails(state, sources) -> dict:
     """Return evidence-backed fields for the supplied, already authorized sources."""
     if not isinstance(state, dict):
@@ -159,10 +169,9 @@ def trails(state, sources) -> dict:
     for source in sources:
         sid = source["id"]
         url, locator, title, edition = (source.get(k, "") for k in ("url", "locator", "title", "edition"))
-        if (counts[sid] != 1 or not all(isinstance(s, str) for s in (url, locator, title, edition))
-                or (url and locator and url != locator)):
+        if counts[sid] != 1 or not all(isinstance(s, str) for s in (url, locator, title, edition)):
             continue
-        address = url or locator
+        address = consulted(source)
         candidates = list(documents.get((address, edition, title), ()))
         suffix = " · " + edition
         if edition and title.endswith(suffix):

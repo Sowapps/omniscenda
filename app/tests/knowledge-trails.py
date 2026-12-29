@@ -102,7 +102,14 @@ class KnowledgeTrails(unittest.TestCase):
     def test_legacy_and_conflicting_public_sources(self):
         variants = (dict(self.source, title="Another work"), dict(self.source, edition=""),
                     dict(self.source, locator=ADDRESS + "?different=1"),
-                    dict(self.source, url=WEB_ADDRESS), dict(self.source, edition=self.source["edition"][:-1]))
+                    dict(self.source, url=scholar.ROOT + "PMC123/fullTextXML"), dict(self.source, edition=self.source["edition"][:-1]))
+        for locator in [ADDRESS, scholar.ROOT + PMC + "/fullTextXML"]:
+            doc = dict(self.doc, url=locator)
+            source = dict(self.source, url=WEB_ADDRESS, locator=locator, policy=dict(read=True, revoked=False))
+            found = trails(dict(self.state, agentDocuments=[doc], agentActions=[self.search, dict(self.read, address=locator)]), [source])
+            self.assertEqual(found, {"source-test": self.expected})
+            from knowledge_destinations import validate
+            validate({"trails": found}, {"sources": [source]})
         for source in variants:
             with self.subTest(source=source):
                 self.assertEqual(trails(self.state, [source]), {})

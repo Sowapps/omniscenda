@@ -120,6 +120,10 @@ class Inventory(unittest.TestCase):
         work = dossier("work", "Peinture.", title=title, names=dict(title=title, proper=True, forms=[title]))
         report = inventory({"one": one, "work": work}, self.studies)
         self.assertEqual([p["text"] for p in report["passages"]], ["soleil"])
+        work.meta["navigation"] = {"binding": "painting"}
+        one.meta["navigation"] = dict(references={"painting": dict(title=title, generation=1, anchor=None)})
+        report = inventory({"one": one, "work": work}, self.studies)
+        self.assertEqual([p["text"] for p in report["passages"]], ["soleil"])
 
     def test_senses_full_names_and_places_allowed_by_the_passage_finder(self):
         lead = ('Mercure (planète), puis Mercure et Mercure (élément). '

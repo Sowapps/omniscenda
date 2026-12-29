@@ -155,7 +155,7 @@ def unpack(identity, files):
         if layout is not None:
             need(isinstance(json.loads(layout).get("texts"), dict), "invalid layout")
         if "navigation" in meta:
-            destinations.validate(meta["navigation"], entry["article"], json.loads(layout) if layout else None)
+            destinations.validate(meta["navigation"], entry["article"])
         if "links.json" in listed:
             try:
                 verified(identity, entry["article"], json.loads(listed["links.json"]))
@@ -207,10 +207,7 @@ def together(one, other):
         return one
     result = linked(one, joined(one.links, other.links)) if one.links != other.links else one
     before = one.meta.get("navigation", {})
-    incoming = other.meta.get("navigation", {})
-    if incoming.get("references") and one.layout != other.layout:
-        incoming = destinations.retained(other, one.entry["article"], json.loads(one.layout) if one.layout else None)
-    nav = destinations.merged(before, incoming)
+    nav = destinations.merged(before, other.meta.get("navigation", {}))
     return navigated(result, nav) if nav != before else result
 
 
@@ -235,7 +232,7 @@ def carried(former, dossier):
                if not KNOWN.fullmatch(name) and name.removeprefix("assets/") not in former.assets and name not in dossier.files}
     fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key not in ("reason", "navigation")}
     if former.meta.get("navigation"):
-        retained = destinations.retained(former, dossier.entry["article"], json.loads(dossier.layout) if dossier.layout else None)
+        retained = destinations.retained(former, dossier.entry["article"])
         if retained:
             fields["navigation"] = destinations.merged(retained, dossier.meta.get("navigation", {}))
     if not unknown and not fields:

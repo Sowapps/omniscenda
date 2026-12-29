@@ -16,6 +16,8 @@ The original title stays on the reference across renames so the inventory can st
 
 On the same layout, conflicting inline decisions require reconciliation. Only proposed names reserve additional case variants for long titles. A publisher URL and a different consulted XML address are both visible when authorized.
 
+The edition applies layout cuts only when displaying an anchor. The approved location still travels in both directions. The inventory respects classified names even after binding. For a citation with a publisher URL and a separate PMC XML locator, the latter must match the exact read receipt, title and edition. Two different repository URLs are ambiguous.
+
 ## Links between readable texts
 
 The [target](../target/links.md) keeps the requests of the operator and what remains.

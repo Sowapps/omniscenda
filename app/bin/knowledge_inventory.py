@@ -171,6 +171,7 @@ def inventory(dossiers, studies):
         identities.setdefault(ref["title"], []).append(sid)
         grouped.setdefault(ref["title"], [])
     catalogue = Names(names)
+    proper = {form for entry in names.values() if entry["proper"] for form in entry["forms"]}
     topics, mention_sources, counts = {}, {}, {}
     for title, rows in sorted(grouped.items()):
         label = "proposal:" + title
@@ -189,7 +190,8 @@ def inventory(dossiers, studies):
     if topics:
         # A longer proposal reserves its full span, even before a lower-case
         # form has enough evidence to count it as a mention in its own right.
-        reserved = sorted({form for label in topics for form in names[label]["forms"] if " " in form})
+        reserved = sorted({form for label in topics for form in names[label]["forms"]
+                           if " " in form and form not in proper})
         if reserved:
             names["reserved"] = dict(proper=False, forms=reserved)
         matcher = Names(names)

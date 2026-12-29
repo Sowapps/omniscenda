@@ -1,6 +1,7 @@
 """Reviewed destinations travel in exchange metadata, apart from the source prose."""
 from collections import defaultdict
 from hashlib import sha256
+import json
 import re
 import unicodedata
 
@@ -29,7 +30,16 @@ def identity(sense):
     return "subject-" + sha256(unicodedata.normalize("NFC", " ".join(sense.split())).encode()).hexdigest()[:24]
 
 
-def validate(nav, record, layout=None):
+def eligible(record, sid, anchor, term, layout=None):
+    digest, start, end = anchor
+    names = links.Names({sid: dict(proper=True, forms=[term])})
+    texts = [t.strip() for t in links.texts(record)]
+    return any(links.digest(text) == digest and len(text[:a].encode()) == start and len(text[:b].encode()) == end
+               for i, a, b, targets in links.passages(record["id"], record, names, layout)
+               for text in [texts[i]])
+
+
+def validate(nav, record):
     """The public format deliberately has no fields for private research activity."""
     check(isinstance(nav, dict) and nav.keys() <= {"references", "trails", "root", "binding"})
     if "binding" in nav:
@@ -48,7 +58,7 @@ def validate(nav, record, layout=None):
         check("://" not in fields.get("doi", ""))
         check("via" not in fields or "pmc" in fields)
         if "pmc" in fields:
-            address = sources[0].get("url") or sources[0].get("locator") or ""
+            address = trails.consulted(sources[0])
             check(trails.accession(address) == fields["pmc"], "Source and repository do not match")
     for sid, ref in nav.get("references", {}).items():
         check(set(ref) - {"label_generation", "original_title"} == {"sense", "title", "kind", "generation", "name", "anchor", "proof"})
@@ -67,10 +77,7 @@ def validate(nav, record, layout=None):
             raw = matches[0].encode()
             term = raw[start:end].decode()
             check(end <= len(raw) and links.usable(term))
-            names = links.Names({sid: dict(proper=True, forms=[term])})
-            check(any(links.digest(text) == digest and len(text[:a].encode()) == start and len(text[:b].encode()) == end
-                      for i, a, b, targets in links.passages(record["id"], record, names, layout)
-                      for text in [list(links.texts(record))[i].strip()]), "Ineligible passage")
+            check(eligible(record, sid, ref["anchor"], term), "Ineligible passage")
 
 
 def supported(record, ref):
@@ -80,7 +87,7 @@ def supported(record, ref):
         for p in passages(record).values()))
 
 
-def retained(before, record, layout=None):
+def retained(before, record):
     """Keep decisions only when the supporting text and its sources are unchanged."""
     nav = before.meta.get("navigation", {})
     out = {k: v for k, v in nav.items() if k == "binding"}
@@ -91,7 +98,7 @@ def retained(before, record, layout=None):
         if set(ref["proof"]["refs"]) <= same and supported(record, ref):
             if ref["anchor"]:
                 try:
-                    validate({"references": {sid: ref}}, record, layout)
+                    validate({"references": {sid: ref}}, record)
                 except ValueError:
                     ref = dict(ref, anchor=None)
             out.setdefault("references", {})[sid] = ref
@@ -190,6 +197,12 @@ def graph(dossiers):
             page["related"].append(dict(id=sid, kind=ref["kind"], name=ref["name"]))
             if ref["anchor"] and target not in drawn:
                 digest, start, end = ref["anchor"]
+                layout = json.loads(raw) if (raw := d.layout) else None
+                if layout and layout["texts"].get(digest):
+                    record = d.entry["article"]
+                    text = next(t.strip() for t in links.texts(record) if links.digest(t.strip()) == digest)
+                    if not eligible(record, sid, ref["anchor"], text.encode()[start:end].decode(), layout):
+                        continue
                 rows = page["links"].setdefault(digest, [])
                 if not any(a < end and start < b for a, b, _ in [*occupied.get(digest, []), *rows]):
                     rows.append([start, end, sid])
