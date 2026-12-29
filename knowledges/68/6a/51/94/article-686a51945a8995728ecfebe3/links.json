@@ -22,7 +22,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "6e7aa40c4d91840f0e14ea470a3b0dd7caf71a36cf98cc9bea05fd2b8674392c": [
+      [
+        321,
+        327,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Rio Grande (fleuve)",
     "proper": true,
