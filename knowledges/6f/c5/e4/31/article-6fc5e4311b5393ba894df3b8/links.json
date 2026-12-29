@@ -1,9 +1,42 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "de17b81bd100d994e460700072b2858cbc463785423e43d98df290c36f382141": [
+      [
+        976,
+        988,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "da26a18304ca028bd40b9c8985bd35f3662805d984f0e26392480baa8fdb5263": [
+      [
+        998,
+        1010,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "ebeb14cdf7d97f7c92688bef34dfff5ebe458b675c608cc112d21cc8d0d60a91": [
+      [
+        816,
+        839,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {
+    "ebeb14cdf7d97f7c92688bef34dfff5ebe458b675c608cc112d21cc8d0d60a91": [
+      [
+        152,
+        159,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "names": {
     "title": "Circulation thermohaline",
+    "proper": false,
     "forms": [
+      "Circulation thermohaline",
+      "circulations thermohalines",
       "circulation océanique thermohaline"
     ]
   }
