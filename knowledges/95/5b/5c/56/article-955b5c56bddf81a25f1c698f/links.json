@@ -39,7 +39,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "1f1316144e650ea8b6c4d400c0e693d58133dae484bc352c41f52c71c8b043d9": [
+      [
+        494,
+        502,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Rate",
     "proper": false,
