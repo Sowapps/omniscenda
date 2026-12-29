@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "1bf9bed8b367fba3eafd591841b37b2e4a07269a244ac85f16132f86b4a63791": [
+      [
+        1031,
+        1037,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Protocole de Kyoto",
     "proper": true,
