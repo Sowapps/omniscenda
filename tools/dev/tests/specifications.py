@@ -432,6 +432,8 @@ class Lists(unittest.TestCase):
         for wrong in (row("T01")[2:], row("t01"), row("T0l"), "A sentence after the list.\n", row("T01", version="1.6..0")):
             with self.assertRaisesRegex(ValueError, "unreadable line"):
                 runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + wrong, "todo")
+        with self.assertRaisesRegex(ValueError, "no version"):  # What is delivered always belongs to a version.
+            runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + row("T01", version=""), "done")
 
 
 if __name__ == "__main__":

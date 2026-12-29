@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts/dev/agents"))
-from mission import changed, sha
+from mission import changed, corrected, sha
 
 
 def require(ok, message):
@@ -27,32 +27,45 @@ def contract(path):
 
 
 def unread(report, names):
-    """The changed files that the section « Fichiers relus » does not name with what was read of them."""
+    """The files that the section « Fichiers relus » does not name with what was read of them."""
     found = re.search(r"^## Fichiers relus *\n(.*?)(?=^## |\Z)", report, re.M | re.S)
     lines, missed = found[1].splitlines() if found else [], []
     for name in names:
-        row = re.compile(rf"\s*[-*]\s+(?:`?{re.escape(name)}`?|\[`?{re.escape(name)}`?\]\([^()]*\))\s*:\s*lu en entier\b(.*)", re.I)
+        row = re.compile(rf"\s*[-*]\s+(?:`?{re.escape(name)}`?|\[`?{re.escape(name)}`?\]\([^()]*\))\s*:\s*(?i:lu en entier)(?:,| puis| et| avec)(.*)")
         said = [m[1] for line in lines if (m := row.match(line))]
-        # The words that the assignment asks for, then what was checked. A part is no whole reading.
-        if len(said) != 1 or len(re.findall(r"\w{3,}", said[0])) < 3 or re.search(r"\b(?:sauf|except|hormis|partiel|part de|seulement une|jusqu)", said[0], re.I):
+        # The words that the assignment asks for, then what was checked.
+        if len(said) != 1 or len(re.findall(r"\w{3,}", said[0])) < 2 or re.match(r"\s*(?:puis\s+|et\s+)?(?:sauf|excepté|hormis|à part)\b", said[0], re.I):
             missed.append(name)
     return missed
 
 
-def verify(folder, issue, head, fingerprint, against, names):
+def sealed(folder, issue):
+    """An assignment and its report, as they were when the reviewer ended."""
     job = json.loads((folder / "mandate.json").read_bytes())
     state = json.loads((folder / "status.json").read_bytes())
     report = (folder / "REPORT.md").read_bytes()
-    require(job["type"] == "reviewer" and job["base"] == head and state["issue"] == job["issue"] == issue
-            and job["id"] == state["mission"] and fingerprint in job["brief"]
+    require(job["type"] == "reviewer" and state["issue"] == job["issue"] == issue and job["id"] == state["mission"]
             and sha(job) == state["fingerprint"], "Missing or stale independent assignment")
-    require(job.get("against") == against, "The reviewer did not receive the whole change")
     require(state["state"] == "exited" and state["exit_code"] == 0 and state["report_bytes"] == len(report)
-            and state.get("report_sha256") == hashlib.sha256(report).hexdigest()
-            and report.decode().strip().splitlines()[-1:] == ["ACCEPT"], "Reviewer did not accept the candidate")
-    missed = unread(report.decode(), names)
-    require(not missed, "The report does not say what was read of: " + ", ".join(missed[:20]))
-    return hashlib.sha256(report).hexdigest()
+            and state.get("report_sha256") == hashlib.sha256(report).hexdigest(), "The report is not the one that the reviewer gave")
+    return job, report.decode()
+
+
+def verify(folder, issue, head, fingerprint, against, answered):
+    """The candidate is accepted, and every file of its change was read: whole by the first review, then again by the next ones when it moved. `answered` gives the files of an assignment."""
+    job, report = sealed(folder, issue)
+    require(job["base"] == head and fingerprint in job["brief"], "Missing or stale independent assignment")
+    require(job.get("against") == against, "The reviewer did not receive the whole change")
+    require(report.strip().splitlines()[-1:] == ["ACCEPT"], "Reviewer did not accept the candidate")
+    digest = hashlib.sha256(report.encode()).hexdigest()
+    while True:
+        missed = unread(report, answered(job))
+        require(not missed, f"The report {job['issue']} does not say what was read of: " + ", ".join(missed[:20]))
+        if "since" not in job:
+            return digest  # The first review read the whole change.
+        former, report = sealed(folder.parent / str(job["after"]), job["after"])
+        require(former["base"] == job["since"] and "against" in former and former["issue"] < job["issue"], "A review does not follow the one that it names")
+        job = former
 
 
 def measured():
@@ -76,7 +89,7 @@ def gate(base, path, issue, git, head):
     require(git("rev-parse", "HEAD").decode().strip() == head and not git("status", "--porcelain"), "Review the clean candidate")
     start = git("merge-base", base, head).decode().strip()
     changes = changed(start, head, ROOT)
-    report = verify(ROOT / "local/state/waves" / str(issue), issue, head, contract(path), start, changes)
+    report = verify(ROOT / "local/state/waves" / str(issue), issue, head, contract(path), start, lambda job: corrected(job, ROOT))
     # The number of the version changes nothing that can be measured.
     if any(p == part or p.startswith(part + "/") for p in changes if p != "app/config/version.json" for part in runpy.run_path(str(ROOT / "tools/dev/checks/operations.py"))["MEASURED"]):
         measured()

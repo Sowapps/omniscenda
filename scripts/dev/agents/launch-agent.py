@@ -17,19 +17,20 @@ import time
 import telemetry
 import capacity
 import coordinator
-from mission import ROOT,changed,require,resolve,sha,source
+from mission import ROOT,corrected,require,resolve,sha,source
 
 role=runpy.run_path(str(Path(__file__).with_name('launch-role.py')))
 command=role['command']
 quota=runpy.run_path(str(Path(__file__).with_name('quota.py')))['record']
 
 
-def difference(against,base,work):
-    """The archive has no Git, so the whole change stands in it as two files."""
+def difference(job,work):
+    """The archive has no Git, so the whole change stands in it as a file, with the list of those to answer for. A review that follows another one also has the corrections apart."""
+    against,base=job['against'],job['base']
     place=work/'REVIEW'
     git=['git','--no-replace-objects']
     require(not place.exists(),'The product holds a REVIEW folder')
-    names=changed(against,base,ROOT)
+    names=corrected(job,ROOT)
     require(names,'Nothing changed to review')
     place.mkdir()
     # An attribute of the repository can leave a file out of the archive. A reader would miss a caller without knowing it.
@@ -39,8 +40,9 @@ def difference(against,base,work):
         file.parent.mkdir(parents=True,exist_ok=True)
         file.write_bytes(sp.run([*git,'cat-file','blob',f'{base}:{name}'],cwd=ROOT,check=True,capture_output=True,timeout=60).stdout)
     (place/'files.txt').write_text('\n'.join(names)+'\n')
-    with (place/'changes.diff').open('wb') as output:
-        sp.run([*git,'diff','--no-color','--no-ext-diff','--no-textconv','--binary','--no-renames',against,base,'--'],stdout=output,cwd=ROOT,check=True,timeout=60)
+    for name,start,only in [('changes.diff',against,[]),*([('corrections.diff',job['since'],names)] if 'since' in job else [])]:
+        with (place/name).open('wb') as output:
+            sp.run([*git,'diff','--no-color','--no-ext-diff','--no-textconv','--binary','--no-renames',start,base,'--',*only],stdout=output,cwd=ROOT,check=True,timeout=60)
 
 
 def checkout(base,work):
@@ -178,14 +180,14 @@ def execute(args):
                 else:
                     checkout(job['base'],delivery/'work')
                     if 'against' in job:
-                        difference(job['against'],job['base'],delivery/'work')
+                        difference(job,delivery/'work')
                 (delivery/'mandate.json').write_text(json.dumps(job,ensure_ascii=False,indent=2)+'\n')
                 delivery.rename(folder)
         elif 'against' in job:  # A new attempt never trusts what the former one left.
             shutil.rmtree(work,ignore_errors=True)
             work.mkdir()
             checkout(job['base'],work)
-            difference(job['against'],job['base'],work)
+            difference(job,work)
         usage = telemetry.empty()
         started = time.monotonic_ns()
         report_bytes = None

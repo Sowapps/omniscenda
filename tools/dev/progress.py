@@ -35,6 +35,8 @@ def rows(text, name):
             row = ROW.fullmatch(line)
             if row is None:
                 raise ValueError(f"unreadable line in {LISTS[name]}: {line[:80]}")
+            if name == "done" and not row[4]:
+                raise ValueError(f"no version in {LISTS[name]}: {line[:80]}")
             source = os.path.normpath(os.path.join(os.path.dirname(LISTS[name]), unquote(row[5])))
             found.append(dict(id=row[1], domain=row[2].strip(), title=row[3].strip(), version=row[4], source=source))
     return found
@@ -136,7 +138,8 @@ def finished(args):
         # The very same item stands in both. Another one that bears its number is a collision, which the next check names.
         # Once committed, two items with one number are a collision, whatever they say.
         former = sp.run(["git", "show", "HEAD:" + LISTS["done"]], cwd=ROOT, capture_output=True, text=True).stdout
-        if any(row["id"] == args[1] for row in rows(former, "done")):
+        merging = sp.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=ROOT, capture_output=True).returncode == 0
+        if merging or any(row["id"] == args[1] for row in rows(former, "done")):
             pass
         elif any((row["id"], row["domain"], row["title"]) == (args[1], made["domain"], made["title"]) for row in todo for made in done if made["id"] == args[1] and os.path.normpath(made["source"]) == proof):
             write("todo", [row for row in todo if row["id"] != args[1]])

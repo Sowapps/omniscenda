@@ -24,7 +24,7 @@ COMPONENTS = (
     ("site", ("app/src/", "app/public/", "app/web/", "app/packages/", "app/bootstrap.php", "app/composer.json", "app/composer.lock", "app/bin/console",
               "app/config/views.json", "app/config/operations.json", "app/config/extensions.json", "app/config/parameters.json",
               "app/bin/v1_api.py", "app/bin/v1_reader.py")),
-    ("écriture", ("app/bin/acquire.php", "app/bin/", "app/skills/", "app/config/", "app/requirements/", "app/requirements.txt")),
+    ("écriture", ("app/bin/", "app/skills/", "app/config/", "app/requirements/", "app/requirements.txt")),
     ("conteneur", ("docker/",)),
     ("outils", ("scripts/", "tools/")),
 )
@@ -43,7 +43,7 @@ def git(*args):
 def owner(path):
     if path == FILE or "/" not in path or path.startswith(OUTSIDE) or path.endswith(".gitignore") or path.endswith(".md") and not path.startswith(("app/skills/", "app/config/")):
         return None
-    if path.startswith("app/bin/") and path.endswith(".php") and path != "app/bin/acquire.php":
+    if path.startswith("app/bin/") and path.endswith(".php"):
         return "échange" if path in COMPONENTS[0][1] else "site"
     for name, places in COMPONENTS:
         if any(path.startswith(place) if place.endswith("/") else path == place for place in places):
@@ -59,7 +59,7 @@ def version_at(revision):
     return tags[0] if tags else None
 
 
-def places(name, revision="HEAD"):
+def places(name):
     """Where the sources of a component stand, for Git. It follows the same rule as `owner`."""
     own = dict(COMPONENTS)[name]
     exchange, texts = dict(COMPONENTS)["échange"], [f":(exclude,glob){part}**/*.md" for part in own if part.endswith("/") and part not in ("app/skills/", "app/config/")]
@@ -68,9 +68,9 @@ def places(name, revision="HEAD"):
         return list(own)
     taken = [f":(exclude){path}" for path in (*exchange, FILE)]
     if name == "site":
-        return [*own, ":(glob)app/bin/**/*.php", ":(exclude)app/bin/acquire.php", *taken, *texts]
+        return [*own, ":(glob)app/bin/**/*.php", *taken, *texts]
     if name == "écriture":
-        return [*own, *taken, ":(exclude)app/bin/console", *[f":(exclude){path}" for path in dict(COMPONENTS)["site"] if path.startswith(("app/config/", "app/bin/v1_"))], *[f":(exclude){path}" for path in git("ls-tree", "-r", "--name-only", "--full-tree", revision, "--", "app/bin/").split() if path.endswith(".php") and path != "app/bin/acquire.php"], *texts]
+        return [*own, *taken, ":(exclude)app/bin/console", *[f":(exclude){path}" for path in dict(COMPONENTS)["site"] if path.startswith(("app/config/", "app/bin/v1_"))], ":(exclude,glob)app/bin/**/*.php", *texts]
     return [*own, *texts]
 
 
@@ -85,7 +85,7 @@ def components(revision):
     last = {}
     for name in held:
         # Git follows the side of a merge that these sources come from. A merge counts only when its resolution itself changed them.
-        if name != "sans composant" and (found := git("log", "-1", "--format=%H %cs", revision, "--", *places(name, revision)).split()):
+        if name != "sans composant" and (found := git("log", "-1", "--format=%H %cs", revision, "--", *places(name)).split()):
             last[name] = dict(commit=found[0][:8], day=found[1], version=version_at(found[0]))
     return {name: dict(digest=hashlib.sha256(repr(sorted(rows)).encode()).hexdigest()[:16], **last.get(name, {})) for name, rows in sorted(held.items())}
 

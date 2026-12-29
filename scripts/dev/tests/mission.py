@@ -135,6 +135,25 @@ with tempfile.TemporaryDirectory() as tmp, \
     except ValueError as exc:
         assert "Existing delivery" in str(exc)
     assert calls.count("client") == 1
+    # A review that follows another one receives the corrections apart and answers for them only.
+    (fixture / 'app/new.txt').write_text('Corrected\n')
+    git('add', '.')
+    git('commit', '-m', 'Correct')
+    follow = dict(job, since=job['base'], after=1, base=git('rev-parse', 'HEAD'), issue=9, id='NEXT')
+    assert mission.validate(dict(repository=mission.PRODUCT, missions=[follow])) == [follow]
+    work = Path(tmp) / 'follow'
+    work.mkdir()
+    execute.__globals__['checkout'](follow['base'], work)
+    execute.__globals__['difference'](follow, work)
+    assert (work / 'REVIEW/files.txt').read_text() == 'app/new.txt\n'
+    assert '-Added' in (work / 'REVIEW/corrections.diff').read_text() and '+Corrected' in (work / 'REVIEW/changes.diff').read_text()
+    assert 'celle-ci en est la suite' in command(follow, work, False)[-1] and 'celle-ci en est la suite' not in command(job, work, False)[-1]
+    for wrong in (dict(after=9), dict(since=follow['base']), dict(after=None)):
+        try:
+            mission.validate(dict(repository=mission.PRODUCT, missions=[dict(follow, **wrong)]))
+            raise AssertionError('accepted a review that follows nothing')
+        except ValueError as exc:
+            assert 'names it' in str(exc)
     # An empty successful exit cannot reuse an old report as proof.
     job.update(issue=3, items=["opaque"])
     args.issue, args.approved = 3, mission.sha(job)

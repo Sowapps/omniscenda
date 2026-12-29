@@ -47,6 +47,9 @@ def validate(manifest):
             # A Claude reviewer has no checkout, so it cannot read a whole change.
             require(job['type']=='reviewer' and job['provider']=='codex' and isinstance(job['against'],str) and re.fullmatch('[a-f0-9]{40}',job['against']) and job['against']!=job['base'],
                     'Specify the integrated commit that the reviewed change starts from')
+        if 'since' in job or 'after' in job:
+            require('against' in job and isinstance(job.get('since'),str) and re.fullmatch('[a-f0-9]{40}',job['since']) and job['since']!=job['base']
+                    and type(job.get('after')) is int and 0<job['after']!=number,'A review that follows another one names it and the commit that it read')
         require(job['provider'] in ('codex','claude'),'Explicit provider required')
         require(job.setdefault('isolation','native')=='native','Native client required')
         job.setdefault('seconds',900)
@@ -67,6 +70,15 @@ def changed(against, base, cwd=None):
     """Every file of a change, as its reviewer receives them and as the acceptance asks for them."""
     raw=sp.check_output(['git','--no-replace-objects','diff','--name-only','--no-renames','-z',against,base,'--'],cwd=cwd or ROOT,timeout=60)
     return [name.decode() for name in raw.split(b'\0') if name]
+
+
+def corrected(job, cwd=None):
+    """The files that a review answers for: the whole change, or what moved in it since the review that it follows."""
+    names=changed(job['against'],job['base'],cwd)
+    if 'since' not in job:
+        return names
+    moved=set(changed(job['since'],job['base'],cwd))
+    return [name for name in names if name in moved]
 
 
 def issue(number):
@@ -93,7 +105,7 @@ def resolve(args):
     host='github.com'
     require(origin in {f'https://{host}/{PRODUCT}',f'https://{host}/{PRODUCT}.git',
             f'git@{host}:{PRODUCT}.git',f'ssh://git@{host}/{PRODUCT}.git'},'Unexpected product origin')
-    for base in {j['base'] for j in jobs}|{j['against'] for j in jobs if 'against' in j}:
+    for base in {j['base'] for j in jobs}|{j[name] for j in jobs for name in ('against','since') if name in j}:
         require(run('git','cat-file','-t',base)=='commit','Unavailable commit')
     return jobs
 

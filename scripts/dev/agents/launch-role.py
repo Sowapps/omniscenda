@@ -41,11 +41,15 @@ def command(job, work, interactive):
           '-c','model_reasoning_effort="'+job['effort']+'"']
     report = 'Présente les résultats, preuves et limites dans ta réponse finale.'
     if 'against' in job:
-        report += (' REVIEW/changes.diff contient toutes les différences depuis '+job['against']+' et REVIEW/files.txt la liste des fichiers modifiés. '
-                   'Lis tout le diff, puis chaque fichier de la liste avec le code qui l’appelle, avant de conclure. Cette première lecture doit suffire : '
-                   'donne tous les défauts d’un coup, sans t’arrêter aux premiers trouvés. '
+        whole=(' et REVIEW/files.txt la liste des fichiers modifiés. '
+               'Lis tout le diff, puis chaque fichier de la liste avec le code qui l’appelle, avant de conclure. Cette première lecture doit suffire : '
+               'donne tous les défauts d’un coup, sans t’arrêter aux premiers trouvés. ')
+        following=('. Une review complète a déjà eu lieu : celle-ci en est la suite. REVIEW/corrections.diff contient ce qui a changé depuis et REVIEW/files.txt les fichiers concernés. '
+                   'Vérifie que chaque défaut du rapport précédent est corrigé, puis cherche ce que ces corrections cassent chez elles et chez ce qui les appelle. '
+                   'Ne reprends pas le reste du lot : un défaut ancien qui n’a aucun lien avec ces corrections se range à part et n’empêche pas l’accord. ')
+        report += (' REVIEW/changes.diff contient toutes les différences depuis '+job['against']+(following if 'since' in job else whole)+
                    'Avant le verdict, écris une section « ## Fichiers relus » avec une ligne par fichier de la liste, sous la forme exacte '
-                   '`- chemin/du/fichier : lu en entier, puis ce que tu y as vérifié`. N’écris « lu en entier » que si c’est vrai. S’il en manque un, la review est nulle.')
+                   '`- chemin/du/fichier : lu en entier, puis ce que tu y as vérifié`, sans oublier la virgule. N’écris « lu en entier » que si c’est vrai. S’il en manque un, la review est nulle.')
     prompt=('Mission '+job['id']+' ('+job['type']+'). Travaille dans le dossier courant, copie du commit '+job['base']+
             '. Aucun sous-agent, aucun envoi, aucun accès opérateur ni publication. Respecte le périmètre. '
             'Ne consulte ni les fichiers du client, ni ses accès. N’utilise aucun crédit supplémentaire. '
