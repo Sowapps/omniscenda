@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Conflit armé mondial de l'histoire contemporaine, qui opposa de 1939 à 1945 les Alliés aux puissances de l'Axe.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/evenements",
+  "alias": "seconde-guerre-mondiale",
+  "filename": "article-17a9ee1040ad8df985dfb868.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d534b1f03f2128782d141a8d82ad76f7845c85a178a77c2b7beb64d88a2d0a4f",
+    "layout.json": "b873986f6c95375b92d430f2b632f722f379de23d3cf1873dd5f3dd5188060e8",
+    "links.json": "e74bf911c52a64596966e89da7ab53f162c36ec1a819b42066a81a4ab493af9b",
+    "record.json": "373dba540302c151322d8a830932c720629b7452771f2c24f3b70df22e74706c"
+  }
+}
