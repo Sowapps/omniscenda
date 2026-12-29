@@ -27,7 +27,7 @@ The launcher works from any directory and through a link. It is the only command
 - Track every script the operator uses, with its test and this table, in the same change. Never hand over a file from `local/` or an unpublished branch.
 - Keep one launcher. Extend `adp.sh` when a state is missing instead of adding another script.
 - When a script refuses, it must name the cause. If it can resolve the situation itself, it does so instead of giving instructions.
-- Put a one-off step in a short readable script under `local/`. Remove it when the work ends.
+- Put a one-off step in a short readable script under `local/scripts/`. Keep experiments there until qualified. Track permanent scripts and tests in Git before retiring the temporary implementation.
 - Compare with the SoHub scripts and guide when either project changes its launcher, and record the compared revision above.
 
 ## Checks
@@ -48,4 +48,4 @@ The launcher works from any directory and through a link. It is the only command
 | `python3 -IB scripts/dev/tests/claude-review.py` | Bounded Claude review |
 | `python3 -IB scripts/dev/tests/telemetry.py` and `usage.py` | Usage records and reports |
 
-They use disposable clients and contact no provider. Run them together. Each finishes within a minute.
+They use disposable clients and contact no provider. Select the relevant checks and run one at a time.

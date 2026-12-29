@@ -11,7 +11,7 @@ never promotes a successor.
 1. Publish a clean checkpoint covering decisions, assignments, paused campaigns,
    knowledge versions, editorial reviews, incidents and next actions.
 2. Have the incoming supervisor explain that state without conversation history.
-   Check its private records, quota and notification routing.
+   Check its private records, quota and [operator route](../docs/governance/supervision.md#communication).
 3. Record one durable transition. On failure, the previous holder remains. If
    ownership is unclear, dispatch nothing until the operator settles it.
 

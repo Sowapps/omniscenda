@@ -1,5 +1,9 @@
 # Decision register
 
+## One source for supervision · 29 December 2026
+
+The operator chose Git as the durable authority for the ADP. Writing each instruction independently into several guides caused conflicting takeover and release instructions. Follow the [workstream method](../governance/README.md#workstreams-and-plans) and the [operating rules](../governance/supervision.md). Original private evidence, client bindings and active operations remain on the host. Archival requires proven disuse and verified recovery. This decision grants no authority to dispose of unmerged work.
+
 ## Links kept apart from the text
 
 The operator approved on 27 December 2026 the plan that answers a [real question](../specifications/target/questions.md). Three roles of the model are kept apart: one reads the question, one writes the answer, one checks it. Showing passages alone was rejected, because nobody had written an answer. Letting the answer add its own facts was rejected too: what the knowledges do not say is written there first, with sources and readers.
