@@ -13,7 +13,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "fe3db5f620cf47ac5cead4fe43db243b1b7a8bcac611c388cc2c114ed1ff4e4c": [
+      [
+        938,
+        945,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Internet Society",
     "proper": true,
