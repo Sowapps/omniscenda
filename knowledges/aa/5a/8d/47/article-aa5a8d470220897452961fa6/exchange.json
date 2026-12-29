@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Ancien État d'Afrique de l'Ouest, fondé au XIIIe siècle par Soundiata Keïta et disparu au XVIIe siècle, étudié en histoire médiévale africaine.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/civilisations",
+  "alias": "empire-du-mali",
+  "filename": "article-aa5a8d470220897452961fa6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2984d8a9d6a030aaf89f737afaf90eebd431c35a2cfa487186fe860bcb45de9a",
+    "layout.json": "2f9bb77dd4b2016f6878e170003f234fc64ae6b5bd4eecfe6ff9e2097e8ecd5a",
+    "links.json": "552a82aa6f40e6644659f0030faaab29e6142bebeb05da13e6eda775181fc353",
+    "record.json": "6c1cf6f343d21801b7b54352dcafca65f3107769af692ac414912752d7f4e943"
+  }
+}
