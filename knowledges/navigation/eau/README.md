@@ -5,3 +5,4 @@
 ## Thèmes
 
 - [Eau potable](eau-potable.md)
+- [Ressources](ressources.md)
