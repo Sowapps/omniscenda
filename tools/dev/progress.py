@@ -9,7 +9,7 @@ What is to do stands in docs/specifications/target/progress.md, what is done in 
 Development only: no deployment, no acquisition. Set the working version with next VERSION in the target list.
 """
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import fcntl
 import os
 import tempfile
@@ -145,11 +145,11 @@ def change(args, todo, done, version):
         sys.exit(__doc__)
 
 
-def checked():
+def checked(recovering=None):
     """Both lists, when nothing is lost, written twice or without its proof."""
     todo, done = read("todo"), read("done")
     ids = Counter(row["id"] for row in [*todo, *done])
-    if twice := sorted(name for name, count in ids.items() if count > 1):
+    if twice := sorted(name for name, count in ids.items() if count > 1 and not (count == 2 and name == recovering)):
         sys.exit("in both lists or written twice: " + ", ".join(twice))
     if lost := [row["id"] for row in [*todo, *done] if not (ROOT / row["source"]).is_file() or (ROOT / row["source"]).resolve() != ROOT / row["source"]]:
         sys.exit("no proof any more for: " + ", ".join(lost))
@@ -174,6 +174,7 @@ def finished(args):
     merging = sp.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=ROOT, capture_output=True).returncode == 0
     if merging or former.returncode or any(row["id"] == key for row in rows(former.stdout, "done")):
         return False
+    checked(recovering=key)
     write("todo", [row for row in todo if row["id"] != key])
     return True
 
@@ -209,26 +210,31 @@ def delivered():
 
 def main():
     changes = next((a for a in sys.argv[1:] if a not in ("--all", "--preview")), "") in ("done", "add", "plan", "next")
-    with alone(changes):
+    with (alone(changes) if changes or "--preview" in sys.argv[1:] else nullcontext()):
         tell(changes)
 
 
+def version_of(text):
+    current, = re.findall(r"^Version in progress: (.+)$", text, re.M)
+    return numbered(current)
+
+
 def tell(changes):
-    if changes and finished([a for a in sys.argv[1:] if a not in ("--all", "--preview")]):
-        sys.argv[1:] = []
     path = ROOT / LISTS["todo"]
     if changes or "--preview" in sys.argv[1:]:
         print("Aperçu de travail, hors bilan livré")
-        todo, done = checked()
         text = path.read_text()
+        following = version_of(text)
+        if changes and finished([a for a in sys.argv[1:] if a not in ("--all", "--preview")]):
+            sys.argv[1:] = []
+        todo, done = checked()
     else:
         todo, done, text = delivered()
-    current, = re.findall(r"^Version in progress: (.+)$", text, re.M)
-    following = numbered(current)
+        following = version_of(text)
     args = [a for a in sys.argv[1:] if a not in ("--all", "--preview")]
     if len(args) == 2 and args[0] == "next":
         following = numbered(args[1])
-        replace(path, text.replace("Version in progress: " + current, "Version in progress: " + following, 1))
+        replace(path, re.sub(r"^Version in progress: .+$", "Version in progress: " + following, text, count=1, flags=re.M))
         args = []
     if args and args[0] in ("done", "add", "plan", "next"):
         change(args, todo, done, following)

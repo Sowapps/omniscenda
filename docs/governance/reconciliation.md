@@ -1,6 +1,6 @@
 # Supervision reconciliation · 29 December 2026
 
-This is a disposition index, not a second rule book. The 204 labels below identify decisions and scope records in the original register. Each is classified once. References to successors reuse labels. The protected register retains the source behind each label. For a successor or unresolved scope, consult the linked rule, [work remaining](../../notes/backlog.md) and original evidence before acting.
+This is a disposition index, not a second rule book. The 204 labels below identify decisions and scope records in the original register. Each is classified once. References to successors reuse labels. The protected register retains the source behind each label. Use the linked Git rule for a reconciled successor. For unresolved scope consult [work remaining](../../notes/backlog.md) and original evidence before acting.
 
 ## Cutover
 
