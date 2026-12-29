@@ -1,9 +1,37 @@
 {
-  "texts": {},
+  "texts": {
+    "963e6379fdf757fce885d184aebbd2018b0363d13b9605e7dad8d8ef86229074": [
+      [
+        249,
+        254,
+        "article-32c9ab2e43d0bb3770d732c7"
+      ]
+    ],
+    "309a8c3395a526736c0f0fb832c82dd9232520ad7f5b0325ac1a9e6cde0c1fea": [
+      [
+        74,
+        90,
+        "article-46e93e58c4116f34d793b66e"
+      ],
+      [
+        1050,
+        1068,
+        "article-1e1c61bada82036e0fe25ee4"
+      ],
+      [
+        1115,
+        1122,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Fraction",
+    "proper": false,
     "forms": [
+      "Fraction",
+      "fractions",
       "fraction numérique"
     ]
   }
