@@ -1,0 +1,213 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-34677d8475bdbe3f339f351f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une inondation est la submersion temporaire, par l'eau, d'un terrain habituellement sec. Elle peut venir d'une rivière qui déborde, d'une pluie que le sol n'absorbe plus, d'une nappe souterraine qui remonte ou de la mer. Son étendue va d'une seule commune à plusieurs grands bassins hydrographiques, c'est-à-dire aux territoires drainés par de grands cours d'eau, et sa durée de quelques heures à plusieurs mois. L'Organisation mondiale de la santé (OMS) la présente comme la catastrophe naturelle la plus fréquente. Ses conséquences dépendent de l'eau, mais aussi de la présence d'habitants, de la solidité des bâtiments et de l'existence de systèmes d'alerte.",
+  "leadRefs": [
+    "source-126f21be3cd033fb9239a937",
+    "source-6510b28b42b9c94d502cb577",
+    "source-4af7601474e45c72c83acde6"
+  ],
+  "policy": {
+    "attribution": "Inondation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les différentes formes d'inondation",
+      "refs": [
+        "source-6510b28b42b9c94d502cb577",
+        "source-126f21be3cd033fb9239a937",
+        "source-4af7601474e45c72c83acde6"
+      ],
+      "text": "Le mot « crue » désigne la montée des eaux d'un cours d'eau. L'inondation commence lorsque l'eau recouvre des terrains d'ordinaire émergés : une crue peut donc en être la cause, mais elle n'est pas la seule.\n\nLe ministère français chargé de l'écologie distingue plusieurs mécanismes. Le débordement de cours d'eau suit une crue. Le ruissellement est l'écoulement en surface de la pluie qui ne s'infiltre pas ; il peut inonder un quartier. La remontée de nappe se produit quand le niveau des eaux souterraines s'élève. La submersion marine envahit le littoral sous l'effet d'une forte houle ou d'un niveau marin élevé, notamment lors des tempêtes. Elle peut aussi résulter d'un tsunami provoqué par un séisme sous-marin. Enfin, la rupture d'un ouvrage, par exemple d'une digue, peut causer ou aggraver un débordement ou une submersion.\n\nCes formes peuvent être liées entre elles, ce qui rend difficile une classification stricte. Le ruissellement alimente les rivières, la mer peut aggraver le débordement d'un cours d'eau, et une rivière en crue peut faire monter la nappe voisine.\n\nLa vitesse varie aussi. En France, les crues peuvent être rapides dans les territoires de montagne ou méditerranéens, et lentes dans les plaines."
+    },
+    {
+      "heading": "De la pluie à la crue",
+      "refs": [
+        "source-4af7601474e45c72c83acde6",
+        "source-6510b28b42b9c94d502cb577"
+      ],
+      "text": "Une crue de rivière se forme en trois étapes, que décrit une synthèse publiée en 2015 dans la revue WIREs Water. L'atmosphère fournit la pluie et l'énergie qui fait fondre la neige. Le bassin versant, c'est-à-dire l'ensemble des terres dont les eaux rejoignent un même cours d'eau, en laisse infiltrer une partie et ruisseler le reste. Le réseau de rivières rassemble ensuite ces écoulements vers l'aval.\n\nL'humidité du sol avant la pluie joue un rôle aussi important que la pluie elle-même, selon cette synthèse. La part de l'eau qui ruisselle pendant un orage ou une tempête se situe généralement entre 10 et 60 %. Dans un même bassin, un épisode de 120 mm survenu en juillet 1999 n'a produit que 20 mm de ruissellement et une petite crue. En août 2002, 110 mm ont donné 60 mm de ruissellement et une crue bien plus forte, parce qu'une pluie précédente avait déjà humidifié le sol. Un sol gelé ou très sec peut également aggraver le ruissellement, indique le ministère français chargé de l'écologie, tout comme la fonte des neiges ou les embâcles, des amas de débris qui gênent l'écoulement, peuvent aggraver les crues.\n\nL'occupation du sol compte surtout à petite échelle. Le revêtement des surfaces urbaines réduit l'infiltration. Des simulations indiquent que le reboisement tend à diminuer les pointes de crue et le déboisement à les augmenter, mais l'ampleur de ces effets était encore débattue en 2015. À l'échelle d'un grand fleuve comme le Rhin, ils sont à peine discernables. La même synthèse considère que le principal facteur qui règle la pointe de crue est le volume d'eau que la plaine inondable peut retenir."
+    },
+    {
+      "heading": "Mesurer la rareté d'une crue",
+      "refs": [
+        "source-2d9915719dd0a7d6ef13e50a"
+      ],
+      "text": "Pour situer une crue, les hydrologues mesurent la hauteur de l'eau et le débit, soit le volume qui passe chaque seconde, à des stations installées sur les rivières. À partir des plus forts débits de chaque année, ils estiment la probabilité qu'un niveau donné soit atteint ou dépassé.\n\nL'expression « crue centennale » prête à confusion. Elle ne désigne pas une crue qui reviendrait régulièrement tous les cent ans, mais une crue qui a, chaque année, 1 chance sur 100 d'être égalée ou dépassée. L'intervalle de 100 ans n'est qu'une moyenne : deux crues de cette ampleur peuvent se suivre de près. L'Institut d'études géologiques des États-Unis (USGS) encourage donc à parler de probabilité annuelle de dépassement de 1 %.\n\nUn risque faible sur un an s'accumule avec le temps. L'USGS calcule qu'une maison située dans la zone exposée à cette crue a 26 % de chances d'être inondée au moins une fois en 30 ans. Ce calcul suppose que la probabilité reste de 1 % chaque année. Aux États-Unis, la crue de probabilité annuelle de 1 % a été choisie dans les années 1960 comme base du programme national d'assurance contre les inondations. Ce seuil est un compromis réglementaire : il ne signifie pas que les terrains situés au-delà sont à l'abri."
+    },
+    {
+      "heading": "Quelques inondations marquantes en France",
+      "refs": [
+        "source-5d9f80c3ca6384581edcf5b1",
+        "source-6510b28b42b9c94d502cb577"
+      ],
+      "text": "Des événements français illustrent la diversité du phénomène. Ils ne forment pas un classement des inondations les plus graves.\n\nÀ Paris, la Seine connaît des crues lentes. En 1910, elle a culminé à 8,62 m à l'échelle d'Austerlitz, l'instrument de référence placé sur le fleuve, avec un débit de 2400 m3/s. En temps normal, son niveau est proche du zéro de cette échelle et son débit de l'ordre de 330 m3/s. Selon la Ville de Paris, une crue de ce type met en moyenne 10 à 15 jours à atteindre son maximum, et la décrue peut durer davantage. En juin 2016, après des semaines de pluie, le fleuve est monté à 6,10 m et la circulation d'une partie des transports a été interrompue.\n\nLa tempête Xynthia, les 27 et 28 février 2010, a au contraire provoqué une submersion marine, aggravée par la rupture de digues. Elle a causé d'importants dégâts humains et matériels, et quatre départements ont été fortement touchés.\n\nLe 3 octobre 2015, un orage a déversé plus de 100 mm de pluie en 1 heure sur la côte des Alpes-Maritimes. L'inondation, due surtout au ruissellement en ville, a causé 20 décès et environ 1,2 milliard d'euros de dégâts matériels, d'après le ministère chargé de l'écologie.\n\nLe 15 octobre 2018, dans l'Aude, des cumuls atteignant 300 mm en 6 heures ont entraîné une crue exceptionnelle du fleuve Aude et de ses affluents. À Trèbes, le débit a atteint 1700 m3/s.\n\nParmi ces événements, seul celui de 2015 est accompagné ici d'un nombre de décès. L'absence de chiffre pour les autres ne signifie pas qu'ils n'ont pas fait de victimes."
+    },
+    {
+      "heading": "Populations exposées et conséquences humaines",
+      "refs": [
+        "source-126f21be3cd033fb9239a937",
+        "source-6fbb2f9f1bbb689b72ec6e53"
+      ],
+      "text": "Selon l'OMS, les inondations ont touché plus de 2 milliards de personnes dans le monde entre 1998 et 2017. La noyade représente 75 % des décès lors de ces catastrophes. Les autres morts sont dues à des traumatismes, à des crises cardiaques, à des électrocutions, à des intoxications au monoxyde de carbone ou à des incendies liés à l'événement. Les bilans sont souvent incomplets, car seuls les décès traumatiques immédiats sont fréquemment enregistrés.\n\nL'eau endommage aussi les logements et les infrastructures indispensables à la santé publique. Les aliments qu'elle a touchés peuvent devenir impropres à la consommation. Des effets sur la santé peuvent encore apparaître à moyen et à long terme. L'OMS juge les plus vulnérables les personnes qui vivent dans des plaines inondables ou des bâtiments peu résistants, ou qui ne disposent pas de systèmes d'alerte et connaissent mal le danger. Le risque de noyade augmente particulièrement dans les pays à revenu faible ou intermédiaire où l'alerte et l'évacuation restent peu développées.\n\nUne étude publiée en août 2021 dans la revue Nature, présentée par la NASA, a cartographié par satellite 913 grandes inondations dans 169 pays. Elle estime qu'entre 2000 et 2015, les zones inondables ont gagné entre 58 et 86 millions d'habitants supplémentaires, et que plus de 255 millions de personnes ont été touchées au moins une fois par de grandes inondations. Ce dernier total ne contredit pas forcément celui de l'OMS : les périodes diffèrent, et l'étude ne porte que sur les grandes inondations cartographiées. Les deux chiffres ne permettent donc pas de mesurer une évolution.\n\nLa hausse de l'exposition se concentre dans des pays à revenu faible ou intermédiaire, dont beaucoup se trouvent en Asie et en Afrique subsaharienne. Elle comprend de nouveaux aménagements et des migrations, mais aussi le reclassement de certains terrains en zone inondable, à la suite de grandes inondations et de l'élévation du niveau de la mer. Les auteurs n'ont pas étudié pourquoi des personnes s'installent dans ces zones."
+    },
+    {
+      "heading": "Le rôle du changement climatique",
+      "refs": [
+        "source-126f21be3cd033fb9239a937",
+        "source-4af7601474e45c72c83acde6",
+        "source-6510b28b42b9c94d502cb577",
+        "source-684d6283426d4999a7afa8be",
+        "source-6fbb2f9f1bbb689b72ec6e53"
+      ],
+      "text": "L'OMS indique que les inondations deviennent plus fréquentes et plus intenses. Elle s'attend à ce que les précipitations extrêmes continuent d'augmenter en fréquence et en intensité sous l'effet du changement climatique.\n\nCe constat mondial ne se transpose pas directement à chaque rivière. La synthèse publiée en 2015 dans WIREs Water rappelle que le réchauffement agit par plusieurs voies. Il peut renforcer les pluies d'orage et fournir plus d'énergie pour la fonte des neiges, ce qui peut accroître les crues qui en dépendent. Mais une évaporation plus forte assèche le sol, qui peut alors absorber davantage d'eau. Cet effet a une limite : un sol très sec peut au contraire aggraver le ruissellement, selon le ministère français chargé de l'écologie. L'importance de chaque facteur dépend des conditions locales.\n\nLe réchauffement agit aussi sur le littoral. Le niveau de la mer monte parce que l'océan plus chaud se dilate et que les glaciers et les calottes polaires fondent, explique le Centre national d'études spatiales (CNES), l'agence spatiale française. Or un niveau marin élevé favorise la submersion : plus la mer est haute au départ, moins la tempête doit être forte pour que l'eau atteigne un niveau exceptionnel. Le CNES s'attend donc à ce que les niveaux extrêmes de la mer deviennent plus fréquents. L'étude de 2021 présentée par la NASA cite également l'élévation du niveau de la mer parmi les raisons du reclassement de certains terrains en zone inondable.\n\nL'évolution des dommages demande une autre distinction. Un bilan plus lourd peut venir d'inondations plus fortes, mais aussi d'un plus grand nombre de personnes et de biens installés dans les zones exposées. La seule hausse des dégâts ne suffit donc pas à prouver un changement des crues."
+    },
+    {
+      "heading": "Réduire le risque et ses limites",
+      "refs": [
+        "source-5d9f80c3ca6384581edcf5b1",
+        "source-a710ba6919686c1dc0f5c0ee",
+        "source-6510b28b42b9c94d502cb577",
+        "source-6fbb2f9f1bbb689b72ec6e53",
+        "source-126f21be3cd033fb9239a937"
+      ],
+      "text": "Les digues et les barrages-réservoirs réduisent la probabilité d'inondation. En amont de Paris, quatre lacs-réservoirs peuvent stocker au total 850 millions de m3 d'eau. La Ville attribue notamment à ces ouvrages et au rehaussement des chaussées la maîtrise de crues qui inondaient autrefois les berges et les rues voisines. Elle prévoit aussi des protections amovibles le long des quais, conçues pour protéger la voirie contre une crue du type de celle de 1910. Elle n'exclut pas pour autant le retour d'une crue exceptionnelle et publie une carte des surfaces inondables dans cette hypothèse.\n\nLa protection peut avoir un effet inattendu. Un commentaire scientifique paru dans la revue Hydrology and Earth System Sciences rappelle que, selon de nombreux chercheurs, une zone mieux protégée peut attirer davantage d'habitants et de biens de valeur. Un sentiment de sécurité peut aussi réduire la préparation. Ce paradoxe est appelé « effet digue ». Il ne signifie pas que les ouvrages sont inutiles, mais que le risque ne se résume pas à la probabilité de voir l'eau arriver. Si l'ouvrage est dépassé ou cède, les pertes peuvent être plus lourdes.\n\nÀ La Nouvelle-Orléans, l'étude de 2021 présentée par la NASA a relevé une baisse de l'exposition aux inondations, l'une des rares observées. Selon l'agence, cette baisse s'explique probablement par les travaux de réduction du risque menés après les graves inondations dues à l'ouragan Katrina, en 2005.\n\nLa réduction du risque ne repose pas seulement sur les ouvrages. L'OMS souligne que la prévention, la préparation, les secours et le rétablissement peuvent limiter les pertes humaines et matérielles s'ils sont adaptés, durables et mis en œuvre à temps."
+    }
+  ],
+  "slug": "article-34677d8475bdbe3f339f351f",
+  "sources": [
+    {
+      "edition": "web-5ae4f38c26d06c2f · 2026-12-29 · e3dd3cac1aad0c417574e2ef3f62b672e5da313c02cece55facde7c247d2a417",
+      "id": "source-126f21be3cd033fb9239a937",
+      "locator": "https://www.who.int/health-topics/floods",
+      "policy": {
+        "attribution": "Floods · web-5ae4f38c26d06c2f · 2026-12-29 · e3dd3cac1aad0c417574e2ef3f62b672e5da313c02cece55facde7c247d2a417",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Floods · web-5ae4f38c26d06c2f · 2026-12-29 · e3dd3cac1aad0c417574e2ef3f62b672e5da313c02cece55facde7c247d2a417",
+      "url": ""
+    },
+    {
+      "edition": "web-cdbee172ac94aea0 · 2026-12-29 · 00021911e561fac29c861412f9c91163e6952d0a66248f172df06996a1779648",
+      "id": "source-6510b28b42b9c94d502cb577",
+      "locator": "https://www.ecologie.gouv.fr/politiques-publiques/generalites-risque-inondation-france",
+      "policy": {
+        "attribution": "Généralités sur le risque inondation en France | Ministères Transition écologique, Aménagement du Territoire, Transports, Ville et Logement · web-cdbee172ac94aea0 · 2026-12-29 · 00021911e561fac29c861412f9c91163e6952d0a66248f172df06996a1779648",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Généralités sur le risque inondation en France | Ministères Transition écologique, Aménagement du Territoire, Transports, Ville et Logement · web-cdbee172ac94aea0 · 2026-12-29 · 00021911e561fac29c861412f9c91163e6952d0a66248f172df06996a1779648",
+      "url": ""
+    },
+    {
+      "edition": "PMC4974901 · 2026-12-29 · 3fc30c8288989e706577ea0af8f538320a6e56ed548170c488c42899f1c5547f",
+      "id": "source-4af7601474e45c72c83acde6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4974901.1/PMC4974901.1.xml",
+      "policy": {
+        "attribution": "Increasing river floods: fiction or reality? · PMC4974901 · 2026-12-29 · 3fc30c8288989e706577ea0af8f538320a6e56ed548170c488c42899f1c5547f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Increasing river floods: fiction or reality? · PMC4974901 · 2026-12-29 · 3fc30c8288989e706577ea0af8f538320a6e56ed548170c488c42899f1c5547f",
+      "url": ""
+    },
+    {
+      "edition": "web-6741195166f1d514 · 2026-12-29 · 140bcc4810014890a2e74fc77abe42de1cc0d0f5ebe41d41bded4e87d52fd3e0",
+      "id": "source-2d9915719dd0a7d6ef13e50a",
+      "locator": "https://www.usgs.gov/water-science-school/science/floods-and-recurrence-intervals",
+      "policy": {
+        "attribution": "Floods and Recurrence Intervals | U.S. Geological Survey · web-6741195166f1d514 · 2026-12-29 · 140bcc4810014890a2e74fc77abe42de1cc0d0f5ebe41d41bded4e87d52fd3e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Floods and Recurrence Intervals | U.S. Geological Survey · web-6741195166f1d514 · 2026-12-29 · 140bcc4810014890a2e74fc77abe42de1cc0d0f5ebe41d41bded4e87d52fd3e0",
+      "url": ""
+    },
+    {
+      "edition": "web-6f7c1e35e9588a3e · 2026-12-29 · 7de01442058d80165857846ba17cb9c42a7948bec983db18629e7c5a6f38036f",
+      "id": "source-5d9f80c3ca6384581edcf5b1",
+      "locator": "https://www.paris.fr/pages/crues-5472",
+      "policy": {
+        "attribution": "Que faire en cas de crue de la Seine à Paris ? - Ville de Paris · web-6f7c1e35e9588a3e · 2026-12-29 · 7de01442058d80165857846ba17cb9c42a7948bec983db18629e7c5a6f38036f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Que faire en cas de crue de la Seine à Paris ? - Ville de Paris · web-6f7c1e35e9588a3e · 2026-12-29 · 7de01442058d80165857846ba17cb9c42a7948bec983db18629e7c5a6f38036f",
+      "url": ""
+    },
+    {
+      "edition": "web-16af3cff0c2542ff · 2026-12-29 · 775ea69a91e6933e4c36c63675d87bf12280fcc509ae8f6ed0353a1cda9e2f4a",
+      "id": "source-6fbb2f9f1bbb689b72ec6e53",
+      "locator": "https://science.nasa.gov/earth/earth-observatory/research-shows-more-people-living-in-floodplains-148866/",
+      "policy": {
+        "attribution": "Research Shows More People Living in Floodplains - NASA Science · web-16af3cff0c2542ff · 2026-12-29 · 775ea69a91e6933e4c36c63675d87bf12280fcc509ae8f6ed0353a1cda9e2f4a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Research Shows More People Living in Floodplains - NASA Science · web-16af3cff0c2542ff · 2026-12-29 · 775ea69a91e6933e4c36c63675d87bf12280fcc509ae8f6ed0353a1cda9e2f4a",
+      "url": ""
+    },
+    {
+      "edition": "web-7249d819b1ed7e35 · 2026-12-29 · 9cb9c5a43ca456dcf9a5a4565165e1adeecbb772484243985c744e811c8d6ed8",
+      "id": "source-684d6283426d4999a7afa8be",
+      "locator": "https://cnes.fr/actualites/oceans-climat-grimper-niveau",
+      "policy": {
+        "attribution": "Océans : quand le climat fait grimper le niveau | CNES · web-7249d819b1ed7e35 · 2026-12-29 · 9cb9c5a43ca456dcf9a5a4565165e1adeecbb772484243985c744e811c8d6ed8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Océans : quand le climat fait grimper le niveau | CNES · web-7249d819b1ed7e35 · 2026-12-29 · 9cb9c5a43ca456dcf9a5a4565165e1adeecbb772484243985c744e811c8d6ed8",
+      "url": ""
+    },
+    {
+      "edition": "web-02e8e0cf0c4e1c4c · 2026-12-29 · d789fe4d59d414391155f3eac641b19e19541d34d2e8bffc05b6d72fecce6048",
+      "id": "source-a710ba6919686c1dc0f5c0ee",
+      "locator": "https://hess.copernicus.org/articles/22/5629/2018/",
+      "policy": {
+        "attribution": "HESS - Hess Opinions: An interdisciplinary research agenda to explore the unintended consequences of structural flood protection · web-02e8e0cf0c4e1c4c · 2026-12-29 · d789fe4d59d414391155f3eac641b19e19541d34d2e8bffc05b6d72fecce6048",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HESS - Hess Opinions: An interdisciplinary research agenda to explore the unintended consequences of structural flood protection · web-02e8e0cf0c4e1c4c · 2026-12-29 · d789fe4d59d414391155f3eac641b19e19541d34d2e8bffc05b6d72fecce6048",
+      "url": ""
+    }
+  ],
+  "title": "Inondation",
+  "type": "Article"
+}

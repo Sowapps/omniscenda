@@ -1,0 +1,21 @@
+{
+  "clinical": true,
+  "meaning": "Risque naturel étudié en hydrologie et en climatologie : submersion temporaire, par l'eau, de terres habituellement émergées, due notamment aux crues, pluies ou tempêtes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/risques",
+  "alias": "inondation",
+  "filename": "article-34677d8475bdbe3f339f351f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e8ae93692dfe98cd65b24209e4557a6bdcd08c461a700f95afc924be81fb28bd",
+    "layout.json": "79f0613f985f51bb5211f3e00ef2a1fae365c21ddcd1b247f50d5cf3c1c0921b",
+    "record.json": "4e1a670750471b3bfab2344a9d4e729009d5eb6e91e6f5510fa3e93194f0bbf2"
+  }
+}
