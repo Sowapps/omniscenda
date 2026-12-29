@@ -56,3 +56,4 @@ Every item of the project that is delivered, with the version that brought it an
 | T25 | Lire | Pages légères en mémoire, quel que soit le nombre de fiches | 1.6.0 | [long-operations.md](long-operations.md) |
 | T24 | Socle | Specs et listes contrôlées à chaque commit et push | 1.6.0 | [specifications.py](../../../tools/dev/tests/specifications.py) |
 | T26 | Socle | Suivre la version commune et la dernière modification de chaque composant | 1.6.0 | [versions.py](../../../tools/dev/versions.py) |
+| T28 | Questions | Comptes et questions du projet sur le site de la forge | 1.6.0 | [storage-isolation.py](../../../app/tests/storage-isolation.py) |
