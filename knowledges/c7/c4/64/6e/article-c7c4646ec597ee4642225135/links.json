@@ -42,7 +42,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "eb5a8fbda37948c5b5e1a649c2cd8ce502ee7d5ba8a41fe97c75084aed71d33f": [
+      [
+        2172,
+        2180,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "ffc57ade4f8d2a8659ddf8db058625896b548790549f10a6abcdbd14c436a088": [
+      [
+        343,
+        351,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Gène",
     "proper": false,
