@@ -32,7 +32,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "3de79a44a57308fafeb7d238b8c9696b6b15523bd9b75c6e99a3dcf68566f17c": [
+      [
+        1607,
+        1613,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "1c9309c285fa0eaabfa03471be6b92719d8406c434223d59295243dd36315f65": [
+      [
+        2023,
+        2031,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Cœur humain",
     "proper": false,
