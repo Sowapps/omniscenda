@@ -1,0 +1,182 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3255f88b6ec128535f4ca39b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En France, l'eau de source est une catégorie réglementaire d'eau destinée à la boisson. Elle provient obligatoirement du sous-sol, doit être microbiologiquement saine et rester à l'abri de tout risque de pollution. Sa désinfection est interdite et seuls quelques traitements précis sont admis. Elle est conditionnée sur le lieu de captage, puis vendue en bouteille ou en bonbonne. Le ministère de la Santé la distingue de deux autres eaux conditionnées : l'eau minérale naturelle et l'eau rendue potable par traitements. L'expression désigne donc un statut juridique, et non toute eau qui jaillit du sol.",
+  "leadRefs": [
+    "source-c187dafad25bccbdc4f9f0a7",
+    "source-d2dc28e5af71b8cfd41765e3"
+  ],
+  "policy": {
+    "attribution": "Eau de source",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du captage à la bouteille",
+      "refs": [
+        "source-d2dc28e5af71b8cfd41765e3",
+        "source-9e1b58c2be8e05f475c05e70"
+      ],
+      "text": "Le code de la santé publique français admet deux façons d'atteindre l'eau : une émergence naturelle, là où la nappe souterraine arrive d'elle-même à la surface, ou un forage. Une même eau de source peut être tirée d'un ou de plusieurs de ces points. Le mot « source » n'implique donc pas que l'eau jaillisse spontanément.\n\nLa mise en bouteille se fait sur place. Le code interdit de transporter l'eau de source dans d'autres récipients que ceux destinés au consommateur final, ce qui exclut par exemple de l'expédier en citerne vers une usine éloignée.\n\nLa marque Cristaline montre qu'un même nom commercial peut couvrir des eaux captées en des lieux différents. Selon L'Écho du mardi, journal économique du Vaucluse, elle a été créée en 1992 et réunit 21 sources. L'une d'elles est captée à Cairanne, dans ce département, à environ 200 mètres de profondeur."
+    },
+    {
+      "heading": "Ce qui la sépare des autres eaux",
+      "refs": [
+        "source-c187dafad25bccbdc4f9f0a7"
+      ],
+      "text": "L'eau de source et l'eau minérale naturelle ont beaucoup en commun : une origine souterraine, une bonne qualité microbiologique exigée dès le départ, une protection contre la pollution et l'interdiction de désinfecter.\n\nLeur différence tient surtout à la composition. L'eau minérale naturelle se caractérise par ses minéraux, ses oligoéléments (éléments présents en très petite quantité) ou d'autres constituants, dont la teneur doit rester stable dans le temps. Elle suit des exigences physicochimiques propres, et certaines peuvent faire état d'effets favorables à la santé reconnus par l'Académie nationale de médecine. L'eau de source, elle, doit respecter les mêmes exigences physicochimiques et radiologiques que l'eau du robinet.\n\nL'eau rendue potable par traitements forme la troisième catégorie. Elle peut venir du sous-sol ou de la surface, et recevoir les mêmes traitements que l'eau du robinet, désinfection comprise. Une fois conditionnée, elle est soumise aux mêmes exigences microbiologiques que les deux autres."
+    },
+    {
+      "heading": "Des traitements permis, mais limités",
+      "refs": [
+        "source-89b2452c9debcbf86558aec5",
+        "source-c187dafad25bccbdc4f9f0a7"
+      ],
+      "text": "Dire que l'eau de source n'est pas traitée est un raccourci. Un arrêté ministériel français, qui a remplacé un texte de 2004, dresse la liste fermée des opérations admises pour elle comme pour l'eau minérale naturelle.\n\nLa première est la séparation des éléments instables par décantation, c'est-à-dire par dépôt des particules, ou par filtration, parfois après une oxygénation. L'arrêté permet aussi de retirer le gaz carbonique libre par des procédés uniquement physiques, et d'en incorporer, ce qui rend l'eau gazeuse. Il admet la séparation des composés du fer, du manganèse, du soufre et de l'arsenic à l'aide d'air enrichi en ozone, un gaz oxydant. L'étiquette doit alors le signaler.\n\nEnfin, il autorise la séparation de constituants indésirables, une formule générale que cette ligne de l'arrêté ne détaille pas. Parmi les traitements autorisés, le ministère de la Santé cite notamment la séparation de constituants naturellement présents dans l'eau, comme le fer ou le soufre. À elle seule, la formule de l'arrêté ne permet pas de savoir si elle couvre aussi un polluant, par exemple un pesticide. Le ministère rappelle en tout cas que l'eau de source doit être tenue à l'abri de tout risque de pollution.\n\nLe but compte autant que la technique : aucune de ces opérations ne doit viser à modifier les caractéristiques microbiologiques de l'eau. Pour le traitement à l'air ozoné, l'arrêté demande que l'eau respecte déjà les critères microbiologiques avant l'opération. Un traitement ne peut donc pas légalement servir à rendre saine une eau qui ne l'était pas au captage."
+    },
+    {
+      "heading": "Une qualité contrôlée",
+      "refs": [
+        "source-c187dafad25bccbdc4f9f0a7"
+      ],
+      "text": "En France, les agences régionales de santé, services de l'État chargés de la santé dans les régions, contrôlent les eaux conditionnées. Elles inspectent les installations, vérifient les mesures de sécurité prises par l'exploitant et organisent des analyses. Les prélèvements ont lieu au captage, pendant la production et lors du conditionnement. Plus de 70 paramètres réglementés peuvent être recherchés : microbes, minéraux, composés organiques ou indicateurs de radioactivité, entre autres.\n\nPour 2016, le ministère de la Santé annonçait plus de 99,9 % d'analyses conformes aux limites de qualité. Ce taux porte sur l'ensemble des eaux conditionnées, et non sur les seules eaux de source. Il compte des analyses, et non des bouteilles ou des marques. En cas de résultat non conforme, l'agence mène une enquête avec l'exploitant, qui peut aboutir à une mise en demeure ou au rappel de lots.\n\nFin 2025, dans un contexte de dégradation de la ressource en eau, ces agences ont lancé une campagne sur les pesticides et les PFAS, une famille de composés chimiques fluorés. Achevée début 2026, elle a donné lieu à 929 prélèvements sur 101 sites d'eaux minérales naturelles et d'eaux de source. Le ministère juge les taux de conformité « très satisfaisants »."
+    },
+    {
+      "heading": "Place dans la consommation",
+      "refs": [
+        "source-c187dafad25bccbdc4f9f0a7",
+        "source-67019d002a3fb247429d659e"
+      ],
+      "text": "En 2016, le ministère de la Santé recensait en France 178 eaux conditionnées, produites dans plus de 100 usines. Parmi elles figuraient 83 eaux de source, presque autant que les 91 eaux minérales naturelles, et 4 eaux rendues potables par traitements. Ce décompte porte sur le nombre d'eaux et ne dit rien des quantités vendues.\n\nEn octobre 2024, la sénatrice Dominique Estrosi Sassone évaluait à plus de 9 milliards de litres par an la consommation française d'eaux minérales et de source réunies. Elle ajoutait qu'un tiers de la production était exporté. Ces chiffres ne permettent pas de connaître la part propre à l'eau de source."
+    },
+    {
+      "heading": "Traitements interdits et nappes fragiles",
+      "refs": [
+        "source-67019d002a3fb247429d659e",
+        "source-a92912cf758ab6f206c1d1b4",
+        "source-5cc3b3c669a611bb77b794da"
+      ],
+      "text": "En janvier 2024, la presse a révélé l'emploi de traitements interdits dans le secteur des eaux minérales et de source. Un rapport d'information du Sénat, adopté le 16 octobre 2024 et présenté par Antoinette Guhl, a examiné la réaction de l'État. Il s'attarde sur l'entreprise Nestlé Waters, qui n'a abandonné ces traitements qu'en août 2023, et juge tardive la réponse des autorités à des signalements remontant à 2020 et 2021. Le communiqué du Sénat ne précise pas quelles eaux relevaient de la catégorie « eau de source ».\n\nSelon ce communiqué d'octobre 2024, aucun risque sanitaire ne pesait sur les produits commercialisés. En mai 2025, une commission d'enquête du Sénat a adopté un rapport plus nuancé sur ce point. Selon l'exposé fait lors de son examen, le risque sanitaire ne s'est pas réalisé, à la connaissance de la commission, mais il a existé, en particulier à partir du moment où Nestlé a dû retirer ses traitements interdits de désinfection. L'exposé évoque une eau qui n'était plus pure à l'origine et des problèmes réglés après coup, par la destruction de bouteilles. Ce constat vise Nestlé, dans un rapport intitulé « Eaux minérales naturelles : préserver la pureté ». Il ne permet pas de conclure pour les eaux de source.\n\nLa commission des affaires économiques, devant laquelle le rapport de 2024 a été présenté, regrettait en outre que les consommateurs n'aient pas été informés, alors que la définition de ces eaux repose sur leur pureté d'origine.\n\nLe rapport de 2024 relevait aussi un point de droit alors non réglé : la microfiltration, un passage à travers des filtres très fins. Aucune norme ne précisait la taille des filtres autorisés, bien que leur usage se répande. Ce rapport demandait de clarifier la règle avec les autorités européennes et les organismes d'expertise.\n\nPour Antoinette Guhl, l'affaire pose enfin la question de la vulnérabilité des eaux souterraines. Elle cite comme menaces la pollution, les prélèvements excessifs et le changement climatique, et refuse que l'on y réponde en abaissant les exigences de la réglementation."
+    }
+  ],
+  "slug": "article-3255f88b6ec128535f4ca39b",
+  "sources": [
+    {
+      "edition": "web-fc694708ad2bddb6 · 2026-12-29 · 107d6253d78e00b79acbb919da9e0ba73180ce91f021b6d1c33286a707e51f0c",
+      "id": "source-c187dafad25bccbdc4f9f0a7",
+      "locator": "https://sante.gouv.fr/eaux-conditionnees",
+      "policy": {
+        "attribution": "Eaux conditionnées | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-fc694708ad2bddb6 · 2026-12-29 · 107d6253d78e00b79acbb919da9e0ba73180ce91f021b6d1c33286a707e51f0c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Eaux conditionnées | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-fc694708ad2bddb6 · 2026-12-29 · 107d6253d78e00b79acbb919da9e0ba73180ce91f021b6d1c33286a707e51f0c",
+      "url": ""
+    },
+    {
+      "edition": "web-10148d00aba6ea1f · 2026-12-29 · 7981681fc177aa85bb5941e719e3ed9e8e5f3bc5264bfed4887946826603c10d",
+      "id": "source-d2dc28e5af71b8cfd41765e3",
+      "locator": "https://www.french-business-law.com/french-legislation-art/article-r1321-84-of-the-french-public-health-code",
+      "policy": {
+        "attribution": "Article R1321-84 of the French Public Health Code | French Legislation · web-10148d00aba6ea1f · 2026-12-29 · 7981681fc177aa85bb5941e719e3ed9e8e5f3bc5264bfed4887946826603c10d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Article R1321-84 of the French Public Health Code | French Legislation · web-10148d00aba6ea1f · 2026-12-29 · 7981681fc177aa85bb5941e719e3ed9e8e5f3bc5264bfed4887946826603c10d",
+      "url": ""
+    },
+    {
+      "edition": "web-1d89d96703a8a292 · 2026-12-29 · 5552add175c88ab0ddc8191e2b2c565b080f273f4fd97031c57a106ca19e7584",
+      "id": "source-9e1b58c2be8e05f475c05e70",
+      "locator": "https://www.echodumardi.com/economie/sainte-cecile-les-vignes-cristaline-est-toujours-leau-preferee-des-francais/",
+      "policy": {
+        "attribution": "Sainte-Cécile-les-Vignes : Cristaline est toujours l'eau préférée des Français - Economie · web-1d89d96703a8a292 · 2026-12-29 · 5552add175c88ab0ddc8191e2b2c565b080f273f4fd97031c57a106ca19e7584",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sainte-Cécile-les-Vignes : Cristaline est toujours l'eau préférée des Français - Economie · web-1d89d96703a8a292 · 2026-12-29 · 5552add175c88ab0ddc8191e2b2c565b080f273f4fd97031c57a106ca19e7584",
+      "url": ""
+    },
+    {
+      "edition": "web-3b9ae9d923053a63 · 2026-12-29 · ffd3cd47f3551cfd300c0f838d033b35a08cac9f1a5fee37e71d2035bac8da41",
+      "id": "source-89b2452c9debcbf86558aec5",
+      "locator": "https://aida.ineris.fr/reglementation/arrete-140307-relatif-criteres-qualite-eaux-conditionnees-traitements-mentions",
+      "policy": {
+        "attribution": "Arrêté du 14/03/07 relatif aux critères de qualité des eaux conditionnées, aux traitements et mentions d'étiquetage particuliers des eaux minérales naturelles et de source conditionnées ainsi que de l'eau minérale naturelle distribuée en bu · web-3b9ae9d923053a63 · 2026-12-29 · ffd3cd47f3551cfd300c0f838d033b35a08cac9f1a5fee37e71d2035bac8da41",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Arrêté du 14/03/07 relatif aux critères de qualité des eaux conditionnées, aux traitements et mentions d'étiquetage particuliers des eaux minérales naturelles et de source conditionnées ainsi que de l'eau minérale naturelle distribuée en bu · web-3b9ae9d923053a63 · 2026-12-29 · ffd3cd47f3551cfd300c0f838d033b35a08cac9f1a5fee37e71d2035bac8da41",
+      "url": ""
+    },
+    {
+      "edition": "web-0908928167c0b8aa · 2026-12-29 · bf908b851d1a3b917c886cc7a99faf68421c65f1ca3f922d53bd87b4811d733b",
+      "id": "source-67019d002a3fb247429d659e",
+      "locator": "https://www.senat.fr/salle-de-presse/communiques-de-presse/presse/16-10-2024/traitements-des-eaux-minerales-et-de-source-letat-entre-deux-eaux.html",
+      "policy": {
+        "attribution": "Traitements des eaux minérales et de source : l’État entre deux eaux | Sénat · web-0908928167c0b8aa · 2026-12-29 · bf908b851d1a3b917c886cc7a99faf68421c65f1ca3f922d53bd87b4811d733b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Traitements des eaux minérales et de source : l’État entre deux eaux | Sénat · web-0908928167c0b8aa · 2026-12-29 · bf908b851d1a3b917c886cc7a99faf68421c65f1ca3f922d53bd87b4811d733b",
+      "url": ""
+    },
+    {
+      "edition": "web-498fb0d1bb02b978 · 2026-12-29 · 14fd18b695780f9e650d699d115872fe4e869ff06d83f357be20c70deb6761ea",
+      "id": "source-a92912cf758ab6f206c1d1b4",
+      "locator": "https://www.senat.fr/rap/r24-628-1/r24-628-146.html",
+      "policy": {
+        "attribution": "Eaux minérales naturelles : préserver la pureté - Rapport - Sénat · web-498fb0d1bb02b978 · 2026-12-29 · 14fd18b695780f9e650d699d115872fe4e869ff06d83f357be20c70deb6761ea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Eaux minérales naturelles : préserver la pureté - Rapport - Sénat · web-498fb0d1bb02b978 · 2026-12-29 · 14fd18b695780f9e650d699d115872fe4e869ff06d83f357be20c70deb6761ea",
+      "url": ""
+    },
+    {
+      "edition": "web-9622f8c9e9917ed3 · 2026-12-29 · 04adfdcbcc0e9c7e0562081f9e509a171380374aac1d4812b7e1216161d835df",
+      "id": "source-5cc3b3c669a611bb77b794da",
+      "locator": "https://www.senat.fr/travaux-parlementaires/structures-temporaires/commissions-denquete/commission-denquete-sur-les-pratiques-des-industriels-de-leau-en-bouteille.html",
+      "policy": {
+        "attribution": "Commission d’enquête sur les pratiques des industriels de l'eau en bouteille et les responsabilités des pouvoirs publics dans les défaillances du contrôle de leurs activités et la gestion des risques économiques, patrimoniaux, fiscaux, écol · web-9622f8c9e9917ed3 · 2026-12-29 · 04adfdcbcc0e9c7e0562081f9e509a171380374aac1d4812b7e1216161d835df",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Commission d’enquête sur les pratiques des industriels de l'eau en bouteille et les responsabilités des pouvoirs publics dans les défaillances du contrôle de leurs activités et la gestion des risques économiques, patrimoniaux, fiscaux, écol · web-9622f8c9e9917ed3 · 2026-12-29 · 04adfdcbcc0e9c7e0562081f9e509a171380374aac1d4812b7e1216161d835df",
+      "url": ""
+    }
+  ],
+  "title": "Eau de source",
+  "type": "Article"
+}

@@ -1,0 +1,54 @@
+{
+  "texts": {
+    "d3ef666e84c207f8d6f7893f683d34b926d68b07bbb348e9c9254fdb45775c02": [
+      [
+        870,
+        877,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "bc8007fb98f15b56b49dfc2af5339c1443d27bd6d1f6cfafdd111e5385abf2b7": [
+      [
+        290,
+        302,
+        "article-2d5d62d55d08bfad5e5325b2"
+      ]
+    ]
+  },
+  "refused": {
+    "d3ef666e84c207f8d6f7893f683d34b926d68b07bbb348e9c9254fdb45775c02": [
+      [
+        14,
+        29,
+        "article-561a3d79c36b1ea734a2969f"
+      ],
+      [
+        30,
+        39,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "bc8007fb98f15b56b49dfc2af5339c1443d27bd6d1f6cfafdd111e5385abf2b7": [
+      [
+        87,
+        96,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "c51c9f9f5e9d6e881582b3bea39ea741f30ebca61d56d8954da86fdff27b0840": [
+      [
+        842,
+        854,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Eau de source",
+    "proper": false,
+    "forms": [
+      "Eau de source",
+      "eaux de source"
+    ]
+  }
+}

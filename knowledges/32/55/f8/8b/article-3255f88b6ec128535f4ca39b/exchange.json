@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Catégorie réglementaire d'eau potable d'origine souterraine, microbiologiquement saine et protégée de la pollution, consommée sans traitement chimique et généralement vendue en bouteille.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/eau-potable",
+  "alias": "eau-de-source",
+  "filename": "article-3255f88b6ec128535f4ca39b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "22c981f7aab48f67f4b3dd21d3172e1bddc7efa04ff7cc865850b8be942e4b3d",
+    "layout.json": "c7f233328fcd9f05da38a281ba4f7a5eb9f0b2860953d9ad39ede42fdb9e013f",
+    "links.json": "aeccda5ed929884d9aab1fd4599ec6aa349041f6c379dde55901a3fc38d7a647",
+    "record.json": "fca50ede60c143b7bc946446059e8e2101f6fbc8da4d228fd27189d106c82871"
+  }
+}
