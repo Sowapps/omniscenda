@@ -1,5 +1,7 @@
 # Reading and retrieval
 
+In v1.6.0-r2 a [reviewed subject](links.md#pending-subjects-in-v160-r2) has a public address under the reading language and `/sujet/`. The edition supplies the visible incoming references. A source view links back to passages that cite it. For a recognized PubMed Central XML deposit, the page distinguishes a readable copy from the consulted file. The journal and DOI, document locator and discovery channel depend on an exact [receipt match](../../../app/tests/knowledge-trails.py). A read locator identifies a consulted passage. It does not by itself establish the support for every claim. Unknown discovery remains explicit.
+
 Start with [the wiki](wiki.md) and [reading operations](../../../app/manual/reader.md). Resolve a title, alias, homonym or exact ID in one authorized snapshot. Keep that snapshot through article, citation, traversal and comparison requests where the interface accepts it. Inspect the effective language and fallback for each field. Restrict results, snippets, counts, links and historical revisions according to current access. Avoid treating an empty search as evidence that a private item exists.
 
 For automation use [agent reads](../../../app/manual/agent-reads.md) and the enabled registry. Check source and publication restrictions before reusing a result. The optics routes in the historical appendix have a distinct snapshot and export scope. Verify reader, wiki, comparison, paths, agent reads and history cases against the relevant service.

@@ -264,7 +264,7 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     names = names_of(dossiers, visible_only=True) if plan["topics"] else {}
     rows = scope.proposals(record, plan, names, dossiers)
     path = folder / "outline-review.json"
-    stamp = digest([scope.READER, record, rows])
+    stamp = digest([scope.READER, "final-passages-v2", record, rows])
     old = json.loads(path.read_bytes()) if path.exists() else {}
     if old.get("stamp") == stamp and "pending" not in old:
         return old["tokens"]
@@ -274,8 +274,9 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     usage = {}
     row = dict(stamp=stamp, subject=record["id"], revision=record["revision"], edition=digest(record))
     try:
-        row["findings"] = scope.review(record, rows, invoke, usage, min(seconds, 120))
-        if seconds <= 0 and rows:
+        row["additions"] = []
+        row["findings"] = scope.review(record, rows, invoke, usage, min(seconds, 120), additions=row["additions"])
+        if seconds <= 0 and (rows or scope.passages(record)):
             row["pending"] = "allowance"
     except RuntimeError as error:
         row["pending"] = type(error).__name__
@@ -341,9 +342,21 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     free = int(deadline - time.time()) if deadline else 0
     left = (remaining or 0) - subject_tokens - image_tokens - layout["tokens"]
     read_outline(folder, entry["article"], catalogue, invoke, free, say, left)
+    from knowledge_trails import trails
+    from knowledge_destinations import identity, label
+    navigation = {}
+    trace = trails(study, entry["article"]["sources"])
+    if trace:
+        navigation["trails"] = trace
+    # Only an exact reviewed sense can claim a pending subject. A title alone never binds.
+    if not base and label(meaning):
+        sid = identity(meaning)
+        if any(sid in d.meta.get("navigation", {}).get("references", {}) for d in known.values()):
+            navigation["binding"] = sid
     dossier = pack(key, entry, group=group, alias=alias, filename=base.meta["filename"] if base else key + ".json",
                    origin=exchange.origin, assets=assets, layout=layout["layout"] and layout["layout"].encode(),
-                   extra=({"clinical": clinical} if clinical is not None else {}) | ({"meaning": meaning} if meaning else {}),
+                   extra=({"clinical": clinical} if clinical is not None else {}) | ({"meaning": meaning} if meaning else {})
+                   | ({"navigation": navigation} if navigation else {}),
                    # Its other names are known from its first instant, so that the next writing is compared with them.
                    links=dict(names=dict(title=entry["article"]["title"], forms=list(forms))) if forms and base is None else None)
     if base is not None:
