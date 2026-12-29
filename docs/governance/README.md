@@ -2,13 +2,37 @@
 
 Before handing over, reconcile the [continuity index](../../notes/README.md), original mandate, decisions, open work, client readiness and outstanding effects. At each delivery check whether these changed. Update affected records in the same branch. Publish a dated checkpoint before a transfer. Never turn a snapshot into authority. On interruption the existing holder remains responsible until a durable transfer or explicit operator recovery.
 
-Use the [application acquisition scenarios](acquisition.md) for all changes affecting research, editorial decisions and delivery.
+Read the [standing supervision rules](supervision.md) for recording, communication, delivery and operating limits. Use the [application acquisition scenarios](acquisition.md) for all changes affecting research, editorial decisions and delivery.
 
 ## Before a change
 
 The operator sets the outcome, approves the plan and reserves changes of direction. The supervisor owns design, sequencing, resources and follow-through. A developer implements a bounded brief. A reviewer challenges the result independently. A recorded delivery, an approval and a merge are different events.
 
 Finish the analysis before asking for a decision. State the problem, users, facts, affected components, intended result, exclusions, evidence and estimate. For a development plan show its contribution against an explicit baseline. Target at least five percentage points on a defined measure. Do not recast a checklist as overall maturity. Separate source completion from hosting and acquisition volume.
+
+## Workstreams and plans
+
+A workstream (*chantier*) groups work that serves one observable outcome. Keep it open until the stated closure criteria are verified. If two outcomes can be accepted or abandoned independently, track them separately.
+
+- A plan defines the scope, cost, exclusions and acceptance checks the operator is asked to approve. A workstream may span several plans. Only an explicit GO for the current plan authorizes its scope.
+- A lot is a separately verifiable part of a plan. Give it an owner, a result and a case that would disprove that result.
+- A task is one concrete action within a lot. Mark it done with evidence. Completing a task, a lot or even a plan does not close an unmet workstream.
+
+Keep a short active index and one maintained file per workstream. Link the file from the index. Use the same file across plans, pauses and changes of supervisor. Link to the source of each decision and its evidence instead of copying rules, plans or logs into the index.
+
+Each file answers these questions:
+
+1. What outcome is wanted, and what observable facts will close the workstream?
+2. Which plan and revision, if any, are authorized? What remains outside scope?
+3. What is left, grouped by lot, who owns it and what is the next permitted action?
+4. Which decisions, dependencies or active operations require attention before resuming?
+5. What was verified, on which revision or instance, with what evidence and limits?
+
+Update the file when scope changes, a task finishes, a decision arrives or work pauses. Move verified results out of the remaining list. On recovery start from the index, verify the mandate and check what may have changed since the last observation. Do not replay an operation with an uncertain outcome. Resolve discrepancies against the original evidence before proceeding. When the closure criteria pass, retain the result and its evidence in completed work and remove the active entry. Reopen the same file if the outcome regresses.
+
+Keep the procedure, non-confidential decisions and the information needed to reconstruct the next safe action in Git. Follow the [continuity index](../../notes/README.md) for private records. If approval cannot be established, the next safe action is read-only reconciliation.
+
+For example, in a Git cleanup workstream, listing branches is a task. Verifying which branches contain unique work is a lot. An approved inventory plan can finish while cleanup stays open. Deleting a branch requires approved scope covering deletion, preservation of unique changes and a fresh check of the branch tip.
 
 ## Sizing a plan
 
@@ -62,7 +86,7 @@ The operator chose the convention of SoHub on 28 December 2026: `vMAJOR.MINOR.PA
 
 - An incompatibility raises the major number, a feature the minor one, a correction the patch one.
 - Each candidate delivery, such as one to the site of the forge, raises `rN` and nothing else. The number before it stays the same until a stable version ends it.
-- The stable version drops the suffix. Only the operator decides it, and what goes to production.
+- Ordinary integration on the FORGE creates no version or tag. The stable version drops the suffix. Only the operator decides it, and what goes to production.
 - One version is common to all the components. The last change of each one is followed internally.
 - Knowledges travel without the code and never change a version. A number already used is never given again.
 

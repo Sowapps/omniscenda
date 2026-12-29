@@ -8,15 +8,21 @@ The operator approves scope and authorizes every transfer. Naming a client in th
 the project at a time. Quota loss, a missing session or access to a checkout
 never promotes a successor.
 
-1. Publish a clean checkpoint covering decisions, assignments, paused campaigns,
+1. First follow the [read-only preflight](#read-only-preflight). Publish a clean checkpoint covering decisions, assignments, paused campaigns,
    knowledge versions, editorial reviews, incidents and next actions.
 2. Have the incoming supervisor explain that state without conversation history.
-   Check its private records, quota and notification routing.
+   Check its private records, quota and [operator route](../docs/governance/supervision.md#communication).
 3. Record one durable transition. On failure, the previous holder remains. If
    ownership is unclear, dispatch nothing until the operator settles it.
 
 Keep client conversations separate and never replay a transcript. A transfer
 changes no permission, editorial responsibility, application provider or budget.
+
+## Read-only preflight
+
+From outside the supervising conversation, `bash scripts/dev/adp.sh --status` identifies the designated holder without opening a client. From within that conversation verify the current binding with `bash scripts/dev/adp.sh --check-holder`. If it fails, do not act. A status line alone never grants authority. Inspect the active register and original approval, expiry, replacement, cancellation, holder, version and revision. If a GO predates a replacement or stop, reject it even on the same revision. If current authority is unknown, stop at inventory. The transfer command alone cannot detect an expired or superseded mandate. Never run `--open` as a diagnostic.
+
+Ordinary launcher startup may resume the acquisition service when `app/var/forge-os/instance` exists without the adjacent `stopped` marker and no worker holds its lock. Check file presence, the existing service and private campaign evidence read-only. Missing markers grant no authority. Do not start a client, call resume or change a marker for this check. See [outstanding guards](backlog.md).
 
 ## Editorial independence
 
