@@ -111,11 +111,30 @@ class Granularity(unittest.TestCase):
 
     def test_insufficient_budget_never_dispatches_and_can_resume(self):
         with self.assertRaisesRegex(Stop, "token limit"):
+            writer.acquire("Titre neuf", None, self.folder, invoke=self.fail, tokens=1)
+        with self.assertRaisesRegex(Stop, "token limit"):
             writer.outline(self.folder, self.subject, None, self.fail, 120, 1)
         self.prepare(topic("Piston"))
         self.assertEqual(self.read(self.fail, tokens=1)["pending"], "allowance")
         self.assertNotIn("pending", self.read())
         self.assertEqual(self.events.count("review"), 1)
+
+    def test_failed_outline_retains_charged_and_unmeasured_costs(self):
+        from v1_editorial import UNMEASURED
+
+        def cut(*args, usage, **kw):
+            usage.update(requests=1)
+            if not (self.folder / "outline.json").exists():
+                usage.update(total_tokens=43)
+            raise RuntimeError("interrupted")
+
+        for _ in range(2):
+            with self.assertRaisesRegex(Stop, "interrupted"):
+                writer.outline(self.folder, self.subject, None, cut, 60, writer.TOKENS)
+        row = json.loads((self.folder / "outline.json").read_bytes())
+        self.assertEqual((row["tokens"], row["counted"]), (43, 43 + UNMEASURED))
+        with self.assertRaisesRegex(Stop, "token limit"):
+            writer.outline(self.folder, self.subject, None, self.fail, 60, 2 * UNMEASURED)
 
     def test_conflicting_boundaries_homonyms_and_unknowns_stay_open(self):
         self.known.update(a=dossier(self.other), b=dossier(edition("Piston (instrument)", "Une autre acception.")))

@@ -962,8 +962,8 @@ def _codex_turn(prompt, schema_bytes, model, effort, timeout, *, usage, telemetr
                 searches.extend(turn.searches.values())
                 if usage is not None:
                     usage.update(turn.usage, requests=1)
-        if not web and usage is not None:
-            usage.update(turn.usage, requests=1)
+            if not web and usage is not None and turn.turn_id is not None:
+                usage.update(turn.usage, requests=1)
         server.request("thread/unsubscribe", {"threadId": thread_id})
     if web and not any(event["status"] == "completed" and event["action"] == "search"
                        for event in turn.searches.values()):

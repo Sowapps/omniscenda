@@ -346,6 +346,18 @@ class QuotaMeasurement(unittest.TestCase):
 
 
 class LiveSearch(unittest.TestCase):
+    def test_non_web_interruption_keeps_the_confirmed_usage(self):
+        service, usage = Service(), {}
+        actual = provider._Turn.run
+
+        def cut(*args, **kw):
+            actual(*args, **kw)
+            raise RuntimeError("interruption after dispatch")
+
+        with offline_service(service), patch.object(provider._Turn, "run", cut), self.assertRaises(RuntimeError):
+            self.invoke(usage=usage)
+        self.assertEqual(usage, dict(requests=1, total_tokens=12))
+
     schema = {"type": "object", "properties": {"claim": {"type": "string"}},
               "required": ["claim"], "additionalProperties": False}
     search = {"type": "webSearch", "id": "private-search-id", "query": "IANA registry",

@@ -221,25 +221,35 @@ def illustrated(folder, former, entry, invoke, deadline):
     return place_image(assets, placement, article, digest, row["caption"]), row["tokens"]
 
 
+def discovery_cost(old, usage):
+    """Keep actual tokens distinct from a reservation after an unmeasured dispatch."""
+    from v1_editorial import volume
+    actual = usage.get("total_tokens") or 0
+    debit = volume(dict(usage=usage)) if usage.get("requests") else actual
+    return dict(tokens=old.get("tokens", 0) + actual, counted=old.get("counted", old.get("tokens", 0)) + debit)
+
+
 def outline(folder, article, base, invoke, seconds, tokens):
     """Keep the plan with this study, including across a failure before the first draft."""
     path = folder / "outline.json"
     subject = {k: article[k] for k in ("title", "meaning", "revision") if k in article}
     if base:
         subject["existing"] = subjects.shown(base.entry["article"])
-    if path.exists():
-        row = json.loads(path.read_bytes())
-        need(row["subject"] == digest(subject), "the outline belongs to another subject or edition")
-        return row
+    old = json.loads(path.read_bytes()) if path.exists() else {}
+    if old:
+        need(old["subject"] == digest(subject), "the outline belongs to another subject or edition")
+        if "plan" in old:
+            return old
     from v1_editorial import EXPECTED, UNMEASURED
     need(seconds >= 60, "time limit reached before discovery")
-    need(tokens >= EXPECTED + UNMEASURED, "token limit reached before discovery and first draft")
+    need(tokens - old.get("counted", 0) >= EXPECTED + UNMEASURED, "token limit reached before discovery and first draft")
     usage = {}
     try:
         plan = scope.plan(subject, invoke, usage, min(seconds, 120))
     except RuntimeError as error:
+        private(path, dict(subject=digest(subject), pending=type(error).__name__, **discovery_cost(old, usage)))
         raise Stop(f"discovery before writing was interrupted: {error}") from None
-    row = dict(subject=digest(subject), plan=plan, tokens=usage.get("total_tokens") or 0)
+    row = dict(subject=digest(subject), plan=plan, **discovery_cost(old, usage))
     private(path, row)
     return row
 
@@ -259,7 +269,7 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     if old.get("stamp") == stamp and "pending" not in old:
         return old["tokens"]
     from v1_editorial import EXPECTED
-    if seconds < 60 or tokens - old.get("tokens", 0) < EXPECTED:
+    if seconds < 60 or tokens - old.get("counted", old.get("tokens", 0)) < EXPECTED:
         seconds = 0
     usage = {}
     row = dict(stamp=stamp, subject=record["id"], revision=record["revision"], edition=digest(record))
@@ -272,7 +282,7 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
         row["findings"] = scope.review(record, rows, invoke, usage, 0)
     if "pending" in row:
         say("scope review pending: " + row["pending"])
-    row["tokens"] = old.get("tokens", 0) + (usage.get("total_tokens") or 0)
+    row.update(discovery_cost(old, usage))
     private(path, row)
     return row["tokens"]
 
@@ -358,6 +368,8 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
         from model_adapter import invoke
     title = " ".join(title.split())
     need(0 < len(title) <= 200 and title.isprintable(), "give a title of 200 characters at most")
+    from v1_editorial import EXPECTED
+    need(tokens >= EXPECTED, "token limit reached before title selection")
     source = exchange.current()
     catalogue = Catalogue(source, exchange.origin)
     identity = "title-" + hashlib.sha256(plain(title).encode()).hexdigest()[:24]
@@ -365,6 +377,15 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
         if request is None:
             record = completion(published(catalogue), title, need)
             request = f'{record["id"]}-r{record["revision"]}'
+            previous = f'{record["id"]}-r{record["revision"] - 1}'
+            prior = Path(place) / "studies" / ("complete-" + identifier(previous))
+            receipt = prior / "outline-review.json"
+            if receipt.exists() and (prior / "state.json").exists():
+                review = json.loads(receipt.read_bytes())
+                delivered = json.loads((prior / "state.json").read_bytes()).get("delivered")
+                if ("pending" in review and delivered and delivered["article"] == record["id"]
+                        and delivered["revision"] == record["revision"]):
+                    request = previous
         identity = "complete-" + identifier(request)
     folder = Path(place) / "studies" / identity
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -457,12 +478,13 @@ def choose(catalogue, release, title, folder, invoke, precision=None):
 
 def write_title(article, exchange, folder, place, started, minutes, tokens, invoke, say, run, base, placement_tokens):
     study_run = run(article, started, folder, place, lambda text, **_: say(text))
-    cost = 0
+    cost = counted = 0
     if (folder / "outline.json").exists() or not (study_run.state.get("homes") or study_run.state.get("delivered")):
         planned = outline(folder, article, base, invoke, int(started + minutes * 60 - DELIVERY - time.time()), tokens - placement_tokens)
         article["outline"], cost = planned["plan"], planned["tokens"]
+        counted = planned.get("counted", cost)
     if not study_run.state.get("delivered"):
-        allowance = tokens - cost - placement_tokens
+        allowance = tokens - counted - placement_tokens
         need(allowance > 0, "token limit reached")
         home, study = study_run.edit(minutes, allowance)
         spent = study_run.usage()
@@ -483,7 +505,7 @@ def write_title(article, exchange, folder, place, started, minutes, tokens, invo
             live = catalogue.dossiers(only=key).get(key)
             if live and not live.withdrawn and digest(live.entry["article"]) == prior["edition"]:
                 spent = study_run.usage()
-                left = tokens - placement_tokens - cost - study_run.state["layoutTokens"] - spent.get("counted", spent["tokens"])
+                left = tokens - placement_tokens - counted - study_run.state["layoutTokens"] - spent.get("counted", spent["tokens"])
                 read_outline(folder, live.entry["article"], catalogue, invoke, int(started + minutes * 60 - time.time()), say, left)
     used = study_run.usage()["tokens"] + placement_tokens + cost + study_run.state.get("layoutTokens", 0)
     if (folder / "outline-review.json").exists():
