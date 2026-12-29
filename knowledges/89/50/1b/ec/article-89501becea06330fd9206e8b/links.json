@@ -34,7 +34,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "98d06bf5613e515611cfc5b10681fcc2480495bc9a62e1e3905744b034c1f42c": [
+      [
+        943,
+        949,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Germination",
     "proper": false,
