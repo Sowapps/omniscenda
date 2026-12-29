@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-Le Soleil est l’étoile autour de laquelle gravitent les planètes du Système solaire. Il tire son énergie de la fusion nucléaire dans son cœur, où la température atteint environ 15 millions de degrés Celsius. L’hydrogène et l’hélium sont de loin les éléments les plus abondants du Soleil. La photosphère, surface apparente du Soleil, émet l’essentiel de sa lumière visible. Bien au-delà de cette surface, son atmosphère se prolonge dans l’espace sous la forme du vent solaire. Située à environ 150 millions de kilomètres de la Terre, cette étoile de la catégorie des naines jaunes rassemble 99,8 % de la masse du Système solaire. Sans l’énergie qu’elle émet, la vie telle que nous la connaissons ne pourrait pas exister sur notre planète. 〔1, 2, 7, 8, 17〕
+Le Soleil est l’[étoile](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md) autour de laquelle gravitent les planètes du Système solaire. Il tire son énergie de la fusion nucléaire dans son cœur, où la température atteint environ 15 millions de degrés Celsius. L’hydrogène et l’hélium sont de loin les éléments les plus abondants du Soleil. La photosphère, surface apparente du Soleil, émet l’essentiel de sa lumière visible. Bien au-delà de cette surface, son atmosphère se prolonge dans l’espace sous la forme du vent solaire. Située à environ 150 millions de kilomètres de la Terre, cette étoile de la catégorie des naines jaunes rassemble 99,8 % de la masse du Système solaire. Sans l’énergie qu’elle émet, la vie telle que nous la connaissons ne pourrait pas exister sur notre planète. 〔1, 2, 7, 8, 17〕
 
 ## Dimensions
 
@@ -10,7 +10,7 @@ Le rayon moyen volumétrique du Soleil, celui d’une [sphère](../../../../../2
 
 ## Rotation selon la latitude
 
-Le plasma solaire tourne à des vitesses différentes selon la latitude. Un tour prend environ 25 jours terrestres à l’équateur et environ 36 jours près des pôles. 〔1, 2〕
+Le plasma solaire tourne à des [vitesses](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) différentes selon la latitude. Un tour prend environ 25 jours terrestres à l’équateur et environ 36 jours près des pôles. 〔1, 2〕
 
 ## Du cœur à la convection
 

@@ -10,7 +10,7 @@ Le tracé remonte le canyon de Pine Creek puis traverse la falaise. La construct
 
 ## Longueur de la galerie
 
-Le relevé des équipements indique 5 613 pieds pour le tunnel. La conversion donne environ 1 711 mètres. La mention de 1,1 mile dans le guide du parc est un arrondi plus large. 〔1, 2〕
+Le relevé des équipements indique 5 613 pieds pour le tunnel. La conversion donne environ 1 711 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md). La mention de 1,1 mile dans le guide du parc est un arrondi plus large. 〔1, 2〕
 
 ## Une boucle entre les grands parcs
 

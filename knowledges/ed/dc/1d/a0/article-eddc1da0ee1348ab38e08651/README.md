@@ -10,7 +10,7 @@ Dans le modèle idéal, deux brins verticaux et parallèles se partagent le poid
 
 ## Longueur de corde à tirer
 
-Pour lever la charge d’un mètre, il faut tirer deux mètres de corde. Le travail fourni reste égal au travail de levage. 〔1〕
+Pour lever la charge d’un [mètre](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md), il faut tirer deux mètres de corde. Le travail fourni reste égal au travail de levage. 〔1〕
 
 ## Les éléments d’une poulie
 

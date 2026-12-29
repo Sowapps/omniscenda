@@ -10,7 +10,7 @@ L’étude de 2024 sur la mortalité liée à la chaleur à Francfort-sur-le-Mai
 
 ## Formation et amplification
 
-Aux latitudes moyennes, un anticyclone, c’est-à-dire une zone de haute pression, favorise la chaleur : l’air descendant se comprime et se réchauffe, les nuages se font plus rares et le soleil chauffe davantage la surface. La circulation peut aussi amener de l’air plus chaud. Lorsque l’anticyclone reste en place, on parle de blocage. La chaleur peut s’amplifier : elle assèche les sols, qui rafraîchissent alors moins l’air par évaporation. Dans leur étude de 2023, « An upper bound for extreme temperatures over midlatitude land », les auteurs concluent que les sols déjà secs ont fortement amplifié le pic de la canicule russe de 2010. En revanche, l’humidité préalable des sols a joué un rôle mineur dans le pic de 2021 dans le nord-ouest de l’Amérique du Nord. 〔3〕
+Aux latitudes moyennes, un anticyclone, c’est-à-dire une zone de haute pression, favorise la chaleur : l’air descendant se comprime et se réchauffe, les nuages se font plus rares et le soleil chauffe davantage la surface. La circulation peut aussi amener de l’air plus chaud. Lorsque l’anticyclone reste en place, on parle de blocage. La chaleur peut s’amplifier : elle assèche les sols, qui rafraîchissent alors moins l’air par [évaporation](../../../../../94/53/d6/c3/article-9453d6c306f215d5588329a8/README.md). Dans leur étude de 2023, « An upper bound for extreme temperatures over midlatitude land », les auteurs concluent que les sols déjà secs ont fortement amplifié le pic de la canicule russe de 2010. En revanche, l’humidité préalable des sols a joué un rôle mineur dans le pic de 2021 dans le nord-ouest de l’Amérique du Nord. 〔3〕
 
 ## Effets sur la santé
 

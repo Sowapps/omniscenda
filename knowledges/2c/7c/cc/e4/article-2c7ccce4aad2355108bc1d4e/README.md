@@ -6,7 +6,7 @@ Véronèse peint Les Noces de Cana en 1562–1563 pour le réfectoire des béné
 
 ## Format du tableau
 
-La toile mesure 6,77 mètres de haut sur 9,94 mètres de large. Ce format horizontal donne une ampleur monumentale à la scène de noces annoncée par le titre. 〔1〕
+La toile mesure 6,77 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md) de haut sur 9,94 mètres de large. Ce format horizontal donne une ampleur monumentale à la scène de noces annoncée par le titre. 〔1〕
 
 ## De Venise au Louvre
 
@@ -22,7 +22,7 @@ Un réfectoire est la salle où les moines prennent leurs repas. Aleteia juge é
 
 ## Pourquoi la toile est restée en France
 
-La saisie a rencontré une opposition à Venise. L’autrice Cynthia Saltzman la raconte dans un livre de 2021, dont Todd Porterfield a publié un compte rendu en 2023. D’après ce compte rendu, Venise vaincue devait céder vingt œuvres à la France. Le chimiste Claude Berthollet, envoyé sur place, dresse une liste de seize peintures où figurent Les Noces de Cana. Pietro Edwards, restaurateur et inspecteur des collections publiques vénitiennes, demande que quatre œuvres, dont celle-ci, restent en place à cause de leur fragilité. Sa demande est rejetée. À la chute de l’Empire, en 1815, la plupart des peintures confisquées retournent en Italie. Le Louvre explique que l’on craignait d’endommager cette grande toile pendant le voyage. Elle est donc gardée en échange d’un tableau de Charles Le Brun, Le Repas chez Simon. L’argument de la fragilité, invoqué en vain pour la laisser à Venise, a ainsi servi à la garder à Paris. La toile a pourtant encore été déplacée : le musée indique qu’il a fallu la transporter en 1870 et en 1939, en temps de guerre. La question du retour a aussi été reposée. Selon Factum Arte, Vittorio Cini l’a demandé à André Malraux, alors ministre de la Culture, et s’est entendu répondre qu’il était politiquement impossible. 〔7, 4, 9〕
+La saisie a rencontré une opposition à Venise. L’autrice Cynthia Saltzman la raconte dans un livre de 2021, dont Todd Porterfield a publié un compte rendu en 2023. D’après ce compte rendu, Venise vaincue devait céder vingt œuvres à la France. Le chimiste Claude Berthollet, envoyé sur place, dresse une liste de seize peintures où figurent Les Noces de Cana. Pietro Edwards, restaurateur et inspecteur des collections publiques vénitiennes, demande que quatre œuvres, dont celle-ci, restent en place à cause de leur fragilité. Sa demande est rejetée. À la chute de l’Empire, en 1815, la plupart des peintures confisquées retournent en Italie. Le Louvre explique que l’on craignait d’endommager cette grande toile pendant le voyage. Elle est donc gardée en échange d’un tableau de Charles Le Brun, Le Repas chez Simon. L’argument de la fragilité, invoqué en vain pour la laisser à Venise, a ainsi servi à la garder à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md). La toile a pourtant encore été déplacée : le musée indique qu’il a fallu la transporter en 1870 et en 1939, en temps de guerre. La question du retour a aussi été reposée. Selon Factum Arte, Vittorio Cini l’a demandé à André Malraux, alors ministre de la Culture, et s’est entendu répondre qu’il était politiquement impossible. 〔7, 4, 9〕
 
 ## Une surface marquée par les interventions
 

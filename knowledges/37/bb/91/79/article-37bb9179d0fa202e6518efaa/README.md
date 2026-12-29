@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Bâtiments et tours](../../../../../navigation/architecture/batiments-et-tours.md)
 
-La tour Eiffel a été inaugurée à Paris en 1889, quelques semaines avant l’Exposition universelle. Son sommet accueille des antennes de diffusion dont l’installation a modifié la hauteur de l’ouvrage au fil du temps. Selon la Société astronomique de France, le contrat initial prévoyait la destruction de la tour au bout de 20 ans ; elle a pourtant été conservée et a servi aux débuts de la radio. Propriété de la Ville de Paris, elle est protégée au titre des monuments historiques depuis 1964. 〔1, 2, 4, 5, 6〕
+La tour Eiffel a été inaugurée à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md) en 1889, quelques semaines avant l’Exposition universelle. Son sommet accueille des antennes de diffusion dont l’installation a modifié la hauteur de l’ouvrage au fil du temps. Selon la Société astronomique de France, le contrat initial prévoyait la destruction de la tour au bout de 20 ans ; elle a pourtant été conservée et a servi aux débuts de la radio. Propriété de la Ville de Paris, elle est protégée au titre des monuments historiques depuis 1964. 〔1, 2, 4, 5, 6〕
 
 ## La tour de l’Exposition universelle
 
@@ -18,7 +18,7 @@ Pour le concours, le projet réunit l’entrepreneur Gustave Eiffel, les ingéni
 
 ## Fondations et montage
 
-Les travaux de fondation commencent le 26 janvier 1887. Les massifs de béton reposent sur du gravier compact. À Levallois-Perret, le dessin et le calcul des pièces précèdent leur préassemblage en éléments d’environ cinq mètres. Sur le chantier, des boulons maintiennent d’abord les éléments ensemble pendant le montage. Ces boulons provisoires cèdent ensuite la place aux rivets posés à chaud. 〔3〕
+Les travaux de fondation commencent le 26 janvier 1887. Les massifs de béton reposent sur du gravier compact. À Levallois-Perret, le dessin et le calcul des pièces précèdent leur préassemblage en éléments d’environ cinq [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md). Sur le chantier, des boulons maintiennent d’abord les éléments ensemble pendant le montage. Ces boulons provisoires cèdent ensuite la place aux rivets posés à chaud. 〔3〕
 
 ## Du concours à la protestation des artistes
 

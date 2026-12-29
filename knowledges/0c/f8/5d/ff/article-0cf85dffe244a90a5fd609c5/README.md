@@ -6,7 +6,7 @@ La variance corrigée mesure la dispersion d’un échantillon autour de sa moye
 
 ## Calculer la variance
 
-Pour n observations, avec n supérieur à un, on additionne les carrés des écarts à la moyenne et on divise par n moins un. Les carrés empêchent les écarts de signes opposés de se compenser. Pour 2 et 4 mètres, la moyenne est de 3 mètres, les carrés valent chacun 1 mètre carré et la variance corrigée vaut 2 mètres carrés. 〔1〕
+Pour n observations, avec n supérieur à un, on additionne les carrés des écarts à la moyenne et on divise par n moins un. Les carrés empêchent les écarts de signes opposés de se compenser. Pour 2 et 4 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md), la moyenne est de 3 mètres, les carrés valent chacun 1 mètre carré et la variance corrigée vaut 2 mètres carrés. 〔1〕
 
 ## Interpréter la dispersion
 

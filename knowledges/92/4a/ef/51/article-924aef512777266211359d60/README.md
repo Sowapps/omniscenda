@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-La Liberté guidant le peuple est une huile sur toile qu’Eugène Delacroix peint à Paris de septembre à décembre 1830. Son titre complet associe la figure allégorique de la Liberté à une journée précise, le 28 juillet 1830. Delacroix traite la révolution de Juillet comme un sujet de peinture d’histoire : il donne à une insurrection contemporaine la dimension d’une scène monumentale. 〔1, 2〕
+La Liberté guidant le peuple est une huile sur toile qu’Eugène Delacroix peint à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md) de septembre à décembre 1830. Son titre complet associe la figure allégorique de la Liberté à une journée précise, le 28 juillet 1830. Delacroix traite la révolution de Juillet comme un sujet de peinture d’histoire : il donne à une insurrection contemporaine la dimension d’une scène monumentale. 〔1, 2〕
 
 ## Une scène de barricade
 

@@ -6,7 +6,7 @@ Le Ben Nevis est le point culminant de Grande-Bretagne. Son altitude est indiqu�
 
 ## Mesure du sommet
 
-Après la remise en état de la borne, un relevé réalisé avec des instruments plus précis a établi l’altitude du point naturel le plus élevé à 1 344,527 m. La valeur cartographique correspond à cette mesure arrondie au mètre près. 〔1〕
+Après la remise en état de la borne, un relevé réalisé avec des instruments plus précis a établi l’altitude du point naturel le plus élevé à 1 344,527 m. La valeur cartographique correspond à cette mesure arrondie au [mètre](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md) près. 〔1〕
 
 ## Relevé de 1949
 

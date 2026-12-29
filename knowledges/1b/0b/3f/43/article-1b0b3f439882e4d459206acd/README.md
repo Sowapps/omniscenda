@@ -14,7 +14,7 @@ Les écarts entre la trajectoire observée d’[Uranus](../../../../../9a/cc/e3/
 
 ## Un monde lointain qui tourne vite
 
-Neptune se trouve en moyenne à 4 514,953 millions de kilomètres du Soleil, soit environ 30 fois la distance qui en sépare la Terre. À cet éloignement, le Soleil paraît si petit et si faible que la lumière de midi y ressemble, selon l’Agence spatiale européenne, à celle d’un crépuscule sombre sur Terre. Si son année est très longue, sa rotation est rapide : la planète fait un tour sur elle-même, par rapport aux étoiles, en 16,11 heures environ, contre 23,9345 heures pour la Terre. Son axe de rotation est incliné de 28,32 degrés, un peu plus que celui de la Terre, incliné de 23,44 degrés. Le globe est légèrement aplati : son rayon polaire mesure 24 341 km, un peu moins que son rayon équatorial. 〔3, 6〕
+Neptune se trouve en moyenne à 4 514,953 millions de kilomètres du Soleil, soit environ 30 fois la distance qui en sépare la Terre. À cet éloignement, le Soleil paraît si petit et si faible que la lumière de midi y ressemble, selon l’Agence spatiale européenne, à celle d’un crépuscule sombre sur Terre. Si son année est très longue, sa rotation est rapide : la planète fait un tour sur elle-même, par rapport aux [étoiles](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md), en 16,11 heures environ, contre 23,9345 heures pour la Terre. Son axe de rotation est incliné de 28,32 degrés, un peu plus que celui de la Terre, incliné de 23,44 degrés. Le globe est légèrement aplati : son rayon polaire mesure 24 341 km, un peu moins que son rayon équatorial. 〔3, 6〕
 
 ## L’intérieur et le champ magnétique
 

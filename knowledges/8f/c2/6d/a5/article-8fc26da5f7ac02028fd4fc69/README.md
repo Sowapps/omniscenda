@@ -14,7 +14,7 @@ La NASA estime le rayon du noyau métallique à environ 2 074 km, soit près de 
 
 ## Rotation et éclairement
 
-Mercure met 58,6 jours terrestres à tourner sur elle-même par rapport aux étoiles. Elle accomplit trois rotations sur son axe pour deux révolutions autour du Soleil : ce rapport, appelé résonance entre rotation et orbite, ne maintient donc pas toujours la même face tournée vers le Soleil. Le jour solaire, mesuré d’un midi au suivant, dure 4 222,6 heures. Son axe de rotation est très peu incliné. Près des pôles, le fond de certains cratères reste en permanence dans l’ombre ; des dépôts de glace d’eau s’y trouvent malgré la proximité du Soleil. 〔4, 5, 6〕
+Mercure met 58,6 jours terrestres à tourner sur elle-même par rapport aux [étoiles](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md). Elle accomplit trois rotations sur son axe pour deux révolutions autour du Soleil : ce rapport, appelé résonance entre rotation et orbite, ne maintient donc pas toujours la même face tournée vers le Soleil. Le jour solaire, mesuré d’un midi au suivant, dure 4 222,6 heures. Son axe de rotation est très peu incliné. Près des pôles, le fond de certains cratères reste en permanence dans l’ombre ; des dépôts de glace d’eau s’y trouvent malgré la proximité du Soleil. 〔4, 5, 6〕
 
 ## Cratères et plaines volcaniques
 

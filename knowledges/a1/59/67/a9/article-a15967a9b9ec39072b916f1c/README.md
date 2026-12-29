@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Statistiques](../../../../../navigation/mathematiques/statistiques.md)
 
-La moyenne pondérée tient compte de l’importance relative des valeurs. On additionne les produits de chaque valeur par son poids et on divise par la somme des poids, qui sont non négatifs et de somme strictement positive. Selon ce que l’on cherche à résumer, les poids peuvent traduire une durée d’exposition, la contribution d’une observation à l’estimation pour la population visée par une enquête ou la précision d’une estimation. Deux moyennes calculées avec des poids différents peuvent même se classer dans l’ordre inverse de celui que l’on observe dans chaque sous-groupe. Pour des vitesses, la grandeur choisie comme poids, durée ou distance, détermine aussi la formule à employer. 〔1, 2, 3, 4, 5, 6, 7, 8〕
+La moyenne pondérée tient compte de l’importance relative des valeurs. On additionne les produits de chaque valeur par son poids et on divise par la somme des poids, qui sont non négatifs et de somme strictement positive. Selon ce que l’on cherche à résumer, les poids peuvent traduire une durée d’exposition, la contribution d’une observation à l’estimation pour la population visée par une enquête ou la précision d’une estimation. Deux moyennes calculées avec des poids différents peuvent même se classer dans l’ordre inverse de celui que l’on observe dans chaque sous-groupe. Pour des [vitesses](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md), la grandeur choisie comme poids, durée ou distance, détermine aussi la formule à employer. 〔1, 2, 3, 4, 5, 6, 7, 8〕
 
 ## Combiner des groupes
 

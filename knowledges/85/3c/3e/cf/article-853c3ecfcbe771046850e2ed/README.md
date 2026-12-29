@@ -10,7 +10,7 @@ Une plaque ne se confond pas avec un continent. Elle peut porter à la fois de l
 
 ## Grandes et petites plaques
 
-Un manuel canadien de géologie physique, dans son édition de 2021, compte parmi les plaques majeures les plaques eurasienne, pacifique, indienne, australienne, nord-américaine, sud-américaine, africaine et antarctique. Il y ajoute de nombreuses plaques plus petites, comme celles de Nazca, des Caraïbes, des Philippines, de Scotia ou de Juan de Fuca, puis des plaques très petites ou des sous-plaques. Le découpage dépend du niveau de détail retenu. La plaque Juan de Fuca, au large de l'Amérique du Nord, correspond en réalité à trois plaques distinctes, Gorda, Juan de Fuca et Explorer. Elles vont dans la même direction générale, mais à des vitesses un peu différentes. Une telle liste ne fixe donc ni le nombre total des plaques ni leur superficie. 〔1, 3〕
+Un manuel canadien de géologie physique, dans son édition de 2021, compte parmi les plaques majeures les plaques eurasienne, pacifique, indienne, australienne, nord-américaine, sud-américaine, africaine et antarctique. Il y ajoute de nombreuses plaques plus petites, comme celles de Nazca, des Caraïbes, des Philippines, de Scotia ou de Juan de Fuca, puis des plaques très petites ou des sous-plaques. Le découpage dépend du niveau de détail retenu. La plaque Juan de Fuca, au large de l'Amérique du Nord, correspond en réalité à trois plaques distinctes, Gorda, Juan de Fuca et Explorer. Elles vont dans la même direction générale, mais à des [vitesses](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) un peu différentes. Une telle liste ne fixe donc ni le nombre total des plaques ni leur superficie. 〔1, 3〕
 
 ## Vitesse et rotation
 

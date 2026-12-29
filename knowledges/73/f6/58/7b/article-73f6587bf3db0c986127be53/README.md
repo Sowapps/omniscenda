@@ -18,7 +18,7 @@ La triangulation a permis de mesurer des arcs de méridien et de comparer la lon
 
 ## Sonder les profondeurs
 
-Les temps de trajet et les changements de direction des ondes sismiques renseignent sur leur vitesse en profondeur. Une hausse brusque marque le Moho, limite entre la croûte et le manteau. À l’entrée du noyau externe, les ondes de compression P ralentissent fortement et les ondes de cisaillement S cessent de se propager, ce qui indique un milieu liquide. Le comportement des ondes dans la graine indique que le noyau interne est solide. 〔4〕
+Les temps de trajet et les changements de direction des ondes sismiques renseignent sur leur [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) en profondeur. Une hausse brusque marque le Moho, limite entre la croûte et le manteau. À l’entrée du noyau externe, les ondes de compression P ralentissent fortement et les ondes de cisaillement S cessent de se propager, ce qui indique un milieu liquide. Le comportement des ondes dans la graine indique que le noyau interne est solide. 〔4〕
 
 ## Formation et Lune
 

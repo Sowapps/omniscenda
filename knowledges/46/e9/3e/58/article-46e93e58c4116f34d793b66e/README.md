@@ -6,7 +6,7 @@ Un nombre rationnel est un nombre qui peut s’écrire p/q, où p et q sont des 
 
 ## Partager une longueur
 
-Si l’on partage une longueur de trois mètres en quatre parties égales, chaque partie mesure exactement 3/4 m. Cette longueur peut aussi s’écrire 0,75 m. Le dénominateur indique ici le nombre de parties égales entre lesquelles on répartit la longueur de départ. 〔1, 2〕
+Si l’on partage une longueur de trois [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md) en quatre parties égales, chaque partie mesure exactement 3/4 m. Cette longueur peut aussi s’écrire 0,75 m. Le dénominateur indique ici le nombre de parties égales entre lesquelles on répartit la longueur de départ. 〔1, 2〕
 
 ## Reconnaître le même quotient
 
