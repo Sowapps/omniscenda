@@ -462,6 +462,7 @@ ul.prose > li::marker { color: var(--accent); }
   list-style: none;
 }
 .related li { margin: 0; }
+.related small { margin-block: -.35rem 0; }
 .related a, .source-actions a { display: inline-flex; align-items: center; min-block-size: 2rem; }
 .source-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
 .extract { margin-block:1.75rem; border-block:1px solid var(--rule); padding-block:.7rem; }
@@ -487,7 +488,7 @@ figcaption small { display: block; color: var(--muted); }
 .value { font-family: ui-monospace, monospace; }
 .status { color: var(--muted); font-size: .86em; }
 .status::before { content: "· "; }
-.items .value { display: inline-block; max-inline-size: 100%; font-weight: 600; }
+.items .value { display: inline-block; max-inline-size: 100%; font-family: inherit; font-weight: 600; }
 .context, .reason { display: block; color: var(--muted); margin: .15em 0; }
 .destinations, #meanings > .items {
   display: grid;

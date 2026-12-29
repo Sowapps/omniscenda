@@ -4,12 +4,9 @@ Every item of the project that is not delivered, with the version that will hold
 
 | ID | Domain | Item | Version | Request |
 | --- | --- | --- | --- | --- |
-| T01 | Écrire | Chiffres et dates structurés dans les nouvelles fiches | 1.6.0 | [acquisition.md](acquisition.md) |
-| T02 | Écrire | Relations typées entre sujets, avec ce qui manque signalé | 1.6.0 | [acquisition.md](acquisition.md) |
 | T03 | Écrire | Rouvrir un fait manquant quand une source apparaît | | [acquisition.md](acquisition.md) |
 | T04 | Écrire | Finir avec un autre client un texte déjà commencé | | [acquisition.md](acquisition.md) |
 | T05 | Écrire | Corriger une erreur dans un texte déjà publié | 1.6.0 | [acquisition.md](../current/acquisition.md) |
-| T06 | Écrire | Proposer les sujets liés qui manquent | 1.6.0 | [acquisition.md](acquisition.md) |
 | T07 | Écrire | Choisir les priorités selon l'utilité, le coût et le public | | [acquisition.md](acquisition.md) |
 | T08 | Écrire | Importer de grands lots, avec les refus et leur raison | | [acquisition.md](acquisition.md) |
 | T09 | Échanger | Régler un conflit depuis l'application | 1.6.0 | [exchange.md](exchange.md) |

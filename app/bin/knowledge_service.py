@@ -49,16 +49,18 @@ FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
 
 
 class Service:
-    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=host_room.refusal, link=None, survey=None, reader=None):
+    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=host_room.refusal, link=None, survey=None, reader=None, detail=None):
         self.home, self.clock = Path(home), clock
         self.exchange = exchange or Exchange(home, say=self.say)
         self.acquire = acquire or self.start
         self.probe = probe or self.check
         self.room, self.link, self.survey = room, link or self.start_links, survey or self.start_survey
+        self.detail = detail or self.start_details
         self.reader, self.asking = reader or self.read, None  # One question at a time, beside the writings.
         self.surveyed = (None, 0)  # The edition whose subjects are all checked, and when it was looked at.
         self.probed = self.launched = 0
         self.linked = (None, 0)    # The edition whose links are all judged, and when it was looked at.
+        self.detailed = (None, 0)  # The edition whose texts all gave their facts, and when it was looked at.
         self.delivered, self.tidied, self.tidy = 0, self.clock(), set()  # What still has to be put in order before the next writing.
         self.working, self.closing, self.lock = {}, threading.Event(), threading.RLock()
         self.holder = secrets.token_hex(8)
@@ -245,6 +247,10 @@ class Service:
         """The links are judged in their own process too. What is not judged now waits for the next look."""
         return self.apart("knowledge_links.py", "LINKS ")
 
+    def start_details(self):
+        """The facts and the relations that the published texts state, some texts at a time."""
+        return self.apart("knowledge_details.py", "DETAILS ")
+
     def start_survey(self):
         return self.apart("knowledge_subjects.py", "SUBJECTS ")
 
@@ -306,8 +312,8 @@ class Service:
         """Links and topics need a moment without any writing. A long queue leaves none, so the next titles wait for it once in a while."""
         now = self.clock()
         if not self.tidy and self.delivered and (self.delivered >= TIDY_AFTER or now - self.tidied >= TIDY_TIME):
-            self.tidy = {"links", "subjects"}
-            self.linked, self.surveyed = (None, 0), (None, 0)
+            self.tidy = {"links", "details", "subjects"}
+            self.linked, self.detailed, self.surveyed = (None, 0), (None, 0), (None, 0)
             self.say(f"puts {self.delivered} knowledges in order before the next title")
         return bool(self.tidy) and self.model["available"]  # Without the model nothing can be put in order, and only a title asks for it again.
 
@@ -361,6 +367,23 @@ class Service:
         self.linked = (self.exchange.current().name if not done["left"] else None, now if not done["left"] else 0)
         if not done["left"]:
             self.ordered("links")
+        return bool(done["left"])
+
+    def step_detail(self):
+        """After the links, which name the subjects that a relation can bind. The newest texts come first and a long queue waits for one group only."""
+        edition, now = self.exchange.current().name, self.clock()
+        if self.working or "links" in self.tidy or not self.model["available"] or self.detailed[0] == edition or now - self.detailed[1] < (LINKING if self.detailed[0] is None else 0):
+            return False
+        self.detailed = (None, now)
+        try:
+            done = self.detail()
+            self.say(f"facts: {done}")
+        except FAULTS as reason:
+            self.say(f"facts wait: {reason}")
+            self.ordered("details")
+            return False
+        self.detailed = (self.exchange.current().name if not done["left"] else None, now if not done["left"] or "details" in self.tidy else 0)
+        self.ordered("details")
         return bool(done["left"])
 
     def refuse(self, row, reason):
@@ -466,7 +489,7 @@ def main():
     with service.alone(args.role), contextlib.ExitStack() as last:
         last.callback(service.close_all)
         steps = [service.step_exchange] if args.role == "exchange" else [(lambda: service.step_question(apart=False)) if args.once else service.step_question,
-                                                                          service.step_once if args.once else service.step_writes, service.step_link, service.step_survey]
+                                                                          service.step_once if args.once else service.step_writes, service.step_link, service.step_detail, service.step_survey]
         steps += [service.step_exchange] if args.role == "both" else []
         while True:
             busy = False

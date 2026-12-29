@@ -33,6 +33,7 @@ From app/ run `php bin/console list` for the installed console catalogue and `ph
 - [Acquisition](acquisition.md), [contributions](contributions.md) and [decisions](decisions.md) for intake through review.
 - [Exchange](exchange.md) for the knowledges that instances send and receive without the code.
 - [Links](links.md) for the names that open another knowledge.
+- [Facts](facts.md) for the figures, the dates and the relations that a text states, and the subjects that are missing.
 - [Homonyms](homonyms.md) for the subject that a title means.
 - [Questions](questions.md) for a question in plain words, its answer and the writings that it starts.
 - [Publication](publication.md) and [operations](operations.md) for custody, distribution and recovery.

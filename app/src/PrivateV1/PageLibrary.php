@@ -108,7 +108,7 @@ final class PageLibrary
      */
     public static function frame(array $state, string $lang): array
     {
-        $catalog = PageAdmission::catalog($state);
+        $catalog = StatedFacts::added(PageAdmission::catalog($state));
         $readable = Visitor::project($catalog, $lang, false, true);
         $reusable = Visitor::project($catalog, $lang, true, true);
         $versions = $state['catalogVersions'] ?? [];

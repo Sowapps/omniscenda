@@ -16,12 +16,12 @@ import zlib
 
 import catalogue_tree as tree
 
-REGISTRY = 1   # Change it when a registry must be computed again.
+REGISTRY = 2   # Change it when a registry must be computed again.
 HELD = 8       # Texts kept in memory after their use.
 sha = tree.DELIVERY["sha"]
 APP = Path(__file__).resolve().parents[1]
-KNOWN = re.compile(r"(?:record|history|layout|links)\.json|revisions/[0-9]+/record\.json|assets/.+")
-OWNED = re.compile(r"(?:markdown/(article-[0-9a-f]{24})\.[0-9]+\.[a-z]{2}\.md|(?:layouts|links|illustrations)/(article-[0-9a-f]{24})\.json)")
+KNOWN = re.compile(r"(?:record|history|layout|links|details)\.json|revisions/[0-9]+/record\.json|assets/.+")
+OWNED = re.compile(r"(?:markdown/(article-[0-9a-f]{24})\.[0-9]+\.[a-z]{2}\.md|(?:layouts|links|details|illustrations)/(article-[0-9a-f]{24})\.json)")
 
 
 def compact(value):
@@ -77,6 +77,11 @@ class Dossier:
     def links(self):
         """What it opens in its own text, with the names that other texts give it."""
         return json.loads(self.files["links.json"]) if "links.json" in self.files else {}
+
+    @property
+    def details(self):
+        """What its text states of its subject: its nature, its figures and dates, its relations."""
+        return json.loads(self.files["details.json"]) if "details.json" in self.files else {}
 
     @property
     def since(self):
@@ -156,7 +161,7 @@ def described(dossier, seals):
     article = dossier.entry["article"]
     return dict(title=article["title"], lang=article["lang"], links=dossier.links, meta=dossier.meta, seals=seals(dossier), stamp=dossier.stamp,
                 readable=readable(article),
-                since=dossier.entry["history"][0]["at"],
+                since=dossier.entry["history"][0]["at"], missing=[name for _, name in dossier.details.get("missing", [])],
                 targets=sorted({edge["target"] for one in [*dossier.entry["versions"], article] for edge in one["relations"]}))
 
 
@@ -301,8 +306,9 @@ def compose(chosen, project, former, pending, digests, need):
                        if name.startswith("illustrations/")}
         if dossier.layout is not None:
             copies[f"layouts/{key}.json"] = dossier.layout
-        if "links.json" in dossier.files:
-            copies[f"links/{key}.json"] = dossier.files["links.json"]
+        for name in ("links", "details"):
+            if f"{name}.json" in dossier.files:
+                copies[f"{name}/{key}.json"] = dossier.files[f"{name}.json"]
         for name, raw in copies.items():
             put(name, raw)
         made.add(key)

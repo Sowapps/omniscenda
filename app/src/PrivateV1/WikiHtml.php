@@ -37,7 +37,7 @@ final class WikiHtml
             'transcript' => 'Transcript',
             'sources' => 'Sources', 'reference' => 'Reference', 'credits' => 'Credits',
             'evidence' => 'Technical sources', 'facts' => 'Facts', 'relations' => 'Relations',
-            'relatedSubjects' => 'Related subjects', 'relatedTo' => 'Related subject',
+            'keyFacts' => 'Key facts', 'relatedSubjects' => 'Related subjects', 'relatedTo' => 'Related subject',
             'id' => 'Identifier', 'slug' => 'URL identifier', 'type' => 'Type',
             'lang' => 'Language', 'revision' => 'Revision', 'edition' => 'Edition',
             'documented' => 'Documented', 'estimated' => 'Estimated', 'disputed' => 'Disputed',
@@ -76,7 +76,7 @@ final class WikiHtml
             'transcript' => 'Transcription',
             'sources' => 'Sources', 'reference' => 'Référence', 'credits' => 'Crédits',
             'evidence' => 'Sources de la fiche technique', 'facts' => 'Faits', 'relations' => 'Relations',
-            'relatedSubjects' => 'Sujets liés', 'relatedTo' => 'Sujet lié',
+            'keyFacts' => 'Repères', 'relatedSubjects' => 'Sujets liés', 'relatedTo' => 'Sujet lié',
             'id' => 'Identifiant', 'slug' => 'Identifiant d’URL', 'type' => 'Type',
             'lang' => 'Langue', 'revision' => 'Révision', 'edition' => 'Édition',
             'documented' => 'Documenté', 'estimated' => 'Estimé', 'disputed' => 'Contesté',
@@ -583,7 +583,9 @@ final class WikiHtml
                 . MarkdownView::render($source, $markdown['links'], $raw) . '</div></article>';
         }
 
-        $body = $page['body'];
+        // A few values at the end of a text need a name, for the eye and for the contents.
+        $body = array_map(static fn(array $node): array => $node['kind'] === 'facts' && ($node['heading'] ?? '') === '' && count($node['items'] ?? []) > 2
+            ? ['heading'=>$t['keyFacts'], 'lang'=>$lang] + $node : $node, $page['body']);
         $sources = self::sources($page['sources'], $t['sources'], $prefix . 'sources', $t);
         $related = self::relatedItems($article['relations'] ?? [], $urls, $t, $lang, $technical);
         $relatedId = $prefix . 'related';
@@ -969,7 +971,8 @@ final class WikiHtml
             if (array_key_exists('value', $item)) {
                 $html .= ' <span class="value">' . self::escape(self::value($item['value'], $t)) . '</span>';
             }
-            if (($status = $item['status'] ?? '') !== '') {
+            // A documented value is the ordinary case. Only another state needs a word.
+            if (!in_array($status = $item['status'] ?? '', ['', 'documented'], true)) {
                 $html .= ' <span class="status">' . self::escape($t[$status] ?? $status) . '</span>';
             }
             $html .= self::citations($item['refs'] ?? [], $refs, $t);
@@ -984,6 +987,17 @@ final class WikiHtml
         return $html . '</' . $list . '>';
     }
 
+    /** What the other subject is for this one, in French and in English. */
+    private const RELATIONS = [
+        'is_a'=>['Catégorie plus large', 'Broader category'], 'has_subtype'=>['Sorte particulière', 'Particular kind'], 'instance_of'=>['Catégorie', 'Category'],
+        'has_instance'=>['Exemple', 'Example'], 'part_of'=>['L’ensemble dont il fait partie', 'The whole it is part of'], 'has_part'=>['L’une de ses parties', 'One of its parts'],
+        'uses'=>['Ce qu’il utilise', 'What it uses'], 'used_by'=>['Ce qui l’utilise', 'What uses it'], 'located_in'=>['Lieu où il se trouve', 'Where it stands'],
+        'location_of'=>['Se trouve dans ce lieu', 'Stands in this place'], 'took_part_in'=>['Événement auquel il a participé', 'Event it took part in'],
+        'had_participant'=>['Participant', 'Participant'], 'created_by'=>['Son auteur', 'Its author'], 'created'=>['L’une de ses créations', 'One of its creations'],
+        'includes'=>['Comprend', 'Includes'], 'included_in'=>['Figure dans', 'Included in'], 'about'=>['Son sujet', 'Its subject'], 'subject_of'=>['Pour approfondir', 'To go further'],
+        'member_of'=>['Groupe dont il est membre', 'Group it belongs to'], 'has_member'=>['Membre', 'Member'],
+    ];
+
     private static function relatedItems(array $edges, array $urls, array $t, string $lang, bool $technical): string
     {
         $html = '';
@@ -995,8 +1009,8 @@ final class WikiHtml
                 continue;
             }
             $kind = $edge['kind'] ?? '';
-            $description = !$technical ? '' : ($kind === 'related_to'
-                ? $t['relatedTo'] : str_replace('_', ' ', $kind));
+            $description = $kind === 'related_to' ? ($technical ? $t['relatedTo'] : '')
+                : self::RELATIONS[$kind][$lang === 'fr' ? 0 : 1] ?? ($technical ? str_replace('_', ' ', $kind) : '');
             $html .= '<li>' . self::link($edge['label'], $url)
                 . ($description === '' ? '' : '<small class="context">' . self::escape($description) . '</small>')
                 . '</li>';

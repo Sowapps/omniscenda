@@ -106,18 +106,22 @@ final class PagePreparation
         $targets = static fn(array $row): array => array_values(array_unique(array_filter(array_column($row['relations'] ?? [], 'target'), 'is_string')));
         // An instance without the project record shows its own subjects only.
         foreach (isset($this->state['catalog']['omniscenda']) ? BundledKnowledge::each($known) : [] as $id => $entry) {
+            // What stands beside a text can change without it.
+            $stated = StatedFacts::digest((string)$id);
             if (!isset($entry['article'])) {
-                if ($this->writer->carry($this->former, 'outline', (string)$id)) {
+                if (($former[$id]['stated'] ?? '') === $stated && $this->writer->carry($this->former, 'outline', (string)$id)) {
                     $this->graph[$id] = $former[$id];
                     continue;
                 }
                 $entry = BundledKnowledge::one($entry['file'], $entry['digest']) + $entry;
             }
             // The history of one subject finds its neighbours here too.
-            $outline = BundledKnowledge::outline($entry, $lean);
+            // A neighbour also shows what this text says that it is, and the relation that this text states with it.
+            $shown = array_intersect_key(StatedFacts::added([$id=>$entry['article']])[$id], ['type'=>true, 'relations'=>true]);
+            $outline = BundledKnowledge::outline(array_replace($entry, ['article'=>array_replace($entry['article'], $shown)]), $lean);
             $this->writer->part('outline', (string)$id, $outline);
-            $present = $targets($entry['article']);
-            $this->graph[$id] = ['file'=>$entry['file'], 'digest'=>$entry['digest'], 'slug'=>$entry['article']['slug'] ?? null, 'targets'=>$present,
+            $present = array_values(array_unique([...$targets($entry['article']), ...StatedFacts::targets((string)$id)]));
+            $this->graph[$id] = ['stated'=>$stated, 'file'=>$entry['file'], 'digest'=>$entry['digest'], 'slug'=>$entry['article']['slug'] ?? null, 'targets'=>$present,
                 'former'=>array_values(array_diff(array_unique(array_merge([], ...array_map($targets, $entry['versions']))), $present)),
                 'seal'=>hash(PageEdition::SEAL, serialize(array_diff_key($outline, ['digest'=>true])))];
         }
@@ -148,7 +152,7 @@ final class PagePreparation
             $twin = $twins[$row['slug'] ?? ''];
             $beside = array_unique([...$near[$id] ?? [], ...count($twin) > 1 ? $twin : []]);
             sort($beside, SORT_STRING);
-            $shown = [$row['digest'], TextLinks::digest((string)$id), $held[$id] ?? ''];
+            $shown = [$row['digest'], TextLinks::digest((string)$id), $row['stated'], $held[$id] ?? ''];
             foreach ($beside as $one) {
                 $shown[] = $one . ' ' . ($held[$one] ?? $this->graph[$one]['seal'] ?? '');
             }
@@ -249,7 +253,7 @@ final class PagePreparation
                 $page['words'] = $page['edition'] = $page['url'] = null;
                 $row['light'] = PageSearch::light((string)$id, $page);
                 if (isset($page['technical'], $only['ids'][$id])) {
-                    $row['edges'] = ReadingRecords::edges($view['catalog'][$id], $page['technical']);
+                    $row['edges'] = ReadingRecords::edges($frame[0][$id], $page['technical']);
                 }
                 $about['citations'] = ReadingSource::fromPages($frame[0], [$id=>$page], $this->lang);
                 foreach ($about['citations'] as $key => $record) {
@@ -359,7 +363,7 @@ final class PagePreparation
         }
         $near = array_fill_keys([...$more, ...$this->beside['near']], true) + $entries;
         foreach ($entries as $id => $entry) {
-            $near += $this->neighbours->keys((string)$id, ...[...$entry['versions'], $entry['article']]);
+            $near += $this->neighbours->keys((string)$id, ['targets'=>StatedFacts::targets((string)$id)], ...[...$entry['versions'], $entry['article']]);
         }
         foreach (array_intersect_key(ReadingRecords::own($this->state, $this->applied), array_fill_keys($ids, true)) as $id => $_) {
             $near += $this->neighbours->keys((string)$id, ...ReadingRecords::revisions($this->state, $this->applied, (string)$id));
@@ -400,6 +404,7 @@ final class PagePreparation
         $kinds = ['created_by'=>true, 'located_in'=>true, 'part_of'=>true];
         $rows = [];
         foreach (array_intersect_key($articles, $ids) as $id => $article) {
+            $article = StatedFacts::bare($article);
             $rows[$id] = ['id'=>$article['id'], 'title'=>$article['title'], 'type'=>$article['type'],
                 'relations'=>array_values(array_filter($article['relations'], static fn(array $edge): bool => isset($kinds[$edge['kind']]))),
                 'facts'=>array_values(array_filter($article['facts'], static fn(array $fact): bool => in_array($fact['presentation'] ?? null, ['year', 'release'], true)))];

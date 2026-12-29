@@ -77,7 +77,7 @@ final class WikiMarkdown
             $visible = $pages[$id]['technical'] ?? null;
             if (!$visible || ($state['catalog'][$id] ?? null) !== $head
                 || ($state['catalogVersions'][$id] ?? []) !== $item['versions']
-                || !self::complete($head, $visible, $known)) {
+                || !self::complete(StatedFacts::added([$id=>$head])[$id], $visible, $known)) {
                 continue;
             }
             $versions = [$head['revision']=>true];

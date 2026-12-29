@@ -216,7 +216,37 @@ export async function render(ui) {
   const marked = el("section", {class:"knowledge-completions", hidden:true});
   const list = el("div");
   const trade = el("section");
-  let markState;
+  const suggested = el("section", {class:"knowledge-completions", hidden:true});
+  let markState, suggestedState;
+
+  /** Subjects that the published texts name and that nobody wrote. A person chooses: nothing starts by itself. */
+  function suggestions(rows, waiting) {
+    const left = rows.filter(row => !waiting.has(row.title));
+    const state = JSON.stringify(left);
+    if (state === suggestedState) return;
+    suggestedState = state;
+    suggested.hidden = !left.length;
+    const others = row => row.count > row.cited.length ? t(` et ${row.count - row.cited.length} autres`, ` and ${row.count - row.cited.length} others`) : "";
+    const items = part => el("ul", {}, part.map(row => el("li", {}, el("span", {}, row.title,
+      el("small", {}, t("Citée dans ", "Named in ") + row.cited.join(", ") + others(row))), can("K02") ? el("button", {type:"button", class:"secondary",
+      "aria-label":`${t("Demander", "Ask for")} · ${row.title}`, onclick:async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+          await api("K02", {title:row.title});
+          await refresh();
+          notice(t("Demande enregistrée. La page peut être fermée.", "Request saved. You can close this page."));
+        } catch (error) {
+          button.disabled = false;
+          if (error.status === 409) notice(why(error.message), true);
+          else report(error);
+        }
+      }}, t("Demander", "Ask for")) : null)));
+    const expanded = suggested.querySelector("details")?.open;
+    suggested.replaceChildren(...(left.length ? [el("h2", {}, t("Sujets proposés", "Suggested subjects")),
+      el("p", {}, t("Des fiches publiées les citent et personne ne les a écrits.", "Published knowledges name them and nobody wrote them.")), items(left.slice(0, 6)),
+      ...(left.length > 6 ? [el("details", {open:expanded}, el("summary", {}, t(`Voir les autres sujets (${left.length - 6})`, `Show more (${left.length - 6})`)), items(left.slice(6)))] : [])] : []));
+  }
   async function refresh() {
     const data = await api("K01");
     const typing = list.querySelector("input:focus");
@@ -227,6 +257,7 @@ export async function render(ui) {
       ? el("ul", {}, data.items.map(item => row(item, data.now))) : el("p", {}, t("Aucune demande pour l’instant.", "No request yet.")));
     const marks = data.toComplete ?? [];
     const open = new Set(data.items.filter(item => ["queued", "running"].includes(item.status)).map(item => item.title));
+    suggestions(data.proposed ?? [], open);
     const state = JSON.stringify(marks.map(item => [item.title, open.has(item.title)]));
     if (state === markState) return;
     markState = state;
@@ -240,7 +271,7 @@ export async function render(ui) {
   }
   root.append(status);
   if (can("K02")) root.append(...form());
-  root.append(marked, list, trade);
+  root.append(marked, list, suggested, trade);
   await refresh();
   setInterval(() => document.hidden || refresh().catch(() => {}), 15000);
 }
