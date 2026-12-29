@@ -58,6 +58,7 @@ Indexes, inventories and Markdown copies are computed by each instance and never
 3. When the remote branch moved, receive, join both sides knowledge by knowledge, then send again. Never force.
 4. A draft, a refused text, a private request, an account, a key or a proof never leaves the instance.
 5. After a cut, compare the remote commit before sending again. The same edition is never sent twice.
+6. On the forge, a normal service stop ends the batch even when more titles wait. After closing the writers the exchange owner attempts a bounded final sending. On its next start it reconciles unfinished work with the remote before retrying, independently of the model and the usual batch thresholds. The operator can distinguish a stopped service from a confirmed sending, an outstanding transfer or a conflict. A failed transfer stays recoverable. Keep the deliberate pause, the exchange switch and the separate roles. No permanent service is needed.
 
 A separate process does the exchanges and alone reads the GitHub key. Another one writes and alone holds the login of the model. The web pages have neither.
 

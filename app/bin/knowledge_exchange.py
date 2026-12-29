@@ -501,6 +501,7 @@ class Exchange:
         need(not re.match(r"https?://[^/]*@", self.remote), "the address of the remote repository must not hold a login")
         self.say = say
         self.repository = self.folder / "repository"
+        self.deadline = None
         self.judged = {}  # Rows of the branch already read by this process.
 
     # The folder
@@ -544,6 +545,14 @@ class Exchange:
 
     # Git, as a store of files only
 
+    def timeout(self):
+        if self.deadline is None:
+            return NETWORK
+        left = self.deadline - time.monotonic()
+        if left <= 0:
+            raise Later("publication time elapsed")
+        return min(left, NETWORK)
+
     def git(self, *args, data=None, network=False, source=None):
         env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": os.environ.get("HOME", "/tmp"), "LANG": "C.UTF-8", "GIT_TERMINAL_PROMPT": "0",
                "GIT_CONFIG_NOSYSTEM": "1"}
@@ -552,7 +561,7 @@ class Exchange:
             env["GIT_SSH_COMMAND"] = "ssh -o BatchMode=yes" + (f" -i {key} -o IdentitiesOnly=yes" if key else "")
         try:
             done = sp.run(["git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null", "-C", str(self.repository), *args], **(dict(stdin=source) if source else dict(input=data)),
-                          capture_output=True, env=env, timeout=NETWORK)
+                          capture_output=True, env=env, timeout=self.timeout())
         except (OSError, sp.TimeoutExpired) as error:
             raise Later(f"git {args[0]}: {type(error).__name__}") from None
         if done.returncode:
@@ -637,7 +646,7 @@ class Exchange:
         path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         for last in (False, True):
             try:
-                with closing(sqlite3.connect(path, timeout=NETWORK)) as known, known:
+                with closing(sqlite3.connect(path, timeout=self.timeout())) as known, known:
                     known.execute("CREATE TABLE IF NOT EXISTS judged (name TEXT PRIMARY KEY, row TEXT NOT NULL, seen INTEGER NOT NULL)")
                     known.execute("SELECT count(*) FROM judged").fetchone()
                 break
@@ -646,7 +655,7 @@ class Exchange:
                     raise Later(f"the registry of the branch is not available: {error}") from None
                 path.unlink(missing_ok=True)  # Damaged, so everything is judged again.
         try:
-            with closing(sqlite3.connect(path, timeout=NETWORK)) as known, known:
+            with closing(sqlite3.connect(path, timeout=self.timeout())) as known, known:
                 yield known
         except sqlite3.Error as error:
             raise Later(f"the registry of the branch is not available: {error}") from None
@@ -888,8 +897,16 @@ class Exchange:
             sending = self.status().get("sending")
             if sending:
                 arrived = self.git("rev-list", "--max-count=1", f"{sending}", f"^{tip}").strip() == b""
-                self.status(sending=None, **(dict(sent=int(time.time()), sentCommit=sending) if arrived else {}))
+                self.status(sending=None, **(dict(sent=int(time.time()), sentCommit=sending, sendProblem=None) if arrived else {}))
             return changed or before != commit
+
+    def outstanding(self):
+        """Include a lost reply and page-only changes, even when the batch counters are old."""
+        if self.status().get("sending"):
+            return True
+        if not (self.repository / "HEAD").exists():
+            return False
+        return self.tip(LOCAL) != self.tip(REMOTE) or self.stale()
 
     def stale(self):
         """Whether the branch moved since the forge last computed the pages to browse. It is read from the branch, never from a mark."""
@@ -918,7 +935,7 @@ class Exchange:
                 if self.origin == "forge":
                     local = self.refreshed(local)
                 if local == remote:
-                    self.status(pagesOf=local)
+                    self.status(pagesOf=local, sendProblem=None)
                     return 0
                 self.status(sending=local)
                 try:
@@ -934,7 +951,7 @@ class Exchange:
                 need(listed and listed[0].decode() == local, "the remote branch does not confirm the sending")
                 self.git("update-ref", LOCAL, local)
                 self.git("update-ref", REMOTE, local)
-                self.status(sent=int(time.time()), sentCommit=local, sending=None, pagesOf=local, waiting=0, waitingSince=None, problem=None)
+                self.status(sent=int(time.time()), sentCommit=local, sending=None, pagesOf=local, waiting=0, waitingSince=None, problem=None, sendProblem=None)
                 return count
         raise Refused("the other side keeps sending, try later")
 
@@ -1137,7 +1154,7 @@ class Exchange:
     def read_by_the_site(self, edition, only=()):
         """The code that serves the pages reads every new text once. What it refuses is never shown. `only` names them when it read the others before."""
         try:
-            done = sp.run(["php", str(RELEASE.parent / "bin/check-edition.php"), str(edition), *only], capture_output=True, text=True, timeout=NETWORK,
+            done = sp.run(["php", str(RELEASE.parent / "bin/check-edition.php"), str(edition), *only], capture_output=True, text=True, timeout=self.timeout(),
                           env={"PATH": os.environ.get("PATH", "/usr/bin:/bin")})
         except (OSError, sp.TimeoutExpired) as error:
             raise Later(f"the site could not read the new edition: {type(error).__name__}") from None

@@ -20,6 +20,12 @@ An accepted knowledge gets a local commit at once. Fields and files that this ap
 
 `start` opens the branch once, from the forge, with every knowledge of the release and its exact address. It refuses when the branch exists. The forge also computes the pages that people browse on GitHub and sends their differences with its knowledges, or alone after it received some made elsewhere. An instance ignores them.
 
+## Stopping and restarting
+
+The continuous service that owns the exchange (`both` on the forge, or `exchange`) checks for unconfirmed commits, replies and generated pages before its first turn and after closing active work. A normal stop ends the batch even with scheduled titles. Each attempt shares 20 seconds across Git, registry waits and the reader check. This leaves room for the writers to close within the existing stop command. If writers have not finished, the service defers the sending. The writer alone, a single timer turn and an exchange switched off do not perform these extra attempts.
+
+The [forge command](../../../scripts/dev/knowledges.py) reports the stopped process and the outcome of its sending separately. The last service report keeps failures and conflicts visible. Only a confirmed transfer clears a sending error. Work stays on disk after a cut. The next start receives before retrying and recognizes a commit already accepted by the branch. A deliberate stop stays in force until the next requested start. [Exchange tests](../../../app/tests/v1-exchange.py) exercise the service with disposable repositories.
+
 ## Acquiring by title
 
 K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. K04 answers when [a title has several meanings](homonyms.md). K05 starts the writings that [a question](questions.md) proposes. The screen is `/admin/knowledges`. It says first whether anything can start, then takes the titles and an optional time, then shows the progress, with a known refusal explained in the language of the reader, and the exchanges last. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the five operations. Nothing in a request names a source, a claim or a plan. With a question, this is the only way to acquire a knowledge, on the forge as in production. The former commands `scripts/dev/revise.py` and `acquire.py` start nothing and send here.
