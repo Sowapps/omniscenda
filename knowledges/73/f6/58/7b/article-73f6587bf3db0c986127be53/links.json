@@ -41,7 +41,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "3bdc921bb91f08edea3cdbeea0a17b2352b68239f25c2361741da783a80291bb": [
+      [
+        151,
+        157,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Terre",
     "proper": true,
