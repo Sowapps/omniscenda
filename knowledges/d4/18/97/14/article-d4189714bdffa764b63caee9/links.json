@@ -6,9 +6,31 @@
         742,
         "article-c3945c56e5be4461f4e4f913"
       ]
+    ],
+    "f018eb761e21a5f8f6061b3d5c656a08c39375228417584a6a0b6411fa8d6d9f": [
+      [
+        118,
+        123,
+        "article-69dc4485fa131555c373ea8f"
+      ]
+    ],
+    "ac3d02953d78b6aa8cacb0bc52b7cfc40a09dc77bf37674a5b57346a92fd75c1": [
+      [
+        640,
+        663,
+        "article-17a9ee1040ad8df985dfb868"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f018eb761e21a5f8f6061b3d5c656a08c39375228417584a6a0b6411fa8d6d9f": [
+      [
+        234,
+        239,
+        "article-69dc4485fa131555c373ea8f"
+      ]
+    ]
+  },
   "names": {
     "title": "Empire State Building",
     "proper": true,
