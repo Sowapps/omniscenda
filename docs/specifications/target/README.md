@@ -63,6 +63,8 @@ Use [reconciliation](../reconciliation.md) to compare the preserved design with 
 
 Recheck the [catalogue importer](../current/publication.md) before new deliveries. Repeat [historical correction](../current/decisions.md) tests when canonical ownership or citation mapping changes.
 
+See the [development backlog](progress.md).
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

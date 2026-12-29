@@ -4,7 +4,7 @@ This directory covers implemented interfaces. Start with the [access matrix](acc
 
 | Domain | Implemented reference |
 |---|---|
-| Project supervision and recovery | [Handover index](../../../notes/README.md), [operating procedure](../../../notes/operations.md) and [client bindings, transfer and rollback](../../../scripts/dev/agents/README.md#transfer-the-supervisor) |
+| Project supervision and recovery | [Operating rules](../../governance/supervision.md), [Handover index](../../../notes/README.md), [operating procedure](../../../notes/operations.md) and [client bindings, transfer and rollback](../../../scripts/dev/agents/README.md#transfer-the-supervisor) |
 | Reader, pages, editions, dates, export | [Wiki and reuse](wiki.md) |
 | Requests, sources, reviews, authorized workers | [Acquisition and decisions](acquisition.md) |
 | Operation types, errors, retries and field bindings | [Transport](../../../app/manual/transport.md) |
@@ -35,6 +35,8 @@ From app/ run `php bin/console list` for the installed console catalogue and `ph
 - [Long operations](long-operations.md) for where each one starts, what it gives and where to follow it.
 
 Consult the [specification register](../README.md) for the distinction between the active text and the historical editions. A command in a historical appendix may refer to a different application generation.
+
+The [tracking commands](../../../scripts/dev/tracking/README.md) maintain a private evidence index. A new direction adds one standing row and its evidence without rewriting the guides. The offline checks compare source references and retained receipts. Interrupted notes use a private pending marker and staging outside evidence. The progress command reads lists and proof paths from one fetched main revision. A working tree preview has no delivery authority. Resuming a pending move validates the other items before writing either list. See the [development deliveries](progress.md).
 
 ## Historical source · e914c31
 

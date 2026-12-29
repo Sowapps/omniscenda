@@ -54,6 +54,7 @@ class HostClientTests(unittest.TestCase):
                 raise subprocess.CalledProcessError(1, argv)
             return self.claude_help
         return {
+            ("php", "-r", "echo PHP_MAJOR_VERSION, '.', PHP_MINOR_VERSION;"): "8.5",
             ("php", "-r", "echo (int)(PHP_VERSION_ID >= 80401);"): "1",
             ("git", "rev-parse", "--show-toplevel"): str(ROOT),
             ("git", "config", "user.name"): "Fixture",
@@ -71,6 +72,14 @@ class HostClientTests(unittest.TestCase):
             with self.assertRaises(SystemExit) as result:
                 runpy.run_path(script, run_name="__main__")
         return result.exception.code, stdout.getvalue()
+
+    def test_missing_reader(self):
+        with patch("pathlib.Path.is_file", return_value=False):
+            code, report = self.run_check("--reader")
+        self.assertEqual(code, 1)
+        self.assertIn("Hosted product files", report)
+        self.assertIn("Composer application", report)
+        self.assertEqual([cmd[0] for cmd in self.commands], ["php"])
 
     def test_claude_is_opt_in(self):
         self.assertEqual(self.run_check()[0], 0)
