@@ -1,9 +1,74 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "dc49e545e420c3ba1d2d8e48d96b3dd5d25c3e5e1746fddf28d097957418ccd8": [
+      [
+        534,
+        548,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ],
+    "c8cc8589003243053892f0741fcb31c91a4bbe0c94a797def8bc1cadf6d9d79e": [
+      [
+        955,
+        961,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ],
+    "fccce536331bdaebddacd0a151a16580833d3a8e5fac1f0eb60261b0090773a1": [
+      [
+        840,
+        847,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "64651f303c012a8e05b660cf7b8e2c5945efb04d64522d4764c4106bee567d29": [
+      [
+        316,
+        328,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ]
+  },
+  "refused": {
+    "fccce536331bdaebddacd0a151a16580833d3a8e5fac1f0eb60261b0090773a1": [
+      [
+        770,
+        782,
+        "article-18b4f5d933e6965817dedc18"
+      ],
+      [
+        1186,
+        1192,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "15b5485726aa6f210d3876ba3d8526b26146903007f0eb0ac4eb854107a706bf": [
+      [
+        850,
+        862,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "64651f303c012a8e05b660cf7b8e2c5945efb04d64522d4764c4106bee567d29": [
+      [
+        627,
+        633,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "4fd40d407d66a182080ac36f22fb8ac334067ee962a1e5bf81c02a4979d37b9f": [
+      [
+        1911,
+        1917,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Géothermie",
+    "proper": false,
     "forms": [
+      "Géothermie",
       "énergie géothermique"
     ]
   }
