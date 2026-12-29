@@ -30,6 +30,7 @@ import knowledge_service as service
 
 tree = exchange.tree
 CODE = (
+    "bin/knowledge-hooks/pre-push",
     *(f"bin/{path.name}" for path in sorted((APP / "bin").glob("*.py"))), "bin/check-edition.php",
     # The reader checks every edition, in its own process, before it is shown.
     *(str(path.relative_to(APP)) for folder in ("src/PrivateV1", "packages/php-service/src")
@@ -460,6 +461,22 @@ class ExchangeTests(unittest.TestCase):
         self.assertIn("branch is missing", status["problem"])
         self.assertIsNone(self.remote_tip())
 
+    def test_removal_between_receive_and_push_never_recreates_the_branch(self):
+        self.connect()
+        self.forge.send()
+        git = self.forge.git
+
+        def remove_before_push(*args, **kwargs):
+            if args[0] == "push":
+                self.remote_git("update-ref", "-d", exchange.LOCAL)
+            return git(*args, **kwargs)
+
+        with patch.object(self.forge, "git", side_effect=remove_before_push):
+            self.stop_service(lambda: self.accept(self.forge, 4, entry(4)))
+        self.assertIsNone(self.remote_tip())
+        self.assertIn("unconfirmed", service.titles.last_sign(self.root)["exchange"]["publication"])
+        self.assertIn(identity(4), self.forge.waiting())
+
     def test_failed_detection_survives_the_next_pulse_and_reception(self):
         self.connect()
         worker = service.Service(self.root, exchange=self.forge)
@@ -593,7 +610,7 @@ class ExchangeTests(unittest.TestCase):
         self.assert_code_unchanged()
         self.assertEqual(["production"], [origin for origin, _ in refused])
         self.assertEqual(1, len(diagnostics))
-        self.assertRegex(diagnostics[0], r"\[rejected\].*(fetch first|non-fast-forward)")
+        self.assertRegex(diagnostics[0], r"\[rejected\].*(fetch first|non-fast-forward)|knowledge branch disappeared or changed")
         self.assertEqual([1, 2], [len(calls) for calls in pushes.values()])
         for args in [*pushes["forge"], *pushes["production"]]:
             self.assertEqual(("push", "-q", "--", str(self.remote)), args[:-1])

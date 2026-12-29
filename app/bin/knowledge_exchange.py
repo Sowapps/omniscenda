@@ -553,14 +553,19 @@ class Exchange:
             raise Later("publication time elapsed")
         return min(left, NETWORK)
 
-    def git(self, *args, data=None, network=False, source=None):
+    def git(self, *args, data=None, network=False, source=None, expected=None):
         env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": os.environ.get("HOME", "/tmp"), "LANG": "C.UTF-8", "GIT_TERMINAL_PROMPT": "0",
                "GIT_CONFIG_NOSYSTEM": "1"}
         key = os.environ.get("OS_KNOWLEDGE_KEY")
         if network:
             env["GIT_SSH_COMMAND"] = "ssh -o BatchMode=yes" + (f" -i {key} -o IdentitiesOnly=yes" if key else "")
+        hooks = "/dev/null"
+        if expected:
+            hooks = Path(__file__).resolve().with_name("knowledge-hooks")
+            need(os.access(hooks / "pre-push", os.X_OK), "knowledge branch check unavailable")
+            env.update(OS_EXCHANGE_REF=LOCAL, OS_EXCHANGE_PREVIOUS=expected)
         try:
-            done = sp.run(["git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null", "-C", str(self.repository), *args], **(dict(stdin=source) if source else dict(input=data)),
+            done = sp.run(["git", "--no-replace-objects", "-c", f"core.hooksPath={hooks}", "-C", str(self.repository), *args], **(dict(stdin=source) if source else dict(input=data)),
                           capture_output=True, env=env, timeout=self.timeout())
         except (OSError, sp.TimeoutExpired) as error:
             raise Later(f"git {args[0]}: {type(error).__name__}") from None
@@ -941,7 +946,7 @@ class Exchange:
                     return 0
                 self.status(sending=local)
                 try:
-                    self.git("push", "-q", "--", self.remote, f"{local}:{LOCAL}", network=True)
+                    self.git("push", "-q", "--", self.remote, f"{local}:{LOCAL}", network=True, expected=remote)
                 except Refused as reason:
                     self.status(problem=str(reason))
                     listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
