@@ -140,6 +140,17 @@ def grow(place, wanted):
         trade.git("update-ref", exchange.LOCAL, commit, tip)
         tip = commit
     trade.build()
+    if count > 0:
+        # Both instances must already share the generated edition, including its browsing pages.
+        # Otherwise the first single-record receipt also imports the entire synthetic Markdown backlog.
+        before, started = disk(trade.folder), time.monotonic()
+        ready = trade.refreshed(tip)
+        paths = trade.git("diff", "--name-only", "--no-renames", "-z", tip, ready, "--").decode().split("\0")[:-1]
+        if not paths or any(not p.startswith("knowledges/") or not exchange.PAGE.fullmatch(p.removeprefix("knowledges/")) for p in paths):
+            raise RuntimeError("The synthetic browsing baseline must change Markdown only")
+        trade.git("update-ref", exchange.LOCAL, ready, tip)
+        print(f"Fixture: {count} extra knowledges, {len(paths)} Markdown changes, "
+              f"{(disk(trade.folder) - before) / 1048576:.2f} MiB retained, {time.monotonic() - started:.2f} s", flush=True)
 
 
 def sample(entry, key, title):

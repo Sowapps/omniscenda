@@ -2,6 +2,8 @@
 
 ## Granularity before automatic writing
 
+The [performance rehearsal](../../../tools/dev/checks/operations.py) prepares the browsing pages of the synthetic baseline before testing incremental exchange. It reports the initial Markdown population separately and checks its changed paths. The current catalogue, limits and measured operations are unchanged.
+
 The title worker checks the initial allowance before choosing a subject. Both discovery stages keep measured tokens and a separate accounting total for confirmed dispatches without a reading, including failures. An implicit completion first resumes a pending reading of its just-delivered edition. A scheduled completion keeps the explicit request identity.
 
 For non-web Codex turns an early notification from the isolated thread establishes usage even on loss of the start reply. The worker checks for a conflicting identifier before validating the item list in a start reply or a turn notification. A conflict invalidates the attribution. No early notification is accepted as an editorial answer.
