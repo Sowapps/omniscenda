@@ -592,6 +592,7 @@ class _Turn:
             type(turn_id) is not str or not turn_id
             or self.observed_id not in (None, turn_id) or self.turn_id not in (None, turn_id)
         ):
+            self.observed_id = None  # A conflicting start reply invalidates early usage attribution.
             raise _Unavailable("codex_turn_mismatch")
         self.observed_id = turn_id
 
@@ -962,7 +963,8 @@ def _codex_turn(prompt, schema_bytes, model, effort, timeout, *, usage, telemetr
                 searches.extend(turn.searches.values())
                 if usage is not None:
                     usage.update(turn.usage, requests=1)
-            if not web and usage is not None and turn.turn_id is not None:
+            # A matching notification can precede the reply to turn/start, even if the reply is lost.
+            if not web and usage is not None and turn.observed_id is not None:
                 usage.update(turn.usage, requests=1)
         server.request("thread/unsubscribe", {"threadId": thread_id})
     if web and not any(event["status"] == "completed" and event["action"] == "search"

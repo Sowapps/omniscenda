@@ -8,6 +8,8 @@ Check the allowance before each dispatch. A pending reading can resume on a deli
 
 Include initial title selection in the preflight. Keep observed costs and account conservatively for a confirmed turn without a measurement, even when discovery fails. A repeated direct completion with an outstanding reading must not start another edition to recover that reading.
 
+Account for an unambiguous Codex usage notification on the isolated thread even when it precedes the start reply. Never attribute a conflicting turn's measurement.
+
 Qualify the isolated example through the application's own adapter with the exact installed Codex 0.180.0 protocol. Keep 0.179.0 compatibility, account, isolation, quota and unknown-version checks.
 
 For a direct title, a completion or a missing point from a question, OS agents apply the [discovery guide](../../../app/manual/discovery.md) before writing. Consider broader subjects, components and other related subjects. Explain what belongs within this subject, what warrants a distinct knowledge and what remains undecided. The required answer and the boundaries of the knowledge are separate decisions. Never require a single parent or infer one from storage, creation order or title alone.
