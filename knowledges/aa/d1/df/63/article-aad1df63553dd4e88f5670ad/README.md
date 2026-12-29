@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Discours et programmes](../../../../../navigation/histoire/discours-et-programmes.md)
 
-Le plan Marshall est le programme d’aide des États-Unis au relèvement de l’Europe après la Seconde Guerre mondiale. Après le vote du Congrès, le président Harry Truman a signé le 3 avril 1948 la loi d’aide extérieure dont le titre Ier encadrait ce programme. Le projet présenté au Congrès concernait seize pays d’Europe occidentale. L’Union soviétique a refusé d’y prendre part et a empêché les États d’Europe de l’Est placés sous sa domination de s’y joindre. Durant les premières années, l’aide a été versée principalement sous forme de dons, complétés par des prêts. 〔1, 2, 3, 4〕
+Le plan Marshall est le programme d’aide des États-Unis au relèvement de l’Europe après la [Seconde Guerre mondiale](../../../../../17/a9/ee/10/article-17a9ee1040ad8df985dfb868/README.md). Après le vote du Congrès, le président Harry Truman a signé le 3 avril 1948 la loi d’aide extérieure dont le titre Ier encadrait ce programme. Le projet présenté au Congrès concernait seize pays d’Europe occidentale. L’Union soviétique a refusé d’y prendre part et a empêché les États d’Europe de l’Est placés sous sa domination de s’y joindre. Durant les premières années, l’aide a été versée principalement sous forme de dons, complétés par des prêts. 〔1, 2, 3, 4〕
 
 ## L’initiative proposée à Harvard
 

@@ -6,7 +6,7 @@ L’Empire State Building est un gratte-ciel Art déco de Midtown Manhattan, à 
 
 ## Conception et matériaux
 
-Le cabinet Shreve, Lamb &amp; Harmon a conçu le bâtiment sous la direction de William F. Lamb. La structure porteuse en acier est habillée d’une façade en calcaire de l’Indiana et en granit, avec des éléments en aluminium et en acier inoxydable. 〔1, 2, 3〕
+Le cabinet Shreve, Lamb &amp; Harmon a conçu le bâtiment sous la direction de William F. Lamb. La structure porteuse en [acier](../../../../../69/dc/44/85/article-69dc4485fa131555c373ea8f/README.md) est habillée d’une façade en calcaire de l’Indiana et en granit, avec des éléments en aluminium et en acier inoxydable. 〔1, 2, 3〕
 
 ## Observatoires et sommet
 
@@ -22,7 +22,7 @@ La silhouette de la tour ne relève pas seulement d’un choix esthétique. Le r
 
 ## Des bureaux vides au succès touristique
 
-Le 1er mai 1931, le président Herbert Hoover donna le signal de l’ouverture en pressant un bouton à Washington. La cérémonie masquait une situation commerciale difficile : lancé avant la crise, l’immeuble arrivait sur le marché en pleine dépression. Une grande partie des bureaux ne trouva pas preneur, ce qui lui valut le surnom moqueur d’« Empty State Building », l’immeuble « vide ». D’après la notice d’EBSCO, des employés furent même chargés d’allumer des lampes la nuit pour faire croire à une occupation complète. Selon les archives municipales, les locaux ne furent entièrement loués qu’après la Seconde Guerre mondiale. Les visiteurs compensèrent en partie ce manque de locataires. Selon la notice d’EBSCO, qui ne précise pas l’année, l’observatoire du quatre-vingt-sixième étage rapportait près de 2 millions de dollars par an et contribuait à maintenir l’affaire à flot. L’accueil du public est resté depuis, avec la location de bureaux, l’une des deux activités de l’immeuble. Le cinéma renforça très tôt cette notoriété : en 1933, la tour servit de décor à la scène culminante de « King Kong ». Elle devint ainsi un symbole de New York alors même que sa fonction première, la location de bureaux, restait fragile. 〔4, 5, 6〕
+Le 1er mai 1931, le président Herbert Hoover donna le signal de l’ouverture en pressant un bouton à Washington. La cérémonie masquait une situation commerciale difficile : lancé avant la crise, l’immeuble arrivait sur le marché en pleine dépression. Une grande partie des bureaux ne trouva pas preneur, ce qui lui valut le surnom moqueur d’« Empty State Building », l’immeuble « vide ». D’après la notice d’EBSCO, des employés furent même chargés d’allumer des lampes la nuit pour faire croire à une occupation complète. Selon les archives municipales, les locaux ne furent entièrement loués qu’après la [Seconde Guerre mondiale](../../../../../17/a9/ee/10/article-17a9ee1040ad8df985dfb868/README.md). Les visiteurs compensèrent en partie ce manque de locataires. Selon la notice d’EBSCO, qui ne précise pas l’année, l’observatoire du quatre-vingt-sixième étage rapportait près de 2 millions de dollars par an et contribuait à maintenir l’affaire à flot. L’accueil du public est resté depuis, avec la location de bureaux, l’une des deux activités de l’immeuble. Le cinéma renforça très tôt cette notoriété : en 1933, la tour servit de décor à la scène culminante de « King Kong ». Elle devint ainsi un symbole de New York alors même que sa fonction première, la location de bureaux, restait fragile. 〔4, 5, 6〕
 
 ## Un bombardier percute la tour dans le brouillard
 

@@ -6,7 +6,7 @@ La lyophilisation est un procédé de séchage à froid qui sert à conserver de
 
 ## Origine et diffusion
 
-L'Institute of Food Technologists, une société savante américaine consacrée à l'alimentation, attribue l'invention du procédé à Arsène d'Arsonval, qui l'aurait mis au point au Collège de France, à Paris, en 1906. Né en 1851 et formé à la médecine, d'Arsonval n'a jamais exercé en cabinet ni à l'hôpital. Il s'est consacré à la recherche et à une activité d'ingénieur. Il a occupé la chaire de médecine du Collège de France de 1894 à 1930. Selon la même société savante, la technique a été largement employée pendant la Seconde Guerre mondiale pour conserver le sérum sanguin, puis la lyophilisation industrielle des aliments a commencé dans les années 1950. Ce récit résume une histoire plus longue : il n'établit pas que personne n'avait desséché de matière congelée avant 1906. 〔1, 5〕
+L'Institute of Food Technologists, une société savante américaine consacrée à l'alimentation, attribue l'invention du procédé à Arsène d'Arsonval, qui l'aurait mis au point au Collège de France, à Paris, en 1906. Né en 1851 et formé à la médecine, d'Arsonval n'a jamais exercé en cabinet ni à l'hôpital. Il s'est consacré à la recherche et à une activité d'ingénieur. Il a occupé la chaire de médecine du Collège de France de 1894 à 1930. Selon la même société savante, la technique a été largement employée pendant la [Seconde Guerre mondiale](../../../../../17/a9/ee/10/article-17a9ee1040ad8df985dfb868/README.md) pour conserver le sérum sanguin, puis la lyophilisation industrielle des aliments a commencé dans les années 1950. Ce récit résume une histoire plus longue : il n'établit pas que personne n'avait desséché de matière congelée avant 1906. 〔1, 5〕
 
 ## Les étapes du séchage
 

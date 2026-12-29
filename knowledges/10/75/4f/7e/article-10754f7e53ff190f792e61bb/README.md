@@ -6,7 +6,7 @@ Le Haleakalā est un volcan bouclier de l’île de Maui, à Hawaï. Son point c
 
 ## Un édifice de point chaud
 
-Le volcan appartient à une chaîne née du déplacement d’une plaque tectonique au-dessus d’un point chaud du manteau. Les roches visibles sur ses flancs et dans le parc témoignent de plusieurs phases d’activité. Dans la vallée de Kīpahulu, des roches volcaniques de la phase Hāna recouvrent des dépôts plus anciens de la phase Kula. 〔1, 2〕
+Le volcan appartient à une chaîne née du déplacement d’une [plaque tectonique](../../../../../85/3c/3e/cf/article-853c3ecfcbe771046850e2ed/README.md) au-dessus d’un point chaud du manteau. Les roches visibles sur ses flancs et dans le parc témoignent de plusieurs phases d’activité. Dans la vallée de Kīpahulu, des roches volcaniques de la phase Hāna recouvrent des dépôts plus anciens de la phase Kula. 〔1, 2〕
 
 ## Du sommet à la côte
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Actes juridiques](../../../../../navigation/histoire/actes-juridiques.md)
 
-La loi américaine du prêt-bail a été approuvée le 11 mars 1941, pendant la Seconde Guerre mondiale. Le texte permettait de fournir du matériel de défense à des gouvernements étrangers dont le président jugeait la défense vitale pour celle des États-Unis. D’abord destinée surtout au Royaume-Uni, l’aide a été étendue la même année à la Chine, puis à l’Union soviétique. Selon la synthèse de Wikipédia, elle a atteint au total 50,1 milliards de dollars de l’époque, soit 17 % des dépenses de guerre américaines. 〔1, 2, 3〕
+La loi américaine du prêt-bail a été approuvée le 11 mars 1941, pendant la [Seconde Guerre mondiale](../../../../../17/a9/ee/10/article-17a9ee1040ad8df985dfb868/README.md). Le texte permettait de fournir du matériel de défense à des gouvernements étrangers dont le président jugeait la défense vitale pour celle des États-Unis. D’abord destinée surtout au Royaume-Uni, l’aide a été étendue la même année à la Chine, puis à l’Union soviétique. Selon la synthèse de Wikipédia, elle a atteint au total 50,1 milliards de dollars de l’époque, soit 17 % des dépenses de guerre américaines. 〔1, 2, 3〕
 
 ## Le débat sur l’aide au Royaume-Uni
 
