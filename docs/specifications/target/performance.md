@@ -33,6 +33,10 @@ The operator approved the plan OS-MEMOIRE version 2 on 28 December 2026. [Reader
 
 ## Qualification
 
+The sender, receiver and disposable remote must share the same history immediately before the single change to exchange. Include prior test withdrawals in their baseline. Fail if the measured send does not report exactly one knowledge.
+
+Measure the receipt of one knowledge from a shared baseline. When the fixture generates additional knowledges, prepare their Markdown in the private copy before cloning the second instance. Report this initial backlog separately and verify that the preparation changes only browsing pages. Keep the limits and measurement of subsequent sends and receipts unchanged, including all page changes caused by the measured operations.
+
 One command measures the memory, the time and the disk of every operation, with the present knowledges and with 2,000 whose words, links and lengths vary. It names the limit of each one. An operation that exceeds it, fails, or has no measure ends the command with an error. The gate before an integration refuses a change of the application without these measures on its exact code. The two measures hold two real numbers of knowledges, the same for every operation, and the second one is the larger. What an operation writes for its caller counts in its disk. What it is writing at the same moment, temporary files included, has a limit of its own. The time of a page is the middle one of three visits, and none may take twice the limit. An operation is measured through the entry that people use.
 
 ## Finding an operation again

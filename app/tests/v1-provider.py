@@ -130,6 +130,14 @@ def run_codex(unit="tokens"):
 
 
 class Integration(unittest.TestCase):
+    def test_isolated_structured_turn_on_both_qualified_versions(self):
+        for version in ("0.179.0", "0.180.0"):
+            service = Service()
+            service.version = version
+            with self.subTest(version=version), offline_service(service):
+                _, result = run_codex()
+                self.assertEqual((result["status"], result["actual"], service.turns), ("completed", 12, 1))
+
     def test_readiness_does_not_claim_a_search(self):
         service = Service()
         with offline_service(service):
@@ -338,6 +346,37 @@ class QuotaMeasurement(unittest.TestCase):
 
 
 class LiveSearch(unittest.TestCase):
+    def test_usage_before_interrupted_start_reply_requires_one_matching_turn(self):
+        for conflict, expected in (("lost", dict(requests=1, total_tokens=12)), ("other", {}), ("invalid", {}), ("event", {})):
+            service, usage = Service(), {}
+            request = service.request
+
+            def early(method, params, notify=None):
+                if method != "turn/start":
+                    return request(method, params, notify)
+                notify(dict(method="thread/tokenUsage/updated", params=dict(threadId="sample", turnId="turn", tokenUsage=service.usage)))
+                if conflict == "event":
+                    notify(dict(method="turn/started", params=dict(threadId="sample", turn=dict(id="different", items=None))))
+                if conflict != "lost":
+                    return dict(turn=dict(id="different", items=[] if conflict == "other" else None))
+                raise RuntimeError("interrupted before start reply")
+
+            with self.subTest(conflict=conflict), offline_service(service), patch.object(service, "request", early), self.assertRaises(RuntimeError):
+                self.invoke(usage=usage)
+            self.assertEqual(usage, expected)
+
+    def test_non_web_interruption_keeps_the_confirmed_usage(self):
+        service, usage = Service(), {}
+        actual = provider._Turn.run
+
+        def cut(*args, **kw):
+            actual(*args, **kw)
+            raise RuntimeError("interruption after dispatch")
+
+        with offline_service(service), patch.object(provider._Turn, "run", cut), self.assertRaises(RuntimeError):
+            self.invoke(usage=usage)
+        self.assertEqual(usage, dict(requests=1, total_tokens=12))
+
     schema = {"type": "object", "properties": {"claim": {"type": "string"}},
               "required": ["claim"], "additionalProperties": False}
     search = {"type": "webSearch", "id": "private-search-id", "query": "IANA registry",
@@ -417,16 +456,16 @@ class LiveSearch(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "codex_unexpected_turn_item"):
                 self.invoke()
 
-    def test_requires_the_pinned_version_and_chatgpt_before_dispatch(self):
+    def test_requires_a_qualified_version_and_chatgpt_before_dispatch(self):
         service = Service()
         with offline_service(service):
             service.version = "0.179.1"
             with self.assertRaisesRegex(RuntimeError, "codex_protocol_version_unverified"):
                 self.invoke(web=True, searches=[])
-            service.version = "0.179.0"
             service.account_type = "apiKey"
-            with self.assertRaisesRegex(RuntimeError, "chatgpt_account_unverified"):
-                self.invoke(web=True, searches=[])
+            for service.version in ("0.179.0", "0.180.0"):
+                with self.assertRaisesRegex(RuntimeError, "chatgpt_account_unverified"):
+                    self.invoke(web=True, searches=[])
         self.assertEqual(service.turns, 0)
 
     def test_requires_strict_schema_and_isolation_with_web_enabled(self):

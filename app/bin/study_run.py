@@ -280,6 +280,8 @@ class StudyRun:
                 # The application never reads the operator workspace. The study receives its own copy.
                 private(home / "recover.json", json.loads(lost.read_bytes()))
                 lost = home / "recover.json"
+            if self.article.get("outline"):
+                private(home / "outline.json", self.article["outline"])
             deadline = int(self.started + minutes * 60 - DELIVERY)
             before, stalled = None, 0
             while True:
@@ -295,6 +297,7 @@ class StudyRun:
                                         *(["--completion-reason=" + self.article["reason"]] if self.article.get("reason") else []),
                                         *(["--meaning=" + self.article["meaning"]] if self.article.get("meaning") else []),
                                         *(["--cover=" + self.article["cover"]] if self.article.get("cover") else []),
+                                        *(["--outline"] if self.article.get("outline") else []),
                                         "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
                 study = self.study(home)
                 need(study, "OS refused to start: " + done.stderr.strip()[-300:])

@@ -1,5 +1,21 @@
 # Acquisition policy and scale
 
+## Granularity before automatic writing
+
+The [current private decision](../current/acquisition.md#granularity-before-automatic-writing) covers title writing and completion. Publication of links and requests for additional subjects retain their own authorization paths.
+
+Check the allowance before each dispatch. A pending reading can resume on a delivery retry. Require direct support at the stated scope and a separate identity excerpt for an existing target. For example, a piston in one cylinder does not establish a component of every lift.
+
+Include initial title selection in the preflight. Keep observed costs and account conservatively for a confirmed turn without a measurement, even when discovery fails. A repeated direct completion with an outstanding reading must not start another edition to recover that reading.
+
+Account for an unambiguous Codex usage notification on the isolated thread even when it precedes the start reply. Never attribute a conflicting turn's measurement, including when its item list is malformed.
+
+Qualify the isolated example through the application's own adapter with the exact installed Codex 0.180.0 protocol. Keep 0.179.0 compatibility, account, isolation, quota and unknown-version checks.
+
+For a direct title, a completion or a missing point from a question, OS agents apply the [discovery guide](../../../app/manual/discovery.md) before writing. Consider broader subjects, components and other related subjects. Explain what belongs within this subject, what warrants a distinct knowledge and what remains undecided. The required answer and the boundaries of the knowledge are separate decisions. Never require a single parent or infer one from storage, creation order or title alone.
+
+Keep the proposals private. An independent reader checks the relation against a specific passage and verifies identity before an existing target can be associated. Unclear identities and unsupported links stay open without holding up supported writing. A missing subject is a proposal only. Retrying work or finding a subject later must not duplicate it or trigger another acquisition. A fully answered question needs no writing.
+
 ## Resuming live editorial work
 
 For dedicated live investigations return writing defects to the author with reasons. A mechanical writing defect takes precedence over a new model review. Apply this to a settled initial response with an incorrect reference list as well. Preserve that response. Require independent fresh reads before accepting a corrected selection. A changed receipt or uncertain dispatch is never a writing defect. A correction can use the next authorized call even if no capacity remains for a subsequent opinion. Resume from that exact draft. Require fresh independent judgments on every changed candidate. A review must be able to open every cited work even if successive revisions accumulated more than the initial discovery allowance. Preserve the limit on unrelated discovery. Preserve all earlier costs and decisions. Detect non-progress without turning a repeated defect into editorial approval or an irreversible refusal.

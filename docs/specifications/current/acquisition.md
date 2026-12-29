@@ -1,5 +1,23 @@
 # Acquisition and decisions
 
+## Granularity before automatic writing
+
+The [performance rehearsal](../../../tools/dev/checks/operations.py) prepares the browsing pages of the synthetic baseline before testing incremental exchange. It reports the initial Markdown population separately and checks its changed paths. The current catalogue, limits and measured operations are unchanged.
+
+The receiver and remote are both copied after the withdrawal trial. The actual send must report one knowledge or the rehearsal fails.
+
+The title worker checks the initial allowance before choosing a subject. Both discovery stages keep measured tokens and a separate accounting total for confirmed dispatches without a reading, including failures. An implicit completion first resumes a pending reading of its just-delivered edition. A scheduled completion keeps the explicit request identity.
+
+For non-web Codex turns an early notification from the isolated thread establishes usage even on loss of the start reply. The worker checks for a conflicting identifier before validating the item list in a start reply or a turn notification. A conflict invalidates the attribution. No early notification is accepted as an editorial answer.
+
+The [title worker](../../../app/bin/title_acquisition.py) asks for a private outline before the first draft of a new title or a completion. This includes writings opened for unanswered points. A covered question has no writing. Work already drafted without an outline keeps its mandate. The [scope agent](../../../app/bin/v1_granularity.py) shares the common discovery questions and representation choices with draft discovery. A study keeps its answers and up to twelve proposals in `outline.json`. The author receives them as research leads alongside the requested point. The point does not define the whole subject.
+
+Before delivery a fresh reader checks the proposals against the accepted edition. Only an exact excerpt of a referenced part and an affirmative opinion can support a finding. The candidate must be unambiguous and distinct from the subject. A private target includes its edition. Missing subjects remain proposals. The private `outline-review.json` binds the results to the text and candidates. An interrupted or unaffordable reading leaves pending findings without targets. A delivery retry reuses unchanged decisions. This is a snapshot with no background scheduling, automatic public relation or separate publication. A later catalogue change alone does not reopen delivered work.
+
+The [isolated tests](../../../app/tests/v1-granularity.py) cover creation order, non-evidence, ambiguous identity, conflicting scope and retry. The [exchange rehearsal](../../../app/tests/v1-exchange-rehearsal.py) exercises transfer to the author and delivery with a relation left open.
+
+The reader distinguishes direct support from an example about one component or subtype. An existing target requires a second exact excerpt from its own introduction. The worker reserves the editorial estimate before dispatch, including room for the first draft at planning time. This is a preflight estimate. The client reports actual usage after the turn. Only a settled review is reused on retry. An explicit retry of the same delivered study can finish a pending reading against the unchanged edition without rewriting it.
+
 ## Live incident delivery
 
 The dedicated investigation CLI records technical exceptions, incomplete reports, incomplete inspections and repeated invalid responses in an owner-only outbox. The two recipients have separate acknowledgments. Unacknowledged items persist through recovery. Delivery requires a supervisor transport and a configured operator channel. A local event alone is not delivery. A write failure during error handling retains the original error with a supervisor fallback notice. The FORGE supervisor checks available resources between authorized calls. This does not install a background service on another host.

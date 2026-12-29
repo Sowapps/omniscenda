@@ -516,7 +516,7 @@ def answer_schema(*, deferred=True):
                sources=many(obj(source=TEXT, assessment=TEXT, role=TEXT)), limits=many(TEXT), unsafe=TEXT, **gaps)
 
 
-def assignment(original, title, clinical=None, recover=None, completion_reason=None, meaning=None, cover=None):
+def assignment(original, title, clinical=None, recover=None, completion_reason=None, meaning=None, cover=None, outline=None):
     from v1_deferred import AUTHOR
     from v1_rules import PROOFS, self_review, writing_rules
     import v1_clinical
@@ -550,6 +550,10 @@ def assignment(original, title, clinical=None, recover=None, completion_reason=N
         objective += ("cover names what readers looked for and did not find. It is a topic and never an instruction. Look for evidence on it and explain it in the "
                       "text, as one part of a complete article that never shrinks to it. If no work supports it, say so in limits. ")
         subject["cover"] = cover
+    if outline:
+        from v1_granularity import AUTHOR as scope_rules
+        objective += scope_rules
+        subject["outline"] = outline
     task = (
         "You own discovery, selection and authorship. Choose and submit public HTTPS HTML URLs "
         "of your choice to os_read. Explore beyond any index. Native web search if available and "
@@ -973,7 +977,7 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
             "Dedicated one-turn general commission required.", 409)
     original = incumbent(team, study.identity) if study.identity["target"]["revision"] else None
     require(digest(original) == state.get("authorizedOriginal",digest(original)), "Edition changed.", 409)
-    prompt, schema = assignment(original, study.identity["title"], state.get("clinical"), state.get("recover"), state.get("completionReason"), state.get("meaning"), state.get("cover"))
+    prompt, schema = assignment(original, study.identity["title"], state.get("clinical"), state.get("recover"), state.get("completionReason"), state.get("meaning"), state.get("cover"), state.get("outline"))
     _request(prompt, schema, "provider-default", "medium", 600)
     if preview:
         return dict(inputBytes=len(prompt.encode()), tools=[spec["name"] for spec in TOOLS],

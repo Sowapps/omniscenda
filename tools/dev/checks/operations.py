@@ -140,6 +140,17 @@ def grow(place, wanted):
         trade.git("update-ref", exchange.LOCAL, commit, tip)
         tip = commit
     trade.build()
+    if count > 0:
+        # Both instances must already share the generated edition, including its browsing pages.
+        # Otherwise the first single-record receipt also imports the entire synthetic Markdown backlog.
+        before, started = disk(trade.folder), time.monotonic()
+        ready = trade.refreshed(tip)
+        paths = trade.git("diff", "--name-only", "--no-renames", "-z", tip, ready, "--").decode().split("\0")[:-1]
+        if not paths or any(not p.startswith("knowledges/") or not exchange.PAGE.fullmatch(p.removeprefix("knowledges/")) for p in paths):
+            raise RuntimeError("The synthetic browsing baseline must change Markdown only")
+        trade.git("update-ref", exchange.LOCAL, ready, tip)
+        print(f"Fixture: {count} extra knowledges, {len(paths)} Markdown changes, "
+              f"{(disk(trade.folder) - before) / 1048576:.2f} MiB retained, {time.monotonic() - started:.2f} s", flush=True)
 
 
 def sample(entry, key, title):
@@ -198,7 +209,8 @@ def step(place, name):
     elif name == "withdraw a knowledge":
         trade.accept(exchange.withdraw(exchange.Catalogue(trade.current(), "forge").dossiers()[key]))
     elif name == "send":
-        trade.send()
+        sent = trade.send()
+        assert sent == 1, f"expected one knowledge to send, got {sent}"
     elif name == "receive nothing":
         trade.receive()
     elif name == "receive a knowledge":
@@ -527,10 +539,10 @@ def measure(args):
                     table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge", place / "written"]))
                     shutil.rmtree(place / "written", ignore_errors=True)
             if args.only in (None, "exchange"):
-                sp.run(["git", "clone", "-q", "--bare", str(place / "knowledge/repository"), str(place / "remote.git")], check=True, capture_output=True)
                 for name, limit in LIMITS["exchange"].items():
                     if name == "send":
-                        # The other instance holds everything except what is about to leave.
+                        # The remote and the other instance also have the withdrawal just measured.
+                        sp.run(["git", "clone", "-q", "--bare", str(place / "knowledge/repository"), str(place / "remote.git")], check=True, capture_output=True)
                         shutil.copytree(place / "knowledge", place / "other", copy_function=os.link)
                         *_, fault = alone(place, env, "add a knowledge: des autres", ())
                         if fault:
