@@ -20,7 +20,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "2e6cda0c8f3351d4bf80882e8d4b64064945711d70ce3e0a425245e7cfba52b1": [
+      [
+        817,
+        824,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "0a3fee4b7f1fcf546a16ef47b44d7427b24e6b49c149c5bef955c322a0098548": [
+      [
+        443,
+        451,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Mue",
     "proper": false,
