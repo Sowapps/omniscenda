@@ -1,9 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a4316e78cf6d855209568b6f24d360698de03480a9abba1f0a96b1201067a8c1": [
+      [
+        654,
+        661,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "78197aab78c8116e578d463edfb3493027a4431d2f7df985983cd6f72c00cf84": [
+      [
+        70,
+        75,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ]
+  },
+  "refused": {
+    "a4316e78cf6d855209568b6f24d360698de03480a9abba1f0a96b1201067a8c1": [
+      [
+        566,
+        575,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "d1c1330e3fdc0c5fb9c8a0f986af73c0703bf9784dd1863826e48f1585beebb1": [
+      [
+        473,
+        482,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        1476,
+        1481,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "04cda65c4cb806f0d1f3c7199dceabb3c53a4934f3e9f8918b6ebb5da70b6e61": [
+      [
+        1146,
+        1160,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
   "names": {
     "title": "Hydroélectricité",
+    "proper": false,
     "forms": [
+      "Hydroélectricité",
       "énergie hydroélectrique",
       "électricité hydraulique",
       "électricité hydroélectrique"
