@@ -1,0 +1,212 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-631759926d77a8479eeeb279",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'implication logique est, en logique mathématique, le connecteur binaire qui relie deux propositions P et Q pour former « si P, alors Q ». Un connecteur est un signe qui assemble des propositions en une proposition nouvelle. En logique classique, où chaque proposition est soit vraie, soit fausse, l'implication est fausse dans un seul cas : lorsque P est vraie et Q fausse. Elle est vraie dans tous les autres. On la note souvent P → Q, parfois P ⊃ Q, et on l'appelle aussi implication matérielle ou conditionnel matériel. Elle ressemble au « si… alors » de la langue courante sans lui être identique. Cet écart nourrit des discussions philosophiques et a contribué à faire naître d'autres logiques.",
+  "leadRefs": [
+    "source-e34f364ebaa3137d12dd44d8",
+    "source-92072d91582f6d9d71bed72c",
+    "source-2cd938ecd43c7294a4e950ec"
+  ],
+  "policy": {
+    "attribution": "Implication logique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Définition et table de vérité",
+      "refs": [
+        "source-e34f364ebaa3137d12dd44d8",
+        "source-92072d91582f6d9d71bed72c",
+        "source-2cd938ecd43c7294a4e950ec",
+        "source-d0749ed023e76fe6d3c34155"
+      ],
+      "text": "Dans « si P, alors Q », la proposition P est l'antécédent et Q le conséquent. La valeur de l'ensemble, vrai ou faux, dépend seulement de celles de P et de Q. On peut donc la définir par une table de vérité, c'est-à-dire un tableau qui passe en revue toutes les combinaisons possibles. Il y en a quatre. Si P et Q sont vraies, l'implication est vraie. Si P est vraie et Q fausse, elle est fausse. Si P est fausse, elle est vraie, que Q soit vraie ou fausse.\n\nPrenons la règle « si une carte porte un D sur une face, alors elle porte un 7 sur l'autre ». Une carte qui associe D et 7 la respecte. Une carte sans D la respecte aussi, avec ou sans 7, car la règle n'exige rien d'elle. Seule une carte qui associe D à autre chose que 7 la contredit.\n\nCette définition revient à dire « P est fausse, ou Q est vraie, ou les deux ». L'implication s'exprime ainsi au moyen de la négation et du « ou » non exclusif : P → Q équivaut à « non P ou Q »."
+    },
+    {
+      "heading": "Réciproque et contraposée",
+      "refs": [
+        "source-92072d91582f6d9d71bed72c",
+        "source-e34f364ebaa3137d12dd44d8",
+        "source-d0749ed023e76fe6d3c34155"
+      ],
+      "text": "L'ordre des deux propositions compte. La réciproque de « si P, alors Q » est « si Q, alors P ». Elle dit autre chose : quand P est fausse et Q vraie, l'implication de départ est vraie, mais sa réciproque est fausse. Dans l'exemple des cartes, la règle « si D, alors 7 » n'interdit pas qu'un 7 se trouve au dos d'une autre lettre.\n\nLa contraposée est « si non Q, alors non P ». D'après la définition, elle n'est fausse que si « non Q » est vraie et « non P » fausse, donc si Q est fausse et P vraie. C'est exactement le cas où l'implication de départ est fausse. En logique classique, une implication et sa contraposée ont donc toujours la même valeur. Une carte qui ne porte pas de 7 ne doit pas porter de D : cette phrase énonce la même règle sous une autre forme."
+    },
+    {
+      "heading": "Rôle dans le raisonnement",
+      "refs": [
+        "source-e34f364ebaa3137d12dd44d8",
+        "source-92072d91582f6d9d71bed72c"
+      ],
+      "text": "Affirmer une implication ne revient à affirmer ni P ni Q. Pour conclure que Q est vraie, il faut disposer à la fois de l'implication et de P. Cette règle de déduction porte le nom latin de modus ponens. À l'inverse, pour réfuter une implication, il faut établir que P est vraie et que Q est fausse. Montrer que P est fausse ne la réfute pas, puisque cela suffit au contraire à la rendre vraie.\n\nUne conséquence frappante concerne les contradictions. Une proposition de la forme « P et non P » est toujours fausse. Placée comme antécédent, elle rend donc vraie n'importe quelle implication. C'est le principe d'explosion, que la tradition latine nomme ex falso quodlibet : si l'on accepte une seule contradiction, on doit accepter toutes les propositions."
+    },
+    {
+      "heading": "De Philon à Russell",
+      "refs": [
+        "source-c51ee56138ccd37b12c622d4",
+        "source-2cd938ecd43c7294a4e950ec",
+        "source-631dd7223401a531c184267e"
+      ],
+      "text": "Le critère de vérité est bien plus ancien que son écriture symbolique. Philon le Dialecticien, philosophe grec actif vers 300 av. J.-C., tenait un conditionnel pour vrai sauf si son antécédent est vrai et son conséquent faux. Sextus Empiricus rapporte que, selon lui, il y a trois manières pour un conditionnel d'être vrai et une seule d'être faux. Son maître Diodore Cronos était plus exigeant : il fallait que l'antécédent ne puisse jamais conduire à une conclusion fausse. Le stoïcien Chrysippe critiqua ensuite les deux positions.\n\nUn article déposé sur arXiv, « In Defence of the Material Conditional », attribue l'introduction du connecteur formel à Gottlob Frege. Il rappelle aussi que Whitehead et Russell relevèrent en 1910 son équivalence avec « non A ou B ».\n\nDans The Principles of Mathematics, paru en 1903, Bertrand Russell admettait déjà que les propositions fausses impliquent toutes les propositions. Il s'en servait pour résoudre un paradoxe publié par Lewis Carroll en 1894. Supposons que q implique r, et que p implique « q implique non r ». Le paradoxe concluait que p est fausse, car q ne pourrait impliquer à la fois r et non r. Russell répond que ces deux implications sont vraies ensemble dès que q est fausse. On peut seulement conclure que p implique non q."
+    },
+    {
+      "heading": "Les paradoxes de l'implication matérielle",
+      "refs": [
+        "source-2cd938ecd43c7294a4e950ec",
+        "source-e34f364ebaa3137d12dd44d8"
+      ],
+      "text": "Deux conséquences de la définition heurtent l'intuition : une proposition fausse implique n'importe quelle proposition, et une proposition vraie est impliquée par n'importe laquelle. « Si les licornes existent, alors 2+2=4 » est ainsi une implication vraie, alors que rien ne relie les deux énoncés. On parle de paradoxes de l'implication matérielle. Il ne s'agit pas de contradictions internes à la logique classique, mais d'un désaccord entre ses formules et le sens ordinaire de « si… alors ». L'implication n'affirme en effet aucun lien de cause à effet entre P et Q.\n\nLes philosophes ne s'accordent pas sur la portée de ces paradoxes. Strawson soutenait en 1952 qu'une phrase en « si » suggère que l'antécédent donne une raison de croire au conséquent. Grice, dans un ouvrage de 1989, défendait la définition classique : elle fournirait le sens littéral, et notre gêne viendrait des usages de la conversation. Edgington objectait en 1995 que cette défense cadre mal avec notre façon réelle de juger ces phrases. Ces trois positions sont connues ici par le résumé qu'en donne l'article d'arXiv déjà cité. Son auteur estime pour sa part que les paradoxes disparaissent si l'on distingue deux notions de vérité.\n\nUne autre difficulté touche les hypothèses contraires aux faits, comme « si cela n'avait pas eu lieu, alors… ». Leur antécédent étant faux, l'implication matérielle les rendrait toutes vraies, même les plus absurdes. Les théoriciens cherchent donc à les analyser autrement, sans s'accorder sur la méthode."
+    },
+    {
+      "heading": "L'implication dans d'autres logiques",
+      "refs": [
+        "source-2cd938ecd43c7294a4e950ec",
+        "source-e34f364ebaa3137d12dd44d8",
+        "source-57ad0ff610b57045c1bb4c5d"
+      ],
+      "text": "Certains logiciens ont proposé des implications plus exigeantes. En 1912, C. I. Lewis jugea l'implication matérielle incapable d'exprimer une implication véritable. Il lui opposa l'implication stricte, qui n'est vraie que si Q découle nécessairement de P. Elle conserve toutefois le principe d'explosion, que Lewis acceptait. Les logiques de la pertinence vont plus loin : elles affaiblissent certains principes afin que les paradoxes ne puissent plus être démontrés.\n\nLa logique intuitionniste part d'une autre idée. Une proposition n'y est tenue pour vraie que si l'on peut en construire une preuve. Elle n'admet donc pas en général le tiers exclu, principe selon lequel « P ou non P » est toujours vrai. Dans cette lecture, dite de Brouwer, Heyting et Kolmogorov, l'implication correspond à un type de fonctions : prouver « si P, alors Q », c'est donner un procédé qui fait passer d'une preuve de P à une preuve de Q. Ce rapprochement entre propositions et types, entre preuves et programmes, est appelé correspondance de Curry-Howard.\n\nL'implication classique reste pourtant très employée, notamment pour sa simplicité."
+    },
+    {
+      "heading": "Une règle difficile à vérifier intuitivement",
+      "refs": [
+        "source-d0749ed023e76fe6d3c34155",
+        "source-b641f9e94d569fd54df021e5"
+      ],
+      "text": "Le psychologue Peter Wason a conçu au milieu des années soixante une épreuve qui montre combien l'implication est délicate à manier. On présente quatre cartes, qui portent chacune une information sur chaque face, mais dont une seule face est visible. On donne aussi une règle de la forme « si P, alors Q », qui relie les deux faces d'une même carte. Il faut désigner les cartes à retourner pour savoir si la règle est respectée.\n\nSupposons que chaque carte porte une lettre sur une face et un chiffre sur l'autre, et que les faces visibles soient un D, un K, un 7 et un 3. La règle est « si D, alors 7 ». Il faut retourner le D, car son dos pourrait ne pas être un 7, et le 3, car son dos pourrait être un D. Ces deux cartes sont les seules qui puissent révéler le cas interdit, un D sans 7. Retourner le K est inutile, puisque la règle ne dit rien des autres lettres. Retourner le 7 l'est aussi : la règle n'exige pas qu'un D se trouve au dos d'un 7, et aucune lettre trouvée là ne pourrait donc la contredire.\n\nSelon un billet du blog de linguistique Language Log, moins d'un quart des participants trouvent la bonne réponse lorsque la règle est abstraite. Les réponses les plus courantes sont la carte P seule, qui serait ici le D, ou les cartes P et Q, ici le D et le 7. Peu de gens voient l'intérêt de la carte « non Q », ici le 3. Un article publié en 2022 dans le Journal of Medicine and Life décrit ce penchant comme un biais d'appariement : on choisit les cartes qui reprennent les termes de la règle. Le résultat dépend cependant du contenu proposé, et l'explication de ces différences est discutée."
+    }
+  ],
+  "slug": "article-631759926d77a8479eeeb279",
+  "sources": [
+    {
+      "edition": "web-71659042166dcb2e · 2026-12-29 · 78821f7f9c4b05cae62d79c2f66c776fa4bad7a41a62eba6cf6bd652c5140fe1",
+      "id": "source-e34f364ebaa3137d12dd44d8",
+      "locator": "https://en.wikipedia.org/wiki/Paradoxes_of_material_implication",
+      "policy": {
+        "attribution": "Paradoxes of material implication - Wikipedia · web-71659042166dcb2e · 2026-12-29 · 78821f7f9c4b05cae62d79c2f66c776fa4bad7a41a62eba6cf6bd652c5140fe1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Paradoxes of material implication - Wikipedia · web-71659042166dcb2e · 2026-12-29 · 78821f7f9c4b05cae62d79c2f66c776fa4bad7a41a62eba6cf6bd652c5140fe1",
+      "url": ""
+    },
+    {
+      "edition": "web-d44fd6b1df5424bb · 2026-12-29 · 3dede1e8ff42c68f922f5ed0bf3c80a6b7a8f02481bbadefd5f17b6e59ae2640",
+      "id": "source-92072d91582f6d9d71bed72c",
+      "locator": "https://cs.utexas.edu/~dnp/frege/paradoxes-of-material-implication.html",
+      "policy": {
+        "attribution": "“Paradoxes” of Material Implication · web-d44fd6b1df5424bb · 2026-12-29 · 3dede1e8ff42c68f922f5ed0bf3c80a6b7a8f02481bbadefd5f17b6e59ae2640",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "“Paradoxes” of Material Implication · web-d44fd6b1df5424bb · 2026-12-29 · 3dede1e8ff42c68f922f5ed0bf3c80a6b7a8f02481bbadefd5f17b6e59ae2640",
+      "url": ""
+    },
+    {
+      "edition": "web-74f47d0a5422285b · 2026-12-29 · d69cfdcbb66836d870ccb056abc6e0007eac5f4201163a3f8e110930292542f7",
+      "id": "source-2cd938ecd43c7294a4e950ec",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2603.13066",
+      "policy": {
+        "attribution": "[2603.13066] In Defence of the Material Conditional · web-74f47d0a5422285b · 2026-12-29 · d69cfdcbb66836d870ccb056abc6e0007eac5f4201163a3f8e110930292542f7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2603.13066] In Defence of the Material Conditional · web-74f47d0a5422285b · 2026-12-29 · d69cfdcbb66836d870ccb056abc6e0007eac5f4201163a3f8e110930292542f7",
+      "url": ""
+    },
+    {
+      "edition": "web-e5dad3ce20234c07 · 2026-12-29 · 50fb76324b1ecb7f31f5c6e432b10c368940f0508ac4001decb49730db01243c",
+      "id": "source-d0749ed023e76fe6d3c34155",
+      "locator": "https://languagelog.ldc.upenn.edu/nll/?p=2449",
+      "policy": {
+        "attribution": "Language Log » The Wason selection test · web-e5dad3ce20234c07 · 2026-12-29 · 50fb76324b1ecb7f31f5c6e432b10c368940f0508ac4001decb49730db01243c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Language Log » The Wason selection test · web-e5dad3ce20234c07 · 2026-12-29 · 50fb76324b1ecb7f31f5c6e432b10c368940f0508ac4001decb49730db01243c",
+      "url": ""
+    },
+    {
+      "edition": "web-ceaaac5dfbe829ba · 2026-12-29 · 2f04f7b4464a85b36ebf597b683a11007ada214a51aa16fb02e01b11e6b7cb6e",
+      "id": "source-c51ee56138ccd37b12c622d4",
+      "locator": "https://en.wikipedia.org/wiki/Philo_the_Dialectician",
+      "policy": {
+        "attribution": "Philo the Dialectician - Wikipedia · web-ceaaac5dfbe829ba · 2026-12-29 · 2f04f7b4464a85b36ebf597b683a11007ada214a51aa16fb02e01b11e6b7cb6e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Philo the Dialectician - Wikipedia · web-ceaaac5dfbe829ba · 2026-12-29 · 2f04f7b4464a85b36ebf597b683a11007ada214a51aa16fb02e01b11e6b7cb6e",
+      "url": ""
+    },
+    {
+      "edition": "web-b878a7f31a32e75f · 2026-12-29 · 9e03c1570c45e151734c8387ddfdd48a1f4147871c01014dfb9cb298805b5eb4",
+      "id": "source-631dd7223401a531c184267e",
+      "locator": "https://fair-use.org/bertrand-russell/the-principles-of-mathematics/ch2sA",
+      "policy": {
+        "attribution": "The Propositional Calculus · web-b878a7f31a32e75f · 2026-12-29 · 9e03c1570c45e151734c8387ddfdd48a1f4147871c01014dfb9cb298805b5eb4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Propositional Calculus · web-b878a7f31a32e75f · 2026-12-29 · 9e03c1570c45e151734c8387ddfdd48a1f4147871c01014dfb9cb298805b5eb4",
+      "url": ""
+    },
+    {
+      "edition": "web-96d53fed25905600 · 2026-12-29 · 4afa0670ff9984e2ba7e5d6bb0f8d270a38c2c40389ed49fa5db227a07ef1454",
+      "id": "source-57ad0ff610b57045c1bb4c5d",
+      "locator": "https://ncatlab.org/nlab/show/BHK+interpretation",
+      "policy": {
+        "attribution": "BHK interpretation in nLab · web-96d53fed25905600 · 2026-12-29 · 4afa0670ff9984e2ba7e5d6bb0f8d270a38c2c40389ed49fa5db227a07ef1454",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BHK interpretation in nLab · web-96d53fed25905600 · 2026-12-29 · 4afa0670ff9984e2ba7e5d6bb0f8d270a38c2c40389ed49fa5db227a07ef1454",
+      "url": ""
+    },
+    {
+      "edition": "PMC9321491 · 2026-12-29 · 86e8e20170651efdf5f05b8706aff69859ac24afb952a5d800672c6286e84f29",
+      "id": "source-b641f9e94d569fd54df021e5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9321491.1/PMC9321491.1.xml",
+      "policy": {
+        "attribution": "Set-shifting and inhibition interplay affect the rule-matching bias occurrence during conditional reasoning task · PMC9321491 · 2026-12-29 · 86e8e20170651efdf5f05b8706aff69859ac24afb952a5d800672c6286e84f29",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Set-shifting and inhibition interplay affect the rule-matching bias occurrence during conditional reasoning task · PMC9321491 · 2026-12-29 · 86e8e20170651efdf5f05b8706aff69859ac24afb952a5d800672c6286e84f29",
+      "url": ""
+    }
+  ],
+  "title": "Implication logique",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "L'implication logique est, en logique mathématique, le connecteur binaire reliant deux propositions, faux uniquement lorsque la première est vraie et la seconde fausse.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/logique",
+  "alias": "implication-logique",
+  "filename": "article-631759926d77a8479eeeb279.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7cab0162441dadd0e30aeb7b7d8702c5cd92ca6e292e33279d6f9fe9917ca03f",
+    "layout.json": "a91a8731bfade6e82126aaa0a5ebe94f15c930640b4a9c37e6a5b0dc5c29af19",
+    "links.json": "8ecde00079b9d6ce14c76ca34b959addd1312f2b3f92cfe28223ad36c7b9687f",
+    "record.json": "fae233d162788098c59b9ec387488fd67f849cbffbc972b8f2c243fea8bb0101"
+  }
+}
