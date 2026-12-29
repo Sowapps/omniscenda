@@ -47,7 +47,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "89740ceee2460ba6bbef3d59c74db6a722d929d07347082f959eadcb4d1bceef": [
+      [
+        534,
+        540,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Jeûne intermittent",
     "proper": false,
