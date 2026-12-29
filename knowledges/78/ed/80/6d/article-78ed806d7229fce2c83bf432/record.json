@@ -1,0 +1,186 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-78ed806d7229fce2c83bf432",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le principe de Pascal, ou loi de Pascal, est une règle de l'hydrostatique, l'étude des fluides au repos. Lorsqu'une variation de pression est appliquée à un fluide incompressible, enfermé et immobile, elle se transmet sans s'affaiblir à tous les points du fluide et aux parois du récipient. La pression est ici une force rapportée à la surface sur laquelle elle s'exerce. Le principe porte le nom du savant et philosophe français Blaise Pascal, dont le traité sur l'équilibre des liquides a paru à Paris en 1663. Il explique comment une faible force exercée sur un petit piston peut en équilibrer une bien plus grande sur un piston large. Les crics hydrauliques et les freins d'automobile en sont des applications courantes.",
+  "leadRefs": [
+    "source-e5266ab99b97c2b6e12ea633",
+    "source-4fdc9ad13322c389e69e671d",
+    "source-fa4215b890006bbc21d837c6"
+  ],
+  "policy": {
+    "attribution": "Principe de Pascal",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une variation égale, pas une pression égale",
+      "refs": [
+        "source-4fdc9ad13322c389e69e671d",
+        "source-e5266ab99b97c2b6e12ea633"
+      ],
+      "text": "Le principe concerne le changement de pression, et non la pression elle-même. Dans un liquide soumis à la pesanteur, la pression n'est pas la même partout : elle varie avec la hauteur. Ce qui est identique en tout point, c'est la quantité ajoutée ou retirée.\n\nLe manuel University Physics, publié par OpenStax, propose un exemple simple. De l'eau remplit un cylindre fermé par un piston mobile. On pose une masse sur ce piston. La pression augmente alors juste au-dessous, d'une valeur égale au poids ajouté divisé par la surface du piston. Elle augmente d'autant au fond du récipient et en tout autre point de l'eau. Le fond reste cependant plus comprimé que le haut, comme avant.\n\nIl en découle que les pressions de différentes origines s'additionnent. Au fond de ce cylindre, la pression totale est la somme de celle de l'atmosphère, de celle due à l'eau et de celle qu'apporte la masse posée.\n\nLa pression agit en outre dans toutes les directions. La force qui en résulte s'exerce perpendiculairement aux parois, quelle que soit leur orientation."
+    },
+    {
+      "heading": "Pourquoi la pression se transmet",
+      "refs": [
+        "source-4fdc9ad13322c389e69e671d",
+        "source-d00f25de01c1cae6722dec02",
+        "source-e5266ab99b97c2b6e12ea633"
+      ],
+      "text": "Les atomes d'un fluide peuvent se déplacer librement les uns par rapport aux autres. C'est par là que les manuels d'OpenStax expliquent la transmission de la pression à toutes les parties du fluide et aux parois.\n\nL'équilibre fournit une seconde manière de comprendre le phénomène. Un fluide ne reste immobile que si la force totale exercée sur chacune de ses parties est nulle ; sinon, il se met à couler. Entre deux niveaux d'un liquide au repos, l'écart de pression correspond au poids du liquide situé entre eux. Cet écart ne dépend pas des pressions supplémentaires appliquées de l'extérieur. Si la pression augmente à un niveau, elle doit donc augmenter d'autant à l'autre.\n\nCe raisonnement précise le domaine du principe : un fluide au repos, dont le volume ne change pratiquement pas sous la pression. Il compare deux états d'équilibre et ne décrit pas ce qui se passe pendant que le fluide s'écoule."
+    },
+    {
+      "heading": "Multiplier la force sans créer d'énergie",
+      "refs": [
+        "source-4fdc9ad13322c389e69e671d",
+        "source-e5266ab99b97c2b6e12ea633",
+        "source-d00f25de01c1cae6722dec02"
+      ],
+      "text": "Deux cylindres de largeurs différentes, reliés et remplis de liquide, forment un système hydraulique élémentaire. Une force exercée sur le petit piston crée une pression, qui se retrouve sous le grand piston. Comme cette pression y agit sur une surface plus étendue, la force obtenue est plus grande. Le rapport entre la force et la surface est le même des deux côtés.\n\nAinsi, une force de 100 N (newtons, l'unité de force) donne 500 N si la surface du second piston est cinq fois plus grande. Cette égalité suppose que les pistons soient à la même hauteur et que les frottements soient négligeables. Le dispositif peut aussi servir à réduire une force.\n\nLe gain de force se paie en déplacement. Avec un grand piston de surface cinquante fois supérieure, un enfoncement de 100 centimètres du petit piston ne soulève le grand que de 2 centimètres. Le travail, c'est-à-dire la force multipliée par la distance parcourue, n'est donc pas augmenté. L'énergie fournie par le système ne peut pas dépasser celle qu'il reçoit.\n\nLa situation rappelle celle du levier. Le liquide offre toutefois un avantage : la pression peut suivre des conduites sinueuses et parvenir à plusieurs endroits à la fois."
+    },
+    {
+      "heading": "Le traité de Blaise Pascal",
+      "refs": [
+        "source-d00f25de01c1cae6722dec02",
+        "source-fa4215b890006bbc21d837c6",
+        "source-4fdc9ad13322c389e69e671d",
+        "source-e5266ab99b97c2b6e12ea633",
+        "source-8e032a9daacf2835ef3d806e"
+      ],
+      "text": "Pascal, né en 1623 et mort en 1662, a exposé ses idées dans un ouvrage consacré à l'équilibre des « liqueurs », mot qui désignait alors les liquides, et à la pesanteur de l'air. La page de titre porte la date de 1663 : le livre est donc posthume. Le manuel University Physics indique une publication en 1653. L'article de Wikipédia sur la loi de Pascal distingue les deux dates : le principe aurait été établi en 1653, puis publié en 1663.\n\nDans la conclusion de l'ouvrage, Pascal rappelle avoir montré que l'eau pèse à l'intérieur d'elle-même autant qu'au-dehors. Il combat ainsi l'idée que l'eau perdrait son poids au sein de l'eau, idée tirée du fait qu'un baigneur ne le sent pas. Il invoque aussi un soufflet plongé dans l'eau, dont les ouvertures sont bouchées et dont le tuyau débouche à l'air. Ce soufflet est d'autant plus difficile à ouvrir qu'il y a plus d'eau au-dessus, car l'ouvrir oblige à soulever la masse d'eau.\n\nCes exemples portent sur le poids des fluides et ne constituent pas l'énoncé du principe. Un manuel de physique d'OpenStax attribue à Pascal la première formulation claire de celui-ci. Cette attribution ne signifie pas que personne n'avait étudié l'équilibre des liquides avant lui, et les éléments réunis ici ne permettent pas de mesurer ce qu'il devait à ses prédécesseurs."
+    },
+    {
+      "heading": "L'expérience douteuse du tonneau",
+      "refs": [
+        "source-e5266ab99b97c2b6e12ea633",
+        "source-4fdc9ad13322c389e69e671d",
+        "source-d00f25de01c1cae6722dec02"
+      ],
+      "text": "Une démonstration célèbre, surnommée le « crève-tonneau », est souvent associée au principe. Un long tube vertical est fixé dans un tonneau fermé et plein d'eau. On verse de l'eau dans le tube : la pression monte dans tout le tonneau, qui finit par éclater. L'effet tient à la hauteur de l'eau dans le tube.\n\nLe manuel University Physics présente cette démonstration comme une expérience menée par Pascal en 1646. L'article de Wikipédia sur la loi de Pascal est plus réservé. Selon lui, elle n'est mentionnée nulle part dans les œuvres conservées du savant et pourrait lui avoir été attribuée par des auteurs français du XIXe siècle. L'épisode historique est donc incertain, ce qui ne remet pas en cause le principe, vérifié par l'expérience."
+    },
+    {
+      "heading": "De la presse hydraulique aux freins",
+      "refs": [
+        "source-be7903aa8073f8ad0222b08a",
+        "source-e5266ab99b97c2b6e12ea633",
+        "source-4fdc9ad13322c389e69e671d",
+        "source-d00f25de01c1cae6722dec02"
+      ],
+      "text": "La presse hydraulique met directement le principe à profit : deux cylindres et deux pistons de sections différentes y transforment une force modeste en une force plus grande. Selon l'article que Wikipédia consacre à l'inventeur anglais Joseph Bramah, celui-ci obtint un brevet pour une telle presse en 1795, et la machine porte encore parfois son nom.\n\nLe cric hydraulique repose sur le même montage. Une petite force appliquée sur une petite surface y équilibre le poids d'une automobile, porté par un piston plus large. Dans certains élévateurs de garage, de l'air comprimé pousse la surface d'un réservoir d'huile, et l'huile transmet la pression au piston qui soulève le véhicule.\n\nDans les freins d'automobile, la pédale agit sur un cylindre principal, dit maître-cylindre. La pression créée dans le liquide gagne ensuite des cylindres récepteurs, qui exercent à leur tour une force. Dans les freins assistés et les bulldozers, une pompe à moteur fournit en réalité la plus grande partie du travail : le principe transmet la pression, il ne remplace pas la source d'énergie."
+    },
+    {
+      "heading": "Un exemple chez les araignées",
+      "refs": [
+        "source-d00f25de01c1cae6722dec02",
+        "source-4fdc9ad13322c389e69e671d",
+        "source-e5266ab99b97c2b6e12ea633"
+      ],
+      "text": "La transmission d'une force par un liquide sous pression existe aussi chez des animaux. Un manuel de physique d'OpenStax, adapté par l'université du Massachusetts, cite les araignées, dont les pattes bougent en partie grâce à un mécanisme hydraulique. Il ajoute qu'une araignée sauteuse peut ainsi bondir à 25 fois sa propre longueur.\n\nCet exemple illustre la parenté avec les machines, mais il a ses limites. Le mouvement n'est que partiellement hydraulique, et un liquide qui se déplace dans une patte n'est plus au repos. Le principe de Pascal ne suffit donc pas, à lui seul, à décrire le saut."
+    }
+  ],
+  "slug": "article-78ed806d7229fce2c83bf432",
+  "sources": [
+    {
+      "edition": "web-64851b7c7bb96325 · 2026-12-29 · 2cdd10bc8ce37270c611a4b1e7eda624de79fe350f45e130aa20f102cd38d574",
+      "id": "source-e5266ab99b97c2b6e12ea633",
+      "locator": "https://en.wikipedia.org/wiki/Pascal%27s_law",
+      "policy": {
+        "attribution": "Pascal's law - Wikipedia · web-64851b7c7bb96325 · 2026-12-29 · 2cdd10bc8ce37270c611a4b1e7eda624de79fe350f45e130aa20f102cd38d574",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pascal's law - Wikipedia · web-64851b7c7bb96325 · 2026-12-29 · 2cdd10bc8ce37270c611a4b1e7eda624de79fe350f45e130aa20f102cd38d574",
+      "url": ""
+    },
+    {
+      "edition": "web-63c6466d2a90f9b7 · 2026-12-29 · 983b4ecd6a7cfa5e96add905872005d52fcdbb06591342a21f60d8d812aa074e",
+      "id": "source-4fdc9ad13322c389e69e671d",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics",
+      "policy": {
+        "attribution": "14.3 Pascal's Principle and Hydraulics - University Physics Volume 1 | OpenStax · web-63c6466d2a90f9b7 · 2026-12-29 · 983b4ecd6a7cfa5e96add905872005d52fcdbb06591342a21f60d8d812aa074e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "14.3 Pascal's Principle and Hydraulics - University Physics Volume 1 | OpenStax · web-63c6466d2a90f9b7 · 2026-12-29 · 983b4ecd6a7cfa5e96add905872005d52fcdbb06591342a21f60d8d812aa074e",
+      "url": ""
+    },
+    {
+      "edition": "web-b5582896e2f371e9 · 2026-12-29 · a24a3f50659ea30a9bc2c28333896da27a62417e40e28382d6b27573811a08d5",
+      "id": "source-fa4215b890006bbc21d837c6",
+      "locator": "https://fr.wikisource.org/wiki/Trait%C3%A9s_de_l%E2%80%99%C3%A9quilibre_des_liqueurs_et_de_la_pesanteur_de_la_masse_de_l%E2%80%99air",
+      "policy": {
+        "attribution": "Traités de l’équilibre des liqueurs et de la pesanteur de la masse de l’air - Wikisource · web-b5582896e2f371e9 · 2026-12-29 · a24a3f50659ea30a9bc2c28333896da27a62417e40e28382d6b27573811a08d5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Traités de l’équilibre des liqueurs et de la pesanteur de la masse de l’air - Wikisource · web-b5582896e2f371e9 · 2026-12-29 · a24a3f50659ea30a9bc2c28333896da27a62417e40e28382d6b27573811a08d5",
+      "url": ""
+    },
+    {
+      "edition": "web-9c103970f741aaaf · 2026-12-29 · 3c216b4570a672f4a48f75c81dc26aba0b38118a4c964eac3124b7d3ca627e5a",
+      "id": "source-d00f25de01c1cae6722dec02",
+      "locator": "https://openbooks.library.umass.edu/hatchp131introphysics1/chapter/pascals-principle/",
+      "policy": {
+        "attribution": "11.5 Pascal’s Principle – Hatch P131 Intro Physics I · web-9c103970f741aaaf · 2026-12-29 · 3c216b4570a672f4a48f75c81dc26aba0b38118a4c964eac3124b7d3ca627e5a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "11.5 Pascal’s Principle – Hatch P131 Intro Physics I · web-9c103970f741aaaf · 2026-12-29 · 3c216b4570a672f4a48f75c81dc26aba0b38118a4c964eac3124b7d3ca627e5a",
+      "url": ""
+    },
+    {
+      "edition": "web-5c3cd1d327b2a88b · 2026-12-29 · 8031c3c076448ea3f4fbd38f8639ad5c5684d53ff5fc791a12836365aebe5bc9",
+      "id": "source-8e032a9daacf2835ef3d806e",
+      "locator": "https://fr.wikisource.org/wiki/Trait%C3%A9s_de_l%E2%80%99%C3%A9quilibre_des_liqueurs_et_de_la_pesanteur_de_la_masse_de_l%E2%80%99air/Conclusion_des_deux_precedens_traitez",
+      "policy": {
+        "attribution": "Traités de l’équilibre des liqueurs et de la pesanteur de la masse de l’air/Conclusion des deux precedens traitez - Wikisource · web-5c3cd1d327b2a88b · 2026-12-29 · 8031c3c076448ea3f4fbd38f8639ad5c5684d53ff5fc791a12836365aebe5bc9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Traités de l’équilibre des liqueurs et de la pesanteur de la masse de l’air/Conclusion des deux precedens traitez - Wikisource · web-5c3cd1d327b2a88b · 2026-12-29 · 8031c3c076448ea3f4fbd38f8639ad5c5684d53ff5fc791a12836365aebe5bc9",
+      "url": ""
+    },
+    {
+      "edition": "web-80d9d3fa79723933 · 2026-12-29 · 86020df780e029dcd6704409fdc43a402e88c1841be0c990994160f0800f139e",
+      "id": "source-be7903aa8073f8ad0222b08a",
+      "locator": "https://en.wikipedia.org/wiki/Joseph_Bramah",
+      "policy": {
+        "attribution": "Joseph Bramah - Wikipedia · web-80d9d3fa79723933 · 2026-12-29 · 86020df780e029dcd6704409fdc43a402e88c1841be0c990994160f0800f139e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Joseph Bramah - Wikipedia · web-80d9d3fa79723933 · 2026-12-29 · 86020df780e029dcd6704409fdc43a402e88c1841be0c990994160f0800f139e",
+      "url": ""
+    }
+  ],
+  "title": "Principe de Pascal",
+  "type": "Article"
+}

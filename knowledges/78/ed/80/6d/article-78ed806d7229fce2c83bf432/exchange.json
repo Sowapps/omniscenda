@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Principe physique d'hydrostatique selon lequel une variation de pression appliquée à un fluide incompressible au repos se transmet intégralement en tous ses points.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "principe-de-pascal",
+  "filename": "article-78ed806d7229fce2c83bf432.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "272f67b0c6019b822f9f38ceb3f1c92920a8338acec567662e19f409857ceb2b",
+    "layout.json": "1047e61f852aebaf58c3c927ceb9c0b1005c2f21b0e3232e2f420d4ff62c7be0",
+    "links.json": "80ec9903bd7b945745b4a96ad5ec937fd324dad325b78cb32645706c799457a7",
+    "record.json": "c1af54301b93d8a1ea4fd3b75856335fe070a3eb9a98aa502553064294b19b55"
+  }
+}
