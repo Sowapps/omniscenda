@@ -41,7 +41,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "1696a71c8fff0a2f884b36764868e2eeeef50b671fc2607701bd7d48216f5546": [
+      [
+        377,
+        383,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "04d59107362da633a2cf5327673ab785d0749108a14de8154b5091764ac41706": [
+      [
+        600,
+        606,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Humus",
     "proper": false,
