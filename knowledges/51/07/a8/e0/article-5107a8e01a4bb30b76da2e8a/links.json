@@ -66,7 +66,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "09d80815b6f27b10f62590b6ec175e2d91c392661f9cb31f8671f8d1a5464d8b": [
+      [
+        564,
+        570,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Poumon humain",
     "proper": false,
