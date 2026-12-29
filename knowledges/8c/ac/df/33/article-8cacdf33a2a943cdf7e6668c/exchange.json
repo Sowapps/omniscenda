@@ -18,5 +18,65 @@
     "layout.json": "46aed3d102a37e5ea6d218d87d715742f9faa9c518d6b2ec5d38155b153ffb28",
     "links.json": "0c21519e554d7c06545ec33a4d3abb01006e2c19e4a281cdd4f3377a79527e06",
     "record.json": "ce7700ca5ccc42fa94098211f5990170c6826e384befc623c2376daad237d624"
+  },
+  "navigation": {
+    "trails": {
+      "source-17a6c7f91b77b3d5a16851c1": {
+        "passage": "PMC9756690 body 14",
+        "pmc": "PMC9756690",
+        "doi": "10.1186/s13059-022-02817-5",
+        "journal": "Genome Biology",
+        "year": "2022"
+      },
+      "source-2270e26bd54570ad3bf77ce0": {
+        "via": "europepmc",
+        "passage": "PMC13381881 body 1",
+        "pmc": "PMC13381881",
+        "doi": "10.1038/s41467-026-73402-8",
+        "journal": "Nature Communications",
+        "year": "2026"
+      },
+      "source-42707657c17a042bdc6c07d4": {
+        "via": "europepmc",
+        "passage": "PMC12639053 abstract 1",
+        "pmc": "PMC12639053",
+        "doi": "10.1038/s41467-025-65174-4",
+        "journal": "Nature Communications",
+        "year": "2025"
+      },
+      "source-ae13ea3818a7afd9c86c3c28": {
+        "via": "europepmc",
+        "passage": "PMC12319767 abstract 1",
+        "pmc": "PMC12319767",
+        "doi": "10.1162/imag_a_00458",
+        "journal": "Imaging Neuroscience",
+        "year": "2025"
+      },
+      "source-f6d8021b3eca1d217ba6456f": {
+        "passage": "PMC4679072 abstract 1",
+        "pmc": "PMC4679072",
+        "doi": "10.1093/biostatistics/kxv027",
+        "journal": "Biostatistics (Oxford, England)",
+        "year": "2015"
+      }
+    },
+    "references": {
+      "subject-8e6933a54066f8e62bdf7a7b": {
+        "title": "Variation technique des mesures biologiques",
+        "sense": "Variation technique des mesures biologiques (origine technique)",
+        "name": "",
+        "kind": "is_a",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "20636651dc90a5b4195910fac020cecb54513bac30ab44db503f34bdf053ebe7",
+          "refs": [
+            "source-ae13ea3818a7afd9c86c3c28",
+            "source-f6d8021b3eca1d217ba6456f",
+            "source-2270e26bd54570ad3bf77ce0"
+          ]
+        }
+      }
+    }
   }
 }
