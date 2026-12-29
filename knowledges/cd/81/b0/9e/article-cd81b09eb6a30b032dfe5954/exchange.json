@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Calendrier solaire, étudié en astronomie et en chronologie, promulgué en 1582 par le pape Grégoire XIII pour corriger le calendrier julien.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/calendriers",
+  "alias": "calendrier-gregorien",
+  "filename": "article-cd81b09eb6a30b032dfe5954.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a5aa683579f893c8becfa736606d66edeb34c7cc9e027e6c608903d941e84ebe",
+    "layout.json": "3b8685932b99745d2fc0ebb76ae8219366d8f3e290a773095726612946c35a99",
+    "links.json": "9b4f5d4acdbaec654bf22f299817b6deb9f4961efeffdf44544be0d24d1d0815",
+    "record.json": "775ac1543b3774735e905fbc0780402f29ade6c3d9ba3c4983b637b2cdf09662"
+  }
+}

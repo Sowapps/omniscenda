@@ -1,0 +1,186 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-cd81b09eb6a30b032dfe5954",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le calendrier grégorien est un calendrier solaire, c'est-à-dire réglé sur le retour des saisons. Le pape Grégoire XIII l'a promulgué en 1582 pour corriger le calendrier julien, hérité de Jules César, dont l'année un peu trop longue se décalait lentement par rapport au Soleil. La réforme a supprimé dix jours et rendu les années bissextiles un peu plus rares : l'année compte en moyenne 365,2425 jours. Elle a aussi refondu le calcul de la date de Pâques, qui en était un motif essentiel. Appliqué dès 1582 dans plusieurs pays catholiques, le nouveau calendrier s'est répandu beaucoup plus lentement ailleurs. Il est devenu le calendrier officiel de la majorité des pays.",
+  "leadRefs": [
+    "source-f7bd38ad91908b9ae622e99f",
+    "source-ef01db733d217d640d69ba42",
+    "source-32a22898e027ec2534d113d7"
+  ],
+  "policy": {
+    "attribution": "Calendrier grégorien",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le décalage du calendrier julien",
+      "refs": [
+        "source-f7bd38ad91908b9ae622e99f",
+        "source-ef01db733d217d640d69ba42",
+        "source-32a22898e027ec2534d113d7",
+        "source-8cf3548ba3a63da5f101b505"
+      ],
+      "text": "Le calendrier julien, introduit par Jules César en 46 av. J.-C. et suivi à partir de 45 av. J.-C., compte 365 jours par an et ajoute un jour tous les quatre ans. Son année dure donc en moyenne 365,25 jours. Or l'année tropique, le temps que met le Soleil à reprendre la même position dans le ciel, dure 365,242190 jours : c'est elle qui ramène les saisons.\n\nLa différence, d'environ 0,0078 jour par an, est imperceptible à l'échelle d'une vie. Accumulée pendant des siècles, elle a fait remonter l'équinoxe de printemps vers le début de mars. Au XVIe siècle, il tombait aux alentours du 10 mars, selon l'Observatoire royal de Belgique, et non plus le 21 mars, date que l'Église rattachait au concile de Nicée, réuni en 325.\n\nCe glissement gênait surtout l'Église, car la date de Pâques dépend de cet équinoxe. Le 4 décembre 1563, au dernier jour du concile de Trente, il fut décidé que le pape dirigerait une révision du missel et du bréviaire, le livre des prières quotidiennes du clergé. La réforme du calendrier faisait partie de cette tâche."
+    },
+    {
+      "heading": "Les auteurs de la réforme et la bulle papale",
+      "refs": [
+        "source-8cf3548ba3a63da5f101b505",
+        "source-f2be5a92151aa47e68d27066",
+        "source-32a22898e027ec2534d113d7",
+        "source-ef01db733d217d640d69ba42"
+      ],
+      "text": "Le projet retenu est celui d'Aloysius Lilius, ou Luigi Lilio, un Calabrais formé à la médecine et à l'astronomie. Il n'a rien publié lui-même sur le sujet. Selon la bulle pontificale, c'est son frère Antonio, médecin lui aussi, qui apporta son livre au pape. Un billet de la Bibliothèque du Congrès des États-Unis situe cette remise en 1576 et précise que le manuscrit est aujourd'hui perdu : on en connaît le contenu par les publications de Christophorus Clavius, astronome jésuite, et de la commission chargée de la réforme. Clavius a développé la méthode de Lilius, puis l'a exposée et défendue dans plusieurs ouvrages.\n\nLa bulle raconte aussi que le projet fut envoyé, sous forme d'un petit livre, aux princes chrétiens et à des universités renommées. Des experts réunis à Rome le choisirent ensuite, en y apportant des compléments.\n\nLe texte, connu par ses premiers mots latins, Inter gravissimas, est daté du 24 février 1582. L'original porte l'année 1581, parce qu'il suit un usage où l'année commençait le 25 mars. Le pape y abolit l'ancien calendrier et demande au clergé et à tous les fidèles d'employer le nouveau. Son autorité juridique directe se limitait toutefois à l'Église et aux États pontificaux. Ailleurs, l'application civile dépendait des souverains."
+    },
+    {
+      "heading": "Dix jours supprimés en octobre",
+      "refs": [
+        "source-ef01db733d217d640d69ba42",
+        "source-f7bd38ad91908b9ae622e99f",
+        "source-8cf3548ba3a63da5f101b505",
+        "source-c787262b845c56e379df5d79"
+      ],
+      "text": "La première mesure rattrape le retard accumulé. En 1582, le lendemain du 4 octobre fut le 15 octobre : les dates intermédiaires n'ont pas existé là où la réforme fut appliquée à temps. Ce saut ramenait l'équinoxe de printemps au 21 mars. Le but était de retrouver la situation attribuée au concile de Nicée, et non celle de l'époque de Jules César. C'est pourquoi le décalage plus ancien, antérieur au concile, n'a pas été compensé, ce que des savants ont ensuite reproché à la réforme.\n\nLa bulle prévoyait les conséquences pratiques. Pour que personne ne soit lésé dans les paiements annuels ou mensuels, les juges devaient, en cas de litige, reporter l'échéance de dix jours. Les régions trop éloignées pour être prévenues à temps pouvaient faire le changement en octobre 1583, ou plus tard, une fois la lettre du pape reçue."
+    },
+    {
+      "heading": "La règle des années bissextiles",
+      "refs": [
+        "source-f7bd38ad91908b9ae622e99f",
+        "source-8cf3548ba3a63da5f101b505",
+        "source-f2be5a92151aa47e68d27066"
+      ],
+      "text": "La seconde mesure empêche le décalage de se reformer aussi vite. Une année ordinaire a 365 jours ; une année bissextile reçoit un jour de plus, en février. Sont bissextiles les années divisibles par 4, sauf celles qui sont divisibles par 100. Parmi ces dernières, celles qui sont divisibles par 400 le restent pourtant. Ainsi, 1600 et 2000 ont été bissextiles, mais 1700, 1800 et 1900 ne l'ont pas été, et 2100 ne le sera pas.\n\nOn obtient 97 années bissextiles en 400 ans, soit trois de moins que dans le calendrier julien, et une année moyenne de 365,2425 jours. Celle-ci reste légèrement plus longue que l'année tropique. La bulle présentait le système de Lilius comme capable de préserver le calendrier de toute altération future ; en réalité, il réduit fortement l'erreur sans l'annuler. L'écart atteint un jour après environ 3000 ans selon l'Observatoire royal de Belgique, environ 3300 ans selon l'auteur danois Claus Tøndering. Ce sont des ordres de grandeur et non des échéances précises."
+    },
+    {
+      "heading": "La Lune et la date de Pâques",
+      "refs": [
+        "source-ef01db733d217d640d69ba42"
+      ],
+      "text": "Le calendrier civil suit le Soleil, mais Pâques fait aussi intervenir la Lune. La fête tombe le premier dimanche après la première pleine lune survenant le 21 mars ou après cette date. Il s'agit d'une lune « ecclésiastique », fictive, dont l'âge est calculé en jours entiers par une règle fixe. Elle suit de près la Lune réelle sans coïncider exactement avec elle.\n\nLa réforme a corrigé ce calcul grâce aux épactes. L'épacte d'une année est l'âge de cette lune fictive au 1er janvier, diminué d'une unité ; elle prend une valeur de 0 à 29. Douze cycles lunaires durent environ 11 jours de moins qu'une année solaire. On ajoute donc 11 à l'épacte d'une année pour obtenir celle de la suivante, en retranchant 30 si le total atteint ou dépasse ce nombre. Des corrections s'y ajoutent certaines années pour mieux suivre la Lune.\n\nLes petits écarts avec le ciel ne sont pas tous dus aux arrondis. D'après un article de mathématiques déposé sur la plateforme arXiv, Clavius en a voulu une partie pour des raisons étrangères à l'astronomie, notamment pour éviter que le dimanche de Pâques ne coïncide avec la Pâque juive."
+    },
+    {
+      "heading": "Une adoption étalée sur plus de trois siècles",
+      "refs": [
+        "source-c787262b845c56e379df5d79",
+        "source-f7bd38ad91908b9ae622e99f",
+        "source-f2be5a92151aa47e68d27066",
+        "source-32a22898e027ec2534d113d7"
+      ],
+      "text": "L'Italie, l'Espagne, le Portugal et la Pologne ont respecté les dates fixées par le pape. En France, l'ordonnance royale ne fut rendue que le 3 novembre 1582, notamment parce que le nouveau calendrier n'avait pas été imprimé à temps : on passa du 9 au 20 décembre. En Flandre et en Hainaut, certaines sources indiquent que le 21 décembre 1582 fut suivi du 1er janvier 1583, sans jour de Noël.\n\nLa plupart des pays protestants ont attendu le XVIIIe siècle. Plusieurs cantons suisses protestants sont passés du 31 décembre 1700 au 12 janvier 1701. L'Angleterre et ses colonies ont supprimé onze jours en 1752, en application d'une loi de 1750. Le début de l'année anglaise, jusque-là fixé au 25 mars, fut aussi déplacé, si bien que l'année 1751 n'y compta que 282 jours. La Suède voulut d'abord effacer l'écart peu à peu, se trompa, puis revint au calendrier julien en donnant 30 jours à février 1712 ; elle adopta le calendrier grégorien en 1753.\n\nEn Russie, un décret du 24 janvier 1918 fit suivre le 31 janvier du 14 février. La guerre civile retarda son application dans l'est, par endroits jusqu'en 1920. La Grèce changea en 1923, selon l'Observatoire royal de Belgique. Les dates varient parfois d'une source à l'autre, et un même pays a pu changer région par région. Dans certains pays, le calendrier grégorien a en outre remplacé un calendrier autre que le julien."
+    },
+    {
+      "heading": "Lire les dates anciennes et situer l'usage actuel",
+      "refs": [
+        "source-f2be5a92151aa47e68d27066",
+        "source-f7bd38ad91908b9ae622e99f",
+        "source-c787262b845c56e379df5d79"
+      ],
+      "text": "Pendant cette longue transition, un même jour portait deux dates selon le pays. On distingue souvent l'« ancien style », julien, du « nouveau style », grégorien. L'écart n'est pas constant : dix jours aux XVIe et XVIIe siècles, onze au XVIIIe, douze au XIXe et treize au XXe. Il augmente d'un jour lorsqu'une année est bissextile dans le calendrier julien seulement, comme 1700, 1800 et 1900. L'an 2000, bissextile dans les deux, ne l'a pas modifié. C'est ce décalage qui explique que la révolution russe d'Octobre soit commémorée en novembre.\n\nL'adoption par un État n'entraîne pas toujours celle des Églises. Après 1918, l'Église orthodoxe russe a continué d'employer le calendrier julien. Dans le domaine civil, l'Observatoire royal de Belgique cite l'Afghanistan, l'Éthiopie et l'Iran comme exceptions à l'usage officiel du calendrier grégorien. Sa page n'indique pas la date de ce relevé."
+    }
+  ],
+  "slug": "article-cd81b09eb6a30b032dfe5954",
+  "sources": [
+    {
+      "edition": "web-36b1148b0ba921ed · 2026-12-29 · 827b54937e8742f8e7f036231f39d2ca8b9b46a224a18fe93eee4dc2c67296d2",
+      "id": "source-f7bd38ad91908b9ae622e99f",
+      "locator": "https://robinfo.oma.be/fr/astro-info/calendrier/le-calendrier-gregorien/",
+      "policy": {
+        "attribution": "Le calendrier grégorien – Observatoire royal de Belgique – Communication et Renseignements · web-36b1148b0ba921ed · 2026-12-29 · 827b54937e8742f8e7f036231f39d2ca8b9b46a224a18fe93eee4dc2c67296d2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le calendrier grégorien – Observatoire royal de Belgique – Communication et Renseignements · web-36b1148b0ba921ed · 2026-12-29 · 827b54937e8742f8e7f036231f39d2ca8b9b46a224a18fe93eee4dc2c67296d2",
+      "url": ""
+    },
+    {
+      "edition": "web-06bde3a30ccb0820 · 2026-12-29 · ee4f239e95ff3f4b3a7c9db1d096fd99a7779c010fb10521babbf796bc029ac0",
+      "id": "source-ef01db733d217d640d69ba42",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2601.00474",
+      "policy": {
+        "attribution": "[2601.00474] Mathematics in the liturgical books of the Catholic Church: phases of the ecclesiastical moon · web-06bde3a30ccb0820 · 2026-12-29 · ee4f239e95ff3f4b3a7c9db1d096fd99a7779c010fb10521babbf796bc029ac0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2601.00474] Mathematics in the liturgical books of the Catholic Church: phases of the ecclesiastical moon · web-06bde3a30ccb0820 · 2026-12-29 · ee4f239e95ff3f4b3a7c9db1d096fd99a7779c010fb10521babbf796bc029ac0",
+      "url": ""
+    },
+    {
+      "edition": "web-1e8440efa81c2983 · 2026-12-29 · f2b8c141e3449ef1a0c91dd479799d84ef07b23ef2017abfe0161610dd2af17a",
+      "id": "source-32a22898e027ec2534d113d7",
+      "locator": "https://blogs.loc.gov/law/2013/01/inter-gravissimas-or-why-the-pope-is-never-late-for-tea/",
+      "policy": {
+        "attribution": "Inter Gravissimas, or Why the Pope is Never Late for Tea | In Custodia Legis · web-1e8440efa81c2983 · 2026-12-29 · f2b8c141e3449ef1a0c91dd479799d84ef07b23ef2017abfe0161610dd2af17a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Inter Gravissimas, or Why the Pope is Never Late for Tea | In Custodia Legis · web-1e8440efa81c2983 · 2026-12-29 · f2b8c141e3449ef1a0c91dd479799d84ef07b23ef2017abfe0161610dd2af17a",
+      "url": ""
+    },
+    {
+      "edition": "web-1e4e70332aa7d41c · 2026-12-29 · 88c17e782d4d3d862c499232e1566512a602a758dda6714d1c2a06a830b1c00b",
+      "id": "source-8cf3548ba3a63da5f101b505",
+      "locator": "https://en.wikisource.org/wiki/Translation%3AInter_gravissimas",
+      "policy": {
+        "attribution": "Inter gravissimas - Wikisource, the free online library · web-1e4e70332aa7d41c · 2026-12-29 · 88c17e782d4d3d862c499232e1566512a602a758dda6714d1c2a06a830b1c00b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Inter gravissimas - Wikisource, the free online library · web-1e4e70332aa7d41c · 2026-12-29 · 88c17e782d4d3d862c499232e1566512a602a758dda6714d1c2a06a830b1c00b",
+      "url": ""
+    },
+    {
+      "edition": "web-4047f778ad9693c5 · 2026-12-29 · 85eb81ebb1c292f93086d65deac157e4c8078c3ebe60f6fd7bfe54e5233cca36",
+      "id": "source-f2be5a92151aa47e68d27066",
+      "locator": "https://www.tondering.dk/claus/cal/gregorian.php",
+      "policy": {
+        "attribution": "The Gregorian calendar · web-4047f778ad9693c5 · 2026-12-29 · 85eb81ebb1c292f93086d65deac157e4c8078c3ebe60f6fd7bfe54e5233cca36",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Gregorian calendar · web-4047f778ad9693c5 · 2026-12-29 · 85eb81ebb1c292f93086d65deac157e4c8078c3ebe60f6fd7bfe54e5233cca36",
+      "url": ""
+    },
+    {
+      "edition": "web-17e0d8e7c0914896 · 2026-12-29 · 4c5a8ec75b392725e425d314e74be0591cad8b0e2ee59fae7c371dabffddeb96",
+      "id": "source-c787262b845c56e379df5d79",
+      "locator": "https://icalendrier.fr/calendriers-saga/etudes-thematiques/reforme-gregorienne",
+      "policy": {
+        "attribution": "La réforme grégorienne : un jour ou l'autre · web-17e0d8e7c0914896 · 2026-12-29 · 4c5a8ec75b392725e425d314e74be0591cad8b0e2ee59fae7c371dabffddeb96",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La réforme grégorienne : un jour ou l'autre · web-17e0d8e7c0914896 · 2026-12-29 · 4c5a8ec75b392725e425d314e74be0591cad8b0e2ee59fae7c371dabffddeb96",
+      "url": ""
+    }
+  ],
+  "title": "Calendrier grégorien",
+  "type": "Article"
+}
