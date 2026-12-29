@@ -44,7 +44,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "91b88c7cf055cbbc4125e0840f0c90d376d96e12c4f60a22b897115e148bea74": [
+      [
+        1204,
+        1210,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Parcours en largeur",
     "proper": false,
