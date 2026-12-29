@@ -13,7 +13,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "6e43a2ffc5c7a5da4bdb3116b19cf1cf25e17f807ba24af8bf1849405cac610b": [
+      [
+        703,
+        710,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Réseau antagoniste génératif",
     "proper": false,
