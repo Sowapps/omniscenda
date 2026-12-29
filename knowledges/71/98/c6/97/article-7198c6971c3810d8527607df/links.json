@@ -1,9 +1,54 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "db027ab944abc34bb4ba2d65c5818163e11f588c2513d764f5b1bc7bb751fe37": [
+      [
+        341,
+        351,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        507,
+        517,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "c12427255477306126d882b6aa05d593bae9bd4789f690d5a8b0a24d549b7b56": [
+      [
+        121,
+        128,
+        "article-f4ae50b94338c8c81f5c5ee5"
+      ]
+    ],
+    "d62aa9c8e7c306839b93c4c021a1c9e45c391fecfd305fa06bf29216b5017421": [
+      [
+        607,
+        641,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "23657f549348020ee0ac37cd412086e197ac8da44573e94b9ea35c984f612ae5": [
+      [
+        139,
+        148,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        937,
+        949,
+        "article-b6b32fbe03e260bc929071f9"
+      ]
+    ]
+  },
   "names": {
     "title": "Mise sous vide",
+    "proper": false,
     "forms": [
+      "Mise sous vide",
+      "mises sous vide",
+      "conditionnement sous vide",
+      "emballage sous vide",
       "Emballage sous vide",
       "Conditionnement sous vide"
     ]
