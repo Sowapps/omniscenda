@@ -24,6 +24,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue_tree as tree  # noqa: E402
+import knowledge_destinations as destinations  # noqa: E402
 from knowledge_edition import (compact, compose, content, described, digests_of, Dossier, few, folded, Light, read_by, readable, Reading,  # noqa: E402
                                named, REGISTRY, sha, Shelf, stored, written_by)
 from v1_core import Problem  # noqa: E402
@@ -43,7 +44,8 @@ PATH = re.compile(r"(?!(?i:.*\.(?:php\d?|phtml|phar|py[cw]?|[cm]?js|ts|sh|bash|p
 DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
 EDITION = re.compile(r"[0-9a-f]{24}")
 KNOWN = re.compile(r"(?:record|history|layout|links|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
-PAGE = re.compile(r"README\.md|navigation/.+\.md|omniscenda/README(?:\.en)?\.md|(?:[0-9a-f]{2}/)+article-[0-9a-f]{24}/(?:revisions/[0-9]+/)?README\.md")
+PAGE = re.compile(r"README\.md|navigation/.+\.md|omniscenda/README(?:\.en)?\.md|(?:[0-9a-f]{2}/)+article-[0-9a-f]{24}/(?:revisions/[0-9]+/)?README\.md"
+                  r"|extensions/subjects/(?:[0-9a-f]{2}/){1,12}subject-[0-9a-f]{24}/README\.md")
 NETWORK = 120    # Seconds for one exchange with the remote repository.
 KEPT = 3600      # Seconds a former edition stays, for the visits that began on it.
 TOGETHER = 32    # Knowledges of the branch read at the same time.
@@ -116,6 +118,8 @@ def withdraw(dossier):
     if not dossier.withdrawn:
         meta["accepted"] = seals(dossier)
     meta = dict(meta, status="withdrawn", files={})
+    if "navigation" in meta:
+        meta["navigation"] = {k: v for k, v in meta["navigation"].items() if k == "binding"}
     return Dossier(dossier.identity, meta, files={"exchange.json": tree.encode(meta)})
 
 
@@ -131,6 +135,9 @@ def unpack(identity, files):
         need("clinical" not in meta or type(meta["clinical"]) is bool, "invalid clinical level")
         need("meaning" not in meta or isinstance(meta["meaning"], str) and 0 < len(meta["meaning"]) <= 300, "invalid meaning")
         if meta["status"] == "withdrawn":
+            nav = meta.get("navigation", {})
+            need(isinstance(nav, dict) and nav.keys() <= {"binding"} and (
+                "binding" not in nav or destinations.ID.fullmatch(nav["binding"])), "invalid withdrawal")
             need(isinstance(meta.get("accepted"), dict) and str(meta["revision"]) in meta["accepted"], "a withdrawal without the proof of what was accepted")
             return Dossier(identity, meta, files={"exchange.json": files["exchange.json"]})
         need(isinstance(meta["files"], dict) and all(tree.DELIVERY["sha"](files[name]) == digest for name, digest in meta["files"].items()),
@@ -147,6 +154,8 @@ def unpack(identity, files):
         layout = listed.get("layout.json")
         if layout is not None:
             need(isinstance(json.loads(layout).get("texts"), dict), "invalid layout")
+        if "navigation" in meta:
+            destinations.validate(meta["navigation"], entry["article"], json.loads(layout) if layout else None)
         if "links.json" in listed:
             try:
                 verified(identity, entry["article"], json.loads(listed["links.json"]))
@@ -187,11 +196,19 @@ def linked(dossier, links):
     return unpack(dossier.identity, files | {"exchange.json": tree.encode(meta)})
 
 
+def navigated(dossier, navigation):
+    meta = dict(dossier.meta, navigation=navigation)
+    return unpack(dossier.identity, dossier.files | {"exchange.json": tree.encode(meta)})
+
+
 def together(one, other):
     """Two copies of one edition, whose links were found on two sides. Nothing else may differ between them."""
-    if one.withdrawn or other.withdrawn or one.entry != other.entry or one.links == other.links:
+    if one.withdrawn or other.withdrawn or one.entry != other.entry:
         return one
-    return linked(one, joined(one.links, other.links))
+    result = linked(one, joined(one.links, other.links)) if one.links != other.links else one
+    before = one.meta.get("navigation", {})
+    nav = destinations.merged(before, other.meta.get("navigation", {}))
+    return navigated(result, nav) if nav != before else result
 
 
 def unchanged(one, other):
@@ -208,11 +225,15 @@ def carried(former, dossier):
         dossier = linked(dossier, joined(dossier.links, kept(dossier.entry["article"], former.links)))
     unknown = {name: raw for name, raw in former.files.items()
                if not KNOWN.fullmatch(name) and name.removeprefix("assets/") not in former.assets and name not in dossier.files}
-    fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key != "reason"}
+    fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key not in ("reason", "navigation")}
+    if former.meta.get("navigation"):
+        retained = destinations.retained(former, dossier.entry["article"])
+        if retained:
+            fields["navigation"] = destinations.merged(retained, dossier.meta.get("navigation", {}))
     if not unknown and not fields:
         return dossier
     files = {name: raw for name, raw in dossier.files.items() if name != "exchange.json"} | unknown
-    meta = dict(fields, **dossier.meta)
+    meta = dict(dossier.meta, **fields)
     meta["files"] = {name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())}
     return unpack(dossier.identity, files | {"exchange.json": tree.encode(meta)})
 
@@ -283,7 +304,7 @@ class Catalogue:
 
     def described(self, known, changed, *, files=None, site=None):
         """One row for each knowledge, in order. A row already `known` serves again unless its knowledge changed."""
-        side = {name: json.loads(self.optional(f"{name}.json") or b"{}") for name in ("to-complete", "clinical", "meanings")}
+        side = {name: json.loads(self.optional(f"{name}.json") or b"{}") for name in ("to-complete", "clinical", "meanings", "references")}
         used, rows, owners = {"omniscenda"}, {}, {row["meta"]["filename"]: key for key, row in known.items() if key not in changed}
         for name in self.listed:
             if name not in owners:
@@ -309,7 +330,7 @@ class Catalogue:
             mark = side["to-complete"].get(key, {})
             rows[key] = described(self.packed(key, entry, group=place[1].decode() if place else "catalogue/non-classe", alias=alias, filename=name,
                                               mark=mark.get("reason") if mark.get("revision") == article["revision"] else None,
-                                              extra={field: side[of][key] for field, of in (("clinical", "clinical"), ("meaning", "meanings")) if key in side[of]}), seals)
+                                              extra={field: side[of][key] for field, of in (("clinical", "clinical"), ("meaning", "meanings"), ("navigation", "references")) if key in side[of]}), seals)
         tree.require(rows and len(rows) == len(self.listed), "Repository inventory mismatch.")
         return dict(registry=REGISTRY, folder=self.path.name, by=written_by() if files is not None else "", site=site, files=digests_of(self.path) if files is None else files, rows=rows)
 
@@ -333,7 +354,7 @@ class Catalogue:
     def read_whole(self, key):
         meta = self.registry["rows"][key]["meta"]
         dossier = self.packed(key, self._entry(key), group=meta["group"], alias=meta["alias"], filename=meta["filename"], mark=meta.get("reason"),
-                              extra={name: meta[name] for name in ("clinical", "meaning") if name in meta})
+                              extra={name: meta[name] for name in ("clinical", "meaning", "navigation") if name in meta})
         meta = dict(dossier.meta, origin=self.origin)
         return Dossier(key, meta, dossier.entry, dossier.assets, dossier.layout, dossier.files | {"exchange.json": tree.encode(meta)})
 
@@ -403,7 +424,7 @@ class Catalogue:
 @cache
 def judged_by():
     """The code that accepts a knowledge of the branch. What it said of the same bytes stays true while it does not change."""
-    names = ("knowledge_exchange.py", "knowledge_edition.py", "catalogue_tree.py", "catalogue_delivery.py", "v1_links.py")
+    names = ("knowledge_exchange.py", "knowledge_edition.py", "knowledge_destinations.py", "catalogue_tree.py", "catalogue_delivery.py", "v1_links.py")
     return sha(b"\0".join((Path(__file__).with_name(name)).read_bytes() for name in names))
 
 
@@ -441,6 +462,10 @@ def assemble(dossiers, project, *, contribution_link=True):
     meanings = {key: d.meta["meaning"] for key, d in shown.items() if "meaning" in d.meta}
     if meanings:
         files["meanings.json"] = tree.encode(meanings)
+    navigation = {key: d.meta["navigation"] for key, d in shown.items() if d.meta.get("navigation")}
+    if navigation:
+        files["references.json"] = tree.encode(navigation)
+    files.update(destinations.projections(dossiers))
     gone = {key: d.meta for key, d in sorted(dossiers.items()) if d.withdrawn}
     if gone:
         files["withdrawn.json"] = tree.encode(gone)
@@ -758,7 +783,11 @@ class Exchange:
             elif other and same(other, mine):
                 continue
             elif other and not mine.withdrawn and not other.withdrawn and other.entry == mine.entry and other.meta["status"] == mine.meta["status"]:
-                both = together(other, mine)  # The same text, with the links that each side found.
+                try:
+                    both = together(other, mine)
+                except ValueError as reason:
+                    conflicts.append((mine, other, str(reason)))
+                    continue
                 if not same(both, other):
                     ours.append(both)
             elif other and not other.withdrawn and not mine.withdrawn and other.revision > mine.revision and continues(mine, other):
@@ -893,6 +922,10 @@ class Exchange:
         tree.check_groups(groups, used)
         reading = Reading(lambda key: used[key].entry, {key: d.title for key, d in used.items()}, groups)
         places = reading.paths
+        public, subjects = destinations.graph(used | {key: d for key, d in good.items() if d.withdrawn and key not in used})
+        addresses = {sid: "extensions/subjects/" + tree.partitioned(sid, sid.split("-")[1], tree.DEFAULT_DEPTH)
+                     for sid in subjects}
+        addresses.update({key: places[key] for key in public})
         held = {name.removeprefix("knowledges/"): blob for name, blob in self.listing(commit).items()}
 
         def ours(name):
@@ -906,12 +939,33 @@ class Exchange:
             yield reading.catalogue(contribution_link=False)
             yield from (reading.domain(domain) for domain in sorted(reading.domains))
             yield from (reading.topic(group) for group in sorted(reading.members))
+            for sid, item in subjects.items():
+                folder = addresses[sid]
+                lines = ["# " + written(item["title"]), ""]
+                if "target" in item:
+                    lines.append(tree.NAVIGATION["_link"](folder + "/README.md", addresses[item["target"]] + "/README.md",
+                                                          "Lire la fiche"))
+                else:
+                    lines.append("Fiche à venir.")
+                lines += ["", "## Fiches qui en parlent", ""]
+                for owner in item["incoming"]:
+                    lines.append("- " + tree.NAVIGATION["_link"](folder + "/README.md", addresses[owner] + "/README.md",
+                                                                  public[owner]["title"]))
+                yield folder + "/README.md", ("\n".join(lines) + "\n").encode()
             for key, dossier in used.items():
                 pages = reading.reading(key)
-                if dossier.links.get("texts"):
+                refs = public.get(key, {})
+                if dossier.links.get("texts") or refs.get("related"):
                     page = f"{places[key]}/README.md"
-                    pages[page] = browsed(pages[page].decode(), dossier.entry["article"], dossier.links, written,
-                                          lambda target: posixpath.relpath(f"{places[target]}/README.md", places[key]) if target in places else None).encode()
+                    links = joined(dossier.links, {"texts": refs.get("links", {})})
+                    body = browsed(pages[page].decode(), dossier.entry["article"], links, written,
+                                   lambda target: posixpath.relpath(f"{addresses[target]}/README.md", places[key]) if target in addresses else None)
+                    for ref in refs.get("related", []):
+                        sid = ref["id"]
+                        label = ref["name"] or subjects[sid]["title"]
+                        body += "\n- " + tree.NAVIGATION["_link"](page, addresses[sid] + "/README.md", label)
+                        body += " (fiche à venir)\n" if "target" not in subjects[sid] else "\n"
+                    pages[page] = body.encode()
                 yield from pages.items()
 
         wanted = set()

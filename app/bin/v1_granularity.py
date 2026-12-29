@@ -6,12 +6,11 @@ from v1_subjects import INTEGER, UNTRUSTED, alike
 from v1_titles import plain
 
 KINDS = (*CLASSIFICATION, "part_of", "has_part", "related")
-LIMIT = 12
 PLAN = (
     "Before writing a complete French encyclopedia entry, answer each guide question briefly in French, "
     "including when inapplicable. Consider broader subjects (is_a or instance_of), narrower ones, parts, "
     "wholes and related subjects. The subject is the LEFT side of each relation. "
-    "Propose up to twelve distinct useful topics in French, with a precise rationale for each boundary. "
+    "Propose all distinct useful topics in French, with a precise rationale for each boundary. "
     "Explain within-subject as a section, separate-record as an independently useful subject still worth "
     "explaining here, or undecided when unclear. State any conditions or exceptions. "
     "Do not require a parent. Do not assume a topic exists in the catalogue. Give hypotheses, never facts. "
@@ -30,7 +29,9 @@ READER = (
     "a part or subtype alone is limited. For an existing candidate give a second verbatim excerpt identity "
     "from its introduction that establishes which subject it treats. Otherwise leave identity empty. "
     "Give a short French reason. Answer open with passage 0 and an empty quote if unsure about the scope, "
-    "evidence or identity. No connection is required. " + UNTRUSTED)
+    "evidence or identity. No connection is required. Also inspect every final passage for separate subjects "
+    "omitted by the initial outline. In additions give only new subjects with the exact words used in the text, "
+    "passage number, direction and a short reason in French. These are private leads only. " + UNTRUSTED)
 
 
 def plan(subject, invoke, usage, seconds):
@@ -42,7 +43,7 @@ def plan(subject, invoke, usage, seconds):
     if not all(answers.values()):
         raise RuntimeError("missing discovery answer")
     topics = {}
-    for row in reply["topics"][:LIMIT]:
+    for row in reply["topics"]:
         title, reason = " ".join(row["title"].split()), row["rationale"].strip()
         if not (0 < len(title) <= 200 and title.isprintable() and 0 < len(reason) <= 500) or plain(title) == plain(subject["title"]):
             continue
@@ -75,17 +76,29 @@ def proposals(record, outline, names, dossiers):
     return rows
 
 
-def review(record, rows, invoke, usage, seconds):
+def review(record, rows, invoke, usage, seconds, *, additions=None):
     parts = passages(record)
     eligible = [r for r in rows if r["resolution"] != "ambiguous" and r["topic"]["representation"] != "undecided"]
     opinions = []
-    if parts and eligible and seconds > 0:
+    if parts and (eligible or (additions is not None and not rows)) and seconds > 0:
         prompt = dict(task=READER, subject=record["title"], proposals=eligible,
                       passages=[dict(number=i, text=p["text"]) for i, p in parts.items()])
         opinion = obj(number=INTEGER, verdict=choice("supported", "open"), scope=choice("direct", "limited", "uncertain"),
                       passage=INTEGER, quote=TEXT, identity=TEXT, reason=TEXT)
-        opinions = invoke(canonical(prompt), obj(opinions=many(opinion)), "provider-default", "low", seconds,
-                          usage=usage, telemetry={})["opinions"]
+        response = obj(opinions=many(opinion))
+        if additions is not None:
+            response = obj(opinions=many(opinion), additions=many(obj(title=TEXT, kind=choice(*KINDS), passage=INTEGER, reason=TEXT)))
+        reply = invoke(canonical(prompt), response, "provider-default", "low", seconds, usage=usage, telemetry={})
+        opinions = reply["opinions"]
+        if additions is not None:
+            seen = {plain(record["title"]), *(plain(r["topic"]["title"]) for r in rows)}
+            for lead in reply.get("additions", []):
+                title = lead["title"].strip()
+                part = parts.get(lead["passage"])
+                if (part and 2 <= len(title) <= 160 and title in part["text"] and plain(title) not in seen
+                        and lead["reason"].strip() and lead["kind"] in KINDS):
+                    additions.append(dict(lead, title=title))
+                    seen.add(plain(title))
     results = []
     for row in rows:
         result = dict(number=row["number"], resolution=row["resolution"], status="open")

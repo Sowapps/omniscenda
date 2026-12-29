@@ -2,6 +2,8 @@
 
 ## Subjects before publication
 
+See the [current contract](../current/links.md#pending-subjects-in-v160-r2) and the [operating guide](../../../app/manual/references.md). Keep broad completion and automatic commissioning outside this increment.
+
 The [decision](../../decisions/README.md#missing-destinations-and-source-trails) covers v1.6.0-r2 on the forge. A confirmed public subject can be a readable destination before it has content. A mention, a review proposal, a factual relation and a clickable passage are separate decisions. The supervisor must be able to inspect incoming references by sense, distinct current sources and individual passages, with a repeatable read-only inventory. Scan the final accepted text including additions since planning. Preserve the existing placement rules and independent review. An occurrence in a longer name is insufficient. Neither a visit nor a count commissions writing.
 
 - A reviewed reference can open a subject showing its name, pending state and readable incoming references. It contributes no published knowledge. Bind verified publication to the same identity and preserve old addresses through reviewed renames. Preview changes to titles and relationship labels. Never silently choose between homonyms, form a parent cycle or convert a withdrawal to pending.

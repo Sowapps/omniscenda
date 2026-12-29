@@ -40,7 +40,12 @@ def dossier(identity, depth):
     """The sole address rule for a partitioned subject. Names and groupings are display metadata."""
     match = DELIVERY["ARTICLE_ID"].fullmatch(identity)
     require(match, "Invalid subject ID.")
-    suffix = match[1]
+    return partitioned(identity, match[1], depth)
+
+
+def partitioned(identity, suffix, depth):
+    """Partition a validated stable identity independently of its display name."""
+    require(re.fullmatch(r"[a-z]+-[0-9a-f]{24}", identity) and identity.endswith("-" + suffix), "Invalid identity.")
     return "/".join([*(suffix[n:n + 2] for n in range(0, 2 * check_depth(depth), 2)), identity])
 
 

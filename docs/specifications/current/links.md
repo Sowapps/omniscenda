@@ -1,5 +1,15 @@
 # Links between knowledges
 
+## Pending subjects in v1.6.0-r2
+
+The [supervisor inventory](../../../app/manual/references.md) compares study receipts with final revisions and scans the readable edition for mentions. It reports review status, passages, distinct sources and approved references separately. A title alone groups search results, never identities. An explicit decision uses a permanent sense key. The preview binds the changes to the current edition. See [the decision](../../decisions/README.md#missing-destinations-and-source-trails).
+
+Public decisions travel with the source in the navigation field of its exchange metadata. The existing links file keeps its format. A reviewed destination can be readable before publication without creating a knowledge. The edition projects incoming references, placement, parents and permitted traces into small files. The forge renders a stable relative Markdown page for each confirmed pending destination. The same page leads to the canonical record after binding. HTML resolves a bound address temporarily to the current wiki path. A withdrawal suppresses its incoming links and the pending view.
+
+The first confirmed source, an additional mention, a relabel and a binding are different decisions. A supported passage can remain a graph edge without an inline occurrence. The reader also shows the catalogue path separately from broader subjects and from inclusion. See [exchange checks](../../../app/tests/v1-exchange.py) and [inventory checks](../../../app/tests/knowledge-inventory.py).
+
+## Links between readable texts
+
 The [target](../target/links.md) keeps the requests of the operator and what remains.
 
 [The links module](../../../app/bin/v1_links.py) finds in each published text the names of the other knowledges. A model gives once for each title whether it is a proper name and which other names French texts use. A program then finds the passages: exact case for a proper name or an acronym, free first letter for a common noun, the longest name first, never inside a quotation, an existing link or across a cut of the page. The model answers yes or no for each passage, with the first lines of the target. Two passages at most are judged for one target. A refused passage is kept and never asked again, nor is one whose word another link already holds. A correction received from the other instance keeps our links on every text that it left alone.

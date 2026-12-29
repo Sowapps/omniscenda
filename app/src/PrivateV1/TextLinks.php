@@ -50,6 +50,10 @@ final class TextLinks
                     $links[$digest] = $rows;
                 }
             }
+            foreach (SubjectNavigation::row((string)$id)['links'] ?? [] as $digest => $extra) {
+                $links[$digest] = array_merge($links[$digest] ?? [], $extra);
+                sort($links[$digest]);
+            }
         }
         return $links;
     }
@@ -60,7 +64,7 @@ final class TextLinks
         $last = 0;
         foreach ($rows as $row) {
             if (!is_array($row) || count($row) !== 3 || !is_int($row[0] ?? null) || !is_int($row[1] ?? null) || $row[0] < $last || $row[1] <= $row[0]
-                || !is_string($row[2] ?? null) || preg_match('/\Aarticle-[0-9a-f]{24}\z/', $row[2]) !== 1) {
+                || !is_string($row[2] ?? null) || preg_match('/\A(?:article|subject)-[0-9a-f]{24}\z/', $row[2]) !== 1) {
                 return $piece;
             }
             $last = $row[1];

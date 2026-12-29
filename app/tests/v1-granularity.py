@@ -170,7 +170,13 @@ class Granularity(unittest.TestCase):
 
     def test_no_forced_parent_and_no_reuse_for_another_subject(self):
         self.assertEqual(self.prepare()["topics"], [])
-        self.assertEqual(self.read(self.fail)["findings"], [])
+        def late(prompt, schema, *args, **kw):
+            return dict(opinions=[], additions=[dict(title=t, passage=1, kind="related", reason="Relié au sujet.")
+                                                for t in ("cylindre", "absent", "cylindre")])
+        receipt = self.read(late)
+        self.assertEqual(receipt["findings"], [])
+        self.assertEqual([r["title"] for r in receipt["additions"]], ["cylindre"])
+        self.assertEqual(self.read(self.fail), receipt)
         self.subject["title"] = "Autre"
         with self.assertRaises(Stop):
             self.prepare()

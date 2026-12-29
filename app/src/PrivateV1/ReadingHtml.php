@@ -103,7 +103,8 @@ final class ReadingHtml
         }
         $heading = $kind === 'history' ? ($fr ? 'Historique' : 'History')
             : ($fr ? 'Édition et citations' : 'Edition and citations');
-        return '<article><header class="article-header"><span class="context">' . $heading
+        $class = $kind === 'history' ? '' : ' class="source-detail"';
+        return '<article' . $class . '><header class="article-header"><span class="context">' . $heading
             . '</span><h1' . self::language($titleLang) . '>' . self::escape($data['title']) . '</h1>'
             . self::note($titleLang, $language) . '</header>'
             . ($kind === 'history' ? self::history($data, $urls, $fr, $language) : self::source($data, $urls, $fr, $language)) . '</article>';
@@ -293,17 +294,58 @@ final class ReadingHtml
         return $html . '</ul></section>';
     }
 
+    private static function trail(array $ref, string $url, bool $fr): string
+    {
+        $trail = $ref['trail'] ?? [];
+        $html = '<div class="source-trail">';
+        $publication = implode(' · ', array_filter([$trail['journal'] ?? '', $trail['year'] ?? '']));
+        if ($publication !== '') {
+            $html .= '<p>' . self::escape($publication) . '</p>';
+        }
+        if (isset($trail['doi']) && preg_match('~\A10\.[0-9]{4,}/[a-zA-Z0-9._;()/+:-]+\z~D', $trail['doi'])) {
+            $html .= '<p>' . self::link('https://doi.org/' . $trail['doi'], 'DOI ' . $trail['doi']) . '</p>';
+        }
+        $html .= '<p>' . (($trail['via'] ?? null) === 'europepmc'
+            ? ($fr ? 'OS a trouvé ce document en interrogeant Europe PMC, puis a consulté le texte sur PubMed Central.'
+                : 'OS found this work through Europe PMC and consulted the text on PubMed Central.')
+            : ($fr ? 'Parcours de découverte non documenté.' : 'Discovery route not documented.')) . '</p>';
+        if (!empty($trail['passage'])) {
+            $locator = $trail['passage'];
+            if (preg_match('/\APMC[0-9]+ (abstract|body) ([0-9]+)\z/', $locator, $parts)) {
+                $locator = ($parts[1] === 'abstract' ? ($fr ? 'Résumé' : 'Abstract') : ($fr ? 'Texte' : 'Body'))
+                    . ' · ' . ($fr ? 'passage ' : 'section ') . $parts[2];
+            }
+            $html .= '<p class="context">' . ($fr ? 'Repère dans le document consulté' : 'Location in consulted document')
+                . ' · ' . self::escape($locator) . '</p>';
+        }
+        if ($ref['locator'] !== '' && !SourceName::readableCopy($ref['locator'])) {
+            $html .= '<p class="context">' . self::escape($ref['locator']) . '</p>';
+        }
+        if ($ref['passages'] ?? []) {
+            $html .= '<p>' . ($fr ? 'Passages qui citent ce document' : 'Passages citing this document') . '</p><ul>';
+            foreach ($ref['passages'] as $key => $heading) {
+                $html .= '<li>' . self::link($url . '#' . rawurlencode((string)$key), $heading ?: 'Introduction') . '</li>';
+            }
+            $html .= '</ul>';
+        }
+        return $html . '</div>';
+    }
+
     private static function source(array $data, array $urls, bool $fr, string $language): string
     {
         $html = $data['attribution'] === '' ? '' : '<p>' . self::escape($data['attribution']) . '</p>';
         if (preg_match('~^https?://~i', $data['url']) && filter_var($data['url'], FILTER_VALIDATE_URL)) {
-            $html .= '<p>' . self::link($data['url'], $fr ? 'Consulter l’original' : 'Open the original') . '</p>';
+            $copy = SourceName::readableCopy($data['url']);
+            $html .= $copy === null
+                ? '<p>' . self::link($data['url'], $fr ? 'Consulter l’original' : 'Open the original') . '</p>'
+                : '<p>' . self::link($copy, $fr ? 'Lire sur PubMed Central' : 'Read on PubMed Central') . ' · '
+                    . self::link($data['url'], $fr ? 'Fichier XML consulté' : 'Consulted XML file') . '</p>';
         }
         $html .= '<p class="context">' . ($data['edition'] === null
             ? ($fr ? 'Édition non identifiée. Plusieurs mentions peuvent renvoyer au même original.'
                 : 'Edition unknown. Several citations may refer to one original.')
             : ($fr ? 'Édition identifiée' : 'Identified edition') . ' · '
-                . self::escape($data['editionLabel'] ?? substr($data['edition'], 0, 12)))
+                . self::escape(preg_replace('/ · [a-f0-9]{64}$/D', '', $data['editionLabel'] ?? substr($data['edition'], 0, 12))))
             . '</p><h2>' . ($fr ? 'Utilisation dans les fiches' : 'Use in articles') . '</h2>';
         foreach ($data['references'] as $ref) {
             if (!isset($urls[$ref['id']])) {
@@ -312,7 +354,7 @@ final class ReadingHtml
             $titleLang = $ref['titleLanguage']['lang'] ?? null;
             $html .= '<section class="endmatter"><h3' . self::language($titleLang) . '>'
                 . self::link($urls[$ref['id']], $ref['title']) . '</h3>' . self::note($titleLang, $language)
-                . '<p class="context">' . self::escape($ref['locator']) . '</p>';
+                . self::trail($ref, $urls[$ref['id']], $fr);
             $factsLang = $ref['factsLanguage']['lang'] ?? null;
             $factLanguages = $ref['factLanguages'] ?? null;
             if ($ref['facts'] && $factLanguages === null && ($ref['factsLanguage']['fallback'] ?? false)) {

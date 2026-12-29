@@ -152,7 +152,8 @@ class Links(unittest.TestCase):
 
     def page(self, side, source, text):
         """How many links the reader draws in this text, with the addresses of the knowledges that are readable."""
-        code = ('require "src/PrivateV1/InstalledCatalogue.php"; require "src/PrivateV1/TextLinks.php"; require "src/PrivateV1/TextLayout.php";'
+        code = ('require "src/PrivateV1/InstalledCatalogue.php"; require "src/PrivateV1/SubjectNavigation.php";'
+                'require "src/PrivateV1/TextLinks.php"; require "src/PrivateV1/TextLayout.php";'
                 '$d = json_decode(stream_get_contents(STDIN), true); $blocks = App\\PrivateV1\\TextLayout::blocks($d["text"], App\\PrivateV1\\TextLayout::read([$d["id"]]), App\\PrivateV1\\TextLinks::read([$d["id"]]));'
                 'echo json_encode(array_merge(...array_column($blocks, 1)), JSON_UNESCAPED_UNICODE);')
         done = sp.run(["php", "-r", code], cwd=APP, input=json.dumps(dict(text=text, id=source.identity)), text=True, capture_output=True, check=True,

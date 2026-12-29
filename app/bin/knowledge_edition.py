@@ -15,8 +15,9 @@ import shutil
 import zlib
 
 import catalogue_tree as tree
+import knowledge_destinations as destinations
 
-REGISTRY = 1   # Change it when a registry must be computed again.
+REGISTRY = 2   # Change it when a registry must be computed again.
 HELD = 8       # Texts kept in memory after their use.
 sha = tree.DELIVERY["sha"]
 APP = Path(__file__).resolve().parents[1]
@@ -43,7 +44,7 @@ def stored(path):
 @cache
 def written_by():
     """What decides the bytes of an edition beside its knowledges: the code that writes them and the names of the topics."""
-    names = ("knowledge_edition.py", "catalogue_tree.py", "catalogue_navigation.py", "catalogue_delivery.py")
+    names = ("knowledge_edition.py", "knowledge_destinations.py", "catalogue_tree.py", "catalogue_navigation.py", "catalogue_delivery.py")
     planned = APP / "catalogue/placements.tsv"
     return sha(b"\0".join([*((APP / "bin" / name).read_bytes() for name in names), planned.read_bytes() if planned.is_file() else b""]))
 
@@ -155,14 +156,14 @@ def described(dossier, seals):
         return dict(title=None, links={}, targets=[], meta=dossier.meta, seals=seals(dossier), stamp=dossier.stamp)
     article = dossier.entry["article"]
     return dict(title=article["title"], lang=article["lang"], links=dossier.links, meta=dossier.meta, seals=seals(dossier), stamp=dossier.stamp,
-                readable=readable(article),
+                readable=readable(article), parents=destinations.parents(article),
                 since=dossier.entry["history"][0]["at"],
                 targets=sorted({edge["target"] for one in [*dossier.entry["versions"], article] for edge in one["relations"]}))
 
 
 def content(meta):
     """What the files of an edition take from a knowledge. Its address in the branch and its origin change none of them."""
-    return {name: meta.get(name) for name in ("group", "status", "reason", "clinical", "meaning", "order", "revision")} | {
+    return {name: meta.get(name) for name in ("group", "status", "reason", "clinical", "meaning", "order", "revision", "navigation")} | {
         "files": {name: digest for name, digest in meta["files"].items() if KNOWN.fullmatch(name)}}
 
 
@@ -343,7 +344,9 @@ def compose(chosen, project, former, pending, digests, need):
         put("illustrations.sha256", inventory(images))
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
     put("to-complete.json", (json.dumps(marks, indent=1, sort_keys=True) + "\n").encode())  # The same bytes as in a release.
-    for name, field in (("clinical.json", "clinical"), ("meanings.json", "meaning")):
+    for name, raw in destinations.projections(chosen):
+        put(name, raw)
+    for name, field in (("clinical.json", "clinical"), ("meanings.json", "meaning"), ("references.json", "navigation")):
         rows = {key: d.meta[field] for key, d in shown.items() if field in d.meta}
         if rows:
             put(name, tree.encode(rows))

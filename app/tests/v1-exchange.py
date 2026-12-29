@@ -45,9 +45,15 @@ def address(number):
 
 
 def snapshot(root):
-    """Include directory entries, metadata, link targets and exact regular file bytes."""
+    """Include code, not instance storage, with metadata, links and exact regular file bytes."""
     result = {}
-    for path in (root, *sorted(root.rglob("*"))):
+    def paths(folder):
+        yield folder
+        if folder.is_dir() and not folder.is_symlink():
+            for child in sorted(folder.iterdir()):
+                if child != APP / "var":
+                    yield from paths(child)
+    for path in paths(root):
         meta = path.lstat()
         payload = None
         if stat.S_ISREG(meta.st_mode):
@@ -336,6 +342,7 @@ class ExchangeTests(unittest.TestCase):
             installed = exchange.Exchange(folder=self.root / "migration", release=release, origin="forge")
             self.assertTrue(self.operation(installed.build))
             actual = tree.scan(installed.current())
+            expected.update(exchange.destinations.projections(exchange.Catalogue(release).dossiers()))
             self.assertEqual(expected.keys(), actual.keys())
             with self.subTest(check="mark content"):
                 self.assertEqual(json.loads(expected["to-complete.json"]), json.loads(actual["to-complete.json"]))
@@ -497,6 +504,72 @@ class ExchangeTests(unittest.TestCase):
             status = json.dumps(self.production.status())
             for key in (first.identity, second.identity):
                 self.assertIn(key, status)
+
+    def test_pending_destinations_two_instances_and_fresh_reader(self):
+        from knowledge_destinations import identity as subject_id, graph
+        from knowledge_references import run
+        from v1_links import digest
+
+        self.connect()
+        sid = subject_id("One precise sense")
+        key = identity(1)
+        reference = dict(title="Future topic", sense="One precise sense", kind="is_a", generation=1, name="",
+                         proof=dict(digest=digest(self.base[1]["article"]["lead"]), refs=["register"]),
+                         anchor=[digest(self.base[1]["article"]["lead"]), 0, 8])
+        first = packed(1, self.base[1])
+        # Both exchange the same source revision with independent decisions.
+        self.operation(self.forge.accept, exchange.navigated(first, {"references": {sid: reference}}))
+        self.operation(self.production.accept, exchange.navigated(first, {"trails": {"register": {"year": "2024"}}}))
+        self.operation(self.production.send)
+        self.operation(self.forge.send)
+        snapshot = exchange.Catalogue(self.forge.current()).dossiers()
+        self.assertIn("trails", snapshot[key].meta["navigation"])
+        self.assertIn(sid, graph(snapshot)[1])
+        page = self.remote_git("show", "HEAD:" + address(1) + "/README.md").decode()
+        self.assertIn("extensions/subjects/", page)
+        self.assertIn("[Original]", page)
+        paths = self.remote_git("ls-tree", "-r", "--name-only", "HEAD").decode().splitlines()
+        bridge, = [name for name in paths if sid in name]
+        self.assertIn("Fiche à venir", self.remote_git("show", "HEAD:" + bridge).decode())
+        rename = [dict(op="rename", subject=sid, title="Renamed topic")]
+        preview = run(self.forge, self.root, rename)
+        with self.assertRaises(ValueError):
+            run(self.forge, self.root, rename, "wrong")
+        self.assertTrue(run(self.forge, self.root, rename, preview["approval"])["applied"])
+        self.assertFalse(run(self.forge, self.root, rename, preview["approval"])["applied"])
+        second = exchange.navigated(packed(4, entry(4, title="Renamed topic")), {"binding": sid})
+        self.operation(self.forge.accept, second)
+        self.operation(self.forge.send)
+        self.assertIn("Lire la fiche", self.remote_git("show", "HEAD:" + bridge).decode())
+        installed = self.instance("restored", self.base, origin="production")
+        self.operation(installed.receive)
+        restored = exchange.Catalogue(installed.current()).dossiers()
+        self.assertEqual(identity(4), graph(restored)[1][sid]["target"])
+        self.assertEqual(first.entry, restored[key].entry)
+        self.operation(self.forge.accept, exchange.withdraw(second))
+        self.operation(self.forge.send)
+        self.operation(installed.receive)
+        self.assertNotIn(sid, self.remote_git("ls-tree", "-r", "--name-only", "HEAD").decode())
+        current = exchange.Catalogue(installed.current())
+        self.assertNotIn(sid, graph(current.dossiers() | current.withdrawn)[1])
+
+    def test_reject_cyclic_or_corrupt_subjects(self):
+        from knowledge_destinations import identity as subject_id, graph
+        a, b = subject_id("A"), subject_id("B")
+        self.assertNotEqual(a, b)
+        ref = dict(title="Same", name="", sense="B", kind="is_a", anchor=None, generation=1)
+        first, second = [packed(i, self.base[i]) for i in (1, 2)]
+        from v1_links import digest
+        def proof(d):
+            return dict(digest=digest(d.entry["article"]["lead"]), refs=["register"])
+        left = exchange.navigated(first, dict(binding=a, references={b: dict(ref, proof=proof(first))}))
+        right = exchange.navigated(second, dict(binding=b, references={a: dict(ref, sense="A", proof=proof(second))}))
+        with self.assertRaisesRegex(ValueError, "Cyclic"):
+            graph({left.identity: left, right.identity: right})
+        with self.assertRaises(exchange.Refused):
+            exchange.navigated(first, dict(references={a: ref}))
+        with self.assertRaises(exchange.Refused):
+            exchange.navigated(first, dict(trails={"register": {"query": "private"}}))
 
     def test_sender_publishes_withdrawal_of_previously_sent_knowledge(self):
         earlier = self.connect()
