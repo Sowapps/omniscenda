@@ -27,9 +27,31 @@
         58,
         "article-4534ad8b783bd4d8e9be5064"
       ]
+    ],
+    "ddcda7bf21b45305ec37bf0d7cbf5a282af01d96a99d94e45bb4d8dd8fa681a7": [
+      [
+        317,
+        329,
+        "article-380786c8af7b746d0421074a"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "31f05a6eef2a48ffb08648e88d01bc5fc029ca69c87ddecd15b66c7b0224db5c": [
+      [
+        243,
+        249,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "67cd9036d22c22d156f6df1bbc2718fe8410551ef0b5af07cd9b82bad4be3e8f": [
+      [
+        1385,
+        1391,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Fièvre",
     "proper": false,
