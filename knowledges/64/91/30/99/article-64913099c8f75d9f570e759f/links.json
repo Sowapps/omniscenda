@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "63aa48e3109d35fbb897f0562a5e30c111edb43a200bf5c7e50d7f361ed55255": [
+      [
+        1183,
+        1190,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Déploiement continu",
     "proper": false,
