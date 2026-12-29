@@ -546,6 +546,10 @@ class ExchangeTests(unittest.TestCase):
         restored = exchange.Catalogue(installed.current()).dossiers()
         self.assertEqual(identity(4), graph(restored)[1][sid]["target"])
         self.assertEqual(first.entry, restored[key].entry)
+        self.operation(self.forge.accept, exchange.withdraw(restored[key]))
+        self.operation(self.forge.send)
+        self.assertIn("Lire la fiche", self.remote_git("show", "HEAD:" + bridge).decode())
+        self.assertEqual(graph(exchange.Catalogue(self.forge.current()).dossiers())[1][sid]["incoming"], [])
         self.operation(self.forge.accept, exchange.withdraw(second))
         self.operation(self.forge.send)
         self.operation(installed.receive)
@@ -570,6 +574,21 @@ class ExchangeTests(unittest.TestCase):
             exchange.navigated(first, dict(references={a: ref}))
         with self.assertRaises(exchange.Refused):
             exchange.navigated(first, dict(trails={"register": {"query": "private"}}))
+        for field in ({"passage": "internal query"}, {"passage": "PMC123 body 1", "pmc": "PMC999"},
+                      {"journal": "https://private.invalid/"}, {"doi": "10.1234/https://private"}):
+            with self.assertRaises(exchange.Refused):
+                exchange.navigated(first, dict(trails={"register": field}))
+
+    def test_competing_bindings_are_reported(self):
+        from knowledge_destinations import identity as subject_id, graph
+        self.connect()
+        sid = subject_id("One destination")
+        for n, side in ((1, self.forge), (2, self.production)):
+            self.operation(side.accept, exchange.navigated(packed(n, self.base[n]), {"binding": sid}))
+        self.operation(self.production.send)
+        self.operation(self.forge.receive)
+        self.assertIn("different publications", self.forge.conflicts()[0]["reason"])
+        self.assertEqual(graph(exchange.Catalogue(self.forge.current()).dossiers())[1][sid]["target"], identity(2))
 
     def test_sender_publishes_withdrawal_of_previously_sent_knowledge(self):
         earlier = self.connect()
@@ -614,7 +633,10 @@ class ExchangeTests(unittest.TestCase):
             shown = exchange.Catalogue(now)
             self.assertLessEqual({identity(installed), identity(incoming)}, shown.dossiers().keys())
             files, _ = exchange.assemble({**shown.dossiers(), **shown.withdrawn}, project())
-            self.assertEqual(files, tree.scan(now))
+            stored = tree.scan(now)
+            self.assertEqual(files.keys(), stored.keys())
+            for name in files:
+                self.assertEqual(files[name], stored[name], name)
 
     def test_another_code_reads_the_present_edition_again(self):
         self.accept(self.forge, 4, entry(4, target=1))
@@ -702,6 +724,11 @@ class ExchangeTests(unittest.TestCase):
         article = self.base[1]["article"]
         lead, body = article["lead"], article["sections"][0]["text"]
         mark = lambda text: exchange.kept.__globals__["digest"](text)
+        from knowledge_destinations import identity as subject_id
+        sid = subject_id("Persistent mention")
+        ref = dict(title="Persistent mention", sense="Persistent mention", kind="related", generation=1,
+                   name="", proof=dict(digest=mark(body), refs=["register"]), anchor=None)
+        self.operation(self.forge.accept, exchange.navigated(packed(1, self.base[1]), {"references": {sid: ref}}))
         self.operation(self.forge.link, {identity(1): dict(texts={mark(lead): [[0, 4, identity(2)]], mark(body): [[0, 4, identity(3)]]})})
         self.operation(self.forge.send)
         # The other side corrected the lead of an edition that it knew without links.
@@ -713,6 +740,7 @@ class ExchangeTests(unittest.TestCase):
             self.operation(side.receive)
             read = exchange.Catalogue(side.current()).dossiers()[identity(1)]
             self.assertEqual((read.revision, list(read.links["texts"])), (2, [mark(body)]))
+            self.assertEqual(read.meta["navigation"]["references"][sid], ref)
 
     def test_a_withdrawal_without_its_proof_hides_nothing(self):
         self.connect()

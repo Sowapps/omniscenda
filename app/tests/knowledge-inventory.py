@@ -90,6 +90,17 @@ class Inventory(unittest.TestCase):
         self.assertEqual([(row["source"], row["revision"], row["part"], row["text"]) for row in cabin],
                          [("extra", 1, 0, "Cabine"), ("three", 2, 1, "Cabine")])
 
+    def test_restored_index_recovers_a_reviewed_spelling_without_studies(self):
+        body = "Le piston avance. Le piston revient."
+        one = dossier("one", body)
+        one.meta["navigation"] = dict(references={"s1": dict(title="Piston", generation=1,
+                                                             anchor=[text_digest(body), 3, 9])})
+        two = dossier("two", "Le piston agit.")
+        report = inventory({"one": one, "two": two}, self.studies / "unavailable")
+        row, = report["topics"]
+        self.assertEqual((row["subjects"], row["passage_count"], row["mention_source_count"]), (["s1"], 3, 2))
+        self.assertEqual(row["proposals"], [])
+
     def test_senses_full_names_and_places_allowed_by_the_passage_finder(self):
         lead = ('Mercure (planète), puis Mercure et Mercure (élément). '
                 '« Mercure », [Mercure](https://example.test) et Mercure-Atlas. '

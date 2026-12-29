@@ -80,7 +80,7 @@ def review(record, rows, invoke, usage, seconds, *, additions=None):
     parts = passages(record)
     eligible = [r for r in rows if r["resolution"] != "ambiguous" and r["topic"]["representation"] != "undecided"]
     opinions = []
-    if parts and (eligible or (additions is not None and not rows)) and seconds > 0:
+    if parts and (eligible or additions is not None) and seconds > 0:
         prompt = dict(task=READER, subject=record["title"], proposals=eligible,
                       passages=[dict(number=i, text=p["text"]) for i, p in parts.items()])
         opinion = obj(number=INTEGER, verdict=choice("supported", "open"), scope=choice("direct", "limited", "uncertain"),

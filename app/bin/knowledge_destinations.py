@@ -6,6 +6,7 @@ import unicodedata
 
 import catalogue_tree as tree
 import v1_links as links
+import knowledge_trails as trails
 from v1_granularity import KINDS, passages
 
 ID = re.compile(r"subject-[a-f0-9]{24}")
@@ -39,8 +40,11 @@ def validate(nav, record, layout=None):
         check(any(s["id"] == source and s["policy"]["read"] and not s["policy"]["revoked"] for s in record["sources"]))
         check(isinstance(fields, dict) and fields.keys() <= TRAILS and all(label(v) for v in fields.values()))
         check("via" not in fields or fields["via"] == "europepmc")
-        for key, pattern in (("pmc", r"PMC[1-9][0-9]{0,10}"), ("year", r"[0-9]{4}"), ("doi", r"10\.[0-9]{4,}/[a-zA-Z0-9._;()/+:-]{1,150}")):
+        for key, pattern in (("pmc", trails.PMC), ("year", r"[0-9]{4}"), ("doi", trails.DOI)):
             check(key not in fields or re.fullmatch(pattern, fields[key]))
+        check("journal" not in fields or trails.public_journal(fields["journal"]))
+        check("passage" not in fields or trails.public_locator(fields["passage"], fields.get("pmc")))
+        check("://" not in fields.get("doi", ""))
         check("via" not in fields or "pmc" in fields)
     for sid, ref in nav.get("references", {}).items():
         check(set(ref) == {"sense", "title", "kind", "generation", "name", "anchor", "proof"})
@@ -132,9 +136,12 @@ def graph(dossiers):
             elif ref["generation"] == item["generation"]:
                 check(item["title"] == ref["title"], "Conflicting subject names")
             item["incoming"].append(key)
+    for sid, targets in bindings.items():
+        check(len(targets) == 1 and sid not in hidden, "Competing bindings for " + sid)
+        subjects.setdefault(sid, dict(incoming=[], generation=1))
     for sid, item in list(subjects.items()):
         targets = bindings[sid]
-        if sid in hidden or len(targets) > 1:
+        if sid in hidden:
             del subjects[sid]
         elif targets:
             item["target"] = next(iter(targets))
@@ -199,4 +206,4 @@ def projections(dossiers):
         for key, row in data.items():
             shards[key[-2:]][key] = row
     for part, rows in sorted(shards.items()):
-        yield f"navigation/{part}.json", tree.encode(rows)
+        yield f"navigation/{part}.json", tree.encode(dict(sorted(rows.items())))

@@ -75,14 +75,25 @@ def _reads(actions):
     return reads
 
 
+def public_locator(value, pmc=None):
+    if pmc:
+        return bool(re.fullmatch(rf"{pmc} (?:abstract|body) (?:{ORDINAL}|table {ORDINAL} / row {ORDINAL})", value))
+    return _matches(WEB_LOCATOR, value)
+
+
+def public_journal(value):
+    return (isinstance(value, str) and value.strip() and len(value) <= 180 and value.isprintable()
+            and not re.search(r"://|www\.|[<>\\\[\]?#@`]", value, re.I))
+
+
 def _locator(key, value):
     if _matches(WEB, key):
-        if _matches(WEB_LOCATOR, value):
+        if public_locator(value):
             return value
         # HTML headings are source prose. The ordinal is global within the page.
         ordinal = value.rpartition(" / ")[2]
         return ordinal if re.fullmatch(rf"paragraph {ORDINAL}", ordinal) else ""
-    if re.fullmatch(rf"{key} (?:abstract|body) (?:{ORDINAL}|table {ORDINAL} / row {ORDINAL})", value):
+    if public_locator(value, key):
         return value
     return ""
 
@@ -120,8 +131,7 @@ def _fields(doc, receipts):
         if _matches(DOI, doi) and "://" not in doi:
             fields["doi"] = doi
         journal = meta.get("journal")
-        if (isinstance(journal, str) and journal.strip() and len(journal) <= 180 and journal.isprintable()
-                and not re.search(r"://|www\.|[<>\\\[\]?#@`]", journal, re.I)):
+        if public_journal(journal):
             fields["journal"] = journal
         years = meta.get("publicationYears")
         if isinstance(years, list) and years and all(

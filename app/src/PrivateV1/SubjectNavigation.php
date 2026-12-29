@@ -35,8 +35,10 @@ final class SubjectNavigation
 
     private static function visible(array $item, array $urls): bool
     {
-        return !empty($item['incoming']) && array_intersect_key($urls, array_flip($item['incoming']))
-            && (!isset($item['target']) || isset($urls[$item['target']]));
+        if (isset($item['target'])) {
+            return isset($urls[$item['target']]);
+        }
+        return !empty($item['incoming']) && array_intersect_key($urls, array_flip($item['incoming']));
     }
 
     public static function serve(string $id, array $urls, string $lang, string $requested): Response
@@ -100,6 +102,8 @@ final class SubjectNavigation
             return '';
         }
         $fr = $lang === 'fr';
+        $unknown = $fr ? 'Parent non établi' : 'No parent established';
+        $root = $fr ? 'Racine' : 'Root';
         $paths = [];
         $queue = [];
         foreach ($row['parents'] as $parent) {
@@ -113,6 +117,7 @@ final class SubjectNavigation
             }
             if (!$item || !isset($urls[$id])) {
                 if ($path) {
+                    array_unshift($path, $unknown);
                     $paths[] = $path;
                 }
                 continue;
@@ -123,6 +128,7 @@ final class SubjectNavigation
             }
             array_unshift($path, $link);
             if (empty($item['parents']) || isset($seen[$id])) {
+                array_unshift($path, !empty($item['root']) ? $root : $unknown);
                 $paths[] = $path;
                 continue;
             }

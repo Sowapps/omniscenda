@@ -147,13 +147,35 @@ def inventory(dossiers, studies):
     else:
         issues.append(dict(reason="studies-unavailable"))
 
+    # A restored instance may have no studies. Recover confirmed names and
+    # spellings from public decisions, never a new assertion from a name alone.
+    confirmed, spellings = {}, {}
+    for key, record in records.items():
+        for sid, ref in dossiers[key].meta.get("navigation", {}).get("references", {}).items():
+            if sid not in confirmed or ref["generation"] > confirmed[sid]["generation"]:
+                confirmed[sid] = ref
+            if ref["anchor"]:
+                stamp, start, end = ref["anchor"]
+                for text in texts(record):
+                    if digest(text.strip()) == stamp:
+                        term = text.strip().encode()[start:end].decode()
+                        spellings.setdefault(sid, set()).add(term)
+    identities = {}
+    for sid, ref in sorted(confirmed.items()):
+        identities.setdefault(ref["title"], []).append(sid)
+        grouped.setdefault(ref["title"], [])
     catalogue = Names(names)
     topics, mention_sources, counts = {}, {}, {}
     for title, rows in sorted(grouped.items()):
         label = "proposal:" + title
         names[label] = proposed_names(title, rows)
+        subjects = identities.get(title, [])
+        for sid in subjects:
+            for term in sorted(spellings.get(sid, ())):
+                if term not in names[label]["forms"]:
+                    names[label]["forms"].append(term)
         matches = {key for form in names[label]["forms"] for key in catalogue.targets(form)}
-        topics[label] = dict(title=title, proposals=rows, catalogue_matches=sorted(matches),
+        topics[label] = dict(title=title, proposals=rows, subjects=subjects, catalogue_matches=sorted(matches),
                              proposal_source_count=len({row["source"] for row in rows}))
         mention_sources[label], counts[label] = set(), 0
 

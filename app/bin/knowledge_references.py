@@ -99,6 +99,8 @@ def changes(shelf, studies, decisions):
             sid = action["subject"]
             check(sid in subjects and not subjects[sid].get("target"), "Expected a confirmed pending destination")
             subject = subjects[sid]
+            check(any(t["title"] == subject["title"] and t["subjects"] == [sid]
+                      and not t["catalogue_matches"] for t in report["topics"]), "Ambiguous mention")
             canonical = shelf[subject["incoming"][0]].meta["navigation"]["references"][sid]
             rows = [p for p in report["passages"] if p["source"] == key and p["digest"] == action["digest"]
                     and p["start"] == action["start"] and p["topics"] == [subject["title"]]]

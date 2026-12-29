@@ -2,7 +2,7 @@
 
 Run `python3 -IB app/bin/knowledge_references.py --home INSTANCE` with the instance's usual knowledge folder. This is a private local administration tool. A visitor never runs it. It reads the current edition and sibling studies. Do not pipe its output into public logs. The reports can contain private review material.
 
-- `topics` groups names for investigation. Compare the proposals and their evidence, especially when two meanings share a name. `supported_sources` filters to supported missing separate subjects. A candidate title match can be a homonym.
+- `topics` groups names for investigation. Compare the proposals and their evidence, especially when two meanings share a name. `subjects` lists the distinct confirmed identities under that name, even after a restore without studies. `supported_sources` filters to supported missing separate subjects. A candidate title match can be a homonym.
 - `passages` has the current source identity, revision, text digest, UTF-8 byte bounds and context. Count distinct sources separately from occurrences. `issues` reports unmatched study data. No study means no evidence of what an older writer intended.
 - `approved` is the index of public subjects, their incoming identities, distinct source counts and optional binding. `sources` resolves source names. The index is not a request queue.
 

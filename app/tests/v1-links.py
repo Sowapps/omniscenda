@@ -65,6 +65,44 @@ def linked(text, *refused, more=()):
 
 
 class Links(unittest.TestCase):
+    def test_ancestry_and_published_address_without_referrers(self):
+        sid = "subject-" + "0" * 24
+        top, left, right, child = [key(n) for n in range(1, 5)]
+        pages = {k: {"title": k[-1], "parents": [top], "root": False} for k in (left, right)}
+        pages[top] = {"title": "Shared", "parents": [], "root": True}
+        pages[child] = {"title": "Child", "parents": [left, right], "root": False}
+        pages[sid] = {"title": "Published", "incoming": [], "target": child}
+        code = r'''
+            require 'vendor/autoload.php';
+            use App\PrivateV1\InstalledCatalogue;
+            use App\PrivateV1\SubjectNavigation as Nav;
+            InstalledCatalogue::follow($argv[1]);
+            $urls = json_decode($argv[2], true);
+            echo Nav::ancestry(Nav::row($argv[3]), $urls, 'fr');
+            $redirect = Nav::serve($argv[4], $urls, 'fr', 'fr');
+            echo $redirect->getStatusCode() . $redirect->headers->get('Location');
+        '''
+        with tempfile.TemporaryDirectory() as place:
+            folder = Path(place) / 'navigation'
+            folder.mkdir()
+            urls = {k: '/wiki/' + k for k in (left, right, top, child)}
+
+            def rendered():
+                for k, row in pages.items():
+                    (folder / (k[-2:] + '.json')).write_text(json.dumps({k: row}))
+                return sp.check_output(['php', '-r', code, place, json.dumps(urls), child, sid], cwd=APP, text=True)
+            html = rendered()
+            self.assertEqual(html.count('Racine'), 2)
+            self.assertTrue(html.endswith('302' + urls[child]))
+            pages[top]['root'] = False
+            self.assertEqual(rendered().count('Parent non établi'), 2)
+            del urls[top]
+            self.assertNotIn('Shared', rendered())
+            pages[top] = {"title": "Pending", "incoming": [left], "parents": []}
+            pages[left]["parents"] = [sid]
+            pages[sid] = {"title": "Pending", "incoming": [left]}
+            self.assertIn('fiche à venir', rendered())
+
     def test_the_case_of_a_proper_name_is_exact_and_a_common_noun_is_read(self):
         found, model, _ = linked("Le 10 mars 1977, on parle de l’effet de serre. La planète Mars est froide.")
         self.assertEqual(found, [("effet de serre", "Effet de serre"), ("Mars", "Mars")])

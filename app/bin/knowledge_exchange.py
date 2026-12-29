@@ -774,11 +774,16 @@ class Exchange:
         waiting = self.waiting()
         theirs, unread = self.knowledges(tip)
         titles = {plain(d.title): key for key, d in theirs.items() if not d.withdrawn}
+        owners = {d.meta["navigation"]["binding"]: key for key, d in theirs.items()
+                  if "binding" in d.meta.get("navigation", {})}
         ours, conflicts = [], []
         for key, mine in sorted(waiting.items()):
             other = theirs.get(key)
             twin = None if mine.withdrawn else titles.get(plain(mine.title))
-            if key in unread:
+            binding = mine.meta.get("navigation", {}).get("binding")
+            if binding in owners and owners[binding] != key:
+                conflicts.append((mine, theirs[owners[binding]], "different publications of the same destination"))
+            elif key in unread:
                 conflicts.append((mine, None, "the branch holds an edition that this application cannot read"))
             elif other and same(other, mine):
                 continue
@@ -805,15 +810,26 @@ class Exchange:
             elif not other and not mine.withdrawn and (twin := next((k for k, d in theirs.items() if not d.withdrawn and reciprocal(mine, d)), None)):
                 conflicts.append((mine, theirs[twin], "the same subject was created under two names"))
             else:
-                ours.append(mine)
+                try:
+                    ours.append(carried(other, mine) if other and not mine.withdrawn else mine)
+                except ValueError as reason:
+                    conflicts.append((mine, other, str(reason)))
         for mine, other, reason in conflicts:
             self.set_aside(mine, other, reason)
         # Our links stay on every text that the other side did not change, even when it corrected the rest.
         done = {mine.identity for mine in ours} | {mine.identity for mine, _, _ in conflicts}
         for key, mine in self.knowledges(self.tip(LOCAL))[0].items():
             other = theirs.get(key)
-            if other and key not in done and not mine.withdrawn and not other.withdrawn and mine.links and mine.links != other.links:
-                both = linked(other, joined(other.links, kept(other.entry["article"], mine.links)))
+            if other and key not in done and not mine.withdrawn and not other.withdrawn and (
+                    (mine.links and mine.links != other.links) or
+                    (mine.meta.get("navigation") and other.revision > mine.revision and continues(mine, other))):
+                try:
+                    both = carried(mine, other) if other.revision > mine.revision else linked(
+                        other, joined(other.links, kept(other.entry["article"], mine.links)))
+                except ValueError as reason:
+                    self.set_aside(mine, other, str(reason))
+                    conflicts.append((mine, other, str(reason)))
+                    continue
                 if not same(both, other):
                     ours.append(both)
         commit = tip
@@ -947,7 +963,8 @@ class Exchange:
                                                           "Lire la fiche"))
                 else:
                     lines.append("Fiche à venir.")
-                lines += ["", "## Fiches qui en parlent", ""]
+                if item["incoming"]:
+                    lines += ["", "## Fiches qui en parlent", ""]
                 for owner in item["incoming"]:
                     lines.append("- " + tree.NAVIGATION["_link"](folder + "/README.md", addresses[owner] + "/README.md",
                                                                   public[owner]["title"]))

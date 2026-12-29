@@ -8,6 +8,8 @@ Public decisions travel with the source in the navigation field of its exchange 
 
 The first confirmed source, an additional mention, a relabel and a binding are different decisions. A supported passage can remain a graph edge without an inline occurrence. The reader also shows the catalogue path separately from broader subjects and from inclusion. See [exchange checks](../../../app/tests/v1-exchange.py) and [inventory checks](../../../app/tests/knowledge-inventory.py).
 
+Restoration reconstructs confirmed names and anchored spellings from the public edition. Missing study files do not reconstruct unconfirmed proposals. A published address survives the loss of its last incoming link. Each parent path ends in a root or a notice that the higher parent is not established. A competing publication of the same destination is set aside on exchange. Corrections retain a reference only when its proof and supporting sources survive. The import checks a public passage locator against the same patterns used when it was collected.
+
 ## Links between readable texts
 
 The [target](../target/links.md) keeps the requests of the operator and what remains.
