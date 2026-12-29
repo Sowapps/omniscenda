@@ -47,7 +47,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "6255f98052a861ad754eea7db3435cfa0f26cce02c6690c04f0237190bf454ea": [
+      [
+        926,
+        932,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Séquençage de l’ADN",
     "proper": false,
