@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "La protéomique en cellule unique regroupe les méthodes de biologie moléculaire qui identifient et quantifient les protéines de cellules individuelles et analysent les données obtenues.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "proteomique-en-cellule-unique",
+  "filename": "article-9699232956b944b7a430b9a0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ae48360fc738b632c91aa24ed1b7ca8bdf8e59d764d292a82727c79871c3835c",
+    "layout.json": "eeb0d00a9fe4f7ee17784357b181a2c894fb8d51b8d4b2e8b8fe91afc85ad0ca",
+    "links.json": "8b53713c0b5878701228ad98119e7fa9c3752cd5e7516877a66563a76b070e5a",
+    "record.json": "44cd3e06d204e161d4231c69ed974d79a9baff55ff473447a7262ce4227219d4"
+  }
+}
