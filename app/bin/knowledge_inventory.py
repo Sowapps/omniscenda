@@ -179,12 +179,13 @@ def inventory(dossiers, studies):
         label = "proposal:" + title
         subjects = identities.get(title, [])
         constrained = [classified[sid] for sid in subjects if sid in classified]
-        names[label] = dict(names_for(title, {}), proper=True) if constrained else proposed_names(title, rows)
-        for sid in subjects:
-            forms = classified[sid]["forms"] if sid in classified else sorted(spellings.get(sid, ()))
-            for term in forms:
-                if constrained and term not in proper and term[:1].islower():
-                    continue
+        if constrained:
+            # The search dictionary of a published proper name is authoritative.
+            # Neither a pending title nor an old occurrence grants another form.
+            names[label] = dict(proper=True, forms=sorted({form for entry in constrained for form in entry["forms"]}))
+        else:
+            names[label] = proposed_names(title, rows)
+            for term in sorted({term for sid in subjects for term in spellings.get(sid, ())}):
                 if term not in names[label]["forms"]:
                     names[label]["forms"].append(term)
         matches = {key for form in names[label]["forms"] for key in catalogue.targets(form)}
