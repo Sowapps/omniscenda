@@ -1,12 +1,77 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "6d3fee2c303ba84b964e937a843052e12a81b36c2f97e10e1342bce55f7b022b": [
+      [
+        243,
+        249,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ],
+    "643ac16a55cc696e5993176700e8f3af9fd12ce3439e675e848bc7a2a72deba8": [
+      [
+        424,
+        434,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "8ec628543249d36a9c531d66d9ded88142d0a253323f9f8147fec63b1f072e0f": [
+      [
+        357,
+        367,
+        "article-010e3fd5796e1129f7549efe"
+      ],
+      [
+        658,
+        671,
+        "article-3cec1d46d8d0e7edb6412023"
+      ]
+    ],
+    "7cadaa352c9b47399f6744acb3b43a60e1add81f42a0c52b856bf84ae7cf569b": [
+      [
+        645,
+        651,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "cb0b5162510ad97ffe0579e3f2979aa4572c0e02186472a644e443f5bbaca861": [
+      [
+        1255,
+        1263,
+        "article-b07847ec5b5b6ab5d72486e0"
+      ]
+    ]
+  },
+  "refused": {
+    "078fc1c885e9becd3aa9700303fe307dcab9db4443ff2fe9b291a395aa6b255f": [
+      [
+        1317,
+        1326,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "5d19056b580cd600c14dd0a2303a87f76812a7427e47744f8c51d70b2497cdc8": [
+      [
+        149,
+        156,
+        "article-5da765ee39ffac074e923321"
+      ],
+      [
+        877,
+        884,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "names": {
     "title": "Station d’épuration",
+    "proper": false,
     "forms": [
+      "Station d’épuration",
+      "stations d’épuration",
+      "station de traitement des eaux usées",
+      "stations de traitement des eaux usées",
       "STEP",
       "station d’épuration des eaux usées",
-      "station de traitement des eaux usées",
       "STEU",
       "usine d’épuration"
     ]
