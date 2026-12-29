@@ -30,6 +30,10 @@ The [target](../target/performance.md#finding-an-operation-again) keeps the requ
 | Write or complete a knowledge | K02, or `scripts/dev/knowledges.py ask` and `complete`, taken by `bin/knowledge_service.py write` | `bin/title_acquisition.py` hands an approved text to `Exchange.accept` | K01, or `scripts/dev/knowledges.py status`. The study keeps its own files |
 | Answer a question | `scripts/dev/knowledges.py question`, or A19 from the site, taken by the same service | The written answer, or the subjects to write first | `scripts/dev/knowledges.py answer`, A21 |
 | Look for links, compare with the plan | `bin/knowledge_links.py` and `bin/knowledge_subjects.py`, between two writings | `Exchange.link`, or a proposed place | `scripts/dev/knowledges.py status` |
+| Check a contested sentence | `bin/knowledge_correction.py`, before the titles that wait | `Exchange.accept`, only when both agents agree | The row of the request, then its decision in the sheet |
+| Visit the cited pages again | `bin/knowledge_sources.py`, every two hours between two writings | One row by page in `studies/sources.sqlite` | The line « sources: » of the service, and K10 |
+| Settle a conflict | `bin/knowledge_conflicts.py`, once a person has decided | `Exchange.accept`, then the folder `settled` | The row of the request |
+| Collect the facts of the published texts | `bin/knowledge_details.py`, after the links, between two writings | `Exchange.detail`, by groups of 5 texts | The line « facts: » of the service, with what is left |
 | Reserve the address of a new text | `reserve` in `bin/v1_public.py`, through `bin/catalogue.php reserve` | The addresses kept with the decision | The decision that asked for it: an address refused leaves it unpublished |
 | Deliver an addition to a published knowledge | `bin/publication-handoff.py`, through `bin/catalogue.php delivery` | One sealed packet | Its digest, printed at the end |
 
@@ -40,4 +44,4 @@ The [target](../target/performance.md#finding-an-operation-again) keeps the requ
 | Back up and restore | O24 to O26 in `bin/v1_maintenance.py`, `bin/private.php backup` and `restore` | An archive proved after its writing, or an instance whose publications wait for a decision | The receipt of the operation |
 | Measure every operation | `tools/dev/checks/operations.py` | The table, then a receipt in `local/state/measures/` for the committed code | The output, line by line. Exit 1 names what exceeds |
 
-R12 checks a package that the caller supplies, so it holds that package whole, and its memory follows the size of that package. `bin/console` refuses more than 64 MiB. `bin/v1_reader.py --verify` reads a local file of any size. The measure covers a selection, and the check of a whole edition is not made lighter yet.
+R12 checks a package that the caller supplies. From the console, a file or a pipe goes to `bin/v1_reader.py --verify`, which [reads one page at a time](../../../app/bin/large_json.py) and writes its report the same way, whatever the size. `bin/page-package.py` does the same. The answers and the refusals are those of a package held in memory.

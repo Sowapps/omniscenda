@@ -8,8 +8,10 @@ import json
 import math
 from pathlib import Path
 import re
+import shutil
 import struct
 import sys
+import tempfile
 
 
 KINDS = {"paragraph", "section", "layout", "separator", "figure", "list", "include_page", "facts", "timeline"}
@@ -34,8 +36,13 @@ def text_fields(value, fields):
     require(all(isinstance(value[key], str) for key in fields if key in value), "invalid text field")
 
 
+def listed(value):
+    """A list, or the members of an array that stay in their file (`large_json.Members`)."""
+    return isinstance(value, list) or type(value).__name__ == "Members"
+
+
 def sequence(value):
-    require(isinstance(value, list), "expected an array")
+    require(listed(value), "expected an array")
     return value
 
 
@@ -78,7 +85,7 @@ def hash_value(digest, value):
         encoded = value.encode("utf-8")
         digest.update(f"s{len(encoded)}:".encode("ascii"))
         digest.update(encoded)
-    elif isinstance(value, list):
+    elif listed(value):
         digest.update(f"l{len(value)}:".encode("ascii"))
         for item in value:
             hash_value(digest, item)
@@ -111,7 +118,7 @@ def index_media(entries):
         require(base64.b64encode(content).decode("ascii") == entry["base64"], "noncanonical base64")
         require(type(entry["size"]) is int and len(content) == entry["size"], "wrong media size")
         require(hashlib.sha256(content).hexdigest() == entry["sha256"], "wrong media checksum")
-        media[url] = entry
+        media[url] = {key: value for key, value in entry.items() if key != "base64"}  # Its bytes are proved and never used again.
     return media
 
 
@@ -196,6 +203,8 @@ def verify(package, *, expected_digest=None):
         require(len(pages) == 1 and isinstance(selection["page_id"], str), "selection requires one page")
 
     media = index_media(package["media"])
+    # Only the pages without one of their media are looked at again. The others are held one at a time.
+    looked = {entry["page_id"] for entry in sequence(package["omissions"]) if isinstance(entry, dict) and isinstance(entry.get("page_id"), str)}
     indexed_pages = {}
     used_media = set()
     page_manifest = []
@@ -225,7 +234,7 @@ def verify(package, *, expected_digest=None):
         check_body(page["body"], indexed, refs, content_credits, media, used_media, version)
         if version >= 2:
             require(set(content_credits) <= set(page_credits), "missing content credit")
-        indexed_pages[page_id] = indexed
+        indexed_pages[page_id] = {key: "media" in node for key, node in indexed.items()} if page_id in looked else ()
         if extract:
             require(page["body"][0]["key"] == path[-1], "wrong node selected")
             require(not (set(path[:-1]) & indexed.keys()) and len(set(path)) == len(path), "invalid ancestry")
@@ -257,9 +266,9 @@ def verify(package, *, expected_digest=None):
         object_fields(entry, ("page_id", "node_key", "reason"))
         text_fields(entry, ("page_id", "node_key", "reason"))
         pair = (entry["page_id"], entry["node_key"])
-        node = indexed_pages.get(pair[0], {}).get(pair[1])
+        placed = (indexed_pages.get(pair[0]) or {}).get(pair[1])
         require(
-            node is not None and "media" not in node and pair not in omitted
+            placed is False and pair not in omitted
             and entry["reason"] == "media_unavailable",
             "invalid media omission",
         )
@@ -312,13 +321,14 @@ def body_dependencies(nodes, target_coverage, ancestors):
                 yield {"kind": "item", "node_path": list(path), "item_index": index, **dependency}
 
 
-def inventory(package, *, expected_digest=None):
+def inventory(package, *, expected_digest=None, pages=None):
     """Return a versioned JSON-compatible report for a verified package.
 
     Source IDs are scoped to a page. Media URLs key the included renditions.
     Dependency paths are relative to the original page root and item indexes
     are zero-based. Target coverage refers to pages in this package, and says
     nothing about anchors, availability or provenance in the original edition.
+    `pages` receives the page rows of a large package one by one, instead of a list.
     """
     verify(package, expected_digest=expected_digest)
     selection = package["selection"]
@@ -334,7 +344,7 @@ def inventory(package, *, expected_digest=None):
             return "absent"
         return "extract" if extract else "full_page"
 
-    pages = []
+    pages = [] if pages is None else pages
     for page in package["pages"]:
         dependencies = list(body_dependencies(page["body"], target_coverage, ancestors))
         dependencies.extend(
@@ -385,6 +395,17 @@ def inventory(package, *, expected_digest=None):
         "omissions": [dict(entry) for entry in package["omissions"]],
         "reconstruction_limits": limits,
     }
+
+
+class Written:
+    """The rows of an inventory, written one after the other in a file of the disk, as they stand in the report."""
+
+    def __init__(self):
+        self.file, self.count = tempfile.TemporaryFile("w+", encoding="utf-8"), 0
+
+    def append(self, row):
+        self.file.write(("," if self.count else "") + "\n    " + json.dumps(row, indent=2).replace("\n", "\n    "))
+        self.count += 1
 
 
 def asset_filename(index):
@@ -475,10 +496,11 @@ def main():
     try:
         package_file = storage_path(args.package, relative=True)
         media = storage_path(args.extract_media, relative=True) if args.extract_media is not None else None
-        with package_file.open(encoding="utf-8") as handle:
-            package = json.load(handle, object_pairs_hook=unique_object, parse_constant=invalid_number)
+        from large_json import Reader
+        package = Reader(package_file.open("rb")).document(arrays=("pages", "media"))  # One page at a time, whatever the size.
         if args.inventory:
-            report = inventory(package, expected_digest=args.expected_digest)
+            rows = Written()
+            report = inventory(package, expected_digest=args.expected_digest, pages=rows)
         else:
             verify(package, expected_digest=args.expected_digest)
         if media is not None:
@@ -487,7 +509,11 @@ def main():
                 with (media / asset_filename(index)).open("xb") as handle:
                     handle.write(base64.b64decode(entry["base64"]))
         if args.inventory:
-            print(json.dumps(report, indent=2))
+            head, tail = json.dumps(dict(report, pages=None), indent=2).split('"pages": null')
+            sys.stdout.write(head + '"pages": [')
+            rows.file.seek(0)
+            shutil.copyfileobj(rows.file, sys.stdout)
+            print(("\n  ]" if rows.count else "]") + tail)
         elif args.render:
             for line in render(package):
                 print(printable(line))

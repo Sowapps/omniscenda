@@ -1,6 +1,6 @@
 /** Ask for knowledges by their title, now or later, and follow them. Everyone with the right sees the same schedule. */
 export async function render(ui) {
-  const {root, actor, lang, t, api, el, notice, report} = ui;
+  const {root, actor, lang, t, api, el, link, notice, report} = ui;
   const can = op => actor?.founder === true || actor?.actions?.includes(op);
   const statuses = {
     queued: t("En attente", "Waiting"), running: t("En cours", "At work"), delivered: t("Acquise", "Acquired"),
@@ -27,8 +27,8 @@ export async function render(ui) {
       [t("Dernier envoi", "Last sending"), exchange.sent && time(exchange.sent)],
       [t("En attente d’envoi", "Waiting to be sent"), exchange.waiting]].filter(([, value]) => value);
     const warnings = [];
-    if (exchange.conflicts) warnings.push(t(`En conflit avec une autre instance : ${exchange.conflicts}. Les deux textes sont gardés.`,
-      `In conflict with another instance: ${exchange.conflicts}. Both texts are kept.`));
+    if (exchange.conflicts) warnings.push([t(`En conflit avec une autre instance : ${exchange.conflicts}. Les deux textes sont gardés. `,
+      `In conflict with another instance: ${exchange.conflicts}. Both texts are kept. `), can("K11") ? link("/admin/conflicts", t("Choisir", "Choose")) : ""]);
     if (exchange.aside) warnings.push(t(`Reçues mais illisibles par cette version : ${exchange.aside}. Leur dernière édition lisible reste affichée.`,
       `Received but unreadable by this version: ${exchange.aside}. Their last readable edition stays.`));
     if (exchange.problem) warnings.push(t("Le dernier échange a échoué. Il sera retenté.", "The last exchange failed. It will be tried again."));
@@ -65,7 +65,7 @@ export async function render(ui) {
       [/no place was chosen/, "Aucun domaine n’a pu être choisi pour ce titre.", "No topic could be chosen for this title."]
     ];
     const published = publishedTitle(reason);
-    if (published) return t(`La fiche « ${published} » existe et peut être complétée.`, `“${published}” is published and can be completed.`);
+    if (published) return t(`La fiche « ${published} » existe et peut être complétée.`, `“${published}” is published and can be completed.`);
     const found = known.find(([pattern]) => pattern.test(reason));
     return found ? t(found[1], found[2]) : t("Raison technique : ", "Technical reason: ") + reason;
   }
@@ -172,7 +172,7 @@ export async function render(ui) {
       }
     };
     const label = choice => choice.keep ? t("Garder la fiche telle quelle", "Keep the knowledge as it is")
-      : item.about ? t(`Renommer en « ${choice.title} » et ranger dans ${choice.place}`, `Rename to “${choice.title}” and move to ${choice.place}`) : choice.meaning;
+      : item.about ? t(`Renommer en « ${choice.title} » et ranger dans ${choice.place}`, `Rename to “${choice.title}” and move to ${choice.place}`) : choice.meaning;
     const words = el("input", {name:"meaning", required:true, minlength:3, maxlength:240});
     return [el("p", {}, item.about ? t("Cette fiche semble traiter un autre sujet que celui de son titre. ", "This knowledge seems to treat another subject than its title. ") + item.choices[0].meaning
         : t("Plusieurs sujets portent ce titre. Lequel voulez-vous ?", "Several subjects bear this title. Which one do you want?")),
@@ -189,6 +189,10 @@ export async function render(ui) {
       else if (item.status === "refused") facts[0] = t("Complément refusé", "Completion refused");
       else facts[0] = t("Complément", "Completion") + " · " + facts[0];
     }
+    if (item.move && !item.about) facts[0] = t("Renommer en « ", "Rename to “") + item.move.title + t(" »", "”") + " · " + facts[0];
+    if (item.settle) facts[0] = t("Conflit à régler", "Conflict to settle") + " · " + facts[0];
+    if (item.contest) facts[0] = item.status === "delivered" ? t("Corrigée", "Corrected") : item.status === "refused" && item.answer ? t("Texte gardé", "Text kept")
+      : t("Erreur signalée", "Reported error") + " · " + facts[0];
     if (item.status === "queued" && item.at > now) facts.push(t("départ ", "starts ") + time(item.at));
     if (item.seconds) facts.push(minutes(item.seconds));
     if (item.tokens) facts.push(new Intl.NumberFormat(lang).format(item.tokens) + " tokens");
@@ -197,7 +201,9 @@ export async function render(ui) {
     const suggestion = item.reason && publishedTitle(item.reason);
     return el("li", {}, el("strong", {}, item.title), el("p", {}, facts.join(" · ")),
       item.meaning && item.status !== "choice" ? el("p", {}, item.meaning) : null,
+      item.contest ? el("p", {}, item.contest.sentence) : null, item.answer ? el("p", {}, item.answer.reason) : null,
       item.reason ? el("p", {}, why(item.reason)) : null,
+      can("K06") && /^article-[0-9a-f]{24}$/.test(item.article ?? item.target ?? "") ? el("p", {}, link(`/admin/knowledges/${item.article ?? item.target}`, t("Gérer la fiche", "Manage the knowledge"))) : null,
       asking ? choices(item) : null,
       suggestion && can("K02") ? completeButton(suggestion) : null,
       open && can("K03") ? el("button", {type:"button", class:"secondary", "aria-label":t("Arrêter", "Stop") + " · " + item.title, onclick:async event => {
@@ -216,7 +222,37 @@ export async function render(ui) {
   const marked = el("section", {class:"knowledge-completions", hidden:true});
   const list = el("div");
   const trade = el("section");
-  let markState;
+  const suggested = el("section", {class:"knowledge-completions", hidden:true});
+  let markState, suggestedState;
+
+  /** Subjects that the published texts name and that nobody wrote. A person chooses: nothing starts by itself. */
+  function suggestions(rows, waiting) {
+    const left = rows.filter(row => !waiting.has(row.title));
+    const state = JSON.stringify(left);
+    if (state === suggestedState) return;
+    suggestedState = state;
+    suggested.hidden = !left.length;
+    const others = row => row.count > row.cited.length ? t(` et ${row.count - row.cited.length} autres`, ` and ${row.count - row.cited.length} others`) : "";
+    const items = part => el("ul", {}, part.map(row => el("li", {}, el("span", {}, row.title,
+      el("small", {}, t("Citée dans ", "Named in ") + row.cited.join(", ") + others(row))), can("K02") ? el("button", {type:"button", class:"secondary",
+      "aria-label":`${t("Demander", "Ask for")} · ${row.title}`, onclick:async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+          await api("K02", {title:row.title});
+          await refresh();
+          notice(t("Demande enregistrée. La page peut être fermée.", "Request saved. You can close this page."));
+        } catch (error) {
+          button.disabled = false;
+          if (error.status === 409) notice(why(error.message), true);
+          else report(error);
+        }
+      }}, t("Demander", "Ask for")) : null)));
+    const expanded = suggested.querySelector("details")?.open;
+    suggested.replaceChildren(...(left.length ? [el("h2", {}, t("Sujets proposés", "Suggested subjects")),
+      el("p", {}, t("Des fiches publiées les citent et personne ne les a écrits.", "Published knowledges name them and nobody wrote them.")), items(left.slice(0, 6)),
+      ...(left.length > 6 ? [el("details", {open:expanded}, el("summary", {}, t(`Voir les autres sujets (${left.length - 6})`, `Show more (${left.length - 6})`)), items(left.slice(6)))] : [])] : []));
+  }
   async function refresh() {
     const data = await api("K01");
     const typing = list.querySelector("input:focus");
@@ -227,6 +263,7 @@ export async function render(ui) {
       ? el("ul", {}, data.items.map(item => row(item, data.now))) : el("p", {}, t("Aucune demande pour l’instant.", "No request yet.")));
     const marks = data.toComplete ?? [];
     const open = new Set(data.items.filter(item => ["queued", "running"].includes(item.status)).map(item => item.title));
+    suggestions(data.proposed ?? [], open);
     const state = JSON.stringify(marks.map(item => [item.title, open.has(item.title)]));
     if (state === markState) return;
     markState = state;
@@ -240,7 +277,7 @@ export async function render(ui) {
   }
   root.append(status);
   if (can("K02")) root.append(...form());
-  root.append(marked, list, trade);
+  root.append(marked, list, suggested, trade);
   await refresh();
   setInterval(() => document.hidden || refresh().catch(() => {}), 15000);
 }

@@ -62,7 +62,7 @@ final class MeasureQuery
         'original' => "originale?s?|origine|d'origine|a l'origine|initiale?",
     ];
 
-    private const COMPARISONS = [
+    public const COMPARISONS = [
         '>' => 'over|above|more than|greater than|(?:de )?plus de|superieur(?:e)? a',
         '<' => 'under|below|less than|(?:de )?moins de|inferieur(?:e)? a',
         '>=' => 'at least|(?:d\x{27})?au moins|superieur(?:e)? ou egal(?:e)? a',
@@ -137,6 +137,18 @@ final class MeasureQuery
             'scope' => $scope,
             'asOf' => $date,
         ] + (in_array($head['class'], ['fleuve', 'riviere'], true) ? ['subtype'=>$head['class']] : []);
+    }
+
+    /** Whether these words are the ones of the strict comparison: a group alone, or with one of its own measures. */
+    public static function owns(string $query): bool
+    {
+        $text = self::normalize($query);
+        if (preg_match('~\A(?<class>' . implode('|', array_keys(self::CLASSES)) . ')s?\b(?<rest>[^<>≤≥=0-9]*)~u', $text, $head) !== 1) {
+            return false;
+        }
+        $rest = trim(preg_replace('~\b(?:' . implode('|', self::COMPARISONS) . ')~u', ' ', $head['rest']) ?? $head['rest']);
+        $words = implode('|', array_map(static fn(string $property): string => self::PROPERTY_WORDS[$property], self::PROPERTIES[self::CLASSES[$head['class']]]));
+        return $rest === '' || preg_match("~(?:\A|[ '])(?:$words)(?!\p{L})~u", $rest) === 1;
     }
 
     public static function category(string $type): ?string

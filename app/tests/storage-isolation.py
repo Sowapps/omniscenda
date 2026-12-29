@@ -185,6 +185,37 @@ class StorageIsolation(unittest.TestCase):
         self.assertTrue((self.home / "research/drain").is_file())
         self.assertEqual(self.request("O23", self.home, {})[1]["revision"], revision)
 
+    def test_a_working_copy_serves_the_instance_that_its_private_file_names(self):
+        other = self.root / "of-the-host"
+        self.prepare_fixture(other)
+        inside = self.app / "var/forge-os/instance"
+        inside.parent.mkdir(parents=True, mode=0o700)
+        self.addCleanup(shutil.rmtree, self.app / "var")
+        self.prepare_fixture(inside)
+        setting = self.app / "var/site.json"
+        ask = ("putenv('OS_PUBLIC_ORIGIN=https://wiki.example.test'); ob_start(); require 'web/index.php'; ob_end_clean(); echo getenv('OS_PRIVATE_HOME'), ' ', http_response_code() ?: '';")
+
+        def served():
+            return self.php("-r", ask, home=other).stdout.strip(), self.php("web/index.php", home=other).stdout.splitlines()[0]
+
+        def write(value, mode=0o600):
+            setting.unlink(missing_ok=True)
+            setting.write_text(value)
+            setting.chmod(mode)
+
+        # Without the file nothing changes, and an instance inside the code stays refused.
+        self.assertEqual(served(), (str(other), "200"))
+        self.assertEqual(self.php("web/index.php", home=inside).stdout.splitlines()[0], "503")
+        write(json.dumps(dict(instance="forge-os/instance")))
+        self.assertEqual(served(), (str(inside), "200"))
+        # A setting that names nothing usable closes the site. It never falls back on other accounts.
+        for value, mode in ((json.dumps(dict(instance="forge-os/instance")), 0o644), ("{", 0o600), (json.dumps(dict(instance="../of-the-host")), 0o600),
+                            (json.dumps(dict(instance="cache/pages")), 0o600), (json.dumps(dict(instance="forge-os/absent")), 0o600)):
+            write(value, mode)
+            self.assertEqual(served()[1], "503", value)
+        setting.unlink()
+        self.assertEqual(served(), (str(other), "200"))
+
     def test_normal_api_and_worker_leave_absent_or_empty_instance_alone(self):
         status, _ = self.request("O23", self.home, {})
         self.assertEqual(status, 503)

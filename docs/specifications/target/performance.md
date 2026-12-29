@@ -24,11 +24,12 @@ The operator approved the plan OS-MEMOIRE version 2 on 28 December 2026. [Reader
 ## Receiving and writing
 
 - A new knowledge writes its own files and the lists that name it. The other files of the edition are shared with the former one, on the disk too.
-- 128 MiB at most. A cut, a full disk or a knowledge that cannot be read leaves the former edition in place.
+- 128 MiB at most, with 5,000 knowledges and their illustrations too. A cut, a full disk or a knowledge that cannot be read leaves the former edition in place.
 
 ## Export and management
 
 - The export of a whole edition is written page by page and holds one page at a time, from the site and from the program. It is complete before its first byte leaves. Its bytes and its seal stay the same.
+- The check of a whole exported package holds one page at a time too, with 5,000 knowledges under 128 MiB.
 - The queue, the requests, the links, the comparison with the plan and the subjects have a limit each, measured like the rest.
 
 ## Qualification

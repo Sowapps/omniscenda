@@ -5,7 +5,7 @@ It is derived from the edition, stands beside it and is computed again when it i
 """
 from collections import ChainMap, Counter, OrderedDict
 from collections.abc import Mapping
-from functools import cache
+from functools import cache, lru_cache
 import hashlib
 import json
 import os
@@ -16,28 +16,105 @@ import zlib
 
 import catalogue_tree as tree
 
-REGISTRY = 1   # Change it when a registry must be computed again.
+REGISTRY = 2   # Change it when a registry must be computed again.
 HELD = 8       # Texts kept in memory after their use.
+WEIGHT = 8 << 20  # Bytes of them, their illustrations included.
+PIECE = 1 << 16  # Bytes read at once from a registry.
 sha = tree.DELIVERY["sha"]
 APP = Path(__file__).resolve().parents[1]
-KNOWN = re.compile(r"(?:record|history|layout|links)\.json|revisions/[0-9]+/record\.json|assets/.+")
-OWNED = re.compile(r"(?:markdown/(article-[0-9a-f]{24})\.[0-9]+\.[a-z]{2}\.md|(?:layouts|links|illustrations)/(article-[0-9a-f]{24})\.json)")
+KNOWN = re.compile(r"(?:record|history|layout|links|details|decisions)\.json|revisions/[0-9]+/record\.json|assets/.+")
+OWNED = re.compile(r"(?:markdown/(article-[0-9a-f]{24})\.[0-9]+\.[a-z]{2}\.md|(?:layouts|links|details|decisions|illustrations)/(article-[0-9a-f]{24})\.json)")
 
 
 def compact(value):
     return (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
 
 
+@lru_cache(maxsize=64)
+def unfolded(raw):
+    """A row as an object. It is shared by all who open it, so nobody changes it: a changed row is a new one."""
+    return json.loads(raw)
+
+
+class Rows(Mapping):
+    """The rows of a registry, held as they are written. As objects they would weigh ten times more, and only a few are used at once."""
+
+    def __init__(self, raw=()):
+        self.raw = dict(raw)
+
+    def __getitem__(self, key):
+        return unfolded(self.raw[key])
+
+    def __setitem__(self, key, row):
+        self.raw[key] = compact(row)[:-1]
+
+    def __iter__(self):
+        return iter(self.raw)
+
+    def __len__(self):
+        return len(self.raw)
+
+    def __contains__(self, key):
+        return key in self.raw
+
+    def __eq__(self, other):
+        return self.raw == other.raw if isinstance(other, Rows) else dict(self) == other
+
+    def take(self, key, other):
+        """The very row of another registry."""
+        if isinstance(other, Rows):
+            self.raw[key] = other.raw[key]
+        else:
+            self[key] = other[key]
+
+
 def folded(registry):
-    return zlib.compress(compact(registry), 6)
+    """One line for what it is, then one line for each file and for each row, so that nobody needs the whole of it at once."""
+    head = {name: value for name, value in registry.items() if name not in ("rows", "files")} | dict(count=[len(registry["files"]), len(registry["rows"])])
+    rows, press = registry["rows"] if isinstance(registry["rows"], Rows) else Rows({key: compact(row)[:-1] for key, row in registry["rows"].items()}), zlib.compressobj(6)
+    out = [press.compress(compact(head))]
+    out += [press.compress(f"{digest} {name}\n".encode()) for name, digest in registry["files"].items()]
+    out += [press.compress(key.encode() + b" " + raw + b"\n") for key, raw in rows.raw.items()]
+    return b"".join([*out, press.flush()])
+
+
+_kept = OrderedDict()  # The last registries read. One change opens the same edition several times.
 
 
 def stored(path):
-    """A registry as it was kept, or nothing."""
+    """A registry as it was kept, or nothing. What comes back is shared and never changed."""
     try:
-        return json.loads(zlib.decompress(path.read_bytes()))
-    except (OSError, ValueError, zlib.error):
+        info = path.stat()
+        name = (str(path), info.st_ino, info.st_mtime_ns, info.st_size)
+        if name not in _kept:
+            _kept[name] = lines_of(path)
+            while len(_kept) > 2:
+                _kept.popitem(last=False)
+        _kept.move_to_end(name)
+        return dict(_kept[name])
+    except (OSError, ValueError, TypeError, zlib.error):
         return {}
+
+
+def lines_of(path):
+    head, files, rows, rest, press = None, {}, {}, b"", zlib.decompressobj()
+    with open(path, "rb") as source:
+        while piece := source.read(PIECE):
+            *lines, rest = (rest + press.decompress(piece)).split(b"\n")
+            if head is None and not lines and len(rest) > PIECE:
+                return {}  # A registry of an earlier code stood on one line.
+            for line in lines:
+                if head is None:
+                    head = json.loads(line)
+                    continue
+                first, _, value = line.partition(b" ")
+                if len(files) < head["count"][0]:
+                    files[value.decode()] = first.decode()
+                else:
+                    rows[first.decode()] = value
+    if head is None or rest or not press.eof or [len(files), len(rows)] != head.pop("count"):
+        return {}  # It was cut.
+    return head | dict(files=files, rows=Rows(rows))
 
 
 @cache
@@ -79,6 +156,18 @@ class Dossier:
         return json.loads(self.files["links.json"]) if "links.json" in self.files else {}
 
     @property
+    def details(self):
+        """What its text states of its subject: its nature, its figures and dates, its relations."""
+        return json.loads(self.files["details.json"]) if "details.json" in self.files else {}
+
+    @property
+    def decisions(self):
+        """What people withdrew from its text or did not keep of another one."""
+        if self.withdrawn:
+            return {name: self.meta[name] for name in ("withdrawn", "settled") if self.meta.get(name)}
+        return json.loads(self.files["decisions.json"]) if "decisions.json" in self.files else {}
+
+    @property
     def since(self):
         """When its first edition was published."""
         return self.entry["history"][0]["at"]
@@ -92,9 +181,14 @@ class Dossier:
 class Light(Dossier):
     """A knowledge known by its row. Its text is read when it is used, and is not held afterwards."""
 
-    def __init__(self, identity, row, meta, whole, entry=None):
-        self.identity, self.row, self.meta, self._whole, self._entry = identity, row, meta, whole, entry
+    __slots__ = ("identity", "raw", "origin", "_whole", "_entry")
 
+    def __init__(self, identity, raw, whole, entry=None, origin=None):
+        """`origin` tells which instance holds it, when its row does not."""
+        self.identity, self.raw, self._whole, self._entry, self.origin = identity, raw, whole, entry, origin
+
+    row = property(lambda self: unfolded(self.raw))
+    meta = property(lambda self: dict(self.row["meta"], origin=self.origin) if self.origin else self.row["meta"])
     title = property(lambda self: self.row["title"])
     links = property(lambda self: self.row["links"])
     since = property(lambda self: self.row["since"])
@@ -102,7 +196,7 @@ class Light(Dossier):
     assets = property(lambda self: self._whole(self.identity).assets)
     layout = property(lambda self: self._whole(self.identity).layout)
     files = property(lambda self: self._whole(self.identity).files)
-    stamp = property(lambda self: self.row.get("stamp") or sha(tree.encode(self.meta)))
+    stamp = property(lambda self: sha(tree.encode(self.meta)) if self.origin else self.row["stamp"])  # It names the origin too.
 
 
 class Shelf(Mapping):
@@ -130,16 +224,18 @@ class Shelf(Mapping):
 
 
 def few(load):
-    """The last texts used stay at hand."""
-    held = OrderedDict()
+    """The last texts used stay at hand, as long as they are light together."""
+    held, weights = OrderedDict(), {}
 
     def get(key):
         if key in held:
             held.move_to_end(key)
             return held[key]
-        held[key] = value = load(key)
-        if len(held) > HELD:
-            held.popitem(last=False)
+        value = load(key)
+        weights[key] = sum(map(len, value.files.values())) if isinstance(value, Dossier) else 0
+        held[key] = value
+        while len(held) > HELD or len(held) > 1 and sum(weights.values()) > WEIGHT:
+            del weights[held.popitem(last=False)[0]]
         return value
     return get
 
@@ -156,7 +252,7 @@ def described(dossier, seals):
     article = dossier.entry["article"]
     return dict(title=article["title"], lang=article["lang"], links=dossier.links, meta=dossier.meta, seals=seals(dossier), stamp=dossier.stamp,
                 readable=readable(article),
-                since=dossier.entry["history"][0]["at"],
+                since=dossier.entry["history"][0]["at"], missing=[name for _, name in dossier.details.get("missing", [])],
                 targets=sorted({edge["target"] for one in [*dossier.entry["versions"], article] for edge in one["relations"]}))
 
 
@@ -301,8 +397,9 @@ def compose(chosen, project, former, pending, digests, need):
                        if name.startswith("illustrations/")}
         if dossier.layout is not None:
             copies[f"layouts/{key}.json"] = dossier.layout
-        if "links.json" in dossier.files:
-            copies[f"links/{key}.json"] = dossier.files["links.json"]
+        for name in ("links", "details", "decisions"):
+            if f"{name}.json" in dossier.files:
+                copies[f"{name}/{key}.json"] = dossier.files[f"{name}.json"]
         for name, raw in copies.items():
             put(name, raw)
         made.add(key)

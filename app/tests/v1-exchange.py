@@ -24,6 +24,8 @@ APP = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(APP / "bin"))
 import knowledge_exchange as exchange
+from knowledge_conflicts import settle
+from v1_withdrawn import statement
 
 tree = exchange.tree
 CODE = (
@@ -640,6 +642,193 @@ class ExchangeTests(unittest.TestCase):
             self.operation(side.receive)
             read = exchange.Catalogue(side.current()).dossiers()[identity(1)]
             self.assertEqual((read.revision, list(read.links["texts"])), (2, [mark(body)]))
+
+    def test_what_a_text_states_travels_beside_it_and_leaves_with_a_corrected_passage(self):
+        self.connect()
+        lead, body = self.base[1]["article"]["lead"], self.base[1]["article"]["sections"][0]["text"]
+        digest = exchange.details.digest
+
+        def stated(text, label, passages):
+            at = text.index("1")
+            return dict(task=1, read=sorted(map(digest, passages)), facts=[[digest(text), at, at + 1, label]], relations=[], missing=[[digest(text), "body"]], nature=[digest(text), "Test"])
+
+        self.operation(self.forge.detail, {identity(1): stated(body, "Number", (lead, body))})
+        before = exchange.Catalogue(self.forge.current())
+        self.assertEqual(before.entries[identity(1)][1], self.base[1])  # The accepted edition is the same.
+        self.assertEqual((before.registry["rows"][identity(1)]["missing"], before.dossiers()[identity(1)].details["nature"][1]), (["body"], "Test"))
+        self.assertTrue((self.forge.current() / f"details/{identity(1)}.json").is_file())
+        # The other side read one passage only: the fuller reading wins on both sides.
+        self.operation(self.production.receive)
+        self.operation(self.production.detail, {identity(2): dict(stated(self.base[2]["article"]["lead"].replace("2", "1"), "x", ()), facts=[], read=[digest(self.base[2]["article"]["lead"])])})
+        self.operation(self.forge.send)
+        self.operation(self.production.send)
+        for side in (self.forge, self.production):
+            self.operation(side.receive)
+            self.assertEqual([row[3] for row in exchange.Catalogue(side.current()).dossiers()[identity(1)].details["facts"]], ["Number"])
+        # A corrected passage takes its fact away, and the other passages stay read.
+        row = entry(1, revision=2, text="Original", previous=self.base[1])
+        row["article"]["sections"][0]["text"] = "Another body 1."
+        self.operation(self.forge.accept, packed(1, row))
+        read = exchange.Catalogue(self.forge.current()).dossiers()[identity(1)]
+        self.assertEqual((read.details["facts"], read.details["read"]), ([], [digest(lead)]))
+        self.assertTrue(exchange.details.waiting(read.entry["article"], read.details))
+        with self.assertRaisesRegex(exchange.Refused, "invalid details"):
+            exchange.beside(read, "details.json", dict(read.details, facts=[[digest(lead), 0, 999, "Label"]]))
+
+    def conflict(self, text="Offline correction", other=None):
+        """Production corrected a text offline while the branch received another one."""
+        self.connect()
+        losing = self.accept(self.production, 1, entry(1, revision=2, previous=self.base[1], text=text))
+        self.remote_commit({address(1): None} | wire(1, other or packed(1, entry(1, revision=2, previous=self.base[1], text="Received"))))
+        self.operation(self.production.send)
+        row, = self.production.conflicts()
+        return row["folder"], losing
+
+    def read_both(self):
+        """What each instance shows once the decision has travelled."""
+        self.operation(self.production.send)
+        self.operation(self.forge.receive)
+        return [exchange.Catalogue(side.current()).dossiers().get(identity(1)) for side in (self.production, self.forge)]
+
+    def test_the_text_put_aside_becomes_an_edition_above_both(self):
+        name, losing = self.conflict()
+        self.assertEqual(settle(self.production, name, "aside")["revision"], 3)
+        for read in self.read_both():
+            self.assertEqual((read.revision, read.entry["article"]["lead"]), (3, losing.entry["article"]["lead"]))
+            self.assertEqual([row["lead"].split()[0] for row in read.entry["versions"]], ["Original", "Received"])  # What readers could open stays.
+        self.assertEqual((self.production.conflicts(), self.production.status()["conflicts"]), ([], []))
+        self.assertEqual(settle(self.production, name, "aside")["revision"], 3)  # A receipt lost asks nothing twice.
+        self.assertTrue((self.production.folder / "settled" / name / "files/record.json").is_file())
+
+    def test_the_text_that_readers_see_can_stay(self):
+        name, _ = self.conflict()
+        settle(self.production, name, "shown")
+        for read in self.read_both():
+            self.assertEqual((read.revision, read.entry["article"]["lead"].split()[0]), (2, "Received"))
+        self.assertEqual(self.production.conflicts(), [])
+
+    def test_a_settled_conflict_never_opens_again(self):
+        """A third instance still holds the text that a decision did not keep."""
+        for keep in ("shown", "aside", "both"):
+            with self.subTest(keep):
+                self.tearDown() if hasattr(self, "tearDown") else None
+                self.doCleanups()
+                self.setUp()
+                name, losing = self.conflict()
+                third = self.root / "third"
+                shutil.copytree(self.production.folder, third)
+                shutil.rmtree(third / "conflicts")
+                settle(self.production, name, keep, "Subject 1 seen offline")
+                kept, _ = self.read_both()
+                other = exchange.Exchange(folder=third, release=self.production.release, origin="production", remote=self.production.remote)
+                # The same divergent text, made again on top of what that instance knew before.
+                other.git("update-ref", exchange.LOCAL, other.commit(other.git("rev-parse", exchange.REMOTE + "~1").decode().strip(), [losing], "Offline again"))
+                other.git("update-ref", exchange.REMOTE, exchange.REMOTE + "~1")
+                self.operation(other.receive)
+                self.assertEqual(other.conflicts(), [])
+                read = exchange.Catalogue(other.current()).dossiers()[identity(1)]
+                self.assertEqual((read.revision, read.entry), (kept.revision, kept.entry))
+                self.assertTrue(list((third / "settled").glob("*/files/record.json")))  # Its text is still there.
+
+    def test_a_conflict_already_open_elsewhere_closes_with_the_decision(self):
+        for keep in ("shown", "aside", "both"):
+            with self.subTest(keep):
+                self.doCleanups()
+                self.setUp()
+                name, _ = self.conflict()
+                twin = self.root / "twin"
+                shutil.copytree(self.production.folder, twin)
+                other = exchange.Exchange(folder=twin, release=self.production.release, origin="production", remote=self.production.remote)
+                self.assertEqual(len(other.conflicts()), 1)
+                settle(self.production, name, keep, "Subject 1 seen offline")
+                self.operation(self.production.send)
+                self.operation(other.receive)
+                self.assertEqual((other.conflicts(), other.status()["conflicts"]), ([], []))
+                self.assertTrue((twin / "settled" / name / "files/record.json").is_file())
+
+    def test_a_decision_survives_a_completion_prepared_beside_it(self):
+        self.connect()
+        self.accept(self.production, 1, entry(1, revision=3, previous=self.base[1], text="Completed"))
+        ruled = dict(settled=["a" * 64], withdrawn=[statement("Wrong.")])
+        present = self.production.knowledges(self.production.tip(exchange.LOCAL))[0][identity(1)]
+        self.assertEqual(present.revision, 3)
+        self.remote_commit({address(1): None} | wire(1, exchange.decided(packed(1, self.base[1]), ruled)))
+        self.operation(self.production.send)
+        for read in self.read_both():
+            self.assertEqual((read.revision, read.decisions), (3, ruled))
+
+    def test_a_withdrawal_keeps_what_was_decided(self):
+        ruled = dict(withdrawn=[statement("Wrong.")], settled=["a" * 64])
+        former = exchange.decided(packed(1, self.base[1]), ruled)
+        gone = exchange.carried(former, exchange.withdraw(former))
+        self.assertEqual((gone.withdrawn, gone.decisions), (True, ruled))
+        self.assertEqual(exchange.unpack(gone.identity, gone.files).decisions, ruled)
+        again = exchange.carried(gone, packed(1, entry(1, revision=2, previous=self.base[1], text="Back")))
+        self.assertEqual((again.withdrawn, again.decisions), (False, ruled))
+        self.assertEqual(exchange.ruling(exchange.withdraw(packed(1, self.base[1]))), None)
+
+    def test_a_reviewed_translation_makes_another_text(self):
+        def translated(text):
+            row = entry(1, revision=2, previous=self.base[1], text="Same")
+            row["article"]["variants"] = {"title": [dict(lang="fr", text=text, revision=2, reviewed=True)]}
+            return row
+        self.connect()
+        self.accept(self.production, 1, translated("Mis de côté"))
+        self.remote_commit({address(1): None} | wire(1, packed(1, translated("Reçu"))))
+        self.operation(self.production.send)
+        row, = self.production.conflicts()
+        settle(self.production, row["folder"], "aside")
+        for read in self.read_both():
+            self.assertEqual((read.revision, read.entry["article"]["variants"]["title"][0]["text"]), (3, "Mis de côté"))
+
+    def test_the_sources_of_the_text_put_aside_count_too(self):
+        def sourced(edition):
+            row = entry(1, revision=2, previous=self.base[1], text="Same")
+            row["article"]["sources"][0] = dict(row["article"]["sources"][0], edition=edition)
+            return row
+        self.connect()
+        self.accept(self.production, 1, sourced("Aside"))
+        self.remote_commit({address(1): None} | wire(1, packed(1, sourced("Received"))))
+        self.operation(self.production.send)
+        row, = self.production.conflicts()
+        settle(self.production, row["folder"], "aside")
+        for read in self.read_both():
+            self.assertEqual((read.revision, read.entry["article"]["sources"][0]["edition"]), (3, "Aside"))
+
+    def test_what_a_correction_withdrew_survives_a_registry_made_again(self):
+        self.connect()
+        row = entry(1, revision=2, previous=self.base[1], text="Right")
+        self.operation(self.forge.accept, exchange.pack(identity(1), row, group="catalogue/fixtures", alias="subject-1", filename="subject-1.json", origin="forge", ruled=dict(withdrawn=[statement("Wrong sentence.")])))
+        for path in (self.forge.folder / "registry").glob("*"):
+            path.unlink()
+        self.assertEqual(exchange.Catalogue(self.forge.current()).dossiers()[identity(1)].decisions["withdrawn"], [statement("Wrong sentence.")])
+
+    def test_both_texts_stay_under_two_titles(self):
+        name, _ = self.conflict()
+        with self.assertRaisesRegex(exchange.Refused, "already published|own title"):
+            settle(self.production, name, "both", "Subject 2")
+        with self.assertRaises(exchange.Refused):
+            settle(self.production, name, "both")
+        self.assertEqual(len(self.production.conflicts()), 1)  # Nothing is lost by a refused decision.
+        done = settle(self.production, name, "both", "Subject 1 seen offline")
+        for read in self.read_both():
+            self.assertEqual(read.entry["article"]["lead"].split()[0], "Received")
+        for side in (self.production, self.forge):
+            second = exchange.Catalogue(side.current()).dossiers()[done["article"]]
+            self.assertEqual((second.title, second.revision, second.entry["article"]["lead"].split()[0], second.entry["versions"]), ("Subject 1 seen offline", 1, "Offline", []))
+
+    def test_a_withdrawn_knowledge_comes_back_or_stays_withdrawn(self):
+        name, losing = self.conflict(other=exchange.withdraw(packed(1, self.base[1])))
+        settle(self.production, name, "aside")
+        for read in self.read_both():
+            self.assertEqual((read.revision, read.entry["article"]["lead"], len(read.entry["versions"])), (3, losing.entry["article"]["lead"], 2))
+
+    def test_a_cut_after_the_new_edition_only_ends_the_conflict(self):
+        name, _ = self.conflict()
+        with patch("knowledge_conflicts.settled", side_effect=OSError("cut")), self.assertRaises(OSError):
+            settle(self.production, name, "aside")
+        settle(self.production, name, "aside")
+        self.assertEqual([read.revision for read in self.read_both()], [3, 3])
 
     def test_a_withdrawal_without_its_proof_hides_nothing(self):
         self.connect()

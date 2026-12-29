@@ -14,6 +14,10 @@ The supervisor uses the SoHub holder, native caller, checkpoint inventory and tr
 
 The [1.0.0 release notes](../../project/v1.0.0.md) identify the source baseline, reader changes and boundaries of the qualification. Continue to verify deployment, scale and optional providers separately.
 
+## What is done and what remains
+
+[What is done](progress.md) and [what is still to do](../target/progress.md) make the whole project. `python3 -IB tools/dev/progress.py [VERSION]` counts both. A commit of the product [keeps them up to date](../../governance/README.md#specification-review).
+
 ## Find the exact contract
 
 `python3 -IB tools/dev/docs.py find request:create` returns the operation ID, CLI name, HTTP method and path, required access, input and response schemas and related views. Search by ID, path or view title. This local file lookup needs no account. Example for a view: `python3 -IB tools/dev/docs.py find /admin/roles`.
@@ -29,6 +33,8 @@ From app/ run `php bin/console list` for the installed console catalogue and `ph
 - [Acquisition](acquisition.md), [contributions](contributions.md) and [decisions](decisions.md) for intake through review.
 - [Exchange](exchange.md) for the knowledges that instances send and receive without the code.
 - [Links](links.md) for the names that open another knowledge.
+- [Corrections](corrections.md) for the sheet of a published knowledge and its contested sentences.
+- [Facts](facts.md) for the figures, the dates and the relations that a text states, and the subjects that are missing.
 - [Homonyms](homonyms.md) for the subject that a title means.
 - [Questions](questions.md) for a question in plain words, its answer and the writings that it starts.
 - [Publication](publication.md) and [operations](operations.md) for custody, distribution and recovery.

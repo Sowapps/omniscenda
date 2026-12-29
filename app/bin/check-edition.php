@@ -25,7 +25,7 @@ if (is_file("$app/vendor/autoload.php")) {
 }
 try {
     InstalledCatalogue::check($argv[1] ?? '');
-    BundledKnowledge::verified();
+    BundledKnowledge::verified(false);
     $only = array_flip(array_slice($argv, 2));
     if ($only === []) {
         WikiMarkdown::checkInstallation();

@@ -43,5 +43,12 @@
   "K03": {"command":"knowledge:stop","route":"POST /v1/title-acquisitions/{id}/stops","access":"actor","input":"Acquisition ID and current revision","output":"Stopped acquisition"},
   "K04": {"command":"knowledge:choose","route":"POST /v1/title-acquisitions/{id}/choices","access":"actor","input":"Acquisition ID, current revision, and the number of a proposed meaning or a precision","output":"Acquisition queued with its subject"},
   "K05": {"command":"knowledge:answer","route":"POST /v1/knowledge-requests/{id}/writings","access":"actor","input":"Request ID, revision of its question, and the numbers of the proposed writings to start","output":"Question with its writings"},
+  "K06": {"command":"knowledge:sheet","route":"GET /v1/published-knowledges/{id}","access":"actor","input":"Published knowledge ID","output":"Its numbered sentences, its sources and the requests on it with their decisions"},
+  "K07": {"command":"knowledge:contest","route":"POST /v1/published-knowledges/{id}/corrections","access":"actor","input":"Published knowledge ID and revision, one of its sentences with its number, and what is wrong","output":"Request that two agents check. The text changes only with a proof"},
+  "K08": {"command":"knowledge:effects","route":"GET /v1/published-knowledges/{id}/titles","access":"actor","input":"Published knowledge ID and a title","output":"What this title would touch: the knowledges that open it, its former names, and what refuses it"},
+  "K09": {"command":"knowledge:rename","route":"POST /v1/published-knowledges/{id}/titles","access":"actor","input":"Published knowledge ID and revision, and the title","output":"Request that gives a new edition. The former address still leads to it"},
+  "K10": {"command":"knowledge:moved-sources","route":"GET /v1/moved-sources","access":"actor","input":"Nothing","output":"Cited pages that disappeared or changed, with the sentences that rest on them"},
+  "K11": {"command":"knowledge:conflicts","route":"GET /v1/knowledge-conflicts","access":"actor","input":"Nothing","output":"Pairs of texts of one knowledge that wait for a decision, sentence by sentence"},
+  "K12": {"command":"knowledge:settle","route":"POST /v1/knowledge-conflicts/{id}/decisions","access":"actor","input":"Conflict ID and the text to keep, with a title when both stay","output":"Request that ends the conflict"},
   "O27": {"command":"access:renew","route":"POST /v1/me/keys","access":"actor","input":"Digest of the new personal key, made by the browser","output":"Own account. Every former key ends"}
 }

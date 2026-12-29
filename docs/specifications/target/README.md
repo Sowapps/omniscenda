@@ -2,6 +2,8 @@
 
 This directory contains outstanding design work. Its examples are candidate contracts. They confer no access or implementation status. Check the [current specification](../current/README.md) before implementing a proposal. Remove delivered portions here when their contracts, tests and user instructions land.
 
+The [list of what is still to do](progress.md) names every open item with its version.
+
 | Outcome | Proposed change | Evidence required |
 |---|---|---|
 | Transfer project supervision | [Continuity and recovery](succession.md) | Reconstruct the project from a clean clone, rehearse a reversible handover and reject competing, stale or unapproved transitions. |
@@ -13,6 +15,8 @@ This directory contains outstanding design work. Its examples are candidate cont
 | Write for less | [Cost](cost.md) | The weight of a new knowledge drops, with the same rules, length and sources. |
 | Tell homonyms apart | [Homonyms](homonyms.md) | Every text treats the subject that was asked, and two subjects with one name have each their knowledge. |
 | Link and complete knowledges | [Links and completion](links.md) | A reader goes from one knowledge to another, no word changes, and a completed knowledge loses nothing. |
+| Contest, correct, rename and settle a published knowledge | [Corrections](corrections.md) | A sentence changes only with a proof, and nothing else of the text is lost. |
+| Give each knowledge its facts and relations | [Facts](facts.md) | Every value stands word for word in its text, two agents agree, and no address moves. |
 | Find precise facts in context | [Reader and page evolution](reader.md) | Compare multilingual search, detail, parent and export against the same edition. |
 | Select useful, lasting subjects at scale | [Acquisition](acquisition.md) | Reconcile repeated and partially satisfied requests without duplicate work. |
 | Explain decisions over time | [Evidence and oversight](decisions.md) | Reproduce an assessment and distinguish its changed inputs. |

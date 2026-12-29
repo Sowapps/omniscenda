@@ -66,6 +66,33 @@ final class StoragePath
     }
 
     /**
+     * The instance that the site of a working copy serves, when the private file `var/site.json` of this account names one inside `var`. Its knowledge
+     * folder is then the one of the copy. A release image never holds that file, so its instance always comes from the environment.
+     *
+     * Null without that file. Empty when the file is there but names nothing usable: the site then closes instead of showing another instance.
+     */
+    public static function working(): ?string
+    {
+        $var = dirname(__DIR__, 2) . '/var';
+        $info = @lstat($var . '/site.json');
+        if ($info === false) {
+            return null;
+        }
+        $setting = $info['uid'] === posix_geteuid() && ($info['mode'] & 0170077) === 0100000 && $info['nlink'] === 1 ? json_decode((string)@file_get_contents($var . '/site.json'), true, 4) : null;
+        $name = is_array($setting) ? $setting['instance'] ?? null : null;
+        if (!is_string($name) || preg_match('~\A(?!cache/)[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*\z~', $name) !== 1) {
+            return '';
+        }
+        try {
+            $home = self::check("$var/$name");
+        } catch (InvalidArgumentException) {
+            return '';
+        }
+        $info = @lstat($home);
+        return $info !== false && ($info['mode'] & 0170777) === 0040700 && $info['uid'] === posix_geteuid() ? $home : '';
+    }
+
+    /**
      * Where the prepared pages of this copy of the application stand. Every instance of one account shares them: a file is named by all that it
      * was prepared from. The host can choose another place.
      */

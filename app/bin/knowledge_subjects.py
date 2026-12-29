@@ -20,7 +20,7 @@ import catalogue_tree as tree  # noqa: E402
 from knowledge_exchange import Catalogue, Exchange, Later, Refused, need, pack, write  # noqa: E402
 from knowledge_illustration import place as place_image  # noqa: E402
 import v1_subjects as subjects  # noqa: E402
-from v1_titles import published, reject_published  # noqa: E402
+from v1_titles import published, shared, taken  # noqa: E402
 
 MOST = 8  # Questions in one run. The next run goes on.
 WHOLE = "2026-12-28"  # Every text written until this day is compared once with the whole plan, and not only with its domain.
@@ -189,7 +189,9 @@ def move(exchange, identity, revision, title, group, meaning=None):
         return base  # Its receipt was lost after the new edition became readable.
     need(base.revision == revision, "The published edition changed. Ask again from the current edition.")
     if title != base.title:
-        reject_published(published(catalogue), title, need)
+        known = catalogue.dossiers()
+        other = taken(known, identity, title)[0] or shared(known, identity)
+        need(other is None, f"This title already leads to « {(other or {}).get('title')} ».")
     new = retitled(base, title, group, meaning)
     exchange.accept(new, base=base)
     return new

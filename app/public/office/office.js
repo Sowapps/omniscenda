@@ -243,7 +243,7 @@ async function main() {
     const managed = row.path.startsWith("/admin/");
     if (managed && !admin && row.path !== "/admin/") continue;
     if (managed && actor && !row.ops.some(id=>actor.actions.includes(id))) continue;
-    const group = managed ? (["requests", "knowledges"].includes(row.group) ? "programmes" : names[row.group] ? row.group : "system") :
+    const group = managed ? (["requests", "knowledges", "moved", "conflicts"].includes(row.group) ? "programmes" : names[row.group] ? row.group : "system") :
       row.session ? "personal" : row.group;
     if (!sections.has(group)) {
       const panel = el("details", {open:true}, el("summary", {}, names[group]));

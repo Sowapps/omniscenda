@@ -36,7 +36,7 @@ class Completion(unittest.TestCase):
         self.home.mkdir(mode=0o700)
         self.enterContext(patch.dict(os.environ, {"OS_KNOWLEDGE_REMOTE": "", "OS_KNOWLEDGE_KEY": ""}))
         earlier = edition(1)
-        earlier["article"]["lead"] = "Une première mesure compte 789 éléments."
+        earlier["article"]["lead"] = "Une première mesure compte 789 éléments. Le système reste ouvert en hiver."
         self.original = edition(2, earlier)
         self.result = edition(3, self.original)
         self.result["article"]["lead"] += " Il existe aussi une variante."
@@ -131,6 +131,27 @@ class Completion(unittest.TestCase):
         self.assertEqual((done["article"], done["revision"], done["tokens"]), (KEY, 3, 165))
         self.assertEqual(self.acquire()["revision"], 3)
         self.assertEqual((self.edits, self.reviews, self.layouts), (1, 1, 1))
+
+    def test_a_withdrawn_statement_never_comes_back_in_other_words(self):
+        from v1_withdrawn import statement
+        self.install()
+        base = exchange.Catalogue(self.trade.current(), self.trade.origin).dossiers()[KEY]
+        self.trade.accept(exchange.decided(base, dict(withdrawn=[statement("Le système reste ouvert en hiver.")])))
+        asked = []
+
+        def reader(again):
+            def invoke(prompt, schema, *rest, **options):
+                if "again" not in schema["properties"]:
+                    return self.invoke(prompt, schema, *rest, **options)
+                asked.append(json.loads(prompt))
+                return dict(again=again)
+            return invoke
+        with self.assertRaisesRegex(Stop, "withdrew would come back"):
+            self.acquire(invoke=reader([1]))
+        self.assertEqual((asked[0]["withdrawn"], [row["text"] for row in asked[0]["new"]]), (["Le système reste ouvert en hiver."], ["Il existe aussi une variante."]))
+        with self.assertRaisesRegex(Stop, "withdrew would come back"):  # The same text is not paid twice.
+            self.acquire(invoke=reader([]))
+        self.assertEqual((len(asked), self.layouts), (1, 0))
 
     def test_loss_of_a_figure_stops_before_illustration_layout_or_exchange(self):
         self.install(image=True)

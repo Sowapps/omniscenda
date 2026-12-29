@@ -41,6 +41,21 @@ form {display:grid; gap:1rem; margin-bottom:1.5rem}
 .question-proof { margin: 1rem 0 1.5rem; }
 .question-proof > p { font-weight: 600; }
 .question-answer blockquote { margin: 1rem 0; padding-inline-start: 1rem; border-inline-start: 3px solid currentColor; }
+.knowledge-sentences details { max-width: 46rem; border-top: 1px solid var(--line); }
+.knowledge-sentences summary { padding: .6rem 0; font-weight: 600; }
+.knowledge-sentences ul, .knowledge-followed ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+.sentence { text-align: start; background: none; border: 0; border-inline-start: 3px solid var(--line); border-radius: 0; padding: .45rem .8rem; margin: .15rem 0; line-height: 1.5; width: 100%; min-height: 2.75rem; color: var(--ink); font-weight: 400; }
+.sentence:is(:hover, :focus-visible) { border-color: currentColor; background: var(--tint); }
+.knowledge-contest, .knowledge-followed > ul > li { max-width: 46rem; margin-block: 1rem; }
+.knowledge-followed > ul > li { border-top: 1px solid var(--line); padding-top: .8rem; }
+:is(.knowledge-contest, .knowledge-followed) blockquote { margin: .5rem 0; padding-inline-start: 1rem; border-inline-start: 3px solid currentColor; }
+.knowledge-change del { opacity: .75; }
+.knowledge-change ins { text-decoration: none; font-weight: 600; }
+.knowledge-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem 2rem; }
+.knowledge-sides .alone { border-inline-start: 3px solid currentColor; padding-inline-start: .7rem; background: var(--tint); }
+.knowledge-sides h4 { margin-block: 1.2rem .3rem; }
+.knowledge-decisions { display: grid; gap: .8rem; max-width: 30rem; margin-block: 1.5rem 3rem; }
+.knowledge-effects { max-width: 46rem; }
 .knowledge-choices { display: grid; gap: .75rem; list-style: none; margin: 1rem 0; padding: 0; }
 .knowledge-choices button { text-align: start; }
 .knowledge-choices ~ button { margin-top: 1rem; }

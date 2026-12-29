@@ -26,6 +26,8 @@ from knowledge_illustration import opinion, place as place_image  # noqa: E402
 from knowledge_losses import compare, forgotten_records  # noqa: E402
 from study_run import DEFAULTS, Stop, StudyRun, lock, need, private  # noqa: E402
 from v1_core import identifier, Problem  # noqa: E402
+from v1_correction import recalled  # noqa: E402
+from v1_withdrawn import brought_back  # noqa: E402
 from v1_titles import already, completion, plain, published, reject_published  # noqa: E402
 import v1_subjects as subjects  # noqa: E402
 
@@ -241,6 +243,10 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
             missing = tree.DELIVERY["check_revision_advance"](tree.DELIVERY["entry_revisions"](base.entry, key), tree.DELIVERY["entry_revisions"](entry, key))
         except tree.DELIVERY["Conflict"] as error:
             raise Stop(f"The edition cannot replace the published one: {error}") from None
+        from v1_correction import rows as sentences_of
+        known = {row["text"] for row in sentences_of(base.entry["article"])}
+        back = next((row["text"] for row in sentences_of(entry["article"]) if row["text"] not in known and brought_back(row["text"], base.decisions.get("withdrawn", ()))), None)
+        need(back is None, f"a sentence that a correction withdrew would come back, {str(back)[:120]}")
         lost = compare(base.entry["article"], entry["article"]) + [f"revision {n}" for n in missing]
         need(not lost, "a reader would lose something, " + ", ".join(lost[:5]))
     elif live:
@@ -263,7 +269,21 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
                 raise RuntimeError("completion allowance reached")
             return invoke(prompt, schema, model, effort, min(seconds, left), **options)
 
-        assets, image_tokens = illustrated(folder, base, entry, bounded, deadline)
+        if base.decisions.get("withdrawn"):
+            path, mark = folder / "withdrawn.json", tree.DELIVERY["sha"](tree.encode(entry))
+            read = json.loads(path.read_bytes()) if path.exists() else {}
+            if read.get("digest") != mark:
+                usage = {}
+                try:
+                    again = recalled(base, entry["article"], bounded, usage)
+                except (RuntimeError, ValueError, KeyError, TypeError) as error:
+                    raise Later(f"The accepted text is kept, its last reading waits: {str(error)[:160]}") from None
+                read = dict(digest=mark, again=again, tokens=usage.get("total_tokens") or 0)
+                private(path, read)
+            need(read["again"] is None, f"a statement that a correction withdrew would come back, {str(read['again'])[:120]}")
+            image_tokens = read["tokens"]
+        assets, spent = illustrated(folder, base, entry, bounded, deadline)
+        image_tokens += spent
         need(image_tokens <= remaining, "token limit reached during the illustration review")
         invoke_layout = bounded
     else:
@@ -319,7 +339,8 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
                 base = original.dossiers(only=record["id"])[record["id"]]
                 record = base.entry["article"]
                 group = base.meta["group"]
-                recover = forgotten_records(record, base.entry["versions"])
+                # What a correction took away was wrong. It never comes back as something to recover.
+                recover = [row for row in forgotten_records(record, base.entry["versions"]) if not brought_back(row["statement"], base.decisions.get("withdrawn", ()))]
                 if len(recover) > 40:
                     say(f"{len(recover) - 40} more earlier statements wait for the next edition")
                 article = dict(id=record["id"], revision=record["revision"], title=record["title"], group=group,

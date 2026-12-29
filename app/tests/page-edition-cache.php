@@ -540,6 +540,37 @@ namespace {
             }
         });
 
+        $run('a page taken again still tells what it includes', static function () use ($policy, $save, $state, $home, &$received, &$deliver): void {
+            putenv("OS_KNOWLEDGE_HOME=$received");
+            $own = static fn(string $id, array $relations = []): array => ['relations'=>$relations] + article($id, $policy, $policy);
+            // A page of this site includes another one. Only its own records can.
+            $save(['catalog'=>['omniscenda'=>ProjectArticle::record(), 'osdemo-001'=>$own('osdemo-001', [['kind'=>'subject_of', 'target'=>'osdemo-015', 'label'=>'History', 'refs'=>['source']]]), 'osdemo-015'=>$own('osdemo-015')]] + $state);
+            $file = static fn(string $id, array $relations = []): string => json_encode(['article'=>['slug'=>$id, 'relations'=>$relations] + article($id, $policy, $policy), 'versions'=>[], 'history'=>[['id'=>$id,'revision'=>1]]], JSON_THROW_ON_ERROR);
+            $files = [];
+            for ($n = 100; $n < 145; ++$n) {
+                $files[$name = 'article-' . str_repeat('0', 21) . $n] = $file($name);
+            }
+            try {
+                $deliver($files);
+                $shown = static fn(PageShelf $shelf): array => array_column($shelf['pages']['osdemo-015']['parents'], 'id');
+                check($shown(PageEdition::prepare($home, 'en')) === ['osdemo-001'], 'The fixture must include a page in another one.');
+                $files['article-' . str_repeat('7', 24)] = $file('article-' . str_repeat('7', 24));
+                $deliver($files);
+                $partial = PageEdition::prepare($home, 'en');
+                check($shown($partial) === ['osdemo-001'] && isset($partial['pages']->light()['osdemo-015']['parents']['osdemo-001']), 'The way back to the page that includes it was lost.');
+                $partial = [plain($partial, false), plain($partial->for(true), true)];
+                foreach (glob(StoragePath::editionCache() . '/en-*.shelf') as $kept) {
+                    unlink($kept);
+                }
+                $whole = PageEdition::prepare($home, 'en');
+                check($partial === [plain($whole, false), plain($whole->for(true), true)], 'A partial preparation must give the same pages as a whole one.');
+            } finally {
+                putenv('OS_KNOWLEDGE_HOME');
+                InstalledCatalogue::forget();
+                $save($state);
+            }
+        });
+
         $run('a page taken again keeps the end of its rights', static function () use ($id, $bundle, $policy, $save, $state, $home, $end, &$received, &$deliver): void {
             $before = $GLOBALS['editionClock'];
             $limited = 'article-' . str_repeat('5', 24);

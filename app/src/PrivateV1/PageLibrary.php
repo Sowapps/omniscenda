@@ -108,7 +108,7 @@ final class PageLibrary
      */
     public static function frame(array $state, string $lang): array
     {
-        $catalog = PageAdmission::catalog($state);
+        $catalog = StatedFacts::added(PageAdmission::catalog($state));
         $readable = Visitor::project($catalog, $lang, false, true);
         $reusable = Visitor::project($catalog, $lang, true, true);
         $versions = $state['catalogVersions'] ?? [];
@@ -143,6 +143,11 @@ final class PageLibrary
             $registry = $only['registry'];
         } else {
             $canonical = $requested === $lang ? $articles : Subject::index(Visitor::project($catalog, $lang, $export));
+            $early = PagePaths::early($state['history'] ?? []);
+            foreach ($canonical as $id => $article) {
+                $former = PagePaths::former($article, $state['catalogVersions'][$id] ?? []);
+                $canonical[$id] += ($former === [] ? [] : ['former'=>$former]) + (isset($early[$id]) ? ['early'=>true] : []);
+            }
             $registry = PagePaths::build($canonical, $lang, $state['pageRegistry'][$lang] ?? []);
         }
         $assets = self::assets($state, $lang);

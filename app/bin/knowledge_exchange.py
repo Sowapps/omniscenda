@@ -20,14 +20,17 @@ import sqlite3
 import subprocess as sp
 import sys
 import tempfile
+import threading
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue_tree as tree  # noqa: E402
-from knowledge_edition import (compact, compose, content, described, digests_of, Dossier, few, folded, Light, read_by, readable, Reading,  # noqa: E402
+from knowledge_edition import (compact, compose, content, described, digests_of, Dossier, few, folded, Light, read_by, readable, Reading, Rows,  # noqa: E402
                                named, REGISTRY, sha, Shelf, stored, written_by)
 from v1_core import Problem  # noqa: E402
 from catalogue_navigation import _plain as written  # noqa: E402
+import v1_details as details  # noqa: E402
+import v1_withdrawn as decisions  # noqa: E402
 from v1_links import browsed, joined, kept, verified  # noqa: E402
 
 FORMAT = 1       # Highest format of a knowledge that this application reads.
@@ -42,7 +45,7 @@ PATH = re.compile(r"(?!(?i:.*\.(?:php\d?|phtml|phar|py[cw]?|[cm]?js|ts|sh|bash|p
                   r"(?:extensions|(?:[0-9a-f]{2}/){1,12}article-[0-9a-f]{24})/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*)")
 DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
 EDITION = re.compile(r"[0-9a-f]{24}")
-KNOWN = re.compile(r"(?:record|history|layout|links|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
+KNOWN = re.compile(r"(?:record|history|layout|links|details|decisions|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
 PAGE = re.compile(r"README\.md|navigation/.+\.md|omniscenda/README(?:\.en)?\.md|(?:[0-9a-f]{2}/)+article-[0-9a-f]{24}/(?:revisions/[0-9]+/)?README\.md")
 NETWORK = 120    # Seconds for one exchange with the remote repository.
 KEPT = 3600      # Seconds a former edition stays, for the visits that began on it.
@@ -91,7 +94,13 @@ def plain(title):
     return " ".join(title.replace("’", "'").casefold().split())
 
 
-def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout=None, mark=None, extra=None, links=None):
+def same_title(title):
+    """What makes two titles one: the address that the site gives them, with the signs of « C++ » and « C# »."""
+    from v1_titles import named
+    return named(title)
+
+
+def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout=None, mark=None, extra=None, links=None, stated=None, ruled=None):
     """Files of a knowledge, relative to its folder. Unknown fields and files of an earlier edition go on with it."""
     need(origin in ORIGINS, "unknown origin")
     files = tree.subject_files("", entry, False)
@@ -100,6 +109,10 @@ def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout
         files["layout.json"] = layout
     if links:
         files["links.json"] = tree.encode(kept(entry["article"], links))
+    if stated and (stated := details.kept(entry["article"], stated)):
+        files["details.json"] = tree.encode(stated)
+    if ruled:
+        files["decisions.json"] = tree.encode(ruled)
     meta = dict(extra or {}, format=FORMAT, origin=origin, revision=entry["article"]["revision"], group=group, alias=alias,
                 filename=filename, order=list(entry), status="to-complete" if mark else "published",
                 files={name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())})
@@ -130,6 +143,8 @@ def unpack(identity, files):
         need(meta.get("status") in ("published", "to-complete", "withdrawn"), "unknown status")
         need("clinical" not in meta or type(meta["clinical"]) is bool, "invalid clinical level")
         need("meaning" not in meta or isinstance(meta["meaning"], str) and 0 < len(meta["meaning"]) <= 300, "invalid meaning")
+        if ruled := {name: meta[name] for name in ("withdrawn", "settled") if name in meta}:  # Of a withdrawn knowledge only. The others keep their decisions in a file.
+            decisions.verified(ruled)
         if meta["status"] == "withdrawn":
             need(isinstance(meta.get("accepted"), dict) and str(meta["revision"]) in meta["accepted"], "a withdrawal without the proof of what was accepted")
             return Dossier(identity, meta, files={"exchange.json": files["exchange.json"]})
@@ -147,11 +162,12 @@ def unpack(identity, files):
         layout = listed.get("layout.json")
         if layout is not None:
             need(isinstance(json.loads(layout).get("texts"), dict), "invalid layout")
-        if "links.json" in listed:
-            try:
-                verified(identity, entry["article"], json.loads(listed["links.json"]))
-            except Problem as error:
-                raise Refused(f"invalid links: {error}") from None
+        for name, check in (("links", verified), ("details", details.verified), ("decisions", lambda _, __, value: decisions.verified(value))):
+            if f"{name}.json" in listed:
+                try:
+                    check(identity, entry["article"], json.loads(listed[f"{name}.json"]))
+                except Problem as error:
+                    raise Refused(f"invalid {name}: {error}") from None
         assets = tree.read_assets(listed, "")
         tree.illustration_files({identity: (meta["filename"], entry)}, {identity: assets}, {meta["filename"]: tree.DELIVERY["sha"](tree.encode(entry))})
         return Dossier(identity, meta, entry, assets, layout, listed | {"exchange.json": files["exchange.json"]})
@@ -179,19 +195,54 @@ def same(one, other):
 
 def linked(dossier, links):
     """The same knowledge with other links. Its text, its revision and its marks stay."""
-    files = {name: raw for name, raw in dossier.files.items() if name not in ("exchange.json", "links.json")}
     links = kept(dossier.entry["article"], links)
-    if any(links.values()):
-        files["links.json"] = tree.encode(links)
+    return beside(dossier, "links.json", links if any(links.values()) else {})
+
+
+def detailed(dossier, stated):
+    """The same knowledge with other details."""
+    return beside(dossier, "details.json", details.kept(dossier.entry["article"], stated))
+
+
+def beside(dossier, name, value):
+    """The same knowledge with another file beside its text, or without it."""
+    files = {other: raw for other, raw in dossier.files.items() if other not in ("exchange.json", name)}
+    if value:
+        files[name] = tree.encode(value)
     meta = dict(dossier.meta, files={name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())})
     return unpack(dossier.identity, files | {"exchange.json": tree.encode(meta)})
 
 
 def together(one, other):
-    """Two copies of one edition, whose links were found on two sides. Nothing else may differ between them."""
-    if one.withdrawn or other.withdrawn or one.entry != other.entry or one.links == other.links:
+    """Two copies of one edition, whose links and details were found on two sides. Nothing else may differ between them."""
+    if one.withdrawn or other.withdrawn or one.entry != other.entry:
         return one
-    return linked(one, joined(one.links, other.links))
+    if other.decisions:
+        one = decided(one, other.decisions)
+    if one.links != other.links:
+        one = linked(one, joined(one.links, other.links))
+    return one if one.details == other.details else detailed(one, details.joined(one.details, other.details))
+
+
+def refusal(dossier):
+    """The name of a text that a decision set aside. Its links and its marks do not count."""
+    return sha(tree.encode(sorted(seals(dossier).items()) if dossier.withdrawn else dossier.entry["article"]))
+
+
+def decided(dossier, more):
+    """The same knowledge, which remembers these decisions too. Whoever still holds a text that nobody kept opens no conflict again."""
+    ruled = decisions.joined(dossier.decisions, more)
+    if ruled == dossier.decisions:
+        return dossier
+    if dossier.withdrawn:
+        meta = dossier.meta | ruled
+        return Dossier(dossier.identity, meta, files={"exchange.json": tree.encode(meta)})
+    return beside(dossier, "decisions.json", ruled)
+
+
+def ruling(dossier):
+    """What tells the decisions of a knowledge from others, without opening its text."""
+    return sha(compact(dossier.decisions)) if dossier.withdrawn and dossier.decisions else dossier.meta["files"].get("decisions.json")
 
 
 def unchanged(one, other):
@@ -201,18 +252,23 @@ def unchanged(one, other):
 
 def carried(former, dossier):
     """Fields and files that this application does not know stay with their knowledge through a correction."""
+    if former.decisions:
+        dossier = decided(dossier, former.decisions)  # What was corrected or decided once is never forgotten, through a withdrawal too.
     if former.withdrawn or dossier.withdrawn:
         return dossier
     if former.links and former.title == dossier.title:
         # The links of the texts that did not change stay, and so do the names of the title.
         dossier = linked(dossier, joined(dossier.links, kept(dossier.entry["article"], former.links)))
+    if former.details and not dossier.details:
+        # What the passages that did not change state stays too. The others are read again.
+        dossier = detailed(dossier, former.details)
     unknown = {name: raw for name, raw in former.files.items()
                if not KNOWN.fullmatch(name) and name.removeprefix("assets/") not in former.assets and name not in dossier.files}
     fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key != "reason"}
     if not unknown and not fields:
         return dossier
     files = {name: raw for name, raw in dossier.files.items() if name != "exchange.json"} | unknown
-    meta = dict(fields, **dossier.meta)
+    meta = dict(fields, **{key: value for key, value in dossier.meta.items() if key not in fields})
     meta["files"] = {name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())}
     return unpack(dossier.identity, files | {"exchange.json": tree.encode(meta)})
 
@@ -284,7 +340,7 @@ class Catalogue:
     def described(self, known, changed, *, files=None, site=None):
         """One row for each knowledge, in order. A row already `known` serves again unless its knowledge changed."""
         side = {name: json.loads(self.optional(f"{name}.json") or b"{}") for name in ("to-complete", "clinical", "meanings")}
-        used, rows, owners = {"omniscenda"}, {}, {row["meta"]["filename"]: key for key, row in known.items() if key not in changed}
+        used, rows, owners = {"omniscenda"}, Rows(), {row["meta"]["filename"]: key for key, row in known.items() if key not in changed}
         for name in self.listed:
             if name not in owners:
                 key = self.decoded(name)["article"]["id"]
@@ -294,7 +350,7 @@ class Catalogue:
             if name not in self.listed:
                 continue
             if key in known and key not in changed:
-                rows[key] = known[key]
+                rows.take(key, known)
                 used.add(rows[key]["meta"]["alias"])
                 continue
             entry = self.decoded(name)
@@ -315,7 +371,7 @@ class Catalogue:
 
     def packed(self, key, entry, **fields):
         return pack(key, entry, origin="forge", assets=self.illustration(key), layout=self.optional(f"layouts/{key}.json"),
-                    links=json.loads(self.optional(f"links/{key}.json") or b"{}"), **fields)
+                    links=json.loads(self.optional(f"links/{key}.json") or b"{}"), stated=json.loads(self.optional(f"details/{key}.json") or b"{}"), ruled=json.loads(self.optional(f"decisions/{key}.json") or b"{}"), **fields)
 
     # The texts
 
@@ -373,17 +429,15 @@ class Catalogue:
         """
         rows, exact = self.registry["rows"], {key: (alias, order) for alias, key, _, order in (index or {}).get("entries", [])}
         if exact:
-            used = {"omniscenda"}
-            for key, row in rows.items():
+            used, rows = {"omniscenda"}, Rows(rows.raw)
+            for key in list(rows):
+                row = rows[key]
                 alias, order = exact.get(key) or (row["meta"]["alias"], row["meta"]["order"])
                 alias = alias if key in exact or alias not in used else tree.folder(row["title"], key, used)
                 used.add(alias)
-                row["meta"] = dict(row["meta"], alias=alias, order=list(order))
-
-        def light(key):
-            row = {name: value for name, value in rows[key].items() if name != "stamp"}  # It names the origin too.
-            return Light(key, row, dict(row["meta"], origin=self.origin), self._whole, self._entry)
-        return Shelf(rows if only is None else [only] if only in rows else [], light)
+                rows[key] = dict(row, meta=dict(row["meta"], alias=alias, order=list(order)))
+            self._registry = dict(self.registry, rows=rows)  # The whole of each one is read with these addresses too.
+        return Shelf(rows if only is None else [only] if only in rows else [], lambda key: Light(key, rows.raw[key], self._whole, self._entry, self.origin))
 
     def optional(self, name):
         path = self.path / name
@@ -403,7 +457,7 @@ class Catalogue:
 @cache
 def judged_by():
     """The code that accepts a knowledge of the branch. What it said of the same bytes stays true while it does not change."""
-    names = ("knowledge_exchange.py", "knowledge_edition.py", "catalogue_tree.py", "catalogue_delivery.py", "v1_links.py")
+    names = ("knowledge_exchange.py", "knowledge_edition.py", "catalogue_tree.py", "catalogue_delivery.py", "v1_links.py", "v1_details.py", "v1_withdrawn.py")
     return sha(b"\0".join((Path(__file__).with_name(name)).read_bytes() for name in names))
 
 
@@ -432,7 +486,7 @@ def assemble(dossiers, project, *, contribution_link=True):
     except sp.SubprocessError as error:
         raise Later(f"the check of the edition was cut ({type(error).__name__})") from None
     files |= {f"layouts/{key}.json": d.layout for key, d in shown.items() if d.layout is not None}
-    files |= {f"links/{key}.json": d.files["links.json"] for key, d in shown.items() if "links.json" in d.files}
+    files |= {f"{name}/{key}.json": d.files[f"{name}.json"] for key, d in shown.items() for name in ("links", "details", "decisions") if f"{name}.json" in d.files}
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
     files["to-complete.json"] = marks_file(marks)
     clinical = {key: d.meta["clinical"] for key, d in shown.items() if "clinical" in d.meta}
@@ -504,20 +558,28 @@ class Exchange:
     # Git, as a store of files only
 
     def git(self, *args, data=None, network=False, source=None):
-        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": os.environ.get("HOME", "/tmp"), "LANG": "C.UTF-8", "GIT_TERMINAL_PROMPT": "0",
-               "GIT_CONFIG_NOSYSTEM": "1"}
-        key = os.environ.get("OS_KNOWLEDGE_KEY")
-        if network:
-            env["GIT_SSH_COMMAND"] = "ssh -o BatchMode=yes" + (f" -i {key} -o IdentitiesOnly=yes" if key else "")
         try:
-            done = sp.run(["git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null", "-C", str(self.repository), *args], **(dict(stdin=source) if source else dict(input=data)),
-                          capture_output=True, env=env, timeout=NETWORK)
+            done = sp.run(self.command(*args), **(dict(stdin=source) if source else dict(input=data)), capture_output=True, env=self.surroundings(network), timeout=NETWORK)
         except (OSError, sp.TimeoutExpired) as error:
             raise Later(f"git {args[0]}: {type(error).__name__}") from None
         if done.returncode:
             # A full disk, a lost network or a busy host. The checks of the content speak for themselves elsewhere.
             raise Later(f"git {args[0]}: " + (done.stderr.decode(errors="replace").strip().splitlines() or ["failed"])[-1][:200])
         return done.stdout
+
+    def command(self, *args):
+        # Git also keeps little of what it reads: its own defaults suit a large computer.
+        return ["git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null", "-c", "pack.threads=1", "-c", "core.packedGitWindowSize=1m", "-c", "core.packedGitLimit=16m",
+                "-c", "core.deltaBaseCacheLimit=16m", "-C", str(self.repository), *args]
+
+    @staticmethod
+    def surroundings(network=False):
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": os.environ.get("HOME", "/tmp"), "LANG": "C.UTF-8", "GIT_TERMINAL_PROMPT": "0",
+               "GIT_CONFIG_NOSYSTEM": "1"}
+        key = os.environ.get("OS_KNOWLEDGE_KEY")
+        if network:
+            env["GIT_SSH_COMMAND"] = "ssh -o BatchMode=yes" + (f" -i {key} -o IdentitiesOnly=yes" if key else "")
+        return env
 
     def prepare(self):
         if not (self.repository / "HEAD").exists():
@@ -541,13 +603,32 @@ class Exchange:
 
     def contents(self, blobs):
         """The bytes of these places."""
-        raw, at, result = self.git("cat-file", "--batch", data=b"".join(d.encode() + b"\n" for d in blobs.values())), 0, {}
-        for path in blobs:
-            end = raw.index(b"\n", at)
-            size = int(raw[at:end].split()[2])
-            result[path] = raw[end + 1:end + 1 + size]
-            at = end + 2 + size
-        return result
+        return dict(self.streamed(blobs))
+
+    def streamed(self, blobs):
+        """Each of these places with its bytes, one after the other. An illustration can weigh several MiB, so no two are ever held here."""
+        with tempfile.TemporaryFile() as asked:
+            asked.writelines(digest.encode() + b"\n" for digest in blobs.values())
+            asked.seek(0)
+            try:
+                run = sp.Popen(self.command("cat-file", "--batch"), stdin=asked, stdout=sp.PIPE, stderr=sp.DEVNULL, env=self.surroundings())
+            except OSError as error:
+                raise Later(f"git cat-file: {type(error).__name__}") from None
+            cut = threading.Timer(5 * NETWORK, run.kill)  # The checks of what was read take their time too.
+            cut.start()
+            try:
+                for place in blobs:
+                    head = run.stdout.readline().split()
+                    size = int(head[2]) if len(head) == 3 else -1
+                    raw = run.stdout.read(size) if size >= 0 else b""
+                    if len(raw) != size or run.stdout.read(1) != b"\n":
+                        raise Later("git cat-file: failed")
+                    yield place, raw
+            finally:
+                cut.cancel()
+                run.kill()
+                run.stdout.close()
+                run.wait()
 
     def knowledges(self, commit):
         """Readable knowledges of a commit, then those set aside with their reason. A knowledge already judged is only opened when its text is used."""
@@ -564,30 +645,32 @@ class Exchange:
                 # The local and the remote tips hold mostly the same knowledges, so their rows are held once.
                 row = self.judged.get(name)
                 if row is None and (found := known.execute("SELECT row FROM judged WHERE name=?", (name,)).fetchone()):
-                    row = json.loads(found[0])
+                    row = found[0].encode()
                 if row is not None:
                     rows[key] = row
             waiting = [key for key in names if key not in rows]
             for start in range(0, len(waiting), TOGETHER):
                 batch = waiting[start:start + TOGETHER]
-                blobs = self.contents({(key, name): blob for key in batch for name, blob in grouped[key].items()})
-                for key in batch:
-                    try:
-                        # A later knowledge or a cut raises Later. Nothing changes then, the next reception looks again.
-                        rows[key] = described(unpack(key, {name: blobs[key, name] for name in grouped[key]}), seals)
-                    except Later:
-                        raise
-                    except Refused as reason:
-                        rows[key] = dict(aside=str(reason))
-                known.executemany("INSERT OR REPLACE INTO judged VALUES (?, ?, 0)", [(names[key], json.dumps(rows[key], ensure_ascii=False)) for key in batch])
+                with closing(self.streamed({(key, name): blob for key in batch for name, blob in grouped[key].items()})) as blobs:
+                    for key in batch:
+                        files = {name: next(blobs)[1] for name in grouped[key]}
+                        try:
+                            # A later knowledge or a cut raises Later. Nothing changes then, the next reception looks again.
+                            rows[key] = compact(described(unpack(key, files), seals))[:-1]
+                        except Later:
+                            raise
+                        except Refused as reason:
+                            rows[key] = compact(dict(aside=str(reason)))[:-1]
+                        del files
+                known.executemany("INSERT OR REPLACE INTO judged VALUES (?, ?, 0)", [(names[key], rows[key].decode()) for key in batch])
             now = int(time.time())
             known.executemany("UPDATE judged SET seen=? WHERE name=? AND seen<?", [(now, name, now - KEPT) for name in names.values()])
             known.execute("DELETE FROM judged WHERE seen<?", (now - 24 * KEPT,))
         fresh = {name: rows[key] for key, name in names.items()}
         self.judged = fresh | self.judged if len(self.judged) < 2 * len(fresh) else fresh
-        for key in [key for key, row in rows.items() if "aside" in row]:
-            aside[key] = rows.pop(key)["aside"]
-        return Shelf((key for key in names if key in rows), lambda key: Light(key, rows[key], rows[key]["meta"], read)), aside
+        for key in [key for key, row in rows.items() if row.startswith(b'{"aside"')]:
+            aside[key] = json.loads(rows.pop(key))["aside"]
+        return Shelf((key for key in names if key in rows), lambda key: Light(key, rows[key], read)), aside
 
     @contextmanager
     def judgements(self):
@@ -649,21 +732,29 @@ class Exchange:
     # Accepting, receiving and sending
 
     def link(self, rows):
-        """Keep the links found in several knowledges as one change. `rows` gives new links by identity. A text that changed meanwhile is left for later."""
+        """Keep the links found in several knowledges as one change. `rows` gives new links by identity."""
+        return self.complete(rows, lambda mine, links: linked(mine, joined(kept(mine.entry["article"], links), mine.links)), "Link {} knowledges")
+
+    def detail(self, rows):
+        """Keep what several texts state as one change. `rows` gives the details by identity."""
+        return self.complete(rows, lambda mine, stated: detailed(mine, details.kept(mine.entry["article"], stated) or mine.details), "Give the facts of {} knowledges")
+
+    def complete(self, rows, change, message):
+        """Add what stands beside several texts. A text that changed meanwhile keeps what still belongs to it, and the rest is found again later."""
         with self.held(patience=4 * NETWORK):
             self.prepare()
             tip, shown = self.tip(LOCAL), self.current()
             known, _ = self.knowledges(tip)
             present, changed = Catalogue(shown, self.origin).dossiers(), []
-            for key, links in rows.items():
+            for key, found in rows.items():
                 mine = known.get(key) or present.get(key)
                 if mine and not mine.withdrawn:
-                    new = linked(mine, joined(kept(mine.entry["article"], links), mine.links))
+                    new = change(mine, found)
                     if not same(new, mine):
                         changed.append(new)
             if not changed:
                 return 0
-            self.keep(tip, changed, f"Link {len(changed)} knowledges")
+            self.keep(tip, changed, message.format(len(changed)))
             return len(changed)
 
     def keep(self, tip, dossiers, message, *, required=None):
@@ -748,12 +839,15 @@ class Exchange:
         """Put what waits here on top of what was received. The first one on the branch stays, the other is kept aside."""
         waiting = self.waiting()
         theirs, unread = self.knowledges(tip)
-        titles = {plain(d.title): key for key, d in theirs.items() if not d.withdrawn}
-        ours, conflicts = [], []
+        titles = {same_title(d.title): key for key, d in theirs.items() if not d.withdrawn}
+        ours, conflicts, ended = [], [], set()
         for key, mine in sorted(waiting.items()):
             other = theirs.get(key)
-            twin = None if mine.withdrawn else titles.get(plain(mine.title))
-            if key in unread:
+            twin = None if mine.withdrawn else titles.get(same_title(mine.title))
+            if any(refusal(mine) in d.decisions.get("settled", ()) for d in (other, theirs.get(twin)) if d is not None):
+                self.archived(mine)
+                ended.add(key)
+            elif key in unread:
                 conflicts.append((mine, None, "the branch holds an edition that this application cannot read"))
             elif other and same(other, mine):
                 continue
@@ -765,6 +859,8 @@ class Exchange:
                 continue  # It arrived, its answer was lost, and the other side went on from it.
             elif other and mine.withdrawn and not other.withdrawn and other.revision > mine.revision:
                 conflicts.append((mine, other, "corrected on the other side after this withdrawal"))
+            elif other and other.withdrawn and not mine.withdrawn and mine.revision > other.revision and continues(other, mine) and self.seen(tip, other):
+                ours.append(mine)  # Published again here by someone who knew that it was withdrawn.
             elif other and other.withdrawn and not mine.withdrawn:
                 conflicts.append((mine, other, "withdrawn on the other side"))
             elif other and not mine.withdrawn and other.revision >= mine.revision and other.entry != mine.entry:
@@ -779,18 +875,55 @@ class Exchange:
                 ours.append(mine)
         for mine, other, reason in conflicts:
             self.set_aside(mine, other, reason)
-        # Our links stay on every text that the other side did not change, even when it corrected the rest.
-        done = {mine.identity for mine in ours} | {mine.identity for mine, _, _ in conflicts}
+        # The branch can hold decisions that this side did not know when it wrote its edition.
+        ours = [decided(mine, theirs[mine.identity].decisions) if mine.identity in theirs else mine for mine in ours]
+        # Our links stay on every text that the other side did not change, even when it corrected the rest. Our decisions stay too.
+        done = {mine.identity for mine in ours} | {mine.identity for mine, _, _ in conflicts} | ended
         for key, mine in self.knowledges(self.tip(LOCAL))[0].items():
             other = theirs.get(key)
-            if other and key not in done and not mine.withdrawn and not other.withdrawn and mine.links and mine.links != other.links:
+            if not other or key in done:
+                continue
+            both = other
+            if not mine.withdrawn and not other.withdrawn and mine.links and mine.links != other.links:
                 both = linked(other, joined(other.links, kept(other.entry["article"], mine.links)))
-                if not same(both, other):
-                    ours.append(both)
+            if ruling(mine) not in (None, ruling(other)):
+                both = decided(both, mine.decisions)
+            if both is not other and not same(both, other):
+                ours.append(both)
         commit = tip
         for mine in ours:
             commit = self.commit(commit, [mine], f"{'Withdraw' if mine.withdrawn else 'Add'} {mine.identity} revision {mine.revision}")
-        return commit, len(ours), {mine.identity for mine, _, _ in conflicts}
+        return commit, len(ours), {mine.identity for mine, _, _ in conflicts} | ended
+
+    def seen(self, tip, other):
+        """Whether what waits here was made on top of this very state of the other side."""
+        local = self.tip(LOCAL)
+        base = self.git("merge-base", local, tip).decode().strip() if local else None
+        before = self.knowledges(base)[0].get(other.identity) if base else None
+        return before is not None and same(before, other)
+
+    def ended(self):
+        """Close the conflicts that a decision made elsewhere has settled. The text that it did not keep goes from one folder to the other."""
+        known = self.knowledges(self.tip(LOCAL))[0]
+        for row in self.conflicts():
+            place, kept_there = self.folder / "conflicts" / row["folder"], [known[key] for key in {row["id"], row["shown"]} if key in known]
+            if any(d.decisions.get("settled") for d in kept_there):
+                mine = unpack(row["id"], tree.scan(place / "files"))
+                if any(refusal(mine) in d.decisions.get("settled", ()) for d in kept_there):
+                    write(place / "decision.json", tree.encode(dict(article=row["shown"], elsewhere=True, at=int(time.time()))))
+                    (self.folder / "settled").mkdir(mode=0o700, exist_ok=True)
+                    shutil.rmtree(self.folder / "settled" / row["folder"], ignore_errors=True)
+                    place.rename(self.folder / "settled" / row["folder"])
+                    self.say(f"SETTLED {row['title'] or row['id']}: decided on another instance")
+        self.status(conflicts=self.conflicts())
+
+    def archived(self, mine):
+        """A text that a decision made elsewhere did not keep. Its files stay here, and it opens no conflict."""
+        folder = self.folder / "settled" / f"{mine.identity}-r{mine.revision}-{refusal(mine)[:12]}"
+        for path, raw in mine.files.items():
+            (folder / "files" / path).parent.mkdir(parents=True, exist_ok=True)
+            write(folder / "files" / path, raw)
+        self.say(f"SETTLED {mine.title or mine.identity}: a decision kept the other text")
 
     def set_aside(self, mine, other, reason):
         folder = self.folder / "conflicts" / f"{mine.identity}-r{mine.revision}-{tree.DELIVERY['sha'](mine.files['exchange.json'])[:12]}"
@@ -819,6 +952,8 @@ class Exchange:
             changed = self.switch(commit, dropped=conflicts)
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, tip)
+            if self.conflicts():
+                self.ended()
             self.status(received=int(time.time()), problem=None, waiting=waiting, **(dict(waitingSince=self.status().get("waitingSince") or self.oldest() or int(time.time())) if waiting else dict(waitingSince=None)))
             sending = self.status().get("sending")
             if sending:

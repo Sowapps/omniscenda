@@ -30,6 +30,35 @@ final class PagePaths
         return $query ? $path . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986) : $path;
     }
 
+    /** Until this day a new knowledge could take the address of a former title. Those that did keep it: an address given to readers never moves. */
+    private const RESERVED_SINCE = '2026-12-29';
+
+    /** The subjects that were already published before a former address was reserved, from the events of the history. @return array<string, true> */
+    public static function early(array $history): array
+    {
+        $early = [];
+        foreach ($history as $event) {
+            if (is_string($event['id'] ?? null) && is_string($event['at'] ?? null) && strcmp($event['at'], self::RESERVED_SINCE) < 0) {
+                $early[$event['id']] = true;
+            }
+        }
+        return $early;
+    }
+
+    /** Every title that the earlier editions of a subject had, in any language. @return list<string> */
+    public static function former(array $article, array $versions): array
+    {
+        $titles = [];
+        foreach ($versions as $version) {
+            foreach ([$version['title'] ?? null, ...array_column(is_array($version['variants']['title'] ?? null) ? $version['variants']['title'] : [], 'text')] as $title) {
+                if (is_string($title) && $title !== '' && $title !== ($article['title'] ?? null)) {
+                    $titles[$title] = true;
+                }
+            }
+        }
+        return array_map('strval', array_keys($titles));
+    }
+
     /**
      * Build one locale's public lookup tables from the rights-filtered visitor articles.
      * Pass the prior registry for the same locale. The persistence layer retains
@@ -112,6 +141,29 @@ final class PagePaths
         foreach ($titles as $title => $members) {
             $base = $subjects[$members[0]]['base'];
             $bare[$base][] = $title;
+        }
+
+        // The address of a former title leads to its subject. Another one that takes this title later receives a longer address, on every instance.
+        $former = [];
+        foreach ($articles as $id => $article) {
+            foreach ($article['former'] ?? [] as $title) {
+                $slug = self::slug(self::normalizedText($title));
+                if ($slug !== null) {
+                    $former[$slug][(string)$id] = true;
+                }
+            }
+        }
+        $borne = [];
+        foreach ($articles as $id => $article) {
+            if (isset($article['early'])) {
+                $borne[$subjects[$id]['base']] = true;
+            }
+        }
+        foreach ($former as $slug => $owners) {
+            $owner = 'article:' . array_key_first($owners);
+            if (count($owners) === 1 && (!isset($borne[$slug]) || $subjects[array_key_first($owners)]['base'] === (string)$slug) && !isset($claims[$slug]) && !in_array((string)$slug, $paths, true) && !self::reserved((string)$slug)) {
+                $claims[$slug] = $owner;
+            }
         }
 
         // Grant unambiguous bare paths before generating qualified addresses.

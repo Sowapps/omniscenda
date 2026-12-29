@@ -42,7 +42,7 @@ PACKAGE = {"Accept": "application/vnd.os.pages+json"}
 LIMITS = {
     "reading": {
         "prepare the pages": (128, 60, 80), "prepare the pages beside the visits": (128, 60, 80), "home": (64, .6, 0), "page": (64, .3, 0), "technical view": (64, .3, 0), "reading copy": (64, .3, 0), "domain": (64, .3, 0),
-        "search a frequent word": (64, .3, 0), "search a rare word": (64, .3, 0), "search two words": (64, .3, 0), "search a measure": (64, .3, 0), "history": (64, .4, 0),
+        "search a frequent word": (64, .3, 0), "search a rare word": (64, .3, 0), "search two words": (64, .3, 0), "search a measure": (64, .3, 0), "search a fact": (64, .3, 0), "history": (64, .4, 0),
         "source": (64, .3, 0), "older address": (64, .3, 0), "page unknown": (64, .3, 0), "page during a preparation": (64, .5, 80),
     },
     "exchange": {
@@ -53,9 +53,9 @@ LIMITS = {
         "export a page": (64, .3, 0), "export everything": (64, 5, 0), "older list of every text": (64, 8, 0), "older export of every text": (64, 8, 0),
         "R05 of every text by the site": (64, 10, 0), "older export of a text": (64, .3, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
         "R07": (128, 1, 0), "R08": (128, 1, 0), "R09": (128, 1, 0), "R10": (128, 2, 0), "R11": (128, 1, 0), "R12": (128, 1, 0), "R13": (128, 1, 0),
-        "R05 of the whole edition": (128, 10, 80), "R13 of the whole edition": (128, 10, 80), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
-        "K01": (128, 1, 1), "K02": (128, 1, 1), "A19": (128, 6, 1), "A20": (128, 6, 1), "A21": (128, 6, 1), "O24": (128, 2, 5),
-        "look for links": (128, 60, 1), "compare with the plan": (128, 10, 1), "open the texts for a question": (128, 15, 1), "reserve the address of a new text": (128, 60, 1),
+        "R05 of the whole edition": (128, 10, 80), "R13 of the whole edition": (128, 10, 80), "R12 of the whole edition": (128, 40, 80), "deliver an addition": (128, 30, 1), "hold everything after a restoration": (128, 5, 1),
+        "K01": (128, 1, 1), "K02": (128, 1, 1), "K06": (128, 1, 1), "K08": (128, 1, 1), "K10": (128, 1, 1), "K11": (128, 1, 1), "choose the cited pages to visit": (128, 20, 5), "A19": (128, 6, 1), "A20": (128, 6, 1), "A21": (128, 6, 1), "O24": (128, 2, 5),
+        "look for links": (128, 60, 1), "look for facts": (128, 60, 1), "compare with the plan": (128, 10, 1), "open the texts for a question": (128, 15, 1), "reserve the address of a new text": (128, 60, 1),
     },
 }
 # MiB of the files that the programs of an operation write at the same moment, whatever their names and whether they stay. This has a limit of its own beside
@@ -63,7 +63,7 @@ LIMITS = {
 PASSING = 50
 WHOLE = {"prepare the pages": 80, "prepare the pages beside the visits": 80, "page during a preparation": 80, "build the edition again": 250,
          "export everything": 80, "older list of every text": 80, "older export of every text": 80,
-         "R05 of every text by the site": 160, "R05 of the whole edition": 160, "R13 of the whole edition": 160}  # Two copies for R05: the pages, then the answer.
+         "R05 of every text by the site": 160, "R05 of the whole edition": 160, "R13 of the whole edition": 160, "R12 of the whole edition": 320}  # Two copies for R05: the pages, then the answer.
 # The installed subjects as a correction of this site changes them: one more section, with a source of its own.
 ADDITION = """require 'vendor/autoload.php'; use App\\PrivateV1\\{ArticleOverlay, PagePreparation, Store};
 $id = $argv[1]; $state = (new Store(getenv('OS_PRIVATE_HOME') . '/data'))->transaction(static fn(array $state): array => $state);
@@ -80,7 +80,7 @@ APART = {
     "A01 A02 A03 A04 A05 A06 A07 A08 A09 A10 A11 A12 A13 A14 A15 A16 A17 A18 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31": "acquisition plans, whose requests are measured with A19 to A21",
     "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19": "editorial decisions. Their publication reserves an address, which is measured",
     "O01 O02 O03 O04 O05 O06 O07 O08 O09 O10 O11 O12 O13 O14 O15 O16 O17 O18 O19 O20 O21 O22 O23 O25 O26 O27": "accounts, rights, logs and maintenance of the private store",
-    "P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12 P13 P14": "one proposal or one piece of evidence", "K03 K04 K05": "one request of the queue",
+    "P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12 P13 P14": "one proposal or one piece of evidence", "K03 K04 K05": "one request of the queue", "K06 K07 K09 K12": "one published knowledge or one conflict",
     "T01 T02 L01 L02 L03": "one target or one proposal", "C01 C02 C03 C04 C05 C06 C07": "one composition or one medium", "G01 G02 G03 G04 G05": "the settings of the roles",
     "W01 W02 W03 W04 W05 W06 W07 W08 W09 W10 W11 W12": "one job of a worker", "S01 S02 S03": "the profiles of the sources",
 }
@@ -113,7 +113,8 @@ def grow(place, wanted):
     invented = ["".join(rng.choices(syllables, k=rng.randint(1, 3))) for _ in range(9000)]
     present = exchange.Catalogue(trade.current(), "forge").dossiers()
     keys, count = list(present), wanted - len(present)
-    made = ["article-" + hashlib.sha256(f"measure {n}".encode()).hexdigest()[:24] for n in range(count)]
+    names = ("article-" + hashlib.sha256(f"measure {n}".encode()).hexdigest()[:24] for n in range(2 * wanted))
+    made = [key for key in names if key not in present][:count]  # The copy can already hold some of them.
     known, tip = [*keys, *made], trade.tip(exchange.LOCAL)
     for start in range(0, count, 60):
         batch = []
@@ -209,6 +210,15 @@ def step(place, name):
         exchange, trade = exchange_of(place)
         linker = knowledge_links.Linker(exchange.Catalogue(trade.current(), "forge").dossiers(), None)
         linker.waiting()
+    elif name == "choose the cited pages to visit":
+        import knowledge_sources
+        exchange, trade = exchange_of(place)
+        # Nothing leaves the host here: each page answers at once, and holds nothing of the text.
+        knowledge_sources.watch(home, exchange.Catalogue(trade.current(), "forge").dossiers(), visit=lambda address: ("", set()))
+    elif name == "look for facts":
+        import knowledge_details
+        exchange, trade = exchange_of(place)
+        assert knowledge_details.Reader(exchange.Catalogue(trade.current(), "forge").dossiers(), None).waiting()
     elif name == "compare with the plan":
         import knowledge_subjects
         from title_acquisition import table
@@ -231,6 +241,7 @@ def step(place, name):
             "R01": dict(q="sommeil"), "R02": dict(id=article, depth=1), "R03": dict(id=facts["citation"]), "R04": dict(id=article, depth=2), "R05": dict(scope="selection", targets=[article]),
             "R06": dict(), "R07": dict(id=revised), "R08": dict(id=revised, revision=1), "R09": {"id": revised, "from": 1, "to": 2}, "R10": dict(id=revised, depth=1),
             "R11": dict(id=facts["source"], edition=facts["sourceEdition"]), "K01": dict(), "K02": dict(title="Un titre que personne n’a publié " + secrets.token_hex(3)),
+            "K06": dict(id=article), "K08": dict(id=article, title="Un titre que personne n’a publié"), "K10": dict(), "K11": dict(),
             "A19": dict(text="Quelle est la durée du sommeil ?", locale="fr"), "A20": dict(scope="review"), "A21": dict(id=facts.get("request")),
             "O24": dict(scope="instance", destination=str(place / "site/backup.zip")),
         }
@@ -242,6 +253,17 @@ def step(place, name):
                 php("bin/console", "export:create", "--key-file", str(home / "keys/founder.key"), "--input", str(place / "asked.json"), keep=out)
                 out.seek(0)
                 receipt = json.loads(out.read(4096).split(b',"package":')[0] + b"}")  # Its head only: the rest stays on the disk.
+            if name.startswith("R12"):
+                with open(place / "written/request.json", "wb") as asked, open(place / "written/whole.json", "rb") as out:
+                    out.seek(out.read(4096).index(b',"package":') + 1)
+                    asked.write(b"{")
+                    shutil.copyfileobj(out, asked)
+                with open(place / "written/report.json", "w+b") as report:  # The report stays on the disk: this measure must not hold it.
+                    checked = sp.run(["php", "-d", f"memory_limit={PRODUCTION}M", "bin/console", "export:verify", "--input", str(place / "written/request.json")], cwd=APP, stdout=report, stderr=sp.PIPE)
+                    report.seek(0)
+                    head = report.read(12)
+                    report.seek(max(0, report.seek(0, 2) - 40))
+                    assert checked.returncode == 0 and head.startswith(b'{"reports":') and report.read().rstrip().endswith(b'"valid":true}'), "the whole export was not proved: " + checked.stderr.decode()[-120:]
             if name.startswith("R13"):
                 assert call(home, "R13", **receipt)["notices"][0]["status"] == "current", "the whole export is not the present one"
         elif name in ("R12", "R13"):
@@ -421,7 +443,7 @@ def reading(table, site, facts, place, env, cache):
     for name, path, expected in (
             ("home", "/fr/wiki/", 200), ("page", address, 200), ("technical view", address + "/technical", 200), ("reading copy", address + "/markdown", 200), ("domain", "/fr/wiki/?domain=medecine", 200),
             ("search a frequent word", "/fr/wiki/?q=eau", 200), ("search a rare word", "/fr/wiki/?q=mitochondrie", 200), ("search two words", "/fr/wiki/?q=guerre+mondiale", 200),
-            ("search a measure", "/fr/wiki/?q=montagnes+de+plus+de+4+000+m", 200), ("history", f"/fr/history/{facts['revised']}", 200), ("source", f"/fr/sources/{facts['source']}", 200),
+            ("search a measure", "/fr/wiki/?q=montagnes+de+plus+de+4+000+m", 200), ("search a fact", "/fr/wiki/?q=histoire+avant+1900", 200), ("history", f"/fr/history/{facts['revised']}", 200), ("source", f"/fr/sources/{facts['source']}", 200),
             ("older address", "/reader?slug=" + urllib.request.quote(slug), 302), ("page unknown", "/fr/wiki/adresse-inconnue", 404)):
         results = [site.get(path) for _ in range(3)]
         slowest = max(r[3] for r in results)

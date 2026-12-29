@@ -17,7 +17,8 @@ import tempfile
 import threading
 from urllib.parse import quote
 
-from v1_core import catalogue_env, Problem, canonical, digest, require
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from v1_core import catalogue_env, Problem, canonical, digest, require  # noqa: E402
 
 HEX = re.compile(r"[0-9a-f]{64}")
 SUBJECT = re.compile(r"[A-Za-z0-9-]{1,128}")
@@ -432,27 +433,66 @@ def verified_document(value):
     return value
 
 
-def verify(data):
+def checker():
     loader = SourceFileLoader("os_page_package", str(PACKAGE_CHECKER))
     verifier = module_from_spec(spec_from_loader(loader.name, loader))
     try:
         loader.exec_module(verifier)
     except OSError:
         raise Problem(503, "Offline package checker unavailable.") from None
+    return verifier
+
+
+class Kept:
+    """The rows of a long list, written one after the other in a file of the disk."""
+
+    def __init__(self):
+        self.file, self.count = tempfile.TemporaryFile("w+", encoding="utf-8"), 0
+
+    def append(self, row):
+        self.file.write(("," if self.count else "") + canonical(row))
+        self.count += 1
+
+
+def seal(value):
+    """The digest of `canonical`, taken piece by piece when a part of the value stays in its file."""
+    found = hashlib.sha256()
+
+    def add(value):
+        if isinstance(value, dict) and value:
+            for n, key in enumerate(sorted(value)):
+                found.update((("," if n else "{") + canonical(key) + ":").encode())
+                add(value[key])
+            found.update(b"}")
+        elif type(value).__name__ == "Members" or isinstance(value, list) and value and isinstance(value[0], dict):
+            found.update(b"[")
+            for n, row in enumerate(value):
+                found.update(b"," if n else b"")
+                add(row)
+            found.update(b"]")
+        else:
+            found.update(canonical(value).encode())
+    add(value)
+    return found.hexdigest()
+
+
+def proved(data, rows=lambda: None):
+    """Check a request with its package. `rows` gives the place of the page rows of each member, a list when there is none."""
+    verifier = checker()
     try:
         package = verified_document(data.get("package"))
         expected = sha(data["expectedDigest"].lower()) if isinstance(data.get("expectedDigest"), str) else None
         require("expectedDigest" not in data or expected is not None, "Invalid expected digest.")
         if "version" not in package:
-            report = verifier.inventory(package, expected_digest=expected)
+            report = verifier.inventory(package, expected_digest=expected, pages=rows())
             return {"valid": True, "sha256": report["manifest_sha256"], "reports": [report]}
         require(package.keys() == {"version", "edition", "lang", "packages", "sha256"}
                 and type(package["version"]) is int and package["version"] == 1, "Unknown export package.")
         members = package["packages"]
         require(isinstance(members, list) and 1 <= len(members) <= 16, "Invalid selection inventory.")
-        actual = digest({key: value for key, value in package.items() if key != "sha256"})
+        actual = seal({key: value for key, value in package.items() if key != "sha256"})
         require(package["sha256"] == actual and (expected is None or actual == expected), "Export digest mismatch.")
-        reports = [verifier.inventory(member) for member in members]
+        reports = [verifier.inventory(member, pages=rows()) for member in members]
         selected = set()
         for report in reports:
             require(report["edition"] == package["edition"] and report["lang"] == package["lang"],
@@ -466,6 +506,37 @@ def verify(data):
     except (KeyError, TypeError, AttributeError, OverflowError, RecursionError):
         raise Problem(400, "Invalid package, evidence inventory or digest.") from None
     return {"valid": True, "sha256": actual, "reports": reports}
+
+
+def verify(data):
+    return proved(data)
+
+
+def verify_file(source, out):
+    """The same answer as `verify` for a request on the disk. A package is read one page at a time, whatever its size."""
+    from large_json import Reader
+    data, kept = Reader(source).document(inner=("package", "packages"), arrays=("pages", "media"), texts=("package",)), []
+    require(isinstance(data, dict), "Send a JSON object.")
+    language_of("R12", data)
+
+    def rows():
+        kept.append(Kept())
+        return kept[-1]
+    try:
+        answer = proved(data, rows)
+        for n, report in enumerate(answer["reports"]):
+            report["pages"] = f"\0pages {n}"
+        rest = canonical(answer)
+        for n, one in enumerate(kept):
+            head, rest = rest.split(canonical(f"\0pages {n}"))
+            out.write(head + "[")
+            one.file.seek(0)
+            shutil.copyfileobj(one.file, out)
+            out.write("]")
+        out.write(rest + "\n")
+    finally:
+        for one in kept:
+            one.file.close()
 
 
 def notices(ctx, data, lang):
@@ -511,16 +582,21 @@ def notices(ctx, data, lang):
     return {"id": export_id, "notices": entries, "next": None}
 
 
+def language_of(op, data):
+    """The language of a request, once its fields are those of the operation."""
+    lang = alias(data, "lang", "language", "fr")
+    require(isinstance(lang, str) and re.fullmatch(r"(?:fr|en)(?:-(?:[a-z]{2}|[0-9]{3}))?", lang.lower()),
+            "Invalid reading language.")
+    require(data.keys() <= set(FIELDS[op].split()) | {"lang", "language"}, "Unknown reading field.")
+    return lang.lower()
+
+
 def handle(ctx, data):
     if ctx.op not in FIELDS:
         raise Problem(404, "Reading operation unavailable.")
     require(isinstance(data, dict), "Send a JSON object.")
     data = dict(data)
-    lang = alias(data, "lang", "language", "fr")
-    require(isinstance(lang, str) and re.fullmatch(r"(?:fr|en)(?:-(?:[a-z]{2}|[0-9]{3}))?", lang.lower()),
-            "Invalid reading language.")
-    lang = lang.lower()
-    require(data.keys() <= set(FIELDS[ctx.op].split()) | {"lang", "language"}, "Unknown reading field.")
+    lang = language_of(ctx.op, data)
     if ctx.op == "R12":
         return verify(data)
     require(getattr(ctx, "public", True) or getattr(ctx, "authorized_read", False), "Public reading disabled.", 403)
@@ -535,9 +611,15 @@ def handle(ctx, data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Verify an R12 JSON request from standard input.")
     parser.add_argument("--verify", action="store_true", required=True)
-    parser.parse_args()
+    parser.add_argument("--console", action="store_true", help="Give a refusal as the console does, in JSON.")
+    args = parser.parse_args()
     try:
-        print(canonical(verify(verified_document(sys.stdin.read()))))
+        with tempfile.TemporaryFile() as given:
+            shutil.copyfileobj(sys.stdin.buffer, given)
+            given.flush()
+            require(given.tell(), "Send a JSON object.")
+            verify_file(given, sys.stdout)
     except (Problem, ValueError, RecursionError) as error:
-        print(str(error), file=sys.stderr)
+        # The words of a fault of the document itself are those of the console, whatever broke it.
+        print(canonical({"error": str(error) if isinstance(error, Problem) else "Invalid JSON."}) if args.console else str(error), file=sys.stderr)
         sys.exit(1)

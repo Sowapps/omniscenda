@@ -25,6 +25,7 @@ encode = partial(DELIVERY["encode"], sort_keys=False)
 NAVIGATION = runpy.run_path(str(Path(__file__).with_name("catalogue_navigation.py")))
 render_navigation = NAVIGATION["render_navigation"]
 DEFAULT_DEPTH = 4
+PICTURE = 1 << 20  # Bytes of one illustration, as in PageComposition. A page and a reception stay light.
 GROUP = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*")
 PROJECT = "omniscenda.json"
 NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,149}")
@@ -392,7 +393,7 @@ def illustration_files(entries, assets, digests):
                 and type(placement["revision"]) is int and placement["revision"] > 0, "Invalid diagram placement.")
         file = placement["file"]
         image = files.get("diagram.png", b"")
-        require(isinstance(file, dict) and "bytes" not in file and 0 < len(image) <= 16 * 1024 * 1024,
+        require(isinstance(file, dict) and "bytes" not in file and 0 < len(image) <= PICTURE,
                 "Invalid diagram file.")
         name, row = entries[identity]
         if placement["revision"] != row["article"]["revision"]:

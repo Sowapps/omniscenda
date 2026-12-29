@@ -66,6 +66,9 @@ def handle(ctx, data):
     if ctx.op in {"A30", "A31"}:
         from v1_origins import link_result, show
         return (show if ctx.op == "A30" else link_result)(ctx, data)
+    if ctx.op in {"K06", "K07", "K08", "K09", "K10", "K11", "K12"}:
+        from v1_sheets import handle as published
+        return published(ctx, data)
     if ctx.op.startswith("K"):
         from v1_titles import handle as by_title
         return by_title(ctx, data)

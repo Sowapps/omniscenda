@@ -60,6 +60,8 @@ Offline checks use synthetic data and a disposable bare remote. Run `python3 -IB
 
 | Command | Scope and access |
 |---|---|
+| `python3 -IB tools/dev/progress.py [VERSION]` | How far the project and one version are, from the two lists of the specifications. `done`, `add` and `plan` move their items. No account. |
+| `python3 -IB tools/dev/versions.py [REVISION]` | The common version and the last change of each component. `next KIND` writes the next number. No account. |
 | `python3 -IB tools/dev/docs.py check` | Read registry, views and local document links. No account. |
 | `python3 -IB tools/dev/docs.py find A19` | Show related commands, routes, fields and views as JSON. No account. |
 | `python3 -IB tools/dev/check-host.py --agents` | Local binaries, client options and checkout. Add --access for GitHub write grant and client login. Use --claude to check its native review and quota options. |
@@ -161,4 +163,4 @@ Read [the agent procedure](../../scripts/dev/agents/README.md) before commission
 
 Preview Git events with `python3 -IB tools/dev/git/install.py`. Preview the interpreter hook with `python3 -IB tools/dev/hooks/install.py`. Each accepts --install for an explicitly authorized local installation. Review existing hooks and linked worktrees first. Git hooks are shared between worktrees. Never install while another active branch lacks the handlers. The client must separately trust its own hook. Neither installer grants permissions.
 
-Run `python3 -IB tools/dev/git/git-check.py staged` before committing. The message and history checks take a message file or commit respectively and compare identities to the current Git configuration. This default assumes a single approved author. Review historical multi-author commits with an explicit identity policy through metadata.py. A scan supplements manual review of authorship, rights and secrets.
+Run `python3 -IB tools/dev/git/git-check.py staged` before committing. The message check also refuses a change of the product that leaves its specifications or its lists behind, and the push checks again every commit that leaves. The message and history checks take a message file or commit respectively and compare identities to the current Git configuration. This default assumes a single approved author. Review historical multi-author commits with an explicit identity policy through metadata.py. A scan supplements manual review of authorship, rights and secrets.

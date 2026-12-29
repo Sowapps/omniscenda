@@ -61,6 +61,11 @@ try {
             throw new InvalidArgumentException('Input file required.');
         }
     }
+    if ($op === 'R12' && $key === null && !($stream === STDIN && stream_isatty(STDIN))) {
+        // A package goes from its file or its pipe to the program that checks it, whatever its size. It never enters this memory.
+        $process = proc_open(['python3', '-IB', dirname(__DIR__) . '/bin/v1_reader.py', '--verify', '--console'], [$stream, STDOUT, STDERR], $pipes);
+        exit(is_resource($process) ? proc_close($process) : 1);
+    }
     $body = $stream === STDIN && stream_isatty(STDIN) ? '{}' : stream_get_contents($stream, Application::bodyLimit($op)+1);
     $response = Application::call($home, $op, $body, [
         'key'=>$key, 'token'=>$options['--request-id'] ?? null, 'cli'=>true,

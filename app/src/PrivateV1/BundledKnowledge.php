@@ -128,18 +128,20 @@ final class BundledKnowledge
         return ['article'=>$row, 'versions'=>[], 'history'=>[], 'digest'=>$entry['digest']];
     }
 
-    /** The subjects with a usable illustration, read again from their proved files. Their files are named by their identifier. */
-    public static function pictured(): array
+    /**
+     * The subjects with a usable illustration, read again from their proved files, one at a time. Their files are named by their identifier.
+     *
+     * @return \Generator<string, array>
+     */
+    public static function pictured(): \Generator
     {
         $files = self::inventory();
-        $entries = [];
         foreach (glob(self::pictures() . '/article-*.json') ?: [] as $path) {
             $entry = isset($files[basename($path)]) ? self::one(basename($path), $files[basename($path)]) : [];
             if (isset($entry['illustration'])) {
-                $entries[$entry['article']['id']] = $entry;
+                yield $entry['article']['id'] => $entry;
             }
         }
-        return $entries;
     }
 
     /** Whether this subject has an installed illustration, usable or not. */
@@ -222,9 +224,10 @@ final class BundledKnowledge
      * Prove every byte of the installed catalogue against its inventory, without decoding it. The same bytes always give
      * the same entries, so a reading that was built from them needs no more. Only the few entries with an illustration are read.
      *
+     * @param bool $held Whether the entries with an illustration are wanted too. Otherwise each one is read and let go.
      * @return array{string, array} A digest of all that read() depends on, and the entries that hold an illustration.
      */
-    public static function verified(): array
+    public static function verified(bool $held = true): array
     {
         $paths = glob(self::root() . '/*.json');
         if (!$paths) {
@@ -239,7 +242,7 @@ final class BundledKnowledge
         if ($inventory !== file_get_contents(self::root() . '.sha256')) {
             throw new RuntimeException('Incomplete or inconsistent knowledge inventory.');
         }
-        $items = [];
+        $illustrated = $issued = [];
         foreach (glob(self::pictures() . '/article-*.json') ?: [] as $illustration) {
             $path = self::root() . '/' . basename($illustration);
             if (!isset($digests[$path])) {
@@ -250,13 +253,13 @@ final class BundledKnowledge
                 throw new RuntimeException('Installed inventory changed during projection.');
             }
             $entry = self::entry($bytes, $digests[$path]);
-            $items[$entry['article']['id']] = $entry;
+            foreach (self::illustrations([$entry['article']['id'] => $entry]) as $id => $attachment) {
+                $issued[$id] = $attachment['issuedDigest'];
+                if ($held) {
+                    $illustrated[$id] = $entry + ['illustration' => $attachment];
+                }
+            }
         }
-        $illustrated = [];
-        foreach (self::illustrations($items) as $id => $attachment) {
-            $illustrated[$id] = $items[$id] + ['illustration' => $attachment];
-        }
-        $issued = array_map(static fn(array $entry): string => $entry['illustration']['issuedDigest'], $illustrated);
         return [hash('sha256', $inventory . "\0" . json_encode($issued, JSON_THROW_ON_ERROR)), $illustrated];
     }
 

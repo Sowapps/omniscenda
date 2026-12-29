@@ -22,8 +22,24 @@ def plain(title):
     return " ".join(unicodedata.normalize("NFKC", title).replace("’", "'").casefold().split())
 
 
+def address(title):
+    """The address that the site makes from a title. « Mont Blanc » and « Mont-Blanc » have the same one."""
+    text = unicodedata.normalize("NFC", unicodedata.normalize("NFC", title).lower())
+    return "-".join("".join(c if unicodedata.category(c)[0] in "LMN" else " " for c in text).split())
+
+
+def named(title):
+    """The key of a title. Two titles with one address are one title, and the signs of « C++ » and « C# » tell them apart."""
+    return address(title) or plain(title), "".join(c for c in title if c in "+#")
+
+
+def claimed(row):
+    """The titles that an open request will use: its own, and the one that a rename or a decision gives."""
+    return {named(row["title"]), *(named(row[name]["title"]) for name in ("move", "settle") if row.get(name, {}).get("title"))}
+
+
 def view(row):
-    return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "reason", "article", "seconds", "tokens", "progress", "complete", "meaning", "choices", "about") if key in row}
+    return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "reason", "article", "seconds", "tokens", "progress", "complete", "meaning", "choices", "about", "target", "contest", "answer", "move", "settle") if key in row}
 
 
 def service(ctx):
@@ -42,7 +58,7 @@ def titles(data):
     require(isinstance(rows, list) and 0 < len(rows) <= LIMIT and all(isinstance(t, str) for t in rows), f"Give 1 to {LIMIT} titles.")
     rows = [" ".join(t.split()) for t in rows]
     require(all(0 < len(t) <= 200 and t.isprintable() for t in rows), "Give titles of 200 characters at most.")
-    require(len({plain(t) for t in rows}) == len(rows), "The same title appears twice.")
+    require(len({named(t) for t in rows}) == len(rows), "The same title appears twice.")
     return rows
 
 
@@ -58,7 +74,28 @@ def published(catalogue):
 
 
 def matches(rows, title):
-    return [row for row in rows if plain(row["title"]) == plain(title)]
+    return [row for row in rows if named(row["title"]) == named(title)]
+
+
+def taken(dossiers, key, title):
+    """The knowledge that already leads readers from this title, under its present title or a former one. Other names only look alike and are listed apart."""
+    place, alike = address(title), []
+    for other, d in dossiers.items():
+        if other == key or d.withdrawn:
+            continue
+        if address(d.title) == place:
+            return dict(id=other, title=d.title), alike
+        if any(address(name) == place for name in d.links.get("names", {}).get("forms", [])):
+            if any(address(version["title"]) == place for version in d.entry["versions"]):
+                return dict(id=other, title=d.title, former=True), alike
+            alike.append(dict(id=other, title=d.title))
+    return None, alike
+
+
+def shared(dossiers, key):
+    """Another knowledge with the same address. The site then gives both a longer one, which no title can rebuild later."""
+    place = address(dossiers[key].title)
+    return next((dict(id=other, title=d.title) for other, d in dossiers.items() if other != key and not d.withdrawn and address(d.title) == place), None)
 
 
 def completion(rows, title, check):
@@ -89,13 +126,34 @@ def marked(catalogue):
     return sorted(rows, key=lambda row: plain(row["title"]))
 
 
+def proposed(catalogue, waiting, most=40):
+    """Subjects that published texts name and that nobody wrote, the most cited first. A person asks for them: nothing starts from here."""
+    from v1_subjects import bare
+    if not catalogue.registered():
+        return []
+    have, found = {bare(plain(title))[0] for title in waiting}, {}
+    for key, row in catalogue.registry["rows"].items():  # One row at a time: the whole of them would weigh on each visit of this list.
+        if key not in catalogue.withdrawn and row["readable"]:
+            have.update(bare(plain(name))[0] for name in [row["title"], *row["links"].get("names", {}).get("forms", [])])
+            for name in row.get("missing", []):
+                bared = bare(plain(name))[0]
+                found.setdefault(bared.rstrip("s"), dict(title=name[0].upper() + name[1:], names=set(), cited=[]))
+                found[bared.rstrip("s")]["names"] |= {bared, bared.rstrip("s")}
+                found[bared.rstrip("s")]["cited"].append(row["title"])
+    found = {key: row for key, row in found.items() if not row["names"] & have}
+    best = sorted(found.values(), key=lambda row: (-len(row["cited"]), plain(row["title"])))[:most]
+    return [dict(title=row["title"], count=len(row["cited"]), cited=row["cited"][:3]) for row in best]
+
+
 def handle(ctx, data):
     require(ctx.domain == "general", "New knowledges are acquired in the general domain.")
     if ctx.op == "K01":
         rows = [view(row) for _, row in ctx.scan(KIND)]
         rows.sort(key=lambda row: (row["status"] not in OPEN, row["at"] if row["status"] in OPEN else -row["updated"]))
         ended = sum(row["status"] in OPEN for row in rows)
-        return dict(items=rows[:ended + 200], total=len(rows), service=service(ctx), now=ctx.now, toComplete=marked(catalogue(ctx.home)))
+        shown = catalogue(ctx.home)
+        return dict(items=rows[:ended + 200], total=len(rows), service=service(ctx), now=ctx.now, toComplete=marked(shown),
+                    proposed=proposed(shown, [row["title"] for row in rows[:ended]]))
     if ctx.op == "K02":
         at = data.get("at", ctx.now)
         require(type(at) is int and ctx.now - 300 <= at <= ctx.now + HORIZON, "Choose a time within a year.")
@@ -121,8 +179,8 @@ def handle(ctx, data):
                 reject_published(known, title, check)
         opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
         # A question on a published text never holds its title for another subject.
-        busy = {plain(row["title"]) for row in opened if not (meaning and "about" in row)}
-        again = [title for title in wanted if plain(title) in busy]
+        busy = {title for row in opened if not (meaning and "about" in row) for title in claimed(row)}
+        again = [title for title in wanted if named(title) in busy]
         require(not again, "Already waiting: " + ", ".join(again[:3]), 409)
         require(len(opened) + len(wanted) <= WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
         return dict(items=[view(ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=at, **fields))) for title in wanted], service=service(ctx))
@@ -145,8 +203,8 @@ def join(ctx, question, title, cover, meaning=None, target=None):
     opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
     for row in opened:
         # The same name is joined even when a person gave it a precision: at worst the answer says what is missing, and nothing is paid twice.
-        same = row.get("target") == target if target else not row.get("complete") and plain(row["title"]) == plain(title)
-        if "about" not in row and same:
+        same = row.get("target") == target if target else not row.get("complete") and named(row["title"]) == named(title)
+        if "about" not in row and "contest" not in row and same:
             covered = dict(cover=cover) if row["status"] == "queued" and "cover" not in row else {}
             return ctx.save(KIND, row["id"], dict(row, **covered, questions=list(dict.fromkeys([*row.get("questions", []), question]))), row["revision"])["id"]
     require(len(opened) < WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
@@ -189,9 +247,11 @@ def doubt(ctx, found):
 
 
 def due(ctx, working=()):
-    """The next title to acquire. A run that was cut comes first, because its text is already paid, then what a question waits for."""
-    rows = [row for _, row in ctx.scan(KIND) if row["id"] not in working and (row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now)]
-    return min(rows, key=lambda row: (row["status"] != "running", not row.get("begun"), not row.get("questions"), row["at"], row["id"]), default=None)
+    """The next title to acquire. A run that was cut comes first, because its text is already paid, then what a person waits for: a question or a contested sentence."""
+    everything = [row for _, row in ctx.scan(KIND)]
+    held = {row.get("target") for row in everything if row["id"] in working} - {None}  # Two changes of one knowledge never run together.
+    rows = [row for row in everything if row["id"] not in working and row.get("target") not in held and (row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now)]
+    return min(rows, key=lambda row: (row["status"] != "running", not row.get("begun"), not (row.get("questions") or row.get("contest")), row["at"], row["id"]), default=None)
 
 
 def readable(reason):

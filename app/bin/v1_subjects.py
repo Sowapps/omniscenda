@@ -115,9 +115,9 @@ def health(title, meaning, place, invoke, usage):
 
 def alike(names, published):
     """Identities of the published knowledges that bear one of these names, with or without a qualifier."""
-    from v1_titles import plain
-    asked = {bare(plain(name))[0] for name in names}
-    return [key for key, (known, _) in published.items() if asked & {bare(plain(name))[0] for name in known}]
+    from v1_titles import named, plain
+    asked = {named(bare(plain(name))[0]) for name in names}
+    return [key for key, (known, _) in published.items() if asked & {named(bare(plain(name))[0]) for name in known}]
 
 
 def same(title, meaning, rows, invoke, usage):

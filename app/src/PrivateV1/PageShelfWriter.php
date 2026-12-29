@@ -67,6 +67,25 @@ final class PageShelfWriter
         $this->sections[$name] = $this->put($value, true);
     }
 
+    /**
+     * A section that holds something of every page, written row by row. It opens as any other one.
+     *
+     * @param iterable<string, mixed> $rows Exactly `$count` rows, each one under its own key.
+     */
+    public function rows(string $name, int $count, iterable $rows): void
+    {
+        $deflate = deflate_init(ZLIB_ENCODING_RAW, ['level'=>3]);
+        $packed = deflate_add($deflate, "a:$count:{", ZLIB_NO_FLUSH);
+        foreach ($rows as $key => $value) {
+            $packed .= deflate_add($deflate, substr(serialize([$key=>$value]), strlen('a:1:{'), -1), ZLIB_NO_FLUSH);
+            $count--;
+        }
+        if ($count !== 0) {
+            throw new RuntimeException('A prepared section misses rows.');
+        }
+        $this->sections[$name] = $this->keep($packed . deflate_add($deflate, '}', ZLIB_FINISH), true);
+    }
+
     public function finish(array $meta): void
     {
         foreach ($this->places as $kind => $places) {

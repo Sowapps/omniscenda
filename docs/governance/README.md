@@ -43,8 +43,10 @@ Run the counterexample against the previous design when possible and against the
 1. Keep the private record current on receipt. Analyze read-only, report the diagnosis and obtain explicit approval of the plan before any intervention, including documentation. Update the target first in the approved scope, including the decision, use case, access rules and observable acceptance conditions. Amend the existing entry for repeated or changed requirements.
 2. Before assigning work, compare the pinned target and current chapters to the working tree. Include the sections, exclusions and checks in the brief. The plan preview warns about local specification differences. Keep an intentionally historical review pinned.
 3. At implementation, revise the target first. Move verified parts into the current contract in the same commit as the implementation, tests and manual changes. Identify partial delivery, version compatibility and open questions. Compare the rendered result for any interface change.
-4. Review the entire branch with `python3 -IB tools/dev/git/git-check.py specifications origin/develop` before opening the feature PR. Exit 2 flags non-merge commits missing specification paths. The staged check blocks application or engineering agent changes missing either chapter. Never edit unrelated documentation to silence a warning.
+4. A commit of the application or of its engineering agents changes its chapters, target and current, and moves, adds or rewrites an item of the [list to do](../specifications/target/progress.md) or of the [list done](../specifications/current/progress.md). The message check refuses it otherwise, and the push checks each commit again. The only way out is a line `Specs: up to date - REASON` in the message, for a commit that catches up or that is a part of an item still open. `python3 -IB tools/dev/git/git-check.py specifications origin/develop` reviews the entire branch. Never edit unrelated documentation to silence a warning.
 5. The independent reviewer traces the delivered change to its requirement, test and decision. Compare the merged tree with the reviewed revision. Recheck the target after conflicting changes. Path checks cannot establish meaning.
+
+`python3 -IB tools/dev/progress.py` tells how far the project and one version are, from both lists. No percentage comes from anywhere else.
 
 Verification-only work can report coverage of a defined review scope. Give development credit only for delivered changes.
 
@@ -63,7 +65,7 @@ The operator chose the convention of SoHub on 28 December 2026: `vMAJOR.MINOR.PA
 - An incompatibility raises the major number, a feature the minor one, a correction the patch one.
 - Each candidate delivery, such as one to the site of the forge, raises `rN` and nothing else. The number before it stays the same until a stable version ends it.
 - The stable version drops the suffix. Only the operator decides it, and what goes to production.
-- One version is common to all the components. The last change of each one is followed internally.
+- One version is common to all the components. It stands in `app/config/version.json`, and `python3 -IB tools/dev/versions.py next KIND` writes the next one. `python3 -IB tools/dev/versions.py` tells when each component last changed, and in which version, from the sources alone.
 - Knowledges travel without the code and never change a version. A number already used is never given again.
 
 The [register of the versions](../project/versions.md) holds the state of each one.

@@ -27,7 +27,8 @@ final class Hosted
             || (!$probe && !$request->isSecure())) {
             return new JsonResponse(['error'=>'Invalid request origin.'], 403);
         }
-        if (str_starts_with($home . '/', dirname(__DIR__, 2) . '/')
+        // Private records stay out of the code. Only a working copy names an instance of its own there, away from the web root.
+        if (str_starts_with($home . '/', dirname(__DIR__, 2) . '/') && $home !== StoragePath::working()
             || fileowner($home) !== posix_geteuid() || (fileperms($home) & 0777) !== 0700
             || !is_writable($home)) {
             return $unavailable;

@@ -106,18 +106,22 @@ final class PagePreparation
         $targets = static fn(array $row): array => array_values(array_unique(array_filter(array_column($row['relations'] ?? [], 'target'), 'is_string')));
         // An instance without the project record shows its own subjects only.
         foreach (isset($this->state['catalog']['omniscenda']) ? BundledKnowledge::each($known) : [] as $id => $entry) {
+            // What stands beside a text can change without it.
+            $stated = StatedFacts::digest((string)$id);
             if (!isset($entry['article'])) {
-                if ($this->writer->carry($this->former, 'outline', (string)$id)) {
+                if (($former[$id]['stated'] ?? '') === $stated && $this->writer->carry($this->former, 'outline', (string)$id)) {
                     $this->graph[$id] = $former[$id];
                     continue;
                 }
                 $entry = BundledKnowledge::one($entry['file'], $entry['digest']) + $entry;
             }
             // The history of one subject finds its neighbours here too.
-            $outline = BundledKnowledge::outline($entry, $lean);
+            // A neighbour also shows what this text says that it is, and the relation that this text states with it.
+            $shown = array_intersect_key(StatedFacts::added([$id=>$entry['article']])[$id], ['type'=>true, 'relations'=>true]);
+            $outline = BundledKnowledge::outline(array_replace($entry, ['article'=>array_replace($entry['article'], $shown)]), $lean);
             $this->writer->part('outline', (string)$id, $outline);
-            $present = $targets($entry['article']);
-            $this->graph[$id] = ['file'=>$entry['file'], 'digest'=>$entry['digest'], 'slug'=>$entry['article']['slug'] ?? null, 'targets'=>$present,
+            $present = array_values(array_unique([...$targets($entry['article']), ...StatedFacts::targets((string)$id)]));
+            $this->graph[$id] = ['stated'=>$stated, 'file'=>$entry['file'], 'digest'=>$entry['digest'], 'slug'=>$entry['article']['slug'] ?? null, 'targets'=>$present,
                 'former'=>array_values(array_diff(array_unique(array_merge([], ...array_map($targets, $entry['versions']))), $present)),
                 'seal'=>hash(PageEdition::SEAL, serialize(array_diff_key($outline, ['digest'=>true])))];
         }
@@ -148,7 +152,7 @@ final class PagePreparation
             $twin = $twins[$row['slug'] ?? ''];
             $beside = array_unique([...$near[$id] ?? [], ...count($twin) > 1 ? $twin : []]);
             sort($beside, SORT_STRING);
-            $shown = [$row['digest'], TextLinks::digest((string)$id), $held[$id] ?? ''];
+            $shown = [$row['digest'], TextLinks::digest((string)$id), $row['stated'], $held[$id] ?? ''];
             foreach ($beside as $one) {
                 $shown[] = $one . ' ' . ($held[$one] ?? $this->graph[$one]['seal'] ?? '');
             }
@@ -173,6 +177,9 @@ final class PagePreparation
                 $this->dated[$use][$id] = $row['dated'][$use];
             }
         }
+        foreach ($row['included'] as $use => $rows) {
+            $this->parents[$use] = array_merge_recursive($this->parents[$use] ?? [], $rows);
+        }
         if ($row['day']) {
             $this->days[$id] = true;
             return true;
@@ -190,12 +197,13 @@ final class PagePreparation
         $this->prior = $view['pageRegistry'] ?? [];
         $frame = PageLibrary::frame($view, $this->lang);
         $keys = array_fill_keys($ids, true);
-        $this->note('read', $frame[0], Subject::index($frame[1]), $keys, $own);
-        $this->note('export', $frame[0], Subject::index($frame[2]), $keys, $own);
+        [$versions, $early] = [$view['catalogVersions'] ?? [], PagePaths::early($view['history'] ?? [])];
+        $this->note('read', $frame[0], Subject::index($frame[1]), $keys, $own, $versions, $early);
+        $this->note('export', $frame[0], Subject::index($frame[2]), $keys, $own, $versions, $early);
         // Another language changes nothing of these when the subject has no translation and no date.
         $translations = array_filter($ids, fn(string $id): bool => isset($this->dated['read'][$id]) || !empty($frame[0][$id]['variants']['title']) || !empty($frame[0][$id]['variants']['type']));
         if ($translations !== []) {
-            $this->note('other', $frame[0], Subject::index(Visitor::project($frame[0], $this->other, false)), $keys, $own);
+            $this->note('other', $frame[0], Subject::index(Visitor::project($frame[0], $this->other, false)), $keys, $own, $versions, $early);
         } else {
             $this->named['other'] += array_intersect_key($this->named['read'], $keys);
         }
@@ -231,10 +239,19 @@ final class PagePreparation
         $grants = WikiMarkdown::grants($view, $read['pages'], $this->lang, $bundle, $this->graph);
         $dates = ReadingRecords::dates($view, $this->lang, array_intersect_key($read['pages'], $only['ids']));
         $seen = [array_column($frame[1], 'id', 'id'), array_column($frame[2], 'id', 'id')];
+        // What each page includes stays with it. The pages that it is included in can stand in another group, so they are only told at the end.
+        $included = [];
+        foreach (['read'=>$read, 'export'=>$export] as $use => $library) {
+            foreach ($library['parents'] as $target => $rows) {
+                foreach ($rows as $one) {
+                    $included[$one['id']][$use][$target][] = $one;
+                }
+            }
+        }
         foreach (array_keys($only['ids'] + $read['pages'] + $export['pages'] + $export['extracts'] + ($translated ?? [])) as $id) {
             $page = $read['pages'][$id] ?? null;
             $described = $translated === null ? ($page === null ? null : isset($page['technical'])) : (isset($translated[$id]) ? isset($translated[$id]['technical']) : null);
-            $row = ['seal'=>$seals[$id] ?? null, 'day'=>isset($this->days[$id]), 'seen'=>[isset($seen[0][$id]), isset($seen[1][$id])],
+            $row = ['seal'=>$seals[$id] ?? null, 'included'=>$included[$id] ?? [], 'day'=>isset($this->days[$id]), 'seen'=>[isset($seen[0][$id]), isset($seen[1][$id])],
                 'has'=>[$page !== null, isset($export['pages'][$id]), $described !== null], 'digest'=>$read['digests'][$id] ?? null, 'grant'=>$grants[$id] ?? null, 'dates'=>$dates[$id] ?? null];
             foreach (self::USES as $use) {
                 $row['named'][$use] = $this->named[$use][$id] ?? null;
@@ -245,11 +262,15 @@ final class PagePreparation
                 if (is_string($page['subject_id'] ?? null)) {
                     $page['names'] = TextLinks::names((string)$id);
                 }
+                $page['parents'] = [];
                 $row['words'] = PageSearch::words($page, $read['pages']);
                 $page['words'] = $page['edition'] = $page['url'] = null;
                 $row['light'] = PageSearch::light((string)$id, $page);
                 if (isset($page['technical'], $only['ids'][$id])) {
-                    $row['edges'] = ReadingRecords::edges($view['catalog'][$id], $page['technical']);
+                    $row['edges'] = ReadingRecords::edges($frame[0][$id], $page['technical']);
+                }
+                if (isset($page['technical'], $view['catalog'][$id])) {
+                    $about['proofs'] = StatedFacts::proofs(['id'=>$id] + $view['catalog'][$id]);
                 }
                 $about['citations'] = ReadingSource::fromPages($frame[0], [$id=>$page], $this->lang);
                 foreach ($about['citations'] as $key => $record) {
@@ -260,7 +281,7 @@ final class PagePreparation
                 $this->writer->part('read', (string)$id, $page);
             }
             if (isset($export['pages'][$id])) {
-                $this->writer->part('export', (string)$id, array_replace($export['pages'][$id], ['edition'=>null, 'url'=>null]));
+                $this->writer->part('export', (string)$id, array_replace($export['pages'][$id], ['edition'=>null, 'url'=>null, 'parents'=>[]]));
             }
             if (isset($export['extracts'][$id])) {
                 $this->writer->part('extracts', (string)$id, array_replace($export['extracts'][$id], ['edition'=>null]));
@@ -283,8 +304,26 @@ final class PagePreparation
     private function gather(array $subjects, array $registries): string
     {
         $order = array_values(array_unique([...$subjects, ...$this->writer->keys('kept')]));
-        $sections = ['read urls'=>[], 'export urls'=>[], 'other urls'=>[], 'light'=>[], 'words'=>[], 'edges'=>[], 'dates'=>[], 'read markdown'=>[]];
-        $digests = $cited = [];
+        $rank = array_flip($order);
+        foreach ($this->parents as $use => $rows) {
+            foreach ($rows as $target => $hosts) {
+                usort($hosts, static fn(array $a, array $b): int => $rank[$a['id']] <=> $rank[$b['id']]);
+                $this->parents[$use][$target] = $hosts;
+            }
+            ksort($this->parents[$use], SORT_STRING);
+        }
+        $sections = ['read urls'=>[], 'export urls'=>[], 'other urls'=>[], 'worded'=>[], 'read markdown'=>[]];
+        $digests = $cited = $words = [];
+        $held = ['light'=>0, 'edges'=>0, 'dates'=>0];
+        // The words weigh more than all the rest. They leave as they come, some pages at a time.
+        $spoken = function () use (&$words, &$sections): void {
+            if ($words !== []) {
+                $n = count($this->writer->keys('words'));
+                $this->writer->part('words', (string)$n, $words, packed: false);
+                $sections['worded'] += array_fill_keys(array_keys($words), $n);
+                $words = [];
+            }
+        };
         $seen = ['read'=>[], 'export'=>[]];
         foreach ($order as $id) {
             $row = $this->writer->read('kept', $id);
@@ -297,10 +336,18 @@ final class PagePreparation
                     $seen[$use][$id] = $id;
                 }
             }
-            foreach (['light'=>'light', 'words'=>'words', 'edges'=>'edges', 'dates'=>'dates', 'grant'=>'read markdown'] as $name => $section) {
-                if (isset($row[$name])) {
-                    $sections[$section][$id] = $row[$name];
+            if (isset($row['words'])) {
+                $rows = $this->parents['read'][$id] ?? null;
+                $words[$id] = $rows === null ? $row['words'] : PageSearch::words(['title'=>$row['words'], 'parents'=>$rows, 'body'=>[]], array_column($rows, null, 'id'));
+                if (count($words) === self::WORDS) {
+                    $spoken();
                 }
+            }
+            foreach ($held as $name => $count) {
+                $held[$name] = $count + (int)isset($row[$name]);
+            }
+            if (isset($row['grant'])) {
+                $sections['read markdown'][$id] = $row['grant'];
             }
             if ($row['digest'] !== null) {
                 $digests[$id] = $row['digest'];
@@ -312,18 +359,21 @@ final class PagePreparation
         foreach ($cited as $head => $rows) {
             $this->writer->part('cited', (string)$head, $rows);
         }
-        unset($cited, $row);
-        foreach ($this->parents['read'] as $id => $rows) {
-            if (isset($sections['words'][$id])) {
-                $sections['words'][$id] = PageSearch::words(['title'=>$sections['words'][$id], 'parents'=>$rows, 'body'=>[]], array_column($rows, null, 'id'));
-            }
+        $spoken();
+        unset($cited, $row, $rows, $words);
+        // Each of these holds something of every page, so it leaves row by row.
+        foreach ($held as $name => $count) {
+            $this->writer->rows($name, $count, $this->held($name, $order));
         }
         // The subjects of this site stand after the installed ones here, as in the index of the copies.
         $sections['read markdown'] = array_replace(array_intersect_key($this->graph, $sections['read markdown']), $sections['read markdown']);
         $sections['read domains'] = WikiMarkdown::domains($sections['read markdown']);
         // A public illustration is never copied here. Its bytes always come from the proved catalogue.
         $placed = array_any(array_keys($this->assets['read'] + $this->assets['export']), static fn(int|string $url): bool => str_starts_with((string)$url, '/media/composition/'));
-        $issued = $placed ? PageComposition::issuedFiles(BundledKnowledge::pictured(), $this->family) : [];
+        $issued = [];
+        foreach ($placed ? BundledKnowledge::pictured() : [] as $id => $entry) {
+            $issued += array_fill_keys(array_keys(PageComposition::issuedFiles([$id=>$entry], $this->family)), true);
+        }
         foreach (['read', 'export'] as $use) {
             $sections["$use assets"] = array_replace($this->assets[$use], array_map(static fn(array $file): array => array_diff_key($file, ['bytes'=>true]),
                 array_intersect_key($this->assets[$use], $issued)));
@@ -331,11 +381,6 @@ final class PagePreparation
             $sections["$use parents"] = $this->parents[$use];
             $sections["$use legacy"] = array_intersect($this->state['legacyPaths'] ?? [], $seen[$use]);
         }
-        foreach (array_chunk($sections['words'], self::WORDS, true) as $n => $words) {
-            $this->writer->part('words', (string)$n, $words, packed: false);
-            $sections['worded'] = ($sections['worded'] ?? []) + array_fill_keys(array_keys($words), $n);
-        }
-        unset($sections['words'], $words);
         foreach ($sections as $name => $section) {
             $this->writer->section($name, $section);
         }
@@ -344,6 +389,20 @@ final class PagePreparation
         }
         $this->identity['paths'] = array_intersect_key($this->prior[$this->family]['byId'] ?? [], $seen['read']);
         return PageLibrary::edition($this->identity, $digests);
+    }
+
+    /** @return \Generator<string, mixed> What was kept of each page under this name. */
+    private function held(string $name, array $order): \Generator
+    {
+        foreach ($order as $id) {
+            $value = $this->writer->read('kept', $id)[$name] ?? null;
+            if ($value !== null) {
+                if ($name === 'light' && isset($this->parents['read'][$id])) {
+                    $value['parents'] = array_column($this->parents['read'][$id], 'anchor', 'id');
+                }
+                yield $id => $value;
+            }
+        }
     }
 
     /**
@@ -359,7 +418,7 @@ final class PagePreparation
         }
         $near = array_fill_keys([...$more, ...$this->beside['near']], true) + $entries;
         foreach ($entries as $id => $entry) {
-            $near += $this->neighbours->keys((string)$id, ...[...$entry['versions'], $entry['article']]);
+            $near += $this->neighbours->keys((string)$id, ['targets'=>StatedFacts::targets((string)$id)], ...[...$entry['versions'], $entry['article']]);
         }
         foreach (array_intersect_key(ReadingRecords::own($this->state, $this->applied), array_fill_keys($ids, true)) as $id => $_) {
             $near += $this->neighbours->keys((string)$id, ...ReadingRecords::revisions($this->state, $this->applied, (string)$id));
@@ -374,7 +433,7 @@ final class PagePreparation
     }
 
     /** What the whole catalogue needs of these subjects: what decides their address, and their facts that hold a date. */
-    private function note(string $use, array $catalog, array $articles, array $ids, bool $own): void
+    private function note(string $use, array $catalog, array $articles, array $ids, bool $own, array $versions, array $early): void
     {
         $reviewed = ($this->state['calendarReviews'] ?? []) !== [];
         foreach (array_intersect_key($articles, $ids) as $id => $article) {
@@ -391,18 +450,21 @@ final class PagePreparation
             // An address belongs to the language and never to one of its regions.
             $articles = Subject::index(Visitor::project($catalog, $this->family, $use === 'export'));
         }
-        $this->named[$use] += self::names($articles, $ids);
+        $this->named[$use] += self::names($articles, $ids, $versions, $early);
     }
 
     /** What decides an address, from the public form of these subjects. */
-    private static function names(array $articles, array $ids): array
+    private static function names(array $articles, array $ids, array $versions, array $early): array
     {
         $kinds = ['created_by'=>true, 'located_in'=>true, 'part_of'=>true];
         $rows = [];
         foreach (array_intersect_key($articles, $ids) as $id => $article) {
+            $article = StatedFacts::bare($article);
             $rows[$id] = ['id'=>$article['id'], 'title'=>$article['title'], 'type'=>$article['type'],
                 'relations'=>array_values(array_filter($article['relations'], static fn(array $edge): bool => isset($kinds[$edge['kind']]))),
                 'facts'=>array_values(array_filter($article['facts'], static fn(array $fact): bool => in_array($fact['presentation'] ?? null, ['year', 'release'], true)))];
+            $former = PagePaths::former($article, $versions[$id] ?? []);
+            $rows[$id] += ($former === [] ? [] : ['former'=>$former]) + (isset($early[$id]) ? ['early'=>true] : []);
         }
         return $rows;
     }
@@ -423,7 +485,7 @@ final class PagePreparation
             $this->prior = $view['pageRegistry'] ?? [];
             $catalog = PageAdmission::catalog($view);
             foreach (array_keys($rows) as $lang) {
-                $rows[$lang] += self::names(Subject::index(Visitor::project($catalog, $lang, false)), array_fill_keys($group, true));
+                $rows[$lang] += self::names(Subject::index(Visitor::project($catalog, $lang, false)), array_fill_keys($group, true), $view['catalogVersions'] ?? [], PagePaths::early($view['history'] ?? []));
             }
         }
         return $rows;

@@ -35,7 +35,7 @@ final class PageComposition
             }
         }
         $file = $attachment['file'];
-        return is_int($file['size'] ?? null) && $file['size'] <= 16 * 1024 * 1024
+        return is_int($file['size'] ?? null) && $file['size'] <= 1024 * 1024
             && ($file['dimensions']['width'] ?? PHP_INT_MAX) <= 4096
             && ($file['dimensions']['height'] ?? PHP_INT_MAX) <= 4096
             && self::validMedia($file, bundledPng: true);
@@ -65,7 +65,7 @@ final class PageComposition
     }
 
     /** Existing edition grants select the URLs. Never grant a placement from this map alone. */
-    public static function issuedFiles(array $bundle, string $lang): array
+    public static function issuedFiles(iterable $bundle, string $lang): array
     {
         $items = $articles = [];
         foreach ($bundle as $id => $entry) {
