@@ -1,9 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "590928f7117c10240c475fafc7075cc676de13e53b237ad87612c5121c987188": [
+      [
+        441,
+        451,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "8950a2177424cdd01ed32003710b4508d243d2eccf23103b9f03aaf80cd5b263": [
+      [
+        436,
+        447,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "0e05bc11dd9caee549e00165fb06bc4220290cae382b685d2b5685bde7e480de": [
+      [
+        683,
+        700,
+        "article-619c48e38a61fbd11574fc31"
+      ]
+    ]
+  },
+  "refused": {
+    "07c8a4277ee427bf9a7a8c31c2f2f0f56fcddcc9a0cf23266f3e341b3e97d9b9": [
+      [
+        259,
+        268,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "185af7085b1629eff7b57c366f1cee1bad92ded4b995fd6439816cb97f60c69e": [
+      [
+        1348,
+        1362,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
   "names": {
     "title": "Engrais vert",
+    "proper": false,
     "forms": [
+      "Engrais vert",
       "engrais verts"
     ]
   }
