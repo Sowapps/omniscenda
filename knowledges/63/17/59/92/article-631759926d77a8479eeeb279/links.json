@@ -1,9 +1,32 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "3c7c3645d6e40a35733f697c4571112b1c29ac70dc1dd49aa66035dcc6eef02e": [
+      [
+        206,
+        214,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ],
+      [
+        233,
+        240,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "88c88533443fdce9904d53517e2b9e88b3b34b441df2cb3efa4bc6288d385583": [
+      [
+        15,
+        23,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ]
+  },
   "names": {
     "title": "Implication logique",
+    "proper": false,
     "forms": [
+      "Implication logique",
+      "implications logiques",
       "implication matérielle",
       "implication",
       "conditionnel matériel"
