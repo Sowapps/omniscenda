@@ -1,9 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "86b98860eb7c7eeaad166e3939ff85d9e017cff53dba2d831b42d449271176ae": [
+      [
+        856,
+        867,
+        "article-f43e4ef838370e27481956fd"
+      ],
+      [
+        1496,
+        1501,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ]
+  },
+  "refused": {
+    "f983f15a908a4a397f637d8c0cee46fead2bfecc4ceb388a1972c2cf3f88a332": [
+      [
+        1151,
+        1157,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "739d18e60c59d8f2b00ab52c36f0300087636de9c70624eaca0bc04148c774e4": [
+      [
+        112,
+        118,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "ce48f4be947b04421e7e13c72e787168defb6844c1763c9f4266db51b81b3e9a": [
+      [
+        87,
+        99,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Phosphore du sol",
+    "proper": false,
     "forms": [
+      "Phosphore du sol",
       "phosphore des sols",
       "phosphore dans le sol",
       "P du sol"
