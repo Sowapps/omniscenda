@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "58b38df79313d60ced22086ab87ab7715de230af4bc48326828f5d064d7af53e": [
+      [
+        363,
+        369,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Plaque tectonique",
     "proper": false,
