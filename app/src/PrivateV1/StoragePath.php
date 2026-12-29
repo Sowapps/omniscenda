@@ -88,7 +88,8 @@ final class StoragePath
         if (($folder['mode'] & 0170777) !== 0040700 || $folder['uid'] !== posix_geteuid() || is_link($var . '/knowledge') || is_link($var . '/knowledge/editions')) {
             return '';
         }
-        $setting = $info['uid'] === posix_geteuid() && ($info['mode'] & 0170077) === 0100000 && $info['nlink'] === 1 ? json_decode((string)@file_get_contents($var . '/site.json'), true, 4) : null;
+        $setting = $info['uid'] === posix_geteuid() && ($info['mode'] & 0170077) === 0100000 && $info['nlink'] === 1 ? (string)@file_get_contents($var . '/site.json') : '';
+        $setting = substr_count($setting, '"instance"') === 1 ? json_decode($setting, true, 4) : null;  // Two names say nothing sure.
         $name = is_array($setting) ? $setting['instance'] ?? null : null;
         if (!is_string($name) || preg_match('~\A(?!cache/)[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*\z~', $name) !== 1) {
             return '';

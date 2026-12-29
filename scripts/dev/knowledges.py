@@ -145,15 +145,21 @@ def status():
     return "\n".join(lines)
 
 
+NEEDED = ("keys", "application.sqlite", "requests/requests.sqlite3", "data/state.json")  # Without one of them the site answers 503.
+
+
 def served(wanted=None):
     """Whether the site of this copy serves the instance of OS. `on` writes the private setting that says it, `off` removes it. No record is touched."""
     path = APP / "var/site.json"
     if path.parent.is_symlink():
         sys.exit("app/var is a link to another place. Nothing was changed.")
+    absent = lambda: [name for name in NEEDED if not (HOME / name).exists()]
     if wanted == "on":
         prepared()
-        if missing := [name for name in ("keys", "application.sqlite", "requests/requests.sqlite3", "data/state.json") if not (HOME / name).exists()]:
+        if missing := absent():
             sys.exit(f"The instance of OS is not whole, so its site would stay closed. Missing: {', '.join(missing)}. Nothing was changed.")
+        if path.parent.stat().st_mode & 0o777 != 0o700:
+            sys.exit("app/var is open to other accounts, who could then change the site. Nothing was changed.")
         # The site refuses a setting that another account could change, so the file is private from its first byte.
         handle, pending = tempfile.mkstemp(prefix="site.", dir=path.parent)
         try:
@@ -168,7 +174,7 @@ def served(wanted=None):
     home = sp.run(["php", "-r", "require $argv[1]; echo json_encode(App\\PrivateV1\\StoragePath::working());", str(APP / "src/PrivateV1/StoragePath.php")],
                   capture_output=True, text=True, check=True, timeout=30).stdout
     found = json.loads(home)
-    if found == "":
+    if found == "" or found and absent():
         sys.exit("the site of this copy is closed: app/var/site.json names no usable instance, or app/var is open to other accounts")
     return "the site of this copy serves the accounts and the questions of OS" if found else "the site of this copy serves the instance of its host"
 
@@ -193,39 +199,34 @@ def invite(name, site):
     import hashlib
     if not site or not re.fullmatch(r"https://[A-Za-z0-9.-]+", site):
         sys.exit("Give --site https://NAME, without a path")
-    served("on")
-    now, folder, mark = int(time.time()), ROOT / "share", "connexion-" + hashlib.sha256(name.encode()).hexdigest()[:8]
-    # The page of another person stays as long as its link.
-    for old in folder.glob("connexion-*.html"):
-        if now - old.lstat().st_mtime >= LINK or old.is_symlink():
-            old.unlink()  # Only this command writes them.
-    # A page is written whole and after its key, so one that is there opens an access. No second key can be made before it ends.
-    if open_ := next((path for path in folder.glob(mark + "-*.html") if f'"{site}/' in path.read_text(encoding="utf-8")), None):
-        return open_.name
-    key = secrets.token_hex(32)
-    digest = hashlib.sha256(key.encode()).hexdigest()
+    prepared()
+    now, folder, key = int(time.time()), ROOT / "share", secrets.token_hex(32)
     known = next((row for row in every("O02") if row["identityRef"] == name), None)
     if known and known["kind"] != "human":
         sys.exit("This name belongs to a program, not to a person. Nothing was changed.")
-    # The rights come first for a known person, so that a refusal leaves no key without them.
-    if known and not set(ASKER) <= {action for grant in every("O06", principal=known["id"]) if grant["status"] == "active" and min(grant["expires"], grant.get("revokedAt") or grant["expires"]) > now + LASTS for action in grant["actions"]}:
-        call("O07", principal=known["id"], actions=ASKER, ceiling=0, expires=min(now + 365 * 86400, known.get("expires") or now + 365 * 86400))
-    page = folder / f"{mark}-{secrets.token_hex(6)}.html"
+    served("on")
+    # The key comes first: a person who already has one is refused before any right is given.
     try:
-        account = call("O03", kind="human", identityRef=name, fingerprint=digest, temporary=True, **(dict(recoverActor=known["id"], revision=known["revision"]) if known else {}))
+        account = call("O03", kind="human", identityRef=name, fingerprint=hashlib.sha256(key.encode()).hexdigest(), temporary=True, **(dict(recoverActor=known["id"], revision=known["revision"]) if known else {}))
     except Exception as refusal:
         if known and "already has a key" in str(refusal):
             sys.exit("This person already has a key, or a link of less than ten minutes. Without a key, ask again in ten minutes.")
         raise
-    if not known:
-        call("O07", principal=account["id"], actions=ASKER, ceiling=0, expires=now + 365 * 86400)
-    pending = folder / f".{page.name}"
-    pending.write_text(f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Première connexion</title>
+    lasting = {action for grant in (every("O06", principal=known["id"]) if known else ()) if grant["status"] == "active"
+               and min(grant["expires"], grant.get("revokedAt") or grant["expires"]) > now + LASTS for action in grant["actions"]}
+    if not set(ASKER) <= lasting:
+        ends = known.get("expires") if known else None  # No right outlasts its account.
+        call("O07", principal=account["id"], actions=ASKER, ceiling=0, expires=min(now + 365 * 86400, ends or now + 365 * 86400))
+    for old in folder.glob("connexion-*.html"):
+        # Only this command writes them. The page of another person stays as long as its link.
+        if old.is_symlink() or now - old.stat().st_mtime >= LINK:
+            old.unlink()
+    page = folder / f"connexion-{secrets.token_hex(6)}.html"
+    page.write_text(f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Première connexion</title>
 <body style="font:1.1rem/1.6 system-ui;max-width:34rem;margin:3rem auto;padding:0 1rem"><h1>OmniScenda</h1><p>Ce lien ouvre votre accès une seule fois, pendant dix minutes.</p>
 <p><a href="{site}/welcome/?lang=fr#{key}" rel="noreferrer">Ouvrir mon accès</a></p></body></html>
 """, encoding="utf-8")
-    pending.chmod(0o644)  # The forge serves this folder behind its own sign-in.
-    os.replace(pending, page)
+    page.chmod(0o644)  # The forge serves this folder behind its own sign-in.
     return page.name
 
 

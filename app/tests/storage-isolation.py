@@ -211,7 +211,7 @@ class StorageIsolation(unittest.TestCase):
         self.assertEqual(served(), (str(inside), "200"))
         # A setting that names nothing usable closes the site. It never falls back on other accounts.
         for value, mode in ((json.dumps(dict(instance="forge-os/instance")), 0o644), ("{", 0o600), (json.dumps(dict(instance="../of-the-host")), 0o600),
-                            (json.dumps(dict(instance="cache/pages")), 0o600), (json.dumps(dict(instance="forge-os/absent")), 0o600)):
+                            (json.dumps(dict(instance="cache/pages")), 0o600), ('{"instance": "forge-os/absent", "instance": "forge-os/instance"}', 0o600), (json.dumps(dict(instance="forge-os/absent")), 0o600)):
             write(value, mode)
             self.assertEqual(served()[1], "503", value)
         # A folder that others write in, or that nobody can look into, closes the site too.
@@ -248,43 +248,51 @@ class StorageIsolation(unittest.TestCase):
         setting = self.app / "var/site.json"
         self.assertEqual((json.loads(setting.read_text()), setting.stat().st_mode & 0o777), (dict(instance="forge-os/instance"), 0o600))
         self.assertEqual(self.php("web/index.php", home=self.root / "nowhere").stdout.splitlines()[0], "200")
+        (home / "requests/requests.sqlite3").rename(home / "aside")
+        with self.assertRaisesRegex(SystemExit, "is closed"):
+            tool["served"]()
+        (home / "aside").rename(home / "requests/requests.sqlite3")
         setting.write_text("{")
         with self.assertRaisesRegex(SystemExit, "is closed"):
             tool["served"]()
+        (self.app / "var").chmod(0o755)
+        with self.assertRaisesRegex(SystemExit, "open to other accounts"):
+            tool["served"]("on")
+        (self.app / "var").chmod(0o700)
         self.assertIn("instance of its host", tool["served"]("off"))
         self.assertFalse(setting.exists())
         # A right that ended, or an account far in the list, is not mistaken.
         pages = {None: dict(items=[1, 2], next="7"), "7": dict(items=[3], next=None)}
         tool["every"].__globals__["call"] = lambda op, limit, cursor=None: pages[cursor]
         self.assertEqual(list(tool["every"]("O02")), [1, 2, 3])
-        # An invitation gives lasting rights before its key, keeps the page of another person and gives the same page again.
+        # The key of an invitation comes before its rights, and the page of another person stays.
         share, calls, soon = self.root / "share", [], int(time.time()) + 60
         share.mkdir()
         people = [dict(id="actor-1", identityRef="known", revision=3, kind="human"), dict(id="actor-2", identityRef="robot", revision=1, kind="service")]
         (share / "connexion-old.html").symlink_to("nowhere")
-        grants = [dict(status="active", expires=soon, actions=tool["ASKER"])]
+        grants = [dict(status="active", expires=soon + 90 * 86400, revokedAt=soon, actions=tool["ASKER"])]
 
         def call(op, **data):
             calls.append(op)
+            if op == "O03" and refused:
+                raise ValueError("Identity already has a key.")
             return dict(items=people if op == "O02" else grants, next=None) if op in ("O02", "O06") else dict(id="actor-1")
-        tool["invite"].__globals__.update(call=call, ROOT=self.root, served=lambda wanted=None: "")
+        tool["invite"].__globals__.update(call=call, ROOT=self.root, served=lambda wanted=None: calls.append("site"), prepared=lambda: None)
+        refused = False
         first = tool["invite"]("known", "https://wiki.example.test")
-        self.assertEqual(calls, ["O02", "O06", "O07", "O03"])
-        calls.clear()
-        self.assertEqual((tool["invite"]("known", "https://wiki.example.test"), calls), (first, []))
-        grants[0]["expires"] = soon + 90 * 86400
-        self.assertNotEqual(tool["invite"]("other", "https://wiki.example.test"), first)
-        self.assertEqual(calls, ["O02", "O03", "O07"])
-        self.assertEqual(len(list(share.glob("*.html"))), 2)
-        calls.clear()
-        with self.assertRaisesRegex(SystemExit, "belongs to a program"):
-            tool["invite"]("robot", "https://wiki.example.test")
-        self.assertEqual(calls, ["O02"])
-        (share / first).unlink()
-        calls.clear()
-        grants[0]["revokedAt"] = soon  # A right that will be taken back soon is given again.
-        tool["invite"]("known", "https://wiki.example.test")
-        self.assertEqual(calls, ["O02", "O06", "O07", "O03"])
+        self.assertEqual(calls, ["O02", "site", "O03", "O06", "O07"])  # A right that will be taken back soon is given again.
+        del grants[0]["revokedAt"]
+        for name, expected in (("known", ["O02", "site", "O03", "O06"]), ("other", ["O02", "site", "O03", "O07"])):
+            calls.clear()
+            self.assertNotEqual(tool["invite"](name, "https://wiki.example.test"), first)
+            self.assertEqual(calls, expected)
+        self.assertEqual(len(list(share.glob("*.html"))), 3)
+        refused = True
+        for name, message, expected in (("robot", "belongs to a program", ["O02"]), ("known", "already has a key", ["O02", "site", "O03"])):
+            calls.clear()
+            with self.assertRaisesRegex(SystemExit, message):
+                tool["invite"](name, "https://wiki.example.test")
+            self.assertEqual(calls, expected)  # Neither receives a right.
         for wrong in ("https://wiki.example.test:8443", "https://wiki.example.test?mode=1", "https://wiki.example.test/x", "http://wiki.example.test"):
             with self.assertRaises(SystemExit):
                 tool["invite"]("known", wrong)
