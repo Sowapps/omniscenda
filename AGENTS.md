@@ -21,7 +21,7 @@ Start with [the project brief](docs/project/README.md). Use the [documentation i
 
 ## Operator presentation
 
-Use these rules together with [operator communication](docs/governance/supervision.md#communication) and the current SoHub guide.
+Use these rules together with [operator communication](docs/governance/supervision.md#communication) and the current SoHub guide for transport. The project rules govern scope and presentation if the transport guide differs.
 
 - Write short French reports. Put the important information first and make it stand out. Say what the operator can use, what remains blocked and any decision only they can make. Leave out internal identifiers, role bookkeeping and mechanics.
 - Send every plan as a SoHub card, a new one each time a plan is requested, shown again or changed, and write it in the reply too. Nothing starts before an explicit GO on the current version. Open with the objective in one bold sentence. Then give one heading per lot with its number, name and estimated time, followed by short points for its observable result including the main refusal or failure case. No table. Follow with guarantees and exclusions, then current progress and target. End with the total estimated time in bold and the exact approval requested. When revising a plan, say what changed.

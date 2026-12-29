@@ -4,6 +4,7 @@ These are questions and responsibilities for a future plan. No entry authorizes 
 
 | State | Outcome | Next evidence or decision |
 |---|---|---|
+| Pending | Prevent stale transfers and uncommissioned automatic resumption | Cover replaced approvals on unchanged revisions and interrupted services without a stop marker. See [preflight](operations.md#read-only-preflight). |
 | Pending | Rejoin an open supervisor window and qualify phone acknowledgement | [Live takeover criteria](../docs/specifications/target/succession.md). Preserve each conversation. |
 | Pending | Reconcile branches, worktrees and interrupted development | Determine uniqueness against both permanent tips, outstanding changes and exchange dependencies. Keep a proposed scope separate from a decision. |
 | Pending | Enforce specification updates on commit and push | Assess existing staged checks and an explicit justified exception under a separate plan. |

@@ -4,8 +4,7 @@ This directory covers implemented interfaces. Start with the [access matrix](acc
 
 | Domain | Implemented reference |
 |---|---|
-| Supervisor recovery | [Tracked entry point](../../../notes/README.md) and [operating rules](../../governance/supervision.md). The common launcher can still refuse an open client. See [remaining qualification](../target/succession.md). |
-| Project supervision and recovery | [Handover index](../../../notes/README.md), [operating procedure](../../../notes/operations.md) and [client bindings, transfer and rollback](../../../scripts/dev/agents/README.md#transfer-the-supervisor) |
+| Project supervision and recovery | [Operating rules](../../governance/supervision.md), [Handover index](../../../notes/README.md), [operating procedure](../../../notes/operations.md) and [client bindings, transfer and rollback](../../../scripts/dev/agents/README.md#transfer-the-supervisor) |
 | Reader, pages, editions, dates, export | [Wiki and reuse](wiki.md) |
 | Requests, sources, reviews, authorized workers | [Acquisition and decisions](acquisition.md) |
 | Operation types, errors, retries and field bindings | [Transport](../../../app/manual/transport.md) |
