@@ -25,7 +25,10 @@ READER = (
     "Use only the supplied numbered passages of the subject. Require explicit evidence for the exact relation, "
     "including any qualification. Never generalize from a subtype, title or mere mention. "
     "If there is a candidate, also verify it is precisely the topic, using its introduction. "
-    "For each proposal give its number, the passage number and a short verbatim quote proving the relation. "
+    "For each proposal give its number, the passage number and a verbatim quote proving the relation in context. "
+    "Mark scope direct only if the connection holds as proposed for the subject itself. An example concerning "
+    "a part or subtype alone is limited. For an existing candidate give a second verbatim excerpt identity "
+    "from its introduction that establishes which subject it treats. Otherwise leave identity empty. "
     "Give a short French reason. Answer open with passage 0 and an empty quote if unsure about the scope, "
     "evidence or identity. No connection is required. " + UNTRUSTED)
 
@@ -79,7 +82,8 @@ def review(record, rows, invoke, usage, seconds):
     if parts and eligible and seconds > 0:
         prompt = dict(task=READER, subject=record["title"], proposals=eligible,
                       passages=[dict(number=i, text=p["text"]) for i, p in parts.items()])
-        opinion = obj(number=INTEGER, verdict=choice("supported", "open"), passage=INTEGER, quote=TEXT, reason=TEXT)
+        opinion = obj(number=INTEGER, verdict=choice("supported", "open"), scope=choice("direct", "limited", "uncertain"),
+                      passage=INTEGER, quote=TEXT, identity=TEXT, reason=TEXT)
         opinions = invoke(canonical(prompt), obj(opinions=many(opinion)), "provider-default", "low", seconds,
                           usage=usage, telemetry={})["opinions"]
     results = []
@@ -92,10 +96,13 @@ def review(record, rows, invoke, usage, seconds):
         opinion, = matches
         result["reason"] = opinion["reason"].strip()
         part, quote = parts.get(opinion["passage"]), opinion["quote"].strip()
-        if (opinion["verdict"] != "supported" or not result["reason"] or not part or len(quote) < 12
+        if (opinion["verdict"] != "supported" or opinion["scope"] != "direct" or not result["reason"] or not part or len(quote) < 12
                 or quote not in part["text"]):
             continue
-        result.update(status="supported", passage=opinion["passage"], quote=quote, refs=part["refs"])
         if "candidate" in row:
-            result.update(target=row["candidate"]["id"], revision=row["candidate"]["revision"])
+            identity = opinion["identity"].strip()
+            if len(identity) < 12 or identity not in row["candidate"]["introduction"]:
+                continue
+            result.update(target=row["candidate"]["id"], revision=row["candidate"]["revision"], identity=identity)
+        result.update(status="supported", passage=opinion["passage"], quote=quote, refs=part["refs"])
     return results

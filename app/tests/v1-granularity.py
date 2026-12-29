@@ -30,8 +30,8 @@ class Granularity(unittest.TestCase):
         work = tempfile.TemporaryDirectory()
         self.addCleanup(work.cleanup)
         self.folder = Path(work.name)
-        self.subject = dict(title="Ascenseur hydraulique", revision=0, cover="Fonctionnement")
-        self.edition = edition("Ascenseur hydraulique", "Dans cet exemple, le vérin de l’ascenseur hydraulique utilise un piston.")
+        self.subject = dict(title="Vérin à piston", revision=0, cover="Fonctionnement")
+        self.edition = edition("Vérin à piston", "Le vérin à piston utilise un piston qui se déplace dans un cylindre.")
         self.other = edition("Piston", "Pièce mobile dans un cylindre.")
         self.known = {}
         self.catalogue = SimpleNamespace(dossiers=lambda: self.known)
@@ -45,7 +45,7 @@ class Granularity(unittest.TestCase):
             usage["total_tokens"] = 17
             return dict(answers=dict.fromkeys(data["guide"], "À vérifier."), topics=list(topics))
 
-        row = writer.outline(self.folder, self.subject, None, plan, 60)
+        row = writer.outline(self.folder, self.subject, None, plan, 60, writer.TOKENS)
         self.assertEqual(row["tokens"], 17)
         return row["plan"]
 
@@ -55,15 +55,17 @@ class Granularity(unittest.TestCase):
         self.assertNotIn("answers", data)
         self.assertNotIn("cover", data)
         usage["total_tokens"] = 23
-        return dict(opinions=[dict(number=1, verdict="supported", passage=1, quote="utilise un piston", reason="Cet exemple l’atteste.")])
+        return dict(opinions=[dict(number=1, verdict="supported", scope="direct", passage=1,
+                                   quote="Le vérin à piston utilise un piston", identity="Pièce mobile dans un cylindre",
+                                   reason="Le composant figure dans la définition.")])
 
-    def read(self, invoke=None):
-        writer.read_outline(self.folder, self.edition, self.catalogue, invoke or self.opinion, 60, self.events.append)
+    def read(self, invoke=None, tokens=writer.TOKENS):
+        writer.read_outline(self.folder, self.edition, self.catalogue, invoke or self.opinion, 60, self.events.append, tokens)
         return json.loads((self.folder / "outline-review.json").read_bytes())
 
     def test_piston_first_or_last_and_repeated_delivery(self):
         self.known["piston"] = dossier(self.other)
-        plan = self.prepare(topic("Piston"), topic(" PISTON "), topic("Ascenseur hydraulique"))
+        plan = self.prepare(topic("Piston"), topic(" PISTON "), topic(self.edition["title"]))
         self.assertEqual(len(plan["topics"]), 1)
         self.assertEqual(self.prepare(), plan)
         prompt, _ = author.assignment(None, self.subject["title"], cover=self.subject["cover"], outline=plan)
@@ -85,6 +87,35 @@ class Granularity(unittest.TestCase):
         again = self.read()
         self.assertEqual(again["findings"][0]["revision"], 2)
         self.assertEqual(again["tokens"], 4 * 23)
+
+    def test_piston_exists_before_lift_but_an_example_is_not_direct_evidence(self):
+        self.known["piston"] = dossier(self.other)
+        self.edition = edition("Ascenseur", "Dans cet exemple, le vérin de l’ascenseur hydraulique utilise un piston.")
+        self.subject["title"] = self.edition["title"]
+        self.prepare(topic("Piston"))
+
+        def limited(*args, **kw):
+            reply = self.opinion(*args, **kw)
+            reply["opinions"][0].update(scope="limited", quote="utilise un piston")
+            return reply
+
+        finding = self.read(limited)["findings"][0]
+        self.assertEqual(finding["status"], "open")
+        self.assertNotIn("target", finding)
+
+    def test_identity_must_have_its_own_excerpt(self):
+        self.other["lead"] = "Pièce d’un instrument à vent."
+        self.known["piston"] = dossier(self.other)
+        self.prepare(topic("Piston"))
+        self.assertNotIn("target", self.read()["findings"][0])
+
+    def test_insufficient_budget_never_dispatches_and_can_resume(self):
+        with self.assertRaisesRegex(Stop, "token limit"):
+            writer.outline(self.folder, self.subject, None, self.fail, 120, 1)
+        self.prepare(topic("Piston"))
+        self.assertEqual(self.read(self.fail, tokens=1)["pending"], "allowance")
+        self.assertNotIn("pending", self.read())
+        self.assertEqual(self.events.count("review"), 1)
 
     def test_conflicting_boundaries_homonyms_and_unknowns_stay_open(self):
         self.known.update(a=dossier(self.other), b=dossier(edition("Piston (instrument)", "Une autre acception.")))
@@ -115,6 +146,8 @@ class Granularity(unittest.TestCase):
         self.assertIn("pending", receipt)
         self.assertEqual(receipt["findings"][0]["status"], "open")
         self.assertIn("scope review pending", self.events[-1])
+        self.assertNotIn("pending", self.read())
+        self.assertEqual(self.read(self.fail)["tokens"], 23)
 
     def test_no_forced_parent_and_no_reuse_for_another_subject(self):
         self.assertEqual(self.prepare()["topics"], [])

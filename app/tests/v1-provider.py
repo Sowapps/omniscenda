@@ -130,6 +130,14 @@ def run_codex(unit="tokens"):
 
 
 class Integration(unittest.TestCase):
+    def test_isolated_structured_turn_on_both_qualified_versions(self):
+        for version in ("0.179.0", "0.180.0"):
+            service = Service()
+            service.version = version
+            with self.subTest(version=version), offline_service(service):
+                _, result = run_codex()
+                self.assertEqual((result["status"], result["actual"], service.turns), ("completed", 12, 1))
+
     def test_readiness_does_not_claim_a_search(self):
         service = Service()
         with offline_service(service):

@@ -8,6 +8,8 @@ Before delivery a fresh reader checks the proposals against the accepted edition
 
 The [isolated tests](../../../app/tests/v1-granularity.py) cover creation order, non-evidence, ambiguous identity, conflicting scope and retry. The [exchange rehearsal](../../../app/tests/v1-exchange-rehearsal.py) exercises transfer to the author and delivery with a relation left open.
 
+The reader distinguishes direct support from an example about one component or subtype. An existing target requires a second exact excerpt from its own introduction. The worker reserves the editorial estimate before dispatch, including room for the first draft at planning time. This is a preflight estimate. The client reports actual usage after the turn. Only a settled review is reused on retry. An explicit retry of the same delivered study can finish a pending reading against the unchanged edition without rewriting it.
+
 ## Live incident delivery
 
 The dedicated investigation CLI records technical exceptions, incomplete reports, incomplete inspections and repeated invalid responses in an owner-only outbox. The two recipients have separate acknowledgments. Unacknowledged items persist through recovery. Delivery requires a supervisor transport and a configured operator channel. A local event alone is not delivery. A write failure during error handling retains the original error with a supervisor fallback notice. The FORGE supervisor checks available resources between authorized calls. This does not install a background service on another host.

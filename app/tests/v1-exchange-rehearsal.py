@@ -89,7 +89,7 @@ class Rehearsal(unittest.TestCase):
                     dict(title="Sujet à part", kind="related", representation="separate-record", rationale="Un autre lieu.")])
             if "proposals" in data:
                 self.assertNotIn("outline", data)
-                return dict(opinions=[dict(number=1, verdict="open", passage=0, quote="", reason="Lien inconnu.")])
+                return dict(opinions=[dict(number=1, verdict="open", scope="uncertain", passage=0, quote="", identity="", reason="Lien inconnu.")])
             if "expected" in data:
                 return dict(subject=title, treats=True)
             if "rows" in data:

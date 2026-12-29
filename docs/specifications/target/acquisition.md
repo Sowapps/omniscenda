@@ -4,6 +4,8 @@
 
 The [current private decision](../current/acquisition.md#granularity-before-automatic-writing) covers title writing and completion. Publication of links and requests for additional subjects retain their own authorization paths.
 
+Check the allowance before each dispatch. A pending reading can resume on a delivery retry. Require direct support at the stated scope and a separate identity excerpt for an existing target. For example, a piston in one cylinder does not establish a component of every lift.
+
 Qualify the isolated example through the application's own adapter with the exact installed Codex 0.180.0 protocol. Keep 0.179.0 compatibility, account, isolation, quota and unknown-version checks.
 
 For a direct title, a completion or a missing point from a question, OS agents apply the [discovery guide](../../../app/manual/discovery.md) before writing. Consider broader subjects, components and other related subjects. Explain what belongs within this subject, what warrants a distinct knowledge and what remains undecided. The required answer and the boundaries of the knowledge are separate decisions. Never require a single parent or infer one from storage, creation order or title alone.
