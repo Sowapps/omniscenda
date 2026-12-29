@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess as sp
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest.mock import patch
@@ -459,6 +460,25 @@ class Titles(unittest.TestCase):
         finally:
             study_run.OURS.clear()
             study_run.end(second, 1)
+
+    def test_another_writing_waits_for_the_quota_that_is_left_now(self):
+        import host_room
+        gate, used, clock, looks = threading.Event(), [95], [time.time()], []
+
+        def probe():
+            looks.append(used[0])
+            return dict(available=True, blockers=[], windows={"10080": dict(used=used[0], exact=used[0], renews=0)})
+        service = self.service(clock=lambda: clock[0], probe=probe, acquire=lambda row: gate.wait(20) and dict(article="a", seconds=1, tokens=1))
+        self.addCleanup(service.close_all)
+        self.addCleanup(gate.set)
+        self.call("K02", FOUNDER, titles=["Un", "Deux", "Trois"])
+        calm = patch.multiple(host_room, memory=lambda: 5000, waiting=lambda: 1.0, processors=lambda: 4.0)
+        with calm, patch.object(host_room.os, "getloadavg", lambda: (0.5, 0, 0)):
+            service.step_writes()
+            for left, expected in ((98, 1), (95.9, 2), (97, 2)):
+                used[0], clock[0] = left, clock[0] + 61
+                service.step_writes()
+                self.assertEqual((len(service.working), looks[-1]), (expected, left))
 
     def test_two_writings_that_close_together_keep_their_own_delay(self):
         import study_run

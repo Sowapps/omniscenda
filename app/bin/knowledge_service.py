@@ -392,9 +392,17 @@ class Service:
         self.pulse()
         now = self.clock()
         reason = ("the knowledges are put in order" if self.tidying() else "the last one has just begun" if self.working and now - self.launched < SETTLE else
-                  "someone works here" if self.working and activity.busy(self.home, now) else self.room(len(self.working), self.model.get("windows")))
+                  "someone works here" if self.working and activity.busy(self.home, now) else self.room(len(self.working), {}))
         if reason:
             return False
+        if self.working:
+            # Another title depends on what is left of the quota now, not at the last look. The look starts no turn, and only a waiting title asks for it.
+            if self.next() is None:
+                return False
+            if now - self.probed >= SETTLE:
+                self.model, self.probed = self.probe(), now
+            if self.room(len(self.working), self.model.get("windows")):
+                return False
         row = self.take()
         if isinstance(row, bool):
             return row

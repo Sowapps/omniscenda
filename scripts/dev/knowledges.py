@@ -131,7 +131,8 @@ def pace(said=None):
 
 def quota(said=None):
     import host_room
-    prepared()
+    if said is not None and not HOME.exists():
+        sys.exit("OS was never started here, so it has no setting. Nothing was changed.")
     if said is not None:
         try:
             value = float(said.replace(",", ".").rstrip("% "))

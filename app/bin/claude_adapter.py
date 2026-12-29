@@ -213,8 +213,8 @@ def _capacity(server, *, observation=False):
                 raise _Unavailable("invalid_quota_measurement") from None
             if type(used) not in (int, float) or not math.isfinite(used) or not 0 <= used <= 100:
                 raise _Unavailable("invalid_quota_measurement")
-            if renews > time.time() and math.ceil(used) >= windows.get(str(minutes), {"used": -1})["used"]:
-                windows[str(minutes)] = {"used": math.ceil(used), "renews": renews}
+            if renews > time.time() and used >= windows.get(str(minutes), {"exact": -1})["exact"]:
+                windows[str(minutes)] = {"used": math.ceil(used), "exact": used, "renews": renews}
     if not windows:
         raise _Unavailable("quota_measurement_unavailable")
     if not observation:

@@ -65,7 +65,7 @@ def refusal(running, windows=None, kept=KEPT):
         return f"{free} MiB free"
     if disk is not None and disk > WAITS:
         return f"disk busy {disk:.0f} % of the time"
-    used = max((row["used"] for row in (windows or {}).values()), default=0)
+    used = max((row.get("exact", row["used"]) for row in (windows or {}).values()), default=0)
     if 100 - used < kept:
         return f"quota used at {used} %"
     return None
