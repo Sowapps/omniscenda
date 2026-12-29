@@ -34,7 +34,27 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "35e559e3e22c220ee8bcf63c7ffe3b5a67f7f1c900321879dd90b40a1cf3af4c": [
+      [
+        527,
+        535,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "58890268257e08caa8a30cd2e0d966bf53e944f1929c8297074d75fdbba33ecf": [
+      [
+        206,
+        213,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        625,
+        633,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Insuffisance valvulaire pulmonaire",
     "proper": false,
