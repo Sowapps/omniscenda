@@ -43,6 +43,8 @@ def model(topic=1, health="no", forms=(), same=(), treats=True, tokens=0, asked=
         data = json.loads(prompt)
         if asked is not None:
             asked.append(data)
+        if "guide" in data:
+            return dict(answers=dict.fromkeys(data["guide"], "À examiner."), topics=[])
         if "expected" in data:
             return dict(subject="Un autre sujet.", treats=treats)
         if "meaning" in data and "rows" in data:
@@ -785,6 +787,32 @@ class Titles(unittest.TestCase):
                 self.acquire("Sujet hors programme", invoke, trade)
             identity = self.acquire("Sujet hors programme", invoke, trade)[2]
         self.assertEqual(trade.waiting().keys(), {identity})
+
+    def test_explicit_retry_finishes_only_the_pending_scope_reading(self):
+        trade, calls, usual = self.trade(), [], model("Optique", tokens=50)
+
+        def responder(prompt, schema, *args, **kw):
+            data = json.loads(prompt)
+            if "guide" in data:
+                return dict(answers=dict.fromkeys(data["guide"], "À examiner."), topics=[
+                    dict(title="Autre thème", kind="related", representation="separate-record",
+                         rationale="Un sujet distinct.")])
+            if "proposals" in data:
+                calls.append("reading")
+                kw["usage"]["total_tokens"] = 20
+                if len(calls) == 1:
+                    raise RuntimeError("interruption")
+                return dict(opinions=[])
+            return usual(prompt, schema, *args, **kw)
+
+        title = "Sujet à compléter ensuite"
+        first, _, key = self.acquire(title, responder, trade)
+        with patch.object(title_acquisition, "finish", side_effect=AssertionError):
+            second = self.acquire(title, responder, trade)[0]
+            third = self.acquire(title, self.fail, trade)[0]
+        self.assertEqual(calls, ["reading", "reading"])
+        self.assertEqual((first["tokens"], second["tokens"], third["tokens"]), (1304, 1324, 1324))
+        self.assertEqual(list(trade.waiting()), [key])
 
     def test_a_killed_program_is_no_answer_about_the_text(self):
         trade, invoke, real = self.trade(), model(), sp.run

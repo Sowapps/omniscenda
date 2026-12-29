@@ -52,6 +52,7 @@ class Completion(unittest.TestCase):
             def edit(self, minutes, tokens):
                 outer.edits += 1
                 outer.article = self.article
+                outer.assertIn("classification", self.article["outline"]["answers"])
                 outer.assertEqual((minutes, tokens), (writer.MINUTES, writer.TOKENS))
                 pinned = Path(os.environ["OS_KNOWLEDGE_HOME"])
                 original = exchange.Exchange(folder=pinned, release=outer.release).current()
@@ -99,19 +100,39 @@ class Completion(unittest.TestCase):
         usage["total_tokens"] = 10
         return b'{"texts":{}}\n'
 
-    def acquire(self, *, invoke=None, layout=None):
+    def acquire(self, *, invoke=None, layout=None, request="title-test", topics=()):
         def accepted(home, key, number):
             self.assertEqual((home, key, number), (self.home, KEY, 3))
             self.assertIn("catalogue", os.environ["OS_KNOWLEDGE_HOME"])
             return self.result
 
         def answered(prompt, schema, *rest, **options):
+            if "topics" in schema["properties"]:
+                data = json.loads(prompt)
+                self.assertIn("existing", data["subject"])
+                return dict(answers=dict.fromkeys(data["guide"], "À examiner."), topics=list(topics))
             # The mark of a text outside medicine is judged again before its completion. Here the agent keeps it.
             return dict(health="yes", reason="Le sujet reste suivi.") if "health" in schema["properties"] else (invoke or self.invoke)(prompt, schema, *rest, **options)
 
         with patch.object(writer, "accepted", accepted), patch.object(writer, "laid_out", layout or self.layout):
-            return writer.acquire(TITLE, self.trade, self.root, complete=True, request="title-test", target=KEY,
+            return writer.acquire(TITLE, self.trade, self.root, complete=True, request=request, target=KEY,
                                   run=self.draft, invoke=answered, say=lambda text: None)
+
+    def test_direct_completion_with_pending_reading_resumes_the_same_edition(self):
+        self.install()
+        calls = []
+
+        def reader(prompt, schema, *args, **kw):
+            self.assertIn("opinions", schema["properties"])
+            calls.append("reading")
+            if len(calls) == 1:
+                raise RuntimeError("interruption")
+            return dict(opinions=[])
+
+        topic = dict(title="Une variante", kind="related", representation="within-subject", rationale="Un exemple.")
+        first = self.acquire(request=None, invoke=reader, topics=[topic])
+        second = self.acquire(request=None, invoke=reader, topics=[topic])
+        self.assertEqual((self.edits, first["revision"], second["revision"], len(calls)), (1, 3, 3, 2))
 
     def test_completion_clears_the_mark_and_rebinds_the_same_image_after_acceptance(self):
         basis = self.install(image=True)
@@ -126,6 +147,7 @@ class Completion(unittest.TestCase):
         self.assertEqual(json.loads((self.trade.current() / "to-complete.json").read_bytes()), {})
         self.assertEqual(self.trade.waiting().keys(), {KEY})
         self.assertEqual(self.article, dict(id=KEY, revision=2, title=TITLE, group=GROUP, clinical=True, reason="short",
+                                           outline=dict(answers=dict.fromkeys(writer.scope.COMMON, "À examiner."), topics=[]),
                                            recover=[dict(statement="Une première mesure compte 789 éléments.", revision=1,
                                                          addresses=["https://example.invalid/register"])]))
         self.assertEqual((done["article"], done["revision"], done["tokens"]), (KEY, 3, 165))

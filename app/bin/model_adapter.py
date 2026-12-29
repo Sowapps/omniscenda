@@ -31,7 +31,7 @@ _MAX_SEARCH_ITEMS = 8
 _MAX_SEARCH_VALUES = 8
 _MAX_QUERY_BYTES = 512
 _MAX_URL_BYTES = 2048
-_VERSION = "0.179.0"
+_VERSIONS = ("0.179.0", "0.180.0")
 _PRLIMIT = Path("/usr/bin/prlimit")
 _SHUTDOWN_SECONDS = 8
 _RATE_LIMITS_METHOD = "account/rateLimits/read"
@@ -359,7 +359,7 @@ def _initialize(server):
     if type(agent) is not str:
         raise _Unavailable("codex_protocol_version_unverified")
     match = re.match(r"os_model_adapter/([0-9]+\.[0-9]+\.[0-9]+)(?: |$)", agent)
-    if not match or match[1] != _VERSION:
+    if not match or match[1] not in _VERSIONS:
         raise _Unavailable("codex_protocol_version_unverified")
     if result.get("codexHome") != server.client_home or result.get("platformOs") != "linux":
         raise _Unavailable("codex_isolated_home_unverified")
@@ -592,8 +592,21 @@ class _Turn:
             type(turn_id) is not str or not turn_id
             or self.observed_id not in (None, turn_id) or self.turn_id not in (None, turn_id)
         ):
+            self.observed_id = None  # A conflicting start reply invalidates early usage attribution.
             raise _Unavailable("codex_turn_mismatch")
         self.observed_id = turn_id
+
+    def _turn_snapshot(self, envelope):
+        """Check conflicting identity before the item list, without charging an invalid first snapshot."""
+        turn = envelope.get("turn")
+        if type(turn) is not dict:
+            raise _Unavailable("codex_protocol_invalid")
+        if self.observed_id is not None:
+            self._observe_id(turn.get("id"))
+        if type(turn.get("items")) is not list:
+            raise _Unavailable("codex_protocol_invalid")
+        self._observe_id(turn.get("id"))
+        return turn
 
     def _token_usage(self, usage):
         if type(usage) is not dict:
@@ -635,10 +648,7 @@ class _Turn:
             self._observe_id(params.get("turnId"))
             self._item(params.get("item"), method == "item/completed")
             return
-        turn = params.get("turn")
-        if type(turn) is not dict or type(turn.get("items")) is not list:
-            raise _Unavailable("codex_protocol_invalid")
-        self._observe_id(turn.get("id"))
+        turn = self._turn_snapshot(params)
         for item in turn["items"]:
             self._item(item, False, snapshot=method == "turn/completed")
         if method == "turn/completed":
@@ -670,10 +680,7 @@ class _Turn:
             "threadId": self.thread_id, "input": [{"type": "text", "text": prompt, "text_elements": []}],
             **options, "effort": effort, "environments": [], "serviceTierForTurn": "default",
         }, self.notification)
-        turn = result.get("turn")
-        if type(turn) is not dict or type(turn.get("items")) is not list:
-            raise _Unavailable("codex_protocol_invalid")
-        self._observe_id(turn.get("id"))
+        turn = self._turn_snapshot(result)
         self.turn_id = turn["id"]
         if turn.get("status") not in ("inProgress", "completed") or turn.get("error") is not None:
             raise _Unavailable("codex_turn_rejected")
@@ -962,8 +969,9 @@ def _codex_turn(prompt, schema_bytes, model, effort, timeout, *, usage, telemetr
                 searches.extend(turn.searches.values())
                 if usage is not None:
                     usage.update(turn.usage, requests=1)
-        if not web and usage is not None:
-            usage.update(turn.usage, requests=1)
+            # A matching notification can precede the reply to turn/start, even if the reply is lost.
+            if not web and usage is not None and turn.observed_id is not None:
+                usage.update(turn.usage, requests=1)
         server.request("thread/unsubscribe", {"threadId": thread_id})
     if web and not any(event["status"] == "completed" and event["action"] == "search"
                        for event in turn.searches.values()):
