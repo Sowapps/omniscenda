@@ -1,0 +1,27 @@
+{
+  "texts": {},
+  "refused": {
+    "350a9824a2111f3cfa0ed6029ae8660d2f97732e56593a969a3e5e1a2e110f48": [
+      [
+        230,
+        241,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "44eeeb03f5a95c7b920a50f3c2384cb0be5ab3b3a2168d3519b059a164084b34": [
+      [
+        102,
+        111,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Acier",
+    "proper": false,
+    "forms": [
+      "Acier",
+      "aciers"
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-69dc4485fa131555c373ea8f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'acier est un alliage métallique à base de fer et d'une faible proportion de carbone. Celle-ci est habituellement inférieure à 1,7 %, mais certains éléments ajoutés peuvent repousser la limite jusqu'à 2 %. Ses propriétés, comme la dureté, la résistance ou la malléabilité, varient beaucoup selon sa composition et les traitements qu'il subit. Le mot désigne donc une famille de matériaux plutôt qu'un métal unique : aciers de construction, aciers à outils ou aciers inoxydables, par exemple. Connu dès l'âge du fer, l'acier est devenu un produit de grande industrie dans la seconde moitié du XIXe siècle. Selon l'association professionnelle Worldsteel, la production mondiale d'acier brut a atteint environ 1,85 milliard de tonnes en 2025.",
+  "leadRefs": [
+    "source-bfbbb5bda4b294f244421edb",
+    "source-9c7fde2cb933ef4643f478c9",
+    "source-2888e7e3ca3785b3e7a02048",
+    "source-bbf9d26438612f59422d6521"
+  ],
+  "policy": {
+    "attribution": "Acier",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le rôle du carbone et la structure interne",
+      "refs": [
+        "source-9c7fde2cb933ef4643f478c9",
+        "source-5bcca693e445880374aba908"
+      ],
+      "text": "À l'échelle microscopique, un acier est formé de plusieurs constituants dont la proportion dépend d'abord du carbone. Dans un acier peu carboné, à 0,10 % environ, domine la ferrite : du fer qui ne contient en solution qu'une quantité très limitée de carbone. Elle est malléable et peu dure. Quand la teneur en carbone augmente, il apparaît de la perlite, association de ferrite et d'un carbure de fer très dur, la cémentite.\n\nCes constituants naissent de l'austénite, une autre forme cristalline du fer contenant du carbone dissous. Dans les aciers ordinaires, l'austénite existe à chaud et ne se conserve pas à température ambiante. Lorsqu'elle se transforme en perlite, la ferrite et la cémentite croissent ensemble, sur un même front.\n\nLes métallurgistes s'appuient sur le diagramme fer-carbone, une carte des constituants attendus selon la température et la teneur en carbone. Ce diagramme décrit des états d'équilibre. Il ne suffit pas à prévoir ce que donne un refroidissement brutal, qui peut produire des constituants hors équilibre."
+    },
+    {
+      "heading": "Durcir l'acier par la chaleur",
+      "refs": [
+        "source-9c7fde2cb933ef4643f478c9",
+        "source-5bcca693e445880374aba908"
+      ],
+      "text": "À composition égale, un acier peut changer fortement de comportement selon la façon dont il est chauffé puis refroidi. La trempe consiste à le refroidir rapidement depuis une température élevée. L'austénite peut alors se transformer en martensite, un constituant très dur. Cette transformation commence au-dessous d'une température propre à chaque acier et se fait sans diffusion : les atomes se déplacent de façon coordonnée au lieu de migrer un à un. Le gain de dureté a une contrepartie, car l'acier trempé se déforme peu et devient fragile.\n\nUn second chauffage, le revenu, décompose la martensite en un mélange très fin de ferrite et de cémentite. La trempe est donc souvent une étape, et non l'état final recherché.\n\nUne trempe atténuée, ou interrompue par un maintien à température constante, donne d'autres constituants, dont la bainite. Celle-ci se forme par un mécanisme proche de celui de la martensite, mais le carbone s'y redistribue peu après la transformation. Le recuit est un autre traitement thermique : la ferrite et la perlite décrivent la constitution des aciers à l'état recuit."
+    },
+    {
+      "heading": "Les grandes familles d'aciers",
+      "refs": [
+        "source-9c7fde2cb933ef4643f478c9",
+        "source-78d03af4675065334a09ee52"
+      ],
+      "text": "L'encyclopédie Larousse distingue les aciers ordinaires, non alliés, dont la teneur en carbone est inférieure à 1 %, et les aciers alliés, auxquels on ajoute volontairement d'autres éléments. Parmi ces derniers, elle appelle faiblement alliés ceux où aucun ajout n'atteint 5 %, et fortement alliés ceux où un élément dépasse ce seuil.\n\nChaque élément a ses effets. À faible teneur, le nickel et le chrome améliorent la résistance mécanique et la trempabilité, c'est-à-dire l'aptitude à durcir par trempe. Le silicium augmente l'élasticité, utile aux ressorts, et réduit les pertes magnétiques dans les tôles de transformateurs. À 13 %, le manganèse donne une remarquable tenue aux chocs et à l'usure. Le tungstène forme des carbures durs qui résistent à l'usure.\n\nLes aciers inoxydables doivent d'abord leur grande résistance à la corrosion au chrome, présent à raison d'au moins 10 % environ. On les classe selon leur structure. Les nuances martensitiques contiennent, selon Larousse, 12 à 16 % de chrome et 0,4 % de carbone. Les ferritiques ont 16 à 30 % de chrome et moins de 0,3 % de carbone. Les austénitiques associent typiquement 18 % de chrome et 8 % de nickel, avec très peu de carbone."
+    },
+    {
+      "heading": "Des premiers forgerons à la fonte affinée",
+      "refs": [
+        "source-505f5a14db8f552a3a3dd676",
+        "source-07d62dd8bfd944b68fcc5fe9",
+        "source-2888e7e3ca3785b3e7a02048",
+        "source-9c7fde2cb933ef4643f478c9"
+      ],
+      "text": "À l'âge du fer et longtemps après, le minerai est transformé en métal dans des bas fourneaux, de petits fours alimentés au charbon de bois. Le métal s'y forme sans passer par l'état liquide. On en retire une masse hétérogène, encore mêlée de scories, c'est-à-dire de résidus non métalliques. Il faut la réchauffer et la marteler pour l'en débarrasser et obtenir une loupe de fer utilisable. Celle-ci contient parfois un peu de carbone, et certains métaux ainsi produits sont déjà de l'acier.\n\nUn ciseau de Rocha do Vigio, dans la péninsule Ibérique, en donne un exemple daté du IXe siècle avant notre ère. Son métal contient environ 0,5 % de carbone, une mesure que ses auteurs jugent délicate dans un métal durci. Selon l'étude de Bastian Asmus et de ses collègues publiée en 2026, le tranchant présente une perlite très fine, accompagnée par endroits de bainite, et pas de martensite. Ils en déduisent un refroidissement accéléré, sans véritable trempe au sens moderne. Ils y voient la transmission de savoir-faire de l'âge du bronze plutôt qu'une rupture technique. Cette conclusion porte sur un seul objet et ne décrit pas toute la métallurgie de l'époque.\n\nUne autre voie passe par la fonte, un alliage de fer plus riche en carbone que l'acier, produit à l'état liquide au haut fourneau. Pour en tirer du fer ou de l'acier, il faut l'affiner, c'est-à-dire en retirer une partie du carbone. En Europe, l'encyclopédie Larousse situe les premiers hauts fourneaux au XIIIe siècle, dans le pays de Siegen. Leur berceau n'est pas fixé pour autant : la Grande Encyclopédie du même éditeur les fait apparaître dans la région de Liège."
+    },
+    {
+      "heading": "L'essor industriel",
+      "refs": [
+        "source-9c7fde2cb933ef4643f478c9",
+        "source-07d62dd8bfd944b68fcc5fe9",
+        "source-78d03af4675065334a09ee52"
+      ],
+      "text": "À la fin du XVIIIe siècle, les métallurgistes anglais produisent à grande échelle de l'acier fondu au creuset, destiné aux outils. Trois procédés changent ensuite l'ampleur de la production.\n\nLe premier, que Larousse date de 1855, est celui de l'Anglais Henry Bessemer : la fonte est transformée en acier dans un convertisseur, où de l'air est soufflé à travers le métal liquide. Le revêtement intérieur de cet appareil, de nature acide, ne convient pas aux fontes phosphoreuses du bassin lorrain. Le deuxième est le procédé Martin, que Larousse date de 1865. Le métal y est affiné dans un four à réverbère, c'est-à-dire un four à flamme où il ne touche pas le combustible. Le système de récupération de chaleur des frères Siemens améliore ce procédé. Le troisième, celui de Thomas et Gilchrist, permet d'exploiter des minerais riches en phosphore grâce à un revêtement basique, fait de dolomie et de magnésie. Larousse le date de 1878, mais la Grande Encyclopédie du même éditeur situe ce changement de revêtement en 1876.\n\nÀ la fin du XIXe siècle et au début du XXe, l'étude scientifique de la structure des métaux, la métallographie, se développe à son tour, notamment en France, en Angleterre et en Allemagne.\n\nL'acier inoxydable apparaît peu après. On en attribue généralement l'invention à Harry Brearley, né à Sheffield. En 1912, en cherchant à limiter l'érosion des canons d'armes, il étudie des aciers à environ 12 % de chrome et remarque leur résistance aux attaques chimiques. Selon Grace's Guide, une base d'histoire industrielle britannique, une coulée d'août 1913 aurait donné le premier véritable acier inoxydable. Cette priorité doit être nuancée : l'entreprise Krupp avait déposé un brevet pour son propre alliage quelques mois avant la découverte de Brearley."
+    },
+    {
+      "heading": "Production actuelle et recyclage",
+      "refs": [
+        "source-9c7fde2cb933ef4643f478c9",
+        "source-bbf9d26438612f59422d6521"
+      ],
+      "text": "L'acier est surtout obtenu en affinant de la fonte. Il peut aussi provenir de ferrailles refondues ou, en quantité plus limitée, d'un minerai réduit directement, sans passer par la fonte. La filière de la fonte consomme principalement du minerai de fer et du coke ou du charbon.\n\nSelon les statistiques de Worldsteel rapportées en 2026 par la revue professionnelle EUWID, la production mondiale a reculé d'environ 38 millions de tonnes en 2025, pour s'établir à 1,85 milliard de tonnes. Les convertisseurs à oxygène, héritiers des anciens convertisseurs à air, en ont fourni 69,4 %. Les fours à arc électrique en ont assuré 30,3 %, soit 1,2 point de plus qu'en 2024. Les autres procédés comptaient pour 0,3 %, dont le procédé Siemens-Martin, encore employé de façon limitée en Russie et en Ukraine. Ces pourcentages classent l'acier selon le four employé et n'indiquent pas la part de métal recyclé.\n\nLe Bureau international du recyclage, qui représente les entreprises du secteur, estime la consommation mondiale de ferrailles d'acier à environ 630 millions de tonnes par an. Selon son conseiller statistique, leur emploi à la place de matières premières neuves a évité près de 950 millions de tonnes d'émissions de dioxyde de carbone. Cette estimation, présentée en juin 2026, émane d'une organisation intéressée au développement du recyclage. Elle ne dit pas combien de dioxyde de carbone la sidérurgie rejette au total."
+    },
+    {
+      "heading": "Mise en forme et usages",
+      "refs": [
+        "source-9c7fde2cb933ef4643f478c9",
+        "source-78d03af4675065334a09ee52"
+      ],
+      "text": "L'acier peut être moulé en fonderie ou mis en forme mécaniquement. Le laminage l'écrase entre des cylindres, le forgeage le façonne par chocs ou par pression, le tréfilage l'étire en fil et l'emboutissage donne du relief à une tôle.\n\nLa construction illustre bien son adoption. Après 1889, il remplace peu à peu le fer, d'abord dans l'ossature des gratte-ciel et pour armer le béton. À Paris, l'ingénieur Louis Jean Résal l'emploie laminé au pont Mirabeau et moulé au pont Alexandre-III. L'assemblage par soudage, que Larousse date de 1928, permet ensuite de gagner du poids et de la main-d'œuvre.\n\nLes autres usages suivent les propriétés de chaque famille : outils, ressorts, roulements, tôles de transformateurs ou aimants permanents. Les aciers réfractaires servent là où il faut résister à la fois à l'oxydation, à la corrosion et au fluage, une déformation lente sous charge à haute température. L'acier inoxydable s'est d'abord fait connaître, à partir de 1914, par les couteaux de table, au point qu'on l'a pris pour un simple acier de coutellerie.\n\nLa protection contre la corrosion ne passe pas seulement par les alliages. L'acier peut aussi être recouvert de zinc."
+    }
+  ],
+  "slug": "article-69dc4485fa131555c373ea8f",
+  "sources": [
+    {
+      "edition": "web-48d6168169202920 · 2026-12-29 · 4a4d2b55659ad86bb82381ec2f1054380c3ae2295e7a91259001c2afeca7dd9b",
+      "id": "source-bfbbb5bda4b294f244421edb",
+      "locator": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8363169/acier",
+      "policy": {
+        "attribution": "acier | GDT · web-48d6168169202920 · 2026-12-29 · 4a4d2b55659ad86bb82381ec2f1054380c3ae2295e7a91259001c2afeca7dd9b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "acier | GDT · web-48d6168169202920 · 2026-12-29 · 4a4d2b55659ad86bb82381ec2f1054380c3ae2295e7a91259001c2afeca7dd9b",
+      "url": ""
+    },
+    {
+      "edition": "web-965c0cf27403bdd8 · 2026-12-29 · 6bb9c45a13b02b9a255069661e3ec575d6c9abf6549277e252d50c78ebc44af2",
+      "id": "source-9c7fde2cb933ef4643f478c9",
+      "locator": "https://www.larousse.fr/encyclopedie/divers/acier/18422",
+      "policy": {
+        "attribution": "acier bas latin aciarium du latin classique acies pointe - LAROUSSE · web-965c0cf27403bdd8 · 2026-12-29 · 6bb9c45a13b02b9a255069661e3ec575d6c9abf6549277e252d50c78ebc44af2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "acier bas latin aciarium du latin classique acies pointe - LAROUSSE · web-965c0cf27403bdd8 · 2026-12-29 · 6bb9c45a13b02b9a255069661e3ec575d6c9abf6549277e252d50c78ebc44af2",
+      "url": ""
+    },
+    {
+      "edition": "web-e158f477ca593f0a · 2026-12-29 · 1f613ebaa97cf81d525fc6285dc81a9d44ffddbb4980640328d4129549c7d4a3",
+      "id": "source-2888e7e3ca3785b3e7a02048",
+      "locator": "https://en.archaeometallurgie.de/early-iron-age-bloomery-steel-ibieria/",
+      "policy": {
+        "attribution": "Bloomery Steel of the Early Iron Age from Iberia. New Article - archaeometallurgy | archaeometallurgy · web-e158f477ca593f0a · 2026-12-29 · 1f613ebaa97cf81d525fc6285dc81a9d44ffddbb4980640328d4129549c7d4a3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bloomery Steel of the Early Iron Age from Iberia. New Article - archaeometallurgy | archaeometallurgy · web-e158f477ca593f0a · 2026-12-29 · 1f613ebaa97cf81d525fc6285dc81a9d44ffddbb4980640328d4129549c7d4a3",
+      "url": ""
+    },
+    {
+      "edition": "web-791c7aac57792e00 · 2026-12-29 · 3fd1d8737f56abfcfeebb144a77e290391732f861a6b4af7e313bc579414b2bc",
+      "id": "source-bbf9d26438612f59422d6521",
+      "locator": "https://www.euwid-recycling.com/news/markets/scrap-use-in-global-steel-production-rises-in-2025-190626/",
+      "policy": {
+        "attribution": "Scrap use in global steel production rises in 2025 - EUWID Recycling and Waste Management · web-791c7aac57792e00 · 2026-12-29 · 3fd1d8737f56abfcfeebb144a77e290391732f861a6b4af7e313bc579414b2bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Scrap use in global steel production rises in 2025 - EUWID Recycling and Waste Management · web-791c7aac57792e00 · 2026-12-29 · 3fd1d8737f56abfcfeebb144a77e290391732f861a6b4af7e313bc579414b2bc",
+      "url": ""
+    },
+    {
+      "edition": "web-c8a35c794c3c8cfa · 2026-12-29 · 736700a62771455d3e5f0df09a14e640471079820f5f2a649721ad44040f8381",
+      "id": "source-5bcca693e445880374aba908",
+      "locator": "https://www.phase-trans.msm.cam.ac.uk/2026/SG-microstructure.html",
+      "policy": {
+        "attribution": "Interpretation of the Microstructure of Steels · web-c8a35c794c3c8cfa · 2026-12-29 · 736700a62771455d3e5f0df09a14e640471079820f5f2a649721ad44040f8381",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Interpretation of the Microstructure of Steels · web-c8a35c794c3c8cfa · 2026-12-29 · 736700a62771455d3e5f0df09a14e640471079820f5f2a649721ad44040f8381",
+      "url": ""
+    },
+    {
+      "edition": "web-debd3fd45f811476 · 2026-12-29 · 2f15dccddda3c885aef22d311d7e160b7eb6ceadb2352ad42782446226b11c82",
+      "id": "source-78d03af4675065334a09ee52",
+      "locator": "https://www.gracesguide.co.uk/Harry_Brearley",
+      "policy": {
+        "attribution": "Harry Brearley - Graces Guide · web-debd3fd45f811476 · 2026-12-29 · 2f15dccddda3c885aef22d311d7e160b7eb6ceadb2352ad42782446226b11c82",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Harry Brearley - Graces Guide · web-debd3fd45f811476 · 2026-12-29 · 2f15dccddda3c885aef22d311d7e160b7eb6ceadb2352ad42782446226b11c82",
+      "url": ""
+    },
+    {
+      "edition": "web-860462bcdf45e699 · 2026-12-29 · 2d8b74dd7330886d8bd9f5c2cd0da5d7c7468326e60903b75418ef77ce431134",
+      "id": "source-505f5a14db8f552a3a3dd676",
+      "locator": "https://journals.openedition.org/rae/13899",
+      "policy": {
+        "attribution": "Métallurgie du fer en Alsace à l’âge du Fer : apports de l’inventaire des restes scorifiés · web-860462bcdf45e699 · 2026-12-29 · 2d8b74dd7330886d8bd9f5c2cd0da5d7c7468326e60903b75418ef77ce431134",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Métallurgie du fer en Alsace à l’âge du Fer : apports de l’inventaire des restes scorifiés · web-860462bcdf45e699 · 2026-12-29 · 2d8b74dd7330886d8bd9f5c2cd0da5d7c7468326e60903b75418ef77ce431134",
+      "url": ""
+    },
+    {
+      "edition": "web-b292138d7dca8fc5 · 2026-12-29 · 4e4187a1090730309cb7eaab881d33ac2d6b5ebac62df52bd535be28bea937fc",
+      "id": "source-07d62dd8bfd944b68fcc5fe9",
+      "locator": "https://www.larousse.fr/archives/grande-encyclopedie/page/12633",
+      "policy": {
+        "attribution": "Archive Larousse : Grande Encyclopédie Larousse - sidérurgie · web-b292138d7dca8fc5 · 2026-12-29 · 4e4187a1090730309cb7eaab881d33ac2d6b5ebac62df52bd535be28bea937fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Archive Larousse : Grande Encyclopédie Larousse - sidérurgie · web-b292138d7dca8fc5 · 2026-12-29 · 4e4187a1090730309cb7eaab881d33ac2d6b5ebac62df52bd535be28bea937fc",
+      "url": ""
+    }
+  ],
+  "title": "Acier",
+  "type": "Article"
+}
