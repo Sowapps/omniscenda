@@ -1,0 +1,46 @@
+{
+  "texts": {
+    "14133fd554f8ff9066066218049ea3483eec8a713eb435f233e5c903b1c49b3a": [
+      [
+        112,
+        120,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "8435cd2963d15e51164398446457c5511e9928e47a322b20db30f6c610076150": [
+      [
+        58,
+        70,
+        "article-c82c1bfcfc57899acf0aa886"
+      ],
+      [
+        601,
+        619,
+        "article-46e93e58c4116f34d793b66e"
+      ],
+      [
+        639,
+        648,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
+  "refused": {
+    "cb361c704c7bdbe3107ee214fc808d2555c300965cdd711bbfe34409b30ec903": [
+      [
+        1120,
+        1137,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Limite mathématique",
+    "proper": false,
+    "forms": [
+      "Limite mathématique",
+      "limites mathématiques",
+      "Limite"
+    ]
+  }
+}

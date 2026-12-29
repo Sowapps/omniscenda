@@ -1,0 +1,200 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-004a2be2d9b5c6a5bc528e4f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En analyse mathématique, la limite est la valeur dont s'approchent les termes d'une suite ou les valeurs d'une fonction lorsque l'indice ou la variable tend vers une valeur donnée, éventuellement l'infini. S'approcher a ici un sens précis : l'écart avec la limite peut être rendu aussi petit qu'on le souhaite, à condition que l'indice ou la variable soit assez proche de sa destination. Une limite n'existe pas toujours. La notion sert notamment à définir la dérivée et l'intégrale. Présente de façon implicite dans le calcul infinitésimal des XVIIe et XVIIIe siècles, elle a reçu au XIXe siècle la formulation rigoureuse encore enseignée dans les manuels.",
+  "leadRefs": [
+    "source-38046386e304a6b5b180c081",
+    "source-268a728d0e21d58e4ae423a0",
+    "source-ccd20cd10970a06302a3e5f4"
+  ],
+  "policy": {
+    "attribution": "Limite mathématique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Définition formelle pour une fonction",
+      "refs": [
+        "source-38046386e304a6b5b180c081",
+        "source-abfc68eff1bfd292ee4c9683",
+        "source-268a728d0e21d58e4ae423a0",
+        "source-f3ae5e5b885a8c01af21fa41"
+      ],
+      "text": "Dire qu'une fonction f a pour limite le nombre L lorsque x tend vers a, c'est répondre à un défi. On fixe d'abord une tolérance, notée ε (epsilon), strictement positive et aussi petite que l'on veut. Il faut alors trouver une distance δ (delta), elle aussi strictement positive, telle que f(x) soit à moins de ε de L pour tout x différent de a, pris dans le domaine de la fonction et situé à moins de δ de a. Si l'on y parvient pour chaque ε, la limite est L.\n\nL'ordre des étapes est essentiel : δ se choisit après ε et en dépend généralement. Prenons la fonction qui double la variable. Pour que le résultat s'écarte de sa limite de moins de ε, il suffit que x soit à moins de ε/2 de a. On peut donc choisir δ = ε/2.\n\nLa valeur de la fonction au point a n'intervient pas. La fonction peut même ne pas y être définie. À l'inverse, rien dans cette définition n'interdit à la fonction de prendre la valeur L : une fonction constante est partout égale à sa limite. L'idée d'une valeur que l'on approcherait « sans jamais l'atteindre », présente dans une définition du Trésor de la langue française, ne correspond donc pas à l'usage mathématique. Un chapitre sur l'histoire des limites publié par les Presses universitaires de Rennes critique d'ailleurs cette restriction."
+    },
+    {
+      "heading": "Le cas des suites",
+      "refs": [
+        "source-268a728d0e21d58e4ae423a0",
+        "source-f3ae5e5b885a8c01af21fa41"
+      ],
+      "text": "Une suite est une liste infinie de nombres rangés par un indice entier n. Elle a pour limite le nombre L si, pour toute tolérance ε strictement positive, tous ses termes sont à moins de ε de L à partir d'un certain rang. On dit alors qu'elle converge. Ce rang joue le rôle de δ : plus la tolérance est petite, plus il peut être nécessaire d'aller loin dans la suite.\n\nLes sommes successives d'une progression géométrique décroissante en donnent un exemple ancien, choisi par d'Alembert dans l'Encyclopédie pour montrer l'utilité de la notion. Chaque terme s'obtient en multipliant le précédent par un même nombre positif plus petit que l'unité. En ajoutant les termes un à un, on forme une suite de sommes qui tend vers une valeur finie.\n\nLes suites permettent aussi de définir la limite d'une fonction. Selon cette définition, généralement attribuée à Eduard Heine, f a pour limite L en a si, pour toute suite de points différents de a qui converge vers a, les valeurs correspondantes de f convergent vers L. Pour les fonctions d'une variable réelle, cette définition équivaut à celle par ε et δ. La preuve de cette équivalence générale demande toutefois une forme faible de l'axiome du choix, un principe de la théorie des ensembles, comme Sierpiński l'a montré en 1916."
+    },
+    {
+      "heading": "Limites à gauche, à droite et infinies",
+      "refs": [
+        "source-38046386e304a6b5b180c081",
+        "source-268a728d0e21d58e4ae423a0"
+      ],
+      "text": "Sur la droite réelle, on peut s'approcher d'un point par deux côtés. La limite à droite ne tient compte que des valeurs de x supérieures à a, la limite à gauche que des valeurs inférieures. Lorsque la fonction est définie des deux côtés, sa limite en a n'existe que si ces deux limites existent et coïncident.\n\nOn dit qu'une fonction tend vers plus l'infini en a si ses valeurs dépassent n'importe quel seuil M fixé d'avance dès que x est assez proche de a. L'infini n'est pas ici un nombre dont on mesurerait la distance : le seuil M remplace la tolérance ε. Pour moins l'infini, on demande de même que les valeurs descendent sous tout seuil. L'inverse de x montre comment ces cas se combinent : près de zéro, il tend vers plus l'infini à droite et vers moins l'infini à gauche. Il n'a donc pas de limite commune aux deux côtés, même si l'on admet ces deux infinis comme limites.\n\nLa variable peut elle aussi tendre vers l'infini. On n'exige plus alors qu'elle soit proche d'un point, mais qu'elle soit assez grande, ou assez loin du côté négatif."
+    },
+    {
+      "heading": "Quand la limite n'existe pas",
+      "refs": [
+        "source-38046386e304a6b5b180c081"
+      ],
+      "text": "Une fonction n'a pas de limite finie en un point si aucun nombre réel L ne convient. En termes formels, pour chaque L candidat, il existe une tolérance ε que l'on ne peut pas respecter : aussi près que l'on soit du point, on trouve encore une valeur de la fonction à une distance de L au moins égale à ε.\n\nUn saut suffit à produire cette situation. Le quotient de |x − 1| par x − 1 vaut toujours plus un à droite de 1 et moins un à gauche. Les deux limites latérales existent, mais elles diffèrent.\n\nLe désordre peut être plus profond. Considérons la fonction égale à 1 pour les nombres rationnels, c'est-à-dire les fractions d'entiers, et à 0 pour les autres nombres réels. Tout intervalle autour de 0, si petit soit-il, contient des nombres des deux sortes. La fonction y prend donc sans cesse les deux valeurs et n'a pas de limite en 0, pas même d'un seul côté."
+    },
+    {
+      "heading": "Unicité et démonstrations",
+      "refs": [
+        "source-f3ae5e5b885a8c01af21fa41",
+        "source-268a728d0e21d58e4ae423a0",
+        "source-38046386e304a6b5b180c081"
+      ],
+      "text": "Une suite ou une fonction à valeurs réelles ne peut pas avoir deux limites différentes au même endroit. La preuve classique procède par l'absurde : on suppose qu'il en existe deux et l'on aboutit à une contradiction, car les valeurs ne peuvent pas être à la fois très proches de deux nombres distincts. L'abbé de La Chapelle, collaborateur de l'Encyclopédie, donnait déjà un raisonnement de ce type au XVIIIe siècle, pour des « grandeurs » et non pour des nombres réels au sens actuel.\n\nLa définition par ε et δ permet aussi de démontrer les lois des limites, c'est-à-dire les règles générales qui servent à calculer des limites sans revenir chaque fois à la définition. L'une de ces démonstrations utilise l'inégalité triangulaire : la valeur absolue d'une somme ne dépasse jamais la somme des valeurs absolues. Cette propriété permet de majorer une erreur totale à partir d'erreurs partielles.\n\nPour établir une limite particulière, le manuel de calcul différentiel d'OpenStax distingue deux voies. La première, géométrique, lit sur un graphique la distance δ qui convient. La seconde, algébrique, la déduit d'inégalités. Selon ce manuel, c'est surtout l'approche algébrique qui sert dans les démonstrations."
+    },
+    {
+      "heading": "Continuité, dérivée et intégrale",
+      "refs": [
+        "source-ccd20cd10970a06302a3e5f4",
+        "source-268a728d0e21d58e4ae423a0"
+      ],
+      "text": "Plusieurs notions centrales de l'analyse s'expriment par une limite. Une fonction est continue en un point de son domaine si une variation assez petite de la variable y entraîne une variation aussi petite que l'on veut du résultat. Lorsque ce point n'est pas isolé, cela revient à dire que la limite de la fonction en ce point existe et vaut la valeur qu'elle y prend.\n\nLa dérivée mesure la variation instantanée. On calcule le quotient de l'accroissement f(x + h) − f(x) par l'écart h, puis on cherche sa limite lorsque h tend vers zéro. Remplacer directement h par zéro n'aurait pas de sens, puisqu'il faudrait diviser par zéro. La limite contourne l'obstacle, car elle ne dépend que des valeurs de h voisines de zéro et différentes de lui.\n\nL'intégrale, qui permet notamment de calculer des aires, se construit selon la même idée. On découpe un intervalle en n petits morceaux de longueur Δx, on additionne les produits f(x) Δx, puis on fait croître n indéfiniment. Pour une fonction continue sur un intervalle fermé et borné, ces sommes ont une limite, qui est l'intégrale."
+    },
+    {
+      "heading": "De Newton à l'Encyclopédie",
+      "refs": [
+        "source-abfc68eff1bfd292ee4c9683",
+        "source-ccd20cd10970a06302a3e5f4",
+        "source-c6f1b970a38af5f06902d79e",
+        "source-268a728d0e21d58e4ae423a0",
+        "source-f3ae5e5b885a8c01af21fa41"
+      ],
+      "text": "L'idée a précédé sa définition moderne. Dans les Principia de 1687, Newton s'intéressait déjà au rapport entre deux quantités qui diminuent ensemble jusqu'à s'annuler. Ce qu'il appelait leur « rapport ultime » n'était pas, précisait-il, un rapport entre des quantités ultimes, qui seraient les dernières avant zéro. C'était une limite, dont le rapport peut s'approcher au point que la différence devienne inférieure à toute quantité donnée. En langage actuel, la dérivée en fournit un exemple : le quotient de l'accroissement d'une fonction par l'écart h a une limite lorsque h tend vers zéro, alors que l'accroissement et l'écart s'annulent tous deux.\n\nBruce Pourciau, auteur d'une étude sur ce sujet, soutient que Newton comprenait les limites plus finement qu'on ne le dit d'ordinaire et qu'il a été le premier à présenter un raisonnement de type ε. La conception reste cependant cinétique : une quantité y varie et se rapproche d'une autre.\n\nAu XVIIIe siècle, l'Encyclopédie consacre un article à la limite. La part de chacun de ses auteurs est discutée. Le chapitre publié par les Presses universitaires de Rennes attribue l'article à d'Alembert et présente la définition de l'abbé de La Chapelle comme un ajout de l'Encyclopédie méthodique, en 1785. Un article d'histoire de l'analyse diffusé sur arXiv, « Ten misconceptions from the history of analysis and their debunking », soutient au contraire que la définition figurait déjà dans l'Encyclopédie et qu'elle est de La Chapelle, dont elle porte la signature.\n\nSelon le chapitre de Rennes, la définition de La Chapelle interdisait à la grandeur de dépasser sa limite et excluait donc les oscillations autour d'elle. La définition moderne les admet, pourvu que leur amplitude devienne aussi petite que l'on veut."
+    },
+    {
+      "heading": "La formulation rigoureuse",
+      "refs": [
+        "source-268a728d0e21d58e4ae423a0",
+        "source-c6f1b970a38af5f06902d79e",
+        "source-ccd20cd10970a06302a3e5f4"
+      ],
+      "text": "En 1817, Bernard Bolzano introduit les bases de la technique des ε et δ pour définir les fonctions continues, mais son travail reste méconnu de son vivant. En 1821, dans son Cours d'analyse, Augustin-Louis Cauchy traite des quantités variables, des limites et des infiniment petits. Il formule sa définition de la limite avec des mots, sans ε ni δ.\n\nLa portée de ce texte divise les spécialistes. L'historienne Judith Grabiner voit chez Cauchy les premières démonstrations par ε et δ, malgré cette définition verbale. L'article « Who gave you the Cauchy–Weierstrass tale? », diffusé sur arXiv, défend une autre lecture : chez Cauchy, la notion première serait celle de quantité variable, dont découleraient à la fois les limites et les infiniment petits. Le rapprocher trop vite des auteurs suivants serait alors un anachronisme.\n\nKarl Weierstrass donne en 1861 la définition de la limite sous la forme habituelle aujourd'hui. Elle ne parle plus de mouvement, mais seulement d'inégalités entre nombres.\n\nLa flèche placée sous le symbole « lim » pour indiquer vers quoi tend la variable date du début du XXe siècle. Son origine exacte est rapportée de deux façons. Un article de Wikipédia en anglais, « Limit of a function », l'attribue à G. H. Hardy, dans son manuel A Course of Pure Mathematics, paru en 1908. Un autre, « Limit (mathematics) », en attribue l'invention à John Gaston Leathem, en 1905, et seulement la diffusion au manuel de Hardy."
+    },
+    {
+      "heading": "Généralisations et autre approche",
+      "refs": [
+        "source-268a728d0e21d58e4ae423a0",
+        "source-abfc68eff1bfd292ee4c9683",
+        "source-ccd20cd10970a06302a3e5f4"
+      ],
+      "text": "La notion dépasse les nombres réels. Dans un espace métrique, où une distance est définie entre les points, on conserve la même définition en remplaçant les écarts entre nombres par cette distance. La topologie va plus loin et remplace les distances par des voisinages, c'est-à-dire des ensembles qui entourent un point. Des outils appelés filtres et suites généralisées y décrivent la convergence.\n\nCette extension a un prix : dans un espace topologique quelconque, une fonction peut avoir plusieurs limites au même point. L'unicité est garantie si l'espace d'arrivée est séparé, ou de Hausdorff, autrement dit si deux points distincts y possèdent toujours des voisinages sans point commun.\n\nUne autre voie part des infiniment petits. Dans les années 1960, Abraham Robinson en a élaboré une théorie rigoureuse. Elle prolonge les nombres réels par des nombres dits hyperréels, dont certains sont infiniment proches d'un réel sans lui être égaux. Une opération appelée partie standard associe à chaque hyperréel fini le nombre réel dont il est infiniment proche, ce qui permet de définir les limites autrement. Cette approche ne supprime donc pas les limites : elle en propose une autre définition."
+    }
+  ],
+  "slug": "article-004a2be2d9b5c6a5bc528e4f",
+  "sources": [
+    {
+      "edition": "web-85c23bb1ad0d8ee4 · 2026-12-29 · d57b1c15091fa26eaaba77cebbb7460c35fd4215747664b5bd010c3a201ffd20",
+      "id": "source-38046386e304a6b5b180c081",
+      "locator": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit",
+      "policy": {
+        "attribution": "2.5 The Precise Definition of a Limit - Calculus Volume 1 | OpenStax · web-85c23bb1ad0d8ee4 · 2026-12-29 · d57b1c15091fa26eaaba77cebbb7460c35fd4215747664b5bd010c3a201ffd20",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2.5 The Precise Definition of a Limit - Calculus Volume 1 | OpenStax · web-85c23bb1ad0d8ee4 · 2026-12-29 · d57b1c15091fa26eaaba77cebbb7460c35fd4215747664b5bd010c3a201ffd20",
+      "url": ""
+    },
+    {
+      "edition": "web-d2640484ed3b4edf · 2026-12-29 · 36a859873bb202c412171af77da4b98859ece2621f86e818e838166db57b59f2",
+      "id": "source-268a728d0e21d58e4ae423a0",
+      "locator": "https://en.wikipedia.org/wiki/Limit_of_a_function",
+      "policy": {
+        "attribution": "Limit of a function - Wikipedia · web-d2640484ed3b4edf · 2026-12-29 · 36a859873bb202c412171af77da4b98859ece2621f86e818e838166db57b59f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Limit of a function - Wikipedia · web-d2640484ed3b4edf · 2026-12-29 · 36a859873bb202c412171af77da4b98859ece2621f86e818e838166db57b59f2",
+      "url": ""
+    },
+    {
+      "edition": "web-00356064c81909db · 2026-12-29 · 2d41bef397c13d4a4f4cc5105830b46f495ad399ab81b4ba800a2d09270a0645",
+      "id": "source-ccd20cd10970a06302a3e5f4",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1108.2885",
+      "policy": {
+        "attribution": "[1108.2885] Who gave you the Cauchy–Weierstrass tale? The dual history of rigorous calculus · web-00356064c81909db · 2026-12-29 · 2d41bef397c13d4a4f4cc5105830b46f495ad399ab81b4ba800a2d09270a0645",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1108.2885] Who gave you the Cauchy–Weierstrass tale? The dual history of rigorous calculus · web-00356064c81909db · 2026-12-29 · 2d41bef397c13d4a4f4cc5105830b46f495ad399ab81b4ba800a2d09270a0645",
+      "url": ""
+    },
+    {
+      "edition": "web-b92dfb7690bd3acb · 2026-12-29 · 9e251a35faff7669733ad0a602d0712130bc132d6f0a2bdace9a08809eba757a",
+      "id": "source-abfc68eff1bfd292ee4c9683",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1202.4153",
+      "policy": {
+        "attribution": "[1202.4153] Ten misconceptions from the history of analysis and their debunking · web-b92dfb7690bd3acb · 2026-12-29 · 9e251a35faff7669733ad0a602d0712130bc132d6f0a2bdace9a08809eba757a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1202.4153] Ten misconceptions from the history of analysis and their debunking · web-b92dfb7690bd3acb · 2026-12-29 · 9e251a35faff7669733ad0a602d0712130bc132d6f0a2bdace9a08809eba757a",
+      "url": ""
+    },
+    {
+      "edition": "web-9ee4e723a861317c · 2026-12-29 · 409bf2749cb65f037c178f04fea43848387506202797b605006ba314dff28d12",
+      "id": "source-f3ae5e5b885a8c01af21fa41",
+      "locator": "https://books.openedition.org/pur/56505?lang=fr",
+      "policy": {
+        "attribution": "La limite - Une déconstruction de l’histoire des limites de François Viète aux ultrafiltres - Presses universitaires de Rennes · web-9ee4e723a861317c · 2026-12-29 · 409bf2749cb65f037c178f04fea43848387506202797b605006ba314dff28d12",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La limite - Une déconstruction de l’histoire des limites de François Viète aux ultrafiltres - Presses universitaires de Rennes · web-9ee4e723a861317c · 2026-12-29 · 409bf2749cb65f037c178f04fea43848387506202797b605006ba314dff28d12",
+      "url": ""
+    },
+    {
+      "edition": "web-a8ae8db9179375c6 · 2026-12-29 · 890ea332d06b7c494a77dcf7f06b4d7aaebf9100211fbdfeb8edcc9505be9c95",
+      "id": "source-c6f1b970a38af5f06902d79e",
+      "locator": "https://en.wikipedia.org/wiki/Limit_(mathematics)",
+      "policy": {
+        "attribution": "Limit (mathematics) - Wikipedia · web-a8ae8db9179375c6 · 2026-12-29 · 890ea332d06b7c494a77dcf7f06b4d7aaebf9100211fbdfeb8edcc9505be9c95",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Limit (mathematics) - Wikipedia · web-a8ae8db9179375c6 · 2026-12-29 · 890ea332d06b7c494a77dcf7f06b4d7aaebf9100211fbdfeb8edcc9505be9c95",
+      "url": ""
+    }
+  ],
+  "title": "Limite mathématique",
+  "type": "Article"
+}
