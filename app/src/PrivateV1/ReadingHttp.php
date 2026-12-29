@@ -82,11 +82,35 @@ final class ReadingHttp
         if ($api) {
             return new JsonResponse($result);
         }
+        if ($kind === 'sources') {
+            foreach ($result['references'] as &$reference) {
+                $key = $reference['id'];
+                if (!isset($library['urls'][$key])) {
+                    continue;
+                }
+                $reference['trail'] = SubjectNavigation::row($key)['trails'][$reference['sourceId']] ?? [];
+                $reference['passages'] = self::passages($library['pages'][$key]['body'] ?? [], $reference['citationId']);
+            }
+            unset($reference);
+        }
         $alternate = ($lang === 'fr' ? '/en/' : '/fr/') . $kind . '/' . $id;
         unset($params['lang']);
         return new Response(WikiHtml::render(null, $library['urls'], $lang, '', [], [
             'contentLanguage'=>$requested,
             'detail'=>$result, 'kind'=>$kind, 'alternate'=>$alternate . ($params ? '?' . http_build_query($params) : ''),
         ]));
+    }
+
+    private static function passages(array $nodes, string $citation, string $section = ''): array
+    {
+        $found = [];
+        foreach ($nodes as $node) {
+            $heading = ($node['heading'] ?? '') ?: $section;
+            if (in_array($citation, $node['refs'] ?? [], true)) {
+                $found[$node['key']] = $heading;
+            }
+            $found += self::passages($node['children'] ?? [], $citation, $heading);
+        }
+        return $found;
     }
 }

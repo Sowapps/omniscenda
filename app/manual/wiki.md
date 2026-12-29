@@ -1,5 +1,7 @@
 # Wiki visitor guide
 
+The catalogue path shows filing. The separate parent line shows broader subjects with evidence. A pending subject opens its incoming references without commissioning a new text. Use **Edition and citations** to check where a document came from and return to the passages using it. A technical deposit and a journal publication have different addresses. See [reviewing references](references.md).
+
 Open `/en/wiki/` for English or `/fr/wiki/` for French. The **OmniScenda**
 wordmark returns to search. Enter a subject or keyword, or submit an empty
 search to return home. **Explore the catalogue** links directly to selected

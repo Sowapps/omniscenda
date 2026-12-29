@@ -30,7 +30,7 @@ final class PageHttp
             || str_starts_with($path, '/api/reader/pages/')
             || preg_match(ReadingHttp::ROUTE, $path)
             || str_starts_with($path, '/media/')
-            || preg_match('~^/(fr|en)/(wiki|help)(/|$)~D', $path)
+            || preg_match('~^/(fr|en)/(wiki|help|sujet)(/|$)~D', $path)
             || ($path === '/api/reader/package' && self::requestsPackage($request));
     }
 
@@ -48,7 +48,7 @@ final class PageHttp
         try {
             $params = $request->query->all();
             $detail = preg_match(ReadingHttp::ROUTE, $path, $route);
-            $webPage = preg_match('~^/(fr|en)/(wiki|help|history|sources|notices)(/|$)~D', $path) === 1;
+            $webPage = preg_match('~^/(fr|en)/(wiki|help|history|sources|notices|sujet)(/|$)~D', $path) === 1;
             if (isset($params['lang'])) {
                 if (!is_string($params['lang']) || !preg_match('/^(fr|en)(-(?:[a-z]{2}|[0-9]{3}))?$/iD', $params['lang'])) {
                     throw new DomainException('Invalid language.', 400);
@@ -176,6 +176,9 @@ final class PageHttp
         $query = trim($params['q'] ?? '');
         $searchParams = $query !== '' ? ['q'=>$query] : [];
         $root = "/$lang/wiki/";
+        if (preg_match('~^/(?:fr|en)/sujet/(subject-[a-f0-9]{24})$~D', $path, $subject)) {
+            return SubjectNavigation::serve($subject[1], $urls, $lang, $requested);
+        }
         if (str_starts_with($path, '/reader')) {
             $url = $root;
             if (isset($params['id']) || isset($params['slug'])) {

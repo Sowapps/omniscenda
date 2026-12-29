@@ -141,7 +141,12 @@ class Granularity(unittest.TestCase):
         plan = self.prepare(topic("Piston"), topic("Cabine"), topic("cabine", choice="within-subject"),
                             topic("Mécanisme", "is_a", "undecided"))
         self.assertEqual(plan["topics"][1]["representation"], "undecided")
-        findings = self.read(self.fail)["findings"]
+        def late(prompt, schema, *args, **kw):
+            self.assertEqual(json.loads(prompt)["proposals"], [])
+            return dict(opinions=[], additions=[dict(title="cylindre", passage=1, kind="related", reason="Complément.")])
+        receipt = self.read(late)
+        self.assertEqual(receipt["additions"][0]["title"], "cylindre")
+        findings = receipt["findings"]
         self.assertEqual(findings[0]["resolution"], "ambiguous")
         self.assertTrue(all(f["status"] == "open" and "target" not in f for f in findings))
 
@@ -170,7 +175,13 @@ class Granularity(unittest.TestCase):
 
     def test_no_forced_parent_and_no_reuse_for_another_subject(self):
         self.assertEqual(self.prepare()["topics"], [])
-        self.assertEqual(self.read(self.fail)["findings"], [])
+        def late(prompt, schema, *args, **kw):
+            return dict(opinions=[], additions=[dict(title=t, passage=1, kind="related", reason="Relié au sujet.")
+                                                for t in ("cylindre", "absent", "cylindre")])
+        receipt = self.read(late)
+        self.assertEqual(receipt["findings"], [])
+        self.assertEqual([r["title"] for r in receipt["additions"]], ["cylindre"])
+        self.assertEqual(self.read(self.fail), receipt)
         self.subject["title"] = "Autre"
         with self.assertRaises(Stop):
             self.prepare()

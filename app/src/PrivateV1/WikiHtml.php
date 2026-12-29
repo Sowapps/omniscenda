@@ -144,7 +144,7 @@ final class WikiHtml
         $prefix = self::idPrefix($page['body'] ?? []);
         $title = $domain === null ? $title : self::domainName($domain, $lang);
         $title = $options['detail']['title'] ?? $title;
-        if (isset($options['detail']) && $options['kind'] !== 'history') {
+        if (isset($options['detail']) && $options['kind'] === 'sources') {
             $title = SourceName::split($title, $options['detail']['url'] ?? '')['name'];
         }
         $mainId = $prefix . 'content';
@@ -189,7 +189,9 @@ final class WikiHtml
                 $html .= self::examples($examples, $wikiHome, $lang, $requested, true);
             }
         } elseif (isset($options['detail'])) {
-            $html .= ReadingHtml::render($options['kind'], $options['detail'], $urls, $requested);
+            $html .= $options['kind'] === 'subject'
+                ? SubjectNavigation::pending($options['detail'], $urls, $lang === 'fr')
+                : ReadingHtml::render($options['kind'], $options['detail'], $urls, $requested);
         } elseif ($page !== null) {
             $html .= self::page($page, $urls, $t, $lang, $prefix, $hasQuery ? $searchUrl : null, $options);
         } elseif ($domain !== null) {
@@ -490,6 +492,9 @@ final class WikiHtml
             ? ($article['languages']['title']['lang'] ?? $article['lang'])
             : $page['lang'];
         $html = '<article><header class="article-header">';
+        $navigation = $chooser ? [] : SubjectNavigation::row($article['id'] ?? '');
+        $urls = SubjectNavigation::urls($navigation, $urls, $lang);
+        $html .= SubjectNavigation::location($navigation, $lang);
         if ($searchUrl !== null) {
             $html .= '<p class="back">' . self::link($t['back'], $searchUrl) . '</p>';
         }
@@ -512,11 +517,12 @@ final class WikiHtml
             $html .= '<h1><span' . self::language($titleLang) . '>' . self::escape($page['title']) . '</span>'
                 . ($chooser ? ' <span class="chooser-heading-note">— ' . $t['group'] . '</span>' : '') . '</h1>';
             $html .= self::languageNote($titleLang, $lang, $t);
-            if (!empty($article['type'])) {
+            if (!empty($article['type']) && (!$navigation || $article['type'] !== 'Article')) {
                 $html .= '<p class="identity-type"' . self::language($article['languages']['type']['lang'] ?? $article['lang'])
                     . '>' . self::escape(self::typeName($article['type'], $lang)) . '</p>';
             }
         }
+        $html .= SubjectNavigation::ancestry($navigation, $urls, $lang);
         if ($parents !== '') {
             $html .= '<nav class="parents" aria-label="' . $t['parentReturn'] . '"><span>' . $t['parentReturn']
                 . '</span><ul>' . $parents . '</ul></nav>';
@@ -586,6 +592,7 @@ final class WikiHtml
         $body = $page['body'];
         $sources = self::sources($page['sources'], $t['sources'], $prefix . 'sources', $t);
         $related = self::relatedItems($article['relations'] ?? [], $urls, $t, $lang, $technical);
+        $related .= SubjectNavigation::related($navigation, $urls, $lang);
         $relatedId = $prefix . 'related';
         $outline = self::outline($body);
         if ($technical) {
@@ -788,6 +795,9 @@ final class WikiHtml
             if (isset($part[2])) {
                 $url = self::path($urls[$part[2]] ?? null);
                 $rendered .= $url === null ? self::escape($part[1]) : self::link($part[1], $url);
+                if ($url !== null && str_starts_with($part[2], 'subject-') && !isset(SubjectNavigation::row($part[2])['target'])) {
+                    $rendered .= '<small class="pending-subject">' . (str_starts_with($url, '/fr/') ? ' (fiche à venir)' : ' (not yet published)') . '</small>';
+                }
             }
         }
         return $rendered;
@@ -1059,6 +1069,11 @@ final class WikiHtml
                 $candidate = $locatorUrl;
             }
             $url = self::externalSourceUrl($candidate);
+            $readable = SourceName::readableCopy($candidate ?: $locator);
+            if ($readable !== null) {
+                $url = $readable;
+                $locator = 'PubMed Central';
+            }
             if ($locator !== '') {
                 if ($url !== null && $url === $locatorUrl) {
                     $locator = parse_url($url, PHP_URL_HOST) . substr($locator, strlen($url));
