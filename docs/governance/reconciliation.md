@@ -1,6 +1,6 @@
 # Supervision reconciliation · 29 December 2026
 
-This is a disposition index, not a second rule book. The 204 labels below identify decisions and scope records in the original register. Each occurs once. The protected register retains the source behind each label. For a successor or unresolved scope, consult the linked rule, [work remaining](../../notes/backlog.md) and original evidence before acting.
+This is a disposition index, not a second rule book. The 204 labels below identify decisions and scope records in the original register. Each is classified once. References to successors reuse labels. The protected register retains the source behind each label. For a successor or unresolved scope, consult the linked rule, [work remaining](../../notes/backlog.md) and original evidence before acting.
 
 ## Cutover
 
@@ -33,4 +33,23 @@ Before retiring installed copies, check the installed inventory against the pres
 | Paused scope — verify original mandate | 5 | STOPALL-20261229, QUOTAEND-01, FACTSPLAN-01, ACQREQUEST-01, CODEX-01 |
 | Historical — no replay | 20 | NIGHT-02, LIGHTPLAN-01, MEMORY-01, PROOFPLAN-01, HOLIDAYQUOTA-02, ACCESSPLAN-01, REQUESTPLAN-01, COSTPLAN-01, DEPLOY-06, HOMONYMSPLAN-01, SOHUBBUTTON-02, DEPLOY-05, DEPLOY-04, LINKSPLAN-01, MEPBUTTON-01, DEPLOY-03, DEPLOY-02, LAUNCHERPLAN-01, HOLIDAYQUOTA-01, QUOTA-02 |
 | Reported or proposed — no authority | 2 | HOSTTASK-02, PACE-02 |
-| Superseded | 18 | NODELIVERY-01, CODEWORDS-01, SIWCHANNEL-01, LISTS-02, PACE-01, PLANONCE-02, PLANONCE-01, LOTS-02, LOTS-01, MEPFORM-01, ACQQUEUE-01, TNR-01, SIWCONTACT-01, PAUSE-01, ACQUIRE-02, ACQUIRE-01, WEBHOST-01, DOCKER-01 |
+| Superseded, see successors below | 18 | All entries in the next table |
+
+## Successors
+
+| Earlier label | Current reference and scope |
+| --- | --- |
+| NODELIVERY-01 | FORGESITE-01 and BRANCHLOT-01 allow verified FORGE delivery. Production remains separate. |
+| CODEWORDS-01 | CODEWORDS-02 changes terminology for code review. |
+| SIWCHANNEL-01, SIWCONTACT-01, PAUSE-01 | NOSIW-01 governs contact until renewed direction. |
+| LISTS-02 | LISTS-01 and LISTS-03 govern versioned counts. The former private lists remain the baseline until the tools cutover. |
+| PACE-01 | PACE-03 and PACE-04 refine activity detection and the interim pace. Effective thresholds need qualification. |
+| PLANONCE-02, PLANONCE-01 | PLANONCE-03 governs paired card and text delivery. |
+| LOTS-02, LOTS-01 | LOTS-03 restores a delivery lot. ADPSTANDARD-01 adds the final assessment after delivery. |
+| MEPFORM-01 | SOHUBBUTTON-01 replaces the two choices with one positive action. |
+| ACQQUEUE-01 | ACQQUEUE-02 and PARALLEL-01 replace the fixed size. The stop overrides queue filling. |
+| TNR-01 | TESTS-01 and ONETEST-01 through ONETEST-03 govern focused checks. |
+| ACQUIRE-02, ACQUIRE-01 | ACQCUT-01 and ACQQUEUE-02 govern splitting and planned work only within a live mandate. |
+| WEBHOST-01, DOCKER-01 | SAMEHOST-01 and [hosting](supervision.md#hosting) supersede earlier production packaging. The precise future hosting contract remains unconfirmed. |
+
+The outstanding automatic guards and launcher qualification are in [open work](../../notes/backlog.md). Verify the live provider mandate before resuming any campaign. Historical exceptions never settle it.

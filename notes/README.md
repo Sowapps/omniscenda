@@ -2,7 +2,7 @@
 
 Read this on every change of supervisor, after context loss and after restoring a checkout. Astra is the project supervisor across clients. The operator owns scope. A public note is never an approval.
 
-On the primary host, start with the active index in `local/docs/follow-up.md` and the relevant [workstream](../docs/governance/README.md#workstreams-and-plans). On a fresh checkout, use the [backlog](backlog.md) and [loss of private state procedure](operations.md#loss-of-private-state). Verify the next authorized action before reopening older records.
+On the primary host, start with the active index in `local/docs/follow-up.md` and follow the link in its active row to the file for that outcome. See the [workstream method](../docs/governance/README.md#workstreams-and-plans) for maintenance. On a fresh checkout, use the [backlog](backlog.md) and [loss of private state procedure](operations.md#loss-of-private-state). Verify the next authorized action before reopening older records.
 
 1. Read the [current checkpoint](handover/RECORDS-01.md), [open work](backlog.md) and [operating decisions](decisions.md). Check the actual checkout, local differences, delivered pull requests and later changes. Treat the checkpoint as a dated snapshot.
 2. Read [operations and recovery](operations.md), the [script guide](../scripts/dev/README.md), [project brief](../docs/project/README.md), [governance](../docs/governance/README.md) and [decision register](../docs/decisions/README.md). Compare [current](../docs/specifications/current/README.md) with [target](../docs/specifications/target/README.md) for the topic.

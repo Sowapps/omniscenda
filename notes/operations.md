@@ -20,7 +20,7 @@ changes no permission, editorial responsibility, application provider or budget.
 
 ## Read-only preflight
 
-Use only `bash scripts/dev/adp.sh --check-holder` to identify the holder. Inspect the active register and original approval, expiry, replacement, cancellation, holder, version and revision. If a GO predates a replacement or stop, reject it even on the same revision. If current authority is unknown, stop at inventory. The transfer command alone cannot detect an expired or superseded mandate. Never run `--open` as a diagnostic.
+From outside the supervising conversation, `bash scripts/dev/adp.sh --status` identifies the designated holder without opening a client. From within that conversation verify the current binding with `bash scripts/dev/adp.sh --check-holder`. If it fails, do not act. A status line alone never grants authority. Inspect the active register and original approval, expiry, replacement, cancellation, holder, version and revision. If a GO predates a replacement or stop, reject it even on the same revision. If current authority is unknown, stop at inventory. The transfer command alone cannot detect an expired or superseded mandate. Never run `--open` as a diagnostic.
 
 Ordinary launcher startup may resume the acquisition service when `app/var/forge-os/instance` exists without the adjacent `stopped` marker and no worker holds its lock. Check file presence, the existing service and private campaign evidence read-only. Missing markers grant no authority. Do not start a client, call resume or change a marker for this check. See [outstanding guards](backlog.md).
 
