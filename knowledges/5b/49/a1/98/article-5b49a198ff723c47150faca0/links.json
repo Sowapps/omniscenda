@@ -22,7 +22,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "be2a4cf70c4593e3d9ecf0120eecb8ba4b25d097a8a978827713d41c444b1193": [
+      [
+        651,
+        657,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Washington Monument",
     "proper": true,
