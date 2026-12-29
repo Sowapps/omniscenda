@@ -1,0 +1,231 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-49bb6f5ae972c2c113d94094",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'eau de pluie est l'eau qui tombe de l'atmosphère sous forme de précipitations liquides. On peut la recueillir, le plus souvent sur un toit, la stocker dans une cuve ou une citerne, puis l'employer pour arroser, nettoyer ou alimenter des toilettes. Le portail public français Santé.fr, dont la page décrit les règles antérieures à septembre 2024, emploie l'expression dans un sens plus étroit : l'eau de pluie collectée en aval d'une toiture. En France, l'eau ainsi récupérée n'est pas considérée comme potable : elle se charge de substances présentes dans l'air, puis de microbes et de polluants au contact du toit et du réservoir. Sa récupération permet d'économiser l'eau potable, mais elle y est encadrée pour protéger les usagers et le réseau public.",
+  "leadRefs": [
+    "source-8c3d107899e85c02c755eceb",
+    "source-739bb6c0fbd0a8b473cb6115",
+    "source-693ea4c9511397bcbaaaedb9"
+  ],
+  "policy": {
+    "attribution": "Eau de pluie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une eau marquée par l'atmosphère",
+      "refs": [
+        "source-f4aa9172ae632fb7b9ed2eaa",
+        "source-19e1072209ae372fd752ee48",
+        "source-35271f3d40412c4e74e302c6"
+      ],
+      "text": "La pluie n'est pas de l'eau pure. Avant de toucher le sol, elle réagit avec des gaz et entraîne des particules. Son acidité se mesure en recueillant des échantillons dont on détermine le pH, une échelle sur laquelle une valeur plus basse indique une eau plus acide. L'eau pure a un pH de 7. Selon le Service géologique des États-Unis (USGS), la pluie est en général légèrement acide, avec un pH un peu inférieur à 6, car le dioxyde de carbone de l'air s'y dissout et forme de l'acide carbonique.\n\nLa pollution peut accentuer cette acidité : on parle alors de pluies acides. Selon l'Agence américaine de protection de l'environnement (EPA), elles se forment quand le dioxyde de soufre et les oxydes d'azote rejetés dans l'air réagissent avec l'eau, l'oxygène et d'autres composés pour donner de l'acide sulfurique et de l'acide nitrique. Une petite part de ces gaz vient de sources naturelles comme les volcans ; la plus grande part provient de la combustion d'énergies fossiles. Le vent peut les porter loin et leur faire franchir les frontières. L'expression « pluie acide » est plus large qu'il n'y paraît : elle couvre aussi la neige, le brouillard, la grêle et même des poussières acides.\n\nD'après l'USGS, une pluie acide peut avoir un pH d'environ 5,0 à 5,5, voire de l'ordre de 4 dans le Nord-Est des États-Unis. Une page plus ancienne du même organisme, modifiée pour la dernière fois à la fin du siècle dernier, situait déjà dans cette région les pluies les plus acides du pays, en raison de la densité des villes, des centrales et des usines. L'USGS indique que la réglementation a depuis permis de réduire le problème dans le Nord-Est.\n\nUne fois au sol, les dépôts acides peuvent acidifier certains lacs et cours d'eau et nuire à des plantes et à des animaux, notamment des insectes et des poissons. La page ancienne de l'USGS signalait aussi la crainte d'une dégradation accélérée des bâtiments et des monuments."
+    },
+    {
+      "heading": "Des polluants persistants dans la pluie",
+      "refs": [
+        "source-17a5b87ed06ea13c23fa61d1"
+      ],
+      "text": "Les PFAS, ou substances per- et polyfluoroalkylées, sont des composés fabriqués par l'être humain. Très persistants, ou transformés en d'autres PFAS qui le sont, ils circulent dans l'atmosphère à l'échelle mondiale. On en trouve dans la pluie et la neige des régions les plus reculées. Ils peuvent aussi repasser de la mer à l'air avec les embruns, ce qui contribue à entretenir leur présence.\n\nDans un article de perspective paru au début de la décennie en cours dans la revue Environmental Science & Technology et présenté par l'université de Stockholm, des chercheurs de cette université et de l'École polytechnique fédérale de Zurich ont défendu l'idée que cette contamination dépasse une « limite planétaire », c'est-à-dire un seuil de perturbation de l'environnement mondial à ne pas franchir. Son premier auteur, Ian Cousins, estimait que la pluie serait jugée impropre à la boisson partout dans le monde si on lui appliquait la valeur guide américaine la plus récente au moment de cette parution pour l'un de ces composés, l'acide perfluorooctanoïque (PFOA).\n\nCette conclusion dépend du repère choisi, qui a pu changer depuis la parution de l'article. Selon la même université, les valeurs guides avaient fortement baissé en vingt ans, à mesure que la toxicité de ces substances était mieux connue. Le dépassement signalé tient donc en partie à des repères devenus plus stricts, et pas nécessairement à une hausse des concentrations. Les chercheurs de Stockholm notaient toutefois que les teneurs atmosphériques de certains PFAS nocifs ne diminuaient pas nettement, malgré l'arrêt de leur production par un grand fabricant. Les PFAS ont été associés à plusieurs atteintes graves de la santé, dont des cancers ; cela ne mesure pas le risque propre à la consommation d'eau de pluie."
+    },
+    {
+      "heading": "Du toit à la cuve",
+      "refs": [
+        "source-8c3d107899e85c02c755eceb",
+        "source-12423e55bf700283e42e7325",
+        "source-8d33e3358252b5e9732e4f7a"
+      ],
+      "text": "Une installation de récupération comprend une surface de collecte, en général un toit, et un réservoir. Chaque étape modifie l'eau. Selon le portail public français Santé.fr, la contamination par des microbes se produit surtout lors du ruissellement sur le toit, puis des bactéries peuvent se multiplier dans la cuve. La contamination chimique a plusieurs origines : des pesticides déjà présents dans la pluie, mais aussi des métaux ou de l'amiante provenant de la toiture.\n\nLes excréments d'oiseaux, de rongeurs et d'autres animaux sont une source majeure de bactéries, surtout quand la surface de collecte est mal entretenue ou mal protégée, d'après une synthèse parue dans une revue brésilienne d'ingénierie sanitaire. Dans les réservoirs et les tuyaux, les bactéries peuvent former des biofilms, des couches de microbes fixées aux parois qui entretiennent la contamination. Le matériau du toit, l'état de la cuve, la pollution ambiante et l'entretien influencent donc la qualité finale.\n\nLe stockage crée d'autres dangers que la seule qualité de l'eau. Santé.fr mentionne le chikungunya. Le virus responsable de cette maladie se transmet par la piqûre de moustiques femelles infectés, qui pondent dans des récipients contenant de l'eau stagnante, selon l'Organisation mondiale de la santé (OMS). Santé.fr signale aussi une possible transmission de maladies lors d'épidémies touchant les oiseaux et, selon la conception de la cuve, un risque de noyade pour les jeunes enfants."
+    },
+    {
+      "heading": "Microbes et risques pour la santé",
+      "refs": [
+        "source-12423e55bf700283e42e7325",
+        "source-2b914ff7dd0e7568e7044651"
+      ],
+      "text": "L'eau récupérée peut contenir des bactéries comme Escherichia coli, Salmonella et Campylobacter, des virus digestifs et des parasites microscopiques comme Giardia et Cryptosporidium. Les infections intestinales qu'ils provoquent peuvent se traduire par de la diarrhée, des vomissements et des crampes abdominales. Les parasites peuvent causer des formes graves, en particulier chez les personnes dont les défenses immunitaires sont affaiblies.\n\nUne revue consacrée à l'Australie, publiée en 2018 dans le Journal of Environmental and Public Health, donne un ordre de grandeur local. Elle rapporte une étude menée dans le sud-est du Queensland sur 214 échantillons provenant de 84 cuves : 10,7 % étaient positifs pour Salmonella, 9,8 % pour Giardia lamblia, 5,6 % pour Legionella et 0,4 % pour un gène de Campylobacter jejuni. Ces proportions ne valent que pour les cuves étudiées et n'indiquent pas combien de personnes sont tombées malades.\n\nLe lien entre cette contamination et les maladies reste discuté. La revue de 2018 juge la contamination microbienne courante, mais trouve peu de preuves épidémiologiques d'une hausse des maladies gastro-intestinales chez les consommateurs australiens. La synthèse parue dans la revue brésilienne, qui évoque des cas signalés dans de nombreuses régions du monde, rapporte au contraire qu'une revue systématique a souligné le rôle de microbes et de contaminants chimiques dans des épidémies d'origine hydrique associées à l'usage d'eau de pluie non traitée. Un manque de preuves n'établit pas l'absence de danger : la revue australienne réclame des recherches sur les microbes opportunistes, qui menacent surtout les personnes fragiles. Elle rappelle aussi que les autorités sanitaires du pays recommandaient de réserver cette eau aux usages non potables.\n\nLa filtration et la désinfection peuvent réduire la contamination, mais aucun procédé ne se juge sans tenir compte des microbes visés. La synthèse parue dans la revue brésilienne indique que Cryptosporidium résiste au chlore et que les virus résistent mieux que les bactéries aux désinfections courantes."
+    },
+    {
+      "heading": "Usages domestiques et règles françaises",
+      "refs": [
+        "source-693ea4c9511397bcbaaaedb9",
+        "source-739bb6c0fbd0a8b473cb6115",
+        "source-8c3d107899e85c02c755eceb"
+      ],
+      "text": "L'intérêt de l'eau de pluie est de remplacer l'eau potable là où cette qualité n'est pas nécessaire. En France, elle appartient à la catégorie juridique des eaux impropres à la consommation humaine, dont l'emploi domestique est volontaire et relève de la responsabilité du propriétaire du réseau intérieur.\n\nUn arrêté du 21 août 2008 a longtemps fixé les usages autorisés. Il a été abrogé à compter du 1er septembre 2024. Un décret et un arrêté du 12 juillet 2024 forment le nouveau cadre. D'après une présentation de l'université de Montpellier, les usages permis comprennent l'arrosage des espaces verts et des potagers, le nettoyage des sols et des surfaces extérieures, l'évacuation des excreta, c'est-à-dire l'alimentation des toilettes, les fontaines décoratives et le lavage du linge.\n\nLes formalités varient selon l'eau, l'usage et le lieu. Le ministère de la Santé distingue les usages sans formalité, ceux qui sont soumis à déclaration et ceux qui exigent une autorisation du préfet. L'université de Montpellier précise que, pour la pluie, une déclaration en mairie suffit en général, tandis que le lavage du linge suppose aussi une déclaration au préfet et le respect d'une qualité minimale. Dans les lieux accueillant un public sensible, comme les établissements de santé ou les écoles, les fontaines décoratives suivent également ce régime plus strict.\n\nLa séparation des réseaux est une exigence centrale. Un raccordement mal conçu ou une erreur de plomberie peut faire refluer de l'eau non potable vers l'eau potable et contaminer le réseau public. Le ministère juge donc cette séparation indispensable, et demande que les systèmes soient surveillés et entretenus. Ces règles sont propres à la France."
+    },
+    {
+      "heading": "Une ressource de sécheresse en Australie",
+      "refs": [
+        "source-2b914ff7dd0e7568e7044651",
+        "source-17a5b87ed06ea13c23fa61d1"
+      ],
+      "text": "L'Australie montre comment la place de l'eau de pluie peut changer avec le climat, les réseaux et les politiques publiques. Selon la revue de 2018, la pluie y a fourni de l'eau de boisson aux peuples autochtones et aux premiers colons européens pendant les sécheresses. Elle a ensuite continué d'alimenter des communautés rurales et isolées.\n\nEn ville, l'évolution a été différente. Avant 1990, la récupération n'était pas autorisée dans les zones urbaines desservies par l'eau municipale. Elle y est ensuite devenue une pratique acceptée, soutenue par des incitations publiques. Plusieurs États ont exigé des entreprises de construction qu'elles raccordent des cuves aux logements neufs, à la fois pour économiser l'eau municipale et pour maîtriser le ruissellement.\n\nLa pluie peut aussi servir de secours. En 2017, l'armée de l'air australienne a utilisé de l'eau de pluie récupérée pour approvisionner des habitants de Katherine, dans le Territoire du Nord, après la découverte de PFAS dans l'eau municipale. Cet épisode ne prouve pas que la pluie soit exempte de ces substances.\n\nLes habitudes ne suivent pas toujours les avis sanitaires. La revue cite une étude selon laquelle de nombreux habitants d'Adélaïde préféraient boire de la pluie non traitée, pour son goût, alors qu'ils disposaient d'une eau municipale de bonne qualité.\n\nCe parcours est celui d'un seul pays. La collecte de la pluie a existé ailleurs, mais les éléments réunis ici ne permettent pas d'en retracer l'origine ni l'histoire mondiale."
+    }
+  ],
+  "slug": "article-49bb6f5ae972c2c113d94094",
+  "sources": [
+    {
+      "edition": "web-1d79ac408f9e8369 · 2026-12-29 · 41aeb71f6caf1f86f115b75beb38877d5e8f03238d16766900b01ffc2fa391cc",
+      "id": "source-8c3d107899e85c02c755eceb",
+      "locator": "https://www.sante.fr/usage-domestique-deau-de-pluie",
+      "policy": {
+        "attribution": "Usage domestique d’eau de pluie | Santé.fr · web-1d79ac408f9e8369 · 2026-12-29 · 41aeb71f6caf1f86f115b75beb38877d5e8f03238d16766900b01ffc2fa391cc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Usage domestique d’eau de pluie | Santé.fr · web-1d79ac408f9e8369 · 2026-12-29 · 41aeb71f6caf1f86f115b75beb38877d5e8f03238d16766900b01ffc2fa391cc",
+      "url": ""
+    },
+    {
+      "edition": "web-1bff5414e24e32c0 · 2026-12-29 · cccfec8b0dbcb8261f58a251c487bbcce5e7d5d172d64a2e4aab2a8c79225d71",
+      "id": "source-739bb6c0fbd0a8b473cb6115",
+      "locator": "https://www.umontpellier.fr/en/articles/eaux-de-pluie-et-eaux-grises-dans-quelles-conditions-est-il-autorise-de-les-reutiliser-en-france",
+      "policy": {
+        "attribution": "Rainwater and Graywater: Under What Conditions Is It Permitted to Reuse Them in France? – University of Montpellier · web-1bff5414e24e32c0 · 2026-12-29 · cccfec8b0dbcb8261f58a251c487bbcce5e7d5d172d64a2e4aab2a8c79225d71",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rainwater and Graywater: Under What Conditions Is It Permitted to Reuse Them in France? – University of Montpellier · web-1bff5414e24e32c0 · 2026-12-29 · cccfec8b0dbcb8261f58a251c487bbcce5e7d5d172d64a2e4aab2a8c79225d71",
+      "url": ""
+    },
+    {
+      "edition": "web-6d3689ceade53eca · 2026-12-29 · 7d08c3d163e0a630d5d88859f96060670056595d5cba92a02d4998a73ab5b77f",
+      "id": "source-693ea4c9511397bcbaaaedb9",
+      "locator": "https://sante.gouv.fr/usage-domestique-deaux-impropres-la-consommation-humaine",
+      "policy": {
+        "attribution": "Usage domestique d'eaux impropres à la consommation humaine | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-6d3689ceade53eca · 2026-12-29 · 7d08c3d163e0a630d5d88859f96060670056595d5cba92a02d4998a73ab5b77f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Usage domestique d'eaux impropres à la consommation humaine | sante.gouv.fr | Ministère de la santé, des familles, de l'autonomie et des personnes handicapées · web-6d3689ceade53eca · 2026-12-29 · 7d08c3d163e0a630d5d88859f96060670056595d5cba92a02d4998a73ab5b77f",
+      "url": ""
+    },
+    {
+      "edition": "web-2e6d05ce0670496b · 2026-12-29 · d748ac7a4660a7b1cfdb1b28f1f6e75eb8df16afa645f7bdae082144106e1b3b",
+      "id": "source-f4aa9172ae632fb7b9ed2eaa",
+      "locator": "https://www.usgs.gov/water-science-school/science/acid-rain-and-water",
+      "policy": {
+        "attribution": "Acid Rain and Water | U.S. Geological Survey · web-2e6d05ce0670496b · 2026-12-29 · d748ac7a4660a7b1cfdb1b28f1f6e75eb8df16afa645f7bdae082144106e1b3b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Acid Rain and Water | U.S. Geological Survey · web-2e6d05ce0670496b · 2026-12-29 · d748ac7a4660a7b1cfdb1b28f1f6e75eb8df16afa645f7bdae082144106e1b3b",
+      "url": ""
+    },
+    {
+      "edition": "web-eb25fcac638ad59c · 2026-12-29 · ad997598f096a0d6b991db9f67385e7f0829a72cc16146073b1fe2c7b2786654",
+      "id": "source-19e1072209ae372fd752ee48",
+      "locator": "https://www.epa.gov/acidrain/what-acid-rain",
+      "policy": {
+        "attribution": "What is Acid Rain? | US EPA · web-eb25fcac638ad59c · 2026-12-29 · ad997598f096a0d6b991db9f67385e7f0829a72cc16146073b1fe2c7b2786654",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is Acid Rain? | US EPA · web-eb25fcac638ad59c · 2026-12-29 · ad997598f096a0d6b991db9f67385e7f0829a72cc16146073b1fe2c7b2786654",
+      "url": ""
+    },
+    {
+      "edition": "web-4bb62314e327830b · 2026-12-29 · 0b8676003020a60146d44e2668878241336aa1350a0a31983c816a3668843800",
+      "id": "source-35271f3d40412c4e74e302c6",
+      "locator": "https://pubs.usgs.gov/gip/acidrain/2.html",
+      "policy": {
+        "attribution": "What is acid rain? [USGS] · web-4bb62314e327830b · 2026-12-29 · 0b8676003020a60146d44e2668878241336aa1350a0a31983c816a3668843800",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is acid rain? [USGS] · web-4bb62314e327830b · 2026-12-29 · 0b8676003020a60146d44e2668878241336aa1350a0a31983c816a3668843800",
+      "url": ""
+    },
+    {
+      "edition": "web-7115854ea22361d2 · 2026-12-29 · c66bce41d4cf3c0f7c77fe3f36158277a3f6a16b65cb7927f493953a1a5a71c0",
+      "id": "source-17a5b87ed06ea13c23fa61d1",
+      "locator": "https://www.su.se/english/news/articles/2022-08-19-its-raining-pfas-even-in-antarctica-and-on-the-tibetan-plateau-rainwater-is-unsafe-to-drink",
+      "policy": {
+        "attribution": "It’s raining PFAS: even in Antarctica and on the Tibetan plateau rainwater is unsafe to drink · web-7115854ea22361d2 · 2026-12-29 · c66bce41d4cf3c0f7c77fe3f36158277a3f6a16b65cb7927f493953a1a5a71c0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "It’s raining PFAS: even in Antarctica and on the Tibetan plateau rainwater is unsafe to drink · web-7115854ea22361d2 · 2026-12-29 · c66bce41d4cf3c0f7c77fe3f36158277a3f6a16b65cb7927f493953a1a5a71c0",
+      "url": ""
+    },
+    {
+      "edition": "web-aad71239fc52b47e · 2026-12-29 · 8202fa43040f9e97120e6ffcfd6a2d665935d3eb8ad70ffcb01acb46f0748410",
+      "id": "source-12423e55bf700283e42e7325",
+      "locator": "https://www.scielo.br/j/esa/a/TZzGSQMVhpWSGKyHyPqWWjJ/?lang=en",
+      "policy": {
+        "attribution": "Brazil - The future of rainwater recycling: assessing health risks and environmental impact The future of rainwater recycling: assessing health risks and environmental impact · web-aad71239fc52b47e · 2026-12-29 · 8202fa43040f9e97120e6ffcfd6a2d665935d3eb8ad70ffcb01acb46f0748410",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Brazil - The future of rainwater recycling: assessing health risks and environmental impact The future of rainwater recycling: assessing health risks and environmental impact · web-aad71239fc52b47e · 2026-12-29 · 8202fa43040f9e97120e6ffcfd6a2d665935d3eb8ad70ffcb01acb46f0748410",
+      "url": ""
+    },
+    {
+      "edition": "web-e45cfab556f5e453 · 2026-12-29 · 4c25a1856be630fa561dd79694fb89142f0a40b66cb0a51aa127b611b6902617",
+      "id": "source-8d33e3358252b5e9732e4f7a",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/chikungunya",
+      "policy": {
+        "attribution": "Chikungunya fact sheet · web-e45cfab556f5e453 · 2026-12-29 · 4c25a1856be630fa561dd79694fb89142f0a40b66cb0a51aa127b611b6902617",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chikungunya fact sheet · web-e45cfab556f5e453 · 2026-12-29 · 4c25a1856be630fa561dd79694fb89142f0a40b66cb0a51aa127b611b6902617",
+      "url": ""
+    },
+    {
+      "edition": "PMC5828256 · 2026-12-29 · 6f7b15b3e65fd8b2ea80e00b83d7f4c2af583dea6711b65c4ffb564adf224552",
+      "id": "source-2b914ff7dd0e7568e7044651",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5828256.1/PMC5828256.1.xml",
+      "policy": {
+        "attribution": "A Review of Roof Harvested Rainwater in Australia · PMC5828256 · 2026-12-29 · 6f7b15b3e65fd8b2ea80e00b83d7f4c2af583dea6711b65c4ffb564adf224552",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Review of Roof Harvested Rainwater in Australia · PMC5828256 · 2026-12-29 · 6f7b15b3e65fd8b2ea80e00b83d7f4c2af583dea6711b65c4ffb564adf224552",
+      "url": ""
+    }
+  ],
+  "title": "Eau de pluie",
+  "type": "Article"
+}

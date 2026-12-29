@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Eau issue des précipitations atmosphériques, que l'on peut recueillir, stocker et utiliser, notamment pour l'arrosage ou les usages domestiques, dans le domaine de l'eau.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/eau-potable",
+  "alias": "eau-de-pluie",
+  "filename": "article-49bb6f5ae972c2c113d94094.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "50e9af9967fe96075630afa64bfcb9c3689452a40c7980052ae34d1b6a5ded25",
+    "layout.json": "3ec6d1579443c3e5a89b015656471d178f76ccf554a4f788397dd82ecee7e9b8",
+    "links.json": "dd5f5908bd6243752e6f63d552fe828e1c1ba2cfb856cee8b543c96256fb6ef2",
+    "record.json": "2d166314939197c155ac841da3ab280f87626b2e6c0fbc3ff8b59ffa2f4ae93b"
+  }
+}

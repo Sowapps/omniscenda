@@ -1,0 +1,75 @@
+{
+  "texts": {
+    "62b160593bf81e573c54376051e60f3e4eb7e222858b82cdc00b45bb845a01b6": [
+      [
+        692,
+        703,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ],
+    "ed55fe00aa1af811605ae4566510c9f9d6ce1364ac84045f437d67ab0cc3bb75": [
+      [
+        280,
+        290,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        1125,
+        1130,
+        "article-f493f7fa55e810cd98104e15"
+      ],
+      [
+        1292,
+        1326,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "cfd2bebae81777bdab0c7c71d8414317bf45b811cb1eb88d04cb68fcf5e8b5c6": [
+      [
+        808,
+        813,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "af2ff57835d06e5ec35218e949152043aa83647017bb497ab47cc97d6624441d": [
+      [
+        259,
+        271,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "62b160593bf81e573c54376051e60f3e4eb7e222858b82cdc00b45bb845a01b6": [
+      [
+        270,
+        279,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "630c543f264af8705061dda512bb9f79c3f0caa4917dfe6d872173ba62e5ce99": [
+      [
+        1181,
+        1187,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ],
+    "ed55fe00aa1af811605ae4566510c9f9d6ce1364ac84045f437d67ab0cc3bb75": [
+      [
+        162,
+        171,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Eau de pluie",
+    "proper": false,
+    "forms": [
+      "Eau de pluie",
+      "eaux de pluie",
+      "eau pluviale",
+      "eaux pluviales"
+    ]
+  }
+}
