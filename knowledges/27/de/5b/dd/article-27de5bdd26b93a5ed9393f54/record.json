@@ -1,0 +1,194 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-27de5bdd26b93a5ed9393f54",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un nombre complexe est un nombre de la forme a + ib, où a et b sont des nombres réels et où i, appelé unité imaginaire, a pour carré −1. Les nombres réels en font partie : ce sont ceux pour lesquels b est nul. L'ensemble des nombres complexes, noté ℂ, prolonge donc celui des réels, noté ℝ. On peut y additionner, soustraire, multiplier et diviser, sauf par zéro, et toute équation polynomiale non constante y possède au moins une solution. Chaque nombre complexe se représente aussi par un point du plan, ce qui relie le calcul algébrique à la géométrie. Apparus au XVIe siècle dans la résolution d'équations, longtemps qualifiés d'impossibles ou d'imaginaires, ces nombres ont reçu une définition par couples de réels au XIXe siècle. Ils servent notamment à décrire les signaux périodiques, les courants alternatifs et les phénomènes quantiques.",
+  "leadRefs": [
+    "source-b0031a91453669f6cee71366",
+    "source-a605edc62c380169e936dbe3",
+    "source-90aaec6b065a1a60911cdde8",
+    "source-02fa9c7125d7ed793f6f0725",
+    "source-8d8519b84ed9b7e631819bf6"
+  ],
+  "policy": {
+    "attribution": "Nombre complexe",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Écriture et règles de calcul",
+      "refs": [
+        "source-b0031a91453669f6cee71366"
+      ],
+      "text": "Dans l'écriture a + ib, le nombre a est la partie réelle et le nombre b la partie imaginaire. Cette dernière est donc elle-même un nombre réel : la partie imaginaire de 2 + 3i est 3, et non 3i. Un nombre dont la partie réelle est nulle, de la forme ib, est dit imaginaire pur. Un nombre complexe est entièrement déterminé par le couple ordonné de ses deux parties.\n\nPour additionner deux nombres complexes, on ajoute séparément les parties réelles et les parties imaginaires. Pour les multiplier, on développe le produit comme une expression algébrique ordinaire, puis on remplace le carré de i par −1. Le produit de a + ib et de a′ + ib′ a ainsi pour partie réelle aa′ − bb′ et pour partie imaginaire ab′ + a′b. Par exemple, le produit de 2 + i et de 3 + i est 5 + 5i.\n\nMuni de ces opérations, ℂ est ce que les mathématiciens appellent un corps : une structure où l'on calcule selon les règles habituelles et où tout élément non nul admet un inverse. Une propriété des réels se perd pourtant. On ne peut pas ranger tous les nombres complexes du plus petit au plus grand d'une manière compatible avec l'addition et la multiplication. Un tel ordre exigerait en effet qu'aucun carré ne soit négatif, alors que celui de i vaut −1."
+    },
+    {
+      "heading": "Le plan complexe",
+      "refs": [
+        "source-b0031a91453669f6cee71366",
+        "source-90aaec6b065a1a60911cdde8",
+        "source-02fa9c7125d7ed793f6f0725"
+      ],
+      "text": "On associe au nombre a + ib le point du plan de coordonnées (a, b). L'axe horizontal porte la partie réelle, l'axe vertical la partie imaginaire. Ce plan est appelé plan complexe ou diagramme d'Argand.\n\nLe même nombre peut être vu comme une flèche partant de l'origine. Sa longueur est appelée module, et l'angle qu'elle forme avec la direction horizontale de droite, compté dans le sens inverse des aiguilles d'une montre, est appelé argument. L'argument n'est défini qu'à un nombre entier de tours près, et le nombre zéro n'en a pas. Écrire un nombre à l'aide de son module et de son argument donne sa forme polaire, ou trigonométrique.\n\nChaque écriture a son usage. Les deux coordonnées conviennent à l'addition, qui revient à mettre les flèches bout à bout. La forme polaire éclaire la multiplication : les modules se multiplient et les arguments s'ajoutent. Multiplier par i, dont le module est un et l'argument un angle droit, fait ainsi tourner un point d'un quart de tour autour de l'origine. Pour une division, les modules se divisent et les arguments se soustraient.\n\nL'exponentielle, étendue aux nombres complexes, réunit ces deux données. Tout nombre complexe w non nul est l'exponentielle de la somme du logarithme de son module et de i fois son argument. Comme l'argument n'est pas unique, w possède une infinité de logarithmes complexes."
+    },
+    {
+      "heading": "Des équations aux nombres imaginaires",
+      "refs": [
+        "source-90aaec6b065a1a60911cdde8"
+      ],
+      "text": "Un article d'histoire des mathématiques déposé sur arXiv fait remonter à l'Ars magna de Gerolamo Cardano, dit Jérôme Cardan, publié en 1545, la première apparition d'expressions que nous écrivons aujourd'hui sous la forme a + b√−1. Cardan y cherche deux nombres dont la somme est dix et le produit quarante. Aucun couple de réels ne convient, et son calcul aboutit à ce que nous notons aujourd'hui 5 + √−15 et 5 − √−15.\n\nDans L'Algebra, parue en 1572, Rafael Bombelli énonce huit règles pour multiplier les quantités contenant une racine carrée de −1. Il n'emploie pas le symbole moderne : il appelle « più di meno » ce que nous notons +√−1, et « meno di meno » ce que nous notons −√−1. Il étudie l'équation qui s'écrit aujourd'hui x³ = 15x + 4. La méthode de Cardan y conduit à une expression où figurent des racines cubiques de nombres imaginaires, alors que le nombre 4, bien réel, est une solution. Ces quantités apparaissent donc même dans le calcul d'une solution ordinaire, et Bombelli cherche à en extraire les racines cubiques.\n\nLe vocabulaire garde la trace des réticences. On parle de racines sophistiquées, puis de nombres impossibles, et c'est René Descartes qui introduit le mot « imaginaire ». Selon le même article, le symbole √−1 lui-même n'apparaît que chez Albert Girard, dans un ouvrage publié en 1629, et la lettre i dans un travail de Leonhard Euler présenté en 1777. Carl Friedrich Gauss propose en 1831 l'expression « nombres complexes »."
+    },
+    {
+      "heading": "Une image géométrique, puis une définition",
+      "refs": [
+        "source-90aaec6b065a1a60911cdde8",
+        "source-b0031a91453669f6cee71366"
+      ],
+      "text": "La représentation dans le plan a été trouvée plusieurs fois. Le 10 mars 1797, Caspar Wessel soumet à l'Académie royale danoise un mémoire où ces nombres deviennent des segments orientés, que l'on peut additionner et multiplier. Le texte paraît deux ans plus tard. En 1806, Jean-Robert Argand, comptable à Paris, expose des idées voisines dans une brochure dont l'auteur reste d'abord inconnu. Il n'est identifié qu'après un article de Jacques Français paru en 1813, et ni l'un ni l'autre ne connaissait le travail de Wessel. Gauss présente à son tour cette interprétation à Göttingen en 1831. Il semble qu'il y ait pensé dès 1796, mais il ne l'avait pas publiée.\n\nUne image ne dit pas encore ce qu'est i. William Rowan Hamilton répond en 1837 en partant des seuls nombres réels. Il considère des couples ordonnés (a, b) et définit directement leur addition et leur multiplication. Le réel a est identifié au couple (a, 0), et le couple (0, 1) a pour carré (−1, 0). Pour Hamilton, le symbole √−1 est absurde dans la théorie des nombres simples, mais il a un sens dans celle des couples. Cette construction reste l'une des définitions en usage. Une autre, plus abstraite, part des polynômes à coefficients réels et convient que x² + 1 y vaut zéro."
+    },
+    {
+      "heading": "Le théorème fondamental de l'algèbre",
+      "refs": [
+        "source-a605edc62c380169e936dbe3",
+        "source-b0031a91453669f6cee71366",
+        "source-7e6ed0b6448ff04030fefa83"
+      ],
+      "text": "Introduire i donne une solution à l'équation x² + 1 = 0, qui n'en a aucune parmi les réels. Il se trouve que cet ajout suffit pour toutes les autres équations polynomiales. C'est le théorème fondamental de l'algèbre : tout polynôme non constant à coefficients complexes s'annule en au moins un nombre complexe. Le théorème affirme l'existence d'une solution, mais son énoncé ne donne pas le moyen de la calculer.\n\nSa démonstration est souvent attribuée à Gauss, qui en donna une dans sa thèse de 1799. Cette preuve traite les polynômes à coefficients réels, ce qui suffit pour en déduire le cas général. Elle étudie les deux courbes du plan où la partie réelle et la partie imaginaire du polynôme s'annulent : un point commun aux deux courbes est une solution. Mais Gauss y admet sans démonstration complète qu'une telle courbe, si elle entre dans un disque, doit en ressortir. Un article déposé sur arXiv et consacré à cette preuve juge la lacune importante. Il indique qu'elle fut entièrement comblée pour la première fois en 1920 par Alexander Ostrowski, et propose une manière plus élémentaire de le faire.\n\nL'attribution est donc discutée. L'historien des mathématiques John Stillwell, cité dans cet article, rappelle que Jean Le Rond d'Alembert avait proposé une preuve en 1746, elle aussi incomplète, et que l'idée d'une première preuve satisfaisante due à Gauss vient de Gauss lui-même.\n\nLa date de 1920 ne concerne que la lacune de la preuve de 1799 ; ce n'est pas celle de la première démonstration du théorème, établi par d'autres voies bien avant. Selon l'article de Wikipédia en anglais sur ce théorème, la première preuve rigoureuse fut publiée en 1806 par Argand, l'auteur de la brochure évoquée plus haut. Il fut aussi, d'après cet article, le premier à énoncer le théorème pour des coefficients complexes et non seulement réels. Gauss donna ensuite deux autres preuves en 1816."
+    },
+    {
+      "heading": "Signaux et courants alternatifs",
+      "refs": [
+        "source-b0031a91453669f6cee71366",
+        "source-02fa9c7125d7ed793f6f0725"
+      ],
+      "text": "Une oscillation régulière de fréquence donnée se décrit par deux grandeurs : son amplitude, c'est-à-dire l'ampleur de la variation, et sa phase, qui indique son décalage dans le temps. Un seul nombre complexe peut réunir les deux, l'amplitude étant son module et la phase son argument. Le signal physique, qui est réel, correspond à la partie réelle de la fonction complexe utilisée dans le calcul.\n\nLes électriciens emploient ce procédé pour les circuits à courant alternatif. Un cours en ligne de l'université Brigham Young dans l'Idaho représente la tension et l'intensité par un vecteur qui tourne à vitesse constante, appelé phaseur. L'état du vecteur à un instant donné est noté par un nombre complexe. L'impédance, équivalent de la résistance pour le courant alternatif, est elle aussi traitée comme une grandeur à plusieurs dimensions, car un circuit peut modifier à la fois l'amplitude et la phase. Les nombres complexes sont ici un outil commode : ils ne signifient pas que la tension mesurée serait elle-même imaginaire."
+    },
+    {
+      "heading": "Un débat en physique quantique",
+      "refs": [
+        "source-d221f5ba244478e8e7df5c2a",
+        "source-8d8519b84ed9b7e631819bf6"
+      ],
+      "text": "La théorie quantique, qui décrit la matière et la lumière à petite échelle, est habituellement formulée avec des nombres complexes. Sont-ils indispensables ou seulement pratiques ? Comme un nombre complexe équivaut à deux réels, on peut construire une version de la théorie qui n'emploie que des réels. Une étude publiée en 2021 dans Nature rappelle que cette version reproduit les résultats de toute expérience portant sur un seul système quantique.\n\nLes auteurs de cette étude soutiennent en revanche que les deux théories peuvent être départagées par une expérience en réseau, où des sources indépendantes alimentent plusieurs participants. Des expériences ont ensuite donné des résultats conformes à la théorie complexe et supérieurs à la limite calculée pour la théorie réelle.\n\nUne prépublication ultérieure, déposée sur arXiv, conteste cette conclusion. Selon ses auteurs, le raisonnement repose sur une hypothèse impossible à vérifier par l'expérience : la forme mathématique donnée à l'indépendance des sources. Si l'on définit cette indépendance par les seules observations, la théorie réelle reproduirait les mêmes résultats. La question ne peut donc pas être présentée comme tranchée. Elle porte sur la description de la nature, et non sur la validité mathématique des nombres complexes, qui n'en dépend pas."
+    }
+  ],
+  "slug": "article-27de5bdd26b93a5ed9393f54",
+  "sources": [
+    {
+      "edition": "web-48800429f5b02b61 · 2026-12-28 · 4307141d75e6d28f29c6568d57abd0ae68acb178bccab97e51d7255d1279341c",
+      "id": "source-b0031a91453669f6cee71366",
+      "locator": "https://en.wikipedia.org/wiki/Complex_number",
+      "policy": {
+        "attribution": "Complex number - Wikipedia · web-48800429f5b02b61 · 2026-12-28 · 4307141d75e6d28f29c6568d57abd0ae68acb178bccab97e51d7255d1279341c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Complex number - Wikipedia · web-48800429f5b02b61 · 2026-12-28 · 4307141d75e6d28f29c6568d57abd0ae68acb178bccab97e51d7255d1279341c",
+      "url": ""
+    },
+    {
+      "edition": "web-b8b2c396a1458609 · 2026-12-28 · 97f1e227e5871de58c0a5bb76417613a56006b73edfe3d9d04ffc14bbf9519f1",
+      "id": "source-a605edc62c380169e936dbe3",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1704.06585",
+      "policy": {
+        "attribution": "[1704.06585] On Gauss’s First Proof of the Fundamental Theorem of Algebra · web-b8b2c396a1458609 · 2026-12-28 · 97f1e227e5871de58c0a5bb76417613a56006b73edfe3d9d04ffc14bbf9519f1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1704.06585] On Gauss’s First Proof of the Fundamental Theorem of Algebra · web-b8b2c396a1458609 · 2026-12-28 · 97f1e227e5871de58c0a5bb76417613a56006b73edfe3d9d04ffc14bbf9519f1",
+      "url": ""
+    },
+    {
+      "edition": "web-55203cc538553224 · 2026-12-28 · df3fcf2e0b50dcfcfc9b689f0171e57a4179eeb79a00f379d4370c22eff3ae64",
+      "id": "source-90aaec6b065a1a60911cdde8",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1904.05927",
+      "policy": {
+        "attribution": "[1904.05927] A BRIEF TOUR THROUGH THE HISTORY OF COMPLEX NUMBERS · web-55203cc538553224 · 2026-12-28 · df3fcf2e0b50dcfcfc9b689f0171e57a4179eeb79a00f379d4370c22eff3ae64",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1904.05927] A BRIEF TOUR THROUGH THE HISTORY OF COMPLEX NUMBERS · web-55203cc538553224 · 2026-12-28 · df3fcf2e0b50dcfcfc9b689f0171e57a4179eeb79a00f379d4370c22eff3ae64",
+      "url": ""
+    },
+    {
+      "edition": "web-f74442785eb3b5b3 · 2026-12-28 · 9f9a8721cb5bedc3d4dc9b83e6a1537601d113a0daa9ab3df0d6e266dcb9c7c9",
+      "id": "source-02fa9c7125d7ed793f6f0725",
+      "locator": "https://courses.byui.edu/ECEN150/RLO/ComplexNumbersPhasors/Vectors.html",
+      "policy": {
+        "attribution": "Complex Numbers & Vectors · web-f74442785eb3b5b3 · 2026-12-28 · 9f9a8721cb5bedc3d4dc9b83e6a1537601d113a0daa9ab3df0d6e266dcb9c7c9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Complex Numbers & Vectors · web-f74442785eb3b5b3 · 2026-12-28 · 9f9a8721cb5bedc3d4dc9b83e6a1537601d113a0daa9ab3df0d6e266dcb9c7c9",
+      "url": ""
+    },
+    {
+      "edition": "web-0c86f360a45e9219 · 2026-12-28 · 27925b58acab5ddf9700b9f250b94d608b0dfaf68b05a22f4799e63e1e8bec88",
+      "id": "source-8d8519b84ed9b7e631819bf6",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2603.19208",
+      "policy": {
+        "attribution": "[2603.19208] Quantum theory based on real numbers cannot be experimentally falsified · web-0c86f360a45e9219 · 2026-12-28 · 27925b58acab5ddf9700b9f250b94d608b0dfaf68b05a22f4799e63e1e8bec88",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2603.19208] Quantum theory based on real numbers cannot be experimentally falsified · web-0c86f360a45e9219 · 2026-12-28 · 27925b58acab5ddf9700b9f250b94d608b0dfaf68b05a22f4799e63e1e8bec88",
+      "url": ""
+    },
+    {
+      "edition": "web-3e6ba71666703579 · 2026-12-29 · 2ac1e6e3dbc3bcdb61317aa95660070d46ad67966983a9482684b75323a9722c",
+      "id": "source-7e6ed0b6448ff04030fefa83",
+      "locator": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_algebra",
+      "policy": {
+        "attribution": "Fundamental theorem of algebra - Wikipedia · web-3e6ba71666703579 · 2026-12-29 · 2ac1e6e3dbc3bcdb61317aa95660070d46ad67966983a9482684b75323a9722c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fundamental theorem of algebra - Wikipedia · web-3e6ba71666703579 · 2026-12-29 · 2ac1e6e3dbc3bcdb61317aa95660070d46ad67966983a9482684b75323a9722c",
+      "url": ""
+    },
+    {
+      "edition": "PMC8695381 · 2026-12-28 · 4b11b7b42d852cbb67e41424634479cbce19ca34967db2289d58606cbf325ad1",
+      "id": "source-d221f5ba244478e8e7df5c2a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8695381.1/PMC8695381.1.xml",
+      "policy": {
+        "attribution": "Quantum theory based on real numbers can be experimentally falsified · PMC8695381 · 2026-12-28 · 4b11b7b42d852cbb67e41424634479cbce19ca34967db2289d58606cbf325ad1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quantum theory based on real numbers can be experimentally falsified · PMC8695381 · 2026-12-28 · 4b11b7b42d852cbb67e41424634479cbce19ca34967db2289d58606cbf325ad1",
+      "url": ""
+    }
+  ],
+  "title": "Nombre complexe",
+  "type": "Article"
+}
