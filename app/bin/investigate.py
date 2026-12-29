@@ -113,6 +113,7 @@ def main():
     parser.add_argument("--completion-reason", help="Reason recorded on the published edition to complete.")
     parser.add_argument("--meaning", help="Which subject the title means, in one sentence.")
     parser.add_argument("--cover", help="One thing that readers asked for, to explain among the rest.")
+    parser.add_argument("--outline", action="store_true", help="Use the private discovery outline for the first draft.")
     parser.add_argument("--deadline", type=int, help="Stop live editorial work at this epoch second.")
     parser.add_argument("--tokens", type=int, help="Stop live editorial work before this total volume.")
     parser.add_argument("--authorized-total", type=int)
@@ -284,6 +285,11 @@ def dispatch(args, home, commission, single_creation, budget, replacement, incid
             require(cover is None or 0 < len(cover) <= 500, "Invalid point to cover.")
             if cover and not study.state["turns"] and "cover" not in study.state:
                 study.save(cover=cover)  # A text already begun keeps what it was asked.
+            outline = read_private(home / "outline.json") if getattr(args, "outline", False) else None
+            if outline is not None and not study.state["turns"] and "outline" not in study.state:
+                require(isinstance(outline, dict) and len(canonical(outline)) <= 20000, "Invalid discovery outline.")
+                study.save(outline=outline)
+            require(study.state.get("outline") == outline, "Different discovery outline.", 409)
             require(not args.revision or args.review_original, "Confirm the current original.", 403)
             receipt = acquire(study, team, config, preview=args.action == "preview-agent",
                               check=args.action == "check-agent", editorial_budget=budget)

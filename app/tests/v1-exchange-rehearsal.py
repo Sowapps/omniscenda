@@ -69,7 +69,9 @@ class Rehearsal(unittest.TestCase):
         return exchange.Exchange(home, origin=origin, remote=str(self.remote)), home
 
     def shown(self, home):
-        done = sp.run(["php", "-r", READ, "--", str(APP)], capture_output=True, text=True, timeout=60, env={"PATH": os.environ["PATH"], "OS_PRIVATE_HOME": str(home)})
+        # A new instance has no current edition yet. Never fall back to a developer's working catalogue.
+        env = dict(PATH=os.environ["PATH"], OS_PRIVATE_HOME=str(home), OS_KNOWLEDGE_HOME=str(home.parent / "knowledge"))
+        done = sp.run(["php", "-r", READ, "--", str(APP)], capture_output=True, text=True, timeout=60, env=env)
         self.assertEqual(done.returncode, 0, done.stderr[-2000:])
         return {title: (revision, lead) for title, revision, lead in json.loads(done.stdout).values()}
 
@@ -82,6 +84,12 @@ class Rehearsal(unittest.TestCase):
         def model(prompt, schema, *rest, research=None, usage=None, telemetry=None, quota=None):
             data, _ = json.JSONDecoder().raw_decode(prompt)
             (usage if usage is not None else {}).update(requests=1, total_tokens=200)
+            if "guide" in data:
+                return dict(answers=dict.fromkeys(data["guide"], "À examiner."), topics=[
+                    dict(title="Sujet à part", kind="related", representation="separate-record", rationale="Un autre lieu.")])
+            if "proposals" in data:
+                self.assertNotIn("outline", data)
+                return dict(opinions=[dict(number=1, verdict="open", passage=0, quote="", reason="Lien inconnu.")])
             if "expected" in data:
                 return dict(subject=title, treats=True)
             if "rows" in data:
@@ -93,6 +101,7 @@ class Rehearsal(unittest.TestCase):
             if "article" in data:
                 return dict(decision="approve", parts=dict(lead="Position vérifiée.", section1="Vérifié."), sources={k: "Données." for k in data["sources"]},
                             coverage="Contrôlé.", followup=[], corrections=[], limits=[])
+            self.assertEqual(data["outline"]["topics"][0]["title"], "Sujet à part")
             reads = [research.dispatch("os_read", dict(focus="land", document=f"https://{host}.example.org/")) for host in ("first", "second")]
             refs = [next(iter(row["passages"])) for row in reads]
             return dict(lead=dict(text=f"{title} est un sujet de répétition.", references=refs), limits=[], unsafe="",

@@ -6,7 +6,7 @@ The application can serve the wiki, process requests and run offline tests with 
 
 ## Prepare a worker
 
-Use Linux with procfs, util-linux (prlimit), DNS and a trusted CA store. Install the native Codex CLI on PATH. The adapter checks the 0.179.0 protocol and fails closed on a different version. Qualify changes to the protocol against the worker before updating the version guard. Development clients have separate requirements.
+Use Linux with procfs, util-linux (prlimit), DNS and a trusted CA store. Install the native Codex CLI on PATH. The adapter accepts only the 0.179.0 and 0.180.0 protocols. Qualify changes to the protocol against the worker before updating the version guard. Development clients have separate requirements.
 
 | Worker environment | Value |
 |---|---|

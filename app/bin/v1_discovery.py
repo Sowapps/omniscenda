@@ -43,6 +43,7 @@ BY_TYPE = {
     },
 }
 CLASSIFICATION = ("is_a", "instance_of", "has_subtype", "has_instance")
+REPRESENTATIONS = ("within-subject", "separate-record", "undecided")
 ANSWER_STATES = ("findings", "no-evidence", "supported-absence", "inapplicable", "deferred")
 
 
@@ -114,7 +115,7 @@ def _evidence(ctx, row, raw, revisions, *, support=False):
 def _assessment(raw):
     _fields(raw, "impact uncertainty cost granularity representation followUp rationale trigger")
     assessment = {key: _text(raw, key) for key in ("impact", "uncertainty", "cost", "granularity", "rationale")}
-    assessment["representation"] = _choice(raw, "representation", ("within-subject", "separate-record", "undecided"))
+    assessment["representation"] = _choice(raw, "representation", REPRESENTATIONS)
     assessment["followUp"] = _choice(raw, "followUp", ("intake-only", "reassess", "investigate"))
     if assessment["followUp"] == "reassess":
         assessment["trigger"] = _text(raw, "trigger")

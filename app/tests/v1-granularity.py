@@ -1,0 +1,128 @@
+"""Private discovery in the ordinary title path. Offline, no release or queue mutations."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+import title_acquisition as writer
+import v1_agent_research as author
+import v1_granularity as scope
+from study_run import Stop
+
+
+def topic(title, kind="has_part", choice="separate-record"):
+    return dict(title=title, kind=kind, representation=choice, rationale="Un sujet distinct.")
+
+
+def edition(title, lead):
+    return dict(id=title.lower(), title=title, revision=1, lead=lead, leadRefs=["s"], sources=[dict(id="s")], sections=[])
+
+
+def dossier(record):
+    return SimpleNamespace(title=record["title"], withdrawn=False, links={}, meta=dict(group="exemple"), entry=dict(article=record))
+
+
+class Granularity(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.folder = Path(work.name)
+        self.subject = dict(title="Ascenseur hydraulique", revision=0, cover="Fonctionnement")
+        self.edition = edition("Ascenseur hydraulique", "Dans cet exemple, le vérin de l’ascenseur hydraulique utilise un piston.")
+        self.other = edition("Piston", "Pièce mobile dans un cylindre.")
+        self.known = {}
+        self.catalogue = SimpleNamespace(dossiers=lambda: self.known)
+        self.events = []
+
+    def prepare(self, *topics):
+        def plan(prompt, schema, *args, usage, **kw):
+            self.events.append("plan")
+            data = json.loads(prompt)
+            self.assertNotIn("cover", data["subject"])
+            usage["total_tokens"] = 17
+            return dict(answers=dict.fromkeys(data["guide"], "À vérifier."), topics=list(topics))
+
+        row = writer.outline(self.folder, self.subject, None, plan, 60)
+        self.assertEqual(row["tokens"], 17)
+        return row["plan"]
+
+    def opinion(self, prompt, schema, *args, usage, **kw):
+        self.events.append("review")
+        data = json.loads(prompt)
+        self.assertNotIn("answers", data)
+        self.assertNotIn("cover", data)
+        usage["total_tokens"] = 23
+        return dict(opinions=[dict(number=1, verdict="supported", passage=1, quote="utilise un piston", reason="Cet exemple l’atteste.")])
+
+    def read(self, invoke=None):
+        writer.read_outline(self.folder, self.edition, self.catalogue, invoke or self.opinion, 60, self.events.append)
+        return json.loads((self.folder / "outline-review.json").read_bytes())
+
+    def test_piston_first_or_last_and_repeated_delivery(self):
+        self.known["piston"] = dossier(self.other)
+        plan = self.prepare(topic("Piston"), topic(" PISTON "), topic("Ascenseur hydraulique"))
+        self.assertEqual(len(plan["topics"]), 1)
+        self.assertEqual(self.prepare(), plan)
+        prompt, _ = author.assignment(None, self.subject["title"], cover=self.subject["cover"], outline=plan)
+        self.assertEqual(json.loads(prompt)["outline"], plan)
+        self.assertEqual(json.loads(prompt)["cover"], "Fonctionnement")
+        first = self.read()
+        proof = first["findings"][0]
+        self.assertEqual((proof["target"], proof["revision"], proof["refs"]), ("piston", 1, ["s"]))
+        self.assertEqual(self.read(self.fail), first)
+        self.assertEqual(self.events, ["plan", "review"])
+        self.known.clear()
+        missing = self.read()["findings"][0]
+        self.assertEqual(missing["resolution"], "missing")
+        self.assertNotIn("target", missing)
+        self.assertEqual(self.known, {})
+        self.known["piston"] = dossier(self.other)
+        self.assertEqual(self.read()["findings"], first["findings"])
+        self.other.update(revision=2)
+        again = self.read()
+        self.assertEqual(again["findings"][0]["revision"], 2)
+        self.assertEqual(again["tokens"], 4 * 23)
+
+    def test_conflicting_boundaries_homonyms_and_unknowns_stay_open(self):
+        self.known.update(a=dossier(self.other), b=dossier(edition("Piston (instrument)", "Une autre acception.")))
+        plan = self.prepare(topic("Piston"), topic("Cabine"), topic("cabine", choice="within-subject"),
+                            topic("Mécanisme", "is_a", "undecided"))
+        self.assertEqual(plan["topics"][1]["representation"], "undecided")
+        findings = self.read(self.fail)["findings"]
+        self.assertEqual(findings[0]["resolution"], "ambiguous")
+        self.assertTrue(all(f["status"] == "open" and "target" not in f for f in findings))
+
+    def test_no_proof_without_the_exact_edition_passage_and_its_sources(self):
+        self.known["piston"] = dossier(self.other)
+        self.prepare(topic("Piston"))
+        self.edition["lead"] = "La cabine est actionnée par un vérin."
+        self.assertEqual(self.read()["findings"][0]["status"], "open")
+        self.edition["leadRefs"] = ["unknown"]
+        self.assertNotIn("target", self.read(self.fail)["findings"][0])
+        del self.edition["leadRefs"]
+        self.assertNotIn("target", self.read(self.fail)["findings"][0])
+
+    def test_a_technical_read_failure_keeps_the_subject_and_no_link(self):
+        self.prepare(topic("Piston"))
+
+        def unavailable(*a, **kw):
+            raise RuntimeError("unavailable")
+
+        receipt = self.read(unavailable)
+        self.assertIn("pending", receipt)
+        self.assertEqual(receipt["findings"][0]["status"], "open")
+        self.assertIn("scope review pending", self.events[-1])
+
+    def test_no_forced_parent_and_no_reuse_for_another_subject(self):
+        self.assertEqual(self.prepare()["topics"], [])
+        self.assertEqual(self.read(self.fail)["findings"], [])
+        self.subject["title"] = "Autre"
+        with self.assertRaises(Stop):
+            self.prepare()
+
+
+if __name__ == "__main__":
+    unittest.main()

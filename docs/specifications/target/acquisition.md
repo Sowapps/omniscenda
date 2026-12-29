@@ -2,6 +2,10 @@
 
 ## Granularity before automatic writing
 
+The [current private decision](../current/acquisition.md#granularity-before-automatic-writing) covers title writing and completion. Publication of links and requests for additional subjects retain their own authorization paths.
+
+Qualify the isolated example through the application's own adapter with the exact installed Codex 0.180.0 protocol. Keep 0.179.0 compatibility, account, isolation, quota and unknown-version checks.
+
 For a direct title, a completion or a missing point from a question, OS agents apply the [discovery guide](../../../app/manual/discovery.md) before writing. Consider broader subjects, components and other related subjects. Explain what belongs within this subject, what warrants a distinct knowledge and what remains undecided. The required answer and the boundaries of the knowledge are separate decisions. Never require a single parent or infer one from storage, creation order or title alone.
 
 Keep the proposals private. An independent reader checks the relation against a specific passage and verifies identity before an existing target can be associated. Unclear identities and unsupported links stay open without holding up supported writing. A missing subject is a proposal only. Retrying work or finding a subject later must not duplicate it or trigger another acquisition. A fully answered question needs no writing.

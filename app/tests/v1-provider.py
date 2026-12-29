@@ -417,16 +417,16 @@ class LiveSearch(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "codex_unexpected_turn_item"):
                 self.invoke()
 
-    def test_requires_the_pinned_version_and_chatgpt_before_dispatch(self):
+    def test_requires_a_qualified_version_and_chatgpt_before_dispatch(self):
         service = Service()
         with offline_service(service):
             service.version = "0.179.1"
             with self.assertRaisesRegex(RuntimeError, "codex_protocol_version_unverified"):
                 self.invoke(web=True, searches=[])
-            service.version = "0.179.0"
             service.account_type = "apiKey"
-            with self.assertRaisesRegex(RuntimeError, "chatgpt_account_unverified"):
-                self.invoke(web=True, searches=[])
+            for service.version in ("0.179.0", "0.180.0"):
+                with self.assertRaisesRegex(RuntimeError, "chatgpt_account_unverified"):
+                    self.invoke(web=True, searches=[])
         self.assertEqual(service.turns, 0)
 
     def test_requires_strict_schema_and_isolation_with_web_enabled(self):

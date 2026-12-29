@@ -52,6 +52,7 @@ class Completion(unittest.TestCase):
             def edit(self, minutes, tokens):
                 outer.edits += 1
                 outer.article = self.article
+                outer.assertIn("classification", self.article["outline"]["answers"])
                 outer.assertEqual((minutes, tokens), (writer.MINUTES, writer.TOKENS))
                 pinned = Path(os.environ["OS_KNOWLEDGE_HOME"])
                 original = exchange.Exchange(folder=pinned, release=outer.release).current()
@@ -106,6 +107,10 @@ class Completion(unittest.TestCase):
             return self.result
 
         def answered(prompt, schema, *rest, **options):
+            if "topics" in schema["properties"]:
+                data = json.loads(prompt)
+                self.assertIn("existing", data["subject"])
+                return dict(answers=dict.fromkeys(data["guide"], "À examiner."), topics=[])
             # The mark of a text outside medicine is judged again before its completion. Here the agent keeps it.
             return dict(health="yes", reason="Le sujet reste suivi.") if "health" in schema["properties"] else (invoke or self.invoke)(prompt, schema, *rest, **options)
 
@@ -126,6 +131,7 @@ class Completion(unittest.TestCase):
         self.assertEqual(json.loads((self.trade.current() / "to-complete.json").read_bytes()), {})
         self.assertEqual(self.trade.waiting().keys(), {KEY})
         self.assertEqual(self.article, dict(id=KEY, revision=2, title=TITLE, group=GROUP, clinical=True, reason="short",
+                                           outline=dict(answers=dict.fromkeys(writer.scope.COMMON, "À examiner."), topics=[]),
                                            recover=[dict(statement="Une première mesure compte 789 éléments.", revision=1,
                                                          addresses=["https://example.invalid/register"])]))
         self.assertEqual((done["article"], done["revision"], done["tokens"]), (KEY, 3, 165))

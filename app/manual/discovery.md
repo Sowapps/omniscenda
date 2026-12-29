@@ -1,5 +1,11 @@
 # Related knowledge on a draft
 
+## Automatic writing
+
+Before a new title or completion, the agent answers the same four common questions below. Its outline separates research leads worth a section from proposals for a distinct subject and explains uncertain boundaries. The writer checks those leads against its own sources. A fresh reader checks the accepted edition and the identity of any candidate. The private study keeps the outline and evidence. These records never write draft links, publish relations or submit new requests.
+
+## Draft discovery
+
 Review related knowledge while preparing a P03 proposal. The proposal author opens the questionnaire, selects any applicable subject types and can record unexpected findings. The common questions apply to every selected type. A questionnaire version fixes its question IDs and meaning. The draft's contribution type, such as a new article or correction, is separate from the subject types.
 
 | Operation | Private HTTP route | Purpose |

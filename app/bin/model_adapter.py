@@ -31,7 +31,7 @@ _MAX_SEARCH_ITEMS = 8
 _MAX_SEARCH_VALUES = 8
 _MAX_QUERY_BYTES = 512
 _MAX_URL_BYTES = 2048
-_VERSION = "0.179.0"
+_VERSIONS = ("0.179.0", "0.180.0")
 _PRLIMIT = Path("/usr/bin/prlimit")
 _SHUTDOWN_SECONDS = 8
 _RATE_LIMITS_METHOD = "account/rateLimits/read"
@@ -359,7 +359,7 @@ def _initialize(server):
     if type(agent) is not str:
         raise _Unavailable("codex_protocol_version_unverified")
     match = re.match(r"os_model_adapter/([0-9]+\.[0-9]+\.[0-9]+)(?: |$)", agent)
-    if not match or match[1] != _VERSION:
+    if not match or match[1] not in _VERSIONS:
         raise _Unavailable("codex_protocol_version_unverified")
     if result.get("codexHome") != server.client_home or result.get("platformOs") != "linux":
         raise _Unavailable("codex_isolated_home_unverified")

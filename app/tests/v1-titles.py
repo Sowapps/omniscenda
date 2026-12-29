@@ -43,6 +43,8 @@ def model(topic=1, health="no", forms=(), same=(), treats=True, tokens=0, asked=
         data = json.loads(prompt)
         if asked is not None:
             asked.append(data)
+        if "guide" in data:
+            return dict(answers=dict.fromkeys(data["guide"], "À examiner."), topics=[])
         if "expected" in data:
             return dict(subject="Un autre sujet.", treats=treats)
         if "meaning" in data and "rows" in data:

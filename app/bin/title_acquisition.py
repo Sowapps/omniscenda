@@ -24,10 +24,11 @@ import catalogue_tree as tree  # noqa: E402
 from knowledge_exchange import Catalogue, Exchange, Later, Refused, pack, unchanged  # noqa: E402
 from knowledge_illustration import opinion, place as place_image  # noqa: E402
 from knowledge_losses import compare, forgotten_records  # noqa: E402
-from study_run import DEFAULTS, Stop, StudyRun, lock, need, private  # noqa: E402
-from v1_core import identifier, Problem  # noqa: E402
+from study_run import DEFAULTS, DELIVERY, Stop, StudyRun, lock, need, private  # noqa: E402
+from v1_core import digest, identifier, Problem  # noqa: E402
 from v1_titles import already, completion, plain, published, reject_published  # noqa: E402
 import v1_subjects as subjects  # noqa: E402
+import v1_granularity as scope  # noqa: E402
 
 MINUTES, TOKENS = 15, 1_500_000
 LAYOUT = 120  # Seconds for the layout, never a reason to refuse.
@@ -82,9 +83,10 @@ class Programme:
         return bool(HEALTH.search(title) or HEALTH.search(row["placement"])) and subjects.health(title, meaning, dict(domain=row["domain_fr"], topic=row["topic_fr"]), invoke, usage)
 
 
-def names_of(dossiers):
+def names_of(dossiers, *, visible_only=False):
     """Every name of each published knowledge, with its domain."""
-    return {key: ([d.title, *d.links.get("names", {}).get("forms", [])], d.meta["group"].split("/")[0]) for key, d in dossiers.items()}
+    return {key: ([d.title, *d.links.get("names", {}).get("forms", [])], d.meta["group"].split("/")[0])
+            for key, d in dossiers.items() if not visible_only or not d.withdrawn}
 
 
 def told_apart(dossiers, title, meaning, forms, invoke, usage, apart=()):
@@ -219,6 +221,57 @@ def illustrated(folder, former, entry, invoke, deadline):
     return place_image(assets, placement, article, digest, row["caption"]), row["tokens"]
 
 
+def outline(folder, article, base, invoke, seconds):
+    """Keep the plan with this study, including across a failure before the first draft."""
+    path = folder / "outline.json"
+    subject = {k: article[k] for k in ("title", "meaning", "revision") if k in article}
+    if base:
+        subject["existing"] = subjects.shown(base.entry["article"])
+    if path.exists():
+        row = json.loads(path.read_bytes())
+        need(row["subject"] == digest(subject), "the outline belongs to another subject or edition")
+        return row
+    need(seconds > 0, "time limit reached before discovery")
+    usage = {}
+    try:
+        plan = scope.plan(subject, invoke, usage, min(seconds, 120))
+    except RuntimeError as error:
+        raise Stop(f"discovery before writing was interrupted: {error}") from None
+    row = dict(subject=digest(subject), plan=plan, tokens=usage.get("total_tokens") or 0)
+    private(path, row)
+    return row
+
+
+def read_outline(folder, record, catalogue, invoke, seconds, say):
+    """An independent check on the accepted edition. Findings stay in the private study."""
+    path = folder / "outline.json"
+    if not path.exists():
+        return 0  # Resume a study commissioned before outlines.
+    plan = json.loads(path.read_bytes())["plan"]
+    dossiers = catalogue.dossiers()
+    names = names_of(dossiers, visible_only=True) if plan["topics"] else {}
+    rows = scope.proposals(record, plan, names, dossiers)
+    path = folder / "outline-review.json"
+    stamp = digest([record, rows])
+    old = json.loads(path.read_bytes()) if path.exists() else {}
+    if old.get("stamp") == stamp:
+        return old["tokens"]
+    usage = {}
+    row = dict(stamp=stamp, subject=record["id"], revision=record["revision"])
+    try:
+        row["findings"] = scope.review(record, rows, invoke, usage, min(seconds, 120))
+        if seconds <= 0:
+            row["pending"] = "allowance"
+    except RuntimeError as error:
+        row["pending"] = type(error).__name__
+        row["findings"] = scope.review(record, rows, invoke, usage, 0)
+    if "pending" in row:
+        say("scope review pending: " + row["pending"])
+    row["tokens"] = old.get("tokens", 0) + (usage.get("total_tokens") or 0)
+    private(path, row)
+    return row["tokens"]
+
+
 def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=None, clinical=None, deadline=None, remaining=None, meaning=None, apart=()):
     """Compare, lay out and keep an accepted edition. The former one stays readable until this one is complete."""
     key, number = study["outcome"]["article"], study["outcome"]["articleRevision"]
@@ -256,6 +309,9 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
         # Another subject with this name can have been published during the writing.
         apart = [*apart, *told_apart(known, entry["article"]["title"], meaning, forms, invoke, usage, apart)]
         subject_tokens += usage.get("total_tokens") or 0
+    # Leave time for the delivery itself. A finding never takes priority over an accepted text.
+    free = int(deadline - time.time()) - DELIVERY // 2 if deadline and remaining > subject_tokens else 0
+    subject_tokens += read_outline(folder, entry["article"], catalogue, invoke, free, say)
     if base is not None:
         def bounded(prompt, schema, model, effort, seconds, **options):
             left = int(deadline - time.time())
@@ -396,18 +452,24 @@ def choose(catalogue, release, title, folder, invoke, precision=None):
 
 def write_title(article, exchange, folder, place, started, minutes, tokens, invoke, say, run, base, placement_tokens):
     study_run = run(article, started, folder, place, lambda text, **_: say(text))
+    cost = 0
+    if (folder / "outline.json").exists() or not (study_run.state.get("homes") or study_run.state.get("delivered")):
+        need(study_run.state.get("delivered") or tokens > 0, "token limit reached")
+        planned = outline(folder, article, base, invoke, int(started + minutes * 60 - DELIVERY - time.time()))
+        article["outline"], cost = planned["plan"], planned["tokens"]
     if not study_run.state.get("delivered"):
-        home, study = study_run.edit(minutes, tokens)
+        need(tokens > cost, "token limit reached")
+        home, study = study_run.edit(minutes, tokens - cost)
         spent = study_run.usage()
         try:
             key, number, paid = finish(exchange, study, home, article["group"], invoke, study_run.progress, folder, article.get("forms", ()),
                                        base=base, clinical=article["clinical"], deadline=started + minutes * 60,
-                                       remaining=tokens - spent.get("counted", spent["tokens"]),
+                                       remaining=tokens - cost - spent.get("counted", spent["tokens"]),
                                        meaning=article.get("meaning") or article.get("expected"), apart=article.get("apart", ()))
         except OSError as error:
             raise Later(f"the text is accepted and kept, its delivery waits: {error.strerror or type(error).__name__}") from None
         study_run.save(delivered=dict(article=key, revision=number, group=article["group"]), layoutTokens=paid)
-    used = study_run.usage()["tokens"] + placement_tokens + study_run.state.get("layoutTokens", 0)
+    used = study_run.usage()["tokens"] + placement_tokens + cost + study_run.state.get("layoutTokens", 0)
     return dict(study_run.state["delivered"], title=article["title"], seconds=int(time.time() - started), tokens=used)
 
 
