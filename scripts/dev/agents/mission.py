@@ -7,6 +7,7 @@ import re
 import subprocess as sp
 
 ROOT = Path(__file__).resolve().parents[3]
+os.environ.setdefault('GIT_NO_LAZY_FETCH','1')  # A review is prepared from this repository alone.
 LOCAL = ROOT/'local'
 PRODUCT = 'Sowapps/omniscenda'
 
@@ -64,7 +65,7 @@ def validate(manifest):
 
 def changed(against, base, cwd=None):
     """Every file of a change, as its reviewer receives them and as the acceptance asks for them."""
-    raw=sp.check_output(['git','diff','--name-only','--no-renames','-z',against,base,'--'],cwd=cwd or ROOT,timeout=60,env={**os.environ,'GIT_NO_LAZY_FETCH':'1'})
+    raw=sp.check_output(['git','--no-replace-objects','diff','--name-only','--no-renames','-z',against,base,'--'],cwd=cwd or ROOT,timeout=60)
     return [name.decode() for name in raw.split(b'\0') if name]
 
 

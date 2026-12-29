@@ -51,14 +51,23 @@ def broken(before, after):
     return sorted({row["id"] for _, row in items(before)} - set(kept)), sorted({name for name in kept if kept.count(name) > 1})
 
 
-def problems(names, message, before, after):
+def unproved(before, after, there):
+    """The items that a change writes with a file that the repository does not hold."""
+    former = [row for _, row in items(before)]
+    return sorted(row["id"] for _, row in items(after) if row not in former and not there(row["source"]))
+
+
+def problems(names, message, before, after, there=lambda path: True):
     """What keeps a commit out, in the words of its author. `before` holds no list when the repository had none yet."""
     lost, twice = broken(before, after)
     found = ["an item is written twice: " + ", ".join(twice)] if twice else []  # No reason makes that right.
+    if missing := unproved(before, after, there):
+        found.append("the repository does not hold the file that these items name: " + ", ".join(missing))
+    # A reason names each item that the project gives up.
+    if lost := [name for name in lost if not re.search(rf"\b{name}\b", reason(message))]:
+        found.append("an item disappeared from both lists: " + ", ".join(lost))
     if reason(message):
         return found
-    if lost:
-        found.append("an item disappeared from both lists: " + ", ".join(lost))
     if missing := chapters(names):
         found.append("the chapters of " + " and ".join(missing) + " did not change")
     if product(names) and any(before.values()) and not moved(before, after):
@@ -82,27 +91,40 @@ def texts(revision):
 
 
 def names(*range_):
-    """The changed files. A chapter whose words did not change is none, whatever its mode."""
+    """The changed files. A chapter that is removed, or whose words did not change, brings no specification up to date."""
     rows, found = git("diff", "--raw", "--no-abbrev", "--no-renames", "-z", *range_, "--").stdout.split("\0"), []
     for meta, path in zip(rows[::2], rows[1::2]):
-        _, _, before, after, _ = meta.split()
-        if before != after or not path.startswith(SPECS) or set(after) == {"0"} and set(before) != {"0"}:
+        _, _, before, after, status = meta.split()
+        if not path.startswith(SPECS) or before != after and status != "D":
             found.append(path)
     return found
 
 
-def resolved(message, sides, after):
+def resolved(message, sides, after, there):
     """A merge. What comes from one side was checked there, so only what differs from every side belongs to it."""
     found = []
     own = set.intersection(*(set(one) for one, _ in sides))
     for _, before in sides:
-        found += [text for text in problems([], message, before, after) if text not in found]
+        found += [text for text in problems([], message, before, after, there) if text not in found]
+    # Two sides can give one number to two requests. Both stay, or the message names the one that leaves.
+    titles = {}
+    for _, before in sides:
+        for _, row in items(before):
+            titles.setdefault(row["id"], set()).add(row["title"])
+    kept = {row["title"] for _, row in items(after)}
+    if mixed := sorted(name for name, said in titles.items() if len(said) > 1 and said - kept and not re.search(rf"\b{name}\b", reason(message))):
+        found.append("two requests bear one number and only one is kept: " + ", ".join(mixed))
     if not reason(message):
         if missing := chapters(own):
             found.append("the chapters of " + " and ".join(missing) + " did not change")
-        if product(own) and any(any(before.values()) for _, before in sides) and not any(path.endswith("/progress.md") for path in own):
+        if product(own) and any(any(before.values()) for _, before in sides) and not set.intersection(*(moved(before, after) for _, before in sides)):
             found.append("no item moved in docs/specifications/current/progress.md or target/progress.md")
     return found
+
+
+def holds(revision):
+    """Whether a revision, or the index without one, holds a file."""
+    return lambda path: git("cat-file", "-e", f"{revision}:{path}", check=False).returncode == 0
 
 
 def staged(message):
@@ -112,19 +134,26 @@ def staged(message):
     merging = Path(git("rev-parse", "--path-format=absolute", "--git-path", "MERGE_HEAD").stdout.strip())
     if merging.is_file():
         sides = ["HEAD", *merging.read_text().split()]
-        return resolved(message, [(names("--cached", side), texts(side)) for side in sides], texts(""))
+        return resolved(message, [(names("--cached", side), texts(side)) for side in sides], texts(""), holds(""))
     mine = names("--cached")
-    # Nothing is staged: only the message of the last commit changes, and what that commit holds still needs its reason. The push looks at every commit again.
-    return problems(mine, message, texts("HEAD"), texts("")) if mine else committed("HEAD", message)
+    # Nothing is staged: only the message of the last commit changes, and what that commit holds still needs its reason. Git does not tell this hook that
+    # an amendment also adds a file, so the push looks at every commit again.
+    return problems(mine, message, texts("HEAD"), texts(""), holds("")) if mine else committed("HEAD", message)
 
 
 def committed(revision, message=None):
     message = git("log", "-1", "--format=%B", revision).stdout if message is None else message
     parents = git("rev-list", "--parents", "-n", "1", revision).stdout.split()[1:]
     if len(parents) > 1:
-        return resolved(message, [(names(side, revision), texts(side)) for side in parents], texts(revision))
+        return resolved(message, [(names(side, revision), texts(side)) for side in parents], texts(revision), holds(revision))
     start = parents[0] if parents else git("hash-object", "-t", "tree", "/dev/null").stdout.strip()
-    return problems(names(start, revision), message, texts(parents[0]) if parents else {}, texts(revision))
+    return problems(names(start, revision), message, texts(parents[0]) if parents else {}, texts(revision), holds(revision))
+
+
+def followed(revision):
+    """Whether this commit was made after the lists: the rule does not judge what is older."""
+    parents = git("rev-list", "--parents", "-n", "1", revision).stdout.split()[1:]
+    return any(any(texts(side).values()) for side in parents)
 
 
 def advice(found):

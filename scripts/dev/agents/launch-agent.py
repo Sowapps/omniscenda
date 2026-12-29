@@ -27,27 +27,25 @@ quota=runpy.run_path(str(Path(__file__).with_name('quota.py')))['record']
 def difference(against,base,work):
     """The archive has no Git, so the whole change stands in it as two files."""
     place=work/'REVIEW'
-    local={**os.environ,'GIT_NO_LAZY_FETCH':'1'}
-    require(not sp.run(['git','ls-tree','--name-only',base,'--','REVIEW'],cwd=ROOT,check=True,capture_output=True,env=local).stdout,'The product holds a REVIEW folder')
+    git=['git','--no-replace-objects']
+    require(not place.exists(),'The product holds a REVIEW folder')
     names=changed(against,base,ROOT)
     require(names,'Nothing changed to review')
-    if place.exists():  # A new attempt never trusts what the former one left.
-        shutil.rmtree(place)
     place.mkdir()
-    kept=sp.run(['git','ls-tree','-r','-z','--name-only','--full-tree',base],cwd=ROOT,check=True,capture_output=True,env=local).stdout.decode().split('\0')
-    for name in set(names)&set(kept):
-        # An attribute of the repository can leave a file out of the archive or rewrite it.
+    # An attribute of the repository can leave a file out of the archive. A reader would miss a caller without knowing it.
+    kept=sp.run([*git,'ls-tree','-r','-z','--name-only','--full-tree',base],cwd=ROOT,check=True,capture_output=True).stdout.decode().split('\0')
+    for name in (n for n in kept if n and (n in names or not (work/n).is_file())):
         file=work/name
         file.parent.mkdir(parents=True,exist_ok=True)
-        file.write_bytes(sp.run(['git','cat-file','blob',f'{base}:{name}'],cwd=ROOT,check=True,capture_output=True,timeout=60,env=local).stdout)
+        file.write_bytes(sp.run([*git,'cat-file','blob',f'{base}:{name}'],cwd=ROOT,check=True,capture_output=True,timeout=60).stdout)
     (place/'files.txt').write_text('\n'.join(names)+'\n')
     with (place/'changes.diff').open('wb') as output:
-        sp.run(['git','diff','--no-color','--no-ext-diff','--no-textconv','--binary','--no-renames',against,base,'--'],stdout=output,cwd=ROOT,check=True,timeout=60,env=local)
+        sp.run([*git,'diff','--no-color','--no-ext-diff','--no-textconv','--binary','--no-renames',against,base,'--'],stdout=output,cwd=ROOT,check=True,timeout=60)
 
 
 def checkout(base,work):
     with tempfile.TemporaryFile() as output:
-        sp.run(['git','archive','--format=tar',base],stdout=output,cwd=ROOT,check=True,timeout=60)
+        sp.run(['git','--no-replace-objects','archive','--format=tar',base],stdout=output,cwd=ROOT,check=True,timeout=60)
         output.seek(0)
         with tarfile.open(fileobj=output) as archive:
             require(all(f.isfile() or f.isdir() for f in archive),'Unexpected file in product')
@@ -183,7 +181,9 @@ def execute(args):
                         difference(job['against'],job['base'],delivery/'work')
                 (delivery/'mandate.json').write_text(json.dumps(job,ensure_ascii=False,indent=2)+'\n')
                 delivery.rename(folder)
-        elif 'against' in job:
+        elif 'against' in job:  # A new attempt never trusts what the former one left.
+            shutil.rmtree(work)
+            checkout(job['base'],work)
             difference(job['against'],job['base'],work)
         usage = telemetry.empty()
         started = time.monotonic_ns()

@@ -6,9 +6,11 @@ import re
 import subprocess as sp
 import sys
 import tempfile
+import os
 
 ROOT=Path(__file__).resolve().parents[3]
 TOOLS=Path(__file__).resolve().parent
+os.environ.setdefault("GIT_NO_LAZY_FETCH", "1")  # These checks ask nothing from a remote.
 sys.path.insert(0, str(TOOLS))
 import specifications as specs  # noqa: E402
 
@@ -42,17 +44,22 @@ def main():
     parser.add_argument('action',choices=['staged','message','history','specifications','acceptance'])
     parser.add_argument('value',nargs='?')
     parser.add_argument("--contract")
+    parser.add_argument("--chapters", action="store_true", help="With staged: refuse also what leaves its chapters behind, for a program whose hooks may be absent")
     parser.add_argument("--review", type=int)
     args=parser.parse_args()
     if args.action=='staged':
-        return staged()
+        staged()
+        if args.chapters and (missing := specs.chapters(specs.names('--cached'))):
+            raise ValueError('The chapters of ' + ' and '.join(missing) + ' did not change with this publication')
+        return
     if not args.value:
         parser.error('Supply a message file or commit reference')
     if args.action in ('specifications','acceptance'):
         base=git('rev-parse','--verify','--end-of-options',args.value+'^{commit}').decode().strip()
         start=git('merge-base',base,'HEAD').decode().strip()
         failed = False
-        for revision in git('rev-list', start+'..HEAD').decode().splitlines():
+        head=git('rev-parse','HEAD').decode().strip()
+        for revision in git('rev-list', start+'..'+head).decode().splitlines():
             if found := specs.committed(revision):
                 print(revision[:10], specs.advice(found), file=sys.stderr)
                 failed = True
@@ -61,7 +68,7 @@ def main():
         print('Specifications and lists checked per commit. Review content and acceptance evidence.')
         if args.action == 'acceptance':
             from acceptance import gate
-            gate(base, args.contract, args.review, git)
+            gate(base, args.contract, args.review, git, head)
         return
     if args.action == 'message' and (found := specs.staged(Path(args.value).read_text(encoding='utf-8'))):
         raise ValueError(specs.advice(found))

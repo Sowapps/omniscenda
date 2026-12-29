@@ -33,7 +33,7 @@ def unread(report, names):
     for name in names:
         row = re.compile(rf"\s*[-*]\s+\[?`?{re.escape(name)}`?\]?(?:\([^()]*\))?\s*:\s*(\S.{{9,}})")
         said = [m[1] for line in lines if (m := row.match(line))]
-        if len(said) != 1 or re.search(r"\b(?:non|pas|jamais|not|never)\s+(?:été\s+|been\s+)?(?:lu|relu|ouvert|read|opened)", said[0], re.I):
+        if len(said) != 1 or not said[0].casefold().startswith("lu en entier"):  # The words that the assignment asks for. A part, or the difference alone, is no reading.
             missed.append(name)
     return missed
 
@@ -69,13 +69,13 @@ def measured():
             "The second measure must hold more knowledges than the first one. Give a larger number to --knowledges.")
 
 
-def gate(base, path, issue, git):
+def gate(base, path, issue, git, head):
+    """`head` is the revision whose commits were just checked."""
     require(issue and issue > 0 and path, "Supply the private contract and review issue")
-    head = git("rev-parse", "HEAD").decode().strip()
-    require(not git("status", "--porcelain"), "Review the clean candidate")
-    start = git("merge-base", base, "HEAD").decode().strip()
-    report = verify(ROOT / "local/state/waves" / str(issue), issue, head, contract(path), start, changed(start, head, ROOT))
-    changes = git("diff", "--name-only", base+"..."+head, "--").decode().splitlines()
+    require(git("rev-parse", "HEAD").decode().strip() == head and not git("status", "--porcelain"), "Review the clean candidate")
+    start = git("merge-base", base, head).decode().strip()
+    changes = changed(start, head, ROOT)
+    report = verify(ROOT / "local/state/waves" / str(issue), issue, head, contract(path), start, changes)
     # The number of the version changes nothing that can be measured.
     if any(p == part or p.startswith(part + "/") for p in changes if p != "app/config/version.json" for part in runpy.run_path(str(ROOT / "tools/dev/checks/operations.py"))["MEASURED"]):
         measured()

@@ -21,7 +21,7 @@ VERSION = re.compile(r"v(\d+)\.(\d+)\.(\d+)(?:-r([1-9]\d*))?")
 COMPONENTS = (
     ("échange", ("app/bin/knowledge_exchange.py", "app/bin/knowledge_edition.py", "app/bin/catalogue_tree.py", "app/bin/catalogue_navigation.py", "app/bin/catalogue_delivery.py",
                  "app/bin/check-edition.php", "app/bin/edition-check.py", "app/bin/v1_links.py", "app/bin/knowledge_links.py", "app/bin/knowledge_losses.py")),
-    ("site", ("app/src/", "app/public/", "app/web/", "app/packages/", "app/bootstrap.php", "app/composer.json", "app/composer.lock", "app/bin/console")),
+    ("site", ("app/src/", "app/public/", "app/web/", "app/packages/", "app/bootstrap.php", "app/composer.json", "app/composer.lock", "app/bin/console", "app/config/views.json")),
     ("écriture", ("app/bin/", "app/skills/", "app/config/", "app/requirements/", "app/requirements.txt")),
     ("conteneur", ("docker/",)),
     ("outils", ("scripts/", "tools/")),
@@ -68,7 +68,7 @@ def places(name):
     if name == "site":
         return [*own, ":(glob)app/bin/**/*.php", *taken, *texts]
     if name == "écriture":
-        return [*own, *taken, ":(exclude)app/bin/console", ":(exclude,glob)app/bin/**/*.php", *texts]
+        return [*own, *taken, ":(exclude)app/bin/console", ":(exclude)app/config/views.json", ":(exclude,glob)app/bin/**/*.php", *texts]
     return [*own, *texts]
 
 
@@ -103,12 +103,12 @@ def following(version, kind):
 def main():
     args = [a for a in sys.argv[1:] if a != "--json"]
     if args[:1] == ["next"]:
-        if len(args) > 2:
+        if len(args) > 2 or "--json" in sys.argv:
             sys.exit(__doc__)
         path = ROOT / FILE
         now = json.loads(path.read_bytes())["version"]
         new = following(now, args[1] if len(args) > 1 else "candidate")
-        pending = path.with_suffix(".new")
+        pending = path.with_suffix(f".{os.getpid()}")
         pending.write_text(json.dumps(dict(version=new)) + "\n")
         os.replace(pending, path)
         print(now, "->", new)

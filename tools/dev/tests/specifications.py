@@ -48,6 +48,9 @@ class Gate(unittest.TestCase):
         # An item that leaves both lists, or that stands in both, is no delivery.
         self.assertIn("disappeared from both lists: T01", self.refused(both, todo=HEAD + row("T02"))[0])
         self.assertIn("disappeared from both lists: D01, T01, T02", self.refused(["docs/README.md"], todo="", done="")[0])
+        # A reason that speaks of something else gives up nothing. One that names the item does.
+        self.assertIn("disappeared from both lists: T01", self.refused([CODE], "Specs: up to date - part of T02", todo=HEAD + row("T02"))[0])
+        self.assertEqual(self.refused([CODE], "Specs: up to date - the operator gives up T01", todo=HEAD + row("T02")), [])
         self.assertIn("written twice: T01", self.refused(both, "Fix\n\nSpecs: up to date - part of T01", done=HEAD + row("D01") + row("T01"))[0])
         # Another order or another sentence above the list moves nothing.
         self.assertEqual(len(self.refused(both, todo="Text\n\n" + HEAD + row("T02") + row("T01"))), 1)
@@ -81,6 +84,7 @@ class Repository(unittest.TestCase):
         self.write(self.lists["done"], HEAD + row("D01"))
         for name in (TARGET, CURRENT):
             self.write(name, "one\n")
+            self.write(str(Path(name).parent / "a.md"), "request")
         self.commit("Start\n\nSpecs: up to date - first commit")
         self.specs = runpy.run_path(str(self.root / "tools/dev/git/specifications.py"))
 
@@ -129,11 +133,69 @@ class Repository(unittest.TestCase):
         self.git("update-ref", "refs/remotes/origin/main", "HEAD")
         self.write(CODE, "code")
         tip = self.commit("Fix")
-        self.git("update-ref", "refs/remotes/other/topic", tip)
+        self.git("update-ref", "refs/remotes/other/develop", tip)
+        self.git("update-ref", "refs/remotes/origin/removed", tip)  # The trace of a branch that the remote may have removed.
         self.assertEqual(self.pushed(tip).returncode, 1)
+        self.assertEqual(self.pushed("0" * 64).returncode, 0)
         self.assertEqual(self.pushed(tip, remote="https://example.invalid/y", address="https://example.invalid/y").returncode, 0)
-        self.git("update-ref", "refs/remotes/origin/topic", tip)
+        self.git("update-ref", "refs/remotes/origin/develop", tip)
         self.assertEqual(self.pushed(tip).returncode, 0)
+
+    def test_the_push_judges_no_commit_older_than_the_lists(self):
+        for path in self.lists.values():
+            self.git("rm", "-q", path)
+        self.git("commit", "-qm", "Without lists")
+        self.write(CODE, "code")
+        self.assertEqual(self.pushed(self.commit("Old"), self.git("rev-parse", "HEAD^")).returncode, 0)
+
+    def test_two_requests_with_one_number_both_stay_in_a_merge(self):
+        self.git("checkout", "-qb", "side")
+        self.write(self.lists["todo"], HEAD + row("T01") + row("T02") + row("T03", "Du côté"))
+        self.commit("Side")
+        self.git("checkout", "-q", "main")
+        self.write(self.lists["todo"], HEAD + row("T01") + row("T02") + row("T03", "Du principal"))
+        self.commit("Main")
+        self.git("merge", "-q", "--no-commit", "side", check=False)
+        self.write(self.lists["todo"], HEAD + row("T01") + row("T02") + row("T03", "Du principal"))
+        self.git("add", "-A")
+        self.assertEqual(self.specs["staged"]("Merge"), ["two requests bear one number and only one is kept: T03"])
+        self.write(self.lists["todo"], HEAD + row("T01") + row("T02") + row("T03", "Du principal") + row("T04", "Du côté"))
+        self.git("add", "-A")
+        self.assertEqual(self.specs["staged"]("Merge"), [])
+        # A resolution that adds code moves an item, and a sentence beside the list moves none.
+        for name in (TARGET, CURRENT):
+            self.write(name, "two\n")
+        self.write("app/src/new.php", "code")
+        self.write(self.lists["done"], "A sentence.\n\n" + HEAD + row("D01"))
+        self.git("add", "-A")
+        self.git("commit", "-qm", "Merge")
+        self.assertEqual(self.specs["committed"]("HEAD"), [])  # T04 is new on both sides.
+        self.git("reset", "-q", "--soft", "HEAD^")
+
+    def test_a_program_without_hooks_can_ask_for_the_chapters(self):
+        for name in ("git/git-check.py", "git/acceptance.py"):
+            self.write("tools/dev/" + name, (DEV / name).read_text())
+        for name in ("spec-integrity.py", "knowledge.py"):
+            self.write("tools/dev/" + name, "")
+        self.commit("Tools")
+        self.write("knowledges/x.json", "{}")
+        self.git("add", "-A")
+        ask = lambda *words: sp.run([sys.executable, "-IB", "tools/dev/git/git-check.py", "staged", *words], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(ask().returncode, 0)
+        self.assertIn("target and current did not change", ask("--chapters").stderr)
+        for name in (TARGET, CURRENT):
+            self.write(name, "two\n")
+        self.git("add", "-A")
+        self.assertEqual(ask("--chapters").returncode, 0)
+
+    def test_a_proof_that_the_repository_does_not_hold_is_refused(self):
+        self.write(self.lists["todo"], HEAD + row("T02"))
+        self.write(self.lists["done"], HEAD + row("D01") + row("T01").replace("a.md", "proof.md"))
+        self.git("add", "-A")
+        self.write("docs/specifications/current/proof.md", "only here")
+        self.assertIn("does not hold the file that these items name: T01", self.specs["staged"]("Deliver")[0])
+        self.git("add", "-A")
+        self.assertEqual(self.specs["staged"]("Deliver"), [])
 
     def test_a_mode_is_no_change_of_a_chapter_and_a_first_commit_counts(self):
         self.write(CODE, "code")
@@ -206,9 +268,17 @@ class Versions(unittest.TestCase):
             self.assertEqual(listed, [p for p in names if self.tool["owner"](p) == name], name)
 
     def test_a_wrong_command_writes_nothing(self):
-        before = (DEV.parents[1] / "app/config/version.json").read_bytes()
-        done = sp.run([sys.executable, "-IB", str(DEV / "versions.py"), "next", "candidate", "typo"], capture_output=True)
-        self.assertEqual((done.returncode, (DEV.parents[1] / "app/config/version.json").read_bytes()), (1, before))
+        with tempfile.TemporaryDirectory() as folder:
+            tool, held = Path(folder, "tools/dev/versions.py"), Path(folder, "app/config/version.json")
+            for path in (tool, held):
+                path.parent.mkdir(parents=True)
+            tool.write_bytes((DEV / "versions.py").read_bytes())
+            held.write_text('{"version": "v1.6.0-r1"}')
+            for words in (("candidate", "typo"), ("candidate", "--json"), ("nothing",)):
+                self.assertEqual(sp.run([sys.executable, "-IB", str(tool), "next", *words], capture_output=True).returncode, 1, words)
+                self.assertEqual(held.read_text(), '{"version": "v1.6.0-r1"}')
+            self.assertEqual(sp.run([sys.executable, "-IB", str(tool), "next"], capture_output=True).returncode, 0)
+            self.assertIn("v1.6.0-r2", held.read_text())
 
     def test_every_source_has_one_component(self):
         names = specs.git("ls-files").stdout.splitlines()
@@ -256,7 +326,8 @@ class Lists(unittest.TestCase):
             def ask(*args, cwd=root):
                 return sp.run([sys.executable, "-IB", str(root / "tools/dev/progress.py"), *args], cwd=cwd, capture_output=True, text=True)
             self.assertEqual(ask("done", "T01", "docs/proof (test) [é].md").returncode, 0)
-            self.assertIn("50 %", ask().stdout.splitlines()[0] + " 50 %")
+            self.assertIn("66 % · 2 faits + 1 à faire = 3", ask().stdout.splitlines()[0])
+            self.assertEqual(ask("done", "T01", str(proof)).returncode, 0)  # Its answer was lost, so the same command says the same.
             for wrong in (("add", "Lire", " ", "docs/proof (test) [é].md"), ("add", "Lire", "a | b", "docs/proof (test) [é].md"), ("add", "Lire", "Un", "../x.md"), ("add", "Lire", "Un", "docs")):
                 self.assertEqual(ask(*wrong).returncode, 1, wrong)
             self.assertEqual(ask("add", "Lire", "Deux\nlignes", str(proof), cwd=root / "docs").returncode, 0)
@@ -269,6 +340,8 @@ class Lists(unittest.TestCase):
     def test_an_unreadable_line_is_never_skipped(self):
         with self.assertRaisesRegex(ValueError, "unreadable line"):
             runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + "| T01 | Lire | Un point |\n", "todo")
+        with self.assertRaisesRegex(ValueError, "unreadable line"):
+            runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + row("T01").replace("| T01", "|  T01"), "todo")
 
 
 if __name__ == "__main__":

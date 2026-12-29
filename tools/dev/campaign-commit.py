@@ -454,7 +454,7 @@ class Transaction:
         with directory_at(self.root_fd, ("tools", "dev", "git")) as guard_dir:
             require(read_file(guard_dir, guard.name)[0] is not None and guard_dir is not None,
                     "The staged Git guard is missing")
-        subprocess.run(["python3", "-IB", str(guard), "staged"], cwd=self.root,
+        subprocess.run(["python3", "-IB", str(guard), "staged", "--chapters"], cwd=self.root,
                        env=self.env, pass_fds=self.lock_fds, check=True)
         self.verify_staged(expected, destinations)
         tree = self.git("write-tree").decode().strip()

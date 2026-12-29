@@ -36,7 +36,7 @@ class Review(unittest.TestCase):
             spaced = "- app/new file.py : lu en entier avec ses appels\n"
             write(read + spaced + "ACCEPT")
             self.assertTrue(verify(folder,1,"head","contract","start",[*names,"app/new file.py"]))
-            for text in (read.replace("## Fichiers relus", "## Limites") + "ACCEPT", read.replace("lu en entier avec ses essais", "fichier jamais ouvert, faute de temps") + "ACCEPT"):
+            for text in (read.replace("## Fichiers relus", "## Limites") + "ACCEPT", read.replace("lu en entier avec ses essais", "fichier jamais ouvert, faute de temps") + "ACCEPT", read.replace("lu en entier avec ses essais", "Je n’ai consulté que le diff pour ce fichier.") + "ACCEPT"):
                 write(text)
                 with self.assertRaisesRegex(ValueError, "what was read of"):
                     verify(folder,1,"head","contract","start",names)

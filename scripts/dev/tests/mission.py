@@ -42,8 +42,9 @@ def launch(argv, **kwargs):
     assert "approval_policy=\"never\"" in argv
     assert (kwargs["cwd"] / "app/composer.json").is_file()
     assert not (kwargs["cwd"] / "local").exists()
-    assert (kwargs["cwd"] / "REVIEW/files.txt").read_text() == ".gitattributes\napp/hidden.txt\napp/image.bin\napp/new.txt\n"
+    assert (kwargs["cwd"] / "REVIEW/files.txt").read_text() == "app/hidden.txt\napp/image.bin\napp/new.txt\n"
     assert (kwargs["cwd"] / "app/hidden.txt").read_text() == "Whole\n"  # An attribute cannot hide a changed file.
+    assert (kwargs["cwd"] / "app/caller.txt").read_text() == "Caller\n"
     assert "GIT binary patch" in (kwargs["cwd"] / "REVIEW/changes.diff").read_text()
     assert "+Added" in (kwargs["cwd"] / "REVIEW/changes.diff").read_text()
     assert "Fichiers relus" in argv[-1]
@@ -83,6 +84,8 @@ with tempfile.TemporaryDirectory() as tmp, \
     fixture = Path(tmp) / 'repository'
     (fixture / 'app').mkdir(parents=True)
     (fixture / 'app/composer.json').write_text('{}')
+    (fixture / 'app/caller.txt').write_text('Caller\n')
+    (fixture / '.gitattributes').write_text('app/hidden.txt export-ignore\napp/caller.txt export-ignore\n')
 
     def git(*argv):
         return real_run(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.org',
@@ -92,13 +95,12 @@ with tempfile.TemporaryDirectory() as tmp, \
                         capture_output=True, check=True, text=True).stdout.strip()
 
     git('init', '--template=')
-    git('add', 'app/composer.json')
+    git('add', '.')
     git('commit', '-m', 'Fixture')
     job['against'] = git('rev-parse', 'HEAD')
     (fixture / 'app/new.txt').write_text('Added\n')
     (fixture / 'app/image.bin').write_bytes(bytes(range(256)))
     (fixture / 'app/hidden.txt').write_text('Whole\n')
-    (fixture / '.gitattributes').write_text('app/hidden.txt export-ignore\n')
     git('add', '.')
     git('commit', '-m', 'Change')
     job['base'] = git('rev-parse', 'HEAD')

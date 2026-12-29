@@ -9,7 +9,7 @@ What is to do stands in docs/specifications/target/progress.md, what is done in 
 Development only: no deployment, no acquisition. The version in progress is the one of app/config/version.json.
 """
 from collections import Counter
-from contextlib import contextmanager, nullcontext
+from contextlib import contextmanager
 import fcntl
 import json
 import os
@@ -28,7 +28,7 @@ def rows(text, name):
     """The items of one list, from its text."""
     found = []
     for line in text.splitlines():
-        if re.match(r"\| [DT]\d", line):
+        if re.match(r"\s*\|\s*[A-Z]\s*\d", line):  # Any line that a reader takes for an item is read or refused, never skipped.
             row = ROW.fullmatch(line)
             if row is None:
                 raise ValueError(f"unreadable line in {LISTS[name]}: {line[:80]}")
@@ -42,11 +42,11 @@ def read(name):
 
 
 @contextmanager
-def alone():
-    """One change of the lists at a time in this folder: what one reads is still there when it writes."""
+def alone(changes):
+    """One change of the lists at a time in this folder: what one reads is still there when it writes, and nobody reads one half of a move."""
     folder = os.open((ROOT / LISTS["todo"]).parent, os.O_RDONLY)
     try:
-        fcntl.flock(folder, fcntl.LOCK_EX)
+        fcntl.flock(folder, fcntl.LOCK_EX if changes else fcntl.LOCK_SH)
         yield
     finally:
         os.close(folder)
@@ -133,12 +133,14 @@ def finished(args):
         if any(row["id"] == args[1] for row in todo) and any(row["id"] == args[1] and os.path.normpath(row["source"]) == proof for row in done):
             write("todo", [row for row in todo if row["id"] != args[1]])
             return True
+        # The same command again, after a move that ended without its answer.
+        return any(row["id"] == args[1] and row["source"] == proof for row in done)
     return False
 
 
 def main():
     changes = next((a for a in sys.argv[1:] if a != "--all"), "") in ("done", "add", "plan")
-    with alone() if changes else nullcontext():
+    with alone(changes):
         tell(changes)
 
 
