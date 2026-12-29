@@ -22,7 +22,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b9acccd843b2d434ec83ca09c11858176a30cf725fa41977e9ff22278c5dd7f1": [
+      [
+        158,
+        164,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "ec9c50d208f6b81cda7badd4f6619670f58abc2cf161128847d603fdf847d28a": [
+      [
+        1675,
+        1681,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Vitamine C",
     "proper": false,
