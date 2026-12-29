@@ -139,7 +139,7 @@ def execute(args):
         previous=folder/'status.json'
         work=folder/'work'
         if folder.exists():
-            require(args.retry_failed and previous.is_file() and work.is_dir(),'Existing delivery. Check status.')
+            require(args.retry_failed and previous.is_file() and (work.is_dir() or 'against' in job),'Existing delivery. Check status.')
             record=json.loads(previous.read_text())
             require(record['state']=='failed' and record['fingerprint']==sha(job),'No matching failed job')
         else:
@@ -182,7 +182,8 @@ def execute(args):
                 (delivery/'mandate.json').write_text(json.dumps(job,ensure_ascii=False,indent=2)+'\n')
                 delivery.rename(folder)
         elif 'against' in job:  # A new attempt never trusts what the former one left.
-            shutil.rmtree(work)
+            shutil.rmtree(work,ignore_errors=True)
+            work.mkdir()
             checkout(job['base'],work)
             difference(job['against'],job['base'],work)
         usage = telemetry.empty()

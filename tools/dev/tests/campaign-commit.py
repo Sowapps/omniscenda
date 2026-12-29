@@ -54,7 +54,7 @@ class CampaignCommitTests(unittest.TestCase):
 import sys
 from pathlib import Path
 
-assert sys.argv[1:] == ["staged", "--chapters"]
+assert sys.argv[1:] == ["staged"]
 names = subprocess.check_output(["git", "diff", "--cached", "--name-only"])
 assert b"knowledges/" in names
 assert b"docs/specifications/current/" in names

@@ -452,9 +452,9 @@ class Transaction:
             return self.base
         guard = self.root / "tools/dev/git/git-check.py"
         with directory_at(self.root_fd, ("tools", "dev", "git")) as guard_dir:
-            require(read_file(guard_dir, guard.name)[0] is not None and guard_dir is not None,
-                    "The staged Git guard is missing")
-        subprocess.run(["python3", "-IB", str(guard), "staged", "--chapters"], cwd=self.root,
+            held = read_file(guard_dir, guard.name)[0]
+            require(held is not None and guard_dir is not None, "The staged Git guard is missing")
+        subprocess.run(["python3", "-IB", str(guard), "staged", *(["--chapters"] if b'"--chapters"' in held else [])], cwd=self.root,  # An older one looks at them by itself.
                        env=self.env, pass_fds=self.lock_fds, check=True)
         self.verify_staged(expected, destinations)
         tree = self.git("write-tree").decode().strip()

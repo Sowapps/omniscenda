@@ -21,7 +21,8 @@ VERSION = re.compile(r"v(\d+)\.(\d+)\.(\d+)(?:-r([1-9]\d*))?")
 COMPONENTS = (
     ("échange", ("app/bin/knowledge_exchange.py", "app/bin/knowledge_edition.py", "app/bin/catalogue_tree.py", "app/bin/catalogue_navigation.py", "app/bin/catalogue_delivery.py",
                  "app/bin/check-edition.php", "app/bin/edition-check.py", "app/bin/v1_links.py", "app/bin/knowledge_links.py", "app/bin/knowledge_losses.py")),
-    ("site", ("app/src/", "app/public/", "app/web/", "app/packages/", "app/bootstrap.php", "app/composer.json", "app/composer.lock", "app/bin/console", "app/config/views.json")),
+    ("site", ("app/src/", "app/public/", "app/web/", "app/packages/", "app/bootstrap.php", "app/composer.json", "app/composer.lock", "app/bin/console",
+              "app/config/views.json", "app/config/operations.json", "app/config/extensions.json", "app/config/parameters.json")),
     ("écriture", ("app/bin/", "app/skills/", "app/config/", "app/requirements/", "app/requirements.txt")),
     ("conteneur", ("docker/",)),
     ("outils", ("scripts/", "tools/")),
@@ -39,7 +40,7 @@ def git(*args):
 
 
 def owner(path):
-    if path == FILE or "/" not in path or path.startswith(OUTSIDE) or path.endswith(".gitignore") or path.endswith(".md") and not path.startswith("app/skills/"):
+    if path == FILE or "/" not in path or path.startswith(OUTSIDE) or path.endswith(".gitignore") or path.endswith(".md") and not path.startswith(("app/skills/", "app/config/")):
         return None
     if path.startswith(("app/bin/",)) and path.endswith(".php"):
         return "échange" if path in COMPONENTS[0][1] else "site"
@@ -50,7 +51,7 @@ def owner(path):
 
 
 def version_at(revision):
-    """The number that a commit carries. Before the file existed, the first tag that holds it, or nothing when no tag tells it."""
+    """The number that a commit carries. Before the file existed, the first tag that has this commit in its past, or nothing when no tag tells it."""
     if git("ls-tree", "--name-only", "--full-tree", revision, "--", FILE):
         return json.loads(git("show", f"{revision}:{FILE}"))["version"]
     tags = git("tag", "--contains", revision, "--sort=creatordate", "--list", "v*").split()
@@ -60,7 +61,7 @@ def version_at(revision):
 def places(name):
     """Where the sources of a component stand, for Git. It follows the same rule as `owner`."""
     own = dict(COMPONENTS)[name]
-    exchange, texts = dict(COMPONENTS)["échange"], [f":(exclude,glob){part}**/*.md" for part in own if part.endswith("/") and part != "app/skills/"]
+    exchange, texts = dict(COMPONENTS)["échange"], [f":(exclude,glob){part}**/*.md" for part in own if part.endswith("/") and part not in ("app/skills/", "app/config/")]
     texts += [f":(exclude,glob){part}**/.gitignore" for part in own if part.endswith("/")]
     if name == "échange":
         return list(own)
@@ -68,7 +69,7 @@ def places(name):
     if name == "site":
         return [*own, ":(glob)app/bin/**/*.php", *taken, *texts]
     if name == "écriture":
-        return [*own, *taken, ":(exclude)app/bin/console", ":(exclude)app/config/views.json", ":(exclude,glob)app/bin/**/*.php", *texts]
+        return [*own, *taken, ":(exclude)app/bin/console", *[f":(exclude){path}" for path in dict(COMPONENTS)["site"] if path.startswith("app/config/")], ":(exclude,glob)app/bin/**/*.php", *texts]
     return [*own, *texts]
 
 

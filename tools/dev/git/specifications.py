@@ -13,6 +13,7 @@ TOOL = ROOT / "tools/dev/progress.py"
 SAID = re.compile(r"^Specs: up to date - (.*)$", re.M)
 KNOWLEDGES = ("knowledge/", "knowledges/", "corpus/", "app/catalogue/")
 SPECS = "docs/specifications/"
+AGENTS = ("app/skills/", "app/config/")  # Texts that an agent follows are sources, not documents.
 
 
 def reason(message):
@@ -23,7 +24,7 @@ def reason(message):
 def product(names):
     """Sources of the application and of its engineering agents. Documents and trials are none."""
     return [p for p in names if p != "app/config/version.json" and p.startswith(("app/", "scripts/dev/agents/")) and not p.startswith(("app/tests/", "app/manual/", *KNOWLEDGES))
-            and not (p.endswith(".md") and not p.startswith("app/skills/"))]
+            and not (p.endswith(".md") and not p.startswith(AGENTS))]
 
 
 def chapters(names):
@@ -51,17 +52,17 @@ def broken(before, after):
     return sorted({row["id"] for _, row in items(before)} - set(kept)), sorted({name for name in kept if kept.count(name) > 1})
 
 
-def unproved(before, after, there):
-    """The items that a change writes with a file that the repository does not hold."""
+def unproved(before, after, there, was):
+    """The items that a change writes without their file, and those whose file it takes away."""
     former = [row for _, row in items(before)]
-    return sorted(row["id"] for _, row in items(after) if row not in former and not there(row["source"]))
+    return sorted(row["id"] for _, row in items(after) if not there(row["source"]) and (row not in former or was(row["source"])))
 
 
-def problems(names, message, before, after, there=lambda path: True):
+def problems(names, message, before, after, there=lambda path: True, was=lambda path: True):
     """What keeps a commit out, in the words of its author. `before` holds no list when the repository had none yet."""
     lost, twice = broken(before, after)
     found = ["an item is written twice: " + ", ".join(twice)] if twice else []  # No reason makes that right.
-    if missing := unproved(before, after, there):
+    if missing := unproved(before, after, there, was):
         found.append("the repository does not hold the file that these items name: " + ", ".join(missing))
     # A reason names each item that the project gives up.
     if lost := [name for name in lost if not re.search(rf"\b{name}\b", reason(message))]:
@@ -100,31 +101,53 @@ def names(*range_):
     return found
 
 
-def resolved(message, sides, after, there):
+def resolved(message, sides, after, there, base):
     """A merge. What comes from one side was checked there, so only what differs from every side belongs to it."""
     found = []
-    own = set.intersection(*(set(one) for one, _ in sides))
-    for _, before in sides:
-        found += [text for text in problems([], message, before, after, there) if text not in found]
-    # Two sides can give one number to two requests. Both stay, or the message names the one that leaves.
-    titles = {}
-    for _, before in sides:
+    own = set.intersection(*(set(one) for one, _, _ in sides))
+    for _, before, was in sides:
+        found += [text for text in problems([], message, before, after, there, was) if text not in found]
+    # Two sides can give one new number to two requests. Both stay, or the message names the one that leaves.
+    what, old, given = lambda row: (row["domain"], row["title"], row["source"]), {row["id"] for _, row in items(base)}, {}
+    for _, before, _ in sides:
         for _, row in items(before):
-            titles.setdefault(row["id"], set()).add(row["title"])
-    kept = {row["title"] for _, row in items(after)}
-    if mixed := sorted(name for name, said in titles.items() if len(said) > 1 and said - kept and not re.search(rf"\b{name}\b", reason(message))):
+            if row["id"] not in old:
+                given.setdefault(row["id"], set()).add(what(row))
+    kept = {what(row) for _, row in items(after)}
+    if mixed := sorted(name for name, said in given.items() if len(said) > 1 and said - kept and not re.search(rf"\b{name}\b", reason(message))):
         found.append("two requests bear one number and only one is kept: " + ", ".join(mixed))
     if not reason(message):
         if missing := chapters(own):
             found.append("the chapters of " + " and ".join(missing) + " did not change")
-        if product(own) and any(any(before.values()) for _, before in sides) and not set.intersection(*(moved(before, after) for _, before in sides)):
+        if product(own) and any(any(before.values()) for _, before, _ in sides) and not set.intersection(*(moved(before, after) for _, before, _ in sides)):
             found.append("no item moved in docs/specifications/current/progress.md or target/progress.md")
     return found
 
 
 def holds(revision):
     """Whether a revision, or the index without one, holds a file."""
-    return lambda path: git("cat-file", "-e", f"{revision}:{path}", check=False).returncode == 0
+    listed = git("ls-tree", "-r", "-z", "--name-only", "--full-tree", revision) if revision else git("ls-files", "-z")
+    return set(listed.stdout.split("\0")).__contains__
+
+
+def shared(sides):
+    """The lists as they were before the sides of a merge parted."""
+    base = git("merge-base", *sides, check=False).stdout.strip()
+    return texts(base) if base else {}
+
+
+def amending():
+    """Whether the commit that called this hook rewrites the last one. Git does not say it, its command does."""
+    process = os.getppid()
+    for _ in range(8):
+        try:
+            words = Path(f"/proc/{process}/cmdline").read_bytes().split(b"\0")
+            if any(Path(os.fsdecode(word)).name == "git" for word in words[:1]) and b"commit" in words:
+                return b"--amend" in words
+            process = int(Path(f"/proc/{process}/stat").read_text().rsplit(")", 1)[1].split()[1])
+        except (OSError, ValueError, IndexError):
+            return False
+    return False
 
 
 def staged(message):
@@ -134,20 +157,21 @@ def staged(message):
     merging = Path(git("rev-parse", "--path-format=absolute", "--git-path", "MERGE_HEAD").stdout.strip())
     if merging.is_file():
         sides = ["HEAD", *merging.read_text().split()]
-        return resolved(message, [(names("--cached", side), texts(side)) for side in sides], texts(""), holds(""))
-    mine = names("--cached")
-    # Nothing is staged: only the message of the last commit changes, and what that commit holds still needs its reason. Git does not tell this hook that
-    # an amendment also adds a file, so the push looks at every commit again.
-    return problems(mine, message, texts("HEAD"), texts(""), holds("")) if mine else committed("HEAD", message)
+    else:
+        # An amendment answers for all that the rewritten commit holds.
+        sides = git("rev-list", "--parents", "-n", "1", "HEAD").stdout.split()[1:] if amending() else ["HEAD"]
+    if len(sides) > 1:
+        return resolved(message, [(names("--cached", side), texts(side), holds(side)) for side in sides], texts(""), holds(""), shared(sides))
+    return problems(names("--cached", *sides), message, texts(sides[0]) if sides else {}, texts(""), holds(""), holds(sides[0]) if sides else holds(""))
 
 
-def committed(revision, message=None):
-    message = git("log", "-1", "--format=%B", revision).stdout if message is None else message
+def committed(revision):
+    message = git("log", "-1", "--format=%B", revision).stdout
     parents = git("rev-list", "--parents", "-n", "1", revision).stdout.split()[1:]
     if len(parents) > 1:
-        return resolved(message, [(names(side, revision), texts(side)) for side in parents], texts(revision), holds(revision))
+        return resolved(message, [(names(side, revision), texts(side), holds(side)) for side in parents], texts(revision), holds(revision), shared(parents))
     start = parents[0] if parents else git("hash-object", "-t", "tree", "/dev/null").stdout.strip()
-    return problems(names(start, revision), message, texts(parents[0]) if parents else {}, texts(revision), holds(revision))
+    return problems(names(start, revision), message, texts(parents[0]) if parents else {}, texts(revision), holds(revision), holds(start))
 
 
 def followed(revision):

@@ -65,7 +65,8 @@ class Gate(unittest.TestCase):
     def test_what_is_no_product_needs_nothing(self):
         for names in (["app/tests/x.py"], ["docs/project/README.md"], ["tools/dev/progress.py"], ["app/manual/x.md"], ["app/config/version.json"]):
             self.assertEqual(self.refused(names), [], names)
-        self.assertTrue(self.refused(["app/skills/self-review/SKILL.md"]))  # A skill is what an agent follows.
+        for name in ("app/skills/self-review/SKILL.md", "app/config/guides/acquisition-author.md"):  # What an agent follows is a source.
+            self.assertTrue(self.refused([name]), name)
 
     def test_a_repository_without_lists_keeps_the_former_rule(self):
         self.assertEqual(specs.problems([CODE, TARGET, CURRENT], "Old", {"todo": "", "done": ""}, {"todo": "", "done": ""}), [])
@@ -124,8 +125,24 @@ class Repository(unittest.TestCase):
     def test_a_reason_does_not_leave_with_another_message(self):
         self.write(CODE, "code")
         self.commit("Fix\n\nSpecs: up to date - part of T01, still open")
-        self.assertTrue(self.specs["staged"]("Fix"))
-        self.assertEqual(self.specs["staged"]("Fix\n\nSpecs: up to date - part of T01, still open"), [])
+        hook = self.root / "hooks/commit-msg"
+        self.write("hooks/commit-msg", f"""#!/bin/sh
+exec {sys.executable} -IB -c 'import sys; sys.path.insert(0, "tools/dev/git"); import specifications as s; sys.exit("; ".join(s.staged(open(sys.argv[1]).read())) or 0)' "$1"
+""")
+        hook.chmod(0o755)
+        self.git("add", "-A")
+        self.commit("Hook")
+        self.git("reset", "-q", "--soft", "HEAD^")
+        self.git("reset", "-q")
+
+        def ask(*words):
+            return sp.run(["git", "-c", "user.name=T", "-c", "user.email=t@example.invalid", "-c", f"core.hooksPath={hook.parent}", "commit", "-q", *words], cwd=self.root, capture_output=True, text=True).returncode
+        self.assertEqual(ask("--amend", "-m", "Fix"), 1)
+        self.write("README.md", "x")
+        self.git("add", "README.md")
+        self.assertEqual(ask("--amend", "-m", "Fix"), 1)  # Another file with it hides nothing.
+        self.assertEqual(ask("--amend", "-m", "Fix\n\nSpecs: up to date - part of T01, still open"), 0)
+        self.assertEqual(ask("--allow-empty", "-m", "Nothing"), 0)  # It holds nothing of the commit before.
 
     def test_only_the_same_remote_vouches_for_a_commit(self):
         self.git("remote", "add", "origin", "https://example.invalid/x")
@@ -188,7 +205,20 @@ class Repository(unittest.TestCase):
         self.git("add", "-A")
         self.assertEqual(ask("--chapters").returncode, 0)
 
+    def test_a_new_title_on_one_side_is_no_second_request(self):
+        self.git("checkout", "-qb", "side")
+        self.write(self.lists["todo"], HEAD + row("T01", "Un autre titre") + row("T02"))
+        self.commit("Side")
+        self.git("checkout", "-q", "main")
+        self.write("b.txt", "main")
+        self.commit("Main")
+        self.git("merge", "-q", "--no-ff", "-m", "Merge", "side")
+        self.assertEqual(self.specs["committed"]("HEAD"), [])
+
     def test_a_proof_that_the_repository_does_not_hold_is_refused(self):
+        self.git("rm", "-q", "docs/specifications/current/a.md")
+        self.assertIn("does not hold the file that these items name: D01", self.specs["staged"]("Clean")[0])
+        self.git("reset", "-q", "--hard")
         self.write(self.lists["todo"], HEAD + row("T02"))
         self.write(self.lists["done"], HEAD + row("D01") + row("T01").replace("a.md", "proof.md"))
         self.git("add", "-A")
@@ -342,6 +372,8 @@ class Lists(unittest.TestCase):
             runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + "| T01 | Lire | Un point |\n", "todo")
         with self.assertRaisesRegex(ValueError, "unreadable line"):
             runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + row("T01").replace("| T01", "|  T01"), "todo")
+        with self.assertRaisesRegex(ValueError, "unreadable line"):
+            runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + row("T01")[2:], "todo")
 
 
 if __name__ == "__main__":

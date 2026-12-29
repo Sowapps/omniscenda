@@ -28,7 +28,7 @@ def rows(text, name):
     """The items of one list, from its text."""
     found = []
     for line in text.splitlines():
-        if re.match(r"\s*\|\s*[A-Z]\s*\d", line):  # Any line that a reader takes for an item is read or refused, never skipped.
+        if re.match(r"\s*\|?\s*[A-Z]\s*\d+\s*\|", line):  # Any line that a reader takes for an item is read or refused, never skipped.
             row = ROW.fullmatch(line)
             if row is None:
                 raise ValueError(f"unreadable line in {LISTS[name]}: {line[:80]}")
