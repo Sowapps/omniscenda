@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Cette technique de transcriptomique mesure l’expression des gènes cellule par cellule en séquençant l’ARN, puis en analysant les données en plusieurs étapes informatiques.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "sequencage-de-l-arn-en-cellule-unique",
+  "filename": "article-c9bfe673344bd469f19127ee.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "bdb1e2334d8ab01e1ffb81374de69e9fc022e5874b4c796e22b1eab70213558a",
+    "layout.json": "bfa9a748c419a4c22cb68076926d18e417f788728acb53aff021a942cf138a58",
+    "links.json": "ede11f9770dd43cbaf465dc0d0e30c777d438f53b83464b644d71ff4d421312b",
+    "record.json": "2b845db0db8df6f6d96083eb9e81355e88ff15860bd44a8708784bd14ac23d45"
+  }
+}
