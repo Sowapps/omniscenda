@@ -14,9 +14,9 @@ Before retiring installed copies, check the installed inventory against the pres
 
 | Destination or status | Count | Register labels |
 | --- | ---: | --- |
-| [docs/governance/supervision.md#communication](../../docs/governance/supervision.md#communication) | 32 | SOHUBLINK-01, CONTEXT-01, QUIET-01, CODEWORDS-02, ONEPLAN-01, PLANONCE-03, LISTS-03, LISTS-01, DEVREPORT-02, DEVREPORT-01, AGENTROLE-02, AGENTROLE-01, WHOACTS-01, OLDPLAN-01, NEXTSTEP-01, ASKBOTH-01, CLEAR-01, ACQREPORT-01, PANEL-01, EXPLICIT-01, VERBATIM-01, FINISH-01, REPORT-02, ASK-02, ASK-01, REMOTE-01, QUESTIONS-01, CONSOLE-01, TERM-01, PROGRESS-01, SCOPE-01, REPORT-01 |
+| [docs/governance/supervision.md#communication](../../docs/governance/supervision.md#communication) | 33 | SOHUBLINK-01, CONTEXT-01, QUIET-01, CODEWORDS-02, ONEPLAN-01, PLANONCE-03, LISTS-03, LISTS-01, DEVREPORT-02, DEVREPORT-01, AGENTROLE-02, AGENTROLE-01, WHOACTS-01, OLDPLAN-01, NEXTSTEP-01, ASKBOTH-01, CLEAR-01, ACQREPORT-01, PANEL-01, EXPLICIT-01, VERBATIM-01, FINISH-01, REPORT-02, ASK-02, ASK-01, REMOTE-01, QUESTIONS-01, CONSOLE-01, TERM-01, PROGRESS-01, SCOPE-01, REPORT-01, LOTS-03 |
 | [docs/governance/supervision.md#records](../../docs/governance/supervision.md#records) | 13 | OPSREF-01, PROMPTS-03, LOOKFIRST-01, SCRIPTS-01, LOCAL-01, PROC-03, PROCEDURE-01, SAMEPLAN-01, RULEDOC-01, RULE-01, PROOF-01, KEEP-01, LEAN-02 |
-| [docs/governance/supervision.md#delivery](../../docs/governance/supervision.md#delivery) | 26 | BRANCHLIFE-01, ADPSTANDARD-01, WHOLEREVIEW-01, BRANCHLOT-01, FORGESITE-01, MEASUREONCE-01, FIRSTREVIEW-01, SAMEHOST-01, LOTS-03, ONETEST-03, ONETEST-02, ONETEST-01, SOHUBBUTTON-01, TESTS-01, DEPLOYASK-01, PLACES-01, DEPLOY-01, LOSS-01, PROMPTS-02, PROMPTS-01, PROC-04, VIEWS-02, LEAN-01, VISUAL-01, OPS-01, REUSE-01 |
+| [docs/governance/supervision.md#delivery](../../docs/governance/supervision.md#delivery) | 25 | BRANCHLIFE-01, ADPSTANDARD-01, WHOLEREVIEW-01, BRANCHLOT-01, FORGESITE-01, MEASUREONCE-01, FIRSTREVIEW-01, SAMEHOST-01, ONETEST-03, ONETEST-02, ONETEST-01, SOHUBBUTTON-01, TESTS-01, DEPLOYASK-01, PLACES-01, DEPLOY-01, LOSS-01, PROMPTS-02, PROMPTS-01, PROC-04, VIEWS-02, LEAN-01, VISUAL-01, OPS-01, REUSE-01 |
 | [docs/governance/supervision.md#resources](../../docs/governance/supervision.md#resources) | 9 | COSTMEASURE-01, SLOTS-01, HOSTLOAD-01, WINDOW-01, COST-01, NATIVE-01, QUOTA-01, CLAUDE-01, ISO-02 |
 | [docs/governance/supervision.md#hosting](../../docs/governance/supervision.md#hosting) | 4 | NOSIW-01, HOSTTASK-01, DOCKER-02, RELAY-01 |
 | [docs/governance/supervision.md#acquisition](../../docs/governance/supervision.md#acquisition) | 44 | ACQCUT-01, QUOTAKEPT-01, PLANSCOPE-01, PACE-04, PROOFKIND-02, PACE-03, PROOFKIND-01, ACQQUEUE-02, HOSTLOAD-02, HOMONYMS-01, MEANING-01, LINKCASE-01, PARALLEL-01, APART-01, WHERE-01, NOHAND-02, NOHAND-01, OSPROCESS-01, REQUEST-01, FORMAT-01, CHALLENGE-01, PROCESS-01, SOURCES-01, DEPTH-15, OSINTAKE-05, OSINTAKE-04, OSINTAKE-03, OSINTAKE-02, DEPTH-12, DEPTH-10, DEPTH-09, DEPTH-07, DEPTH-06, DEPTH-05, OSINTAKE-01, CONTENT-01, SIZE-01, BATCHPUSH-01, NAV-01, PATH-01, ARBO-01, DEPTH-04, DEPTH-03, DEPTH-02 |
@@ -45,7 +45,7 @@ Before retiring installed copies, check the installed inventory against the pres
 | LISTS-02 | LISTS-01 and LISTS-03 govern versioned counts. The former private lists remain the baseline until the tools cutover. |
 | PACE-01 | PACE-03 and PACE-04 refine activity detection and the interim pace. Effective thresholds need qualification. |
 | PLANONCE-02, PLANONCE-01 | PLANONCE-03 governs paired card and text delivery. |
-| LOTS-02, LOTS-01 | LOTS-03 restores a delivery lot. ADPSTANDARD-01 adds the final assessment after delivery. |
+| LOTS-02, LOTS-01 | [LOTS-03 and ADPSTANDARD-01](supervision.md#communication) require a delivery lot followed by the final assessment. |
 | MEPFORM-01 | SOHUBBUTTON-01 replaces the two choices with one positive action. |
 | ACQQUEUE-01 | ACQQUEUE-02 and PARALLEL-01 replace the fixed size. The stop overrides queue filling. |
 | TNR-01 | TESTS-01 and ONETEST-01 through ONETEST-03 govern focused checks. |
