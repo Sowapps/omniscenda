@@ -8,7 +8,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "a6354387be0e0fec62ccd577efccce415fb9ccea0071ddd43cfe6e37ff7360d9": [
+      [
+        57,
+        63,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "3011629d7baf4e6339fc8df34157a0f9f497c85cdbf02ba111d4ef5c1b4b27b6": [
+      [
+        806,
+        812,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Mont Whitney",
     "proper": true,
