@@ -59,9 +59,21 @@
   "refused": {
     "226d2c12e8809a46a4c4f0921b083a7bcdded53b078dcdbbd94924b8d177af4b": [
       [
+        1896,
+        1903,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
         1994,
         2001,
         "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "eea261a8e65c5e8d2fc7e13a087cdb5f9b6c2e77148537e98313cdada938a8c9": [
+      [
+        1366,
+        1373,
+        "article-b1bfda279b4e8b51560da730"
       ]
     ]
   },
