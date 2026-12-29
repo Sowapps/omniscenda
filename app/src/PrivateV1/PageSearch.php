@@ -18,9 +18,25 @@ final class PageSearch
     /** Return the same comparison and choices to every reader of a single authorized projection. */
     public static function lookup(array|PageRows $pages, string $query, string $lang, ?int $enough = null): array
     {
-        $filter = MeasureQuery::parse($query, $lang);
+        $refused = null;
+        try {
+            $filter = MeasureQuery::parse($query, $lang);
+        } catch (\InvalidArgumentException $error) {
+            [$filter, $refused] = [null, $error];
+        }
         if ($filter === null) {
-            return ['hits'=>self::textMatches($pages, $query, $lang, $enough)];
+            $asked = FactSearch::parse($query, $lang);
+            if ($asked === null) {
+                return $refused === null ? ['hits'=>self::textMatches($pages, $query, $lang, $enough)] : throw $refused;
+            }
+            // A comparison that the strict grammar refuses stays refused for the subjects of its groups.
+            $found = FactSearch::find($pages, $asked, $lang, $enough, $refused !== null && MeasureQuery::owns($query));
+            if ($refused !== null && $found['hits'] === []) {
+                throw $refused;
+            }
+            // A condition written with a sign wants values. In words it is also an ordinary question, so its passages follow.
+            $texts = $asked['sign'] || $refused !== null ? [] : self::textMatches($pages, $query, $lang, $enough);
+            return ['hits'=>self::together($texts, $found['hits']), 'stated'=>['condition'=>$asked['condition'], 'near'=>$found['hits'] === [] && $texts === [] ? $found['near'] : []]];
         }
         if ($filter['property'] === null) {
             return ['hits'=>[], 'comparison'=>$filter, 'choices'=>MeasureGuide::choices($filter, $lang)];
@@ -29,11 +45,29 @@ final class PageSearch
         $comparable = false;
         $explanations = null;
         $hits = MeasureFacts::find($pages, $filter, $lang, $comparable, $explanations);
+        // A subject whose text gives a more precise nature, such as an artificial lake, stands outside the strict groups. A dwarf planet is no planet.
+        $asked = $filter['asOf'] === null && $filter['scope'] === 'current' && $filter['category'] !== 'planet' ? FactSearch::parse($query, $lang) : null;
+        if ($asked !== null) {
+            $hits = [...$hits, ...FactSearch::find($pages, $asked, $lang, $enough, true)['hits']];
+        }
         return [
             'hits'=>$hits,
             'comparison'=>$filter + ['comparable'=>$comparable],
             'comparisonExplanations'=>$explanations,
         ];
+    }
+
+    /** A page that bears the words of the question comes first, then the facts, then the other passages. A page stands once. */
+    private static function together(array $texts, array $facts): array
+    {
+        $rows = [];
+        $names = ['Titre exact', 'Autre nom', 'Exact title', 'Other name'];
+        foreach ([array_filter($texts, static fn(array $hit): bool => in_array($hit['reason'], $names, true)), $facts, $texts] as $part) {
+            foreach ($part as $hit) {
+                $rows[$hit['id']] ??= $hit;
+            }
+        }
+        return array_values($rows);
     }
 
     /** @return list<array<string,mixed>> */
@@ -276,6 +310,7 @@ final class PageSearch
             }
         };
         $collect($page['body']);
+        array_push($texts, ...FactSearch::marks($page, $page['lang'] ?? 'fr'));
         $texts = array_filter($texts, static fn(mixed $text): bool => is_string($text) || is_int($text) || is_float($text));
         return implode(' ', array_unique(self::tokens(implode("\n", $texts))));
     }
@@ -612,7 +647,7 @@ final class PageSearch
     }
 
     /** Normalize selected text without translating it or indexing other variants. */
-    private static function tokens(string $text, array $needles = []): array
+    public static function tokens(string $text, array $needles = []): array
     {
         $normalized = \Normalizer::normalize($text, \Normalizer::FORM_KD);
         if ($normalized === false) {

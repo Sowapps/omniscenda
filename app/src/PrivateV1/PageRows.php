@@ -47,6 +47,12 @@ final class PageRows implements \ArrayAccess, \Countable, \IteratorAggregate
         }
     }
 
+    /** The sentences that state the values of a page. */
+    public function proofs(string $id): array
+    {
+        return $this->shelf->part('about', $id)['proofs'] ?? [];
+    }
+
     public function offsetExists(mixed $offset): bool
     {
         return isset($this->changed[$offset]) || isset($this->shelf->section($this->kind . ' places')[$offset]);
@@ -95,7 +101,7 @@ final class PageRows implements \ArrayAccess, \Countable, \IteratorAggregate
         }
         $page['edition'] = $this->shelf->meta('edition');
         if ($this->kind === 'read') {
-            $page['words'] = $this->wordsOf($id);
+            $page['words'] = FactSearch::unmarked($this->wordsOf($id));
         }
         if ($this->kind !== 'extracts') {
             $page['url'] = $this->shelf->section($this->kind . ' urls')[$id];

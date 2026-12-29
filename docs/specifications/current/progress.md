@@ -60,3 +60,6 @@ Every item of the project that is delivered, with the version that brought it an
 | T01 | Écrire | Chiffres et dates structurés dans les nouvelles fiches | 1.6.0 | [v1-details.py](../../../app/tests/v1-details.py) |
 | T02 | Écrire | Relations typées entre sujets, avec ce qui manque signalé | 1.6.0 | [stated-facts.php](../../../app/tests/stated-facts.php) |
 | T06 | Écrire | Proposer les sujets liés qui manquent | 1.6.0 | [facts.md](facts.md) |
+| T14 | Lire | Recherche de mesures au-delà des neuf groupes actuels | 1.6.0 | [fact-search.php](../../../app/tests/fact-search.php) |
+| T15 | Lire | Expliquer pourquoi un résultat répond à la recherche | 1.6.0 | [facts.md](facts.md) |
+| T18 | Lire | Retrouver un fait seul ou une partie seule | 1.6.0 | [fact-search.php](../../../app/tests/fact-search.php) |

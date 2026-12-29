@@ -14,11 +14,8 @@ Every item of the project that is not delivered, with the version that will hold
 | T11 | Échanger | Règle de conservation des dossiers d'écriture | | [exchange.md](exchange.md) |
 | T12 | Échanger | Fiches composées avec leurs fichiers joints | | [publication.md](publication.md) |
 | T13 | Échanger | Publier au-delà de 10 000 fiches sans tout relire | | [publication.md](publication.md) |
-| T14 | Lire | Recherche de mesures au-delà des neuf groupes actuels | 1.6.0 | [reader.md](reader.md) |
-| T15 | Lire | Expliquer pourquoi un résultat répond à la recherche | 1.6.0 | [reader.md](reader.md) |
 | T16 | Lire | Fiches dans d'autres langues | | [reader.md](reader.md) |
 | T17 | Lire | Renommer une fiche en voyant les effets avant | 1.6.0 | [reader.md](reader.md) |
-| T18 | Lire | Retrouver un fait seul ou une partie seule | 1.6.0 | [reader.md](reader.md) |
 | T19 | Lire | Aperçu des changements d'un modèle de page | | [reader.md](reader.md) |
 | T20 | Contrôler | Avoir une fiche pour chaque source importante | | [decisions.md](decisions.md) |
 | T21 | Contrôler | Voir les fiches touchées quand une source change | 1.6.0 | [decisions.md](decisions.md) |

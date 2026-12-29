@@ -42,7 +42,7 @@ PACKAGE = {"Accept": "application/vnd.os.pages+json"}
 LIMITS = {
     "reading": {
         "prepare the pages": (128, 60, 80), "prepare the pages beside the visits": (128, 60, 80), "home": (64, .6, 0), "page": (64, .3, 0), "technical view": (64, .3, 0), "reading copy": (64, .3, 0), "domain": (64, .3, 0),
-        "search a frequent word": (64, .3, 0), "search a rare word": (64, .3, 0), "search two words": (64, .3, 0), "search a measure": (64, .3, 0), "history": (64, .4, 0),
+        "search a frequent word": (64, .3, 0), "search a rare word": (64, .3, 0), "search two words": (64, .3, 0), "search a measure": (64, .3, 0), "search a fact": (64, .3, 0), "history": (64, .4, 0),
         "source": (64, .3, 0), "older address": (64, .3, 0), "page unknown": (64, .3, 0), "page during a preparation": (64, .5, 80),
     },
     "exchange": {
@@ -425,7 +425,7 @@ def reading(table, site, facts, place, env, cache):
     for name, path, expected in (
             ("home", "/fr/wiki/", 200), ("page", address, 200), ("technical view", address + "/technical", 200), ("reading copy", address + "/markdown", 200), ("domain", "/fr/wiki/?domain=medecine", 200),
             ("search a frequent word", "/fr/wiki/?q=eau", 200), ("search a rare word", "/fr/wiki/?q=mitochondrie", 200), ("search two words", "/fr/wiki/?q=guerre+mondiale", 200),
-            ("search a measure", "/fr/wiki/?q=montagnes+de+plus+de+4+000+m", 200), ("history", f"/fr/history/{facts['revised']}", 200), ("source", f"/fr/sources/{facts['source']}", 200),
+            ("search a measure", "/fr/wiki/?q=montagnes+de+plus+de+4+000+m", 200), ("search a fact", "/fr/wiki/?q=histoire+avant+1900", 200), ("history", f"/fr/history/{facts['revised']}", 200), ("source", f"/fr/sources/{facts['source']}", 200),
             ("older address", "/reader?slug=" + urllib.request.quote(slug), 302), ("page unknown", "/fr/wiki/adresse-inconnue", 404)):
         results = [site.get(path) for _ in range(3)]
         slowest = max(r[3] for r in results)

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /** What a text states reaches its page only, with the exact value and its sources, and never moves an address. No network, no private instance. */
 
-use App\PrivateV1\{InstalledCatalogue, StatedFacts};
+use App\PrivateV1\{FactSearch, InstalledCatalogue, StatedFacts};
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -34,6 +34,8 @@ try {
     $check($page['type'] === 'Lac artificiel' && count($page['facts']) === 2, 'A fact already in the record is not repeated, and one outside its passage is refused.');
     $check(array_intersect_key($page['facts'][1], ['label'=>1, 'value'=>1, 'refs'=>1]) === ['label'=>'Altitude', 'value'=>'environ 140 m', 'refs'=>['s1']], 'A fact shows the words of the text with the sources of its passage.');
     $check(array_column($page['relations'], 'kind', 'target') === [$bound=>'located_in', $place=>'located_in'], 'A relation of the record stays, and a stated one is added.');
+    $proofs = StatedFacts::proofs($row);
+    $check($proofs === [FactSearch::anchor(['title'=>'Altitude', 'value'=>'environ 140 m'])=>$lead, FactSearch::anchor(['title'=>'Durée des travaux', 'value'=>'5 ans'])=>$body], 'Each value keeps the very sentence that states it.');
     $check(array_diff_key($page, ['type'=>1, 'facts'=>1, 'relations'=>1]) === array_diff_key($row, ['type'=>1, 'facts'=>1, 'relations'=>1]), 'No word of the record changes.');
 
     $bare = StatedFacts::bare($page);
@@ -51,6 +53,9 @@ try {
         $write(['read'=>[hash('sha256', $range)], 'facts'=>[[hash('sha256', $range), strpos($range, $part), strpos($range, $part) + strlen($part), 'Mesure']]] + $details);
         $check(StatedFacts::added([$lake=>['lead'=>$range, 'sections'=>[], 'facts'=>[]] + $row])[$lake]['facts'] === [], "A part of a range or of a rate was shown: $part");
     }
+    $long = 'Le Dr. Martin et M. Paul ont mesuré, avec J. Dupont, une hauteur de 12 m' . str_repeat(', puis encore une fois au même endroit', 12) . '. La suite.';
+    $write(['read'=>[hash('sha256', $long)], 'facts'=>[[hash('sha256', $long), strpos($long, '12 m'), strpos($long, '12 m') + 4, 'Hauteur']]] + $details);
+    $check(array_values(StatedFacts::proofs(['lead'=>$long, 'sections'=>[], 'facts'=>[]] + $row)) === [substr($long, 0, -strlen(' La suite.'))], 'A long sentence with abbreviations proves its value whole.');
     foreach (['Il est créé en 1964 par une loi.'=>'1964', "Il mesure 1\u{202F}274\u{202F}m."=>"1\u{202F}274\u{202F}m", 'Il fait environ 15 millions de degrés Celsius.'=>'environ 15 millions de degrés Celsius'] as $sentence => $part) {
         $write(['read'=>[hash('sha256', $sentence)], 'facts'=>[[hash('sha256', $sentence), strpos($sentence, $part), strpos($sentence, $part) + strlen($part), 'Mesure']]] + $details);
         $check(count(StatedFacts::added([$lake=>['lead'=>$sentence, 'sections'=>[], 'facts'=>[]] + $row])[$lake]['facts']) === 1, "A whole value was refused: $part");

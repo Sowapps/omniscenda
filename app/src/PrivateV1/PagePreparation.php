@@ -255,6 +255,9 @@ final class PagePreparation
                 if (isset($page['technical'], $only['ids'][$id])) {
                     $row['edges'] = ReadingRecords::edges($frame[0][$id], $page['technical']);
                 }
+                if (isset($page['technical'], $view['catalog'][$id])) {
+                    $about['proofs'] = StatedFacts::proofs(['id'=>$id] + $view['catalog'][$id]);
+                }
                 $about['citations'] = ReadingSource::fromPages($frame[0], [$id=>$page], $this->lang);
                 foreach ($about['citations'] as $key => $record) {
                     foreach ($record['references'] as $reference) {

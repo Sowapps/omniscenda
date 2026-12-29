@@ -204,7 +204,8 @@ final class MeasureFacts
         ));
     }
 
-    private static function directFacts(array $nodes): \Generator
+    /** The facts that a page states of its own subject. */
+    public static function directFacts(array $nodes): \Generator
     {
         foreach ($nodes as $node) {
             if (in_array($node['kind'], ['section', 'layout'], true)) {

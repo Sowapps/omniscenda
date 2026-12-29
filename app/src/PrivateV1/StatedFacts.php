@@ -47,6 +47,8 @@ final class StatedFacts
         . '|(?:nano|micro|milli|centi|déci|hecto|kilo|méga|giga|téra)?(?:mètres?|grammes?|litres?|secondes?|watts?|hertz|joules?|calories?|pascals?|volts?|octets?)|kilos?|tonnes?|hectares?|minutes?|heures?|jours?|semaines?|mois|ans?|années?|siècles?'
         . '|degrés?|kelvins?|bars?|moles?|euros?|dollars?|francs?|milliers?|millions?|milliards?|billions?|trillions?)[²³]?(?![\p{L}\p{N}_\'’]))';
     private const PER = '(?:litres?|kilos?|kilogrammes?|grammes?|mètres?|kilomètres?|hectares?|tonnes?|heures?|secondes?|minutes?|jours?|semaines?|mois|an|année|personnes?|habitants?|tête|unité|k?m[²³]?|k?g|[mcd]?[lL]|h|s|min|ha)\b';
+    /** A sentence ends before a capital letter, a figure or an opening mark, and never after « Dr. », « M. » or an initial. A blank line ends it too. */
+    private const SENTENCE = '/(?<=[.!?…])(?<!\b\p{L}\.)(?<!\b(?i:mm|dr|st|pp|cf|av|no|al|éd|ex)\.)(?<!\b(?i:mme|ste|env|apr|vol|fig|art)\.)(?<!\b(?i:chap)\.)\s+(?=[\p{Lu}\p{N}«“(])|[ \t]*\r?\n[ \t]*\r?\n\s*/u';
 
     /** What this subject is, in the words of the passage that says it. Another passage says nothing of it. */
     private static function nature(array $data, array $passages): ?string
@@ -106,6 +108,31 @@ final class StatedFacts
             }
         }
         return $catalog;
+    }
+
+    /**
+     * The sentence that states each value of this record, by the address of the fact on its page. It is the one that the value was taken from, never one that looks like it.
+     *
+     * @return array<string, string>
+     */
+    public static function proofs(array $row): array
+    {
+        $data = self::file((string)$row['id']);
+        $passages = $data === [] ? [] : self::passages($row);
+        $proofs = [];
+        foreach (self::rows($data, 'facts') as $fact) {
+            [$mark, $from, $to, $label] = is_array($fact) && count($fact) === 4 ? $fact : [null, 0, 0, null];
+            $text = is_string($mark) ? $passages[$mark][0] ?? '' : '';
+            if (!is_string($label) || !is_int($from) || !is_int($to) || $from < 0 || $to <= $from || $to > strlen($text) || !self::whole($text, $from, $to)) {
+                continue;
+            }
+            foreach (preg_split(self::SENTENCE, $text, -1, PREG_SPLIT_OFFSET_CAPTURE) ?: [] as [$sentence, $at]) {
+                if ($at <= $from && $to <= $at + strlen($sentence)) {
+                    $proofs[FactSearch::anchor(['title'=>$label, 'value'=>substr($text, $from, $to - $from)])] = trim(preg_replace(['/\[([^\]\r\n]+)\]\([^)\r\n]+\)/u', '/\s+/u'], ['$1', ' '], $sentence) ?? '');
+                }
+            }
+        }
+        return $proofs;
     }
 
     /** What decides an address: the record as it was accepted. What a text states can be found or lost later, and an address never moves for it. */

@@ -232,6 +232,8 @@ final class WikiHtml
                 $html .= $results;
             } elseif ($filter !== null && $choices === []) {
                 $html .= self::emptyComparison($filter, $lang);
+            } elseif (($options['stated']['near'] ?? []) !== []) {
+                $html .= self::nearFacts($options['stated']['near'], $lang);
             }
             if (($next = self::path($options['next'] ?? null)) !== null) {
                 $html .= '<p class="search-next">' . self::link($t['next'], $next, ' rel="next"') . '</p>';
@@ -257,8 +259,8 @@ final class WikiHtml
             : ($fr ? 'Exemples de recherche' : 'Search examples');
         $html = '<details class="query-guide"' . ($retry ? ' open' : '') . '><summary>' . $label
             . '</summary><div class="query-list"><p>' . ($fr
-                ? 'Essayez un exemple, puis ajustez la valeur dans la barre de recherche.'
-                : 'Try an example, then edit the value in the search bar.')
+                ? 'Essayez un exemple, puis ajustez la valeur dans la barre de recherche. Un nombre ou une date convient à tous les sujets : « altitude > 500 m », « découverte avant 1900 », « travaux entre 1960 et 1970 ».'
+                : 'Try an example, then edit the value in the search bar. A number or a date suits every subject: “elevation > 500 m”, “discovery before 1900”, “works between 1960 and 1970”.')
             . '</p>';
         $open = ' open';
         foreach ($groups as $group => $queries) {
@@ -282,6 +284,18 @@ final class WikiHtml
                 ? ($fr ? 'Longueur du pont' : 'Bridge length')
                 : ($fr ? 'Hauteur du pont' : 'Bridge height');
             $html .= '<li>' . self::link($label, PagePaths::withLanguage($home, $requested, ['q'=>$q])) . '</li>';
+        }
+        return $html . '</ul>';
+    }
+
+    /** Why nothing answers: the values that bear these words and do not prove the condition. */
+    private static function nearFacts(array $rows, string $lang): string
+    {
+        $fr = $lang === 'fr';
+        $html = '<p>' . ($fr ? 'Des fiches parlent de ces mots, mais aucune valeur ne répond à la condition. Vérifiez le nombre et son unité.'
+            : 'Knowledges have these words, but no value proves the condition. Check the number and its unit.') . '</p><ul class="context">';
+        foreach ($rows as [$title, $label, $value]) {
+            $html .= '<li>' . self::escape($title) . ' · ' . self::escape($label) . ' <strong>' . self::escape($value) . '</strong></li>';
         }
         return $html . '</ul>';
     }
@@ -620,6 +634,7 @@ final class WikiHtml
         }
         self::$layouts = TextLayout::read([$article['id'] ?? null, ...self::included($body)]);
         self::$links = TextLinks::read([$article['id'] ?? null, ...self::included($body)]);
+        self::$anchors = [];
         $html .= self::nodes($body, $urls, $sources['refs'], $t, $lang, 2, chooser: $chooser);
         self::$layouts = [];
         if (!$technical && $related !== '') {
@@ -654,6 +669,9 @@ final class WikiHtml
         }
         return $html . '</div></div></article>';
     }
+
+    /** The facts already written on this page. One place bears each name. */
+    private static array $anchors = [];
 
     /** The subjects whose text is shown inside this page. */
     private static function included(array $nodes): array
@@ -735,7 +753,7 @@ final class WikiHtml
                 'separator' => '<hr>',
                 'figure' => self::figure($node['media'] ?? [], $lang, $t),
                 'list', 'facts', 'timeline' => self::items($node['items'] ?? [], $kind, $actual, $urls, $refs, $t,
-                    $chooser && $node['key'] === 'meanings'),
+                    $chooser && $node['key'] === 'meanings', true),
                 default => '',
             };
             if ($kind !== 'layout') {
@@ -872,6 +890,8 @@ final class WikiHtml
                 self::withAnchor($url, $item['anchor'] ?? ''), $item['lang'] ?? null, $showPath ? $t['articlePath'] : '');
             if (isset($item['measurement'])) {
                 $html .= self::measurement($item['measurement'], $lang, $url);
+            } elseif (isset($item['stated'])) {
+                $html .= self::stated($item, $lang, $url);
             } else {
                 foreach (['context', 'reason'] as $field) {
                     if (($item[$field] ?? '') !== '' && !($field === 'reason' && PageSearch::obvious($item[$field]))) {
@@ -902,6 +922,22 @@ final class WikiHtml
             $html .= $found ? '<mark>' . self::escape($piece) . '</mark>' : self::escape($piece);
         }
         return $html;
+    }
+
+    /** The facts that prove an answer, each with the sentence that states it and a way to both. */
+    private static function stated(array $hit, string $lang, string $url): string
+    {
+        $fr = $lang === 'fr';
+        $html = '';
+        foreach ($hit['stated'] as $fact) {
+            $language = self::language($fact['language']);
+            $html .= '<p class="measure">' . self::link($fact['label'], self::withAnchor($url, $fact['anchor']), $language) . ' <strong' . $language . '>' . self::escape($fact['value']) . '</strong></p>';
+            if ($fact['sentence'] !== '') {
+                $html .= '<p class="context"' . $language . '>' . self::escape($fact['sentence'])
+                    . ($fact['passage'] === '' ? '' : ' ' . self::link($fr ? 'Lire le passage' : 'Read the passage', self::withAnchor($url, $fact['passage']), ' lang="' . $lang . '"')) . '</p>';
+            }
+        }
+        return $html . ($hit['more'] < 1 ? '' : '<p class="context">' . self::link($fr ? "Voir ses $hit[more] autres valeurs" : "See its $hit[more] other values", self::withAnchor($url, 'facts')) . '</p>');
     }
 
     private static function measurement(array $measure, string $lang, string $articleUrl): string
@@ -950,7 +986,7 @@ final class WikiHtml
     }
 
     private static function items(array $rows, string $kind, ?string $lang, array $urls, array $refs, array $t,
-        bool $showPath = false): string
+        bool $showPath = false, bool $anchored = false): string
     {
         if ($rows === []) {
             return '';
@@ -961,7 +997,9 @@ final class WikiHtml
             $target = self::path($urls[$item['target'] ?? ''] ?? null);
             $itemLang = $item['lang'] ?? $lang;
             $date = $item['date'] ?? '';
-            $html .= '<li>';
+            $anchor = $anchored && $kind === 'facts' ? FactSearch::anchor($item) : '';
+            $html .= $anchor === '' || isset(self::$anchors[$anchor]) ? '<li>' : '<li id="' . $anchor . '" tabindex="-1">';
+            self::$anchors[$anchor] = true;
             if ($date !== '') {
                 $html .= '<span class="date">' . self::date($date) . '</span> ';
             }

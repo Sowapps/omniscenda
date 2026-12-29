@@ -24,4 +24,14 @@ The Markdown copy, the history and the older reader routes show the accepted rec
 
 K01 returns `proposed`: the subjects that readable texts name, that no published knowledge or open request bears, the most cited first, 40 at most. The screen of the knowledges shows them with the texts that name them and a button. Nothing starts without a person.
 
-Tests: `app/tests/v1-details.py`, `app/tests/stated-facts.php`, `app/tests/v1-exchange.py` for their travel, `app/tests/v1-titles.py` for the service and the list.
+## Asking for a figure or a date
+
+[FactSearch](../../../app/src/PrivateV1/FactSearch.php) reads the condition and finds the facts. [StatedValue](../../../app/src/PrivateV1/StatedValue.php) turns a value into a kind and an interval, for comparison only: lengths, areas, volumes, masses, durations, temperatures, shares, speeds, energies, dates down to the day, and counts with their noun. A unit that it does not know is compared with itself only. « 1 h 30 » and « 14 g pour 1000 kcal » are not one amount and prove nothing. « environ 442 m » proves nothing between 419 and 465 m, 5 % on each side, and « vers 1850 » nothing between 1845 and 1855. An equality finds the figure as the text writes it. « 5 g par litre » and « 5 g de sel au litre » are no mass, and « jusqu'à 5 m » proves no least value.
+
+The nine groups of [the strict comparison](wiki.md#comparing-measurements) answer first and alone for their types. A subject whose nature is a kind of the group, such as « Lac artificiel », joins through its facts. A comparison that the strict grammar refuses stays refused for the types of its groups. A dwarf planet never joins the planets. A disputed value never answers.
+
+A page keeps the kinds of its measures among its words, so a search opens only the pages that can answer. With 2,000 knowledges a precise question took 0.05 to 0.34 s and 14 MiB on 28 December 2026.
+
+Each fact of a page has its own address, made from its label and its value. It stays the same when other facts come or leave. A result shows the very sentence that its value was taken from. A value that no text of ours states, such as one of an older record, shows its sources and no sentence. The API of the search returns `stated` with each hit, and `stated.near` when nothing answers.
+
+Tests: `app/tests/fact-search.php`, `app/tests/v1-details.py`, `app/tests/stated-facts.php`, `app/tests/v1-exchange.py` for their travel, `app/tests/v1-titles.py` for the service and the list.
