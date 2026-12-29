@@ -37,7 +37,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b00afd345337915ef1c111be03ec8047372e8a86307db1304d602a9cbac4c9b3": [
+      [
+        284,
+        292,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Gestion des dépendances",
     "proper": false,
