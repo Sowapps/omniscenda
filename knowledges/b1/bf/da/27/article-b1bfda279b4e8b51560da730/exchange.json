@@ -1,0 +1,21 @@
+{
+  "clinical": false,
+  "meaning": "Grandeur physique de la cinématique qui mesure le rapport entre la distance parcourue par un mobile et la durée de son déplacement.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/mouvement",
+  "alias": "vitesse",
+  "filename": "article-b1bfda279b4e8b51560da730.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7d353c4e15376ffcefef486b1a86f22b18f168268c16f8980a8b6d08f8a86126",
+    "layout.json": "2574fde5a22977e2461d167debef8480583db95356eb85a03ddac0e4e9d6b2a4",
+    "record.json": "ce52b0f4bd650dcfb4399e779955c3ec0bc72e713a2f197f87dac08c2c4ae7d4"
+  }
+}

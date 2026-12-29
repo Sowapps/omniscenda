@@ -1,0 +1,206 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b1bfda279b4e8b51560da730",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La vitesse est une grandeur physique qui indique à quel rythme un mobile, c'est-à-dire un objet en mouvement, change de position. Dans sa forme la plus simple, la vitesse moyenne, elle est le rapport entre la distance parcourue et la durée du déplacement. Elle relève de la cinématique, la description du mouvement. Son unité dans le Système international est le mètre par seconde (m/s). Le kilomètre par heure (km/h) et le mille par heure sont aussi d'usage courant. Les physiciens distinguent la vitesse moyenne sur un trajet de la vitesse instantanée, à un moment précis. Ils distinguent aussi la simple valeur de la vitesse du vecteur vitesse, qui précise en plus la direction du mouvement.",
+  "leadRefs": [
+    "source-ab479ea531f40830ad50397a",
+    "source-029992d7f92d631fd3d49365"
+  ],
+  "policy": {
+    "attribution": "Vitesse",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Calculer une vitesse moyenne",
+      "refs": [
+        "source-ab479ea531f40830ad50397a",
+        "source-029992d7f92d631fd3d49365"
+      ],
+      "text": "Pour obtenir une vitesse moyenne, on divise la distance totale parcourue par le temps écoulé entre le départ et l'arrivée. Une voiture qui fait 6 km en une demi-heure roule ainsi à 12 km/h en moyenne.\n\nCe résultat n'est pas toujours la moyenne des vitesses successives. Supposons un trajet de 100 km, dont les 50 premiers kilomètres sont parcourus à 30 km/h et les 50 suivants à 60 km/h. La vitesse moyenne est de 40 km/h, car la voiture passe plus de temps à rouler lentement. Si elle avait roulé pendant des durées égales à chacune de ces deux vitesses, la moyenne aurait été de 45 km/h.\n\nLa vitesse moyenne résume un trajet sans en raconter le détail. Elle ne dit pas si le mobile s'est arrêté un moment en chemin. Pour le savoir, il faut découper le mouvement en intervalles de temps plus courts."
+    },
+    {
+      "heading": "De la moyenne à l'instant",
+      "refs": [
+        "source-22c219e01246b842673dac30",
+        "source-029992d7f92d631fd3d49365",
+        "source-ab479ea531f40830ad50397a"
+      ],
+      "text": "Plus l'intervalle de temps considéré est court, plus la description du mouvement est détaillée. La vitesse instantanée est la limite vers laquelle tend la vitesse moyenne quand cet intervalle se rapproche de zéro. En langage mathématique, c'est la dérivée de la position par rapport au temps, autrement dit son taux de variation à un instant donné.\n\nUn graphique permet de la voir. Si l'on trace la position d'un objet qui se déplace en ligne droite en fonction du temps, la pente de la courbe à un instant donne la vitesse à cet instant. Là où la courbe atteint un sommet, la pente est nulle, et la vitesse aussi.\n\nLe compteur d'une voiture indique la valeur de la vitesse instantanée, sans sa direction. Pour estimer la durée d'un voyage, c'est en revanche la vitesse moyenne qui est utile. Les deux coïncident lorsque la vitesse reste constante."
+    },
+    {
+      "heading": "Valeur, direction et point de repère",
+      "refs": [
+        "source-22c219e01246b842673dac30",
+        "source-029992d7f92d631fd3d49365",
+        "source-ab479ea531f40830ad50397a"
+      ],
+      "text": "Le mot français « vitesse » recouvre deux notions que les manuels de physique en anglais nomment séparément. La première, « speed », est un scalaire, c'est-à-dire un simple nombre accompagné d'une unité. La seconde, « velocity », est un vecteur : elle possède une valeur et une direction. Deux particules qui suivent le même axe à +7,0 m/s et à −7,0 m/s vont aussi vite l'une que l'autre, mais en sens opposés. Leurs vecteurs vitesse sont donc différents.\n\nLa distinction compte aussi pour les moyennes. Le vecteur vitesse moyenne se calcule avec le déplacement, c'est-à-dire le changement de position entre le départ et l'arrivée, et non avec la distance parcourue. Après un aller-retour, le déplacement est nul, donc cette vitesse vectorielle moyenne l'est aussi. La distance parcourue, elle, n'est pas nulle, et la vitesse moyenne au sens courant ne l'est pas non plus.\n\nUne position se repère toujours par rapport à quelque chose. Un manuel prend l'exemple d'un passager qui se déplace de 4 m vers l'arrière d'un avion en 5 secondes. Ces nombres décrivent son mouvement dans la cabine. Ils ne disent rien de la vitesse de l'avion par rapport au sol."
+    },
+    {
+      "heading": "Une notion construite par étapes",
+      "refs": [
+        "source-a3a0a88c2aff0f34276a3320",
+        "source-158ad1231ec240a37f03b6ab"
+      ],
+      "text": "Au XIVe siècle, des philosophes du Merton College, à Oxford, étudient les mouvements à accélération constante, ceux dont la vitesse change régulièrement. Ils en tirent une règle : pendant une même durée, un tel mobile parcourt autant de distance que s'il avait gardé une vitesse constante, égale à la moyenne de ses vitesses initiale et finale. Au cours du même siècle, Nicole Oresme représente le temps et la vitesse par des longueurs.\n\nGalilée reprend ce type de représentation au XVIIe siècle pour étudier la chute des corps. Il figure chaque « degré de vitesse » par un segment de droite. Selon lui, un corps parti du repos passe par une infinité de degrés de plus en plus petits avant d'atteindre une vitesse donnée. L'accélération se fait donc continûment, et non par à-coups.\n\nCes raisonnements ont été discutés à l'Académie royale des sciences de Paris. Selon une étude historique publiée par ENS Éditions, les critiques visaient moins la loi de la chute, généralement acceptée, que la façon dont Galilée l'avait établie. L'un des textes qu'elle cite juge « très suspects » ses raisonnements fondés sur des divisions à l'infini. D'après l'institut australien de mathématiques AMSI, le besoin de décrire mathématiquement la vitesse a contribué à la naissance de la notion de dérivée."
+    },
+    {
+      "heading": "La lumière, une vitesse de référence",
+      "refs": [
+        "source-67ffa8dda36723ade8b30e58"
+      ],
+      "text": "La vitesse de la lumière dans le vide, notée c, occupe une place à part dans le système d'unités. Sa valeur est exactement de 299 792 458 m/s. Elle est exacte parce qu'elle est fixée par convention : le Bureau international des poids et mesures s'en sert pour définir le mètre.\n\nUn mètre est ainsi la longueur du trajet que la lumière parcourt dans le vide en 1/299 792 458 de seconde. La seconde est elle-même définie à partir d'une fréquence propre au césium. L'ordre habituel se trouve donc inversé. Au lieu de déduire une vitesse d'une longueur et d'une durée, on déduit une unité de longueur d'une vitesse et d'une durée."
+    },
+    {
+      "heading": "Mesurer la vitesse des véhicules",
+      "refs": [
+        "source-ab479ea531f40830ad50397a",
+        "source-c587f7805b6c4fa1d061654b"
+      ],
+      "text": "On peut mesurer une vitesse en chronométrant un parcours de longueur connue. Certains radars routiers procèdent autrement, grâce à l'effet Doppler. L'appareil émet une onde que le véhicule réfléchit. L'onde revient avec une fréquence un peu plus élevée si le véhicule s'approche, un peu plus basse s'il s'éloigne. L'écart entre la fréquence émise et la fréquence reçue permet de calculer la vitesse.\n\nCe procédé ne saisit que la vitesse radiale, c'est-à-dire la part du mouvement dirigée le long de la ligne qui joint le radar au véhicule. Si celui-ci se déplace en biais, la valeur lue est inférieure à sa vitesse réelle, à moins de tenir compte de l'angle. Pour un déplacement perpendiculaire à cette ligne, elle serait nulle."
+    },
+    {
+      "heading": "La course chez les animaux",
+      "refs": [
+        "source-5c51bbd203f81b955e7af39b"
+      ],
+      "text": "Chez les animaux terrestres, la vitesse maximale de course ne croît pas indéfiniment avec la taille. Une étude publiée en 2024 dans Nature Communications propose de l'expliquer par un modèle physique simplifié des muscles et du squelette, comparé à 633 données de vitesse maximale.\n\nSelon ce modèle, les petits animaux sont limités par l'énergie cinétique, c'est-à-dire l'énergie de mouvement, que leurs muscles peuvent fournir. Ils n'utilisent alors qu'une partie du travail dont ces muscles seraient capables. Les animaux plus grands en exploitent une plus large part et sont donc en général plus rapides. Mais une fraction croissante de ce travail sert à compenser les variations de hauteur du corps face à la pesanteur, ce qui finit par réduire la vitesse.\n\nLes auteurs comparent aussi les reptiles et les mammifères. À petite taille, les deux groupes atteignent des vitesses maximales à peu près égales, mais celle des reptiles commence à baisser à une masse plus faible. Les auteurs avancent une explication : la part des muscles dans la masse du corps est environ deux fois plus faible chez les reptiles, qui atteindraient donc plus tôt les limites prévues par le modèle. Cela reste une hypothèse, appuyée par des indices préliminaires. Pour la tester plus précisément, il manque des mesures fiables de vitesse maximale chez les reptiles de plus de 10 kg environ."
+    }
+  ],
+  "slug": "article-b1bfda279b4e8b51560da730",
+  "sources": [
+    {
+      "edition": "web-f1a99a986b71c0e3 · 2026-12-29 · 3cebd025f78d3ed55dc55a59e696610bee85323bd099dabed93e7478052d2632",
+      "id": "source-ab479ea531f40830ad50397a",
+      "locator": "https://openstax.org/books/physics/pages/2-2-speed-and-velocity",
+      "policy": {
+        "attribution": "2.2 Speed and Velocity - Physics | OpenStax · web-f1a99a986b71c0e3 · 2026-12-29 · 3cebd025f78d3ed55dc55a59e696610bee85323bd099dabed93e7478052d2632",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2.2 Speed and Velocity - Physics | OpenStax · web-f1a99a986b71c0e3 · 2026-12-29 · 3cebd025f78d3ed55dc55a59e696610bee85323bd099dabed93e7478052d2632",
+      "url": ""
+    },
+    {
+      "edition": "web-401488a0c69dd2ea · 2026-12-29 · 00e7b9fbf3f0d995b9a188e822689f6bcf7d4b7431fffadf67cd58e78d13135c",
+      "id": "source-029992d7f92d631fd3d49365",
+      "locator": "https://openstax.org/books/college-physics/pages/2-3-time-velocity-and-speed",
+      "policy": {
+        "attribution": "2.3 Time, Velocity, and Speed - College Physics | OpenStax · web-401488a0c69dd2ea · 2026-12-29 · 00e7b9fbf3f0d995b9a188e822689f6bcf7d4b7431fffadf67cd58e78d13135c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2.3 Time, Velocity, and Speed - College Physics | OpenStax · web-401488a0c69dd2ea · 2026-12-29 · 00e7b9fbf3f0d995b9a188e822689f6bcf7d4b7431fffadf67cd58e78d13135c",
+      "url": ""
+    },
+    {
+      "edition": "web-1b31314edf20d4ee · 2026-12-29 · d216e22d16eeb07d849034375d3c1735e22f69edb367b62b5b72aea2a8fb720a",
+      "id": "source-22c219e01246b842673dac30",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed",
+      "policy": {
+        "attribution": "3.2 Instantaneous Velocity and Speed - University Physics Volume 1 | OpenStax · web-1b31314edf20d4ee · 2026-12-29 · d216e22d16eeb07d849034375d3c1735e22f69edb367b62b5b72aea2a8fb720a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "3.2 Instantaneous Velocity and Speed - University Physics Volume 1 | OpenStax · web-1b31314edf20d4ee · 2026-12-29 · d216e22d16eeb07d849034375d3c1735e22f69edb367b62b5b72aea2a8fb720a",
+      "url": ""
+    },
+    {
+      "edition": "web-8f5436b68dd844d3 · 2026-12-29 · 3c8ff6b63c4a1af7fbf9b662db60411d6663a26a56f47df6d61cf33c56061ed2",
+      "id": "source-a3a0a88c2aff0f34276a3320",
+      "locator": "https://amsi.org.au/ESA_Senior_Years/SeniorTopic3/3i/3i_4history_1.html",
+      "policy": {
+        "attribution": "History and applications - Kinematics before Newton · web-8f5436b68dd844d3 · 2026-12-29 · 3c8ff6b63c4a1af7fbf9b662db60411d6663a26a56f47df6d61cf33c56061ed2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History and applications - Kinematics before Newton · web-8f5436b68dd844d3 · 2026-12-29 · 3c8ff6b63c4a1af7fbf9b662db60411d6663a26a56f47df6d61cf33c56061ed2",
+      "url": ""
+    },
+    {
+      "edition": "web-f270673cc96db5df · 2026-12-29 · b6072f1b5f26484abae9dd67a3699323e4d064f343c4264b96d412c7181f6241",
+      "id": "source-158ad1231ec240a37f03b6ab",
+      "locator": "https://books.openedition.org/enseditions/24963",
+      "policy": {
+        "attribution": "Géométrie, atomisme et vide dans l’école de Galilée - Deux aspects de la critique de la loi galiléenne de chute des graves à l’Académie Royale des Sciences de Paris - ENS Éditions · web-f270673cc96db5df · 2026-12-29 · b6072f1b5f26484abae9dd67a3699323e4d064f343c4264b96d412c7181f6241",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Géométrie, atomisme et vide dans l’école de Galilée - Deux aspects de la critique de la loi galiléenne de chute des graves à l’Académie Royale des Sciences de Paris - ENS Éditions · web-f270673cc96db5df · 2026-12-29 · b6072f1b5f26484abae9dd67a3699323e4d064f343c4264b96d412c7181f6241",
+      "url": ""
+    },
+    {
+      "edition": "web-ff7b405abaa11fce · 2026-12-29 · 1485658e06815f7493891fdc208549552686edcbee146508fe9fb277fa5fe37c",
+      "id": "source-67ffa8dda36723ade8b30e58",
+      "locator": "https://www.bipm.org/en/si-base-units/metre",
+      "policy": {
+        "attribution": "- metre - BIPM · web-ff7b405abaa11fce · 2026-12-29 · 1485658e06815f7493891fdc208549552686edcbee146508fe9fb277fa5fe37c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "- metre - BIPM · web-ff7b405abaa11fce · 2026-12-29 · 1485658e06815f7493891fdc208549552686edcbee146508fe9fb277fa5fe37c",
+      "url": ""
+    },
+    {
+      "edition": "web-245f337769b3de5d · 2026-12-29 · 55500a09cfa0b9c358ca35d874a311bb43efe440806ebea8f16369c823c696f8",
+      "id": "source-c587f7805b6c4fa1d061654b",
+      "locator": "https://www.techno-science.net/fr/definitions/radar-de-controle-routier",
+      "policy": {
+        "attribution": "Radar de contrôle routier · web-245f337769b3de5d · 2026-12-29 · 55500a09cfa0b9c358ca35d874a311bb43efe440806ebea8f16369c823c696f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Radar de contrôle routier · web-245f337769b3de5d · 2026-12-29 · 55500a09cfa0b9c358ca35d874a311bb43efe440806ebea8f16369c823c696f8",
+      "url": ""
+    },
+    {
+      "edition": "PMC10928110 · 2026-12-29 · f46be6ae22aa33278e191a8c351506e5c86e2d2fcdf69016afeac35ae7d41d7f",
+      "id": "source-5c51bbd203f81b955e7af39b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10928110.1/PMC10928110.1.xml",
+      "policy": {
+        "attribution": "Dynamic similarity and the peculiar allometry of maximum running speed · PMC10928110 · 2026-12-29 · f46be6ae22aa33278e191a8c351506e5c86e2d2fcdf69016afeac35ae7d41d7f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dynamic similarity and the peculiar allometry of maximum running speed · PMC10928110 · 2026-12-29 · f46be6ae22aa33278e191a8c351506e5c86e2d2fcdf69016afeac35ae7d41d7f",
+      "url": ""
+    }
+  ],
+  "title": "Vitesse",
+  "type": "Article"
+}
