@@ -15,7 +15,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "eb5fd93136b944304fe1facccf4c492c232ff03501be8d73dfc5508a90dd1bdb": [
+      [
+        1225,
+        1231,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "86ced7b9697d57f0016b88665ef8bdbc23b51180e715d426eb826d130460d16f": [
+      [
+        1972,
+        1978,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Algorithme",
     "proper": false,
