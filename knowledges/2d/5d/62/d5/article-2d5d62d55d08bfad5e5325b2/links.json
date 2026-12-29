@@ -1,9 +1,73 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9ae0a5a464ce55691df4deeda1533c1d656e843584d3923ffffb8f7c7accc2bd": [
+      [
+        49,
+        62,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ],
+    "fade3c7f6cd8ca4cacee53e8f8ea1c0fa0814b8f43eefb8cbf4c1a9fb6db3943": [
+      [
+        739,
+        746,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "553bffc76b1eea9e8211edf4836c1f2521027362d47ffe2b8fdf717490af3442": [
+      [
+        183,
+        188,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ],
+      [
+        310,
+        320,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "9ae0a5a464ce55691df4deeda1533c1d656e843584d3923ffffb8f7c7accc2bd": [
+      [
+        344,
+        351,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "c367bb8a06fdcf6bd80238d4cb712a6990b5cad1ffcbcffb847e7223157821fe": [
+      [
+        198,
+        205,
+        "article-5da765ee39ffac074e923321"
+      ],
+      [
+        216,
+        222,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "a159e5e89e05602c3deacd650183d3d4a733bfb2318ea6d8665ba7cf57f303b4": [
+      [
+        701,
+        708,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "e5a18ab040683ea5a181ada621e5828e9b959cf0506394fd8c9c986ef1465d3f": [
+      [
+        478,
+        486,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
   "names": {
     "title": "Décantation",
+    "proper": false,
     "forms": [
+      "Décantation",
+      "décantations",
       "décantation de l'eau",
       "décantation des eaux"
     ]
