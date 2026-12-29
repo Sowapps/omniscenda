@@ -212,7 +212,7 @@ def step(place, name):
     elif name == "look for facts":
         import knowledge_details
         exchange, trade = exchange_of(place)
-        assert knowledge_details.Reader(exchange.Catalogue(trade.current(), "forge").dossiers(), None).waiting()
+        knowledge_details.Reader(exchange.Catalogue(trade.current(), "forge").dossiers(), None).waiting()  # None waits once every text was read.
     elif name == "compare with the plan":
         import knowledge_subjects
         from title_acquisition import table

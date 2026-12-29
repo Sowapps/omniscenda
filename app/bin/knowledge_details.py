@@ -15,7 +15,7 @@ sys.path.insert(0, str(BIN))
 from knowledge_exchange import Catalogue, Exchange, Later, Refused  # noqa: E402
 import v1_details as details  # noqa: E402
 
-MOST = 20    # Knowledges read in one run. The next run goes on.
+MOST = 5     # Knowledges read in one run. The queue is looked at before the next one.
 GROUP = 5    # Knowledges shown together, so that the site does not change at each one.
 ABOUT = 40   # Other subjects that one text can be bound to.
 TRIES = 2    # Answers without use after which a run stops: the model or its quota is at fault, not the texts.

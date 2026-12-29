@@ -95,6 +95,11 @@ PER = r"(?:litres?|kilos?|kilogrammes?|grammes?|mètres?|kilomètres?|hectares?|
 RATE = re.compile(rf"(?:\s{SCALE})?(?:\sd[e'’]\s?\w+)?\s(?:(?:par|pour) (?:un|une|chaque|cent|mille|\d|{PER})|(?:au|aux|à la|le|la|chaque) {PER}|(?:à )?l['’]{PER})")
 
 
+MONTH = r"(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)"
+# After a bare number these words say something else. Any other one is what it counts.
+LINKING = r"(?:dans|avec|pour|sous|selon|contre|entre|depuis|mais|soit|dont|environ|lors|puis|chez|vers|sans|après|avant|pendant|quand|alors|ainsi|comme|parce|tandis|jusqu)"
+
+
 def whole(text, a, b):
     """Whether these characters are one whole value: no digit, sign, thousand, range or unit of it stands just outside."""
     before, value, after = text[:a], text[a:b], text[b:]
@@ -107,7 +112,14 @@ def whole(text, a, b):
     if re.search(r"(?:dépass|excéd|excèd|atteign|atteint)\w*(?: \w+){0,2} $|(?:inférieure?s?|supérieure?s?|égale?s?) (?:ou égale?s? )?(?:à|aux?) $|\b(?:pas|sous|au-dessus de|en dessous de|au-dessous de) $", before, re.I) \
             and re.search(r"\b(?:pas|dépass|excéd|excèd|inférieur|supérieur|sous|dessus|dessous)", before[-60:], re.I):
         return False  # « ne dépasse pas 10 m » is no value of 10 m.
-    if re.search(r"[\w,.−–-]$", before) or re.match(r"\w|[,.]\d|/", after):
+    if re.match(r"\s?(?:±|\+/-)", after) or re.match(r"[–−-]\d", after):
+        return False  # « 73,04 ± 1,04 » and « 6–9 % » are one value.
+    if re.search(rf"\d{{4}}$", value) and re.search(rf"\b{MONTH}\s$", before) or re.match(MONTH, value, re.I) and re.search(r"\d(?:er)?\s$", before) or re.search(rf"\b{MONTH}$", value) and re.match(r"\s\d{4}", after) \
+            or re.fullmatch(r"\d{1,2}(?:er)?", value) and re.match(rf"\s{MONTH}\b", after):
+        return False  # A part of a date.
+    if not re.search(r"(?:^|\s)(?:1\d{3}|20\d{2})$", value) and re.search(r"(?:^|\s)[+−-]?\d[\d\s,.]*$", value) and re.match(rf"\s(?!{LINKING}\b)[^\W\d_]{{4,}}", after):
+        return False  # « 6 795 » is no value of « 6 795 espèces ».
+    if re.search(r"[\w,.+−–-]$", before) or re.match(r"\w|[,.]\d|/", after):
         return False
     if re.match(r"\d{3}(?!\d)", value) and re.search(r"\d[ \u00a0\u202f]$", before) or re.search(r"\d$", value) and re.match(r"[ \u00a0\u202f]\d{3}(?!\d)", after):
         return False
@@ -227,9 +239,24 @@ def kept(record, details):
     return dict(details, read=sorted(marks & set(details["read"])), **{name: [row for row in details.get(name, []) if row[0] in marks] for name in ("facts", "relations", "missing")})
 
 
+def merged(one, other):
+    """The first reading, with what the second one found in the passages that the first one never read. A passage read once keeps its facts."""
+    if not one or not other or one["task"] != other["task"]:
+        return max((one, other), key=lambda row: row.get("task", 0))
+    new, result = set(other["read"]) - set(one["read"]), dict(one, read=sorted({*one["read"], *other["read"]}))
+    for name, most in (("facts", FACTS), ("relations", RELATIONS), ("missing", MISSING)):
+        rows = [*one[name], *(row for row in other[name] if row[0] in new)]
+        if name == "relations":  # One relation for each subject.
+            rows = list({row[2]: row for row in reversed(rows)}.values())[::-1]
+        result[name] = rows[:most]
+    if "nature" not in result and "nature" in other:
+        result["nature"] = other["nature"]
+    return result
+
+
 def joined(one, other):
-    """What two instances found on one text. The one that read more of it wins, else the first."""
-    return other if len(other.get("read", [])) > len(one.get("read", [])) or other.get("task", 0) > one.get("task", 0) else one
+    """What two instances found on one text. The one that read more of it comes first, and the other one adds what it read alone."""
+    return merged(other, one) if len(other.get("read", [])) > len(one.get("read", [])) else merged(one, other)
 
 
 def verified(identity, record, details):

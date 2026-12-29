@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 from threading import Barrier, Event
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -690,6 +691,26 @@ class ExchangeTests(unittest.TestCase):
             self.assertIn("proof", self.forge.status()["aside"][identity(1)])
             self.remote_commit(wire(1, packed(1, second)))
             self.assertNotEqual(former, self.remote_tip())
+
+    def test_an_instance_that_ignores_the_facts_can_correct_their_text(self):
+        self.connect()
+        lead, digest = self.base[1]["article"]["lead"], exchange.details.digest
+        body = self.base[1]["article"]["sections"][0]["text"]
+        facts = [[digest(text), text.index("1"), text.index("1") + 1, label] for text, label in ((lead, "Lead"), (body, "Body")) if "1" in text]
+        self.operation(self.forge.detail, {identity(1): dict(task=1, read=sorted(map(digest, (lead, body))), facts=facts, relations=[], missing=[])})
+        held = exchange.Catalogue(self.forge.current()).dossiers()[identity(1)]
+        self.operation(self.forge.send)
+        # The former version keeps a file that it does not know, whole, beside the text that it corrects.
+        row = entry(1, revision=2, text="Original", previous=self.base[1])
+        row["article"]["sections"][0]["text"] = "Another body."
+        made = packed(1, row)
+        files = {name: raw for name, raw in made.files.items() if name != "exchange.json"} | {"details.json": held.files["details.json"]}
+        meta = dict(made.meta, files={name: exchange.sha(raw) for name, raw in sorted(files.items())})
+        self.remote_commit(wire(1, SimpleNamespace(files=files | {"exchange.json": exchange.tree.encode(meta)}, identity=identity(1))))
+        for side in (self.forge, self.production):
+            self.operation(side.receive)
+            read = exchange.Catalogue(side.current()).dossiers()[identity(1)]
+            self.assertEqual((read.revision, side.status().get("aside") or 0, read.details["read"]), (2, 0, [digest(lead)]))
 
     def test_an_edition_refused_by_the_forge_changes_no_page(self):
         self.connect()

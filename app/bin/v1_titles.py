@@ -94,16 +94,16 @@ def proposed(catalogue, waiting, most=40):
     from v1_subjects import bare
     if not catalogue.registered():
         return []
-    have, found = {bare(plain(title))[0] for title in waiting}, {}
+    have, found = {bare(plain(title))[0].rstrip("s") for title in waiting}, {}
     for key, row in catalogue.registry["rows"].items():  # One row at a time: the whole of them would weigh on each visit of this list.
         if key not in catalogue.withdrawn and row["readable"]:
-            have.update(bare(plain(name))[0] for name in [row["title"], *row["links"].get("names", {}).get("forms", [])])
+            have.update(bare(plain(name))[0].rstrip("s") for name in [row["title"], *row["links"].get("names", {}).get("forms", [])])
             for name in row.get("missing", []):
                 bared = bare(plain(name))[0]
-                found.setdefault(bared.rstrip("s"), dict(title=name[0].upper() + name[1:], names=set(), cited=[]))
-                found[bared.rstrip("s")]["names"] |= {bared, bared.rstrip("s")}
-                found[bared.rstrip("s")]["cited"].append(row["title"])
-    found = {key: row for key, row in found.items() if not row["names"] & have}
+                cited = found.setdefault(bared.rstrip("s"), dict(title=name[0].upper() + name[1:], cited=[]))["cited"]
+                if row["title"] not in cited:
+                    cited.append(row["title"])
+    found = {key: row for key, row in found.items() if key not in have}
     best = sorted(found.values(), key=lambda row: (-len(row["cited"]), plain(row["title"])))[:most]
     return [dict(title=row["title"], count=len(row["cited"]), cited=row["cited"][:3]) for row in best]
 

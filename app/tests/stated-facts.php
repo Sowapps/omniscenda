@@ -55,6 +55,17 @@ try {
         $write(['read'=>[hash('sha256', $sentence)], 'facts'=>[[hash('sha256', $sentence), strpos($sentence, $part), strpos($sentence, $part) + strlen($part), 'Mesure']]] + $details);
         $check(count(StatedFacts::added([$lake=>['lead'=>$sentence, 'sections'=>[], 'facts'=>[]] + $row])[$lake]['facts']) === 1, "A whole value was refused: $part");
     }
+    foreach (['Il ne dépasse pas 10 m.'=>'10 m', 'Il mesure environ 12 m.'=>'12 m', 'Il réunit 6 795 espèces.'=>'6 795', 'Il ouvre le 5 avril 2021.'=>'2021', 'La hausse atteint +21,67 %.'=>'21,67 %', 'Elle touche 6–9 % des adultes.'=>'6',
+        'La constante vaut 73,04 ± 1,04 km.'=>'73,04', 'Le registre porte 2021-02-29.'=>'2021-02-29'] as $sentence => $part) {
+        $write(['read'=>[hash('sha256', $sentence)], 'facts'=>[[hash('sha256', $sentence), strpos($sentence, $part), strpos($sentence, $part) + strlen($part), 'Mesure']]] + $details);
+        $check(StatedFacts::added([$lake=>['lead'=>$sentence, 'sections'=>[], 'facts'=>[]] + $row])[$lake]['facts'] === [], "A part of a value, or a date of no calendar, was shown: $part");
+    }
+    $write(['read'=>[hash('sha256', $lead), hash('sha256', $body)]] + $details);
+    // The same value of another measure stays, and an address or an extract does not move for what a text states.
+    $page = StatedFacts::added([$lake=>['facts'=>[['label'=>'Profondeur', 'value'=>'environ 140 m', 'status'=>'documented', 'reason'=>'', 'refs'=>['a']]]] + $row])[$lake];
+    $check(count($page['facts']) === 3 && $page['type'] === 'Lac artificiel' && StatedFacts::bare($page)['type'] === 'Article', 'Two measures with one value both stay, and the address keeps the type of the record.');
+    $check(StatedFacts::bare(['type'=>'Biography'] + $page)['type'] === 'Biography', 'A translated type is not the one of the text.');
+    $check(count(StatedFacts::accepted($page, $page)['facts']) === 1, 'An extract keeps the accepted facts only.');
     $high = 'Le sommet culmine à 1 407 m.';
     $from = strpos($high, '407');
     foreach ([[$from, $from + 5, 0], [$from - 2, $from + 5, 1], [$from - 2, $from, 0]] as [$a, $b, $shown]) {

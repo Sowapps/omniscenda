@@ -99,11 +99,23 @@ class Details(unittest.TestCase):
         for text, value in (("Le niveau oscille de 5 m à 10 m.", "5 m"), ("Le niveau oscille de 5 m à 10 m.", "10 m"), ("Entre 1959 et 1970.", "1959"), ("La hauteur ne dépasse pas 10 m.", "10 m"), ("La voûte dépasse parfois 40 mètres.", "40 mètres"),
                             ("Un taux inférieur à 5 %.", "5 %"), ("Il faut 5 g pour un litre.", "5 g"), ("Il contient 5 g de sel par litre.", "5 g"), ("Il pèse 5 ou 6 kg.", "5"), ("Il descend sous 5 m.", "5 m"),
                             ("Il fait environ 15 millions de degrés Celsius.", "environ 15"), ("Il fait bien 15 millions de degrés.", "15 millions"), ("Il mesure 442 m.", "442"), ("Il couvre 5 km carrés.", "5 km"), ("Il dure 5 h 30.", "5 h"),
-                            ("Il fait 15 degrés Celsius.", "15 degrés"), ("Une eau à 5 g de sel au litre.", "5 g"), ("Il coûte 5 € le kilo.", "5 €"), ("Il rend 80 kg l’hectare.", "80 kg")):
+                            ("Il fait 15 degrés Celsius.", "15 degrés"), ("Une eau à 5 g de sel au litre.", "5 g"), ("Il coûte 5 € le kilo.", "5 €"), ("Il rend 80 kg l’hectare.", "80 kg"),
+                            ("La hausse atteint +21,67 % en un an.", "21,67 %"), ("La constante vaut 73,04 ± 1,04 km/s.", "73,04"), ("Elle touche 6–9 % des adultes.", "6"), ("Il réunit 6 795 espèces.", "6 795"),
+                            ("Il ouvre le 5 avril 2021.", "2021"), ("Il ouvre le 5 avril 2021.", "avril 2021"), ("Il ouvre le 5 avril 2021.", "5 avril"), ("Il ouvre le 5 avril 2021.", "5")):
             self.assertFalse(details.whole(text, text.index(value), text.index(value) + len(value)), (text, value))
         for text, value in (("Il culmine à 658 m, au nord.", "658 m"), ("Il atteint 658 m.", "658 m"), ("Créé en 1964 par le département.", "1964"), ("Il y a 80 habitants et 20 maisons.", "80 habitants"), ("Il passe à 5 m de la route.", "5 m"),
-                            ("Les travaux durent 5 ans.", "5 ans"), ("Créé en 1964 par une loi.", "1964"), ("Il fait environ 15 millions de degrés Celsius.", "environ 15 millions de degrés Celsius"), ("Il compte 15 millions d'habitants.", "15 millions d'habitants")):
+                            ("Les travaux durent 5 ans.", "5 ans"), ("Créé en 1964 par une loi.", "1964"), ("Il ouvre le 5 avril 2021.", "5 avril 2021"), ("Il réunit 6 795 espèces.", "6 795 espèces"), ("La hausse atteint +21,67 % en un an.", "+21,67 %"), ("En 1964 ouvre le barrage.", "1964"), ("Il fait environ 15 millions de degrés Celsius.", "environ 15 millions de degrés Celsius"), ("Il compte 15 millions d'habitants.", "15 millions d'habitants")):
             self.assertTrue(details.whole(text, text.index(value), text.index(value) + len(value)), (text, value))
+
+    def test_a_passage_read_once_keeps_its_facts(self):
+        old = dict(task=1, read=["a", "b"], facts=[["a", 0, 5, "Altitude"]], relations=[["a", "is_a", "t1"]], missing=[], nature=["a", "Lac"])
+        new = dict(task=1, read=["a", "b", "c"], facts=[["c", 0, 4, "Année"]], relations=[["c", "uses", "t1"], ["c", "uses", "t2"]], missing=[["c", "Digue"]])
+        made = details.merged(old, new)
+        self.assertEqual((made["read"], made["facts"], made["relations"], made["missing"], made["nature"]),
+                         (["a", "b", "c"], [["a", 0, 5, "Altitude"], ["c", 0, 4, "Année"]], [["a", "is_a", "t1"], ["c", "uses", "t2"]], [["c", "Digue"]], ["a", "Lac"]))
+        self.assertEqual(details.merged({}, new), new)
+        self.assertEqual(details.merged(old, dict(new, task=2)), dict(new, task=2))  # Other instructions read everything again.
+        self.assertEqual(details.joined(new, old), details.joined(old, new))
 
     def test_a_space_that_never_breaks_hides_no_value(self):
         text = "Il atteint 1\u202f274\u00a0m au nord."

@@ -116,7 +116,7 @@ final class PageLibrary
         SectionAnchors::apply($reusable, $catalog, $versions, $lang, true);
         $partial = [];
         foreach (array_diff_key(Subject::index($readable), Subject::index($reusable)) as $id => $visible) {
-            $selection = Citations::forExtract($visible, $catalog[$id]);
+            $selection = Citations::forExtract(StatedFacts::accepted($visible, $catalog[$id]), $catalog[$id]);
             if ($selection !== null) {
                 $selection['_incompleteSections'] = count($selection['sections']) !== count($visible['sections']);
                 $partial[$id] = $selection;
@@ -143,7 +143,8 @@ final class PageLibrary
             $registry = $only['registry'];
         } else {
             $canonical = $requested === $lang ? $articles : Subject::index(Visitor::project($catalog, $lang, $export));
-            $registry = PagePaths::build($canonical, $lang, $state['pageRegistry'][$lang] ?? []);
+            // What a text states can be found or lost later. An address never moves for it, whoever builds the pages.
+            $registry = PagePaths::build(array_map(StatedFacts::bare(...), $canonical), $lang, $state['pageRegistry'][$lang] ?? []);
         }
         $assets = self::assets($state, $lang);
         $readArticles = $export ? Subject::index($readable) : $articles;

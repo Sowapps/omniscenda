@@ -167,6 +167,29 @@ def unpack(identity, files):
         raise Refused(f"invalid knowledge ({type(error).__name__}: {str(error)[:120]})") from None
 
 
+def fitted(identity, files):
+    """The files of a knowledge as they come from the branch. An instance that does not know the facts can correct a text and leave them as they were: what belongs
+    to its former passages, or cannot be read, leaves. The knowledge itself is never refused for it."""
+    if "details.json" not in files:
+        return files
+    meta = tree.decode(files["exchange.json"])
+    if meta.get("files", {}).get("details.json") != sha(files["details.json"]):
+        return files  # Damaged on its way. The check of the whole knowledge says it.
+    try:
+        article, stated = json.loads(files["record.json"]), json.loads(files["details.json"])
+        article = article.get("article", article)
+        left = details.kept(article, stated)
+        if left:
+            details.verified(identity, article, left)
+        if left == stated:
+            return files
+    except (Problem, KeyError, TypeError, ValueError, AttributeError, IndexError):
+        left = {}
+    files = {name: raw for name, raw in files.items() if name != "details.json"} | ({"details.json": tree.encode(left)} if left else {})
+    listed = {name: digest for name, digest in meta["files"].items() if name != "details.json"} | ({"details.json": sha(files["details.json"])} if left else {})
+    return files | {"exchange.json": tree.encode(dict(meta, files=dict(sorted(listed.items()))))}
+
+
 def reciprocal(one, other):
     """Each title is one of the names of the other knowledge, and one of them is written in several words: one subject written twice.
 
@@ -576,7 +599,7 @@ class Exchange:
             # The pages to browse are no part of a knowledge.
             if found and path == f"knowledges/{tree.dossier(found[1], tree.DEFAULT_DEPTH)}/{found[2]}" and not PAGE.fullmatch(path.removeprefix("knowledges/")):
                 grouped.setdefault(found[1], {})[found[2]] = blob
-        read = few(lambda key: unpack(key, self.contents(grouped[key])))
+        read = few(lambda key: unpack(key, fitted(key, self.contents(grouped[key]))))
         names = {key: sha(compact([FORMAT, judged_by(), key, sorted(files.items())])) for key, files in grouped.items()}
         with self.judgements() as known:
             for key, name in names.items():
@@ -593,7 +616,7 @@ class Exchange:
                 for key in batch:
                     try:
                         # A later knowledge or a cut raises Later. Nothing changes then, the next reception looks again.
-                        rows[key] = described(unpack(key, {name: blobs[key, name] for name in grouped[key]}), seals)
+                        rows[key] = described(unpack(key, fitted(key, {name: blobs[key, name] for name in grouped[key]})), seals)
                     except Later:
                         raise
                     except Refused as reason:
@@ -673,7 +696,7 @@ class Exchange:
 
     def detail(self, rows):
         """Keep what several texts state as one change. `rows` gives the details by identity."""
-        return self.complete(rows, lambda mine, stated: detailed(mine, details.kept(mine.entry["article"], stated) or mine.details), "Give the facts of {} knowledges")
+        return self.complete(rows, lambda mine, stated: detailed(mine, details.merged(details.kept(mine.entry["article"], mine.details), details.kept(mine.entry["article"], stated)) or mine.details), "Give the facts of {} knowledges")
 
     def complete(self, rows, change, message):
         """Add what stands beside several texts. A text that changed meanwhile keeps what still belongs to it, and the rest is found again later."""
@@ -806,14 +829,19 @@ class Exchange:
                 ours.append(mine)
         for mine, other, reason in conflicts:
             self.set_aside(mine, other, reason)
-        # Our links stay on every text that the other side did not change, even when it corrected the rest.
+        # Our links and our facts stay on every text that the other side did not change, even when it corrected the rest.
         done = {mine.identity for mine in ours} | {mine.identity for mine, _, _ in conflicts}
         for key, mine in self.knowledges(self.tip(LOCAL))[0].items():
             other = theirs.get(key)
-            if other and key not in done and not mine.withdrawn and not other.withdrawn and mine.links and mine.links != other.links:
-                both = linked(other, joined(other.links, kept(other.entry["article"], mine.links)))
-                if not same(both, other):
-                    ours.append(both)
+            if not other or key in done or mine.withdrawn or other.withdrawn:
+                continue
+            both = other
+            if mine.links and mine.links != other.links:
+                both = linked(both, joined(other.links, kept(other.entry["article"], mine.links)))
+            if mine.meta["files"].get("details.json") not in (None, other.meta["files"].get("details.json")):
+                both = detailed(both, details.joined(other.details, details.kept(other.entry["article"], mine.details)))
+            if both is not other and not same(both, other):
+                ours.append(both)
         commit = tip
         for mine in ours:
             commit = self.commit(commit, [mine], f"{'Withdraw' if mine.withdrawn else 'Add'} {mine.identity} revision {mine.revision}")
