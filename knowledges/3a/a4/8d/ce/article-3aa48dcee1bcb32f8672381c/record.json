@@ -1,0 +1,191 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3aa48dcee1bcb32f8672381c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Sahel est une bande semi-aride d'Afrique, située entre le Sahara, au nord, et les savanes de la région soudanienne, au sud. Il s'étend de l'océan Atlantique au Soudan et à la mer Rouge, sur une largeur moyenne d'environ 350 km. Son nom vient d'un mot arabe qui signifie « rivage ». Ce n'est ni un État ni un désert : c'est une zone de transition, que l'on délimite surtout par la quantité de pluie reçue chaque année. Des éleveurs et des agriculteurs y vivent côte à côte, et de grands empires marchands s'y sont développés au Moyen Âge. Dans les années 1970 et 1980, une sécheresse exceptionnellement étendue l'a touché de l'océan Atlantique à la mer Rouge. Les pluies ont ensuite partiellement repris.",
+  "leadRefs": [
+    "source-6ebc73c6170238edd2691d9f",
+    "source-06f1e715522484f6206efc65",
+    "source-678ee66dd43de37643dd836e",
+    "source-726d0771a8bbf5c90b96e05f",
+    "source-0b521ff5e825ba7bb1fe8f42"
+  ],
+  "policy": {
+    "attribution": "Sahel",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une bande définie par la pluie",
+      "refs": [
+        "source-6ebc73c6170238edd2691d9f"
+      ],
+      "text": "L'Institut d'études géologiques des États-Unis (USGS) divise l'Afrique de l'Ouest en cinq ceintures orientées d'est en ouest, de la plus sèche à la plus humide : saharienne, sahélienne, soudanienne, guinéenne et guinéo-congolaise. Le Sahel est la deuxième. Selon cette classification, il reçoit en moyenne de 150 à 600 mm de pluie par an. Le Sahara en reçoit moins de 150 mm et la région soudanienne, au sud, de 600 à 1 200 mm.\n\nCes seuils ne dessinent pas une frontière nette sur le terrain. Le passage d'une ceinture à l'autre est progressif, et les limites retenues varient beaucoup d'un auteur à l'autre. Elles peuvent aussi se déplacer : comme les pluies ont globalement diminué depuis les années 1960, malgré une certaine remontée ensuite, des auteurs considèrent que ces ceintures ont glissé un peu vers le sud.\n\nLa moyenne annuelle cache une forte irrégularité. La quantité de pluie et le moment où elle tombe changent beaucoup. Les pluies arrivent pendant les mois où le soleil est haut, en général entre mai et octobre, mais elles ne couvrent pas toute cette période : du point de vue écologique, la saison sèche dure de 8 à 9 mois au Sahel, contre 5 à 7 mois dans la région soudanienne."
+    },
+    {
+      "heading": "Végétation et zones humides",
+      "refs": [
+        "source-6ebc73c6170238edd2691d9f"
+      ],
+      "text": "Le paysage sahélien est le plus souvent ouvert. Il se compose de steppes et de savanes à herbes courtes, parsemées d'arbres et d'arbustes. Les herbes sont surtout annuelles, notamment des genres Aristida et Cenchrus : leur cycle de vie tient en une année. Plus au sud, dans la région soudanienne, de hautes herbes vivaces les remplacent. Les arbres épineux, en particulier les acacias, sont caractéristiques du Sahel, où le nombre d'espèces ligneuses reste assez faible.\n\nCette végétation n'est pas un décor intact. Selon l'USGS, son aspect actuel résulte d'une longue présence des humains et des animaux. Des feux d'herbes parcourent aussi souvent, chaque année, les endroits où le couvert herbacé est abondant.\n\nLe Sahel n'est pas non plus uniformément sec. Il compte d'innombrables petites zones humides, par exemple dans l'est de la Mauritanie, et quelques grandes, dont le delta du Sénégal, le delta intérieur du Niger et la région du lac Tchad."
+    },
+    {
+      "heading": "Des premiers troupeaux aux empires marchands",
+      "refs": [
+        "source-678ee66dd43de37643dd836e",
+        "source-06f1e715522484f6206efc65"
+      ],
+      "text": "Une synthèse de génétique des populations parue en 2023 dans la revue Genes situe le début de la diffusion des bovins en Afrique il y a environ 8 millénaires, et la domestication du sorgho et du mil il y a environ 5 millénaires. Entre les deux, il y a environ 5,5 millénaires, le « Sahara vert », alors plus humide qu'aujourd'hui, s'est asséché. La suite de l'histoire pastorale est mal connue, car les campements de tentes laissent très peu de traces archéologiques, contrairement aux maisons des agriculteurs.\n\nL'époque des grands États est mieux documentée. Un manuel universitaire d'histoire diffusé sur la plateforme Pressbooks retient trois empires principaux dans le Soudan occidental, vaste région historique qui englobe le Sahel ouest-africain et une partie des prairies voisines : le Ghana, d'environ 800 aux années 1070, le Mali, des années 1230 aux années 1430, et le Songhaï, des années 1460 à 1591. Ces empires ne se confondent pas avec les États actuels.\n\nLeur puissance reposait sur l'accès à l'or ouest-africain et sur les taxes prélevées sur le commerce transsaharien. Des marchands berbères emportaient l'or vers le nord à dos de chameau et revenaient avec du sel. Des textiles, des manuscrits, des armes et des esclaves traversaient aussi le désert. Ces marchands ont introduit l'islam dans les villes de marché, où il s'est souvent mêlé aux croyances locales. Tombouctou, Djenné et Gao sont devenues des centres de savoir.\n\nEn 1591, une armée marocaine équipée d'armes à feu a vaincu le Songhaï, qui a cessé d'être un empire unifié. Le commerce s'est par ailleurs déplacé en grande partie vers la côte atlantique, à la suite de l'arrivée des Portugais au XVe siècle."
+    },
+    {
+      "heading": "Population et élevage",
+      "refs": [
+        "source-832eb084553d0ceb049fb692",
+        "source-678ee66dd43de37643dd836e"
+      ],
+      "text": "Une synthèse publiée en 2021 dans Agronomy Journal attribue à la zone sahélienne d'Afrique de l'Ouest 135 millions d'habitants et 173 millions de ruminants d'élevage. Ces totaux ne comprennent pas la partie orientale du Sahel, et ils dépendent des limites choisies pour la zone.\n\nL'élevage suit le rythme des saisons. Les troupeaux se nourrissent surtout de pâturages naturels et de résidus de récolte, c'est-à-dire de ce qui reste des plantes après la moisson. Ces résidus sont précieux en saison sèche et prennent de l'importance à mesure que des pâturages sont transformés en champs. Les feuilles et les fruits des arbres complètent l'alimentation. Dans une étude menée au Niger et citée par cette synthèse, des bovins de race locale gagnaient de 80 à 100 kg entre juillet et décembre, puis en perdaient de 60 à 80 entre janvier et juin.\n\nUne partie des éleveurs pratique la transhumance, un déplacement saisonnier des troupeaux. La synthèse de Genes de 2023 y voit un usage efficace des terres sèches. Elle rapporte une production de 0,6 à 3,2 kg de poids vif par hectare, contre 0,3 à 0,5 kg dans des élevages des États-Unis et d'Australie soumis à des pluies comparables. Il s'agit d'un rendement par surface, qui ne dit rien du revenu des éleveurs.\n\nÉleveurs et agriculteurs ne forment pas deux mondes séparés. Selon la même synthèse, la plupart des marqueurs génétiques suggèrent une origine commune, d'importants mélanges, ou les deux. La capacité de digérer le lait à l'âge adulte distingue en revanche les groupes pastoraux de leurs voisins agriculteurs.\n\nLes ouvrages cités ici ne permettent pas de chiffrer les effets des conflits armés et des déplacements de population sur la région."
+    },
+    {
+      "heading": "La grande sécheresse et ses causes",
+      "refs": [
+        "source-0b521ff5e825ba7bb1fe8f42",
+        "source-726d0771a8bbf5c90b96e05f",
+        "source-44883ac37648f27a52848298"
+      ],
+      "text": "À la fin des années 1960, les pluies ont brusquement diminué. Le déficit a persisté pendant les années 1970 et 1980, et les années les plus sèches se situent au début des années 1980. Un chapitre publié par IRD Éditions, qui replace ces épisodes dans trois décennies de déficit, juge leurs conséquences graves pour la population et l'environnement.\n\nUne première hypothèse, formulée dans les années 1970, mettait en cause la croissance rapide de la population : en réduisant le couvert végétal, elle aurait modifié l'énergie reçue par l'atmosphère et entretenu la sécheresse. Dans les années 2000, des modèles de l'atmosphère ont reproduit l'évolution des pluies du XXe siècle à partir des seules températures de surface des océans. Selon une étude parue en 2025 dans Science Advances, ces travaux ont établi le rôle dominant des océans.\n\nReste à savoir pourquoi les océans ont changé. Une étude parue en 2018 dans Climatic Change propose une explication combinée. Les aérosols, de fines particules issues notamment de la pollution, auraient refroidi l'Atlantique Nord et réduit l'humidité apportée à la mousson. Les gaz à effet de serre auraient en même temps réchauffé les océans tropicaux, ce qui rendait la formation des pluies plus difficile. D'autres chercheurs attribuent la sécheresse aux seuls aérosols. La part exacte de chaque facteur reste donc discutée.\n\nToujours selon l'étude de 2018, la reprise partielle des pluies est compatible avec la baisse des émissions d'aérosols autour de l'Atlantique Nord, obtenue par les lois contre les pluies acides."
+    },
+    {
+      "heading": "Désertification ou reverdissement",
+      "refs": [
+        "source-44883ac37648f27a52848298"
+      ],
+      "text": "La sécheresse a ravivé une idée ancienne, celle d'un Sahara qui avancerait sans retour et menacerait les terres agricoles. Le chapitre d'IRD Éditions rappelle que cette thèse s'appuyait surtout sur des observations locales et ponctuelles, étendues ensuite à de vastes territoires. Les images satellitaires ont montré que la limite du désert fluctue selon les pluies de chaque année.\n\nLes auteurs du chapitre ont suivi un indice de végétation mesuré par satellite. Entre 1981 et 2011, il a augmenté dans la plus grande partie du Sahel. C'est ce que l'on appelle le « reverdissement ». Le mot désigne seulement une hausse de cet indice. Il ne signifie pas que tous les sols ou toutes les espèces se sont rétablis.\n\nDes relevés au sol confirment ce résultat dans le Gourma, au Mali, où la masse végétale a été mesurée de 1984 à 2011. Les auteurs y expliquent la hausse principalement par le retour des pluies et jugent cette cause probable pour l'ensemble du Sahel. La tendance n'est pourtant pas générale : l'ouest du Niger et le centre du Soudan montrent des baisses. Dans le Fakara, au Niger, les mesures de terrain ont diminué de 1994 à 2011.\n\nReverdissement d'ensemble et dégradation locale peuvent donc coexister. Ces données s'arrêtent en 2011 et ne décrivent pas l'évolution plus récente."
+    },
+    {
+      "heading": "Des pluies plus irrégulières et un avenir contrasté",
+      "refs": [
+        "source-726d0771a8bbf5c90b96e05f"
+      ],
+      "text": "D'après l'étude de Science Advances de 2025, la saison des pluies des dernières décennies apporte davantage d'eau au total, mais de façon plus désordonnée. Les faux départs, les fins précoces et les journées de pluie extrême sont plus fréquents. Une hausse du total annuel ne garantit donc pas une saison régulière.\n\nPour la suite, les simulations ne décrivent pas un Sahel uniforme. La même étude prévoit un centre et un est de plus en plus humides, et un ouest qui pourrait redevenir sec. Le réchauffement renforcerait la mousson : de l'air relativement humide remonterait plus au nord dans le centre et l'est, tandis que de l'air relativement peu humide arriverait de l'océan dans l'ouest. Un refroidissement de l'Atlantique Nord par rapport aux océans tropicaux, attendu vers le milieu du XXIe siècle, accentuerait cet écart.\n\nIl s'agit de projections et non d'une évolution déjà constatée. Un contraste entre l'est et l'ouest a été relevé dans la reprise des pluies, mais aucune tendance forte ne s'est dégagée dans les observations. Les auteurs invitent ainsi à ne pas assimiler automatiquement changement climatique et sécheresse au Sahel, tout en signalant le risque propre à l'ouest."
+    }
+  ],
+  "slug": "article-3aa48dcee1bcb32f8672381c",
+  "sources": [
+    {
+      "edition": "web-1b914884674d49bb · 2026-12-29 · 154e5038f7891a0c50c3b249f0b6a2071ebbdb316d98bb04a76a754609bc7bb2",
+      "id": "source-6ebc73c6170238edd2691d9f",
+      "locator": "https://www.usgs.gov/centers/eros/science/bioclimatic-regions-map",
+      "policy": {
+        "attribution": "Bioclimatic Regions Map | U.S. Geological Survey · web-1b914884674d49bb · 2026-12-29 · 154e5038f7891a0c50c3b249f0b6a2071ebbdb316d98bb04a76a754609bc7bb2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bioclimatic Regions Map | U.S. Geological Survey · web-1b914884674d49bb · 2026-12-29 · 154e5038f7891a0c50c3b249f0b6a2071ebbdb316d98bb04a76a754609bc7bb2",
+      "url": ""
+    },
+    {
+      "edition": "web-e5019f0a5fc5e7d7 · 2026-12-29 · e97b96edb158576dc3080892ff2fd0fd2ba825d072d80959e34730805c8f3686",
+      "id": "source-06f1e715522484f6206efc65",
+      "locator": "https://uen.pressbooks.pub/worldhistory1/chapter/the-western-sudanic-states/",
+      "policy": {
+        "attribution": "The Western Sudanic States – HIST-1500: World History – Cultures, States, and Societies to 1500 · web-e5019f0a5fc5e7d7 · 2026-12-29 · e97b96edb158576dc3080892ff2fd0fd2ba825d072d80959e34730805c8f3686",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Western Sudanic States – HIST-1500: World History – Cultures, States, and Societies to 1500 · web-e5019f0a5fc5e7d7 · 2026-12-29 · e97b96edb158576dc3080892ff2fd0fd2ba825d072d80959e34730805c8f3686",
+      "url": ""
+    },
+    {
+      "edition": "PMC10048103 · 2026-12-29 · 18b129a299d809ea41f22b46d218b4c2c7e59f861e523018c9bb59b2fce79e09",
+      "id": "source-678ee66dd43de37643dd836e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10048103.1/PMC10048103.1.xml",
+      "policy": {
+        "attribution": "A Population Genetic Perspective on Subsistence Systems in the Sahel/Savannah Belt of Africa and the Historical Role of Pastoralism · PMC10048103 · 2026-12-29 · 18b129a299d809ea41f22b46d218b4c2c7e59f861e523018c9bb59b2fce79e09",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Population Genetic Perspective on Subsistence Systems in the Sahel/Savannah Belt of Africa and the Historical Role of Pastoralism · PMC10048103 · 2026-12-29 · 18b129a299d809ea41f22b46d218b4c2c7e59f861e523018c9bb59b2fce79e09",
+      "url": ""
+    },
+    {
+      "edition": "PMC12366705 · 2026-12-29 · 4a213e155d95358c5eeda13e342b0f14dc57cdd468b372400bbf737eb63f2a1d",
+      "id": "source-726d0771a8bbf5c90b96e05f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12366705.1/PMC12366705.1.xml",
+      "policy": {
+        "attribution": "An imminent return to drought in the western Sahel? · PMC12366705 · 2026-12-29 · 4a213e155d95358c5eeda13e342b0f14dc57cdd468b372400bbf737eb63f2a1d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "An imminent return to drought in the western Sahel? · PMC12366705 · 2026-12-29 · 4a213e155d95358c5eeda13e342b0f14dc57cdd468b372400bbf737eb63f2a1d",
+      "url": ""
+    },
+    {
+      "edition": "PMC6445402 · 2026-12-29 · 81db5a2186f70ca33f8a19767647b721c354e6f9f5f2c7ba9fca001bb32d8fe3",
+      "id": "source-0b521ff5e825ba7bb1fe8f42",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6445402.1/PMC6445402.1.xml",
+      "policy": {
+        "attribution": "The role of aerosols and greenhouse gases in Sahel drought and recovery · PMC6445402 · 2026-12-29 · 81db5a2186f70ca33f8a19767647b721c354e6f9f5f2c7ba9fca001bb32d8fe3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The role of aerosols and greenhouse gases in Sahel drought and recovery · PMC6445402 · 2026-12-29 · 81db5a2186f70ca33f8a19767647b721c354e6f9f5f2c7ba9fca001bb32d8fe3",
+      "url": ""
+    },
+    {
+      "edition": "PMC9303701 · 2026-12-29 · 508a7ce859f5e25fcce1cf02f2a8a02d258f699a64a296421f6128c244e7c507",
+      "id": "source-832eb084553d0ceb049fb692",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9303701.1/PMC9303701.1.xml",
+      "policy": {
+        "attribution": "Livestock feed resources in the West African Sahel · PMC9303701 · 2026-12-29 · 508a7ce859f5e25fcce1cf02f2a8a02d258f699a64a296421f6128c244e7c507",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Livestock feed resources in the West African Sahel · PMC9303701 · 2026-12-29 · 508a7ce859f5e25fcce1cf02f2a8a02d258f699a64a296421f6128c244e7c507",
+      "url": ""
+    },
+    {
+      "edition": "web-13900392a567e23b · 2026-12-29 · d8ce01d8a8e51b9184fefc3665f574101a8b7a2e3c6a6d9b3d29948e11d373d3",
+      "id": "source-44883ac37648f27a52848298",
+      "locator": "https://books.openedition.org/irdeditions/12340",
+      "policy": {
+        "attribution": "Rural societies in the face of climatic and environmental changes in West Africa - Chapter 6. Between desertification and regreening of the Sahel - IRD Éditions · web-13900392a567e23b · 2026-12-29 · d8ce01d8a8e51b9184fefc3665f574101a8b7a2e3c6a6d9b3d29948e11d373d3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rural societies in the face of climatic and environmental changes in West Africa - Chapter 6. Between desertification and regreening of the Sahel - IRD Éditions · web-13900392a567e23b · 2026-12-29 · d8ce01d8a8e51b9184fefc3665f574101a8b7a2e3c6a6d9b3d29948e11d373d3",
+      "url": ""
+    }
+  ],
+  "title": "Sahel",
+  "type": "Article"
+}

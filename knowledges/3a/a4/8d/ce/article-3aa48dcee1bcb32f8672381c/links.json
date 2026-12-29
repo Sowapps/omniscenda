@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "4e42e29fc2d242e11b46b856de1f97de6d065601afce0fa29786a27fbfde92d1": [
+      [
+        86,
+        93,
+        "article-d0d77bdbdcc2cc77352c1435"
+      ],
+      [
+        596,
+        607,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "85b7c8eb3fec14b1fb7baf089b643353f86002d7102aee6c25736b4c6260c42b": [
+      [
+        865,
+        870,
+        "article-d0a5c9fd6b411b9d35c33f70"
+      ]
+    ],
+    "e8ac67a8af968f417c9ee63770f5b04fd3264fc34d2408b74fcae07f41f5cf91": [
+      [
+        1398,
+        1407,
+        "article-91f9e39064e22793cb226e1b"
+      ]
+    ],
+    "74b8b260eec68ec242e46adc0b039882aff9068aff027a83479ccd56f3787ca6": [
+      [
+        1174,
+        1188,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Sahel",
+    "proper": true,
+    "forms": [
+      "Sahel",
+      "Sahel africain",
+      "bande sahélienne"
+    ]
+  }
+}

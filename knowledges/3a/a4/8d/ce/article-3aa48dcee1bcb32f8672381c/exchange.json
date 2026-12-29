@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le Sahel est une région géographique d'Afrique, bande semi-aride de transition entre le Sahara au nord et les savanes soudaniennes au sud.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/regions",
+  "alias": "sahel",
+  "filename": "article-3aa48dcee1bcb32f8672381c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "691b8abe4506e80fe1a2bbe8db60343f0dde855fe03314fcfd2cc58d2f6d7495",
+    "layout.json": "3f4591bc26148df5ca666575d750e8e894cd81d38279d4483835ce154481498b",
+    "links.json": "9687e56d36d258c88d0d164007e0afd7ae4feb9c66833cf9318cecea52c015b5",
+    "record.json": "dae118ee1d079487f27903d31a838be1b8292e3cd03b69e8d338661fc00054d8"
+  }
+}
