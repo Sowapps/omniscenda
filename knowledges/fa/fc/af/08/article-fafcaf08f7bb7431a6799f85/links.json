@@ -29,7 +29,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "400a0e368da8348f9a2d44d47f30417e22e3c5ca09a9337ad3d64d2b4a78c3a4": [
+      [
+        490,
+        498,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Rein humain",
     "proper": false,
