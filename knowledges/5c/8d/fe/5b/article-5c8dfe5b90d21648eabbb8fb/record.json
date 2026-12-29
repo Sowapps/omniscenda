@@ -1,0 +1,202 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-5c8dfe5b90d21648eabbb8fb",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La filtration de l’eau est un procédé de traitement qui retient les particules en suspension en faisant passer l’eau à travers un milieu poreux, comme une couche de sable, ou à travers une membrane. Elle sert à produire de l’eau potable, mais aussi de l’eau destinée à l’agriculture ou à l’industrie. Elle se pratique dans de grandes installations comme dans de petits appareils domestiques. Selon le filtre, elle repose sur un tri par la taille, sur la fixation des particules aux grains ou sur l’action d’êtres vivants installés dans le sable. Elle réduit la quantité de particules et de microbes, sans rendre à elle seule toute eau potable : une partie des microbes et des substances dissoutes peut la traverser. C’est pourquoi elle est généralement associée à d’autres traitements, en particulier la désinfection.",
+  "leadRefs": [
+    "source-ed6af928582f6ebded4caa7c",
+    "source-e1d23245639c786f97a4a0bc",
+    "source-d5ba8497949ec0827a62ba1f"
+  ],
+  "policy": {
+    "attribution": "Filtration de l’eau",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Comment un filtre retient les particules",
+      "refs": [
+        "source-d5ba8497949ec0827a62ba1f",
+        "source-ed6af928582f6ebded4caa7c",
+        "source-e1d23245639c786f97a4a0bc"
+      ],
+      "text": "Le mécanisme le plus simple est le tamisage : une particule plus grosse que les passages laissés entre les grains reste bloquée. Mais un lit de sable arrête aussi des éléments plus petits que ces passages. Certaines particules, plus denses que l’eau, se déposent sur les grains. D’autres les heurtent ou les rencontrent au hasard de leurs mouvements, puis y adhèrent. Cette fixation à une surface s’appelle l’adsorption.\n\nLe filtre change donc à mesure qu’il travaille. Les dépôts rétrécissent les passages, ce qui améliore le tamisage. Ils finissent cependant par gêner l’écoulement. Selon le ministère canadien de l’Agriculture, les particules accumulées peuvent obstruer un filtre à sable ou finir par le traverser, et l’eau qui en sort redevient sale.\n\nLa filtration vise d’abord ce qui est en suspension. Ce qui est réellement dissous lui échappe plus facilement : un rapport du Sénat français sur la qualité de l’eau indique que les micropolluants en solution ne sont pas arrêtés par les filtrations sur sable qu’il décrit."
+    },
+    {
+      "heading": "La place du filtre dans le traitement",
+      "refs": [
+        "source-e1d23245639c786f97a4a0bc",
+        "source-ed6af928582f6ebded4caa7c",
+        "source-d5ba8497949ec0827a62ba1f"
+      ],
+      "text": "Dans la production d’eau potable, la filtration s’insère dans une suite d’opérations. Le rapport du Sénat français décrit d’abord le dégrillage, qui arrête les gros déchets, puis le tamisage, plus fin, et la décantation, qui laisse la matière se déposer sous l’effet de la gravité. L’eau peut ensuite traverser des filtres de plus en plus fins. Dans l’exemple qu’il donne, le dernier bassin contient un sable très fin, d’environ 0,5 mm de diamètre, sur 60 cm de hauteur.\n\nLa désinfection complète ces étapes. Le même rapport la présente comme commune à tous les traitements et cite trois agents principaux : le chlore, le bioxyde de chlore et l’ozone. Le ministère canadien de l’Agriculture estime lui aussi que l’eau sortant de n’importe quel type de filtre doit être purifiée ou désinfectée avant d’être considérée comme saine à boire. Une revue scientifique publiée en 2023 recommande également une désinfection après la filtration lente sur sable, car le passage de bactéries et de virus pathogènes ne peut pas être totalement exclu. Elle y met une condition : que les matières qui troublent l’eau et les matières organiques dissoutes aient été efficacement éliminées."
+    },
+    {
+      "heading": "Filtres rapides, filtres lents et couche vivante",
+      "refs": [
+        "source-98b7f0e18a14b743475f3240",
+        "source-ed6af928582f6ebded4caa7c",
+        "source-d5ba8497949ec0827a62ba1f"
+      ],
+      "text": "On distingue les filtres rapides des filtres lents. Selon l’article de Wikipédia qui leur est consacré, les premiers sont courants dans les installations municipales. L’eau y traverse un sable relativement grossier, ou un autre matériau en grains, à raison de 3000 à 6000 litres par heure et par mètre carré, un débit bien supérieur à celui d’un filtre lent. On ajoute généralement à l’eau, avant la filtration, un produit dit coagulant, souvent de l’alun. Il aide les impuretés à se rassembler en amas, les flocs, que le sable retient. Ces filtres sont lavés fréquemment, en inversant le sens de l’eau, et une désinfection suit couramment.\n\nLa suite de cette section ne porte que sur les filtres lents. L’eau y descend à une vitesse que le ministère canadien de l’Agriculture situe entre 0,1 et 0,3 mètre par heure. Il faut donc un filtre plus grand qu’un filtre rapide. Une communauté de micro-organismes s’y développe et participe à l’épuration.\n\nUne pellicule de débris et d’organismes se forme en surface. On l’appelle « schmutzdecke », un mot allemand. D’après une revue publiée en 2023, elle apparaît généralement après des semaines ou des mois, sur et dans les 2 à 5 premiers centimètres du sable, où se fait l’essentiel de la rétention des particules. Des organismes plus gros, comme les protozoaires, y mangent des bactéries et des virus. D’autres microbes concurrencent les agents pathogènes pour la nourriture. Cette prédation a été proposée comme le processus principal d’élimination des pathogènes ; il s’agit d’une interprétation, car des mécanismes physiques agissent en même temps.\n\nLes résultats varient beaucoup. Pour la bactérie intestinale Escherichia coli, la revue de 2023 rapporte une réduction de 93 % dans un filtre de laboratoire et une réduction moyenne de 97 % en zone rurale au Ghana. Pour des virus de bactéries, qui servent à estimer la rétention des autres virus, les valeurs vont d’une réduction faible à une élimination presque complète. Une étude citée par cette revue a mesuré l’effet propre de la pellicule : son développement a multiplié par dix environ l’élimination des coliformes, un groupe de bactéries, mais n’a pas modifié de façon notable celle du parasite Giardia. Ce résultat ne dit pas quelle quantité de Giardia le filtre retient. Les réductions mesurées dépendent de l’eau, de la profondeur du sable et du débit : elles ne se transposent pas d’un filtre à l’autre."
+    },
+    {
+      "heading": "Les membranes et la taille des pores",
+      "refs": [
+        "source-e1d23245639c786f97a4a0bc"
+      ],
+      "text": "Une membrane filtrante est une paroi très finement poreuse. Le rapport du Sénat français décrit des fibres creuses, à base de cellulose ou de poudre métallique, que l’eau sous pression traverse. Des polymères servent aussi à fabriquer ces filtres. Les procédés se distinguent par la taille des pores, qui détermine les contaminants arrêtés.\n\nCette finesse change la portée de la filtration. Selon ce rapport, les membranes permettent de retenir les bactéries. En revanche, parmi les techniques de filtration qu’il examine, seules l’ultrafiltration et l’osmose inverse, deux traitements à membrane, arrêtent à la fois les bactéries et les virus. Le mot « filtre » ne suffit donc pas à indiquer ce qu’un appareil élimine. Cette présentation vient d’un document parlementaire général : elle ne permet pas de chiffrer l’efficacité d’une membrane donnée."
+    },
+    {
+      "heading": "Le cas du charbon actif",
+      "refs": [
+        "source-e1d23245639c786f97a4a0bc",
+        "source-ed6af928582f6ebded4caa7c"
+      ],
+      "text": "Le charbon actif est obtenu à partir de matières riches en carbone, comme la houille ou la noix de coco, calcinées à très haute température. Il peut capter quelques particules, mais il agit surtout par adsorption : des molécules se fixent sur les parois de ses innombrables cavités. Sa surface est immense. Le ministère canadien de l’Agriculture l’évalue à environ 600 à 1000 mètres carrés par gramme ; le rapport du Sénat français donne une estimation plus élevée encore.\n\nIl complète ainsi le sable. Il réduit la couleur, le goût et l’odeur liés à la matière organique, et il peut retenir des pesticides. Il laisse toutefois passer certains organismes, dont des bactéries, et des substances solubles comme le calcium.\n\nSa capacité est limitée. Une fois sa surface saturée, le charbon est dit « épuisé » et la matière organique le traverse. Un lavage enlève les particules accumulées, mais pas ce qui est adsorbé : il faut alors remplacer le charbon ou le régénérer."
+    },
+    {
+      "heading": "Entretien et contrôle",
+      "refs": [
+        "source-ed6af928582f6ebded4caa7c",
+        "source-d5ba8497949ec0827a62ba1f",
+        "source-e1d23245639c786f97a4a0bc"
+      ],
+      "text": "Un filtre n’est efficace que s’il est entretenu. Beaucoup sont lavés à contre-courant : de l’eau, parfois accompagnée d’air, circule en sens inverse et emporte les dépôts, puis cette eau sale est évacuée. Dans un filtre lent, on retire plutôt la pellicule de surface et l’on gratte les premiers centimètres de sable.\n\nLe nettoyage crée lui-même une période délicate. Selon la revue de 2023, la perturbation de la couche vivante a fait baisser l’élimination des bactéries de 1 à 2 log10 dans une étude ; chaque unité de cette échelle correspond à un facteur dix. Un filtre lent neuf doit aussi mûrir : les travaux recensés par cette revue mentionnent des durées de 10 à 40 jours, ou de 30 jours, qui varient avec l’eau et la conception du filtre. Le rapport du Sénat français avertit pour sa part qu’un filtre mal entretenu peut devenir dangereux, car des bactéries y prolifèrent.\n\nLa turbidité, c’est-à-dire l’aspect trouble de l’eau dû aux matières en suspension, est l’un des paramètres suivis dans les études sur les filtres. Les limites de turbidité à respecter après filtration sont fixées par les autorités de chaque pays et ne sont pas détaillées ici."
+    },
+    {
+      "heading": "Des villes du passé à la santé publique",
+      "refs": [
+        "source-5167ad9cd9b54d77aed27a58",
+        "source-ea34eb514ecf40da766f3a90"
+      ],
+      "text": "Filtrer l’eau est une pratique ancienne : la Venise médiévale obtenait une eau filtrée par des lits de sable dans ses citernes. L’usage à l’échelle d’une ville se développe au XIXe siècle. D’après l’article de Wikipédia sur l’histoire du traitement municipal de l’eau, Paisley, en Écosse, fut la première ville alimentée au moyen d’un filtre, conçu par John Gibb. Londres suivit avec le filtre lent de Chelsea, que cet article date de 1828, puis Berlin en 1856. Le but était alors surtout de clarifier l’eau. Les États-Unis introduisirent ensuite le filtre à sable rapide, dérivé de filtres de l’industrie papetière.\n\nLes progrès de la bactériologie, à la fin du XIXe siècle, donnèrent un autre sens à ces installations : elles pouvaient aussi retenir les microbes de la typhoïde. Selon les Centres pour le contrôle et la prévention des maladies des États-Unis, la fréquence de cette maladie dans le pays est passée d’environ 100 cas pour 100 000 habitants en 1900 à 33,8 en 1920. L’organisme attribue ce recul à un ensemble de mesures : désinfection et traitement de l’eau, meilleure qualité des sources, progrès de l’assainissement et de l’hygiène. Ces chiffres ne permettent donc pas d’isoler la part de la filtration."
+    },
+    {
+      "heading": "Les filtres domestiques face à la diarrhée",
+      "refs": [
+        "source-e750cd44fad50dc59d8c504b"
+      ],
+      "text": "Là où l’eau disponible est contaminée, elle peut être filtrée à la maison, juste avant d’être consommée. Une revue Cochrane, qui a recherché les essais parus jusqu’en novembre 2014, a évalué l’effet de cette pratique sur la diarrhée. La plupart des études retenues, tous procédés confondus, venaient de pays à revenu faible ou intermédiaire.\n\nEn réunissant 18 essais et 15 582 participants, elle conclut que la filtration au point d’utilisation réduit probablement la diarrhée d’environ la moitié. Le niveau de preuve est jugé modéré. Des effets ont été observés avec des filtres en céramique, des filtres biologiques à sable et des filtres LifeStraw, avec des preuves plus fragiles pour ces derniers. Les filtres raccordés à la plomberie n’ont été évalués que dans des pays à revenu élevé, dans trois essais, avec des preuves de faible qualité.\n\nCes moyennes ne désignent pas un meilleur procédé. Les auteurs précisent que les comparaisons entre méthodes, par exemple entre filtration et chloration, sont faussées par les différences de lieu, de protocole et de population. Ils jugent aussi les preuves insuffisantes pour savoir si le traitement de l’eau à la source ou au point d’eau collectif réduit régulièrement la diarrhée. Ils voient dans le traitement à domicile une mesure provisoire, en attendant un raccordement à une eau courante sûre et fiable."
+    }
+  ],
+  "slug": "article-5c8dfe5b90d21648eabbb8fb",
+  "sources": [
+    {
+      "edition": "web-99aa0cc19f8d4ab6 · 2026-12-29 · 6f3ca6c43db0264a1507f46feb1f520e09f6e516481bc72e45cb382e83ceb15a",
+      "id": "source-ed6af928582f6ebded4caa7c",
+      "locator": "https://agriculture.canada.ca/fr/production-agricole/leau/etangs-etangs-reservoirs/gestion-leau-surface-zone-rurale/comment-fonctionne-filtration",
+      "policy": {
+        "attribution": "Comment fonctionne la filtration? - agriculture.canada.ca · web-99aa0cc19f8d4ab6 · 2026-12-29 · 6f3ca6c43db0264a1507f46feb1f520e09f6e516481bc72e45cb382e83ceb15a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comment fonctionne la filtration? - agriculture.canada.ca · web-99aa0cc19f8d4ab6 · 2026-12-29 · 6f3ca6c43db0264a1507f46feb1f520e09f6e516481bc72e45cb382e83ceb15a",
+      "url": ""
+    },
+    {
+      "edition": "web-b613fc8ba3f0c14a · 2026-12-29 · 0ead03ef6e0e52ebc86318a4b63aa69e0a208a65770e5ff831eaeab0d3b92f72",
+      "id": "source-e1d23245639c786f97a4a0bc",
+      "locator": "https://www.senat.fr/rap/l02-215-1/l02-215-138.html",
+      "policy": {
+        "attribution": "Qualité de l'eau et assainissement en France (rapport) - Sénat · web-b613fc8ba3f0c14a · 2026-12-29 · 0ead03ef6e0e52ebc86318a4b63aa69e0a208a65770e5ff831eaeab0d3b92f72",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Qualité de l'eau et assainissement en France (rapport) - Sénat · web-b613fc8ba3f0c14a · 2026-12-29 · 0ead03ef6e0e52ebc86318a4b63aa69e0a208a65770e5ff831eaeab0d3b92f72",
+      "url": ""
+    },
+    {
+      "edition": "PMC9859083 · 2026-12-29 · f58e0852562d7317c8f63387a2d1b8d15598abdf606b2f162e351cfb57090a9b",
+      "id": "source-d5ba8497949ec0827a62ba1f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9859083.1/PMC9859083.1.xml",
+      "policy": {
+        "attribution": "Slow Sand Filters for the 21st Century: A Review · PMC9859083 · 2026-12-29 · f58e0852562d7317c8f63387a2d1b8d15598abdf606b2f162e351cfb57090a9b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Slow Sand Filters for the 21st Century: A Review · PMC9859083 · 2026-12-29 · f58e0852562d7317c8f63387a2d1b8d15598abdf606b2f162e351cfb57090a9b",
+      "url": ""
+    },
+    {
+      "edition": "web-fd085d06d85dcad9 · 2026-12-29 · e5f614e49bc86b83a4c7e3c022f04cbf04d5eea18ee7129d4db941e3ded0c85e",
+      "id": "source-98b7f0e18a14b743475f3240",
+      "locator": "https://en.wikipedia.org/wiki/Rapid_sand_filter",
+      "policy": {
+        "attribution": "Rapid sand filter - Wikipedia · web-fd085d06d85dcad9 · 2026-12-29 · e5f614e49bc86b83a4c7e3c022f04cbf04d5eea18ee7129d4db941e3ded0c85e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rapid sand filter - Wikipedia · web-fd085d06d85dcad9 · 2026-12-29 · e5f614e49bc86b83a4c7e3c022f04cbf04d5eea18ee7129d4db941e3ded0c85e",
+      "url": ""
+    },
+    {
+      "edition": "web-4a16690f3d9aa10c · 2026-12-29 · 4fb6b5ea332f95fde293e000c918fa6305168f3af4fd0bb779112b96dd33d56e",
+      "id": "source-5167ad9cd9b54d77aed27a58",
+      "locator": "https://en.wikipedia.org/wiki/History_of_municipal_treatment_of_drinking_water",
+      "policy": {
+        "attribution": "History of municipal treatment of drinking water - Wikipedia · web-4a16690f3d9aa10c · 2026-12-29 · 4fb6b5ea332f95fde293e000c918fa6305168f3af4fd0bb779112b96dd33d56e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of municipal treatment of drinking water - Wikipedia · web-4a16690f3d9aa10c · 2026-12-29 · 4fb6b5ea332f95fde293e000c918fa6305168f3af4fd0bb779112b96dd33d56e",
+      "url": ""
+    },
+    {
+      "edition": "web-f9c71a9090c3acfd · 2026-12-29 · e1f2c0ad9a77a2b75d76fd5c8a5bb9509efbc88b0b9d11b20b563f892744c274",
+      "id": "source-ea34eb514ecf40da766f3a90",
+      "locator": "https://archive.cdc.gov/www_cdc_gov/healthywater/drinking/history.html",
+      "policy": {
+        "attribution": "History of Drinking Water Treatment | Drinking Water | Healthy Water | CDC · web-f9c71a9090c3acfd · 2026-12-29 · e1f2c0ad9a77a2b75d76fd5c8a5bb9509efbc88b0b9d11b20b563f892744c274",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Drinking Water Treatment | Drinking Water | Healthy Water | CDC · web-f9c71a9090c3acfd · 2026-12-29 · e1f2c0ad9a77a2b75d76fd5c8a5bb9509efbc88b0b9d11b20b563f892744c274",
+      "url": ""
+    },
+    {
+      "edition": "web-1ade40e76842ecd6 · 2026-12-29 · bf8d685047171afd78db8cbff283ed4fa7f106fd0d5ebe3f33af0c8be83552aa",
+      "id": "source-e750cd44fad50dc59d8c504b",
+      "locator": "https://www.cochrane.org/evidence/CD004794_interventions-improve-water-quality-and-prevent-diarrhoea",
+      "policy": {
+        "attribution": "Interventions to improve water quality and prevent diarrhoea | Cochrane · web-1ade40e76842ecd6 · 2026-12-29 · bf8d685047171afd78db8cbff283ed4fa7f106fd0d5ebe3f33af0c8be83552aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Interventions to improve water quality and prevent diarrhoea | Cochrane · web-1ade40e76842ecd6 · 2026-12-29 · bf8d685047171afd78db8cbff283ed4fa7f106fd0d5ebe3f33af0c8be83552aa",
+      "url": ""
+    }
+  ],
+  "title": "Filtration de l’eau",
+  "type": "Article"
+}
