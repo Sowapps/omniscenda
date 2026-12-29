@@ -10,6 +10,11 @@
         1450,
         1461,
         "article-f43e4ef838370e27481956fd"
+      ],
+      [
+        1500,
+        1507,
+        "article-5da765ee39ffac074e923321"
       ]
     ],
     "93d7da82acf2279ffdc5cf9812474e6735a91e2b96e81624ac2ef8aa17448152": [
@@ -20,7 +25,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "070ee715323523c85c5994cf8ab582052d97a51be67449020648814bd24e494b": [
+      [
+        868,
+        875,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Carbonate de calcium",
     "proper": false,
