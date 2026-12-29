@@ -32,7 +32,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f70d623667597c6a36c4c7bb31c90c2389fe2400af1f4af7cb5a1d18fa646499": [
+      [
+        38,
+        44,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Arbre de décision",
     "proper": false,
