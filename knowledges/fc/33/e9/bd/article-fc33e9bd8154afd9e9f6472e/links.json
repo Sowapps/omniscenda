@@ -36,7 +36,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "1fe5f4230ce81f74cd234054917adedef01e7eba18ee24cc69c63bf3682b3701": [
+      [
+        869,
+        876,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "8869befa548e3eacb1d34059e5404cadb9f7884d6ff74c4d949eb91f6023b6b3": [
+      [
+        1998,
+        2005,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Processeur",
     "proper": false,
