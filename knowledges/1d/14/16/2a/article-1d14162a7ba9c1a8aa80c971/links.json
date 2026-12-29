@@ -1,9 +1,61 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "4d7585aeeb6c9aa7efedc71977ed1d75351f7685ada6f0753d90713271fe20e1": [
+      [
+        95,
+        105,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "ba62cc232f87861ec424693211b5ee316b0a02994a6ab8d7d9391c7a2de70a28": [
+      [
+        301,
+        310,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "de3816e794c0cb3ddb40bf80cc42f7626356cbfafd3c824d3cffd0621554a353": [
+      [
+        1008,
+        1019,
+        "article-0e88c2971796e27aec719b5e"
+      ]
+    ],
+    "5d3201621e6cb7131a000fa1522b8be684f22029b631fe3117b26263a0eb9461": [
+      [
+        64,
+        98,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "4d7585aeeb6c9aa7efedc71977ed1d75351f7685ada6f0753d90713271fe20e1": [
+      [
+        806,
+        813,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "ba62cc232f87861ec424693211b5ee316b0a02994a6ab8d7d9391c7a2de70a28": [
+      [
+        247,
+        254,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        641,
+        652,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
   "names": {
     "title": "Conservation par le sucre",
+    "proper": false,
     "forms": [
+      "Conservation par le sucre",
+      "conservation au sucre",
       "Conservation au sucre",
       "Conservation des aliments par le sucre"
     ]
