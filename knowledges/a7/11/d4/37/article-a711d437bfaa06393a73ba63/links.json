@@ -34,7 +34,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "eeecaea066dd5e8bedde8831dc2942a5aa9ef810f5088b009d85e95ab16bb201": [
+      [
+        960,
+        966,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Culture en terrasses",
     "proper": false,
