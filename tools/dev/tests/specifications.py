@@ -63,9 +63,9 @@ class Gate(unittest.TestCase):
             self.assertTrue(self.refused([CODE], message), message)
 
     def test_what_is_no_product_needs_nothing(self):
-        for names in (["app/tests/x.py"], ["docs/project/README.md"], ["tools/dev/progress.py"], ["app/manual/x.md"], ["app/config/version.json"]):
+        for names in (["app/tests/x.py"], ["docs/project/README.md"], ["tools/dev/progress.py"], ["app/manual/x.md"], ["app/config/version.json"], ["scripts/dev/agents/README.md"]):
             self.assertEqual(self.refused(names), [], names)
-        for name in ("app/skills/self-review/SKILL.md", "app/config/guides/acquisition-author.md"):  # What an agent follows is a source.
+        for name in ("app/skills/self-review/SKILL.md", "app/config/guides/acquisition-author.md", "scripts/dev/agents/initial.md", "docker/runtime/php.ini"):  # What an agent follows is a source.
             self.assertTrue(self.refused([name]), name)
 
     def test_a_repository_without_lists_keeps_the_former_rule(self):
@@ -205,6 +205,16 @@ exec {sys.executable} -IB -c 'import sys; sys.path.insert(0, "tools/dev/git"); i
         self.git("add", "-A")
         self.assertEqual(ask("--chapters").returncode, 0)
 
+    def test_a_reason_given_on_a_branch_is_not_asked_again_by_its_merge(self):
+        self.git("checkout", "-qb", "side")
+        self.write(self.lists["todo"], HEAD + row("T02"))
+        self.commit("Drop\n\nSpecs: up to date - operator drops T01")
+        self.git("checkout", "-q", "main")
+        self.write("b.txt", "main")
+        self.commit("Main")
+        self.git("merge", "-q", "--no-ff", "-m", "Merge", "side")
+        self.assertEqual(self.specs["committed"]("HEAD"), [])
+
     def test_a_new_title_on_one_side_is_no_second_request(self):
         self.git("checkout", "-qb", "side")
         self.write(self.lists["todo"], HEAD + row("T01", "Un autre titre") + row("T02"))
@@ -339,6 +349,18 @@ class Lists(unittest.TestCase):
             todo, done = tool["checked"]()
             self.assertEqual(([r["id"] for r in todo], [r["id"] for r in done]), (["T02"], ["D01", "T01"]))
 
+    def test_a_cut_is_not_mistaken_for_two_requests_with_one_number(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, text in (("a.md", "x"), ("target.md", HEAD + row("T29", "Beta")), ("current.md", HEAD + row("T29", "Alpha"))):
+                (root / name).write_text(text)
+            tool = runpy.run_path(str(DEV / "progress.py"))
+            tool["finished"].__globals__.update(ROOT=root, LISTS=dict(todo="target.md", done="current.md"))
+            tool["finished"](["done", "T29", "a.md"])
+            self.assertIn("Beta", (root / "target.md").read_text())
+            with self.assertRaisesRegex(SystemExit, "written twice: T29"):
+                tool["checked"]()
+
     def test_what_is_written_is_always_read_again(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -372,8 +394,9 @@ class Lists(unittest.TestCase):
             runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + "| T01 | Lire | Un point |\n", "todo")
         with self.assertRaisesRegex(ValueError, "unreadable line"):
             runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + row("T01").replace("| T01", "|  T01"), "todo")
-        with self.assertRaisesRegex(ValueError, "unreadable line"):
-            runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + row("T01")[2:], "todo")
+        for wrong in (row("T01")[2:], row("t01"), row("T01", version="1.6..0")):
+            with self.assertRaisesRegex(ValueError, "unreadable line"):
+                runpy.run_path(str(DEV / "progress.py"))["rows"](HEAD + wrong, "todo")
 
 
 if __name__ == "__main__":

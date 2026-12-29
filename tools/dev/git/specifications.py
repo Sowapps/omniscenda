@@ -13,18 +13,19 @@ TOOL = ROOT / "tools/dev/progress.py"
 SAID = re.compile(r"^Specs: up to date - (.*)$", re.M)
 KNOWLEDGES = ("knowledge/", "knowledges/", "corpus/", "app/catalogue/")
 SPECS = "docs/specifications/"
-AGENTS = ("app/skills/", "app/config/")  # Texts that an agent follows are sources, not documents.
+AGENTS = ("app/skills/", "app/config/", "scripts/dev/agents/")  # Texts that an agent follows are sources, not documents.
+GUIDES = ("scripts/dev/agents/README.md", "scripts/dev/agents/usage.md")  # These two are for people.
 
 
 def reason(message):
     """Why nothing is delivered here, in a few words, or nothing."""
-    return next((said.strip() for said in SAID.findall(message) if len(said.strip()) >= 8), "")
+    return "\n".join(said.strip() for said in SAID.findall(message) if len(said.strip()) >= 8)
 
 
 def product(names):
-    """Sources of the application and of its engineering agents. Documents and trials are none."""
-    return [p for p in names if p != "app/config/version.json" and p.startswith(("app/", "scripts/dev/agents/")) and not p.startswith(("app/tests/", "app/manual/", *KNOWLEDGES))
-            and not (p.endswith(".md") and not p.startswith(AGENTS))]
+    """Sources of the application, of its container and of its engineering agents. Documents and trials are none."""
+    return [p for p in names if p != "app/config/version.json" and p.startswith(("app/", "docker/", "scripts/dev/agents/")) and not p.startswith(("app/tests/", "app/manual/", *KNOWLEDGES))
+            and not (p.endswith(".md") and (p in GUIDES or not p.startswith(AGENTS)))]
 
 
 def chapters(names):
@@ -101,12 +102,12 @@ def names(*range_):
     return found
 
 
-def resolved(message, sides, after, there, base):
+def resolved(message, sides, after, there, base, former=""):
     """A merge. What comes from one side was checked there, so only what differs from every side belongs to it."""
     found = []
     own = set.intersection(*(set(one) for one, _, _ in sides))
     for _, before, was in sides:
-        found += [text for text in problems([], message, before, after, there, was) if text not in found]
+        found += [text for text in problems([], message + "\n" + former, before, after, there, was) if text not in found]
     # Two sides can give one new number to two requests. Both stay, or the message names the one that leaves.
     what, old, given = lambda row: (row["domain"], row["title"], row["source"]), {row["id"] for _, row in items(base)}, {}
     for _, before, _ in sides:
@@ -131,9 +132,9 @@ def holds(revision):
 
 
 def shared(sides):
-    """The lists as they were before the sides of a merge parted."""
+    """The lists as they were before the sides of a merge parted, then what their commits said since: a reason given once is not asked again."""
     base = git("merge-base", *sides, check=False).stdout.strip()
-    return texts(base) if base else {}
+    return (texts(base), git("log", "--format=%B", *sides, "--not", base).stdout) if base else ({}, "")
 
 
 def amending():
@@ -161,7 +162,7 @@ def staged(message):
         # An amendment answers for all that the rewritten commit holds.
         sides = git("rev-list", "--parents", "-n", "1", "HEAD").stdout.split()[1:] if amending() else ["HEAD"]
     if len(sides) > 1:
-        return resolved(message, [(names("--cached", side), texts(side), holds(side)) for side in sides], texts(""), holds(""), shared(sides))
+        return resolved(message, [(names("--cached", side), texts(side), holds(side)) for side in sides], texts(""), holds(""), *shared(sides))
     return problems(names("--cached", *sides), message, texts(sides[0]) if sides else {}, texts(""), holds(""), holds(sides[0]) if sides else holds(""))
 
 
@@ -169,7 +170,7 @@ def committed(revision):
     message = git("log", "-1", "--format=%B", revision).stdout
     parents = git("rev-list", "--parents", "-n", "1", revision).stdout.split()[1:]
     if len(parents) > 1:
-        return resolved(message, [(names(side, revision), texts(side), holds(side)) for side in parents], texts(revision), holds(revision), shared(parents))
+        return resolved(message, [(names(side, revision), texts(side), holds(side)) for side in parents], texts(revision), holds(revision), *shared(parents))
     start = parents[0] if parents else git("hash-object", "-t", "tree", "/dev/null").stdout.strip()
     return problems(names(start, revision), message, texts(parents[0]) if parents else {}, texts(revision), holds(revision), holds(start))
 

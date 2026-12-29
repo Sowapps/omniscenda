@@ -22,8 +22,9 @@ COMPONENTS = (
     ("échange", ("app/bin/knowledge_exchange.py", "app/bin/knowledge_edition.py", "app/bin/catalogue_tree.py", "app/bin/catalogue_navigation.py", "app/bin/catalogue_delivery.py",
                  "app/bin/check-edition.php", "app/bin/edition-check.py", "app/bin/v1_links.py", "app/bin/knowledge_links.py", "app/bin/knowledge_losses.py")),
     ("site", ("app/src/", "app/public/", "app/web/", "app/packages/", "app/bootstrap.php", "app/composer.json", "app/composer.lock", "app/bin/console",
-              "app/config/views.json", "app/config/operations.json", "app/config/extensions.json", "app/config/parameters.json")),
-    ("écriture", ("app/bin/", "app/skills/", "app/config/", "app/requirements/", "app/requirements.txt")),
+              "app/config/views.json", "app/config/operations.json", "app/config/extensions.json", "app/config/parameters.json",
+              "app/bin/v1_api.py", "app/bin/v1_reader.py")),
+    ("écriture", ("app/bin/acquire.php", "app/bin/", "app/skills/", "app/config/", "app/requirements/", "app/requirements.txt")),
     ("conteneur", ("docker/",)),
     ("outils", ("scripts/", "tools/")),
 )
@@ -42,7 +43,7 @@ def git(*args):
 def owner(path):
     if path == FILE or "/" not in path or path.startswith(OUTSIDE) or path.endswith(".gitignore") or path.endswith(".md") and not path.startswith(("app/skills/", "app/config/")):
         return None
-    if path.startswith(("app/bin/",)) and path.endswith(".php"):
+    if path.startswith("app/bin/") and path.endswith(".php") and path != "app/bin/acquire.php":
         return "échange" if path in COMPONENTS[0][1] else "site"
     for name, places in COMPONENTS:
         if any(path.startswith(place) if place.endswith("/") else path == place for place in places):
@@ -67,9 +68,9 @@ def places(name):
         return list(own)
     taken = [f":(exclude){path}" for path in (*exchange, FILE)]
     if name == "site":
-        return [*own, ":(glob)app/bin/**/*.php", *taken, *texts]
+        return [*own, ":(glob)app/bin/**/*.php", ":(exclude)app/bin/acquire.php", *taken, *texts]
     if name == "écriture":
-        return [*own, *taken, ":(exclude)app/bin/console", *[f":(exclude){path}" for path in dict(COMPONENTS)["site"] if path.startswith("app/config/")], ":(exclude,glob)app/bin/**/*.php", *texts]
+        return [*own, *taken, ":(exclude)app/bin/console", *[f":(exclude){path}" for path in dict(COMPONENTS)["site"] if path.startswith(("app/config/", "app/bin/v1_"))], *[f":(exclude){path}" for path in git("ls-files", "--", ":(glob)app/bin/**/*.php").split() if path != "app/bin/acquire.php"], *texts]
     return [*own, *texts]
 
 
