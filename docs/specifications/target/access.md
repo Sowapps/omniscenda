@@ -12,7 +12,7 @@ The operator approved the plan OS-ACCES version 2 on 27 December 2026. The [ques
 
 ## The forge site
 
-- The site and the program that answers share one private instance. Nothing is copied between two of them.
+- The site and the program that answers share one private instance. Nothing is copied between two of them. The project sets it by itself, inside its own folder, and asks nothing from the host.
 - The data that the site used before are looked at first and kept. An account or a request is never replaced in silence.
 - The first sign-in uses a link that works once, for ten minutes, for one account. The browser makes the key and may keep it. No key travels by message. The key of the link stands after the `#`, which no server receives. It opens nothing but the making of the real key, whatever the way a page checks the account.
 - A signed-in reader finds the question field without looking for it.

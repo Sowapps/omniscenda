@@ -39,6 +39,12 @@ Use the [application contract](application.md) to distinguish the optics service
 
 With restricted reading enabled, the visitor adapter requires a live personal session with every general public R operation. O21 describes the API and is outside this grant set. Incomplete and suspended accounts are refused. Anonymous wiki visitors are directed to sign in. Individual operations still check their own access.
 
+## The site of a working copy
+
+The site of the forge serves the working folder of the project. `python3 -IB scripts/dev/knowledges.py site on` writes the private file `app/var/site.json`, which names the instance of OS inside `app/var`. [The web entry](../../../app/web/index.php) then reads that instance and the knowledges of the copy, instead of those that the host set. `site off` goes back to them, and `invite` turns it on by itself. No record moves, and the former instance stays as it was.
+
+[StoragePath::working](../../../app/src/PrivateV1/StoragePath.php) accepts a private file and a private folder of the account that runs the site, and nothing else. A setting that names nothing usable closes the site: it never shows other accounts. Without the file nothing changes, and an instance inside the code stays refused. A release image holds neither the file nor `var`. [Test](../../../app/tests/storage-isolation.py).
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

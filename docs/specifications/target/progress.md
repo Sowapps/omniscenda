@@ -28,4 +28,3 @@ Every item of the project that is not delivered, with the version that will hold
 | T22 | Contrôler | Contester une fiche et suivre la décision | 1.6.0 | [decisions.md](decisions.md) |
 | T23 | Contrôler | Contrôler la qualité par échantillon selon le risque | | [decisions.md](decisions.md) |
 | T27 | Socle | Rester léger jusqu'à 5 000 fiches | 1.6.0 | [performance.md](performance.md) |
-| T28 | Questions | Comptes et questions du projet sur le site de la forge | 1.6.0 | [access.md](access.md) |
