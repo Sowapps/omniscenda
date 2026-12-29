@@ -60,7 +60,7 @@ Indexes, inventories and Markdown copies are computed by each instance and never
 5. After a cut, compare the remote commit before sending again. The same edition is never sent twice.
 6. On the forge, a normal service stop ends the batch even when more titles wait. After closing the writers the exchange owner attempts a bounded final sending. On its next start it reconciles unfinished work with the remote before retrying, independently of the model and the usual batch thresholds. The operator can distinguish a stopped service from a confirmed sending, an outstanding transfer or a conflict. A failed transfer stays recoverable. Keep the deliberate pause, the exchange switch and the separate roles. No permanent service is needed.
 
-Retain the service locks until all writers exit. Make detection failures visible on the next status report. A previously confirmed remote branch that disappears must not be silently recreated or reported as a successful sending.
+Bound the wait for writers. On timeout defer the transfer and retain the service locks until the last writer exits. A repeated stop must still show the last outcome. Make detection failures visible on the next status report. A previously confirmed remote branch that disappears must not be silently recreated or reported as a successful sending.
 
 A separate process does the exchanges and alone reads the GitHub key. Another one writes and alone holds the login of the model. The web pages have neither.
 

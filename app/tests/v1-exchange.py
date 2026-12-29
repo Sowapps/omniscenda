@@ -475,8 +475,11 @@ class ExchangeTests(unittest.TestCase):
     def test_writer_keeps_its_lock_until_the_transaction_closes(self):
         worker = service.Service(self.root, exchange=self.forge)
         other = service.Service(self.root, exchange=self.forge)
-        with worker.alone("both"), patch.object(service.signal, "signal"), patch.object(worker, "finish_batch", return_value="nothing to send") as send:
-            def close_transaction():
+        with worker.alone("both") as locks, patch.object(service.signal, "signal"), patch.object(worker, "finish_batch", return_value="nothing to send") as send:
+            def close_transaction(timeout):
+                self.assertGreater(timeout, 0)
+                self.assertLessEqual(timeout, service.CLOSE)
+                writer.is_alive.return_value = False
                 self.assertTrue(worker.closing.is_set())
                 send.assert_not_called()
                 self.assertFalse(service.titles.last_sign(self.root).get("stopped"))
@@ -485,10 +488,29 @@ class ExchangeTests(unittest.TestCase):
             writer = unittest.mock.Mock()
             writer.join.side_effect = close_transaction
             worker.working["closing"] = writer
-            worker.shutdown("both")
-            writer.join.assert_called_once_with()
+            worker.shutdown("both", locks)
+            writer.join.assert_called_once()
             send.assert_called_once()
             self.assertTrue(service.titles.last_sign(self.root)["stopped"])
+
+    def test_slow_transaction_defers_sending_and_holds_both_locks(self):
+        worker = service.Service(self.root, exchange=self.forge)
+        other = service.Service(self.root, exchange=self.forge)
+        writer = unittest.mock.Mock()
+        worker.working["closing"] = writer
+        with patch.object(service.signal, "signal"), patch.object(service, "CLOSE", 0), \
+                patch.object(service.atexit, "register") as late, patch.object(worker, "finish_batch") as send:
+            with worker.alone("both") as locks:
+                worker.shutdown("both", locks)
+            writer.join.assert_called_once_with(0)
+            send.assert_not_called()
+            self.assertFalse(service.titles.last_sign(self.root).get("stopped"))
+            for role in ("write", "exchange"):
+                with self.assertRaises(SystemExit), other.alone(role):
+                    self.fail("role admitted during closure")
+            late.call_args.args[0]()  # Python calls this after its non-daemon threads exit.
+        with other.alone("both"):
+            self.assertIn("deferred", service.titles.last_sign(self.root)["exchange"]["publication"])
 
     def test_first_boot_then_send_and_receive_in_both_directions(self):
         for instance in (self.forge, self.production):

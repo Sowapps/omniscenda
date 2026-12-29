@@ -86,22 +86,27 @@ def start():
     sys.exit("OS did not start. Read " + str(PLACE / "service.log"))
 
 
-def stop():
+def stop_report(pid):
     from v1_titles import last_sign
+    row = last_sign(HOME)
+    result = row.get("exchange", {}).get("publication") if row.get("stopped") and str(row.get("pid")) == pid else None
+    return "OS stopped | " + (result or "publication status unknown")
+
+
+def stop():
     RESTS.touch()
+    recorded = PLACE / "service.pid"
     if not runs():
-        return "OS rests"
-    pid = int((PLACE / "service.pid").read_text())
+        return stop_report(recorded.read_text().strip()) if recorded.exists() else "OS rests"
+    pid = int(recorded.read_text())
     if b"knowledge_service.py" not in Path(f"/proc/{pid}/cmdline").read_bytes():
         sys.exit("The recorded process is not OS. Nothing was stopped.")
     os.kill(pid, signal.SIGTERM)
     for _ in range(900):
         if not runs():
-            row = last_sign(HOME)
-            result = row.get("exchange", {}).get("publication") if row.get("stopped") and row.get("pid") == pid else None
-            return "OS stopped | " + (result or "publication status unknown")
+            return stop_report(str(pid))
         time.sleep(.1)
-    sys.exit("OS is still closing its writings")
+    sys.exit("OS is still closing, publication unconfirmed")
 
 
 def conversation():

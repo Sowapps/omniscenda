@@ -6,6 +6,7 @@ Only the first holds the GitHub key, only the second holds the login of the mode
 A failure here never reaches a reader. `both` is for an instance without a key to protect, such as a rehearsal.
 """
 import argparse
+import atexit
 import contextlib
 from contextlib import closing, contextmanager
 import fcntl
@@ -35,6 +36,7 @@ from v1_subjects import CHECKED, Choose  # noqa: E402
 
 PULSE = 30        # Seconds between two looks at the schedule.
 FINAL_SEND = 20   # Shared budget for the Git operations at a service boundary.
+CLOSE = 60        # Shared wait for writers, including transactions already in progress.
 RECEIVE = 3600    # Seconds between two receptions.
 FRESH = 600       # A reception this recent is enough before a title.
 PATIENCE = 60     # Seconds a title waits for the reception it asked.
@@ -79,7 +81,7 @@ class Service:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     raise SystemExit(f"Another {name} process is running.") from None
-            yield
+            yield locks
 
     # The store of the application
 
@@ -98,7 +100,7 @@ class Service:
                         db.rollback()
                         raise
             except sqlite3.OperationalError:
-                if time.monotonic() > limit:
+                if self.closing.is_set() or time.monotonic() > limit:
                     raise
                 time.sleep(0.5)
 
@@ -131,15 +133,15 @@ class Service:
         with self.lock:
             self.sign()
 
-    def sign(self, stopped=None):
+    def sign(self, publication=None):
         state = self.exchange.status()
         shown = {key: state.get(key) for key in ("received", "sent", "waiting", "problem", "knowledges")}
         shown |= dict(aside=len(state.get("aside") or {}), conflicts=len(state.get("conflicts") or []))
         if state.get("sendProblem"):
             shown["problem"] = state["sendProblem"]
-        if stopped:
-            shown["publication"] = stopped
-        row = dict(seen=int(self.clock()), stopped=bool(stopped), pid=os.getpid(), model=self.model["available"],
+        if publication:
+            shown["publication"] = publication
+        row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), model=self.model["available"],
                    blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown)
         write(self.home / titles.SIGN, json.dumps(row).encode())
 
@@ -443,20 +445,34 @@ class Service:
     def close_all(self):
         """Every text at work is cut where it stands and goes on at the next start."""
         self.closing.set()
-        # A thread can still be closing its transaction. Keep the role locks until it exits.
-        for thread in [*self.working.values(), *([self.asking] if self.asking else [])]:
+        until = time.monotonic() + CLOSE
+        threads = [*self.working.values(), *([self.asking] if self.asking else [])]
+        for thread in threads:
             if thread.is_alive():
-                thread.join()
+                thread.join(max(0, until - time.monotonic()))
+        if any(thread.is_alive() for thread in threads):
+            return False
         self.working.clear()
+        return True
 
-    def shutdown(self, role):
+    def shutdown(self, role, locks):
         signal.signal(signal.SIGTERM, lambda *_: None)
-        self.close_all()
+        if not self.close_all():
+            # Python waits for non-daemon threads before atexit. Do not admit a second
+            # writer while a late transaction finishes, or publish a partial batch.
+            result = "closure delayed, publication deferred until restart"
+            held = locks.pop_all()
+            if role == "both":
+                held.callback(self.sign, publication=result)
+                held.callback(self.working.clear)
+            atexit.register(held.close)
+            self.say(result)
+            return
         if role != "write":
             result = self.finish_batch()
             self.say(result)
             if role == "both":
-                self.sign(stopped=result)
+                self.sign(publication=result)
 
     def take(self):
         """The next title, marked as taken here. True asks for another look, False for a rest. A cut one comes first, because its text is already paid."""
@@ -512,11 +528,11 @@ def main():
     os.umask(0o077)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     service = Service(args.home)
-    with service.alone(args.role), contextlib.ExitStack() as last:
+    with service.alone(args.role) as locks, contextlib.ExitStack() as last:
         if args.once:
             last.callback(service.close_all)
         else:
-            last.callback(service.shutdown, args.role)
+            last.callback(service.shutdown, args.role, locks)
             if args.role != "write":
                 service.say(service.finish_batch())
         steps = [service.step_exchange] if args.role == "exchange" else [(lambda: service.step_question(apart=False)) if args.once else service.step_question,
