@@ -1,0 +1,70 @@
+{
+  "texts": {
+    "db72949f8818ba9c3c62df679876b5968c5b719b05dc88fc4ddab40861f41569": [
+      [
+        335,
+        369,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        573,
+        584,
+        "article-34677d8475bdbe3f339f351f"
+      ]
+    ],
+    "3a9a8693860a71c636303bd216df04c16fe6efba69f497e74ac96d730cf85f34": [
+      [
+        557,
+        563,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "41db05972765321e06c4f0c18e046b4cfcfb54b0d938bf4735912ab541449c19": [
+      [
+        874,
+        881,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "2f7036e56ea343becf2a6241c16146bc9be761cc7e9314bd3dd3ce773eac5c36": [
+      [
+        139,
+        146,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "6e8a352707fe1b81f90abedb51e8b88a01880e51229d440833f3fb5c58d1f94e": [
+      [
+        64,
+        73,
+        "article-04e19ad04a4ab9eb0e6dc422"
+      ]
+    ]
+  },
+  "refused": {
+    "3a9a8693860a71c636303bd216df04c16fe6efba69f497e74ac96d730cf85f34": [
+      [
+        362,
+        371,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "2f7036e56ea343becf2a6241c16146bc9be761cc7e9314bd3dd3ce773eac5c36": [
+      [
+        902,
+        911,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Cyclone tropical",
+    "proper": false,
+    "forms": [
+      "Cyclone tropical",
+      "cyclones tropicaux",
+      "ouragan",
+      "typhon"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Phénomène météorologique : système dépressionnaire tourbillonnaire à cœur chaud, formé sur les océans tropicaux, accompagné de vents violents, de pluies diluviennes et d'ondes de tempête.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/risques",
+  "alias": "cyclone-tropical",
+  "filename": "article-6daa7569147199830088ca02.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1b95a4c573a8167addd998c6490ac6ded4e071e38c391dce569df54337ec1759",
+    "layout.json": "98a6359f260200cd0f5f7069280f5d20a9be3f1a007355e58168f2080940012e",
+    "links.json": "726f1832bc02022a6810f9681219e20ebb3725ead2b213c9740f8b6b417007f5",
+    "record.json": "f82a33b67275e6bd5dfd6419239be744a5adf6b55002d5aee3943fd7a45aa6a8"
+  }
+}
