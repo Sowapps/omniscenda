@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
 
-Les entiers naturels sont les nombres entiers qui servent à compter des objets ou à numéroter des positions. L’ensemble, noté ℕ, commence à zéro ou à un selon la convention choisie. Dans les deux cas, les entiers négatifs et les fractions dont la valeur n’est pas entière en sont exclus. L’ensemble ℕ est infini. La somme et le produit de deux entiers naturels sont toujours des entiers naturels, alors que leur différence ou leur quotient ne l’est pas toujours. 〔1, 2, 3, 4〕
+Les entiers naturels sont les nombres entiers qui servent à compter des objets ou à numéroter des positions. L’ensemble, noté ℕ, commence à zéro ou à un selon la convention choisie. Dans les deux cas, les entiers négatifs et les [fractions](../../../../../03/c8/c7/2b/article-03c8c72b42d682b45e7e8a4b/README.md) dont la valeur n’est pas entière en sont exclus. L’ensemble ℕ est infini. La somme et le produit de deux entiers naturels sont toujours des entiers naturels, alors que leur différence ou leur quotient ne l’est pas toujours. 〔1, 2, 3, 4〕
 
 ## Compter les objets
 

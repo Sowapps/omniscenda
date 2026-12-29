@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
 
-Un nombre rationnel est un nombre qui peut s’écrire p/q, où p et q sont des entiers et q est différent de zéro. L’ensemble de ces nombres se note ℚ. Cette écriture permet d’exprimer la valeur exacte d’une part obtenue par un partage en portions égales. On peut additionner, soustraire, multiplier et diviser les nombres rationnels entre eux sans jamais sortir de ℚ, à la seule condition de ne pas diviser par zéro. Leur écriture décimale s’arrête ou finit par répéter sans fin le même groupe de chiffres, ce qui les distingue des [nombres irrationnels](../../../../../1e/1c/61/ba/article-1e1c61bada82036e0fe25ee4/README.md), comme √2, qu’aucune fraction d’entiers ne peut exprimer exactement. 〔1, 2, 3, 4, 5〕
+Un nombre rationnel est un nombre qui peut s’écrire p/q, où p et q sont des entiers et q est différent de zéro. L’ensemble de ces nombres se note ℚ. Cette écriture permet d’exprimer la valeur exacte d’une part obtenue par un partage en portions égales. On peut additionner, soustraire, multiplier et diviser les nombres rationnels entre eux sans jamais sortir de ℚ, à la seule condition de ne pas diviser par zéro. Leur écriture décimale s’arrête ou finit par répéter sans fin le même groupe de chiffres, ce qui les distingue des [nombres irrationnels](../../../../../1e/1c/61/ba/article-1e1c61bada82036e0fe25ee4/README.md), comme √2, qu’aucune [fraction](../../../../../03/c8/c7/2b/article-03c8c72b42d682b45e7e8a4b/README.md) d’entiers ne peut exprimer exactement. 〔1, 2, 3, 4, 5〕
 
 ## Partager une longueur
 

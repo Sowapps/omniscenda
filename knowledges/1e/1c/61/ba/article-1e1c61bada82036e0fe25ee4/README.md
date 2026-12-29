@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
 
-Un nombre irrationnel est un [nombre réel](../../../../../c8/2c/1b/fc/article-c82c1bfcfc57899acf0aa886/README.md) qui ne peut pas s’écrire comme quotient de deux entiers avec un dénominateur non nul. La racine carrée de deux, notée √2, en est un exemple. C’est le nombre positif dont le carré vaut exactement 2. Le nombre π, rapport de la circonférence d’un [cercle](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) à son diamètre, est lui aussi irrationnel. Une telle valeur n’a rien d’imprécis : elle est parfaitement déterminée, mais aucune fraction d’entiers ne lui est exactement égale. 〔1, 2, 3〕
+Un nombre irrationnel est un [nombre réel](../../../../../c8/2c/1b/fc/article-c82c1bfcfc57899acf0aa886/README.md) qui ne peut pas s’écrire comme quotient de deux entiers avec un dénominateur non nul. La racine carrée de deux, notée √2, en est un exemple. C’est le nombre positif dont le carré vaut exactement 2. Le nombre π, rapport de la circonférence d’un [cercle](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) à son diamètre, est lui aussi irrationnel. Une telle valeur n’a rien d’imprécis : elle est parfaitement déterminée, mais aucune [fraction](../../../../../03/c8/c7/2b/article-03c8c72b42d682b45e7e8a4b/README.md) d’entiers ne lui est exactement égale. 〔1, 2, 3〕
 
 ## Encadrer une racine
 
