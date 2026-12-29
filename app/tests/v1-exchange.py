@@ -418,6 +418,21 @@ class ExchangeTests(unittest.TestCase):
         self.assertEqual(before, self.remote_tip())
         self.assertTrue(self.forge.outstanding())
 
+    def test_transfers_share_the_shutdown_budget_with_writers(self):
+        worker = service.Service(self.root, exchange=self.forge)
+        deadlines = []
+
+        def inspect():
+            deadlines.append(self.forge.deadline)
+            return False
+
+        with patch.object(self.forge, "outstanding", inspect), patch.object(service.time, "monotonic", return_value=100):
+            worker.finish_batch()
+            worker.finish_batch(stop_by=100 + service.SHUTDOWN)
+            worker.finish_batch(stop_by=100 + service.SHUTDOWN - service.CLOSE)
+        self.assertEqual(deadlines, [140, 140, 125])
+        self.assertIsNone(self.forge.deadline)
+
     def test_a_deadline_defers_the_final_batch_without_discarding_it(self):
         before = self.connect()
         self.accept(self.forge, 4, entry(4))

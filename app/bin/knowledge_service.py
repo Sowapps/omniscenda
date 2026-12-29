@@ -35,8 +35,9 @@ import v1_titles as titles  # noqa: E402
 from v1_subjects import CHECKED, Choose  # noqa: E402
 
 PULSE = 30        # Seconds between two looks at the schedule.
-FINAL_SEND = 20   # Shared budget for the Git operations at a service boundary.
+FINAL_SEND = 40   # Allow a full sending within the performance contract.
 CLOSE = 60        # Shared wait for writers, including transactions already in progress.
+SHUTDOWN = 85     # Reserve five seconds of the forge command for reporting and exit.
 RECEIVE = 3600    # Seconds between two receptions.
 FRESH = 600       # A reception this recent is enough before a title.
 PATIENCE = 60     # Seconds a title waits for the reception it asked.
@@ -166,11 +167,13 @@ class Service:
         except (OSError, ValueError):
             pass
 
-    def finish_batch(self):
+    def finish_batch(self, *, stop_by=None):
         """Only the exchange owner, under its role lock. Never consult or resume the title queue."""
         if not self.exchange_enabled():
             return "exchange disabled"
         self.exchange.deadline = time.monotonic() + FINAL_SEND
+        if stop_by is not None:
+            self.exchange.deadline = min(self.exchange.deadline, stop_by)
         try:
             pending = self.exchange.outstanding()
             if pending:
@@ -457,6 +460,7 @@ class Service:
 
     def shutdown(self, role, locks):
         signal.signal(signal.SIGTERM, lambda *_: None)
+        stop_by = time.monotonic() + SHUTDOWN
         if not self.close_all():
             # Python waits for non-daemon threads before atexit. Do not admit a second
             # writer while a late transaction finishes, or publish a partial batch.
@@ -469,7 +473,7 @@ class Service:
             self.say(result)
             return
         if role != "write":
-            result = self.finish_batch()
+            result = self.finish_batch(stop_by=stop_by)
             self.say(result)
             if role == "both":
                 self.sign(publication=result)
