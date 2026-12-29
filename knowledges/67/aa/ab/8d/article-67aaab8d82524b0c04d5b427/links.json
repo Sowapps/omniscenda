@@ -34,7 +34,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "d5c672769d8400a5ff0e8c883ff8c2a0fea990c620908ac44ac2a6e65c8f032a": [
+      [
+        1191,
+        1198,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Organisation internationale de normalisation",
     "proper": true,
