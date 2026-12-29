@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "L'hydroélectricité est une énergie électrique renouvelable, produite en convertissant la force de l'eau des chutes, des cours d'eau ou des marées au moyen de turbines.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/energie",
+  "alias": "hydroelectricite",
+  "filename": "article-d1e5429bd98b3291755da6c2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "29064202baf0aafa8c00b4a8738c962b120d27982e12e343ac20b58916ce5ad6",
+    "layout.json": "1448ca7c00b339fadeee894550634039135576b094a076ec5d751f2e5f3c20dd",
+    "links.json": "c10a05e004d273a9def67838b13cadaeb4e4bbb942c9e372994854f10d99fbc0",
+    "record.json": "486672f21d756ed2df479d62a7a164764d7884150e339f0b7ce2cfbb671561b8"
+  }
+}
