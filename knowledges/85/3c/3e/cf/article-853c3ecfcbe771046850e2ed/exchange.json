@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Une plaque tectonique est, en géologie, un vaste fragment rigide de la lithosphère terrestre qui se déplace sur l'asthénosphère.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "plaque-tectonique",
+  "filename": "article-853c3ecfcbe771046850e2ed.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d221f7beddb1c36fa65ce5dc7420aec6c4fa6b4e3fe5e72d40658b3a3cbdeb50",
+    "layout.json": "6528ccb719f7563b7ed4e8dd5729b7b84472b4b84d4cd540daa6d8e2a560301c",
+    "links.json": "43fa72287e42e5edad33112741fb1e1c6d98aa423f2675ab83e1d3fe39a505dc",
+    "record.json": "258103688f3bd36f393680065072d395307f83571d93570d182a3112b10d825a"
+  }
+}

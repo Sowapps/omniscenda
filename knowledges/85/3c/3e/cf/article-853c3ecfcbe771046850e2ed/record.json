@@ -1,0 +1,139 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-853c3ecfcbe771046850e2ed",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une plaque tectonique est un fragment rigide de la lithosphère, l'enveloppe externe de la Terre, qui se déplace par rapport aux fragments voisins. Elle réunit la croûte et la partie supérieure rigide du manteau, la couche rocheuse située sous la croûte. Elle se meut sur l'asthénosphère, une zone du manteau moins résistante qui se déforme à son passage. Les grandes plaques, comme la plaque pacifique ou la plaque eurasienne, avancent en général de quelques centimètres par an, avec de fortes différences de l'une à l'autre. Elles s'écartent, se rapprochent ou coulissent les unes contre les autres, et la déformation se concentre surtout le long de leurs limites. L'ensemble de ces mouvements liés à l'échelle du globe constitue la tectonique des plaques.",
+  "leadRefs": [
+    "source-77e087011df0dc6c9ebab05c",
+    "source-3411155fe6f0c0336c88ccfe"
+  ],
+  "policy": {
+    "attribution": "Plaque tectonique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Composition et structure",
+      "refs": [
+        "source-3411155fe6f0c0336c88ccfe",
+        "source-77e087011df0dc6c9ebab05c"
+      ],
+      "text": "Une plaque ne se confond pas avec un continent. Elle peut porter à la fois de la lithosphère océanique et de la lithosphère continentale. La plaque pacifique, par exemple, comprend la partie de la Californie située à l'ouest de la faille de San Andreas et toute la Basse-Californie.\n\nLes deux lithosphères diffèrent nettement. L'océanique est mince et dense, et se trouve en grande partie sous la mer. Sa croûte est surtout mafique, c'est-à-dire riche en fer et en magnésium, comme le basalte. La continentale est plus épaisse, moins dense et plus élevée en moyenne. Cette comparaison établit laquelle des deux est la plus épaisse, mais elle ne donne pas l'épaisseur en kilomètres d'une plaque donnée.\n\nSelon une synthèse publiée en 2018 dans les Philosophical Transactions, la lithosphère océanique et la lithosphère continentale occupent des surfaces dans un rapport d'environ 60 à 40. Quelque 75 % de la seconde se trouvent aujourd'hui au-dessus du niveau de la mer. Le reste est immergé : le rivage ne marque donc pas forcément le bord du continent au sens géologique."
+    },
+    {
+      "heading": "Grandes et petites plaques",
+      "refs": [
+        "source-77e087011df0dc6c9ebab05c",
+        "source-0feedc24a00b8d30c38d8afe"
+      ],
+      "text": "Un manuel canadien de géologie physique, dans son édition de 2021, compte parmi les plaques majeures les plaques eurasienne, pacifique, indienne, australienne, nord-américaine, sud-américaine, africaine et antarctique. Il y ajoute de nombreuses plaques plus petites, comme celles de Nazca, des Caraïbes, des Philippines, de Scotia ou de Juan de Fuca, puis des plaques très petites ou des sous-plaques.\n\nLe découpage dépend du niveau de détail retenu. La plaque Juan de Fuca, au large de l'Amérique du Nord, correspond en réalité à trois plaques distinctes, Gorda, Juan de Fuca et Explorer. Elles vont dans la même direction générale, mais à des vitesses un peu différentes. Une telle liste ne fixe donc ni le nombre total des plaques ni leur superficie."
+    },
+    {
+      "heading": "Vitesse et rotation",
+      "refs": [
+        "source-77e087011df0dc6c9ebab05c",
+        "source-0feedc24a00b8d30c38d8afe",
+        "source-3411155fe6f0c0336c88ccfe"
+      ],
+      "text": "Le système de positionnement par satellite GPS permet de suivre le mouvement des plaques à partir de points répartis à la surface du globe. D'après le manuel de 2021, les plaques majeures se déplacent à des vitesses qui vont de moins de 1 cm à plus de 10 cm par an. La plaque pacifique est la plus rapide et dépasse 10 cm par an dans certaines régions. Les plaques australienne et de Nazca viennent ensuite.\n\nLa plaque nord-américaine est l'une des plus lentes : environ 1 cm par an dans le sud et jusqu'à près de 4 cm par an dans le nord. Cet écart n'empêche pas la plaque d'être rigide. Une plaque tourne en se déplaçant, si bien que ses différents points n'avancent pas à la même vitesse. La plaque nord-américaine tourne ainsi dans le sens inverse des aiguilles d'une montre, et la plaque eurasienne dans l'autre sens. Les géologues décrivent chaque mouvement par une rotation autour d'un axe, dont le point d'émergence à la surface est appelé pôle d'Euler."
+    },
+    {
+      "heading": "Limites entre les plaques",
+      "refs": [
+        "source-77e087011df0dc6c9ebab05c",
+        "source-0feedc24a00b8d30c38d8afe",
+        "source-3411155fe6f0c0336c88ccfe"
+      ],
+      "text": "On distingue trois types de limites. Aux limites divergentes, deux plaques s'écartent. Des roches chaudes du manteau remontent, la pression diminue et une partie de ces roches fond. Le magma forme alors une nouvelle croûte océanique, épaisse d'environ 6 km. La plupart de ces limites se trouvent dans les océans, le long des dorsales, de hauts reliefs sous-marins. L'écartement y atteint de 1 à 3 cm par an dans l'Atlantique et de 6 à 10 cm par an dans le Pacifique.\n\nAux limites convergentes, deux plaques se rapprochent. Lorsqu'au moins l'une d'elles est océanique à cet endroit, une plaque océanique plonge sous l'autre : c'est la subduction. Entre deux plaques océaniques, la plus ancienne et la plus froide, donc la plus dense, est souvent celle qui s'enfonce, et une fosse se forme couramment. Quand la plaque de Nazca plonge sous l'Amérique du Sud, le magma produit alimente des volcans et la cordillère des Andes s'édifie. Lorsque deux continents se rencontrent, leur lithosphère, trop légère pour s'enfoncer facilement, résiste au retour dans le manteau. La collision de la plaque indienne avec la plaque eurasienne a ainsi créé l'Himalaya.\n\nAux limites transformantes, les plaques coulissent côte à côte, sans produire ni détruire de croûte, sauf localement là où la faille est irrégulière. La plupart relient des segments de dorsale au fond des océans. La faille de San Andreas, en Californie, en est un exemple qui traverse un continent."
+    },
+    {
+      "heading": "Forces qui déplacent les plaques",
+      "refs": [
+        "source-0feedc24a00b8d30c38d8afe",
+        "source-3411155fe6f0c0336c88ccfe"
+      ],
+      "text": "La convection du manteau, c'est-à-dire la lente circulation de ses roches chaudes, joue un rôle essentiel dans la tectonique des plaques. La nature exacte des forces en jeu est toutefois discutée, comme le rappelle le manuel de 2021. Pour certains spécialistes, le manteau en mouvement entraîne les plaques par frottement sous leur base. Pour d'autres, ce frottement compte peu et deux effets de la gravité dominent. Le premier est la poussée à la dorsale : la lithosphère glisse vers le bas depuis ces reliefs. Le second est la traction exercée par la plaque plongeante, dont le poids tire le reste de la plaque vers le manteau.\n\nLa synthèse de 2018 se range du côté de cette traction. Elle en fait la principale force motrice et retient une estimation d'environ 80 % de la force totale. Ce chiffre est une estimation reprise par ses auteurs, et non une mesure directe qui clorait le débat."
+    },
+    {
+      "heading": "Naissance et recyclage de la lithosphère",
+      "refs": [
+        "source-3411155fe6f0c0336c88ccfe"
+      ],
+      "text": "La lithosphère océanique se renouvelle. Elle naît aux limites divergentes, puis devient, sauf lorsqu'elle est très jeune, plus dense que l'asthénosphère. Elle retourne alors dans le manteau aux limites convergentes. À moyen et à long terme, la surface créée est compensée par la surface recyclée, et le rayon de la Terre reste constant.\n\nCe recyclage limite les archives des fonds marins. D'après la synthèse de 2018, la lithosphère océanique actuelle a moins de 200 millions d'années, soit un peu plus de 4 % de l'histoire de la Terre. La lithosphère continentale, qui flotte mieux, résiste au recyclage et peut atteindre 4 milliards d'années. Pour reconstituer les mouvements plus anciens, les géologues doivent donc s'appuyer surtout sur les roches des continents."
+    },
+    {
+      "heading": "Apparition des plaques sur Terre",
+      "refs": [
+        "source-3411155fe6f0c0336c88ccfe"
+      ],
+      "text": "La date à laquelle la tectonique des plaques a commencé n'est pas établie. Les estimations vont de l'Hadéen, la plus ancienne division de l'histoire terrestre, au Néoprotérozoïque, une période bien plus récente.\n\nLes auteurs de la synthèse de 2018 situent des changements importants entre 3,2 et 2,5 milliards d'années avant le présent. Ils s'appuient sur des roches sédimentaires, magmatiques et métamorphiques, ces dernières étant transformées par la pression et la chaleur. Ils utilisent aussi le magnétisme ancien des roches, qui suggère que des blocs continentaux se sont déplacés les uns par rapport aux autres. Ils y voient le passage progressif d'un régime sans tectonique des plaques, peut-être avec des subductions locales, à une tectonique des plaques durable.\n\nLa rigidité est au cœur de leur raisonnement. Selon des modèles, le manteau de la jeune Terre était plus chaud, et la lithosphère, imprégnée de magma, était moins rigide qu'aujourd'hui. Elle transmettait donc mal les contraintes, alors que les auteurs tiennent une lithosphère rigide pour une condition nécessaire de la tectonique des plaques. Cette chronologie reste l'interprétation d'une équipe à partir d'indices indirects."
+    },
+    {
+      "heading": "Émergence du concept",
+      "refs": [
+        "source-77e087011df0dc6c9ebab05c",
+        "source-0feedc24a00b8d30c38d8afe"
+      ],
+      "text": "La notion de plaque prolonge deux idées : la dérive des continents, selon laquelle ceux-ci se déplacent, et l'expansion des fonds océaniques, selon laquelle le plancher des océans se forme aux dorsales puis s'en écarte. Le manuel de 2021 estime que ces idées étaient largement acceptées dès 1965. Il indique qu'à la fin de 1967, la surface de la Terre avait été découpée sur les cartes en une série de plaques. Ces deux repères résument une évolution collective et ne permettent pas d'attribuer la théorie à un seul savant."
+    }
+  ],
+  "slug": "article-853c3ecfcbe771046850e2ed",
+  "sources": [
+    {
+      "edition": "web-c98965aec41d144a · 2026-12-29 · 1fb547d5b21b0c485b99b53b944cc18dc1677a2fa6322a9e80b48dae5d38eb20",
+      "id": "source-77e087011df0dc6c9ebab05c",
+      "locator": "https://opentextbc.ca/physicalgeologyh5p/chapter/plates-plate-motions-and-plate-boundary-processes/",
+      "policy": {
+        "attribution": "4.4 Plates, Plate Motions, and Plate-Boundary Processes – Physical Geology – H5P Edition · web-c98965aec41d144a · 2026-12-29 · 1fb547d5b21b0c485b99b53b944cc18dc1677a2fa6322a9e80b48dae5d38eb20",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "4.4 Plates, Plate Motions, and Plate-Boundary Processes – Physical Geology – H5P Edition · web-c98965aec41d144a · 2026-12-29 · 1fb547d5b21b0c485b99b53b944cc18dc1677a2fa6322a9e80b48dae5d38eb20",
+      "url": ""
+    },
+    {
+      "edition": "PMC6189553 · 2026-12-29 · 3d84972821a22325c580a2ecdedb4289223c69693f97151f89b37bb09a06352b",
+      "id": "source-3411155fe6f0c0336c88ccfe",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6189553.1/PMC6189553.1.xml",
+      "policy": {
+        "attribution": "Geological archive of the onset of plate tectonics · PMC6189553 · 2026-12-29 · 3d84972821a22325c580a2ecdedb4289223c69693f97151f89b37bb09a06352b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geological archive of the onset of plate tectonics · PMC6189553 · 2026-12-29 · 3d84972821a22325c580a2ecdedb4289223c69693f97151f89b37bb09a06352b",
+      "url": ""
+    },
+    {
+      "edition": "web-c41449b43f26d683 · 2026-12-29 · 87d795d6370827b8f8f87a2a30155bc0b66a5983095c17f00ff8825b2827aa66",
+      "id": "source-0feedc24a00b8d30c38d8afe",
+      "locator": "https://opentextbc.ca/physicalgeologyh5p/chapter/mechanisms-for-plate-motion/",
+      "policy": {
+        "attribution": "4.5 Mechanisms for Plate Motion – Physical Geology – H5P Edition · web-c41449b43f26d683 · 2026-12-29 · 87d795d6370827b8f8f87a2a30155bc0b66a5983095c17f00ff8825b2827aa66",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "4.5 Mechanisms for Plate Motion – Physical Geology – H5P Edition · web-c41449b43f26d683 · 2026-12-29 · 87d795d6370827b8f8f87a2a30155bc0b66a5983095c17f00ff8825b2827aa66",
+      "url": ""
+    }
+  ],
+  "title": "Plaque tectonique",
+  "type": "Article"
+}
