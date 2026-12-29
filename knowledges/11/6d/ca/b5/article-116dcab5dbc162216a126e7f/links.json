@@ -37,7 +37,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "29d2b2913073993fb14614e3bbdcd766bd491e9caf507f2235379050292fa9a8": [
+      [
+        908,
+        915,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Tri fusion",
     "proper": false,
