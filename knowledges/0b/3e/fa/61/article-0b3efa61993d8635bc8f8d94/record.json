@@ -1,0 +1,186 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0b3efa61993d8635bc8f8d94",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En mathématiques, une fonction est une relation qui associe à chaque élément d'un ensemble de départ au plus un élément d'un ensemble d'arrivée. Si un élément x possède un correspondant par une fonction f, ce correspondant est unique : on le note f(x) et on l'appelle l'image, ou la valeur, de f en x. Un même élément de départ ne peut donc jamais avoir deux images. Les éléments reliés sont souvent des nombres, mais la définition moderne vaut pour des ensembles quelconques. Née au XVIIe siècle avec le calcul infinitésimal, la notion a d'abord désigné des grandeurs attachées à une courbe, puis des formules, avant de prendre ce sens général. Les fonctions servent à décrire comment une grandeur dépend d'une autre. L'étude de leur continuité, de leurs variations, de leurs dérivées et de leurs intégrales est au cœur de l'analyse.",
+  "leadRefs": [
+    "source-81c843ca925ef531f0d0be38",
+    "source-f05c71dff4be51b06d9142d2",
+    "source-637955686e000d651fca38b5"
+  ],
+  "policy": {
+    "attribution": "Fonction mathématique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ensemble de définition et image",
+      "refs": [
+        "source-81c843ca925ef531f0d0be38",
+        "source-f05c71dff4be51b06d9142d2"
+      ],
+      "text": "Se donner une fonction, c'est préciser les éléments sur lesquels elle agit et la règle qui fixe la valeur attribuée à chacun. Les éléments qui ont effectivement une valeur forment l'ensemble de définition, ou domaine. Sur ce domaine, chaque élément a exactement une valeur ; en dehors, f(x) n'a pas de sens. C'est ce que résume l'expression « au plus un ».\n\nLa fonction qui élève un nombre réel au carré illustre ces termes. Elle est définie pour tous les réels et associe 9 au nombre 3. Aucun réel n'ayant un carré négatif, ses valeurs sont exactement les réels positifs ou nuls. L'ensemble des valeurs réellement prises s'appelle l'image de la fonction. Il peut être plus petit que l'ensemble d'arrivée : ici, on peut choisir pour arrivée tous les réels, alors que les réels négatifs ne sont jamais atteints.\n\nLa racine carrée montre le cas inverse, où une partie du départ reste sans valeur. Si l'on prend tous les réels pour départ et pour arrivée, elle n'est définie que pour les nombres positifs ou nuls.\n\nLes conventions varient sur ce point. Le manuel universitaire Calculus de l'éditeur OpenStax prend directement le domaine comme ensemble des entrées et exige une valeur, et une seule, pour chacune. Dans la théorie de la calculabilité, qui étudie ce qu'un procédé de calcul peut produire, on parle de fonction partielle lorsque certains éléments peuvent rester sans valeur."
+    },
+    {
+      "heading": "Formules, tableaux et courbes",
+      "refs": [
+        "source-81c843ca925ef531f0d0be38"
+      ],
+      "text": "Une fonction peut être donnée par une formule, mais aussi par un tableau de valeurs ou par une courbe. Quand les entrées et les valeurs sont des nombres réels, son graphe est l'ensemble des points de coordonnées x et f(x), où x parcourt le domaine. Si le domaine est infini, un tableau ne peut en montrer qu'une partie : il aide à tracer la courbe sans la déterminer entièrement.\n\nL'unicité de la valeur se lit sur le dessin. Toute droite verticale coupe le graphe d'une fonction en un point au plus. Si une verticale rencontre un ensemble de points plusieurs fois, cet ensemble ne représente pas une fonction de x, puisqu'une même abscisse y aurait plusieurs valeurs. En revanche, une droite horizontale peut couper le graphe plusieurs fois, car des entrées différentes ont le droit de partager la même valeur.\n\nLe graphe rend aussi visibles certaines propriétés. Une fonction est croissante sur un intervalle lorsque ses valeurs augmentent avec x, et décroissante lorsqu'elles diminuent ; elle peut être l'une puis l'autre sur des intervalles différents. Elle est dite paire si f(x) = f(−x) pour tout x du domaine, ce qui rend la courbe symétrique par rapport à l'axe vertical. Elle est impaire si f(−x) = −f(x), et la courbe est alors symétrique par rapport à l'origine. La valeur absolue, par exemple, est une fonction paire."
+    },
+    {
+      "heading": "Composer et inverser des fonctions",
+      "refs": [
+        "source-81c843ca925ef531f0d0be38",
+        "source-29e4f6325e29307b8ac758c8"
+      ],
+      "text": "Deux fonctions peuvent s'enchaîner. Si f transforme x en f(x) et si g est définie pour toutes les valeurs prises par f, on obtient une nouvelle fonction, la composée g∘f, qui associe à x la valeur g(f(x)). La fonction écrite à droite agit donc la première.\n\nUn exemple du manuel Calculus d'OpenStax porte sur la température d'une journée, qui dépend de l'heure. Le coût du chauffage ou de la climatisation d'un bâtiment pendant une heure dépend à son tour de cette température. En composant les deux fonctions, on exprime directement le coût selon l'heure.\n\nL'ordre compte. Dans cet exemple, la composition inverse n'a pas de sens, car la température n'est pas donnée comme une fonction du coût. Plus généralement, écrire qu'une grandeur est fonction d'une autre indique que la seconde détermine la valeur de la première. Cela ne suffit pas à établir qu'elle en est la cause physique.\n\nOn peut parfois parcourir une fonction en sens inverse, c'est-à-dire retrouver l'élément de départ à partir de sa valeur. Il faut pour cela que deux éléments différents du domaine n'aient jamais la même valeur : la fonction est alors dite injective. Cette condition suffit pour définir sa fonction réciproque, notée f⁻¹, qui associe à chaque valeur prise par f l'unique élément dont elle provient. Si f(x) = y, alors f⁻¹(y) = x. Malgré sa notation, f⁻¹(x) ne désigne pas le quotient 1/f(x).\n\nLa fonction carré, définie sur tous les réels, n'a pas de réciproque : 3 et −3 ont tous deux pour carré 9, et cette valeur ne permet donc pas de savoir de quel nombre on est parti. Si l'on restreint son domaine aux nombres positifs ou nuls, l'ambiguïté disparaît, et la réciproque est la racine carrée."
+    },
+    {
+      "heading": "Des courbes aux expressions",
+      "refs": [
+        "source-f05c71dff4be51b06d9142d2"
+      ],
+      "text": "L'Antiquité n'a pas étudié explicitement les fonctions, même si l'on peut voir des précurseurs de l'idée chez des auteurs médiévaux comme Oresme. Vers 1640, le développement de la géométrie analytique permet de passer d'un problème sur une courbe à une relation algébrique entre deux coordonnées variables. Le mot « fonction » apparaît chez Leibniz dans une lettre de 1673, pour une quantité liée aux points d'une courbe, comme une coordonnée ou une pente.\n\nLe sens se déplace ensuite vers le calcul. En 1718, Jean Bernoulli considère comme fonction toute expression composée d'une variable et de constantes. En 1748, dans son Introductio in analysin infinitorum, son élève Leonhard Euler adopte pour l'essentiel la même définition : x² + 3x + 2 est une fonction en ce sens. La notation f(x) est introduite à cette époque par Alexis Clairaut, vers 1734, et par Euler.\n\nCette conception confond en partie la fonction et la formule qui l'exprime. Elle n'est d'ailleurs pas tout à fait celle d'aujourd'hui, puisqu'Euler admettait des fonctions à plusieurs valeurs pour une même variable. En 1755, il propose une notion plus générale. L'historien Medvedev y voit déjà, pour l'essentiel, la définition que l'on attribuera plus tard à Dirichlet."
+    },
+    {
+      "heading": "La querelle des cordes vibrantes",
+      "refs": [
+        "source-7475397535ceaf8530ceb60d",
+        "source-f05c71dff4be51b06d9142d2",
+        "source-637955686e000d651fca38b5",
+        "source-fe55a70abf7e25d00037136c"
+      ],
+      "text": "Un problème de physique a contribué à élargir la notion. Dans un mémoire publié en 1747, d'Alembert donne l'équation qui décrit les petites vibrations d'une corde tendue. Il fallait alors dire quelles fonctions pouvaient représenter la forme initiale de la corde. Euler soutient, contre d'Alembert, que cette forme peut être quelconque et que la solution générale ne se réduit pas à une formule. Daniel Bernoulli prend part à la controverse en défendant une solution issue des travaux de Taylor, que ses deux adversaires jugent insuffisamment générale.\n\nLe vocabulaire de l'époque peut tromper. Euler appelait « continues » les fonctions régies par une même loi mathématique ; ce n'est pas le sens actuel du mot, qui concerne l'absence de saut. En 1787, l'Académie des sciences de Saint-Pétersbourg met encore au concours la nature des fonctions arbitraires. Le prix revient à Louis Arbogast, dont le mémoire, daté de 1791, suit le point de vue d'Euler.\n\nAu siècle suivant, Joseph Fourier affirme qu'une fonction arbitraire peut être représentée par une série trigonométrique, c'est-à-dire une somme infinie de sinus et de cosinus. Cette affirmation, trop générale sous cette forme, pose une question précise : pour quelles fonctions la somme a-t-elle un sens et redonne-t-elle la fonction ?"
+    },
+    {
+      "heading": "Dirichlet et la correspondance arbitraire",
+      "refs": [
+        "source-fe55a70abf7e25d00037136c",
+        "source-7475397535ceaf8530ceb60d",
+        "source-f05c71dff4be51b06d9142d2"
+      ],
+      "text": "Dans son mémoire du XIXe siècle sur la convergence des séries trigonométriques, Dirichlet répond pour une large famille de fonctions. Il suppose que leurs valeurs sont finies, qu'elles ont un nombre fini de discontinuités et un nombre déterminé de maximums et de minimums sur l'intervalle étudié. La série converge alors. Là où la fonction est continue, elle redonne sa valeur ; à un saut, elle donne la moyenne des valeurs approchées de part et d'autre.\n\nPour montrer que certaines fonctions échappent à sa méthode, il en décrit une qui vaut une constante c lorsque x est rationnel, c'est-à-dire égal à un quotient d'entiers, et une autre constante d lorsque x est irrationnel. Chaque nombre reçoit bien une valeur déterminée, sans que la règle ressemble à une formule algébrique usuelle. Dirichlet estime que les intégrales nécessaires à la série perdent toute signification dans ce cas. Son jugement dépend de la notion d'intégrale qu'il emploie.\n\nLa définition moderne, qui attribue à chaque premier élément un second élément unique, est traditionnellement créditée à Dirichlet et à Nikolaï Lobatchevski, indépendamment l'un de l'autre. Cette attribution est discutée. Le philosophe Imre Lakatos l'a contestée pour Dirichlet, tandis que Gardiner juge qu'il va trop loin. Les deux mathématiciens n'énonçaient en tout cas leur définition que pour des fonctions continues d'une variable réelle."
+    },
+    {
+      "heading": "La formulation ensembliste",
+      "refs": [
+        "source-f05c71dff4be51b06d9142d2"
+      ],
+      "text": "La définition s'affranchit ensuite des nombres. Dans un ouvrage paru en 1888, mais ébauché dès 1878, Richard Dedekind considère des correspondances entre deux ensembles quelconques, chaque élément ayant une seule image. Jean Dieudonné, l'un des fondateurs du groupe de mathématiciens Bourbaki, lui attribue la première formulation à la fois précise et générale.\n\nLa théorie des ensembles permet de décrire la fonction elle-même comme un ensemble. On la représente par des couples ordonnés, formés d'un élément et de son image, avec une condition : deux couples différents n'ont jamais le même premier terme. En 1939, Bourbaki définit ainsi une fonction comme une certaine partie du produit E × F, l'ensemble de tous les couples formés d'un élément de E puis d'un élément de F. En 1954, le groupe la présente comme un triplet, composé d'un tel ensemble de couples, appelé graphe fonctionnel, et de deux ensembles.\n\nCette traduction évite de recourir au mot « règle », qui reste imprécis. Deux formules d'aspect différent définissent la même fonction si elles produisent les mêmes couples entre les mêmes ensembles.\n\nLe terme n'a pourtant pas été fixé d'un coup. En 1908, le mathématicien Hardy acceptait encore qu'une fonction n'ait pas de valeur pour certains x, ou qu'elle en ait plusieurs. La seconde possibilité est exclue de l'usage contemporain ordinaire."
+    },
+    {
+      "heading": "Continuité, dérivée et intégrale",
+      "refs": [
+        "source-fe55a70abf7e25d00037136c",
+        "source-637955686e000d651fca38b5",
+        "source-7475397535ceaf8530ceb60d"
+      ],
+      "text": "L'analyse étudie surtout la manière dont les valeurs d'une fonction varient. Selon une image courante, une fonction est continue si l'on peut tracer sa courbe sans lever le crayon. Dirichlet l'exprime plus précisément : la différence f(x + ε) − f(x) devient aussi petite qu'on veut lorsque ε se rapproche de zéro.\n\nLa dérivée mesure la rapidité du changement. En un point, elle donne la pente de la tangente, la droite qui approche le mieux la courbe à proximité. C'est elle-même une fonction, définie là où cette pente existe. Une fonction n'est pas dérivable en un point où elle est discontinue. L'inverse n'est pas vrai : la valeur absolue est continue, mais sa courbe en V change brusquement de pente à la pointe, où elle n'a pas de dérivée.\n\nEn 1872, Karl Weierstrass fait connaître un cas bien plus surprenant, une fonction continue partout et dérivable nulle part. Beaucoup de mathématiciens du XIXe siècle pensaient que les points sans dérivée d'une fonction continue ne pouvaient être qu'en nombre fini. Henri Poincaré y vit un outrage au sens commun. L'exemple montra que l'intuition géométrique ne suffisait plus et renforça l'exigence de définitions rigoureuses. Au début du XXe siècle, des fonctions de ce type ont servi à modéliser le mouvement brownien, l'agitation aléatoire de particules dans un liquide ou un gaz.\n\nL'intégrale a suivi une évolution parallèle. Longtemps conçue comme l'opération inverse de la dérivation, elle est définie par Cauchy, pour les fonctions continues, comme une limite de sommes. Bernhard Riemann construit ensuite la première théorie générale, qui distingue les fonctions intégrables des autres."
+    }
+  ],
+  "slug": "article-0b3efa61993d8635bc8f8d94",
+  "sources": [
+    {
+      "edition": "web-3c91469bebc50702 · 2026-12-29 · 8208b4191b14b6d80e3da3081051b558c7685fedd988aef9b15067a8e9e3db05",
+      "id": "source-81c843ca925ef531f0d0be38",
+      "locator": "https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions",
+      "policy": {
+        "attribution": "1.1 Review of Functions - Calculus Volume 1 | OpenStax · web-3c91469bebc50702 · 2026-12-29 · 8208b4191b14b6d80e3da3081051b558c7685fedd988aef9b15067a8e9e3db05",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1.1 Review of Functions - Calculus Volume 1 | OpenStax · web-3c91469bebc50702 · 2026-12-29 · 8208b4191b14b6d80e3da3081051b558c7685fedd988aef9b15067a8e9e3db05",
+      "url": ""
+    },
+    {
+      "edition": "web-635f368671a84506 · 2026-12-29 · ffb0f5c7fe4da824b3591608b19a40b483b43aa20304ee19efa24cca903a348f",
+      "id": "source-f05c71dff4be51b06d9142d2",
+      "locator": "https://en.wikipedia.org/wiki/History_of_the_function_concept",
+      "policy": {
+        "attribution": "History of the function concept - Wikipedia · web-635f368671a84506 · 2026-12-29 · ffb0f5c7fe4da824b3591608b19a40b483b43aa20304ee19efa24cca903a348f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of the function concept - Wikipedia · web-635f368671a84506 · 2026-12-29 · ffb0f5c7fe4da824b3591608b19a40b483b43aa20304ee19efa24cca903a348f",
+      "url": ""
+    },
+    {
+      "edition": "web-d2ee65e56b772ebc · 2026-12-29 · 4ac928b7f15e3cd6eb00422d57ae060ed3535437a5008582f8c29b5fc63917fc",
+      "id": "source-637955686e000d651fca38b5",
+      "locator": "https://www.quantamagazine.org/the-jagged-monstrous-function-that-broke-calculus-20250123/",
+      "policy": {
+        "attribution": "The Jagged, Monstrous Function That Broke Calculus | Quanta Magazine · web-d2ee65e56b772ebc · 2026-12-29 · 4ac928b7f15e3cd6eb00422d57ae060ed3535437a5008582f8c29b5fc63917fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Jagged, Monstrous Function That Broke Calculus | Quanta Magazine · web-d2ee65e56b772ebc · 2026-12-29 · 4ac928b7f15e3cd6eb00422d57ae060ed3535437a5008582f8c29b5fc63917fc",
+      "url": ""
+    },
+    {
+      "edition": "web-c292eb0f44bd0ac9 · 2026-12-29 · d3d5e22df60868256f096c519b35ab75ff51a587bd142ba0d43399ea5e223d07",
+      "id": "source-29e4f6325e29307b8ac758c8",
+      "locator": "https://openstax.org/books/calculus-volume-1/pages/1-4-inverse-functions",
+      "policy": {
+        "attribution": "1.4 Inverse Functions - Calculus Volume 1 | OpenStax · web-c292eb0f44bd0ac9 · 2026-12-29 · d3d5e22df60868256f096c519b35ab75ff51a587bd142ba0d43399ea5e223d07",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1.4 Inverse Functions - Calculus Volume 1 | OpenStax · web-c292eb0f44bd0ac9 · 2026-12-29 · d3d5e22df60868256f096c519b35ab75ff51a587bd142ba0d43399ea5e223d07",
+      "url": ""
+    },
+    {
+      "edition": "web-60bd8c050e3ab0bb · 2026-12-29 · b2e5b9cc7854ea980c040070afa3d6c57db699d4133e588ede2fd95bade36eb0",
+      "id": "source-7475397535ceaf8530ceb60d",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1710.03982",
+      "policy": {
+        "attribution": "[1710.03982] Looking backward: From Euler to Riemann · web-60bd8c050e3ab0bb · 2026-12-29 · b2e5b9cc7854ea980c040070afa3d6c57db699d4133e588ede2fd95bade36eb0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1710.03982] Looking backward: From Euler to Riemann · web-60bd8c050e3ab0bb · 2026-12-29 · b2e5b9cc7854ea980c040070afa3d6c57db699d4133e588ede2fd95bade36eb0",
+      "url": ""
+    },
+    {
+      "edition": "web-9e233c8f867b64d6 · 2026-12-29 · bea973061b746d8a70e2db22ca59610eff113e2abcbb5e9de48b8ec283c80ea7",
+      "id": "source-fe55a70abf7e25d00037136c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/0806.1294",
+      "policy": {
+        "attribution": "[0806.1294] Références · web-9e233c8f867b64d6 · 2026-12-29 · bea973061b746d8a70e2db22ca59610eff113e2abcbb5e9de48b8ec283c80ea7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[0806.1294] Références · web-9e233c8f867b64d6 · 2026-12-29 · bea973061b746d8a70e2db22ca59610eff113e2abcbb5e9de48b8ec283c80ea7",
+      "url": ""
+    }
+  ],
+  "title": "Fonction mathématique",
+  "type": "Article"
+}

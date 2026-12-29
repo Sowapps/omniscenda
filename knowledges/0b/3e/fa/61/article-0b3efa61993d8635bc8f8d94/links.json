@@ -1,0 +1,44 @@
+{
+  "texts": {
+    "9410b663f5ce61bb5b77b5b8d0892b73a25ec9bdb700f8245e55b7e5d423bdd3": [
+      [
+        399,
+        411,
+        "article-c82c1bfcfc57899acf0aa886"
+      ]
+    ]
+  },
+  "refused": {
+    "b84451f1b8850032a3d4ec24e13bdc84c0f3d82508b028baaad19f8d80a68335": [
+      [
+        67,
+        74,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        168,
+        174,
+        "article-50c0e44979242ee880c9e7ad"
+      ],
+      [
+        284,
+        291,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        468,
+        474,
+        "article-50c0e44979242ee880c9e7ad"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Fonction mathématique",
+    "proper": false,
+    "forms": [
+      "Fonction mathématique",
+      "fonctions mathématiques",
+      "fonction"
+    ]
+  }
+}

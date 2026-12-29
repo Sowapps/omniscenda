@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Relation mathématique qui associe à chaque élément d'un ensemble de départ au plus un élément d'un ensemble d'arrivée, objet central de l'analyse.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/analyse",
+  "alias": "fonction-mathematique",
+  "filename": "article-0b3efa61993d8635bc8f8d94.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2d7b93d3937c99c40835817888e8b96c07ba67c612422a3878835016aa0ce900",
+    "layout.json": "8aed256d75048d1d03eaff85be51fc01e88a720c5d24850e9af7e25bdac75d5c",
+    "links.json": "aa9e623d999d85e98664e079d5bb51000ac6b0cdd286ca9488087cde17a26e70",
+    "record.json": "6f67e50d447bbee372d461a8b10fde8401ab0962929001a000fe35cc22ee553c"
+  }
+}
