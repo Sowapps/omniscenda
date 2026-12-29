@@ -1,0 +1,70 @@
+{
+  "texts": {
+    "5f138d00d8656ffbccd5fc9d8eedf1d809ed1e568542a3ca4a89bcd5a4215088": [
+      [
+        501,
+        506,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "e0c76936e85ce4319b323b020a359d866dd8ac56fa0b9842bfa9e62b463b4e76": [
+      [
+        566,
+        584,
+        "article-e4dc80e549e53d0fa14e148b"
+      ]
+    ],
+    "cbb3bc897e493ccb8d5774a0f90e13aa58fcc046c230f4e26c2058f71bf6e0a7": [
+      [
+        834,
+        841,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "6b1300d6a8cde0ad291cfdbf8906f1885b6651f9a5ac28211735ee3289247e45": [
+      [
+        430,
+        435,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "8c1c1de15879329ebec1be55047f9a66d939c7ca4507a844929f79eb9aabca46": [
+      [
+        432,
+        436,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ],
+    "fff41a6a7aa2d05fa5dc382b851a67e8f8da6a73c3af04912ec78ea1c3dad562": [
+      [
+        773,
+        791,
+        "article-4bce9ce670eda72e17ced67a"
+      ]
+    ]
+  },
+  "refused": {
+    "5f138d00d8656ffbccd5fc9d8eedf1d809ed1e568542a3ca4a89bcd5a4215088": [
+      [
+        648,
+        655,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "e0c76936e85ce4319b323b020a359d866dd8ac56fa0b9842bfa9e62b463b4e76": [
+      [
+        97,
+        104,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mètre",
+    "proper": false,
+    "forms": [
+      "Mètre",
+      "mètres"
+    ]
+  }
+}
