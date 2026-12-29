@@ -1,0 +1,241 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-5d11844364021c1a20e8187e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La polarisation de la lumière est la propriété qui décrit l'orientation du champ électrique de l'onde lumineuse et la façon dont cette orientation évolue. La lumière est une onde électromagnétique transverse : ses champs électrique et magnétique oscillent perpendiculairement à la direction dans laquelle elle se propage. Par convention, la direction de polarisation est celle du champ électrique. Quand ce champ s'oriente au hasard, comme dans la lumière émise par le Soleil, la lumière est dite non polarisée ; entre l'ordre complet et le désordre complet, elle est partiellement polarisée. Des filtres, une réflexion, la diffusion par l'air ou certains cristaux peuvent la polariser. Cette propriété, étudiée en optique ondulatoire, sert notamment dans les lunettes de soleil et les écrans à cristaux liquides. Elle n'a pas de rapport avec la polarisation électrique, qui désigne une séparation de charges.",
+  "leadRefs": [
+    "source-6bd1d34c461a58784c810d5b",
+    "source-a20a81a56baf31ef956b25a9",
+    "source-15b1e6d79f093f49c2b95195"
+  ],
+  "policy": {
+    "attribution": "Polarisation de la lumière",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "États rectilignes, circulaires et elliptiques",
+      "refs": [
+        "source-15b1e6d79f093f49c2b95195",
+        "source-ae97d86b60cf9abef57120f7"
+      ],
+      "text": "Dans une lumière entièrement polarisée, l'évolution du champ électrique est régulière. On la résume par une figure géométrique, l'ellipse de polarisation. Si l'ellipse s'aplatit jusqu'à devenir un segment, le champ garde la même direction et l'état est dit rectiligne, ou linéaire. Si elle s'arrondit en cercle, l'état est circulaire. Tous les cas intermédiaires sont elliptiques. Une représentation courante, la sphère de Poincaré, place chaque état en un point : les états rectilignes sur l'équateur, les états circulaires aux deux pôles, les états elliptiques entre les deux.\n\nUne lumière réelle n'est pas toujours aussi ordonnée. Lorsqu'elle est partiellement polarisée, les variations du champ sont en partie désordonnées ; lorsqu'elle ne l'est pas du tout, elles le sont complètement. Le degré de polarisation exprime la part de lumière polarisée dans l'ensemble. Pour décrire aussi ces mélanges, les physiciens emploient le vecteur de Stokes, un ensemble de quatre nombres qui caractérise l'état de polarisation d'un faisceau.\n\nCertains matériaux, appelés retardateurs, modifient cet état. Leur indice de réfraction n'est pas le même pour deux polarisations données, ce qui crée entre elles un décalage supplémentaire des oscillations, appelé différence de phase."
+    },
+    {
+      "heading": "Filtres polarisants et loi de Malus",
+      "refs": [
+        "source-6bd1d34c461a58784c810d5b",
+        "source-a20a81a56baf31ef956b25a9",
+        "source-0cc171e49b4e535e1bcaee4e"
+      ],
+      "text": "Un filtre polarisant ne laisse passer que la composante du champ électrique parallèle à une direction, son axe. Il contient de longues molécules alignées perpendiculairement à cet axe. On le compare souvent à une fente, mais l'image peut tromper : le champ transmis est perpendiculaire aux molécules, et non parallèle à elles. Beaucoup de filtres reposent sur le dichroïsme, c'est-à-dire l'absorption préférentielle d'une des polarisations.\n\nLorsqu'une lumière déjà polarisée rectilignement arrive sur un tel filtre, l'intensité transmise dépend de l'angle entre sa direction de polarisation et l'axe. L'amplitude du champ est multipliée par le cosinus de cet angle et l'intensité, proportionnelle au carré de l'amplitude, par le carré du cosinus. C'est la loi de Malus. À 45°, il reste ainsi 50 % de l'intensité incidente ; à 71,6°, il en reste 10,0 %. Deux filtres dont les axes sont à angle droit arrêtent la lumière. Ces valeurs décrivent des filtres idéaux : la loi, sous cette forme, ne tient pas compte des pertes d'un filtre réel."
+    },
+    {
+      "heading": "Réflexion sur l'eau et le verre",
+      "refs": [
+        "source-6bd1d34c461a58784c810d5b",
+        "source-a20a81a56baf31ef956b25a9",
+        "source-ae97d86b60cf9abef57120f7"
+      ],
+      "text": "La lumière non polarisée qui se réfléchit sur une surface brillante et non métallique, comme un plan d'eau, se polarise en partie. La composante horizontale est mieux réfléchie par une surface horizontale, tandis que la composante verticale pénètre plus facilement dans le milieu. L'effet dépend de l'angle d'incidence, compté à partir de la perpendiculaire à la surface, et des indices de réfraction des deux milieux.\n\nIl existe un angle pour lequel la lumière réfléchie est entièrement polarisée : l'angle de Brewster, du nom du physicien écossais du dix-neuvième siècle à qui l'on doit cette loi. Il vaut 53° lorsque la lumière passe de l'air à l'eau. La lumière qui entre dans l'eau n'est alors que légèrement polarisée, car une petite fraction seulement de la lumière incidente est réfléchie.\n\nLes lunettes de soleil polarisantes exploitent ce phénomène. Leur axe vertical arrête surtout les reflets horizontaux de l'eau ou du verre, plus que la lumière non polarisée venue d'ailleurs."
+    },
+    {
+      "heading": "Polarisation du ciel bleu",
+      "refs": [
+        "source-6bd1d34c461a58784c810d5b"
+      ],
+      "text": "La lumière du ciel est partiellement polarisée : si l'on fait tourner un filtre polarisant devant le ciel bleu, celui-ci s'éclaircit et s'assombrit. La lumière solaire met en vibration les électrons des molécules de l'air, qui rayonnent à leur tour comme de minuscules antennes. Comme l'onde est transverse, ces électrons vibrent perpendiculairement au rayon solaire. Un observateur qui regarde à angle droit de ce rayon ne reçoit donc pas de vibration parallèle à lui, et la lumière diffusée y est polarisée. Dans les autres directions, la polarisation n'est que partielle. Les diffusions multiples, qui renvoient vers l'œil de la lumière venue d'ailleurs, mélangent en outre les polarisations.\n\nLes photographes utilisent cet effet pour assombrir le ciel et faire ressortir les nuages. La fumée ou les poussières peuvent aussi polariser la lumière qu'elles diffusent, et l'analyse de cette polarisation peut aider à identifier ce qui l'a diffusée."
+    },
+    {
+      "heading": "Cristaux biréfringents et substances optiquement actives",
+      "refs": [
+        "source-a20a81a56baf31ef956b25a9",
+        "source-6bd1d34c461a58784c810d5b"
+      ],
+      "text": "Certains cristaux, dits biréfringents, séparent un faisceau non polarisé en deux rayons, chacun ayant une polarisation déterminée. Le rayon ordinaire suit la loi habituelle de la réfraction, celle de Snell ; le rayon extraordinaire s'en écarte. Ces cristaux permettent donc d'obtenir des faisceaux polarisés à partir d'une lumière qui ne l'est pas.\n\nL'activité optique est un phénomène différent : la substance fait tourner la direction de polarisation de la lumière qui la traverse. De nombreux cristaux et solutions ont cette propriété, par exemple l'eau sucrée. Elle tient à la forme asymétrique des molécules, qui peut être en hélice. Le sens et l'ampleur de la rotation dépendent de la substance, de sa concentration, de la distance parcourue et de la longueur d'onde. Mesurer cette rotation est une méthode usuelle pour déterminer la concentration d'un sucre. Elle renseigne aussi sur la forme de molécules comme les protéines."
+    },
+    {
+      "heading": "De Malus à Fresnel, la naissance d'une explication",
+      "refs": [
+        "source-1e0124fdd2744ccb75d93612",
+        "source-1810b2df62da7124c8c2e9f6",
+        "source-3d28e3774b5d21ff507ad64d",
+        "source-6bd1d34c461a58784c810d5b"
+      ],
+      "text": "Étienne-Louis Malus (1775-1812), officier, ingénieur et physicien français, découvrit que la lumière peut se polariser par réflexion. Sa découverte fut publiée en 1809. Il donna au phénomène le nom de polarisation, et la loi des filtres porte aujourd'hui le sien. Malus adhérait à la théorie newtonienne de l'émission, dite aussi corpusculaire, selon laquelle la lumière est faite de particules. Il attribuait à ces particules une polarité, comparable à celle des aimants, et pensait que la théorie ondulatoire ne pouvait pas expliquer le phénomène.\n\nL'autre conception, celle de Huygens et d'Euler, attribuait la lumière aux vibrations d'un fluide répandu dans l'espace. Augustin Fresnel la défendit. Il étudia la polarisation de 1816 à 1823 et l'expliqua en supposant que les ondes lumineuses sont purement transverses. Ses mémoires sur les polarisations circulaire et elliptique datent de la période de l'hiver 1822-1823. Selon son ami Duleau, auteur d'une notice nécrologique, l'ancienne théorie exigeait une hypothèse particulière pour chaque phénomène, alors que Fresnel les reliait tous par un même principe. C'est le témoignage d'un proche, admiratif.\n\nLa théorie ondulatoire ne fut presque unanimement acceptée qu'à partir de la fin des années 1830. Dans les années 1860, elle fut intégrée à la théorie électromagnétique de Maxwell. Le fluide imaginé au temps de Fresnel ne figure plus dans la description actuelle, où ce sont les champs électrique et magnétique qui oscillent."
+    },
+    {
+      "heading": "Des feuilles polarisantes aux écrans",
+      "refs": [
+        "source-0cc171e49b4e535e1bcaee4e",
+        "source-a20a81a56baf31ef956b25a9"
+      ],
+      "text": "En 1852, William Bird Herapath découvrit que l'iode combiné à un sel de quinine forme de minuscules cristaux polarisants. Trop petits et trop coûteux, ils ne donnaient pas de matériau pratique. D'après l'histoire de Polaroid publiée par la bibliothèque de la Harvard Business School, Edwin Land réussit en 1928 à aligner de tels cristaux microscopiques, en suspension dans une laque, à l'aide d'un champ magnétique. Il apprit ensuite à les aligner en étirant une mince feuille de plastique qui en était enduite. Il déposa une première demande de brevet en 1929. En 1934, Eastman Kodak commanda des filtres pour appareils photographiques ; un contrat pour des lunettes de soleil suivit l'année d'après.\n\nLes écrans à cristaux liquides reposent eux aussi sur la polarisation. Les molécules de ces liquides peuvent s'aligner et faire tourner de 90° la polarisation de la lumière qui les traverse. Une tension électrique supprime cet effet. En la réglant rapidement dans de très petites zones, on crée les contrastes de l'image. Dans un téléviseur de ce type, la lumière vient de l'arrière et chaque pixel comporte trois cellules commandées séparément, munies de filtres rouge, vert et bleu."
+    },
+    {
+      "heading": "Perception par les insectes et par l'œil humain",
+      "refs": [
+        "source-ae97d86b60cf9abef57120f7",
+        "source-87170a4d03163dcae705b948"
+      ],
+      "text": "De nombreux insectes perçoivent l'orientation d'une lumière polarisée rectilignement. Selon une synthèse parue en 2018 dans Frontiers in Cellular Neuroscience, la polarisation du ciel aide beaucoup d'espèces qui naviguent à s'orienter. Les reflets polarisés semblent aussi servir à certains insectes volants pour repérer l'eau. La réponse varie selon l'espèce : ces reflets attirent la notonecte, une punaise aquatique, alors que des essaims de criquets pèlerins évitent de survoler des surfaces polarisées. Le signal peut tromper, et des insectes semi-aquatiques pondent par erreur sur des voitures ou des bâtiments vitrés. Les auteurs soulignent que les circuits nerveux qui traitent ces reflets restent largement inconnus.\n\nL'être humain possède lui aussi une sensibilité à la polarisation, mais discrète. Elle se manifeste par les houppes de Haidinger, une figure qui naît dans l'œil lui-même et que l'on attribue à des pigments de la macula, au centre de la rétine. Une étude publiée en 2015 dans les Proceedings of the Royal Society B a mesuré, chez 23 participants, le degré de polarisation minimal permettant de distinguer des motifs sur un écran modifié. Le seuil moyen était de 56 %, avec des valeurs individuelles de 23 % à 87 %. Ces participants avaient été entraînés et avaient réussi un test préalable. Les résultats ne représentent donc pas la population générale."
+    },
+    {
+      "heading": "Recherche sur les tissus biologiques",
+      "refs": [
+        "source-15b1e6d79f093f49c2b95195",
+        "source-87170a4d03163dcae705b948"
+      ],
+      "text": "La lumière polarisée peut aussi servir à étudier les tissus vivants. Une synthèse publiée en 2021 dans Light, Science & Applications décrit trois effets utiles : le tissu peut absorber inégalement deux polarisations, introduire entre elles une différence de phase ou diminuer le degré de polarisation. Cette dernière transformation est liée notamment à la diffusion, très présente dans les tissus.\n\nPour décrire l'action d'un échantillon sur le vecteur de Stokes, on utilise la matrice de Mueller, un tableau de 16 nombres. Elle contient des informations riches mais difficiles à lire : pris isolément, la plupart de ces nombres n'ont généralement pas de sens physique direct et clair.\n\nEn 2015, les auteurs de l'étude sur les houppes de Haidinger ont suggéré que des tests fondés sur cette perception pourraient aider à surveiller des troubles comme la dégénérescence maculaire liée à l'âge. Il s'agit d'une piste de recherche. Leur travail portait sur des personnes à la vision normale et n'établit pas la valeur d'un tel test chez des patients."
+    }
+  ],
+  "slug": "article-5d11844364021c1a20e8187e",
+  "sources": [
+    {
+      "edition": "web-bad83bdf071000a9 · 2026-12-29 · 8f6fe658be408545b0d67492e91bc28519480ea25c4cee27958c7d010888c627",
+      "id": "source-6bd1d34c461a58784c810d5b",
+      "locator": "https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization",
+      "policy": {
+        "attribution": "1.7 Polarization - University Physics Volume 3 | OpenStax · web-bad83bdf071000a9 · 2026-12-29 · 8f6fe658be408545b0d67492e91bc28519480ea25c4cee27958c7d010888c627",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1.7 Polarization - University Physics Volume 3 | OpenStax · web-bad83bdf071000a9 · 2026-12-29 · 8f6fe658be408545b0d67492e91bc28519480ea25c4cee27958c7d010888c627",
+      "url": ""
+    },
+    {
+      "edition": "web-8d3e5417847b7334 · 2026-12-29 · f3a3654f40a680c3698af6a0d3d6da887be9cc0ec7974647946a63399a2cfe7b",
+      "id": "source-a20a81a56baf31ef956b25a9",
+      "locator": "https://openstax.org/books/college-physics-2e/pages/27-8-polarization",
+      "policy": {
+        "attribution": "27.8 Polarization - College Physics 2e | OpenStax · web-8d3e5417847b7334 · 2026-12-29 · f3a3654f40a680c3698af6a0d3d6da887be9cc0ec7974647946a63399a2cfe7b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "27.8 Polarization - College Physics 2e | OpenStax · web-8d3e5417847b7334 · 2026-12-29 · f3a3654f40a680c3698af6a0d3d6da887be9cc0ec7974647946a63399a2cfe7b",
+      "url": ""
+    },
+    {
+      "edition": "PMC8458371 · 2026-12-29 · 2cfb2bcb46cd409724ace191726dd022df2e3d7ea6538f883dd641eb60fd8309",
+      "id": "source-15b1e6d79f093f49c2b95195",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8458371.1/PMC8458371.1.xml",
+      "policy": {
+        "attribution": "Polarisation optics for biomedical and clinical applications: a review · PMC8458371 · 2026-12-29 · 2cfb2bcb46cd409724ace191726dd022df2e3d7ea6538f883dd641eb60fd8309",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Polarisation optics for biomedical and clinical applications: a review · PMC8458371 · 2026-12-29 · 2cfb2bcb46cd409724ace191726dd022df2e3d7ea6538f883dd641eb60fd8309",
+      "url": ""
+    },
+    {
+      "edition": "PMC5870057 · 2026-12-29 · 00acd83ad9050714577536aa438e887f7ffa5ad4eb2e2bd5b3b9e884dfe6ce4a",
+      "id": "source-ae97d86b60cf9abef57120f7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5870057.1/PMC5870057.1.xml",
+      "policy": {
+        "attribution": "Insect Responses to Linearly Polarized Reflections: Orphan Behaviors Without Neural Circuits · PMC5870057 · 2026-12-29 · 00acd83ad9050714577536aa438e887f7ffa5ad4eb2e2bd5b3b9e884dfe6ce4a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Insect Responses to Linearly Polarized Reflections: Orphan Behaviors Without Neural Circuits · PMC5870057 · 2026-12-29 · 00acd83ad9050714577536aa438e887f7ffa5ad4eb2e2bd5b3b9e884dfe6ce4a",
+      "url": ""
+    },
+    {
+      "edition": "web-c24b15b9fc8b0f3b · 2026-12-29 · b285a6cadeeb4729f882ca1b79a6b69cbf4c820d861ddd56e5043d62d27a2ba7",
+      "id": "source-0cc171e49b4e535e1bcaee4e",
+      "locator": "https://www.library.hbs.edu/hc/polaroid/emergence-of-a-new-technology/invention-of-the-polarizer/",
+      "policy": {
+        "attribution": "Invention of the Polarizer - Edwin H. Land & Polaroid | Harvard Business School · web-c24b15b9fc8b0f3b · 2026-12-29 · b285a6cadeeb4729f882ca1b79a6b69cbf4c820d861ddd56e5043d62d27a2ba7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Invention of the Polarizer - Edwin H. Land & Polaroid | Harvard Business School · web-c24b15b9fc8b0f3b · 2026-12-29 · b285a6cadeeb4729f882ca1b79a6b69cbf4c820d861ddd56e5043d62d27a2ba7",
+      "url": ""
+    },
+    {
+      "edition": "web-d1b4b89f8f93cbe7 · 2026-12-29 · bb9fa4c1794fe8341cf81b4c59709edec6f4211d5d40edc368c0a850dc5cebef",
+      "id": "source-1e0124fdd2744ccb75d93612",
+      "locator": "https://en.wikipedia.org/wiki/%C3%89tienne-Louis_Malus",
+      "policy": {
+        "attribution": "Étienne-Louis Malus - Wikipedia · web-d1b4b89f8f93cbe7 · 2026-12-29 · bb9fa4c1794fe8341cf81b4c59709edec6f4211d5d40edc368c0a850dc5cebef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Étienne-Louis Malus - Wikipedia · web-d1b4b89f8f93cbe7 · 2026-12-29 · bb9fa4c1794fe8341cf81b4c59709edec6f4211d5d40edc368c0a850dc5cebef",
+      "url": ""
+    },
+    {
+      "edition": "web-fe3f562ad38c852c · 2026-12-29 · d44e283f3954a19da2fbdb098a677525691451b0eeb88882ef6aa12775726525",
+      "id": "source-1810b2df62da7124c8c2e9f6",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2603.02821",
+      "policy": {
+        "attribution": "[2603.02821] Obituary for Augustin Fresnel · web-fe3f562ad38c852c · 2026-12-29 · d44e283f3954a19da2fbdb098a677525691451b0eeb88882ef6aa12775726525",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2603.02821] Obituary for Augustin Fresnel · web-fe3f562ad38c852c · 2026-12-29 · d44e283f3954a19da2fbdb098a677525691451b0eeb88882ef6aa12775726525",
+      "url": ""
+    },
+    {
+      "edition": "web-df52388e0bb6bb37 · 2026-12-29 · 64b583436cf3e7b593705ae70c4200073891d2777af400d4cb87e9647097e7ff",
+      "id": "source-3d28e3774b5d21ff507ad64d",
+      "locator": "https://en.wikipedia.org/wiki/Augustin-Jean_Fresnel",
+      "policy": {
+        "attribution": "Augustin-Jean Fresnel - Wikipedia · web-df52388e0bb6bb37 · 2026-12-29 · 64b583436cf3e7b593705ae70c4200073891d2777af400d4cb87e9647097e7ff",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Augustin-Jean Fresnel - Wikipedia · web-df52388e0bb6bb37 · 2026-12-29 · 64b583436cf3e7b593705ae70c4200073891d2777af400d4cb87e9647097e7ff",
+      "url": ""
+    },
+    {
+      "edition": "PMC4528539 · 2026-12-29 · eba30d30e5198aac1491944f0587380dbc540892b2ee02f3f8e6ee5e8d398eb0",
+      "id": "source-87170a4d03163dcae705b948",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4528539.1/PMC4528539.1.xml",
+      "policy": {
+        "attribution": "Perceiving polarization with the naked eye: characterization of human polarization sensitivity · PMC4528539 · 2026-12-29 · eba30d30e5198aac1491944f0587380dbc540892b2ee02f3f8e6ee5e8d398eb0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Perceiving polarization with the naked eye: characterization of human polarization sensitivity · PMC4528539 · 2026-12-29 · eba30d30e5198aac1491944f0587380dbc540892b2ee02f3f8e6ee5e8d398eb0",
+      "url": ""
+    }
+  ],
+  "title": "Polarisation de la lumière",
+  "type": "Article"
+}
