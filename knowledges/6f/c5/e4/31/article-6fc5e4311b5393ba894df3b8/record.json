@@ -1,0 +1,221 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6fc5e4311b5393ba894df3b8",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La circulation thermohaline est la part de la circulation océanique à grande échelle qu'engendrent les différences de densité de l'eau de mer. Son nom en résume les deux causes : la température (« thermo ») et la teneur en sel, ou salinité (« haline »). Une eau froide et salée est plus dense qu'une eau chaude et peu salée. Dans quelques régions de haute latitude, l'eau de surface devient assez dense pour plonger. Elle s'écoule ensuite en profondeur d'un bassin océanique à l'autre, tandis que d'autres eaux remontent ailleurs. Ce mouvement concerne donc l'océan de la surface jusqu'au fond, alors que les courants dus au vent dominent près de la surface. Sa branche la mieux suivie, dans l'Atlantique, transporte beaucoup de chaleur vers le nord. Son évolution face au réchauffement climatique fait l'objet de mesures continues et de débats scientifiques.",
+  "leadRefs": [
+    "source-d34d14a2fb3bb2ba0efc9d33",
+    "source-398f57f90a4cbf1758389b00",
+    "source-d2a25620cc484667e8ec06fc",
+    "source-a3494507b3e644f22d5371a2",
+    "source-7b1c166138ff39512ab4aa97"
+  ],
+  "policy": {
+    "attribution": "Circulation thermohaline",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Comment l'eau devient assez dense pour plonger",
+      "refs": [
+        "source-398f57f90a4cbf1758389b00",
+        "source-a3494507b3e644f22d5371a2",
+        "source-d34d14a2fb3bb2ba0efc9d33"
+      ],
+      "text": "L'eau de mer s'ordonne en couches : la plus dense occupe le fond, la plus légère reste en haut. Pour qu'une eau de surface descende, il faut donc que sa densité augmente. Cela se produit surtout au contact de l'atmosphère et de la glace, car une eau qui a quitté la surface ne change plus beaucoup de caractéristiques, sinon en se mélangeant à ses voisines.\n\nDeux mécanismes dominent. Le premier est le refroidissement. Dans l'Atlantique Nord, l'eau venue du sud cède sa chaleur aux vents froids, au sud du Groenland et de l'Islande et jusque dans les mers nordiques, puis s'enfonce entre 2 000 et 3 000 m de profondeur. Le second est la formation de glace de mer. En gelant, l'eau laisse derrière elle l'essentiel de son sel. L'eau voisine devient plus salée, donc plus dense, et commence à couler. De l'eau de surface vient la remplacer et peut subir à son tour la même transformation.\n\nLa salinité explique aussi pourquoi l'eau plonge dans le nord de l'Atlantique et non dans le nord du Pacifique, où elle n'est pas assez salée. À l'inverse, un apport d'eau douce, par la pluie ou la fonte des glaces, allège l'eau de surface et freine la plongée."
+    },
+    {
+      "heading": "Le trajet des grandes masses d'eau",
+      "refs": [
+        "source-398f57f90a4cbf1758389b00",
+        "source-9b1b2d1ff09270f272b2b3ef"
+      ],
+      "text": "Les océanographes appellent « masse d'eau » un volume que sa température et sa salinité permettent de reconnaître. Deux d'entre elles alimentent surtout les profondeurs. L'eau antarctique de fond, la plus dense, se forme notamment dans la mer de Weddell, au bord de l'Antarctique, et tapisse le fond en progressant vers le nord dans l'Atlantique et vers l'est dans l'océan Austral. L'eau profonde nord-atlantique, un peu moins dense, s'écoule au-dessus d'elle vers le sud.\n\nSelon le manuel universitaire Introduction to Oceanography, ces deux eaux se rencontrent au nord de la mer de Weddell, gagnent ensemble les océans Indien et Pacifique et s'y mélangent peu à peu à des eaux plus chaudes, jusqu'à remonter. Des courants de surface ramènent ensuite l'eau vers l'Atlantique Nord. Ce circuit, surnommé « tapis roulant » océanique, prendrait environ 1 000 à 2 000 ans. L'image est un schéma : l'eau ne suit pas une boucle unique, puisqu'une partie remonte dès les abords de l'Antarctique.\n\nLa remontée est plus difficile à observer que la plongée, car elle est très lente. Son lieu principal a été discuté. D'après la synthèse qu'en donne l'encyclopédie Wikipédia, l'essentiel des eaux remonterait dans l'océan Austral et les plus anciennes dans le Pacifique Nord. Le géochimiste Wallace Broecker plaçait au contraire dans le Pacifique Nord la majeure partie de la remontée, en s'appuyant sur les fortes teneurs en silicium de ses eaux, un indice que d'autres chercheurs n'ont pas jugé aussi clair."
+    },
+    {
+      "heading": "Une notion à distinguer du Gulf Stream et de l'AMOC",
+      "refs": [
+        "source-d34d14a2fb3bb2ba0efc9d33",
+        "source-9b1b2d1ff09270f272b2b3ef",
+        "source-594b42bd700d3adf552f10e1",
+        "source-9febe45e51703e8b158bc6d7"
+      ],
+      "text": "La circulation thermohaline se définit par sa cause, la densité. Les courants de surface comme le Gulf Stream doivent beaucoup au vent, même si une partie de leurs eaux finit par plonger dans le nord. Dire que la circulation thermohaline « est » le Gulf Stream est donc inexact.\n\nLes scientifiques mesurent plutôt la circulation méridienne de retournement de l'Atlantique, désignée par son sigle anglais AMOC. Elle se définit par le mouvement lui-même : des eaux chaudes vont vers le nord près de la surface, des eaux froides reviennent vers le sud en profondeur. Le vent et la densité y contribuent ensemble. Une étude publiée en 2020 dans Ocean Science additionne ainsi le débit du Gulf Stream au large de la Floride, le transport superficiel dû au vent et celui du reste du bassin, entre les Bahamas et les Canaries. Elle attribue en grande partie au vent les variations observées à l'échelle de quelques jours à une décennie. Une hausse ou une baisse de l'AMOC sur quelques années ne traduit donc pas forcément un changement de la formation d'eau dense."
+    },
+    {
+      "heading": "De l'eau glacée des tropiques aux premiers modèles",
+      "refs": [
+        "source-a3494507b3e644f22d5371a2"
+      ],
+      "text": "L'océanographe Stefan Rahmstorf a retracé cette histoire dans un article paru en 2024 dans la revue Oceanography. En 1751, Henry Ellis, capitaine d'un navire négrier anglais, fait descendre par 25° N, dans l'Atlantique subtropical, un récipient à valves conçu par le pasteur Stephen Hales. Il découvre avec surprise que l'eau profonde est glaciale sous une surface chaude. En 1797, le comte Rumford en propose l'explication : ce froid ne peut guère venir que de courants issus des pôles.\n\nEn 1961, l'Américain Henry Stommel représente l'océan par deux boîtes, l'une subtropicale, l'autre de haute latitude, reliées par un courant proportionnel à leur différence de densité. Ce modèle très simple montre que la circulation peut s'entretenir elle-même : elle apporte du sel vers le nord, et ce sel l'aide à se poursuivre. Il montre aussi qu'elle peut s'arrêter au-delà d'un certain apport d'eau douce.\n\nEn 1987, Wallace Broecker met en relation, dans la revue Nature, les changements brusques du climat passé et cette circulation atlantique, alors comparée à un tapis roulant."
+    },
+    {
+      "heading": "Chaleur, oxygène et vie marine",
+      "refs": [
+        "source-a3494507b3e644f22d5371a2",
+        "source-398f57f90a4cbf1758389b00"
+      ],
+      "text": "Dans l'Atlantique Nord, le retournement transporte environ un pétawatt de chaleur, soit un million de milliards de watts. L'article de Rahmstorf, en 2024, compare ce flux à environ 50 fois la consommation d'énergie de l'humanité. La chaleur cédée à l'air rend la région nettement plus douce que ne le voudrait sa latitude, en particulier sous le vent de l'océan. Particularité de ce bassin, l'Atlantique Sud envoie de la chaleur vers l'équateur, alors que les autres océans l'en éloignent.\n\nCette circulation relie aussi la surface aux abysses. Les eaux qui plongent apportent de l'oxygène aux organismes des profondeurs. Près de l'Antarctique, les eaux profondes qui remontent ramènent des éléments nutritifs vers la surface, ce qui favorise une forte productivité biologique, c'est-à-dire une production abondante de matière vivante. L'océan absorbe en outre du dioxyde de carbone. Selon Rahmstorf, un arrêt de la branche atlantique réduirait cette absorption ainsi que l'apport d'oxygène au fond, et provoquerait probablement un effondrement des écosystèmes dans le nord de l'Atlantique."
+    },
+    {
+      "heading": "Les ruptures de la dernière période glaciaire",
+      "refs": [
+        "source-a3494507b3e644f22d5371a2"
+      ],
+      "text": "Les carottes de glace et les sédiments marins gardent la trace de changements climatiques abrupts. Rahmstorf, dans sa synthèse de 2024, en distingue deux types et les relie à l'océan.\n\nLes événements de Dansgaard-Oeschger, plus de 20 au total, apparaissent au Groenland comme des réchauffements de 10 à 15 °C en une ou deux décennies. Ils peuvent s'expliquer par la reprise soudaine de la plongée d'eau dans les mers nordiques, qui s'affaiblissait ensuite pendant des siècles avant de s'interrompre.\n\nLors des événements de Heinrich, d'énormes quantités d'icebergs se sont détachées de la calotte qui couvrait le nord de l'Amérique. Leur fonte a déversé de l'eau douce dans l'Atlantique, ce qui aurait interrompu le retournement. L'indice avancé est un contraste : l'Antarctique se réchauffait pendant que l'hémisphère Nord se refroidissait, comme si la chaleur n'était plus transportée vers le nord. Les pluies tropicales se sont déplacées vers le sud, avec de graves sécheresses dans les régions de mousson d'Afrique et d'Asie.\n\nCes épisodes ont eu lieu dans un monde glaciaire, avec d'immenses calottes. Ils montrent que le système a pu basculer, mais n'indiquent pas à eux seuls quand il pourrait le refaire dans le climat actuel."
+    },
+    {
+      "heading": "Ce que montrent les mesures dans l'Atlantique",
+      "refs": [
+        "source-9febe45e51703e8b158bc6d7",
+        "source-594b42bd700d3adf552f10e1",
+        "source-7b1c166138ff39512ab4aa97",
+        "source-a3494507b3e644f22d5371a2"
+      ],
+      "text": "Depuis 2004, le réseau d'instruments RAPID mesure en continu l'AMOC à 26° N. Son débit s'exprime en sverdrups (Sv) : un sverdrup vaut un million de mètres cubes par seconde. L'étude parue en 2020 dans Ocean Science donne des moyennes annuelles de 20,9 ± 1,2 Sv en 2005/06, de 13,5 ± 1,3 Sv en 2009/10 et de 17,8 ± 1,4 Sv en 2017/18. Les fluctuations sont donc fortes d'une année à l'autre.\n\nEn septembre 2025, l'équipe RAPID a annoncé un affaiblissement de 0,9 ± 0,7 Sv par décennie sur 20 ans. Elle estime qu'il faut poursuivre les observations au moins jusqu'en 2034 pour savoir si cette tendance est naturelle ou due aux activités humaines. Une prépublication diffusée sur EGUsphere, donc à lire avec prudence, calcule une baisse de 0,71 Sv par décennie entre avril 2004 et novembre 2024. Son intervalle de confiance à 95 % inclut zéro : l'absence de tendance durable n'y est pas exclue.\n\nPour remonter plus loin, les chercheurs utilisent des indices indirects. L'un d'eux est une zone de l'Atlantique subpolaire qui s'est refroidie alors que la planète se réchauffait. Une compilation de reconstitutions publiée en 2021 par Caesar et ses collègues, que rapporte Rahmstorf, conclut que l'AMOC est à son plus faible niveau depuis un millénaire. Il s'agit de reconstitutions et non de mesures directes du courant.\n\nToutes ces données portent sur l'Atlantique. Elles ne permettent pas de conclure sur l'évolution de la branche antarctique."
+    },
+    {
+      "heading": "Affaiblissement futur et risque de basculement",
+      "refs": [
+        "source-9b1b2d1ff09270f272b2b3ef",
+        "source-a3494507b3e644f22d5371a2",
+        "source-398f57f90a4cbf1758389b00"
+      ],
+      "text": "Le réchauffement et l'arrivée d'eau douce allègent les eaux de surface dans le nord de l'Atlantique. Le rapport de synthèse du sixième cycle du GIEC, le groupe d'experts de l'ONU sur le climat, tel que le cite Wikipédia, juge très probable un affaiblissement de l'AMOC au cours du XXIe siècle dans tous les scénarios étudiés. Il n'attend pas d'effondrement brutal avant 2100, mais n'accorde à ce second jugement qu'une confiance moyenne.\n\nLe risque vient du sel. Si la circulation ralentit, elle en apporte moins vers le nord, l'eau s'y allège encore et le ralentissement s'accentue. Au-delà d'un seuil, appelé point de bascule, le processus se poursuivrait de lui-même jusqu'à l'arrêt. Rahmstorf soutient en 2024 que l'océan réel serait assez proche de ce seuil et que la plupart des modèles seraient trop stables, à cause de légers biais de salinité. Il reconnaît que la distance au seuil diffère beaucoup d'un modèle à l'autre et reste très difficile à établir.\n\nUn affaiblissement n'est pas un arrêt. En cas d'effondrement, le GIEC prévoyait en 2021 un déplacement vers le sud des pluies tropicales, des moussons africaine et asiatique qui pourraient faiblir et un possible assèchement de l'Europe. Rahmstorf y ajoute une hausse supplémentaire du niveau de la mer, surtout sur la côte atlantique de l'Amérique. Une simulation publiée en 2017, où la concentration de dioxyde de carbone double, étend le froid à l'Islande, à la Grande-Bretagne et à la Scandinavie. C'est le résultat d'un seul modèle, dont la salinité avait été corrigée, et non une prévision datée."
+    }
+  ],
+  "slug": "article-6fc5e4311b5393ba894df3b8",
+  "sources": [
+    {
+      "edition": "web-7f8374ca9d9cd160 · 2026-12-29 · d138e97921016d531a530bdaab2a0731473ba6a218b49fee961d5c475d88fd55",
+      "id": "source-d34d14a2fb3bb2ba0efc9d33",
+      "locator": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor1.html",
+      "policy": {
+        "attribution": "Thermohaline Circulation - Currents: NOAA's National Ocean Service Education · web-7f8374ca9d9cd160 · 2026-12-29 · d138e97921016d531a530bdaab2a0731473ba6a218b49fee961d5c475d88fd55",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Thermohaline Circulation - Currents: NOAA's National Ocean Service Education · web-7f8374ca9d9cd160 · 2026-12-29 · d138e97921016d531a530bdaab2a0731473ba6a218b49fee961d5c475d88fd55",
+      "url": ""
+    },
+    {
+      "edition": "web-3cbc44a53c1fd0b5 · 2026-12-29 · baa9866641a9191e1c13d65fbf5b51c57552d2cda740fc008b855646c865add1",
+      "id": "source-398f57f90a4cbf1758389b00",
+      "locator": "https://rwu.pressbooks.pub/webboceanography/chapter/9-8-thermohaline-circulation/",
+      "policy": {
+        "attribution": "9.8 Thermohaline Circulation – Introduction to Oceanography · web-3cbc44a53c1fd0b5 · 2026-12-29 · baa9866641a9191e1c13d65fbf5b51c57552d2cda740fc008b855646c865add1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "9.8 Thermohaline Circulation – Introduction to Oceanography · web-3cbc44a53c1fd0b5 · 2026-12-29 · baa9866641a9191e1c13d65fbf5b51c57552d2cda740fc008b855646c865add1",
+      "url": ""
+    },
+    {
+      "edition": "web-bebefd5d0d73dde5 · 2026-12-29 · 432dbe9b16f24426457af0ffd81f1107ea095cf14b891231b650c261066437aa",
+      "id": "source-d2a25620cc484667e8ec06fc",
+      "locator": "https://www.pik-potsdam.de/~stefan/thc_fact_sheet",
+      "policy": {
+        "attribution": "Thermohaline Circulation - Fact Sheet by Stefan Rahmstorf · web-bebefd5d0d73dde5 · 2026-12-29 · 432dbe9b16f24426457af0ffd81f1107ea095cf14b891231b650c261066437aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Thermohaline Circulation - Fact Sheet by Stefan Rahmstorf · web-bebefd5d0d73dde5 · 2026-12-29 · 432dbe9b16f24426457af0ffd81f1107ea095cf14b891231b650c261066437aa",
+      "url": ""
+    },
+    {
+      "edition": "web-798e5e9c5922aa3b · 2026-12-29 · d608c3ca3bc77e7d5c7ef95ee811e0389999b466cee7dc1103d90f7e530547d6",
+      "id": "source-a3494507b3e644f22d5371a2",
+      "locator": "https://tos.org/oceanography/article/is-the-atlantic-overturning-circulation-approaching-a-tipping-point",
+      "policy": {
+        "attribution": "FEATURE ARTICLE • Is the Atlantic Overturning Circulation Approaching a Tipping Point? | Oceanography · web-798e5e9c5922aa3b · 2026-12-29 · d608c3ca3bc77e7d5c7ef95ee811e0389999b466cee7dc1103d90f7e530547d6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "FEATURE ARTICLE • Is the Atlantic Overturning Circulation Approaching a Tipping Point? | Oceanography · web-798e5e9c5922aa3b · 2026-12-29 · d608c3ca3bc77e7d5c7ef95ee811e0389999b466cee7dc1103d90f7e530547d6",
+      "url": ""
+    },
+    {
+      "edition": "web-0ac90350d68c22a2 · 2026-12-29 · 3b734afb3b39de1cef582636c914ccfef59824ac9e69095ffdcbad46b4aab7d2",
+      "id": "source-7b1c166138ff39512ab4aa97",
+      "locator": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-8084/",
+      "policy": {
+        "attribution": "EGUsphere - Detecting an Atlantic overturning trend in the RAPID record · web-0ac90350d68c22a2 · 2026-12-29 · 3b734afb3b39de1cef582636c914ccfef59824ac9e69095ffdcbad46b4aab7d2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "EGUsphere - Detecting an Atlantic overturning trend in the RAPID record · web-0ac90350d68c22a2 · 2026-12-29 · 3b734afb3b39de1cef582636c914ccfef59824ac9e69095ffdcbad46b4aab7d2",
+      "url": ""
+    },
+    {
+      "edition": "web-00858abc980f4308 · 2026-12-29 · c992774ace03f774cde7d119dc3757de1c96436738e0d0d16cd74b1245e567ab",
+      "id": "source-9b1b2d1ff09270f272b2b3ef",
+      "locator": "https://en.wikipedia.org/wiki/Thermohaline_circulation",
+      "policy": {
+        "attribution": "Thermohaline circulation - Wikipedia · web-00858abc980f4308 · 2026-12-29 · c992774ace03f774cde7d119dc3757de1c96436738e0d0d16cd74b1245e567ab",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Thermohaline circulation - Wikipedia · web-00858abc980f4308 · 2026-12-29 · c992774ace03f774cde7d119dc3757de1c96436738e0d0d16cd74b1245e567ab",
+      "url": ""
+    },
+    {
+      "edition": "web-2ca74ec42204c9a9 · 2026-12-29 · a87007ed7caee2b977b5f061da24cd7a7476849fb5e9c6edffe278b9fe6e5ae5",
+      "id": "source-594b42bd700d3adf552f10e1",
+      "locator": "https://www.noc.ac.uk/news/tracking-amoc-20-years-data-highlight-need-ongoing-observation",
+      "policy": {
+        "attribution": "Tracking the AMOC: 20 Years of Data Highlight Need for Ongoing Observation | National Oceanography Centre · web-2ca74ec42204c9a9 · 2026-12-29 · a87007ed7caee2b977b5f061da24cd7a7476849fb5e9c6edffe278b9fe6e5ae5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tracking the AMOC: 20 Years of Data Highlight Need for Ongoing Observation | National Oceanography Centre · web-2ca74ec42204c9a9 · 2026-12-29 · a87007ed7caee2b977b5f061da24cd7a7476849fb5e9c6edffe278b9fe6e5ae5",
+      "url": ""
+    },
+    {
+      "edition": "web-8ac2752ab20f0f39 · 2026-12-29 · 78b9d5ab364a516cbfe025cd4c0795134f174791d6c37426e1979cba6c0daf2d",
+      "id": "source-9febe45e51703e8b158bc6d7",
+      "locator": "https://os.copernicus.org/articles/16/863/2020/",
+      "policy": {
+        "attribution": "OS - Pending recovery in the strength of the meridional overturning circulation at 26° N · web-8ac2752ab20f0f39 · 2026-12-29 · 78b9d5ab364a516cbfe025cd4c0795134f174791d6c37426e1979cba6c0daf2d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OS - Pending recovery in the strength of the meridional overturning circulation at 26° N · web-8ac2752ab20f0f39 · 2026-12-29 · 78b9d5ab364a516cbfe025cd4c0795134f174791d6c37426e1979cba6c0daf2d",
+      "url": ""
+    }
+  ],
+  "title": "Circulation thermohaline",
+  "type": "Article"
+}

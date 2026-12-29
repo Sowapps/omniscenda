@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Phénomène océanographique : circulation à grande échelle des eaux océaniques, engendrée par les différences de densité dues à la température et à la salinité.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "circulation-thermohaline",
+  "filename": "article-6fc5e4311b5393ba894df3b8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1e510cb168ca71fa3c59bde7e5d1702ba73c8c1c2ef957c322c031934fa7d3f3",
+    "layout.json": "e836204ffca00543da1aad151fd52da9febe78930003f5b366c11f292b698b51",
+    "links.json": "02ed310034028434437f88952a674c9f1d76c8949190dc526f5d6a3277c50f41",
+    "record.json": "e5f553ba8d409042bbce55cc46bff2a2f9a365c3e54602f82f363937dedbc846"
+  }
+}
