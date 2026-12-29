@@ -63,7 +63,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "101f374769edceaa48b616411e4cc54860d45bb1cff14f1f6b71654569e23531": [
+      [
+        663,
+        670,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Pizza romaine",
     "proper": false,
