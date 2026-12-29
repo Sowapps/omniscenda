@@ -11,7 +11,7 @@ import subprocess as sp
 import sys
 
 DEV = Path(__file__).resolve().parent
-ROOT = DEV.parents[1]
+ROOT = DEV.parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--agents", action="store_true", help="Check Codex development clients")
 parser.add_argument("--access", action="store_true", help="Also verify GitHub and client login")
@@ -121,7 +121,7 @@ if args.browser:
             ok = sp.run(["node", str(DEV / "tests/check-browser.cjs")], timeout=35).returncode == 0
         except (OSError, sp.SubprocessError):
             ok = False
-        print("OK    Playwright Chromium" if ok else "INFO  Optional browser unavailable")
+        check("Playwright Chromium", ok)
 if args.supervisor:
     print(json.dumps({"missing": missing}))
 sys.exit(1 if missing else 0)

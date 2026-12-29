@@ -106,7 +106,12 @@ def archive_path(digest):
 
 def publish(path, data):
     require(path.resolve() == path, 'Unsafe destination')
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
+    # An interrupted stage must never leave an unrecognized file in docs/evidence.
+    stage = ROOT / "state/continuity"
+    require(stage.resolve() == stage, "Unsafe staging directory")
+    stage.mkdir(mode=0o700, parents=True, exist_ok=True)
+    require(stage.stat().st_dev == path.parent.stat().st_dev, "Atomic replacement needs one filesystem")
+    with tempfile.NamedTemporaryFile(dir=stage, prefix=".stage-", delete=False) as out:
         tmp = Path(out.name)
         try:
             out.write(data)

@@ -26,7 +26,7 @@ These are the fourteen former host tools. Keep their source history in the priva
 | Former tool | Maintained responsibility | Dependencies and limitations |
 | --- | --- | --- |
 | continuity.py | [Register](continuity.py) | Private inventory, state, evidence and workstream files. No old rule books required |
-| note.py | [Note writer](note.py) | Register lock and private transaction receipt. After a cut, supply exactly the same input with `--apply`. A conflicting change requires manual reconciliation |
+| note.py | [Note writer](note.py) | Register lock and private transaction receipt. After a cut, supply exactly the same input with `--apply`. Use the same filesystem for `local/state/continuity/` staging and evidence. A conflicting change requires manual reconciliation |
 | test-continuity.py | [Register checks](../tests/tracking.py) | Disposable [fixture](../tests/tracking_fixture.py) |
 | test-note.py | [Writer checks](../tests/note.py) | Same fixture, including interrupted writes |
 | verify-transfer.py | [Inventory](../../../tools/dev/inspect-local.py) with `--transfer` | Host manifest, excludes live state and bindings |

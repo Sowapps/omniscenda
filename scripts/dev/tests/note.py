@@ -56,6 +56,25 @@ with tempfile.TemporaryDirectory() as temporary:
     run(case, ok=False)
     assert "Recovered" in run(interrupted) and "Already" in run(interrupted)
     assert index.read_text().count("CUT-99") == 1
+    # Leave an abandoned pre-rename stage as a killed process would.
+    import os
+    from unittest.mock import patch
+    original_replace = os.replace
+
+    def before_rename(source, target):
+        if target.parent.name == "evidence":
+            assert source.parent == temp / "state/continuity"
+            source.with_name(".stage-unfinished").write_bytes(source.read_bytes())
+            raise KeyboardInterrupt
+        original_replace(source, target)
+
+    again = dict(case, heading="Before rename", id="CUT-98", rule="Retry once")
+    with patch.object(os, "replace", before_rename):
+        try:
+            module["save"](again, True)
+        except KeyboardInterrupt:
+            pass
+    assert "Recovered" in run(again) and index.read_text().count("CUT-98") == 1
     state.write_bytes(state.read_bytes()+b'Drift')
     run(dict(case,heading="Unknown"),ok=False)
     print("PASS preview, parallel replay, collision, path, standing rule, open item, repeat ID, checkpoint and drift")

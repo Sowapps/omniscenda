@@ -37,6 +37,13 @@ with tempfile.TemporaryDirectory() as folder:
             todo.write_bytes(pending)  # interrupted after the current list was written
     assert "1 faits + 0" in invoke("--preview")
     assert "1 faits + 0" not in invoke()
+    # Freeze this delivered tree, then substitute a private symlink only in the working copy.
+    for args in (["add", "docs"], ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "deliver"], ["update-ref", "refs/remotes/origin/main", "HEAD"]):
+        sp.run(["git", *args], cwd=root, check=True, timeout=10)
+    (root / "proof.md").unlink()
+    (root / "proof.md").symlink_to("local/unrelated")
+    assert "1 faits + 0" in invoke()
+    invoke("--preview", ok=False)
     with path.open("a") as out:
         out.write("malformed\n")
     invoke("--preview", ok=False)

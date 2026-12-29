@@ -40,8 +40,7 @@ def rows(text, name):
             source = os.path.normpath(os.path.join(os.path.dirname(LISTS[name]), unquote(row[5])))
             if any(c in source for c in ("\n", "\r", "\0")) or os.path.isabs(source):
                 raise ValueError("Invalid proof path")
-            real = (ROOT / source).resolve()
-            if not real.is_relative_to(ROOT) or real.relative_to(ROOT).parts[:1] in (("local",), (".git",)):
+            if Path(source).parts[:1] in (("..",), ("local",), (".git",)):
                 raise ValueError(f"Outside the public repository: {row[1]}")
             found.append(dict(id=row[1], domain=row[2].strip(), title=row[3].strip(), version=row[4], source=source))
     if not table:
@@ -152,7 +151,7 @@ def checked():
     ids = Counter(row["id"] for row in [*todo, *done])
     if twice := sorted(name for name, count in ids.items() if count > 1):
         sys.exit("in both lists or written twice: " + ", ".join(twice))
-    if lost := [row["id"] for row in [*todo, *done] if not (ROOT / row["source"]).is_file()]:
+    if lost := [row["id"] for row in [*todo, *done] if not (ROOT / row["source"]).is_file() or (ROOT / row["source"]).resolve() != ROOT / row["source"]]:
         sys.exit("no proof any more for: " + ", ".join(lost))
     return todo, done
 
@@ -194,10 +193,14 @@ def delivered():
         data[key] = result.stdout
     todo, done = (rows(data[key], key) for key in ("todo", "done"))
     names = [row["source"] for row in todo + done]
-    check = sp.run(["git", "cat-file", "--batch-check=%(objecttype)"], cwd=ROOT,
-                   input="".join(f"{sha}:{name}\n" for name in names), text=True, capture_output=True)
-    if check.returncode or check.stdout.splitlines() != ["blob"] * len(names):
-        sys.exit("Missing proof on origin/main")
+    paths = sorted(set(names))
+    if paths:
+        check = sp.run(["git", "--literal-pathspecs", "ls-tree", "-z", sha, "--", *paths],
+                       cwd=ROOT, capture_output=True, text=True, check=True)
+        files = {entry.split("\t", 1)[1] for entry in check.stdout.split("\0")
+                 if entry.startswith(("100644 blob ", "100755 blob "))}
+        if set(paths) != files:
+            sys.exit("Missing or indirect proof on origin/main")
     if len({r["id"] for r in todo + done}) != len(names):
         sys.exit("Duplicate item on origin/main")
     print("Référence origin/main", sha[:12])
