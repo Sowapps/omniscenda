@@ -1,0 +1,230 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-800ad1ae3d1a078621b9e12d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une démonstration mathématique est un raisonnement logique qui établit la vérité d'une proposition à partir d'axiomes, d'hypothèses et de propositions déjà démontrées. Elle procède par déduction : si les propositions de départ sont vraies et si les règles de raisonnement sont respectées, la conclusion l'est aussi. Vers 300 avant notre ère, les Éléments d'Euclide en donnent déjà des exemples restés célèbres. Au fil du temps, les mathématiciens ont cependant revu le statut des axiomes, découvert des limites à ce qu'un système d'axiomes permet de démontrer et confié une partie des vérifications à des ordinateurs.",
+  "leadRefs": [
+    "source-3ad1123dc8989161ec005ceb",
+    "source-dbe63f4253f3efaa8f4d8f2e",
+    "source-04d86306f62e3bce7ba4821b",
+    "source-0f5dccf674f31b05942ce847",
+    "source-d7902486bb83a53f0a18fea1",
+    "source-8092502f7731267d2a4fa037"
+  ],
+  "policy": {
+    "attribution": "Démonstration mathématique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les éléments du raisonnement",
+      "refs": [
+        "source-3ad1123dc8989161ec005ceb",
+        "source-dbe63f4253f3efaa8f4d8f2e",
+        "source-41ba0a992907685940819e9f",
+        "source-04d86306f62e3bce7ba4821b",
+        "source-0f5dccf674f31b05942ce847"
+      ],
+      "text": "Une démonstration ne part jamais de rien. Elle s'appuie d'abord sur des axiomes, c'est-à-dire des principes admis sans démonstration et posés comme points de départ. Elle utilise aussi des définitions, qui fixent le sens des mots, et des hypothèses, qui sont les conditions propres à l'énoncé étudié. Des règles de déduction permettent ensuite de passer d'une affirmation à la suivante.\n\nUne proposition démontrée peut servir à son tour dans d'autres démonstrations. Dans les Éléments d'Euclide, la première proposition est ainsi nécessaire à la deuxième, et la deuxième à la troisième. Au XVIIIe siècle, l'Encyclopédie de Diderot et d'Alembert décrivait cet enchaînement : dans une démonstration parfaite, chaque prémisse, c'est-à-dire chaque affirmation dont on tire une conclusion, est prouvée à son tour, jusqu'à ce que l'on remonte à des définitions ou à des axiomes.\n\nLa vérité obtenue dépend donc du cadre choisi. Contester la conclusion revient à contester un point de départ, une étape du raisonnement ou les règles de déduction elles-mêmes. Un énoncé démontré est couramment appelé théorème. Un énoncé que l'on croit vrai sans l'avoir démontré reste une conjecture. C'est ainsi que l'encyclopédie Larousse présente la conjecture de Goldbach, qui porte sur l'écriture des nombres pairs comme sommes de deux nombres premiers."
+    },
+    {
+      "heading": "Les principales méthodes",
+      "refs": [
+        "source-dbe63f4253f3efaa8f4d8f2e",
+        "source-3ad1123dc8989161ec005ceb"
+      ],
+      "text": "La démonstration directe part des hypothèses et progresse, étape par étape, jusqu'à la conclusion. C'est en général la première voie à essayer, mais d'autres sont parfois plus commodes.\n\nLa démonstration par contraposition concerne les énoncés de la forme « si A, alors B ». Elle consiste à prouver « si B est faux, alors A est faux ». Les deux énoncés sont équivalents : établir l'un revient à établir l'autre. Il ne faut pas confondre cette contraposée avec la réciproque, « si B, alors A », qui est un autre énoncé.\n\nLa démonstration par l'absurde suppose que l'énoncé à prouver est faux, puis montre que cette supposition mène à une contradiction. On peut établir ainsi que la somme d'un nombre rationnel, c'est-à-dire égal à un quotient de deux entiers, et d'un nombre irrationnel est irrationnelle. Si cette somme était rationnelle, on retrouverait le nombre irrationnel en lui retirant le nombre rationnel de départ. Il serait alors rationnel lui aussi, ce qui est contradictoire. L'Encyclopédie du XVIIIe siècle connaissait déjà cette méthode sous le nom de démonstration « apagogique ».\n\nLa démonstration par récurrence est utile pour les énoncés qui portent sur les nombres entiers. On vérifie d'abord un premier cas. On montre ensuite que, si l'énoncé est vrai pour un entier, il l'est aussi pour le suivant. De proche en proche, tous les entiers à partir du premier cas sont atteints. Malgré son nom parfois trompeur d'induction, il s'agit bien d'une déduction : elle ne tire pas une règle générale de quelques exemples."
+    },
+    {
+      "heading": "Un exemple chez Euclide",
+      "refs": [
+        "source-e3609f00e2f7d22e6b73198e",
+        "source-04d86306f62e3bce7ba4821b"
+      ],
+      "text": "Le livre IX des Éléments contient une démonstration souvent citée en modèle. Elle porte sur les nombres premiers, c'est-à-dire les entiers supérieurs à un qui ne sont divisibles que par un et par eux-mêmes. Euclide affirme qu'il en existe toujours plus que n'importe quelle quantité donnée. On dit aujourd'hui qu'il y en a une infinité.\n\nIl prend trois nombres premiers quelconques, puis le plus petit nombre que tous trois divisent, et ajoute un au résultat. Deux cas se présentent. Si le nouveau nombre est premier, il s'ajoute aux trois autres. S'il ne l'est pas, un nombre premier le divise. Ce diviseur ne peut pas être l'un des trois nombres de départ, car il devrait alors diviser aussi l'unité ajoutée, ce qui est absurde. Dans les deux cas, on a trouvé un nombre premier de plus. Le raisonnement ne dépend pas du nombre trois et vaut pour toute liste finie.\n\nUn inventaire des démonstrations de ce théorème, qui va jusqu'en 2022, range celle d'Euclide parmi les raisonnements par l'absurde. Dans la traduction en ligne de l'université Clark, l'absurdité n'intervient pourtant que pour écarter un cas : le texte ne commence pas par supposer que les nombres premiers sont en nombre fini.\n\nLe même inventaire recense 200 démonstrations du théorème. Démontrer à nouveau un résultat connu n'est pas forcément inutile. Selon le mathématicien Michael Atiyah, que ce travail cite, des démonstrations différentes ont des forces et des faiblesses différentes et se généralisent dans des directions différentes."
+    },
+    {
+      "heading": "L'évolution du statut des axiomes",
+      "refs": [
+        "source-503e523973cedaa71735b04c",
+        "source-41ba0a992907685940819e9f",
+        "source-0f5dccf674f31b05942ce847"
+      ],
+      "text": "Le premier livre des Éléments énonce des définitions, des postulats et des « notions communes », par exemple que le tout est plus grand que la partie. Les postulats concernent la géométrie, comme le tracé de droites et de cercles. Les propositions s'appuient sur ces principes, mais Euclide ne les énonce pas tous. Sa première proposition construit un triangle équilatéral à partir du point où deux cercles se coupent. Or rien, dans ses postulats, ne garantit que ces cercles se rencontrent, comme le relève le commentaire de l'édition en ligne de l'université Clark.\n\nAu XIXe siècle, la recherche d'une plus grande rigueur et la découverte de géométries non euclidiennes, fondées sur d'autres axiomes que ceux d'Euclide, ont ébranlé l'idée que les axiomes seraient des vérités évidentes. On les a de plus en plus regardés comme des prémisses librement posées. Giuseppe Peano a donné une telle base à l'arithmétique, et David Hilbert à la géométrie.\n\nLes mathématiciens se sont ensuite divisés sur les fondements de leur discipline. Les logicistes, dont Gottlob Frege et Bertrand Russell, voulaient tirer le nombre de la logique. Les intuitionnistes, avec Luitzen Brouwer, refusaient cette réduction et employaient une logique un peu différente. Les formalistes, avec Hilbert, espéraient prouver que les mathématiques ne contiennent pas de contradiction. Selon l'encyclopédie Larousse, ce dernier but n'a pas été pleinement atteint, mais la conception formaliste a largement prévalu. La théorie des ensembles la mieux acceptée, toujours selon elle, est celle de Zermelo-Fraenkel, à laquelle on ajoute généralement un axiome supplémentaire, dit du choix."
+    },
+    {
+      "heading": "Les limites de la démontrabilité",
+      "refs": [
+        "source-0f5dccf674f31b05942ce847",
+        "source-d7902486bb83a53f0a18fea1"
+      ],
+      "text": "Un énoncé peut résister aux efforts des mathématiciens parce que personne n'a encore trouvé sa démonstration. L'obstacle peut aussi venir des axiomes choisis, qui ne suffisent pas toujours à démontrer ce que l'on souhaite.\n\nL'axiome du choix en donne un exemple. Selon l'encyclopédie Larousse, il est nécessaire pour démontrer, dans tous les domaines, nombre de théorèmes auxquels les mathématiciens tiennent. Les autres axiomes de la théorie de Zermelo-Fraenkel ne suffisent donc pas à les établir. Un énoncé hors de portée d'un système peut ainsi devenir démontrable lorsqu'on ajoute un axiome.\n\nPlusieurs cadres sont d'ailleurs possibles. Dans un essai des années quatre-vingt-dix, le mathématicien William Thurston rappelle que les spécialistes des ensembles construisent des « univers mathématiques » qui se contredisent entre eux, mais tels que, si l'un est exempt de contradiction interne, les autres le sont aussi. Il en retient que rien ne désigne avec assurance l'un d'eux comme le bon choix.\n\nLe théorème d'incomplétude de Kurt Gödel donne à ces limites une portée plus générale. Thurston en résume ainsi une conséquence : aucun système formel, c'est-à-dire aucun ensemble d'axiomes et de règles de déduction entièrement précisés, ne peut être à la fois exempt de contradiction et assez puissant pour servir de base à toutes les mathématiques que l'on pratique. Il ne juge pas pour autant les théorèmes douteux. À ses yeux, ce sont les fondements qui sont bien plus fragiles que les mathématiques pratiquées."
+    },
+    {
+      "heading": "Rédiger, vérifier et comprendre",
+      "refs": [
+        "source-3ad1123dc8989161ec005ceb",
+        "source-41ba0a992907685940819e9f",
+        "source-d7902486bb83a53f0a18fea1"
+      ],
+      "text": "Dans la pratique, une démonstration n'expose pas toujours toutes ses étapes logiques. L'Encyclopédie du XVIIIe siècle notait déjà que les mathématiciens omettent des prémisses, soit en les sous-entendant, soit en les rappelant par des citations. Chez Euclide aussi, c'est souvent au lecteur de retrouver ce qui justifie une étape.\n\nWilliam Thurston a décrit dans son essai la manière dont ses collègues s'assurent malgré tout de leurs résultats. À ses yeux, la fiabilité des théorèmes ne vient pas d'abord d'un contrôle formel des démonstrations, mais de l'examen attentif et critique des idées. Il signalait que des théorèmes publiés étaient généralement connus pour être faux, ou leurs démonstrations pour être incomplètes. Selon lui, le savoir mathématique résidait d'abord dans l'esprit des mathématiciens et dans leur communauté, les documents écrits ne venant qu'en appui. Il ajoutait que les mathématiciens savent combler les lacunes, corriger les erreurs et donner plus de détails lorsqu'on le leur demande ou qu'ils y sont incités. Il jugeait que le système produisait des résultats solides, mais demandait des démonstrations plus claires, où les faiblesses se repèrent facilement.\n\nThurston insistait aussi sur une autre fonction de la démonstration : faire comprendre. Il citait le théorème des quatre couleurs, selon lequel quatre couleurs suffisent pour colorier une carte plane sans que deux régions voisines aient la même. Kenneth Appel et Wolfgang Haken l'ont démontré à l'aide d'un calcul automatique massif, ce qui a suscité une vive controverse. Selon Thurston, le débat traduisait moins un doute sur la vérité du théorème que le désir d'en comprendre la raison. Il s'agit de son interprétation personnelle."
+    },
+    {
+      "heading": "Les démonstrations contrôlées par ordinateur",
+      "refs": [
+        "source-d7902486bb83a53f0a18fea1",
+        "source-8092502f7731267d2a4fa037"
+      ],
+      "text": "L'ordinateur peut effectuer les calculs massifs dont certaines démonstrations ont besoin. Il peut aussi contrôler le raisonnement lui-même grâce à un assistant de preuve, un logiciel fondé sur des règles logiques fixées, qui se charge de l'essentiel de la vérification.\n\nLa conjecture de Kepler illustre ces deux usages. Énoncée en 1611, elle affirme qu'aucun empilement de boules identiques n'est plus dense que l'empilement dit cubique à faces centrées, qui remplit environ 74 % de l'espace. Samuel Ferguson et Thomas Hales l'ont démontrée en 1998, avec l'aide de calculs informatiques. Les relecteurs ont eu tant de mal à tout contrôler que la démonstration complète n'a paru qu'en 2006, sans certification totale de leur part.\n\nEn 2003, Hales a annoncé le projet Flyspeck, destiné à produire une démonstration formelle. Une équipe internationale a traduit le texte et les calculs pour deux assistants de preuve, HOL Light et Isabelle, puis a mené ce travail à son terme.\n\nLes auteurs du projet estiment qu'une démonstration formelle dans HOL Light est bien plus fiable qu'une démonstration publiée après la relecture habituelle. Ce jugement vient d'utilisateurs de l'outil. Ils précisent d'ailleurs qu'un contrôle humain reste nécessaire : il faut notamment s'assurer que l'énoncé vérifié est bien celui que l'on voulait démontrer, qu'aucun axiome non approuvé n'a été ajouté et que le logiciel lui-même est sûr."
+    }
+  ],
+  "slug": "article-800ad1ae3d1a078621b9e12d",
+  "sources": [
+    {
+      "edition": "web-fd25d20f750e30da · 2026-12-29 · 2751abc129d79052a06e7d2036fcd534e3eacc0b529b7ff9b6ef04cb72788f99",
+      "id": "source-3ad1123dc8989161ec005ceb",
+      "locator": "https://fr.wikisource.org/wiki/L%E2%80%99Encyclop%C3%A9die/1re_%C3%A9dition/D%C3%89MONSTRATION",
+      "policy": {
+        "attribution": "L’Encyclopédie/1re édition/DÉMONSTRATION - Wikisource · web-fd25d20f750e30da · 2026-12-29 · 2751abc129d79052a06e7d2036fcd534e3eacc0b529b7ff9b6ef04cb72788f99",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "L’Encyclopédie/1re édition/DÉMONSTRATION - Wikisource · web-fd25d20f750e30da · 2026-12-29 · 2751abc129d79052a06e7d2036fcd534e3eacc0b529b7ff9b6ef04cb72788f99",
+      "url": ""
+    },
+    {
+      "edition": "web-ffcd6aae3dff4464 · 2026-12-29 · 8e4a3bf4468d21589c60a5d58877b050c0b0f8f5e75bb0fa0f1659ac23e60c50",
+      "id": "source-dbe63f4253f3efaa8f4d8f2e",
+      "locator": "https://iu.pressbooks.pub/abigailehuettig/chapter/proof-techniques/",
+      "policy": {
+        "attribution": "Proof Techniques – Portfolio for Bachelor of Science in Mathematics · web-ffcd6aae3dff4464 · 2026-12-29 · 8e4a3bf4468d21589c60a5d58877b050c0b0f8f5e75bb0fa0f1659ac23e60c50",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Proof Techniques – Portfolio for Bachelor of Science in Mathematics · web-ffcd6aae3dff4464 · 2026-12-29 · 8e4a3bf4468d21589c60a5d58877b050c0b0f8f5e75bb0fa0f1659ac23e60c50",
+      "url": ""
+    },
+    {
+      "edition": "web-d08622a3a7297b14 · 2026-12-29 · d6373d6f5c9dbf94dfe3d86d589101fe37fc31b4fcdba43a9a8d3562d543de4d",
+      "id": "source-04d86306f62e3bce7ba4821b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1202.3670",
+      "policy": {
+        "attribution": "[1202.3670] Euclid’s theorem on the infinitude of primes: a historical survey of its 200 proofs (300 B.C.–2022) · web-d08622a3a7297b14 · 2026-12-29 · d6373d6f5c9dbf94dfe3d86d589101fe37fc31b4fcdba43a9a8d3562d543de4d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1202.3670] Euclid’s theorem on the infinitude of primes: a historical survey of its 200 proofs (300 B.C.–2022) · web-d08622a3a7297b14 · 2026-12-29 · d6373d6f5c9dbf94dfe3d86d589101fe37fc31b4fcdba43a9a8d3562d543de4d",
+      "url": ""
+    },
+    {
+      "edition": "web-ca0028e4bbbf27a6 · 2026-12-29 · fa2f7d892264c3063899290d81d9a63ca9932f74ea8f88bb41755c52071a1d41",
+      "id": "source-0f5dccf674f31b05942ce847",
+      "locator": "https://www.larousse.fr/encyclopedie/divers/math%C3%A9matiques/68667",
+      "policy": {
+        "attribution": "mathématiques - LAROUSSE · web-ca0028e4bbbf27a6 · 2026-12-29 · fa2f7d892264c3063899290d81d9a63ca9932f74ea8f88bb41755c52071a1d41",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "mathématiques - LAROUSSE · web-ca0028e4bbbf27a6 · 2026-12-29 · fa2f7d892264c3063899290d81d9a63ca9932f74ea8f88bb41755c52071a1d41",
+      "url": ""
+    },
+    {
+      "edition": "web-00e4155588497937 · 2026-12-29 · 7f9c85b337e7850b167d29e01f4d4727c9432f579bc081ae0ebd7fa97bf4915f",
+      "id": "source-d7902486bb83a53f0a18fea1",
+      "locator": "https://ar5iv.labs.arxiv.org/html/math/9404236",
+      "policy": {
+        "attribution": "[math/9404236] On proof and progress in mathematics · web-00e4155588497937 · 2026-12-29 · 7f9c85b337e7850b167d29e01f4d4727c9432f579bc081ae0ebd7fa97bf4915f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[math/9404236] On proof and progress in mathematics · web-00e4155588497937 · 2026-12-29 · 7f9c85b337e7850b167d29e01f4d4727c9432f579bc081ae0ebd7fa97bf4915f",
+      "url": ""
+    },
+    {
+      "edition": "web-4159e10e434b6e14 · 2026-12-29 · 1013386542837a9c1d6adc9020dcbfc5335861225163c5bb53cc4437b8ef3b00",
+      "id": "source-8092502f7731267d2a4fa037",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1501.02155",
+      "policy": {
+        "attribution": "[1501.02155] A formal proof of the Kepler conjecture · web-4159e10e434b6e14 · 2026-12-29 · 1013386542837a9c1d6adc9020dcbfc5335861225163c5bb53cc4437b8ef3b00",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1501.02155] A formal proof of the Kepler conjecture · web-4159e10e434b6e14 · 2026-12-29 · 1013386542837a9c1d6adc9020dcbfc5335861225163c5bb53cc4437b8ef3b00",
+      "url": ""
+    },
+    {
+      "edition": "web-d0c3a9235653d1f9 · 2026-12-29 · 051f14c876b00aa2349a34d077ce6fb1588f5fac619615dc3fc9bed7830fd4c0",
+      "id": "source-41ba0a992907685940819e9f",
+      "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI1.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book I, Proposition 1 · web-d0c3a9235653d1f9 · 2026-12-29 · 051f14c876b00aa2349a34d077ce6fb1588f5fac619615dc3fc9bed7830fd4c0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book I, Proposition 1 · web-d0c3a9235653d1f9 · 2026-12-29 · 051f14c876b00aa2349a34d077ce6fb1588f5fac619615dc3fc9bed7830fd4c0",
+      "url": ""
+    },
+    {
+      "edition": "web-1123e5b3607f94a9 · 2026-12-29 · 08b6118e08b0407bcc0480521dbf4b075966c180ea41d6ee04c4f8f36f30a8fd",
+      "id": "source-e3609f00e2f7d22e6b73198e",
+      "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book IX, Proposition 20 · web-1123e5b3607f94a9 · 2026-12-29 · 08b6118e08b0407bcc0480521dbf4b075966c180ea41d6ee04c4f8f36f30a8fd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book IX, Proposition 20 · web-1123e5b3607f94a9 · 2026-12-29 · 08b6118e08b0407bcc0480521dbf4b075966c180ea41d6ee04c4f8f36f30a8fd",
+      "url": ""
+    },
+    {
+      "edition": "web-88d58f2385f47e4f · 2026-12-29 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+      "id": "source-503e523973cedaa71735b04c",
+      "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookI/bookI.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book I · web-88d58f2385f47e4f · 2026-12-29 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book I · web-88d58f2385f47e4f · 2026-12-29 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+      "url": ""
+    }
+  ],
+  "title": "Démonstration mathématique",
+  "type": "Article"
+}

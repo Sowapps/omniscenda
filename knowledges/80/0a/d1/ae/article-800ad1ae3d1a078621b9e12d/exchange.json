@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Raisonnement logique, en mathématiques, qui établit la vérité d'une proposition à partir d'axiomes, d'hypothèses et de propositions déjà démontrées.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/logique",
+  "alias": "demonstration-mathematique",
+  "filename": "article-800ad1ae3d1a078621b9e12d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8c47215a5c498ab121b0d2adfba6ad134f4042349605c6f590c15bd1165b17b8",
+    "layout.json": "bd5034114de7fe9e1b99a34e2d9a98018b0ba8589795995ca6e6635404a11dcb",
+    "links.json": "b21e23d4ad73bf14b8c16eb353816410abac3001c8ead08254c974606276a54b",
+    "record.json": "10d2b1b0965c30cd2680d4ead22615af0ed5a7cbdc0b3a9e27083a244785c2e4"
+  }
+}
