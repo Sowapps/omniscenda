@@ -29,7 +29,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "782c9361f857d582ab1e3f0cfe8691ed69ab83921544f8e5fb2ce7a8b0f7acc2": [
+      [
+        776,
+        782,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Télescope spatial Hubble",
     "proper": true,
