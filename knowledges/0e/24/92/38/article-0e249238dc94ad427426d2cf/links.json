@@ -61,7 +61,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "32ada2c5f374b54e3bad20d253ed99be275ee9a89991887b1b7c944d67316d01": [
+      [
+        293,
+        298,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
   "names": {
     "title": "Immunologie",
     "proper": false,
