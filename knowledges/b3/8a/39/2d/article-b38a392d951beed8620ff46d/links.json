@@ -44,7 +44,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "2a12dfdcf0bd8bd7bd34da1d892ae9243273996f1b5653ef241d6505153d24f3": [
+      [
+        768,
+        776,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "7c5534124974dfcff874ff8fd88eb45b83e0da5134865884f9af9ed30dfca787": [
+      [
+        960,
+        968,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Bio-informatique",
     "proper": false,
