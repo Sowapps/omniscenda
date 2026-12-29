@@ -22,7 +22,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "9634666493b5398c78321052f827a5225dd396c0ad29905fdc0ff42cc36687f9": [
+      [
+        584,
+        590,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "names": {
     "title": "Rectangle",
     "proper": false,
