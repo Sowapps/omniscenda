@@ -1,9 +1,66 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3b7fb9a4e26f90241cd15fabaf083b7c498aeac07332e277ce84a87935ed5b18": [
+      [
+        387,
+        392,
+        "article-0bde9d7969b462f71361a120"
+      ]
+    ],
+    "d5cea8c1cf4f83016fdf6591c6b4ecdf9fb2da44f10d33348c97dce8b5a90a4d": [
+      [
+        148,
+        162,
+        "article-11903bb7eda4e7cb290daaeb"
+      ]
+    ],
+    "a1c635420bdbadc726fdc99245cdb50edc76a99a1615b58576b8a69127ea30c3": [
+      [
+        283,
+        295,
+        "article-bae896e7907bdd13d4abd115"
+      ],
+      [
+        300,
+        306,
+        "article-961c4f47741de39d9d3e833f"
+      ],
+      [
+        388,
+        402,
+        "article-4090bf027ea06ad9ac8bac94"
+      ]
+    ],
+    "ae963d1d13c73c5ac77200367aaebeccaeb39df5c90a06c9a3c61774d73911e2": [
+      [
+        597,
+        620,
+        "article-17a9ee1040ad8df985dfb868"
+      ]
+    ]
+  },
+  "refused": {
+    "6f9311995487f9a98acc35076f402140d746f246754e2ab8a95abd5bc8dfff20": [
+      [
+        27,
+        44,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "c273008df253419fbd10b71349e130bd51583ec2a5e9033ad58d7218ac8fa082": [
+      [
+        1460,
+        1482,
+        "article-74aa59629fe445ec6391cff4"
+      ]
+    ]
+  },
   "names": {
     "title": "Polyculture",
+    "proper": false,
     "forms": [
+      "Polyculture",
+      "polycultures",
       "système de polyculture"
     ]
   }
