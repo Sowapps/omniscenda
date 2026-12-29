@@ -5,10 +5,30 @@
         229,
         252,
         "article-a5298034c6ead926b6e934a8"
+      ],
+      [
+        548,
+        555,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "a5bf079c15bac400dc60bc97155a1ecf2f50de9297c266af4582eaa77f1293be": [
+      [
+        302,
+        313,
+        "article-34677d8475bdbe3f339f351f"
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "ab89aa03b5a87f62991f60d685af7f510598f6ef3c06fc8ec1ac39e463e7a1bf": [
+      [
+        447,
+        455,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Récif corallien",
     "proper": false,
