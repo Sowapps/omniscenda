@@ -41,7 +41,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "55a8613cd4c639ca1fd600ecd792972746951c9bea0ca395ecdc4ab041cd3f91": [
+      [
+        84,
+        90,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Blé tendre",
     "proper": false,
