@@ -1,10 +1,22 @@
 {
-  "texts": {},
+  "texts": {
+    "a6afbbac5941fd3788775dde940c8441f290594ab151dd541a7b70d7c04dfb09": [
+      [
+        91,
+        96,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Plaque tectonique",
+    "proper": false,
     "forms": [
-      "plaque lithosphérique"
+      "Plaque tectonique",
+      "plaques tectoniques",
+      "plaque lithosphérique",
+      "plaques lithosphériques"
     ]
   }
 }
