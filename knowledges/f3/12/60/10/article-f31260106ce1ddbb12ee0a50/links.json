@@ -43,7 +43,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "3721e09f0745962eed6e7f1da201969de4f3efeb5f6074587fddc53a4bc361d3": [
+      [
+        1094,
+        1101,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Wasabi",
     "proper": false,
