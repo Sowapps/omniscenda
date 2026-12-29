@@ -37,7 +37,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "3e8dd3d2f38e5c6d7f855a6632cdc17a57244c09ec4c458d4a225eaab295f99c": [
+      [
+        2333,
+        2341,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Société européenne de cardiologie (ESC)",
     "proper": true,
