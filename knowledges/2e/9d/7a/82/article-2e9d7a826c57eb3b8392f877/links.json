@@ -75,7 +75,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "90b30184368a4f208643427d76fa404ae93ecdffd6f6532af76cf8dd87b0f711": [
+      [
+        770,
+        778,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "da8c19d4e22281373f2d29bc4803e6fdc69b141471a3c97b63f4a28a89cd3a7b": [
+      [
+        1274,
+        1282,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Server-Sent Events",
     "proper": true,
