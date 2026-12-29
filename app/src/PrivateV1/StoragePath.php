@@ -74,9 +74,20 @@ final class StoragePath
     public static function working(): ?string
     {
         $var = dirname(__DIR__, 2) . '/var';
+        clearstatcache(true);
+        $folder = @lstat($var);
+        if ($folder === false) {
+            return null;
+        }
+        $own = ($folder['mode'] & 0170000) === 0040000 && $folder['uid'] === posix_geteuid();
         $info = @lstat($var . '/site.json');
         if ($info === false) {
-            return null;
+            // Behind a folder that this account cannot open, nobody knows whether the file is there.
+            return is_executable($var) ? null : '';
+        }
+        // Whoever writes in the folder chooses the file, so the folder is as private as the file.
+        if (!$own || ($folder['mode'] & 0022) !== 0 || is_link($var . '/knowledge')) {
+            return '';
         }
         $setting = $info['uid'] === posix_geteuid() && ($info['mode'] & 0170077) === 0100000 && $info['nlink'] === 1 ? json_decode((string)@file_get_contents($var . '/site.json'), true, 4) : null;
         $name = is_array($setting) ? $setting['instance'] ?? null : null;

@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 
@@ -213,6 +214,17 @@ class StorageIsolation(unittest.TestCase):
                             (json.dumps(dict(instance="cache/pages")), 0o600), (json.dumps(dict(instance="forge-os/absent")), 0o600)):
             write(value, mode)
             self.assertEqual(served()[1], "503", value)
+        # A folder that others write in, or that nobody can look into, closes the site too.
+        write(json.dumps(dict(instance="forge-os/instance")))
+        var = self.app / "var"
+        for mode in (0o777, 0o600):
+            var.chmod(mode)
+            self.assertEqual(served()[1], "503", oct(mode))
+        var.chmod(0o700)
+        (var / "knowledge").symlink_to(self.root)
+        self.assertEqual(served()[1], "503")
+        (var / "knowledge").unlink()
+        self.assertEqual(served(), (str(inside), "200"))
         setting.unlink()
         self.assertEqual(served(), (str(other), "200"))
 
@@ -232,12 +244,36 @@ class StorageIsolation(unittest.TestCase):
         setting = self.app / "var/site.json"
         self.assertEqual((json.loads(setting.read_text()), setting.stat().st_mode & 0o777), (dict(instance="forge-os/instance"), 0o600))
         self.assertEqual(self.php("web/index.php", home=self.root / "nowhere").stdout.splitlines()[0], "200")
+        setting.write_text("{")
+        with self.assertRaisesRegex(SystemExit, "is closed"):
+            tool["served"]()
         self.assertIn("instance of its host", tool["served"]("off"))
         self.assertFalse(setting.exists())
         # A right that ended, or an account far in the list, is not mistaken.
         pages = {None: dict(items=[1, 2], next="7"), "7": dict(items=[3], next=None)}
         tool["every"].__globals__["call"] = lambda op, limit, cursor=None: pages[cursor]
         self.assertEqual(list(tool["every"]("O02")), [1, 2, 3])
+        # An invitation gives lasting rights before its key, keeps the page of another person and gives the same page again.
+        share, calls, soon = self.root / "share", [], int(time.time()) + 60
+        share.mkdir()
+        people = [dict(id="actor-1", identityRef="known", revision=3)]
+        grants = [dict(status="active", expires=soon, actions=tool["ASKER"])]
+
+        def call(op, **data):
+            calls.append(op)
+            return dict(items=people if op == "O02" else grants, next=None) if op in ("O02", "O06") else dict(id="actor-1")
+        tool["invite"].__globals__.update(call=call, ROOT=self.root, served=lambda wanted=None: "")
+        first = tool["invite"]("known", "https://wiki.example.test")
+        self.assertEqual(calls, ["O02", "O06", "O07", "O03"])
+        calls.clear()
+        self.assertEqual((tool["invite"]("known", "https://wiki.example.test"), calls), (first, []))
+        grants[0]["expires"] = soon + 90 * 86400
+        self.assertNotEqual(tool["invite"]("other", "https://wiki.example.test:8443"), first)
+        self.assertEqual(calls, ["O02", "O03", "O07"])
+        self.assertEqual(len(list(share.glob("*.html"))), 2)
+        for wrong in ("https://wiki.example.test?mode=1", "https://wiki.example.test/x", "http://wiki.example.test"):
+            with self.assertRaises(SystemExit):
+                tool["invite"]("known", wrong)
 
     def test_normal_api_and_worker_leave_absent_or_empty_instance_alone(self):
         status, _ = self.request("O23", self.home, {})

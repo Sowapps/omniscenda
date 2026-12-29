@@ -43,7 +43,7 @@ With restricted reading enabled, the visitor adapter requires a live personal se
 
 The site of the forge serves the working folder of the project. `python3 -IB scripts/dev/knowledges.py site on` writes the private file `app/var/site.json`, which names the instance of OS inside `app/var`. [The web entry](../../../app/web/index.php) then reads that instance and the knowledges of the copy, instead of those that the host set. `site off` goes back to them, and `invite` turns it on by itself. No record moves, and the former instance stays as it was.
 
-[StoragePath::working](../../../app/src/PrivateV1/StoragePath.php) accepts a private file and a private folder of the account that runs the site, and nothing else. A setting that names nothing usable closes the site: it never shows other accounts. Without the file nothing changes, and an instance inside the code stays refused. A release image holds neither the file nor `var`. [Test](../../../app/tests/storage-isolation.py).
+[StoragePath::working](../../../app/src/PrivateV1/StoragePath.php) accepts a private file and a private folder of the account that runs the site, and nothing else. A setting that names nothing usable, or a folder that another account can change or that cannot be opened, closes the site: it never shows other accounts, and the command says so. An invitation gives rights for a year, before the key of a known person. The policies that the host sets, such as closed submissions, still apply. Without the file nothing changes, and an instance inside the code stays refused. A release image holds neither the file nor `var`. [Test](../../../app/tests/storage-isolation.py).
 
 ## Historical source · e914c31
 
