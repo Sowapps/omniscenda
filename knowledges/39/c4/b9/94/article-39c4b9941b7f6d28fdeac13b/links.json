@@ -48,9 +48,31 @@
         446,
         "article-4a941c9b2a13b70fcfba5089"
       ]
+    ],
+    "84f54ae85c209d3002b19abd05262c7b433c7ee2d05f395afad5a4606791ca44": [
+      [
+        183,
+        190,
+        "article-5da765ee39ffac074e923321"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "84f54ae85c209d3002b19abd05262c7b433c7ee2d05f395afad5a4606791ca44": [
+      [
+        269,
+        277,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "2ad7082c30dfa67f281fe2a1f45561a6cabae1ac367db11c9dbe9fa47006b3e1": [
+      [
+        471,
+        478,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "names": {
     "title": "Intestin grêle",
     "proper": false,
