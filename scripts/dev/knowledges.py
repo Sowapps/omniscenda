@@ -3,7 +3,7 @@
 python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
 python3 -IB scripts/dev/knowledges.py pace [work | rest]
 python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] | answer REQUEST | allow REQUEST [NUMBER ...]
-python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
+python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE | site [on | off]
 `ask` adds titles to the queue of OS and starts it when it rests. `complete` asks for more text in published ones. `choose` tells OS which
 subject a title means: `status` shows the request and its numbered meanings. `start` changes nothing when OS already runs.
 `stop` cuts the writings where they stand. They go on at the next start.
@@ -13,6 +13,7 @@ time of the conversation file of the holder. `work` declares an activity, for 90
 `allow` starts the writings chosen among those that `answer` proposes, or none.
 `invite` opens an account that asks questions and launches writings. It leaves a page in share/, behind the sign-in of the forge, with a link that
 works once for ten minutes. It prints the address of that page and never the link. Run it again for a new link while no key was made.
+`site on` makes the site of this copy serve the accounts and the questions of OS, through a private file of app/var. `off` goes back to what the host set.
 """
 import argparse
 import fcntl
@@ -142,6 +143,31 @@ def status():
     return "\n".join(lines)
 
 
+def served(wanted=None):
+    """Whether the site of this copy serves the instance of OS. `on` writes the private setting that says it, `off` removes it. No record is touched."""
+    path = APP / "var/site.json"
+    if wanted == "on":
+        prepared()
+        pending = path.with_suffix(f".{os.getpid()}")
+        # The site refuses a setting that another account could change, so the file is private from its first byte.
+        with open(os.open(pending, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "w") as out:
+            json.dump(dict(instance=str(HOME.relative_to(APP / "var"))), out)
+        os.replace(pending, path)
+    elif wanted == "off":
+        path.unlink(missing_ok=True)
+    return "the site of this copy serves the accounts and the questions of OS" if path.is_file() else "the site of this copy serves the instance of its host"
+
+
+def every(op, **data):
+    """The rows of a list, whatever its length."""
+    page = call(op, limit=100, **data)
+    while True:
+        yield from page["items"]
+        if not page.get("next"):
+            return
+        page = call(op, limit=100, cursor=page["next"], **data)
+
+
 ASKER = ["A19", "A20", "A21", "A22", "K01", "K02", "K03", "K04", "K05"]
 
 
@@ -150,12 +176,12 @@ def invite(name, site):
     import hashlib
     if not site or not site.startswith("https://") or "/" in site.removeprefix("https://"):
         sys.exit("Give --site https://NAME, without a path")
-    prepared()
+    served("on")
     key = secrets.token_hex(32)
     digest = hashlib.sha256(key.encode()).hexdigest()
-    known = next((row for row in call("O02", limit=100)["items"] if row["identityRef"] == name), None)
+    known = next((row for row in every("O02") if row["identityRef"] == name), None)
     account = call("O03", kind="human", identityRef=name, fingerprint=digest, temporary=True, **(dict(recoverActor=known["id"], revision=known["revision"]) if known else {}))
-    if not known:
+    if not known or not set(ASKER) <= {action for grant in every("O06", principal=known["id"]) if grant["status"] == "active" for action in grant["actions"]}:
         call("O07", principal=account["id"], actions=ASKER, ceiling=0, expires=int(time.time()) + 365 * 86400)
     folder = ROOT / "share"
     for old in folder.glob("connexion-*.html"):
@@ -183,14 +209,16 @@ def told(row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow", "invite", "pace"))
+    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow", "invite", "pace", "site"))
     parser.add_argument("titles", nargs="*")
     parser.add_argument("--meaning", help="Which subject one asked title means, when another one bears it")
     parser.add_argument("--site", help="The site where an invited person signs in")
     args = parser.parse_args()
     if args.action == "pace" and (len(args.titles) > 1 or set(args.titles) - {"work", "rest"}):
         parser.error("pace takes work, rest or nothing")
-    if args.action != "pace" and bool(args.titles) != (args.action in ("ask", "complete", "choose", "question", "answer", "allow", "invite")) or args.action == "choose" and len(args.titles) != 2 or args.action == "invite" and len(args.titles) != 1:
+    if args.action == "site" and (len(args.titles) > 1 or set(args.titles) - {"on", "off"}):
+        parser.error("site takes on, off or nothing")
+    if args.action not in ("pace", "site") and bool(args.titles) != (args.action in ("ask", "complete", "choose", "question", "answer", "allow", "invite")) or args.action == "choose" and len(args.titles) != 2 or args.action == "invite" and len(args.titles) != 1:
         parser.error("ask and complete need titles, question needs words, choose needs a request and an answer, answer and allow need a request, the others take nothing")
     if args.meaning and (args.action != "ask" or len(args.titles) != 1):
         parser.error("--meaning goes with one asked title")
@@ -232,6 +260,8 @@ def main():
         print("https://share.forge.sowapps.com/omniscenda/" + invite(args.titles[0], args.site))
     elif args.action == "pace":
         print(pace(*args.titles))
+    elif args.action == "site":
+        print(served(*args.titles))
     elif args.action == "resume":
         # After a cut of the host or of the supervisor. An OS that was stopped on purpose, or never used, rests.
         if HOME.exists() and not RESTS.exists() and not runs():
