@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "ae8fe2974834195a7e5ed6e96e3534e68b745ce944469f3104d985a2251adfcf": [
+      [
+        203,
+        209,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "RFC 5322 — Format des messages de courrier électronique sur Internet",
     "proper": true,
