@@ -1,9 +1,78 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "fd81963db6fe93fa0ecd596c701ae137438348722accc08fe17629d6f7236362": [
+      [
+        172,
+        177,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ],
+      [
+        236,
+        247,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ],
+    "f0949509b838125baede55765d44fb095d7e6b76e5152c319a47f720fba7ee28": [
+      [
+        1031,
+        1041,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        1048,
+        1053,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ],
+    "b1b756d95d6f47b64248b41119ac6ac47ae6af93bca89ee6dd1d666967c94414": [
+      [
+        759,
+        766,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        836,
+        842,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
+  "refused": {
+    "75e8b3f13f1ae49913142afea26554f03b1d8ec7d703c6d747871dce25183172": [
+      [
+        931,
+        940,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "f0949509b838125baede55765d44fb095d7e6b76e5152c319a47f720fba7ee28": [
+      [
+        115,
+        124,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "b1b756d95d6f47b64248b41119ac6ac47ae6af93bca89ee6dd1d666967c94414": [
+      [
+        305,
+        311,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "1d64dd199dbdf242c3d80d9bdbdf56f456f2b768b2ac289aebd060a9adf55e90": [
+      [
+        576,
+        582,
+        "article-ebfdebad4e671fce8a57afa3"
+      ]
+    ]
+  },
   "names": {
     "title": "Filtration de l’eau",
+    "proper": false,
     "forms": [
+      "Filtration de l’eau",
+      "filtration d'eau",
       "filtration d’eau",
       "filtrage de l’eau"
     ]
