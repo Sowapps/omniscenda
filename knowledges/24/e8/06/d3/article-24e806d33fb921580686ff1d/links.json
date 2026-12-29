@@ -22,7 +22,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "d197ec17313e45914f53b8e0a41ce567bf2e74e56e441544c212a5f6c405d023": [
+      [
+        542,
+        548,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Matière noire",
     "proper": false,
