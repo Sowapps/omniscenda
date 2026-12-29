@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "La géothermie est une filière énergétique qui exploite la chaleur du sous-sol terrestre pour produire du chauffage, du froid ou de l'électricité.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/energie",
+  "alias": "geothermie",
+  "filename": "article-4f18d6d266653f0125ef47ea.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ebbf3e8fa367f15ee01f4f5b5cc18d26e9df4779481bba6fa43cbb14223e2b53",
+    "layout.json": "1c4a35d6b0ee6a96657c68566ae62262a6e80345e9bce56afad6c21738e9016f",
+    "links.json": "9b1d0d69d810ad811808914f2a6e05c084c2fce28306a8ad1db72fb26f007d4e",
+    "record.json": "6dd24b822be3bf8b9559c2ee72f8867259f6c70abaef3133d6d9ac94c44c914c"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4f18d6d266653f0125ef47ea",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La géothermie est la filière énergétique qui exploite la chaleur du sous-sol terrestre. Selon la température de la ressource, elle sert à chauffer ou à rafraîchir des bâtiments, à alimenter des réseaux de chaleur, des serres ou des piscines, ou à produire de l'électricité. Elle va ainsi de la pompe à chaleur d'une maison individuelle à la centrale électrique installée en région volcanique. En France, le ministère chargé de l'écologie la classe parmi les énergies renouvelables à faible émission de gaz à effet de serre. Elle ne dépend pas de la météo. Une chaleur modérée est accessible presque partout à faible profondeur. Les réseaux de chaleur alimentés par des aquifères profonds, des roches imprégnées d'eau, exigent en revanche une géologie favorable et un investissement élevé. Certains projets profonds, où l'on injecte de l'eau sous forte pression, soulèvent aussi la question des séismes provoqués par l'activité humaine.",
+  "leadRefs": [
+    "source-a6b8da2166b5687e5dae93ea",
+    "source-9ce1d16d275e6a6128a1461d",
+    "source-703788023f2ff6d4a008a4b8",
+    "source-42295202dd34aaa9366f76b6"
+  ],
+  "policy": {
+    "attribution": "Géothermie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "La chaleur du sous-sol",
+      "refs": [
+        "source-703788023f2ff6d4a008a4b8",
+        "source-a6b8da2166b5687e5dae93ea",
+        "source-9ce1d16d275e6a6128a1461d"
+      ],
+      "text": "L'Union of Concerned Scientists, une association américaine, explique que de la chaleur est produite en permanence sous la croûte terrestre, surtout par la désintégration d'éléments naturellement radioactifs comme l'uranium et le potassium. Une chaleur modérée est accessible presque partout à faible profondeur.\n\nLes ressources plus chaudes sont réparties de façon inégale. Dans les régions volcaniques, le flux de chaleur est plus élevé qu'ailleurs. La température de la ressource y est en général comprise entre 180 °C et 350 °C, et des fractures naturelles aident souvent les fluides chauffés en profondeur à circuler, parfois jusqu'à proximité de la surface. Le réservoir contient alors surtout de l'eau, sous forme de liquide, de vapeur ou d'un mélange des deux.\n\nDans les bassins sédimentaires, la chaleur est portée par des aquifères profonds, c'est-à-dire des roches poreuses et perméables, comme certains grès ou sables, imprégnées d'eau. Les Bassins parisien et aquitain en France, ou le Bassin pannonien en Hongrie, en offrent des exemples.\n\nLa chaleur ne suffit donc pas : il faut aussi un fluide capable de la transporter. Selon l'Union of Concerned Scientists, les conditions qui font remonter naturellement l'eau chaude vers la surface sont réunies sur moins de 10 % des terres émergées."
+    },
+    {
+      "heading": "Des ressources tièdes aux ressources très chaudes",
+      "refs": [
+        "source-a6b8da2166b5687e5dae93ea",
+        "source-9ce1d16d275e6a6128a1461d"
+      ],
+      "text": "On classe souvent les ressources d'après leur température, mais les limites varient selon les documents. En France, un décret de 1978 cité par le ministère chargé de l'écologie séparait seulement deux catégories de gîtes : la haute température, au-dessus de 150 °C, et la basse température, jusqu'à cette valeur incluse. L'usage courant est plus détaillé.\n\nLa très basse énergie correspond aux ressources les plus tièdes. On y recourt habituellement à une pompe à chaleur, un appareil qui prélève de la chaleur et la restitue à une température plus élevée. Le ministère fait commencer les usages thermiques à des ressources de 10 à 15 °C.\n\nLa basse énergie exploite généralement des eaux de 30 °C à 90 °C, selon le site pédagogique Connaissance des énergies, qui les situe entre quelques centaines de mètres et environ 2 000 m de profondeur. Le ministère retient une plage voisine, de 400 m à 2 500 m, pour les aquifères dont la chaleur est directement valorisée.\n\nPour produire de l'électricité, il faut des températures plus fortes. En France métropolitaine, on recherche des réservoirs de 120 °C à 200 °C. Ces valeurs recoupent la limite de 150 °C : une ressource classée à basse température par le décret peut donc intéresser un projet électrique."
+    },
+    {
+      "heading": "Chauffer et rafraîchir",
+      "refs": [
+        "source-703788023f2ff6d4a008a4b8",
+        "source-a6b8da2166b5687e5dae93ea",
+        "source-9ce1d16d275e6a6128a1461d"
+      ],
+      "text": "À faible profondeur, la température du sol est stable. Des pompes à chaleur géothermiques en tirent parti pour chauffer des bâtiments et pour les rafraîchir.\n\nÀ plus grande échelle, l'eau chaude d'un aquifère profond peut alimenter un réseau de chaleur, c'est-à-dire un ensemble de conduites qui dessert plusieurs bâtiments. L'installation comprend le plus souvent deux puits, appelés doublet géothermique. Le premier fait monter l'eau. Un échangeur transmet ensuite sa chaleur au circuit de distribution, sans que l'eau géothermale parte vers les bâtiments. Le second puits renvoie l'eau refroidie dans l'aquifère d'origine, ce qui maintient la pression du réservoir et évite une pollution en surface.\n\nLes deux puits doivent être assez éloignés pour que l'eau réinjectée ne refroidisse pas trop tôt la zone de production. Connaissance des énergies indique un écart de 1 000 à 2 000 mètres, choisi pour que ce refroidissement ne soit pas perceptible avant l'amortissement de l'installation, en 20 à 30 ans. D'autres énergies, comme le gaz, peuvent prendre le relais les jours les plus froids ou pendant l'entretien.\n\nLa chaleur est aussi utilisée directement dans des serres, des piscines, des établissements thermaux, des élevages aquacoles ou des opérations de séchage."
+    },
+    {
+      "heading": "Produire de l'électricité",
+      "refs": [
+        "source-703788023f2ff6d4a008a4b8",
+        "source-a6b8da2166b5687e5dae93ea",
+        "source-42295202dd34aaa9366f76b6"
+      ],
+      "text": "Une centrale géothermique fait tourner une turbine à l'aide de fluides chauds venus du sous-sol. L'Union of Concerned Scientists distingue trois conceptions de base. Dans une centrale à vapeur sèche, la vapeur sortie du puits passe directement dans la turbine. Dans une centrale à détente, de l'eau très chaude est dépressurisée, ce qui en transforme une partie en vapeur. Dans une centrale à cycle binaire, l'eau géothermale chauffe, à travers un échangeur, un second fluide qui bout à plus basse température que l'eau, par exemple l'isobutane. C'est la vapeur de ce second fluide qui actionne la turbine.\n\nLe choix dépend de la ressource. Le cycle binaire convient aux eaux qui ne sont pas assez chaudes pour la détente.\n\nDes systèmes dits stimulés, ou EGS d'après leur nom anglais, visent les roches chaudes où l'eau circule mal. On y injecte de l'eau sous forte pression pour ouvrir des passages, puis on la fait circuler dans la roche afin qu'elle s'y réchauffe. En Alsace, le projet de Soultz-sous-Forêts utilise cette technologie, avec de l'eau portée à près de 200 °C selon le ministère chargé de l'écologie.\n\nLe ministère souligne que la filière peut fournir de l'électricité en continu, sans l'intermittence de sources soumises à la météo."
+    },
+    {
+      "heading": "Des bains antiques aux réseaux urbains",
+      "refs": [
+        "source-9ce1d16d275e6a6128a1461d",
+        "source-703788023f2ff6d4a008a4b8",
+        "source-14a98a08b27ca675c103fcde"
+      ],
+      "text": "L'usage de la chaleur souterraine pour les bains et le chauffage remonte à des milliers d'années. Les Étrusques, les Romains, les Chinois et les Ottomans ont notamment pratiqué les bains thermaux. Des sites archéologiques montrent que les Romains conduisaient aussi l'eau chaude vers des bâtiments à planchers chauffants.\n\nLa production d'électricité est bien plus récente. D'après l'encyclopédie en ligne Wikipédia, le premier générateur électrique géothermique est testé le 4 juillet 1904 à Larderello, en Italie, par le prince Piero Ginori Conti ; il alimente quatre ampoules. La même source y situe, en 1911, la première centrale géothermique commerciale du monde.\n\nAux États-Unis, le champ des Geysers, en Californie, illustre un développement plus tardif. Un premier puits destiné à produire de l'électricité y a été foré en 1924, mais l'essor du site date des années 1970 et 1980. En 1990, 26 centrales y avaient été construites, pour une capacité de plus de 2 000 MW.\n\nEn France, la basse énergie commence à alimenter des réseaux urbains dans les années 1960. Elle se développe vite à partir du milieu des années 1970, sous l'effet des chocs pétroliers et de politiques incitatives. Plus d'une centaine de sites sont équipés jusqu'en 1985, en majorité dans le Bassin parisien. La chute des cours du pétrole interrompt cet élan. Connaissance des énergies décrit ensuite une quinzaine d'années de stagnation, puis un regain d'intérêt lié aux politiques climatiques et à la remontée des prix des énergies fossiles."
+    },
+    {
+      "heading": "Quelques ordres de grandeur",
+      "refs": [
+        "source-14a98a08b27ca675c103fcde",
+        "source-703788023f2ff6d4a008a4b8",
+        "source-9ce1d16d275e6a6128a1461d",
+        "source-a6b8da2166b5687e5dae93ea"
+      ],
+      "text": "À l'échelle mondiale, 14 438 mégawatts (MW) de puissance électrique géothermique étaient en service fin 2020, pour une production de 94 949 gigawattheures (GWh) d'électricité. Ces chiffres sont ceux de l'Agence internationale pour les énergies renouvelables, cités par Wikipédia. Le mégawatt mesure une puissance, le gigawattheure une quantité d'énergie produite. La chaleur fournie directement aux bâtiments ou aux serres n'est pas comprise. Les décomptes varient : la même page indique, sans citer l'agence, 15,4 gigawatts, soit davantage, pour 2019. Il faut donc y voir une échelle, et non un état actuel.\n\nLes autres données décrivent deux pays et ne se comparent pas directement, car l'une mesure une puissance électrique et l'autre une production de chaleur.\n\nPour les États-Unis, l'Union of Concerned Scientists indique plus de 3 300 mégawatts de puissance électrique installée dans huit États, dont 80 % en Californie. Sa page ne porte pas de date apparente, mais elle évoque des faits de 2013 : ce chiffre ne doit être ni lu comme un état actuel, ni rapporté au total mondial de 2020.\n\nEn France, l'Île-de-France et l'Aquitaine produisent ensemble plus de 130 ktep par an au moyen de réseaux de chaleur géothermiques, d'après Connaissance des énergies, qui ne précise pas l'année. Une ktep équivaut à l'énergie de mille tonnes de pétrole. L'électricité géothermique reste au contraire marginale en métropole, selon le ministère chargé de l'écologie, qui signale des projets dans l'Hexagone et outre-mer.\n\nCes chiffres ne permettent pas d'établir la part de la géothermie dans l'énergie mondiale."
+    },
+    {
+      "heading": "Une ressource à ménager",
+      "refs": [
+        "source-703788023f2ff6d4a008a4b8",
+        "source-9ce1d16d275e6a6128a1461d"
+      ],
+      "text": "La géothermie est dite renouvelable, mais un gisement peut faiblir si son exploitation est trop intense. Aux Geysers, la ressource en vapeur décline depuis 1988. L'Union of Concerned Scientists l'attribue au développement rapide du site dans les années 1980 et à la technique employée : le refroidissement par évaporation y laisse partir dans l'air 60 à 80 % de la vapeur, qui n'est donc pas réinjectée. Les roches restent pourtant chaudes. Depuis 2003, des eaux usées traitées venues de communes voisines sont injectées dans le sous-sol pour fournir davantage de vapeur.\n\nL'économie des projets impose une autre limite. Un captage de basse énergie demande un investissement élevé, de l'ordre de 10 millions d'euros selon Connaissance des énergies, qui estime qu'il faut y raccorder au moins l'équivalent de 5 000 logements. Ces montants, donnés sans année, indiquent une échelle plutôt qu'un prix actuel. Les utilisateurs doivent en outre se trouver près de la ressource, car transporter la chaleur sur de longues distances coûte trop cher."
+    },
+    {
+      "heading": "Rejets et risque sismique",
+      "refs": [
+        "source-703788023f2ff6d4a008a4b8",
+        "source-42295202dd34aaa9366f76b6",
+        "source-476eb5605869bf1ce894058e"
+      ],
+      "text": "Les effets sur l'environnement dépendent du procédé. Dans les systèmes ouverts comme celui des Geysers, la vapeur libère du sulfure d'hydrogène, un gaz toxique à l'odeur d'œuf pourri, ainsi que des traces d'arsenic et de minéraux. En circuit fermé, comme dans le cycle binaire, l'Union of Concerned Scientists considère que l'exploitation ne rejette pas ces polluants, puisque le fluide retourne sous terre. Ce constat ne porte pas sur la construction des centrales ni sur les forages.\n\nL'injection d'eau sous forte pression pose aussi la question des séismes. Le 15 novembre 2017, un tremblement de terre de magnitude 5,5 a frappé Pohang, en Corée du Sud, près d'un site de géothermie stimulée. Une étude publiée en 2018 dans la revue Science a situé son foyer à 4,5 kilomètres de profondeur, à environ un kilomètre du site. Selon le centre de recherche allemand GFZ, dont des chercheurs l'ont cosignée, elle concluait à un lien possible avec les injections, sans le tenir pour démontré. Un séisme de magnitude 5,4 s'était en effet produit un an plus tôt à 38 kilomètres du forage, sur une autre faille.\n\nPlusieurs injections avaient eu lieu sur place. Celle d'août 2017 relevait du projet européen DESTRESS. Selon son responsable au GFZ, elle n'a pas provoqué de secousse supérieure à la magnitude 2,0, valeur nettement dépassée lors d'injections classiques menées hors du projet. La dernière de l'exploitant commercial s'est achevée le 18 septembre 2017, deux mois avant le séisme.\n\nLes scientifiques de DESTRESS distinguent deux cas. Un séisme « déclenché » survient quand une petite intervention fait rompre une faille déjà sous tension. Un séisme « induit », dans leur sens strict, tire toute son énergie de l'intervention, ce qu'ils excluaient pour Pohang.\n\nDes travaux postérieurs vont plus loin que l'étude de 2018. Un article paru en 2021 dans Nature Communications juge que le séisme a probablement été déclenché par les opérations de stimulation du site, c'est-à-dire par les injections. Ses auteurs indiquent que leurs résultats concordent avec la conclusion d'un comité désigné par le sigle ORAC, pour lequel la stimulation a bien déclenché le séisme. Le cas de Pohang ne permet pas pour autant d'estimer la fréquence de tels séismes, ni d'attribuer ce risque à toutes les formes de géothermie."
+    }
+  ],
+  "slug": "article-4f18d6d266653f0125ef47ea",
+  "sources": [
+    {
+      "edition": "web-b270289fbd57da5b · 2026-12-29 · 1dc236c6fe8d1fced7d9959300c6570b3f7ed1f837f1330744aa5b93ec4724a3",
+      "id": "source-a6b8da2166b5687e5dae93ea",
+      "locator": "https://www.ecologie.gouv.fr/politiques-publiques/geothermie",
+      "policy": {
+        "attribution": "Géothermie | Ministères Transition écologique, Aménagement du Territoire, Transports, Ville et Logement · web-b270289fbd57da5b · 2026-12-29 · 1dc236c6fe8d1fced7d9959300c6570b3f7ed1f837f1330744aa5b93ec4724a3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Géothermie | Ministères Transition écologique, Aménagement du Territoire, Transports, Ville et Logement · web-b270289fbd57da5b · 2026-12-29 · 1dc236c6fe8d1fced7d9959300c6570b3f7ed1f837f1330744aa5b93ec4724a3",
+      "url": ""
+    },
+    {
+      "edition": "web-f26394b787a1693b · 2026-12-29 · 9dc8e4a229b63913c85f9560083f27eb161a4484259216abaf0fa2e0830acf80",
+      "id": "source-9ce1d16d275e6a6128a1461d",
+      "locator": "https://www.connaissancedesenergies.org/fiche-pedagogique/geothermie-basse-temperature",
+      "policy": {
+        "attribution": "Géothermie basse température : fonctionnement des réseaux de chaleur · web-f26394b787a1693b · 2026-12-29 · 9dc8e4a229b63913c85f9560083f27eb161a4484259216abaf0fa2e0830acf80",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Géothermie basse température : fonctionnement des réseaux de chaleur · web-f26394b787a1693b · 2026-12-29 · 9dc8e4a229b63913c85f9560083f27eb161a4484259216abaf0fa2e0830acf80",
+      "url": ""
+    },
+    {
+      "edition": "web-ac00173a33512324 · 2026-12-29 · 0e14dad4bd0f1e4095bfddb17577377ba0ab830e84b6706ea98717c15f828c9f",
+      "id": "source-703788023f2ff6d4a008a4b8",
+      "locator": "https://www.ucs.org/resources/how-geothermal-energy-works",
+      "policy": {
+        "attribution": "How Geothermal Energy Works | Union of Concerned Scientists · web-ac00173a33512324 · 2026-12-29 · 0e14dad4bd0f1e4095bfddb17577377ba0ab830e84b6706ea98717c15f828c9f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How Geothermal Energy Works | Union of Concerned Scientists · web-ac00173a33512324 · 2026-12-29 · 0e14dad4bd0f1e4095bfddb17577377ba0ab830e84b6706ea98717c15f828c9f",
+      "url": ""
+    },
+    {
+      "edition": "web-c5433f3874904b65 · 2026-12-29 · 367c32d1a6ae9d2079046aca7a89cd3bc59a550f9add3eb70bc6e75298ad72bf",
+      "id": "source-42295202dd34aaa9366f76b6",
+      "locator": "https://www.gfz.de/en/press/news/details/earthquake-close-to-a-geothermal-site-in-south-korea",
+      "policy": {
+        "attribution": "Earthquake close to a geothermal site in South Korea: GFZ · web-c5433f3874904b65 · 2026-12-29 · 367c32d1a6ae9d2079046aca7a89cd3bc59a550f9add3eb70bc6e75298ad72bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Earthquake close to a geothermal site in South Korea: GFZ · web-c5433f3874904b65 · 2026-12-29 · 367c32d1a6ae9d2079046aca7a89cd3bc59a550f9add3eb70bc6e75298ad72bf",
+      "url": ""
+    },
+    {
+      "edition": "web-1fdbc3bd81513433 · 2026-12-29 · 7acae4c409dcab6e6a391f15ce31f8f7adf05a04bd7707d1b15ad18bad0a1ee7",
+      "id": "source-14a98a08b27ca675c103fcde",
+      "locator": "https://en.wikipedia.org/wiki/Geothermal_power",
+      "policy": {
+        "attribution": "Geothermal power - Wikipedia · web-1fdbc3bd81513433 · 2026-12-29 · 7acae4c409dcab6e6a391f15ce31f8f7adf05a04bd7707d1b15ad18bad0a1ee7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geothermal power - Wikipedia · web-1fdbc3bd81513433 · 2026-12-29 · 7acae4c409dcab6e6a391f15ce31f8f7adf05a04bd7707d1b15ad18bad0a1ee7",
+      "url": ""
+    },
+    {
+      "edition": "PMC8568929 · 2026-12-29 · ebc5096a53cd3374a4070641e61b46162027dab3ff3e3826ef74e96748145840",
+      "id": "source-476eb5605869bf1ce894058e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8568929.1/PMC8568929.1.xml",
+      "policy": {
+        "attribution": "Magnitude and nucleation time of the 2017 Pohang Earthquake point to its predictable artificial triggering · PMC8568929 · 2026-12-29 · ebc5096a53cd3374a4070641e61b46162027dab3ff3e3826ef74e96748145840",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Magnitude and nucleation time of the 2017 Pohang Earthquake point to its predictable artificial triggering · PMC8568929 · 2026-12-29 · ebc5096a53cd3374a4070641e61b46162027dab3ff3e3826ef74e96748145840",
+      "url": ""
+    }
+  ],
+  "title": "Géothermie",
+  "type": "Article"
+}
