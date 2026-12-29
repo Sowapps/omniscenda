@@ -49,7 +49,7 @@ def kept(home):
     try:
         value = json.loads((Path(home) / "pace.json").read_bytes())["quotaKept"]
         return value if type(value) in (int, float) and 0 <= value <= MOST else KEPT
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
         return KEPT
 
 
@@ -66,6 +66,6 @@ def refusal(running, windows=None, kept=KEPT):
     if disk is not None and disk > WAITS:
         return f"disk busy {disk:.0f} % of the time"
     used = max((row.get("exact", row["used"]) for row in (windows or {}).values()), default=0)
-    if 100 - used < kept:
+    if round(100 - used, 6) < kept:
         return f"quota used at {used} %"
     return None

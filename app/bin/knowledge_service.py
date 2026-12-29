@@ -171,12 +171,20 @@ class Service:
 
     # The writing, with the login of the model
 
-    @staticmethod
-    def check():
+    def check(self):
+        """The client of the model, looked at by a command of its own. A writing that ends meanwhile closes what it left behind, and never this look."""
         for name, value in DEFAULTS.items():
             os.environ.setdefault(name, value)
-        from model_adapter import check
-        return check()
+        with tempfile.TemporaryFile("w+") as log:
+            child = self.launch([sys.executable, "-IB", str(BIN / "model_adapter.py")], cwd=BIN.parent, stdout=log, stderr=sp.DEVNULL,
+                                env={k: v for k, v in os.environ.items() if k not in ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")})
+            self.follow(child)
+            log.seek(0)
+            try:
+                found = json.loads(([line for line in log.read().splitlines() if line.strip()] or [""])[-1])
+                return found if isinstance(found.get("available"), bool) else dict(available=False, blockers=["isolated_probe_failed"])
+            except (ValueError, AttributeError):
+                return dict(available=False, blockers=["isolated_probe_failed"])
 
     def refresh(self):
         """Ask the exchange for the last knowledges, so that a title published elsewhere is not written again. Never wait long."""
@@ -399,8 +407,9 @@ class Service:
             # Another title depends on what is left of the quota now, not at the last look. The look starts no turn, and only a waiting title asks for it.
             if self.next() is None:
                 return False
-            if now - self.probed >= SETTLE:
-                self.model, self.probed = self.probe(), now
+            self.refresh()  # It can wait for the exchange, so what is measured comes after it.
+            if self.clock() - self.probed >= SETTLE:
+                self.model, self.probed = self.probe(), self.clock()
             if self.room(len(self.working), self.model.get("windows")):
                 return False
         row = self.take()

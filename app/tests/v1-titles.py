@@ -475,10 +475,27 @@ class Titles(unittest.TestCase):
         calm = patch.multiple(host_room, memory=lambda: 5000, waiting=lambda: 1.0, processors=lambda: 4.0)
         with calm, patch.object(host_room.os, "getloadavg", lambda: (0.5, 0, 0)):
             service.step_writes()
-            for left, expected in ((98, 1), (95.9, 2), (97, 2)):
-                used[0], clock[0] = left, clock[0] + 61
+            # What the exchange brings can take time, and the quota moves meanwhile: it is measured after.
+            service.refresh = lambda: used.__setitem__(0, later[0])
+            for later in ([98], [95.9], [97]):
+                left, expected = later[0], 1 if later == [98] else 2
+                used[0] = 50
+                clock[0] += 61
                 service.step_writes()
                 self.assertEqual((len(service.working), looks[-1]), (expected, left))
+
+    def test_the_look_at_the_model_is_a_command_that_no_other_end_takes(self):
+        service = self.service()
+        followed, real = [], service.launch
+
+        def launch(command, **options):
+            child = real([sys.executable, "-c", answers.pop(0)], **options)
+            followed.append(child.pid in knowledge_service.study_run.OURS and command[-1].endswith("model_adapter.py"))
+            return child
+        service.launch = launch
+        answers = ["print('noise'); print('{\"available\": true, \"windows\": {}}')", "print('noise')", "raise SystemExit(3)", "print('[]')"]
+        self.assertEqual([service.check()["available"] for _ in range(4)], [True, False, False, False])
+        self.assertEqual((followed, len(knowledge_service.study_run.OURS)), ([True] * 4, 0))
 
     def test_two_writings_that_close_together_keep_their_own_delay(self):
         import study_run
@@ -536,7 +553,7 @@ class Titles(unittest.TestCase):
             # A person changes the number while the service runs. Anything unusable gives the ordinary one.
             service = self.service()
             for text, used, held in (('{"quotaKept": 10}', 91, True), ('{"quotaKept": 10}', 90, False), ('{"quotaKept": 0}', 99, False), ('{"quotaKept": 3.5}', 97, True), ("{", 97, True), ("{", 96, False),
-                                     ('{"quotaKept": 80}', 90, False), ('{"quotaKept": "3"}', 97, True)):
+                                     ('{"quotaKept": 80}', 90, False), ('{"quotaKept": ' + "[" * 1100 + "]" * 1100 + "}", 96, False), ('{"quotaKept": 3.3}', 96.7, False), ('{"quotaKept": "3"}', 97, True)):
                 (self.home / "pace.json").write_text(text)
                 self.assertEqual(service.room(1, {"300": dict(used=used)}) is not None, held, (text, used))
             with patch.object(host_room, "waiting", lambda: 60.0):
