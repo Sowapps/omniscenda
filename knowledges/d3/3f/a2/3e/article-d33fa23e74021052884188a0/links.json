@@ -51,7 +51,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "a0ec87b18cf579e910747c87a9ddce8dbf0250d62ed52a0e85d692779e8afa80": [
+      [
+        359,
+        366,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Santé bucco-dentaire",
     "proper": false,
