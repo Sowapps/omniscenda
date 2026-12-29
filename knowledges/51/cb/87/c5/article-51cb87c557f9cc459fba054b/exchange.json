@@ -1,0 +1,21 @@
+{
+  "clinical": true,
+  "meaning": "Traité international sur l'environnement, signé en 1987, qui organise l'élimination progressive des substances appauvrissant la couche d'ozone, comme les CFC.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/accords",
+  "alias": "protocole-de-montreal",
+  "filename": "article-51cb87c557f9cc459fba054b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "91a7c0c09ad2df510685ace40e65d5479302d7130af5e933ea77af4ddecfce5e",
+    "layout.json": "9a7cfda1eda4c5d59ac916f100b7a9f236ad37076181aa3742db944d44f97775",
+    "record.json": "8d8038bb0ef191887d2c2348e8353b6fb58abe82c6cfa767ccabdebaf0db9c84"
+  }
+}
