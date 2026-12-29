@@ -18,5 +18,68 @@
     "layout.json": "eeb0d00a9fe4f7ee17784357b181a2c894fb8d51b8d4b2e8b8fe91afc85ad0ca",
     "links.json": "8b53713c0b5878701228ad98119e7fa9c3752cd5e7516877a66563a76b070e5a",
     "record.json": "44cd3e06d204e161d4231c69ed974d79a9baff55ff473447a7262ce4227219d4"
+  },
+  "navigation": {
+    "trails": {
+      "source-09794dfc13a68fcce44b3491": {
+        "via": "europepmc",
+        "passage": "PMC13116774 body 1",
+        "pmc": "PMC13116774",
+        "doi": "10.3390/ijms27083620",
+        "journal": "International Journal of Molecular Sciences",
+        "year": "2026"
+      },
+      "source-6a366a76d85803d347e5c487": {
+        "passage": "PMC6196420 body 6",
+        "pmc": "PMC6196420",
+        "doi": "10.1186/s13059-018-1547-5",
+        "journal": "Genome Biology",
+        "year": "2018"
+      },
+      "source-9b0db568fd690c1214e7ef0c": {
+        "via": "europepmc",
+        "passage": "PMC7839219 body 9",
+        "pmc": "PMC7839219",
+        "doi": "10.1186/s13059-021-02267-5",
+        "journal": "Genome Biology",
+        "year": "2021"
+      },
+      "source-9d82c21d957db64a5fcdbd0e": {
+        "passage": "PMC8185083 body 8",
+        "pmc": "PMC8185083",
+        "doi": "10.1038/s41467-021-23667-y",
+        "journal": "Nature Communications",
+        "year": "2021"
+      },
+      "source-a285fde24aa1961a6aa6d861": {
+        "via": "europepmc",
+        "passage": "PMC12639053 abstract 1",
+        "pmc": "PMC12639053",
+        "doi": "10.1038/s41467-025-65174-4",
+        "journal": "Nature Communications",
+        "year": "2025"
+      }
+    },
+    "references": {
+      "subject-63a65dc5e9b9a866320f5a37": {
+        "title": "Protéomique",
+        "sense": "Protéomique (discipline scientifique)",
+        "name": "",
+        "kind": "is_a",
+        "generation": 1,
+        "anchor": [
+          "e59ec78564f1e9fd1682156453513f3700d7dc9bd2e4518b1680ca0986e154ae",
+          55,
+          67
+        ],
+        "proof": {
+          "digest": "e59ec78564f1e9fd1682156453513f3700d7dc9bd2e4518b1680ca0986e154ae",
+          "refs": [
+            "source-09794dfc13a68fcce44b3491",
+            "source-9b0db568fd690c1214e7ef0c"
+          ]
+        }
+      }
+    }
   }
 }
