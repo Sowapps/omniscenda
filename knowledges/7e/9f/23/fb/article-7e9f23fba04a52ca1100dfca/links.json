@@ -13,6 +13,13 @@
         657,
         "article-c3945c56e5be4461f4e4f913"
       ]
+    ],
+    "cc8d2bff15204086d8296558b13379c370f4b83545090f56e9f4cde2d8de4676": [
+      [
+        39,
+        46,
+        "article-5da765ee39ffac074e923321"
+      ]
     ]
   },
   "refused": {
@@ -21,6 +28,20 @@
         164,
         171,
         "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "4871fba5b05e0e373a5f5b7f4c3a083780df3afe97dee8f60c26c59adbb10d16": [
+      [
+        376,
+        384,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "0700156a5d185b9fc5df858806b0be1d1d4c34d86b873c26187512ffb18843d4": [
+      [
+        3,
+        11,
+        "article-0b3efa61993d8635bc8f8d94"
       ]
     ]
   },
