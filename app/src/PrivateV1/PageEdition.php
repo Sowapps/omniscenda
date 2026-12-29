@@ -300,7 +300,8 @@ final class PageEdition
         @touch($tried);
         $env = ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'OS_PRIVATE_HOME'=>$home];
         foreach (['OS_KNOWLEDGE_HOME', 'OS_KNOWLEDGE_ORIGIN', 'OS_PAGE_CACHE', 'TMPDIR', 'PHP_INI_SCAN_DIR'] as $name) {
-            $value = getenv($name);
+            $value = getenv($name, true);  // What this visit chose comes before what the host gave to it.
+            $value = $value === false ? getenv($name) : $value;
             if ($value !== false) {
                 $env[$name] = $value;
             }

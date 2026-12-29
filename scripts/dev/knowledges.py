@@ -20,10 +20,12 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import signal
 import subprocess as sp
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -146,16 +148,27 @@ def status():
 def served(wanted=None):
     """Whether the site of this copy serves the instance of OS. `on` writes the private setting that says it, `off` removes it. No record is touched."""
     path = APP / "var/site.json"
+    if path.parent.is_symlink():
+        sys.exit("app/var is a link to another place. Nothing was changed.")
     if wanted == "on":
         prepared()
-        pending = path.with_suffix(f".{os.getpid()}")
         # The site refuses a setting that another account could change, so the file is private from its first byte.
-        with open(os.open(pending, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "w") as out:
-            json.dump(dict(instance=str(HOME.relative_to(APP / "var"))), out)
-        os.replace(pending, path)
+        handle, pending = tempfile.mkstemp(prefix="site.", dir=path.parent)
+        try:
+            with open(handle, "w") as out:
+                json.dump(dict(instance=str(HOME.relative_to(APP / "var"))), out)
+            os.replace(pending, path)
+        finally:
+            Path(pending).unlink(missing_ok=True)
     elif wanted == "off":
         path.unlink(missing_ok=True)
-    return "the site of this copy serves the accounts and the questions of OS" if path.is_file() else "the site of this copy serves the instance of its host"
+    # The code of the site itself says what it will do.
+    home = sp.run(["php", "-r", "require $argv[1]; echo json_encode(App\\PrivateV1\\StoragePath::working());", str(APP / "src/PrivateV1/StoragePath.php")],
+                  capture_output=True, text=True, check=True, timeout=30).stdout
+    found = json.loads(home)
+    if found == "":
+        sys.exit("the site of this copy is closed: app/var/site.json names no usable instance, or app/var is open to other accounts")
+    return "the site of this copy serves the accounts and the questions of OS" if found else "the site of this copy serves the instance of its host"
 
 
 def every(op, **data):
@@ -168,25 +181,34 @@ def every(op, **data):
         page = call(op, limit=100, cursor=page["next"], **data)
 
 
-ASKER = ["A19", "A20", "A21", "A22", "K01", "K02", "K03", "K04", "K05"]
+LINK = 600        # Seconds of an invitation, as in the accounts.
+LASTS = 30 * 86400  # Seconds that a right still holds, or it is given again.
+ASKER = ["R02", "A19", "A20", "A21", "A22", "K01", "K02", "K03", "K04", "K05"]
 
 
 def invite(name, site):
     """An account for a person, with a key of ten minutes. Only the digest of that key is kept."""
     import hashlib
-    if not site or not site.startswith("https://") or "/" in site.removeprefix("https://"):
+    if not site or not re.fullmatch(r"https://[A-Za-z0-9.-]+(?::\d+)?", site):
         sys.exit("Give --site https://NAME, without a path")
     served("on")
+    now, folder, mark = int(time.time()), ROOT / "share", "connexion-" + hashlib.sha256(name.encode()).hexdigest()[:8]
+    # The page of another person stays as long as its link.
+    for old in folder.glob("connexion-*.html"):
+        if now - old.stat().st_mtime >= LINK:
+            old.unlink()  # Only this command writes them.
+    if open_ := next(folder.glob(mark + "-*.html"), None):
+        return open_.name  # A former answer was lost, or the link was not used yet. No second key can be made before it ends.
     key = secrets.token_hex(32)
     digest = hashlib.sha256(key.encode()).hexdigest()
     known = next((row for row in every("O02") if row["identityRef"] == name), None)
+    # The rights come first for a known person, so that a refusal leaves no key without them.
+    if known and not set(ASKER) <= {action for grant in every("O06", principal=known["id"]) if grant["status"] == "active" and grant["expires"] > now + LASTS for action in grant["actions"]}:
+        call("O07", principal=known["id"], actions=ASKER, ceiling=0, expires=min(now + 365 * 86400, known.get("expires") or now + 365 * 86400))
+    page = folder / f"{mark}-{secrets.token_hex(6)}.html"
     account = call("O03", kind="human", identityRef=name, fingerprint=digest, temporary=True, **(dict(recoverActor=known["id"], revision=known["revision"]) if known else {}))
-    if not known or not set(ASKER) <= {action for grant in every("O06", principal=known["id"]) if grant["status"] == "active" for action in grant["actions"]}:
-        call("O07", principal=account["id"], actions=ASKER, ceiling=0, expires=int(time.time()) + 365 * 86400)
-    folder = ROOT / "share"
-    for old in folder.glob("connexion-*.html"):
-        old.unlink()  # Only this command writes them. A former link is dead or replaced.
-    page = folder / f"connexion-{secrets.token_hex(6)}.html"
+    if not known:
+        call("O07", principal=account["id"], actions=ASKER, ceiling=0, expires=now + 365 * 86400)
     page.write_text(f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Première connexion</title>
 <body style="font:1.1rem/1.6 system-ui;max-width:34rem;margin:3rem auto;padding:0 1rem"><h1>OmniScenda</h1><p>Ce lien ouvre votre accès une seule fois, pendant dix minutes.</p>
 <p><a href="{site}/welcome/?lang=fr#{key}" rel="noreferrer">Ouvrir mon accès</a></p></body></html>
