@@ -1,9 +1,52 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "d760f7d24dd4a50dabe6e186c0307b4f3baa0d2b6cf5e4826a3c185c0dea1df2": [
+      [
+        338,
+        352,
+        "article-11903bb7eda4e7cb290daaeb"
+      ],
+      [
+        580,
+        585,
+        "article-0bde9d7969b462f71361a120"
+      ],
+      [
+        592,
+        598,
+        "article-961c4f47741de39d9d3e833f"
+      ]
+    ],
+    "f01dc9fccf91071aeba5bc0bb09e1862c195b83e0c3c1a29d443d6b0ddf13f31": [
+      [
+        1011,
+        1016,
+        "article-f493f7fa55e810cd98104e15"
+      ]
+    ],
+    "761d2a832b3644ba11a4df40141020087db7d9ced7fb9660e24f47a4475b5115": [
+      [
+        658,
+        669,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "d760f7d24dd4a50dabe6e186c0307b4f3baa0d2b6cf5e4826a3c185c0dea1df2": [
+      [
+        384,
+        398,
+        "article-11903bb7eda4e7cb290daaeb"
+      ]
+    ]
+  },
   "names": {
     "title": "Patate douce",
+    "proper": false,
     "forms": [
+      "Patate douce",
+      "patates douces",
       "Ipomoea batatas",
       "patate douce cultivée"
     ]
