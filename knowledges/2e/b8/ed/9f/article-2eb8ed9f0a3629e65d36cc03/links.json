@@ -13,7 +13,27 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "49fb7a8219e99fa634adb4513657ccde1fbc07ed892847ee729284967833da6f": [
+      [
+        87,
+        94,
+        "article-73059835c2b9a602faed9ea1"
+      ],
+      [
+        383,
+        390,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "bd93a5757eca9c56df25cea5cf042367b45ee3c84e059e7338498054542b1a76": [
+      [
+        834,
+        841,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Ethernet",
     "proper": true,
