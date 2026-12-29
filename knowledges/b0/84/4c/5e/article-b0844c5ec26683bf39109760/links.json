@@ -11,14 +11,40 @@
         134,
         "article-73f6587bf3db0c986127be53"
       ]
+    ],
+    "37d3dc7c3f65455c7dded9592d43e532aa97cf07d0035cfa9efad6af8c819b70": [
+      [
+        18,
+        25,
+        "article-73059835c2b9a602faed9ea1"
+      ]
+    ],
+    "0b7c819ea5f3b69c0c6d911aba8648e21d625267c56ac40938053ebecd93fc82": [
+      [
+        32,
+        40,
+        "article-b1bfda279b4e8b51560da730"
+      ]
     ]
   },
   "refused": {
     "10c0536df726e6d1af12698abf3620424cb3a31708c74f75dd067e48f132a8cb": [
       [
+        171,
+        177,
+        "article-5da765ee39ffac074e923321"
+      ],
+      [
         1646,
         1660,
         "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ],
+    "84f05c4b096034c1e55def48821928e1b119b428ca691903da45d21a76f4cab7": [
+      [
+        326,
+        333,
+        "article-b1bfda279b4e8b51560da730"
       ]
     ]
   },
