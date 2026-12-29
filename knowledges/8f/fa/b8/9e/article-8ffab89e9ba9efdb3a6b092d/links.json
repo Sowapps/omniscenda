@@ -1,9 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "7720ef1b6c1cb76bf24776fb1be861b79d7f5c392fd3ed4716709cf3657e9237": [
+      [
+        382,
+        392,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "a1c4215d916fe60376a1ba7b8e15a48faba09f9992d3de83982adbf3bd1caef6": [
+      [
+        222,
+        232,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "e896f1d497a824f8d5a67724464ba0aa00d8a9cb0a030db12bb430241b9b395c": [
+      [
+        460,
+        465,
+        "article-0bde9d7969b462f71361a120"
+      ]
+    ],
+    "f0f04a0f40a5b6c2052b7f683b8c525f5db90f8262ba7f74f5ce5d3132248ef9": [
+      [
+        830,
+        833,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "f0f04a0f40a5b6c2052b7f683b8c525f5db90f8262ba7f74f5ce5d3132248ef9": [
+      [
+        604,
+        627,
+        "article-74aa59629fe445ec6391cff4"
+      ]
+    ]
+  },
   "names": {
     "title": "Fumage alimentaire",
+    "proper": false,
     "forms": [
+      "Fumage alimentaire",
       "fumage des aliments",
       "fumaison"
     ]
