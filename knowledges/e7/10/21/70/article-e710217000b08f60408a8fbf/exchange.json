@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Capitale et ville la plus peuplée de France, située sur la Seine, en Île-de-France, à la fois commune et département.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/villes",
+  "alias": "paris",
+  "filename": "article-e710217000b08f60408a8fbf.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "fdb590d38bc72bf8c9078ed82cc1c69e35fb3a3a1bd40dd5972c1db14ce38693",
+    "layout.json": "c5ff210a89703f48213c5e420ceb234ef801417ee4e0061472f8495821ba9c3d",
+    "links.json": "ec54b9085bf16bb98fa5d657f3686fa4a6815f03f6371a440b8dee245bbcb42e",
+    "record.json": "6032f8dcca9f9b62b6b8535c942ac403b6afe07eef14d8b211b95a0580628db0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "texts": {
+    "3273de3c708e95e6b8b020ef7ee7b44f406ac73aeccafede82c84fadb0fb311a": [
+      [
+        257,
+        264,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
+  "refused": {
+    "3273de3c708e95e6b8b020ef7ee7b44f406ac73aeccafede82c84fadb0fb311a": [
+      [
+        446,
+        454,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Paris",
+    "proper": true,
+    "forms": [
+      "Paris",
+      "Ville de Paris",
+      "Ville Lumière"
+    ]
+  }
+}
