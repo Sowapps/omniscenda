@@ -389,7 +389,7 @@ publish(*args, checkpoint=checkpoint)
         self.write(validator, (SOURCE / validator).read_bytes())
         for directory in ("docs/specifications", "knowledges", "app/catalogue"):
             shutil.copytree(SOURCE / directory, self.root / directory, dirs_exist_ok=True)
-        for name in (GUARD, "git/pre-commit.py", "git/commit-msg.py", "git/metadata.py",
+        for name in (GUARD, "git/pre-commit.py", "git/commit-msg.py", "git/metadata.py", "git/specifications.py", "git/pre-push.py", "progress.py",
                      "git/install.py", "spec-integrity.py", "knowledge.py",
                      "knowledge-navigation.py", "catalogue-delivery.py"):
             path = Path(name) if name == GUARD else Path("tools/dev") / name

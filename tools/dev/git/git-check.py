@@ -52,7 +52,7 @@ def main():
         base=git('rev-parse','--verify','--end-of-options',args.value+'^{commit}').decode().strip()
         start=git('merge-base',base,'HEAD').decode().strip()
         failed = False
-        for revision in git('rev-list', '--no-merges', start+'..HEAD').decode().splitlines():
+        for revision in git('rev-list', start+'..HEAD').decode().splitlines():
             if found := specs.committed(revision):
                 print(revision[:10], specs.advice(found), file=sys.stderr)
                 failed = True

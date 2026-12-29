@@ -2,6 +2,7 @@
 import argparse
 from contextlib import ExitStack, suppress
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -26,13 +27,22 @@ quota=runpy.run_path(str(Path(__file__).with_name('quota.py')))['record']
 def difference(against,base,work):
     """The archive has no Git, so the whole change stands in it as two files."""
     place=work/'REVIEW'
-    require(not place.exists(),'The product holds a REVIEW folder')
+    local={**os.environ,'GIT_NO_LAZY_FETCH':'1'}
+    require(not sp.run(['git','ls-tree','--name-only',base,'--','REVIEW'],cwd=ROOT,check=True,capture_output=True,env=local).stdout,'The product holds a REVIEW folder')
     names=changed(against,base,ROOT)
     require(names,'Nothing changed to review')
+    if place.exists():  # A new attempt never trusts what the former one left.
+        shutil.rmtree(place)
     place.mkdir()
+    kept=sp.run(['git','ls-tree','-r','-z','--name-only','--full-tree',base],cwd=ROOT,check=True,capture_output=True,env=local).stdout.decode().split('\0')
+    for name in set(names)&set(kept):
+        # An attribute of the repository can leave a file out of the archive or rewrite it.
+        file=work/name
+        file.parent.mkdir(parents=True,exist_ok=True)
+        file.write_bytes(sp.run(['git','cat-file','blob',f'{base}:{name}'],cwd=ROOT,check=True,capture_output=True,timeout=60,env=local).stdout)
     (place/'files.txt').write_text('\n'.join(names)+'\n')
     with (place/'changes.diff').open('wb') as output:
-        sp.run(['git','diff','--no-color','--no-ext-diff','--no-renames',against,base,'--'],stdout=output,cwd=ROOT,check=True,timeout=60)
+        sp.run(['git','diff','--no-color','--no-ext-diff','--no-textconv','--binary','--no-renames',against,base,'--'],stdout=output,cwd=ROOT,check=True,timeout=60,env=local)
 
 
 def checkout(base,work):
@@ -173,6 +183,8 @@ def execute(args):
                         difference(job['against'],job['base'],delivery/'work')
                 (delivery/'mandate.json').write_text(json.dumps(job,ensure_ascii=False,indent=2)+'\n')
                 delivery.rename(folder)
+        elif 'against' in job:
+            difference(job['against'],job['base'],work)
         usage = telemetry.empty()
         started = time.monotonic_ns()
         report_bytes = None
@@ -204,6 +216,7 @@ def execute(args):
                     client_metrics['client_exit_code'] = code
             if not args.interactive and not report.is_symlink() and report.is_file():
                 report_bytes = report.stat().st_size
+                client_metrics['report_sha256'] = hashlib.sha256(report.read_bytes()).hexdigest()
             if code==0 and not args.interactive:
                 code=1
                 if report.is_symlink() or not report.is_file() or not report.read_text(encoding="utf-8").strip():

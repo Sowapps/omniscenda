@@ -3,14 +3,21 @@
 The only way out is a line « Specs: up to date - REASON » in the message of the commit, for one that catches up or that is a part of an item still open.
 """
 from pathlib import Path
+import os
 import re
 import runpy
 import subprocess as sp
 
 ROOT = Path(__file__).resolve().parents[3]
 TOOL = ROOT / "tools/dev/progress.py"
-SAID = re.compile(r"^Specs: up to date - (\S.{9,})$", re.M)
+SAID = re.compile(r"^Specs: up to date - (.*)$", re.M)
 KNOWLEDGES = ("knowledge/", "knowledges/", "corpus/", "app/catalogue/")
+SPECS = "docs/specifications/"
+
+
+def reason(message):
+    """Why nothing is delivered here, in a few words, or nothing."""
+    return next((said.strip() for said in SAID.findall(message) if len(said.strip()) >= 8), "")
 
 
 def product(names):
@@ -21,24 +28,37 @@ def product(names):
 
 def chapters(names):
     """The chapters that a change of the product or of its knowledges leaves behind. The two lists are no chapter: they have their own rule."""
-    stock = any(p.startswith(("knowledge/", "knowledges/", "corpus/", "app/catalogue/knowledges/", "app/catalogue/markdown/")) for p in names)
-    if not product(names) and not stock:
+    if not product(names) and not any(p.startswith(KNOWLEDGES) for p in names):
         return []
-    return [area for area in ("target", "current") if not any(p.startswith(f"docs/specifications/{area}/") and p.endswith(".md") and not p.endswith("/progress.md") for p in names)]
+    return [area for area in ("target", "current") if not any(p.startswith(f"{SPECS}{area}/") and p.endswith(".md") and not p.endswith("/progress.md") for p in names)]
+
+
+def items(texts):
+    """The items of both lists, each one with its list."""
+    rows = runpy.run_path(str(TOOL))["rows"]
+    return [(name, row) for name in ("todo", "done") for row in rows(texts.get(name) or "", name)]
 
 
 def moved(before, after):
     """The items that a change brings, moves or rewrites. Each argument holds the text of both lists."""
-    rows = runpy.run_path(str(TOOL))["rows"]
-    seen = [{(name, *row.items()) for name in ("todo", "done") for row in rows(texts.get(name) or "", name)} for texts in (before, after)]
+    seen = [{(name, *row.items()) for name, row in items(texts)} for texts in (before, after)]
     return {dict(row[1:])["id"] for row in seen[0] ^ seen[1]}
+
+
+def broken(before, after):
+    """The items that a change loses, then those that it writes twice."""
+    kept = [row["id"] for _, row in items(after)]
+    return sorted({row["id"] for _, row in items(before)} - set(kept)), sorted({name for name in kept if kept.count(name) > 1})
 
 
 def problems(names, message, before, after):
     """What keeps a commit out, in the words of its author. `before` holds no list when the repository had none yet."""
-    if SAID.search(message):
-        return []
-    found = []
+    lost, twice = broken(before, after)
+    found = ["an item is written twice: " + ", ".join(twice)] if twice else []  # No reason makes that right.
+    if reason(message):
+        return found
+    if lost:
+        found.append("an item disappeared from both lists: " + ", ".join(lost))
     if missing := chapters(names):
         found.append("the chapters of " + " and ".join(missing) + " did not change")
     if product(names) and any(before.values()) and not moved(before, after):
@@ -46,28 +66,65 @@ def problems(names, message, before, after):
     return found
 
 
-def git(*args):
-    return sp.run(["git", "--no-replace-objects", *args], cwd=ROOT, capture_output=True, text=True)
+def git(*args, check=True):
+    """Git, from this repository alone: a partial copy asks nothing from its remote."""
+    done = sp.run(["git", "--no-replace-objects", *args], cwd=ROOT, capture_output=True, text=True, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+    if check and done.returncode:
+        raise ValueError(f"git {args[0]} failed: " + (done.stderr.strip().splitlines() or ["no reason"])[-1][:200])
+    return done
 
 
 def texts(revision):
+    """Both lists at this revision, or in the index without one. A list that is not there is empty."""
     lists = runpy.run_path(str(TOOL))["LISTS"]
-    return {name: git("show", f"{revision}:{path}").stdout for name, path in lists.items()}
+    there = git("ls-files", "--", *lists.values()) if not revision else git("ls-tree", "-r", "--name-only", "--full-tree", revision, "--", *lists.values())
+    return {name: git("show", f"{revision}:{path}").stdout if path in there.stdout.splitlines() else "" for name, path in lists.items()}
 
 
 def names(*range_):
-    return [p for p in git("diff", "--name-only", "--no-renames", "-z", *range_, "--").stdout.split("\0") if p]
+    """The changed files. A chapter whose words did not change is none, whatever its mode."""
+    rows, found = git("diff", "--raw", "--no-abbrev", "--no-renames", "-z", *range_, "--").stdout.split("\0"), []
+    for meta, path in zip(rows[::2], rows[1::2]):
+        _, _, before, after, _ = meta.split()
+        if before != after or not path.startswith(SPECS) or set(after) == {"0"} and set(before) != {"0"}:
+            found.append(path)
+    return found
+
+
+def resolved(message, sides, after):
+    """A merge. What comes from one side was checked there, so only what differs from every side belongs to it."""
+    found = []
+    own = set.intersection(*(set(one) for one, _ in sides))
+    for _, before in sides:
+        found += [text for text in problems([], message, before, after) if text not in found]
+    if not reason(message):
+        if missing := chapters(own):
+            found.append("the chapters of " + " and ".join(missing) + " did not change")
+        if product(own) and any(any(before.values()) for _, before in sides) and not any(path.endswith("/progress.md") for path in own):
+            found.append("no item moved in docs/specifications/current/progress.md or target/progress.md")
+    return found
 
 
 def staged(message):
-    """A commit about to be made. A merge brings nothing of its own."""
-    if git("rev-parse", "-q", "--verify", "MERGE_HEAD").returncode == 0:
-        return []
-    return problems(names("--cached"), message, texts("HEAD"), texts(""))
+    """A commit about to be made."""
+    if git("rev-parse", "-q", "--verify", "HEAD", check=False).returncode:
+        return []  # The first commit of a repository.
+    merging = Path(git("rev-parse", "--path-format=absolute", "--git-path", "MERGE_HEAD").stdout.strip())
+    if merging.is_file():
+        sides = ["HEAD", *merging.read_text().split()]
+        return resolved(message, [(names("--cached", side), texts(side)) for side in sides], texts(""))
+    mine = names("--cached")
+    # Nothing is staged: only the message of the last commit changes, and what that commit holds still needs its reason. The push looks at every commit again.
+    return problems(mine, message, texts("HEAD"), texts("")) if mine else committed("HEAD", message)
 
 
-def committed(revision):
-    return problems(names(revision + "^", revision), git("log", "-1", "--format=%B", revision).stdout, texts(revision + "^"), texts(revision))
+def committed(revision, message=None):
+    message = git("log", "-1", "--format=%B", revision).stdout if message is None else message
+    parents = git("rev-list", "--parents", "-n", "1", revision).stdout.split()[1:]
+    if len(parents) > 1:
+        return resolved(message, [(names(side, revision), texts(side)) for side in parents], texts(revision))
+    start = parents[0] if parents else git("hash-object", "-t", "tree", "/dev/null").stdout.strip()
+    return problems(names(start, revision), message, texts(parents[0]) if parents else {}, texts(revision))
 
 
 def advice(found):

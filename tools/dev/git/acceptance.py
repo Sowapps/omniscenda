@@ -27,12 +27,15 @@ def contract(path):
 
 
 def unread(report, names):
-    """The changed files that a report does not name with what was read of them."""
-    said = {}
-    for line in report.splitlines():
-        if found := re.match(r"\s*[-*]\s+(?:\[?`?)([^\s`\]]+)`?\]?(?:\([^)\s]*\))?\s*:\s*(\S.*)", line):
-            said[found[1]] = found[2]
-    return [name for name in names if len(said.get(name, "")) < 10]
+    """The changed files that the section « Fichiers relus » does not name with what was read of them."""
+    found = re.search(r"^## Fichiers relus *\n(.*?)(?=^## |\Z)", report, re.M | re.S)
+    lines, missed = found[1].splitlines() if found else [], []
+    for name in names:
+        row = re.compile(rf"\s*[-*]\s+\[?`?{re.escape(name)}`?\]?(?:\([^()]*\))?\s*:\s*(\S.{{9,}})")
+        said = [m[1] for line in lines if (m := row.match(line))]
+        if len(said) != 1 or re.search(r"\b(?:non|pas|jamais|not|never)\s+(?:été\s+|been\s+)?(?:lu|relu|ouvert|read|opened)", said[0], re.I):
+            missed.append(name)
+    return missed
 
 
 def verify(folder, issue, head, fingerprint, against, names):
@@ -44,6 +47,7 @@ def verify(folder, issue, head, fingerprint, against, names):
             and sha(job) == state["fingerprint"], "Missing or stale independent assignment")
     require(job.get("against") == against, "The reviewer did not receive the whole change")
     require(state["state"] == "exited" and state["exit_code"] == 0 and state["report_bytes"] == len(report)
+            and state.get("report_sha256") == hashlib.sha256(report).hexdigest()
             and report.decode().strip().splitlines()[-1:] == ["ACCEPT"], "Reviewer did not accept the candidate")
     missed = unread(report.decode(), names)
     require(not missed, "The report does not say what was read of: " + ", ".join(missed[:20]))

@@ -8,6 +8,7 @@ A stable version drops the suffix, and only the operator decides it. This tells 
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess as sp
@@ -30,7 +31,11 @@ OUTSIDE = ("app/tests/", "app/manual/", "app/catalogue/", "docs/", "knowledges/"
 
 
 def git(*args):
-    return sp.run(["git", "--no-replace-objects", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    """From this repository alone: a partial copy asks nothing from its remote."""
+    done = sp.run(["git", "--no-replace-objects", *args], cwd=ROOT, capture_output=True, text=True, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+    if done.returncode:
+        raise ValueError(f"git {args[0]} failed: " + (done.stderr.strip().splitlines() or ["no reason"])[-1][:200])
+    return done.stdout
 
 
 def owner(path):
@@ -45,12 +50,26 @@ def owner(path):
 
 
 def version_at(revision):
-    """The number that a commit carries. Before the file existed, the first tag that holds it."""
-    found = sp.run(["git", "show", f"{revision}:{FILE}"], cwd=ROOT, capture_output=True, text=True)
-    if found.returncode == 0:
-        return json.loads(found.stdout)["version"]
+    """The number that a commit carries. Before the file existed, the first tag that holds it, or nothing when no tag tells it."""
+    if git("ls-tree", "--name-only", "--full-tree", revision, "--", FILE):
+        return json.loads(git("show", f"{revision}:{FILE}"))["version"]
     tags = git("tag", "--contains", revision, "--sort=creatordate", "--list", "v*").split()
-    return tags[0] if tags else "v1.6.0-r1"
+    return tags[0] if tags else None
+
+
+def places(name):
+    """Where the sources of a component stand, for Git. It follows the same rule as `owner`."""
+    own = dict(COMPONENTS)[name]
+    exchange, texts = dict(COMPONENTS)["échange"], [f":(exclude,glob){part}**/*.md" for part in own if part.endswith("/") and part != "app/skills/"]
+    texts += [f":(exclude,glob){part}**/.gitignore" for part in own if part.endswith("/")]
+    if name == "échange":
+        return list(own)
+    taken = [f":(exclude){path}" for path in (*exchange, FILE)]
+    if name == "site":
+        return [*own, ":(glob)app/bin/**/*.php", *taken, *texts]
+    if name == "écriture":
+        return [*own, *taken, ":(exclude)app/bin/console", ":(exclude,glob)app/bin/**/*.php", *texts]
+    return [*own, *texts]
 
 
 def components(revision):
@@ -61,16 +80,11 @@ def components(revision):
             meta, path = row.split("\t", 1)
             if name := owner(path):
                 held.setdefault(name, []).append((path, meta))
-    waiting, last = set(held), {}
-    # Of a merge, only the files that differ from all its parents are named: what its resolution itself changed.
-    for block in git("log", "--diff-merges=combined", "--name-only", "--no-renames", "-z", "--format=%x01%H %cs", revision).split("\x01")[1:]:
-        head, *names = block.replace("\n", "\0").split("\0")
-        for name in {owner(path) for path in names if path} & waiting:
-            commit, day = head.split()
-            last[name] = dict(commit=commit[:8], day=day, version=version_at(commit))
-            waiting.discard(name)
-        if not waiting:
-            break
+    last = {}
+    for name in held:
+        # Git follows the side of a merge that these sources come from. A merge counts only when its resolution itself changed them.
+        if name != "sans composant" and (found := git("log", "-1", "--format=%H %cs", revision, "--", *places(name)).split()):
+            last[name] = dict(commit=found[0][:8], day=found[1], version=version_at(found[0]))
     return {name: dict(digest=hashlib.sha256(repr(sorted(rows)).encode()).hexdigest()[:16], **last.get(name, {})) for name, rows in sorted(held.items())}
 
 
@@ -89,24 +103,30 @@ def following(version, kind):
 def main():
     args = [a for a in sys.argv[1:] if a != "--json"]
     if args[:1] == ["next"]:
+        if len(args) > 2:
+            sys.exit(__doc__)
         path = ROOT / FILE
         now = json.loads(path.read_bytes())["version"]
         new = following(now, args[1] if len(args) > 1 else "candidate")
-        path.write_text(json.dumps(dict(version=new)) + "\n")
+        pending = path.with_suffix(".new")
+        pending.write_text(json.dumps(dict(version=new)) + "\n")
+        os.replace(pending, path)
         print(now, "->", new)
         return
+    if len(args) > 1:
+        sys.exit(__doc__)
     revision = git("rev-parse", "--verify", "--end-of-options", (args or ["HEAD"])[0] + "^{commit}").strip()
     result = dict(version=version_at(revision), revision=revision, components=components(revision))
     if "--json" in sys.argv:
         print(json.dumps(result, ensure_ascii=False, indent=1))
         return
-    print("Version", result["version"], "·", revision[:8])
+    print("Version", result["version"] or "inconnue", "·", revision[:8])
     for name, row in result["components"].items():
-        print(f"  {name:12} modifié en {row.get('version', '?'):10} le {row.get('day', '?')} · {row.get('commit', '?')}")
+        print(f"  {name:12} modifié en {row.get('version') or '?':10} le {row.get('day', '?')} · {row.get('commit', '?')}")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, OSError, sp.CalledProcessError) as error:
+    except (ValueError, OSError) as error:
         sys.exit(str(error))

@@ -1,4 +1,5 @@
 """Acceptance tests using a disposable assignment and no provider."""
+import hashlib
 import json
 from pathlib import Path
 import runpy
@@ -18,9 +19,9 @@ class Review(unittest.TestCase):
                           exit_code=0, report_bytes=0)
             read = "## Fichiers relus\n- app/a.py : lu en entier avec ses appels\n- `app/b.py` : lu en entier avec ses essais\n- [app/c d.py](x) : non\n"
 
-            def write(text):
+            def write(text, whole=True):
                 report.write_text(text)
-                (folder / "status.json").write_text(json.dumps(dict(status, report_bytes=len(text.encode()))))
+                (folder / "status.json").write_text(json.dumps(dict(status, report_bytes=len(text.encode()), report_sha256=hashlib.sha256((text if whole else "other").encode()).hexdigest())))
             (folder / "mandate.json").write_text(json.dumps(job))
             (folder / "status.json").write_text(json.dumps(status))
             report = folder / "REPORT.md"
@@ -32,6 +33,16 @@ class Review(unittest.TestCase):
             for changes in [(1,"other","contract","start",names), (2,"head","contract","start",names), (1,"head","changed","start",names), (1,"head","contract","other",names)]:
                 with self.assertRaises(ValueError):
                     verify(folder,*changes)
+            spaced = "- app/new file.py : lu en entier avec ses appels\n"
+            write(read + spaced + "ACCEPT")
+            self.assertTrue(verify(folder,1,"head","contract","start",[*names,"app/new file.py"]))
+            for text in (read.replace("## Fichiers relus", "## Limites") + "ACCEPT", read.replace("lu en entier avec ses essais", "fichier jamais ouvert, faute de temps") + "ACCEPT"):
+                write(text)
+                with self.assertRaisesRegex(ValueError, "what was read of"):
+                    verify(folder,1,"head","contract","start",names)
+            write(read + "ACCEPT", whole=False)  # The verdict was changed after the review.
+            with self.assertRaisesRegex(ValueError, "did not accept"):
+                verify(folder,1,"head","contract","start",names)
             for verdict in ["REVISE", "ACCEPT\nREVISE"]:
                 write(read + verdict)
                 with self.assertRaises(ValueError):

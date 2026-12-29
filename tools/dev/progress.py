@@ -9,11 +9,14 @@ What is to do stands in docs/specifications/target/progress.md, what is done in 
 Development only: no deployment, no acquisition. The version in progress is the one of app/config/version.json.
 """
 from collections import Counter
+from contextlib import contextmanager, nullcontext
+import fcntl
 import json
 import os
 from pathlib import Path
 import re
 import sys
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 LISTS = {"todo": "docs/specifications/target/progress.md", "done": "docs/specifications/current/progress.md"}
@@ -29,7 +32,7 @@ def rows(text, name):
             row = ROW.fullmatch(line)
             if row is None:
                 raise ValueError(f"unreadable line in {LISTS[name]}: {line[:80]}")
-            source = os.path.normpath(os.path.join(os.path.dirname(LISTS[name]), row[5]))
+            source = os.path.normpath(os.path.join(os.path.dirname(LISTS[name]), unquote(row[5])))
             found.append(dict(id=row[1], domain=row[2].strip(), title=row[3].strip(), version=row[4], source=source))
     return found
 
@@ -38,12 +41,41 @@ def read(name):
     return rows((ROOT / LISTS[name]).read_text(encoding="utf-8"), name)
 
 
+@contextmanager
+def alone():
+    """One change of the lists at a time in this folder: what one reads is still there when it writes."""
+    folder = os.open((ROOT / LISTS["todo"]).parent, os.O_RDONLY)
+    try:
+        fcntl.flock(folder, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(folder)
+
+
+def place_of(path):
+    """A file of the repository, whatever way it is given, as the lists name it."""
+    real = os.path.relpath(ROOT / path, ROOT)
+    if real.startswith("..") or not (ROOT / real).is_file():
+        sys.exit(f"Not a file of the repository: {path}")
+    return real
+
+
+def line(text):
+    text = " ".join(text.split())
+    if not text or "|" in text:
+        sys.exit("Give a domain and a title, without a bar.")
+    return text
+
+
 def write(name, items):
     path = ROOT / LISTS[name]
     text = path.read_text(encoding="utf-8")
     head = text[:re.search(r"^\|[ :-]+\|[ :|-]*\n", text, re.M).end()]
     place = os.path.dirname(LISTS[name])
-    body = "".join(f"| {r['id']} | {r['domain']} | {r['title']} | {r['version'] + ' ' if r['version'] else ''}| [{os.path.basename(r['source'])}]({os.path.relpath(r['source'], place)}) |\n" for r in items)
+    label = lambda source: re.sub(r"[\[\]|]", " ", os.path.basename(source))
+    body = "".join(f"| {r['id']} | {r['domain']} | {r['title']} | {r['version'] + ' ' if r['version'] else ''}| [{label(r['source'])}]({quote(os.path.relpath(r['source'], place))}) |\n" for r in items)
+    if rows(body, name) != [dict(r) for r in items]:
+        sys.exit("This would not be read again as it is written. Nothing changed.")
     new = path.with_suffix(".new")
     new.write_text(head + body, encoding="utf-8")
     os.replace(new, path)
@@ -65,16 +97,15 @@ def change(args, todo, done, version):
     ids = {row["id"]: row for row in todo}
     if args[0] == "done" and len(args) == 3:
         row = ids.get(args[1])
-        if row is None or not (ROOT / args[2]).is_file():
+        if row is None:
             sys.exit("Give an item still to do and a file that proves it.")
         # The done list first: a cut leaves the item in both, which the next run names, and never in none.
-        write("done", [*done, dict(row, source=os.path.relpath(ROOT / args[2], ROOT), version=version)])
+        write("done", [*done, dict(row, source=place_of(args[2]), version=version)])
         write("todo", [other for other in todo if other is not row])
     elif args[0] == "add" and len(args) in (4, 5):
-        if "|" in args[1] + args[2] or not (ROOT / args[3]).is_file():
-            sys.exit("Give a title without a bar and a file that holds the request.")
+        domain, title, source = line(args[1]), line(args[2]), place_of(args[3])
         number = 1 + max([0, *(int(row["id"][1:]) for row in [*todo, *done] if row["id"].startswith("T"))])
-        write("todo", [*todo, dict(id=f"T{number:02}", domain=args[1], title=args[2], source=args[3], version=numbered(args[4]) if len(args) == 5 else "")])
+        write("todo", [*todo, dict(id=f"T{number:02}", domain=domain, title=title, source=source, version=numbered(args[4]) if len(args) == 5 else "")])
     elif args[0] == "plan" and len(args) > 2:
         wanted = "" if args[1] == "none" else numbered(args[1])
         if set(args[2:]) - ids.keys():
@@ -106,7 +137,13 @@ def finished(args):
 
 
 def main():
-    if finished([a for a in sys.argv[1:] if a != "--all"]):
+    changes = next((a for a in sys.argv[1:] if a != "--all"), "") in ("done", "add", "plan")
+    with alone() if changes else nullcontext():
+        tell(changes)
+
+
+def tell(changes):
+    if changes and finished([a for a in sys.argv[1:] if a != "--all"]):
         sys.argv[1:] = []
     todo, done = checked()
     product = json.loads((ROOT / "app/config/version.json").read_bytes())["version"]

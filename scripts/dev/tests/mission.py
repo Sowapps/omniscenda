@@ -42,7 +42,9 @@ def launch(argv, **kwargs):
     assert "approval_policy=\"never\"" in argv
     assert (kwargs["cwd"] / "app/composer.json").is_file()
     assert not (kwargs["cwd"] / "local").exists()
-    assert (kwargs["cwd"] / "REVIEW/files.txt").read_text() == "app/new.txt\n"
+    assert (kwargs["cwd"] / "REVIEW/files.txt").read_text() == ".gitattributes\napp/hidden.txt\napp/image.bin\napp/new.txt\n"
+    assert (kwargs["cwd"] / "app/hidden.txt").read_text() == "Whole\n"  # An attribute cannot hide a changed file.
+    assert "GIT binary patch" in (kwargs["cwd"] / "REVIEW/changes.diff").read_text()
     assert "+Added" in (kwargs["cwd"] / "REVIEW/changes.diff").read_text()
     assert "Fichiers relus" in argv[-1]
     assert "--output-last-message" in argv and not any("bwrap" in arg for arg in argv)
@@ -94,7 +96,10 @@ with tempfile.TemporaryDirectory() as tmp, \
     git('commit', '-m', 'Fixture')
     job['against'] = git('rev-parse', 'HEAD')
     (fixture / 'app/new.txt').write_text('Added\n')
-    git('add', 'app/new.txt')
+    (fixture / 'app/image.bin').write_bytes(bytes(range(256)))
+    (fixture / 'app/hidden.txt').write_text('Whole\n')
+    (fixture / '.gitattributes').write_text('app/hidden.txt export-ignore\n')
+    git('add', '.')
     git('commit', '-m', 'Change')
     job['base'] = git('rev-parse', 'HEAD')
     execute.__globals__['ROOT'] = fixture
@@ -105,6 +110,11 @@ with tempfile.TemporaryDirectory() as tmp, \
             raise AssertionError('accepted an unusable start')
         except ValueError as exc:
             assert 'starts from' in str(exc)
+    try:
+        mission.validate(dict(repository=mission.PRODUCT, missions=[dict(job, provider='claude', public_context='A part')]))
+        raise AssertionError('a reviewer without a checkout received a whole change')
+    except ValueError as exc:
+        assert 'starts from' in str(exc)
     args = Namespace(issue=1, approved=mission.sha(job), interactive=False, retry_failed=False)
     assert execute(args) == 0
     assert calls == ["before", "checkpoint", "client", "after"]

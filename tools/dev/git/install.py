@@ -1,5 +1,6 @@
 """Preview local Git events or register them without replacing another hook."""
 import argparse
+import os
 from pathlib import Path
 import subprocess as sp
 import sys
@@ -29,8 +30,13 @@ for event in ("pre-commit", "commit-msg", "pre-push"):
         pending[path] = script
 if args.install:
     for path, script in pending.items():
-        with path.open("x") as hook:
-            hook.write(script)
-        path.chmod(0o755)
+        # Whole and executable before it takes its name, so that a cut leaves nothing half made.
+        ready = path.with_name(f".{path.name}.{os.getpid()}")
+        ready.write_text(script)
+        ready.chmod(0o755)
+        try:
+            os.link(ready, path)
+        finally:
+            ready.unlink()
 print("Git hooks ready" if not pending or args.install else "Preview only. Would add " +
       ", ".join(p.name for p in pending))
