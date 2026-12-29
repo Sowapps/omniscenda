@@ -39,7 +39,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "a73fe997afa53c31f1b3eeded38bb15342061c9b80a5b9db152fd8ca64526e58": [
+      [
+        610,
+        616,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Traitement automatique des langues",
     "proper": false,
