@@ -1,9 +1,31 @@
 {
-  "texts": {},
+  "texts": {
+    "ebfddc161b42bf84dcd9c1e3abf3c98e398d39bb13c7eb8ae1fb249a7db378ee": [
+      [
+        1378,
+        1403,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        1450,
+        1461,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ],
+    "93d7da82acf2279ffdc5cf9812474e6735a91e2b96e81624ac2ef8aa17448152": [
+      [
+        1606,
+        1611,
+        "article-69dc4485fa131555c373ea8f"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Carbonate de calcium",
+    "proper": false,
     "forms": [
+      "Carbonate de calcium",
       "CaCO3",
       "CaCO₃",
       "carbonate de chaux"
