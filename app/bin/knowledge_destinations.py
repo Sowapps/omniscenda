@@ -51,7 +51,8 @@ def validate(nav, record, layout=None):
             address = sources[0].get("url") or sources[0].get("locator") or ""
             check(trails.accession(address) == fields["pmc"], "Source and repository do not match")
     for sid, ref in nav.get("references", {}).items():
-        check(set(ref) - {"label_generation"} == {"sense", "title", "kind", "generation", "name", "anchor", "proof"})
+        check(set(ref) - {"label_generation", "original_title"} == {"sense", "title", "kind", "generation", "name", "anchor", "proof"})
+        check("original_title" not in ref or label(ref["original_title"]))
         check(type(ref.get("label_generation", 0)) is int and ref.get("label_generation", 0) >= 0)
         check(identity(ref["sense"]) == sid and label(ref["title"]) and ref["kind"] in (*KINDS, "mention"))
         check(supported(record, ref), "No matching evidence in this edition")
@@ -111,7 +112,13 @@ def combined_reference(sid, current, incoming):
         if new > old:
             out.update({field: incoming[field], stamp: new})
     for field in ("proof", "sense", "kind", "anchor"):
-        check(current[field] == incoming[field], "Conflicting decisions for " + sid)
+        if field == "anchor" and (current[field] is None or incoming[field] is None):
+            out[field] = current[field] or incoming[field]
+        else:
+            check(current[field] == incoming[field], "Conflicting decisions for " + sid)
+    if "original_title" in incoming:
+        check(out.setdefault("original_title", incoming["original_title"]) == incoming["original_title"],
+              "Conflicting original names for " + sid)
     return out
 
 

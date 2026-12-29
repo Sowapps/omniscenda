@@ -72,7 +72,9 @@ def changes(shelf, studies, decisions):
             current = subjects[sid]
             if title != current["title"]:
                 for key in current["incoming"]:
-                    edit(key)["references"][sid].update(title=title, generation=current["generation"] + 1)
+                    ref = edit(key)["references"][sid]
+                    ref.setdefault("original_title", ref["title"])
+                    ref.update(title=title, generation=current["generation"] + 1)
             continue
         key = action["source"]
         d = shelf[key]

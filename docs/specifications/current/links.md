@@ -12,6 +12,8 @@ Restoration reconstructs confirmed names and anchored spellings from the public 
 
 Renames and edge labels advance independently. A new layout break removes only the inline placement. A withdrawal arriving from before the binding keeps the hidden identity. A lower-case longer proposal reserves its span even when it cannot itself be counted. On import, a PMC trail must match the cited document. The reader also opens repository copies that have only a locator.
 
+The original title stays on the reference across renames so the inventory can still recognize evidenced spellings without an inline link. Layout is checked against the selected edition even when two instances send the same revision. Both Europe PMC and S3 XML locators lead to a readable public copy and to the file consulted.
+
 ## Links between readable texts
 
 The [target](../target/links.md) keeps the requests of the operator and what remains.

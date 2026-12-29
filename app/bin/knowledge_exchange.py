@@ -207,7 +207,10 @@ def together(one, other):
         return one
     result = linked(one, joined(one.links, other.links)) if one.links != other.links else one
     before = one.meta.get("navigation", {})
-    nav = destinations.merged(before, other.meta.get("navigation", {}))
+    incoming = other.meta.get("navigation", {})
+    if incoming.get("references") and one.layout != other.layout:
+        incoming = destinations.retained(other, one.entry["article"], json.loads(one.layout) if one.layout else None)
+    nav = destinations.merged(before, incoming)
     return navigated(result, nav) if nav != before else result
 
 

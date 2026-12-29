@@ -163,7 +163,8 @@ def inventory(dossiers, studies):
             elif ref.get("proof"):
                 for text in texts(record):
                     if digest(text.strip()) == ref["proof"]["digest"]:
-                        names_in_proof = proposed_names(ref["title"], [{"evidence": {"quote": text.strip()}}])
+                        names_in_proof = proposed_names(ref.get("original_title", ref["title"]),
+                                                        [{"evidence": {"quote": text.strip()}}])
                         spellings.setdefault(sid, set()).update(names_in_proof["forms"])
     identities = {}
     for sid, ref in sorted(confirmed.items()):
@@ -188,7 +189,7 @@ def inventory(dossiers, studies):
     if topics:
         # A longer proposal reserves its full span, even before a lower-case
         # form has enough evidence to count it as a mention in its own right.
-        reserved = [t["title"] for t in topics.values() if " " in t["title"]]
+        reserved = sorted({form for entry in names.values() for form in entry["forms"] if " " in form})
         if reserved:
             names["reserved"] = dict(proper=False, forms=reserved)
         matcher = Names(names)

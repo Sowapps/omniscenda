@@ -596,6 +596,10 @@ class ExchangeTests(unittest.TestCase):
         first = exchange.navigated(first, {"references": {sid: both}})
         retained = dest.retained(first, first.entry["article"], {"texts": {stamp: [[1, "p"]]}})
         self.assertEqual(retained["references"][sid], dict(both, anchor=None))
+        split = exchange.pack(first.identity, first.entry, group=first.meta["group"], alias=first.meta["alias"],
+                              filename=first.meta["filename"], origin="forge",
+                              layout=json.dumps({"texts": {stamp: [[1, "p"]]}}).encode())
+        self.assertEqual(exchange.together(split, first).meta["navigation"], retained)
 
     def test_withdrawal_from_before_a_binding_keeps_the_address_hidden(self):
         from knowledge_destinations import identity as subject_id, graph

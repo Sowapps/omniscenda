@@ -80,6 +80,10 @@ class Links(unittest.TestCase):
         self.assertIn(xml, html)
         self.assertIn("https://pmc.ncbi.nlm.nih.gov/articles/PMC11509039/", html)
         self.assertNotIn("PMC11509039", shown({}))
+        ref["locator"] = "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11509039/fullTextXML"
+        html = shown({key(1): "/wiki/example"})
+        self.assertIn(ref["locator"], html)
+        self.assertIn("https://pmc.ncbi.nlm.nih.gov/articles/PMC11509039/", html)
 
     def test_ancestry_and_published_address_without_referrers(self):
         sid = "subject-" + "0" * 24
