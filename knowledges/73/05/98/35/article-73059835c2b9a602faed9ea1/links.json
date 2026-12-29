@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "db0f6e2c3dc25a1fa53f30a379df23f98c03f91a9130cacdd6dd3cae04d01d98": [
+      [
+        436,
+        442,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        478,
+        483,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "cd5eed527914c35143b8d1905bbc26ae81a6e8193823b444a7418d75ec6f2104": [
+      [
+        1297,
+        1303,
+        "article-023c9b697325d866caa11c7e"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Étoile",
+    "proper": false,
+    "forms": [
+      "Étoile",
+      "étoiles"
+    ]
+  }
+}
