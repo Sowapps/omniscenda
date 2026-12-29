@@ -1,0 +1,72 @@
+{
+  "texts": {
+    "d7e359ba9c3dca24ce61ccb286b9daaec3ca82d952f59897d88124a67addfbf9": [
+      [
+        153,
+        172,
+        "article-853c3ecfcbe771046850e2ed"
+      ]
+    ],
+    "e04a6b74f9629e36fb549e30200363bc77d416b5f653831cca1a1c77aaa54ca3": [
+      [
+        625,
+        632,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        1203,
+        1208,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "7eb9c9f95b1f4a7183f622442d4cc5cea9f2e4890ec2cb7fde1f893a1297d262": [
+      [
+        505,
+        517,
+        "article-192042714ccef614f72bd932"
+      ]
+    ],
+    "926aedbc09a1e3488553c5fc10183165009a09aad1a815848c15f3886c3328ae": [
+      [
+        249,
+        272,
+        "article-17a9ee1040ad8df985dfb868"
+      ]
+    ],
+    "64a36fb6832ad5963baf296d76fe3a0ef50345bfb8ca7b0d2a99d21e2046dcca": [
+      [
+        675,
+        685,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "e04a6b74f9629e36fb549e30200363bc77d416b5f653831cca1a1c77aaa54ca3": [
+      [
+        282,
+        290,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ],
+    "f09b9e46c282576202cf4583b97d68c86143d7b9595c632faae013a6398c5303": [
+      [
+        3,
+        10,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Dorsale océanique",
+    "proper": false,
+    "forms": [
+      "Dorsale océanique",
+      "dorsales océaniques",
+      "dorsale médio-océanique",
+      "dorsales médio-océaniques",
+      "ride médio-océanique",
+      "dorsale sous-marine"
+    ]
+  }
+}
