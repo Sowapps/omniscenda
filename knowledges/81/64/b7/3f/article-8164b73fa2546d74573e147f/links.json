@@ -51,7 +51,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f449b226dca8d58fa3556c4c7f0946644f8c25cdfadb5398bcfad1b0a0acefd8": [
+      [
+        1250,
+        1258,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Régime hypocalorique",
     "proper": false,
