@@ -34,7 +34,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "8d459b9e14f8d0851d2dd0554f9310dafd4b646e5143a130a3b590250b690151": [
+      [
+        1305,
+        1311,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "0ef918812c623a1db81f5a31e2f297e2a24a808855c87cc5d9cd6ff44c3f6547": [
+      [
+        95,
+        103,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
   "names": {
     "title": "Pluton",
     "proper": true,
