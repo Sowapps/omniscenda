@@ -1,9 +1,11 @@
-"""Whether this host and this quota can carry one more writing. Nobody sets a number: it follows what is measured now."""
+"""Whether this host and this quota can carry one more writing. It follows what is measured now. The only number that a person sets is the quota kept near its end."""
+import json
 import os
 from pathlib import Path
 
 MEMORY = 900      # MiB that one more writing must leave free.
-QUOTA = 5         # Percent of the shortest window kept for each writing at work, more than one costs.
+KEPT = 4          # Percent of a quota under which one text at a time is written, so that its end cuts no several texts. `pace.json` of the instance changes it.
+MOST = 50         # The largest setting: beyond it, half of a quota would go one text at a time.
 SHARE = 0.5       # Part of the processors that the load may reach. The rest belongs to the other projects of the host.
 WAITS = 25        # Percent of the last ten seconds lost waiting for the disk, beyond which nothing is added.
 
@@ -42,7 +44,16 @@ def processors():
         return float(os.cpu_count() or 1)
 
 
-def refusal(running, windows=None):
+def kept(home):
+    """The setting of this instance. An absent or unusable one gives the ordinary number, and never stops a writing."""
+    try:
+        value = json.loads((Path(home) / "pace.json").read_bytes())["quotaKept"]
+        return value if type(value) in (int, float) and 0 <= value <= MOST else KEPT
+    except (OSError, ValueError, KeyError, TypeError):
+        return KEPT
+
+
+def refusal(running, windows=None, kept=KEPT):
     """Why no other writing should start beside those at work, or None. The first one only waits for a host that is not saturated."""
     load, cores = os.getloadavg()[0], processors()
     if not running:
@@ -55,6 +66,6 @@ def refusal(running, windows=None):
     if disk is not None and disk > WAITS:
         return f"disk busy {disk:.0f} % of the time"
     used = max((row["used"] for row in (windows or {}).values()), default=0)
-    if 100 - used < QUOTA * (running + 1):
+    if 100 - used < kept:
         return f"quota used at {used} %"
     return None

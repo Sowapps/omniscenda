@@ -81,6 +81,7 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 - The supervisor only launches a request or an acquisition on the environment that the operator names. Writing, placing, reading, correcting, laying out, publishing and sending belong to the process of OS. No command outside the application takes part.
 - The layout, the comparison with the former edition and the reader checks live in the application, so production finishes a knowledge without the forge.
 - Without a signed-in model client or without quota, the application says so and starts nothing.
+- Near the end of a quota, one title at a time is written, so that no several texts are cut. This begins at about 3 or 4 percent left, and a person changes that number without the code (operator, 29 December 2026: « La prudence à 10% est légitime mais plus vers 3-4% que 10. Ça doit être configurable »).
 - A withdrawal keeps the digests of the accepted revisions, and a later publication must hold them all. A withdrawal without them is set aside and the knowledge stays readable.
 - A cut at any step leaves an accepted text both readable and waiting to be sent, and never shortens the hour of the former edition.
 - A knowledge that the forge cannot read or that it refuses to show keeps its page and its place in the lists on GitHub, even when the other side rewrote its folder.

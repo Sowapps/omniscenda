@@ -511,7 +511,14 @@ class Titles(unittest.TestCase):
         with patch.multiple(host_room.os, **calm), patch.object(host_room, "memory", lambda: 5000), patch.object(host_room, "waiting", lambda: 1.0), patch.object(host_room, "processors", lambda: 4.0):
             self.assertIsNone(host_room.refusal(0, {"300": dict(used=99)}))
             self.assertIsNone(host_room.refusal(3, {"300": dict(used=40)}))
-            self.assertIn("quota", host_room.refusal(3, {"300": dict(used=85)}))
+            self.assertIsNone(host_room.refusal(3, {"300": dict(used=96)}))
+            self.assertIn("quota", host_room.refusal(1, {"300": dict(used=40), "10080": dict(used=97)}))
+            # A person changes the number while the service runs. Anything unusable gives the ordinary one.
+            service = self.service()
+            for text, used, held in (('{"quotaKept": 10}', 91, True), ('{"quotaKept": 10}', 90, False), ('{"quotaKept": 0}', 99, False), ('{"quotaKept": 3.5}', 97, True), ("{", 97, True), ("{", 96, False),
+                                     ('{"quotaKept": 80}', 90, False), ('{"quotaKept": "3"}', 97, True)):
+                (self.home / "pace.json").write_text(text)
+                self.assertEqual(service.room(1, {"300": dict(used=used)}) is not None, held, (text, used))
             with patch.object(host_room, "waiting", lambda: 60.0):
                 self.assertIn("disk", host_room.refusal(1, {}))
             with patch.object(host_room, "memory", lambda: 200):

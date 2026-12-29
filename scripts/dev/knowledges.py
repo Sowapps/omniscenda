@@ -2,6 +2,7 @@
 
 python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
 python3 -IB scripts/dev/knowledges.py pace [work | rest]
+python3 -IB scripts/dev/knowledges.py quota [PERCENT]
 python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] | answer REQUEST | allow REQUEST [NUMBER ...]
 python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
 `ask` adds titles to the queue of OS and starts it when it rests. `complete` asks for more text in published ones. `choose` tells OS which
@@ -9,6 +10,7 @@ subject a title means: `status` shows the request and its numbered meanings. `st
 `stop` cuts the writings where they stand. They go on at the next start.
 `pace` tells how many titles OS writes at once: one while the supervisor works, as many as the host carries after 30 minutes without any activity. OS looks at the
 time of the conversation file of the holder. `work` declares an activity, for 90 minutes when there is no such file, and `rest` ends it at once.
+`quota` tells or changes the percent of a quota under which OS writes one title at a time. OS reads it at its next look, without a new start.
 `question` asks in plain words. OS answers from the published knowledges, and writes or completes what is missing. `answer` shows where it stands.
 `allow` starts the writings chosen among those that `answer` proposes, or none.
 `invite` opens an account that asks questions and launches writings. It leaves a page in share/, behind the sign-in of the forge, with a link that
@@ -127,11 +129,26 @@ def pace(said=None):
     return "one title at a time, someone works here" if activity.busy(HOME) else "as many titles as the host and the quota carry"
 
 
+def quota(said=None):
+    import host_room
+    prepared()
+    if said is not None:
+        try:
+            value = float(said.replace(",", ".").rstrip("% "))
+        except ValueError:
+            value = -1
+        if not 0 <= value <= host_room.MOST:
+            sys.exit(f"Give a percent from 0 to {host_room.MOST}. Nothing was changed.")
+        from knowledge_exchange import write
+        write(HOME / "pace.json", json.dumps(dict(quotaKept=int(value) if value == int(value) else value)).encode())
+    return f"one title at a time under {host_room.kept(HOME)} % of a quota left"
+
+
 def status():
     if not HOME.exists():
         return "OS was never started here"
     data = call("K01")
-    lines = ["pace: " + pace(), f"OS {'runs' if runs() else 'rests'} | model {data['service']['model']} {data['service']['blockers'] or ''} | exchange {json.dumps(data['service']['exchange'])}"]
+    lines = ["pace: " + pace() + ", " + quota(), f"OS {'runs' if runs() else 'rests'} | model {data['service']['model']} {data['service']['blockers'] or ''} | exchange {json.dumps(data['service']['exchange'])}"]
     for row in data["items"]:
         when = time.strftime("%H:%M", time.localtime(row["updated"] if row["status"] not in ("queued",) else row["at"]))
         lines.append(f"{row['status']:9} {when} {row['title']}" + (f" | {row['seconds']} s, {row['tokens']:,} tokens" if row.get("tokens") else "") + (f" | {row['reason']}" if row.get("reason") else ""))
@@ -183,14 +200,16 @@ def told(row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow", "invite", "pace"))
+    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow", "invite", "pace", "quota"))
     parser.add_argument("titles", nargs="*")
     parser.add_argument("--meaning", help="Which subject one asked title means, when another one bears it")
     parser.add_argument("--site", help="The site where an invited person signs in")
     args = parser.parse_args()
     if args.action == "pace" and (len(args.titles) > 1 or set(args.titles) - {"work", "rest"}):
         parser.error("pace takes work, rest or nothing")
-    if args.action != "pace" and bool(args.titles) != (args.action in ("ask", "complete", "choose", "question", "answer", "allow", "invite")) or args.action == "choose" and len(args.titles) != 2 or args.action == "invite" and len(args.titles) != 1:
+    if args.action == "quota" and len(args.titles) > 1:
+        parser.error("quota takes one percent or nothing")
+    if args.action not in ("pace", "quota") and bool(args.titles) != (args.action in ("ask", "complete", "choose", "question", "answer", "allow", "invite")) or args.action == "choose" and len(args.titles) != 2 or args.action == "invite" and len(args.titles) != 1:
         parser.error("ask and complete need titles, question needs words, choose needs a request and an answer, answer and allow need a request, the others take nothing")
     if args.meaning and (args.action != "ask" or len(args.titles) != 1):
         parser.error("--meaning goes with one asked title")
@@ -230,6 +249,8 @@ def main():
         print(start())
     elif args.action == "invite":
         print("https://share.forge.sowapps.com/omniscenda/" + invite(args.titles[0], args.site))
+    elif args.action == "quota":
+        print(quota(*args.titles))
     elif args.action == "pace":
         print(pace(*args.titles))
     elif args.action == "resume":

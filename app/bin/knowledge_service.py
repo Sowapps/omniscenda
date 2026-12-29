@@ -49,12 +49,14 @@ FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
 
 
 class Service:
-    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=host_room.refusal, link=None, survey=None, reader=None):
+    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=None, link=None, survey=None, reader=None):
         self.home, self.clock = Path(home), clock
         self.exchange = exchange or Exchange(home, say=self.say)
         self.acquire = acquire or self.start
         self.probe = probe or self.check
-        self.room, self.link, self.survey = room, link or self.start_links, survey or self.start_survey
+        # The setting is read at each look, so a change needs no new start.
+        self.room = room or (lambda running, windows=None: host_room.refusal(running, windows, host_room.kept(self.home)))
+        self.link, self.survey = link or self.start_links, survey or self.start_survey
         self.reader, self.asking = reader or self.read, None  # One question at a time, beside the writings.
         self.surveyed = (None, 0)  # The edition whose subjects are all checked, and when it was looked at.
         self.probed = self.launched = 0
