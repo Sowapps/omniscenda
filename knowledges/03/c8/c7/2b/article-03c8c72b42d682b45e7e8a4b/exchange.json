@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "En mathématiques, la fraction est une écriture d'un nombre comme quotient de deux entiers, un numérateur et un dénominateur non nul.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/nombres",
+  "alias": "fraction",
+  "filename": "article-03c8c72b42d682b45e7e8a4b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1fdabd57c3d7d4068b95a531968e3dd74c0a2bcf2003ce978b2487f8e9f9dc75",
+    "layout.json": "1137eb6ab6563331c53e891661f4f0a70b529574eb755fded62d1f522749eefc",
+    "links.json": "6562d603b825d106ff308256dbfc38a292f28ebc86e1d15f70c262b7803b91e7",
+    "record.json": "21fa4f0545ce98c682244ce2a45917a5e93bc21cbad75fdb46889433f7d5807e"
+  }
+}

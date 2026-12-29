@@ -1,0 +1,220 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-03c8c72b42d682b45e7e8a4b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En mathématiques, une fraction est l'écriture d'un nombre comme quotient de deux entiers : le numérateur, placé au-dessus de la barre, et le dénominateur, placé au-dessous, qui ne peut pas être nul. Elle sert souvent à décrire une partie d'un tout : « deux tiers » désigne deux des trois parts égales d'une même unité. Un même nombre admet plusieurs écritures fractionnaires, dont une forme simplifiée, dite irréductible. Des fractions étaient déjà notées dans l'Égypte antique, sous une forme très différente de la nôtre.",
+  "leadRefs": [
+    "source-cff2296922d1736813e733a0",
+    "source-727ee66c5cb9b0f81615735a",
+    "source-f499744ebfa3c86ce785efc5",
+    "source-aa241fb02285d01408b87531"
+  ],
+  "policy": {
+    "attribution": "Fraction",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Lire une fraction",
+      "refs": [
+        "source-727ee66c5cb9b0f81615735a",
+        "source-f499744ebfa3c86ce785efc5"
+      ],
+      "text": "Une fraction peut se lire de deux façons. La première est celle du partage : le dénominateur indique en combien de parts égales on a divisé le tout, et le numérateur combien de ces parts on retient. L'égalité des parts est essentielle : une pizza coupée en trois morceaux inégaux ne donne pas des tiers.\n\nLa seconde lecture est celle de la division : le numérateur est le nombre que l'on divise, le dénominateur celui par lequel on divise. La barre de fraction joue alors aussi le rôle de parenthèses. Si des calculs figurent au-dessus ou au-dessous, on les effectue séparément avant de diviser.\n\nUne fraction n'est pas forcément plus petite que l'unité. Dans 12/10, le numérateur dépasse le dénominateur : on prend douze parts alors qu'il en suffit de dix pour former un tout, et le nombre est donc plus grand que un."
+    },
+    {
+      "heading": "Fractions égales et forme irréductible",
+      "refs": [
+        "source-727ee66c5cb9b0f81615735a",
+        "source-2619d130d4a1b29b6aff1d24",
+        "source-f499744ebfa3c86ce785efc5"
+      ],
+      "text": "Couper une pizza en deux et en prendre une part, ou la couper en huit et en prendre quatre, revient à prendre la même quantité. Les deux fractions sont dites équivalentes, ou égales. Plus généralement, on ne change pas la valeur d'une fraction en multipliant son numérateur et son dénominateur par un même nombre non nul. Ainsi, 50/100, 5/10, 2/4 et 1/2 représentent le même nombre.\n\nSimplifier consiste à faire le chemin inverse : on divise les deux termes par un diviseur qui leur est commun. Quand ils n'ont plus d'autre diviseur commun que 1, la fraction est irréductible. Dans la série précédente, seule 1/2 l'est. On peut y parvenir par étapes, ou en une seule fois en divisant les deux termes par leur plus grand commun diviseur, abrégé en PGCD."
+    },
+    {
+      "heading": "Calculer avec des fractions",
+      "refs": [
+        "source-2619d130d4a1b29b6aff1d24",
+        "source-727ee66c5cb9b0f81615735a",
+        "source-f499744ebfa3c86ce785efc5",
+        "source-aa241fb02285d01408b87531"
+      ],
+      "text": "On ne peut additionner ou soustraire directement les numérateurs que si les fractions ont le même dénominateur, c'est-à-dire si elles comptent des parts de même taille. Sinon, on les remplace d'abord par des fractions égales de même dénominateur. Pour calculer 1/2 + 1/4, on écrit 1/2 sous la forme 2/4 ; la somme vaut alors 3/4. Additionner les dénominateurs entre eux serait une erreur.\n\nLa multiplication ne demande pas de dénominateur commun : on multiplie les numérateurs entre eux et les dénominateurs entre eux.\n\nPour diviser par une fraction, on multiplie par son inverse, obtenu en échangeant le numérateur et le dénominateur. Cet échange suppose que la fraction par laquelle on divise ne soit pas nulle. Diviser par un demi revient ainsi à multiplier par deux, et le résultat est alors plus grand que le nombre positif de départ."
+    },
+    {
+      "heading": "Fractions, nombres rationnels et décimaux",
+      "refs": [
+        "source-cff2296922d1736813e733a0",
+        "source-f499744ebfa3c86ce785efc5",
+        "source-75f2024db446bcbd21157db3"
+      ],
+      "text": "La fraction est une écriture ; le nombre qu'elle représente est appelé nombre rationnel. Est rationnel tout nombre que l'on peut écrire a/b, où a et b sont des entiers et b n'est pas nul. Les entiers en font partie, puisqu'on peut leur donner le dénominateur un.\n\nUn nombre rationnel peut aussi s'écrire autrement qu'avec une barre. La moitié se note 1/2 ou 0,5 ; les proportions et les pourcentages expriment eux aussi des rapports de ce genre. Une revue de recherches publiée en 2026 dans Psychonomic Bulletin & Review range ainsi fractions, nombres décimaux et pourcentages parmi les expressions des nombres rationnels.\n\nL'écriture décimale d'un nombre rationnel ne tombe pas toujours juste. Soit elle s'arrête, comme pour la moitié, soit un chiffre ou un groupe de chiffres finit par s'y répéter sans fin : pour un tiers, on écrit zéro, une virgule, puis des trois à l'infini. À l'inverse, un nombre dont l'écriture décimale ne s'arrête pas et ne se répète pas ne peut pas être le quotient de deux entiers. On l'appelle nombre irrationnel. C'est le cas de pi, qui sert à décrire les cercles."
+    },
+    {
+      "heading": "Des notations antiques à l'écriture superposée",
+      "refs": [
+        "source-aa241fb02285d01408b87531",
+        "source-32c804b9d923fd689e5985f8",
+        "source-1cac0e1066fe1bba704c78ca",
+        "source-1bdbd413417f60d3222802ef"
+      ],
+      "text": "Le mot vient du latin fractio, qui évoque l'action de rompre. Selon le site éducatif NRICH, les Égyptiens notaient des fractions dès 1800 av. J.-C. Leur système reposait sur les fractions unitaires, celles dont le numérateur est 1, signalées par le dessin d'une bouche placé au-dessus d'un nombre. Dans la présentation simplifiée qu'en donne NRICH, les autres quantités s'écrivaient comme des sommes de fractions unitaires toutes différentes : 3/4 devenait 1/2 + 1/4, mais 2/7 ne pouvait pas s'écrire 1/7 + 1/7. La règle avait pourtant des exceptions : d'après l'encyclopédie Wikipédia, deux tiers et trois quarts avaient aussi leur propre signe, qui pouvait entrer dans ces sommes. Les calculs s'appuyaient sur des tables. Le papyrus de Rhind, grand document mathématique égyptien, en contient une qui donne le double de fractions unitaires.\n\nLes Babyloniens, établis dans l'actuel Irak, prolongeaient leur numération en base 60 par des soixantièmes, comme nous le faisons avec les dixièmes. Faute de signe équivalent à la virgule, un même nombre pouvait se lire de plusieurs manières ; l'emploi d'un zéro pour marquer une place vide, que NRICH situe vers 311 av. J.-C., n'a levé qu'une partie de l'ambiguïté. La base 60 sert encore à mesurer le temps et les angles.\n\nÀ Rome, les fractions se disaient avec des mots tirés d'une unité de poids, l'as, divisée en douze onces : uncia pour 1/12, semis pour 6/12.\n\nToujours selon NRICH, notre écriture vient de l'Inde, où le numérateur était placé au-dessus du dénominateur, sans trait entre les deux. D'après l'encyclopédie Wikipédia, la barre horizontale est attestée pour la première fois chez Al-Hassar, un mathématicien musulman de Fès, au Maroc, actif vers 1200. On la retrouve peu après, au XIIIe siècle, chez le mathématicien Leonardo Fibonacci. Cette première attestation ne prouve pas qu'Al-Hassar ait lui-même inventé la barre."
+    },
+    {
+      "heading": "Pourquoi les fractions sont difficiles à apprendre",
+      "refs": [
+        "source-cff2296922d1736813e733a0"
+      ],
+      "text": "La revue publiée en 2026 dans Psychonomic Bulletin & Review rappelle que les nombres rationnels comptent parmi les sujets les plus ardus de l'école élémentaire. Les difficultés persistent souvent à l'âge adulte : des étudiants se trompent encore en comparant des fractions, et de futurs enseignants peinent à expliquer ce que signifie diviser une fraction par une autre. Selon les travaux qu'elle cite, la maîtrise de ces nombres aide aussi à prédire la réussite en algèbre. Un tel lien statistique ne prouve pas, à lui seul, que l'une cause l'autre.\n\nParmi les explications discutées figure le biais des nombres naturels : l'élève applique aux fractions les habitudes acquises en comptant. Il peut ainsi croire qu'un quart dépasse un tiers parce que quatre dépasse trois, alors que des parts plus nombreuses sont plus petites. Une autre hypothèse invoque la charge cognitive : il faut combiner numérateur et dénominateur pour se représenter une seule grandeur, ce qui sollicite fortement l'attention. Les auteurs précisent que ces hypothèses ne s'excluent pas.\n\nLeur synthèse d'études d'imagerie cérébrale associe le traitement des fractions et des décimaux à des régions frontales et pariétales, en particulier au sillon intrapariétal, un repli du cortex également lié au traitement des nombres naturels. Ils jugent toutefois que d'autres études restent nécessaires pour démêler le rôle de chaque mécanisme."
+    }
+  ],
+  "slug": "article-03c8c72b42d682b45e7e8a4b",
+  "sources": [
+    {
+      "edition": "PMC13269167 · 2026-12-29 · 349d30cf22f6308cb733484cace12b5ef34f553d8d14473a7238e162c15d783b",
+      "id": "source-cff2296922d1736813e733a0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13269167.1/PMC13269167.1.xml",
+      "policy": {
+        "attribution": "Rational numbers: A systematic review and ALE meta-analysis of the neuroimaging of fraction and decimal processing in the brain · PMC13269167 · 2026-12-29 · 349d30cf22f6308cb733484cace12b5ef34f553d8d14473a7238e162c15d783b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rational numbers: A systematic review and ALE meta-analysis of the neuroimaging of fraction and decimal processing in the brain · PMC13269167 · 2026-12-29 · 349d30cf22f6308cb733484cace12b5ef34f553d8d14473a7238e162c15d783b",
+      "url": ""
+    },
+    {
+      "edition": "web-549940f877a9c3bf · 2026-12-29 · 889939273587e08fb1f8a567da44d8b1f4d5c5a3c109a031b40e5d0505bea888",
+      "id": "source-727ee66c5cb9b0f81615735a",
+      "locator": "https://openstax.org/books/elementary-algebra/pages/1-5-visualize-fractions",
+      "policy": {
+        "attribution": "1.5 Visualize Fractions - Elementary Algebra | OpenStax · web-549940f877a9c3bf · 2026-12-29 · 889939273587e08fb1f8a567da44d8b1f4d5c5a3c109a031b40e5d0505bea888",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1.5 Visualize Fractions - Elementary Algebra | OpenStax · web-549940f877a9c3bf · 2026-12-29 · 889939273587e08fb1f8a567da44d8b1f4d5c5a3c109a031b40e5d0505bea888",
+      "url": ""
+    },
+    {
+      "edition": "web-a3f98630c19a2d99 · 2026-12-29 · d6c9f6cf32825e6b869dc0a5364a8fb1c4e023023b663d0472f1591450e8880b",
+      "id": "source-f499744ebfa3c86ce785efc5",
+      "locator": "https://www.dcode.fr/fraction-irreductible",
+      "policy": {
+        "attribution": "Fraction Irréductible - Calculatrice et Simplification en Ligne · web-a3f98630c19a2d99 · 2026-12-29 · d6c9f6cf32825e6b869dc0a5364a8fb1c4e023023b663d0472f1591450e8880b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fraction Irréductible - Calculatrice et Simplification en Ligne · web-a3f98630c19a2d99 · 2026-12-29 · d6c9f6cf32825e6b869dc0a5364a8fb1c4e023023b663d0472f1591450e8880b",
+      "url": ""
+    },
+    {
+      "edition": "web-e02db9ce59a70e37 · 2026-12-29 · 6a967f366b658e77c19d3edd62ae70a5485045f482c0e6f4b49d336ac03304a5",
+      "id": "source-aa241fb02285d01408b87531",
+      "locator": "https://nrich.maths.org/articles/history-fractions",
+      "policy": {
+        "attribution": "History of Fractions · web-e02db9ce59a70e37 · 2026-12-29 · 6a967f366b658e77c19d3edd62ae70a5485045f482c0e6f4b49d336ac03304a5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Fractions · web-e02db9ce59a70e37 · 2026-12-29 · 6a967f366b658e77c19d3edd62ae70a5485045f482c0e6f4b49d336ac03304a5",
+      "url": ""
+    },
+    {
+      "edition": "web-6797ff98556fb96e · 2026-12-29 · 25ae9f43e9e1b5f737336d332463ac3628d063b6bae2674154285575d09dae06",
+      "id": "source-2619d130d4a1b29b6aff1d24",
+      "locator": "https://www.nomadeducation.fr/revisions/3eme-prepa-metiers-tout-le-programme-de-3eme-prepa-lbb16d92/fractions-cy6fef94",
+      "policy": {
+        "attribution": "Fractions - 3è prépa-métiers - Nomad Education · web-6797ff98556fb96e · 2026-12-29 · 25ae9f43e9e1b5f737336d332463ac3628d063b6bae2674154285575d09dae06",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fractions - 3è prépa-métiers - Nomad Education · web-6797ff98556fb96e · 2026-12-29 · 25ae9f43e9e1b5f737336d332463ac3628d063b6bae2674154285575d09dae06",
+      "url": ""
+    },
+    {
+      "edition": "web-3fd92ea8470898a7 · 2026-12-29 · 6694b7db75b8ac815669a13817f7fb854af7a352b6da946861bf61c1189e4257",
+      "id": "source-75f2024db446bcbd21157db3",
+      "locator": "https://openstax.org/books/elementary-algebra/pages/1-8-the-real-numbers",
+      "policy": {
+        "attribution": "1.8 The Real Numbers - Elementary Algebra | OpenStax · web-3fd92ea8470898a7 · 2026-12-29 · 6694b7db75b8ac815669a13817f7fb854af7a352b6da946861bf61c1189e4257",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1.8 The Real Numbers - Elementary Algebra | OpenStax · web-3fd92ea8470898a7 · 2026-12-29 · 6694b7db75b8ac815669a13817f7fb854af7a352b6da946861bf61c1189e4257",
+      "url": ""
+    },
+    {
+      "edition": "web-6d439131034f05cb · 2026-12-29 · 8cb1c11c6776dc30edb137a9d24590a0b691bc530729ae35fdbd630a44ce9040",
+      "id": "source-32c804b9d923fd689e5985f8",
+      "locator": "https://mathcs.clarku.edu/~djoyce/ma105/2byn.html",
+      "policy": {
+        "attribution": "History of Mathematics: Recto table · web-6d439131034f05cb · 2026-12-29 · 8cb1c11c6776dc30edb137a9d24590a0b691bc530729ae35fdbd630a44ce9040",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Mathematics: Recto table · web-6d439131034f05cb · 2026-12-29 · 8cb1c11c6776dc30edb137a9d24590a0b691bc530729ae35fdbd630a44ce9040",
+      "url": ""
+    },
+    {
+      "edition": "web-8425f4c20f930119 · 2026-12-29 · 49c737d08ba1507aa0fdce9c679acdda16abca83fcb9946dfaba681042958d0c",
+      "id": "source-1cac0e1066fe1bba704c78ca",
+      "locator": "https://en.wikipedia.org/wiki/Egyptian_fraction",
+      "policy": {
+        "attribution": "Egyptian fraction - Wikipedia · web-8425f4c20f930119 · 2026-12-29 · 49c737d08ba1507aa0fdce9c679acdda16abca83fcb9946dfaba681042958d0c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Egyptian fraction - Wikipedia · web-8425f4c20f930119 · 2026-12-29 · 49c737d08ba1507aa0fdce9c679acdda16abca83fcb9946dfaba681042958d0c",
+      "url": ""
+    },
+    {
+      "edition": "web-81c5d6f85c123dc2 · 2026-12-29 · ed5501dc9f3e755b7beb8d7fc98b9aaf1b63407d49aa1e3cc3b03504d525c607",
+      "id": "source-1bdbd413417f60d3222802ef",
+      "locator": "https://en.wikipedia.org/wiki/Fraction",
+      "policy": {
+        "attribution": "Fraction - Wikipedia · web-81c5d6f85c123dc2 · 2026-12-29 · ed5501dc9f3e755b7beb8d7fc98b9aaf1b63407d49aa1e3cc3b03504d525c607",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fraction - Wikipedia · web-81c5d6f85c123dc2 · 2026-12-29 · ed5501dc9f3e755b7beb8d7fc98b9aaf1b63407d49aa1e3cc3b03504d525c607",
+      "url": ""
+    }
+  ],
+  "title": "Fraction",
+  "type": "Article"
+}
