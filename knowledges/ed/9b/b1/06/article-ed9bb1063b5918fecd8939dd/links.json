@@ -37,7 +37,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "378f14125ebdf59d29f34f1a3e29c93fe88e4ff82e4c9fb37d525729ce4edc6b": [
+      [
+        884,
+        890,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Apprentissage par transfert",
     "proper": false,
