@@ -1,0 +1,66 @@
+{
+  "texts": {
+    "c3dae06197a9c378c1fcb342279daf5d20a1be400954e0f648ffe3ec998cf11b": [
+      [
+        810,
+        817,
+        "article-8497396e7682c087e70a9158"
+      ]
+    ],
+    "9bf98e42ef10fba4ad8499bd7182bdb4c56342d12342b89d9fe165663e810d38": [
+      [
+        301,
+        335,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "141e61e5dd87e04eafa3e65a0668678e047db3b38063f6f4f361616036befeed": [
+      [
+        655,
+        662,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "e112f46cbfab36ef52b676aacf5be166f999f7dc3238041bf6087f0a16d0f293": [
+      [
+        541,
+        547,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "d27852ee46767f9a9c549800479ed08849d8d7fb7000762e2744709567f76236": [
+      [
+        175,
+        187,
+        "article-b6b32fbe03e260bc929071f9"
+      ],
+      [
+        652,
+        664,
+        "article-b6b32fbe03e260bc929071f9"
+      ]
+    ],
+    "e805362cc39eca9b75e5d174dc335e73ab50fb18458be5d268eb44cb6ec69fb1": [
+      [
+        506,
+        514,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ],
+      [
+        1152,
+        1159,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Thermomètre",
+    "proper": false,
+    "forms": [
+      "Thermomètre",
+      "thermomètres"
+    ]
+  }
+}
