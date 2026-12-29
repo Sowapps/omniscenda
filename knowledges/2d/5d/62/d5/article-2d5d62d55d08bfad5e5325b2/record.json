@@ -1,0 +1,165 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2d5d62d55d08bfad5e5325b2",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La décantation est une étape du traitement des eaux potables ou usées au cours de laquelle les matières en suspension, c'est-à-dire les particules solides portées par l'eau, se déposent au fond d'un bassin sous l'effet de leur poids. Elle retient surtout les particules les plus grosses et les plus denses. Les plus fines, notamment les argiles et les colloïdes, particules trop petites pour tomber seules assez vite, restent en grande partie dans l'eau. La décantation est donc associée à d'autres étapes : la filtration pour l'eau destinée à la consommation, un traitement biologique pour les eaux usées. Elle laisse d'un côté une eau clarifiée, de l'autre un dépôt de boue.",
+  "leadRefs": [
+    "source-b96bc3427ae84b561d49d433",
+    "source-62198eb1d281e2e12669f7cc"
+  ],
+  "policy": {
+    "attribution": "Décantation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Comment les particules se déposent",
+      "refs": [
+        "source-62198eb1d281e2e12669f7cc",
+        "source-983aee7d842beb5af982ce2c"
+      ],
+      "text": "Une particule tombe d'autant plus vite qu'elle est grosse et dense. La loi de Stokes décrit cette relation lorsque l'écoulement est laminaire, c'est-à-dire régulier et sans tourbillons. Les particules très fines tombent trop lentement pour se déposer une à une. Elles peuvent toutefois être retenues si elles s'assemblent en flocs, des amas plus gros qui, eux, décantent. Dans les boues issues du traitement biologique, cet assemblage porte le nom de biofloculation.\n\nLa quantité de matière présente compte aussi. Une étude publiée en 2015 dans l'International Journal of Environmental Research and Public Health distingue deux grandes situations. À faible concentration, les particules isolées ou les flocs tombent à une vitesse qui dépend de leur taille. À forte concentration, la vitesse dépend également de la concentration des boues : la chute est d'abord dite entravée, puis le dépôt se tasse, ce que l'on appelle la compression. Le mouvement est nettement plus lent dans cette dernière phase."
+    },
+    {
+      "heading": "Le débit rapporté à la surface",
+      "refs": [
+        "source-62198eb1d281e2e12669f7cc"
+      ],
+      "text": "Un bassin en service est traversé par un courant. Pour décrire son fonctionnement, on rapporte le débit d'eau à la surface du bassin. Cette grandeur, appelée charge superficielle, s'exprime en mètres cubes par mètre carré et par heure, ce qui équivaut à une vitesse en mètres par heure. On peut la comparer à la vitesse de chute des particules : si le débit est trop fort pour la surface disponible, une partie des matières est emportée avec l'eau.\n\nLe seuil de défaillance dépend des boues à séparer. Un article publié en 2025 dans ACS ES&T Engineering rappelle que, pour les bassins placés après un traitement classique par boues activées, on signale souvent des défaillances à une charge de 1,7 m3/m2/h. Pour les procédés dits à forte charge, où les boues séjournent très peu de temps, elles surviennent souvent à 1 m3/m2/h ou moins. Ces valeurs concernent les eaux usées et ne se transposent pas d'elles-mêmes à l'eau potable. L'installation pilote de cette étude fonctionnait à 0,7 m/h."
+    },
+    {
+      "heading": "Avant la filtration de l'eau potable",
+      "refs": [
+        "source-b96bc3427ae84b561d49d433"
+      ],
+      "text": "Pour une eau de rivière trouble, la décantation allège le travail des filtres. Dans son ouvrage ancien sur la filtration des eaux publiques, qui s'appuie sur des données allant au moins jusqu'à 1894, Allen Hazen explique qu'elle enlève surtout les grosses particules, ce qui réduit fortement le dépôt à la surface des filtres et le coût d'exploitation.\n\nIl donne un ordre de grandeur pour un séjour de 24 heures. La turbidité, c'est-à-dire l'aspect trouble de l'eau, peut baisser jusqu'à 40 %, alors que 70 à 80 % des matières en suspension sont retirées. L'écart s'explique par la taille des particules : les plus grossières pèsent lourd mais troublent peu l'eau, tandis que les argiles, qui la troublent le plus, restent en suspension. Un deuxième jour de repos apporte un gain bien plus faible.\n\nHazen décrit aussi l'effet des crues sur un bassin contenant une journée de réserve, alimenté par un petit cours d'eau. Au début de la crue, l'eau sortante reste claire pendant quelques heures, surtout parce que le bassin contient encore de l'eau arrivée plus tôt. Ensuite, elle peut devenir plus boueuse que celle de la rivière, qui s'éclaircit plus vite. Ces observations portent sur les installations de son époque et ne mesurent pas les performances d'usines modernes."
+    },
+    {
+      "heading": "La décantation primaire des eaux usées",
+      "refs": [
+        "source-62198eb1d281e2e12669f7cc"
+      ],
+      "text": "Dans une station d'épuration, la décantation dite primaire précède le traitement biologique. Elle retire la plus grande partie des solides capables de se déposer d'eux-mêmes. L'eau qui en sort n'est pas épurée pour autant : elle contient encore de petites particules à chute lente et des colloïdes, que l'étape biologique doit capter.\n\nL'étude publiée en 2025 dans ACS ES&T Engineering en fournit un exemple. Le décanteur primaire qui alimentait son pilote retenait l'eau pendant 1 à 2 heures et enlevait environ 50 % des matières en suspension. Ce résultat décrit une installation particulière. Il ne constitue ni une moyenne générale ni une norme."
+    },
+    {
+      "heading": "La décantation secondaire",
+      "refs": [
+        "source-62198eb1d281e2e12669f7cc",
+        "source-983aee7d842beb5af982ce2c"
+      ],
+      "text": "Dans le procédé à boues activées, des microorganismes se développent dans un réacteur et forment des flocs avec les matières qu'ils captent. Un second bassin, appelé décanteur secondaire ou clarificateur, sépare ensuite ces boues de l'eau traitée. Une partie des boues peut être renvoyée dans le réacteur. Si les flocs se forment mal ou décantent mal, des matières organiques partent avec l'eau de sortie.\n\nL'étude de 2025 déjà citée montre le lien entre la biologie et la décantation. Dans son pilote à forte charge, les chercheurs ont comparé deux durées moyennes de séjour des boues. Avec 0,2 jour, l'eau sortante contenait en moyenne 83 mg/L de matières en suspension ; avec 0,8 jour, 21 mg/L. Les flocs du second cas étaient plus gros et plus denses. L'essai, mené sur un seul pilote et avec peu de mesures, ne permet pas de fixer une durée idéale pour toutes les stations."
+    },
+    {
+      "heading": "Le dépôt et l'épaississement des boues",
+      "refs": [
+        "source-983aee7d842beb5af982ce2c"
+      ],
+      "text": "Le décanteur secondaire doit clarifier l'eau, mais aussi concentrer les boues déposées. L'étude de 2015, réalisée sur des boues de cinq stations de Pékin, relie cette aptitude à la structure des flocs. Elle utilise l'indice de volume des boues, un indicateur de leur aptitude à se tasser : les boues dont l'indice est bas ont des flocs plus compacts, décantent et s'épaississent plus vite.\n\nLes remous jouent également. Dans ces essais, une agitation très lente, d'environ 1 tour par minute, favorisait l'épaississement, alors qu'une agitation de 10 à 30 tours par minute le dégradait. Les auteurs proposent donc d'installer à l'entrée des bassins des cloisons à fentes, qui limitent la turbulence, et d'augmenter la hauteur des ouvrages.\n\nLa prévision du tassement reste imparfaite. Selon la même publication, l'équation de Vesilind, formule courante qui relie la vitesse de chute à la concentration, ignore la compression et conduit en général à des erreurs sur la concentration des boues dans les ouvrages réels."
+    },
+    {
+      "heading": "L'évolution des bassins en Europe",
+      "refs": [
+        "source-b96bc3427ae84b561d49d433"
+      ],
+      "text": "Hazen rapporte qu'en 1866, Kirkwood jugeait les bassins de décantation indispensables pour traiter les eaux de rivière troubles. Ce dernier avait visité les usines allemandes de Berlin et d'Altona, construites par des ingénieurs anglais. Les pratiques ont ensuite divergé : selon Hazen, les ingénieurs allemands ont adopté des bassins plus petits, les Anglais des bassins beaucoup plus grands, en partie sans doute pour des raisons locales.\n\nMagdebourg, sur l'Elbe, illustre le choix allemand. L'usine construite en 1876 disposait de bassins de 11 300 000 gallons. En 1894, la moitié avait été transformée en filtres, et la capacité restante correspondait à environ une journée de consommation. L'idée suivie était que la plupart des particules capables de se déposer le font en une journée, et qu'un stockage plus long pouvait favoriser les algues et dégrader l'eau.\n\nLes boues s'accumulaient vite : à Altona, un dépôt épais, formé en trois mois seulement, était signalé en 1890. Ces exemples montrent des usages du XIXe siècle. Ils ne disent pas quand la décantation a été employée pour la première fois."
+    },
+    {
+      "heading": "Ce que la décantation ne fait pas seule",
+      "refs": [
+        "source-b96bc3427ae84b561d49d433",
+        "source-347f07ea2f52306100999b44",
+        "source-1e85137f48f49c405d69c15b"
+      ],
+      "text": "Une eau décantée n'est pas nécessairement une eau potable. Une eau peut perdre l'essentiel de ses matières lourdes et rester trouble. À son époque, Hazen jugeait les filtres à sable adaptés aux eaux de rivière ou de lac peu chargées en sédiments, lorsque l'objectif principal était d'éliminer les bactéries ou ce qui peut transmettre des maladies. Pour les rivières sujettes aux crues et à des eaux modérément boueuses, il estimait souvent avantageux de prévoir aussi des bassins de décantation ou des réservoirs d'eau brute. Le bassin y complète donc le filtre : il retire surtout les plus grosses particules avant la filtration. Les chiffres donnés plus haut pour les matières en suspension ne permettent pas de déduire la part des microbes éliminée par la seule décantation.\n\nLes particules très fines posent un autre problème : elles portent des charges électriques qui les font se repousser, si bien qu'elles se déposent très lentement ou pas du tout. Dans le traitement de l'eau, on peut ajouter un coagulant, le plus souvent un sel de fer ou d'aluminium. Ce produit neutralise ces charges, et les particules peuvent alors s'agglomérer. C'est la coagulation. La floculation, qui la complète, réunit ces premiers amas en flocs plus gros, plus faciles à séparer de l'eau.\n\nLe résultat dépend du produit employé. Dans une étude de laboratoire publiée en 2020 dans la revue Molecules, des coagulants à base d'aluminium ont été comparés à dose égale, et leurs effets évalués notamment au regard des exigences fixées pour l'eau destinée à la consommation. À l'œil, certains formaient de gros flocs, d'autres de petits. Ces essais sur de petits volumes ne permettent pas de chiffrer le gain apporté à la décantation dans une usine d'eau potable."
+    }
+  ],
+  "slug": "article-2d5d62d55d08bfad5e5325b2",
+  "sources": [
+    {
+      "edition": "web-518192346841f0bf · 2026-12-29 · 9a78bb27ff5dbf77a5b2fa4990e795f503cfdcf10be96568c3ee76e035a807a1",
+      "id": "source-b96bc3427ae84b561d49d433",
+      "locator": "https://www.gutenberg.org/files/69025/69025-h/69025-h.htm",
+      "policy": {
+        "attribution": "The Filtration of Public Water-supplies, by Allen Hazen—A Project Gutenberg eBook · web-518192346841f0bf · 2026-12-29 · 9a78bb27ff5dbf77a5b2fa4990e795f503cfdcf10be96568c3ee76e035a807a1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Filtration of Public Water-supplies, by Allen Hazen—A Project Gutenberg eBook · web-518192346841f0bf · 2026-12-29 · 9a78bb27ff5dbf77a5b2fa4990e795f503cfdcf10be96568c3ee76e035a807a1",
+      "url": ""
+    },
+    {
+      "edition": "PMC12707229 · 2026-12-29 · 92c5f0196515547f75174269e8efa479f7c46f121f4fc40d4de339299e85b74c",
+      "id": "source-62198eb1d281e2e12669f7cc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12707229.1/PMC12707229.1.xml",
+      "policy": {
+        "attribution": "Impact of Slowly Biodegradable COD and Loosely Bound Polymeric Substances Accumulation in High-Rate Activated Sludge: Implications for Bioflocculation and Organic Matter Harvesting · PMC12707229 · 2026-12-29 · 92c5f0196515547f75174269e8efa479f7c46f121f4fc40d4de339299e85b74c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Impact of Slowly Biodegradable COD and Loosely Bound Polymeric Substances Accumulation in High-Rate Activated Sludge: Implications for Bioflocculation and Organic Matter Harvesting · PMC12707229 · 2026-12-29 · 92c5f0196515547f75174269e8efa479f7c46f121f4fc40d4de339299e85b74c",
+      "url": ""
+    },
+    {
+      "edition": "PMC4690932 · 2026-12-29 · 980087e269a873d9cbce33b46ed459ba6c5a36749ff20fba7d07558d9c918fa4",
+      "id": "source-983aee7d842beb5af982ce2c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4690932.1/PMC4690932.1.xml",
+      "policy": {
+        "attribution": "Modeling the Activated Sludge—Thickening Process in Secondary Settlers · PMC4690932 · 2026-12-29 · 980087e269a873d9cbce33b46ed459ba6c5a36749ff20fba7d07558d9c918fa4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Modeling the Activated Sludge—Thickening Process in Secondary Settlers · PMC4690932 · 2026-12-29 · 980087e269a873d9cbce33b46ed459ba6c5a36749ff20fba7d07558d9c918fa4",
+      "url": ""
+    },
+    {
+      "edition": "web-f87da957f6903e65 · 2026-12-29 · 210c78a2bac76cd42054c9b5bb5d1951dc05aa84ebf02864cbf957790b02671c",
+      "id": "source-347f07ea2f52306100999b44",
+      "locator": "https://en.wikipedia.org/wiki/Coagulation_(water_treatment)",
+      "policy": {
+        "attribution": "Coagulation (water treatment) - Wikipedia · web-f87da957f6903e65 · 2026-12-29 · 210c78a2bac76cd42054c9b5bb5d1951dc05aa84ebf02864cbf957790b02671c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Coagulation (water treatment) - Wikipedia · web-f87da957f6903e65 · 2026-12-29 · 210c78a2bac76cd42054c9b5bb5d1951dc05aa84ebf02864cbf957790b02671c",
+      "url": ""
+    },
+    {
+      "edition": "PMC7037863 · 2026-12-29 · 46ca1d08ebbfb18ffc1cee493ff9e48e88f4ac4b6119280643ae237392c4560a",
+      "id": "source-1e85137f48f49c405d69c15b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7037863.1/PMC7037863.1.xml",
+      "policy": {
+        "attribution": "Aluminium Drinking Water Treatment Residuals and Their Toxic Impact on Human Health · PMC7037863 · 2026-12-29 · 46ca1d08ebbfb18ffc1cee493ff9e48e88f4ac4b6119280643ae237392c4560a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aluminium Drinking Water Treatment Residuals and Their Toxic Impact on Human Health · PMC7037863 · 2026-12-29 · 46ca1d08ebbfb18ffc1cee493ff9e48e88f4ac4b6119280643ae237392c4560a",
+      "url": ""
+    }
+  ],
+  "title": "Décantation",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "La décantation est une étape du traitement des eaux potables ou usées, où les matières en suspension se déposent au fond d'un bassin.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/traitement",
+  "alias": "decantation",
+  "filename": "article-2d5d62d55d08bfad5e5325b2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "58c1da58f5952da7b97144c011a8cccec6ddf33d20584f8845cf55784fe7e0b9",
+    "layout.json": "da033d9fe44b737ebb3fc2d3e31c77c4f91bf7acc4b0c04c3de0a45d3a446ceb",
+    "links.json": "39ee26927aa240c945cfafd1952bea90787f1ef8a1fc07b6a747d58247ae22d2",
+    "record.json": "ea0cc3805328f52d24a197d008fe1e28d92336f34ee5aa555311327be0df7c37"
+  }
+}
