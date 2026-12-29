@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "5419c8afd7d6036d54e682961397b116789a7716df93b4695d0c3bb6a3872f85": [
+      [
+        1258,
+        1264,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Examen clinique",
     "proper": false,
