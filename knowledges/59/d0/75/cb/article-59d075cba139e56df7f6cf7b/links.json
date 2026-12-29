@@ -1,9 +1,51 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "2ae818bb3a30358e6b7fb43b3e4212e0c00008d5d7b19f26cabb6b362ecb0003": [
+      [
+        295,
+        304,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        372,
+        380,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        500,
+        506,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ]
+    ],
+    "d4a80e755ba0c2a0af8b2e16d132ccc248beaaa6abc6b0e9f51913835438d956": [
+      [
+        953,
+        987,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "a1a12bf18cd53ee9adc829af3ae2fe3836a38ed9162932843569b8b746562865": [
+      [
+        945,
+        967,
+        "article-74aa59629fe445ec6391cff4"
+      ]
+    ]
+  },
+  "refused": {
+    "7be81a8667da15c4992cd2ab311a562346a25def50c2bf57efa296d3e20b4675": [
+      [
+        742,
+        758,
+        "article-a5a09675fab31bfcea292fe1"
+      ]
+    ]
+  },
   "names": {
     "title": "Iode alimentaire",
+    "proper": false,
     "forms": [
+      "Iode alimentaire",
       "iode nutritionnel",
       "apport alimentaire en iode"
     ]
