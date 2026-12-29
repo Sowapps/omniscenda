@@ -1,6 +1,6 @@
 # Supervision and engineering assignments
 
-The launcher, its supervision modules and their tests are tracked in `scripts/dev/` at the project root and nowhere else. `local/` holds state only. Never create a private copy, wrapper or alternative launcher.
+The launcher, its supervision modules and their tests are tracked in `scripts/dev/` at the project root and nowhere else. Keep host state in `local/` and temporary experiments in `local/scripts/`. Never create a private copy, wrapper or alternative launcher.
 
 ## Resume without copying a session
 
@@ -11,6 +11,8 @@ On an intentionally new installation without a binding, a normal first launch cr
 Run `python3 -IB tools/dev/inspect-local.py` in the checkout containing local/. Compare again with `python3 -IB tools/dev/inspect-local.py --baseline FILE` using the saved original inventory. Exit 2 lists discrepancies, including any launcher left in local/. The check changes nothing. If a previously bound session is missing, stop and locate its original state.
 
 ## Transfer the supervisor
+
+Before any transfer or `--open`, complete the [read-only preflight](../../../notes/operations.md#read-only-preflight), including expiry and supersession on the same revision.
 
 After an interrupted first launch the interactive launcher finishes a sole Codex binding from the existing thread. This also migrates a single legacy thread. Status remains read-only. A missing holder with another client, active transfer or receipt requires reconciliation. Never infer ownership from a lost record.
 

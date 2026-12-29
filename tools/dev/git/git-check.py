@@ -38,6 +38,10 @@ def specification_review(*revisions):
     return missing
 
 
+def private_host_path(content):
+    return b'/srv/forge/' + b'projects/' in content
+
+
 def staged():
     sp.run(['git','diff','--cached','--check'],cwd=ROOT,check=True)
     names=git('diff','--cached','--name-only','--diff-filter=ACMRT','-z','--no-renames')
@@ -51,6 +55,8 @@ def staged():
         if any(s in path.parts for s in ('local','.codex','.claude','vendor','.git')) or path.suffix in ('.key','.pem') or path.name.startswith('.env'):
             raise ValueError('Review excluded content: '+name)
         content=git('show',':'+name)
+        if private_host_path(content):
+            raise ValueError('Review private FORGE path in ' + name)
         if re.search(rb'-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}|github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{20,}|/mnt/[a-z]/Users/',content):
             raise ValueError('Review sensitive content: '+name)
     sp.run([sys.executable, '-IB', TOOLS.parent/'spec-integrity.py', '--staged'], cwd=ROOT, check=True)

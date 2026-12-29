@@ -1,5 +1,9 @@
 # Decision register
 
+## One source for supervision · 29 December 2026
+
+The operator chose Git as the durable authority for the ADP. Writing each instruction independently into several guides caused conflicting takeover and release instructions. Follow the [workstream method](../governance/README.md#workstreams-and-plans) and the [operating rules](../governance/supervision.md). Original private evidence, client bindings and active operations remain on the host. Archival requires proven disuse and verified recovery. This decision grants no authority to dispose of unmerged work.
+
 ## Links kept apart from the text
 
 The operator approved on 27 December 2026 the plan that answers a [real question](../specifications/target/questions.md). Three roles of the model are kept apart: one reads the question, one writes the answer, one checks it. Showing passages alone was rejected, because nobody had written an answer. Letting the answer add its own facts was rejected too: what the knowledges do not say is written there first, with sources and readers.
@@ -98,3 +102,9 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 The initial records summarize older evidence by date. They do not reconstruct exact approval times or claim that all historic proposals were accepted.
 
 Consult the [original decision scope and chronology](recovered.md) before acting on an earlier decision.
+
+## Reconciliation of development counts · 29 December 2026
+
+The [pending list](../specifications/target/progress.md) and [delivered list](../specifications/current/progress.md) replace the former private counts. Keep all 74 existing items. Add T26–T28 as pending. The tooling candidate marked T24 and T26 done, but the integrated revision lacks its commit and push checks and component tracking. Recheck proof when considering that branch. The candidate proposed 1.6.0 for T05, T06, T14, T15, T17, T18, T21, T22 and T26–T28. Preserve those proposals here pending reconciliation of the stopped plan. Keep the existing version denominator meanwhile. The additional pending items change the project denominator without removing delivered work.
+
+The former list counted D25 as delivered. The [cost trials](../specifications/target/cost.md) establish lower estimated weight for some variants. A blind comparison establishing equivalent quality was absent from the delivery evidence. Keep D25 pending until the comparison is linked. This preserves the identity and target without granting completion credit.

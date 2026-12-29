@@ -4,6 +4,8 @@ Run from the repository root. Everything the operator or the supervisor launches
 
 | Command | Purpose and limits |
 | --- | --- |
+| [Tracking tools](tracking/README.md) | Verify private continuity, append one observation or rule, prepare operator cards and check a specific deployment decision |
+| `python3 -IB scripts/dev/agents/check-agent.py` | Optional DNS, TLS and quota diagnostic. No mission. Unknown quota is reported separately |
 | `scripts/dev/adp.sh` | Open the current holder through the common launcher of the forge. Join its session if it runs, otherwise resume its saved conversation. A conversation open elsewhere is named and never opened twice |
 | `scripts/dev/adp.sh claude` or `codex` | Open that client and make it the holder. Operator only |
 | `scripts/dev/adp.sh --status` | Name the holder without opening a client |
@@ -27,7 +29,7 @@ The launcher works from any directory and through a link. It is the only command
 - Track every script the operator uses, with its test and this table, in the same change. Never hand over a file from `local/` or an unpublished branch.
 - Keep one launcher. Extend `adp.sh` when a state is missing instead of adding another script.
 - When a script refuses, it must name the cause. If it can resolve the situation itself, it does so instead of giving instructions.
-- Put a one-off step in a short readable script under `local/`. Remove it when the work ends.
+- Put a one-off step in a short readable script under `local/scripts/`. Keep experiments there until qualified. Track permanent scripts and tests in Git before retiring the temporary implementation.
 - Compare with the SoHub scripts and guide when either project changes its launcher, and record the compared revision above.
 
 ## Checks
@@ -38,6 +40,7 @@ The launcher works from any directory and through a link. It is the only command
 | `python3 -IB scripts/dev/tests/supervisor.py` | First launch, concurrent rejection, resume and absence of a private launcher |
 | `python3 -IB scripts/dev/tests/acquire.py` | Planned subjects and their chain: place, twins, order, refusals, cuts, stop, quota and volume |
 | `python3 -IB scripts/dev/tests/illustrate.py` | An illustration comes back only after a favorable opinion, with its own words, on the exact edition |
+| `python3 -IB scripts/dev/tests/tracking.py`, `note.py` and `tracking-actions.py` in the same folder | Synthetic private handoff, replay, inventory and decision checks |
 | `python3 -IB scripts/dev/tests/incomplete.py` | A mark names one published edition, and the next one clears it |
 | `python3 -IB scripts/dev/tests/losses.py` | Every kind of loss is named, an addition is not one, and a delivery stops on a loss |
 | `python3 -IB scripts/dev/tests/revise.py` | One command per article: selection, limits, resumption, refusal and exact delivery |
@@ -48,4 +51,4 @@ The launcher works from any directory and through a link. It is the only command
 | `python3 -IB scripts/dev/tests/claude-review.py` | Bounded Claude review |
 | `python3 -IB scripts/dev/tests/telemetry.py` and `usage.py` | Usage records and reports |
 
-They use disposable clients and contact no provider. Run them together. Each finishes within a minute.
+They use disposable clients and contact no provider. Select the relevant checks and run one at a time.
