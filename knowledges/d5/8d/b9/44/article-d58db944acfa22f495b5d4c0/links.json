@@ -27,7 +27,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "54a04ff2a384f9a62a67a1d8968fb8fc4034c2db97ca9483af961656e257c695": [
+      [
+        361,
+        374,
+        "article-28ab23853f79a692ffdb7907"
+      ]
+    ]
+  },
   "names": {
     "title": "Hygiène des mains",
     "proper": false,
