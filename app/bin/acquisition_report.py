@@ -69,9 +69,14 @@ def explain(row, details, now):
     end = now if status == "running" else row.get("updated")
     elapsed = max(0, end - started) if started and end else row.get("seconds")
     cause = next((key for key, value in REASONS.items() if row.get("reason") == value), None)
-    last = (details.get("attempts") or [{}])[-1]
-    if last.get("stop") and cause == "token-limit":
-        cause = "insufficient-headroom"
+    reason = row.get("reason") or ""
+    if reason in ("publication receipt unresolved", "study mandate renewal required"):
+        cause = "publication-uncertain" if reason.startswith("publication") else "renewal-required"
+    prefix, end_mark = "the first draft was interrupted (", ")"
+    if reason.startswith(prefix) and reason.endswith(end_mark + ". Inspect the receipt before resuming"):
+        cause = failure_code(reason[len(prefix):reason.index(end_mark)])
+    elif reason.startswith(prefix) and reason.endswith(end_mark):
+        cause = failure_code(reason[len(prefix):-1])
     if status == "stopped":
         cause, action = "operator-stop", "do-not-restart"
     elif status == "delivered":
@@ -80,13 +85,16 @@ def explain(row, details, now):
         cause = None
         action = {"running":"monitor", "queued":"wait", "choice":"resolve-sense"}[status]
     elif status == "queued":
+        cause = cause or "unclassified"
         action = "wait-for-scheduled-retry"
+    elif cause in ("publication-uncertain", "renewal-required"):
+        action = "inspect-interruption"
     elif cause in ("time-limit", "token-limit", "insufficient-headroom"):
         action = "resume-preserved-work-within-authority"
     elif cause in ("no-progress", "validation-refused"):
         action = "return-objections-to-author"
     else:
-        cause = cause or last.get("failure") or "unclassified"
+        cause = cause or "unclassified"
         action = "inspect-interruption" if cause == "unclassified" else "check-provider-before-resuming"
     return dict(id=row["id"], title=row["title"], status=status, cause=cause, next=action, started=started,
                 elapsed=elapsed, tokens=row.get("tokens"), **details)
@@ -108,7 +116,10 @@ def report(place, data, selection=(), now=None):
             continue
         found.update(keys & wanted)
         try:
-            details = observation(place, row) if not earlier and row["status"] not in ("queued", "choice") else {}
+            inspect = row["status"] != "choice" and (row["status"] != "queued" or row.get("reason"))
+            details = observation(place, row) if not earlier and inspect else {}
+            if details:
+                details["receiptScope"] = "subject-history"
         except (Problem, OSError, ValueError, TypeError, KeyError, IndexError):
             details = dict(receipt="unavailable")
         result.append(explain(row, details, now))

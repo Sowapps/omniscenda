@@ -36,11 +36,11 @@ class Diagnostic(unittest.TestCase):
                 dict(early, title="B", id="deadline", reason="time limit reached"),
                 dict(early, title="C", id="tokens", reason="token limit reached"),
                 dict(early, title="D", id="unknown", reason="a private detail"),
-                dict(early, title="E", id="tools", status="interrupted")]
+                dict(early, title="E", id="tools", status="interrupted",
+                     reason="the first draft was interrupted (codex_search_limit). Inspect the receipt before resuming")]
         self.assertEqual(failure(RuntimeError("Provider unavailable (codex_search_limit).")), "codex_search_limit")
         def observe(place, row):
-            return dict(attempts=[dict(actions=20, opened=5, failure="codex_search_limit"
-                            if row["id"] == "tools" else "unclassified")])
+            return dict(attempts=[dict(actions=20, opened=5, failure="codex_search_limit")])
         with patch.object(queue, "observation", side_effect=observe), patch("model_adapter.invoke") as dispatch:
             data = dict(items=rows, service=dict(running=True))
             for _ in range(2):
@@ -50,6 +50,25 @@ class Diagnostic(unittest.TestCase):
                 self.assertNotIn("private detail", json.dumps(result))
                 self.assertEqual(queue.report(None, data, ["A"])["rows"][0]["id"], "new")
             dispatch.assert_not_called()
+
+    def test_an_earlier_study_is_context_and_never_the_queue_failure(self):
+        import acquisition_report as queue
+        place = self.home / "service"
+        subject = queue.title_id("Example")
+        folder = place / "studies" / subject
+        folder.mkdir(parents=True)
+        home = place / "revise-example-r0-1"
+        path = queue.study_path(home, "general", dict(id=subject, revision=0))
+        path.parent.mkdir(parents=True)
+        private_json(folder / "state.json", dict(homes=[str(home)]))
+        private_json(path, dict(self.study.state, phase="held", turns=[
+            dict(status="failed", stage="study-write", role="author", failure="codex_timeout", started=1, usage={})]))
+        row = dict(id="retry", title="Example", status="queued", at=32, reason="connection lost")
+        data = dict(items=[row], service=dict(running=True))
+        result = queue.report(place, data)["rows"][0]
+        self.assertEqual((result["cause"], result["receiptScope"]), ("unclassified", "subject-history"))
+        self.assertEqual(result["attempts"][0]["failure"], "codex_timeout")
+        self.assertEqual(result["next"], "wait-for-scheduled-retry")
 
     def test_discovery_guide_never_kills_a_draft_check(self):
         from model_adapter import _Turn

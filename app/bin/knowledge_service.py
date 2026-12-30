@@ -476,7 +476,8 @@ class Service:
         # A stopped client or an exhausted allowance is not an editorial decision.
         message = str(reason)
         interrupted = message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
-                                           "OS refused to start", "preparation refused", "OS stopped:"))
+                                           "OS refused to start", "preparation refused", "OS stopped:",
+                                           "publication receipt unresolved", "study mandate renewal required"))
         if interrupted:
             self.close(row["id"], status="interrupted", reason=titles.readable(reason))
         elif self.model["available"]:

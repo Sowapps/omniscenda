@@ -147,6 +147,25 @@ class Titles(unittest.TestCase):
             with self.assertRaisesRegex(Problem, "No readable published knowledge"):
                 self.call("K02", FOUNDER, title="Même titre", complete=True)
 
+    def test_uncertain_publication_never_starts_another_draft(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        run = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X"), 0,
+                                         self.root / "study", self.root)
+        run.save(homes=[str(self.home)])
+        state = dict(phase="reconcile", turns=[dict(status="done")])
+        with patch.object(run, "study", return_value=state), patch.object(run, "investigate") as check:
+            check.return_value = SimpleNamespace(returncode=1)
+            with self.assertRaisesRegex(title_acquisition.Stop, "publication receipt unresolved"):
+                run.edit(15, 1500000)
+            check.assert_called_once_with(self.home, "reconcile")
+            self.assertEqual(run.state["homes"], [str(self.home)])
+            check.return_value = SimpleNamespace(returncode=0)
+            check_state = dict(state, phase="held", reconciled=dict(requests=1))
+            with patch.object(run, "study", side_effect=[state, check_state]):
+                self.assertEqual(run.home(), self.home)
+            self.assertEqual(run.state["homes"], [str(self.home)])
+
     def test_interruption_is_visible_and_never_redispatched_as_an_opinion(self):
         def acquire(row):
             raise exchange.Refused("the first draft was interrupted (codex_timeout)")

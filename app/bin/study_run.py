@@ -199,13 +199,22 @@ class StudyRun:
             # OS itself goes back to the last complete text when only its repair was interrupted.
             kept = study and any(s.get("rejection") == "selection" for s in study.get("editorial", {}).get("retired", []))
             lost = study and study["turns"] and study["turns"][0]["status"] != "done" and not kept
-            # A publication cut before its receipt is never replayed. Keep it for inspection and start again.
-            stuck = study and study["phase"] == "reconcile"
-            if stuck:
-                self.progress("the earlier publication was cut, a new text starts")
-            if not lost and not stuck and (study and study["phase"] == "published" or self.current_mandate(last, bool(study and study["turns"]))):
+            if study and study["phase"] == "reconcile":
+                # Only OS can attest a failed job without effects. A possible
+                # publication must never trigger another draft or delivery.
                 self.same_client(last)
-                return last
+                result = self.investigate(last, "reconcile")
+                need(not result.returncode, "publication receipt unresolved")
+                study = self.study(last)
+                need(study and study["phase"] == "held" and study.get("reconciled"),
+                     "publication receipt unresolved")
+                lost = False
+            if not lost:
+                written = bool(study and study["turns"])
+                if study and study["phase"] == "published" or self.current_mandate(last, written):
+                    self.same_client(last)
+                    return last
+                need(not written, "study mandate renewal required")
         name = f'revise-{self.article["id"].rpartition("-")[2][:12]}-r{self.article["revision"]}-{len(self.state["homes"]) + 1}'
         home = self.place / name
         self.save(homes=[*self.state["homes"], str(home)], clients=self.state.get("clients", {}) | {str(home): {name: os.environ.get(name) for name in CLIENT}})
@@ -245,7 +254,7 @@ class StudyRun:
             if renewed.returncode:
                 if fresh:
                     done[-1].unlink()
-                self.progress("mandate not renewed, a new text starts: " + renewed.stderr.strip()[-200:])
+                self.progress("mandate not renewed: " + renewed.stderr.strip()[-200:])
                 return False
         return True
 

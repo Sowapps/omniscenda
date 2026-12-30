@@ -917,13 +917,12 @@ def exhausted(study, dispatches, *, first=False, reading=False):
         known = [t for t in state["turns"] + [t for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]
                  if volume(t)]
         measured = bool(known) and all(t.get("usage", {}).get("total_tokens") for t in known)
-        floor = min(following, EXPECTED) if measured else following
-        # A previous opinion is a better lower bound than an unrelated long correction.
-        if measured and reading and readings:
-            floor = min(floor, max(readings))
-        if remaining < dispatches * floor:
+        # Measured prior work informs guidance only. Preserve conservative accounting
+        # for an unpriced first request or an earlier dispatch missing its charge.
+        minimum = 1 if measured else UNMEASURED
+        if remaining < minimum:
             state["allowanceStop"] = dict(remaining=remaining, estimated=following, roles=dispatches,
-                                          minimum=floor, reason="insufficient-headroom")
+                                          minimum=minimum, reason="exhausted" if measured else "unpriced")
             return "token-limit"
         state.pop("allowanceStop", None)
     return None

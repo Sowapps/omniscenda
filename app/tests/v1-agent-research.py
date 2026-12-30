@@ -76,7 +76,7 @@ class Connector(unittest.TestCase):
         self.assertIsNone(exhausted(study,1,first=True))
         self.assertIn("330000",study.guide)
         study.tokens=1_000_000
-        self.assertEqual(exhausted(study,2),"token-limit")
+        self.assertIsNone(exhausted(study,2))
         study.tokens=1_100_000
         study.state["editorial"]["retired"][0]["rejection"]="author-rejected"
         self.assertIsNone(exhausted(study,2))
@@ -84,15 +84,18 @@ class Connector(unittest.TestCase):
         study=SimpleNamespace(state=dict(turns=[done(130_000)],editorial=dict(steps=[dict(role="reviewer",turns=[done(60_000)]),
                               dict(role="author",turns=[done(200_000)]),dict(role="validator",turns=[])])),tokens=570_000)
         self.assertIsNone(exhausted(study,2,reading=True))
-        self.assertEqual((exhausted(study,2),exhausted(study,1)),("token-limit",None))
+        self.assertEqual((exhausted(study,2),exhausted(study,1)),(None,None))
         study.tokens=569_999
         self.assertIsNone(exhausted(study,2,reading=True))
         study.tokens=509_999
+        self.assertIsNone(exhausted(study,2,reading=True))
+        self.assertIn("59999",study.guide)
+        study.tokens=390_000
         self.assertEqual(exhausted(study,2,reading=True),"token-limit")
-        self.assertEqual(study.state["allowanceStop"]["minimum"],60_000)
-        # Without a measured reading the usual price applies. A lost measure stays prudent.
+        self.assertEqual(study.state["allowanceStop"]["remaining"],0)
+        # A missing prior reading does not impose a price. A lost charge stays prudent.
         study.tokens,study.state["editorial"]["steps"][0]["turns"]=570_000,[]
-        self.assertEqual(exhausted(study,2,reading=True),"token-limit")
+        self.assertIsNone(exhausted(study,2,reading=True))
         study.state["editorial"]["steps"][0]["turns"]=[dict(status="failed",usage=dict(requests=1))]
         self.assertEqual(exhausted(study,1,reading=True),"token-limit")
         # A refusal with a blank heading stands. An approval with one does not.
