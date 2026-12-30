@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "da1b0d757e75783a64eddf8d8227d8f038fca74c992675e8f27e141bf4037948": [
+      [
+        1029,
+        1036,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Antisepsie",
     "proper": false,
