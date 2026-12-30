@@ -1,0 +1,131 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8b8795bbfa0aa6f07adc26c0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La protéomique est une discipline de la biologie moléculaire qui étudie le protéome, c’est-à-dire l’ensemble des protéines exprimées par une cellule, un tissu ou un organisme dans des conditions données. Elle cherche notamment à identifier ces protéines et à mesurer leur abondance. Le protéome n’est pas un inventaire fixe : sa composition peut changer selon le type de cellule ou son état.",
+  "leadRefs": [
+    "source-81281fa7423a4cde860db5f0",
+    "source-9bc357b0c675fa095bf982e7",
+    "source-c5992d53b252a6244d9b4c5d"
+  ],
+  "policy": {
+    "attribution": "Protéomique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De la cellule à l’organisme",
+      "refs": [
+        "source-9bc357b0c675fa095bf982e7",
+        "source-c5992d53b252a6244d9b4c5d"
+      ],
+      "text": "À l’échelle de la cellule, les mesures individuelles font apparaître des différences que l’analyse de nombreuses cellules réunies peut masquer. La faible quantité de protéines disponible dans une seule cellule rend toutefois les mesures plus difficiles. À l’échelle d’un tissu, l’analyse d’un prélèvement global donne un profil d’ensemble sans nécessairement indiquer quelles cellules portent le signal. Une analyse qui conserve l’information de localisation peut, en revanche, comparer différentes régions du tissu. Le protéome apporte aussi une information distincte de celle du transcriptome, l’ensemble des ARN transcrits : l’abondance d’un ARN ne correspond pas nécessairement à celle de la protéine qu’il code.\n\nÀ l’échelle de l’organisme, une cartographie peut réunir les profils de plusieurs organes. Une étude publiée en 2015 dans PLoS ONE a ainsi identifié 3 481 protéines dans des prélèvements provenant de 12 organes de macaques rhésus. Cette carte est un inventaire des protéines détectées dans les prélèvements étudiés, et non un relevé exhaustif de toutes les protéines de l’animal."
+    },
+    {
+      "heading": "Identification et mesure des protéines",
+      "refs": [
+        "source-81281fa7423a4cde860db5f0",
+        "source-712b849dfab26855566bee84",
+        "source-9bc357b0c675fa095bf982e7"
+      ],
+      "text": "Une méthode courante consiste à découper les protéines en fragments, appelés peptides, puis à séparer ces fragments par chromatographie liquide avant de les analyser par spectrométrie de masse. L’instrument mesure le rapport entre la masse et la charge électrique des peptides ionisés et de leurs fragments. La comparaison de ces mesures avec des profils calculés à partir de séquences connues permet d’identifier les peptides et d’en déduire quelles protéines sont présentes. Une autre approche analyse les protéines intactes par spectrométrie de masse. À l’échelle de la cellule, des méthodes utilisent aussi des anticorps qui reconnaissent des protéines choisies à l’avance.\n\nEn spectrométrie de masse, l’intensité du signal ne traduit pas directement la quantité de matière : certains peptides s’ionisent ou se détectent plus facilement que d’autres. Pour comparer des échantillons, on peut rapprocher les signaux obtenus dans des analyses séparées ou marquer les échantillons avec des isotopes distincts avant de les analyser ensemble. Une synthèse de Mass Spectrometry Reviews situe en 1999 l’introduction des premières méthodes de ce type permettant de mesurer plusieurs échantillons dans une même analyse. Même avec ces outils, l’absence d’un signal ne prouve pas l’absence de la protéine, notamment lorsqu’elle est peu abondante."
+    },
+    {
+      "heading": "Formes des protéines et usages médicaux",
+      "refs": [
+        "source-712b849dfab26855566bee84",
+        "source-6c4c295c948903e459550c0b"
+      ],
+      "text": "La protéomique ne se limite pas à dresser une liste de protéines. Elle peut aussi étudier des modifications chimiques des protéines, comme la glycosylation, qui consiste en l’ajout de sucres. Ces modifications peuvent influer sur le fonctionnement des protéines. Les étudier demande parfois d’isoler les fragments qui les portent avant de les mesurer.\n\nEn médecine, une revue publiée en 2025 dans le Journal of Mass Spectrometry distingue les analyses larges, qui servent notamment à rechercher des marqueurs de maladie, et les analyses ciblées sur des protéines précises. Elle décrit le typage des amyloses, des maladies dans lesquelles des protéines mal repliées s’accumulent dans les tissus sous forme de dépôts amyloïdes. Une fois le dépôt mis en évidence, la spectrométrie de masse peut aider à identifier la protéine qui le constitue. La distinction entre les types d’amylose importe pour le choix du traitement."
+    }
+  ],
+  "slug": "article-8b8795bbfa0aa6f07adc26c0",
+  "sources": [
+    {
+      "edition": "PMC10078755 · 2026-12-30 · b065048fe61facca5eb5c512d75bef9ae858e7e54398a4610a5edfc1e554e7cd",
+      "id": "source-81281fa7423a4cde860db5f0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10078755.1/PMC10078755.1.xml",
+      "policy": {
+        "attribution": "Chemical isotope labeling for quantitative proteomics · PMC10078755 · 2026-12-30 · b065048fe61facca5eb5c512d75bef9ae858e7e54398a4610a5edfc1e554e7cd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chemical isotope labeling for quantitative proteomics · PMC10078755 · 2026-12-30 · b065048fe61facca5eb5c512d75bef9ae858e7e54398a4610a5edfc1e554e7cd",
+      "url": ""
+    },
+    {
+      "edition": "PMC12221870 · 2026-12-30 · f1804dd31064393052f49161e681b48e5139d4dd7be7dfad3cf2270fdb687919",
+      "id": "source-9bc357b0c675fa095bf982e7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12221870.1/PMC12221870.1.xml",
+      "policy": {
+        "attribution": "Mass Spectrometry-based Solutions for Single-cell Proteomics · PMC12221870 · 2026-12-30 · f1804dd31064393052f49161e681b48e5139d4dd7be7dfad3cf2270fdb687919",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mass Spectrometry-based Solutions for Single-cell Proteomics · PMC12221870 · 2026-12-30 · f1804dd31064393052f49161e681b48e5139d4dd7be7dfad3cf2270fdb687919",
+      "url": ""
+    },
+    {
+      "edition": "PMC4431823 · 2026-12-30 · d2734b0055152906f5c276d6a2040ac783ceb84b5190d8b1f2c6786b412baaf9",
+      "id": "source-c5992d53b252a6244d9b4c5d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4431823.1/PMC4431823.1.xml",
+      "policy": {
+        "attribution": "A Draft Map of Rhesus Monkey Tissue Proteome for Biomedical Research · PMC4431823 · 2026-12-30 · d2734b0055152906f5c276d6a2040ac783ceb84b5190d8b1f2c6786b412baaf9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Draft Map of Rhesus Monkey Tissue Proteome for Biomedical Research · PMC4431823 · 2026-12-30 · d2734b0055152906f5c276d6a2040ac783ceb84b5190d8b1f2c6786b412baaf9",
+      "url": ""
+    },
+    {
+      "edition": "PMC11342459 · 2026-12-30 · d84536d5b53d1d7c9acbf9f428e430b4da2a52d9bdf7fd98d77a607678c11af2",
+      "id": "source-712b849dfab26855566bee84",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11342459.1/PMC11342459.1.xml",
+      "policy": {
+        "attribution": "A Tutorial Review of Labeling Methods in Mass Spectrometry-Based Quantitative Proteomics · PMC11342459 · 2026-12-30 · d84536d5b53d1d7c9acbf9f428e430b4da2a52d9bdf7fd98d77a607678c11af2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Tutorial Review of Labeling Methods in Mass Spectrometry-Based Quantitative Proteomics · PMC11342459 · 2026-12-30 · d84536d5b53d1d7c9acbf9f428e430b4da2a52d9bdf7fd98d77a607678c11af2",
+      "url": ""
+    },
+    {
+      "edition": "PMC11836596 · 2026-12-30 · 1ba59bb3a6218c52c7e503d2c120e0173725310d02366538c58deec949ea9578",
+      "id": "source-6c4c295c948903e459550c0b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11836596.1/PMC11836596.1.xml",
+      "policy": {
+        "attribution": "Mass Spectrometry–Based Proteomics in Clinical Diagnosis of Amyloidosis and Multiple Myeloma: A Review (2012–2024) · PMC11836596 · 2026-12-30 · 1ba59bb3a6218c52c7e503d2c120e0173725310d02366538c58deec949ea9578",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mass Spectrometry–Based Proteomics in Clinical Diagnosis of Amyloidosis and Multiple Myeloma: A Review (2012–2024) · PMC11836596 · 2026-12-30 · 1ba59bb3a6218c52c7e503d2c120e0173725310d02366538c58deec949ea9578",
+      "url": ""
+    }
+  ],
+  "title": "Protéomique",
+  "type": "Article"
+}

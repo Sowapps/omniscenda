@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "La protéomique est une discipline de la biologie moléculaire qui étudie l’ensemble des protéines exprimées par une cellule, un tissu ou un organisme.",
+  "navigation": {
+    "trails": {
+      "source-81281fa7423a4cde860db5f0": {
+        "passage": "PMC10078755 body 27",
+        "pmc": "PMC10078755",
+        "doi": "10.1002/mas.21709",
+        "journal": "Mass Spectrometry Reviews",
+        "year": "2021"
+      },
+      "source-9bc357b0c675fa095bf982e7": {
+        "via": "europepmc",
+        "passage": "PMC12221870 body 1",
+        "pmc": "PMC12221870",
+        "doi": "10.1093/gpbjnl/qzaf012",
+        "journal": "Genomics, Proteomics & Bioinformatics",
+        "year": "2025"
+      },
+      "source-c5992d53b252a6244d9b4c5d": {
+        "via": "europepmc",
+        "passage": "PMC4431823 abstract 1",
+        "pmc": "PMC4431823",
+        "doi": "10.1371/journal.pone.0126243",
+        "journal": "PLoS ONE",
+        "year": "2015"
+      },
+      "source-712b849dfab26855566bee84": {
+        "via": "europepmc",
+        "passage": "PMC11342459 body 2",
+        "pmc": "PMC11342459",
+        "doi": "10.1021/acsmeasuresciau.4c00007",
+        "journal": "ACS Measurement Science Au",
+        "year": "2024"
+      },
+      "source-6c4c295c948903e459550c0b": {
+        "via": "europepmc",
+        "passage": "PMC11836596 abstract 1",
+        "pmc": "PMC11836596",
+        "doi": "10.1002/jms.5116",
+        "journal": "Journal of Mass Spectrometry",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/mecanismes-du-vivant",
+  "alias": "proteomique",
+  "filename": "article-8b8795bbfa0aa6f07adc26c0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6802b15c31c9a8baaca11197d6efd7b8bb9d3dd1041a2d4d34294967528cd64a",
+    "layout.json": "7e26b55839db6ec53401bf972633a0d0736734cf182c27e8383eccb22289c3f9",
+    "links.json": "81fdf32296cd2ed4bc7a1937ba62978e46b779ba0049db7ec6b0073e9f75772c",
+    "record.json": "f03a8fc9e7fe52dea5a0f2a926e3d0ffd7db0c1cddfa520cc41e2d6463ef6ddd"
+  }
+}
