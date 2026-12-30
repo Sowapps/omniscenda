@@ -35,7 +35,6 @@ Version in progress: 1.7.0
 | T27 | Socle | Rester léger jusqu'à 5 000 fiches | | [performance.md](performance.md) |
 | T28 | Questions | Comptes et questions du projet sur le site de la forge | | [access.md](access.md) |
 | D25 | Écrire | Écriture moins coûteuse à qualité égale | 1.6.0 | [cost.md](cost.md) |
-| T31 | Administrer | Synchroniser les connaissances à la demande et maîtriser le mode automatique | 1.7.0 | [administration.md](administration.md) |
 | T32 | Administrer | Choisir et restaurer séparément les versions du code et des connaissances | 1.7.0 | [administration.md](administration.md) |
 | T33 | Lire | Relier le bon sujet à Wikipédia et aux institutions reconnues | | [decisions.md](decisions.md) |
 | T34 | Contrôler | Retirer ou remplacer les liens vers un service fermé | | [decisions.md](decisions.md) |

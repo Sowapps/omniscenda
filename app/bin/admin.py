@@ -109,6 +109,16 @@ class Client:
         except Refusal as exc:
             return dict(result, lookup=exc.status)
 
+    def inventory(self):
+        page = self.perform("H06", {"limit": 100})
+        items = page["items"]
+        while page.get("next") is not None:
+            page = self.request("H06", dict(cursor=page["next"], edition=page["edition"], limit=100))
+            items.extend(page["items"])
+        if len(items) != page["total"] or len({row["id"] for row in items}) != len(items):
+            raise Refusal("partial-inventory")
+        return {row["id"]: row for row in items}
+
     def perform(self, op, fields, token=None):
         identity = self.identity()
         if op == "identity":
@@ -121,7 +131,8 @@ class Client:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path)
-    parser.add_argument("action", choices=["identity", *sorted(READ_ACTIONS | CONTROL_ACTIONS)])
+    parser.add_argument("action", choices=["identity", "inventory", "compare", *sorted(READ_ACTIONS | CONTROL_ACTIONS)])
+    parser.add_argument("--other", type=Path, help="Second instance profile for comparison")
     parser.add_argument("--request-id")
     parser.add_argument("--input", action="store_true", help="Read operation parameters as JSON from stdin.")
     args = parser.parse_args()
@@ -130,6 +141,19 @@ def main():
         data = json.load(sys.stdin) if args.input else {}
         if not isinstance(data, dict):
             raise ValueError("Expected object")
+        if args.action == "inventory":
+            for item in client.inventory().values():
+                print(json.dumps(item, ensure_ascii=False))
+            return 0
+        if args.action == "compare":
+            if not args.other:
+                parser.error("Supply --other for comparison.")
+            other = Client(json.loads(private_text(args.other.absolute())))
+            left, right = client.inventory(), other.inventory()
+            for key in sorted(left.keys() | right.keys()):
+                if left.get(key) != right.get(key):
+                    print(json.dumps(dict(id=key, left=left.get(key), right=right.get(key)), ensure_ascii=False))
+            return 0 if left == right else 2
         result = client.perform(args.action, data, args.request_id)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
         return 0 if result.get("authentication", "verified") == "verified" else 1

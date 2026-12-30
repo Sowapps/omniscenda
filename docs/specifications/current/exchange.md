@@ -50,6 +50,8 @@ Tests: `app/tests/v1-titles.py` for the schedule and the service, `app/tests/v1-
 
 ## Settings
 
+On a [bound instance](../../guides/administration.md#bind-the-instance), H03 reports requested mode, transfer, last worker observation and active edition. H04 sets automatic exchange using the current mode revision. H05 commissions one receive under the same revision. H06 supplies a stable inventory. The exchange worker rechecks authority, processes one request at a time and retains interruption evidence. A pause prevents scheduled sends and receives, including shutdown publication, while leaving any transfer in progress to settle. The service setting below remains a hard limit. [Operational instructions](../../guides/administration.md#synchronize-and-compare) describe acknowledgment and recovery.
+
 | Variable | Use |
 | --- | --- |
 | `OS_KNOWLEDGE_HOME` | Knowledge folder, outside the code |

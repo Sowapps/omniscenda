@@ -17,8 +17,10 @@ from v1_supervision import READ_ACTIONS, CONTROL_ACTIONS
 
 
 class Site(handoff["HandoffTest"]):
-    def open(self, name):
+    def open(self, name, exchange=None):
         self.setUp()
+        if exchange:
+            self.env.update(OS_KNOWLEDGE_HOME=str(exchange.folder), OS_KNOWLEDGE_ORIGIN=exchange.origin)
         connect(self.home).close()
         self.founder = self.credential("founder")
         self.name = name
@@ -57,10 +59,10 @@ class Site(handoff["HandoffTest"]):
 
 
 class Administration(unittest.TestCase):
-    def site(self, name="first"):
+    def site(self, name="first", exchange=None):
         site = Site()
         self.addCleanup(site.doCleanups)
-        site.open(name)
+        site.open(name, exchange)
         return site
 
     def test_isolated_instances_and_handover(self):
@@ -171,6 +173,88 @@ class Administration(unittest.TestCase):
         with self.assertRaises(Refusal) as error:
             client.perform("A07", dict(fields, pauseRevision=protected["pause"]["revision"]), "resume-2")
         self.assertEqual(error.exception.status, 403)
+
+
+    def exchanges(self):
+        test = runpy.run_path(str(Path(__file__).with_name("v1-exchange.py")))
+        fixture = test["ExchangeTests"]()
+        self.addCleanup(fixture.doCleanups)
+        fixture.setUp()
+        fixture.connect()
+        return fixture, test
+
+    def test_scheduled_manual_and_restart(self):
+        from knowledge_service import Service
+        fixture, test = self.exchanges()
+        instance = fixture.production
+        site = self.site(exchange=instance)
+        client = site.designate()
+        service = Service(site.home, exchange=instance)
+        initial = client.perform("H03", {})
+        self.assertTrue(initial["automatic"])
+        change = dict(automatic=False, revision=0)
+        self.assertEqual(client.perform("H04", change, "pause"), client.perform("H04", change, "pause"))
+        with self.assertRaises(Refusal):
+            client.request("H04", change, "stale")
+        before = client.inventory()
+        other = self.site("second", fixture.forge).designate()
+        new = test["entry"](4)
+        fixture.accept(fixture.forge, 4, new)
+        fixture.forge.send()
+        self.assertNotEqual(before, other.inventory())
+        instance.status(tried=0)
+        service.step_exchange()
+        self.assertEqual(before, client.inventory())
+        self.assertEqual(service.finish_batch(), "exchange paused")
+        ticket = client.perform("H05", {"revision": 1}, "one-shot")
+        with self.assertRaises(Refusal):
+            client.request("H05", {"revision": 1}, "overlapping")
+        restarted = Service(site.home, exchange=instance)
+        restarted.step_exchange()
+        self.assertEqual(client.perform("H05", {"revision": 1}, "one-shot"), ticket)
+        report = client.perform("H03", {"transfer": ticket["transfer"]})
+        self.assertFalse(report["automatic"])
+        self.assertEqual(report["receipt"]["status"], "completed")
+        self.assertEqual(client.inventory(), other.inventory())
+        self.assertEqual(client.request("H04", dict(automatic=True, revision=1), "resume")["revision"], 2)
+
+    def test_interruption_and_stale_grant(self):
+        from knowledge_service import Service
+        import exchange_control
+        fixture, _ = self.exchanges()
+        site = self.site(exchange=fixture.production)
+        client = site.designate()
+        service = Service(site.home, exchange=fixture.production)
+        client.perform("H04", dict(automatic=False, revision=0), "pause")
+        ticket = client.request("H05", {"revision": 1}, "once")
+        exchange_control.store(service, exchange_control.claim)
+        self.assertEqual(client.request("H03", {})["active"]["status"], "running")
+        service.step_exchange()
+        result = client.request("H03", {"transfer": ticket["transfer"]})
+        self.assertEqual(result["receipt"]["status"], "interrupted")
+        ticket = client.request("H05", {"revision": 1}, "later")
+        site.owner("O08", id=site.grant["id"], revision=1, reason="retire")
+        service.step_exchange()
+        row = service.store(lambda ctx: ctx.get("transfer", ticket["transfer"]), readonly=True)
+        self.assertEqual(row["status"], "refused")
+
+    def test_inventory_and_conflict(self):
+        from knowledge_service import Service
+        fixture, _ = self.exchanges()
+        site = self.site(exchange=fixture.production)
+        client = site.designate()
+        page = client.perform("H06", dict(limit=1))
+        with self.assertRaises(Refusal):
+            client.request("H06", dict(cursor=page["next"], edition="stale"))
+        instance = fixture.production
+        service = Service(site.home, exchange=instance)
+        instance.status(conflicts=[{"title":"private"}])
+        client.request("H04", dict(automatic=False, revision=0), "pause")
+        ticket = client.request("H05", {"revision": 1}, "once")
+        service.step_exchange()
+        result = client.request("H03", {"transfer": ticket["transfer"]})
+        self.assertNotIn("private", json.dumps(result))
+        self.assertEqual(result["receipt"]["status"], "conflict")
 
 
 if __name__ == "__main__":

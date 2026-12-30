@@ -29,6 +29,7 @@ from study_run import DEFAULTS, adopt, end  # noqa: E402
 from v1_core import Context, Problem, connect  # noqa: E402
 import activity  # noqa: E402
 import host_room  # noqa: E402
+import exchange_control  # noqa: E402
 import study_run  # noqa: E402
 import v1_questions as questions  # noqa: E402
 import v1_titles as titles  # noqa: E402
@@ -152,13 +153,21 @@ class Service:
     def exchange_enabled(self):
         return bool(self.exchange.remote) and os.environ.get("OS_KNOWLEDGE_EXCHANGE") != "off"
 
-    def trade(self, action):
+    def trade(self, action, *, manual=False):
         """An exchange that fails is reported and tried again later. Nothing else stops."""
+        monitored = exchange_control.configured(self.home)
+        if monitored:
+            self.exchange_signal(action)
         try:
+            if not manual and not exchange_control.automatic(self):
+                return None
             return getattr(self.exchange, action)()
         except FAULTS as reason:
             self.exchange_problem(action, reason)
             return None
+        finally:
+            if monitored:
+                self.exchange_signal()
 
     def exchange_problem(self, action, reason):
         self.say(f"exchange {action}: {reason}")
@@ -173,6 +182,8 @@ class Service:
         """Only the exchange owner, under its role lock. Never consult or resume the title queue."""
         if not self.exchange_enabled():
             return "exchange disabled"
+        if not exchange_control.automatic(self):
+            return "exchange paused"
         self.exchange.deadline = time.monotonic() + FINAL_SEND
         if stop_by is not None:
             self.exchange.deadline = min(self.exchange.deadline, stop_by)
@@ -197,7 +208,10 @@ class Service:
     def step_exchange(self):
         """Receive every hour or when a title asks for it. Send a full batch, an old one, or the last of a series."""
         self.exchange_signal()
-        if not self.exchange_enabled():
+        if exchange_control.configured(self.home) and exchange_control.process(self):
+            self.exchange_signal()
+            return False
+        if not self.exchange_enabled() or not exchange_control.automatic(self):
             return False
         state, now = self.exchange.status(), self.clock()
         tried = state.get("tried") or 0
@@ -212,10 +226,19 @@ class Service:
             self.trade("send")
         return False
 
-    def exchange_signal(self):
+    def exchange_signal(self, busy=None):
+        if not exchange_control.configured(self.home):
+            return
+        from knowledge_exchange import REMOTE
         state = self.exchange.status()
         now = int(self.clock())
+        exchange = self.exchange
+        remote = exchange.tip(REMOTE) if (exchange.repository / "HEAD").exists() else None
         payload = dict(seen=now, received=state.get("received"), sent=state.get("sent"),
+                       busy=busy, automatic=exchange_control.automatic(self), source="knowledges",
+                       problem=bool(state.get("problem") or state.get("sendProblem")),
+                       commit=state.get("commit"), remote=remote, edition=state.get("edition"),
+                       waiting=state.get("waiting"), conflicts=len(state.get("conflicts") or []),
                        failed=state.get("lastErrorAt"), stopped=not self.exchange_enabled())
         write(self.home / "exchange-health.json", json.dumps(payload).encode())
 
@@ -231,6 +254,8 @@ class Service:
     def refresh(self):
         """Ask the exchange for the last knowledges, so that a title published elsewhere is not written again. Never wait long."""
         if not self.exchange_enabled() or self.clock() - (self.exchange.status().get("received") or 0) < FRESH:
+            return
+        if not exchange_control.automatic(self):
             return
         asked = int(self.clock()) + 1
         self.exchange.status(wanted=max(asked, (self.exchange.status().get("tried") or 0) + 1))

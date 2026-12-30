@@ -46,6 +46,9 @@ def handle(ctx, data):
         return {"instance": config["instance"], "domain": ctx.domain, **status}
     if ctx.op == "H02":
         return diagnostics(ctx, data)
+    if ctx.op in {"H03", "H04", "H05", "H06"}:
+        from exchange_control import control
+        return control(ctx, data)
     raise Problem(403, "Unknown operation.")
 
 

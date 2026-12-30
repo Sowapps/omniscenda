@@ -1,8 +1,9 @@
 """Explicit domain grants and operational views for named supervisors."""
 
 INSPECTION_READS = frozenset({"A02", "A03", "A09", "A16", "W11", "K01"})
-READ_ACTIONS = INSPECTION_READS | {"H01", "H02"}
-CONTROL_ACTIONS = frozenset({"A04", "A05", "A06", "A07", "A08", "W12", "K02", "K03", "K04", "K05"})
+READ_ACTIONS = INSPECTION_READS | {"H01", "H02", "H03", "H06"}
+CONTROL_ACTIONS = frozenset({"A04", "A05", "A06", "A07", "A08", "W12", "K02", "K03", "K04", "K05",
+                             "H04", "H05"})
 PLAN_CHANGES = frozenset({"recurrence", "timeZone", "deadline", "limits", "schedule"})
 
 

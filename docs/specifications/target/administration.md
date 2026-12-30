@@ -23,6 +23,8 @@ Start with [existing account operations](../../../app/manual/accounts.md) and [s
 
 ## Operate the instance
 
+The [per-instance controls](../current/exchange.md#settings) now include one manual receive that preserves the pause. Confirm the worker acknowledgment on each installation separately. The production relay and the application's own exchange worker must be distinguished.
+
 **Operator outcomes.** Inspect the shared agenda, workers, capacity and incidents. Control authorized work across creators within the granted scope. Use the [programme requirements](acquisition.md#production-operation) for scheduling and editorial boundaries. Obtain diagnostics and recent errors for this project on demand. Distinguish application state from hosting telemetry. Make missing evidence explicit.
 
 For knowledge exchange, show the configured source, actual edition, received revision, last successful transfer, pending changes and conflicts. Request an immediate synchronization, disable automatic exchange and re-enable it independently of the acquisition queue. Report work already in flight. A restart must preserve the chosen automatic mode. A scheduled check while disabled must not import changes. Define how a deliberate one-time synchronization behaves while paused before implementation. Follow the [exchange rules](exchange.md) for admission, withdrawals and competing revisions.

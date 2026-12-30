@@ -60,7 +60,14 @@ The host may reject incompatible image or volume changes. Keep the existing web 
 
 For an authorized local exchange, `receive` and `send` can change stored state. Check for pending sends, conflicting revisions and withdrawals first. The service setting `OS_KNOWLEDGE_EXCHANGE=off` disables transfers. A configuration value alone does not prove the running service applied it. Verify the effective mode and last outcome before reporting a stop. Follow [interruption recovery](../specifications/current/exchange.md#stopping-and-restarting) when a receipt is missing. Never force a branch update to settle an unknown outcome.
 
-Restoring an older release does not rewind the knowledge edition. Ordinary exchange retains higher revisions and withdrawals. Remote one-time synchronization, switching automation via API and independent rollbacks by tag, commit or branch are [target requirements](../specifications/target/administration.md#select-and-restore-versions-independently). Do not advertise them as current commands.
+### Synchronize and compare
+
+1. Use H03 to read the mode and revision. H04 accepts `{"revision":0,"automatic":false}` at initial revision zero. Use the actual revision for each change. Confirm the requested mode on a fresh worker observation and check `busy` before assuming a transfer finished. A different scheduler outside OS is beyond this control.
+2. With the new revision, request H05 with `{"revision":1}` to receive once. The request keeps the chosen mode. Supply its returned `transfer` to H03 and check the receipt. A pending request needs a live exchange worker. A stale grant, disabled transport or conflict requires correction. Reconcile an interrupted receipt against both catalogues before requesting another transfer. A replay returns the original submission receipt.
+3. Use `python3 -IB app/bin/admin.py PROFILE inventory` for one JSON row per readable ID or `compare --other SECOND_PROFILE` to list differences. Exit 0 means matching IDs, titles, languages and revisions, 2 means differences, 1 means incomplete evidence. H06 requires the previous edition fingerprint on subsequent pages. Restart on a change. The comparison cannot verify asset bytes.
+4. Resume with H04 and `automatic` true only when appropriate. Keep the local changes and resolve conflicts through the ordinary exchange process. A mode change cannot override host configuration.
+
+Restoring an older release does not rewind the knowledge edition. Ordinary exchange retains higher revisions and withdrawals.
 
 ## Tools to maintain
 
