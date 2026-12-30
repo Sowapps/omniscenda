@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "En biologie cellulaire, les profils moléculaires cellulaires sont des ensembles de mesures qui caractérisent les molécules présentes dans des cellules et leur abondance.",
+  "navigation": {
+    "trails": {
+      "source-417401a726c4eadb92b7a452": {
+        "via": "europepmc",
+        "passage": "PMC10984936 abstract 1",
+        "pmc": "PMC10984936",
+        "doi": "10.1038/s12276-024-01186-2",
+        "journal": "Experimental & Molecular Medicine",
+        "year": "2024"
+      },
+      "source-46d1aa6825b39ddcacbebde5": {
+        "via": "europepmc",
+        "passage": "PMC12645808 abstract 1",
+        "pmc": "PMC12645808",
+        "doi": "10.1002/pmic.202400011",
+        "journal": "Proteomics",
+        "year": "2025"
+      },
+      "source-1624b3e824f524e07f50f6f9": {
+        "via": "europepmc",
+        "passage": "PMC12853170 body 1",
+        "pmc": "PMC12853170",
+        "doi": "10.1016/j.crmeth.2025.101268",
+        "journal": "Cell Reports Methods",
+        "year": "2026"
+      },
+      "source-10c478e1532165cb8eb57405": {
+        "passage": "PMC6582955 body 24",
+        "pmc": "PMC6582955",
+        "doi": "10.15252/msb.20188746",
+        "journal": "Molecular Systems Biology",
+        "year": "2019"
+      },
+      "source-515afff764fd3235ea9eb8fe": {
+        "passage": "PMC8121667 body 2",
+        "pmc": "PMC8121667",
+        "doi": "10.1038/s41591-021-01329-2",
+        "journal": "Nature Medicine",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "profils-moleculaires-cellulaires",
+  "filename": "article-efe41f1850183b08cfeb3c03.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1cc4108829060f9376007af22ce2b8d8675e48a83d160c03383fb64621f5e169",
+    "layout.json": "4e01c0c76aff6ae85ba039448424a2f90df729c2e44689ca7d54ec6607e0efcc",
+    "links.json": "ccd8b680028a0b9bebaabae9e0d3223542806b5af11bf725ccb753d5e25e1d33",
+    "record.json": "8a2969c04bf338f50712a74aa755fa788b5c0e46c474bddd4433d852cf470e51"
+  }
+}

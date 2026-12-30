@@ -1,0 +1,139 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-efe41f1850183b08cfeb3c03",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En biologie cellulaire, les profils moléculaires cellulaires sont des ensembles de mesures qui renseignent, selon la méthode, sur l’identité, l’abondance ou les modifications chimiques des molécules observées. Un profil peut porter sur un échantillon de cellules analysées ensemble ou sur une cellule individuelle. Dans le premier cas, le signal global peut masquer des différences entre cellules ; dans le second, les profils permettent de rechercher ces différences au sein d’un même échantillon.",
+  "leadRefs": [
+    "source-417401a726c4eadb92b7a452",
+    "source-46d1aa6825b39ddcacbebde5",
+    "source-1624b3e824f524e07f50f6f9"
+  ],
+  "policy": {
+    "attribution": "Profils moléculaires cellulaires",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Molécules étudiées",
+      "refs": [
+        "source-417401a726c4eadb92b7a452",
+        "source-1624b3e824f524e07f50f6f9",
+        "source-46d1aa6825b39ddcacbebde5"
+      ],
+      "text": "Un profil génomique peut renseigner sur le nombre de copies de certaines régions de l’ADN. Un profil épigénomique peut renseigner sur la méthylation, une modification chimique de l’ADN qui ne change pas sa séquence. Un profil transcriptomique renseigne sur les ARN produits par les cellules ; un profil protéomique, sur leurs protéines ; un profil métabolomique, sur de petites molécules, les métabolites, qui reflètent leur activité biochimique. Ces mesures décrivent des aspects complémentaires de la cellule : l’abondance d’un ARN messager ne correspond pas nécessairement à celle de la protéine dont il porte les instructions. Les approches dites multiomiques peuvent réunir plusieurs catégories de mesures dans une même cellule. La méthode CITE-seq, par exemple, associe le séquençage des ARN messagers à la mesure de protéines sélectionnées, reconnues par des anticorps munis d’étiquettes moléculaires."
+    },
+    {
+      "heading": "Signaux et abondances",
+      "refs": [
+        "source-10c478e1532165cb8eb57405",
+        "source-1624b3e824f524e07f50f6f9"
+      ],
+      "text": "Dans un tableau de comptages issu du séquençage des ARN messagers, une valeur non nulle indique que des molécules correspondant au gène ont été captées et comptées. Le nombre obtenu n’est pas pour autant le nombre total de molécules présentes dans la cellule : même deux cellules identiques peuvent donner des comptages différents selon la quantité de matériel captée et séquencée. Une normalisation, c’est-à-dire un ajustement des valeurs, peut servir à comparer les abondances relatives entre cellules. Dans un profil métabolomique obtenu par imagerie de spectrométrie de masse, le signal mesuré est celui d’ions ; il faut distinguer la détection du signal de l’identification de la molécule qui l’a produit. Des molécules de même masse mais de structure différente peuvent rester indiscernables sans analyse complémentaire."
+    },
+    {
+      "heading": "Molécules non mesurées ou non détectées",
+      "refs": [
+        "source-46d1aa6825b39ddcacbebde5",
+        "source-10c478e1532165cb8eb57405"
+      ],
+      "text": "Une molécule peut manquer au profil parce que la méthode ne la recherche pas. Dans une analyse par anticorps, par exemple, seules les protéines visées par les anticorps du test peuvent être mesurées de cette façon. Une molécule peut aussi relever du périmètre de l’analyse sans avoir produit de signal détectable. Ainsi, un comptage nul lors du séquençage des ARN peut résulter du fait qu’aucun exemplaire de l’ARN n’a été capté et séquencé. Le fait qu’une molécule n’ait pas été recherchée ou que son comptage soit nul ne prouve pas qu’elle soit absente de la cellule."
+    },
+    {
+      "heading": "Comparaison des cellules",
+      "refs": [
+        "source-417401a726c4eadb92b7a452",
+        "source-515afff764fd3235ea9eb8fe"
+      ],
+      "text": "Les profils individuels servent à repérer des populations rares et à distinguer des types ou des états cellulaires que l’analyse d’un échantillon en bloc peut masquer. L’identification d’un groupe repose notamment sur des marqueurs, c’est-à-dire des ARN ou des protéines dont l’abondance aide à reconnaître les cellules. Dans une étude publiée en 2021 dans Nature Medicine, les chercheurs ont regroupé des cellules du sang périphérique prélevées dans le cadre d’une étude sur la COVID-19 menée dans des centres britanniques. Ils ont attribué une identité aux groupes à partir d’ARN marqueurs connus, en s’appuyant aussi sur des protéines de surface. Dans cet exemple, les groupes sont issus de la comparaison des profils ; leur identité biologique est ensuite interprétée à l’aide des marqueurs."
+    }
+  ],
+  "slug": "article-efe41f1850183b08cfeb3c03",
+  "sources": [
+    {
+      "edition": "PMC10984936 · 2026-12-30 · 42606587a67269c99b048cb12fa7d0071a545eb661670bd2d233fd70505d3437",
+      "id": "source-417401a726c4eadb92b7a452",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10984936.1/PMC10984936.1.xml",
+      "policy": {
+        "attribution": "Advances in single-cell omics and multiomics for high-resolution molecular profiling · PMC10984936 · 2026-12-30 · 42606587a67269c99b048cb12fa7d0071a545eb661670bd2d233fd70505d3437",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Advances in single-cell omics and multiomics for high-resolution molecular profiling · PMC10984936 · 2026-12-30 · 42606587a67269c99b048cb12fa7d0071a545eb661670bd2d233fd70505d3437",
+      "url": ""
+    },
+    {
+      "edition": "PMC12645808 · 2026-12-30 · a2a12847599946eeacb964b28b1d8a02b9a442399bac4eb552ae2c77376dafba",
+      "id": "source-46d1aa6825b39ddcacbebde5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12645808.1/PMC12645808.1.xml",
+      "policy": {
+        "attribution": "Key Considerations on CITE‐Seq for Single‐Cell Multiomics · PMC12645808 · 2026-12-30 · a2a12847599946eeacb964b28b1d8a02b9a442399bac4eb552ae2c77376dafba",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Key Considerations on CITE‐Seq for Single‐Cell Multiomics · PMC12645808 · 2026-12-30 · a2a12847599946eeacb964b28b1d8a02b9a442399bac4eb552ae2c77376dafba",
+      "url": ""
+    },
+    {
+      "edition": "PMC12853170 · 2026-12-30 · 1185fdd453c99239b51f6b05bf8f7a48249cad05db9deedc49df051cf080417a",
+      "id": "source-1624b3e824f524e07f50f6f9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12853170.1/PMC12853170.1.xml",
+      "policy": {
+        "attribution": "HT SpaceM enables high-throughput mapping of metabolic diversity at the single-cell level · PMC12853170 · 2026-12-30 · 1185fdd453c99239b51f6b05bf8f7a48249cad05db9deedc49df051cf080417a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HT SpaceM enables high-throughput mapping of metabolic diversity at the single-cell level · PMC12853170 · 2026-12-30 · 1185fdd453c99239b51f6b05bf8f7a48249cad05db9deedc49df051cf080417a",
+      "url": ""
+    },
+    {
+      "edition": "PMC6582955 · 2026-12-30 · 7414847ead3b8134ac0e979d8b3423df1446ecb67fa197357e6b5ed733128a4a",
+      "id": "source-10c478e1532165cb8eb57405",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6582955.1/PMC6582955.1.xml",
+      "policy": {
+        "attribution": "Current best practices in single‐cell RNA‐seq analysis: a tutorial · PMC6582955 · 2026-12-30 · 7414847ead3b8134ac0e979d8b3423df1446ecb67fa197357e6b5ed733128a4a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Current best practices in single‐cell RNA‐seq analysis: a tutorial · PMC6582955 · 2026-12-30 · 7414847ead3b8134ac0e979d8b3423df1446ecb67fa197357e6b5ed733128a4a",
+      "url": ""
+    },
+    {
+      "edition": "PMC8121667 · 2026-12-30 · 803d57d7e79ea45bc3966f1bbbb21a4860c2f9840ad200da780681298be9879d",
+      "id": "source-515afff764fd3235ea9eb8fe",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8121667.1/PMC8121667.1.xml",
+      "policy": {
+        "attribution": "Single-cell multi-omics analysis of the immune response in COVID-19 · PMC8121667 · 2026-12-30 · 803d57d7e79ea45bc3966f1bbbb21a4860c2f9840ad200da780681298be9879d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Single-cell multi-omics analysis of the immune response in COVID-19 · PMC8121667 · 2026-12-30 · 803d57d7e79ea45bc3966f1bbbb21a4860c2f9840ad200da780681298be9879d",
+      "url": ""
+    }
+  ],
+  "title": "Profils moléculaires cellulaires",
+  "type": "Article"
+}
