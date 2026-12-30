@@ -1,0 +1,84 @@
+{
+  "clinical": true,
+  "meaning": "Méthodes de biologie moléculaire et de bio-informatique qui analysent ensemble l’ADN, l’ARN ou les protéines de plusieurs individus ou cellules mélangés en un seul échantillon.",
+  "navigation": {
+    "trails": {
+      "source-9dcdac68281a3f0f0e7122a9": {
+        "passage": "PMC3406057 abstract 1",
+        "pmc": "PMC3406057",
+        "doi": "10.1371/journal.pone.0041901",
+        "journal": "PLoS ONE",
+        "year": "2012"
+      },
+      "source-c275a070f8856727dff4ea6e": {
+        "passage": "PMC4604096 abstract 1",
+        "pmc": "PMC4604096",
+        "doi": "10.1371/journal.pone.0140462",
+        "journal": "PLoS ONE",
+        "year": "2015"
+      },
+      "source-71a76852e0ce7557bcb8dbd2": {
+        "via": "europepmc",
+        "passage": "PMC7168886 abstract 3",
+        "pmc": "PMC7168886",
+        "doi": "10.1186/s12864-020-6721-y",
+        "journal": "BMC Genomics",
+        "year": "2020"
+      },
+      "source-1377add55a0f41cb781c1552": {
+        "passage": "PMC6276232 abstract 1",
+        "pmc": "PMC6276232",
+        "doi": "10.1186/s13059-018-1593-z",
+        "journal": "Genome Biology",
+        "year": "2018"
+      },
+      "source-a430b1b727afe0b02c512953": {
+        "passage": "PMC2414484 abstract 1",
+        "pmc": "PMC2414484",
+        "doi": "10.1186/1477-5956-6-16",
+        "journal": "Proteome Science",
+        "year": "2008"
+      },
+      "source-819c7834c6da6aa45597cd4c": {
+        "passage": "PMC9393495 body 2",
+        "pmc": "PMC9393495",
+        "doi": "10.3389/fgene.2022.944501",
+        "journal": "Frontiers in Genetics",
+        "year": "2022"
+      },
+      "source-234ccc79c88c7f73dbe7cbde": {
+        "via": "europepmc",
+        "passage": "PMC11978107 abstract 1",
+        "pmc": "PMC11978107",
+        "doi": "10.1186/s13059-025-03552-3",
+        "journal": "Genome Biology",
+        "year": "2025"
+      },
+      "source-59efca280d59837ce3a287f6": {
+        "passage": "PMC6971924 body 6",
+        "pmc": "PMC6971924",
+        "doi": "10.1186/s12864-020-6478-3",
+        "journal": "BMC Genomics",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "approches-omiques-sur-echantillons-groupes",
+  "filename": "article-f51c810dc5346ec884014b09.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f5b6c847f4bd941f7a3adc3ec38f4f2d90b2629a0e2bebf4470a2024dd7c79f3",
+    "layout.json": "561dc6569b14176c766cb95844d2c4b4ac391329bc46a8c53a2fad7d999fc520",
+    "links.json": "5ef74458cb87efdf642562c9917ee9b1b9f42b5df8faad2e98592229040d55ab",
+    "record.json": "0f11d24240aabb74c43c99579aa71db92c2ca04b2f57391e250cc38160da1b9f"
+  }
+}
