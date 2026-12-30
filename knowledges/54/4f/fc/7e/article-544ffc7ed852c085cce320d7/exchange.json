@@ -1,0 +1,47 @@
+{
+  "clinical": false,
+  "meaning": "Le ballet classique est un genre chorégraphique qui met en scène la technique codifiée de la danse classique, généralement sur un accompagnement musical.",
+  "navigation": {
+    "trails": {
+      "source-bafa8ef415ee57730c886467": {
+        "via": "europepmc",
+        "passage": "PMC2656638 abstract 1",
+        "pmc": "PMC2656638",
+        "doi": "10.1371/journal.pone.0005023",
+        "journal": "PLoS ONE",
+        "year": "2009"
+      },
+      "source-44fa37ffde3cb723a67343f5": {
+        "passage": "paragraph 8"
+      },
+      "source-58041d2f5ea36181252d2161": {
+        "via": "europepmc",
+        "passage": "PMC10616162 body 3",
+        "pmc": "PMC10616162",
+        "doi": "10.1038/s41598-023-44563-z",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-9406f2403b4f4ab14b2c4bdc": {
+        "passage": "paragraph 14"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "ballet-classique",
+  "filename": "article-544ffc7ed852c085cce320d7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "274206895624de64e50f6ae489b30805c382dc8ec6bd1edb016c4242ea72c48c",
+    "layout.json": "5e817ce7350920b92d05a5746606204f4dabe51308121a9ebd511d10ac3b2899",
+    "record.json": "502343e5589a1a7299754b452a1311b316e88de46676cd2c91d2ea85c12caf29"
+  }
+}
