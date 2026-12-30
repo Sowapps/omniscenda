@@ -302,6 +302,15 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     return row["tokens"]
 
 
+def delivery_spent(folder):
+    """The cumulative receipt covers the stage receipts, not an extra charge."""
+    def tokens(name):
+        path = folder / name
+        return json.loads(path.read_bytes()).get("tokens", 0) if path.is_file() else 0
+    return max(tokens("delivery-usage.json"), sum(tokens(name) for name in
+               ("layout.json", "subject.json", "illustration.json")))
+
+
 def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=None, clinical=None, deadline=None, remaining=None, meaning=None, apart=()):
     """Compare, lay out and keep an accepted edition. The former one stays readable until this one is complete."""
     key, number = study["outcome"]["article"], study["outcome"]["articleRevision"]
@@ -330,21 +339,37 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
         need(live.entry == entry, already(live.title))
         # Delivery completed before the receipt. An identical public edition
         # needs no layout or model work, even if a private record disappeared.
-        paid = sum(json.loads(path.read_bytes()).get("tokens", 0)
-                   for path in (folder / "layout.json", folder / "subject.json") if path.is_file())
-        return key, number, paid
+        return key, number, delivery_spent(folder)
     else:
         reject_published(published(catalogue), entry["article"]["title"], need)
     assets, image_tokens, subject_tokens = None, 0, 0
 
+    spent = delivery_spent(folder)
+    review_path = folder / "outline-review.json"
+    reserved = json.loads(review_path.read_bytes()) if review_path.is_file() else {}
+    reserved = reserved.get("counted", reserved.get("tokens", 0))
+
     def bounded(prompt, schema, model, effort, seconds, **options):
+        nonlocal spent
         left = int(deadline - time.time()) if deadline is not None else seconds
         if left <= 0:
             raise DeliveryLimit("time limit reached during delivery")
-        ongoing = (options.get("usage") or {}).get("total_tokens") or 0
-        if remaining is not None and image_tokens + subject_tokens + ongoing >= remaining:
+        if remaining is not None and spent + reserved >= remaining:
             raise DeliveryLimit("token limit reached during delivery")
-        return invoke(prompt, schema, model, effort, min(seconds, left), **options)
+        aggregate = options.pop("usage", None)
+        single = {}
+        try:
+            return invoke(prompt, schema, model, effort, min(seconds, left), usage=single, **options)
+        finally:
+            charged = single.get("total_tokens") or 0
+            if charged:
+                spent += charged
+                private(folder / "delivery-usage.json", dict(tokens=spent))
+            if aggregate is not None:
+                total = (aggregate.get("total_tokens") or 0) + charged
+                aggregate.update(single)
+                if total:
+                    aggregate["total_tokens"] = total
 
     if meaning:
         subject_tokens = checked(folder, entry["article"], meaning, bounded)
@@ -359,8 +384,9 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     alias = base.meta["alias"] if base else tree.folder(entry["article"]["title"], key, {d.meta["alias"] for d in known.values()} | {"omniscenda"})
     layout = layout_once(folder, entry["article"], bounded, say)
     free = int(deadline - time.time()) if deadline else 0
-    left = (remaining or 0) - subject_tokens - image_tokens - layout["tokens"]
-    read_outline(folder, entry["article"], catalogue, bounded, free, say, left)
+    spent = max(spent, subject_tokens + image_tokens + layout["tokens"])
+    # The outline reader has a separate cumulative receipt and debits its prior cost itself.
+    read_outline(folder, entry["article"], catalogue, invoke, free, say, (remaining or 0) - spent)
     from knowledge_trails import trails
     from knowledge_destinations import identity, pending
     navigation = {}
@@ -385,7 +411,7 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
                 raise Later(f"The accepted text is kept, « {dossiers[new[0]].title} » has just been published")
 
         exchange.accept(dossier, new_title=True, twin=twin)
-    return key, number, image_tokens + layout["tokens"] + subject_tokens
+    return key, number, spent
 
 
 def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=None, say=print, run=StudyRun,

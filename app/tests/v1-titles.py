@@ -922,6 +922,24 @@ class Titles(unittest.TestCase):
                     title_acquisition.finish(trade, study, self.root, "physique/optique",
                             self.fail, self.fail, self.root, deadline=old, remaining=left, meaning="Sens")
 
+    def test_a_charged_layout_leaves_no_room_to_dispatch_on_retry(self):
+        trade = self.trade()
+        key = "article-" + "c"*24
+        _, entry = self.fake_run(key, "Exemple", [])
+        study = dict(outcome=dict(article=key, articleRevision=1))
+        for name in ("layout.json", "delivery-usage.json"):
+            (self.root / name).write_text(json.dumps(dict(tokens=10, pending="DeliveryLimit")))
+            self.assertEqual(title_acquisition.delivery_spent(self.root), 10)
+        def attempt(folder, record, invoke, say):
+            with self.assertRaisesRegex(title_acquisition.DeliveryLimit, "token limit"):
+                invoke("prompt", {}, "provider-default", "low", 1)
+            return dict(tokens=10, layout=None)
+        with patch.object(title_acquisition, "accepted", return_value=entry), patch.object(
+                title_acquisition, "layout_once", attempt), patch.object(trade, "accept"):
+            result = title_acquisition.finish(trade, study, self.root, "physique/optique",
+                         self.fail, self.fail, self.root, deadline=time.time()+60, remaining=10)
+        self.assertEqual(result[-1], 10)
+
     def test_layout_skipped_for_time_can_be_retried_during_delivery(self):
         record = dict(lead="Exemple. " * 900, title="Exemple", sections=[])
         def late(*args, **kwargs):
