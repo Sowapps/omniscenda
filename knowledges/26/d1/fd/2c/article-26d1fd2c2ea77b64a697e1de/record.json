@@ -1,0 +1,145 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-26d1fd2c2ea77b64a697e1de",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La Convention de Ramsar, ou Convention sur les zones humides, est un traité international de protection de l’environnement. Adoptée le 2 février 1971 à Ramsar, en Iran, dont elle tire son nom, elle organise l’action nationale et la coopération internationale en faveur de la conservation et de l’utilisation rationnelle des zones humides et de leurs ressources. De portée mondiale, elle associe des mesures visant l’ensemble de ces milieux à la désignation de sites d’importance internationale.",
+  "leadRefs": [
+    "source-48f2cfec3c4fe5d5b8a0c9d9",
+    "source-1a7c1fce4660f776368953ca",
+    "source-75421877bb8eaed9652f99b2"
+  ],
+  "policy": {
+    "attribution": "Convention de Ramsar",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des oiseaux d’eau à la gestion des milieux",
+      "refs": [
+        "source-48f2cfec3c4fe5d5b8a0c9d9",
+        "source-1a7c1fce4660f776368953ca"
+      ],
+      "text": "Le titre adopté à Ramsar mettait l’accent sur les zones humides d’importance internationale, en particulier comme habitats des oiseaux d’eau. La préparation du traité répondait notamment à la destruction de ces milieux et à ses effets sur les populations d’oiseaux. Les milieux concernés sont divers : ils comprennent aussi bien des marais et des lacs que des mangroves, des estuaires et des eaux marines peu profondes. En 2021, une analyse publiée dans Biodiversity and Conservation faisait état de 171 parties. En étudiant les plans stratégiques successifs, ses auteurs ont relevé une place croissante accordée à la gestion de l’eau et ont interprété cette évolution comme un éloignement du mandat d’origine."
+    },
+    {
+      "heading": "La liste des sites Ramsar",
+      "refs": [
+        "source-75421877bb8eaed9652f99b2"
+      ],
+      "text": "Les parties à la Convention désignent des zones humides qui répondent aux critères d’inscription sur la Liste des zones humides d’importance internationale. Ces lieux sont couramment appelés « sites Ramsar ». Le critère 6 fixe un seuil de 1 % des individus d’une population d’une espèce d’oiseau d’eau. Ce type de critère permet d’apprécier l’importance d’un site au-delà de ses limites. Une étude publiée en 2025 dans Scientific Reports s’est appuyée sur des comptages d’oiseaux et sur plusieurs ensembles de critères, dont ceux de Ramsar, pour repérer les zones humides à conserver en priorité dans dix pays asiatiques situés sur la voie de migration d’Asie orientale et d’Australasie. Les priorités établies par cette étude ne sont pas de nouvelles inscriptions sur la Liste."
+    },
+    {
+      "heading": "L’utilisation rationnelle",
+      "refs": [
+        "source-1a7c1fce4660f776368953ca",
+        "source-48f2cfec3c4fe5d5b8a0c9d9",
+        "source-c7de3be957e6eb54e48a694b"
+      ],
+      "text": "L’utilisation rationnelle ne se limite pas aux sites inscrits. Elle consiste à inscrire les usages des zones humides dans une gestion durable de ces milieux. Les effets à prendre en compte peuvent venir de l’extérieur du site : en 1990, réunies à Montreux, les parties ont recommandé d’évaluer aussi les projets situés en amont ou susceptibles d’affecter une zone humide depuis un autre endroit. En 1996, elles ont souligné que l’évaluation devrait aussi porter sur les effets cumulés de plusieurs projets, et non sur chaque projet pris isolément. Il s’agit d’une orientation des parties : le texte du traité ne mentionne pas les effets cumulés."
+    },
+    {
+      "heading": "La mise en œuvre sur le terrain",
+      "refs": [
+        "source-48f2cfec3c4fe5d5b8a0c9d9",
+        "source-23cade84ec29ea7d215c764f"
+      ],
+      "text": "La mise en œuvre passe par les décisions prises dans chaque pays. Lors de la préparation du quatrième plan stratégique, un groupe de travail du Comité permanent a relevé que le suivi de l’état des sites et la préparation de plans de gestion faisaient partie des tâches qui exigeaient une attention régulière. À l’embouchure du fleuve Rouge, au Vietnam, le secteur de Xuân Thủy a été inscrit en 1989. Une enquête publiée en 2021 dans Frontiers in Sociology auprès de 677 ménages de cinq communes voisines du parc national a constaté que les habitants interrogés étaient généralement favorables à la conservation, mais connaissaient relativement mal les menaces pesant sur les zones humides et les règles du parc. Ce constat local renseigne sur les conditions de gestion du site, non sur l’efficacité de la Convention dans son ensemble."
+    },
+    {
+      "heading": "La coopération internationale",
+      "refs": [
+        "source-48f2cfec3c4fe5d5b8a0c9d9"
+      ],
+      "text": "La coopération internationale figure parmi les objectifs du troisième plan stratégique de la Convention. Ce plan envisage notamment des partenariats avec d’autres initiatives internationales de gestion de l’eau. Les modalités de concertation entre les pays qui partagent une zone humide ne sont pas détaillées ici."
+    }
+  ],
+  "slug": "article-26d1fd2c2ea77b64a697e1de",
+  "sources": [
+    {
+      "edition": "PMC8404021 · 2026-12-30 · 7fc60e3858de884460ec3f50c092b63221c10a36281088699497a98c77b6dffd",
+      "id": "source-48f2cfec3c4fe5d5b8a0c9d9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8404021.1/PMC8404021.1.xml",
+      "policy": {
+        "attribution": "50 Years on, w(h)ither the Ramsar convention? A case of institutional drift · PMC8404021 · 2026-12-30 · 7fc60e3858de884460ec3f50c092b63221c10a36281088699497a98c77b6dffd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "50 Years on, w(h)ither the Ramsar convention? A case of institutional drift · PMC8404021 · 2026-12-30 · 7fc60e3858de884460ec3f50c092b63221c10a36281088699497a98c77b6dffd",
+      "url": ""
+    },
+    {
+      "edition": "PMC10575872 · 2026-12-30 · cda2cbf50158ddc41b40e5889bb263643869c6fd61089382095bd70cdbd4ff93",
+      "id": "source-1a7c1fce4660f776368953ca",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10575872.1/PMC10575872.1.xml",
+      "policy": {
+        "attribution": "Spatiotemporal-based automated inundation mapping of Ramsar wetlands using Google Earth Engine · PMC10575872 · 2026-12-30 · cda2cbf50158ddc41b40e5889bb263643869c6fd61089382095bd70cdbd4ff93",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Spatiotemporal-based automated inundation mapping of Ramsar wetlands using Google Earth Engine · PMC10575872 · 2026-12-30 · cda2cbf50158ddc41b40e5889bb263643869c6fd61089382095bd70cdbd4ff93",
+      "url": ""
+    },
+    {
+      "edition": "PMC12804681 · 2026-12-30 · c7b30d7e4a4a1d5a0101d32a9512c5f2713c88cbd6ffaea0fa0da0636494f98c",
+      "id": "source-75421877bb8eaed9652f99b2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12804681.1/PMC12804681.1.xml",
+      "policy": {
+        "attribution": "Identifying priority wetland sites in the East Asian-Australasian Flyway for migratory bird conservation · PMC12804681 · 2026-12-30 · c7b30d7e4a4a1d5a0101d32a9512c5f2713c88cbd6ffaea0fa0da0636494f98c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Identifying priority wetland sites in the East Asian-Australasian Flyway for migratory bird conservation · PMC12804681 · 2026-12-30 · c7b30d7e4a4a1d5a0101d32a9512c5f2713c88cbd6ffaea0fa0da0636494f98c",
+      "url": ""
+    },
+    {
+      "edition": "PMC12546474 · 2026-12-30 · 839d429ff421d10c82b065a11f353e062a90997b6d0b9e52d4f5c6a45a087ed4",
+      "id": "source-c7de3be957e6eb54e48a694b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12546474.1/PMC12546474.1.xml",
+      "policy": {
+        "attribution": "Cumulative effects assessment under the World Heritage and Ramsar regimes · PMC12546474 · 2026-12-30 · 839d429ff421d10c82b065a11f353e062a90997b6d0b9e52d4f5c6a45a087ed4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cumulative effects assessment under the World Heritage and Ramsar regimes · PMC12546474 · 2026-12-30 · 839d429ff421d10c82b065a11f353e062a90997b6d0b9e52d4f5c6a45a087ed4",
+      "url": ""
+    },
+    {
+      "edition": "PMC8712861 · 2026-12-30 · 59d7a7c0ce68435d839459e6fc76ff4cc3f477cc7f31164a7ff7be41ba02aebe",
+      "id": "source-23cade84ec29ea7d215c764f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8712861.1/PMC8712861.1.xml",
+      "policy": {
+        "attribution": "Villagers’ Perception and Attitude Toward Wetland Values and Conservation in Vietnam: A Case Study of Xuan Thuy Ramsar National Park · PMC8712861 · 2026-12-30 · 59d7a7c0ce68435d839459e6fc76ff4cc3f477cc7f31164a7ff7be41ba02aebe",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Villagers’ Perception and Attitude Toward Wetland Values and Conservation in Vietnam: A Case Study of Xuan Thuy Ramsar National Park · PMC8712861 · 2026-12-30 · 59d7a7c0ce68435d839459e6fc76ff4cc3f477cc7f31164a7ff7be41ba02aebe",
+      "url": ""
+    }
+  ],
+  "title": "Convention de Ramsar",
+  "type": "Article"
+}

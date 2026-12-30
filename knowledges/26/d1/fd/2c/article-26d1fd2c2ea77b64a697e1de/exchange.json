@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "La Convention de Ramsar est un traité international de protection de l’environnement qui vise la conservation et l’utilisation rationnelle des zones humides.",
+  "navigation": {
+    "trails": {
+      "source-48f2cfec3c4fe5d5b8a0c9d9": {
+        "via": "europepmc",
+        "passage": "PMC8404021 body 1",
+        "pmc": "PMC8404021",
+        "doi": "10.1007/s10531-021-02281-w",
+        "journal": "Biodiversity and Conservation",
+        "year": "2021"
+      },
+      "source-1a7c1fce4660f776368953ca": {
+        "via": "europepmc",
+        "passage": "PMC10575872 body 2",
+        "pmc": "PMC10575872",
+        "doi": "10.1038/s41598-023-43910-4",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-75421877bb8eaed9652f99b2": {
+        "via": "europepmc",
+        "passage": "PMC12804681 abstract 1",
+        "pmc": "PMC12804681",
+        "doi": "10.1038/s41598-025-31727-2",
+        "journal": "Scientific Reports",
+        "year": "2025"
+      },
+      "source-c7de3be957e6eb54e48a694b": {
+        "via": "europepmc",
+        "passage": "PMC12546474 body 20",
+        "pmc": "PMC12546474",
+        "doi": "10.1007/s00267-025-02236-9",
+        "journal": "Environmental Management",
+        "year": "2025"
+      },
+      "source-23cade84ec29ea7d215c764f": {
+        "via": "europepmc",
+        "passage": "PMC8712861 abstract 1",
+        "pmc": "PMC8712861",
+        "doi": "10.3389/fsoc.2021.763743",
+        "journal": "Frontiers in Sociology",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/accords",
+  "alias": "convention-de-ramsar",
+  "filename": "article-26d1fd2c2ea77b64a697e1de.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "df74843e35e93cba46bca0dd1058c442c136ee9e657b667a694ed9b31ac5718c",
+    "layout.json": "4f33deafa05646a66875f20af2e05badc23b1df4dd4a8cea4c9adb98a6813817",
+    "links.json": "86cd63017ee29189c2b3c2aebaabbec224c0fc6b0258636d9a2da9e48db70ce9",
+    "record.json": "f775e55eafd28c708c2613e8238ea4214aecbc2d08f5ecc199a9d3639c378569"
+  }
+}
