@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "En sismologie, l’échelle de Richter est une échelle logarithmique qui mesure la magnitude d’un séisme à partir de l’amplitude des ondes enregistrées.",
+  "navigation": {
+    "trails": {
+      "source-064d7b8ee4d47ff323d468fd": {
+        "passage": "paragraph 3"
+      },
+      "source-0256c191f269903709c5b11a": {
+        "passage": "paragraph 4"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "echelle-de-richter",
+  "filename": "article-d4c0f30f33f1c2464eb9e30c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "140c5755e3827b27a2615ab1dc931d776c38f1232f7a9f66f3b9f3b31b2a96be",
+    "layout.json": "085f90849142b848e09141f18da4d96f57197df5b4e6e59133886854fbdde9ec",
+    "links.json": "bbc71f2c1cb573ceecb26400eaec252e88173d97e0ea7c5b0f18fd050785a5e7",
+    "record.json": "04ce673177ceebfbbce6000682df275c79ddaba9d10d894c3484bdb22a5804d8"
+  }
+}
