@@ -30,7 +30,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "fc5ecc276762a07f3d4b14d110e2d1d47ab85923d3bab348c18291ad76927494": [
+      [
+        1122,
+        1129,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Graphe (mathématiques)",
     "proper": false,
