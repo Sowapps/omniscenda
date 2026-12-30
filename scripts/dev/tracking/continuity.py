@@ -184,12 +184,17 @@ def check_layout():
         require(not os.path.lexists(ROOT / name), f'Retired private instructions path: {name}')
 
 
+def registered_paths(manifest):
+    """Include the linked work files when validating a proposed note or a handoff."""
+    return TRACKED | FIXED | {n for n in manifest if n.startswith(('work/', 'notes/'))}
+
+
 def check(mode, names):
     check_layout()
     raw = read('MANIFEST.json')
     manifest = json.loads(raw)
     require(not any(n.startswith('docs/') for n in manifest), 'Legacy inventory')
-    paths = TRACKED | FIXED | {n for n in manifest if n.startswith(('work/', 'notes/'))}
+    paths = registered_paths(manifest)
     for name in ('work', 'notes'):
         folder = ROOT / name
         require(folder.resolve() == folder and folder.is_dir(), f'Missing {name} folder')
