@@ -1,0 +1,22 @@
+{
+  "texts": {},
+  "refused": {
+    "4746ede719ac816b102ab040ebf73944f4b40bcfcb2d269ea75999ffd0752ec1": [
+      [
+        248,
+        254,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Première Guerre mondiale",
+    "proper": true,
+    "forms": [
+      "Première Guerre mondiale",
+      "Grande Guerre",
+      "guerre de 14-18",
+      "guerre de 1914-1918"
+    ]
+  }
+}
