@@ -21,6 +21,8 @@ Follow [operator presentation](../../AGENTS.md#operator-presentation). Keep inte
 
 ## Delivery
 
+Never trigger a permission prompt. When existing access is insufficient, explain the exact need and ask the operator in conversation before proceeding with the affected action. A plan approval cannot grant system permissions.
+
 Keep `main` and `develop`. Use one branch from develop and one owner per implementation lot. Split oversized lots. Keep corrections on the same branch. Run independent assignments in parallel within authorized capacity. Keep working branches only while needed. After verified integration, check tips, worktrees, unique changes, dependencies and authorization before removing merged branches locally and remotely. Exceptions require individual operator approval.
 
 Use native Git for repository operations, one write per command. Use the GitHub connector for pull requests, checks, reviews and issues. Check actual availability after a client change. Avoid public fixtures and speculative permissions. Use ordinary permissions and supported alternatives. Inspect existing tools before declaring a capability unavailable. Report a precise missing capability without waiting on a permission prompt.
@@ -30,6 +32,16 @@ Use native Git for repository operations, one write per command. Use the GitHub 
 3. Before [acceptance](README.md#acceptance-before-integration), inspect the entire candidate. Supply the complete diff to the independent reviewer. Reconcile their file-by-file findings against the actual changed paths. Require a complement for omissions. Later passes cover corrections and their effects unless the structure changes. Run the required full performance measures once on accepted code, under production limits. Check combined lots together. Verify that readers lose no existing information or assets.
 4. Deliver authorized, accepted work to the FORGE and check the actual revision and affected journeys. Ordinary integration creates no release. Follow [version numbers](README.md#version-numbers). A version ready for release warrants a proposal or a specific reason to delay. No production trial, request or deployment without the operator's direction. Keep access to production separate from this workflow. A deployment needs a separate SoHub approval button naming the version. Bind the exact answer to the matching pending request and revision. Never infer approval from a plan, chat or silence.
 
+### Production decision
+
+The approval message itself must identify the running and requested versions, user-visible changes, checks, omissions, operating risks and recommendation. Include three distinct assessments in that same message. State explicitly when nothing is known or the evidence is missing.
+
+- **Stability** on the tested environment and revision, with the limits of that evidence.
+- **Major fixes expected** and whether any should delay deployment.
+- **Minor fixes expected** and any visible residual effect.
+
+Inspect the final rendered text with its approval control before sending. A separate report does not satisfy this requirement. Resolve the matching pending request and revision, preserve the exact response and verify the host receipt before any retry. Follow the [operating guide](../guides/administration.md#code-and-knowledge-delivery) for the distinction between deployment and synchronization.
+
 ## Resources
 
 Use native client controls for engineering agents. No additional Bubblewrap wrapper. Any distinct internal use requires evidence of non-interference. Keep terminal management out of the ADP launcher. Use the dedicated project server for isolated agent sessions. Use the [capacity and heavy work tools](../../scripts/dev/README.md). Run heavy work singly at low priority, below the host limits. Wait for load below two before tests. Avoid tests or builds on a busy host. Keep large temporary work inside private project state.
@@ -37,6 +49,12 @@ Use native client controls for engineering agents. No additional Bubblewrap wrap
 Check both providers. Claude is available for authorized challenges and reviews. Keep engineering and application choices separate. A missing quota reading alone never interrupts approved work. Repair reporting separately. Preserve [budget protections](../../notes/operations.md#budgets-and-duplicates). Never invent a five-hour cap, extend a reserve or reuse a reset authorization. For comparable outcomes estimate token weight separately from raw totals (new input 1, cached input about 0.1, output about 5). Subscription accounting is unpublished. Track time, size, tokens and observed context resets per accepted outcome. Report missing observations.
 
 ## Acquisition
+
+Before proposing subjects, check the editorial guide, OS agent instructions, existing records, related subjects and pending requests. OS determines the split. Report it as a readable tree with each path to its root. Separate catalogue categories, parents, components, related subjects and sections. Mark missing ancestry, proposed subjects and unresolved links explicitly.
+
+An explicit instruction to launch acquisitions with clear subjects and instance is sufficient for those acquisitions. No additional acquisition plan or second approval is needed. This does not authorize development, additional subjects or a change of environment.
+
+When authorized work reveals other durable knowledge, follow the [incidental findings procedure](../specifications/current/acquisition.md#incidental-findings) within the actor's grant. An engineering agent returns a safe lead in its report. The ADP checks for duplicates and authority to submit a request. Without an authorized route keep a private follow-up item. Never copy a confidential case or client transcript into OS. Only OS may develop the lead into publishable knowledge.
 
 Use the application or a reusable tool for deterministic work. Reserve model usage for judgements that cannot be established mechanically. Reuse valid decisions on unchanged evidence.
 

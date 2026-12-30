@@ -62,6 +62,18 @@ See [current acquisition](../current/acquisition.md) for the automated route and
 
 Link publishers, outlets and journals to independent knowledge subjects while preserving separate edition-specific credibility, quotation rights and claim support. Record methods, oversight, expertise, corrections and independent corroboration alongside provenance and adverse findings. Treat contested or potentially harmful claims according to the evidence required. Neither popularity, category nor political label establishes truth.
 
+## Recognize and retire external references
+
+The [founding requests F05 and F15](../../project/requirements.md) concern navigation as well as evidence. A reader should be able to follow a subject to its corresponding Wikipedia page and to relevant major institutions. Distinguish an institution's official page, an encyclopedia entry and the exact passage cited for an assertion. Recognition alone grants no permission or editorial authority.
+
+- Match the subject, language and institution before linking. Distinguish a museum from a collection it owns and two people with the same name. When the match is uncertain keep the candidate for review. A missing counterpart leaves the knowledge readable.
+- Let an authorized maintainer find every reference to a service across addresses, aliases and editions. Show the affected subjects, distinct links, citations and dependent publications before a change. Include generated Markdown, cached pages and future exports. Report incomplete coverage and independently held exports outside the instance's control.
+- When a service closes, support removing its live links throughout the selected scope. Keep the identity, date and custody of evidence. A temporary outage alone must not trigger removal. A display change cannot rewrite an old source into a new one.
+- Accept a successor or an additional service. Verify each correspondence and its allowed uses. Unmatched pages stay identified for review. A replacement used to support a claim needs its own assessment. Recheck dependent claims if the old evidence is no longer sufficient.
+- Demonstrate two editions and two different subjects referencing one retired service, including a redirected URL. Repeating the change after interruption must leave no duplicate links or missed affected subjects. Check live, generated and cached results and report any residual references without exposing protected subjects.
+
+The [existing edition-level checks](../current/decisions.md#source-profiles-and-impact) are a starting point. How to display disabled links in immutable historical copies remains open. Silent rewriting of evidence history is excluded.
+
 ## Reassessment at scale
 
 Provide a single impact report from an evidence change through assertions, dependent articles, caches and exports, with omissions and cycles. Distinguish evidence invalidation, human disagreement and changes to redistribution rights.

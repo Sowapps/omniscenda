@@ -345,6 +345,19 @@ Preserve the [initial decision safeguards](../current/acquisition.md#coverage-an
 
 Use the [decision register](../../decisions/README.md) and the existing [discovery direction](#discovering-related-knowledge). Qualify on disposable instances. Live provider commissioning and editorial changes to existing releases are separate.
 
+## Calendar exceptions and priorities
+
+For [F40](../../project/requirements.md), the operator needs to plan the volume of research over time and explain why a topic was selected or postponed. The [existing programme and pause controls](../current/acquisition.md#programme-operation) are the baseline.
+
+| Operator scenario | Required behavior |
+|---|---|
+| Two searches today, five tomorrow, ten the next day, then 25 per day | Preview each local date and its quota impact. Distinguish searches scheduled, completed research and approved knowledge. Do not equate any of these with a number of model requests. |
+| No research for three days, then the previous cadence | A planned break has a start, an end and a time zone. Keep the underlying schedule. At the next eligible occurrence resume without replaying missed work. Recheck grants, capacity and any intervening human stop. |
+| One provider is excluded this week, another approaches renewal | Respect both the short and weekly windows, exclusions and authorized budget. Reassess after renewal. Explain unused capacity and shortfalls. No paid overrun or implicit permission to switch accounts. |
+| Prioritize tools in use, a time-limited Hubble topic and recurring coverage of genetics and European politics | Preview changes to queue order and unmet obligations. Show target scope, remaining gaps, deadlines and the effect on other topics. A deadline must not lower editorial requirements. |
+
+These are examples, not defaults. Verify a restart in the middle of a break, a clock change, a duplicate wake-up and a request that was already running. A deliberate human pause stays protected even after the scheduled break ends. Reconcile uncertain work before spending again.
+
 ## Production operation
 
 See [F40 in the founding requirements](../../project/requirements.md) for the active scheduling reference. The archived path below belongs to the original source.
@@ -415,6 +428,14 @@ For later clarifications, establish equivalence to the original discovery before
 
 The [current contract](../current/acquisition.md) records the eight-item qualification and review of excluded measurements. Extend comparison support only where evidence resolves precision, attribution and effective dates. Keep unresolved qualifications intact.
 
+## Discoveries during other work
+
+For [F39](../../project/requirements.md), useful knowledge can surface while the assigned task concerns something else. A contributor or an authorized agent should be able to preserve a lead without becoming its author or opening another research job. Reuse [incidental intake](../current/acquisition.md#incidental-findings) for supported findings and ordinary requests for unanswered questions.
+
+For example, an agent notices a change in a public software dependency. Preserve the subject, affected versions, date, limits of the observation, permitted source and remaining question. Separate the supported change from speculation about other versions. Exclude credentials, client material and private operational details. If no shareable evidence exists, keep only a safe request when authorized.
+
+Match the subject and version against existing knowledge and work in progress. A repeated report must not create another acquisition. A distinct version or contradiction must remain visible for assessment. Show whether the lead matched, awaits evidence, was accepted, was declined with reasons or led to a revision. The normal OS workflow owns research, independent decisions and publication. Neither discovery nor a work report grants a budget.
+
 ## From need to coverage
 
 Store normalized interpretations separately from the original wording and revision history. Reconcile repeated or partially satisfied requests as coverage evolves. Keep unresolved parts independent across clarification, namesakes and changes of evidence.
@@ -422,6 +443,8 @@ Store normalized interpretations separately from the original wording and revisi
 Extend the [optional questionnaire](../current/acquisition.md) to cover every new article. Collect applicable candidates for people, organizations, places, dates, events, works, parts and concepts. Record structured roles and temporal scope alongside evidence and explanation. Keep classification, containment, location and professional relationships distinct. Bound follow-up by depth, revisit history, marginal benefit and budget.
 
 ## Prioritize shared targets
+
+Assess benefit to people independently of popularity. Explain how a candidate could serve an underserved audience, preserve knowledge at risk or unlock other subjects. Keep demand, likely benefit, evidence quality and uncertainty individually visible. For a useful topic with few requests and a popular but transient topic, show the reasons for the chosen order and when to revisit it. An agent or search engine can be a consumer without its traffic deciding human value.
 
 Extend prioritization to underserved audiences, dependency urgency, evidential feasibility and acquisition cost. Keep value separate from confidence. Compare long-term usefulness, uncertainty and coverage gaps before spending resources. Distinguish facts worth seeking now, accepting if offered or deferring until a recorded condition. Avoid live news tracking. A rare result can be valuable without broad demand. Reader traffic alone cannot measure benefit.
 

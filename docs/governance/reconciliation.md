@@ -4,7 +4,7 @@ This is a disposition index, not a second rule book. The 204 labels below identi
 
 ## Cutover
 
-Keep the existing host check (`python3 -IB local/tools/continuity.py handoff`) until both the records and tools lots have passed independent acceptance and integration, and a fresh checkout passes public recovery. On a fresh checkout without a private register use [loss recovery](../../notes/operations.md#loss-of-private-state) only. Never copy private evidence into Git.
+The host check now lives in [tracked supervision tools](../../scripts/dev/tracking/README.md). On a fresh checkout without a private register use [loss recovery](../../notes/operations.md#loss-of-private-state) only. Never copy private evidence into Git.
 
 Before retiring installed copies, check the installed inventory against the preserved sources, compare every disposition with its private reference and test the tracked check on an isolated copy. If any conflict is unresolved, retain its source and flag it in the active workstream. Preserve the prior register, inventory and superseded files as a private rollback set. After cutover use `python3 -IB scripts/dev/tracking/continuity.py handoff`. Confirm that all evidence links and receipts survive. If interrupted reconcile the inventory and restore affected files from that set before attempting another transition.
 

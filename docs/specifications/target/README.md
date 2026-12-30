@@ -1,9 +1,10 @@
 # Target technical specification
 
-This directory contains outstanding design work. Its examples are candidate contracts. They confer no access or implementation status. Check the [current specification](../current/README.md) before implementing a proposal. Remove delivered portions here when their contracts, tests and user instructions land.
+Record accepted features here immediately, even when details are still open. Follow the [specification procedure](../../governance/README.md#specification-review). Distinguish accepted outcomes from proposed designs. The [current specification](../current/README.md) describes implemented behavior.
 
-| Outcome | Proposed change | Evidence required |
+| Outcome | Target | Evidence required |
 |---|---|---|
+| Administer an instance remotely | [Supervisor identity and administration](administration.md) | Verify the expected account, effective permissions, independent synchronization and version recovery on each instance. |
 | Transfer project supervision | [Continuity and recovery](succession.md) | Reconstruct the project from a clean clone, rehearse a reversible handover and reject competing, stale or unapproved transitions. |
 | Exchange knowledges without the code | [Exchange between instances](exchange.md) | Two versions of the application create, send and receive on one branch, with nothing lost, every page open and no code changed. |
 | Stay light in every operation | [Performance](performance.md) | One command measures every operation with the present knowledges and with 2,000, and each one holds its limit under the memory of the production. |
@@ -38,16 +39,10 @@ For future changes under the [main delivery request](../../decisions/README.md),
 
 ## Keeping this specification current
 
-Record incoming requests and their evidence immediately in private follow-up.
-Analyze the relevant contracts and report the diagnosis before proposing a plan.
-Obtain explicit approval before any intervention, including documentation edits.
-Update the affected target first in the authorized work, before dispatch or implementation. Link the decision and state the acceptance conditions. When
-implementing or changing behavior, update the affected target section first.
-Retain incomplete parts and retire only verified portions with their contract,
-tests and user instructions in the same change. Record the delivered behavior
-in the [current specification](../current/README.md). A delivery may span several
-commits. A single supported example does not close a general requirement.
-Record any unchanged contract and reason in the review.
+Apply the [specification procedure](../../governance/README.md#specification-review)
+at acceptance, on changes of scope and at delivery. A single supported example
+does not close a general requirement. Record any unchanged contract and reason
+in the review.
 
 The [interface review](../../decisions/README.md) covers existing screens. Keep
 the [visual checks](../../design/README.md) for subsequent changes. Track any

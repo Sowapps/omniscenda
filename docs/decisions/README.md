@@ -1,5 +1,21 @@
 # Decision register
 
+## Project leadership and maintenance
+
+On 30 December 2026 the operator confirmed that the ADP leads functional and visual design, architecture, engineering and maintenance of both the product and its documentation. The [operating procedure](../governance/README.md#project-leadership) covers bounded delegation, review, conventions, tools and continuity. This authority leaves product direction and approval of implementation plans with the operator.
+
+## Feature acceptance and implementation
+
+On 30 December 2026 the operator clarified that an accepted feature belongs in the target even when its design is incomplete. The [specification procedure](../governance/README.md#specification-review) separates immediate recording from approval of an implementation plan.
+
+## Remote administration
+
+On 30 December 2026 the operator required the designated supervisor to administer each OS instance through authenticated APIs and reusable tools. This includes checking the supervisor account remotely, controlling knowledge synchronization and selecting or restoring code and knowledge versions independently by tag, commit or branch. The [target](../specifications/target/administration.md) distinguishes accepted outcomes from open design choices. Existing production approval and editorial authority remain in force.
+
+## Coverage of earlier requirements
+
+On 30 December 2026 the ADP reconciled the [founding entries](../project/requirements.md) by user journey. The external-reference lifecycle, incidental findings and calendar exceptions carry forward F05, F15, F39 and F40. The access principle F10 applies regardless of the eventual licence. These entries preserve the founding intent. Example acceptance cases and proposed controls are engineering interpretations. No implementation, release or account authority follows from documenting them.
+
 ## Closing a publication batch · 29 December 2026
 
 The operator approved sending the accepted batch at normal stop, recovering unfinished transfers at startup and reporting failures. The [existing exchange owner](../specifications/current/exchange.md#stopping-and-restarting) handles both boundaries. This preserves the [batch rules](../specifications/target/exchange.md#sending) without a permanent service. A stopped queue stays stopped. Publication while the service remains off is outside this decision.
