@@ -1,0 +1,122 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-21e98bd06127f0532d9d15fc",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le haïku est un poème bref d’origine japonaise. Dans sa forme traditionnelle, il s’organise en trois groupes de cinq, sept et cinq unités sonores, appelées mores. Ce rythme est un modèle : même des poètes classiques japonais s’en sont écartés.",
+  "leadRefs": [
+    "source-f548c4a39da19423153e430a"
+  ],
+  "policy": {
+    "attribution": "Haïku",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du poème collectif au poème autonome",
+      "refs": [
+        "source-6289fdf72e9f39d07236ded7",
+        "source-f548c4a39da19423153e430a"
+      ],
+      "text": "Le haïku est issu du hokku, la strophe d’ouverture du renga, un poème japonais composé collectivement par enchaînement de strophes. Le hokku ouvre aussi le renku, une forme plus tardive de poésie enchaînée issue du renga. À l’époque de Matsuo Bashō, au XVIIe siècle, le hokku pouvait aussi se lire comme un poème autonome. À la fin du XIXe siècle, le poète Masaoka Shiki a donné à cette forme indépendante le nom de haïku, que l’on applique aussi à des hokku autonomes écrits avant lui."
+    },
+    {
+      "heading": "Le rythme et les mores",
+      "refs": [
+        "source-f548c4a39da19423153e430a"
+      ],
+      "text": "En japonais, le compte porte sur les on, des unités de rythme appelées mores. La more ne se confond pas avec la syllabe : une syllabe à voyelle brève peut compter pour une more, tandis qu’une voyelle longue en compte deux. Par exemple, le mot japonais on forme une seule syllabe mais compte deux mores : une pour la voyelle brève et une pour le n final. Reprendre le même nombre de syllabes dans une autre langue ne revient donc pas à reproduire le compte japonais."
+    },
+    {
+      "heading": "La saison et la coupe",
+      "refs": [
+        "source-6289fdf72e9f39d07236ded7",
+        "source-f548c4a39da19423153e430a",
+        "source-531e40074ea5e5e043ed32c4"
+      ],
+      "text": "Le haïku traditionnel évoque souvent un moment à travers une image de la nature. Un mot ou une expression de saison, le kigo, situe cette scène dans le cycle de l’année. En japonais, le kireji, ou mot de coupe, peut marquer une rupture entre deux parties du poème ou en souligner la fin. Certains haïkus classiques n’en comportent pas.\n\nL’étude de 2017 intitulée « Reading English-Language Haiku: Processes of Meaning Construction Revealed by Eye Movements » porte sur des haïkus anglophones en trois lignes. Elle décrit la juxtaposition de deux images dont le rapport n’est pas explicité comme une invitation faite au lecteur à établir lui-même un lien entre elles."
+    },
+    {
+      "heading": "Les adaptations en anglais",
+      "refs": [
+        "source-531e40074ea5e5e043ed32c4",
+        "source-f548c4a39da19423153e430a",
+        "source-5af430bb0adccfa2961ad5a2"
+      ],
+      "text": "En anglais, le haïku a développé ses propres usages. La présentation en trois lignes, avec une ligne plus longue entre deux lignes brèves, y est courante, mais il existe aussi des poèmes en une seule ligne. En anglais, le haïku compte souvent moins de dix-sept syllabes et ne suit pas nécessairement le schéma 5–7–5. La Haiku Society of America, fondée en 1968 pour promouvoir le haïku en anglais, soutient des lectures, des ateliers et des concours et publie la revue Frogpond."
+    }
+  ],
+  "slug": "article-21e98bd06127f0532d9d15fc",
+  "sources": [
+    {
+      "edition": "web-007e4484a4e91c82 · 2026-12-30 · 8e36f13156ed618755a60d0dddd63d586d60705afbadd6cb14d9241436561aca",
+      "id": "source-f548c4a39da19423153e430a",
+      "locator": "https://en.wikipedia.org/wiki/Haiku",
+      "policy": {
+        "attribution": "Haiku - Wikipedia · web-007e4484a4e91c82 · 2026-12-30 · 8e36f13156ed618755a60d0dddd63d586d60705afbadd6cb14d9241436561aca",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haiku - Wikipedia · web-007e4484a4e91c82 · 2026-12-30 · 8e36f13156ed618755a60d0dddd63d586d60705afbadd6cb14d9241436561aca",
+      "url": ""
+    },
+    {
+      "edition": "web-2f69bb114b4bd055 · 2026-12-30 · f07f68e619f778f093209d8419a1bd29e4cc47341508503744847e89889a086e",
+      "id": "source-6289fdf72e9f39d07236ded7",
+      "locator": "https://poets.org/glossary/haiku",
+      "policy": {
+        "attribution": "Haiku | Academy of American Poets · web-2f69bb114b4bd055 · 2026-12-30 · f07f68e619f778f093209d8419a1bd29e4cc47341508503744847e89889a086e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Haiku | Academy of American Poets · web-2f69bb114b4bd055 · 2026-12-30 · f07f68e619f778f093209d8419a1bd29e4cc47341508503744847e89889a086e",
+      "url": ""
+    },
+    {
+      "edition": "PMC7141095 · 2026-12-30 · cfac0ee4a9b9a690b8326dac724ec089d2f4d8e91059c04b0ee359e9e91eafef",
+      "id": "source-531e40074ea5e5e043ed32c4",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7141095.1/PMC7141095.1.xml",
+      "policy": {
+        "attribution": "Reading English-Language Haiku: Processes of Meaning Construction Revealed by Eye Movements · PMC7141095 · 2026-12-30 · cfac0ee4a9b9a690b8326dac724ec089d2f4d8e91059c04b0ee359e9e91eafef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Reading English-Language Haiku: Processes of Meaning Construction Revealed by Eye Movements · PMC7141095 · 2026-12-30 · cfac0ee4a9b9a690b8326dac724ec089d2f4d8e91059c04b0ee359e9e91eafef",
+      "url": ""
+    },
+    {
+      "edition": "web-8ba7f7b42922a686 · 2026-12-30 · 2861e6d688566cd041a3d528c943eb773050c7ec50ae66e54f12d6d0727587ad",
+      "id": "source-5af430bb0adccfa2961ad5a2",
+      "locator": "https://www.hsa-haiku.org/about-hsa.htm",
+      "policy": {
+        "attribution": "About the Haiku Society of America · web-8ba7f7b42922a686 · 2026-12-30 · 2861e6d688566cd041a3d528c943eb773050c7ec50ae66e54f12d6d0727587ad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About the Haiku Society of America · web-8ba7f7b42922a686 · 2026-12-30 · 2861e6d688566cd041a3d528c943eb773050c7ec50ae66e54f12d6d0727587ad",
+      "url": ""
+    }
+  ],
+  "title": "Haïku",
+  "type": "Article"
+}

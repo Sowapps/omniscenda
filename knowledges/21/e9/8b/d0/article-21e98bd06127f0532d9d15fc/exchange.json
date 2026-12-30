@@ -1,0 +1,40 @@
+{
+  "clinical": false,
+  "meaning": "Le haïku est une forme poétique japonaise brève, traditionnellement composée de trois groupes de cinq, sept et cinq unités sonores.",
+  "navigation": {
+    "trails": {
+      "source-6289fdf72e9f39d07236ded7": {
+        "passage": "paragraph 2"
+      },
+      "source-531e40074ea5e5e043ed32c4": {
+        "via": "europepmc",
+        "passage": "PMC7141095 body 23",
+        "pmc": "PMC7141095",
+        "doi": "10.16910/jemr.10.1.4",
+        "journal": "Journal of Eye Movement Research",
+        "year": "2017"
+      },
+      "source-5af430bb0adccfa2961ad5a2": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/oeuvres-litteraires",
+  "alias": "haiku",
+  "filename": "article-21e98bd06127f0532d9d15fc.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5dd3b9c3f4984833a89cabe7c92cd7288915ca79c9b7a09b6ac2c8bc03c769c0",
+    "layout.json": "58555f88d2d3cd5a08df6ab000ca95a8f2c07debfad6ac55c6c3969870c70d86",
+    "links.json": "28e971ec01bbfb84564b7bf14f324accbbb56b953723c60bd2ae69407b3c8de1",
+    "record.json": "cc1425457e0193ed7d413b1c1b4e61cad77d1b36b0d47c1aee63784a4d009cc2"
+  }
+}
