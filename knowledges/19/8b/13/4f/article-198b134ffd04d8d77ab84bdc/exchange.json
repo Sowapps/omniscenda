@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En bio-informatique, les approches omiques en cellule unique regroupent les méthodes d’analyse de profils moléculaires à grande échelle, cellule par cellule.",
+  "navigation": {
+    "trails": {
+      "source-8e119842ffa9f72a518a9ef3": {
+        "via": "europepmc",
+        "passage": "PMC12733151 body 6",
+        "pmc": "PMC12733151",
+        "doi": "10.3390/genes16121394",
+        "journal": "Genes",
+        "year": "2025"
+      },
+      "source-ab19ace4d3f7ccc0227af873": {
+        "via": "europepmc",
+        "passage": "PMC13915622 abstract 1",
+        "pmc": "PMC13915622",
+        "doi": "10.3389/fgene.2026.2019347",
+        "journal": "Frontiers in Genetics",
+        "year": "2026"
+      },
+      "source-58f0ac1a77bd0417a62162fc": {
+        "via": "europepmc",
+        "passage": "PMC13548329 body 3",
+        "pmc": "PMC13548329",
+        "doi": "10.1093/bib/bbag496",
+        "journal": "Briefings in Bioinformatics",
+        "year": "2026"
+      },
+      "source-1b37dcdf34ec1476367a2fdd": {
+        "via": "europepmc",
+        "passage": "PMC13826188 abstract 1",
+        "pmc": "PMC13826188",
+        "doi": "10.1172/jci.insight.203698",
+        "journal": "JCI Insight",
+        "year": "2026"
+      },
+      "source-d622b8f91e7ec85aafeb47ba": {
+        "via": "europepmc",
+        "passage": "PMC12712248 body 17",
+        "pmc": "PMC12712248",
+        "doi": "10.1186/s13619-025-00276-4",
+        "journal": "Cell Regeneration",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "approches-omiques-en-cellule-unique",
+  "filename": "article-198b134ffd04d8d77ab84bdc.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "61862649d741bfe8b48452782571f54d0108c13101d49dd50b741f0782fd231e",
+    "layout.json": "e54ba8538886d3c1ffd9bdd23e44de0e031dab269b0e6f18d211559521f7bfbd",
+    "links.json": "0ded79f483e5372182101e02ae405753d00d7f198dca22efb4a2d9e4f840c0d7",
+    "record.json": "b71e305389fd765231e1f424bd47d431273e49845cc1832c4846e35fe211f8a8"
+  }
+}
