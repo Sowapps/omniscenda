@@ -1,0 +1,157 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ed9fd39ffdf1e1025df88440",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’orchestre symphonique est un grand ensemble instrumental de la musique classique occidentale. Il réunit habituellement des cordes, des bois, des cuivres et des percussions ; les bois et les cuivres forment ensemble les vents. Le nombre de musiciens et le choix des instruments varient selon l’œuvre. Le terme « orchestre philharmonique » peut désigner le même type de formation.",
+  "leadRefs": [
+    "source-21605c13b4ec70656692edcf",
+    "source-ac15f2e509844d4ca353f91c"
+  ],
+  "policy": {
+    "attribution": "Orchestre symphonique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Pupitres et effectif",
+      "refs": [
+        "source-21605c13b4ec70656692edcf",
+        "source-e3e336b835dc1976e920e768",
+        "source-03325ae090090795de306ab9",
+        "source-ac15f2e509844d4ca353f91c"
+      ],
+      "text": "Les cordes frottées forment la partie la plus constante de l’ensemble. Elles se répartissent habituellement en cinq pupitres : premiers violons, seconds violons, altos, violoncelles et contrebasses. Un pupitre réunit des instrumentistes qui jouent généralement la même partie. Parmi les bois figurent les flûtes, les hautbois, les clarinettes et les bassons ; les cors, les trompettes et les trombones relèvent des cuivres. Les timbales font partie des percussions. Selon la partition, la harpe ou le célesta peuvent compléter l’ensemble. Le nombre de musiciens par pupitre peut lui aussi varier, notamment chez les cordes."
+    },
+    {
+      "heading": "Formation et agrandissement",
+      "refs": [
+        "source-21605c13b4ec70656692edcf",
+        "source-ac15f2e509844d4ca353f91c"
+      ],
+      "text": "Au milieu du XVIIIe siècle, la composition de l’orchestre commence à se stabiliser après la diversité des formations baroques. À l’époque de Haydn et de Mozart, les cordes s’accompagnent souvent de vents employés par paires. Le répertoire romantique fait appel à des ensembles plus étoffés : les vents se diversifient, avec des instruments comme la clarinette basse ou le tuba, et les percussions prennent davantage de place. Au début du XXe siècle, certains orchestres dépassent la centaine d’instrumentistes. Cette évolution n’impose pas un effectif unique : les moyens nécessaires restent liés à la partition jouée."
+    },
+    {
+      "heading": "Orchestration et direction",
+      "refs": [
+        "source-03325ae090090795de306ab9",
+        "source-ac15f2e509844d4ca353f91c",
+        "source-21605c13b4ec70656692edcf"
+      ],
+      "text": "Orchestrer, c’est choisir à quels instruments confier les parties musicales en fonction des sonorités recherchées. Dans le dernier mouvement de sa Cinquième Symphonie, Beethoven fait intervenir le piccolo, le contrebasson et les trombones. Pour préparer l’interprétation, le chef d’orchestre lit la partition d’ensemble, où figurent toutes les parties ; chaque instrumentiste lit la sienne. En répétition et en concert, le chef coordonne le jeu collectif et guide notamment le tempo, c’est-à-dire la vitesse d’exécution, et le phrasé, la manière de conduire les phrases musicales."
+    },
+    {
+      "heading": "Répertoire et usages",
+      "refs": [
+        "source-ac15f2e509844d4ca353f91c",
+        "source-21605c13b4ec70656692edcf",
+        "source-a9ec9f35249126b4751919bb",
+        "source-f27106df10a551162730a42f"
+      ],
+      "text": "L’orchestre symphonique est étroitement associé à la symphonie, une composition de musique classique généralement divisée en plusieurs mouvements de caractères contrastés. Son répertoire ne se limite pas à ce genre : la Philharmonie de Paris programme aussi des concertos pour piano, où l’orchestre joue avec un soliste. La formation peut accompagner un opéra ou un ballet. On fait aussi appel à l’orchestre symphonique pour la musique de film. Le London Symphony Orchestra offre un exemple de diffusion hors du concert avec un enregistrement d’extraits du ballet Casse-Noisette de Tchaïkovski dirigé par Simon Rattle."
+    }
+  ],
+  "slug": "article-ed9fd39ffdf1e1025df88440",
+  "sources": [
+    {
+      "edition": "web-1c7a1b675b69198d · 2026-12-30 · b8f3ab4e1d19c76c58abd04818c84606760f13162b89a592382881f82bc9cf18",
+      "id": "source-21605c13b4ec70656692edcf",
+      "locator": "https://fr.wikipedia.org/wiki/Orchestre_symphonique",
+      "policy": {
+        "attribution": "Orchestre symphonique — Wikipédia · web-1c7a1b675b69198d · 2026-12-30 · b8f3ab4e1d19c76c58abd04818c84606760f13162b89a592382881f82bc9cf18",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Orchestre symphonique — Wikipédia · web-1c7a1b675b69198d · 2026-12-30 · b8f3ab4e1d19c76c58abd04818c84606760f13162b89a592382881f82bc9cf18",
+      "url": ""
+    },
+    {
+      "edition": "web-2f4c6ca2b847db44 · 2026-12-30 · 81f613d714e29e4c74530399ddef7ef5fb58b4c99e874c13926b15019ff83256",
+      "id": "source-ac15f2e509844d4ca353f91c",
+      "locator": "https://en.wikipedia.org/wiki/Orchestra",
+      "policy": {
+        "attribution": "Orchestra - Wikipedia · web-2f4c6ca2b847db44 · 2026-12-30 · 81f613d714e29e4c74530399ddef7ef5fb58b4c99e874c13926b15019ff83256",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Orchestra - Wikipedia · web-2f4c6ca2b847db44 · 2026-12-30 · 81f613d714e29e4c74530399ddef7ef5fb58b4c99e874c13926b15019ff83256",
+      "url": ""
+    },
+    {
+      "edition": "web-5c3094eb7384c642 · 2026-12-30 · 92fa8810890f1dde4f9ab8b49eade0015f4bdff57c9a976add7d6612b81c340d",
+      "id": "source-e3e336b835dc1976e920e768",
+      "locator": "https://www.yamaha.com/en/musical_instrument_guide/violin/structure/",
+      "policy": {
+        "attribution": "The origins of the Violin:The birth of the violin - Musical Instrument Guide - Yamaha Corporation · web-5c3094eb7384c642 · 2026-12-30 · 92fa8810890f1dde4f9ab8b49eade0015f4bdff57c9a976add7d6612b81c340d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The origins of the Violin:The birth of the violin - Musical Instrument Guide - Yamaha Corporation · web-5c3094eb7384c642 · 2026-12-30 · 92fa8810890f1dde4f9ab8b49eade0015f4bdff57c9a976add7d6612b81c340d",
+      "url": ""
+    },
+    {
+      "edition": "web-e227faefc97bd44a · 2026-12-30 · 4658e59b2bc2e88825c37086c8da4fbda357306e7d2b4dd53476da5b4efab587",
+      "id": "source-03325ae090090795de306ab9",
+      "locator": "https://www.gutenberg.org/files/33900/33900-h/33900-h.htm",
+      "policy": {
+        "attribution": "The Project Gutenberg eBook of Principles of Orchestration, by Nikolay Rimsky-Korsakov · web-e227faefc97bd44a · 2026-12-30 · 4658e59b2bc2e88825c37086c8da4fbda357306e7d2b4dd53476da5b4efab587",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Project Gutenberg eBook of Principles of Orchestration, by Nikolay Rimsky-Korsakov · web-e227faefc97bd44a · 2026-12-30 · 4658e59b2bc2e88825c37086c8da4fbda357306e7d2b4dd53476da5b4efab587",
+      "url": ""
+    },
+    {
+      "edition": "web-dcb2c5829cea249a · 2026-12-30 · 4f85cec9f0afd2a935752b682b2b781c0a75e89029b824035420379c913973ff",
+      "id": "source-a9ec9f35249126b4751919bb",
+      "locator": "https://philharmoniedeparis.fr/fr",
+      "policy": {
+        "attribution": "Page d'accueil | Philharmonie de Paris · web-dcb2c5829cea249a · 2026-12-30 · 4f85cec9f0afd2a935752b682b2b781c0a75e89029b824035420379c913973ff",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Page d'accueil | Philharmonie de Paris · web-dcb2c5829cea249a · 2026-12-30 · 4f85cec9f0afd2a935752b682b2b781c0a75e89029b824035420379c913973ff",
+      "url": ""
+    },
+    {
+      "edition": "web-380eac458c8c3456 · 2026-12-30 · 1573cc742cd3564ecea78bd2e0e8ea368b7c9a43eac4659bb95349c49360782d",
+      "id": "source-f27106df10a551162730a42f",
+      "locator": "https://www.lso.co.uk/",
+      "policy": {
+        "attribution": "Home | London Symphony Orchestra · web-380eac458c8c3456 · 2026-12-30 · 1573cc742cd3564ecea78bd2e0e8ea368b7c9a43eac4659bb95349c49360782d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Home | London Symphony Orchestra · web-380eac458c8c3456 · 2026-12-30 · 1573cc742cd3564ecea78bd2e0e8ea368b7c9a43eac4659bb95349c49360782d",
+      "url": ""
+    }
+  ],
+  "title": "Orchestre symphonique",
+  "type": "Article"
+}

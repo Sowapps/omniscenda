@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "En musique classique, l’orchestre symphonique est un grand ensemble instrumental qui réunit cordes, bois, cuivres et percussions.",
+  "navigation": {
+    "trails": {
+      "source-a9ec9f35249126b4751919bb": {
+        "passage": "paragraph 19"
+      },
+      "source-f27106df10a551162730a42f": {
+        "passage": "paragraph 24"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "orchestre-symphonique",
+  "filename": "article-ed9fd39ffdf1e1025df88440.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f4a4e15808a02c177a66c240e6eabfce93279b75ff89f8291be16a2278766743",
+    "layout.json": "3d7f36ffa8b7202f376c415791e05c2d13ad611fb8a97f304eab6f84c81253dc",
+    "links.json": "a7a30e47b9dc77305521d2b47a878331d338e77e174abb5f8f468bfbba5025a9",
+    "record.json": "fed7b994ec53040c113fe1d1f2e9977eb041ee25a37fb3873c3f452541b9f6d0"
+  }
+}
