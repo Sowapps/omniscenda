@@ -61,6 +61,21 @@
       }
     },
     "references": {
+      "subject-2f7ef51ff3272f266358ee42": {
+        "title": "Approches omiques en cellule unique",
+        "sense": "Approches omiques en cellule unique (profilage moléculaire à grande échelle par cellule)",
+        "name": "",
+        "kind": "part_of",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "e59ec78564f1e9fd1682156453513f3700d7dc9bd2e4518b1680ca0986e154ae",
+          "refs": [
+            "source-09794dfc13a68fcce44b3491",
+            "source-9b0db568fd690c1214e7ef0c"
+          ]
+        }
+      },
       "subject-63a65dc5e9b9a866320f5a37": {
         "title": "Protéomique",
         "sense": "Protéomique (discipline scientifique)",
