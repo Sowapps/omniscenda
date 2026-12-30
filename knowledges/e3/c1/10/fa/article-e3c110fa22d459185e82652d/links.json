@@ -1,0 +1,37 @@
+{
+  "texts": {
+    "13a8becb719a2dd650209baeae9fd3b3b60198e2412eb92b0626c61331fc91e7": [
+      [
+        85,
+        93,
+        "article-73059835c2b9a602faed9ea1"
+      ],
+      [
+        381,
+        387,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "4762e3267f091d505e0c21b24a21374bf072d342f12bddbe362e808eab3ada34": [
+      [
+        586,
+        600,
+        "article-24e806d33fb921580686ff1d"
+      ],
+      [
+        719,
+        726,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Galaxie",
+    "proper": false,
+    "forms": [
+      "Galaxie",
+      "galaxies"
+    ]
+  }
+}
