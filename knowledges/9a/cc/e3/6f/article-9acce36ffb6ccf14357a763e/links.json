@@ -58,7 +58,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b3391e1e512c964336256dfcfcdf3b93d9266ddc7b85d04b6960fe11f023e647": [
+      [
+        416,
+        421,
+        "article-2845e0bed96647f473a2539f"
+      ]
+    ]
+  },
   "names": {
     "title": "Uranus",
     "proper": true,
