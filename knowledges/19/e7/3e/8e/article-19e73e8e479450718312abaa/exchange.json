@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "En mécanique des fluides, cette loi établit qu’un corps immergé subit une poussée verticale vers le haut, égale au poids du fluide déplacé.",
+  "navigation": {
+    "trails": {
+      "source-3714ce21e51bc942ff00a323": {
+        "via": "europepmc",
+        "passage": "PMC13891473 body 8",
+        "pmc": "PMC13891473",
+        "doi": "10.1111/nyas.70477",
+        "journal": "Annals of the New York Academy of Sciences",
+        "year": "2026"
+      },
+      "source-debb487aed379cb1dd411a15": {
+        "passage": "paragraph 199"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "principe-d-archimede",
+  "filename": "article-19e73e8e479450718312abaa.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8305a062e13e7c9b07ff8ceda10b0cc6ef2a2900db2e68e32166e91effe084cb",
+    "layout.json": "06fbc1f4daef9eee582b38acd6c9b91a3092d9e95ab3476f4772a996af022da7",
+    "links.json": "6349c124596581048c66db6e87e615489f099a297bc3e6d6bc6f575ff6d94ebe",
+    "record.json": "e146813ab6102fbd2bc90a722d6ddd407e63caefd1b55355cc67ca7692c421a2"
+  }
+}
