@@ -1,9 +1,65 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "02d1ed4a8a79838c20a6ff3f221588ae06ab1cf6e5c4d19eec82f5738b7711e9": [
+      [
+        160,
+        165,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "eadad17a1c36c9cb40d1b500ccfbd3a05cca9bf67b8312b7cc887efd0c05cef3": [
+      [
+        132,
+        144,
+        "article-9453d6c306f215d5588329a8"
+      ],
+      [
+        382,
+        397,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ],
+    "45e9326e07eb6f488787d845ecc76bacc2f20db0f38da481569160934c0ce7db": [
+      [
+        35,
+        49,
+        "article-ba50a2bdbcbf58cd2149b51b"
+      ],
+      [
+        397,
+        404,
+        "article-35cd381b6d1162d784261027"
+      ]
+    ],
+    "cf37ebf0a5c92ac8d0852aff3ad7aaa5bd8c6fd940ba993c402e006fcb2c15d7": [
+      [
+        451,
+        459,
+        "article-3a7293458783763091ea3260"
+      ]
+    ]
+  },
+  "refused": {
+    "eadad17a1c36c9cb40d1b500ccfbd3a05cca9bf67b8312b7cc887efd0c05cef3": [
+      [
+        463,
+        469,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ],
+    "cf37ebf0a5c92ac8d0852aff3ad7aaa5bd8c6fd940ba993c402e006fcb2c15d7": [
+      [
+        828,
+        834,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Cycle de l’eau",
+    "proper": false,
     "forms": [
+      "Cycle de l’eau",
       "cycle hydrologique"
     ]
   }
