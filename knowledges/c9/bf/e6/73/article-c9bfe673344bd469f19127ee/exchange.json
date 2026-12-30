@@ -52,6 +52,53 @@
         "journal": "Nature Communications",
         "year": "2019"
       }
-    }
+    },
+    "references": {
+      "subject-35c102bc4a5ce829ddda2d22": {
+        "title": "Identification des types cellulaires",
+        "sense": "Identification des types cellulaires (attribution d’une identité biologique à des cellules d’après leurs profils moléculaires)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "420cff6963dc54afaf2577ce1de5974acb4f9d55651447e5cb341a83f012eb37",
+          "refs": [
+            "source-15180668bc573265d1cdd01f"
+          ]
+        }
+      },
+      "subject-3e4da33cfb0e11fe72ea3df2": {
+        "title": "Séquençage de l’ARN sur noyaux uniques",
+        "sense": "Séquençage de l’ARN sur noyaux uniques (profilage des ARN par noyau isolé)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "17f8fafe6c618e1e385220b1c67e6a60b879726f7015c28aee7cef21f51520a9",
+          "refs": [
+            "source-15180668bc573265d1cdd01f",
+            "source-c10acac2f8b9a98a1afb8e42"
+          ]
+        }
+      },
+      "subject-8856021baf72ecc752cedfb4": {
+        "title": "Séquençage de l’ARN en vrac",
+        "sense": "Séquençage de l’ARN en vrac (mesure agrégée des transcrits par échantillon)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "05a0bfd068013d7f3b6821863cfea40cf25efc3021bac90ccefa0b6591a6944c",
+          "refs": [
+            "source-15180668bc573265d1cdd01f",
+            "source-332e1af0db08c861ae06766c"
+          ]
+        }
+      }
+    },
+    "binding": "subject-b80f8ae9a5d44cd8996081b3"
   }
 }
