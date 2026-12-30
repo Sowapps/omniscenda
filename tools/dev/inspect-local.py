@@ -18,8 +18,10 @@ if local.is_symlink() or manifest.is_symlink():
     sys.exit("Linked installation. Review manually.")
 baseline = json.loads(manifest.read_text()) if manifest.is_file() else {}
 # Only look at former program and documentation paths. State stays private.
-changed = []
-roots = ("adp.sh", "probe.py", "AGENTS.md", "README.md", "tools", "hooks", "launch", "docs")
+retired = ("docs", "AGENTS.md", "CLAUDE.md")
+changed = [f"Retired private instructions path: {name}" for name in retired
+           if (local / name).exists() or (local / name).is_symlink()]
+roots = ("adp.sh", "probe.py", "AGENTS.md", "README.md", "tools", "hooks", "launch", "docs", "CLAUDE.md", "work", "notes")
 if args.transfer:
     roots = tuple(entry.name for entry in local.iterdir() if entry.name not in ("state", "supervisor", "MANIFEST.json"))
 actual = set()
@@ -47,7 +49,7 @@ for name in roots:
 if args.transfer:
     changed.extend(name for name in set(baseline) - actual if name.split('/')[0] not in ('state', 'supervisor'))
 for name in (() if args.transfer else baseline):
-    if (name in roots or name.startswith(("tools/", "hooks/", "launch/", "docs/"))) and ".." not in Path(name).parts:
+    if (name in roots or name.startswith(("tools/", "hooks/", "launch/", "docs/", "work/", "notes/"))) and ".." not in Path(name).parts:
         if not (local / name).is_file():
             changed.append(name)
 if (local / "adp.sh").exists():

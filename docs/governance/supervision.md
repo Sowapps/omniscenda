@@ -5,13 +5,15 @@
 ## Records
 
 - Record relevant directions immediately, including while awaiting an answer. Preserve the exact question or proposal with the answer, qualifications, objections, corrections and outcome. Separate the operator's words from reports by others, direct observations, interpretations, proposed solutions and decisions. Include source, date, author, owner, revision, checks, limits and next action. Flag missing context. Read back the saved evidence before claiming success. If capture fails, disclose it and keep affected work read-only.
-- Maintain the [workstream index](README.md#workstreams-and-plans) across interruptions. At intake include intended target wording, decision, scenarios and superseded scope. Keep an unincorporated direction visible with its source until reconciled in Git under the approved scope. Explain discrepancies immediately. Use the private continuity check on handoff, topic change and closure. An approval always stays with its specific evidence. Verify private backups in isolation.
+- Maintain the [workstream index](README.md#workstreams-and-plans) across interruptions. At intake include intended target wording, decision, scenarios and superseded scope. Record every new rule directly in its authoritative Git chapter. In private evidence link the original exchange to the decision and applicable chapter. If recording is interrupted, flag the gap as open work. Never use private notes as a fallback rule book. Keep experiments, observations and adoption decisions separate. Explain discrepancies immediately. Use the private continuity check on handoff, topic change and closure. An approval always stays with its specific evidence. Verify private backups in isolation.
 - Consult earlier design studies and original requirements before proposing more study. Test the stated actor, outcome and disqualifying cases. Distinguish an operating instruction, an accepted product requirement, implemented behavior and a pending proposal. Fix and verify findings within the mandate. A question, urgency or a change of topic never extends it.
 - Keep secrets, conversation identifiers, operational state and running work, confidential evidence and unintegrated work separately protected. Publish only reusable instructions and non-confidential decisions. Retire only unused copies after checking callers, preserving differences and verifying recovery from Git. The application stores nothing under `local/`. Reserve `local/scripts/` for temporary or still unqualified scripts. Maintain permanent tools according to the [script guide](../../scripts/dev/README.md).
 
 ## Communication
 
 Verify the active holder, ordinary display, high effort, Remote Control and actual SoHub connection at every takeover, including a different client. Restore the authorized route to the same operator when missing. Preserve device approval and separate bindings. Report unverified delivery. Use the current host guide for the full connection context when needed. See [launcher qualification](../specifications/target/succession.md).
+
+For each capability report what the current supervisor can do independently on the named instance. Distinguish implementation, actual grants, dependencies and successful verification. Check adjacent recovery and handover operations. Use [authenticated administration](../guides/administration.md) to verify remote effects.
 
 Follow [operator presentation](../../AGENTS.md#operator-presentation). Keep interruptions to decisions, blockers, requested updates and useful milestones. Give the instance, usable result, remaining work and decisions in plain language. Distinguish a code « review » by a « reviewer » from editorial « relecture ». Use « Roadmap » in French. Name the actor and role, including what each agent receives, returns and cannot decide. For running assignments give client, role, task, start and expected finish. Distinguish external dependencies and warn before uninterrupted terminal access is really required.
 
@@ -21,7 +23,7 @@ Follow [operator presentation](../../AGENTS.md#operator-presentation). Keep inte
 
 ## Delivery
 
-Never trigger a permission prompt. When existing access is insufficient, explain the exact need and ask the operator in conversation before proceeding with the affected action. A plan approval cannot grant system permissions.
+Use bounded non-interactive jobs with deadlines and read-only status checks. Verify the candidate. Never send input or control characters to a terminal to supervise or interrupt work. Never trigger a permission prompt. When existing access is insufficient, explain the exact need and ask the operator in conversation before proceeding with the affected action. A plan approval cannot grant system permissions.
 
 Keep `main` and `develop`. Use one branch from develop and one owner per implementation lot. Split oversized lots. Keep corrections on the same branch. Run independent assignments in parallel within authorized capacity. Keep working branches only while needed. After verified integration, check tips, worktrees, unique changes, dependencies and authorization before removing merged branches locally and remotely. Exceptions require individual operator approval.
 
@@ -50,9 +52,11 @@ Check both providers. Claude is available for authorized challenges and reviews.
 
 ## Acquisition
 
-Before proposing subjects, check the editorial guide, OS agent instructions, existing records, related subjects and pending requests. OS determines the split. Report it as a readable tree with each path to its root. Separate catalogue categories, parents, components, related subjects and sections. Mark missing ancestry, proposed subjects and unresolved links explicitly.
+Before proposing subjects, check the editorial guide, OS agent instructions, existing records, related subjects and pending requests. OS determines the split. Report it as a readable tree with each path to its root. Separate catalogue categories, parents, components, related subjects and sections. Use nested lists outside code blocks. Mark missing ancestry, existing and proposed subjects and unresolved links explicitly.
 
 An explicit instruction to launch acquisitions with clear subjects and instance is sufficient for those acquisitions. No additional acquisition plan or second approval is needed. This does not authorize development, additional subjects or a change of environment.
+
+For live acquisitions report the instance, observation time, disk pressure, requested parallelism, actual writers and queue regularly. Show every position, including all three for a three-position run. Name each active subject and give its local start and elapsed time for this attempt only. For idle positions report the observed admission constraints and previous delivery when known. Distinguish reporting positions from workers. Mark stale or missing observations. Use one maintained application command for recurring diagnosis. Record missing coverage and specify a reusable remedy instead of reconstructing it manually each time.
 
 When authorized work reveals other durable knowledge, follow the [incidental findings procedure](../specifications/current/acquisition.md#incidental-findings) within the actor's grant. An engineering agent returns a safe lead in its report. The ADP checks for duplicates and authority to submit a request. Without an authorized route keep a private follow-up item. Never copy a confidential case or client transcript into OS. Only OS may develop the lead into publishable knowledge.
 

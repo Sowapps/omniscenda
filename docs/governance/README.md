@@ -21,6 +21,8 @@ Delegate one coherent role per [assignment](../../scripts/dev/agents/README.md#a
 
 ## Maintaining code and documentation
 
+Keep current guidance and specifications independent of chronology. Put dated events, former instructions, superseded decisions, migrations and investigation records in `notes/`. Keep confidential evidence in its private counterpart only. Documentation may link to a specific note for investigation. Never require reading history to use the current procedure or establish present authority.
+
 Start from the [documentation index](../README.md). Maintain one authoritative statement for each responsibility and link to it from the other entry points.
 
 | Change | Update | Evidence to retain |
@@ -33,7 +35,7 @@ Start from the [documentation index](../README.md). Maintain one authoritative s
 
 Before creating a helper, find the existing implementation and its callers. Keep parsing, storage, policy and retry behavior with their respective owners. Use the same domain operation from all transports. Prefer a deterministic calculation for reproducible work. For a permanent command document its purpose, prerequisites, inputs, output, authority, side effects, repeat behavior, failure and recovery next to the command. Test a representative success and the highest-impact failure. Keep experiments isolated until they earn a maintained place.
 
-At each delivery review the changes against the original scenario. Check affected guides in both directions, including old names and command paths. Remove stale instructions once their replacements are referenced. Explain discrepancies between the observable behavior, active chapters and progress lists. A passing path or link check cannot prove semantic coverage. Record repeat failures and adjust the relevant guide, control or tool under the appropriate mandate. Recheck the next comparable operation to see whether the correction worked.
+At each delivery review the changes against the original scenario. Identify repeated work and missing tools, check existing commands and report concrete improvements for the next plan. Check affected guides in both directions, including old names and command paths. Remove stale instructions once their replacements are referenced. Explain discrepancies between the observable behavior, active chapters and progress lists. A passing path or link check cannot prove semantic coverage. Record repeat failures and adjust the relevant guide, control or tool under the appropriate mandate. Recheck the next comparable operation to see whether the correction worked.
 
 ## Before a change
 
@@ -67,7 +69,7 @@ For example, in a Git cleanup workstream, listing branches is a task. Verifying 
 
 A remark or question never starts an intervention. Keep relevant evidence, including the question behind each answer, in the controlled record immediately. Separate approved rules, proposals, open work, completed work and verification. Follow [specification review](#specification-review) when the operator accepts a feature. Analyze the implementation read-only, record the full scoped plan and wait for explicit approval before starting it or dispatching work. Give a duration while proposing work. At execution record start and deadline, report the active assignment count and estimated finish, and keep later estimates separate. Report the execution percentage with its scope and denominator. Distinguish implemented features from reviews, delivery and catalogue coverage.
 
-Map responsibilities to independently testable tasks. Identify existing mechanisms, new components, affected records, revisions, relations, files, required scenarios, review cycles, migrations, delivery and rollback. Schedule independent tasks together within the available capacity. Use comparable timed work and state differences in volume or complexity. Leave the final lot for comparison, lessons and a concrete next proposal.
+Use actual costs from previous checks. Separate focused checks, independent review, host waits and each performance scale. Record estimate, elapsed time and the next adjustment. Map responsibilities to independently testable tasks. Identify existing mechanisms, new components, affected records, revisions, relations, files, required scenarios, review cycles, migrations, delivery and rollback. Schedule independent tasks together within the available capacity. Use comparable timed work and state differences in volume or complexity. Leave the final lot for comparison, lessons and a concrete next proposal.
 
 Run [estimate.py](../../tools/dev/estimate.py) with a private JSON object. Use seconds for every time input.
 
@@ -97,7 +99,7 @@ Run the counterexample against the previous design when possible and against the
 
    Recording the feature authorizes no implementation, assignment, new access, acquisition, merge or deployment. Before implementing, report the diagnosis, present a plan and obtain the operator's explicit GO. Other interventions retain their existing approval requirements.
 
-2. Before assigning work, compare the pinned target and current chapters to the working tree. Include the sections, exclusions and checks in the brief. The plan preview warns about local specification differences. Keep an intentionally historical review pinned.
+2. Before design, inventory relevant commitments in earlier studies, decisions and the target. Distinguish proposals and gaps. Compare with verified behavior. Before assigning work, compare the pinned target and current chapters to the working tree. Include the sections, exclusions and checks in the brief. The plan preview warns about local specification differences. Keep an intentionally historical review pinned.
 3. At implementation, revise the target first. Move verified parts into the current contract in the same commit as the implementation, tests and manual changes. Identify partial delivery, version compatibility and open questions. Compare the rendered result for any interface change.
 4. Review the entire branch with `python3 -IB tools/dev/git/git-check.py specifications origin/develop` before opening the feature PR. Exit 2 flags non-merge commits missing specification paths. The staged check blocks application or engineering agent changes missing either chapter. Never edit unrelated documentation to silence a warning.
 5. The independent reviewer traces the delivered change to its requirement, test and decision. Compare the merged tree with the reviewed revision. Recheck the target after conflicting changes. Path checks cannot establish meaning.
@@ -114,7 +116,7 @@ A migration must account for each required capability in the destination or name
 
 ## Version numbers
 
-The operator chose the convention of SoHub on 28 December 2026: `vMAJOR.MINOR.PATCH-rN`.
+Use the SoHub version format `vMAJOR.MINOR.PATCH-rN`.
 
 - An incompatibility raises the major number, a feature the minor one, a correction the patch one.
 - Each candidate delivery, such as one to the site of the forge, raises `rN` and nothing else. The number before it stays the same until a stable version ends it.
@@ -122,7 +124,7 @@ The operator chose the convention of SoHub on 28 December 2026: `vMAJOR.MINOR.PA
 - One version is common to all the components. The last change of each one is followed internally.
 - Knowledges travel without the code and never change a version. A number already used is never given again.
 
-The [register of the versions](../project/versions.md) holds the state of each one. On confirmed deployment, reconcile the tag and observed code revision, date and previous release. Distinguish a proposal, a deployed release and a later knowledge transfer. Keep the operational receipt private. For production requests follow the [delivery rule](supervision.md#delivery).
+The [register of the versions](../../notes/history/versions.md) holds the state of each one. On confirmed deployment, reconcile the tag and observed code revision, date and previous release. Distinguish a proposal, a deployed release and a later knowledge transfer. Keep the operational receipt private. For production requests follow the [delivery rule](supervision.md#delivery).
 
 Maintain [delivered items](../specifications/current/progress.md) and [outstanding items](../specifications/target/progress.md) with `python3 -IB tools/dev/progress.py`. Use `--preview` for the working lists. The default report follows the fetched main branch. At release, preserve the original count, the IDs still open and the evidence in the version register. Keep unfinished items visible with their original assignment until a new scope is agreed. Use `plan VERSION ID ...` to reassign them and `next VERSION` for the working number only. Verify that every ID occurs once. A later reassignment changes the live report, never the recorded result at release. A release must never count an unproved item as done.
 
@@ -130,4 +132,4 @@ Maintain [delivered items](../specifications/current/progress.md) and [outstandi
 
 Before using a migrated contract, identify its revision, source register, authority and acceptance evidence. Compare all expected paths and digests, including design studies and original current and target chapters. Classify each absent or changed item, the replacement, any narrowing and the affected behavior. Preserve source evidence separately from disclosure decisions. Record an unresolved dependency immediately and continue unaffected work.
 
-The [reconciliation](../specifications/reconciliation.md) connects active chapters and originals. The [staged integrity check](../../tools/dev/spec-integrity.md) protects the recovered texts. Run `python3 -IB tools/dev/docs.py check` to check active links, chapter and register coverage. Retain each identifier in its original namespace. Store the source language, date and precision, initiator, contributors, alternatives, objections, reviewer and revision, authority, result, limitations and successor. Preserve sensitive provenance in the controlled record. Keep attribution out of Git metadata where required. Independent review must still evaluate the meaning of every change and test observable behavior.
+The [reconciliation](../../notes/history/reconciliation.md) connects active chapters and originals. The [staged integrity check](../../tools/dev/spec-integrity.md) protects the recovered texts. Run `python3 -IB tools/dev/docs.py check` to check active links, chapter and register coverage. Retain each identifier in its original namespace. Store the source language, date and precision, initiator, contributors, alternatives, objections, reviewer and revision, authority, result, limitations and successor. Preserve sensitive provenance in the controlled record. Keep attribution out of Git metadata where required. Independent review must still evaluate the meaning of every change and test observable behavior.

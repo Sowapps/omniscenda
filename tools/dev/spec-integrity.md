@@ -4,14 +4,11 @@ Run the worktree check with `python3 -IB tools/dev/spec-integrity.py`. It reads 
 nineteen recovered specifications and `docs/specifications/baseline.sha256`
 from this checkout and works without Git.
 
-Each recovered file ends in a top-level fenced code block immediately after
-its active chapter text. Place the exact line `<!-- baseline:start -->` directly
-after the opening fence and `<!-- baseline:end -->` directly before the closing
-fence. Use LF throughout and end the file with a newline. Choose an outer fence
-whose closing syntax does not occur inside the original text. The digest covers
-the bytes between the marker lines, including the newline before the end marker.
-The manifest uses one sha256sum record per recovered path, relative to
-`docs/specifications/`. The retained `current/wiki.md` is outside this inventory.
+Each checksum covers the entire corresponding file in
+`notes/history/specifications/`, including the final newline. The same
+relative path under `docs/specifications/` must contain an active contract
+without appended history, with LF endings and closed code blocks and
+comments. The additional `current/wiki.md` is outside the inventory.
 
 Call `python3 -IB tools/dev/spec-integrity.py --staged` from the staged Git check.
 The staged mode reads the manifest and chapter blobs from the index. It compares

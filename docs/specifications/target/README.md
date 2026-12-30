@@ -20,7 +20,7 @@ Record accepted features here immediately, even when details are still open. Fol
 
 ## Recover the original contracts
 
-Maintain the [reconciliation](../reconciliation.md) and original decision scope under the [contract recovery decision](../../decisions/README.md). Obtain new evidence for every unqualified scenario before closing it. Verify the active contracts against each release independently of the preserved source.
+Maintain the [reconciliation](../../../notes/history/reconciliation.md) and original decision scope under the [contract recovery decision](../../decisions/README.md). Obtain new evidence for every unqualified scenario before closing it. Verify the active contracts against each release independently of the preserved source.
 
 Before each new catalogue format or release compare all revisions, dependencies and authorization boundaries with the [existing recovery checks](../current/publication.md). Qualify activation and rollback independently of offline recovery.
 
@@ -54,31 +54,8 @@ remaining screen-specific defect explicitly in the affected chapter.
 - [Publication](publication.md) covers inclusion, dates, identity, release policy and retrieval.
 - [Qualification](qualification.md) tracks end-to-end acceptance, capacity, migration and restoration.
 
-Use [reconciliation](../reconciliation.md) to compare the preserved design with later implementation. Historical examples below are scoped to their original service. They do not automatically add new release obligations.
+Use [reconciliation](../../../notes/history/reconciliation.md) to compare the preserved design with later implementation. Historical examples below are scoped to their original service. They do not automatically add new release obligations.
 
 Recheck the [catalogue importer](../current/publication.md) before new deliveries. Repeat [historical correction](../current/decisions.md) tests when canonical ownership or citation mapping changes.
 
 See the [development backlog](progress.md).
-
-## Historical source · e914c31
-
-Preserved for comparison. Follow the active contracts above.
-
-``````text
-<!-- baseline:start -->
-# Target technical specification
-
-Use this directory for design proposals and remaining qualification criteria. The [current application specification](../current/application.md) owns the implemented transport, authorization and screen inventories. The active development review tracks defects separately from new design. The frozen pre-integration inventory is preserved at d17f24c.
-
-- [Cross-domain qualification](qualification.md) · End-to-end criteria, model execution, capacity and future deployment
-- [Reading](reader.md) · Structured search beyond V1, regional variants and independent retrieval
-- [Composition](composition.md) · Portable documents, inclusion and extensions
-- [Publication](publication.md) · Address policies, search and delivery
-- [Acquisition](acquisition.md) · Lasting value, coverage, priority and proposed pilot
-- [Decisions](decisions.md) · Source assessment, quality monitoring and policy changes
-
-## Acceptance and transfer
-
-For a new operation document inputs, result, access, errors and affected consumers. Publish the exact contract in the application catalogue once implemented. Check CLI, HTTP and web against the same revision. Preserve unresolved differences and the decision evidence. An interface registration alone cannot establish functional acceptance.
-<!-- baseline:end -->
-``````

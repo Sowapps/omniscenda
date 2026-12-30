@@ -1,6 +1,6 @@
 # Remaining work
 
-These are questions and responsibilities for a future plan. No entry authorizes action. See the [current checkpoint](handover/RECORDS-01.md). Recheck older counts against current revisions.
+These are questions and responsibilities for a future plan. No entry authorizes action. Check live counts against current revisions.
 
 | State | Outcome | Next evidence or decision |
 |---|---|---|

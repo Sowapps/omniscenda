@@ -2,7 +2,7 @@
 
 Every item of the project that is not delivered, with its proposed version where known. The [items already done](../current/progress.md) and these make the whole. `python3 -IB tools/dev/progress.py` counts them and moves them: an item leaves this list in the commit that delivers it. Titles and domains use the language of the operator. Version assignments are planning data, not permission to resume stopped work.
 
-The working number below is for planning. It can have no assigned development items. An older version on an unfinished row records its original scope. See the [release register](../../project/versions.md) for what was actually in service and which outcomes remained open.
+The working number below is for planning. It can have no assigned development items. An older version on an unfinished row records its original scope. See the [release register](../../../notes/history/versions.md) for what was actually in service and which outcomes remained open.
 
 Version in progress: 1.7.0
 
@@ -31,7 +31,7 @@ Version in progress: 1.7.0
 | T22 | Contrôler | Contester une fiche et suivre la décision | | [decisions.md](decisions.md) |
 | T23 | Contrôler | Contrôler la qualité par échantillon selon le risque | | [decisions.md](decisions.md) |
 | T24 | Socle | Specs et listes contrôlées à chaque commit et push | 1.6.0 | [git-check.py](../../../tools/dev/git/git-check.py) |
-| T26 | Socle | Suivre la version commune et la dernière modification de chaque composant | | [versions.md](../../project/versions.md) |
+| T26 | Socle | Suivre la version commune et la dernière modification de chaque composant | | [versions.md](../../../notes/history/versions.md) |
 | T27 | Socle | Rester léger jusqu'à 5 000 fiches | | [performance.md](performance.md) |
 | T28 | Questions | Comptes et questions du projet sur le site de la forge | | [access.md](access.md) |
 | D25 | Écrire | Écriture moins coûteuse à qualité égale | 1.6.0 | [cost.md](cost.md) |

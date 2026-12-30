@@ -44,13 +44,13 @@ def acquisition_scenarios():
 def check(ops, schemas, views):
     subprocess.run([sys.executable, "-IB", str(ROOT / "tools/dev/spec-integrity.py")],
                    cwd=ROOT, check=True)
-    spec = DOCS / "specifications"
-    recovered = {spec / row[66:] for row in (spec / "baseline.sha256").read_text().splitlines()}
     errors = acquisition_scenarios()
+    if not (ROOT / "notes/history/reconciliation.md").is_file():
+        errors.append("Missing historical reconciliation")
     for path in ["README.md", "specifications/current/README.md",
                  "specifications/target/README.md", "project/README.md",
                  "governance/README.md", "design/README.md", "guides/README.md",
-                 "specifications/reconciliation.md", "project/requirements.md",
+                 "project/requirements.md",
                  "design/storage.md", "decisions/recovered.md", "specifications/current/wiki.md"]:
         if not (DOCS / path).is_file():
             errors.append(f"Missing docs/{path}")
@@ -84,20 +84,22 @@ def check(ops, schemas, views):
             or not all(view.get(k) for k in ("fr", "en", "ops")) or set(view["ops"]) - ops.keys()):
             errors.append(f"Inconsistent view {view['path']}")
         paths.add(view["path"])
-    for directory in [ROOT, DOCS, ROOT / "app", ROOT / "app/manual", ROOT / "app/catalogue",
+    for directory in [ROOT, DOCS, ROOT / "notes/history", ROOT / "notes/handover", ROOT / "notes", ROOT / "app", ROOT / "app/manual", ROOT / "app/catalogue",
                       ROOT / "tools/dev", ROOT / "scripts/dev", ROOT / "scripts/dev/agents", ROOT / "knowledges"]:
         for page in directory.glob("**/*.md" if directory == DOCS else "*.md"):
             content = page.read_text()
-            if page in recovered:
-                # The verified terminal block preserves paths from a different revision.
-                content = content.split("\n<!-- baseline:start -->\n", 1)[0]
             for link in re.findall(r"\]\(([^) ]+)\)", content):
                 url = urlsplit(link)
-                if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
+                if url.scheme or url.netloc or url.path.startswith("/") or not (url.path or url.fragment):
                     continue
-                target = (page.parent / unquote(url.path)).resolve()
+                target = (page.parent / unquote(url.path)).resolve() if url.path else page
                 if not target.is_relative_to(ROOT) or (not target.is_file() and not (url.path.endswith("/") and target.is_dir())):
                     errors.append(f"{page.relative_to(ROOT)} links to missing {link}")
+                elif directory in (DOCS, ROOT / "notes") and target.suffix == ".md" and url.fragment:
+                    headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
+                    anchors = {re.sub(r"[^\w -]", "", h.lower()).strip().replace(" ", "-") for h in headings}
+                    if unquote(url.fragment) not in anchors:
+                        errors.append(f"{page.relative_to(ROOT)} links to missing heading {link}")
     if errors:
         sys.exit("\n".join(errors))
     print(f"PASS {len(ops)} operations, {sum(bool(v['route']) for v in ops.values())} HTTP bindings, "
