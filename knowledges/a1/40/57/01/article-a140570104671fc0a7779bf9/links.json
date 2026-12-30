@@ -1,9 +1,61 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "b55baafc3921e6ba8f33d3f47ecd9f69f35fe64fd63c95112d5714321f310f71": [
+      [
+        70,
+        86,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        119,
+        122,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        269,
+        275,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        398,
+        405,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
+  "refused": {
+    "b55baafc3921e6ba8f33d3f47ecd9f69f35fe64fd63c95112d5714321f310f71": [
+      [
+        23,
+        26,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "2e884ac0df4378b52b63188bd0068f8e65701bc87291eb1618c8f7f3b9f42ce0": [
+      [
+        591,
+        597,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "c33b2dbffac37c72fa115fd73b39763b22b5edd2feba1b298adfd0c7fc17cd5b": [
+      [
+        148,
+        151,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        207,
+        213,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Séquençage de l’ARN en vrac",
+    "proper": false,
     "forms": [
+      "Séquençage de l’ARN en vrac",
       "bulk RNA-seq",
       "séquençage d’ARN en vrac"
     ]
