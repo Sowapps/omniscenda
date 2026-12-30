@@ -22,7 +22,7 @@ Les temps de trajet et les changements de direction des ondes sismiques renseign
 
 ## Formation et Lune
 
-La Terre s’est formée il y a environ 4,5 milliards d’années, par l’assemblage progressif de matière dans le disque qui entourait le jeune Soleil. Elle accomplit une révolution autour du Soleil en environ 365,25 jours. La [Lune](../../../../../91/4d/76/3e/article-914d763e7e371008c1d8bc66/README.md) est son seul satellite naturel permanent. Selon l’hypothèse de l’impact géant, la Lune se serait formée à partir de débris après une collision avec la jeune Terre. Aujourd’hui, son attraction contribue aux marées. La Lune tourne sur elle-même dans le même temps qu’elle met à faire le tour de la Terre : c’est pourquoi elle garde la même face orientée vers la Terre. 〔5〕
+La Terre s’est formée il y a environ 4,5 milliards d’années, par l’assemblage progressif de matière dans le disque qui entourait le jeune Soleil. Elle accomplit une révolution autour du Soleil en environ 365,25 jours. La [Lune](../../../../../91/4d/76/3e/article-914d763e7e371008c1d8bc66/README.md) est son seul satellite naturel permanent. Selon l’hypothèse de l’impact géant, la Lune se serait formée à partir de débris après une collision avec la jeune Terre. Aujourd’hui, son attraction contribue aux [marées](../../../../../fa/3d/47/8c/article-fa3d478c762526177622887c/README.md). La Lune tourne sur elle-même dans le même temps qu’elle met à faire le tour de la Terre : c’est pourquoi elle garde la même face orientée vers la Terre. 〔5〕
 
 ## Plaques en mouvement
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-La Lune est l’unique satellite naturel de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Sa surface rocheuse porte les traces d’impacts d’astéroïdes, de météorites et de comètes. On pense qu’elle est née de la dernière collision géante subie par la Terre, mais la date de cet événement reste discutée. Elle a connu un long passé volcanique et son attraction joue un rôle majeur dans les marées océaniques terrestres. 〔1, 2, 8, 9, 10〕
+La Lune est l’unique satellite naturel de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Sa surface rocheuse porte les traces d’impacts d’astéroïdes, de météorites et de comètes. On pense qu’elle est née de la dernière collision géante subie par la Terre, mais la date de cet événement reste discutée. Elle a connu un long passé volcanique et son attraction joue un rôle majeur dans les [marées](../../../../../fa/3d/47/8c/article-fa3d478c762526177622887c/README.md) océaniques terrestres. 〔1, 2, 8, 9, 10〕
 
 ## Dimensions
 

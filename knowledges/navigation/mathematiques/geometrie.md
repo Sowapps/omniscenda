@@ -11,6 +11,7 @@
 - [Ellipse](../../c4/32/c6/59/article-c432c6591a24f5add2fa663d/README.md)
 - [Origami](../../62/08/fb/63/article-6208fb63acdced672729a9f4/README.md)
 - [Parallélogramme](../../18/b6/0b/9b/article-18b60b9b184f09cd42c40335/README.md)
+- [Pavage du plan](../../dc/23/7b/6b/article-dc237b6b6b3c783ac37ef47f/README.md)
 - [Rectangle](../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md)
 - [Sphère](../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md)
 - [Théorème de Pythagore](../../1c/e1/36/9c/article-1ce1369c771fff23f543fea1/README.md)

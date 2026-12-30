@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-La ceinture de Kuiper est une région du Système solaire située au-delà de l’orbite de Neptune, où de nombreux corps glacés, dont Pluton, gravitent autour du Soleil. Elle a la forme d’un anneau épais. Sa partie principale s’étend approximativement de 30 à 50 unités astronomiques du Soleil, l’unité astronomique correspondant à la distance moyenne entre la Terre et le Soleil. 〔1〕
+La ceinture de Kuiper est une région du [Système solaire](../../../../../34/0d/ae/ba/article-340daeba50d2fdc375abafec/README.md) située au-delà de l’orbite de [Neptune](../../../../../1b/0b/3f/43/article-1b0b3f439882e4d459206acd/README.md), où de nombreux corps glacés, dont [Pluton](../../../../../b5/ae/1a/2f/article-b5ae1a2fc46a5e0566bd90b9/README.md), gravitent autour du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Elle a la forme d’un anneau épais. Sa partie principale s’étend approximativement de 30 à 50 unités astronomiques du Soleil, l’unité astronomique correspondant à la distance moyenne entre la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) et le Soleil. 〔1〕
 
 ## Des orbites variées
 
@@ -10,7 +10,7 @@ Les objets de la ceinture ne sont pas répartis uniformément. Parmi ceux de la 
 
 ## Origine et évolution
 
-Les corps de la ceinture contiennent notamment de la roche et de la glace d’eau, ainsi que d’autres composés gelés comme le méthane. Les astronomes les considèrent comme des vestiges de la formation du Système solaire. Selon un scénario présenté par la NASA, Neptune aurait d’abord tourné plus près du Soleil. En migrant vers l’extérieur, la planète aurait modifié par sa gravité les trajectoires de nombreux corps glacés, contribuant à façonner la ceinture. Les collisions entre objets peuvent produire des fragments et de la poussière. Selon la NASA, certains fragments peuvent être déviés vers le Soleil par Neptune, puis placés par Jupiter sur des orbites plus courtes : ils peuvent alors devenir des comètes de la famille de Jupiter. La ceinture n’est pas le seul réservoir de comètes : la plupart des comètes à longue période proviendraient du nuage d’Oort, bien plus éloigné. 〔1〕
+Les corps de la ceinture contiennent notamment de la roche et de la glace d’eau, ainsi que d’autres composés gelés comme le méthane. Les astronomes les considèrent comme des vestiges de la formation du Système solaire. Selon un scénario présenté par la NASA, Neptune aurait d’abord tourné plus près du Soleil. En migrant vers l’extérieur, la planète aurait modifié par sa gravité les trajectoires de nombreux corps glacés, contribuant à façonner la ceinture. Les collisions entre objets peuvent produire des fragments et de la poussière. Selon la NASA, certains fragments peuvent être déviés vers le Soleil par Neptune, puis placés par [Jupiter](../../../../../3a/32/40/a3/article-3a3240a3aacc1a28af361b86/README.md) sur des orbites plus courtes : ils peuvent alors devenir des comètes de la famille de Jupiter. La ceinture n’est pas le seul réservoir de comètes : la plupart des comètes à longue période proviendraient du nuage d’Oort, bien plus éloigné. 〔1〕
 
 ## Découverte et survols
 
@@ -18,7 +18,7 @@ Pluton, découvert en 1930, a longtemps été le seul objet connu de la ceinture
 
 ## Cartographier la ceinture
 
-De 2013 à 2017, le relevé télescopique OSSOS a découvert 838 objets dans le Système solaire externe. Des observations répétées ont permis de déterminer précisément leurs orbites. Dans la ceinture classique, l’équipe a confirmé l’existence d’un groupe d’objets dont les orbites sont peu inclinées et ont un demi-grand axe d’environ 44 unités astronomiques. Le demi-grand axe est la moitié du plus grand diamètre de l’ellipse orbitale : il décrit l’orbite, non la distance de l’objet au Soleil à un instant donné. Le relevé n’est pas un inventaire exhaustif : l’équipe a quantifié les biais de détection pour pouvoir comparer les objets observés aux distributions prédites par les modèles. 〔3〕
+De 2013 à 2017, le relevé télescopique OSSOS a découvert 838 objets dans le Système solaire externe. Des observations répétées ont permis de déterminer précisément leurs orbites. Dans la ceinture classique, l’équipe a confirmé l’existence d’un groupe d’objets dont les orbites sont peu inclinées et ont un demi-grand axe d’environ 44 unités astronomiques. Le demi-grand axe est la moitié du plus grand diamètre de l’[ellipse](../../../../../c4/32/c6/59/article-c432c6591a24f5add2fa663d/README.md) orbitale : il décrit l’orbite, non la distance de l’objet au Soleil à un instant donné. Le relevé n’est pas un inventaire exhaustif : l’équipe a quantifié les biais de détection pour pouvoir comparer les objets observés aux distributions prédites par les modèles. 〔3〕
 
 ## Sources
 

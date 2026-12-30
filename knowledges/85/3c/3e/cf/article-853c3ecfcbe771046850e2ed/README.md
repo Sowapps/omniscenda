@@ -34,7 +34,7 @@ La date à laquelle la tectonique des plaques a commencé n'est pas établie. Le
 
 ## Émergence du concept
 
-La notion de plaque prolonge deux idées : la dérive des continents, selon laquelle ceux-ci se déplacent, et l'expansion des fonds océaniques, selon laquelle le plancher des océans se forme aux dorsales puis s'en écarte. Le manuel de 2021 estime que ces idées étaient largement acceptées dès 1965. Il indique qu'à la fin de 1967, la surface de la Terre avait été découpée sur les cartes en une série de plaques. Ces deux repères résument une évolution collective et ne permettent pas d'attribuer la théorie à un seul savant. 〔1, 3〕
+La notion de plaque prolonge deux idées : la [dérive des continents](../../../../../06/91/de/76/article-0691de76aa2c8e004880de62/README.md), selon laquelle ceux-ci se déplacent, et l'expansion des fonds océaniques, selon laquelle le plancher des océans se forme aux dorsales puis s'en écarte. Le manuel de 2021 estime que ces idées étaient largement acceptées dès 1965. Il indique qu'à la fin de 1967, la surface de la Terre avait été découpée sur les cartes en une série de plaques. Ces deux repères résument une évolution collective et ne permettent pas d'attribuer la théorie à un seul savant. 〔1, 3〕
 
 ## Sources
 

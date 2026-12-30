@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Écosystèmes](../../../../../navigation/biologie/ecosystemes.md)
 
-Un estuaire est l'embouchure d'un fleuve, généralement évasée et peu profonde, où les eaux douces se mélangent aux eaux marines. Il subit à la fois l'influence du fleuve et celle de la marée, dans des proportions qui varient beaucoup d'un site à l'autre. L'eau y est souvent saumâtre, c'est-à-dire d'une salinité intermédiaire entre celle de l'eau douce et celle de la mer. Son étude relève de la géographie, pour la forme et l'évolution des rivages, et de l'écologie, pour les organismes qui supportent ce milieu changeant. Ports, villes, industries et agriculture s'y sont installés, au point de transformer profondément certains estuaires. 〔1, 2〕
+Un estuaire est l'embouchure d'un fleuve, généralement évasée et peu profonde, où les eaux douces se mélangent aux eaux marines. Il subit à la fois l'influence du fleuve et celle de la [marée](../../../../../fa/3d/47/8c/article-fa3d478c762526177622887c/README.md), dans des proportions qui varient beaucoup d'un site à l'autre. L'eau y est souvent saumâtre, c'est-à-dire d'une salinité intermédiaire entre celle de l'eau douce et celle de la mer. Son étude relève de la géographie, pour la forme et l'évolution des rivages, et de l'écologie, pour les organismes qui supportent ce milieu changeant. Ports, villes, industries et agriculture s'y sont installés, au point de transformer profondément certains estuaires. 〔1, 2〕
 
 ## Étendue et limites
 
