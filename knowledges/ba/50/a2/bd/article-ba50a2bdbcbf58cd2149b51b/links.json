@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Bassin versant",
+    "proper": false,
     "forms": [
+      "Bassin versant",
+      "bassins versants",
       "bassin hydrographique",
       "bassin de drainage"
     ]
