@@ -1,0 +1,35 @@
+{
+  "clinical": false,
+  "meaning": "L’écriture cunéiforme est un système d’écriture né en Mésopotamie, dont les signes en forme de coins ont servi à noter plusieurs langues du Proche-Orient ancien.",
+  "navigation": {
+    "trails": {
+      "source-24aa0904eda9c29bf3ffa097": {
+        "passage": "paragraph 1"
+      },
+      "source-e7ce74defcbfdefd9dd8aa7d": {
+        "passage": "paragraph 2"
+      },
+      "source-c3c479c21a0f3d45d3785d7b": {
+        "passage": "paragraph 4"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "langues/ecritures",
+  "alias": "ecriture-cuneiforme",
+  "filename": "article-a6555bfc3619c7009a2c5d3e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "397cc310760beec5d8e647e46c193aa496c2b94ef259e6287bf7951e33c0aef8",
+    "layout.json": "c0400a5db90aa8bab76a49e01b33a932bc727fb8e6802c5dd64d7551f98c4ced",
+    "links.json": "41c4b9b477366ad1bb45e91c9d79ad55b6c4a8efa20ceccf63c5a231da002b60",
+    "record.json": "305fdbce1b2e41206a5d7b5cdaa16a085be200815959382bec14dc44039d605d"
+  }
+}
