@@ -1,9 +1,41 @@
 {
-  "texts": {},
+  "texts": {
+    "9e86603a2c038855ecedcecb05e7f02e4baf4f133483fae8fa65cddb813090f4": [
+      [
+        3,
+        19,
+        "article-b38a392d951beed8620ff46d"
+      ],
+      [
+        116,
+        124,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        372,
+        375,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        521,
+        524,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "b3b53f3cd8b27819ddff01ed5943fd8828efcec8d01d27f154b100d1eb3db322": [
+      [
+        57,
+        63,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Identification des types cellulaires",
+    "proper": false,
     "forms": [
+      "Identification des types cellulaires",
       "annotation des types cellulaires"
     ]
   }
