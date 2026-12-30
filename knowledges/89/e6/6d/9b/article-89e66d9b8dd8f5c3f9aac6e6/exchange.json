@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "En cinématique, l’accélération est la grandeur vectorielle qui mesure la variation du vecteur vitesse au cours du temps.",
+  "navigation": {
+    "trails": {
+      "source-361833e6b29b686a58078cab": {
+        "passage": "table 3 / row 5"
+      },
+      "source-28037d7253b7574b399d16cb": {
+        "passage": "paragraph 7"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/mouvement",
+  "alias": "acceleration",
+  "filename": "article-89e66d9b8dd8f5c3f9aac6e6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "871fd49e1cf598ee9a70d8a58b982971d501556aa0d74c2057d821a1c98aae52",
+    "layout.json": "f72d5841d5a84ca4f2b1ccfb44df61e03e0f24e210437aed34a34229c6118536",
+    "links.json": "a9bac1704b97edb53646dae3b9d287e57dd35eedb1536424e410401eff263e86",
+    "record.json": "72b15de99bc97f7b1968199db1e7f931c1fef36552964aa8e64d6a7eb1111055"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "6c0e4393cc5a604879a13af23bb6c2d0ef0ed459988c62fde4aef3b5077efabc": [
+      [
+        99,
+        106,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        350,
+        357,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ],
+    "87bec3fd6d726858bd2cf6241e710e107932b928679b8014345012b4bef5fe3b": [
+      [
+        484,
+        490,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "5c6100f2ec566cb033fae21395fd3315cddab965c12a75b1ba9cc8b8ecbc94e8": [
+      [
+        363,
+        369,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Accélération",
+    "proper": false,
+    "forms": [
+      "Accélération",
+      "accélérations",
+      "accélération linéaire"
+    ]
+  }
+}

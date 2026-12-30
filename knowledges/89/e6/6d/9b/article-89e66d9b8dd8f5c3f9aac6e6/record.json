@@ -1,0 +1,114 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-89e66d9b8dd8f5c3f9aac6e6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En cinématique, l’accélération est la grandeur vectorielle qui mesure la variation du vecteur vitesse au cours du temps. Elle indique à quel rythme et dans quel sens ce vecteur change. Une accélération peut donc être non nulle même si la valeur de la vitesse reste constante. Dans le Système international d’unités, elle s’exprime en mètres par seconde carrée (m/s²).",
+  "leadRefs": [
+    "source-361833e6b29b686a58078cab",
+    "source-212fde08547dd8888e3c721b"
+  ],
+  "policy": {
+    "attribution": "Accélération",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Accélération moyenne et instantanée",
+      "refs": [
+        "source-a01af46630d9380079427990",
+        "source-212fde08547dd8888e3c721b"
+      ],
+      "text": "Sur un intervalle de temps, l’accélération moyenne s’obtient en soustrayant le vecteur vitesse initial du vecteur vitesse final, puis en divisant cette différence par la durée de l’intervalle. Elle résume la variation entre les deux instants, sans décrire ce qui se passe entre eux. Pour obtenir l’accélération instantanée, on fixe l’instant étudié t et on fait tendre un second instant t′ vers t. Si le quotient [v⃗(t′) − v⃗(t)]/(t′ − t) admet une limite, celle-ci est la dérivée du vecteur vitesse par rapport au temps à l’instant t. L’accélération est aussi la dérivée seconde du vecteur position par rapport au temps."
+    },
+    {
+      "heading": "Norme et direction de la vitesse",
+      "refs": [
+        "source-361833e6b29b686a58078cab",
+        "source-a01af46630d9380079427990"
+      ],
+      "text": "La norme du vecteur vitesse est la valeur de la vitesse, indépendamment de la direction du mouvement. Quand le mobile avance en ligne droite, une accélération dans le sens du mouvement augmente cette valeur ; une accélération en sens inverse la réduit. Sur une trajectoire courbe, la norme et la direction du vecteur vitesse peuvent varier ensemble. Sur un cercle parcouru à vitesse de norme constante, seule la direction change : l’accélération est alors dirigée vers le centre du cercle. Lorsque le vecteur vitesse est nul, il n’a pas de direction, mais l’accélération peut être non nulle. Par exemple, si le vecteur vitesse est égal au temps multiplié par un vecteur constant non nul, la vitesse est nulle à l’instant zéro et l’accélération est égale à ce vecteur constant."
+    },
+    {
+      "heading": "Accélération normale de la pesanteur",
+      "refs": [
+        "source-361833e6b29b686a58078cab",
+        "source-28037d7253b7574b399d16cb"
+      ],
+      "text": "L’accélération normale de la pesanteur est une valeur conventionnelle de référence, notée g₀ et égale à 9,80665 m/s². Elle se distingue d’une mesure de la pesanteur en un lieu donné. D’après le Bureau international des poids et mesures, cette valeur a servi de référence pour calculer le kilogramme-force, une unité de force désormais abandonnée."
+    }
+  ],
+  "slug": "article-89e66d9b8dd8f5c3f9aac6e6",
+  "sources": [
+    {
+      "edition": "web-c8a92c7768f61860 · 2026-12-30 · ddb74d072c57ce15e464a72461dfe0c58f63bdfbb7d24fa1c92d888d320109be",
+      "id": "source-361833e6b29b686a58078cab",
+      "locator": "https://en.wikipedia.org/wiki/Acceleration",
+      "policy": {
+        "attribution": "Acceleration - Wikipedia · web-c8a92c7768f61860 · 2026-12-30 · ddb74d072c57ce15e464a72461dfe0c58f63bdfbb7d24fa1c92d888d320109be",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Acceleration - Wikipedia · web-c8a92c7768f61860 · 2026-12-30 · ddb74d072c57ce15e464a72461dfe0c58f63bdfbb7d24fa1c92d888d320109be",
+      "url": ""
+    },
+    {
+      "edition": "web-07f566f785296862 · 2026-12-30 · 2a7b0a19359fbde7c81f5236642aadde17c3b63fe2c6cf180384cd06e5145587",
+      "id": "source-212fde08547dd8888e3c721b",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/3-3-average-and-instantaneous-acceleration",
+      "policy": {
+        "attribution": "3.3 Average and Instantaneous Acceleration - University Physics Volume 1 | OpenStax · web-07f566f785296862 · 2026-12-30 · 2a7b0a19359fbde7c81f5236642aadde17c3b63fe2c6cf180384cd06e5145587",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "3.3 Average and Instantaneous Acceleration - University Physics Volume 1 | OpenStax · web-07f566f785296862 · 2026-12-30 · 2a7b0a19359fbde7c81f5236642aadde17c3b63fe2c6cf180384cd06e5145587",
+      "url": ""
+    },
+    {
+      "edition": "web-23c30f681c7c5aac · 2026-12-30 · 7671b6af7cdc037f48b6d66de39eeefcd7e1c8ab2a76ffe6518b26d7ab655129",
+      "id": "source-a01af46630d9380079427990",
+      "locator": "https://en.wikipedia.org/wiki/Kinematics",
+      "policy": {
+        "attribution": "Kinematics - Wikipedia · web-23c30f681c7c5aac · 2026-12-30 · 7671b6af7cdc037f48b6d66de39eeefcd7e1c8ab2a76ffe6518b26d7ab655129",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Kinematics - Wikipedia · web-23c30f681c7c5aac · 2026-12-30 · 7671b6af7cdc037f48b6d66de39eeefcd7e1c8ab2a76ffe6518b26d7ab655129",
+      "url": ""
+    },
+    {
+      "edition": "web-fdfa68fc01186ef4 · 2026-12-30 · af4079e7c8b5df2c4fd7a05d9ceb67f7afbae932d54273a5aad336108ee40bc1",
+      "id": "source-28037d7253b7574b399d16cb",
+      "locator": "https://www.bipm.org/fr/committees/cg/cgpm/3-1901/resolution-2",
+      "policy": {
+        "attribution": "resolution 2 - BIPM · web-fdfa68fc01186ef4 · 2026-12-30 · af4079e7c8b5df2c4fd7a05d9ceb67f7afbae932d54273a5aad336108ee40bc1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "resolution 2 - BIPM · web-fdfa68fc01186ef4 · 2026-12-30 · af4079e7c8b5df2c4fd7a05d9ceb67f7afbae932d54273a5aad336108ee40bc1",
+      "url": ""
+    }
+  ],
+  "title": "Accélération",
+  "type": "Article"
+}
