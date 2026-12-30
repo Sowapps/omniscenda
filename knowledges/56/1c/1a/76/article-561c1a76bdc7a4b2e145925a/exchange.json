@@ -1,0 +1,42 @@
+{
+  "clinical": true,
+  "meaning": "Organisme (être vivant considéré dans son ensemble)",
+  "navigation": {
+    "trails": {
+      "source-94cfc0e281bf8734954d6ee1": {
+        "via": "europepmc",
+        "passage": "PMC9270025 abstract 1",
+        "pmc": "PMC9270025",
+        "doi": "10.7554/eLife.78674",
+        "journal": "eLife",
+        "year": "2022"
+      },
+      "source-a558baec063f2710b4779ec2": {
+        "passage": "PMC8400408 body 38",
+        "pmc": "PMC8400408",
+        "doi": "10.3390/pathogens10080935",
+        "journal": "Pathogens",
+        "year": "2021"
+      }
+    },
+    "binding": "subject-043d37ae81e2c0a18918552b"
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "organisme",
+  "filename": "article-561c1a76bdc7a4b2e145925a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f6be2a5a863bdeac7567ddc91899e8bc50d0d094fb0e79387f00aa1932549da3",
+    "layout.json": "1145fb1277536b4732440ecd4d49b22c6ee255790075f3bd3ee3e2444ce11e75",
+    "links.json": "04cdbcce9e6a07a95f788487e48d230c2f09b746544363b80ca28272578cdadc",
+    "record.json": "03269560df112befc7c1592cc2be65ece8ff6cdde3259f5c44915e1fab4ad19e"
+  }
+}
