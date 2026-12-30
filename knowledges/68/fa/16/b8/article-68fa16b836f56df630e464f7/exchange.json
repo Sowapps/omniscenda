@@ -1,0 +1,56 @@
+{
+  "clinical": false,
+  "meaning": "En biologie cellulaire, ces molécules, notamment des protéines ou des ARN, permettent par leur présence ou leur abondance d’identifier et de distinguer les types cellulaires.",
+  "navigation": {
+    "trails": {
+      "source-afbd84119340b50acbccd9d9": {
+        "via": "europepmc",
+        "passage": "PMC12065632 body 1",
+        "pmc": "PMC12065632",
+        "doi": "10.1093/bib/bbaf207",
+        "journal": "Briefings in Bioinformatics",
+        "year": "2025"
+      },
+      "source-e05c1daf00ded6b4576a78b4": {
+        "via": "europepmc",
+        "passage": "PMC11215163 abstract 3",
+        "pmc": "PMC11215163",
+        "doi": "10.1093/humupd/dmae006",
+        "journal": "Human Reproduction Update",
+        "year": "2024"
+      },
+      "source-e9f99ca2931a9e7b75b7636d": {
+        "passage": "PMC9556750 body 5",
+        "pmc": "PMC9556750",
+        "doi": "10.1038/s42003-022-04056-7",
+        "journal": "Communications Biology",
+        "year": "2022"
+      },
+      "source-17ebe0b14295303f2b8d4227": {
+        "passage": "PMC9840170 body 12",
+        "pmc": "PMC9840170",
+        "doi": "10.1038/s41467-023-35923-4",
+        "journal": "Nature Communications",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "marqueurs-moleculaires-des-types-cellulaires",
+  "filename": "article-68fa16b836f56df630e464f7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5af1e5947b37a67f95a566bef63d9ce074d68d586c9dc559d59736e5768fa88b",
+    "layout.json": "6f37f0f9d9007183eb5deffc869a6c4d451e2ac612a30318181b12eeec8dc5ec",
+    "links.json": "6961c7a4f036ac4f791f2a6e6702518fc3a3378feb30012ff57d06d89fe951c2",
+    "record.json": "cbaeac2b16d4bd894f5adb77a785cfd6efc5d17ee73279324b4a677cb1e9f7f7"
+  }
+}
