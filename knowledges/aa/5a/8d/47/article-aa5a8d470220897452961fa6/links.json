@@ -1,6 +1,22 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "195b8fdff38f66c589a2ac31675fe9b3910c21af2c65bae4ca2e7ee2e2eee4f9": [
+      [
+        227,
+        237,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ]
+  },
+  "refused": {
+    "411d64db71088c03bde7e69024d8c116df8c9c3b70ae7feb141069d3cd598bd7": [
+      [
+        799,
+        804,
+        "article-2845e0bed96647f473a2539f"
+      ]
+    ]
+  },
   "names": {
     "title": "Empire du Mali",
     "proper": true,
