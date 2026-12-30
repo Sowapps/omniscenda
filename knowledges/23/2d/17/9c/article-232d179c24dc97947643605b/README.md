@@ -28,3 +28,5 @@ L’analyse des noyaux donne accès à des échantillons congelés et à des tis
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+
+- [Noyau cellulaire](../../../../../extensions/subjects/9f/90/da/f8/subject-9f90daf8a40c85bb891c5414/README.md) (fiche à venir)

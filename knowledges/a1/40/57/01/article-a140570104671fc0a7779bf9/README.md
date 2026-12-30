@@ -32,3 +32,7 @@ Le séquençage de l’ARN en vrac peut produire des lectures courtes ou longues
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+
+- [Méthodes de transcriptomique](../../../../../extensions/subjects/a0/a9/d9/91/subject-a0a9d991a61898070541c1ff/README.md) (fiche à venir)
+
+- [Séquençage de l’ARN en cellule unique](../../../../../extensions/subjects/b8/0f/8a/e9/subject-b80f8ae9a5d44cd8996081b3/README.md)

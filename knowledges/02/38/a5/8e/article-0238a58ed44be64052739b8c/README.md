@@ -32,3 +32,11 @@ Une différence entre profils moléculaires ne signale pas nécessairement un ty
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+
+- [Marqueurs moléculaires des types cellulaires](../../../../../extensions/subjects/31/89/af/9f/subject-3189af9fbda4e82a9d94a7db/README.md) (fiche à venir)
+
+- [Ontologies cellulaires](../../../../../extensions/subjects/b7/91/2c/38/subject-b7912c38a47f830eb3674c33/README.md) (fiche à venir)
+
+- [Profils moléculaires cellulaires](../../../../../extensions/subjects/c2/ea/43/e2/subject-c2ea43e29eeb08427dd74eee/README.md) (fiche à venir)
+
+- [Annotation bio-informatique](../../../../../extensions/subjects/f1/5b/bf/35/subject-f15bbf35fed9a4c2640b2671/README.md) (fiche à venir)

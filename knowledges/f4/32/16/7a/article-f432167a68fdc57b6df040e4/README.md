@@ -32,3 +32,5 @@ L’acquisition produit les signaux ; l’analyse informatique en tire des valeu
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+
+- [Techniques de mesure biologique](../../../../../extensions/subjects/7d/51/71/9f/subject-7d51719ff6f9550968c6bf1a/README.md) (fiche à venir)

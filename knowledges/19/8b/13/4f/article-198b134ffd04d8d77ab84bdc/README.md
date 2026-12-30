@@ -33,3 +33,7 @@ Les profils individuels servent à établir des atlas qui décrivent les types e
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+
+- [Approches omiques sur échantillons groupés](../../../../../extensions/subjects/8f/6c/6f/8b/subject-8f6c6f8bf53bfebd99bf9945/README.md) (fiche à venir)
+
+- [Approches omiques](../../../../../extensions/subjects/9d/d4/77/1b/subject-9dd4771b4fed3a93d2b3505a/README.md) (fiche à venir)

@@ -1,6 +1,6 @@
 # Variation technique des mesures biologiques
 
-Fiche à venir.
+[Lire la fiche](../../../../../../../84/25/17/b1/article-842517b1af54e0b88c78c323/README.md)
 
 ## Fiches qui en parlent
 

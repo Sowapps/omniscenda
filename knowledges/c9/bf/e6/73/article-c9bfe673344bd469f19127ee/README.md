@@ -35,3 +35,9 @@ Les profils annotés permettent de poser des questions que la mesure en vrac ne 
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+
+- [Identification des types cellulaires](../../../../../extensions/subjects/35/c1/02/bc/subject-35c102bc4a5ce829ddda2d22/README.md)
+
+- [Séquençage de l’ARN sur noyaux uniques](../../../../../extensions/subjects/3e/4d/a3/3c/subject-3e4da33cfb0e11fe72ea3df2/README.md)
+
+- [Séquençage de l’ARN en vrac](../../../../../extensions/subjects/88/56/02/1b/subject-8856021baf72ecc752cedfb4/README.md)

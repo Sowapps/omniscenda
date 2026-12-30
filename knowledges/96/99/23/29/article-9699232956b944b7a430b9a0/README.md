@@ -37,4 +37,6 @@ Une fois les mesures préparées, on peut comparer statistiquement l’abondance
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
 
-- [Protéomique](../../../../../extensions/subjects/63/a6/5d/c5/subject-63a65dc5e9b9a866320f5a37/README.md) (fiche à venir)
+- [Approches omiques en cellule unique](../../../../../extensions/subjects/2f/7e/f5/1f/subject-2f7ef51ff3272f266358ee42/README.md)
+
+- [Protéomique](../../../../../extensions/subjects/63/a6/5d/c5/subject-63a65dc5e9b9a866320f5a37/README.md)

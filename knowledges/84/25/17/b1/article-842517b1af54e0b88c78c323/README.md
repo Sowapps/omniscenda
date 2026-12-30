@@ -30,3 +30,11 @@ Une répétition technique renseigne sur les opérations effectivement refaites 
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+
+- [Répétitions techniques](../../../../../extensions/subjects/22/80/76/cb/subject-228076cba3fc7c383568aea9/README.md) (fiche à venir)
+
+- [Variabilité expérimentale](../../../../../extensions/subjects/82/25/e3/f6/subject-8225e3f6915cfd8275301bac/README.md) (fiche à venir)
+
+- [Plan expérimental](../../../../../extensions/subjects/92/c5/1d/2f/subject-92c51d2f95c80d867e0faf03/README.md) (fiche à venir)
+
+- [Variation biologique](../../../../../extensions/subjects/ba/dc/48/76/subject-badc48769e1a4baaee209eee/README.md) (fiche à venir)

@@ -34,4 +34,4 @@ Lorsque plusieurs cellules proviennent du même échantillon biologique, elles n
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
 
-- [Variation technique des mesures biologiques](../../../../../extensions/subjects/8e/69/33/a5/subject-8e6933a54066f8e62bdf7a7b/README.md) (fiche à venir)
+- [Variation technique des mesures biologiques](../../../../../extensions/subjects/8e/69/33/a5/subject-8e6933a54066f8e62bdf7a7b/README.md)
