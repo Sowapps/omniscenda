@@ -1,9 +1,33 @@
 {
-  "texts": {},
+  "texts": {
+    "ed793b346e5f3f844255dc08f4220d7e7f12c7d26e5e7d2305e9bd7d5eb82cb3": [
+      [
+        115,
+        139,
+        "article-cab56ffa338fe14ac8ab28cb"
+      ]
+    ],
+    "9e7bbbcce73ddbcd0bf1d39a96b5b17fb405bfefcafa3fd54f8181468de046ea": [
+      [
+        58,
+        81,
+        "article-17a9ee1040ad8df985dfb868"
+      ]
+    ],
+    "e32db937415c18351933fe88619e04630edb07964febc4e76583b6b0fa3fe49b": [
+      [
+        426,
+        474,
+        "article-654d4134c8373e29df402f3c"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Organisation des Nations unies",
+    "proper": true,
     "forms": [
+      "Organisation des Nations unies",
       "ONU",
       "Nations unies"
     ]
