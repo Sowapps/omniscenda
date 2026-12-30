@@ -1,9 +1,63 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "05a0bfd068013d7f3b6821863cfea40cf25efc3021bac90ccefa0b6591a6944c": [
+      [
+        23,
+        26,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        30,
+        37,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        80,
+        96,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        127,
+        133,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "8196942b2812e17ef2937b537806f8a8007f8d79ae8f0a93fe5e4953dc168732": [
+      [
+        1013,
+        1026,
+        "article-8cacdf33a2a943cdf7e6668c"
+      ]
+    ],
+    "420cff6963dc54afaf2577ce1de5974acb4f9d55651447e5cb341a83f012eb37": [
+      [
+        304,
+        314,
+        "article-19f145857554f60ea0360329"
+      ]
+    ]
+  },
+  "refused": {
+    "17f8fafe6c618e1e385220b1c67e6a60b879726f7015c28aee7cef21f51520a9": [
+      [
+        327,
+        330,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "f1f20495e5e9eb70d62a5b179dd13b4ce55fe18d172cc2fd6330c87a3bcc1f08": [
+      [
+        552,
+        559,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Séquençage de l’ARN en cellule unique",
+    "proper": false,
     "forms": [
+      "Séquençage de l’ARN en cellule unique",
       "scRNA-seq",
       "séquençage d’ARN unicellulaire"
     ]
