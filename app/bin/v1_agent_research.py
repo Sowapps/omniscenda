@@ -120,6 +120,7 @@ class ResearchDesk:
         self.library = getattr(study, "library", None) or Library()
         self.supplement = ""
         self.queries = Counter()
+        self.returned = {}
 
     def assign(self, documents, *, room=5000, attached=None):
         """Open every cited work once, before the turn, and hand over the full cited passages. `attached` names those that this turn needs."""
@@ -286,6 +287,10 @@ class ResearchDesk:
             return dict(error="Use a short research focus.")
         # No discovery counter can take away the author's check or repair tools.
         fingerprint = digest([name, args])
+        if name == "os_read" and room is None and fingerprint in self.returned:
+            # One desk is one role on one frozen edition. A new focus or a new role always gets the text.
+            return dict(self.returned[fingerprint], guidance="Already supplied in this turn. Reuse those passages, "
+                        "or change the focus to retrieve other passages.")
         self.queries[fingerprint] += 1
         if self.queries[fingerprint] > 2 and room is None:
             return dict(error="Repeated request. Reuse earlier results or change the address or focus.",
@@ -320,6 +325,8 @@ class ResearchDesk:
                      responseDigest=digest(result))
         self.history.append(event)
         self.study.save(agentActions=self.history, agentReads=self.reads)
+        if name == "os_read" and room is None and event["ok"] and result.get("passages"):
+            self.returned[fingerprint] = dict(source=result["source"], supplied=list(result["passages"]))
         return result
 
     def search(self, focus, event):

@@ -669,6 +669,25 @@ class Titles(unittest.TestCase):
         service.model = dict(available=False)
         self.assertFalse(service.tidying())
 
+    def test_pulse_coalesces_only_identical_live_status(self):
+        now = [int(time.time())]
+        service = self.service(clock=lambda: now[0])
+        with patch.object(knowledge_service, "write", wraps=knowledge_service.write) as record:
+            service.pulse()
+            service.pulse()
+            self.assertEqual(record.call_count, 1)
+            service.model["available"] = not service.model["available"]
+            service.pulse()
+            self.assertEqual(record.call_count, 2)
+            now[0] += 10
+            service.pulse()
+            self.assertEqual(record.call_count, 3)
+            (self.home / v1_titles.SIGN).unlink()
+            service.pulse()
+            self.assertEqual(record.call_count, 4)
+            service.sign(publication="closed")
+            self.assertEqual(record.call_count, 5)
+
     def test_one_title_at_a_time_while_someone_works(self):
         import activity
         import threading

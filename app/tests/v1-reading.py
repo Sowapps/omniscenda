@@ -121,8 +121,13 @@ class Reading(unittest.TestCase):
             desk.step = 4  # Three works are not enough yet.
             self.assertIn("passages", read(desk, 4))
             self.assertIn("guidance", read(desk, 5))
-            self.assertIn("passages", read(desk, 5))
-            self.assertIn("Repeated request", read(desk, 5)["error"])
+            repeated = read(desk, 5)
+            self.assertTrue(repeated["supplied"])
+            self.assertNotIn("passages", repeated)
+            self.assertEqual(len(desk.history), 5)
+            self.assertIn("passages", read(self.desk(), 5))
+            self.assertIn("passages", desk.dispatch("os_read", dict(document="https://s5.example.org/p", focus="lac"), room=5000))
+            self.assertIn("passages", desk.dispatch("os_read", dict(document="https://s5.example.org/p", focus="relief")))
             self.assertIn("passages", read(desk, 6))
             # A correcting writer or a reader opens another work whenever it needs one, and so does a client that tells no step.
             for whole, step in ((False, 9), (True, 0)):

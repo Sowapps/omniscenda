@@ -77,6 +77,17 @@ def already(title):
     return f"This knowledge is already published as « {title} ». It can be completed."
 
 
+def existing_title(reason):
+    # Parse only the complete receipt produced by already().
+    prefix, suffix = already("").split("« ", 1)
+    start = prefix + "« "
+    if reason.startswith(start) and reason.endswith(suffix):
+        name = reason[len(start):-len(suffix)]
+        if name and already(name) == reason:
+            return name
+    return None
+
+
 def reject_published(rows, title, check):
     found = matches(rows, title)
     check(len(found) <= 1, "Several readable published knowledges share this title.")
@@ -91,6 +102,13 @@ def marked(catalogue):
             if (mark := marks.get(row["id"], {})).get("revision") == row["revision"]
             and mark.get("reason") and row["lang"] == "fr"]
     return sorted(rows, key=lambda row: plain(row["title"]))
+
+
+def active(ctx, statuses=OPEN):
+    """Use the queue index. Admission priority is applied separately."""
+    for status in statuses:
+        for _, row in ctx.scan(KIND, status=status):
+            yield row
 
 
 def handle(ctx, data):
@@ -123,7 +141,7 @@ def handle(ctx, data):
         else:
             for title in wanted:
                 reject_published(known, title, check)
-        opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
+        opened = list(active(ctx))
         # A question on a published text never holds its title for another subject.
         busy = {plain(row["title"]) for row in opened if not (meaning and "about" in row)}
         again = [title for title in wanted if plain(title) in busy]
@@ -146,7 +164,7 @@ def handle(ctx, data):
 
 def join(ctx, question, title, cover, meaning=None, target=None):
     """A writing that a question needs. One already waiting on this subject is joined, never doubled."""
-    opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
+    opened = list(active(ctx))
     for row in opened:
         # The same name is joined even when a person gave it a precision: at worst the answer says what is missing, and nothing is paid twice.
         same = row.get("target") == target if target else not row.get("complete") and plain(row["title"]) == plain(title)
@@ -187,14 +205,14 @@ def answered(ctx, row, data):
 
 def doubt(ctx, found):
     """A published text that seems to treat a homonym becomes a question. Nothing changes without an answer."""
-    if not any(row["status"] == "choice" and row.get("about") == found["id"] for _, row in ctx.scan(KIND)):
+    if not any(row.get("about") == found["id"] for row in active(ctx, ("choice",))):
         ctx.save(KIND, new_id("title"), dict(status="choice", title=found["title"], at=ctx.now, about=found["id"], target=found["id"], edition=found["revision"],
                                              choices=[found["right"], dict(keep=True)]))
 
 
 def due(ctx, working=()):
     """The next title to acquire. A run that was cut comes first, because its text is already paid, then what a question waits for."""
-    rows = [row for _, row in ctx.scan(KIND) if row["id"] not in working and (row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now)]
+    rows = (row for row in active(ctx, ("running", "queued")) if row["id"] not in working and (row["status"] == "running" or row["at"] <= ctx.now))
     return min(rows, key=lambda row: (row["status"] != "running", not row.get("begun"), not row.get("questions"), row["at"], row["id"]), default=None)
 
 

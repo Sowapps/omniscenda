@@ -66,6 +66,7 @@ class Service:
         self.linked = (None, 0)    # The edition whose links are all judged, and when it was looked at.
         self.delivered, self.tidied, self.tidy = 0, self.clock(), set()  # What still has to be put in order before the next writing.
         self.working, self.closing, self.lock = {}, threading.Event(), threading.RLock()
+        self.last_pulse = None
         self.writer_limit = int(os.environ.get("OS_WRITER_LIMIT", 0))
         if self.writer_limit < 0:
             raise ValueError("Invalid writer limit")
@@ -151,7 +152,15 @@ class Service:
                    windows=self.model.get("windows"), measured=int(self.probed) or None)
         if exchange_control.configured(self.home):
             row["instance"] = exchange_control.binding(self.home)["instance"]
-        write(self.home / titles.SIGN, json.dumps(row).encode())
+        path = self.home / titles.SIGN
+        # The service owns this file under its exclusive lock. Never skip a changed or final receipt.
+        payload = json.dumps({key:value for key, value in row.items() if key != "seen"}, sort_keys=True)
+        if self.last_pulse and not publication:
+            seen, previous = self.last_pulse
+            if 0 <= row["seen"] - seen < 10 and payload == previous and path.is_file():
+                return
+        write(path, json.dumps(row).encode())
+        self.last_pulse = row["seen"], payload
 
     # The exchange, with the key
 

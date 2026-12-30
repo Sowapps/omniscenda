@@ -23,6 +23,10 @@ Report raw input, cached input and output separately. Estimate weight as new inp
 
 The rules, the length, the number of sources, the independent reading and the program checks stay. A study already begun keeps its version.
 
+## Queue and evidence experiments
+
+When OS detects two names for the same published subject, the diagnostic must identify the existing title and prevent an unnecessary retry recommendation. Compare identical mixes of active, delayed and closed titles with the same decisions and order, including a cut writing. Vary the size of the closed history. Measure decoded queue records, CPU, and heartbeat writes when nothing changes. Keep changed status and shutdown receipts visible immediately. Compare actual provider input separately from the bytes avoided by reusing the result of an identical successful read. Never suppress access to a new passage or skip an independent reader. Where exact billing, disk attribution or comparable quality observations are unavailable, label the proxy and retain the open criterion.
+
 ## Acceptance
 
 New planned subjects are compared with the recorded baseline: tokens, words, sources, and the opinion of a reader who does not know which text is new. A lower quality, or a weight that does not drop, stops the generalization.

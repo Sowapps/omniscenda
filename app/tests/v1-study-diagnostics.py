@@ -74,6 +74,16 @@ class Diagnostic(unittest.TestCase):
         self.assertEqual(result["attempts"][0]["failure"], "codex_timeout")
         self.assertEqual(result["next"], "wait-for-scheduled-retry")
 
+    def test_a_published_synonym_does_not_need_another_acquisition(self):
+        from acquisition_report import explain
+        from v1_titles import already
+        row = dict(id="old", title="A", status="refused", reason=already("B"))
+        result = explain(row, {}, 0)
+        self.assertEqual((result["cause"], result["existing"], result["next"]),
+                         ("already-published", "B", "read-existing-knowledge"))
+        self.assertIsNone(explain(dict(row, reason=row["reason"] + " more"), {}, 0)["existing"])
+        self.assertIsNone(explain(dict(row, status="delivered"), {}, 0)["existing"])
+
     def test_discovery_guide_never_kills_a_draft_check(self):
         from model_adapter import _Turn
         from types import SimpleNamespace
