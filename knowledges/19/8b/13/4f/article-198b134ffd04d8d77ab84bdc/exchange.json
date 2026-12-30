@@ -3,6 +3,22 @@
   "meaning": "En bio-informatique, les approches omiques en cellule unique regroupent les méthodes d’analyse de profils moléculaires à grande échelle, cellule par cellule.",
   "navigation": {
     "trails": {
+      "source-1b37dcdf34ec1476367a2fdd": {
+        "via": "europepmc",
+        "passage": "PMC13826188 abstract 1",
+        "pmc": "PMC13826188",
+        "doi": "10.1172/jci.insight.203698",
+        "journal": "JCI Insight",
+        "year": "2026"
+      },
+      "source-58f0ac1a77bd0417a62162fc": {
+        "via": "europepmc",
+        "passage": "PMC13548329 body 3",
+        "pmc": "PMC13548329",
+        "doi": "10.1093/bib/bbag496",
+        "journal": "Briefings in Bioinformatics",
+        "year": "2026"
+      },
       "source-8e119842ffa9f72a518a9ef3": {
         "via": "europepmc",
         "passage": "PMC12733151 body 6",
@@ -19,22 +35,6 @@
         "journal": "Frontiers in Genetics",
         "year": "2026"
       },
-      "source-58f0ac1a77bd0417a62162fc": {
-        "via": "europepmc",
-        "passage": "PMC13548329 body 3",
-        "pmc": "PMC13548329",
-        "doi": "10.1093/bib/bbag496",
-        "journal": "Briefings in Bioinformatics",
-        "year": "2026"
-      },
-      "source-1b37dcdf34ec1476367a2fdd": {
-        "via": "europepmc",
-        "passage": "PMC13826188 abstract 1",
-        "pmc": "PMC13826188",
-        "doi": "10.1172/jci.insight.203698",
-        "journal": "JCI Insight",
-        "year": "2026"
-      },
       "source-d622b8f91e7ec85aafeb47ba": {
         "via": "europepmc",
         "passage": "PMC12712248 body 17",
@@ -43,7 +43,44 @@
         "journal": "Cell Regeneration",
         "year": "2025"
       }
-    }
+    },
+    "references": {
+      "subject-8f6c6f8bf53bfebd99bf9945": {
+        "title": "Approches omiques sur échantillons groupés",
+        "sense": "Approches omiques sur échantillons groupés (profilage moléculaire global sans attribution par cellule)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "ab7b543b23aef3f6ff94b54e3490f26869161ef9d677d8f4c5c2ec8aae73f741",
+          "refs": [
+            "source-8e119842ffa9f72a518a9ef3",
+            "source-ab19ace4d3f7ccc0227af873",
+            "source-b4eae77cdc8e21871d956a95",
+            "source-58f0ac1a77bd0417a62162fc"
+          ]
+        }
+      },
+      "subject-9dd4771b4fed3a93d2b3505a": {
+        "title": "Approches omiques",
+        "sense": "Approches omiques (production ou analyse de profils moléculaires à grande échelle)",
+        "name": "",
+        "kind": "is_a",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "ab7b543b23aef3f6ff94b54e3490f26869161ef9d677d8f4c5c2ec8aae73f741",
+          "refs": [
+            "source-8e119842ffa9f72a518a9ef3",
+            "source-ab19ace4d3f7ccc0227af873",
+            "source-b4eae77cdc8e21871d956a95",
+            "source-58f0ac1a77bd0417a62162fc"
+          ]
+        }
+      }
+    },
+    "binding": "subject-2f7ef51ff3272f266358ee42"
   },
   "format": 1,
   "origin": "forge",
