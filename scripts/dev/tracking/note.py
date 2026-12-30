@@ -118,8 +118,7 @@ def save(data, apply):
             return "Already recorded"
         manifest = c.read("MANIFEST.json")
         before = {name:c.read(name) if (c.ROOT / name).exists() else None for name in edits}
-        files = {name:c.read(name) for name in json.loads(manifest)
-                 if name in c.TRACKED or name in c.FIXED or c.EVIDENCE.fullmatch(name)}
+        files = {name:c.read(name) for name in c.registered_paths(json.loads(manifest))}
         files.update(edits)
         c.validate(c.register(files), files)
         if not apply:

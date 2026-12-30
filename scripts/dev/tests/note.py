@@ -23,9 +23,12 @@ with tempfile.TemporaryDirectory() as temporary:
     case=dict(date="2031-01-01",heading="Overnight progress",evidence="Observation",checkpoint="Latest.")
     before=state.read_bytes()
     assert 'Preview' in run(case,False) and state.read_bytes()==before
+    work = temp/'work/work-example.md'
+    assert work.read_text() == 'Test work'
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         out=list(pool.map(run,[case]*4))
         assert sum('Already recorded' in s for s in out)==3
+    assert work.read_text() == 'Test work'
     assert state.read_bytes().count(b'Latest checkpoint')==1
     run(dict(case,evidence="Conflict"),ok=False)
     run(dict(case,heading="../invalid"),ok=False)
