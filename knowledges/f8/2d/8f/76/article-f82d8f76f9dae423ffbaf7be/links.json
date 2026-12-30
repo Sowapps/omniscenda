@@ -1,9 +1,32 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "000316b1cae64706f944af50a744c4355a54b6b9babcf0dbe8bac587ff213eae": [
+      [
+        146,
+        153,
+        "article-292941d9f6883d00a23e7184"
+      ],
+      [
+        241,
+        246,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {
+    "000316b1cae64706f944af50a744c4355a54b6b9babcf0dbe8bac587ff213eae": [
+      [
+        3,
+        6,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
   "names": {
     "title": "Projection de Mercator",
+    "proper": false,
     "forms": [
+      "Projection de Mercator",
       "projection cylindrique conforme de Mercator"
     ]
   }
