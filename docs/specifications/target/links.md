@@ -30,16 +30,16 @@ Acceptance includes the eight proposals from three reviewed outlines. The two so
 
 Future analysis only: catalogue-wide completion of links and source trails, then optional commissioning by distinct approved source count with configurable threshold, budget, deduplication and a stop control. No automatic intake, campaign, bulk rewrite or production change in this delivery.
 
-The operator approved the plan OS-LIENS version 1 on 27 December 2026. The [exchange chapter](exchange.md) covers the branch and the acquisition by title.
+The [exchange chapter](exchange.md) covers the branch and the acquisition by title.
 
-## Requests of the operator, word for word
+## Acceptance criteria by request
 
-| ID | Date | Words of the operator | Check |
-| --- | --- | --- | --- |
-| L1 | 2026-12-27 | « Le lien entre les 2 si 2 connaissances séparées ? » | A reader goes from HTTPS to HTTP with one click |
-| L2 | 2026-12-27 | « Du coup, il doit respecter la casse non ? sinon il risque de rempalceer tout et n'importe quoi » | « 10 mars » never leads to Mars, « effet de serre » leads to its knowledge |
-| L3 | 2026-12-27 | « le nombre de connaissances n'es tpas figée, c'es tl'agent qui détermine » | No setting holds the number of writings. It follows the host and the quota |
-| L4 | 2026-12-27 | « 3 ok », on completing a published knowledge | A published knowledge is completed from the application and loses nothing |
+| ID | Check |
+| --- | --- |
+| L1 | A reader goes from HTTPS to HTTP with one click |
+| L2 | « 10 mars » never leads to Mars, « effet de serre » leads to its knowledge |
+| L3 | No setting holds the number of writings. It follows the host and the quota |
+| L4 | A published knowledge is completed from the application and loses nothing |
 
 ## Links
 
@@ -54,7 +54,7 @@ The operator approved the plan OS-LIENS version 1 on 27 December 2026. The [exch
 
 ## Completing a published knowledge
 
-The [current completion contract](../current/exchange.md#completing-a-published-knowledge) covers explicit intake, the study and its allowances, and replacement after the loss and illustration checks. Local fixtures exercise an accepted replacement, a refusal, a concurrent change and a retry. The marked knowledges wait for an explicit request. Two references that share one address are two sources, told apart by their title, and losing either one stops the replacement. The links of a changed text are judged again after the publication. The live service completed XML on 27 December 2026: 456 to 1,501 words, 8 to 17 sources, no loss reported by the comparison and both earlier editions kept.
+The [current completion contract](../current/exchange.md#completing-a-published-knowledge) covers explicit intake, the study and its allowances, and replacement after the loss and illustration checks. Local fixtures exercise an accepted replacement, a refusal, a concurrent change and a retry. The marked knowledges wait for an explicit request. Two references that share one address are two sources, told apart by their title, and losing either one stops the replacement. The links of a changed text are judged again after the publication.
 
 ## OS alone on the forge
 
@@ -66,3 +66,5 @@ The [current completion contract](../current/exchange.md#completing-a-published-
 ## Acceptance
 
 A changed word, a link to a withdrawn knowledge, a lost measure or one wrong link among more than fifty read by hand stops the delivery.
+
+[Investigation evidence](../../../notes/history/evidence.md#target-links).

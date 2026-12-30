@@ -1,9 +1,9 @@
-"""Append one scoped observation, rule, question or checkpoint safely in one invocation.
+"""Append one scoped observation, question or checkpoint safely in one invocation.
 
 python3 -IB scripts/dev/tracking/note.py --help
 Supply a JSON object on stdin. The ISO date, heading and evidence are required.
-Optional checkpoint updates the latest line in state.md. Supply an ID and either
-rule or open for a new index row. Preserve actual questions with their answers.
+Optional checkpoint updates the latest line in the checkpoint. Supply id and open
+for an outstanding task. Record rules in Git. Preserve actual questions with their answers.
 Never use a note to approve a plan or to close an existing register row.
 """
 import argparse
@@ -30,53 +30,49 @@ def check(mode, paths=()):
 
 def prepare(data):
     c.require(isinstance(data, dict) and set(data) <=
-              {"date", "heading", "evidence", "checkpoint", "rule", "open", "id"}, "Invalid note fields")
+              {"date", "heading", "evidence", "checkpoint", "open", "id"}, "Invalid note fields")
     c.require(all(isinstance(v, str) and v.strip() and len(v) <= 20000 for v in data.values()), "Invalid text")
     stamp = date.fromisoformat(data["date"]).isoformat()
     title = data["heading"]
     body = data["evidence"].strip()
     c.require(re.fullmatch(r"[a-zA-Z0-9]+(?:[ -][a-zA-Z0-9]+)*", title)
               and not re.search(r"^##? ", body, re.M), "Invalid heading or nested section")
-    kind = set(data) & {"rule", "open"}
-    c.require(len(kind) <= 1 and bool(kind) == ("id" in data), "Supply one register type with ID")
-    for key in ("checkpoint", "rule", "open"):
+    c.require(("open" in data) == ("id" in data), "Supply open with ID")
+    for key in ("checkpoint", "open"):
         if key in data:
             c.require(not re.search(r"[|\r\n]", data[key]), "Use a single line without table delimiters")
     anchor = title.lower().replace(" ", "-")
-    file = f"docs/evidence/{stamp}-notes.md"
-    link = file[5:] + "#" + anchor
+    file = f"notes/{stamp}-notes.md"
+    link = "../" + file + "#" + anchor
     record = f"## {title}\n\n{body}"
     existing = c.read(file).decode() if (c.ROOT / file).exists() else ""
     if any(t.lower().replace(" ", "-") == anchor for t in re.findall(r"^## (.+)$", existing, re.M)):
         old = c.section(f"[source]({link})", {file:existing.encode()})
         c.require(old == body, "Conflicting note. Use a new heading for a correction")
-        if kind:
+        if "open" in data:
             status, text, ref, _ = c.parse(c.read(c.INDEX))[data["id"]]
-            c.require(text == data[next(iter(kind))] and link in ref and
-                      (status == "standing") == ("rule" in data), "Register differs")
+            c.require(status == "open" and text == data["open"] and link in ref, "Register differs")
         return {}
     edits = {file:(existing or "# Supervision notes · " + stamp + "\n") + "\n" + record + "\n"}
-    if kind:
+    if "open" in data:
         key = data["id"]
         c.require(re.fullmatch(r"[A-Z]+-[0-9]+", key), "Invalid register ID")
-        status = "standing" if "rule" in data else "open"
-        text = data[next(iter(kind))]
+        text = data["open"]
         index = c.read(c.INDEX).decode()
         c.require(key not in c.parse(index.encode()), "Existing ID requires a specific transition")
-        row = f"| {key} | {status} | {text} | [source]({link}) | - |"
+        row = f"| {key} | open | {text} | [source]({link}) | - |"
         sep = c.HEADER + "\n| --- | --- | --- | --- | --- |"
         index = index.replace(sep, sep + "\n" + row, 1)
-        if status == "open":
-            marker = "| Priority | Outstanding outcome | First step or dependency |\n| --- | --- | --- |"
-            c.require(marker in index, "Missing queue")
-            index = index.replace(marker, marker + f"\n| Open · {key} | [{title}]({link}) | {text} |", 1)
+        marker = "| Priority | Outstanding outcome | First step or dependency |\n| --- | --- | --- |"
+        c.require(marker in index, "Missing queue")
+        index = index.replace(marker, marker + f"\n| Open · {key} | [{title}]({link}) | {text} |", 1)
         edits[c.INDEX] = index
     if "checkpoint" in data:
-        state = c.read("docs/state.md").decode()
+        state = c.read(c.CHECKPOINT).decode()
         marker = "**Latest checkpoint** "
         state = "\n".join(line for line in state.split("\n") if not line.startswith(marker))
         header, rest = state.split("\n", 1)
-        edits["docs/state.md"] = f"{header}\n\n{marker}[{title}]({link}). {data['checkpoint']}\n" + rest.lstrip("\n")
+        edits[c.CHECKPOINT] = f"{header}\n\n{marker}[{title}]({link}). {data['checkpoint']}\n" + rest.lstrip("\n")
     return {path: text.encode() for path, text in edits.items()}
 
 
@@ -90,7 +86,9 @@ def recover(payload, apply):
     c.require(pending["request"] == payload, "Reapply the interrupted note first")
     current = c.read("MANIFEST.json")
     edits = {name: text.encode() for name, text in pending["edits"].items()}
-    c.require(all(name in c.TRACKED or c.EVIDENCE.fullmatch(name) for name in edits), "Unsafe note recovery")
+    c.require(all(name in (c.INDEX, c.CHECKPOINT) or c.EVIDENCE.fullmatch(name) for name in edits), "Unsafe note recovery")
+    if c.INDEX in edits:
+        c.parse(edits[c.INDEX])
     if c.fingerprint(current) != pending["manifest"]:
         check("handoff")
         c.require(all(c.read(k) == v for k, v in edits.items()), "Manifest changed during note")
@@ -110,6 +108,8 @@ def save(data, apply):
     lock = os.open(c.ROOT, os.O_DIRECTORY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        c.check_layout()
+        c.require(isinstance(data, dict) and "rule" not in data, "Record rules in Git")
         if recover(data, apply):
             return "Recovered interrupted note"
         check("handoff")
@@ -121,7 +121,7 @@ def save(data, apply):
         files = {name:c.read(name) for name in json.loads(manifest)
                  if name in c.TRACKED or name in c.FIXED or c.EVIDENCE.fullmatch(name)}
         files.update(edits)
-        c.validate(c.parse(files[c.INDEX]), files)
+        c.validate(c.register(files), files)
         if not apply:
             return "Preview " + ", ".join(sorted(edits))
         marker = c.pending()

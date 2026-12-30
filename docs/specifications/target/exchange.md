@@ -2,20 +2,20 @@
 
 The [current chapter](../current/exchange.md) says what is delivered. The code has one path, a deployment. Knowledges have another one, a branch of the same repository that holds no code. The forge and production both acquire, send and receive. Neither may fail because of the other.
 
-## Requests of the operator, word for word
+## Acceptance criteria by request
 
-Keep these sentences as they were written. A summary never replaces them. The delivery stops when one of them has no check that passes.
+Preserve each exact request in the evidence record. Delivery requires a passing check for every request.
 
-| ID | Date | Words of the operator | Check |
-| --- | --- | --- | --- |
-| X1 | 2026-12-23 | « On est censé pouvoir poser le repos et repartir avec une novuelle isntance pouvant faire les acquisitions. » | A new instance made from the repository alone reads every knowledge, acquires one and sends it |
-| X2 | 2026-12-23 | « Evidemment, les acquisitions doivent commit et push et ainsi tout est toujours saugardé sur github » | Every accepted knowledge has a commit, then a confirmed remote commit |
-| X3 | 2026-12-23 | « Le push mérite un cadre mais il est nécessaire, sinon le github n'est jamais mis à jour. Après ça peut se faire sur action et pas à chaque acquisition pour envoyer des lots et éviter les conflits mais globalement, ça ne modifie pas de code. Après c'est sur que si plusieurs instances tournent, c'est bien qu'elles puissent gérer le cas de conflit mais aujourd'hui, y'a que la forge et la prod et tu les gères. ça suppose aussi le pull de temps en temps, règles à définir par toi. » | Sending by batch and on action, receiving on a schedule, two instances that send at the same time |
-| X4 | 2026-12-23 | « Faut qu'on puisse laner des acquisitions sur la prod, si tu ne peux pas le faire toi, faut que moi je puisse le programmer sans m'en occuper facilement, en lancant juste. » | A title typed in the application is acquired now or at a chosen time, with no other step |
-| X5 | 2026-12-23 | « y' arine de spécifique à un utilisateur. Tu dois avoir suffisamment de droit pour voir la programmation et possiblement interagir avec » | A supervisor sees and drives an acquisition that another account scheduled |
-| X6 | 2026-12-27 | « Tout voyage ensemble -> Contraire à la demande » | A knowledge reaches a running instance whose code does not change |
-| X7 | 2026-12-27 | « Le code a un chemin de voyage, avec déploiement et tout. Mais les connaissances peuvent être récupérées sans le code. La prod doit pouvoir push et pull les connaissances. Donc certaines peuvent avoir été créées avec la forge et certaines avec la prod !! Donc l'app ne doit pas planter ni sur la forge ni sur la prod » | Exchanges in both directions between two versions of the application, with every page open on both sides |
-| X8 | 2026-12-27 | « Sacahnt que la prod ne doit pas mettre à jour son code d'elle même. Elle pourrait utiliser une fonctionanlité git ou 2 dossiers séparés pour faire ça. Tu n' aspas précisé comment. » | The code folder is identical before and after every exchange, and a branch that holds code is refused |
+| ID | Check |
+| --- | --- |
+| X1 | A new instance made from the repository alone reads every knowledge, acquires one and sends it |
+| X2 | Every accepted knowledge has a commit, then a confirmed remote commit |
+| X3 | Sending by batch and on action, receiving on a schedule, two instances that send at the same time |
+| X4 | A title typed in the application is acquired now or at a chosen time, with no other step |
+| X5 | A supervisor sees and drives an acquisition that another account scheduled |
+| X6 | A knowledge reaches a running instance whose code does not change |
+| X7 | Exchanges in both directions between two versions of the application, with every page open on both sides |
+| X8 | The code folder is identical before and after every exchange, and a branch that holds code is refused |
 
 ## Two folders
 
@@ -110,3 +110,5 @@ The [current chapter](../current/exchange.md) covers the two folders, the branch
 ## Acceptance
 
 Rehearse with two versions of the application, one branch and disposable data: creation on each side, a correction on each side of one knowledge, one title on both sides, a withdrawal, a newer format, an invalid knowledge, a branch that holds code, a cut during reception and sending, a deployment during an exchange. Compare every knowledge before and after. One loss, one closed page or one changed code file stops the delivery. A simulated writer replaces the model.
+
+[Investigation evidence](../../../notes/history/evidence.md#target-exchange).

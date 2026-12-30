@@ -1,14 +1,14 @@
 # Questions from the forge site, and topics for new subjects
 
-The operator approved the plan OS-ACCES version 2 on 27 December 2026. The [questions chapter](questions.md) covers what happens to a question, and [homonyms](homonyms.md) the place of a text.
+The [questions chapter](questions.md) covers what happens to a question, and [homonyms](homonyms.md) the place of a text.
 
-## Requests of the operator, word for word
+## Acceptance criteria by request
 
-| ID | Date | Words of the operator | Check |
-| --- | --- | --- | --- |
-| S1 | 2026-12-27 | « Vas y », on a plan « pour que tu poses tes questions toi-même, depuis ton ordinateur ou ton téléphone » | A question typed on the forge site gets its answer on the same page |
-| S2 | 2026-12-27 | « Prévois plsu d'acquisitions » | The queue holds dozens of titles, and a question still does not wait behind them |
-| S3 | 2026-12-27 | « Tu peux attaquer la cuisine, la tiramisu […] Les sushis, les burgers, les pizzas […] La médecine général. Les régime alimentaires […] Le lac du salagou […] La natuer dans l'hérault, ses paysages. » | A dish, an illness, a lake and a landscape each have a topic that a reader would open |
+| ID | Check |
+| --- | --- |
+| S1 | A question typed on the forge site gets its answer on the same page |
+| S2 | The queue holds dozens of titles, and a question still does not wait behind them |
+| S3 | A dish, an illness, a lake and a landscape each have a topic that a reader would open |
 
 ## The forge site
 
@@ -32,3 +32,5 @@ The operator approved the plan OS-ACCES version 2 on 27 December 2026. The [ques
 ## Acceptance
 
 A real question typed on the forge site, on a desktop and a phone, with its answer. A lost account or request, a key in a message, a text changed by a move, or a knowledge that version 1.4.0 cannot read stops the delivery.
+
+[Investigation evidence](../../../notes/history/evidence.md#target-access).

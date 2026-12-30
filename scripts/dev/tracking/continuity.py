@@ -10,14 +10,17 @@ from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / 'local'
-INDEX = 'docs/follow-up.md'
-TRACKED = {INDEX, 'docs/state.md'}
-FIXED = {'README.md'}
-WORK = re.compile(r'docs/work-[a-z0-9-]+\.md')
-EVIDENCE = re.compile(r'docs/evidence/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+\.md')
-LINK = re.compile(r'\[[^][]+\]\((evidence/[a-z0-9-]+\.md)#([a-z0-9-]+)\)')
+INDEX = 'work/follow-up.md'
+CHECKPOINT = 'work/checkpoint.md'
+ORIGINS = 'notes/origins.json'
+RECEIPTS = 'notes/receipts.md'
+TRACKED = {INDEX, CHECKPOINT, RECEIPTS}
+FIXED = {ORIGINS}
+WORK = re.compile(r'work/work-[a-z0-9-]+\.md')
+EVIDENCE = re.compile(r'notes/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+\.md')
+LINK = re.compile(r'\[[^][]+\]\(\.\./(notes/[a-z0-9-]+\.md)#([a-z0-9-]+)\)')
 HEADER = '| ID | State | Scope and next step | Record | Receipt |'
-STATES = ('standing', 'open', 'proposed', 'active', 'paused', 'verified', 'withdrawn')
+STATES = ('open', 'proposed', 'active', 'paused', 'verified', 'withdrawn')
 
 
 def require(ok, message):
@@ -42,8 +45,6 @@ def parse(data):
     require(lines[start+1:start+2] == ['| --- | --- | --- | --- | --- |'], 'Malformed register')
     rows = {}
     for line in lines[start+2:]:
-        if line == '## Procedure':
-            break
         if not line:
             continue
         parts = [part.strip() for part in line.split('|')]
@@ -52,17 +53,24 @@ def parse(data):
         require(re.fullmatch(r'[A-Z]+-[0-9]+', key) and key not in rows, f'Invalid or duplicate ID {key}')
         require(status in STATES and scope and scope != '-', f'Invalid state or scope {key}')
         rows[key] = (status, scope, source, proof)
-    else:
-        raise ValueError('Missing recording procedure')
-    require(rows and any(r[0] == 'standing' for r in rows.values()), 'No standing rules')
     return rows
+
+
+def register(data):
+    current = parse(data[INDEX])
+    history = parse(data[RECEIPTS])
+    require(not current.keys() & history.keys(), 'Duplicate active and historical ID')
+    closed = ('verified', 'withdrawn')
+    require(all(row[0] not in closed for row in current.values()), 'Move closed rows to receipts')
+    require(all(row[0] in closed for row in history.values()), 'Unexpected open receipt')
+    return current | history
 
 
 def section(link, data):
     match = LINK.fullmatch(link)
     require(match, f'Invalid evidence reference {link}')
     name, anchor = match.groups()
-    raw = data['docs/' + name].decode()
+    raw = data[name].decode()
     parts = re.split(r'^## (.+)$', raw, flags=re.M)
     texts = [body.strip() for title, body in zip(parts[1::2], parts[2::2])
              if title.lower().replace(' ', '-') == anchor]
@@ -72,6 +80,12 @@ def section(link, data):
 
 def validate(rows, data):
     for key, (state, scope, source, proof) in rows.items():
+        if state not in ("verified", "withdrawn"):
+            for link in re.findall(r"\]\(([^)#]+)", scope):
+                if link.startswith(("work-", "../work/", "./work-")):
+                    target = (ROOT / "work" / link).resolve()
+                    require(target.parent == ROOT / "work" and WORK.fullmatch("work/" + target.name)
+                            and data.get("work/" + target.name, b"").strip(), f"{key} missing work file")
         record = section(source, data)
         if state in ('active', 'paused', 'verified', 'withdrawn'):
             require(re.findall(r'^Plan ([A-Z]+-[0-9]+)$', record, re.M) == [key],
@@ -93,9 +107,13 @@ def validate(rows, data):
                     for label in ('Scope', 'Checks', 'Result', 'Limits')), f'{key} incomplete receipt')
         else:
             require(proof == '-', f'{key} unexpected closure receipt')
-    for name in ('docs/state.md', 'README.md'):
-        require(b'follow-up.md' in data[name], f'Missing handoff link in {name}')
-    require(b'../scripts/dev/agents/initial.md' in data['README.md'], 'Missing tracked launch reference')
+    require(b'(follow-up.md)' in data[CHECKPOINT], 'Missing handoff link in checkpoint')
+    origins = json.loads(data[ORIGINS])
+    require(isinstance(origins, dict) and origins, 'Missing migration evidence')
+    for key, link in origins.items():
+        require(re.fullmatch(r'[A-Z]+-[0-9]+', key) and key not in rows, f'Reserved origin {key}')
+        require(isinstance(link, str), f'Invalid origin {key}')
+        section(f'[source](../{link})', data)
     require(not os.path.lexists(ROOT / 'launch/initial.md'), 'Duplicate private launch prompt')
 
 
@@ -106,7 +124,7 @@ def archive_path(digest):
 
 def publish(path, data):
     require(path.resolve() == path, 'Unsafe destination')
-    # An interrupted stage must never leave an unrecognized file in docs/evidence.
+    # An interrupted stage must never leave an unrecognized file in evidence.
     stage = ROOT / "state/continuity"
     require(stage.resolve() == stage, "Unsafe staging directory")
     stage.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -127,7 +145,7 @@ def record(manifest, data, changes, names, original):
             'Only explicit tracking paths can be recorded')
     require(changes <= set(names), 'Review and name every changed path ' + str(sorted(changes)))
     for name in changes:
-        if name in manifest and EVIDENCE.fullmatch(name):
+        if name in manifest and (EVIDENCE.fullmatch(name) or name == RECEIPTS):
             old = manifest[name]
             require(fingerprint(data[name][:old['bytes']]) == old, f'Preserve earlier evidence {name}')
     previous = manifest[INDEX]['sha256']
@@ -135,14 +153,9 @@ def record(manifest, data, changes, names, original):
     if previous != current:
         old = read(archive_path(previous))
         require(fingerprint(old) == manifest[INDEX], 'Previous register damaged')
-        new_rows = parse(data[INDEX])
+        new_rows = register(data)
         for key, row in parse(old).items():
             require(key in new_rows, f'Lost register row {key}')
-            if row[0] in ('verified', 'withdrawn'):
-                require(row == new_rows[key], f'Preserve verified receipt {key}')
-            if row[0] == 'standing':
-                require(new_rows[key][0] == 'standing' and row[2] == new_rows[key][2],
-                        f'Preserve rule and original source {key}')
             if row[0] in ('active', 'paused'):
                 require(new_rows[key][0] in ('active', 'paused', 'verified', 'withdrawn') and row[2] == new_rows[key][2],
                         f'Unresolved plan {key}')
@@ -166,17 +179,25 @@ def pending():
     return file
 
 
+def check_layout():
+    for name in ('docs', 'AGENTS.md', 'CLAUDE.md'):
+        require(not os.path.lexists(ROOT / name), f'Retired private instructions path: {name}')
+
+
 def check(mode, names):
+    check_layout()
     raw = read('MANIFEST.json')
     manifest = json.loads(raw)
-    folder = ROOT / 'docs/evidence'
-    require(folder.resolve() == folder and folder.is_dir(), 'Missing evidence folder')
-    paths = TRACKED | FIXED | {n for n in manifest if n.startswith('docs/evidence/') or WORK.fullmatch(n)}
-    paths.update('docs/' + p.name for p in (ROOT / 'docs').glob('work-*.md'))
-    paths.update('docs/evidence/' + p.name for p in folder.iterdir())
-    require(all(EVIDENCE.fullmatch(n) or WORK.fullmatch(n) for n in paths - TRACKED - FIXED), 'Unexpected evidence filename')
+    require(not any(n.startswith('docs/') for n in manifest), 'Legacy inventory')
+    paths = TRACKED | FIXED | {n for n in manifest if n.startswith(('work/', 'notes/'))}
+    for name in ('work', 'notes'):
+        folder = ROOT / name
+        require(folder.resolve() == folder and folder.is_dir(), f'Missing {name} folder')
+        paths.update(name + '/' + p.name for p in folder.iterdir())
+    require(all(EVIDENCE.fullmatch(n) or WORK.fullmatch(n) for n in paths - TRACKED - FIXED),
+            'Unexpected tracking filename')
     data = {n: read(n) for n in sorted(paths)}
-    rows = parse(data[INDEX])
+    rows = register(data)
     validate(rows, data)
     changes = {n for n in paths if fingerprint(data[n]) != manifest.get(n)}
     if mode == 'record':
