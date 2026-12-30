@@ -1,9 +1,28 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "8f91efe0a67bffbabb978bdfe74ed4d4d614d49889462dbf619d13a4b7e50e49": [
+      [
+        270,
+        276,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
+  "refused": {
+    "7ee66b1e64e55107862da76f07c81c84e73ebdbfa873637d847024389768b53b": [
+      [
+        265,
+        271,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "names": {
     "title": "Masse volumique",
+    "proper": false,
     "forms": [
+      "Masse volumique",
+      "masses volumiques",
       "densité massique"
     ]
   }
