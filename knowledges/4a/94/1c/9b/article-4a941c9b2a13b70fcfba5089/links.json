@@ -1,6 +1,29 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "1b1fcaec362212461014d1bab7cd1579aeadf76232a7c45dadc212fbf991bfde": [
+      [
+        208,
+        213,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ],
+    "b9e6ae912e39ce3dfe79af77d5558b09a88835e7d468f248077a56d5d60d2a23": [
+      [
+        718,
+        727,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ]
+  },
+  "refused": {
+    "eb62f21264ac8481885e89f17cec8d81237023da83713fca5ab6aa57a25294fb": [
+      [
+        40,
+        45,
+        "article-2845e0bed96647f473a2539f"
+      ]
+    ]
+  },
   "names": {
     "title": "Imagerie par résonance magnétique",
     "proper": false,
