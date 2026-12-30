@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "La pression atmosphérique est une grandeur physique mesurée en météorologie qui correspond à la force exercée par l’air par unité de surface.",
+  "navigation": {
+    "trails": {
+      "source-cba556ac86f28e7f8dd65ee0": {
+        "via": "europepmc",
+        "passage": "PMC3994459 body 2",
+        "pmc": "PMC3994459",
+        "doi": "10.1038/srep04741",
+        "journal": "Scientific Reports",
+        "year": "2014"
+      },
+      "source-c1efc5fb0e7e13d63be37640": {
+        "via": "europepmc",
+        "passage": "PMC9100009 abstract 1",
+        "pmc": "PMC9100009",
+        "doi": "10.3390/s22093261",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2022"
+      },
+      "source-601a624ed0e5ab161b1d30ac": {
+        "via": "europepmc",
+        "passage": "PMC5713624 body 53",
+        "pmc": "PMC5713624",
+        "doi": "10.3390/s17112695",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2017"
+      },
+      "source-8f3d035fcb3a98af3ce72d22": {
+        "via": "europepmc",
+        "passage": "PMC11435594 abstract 1",
+        "pmc": "PMC11435594",
+        "doi": "10.3390/toxics12090685",
+        "journal": "Toxics",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/observations",
+  "alias": "pression-atmospherique",
+  "filename": "article-f74efac2263bd5860f32d2c6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6fab2da0efc2db11e88f94c45461222b25928f7913dc6f3b2a8b7e12f46ee22d",
+    "layout.json": "33ccbee2ec0b32c7c65d036f4126edc69ec512d0d8cb6b2967a13d14a320c030",
+    "links.json": "ea1c08b39991975fd955133020e79e1ac4985a895daf04d6d693ba47f2ba1193",
+    "record.json": "c0e37126a8d9ff333168e8add3beb7b49c3cc49d7eab87247878af0be949490e"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f74efac2263bd5860f32d2c6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La pression atmosphérique est la force que l’air exerce perpendiculairement à une surface, rapportée à l’aire de cette surface. Dans l’atmosphère terrestre, elle diminue avec l’altitude. Ramenée au niveau de la mer, elle varie aussi d’un lieu à l’autre. En météorologie, elle s’exprime notamment en pascals (Pa) ou en hectopascals (hPa).",
+  "leadRefs": [
+    "source-9cde4eec609acd494e5d8f27",
+    "source-cba556ac86f28e7f8dd65ee0",
+    "source-c1efc5fb0e7e13d63be37640",
+    "source-9fa9f0731aa84415eaaac95c"
+  ],
+  "policy": {
+    "attribution": "Pression atmosphérique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Poids de l’air et altitude",
+      "refs": [
+        "source-601a624ed0e5ab161b1d30ac",
+        "source-cba556ac86f28e7f8dd65ee0"
+      ],
+      "text": "Dans une atmosphère en équilibre vertical, la pression à un niveau donné traduit le poids de l’air qui le surplombe, rapporté à une unité de surface. Quand on monte, une partie de cet air se trouve désormais en dessous du point considéré et ne contribue plus à ce poids. La pression ne baisse pas partout au même rythme : pour une même différence d’altitude, la baisse est plus forte là où l’air est plus dense, à gravité égale. Pour donner un ordre de grandeur en haute altitude, une expérience publiée en 2014 dans Scientific Reports a reproduit en chambre une pression de 7,17 kPa, soit 0,07 atmosphère, correspondant dans son modèle à 60 000 pieds (18 288 m)."
+    },
+    {
+      "heading": "Du baromètre à l’altimètre",
+      "refs": [
+        "source-cba556ac86f28e7f8dd65ee0",
+        "source-c1efc5fb0e7e13d63be37640",
+        "source-601a624ed0e5ab161b1d30ac"
+      ],
+      "text": "Un baromètre à liquide indique la pression par la hauteur de la colonne que l’air ambiant maintient en équilibre. Les mesures peuvent aussi être réalisées avec des capteurs numériques. Pour comparer des mesures de plusieurs instruments, il faut tenir compte de leurs écarts : en 2022, une étude publiée dans Sensors a montré que l’étalonnage en enceinte réduisait les différences entre les capteurs de pression des sondes qu’elle testait pour des drones. La relation entre pression et altitude permet aussi d’utiliser un baromètre comme altimètre. La mesure doit alors être rapportée à une pression de référence : une variation de pression ne traduit pas nécessairement un déplacement vertical."
+    },
+    {
+      "heading": "Différences de pression et vents",
+      "refs": [
+        "source-9fa9f0731aa84415eaaac95c",
+        "source-8f3d035fcb3a98af3ce72d22"
+      ],
+      "text": "Les différences horizontales de pression contribuent à mettre l’air en mouvement. Une étude publiée en 2024 dans Toxics, à partir de données recueillies de 2015 à 2019, illustre ce rôle dans le nord de la Chine. Les auteurs associent la circulation hivernale à un anticyclone au-dessus du sud de la plaine du Nord de la Chine, repéré sur la carte du niveau de 850 hPa. Dans les basses couches, des vents de sud-ouest peuvent acheminer des particules fines (PM2,5) vers Tangshan depuis d’autres villes de la région Pékin–Tianjin–Hebei. Dans les situations étudiées, leur faible dispersion verticale favorisait aussi leur accumulation près du sol."
+    }
+  ],
+  "slug": "article-f74efac2263bd5860f32d2c6",
+  "sources": [
+    {
+      "edition": "web-15df1872cc7aaa3a · 2026-12-30 · ebe6ebcc87618ed627c2b08d9adf27290308575a8f09eda1005b30acf4e8a8c5",
+      "id": "source-9cde4eec609acd494e5d8f27",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+      "policy": {
+        "attribution": "14.1 Fluids, Density, and Pressure - University Physics Volume 1 | OpenStax · web-15df1872cc7aaa3a · 2026-12-30 · ebe6ebcc87618ed627c2b08d9adf27290308575a8f09eda1005b30acf4e8a8c5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "14.1 Fluids, Density, and Pressure - University Physics Volume 1 | OpenStax · web-15df1872cc7aaa3a · 2026-12-30 · ebe6ebcc87618ed627c2b08d9adf27290308575a8f09eda1005b30acf4e8a8c5",
+      "url": ""
+    },
+    {
+      "edition": "PMC3994459 · 2026-12-30 · 6f03956999d8d492b6b0239c96112ee2bd74e58c226e487631c1c72b1929afae",
+      "id": "source-cba556ac86f28e7f8dd65ee0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3994459.1/PMC3994459.1.xml",
+      "policy": {
+        "attribution": "Exploring the boundary between a siphon and barometer in a hypobaric chamber · PMC3994459 · 2026-12-30 · 6f03956999d8d492b6b0239c96112ee2bd74e58c226e487631c1c72b1929afae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Exploring the boundary between a siphon and barometer in a hypobaric chamber · PMC3994459 · 2026-12-30 · 6f03956999d8d492b6b0239c96112ee2bd74e58c226e487631c1c72b1929afae",
+      "url": ""
+    },
+    {
+      "edition": "PMC9100009 · 2026-12-30 · 02bf18791034ba1d183d6d63edd551fdc4dbc50296da772a7ce8f7164ca5f245",
+      "id": "source-c1efc5fb0e7e13d63be37640",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9100009.1/PMC9100009.1.xml",
+      "policy": {
+        "attribution": "Development and Calibration of Pressure-Temperature-Humidity (PTH) Probes for Distributed Atmospheric Monitoring Using Unmanned Aircraft Systems · PMC9100009 · 2026-12-30 · 02bf18791034ba1d183d6d63edd551fdc4dbc50296da772a7ce8f7164ca5f245",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Development and Calibration of Pressure-Temperature-Humidity (PTH) Probes for Distributed Atmospheric Monitoring Using Unmanned Aircraft Systems · PMC9100009 · 2026-12-30 · 02bf18791034ba1d183d6d63edd551fdc4dbc50296da772a7ce8f7164ca5f245",
+      "url": ""
+    },
+    {
+      "edition": "web-587a895be1c0114e · 2026-12-30 · 56b37d420cfb9b10673c8e274fd49aeec7fd3f4a89dd1f40de066fcc8633aed3",
+      "id": "source-9fa9f0731aa84415eaaac95c",
+      "locator": "https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/high-and-low-pressure",
+      "policy": {
+        "attribution": "High and low pressure - Met Office · web-587a895be1c0114e · 2026-12-30 · 56b37d420cfb9b10673c8e274fd49aeec7fd3f4a89dd1f40de066fcc8633aed3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "High and low pressure - Met Office · web-587a895be1c0114e · 2026-12-30 · 56b37d420cfb9b10673c8e274fd49aeec7fd3f4a89dd1f40de066fcc8633aed3",
+      "url": ""
+    },
+    {
+      "edition": "PMC5713624 · 2026-12-30 · 25236bfa00be22eed05a9ccb2caa9790da36b85eb8642caf84a8a8f8157e1adc",
+      "id": "source-601a624ed0e5ab161b1d30ac",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5713624.1/PMC5713624.1.xml",
+      "policy": {
+        "attribution": "A Novel 3D Pedestrian Navigation Method for a Multiple Sensors-Based Foot-Mounted Inertial System · PMC5713624 · 2026-12-30 · 25236bfa00be22eed05a9ccb2caa9790da36b85eb8642caf84a8a8f8157e1adc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Novel 3D Pedestrian Navigation Method for a Multiple Sensors-Based Foot-Mounted Inertial System · PMC5713624 · 2026-12-30 · 25236bfa00be22eed05a9ccb2caa9790da36b85eb8642caf84a8a8f8157e1adc",
+      "url": ""
+    },
+    {
+      "edition": "PMC11435594 · 2026-12-30 · 900725ad4a4009981eb4ac2d5ed35c2680db7ba41bada96076d35244d8be60c0",
+      "id": "source-8f3d035fcb3a98af3ce72d22",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11435594.1/PMC11435594.1.xml",
+      "policy": {
+        "attribution": "Multi-Scale Meteorological Impact on PM2.5 Pollution in Tangshan, Northern China · PMC11435594 · 2026-12-30 · 900725ad4a4009981eb4ac2d5ed35c2680db7ba41bada96076d35244d8be60c0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Multi-Scale Meteorological Impact on PM2.5 Pollution in Tangshan, Northern China · PMC11435594 · 2026-12-30 · 900725ad4a4009981eb4ac2d5ed35c2680db7ba41bada96076d35244d8be60c0",
+      "url": ""
+    }
+  ],
+  "title": "Pression atmosphérique",
+  "type": "Article"
+}
