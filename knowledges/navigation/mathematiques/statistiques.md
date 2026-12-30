@@ -10,6 +10,7 @@
 - [Moyenne arithmétique](../../35/6c/fa/b9/article-356cfab9896cba0f58a80a55/README.md)
 - [Moyenne pondérée](../../a1/59/67/a9/article-a15967a9b9ec39072b916f1c/README.md)
 - [Médiane statistique](../../b4/27/90/60/article-b4279060331004cb90663574/README.md)
+- [Plan expérimental](../../f7/56/28/7a/article-f756287aae321933d0ca9235/README.md)
 - [Quartile](../../6d/41/0f/b9/article-6d410fb93fe53cdfef42057a/README.md)
 - [Variance](../../0c/f8/5d/ff/article-0cf85dffe244a90a5fd609c5/README.md)
 - [Écart interquartile](../../b6/a9/ac/bf/article-b6a9acbfc0d39832060ad50e/README.md)

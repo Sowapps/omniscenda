@@ -5,6 +5,7 @@
 ## Articles
 
 - [Analyse informatique des données unicellulaires](../../03/0f/5f/e1/article-030f5fe17b1a69b79a1e56ca/README.md)
+- [Approches omiques](../../d5/2d/b8/76/article-d52db87636dab65a86c2aef7/README.md)
 - [Approches omiques en cellule unique](../../19/8b/13/4f/article-198b134ffd04d8d77ab84bdc/README.md)
 - [Bio-informatique](../../b3/8a/39/2d/article-b38a392d951beed8620ff46d/README.md)
 - [Biologie des systèmes](../../25/93/ec/24/article-2593ec249983e43ee7f890df/README.md)
