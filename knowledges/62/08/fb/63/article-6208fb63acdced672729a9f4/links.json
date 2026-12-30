@@ -3,7 +3,9 @@
   "refused": {},
   "names": {
     "title": "Origami",
+    "proper": false,
     "forms": [
+      "Origami",
       "art japonais du pliage de papier"
     ]
   }
