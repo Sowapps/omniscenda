@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "La projection de Mercator est une projection cartographique cylindrique conforme qui préserve les angles locaux et représente les routes à cap constant par des droites.",
+  "navigation": {
+    "trails": {
+      "source-8307839703ce5a770a543990": {
+        "passage": "paragraph 1"
+      },
+      "source-08a8d54d9a34f4c87efc8802": {
+        "passage": "paragraph 2"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/reperage",
+  "alias": "projection-de-mercator",
+  "filename": "article-f82d8f76f9dae423ffbaf7be.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1c3565353fb4f2676746be78494e1bbd2721f028cc2b2f32b30709db7bee37b1",
+    "layout.json": "16d3d8ca36d704bb4cab24dea3e7ea8f2c324a3ffdbebdd4359f52b1aef3aefe",
+    "links.json": "cd4163a1e47828049590b3daeacdbb43ff63f27b37a5d760454cf639d749e38a",
+    "record.json": "aa569cd7f408addc81fafbee071e32206bd3ef5139fa5d9cb37566d4dd1cf865"
+  }
+}
