@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Haïku",
+    "proper": false,
     "forms": [
+      "Haïku",
+      "haïkus",
       "haiku"
     ]
   }
