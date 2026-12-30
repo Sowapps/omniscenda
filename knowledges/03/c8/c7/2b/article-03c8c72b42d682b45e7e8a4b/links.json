@@ -32,7 +32,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "963e6379fdf757fce885d184aebbd2018b0363d13b9605e7dad8d8ef86229074": [
+      [
+        318,
+        325,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Fraction",
     "proper": false,
