@@ -1,5 +1,9 @@
 # Decision register
 
+## Closing a publication batch · 29 December 2026
+
+The operator approved sending the accepted batch at normal stop, recovering unfinished transfers at startup and reporting failures. The [existing exchange owner](../specifications/current/exchange.md#stopping-and-restarting) handles both boundaries. This preserves the [batch rules](../specifications/target/exchange.md#sending) without a permanent service. A stopped queue stays stopped. Publication while the service remains off is outside this decision.
+
 ## Missing destinations and source trails
 
 On 29 December 2026 the operator approved [subjects before publication](../specifications/target/links.md#subjects-before-publication) for the forge. A reader needs to distinguish catalogue placement, parentage and inclusion, and to trace a reference beyond a technical file. The supervisor needs an inventory of missing destinations by distinct source. An automatic threshold remains a future option. No acquisition is authorized by this decision.

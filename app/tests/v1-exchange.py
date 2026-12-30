@@ -3,6 +3,7 @@
 Run with python3 -IB app/tests/v1-exchange.py -v.
 """
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from copy import deepcopy
 import errno
 import hashlib
@@ -10,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import selectors
+import signal
 import shutil
 import stat
 import subprocess
@@ -24,9 +26,11 @@ APP = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(APP / "bin"))
 import knowledge_exchange as exchange
+import knowledge_service as service
 
 tree = exchange.tree
 CODE = (
+    "bin/knowledge-hooks/pre-push",
     *(f"bin/{path.name}" for path in sorted((APP / "bin").glob("*.py"))), "bin/check-edition.php",
     # The reader checks every edition, in its own process, before it is shown.
     *(str(path.relative_to(APP)) for folder in ("src/PrivateV1", "packages/php-service/src")
@@ -352,6 +356,194 @@ class ExchangeTests(unittest.TestCase):
             self.assertEqual(original, snapshot(APP))
             self.assertEqual(source_before, snapshot(source))
 
+    def stop_service(self, during, role="both"):
+        """Stop the real service loop at its first turn, without starting a model."""
+        worker = service.Service(self.root, exchange=self.forge)
+        def terminate():
+            during()
+            signal.raise_signal(signal.SIGTERM)
+            self.fail("service kept taking titles after SIGTERM")
+        previous = signal.getsignal(signal.SIGTERM)
+        try:
+            with patch.object(sys, "argv", ["knowledge_service.py", role, "--home", str(self.root)]), \
+                    patch.object(service, "Service", return_value=worker), \
+                    patch.object(worker, "step_question", terminate), patch.object(worker, "step_exchange", terminate), \
+                    patch.object(worker, "next", side_effect=AssertionError("queue consulted")), self.assertRaises(SystemExit) as stopped:
+                service.main()
+            self.assertEqual(stopped.exception.code, 0)
+        finally:
+            signal.signal(signal.SIGTERM, previous)
+
+    def test_normal_stop_ends_a_short_batch_with_titles_still_queued(self):
+        self.connect()
+        def deliver():
+            self.accept(self.forge, 4, entry(4))
+            self.assertFalse(self.forge.due())
+        self.stop_service(deliver)
+        self.assert_wire(4, packed(4, entry(4)))
+        self.assertEqual(self.remote_tip(), self.forge.status()["sentCommit"])
+        sign = service.titles.last_sign(self.root)
+        self.assertTrue(sign["stopped"])
+        self.assertEqual("publication confirmed", sign["exchange"]["publication"])
+
+    def test_a_failed_final_send_is_reported_then_recovered_before_work(self):
+        self.connect()
+        self.forge.send()  # Publish the generated pages before measuring the offline batch.
+        before = self.remote_tip()
+        remote = self.forge.remote
+        def offline():
+            self.accept(self.forge, 4, entry(4))
+            self.forge.remote = str(self.root / "offline.git")
+        self.stop_service(offline)
+        self.assertEqual(before, self.remote_tip())
+        status = service.titles.last_sign(self.root)["exchange"]
+        self.assertIn("unconfirmed", status["publication"])
+        self.assertTrue(status["problem"])
+        self.assertTrue(self.forge.outstanding())
+        self.forge.remote = remote
+        self.stop_service(lambda: self.assert_wire(4, packed(4, entry(4))))
+        self.assertFalse(self.forge.outstanding())
+        self.assertFalse(service.titles.last_sign(self.root)["exchange"]["problem"])
+        tip = self.remote_tip()
+        self.stop_service(lambda: None)
+        self.assertEqual(tip, self.remote_tip())
+
+    def test_writer_and_disabled_exchange_never_publish_the_pending_batch(self):
+        before = self.connect()
+        self.accept(self.forge, 4, entry(4))
+        with patch.object(self.forge, "send", side_effect=AssertionError("unexpected sending")):
+            self.stop_service(lambda: None, "write")
+            with patch.dict(os.environ, OS_KNOWLEDGE_EXCHANGE="off"):
+                self.stop_service(lambda: None)
+        self.assertEqual(before, self.remote_tip())
+        self.assertTrue(self.forge.outstanding())
+
+    def test_transfers_share_the_shutdown_budget_with_writers(self):
+        worker = service.Service(self.root, exchange=self.forge)
+        deadlines = []
+
+        def inspect():
+            deadlines.append(self.forge.deadline)
+            return False
+
+        with patch.object(self.forge, "outstanding", inspect), patch.object(service.time, "monotonic", return_value=100):
+            worker.finish_batch()
+            worker.finish_batch(stop_by=100 + service.SHUTDOWN)
+            worker.finish_batch(stop_by=100 + service.SHUTDOWN - service.CLOSE)
+        self.assertEqual(deadlines, [140, 140, 125])
+        self.assertIsNone(self.forge.deadline)
+
+    def test_a_deadline_defers_the_final_batch_without_discarding_it(self):
+        before = self.connect()
+        self.accept(self.forge, 4, entry(4))
+        with patch.object(service, "FINAL_SEND", 0):
+            self.stop_service(lambda: None)
+        self.assertIn("unconfirmed", service.titles.last_sign(self.root)["exchange"]["publication"])
+        self.assertEqual(before, self.remote_tip())
+        self.assertTrue(self.forge.outstanding())
+        self.stop_service(lambda: self.assert_wire(4, packed(4, entry(4))), "exchange")
+
+    def test_restart_after_lost_reply_confirms_before_the_first_title(self):
+        self.connect()
+        self.forge.send()
+        with self.lost_push_reply() as pushes:
+            self.stop_service(lambda: self.accept(self.forge, 4, entry(4)))
+            accepted = self.remote_tip()
+            self.assertEqual(accepted, self.forge.status()["sending"])
+            self.stop_service(lambda: self.assertEqual(accepted, self.forge.status()["sentCommit"]))
+        self.assertEqual(len(pushes), 1)
+        self.assertEqual(self.remote_tip(), accepted)
+        self.assertIsNone(self.forge.status()["sending"])
+
+    def test_service_keeps_the_other_revision_and_reports_the_conflict(self):
+        self.connect()
+        first = self.accept(self.production, 1, entry(1, revision=2, previous=self.base[1], text="Remote"))
+        second = self.accept(self.forge, 1, entry(1, revision=2, previous=self.base[1], text="Local"))
+        self.production.send()
+        self.stop_service(lambda: None)
+        self.assert_wire(1, first)
+        self.assert_conflict(self.forge, second, identity(1), "corrected on both sides")
+        self.assertIn("conflict", service.titles.last_sign(self.root)["exchange"]["publication"])
+
+    def test_a_missing_confirmed_branch_is_not_recreated_at_shutdown(self):
+        self.connect()
+        self.forge.send()
+        self.remote_git("update-ref", "-d", exchange.LOCAL)
+        self.forge.status(pagesOf=None)  # Only the generated pages need checking.
+        self.stop_service(lambda: None)
+        status = service.titles.last_sign(self.root)["exchange"]
+        self.assertIn("unconfirmed", status["publication"])
+        self.assertIn("branch is missing", status["problem"])
+        self.assertIsNone(self.remote_tip())
+
+    def test_removal_between_receive_and_push_never_recreates_the_branch(self):
+        self.connect()
+        self.forge.send()
+        git = self.forge.git
+
+        def remove_before_push(*args, **kwargs):
+            if args[0] == "push":
+                self.remote_git("update-ref", "-d", exchange.LOCAL)
+            return git(*args, **kwargs)
+
+        with patch.object(self.forge, "git", side_effect=remove_before_push):
+            self.stop_service(lambda: self.accept(self.forge, 4, entry(4)))
+        self.assertIsNone(self.remote_tip())
+        self.assertIn("unconfirmed", service.titles.last_sign(self.root)["exchange"]["publication"])
+        self.assertIn(identity(4), self.forge.waiting())
+
+    def test_failed_detection_survives_the_next_pulse_and_reception(self):
+        self.connect()
+        worker = service.Service(self.root, exchange=self.forge)
+        with patch.object(self.forge, "outstanding", side_effect=exchange.Later("cannot inspect batch")):
+            self.assertIn("unconfirmed", worker.finish_batch())
+        self.forge.receive()
+        worker.pulse()
+        self.assertEqual(service.titles.last_sign(self.root)["exchange"]["problem"], "cannot inspect batch")
+        worker.finish_batch()
+        worker.pulse()
+        self.assertIsNone(service.titles.last_sign(self.root)["exchange"]["problem"])
+
+    def test_writer_keeps_its_lock_until_the_transaction_closes(self):
+        worker = service.Service(self.root, exchange=self.forge)
+        other = service.Service(self.root, exchange=self.forge)
+        with worker.alone("both") as locks, patch.object(service.signal, "signal"), patch.object(worker, "finish_batch", return_value="nothing to send") as send:
+            def close_transaction(timeout):
+                self.assertGreater(timeout, 0)
+                self.assertLessEqual(timeout, service.CLOSE)
+                writer.is_alive.return_value = False
+                self.assertTrue(worker.closing.is_set())
+                send.assert_not_called()
+                self.assertFalse(service.titles.last_sign(self.root).get("stopped"))
+                with self.assertRaises(SystemExit), other.alone("write"):
+                    self.fail("writer admitted during closure")
+            writer = unittest.mock.Mock()
+            writer.join.side_effect = close_transaction
+            worker.working["closing"] = writer
+            worker.shutdown("both", locks)
+            writer.join.assert_called_once()
+            send.assert_called_once()
+            self.assertTrue(service.titles.last_sign(self.root)["stopped"])
+
+    def test_slow_transaction_defers_sending_and_holds_both_locks(self):
+        worker = service.Service(self.root, exchange=self.forge)
+        other = service.Service(self.root, exchange=self.forge)
+        writer = unittest.mock.Mock()
+        worker.working["closing"] = writer
+        with patch.object(service.signal, "signal"), patch.object(service, "CLOSE", 0), \
+                patch.object(service.atexit, "register") as late, patch.object(worker, "finish_batch") as send:
+            with worker.alone("both") as locks:
+                worker.shutdown("both", locks)
+            writer.join.assert_called_once_with(0)
+            send.assert_not_called()
+            self.assertFalse(service.titles.last_sign(self.root).get("stopped"))
+            for role in ("write", "exchange"):
+                with self.assertRaises(SystemExit), other.alone(role):
+                    self.fail("role admitted during closure")
+            late.call_args.args[0]()  # Python calls this after its non-daemon threads exit.
+        with other.alone("both"):
+            self.assertIn("deferred", service.titles.last_sign(self.root)["exchange"]["publication"])
+
     def test_first_boot_then_send_and_receive_in_both_directions(self):
         for instance in (self.forge, self.production):
             self.assertEqual(instance.release, instance.current())
@@ -433,7 +625,7 @@ class ExchangeTests(unittest.TestCase):
         self.assert_code_unchanged()
         self.assertEqual(["production"], [origin for origin, _ in refused])
         self.assertEqual(1, len(diagnostics))
-        self.assertRegex(diagnostics[0], r"\[rejected\].*(fetch first|non-fast-forward)")
+        self.assertRegex(diagnostics[0], r"\[rejected\].*(fetch first|non-fast-forward)|knowledge branch disappeared or changed")
         self.assertEqual([1, 2], [len(calls) for calls in pushes.values()])
         for args in [*pushes["forge"], *pushes["production"]]:
             self.assertEqual(("push", "-q", "--", str(self.remote)), args[:-1])
@@ -1100,10 +1292,8 @@ class ExchangeTests(unittest.TestCase):
         self.operation(self.production.receive)
         self.assert_reading(self.production, self.base | {4: row})
 
-    def test_push_applied_but_response_lost_is_confirmed_without_a_duplicate(self):
-        start = self.connect()
-        row = entry(4, text="Applied before transport failure")
-        added = self.accept(self.forge, 4, row)
+    @contextmanager
+    def lost_push_reply(self):
         run = subprocess.run
         pushes = []
 
@@ -1116,6 +1306,13 @@ class ExchangeTests(unittest.TestCase):
             return completed
 
         with patch.object(exchange.sp, "run", side_effect=lost_reply):
+            yield pushes
+
+    def test_push_applied_but_response_lost_is_confirmed_without_a_duplicate(self):
+        start = self.connect()
+        row = entry(4, text="Applied before transport failure")
+        added = self.accept(self.forge, 4, row)
+        with self.lost_push_reply() as pushes:
             with self.assertRaisesRegex(exchange.Refused, r"git push: TimeoutExpired"):
                 self.operation(self.forge.send)
             accepted = self.remote_tip()

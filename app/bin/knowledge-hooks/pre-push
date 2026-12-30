@@ -1,0 +1,11 @@
+#!/bin/sh
+# Git supplies the old object it will ask the receiver to compare atomically.
+# A normal push can create a missing branch. Only initial publication may do so.
+set -eu
+while read -r source proposed destination previous
+do
+    if [ "$destination" != "$OS_EXCHANGE_REF" ] || [ "$previous" != "$OS_EXCHANGE_PREVIOUS" ]; then
+        echo "The knowledge branch disappeared or changed during publication." >&2
+        exit 1
+    fi
+done

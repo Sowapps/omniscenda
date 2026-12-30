@@ -26,15 +26,19 @@ def view(row):
     return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "reason", "article", "seconds", "tokens", "progress", "complete", "meaning", "choices", "about") if key in row}
 
 
+def last_sign(home):
+    path = home / SIGN
+    try:
+        return json.loads(path.read_bytes()) if path.is_file() and not path.is_symlink() else {}
+    except (OSError, ValueError):
+        return {}
+
+
 def service(ctx):
     """What the separate process last said about itself, so that a page never promises what cannot start."""
-    path = ctx.home / SIGN
-    try:
-        row = json.loads(path.read_bytes()) if path.is_file() and not path.is_symlink() else {}
-    except (OSError, ValueError):
-        row = {}
+    row = last_sign(ctx.home)
     seen = row.get("seen", 0)
-    return dict(running=ctx.now - seen <= SILENT, seen=seen or None, model=row.get("model"), blockers=row.get("blockers", []), exchange=row.get("exchange"))
+    return dict(running=not row.get("stopped") and ctx.now - seen <= SILENT, seen=seen or None, model=row.get("model"), blockers=row.get("blockers", []), exchange=row.get("exchange"))
 
 
 def titles(data):
