@@ -1,0 +1,68 @@
+{
+  "texts": {
+    "af1f9f7a1e56463bd619d0ca8eeed1acbdb1c34bdcc353f0d6aae7bd29dc0f5b": [
+      [
+        1032,
+        1047,
+        "article-89e66d9b8dd8f5c3f9aac6e6"
+      ]
+    ],
+    "355d375210b168b89d10c1510c9c012b9883a1f63f66e8f19ff8906167144290": [
+      [
+        241,
+        255,
+        "article-487d8733af44692245f15270"
+      ]
+    ],
+    "00dbaf367a9bb781905fa8bc4573285d63dfd9003c23ce04a4607ec8422cbeeb": [
+      [
+        156,
+        171,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ],
+    "ba43b7c21b16e197fc7dcb8aee9cc0b1bc5eeb78876f809cf2be9071900d7f71": [
+      [
+        414,
+        435,
+        "article-52a6db50fb0d41a84c610531"
+      ]
+    ]
+  },
+  "refused": {
+    "af1f9f7a1e56463bd619d0ca8eeed1acbdb1c34bdcc353f0d6aae7bd29dc0f5b": [
+      [
+        538,
+        544,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "00dbaf367a9bb781905fa8bc4573285d63dfd9003c23ce04a4607ec8422cbeeb": [
+      [
+        247,
+        253,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "ba43b7c21b16e197fc7dcb8aee9cc0b1bc5eeb78876f809cf2be9071900d7f71": [
+      [
+        337,
+        344,
+        "article-c1f43f19f527c07e0954eb22"
+      ],
+      [
+        547,
+        555,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Glacier",
+    "proper": false,
+    "forms": [
+      "Glacier",
+      "glaciers"
+    ]
+  }
+}
