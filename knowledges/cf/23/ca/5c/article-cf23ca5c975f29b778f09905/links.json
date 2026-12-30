@@ -18,7 +18,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "d222bfbb4e89ebc5759e14bef3589911a80fe9a8edaf6c1b240d6524e9abcadf": [
+      [
+        903,
+        910,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Problème de Gettier",
     "proper": false,
