@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En génie civil, un pont suspendu est un ouvrage de franchissement dont le tablier est porté par des suspentes reliées à des câbles porteurs.",
+  "navigation": {
+    "trails": {
+      "source-4d787afea51ab38bcbdd98c7": {
+        "via": "europepmc",
+        "passage": "PMC6721150 body 6",
+        "pmc": "PMC6721150",
+        "doi": "10.3390/ma12162617",
+        "journal": "Materials",
+        "year": "2019"
+      },
+      "source-45e9a1817fc32f415e8928ae": {
+        "via": "europepmc",
+        "passage": "PMC9822507 body 1",
+        "pmc": "PMC9822507",
+        "doi": "10.3390/ma16010290",
+        "journal": "Materials",
+        "year": "2022"
+      },
+      "source-e9f6c7334e7480e4cca466c3": {
+        "via": "europepmc",
+        "passage": "PMC12610174 abstract 1",
+        "pmc": "PMC12610174",
+        "doi": "10.3390/s25216503",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2025"
+      },
+      "source-e715890c23235e4d418fe468": {
+        "via": "europepmc",
+        "passage": "PMC4360092 abstract 1",
+        "pmc": "PMC4360092",
+        "doi": "10.1098/rsta.2014.0346",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2015"
+      },
+      "source-82dba6e54e039adf9ff92025": {
+        "via": "europepmc",
+        "passage": "PMC4082892 body 35",
+        "pmc": "PMC4082892",
+        "doi": "10.1155/2014/512120",
+        "journal": "The Scientific World Journal",
+        "year": "2014"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/ponts",
+  "alias": "pont-suspendu",
+  "filename": "article-b293bdc9ae1ebf1a349e295c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "93c82c7321b0d4cdaa78af90d20923009ec25f63714396551ed1d023884ce642",
+    "layout.json": "c8aa479e062c3c2fd4eb38794429675f93aa7a6dd442c0d6d54fafdaa7fc87a6",
+    "record.json": "1dd92a14308f745a31f120d629416373125610b0a19db594c7dab78b8d82e423"
+  }
+}
