@@ -32,6 +32,16 @@ For each affected title report the last completed stage, interrupted role, prese
 
 Verify a mixed batch with time and token exhaustion, a refused extra research action after successful reads, an unrelated interruption at the same count and a title subsequently delivered. A repeated diagnosis must not change state, retry a title, dispatch a model or consume model quota.
 
+### Control the cost of a new title without losing the work
+
+Time and token targets must guide the work while there is still time to adapt. Give each role a consistent allowance and the tools to finish within it. Budget discovery, writing, corrections and independent opinions together. Avoid repeated acquisition of usable evidence and repeated transmission of unchanged material. Preserve independent access to the evidence and fresh judgments on each changed candidate.
+
+An estimate that the next step may exceed the target must not by itself mark the subject refused. Save the last usable work and identify the remaining step. Distinguish an operating target from a hard authorization or resource limit. Respect hard limits and resume at the saved step when capacity and authority permit. No implicit increase in spending, automatic approval of content or silent restart from scratch.
+
+When discovery has to stop, preserve the successful reads and a way to submit and check the draft. Report the exact constraint and stage, or retain sufficient evidence to derive them unambiguously. Distinguish a failed document, exhaustion of a research allowance and loss of the client. An interruption is not an editorial rejection. Show these outcomes through the [same diagnosis](#explain-a-stopped-acquisition-in-one-command).
+
+Compare economical, difficult and interrupted titles. Measure total and uncached tokens, elapsed and waiting time, repeated work, completed reviews and published coverage. Verify that a rare overrun is recoverable without relaxing review or creating an unlimited loop. The numerical policy for exceptions and research limits remains open.
+
 ## Facts that remain to be found
 
 A missing fact must not hold back a supported article. A technical trait of a source, such as a redirection, must not hold it back either. Every confirmed address of one page designates one work, whatever the order of the reads. The author first looks for other reliable sources, because an inaccessible site proves nothing about the fact. If several real attempts fail, the article states in natural prose, at the relevant place, what can and cannot be concluded. Everything depending on the fact is removed or narrowed. Reviewers judge the attempts, the sentence and the remaining text. They ask for the fact itself only when they opened a source that gives it. Writers and reviewers receive examples at open, focused and precise levels of guidance, never as a template or a source of facts. Never use this rule for a central definition, a contradiction or a technical failure of OS.
