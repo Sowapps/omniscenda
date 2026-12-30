@@ -1,0 +1,43 @@
+{
+  "clinical": true,
+  "meaning": "Tissu (ensemble organisé de cellules d’un organisme)",
+  "navigation": {
+    "trails": {
+      "source-57dcd3261f6d1f5d5a91095b": {
+        "via": "europepmc",
+        "passage": "PMC4785631 body 1",
+        "pmc": "PMC4785631",
+        "doi": "10.1186/s12860-016-0085-9",
+        "journal": "BMC Cell Biology",
+        "year": "2016"
+      },
+      "source-cb7b9329c094458e03c9b98e": {
+        "via": "europepmc",
+        "passage": "PMC6316114 abstract 1",
+        "pmc": "PMC6316114",
+        "doi": "10.3390/cells7120237",
+        "journal": "Cells",
+        "year": "2018"
+      }
+    },
+    "binding": "subject-5f559076c4767236437342c8"
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "tissu",
+  "filename": "article-f866d5be004f240ce9f94176.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "99ed3ae2e55037ea9f7ea4b5c0fcab28a1ed4b08b55f92d5f8dac96403090b28",
+    "layout.json": "a9d7d48fffcc920c8ce9dae8ea9438bde43fa3bdfb42a8278d4fc8288d545392",
+    "links.json": "49560f45048f4284504933343a824884b41c524bc2f4b87ed502c91df794254b",
+    "record.json": "546a7b9f06f154309e0c72b10e6e408b309289be72cd609304171ba10e3d8601"
+  }
+}
