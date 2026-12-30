@@ -1,9 +1,19 @@
 {
-  "texts": {},
+  "texts": {
+    "fdd32621fab1f5aa95edc34f518c39efc5dc6ac7afb26afd72cc58293a5dea2c": [
+      [
+        517,
+        523,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Océan Atlantique",
+    "proper": true,
     "forms": [
+      "Océan Atlantique",
       "Atlantique"
     ]
   }
