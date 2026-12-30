@@ -1,0 +1,41 @@
+{
+  "clinical": false,
+  "meaning": "Le traité de Versailles de 1919 est l’accord de paix qui fixe les conditions imposées à l’Allemagne par les Alliés après la Première Guerre mondiale.",
+  "navigation": {
+    "trails": {
+      "source-be441ce929ca0378fa6b6204": {
+        "passage": "paragraph 2"
+      },
+      "source-2d301c253f53fae32189db25": {
+        "passage": "paragraph 8"
+      },
+      "source-b1d09e7ec1b8450d91b68eef": {
+        "passage": "paragraph 1"
+      },
+      "source-990558d8a2e29cb922112100": {
+        "passage": "paragraph 1"
+      },
+      "source-2d7256bb2f8abd2fe527cb54": {
+        "passage": "paragraph 17"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/actes-juridiques",
+  "alias": "traite-de-versailles",
+  "filename": "article-59b4ecfdf4305275eefe559d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4f5bb03bcbcd925492b5cca420235f3cdc59fe82c3d3a16de9a27fb898ded610",
+    "layout.json": "7dafc59f96d39adbb141075950fce5387bfb13c619256e808320bc20ab33ea03",
+    "links.json": "c752a105b5189eeadada089b0d70b3f5a8c87db55ff63f0ba147124f5cea8f3f",
+    "record.json": "4eb00320c27362ffca0e6c035ec8cb9fd9736e841941c17408fa4bc0fe2f9199"
+  }
+}
