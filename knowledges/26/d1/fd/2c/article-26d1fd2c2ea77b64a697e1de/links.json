@@ -1,9 +1,32 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "1c96ff28d2b387595ac5b57fd2a2012ae8dc5f28fb6a08bb4c631416367ac0af": [
+      [
+        376,
+        385,
+        "article-04e19ad04a4ab9eb0e6dc422"
+      ],
+      [
+        391,
+        400,
+        "article-b07847ec5b5b6ab5d72486e0"
+      ]
+    ]
+  },
+  "refused": {
+    "35c20af78fcfaabf26b961d186ec74304228a9749b9d7fcb9298666971f4f23c": [
+      [
+        34,
+        40,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Convention de Ramsar",
+    "proper": true,
     "forms": [
+      "Convention de Ramsar",
       "Convention sur les zones humides"
     ]
   }
