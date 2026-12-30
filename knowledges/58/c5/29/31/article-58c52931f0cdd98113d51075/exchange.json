@@ -1,0 +1,43 @@
+{
+  "clinical": false,
+  "meaning": "En météorologie, une précipitation atmosphérique est une chute d’eau liquide ou solide de l’atmosphère vers le sol, notamment sous forme de pluie, de neige ou de grêle.",
+  "navigation": {
+    "trails": {
+      "source-a1ab38b4b1f31b8a2d1f59d5": {
+        "passage": "paragraph 1"
+      },
+      "source-fce4c5983efb16ca310a5bd2": {
+        "passage": "paragraph 1"
+      },
+      "source-1614bf3a7d5b1815b4ddbc80": {
+        "via": "europepmc",
+        "passage": "PMC7486373 abstract 1",
+        "pmc": "PMC7486373",
+        "doi": "10.1038/s41597-020-00631-x",
+        "journal": "Scientific Data",
+        "year": "2020"
+      },
+      "source-a78818dc20bb7a91ffa7993c": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/cycle",
+  "alias": "precipitation-atmospherique",
+  "filename": "article-58c52931f0cdd98113d51075.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f305082901cdf2523dd783096ddbd5fe3c52a2af42bfc1c55d3256eace848fd8",
+    "layout.json": "94e9308f61bf0a08af317fc3fba6ed12aa293a59a4fac80f343cd1e8cde4f282",
+    "links.json": "73d43e01b9a441f1524167d8801581885fb40e7a3cb83b3cecdd79430cdfe10c",
+    "record.json": "5017c3d2d30cd2590678ac6899b308b66c5337d64cc4eab8b434963c0921321b"
+  }
+}

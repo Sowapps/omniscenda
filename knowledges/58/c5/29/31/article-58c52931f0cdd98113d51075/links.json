@@ -1,0 +1,37 @@
+{
+  "texts": {
+    "2951395059ca0c6767a366716c012c8ad7711b4ee0cf227f8bf8baac8c194534": [
+      [
+        286,
+        293,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "64316eadd3f31c6ac6a65e063ae111a496da7294700bdc688d17138a024d5218": [
+      [
+        165,
+        171,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ],
+    "6b1849fb5053e52e272e3dcf1432e46a0fb720b0ca0ede9bef32b3209900fab3": [
+      [
+        123,
+        129,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Précipitation atmosphérique",
+    "proper": false,
+    "forms": [
+      "Précipitation atmosphérique",
+      "précipitations atmosphériques",
+      "précipitation",
+      "précipitations"
+    ]
+  }
+}
