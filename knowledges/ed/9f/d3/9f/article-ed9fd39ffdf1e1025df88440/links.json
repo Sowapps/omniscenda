@@ -1,9 +1,37 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "2161461e70318576bc45565f2512018e9d1ef073b713de16b5c31f8723cff7c6": [
+      [
+        82,
+        90,
+        "article-0b3efa61993d8635bc8f8d94"
+      ],
+      [
+        520,
+        527,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "742f27a4a77dbfb4b99f5d0ec0e405918eee87c4a7867bd0e516d45eb0fadf40": [
+      [
+        204,
+        210,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ],
+      [
+        248,
+        253,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
   "names": {
     "title": "Orchestre symphonique",
+    "proper": false,
     "forms": [
+      "Orchestre symphonique",
+      "orchestres symphoniques",
       "orchestre philharmonique"
     ]
   }
