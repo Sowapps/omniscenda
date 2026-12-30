@@ -558,7 +558,7 @@ class Exchange:
         with open(self.folder / "status.lock", "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             state = read()
-            for name in ("received", "sent", "lastErrorAt", "problem", "sendProblem"):
+            for name in ("received", "sent", "sending", "lastErrorAt", "problem", "sendProblem"):
                 if name in fields:
                     fields[name + "AtSource"] = [self.observer, self.source()]
             state.update(fields)
@@ -928,10 +928,20 @@ class Exchange:
         rows = [(path.parent.name, json.loads(path.read_bytes())) for path in sorted((self.folder / "conflicts").glob("*/conflict.json"))]
         return [dict(id=row["id"], shown=row["shown"], title=row["title"], revision=row["revision"], reason=row["reason"], folder=name) for name, row in rows]
 
+    def unconfirmed(self):
+        state = self.status()
+        sending = state.get("sending")
+        if sending:
+            need(state.get("sendingAtSource") == [self.observer, self.source()],
+                 "reconcile the unconfirmed push on its original instance and remote")
+        return sending
+
     def receive(self, *, resumed=False):
         with self.held(allow_pinned=resumed):
+            sending = self.unconfirmed()
             tip = self.fetch()
             if tip is None:
+                need(not sending, "the remote branch for the unconfirmed push is missing")
                 self.status(received=int(time.time()), problem=None)
                 return False
             before = self.tip(LOCAL)
@@ -940,7 +950,6 @@ class Exchange:
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, tip)
             self.status(received=int(time.time()), problem=None, waiting=waiting, **(dict(waitingSince=self.status().get("waitingSince") or self.oldest() or int(time.time())) if waiting else dict(waitingSince=None)))
-            sending = self.status().get("sending")
             if sending:
                 arrived = self.git("rev-list", "--max-count=1", f"{sending}", f"^{tip}").strip() == b""
                 self.status(sending=None, **(dict(sent=int(time.time()), sentCommit=sending, sendProblem=None) if arrived else {}))
@@ -975,6 +984,7 @@ class Exchange:
         for _ in range(5):
             self.receive()
             with self.held():
+                need(not self.unconfirmed(), "reconcile the pending push first")
                 local, remote = self.tip(LOCAL), self.tip(REMOTE)
                 if not local:
                     return 0

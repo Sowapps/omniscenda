@@ -10,6 +10,8 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 ### Independent version selection
 
+An unconfirmed push retains the identity of the sending installation and a fingerprint of its remote. Reconciliation requires that pair and the remote branch. A cloned remote or instance cannot claim the confirmation even if it has the same commits. Restore the original configuration for reconciliation before changing the destination. If the origin is unknown, inspect it separately and preserve the pending state.
+
 H06 also checks the directory listing against the manifest and the manifest against the named edition. Success, failure and last-remote signals are attributed at the time of exchange to the instance and source. An unknown or changed origin leaves those observations unavailable until a matching transfer. A copied knowledge root therefore does not certify any transfer on its new instance.
 
 Ordinary and restored editions refuse a missing selection. H06 opens the files in the manifest, verifies their digests and includes each readable record's digest for comparison. Missing data cannot produce a complete inventory. Telemetry carries the installation identity. Source fingerprints accompany successful receipts so a change of remote cannot inherit the last remote's confirmations. The configuration change itself does not move the local edition.

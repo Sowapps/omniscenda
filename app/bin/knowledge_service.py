@@ -160,6 +160,8 @@ class Service:
         monitored = exchange_control.configured(self.home)
         if monitored:
             self.exchange_signal(action)
+        else:
+            self.exchange.observer = None
         try:
             if not manual and not exchange_control.automatic(self):
                 return None

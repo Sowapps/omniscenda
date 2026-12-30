@@ -47,6 +47,8 @@ The [isolated adapter](../current/exchange.md#independent-version-selection) exe
 
 ## Evidence before claiming autonomy
 
+Exercise the [lost push safeguards](../current/exchange.md#independent-version-selection) during a hosted source migration. Reconcile any earlier unconfirmed push under its original installation before cutover.
+
 Verify the [manifest and origin checks](../current/exchange.md#independent-version-selection) again on hosted volumes, including a copied knowledge root and changed remote.
 
 Repeat the [recovery and inventory checks](../current/exchange.md#independent-version-selection) during production qualification with actual host backups, the hosted source, and signals emitted after recovery.

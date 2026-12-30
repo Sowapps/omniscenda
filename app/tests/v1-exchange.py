@@ -1310,6 +1310,7 @@ class ExchangeTests(unittest.TestCase):
 
     def test_push_applied_but_response_lost_is_confirmed_without_a_duplicate(self):
         start = self.connect()
+        self.forge.observer = "first"
         row = entry(4, text="Applied before transport failure")
         added = self.accept(self.forge, 4, row)
         with self.lost_push_reply() as pushes:
@@ -1319,7 +1320,17 @@ class ExchangeTests(unittest.TestCase):
             self.assertNotEqual(start, accepted)
             self.assert_wire(4, added)
             self.assert_reading(self.forge, self.base | {4: row})
+            pending = self.forge.status()
+            clone = self.root / "clone.git"
+            self.git("clone", "--bare", str(self.remote), str(clone))
+            for field, value in (("remote", str(clone)), ("observer", "second")):
+                with patch.object(self.forge, field, value):
+                    for action in (self.forge.receive, self.forge.send):
+                        with self.assertRaisesRegex(exchange.Refused, "original instance and remote"):
+                            self.operation(action)
+                    self.assertEqual(self.forge.status(), pending)
             self.assertEqual(0, self.operation(self.forge.send))
+            self.assertEqual(self.forge.status()["sentAtSource"], ["first", self.forge.source()])
         self.assertEqual(1, len(pushes))
         self.assertEqual(accepted, self.remote_tip())
         self.assertEqual(accepted, self.forge.tip(exchange.REMOTE))
