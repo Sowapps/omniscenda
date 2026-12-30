@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En géologie, une roche métamorphique est une roche issue de la transformation à l’état solide d’une roche préexistante sous l’effet de la température ou de la pression.",
+  "navigation": {
+    "trails": {
+      "source-449116d247ed3f04500a9f5d": {
+        "via": "europepmc",
+        "passage": "PMC10954902 abstract 1",
+        "pmc": "PMC10954902",
+        "doi": "10.1007/s00410-024-02096-2",
+        "journal": "Contributions to Mineralogy and Petrology. Beitrage Zur Mineralogie Und Petrologie",
+        "year": "2024"
+      },
+      "source-aacc309007f0194024e1c6fb": {
+        "via": "europepmc",
+        "passage": "PMC6242872 abstract 1",
+        "pmc": "PMC6242872",
+        "doi": "10.1038/s41598-018-35200-1",
+        "journal": "Scientific Reports",
+        "year": "2018"
+      },
+      "source-2de284d3df174e35cf38d395": {
+        "via": "europepmc",
+        "passage": "PMC9285456 body 1",
+        "pmc": "PMC9285456",
+        "doi": "10.1029/2021JB021702",
+        "journal": "Journal of Geophysical Research. Solid Earth",
+        "year": "2021"
+      },
+      "source-91443d700bfab3d4c35662ab": {
+        "via": "europepmc",
+        "passage": "PMC11364590 abstract 1",
+        "pmc": "PMC11364590",
+        "doi": "10.1186/s00015-024-00462-7",
+        "journal": "Swiss Journal of Geosciences",
+        "year": "2024"
+      },
+      "source-4ecfa4525e947673ad23cf57": {
+        "via": "europepmc",
+        "passage": "PMC12521529 abstract 1",
+        "pmc": "PMC12521529",
+        "doi": "10.1038/s41598-025-23551-5",
+        "journal": "Scientific Reports",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "roche-metamorphique",
+  "filename": "article-f98a9754342940bb14d95e92.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2856608a907951d809e5579589ccc00a8517d87881d6fe2245b1b9b12a86b4a6",
+    "layout.json": "e50ebbb0039c2b066a798c92fb2574cc0a0e493afe06fa72f01b2dd99d1c04f7",
+    "links.json": "59ded5a0230a0a8b260be1730e49c68c80dbb58bfaca6e8f8280a9c56825655f",
+    "record.json": "68be933eae9f0fc0f8eb32fcddc6e22d0686e32b6a81d8a9a476801a06dfcd3f"
+  }
+}
