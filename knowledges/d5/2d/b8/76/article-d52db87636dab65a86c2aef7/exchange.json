@@ -1,0 +1,64 @@
+{
+  "clinical": true,
+  "meaning": "En biologie moléculaire, les approches omiques sont des méthodes qui étudient à grande échelle des ensembles de molécules, notamment les ARN, les protéines et les métabolites.",
+  "navigation": {
+    "trails": {
+      "source-fb81f52a0ec3dc40c1759307": {
+        "via": "europepmc",
+        "passage": "PMC4850674 body 1",
+        "pmc": "PMC4850674",
+        "doi": "10.1186/s12711-016-0217-x",
+        "journal": "Genetics, Selection, Evolution : GSE",
+        "year": "2016"
+      },
+      "source-fd0520debde726d022e5ed6f": {
+        "via": "europepmc",
+        "passage": "PMC6419666 abstract 1",
+        "pmc": "PMC6419666",
+        "doi": "10.1186/s12284-019-0276-z",
+        "journal": "Rice",
+        "year": "2019"
+      },
+      "source-b3691700384a75e21390644e": {
+        "via": "europepmc",
+        "passage": "PMC8446515 abstract 1",
+        "pmc": "PMC8446515",
+        "doi": "10.3389/fpls.2021.563953",
+        "journal": "Frontiers in Plant Science",
+        "year": "2021"
+      },
+      "source-28cf3c384989d352a15afcf1": {
+        "passage": "PMC4331720 body 2",
+        "pmc": "PMC4331720",
+        "doi": "10.1186/1471-2164-16-S2-S6",
+        "journal": "BMC Genomics",
+        "year": "2015"
+      },
+      "source-54d59e16fb14fd5f266c5bd2": {
+        "passage": "PMC3632780 body 31",
+        "pmc": "PMC3632780",
+        "doi": "10.3389/fpls.2013.00082",
+        "journal": "Frontiers in Plant Science",
+        "year": "2013"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "approches-omiques",
+  "filename": "article-d52db87636dab65a86c2aef7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "454325846c5454a499302bed605b009ed3e459c214413573f11f00c8b25a3247",
+    "layout.json": "682f95abb218792d9f2d4aca091a423a44eb85d74cb7f6a5970e41797d34514a",
+    "links.json": "faf3af4b8a51ed8c2998209e728ecd4f296aee3bef6bcb87164ded5eb9b677f2",
+    "record.json": "b8dc2d052a2ef02266a78d3df03ab796fd821a3d392e010112cbf9cd6dd193c2"
+  }
+}

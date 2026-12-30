@@ -1,0 +1,83 @@
+{
+  "texts": {
+    "722f7ce0d487bc0b96daaa7543e235848f0b2d61c3f53f0dd3fb15452aa304ef": [
+      [
+        172,
+        179,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        259,
+        275,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        288,
+        291,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        296,
+        308,
+        "article-8b8795bbfa0aa6f07adc26c0"
+      ],
+      [
+        313,
+        323,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        447,
+        450,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "b52ddbdc5c74d0710bb3af99ecc5fdcab3b2d0bbb12ff77ad843957188d501c8": [
+      [
+        172,
+        178,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "605c24bc94e0643feef16571c8312e7bd3986be56aa3578a5c6978ec33d8ec67": [
+      [
+        3,
+        12,
+        "article-3de9ec2265d01fd8bc2ead4e"
+      ]
+    ],
+    "ec571a94503efd74d9c12332ef226a960abd40dd5ffc1bf01312c77e08bef344": [
+      [
+        464,
+        486,
+        "article-2593ec249983e43ee7f890df"
+      ]
+    ]
+  },
+  "refused": {
+    "722f7ce0d487bc0b96daaa7543e235848f0b2d61c3f53f0dd3fb15452aa304ef": [
+      [
+        44,
+        52,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "b52ddbdc5c74d0710bb3af99ecc5fdcab3b2d0bbb12ff77ad843957188d501c8": [
+      [
+        213,
+        216,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Approches omiques",
+    "proper": false,
+    "forms": [
+      "Approches omiques",
+      "approche omique",
+      "méthodes omiques",
+      "analyses omiques"
+    ]
+  }
+}

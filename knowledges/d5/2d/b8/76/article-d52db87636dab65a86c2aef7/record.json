@@ -1,0 +1,141 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d52db87636dab65a86c2aef7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Les approches omiques sont des méthodes de biologie moléculaire qui étudient à grande échelle des ensembles de molécules dans un système biologique, par exemple une cellule ou un tissu. Elles se distinguent par les molécules qu’elles examinent : la transcriptomique étudie les ARN, la protéomique les protéines et la métabolomique les métabolites, de petites molécules présentes dans ce système. La génomique, qui porte sur l’ADN, relève aussi de cette famille. Ces approches ont en commun l’échelle de l’analyse, mais pas nécessairement les instruments utilisés.",
+  "leadRefs": [
+    "source-fb81f52a0ec3dc40c1759307",
+    "source-fd0520debde726d022e5ed6f",
+    "source-b3691700384a75e21390644e"
+  ],
+  "policy": {
+    "attribution": "Approches omiques",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Mesurer l’expression des gènes",
+      "refs": [
+        "source-fb81f52a0ec3dc40c1759307",
+        "source-fd0520debde726d022e5ed6f",
+        "source-28cf3c384989d352a15afcf1"
+      ],
+      "text": "Le transcriptome est l’ensemble des ARN présents dans les cellules étudiées. Mesurer l’abondance de nombreux ARN en parallèle permet de comparer l’expression des gènes entre échantillons. Les puces à ADN ont servi à établir de tels profils ; le séquençage des ARN fournit lui aussi des données à grande échelle, ainsi que des informations sur leur séquence. Dans un article paru en 2015 dans BMC Genomics, les auteurs d’EXPath ont montré comment leur base permettait de repérer, chez l’arabette, des gènes dont le profil d’expression varie de façon similaire à celui du gène JAZ10 dans des données de traitements hormonaux. Une telle analyse met en évidence des variations conjointes, sans démontrer qu’un gène en commande un autre."
+    },
+    {
+      "heading": "Identifier les protéines et leurs interactions",
+      "refs": [
+        "source-fb81f52a0ec3dc40c1759307",
+        "source-fd0520debde726d022e5ed6f"
+      ],
+      "text": "Le protéome est l’ensemble des protéines d’une cellule, d’un tissu ou d’un organisme. Pour identifier les protéines présentes dans un échantillon, une méthode consiste à analyser par spectrométrie de masse des peptides, c’est-à-dire des fragments de protéines. La protéomique s’intéresse aussi aux interactions entre protéines : certaines s’associent en complexes qui participent au fonctionnement de la cellule. Dans les cartes de ces interactions, les associations prédites par calcul ne se confondent pas avec celles qui sont étayées par des expériences."
+    },
+    {
+      "heading": "Dresser un profil des métabolites",
+      "refs": [
+        "source-fb81f52a0ec3dc40c1759307",
+        "source-b3691700384a75e21390644e",
+        "source-54d59e16fb14fd5f266c5bd2"
+      ],
+      "text": "La métabolomique dresse le profil des petites molécules d’un échantillon, par exemple des sucres et des acides aminés. Ces molécules ont des propriétés physiques et chimiques diverses. En métabolomique végétale, on utilise notamment la chromatographie, qui sépare des composés du mélange, couplée à la spectrométrie de masse, ou encore la résonance magnétique nucléaire. La méthode retenue détermine en partie les molécules que l’on peut détecter. Un profil n’est donc pas un inventaire exhaustif du métabolome, et certains signaux détectés ne peuvent pas être attribués à une molécule précise."
+    },
+    {
+      "heading": "Relier les niveaux d’observation",
+      "refs": [
+        "source-fb81f52a0ec3dc40c1759307",
+        "source-fd0520debde726d022e5ed6f",
+        "source-b3691700384a75e21390644e"
+      ],
+      "text": "Une étude multiomique combine des données portant sur plusieurs niveaux moléculaires, par exemple des mesures d’ARN et de métabolites obtenues à partir d’échantillons du même organisme. Les progrès du séquençage et de la spectrométrie de masse ont augmenté le volume des données disponibles. Leur rapprochement demande de contrôler la qualité de chaque jeu de données et de recourir à des méthodes informatiques et statistiques adaptées. La biologie des systèmes utilise ces données pour construire des modèles du fonctionnement du vivant et soumettre les hypothèses qui en découlent à des expériences. En recherche agronomique, par exemple, le croisement de profils moléculaires aide à étudier les réponses des cultures à des contraintes environnementales."
+    }
+  ],
+  "slug": "article-d52db87636dab65a86c2aef7",
+  "sources": [
+    {
+      "edition": "PMC4850674 · 2026-12-30 · af4d8ef722754d5375b4fc21c023f6276b4241dc5a588587b1603bd92f01b934",
+      "id": "source-fb81f52a0ec3dc40c1759307",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4850674.1/PMC4850674.1.xml",
+      "policy": {
+        "attribution": "Multi-omic data integration and analysis using systems genomics approaches: methods and applications in animal production, health and welfare · PMC4850674 · 2026-12-30 · af4d8ef722754d5375b4fc21c023f6276b4241dc5a588587b1603bd92f01b934",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Multi-omic data integration and analysis using systems genomics approaches: methods and applications in animal production, health and welfare · PMC4850674 · 2026-12-30 · af4d8ef722754d5375b4fc21c023f6276b4241dc5a588587b1603bd92f01b934",
+      "url": ""
+    },
+    {
+      "edition": "PMC6419666 · 2026-12-30 · 2bfa0105b803c1177028c0d035bef22eef5e02f32e4a78fed0ae13312f691f1c",
+      "id": "source-fd0520debde726d022e5ed6f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6419666.1/PMC6419666.1.xml",
+      "policy": {
+        "attribution": "Infrastructures of systems biology that facilitate functional genomic study in rice · PMC6419666 · 2026-12-30 · 2bfa0105b803c1177028c0d035bef22eef5e02f32e4a78fed0ae13312f691f1c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Infrastructures of systems biology that facilitate functional genomic study in rice · PMC6419666 · 2026-12-30 · 2bfa0105b803c1177028c0d035bef22eef5e02f32e4a78fed0ae13312f691f1c",
+      "url": ""
+    },
+    {
+      "edition": "PMC8446515 · 2026-12-30 · fe7dda282956658a656d31c492f08ab2ba991a9b7b59cfd104fd39fe46b91847",
+      "id": "source-b3691700384a75e21390644e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8446515.1/PMC8446515.1.xml",
+      "policy": {
+        "attribution": "Applications of Multi-Omics Technologies for Crop Improvement · PMC8446515 · 2026-12-30 · fe7dda282956658a656d31c492f08ab2ba991a9b7b59cfd104fd39fe46b91847",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Applications of Multi-Omics Technologies for Crop Improvement · PMC8446515 · 2026-12-30 · fe7dda282956658a656d31c492f08ab2ba991a9b7b59cfd104fd39fe46b91847",
+      "url": ""
+    },
+    {
+      "edition": "PMC4331720 · 2026-12-30 · 0223a5e6fb1124c2d60c9d53eed256c7cdba07c23db515bccb27a20d0c9214c9",
+      "id": "source-28cf3c384989d352a15afcf1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4331720.1/PMC4331720.1.xml",
+      "policy": {
+        "attribution": "EXPath: a database of comparative expression analysis inferring metabolic pathways for plants · PMC4331720 · 2026-12-30 · 0223a5e6fb1124c2d60c9d53eed256c7cdba07c23db515bccb27a20d0c9214c9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "EXPath: a database of comparative expression analysis inferring metabolic pathways for plants · PMC4331720 · 2026-12-30 · 0223a5e6fb1124c2d60c9d53eed256c7cdba07c23db515bccb27a20d0c9214c9",
+      "url": ""
+    },
+    {
+      "edition": "PMC3632780 · 2026-12-30 · 1ba407c7d921a903d5a19e6d4c884f05d49cdb9322cd53b64429d7f8260efea5",
+      "id": "source-54d59e16fb14fd5f266c5bd2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3632780.1/PMC3632780.1.xml",
+      "policy": {
+        "attribution": "Metabolomics of cereals under biotic stress: current knowledge and techniques · PMC3632780 · 2026-12-30 · 1ba407c7d921a903d5a19e6d4c884f05d49cdb9322cd53b64429d7f8260efea5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Metabolomics of cereals under biotic stress: current knowledge and techniques · PMC3632780 · 2026-12-30 · 1ba407c7d921a903d5a19e6d4c884f05d49cdb9322cd53b64429d7f8260efea5",
+      "url": ""
+    }
+  ],
+  "title": "Approches omiques",
+  "type": "Article"
+}
