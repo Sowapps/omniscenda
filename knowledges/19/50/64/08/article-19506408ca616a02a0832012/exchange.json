@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En climatologie, cet indicateur mesure la superficie totale des zones où la concentration de glace de mer atteint un seuil donné, généralement 15 %.",
+  "navigation": {
+    "trails": {
+      "source-0ca5b93edbd1958ebf45d9a7": {
+        "via": "europepmc",
+        "passage": "PMC5496918 body 10",
+        "pmc": "PMC5496918",
+        "doi": "10.1038/s41598-017-04573-0",
+        "journal": "Scientific Reports",
+        "year": "2017"
+      },
+      "source-09e3496f63afd5a2a7af3c46": {
+        "via": "europepmc",
+        "passage": "PMC7530978 body 1",
+        "pmc": "PMC7530978",
+        "doi": "10.1038/s41598-020-73211-z",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-81787c7a0f51f213bc0bdd0c": {
+        "via": "europepmc",
+        "passage": "PMC8810850 body 1",
+        "pmc": "PMC8810850",
+        "doi": "10.1038/s41467-022-28259-y",
+        "journal": "Nature Communications",
+        "year": "2022"
+      },
+      "source-043decddcaeaff7a65df6a38": {
+        "passage": "PMC5620085 abstract 1",
+        "pmc": "PMC5620085",
+        "doi": "10.1038/s41467-017-00820-0",
+        "journal": "Nature Communications",
+        "year": "2017"
+      },
+      "source-061b3d3daffb031265869b67": {
+        "via": "europepmc",
+        "passage": "PMC13890362 abstract 1",
+        "pmc": "PMC13890362",
+        "doi": "10.1111/gcb.71249",
+        "journal": "Global Change Biology",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/observations",
+  "alias": "etendue-de-la-banquise",
+  "filename": "article-19506408ca616a02a0832012.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8ddfc328c0223f8729e45070ab3f540cd670bb5bf9365e6c4b3755d6cd52e5d2",
+    "layout.json": "be812034bbbf87b4bd04b10151e7c0e18d58e1e4700e009a6fc6df1c06500a82",
+    "links.json": "5f5a1a473822176f4cd2ac15f4be13f5ffdebee43724cd95d3519a86e6888ed7",
+    "record.json": "59adf174e8f4944ec548eb7d67d0058495a1ee3ac1dfc43cfd66603abe559fc0"
+  }
+}

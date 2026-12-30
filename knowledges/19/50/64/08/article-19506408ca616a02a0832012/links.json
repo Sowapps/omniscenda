@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "d3b4acb7d8553b92e955e9ef985e23d245dfd909ec35744516c949e976fce386": [
+      [
+        24,
+        32,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
+  "refused": {
+    "ac7a61a4876af49a14b5a22b60b80a679db57d5de89bfbae2f3dc98d5213d3c1": [
+      [
+        528,
+        534,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "ed7a85d95b620fc97d6148d340ececb1828a50565510344e0a2be907d389277e": [
+      [
+        156,
+        162,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Étendue de la banquise",
+    "proper": false,
+    "forms": [
+      "Étendue de la banquise",
+      "étendue de la glace de mer",
+      "étendue des glaces de mer"
+    ]
+  }
+}

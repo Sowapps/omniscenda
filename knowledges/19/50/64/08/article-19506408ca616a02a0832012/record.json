@@ -1,0 +1,132 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-19506408ca616a02a0832012",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’étendue de la banquise est un indicateur climatologique qui mesure la superficie totale des zones océaniques où la concentration de glace de mer atteint ou dépasse un seuil donné, généralement fixé à 15 %. La banquise est constituée de glace flottante formée par le gel de l’eau de mer. Exprimée en kilomètres carrés, son étendue est suivie aussi bien dans l’Arctique et les mers voisines qu’autour de l’Antarctique. À l’échelle d’un hémisphère, elle se chiffre en millions de kilomètres carrés et varie au cours de l’année.",
+  "leadRefs": [
+    "source-0ca5b93edbd1958ebf45d9a7",
+    "source-09e3496f63afd5a2a7af3c46",
+    "source-81787c7a0f51f213bc0bdd0c"
+  ],
+  "policy": {
+    "attribution": "Étendue de la banquise",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Calcul et observations",
+      "refs": [
+        "source-0ca5b93edbd1958ebf45d9a7",
+        "source-09e3496f63afd5a2a7af3c46",
+        "source-043decddcaeaff7a65df6a38"
+      ],
+      "text": "La concentration est la fraction de la surface occupée par la glace dans chaque maille, c’est-à-dire dans chaque case d’une grille océanique. Pour obtenir l’étendue, on additionne toute la superficie des mailles retenues par le seuil, y compris la part d’eau libre qu’elles contiennent. Pour mesurer la superficie effectivement couverte de glace, on ne compte que la part glacée de chaque maille. L’étendue ne renseigne donc pas à elle seule sur la quantité de glace : le calcul de son volume exige aussi de connaître son épaisseur.\nLes séries satellitaires permettent de suivre la répartition des glaces depuis 1978. Les mesures satellitaires en micro-ondes passives servent au suivi de la glace de mer. Une étude publiée en 2017 dans Scientific Reports signale que les satellites utilisés pour la série qu’elle analyse ne couvraient pas une zone autour du pôle Nord. La manière de traiter cette lacune et la méthode utilisée pour estimer la concentration font partie des choix à prendre en compte dans la comparaison des séries."
+    },
+    {
+      "heading": "Cycle saisonnier et tendances polaires",
+      "refs": [
+        "source-09e3496f63afd5a2a7af3c46",
+        "source-0ca5b93edbd1958ebf45d9a7",
+        "source-81787c7a0f51f213bc0bdd0c"
+      ],
+      "text": "L’étendue atteint généralement un maximum à la fin de l’hiver et un minimum à la fin de l’été, selon les saisons propres à chaque hémisphère. Pour l’hémisphère Nord, l’étude publiée en 2017 dans Scientific Reports situe les minima annuels de sa série mensuelle autour de 7 millions de km² au début des années 1980, contre environ 3,6 millions de km² en 2012. Le recul y est moins marqué pour les maxima hivernaux que pour les minima estivaux.\nPour l’Antarctique, l’étude publiée en 2022 dans Nature Communications examine l’étendue de septembre, à la fin de l’hiver austral, et non le minimum estival. Elle cite une tendance à la hausse de 0,11 million de km² par décennie dans les données satellitaires de 1979 à 2018, mais cette tendance n’est pas statistiquement significative. La même étude signale des étendues nettement plus faibles durant plusieurs années à partir de 2016. La tendance calculée sur l’ensemble de la période ne décrit donc pas toutes ses fluctuations."
+    },
+    {
+      "heading": "Variations régionales et milieux marins",
+      "refs": [
+        "source-043decddcaeaff7a65df6a38",
+        "source-061b3d3daffb031265869b67"
+      ],
+      "text": "Une valeur à l’échelle d’un hémisphère peut masquer des évolutions régionales qui se compensent en partie. Selon une étude publiée en 2017 dans Nature Communications, des vents d’ouest plus forts au printemps dans le Pacifique Sud aux hautes latitudes amincissent la glace dans l’ouest de la mer de Ross, ce qui favorise une fonte plus précoce et une diminution de la superficie effectivement couverte de glace l’automne suivant. Ce résultat porte sur un secteur de l’océan Austral et ne constitue pas une explication pour l’ensemble de l’Antarctique.\nLa répartition et la durée de la couverture de glace comptent également pour les écosystèmes polaires. Dans une étude publiée en 2026 dans Global Change Biology, les modèles appliqués à la péninsule Antarctique indiquent qu’à partir de 2016, l’aire de répartition estivale d’un assemblage de zooplancton associé à la glace, qui comprend notamment du krill antarctique de petite taille, s’est contractée. L’étude constate aussi une concentration de la pêche au krill dans les eaux côtières du nord de la péninsule en fin d’automne, alors que l’avancée saisonnière de la glace était retardée. Ces résultats éclairent l’intérêt du suivi régional, en complément de l’étendue totale."
+    }
+  ],
+  "slug": "article-19506408ca616a02a0832012",
+  "sources": [
+    {
+      "edition": "PMC5496918 · 2026-12-30 · 61f9fa5bf260175f40edc6590cb915857ab470400e67ec27cb817aca80f5564d",
+      "id": "source-0ca5b93edbd1958ebf45d9a7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5496918.1/PMC5496918.1.xml",
+      "policy": {
+        "attribution": "The Arctic-Subarctic sea ice system is entering a seasonal regime: Implications for future Arctic amplification · PMC5496918 · 2026-12-30 · 61f9fa5bf260175f40edc6590cb915857ab470400e67ec27cb817aca80f5564d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Arctic-Subarctic sea ice system is entering a seasonal regime: Implications for future Arctic amplification · PMC5496918 · 2026-12-30 · 61f9fa5bf260175f40edc6590cb915857ab470400e67ec27cb817aca80f5564d",
+      "url": ""
+    },
+    {
+      "edition": "PMC7530978 · 2026-12-30 · 7c2a9933f7982353cf21c6b05ae810f69cfb5cab11bc8a9241ba8224fcf4c0b3",
+      "id": "source-09e3496f63afd5a2a7af3c46",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7530978.1/PMC7530978.1.xml",
+      "policy": {
+        "attribution": "Exponentially decaying modes and long-term prediction of sea ice concentration using Koopman mode decomposition · PMC7530978 · 2026-12-30 · 7c2a9933f7982353cf21c6b05ae810f69cfb5cab11bc8a9241ba8224fcf4c0b3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Exponentially decaying modes and long-term prediction of sea ice concentration using Koopman mode decomposition · PMC7530978 · 2026-12-30 · 7c2a9933f7982353cf21c6b05ae810f69cfb5cab11bc8a9241ba8224fcf4c0b3",
+      "url": ""
+    },
+    {
+      "edition": "PMC8810850 · 2026-12-30 · 7641ec4efab92a59fb17a0342311b7bf6731b577cd8e6c39be1193e0ec313916",
+      "id": "source-81787c7a0f51f213bc0bdd0c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8810850.1/PMC8810850.1.xml",
+      "policy": {
+        "attribution": "Delayed Antarctic sea-ice decline in high-resolution climate change simulations · PMC8810850 · 2026-12-30 · 7641ec4efab92a59fb17a0342311b7bf6731b577cd8e6c39be1193e0ec313916",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Delayed Antarctic sea-ice decline in high-resolution climate change simulations · PMC8810850 · 2026-12-30 · 7641ec4efab92a59fb17a0342311b7bf6731b577cd8e6c39be1193e0ec313916",
+      "url": ""
+    },
+    {
+      "edition": "PMC5620085 · 2026-12-30 · 8ee8e70e843a1db5be38904e234315f40471d95fa2dd9222de79a1d9bf0b6a11",
+      "id": "source-043decddcaeaff7a65df6a38",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5620085.1/PMC5620085.1.xml",
+      "policy": {
+        "attribution": "Springtime winds drive Ross Sea ice variability and change in the following autumn · PMC5620085 · 2026-12-30 · 8ee8e70e843a1db5be38904e234315f40471d95fa2dd9222de79a1d9bf0b6a11",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Springtime winds drive Ross Sea ice variability and change in the following autumn · PMC5620085 · 2026-12-30 · 8ee8e70e843a1db5be38904e234315f40471d95fa2dd9222de79a1d9bf0b6a11",
+      "url": ""
+    },
+    {
+      "edition": "PMC13890362 · 2026-12-30 · ce1b010ee059f74cb60e0e46fea9db1a9243e00948c1e7dc245eac5ced22bccd",
+      "id": "source-061b3d3daffb031265869b67",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13890362.1/PMC13890362.1.xml",
+      "policy": {
+        "attribution": "Climate and Sea Ice Shifts Drive Antarctic Zooplankton Redistribution as Krill Fishing Relocates · PMC13890362 · 2026-12-30 · ce1b010ee059f74cb60e0e46fea9db1a9243e00948c1e7dc245eac5ced22bccd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Climate and Sea Ice Shifts Drive Antarctic Zooplankton Redistribution as Krill Fishing Relocates · PMC13890362 · 2026-12-30 · ce1b010ee059f74cb60e0e46fea9db1a9243e00948c1e7dc245eac5ced22bccd",
+      "url": ""
+    }
+  ],
+  "title": "Étendue de la banquise",
+  "type": "Article"
+}
