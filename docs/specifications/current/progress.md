@@ -54,3 +54,4 @@ Every item of the project that is delivered, with the version that brought it an
 | D49 | Socle | Agents de code suivis, avec leurs quotas | 1.2.0 | [supervisor.py](../../../scripts/dev/tests/supervisor.py) |
 | T25 | Lire | Pages légères en mémoire, quel que soit le nombre de fiches | 1.6.0 | [long-operations.md](long-operations.md) |
 | T06 | Écrire | Proposer les sujets liés qui manquent | 1.6.0 | [knowledge-inventory.py](../../../app/tests/knowledge-inventory.py) |
+| T29 | Administrer | Vérifier à distance le compte du superviseur et ses droits sur chaque instance | 1.7.0 | [v1-administration.py](../../../app/tests/v1-administration.py) |

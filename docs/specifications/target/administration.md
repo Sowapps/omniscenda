@@ -4,6 +4,8 @@ The [operator decision](../../decisions/README.md#remote-administration) applies
 
 ## Identify the supervisor remotely
 
+The [installed lookup and client](../current/access.md#supervisor-identity-and-limits) now implement the check on configured instances. The following criteria remain to be verified on each actual installation, including production after separate authorization. A FORGE rehearsal never certifies an unprovisioned account.
+
 **Operator outcome.** On a new session or handover, determine whether the expected supervisor account exists on each instance, whether the current credential works and which actions are available. Answer those three questions separately. Make this a read-only operation.
 
 Start with [existing account operations](../../../app/manual/accounts.md) and [supervision](../../../app/manual/campaign.md#supervision). The current identity and grants are available through `GET /v1/me` and `GET /v1/grants`. The directory at `GET /v1/actors` is reserved to the founder. Current supervisor grants cover programmes and title acquisitions. A browser inspection session is read-only. Hosting access and an OS identity have separate authority.

@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from storage_path import instance_path, sqlite_path, storage_path
 from v1_core import Context, Problem, canonical, connect, digest, identifier, require
 from v1_contracts import DecimalText, TransportValidation
-from v1_supervision import READ_ACTIONS, is_supervisor
+from v1_supervision import INSPECTION_READS, is_supervisor
 from v1_submissions import blocked_actions, require_submission
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +24,7 @@ FOUNDER = {"id": "founder", "kind": "human", "controller": "founder", "founder":
            "actions": list(OPERATIONS), "ceiling": 2**31 - 1}
 INSPECTION_PREFIX = "inspection-"
 INSPECTION_SECONDS = 15 * 60
-INSPECTION_OPERATIONS = READ_ACTIONS | {"O01", "O06"}
+INSPECTION_OPERATIONS = INSPECTION_READS | {"O01", "O06"}
 
 
 def fingerprint(key):
@@ -63,6 +63,9 @@ def identity(db, message, now):
 
 
 def handle(ctx, data):
+    if ctx.op.startswith("H"):
+        from v1_administration import handle as administer
+        return administer(ctx, data)
     if ctx.op in {"A30", "A31"}:
         from v1_origins import link_result, show
         return (show if ctx.op == "A30" else link_result)(ctx, data)

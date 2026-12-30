@@ -17,7 +17,13 @@ Start with the exact instance and the action to perform. A FORGE working instanc
 | Timeout, unknown destination or incomplete directory | Report unknown and retain the prior evidence with its timestamp. Do not reuse the credential on a different destination. |
 | Existing account without a usable credential | Follow [account recovery](../../app/manual/accounts.md#credentials-on-a-recovered-instance) when applicable. A suspension and a lost key are different problems. A personal renewal route cannot rotate an agent key. |
 
-An independent remote lookup after loss of access remains [target work](../specifications/target/administration.md#identify-the-supervisor-remotely). A founder-assisted check is useful evidence of existence but leaves supervisor autonomy unverified.
+## Bind the instance
+
+For an authorized installation the owner selects a unique, stable instance ID and the supervisor's verified reference. They create a separate service actor under founder control (O03), grant only H01 to it in the chosen domain (O07), and bind its actor ID as `observer`. The owner installs an owner-only `administration.json` in the private instance directory. It contains four identifiers, `instance`, `domain`, `identityRef` and `observer`. A clone must have a distinct binding. Rotate or revoke lookup access separately from the supervisor and check the binding after a restore.
+
+The supervisor needs its own H01 grant alongside its permitted operational grants. An owner-only JSON client profile outside the checkout contains the same first three identifiers, the trusted HTTPS `origin` without a path and absolute `keyFile` and optional `lookupFile` paths. Each points to a separate private, owner-only credential. HTTP is for numeric loopback trials only. Run `python3 -IB app/bin/admin.py PROFILE identity`. No redirect is followed. Verify identity before and after a client transfer. The observer never executes commands in place of the supervisor.
+
+Only a verified supervisor returns success. On credential failure the observer can distinguish an absent account, a conflicting identity, suspension, expiry or missing key. Without a trusted answer the result is unknown. A grant or account change always follows the normal [account procedure](../../app/manual/accounts.md). This operation cannot issue credentials or change access.
 
 ## Operations and boundaries
 
