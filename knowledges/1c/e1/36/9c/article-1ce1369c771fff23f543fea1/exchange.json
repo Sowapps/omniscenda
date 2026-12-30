@@ -1,0 +1,38 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie euclidienne, ce théorème établit que, dans un triangle rectangle, le carré de l’hypoténuse égale la somme des carrés des deux autres côtés.",
+  "navigation": {
+    "trails": {
+      "source-feb171762c203d9f5c528d21": {
+        "passage": "paragraph 3"
+      },
+      "source-503391cf08a74396c7b7e3f2": {
+        "passage": "paragraph 3"
+      },
+      "source-7c86412d537d2fec1dc470c7": {
+        "passage": "paragraph 1"
+      },
+      "source-7bf5b005d556c865f81f924f": {
+        "passage": "paragraph 2"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "theoreme-de-pythagore",
+  "filename": "article-1ce1369c771fff23f543fea1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1287b8b6ff887939d622984e52ee309cd0464e903203e5b1d2da9ea7a3f91780",
+    "layout.json": "b0336b66475b66e426bf195afa425c34e378ae1d98ba1cfc58db249295a87c4f",
+    "links.json": "ba244c110cac646ec77e7151685eb2fe4f1be9713740dabbcc9d7738e65d0f0c",
+    "record.json": "8907204dbe7455448d170b675cc0597101d0ecf174ae9ca21eff210e1c239a8c"
+  }
+}
