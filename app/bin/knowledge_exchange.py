@@ -558,7 +558,7 @@ class Exchange:
         with open(self.folder / "status.lock", "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             state = read()
-            for name in ("received", "sent", "sending", "lastErrorAt", "problem", "sendProblem"):
+            for name in ("received", "sent", "observed", "sending", "lastErrorAt", "problem", "sendProblem"):
                 if name in fields:
                     fields[name + "AtSource"] = [self.observer, self.source()]
             state.update(fields)
@@ -952,7 +952,7 @@ class Exchange:
             self.status(received=int(time.time()), problem=None, waiting=waiting, **(dict(waitingSince=self.status().get("waitingSince") or self.oldest() or int(time.time())) if waiting else dict(waitingSince=None)))
             if sending:
                 arrived = self.git("rev-list", "--max-count=1", f"{sending}", f"^{tip}").strip() == b""
-                self.status(sending=None, **(dict(sent=int(time.time()), sentCommit=sending, sendProblem=None) if arrived else {}))
+                self.status(sending=None, **(dict(observed=int(time.time()), observedCommit=sending, sendProblem=None) if arrived else {}))
             return changed or before != commit
 
     def outstanding(self):
@@ -1002,7 +1002,7 @@ class Exchange:
                     listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
                     if listed and listed[0].decode() not in (local, remote):
                         continue
-                    # The answer can be lost after the branch accepted the commit. The next reception confirms it.
+                    # The answer can be lost after the branch accepted the commit. A later read only proves presence.
                     raise
                 listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
                 need(listed and listed[0].decode() == local, "the remote branch does not confirm the sending")

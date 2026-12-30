@@ -450,7 +450,7 @@ class ExchangeTests(unittest.TestCase):
             self.stop_service(lambda: self.accept(self.forge, 4, entry(4)))
             accepted = self.remote_tip()
             self.assertEqual(accepted, self.forge.status()["sending"])
-            self.stop_service(lambda: self.assertEqual(accepted, self.forge.status()["sentCommit"]))
+            self.stop_service(lambda: self.assertEqual(accepted, self.forge.status()["observedCommit"]))
         self.assertEqual(len(pushes), 1)
         self.assertEqual(self.remote_tip(), accepted)
         self.assertIsNone(self.forge.status()["sending"])
@@ -1329,15 +1329,22 @@ class ExchangeTests(unittest.TestCase):
                         with self.assertRaisesRegex(exchange.Refused, "original instance and remote"):
                             self.operation(action)
                     self.assertEqual(self.forge.status(), pending)
+            # A different repository at the very same address also contains
+            # this commit. Its presence does not identify who pushed it.
+            self.remote.rename(self.root / "original.git")
+            clone.rename(self.remote)
             self.assertEqual(0, self.operation(self.forge.send))
-            self.assertEqual(self.forge.status()["sentAtSource"], ["first", self.forge.source()])
+            after = self.forge.status()
+            self.assertEqual(after["observedAtSource"], ["first", self.forge.source()])
+            for key in ("sent", "sentCommit", "sentAtSource"):
+                self.assertEqual(pending.get(key), after.get(key))
         self.assertEqual(1, len(pushes))
         self.assertEqual(accepted, self.remote_tip())
         self.assertEqual(accepted, self.forge.tip(exchange.REMOTE))
         self.assertEqual(1, len(self.additions(start)))
         self.operation(self.production.receive)
         self.assert_reading(self.production, self.base | {4: row})
-        self.assertEqual(accepted, self.forge.status().get("sentCommit"))
+        self.assertEqual(accepted, self.forge.status().get("observedCommit"))
 
     def fail_edition_write(self, instance):
         original = Path.write_bytes
