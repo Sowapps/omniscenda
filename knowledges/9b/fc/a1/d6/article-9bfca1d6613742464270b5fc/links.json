@@ -1,9 +1,48 @@
 {
-  "texts": {},
+  "texts": {
+    "2c45830ee33440a3f88504c1eedd756e2df9766488d6b50746eb48af3f263480": [
+      [
+        23,
+        30,
+        "article-e3c110fa22d459185e82652d"
+      ],
+      [
+        61,
+        77,
+        "article-340daeba50d2fdc375abafec"
+      ],
+      [
+        179,
+        187,
+        "article-73059835c2b9a602faed9ea1"
+      ],
+      [
+        213,
+        218,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "94f8bac191dd02f8321d1434fca835003f7ca101e18a5358363cd6484f4eabb1": [
+      [
+        91,
+        97,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "8c2b83694b4a516fb8d629fa9f0e5b4e2a8f9fca0a32733389987ac2a26d5b6c": [
+      [
+        128,
+        134,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Voie lactée",
+    "proper": true,
     "forms": [
+      "Voie lactée",
       "la Galaxie"
     ]
   }
