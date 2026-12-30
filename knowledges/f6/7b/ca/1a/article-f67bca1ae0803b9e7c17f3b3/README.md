@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Télescopes](../../../../../navigation/astronomie/telescopes.md)
 
-Le télescope spatial James-Webb observe des sources lointaines dans l’infrarouge proche et moyen. Ses caméras en produisent des images et ses spectrographes, dont NIRSpec, décomposent leur lumière. Fruit d’une coopération entre les agences spatiales américaine (NASA), européenne (ESA) et canadienne (CSA), il est souvent présenté comme le successeur du télescope spatial Hubble. Ses observations portent aussi bien sur les premières galaxies que sur les planètes qui tournent autour d’autres [étoiles](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md). 〔1, 2〕
+Le télescope spatial James-Webb observe des sources lointaines dans l’infrarouge proche et moyen. Ses caméras en produisent des images et ses spectrographes, dont NIRSpec, décomposent leur lumière. Fruit d’une coopération entre les agences spatiales américaine (NASA), européenne (ESA) et canadienne (CSA), il est souvent présenté comme le successeur du télescope spatial Hubble. Ses observations portent aussi bien sur les premières [galaxies](../../../../../e3/c1/10/fa/article-e3c110fa22d459185e82652d/README.md) que sur les planètes qui tournent autour d’autres [étoiles](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md). 〔1, 2〕
 
 ## Résolution à 2 µm
 

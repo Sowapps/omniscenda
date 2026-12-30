@@ -6,7 +6,7 @@ Le sismomètre mesure le mouvement du sol en comparant celui d’un support soli
 
 ## Directions et périodes
 
-Une station triaxiale enregistre les composantes nord-sud, est-ouest et verticale. Selon le modèle large bande, les périodes enregistrées s’étendent typiquement de 0,01 à 120 secondes, parfois davantage. 〔1, 2, 3〕
+Une station triaxiale enregistre les composantes nord-sud, est-ouest et verticale. Selon le modèle large bande, les périodes enregistrées s’étendent typiquement de 0,01 à 120 [secondes](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md), parfois davantage. 〔1, 2, 3〕
 
 ## Précision de la sensibilité
 

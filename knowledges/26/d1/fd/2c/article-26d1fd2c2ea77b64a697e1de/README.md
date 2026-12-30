@@ -6,7 +6,7 @@ La Convention de Ramsar, ou Convention sur les zones humides, est un traité int
 
 ## Des oiseaux d’eau à la gestion des milieux
 
-Le titre adopté à Ramsar mettait l’accent sur les zones humides d’importance internationale, en particulier comme habitats des oiseaux d’eau. La préparation du traité répondait notamment à la destruction de ces milieux et à ses effets sur les populations d’oiseaux. Les milieux concernés sont divers : ils comprennent aussi bien des marais et des lacs que des mangroves, des estuaires et des eaux marines peu profondes. En 2021, une analyse publiée dans Biodiversity and Conservation faisait état de 171 parties. En étudiant les plans stratégiques successifs, ses auteurs ont relevé une place croissante accordée à la gestion de l’eau et ont interprété cette évolution comme un éloignement du mandat d’origine. 〔1, 2〕
+Le titre adopté à Ramsar mettait l’accent sur les zones humides d’importance internationale, en particulier comme habitats des oiseaux d’eau. La préparation du traité répondait notamment à la destruction de ces milieux et à ses effets sur les populations d’oiseaux. Les milieux concernés sont divers : ils comprennent aussi bien des marais et des lacs que des [mangroves](../../../../../04/e1/9a/d0/article-04e19ad04a4ab9eb0e6dc422/README.md), des [estuaires](../../../../../b0/78/47/ec/article-b07847ec5b5b6ab5d72486e0/README.md) et des eaux marines peu profondes. En 2021, une analyse publiée dans Biodiversity and Conservation faisait état de 171 parties. En étudiant les plans stratégiques successifs, ses auteurs ont relevé une place croissante accordée à la gestion de l’eau et ont interprété cette évolution comme un éloignement du mandat d’origine. 〔1, 2〕
 
 ## La liste des sites Ramsar
 

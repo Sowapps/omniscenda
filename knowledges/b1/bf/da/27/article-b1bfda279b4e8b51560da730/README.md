@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Mouvement](../../../../../navigation/physique/mouvement.md)
 
-La vitesse est une grandeur physique qui indique à quel rythme un mobile, c'est-à-dire un objet en mouvement, change de position. Dans sa forme la plus simple, la vitesse moyenne, elle est le rapport entre la distance parcourue et la durée du déplacement. Elle relève de la cinématique, la description du mouvement. Son unité dans le Système international est le mètre par seconde (m/s). Le kilomètre par heure (km/h) et le mille par heure sont aussi d'usage courant. Les physiciens distinguent la vitesse moyenne sur un trajet de la vitesse instantanée, à un moment précis. Ils distinguent aussi la simple valeur de la vitesse du vecteur vitesse, qui précise en plus la direction du mouvement. 〔1, 2〕
+La vitesse est une grandeur physique qui indique à quel rythme un mobile, c'est-à-dire un objet en mouvement, change de position. Dans sa forme la plus simple, la vitesse moyenne, elle est le rapport entre la distance parcourue et la durée du déplacement. Elle relève de la cinématique, la description du mouvement. Son unité dans le Système international est le mètre par [seconde](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md) (m/s). Le kilomètre par heure (km/h) et le mille par heure sont aussi d'usage courant. Les physiciens distinguent la vitesse moyenne sur un trajet de la vitesse instantanée, à un moment précis. Ils distinguent aussi la simple valeur de la vitesse du vecteur vitesse, qui précise en plus la direction du mouvement. 〔1, 2〕
 
 ## Calculer une vitesse moyenne
 

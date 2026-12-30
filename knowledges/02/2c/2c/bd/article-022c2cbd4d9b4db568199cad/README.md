@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Télescopes](../../../../../navigation/astronomie/telescopes.md)
 
-Le télescope spatial Hubble recueille la lumière pour produire des images et des spectres. En lumière visible, il distingue un diamètre angulaire de 0,05 seconde d’arc, en tenant compte des variations de mise au point. Fruit d’un partenariat entre l’agence spatiale américaine (NASA) et l’Agence spatiale européenne (ESA), il a été placé en orbite basse autour de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), où des astronautes pouvaient venir l’entretenir. Il circule aujourd’hui à environ 480 km d’altitude et sert à étudier aussi bien les planètes que les galaxies lointaines. 〔1, 2, 3, 4〕
+Le télescope spatial Hubble recueille la lumière pour produire des images et des spectres. En lumière visible, il distingue un diamètre angulaire de 0,05 seconde d’arc, en tenant compte des variations de mise au point. Fruit d’un partenariat entre l’agence spatiale américaine (NASA) et l’Agence spatiale européenne (ESA), il a été placé en orbite basse autour de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), où des astronautes pouvaient venir l’entretenir. Il circule aujourd’hui à environ 480 km d’altitude et sert à étudier aussi bien les planètes que les [galaxies](../../../../../e3/c1/10/fa/article-e3c110fa22d459185e82652d/README.md) lointaines. 〔1, 2, 3, 4〕
 
 ## Trajet de la lumière
 

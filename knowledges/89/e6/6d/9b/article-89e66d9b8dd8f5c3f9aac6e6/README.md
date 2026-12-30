@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Mouvement](../../../../../navigation/physique/mouvement.md)
 
-En cinématique, l’accélération est la grandeur vectorielle qui mesure la variation du vecteur [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) au cours du temps. Elle indique à quel rythme et dans quel sens ce vecteur change. Une accélération peut donc être non nulle même si la valeur de la vitesse reste constante. Dans le Système international d’unités, elle s’exprime en [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md) par seconde carrée (m/s²). 〔1, 2〕
+En cinématique, l’accélération est la grandeur vectorielle qui mesure la variation du vecteur [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) au cours du temps. Elle indique à quel rythme et dans quel sens ce vecteur change. Une accélération peut donc être non nulle même si la valeur de la vitesse reste constante. Dans le Système international d’unités, elle s’exprime en [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md) par [seconde](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md) carrée (m/s²). 〔1, 2〕
 
 ## Accélération moyenne et instantanée
 

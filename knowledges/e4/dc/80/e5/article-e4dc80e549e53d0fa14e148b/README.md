@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Instruments](../../../../../navigation/techniques/instruments.md)
 
-Une horloge atomique fournit une mesure du temps en comptant des oscillations dont la fréquence est réglée sur une transition atomique. Le temps universel coordonné, qui sert à régler les horloges du monde entier, repose sur la seconde ainsi réalisée avec le césium, et la navigation par satellite dépend d’horloges atomiques embarquées. Des horloges dites optiques, réglées au moyen d’un laser et non de micro-ondes, atteignent des incertitudes plus faibles et pourraient conduire à redéfinir cette unité. 〔1, 2, 3, 4, 5, 6〕
+Une horloge atomique fournit une mesure du temps en comptant des oscillations dont la fréquence est réglée sur une transition atomique. Le temps universel coordonné, qui sert à régler les horloges du monde entier, repose sur la [seconde](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md) ainsi réalisée avec le césium, et la navigation par satellite dépend d’horloges atomiques embarquées. Des horloges dites optiques, réglées au moyen d’un laser et non de micro-ondes, atteignent des incertitudes plus faibles et pourraient conduire à redéfinir cette unité. 〔1, 2, 3, 4, 5, 6〕
 
 ## Exactitude estimée de NIST-F2
 

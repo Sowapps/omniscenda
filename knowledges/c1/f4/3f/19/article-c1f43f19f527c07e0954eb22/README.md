@@ -6,7 +6,7 @@ La seconde, de symbole s, est l’unité de base de temps du Système internatio
 
 ## Des repères astronomiques à l’atome
 
-La seconde a d’abord été rapportée au jour solaire moyen, dont elle représentait 1/86 400. La rotation de la Terre n’étant pas assez régulière pour servir de référence aux mesures de haute précision, la Conférence générale des poids et mesures a ensuite retenu la seconde des éphémérides : elle la définissait comme une fraction d’une année tropique de référence, calculée à partir du mouvement apparent du Soleil. En 1967, la Conférence a remplacé cette définition astronomique par une définition fondée sur le césium, en choisissant la fréquence de façon à conserver la durée de la seconde des éphémérides. La formulation adoptée en 2018 et entrée en vigueur en 2019 conserve la référence au césium, mais exprime la définition en fixant la valeur de sa fréquence de transition. 〔2, 3, 4, 1〕
+La seconde a d’abord été rapportée au jour solaire moyen, dont elle représentait 1/86 400. La rotation de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) n’étant pas assez régulière pour servir de référence aux mesures de haute précision, la Conférence générale des poids et mesures a ensuite retenu la seconde des éphémérides : elle la définissait comme une [fraction](../../../../../03/c8/c7/2b/article-03c8c72b42d682b45e7e8a4b/README.md) d’une année tropique de référence, calculée à partir du mouvement apparent du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). En 1967, la Conférence a remplacé cette définition astronomique par une définition fondée sur le césium, en choisissant la fréquence de façon à conserver la durée de la seconde des éphémérides. La formulation adoptée en 2018 et entrée en vigueur en 2019 conserve la référence au césium, mais exprime la définition en fixant la valeur de sa fréquence de transition. 〔2, 3, 4, 1〕
 
 ## Réalisation par les horloges atomiques
 
@@ -14,7 +14,7 @@ Les niveaux hyperfins sont ici deux niveaux d’énergie de l’atome dans son �
 
 ## Échelles de temps et diffusion
 
-La seconde est une unité de durée ; le Temps atomique international (TAI) est une échelle de temps établie à partir d’un ensemble d’horloges atomiques réparties dans le monde. Les étalons de la Physikalisch-Technische Bundesanstalt contribuent à cette échelle. Ils servent aussi de base à l’heure légale allemande, que l’institut diffuse notamment par radio et par Internet. 〔1, 2, 5〕
+La seconde est une unité de durée ; le Temps atomique international (TAI) est une échelle de temps établie à partir d’un ensemble d’[horloges atomiques](../../../../../e4/dc/80/e5/article-e4dc80e549e53d0fa14e148b/README.md) réparties dans le monde. Les étalons de la Physikalisch-Technische Bundesanstalt contribuent à cette échelle. Ils servent aussi de base à l’heure légale allemande, que l’institut diffuse notamment par radio et par [Internet](../../../../../5d/e5/70/dd/article-5de570dd7ee9a22e97a244f3/README.md). 〔1, 2, 5〕
 
 ## Horloges optiques
 

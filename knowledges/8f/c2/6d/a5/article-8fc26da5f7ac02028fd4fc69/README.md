@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-Mercure est la plus petite planète du Système solaire et celle dont l’orbite est la plus proche du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Elle boucle cette orbite en environ 88 jours terrestres. Cette planète rocheuse connaît de forts écarts de température à sa surface. C’est aussi la planète la plus rapide : elle se déplace à près de 47 kilomètres par seconde et porte le nom du plus véloce des dieux romains. Elle n’a pas de lune. Depuis le 21 novembre 2026, la mission BepiColombo est en orbite autour d’elle. 〔1, 2, 3, 4, 10, 11, 12〕
+Mercure est la plus petite planète du Système solaire et celle dont l’orbite est la plus proche du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Elle boucle cette orbite en environ 88 jours terrestres. Cette planète rocheuse connaît de forts écarts de température à sa surface. C’est aussi la planète la plus rapide : elle se déplace à près de 47 kilomètres par [seconde](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md) et porte le nom du plus véloce des dieux romains. Elle n’a pas de lune. Depuis le 21 novembre 2026, la mission BepiColombo est en orbite autour d’elle. 〔1, 2, 3, 4, 10, 11, 12〕
 
 ## Taille et forme
 

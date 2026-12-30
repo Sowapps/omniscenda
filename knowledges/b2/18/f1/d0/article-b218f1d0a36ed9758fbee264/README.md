@@ -6,7 +6,7 @@ La RFC 9111 définit comment un cache [HTTP](../../../../../4f/6d/c0/e0/article-
 
 ## Durée de fraîcheur
 
-Cette édition, publiée comme STD 98, remplace la RFC 7234 et s’appuie sur la sémantique HTTP de la [RFC 9110](../../../../../4e/db/88/73/article-4edb8873ee9bffdd431e287d/README.md). Dans une réponse, la directive max-age exprime une durée de fraîcheur en secondes. Une réponse conservée dont l’âge calculé est de 30 secondes est encore fraîche si sa durée de fraîcheur est de 60 secondes. 〔1, 2〕
+Cette édition, publiée comme STD 98, remplace la RFC 7234 et s’appuie sur la sémantique HTTP de la [RFC 9110](../../../../../4e/db/88/73/article-4edb8873ee9bffdd431e287d/README.md). Dans une réponse, la directive max-age exprime une durée de fraîcheur en [secondes](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md). Une réponse conservée dont l’âge calculé est de 30 secondes est encore fraîche si sa durée de fraîcheur est de 60 secondes. 〔1, 2〕
 
 ## Validation d’une réponse conservée
 

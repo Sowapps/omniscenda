@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Unités](../../../../../navigation/physique/unites.md)
 
-Le mètre, de symbole m, est l'unité de longueur du Système international d'unités (SI), le système de mesure issu du système métrique décimal. C'est l'une de ses unités de base : d'autres unités, comme le mètre carré ou le mètre par seconde, en dérivent. Un mètre est la longueur du trajet que la lumière parcourt dans le vide en 1/299 792 458 de seconde. Son nom vient du grec « metron », qui signifie mesure. Conçu pendant la Révolution française à partir des dimensions de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), il a ensuite été matérialisé par des barres de métal, puis rattaché à une radiation lumineuse, avant de reposer, depuis 1983, sur la vitesse de la lumière. 〔1, 2, 3, 4〕
+Le mètre, de symbole m, est l'unité de longueur du Système international d'unités (SI), le système de mesure issu du système métrique décimal. C'est l'une de ses unités de base : d'autres unités, comme le mètre carré ou le mètre par [seconde](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md), en dérivent. Un mètre est la longueur du trajet que la lumière parcourt dans le vide en 1/299 792 458 de seconde. Son nom vient du grec « metron », qui signifie mesure. Conçu pendant la Révolution française à partir des dimensions de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), il a ensuite été matérialisé par des barres de métal, puis rattaché à une radiation lumineuse, avant de reposer, depuis 1983, sur la vitesse de la lumière. 〔1, 2, 3, 4〕
 
 ## Une longueur tirée d'une constante
 

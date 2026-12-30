@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plats](../../../../../navigation/alimentation/plats.md)
 
-La pizza napolitaine est un plat italien originaire de Naples : un disque de pâte levée, mince au centre et entouré d'un bord gonflé, garni puis saisi environ 90 secondes dans un four à bois très chaud. Bien réussie, elle reste souple, élastique et tendre, avec une croûte marquée seulement de quelques points noircis. Son nom figure depuis un règlement de 2010 au registre européen des spécialités traditionnelles garanties. L'Unesco a par ailleurs inscrit l'art du « pizzaiuolo », l'artisan qui la prépare, au patrimoine culturel immatériel. 〔1, 2, 3, 4, 5〕
+La pizza napolitaine est un plat italien originaire de Naples : un disque de pâte levée, mince au centre et entouré d'un bord gonflé, garni puis saisi environ 90 [secondes](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md) dans un four à bois très chaud. Bien réussie, elle reste souple, élastique et tendre, avec une croûte marquée seulement de quelques points noircis. Son nom figure depuis un règlement de 2010 au registre européen des spécialités traditionnelles garanties. L'Unesco a par ailleurs inscrit l'art du « pizzaiuolo », l'artisan qui la prépare, au patrimoine culturel immatériel. 〔1, 2, 3, 4, 5〕
 
 ## Pâte, façonnage et garniture
 
