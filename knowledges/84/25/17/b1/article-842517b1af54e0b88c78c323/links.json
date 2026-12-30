@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "40a21cd7af8091a71696e5dc848a27d54e3a460db3c59c87c4eb9869b340b121": [
+      [
+        770,
+        777,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Variation technique des mesures biologiques",
     "proper": false,
