@@ -18,9 +18,24 @@
         87,
         "article-47e1144063190460f00d1070"
       ]
+    ],
+    "568cc4e108ae44e5d75d52e05a52241ec977e63b2f69cafb15ba1db080aeab13": [
+      [
+        548,
+        553,
+        "article-f866d5be004f240ce9f94176"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "506aabccd3c81e78cbe5c751421709c1b07a1304c54ee25261f6a2712053ccec": [
+      [
+        399,
+        412,
+        "article-28ab23853f79a692ffdb7907"
+      ]
+    ]
+  },
   "names": {
     "title": "Radiographie",
     "proper": false,
