@@ -1,9 +1,27 @@
 {
-  "texts": {},
+  "texts": {
+    "7b62c61d331c1fbb887bd8944d8ff1fbfba743ffd0c2653f361c69d40b79c404": [
+      [
+        204,
+        207,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "5fe90f938b37a94fd83b1e4e5199e3f98c2d8cbc2c494b1cf4da5d7d970f8bca": [
+      [
+        239,
+        245,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Variation technique des mesures biologiques",
+    "proper": false,
     "forms": [
+      "Variation technique des mesures biologiques",
+      "variabilité technique des mesures biologiques",
       "variabilité technique"
     ]
   }
