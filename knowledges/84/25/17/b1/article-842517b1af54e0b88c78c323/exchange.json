@@ -1,0 +1,49 @@
+{
+  "clinical": false,
+  "meaning": "En biologie expérimentale, c’est la variabilité des résultats imputable au prélèvement, à la préparation des échantillons ou à la mesure, plutôt qu’aux différences biologiques.",
+  "navigation": {
+    "trails": {
+      "source-6d28ac5f126eebaa54325924": {
+        "via": "europepmc",
+        "passage": "PMC3428589 body 14",
+        "pmc": "PMC3428589",
+        "doi": "10.3389/fpls.2012.00202",
+        "journal": "Frontiers in Plant Science",
+        "year": "2012"
+      },
+      "source-569bb312191d884b0b467a0b": {
+        "via": "europepmc",
+        "passage": "PMC7101437 abstract 1",
+        "pmc": "PMC7101437",
+        "doi": "10.1038/s41598-020-62637-0",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-0a79d0992989212c08531c43": {
+        "passage": "PMC6794815 body 5",
+        "pmc": "PMC6794815",
+        "doi": "10.1186/s12864-019-6122-2",
+        "journal": "BMC Genomics",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "variation-technique-des-mesures-biologiques",
+  "filename": "article-842517b1af54e0b88c78c323.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ef2253df07019b000976b7580bd4be2e5080f8ad208dae40768c0d8a77fbc416",
+    "layout.json": "acfd07ac86cc2e872596bc1c9c2192f7068628dab512a4aae1facadb04728ea6",
+    "links.json": "086478198790ad6b133c19c0dcf59112e5eb08d45ef22575bff39ad6bb05e5c8",
+    "record.json": "8a5870591d5fb7e3ad92a751a7ad316ba7328996bddaeaea243436b9307073a9"
+  }
+}
