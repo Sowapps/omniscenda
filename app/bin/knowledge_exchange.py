@@ -544,7 +544,12 @@ class Exchange:
         path = self.folder / "current"
         name = path.read_text().strip() if path.is_file() and not path.is_symlink() else ""
         edition = self.folder / "editions" / name
-        return edition if EDITION.fullmatch(name) and edition.is_dir() and not edition.is_symlink() else self.release
+        valid = (EDITION.fullmatch(name) and edition.is_dir() and not edition.is_symlink()
+                 and not edition.parent.is_symlink() and (edition / "knowledges.sha256").is_file())
+        state = self.status()
+        if state.get("historical") or state.get("switching"):
+            need(valid and (state.get("switching") or name == state.get("edition")), "selected edition unavailable")
+        return edition if valid else self.release
 
     # Git, as a store of files only
 

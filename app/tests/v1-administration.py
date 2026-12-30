@@ -502,6 +502,26 @@ echo json_encode($proof);
         done = self.host.operate(ticket, initial["knowledge"])
         self.assertEqual(done["status"], "completed")
         self.assertNotIn(test["identity"](1), self.client.inventory())
+        # A missing edition must never bring back the withdrawn bundled copy.
+        ex = fixture.production
+        pinned = ex.current()
+        missing = pinned.with_name("unavailable")
+        loader = str(handoff["APP"] / "vendor/autoload.php")
+        reader = r"""require $argv[1];
+            try {echo App\PrivateV1\InstalledCatalogue::resolve($argv[2]);}
+            catch (RuntimeException $error) {echo 'unavailable';}"""
+        def read():
+            return subprocess.check_output(["php", "-r", reader, loader, str(ex.folder)], text=True, timeout=5)
+        self.assertEqual(read(), str(pinned))
+        pinned.rename(missing)
+        try:
+            self.assertEqual(read(), "unavailable")
+            with self.assertRaises(Refusal) as failure:
+                self.client.inventory()
+            self.assertEqual(failure.exception.status, 503)
+        finally:
+            missing.rename(pinned)
+        self.assertNotIn(test["identity"](1), self.client.inventory())
 
 
     def test_knowledge_refs_and_expiry(self):

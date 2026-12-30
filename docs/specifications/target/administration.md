@@ -47,6 +47,8 @@ The [isolated adapter](../current/exchange.md#independent-version-selection) exe
 
 ## Evidence before claiming autonomy
 
+Verify the [missing-edition refusal](../current/exchange.md#independent-version-selection) on the hosted volume. A release must never replace a missing pin or bring back a withdrawn record.
+
 Verify the [pinned startup checks](../current/exchange.md#independent-version-selection) with every production image change. A different bundled catalogue must leave the selected edition and inventory unchanged until explicit resumption.
 
 For production, retain the [interrupted deployment controls](../current/exchange.md#independent-version-selection) during a cut between the reader pointer and its metadata.

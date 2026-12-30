@@ -58,17 +58,27 @@ final class InstalledCatalogue
         return dirname(__DIR__, 2) . '/catalogue';
     }
 
-    /** Anything unusual leaves the reader on the knowledges of the release. */
+    /** A missing pinned edition must never reveal the release's withdrawn records. */
     public static function resolve(?string $folder): string
     {
-        $pointer = $folder . '/current';
-        if ($folder === null || is_link($pointer) || !is_file($pointer)) {
+        if ($folder === null) {
             return self::release();
         }
-        $name = trim((string)@file_get_contents($pointer, false, null, 0, 64));
+        $pointer = $folder . '/current';
+        $status = $folder . '/status.json';
+        $state = is_file($status) && !is_link($status)
+            ? json_decode((string)@file_get_contents($status), true) : [];
+        $name = !is_link($pointer) && is_file($pointer)
+            ? trim((string)@file_get_contents($pointer, false, null, 0, 64)) : '';
         $edition = $folder . '/editions/' . $name;
-        return preg_match('/\A[0-9a-f]{24}\z/', $name) === 1 && is_dir($edition) && !is_link($edition) && is_file($edition . '/knowledges.sha256')
-            ? $edition : self::release();
+        $valid = preg_match('/\A[0-9a-f]{24}\z/', $name) === 1 && is_dir($edition)
+            && !is_link($edition) && !is_link(dirname($edition)) && is_file($edition . '/knowledges.sha256');
+        if (!is_array($state) || is_link($status) || (!empty($state['switching']) && !$valid)
+            || (!empty($state['historical']) && empty($state['switching'])
+                && (!$valid || $name !== ($state['edition'] ?? null)))) {
+            throw new \RuntimeException('Selected edition unavailable.');
+        }
+        return $valid ? $edition : self::release();
     }
 
     /** Only the offline check of a new edition chooses its folder. */

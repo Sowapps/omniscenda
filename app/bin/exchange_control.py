@@ -27,10 +27,13 @@ def view(ctx, row):
 
 
 def catalogue(exchange, data):
-    from knowledge_exchange import Catalogue
+    from knowledge_exchange import Catalogue, Refused
     from v1_core import digest
     limit, cursor = pagination(data)
-    path = exchange.current()
+    try:
+        path = exchange.current()
+    except (Refused, OSError, ValueError):
+        raise Problem(503, "Selected edition unavailable.") from None
     rows = sorted(Catalogue(path, exchange.origin).lights(), key=lambda row: row["id"])
     edition = digest(rows)
     require(not cursor or "edition" in data, "Supply the edition on subsequent pages.")
