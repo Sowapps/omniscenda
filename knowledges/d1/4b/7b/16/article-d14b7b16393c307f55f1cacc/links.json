@@ -1,9 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "7e4a9387b9f2bee742dcdcc5abf5b4510a641c7979a8e403bdec06c377eea868": [
+      [
+        269,
+        279,
+        "article-708afd9e8a39ed945385872c"
+      ]
+    ],
+    "42a30bdf429a5a14ef047c71a24881968a805202b83bf7e55bbf0d274a5a2659": [
+      [
+        438,
+        459,
+        "article-3eb9c87cff8134fa43c43cb6"
+      ]
+    ],
+    "4e1523a8769be12b91a6b853d6b22f2e71e288dcdef7fce1648bac8b348bf3c7": [
+      [
+        3,
+        9,
+        "article-e279d90ac6b9d8349c6e08d6"
+      ]
+    ]
+  },
+  "refused": {
+    "42a30bdf429a5a14ef047c71a24881968a805202b83bf7e55bbf0d274a5a2659": [
+      [
+        418,
+        425,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        593,
+        602,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "4e1523a8769be12b91a6b853d6b22f2e71e288dcdef7fce1648bac8b348bf3c7": [
+      [
+        796,
+        803,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Léonard de Vinci",
+    "proper": true,
     "forms": [
+      "Léonard de Vinci",
       "Leonardo da Vinci",
       "Leonardo di ser Piero da Vinci"
     ]
