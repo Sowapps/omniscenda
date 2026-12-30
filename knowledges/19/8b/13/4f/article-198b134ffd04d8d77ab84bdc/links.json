@@ -1,9 +1,86 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ab7b543b23aef3f6ff94b54e3490f26869161ef9d677d8f4c5c2ec8aae73f741": [
+      [
+        157,
+        165,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        431,
+        447,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        508,
+        511,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        560,
+        576,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ],
+    "2ee05ad374380b99dfc56722320150021c1c15f8cd6b890258128aa66ae12e71": [
+      [
+        68,
+        71,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        197,
+        203,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        406,
+        418,
+        "article-8b8795bbfa0aa6f07adc26c0"
+      ],
+      [
+        437,
+        447,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "4937a1b825814497fe0f6ab8c1f265aeda00b20de5ee3353e511ea01ee393449": [
+      [
+        591,
+        606,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ]
+  },
+  "refused": {
+    "ab7b543b23aef3f6ff94b54e3490f26869161ef9d677d8f4c5c2ec8aae73f741": [
+      [
+        593,
+        604,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "c2c61de716e002de726dedfc300b52f96704d1eb2b1b0f9541bf716ae1a4ef87": [
+      [
+        102,
+        105,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "88f6f4c12ebaa573037d6259c50491c9d8bfbadb9e313c86eb2f4fb6c090bdc7": [
+      [
+        951,
+        957,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Approches omiques en cellule unique",
+    "proper": false,
     "forms": [
+      "Approches omiques en cellule unique",
+      "approche omique en cellule unique",
       "omique unicellulaire",
       "omique à l’échelle de la cellule unique"
     ]
