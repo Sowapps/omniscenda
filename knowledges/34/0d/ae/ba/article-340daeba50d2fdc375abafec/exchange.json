@@ -1,0 +1,47 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, le Système solaire est l’ensemble formé par le Soleil et les corps qui gravitent autour de lui, dont la Terre.",
+  "navigation": {
+    "trails": {
+      "source-a86f4b57e29251e7d8fc412c": {
+        "passage": "paragraph 2"
+      },
+      "source-8f6e73efaa23380c6c1464f3": {
+        "passage": "paragraph 8"
+      },
+      "source-f879dec680e371c696c3f272": {
+        "via": "europepmc",
+        "passage": "PMC9156517 body 1",
+        "pmc": "PMC9156517",
+        "doi": "10.1007/s11214-022-00899-y",
+        "journal": "Space Science Reviews",
+        "year": "2022"
+      },
+      "source-698d100e94119d221dbbeee6": {
+        "via": "europepmc",
+        "passage": "PMC11757144 abstract 1",
+        "pmc": "PMC11757144",
+        "doi": "10.1038/s41550-024-02389-3",
+        "journal": "Nature Astronomy",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/systeme-solaire",
+  "alias": "systeme-solaire",
+  "filename": "article-340daeba50d2fdc375abafec.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "289c417666f932048a729ad655f9c7e80f6004408c5c8d53f8d045a988ce35f3",
+    "layout.json": "a6ca010cfab1d4efabcb51908c73ef3e39fefee5d67a222b2bd91756636c5239",
+    "record.json": "56f82ceba52ebd6182efc1215649e16d52eda3ef90f6c55174e072e3ea5b8cc6"
+  }
+}
