@@ -14,5 +14,6 @@
 - [Rectangle](../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md)
 - [Sphère](../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md)
 - [Théorème de Pythagore](../../1c/e1/36/9c/article-1ce1369c771fff23f543fea1/README.md)
+- [Théorème de Thalès](../../85/45/e4/48/article-8545e44837259df2fb1a4010/README.md)
 - [Triangle](../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md)
 - [Tétraèdre](../../01/0a/10/0c/article-010a100c0c8c9272d1e8419b/README.md)
