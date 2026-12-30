@@ -1,0 +1,34 @@
+# Vitrail
+
+[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Patrimoine](../../../../../navigation/architecture/patrimoine.md)
+
+Le vitrail est un panneau décoratif en verre qui laisse passer la lumière. Dans un bâtiment, il peut prendre place dans une baie, c’est-à-dire une ouverture ménagée dans le mur. Souvent formé de pièces de verre assemblées, il tire son décor de la couleur du verre, de peintures appliquées à sa surface, ou des deux. Une grande baie peut réunir de nombreux panneaux en un seul ensemble, comme dans la Grande Rose de la cathédrale de Reims, en France. 〔1, 2, 3〕
+
+## Assemblage et décor
+
+Dans un vitrail assemblé au plomb, des baguettes de métal profilées maintiennent les bords des pièces de verre. Le choix de celles-ci répartit les couleurs dans la composition. Le verre peut être teinté dans la masse lors de sa fabrication, ou plaqué, c’est-à-dire formé ici d’un verre incolore revêtu d’une ou de plusieurs fines couches de verre coloré. La teinte peut aussi provenir d’impuretés naturellement présentes dans les matières premières. La peinture permet de travailler à l’intérieur même d’une pièce, sans ajouter de joint entre deux zones du dessin. La grisaille sert notamment à tracer les contours et à rendre les ombres et les textures. Les émaux sont des couches de verre coloré qui fondent à une température inférieure à celle du verre qui les porte. Le jaune d’argent repose sur un autre procédé : on applique un composé de l’argent, puis on chauffe la pièce, ce qui fait pénétrer l’argent dans le verre et lui donne une teinte jaune. Verre coloré et décor peint ne sont donc pas deux catégories exclusives. 〔1, 2, 3〕
+
+## La lumière dans l’édifice
+
+Le verre coloré absorbe certaines parties de la lumière incidente plus que d’autres. Vue de l’intérieur, la couleur du panneau est celle de la lumière qui traverse le verre. La lumière transmise peut aussi teinter l’éclairage intérieur. L’absorption dépend notamment de l’épaisseur du verre et de la concentration des substances colorantes. À Reims, les auteurs d’une étude publiée en 2019 dans Scientific Reports ont analysé 101 pièces de verre issues de 20 panneaux de la Grande Rose. Ils ont montré que des pièces médiévales et modernes pouvaient appartenir au même groupe de couleurs malgré des combinaisons différentes de substances colorantes, notamment parmi les verres bleus et verts. La Grande Rose ferme la plus grande baie de la cathédrale, sur sa façade ouest. Cette verrière circulaire de 12 m de diamètre réunit 492 panneaux. Les auteurs décrivent un fond où le rouge et le bleu alternent du centre vers l’extérieur et autour du centre. Le fond des trèfles qui forment l’anneau extérieur est toutefois vert. Le décor se lit ainsi à l’échelle de la baie autant qu’à celle de chaque panneau. 〔3〕
+
+## Du gothique aux reprises modernes
+
+À partir du XIIe siècle, le vitrail prend une place croissante dans les grandes cathédrales d’Europe occidentale avec l’agrandissement de leurs baies. Il accompagne l’éclairage de l’église tout en offrant un support à des images. À Reims, la Grande Rose remonte aux environs de 1280, mais la place du vitrail dans la cathédrale a changé : au XVIIIe siècle, la plupart des vitraux du niveau inférieur ont été retirés pour faire entrer davantage de lumière. Le XIXe siècle voit se multiplier les restaurations de monuments médiévaux, au cours desquelles des verres anciens sont remplacés. Le réemploi de motifs anciens rend également la date d’un panneau difficile à établir par le style seul. En 2016, une étude publiée dans Scientific Reports a combiné l’examen des matériaux et l’analyse de la lumière absorbée par le verre pour réexaminer deux panneaux conservés à Koksijde, en Belgique. Les auteurs ont écarté l’attribution au XIVe siècle et jugé beaucoup plus probable une fabrication dans la seconde moitié du XIXe siècle. La peinture sur verre ne se limite pas à ces reprises du gothique : les vitraux du modernisme catalan du début du XXe siècle étudiés dans Materials en 2025 fournissent un autre exemple de l’emploi d’émaux. 〔3, 1, 4〕
+
+## Altérations et conservation
+
+Les mouvements du cadre peuvent casser le verre. La pluie ou la condensation peuvent aussi dégrader le décor : l’humidité pénètre par de fines fissures et la peinture peut s’effriter ou se détacher. Le verre et ses couches peintes ne s’altèrent pas nécessairement de la même façon. En 2025, les auteurs d’une étude publiée dans ChemPlusChem ont observé, sur les échantillons provenant de l’église Saint-Pierre de Little Barrington, en Angleterre, que le dépôt brun recouvrait l’émail vert et non le verre incolore qui lui servait de support. Les réparations anciennes font elles aussi partie du problème de conservation. Une étude publiée en 2023 dans Polymers a identifié, sur les vitraux de la cathédrale de Naumburg, en Allemagne, des résines acryliques qui avaient notamment servi à recoller des fragments ou à les fixer sur un verre de soutien. Sur des panneaux du chœur occidental, un essai de restauration a montré que le retrait des anciens matériaux de restauration présentait des risques. Comme ces matériaux sont sensibles aux ultraviolets, un vitrage de protection filtrant les UV et ventilé vers l’intérieur a été retenu. 〔2, 5〕
+
+## Sources
+
+1. Authenticity screening of stained glass windows using optical spectroscopy · PMC5121600 · 2026-12-30 · 9f22d14d0efd2dcab91962c256c21b00a4d3215b43ec7493c9a6fd869ee556e1 — https://pmc-oa-opendata.s3.amazonaws.com/PMC5121600.1/PMC5121600.1.xml
+2. From Green to Brown: Characterization of the Fast Alteration of Modern Greenish Enamels in Glass Windows · PMC12435163 · 2026-12-30 · 049cf6f4d9500eb684f888b9d669be8d7ec3f1bf25e1b62b39d3ec534163c5e1 — https://pmc-oa-opendata.s3.amazonaws.com/PMC12435163.1/PMC12435163.1.xml
+3. The Grande Rose of the Reims Cathedral: an eight-century perspective on the colour management of medieval stained glass · PMC6397263 · 2026-12-30 · 6015f7b0e36686fb6c0c5ffef20a80e7332d612784b3b19cc950777244638f3e — https://pmc-oa-opendata.s3.amazonaws.com/PMC6397263.1/PMC6397263.1.xml
+4. Non-Destructive Ellipsometric Analysis of the Refractive Index of Historical Enamels · PMC11901738 · 2026-12-30 · e4c70edbad1101f38b299d454bc96b6334c5a1d0430b629be30a84244af9fe71 — https://pmc-oa-opendata.s3.amazonaws.com/PMC11901738.1/PMC11901738.1.xml
+5. Evaluation of the Composition, Thermal and Mechanical Behavior, and Color Changes of Artificially and Naturally Aged Polymers for the Conservation of Stained Glass Windows · PMC10301440 · 2026-12-30 · a5548549f26b080483c36ad06794b2ab73d3b6ac5a05f162bb86710e7a9c60e7 — https://pmc-oa-opendata.s3.amazonaws.com/PMC10301440.1/PMC10301440.1.xml
+
+## Versions et données
+
+- [Fiche structurée (JSON)](record.json)
+- [Historique (JSON)](history.json)
