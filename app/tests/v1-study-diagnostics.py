@@ -76,11 +76,14 @@ class Diagnostic(unittest.TestCase):
 
     def test_a_published_synonym_does_not_need_another_acquisition(self):
         from acquisition_report import explain
-        from v1_titles import already
-        row = dict(id="old", title="A", status="refused", reason=already("B"))
+        from v1_titles import already, readable
+        row = dict(id="old", title="A", status="refused", reason=readable(already("Géothermie")))
         result = explain(row, {}, 0)
         self.assertEqual((result["cause"], result["existing"], result["next"]),
-                         ("already-published", "B", "read-existing-knowledge"))
+                         ("already-published", "Géothermie", "read-existing-knowledge"))
+        masked = explain(dict(row, reason=readable(already("TCP/IP/OSI"))), {}, 0)
+        self.assertIsNone(masked["existing"])
+        self.assertNotEqual(masked["next"], "read-existing-knowledge")
         self.assertIsNone(explain(dict(row, reason=row["reason"] + " more"), {}, 0)["existing"])
         self.assertIsNone(explain(dict(row, status="delivered"), {}, 0)["existing"])
 

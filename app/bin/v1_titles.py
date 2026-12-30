@@ -83,7 +83,7 @@ def existing_title(reason):
     start = prefix + "« "
     if reason.startswith(start) and reason.endswith(suffix):
         name = reason[len(start):-len(suffix)]
-        if name and already(name) == reason:
+        if name and "…" not in name and already(name) == reason:
             return name
     return None
 
