@@ -10,6 +10,8 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 ### Independent version selection
 
+H06 also checks the directory listing against the manifest and the manifest against the named edition. Success, failure and last-remote signals are attributed at the time of exchange to the instance and source. An unknown or changed origin leaves those observations unavailable until a matching transfer. A copied knowledge root therefore does not certify any transfer on its new instance.
+
 Ordinary and restored editions refuse a missing selection. H06 opens the files in the manifest, verifies their digests and includes each readable record's digest for comparison. Missing data cannot produce a complete inventory. Telemetry carries the installation identity. Source fingerprints accompany successful receipts so a change of remote cannot inherit the last remote's confirmations. The configuration change itself does not move the local edition.
 
 The instance backup retains the intent digest, actor-scoped request digest and response for H04, H05 and H07. The restored instance can recognize a completed request after losing transport receipts. It still checks the current authorization, destination and payload. The exchange folder and host releases require independent backups.

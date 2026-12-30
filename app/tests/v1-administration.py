@@ -284,15 +284,26 @@ class Administration(unittest.TestCase):
         site.owner("O23", action="install")
         client = site.designate()
         service = Service(site.home, exchange=fixture.production)
+        self.assertIsNotNone(service.trade("receive"))
+        service.exchange_problem("receive", "trial failure")
         service.exchange_signal()
-        source = client.request("H03", {})["service"]["source"]
+        observed = client.request("H03", {})["service"]
+        self.assertTrue(observed["received"] and observed["failed"] and observed["problem"])
+        source = observed["source"]
         self.assertNotIn(str(fixture.root), source)
+        site.private("administration.json", dict(site.binding, instance="copy"))
+        service.exchange_signal()
+        copied = Client(dict(site.profile, instance="copy")).request("H03", {})["service"]
+        self.assertIsNone(copied["received"])
+        self.assertIsNone(copied["failed"])
+        self.assertFalse(copied["problem"])
+        site.private("administration.json", site.binding)
         service.exchange.remote = str(fixture.root / "different.git")
         service.exchange_signal()
         changed = client.request("H03", {})["service"]
         self.assertNotEqual(source, changed["source"])
-        self.assertEqual(changed["receivedFrom"], source)
-        for field in ("received", "sent", "remote"):
+        self.assertFalse(changed["problem"])
+        for field in ("received", "sent", "remote", "failed", "receivedFrom"):
             self.assertIsNone(changed[field])
         ticket = client.request("H05", {"revision": 0}, "once")["transfer"]
         exchange_control.store(service, exchange_control.claim)
@@ -572,6 +583,15 @@ echo json_encode($proof);
         finally:
             missing.rename(ordinary)
         catalogue = test["exchange"].Catalogue(ordinary)
+        manifest = ordinary / "knowledges.sha256"
+        original = manifest.read_bytes()
+        manifest.write_bytes(original.partition(b"\n")[2])
+        try:
+            with self.assertRaises(Refusal) as error:
+                self.client.inventory()
+            self.assertEqual(error.exception.status, 503)
+        finally:
+            manifest.write_bytes(original)
         record = ordinary / "knowledges" / next(iter(catalogue.listed))
         record.rename(missing)
         try:

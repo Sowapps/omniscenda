@@ -47,6 +47,8 @@ The [isolated adapter](../current/exchange.md#independent-version-selection) exe
 
 ## Evidence before claiming autonomy
 
+Verify the [manifest and origin checks](../current/exchange.md#independent-version-selection) again on hosted volumes, including a copied knowledge root and changed remote.
+
 Repeat the [recovery and inventory checks](../current/exchange.md#independent-version-selection) during production qualification with actual host backups, the hosted source, and signals emitted after recovery.
 
 During host integration repeat the [instance copy, source and backup checks](../current/exchange.md#independent-version-selection) alongside verification of the mounted knowledge root, release slots and subscription windows at the admission ceiling.

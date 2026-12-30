@@ -239,16 +239,19 @@ class Service:
         exchange = self.exchange
         remote = exchange.tip(REMOTE) if (exchange.repository / "HEAD").exists() else None
         source = exchange.source()
-        received = source and source == state.get("receivedFrom")
-        sent = source and source == state.get("sentTo")
-        payload = dict(seen=now, instance=exchange_control.binding(self.home)["instance"],
-                       received=state.get("received") if received else None, sent=state.get("sent") if sent else None,
-                       receivedFrom=state.get("receivedFrom"), sentTo=state.get("sentTo"),
+        instance = exchange_control.binding(self.home)["instance"]
+        if busy:
+            exchange.observer = instance
+        def here(name):
+            return state.get(name) if source and state.get(name + "AtSource") == [instance, source] else None
+        payload = dict(seen=now, instance=instance,
+                       received=here("received"), sent=here("sent"),
+                       receivedFrom=source if here("received") else None, sentTo=source if here("sent") else None,
                        busy=busy, automatic=exchange_control.automatic(self), source=source,
-                       problem=bool(state.get("problem") or state.get("sendProblem")),
-                       commit=state.get("commit"), remote=remote if received else None, edition=state.get("edition"),
+                       problem=bool(here("problem") or here("sendProblem")),
+                       commit=state.get("commit"), remote=remote if here("received") else None, edition=state.get("edition"),
                        waiting=state.get("waiting"), conflicts=len(state.get("conflicts") or []),
-                       failed=state.get("lastErrorAt"), stopped=not self.exchange_enabled())
+                       failed=here("lastErrorAt"), stopped=not self.exchange_enabled())
         write(self.home / "exchange-health.json", json.dumps(payload).encode())
 
     # The writing, with the login of the model
