@@ -74,7 +74,9 @@ def explain(row, details, now):
     if reason in ("publication receipt unresolved", "study mandate renewal required"):
         cause = "publication-uncertain" if reason.startswith("publication") else "renewal-required"
     prefix, end_mark = "the first draft was interrupted (", ")"
-    if reason.startswith(prefix) and reason.endswith(end_mark + ". Inspect the receipt before resuming"):
+    if reason == "the first draft was interrupted (rate limit)":
+        cause = "rate-limit"
+    elif reason.startswith(prefix) and reason.endswith(end_mark + ". Inspect the receipt before resuming"):
         cause = failure_code(reason[len(prefix):reason.index(end_mark)])
     elif reason.startswith(prefix) and reason.endswith(end_mark):
         cause = failure_code(reason[len(prefix):-1])

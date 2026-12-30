@@ -243,7 +243,10 @@ class Titles(unittest.TestCase):
             raise exchange.Refused("the first draft was interrupted (rate limit)")
 
         self.assertFalse(self.service(acquire=acquire, probe=lambda: answers.pop(0)).step_write())
-        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
+        item = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(item["status"], "queued")
+        from acquisition_report import explain
+        self.assertEqual(explain(item, {}, 0)["cause"], "rate-limit")
 
     def test_a_sign_of_life_adds_nothing_to_the_store(self):
         def size():

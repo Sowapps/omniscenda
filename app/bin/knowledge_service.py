@@ -478,12 +478,11 @@ class Service:
         interrupted = message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
                                            "OS refused to start", "preparation refused", "OS stopped:",
                                            "publication receipt unresolved", "study mandate renewal required"))
-        if interrupted:
-            self.close(row["id"], status="interrupted", reason=titles.readable(reason))
-        elif self.model["available"]:
-            self.close(row["id"], status="refused", reason=titles.readable(reason))
-        else:
+        waiting = not self.model["available"] and (not interrupted or message.startswith("the first draft was interrupted"))
+        if waiting:
             self.close(row["id"], status="queued", reason=titles.readable(reason), begun=True)
+        else:
+            self.close(row["id"], status="interrupted" if interrupted else "refused", reason=titles.readable(reason))
         self.pulse()
         return self.model["available"]
 
