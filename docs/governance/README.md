@@ -116,7 +116,7 @@ A migration must account for each required capability in the destination or name
 
 ## Version numbers
 
-The operator chose the convention of SoHub on 28 December 2026: `vMAJOR.MINOR.PATCH-rN`.
+Use the SoHub version format `vMAJOR.MINOR.PATCH-rN`.
 
 - An incompatibility raises the major number, a feature the minor one, a correction the patch one.
 - Each candidate delivery, such as one to the site of the forge, raises `rN` and nothing else. The number before it stays the same until a stable version ends it.

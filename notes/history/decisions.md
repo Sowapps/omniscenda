@@ -138,3 +138,23 @@ Consult the [original decision scope and chronology](../../docs/decisions/recove
 The [pending list](../../docs/specifications/target/progress.md) and [delivered list](../../docs/specifications/current/progress.md) replace the former private counts. Keep all 74 existing items. Add T26–T28 as pending. The tooling candidate marked T24 and T26 done, but the integrated revision lacks its commit and push checks and component tracking. Recheck proof when considering that branch. The candidate proposed 1.6.0 for T05, T06, T14, T15, T17, T18, T21, T22 and T26–T28. Preserve those proposals here pending reconciliation of the stopped plan. Keep the existing version denominator meanwhile. The additional pending items change the project denominator without removing delivered work.
 
 The former list counted D25 as delivered. The [cost trials](../../docs/specifications/target/cost.md) establish lower estimated weight for some variants. A blind comparison establishing equivalent quality was absent from the delivery evidence. Keep D25 pending until the comparison is linked. This preserves the identity and target without granting completion credit.
+
+## Founding records
+
+Source reference e914c31, project decision register, decision provenance, dated records for 18–20 December 2026 and V1 completion scope. Keep original statements and their evidence under controlled custody. Dates in early transcriptions do not necessarily date the original conversation.
+
+### Subsequent chronology and effect
+
+- **18 December.** Preserve public reading for eligible content, language controls, distinctions between ingestion, validation and review, protection of human decisions, and the full operation, route and screen inventory. The dated log also contains instructions from 17 December. Its local reference labels have independent numbering.
+- **19 December.** The reader work includes addressable subarticles, relations, dates, numeric introductions and composed pages. Retain independent subjects and their evidence. Reviewed pauses, recovery controls, quotas, resumption and corrections belong to the relevant service and revision. Synthetic demonstrations and early release exercises have narrower scope than general acquisition.
+- **20 December, 07:41–07:49.** The founder prioritized a clean final repository and allowed a short initial history. The supervisor separated private synchronization from public preparation. Retain the essential contracts, context, decisions and provenance. Exclude private operational records from public transfer.
+- **20 December, 08:15–09:07.** Preserve personal requests, shared targets, lasting human benefit, audiences, link discovery, sources as knowledge and separate authority to spend resources and decide outcomes.
+- **20 December, 09:18–11:55.** The six V1 workstreams cover acquisition and requests, contributions and decisions, administration and security, wiki and search, interfaces and reuse, reliability and acceptance. The historical supervisor accepted the sources at 32e3576, confirmed independently at 7048a0f. The acceptance belongs to those revisions. Recheck affected flows in this repository.
+- **20 December, 12:36–12:46.** Development includes Git delivery. Licence and infrastructure remain separate. The original catalogue at this stage contained research prompts. Later approved content changes the installation contract.
+- **21 December onward.** Preserve the dated register for navigation, member access, bilingual presentation, programme and intake controls, independent editorial agents, result links, approved distribution and telemetry. A later packaging choice documents the running product. It cannot settle an earlier unresolved physical storage decision.
+
+### Supervision and interface references
+
+- The founder extended traceability to all founder and supervisor decisions on 18 December (D24).
+- The common FORGE launcher was introduced on 27 December 2026 at SIW's request with operator approval.
+- The operator chose the SoHub version convention on 28 December 2026.
