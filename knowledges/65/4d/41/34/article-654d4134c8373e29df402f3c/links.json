@@ -6,9 +6,24 @@
         335,
         "article-e710217000b08f60408a8fbf"
       ]
+    ],
+    "d3070998eb52a2f284c9c436203ccdc1c64ecd63379ff3d7ec73ead539c28fd2": [
+      [
+        469,
+        482,
+        "article-28ab23853f79a692ffdb7907"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "ff4fd7be13133ff3a62683a1239959e69500ff4420d68749a844b50f881dfb1a": [
+      [
+        251,
+        264,
+        "article-28ab23853f79a692ffdb7907"
+      ]
+    ]
+  },
   "names": {
     "title": "Déclaration universelle des droits de l’homme",
     "proper": true,
