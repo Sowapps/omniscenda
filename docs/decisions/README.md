@@ -1,5 +1,13 @@
 # Decision register
 
+## Feature acceptance and implementation
+
+On 30 December 2026 the operator clarified that an accepted feature belongs in the target even when its design is incomplete. The [specification procedure](../governance/README.md#specification-review) separates immediate recording from approval of an implementation plan.
+
+## Remote administration
+
+On 30 December 2026 the operator required the designated supervisor to administer each OS instance through authenticated APIs and reusable tools. This includes checking the supervisor account remotely, controlling knowledge synchronization and selecting or restoring code and knowledge versions independently by tag, commit or branch. The [target](../specifications/target/administration.md) distinguishes accepted outcomes from open design choices. Existing production approval and editorial authority remain in force.
+
 ## Closing a publication batch · 29 December 2026
 
 The operator approved sending the accepted batch at normal stop, recovering unfinished transfers at startup and reporting failures. The [existing exchange owner](../specifications/current/exchange.md#stopping-and-restarting) handles both boundaries. This preserves the [batch rules](../specifications/target/exchange.md#sending) without a permanent service. A stopped queue stays stopped. Publication while the service remains off is outside this decision.
