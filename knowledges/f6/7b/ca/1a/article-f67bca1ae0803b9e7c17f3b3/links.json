@@ -31,6 +31,11 @@
     ],
     "7a6b56d91daa3450cd6dc7f7ec512cf14b8d08afac1f30ff55497ae298e33833": [
       [
+        449,
+        457,
+        "article-e3c110fa22d459185e82652d"
+      ],
+      [
         511,
         519,
         "article-73059835c2b9a602faed9ea1"
@@ -44,7 +49,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "37c5cab8b3a59d9513bcc796b204d2303e35e3c193251a62904fa9adab9253d9": [
+      [
+        112,
+        119,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Télescope spatial James-Webb",
     "proper": true,
