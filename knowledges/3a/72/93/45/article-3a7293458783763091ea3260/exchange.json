@@ -1,0 +1,73 @@
+{
+  "clinical": false,
+  "meaning": "Un glacier est une masse de glace terrestre, formée par le tassement de la neige, qui s'écoule lentement sous son poids, étudiée en glaciologie.",
+  "navigation": {
+    "trails": {
+      "source-00815a4658360f0fb1c5a01f": {
+        "via": "europepmc",
+        "passage": "PMC12657945 body 2",
+        "pmc": "PMC12657945",
+        "doi": "10.1038/s41467-025-65608-z",
+        "journal": "Nature Communications",
+        "year": "2025"
+      },
+      "source-bf79e7f023df17c425731ba1": {
+        "via": "europepmc",
+        "passage": "PMC11903323 abstract 1",
+        "pmc": "PMC11903323",
+        "doi": "10.1038/s41586-024-08545-z",
+        "journal": "Nature",
+        "year": "2025"
+      },
+      "source-4ff4bb776da5d3d12d20606e": {
+        "via": "europepmc",
+        "passage": "PMC12714843 abstract 1",
+        "pmc": "PMC12714843",
+        "doi": "10.1038/s41467-025-66349-9",
+        "journal": "Nature Communications",
+        "year": "2025"
+      },
+      "source-b122f483b0d716ccab4caf9e": {
+        "via": "europepmc",
+        "passage": "PMC13096163 abstract 1",
+        "pmc": "PMC13096163",
+        "doi": "10.1038/s41597-026-06841-z",
+        "journal": "Scientific Data",
+        "year": "2026"
+      },
+      "source-a71cc4f07d6a9448a6b9d3e7": {
+        "via": "europepmc",
+        "passage": "PMC11718624 abstract 1",
+        "pmc": "PMC11718624",
+        "doi": "10.1111/brv.13138",
+        "journal": "Biological Reviews of the Cambridge Philosophical Society",
+        "year": "2024"
+      },
+      "source-76f24627949baa4faa6b0942": {
+        "via": "europepmc",
+        "passage": "PMC12158768 body 6",
+        "pmc": "PMC12158768",
+        "doi": "10.1038/s41558-025-02318-w",
+        "journal": "Nature Climate Change",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/ressources",
+  "alias": "glacier",
+  "filename": "article-3a7293458783763091ea3260.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "dd7e0875a8babfda9c70ba9a753424bd41f1ac68fc9c24f690da8ee4f605ffdd",
+    "layout.json": "c5175d4f881eb72247872cb32978e771158435df3eb946f91706670883bd06be",
+    "record.json": "b8875376940cdbd94d39544ab2edf0e78d9bb588348a5ecbefefd22f0aa29f1e"
+  }
+}
