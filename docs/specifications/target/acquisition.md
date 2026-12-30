@@ -34,6 +34,8 @@ Verify a mixed batch with time and token exhaustion, a refused extra research ac
 
 ### Control acquisition cost without losing the work
 
+Apply the [decision on experimentation in acquisition](../../decisions/README.md#experimentation-in-acquisition). Compare a proposed change with the current behavior on comparable subjects. Preserve the revision, settings, subject complexity, observations, exceptions and adverse outcomes. Evaluate whether the agents finish more useful work at comparable editorial quality. Report incomplete work alongside successful deliveries. Link any decision to adopt, revise or abandon the change to that evidence.
+
 Measure acquisition from the start of work on a subject through editorial acceptance, including discovery, writing, correction and required independent opinions. Record queueing, pauses, delivery after acceptance and synchronization separately. Never subtract a delivery reserve from the time available to acquire or revise a knowledge. Keep the end-to-end delay visible. Choose a time objective proportionate to the work required. The exact thresholds for smaller and larger subjects remain open.
 
 Show each agent its token objective, usage and remaining allowance early enough to adjust. Estimate the next stage from comparable work by role, text volume and requested corrections. Flag anomalous consumption before the allowance runs out. Reuse retrieved documents, supply the relevant passages and correction context, and support editing just the affected parts. Keep the complete evidence and assembled text accessible for verification.

@@ -1,5 +1,13 @@
 # Decision register
 
+## Experimentation in acquisition
+
+On 30 December 2026 the operator confirmed that the project should study how agents work best. Use measured trials to improve their instructions, tools and use of resources. A productive agent reaching a planning estimate should receive guidance and retain its work. Keep authorization limits and independent editorial checks in force.
+
+The [single-command diagnosis](../specifications/target/acquisition.md#explain-a-stopped-acquisition-in-one-command) and [acquisition cost criteria](../specifications/target/acquisition.md#control-acquisition-cost-without-losing-the-work) define the intended outcomes. Assess acquisition and delivery separately. The numerical targets for different subjects and thresholds for admitting more work remain open.
+
+Preserve the evidence for each decision and reference it from the decision record. Keep the question, answer and qualifications together under the [supervision procedure](../governance/supervision.md). Cite reproducible checks and measures when adopting a tested change. For confidential sources, use the dated decision heading to locate the matching private evidence index.
+
 ## Project leadership and maintenance
 
 On 30 December 2026 the operator confirmed that the ADP leads functional and visual design, architecture, engineering and maintenance of both the product and its documentation. The [operating procedure](../governance/README.md#project-leadership) covers bounded delegation, review, conventions, tools and continuity. This authority leaves product direction and approval of implementation plans with the operator.
