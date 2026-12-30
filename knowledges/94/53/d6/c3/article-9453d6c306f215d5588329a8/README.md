@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Eau](../../../../../navigation/eau/README.md) · [Cycle de l’eau](../../../../../navigation/eau/cycle.md)
 
-L'évaporation est le passage progressif d'un liquide à l'état gazeux par sa surface. Dans la nature, elle concerne surtout l'eau : celle des océans, des lacs, des rivières, des sols ou d'une végétation mouillée se change en vapeur et gagne l'atmosphère. Ce changement d'état consomme de l'énergie, fournie principalement par le [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md), et refroidit donc le milieu où il se produit. Étape essentielle du cycle de l'eau, l'évaporation alimente l'air en humidité, qui retombe ensuite en précipitations. Elle intervient aussi dans l'irrigation, dans les pertes d'eau des réservoirs et dans le refroidissement du corps humain par la sueur. 〔1, 2, 3, 4, 5〕
+L'évaporation est le passage progressif d'un liquide à l'état gazeux par sa surface. Dans la nature, elle concerne surtout l'eau : celle des océans, des lacs, des rivières, des sols ou d'une végétation mouillée se change en vapeur et gagne l'atmosphère. Ce changement d'état consomme de l'énergie, fournie principalement par le [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md), et refroidit donc le milieu où il se produit. Étape essentielle du cycle de l'eau, l'évaporation alimente l'air en humidité, qui retombe ensuite en [précipitations](../../../../../58/c5/29/31/article-58c52931f0cdd98113d51075/README.md). Elle intervient aussi dans l'irrigation, dans les pertes d'eau des réservoirs et dans le refroidissement du corps humain par la sueur. 〔1, 2, 3, 4, 5〕
 
 ## Un changement d'état à la surface
 

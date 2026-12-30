@@ -10,7 +10,7 @@ L’inversion concerne la direction des vents dominants d’une saison à l’au
 
 ## Les domaines régionaux
 
-Dans l’hémisphère Nord, les principaux domaines comprennent l’Asie du Sud, l’Asie de l’Est et le Pacifique Nord occidental, l’Afrique de l’Ouest et l’Amérique du Nord. Dans l’hémisphère Sud, ils se trouvent en Afrique australe, en Australie et en Amérique du Sud. Pour tracer leurs limites à partir des précipitations, les climatologues comparent les pluies moyennes d’été et d’hiver et calculent la part des pluies annuelles qui tombe en été. Les cartes de ces études prennent l’été local comme saison humide de référence : de mai à septembre au nord et de novembre à mars au sud. Ces périodes ne fixent pas les dates de début et de fin des pluies dans chaque région. Les seuils de délimitation peuvent différer d’une étude à l’autre. 〔2, 1, 4〕
+Dans l’hémisphère Nord, les principaux domaines comprennent l’Asie du Sud, l’Asie de l’Est et le Pacifique Nord occidental, l’Afrique de l’Ouest et l’Amérique du Nord. Dans l’hémisphère Sud, ils se trouvent en Afrique australe, en Australie et en Amérique du Sud. Pour tracer leurs limites à partir des [précipitations](../../../../../58/c5/29/31/article-58c52931f0cdd98113d51075/README.md), les climatologues comparent les pluies moyennes d’été et d’hiver et calculent la part des pluies annuelles qui tombe en été. Les cartes de ces études prennent l’été local comme saison humide de référence : de mai à septembre au nord et de novembre à mars au sud. Ces périodes ne fixent pas les dates de début et de fin des pluies dans chaque région. Les seuils de délimitation peuvent différer d’une étude à l’autre. 〔2, 1, 4〕
 
 ## L’eau et les cultures
 

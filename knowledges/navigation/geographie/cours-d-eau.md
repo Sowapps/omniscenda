@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Amazone (fleuve)](../../c6/42/e5/41/article-c642e541794d19178d557c72/README.md)
 - [Hérault (fleuve)](../../b1/f8/4c/db/article-b1f84cdb6169e6df2e5b1115/README.md)
 - [Mississippi (fleuve)](../../fe/4f/14/08/article-fe4f14083d878cda66d26950/README.md)
 - [Missouri (rivière)](../../59/4a/d6/cf/article-594ad6cf947e5dbb2f5dccdb/README.md)

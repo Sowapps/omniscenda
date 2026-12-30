@@ -18,7 +18,7 @@ Dans le secteur de Hann, des logements côtoient des entrepôts, des ateliers, d
 
 ## Pluies et milieux urbains
 
-Le maraîchage fait partie du paysage de secteurs comme Ouakam et Bel-Air, où des jardins et des puits voisinent avec des zones résidentielles. Une enquête publiée en 2008 dans Malaria Journal y a observé des moustiques porteurs du parasite du paludisme pendant deux saisons des pluies successives. Après de fortes précipitations en août 2005, les [inondations](../../../../../34/67/7d/84/article-34677d8475bdbe3f339f351f/README.md) ont laissé de nombreuses eaux stagnantes propices au développement des larves. Les auteurs soulignent toutefois que le rôle des puits maraîchers dans la transmission reste à préciser. 〔4〕
+Le maraîchage fait partie du paysage de secteurs comme Ouakam et Bel-Air, où des jardins et des puits voisinent avec des zones résidentielles. Une enquête publiée en 2008 dans Malaria Journal y a observé des moustiques porteurs du parasite du paludisme pendant deux saisons des pluies successives. Après de fortes [précipitations](../../../../../58/c5/29/31/article-58c52931f0cdd98113d51075/README.md) en août 2005, les [inondations](../../../../../34/67/7d/84/article-34677d8475bdbe3f339f351f/README.md) ont laissé de nombreuses eaux stagnantes propices au développement des larves. Les auteurs soulignent toutefois que le rôle des puits maraîchers dans la transmission reste à préciser. 〔4〕
 
 ## Sources
 
