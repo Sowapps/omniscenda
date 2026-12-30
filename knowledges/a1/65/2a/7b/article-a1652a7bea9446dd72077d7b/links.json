@@ -1,9 +1,19 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "38ae579399d12daac42f477820b879a4a470a533012ba42820cfb61013e26aa8": [
+      [
+        153,
+        159,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "names": {
     "title": "Sanskrit",
+    "proper": false,
     "forms": [
+      "Sanskrit",
       "sanscrit"
     ]
   }
