@@ -1,9 +1,62 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ee2a2b24d4d82d018cf8efb9ff9d5954893cf3e760000b51bb5cd847db304179": [
+      [
+        109,
+        119,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        127,
+        130,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        199,
+        206,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        304,
+        309,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ],
+    "c1c12a7f54f984eba7369e4e7e67ce7ce04e141c234c735bd5700f5798bc1188": [
+      [
+        232,
+        237,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        289,
+        292,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "6a8fa3631773105b7c5e6c3d47498144c4d9c1febbc7670ff4241a725ed93ca7": [
+      [
+        490,
+        506,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ]
+    ]
+  },
+  "refused": {
+    "ee2a2b24d4d82d018cf8efb9ff9d5954893cf3e760000b51bb5cd847db304179": [
+      [
+        3,
+        11,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
   "names": {
     "title": "Marqueurs moléculaires des types cellulaires",
+    "proper": false,
     "forms": [
+      "Marqueurs moléculaires des types cellulaires",
+      "marqueur moléculaire des types cellulaires",
       "marqueurs moléculaires d’identité cellulaire"
     ]
   }
