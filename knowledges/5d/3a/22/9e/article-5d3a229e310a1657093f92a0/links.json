@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "4aa238a332136e1c1e44b65373a503ddd98ea92286660658aa1bf821ee30b0f1": [
+      [
+        562,
+        569,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Irrigation au goutte-à-goutte",
     "proper": false,
