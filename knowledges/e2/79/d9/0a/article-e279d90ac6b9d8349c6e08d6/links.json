@@ -1,9 +1,28 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "86f6754e90214fe6fe79a75746141a2ce5638a34970d2770059d928383ab92de": [
+      [
+        108,
+        113,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "refused": {
+    "677bcc224164a5345ff23cbbf8204a8e1e18f070a6ae7f5776c4055abcce7f9e": [
+      [
+        203,
+        208,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
   "names": {
     "title": "Musée du Louvre",
+    "proper": true,
     "forms": [
+      "Musée du Louvre",
+      "le Louvre",
       "Louvre",
       "musée national du Louvre"
     ]
