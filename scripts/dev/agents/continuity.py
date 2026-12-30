@@ -35,14 +35,9 @@ def preserved(root):
 def check(root):
     root = root.resolve()
     index = root / 'notes/README.md'
-    checkpoints = re.findall(r'\[handover snapshot\]\((handover/[A-Z0-9-]+\.md)\)', index.read_text())
-    require(len(checkpoints) == 1, 'Expected one historical handover snapshot')
-    checkpoint = checkpoints[0]
-    snapshot = index.parent / checkpoint
-    require(snapshot.is_file(), 'Stale checkpoint index')
     for entry in ['AGENTS.md', 'CLAUDE.md', 'scripts/dev/agents/initial.md', 'docs/governance/README.md']:
         require('notes/README.md' in (root/entry).read_text(), 'Missing continuity entry in '+entry)
-    paths = {index, snapshot, *(root/'notes'/name for name in ('decisions.md','operations.md','backlog.md','history/supervision.md','history/decisions.md'))}
+    paths = {index, *(root/'notes'/name for name in ('decisions.md','operations.md','backlog.md'))}
     reachable = {index}
     for path in paths:
         require(path.resolve() == path and path.is_file(), 'Missing or indirect note')
@@ -53,14 +48,13 @@ def check(root):
             if link.startswith('https://'):
                 continue
             target = (path.parent / unquote(link)).resolve()
+            if target.is_relative_to(index.parent/'history') or target.is_relative_to(index.parent/'handover'):
+                continue  # Checked independently at delivery.
             require(target.is_relative_to(root) and target.relative_to(root).parts[0] not in ('local','.git')
                     and target.is_file(), 'Invalid public link in '+path.name)
             if path == index:
                 reachable.add(target)
     require(paths <= reachable, 'Missing recovery path in notes index')
-    text = snapshot.read_text()
-    for heading in ['Delivered', 'Paused', 'Environments and unknowns', 'Next action']:
-        require('\n## '+heading+'\n' in text, 'Missing checkpoint section '+heading)
     records = list((root/'knowledges').glob('*/*/*/*/*/record.json'))
     compared = preserved(root)
     print(f'PASS public recovery · {len(paths)} notes · {len(records)} records · '

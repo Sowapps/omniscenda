@@ -89,6 +89,10 @@ class Handoff(unittest.TestCase):
         self.invoke('record', GUIDE, failure='name every changed path')
         self.assertEqual(original, self.manifest.read_bytes())
 
+    def test_missing_work_link(self):
+        self.replace(INDEX, "(work-example.md)", "(work-missing.md)")
+        self.invoke("record", INDEX, failure="missing work file")
+
     def test_workstream_without_old_guides(self):
         for name in ("AGENTS.md", "docs/agents.md", "docs/decisions.md"):
             self.assertFalse((self.root / name).exists())

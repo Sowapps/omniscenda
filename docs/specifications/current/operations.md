@@ -43,3 +43,7 @@ The historical measurement, page migration, rehearsal, release check and schedul
 Keep the fixture scheduler with its original ledger. Treat an absent receipt as an uncertain debit and reconcile it before retry. In the separate PHP pilot, restoring nonterminal plans pauses them. The founder must reconcile lifetime submissions with `confirmedUsed` per plan and reconcile shared live counts separately with the local `researchreconcile` command. Neither confirmation substitutes for the other. See [maintenance](../../../app/manual/maintenance.md).
 
 The [offline media companion](../../../app/manual/maintenance.md#preserve-composition-media-on-an-offline-copy) verifies O24 and the corresponding O26 inert preview, collects referenced composition files by digest and checks the private manifest when restoring them to a separate destination. It never grants access or activates an instance.
+
+## Supervisor recovery checks
+
+The [public check](../../../scripts/dev/agents/continuity.py) follows active recovery notes and verifies the delivered catalogue. The [private handoff check](../../../scripts/dev/tracking/continuity.py) validates work links and approval evidence. The [document check](../../../tools/dev/docs.py) independently verifies investigation links, specification digests and active Markdown destinations.

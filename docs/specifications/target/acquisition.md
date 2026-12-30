@@ -343,7 +343,7 @@ Maintain the [coverage and targeted additions contract](../current/acquisition.m
 
 Preserve the [initial decision safeguards](../current/acquisition.md#coverage-and-targeted-additions) across provider changes. Keep creation and addition tests independently runnable on the same disposable fixture. Reconcile later source restrictions and conflicting installed revisions explicitly before further delivery.
 
-Use the [decision register](../../decisions/README.md) and the existing [discovery direction](#discovering-related-knowledge). Qualify on disposable instances. Live provider commissioning and editorial changes to existing releases are separate.
+Use the [decision register](../../decisions/README.md) and the existing [discovery direction](../../../app/manual/discovery.md#draft-discovery). Qualify on disposable instances. Live provider commissioning and editorial changes to existing releases are separate.
 
 ## Calendar exceptions and priorities
 

@@ -30,9 +30,16 @@ class RegisterTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(error, result.stderr)
 
+    def test_recovery_without_archives(self):
+        for name in ("history", "handover"):
+            shutil.rmtree(self.root / "notes" / name)
+        subprocess.run([sys.executable, "-IB", "scripts/dev/agents/continuity.py"],
+                       cwd=self.root, capture_output=True, check=True)
+
     def test_active_links_and_registers(self):
         self.verify()
         for name, old, new, error in (
+            ("specifications/target/acquisition.md", "#draft-discovery", "#gone", "missing heading"),
             ("project/requirements.md", "| F17 |", "| F18 |", "F17"),
             ("decisions/recovered.md", "D29 |", "D30 |", "D29"),
             ("specifications/current/reader.md", "# Reading", "[test](unknown.md)\n# Reading", "unknown.md"),

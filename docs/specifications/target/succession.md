@@ -23,3 +23,7 @@ Verify that either client finds the same instructions and workstream method thro
 During each live handover verify that neither client recreates a private instruction tree. Use the [offline checks](../current/README.md) to verify evidence and receipts, and demonstrate that normal work can resume without consulting historical guidance.
 
 Qualify the [tracked commands](../../../scripts/dev/tracking/README.md) together with the private register on each host. Preserve private source references, corrections and historical receipts. Report drift or a missing register without fabricating a mandate. When qualifying a host, check the last fetched delivery against the remote revision. Preserve a stopped or incomplete workstream across recovery. Check interrupted progress moves with an unrelated invalid proof before accepting a new host. A production action or acquisition cannot serve as a tooling test.
+
+## Resume without an investigation
+
+An incoming supervisor must be able to check the active public path without any historical snapshot or dated evidence. Validate links from the active private index to tracked work files. A missing work file must fail handoff. Historical evidence remains available for separate integrity checks and investigation.

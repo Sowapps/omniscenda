@@ -80,6 +80,12 @@ def section(link, data):
 
 def validate(rows, data):
     for key, (state, scope, source, proof) in rows.items():
+        if state not in ("verified", "withdrawn"):
+            for link in re.findall(r"\]\(([^)#]+)", scope):
+                if link.startswith(("work-", "../work/", "./work-")):
+                    target = (ROOT / "work" / link).resolve()
+                    require(target.parent == ROOT / "work" and WORK.fullmatch("work/" + target.name)
+                            and data.get("work/" + target.name, b"").strip(), f"{key} missing work file")
         record = section(source, data)
         if state in ('active', 'paused', 'verified', 'withdrawn'):
             require(re.findall(r'^Plan ([A-Z]+-[0-9]+)$', record, re.M) == [key],
