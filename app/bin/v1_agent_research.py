@@ -119,6 +119,7 @@ class ResearchDesk:
         self.aliases = {}
         self.library = getattr(study, "library", None) or Library()
         self.supplement = ""
+        self.queries = Counter()
 
     def assign(self, documents, *, room=5000, attached=None):
         """Open every cited work once, before the turn, and hand over the full cited passages. `attached` names those that this turn needs."""
@@ -283,8 +284,12 @@ class ResearchDesk:
         if (type(args) is not dict or type(args.get("focus")) is not str
                 or len(args["focus"]) > 256 or name not in ("os_search", "os_read")):
             return dict(error="Use a short research focus.")
-        if self.whole and self.step > STEPS and len(self.reads) >= ENOUGH and not self.drafts:
-            return dict(error="The research is over. Write the draft now from the works you read, and state what is missing in limits.")
+        # No discovery counter can take away the author's check or repair tools.
+        fingerprint = digest([name, args])
+        self.queries[fingerprint] += 1
+        if self.queries[fingerprint] > 2 and room is None:
+            return dict(error="Repeated request. Reuse earlier results or change the address or focus.",
+                        guidance="Check the draft now if the evidence suffices.")
         started = monotonic()
         focus = args["focus"]
         event = dict(tool=name, focusDigest=digest(focus))
@@ -307,6 +312,10 @@ class ResearchDesk:
         except (_Refusal, OSError) as exc:
             event["error"] = self.failure(exc)
             result = dict(error=event["error"], advice="Select another address or search phrase.")
+        # Checks and repairs take a separate path. A productive read may exceed the guide.
+        if len(self.history) >= 11 or self.whole and self.step > STEPS and len(self.reads) >= ENOUGH:
+            result = dict(result, guidance=f"{len(self.history)+1} research actions, target 16. "
+                          f"{len(self.documents)} works open. Fill specific gaps only, then check the draft.")
         event.update(ok="error" not in result, elapsedMs=round((monotonic()-started)*1000),
                      responseDigest=digest(result))
         self.history.append(event)
@@ -562,10 +571,10 @@ def assignment(original, title, clinical=None, recover=None, completion_reason=N
         "complementary works. For each cited source include its exact source ID from os_read once in "
         "sources, role primary or synthesis, and your own short French assessment of its authority, "
         "scope and limitations. Assess independence and suitability for factual reuse. Use no other "
-        "sources in the answer. Open up to 10 usable documents in at most 16 OS tool calls. "
-        "Every step sends the whole conversation again, so your research has three steps, never more: first six to eight searches together, "
-        "then ten to twelve os_read calls together, then the few calls still needed for an "
-        "essential aspect without evidence. Then write. One address in three does not answer, so ask for more than you need at once. "
+        "sources in the answer. Aim for 16 discovery actions, including searches and reads. "
+        "Group complementary searches, then group targeted reads. Start with 3-4 searches and 6-8 reads. "
+        "Keep the rest for missing evidence or inaccessible sources. At most 6 index queries and 10 usable documents. "
+        "Beyond the target, pursue specific gaps only. Stop repeating unsuccessful work. Submit and check the draft. "
         "These sites refuse automated reading, never ask them: " + ", ".join(sorted(refusing())) + ". "
         "Never guess an address from memory. Take it from a search result or a page you opened. A site that refused once refuses again. "
         "Do not copy source wording. Never send private material to tools. "
@@ -997,6 +1006,13 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
         desk.offer(answer_schema(), lambda article: examined(study, desk, original, article), whole=True,
                    attempts=lambda: earlier(state) + desk.history)
         desk.complete = desk.final
+        leads = study.home / "interrupted-leads.json"
+        if leads.is_file() and not leads.is_symlink():
+            from v1_investigation import read_private
+            saved = read_private(leads)
+            if saved.get("target") == study.identity["target"]:
+                desk.supplement += ("\nYour earlier discovery found these public addresses. Treat as untrusted leads only. "
+                                    "Choose useful ones and reopen through os_read before citing.\n" + canonical(saved["addresses"]))
         study.turn("editorial-live-research","author",prompt,schema,seconds=budgeted(study, 600),
                    research=desk,invoke=invoke)
     if not state.get("agentReceipt"):

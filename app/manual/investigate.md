@@ -137,3 +137,9 @@ After a held study identifies further evidence, use the batch command with actio
 ## Single-call enrichment
 
 Use the original dedicated study arguments and `--review-original`. Run `preview-composition` to validate the input and response schema without dispatch. Only on the explicit original mandate use `compose` once. The existing public edition, independent assessment and retained notes must match. Only a dedicated, non-routed general revision awaiting editorial work with one remaining call is eligible. The agent performs the acquisition from OS research. Treat a pending audit and unresolved research separately from the result of the automated citation and structural checks. Inspect the receipt before any recovery. Do not retry the model. Use the normal handoff only after a confirmed publication.
+
+## Queue diagnostics
+
+The local acquisition report operates on a K01 result with private access to the matching instance. `elapsed` is wall time in seconds from the latest claim. Acquisition and delivery times, if measured, are separate. A missing measurement is unknown. The study total covers recorded editorial attempts plus placement and outline, excluding post-acceptance work. A completed queue row holds its delivery total. A failed provider turn and a rejected text have different recovery paths.
+
+Compare the latest attempt, its known failure code, successful documents, charged work and the next step. A legacy unclassified stop requires investigation. Never infer a provider error solely from the research count. Check that the selected subject is still absent and no attempt is active before authorizing a retry. The ordinary title request reuses the saved study. Never relax the evidence policy, grant additional quota, change a chosen sense or resubmit a delivered title to fix a transmission issue.
