@@ -1,9 +1,66 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "20636651dc90a5b4195910fac020cecb54513bac30ab44db503f34bdf053ebe7": [
+      [
+        3,
+        19,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ],
+    "71f0a9079208f9e58494939fc409864d4943a4636cba192d99bd5f3fb76b8921": [
+      [
+        61,
+        73,
+        "article-8b8795bbfa0aa6f07adc26c0"
+      ]
+    ],
+    "6af242a8eda06049c13adca9663dbccdcbcfad96bfb7a4054c475cb3ad1d76e4": [
+      [
+        234,
+        242,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "9918fea92c2372e2fad548d45715809323622a4c5c98b1b0136ecc390f5b5701": [
+      [
+        243,
+        259,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        653,
+        663,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "71f0a9079208f9e58494939fc409864d4943a4636cba192d99bd5f3fb76b8921": [
+      [
+        611,
+        617,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "9918fea92c2372e2fad548d45715809323622a4c5c98b1b0136ecc390f5b5701": [
+      [
+        322,
+        328,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        1346,
+        1352,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Effet de lot",
+    "proper": false,
     "forms": [
+      "Effet de lot",
+      "effets de lot",
       "effet de série",
       "batch effect"
     ]
