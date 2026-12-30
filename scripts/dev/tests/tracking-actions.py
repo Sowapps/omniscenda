@@ -39,6 +39,9 @@ with tempfile.TemporaryDirectory() as folder:
     (private / "state").mkdir()
     (private / "state/job").write_text("not tracked")
     assert transfer() == 0
+    (private / "docs").mkdir()
+    assert transfer() == 2
+    (private / "docs").rmdir()
     (private / "unlisted").write_text("new")
     assert transfer() == 2
 

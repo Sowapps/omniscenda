@@ -35,12 +35,14 @@ def preserved(root):
 def check(root):
     root = root.resolve()
     index = root / 'notes/README.md'
-    checkpoint, = re.findall(r'\[current checkpoint\]\((handover/[A-Z0-9-]+\.md)\)', index.read_text())
+    checkpoints = re.findall(r'\[handover snapshot\]\((handover/[A-Z0-9-]+\.md)\)', index.read_text())
+    require(len(checkpoints) == 1, 'Expected one historical handover snapshot')
+    checkpoint = checkpoints[0]
     snapshot = index.parent / checkpoint
     require(snapshot.is_file(), 'Stale checkpoint index')
     for entry in ['AGENTS.md', 'CLAUDE.md', 'scripts/dev/agents/initial.md', 'docs/governance/README.md']:
         require('notes/README.md' in (root/entry).read_text(), 'Missing continuity entry in '+entry)
-    paths = {index, snapshot, *(root/'notes'/name for name in ('decisions.md','operations.md','backlog.md'))}
+    paths = {index, snapshot, *(root/'notes'/name for name in ('decisions.md','operations.md','backlog.md','history/supervision.md','history/decisions.md'))}
     reachable = {index}
     for path in paths:
         require(path.resolve() == path and path.is_file(), 'Missing or indirect note')

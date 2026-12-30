@@ -36,7 +36,7 @@ From app/ run `php bin/console list` for the installed console catalogue and `ph
 
 Consult the [specification register](../README.md) for the distinction between the active text and the historical editions. A command in a historical appendix may refer to a different application generation.
 
-The [tracking commands](../../../scripts/dev/tracking/README.md) maintain a private evidence index. A new direction adds one standing row and its evidence without rewriting the guides. The offline checks compare source references and retained receipts. Interrupted notes use a private pending marker and staging outside evidence. The progress command reads lists and proof paths from one fetched main revision. A working tree preview has no delivery authority. Resuming a pending move validates the other items before writing either list. See the [development deliveries](progress.md).
+The [tracking commands](../../../scripts/dev/tracking/README.md) separate active work from private notes and completed receipts. Rules reside exclusively in Git. The writer refuses private rules and the offline checks reject retired instruction paths, lost source references and altered receipts. Interrupted notes use a private pending marker and staging outside evidence. The progress command reads lists and proof paths from one fetched main revision. A working tree preview has no delivery authority. Resuming a pending move validates the other items before writing either list. See the [development deliveries](progress.md).
 
 ## Historical source · e914c31
 

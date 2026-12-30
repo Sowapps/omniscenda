@@ -1,6 +1,6 @@
 # Decision continuity
 
-Read with the [dated register](README.md) and [founder catalogue](../project/requirements.md). D identifiers below refer to the original decision register, distinct from application operation IDs. Source reference e914c31, project decision register, decision provenance, dated records for 18–20 December 2026 and V1 completion scope. Keep original statements and their evidence under controlled custody. Dates in early transcriptions do not necessarily date the original conversation.
+Read with the [dated register](../../notes/history/decisions.md) and [founder catalogue](../project/requirements.md). D identifiers below refer to the original decision register, distinct from application operation IDs. Source reference e914c31, project decision register, decision provenance, dated records for 18–20 December 2026 and V1 completion scope. Keep original statements and their evidence under controlled custody. Dates in early transcriptions do not necessarily date the original conversation.
 
 ## Standing rules, historical mandates and design authority
 
