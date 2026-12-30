@@ -10,3 +10,5 @@ On the primary host, start with the active index in `local/work/follow-up.md` an
 4. Report in French which version and decisions apply, who holds authority, what is complete, what remains paused, what is unknown and the next permitted action. Reconcile live jobs, scheduler, quotas, notifications and publication before changing anything.
 
 For investigations only, see the [decision chronology](history/decisions.md), [handover snapshot](handover/RECORDS-01.md) and [supervision migration](history/supervision.md). Update pending work when a decision changes. Keep public procedures, tests and decision rationale in Git. Keep conversation text, approvals, personal data, IDs of accounts and sessions, host paths, private logs, secrets, unpublished content and live data outside public Git.
+
+Investigation indexes include [release records](history/versions.md), [request evidence](history/evidence.md) and [contract reconciliation](history/reconciliation.md).

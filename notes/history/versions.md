@@ -1,6 +1,6 @@
 # Versions
 
-The [rule](../governance/README.md#version-numbers) says how a number is chosen. The newest one comes first.
+The [rule](../../docs/governance/README.md#version-numbers) says how a number is chosen. The newest one comes first.
 
 | Version | State | Date | What it brings |
 | --- | --- | --- | --- |
@@ -19,6 +19,6 @@ The [rule](../governance/README.md#version-numbers) says how a number is chosen.
 
 Production was confirmed on 30 December at commit `6adfec7d7f3d6e88d5018acfd0e8b194facb8645`. The knowledge branch can advance independently. A matching public inventory does not identify the active knowledge commit.
 
-At release, nine of fourteen planned development items were recorded as delivered. Five remain [open against their original scope](../specifications/target/progress.md). T01 and T02 cover structured facts and typed relations, T09 concerns conflict resolution inside the application, T24 concerns commit and push coverage, and D25 concerns writing cost at equal quality. The deployed release did not establish these complete outcomes. T26 stays open for tracking the last modification of each component.
+At release, nine of fourteen planned development items were recorded as delivered. Five remain [open against their original scope](../../docs/specifications/target/progress.md). T01 and T02 cover structured facts and typed relations, T09 concerns conflict resolution inside the application, T24 concerns commit and push coverage, and D25 concerns writing cost at equal quality. The deployed release did not establish these complete outcomes. T26 stays open for tracking the last modification of each component.
 
 The working number 1.6.1 currently covers documentation planning. It conveys no stable tag, production change or assignment of the remaining product features.

@@ -1,20 +1,18 @@
 # A real question, and its answer
 
-The operator approved the plan OS-DEMANDES version 3 on 27 December 2026. The [exchange chapter](exchange.md) covers the acquisition by title, which starts here only when a knowledge is missing or incomplete.
+The [exchange chapter](exchange.md) covers the acquisition by title, which starts here only when a knowledge is missing or incomplete.
 
-## Requests of the operator, word for word
+## Acceptance criteria by request
 
-| ID | Date | Words of the operator | Check |
-| --- | --- | --- | --- |
-| Q1 | 2026-12-27 | « N'hésite pas à formuler des demandes parfois au lieu de connaissances directement » | A sentence with a question mark is enough, on the page of the requests or by the command of the supervisor |
-| Q2 | 2026-12-27 | « Toi tu lances une request ou une acquisition de connaissance, selon la demane, le reste se fait dans le process OS sur l'environnement demandé » | Nobody reads, writes or answers by hand |
-| Q3 | 2026-12-27 | « Tu dois donner des roles aux agents que tu appelles » | Each call of the model has a role, what it receives and what it returns |
-| Q4 | 2026-12-27 | « Pour 3, tu ne dis rien sur le faire qu'il puisse y avoir plusieurs connaissances, existante et manquante, les 2 en même temps. » | One question gives several points. Each one is existing, incomplete or missing |
-| Q5 | 2026-12-27 | « A partir de quel point ça rejoint le process de création d'une connaissance quand y'a effectivement création » | A missing or incomplete point enters the queue of titles, as if a person had asked it there |
-| Q6 | 2026-12-27 | « Une réponse est réellement formatée pour répondre à la quesiton ? Par qui ? » | An answer writer writes it from the knowledges alone, a program and an answer checker read it |
-| Q7 | 2026-12-27 | « Os la comprend, ça ne veut rien dire / Os n'est pas une intelligence » | The page and the documents name who acts, the program or a role of the model |
-
-Before this, « Qu'est-ce que l'osmose ? » found nothing although the knowledge on osmosis was published. The matching knows titles and properties, not sentences.
+| ID | Check |
+| --- | --- |
+| Q1 | A sentence with a question mark is enough, on the page of the requests or by the command of the supervisor |
+| Q2 | Nobody reads, writes or answers by hand |
+| Q3 | Each call of the model has a role, what it receives and what it returns |
+| Q4 | One question gives several points. Each one is existing, incomplete or missing |
+| Q5 | A missing or incomplete point enters the queue of titles, as if a person had asked it there |
+| Q6 | An answer writer writes it from the knowledges alone, a program and an answer checker read it |
+| Q7 | The page and the documents name who acts, the program or a role of the model |
 
 ## Who does what
 
@@ -53,3 +51,5 @@ The roles are separate calls. None receives the opinion of another one as an ins
 ## Acceptance
 
 Three real questions on the forge: one already covered, one incomplete, one that mixes existing and missing knowledges. A figure or a statement absent from the knowledges, a writing started without the right, two writings on one subject, or the words of a question outside the private store stop the delivery. The page is read on a desktop and on a phone.
+
+[Investigation evidence](../../../notes/history/evidence.md#target-questions).

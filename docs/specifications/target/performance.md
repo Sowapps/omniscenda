@@ -1,14 +1,14 @@
 # Light in every operation
 
-The operator approved the plan OS-MEMOIRE version 2 on 28 December 2026. [Reader](reader.md), [exchange](exchange.md) and [qualification](qualification.md) hold what each operation does. This chapter holds what it may cost.
+[Reader](reader.md), [exchange](exchange.md) and [qualification](qualification.md) hold what each operation does. This chapter holds what it may cost.
 
-## Requests of the operator, word for word
+## Acceptance criteria by request
 
-| ID | Date | Words of the operator | Check |
-| --- | --- | --- | --- |
-| M1 | 2026-12-28 | « C'est une fuite de mémoire ça, tu dois veiller à maintenir une app optimisée. Je te fais confiance pour y veiller !!! » | A page needs the same memory with 2,000 knowledges as with 600 |
-| M2 | 2026-12-28 | « Pour toutes les opérations, lecture, parcours, import, export, gestion, etc. Tout ça doit être optimisé et vérifié et qualifié en terme de performance » | One command measures every operation, and a delivery stops on the first that exceeds its limit or was not measured |
-| M3 | 2026-12-28 | « Je dois documenter et référencer toutes les opérations, notamment les opérations longues. Tu dois pouvoir retrouver leur point d'entrée et leur sortie. Ainsi tu pourras retrouver toute opération. » | From its name, an operation leads to what starts it, what it gives and where it is followed |
+| ID | Check |
+| --- | --- |
+| M1 | A page needs the same memory with 2,000 knowledges as with 600 |
+| M2 | One command measures every operation, and a delivery stops on the first that exceeds its limit or was not measured |
+| M3 | From its name, an operation leads to what starts it, what it gives and where it is followed |
 
 ## Reading, browsing and searching
 
@@ -46,3 +46,5 @@ Every operation is documented and referenced, the long ones first: what starts i
 ## Acceptance
 
 Every page of the present edition, in both languages, for reading and for export, is the same as before, compared part by part. A page opened with 2,000 knowledges under the memory limit of the production. A withdrawn knowledge still readable, a changed word, a lost knowledge or an operation without a measure counts as a failure.
+
+[Investigation evidence](../../../notes/history/evidence.md#target-performance).
