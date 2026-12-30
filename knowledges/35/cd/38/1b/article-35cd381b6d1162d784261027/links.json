@@ -1,9 +1,38 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c6a168ef8513c93e2e3a1e431c8e5ce5f3aef57855f9775a74352b97bc2060b9": [
+      [
+        215,
+        225,
+        "article-34677d8475bdbe3f339f351f"
+      ],
+      [
+        515,
+        527,
+        "article-b2d898b9fe6c1e31b30f1eff"
+      ]
+    ]
+  },
+  "refused": {
+    "fa21f0100448c8e1788cee70ab6bb284d59b5012db39fd90d61c9a1693b5586c": [
+      [
+        222,
+        228,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        997,
+        1003,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Mousson",
+    "proper": false,
     "forms": [
+      "Mousson",
+      "moussons",
       "régime de mousson"
     ]
   }
