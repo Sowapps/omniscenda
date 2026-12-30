@@ -41,6 +41,7 @@ class Inventory(unittest.TestCase):
         rows = [dict(dict(number=n, resolution="missing", status="open"), **finding)
                 for n, (_, finding) in enumerate(pairs, 1)]
         review = dict(subject=source.identity, revision=source.revision, edition=digest(record), findings=rows)
+        review["topics"] = digest([topic for topic, _ in pairs])
         review.update(stamps)
         files = {
             "state.json": dict(delivered=delivered if delivered is not None

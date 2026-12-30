@@ -4,8 +4,9 @@ from unicodedata import normalize
 
 from knowledge_edition import readable
 from v1_core import digest as edition_digest
-from v1_granularity import KINDS, passages as cited_parts
+from v1_granularity import KINDS, passages as cited_parts, review_stamp
 from v1_layout import digest, texts
+from v1_subjects import alike
 from v1_links import Names, around, passages, short, usable
 
 
@@ -35,7 +36,31 @@ def proof(record, finding):
     return dict(part=number - 1, digest=digest(part["text"]), quote=quote, refs=list(part["refs"]))
 
 
-def proposals(folder, records, issues, *, selected=None):
+def matches_review(record, records, topics, review, names):
+    """A numbered finding cannot authenticate a modified proposal on its own."""
+    if "topics" in review:
+        return review["topics"] == edition_digest(topics)
+    rows = []
+    for topic, finding in zip(topics, review["findings"]):
+        row = dict(number=finding["number"], topic=topic, resolution=finding.get("resolution"))
+        if row["resolution"] == "candidate":
+            key = finding.get("target")
+            if key is None and finding.get("status") == "open" and isinstance(topic, dict) and text_field(topic.get("title")):
+                # Earlier open findings omitted the candidate. Verify the entire reconstructed
+                # receipt, never upgrade the open finding to a link.
+                matches = alike([topic["title"]], {k: (v["forms"], None) for k, v in names.items()})
+                if len(matches) == 1:
+                    key = matches[0]
+            if not isinstance(key, str) or key not in records:
+                return False
+            target = records[key]
+            row["candidate"] = dict(id=key, revision=target["revision"], title=target["title"],
+                                     introduction=target["lead"][:800])
+        rows.append(row)
+    return review.get("stamp") == review_stamp(record, rows, legacy="additions" not in review)
+
+
+def proposals(folder, records, issues, *, names, selected=None):
     """Join numbered findings to their outline only for the exact delivered edition."""
     if not (folder / "outline-review.json").exists():
         return
@@ -62,6 +87,10 @@ def proposals(folder, records, issues, *, selected=None):
             or any(not isinstance(f, dict) or type(f.get("number")) is not int or f["number"] != n
                    for n, f in enumerate(findings, 1))):
         issues.append(dict(study=folder.name, reason="outline-review-mismatch"))
+        return
+
+    if not matches_review(record, records, topics, review, names):
+        issues.append(dict(study=folder.name, reason="unverified-outline"))
         return
 
     for i, lead in enumerate(review.get("additions", []), len(topics) + 1):
@@ -145,7 +174,7 @@ def inventory(dossiers, studies, *, selected=None):
     if studies.is_dir():
         for folder in sorted(studies.iterdir()):
             if not folder.is_symlink() and folder.is_dir():
-                for title, row in proposals(folder, records, issues, selected=selected):
+                for title, row in proposals(folder, records, issues, selected=selected, names=names):
                     grouped.setdefault(title, []).append(row)
     else:
         issues.append(dict(reason="studies-unavailable"))

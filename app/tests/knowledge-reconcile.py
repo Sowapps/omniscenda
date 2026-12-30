@@ -108,6 +108,69 @@ class Reconciliation(unittest.TestCase):
                                     precision="Musical instrument (music)")
         self.assertEqual(placed["meaning"], "Musical instrument (music)")
 
+    def test_other_name_needs_a_unique_verified_introduction(self):
+        self.proposal(self.a)
+        updates, subjects, _ = self.evaluate(self.a, review=self.review)
+        renamed = record(9, "Music maker", "Device for making music")
+        self.assertTrue(self.evaluate(*updates.values(), renamed)[2]["pending"])
+        def match(*a, **k):
+            reply = self.review(*a, **k)
+            reply["answers"][0]["quote"] = "Device for making music"
+            return reply
+        changed, bound, _ = self.evaluate(*updates.values(), renamed, review=match)
+        self.assertEqual(bound[next(iter(subjects))]["target"], renamed.identity)
+        self.assertEqual(list(changed), [renamed.identity])
+
+    def test_confirmed_homonyms_are_distinct(self):
+        one, two = record(9, "String (music)", "A musical string"), record(10, "String (computing)", "A sequence of characters")
+        for source, target in [(self.a, one), (self.b, two)]:
+            self.proposal(source, "String", resolution="candidate", target=target.identity, revision=1,
+                          identity=target.entry["article"]["lead"])
+        updates, subjects, _ = self.evaluate(self.a, self.b, one, two, review=self.review)
+        self.assertEqual({s["target"] for s in subjects.values()}, {one.identity, two.identity})
+        self.assertFalse(self.evaluate(*updates.values(), review=self.review)[0])
+        self.assertEqual(self.invocations, 0)
+
+    def test_relation_changed_after_review(self):
+        self.proposal(self.a)
+        path = self.studies / self.a.identity / "outline.json"
+        path.write_text(path.read_text().replace("is_a", "has_part"))
+        changed, _, report = self.evaluate(self.a, self.target, review=self.review)
+        self.assertFalse(changed)
+        self.assertEqual(report["issues"][0]["reason"], "unverified-outline")
+        self.assertEqual(self.invocations, 0)
+
+    def test_replay_with_unrelated_selection_recovers_the_reviewed_sense(self):
+        self.proposal(self.a)
+        updates, _, _ = self.evaluate(self.a, self.b, review=self.review)
+        self.assertIn(self.a.identity, updates)
+        changes, _, report = self.evaluate(*updates.values(), self.b, review=self.review)
+        self.assertEqual(self.invocations, 1)
+        self.assertFalse(changes)
+        self.assertFalse(report["pending"])
+
+    def test_legacy_open_target_does_not_invalidate_unrelated_evidence(self):
+        from v1_granularity import review_stamp
+        from knowledge_reconcile import candidate
+        topics = [topic("Musical instrument"), topic("Orchestra")]
+        self.study(self.a.identity, self.a, (topics[0], dict(resolution="candidate")),
+                   (topics[1], dict(status="supported", passage=1, quote=self.a.entry["article"]["lead"],
+                                    refs=["register"])))
+        path = self.studies / self.a.identity / "outline-review.json"
+        receipt = json.loads(path.read_text())
+        del receipt["topics"]
+        rows = [dict(number=1, topic=topics[0], resolution="candidate",
+                     candidate=candidate({self.target.identity: self.target}, self.target.identity)),
+                dict(number=2, topic=topics[1], resolution="missing")]
+        receipt["stamp"] = review_stamp(self.a.entry["article"], rows, legacy=True)
+        path.write_text(json.dumps(receipt))
+        _, subjects, report = self.evaluate(self.a, self.target, review=self.review)
+        self.assertFalse(report["issues"])
+        self.assertEqual([s["title"] for s in subjects.values()], ["Orchestra"])
+        receipt["stamp"] = "changed"
+        path.write_text(json.dumps(receipt))
+        self.assertTrue(self.evaluate(self.a, self.target)[2]["issues"])
+
     def test_existing_confirmed_target_needs_no_model(self):
         self.proposal(self.a, resolution="candidate", target=self.target.identity, revision=1,
                       identity="Device for making music")

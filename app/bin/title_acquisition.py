@@ -264,7 +264,7 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     names = names_of(dossiers, visible_only=True) if plan["topics"] else {}
     rows = scope.proposals(record, plan, names, dossiers)
     path = folder / "outline-review.json"
-    stamp = digest([scope.READER, "final-passages-v2", record, rows])
+    stamp = scope.review_stamp(record, rows)
     old = json.loads(path.read_bytes()) if path.exists() else {}
     if old.get("stamp") == stamp and "pending" not in old:
         return old["tokens"]
@@ -272,7 +272,7 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     if seconds < 60 or tokens - old.get("counted", old.get("tokens", 0)) < EXPECTED:
         seconds = 0
     usage = {}
-    row = dict(stamp=stamp, subject=record["id"], revision=record["revision"], edition=digest(record))
+    row = dict(stamp=stamp, topics=digest(plan["topics"]), subject=record["id"], revision=record["revision"], edition=digest(record))
     try:
         row["additions"] = []
         row["findings"] = scope.review(record, rows, invoke, usage, min(seconds, 120), additions=row["additions"])

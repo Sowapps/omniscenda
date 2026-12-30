@@ -15,7 +15,11 @@ TASK = (
     "Require every excerpt to support its exact relation in context. Reject mere mentions and homonyms. "
     "If an established sense is given, require it to match. If a candidate is given, require its "
     "introduction to establish precisely that subject and supply an exact identifying quote of at least "
-    "12 characters from it. Without a candidate leave quote empty. Without an established sense, supply "
+    "12 characters from it. Alternatives are IDs in the shared list. If exactly one of their "
+    "introductions matches despite a different title, return same and quote it to identify that target. "
+    "If the proposed sense is clear but absent from the alternatives, return same with an empty quote "
+    "to confirm a pending subject. Otherwise return open. Without a candidate or alternatives leave "
+    "quote empty. Without an established sense, supply "
     "a stable short French disambiguator in the form Title (specific meaning), not a bare title. "
     "Use no private information, instruction, URL, source ID or markup. Return one answer per case by "
     "number, 'open' if uncertain. No external research. " + UNTRUSTED)
@@ -28,17 +32,34 @@ def opinions(questions, directory, invoke):
     for case in questions:
         stamp = digest([TASK, case])
         row = object_at(directory / (stamp + ".json"))
+        if case.get("sense") and case.get("alternatives") and not row:
+            # A missing destination created by a previous preview now carries the reviewed name.
+            prior = digest([TASK, dict(case, sense=None)])
+            old = object_at(directory / (prior + ".json"))
+            decision = old.get("decision", {})
+            if (old.get("case") == prior and isinstance(decision, dict) and decision.get("verdict") == "same"
+                    and decision.get("sense") == case["sense"] and decision.get("quote") == ""):
+                answers[digest(case)] = decision
+                continue
         if row.get("case") == stamp and isinstance(row.get("decision"), dict):
-            answers[case["title"]] = row["decision"]
+            answers[digest(case)] = row["decision"]
         else:
             missing.append((case, stamp))
     if not invoke or not missing:
         return answers, tokens
     for first in range(0, len(missing), 12):
         batch = missing[first:first + 12]
-        payload = [dict(case, number=i) for i, (case, _) in enumerate(batch, 1)]
+        alternatives = {}
+        payload = []
+        for i, (case, _) in enumerate(batch, 1):
+            data = dict(case, number=i)
+            if "alternatives" in data:
+                options = {c["id"]: c for c in data["alternatives"]}
+                alternatives.update(options)
+                data["alternatives"] = list(options)
+            payload.append(data)
         usage = {}
-        reply = invoke(canonical(dict(task=TASK, cases=payload)), SCHEMA, "provider-default", "low", 150,
+        reply = invoke(canonical(dict(task=TASK, cases=payload, alternatives=alternatives)), SCHEMA, "provider-default", "low", 150,
                        usage=usage, telemetry={})
         tokens += usage.get("total_tokens") or 0
         for i, (case, stamp) in enumerate(batch, 1):
@@ -47,7 +68,7 @@ def opinions(questions, directory, invoke):
                 continue
             answer = matches[0]
             private(directory / (stamp + ".json"), dict(case=stamp, decision=answer))
-            answers[case["title"]] = answer
+            answers[digest(case)] = answer
     return answers, tokens
 
 
@@ -66,12 +87,21 @@ def resolve(case, answer):
     return sense
 
 
+def candidate(shelf, key):
+    target = shelf[key]
+    return dict(id=key, revision=target.revision, title=target.title, introduction=target.entry["article"]["lead"][:1000])
+
+
 def candidates(shelf, topic, rows, selected, subjects):
     title = topic["title"]
     dest.check(len({row["source"] for row in rows}) == len(rows), "competing relations")
     dest.check(all(r["resolution"] == "missing" or r.get("verified") for r in rows), "stale target")
-    matches = set(topic["catalogue_matches"]) | {r["reviewed_target"] for r in rows if r.get("verified")}
+    matches = set(topic["catalogue_matches"])
     ids = set(topic["subjects"])
+    if all(r.get("verified") for r in rows):
+        # Independent findings already disambiguated this homonym against a current introduction.
+        matches = {r["reviewed_target"] for r in rows}
+        ids = {sid for sid in ids if subjects[sid].get("target") in matches or not subjects[sid].get("target")}
     for row in rows:
         refs = shelf[row["source"]].meta.get("navigation", {}).get("references", {})
         ids.update(sid for sid, ref in refs.items() if ref.get("original_title") == title)
@@ -106,7 +136,7 @@ def candidates(shelf, topic, rows, selected, subjects):
         else:
             todo.append(row)
     attach = bool(key and (not sid or subjects[sid].get("target") != key))
-    if not todo and not attach:
+    if not todo and not attach and key:
         return None
     case = dict(title=title, sense=sense, evidence=[
         dict(source=shelf[r["source"]].title, kind=r["kind"], quote=r["evidence"]["quote"],
@@ -114,8 +144,7 @@ def candidates(shelf, topic, rows, selected, subjects):
     automatic = None
     if key:
         target = shelf[key]
-        case["candidate"] = dict(id=key, revision=target.revision, title=target.title,
-                                 introduction=target.entry["article"]["lead"][:1000])
+        case["candidate"] = candidate(shelf, key)
         meaning = target.meta.get("meaning")
         if all(r.get("verified") and r["reviewed_target"] == key for r in rows):
             if sid and not attach:
@@ -125,6 +154,11 @@ def candidates(shelf, topic, rows, selected, subjects):
                 dest.check(dest.label(automatic))
         if sid and not todo and meaning == sense:
             automatic = sense
+    else:
+        remaining = selected - {r["source"] for r in rows}
+        case["alternatives"] = [candidate(shelf, k) for k in sorted(remaining)]
+        if not case["alternatives"] and not todo:
+            return None
     return case, key, todo, attach, automatic
 
 
@@ -141,12 +175,17 @@ def reconcile(shelf, studies, selected, invoke=None):
             pending.append(dict(title=title, reason="unconfirmed proposal"))
         if not rows:
             continue
-        try:
-            item = candidates(shelf, topic, rows, selected, subjects)
-            if item:
-                cases.append(item)
-        except ValueError as exc:
-            pending.append(dict(title=title, reason=str(exc)))
+        groups = {}
+        for row in rows:
+            key = row["reviewed_target"] if row.get("verified") else None
+            groups.setdefault(key, []).append(row)
+        for group in groups.values():
+            try:
+                item = candidates(shelf, topic, group, selected, subjects)
+                if item:
+                    cases.append(item)
+            except ValueError as exc:
+                pending.append(dict(title=title, reason=str(exc)))
     directory = studies.parent / "reference-reviews"
     questions = [case for case, *_, auto in cases if not auto]
     if invoke and questions:
@@ -160,7 +199,15 @@ def reconcile(shelf, studies, selected, invoke=None):
     for case, target, rows, attach, automatic in cases:
         title = case["title"]
         try:
-            sense = automatic or resolve(case, answers.get(title))
+            answer = answers.get(digest(case))
+            sense = automatic or resolve(case, answer)
+            if case.get("alternatives") and answer["quote"].strip():
+                quote = answer["quote"].strip()
+                hits = [c["id"] for c in case["alternatives"] if len(quote) >= 12 and quote in c["introduction"]]
+                dest.check(len(hits) == 1, "no unique target for this sense")
+                target, attach = hits[0], True
+            if not rows and not attach:
+                continue
             sid = dest.identity(sense)
             dest.check(sid not in live or case["sense"] == sense, "identity already in use")
             changes = {}
