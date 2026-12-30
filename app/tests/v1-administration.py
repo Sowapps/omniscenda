@@ -293,17 +293,32 @@ class Administration(unittest.TestCase):
             slot.mkdir(parents=True)
             (slot / page.name).write_bytes(page.read_bytes())
             (slot / "revision.txt").write_text(code)
+            (slot / "runtime.php").write_text(
+                "<?php echo json_encode(['code'=>'" + code + "', 'instance'=>'first',"
+                " 'nonce'=>$argv[1], 'edition'=>trim(file_get_contents($argv[2]))]);")
             self.policy["releases"][code] = dict(format=1, digest=seal(slot))
             codes.append(code)
         self.old, self.new = codes
         replace_link(root / "current", self.old)
         from http.server import HTTPServer, SimpleHTTPRequestHandler
         import threading
+        trial = self
         class Handler(SimpleHTTPRequestHandler):
+            def do_GET(self):
+                if self.path != "/runtime":
+                    return super().do_GET()
+                body = subprocess.check_output(["php", str(trial.serving / "runtime.php"),
+                                                self.headers["X-OS-Probe"], str(fixture.production.folder / "current")],
+                                               timeout=4)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(body)
+
             def log_message(self, *args):
                 pass
         self.serving = self.host.link
-        server = HTTPServer(("127.0.0.1", 0), lambda *args: Handler(*args, directory=self.serving))
+        server = HTTPServer(("127.0.0.1", 0), lambda *args: Handler(*args, directory=self.host.link))
         self.addCleanup(server.server_close)
         thread = threading.Thread(target=server.serve_forever, args=(.03,), daemon=True)
         thread.start()
@@ -460,6 +475,11 @@ class Administration(unittest.TestCase):
         wrong = Host(self.host.home, self.host.root, fixture.forge)
         with self.assertRaises(Problem):
             wrong.operate()
+        from knowledge_exchange import Exchange
+        missing = fixture.root / "wrong-root"
+        with self.assertRaises(Problem):
+            Host(self.host.home, self.host.root, Exchange(folder=missing)).operate()
+        self.assertFalse(missing.exists())
         self.serving = self.host.link.resolve()
         ticket = self.select("tag", "v2")
         self.host.operate(ticket)
@@ -467,6 +487,20 @@ class Administration(unittest.TestCase):
         self.assertEqual(result["status"], "restored")
         self.assertEqual(result["after"]["code"], self.old)
         self.assertEqual(self.host.link.resolve(), self.serving)
+
+    def test_scheduler_poll_failure(self):
+        from knowledge_service import Service
+        from unittest.mock import patch
+        site = self.site()
+        client = site.designate()
+        service = Service(site.home, probe=lambda: dict(available=False))
+        def state():
+            return client.request("H02", {})["components"]["scheduler"]["state"]
+        service.take()
+        self.assertEqual(state(), "running")
+        with patch.object(service, "next", side_effect=OSError), self.assertRaises(OSError):
+            service.take()
+        self.assertEqual(state(), "failed")
 
 
 if __name__ == "__main__":

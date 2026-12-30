@@ -73,7 +73,7 @@ Restoring an older release does not rewind the knowledge edition. Ordinary excha
 
 ### Select one component
 
-The host policy also specifies `probePort`, the numeric loopback port of the web process serving the installation. Include a plain `revision.txt` containing the full code commit at the root of each immutable web slot before sealing it. Never place secrets in this marker. The adapter checks the served marker over HTTP without redirects before and after the switch. A stale web process triggers recovery. This test assumes an isolated web root with a dedicated loopback listener.
+The host policy also specifies `probePort`, the numeric loopback port of the web process serving the installation. On the isolated listener only, implement `GET /runtime` in the same process as the application handler. Echo the fresh `X-OS-Probe` header as `nonce` and return the configured `instance`, the full commit compiled into the running handler as `code` and the selected knowledge directory name as `edition`. Use a JSON object with just those four fields. A static marker cannot identify a running handler. The adapter verifies the response without redirects before and after the switch. A stale web process triggers recovery. This rehearsal does not install an endpoint in production.
 
 The [host adapter](../../app/bin/release_host.py) below is for isolated FORGE rehearsals with prebuilt slots. It does not control the production host.
 

@@ -3,6 +3,7 @@ import argparse
 import http.client
 import json
 import os
+import secrets
 from pathlib import Path
 import subprocess
 import sys
@@ -60,18 +61,21 @@ class Host:
         require(target == "releases/" + code, "Invalid release path.")
         port = self.policy()["probePort"]
         require(type(port) is int and 0 < port < 65536, "Invalid host probe.")
-        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
-        try:
-            conn.request("GET", "/revision.txt", headers={"Cache-Control": "no-cache"})
-            response = conn.getresponse()
-            require(response.status == 200 and response.read(64).strip() == code.encode("ascii"),
-                    "Serving process has not confirmed the selected revision.", 409)
-        finally:
-            conn.close()
         state = self.exchange.status()
         edition = self.exchange.current().name
         require(EDITION.fullmatch(edition) and edition == state.get("edition")
                 and COMMIT.fullmatch(state.get("commit") or ""), "Unverified edition.")
+        nonce = secrets.token_hex(16)
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+        try:
+            conn.request("GET", "/runtime", headers={"Cache-Control": "no-cache", "X-OS-Probe": nonce})
+            response = conn.getresponse()
+            body = response.read(1025)
+            require(response.status == 200 and len(body) <= 1024 and json.loads(body) ==
+                    dict(instance=self.instance, code=code, edition=edition, nonce=nonce),
+                    "Serving process has not confirmed the selected revision.", 409)
+        finally:
+            conn.close()
         pair = dict(code=code, knowledge=state["commit"], edition=edition)
         report = dict(pair, instance=self.instance, seen=int(time.time()), evidence="served-code-and-edition")
         path = storage_path(self.home / "versions.json")
@@ -138,6 +142,7 @@ class Host:
         return self.update(row, "restored", after=pair, reason="switch-interrupted")
 
     def operate(self, request=None, expected=None, recover=False):
+        self.policy()  # Even the lock initializes a directory. Check both bindings first.
         if not request:
             with self.exchange.held():
                 return self.observe()

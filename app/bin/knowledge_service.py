@@ -520,12 +520,17 @@ class Service:
         if self.exchange.status().get("historical"):
             return False
         now = self.clock()
-        if exchange_control.configured(self.home):
-            write(self.home / "scheduler-health.json", json.dumps(dict(seen=int(now))).encode())
-        if now - self.probed >= PROBE:
-            self.model, self.probed = self.probe(), now
-        self.pulse()
-        row = self.next()
+        successful = False
+        try:
+            if now - self.probed >= PROBE:
+                self.model, self.probed = self.probe(), now
+            self.pulse()
+            row = self.next()
+            successful = True
+        finally:
+            if exchange_control.configured(self.home):
+                write(self.home / "scheduler-health.json",
+                      json.dumps(dict(seen=int(self.clock()), read=successful)).encode())
         if row is None or not self.model["available"] and not row.get("stop"):
             return False  # The row waits, and the page says why.
         self.refresh()

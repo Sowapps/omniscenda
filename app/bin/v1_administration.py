@@ -99,8 +99,12 @@ def diagnostics(ctx, data):
                  and type(v.get("renews")) is int and v["renews"] > ctx.now] or None
     decoder = signal(ctx.home, "decoder-health.json")
     exchange = signal(ctx.home, "exchange-health.json")
+    scheduler = signal(ctx.home, "scheduler-health.json")
+    schedule = observed(scheduler, ctx.now)
+    if schedule["state"] == "running" and scheduler.get("read") is not True:
+        schedule["state"] = "failed" if scheduler.get("read") is False else "unknown"
     components = {"repository": system_health(ctx, {})["dependencies"]["repository"],
-                  "scheduler": observed(signal(ctx.home, "scheduler-health.json"), ctx.now),
+                  "scheduler": schedule,
                   "writer": live, "exchange": observed(exchange, ctx.now),
                   "decoder": observed(decoder, ctx.now)}
     if live["state"] == "running":

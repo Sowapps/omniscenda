@@ -47,6 +47,8 @@ The [isolated adapter](../current/exchange.md#independent-version-selection) exe
 
 ## Evidence before claiming autonomy
 
+Retain the [isolated host guarantees](../current/exchange.md#independent-version-selection) during production integration. Require running handler evidence on every serving process in a replicated installation.
+
 Repeat the [destination and live serving checks](../current/exchange.md#independent-version-selection) during production qualification. Confirm scheduler observation independently of the writer, including the production host's own timers.
 
 The v1.7.0 candidate is qualified on two isolated FORGE instances. A dedicated service identity, independently provisioned and revocable, may inspect only the configured supervisor reference in one domain. Account inspection cannot register actors or obtain their credentials. A change of client keeps the same project identity. Missing authority or a mismatched instance must fail closed.
