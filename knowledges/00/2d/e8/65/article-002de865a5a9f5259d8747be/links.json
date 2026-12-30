@@ -1,9 +1,48 @@
 {
-  "texts": {},
+  "texts": {
+    "b0d5802b74f4cda299b730010ee5c86bfaa2c61d9106dc6c3e864e1a70845eef": [
+      [
+        99,
+        104,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        154,
+        160,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "deb626138f38a241f051917222b073a74057c1c22fd3823f8ed08d2b5106dbce": [
+      [
+        175,
+        189,
+        "article-89e66d9b8dd8f5c3f9aac6e6"
+      ],
+      [
+        520,
+        527,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "2626807d4c7e3aa6e6cf80e9b20a1000f8b63a4ead36054b38466dfa18640bb5": [
+      [
+        9,
+        18,
+        "article-c3945c56e5be4461f4e4f913"
+      ],
+      [
+        904,
+        911,
+        "article-8fc26da5f7ac02028fd4fc69"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Gravitation",
+    "proper": false,
     "forms": [
+      "Gravitation",
       "interaction gravitationnelle",
       "interaction de gravitation"
     ]
