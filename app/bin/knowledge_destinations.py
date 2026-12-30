@@ -30,6 +30,23 @@ def identity(sense):
     return "subject-" + sha256(unicodedata.normalize("NFC", " ".join(sense.split())).encode()).hexdigest()[:24]
 
 
+def pending(dossiers, sense, title=None):
+    """Only reuse a published request for that precise sense. Never infer it from the name."""
+    if not label(sense):
+        return None
+    sid = identity(sense)
+    if any(d.meta.get("navigation", {}).get("binding") == sid for d in dossiers.values()):
+        return None
+    refs = [ref for d in dossiers.values()
+            if (ref := d.meta.get("navigation", {}).get("references", {}).get(sid)) and not d.withdrawn
+            and readable(d)]
+    if not refs:
+        return None
+    current = max(refs, key=lambda r: r["generation"])
+    if title is None or title == current["title"]:
+        return current["sense"]
+
+
 def eligible(record, sid, anchor, term, layout=None):
     digest, start, end = anchor
     names = links.Names({sid: dict(proper=True, forms=[term])})

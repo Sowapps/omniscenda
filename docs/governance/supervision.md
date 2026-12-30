@@ -38,6 +38,8 @@ Check both providers. Claude is available for authorized challenges and reviews.
 
 ## Acquisition
 
+Use the application or a reusable tool for deterministic work. Reserve model usage for judgements that cannot be established mechanically. Reuse valid decisions on unchanged evidence.
+
 Follow [campaign recovery](../../notes/operations.md#campaigns-and-knowledge) and [acquisition scenarios](acquisition.md). The supervisor submits only a request or commission through the application on the authorized instance. A manual internal route requires a test explicitly scheduled in a plan. Never launch editorial agents by hand. Accept a real question or a subject as input. Keep campaigns independent of development unless an explicit test joins them. No duplicate subject across instances. Keep stopped subjects out. In an authorized continuous campaign maintain a queue of several dozen subjects, giving requested topics priority. Operating objectives still to qualify include automatic concurrency from load and quota, one writer during supervisor activity and near depletion (adjustable around 3–4 percent), no new work above half host capacity and an idle delay before restoring full pace. Check effective settings before relying on them.
 
 - Subject lists do not determine the split. Confirm the domain and meaning before writing and publication. Separate homonyms. Preserve case for proper names and acronyms. Link common nouns only after checking meaning. Keep original text intact.

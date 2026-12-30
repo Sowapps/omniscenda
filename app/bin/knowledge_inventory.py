@@ -35,12 +35,14 @@ def proof(record, finding):
     return dict(part=number - 1, digest=digest(part["text"]), quote=quote, refs=list(part["refs"]))
 
 
-def proposals(folder, records, issues):
+def proposals(folder, records, issues, *, selected=None):
     """Join numbered findings to their outline only for the exact delivered edition."""
     if not (folder / "outline-review.json").exists():
         return
     delivered = object_at(folder / "state.json").get("delivered")
     source = delivered.get("article") if isinstance(delivered, dict) else None
+    if selected is not None and isinstance(source, str) and source not in selected:
+        return
     if not isinstance(source, str) or source not in records:
         issues.append(dict(study=folder.name, reason="no-current-source"))
         return
@@ -86,9 +88,10 @@ def proposals(folder, records, issues):
             issues.append(dict(study=folder.name, number=number, reason="unverified-proof"))
         target, identity = finding.get("target"), finding.get("identity")
         current = records.get(target) if isinstance(target, str) and target != source else None
-        if (evidence and finding["resolution"] == "candidate" and current
+        verified = (evidence and finding["resolution"] == "candidate" and current
                 and type(finding.get("revision")) is int and finding["revision"] == current["revision"]
-                and isinstance(identity, str) and len(identity) >= 12 and identity in current["lead"]):
+                and isinstance(identity, str) and len(identity) >= 12 and identity in current["lead"])
+        if verified and selected is None:
             continue
         title = normalize("NFC", " ".join(topic["title"].split()))
         yield title, dict(study=folder.name, number=number, source=source, revision=revision,
@@ -98,7 +101,7 @@ def proposals(folder, records, issues):
                           review_pending=review.get("pending"),
                           reviewed_target=target if isinstance(target, str) else None,
                           reviewed_target_revision=finding.get("revision") if type(finding.get("revision")) is int else None,
-                          evidence=evidence)
+                          evidence=evidence, **({"verified": True} if verified else {}))
 
 
 def names_for(title, metadata):
@@ -124,7 +127,7 @@ def proposed_names(title, rows):
     return names
 
 
-def inventory(dossiers, studies):
+def inventory(dossiers, studies, *, selected=None):
     """Return topics, passages and study issues as JSON data for private review.
 
     Text locators use zero-based part numbers (lead first), SHA-256 digests
@@ -142,7 +145,7 @@ def inventory(dossiers, studies):
     if studies.is_dir():
         for folder in sorted(studies.iterdir()):
             if not folder.is_symlink() and folder.is_dir():
-                for title, row in proposals(folder, records, issues):
+                for title, row in proposals(folder, records, issues, selected=selected):
                     grouped.setdefault(title, []).append(row)
     else:
         issues.append(dict(reason="studies-unavailable"))
@@ -203,6 +206,8 @@ def inventory(dossiers, studies):
             names["reserved"] = dict(proper=False, forms=reserved)
         matcher = Names(names)
         for key, record in records.items():
+            if selected is not None and key not in selected:
+                continue
             raw = dossiers[key].layout
             layout = json.loads(raw) if raw else None
             parts = [text.strip() for text in texts(record)]

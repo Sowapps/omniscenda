@@ -20,3 +20,13 @@ Except for a subject rename, each object names `op`, `source` (the knowledge ID)
 - `trail` reconstructs public bibliographic fields for one exact edition from retained evidence. It does not copy a query, user information, a prompt or a document into the public record. A missing discovery route stays unknown.
 
 The source edition contains each reference's supporting digest and source IDs. The public renderer preserves the distinction between an approved mention, a broader subject and a component. Conflicting decisions require reconciliation. Partial inventories, rights changes, source removal, withdrawals and failed replays must be examined before any wider campaign. The current tool does not launch one.
+
+## Reconcile a selection
+
+Run the following on the authorized instance, using its normal exchange environment. Replace the uppercase placeholders. The selection includes sources **and** any targets that may acquire a binding. Only use IDs of published, readable records. Do not select more than 24 records per preview.
+
+1. `python3 -IB app/bin/knowledge_references.py --home INSTANCE --reconcile SOURCE TARGET` previews deterministic and cached decisions. Inspect new references, targets, pending reasons and receipt issues. A known target outside the selection cannot gain a new binding.
+2. With authority for editorial review, add `--review` to that command. OS groups unresolved meanings and uses its configured provider. No external search or writing. Private judgements live in `reference-reviews/` beside the instance. Deleting a cached decision requires another authorized review. There is no model use in the next step.
+3. Inspect the preview. Use the same selection with `--apply DIGEST` in place of `--review`. If the edition or proposed changes differ, start with a fresh preview. Changes are applied together to the local knowledge branch. Run the existing approved exchange for publication. Compare the old subject addresses and new destinations on the receiving edition.
+
+Use `approved` in the ordinary inventory for live source counts. An entry with a target is already bound. A deferred link is independent of writing. Resolve conflicts through the editorial process. No operation here starts another acquisition or assigns a parent solely from a catalogue path.

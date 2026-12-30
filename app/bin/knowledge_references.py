@@ -50,6 +50,11 @@ def restored(studies, dossier):
     raise ValueError("No matching verified trail")
 
 
+def reference(title, sense, kind, proof, anchor=None):
+    return dict(title=title, sense=sense, name="", kind=kind, generation=1, anchor=anchor,
+                proof=dict(digest=proof["digest"], refs=proof["refs"]))
+
+
 def changes(shelf, studies, decisions):
     """Preview depends on the exact edition and the decisions, not on caller supplied offsets."""
     check = dest.check
@@ -138,8 +143,7 @@ def changes(shelf, studies, decisions):
                         anchor = [p["digest"], p["start"], p["end"]]
                         break
                 check(anchor is not None, "No unambiguous supported passage")
-            ref = dict(title=title, sense=sense, name="", kind=action["kind"], generation=1, anchor=anchor,
-                       proof=dict(digest=proof["digest"], refs=proof["refs"]))
+            ref = reference(title, sense, action["kind"], proof, anchor)
             refs = row.setdefault("references", {})
             check(refs.get(sid, ref) == ref, "Preview an explicit rename instead")
             refs[sid] = ref
@@ -154,15 +158,27 @@ def changes(shelf, studies, decisions):
     return changed, after
 
 
-def run(exchange, studies, decisions=None, approval=None):
-    if decisions is None:
+def run(exchange, studies, decisions=None, approval=None, *, selected=None, invoke=None):
+    extra = {}
+    if selected is not None:
+        from knowledge_reconcile import reconcile
+        dest.check(decisions is None and not (approval and invoke), "Review and apply separately")
+        # Never hold the exchange lock across editorial work.
+        edition = exchange.current()
+        catalogue = Catalogue(edition, exchange.origin)
+        shelf = catalogue.dossiers() | catalogue.withdrawn
+        changed, after, extra = reconcile(shelf, studies, set(selected), invoke)
+    elif decisions is None:
         catalogue = Catalogue(exchange.current())
         return describe(catalogue.dossiers() | catalogue.withdrawn, studies)
     with exchange.held():
         current = exchange.current()
-        catalogue = Catalogue(current, exchange.origin)
-        shelf = catalogue.dossiers() | catalogue.withdrawn
-        changed, after = changes(shelf, studies, decisions)
+        if selected is not None:
+            dest.check(current == edition, "Edition changed. Preview again")
+        else:
+            catalogue = Catalogue(current, exchange.origin)
+            shelf = catalogue.dossiers() | catalogue.withdrawn
+            changed, after = changes(shelf, studies, decisions)
         preview = dict(edition=current.name, changes={key: d.meta["navigation"] for key, d in changed.items()},
                        affected={sid: s for sid, s in after.items() if changed.keys() & set(s["incoming"] + [s.get("target")])})
         code = sha256(json.dumps(preview, sort_keys=True).encode()).hexdigest()
@@ -179,22 +195,29 @@ def run(exchange, studies, decisions=None, approval=None):
                            and content(original.meta) == content(shelf[key].meta), "Synchronize local edition first")
                 updates.append(navigated(original, update.meta["navigation"]))
             exchange.keep(tip, updates, "Record reviewed references and discovery trails")
-        return dict(preview, approval=code, applied=bool(approval and changed))
+        return dict(preview, **extra, approval=code, applied=bool(approval and changed))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--home", type=Path, default=os.environ.get("OS_PRIVATE_HOME"))
+    parser.add_argument("--reconcile", nargs="+", help="Selected source IDs for a preview with existing reviews")
+    parser.add_argument("--review", action="store_true", help="Let OS judge unresolved meanings and cache its answers")
     parser.add_argument("--preview", type=Path, help="Local list of reviewed decisions")
     parser.add_argument("--apply", help="Digest of the reviewed preview")
     args = parser.parse_args()
-    if not args.home or (args.apply and not args.preview):
+    if (not args.home or (args.apply and not (args.preview or args.reconcile))
+            or (args.preview and args.reconcile) or (args.review and (args.apply or not args.reconcile))):
         parser.error("Provide the instance home and the original preview file when applying")
     try:
+        invoke = None
+        if args.review:
+            from model_adapter import invoke
         result = run(Exchange(args.home), args.home.parent / "studies",
-                     json.loads(args.preview.read_bytes()) if args.preview else None, args.apply)
+                     json.loads(args.preview.read_bytes()) if args.preview else None, args.apply,
+                     selected=args.reconcile, invoke=invoke)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-    except (ValueError, KeyError, TypeError, OSError, Refused) as exc:
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, Refused) as exc:
         parser.error(str(exc))
 
 

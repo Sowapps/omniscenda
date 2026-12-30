@@ -1,5 +1,13 @@
 # Linked and completed knowledges
 
+## Reconcile a reviewed selection after writing (v1.6.0-r4)
+
+The [decision](../../decisions/README.md#reconciliation-after-writing) covers an explicit selection of published sources on the FORGE. The ordinary reader and the writer have no new privileges. An OS operator previews and applies only reviewed links on the installed edition. This operation never orders a writing or changes its text. A failure to resolve a relation does not hold a publication.
+
+- Use the accepted edition, independent outline findings and cited passages. Reuse an existing confirmed sense across sources and through a reformulation. A matching title is insufficient. Verify correspondence with the actual target introduction before binding. Preserve earlier addresses and decisions. Flag uncertain identities, conflicts, hidden targets, invalid ancestry and stale evidence.
+- Distinguish pending, already published and unresolved destinations. Count distinct readable sources separately from occurrences. Do deterministic work in code. Request independent semantic review only for unanswered questions and reuse unchanged results. Never synthesize a parent from a folder, a mention or a component.
+- Exercise the three starting records and eight named acquisitions, including both pending parents. Verify replay, concurrent editions, cycles, two sources for one subject, public navigation and Markdown on the FORGE. No bulk acquisition or production deployment.
+
 ## Subjects before publication
 
 See the [current contract](../current/links.md#pending-subjects-in-v160-r2) and the [operating guide](../../../app/manual/references.md). Keep broad completion and automatic commissioning outside this increment.
