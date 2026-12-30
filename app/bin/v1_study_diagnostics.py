@@ -5,9 +5,15 @@ from urllib.parse import urlsplit
 from v1_coverage import key
 
 
-def failure(error):
+def failure_code(value):
     """Report only known adapter categories, never exception contents."""
-    codes = ("codex_live_search_missing", "codex_turn_rejected", "codex_protocol_invalid",
+    codes = ("chatgpt_auth_file_invalid", "chatgpt_auth_mode_conflict", "chatgpt_auth_mode_invalid",
+             "chatgpt_native_home_invalid", "chatgpt_service_auth_unconfigured", "codex_ambiguous_answer",
+             "codex_isolated_home_unverified", "codex_isolated_thread_unverified", "codex_protocol_version_unverified",
+             "codex_request_rejected", "codex_requested_client_action", "codex_turn_mismatch",
+             "codex_unexpected_turn_item", "invalid_quota_measurement", "invalid_quota_reserve",
+             "transport-timeout", "codex_search_limit", "codex_protocol_size_limit", "codex_unexpected_research_call",
+             "codex_live_search_missing", "codex_turn_rejected", "codex_protocol_invalid",
              "codex_response_missing", "codex_response_invalid", "chatgpt_account_unverified",
              "quota_exhausted", "quota_reserve", "quota_measurement_unavailable",
              "model_unconfigured", "codex_version_unsupported", "codex_unavailable", "codex_timeout",
@@ -19,10 +25,17 @@ def failure(error):
              "claude_live_search_missing", "claude_native_login_required", "claude_limits_unavailable",
              "claude_subscription_unverified", "claude_paid_usage_not_disabled",
              "claude_isolated_session_unverified")
+    return value if isinstance(value, str) and value in codes else "unclassified"
+
+
+def failure(error):
+    """Match only the provider protocol. Never persist an exception message."""
     if isinstance(error, RuntimeError):
-        for code in codes:
-            if str(error) == f"Provider unavailable ({code}).":
-                return code
+        message = str(error)
+        if message.startswith("Provider unavailable (") and message.endswith(")."):
+            return failure_code(message[len("Provider unavailable ("):-2])
+    if isinstance(error, TimeoutError):
+        return "transport-timeout"
     return "unclassified"
 
 

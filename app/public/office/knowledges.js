@@ -4,6 +4,7 @@ export async function render(ui) {
   const can = op => actor?.founder === true || actor?.actions?.includes(op);
   const statuses = {
     queued: t("En attente", "Waiting"), running: t("En cours", "At work"), delivered: t("Acquise", "Acquired"),
+    interrupted: t("Interrompue", "Interrupted"),
     refused: t("Non acquise", "Not acquired"), stopped: t("Arrêtée", "Stopped"), choice: t("Sens à choisir", "Meaning to choose")
   };
   const time = seconds => new Intl.DateTimeFormat(lang, {dateStyle:"medium", timeStyle:"short"}).format(new Date(seconds * 1000));
@@ -48,6 +49,14 @@ export async function render(ui) {
     const other = reason.match(/treats another subject and stays unpublished: (.*)/i)?.[1];
     if (other) return t("Le texte traite un autre sujet. Il est gardé et reste non publié : ", "The text treats another subject. It is kept and stays unpublished: ") + other;
     const known = [
+      [/^title selection interrupted:/, "Le choix du sujet a été interrompu.", "Subject selection was interrupted."],
+      [/^homonym comparison interrupted:/, "La comparaison des homonymes a été interrompue.", "The comparison of namesakes was interrupted."],
+      [/^subject verification interrupted:/, "La vérification du sujet a été interrompue.", "The subject check was interrupted."],
+      [/^illustration review interrupted:/, "La vérification de l’illustration a été interrompue.", "The illustration check was interrupted."],
+      [/^discovery interrupted:/, "La recherche initiale a été interrompue.", "The initial search was interrupted."],
+      [/^publication receipt unresolved/, "La publication reste à confirmer.", "Publication is awaiting confirmation."],
+      [/^study mandate renewal required/, "La reprise attend le renouvellement du mandat.", "Resumption requires mandate renewal."],
+      [/^the first draft was interrupted/, "La rédaction du premier texte a été interrompue.", "Writing the first draft was interrupted."],
       [/validator refused/, "Le texte ne respecte pas toutes les règles de publication.", "The text does not follow every publication rule."],
       [/time limit/, "Le temps accordé est écoulé.", "The time allowed is over."],
       [/token limit|allowance/, "Le volume accordé est atteint.", "The volume allowed is reached."],

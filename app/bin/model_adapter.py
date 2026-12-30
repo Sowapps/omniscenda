@@ -547,8 +547,6 @@ class _Turn:
             if prior != params:
                 raise _Unavailable("codex_protocol_invalid")
             return response
-        if len(self.handled) >= 20:
-            raise _Unavailable("codex_search_limit")
         data = self.research.dispatch(params["tool"], params["arguments"])
         response = dict(success=True, contentItems=[dict(type="inputText", text=json.dumps(data, ensure_ascii=False))])
         self.handled[call] = (params, response)

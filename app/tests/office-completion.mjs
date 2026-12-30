@@ -20,6 +20,7 @@ try {
     const page = await browser.newPage({viewport, isMobile:mobile, hasTouch:mobile, serviceWorkers:"block", locale:"fr-FR"});
     const posted = [];
     const requests = [{id:"refused", revision:2, status:"refused", title:"Réfraction", complete:true, reason:"a reader would lose something, figure 12"},
+      {id:"pending", revision:2, status:"interrupted", title:"Mercure", reason:"homonym comparison interrupted: codex_timeout"},
       {id:"java", revision:3, status:"choice", title:"Java", at:10, choices:[{meaning:"Un langage de programmation."}, {meaning:"Une île d’Indonésie."}]},
       {id:"dom", revision:1, status:"choice", title:"DOM", at:10, about:"article-1", choices:[{title:"Département d’outre-mer", meaning:"Une collectivité française.", group:"lieux/regions",
         place:"Lieux / Régions"}, {keep:true}]}];
@@ -65,6 +66,14 @@ try {
     const marked = page.locator(".knowledge-completions");
     await marked.getByRole("heading", {name:"Fiches à compléter"}).waitFor();
     await page.getByText("La fiche reste publiée. Éléments qui seraient perdus : nombre 12", {exact:true}).waitFor();
+    const interruption = page.getByText("La comparaison des homonymes a été interrompue.", {exact:true});
+    await interruption.waitFor();
+    assert.equal(await interruption.locator("..").getByText("Interrompue", {exact:true}).count(), 1);
+    assert.equal(await page.getByText(/codex_timeout/).count(), 0);
+    if (process.env.OS_CAPTURE_DIR) {
+      await interruption.scrollIntoViewIfNeeded();
+      await page.screenshot({path:join(process.env.OS_CAPTURE_DIR, "interrupted-" + viewport.width + ".png")});
+    }
     assert.deepEqual(posted, []);
     assert.equal(await marked.getByRole("button").count(), 6);
     await marked.getByText("Voir les autres fiches (1)").click();

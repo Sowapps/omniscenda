@@ -16,7 +16,7 @@ import time
 
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
-DELIVERY = 120  # Seconds kept for the checks, the layout and the delivery, measured between 40 and 60.
+DELIVERY = 120  # Separate post-acceptance budget for checks, layout and delivery.
 MANDATE, EXTENSION = 900, 6 * 3600  # Renew a mandate that ends within a run, for as long as a new one lasts.
 BUSY = 30       # Seconds before a new try on a busy host. Nothing is paid yet.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
@@ -25,6 +25,18 @@ REASONS = {"time-limit": "time limit reached", "token-limit": "token limit reach
            "no-progress": "the author returned the same text again", "validation-refused": "the validator refused the text"}
 CLIENT = ("OS_MODEL_PROVIDER", "OS_MODEL_NAME")
 DEFAULTS = dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus")
+
+
+CHECKS = ("title selection", "homonym comparison", "subject verification", "illustration review", "discovery")
+
+
+def interrupted_check(reason):
+    """Only recognize explicit, bounded check labels from the worker."""
+    name, separator, code = reason.partition(" interrupted: ")
+    if separator and name in CHECKS:
+        from v1_study_diagnostics import failure_code
+        return name, failure_code(code)
+    return None, None
 
 
 class Stop(Exception):
@@ -199,13 +211,22 @@ class StudyRun:
             # OS itself goes back to the last complete text when only its repair was interrupted.
             kept = study and any(s.get("rejection") == "selection" for s in study.get("editorial", {}).get("retired", []))
             lost = study and study["turns"] and study["turns"][0]["status"] != "done" and not kept
-            # A publication cut before its receipt is never replayed. Keep it for inspection and start again.
-            stuck = study and study["phase"] == "reconcile"
-            if stuck:
-                self.progress("the earlier publication was cut, a new text starts")
-            if not lost and not stuck and (study and study["phase"] == "published" or self.current_mandate(last, bool(study and study["turns"]))):
+            if study and study["phase"] == "reconcile":
+                # Only OS can attest a failed job without effects. A possible
+                # publication must never trigger another draft or delivery.
                 self.same_client(last)
-                return last
+                result = self.investigate(last, "reconcile")
+                need(not result.returncode, "publication receipt unresolved")
+                study = self.study(last)
+                need(study and study["phase"] == "held" and study.get("reconciled"),
+                     "publication receipt unresolved")
+                lost = False
+            if not lost:
+                written = bool(study and study["turns"])
+                if study and study["phase"] == "published" or self.current_mandate(last, written):
+                    self.same_client(last)
+                    return last
+                need(not written, "study mandate renewal required")
         name = f'revise-{self.article["id"].rpartition("-")[2][:12]}-r{self.article["revision"]}-{len(self.state["homes"]) + 1}'
         home = self.place / name
         self.save(homes=[*self.state["homes"], str(home)], clients=self.state.get("clients", {}) | {str(home): {name: os.environ.get(name) for name in CLIENT}})
@@ -245,7 +266,7 @@ class StudyRun:
             if renewed.returncode:
                 if fresh:
                     done[-1].unlink()
-                self.progress("mandate not renewed, a new text starts: " + renewed.stderr.strip()[-200:])
+                self.progress("mandate not renewed: " + renewed.stderr.strip()[-200:])
                 return False
         return True
 
@@ -282,7 +303,16 @@ class StudyRun:
                 lost = home / "recover.json"
             if self.article.get("outline"):
                 private(home / "outline.json", self.article["outline"])
-            deadline = int(self.started + minutes * 60 - DELIVERY)
+            if len(self.state["homes"]) > 1 and not (home / "interrupted-leads.json").exists():
+                previous = self.study(Path(self.state["homes"][-2]))
+                if previous and previous.get("turns") and previous["turns"][0]["status"] == "failed":
+                    addresses = list(dict.fromkeys(action["address"] for action in previous.get("agentActions", [])
+                                      if action.get("ok") and action.get("segments")
+                                      and str(action.get("address", "")).startswith("https://")
+                                      and len(action["address"]) <= 1024))
+                    if addresses:
+                        private(home / "interrupted-leads.json", dict(target=previous["target"], addresses=addresses[:10]))
+            deadline = int(self.started + minutes * 60)
             before, stalled = None, 0
             while True:
                 from v1_editorial import volume
@@ -307,10 +337,12 @@ class StudyRun:
                     raise Stop(REASONS.get(done.stderr.strip().rpartition(" ")[2].strip("."), "allowance reached"))
                 reason = study.get("editorial", {}).get("reason")
                 failure = next((t.get("failure") for t in reversed(list(self.current(home))) if t["status"] == "failed"), None)
+                if study["turns"] and study["turns"][0]["status"] == "failed":
+                    raise Stop(f"the first draft was interrupted ({failure or 'unclassified'}). Inspect the receipt before resuming")
                 seen = (reason, len(list(self.current(home))))
                 stalled = stalled + 1 if seen == before else 0
                 before = seen
-                need(time.time() + 60 < deadline, "time limit reached")
+                need(time.time() < deadline, "time limit reached")
                 need(reason not in REASONS, REASONS.get(reason))
                 need(study["turns"] or not done.returncode, "OS refused to start: " + done.stderr.strip()[-300:])
                 need(study["turns"] and study["turns"][0]["status"] == "done",

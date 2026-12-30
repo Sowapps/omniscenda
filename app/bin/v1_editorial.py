@@ -891,9 +891,9 @@ def volume(turn):
 
 
 def exhausted(study, dispatches, *, first=False, reading=False):
-    """Stop before a turn that would exceed the owner's time or token allowance."""
+    """Price the next role separately. An estimate guides a viable turn without vetoing it."""
     state = study.state
-    if getattr(study, "deadline", None) is not None and time() + 60 > study.deadline:
+    if getattr(study, "deadline", None) is not None and time() >= study.deadline:
         return "time-limit"
     if getattr(study, "tokens", None) is not None:
         ledger = state.get("editorial", dict(steps=[]))
@@ -907,8 +907,24 @@ def exhausted(study, dispatches, *, first=False, reading=False):
         if reading and readings:
             # Of 58 measured later readings of a text, none cost over 1.46 times its largest earlier one.
             following = 3 * max(readings) // 2
-        if used + dispatches * following > study.tokens:
+        remaining = study.tokens - used
+        target = remaining // max(1, dispatches)
+        study.guide = (f"Acquisition allowance: {study.tokens} tokens. Counted so far: {used}. "
+                       f"Remaining across roles: {remaining}. Aim below {min(following, target)} for your role. "
+                       "Complete all essential checks. Avoid redundant context and use targeted changes.")
+        # Do not speculate about unmeasured dispatches. For known costs price a lean,
+        # role-specific turn, with the original prudential estimate shown as guidance.
+        known = [t for t in state["turns"] + [t for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]
+                 if volume(t)]
+        measured = bool(known) and all(t.get("usage", {}).get("total_tokens") for t in known)
+        # Measured prior work informs guidance only. Preserve conservative accounting
+        # for an unpriced first request or an earlier dispatch missing its charge.
+        minimum = 1 if measured else UNMEASURED
+        if remaining < minimum:
+            state["allowanceStop"] = dict(remaining=remaining, estimated=following, roles=dispatches,
+                                          minimum=minimum, reason="exhausted" if measured else "unpriced")
             return "token-limit"
+        state.pop("allowanceStop", None)
     return None
 
 

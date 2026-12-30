@@ -147,6 +147,37 @@ class Titles(unittest.TestCase):
             with self.assertRaisesRegex(Problem, "No readable published knowledge"):
                 self.call("K02", FOUNDER, title="Même titre", complete=True)
 
+    def test_uncertain_publication_never_starts_another_draft(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        run = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X"), 0,
+                                         self.root / "study", self.root)
+        run.save(homes=[str(self.home)])
+        state = dict(phase="reconcile", turns=[dict(status="done")])
+        with patch.object(run, "study", return_value=state), patch.object(run, "investigate") as check:
+            check.return_value = SimpleNamespace(returncode=1)
+            with self.assertRaisesRegex(title_acquisition.Stop, "publication receipt unresolved"):
+                run.edit(15, 1500000)
+            check.assert_called_once_with(self.home, "reconcile")
+            self.assertEqual(run.state["homes"], [str(self.home)])
+            check.return_value = SimpleNamespace(returncode=0)
+            check_state = dict(state, phase="held", reconciled=dict(requests=1))
+            with patch.object(run, "study", side_effect=[state, check_state]):
+                self.assertEqual(run.home(), self.home)
+            self.assertEqual(run.state["homes"], [str(self.home)])
+
+    def test_interruption_is_visible_and_never_redispatched_as_an_opinion(self):
+        def acquire(row):
+            raise exchange.Refused("the first draft was interrupted (codex_timeout)")
+        self.call("K02", FOUNDER, title="Sablier")
+        service = self.service(acquire=acquire)
+        service.step_write()
+        self.assertFalse(service.step_write())
+        receipt = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(receipt["status"], "interrupted")
+        self.assertIn("codex_timeout", receipt["reason"])
+        self.assertLessEqual(receipt["started"], receipt["updated"])
+
     def test_service_acquires_when_the_time_has_come(self):
         clock = [time.time()]
         self.call("K02", FOUNDER, titles=["Levure", "Enzyme"])
@@ -212,7 +243,10 @@ class Titles(unittest.TestCase):
             raise exchange.Refused("the first draft was interrupted (rate limit)")
 
         self.assertFalse(self.service(acquire=acquire, probe=lambda: answers.pop(0)).step_write())
-        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
+        item = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(item["status"], "queued")
+        from acquisition_report import explain
+        self.assertEqual(explain(item, {}, 0)["cause"], "rate-limit")
 
     def test_a_sign_of_life_adds_nothing_to_the_store(self):
         def size():
@@ -865,6 +899,69 @@ class Titles(unittest.TestCase):
         self.assertEqual(len(seen), 12)
         self.assertLessEqual(max(b - a for a, b in zip(seen, seen[1:])), 3602)
 
+    def test_provider_error_during_comparison_is_reported_as_an_interruption(self):
+        import acquisition_report
+        def acquire(row):
+            reason = title_acquisition.failed_check("homonym comparison", RuntimeError("Provider unavailable (codex_timeout)."))
+            raise exchange.Refused(str(reason))
+        self.call("K02", FOUNDER, title="Sablier")
+        self.service(acquire=acquire).step_write()
+        item = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(item["status"], "interrupted")
+        result = acquisition_report.explain(item, {}, 0)
+        self.assertEqual((result["check"], result["cause"]), ("homonym comparison", "codex_timeout"))
+
+    def test_no_delivery_dispatch_after_expiration(self):
+        trade = self.trade()
+        key = "article-" + "c"*24
+        _, entry = self.fake_run(key, "Exemple", [])
+        study = dict(outcome=dict(article=key, articleRevision=1))
+        with patch.object(title_acquisition, "accepted", return_value=entry):
+            for old, left, expected in ((0, 100, "time limit"), (time.time()+60, 0, "token limit")):
+                with self.assertRaisesRegex(Stop, expected):
+                    title_acquisition.finish(trade, study, self.root, "physique/optique",
+                            self.fail, self.fail, self.root, deadline=old, remaining=left, meaning="Sens")
+
+    def test_a_charged_layout_leaves_no_room_to_dispatch_on_retry(self):
+        trade = self.trade()
+        key = "article-" + "c"*24
+        _, entry = self.fake_run(key, "Exemple", [])
+        study = dict(outcome=dict(article=key, articleRevision=1))
+        for name in ("layout.json", "delivery-usage.json"):
+            (self.root / name).write_text(json.dumps(dict(tokens=10, pending="DeliveryLimit")))
+            self.assertEqual(title_acquisition.delivery_spent(self.root), 10)
+        def attempt(folder, record, invoke, say):
+            with self.assertRaisesRegex(title_acquisition.DeliveryLimit, "token limit"):
+                invoke("prompt", {}, "provider-default", "low", 1)
+            return dict(tokens=10, layout=None)
+        with patch.object(title_acquisition, "accepted", return_value=entry), patch.object(
+                title_acquisition, "layout_once", attempt), patch.object(trade, "accept"):
+            result = title_acquisition.finish(trade, study, self.root, "physique/optique",
+                         self.fail, self.fail, self.root, deadline=time.time()+60, remaining=10)
+        self.assertEqual(result[-1], 10)
+
+    def test_layout_skipped_for_time_can_be_retried_during_delivery(self):
+        record = dict(lead="Exemple. " * 900, title="Exemple", sections=[])
+        def late(*args, **kwargs):
+            raise title_acquisition.DeliveryLimit("time limit reached during delivery")
+        row = title_acquisition.layout_once(self.root, record, late, lambda *args: None)
+        self.assertEqual(row["pending"], "DeliveryLimit")
+        with patch.object(title_acquisition, "laid_out", return_value=None) as layout:
+            for _ in range(2):
+                result = title_acquisition.layout_once(self.root, record, late, lambda *args: None)
+                self.assertNotIn("pending", result)
+            layout.assert_called_once()
+
+    def test_visible_delivery_without_a_layout_receipt_never_invokes_a_model(self):
+        trade = self.trade()
+        _, _, key = self.acquire("Sujet hors programme", model(), trade)
+        entry = exchange.Catalogue(trade.current()).dossiers()[key].entry
+        study = dict(outcome=dict(article=key, articleRevision=1))
+        with patch.object(title_acquisition, "accepted", return_value=entry), patch.object(
+                title_acquisition, "layout_once", side_effect=AssertionError("duplicate layout")):
+            self.assertEqual(title_acquisition.finish(trade, study, self.root, "physique/optique",
+                             self.fail, self.fail, self.root, deadline=0, remaining=0), (key, 1, 0))
+
     def test_a_layout_is_paid_once_when_the_delivery_is_tried_again(self):
         paid, trade = [], self.trade()
 
@@ -1180,6 +1277,12 @@ class Titles(unittest.TestCase):
 
     def test_the_code_folder_stays_the_same(self):
         def seal():
+            if not (APP.parent / ".git").exists():
+                # verify-v1 supplies the exact application archive without a Git index.
+                from hashlib import sha256
+                return {str(p.relative_to(APP)): (p.stat().st_mode, sha256(p.read_bytes()).digest())
+                        for child in APP.iterdir() if child.name not in {"var", "vendor"}
+                        for p in (child.rglob("*") if child.is_dir() else [child]) if p.is_file()}
             files = sp.run(["git", "ls-files", "-s", "app"], cwd=APP.parent, capture_output=True, check=True).stdout
             return files, sp.run(["git", "status", "--porcelain", "--", "app/catalogue", "app/src"], cwd=APP.parent, capture_output=True, check=True).stdout
 
