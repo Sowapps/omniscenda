@@ -4,6 +4,10 @@
 
 The operator approved sending the accepted batch at normal stop, recovering unfinished transfers at startup and reporting failures. The [existing exchange owner](../specifications/current/exchange.md#stopping-and-restarting) handles both boundaries. This preserves the [batch rules](../specifications/target/exchange.md#sending) without a permanent service. A stopped queue stays stopped. Publication while the service remains off is outside this decision.
 
+## Reconciliation after writing
+
+On 30 December 2026 the operator approved OS-RACCORDEMENT v1, [v1.6.0-r4](../specifications/target/links.md#reconcile-a-reviewed-selection-after-writing-v160-r4). The two pending parent links remained unresolved when their new descriptions differed from their reviewed names. OS must verify meanings independently, keep the old address, reconcile existing publications and expose approved missing subjects. Only the three starting records and eight named acquisitions on the FORGE are authorized. Automatic commissioning remains outside this decision.
+
 ## Missing destinations and source trails
 
 On 29 December 2026 the operator approved [subjects before publication](../specifications/target/links.md#subjects-before-publication) for the forge. A reader needs to distinguish catalogue placement, parentage and inclusion, and to trace a reference beyond a technical file. The supervisor needs an inventory of missing destinations by distinct source. An automatic threshold remains a future option. No acquisition is authorized by this decision.

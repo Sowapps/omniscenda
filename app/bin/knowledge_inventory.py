@@ -1,11 +1,13 @@
 """Read-only inventory of outline proposals and lexical mentions in current knowledges."""
 import json
+from itertools import islice, product
 from unicodedata import normalize
 
 from knowledge_edition import readable
 from v1_core import digest as edition_digest
-from v1_granularity import KINDS, passages as cited_parts
+from v1_granularity import KINDS, passages as cited_parts, review_stamp
 from v1_layout import digest, texts
+from v1_subjects import alike
 from v1_links import Names, around, passages, short, usable
 
 
@@ -35,12 +37,57 @@ def proof(record, finding):
     return dict(part=number - 1, digest=digest(part["text"]), quote=quote, refs=list(part["refs"]))
 
 
-def proposals(folder, records, issues):
+def matches_review(record, records, topics, review, names, dossiers):
+    """A numbered finding cannot authenticate a modified proposal on its own."""
+    if "topics" in review:
+        return review["topics"] == edition_digest(topics)
+    rows = []
+    for topic, finding in zip(topics, review["findings"]):
+        row = dict(number=finding["number"], topic=topic, resolution=finding.get("resolution"))
+        if row["resolution"] == "candidate":
+            key = finding.get("target")
+            if isinstance(key, str) and key in records:
+                keys = [key]
+            elif key is None and finding.get("status") == "open" and isinstance(topic, dict) and text_field(topic.get("title")):
+                # Earlier open findings omitted the candidate. Verify the whole receipt,
+                # never upgrade the open finding to a link.
+                aliases = {}
+                for k, meta in names.items():
+                    earlier = [old["title"] for old in dossiers[k].entry.get("versions", [])
+                               if old.get("id") == k and readable(old)]
+                    aliases[k] = (meta["forms"] + earlier, None)
+                # Old aliases were not versioned. Prefer known matches, then consult
+                # retained editions even when none of their names survived.
+                preferred = alike([topic["title"]], aliases)
+                keys = list(dict.fromkeys([*preferred, *(k for k in records if dossiers[k].entry.get("versions")),
+                                           *records]))
+                keys.remove(record["id"])
+            else:
+                return False
+            versions = []
+            for k in keys:
+                for target in [records[k], *reversed(dossiers[k].entry.get("versions", []))]:
+                    if not readable(target) or target["id"] != k:
+                        continue
+                    candidate = dict(id=k, revision=target["revision"], title=target["title"], introduction=target["lead"][:800])
+                    versions.append(dict(row, candidate=candidate))
+            rows.append(versions)
+        else:
+            rows.append([row])
+    # Historical introductions can authenticate the old outline only. Matching a link
+    # still requires current evidence below. Bound work for ambiguous legacy records.
+    return any(review.get("stamp") == review_stamp(record, list(group), legacy="additions" not in review)
+               for group in islice(product(*rows), 4096))
+
+
+def proposals(folder, records, issues, *, names, dossiers, selected=None):
     """Join numbered findings to their outline only for the exact delivered edition."""
     if not (folder / "outline-review.json").exists():
         return
     delivered = object_at(folder / "state.json").get("delivered")
     source = delivered.get("article") if isinstance(delivered, dict) else None
+    if selected is not None and isinstance(source, str) and source not in selected:
+        return
     if not isinstance(source, str) or source not in records:
         issues.append(dict(study=folder.name, reason="no-current-source"))
         return
@@ -60,6 +107,10 @@ def proposals(folder, records, issues):
             or any(not isinstance(f, dict) or type(f.get("number")) is not int or f["number"] != n
                    for n, f in enumerate(findings, 1))):
         issues.append(dict(study=folder.name, reason="outline-review-mismatch"))
+        return
+
+    if not matches_review(record, records, topics, review, names, dossiers):
+        issues.append(dict(study=folder.name, reason="unverified-outline"))
         return
 
     for i, lead in enumerate(review.get("additions", []), len(topics) + 1):
@@ -86,9 +137,10 @@ def proposals(folder, records, issues):
             issues.append(dict(study=folder.name, number=number, reason="unverified-proof"))
         target, identity = finding.get("target"), finding.get("identity")
         current = records.get(target) if isinstance(target, str) and target != source else None
-        if (evidence and finding["resolution"] == "candidate" and current
+        verified = (evidence and finding["resolution"] == "candidate" and current
                 and type(finding.get("revision")) is int and finding["revision"] == current["revision"]
-                and isinstance(identity, str) and len(identity) >= 12 and identity in current["lead"]):
+                and isinstance(identity, str) and len(identity) >= 12 and identity in current["lead"])
+        if verified and selected is None:
             continue
         title = normalize("NFC", " ".join(topic["title"].split()))
         yield title, dict(study=folder.name, number=number, source=source, revision=revision,
@@ -98,7 +150,7 @@ def proposals(folder, records, issues):
                           review_pending=review.get("pending"),
                           reviewed_target=target if isinstance(target, str) else None,
                           reviewed_target_revision=finding.get("revision") if type(finding.get("revision")) is int else None,
-                          evidence=evidence)
+                          evidence=evidence, **({"verified": True} if verified else {}))
 
 
 def names_for(title, metadata):
@@ -124,7 +176,7 @@ def proposed_names(title, rows):
     return names
 
 
-def inventory(dossiers, studies):
+def inventory(dossiers, studies, *, selected=None):
     """Return topics, passages and study issues as JSON data for private review.
 
     Text locators use zero-based part numbers (lead first), SHA-256 digests
@@ -142,7 +194,7 @@ def inventory(dossiers, studies):
     if studies.is_dir():
         for folder in sorted(studies.iterdir()):
             if not folder.is_symlink() and folder.is_dir():
-                for title, row in proposals(folder, records, issues):
+                for title, row in proposals(folder, records, issues, selected=selected, names=names, dossiers=dossiers):
                     grouped.setdefault(title, []).append(row)
     else:
         issues.append(dict(reason="studies-unavailable"))
@@ -203,6 +255,8 @@ def inventory(dossiers, studies):
             names["reserved"] = dict(proper=False, forms=reserved)
         matcher = Names(names)
         for key, record in records.items():
+            if selected is not None and key not in selected:
+                continue
             raw = dossiers[key].layout
             layout = json.loads(raw) if raw else None
             parts = [text.strip() for text in texts(record)]
