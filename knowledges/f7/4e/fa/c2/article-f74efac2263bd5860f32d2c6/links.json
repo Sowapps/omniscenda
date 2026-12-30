@@ -1,9 +1,28 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f1f7b2df06fb255cde8a005e2a042c650098a76ad3f26323be3d5df3a5c0285a": [
+      [
+        3,
+        13,
+        "article-9060673fb28f8f0db5e9431d"
+      ]
+    ]
+  },
+  "refused": {
+    "f1f7b2df06fb255cde8a005e2a042c650098a76ad3f26323be3d5df3a5c0285a": [
+      [
+        560,
+        570,
+        "article-3b2cc88dd2879e353d4d6ebc"
+      ]
+    ]
+  },
   "names": {
     "title": "Pression atmosphérique",
+    "proper": false,
     "forms": [
+      "Pression atmosphérique",
+      "pressions atmosphériques",
       "pression de l’air"
     ]
   }
