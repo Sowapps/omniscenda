@@ -10,6 +10,11 @@
         350,
         357,
         "article-5da765ee39ffac074e923321"
+      ],
+      [
+        362,
+        369,
+        "article-c1f43f19f527c07e0954eb22"
       ]
     ],
     "87bec3fd6d726858bd2cf6241e710e107932b928679b8014345012b4bef5fe3b": [
@@ -27,7 +32,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "87bec3fd6d726858bd2cf6241e710e107932b928679b8014345012b4bef5fe3b": [
+      [
+        618,
+        625,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Accélération",
     "proper": false,
