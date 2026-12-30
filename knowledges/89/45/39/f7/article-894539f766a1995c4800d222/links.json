@@ -31,6 +31,11 @@
     ],
     "bb1e0c8288c69df07514a3cb03eaa4832875487450e80e8aa08f4ea8f37a86a0": [
       [
+        172,
+        181,
+        "article-561c1a76bdc7a4b2e145925a"
+      ],
+      [
         487,
         495,
         "article-076d35a96c70eaf127425d4d"
@@ -56,7 +61,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "776716df94747fc8fd8f47ffe2b008f98dcfa7973cac072e6f4763d6937a7bb5": [
+      [
+        397,
+        427,
+        "article-28ab23853f79a692ffdb7907"
+      ]
+    ]
+  },
   "names": {
     "title": "Fibre alimentaire",
     "proper": false,
