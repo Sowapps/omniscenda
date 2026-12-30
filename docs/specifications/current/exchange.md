@@ -10,6 +10,8 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 ### Independent version selection
 
+The API, worker and trusted host verify the configured knowledge root against the instance binding. The host checks a fresh loopback response with the selected code revision as well as the sealed tree. H08 accepts only observations with that verification.
+
 H07 records a supervisor request for code or knowledge on the bound instance. H08 reads recent receipts, one specific request or the latest observed pair of slots. The observation expires after five minutes. Each intent expires after one hour. [Preparation and approval](../../guides/administration.md#select-one-component) are separate host steps. The isolated adapter accepts only host-prepared compatible code, or a revision in confirmed knowledge history. It checks the reference again, current grants, unsettled work, the previous pair and the schedule. The web service never runs the selected code.
 
 The adapter records the previous pair, retains the old slot and edition, pauses automatic transfers and switches only one component. A verification failure restores the previous pair. A process cut leaves an explicit recovery state. A historical edition preserves withdrawals and stays selected through rebuilds. Its local and remote branch tips do not move. Writing waits for an explicit restart of reception and a successful update. A code switch preserves the previous exchange mode. These controls do not replace hosting backups, operator authorization or verification of the deployed application.

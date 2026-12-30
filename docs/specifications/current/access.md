@@ -2,6 +2,8 @@
 
 ## Supervisor identity and limits
 
+The client distinguishes valid authentication from a verified binding and denies control without both. Each client request identifies the expected installation. A supervisor's authenticated API write on a bound installation must carry the correct instance header. This check precedes replay. H02 distinguishes the title scheduler's last observed poll from a writer heartbeat. A missing or stale scheduler observation is unknown.
+
 Granted H02 reads a bounded, domain-filtered application error report and component observations. It excludes identities, payloads and server logs. The operational client reuses existing programme controls and their pause protections. Missing or stale measurements remain unknown. See the [diagnostic guide](../../guides/administration.md#remote-operations).
 
 The [administration client](../../../app/bin/admin.py) checks O01 and all pages of O06 against H01 (`GET /v1/administration/identity`). An independently granted observer can check the configured reference on the same instance and domain, even after the supervisor credential stops working. A refused or unavailable observation does not establish absence. The [setup procedure](../../guides/administration.md#bind-the-instance) and [two-origin trial](../../../app/tests/v1-administration.py) cover separation, expiry, revoked access and client handover.

@@ -23,7 +23,9 @@ For an authorized installation the owner selects a unique, stable instance ID an
 
 The supervisor needs its own H01 grant alongside its permitted operational grants. An owner-only JSON client profile outside the checkout contains the same first three identifiers, the trusted HTTPS `origin` without a path and absolute `keyFile` and optional `lookupFile` paths. Each points to a separate private, owner-only credential. HTTP is for numeric loopback trials only. Run `python3 -IB app/bin/admin.py PROFILE identity`. No redirect is followed. Verify identity before and after a client transfer. The observer never executes commands in place of the supervisor.
 
-Only a verified supervisor returns success. On credential failure the observer can distinguish an absent account, a conflicting identity, suspension, expiry or missing key. Without a trusted answer the result is unknown. A grant or account change always follows the normal [account procedure](../../app/manual/accounts.md). This operation cannot issue credentials or change access.
+Only a verified and bound supervisor returns success. Every request carries the expected installation in `X-OS-Instance`, including programme writes. The server checks it before replay or execution. A successful O01 with a missing H01 still reports valid authentication and available actions, with `bound` false. On credential failure the observer can distinguish an absent account, a conflicting identity, suspension, expiry or missing key. Without a trusted answer the result is unknown. A grant or account change always follows the normal [account procedure](../../app/manual/accounts.md). This operation cannot issue credentials or change access.
+
+For knowledge controls set `knowledgeHome` in the same binding to the canonical absolute path of this installation's knowledge directory. Bind the same path in the host policy. The owner checks that no other installation shares that directory. A missing or mismatched path prevents these operations.
 
 ## Operations and boundaries
 
@@ -70,6 +72,8 @@ For an authorized local exchange, `receive` and `send` can change stored state. 
 Restoring an older release does not rewind the knowledge edition. Ordinary exchange retains higher revisions and withdrawals.
 
 ### Select one component
+
+The host policy also specifies `probePort`, the numeric loopback port of the web process serving the installation. Include a plain `revision.txt` containing the full code commit at the root of each immutable web slot before sealing it. Never place secrets in this marker. The adapter checks the served marker over HTTP without redirects before and after the switch. A stale web process triggers recovery. This test assumes an isolated web root with a dedicated loopback listener.
 
 The [host adapter](../../app/bin/release_host.py) below is for isolated FORGE rehearsals with prebuilt slots. It does not control the production host.
 

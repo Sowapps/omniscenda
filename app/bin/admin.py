@@ -42,6 +42,8 @@ class Client:
             key = private_text(self.profile[credential])
         except FileNotFoundError:
             raise Refusal("missing-key") from None
+        except (OSError, ValueError):
+            raise Refusal("unreadable-key") from None
         if not re.fullmatch("[0-9a-f]{64}", key):
             raise Refusal("invalid-key")
         method, path = OPERATIONS[op]["route"].split()
@@ -53,7 +55,8 @@ class Client:
             if value in (".", ".."):
                 raise ValueError("Invalid path")
             path = path.replace("{" + field + "}", value)
-        headers = {"Authorization": "Bearer " + key, "Accept": "application/json"}
+        headers = {"Authorization": "Bearer " + key, "Accept": "application/json",
+                   "X-OS-Instance": self.instance}
         body = None
         if method == "POST":
             headers.update({"Idempotency-Key": identifier(token), "Content-Type": "application/json"})
@@ -91,7 +94,8 @@ class Client:
             try:
                 status = self.lookup("keyFile")
             except Refusal as exc:
-                result = {"status": "unknown", "authentication": "unverified", "binding": exc.status}
+                result = {"status": "unknown", "authentication": "verified", "binding": exc.status,
+                          "bound": False, "actions": me["actions"], "ceilings": me["ceilings"]}
             else:
                 if status.get("actorId") != me["id"] or status["status"] != "active":
                     raise Refusal("identity-mismatch")
@@ -102,7 +106,7 @@ class Client:
                         raise Refusal("incomplete-grants")
                     grants["items"].extend(page["items"])
                     grants["next"] = page.get("next")
-                return dict(status, authentication="verified", actions=me["actions"],
+                return dict(status, authentication="verified", bound=True, actions=me["actions"],
                             ceilings=me["ceilings"], grants=grants)
         try:
             return dict(self.lookup("lookupFile"), **{k:v for k,v in result.items() if k != "status"})
@@ -123,7 +127,7 @@ class Client:
         identity = self.identity()
         if op == "identity":
             return identity
-        if identity["authentication"] != "verified" or op not in identity["actions"]:
+        if not identity.get("bound") or op not in identity["actions"]:
             raise Refusal("not-granted")
         return self.request(op, fields, token)
 
@@ -156,7 +160,7 @@ def main():
             return 0 if left == right else 2
         result = client.perform(args.action, data, args.request_id)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
-        return 0 if result.get("authentication", "verified") == "verified" else 1
+        return 0 if args.action != "identity" or result.get("bound") else 1
     except (OSError, ValueError, KeyError, TypeError, Problem, http.client.HTTPException, Refusal) as exc:
         reason = exc.status if isinstance(exc, Refusal) else "unverified"
         print(json.dumps({"status": "unknown", "reason": reason}), file=sys.stderr)

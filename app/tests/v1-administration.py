@@ -26,6 +26,8 @@ class Site(handoff["HandoffTest"]):
         self.name = name
         self.observer, key = self.actor("observer", ["H01"], service=True)
         self.binding = dict(instance=name, domain="general", identityRef="astra", observer=self.observer)
+        if exchange:
+            self.binding["knowledgeHome"] = str(exchange.folder)
         self.private("administration.json", self.binding)
         self.start_http()
         self.profile = dict(origin=self.origin, instance=name, domain="general",
@@ -103,7 +105,10 @@ class Administration(unittest.TestCase):
         client = site.designate({"A02", "H01"})
         self.assertIn("A02", client.identity()["actions"])
         site.owner("O08", id=site.grant["id"], revision=1, reason="trial")
-        self.assertNotEqual(client.identity()["authentication"], "verified")
+        result = client.identity()
+        self.assertEqual(result["authentication"], "verified")
+        self.assertFalse(result["bound"])
+        self.assertNotIn("A02", result["actions"])
         with self.assertRaises(Refusal):
             client.perform("A02", {})
 
@@ -137,6 +142,7 @@ class Administration(unittest.TestCase):
         self.assertNotIn("secret-reference", json.dumps(report))
         self.assertNotIn(site.actor_id, json.dumps(report))
         self.assertEqual(report["components"]["decoder"]["state"], "unknown")
+        self.assertEqual(report["components"]["scheduler"]["state"], "unknown")
         self.assertIsNone(report["providerWindows"])
         with self.assertRaises(Refusal):
             client.request("H02", {"seconds": 86401})
@@ -148,7 +154,9 @@ class Administration(unittest.TestCase):
         site.private("knowledge-service.json", dict(seen=now, measured=now, model=True, writing=2,
                      windows={"10080": {"used": 33, "renews": now+7000}}))
         site.private("decoder-health.json", dict(seen=now, healthy=False))
+        site.private("scheduler-health.json", dict(seen=now, stopped=True))
         result = client.request("H02", {})
+        self.assertEqual(result["components"]["scheduler"]["state"], "stopped")
         self.assertEqual(result["components"]["writer"]["working"], 2)
         self.assertEqual(result["components"]["decoder"]["state"], "failed")
         self.assertEqual(result["providerWindows"][0]["usedPercent"], 33)
@@ -271,7 +279,7 @@ class Administration(unittest.TestCase):
         self.source = root / "source.git"
         self.source.mkdir()
         self.git("init", "--quiet", "-b", "stable")
-        self.policy = dict(instance=site.name, tagOnly=False, releases={})
+        self.policy = dict(instance=site.name, tagOnly=False, releases={}, knowledgeHome=str(fixture.production.folder))
         codes = []
         for number in ("1", "2"):
             page = self.source / "version.txt"
@@ -284,10 +292,23 @@ class Administration(unittest.TestCase):
             slot = root / "releases" / code
             slot.mkdir(parents=True)
             (slot / page.name).write_bytes(page.read_bytes())
+            (slot / "revision.txt").write_text(code)
             self.policy["releases"][code] = dict(format=1, digest=seal(slot))
             codes.append(code)
         self.old, self.new = codes
         replace_link(root / "current", self.old)
+        from http.server import HTTPServer, SimpleHTTPRequestHandler
+        import threading
+        class Handler(SimpleHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+        self.serving = self.host.link
+        server = HTTPServer(("127.0.0.1", 0), lambda *args: Handler(*args, directory=self.serving))
+        self.addCleanup(server.server_close)
+        thread = threading.Thread(target=server.serve_forever, args=(.03,), daemon=True)
+        thread.start()
+        self.addCleanup(server.shutdown)
+        self.policy["probePort"] = server.server_port
         self.policy_path = root / "policy.json"
         self.policy_path.write_text(json.dumps(self.policy))
         self.policy_path.chmod(0o600)
@@ -413,6 +434,39 @@ class Administration(unittest.TestCase):
         with self.assertRaises(Problem):  # The shorter-lived grant expired before application.
             self.host.operate(ticket, commit)
         self.assertTrue(self.client.request("H03", {})["automatic"])
+
+
+    def test_misdirected_write_and_missing_binding(self):
+        site = self.site()
+        client = site.designate()
+        self.assertTrue(client.identity()["bound"])
+        site.private("administration.json", dict(site.binding, instance="different"))
+        with self.assertRaises(Refusal) as failure:
+            client.request("A06", dict(id="sample", revision=1, reason="maintenance"), "wrong-site")
+        self.assertEqual(failure.exception.status, 409)
+        other = self.site("second")
+        limited = other.designate({"A02"})
+        status = limited.identity()
+        self.assertEqual((status["authentication"], status["status"], status["bound"]),
+                         ("verified", "active", False))
+        self.assertIn("A02", status["actions"])
+        Path(other.profile["keyFile"]).chmod(0o644)
+        lost = limited.identity()
+        self.assertEqual((lost["authentication"], lost["status"]), ("unreadable-key", "active"))
+
+    def test_wrong_knowledge_and_stale_runtime(self):
+        fixture, _ = self.hosting()
+        from release_host import Host
+        wrong = Host(self.host.home, self.host.root, fixture.forge)
+        with self.assertRaises(Problem):
+            wrong.operate()
+        self.serving = self.host.link.resolve()
+        ticket = self.select("tag", "v2")
+        self.host.operate(ticket)
+        result = self.host.operate(ticket, self.new)
+        self.assertEqual(result["status"], "restored")
+        self.assertEqual(result["after"]["code"], self.old)
+        self.assertEqual(self.host.link.resolve(), self.serving)
 
 
 if __name__ == "__main__":

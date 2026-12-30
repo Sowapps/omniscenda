@@ -23,7 +23,10 @@ def private_text(path):
 def binding(home):
     try:
         config = json.loads(private_text(home / "administration.json"))
-        return {key: identifier(config[key]) for key in ("instance", "domain", "identityRef", "observer")}
+        result = {key: identifier(config[key]) for key in ("instance", "domain", "identityRef", "observer")}
+        if "knowledgeHome" in config:
+            result["knowledgeHome"] = storage_path(config["knowledgeHome"])
+        return result
     except (OSError, KeyError, ValueError, TypeError, Problem) as exc:
         raise Problem(503, "Administration is not configured.") from exc
 
@@ -50,6 +53,8 @@ def handle(ctx, data):
         from releases import request
         return request(ctx, data)
     if ctx.op in {"H03", "H04", "H05", "H06"}:
+        from knowledge_exchange import Exchange
+        require(config.get("knowledgeHome") == Exchange(ctx.home).folder, "Wrong knowledge folder.", 409)
         from exchange_control import control
         return control(ctx, data)
     raise Problem(403, "Unknown operation.")
@@ -95,6 +100,7 @@ def diagnostics(ctx, data):
     decoder = signal(ctx.home, "decoder-health.json")
     exchange = signal(ctx.home, "exchange-health.json")
     components = {"repository": system_health(ctx, {})["dependencies"]["repository"],
+                  "scheduler": observed(signal(ctx.home, "scheduler-health.json"), ctx.now),
                   "writer": live, "exchange": observed(exchange, ctx.now),
                   "decoder": observed(decoder, ctx.now)}
     if live["state"] == "running":

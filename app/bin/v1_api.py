@@ -257,6 +257,13 @@ def run(message, *, precondition=None):
             require_submission(ctx, data)
             mutating = entry["access"] == "actor" and ((entry["route"] or "").startswith("POST ")
                                                       or op in {"A31","C05","W08","W09","W10"})
+            expected = message.get("expectedInstance")
+            if expected is not None or (mutating and message.get("key") and is_supervisor(ctx.actor)
+                                        and not message.get("cli") and (ctx.home / "administration.json").exists()):
+                from v1_administration import binding as installation
+                config = installation(ctx.home)
+                require(expected == config["instance"] and domain == config["domain"],
+                        "Unexpected installation.", 409)
             cached = None
             durable = None
             origin_replay = None

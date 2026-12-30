@@ -520,6 +520,8 @@ class Service:
         if self.exchange.status().get("historical"):
             return False
         now = self.clock()
+        if exchange_control.configured(self.home):
+            write(self.home / "scheduler-health.json", json.dumps(dict(seen=int(now))).encode())
         if now - self.probed >= PROBE:
             self.model, self.probed = self.probe(), now
         self.pulse()

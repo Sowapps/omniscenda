@@ -88,6 +88,7 @@ def configured(home):
 
 def store(service, change, readonly=False):
     config = binding(service.home)
+    require(config.get("knowledgeHome") == service.exchange.folder, "Wrong knowledge folder.", 409)
     def bound(ctx):
         scoped = Context(ctx.db, ctx.home, ctx.actor, ctx.op, config["domain"], ctx.now)
         return change(scoped, config)

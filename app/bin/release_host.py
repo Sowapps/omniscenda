@@ -1,5 +1,6 @@
 """Host-side release control for prebuilt slots. Never invoked by an HTTP request."""
 import argparse
+import http.client
 import json
 import os
 from pathlib import Path
@@ -42,6 +43,8 @@ class Host:
     def policy(self):
         policy = json.loads(private_text(self.root / "policy.json"))
         require(policy["instance"] == self.instance, "Wrong host.", 403)
+        require(binding(self.home).get("knowledgeHome") == self.exchange.folder
+                == storage_path(policy["knowledgeHome"]), "Wrong knowledge folder.", 409)
         return policy
 
     def checked(self, commit):
@@ -55,12 +58,22 @@ class Host:
         target = os.readlink(self.link)
         code = self.checked(Path(target).name)
         require(target == "releases/" + code, "Invalid release path.")
+        port = self.policy()["probePort"]
+        require(type(port) is int and 0 < port < 65536, "Invalid host probe.")
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+        try:
+            conn.request("GET", "/revision.txt", headers={"Cache-Control": "no-cache"})
+            response = conn.getresponse()
+            require(response.status == 200 and response.read(64).strip() == code.encode("ascii"),
+                    "Serving process has not confirmed the selected revision.", 409)
+        finally:
+            conn.close()
         state = self.exchange.status()
         edition = self.exchange.current().name
         require(EDITION.fullmatch(edition) and edition == state.get("edition")
                 and COMMIT.fullmatch(state.get("commit") or ""), "Unverified edition.")
         pair = dict(code=code, knowledge=state["commit"], edition=edition)
-        report = dict(pair, instance=self.instance, seen=int(time.time()), evidence="active-slots")
+        report = dict(pair, instance=self.instance, seen=int(time.time()), evidence="served-code-and-edition")
         path = storage_path(self.home / "versions.json")
         write(path, json.dumps(report).encode())
         path.chmod(0o600)

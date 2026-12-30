@@ -305,7 +305,8 @@ final class Application
                 $body = json_encode((object)$params, JSON_THROW_ON_ERROR);
             }
             $bindings = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
-            return self::call($home, $op, $body, compact('key','session','token') + ['path'=>(object)$bindings],
+            $expectedInstance = $r->headers->get('x-os-instance');
+            return self::call($home, $op, $body, compact('key','session','token','expectedInstance') + ['path'=>(object)$bindings],
                 $r->isSecure())->prepare($r);
         }
         return new JsonResponse(['error'=>'Unknown operation.'], 404);

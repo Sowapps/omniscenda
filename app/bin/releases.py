@@ -16,14 +16,14 @@ def receipt(row):
 def request(ctx, data):
     if ctx.op == "H08":
         observed = signal(ctx.home, "versions.json")
-        if (observed.get("instance") != data["instance"]
+        if (observed.get("instance") != data["instance"] or observed.get("evidence") != "served-code-and-edition"
                 or not all(isinstance(observed.get(k), str) and COMMIT.fullmatch(observed[k])
                            for k in ("code", "knowledge"))
                 or not re.fullmatch("[0-9a-f]{24}", str(observed.get("edition")))):
             observed = {}
         else:
             observed = {k: observed[k] for k in ("instance", "code", "knowledge", "edition", "seen")}
-            observed["evidence"] = "active-slots"
+            observed["evidence"] = "served-code-and-edition"
         result = dict(instance=data["instance"], versions=observed,
                       fresh=0 <= ctx.now - observed.get("seen", 0) <= 300)
         if "request" in data:
