@@ -1,0 +1,27 @@
+{
+  "texts": {},
+  "refused": {
+    "29e4bc310fa6cafb695b2e143d7ec49679ba785b3bd904541b76c6d6af128850": [
+      [
+        542,
+        547,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "44036eea3562c67d4a659c13a08f39a11a9494e0c1a9c8370ca1abfeb1a3b62f": [
+      [
+        228,
+        233,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Ballet classique",
+    "proper": false,
+    "forms": [
+      "Ballet classique",
+      "ballets classiques"
+    ]
+  }
+}
