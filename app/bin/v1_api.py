@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from storage_path import instance_path, sqlite_path, storage_path
 from v1_core import Context, Problem, canonical, connect, digest, identifier, require
 from v1_contracts import DecimalText, TransportValidation
-from v1_supervision import INSPECTION_READS, is_supervisor
+from v1_supervision import CONTROL_ACTIONS, INSPECTION_READS, READ_ACTIONS, is_supervisor
 from v1_submissions import blocked_actions, require_submission
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -258,12 +258,19 @@ def run(message, *, precondition=None):
             mutating = entry["access"] == "actor" and ((entry["route"] or "").startswith("POST ")
                                                       or op in {"A31","C05","W08","W09","W10"})
             expected = message.get("expectedInstance")
-            if expected is not None or (mutating and message.get("key") and is_supervisor(ctx.actor)
-                                        and not message.get("cli") and (ctx.home / "administration.json").exists()):
+            bound = is_supervisor(ctx.actor) and (ctx.home / "administration.json").exists()
+            designated = bound and op in READ_ACTIONS | CONTROL_ACTIONS
+            check_instance = expected is not None or (bound and mutating and message.get("key") and not message.get("cli"))
+            if check_instance or designated:
                 from v1_administration import binding as installation
                 config = installation(ctx.home)
-                require(expected == config["instance"] and domain == config["domain"],
-                        "Unexpected installation.", 409)
+                if check_instance:
+                    require(expected == config["instance"] and domain == config["domain"],
+                            "Unexpected installation.", 409)
+                if designated:
+                    actor = ctx.get("actor", ctx.user, global_scope=True)
+                    require(domain == config["domain"] and actor["identityRef"] == config["identityRef"],
+                            "Unexpected supervisor.", 403)
             cached = None
             durable = None
             origin_replay = None

@@ -195,7 +195,17 @@ class Administration(unittest.TestCase):
         ctx.save("plan", "sample", dict(status="approved", decisionId="reviewed",
                  programmeId="calendar", deadline=ctx.now+600, sources=[]))
         fields = dict(id="sample", revision=1, reason="maintenance")
+        _, other = site.actor("other", ["A06"])
+        other_client = Client(dict(site.profile, keyFile=str(other)))
+        with self.assertRaises(Refusal) as denied:
+            other_client.request("A06", fields, "pause-1")
+        self.assertEqual(denied.exception.status, 403)
         paused = client.perform("A06", fields, "pause-1")
+        site.private("administration.json", dict(site.binding, identityRef="other"))
+        with self.assertRaises(Refusal) as denied:
+            client.request("A06", fields, "pause-1")
+        self.assertEqual(denied.exception.status, 403)
+        site.private("administration.json", site.binding)
         self.assertEqual(client.perform("A06", fields, "pause-1"), paused)
         result = client.perform("A07", dict(fields, pauseRevision=1), "resume-1")
         self.assertEqual(result["nextRunState"], "explicit-window-required")

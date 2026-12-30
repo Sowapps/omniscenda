@@ -91,10 +91,17 @@ APART = {
 def copy_of(source, folder):
     """The present edition and its branch, without anything private and without the address of the remote."""
     folder.mkdir(mode=0o700, parents=True)
+    import knowledge_exchange as exchange
     name = (source / "current").read_text().strip()
+    if not exchange.EDITION.fullmatch(name):
+        raise ValueError("Invalid source edition")
     sp.run(["git", "clone", "-q", "--bare", str(source / "repository"), str(folder / "repository")], check=True, capture_output=True)
     shutil.copytree(source / "editions" / name, folder / "editions" / name)
+    # Reconstruct only the selection. Never import deployment or transport state.
+    trade = exchange.Exchange(folder=folder, origin="forge")
+    trade.status(edition=name)
     (folder / "current").write_text(name + "\n")
+    trade.current()
 
 
 def exchange_of(place, name="knowledge"):
