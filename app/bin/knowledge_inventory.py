@@ -51,7 +51,12 @@ def matches_review(record, records, topics, review, names, dossiers):
             elif key is None and finding.get("status") == "open" and isinstance(topic, dict) and text_field(topic.get("title")):
                 # Earlier open findings omitted the candidate. Verify the whole receipt,
                 # never upgrade the open finding to a link.
-                keys = alike([topic["title"]], {k: (v["forms"], None) for k, v in names.items()})
+                aliases = {}
+                for k, meta in names.items():
+                    earlier = [old["title"] for old in dossiers[k].entry.get("versions", [])
+                               if old.get("id") == k and readable(old)]
+                    aliases[k] = (meta["forms"] + earlier, None)
+                keys = alike([topic["title"]], aliases)
             else:
                 return False
             versions = []

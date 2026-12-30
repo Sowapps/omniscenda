@@ -195,9 +195,27 @@ class Reconciliation(unittest.TestCase):
         _, subjects, report = self.evaluate(self.a, later, review=self.review)
         self.assertFalse(report["issues"])
         self.assertEqual([s["title"] for s in subjects.values()], ["Orchestra"])
+        renamed = fixtures["packed"](9, fixtures["entry"](9, title="Music maker", revision=2,
+                                      text="Changed title", previous=self.target.entry))
+        homonym = record(10, "Musical instrument", "Different meaning")
+        _, subjects, report = self.evaluate(self.a, renamed, homonym, review=self.review)
+        self.assertFalse(report["issues"])
+        self.assertEqual([s["title"] for s in subjects.values()], ["Orchestra"])
         receipt["stamp"] = "changed"
         path.write_text(json.dumps(receipt))
         self.assertTrue(self.evaluate(self.a, self.target)[2]["issues"])
+
+    def test_unrelated_pending_homonym_does_not_redirect_verified_candidate(self):
+        self.proposal(self.a)
+        updates, subjects, _ = self.evaluate(self.a, review=self.review)
+        pending_sid = next(iter(subjects))
+        other = record(10, "Musical instrument", "An unrelated legal instrument")
+        self.proposal(self.b, resolution="candidate", target=other.identity, revision=1,
+                      identity="An unrelated legal instrument")
+        result, bound, _ = self.evaluate(*updates.values(), self.b, other)
+        self.assertEqual(set(result), {self.b.identity, other.identity})
+        self.assertNotIn("target", bound[pending_sid])
+        self.assertNotEqual(pending_sid, result[other.identity].meta["navigation"]["binding"])
 
     def test_existing_confirmed_target_needs_no_model(self):
         self.proposal(self.a, resolution="candidate", target=self.target.identity, revision=1,

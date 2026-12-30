@@ -116,7 +116,13 @@ def candidates(shelf, topic, rows, selected, subjects):
     if verified:
         # A reviewed candidate is more specific than a title, including former titles.
         matches = {r["reviewed_target"] for r in rows}
-        ids = {sid for sid in ids if sid in subjects and subjects[sid].get("target") in matches | {None}}
+        key, = matches
+        # A pending homonym requires its own evidence. A title alone must not divert
+        # an independently identified publication into that other subject.
+        ids = {sid for sid in ids if sid in subjects and (
+            subjects[sid].get("target") == key or
+            ("target" not in subjects[sid] and
+             subjects_sense(shelf, subjects, sid) == shelf[key].meta.get("meaning")))}
     dest.check(len(ids) <= 1 and ids <= subjects.keys(), "ambiguous subject")
     if ids:
         bound = subjects[next(iter(ids))].get("target")
