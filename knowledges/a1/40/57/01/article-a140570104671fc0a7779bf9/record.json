@@ -1,0 +1,137 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-a140570104671fc0a7779bf9",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le séquençage de l’ARN en vrac (bulk RNA-seq) est une méthode de transcriptomique, c’est-à-dire d’étude des ARN présents dans un échantillon biologique. Il sert à estimer l’abondance des transcrits, les molécules d’ARN issues de la transcription des gènes. L’échantillon est l’unité de mesure : le résultat décrit l’ensemble des ARN analysés, sans indiquer de quelle cellule provient chaque transcrit.",
+  "leadRefs": [
+    "source-78c491408fec42671d85c6b3",
+    "source-c5a12815e9eefdd769fcb6ca",
+    "source-1165bd1f8705fc0280cc2b89"
+  ],
+  "policy": {
+    "attribution": "Séquençage de l’ARN en vrac",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des lectures à l’abondance",
+      "refs": [
+        "source-78c491408fec42671d85c6b3",
+        "source-c5a12815e9eefdd769fcb6ca"
+      ],
+      "text": "Le séquençage produit des lectures, c’est-à-dire des suites de lettres qui représentent les séquences lues. Lorsqu’une séquence génomique de référence est disponible, on peut y repérer l’origine des lectures pour estimer l’abondance des ARN. En l’absence d’un génome de référence, on peut d’abord assembler les lectures pour reconstituer des séquences du transcriptome. La mesure peut porter sur un gène dans son ensemble ou sur ses différentes formes d’ARN, appelées isoformes. Des isoformes qui partagent les mêmes régions de séquence peuvent être difficiles à distinguer : une lecture issue d’une telle région ne suffit pas à les départager."
+    },
+    {
+      "heading": "Comparaison entre échantillons",
+      "refs": [
+        "source-78c491408fec42671d85c6b3",
+        "source-c5a12815e9eefdd769fcb6ca"
+      ],
+      "text": "L’analyse d’expression différentielle cherche à déterminer quels gènes présentent des abondances différentes entre des groupes d’échantillons. Les nombres bruts de lectures ne sont pas directement comparables : un échantillon séquencé plus en profondeur fournit davantage de lectures. La normalisation ajuste les mesures pour tenir compte de cette différence. L’analyse statistique doit aussi tenir compte de la variabilité entre échantillons biologiques d’un même groupe. Comme de nombreux gènes sont examinés à la fois, les résultats des tests sont ajustés pour limiter la proportion attendue de faux positifs parmi les différences retenues."
+    },
+    {
+      "heading": "Un signal collectif",
+      "refs": [
+        "source-1165bd1f8705fc0280cc2b89",
+        "source-8fed892e4e4a545ee0c1c3cc"
+      ],
+      "text": "Dans un tissu qui réunit plusieurs types cellulaires, une différence d’expression entre deux échantillons peut refléter un changement de la proportion de ces types, et pas nécessairement un changement d’expression au sein des cellules d’un même type. La déconvolution cherche à estimer ces proportions par calcul, parfois à l’aide de profils de référence obtenus par séquençage de l’ARN à l’échelle de la cellule individuelle. Ces estimations ne sont pas des mesures cellule par cellule. Dans leur comparaison des méthodes de déconvolution publiée en 2020 dans Nature Communications, Avila Cobos et ses collègues ont constaté que les estimations étaient moins bonnes lorsque les profils de référence omettaient des types cellulaires présents dans les mélanges simulés. Le séquençage à l’échelle de la cellule individuelle, lui, permet d’étudier les différences d’expression au sein de groupes de cellules de même identité."
+    },
+    {
+      "heading": "Lectures courtes et longues",
+      "refs": [
+        "source-058015934fc7614f8d27652b"
+      ],
+      "text": "Le séquençage de l’ARN en vrac peut produire des lectures courtes ou longues. Selon la méthode, on lit l’ARN lui-même ou une copie appelée ADN complémentaire. Dans une étude publiée en 2024 dans Nature Methods, le consortium LRGASP a évalué la quantification des transcrits sur des échantillons humains. Le volet consacré à la reconstruction de transcrits sans référence de bonne qualité comprenait notamment un échantillon de sang de lamantin. Parmi les jeux de lectures longues comparés, ceux dont les lectures étaient plus longues et plus fidèles à la séquence ont permis de reconstruire les transcrits plus précisément que ceux qui offraient une profondeur de séquençage accrue. Pour la quantification, le consortium a observé qu’une profondeur accrue, c’est-à-dire un plus grand nombre de lectures, améliorait la précision des estimations d’abondance. Reconstituer la séquence d’un transcrit et estimer son abondance sont donc deux objectifs distincts."
+    }
+  ],
+  "slug": "article-a140570104671fc0a7779bf9",
+  "sources": [
+    {
+      "edition": "PMC4728800 · 2026-12-30 · aaef1e337bedb5e1409f6ef1a1c529940b8b1eba2d889a7cd72084e36ba1e2e7",
+      "id": "source-78c491408fec42671d85c6b3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4728800.1/PMC4728800.1.xml",
+      "policy": {
+        "attribution": "A survey of best practices for RNA-seq data analysis · PMC4728800 · 2026-12-30 · aaef1e337bedb5e1409f6ef1a1c529940b8b1eba2d889a7cd72084e36ba1e2e7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A survey of best practices for RNA-seq data analysis · PMC4728800 · 2026-12-30 · aaef1e337bedb5e1409f6ef1a1c529940b8b1eba2d889a7cd72084e36ba1e2e7",
+      "url": ""
+    },
+    {
+      "edition": "PMC4293378 · 2026-12-30 · 263c6e907aa35c89e04b245e4654dd9c106e1427331c666a0acaa43dda447b0b",
+      "id": "source-c5a12815e9eefdd769fcb6ca",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4293378.1/PMC4293378.1.xml",
+      "policy": {
+        "attribution": "Comparison of software packages for detecting differential expression in RNA-seq studies · PMC4293378 · 2026-12-30 · 263c6e907aa35c89e04b245e4654dd9c106e1427331c666a0acaa43dda447b0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comparison of software packages for detecting differential expression in RNA-seq studies · PMC4293378 · 2026-12-30 · 263c6e907aa35c89e04b245e4654dd9c106e1427331c666a0acaa43dda447b0b",
+      "url": ""
+    },
+    {
+      "edition": "PMC7648640 · 2026-12-30 · 8fbc7af2f22fd19f3a30b6f80a4a87e529bddffbefb7d5a6b107a3241844ac99",
+      "id": "source-1165bd1f8705fc0280cc2b89",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7648640.1/PMC7648640.1.xml",
+      "policy": {
+        "attribution": "Benchmarking of cell type deconvolution pipelines for transcriptomics data · PMC7648640 · 2026-12-30 · 8fbc7af2f22fd19f3a30b6f80a4a87e529bddffbefb7d5a6b107a3241844ac99",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Benchmarking of cell type deconvolution pipelines for transcriptomics data · PMC7648640 · 2026-12-30 · 8fbc7af2f22fd19f3a30b6f80a4a87e529bddffbefb7d5a6b107a3241844ac99",
+      "url": ""
+    },
+    {
+      "edition": "PMC6582955 · 2026-12-30 · 7414847ead3b8134ac0e979d8b3423df1446ecb67fa197357e6b5ed733128a4a",
+      "id": "source-8fed892e4e4a545ee0c1c3cc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6582955.1/PMC6582955.1.xml",
+      "policy": {
+        "attribution": "Current best practices in single‐cell RNA‐seq analysis: a tutorial · PMC6582955 · 2026-12-30 · 7414847ead3b8134ac0e979d8b3423df1446ecb67fa197357e6b5ed733128a4a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Current best practices in single‐cell RNA‐seq analysis: a tutorial · PMC6582955 · 2026-12-30 · 7414847ead3b8134ac0e979d8b3423df1446ecb67fa197357e6b5ed733128a4a",
+      "url": ""
+    },
+    {
+      "edition": "PMC11543605 · 2026-12-30 · 9b8af56bb096d9e8ff6ac2e7da2e243141f48574c89c85011d554c80c4557b6e",
+      "id": "source-058015934fc7614f8d27652b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11543605.1/PMC11543605.1.xml",
+      "policy": {
+        "attribution": "Systematic assessment of long-read RNA-seq methods for transcript identification and quantification · PMC11543605 · 2026-12-30 · 9b8af56bb096d9e8ff6ac2e7da2e243141f48574c89c85011d554c80c4557b6e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Systematic assessment of long-read RNA-seq methods for transcript identification and quantification · PMC11543605 · 2026-12-30 · 9b8af56bb096d9e8ff6ac2e7da2e243141f48574c89c85011d554c80c4557b6e",
+      "url": ""
+    }
+  ],
+  "title": "Séquençage de l’ARN en vrac",
+  "type": "Article"
+}

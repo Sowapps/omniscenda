@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "Le séquençage de l’ARN en vrac est une méthode de transcriptomique qui mesure l’abondance des transcrits d’un échantillon sans distinguer les cellules individuelles.",
+  "navigation": {
+    "trails": {
+      "source-78c491408fec42671d85c6b3": {
+        "via": "europepmc",
+        "passage": "PMC4728800 body 2",
+        "pmc": "PMC4728800",
+        "doi": "10.1186/s13059-016-0881-8",
+        "journal": "Genome Biology",
+        "year": "2016"
+      },
+      "source-c5a12815e9eefdd769fcb6ca": {
+        "via": "europepmc",
+        "passage": "PMC4293378 body 1",
+        "pmc": "PMC4293378",
+        "doi": "10.1093/bib/bbt086",
+        "journal": "Briefings in Bioinformatics",
+        "year": "2013"
+      },
+      "source-1165bd1f8705fc0280cc2b89": {
+        "passage": "PMC7648640 abstract 1",
+        "pmc": "PMC7648640",
+        "doi": "10.1038/s41467-020-19015-1",
+        "journal": "Nature Communications",
+        "year": "2020"
+      },
+      "source-8fed892e4e4a545ee0c1c3cc": {
+        "via": "europepmc",
+        "passage": "PMC6582955 body 6",
+        "pmc": "PMC6582955",
+        "doi": "10.15252/msb.20188746",
+        "journal": "Molecular Systems Biology",
+        "year": "2019"
+      },
+      "source-058015934fc7614f8d27652b": {
+        "via": "europepmc",
+        "passage": "PMC11543605 abstract 1",
+        "pmc": "PMC11543605",
+        "doi": "10.1038/s41592-024-02298-3",
+        "journal": "Nature Methods",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "sequencage-de-l-arn-en-vrac",
+  "filename": "article-a140570104671fc0a7779bf9.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e45b0296ea28bd5d0caebcdb998bace76ca0d49742e4607924df94743c5b28b6",
+    "layout.json": "daa07d74e970db8d5cd567628f02405112d06370dcdcc93f4e01cb9d9bb7d276",
+    "links.json": "4363a0215006d042929068a7d633a542ce1b71aeef4afb7cdf316e979ddaf796",
+    "record.json": "b08ea30fe454b45a7d7fc60baddc834cdd9a467dd6a3035ea81e26c62a1dddac"
+  }
+}
