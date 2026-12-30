@@ -117,12 +117,11 @@ def candidates(shelf, topic, rows, selected, subjects):
         # A reviewed candidate is more specific than a title, including former titles.
         matches = {r["reviewed_target"] for r in rows}
         key, = matches
-        # A pending homonym requires its own evidence. A title alone must not divert
-        # an independently identified publication into that other subject.
-        ids = {sid for sid in ids if sid in subjects and (
-            subjects[sid].get("target") == key or
-            ("target" not in subjects[sid] and
-             subjects_sense(shelf, subjects, sid) == shelf[key].meta.get("meaning")))}
+        # Resolve by public identity across the graph, including renamed subjects
+        # referenced only by another source. A title never claims a homonym.
+        meaning = shelf[key].meta.get("meaning")
+        ids = {dest.identity(meaning)} & subjects.keys() if dest.label(meaning) else set()
+        dest.check(all(subjects[sid].get("target", key) == key for sid in ids), "competing publication")
     dest.check(len(ids) <= 1 and ids <= subjects.keys(), "ambiguous subject")
     if ids:
         bound = subjects[next(iter(ids))].get("target")
@@ -132,7 +131,7 @@ def candidates(shelf, topic, rows, selected, subjects):
             # Even a single exact spelling can be the wrong homonym. Check all
             # selected introductions for an outstanding confirmed subject.
             established = subjects_sense(shelf, subjects, next(iter(ids)))
-            matches = {k for k in matches if established and shelf[k].meta.get("meaning") == established}
+            matches = {k for k in matches | selected if established and shelf[k].meta.get("meaning") == established}
     dest.check(len(matches) <= 1, "homonyms")
     key = next(iter(matches), None)
     if key:
@@ -169,7 +168,7 @@ def candidates(shelf, topic, rows, selected, subjects):
             elif not sid:
                 automatic = target.title + " (fiche " + key + ")"
                 dest.check(dest.label(automatic))
-        if sid and not todo and meaning == sense:
+        if sid and (verified or not todo) and meaning == sense:
             automatic = sense
     else:
         remaining = selected - {r["source"] for r in rows}

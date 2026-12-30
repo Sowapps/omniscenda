@@ -175,7 +175,7 @@ class Reconciliation(unittest.TestCase):
     def test_legacy_open_target_does_not_invalidate_unrelated_evidence(self):
         from v1_granularity import review_stamp
         from knowledge_reconcile import candidate
-        topics = [topic("Musical instrument"), topic("Orchestra")]
+        topics = [topic("Music-making device"), topic("Orchestra")]
         self.study(self.a.identity, self.a, (topics[0], dict(resolution="candidate")),
                    (topics[1], dict(status="supported", passage=1, quote=self.a.entry["article"]["lead"],
                                     refs=["register"])))
@@ -216,6 +216,26 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(set(result), {self.b.identity, other.identity})
         self.assertNotIn("target", bound[pending_sid])
         self.assertNotEqual(pending_sid, result[other.identity].meta["navigation"]["binding"])
+
+    def test_renamed_public_sense_from_another_source(self):
+        from knowledge_references import reference
+        from v1_layout import digest
+        sid = identity("Musical instrument (music)")
+        proof = dict(digest=digest(self.a.entry["article"]["lead"]), refs=["register"])
+        ref = reference("Music maker", "Musical instrument (music)", "is_a", proof)
+        ref.update(original_title="Other spelling", generation=2)
+        source = ex.navigated(self.a, dict(references={sid: ref}))
+        target = ex.pack(self.target.identity, self.target.entry, group="catalogue/fixtures",
+                         alias="subject-9", filename="subject-9.json", origin="forge",
+                         extra={"meaning": ref["sense"]})
+        self.proposal(self.b, resolution="candidate", target=target.identity, revision=1,
+                      identity="Device for making music")
+        result, bound, _ = self.evaluate(source, self.b, target, review=self.review)
+        self.assertEqual(list(bound), [sid])
+        self.assertEqual(bound[sid]["target"], target.identity)
+        self.assertEqual(len(bound[sid]["incoming"]), 2)
+        self.assertEqual(self.invocations, 0)
+        self.assertFalse(self.evaluate(source, *result.values(), review=self.review)[0])
 
     def test_existing_confirmed_target_needs_no_model(self):
         self.proposal(self.a, resolution="candidate", target=self.target.identity, revision=1,

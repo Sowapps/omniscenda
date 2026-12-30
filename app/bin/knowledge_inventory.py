@@ -56,7 +56,12 @@ def matches_review(record, records, topics, review, names, dossiers):
                     earlier = [old["title"] for old in dossiers[k].entry.get("versions", [])
                                if old.get("id") == k and readable(old)]
                     aliases[k] = (meta["forms"] + earlier, None)
-                keys = alike([topic["title"]], aliases)
+                # Old aliases were not versioned. Prefer known matches, then consult
+                # retained editions even when none of their names survived.
+                preferred = alike([topic["title"]], aliases)
+                keys = list(dict.fromkeys([*preferred, *(k for k in records if dossiers[k].entry.get("versions")),
+                                           *records]))
+                keys.remove(record["id"])
             else:
                 return False
             versions = []
@@ -72,7 +77,7 @@ def matches_review(record, records, topics, review, names, dossiers):
     # Historical introductions can authenticate the old outline only. Matching a link
     # still requires current evidence below. Bound work for ambiguous legacy records.
     return any(review.get("stamp") == review_stamp(record, list(group), legacy="additions" not in review)
-               for group in islice(product(*rows), 256))
+               for group in islice(product(*rows), 4096))
 
 
 def proposals(folder, records, issues, *, names, dossiers, selected=None):
