@@ -277,6 +277,11 @@ class ResearchDesk:
             return str(exc)
         return "transport-timeout" if isinstance(exc, TimeoutError) else "transport"
 
+    def context_compacted(self):
+        for key in self.returned:
+            self.queries.pop(key, None)
+        self.returned.clear()
+
     def dispatch(self, name, args, *, room=None):
         if name == "os_check" and self.examine:
             return self.check_draft(args)

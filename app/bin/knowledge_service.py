@@ -327,9 +327,12 @@ class Service:
         if last.startswith("CHOOSE "):
             raise Choose(json.loads(last.removeprefix("CHOOSE ")))
         # Only an explicit answer refuses a title. A writer that was killed or that failed goes on later from what it kept, within the same allowance.
-        if last.startswith("NOT ACQUIRED "):
-            raise Refused(last.split(": ", 1)[-1])
-        raise Later(last.split(": ", 1)[-1] if last.startswith("LATER ") else f"the writer was cut, code {child.returncode}")
+        name = row["move"]["title"] if row.get("move") else row["title"]
+        for marker, fault in (("NOT ACQUIRED", Refused), ("LATER", Later)):
+            prefix = f"{marker} {name}: "
+            if last.startswith(prefix):
+                raise fault(last[len(prefix):])
+        raise Later(f"the writer was cut, code {child.returncode}")
 
     @staticmethod
     def launch(command, **options):
@@ -489,7 +492,8 @@ class Service:
         interrupted = bool(check) or message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
                                            "OS refused to start", "preparation refused", "OS stopped:",
                                            "publication receipt unresolved", "study mandate renewal required"))
-        waiting = not self.model["available"] and (check or not interrupted or message.startswith("the first draft was interrupted"))
+        waiting = (not self.model["available"] and titles.existing_title(message) is None
+                   and (check or not interrupted or message.startswith("the first draft was interrupted")))
         if waiting:
             self.close(row["id"], status="queued", reason=titles.readable(reason), begun=True)
         else:

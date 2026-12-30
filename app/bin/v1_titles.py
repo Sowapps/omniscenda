@@ -2,6 +2,7 @@
 
 The schedule belongs to the project. Whoever holds the operation sees and drives every row, whatever account created it.
 """
+import heapq
 import json
 import re
 import unicodedata
@@ -106,9 +107,10 @@ def marked(catalogue):
 
 def active(ctx, statuses=OPEN):
     """Use the queue index. Admission priority is applied separately."""
-    for status in statuses:
-        for _, row in ctx.scan(KIND, status=status):
-            yield row
+    # A question joins the earliest matching request even after a rename.
+    streams = (ctx.scan(KIND, status=status) for status in statuses)
+    for _, row in heapq.merge(*streams, key=lambda pair: pair[0]):
+        yield row
 
 
 def handle(ctx, data):

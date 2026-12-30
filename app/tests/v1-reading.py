@@ -125,6 +125,10 @@ class Reading(unittest.TestCase):
             self.assertTrue(repeated["supplied"])
             self.assertNotIn("passages", repeated)
             self.assertEqual(len(desk.history), 5)
+            from model_adapter import _Turn
+            turn = _Turn("test", research=desk)
+            turn._item(dict(type="contextCompaction", id="event"), True)
+            self.assertIn("passages", read(desk, 5))
             self.assertIn("passages", read(self.desk(), 5))
             self.assertIn("passages", desk.dispatch("os_read", dict(document="https://s5.example.org/p", focus="lac"), room=5000))
             self.assertIn("passages", desk.dispatch("os_read", dict(document="https://s5.example.org/p", focus="relief")))

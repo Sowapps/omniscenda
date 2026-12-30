@@ -571,6 +571,9 @@ class _Turn:
         if item["type"] == "contextCompaction" and (completed or snapshot):
             item_id = item.get("id")
             if type(item_id) is str and item_id:
+                refresh = getattr(self.research, "context_compacted", None)
+                if item_id not in self.compactions and refresh is not None:
+                    refresh()
                 self.compactions.add(item_id)
                 self.telemetry["compaction_events"] = len(self.compactions)
         if item["type"] != "agentMessage" or not completed:

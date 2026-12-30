@@ -235,6 +235,25 @@ class Titles(unittest.TestCase):
         self.service(acquire=lambda row: self.fail("started again")).step_write()
         self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "stopped")
 
+    def test_published_title_with_colon_is_not_retried_on_model_outage(self):
+        title = "Énergie : géothermie"
+        self.call("K02", FOUNDER, title=title)
+        answers = [dict(available=True, blockers=[]), dict(available=False, blockers=["outage"])]
+        end = "import sys; sys.exit(" + repr(f"NOT ACQUIRED {title}: " + v1_titles.already("Géothermie")) + ")"
+        popen = sp.Popen
+        with patch.object(knowledge_service.sp, "Popen", lambda command, **options: popen([sys.executable, "-c", end], **options)):
+            self.service(probe=lambda: answers.pop(0)).step_write()
+        item = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(item["status"], "refused")
+        self.assertEqual(v1_titles.existing_title(item["reason"]), "Géothermie")
+
+    def test_active_requests_keep_creation_order_across_statuses(self):
+        rows = [(1, dict(status="running")), (2, dict(status="choice")), (3, dict(status="queued"))]
+        class Store:
+            def scan(self, kind, status):
+                return (pair for pair in rows if pair[1]["status"] == status)
+        self.assertEqual(list(v1_titles.active(Store())), [row for _, row in rows])
+
     def test_a_quota_reached_during_a_text_keeps_the_title_waiting(self):
         self.call("K02", FOUNDER, title="Levure")
         answers = [dict(available=True, blockers=[]), dict(available=False, blockers=["claude_limits_reached"])]
