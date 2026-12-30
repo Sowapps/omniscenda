@@ -1,9 +1,76 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e59ec78564f1e9fd1682156453513f3700d7dc9bd2e4518b1680ca0986e154ae": [
+      [
+        55,
+        67,
+        "article-8b8795bbfa0aa6f07adc26c0"
+      ],
+      [
+        84,
+        94,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        117,
+        124,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        149,
+        184,
+        "article-198b134ffd04d8d77ab84bdc"
+      ],
+      [
+        210,
+        226,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        243,
+        246,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "d2028b88424be593d2908433294bfe290246d0433352eed7d3c6d851a957caac": [
+      [
+        535,
+        548,
+        "article-8cacdf33a2a943cdf7e6668c"
+      ]
+    ]
+  },
+  "refused": {
+    "d2028b88424be593d2908433294bfe290246d0433352eed7d3c6d851a957caac": [
+      [
+        36,
+        43,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        720,
+        726,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "9b08a99e9ed65435bea3d7b1281f9b639d9526d1556fe394d7466071012b9ca3": [
+      [
+        219,
+        227,
+        "article-0b3efa61993d8635bc8f8d94"
+      ],
+      [
+        1048,
+        1054,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Protéomique en cellule unique",
+    "proper": false,
     "forms": [
+      "Protéomique en cellule unique",
       "protéomique unicellulaire",
       "protéomique à l’échelle de la cellule unique"
     ]
