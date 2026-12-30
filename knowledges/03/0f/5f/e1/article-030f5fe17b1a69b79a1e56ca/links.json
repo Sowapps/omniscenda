@@ -1,9 +1,65 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "04763db4f0e570ac4a9cbeaf2968e3ecb453e3f2903a6378639e2b0506327c90": [
+      [
+        176,
+        184,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        235,
+        238,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        370,
+        376,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "2d3864b40bd4bfe6be374a900474938646ee1b07d28632aacee541202a17ad42": [
+      [
+        475,
+        478,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "490b79bf661804712cec7d106d4b7f64f68136dbc4e1fa1cbcce0d535f6919ef": [
+      [
+        189,
+        196,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "0cf6a1ecd22ce35b7b48a0e2086f2ffce8d440fe9d971489dcb2b9b1ec5b3b6d": [
+      [
+        347,
+        353,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "e42b04c228fed9c1838c5474061949c093331a436790694985e7415e8b215969": [
+      [
+        379,
+        385,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "2d3864b40bd4bfe6be374a900474938646ee1b07d28632aacee541202a17ad42": [
+      [
+        18,
+        24,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Analyse informatique des données unicellulaires",
+    "proper": false,
     "forms": [
+      "Analyse informatique des données unicellulaires",
       "analyse bio-informatique des données unicellulaires",
       "analyse computationnelle des données unicellulaires"
     ]
