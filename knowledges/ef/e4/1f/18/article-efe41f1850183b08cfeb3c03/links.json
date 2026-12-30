@@ -1,9 +1,83 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e46a450bfdef8360dbf7bcd8b78049544414a1a48254df1a11fc8ea758465d26": [
+      [
+        264,
+        272,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "2664e0e5f49d8726ec71af355b313c907d28536ba79e15ef7e85819b9586ea49": [
+      [
+        90,
+        93,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        236,
+        252,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        271,
+        274,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        313,
+        325,
+        "article-8b8795bbfa0aa6f07adc26c0"
+      ],
+      [
+        337,
+        347,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "532c30b4ff700e5f3cc3c253830ecc4792993db8b200b194fdac50415c4c23f9": [
+      [
+        134,
+        139,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "e46a450bfdef8360dbf7bcd8b78049544414a1a48254df1a11fc8ea758465d26": [
+      [
+        3,
+        11,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "2664e0e5f49d8726ec71af355b313c907d28536ba79e15ef7e85819b9586ea49": [
+      [
+        553,
+        556,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "532c30b4ff700e5f3cc3c253830ecc4792993db8b200b194fdac50415c4c23f9": [
+      [
+        8,
+        15,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "a8dbcbdd6525a052794a2d935ba5601bdcbf1f241cb5e019fdd9e9714c1f3779": [
+      [
+        380,
+        386,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Profils moléculaires cellulaires",
+    "proper": false,
     "forms": [
+      "Profils moléculaires cellulaires",
+      "profil moléculaire cellulaire",
       "profils moléculaires des cellules"
     ]
   }
