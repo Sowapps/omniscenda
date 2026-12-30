@@ -133,7 +133,7 @@ class IntegrityTests(unittest.TestCase):
             (b"## Historical source abc\n", "historical material"),
             (ACTIVE + FENCE, "unclosed code block"),
             (self.original.replace(b"\n", b"\r\n"), "LF line endings"),
-            (self.original[:-1], "final newline"),
+            (self.original.rstrip(b"\n"), "final newline"),
         )
         for data, message in invalid:
             with self.subTest(message=message, data=data):
