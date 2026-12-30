@@ -20,7 +20,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "3c700d3fc533ff4e9668ce2632a0899bba89071c16556b01e44fa0f2ffc80654": [
+      [
+        408,
+        415,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Pression artérielle",
     "proper": false,
