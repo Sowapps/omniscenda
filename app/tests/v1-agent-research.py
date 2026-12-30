@@ -58,6 +58,13 @@ class Connector(unittest.TestCase):
         self.assertEqual(exhausted(study,1),"token-limit")
         study.state["turns"]=[]
         self.assertIsNone(exhausted(study,1))
+        from unittest.mock import patch
+        study.deadline = 100
+        with patch("v1_editorial.time", return_value=99):
+            self.assertIsNone(exhausted(study,1))
+        with patch("v1_editorial.time", return_value=100):
+            self.assertEqual(exhausted(study,1),"time-limit")
+        study.deadline=None
         study.tokens=100
         self.assertEqual(exhausted(study,1),"token-limit")
         # A costly first text counts as spent and never predicts the price of an opinion.
@@ -66,22 +73,29 @@ class Connector(unittest.TestCase):
                               retired=[dict(rejection="selection",turns=[done(383_000)])])),tokens=1_100_000)
         self.assertIsNone(exhausted(study,2))
         # Its own repair keeps the prudent price: 770,000 spent and 383,000 to come.
-        self.assertEqual(exhausted(study,1,first=True),"token-limit")
+        self.assertIsNone(exhausted(study,1,first=True))
+        self.assertIn("330000",study.guide)
         study.tokens=1_000_000
-        self.assertEqual(exhausted(study,2),"token-limit")
+        self.assertIsNone(exhausted(study,2))
         study.tokens=1_100_000
         study.state["editorial"]["retired"][0]["rejection"]="author-rejected"
-        self.assertEqual(exhausted(study,2),"token-limit")
+        self.assertIsNone(exhausted(study,2))
         # A costly correction does not price a reading. The readings already measured do, with a margin.
         study=SimpleNamespace(state=dict(turns=[done(130_000)],editorial=dict(steps=[dict(role="reviewer",turns=[done(60_000)]),
                               dict(role="author",turns=[done(200_000)]),dict(role="validator",turns=[])])),tokens=570_000)
         self.assertIsNone(exhausted(study,2,reading=True))
-        self.assertEqual((exhausted(study,2),exhausted(study,1)),("token-limit","token-limit"))
+        self.assertEqual((exhausted(study,2),exhausted(study,1)),(None,None))
         study.tokens=569_999
+        self.assertIsNone(exhausted(study,2,reading=True))
+        study.tokens=509_999
+        self.assertIsNone(exhausted(study,2,reading=True))
+        self.assertIn("59999",study.guide)
+        study.tokens=390_000
         self.assertEqual(exhausted(study,2,reading=True),"token-limit")
-        # Without a measured reading the usual price applies. A lost measure stays prudent.
+        self.assertEqual(study.state["allowanceStop"]["remaining"],0)
+        # A missing prior reading does not impose a price. A lost charge stays prudent.
         study.tokens,study.state["editorial"]["steps"][0]["turns"]=570_000,[]
-        self.assertEqual(exhausted(study,2,reading=True),"token-limit")
+        self.assertIsNone(exhausted(study,2,reading=True))
         study.state["editorial"]["steps"][0]["turns"]=[dict(status="failed",usage=dict(requests=1))]
         self.assertEqual(exhausted(study,1,reading=True),"token-limit")
         # A refusal with a blank heading stands. An approval with one does not.
@@ -415,7 +429,10 @@ def named(schema, name):
 def split(prompt):
     """Separate the recorded request from the works OS opened for this turn."""
     data, end = json.JSONDecoder().raw_decode(prompt)
-    attached = prompt[end:].partition("\n[")[2]
+    context, marker, guidance = prompt[end:].partition("\nAcquisition allowance: ")
+    if marker:
+        assert "Remaining across roles:" in guidance and "seconds. Reuse opened evidence." in guidance
+    attached = context.partition("\n[")[2]
     return data, json.loads("[" + attached) if attached else []
 
 
@@ -946,8 +963,14 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(waiting["reason"],"review-pending")
                 self.assertEqual(steps[2:],["author"])
                 self.assertEqual(cycle(study,team,config,3,invoke=self.fail,existing=True),waiting)
-                # The owner's time and token allowances stop before the next turn and keep every answer.
-                for limits,reason in ((dict(deadline=0,tokens=None),"time-limit"),(dict(deadline=None,tokens=900),"token-limit")):
+                # Actual exhaustion keeps the answers. A prediction from the previous
+                # turn is no longer a reason to block the following opinions.
+                from v1_editorial import volume
+                current = study.state["editorial"]
+                spent = sum(map(volume, study.state["turns"])) + sum(
+                    volume(turn) for step in current["steps"] + current.get("retired", []) for turn in step["turns"])
+                self.assertGreater(spent, 0)
+                for limits,reason in ((dict(deadline=0,tokens=None),"time-limit"),(dict(deadline=None,tokens=spent),"token-limit")):
                     with patch.multiple(study,create=True,**limits):
                         self.assertEqual(cycle(study,team,config,5,invoke=self.fail,existing=True)["reason"],reason)
                 again=cycle(study,team,config,5,invoke=repair,existing=True)

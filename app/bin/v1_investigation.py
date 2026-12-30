@@ -264,7 +264,11 @@ class Investigation:
             if research is not None:
                 options.update(research=research)
             # Material opened live by OS for this turn. Its receipts are in the ledger, its prose is never stored.
-            reply = invoke(prompt + getattr(research, "supplement", ""), schema, model, effort, seconds, **options)
+            context = getattr(research, "supplement", "")
+            guide = getattr(getattr(self, "parent", self), "guide", "")
+            if guide:
+                context += f"\n{guide} This assignment has at most {seconds} seconds. Reuse opened evidence."
+            reply = invoke(prompt + context, schema, model, effort, seconds, **options)
             require(usage.get("requests") == 1, "Unknown turn charge.", 409)
             if hasattr(research, "complete"):
                 reply = research.complete(reply)

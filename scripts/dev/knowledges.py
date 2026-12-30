@@ -1,6 +1,7 @@
 """Ask OS on the forge for knowledges, and see what it does. OS writes, reads, publishes, links and sends by itself.
 
 python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
+python3 -IB scripts/dev/knowledges.py diagnose [TITLE-OR-REQUEST ...]
 python3 -IB scripts/dev/knowledges.py pace [work | rest]
 python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] | answer REQUEST | allow REQUEST [NUMBER ...]
 python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
@@ -39,7 +40,7 @@ def git(*args):
 
 def environment():
     """Only the exchange of the service reads the address of the branch. The texts are signed like every commit of this checkout."""
-    return dict(os.environ, OS_PRIVATE_HOME=str(HOME), OS_KNOWLEDGE_HOME=str(APP / "var/knowledge"), OS_KNOWLEDGE_ORIGIN="forge", OS_KNOWLEDGE_REMOTE=git("remote", "get-url", "origin"),
+    return dict(os.environ, OS_WRITER_LIMIT="3", OS_PRIVATE_HOME=str(HOME), OS_KNOWLEDGE_HOME=str(APP / "var/knowledge"), OS_KNOWLEDGE_ORIGIN="forge", OS_KNOWLEDGE_REMOTE=git("remote", "get-url", "origin"),
                 OS_KNOWLEDGE_AUTHOR_NAME=git("config", "user.name"), OS_KNOWLEDGE_AUTHOR_EMAIL=git("config", "user.email"))
 
 
@@ -190,6 +191,10 @@ def told(row):
 
 
 def main():
+    if sys.argv[1:2] == ["diagnose"]:
+        from acquisition_report import report
+        print(json.dumps(report(PLACE, call("K01"), sys.argv[2:]), ensure_ascii=False))
+        return
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume", "question", "answer", "allow", "invite", "pace"))
     parser.add_argument("titles", nargs="*")

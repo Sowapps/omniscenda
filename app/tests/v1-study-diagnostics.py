@@ -28,6 +28,66 @@ class Diagnostic(unittest.TestCase):
                         questions=["A?"], essential=["A?"], completed=1, assessment={"questions": []})
         private_json(self.home/"commission.json", dict(commission=self.study.identity))
 
+    def test_queue_does_not_infer_a_cause_from_a_counter(self):
+        import acquisition_report as queue
+        from v1_study_diagnostics import failure
+        early = dict(id="old", title="A", status="refused", started=1, updated=5)
+        rows = [early, dict(early, id="new", status="delivered", started=6, updated=10),
+                dict(early, title="B", id="deadline", reason="time limit reached"),
+                dict(early, title="C", id="tokens", reason="token limit reached"),
+                dict(early, title="D", id="unknown", reason="a private detail"),
+                dict(early, title="E", id="tools", status="interrupted",
+                     reason="the first draft was interrupted (codex_search_limit). Inspect the receipt before resuming")]
+        self.assertEqual(failure(RuntimeError("Provider unavailable (codex_search_limit).")), "codex_search_limit")
+        def observe(place, row):
+            return dict(attempts=[dict(actions=20, opened=5, failure="codex_search_limit")])
+        for key, explanation in (("token-limit", "token limit reached before title selection"),
+                                 ("time-limit", "time limit reached during the illustration review")):
+            self.assertEqual(queue.explain(dict(early, reason=explanation), {}, 11)["cause"], key)
+        with patch.object(queue, "observation", side_effect=observe), patch("model_adapter.invoke") as dispatch:
+            data = dict(items=rows, service=dict(running=True))
+            for _ in range(2):
+                result = queue.report(None, data, now=11)
+                self.assertEqual({r["id"]:r["cause"] for r in result["rows"]},
+                                 dict(deadline="time-limit", tokens="token-limit", tools="codex_search_limit", unknown="unclassified"))
+                self.assertNotIn("private detail", json.dumps(result))
+                self.assertEqual(queue.report(None, data, ["A"])["rows"][0]["id"], "new")
+            dispatch.assert_not_called()
+
+    def test_an_earlier_study_is_context_and_never_the_queue_failure(self):
+        import acquisition_report as queue
+        place = self.home / "service"
+        subject = queue.title_id("Example")
+        folder = place / "studies" / subject
+        folder.mkdir(parents=True)
+        home = place / "revise-example-r0-1"
+        home.mkdir(mode=0o700)
+        path = queue.study_path(home, "general", dict(id=subject, revision=0))
+        path.parent.mkdir(parents=True)
+        private_json(folder / "state.json", dict(homes=[str(home)]))
+        private_json(path, dict(self.study.state, phase="held", turns=[
+            dict(status="failed", stage="study-write", role="author", failure="codex_timeout", started=1, usage={})]))
+        row = dict(id="retry", title="Example", status="queued", at=32, reason="connection lost")
+        data = dict(items=[row], service=dict(running=True))
+        result = queue.report(place, data)["rows"][0]
+        self.assertEqual((result["cause"], result["receiptScope"]), ("unclassified", "subject-history"))
+        self.assertEqual(result["attempts"][0]["failure"], "codex_timeout")
+        self.assertEqual(result["next"], "wait-for-scheduled-retry")
+
+    def test_discovery_guide_never_kills_a_draft_check(self):
+        from model_adapter import _Turn
+        from types import SimpleNamespace
+        calls = []
+        desk = SimpleNamespace(specs=[dict(name=n) for n in ("os_read", "os_check")],
+                               dispatch=lambda name, args: calls.append(name) or dict(ok=True))
+        turn = _Turn("thread", research=desk)
+        for i in range(22):
+            params = dict(threadId="thread", turnId="turn", tool="os_read" if i < 21 else "os_check",
+                          arguments={}, callId=str(i))
+            self.assertTrue(turn.research_call(params)["success"])
+        self.assertTrue(turn.research_call(params)["success"])
+        self.assertEqual(calls, ["os_read"]*21 + ["os_check"])
+
     def test_read_only_offline_and_no_false_completion(self):
         study = self.study
         url = ROOT+"private/path"

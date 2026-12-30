@@ -23,7 +23,7 @@ def plain(title):
 
 
 def view(row):
-    return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "reason", "article", "seconds", "tokens", "progress", "complete", "meaning", "choices", "about") if key in row}
+    return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "started", "reason", "article", "seconds", "tokens", "progress", "complete", "meaning", "choices", "about") if key in row}
 
 
 def last_sign(home):

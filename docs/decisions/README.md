@@ -2,6 +2,14 @@
 
 Use this index for applicable decisions and the linked chapters for their scope. No entry grants permission to start work. For investigations see the [dated record](../../notes/history/decisions.md). Keep direct evidence separately under the [records procedure](../governance/supervision.md#records).
 
+## Experimentation in acquisition
+
+Study how agents work best. Use measured trials to improve their instructions, tools and use of resources. A productive agent reaching a planning estimate should receive guidance and retain its work. Keep authorization limits and independent editorial checks in force.
+
+The [single-command diagnosis](../specifications/target/acquisition.md#explain-a-stopped-acquisition-in-one-command) and [acquisition cost criteria](../specifications/target/acquisition.md#control-acquisition-cost-without-losing-the-work) define the intended outcomes. Assess acquisition and delivery separately. The numerical targets for different subjects and thresholds for admitting more work remain open.
+
+Preserve the evidence for each decision and reference it from the decision record. Keep the question, answer and qualifications together under the [supervision procedure](../governance/supervision.md). Cite reproducible checks and measures when adopting a tested change. For confidential sources, use the dated decision heading to locate the matching private evidence index.
+
 ## Supervisor records
 
 The [records procedure](../governance/supervision.md#records) governs both clients. Separate [current work](../../scripts/dev/tracking/README.md#offline-register) from [historical evidence](../../notes/history/supervision.md). Keep reusable instructions and recovery guidance in Git. Original exchanges, client bindings and operational data remain private. Archiving requires proven disuse and verified recovery. This grants no authority to dispose of unmerged work.

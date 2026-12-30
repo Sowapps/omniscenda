@@ -70,8 +70,8 @@ class Programme:
                 need(1 <= found["topic"] <= len(self.rows), "no place was chosen for this title")
                 row = self.rows[found["topic"] - 1]
             clinical = found["health"] != "no" or self.health(title, found["meaning"], row, invoke, usage)
-        except RuntimeError as error:
-            raise Stop(f"no place was chosen: {error}") from None
+        except (RuntimeError, TimeoutError) as error:
+            raise failed_check("title selection", error) from None
         return dict(group=row["placement"], clinical=clinical, meaning=found["meaning"], qualifier=found["qualifier"] or row["topic_fr"].lower(),
                     forms=found["forms"])
 
@@ -89,14 +89,25 @@ def names_of(dossiers, *, visible_only=False):
             for key, d in dossiers.items() if not visible_only or not d.withdrawn}
 
 
+class DeliveryLimit(RuntimeError):
+    """A check has no authorized time or tokens for another model dispatch."""
+
+
+def failed_check(stage, error):
+    from v1_study_diagnostics import failure
+    if isinstance(error, DeliveryLimit):
+        return Stop(str(error))
+    return Stop(f"{stage} interrupted: {failure(error)}")
+
+
 def told_apart(dossiers, title, meaning, forms, invoke, usage, apart=()):
     """Published knowledges with one of these names that treat another subject. The same subject is never written twice."""
     known = [key for key in subjects.alike([title, *forms], names_of(dossiers)) if key not in apart]
     if known:
         try:
             twins = subjects.same(title, meaning, [(key, dossiers[key].title, dossiers[key].entry["article"]["lead"]) for key in known], invoke, usage)
-        except RuntimeError as error:
-            raise Stop(f"the published homonyms were not compared: {error}") from None
+        except (RuntimeError, TimeoutError) as error:
+            raise failed_check("homonym comparison", error) from None
         need(not twins, already(dossiers[twins[0]].title) if twins else "")
     return known
 
@@ -109,8 +120,8 @@ def checked(folder, article, meaning, invoke):
         usage = {}
         try:
             other = subjects.treated(article, meaning, invoke, usage)
-        except RuntimeError as error:
-            raise Stop(f"the subject of the text was not checked: {error}") from None
+        except (RuntimeError, TimeoutError) as error:
+            raise failed_check("subject verification", error) from None
         row = dict(text=text, other=other, tokens=(usage.get("total_tokens") or 0) + row.get("tokens", 0))
         private(path, row)
     need(row["other"] is None, f"The text treats another subject and stays unpublished: {row['other']}")
@@ -140,7 +151,8 @@ def laid_out(record, invoke, say, usage):
     try:
         layout = verified(record, lay_out(record, lambda prompt, schema, model, effort, seconds, **options: invoke(prompt, schema, model, effort, LAYOUT, **options), usage=usage))
         return (json.dumps(layout, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n").encode()
-    except (Problem, RuntimeError, ValueError, KeyError, TypeError) as error:
+    except (Problem, RuntimeError, TimeoutError, ValueError, KeyError, TypeError) as error:
+        usage["pending"] = type(error).__name__
         say(f"no layout: {str(error)[:160]}")
         return None
 
@@ -149,10 +161,12 @@ def layout_once(folder, record, invoke, say):
     """Keep the layout and its cost before the delivery, so that a delivery tried again never pays it twice."""
     path, text = Path(folder) / "layout.json", tree.DELIVERY["sha"](tree.encode(record))
     row = json.loads(path.read_bytes()) if path.exists() else {}
-    if row.get("text") != text:
+    if row.get("text") != text or row.get("pending"):
         usage = {}
         made = laid_out(record, invoke, say, usage)
         row = dict(text=text, layout=made and made.decode(), tokens=(usage.get("total_tokens") or 0) + row.get("tokens", 0))
+        if usage.get("pending"):
+            row["pending"] = usage["pending"]
         private(path, row)
     return row
 
@@ -213,8 +227,8 @@ def illustrated(folder, former, entry, invoke, deadline):
         need(seconds > 0, "time limit reached before the illustration review")
         try:
             caption, reason = opinion(article, placement, invoke, usage, seconds=seconds)
-        except (RuntimeError, ValueError, KeyError, TypeError) as error:
-            raise Stop(f"The illustration could not be reviewed: {str(error)[:160]}") from None
+        except (RuntimeError, TimeoutError, ValueError, KeyError, TypeError) as error:
+            raise failed_check("illustration review", error) from None
         row = dict(digest=digest, caption=caption, reason=reason, tokens=usage.get("total_tokens") or 0)
         private(path, row)
     need(row["caption"], "A reader would lose something, the illustration. " + row["reason"])
@@ -246,9 +260,9 @@ def outline(folder, article, base, invoke, seconds, tokens):
     usage = {}
     try:
         plan = scope.plan(subject, invoke, usage, min(seconds, 120))
-    except RuntimeError as error:
+    except (RuntimeError, TimeoutError) as error:
         private(path, dict(subject=digest(subject), pending=type(error).__name__, **discovery_cost(old, usage)))
-        raise Stop(f"discovery before writing was interrupted: {error}") from None
+        raise failed_check("discovery", error) from None
     row = dict(subject=digest(subject), plan=plan, **discovery_cost(old, usage))
     private(path, row)
     return row
@@ -278,7 +292,7 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
         row["findings"] = scope.review(record, rows, invoke, usage, min(seconds, 120), additions=row["additions"])
         if seconds <= 0 and (rows or scope.passages(record)):
             row["pending"] = "allowance"
-    except RuntimeError as error:
+    except (RuntimeError, TimeoutError) as error:
         row["pending"] = type(error).__name__
         row["findings"] = scope.review(record, rows, invoke, usage, 0)
     if "pending" in row:
@@ -286,6 +300,15 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     row.update(discovery_cost(old, usage))
     private(path, row)
     return row["tokens"]
+
+
+def delivery_spent(folder):
+    """The cumulative receipt covers the stage receipts, not an extra charge."""
+    def tokens(name):
+        path = folder / name
+        return json.loads(path.read_bytes()).get("tokens", 0) if path.is_file() else 0
+    return max(tokens("delivery-usage.json"), sum(tokens(name) for name in
+               ("layout.json", "subject.json", "illustration.json")))
 
 
 def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=None, clinical=None, deadline=None, remaining=None, meaning=None, apart=()):
@@ -314,34 +337,56 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
         need(not lost, "a reader would lose something, " + ", ".join(lost[:5]))
     elif live:
         need(live.entry == entry, already(live.title))
-        return key, number, layout_once(folder, entry["article"], invoke, say)["tokens"]
+        # Delivery completed before the receipt. An identical public edition
+        # needs no layout or model work, even if a private record disappeared.
+        return key, number, delivery_spent(folder)
     else:
         reject_published(published(catalogue), entry["article"]["title"], need)
     assets, image_tokens, subject_tokens = None, 0, 0
+
+    spent = delivery_spent(folder)
+    review_path = folder / "outline-review.json"
+    reserved = json.loads(review_path.read_bytes()) if review_path.is_file() else {}
+    reserved = reserved.get("counted", reserved.get("tokens", 0))
+
+    def bounded(prompt, schema, model, effort, seconds, **options):
+        nonlocal spent
+        left = int(deadline - time.time()) if deadline is not None else seconds
+        if left <= 0:
+            raise DeliveryLimit("time limit reached during delivery")
+        if remaining is not None and spent + reserved >= remaining:
+            raise DeliveryLimit("token limit reached during delivery")
+        aggregate = options.pop("usage", None)
+        single = {}
+        try:
+            return invoke(prompt, schema, model, effort, min(seconds, left), usage=single, **options)
+        finally:
+            charged = single.get("total_tokens") or 0
+            if charged:
+                spent += charged
+                private(folder / "delivery-usage.json", dict(tokens=spent))
+            if aggregate is not None:
+                total = (aggregate.get("total_tokens") or 0) + charged
+                aggregate.update(single)
+                if total:
+                    aggregate["total_tokens"] = total
+
     if meaning:
-        subject_tokens = checked(folder, entry["article"], meaning, invoke)
+        subject_tokens = checked(folder, entry["article"], meaning, bounded)
     if base is None and meaning:
         usage = {}
         # Another subject with this name can have been published during the writing.
-        apart = [*apart, *told_apart(known, entry["article"]["title"], meaning, forms, invoke, usage, apart)]
+        apart = [*apart, *told_apart(known, entry["article"]["title"], meaning, forms, bounded, usage, apart)]
         subject_tokens += usage.get("total_tokens") or 0
     if base is not None:
-        def bounded(prompt, schema, model, effort, seconds, **options):
-            left = int(deadline - time.time())
-            if left <= 0 or image_tokens >= remaining:
-                raise RuntimeError("completion allowance reached")
-            return invoke(prompt, schema, model, effort, min(seconds, left), **options)
-
         assets, image_tokens = illustrated(folder, base, entry, bounded, deadline)
-        need(image_tokens <= remaining, "token limit reached during the illustration review")
-        invoke_layout = bounded
-    else:
-        invoke_layout = invoke
+        need(image_tokens + subject_tokens <= remaining, "token limit reached during the illustration review")
     alias = base.meta["alias"] if base else tree.folder(entry["article"]["title"], key, {d.meta["alias"] for d in known.values()} | {"omniscenda"})
-    layout = layout_once(folder, entry["article"], invoke_layout, say)
+    layout = layout_once(folder, entry["article"], bounded, say)
     free = int(deadline - time.time()) if deadline else 0
-    left = (remaining or 0) - subject_tokens - image_tokens - layout["tokens"]
-    read_outline(folder, entry["article"], catalogue, invoke, free, say, left)
+    spent = max(spent, subject_tokens + image_tokens + layout["tokens"])
+    # The outline reader has a separate cumulative receipt and debits its prior cost itself.
+    read_outline(folder, entry["article"], catalogue, invoke, free, say, (remaining or 0) - spent)
     from knowledge_trails import trails
     from knowledge_destinations import identity, pending
     navigation = {}
@@ -366,7 +411,7 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
                 raise Later(f"The accepted text is kept, « {dossiers[new[0]].title} » has just been published")
 
         exchange.accept(dossier, new_title=True, twin=twin)
-    return key, number, image_tokens + layout["tokens"] + subject_tokens
+    return key, number, spent
 
 
 def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=None, say=print, run=StudyRun,
@@ -383,7 +428,7 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
     need(tokens >= EXPECTED, "token limit reached before title selection")
     source = exchange.current()
     catalogue = Catalogue(source, exchange.origin)
-    identity = "title-" + hashlib.sha256(plain(title).encode()).hexdigest()[:24]
+    identity = title_id(title)
     if complete:
         if request is None:
             record = completion(published(catalogue), title, need)
@@ -460,6 +505,15 @@ def judged(folder, base, invoke):
     return clinical, usage.get("total_tokens") or 0
 
 
+def title_id(title):
+    return "title-" + hashlib.sha256(plain(title).encode()).hexdigest()[:24]
+
+
+def sense_path(folder, precision):
+    suffix = "-" + hashlib.sha256(plain(precision).encode()).hexdigest()[:12] if precision else ""
+    return folder / ("sense" + suffix + ".json")
+
+
 def study_of(chosen):
     """One study for each subject, whatever other subject once had this title."""
     return "title-" + hashlib.sha256(f"{plain(chosen['title'])}\n{chosen['meaning']}".encode()).hexdigest()[:24]
@@ -467,7 +521,7 @@ def study_of(chosen):
 
 def choose(catalogue, release, title, folder, invoke, precision=None):
     """The subject, its place and its title, asked once. A qualifier is added only when another subject already bears the name."""
-    chosen = folder / ("sense" + ("-" + hashlib.sha256(plain(precision).encode()).hexdigest()[:12] if precision else "") + ".json")
+    chosen = sense_path(folder, precision)
     if chosen.exists():
         row = json.loads(chosen.read_bytes())
         # A study already begun keeps its subject. Before that, a title taken meanwhile is chosen again.
@@ -495,22 +549,24 @@ def write_title(article, exchange, folder, place, started, minutes, tokens, invo
     study_run = run(article, started, folder, place, lambda text, **_: say(text))
     cost = counted = 0
     if (folder / "outline.json").exists() or not (study_run.state.get("homes") or study_run.state.get("delivered")):
-        planned = outline(folder, article, base, invoke, int(started + minutes * 60 - DELIVERY - time.time()), tokens - placement_tokens)
+        planned = outline(folder, article, base, invoke, int(started + minutes * 60 - time.time()), tokens - placement_tokens)
         article["outline"], cost = planned["plan"], planned["tokens"]
         counted = planned.get("counted", cost)
     if not study_run.state.get("delivered"):
         allowance = tokens - counted - placement_tokens
         need(allowance > 0, "token limit reached")
         home, study = study_run.edit(minutes, allowance)
+        accepted = time.time()
         spent = study_run.usage()
         try:
             key, number, paid = finish(exchange, study, home, article["group"], invoke, study_run.progress, folder, article.get("forms", ()),
-                                       base=base, clinical=article["clinical"], deadline=started + minutes * 60,
+                                       base=base, clinical=article["clinical"], deadline=accepted + DELIVERY,
                                        remaining=allowance - spent.get("counted", spent["tokens"]),
                                        meaning=article.get("meaning") or article.get("expected"), apart=article.get("apart", ()))
         except OSError as error:
             raise Later(f"the text is accepted and kept, its delivery waits: {error.strerror or type(error).__name__}") from None
-        study_run.save(delivered=dict(article=key, revision=number, group=article["group"]), layoutTokens=paid)
+        study_run.save(delivered=dict(article=key, revision=number, group=article["group"]), layoutTokens=paid,
+                       acquisitionSeconds=int(accepted - started), deliverySeconds=int(time.time() - accepted))
     elif (folder / "outline-review.json").exists():
         # An explicit retry may finish a pending reading, never rewrite or redeliver the text.
         prior = json.loads((folder / "outline-review.json").read_bytes())

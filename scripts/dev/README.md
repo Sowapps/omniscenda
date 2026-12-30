@@ -52,3 +52,7 @@ The launcher works from any directory and through a link. It is the only command
 | `python3 -IB scripts/dev/tests/telemetry.py` and `usage.py` | Usage records and reports |
 
 They use disposable clients and contact no provider. Select the relevant checks and run one at a time.
+
+## Diagnose acquisitions
+
+On the FORGE use `python3 -IB scripts/dev/knowledges.py diagnose` with optional quoted titles or queue IDs. This uses the same account and instance as status. It reads the open rows and latest 200 closed rows. With no arguments it shows running, interrupted, refused or delayed subjects and queue totals. Explicit names include deliveries. A distinct earlier ID has its own queue facts, never a later study receipt. Missing selections are reported. It retains the standard authenticated read audit. It never schedules a title, declares activity or modifies an acquisition. Keep output private. See the [interpretation guide](../../app/manual/investigate.md#queue-diagnostics).
