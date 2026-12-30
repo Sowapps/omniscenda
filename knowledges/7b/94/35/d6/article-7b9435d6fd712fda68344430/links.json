@@ -1,9 +1,44 @@
 {
-  "texts": {},
+  "texts": {
+    "6613b781ec42af1a27a1f170a0d76abc3e8a786a51390115d1a1cafdb4344f21": [
+      [
+        67,
+        83,
+        "article-b38a392d951beed8620ff46d"
+      ],
+      [
+        114,
+        122,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "34023895be70cf37fe2b8157f064f53cdd2b3a793c7b53cf0d51beaa58ba1581": [
+      [
+        258,
+        267,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ],
+    "7f176ebd983dea80e7d2f4deacabb67d21c18f980e271d819141b0b0dae7abbd": [
+      [
+        14,
+        17,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        127,
+        133,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Ontologies cellulaires",
+    "proper": false,
     "forms": [
+      "Ontologies cellulaires",
+      "ontologie cellulaire",
       "ontologies des types cellulaires"
     ]
   }
