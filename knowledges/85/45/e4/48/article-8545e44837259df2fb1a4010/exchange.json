@@ -1,0 +1,35 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie plane, ce théorème établit la proportionnalité des longueurs des segments découpés sur deux droites sécantes par deux droites parallèles.",
+  "navigation": {
+    "trails": {
+      "source-78527abf87f60217b45160cf": {
+        "passage": "paragraph 9"
+      },
+      "source-a0ae19a85396c329a21eab20": {
+        "passage": "paragraph 1"
+      },
+      "source-92ebb1b850212e2ae6c26c82": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "theoreme-de-thales",
+  "filename": "article-8545e44837259df2fb1a4010.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4c7033c35ab5b6610a3946e6327c9659804b7f7581c55953b240527e0e7242f7",
+    "layout.json": "21474dce6e14a506d5e9d4901a16ebbecf6610a4390c0062d5bb25b770a12158",
+    "links.json": "1b719be8b75b20bcaee907bab3aa00dab7bb9a2e31297661d1b5bf494bd38015",
+    "record.json": "3f6d1bac590b8157cd79f0bf8a6c01c8a63ba6f81c1f4c9e1d49fee5d5e231e0"
+  }
+}
