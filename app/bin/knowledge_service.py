@@ -6,6 +6,7 @@ Only the first holds the GitHub key, only the second holds the login of the mode
 A failure here never reaches a reader. `both` is for an instance without a key to protect, such as a rehearsal.
 """
 import argparse
+import atexit
 import contextlib
 from contextlib import closing, contextmanager
 import fcntl
@@ -34,6 +35,9 @@ import v1_titles as titles  # noqa: E402
 from v1_subjects import CHECKED, Choose  # noqa: E402
 
 PULSE = 30        # Seconds between two looks at the schedule.
+FINAL_SEND = 40   # Allow a full sending within the performance contract.
+CLOSE = 60        # Shared wait for writers, including transactions already in progress.
+SHUTDOWN = 85     # Reserve five seconds of the forge command for reporting and exit.
 RECEIVE = 3600    # Seconds between two receptions.
 FRESH = 600       # A reception this recent is enough before a title.
 PATIENCE = 60     # Seconds a title waits for the reception it asked.
@@ -78,7 +82,7 @@ class Service:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     raise SystemExit(f"Another {name} process is running.") from None
-            yield
+            yield locks
 
     # The store of the application
 
@@ -97,7 +101,7 @@ class Service:
                         db.rollback()
                         raise
             except sqlite3.OperationalError:
-                if time.monotonic() > limit:
+                if self.closing.is_set() or time.monotonic() > limit:
                     raise
                 time.sleep(0.5)
 
@@ -130,29 +134,67 @@ class Service:
         with self.lock:
             self.sign()
 
-    def sign(self):
+    def sign(self, publication=None):
         state = self.exchange.status()
         shown = {key: state.get(key) for key in ("received", "sent", "waiting", "problem", "knowledges")}
         shown |= dict(aside=len(state.get("aside") or {}), conflicts=len(state.get("conflicts") or []))
-        write(self.home / titles.SIGN, json.dumps(dict(seen=int(self.clock()), model=self.model["available"], blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown)).encode())
+        if state.get("sendProblem"):
+            shown["problem"] = state["sendProblem"]
+        if publication:
+            shown["publication"] = publication
+        row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), model=self.model["available"],
+                   blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown)
+        write(self.home / titles.SIGN, json.dumps(row).encode())
 
     # The exchange, with the key
+
+    def exchange_enabled(self):
+        return bool(self.exchange.remote) and os.environ.get("OS_KNOWLEDGE_EXCHANGE") != "off"
 
     def trade(self, action):
         """An exchange that fails is reported and tried again later. Nothing else stops."""
         try:
             return getattr(self.exchange, action)()
         except FAULTS as reason:
-            self.say(f"exchange {action}: {reason}")
-            try:
-                self.exchange.status(problem=titles.readable(reason))
-            except (OSError, ValueError):
-                pass
+            self.exchange_problem(action, reason)
             return None
+
+    def exchange_problem(self, action, reason):
+        self.say(f"exchange {action}: {reason}")
+        try:
+            problem = titles.readable(reason)
+            self.exchange.status(problem=problem, **({"sendProblem": problem} if action == "send" else {}))
+        except (OSError, ValueError):
+            pass
+
+    def finish_batch(self, *, stop_by=None):
+        """Only the exchange owner, under its role lock. Never consult or resume the title queue."""
+        if not self.exchange_enabled():
+            return "exchange disabled"
+        self.exchange.deadline = time.monotonic() + FINAL_SEND
+        if stop_by is not None:
+            self.exchange.deadline = min(self.exchange.deadline, stop_by)
+        try:
+            pending = self.exchange.outstanding()
+            if pending:
+                self.exchange.status(pushed=int(self.clock()))
+                if self.trade("send") is None or self.exchange.outstanding():
+                    return "publication unconfirmed, retry pending"
+            state = self.exchange.status()
+            if state.get("conflicts"):
+                return "publication conflict, both versions kept"
+            if state.get("sendProblem"):
+                return "publication unconfirmed, check exchange status"
+            return "publication confirmed" if pending else "nothing to send"
+        except FAULTS as reason:
+            self.exchange_problem("send", reason)
+            return "publication unconfirmed, retry pending"
+        finally:
+            self.exchange.deadline = None
 
     def step_exchange(self):
         """Receive every hour or when a title asks for it. Send a full batch, an old one, or the last of a series."""
-        if not self.exchange.remote:
+        if not self.exchange_enabled():
             return False
         state, now = self.exchange.status(), self.clock()
         tried = state.get("tried") or 0
@@ -178,7 +220,7 @@ class Service:
 
     def refresh(self):
         """Ask the exchange for the last knowledges, so that a title published elsewhere is not written again. Never wait long."""
-        if not self.exchange.remote or self.clock() - (self.exchange.status().get("received") or 0) < FRESH:
+        if not self.exchange_enabled() or self.clock() - (self.exchange.status().get("received") or 0) < FRESH:
             return
         asked = int(self.clock()) + 1
         self.exchange.status(wanted=max(asked, (self.exchange.status().get("tried") or 0) + 1))
@@ -406,8 +448,35 @@ class Service:
     def close_all(self):
         """Every text at work is cut where it stands and goes on at the next start."""
         self.closing.set()
-        for thread in [*self.working.values(), *([self.asking] if self.asking else [])]:
-            thread.join(60)
+        until = time.monotonic() + CLOSE
+        threads = [*self.working.values(), *([self.asking] if self.asking else [])]
+        for thread in threads:
+            if thread.is_alive():
+                thread.join(max(0, until - time.monotonic()))
+        if any(thread.is_alive() for thread in threads):
+            return False
+        self.working.clear()
+        return True
+
+    def shutdown(self, role, locks):
+        signal.signal(signal.SIGTERM, lambda *_: None)
+        stop_by = time.monotonic() + SHUTDOWN
+        if not self.close_all():
+            # Python waits for non-daemon threads before atexit. Do not admit a second
+            # writer while a late transaction finishes, or publish a partial batch.
+            result = "closure delayed, publication deferred until restart"
+            held = locks.pop_all()
+            if role == "both":
+                held.callback(self.sign, publication=result)
+                held.callback(self.working.clear)
+            atexit.register(held.close)
+            self.say(result)
+            return
+        if role != "write":
+            result = self.finish_batch(stop_by=stop_by)
+            self.say(result)
+            if role == "both":
+                self.sign(publication=result)
 
     def take(self):
         """The next title, marked as taken here. True asks for another look, False for a rest. A cut one comes first, because its text is already paid."""
@@ -463,8 +532,13 @@ def main():
     os.umask(0o077)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     service = Service(args.home)
-    with service.alone(args.role), contextlib.ExitStack() as last:
-        last.callback(service.close_all)
+    with service.alone(args.role) as locks, contextlib.ExitStack() as last:
+        if args.once:
+            last.callback(service.close_all)
+        else:
+            last.callback(service.shutdown, args.role, locks)
+            if args.role != "write":
+                service.say(service.finish_batch())
         steps = [service.step_exchange] if args.role == "exchange" else [(lambda: service.step_question(apart=False)) if args.once else service.step_question,
                                                                           service.step_once if args.once else service.step_writes, service.step_link, service.step_survey]
         steps += [service.step_exchange] if args.role == "both" else []

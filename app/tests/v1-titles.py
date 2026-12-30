@@ -227,6 +227,7 @@ class Titles(unittest.TestCase):
         self.assertEqual(size(), before)
 
     def test_no_writer_goes_on_after_the_service(self):
+        import study_run
         children = []
         real = sp.Popen
 
@@ -235,10 +236,13 @@ class Titles(unittest.TestCase):
             return children[-1]
 
         service = self.service()
-        with patch.object(knowledge_service.sp, "Popen", slow), patch.object(knowledge_service.time, "sleep", side_effect=SystemExit):
+        # Interrupt the service loop only. The child reaper needs its real sleep to finish.
+        with patch.object(knowledge_service.sp, "Popen", slow), patch.object(knowledge_service, "time", wraps=time) as clock:
+            clock.sleep.side_effect = SystemExit
             with self.assertRaises(SystemExit):
                 service.start(self.call("K02", FOUNDER, title="Levure")["items"][0])
         self.assertIsNotNone(children[0].poll())
+        self.assertNotIn(children[0].pid, study_run.OURS)
 
     def test_a_failed_exchange_never_stops_the_service(self):
         service = self.service()

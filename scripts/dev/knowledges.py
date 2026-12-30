@@ -6,7 +6,7 @@ python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] |
 python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
 `ask` adds titles to the queue of OS and starts it when it rests. `complete` asks for more text in published ones. `choose` tells OS which
 subject a title means: `status` shows the request and its numbered meanings. `start` changes nothing when OS already runs.
-`stop` cuts the writings where they stand. They go on at the next start.
+`stop` cuts the writings where they stand and reports the final sending. Unconfirmed transfers are checked at the next start.
 `pace` tells how many titles OS writes at once: one while the supervisor works, as many as the host carries after 30 minutes without any activity. OS looks at the
 time of the conversation file of the holder. `work` declares an activity, for 90 minutes when there is no such file, and `rest` ends it at once.
 `question` asks in plain words. OS answers from the published knowledges, and writes or completes what is missing. `answer` shows where it stands.
@@ -86,19 +86,27 @@ def start():
     sys.exit("OS did not start. Read " + str(PLACE / "service.log"))
 
 
+def stop_report(pid):
+    from v1_titles import last_sign
+    row = last_sign(HOME)
+    result = row.get("exchange", {}).get("publication") if row.get("stopped") and str(row.get("pid")) == pid else None
+    return "OS stopped | " + (result or "publication status unknown")
+
+
 def stop():
     RESTS.touch()
+    recorded = PLACE / "service.pid"
     if not runs():
-        return "OS rests"
-    pid = int((PLACE / "service.pid").read_text())
+        return stop_report(recorded.read_text().strip()) if recorded.exists() else "OS rests"
+    pid = int(recorded.read_text())
     if b"knowledge_service.py" not in Path(f"/proc/{pid}/cmdline").read_bytes():
         sys.exit("The recorded process is not OS. Nothing was stopped.")
     os.kill(pid, signal.SIGTERM)
     for _ in range(900):
         if not runs():
-            return "OS stopped, its texts go on at the next start"
+            return stop_report(str(pid))
         time.sleep(.1)
-    sys.exit("OS is still closing its writings")
+    sys.exit("OS is still closing, publication unconfirmed")
 
 
 def conversation():
