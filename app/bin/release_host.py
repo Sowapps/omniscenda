@@ -116,6 +116,9 @@ class Host:
             mode = control.mode(ctx)
             if status == "applying":
                 require(mode["revision"] == row["schedule"], "Schedule changed.", 409)
+                # Offline tools see only the knowledge root. Fence it before committing
+                # the database transition, through serving verification or recovery.
+                self.exchange.status(switching=row["id"])
                 ctx.save("exchangeMode", "scheduler", dict(mode, automatic=False,
                          deploying=row["id"]), mode["revision"])
             elif row["status"] == "applying":
@@ -124,7 +127,10 @@ class Host:
                 resumed = dict(automatic=False, pinned=row["commit"]) if selected else row["previous"]
                 ctx.save("exchangeMode", "scheduler", resumed, mode["revision"])
             return ctx.save("release", row["id"], dict(row, status=status, **changes), row["revision"])
-        return receipt(control.store(self.service, save))
+        finished = receipt(control.store(self.service, save))
+        if row["status"] == "applying":
+            self.exchange.status(switching=None)
+        return finished
 
     def restore(self, row):
         before = row["before"]
@@ -144,16 +150,22 @@ class Host:
     def operate(self, request=None, expected=None, recover=False):
         self.policy()  # Even the lock initializes a directory. Check both bindings first.
         if not request:
-            with self.exchange.held():
+            with self.exchange.held(allow_pinned=True):
                 return self.observe()
-        with self.service.alone("both"), self.exchange.held():
+        with self.service.alone("both"), self.exchange.held(deployment=request, allow_pinned=True):
             def read(ctx, config):
                 row = ctx.get("release", identifier(request))
                 require(config["instance"] == row["instance"] == self.instance, "Wrong instance.", 403)
-                if row["status"] in ("requested", "prepared"):
+                if not recover and row["status"] in ("requested", "prepared"):
                     control.recheck(ctx, config, row, "H07")
                 return row, control.mode(ctx)
             row, mode = control.store(self.service, read, readonly=True)
+            if self.exchange.status().get("switching"):
+                require(recover, "Inspect interrupted switch before recovery.", 409)
+                if row["status"] != "applying":
+                    # Interruption just before the transaction or after its verified result.
+                    self.exchange.status(switching=None)
+                    return receipt(row)
             if row["status"] == "applying":
                 require(recover, "Inspect interrupted switch before recovery.", 409)
                 return self.restore(row)

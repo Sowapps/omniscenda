@@ -419,12 +419,44 @@ echo json_encode($proof);
         self.assertEqual(restored["after"], restored["before"])
         self.assertTrue(self.client.request("H03", {})["automatic"])
 
+    def test_interrupted_knowledge(self):
+        from unittest.mock import patch
+        import knowledge_exchange as exchange
+        fixture, test = self.hosting()
+        ex = fixture.production
+        first = self.host.operate()
+        dossier = fixture.accept(fixture.forge, 4, test["entry"](4))
+        fixture.forge.send()
+        ex.receive()
+        latest = self.host.operate()
+        ticket = self.select("commit", first["knowledge"], "knowledge")
+        self.host.operate(ticket)
+        write = exchange.write
+        def cut(path, data):
+            write(path, data)
+            if path == ex.folder / "current":
+                raise SystemExit
+        with patch.object(exchange, "write", cut), self.assertRaises(SystemExit):
+            self.host.operate(ticket, first["knowledge"])
+        self.assertFalse(self.host.service.take())
+        self.assertEqual(ex.current().name, first["edition"])
+        for action in (ex.receive, ex.send, ex.build, lambda: ex.accept(dossier)):
+            with self.assertRaisesRegex(exchange.Refused, "host recovery required"):
+                action()
+        self.assertEqual(ex.current().name, first["edition"])
+        self.assertEqual(self.host.operate(ticket, recover=True)["after"], latest)
+        self.assertFalse(ex.status()["switching"])
+        # A cut after the final transaction but before clearing the fence is idempotent.
+        ex.status(switching=ticket)
+        self.assertEqual(self.host.operate(ticket, recover=True)["after"], latest)
+        self.assertFalse(ex.status()["switching"])
+
     def test_pinned_knowledge(self):
         fixture, test = self.hosting("second")
         ex = fixture.production
         initial = self.host.operate()
         before = self.client.inventory()
-        fixture.accept(fixture.forge, 4, test["entry"](4))
+        dossier = fixture.accept(fixture.forge, 4, test["entry"](4))
         fixture.forge.send()
         ex.receive()
         after = self.client.inventory()
@@ -437,7 +469,7 @@ echo json_encode($proof);
         ex.build()
         self.assertEqual(before, self.client.inventory())
         from knowledge_exchange import Refused
-        for action in (ex.receive, ex.send):
+        for action in (ex.receive, ex.send, lambda: ex.accept(dossier)):
             with self.assertRaisesRegex(Refused, "explicit resumption"):
                 action()
             self.assertEqual(before, self.client.inventory())

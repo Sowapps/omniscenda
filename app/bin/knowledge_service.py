@@ -397,8 +397,14 @@ class Service:
             if not self.tidy:
                 self.delivered, self.tidied = 0, self.clock()
 
+    def edition_held(self):
+        state = self.exchange.status()
+        return bool(state.get("historical") or state.get("switching"))
+
     def step_survey(self):
         """Check once that each published text treats the subject of its title. A doubt becomes a question on the page of the requests."""
+        if self.edition_held():
+            return False
         edition, now = self.exchange.current().name, self.clock()
         if self.working or not self.model["available"] or self.surveyed[0] == edition or now - self.surveyed[1] < (LINKING if self.surveyed[0] is None else 0):
             return False
@@ -426,7 +432,7 @@ class Service:
 
     def step_link(self):
         """After the deliveries, never before them: a text is readable without its links."""
-        if self.exchange.status().get("historical"):
+        if self.edition_held():
             return False
         edition, now = self.exchange.current().name, self.clock()
         if self.working or not self.model["available"] or self.linked[0] == edition or now - self.linked[1] < (LINKING if self.linked[0] is None else 0):
@@ -519,7 +525,7 @@ class Service:
 
     def take(self):
         """The next title, marked as taken here. True asks for another look, False for a rest. A cut one comes first, because its text is already paid."""
-        if self.exchange.status().get("historical"):
+        if self.edition_held():
             return False
         now = self.clock()
         successful = False

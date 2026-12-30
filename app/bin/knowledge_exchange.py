@@ -507,7 +507,7 @@ class Exchange:
     # The folder
 
     @contextmanager
-    def held(self, patience=2):
+    def held(self, patience=2, *, deployment=None, allow_pinned=False):
         """One change of the folder at a time. A paid text waits for its turn, a routine exchange comes back later."""
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         for name in ("editions", "conflicts"):
@@ -522,6 +522,9 @@ class Exchange:
                     if time.monotonic() >= limit:
                         raise Later("another exchange is running") from None
                     time.sleep(0.5)
+            state = self.status()
+            need(not state.get("switching") or state["switching"] == deployment, "host recovery required")
+            need(allow_pinned or not state.get("historical"), "explicit resumption required for the pinned edition")
             yield
 
     def status(self, **fields):
@@ -890,8 +893,7 @@ class Exchange:
         return [dict(id=row["id"], shown=row["shown"], title=row["title"], revision=row["revision"], reason=row["reason"], folder=name) for name, row in rows]
 
     def receive(self, *, resumed=False):
-        with self.held():
-            need(resumed or not self.status().get("historical"), "explicit resumption required for the pinned edition")
+        with self.held(allow_pinned=resumed):
             tip = self.fetch()
             if tip is None:
                 self.status(received=int(time.time()), problem=None)
@@ -1062,7 +1064,7 @@ class Exchange:
 
     def build(self):
         """After a deployment, join the knowledges of the new release with those already received."""
-        with self.held():
+        with self.held(allow_pinned=True):
             self.prepare()
             state = self.status()
             return (self.switch(state["commit"], historical=True) if state.get("historical")
@@ -1190,6 +1192,8 @@ class Exchange:
         need(not done.returncode, "the site cannot read the new edition: " + (done.stderr.strip().splitlines() or ["failed"])[-1][:200])
 
     def clean(self, name):
+        if self.status().get("switching"):
+            return  # The host may still need the old edition, whatever its age.
         for path in (self.folder / "editions").iterdir():
             if path.name != name and time.time() - path.stat().st_mtime > KEPT and not path.is_symlink():
                 shutil.rmtree(path, ignore_errors=True)

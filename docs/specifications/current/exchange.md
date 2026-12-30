@@ -12,7 +12,7 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 The two disposable installations serve authorized H08 requests through their selected PHP handlers. A fresh host challenge on a revision-stamped build returns the handler revision and the edition resolved by that request. A worker left on the previous build causes a failed switch and restoration. The host listener is confined to the rehearsal. Production provisioning is still required.
 
-Offline receive and send refuse to replace a historical edition. The configured service receives again once the operator explicitly restores automatic reception with H04.
+The common exchange lock rejects offline changes to a historical edition, including a repeated local acceptance. Rebuilding preserves that edition. The configured service receives again once the operator explicitly restores automatic reception with H04. A durable request marker in the knowledge root prevents concurrent changes and cleanup across a cut, even between the reader pointer and its metadata. Only host recovery for that request may reconcile an interrupted switch.
 
 The API, worker and trusted host verify the configured knowledge root against the instance binding. The host does so before locking the directory. It compares a fresh challenge response from the executing handler with the instance, selected code revision and edition as well as checking the sealed tree. H08 accepts only observations with that verification. The title scheduler reports failed reads separately and confirms a successful poll only after reading the queue.
 
