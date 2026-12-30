@@ -252,6 +252,7 @@ class Titles(unittest.TestCase):
     def test_legacy_foreign_duplicate_is_closed_before_launch(self):
         item = self.call("K02", FOUNDER, title="Falaise")["items"][0]
         service = self.service(acquire=lambda row: self.fail("duplicate launched"))
+        service.claim(item["id"])
         service.close(item["id"], status="queued", reason=v1_titles.OTHER_EDITION, begun=True)
         from acquisition_report import explain
         queued = self.call("K01", FOUNDER)["items"][0]
