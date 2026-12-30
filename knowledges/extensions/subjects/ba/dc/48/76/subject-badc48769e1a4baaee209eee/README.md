@@ -1,6 +1,6 @@
 # Variation biologique
 
-Fiche à venir.
+[Lire la fiche](../../../../../../../d4/c4/ca/c4/article-d4c4cac47b0d5195db91b874/README.md)
 
 ## Fiches qui en parlent
 

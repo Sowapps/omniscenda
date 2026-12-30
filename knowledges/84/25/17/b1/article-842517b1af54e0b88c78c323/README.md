@@ -37,4 +37,4 @@ Une répétition technique renseigne sur les opérations effectivement refaites 
 
 - [Plan expérimental](../../../../../extensions/subjects/92/c5/1d/2f/subject-92c51d2f95c80d867e0faf03/README.md) (fiche à venir)
 
-- [Variation biologique](../../../../../extensions/subjects/ba/dc/48/76/subject-badc48769e1a4baaee209eee/README.md) (fiche à venir)
+- [Variation biologique](../../../../../extensions/subjects/ba/dc/48/76/subject-badc48769e1a4baaee209eee/README.md)
