@@ -1,9 +1,32 @@
 {
-  "texts": {},
+  "texts": {
+    "b36b13f559e0da1b93d9e12eee86ab88def6a0f3e167625d86993f2abc6369d5": [
+      [
+        69,
+        77,
+        "article-05c45d5f7aed146846c59d1d"
+      ],
+      [
+        177,
+        185,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "3d6dd4b5022c7c8f053122556230db95b46636da5d1fffe1ca08f7d9e946d0e9": [
+      [
+        404,
+        412,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Techniques de mesure biologique",
+    "proper": false,
     "forms": [
+      "Techniques de mesure biologique",
+      "technique de mesure biologique",
       "méthodes de mesure biologique"
     ]
   }
