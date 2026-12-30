@@ -314,7 +314,11 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
         need(not lost, "a reader would lose something, " + ", ".join(lost[:5]))
     elif live:
         need(live.entry == entry, already(live.title))
-        return key, number, layout_once(folder, entry["article"], invoke, say)["tokens"]
+        # Delivery completed before the receipt. An identical public edition
+        # needs no layout or model work, even if a private record disappeared.
+        paid = sum(json.loads(path.read_bytes()).get("tokens", 0)
+                   for path in (folder / "layout.json", folder / "subject.json") if path.is_file())
+        return key, number, paid
     else:
         reject_published(published(catalogue), entry["article"]["title"], need)
     assets, image_tokens, subject_tokens = None, 0, 0
@@ -325,20 +329,17 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
         # Another subject with this name can have been published during the writing.
         apart = [*apart, *told_apart(known, entry["article"]["title"], meaning, forms, invoke, usage, apart)]
         subject_tokens += usage.get("total_tokens") or 0
-    if base is not None:
-        def bounded(prompt, schema, model, effort, seconds, **options):
-            left = int(deadline - time.time())
-            if left <= 0 or image_tokens >= remaining:
-                raise RuntimeError("completion allowance reached")
-            return invoke(prompt, schema, model, effort, min(seconds, left), **options)
+    def bounded(prompt, schema, model, effort, seconds, **options):
+        left = int(deadline - time.time()) if deadline is not None else seconds
+        if left <= 0 or remaining is not None and image_tokens + subject_tokens >= remaining:
+            raise RuntimeError("completion allowance reached")
+        return invoke(prompt, schema, model, effort, min(seconds, left), **options)
 
+    if base is not None:
         assets, image_tokens = illustrated(folder, base, entry, bounded, deadline)
-        need(image_tokens <= remaining, "token limit reached during the illustration review")
-        invoke_layout = bounded
-    else:
-        invoke_layout = invoke
+        need(image_tokens + subject_tokens <= remaining, "token limit reached during the illustration review")
     alias = base.meta["alias"] if base else tree.folder(entry["article"]["title"], key, {d.meta["alias"] for d in known.values()} | {"omniscenda"})
-    layout = layout_once(folder, entry["article"], invoke_layout, say)
+    layout = layout_once(folder, entry["article"], bounded, say)
     free = int(deadline - time.time()) if deadline else 0
     left = (remaining or 0) - subject_tokens - image_tokens - layout["tokens"]
     read_outline(folder, entry["article"], catalogue, invoke, free, say, left)

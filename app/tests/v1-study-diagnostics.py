@@ -41,6 +41,9 @@ class Diagnostic(unittest.TestCase):
         self.assertEqual(failure(RuntimeError("Provider unavailable (codex_search_limit).")), "codex_search_limit")
         def observe(place, row):
             return dict(attempts=[dict(actions=20, opened=5, failure="codex_search_limit")])
+        for key, explanation in (("token-limit", "token limit reached before title selection"),
+                                 ("time-limit", "time limit reached during the illustration review")):
+            self.assertEqual(queue.explain(dict(early, reason=explanation), {}, 11)["cause"], key)
         with patch.object(queue, "observation", side_effect=observe), patch("model_adapter.invoke") as dispatch:
             data = dict(items=rows, service=dict(running=True))
             for _ in range(2):

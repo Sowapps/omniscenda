@@ -896,6 +896,16 @@ class Titles(unittest.TestCase):
         self.assertEqual(len(seen), 12)
         self.assertLessEqual(max(b - a for a, b in zip(seen, seen[1:])), 3602)
 
+    def test_visible_delivery_without_a_layout_receipt_never_invokes_a_model(self):
+        trade = self.trade()
+        _, _, key = self.acquire("Sujet hors programme", model(), trade)
+        entry = exchange.Catalogue(trade.current()).dossiers()[key].entry
+        study = dict(outcome=dict(article=key, articleRevision=1))
+        with patch.object(title_acquisition, "accepted", return_value=entry), patch.object(
+                title_acquisition, "layout_once", side_effect=AssertionError("duplicate layout")):
+            self.assertEqual(title_acquisition.finish(trade, study, self.root, "physique/optique",
+                             self.fail, self.fail, self.root, deadline=0, remaining=0), (key, 1, 0))
+
     def test_a_layout_is_paid_once_when_the_delivery_is_tried_again(self):
         paid, trade = [], self.trade()
 

@@ -68,8 +68,9 @@ def explain(row, details, now):
     started = row.get("started")
     end = now if status == "running" else row.get("updated")
     elapsed = max(0, end - started) if started and end else row.get("seconds")
-    cause = next((key for key, value in REASONS.items() if row.get("reason") == value), None)
     reason = row.get("reason") or ""
+    cause = next((key for key, value in REASONS.items() if reason == value or
+                  key in ("time-limit", "token-limit") and reason.startswith((value + " before ", value + " during "))), None)
     if reason in ("publication receipt unresolved", "study mandate renewal required"):
         cause = "publication-uncertain" if reason.startswith("publication") else "renewal-required"
     prefix, end_mark = "the first draft was interrupted (", ")"
