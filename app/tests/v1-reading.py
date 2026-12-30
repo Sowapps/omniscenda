@@ -129,6 +129,8 @@ class Reading(unittest.TestCase):
             turn = _Turn("test", research=desk)
             turn._item(dict(type="contextCompaction", id="event"), True)
             self.assertIn("passages", read(desk, 5))
+            turn.notification(dict(method="thread/compacted", params=dict(threadId="test")))
+            self.assertIn("passages", read(desk, 5))
             from claude_adapter import _Turn as ClaudeTurn
             ClaudeTurn("test", research=desk).observe(dict(type="system", subtype="compact_boundary"))
             self.assertIn("passages", read(desk, 5))

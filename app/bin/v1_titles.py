@@ -89,11 +89,18 @@ def existing_title(reason, *, raw=False):
     return None
 
 
+OTHER_EDITION = "This knowledge is already published. Only a French edition can be completed by this service."
+
+
+def published_receipt(reason):
+    return reason == OTHER_EDITION or existing_title(reason or "", raw=True) is not None
+
+
 def reject_published(rows, title, check):
     found = matches(rows, title)
     check(len(found) <= 1, "Several readable published knowledges share this title.")
     if found:
-        check(found[0]["lang"] == "fr", "This knowledge is already published. Only a French edition can be completed by this service.")
+        check(found[0]["lang"] == "fr", OTHER_EDITION)
         check(False, already(found[0]["title"]))
 
 

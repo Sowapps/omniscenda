@@ -249,6 +249,16 @@ class Titles(unittest.TestCase):
         from acquisition_report import explain
         self.assertEqual(explain(item, {}, 0)["next"], "check-catalogue")
 
+    def test_legacy_foreign_duplicate_is_closed_before_launch(self):
+        item = self.call("K02", FOUNDER, title="Falaise")["items"][0]
+        service = self.service(acquire=lambda row: self.fail("duplicate launched"))
+        service.close(item["id"], status="queued", reason=v1_titles.OTHER_EDITION, begun=True)
+        from acquisition_report import explain
+        queued = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(explain(queued, {}, 0)["next"], "check-catalogue")
+        service.step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "refused")
+
     def test_active_requests_keep_creation_order_across_statuses(self):
         rows = [(1, dict(status="running")), (2, dict(status="choice")), (3, dict(status="queued"))]
         class Store:

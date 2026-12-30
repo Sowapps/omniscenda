@@ -123,6 +123,9 @@ class Service:
             if row.get("stop"):
                 ctx.save(titles.KIND, key, dict(row, status="stopped", reason="Stopped by request"), row["revision"])
                 return None
+            if row["status"] == "queued" and titles.published_receipt(row.get("reason")):
+                ctx.save(titles.KIND, key, dict(row, status="refused"), row["revision"])
+                return None
             return ctx.save(titles.KIND, key, dict(row, status="running", holder=self.holder, started=ctx.now), row["revision"])
         return self.store(change)
 
@@ -492,7 +495,7 @@ class Service:
         interrupted = bool(check) or message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
                                            "OS refused to start", "preparation refused", "OS stopped:",
                                            "publication receipt unresolved", "study mandate renewal required"))
-        waiting = (not self.model["available"] and titles.existing_title(message, raw=True) is None
+        waiting = (not self.model["available"] and not titles.published_receipt(message)
                    and (check or not interrupted or message.startswith("the first draft was interrupted")))
         if waiting:
             self.close(row["id"], status="queued", reason=titles.readable(reason), begun=True)
