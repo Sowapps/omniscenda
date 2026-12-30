@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En architecture, le vitrail est un panneau décoratif en verre, souvent composé de pièces colorées ou peintes, qui laisse passer la lumière.",
+  "navigation": {
+    "trails": {
+      "source-72c27144640caf10b6ec69b3": {
+        "via": "europepmc",
+        "passage": "PMC5121600 body 2",
+        "pmc": "PMC5121600",
+        "doi": "10.1038/srep37726",
+        "journal": "Scientific Reports",
+        "year": "2016"
+      },
+      "source-918d1f53f5f14439bd983aea": {
+        "via": "europepmc",
+        "passage": "PMC12435163 abstract 1",
+        "pmc": "PMC12435163",
+        "doi": "10.1002/cplu.202500205",
+        "journal": "Chempluschem",
+        "year": "2025"
+      },
+      "source-9889eb71c52d544c4c669ee2": {
+        "via": "europepmc",
+        "passage": "PMC6397263 abstract 1",
+        "pmc": "PMC6397263",
+        "doi": "10.1038/s41598-019-39740-y",
+        "journal": "Scientific Reports",
+        "year": "2019"
+      },
+      "source-b031689465b8e6337b7102f8": {
+        "via": "europepmc",
+        "passage": "PMC11901738 body 8",
+        "pmc": "PMC11901738",
+        "doi": "10.3390/ma18051137",
+        "journal": "Materials",
+        "year": "2025"
+      },
+      "source-9b8b960435deaf30352ccad0": {
+        "via": "europepmc",
+        "passage": "PMC10301440 body 1",
+        "pmc": "PMC10301440",
+        "doi": "10.3390/polym15122595",
+        "journal": "Polymers",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/patrimoine",
+  "alias": "vitrail",
+  "filename": "article-6d484cba5299e3eaa8f96c5d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ed90123055c9416376cd1fd5bdf78870161a2e72bc51e0eebed4a74d46eee887",
+    "layout.json": "18b567c6f5b29c47fe0aa03c39f4b49bb3b55a77e2d2b2254870e8de19c5ebe1",
+    "record.json": "7bfc7b9c2f251cefec0892ddb5db7e9e4788638c1c20f48fcdd42c9d2108b9ae"
+  }
+}
