@@ -3,13 +3,12 @@
   "meaning": "En biologie expérimentale, c’est la variabilité des résultats imputable au prélèvement, à la préparation des échantillons ou à la mesure, plutôt qu’aux différences biologiques.",
   "navigation": {
     "trails": {
-      "source-6d28ac5f126eebaa54325924": {
-        "via": "europepmc",
-        "passage": "PMC3428589 body 14",
-        "pmc": "PMC3428589",
-        "doi": "10.3389/fpls.2012.00202",
-        "journal": "Frontiers in Plant Science",
-        "year": "2012"
+      "source-0a79d0992989212c08531c43": {
+        "passage": "PMC6794815 body 5",
+        "pmc": "PMC6794815",
+        "doi": "10.1186/s12864-019-6122-2",
+        "journal": "BMC Genomics",
+        "year": "2019"
       },
       "source-569bb312191d884b0b467a0b": {
         "via": "europepmc",
@@ -19,14 +18,82 @@
         "journal": "Scientific Reports",
         "year": "2020"
       },
-      "source-0a79d0992989212c08531c43": {
-        "passage": "PMC6794815 body 5",
-        "pmc": "PMC6794815",
-        "doi": "10.1186/s12864-019-6122-2",
-        "journal": "BMC Genomics",
-        "year": "2019"
+      "source-6d28ac5f126eebaa54325924": {
+        "via": "europepmc",
+        "passage": "PMC3428589 body 14",
+        "pmc": "PMC3428589",
+        "doi": "10.3389/fpls.2012.00202",
+        "journal": "Frontiers in Plant Science",
+        "year": "2012"
       }
-    }
+    },
+    "references": {
+      "subject-228076cba3fc7c383568aea9": {
+        "title": "Répétitions techniques",
+        "sense": "Répétitions techniques (réexécution d’opérations sur un même matériau biologique)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "328938d586cf754bc9ba9fbace5218cf36fa60859fdc5d1305289ac699343cc3",
+          "refs": [
+            "source-569bb312191d884b0b467a0b",
+            "source-0a79d0992989212c08531c43",
+            "source-6d28ac5f126eebaa54325924"
+          ]
+        }
+      },
+      "subject-8225e3f6915cfd8275301bac": {
+        "title": "Variabilité expérimentale",
+        "sense": "Variabilité expérimentale (variabilité des résultats d’une expérience, d’origine biologique ou technique)",
+        "name": "",
+        "kind": "is_a",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "2469fba7eb67be95a9fba0461bbb6854c36e9610f9d6c46c24d3fd945570d414",
+          "refs": [
+            "source-6d28ac5f126eebaa54325924",
+            "source-569bb312191d884b0b467a0b",
+            "source-0a79d0992989212c08531c43"
+          ]
+        }
+      },
+      "subject-92c51d2f95c80d867e0faf03": {
+        "title": "Plan expérimental",
+        "sense": "Plan expérimental (organisation des conditions et des répétitions d’une expérience)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "328938d586cf754bc9ba9fbace5218cf36fa60859fdc5d1305289ac699343cc3",
+          "refs": [
+            "source-569bb312191d884b0b467a0b",
+            "source-0a79d0992989212c08531c43",
+            "source-6d28ac5f126eebaa54325924"
+          ]
+        }
+      },
+      "subject-badc48769e1a4baaee209eee": {
+        "title": "Variation biologique",
+        "sense": "Variation biologique (différences propres au matériau biologique plutôt qu’au protocole de mesure)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "2469fba7eb67be95a9fba0461bbb6854c36e9610f9d6c46c24d3fd945570d414",
+          "refs": [
+            "source-6d28ac5f126eebaa54325924",
+            "source-569bb312191d884b0b467a0b",
+            "source-0a79d0992989212c08531c43"
+          ]
+        }
+      }
+    },
+    "binding": "subject-8e6933a54066f8e62bdf7a7b"
   },
   "format": 1,
   "origin": "forge",
