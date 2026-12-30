@@ -1,0 +1,64 @@
+{
+  "clinical": true,
+  "meaning": "En biologie expérimentale, ces techniques servent à mesurer les caractéristiques d’échantillons biologiques, parfois à haut débit.",
+  "navigation": {
+    "trails": {
+      "source-fb42903facdbd8fac9e13c7a": {
+        "passage": "PMC11011675 body 1",
+        "pmc": "PMC11011675",
+        "doi": "10.3390/ijms25073851",
+        "journal": "International Journal of Molecular Sciences",
+        "year": "2024"
+      },
+      "source-f8131f7ecba882443c6affd9": {
+        "via": "europepmc",
+        "passage": "PMC13595877 body 8",
+        "pmc": "PMC13595877",
+        "doi": "10.1093/biomethods/bpag047",
+        "journal": "Biology Methods & Protocols",
+        "year": "2026"
+      },
+      "source-17382a2aa50b60638cbd3f16": {
+        "passage": "PMC3025026 abstract 1",
+        "pmc": "PMC3025026",
+        "doi": "10.1371/journal.pone.0016286",
+        "journal": "PLoS ONE",
+        "year": "2011"
+      },
+      "source-70176d952e3546134e7c0f28": {
+        "via": "europepmc",
+        "passage": "PMC13377429 body 3",
+        "pmc": "PMC13377429",
+        "doi": "10.1016/j.btre.2026.e00969",
+        "journal": "Biotechnology Reports",
+        "year": "2026"
+      },
+      "source-fc44eeb216342a6da8d0f43b": {
+        "via": "europepmc",
+        "passage": "PMC13746239 body 17",
+        "pmc": "PMC13746239",
+        "doi": "10.3389/fimmu.2026.2005073",
+        "journal": "Frontiers in Immunology",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "techniques-de-mesure-biologique",
+  "filename": "article-b607dbbc491928518dd1a567.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "872c2d38b7bde2cd0fd7a541e254ec28b75bbd45da47be26430133fc14af04a0",
+    "layout.json": "cb3a97bbaa637e7d31dfeb035fea100b9288b38d594942130f085d37d0bd1aca",
+    "links.json": "e4d514fc0bf2fbab195bcec6ff4b16530a0ecbf3778537b09a08cb6d13c5bbe4",
+    "record.json": "e2c24b16da4fff4cf9c43c41c368a1bcf3bf3976ad6d790fac382f51a76a92c1"
+  }
+}
