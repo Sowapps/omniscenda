@@ -70,8 +70,8 @@ class Programme:
                 need(1 <= found["topic"] <= len(self.rows), "no place was chosen for this title")
                 row = self.rows[found["topic"] - 1]
             clinical = found["health"] != "no" or self.health(title, found["meaning"], row, invoke, usage)
-        except RuntimeError as error:
-            raise Stop(f"no place was chosen: {error}") from None
+        except (RuntimeError, TimeoutError) as error:
+            raise failed_check("title selection", error) from None
         return dict(group=row["placement"], clinical=clinical, meaning=found["meaning"], qualifier=found["qualifier"] or row["topic_fr"].lower(),
                     forms=found["forms"])
 
@@ -89,14 +89,25 @@ def names_of(dossiers, *, visible_only=False):
             for key, d in dossiers.items() if not visible_only or not d.withdrawn}
 
 
+class DeliveryLimit(RuntimeError):
+    """A check has no authorized time or tokens for another model dispatch."""
+
+
+def failed_check(stage, error):
+    from v1_study_diagnostics import failure
+    if isinstance(error, DeliveryLimit):
+        return Stop(str(error))
+    return Stop(f"{stage} interrupted: {failure(error)}")
+
+
 def told_apart(dossiers, title, meaning, forms, invoke, usage, apart=()):
     """Published knowledges with one of these names that treat another subject. The same subject is never written twice."""
     known = [key for key in subjects.alike([title, *forms], names_of(dossiers)) if key not in apart]
     if known:
         try:
             twins = subjects.same(title, meaning, [(key, dossiers[key].title, dossiers[key].entry["article"]["lead"]) for key in known], invoke, usage)
-        except RuntimeError as error:
-            raise Stop(f"the published homonyms were not compared: {error}") from None
+        except (RuntimeError, TimeoutError) as error:
+            raise failed_check("homonym comparison", error) from None
         need(not twins, already(dossiers[twins[0]].title) if twins else "")
     return known
 
@@ -109,8 +120,8 @@ def checked(folder, article, meaning, invoke):
         usage = {}
         try:
             other = subjects.treated(article, meaning, invoke, usage)
-        except RuntimeError as error:
-            raise Stop(f"the subject of the text was not checked: {error}") from None
+        except (RuntimeError, TimeoutError) as error:
+            raise failed_check("subject verification", error) from None
         row = dict(text=text, other=other, tokens=(usage.get("total_tokens") or 0) + row.get("tokens", 0))
         private(path, row)
     need(row["other"] is None, f"The text treats another subject and stays unpublished: {row['other']}")
@@ -140,7 +151,8 @@ def laid_out(record, invoke, say, usage):
     try:
         layout = verified(record, lay_out(record, lambda prompt, schema, model, effort, seconds, **options: invoke(prompt, schema, model, effort, LAYOUT, **options), usage=usage))
         return (json.dumps(layout, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n").encode()
-    except (Problem, RuntimeError, ValueError, KeyError, TypeError) as error:
+    except (Problem, RuntimeError, TimeoutError, ValueError, KeyError, TypeError) as error:
+        usage["pending"] = type(error).__name__
         say(f"no layout: {str(error)[:160]}")
         return None
 
@@ -149,10 +161,12 @@ def layout_once(folder, record, invoke, say):
     """Keep the layout and its cost before the delivery, so that a delivery tried again never pays it twice."""
     path, text = Path(folder) / "layout.json", tree.DELIVERY["sha"](tree.encode(record))
     row = json.loads(path.read_bytes()) if path.exists() else {}
-    if row.get("text") != text:
+    if row.get("text") != text or row.get("pending"):
         usage = {}
         made = laid_out(record, invoke, say, usage)
         row = dict(text=text, layout=made and made.decode(), tokens=(usage.get("total_tokens") or 0) + row.get("tokens", 0))
+        if usage.get("pending"):
+            row["pending"] = usage["pending"]
         private(path, row)
     return row
 
@@ -213,8 +227,8 @@ def illustrated(folder, former, entry, invoke, deadline):
         need(seconds > 0, "time limit reached before the illustration review")
         try:
             caption, reason = opinion(article, placement, invoke, usage, seconds=seconds)
-        except (RuntimeError, ValueError, KeyError, TypeError) as error:
-            raise Stop(f"The illustration could not be reviewed: {str(error)[:160]}") from None
+        except (RuntimeError, TimeoutError, ValueError, KeyError, TypeError) as error:
+            raise failed_check("illustration review", error) from None
         row = dict(digest=digest, caption=caption, reason=reason, tokens=usage.get("total_tokens") or 0)
         private(path, row)
     need(row["caption"], "A reader would lose something, the illustration. " + row["reason"])
@@ -246,9 +260,9 @@ def outline(folder, article, base, invoke, seconds, tokens):
     usage = {}
     try:
         plan = scope.plan(subject, invoke, usage, min(seconds, 120))
-    except RuntimeError as error:
+    except (RuntimeError, TimeoutError) as error:
         private(path, dict(subject=digest(subject), pending=type(error).__name__, **discovery_cost(old, usage)))
-        raise Stop(f"discovery before writing was interrupted: {error}") from None
+        raise failed_check("discovery", error) from None
     row = dict(subject=digest(subject), plan=plan, **discovery_cost(old, usage))
     private(path, row)
     return row
@@ -278,7 +292,7 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
         row["findings"] = scope.review(record, rows, invoke, usage, min(seconds, 120), additions=row["additions"])
         if seconds <= 0 and (rows or scope.passages(record)):
             row["pending"] = "allowance"
-    except RuntimeError as error:
+    except (RuntimeError, TimeoutError) as error:
         row["pending"] = type(error).__name__
         row["findings"] = scope.review(record, rows, invoke, usage, 0)
     if "pending" in row:
@@ -322,19 +336,23 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     else:
         reject_published(published(catalogue), entry["article"]["title"], need)
     assets, image_tokens, subject_tokens = None, 0, 0
+
+    def bounded(prompt, schema, model, effort, seconds, **options):
+        left = int(deadline - time.time()) if deadline is not None else seconds
+        if left <= 0:
+            raise DeliveryLimit("time limit reached during delivery")
+        ongoing = (options.get("usage") or {}).get("total_tokens") or 0
+        if remaining is not None and image_tokens + subject_tokens + ongoing >= remaining:
+            raise DeliveryLimit("token limit reached during delivery")
+        return invoke(prompt, schema, model, effort, min(seconds, left), **options)
+
     if meaning:
-        subject_tokens = checked(folder, entry["article"], meaning, invoke)
+        subject_tokens = checked(folder, entry["article"], meaning, bounded)
     if base is None and meaning:
         usage = {}
         # Another subject with this name can have been published during the writing.
-        apart = [*apart, *told_apart(known, entry["article"]["title"], meaning, forms, invoke, usage, apart)]
+        apart = [*apart, *told_apart(known, entry["article"]["title"], meaning, forms, bounded, usage, apart)]
         subject_tokens += usage.get("total_tokens") or 0
-    def bounded(prompt, schema, model, effort, seconds, **options):
-        left = int(deadline - time.time()) if deadline is not None else seconds
-        if left <= 0 or remaining is not None and image_tokens + subject_tokens >= remaining:
-            raise RuntimeError("completion allowance reached")
-        return invoke(prompt, schema, model, effort, min(seconds, left), **options)
-
     if base is not None:
         assets, image_tokens = illustrated(folder, base, entry, bounded, deadline)
         need(image_tokens + subject_tokens <= remaining, "token limit reached during the illustration review")
@@ -342,7 +360,7 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     layout = layout_once(folder, entry["article"], bounded, say)
     free = int(deadline - time.time()) if deadline else 0
     left = (remaining or 0) - subject_tokens - image_tokens - layout["tokens"]
-    read_outline(folder, entry["article"], catalogue, invoke, free, say, left)
+    read_outline(folder, entry["article"], catalogue, bounded, free, say, left)
     from knowledge_trails import trails
     from knowledge_destinations import identity, pending
     navigation = {}

@@ -899,6 +899,41 @@ class Titles(unittest.TestCase):
         self.assertEqual(len(seen), 12)
         self.assertLessEqual(max(b - a for a, b in zip(seen, seen[1:])), 3602)
 
+    def test_provider_error_during_comparison_is_reported_as_an_interruption(self):
+        import acquisition_report
+        def acquire(row):
+            reason = title_acquisition.failed_check("homonym comparison", RuntimeError("Provider unavailable (codex_timeout)."))
+            raise exchange.Refused(str(reason))
+        self.call("K02", FOUNDER, title="Sablier")
+        self.service(acquire=acquire).step_write()
+        item = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(item["status"], "interrupted")
+        result = acquisition_report.explain(item, {}, 0)
+        self.assertEqual((result["check"], result["cause"]), ("homonym comparison", "codex_timeout"))
+
+    def test_no_delivery_dispatch_after_expiration(self):
+        trade = self.trade()
+        key = "article-" + "c"*24
+        _, entry = self.fake_run(key, "Exemple", [])
+        study = dict(outcome=dict(article=key, articleRevision=1))
+        with patch.object(title_acquisition, "accepted", return_value=entry):
+            for old, left, expected in ((0, 100, "time limit"), (time.time()+60, 0, "token limit")):
+                with self.assertRaisesRegex(Stop, expected):
+                    title_acquisition.finish(trade, study, self.root, "physique/optique",
+                            self.fail, self.fail, self.root, deadline=old, remaining=left, meaning="Sens")
+
+    def test_layout_skipped_for_time_can_be_retried_during_delivery(self):
+        record = dict(lead="Exemple. " * 900, title="Exemple", sections=[])
+        def late(*args, **kwargs):
+            raise title_acquisition.DeliveryLimit("time limit reached during delivery")
+        row = title_acquisition.layout_once(self.root, record, late, lambda *args: None)
+        self.assertEqual(row["pending"], "DeliveryLimit")
+        with patch.object(title_acquisition, "laid_out", return_value=None) as layout:
+            for _ in range(2):
+                result = title_acquisition.layout_once(self.root, record, late, lambda *args: None)
+                self.assertNotIn("pending", result)
+            layout.assert_called_once()
+
     def test_visible_delivery_without_a_layout_receipt_never_invokes_a_model(self):
         trade = self.trade()
         _, _, key = self.acquire("Sujet hors programme", model(), trade)

@@ -475,10 +475,12 @@ class Service:
         self.model, self.probed = self.probe(), self.clock()
         # A stopped client or an exhausted allowance is not an editorial decision.
         message = str(reason)
-        interrupted = message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
+        from study_run import interrupted_check
+        check, _ = interrupted_check(message)
+        interrupted = bool(check) or message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
                                            "OS refused to start", "preparation refused", "OS stopped:",
                                            "publication receipt unresolved", "study mandate renewal required"))
-        waiting = not self.model["available"] and (not interrupted or message.startswith("the first draft was interrupted"))
+        waiting = not self.model["available"] and (check or not interrupted or message.startswith("the first draft was interrupted"))
         if waiting:
             self.close(row["id"], status="queued", reason=titles.readable(reason), begun=True)
         else:

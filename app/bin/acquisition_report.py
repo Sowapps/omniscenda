@@ -5,7 +5,7 @@ from pathlib import Path
 import time
 
 import host_room
-from study_run import REASONS
+from study_run import REASONS, interrupted_check
 from title_acquisition import MINUTES, TOKENS, plain, sense_path, study_of, title_id
 from v1_core import Problem, identifier
 from v1_investigation import measurements, read_private, study_path
@@ -71,6 +71,9 @@ def explain(row, details, now):
     reason = row.get("reason") or ""
     cause = next((key for key, value in REASONS.items() if reason == value or
                   key in ("time-limit", "token-limit") and reason.startswith((value + " before ", value + " during "))), None)
+    check, code = interrupted_check(reason)
+    if check:
+        cause = code if code != "unclassified" else "check-interrupted"
     if reason in ("publication receipt unresolved", "study mandate renewal required"):
         cause = "publication-uncertain" if reason.startswith("publication") else "renewal-required"
     prefix, end_mark = "the first draft was interrupted (", ")"
@@ -99,7 +102,7 @@ def explain(row, details, now):
     else:
         cause = cause or "unclassified"
         action = "inspect-interruption" if cause == "unclassified" else "check-provider-before-resuming"
-    return dict(id=row["id"], title=row["title"], status=status, cause=cause, next=action, started=started,
+    return dict(id=row["id"], title=row["title"], status=status, cause=cause, check=check, next=action, started=started,
                 elapsed=elapsed, tokens=row.get("tokens"), **details)
 
 

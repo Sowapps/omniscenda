@@ -27,6 +27,18 @@ CLIENT = ("OS_MODEL_PROVIDER", "OS_MODEL_NAME")
 DEFAULTS = dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus")
 
 
+CHECKS = ("title selection", "homonym comparison", "subject verification", "illustration review", "discovery")
+
+
+def interrupted_check(reason):
+    """Only recognize explicit, bounded check labels from the worker."""
+    name, separator, code = reason.partition(" interrupted: ")
+    if separator and name in CHECKS:
+        from v1_study_diagnostics import failure_code
+        return name, failure_code(code)
+    return None, None
+
+
 class Stop(Exception):
     """A clear reason not to deliver. The published edition stays in place."""
 
