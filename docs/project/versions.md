@@ -4,6 +4,8 @@ The [rule](../governance/README.md#version-numbers) says how a number is chosen.
 
 | Version | State | Date | What it brings |
 | --- | --- | --- | --- |
+| v1.6.0-r4 | Candidate for the site of the forge | 30 December 2026 | Reconcile reviewed references with published and pending subjects |
+| v1.6.0-r3 | Candidate for the site of the forge | 30 December 2026 | Send accepted batches at shutdown and recover unconfirmed transfers on restart |
 | v1.6.0-r2 | Candidate for the site of the forge | 29 December 2026 | Missing destinations, ancestry and source trails on the forge |
 | v1.6.0-r1 | Candidate for the site of the forge | 28 December 2026 | Light pages whatever the number of knowledges, questions answered from the knowledges, sources that suit the subject, a cheaper writing, every operation measured |
 | v1.5.0 | Abandoned before any deployment, because a page needed too much memory | 27 December 2026 | Knowledges that travel without the code, links inside the texts, homonyms |

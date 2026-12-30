@@ -264,7 +264,7 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     names = names_of(dossiers, visible_only=True) if plan["topics"] else {}
     rows = scope.proposals(record, plan, names, dossiers)
     path = folder / "outline-review.json"
-    stamp = digest([scope.READER, "final-passages-v2", record, rows])
+    stamp = scope.review_stamp(record, rows)
     old = json.loads(path.read_bytes()) if path.exists() else {}
     if old.get("stamp") == stamp and "pending" not in old:
         return old["tokens"]
@@ -272,7 +272,7 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     if seconds < 60 or tokens - old.get("counted", old.get("tokens", 0)) < EXPECTED:
         seconds = 0
     usage = {}
-    row = dict(stamp=stamp, subject=record["id"], revision=record["revision"], edition=digest(record))
+    row = dict(stamp=stamp, topics=digest(plan["topics"]), subject=record["id"], revision=record["revision"], edition=digest(record))
     try:
         row["additions"] = []
         row["findings"] = scope.review(record, rows, invoke, usage, min(seconds, 120), additions=row["additions"])
@@ -343,16 +343,14 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     left = (remaining or 0) - subject_tokens - image_tokens - layout["tokens"]
     read_outline(folder, entry["article"], catalogue, invoke, free, say, left)
     from knowledge_trails import trails
-    from knowledge_destinations import identity, label
+    from knowledge_destinations import identity, pending
     navigation = {}
     trace = trails(study, entry["article"]["sources"])
     if trace:
         navigation["trails"] = trace
     # Only an exact reviewed sense can claim a pending subject. A title alone never binds.
-    if not base and label(meaning):
-        sid = identity(meaning)
-        if any(sid in d.meta.get("navigation", {}).get("references", {}) for d in known.values()):
-            navigation["binding"] = sid
+    if not base and pending(known | catalogue.withdrawn, meaning):
+        navigation["binding"] = identity(meaning)
     dossier = pack(key, entry, group=group, alias=alias, filename=base.meta["filename"] if base else key + ".json",
                    origin=exchange.origin, assets=assets, layout=layout["layout"] and layout["layout"].encode(),
                    extra=({"clinical": clinical} if clinical is not None else {}) | ({"meaning": meaning} if meaning else {})
@@ -479,6 +477,10 @@ def choose(catalogue, release, title, folder, invoke, precision=None):
         reject_published(published(catalogue), title, need)
     known, usage = catalogue.dossiers(), {}
     found = Programme(release, known).place(title, invoke, usage, precision)
+    # Carry the canonical public sense into the independent final subject check.
+    # A model's paraphrase must not become a new destination or leak a private precision.
+    from knowledge_destinations import pending
+    found["meaning"] = pending(known | catalogue.withdrawn, precision, title) or found["meaning"]
     apart = told_apart(known, title, found["meaning"], found["forms"], invoke, usage)
     named = title
     if not subjects.bare(title)[1] and subjects.alike([title], names_of(known)):

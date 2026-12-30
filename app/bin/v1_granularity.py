@@ -1,5 +1,5 @@
 """Private scope of a writing. A proposal grants neither a link nor another writing."""
-from v1_core import canonical
+from v1_core import canonical, digest
 from v1_discovery import CLASSIFICATION, COMMON, REPRESENTATIONS
 from v1_research import TEXT, choice, many, obj
 from v1_subjects import INTEGER, UNTRUSTED, alike
@@ -74,6 +74,14 @@ def proposals(record, outline, names, dossiers):
                        title=target["title"], introduction=target["lead"][:800]))
         rows.append(row)
     return rows
+
+
+def review_stamp(record, rows, legacy=False):
+    """Recognize the two historical receipts without depending on the current catalogue order."""
+    if legacy:
+        original = READER.partition("Also inspect every final passage")[0] + UNTRUSTED
+        return digest([original, record, rows])
+    return digest([READER, "final-passages-v2", record, rows])
 
 
 def review(record, rows, invoke, usage, seconds, *, additions=None):
