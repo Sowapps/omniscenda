@@ -69,13 +69,23 @@ For an authorized local exchange, `receive` and `send` can change stored state. 
 
 Restoring an older release does not rewind the knowledge edition. Ordinary exchange retains higher revisions and withdrawals.
 
+### Select one component
+
+The [host adapter](../../app/bin/release_host.py) below is for isolated FORGE rehearsals with prebuilt slots. It does not control the production host.
+
+1. Use H08 to inspect the last host observation. Check freshness and the two revisions. A selected directory alone cannot prove what a long-running process serves.
+2. Use H07 with a new request ID and a body such as `{"component":"code","kind":"tag","reference":"v1.7.0"}`. For `knowledge`, use the knowledge repository. A `branch` or `tag` takes the short name. A `commit` takes the full 40 hex digits. No repository URL or command is accepted. Keep the receipt ID.
+3. The host drains the writers and exchange service. With the installation environment and a private root outside the site, run `python3 -IB app/bin/release_host.py ROOT --request ID`. The host needs a trusted Git mirror at `source.git`, immutable prebuilt trees in `releases/COMMIT`, a relative `current` link to the selected tree and an owner-only `policy.json`. Set `instance`, boolean `tagOnly` (defaults to true), and `releases` mapping each trusted commit to its compatible knowledge `format` and independently approved `digest` from the adapter's `seal` function. Only the host controls this root. These trials use non-sensitive files. Keep runtime configuration, writable data and keys outside all slots.
+4. Read H08 with `{"request":"ID"}`. Compare the prepared commit, instance, old pair, scope, expiry and expected changes. Only after a separate approval of this exact selection may the trusted host repeat step 3 with `--approved-commit SHA`. The option carries a verified decision from the host. It cannot grant an operator decision. A changed ref requires a new request. For rollback select the old component with a new intent and the same checks.
+5. Inspect H08 again. An interrupted switch stays paused. Inspect the previous pair and recover the same request with `--recover` to restore it. Never replay a switch to diagnose it. A host observation without a switch uses the command without request arguments. Check actual responses and the catalogue before reopening workers. For a pinned knowledge edition enable H04 explicitly, then confirm successful reception before resuming writing. Treat unavailable host evidence as unknown.
+
 ## Tools to maintain
 
 | Repeated task | Reuse today | Remaining need |
 |---|---|---|
 | Find interfaces and check documentation | [Operation lookup](../../tools/dev/README.md), `python3 -IB tools/dev/docs.py check`, [specification checks](../../tools/dev/spec-integrity.md) | Compare active coverage to the accepted journey. Presence, link and integrity checks alone cannot prove it. |
-| Compare catalogues | [Offline comparison](../../tools/dev/reconcile-catalogues.md) and authorized reader inventories | A reusable remote comparison should list one stable ID per line, sorted by ID, with title and revision. Report missing, extra and changed records, the compared editions and incomplete reads. Avoid comparing a partial export to a full inventory. |
-| Prove administrative capability | Account operations above, [host preflight](../../tools/dev/check-host.py) and [service status](../specifications/current/exchange.md#settings) | A versioned client for the authenticated OS API must distinguish implemented, granted and actually verified actions per instance. No fallback to founder privileges. |
+| Compare catalogues | [Offline comparison](../../tools/dev/reconcile-catalogues.md) and [remote comparison](#synchronize-and-compare) | Compare only complete inventories. Record the observed editions separately. |
+| Prove administrative capability | [Scoped client](../../app/bin/admin.py), [host preflight](../../tools/dev/check-host.py) and [service status](../specifications/current/exchange.md#settings) | Record what was actually verified per instance. No fallback to founder privileges. |
 | Track work and recover it | [Supervisor tools](../../scripts/dev/agents/README.md), [usage](../../scripts/dev/agents/usage.md) and [handover](../../notes/operations.md) | Keep unavailable tokens, resets or compactions unknown. Attribute shared quota windows separately from measured work. |
 
 These are responsibilities for the [maintenance review](../governance/README.md#maintaining-code-and-documentation). Proposals in the last column confer no permission to implement or operate them.

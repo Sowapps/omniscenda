@@ -257,5 +257,163 @@ class Administration(unittest.TestCase):
         self.assertEqual(result["receipt"]["status"], "conflict")
 
 
+    def hosting(self):
+        from release_host import Host, seal, replace_link
+        fixture, test = self.exchanges()
+        site = self.site(exchange=fixture.production)
+        self.client = site.designate()
+        import tempfile
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name) / "host"
+        root.mkdir(mode=0o700)
+        self.host = Host(site.home, root, fixture.production)
+        self.source = root / "source.git"
+        self.source.mkdir()
+        self.git("init", "--quiet", "-b", "stable")
+        self.policy = dict(instance=site.name, tagOnly=False, releases={})
+        codes = []
+        for number in ("1", "2"):
+            page = self.source / "version.txt"
+            page.write_text(number)
+            self.git("add", "version.txt")
+            self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                     "commit", "-qm", number)
+            self.git("tag", "v" + number)
+            code = self.git("rev-parse", "HEAD")
+            slot = root / "releases" / code
+            slot.mkdir(parents=True)
+            (slot / page.name).write_bytes(page.read_bytes())
+            self.policy["releases"][code] = dict(format=1, digest=seal(slot))
+            codes.append(code)
+        self.old, self.new = codes
+        replace_link(root / "current", self.old)
+        self.policy_path = root / "policy.json"
+        self.policy_path.write_text(json.dumps(self.policy))
+        self.policy_path.chmod(0o600)
+        return fixture, test
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.source), *args], text=True).strip()
+
+    def select(self, kind, reference, component="code"):
+        fields = dict(kind=kind, reference=reference, component=component)
+        token = secrets.token_hex(8)
+        row = self.client.perform("H07", fields, token)
+        self.assertEqual(self.client.request("H07", fields, token), row)
+        return row["id"]
+
+    def test_code_slots(self):
+        self.hosting()
+        before = self.host.operate()
+        ticket = self.select("tag", "v2")
+        preview = self.host.operate(ticket)
+        self.assertEqual(preview["commit"], self.new, preview)
+        with self.assertRaises(Problem):
+            self.host.operate(ticket, self.old)
+        done = self.host.operate(ticket, self.new)
+        self.assertEqual(done["after"], dict(before, code=self.new))
+        self.assertEqual((self.host.link / "version.txt").read_text(), "2")
+        self.assertEqual(self.host.operate(ticket, self.new), done)
+        report = self.client.perform("H08", dict(request=ticket))
+        self.assertTrue(report["fresh"])
+        self.assertEqual(report["request"], done)
+        self.assertEqual(report["versions"]["code"], self.new)
+        back = self.select("commit", self.old)
+        self.host.operate(back)
+        self.assertEqual(self.host.operate(back, self.old)["after"], before)
+
+    def test_moving_reference(self):
+        self.hosting()
+        ticket = self.select("branch", "stable")
+        self.assertEqual(self.host.operate(ticket)["commit"], self.new)
+        self.git("update-ref", "refs/heads/stable", self.old)
+        self.assertEqual(self.host.operate(ticket, self.new)["reason"], "selection-changed")
+        self.policy["tagOnly"] = True
+        self.policy["releases"][self.new]["format"] = 2
+        self.policy_path.write_text(json.dumps(self.policy))
+        self.assertEqual(self.host.operate(self.select("commit", self.new))["reason"], "tags-only")
+        self.assertEqual(self.host.operate(self.select("tag", "v2"))["status"], "refused")
+        self.assertEqual(self.host.observe()["code"], self.old)
+        with self.assertRaises(Refusal):
+            self.select("tag", "../v2")
+
+    def test_recover_code(self):
+        from unittest.mock import patch
+        from release_host import replace_link
+        self.hosting()
+        ticket = self.select("tag", "v2")
+        self.host.operate(ticket)
+        def cut(path, commit):
+            replace_link(path, commit)
+            raise SystemExit
+        with patch("release_host.replace_link", cut), self.assertRaises(SystemExit):
+            self.host.operate(ticket, self.new)
+        with self.assertRaises(Problem):
+            self.host.operate(ticket, self.new)
+        restored = self.host.operate(ticket, recover=True)
+        self.assertEqual(restored["status"], "restored")
+        self.assertEqual(restored["after"], restored["before"])
+        self.assertTrue(self.client.request("H03", {})["automatic"])
+
+    def test_pinned_knowledge(self):
+        fixture, test = self.hosting()
+        ex = fixture.production
+        initial = self.host.operate()
+        before = self.client.inventory()
+        fixture.accept(fixture.forge, 4, test["entry"](4))
+        fixture.forge.send()
+        ex.receive()
+        after = self.client.inventory()
+        self.assertNotEqual(before, after)
+        ticket = self.select("commit", initial["knowledge"], "knowledge")
+        self.assertEqual(self.host.operate(ticket)["status"], "prepared")
+        done = self.host.operate(ticket, initial["knowledge"])
+        self.assertEqual(done["after"], initial)
+        self.assertEqual(before, self.client.inventory())
+        ex.build()
+        self.assertEqual(before, self.client.inventory())
+        self.assertFalse(self.host.service.take())
+        ex.status(tried=0)
+        self.host.service.step_exchange()
+        self.assertEqual(before, self.client.inventory())
+        pause = self.client.request("H03", {})
+        self.assertEqual(pause["pinned"], initial["knowledge"])
+        with self.assertRaises(Refusal):
+            self.client.request("H05", dict(revision=pause["revision"]), "pinned")
+        self.client.request("H04", dict(automatic=True, revision=pause["revision"]), "resume")
+        self.host.service.step_exchange()
+        self.assertEqual(after, self.client.inventory())
+        self.assertFalse(ex.status()["historical"])
+
+    def test_withdrawal_survives_rollback(self):
+        fixture, test = self.hosting()
+        initial = self.host.operate()
+        removed = test["exchange"].withdraw(test["packed"](1, fixture.base[1]))
+        fixture.remote_commit({test["address"](1): None} | test["wire"](1, removed))
+        fixture.production.receive()
+        ticket = self.select("commit", initial["knowledge"], "knowledge")
+        self.host.operate(ticket)
+        done = self.host.operate(ticket, initial["knowledge"])
+        self.assertEqual(done["status"], "completed")
+        self.assertNotIn(test["identity"](1), self.client.inventory())
+
+
+    def test_knowledge_refs_and_expiry(self):
+        fixture, _ = self.hosting()
+        commit = self.host.operate()["knowledge"]
+        subprocess.run(["git", "-C", str(fixture.remote), "-c", "user.name=Test",
+                        "-c", "user.email=test@example.invalid", "tag", "-a", "sample",
+                        "-m", "Sample", commit], check=True)
+        for kind, ref in (("tag", "sample"), ("branch", "knowledges")):
+            ticket = self.select(kind, ref, "knowledge")
+            self.assertEqual(self.host.operate(ticket)["commit"], commit)
+        self.assertIn(ticket, [item["id"] for item in self.client.request("H08", {})["requests"]])
+        self.host.service.clock = lambda: time.time() + 3700
+        with self.assertRaises(Problem):  # The shorter-lived grant expired before application.
+            self.host.operate(ticket, commit)
+        self.assertTrue(self.client.request("H03", {})["automatic"])
+
+
 if __name__ == "__main__":
     unittest.main(defaultTest="Administration")

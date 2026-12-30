@@ -6,7 +6,9 @@ from v1_operations import pagination
 
 
 def mode(ctx):
-    return ctx.get("exchangeMode", "scheduler", optional=True) or {"automatic": True, "revision": 0}
+    row = ctx.get("exchangeMode", "scheduler", optional=True, global_scope=True)
+    require(not row or row["domain"] == ctx.domain, "Reconcile the exchange domain.", 409)
+    return row or {"automatic": True, "revision": 0}
 
 
 def pending(ctx):
@@ -94,7 +96,11 @@ def store(service, change, readonly=False):
 
 def automatic(service):
     if not configured(service.home):
-        return True
+        if not (service.home / "application.sqlite").is_file():
+            return True
+        # A binding removed during maintenance must never undo a durable pause.
+        return service.store(lambda ctx: (ctx.get("exchangeMode", "scheduler", optional=True,
+                              global_scope=True) or {}).get("automatic", True), readonly=True)
     return store(service, lambda ctx, config: mode(ctx)["automatic"], readonly=True)
 
 

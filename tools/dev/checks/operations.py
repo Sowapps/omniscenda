@@ -50,6 +50,7 @@ LIMITS = {
         "send": (128, 40, 10), "receive nothing": (128, 5, 1), "receive a knowledge": (128, 10, 5),
     },
     "management": {
+        "H06": (128, 2, 0),
         "export a page": (64, .3, 0), "export everything": (64, 5, 0), "older list of every text": (64, 8, 0), "older export of every text": (64, 8, 0),
         "R05 of every text by the site": (64, 10, 0), "older export of a text": (64, .3, 0), "R01": (128, 1, 0), "R02": (128, 1, 0), "R03": (128, 2, 0), "R04": (128, 1, 0), "R05": (128, 1, 0), "R06": (128, 1, 0),
         "R07": (128, 1, 0), "R08": (128, 1, 0), "R09": (128, 1, 0), "R10": (128, 2, 0), "R11": (128, 1, 0), "R12": (128, 1, 0), "R13": (128, 1, 0),
@@ -83,6 +84,7 @@ APART = {
     "P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12 P13 P14": "one proposal or one piece of evidence", "K03 K04 K05": "one request of the queue",
     "T01 T02 L01 L02 L03": "one target or one proposal", "C01 C02 C03 C04 C05 C06 C07": "one composition or one medium", "G01 G02 G03 G04 G05": "the settings of the roles",
     "W01 W02 W03 W04 W05 W06 W07 W08 W09 W10 W11 W12": "one job of a worker", "S01 S02 S03": "the profiles of the sources",
+    "H01 H02 H03 H04 H05 H07 H08": "private administration, bounded telemetry and receipts. The worker performs the measured exchange.",
 }
 
 
@@ -216,6 +218,10 @@ def step(place, name):
     elif name == "receive a knowledge":
         exchange, trade = exchange_of(place, "other")
         assert trade.receive(), "nothing was received"
+    elif name == "H06":
+        from exchange_control import catalogue
+        page = catalogue(exchange_of(place)[1], {"limit": 100})
+        assert page["total"] == facts["count"] and page["items"], "incomplete catalogue"
     elif name == "look for links":
         import knowledge_links
         exchange, trade = exchange_of(place)

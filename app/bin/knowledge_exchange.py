@@ -723,6 +723,7 @@ class Exchange:
 
     def keep(self, tip, dossiers, message, *, required=None):
         """One commit, then one edition. The branch comes first: a cut in between is finished by the next change."""
+        need(not self.status().get("historical"), "resume reception before writing to a pinned edition")
         commit, shown = self.commit(tip, dossiers, message), self.current()
         self.git("update-ref", LOCAL, commit, *([tip] if tip else []))
         try:
@@ -1062,9 +1063,11 @@ class Exchange:
         """After a deployment, join the knowledges of the new release with those already received."""
         with self.held():
             self.prepare()
-            return self.switch(self.tip(LOCAL))
+            state = self.status()
+            return (self.switch(state["commit"], historical=True) if state.get("historical")
+                    else self.switch(self.tip(LOCAL)))
 
-    def switch(self, commit, dropped=frozenset(), *, required=None):
+    def switch(self, commit, dropped=frozenset(), *, required=None, historical=False):
         """Build the edition that joins the release, the one in use and the branch, then show it in one operation."""
         project, now = tree.read(self.release / tree.PROJECT), self.current()
         # The text that lost its title stays out, wherever a copy comes from, until a decision ends the conflict.
@@ -1072,17 +1075,29 @@ class Exchange:
         # Another code that writes, judges or reads the knowledges looks at them all again.
         inputs = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, written_by(), judged_by(), read_by(), commit, sorted(hidden), tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)),
                                                    tree.DELIVERY["sha"](project)]))
-        if required is None and self.status().get("inputs") == inputs and self.status().get("edition") == now.name:
+        if (required is None and self.status().get("inputs") == inputs and self.status().get("edition") == now.name
+                and bool(self.status().get("historical")) == historical):
             return False
         release = self.released()
         former = release if now == self.release else Catalogue(now)
         good, aside = self.knowledges(commit)
+        if historical:
+            need(not aside and bool(good), "the selected history is incomplete")
+            # Only the host adapter can select an earlier point in verified history.
+            # Keep every withdrawal even if this point precedes the withdrawal itself.
+            good = good | former.withdrawn
+            for key, new in good.items():
+                if key in former.registry["rows"] and not new.withdrawn:
+                    old = former.dossiers(only=key)[key]
+                    need(continues(new, old) or continues(old, new), "incompatible history")
         hidden -= good.keys()
         # The edition in use comes first: it is what was accepted here. The losing text of a conflict no longer counts.
-        chosen = {} if former is release else {key: d for key, d in (former.dossiers() | former.withdrawn).items() if key not in dropped | hidden}
+        chosen = {} if former is release or historical else {key: d for key, d in (former.dossiers() | former.withdrawn).items() if key not in dropped | hidden}
         for source, rows in (("release", release.dossiers()), ("branch", good)):
             for key, dossier in rows.items():
                 kept = chosen.get(key)
+                if historical and source == "release" and key in good:
+                    continue
                 if key in hidden:
                     continue
                 if kept is None:
@@ -1113,7 +1128,10 @@ class Exchange:
             need(key in chosen and same(chosen[key], required), aside.get(key, "The completed edition cannot be shown."))
         lost = [key for key, row in former.registry["rows"].items()
                 if key not in gone | dropped | hidden and (key not in chosen or chosen[key].revision < row["meta"]["revision"])]
-        need(not lost, "a knowledge would be lost: " + ", ".join(lost[:3]))
+        if historical:
+            need(not aside, "incomplete historical edition")
+        else:
+            need(not lost, "a knowledge would be lost: " + ", ".join(lost[:3]))
         pending = self.folder / "editions" / ".next.pending"
         shutil.rmtree(pending, ignore_errors=True)
         pending.mkdir(mode=0o700)
@@ -1141,7 +1159,8 @@ class Exchange:
             if now != self.release:
                 os.utime(now)  # Before the change, so that a cut never shortens the hour of its readers.
             write(self.folder / "current", (name + "\n").encode())
-        self.status(edition=name, inputs=inputs, commit=commit, knowledges=len(chosen) - len(gone), aside=aside, switched=int(time.time()))
+        self.status(edition=name, inputs=inputs, commit=commit, knowledges=len(chosen) - len(gone),
+                    historical=historical, aside=aside, switched=int(time.time()))
         self.clean(name)
         return edition != now
 

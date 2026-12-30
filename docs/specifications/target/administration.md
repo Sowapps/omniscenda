@@ -19,7 +19,7 @@ Start with [existing account operations](../../../app/manual/accounts.md) and [s
 | An authorized check confirms absence | Report the missing account on this instance. Never register one as a side effect of inspection. |
 | The instance is unreachable, gives an incomplete answer, or identifies a different instance or actor | Report the mismatch or unknown state. Prevent a write to the wrong destination. |
 
-**Proposed design, still open.** Keep a non-secret reference to the expected instance and supervisor in protected handover records. Use a separately authenticated lookup limited to that identity if its ordinary key is unavailable. Decide how to establish, rotate and recover that authority, including after a restore. Keep keys, fingerprints and session material out of reports and Git. Do not expose a public account lookup, give the supervisor the founder credential or weaken protected human decisions.
+The [bound lookup](../../guides/administration.md#check-access-before-acting) is implemented. Verify provisioning, rotation and recovery on the intended installations, including after a restore. Keep keys, fingerprints and session material out of reports and Git. Do not expose a public account lookup, give the supervisor the founder credential or weaken protected human decisions.
 
 ## Operate the instance
 
@@ -43,7 +43,7 @@ The [application diagnostics](../current/access.md#supervisor-identity-and-limit
 
 **Acceptance conditions.** Resolve a moving reference to an exact revision before approval. A changed reference must never silently change the approved revision. Check compatibility, current restrictions and outstanding local work before switching. Never reintroduce withdrawn material through rollback. Preserve the last working pair on failure and report a safe recovery path. Keep a deliberate knowledge rollback from being immediately undone by the automatic exchange.
 
-Code delivery remains a hosting operation subject to operator approval. Production never replaces its own running code. A tool must distinguish a request, an approval, a completed deployment and a verified running revision. If the host accepts only tags, report the limitation for other references. The authenticated handoff to the host and the choice of rollback mechanism remain open.
+The [isolated adapter](../current/exchange.md#independent-version-selection) exercises both components. The production integration remains open. Code delivery is a hosting operation subject to operator approval. Production never replaces its own running code. Distinguish a request, an approval, a completed deployment and a verified running revision. If the host accepts only tags, report the limitation for other references. Confirm authenticated host handoff, backups, compatibility, running-process verification and rollback on that installation separately.
 
 ## Evidence before claiming autonomy
 

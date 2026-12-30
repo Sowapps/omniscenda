@@ -424,6 +424,8 @@ class Service:
 
     def step_link(self):
         """After the deliveries, never before them: a text is readable without its links."""
+        if self.exchange.status().get("historical"):
+            return False
         edition, now = self.exchange.current().name, self.clock()
         if self.working or not self.model["available"] or self.linked[0] == edition or now - self.linked[1] < (LINKING if self.linked[0] is None else 0):
             return False
@@ -515,6 +517,8 @@ class Service:
 
     def take(self):
         """The next title, marked as taken here. True asks for another look, False for a rest. A cut one comes first, because its text is already paid."""
+        if self.exchange.status().get("historical"):
+            return False
         now = self.clock()
         if now - self.probed >= PROBE:
             self.model, self.probed = self.probe(), now

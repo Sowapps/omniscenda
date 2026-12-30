@@ -8,6 +8,14 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 ## The branch and the editions
 
+### Independent version selection
+
+H07 records a supervisor request for code or knowledge on the bound instance. H08 reads recent receipts, one specific request or the latest observed pair of slots. The observation expires after five minutes. Each intent expires after one hour. [Preparation and approval](../../guides/administration.md#select-one-component) are separate host steps. The isolated adapter accepts only host-prepared compatible code, or a revision in confirmed knowledge history. It checks the reference again, current grants, unsettled work, the previous pair and the schedule. The web service never runs the selected code.
+
+The adapter records the previous pair, retains the old slot and edition, pauses automatic transfers and switches only one component. A verification failure restores the previous pair. A process cut leaves an explicit recovery state. A historical edition preserves withdrawals and stays selected through rebuilds. Its local and remote branch tips do not move. Writing waits for an explicit restart of reception and a successful update. A code switch preserves the previous exchange mode. These controls do not replace hosting backups, operator authorization or verification of the deployed application.
+
+### Ordinary exchange
+
 [knowledge_exchange.py](../../../app/bin/knowledge_exchange.py) keeps a bare Git copy of the branch `knowledges` and never writes in the code folder. The branch accepts plain files under `knowledges/` only. Any other path, a link or an executable file refuses the whole reception, in the last commit or in any new one before it. Each knowledge travels with `exchange.json`, which holds its format, origin, revision, place, status and the digest of each file. A knowledge is checked alone. An unreadable one is set aside with its reason, and its last readable edition stays.
 
 An edition is built apart from checked knowledges, compared with the one in use, read by [the code that serves the pages](../../../app/bin/check-edition.php), then named in `current` in one operation. A text already read by the same code is not read again. Another version of the code that writes, judges or reads the knowledges looks at all of them again, even when nothing was received. A release gives its text and its marks for a knowledge that this instance does not hold, or holds in an earlier revision. The marks of the others travel with the exchange, like any change of theirs.

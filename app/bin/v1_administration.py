@@ -46,6 +46,9 @@ def handle(ctx, data):
         return {"instance": config["instance"], "domain": ctx.domain, **status}
     if ctx.op == "H02":
         return diagnostics(ctx, data)
+    if ctx.op in {"H07", "H08"}:
+        from releases import request
+        return request(ctx, data)
     if ctx.op in {"H03", "H04", "H05", "H06"}:
         from exchange_control import control
         return control(ctx, data)
