@@ -1,13 +1,13 @@
 # Homonyms
 
-The operator approved the plan OS-HOMONYMES version 2 on 27 December 2026. The [exchange chapter](exchange.md) covers the acquisition by title and [linked knowledges](links.md) the names inside a text.
+The [exchange chapter](exchange.md) covers the acquisition by title and [linked knowledges](links.md) the names inside a text.
 
-## Requests of the operator, word for word
+## Acceptance criteria by request
 
-| ID | Date | Words of the operator | Check |
-| --- | --- | --- | --- |
-| H1 | 2026-12-27 | « Le probleme DOM est grave, ça signifie que les homonymes ne sont pas bien gérés » | « DOM », asked for the Web, gives the Document Object Model |
-| H2 | 2026-12-27 | « Y'a des petits signes de surcharge, fais attention » | Beside a writing at work, OS adds none once the load passes half of the processors. It starts none on a saturated host |
+| ID | Check |
+| --- | --- |
+| H1 | « DOM », asked for the Web, gives the Document Object Model |
+| H2 | Beside a writing at work, OS adds none once the load passes half of the processors. It starts none on a saturated host |
 
 ## Before the writing
 
@@ -37,3 +37,5 @@ The operator approved the plan OS-HOMONYMES version 2 on 27 December 2026. The [
 ## Acceptance
 
 One published text on the wrong subject among five ambiguous titles, a lost edition, or two knowledges on one subject stops the delivery.
+
+[Investigation evidence](../../../notes/history/evidence.md#target-homonyms).

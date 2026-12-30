@@ -42,7 +42,7 @@ Resume the three existing general commissions from their independent reviews. Me
 
 The supervisor names a published article and nothing else. OS writes the addition, reviews it, validates it, and the accepted edition reaches main within 15 minutes and 1.5 million tokens, with a goal of 10 minutes and one million. Any supervisor intervention during the run counts as a failure of the command. The same command resumes after an interruption, however long it lasted, and never writes a finished text again because its mandate expired. A refusal keeps the published edition and names the reason. Report duration, total and new tokens, and the facts left to complete. Qualify the command on three first editions before using it on a series.
 
-The measurements of 24 and 25 December 2026 set these rules. Reopening each work one at a time and sending the whole context again made up most of the volume. Of 606 successful reads, 531 concerned a work already opened for the same article. Objections arrived one round after the other.
+Avoid reopening unchanged sources or resending unchanged context. Collect objections together.
 
 - OS opens each cited work once per run and gives every cited passage in full to every role. An address that failed is not tried again in that run.
 - Figures and the availability of cited works are checked before any opinion is requested.
@@ -52,13 +52,13 @@ The measurements of 24 and 25 December 2026 set these rules. Reopening each work
 
 ### Clinical subjects
 
-The thirteen clinical subjects commissioned on 24 December 2026 stopped after 201 role turns and 6.7 million tokens without one article. Every round asked for complete grading grids and comparisons between guideline editions whose originals cannot be opened. The operator approved a plan that lets another provider continue a stopped dossier, and in which an inaccessible source never stops the subject.
+A compatible provider can continue a stopped dossier. A source that cannot be opened never by itself stops acquisition.
 
 Use the live author cycle for these subjects, with the same limit of 1.5 million tokens each as any other revision, every attempt of the new cycle included. The operator alone can grant more to one run, with the same option for any knowledge. One million stopped Rétrécissement aortique before its second opinions. Start from the addresses of the stopped study and the commissioned facets, never from its notes, drafts or verdicts. Admit health commissions, and the general commission of a learned society filed under medicine, with the same rules for both. Refuse a title already published and keep the same rules on every later revision. Rely first on health authorities, learned societies and peer-reviewed works, under the [source rules](#sources-never-block-an-acquisition). A threshold, grade, delay, dose, indication or conduct appears only when the exact cited passage states it, with its source, year and population. A value that cannot be read is left out and the reader is told that professional guidelines set it. Keep severity, intervention criteria and management in scope wherever an accessible recognized source states them. Give no personal advice. Both independent opinions remain mandatory. Report each subject as published or refused with its reason. A first article needs no manual edit of any inventory: no number of records is fixed anywhere. Compare with the catalogue delivered on main: no published record may vanish or return to an earlier revision.  Never spend time on a second address for a work that its archive has already refused. In 47 recorded cases it never succeeded and cost 23 minutes.
 
 ## Defined rules and a program validator
 
-On 26 December 2026 the operator asked that the review rules be defined and that their respect be defined too.
+Define review criteria and require evidence of compliance.
 
 - Write every rule once, with a number. A reader answers rule by rule and a refusal names its rule. Set aside a refusal that names none.
 - The validator is a program. The same text and the same answers always give the same decision. It uses no model, network or clock.
@@ -72,7 +72,7 @@ On 26 December 2026 the operator asked that the review rules be defined and that
 
 ## The writer challenges its own text
 
-On 26 December 2026 the operator asked OS to insist that the writer challenges itself with relevance before any review, with every available means, for any client.
+Every writer must challenge its own work before review, using the means available to its client.
 
 - The critical review is one plain text owned by OS. It names no client and works without tools. A client that offers its own skills gains no advantage and needs none.
 - The writer receives the rules of its reader with the first assignment, then looks for its real weaknesses and repairs them in the same turn, with its sources open.
@@ -84,10 +84,10 @@ On 26 December 2026 the operator asked OS to insist that the writer challenges i
 
 ## A text is easy to read before it is published
 
-On 26 December 2026 the operator found whole passages shown as one block and asked for a reformatting that changes no content, so that no source is validated again.
+Reformatting must preserve content and source validation.
 
 - Reformatting is separate from writing. It changes no word, figure, source or revision, and a program proves it.
-- The operator judged one laid out medical knowledge readable on 26 December 2026. The thirteen are laid out, followed by the 42 other published knowledges that held a block over 90 words and by the four editions written before the automatic layout was delivered.
+
 - No command sets its own limit on the five hour window of a client. Only the operator sets one. Paid credits stay refused.
 - The title of a source is the title of its page, never the name of an icon, and an icon never ends the passage that holds it.
 - Every reading view, history and Markdown included, shows short blocks and names a source in words.
@@ -95,7 +95,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - OS writes only the subjects the operator names, with Claude alone. Choosing the next missing subjects and using Codex stay possible, each behind a setting that is off by default. One refusal never stops the other subjects.
 - A knowledge that OS completes keeps its illustration whenever it still suits the text. Nothing a reader had disappears: a program compares before and after, and a loss is restored or stops the delivery. What an earlier method lost comes back, checked again.
 - A command that stops gives the real reason, never a general one that hides it. An author refused for the form of an answer is told the exact defect.
-- The programme covers biology and bioinformatics, asked by the operator on 26 December 2026, then HTTPS and ECMAScript beside HTTP and JavaScript on 27 December 2026. New subjects come only from an explicit request.
+- New subjects come only from an explicit request.
 - A new subject costs about 400,000 tokens. No saving may lower what the independent reader checks, nor shorten the text.
 - What OS knows about a source, such as its year, reaches the writer with its passages. A reader never has to ask for it.
 - A site is asked only when it can answer, and a failure of reading always has a cause that OS can name. A source that a writer could read is accepted at every later step.
@@ -108,7 +108,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 
 ## Sources never block an acquisition
 
-The operator set these rules on 25 December 2026 for every knowledge.
+These rules apply to every knowledge.
 
 - An acquisition must be possible in every case. No site, publisher or missing document stops it.
 - Wait only a short time for a site. If it does not answer, leave it alone for the rest of the run and take another source. One more request is allowed for works already cited. The archives of studies follow the same rule. Never overload a site.
@@ -275,7 +275,7 @@ When a limited drafting approval carries a specific repair request, let OS look 
 
 ## Acquisition through correction
 
-Operator priority, 24 December. Obtain the requested knowledge through the application. The source assessment identifies usable evidence and gaps. A request for changes must reach the writer, including when a prior assessment stopped before drafting. Do not require a complete article before drafting. Reuse attributed work and let the writer revise and the independent reviewer reassess until agreement. Distinguish incomplete evidence, actual rights or safety exclusions, specialist extensions, disputed measurements and supported findings. Avoid inventing facts or padding. Keep final independent review and validation, authority, original provenance and reuse checks. A pause is unfinished work.
+Operator priority. Obtain the requested knowledge through the application. The source assessment identifies usable evidence and gaps. A request for changes must reach the writer, including when a prior assessment stopped before drafting. Do not require a complete article before drafting. Reuse attributed work and let the writer revise and the independent reviewer reassess until agreement. Distinguish incomplete evidence, actual rights or safety exclusions, specialist extensions, disputed measurements and supported findings. Avoid inventing facts or padding. Keep final independent review and validation, authority, original provenance and reuse checks. A pause is unfinished work.
 
 Qualify both a new French subject and an existing revision from the normal application request without externally supplied research. Require duplicate prevention, revision-specific turns, bounded costs, durable feedback and safe continuation on interruption, temporary provider unavailability and expiry. Resource limits apply to attempts and batches, never as targets for factual depth. Do not repeat a settled charge, drop findings, clear a veto by relabelling it or silently extend authority. Tests must distinguish multiple revisions from duplicate dispatch.
 
@@ -343,7 +343,7 @@ Maintain the [coverage and targeted additions contract](../current/acquisition.m
 
 Preserve the [initial decision safeguards](../current/acquisition.md#coverage-and-targeted-additions) across provider changes. Keep creation and addition tests independently runnable on the same disposable fixture. Reconcile later source restrictions and conflicting installed revisions explicitly before further delivery.
 
-Use the [decision register](../../decisions/README.md) and the existing [discovery direction](#discovering-related-knowledge). Qualify on disposable instances. Live provider commissioning and editorial changes to existing releases are separate.
+Use the [decision register](../../decisions/README.md) and the existing [discovery direction](../../../app/manual/discovery.md#draft-discovery). Qualify on disposable instances. Live provider commissioning and editorial changes to existing releases are separate.
 
 ## Calendar exceptions and priorities
 
@@ -384,7 +384,7 @@ The [eight-subject campaign](../current/acquisition.md#philosophy-of-knowledge) 
 
 ## Follow-up to the native development campaign
 
-The [native acquisition campaign](../current/acquisition.md) under the [22 December decision](../../decisions/README.md) established a baseline for subsequent work. For a future delivery, preserve the origin, applied decision and supporting evidence of each revision. Recheck the selected identities, existing paths and explicit coverage gaps against a fresh installation and an upgrade. Retain the separate project article. Use the application's own editorial workflow and keep the repository projection reproducible.
+The [native acquisition campaign](../current/acquisition.md) under the [acquisition decision](../../decisions/README.md) established a baseline for subsequent work. For a future delivery, preserve the origin, applied decision and supporting evidence of each revision. Recheck the selected identities, existing paths and explicit coverage gaps against a fresh installation and an upgrade. Retain the separate project article. Use the application's own editorial workflow and keep the repository projection reproducible.
 
 ## Repository delivery and question coverage
 
@@ -472,99 +472,4 @@ Extend the [independent restore and history checks](../current/acquisition.md#re
 
 Verify the [paired route recovery](../current/publication.md) during future live cutovers and preserve newer inactive claims even if an older delivery is restored.
 
-## Historical source · e914c31
-
-Preserved for comparison. Follow the active contracts above.
-
-``````text
-<!-- baseline:start -->
-# Acquisition, research and imports
-
-**Target** · Proposed changes
-
-## Lasting value
-
-**Founder direction.** Prioritize knowledge with lasting value. Real-time coverage is outside scope. Assess what remains useful after the immediate context has passed. A single event can have lasting historical significance. A documented software change can remain useful after that version retires.
-
-**Design guidance.** Keep observations and datasets as evidence when appropriate. For reproducible results, record the method, version and conditions. Preserve irreplaceable observations and distinguish measured values from computed ones. Apply acquisition defaults by domain and refine them for specific needs. A supplied detail may warrant review even when no active search is justified.
-
-## Knowledge requests
-
-**Agreed direction, 20 December.** A human or agent can describe a need without supplying an answer. Preserve the wording and origin. Interpret spelling and intent separately. A request may concern an entire subject, a fact, a relation, a translation, media, a source or a verification. Several requests may share a target. One request may span several targets. Track research assignments separately from requests and admitted knowledge.
-
-**Check existing coverage first.** Return the permitted answer and a direct reference to the relevant passage or fact as soon as the need is met. Record the supporting revision and close the request without dispatching research. Later revisions leave that outcome intact. An article about a person alone cannot answer a question about their marriage. For partial coverage, return what is available and queue only the gap. Clarify ambiguous identities before linking. A verification request may need independent evidence even when a value exists.
-
-**SUP-004 design.** Start each request as proposed. Keep separate histories even when work is shared and record every transition with its reason. Accept a resolved need, ask for clarification on ambiguity or reject an ineligible request with reasons. Derive partial or full satisfaction from the requested parts actually delivered. A completed investigation can return an unknown with supporting evidence. If the requester needs a value, keep that gap visible. Withdrawal affects only the originating request. Abandonment requires a recorded reason. Recheck coverage before dispatch.
-
-Share a target only across compatible identity, predicate, qualifiers, language, period, intended use and access scope. Never merge by spelling alone. The receipt belongs to the requester. Do not expose other requesters or restricted matches. Preserve the completion revision even after correction. Recheck access before displaying it and flag superseded or withdrawn answers.
-
-Large programmes can generate targets incrementally with resumable imports and a searchable archive of closed requests. Retention periods and automation thresholds remain open.
-
-## Discovering related knowledge
-
-**Founder direction.** Examine possible links while preparing the first revision. Use the evidence already gathered to identify related subjects, including those absent from the catalogue. A precise detail can be worth accepting when offered even if actively seeking it would have little benefit.
-
-**Proposed review.** Combine common questions with versioned questions for each applicable type. Ask about specific roles, such as who organized an event, who participated and where it took place. Allow unexpected links. For each question record findings, no evidence in the material checked, inapplicability with a reason, or deferred review. Record the scope checked. A missing answer is an incomplete review. Only evidence can support a claim of absence.
-
-For each finding keep the proposed relation, source location, relevant period or version and identity resolution. Reuse an existing subject, flag ambiguity or retain an identified gap. Distinguish a mention from a supported relation and a classification from an association. Recheck affected answers when evidence changes. A missing target need not block an otherwise supported article.
-
-Decide separately whether to admit supplied evidence, how to represent the detail and whether to spend resources finding more. Preserve precise conditions on a fact. Give it a separate record when it needs independent citation, history or reuse. Allow intake without active search, reassessment on a trigger, or scheduled investigation. Explain the choice using expected impact, uncertainty and cost. Avoid enumerating every possible combination.
-
-## Assessing usefulness
-
-Evaluate benefit to humanity independently of demand. Consider who could benefit, how much, over what period and with what uncertainty. A rare disease can have few requests yet profound consequences for those affected. Record the reasoning alongside three other dimensions — links and gaps in the corpus, user needs and preservation of knowledge at risk.
-
-**Agreed direction, 20 December.** Rate dimensions separately on an extensible 0–100 scale. Store unknown separately from zero. Record the rationale, confidence and decision guide revision for each assessment. Recalculate priority as needs, urgency, dependencies, cost and feasibility change. A low estimate alone cannot justify exclusion.
-
-Anyone may suggest importance. Agents assess it independently. Authorized humans can set a temporary or lasting priority with a reason. Agents cannot override a protected human decision. Each mission has a bounded scope and budget. Discoveries at any depth can return to the global queue for independent prioritization.
-
-Preserve unsuccessful attempts, obstacles and conditions for a new attempt. Distinguish unknown, inaccessible, nonexistent, disputed and indeterminable information. A new source or capability can trigger reassessment.
-
-## Resource allocation and strategic programmes
-
-Initial adjustable shares of available capacity are 30% for benefit to humanity, 25% for completeness and consistency, 15% for user requests, 10% for preservation, 10% for corrections and updates, and 10% for open exploration. Redistribute unused capacity and review outcomes. These targets authorize no spending.
-
-Programmes can run together. Each needs a measurable objective, budget, progress report and stopping conditions. Reserve capacity to attract specific audiences, including people, AI agents and AI engines. Computing examples include AI, operating systems, Windows, Linux, the web, PHP, Linus Torvalds, CPUs and graphics cards. The list is open.
-
-**SUP-004 design.** Fund each programme within the available capacity. Charge shared work once and credit every objective it serves. Define representative questions for each audience. Test a person's ability to find and understand an answer, an agent's ability to retrieve an exact version and an engine's ability to index, cite and refresh permitted facts. Track actual adoption separately. Audience priority never grants access or reuse rights.
-
-### Capacity and scale
-
-After mandatory holds and due reviews, serve due rechecks before new topics. Within each tier select the eligible class furthest below its share of the current allocation. Account for committed and reserved work in the same budget unit. Assign one paying class before dispatch. Honour authorized priority overrides within eligible work. Otherwise choose the oldest due target at the highest effective priority, with stable ID as the final tie-breaker. Record the rule revision, estimated cost, reason and next reconsideration time. Return unused shares to eligible classes for this window. Report aging work and cap recursive discovery per mission.
-
-Keep the backlog in an indexed transactional store. Retain the existing application queue for bounded execution. Import by programme revision and stable item key, checkpoint each page and archive closed requests under a retention policy. The same transaction records the reservation and pending dispatch. Deliver it by stable attempt ID and reconcile a missing acknowledgment before retrying. Recover in-flight reservations before resuming imports. A large declared catalogue does not imply an equally large active queue.
-
-## Proposed pilot · Choose the next question
-
-Start with gaps around known articles. A popular search alone does not establish importance or evidence. Prefer unresolved contradictions, missing links that block navigation, then new subjects. Record the reason and share work across matching requests. A discovery during other work enters the same queue with provenance.
-
-1. SUP-004 freezes two questions each in music and heritage, one unseen per domain, the allowed uses and the budget. A separate curator retains expected answers.
-2. In parallel, check source eligibility and identities. Distinguish work, edition, author and role. A matching name alone cannot establish identity.
-3. The author proposes individual claims with citations. A separate reviewer checks them. A validator decides within delegated authority. Software enforces dates, rights and human protections. Conflicts stay visible for review.
-4. Verify the resulting article, reverse link, export and human reversal. Report decisions, abstentions, quota and cost per supported change. Stop on unknown consumption.
-
-The earlier McCartney link and incorrect Dylan expiry hold are regression cases. A fresh trial requires a new allowance. Broad catalogue intake can follow reliable transfer to unseen questions.
-
-## Role settings and reports
-
-Extend the local role file with explicitly authorized per-run overrides. Compare proposed defaults, role values, overrides and resolved settings before approval. A changed guide creates a new revision. Distinguish guide, schema, policy and model changes. Existing work keeps its frozen settings unless a new hold, grant change or retired setting prevents further dispatch.
-
-Allow declared additional report fields without relaxing required fields. Require explicit outcomes for recusal, missing evidence and unresolved conditions. A recusal cannot stand in for a negative assessment. Show shared provider and upstream dependencies. Generate an operator summary grouped by outcome, unresolved action, evidence location, effect, actor and observed quota window. Show both elapsed time and waiting time. Keep provider account movements separate from per-call usage.
-
-## Application worker
-
-Extend the bounded local worker with a heartbeat, aggregate capacity reservation and a durable handoff across hosts. Check the retrieval grant and per-use policy before each restricted request. Bind the retrieved edition and upstream ID to any extracted assertions. Group related findings under one topic while preserving a separate claim, identity check, approval and effect per assertion. Prefer a known subject. A proposed new subject needs a positive identity, independent collision review and reserved address before admission. Do not generate a second subject to escape a hold.
-
-### Scheduling and recovery
-
-1. Reconcile unresolved leases and withdrawals first. Block dispatch if a human pause, withdrawal, unresolved spend, missing required quota measurement or expired authority applies. An advisory challenge may proceed only with permitted evidence and explicit scope. A later ruling invalidates stale effect previews.
-2. Within each authorized budget, take due rights reviews before ordinary rechecks, then new topics. Apply the capacity and scale rules within tiers. Show deferred work and age by class. Require an operator decision on starvation or an expired window. Never make up a missed schedule by silently replaying it.
-3. The acquisition plan view requests A03 with the plan revision, source policy, role revisions and current limits. Show eligibility, duplicate groups, waiting reasons and known cost bounds. Reserve A17 and the next job in one transaction on start. Recheck scope and issue a single-use attempt lease before dispatch. Include attribution, scope, current evidence and subject revision in the receipt. An identical request returns the prior receipt.
-4. The job view uses O14–O17 and A16–A18. Expose last successful step, actor, confirmed consumption, unresolved requests, active reservations and explicit recovery options. On restart block previously running attempts, reconcile effects and release accounted capacity. A local receipt retry cannot reinvoke the provider. Human cancellation must retain any late usage receipt without applying late content.
-5. The private schedule and plan detail web views use scoped sessions. HTTP and console operations use their listed grants. Before any recurring execution, exercise a stopped worker, a provider refusal and a late human restriction in a one-off private run. An accessible schedule alone grants no permission to run it.
-
-## Future operating conditions
-
-The first recurring study still needs an explicit operating mandate and a verified cost basis. Keep production-scale planning separate from application development. Preserve the [scheduled and incidental acquisition requirements](../../project/exigences.md#f40).
-<!-- baseline:end -->
-``````
+[Investigation evidence](../../../notes/history/evidence.md#target-acquisition).

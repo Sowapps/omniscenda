@@ -33,6 +33,7 @@ class IntegrityTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.specs = self.root / "docs/specifications"
+        self.history = self.root / "notes/history/specifications"
         self.checker = self.root / "tools/dev/spec-integrity.py"
         self.checker.parent.mkdir(parents=True)
         shutil.copyfile(CHECKER, self.checker)
@@ -43,7 +44,9 @@ class IntegrityTests(unittest.TestCase):
             payload = name.encode() + b"\n\n\x60\x60\x60sh\nprintf historical\n\x60\x60\x60\n\n"
             self.records[name] = self.record(name, payload)
             (self.specs / name).parent.mkdir(parents=True, exist_ok=True)
-            self.write(name, ACTIVE + FENCE + START + payload + END + CLOSE)
+            self.write(name, ACTIVE)
+            (self.history / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.history / name).write_bytes(payload)
         self.manifest = b"".join(self.records.values())
         self.write(MANIFEST, self.manifest)
         self.original = (self.specs / READER).read_bytes()
@@ -79,7 +82,7 @@ class IntegrityTests(unittest.TestCase):
 
     def init_git(self, *, commit_baseline=True):
         self.git("init", "--template=")
-        self.git("add", "docs/specifications")
+        self.git("add", "docs/specifications", "notes/history")
         if commit_baseline:
             self.commit()
 
@@ -123,33 +126,42 @@ class IntegrityTests(unittest.TestCase):
 
     def test_baseline_validation(self):
         invalid = (
-            (self.original.replace(b"printf historical\n", b""), "SHA-256 mismatch"),
-            (self.original.replace(START, START * 2), "exactly one"),
-            (self.original + FENCE + START + b"another\n" + END + CLOSE, "exactly one"),
-            (self.original.replace(END, b""), "exactly one"),
-            (self.original[:-len(CLOSE)], "terminal baseline block"),
-            (self.original + b"Tail\n", "terminal baseline block"),
-            (self.original.replace(ACTIVE, b"<!-- comment only -->\n\n"), "active text"),
-            (self.original.replace(ACTIVE, "## Historical source · e914c31\n\nArchived.\n".encode()), "active text"),
-            (self.original.replace(FENCE, b""), "fenced code block"),
-            (self.original.replace(END, CLOSE + END), "overlaps another code block"),
-            (ACTIVE + FENCE + self.original, "overlaps another code block"),
+            (ACTIVE + START, "historical material"),
+            (ACTIVE + END, "historical material"),
+            (ACTIVE + FENCE + START + END + CLOSE, "historical material"),
+            (b"<!-- comment only -->\n", "active text"),
+            (b"## Historical source abc\n", "historical material"),
+            (ACTIVE + FENCE, "unclosed code block"),
             (self.original.replace(b"\n", b"\r\n"), "LF line endings"),
-            (self.original[:-1], "final newline"),
+            (self.original.rstrip(b"\n"), "final newline"),
         )
         for data, message in invalid:
             with self.subTest(message=message, data=data):
                 self.write(READER, data)
                 self.verify(message)
 
+    def test_archive_changes_and_removal(self):
+        self.init_git()
+        page = self.history / READER
+        page.write_bytes(page.read_bytes() + b"extra")
+        self.verify("SHA-256 mismatch")
+        page.unlink()
+        self.verify(READER)
+        self.git("add", "notes/history")
+        self.verify("missing from the index", staged=True)
+        page.symlink_to(self.specs / READER)
+        self.verify("expected a regular file")
+
     def test_staged_reads_only_index(self):
         self.init_git()
-        self.write(READER, self.original.replace(b"printf historical", b"printf changed"))
+        page = self.history / READER
+        original = page.read_bytes()
+        page.write_bytes(original + b"extra\n")
         self.write(MANIFEST, b"broken in working tree\n")
         self.verify(staged=True)
         self.verify("invalid sha256sum record")
-        self.git("add", f"docs/specifications/{READER}")
-        self.write(READER, self.original)
+        self.git("add", f"notes/history/specifications/{READER}")
+        page.write_bytes(original)
         self.write(MANIFEST, self.manifest)
         self.verify()
         self.verify("SHA-256 mismatch", staged=True)
@@ -170,7 +182,8 @@ class IntegrityTests(unittest.TestCase):
         page = f"docs/specifications/{READER}"
         manifest = f"docs/specifications/{MANIFEST}"
         payload = b"Rewritten historical body\n"
-        self.write(READER, ACTIVE + FENCE + START + payload + END + CLOSE)
+        page = f"notes/history/specifications/{READER}"
+        (self.history / READER).write_bytes(payload)
         self.write(MANIFEST, self.manifest.replace(self.records[READER], self.record(READER, payload)))
         self.git("add", page, manifest)
         self.verify()

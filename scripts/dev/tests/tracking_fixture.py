@@ -11,24 +11,25 @@ def fixture(folder):
     for name in ('continuity.py', 'note.py'):
         shutil.copyfile(Path(__file__).resolve().parents[1] / 'tracking' / name, tools / name)
     root = folder / 'local'
-    source = 'evidence/2026-12-22-continuity.md'
+    source = '../notes/2026-12-22-continuity.md'
     files = {
-        'README.md': 'docs/follow-up.md ../scripts/dev/agents/initial.md',
-        'docs/state.md': '# Checkpoint\nfollow-up.md',
-        'docs/work-example.md': 'Test work',
-        'docs/follow-up.md': f"""# Test
+        'notes/origins.json': json.dumps({'BASE-02': source[3:] + '#rule'}),
+        'work/checkpoint.md': '# Checkpoint\n[Work](follow-up.md)',
+        'work/work-example.md': 'Test work',
+        'work/follow-up.md': f"""# Test
 | Priority | Outstanding outcome | First step or dependency |
 | --- | --- | --- |
 
 | ID | State | Scope and next step | Record | Receipt |
 | --- | --- | --- | --- | --- |
-| BASE-02 | standing | Another rule | [rule]({source}#rule) | - |
-| PLAN-01 | standing | Rule | [rule]({source}#rule) | - |
 | WORK-02 | open | [example](work-example.md) | [rule]({source}#rule) | - |
-| CONT-01 | verified | Test | [plan]({source}#approval) | [receipt]({source}#receipt) |
-## Procedure
 """,
-        'docs/' + source: """## Rule
+        'notes/receipts.md': f"""# Closed
+| ID | State | Scope and next step | Record | Receipt |
+| --- | --- | --- | --- | --- |
+| CONT-01 | verified | Test | [plan]({source}#approval) | [receipt]({source}#receipt) |
+""",
+        source[3:]: """## Rule
 Synthetic rule
 ## Approval
 Plan CONT-01

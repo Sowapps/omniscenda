@@ -2,7 +2,7 @@
 
 ## Delivered
 
-Start from [versions](../../docs/project/versions.md) and verify Git. The previous [revision checkpoint](REVISION-01.md) describes an older editorial scope. Check current revisions, provenance, independent opinions and unresolved objections in the relevant instance before drawing conclusions.
+Start from [versions](../history/versions.md) and verify Git. The previous [revision checkpoint](REVISION-01.md) describes an older editorial scope. Check current revisions, provenance, independent opinions and unresolved objections in the relevant instance before drawing conclusions.
 
 ## Paused
 

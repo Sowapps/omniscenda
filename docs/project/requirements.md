@@ -42,7 +42,7 @@ Use the links below to locate each outcome. The current specification describes 
 | F27 | Resume after context loss including supervision | [Recovery](../../notes/operations.md) and [succession](../specifications/target/succession.md) cover restart from versioned records without a transcript. |
 | F28 | Declared local and remote AI resources | [Assignment prerequisites](../../scripts/dev/agents/README.md#assign-one-task) must be checked for each environment. Prior availability conveys no authority. |
 | F29 | Delegate tool selection | [Maintenance](../governance/README.md#maintaining-code-and-documentation) governs tool selection, costs, authority and ownership. |
-| F30 | Ask how to check correctness and completeness | [Acceptance](../governance/README.md#acceptance-before-integration) and [reconciliation](../specifications/reconciliation.md) distinguish traceability, independent challenge and negative checks. |
+| F30 | Ask how to check correctness and completeness | [Acceptance](../governance/README.md#acceptance-before-integration) and [reconciliation](../../notes/history/reconciliation.md) distinguish traceability, independent challenge and negative checks. |
 | F31 | Prefer grouping by responsibility | D05 and D13. Follow the [documentation index](../README.md) and introduce a directory with its first real deliverable. |
 | F32 | Anticipate needs fully | D11 and [project leadership](../governance/README.md#project-leadership) separate anticipated needs, reversible design and permission to implement. |
 | F33 | Permit reasoned challenge | [Project leadership](../governance/README.md#project-leadership) preserves an objection, its rationale, the decision owner and outcome. |

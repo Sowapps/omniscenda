@@ -12,6 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 SPECIFICATIONS = "docs/specifications"
+ARCHIVE = "notes/history/specifications"
 MANIFEST = "baseline.sha256"
 REQUIRED = (
     "README.md",
@@ -108,39 +109,27 @@ def check_active(lines, name):
                 has_text |= bool(text.strip())
                 in_comment = bool(start)
     if open_fence:
-        raise ValueError(f"{name}: baseline fence overlaps another code block")
+        raise ValueError(f"{name}: unclosed code block")
     if not has_text or in_comment:
-        raise ValueError(f"{name}: expected active text and closed comments before the baseline")
+        raise ValueError(f"{name}: expected active text and closed comments")
 
 
-def baseline(data, name):
+def check_chapter(data, name):
     lines = lf_lines(data, name)
-    if lines.count(START) != 1 or lines.count(END) != 1:
-        raise ValueError(f"{name}: expected exactly one start and one end marker")
-    start, end = lines.index(START), lines.index(END)
-    if start < 1 or end <= start + 1 or end != len(lines) - 2:
-        raise ValueError(f"{name}: expected a nonempty terminal baseline block")
+    if START in data or END in data or b"## Historical source " in data:
+        raise ValueError(f"{name}: historical material in the active contract")
+    check_active(lines, name)
 
-    opener = lines[start - 1]
-    marker = fence_opener(opener)
-    if marker is None or not opener.startswith(marker) or not closes_fence(lines[-1], marker):
-        raise ValueError(f"{name}: baseline markers must be inside a top-level fenced code block")
 
-    active = lines[:start - 1]
-    # The provenance heading and disclaimer alone are not an active contract.
-    marker_line = "## Historical source · e914c31".encode()
-    if marker_line in active:
-        active = active[:active.index(marker_line)]
-    check_active(active, name)
-    if any(closes_fence(line, marker) for line in lines[start + 1:end]):
-        raise ValueError(f"{name}: baseline fence overlaps another code block")
-
-    return b"\n".join(lines[start + 1:end]) + b"\n"
+def location(name):
+    if name.startswith(ARCHIVE + "/"):
+        return name
+    return f"{SPECIFICATIONS}/{name}"
 
 
 def read_worktree(root, name):
     path = root
-    parts = Path(SPECIFICATIONS, name).parts
+    parts = Path(location(name)).parts
     for part in parts[:-1]:
         path /= part
         if not stat.S_ISDIR(path.lstat().st_mode):
@@ -168,7 +157,8 @@ def git(root, *args, missing_head=False):
 def staged_reader(root):
     if git(root, "rev-parse", "--show-prefix") != b"\n":
         raise ValueError("--staged requires the repository root")
-    paths = {f"{SPECIFICATIONS}/{name}": name for name in (MANIFEST, *REQUIRED)}
+    paths = {location(name): name for name in (MANIFEST, *REQUIRED)}
+    paths.update({f"{ARCHIVE}/{name}": f"{ARCHIVE}/{name}" for name in REQUIRED})
     manifest_path = f"{SPECIFICATIONS}/{MANIFEST}"
     entries = {}
     for record in git(root, "ls-files", "--stage", "-z", "--", *paths).split(b"\0"):
@@ -212,7 +202,8 @@ def main():
         read = staged_reader(ROOT) if args.staged else lambda name: read_worktree(ROOT, name)
         expected = parse_manifest(read(MANIFEST))
         for name in REQUIRED:
-            digest = hashlib.sha256(baseline(read(name), name)).hexdigest()
+            check_chapter(read(name), name)
+            digest = hashlib.sha256(read(f"{ARCHIVE}/{name}")).hexdigest()
             if digest != expected[name]:
                 raise ValueError(f"{name}: baseline SHA-256 mismatch")
     except (OSError, ValueError, subprocess.SubprocessError) as error:
