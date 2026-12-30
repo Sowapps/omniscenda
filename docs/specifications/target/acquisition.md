@@ -32,13 +32,17 @@ For each affected title report the last completed stage, interrupted role, prese
 
 Verify a mixed batch with time and token exhaustion, a refused extra research action after successful reads, an unrelated interruption at the same count and a title subsequently delivered. A repeated diagnosis must not change state, retry a title, dispatch a model or consume model quota.
 
-### Control the cost of a new title without losing the work
+### Control acquisition cost without losing the work
+
+Measure acquisition from the start of work on a subject through editorial acceptance, including discovery, writing, correction and required independent opinions. Record queueing, pauses, delivery after acceptance and synchronization separately. Never subtract a delivery reserve from the time available to acquire or revise a knowledge. Keep the end-to-end delay visible. Choose a time objective proportionate to the work required. The exact thresholds for smaller and larger subjects remain open.
+
+Show each agent its token objective, usage and remaining allowance early enough to adjust. Estimate the next stage from comparable work by role, text volume and requested corrections. Flag anomalous consumption before the allowance runs out. Reuse retrieved documents, supply the relevant passages and correction context, and support editing just the affected parts. Keep the complete evidence and assembled text accessible for verification.
 
 Time and token targets must guide the work while there is still time to adapt. Give each role a consistent allowance and the tools to finish within it. Budget discovery, writing, corrections and independent opinions together. Avoid repeated acquisition of usable evidence and repeated transmission of unchanged material. Preserve independent access to the evidence and fresh judgments on each changed candidate.
 
 An estimate that the next step may exceed the target must not by itself mark the subject refused. Save the last usable work and identify the remaining step. Distinguish an operating target from a hard authorization or resource limit. Respect hard limits and resume at the saved step when capacity and authority permit. No implicit increase in spending, automatic approval of content or silent restart from scratch.
 
-When discovery has to stop, preserve the successful reads and a way to submit and check the draft. Report the exact constraint and stage, or retain sufficient evidence to derive them unambiguously. Distinguish a failed document, exhaustion of a research allowance and loss of the client. An interruption is not an editorial rejection. Show these outcomes through the [same diagnosis](#explain-a-stopped-acquisition-in-one-command).
+Give the researcher a clear, feasible instruction and report usage as work progresses. A research count alone must not terminate a productive turn. Detect repeated unproductive actions and distinguish them from retrieving a missing piece of evidence. When discovery has to stop, preserve the successful reads and a way to submit and check the draft. Report the exact constraint and stage, or retain sufficient evidence to derive them unambiguously. Distinguish a failed document, exhaustion of a research allowance and loss of the client. An interruption is not an editorial rejection. Show these outcomes through the [same diagnosis](#explain-a-stopped-acquisition-in-one-command).
 
 Compare economical, difficult and interrupted titles. Measure total and uncached tokens, elapsed and waiting time, repeated work, completed reviews and published coverage. Verify that a rare overrun is recoverable without relaxing review or creating an unlimited loop. The numerical policy for exceptions and research limits remains open.
 
@@ -58,7 +62,7 @@ Resume the three existing general commissions from their independent reviews. Me
 
 ## One command revises and delivers an article
 
-The supervisor names a published article and nothing else. OS writes the addition, reviews it, validates it, and the accepted edition reaches main within 15 minutes and 1.5 million tokens, with a goal of 10 minutes and one million. Any supervisor intervention during the run counts as a failure of the command. The same command resumes after an interruption, however long it lasted, and never writes a finished text again because its mandate expired. A refusal keeps the published edition and names the reason. Report duration, total and new tokens, and the facts left to complete. Qualify the command on three first editions before using it on a series.
+The supervisor names a published article and nothing else. OS writes the addition, reviews it, validates it and delivers the accepted edition to main. Apply the [acquisition timing and cost rules](#control-acquisition-cost-without-losing-the-work). The token goal remains one million within the authorized 1.5 million. Any supervisor intervention during the run counts as a failure of the command. The same command resumes after an interruption, however long it lasted, and never writes a finished text again because its mandate expired. A refusal keeps the published edition and names the reason. Report duration, total and new tokens, and the facts left to complete. Qualify the command on three first editions before using it on a series.
 
 The measurements of 24 and 25 December 2026 set these rules. Reopening each work one at a time and sending the whole context again made up most of the volume. Of 606 successful reads, 531 concerned a work already opened for the same article. Objections arrived one round after the other.
 
