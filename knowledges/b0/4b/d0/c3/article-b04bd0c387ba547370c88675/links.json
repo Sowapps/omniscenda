@@ -1,0 +1,31 @@
+{
+  "texts": {
+    "54efcac85245417dd8de4e73c9c719ab1fccd07d13710adc33953dafc99bdb85": [
+      [
+        69,
+        75,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "b5dc3ef06c7224c530407bd0828ff5b28c591d0f7ffe75bc7cecf7f39090d041": [
+      [
+        98,
+        116,
+        "article-3a26922d23abf5b9bfd3e306"
+      ],
+      [
+        228,
+        242,
+        "article-8b017b2a99a1d88e28991141"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Alphabet grec",
+    "proper": false,
+    "forms": [
+      "Alphabet grec"
+    ]
+  }
+}
