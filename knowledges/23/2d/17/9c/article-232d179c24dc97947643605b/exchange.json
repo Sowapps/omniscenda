@@ -3,27 +3,20 @@
   "meaning": "Cette méthode de transcriptomique caractérise les ARN de noyaux cellulaires individuels sans rendre compte de l’ensemble des ARN de la cellule.",
   "navigation": {
     "trails": {
-      "source-77eb7c60eee96fa77412e2b6": {
-        "via": "europepmc",
-        "passage": "PMC13160493 body 3",
-        "pmc": "PMC13160493",
-        "doi": "10.3389/fgene.2026.1781941",
-        "journal": "Frontiers in Genetics",
-        "year": "2026"
-      },
-      "source-bbe93dbd3727c57cb5bc39e8": {
-        "passage": "PMC6306246 abstract 1",
-        "pmc": "PMC6306246",
-        "doi": "10.1371/journal.pone.0209648",
-        "journal": "PLoS ONE",
-        "year": "2018"
-      },
       "source-4a6b4f9150693c7d1b1361bb": {
         "via": "europepmc",
         "passage": "PMC13030979 abstract 1",
         "pmc": "PMC13030979",
         "doi": "10.1016/j.crmeth.2026.101337",
         "journal": "Cell Reports Methods",
+        "year": "2026"
+      },
+      "source-77eb7c60eee96fa77412e2b6": {
+        "via": "europepmc",
+        "passage": "PMC13160493 body 3",
+        "pmc": "PMC13160493",
+        "doi": "10.3389/fgene.2026.1781941",
+        "journal": "Frontiers in Genetics",
         "year": "2026"
       },
       "source-8e643f35fd5289df4984574a": {
@@ -34,6 +27,13 @@
         "journal": "Advanced Science",
         "year": "2023"
       },
+      "source-bbe93dbd3727c57cb5bc39e8": {
+        "passage": "PMC6306246 abstract 1",
+        "pmc": "PMC6306246",
+        "doi": "10.1371/journal.pone.0209648",
+        "journal": "PLoS ONE",
+        "year": "2018"
+      },
       "source-f2257a6d3a12463166cd9d76": {
         "passage": "PMC5519641 body 2",
         "pmc": "PMC5519641",
@@ -41,7 +41,25 @@
         "journal": "Scientific Reports",
         "year": "2017"
       }
-    }
+    },
+    "references": {
+      "subject-9f90daf8a40c85bb891c5414": {
+        "title": "Noyau cellulaire",
+        "sense": "Noyau cellulaire (compartiment de la cellule utilisé isolément pour établir un profil d’ARN)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "348d39f83d748c1f64edf8d71d1f546bec58551d09498728b7d554b87ffa58cf",
+          "refs": [
+            "source-77eb7c60eee96fa77412e2b6",
+            "source-bbe93dbd3727c57cb5bc39e8"
+          ]
+        }
+      }
+    },
+    "binding": "subject-3e4da33cfb0e11fe72ea3df2"
   },
   "format": 1,
   "origin": "forge",
