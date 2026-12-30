@@ -1,9 +1,34 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "abf0ecee92425adb54d1b2e9ee7d3b8ead9c4511c00b9fc84e260c401b51dc58": [
+      [
+        439,
+        449,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "5817d361ba9ca0bca29d525fc42336879851fe6f9d11a086cdad7a22468a9e69": [
+      [
+        360,
+        367,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "dea2eb341fd0a6c61e0c03dfc990379cd446004a53b201c8f4b7d85edea4f9b8": [
+      [
+        825,
+        831,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Dérive des continents",
+    "proper": false,
     "forms": [
+      "Dérive des continents",
       "dérive continentale"
     ]
   }
