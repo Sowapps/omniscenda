@@ -1,9 +1,102 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9a6ed84112985946bc839b562f080b5586cef6acb8824fc602d93cf5cdb351c7": [
+      [
+        92,
+        100,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        291,
+        294,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        302,
+        312,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "10463e851b8a00f21100abdf1d6e668e381b6c70e19206af3d603a20c36686d6": [
+      [
+        673,
+        678,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "80cc3adc6d9f4d12b9bdc7210587146dc70253c229449befc12824b3854435e1": [
+      [
+        777,
+        782,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ],
+    "af45a6bdc25e3fa28d1fd191ea7f3b4f54a83d20d3575749f72ba2d8b204dda7": [
+      [
+        294,
+        297,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "d4c7905c2dc672acc11eb137814beffea8b72ded91ceda3f8300f6b97c19de6d": [
+      [
+        266,
+        273,
+        "article-c1f43f19f527c07e0954eb22"
+      ],
+      [
+        1025,
+        1051,
+        "article-9699232956b944b7a430b9a0"
+      ]
+    ],
+    "2e85b5dc9afdda61310309210d775753b6152b5a0689dddf337bfc5598318181": [
+      [
+        939,
+        948,
+        "article-ca466124d54a58d888928e7e"
+      ]
+    ],
+    "106a13a8c3aa86915bdc5a38d618899effd80a1a9c156393ce76fc8e9b2746ed": [
+      [
+        106,
+        115,
+        "article-561c1a76bdc7a4b2e145925a"
+      ],
+      [
+        322,
+        333,
+        "article-0e249238dc94ad427426d2cf"
+      ],
+      [
+        992,
+        1000,
+        "article-cbd6a5726d779912151b60bf"
+      ]
+    ]
+  },
+  "refused": {
+    "d4c7905c2dc672acc11eb137814beffea8b72ded91ceda3f8300f6b97c19de6d": [
+      [
+        572,
+        578,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "800d46ace4bbff5da0f81e656067ab6a0eaab3b9de174ca5a8ed156a27bcb219": [
+      [
+        8,
+        15,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Mesures biologiques à l’échelle unicellulaire",
+    "proper": false,
     "forms": [
+      "Mesures biologiques à l’échelle unicellulaire",
+      "mesure biologique à l’échelle unicellulaire",
       "analyse sur cellule unique",
       "analyse de cellules uniques",
       "analyse unicellulaire",
