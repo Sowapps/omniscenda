@@ -213,6 +213,37 @@ class Administration(unittest.TestCase):
         fixture.connect()
         return fixture, test
 
+    def test_lost_cli_push_reconciled_by_service(self):
+        import os
+        from unittest.mock import patch
+        import knowledge_exchange as exchange
+        from knowledge_service import Service
+        fixture, test = self.exchanges()
+        peer = fixture.production
+        site = self.site(exchange=peer)
+        client = site.designate()
+        fixture.accept(peer, 4, test["entry"](4))
+        env = dict(OS_KNOWLEDGE_HOME=str(peer.folder), OS_KNOWLEDGE_REMOTE=peer.remote,
+                   OS_KNOWLEDGE_ORIGIN=peer.origin)
+        with fixture.lost_push_reply() as pushes:
+            with patch.dict(os.environ, env), patch.object(sys, "argv", [
+                    "knowledge_exchange.py", "send", "--home", str(site.home)]):
+                with self.assertRaisesRegex(SystemExit, "TimeoutExpired"):
+                    exchange.main()
+            self.assertEqual(peer.status()["sendingAtSource"], [site.name, peer.source()])
+            worker = Service(site.home, exchange=peer)
+            self.assertEqual(worker.finish_batch(), "remote up to date, no new push acknowledged")
+            self.assertEqual(len(pushes), 1)
+        health = client.perform("H03", {})["service"]
+        self.assertEqual(health["observedCommit"], fixture.remote_tip())
+        self.assertTrue(health["observed"])
+        for key in ("sent", "sentCommit", "sending"):
+            self.assertIsNone(health[key])
+        self.assertEqual(worker.finish_batch(), "nothing to send")
+        peer.remote += ".different"
+        worker.exchange_signal()
+        self.assertIsNone(client.perform("H03", {})["service"]["observedCommit"])
+
     def test_scheduled_manual_and_restart(self):
         from knowledge_service import Service
         fixture, test = self.exchanges()

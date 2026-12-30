@@ -204,6 +204,8 @@ class Service:
                 return "publication conflict, both versions kept"
             if state.get("sendProblem"):
                 return "publication unconfirmed, check exchange status"
+            if pending and not self.exchange.push_acknowledged:
+                return "remote up to date, no new push acknowledged"
             return "publication confirmed" if pending else "nothing to send"
         except FAULTS as reason:
             self.exchange_problem("send", reason)
@@ -241,13 +243,16 @@ class Service:
         exchange = self.exchange
         remote = exchange.tip(REMOTE) if (exchange.repository / "HEAD").exists() else None
         source = exchange.source()
-        instance = exchange_control.binding(self.home)["instance"]
+        instance = exchange_control.installation(self.home, exchange)["instance"]
         if busy:
             exchange.observer = instance
         def here(name):
             return state.get(name) if source and state.get(name + "AtSource") == [instance, source] else None
         payload = dict(seen=now, instance=instance,
-                       received=here("received"), sent=here("sent"),
+                       received=here("received"), sent=here("sent"), sending=here("sending"),
+                       sentCommit=state.get("sentCommit") if here("sent") else None,
+                       observed=here("observed"),
+                       observedCommit=state.get("observedCommit") if here("observed") else None,
                        receivedFrom=source if here("received") else None, sentTo=source if here("sent") else None,
                        busy=busy, automatic=exchange_control.automatic(self), source=source,
                        problem=bool(here("problem") or here("sendProblem")),

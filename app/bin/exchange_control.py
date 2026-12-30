@@ -67,6 +67,7 @@ def control(ctx, data):
         health = observed(info, ctx.now)
         out = dict(view(ctx, mode(ctx)), instance=data["instance"], service=health)
         for key in ("received", "sent", "failed", "waiting", "conflicts", "commit", "remote", "edition",
+                    "observed", "observedCommit", "sentCommit", "sending",
                     "source", "receivedFrom", "sentTo", "busy", "automatic", "problem"):
             health[key] = info.get(key)
         if "transfer" in data:
@@ -99,9 +100,14 @@ def configured(home):
     return (home / "administration.json").exists()
 
 
+def installation(home, exchange):
+    config = binding(home)
+    require(config.get("knowledgeHome") == exchange.folder, "Wrong knowledge folder.", 409)
+    return config
+
+
 def store(service, change, readonly=False):
-    config = binding(service.home)
-    require(config.get("knowledgeHome") == service.exchange.folder, "Wrong knowledge folder.", 409)
+    config = installation(service.home, service.exchange)
     def bound(ctx):
         scoped = Context(ctx.db, ctx.home, ctx.actor, ctx.op, config["domain"], ctx.now)
         return change(scoped, config)

@@ -514,6 +514,7 @@ class Exchange:
         self.say = say
         self.repository = self.folder / "repository"
         self.observer = None
+        self.push_acknowledged = False
         self.deadline = None
         self.judged = {}  # Rows of the branch already read by this process.
 
@@ -981,6 +982,7 @@ class Exchange:
 
     def send(self):
         """Never force. When the other side sent first, receive, join and try again."""
+        self.push_acknowledged = False
         for _ in range(5):
             self.receive()
             with self.held():
@@ -1009,6 +1011,7 @@ class Exchange:
                 self.git("update-ref", LOCAL, local)
                 self.git("update-ref", REMOTE, local)
                 self.status(sent=int(time.time()), sentCommit=local, sending=None, pagesOf=local, waiting=0, waitingSince=None, problem=None, sendProblem=None)
+                self.push_acknowledged = True
                 return count
         raise Refused("the other side keeps sending, try later")
 
@@ -1265,12 +1268,21 @@ def main():
     os.umask(0o077)
     try:
         exchange = Exchange(args.home, say=lambda text: print(text, flush=True))
+        home = args.home or os.environ.get("OS_PRIVATE_HOME")
+        if home and args.action in ("start", "send", "receive"):
+            from exchange_control import configured, installation, Problem
+            if configured(Path(home)):
+                try:
+                    exchange.observer = installation(Path(home), exchange)["instance"]
+                except Problem as reason:
+                    raise Refused("verify the local exchange binding") from reason
         if args.action == "status":
             print(json.dumps(exchange.status(), ensure_ascii=False, indent=2))
         elif args.action == "start":
             print(f"STARTED with {exchange.start(tree.decode(tree.read(args.index)) if args.index else None)} knowledges")
         elif args.action == "send":
-            print(f"SENT {exchange.send()} knowledges")
+            count = exchange.send()
+            print(f"SENT {count} knowledges" if exchange.push_acknowledged else "UP TO DATE without a new push")
         else:
             changed = getattr(exchange, args.action)()
             print("CHANGED" if changed else "NOTHING NEW", exchange.current().name)

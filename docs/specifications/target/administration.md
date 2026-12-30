@@ -47,7 +47,7 @@ The [isolated adapter](../current/exchange.md#independent-version-selection) exe
 
 ## Evidence before claiming autonomy
 
-Exercise the [lost push safeguards](../current/exchange.md#independent-version-selection) during a hosted source migration. Reconcile any earlier unconfirmed push under its original installation before cutover. A read after a lost response can establish commit presence at the configured address, never attribute the push to an installation. Distinct installations require distinct provisioned identifiers.
+Exercise the [lost push safeguards](../current/exchange.md#independent-version-selection) during a hosted source migration. Reconcile any earlier unconfirmed push under its original installation before cutover. A read after a lost response can establish commit presence at the configured address, never attribute the push to an installation. Distinct installations require distinct provisioned identifiers. At handoff verify that the local command and service use the same binding and that both service reports and H03 distinguish observations from acknowledgements.
 
 Verify the [manifest and origin checks](../current/exchange.md#independent-version-selection) again on hosted volumes, including a copied knowledge root and changed remote.
 
