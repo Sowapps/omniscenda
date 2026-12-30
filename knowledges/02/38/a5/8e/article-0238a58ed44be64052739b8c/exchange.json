@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En bio-informatique, l’identification des types cellulaires consiste à attribuer une identité aux cellules ou aux groupes de cellules à partir de leurs profils moléculaires.",
+  "navigation": {
+    "trails": {
+      "source-8d96f2b4d54d28cb3dbc6290": {
+        "via": "europepmc",
+        "passage": "PMC11488977 body 3",
+        "pmc": "PMC11488977",
+        "doi": "10.1093/bioinformatics/btae569",
+        "journal": "Bioinformatics",
+        "year": "2024"
+      },
+      "source-587b68b35cb543ff9c3cbb40": {
+        "via": "europepmc",
+        "passage": "PMC10335708 abstract 1",
+        "pmc": "PMC10335708",
+        "doi": "10.1371/journal.pcbi.1011261",
+        "journal": "PLOS Computational Biology",
+        "year": "2023"
+      },
+      "source-b2934f896a77e1496788bc0a": {
+        "via": "europepmc",
+        "passage": "PMC10114588 abstract 1",
+        "pmc": "PMC10114588",
+        "doi": "10.3389/fbinf.2023.1150099",
+        "journal": "Frontiers in Bioinformatics",
+        "year": "2023"
+      },
+      "source-c736ac0dd4b7c5386440c29b": {
+        "via": "europepmc",
+        "passage": "PMC13568823 abstract 1",
+        "pmc": "PMC13568823",
+        "doi": "10.1093/gpbjnl/qzaf108",
+        "journal": "Genomics, Proteomics & Bioinformatics",
+        "year": "2025"
+      },
+      "source-123cb68b2e968c422e378293": {
+        "passage": "PMC7007675 body 14",
+        "pmc": "PMC7007675",
+        "doi": "10.1186/s13059-020-1926-6",
+        "journal": "Genome Biology",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "identification-des-types-cellulaires",
+  "filename": "article-0238a58ed44be64052739b8c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8388363075e473309ef90db111a211d265f5d6ac12661a81a4d2d516ca34defe",
+    "layout.json": "eeb992a2a3a9eb03f463912e8f5dac97445a31c14e1bcf45bceea5ca9e80f4ed",
+    "links.json": "4c014e41e7e6495d0f4c2433ce19b921bc31978ca1ade47fb05cede5684472f7",
+    "record.json": "4a6495bb5a9b6843f3f26456a546890a1d1f268f5c73ec64e3061a173e52a6f8"
+  }
+}
