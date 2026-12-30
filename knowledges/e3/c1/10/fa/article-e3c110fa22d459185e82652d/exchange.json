@@ -1,0 +1,45 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, une galaxie est un vaste ensemble d’étoiles, de gaz et de poussières maintenu par la gravitation.",
+  "navigation": {
+    "trails": {
+      "source-7585e23d079d5e762c0cbbb0": {
+        "passage": "paragraph 1"
+      },
+      "source-89052fd915b4d7aa52e2c49f": {
+        "passage": "paragraph 2"
+      },
+      "source-412138d4d05b82201c9e3f38": {
+        "via": "europepmc",
+        "passage": "PMC11472272 body 1",
+        "pmc": "PMC11472272",
+        "doi": "10.12688/openreseurope.17445.1",
+        "journal": "Open Research Europe",
+        "year": "2024"
+      },
+      "source-de97f8860fdfa019445ca591": {
+        "passage": "paragraph 2"
+      },
+      "source-3177ee64dfce8f19b0a174af": {
+        "passage": "paragraph 4"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/objets-celestes",
+  "alias": "galaxie",
+  "filename": "article-e3c110fa22d459185e82652d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "fe3e38a0fb1528b3d8da53954278ae5bd1b3f22737ffc8478b426a63b3616bd5",
+    "layout.json": "87338c62e7b0c2745bdcb8dcaed9ba968d88828cba800a43722ecaf813f4c696",
+    "record.json": "2a7ff67941df5ebf2008c6109f3f548421d71a97cf95ad8c5e45b5bf4bfeeb1c"
+  }
+}
