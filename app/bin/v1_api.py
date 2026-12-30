@@ -258,7 +258,10 @@ def run(message, *, precondition=None):
             mutating = entry["access"] == "actor" and ((entry["route"] or "").startswith("POST ")
                                                       or op in {"A31","C05","W08","W09","W10"})
             expected = message.get("expectedInstance")
-            bound = is_supervisor(ctx.actor) and (ctx.home / "administration.json").exists()
+            # The trusted HTTP adapter always supplies this field, even when
+            # the request omitted its header. Local fixtures may be unbound.
+            remote_write = mutating and "expectedInstance" in message
+            bound = is_supervisor(ctx.actor) and (remote_write or (ctx.home / "administration.json").exists())
             designated = bound and op in READ_ACTIONS | CONTROL_ACTIONS
             check_instance = expected is not None or (bound and mutating and message.get("key") and not message.get("cli"))
             if check_instance or designated:

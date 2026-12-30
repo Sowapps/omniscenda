@@ -207,6 +207,22 @@ class Administration(unittest.TestCase):
         self.assertEqual(denied.exception.status, 403)
         site.private("administration.json", site.binding)
         self.assertEqual(client.perform("A06", fields, "pause-1"), paused)
+        import http.client
+        from unittest.mock import patch
+        request = http.client.HTTPConnection.request
+        def omit_header(conn, method, path, body, headers):
+            headers.pop("X-OS-Instance")
+            return request(conn, method, path, body, headers)
+        with patch.object(http.client.HTTPConnection, "request", omit_header):
+            with self.assertRaises(Refusal) as denied:
+                client.request("A06", fields, "pause-1")
+            self.assertEqual(denied.exception.status, 409)
+            (site.home / "administration.json").unlink()
+            for caller, token in ((client, "pause-1"), (other_client, "pause-2")):
+                with self.assertRaises(Refusal) as denied:
+                    caller.request("A06", fields, token)
+                self.assertEqual(denied.exception.status, 503)
+        site.private("administration.json", site.binding)
         result = client.perform("A07", dict(fields, pauseRevision=1), "resume-1")
         self.assertEqual(result["nextRunState"], "explicit-window-required")
         protected = site.owner("A06", **fields)

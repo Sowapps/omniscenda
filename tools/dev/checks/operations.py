@@ -228,7 +228,7 @@ def step(place, name):
     elif name == "H06":
         from exchange_control import catalogue
         page = catalogue(exchange_of(place)[1], {"limit": 100})
-        assert page["total"] == facts["count"] and page["items"], "incomplete catalogue"
+        assert page["total"] == facts["visible"] and page["items"], (page["total"], facts["visible"])
     elif name == "look for links":
         import knowledge_links
         exchange, trade = exchange_of(place)
@@ -426,7 +426,8 @@ def chosen(place):
     rows = exchange.Catalogue(trade.current(), "forge").registry["rows"]
     article = next((key for key, row in rows.items() if row["title"] == "Sommeil"), next(iter(rows)))
     revised = next((key for key, row in rows.items() if {"1", "2"} <= row["seals"].keys()), article)
-    return dict(article=article, revised=revised, count=len(rows))
+    visible = sum(bool(row.get("readable")) for row in rows.values())
+    return dict(article=article, revised=revised, count=len(rows), visible=visible)
 
 
 def reading(table, site, facts, place, env, cache):
@@ -534,6 +535,10 @@ def measure(args):
             (place / "facts.json").write_text(json.dumps(facts))
             if args.only in (None, "reading"):
                 renewed(table, site, facts, place, env, cache)
+                # The reading trial added one readable knowledge. Keep the
+                # starting size for the receipt and count the new view for H06.
+                facts["visible"] += 1
+                (place / "facts.json").write_text(json.dumps(facts))
             if args.only in (None, "management"):
                 limits = LIMITS["management"]
                 whole = json.dumps(dict(scope="edition")).encode()

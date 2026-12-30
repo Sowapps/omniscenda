@@ -10,7 +10,7 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 ### Independent version selection
 
-The operation benchmark reconstructs a fresh selection record for its isolated edition without copying instance metadata.
+The operation benchmark reconstructs a fresh selection record for its isolated edition without copying instance metadata. It compares H06 to the readable population, including the addition made by the reading trial when both run together.
 
 An unconfirmed push retains the identity of the sending installation and a fingerprint of its remote. Reconciliation requires that pair and the remote branch. An observation at a different address or under another instance ID cannot settle the pending transfer. A later read at the same address records the commit as observed, leaving the last acknowledged push unchanged. H03 reports both commits and timestamps only for the matching installation and source. Service shutdown reports convergence separately from a new acknowledged push. The command line and service use the same configured instance and knowledge root. A repository replacement at that address is indistinguishable from the original if it contains the same history. Restore the original configuration for reconciliation before changing the destination. If the origin is unknown, inspect it separately and preserve the pending state.
 

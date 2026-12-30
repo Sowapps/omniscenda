@@ -4,7 +4,7 @@
 
 H02 retains a measured subscription window even when its ceiling prevents dispatch. The admission decision and the observation remain separate.
 
-The client distinguishes valid authentication from a verified binding and denies control without both. Each client request identifies the expected installation. A supervisor's authenticated API write on a bound installation must carry the correct instance header. For a bound installation the server also verifies the designated supervisor reference and domain for supervisor reads and controls, including programme commands. These checks precede replay. H02 distinguishes the title scheduler's last observed poll from a writer heartbeat. A missing or stale scheduler observation is unknown.
+The client distinguishes valid authentication from a verified binding and denies control without both. Each client request identifies the expected installation. A supervisor's HTTP write requires the local binding and correct instance header, even after restart. For a bound installation the server also verifies the designated supervisor reference and domain for supervisor reads and controls, including programme commands. These checks precede replay. H02 distinguishes the title scheduler's last observed poll from a writer heartbeat. A missing or stale scheduler observation is unknown.
 
 Granted H02 reads a bounded, domain-filtered application error report and component observations. It excludes identities, payloads and server logs. The operational client reuses existing programme controls and their pause protections. Missing or stale measurements remain unknown. See the [diagnostic guide](../../guides/administration.md#remote-operations).
 
