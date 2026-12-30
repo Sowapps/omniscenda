@@ -1,0 +1,61 @@
+{
+  "clinical": false,
+  "meaning": "En hydrologie, c’est la circulation naturelle de l’eau entre l’atmosphère, les continents et les océans.",
+  "navigation": {
+    "trails": {
+      "source-b62ec626981be84ac30f5f98": {
+        "passage": "paragraph 3"
+      },
+      "source-a817362a09b44ba9315db847": {
+        "via": "europepmc",
+        "passage": "PMC10036538 body 5",
+        "pmc": "PMC10036538",
+        "doi": "10.1038/s41598-023-31873-5",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-f394b2b5b643800c1eedab78": {
+        "via": "europepmc",
+        "passage": "PMC9436950 abstract 1",
+        "pmc": "PMC9436950",
+        "doi": "10.1038/s41467-022-32580-x",
+        "journal": "Nature Communications",
+        "year": "2022"
+      },
+      "source-04e256c7bcd22659bc167fdd": {
+        "via": "europepmc",
+        "passage": "PMC8252083 abstract 1",
+        "pmc": "PMC8252083",
+        "doi": "10.1002/hyp.14189",
+        "journal": "Hydrological Processes",
+        "year": "2021"
+      },
+      "source-cf8089aa8bca5fba6249866b": {
+        "via": "europepmc",
+        "passage": "PMC9539502 abstract 1",
+        "pmc": "PMC9539502",
+        "doi": "10.1029/2022EF002848",
+        "journal": "Earth's Future",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/cycle",
+  "alias": "cycle-de-l-eau",
+  "filename": "article-7fbd7d5c741a1c4888df20e6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1189a699e7f8fc1aa2a5e85d2b5e6a924a344f8b02d4140dae11e5334baaffbc",
+    "layout.json": "8eb4e6ee03c9e90957703076e422dc65ad979ee94dfcff87686af54b67ba7e2c",
+    "links.json": "d67b555c2a79661d9d433d1c0db1dbe2e2a67d453a523f93d43ddbefb5aa14d7",
+    "record.json": "0c87e4d9949790f9c63a492b3aefa24b2f8d8853c09622a49e078c543e26d9ca"
+  }
+}

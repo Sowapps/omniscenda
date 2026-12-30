@@ -1,0 +1,170 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-7fbd7d5c741a1c4888df20e6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le cycle de l’eau, ou cycle hydrologique, est la circulation naturelle de l’eau entre les océans, l’atmosphère et les continents. À l’échelle de la Terre, il relie des réservoirs où l’eau séjourne à des processus qui la transportent ou la font changer d’état. Il ne s’agit pas d’un trajet unique : l’eau peut, par exemple, passer de l’océan à l’atmosphère et retomber en mer sans transiter par les continents. L’hydrologie étudie notamment ces échanges et la variation des réserves d’eau.",
+  "leadRefs": [
+    "source-b62ec626981be84ac30f5f98",
+    "source-a817362a09b44ba9315db847"
+  ],
+  "policy": {
+    "attribution": "Cycle de l’eau",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Échanges avec l’atmosphère",
+      "refs": [
+        "source-b62ec626981be84ac30f5f98",
+        "source-f394b2b5b643800c1eedab78",
+        "source-9ebc9a4c5ac67329c0f0b7b0"
+      ],
+      "text": "L’énergie solaire permet à l’eau liquide de s’évaporer. Sur les continents, la transpiration des plantes s’ajoute à l’évaporation des surfaces : l’ensemble est appelé évapotranspiration. L’air transporte la vapeur d’eau. Quand l’air se refroidit, cette vapeur peut se condenser en fines gouttelettes et former des nuages. Sous l’effet de la gravité, des précipitations peuvent tomber de ces nuages sous forme de pluie, de neige ou de grêle. La gravité entraîne aussi l’eau vers l’aval sur les terres."
+    },
+    {
+      "heading": "Réserves et chemins de l’eau",
+      "refs": [
+        "source-b62ec626981be84ac30f5f98",
+        "source-fcb05db01985be160ff1bb7c"
+      ],
+      "text": "Selon l’U.S. Geological Survey, les océans contiennent 96 % de l’eau terrestre. Sur les continents, une partie de l’eau est stockée sous forme de neige ou de glace ; la fonte la remet en circulation. L’eau liquide peut ruisseler vers les cours d’eau, qui peuvent la ramener à l’océan. Une partie de l’eau douce est stockée en surface, notamment dans les lacs. L’eau peut aussi s’infiltrer dans le sol et alimenter les nappes souterraines, dans les pores et les fissures des roches. L’eau souterraine peut ensuite ressortir par une source, alimenter une rivière ou rejoindre directement l’océan."
+    },
+    {
+      "heading": "Mesure des flux",
+      "refs": [
+        "source-04e256c7bcd22659bc167fdd",
+        "source-a817362a09b44ba9315db847"
+      ],
+      "text": "Les mesures à l’échelle d’un bassin versant, territoire drainé par un cours d’eau, montrent comment les flux varient dans le temps. Dans le bassin du Langtang, dans l’Himalaya central, une étude publiée en 2021 dans Hydrological Processes rassemble des mesures des précipitations, de la neige et des débits. Dans ce bassin, le débit baisse fortement en septembre, au retrait de la mousson.\n\nÀ l’échelle mondiale, certains flux, notamment l’évaporation, restent difficiles à mesurer. Une étude publiée en 2023 dans Scientific Reports a comparé quatre réanalyses, qui combinent observations et modèles. Les auteurs soulignent qu’un même écart entre précipitations et évaporation peut masquer une augmentation des deux flux. Pour mieux décrire l’intensité des échanges, ils proposent donc d’examiner la somme de ces flux en complément de leur différence."
+    },
+    {
+      "heading": "Usages humains et changements",
+      "refs": [
+        "source-b62ec626981be84ac30f5f98",
+        "source-fcb05db01985be160ff1bb7c",
+        "source-cf8089aa8bca5fba6249866b",
+        "source-f394b2b5b643800c1eedab78"
+      ],
+      "text": "Les barrages retiennent l’eau, les prélèvements dans les rivières et les nappes alimentent notamment les villes et l’irrigation, et les surfaces imperméabilisées modifient les écoulements. Une étude de modélisation publiée en 2022 dans Earth’s Future a comparé des simulations avec et sans intervention humaine directe, sous les mêmes conditions climatiques, de 1951 à 2020. Les résultats excluent les zones terrestres couvertes de glaciers ou de calottes glaciaires permanentes, car le module glaciaire n’a pas été utilisé. Les effets simulés sur le ruissellement, l’évapotranspiration, l’humidité du sol et la variation des réserves d’eau diffèrent selon les régions.\n\nLe changement climatique modifie aussi la répartition des précipitations. Au Brésil, une étude publiée en 2022 dans Nature Communications, fondée sur des mesures de débit de 1980 à 2015, conclut que l’usage de l’eau et le déboisement ont amplifié les effets du climat sur les débits extrêmes dans les bassins étudiés. Les auteurs décrivent des évolutions différentes d’une région à l’autre : dans le secteur étudié du sud de l’Amazonie, par exemple, les plus faibles débits moyens sur sept jours de chaque année ont diminué sur la période, alors que les variables climatiques analysées avaient peu changé. Les auteurs y voient un effet possible du déboisement."
+    }
+  ],
+  "slug": "article-7fbd7d5c741a1c4888df20e6",
+  "sources": [
+    {
+      "edition": "web-bbea47e483d3481d · 2026-12-30 · e84c61733047073bd891811bd6a0dd918ec4060d696fe6e3e84146360e674f3a",
+      "id": "source-b62ec626981be84ac30f5f98",
+      "locator": "https://www.usgs.gov/water-science-school/water-cycle",
+      "policy": {
+        "attribution": "Water cycle | U.S. Geological Survey · web-bbea47e483d3481d · 2026-12-30 · e84c61733047073bd891811bd6a0dd918ec4060d696fe6e3e84146360e674f3a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Water cycle | U.S. Geological Survey · web-bbea47e483d3481d · 2026-12-30 · e84c61733047073bd891811bd6a0dd918ec4060d696fe6e3e84146360e674f3a",
+      "url": ""
+    },
+    {
+      "edition": "PMC10036538 · 2026-12-30 · fe248d8fc51134f0499507c13d69b7e209ebe274ec5c811f872e78a731db9790",
+      "id": "source-a817362a09b44ba9315db847",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10036538.1/PMC10036538.1.xml",
+      "policy": {
+        "attribution": "Water cycle changes in reanalyses: a complementary framework · PMC10036538 · 2026-12-30 · fe248d8fc51134f0499507c13d69b7e209ebe274ec5c811f872e78a731db9790",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Water cycle changes in reanalyses: a complementary framework · PMC10036538 · 2026-12-30 · fe248d8fc51134f0499507c13d69b7e209ebe274ec5c811f872e78a731db9790",
+      "url": ""
+    },
+    {
+      "edition": "PMC9436950 · 2026-12-30 · c6e6e8eab2c4bf04e792be6e9380d3c1d18757a7b1c31929bebcfcf3f4e25def",
+      "id": "source-f394b2b5b643800c1eedab78",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9436950.1/PMC9436950.1.xml",
+      "policy": {
+        "attribution": "Climate and land management accelerate the Brazilian water cycle · PMC9436950 · 2026-12-30 · c6e6e8eab2c4bf04e792be6e9380d3c1d18757a7b1c31929bebcfcf3f4e25def",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Climate and land management accelerate the Brazilian water cycle · PMC9436950 · 2026-12-30 · c6e6e8eab2c4bf04e792be6e9380d3c1d18757a7b1c31929bebcfcf3f4e25def",
+      "url": ""
+    },
+    {
+      "edition": "web-af07d9cfa6274873 · 2026-12-30 · 30d313301078dd056f5bb3006f74925c44e615bc107ee7d158a998171e21151c",
+      "id": "source-9ebc9a4c5ac67329c0f0b7b0",
+      "locator": "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle",
+      "policy": {
+        "attribution": "Condensation and the Water Cycle | U.S. Geological Survey · web-af07d9cfa6274873 · 2026-12-30 · 30d313301078dd056f5bb3006f74925c44e615bc107ee7d158a998171e21151c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Condensation and the Water Cycle | U.S. Geological Survey · web-af07d9cfa6274873 · 2026-12-30 · 30d313301078dd056f5bb3006f74925c44e615bc107ee7d158a998171e21151c",
+      "url": ""
+    },
+    {
+      "edition": "web-99ed60c7cbaa0907 · 2026-12-30 · 34464aff03f311f6987b3bdb9f81d7f87aa418bdf5c8de538596d3a7ee75cf54",
+      "id": "source-fcb05db01985be160ff1bb7c",
+      "locator": "https://www.usgs.gov/water-science-school/science/runoff-surface-and-overland-water-runoff",
+      "policy": {
+        "attribution": "Runoff: Surface and Overland Water Runoff | U.S. Geological Survey · web-99ed60c7cbaa0907 · 2026-12-30 · 34464aff03f311f6987b3bdb9f81d7f87aa418bdf5c8de538596d3a7ee75cf54",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Runoff: Surface and Overland Water Runoff | U.S. Geological Survey · web-99ed60c7cbaa0907 · 2026-12-30 · 34464aff03f311f6987b3bdb9f81d7f87aa418bdf5c8de538596d3a7ee75cf54",
+      "url": ""
+    },
+    {
+      "edition": "PMC8252083 · 2026-12-30 · e3b16a272102075c47000a165192230433a24e69aeb616ccf2bd33ed35a2d51f",
+      "id": "source-04e256c7bcd22659bc167fdd",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8252083.1/PMC8252083.1.xml",
+      "policy": {
+        "attribution": "Multi‐year observations of the high mountain water cycle in the Langtang catchment, Central Himalaya · PMC8252083 · 2026-12-30 · e3b16a272102075c47000a165192230433a24e69aeb616ccf2bd33ed35a2d51f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Multi‐year observations of the high mountain water cycle in the Langtang catchment, Central Himalaya · PMC8252083 · 2026-12-30 · e3b16a272102075c47000a165192230433a24e69aeb616ccf2bd33ed35a2d51f",
+      "url": ""
+    },
+    {
+      "edition": "PMC9539502 · 2026-12-30 · af70bf401caabbb829318e65a17076f061f7eb2f0be065b8fdf772e36c0dbd80",
+      "id": "source-cf8089aa8bca5fba6249866b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9539502.1/PMC9539502.1.xml",
+      "policy": {
+        "attribution": "Distinguishing Direct Human‐Driven Effects on the Global Terrestrial Water Cycle · PMC9539502 · 2026-12-30 · af70bf401caabbb829318e65a17076f061f7eb2f0be065b8fdf772e36c0dbd80",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Distinguishing Direct Human‐Driven Effects on the Global Terrestrial Water Cycle · PMC9539502 · 2026-12-30 · af70bf401caabbb829318e65a17076f061f7eb2f0be065b8fdf772e36c0dbd80",
+      "url": ""
+    }
+  ],
+  "title": "Cycle de l’eau",
+  "type": "Article"
+}
