@@ -1,10 +1,48 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "637f79a70f452149c28395f557e590d75cde001a81857273a13bcef77e14d566": [
+      [
+        38,
+        46,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        100,
+        109,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ],
+    "900ee63a0af6c3fe6d43f2ea91ff1b2e481a2dcad70376b0c7d49b42a98ea103": [
+      [
+        627,
+        641,
+        "article-487d8733af44692245f15270"
+      ]
+    ],
+    "167ab7a6d889d9a9a5cfba584a3a7d840bb1495cc5e105eb7c064c3dc3adcd83": [
+      [
+        355,
+        364,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "3baae5260d807cd8e228ab1e06c4581526b04c4fa3deff539e356a85c21783b5": [
+      [
+        723,
+        729,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Tissu",
+    "proper": false,
     "forms": [
-      "tissu biologique"
+      "Tissu",
+      "tissu biologique",
+      "tissus biologiques"
     ]
   }
 }
