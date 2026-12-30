@@ -95,7 +95,7 @@ def check(ops, schemas, views):
                 target = (page.parent / unquote(url.path)).resolve() if url.path else page
                 if not target.is_relative_to(ROOT) or (not target.is_file() and not (url.path.endswith("/") and target.is_dir())):
                     errors.append(f"{page.relative_to(ROOT)} links to missing {link}")
-                elif directory == DOCS and target.suffix == ".md" and url.fragment:
+                elif directory in (DOCS, ROOT / "notes") and target.suffix == ".md" and url.fragment:
                     headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
                     anchors = {re.sub(r"[^\w -]", "", h.lower()).strip().replace(" ", "-") for h in headings}
                     if unquote(url.fragment) not in anchors:

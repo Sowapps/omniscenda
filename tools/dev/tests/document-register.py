@@ -40,6 +40,7 @@ class RegisterTests(unittest.TestCase):
         self.verify()
         for name, old, new, error in (
             ("specifications/target/acquisition.md", "#draft-discovery", "#gone", "missing heading"),
+            ("../notes/README.md", "#loss-of-private-state", "#missing", "missing heading"),
             ("project/requirements.md", "| F17 |", "| F18 |", "F17"),
             ("decisions/recovered.md", "D29 |", "D30 |", "D29"),
             ("specifications/current/reader.md", "# Reading", "[test](unknown.md)\n# Reading", "unknown.md"),
