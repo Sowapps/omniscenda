@@ -32,7 +32,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "dd94e60667cee34071b02e589ec050d8c6a5f47de733c20bf245803825e91028": [
+      [
+        541,
+        548,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ],
+    "ee6e2ef8d34ef86868e4824f14ecf2d311d1a567999cafe2abc41b384f524a56": [
+      [
+        329,
+        336,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Vénus",
     "proper": true,
