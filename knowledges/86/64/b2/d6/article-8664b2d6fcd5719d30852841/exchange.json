@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "L’énergie marémotrice est une forme d’énergie marine renouvelable qui exploite les variations du niveau de la mer ou les courants dus aux marées.",
+  "navigation": {
+    "trails": {
+      "source-6c4929e86c43096b4aaf324a": {
+        "via": "europepmc",
+        "passage": "PMC11993849 abstract 1",
+        "pmc": "PMC11993849",
+        "doi": "10.12688/openreseurope.15906.1",
+        "journal": "Open Research Europe",
+        "year": "2023"
+      },
+      "source-cd2b54fb5847a7b847e0dac0": {
+        "via": "europepmc",
+        "passage": "PMC9660546 abstract 1",
+        "pmc": "PMC9660546",
+        "doi": "10.1016/j.heliyon.2022.e11381",
+        "journal": "Heliyon",
+        "year": "2022"
+      },
+      "source-b3bc7d2fa38464c291d0f7d5": {
+        "via": "europepmc",
+        "passage": "PMC9033752 body 3",
+        "pmc": "PMC9033752",
+        "doi": "10.1007/s40722-022-00223-4",
+        "journal": "Journal of Ocean Engineering and Marine Energy",
+        "year": "2022"
+      },
+      "source-bd1f38e3e8d93b2608ae7934": {
+        "via": "europepmc",
+        "passage": "PMC12691518 abstract 1",
+        "pmc": "PMC12691518",
+        "doi": "10.3390/ani15233503",
+        "journal": "Animals : an Open Access Journal from MDPI",
+        "year": "2025"
+      },
+      "source-4ca19241259482e75d0cd2a5": {
+        "via": "europepmc",
+        "passage": "PMC13354717 abstract 1",
+        "pmc": "PMC13354717",
+        "doi": "10.1007/s40722-026-00490-5",
+        "journal": "Journal of Ocean Engineering and Marine Energy",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/energie",
+  "alias": "energie-maremotrice",
+  "filename": "article-8664b2d6fcd5719d30852841.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c4803d3de25788c038ce66f33799235abac18b35e1112ed1feb63e265c5bec56",
+    "layout.json": "bca8c7a9751e2070037b20791d2e7785e659b739914993b2836c7a019db16e0c",
+    "links.json": "804f1baf19e56da70decf9b7fe0e742c948fb3a7dd9af3d04ecf97375fd5dc15",
+    "record.json": "708de82a8ffebf8ec666220142f4af644ce4fbe610756fd8db8514af19e4845b"
+  }
+}
