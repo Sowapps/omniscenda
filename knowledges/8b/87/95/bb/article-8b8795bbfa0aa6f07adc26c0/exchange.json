@@ -3,6 +3,22 @@
   "meaning": "La protéomique est une discipline de la biologie moléculaire qui étudie l’ensemble des protéines exprimées par une cellule, un tissu ou un organisme.",
   "navigation": {
     "trails": {
+      "source-6c4c295c948903e459550c0b": {
+        "via": "europepmc",
+        "passage": "PMC11836596 abstract 1",
+        "pmc": "PMC11836596",
+        "doi": "10.1002/jms.5116",
+        "journal": "Journal of Mass Spectrometry",
+        "year": "2025"
+      },
+      "source-712b849dfab26855566bee84": {
+        "via": "europepmc",
+        "passage": "PMC11342459 body 2",
+        "pmc": "PMC11342459",
+        "doi": "10.1021/acsmeasuresciau.4c00007",
+        "journal": "ACS Measurement Science Au",
+        "year": "2024"
+      },
       "source-81281fa7423a4cde860db5f0": {
         "passage": "PMC10078755 body 27",
         "pmc": "PMC10078755",
@@ -25,24 +41,73 @@
         "doi": "10.1371/journal.pone.0126243",
         "journal": "PLoS ONE",
         "year": "2015"
-      },
-      "source-712b849dfab26855566bee84": {
-        "via": "europepmc",
-        "passage": "PMC11342459 body 2",
-        "pmc": "PMC11342459",
-        "doi": "10.1021/acsmeasuresciau.4c00007",
-        "journal": "ACS Measurement Science Au",
-        "year": "2024"
-      },
-      "source-6c4c295c948903e459550c0b": {
-        "via": "europepmc",
-        "passage": "PMC11836596 abstract 1",
-        "pmc": "PMC11836596",
-        "doi": "10.1002/jms.5116",
-        "journal": "Journal of Mass Spectrometry",
-        "year": "2025"
       }
-    }
+    },
+    "references": {
+      "subject-043d37ae81e2c0a18918552b": {
+        "title": "Organisme",
+        "sense": "Organisme (être vivant considéré dans son ensemble)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "3c06df01d750034e7f957be9e39a4b921d780b46759d55ffe802b89f86eb7abe",
+          "refs": [
+            "source-9bc357b0c675fa095bf982e7",
+            "source-c5992d53b252a6244d9b4c5d"
+          ]
+        }
+      },
+      "subject-53a5a8586405fa761d41fbd5": {
+        "title": "Protéome",
+        "sense": "Protéome (ensemble des protéines exprimées dans des conditions données)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "a7db70f9aee43d20532b50c4dde783043a9abb4ba5dd9e167755105a05c2092e",
+          "refs": [
+            "source-81281fa7423a4cde860db5f0",
+            "source-9bc357b0c675fa095bf982e7",
+            "source-c5992d53b252a6244d9b4c5d"
+          ]
+        }
+      },
+      "subject-5f559076c4767236437342c8": {
+        "title": "Tissu",
+        "sense": "Tissu (ensemble organisé de cellules d’un organisme)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "3c06df01d750034e7f957be9e39a4b921d780b46759d55ffe802b89f86eb7abe",
+          "refs": [
+            "source-9bc357b0c675fa095bf982e7",
+            "source-c5992d53b252a6244d9b4c5d"
+          ]
+        }
+      },
+      "subject-7d71f4824ce65cc8e436d6c5": {
+        "title": "Biologie moléculaire",
+        "sense": "Biologie moléculaire (étude des constituants et mécanismes moléculaires du vivant)",
+        "name": "",
+        "kind": "is_a",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "a7db70f9aee43d20532b50c4dde783043a9abb4ba5dd9e167755105a05c2092e",
+          "refs": [
+            "source-81281fa7423a4cde860db5f0",
+            "source-9bc357b0c675fa095bf982e7",
+            "source-c5992d53b252a6244d9b4c5d"
+          ]
+        }
+      }
+    },
+    "binding": "subject-63a65dc5e9b9a866320f5a37"
   },
   "format": 1,
   "origin": "forge",
