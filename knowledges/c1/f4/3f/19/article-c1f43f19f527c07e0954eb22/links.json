@@ -1,9 +1,42 @@
 {
-  "texts": {},
+  "texts": {
+    "6c86ce8e1867eef2f040c59f8b8b0e1d678df285fd18b4876e05d9340026e9cf": [
+      [
+        115,
+        120,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        341,
+        349,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ],
+      [
+        435,
+        441,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "8d4e89a97bdfb324dffee02fa6d151d0e669b2261e842b685dfef7801eec2867": [
+      [
+        141,
+        159,
+        "article-e4dc80e549e53d0fa14e148b"
+      ],
+      [
+        384,
+        392,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Seconde",
+    "proper": false,
     "forms": [
+      "Seconde",
+      "secondes",
       "seconde de temps"
     ]
   }
