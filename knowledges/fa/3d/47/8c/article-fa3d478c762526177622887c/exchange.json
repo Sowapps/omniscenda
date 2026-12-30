@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En océanographie, la marée est la variation périodique du niveau de la mer due principalement à l’attraction gravitationnelle de la Lune et du Soleil.",
+  "navigation": {
+    "trails": {
+      "source-3486d15e6296b96df0ca008e": {
+        "via": "europepmc",
+        "passage": "PMC11876266 body 2",
+        "pmc": "PMC11876266",
+        "doi": "10.1007/s10236-025-01667-6",
+        "journal": "Ocean Dynamics",
+        "year": "2025"
+      },
+      "source-871811f137033d0e05088cbb": {
+        "via": "europepmc",
+        "passage": "PMC12722372 body 6",
+        "pmc": "PMC12722372",
+        "doi": "10.1038/s41598-025-31670-2",
+        "journal": "Scientific Reports",
+        "year": "2025"
+      },
+      "source-9028040bedc48429b28f05e3": {
+        "via": "europepmc",
+        "passage": "PMC9285098 abstract 1",
+        "pmc": "PMC9285098",
+        "doi": "10.1029/2021JE006875",
+        "journal": "Journal of Geophysical Research. Planets",
+        "year": "2021"
+      },
+      "source-1be434993a7f999f0760bc2d": {
+        "via": "europepmc",
+        "passage": "PMC10838286 abstract 1",
+        "pmc": "PMC10838286",
+        "doi": "10.1038/s41597-024-03012-w",
+        "journal": "Scientific Data",
+        "year": "2024"
+      },
+      "source-516a9970ebdbb99e78ddf45c": {
+        "via": "europepmc",
+        "passage": "PMC13334260 abstract 1",
+        "pmc": "PMC13334260",
+        "doi": "10.1111/gcb.70976",
+        "journal": "Global Change Biology",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/cycle",
+  "alias": "maree",
+  "filename": "article-fa3d478c762526177622887c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6b8923dc97dca75d61adf6377fa702dd68bd34e458200781d9ced28dc92c6fd7",
+    "layout.json": "053cfdc9d46841d1bdb368b906225e13b123d30c39bdf601d494f468643d2e0c",
+    "links.json": "212027c378179763fbf402a151e5df876e63c6f2752a7ec24ecb92d52441759f",
+    "record.json": "4a7531cb689ba6d6dd89ada4e11bb31f84e6b4d2d87710dae2630527ac619574"
+  }
+}

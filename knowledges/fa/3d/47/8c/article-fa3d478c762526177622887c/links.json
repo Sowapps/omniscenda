@@ -1,0 +1,61 @@
+{
+  "texts": {
+    "718ec237582a4ecd1f27f2debd6cf9d06fecfead08bbb047f8bb9bda2b0da04f": [
+      [
+        133,
+        137,
+        "article-914d763e7e371008c1d8bc66"
+      ],
+      [
+        144,
+        150,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "91459b78c597a488cbe02fbee52132006eca88a16cbb1203fb11d67af910c052": [
+      [
+        856,
+        879,
+        "article-f74efac2263bd5860f32d2c6"
+      ]
+    ],
+    "6cacddabd5cbfe63fa3888e192eb8df30ad6077f8d4838afcaae618c428e95c8": [
+      [
+        81,
+        86,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {
+    "4c32aa3b90ee5c5218e52a2263e502b33561b5f7786f317ccfe001ff6f622c3a": [
+      [
+        656,
+        660,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ],
+    "6cacddabd5cbfe63fa3888e192eb8df30ad6077f8d4838afcaae618c428e95c8": [
+      [
+        22,
+        42,
+        "article-8664b2d6fcd5719d30852841"
+      ],
+      [
+        322,
+        330,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Marée",
+    "proper": false,
+    "forms": [
+      "Marée",
+      "marées",
+      "marée océanique",
+      "marée marine"
+    ]
+  }
+}

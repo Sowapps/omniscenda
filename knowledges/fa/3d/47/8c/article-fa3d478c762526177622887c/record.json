@@ -1,0 +1,201 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-fa3d478c762526177622887c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La marée est la montée et la baisse périodiques du niveau de la mer, dues principalement à l’attraction gravitationnelle de la Lune et du Soleil. Le phénomène se propage à l’échelle des bassins océaniques, mais son rythme et son ampleur varient selon les lieux. Le marnage est la différence de hauteur entre une pleine mer et la basse mer qui la précède ou la suit.",
+  "leadRefs": [
+    "source-3486d15e6296b96df0ca008e",
+    "source-67500892fcf2cc105b2043eb",
+    "source-4d127fffa330b18bf9c74035",
+    "source-980209defe87f7baec7e1f1b",
+    "source-b9cb99f14ae878607082fe0e"
+  ],
+  "policy": {
+    "attribution": "Marée",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Rythmes et propagation",
+      "refs": [
+        "source-871811f137033d0e05088cbb",
+        "source-9028040bedc48429b28f05e3",
+        "source-1be434993a7f999f0760bc2d",
+        "source-4d127fffa330b18bf9c74035",
+        "source-67500892fcf2cc105b2043eb"
+      ],
+      "text": "La marée résulte de la superposition de plusieurs oscillations. Certaines composantes sont diurnes, avec environ un cycle par jour, et d’autres semi-diurnes, avec environ deux cycles par jour. Ces termes décrivent les composantes, et non un horaire valable pour toutes les côtes. Selon le lieu, on observe environ une pleine mer et une basse mer par jour (régime diurne), ou deux de chaque. Dans un régime semi-diurne mixte, deux pleines mers successives peuvent être de hauteurs différentes, de même que deux basses mers successives.\n\nAu même endroit, le marnage est en moyenne plus grand aux vives-eaux, autour de la nouvelle et de la pleine Lune, lorsque les effets de la Lune et du Soleil se renforcent. Il est plus faible aux mortes-eaux, autour des quartiers de Lune, lorsque ces effets se compensent en partie.\n\nLa forme des bassins et la profondeur des fonds influencent la propagation de la marée. En mer du Nord, une carte issue d’un modèle et publiée en 2025 dans Scientific Reports illustre la propagation d’une composante semi-diurne. Son amplitude est minimale aux points dits amphidromiques. Autour de ces points, l’heure du maximum varie d’un lieu à l’autre pour cette composante."
+    },
+    {
+      "heading": "Mesure et prévision",
+      "refs": [
+        "source-1be434993a7f999f0760bc2d",
+        "source-3486d15e6296b96df0ca008e"
+      ],
+      "text": "Le marégraphe enregistre en un lieu fixe la hauteur de la mer par rapport à un repère vertical. Ces instruments servent depuis des siècles à suivre le niveau marin et à prévoir les marées. Des relevés répétés permettent de distinguer les oscillations de périodes différentes et de les recombiner pour prévoir la marée. Les satellites mesurent aussi la hauteur de la surface marine et complètent les observations côtières. Dans l’Arctique, l’atlas publié en 2024 dans Scientific Data associe les relevés des marégraphes à d’autres mesures locales, notamment celles de capteurs de pression posés sur le fond : la glace de mer et les limites des orbites satellitaires compliquent l’observation depuis l’espace. La hauteur mesurée peut différer de la hauteur prévue à partir de la seule marée astronomique. Le vent et la pression atmosphérique peuvent produire une surcote, et cette élévation peut interagir avec la marée dans les eaux peu profondes."
+    },
+    {
+      "heading": "Vie sur l’estran",
+      "refs": [
+        "source-516a9970ebdbb99e78ddf45c"
+      ],
+      "text": "L’estran, partie du rivage alternativement recouverte et découverte par la mer, impose aux organismes qui y vivent des durées d’exposition à l’air différentes selon leur hauteur sur le rivage. La tolérance à cette exposition contribue à la répartition des espèces sur les côtes rocheuses. Une étude publiée en 2026 dans Global Change Biology distingue le retrait régulier de la mer des épisodes où son niveau reste inhabituellement bas plusieurs jours de suite. Dans sa synthèse des effets biologiques, elle souligne que les macroalgues peuvent perdre de l’eau lorsqu’elles restent à découvert et que, chez les bivalves, la survie à l’air dépend notamment de la température et de l’humidité."
+    },
+    {
+      "heading": "Évolution à l’échelle géologique",
+      "refs": [
+        "source-9028040bedc48429b28f05e3"
+      ],
+      "text": "La dissipation de l’énergie des marées terrestres ralentit la rotation de la Terre et contribue à l’éloignement de la Lune. Dans une étude publiée en 2021 dans le Journal of Geophysical Research: Planets, les auteurs ont comparé la dissipation simulée pour différentes géométries des bassins océaniques et vitesses de rotation de la Terre, en maintenant l’amplitude du forçage astronomique à sa valeur actuelle dans les simulations océaniques. Dans le passé, la dissipation réelle dépendait aussi de la distance entre la Terre et la Lune. Les simulations explorent plusieurs configurations des océans passés ; l’incertitude sur leur géométrie empêche d’en tirer une trajectoire unique pour les premiers temps du système Terre-Lune. À 4,5 milliards d’années dans le passé, le modèle ne retrouve pas une orbite lunaire aussi resserrée que celle qu’indiquent la plupart des modèles de formation de la Lune."
+    }
+  ],
+  "slug": "article-fa3d478c762526177622887c",
+  "sources": [
+    {
+      "edition": "PMC11876266 · 2026-12-30 · e30525d33b913ccecf79737e5e589aba20c92512cdc5d56b8040b071b7eaf967",
+      "id": "source-3486d15e6296b96df0ca008e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11876266.1/PMC11876266.1.xml",
+      "policy": {
+        "attribution": "Estimating tidal constituents in shallow waters from satellite altimetry using a 2D hydrodynamic model with nonlinear tide-surge interactions · PMC11876266 · 2026-12-30 · e30525d33b913ccecf79737e5e589aba20c92512cdc5d56b8040b071b7eaf967",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Estimating tidal constituents in shallow waters from satellite altimetry using a 2D hydrodynamic model with nonlinear tide-surge interactions · PMC11876266 · 2026-12-30 · e30525d33b913ccecf79737e5e589aba20c92512cdc5d56b8040b071b7eaf967",
+      "url": ""
+    },
+    {
+      "edition": "web-62fadda41e3119ab · 2026-12-30 · e24ac5b785a67480e2734019a5cc74e05a606f0a24ef387bdf244cdf245bd275",
+      "id": "source-67500892fcf2cc105b2043eb",
+      "locator": "https://oceanservice.noaa.gov/facts/springtide.html",
+      "policy": {
+        "attribution": "What are spring and neap tides? · web-62fadda41e3119ab · 2026-12-30 · e24ac5b785a67480e2734019a5cc74e05a606f0a24ef387bdf244cdf245bd275",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What are spring and neap tides? · web-62fadda41e3119ab · 2026-12-30 · e24ac5b785a67480e2734019a5cc74e05a606f0a24ef387bdf244cdf245bd275",
+      "url": ""
+    },
+    {
+      "edition": "web-9c888c9e30591adc · 2026-12-30 · 20d2d0ef5f521e4944a3ae324de5833a6299cd3087f98c3ced2c4707cc05c5f8",
+      "id": "source-4d127fffa330b18bf9c74035",
+      "locator": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+      "policy": {
+        "attribution": "Types and Causes of Tidal Cycles - Tides and Water Levels: NOAA's National Ocean Service Education · web-9c888c9e30591adc · 2026-12-30 · 20d2d0ef5f521e4944a3ae324de5833a6299cd3087f98c3ced2c4707cc05c5f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Types and Causes of Tidal Cycles - Tides and Water Levels: NOAA's National Ocean Service Education · web-9c888c9e30591adc · 2026-12-30 · 20d2d0ef5f521e4944a3ae324de5833a6299cd3087f98c3ced2c4707cc05c5f8",
+      "url": ""
+    },
+    {
+      "edition": "web-3cb2633f45ee1a48 · 2026-12-30 · 45361433ca186cc9da8bb452074fe89706ad38ccde2ebb5e58ac17eb440639d7",
+      "id": "source-980209defe87f7baec7e1f1b",
+      "locator": "https://en.wikipedia.org/wiki/Tidal_range",
+      "policy": {
+        "attribution": "Tidal range - Wikipedia · web-3cb2633f45ee1a48 · 2026-12-30 · 45361433ca186cc9da8bb452074fe89706ad38ccde2ebb5e58ac17eb440639d7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tidal range - Wikipedia · web-3cb2633f45ee1a48 · 2026-12-30 · 45361433ca186cc9da8bb452074fe89706ad38ccde2ebb5e58ac17eb440639d7",
+      "url": ""
+    },
+    {
+      "edition": "web-a9b543f70f6ce1d4 · 2026-12-30 · f3bc4f75ec72ddb640c27225afdc25a8bcbefc60fe5582de02215dfa11cb2817",
+      "id": "source-b9cb99f14ae878607082fe0e",
+      "locator": "https://fr.wikipedia.org/wiki/Marnage_(mar%C3%A9e)",
+      "policy": {
+        "attribution": "Marnage (marée) — Wikipédia · web-a9b543f70f6ce1d4 · 2026-12-30 · f3bc4f75ec72ddb640c27225afdc25a8bcbefc60fe5582de02215dfa11cb2817",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Marnage (marée) — Wikipédia · web-a9b543f70f6ce1d4 · 2026-12-30 · f3bc4f75ec72ddb640c27225afdc25a8bcbefc60fe5582de02215dfa11cb2817",
+      "url": ""
+    },
+    {
+      "edition": "PMC12722372 · 2026-12-30 · 9a36bef56e0793ef7ddf3474ed187c3a4bd6f234eb16054b022bf45a53babed2",
+      "id": "source-871811f137033d0e05088cbb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12722372.1/PMC12722372.1.xml",
+      "policy": {
+        "attribution": "From monochromatic waves to realistic tides: deep learning for short-term forecasting of coastal ocean · PMC12722372 · 2026-12-30 · 9a36bef56e0793ef7ddf3474ed187c3a4bd6f234eb16054b022bf45a53babed2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "From monochromatic waves to realistic tides: deep learning for short-term forecasting of coastal ocean · PMC12722372 · 2026-12-30 · 9a36bef56e0793ef7ddf3474ed187c3a4bd6f234eb16054b022bf45a53babed2",
+      "url": ""
+    },
+    {
+      "edition": "PMC9285098 · 2026-12-30 · 1a08e71f96a795597234214ee3f7071508632f2642140baf2d6ae74711fa35db",
+      "id": "source-9028040bedc48429b28f05e3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9285098.1/PMC9285098.1.xml",
+      "policy": {
+        "attribution": "Long‐Term Earth‐Moon Evolution With High‐Level Orbit and Ocean Tide Models · PMC9285098 · 2026-12-30 · 1a08e71f96a795597234214ee3f7071508632f2642140baf2d6ae74711fa35db",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Long‐Term Earth‐Moon Evolution With High‐Level Orbit and Ocean Tide Models · PMC9285098 · 2026-12-30 · 1a08e71f96a795597234214ee3f7071508632f2642140baf2d6ae74711fa35db",
+      "url": ""
+    },
+    {
+      "edition": "PMC10838286 · 2026-12-30 · 98982da2efc7f85e669a360886c636b22e5e270e63a7affed5cf653882ddc9a4",
+      "id": "source-1be434993a7f999f0760bc2d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10838286.1/PMC10838286.1.xml",
+      "policy": {
+        "attribution": "ArcTiCA: Arctic tidal constituents atlas · PMC10838286 · 2026-12-30 · 98982da2efc7f85e669a360886c636b22e5e270e63a7affed5cf653882ddc9a4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ArcTiCA: Arctic tidal constituents atlas · PMC10838286 · 2026-12-30 · 98982da2efc7f85e669a360886c636b22e5e270e63a7affed5cf653882ddc9a4",
+      "url": ""
+    },
+    {
+      "edition": "PMC13334260 · 2026-12-30 · 0683e6ec87a0a1597303469d858c14df39267e9ac3ae180d8b28b4daa1aa7a71",
+      "id": "source-516a9970ebdbb99e78ddf45c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13334260.1/PMC13334260.1.xml",
+      "policy": {
+        "attribution": "When Tides Run Dry: Exploring an Overlooked Coastal Disturbance and Its Climate Connections · PMC13334260 · 2026-12-30 · 0683e6ec87a0a1597303469d858c14df39267e9ac3ae180d8b28b4daa1aa7a71",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "When Tides Run Dry: Exploring an Overlooked Coastal Disturbance and Its Climate Connections · PMC13334260 · 2026-12-30 · 0683e6ec87a0a1597303469d858c14df39267e9ac3ae180d8b28b4daa1aa7a71",
+      "url": ""
+    }
+  ],
+  "title": "Marée",
+  "type": "Article"
+}
