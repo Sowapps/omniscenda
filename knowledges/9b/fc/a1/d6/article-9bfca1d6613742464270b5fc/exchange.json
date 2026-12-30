@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, la Voie lactée est la galaxie spirale barrée qui abrite le Système solaire.",
+  "navigation": {
+    "trails": {
+      "source-9f2fe4ddf84282e4fde8fc5e": {
+        "via": "europepmc",
+        "passage": "PMC11462128 abstract 1",
+        "pmc": "PMC11462128",
+        "doi": "10.12688/openreseurope.17450.1",
+        "journal": "Open Research Europe",
+        "year": "2024"
+      },
+      "source-de793954c447ef52d3407117": {
+        "via": "europepmc",
+        "passage": "PMC10651483 abstract 1",
+        "pmc": "PMC10651483",
+        "doi": "10.1038/s41586-023-06636-x",
+        "journal": "Nature",
+        "year": "2023"
+      },
+      "source-5704030f544b676cd55feca3": {
+        "via": "europepmc",
+        "passage": "PMC9519455 abstract 1",
+        "pmc": "PMC9519455",
+        "doi": "10.1038/s41586-022-05090-5",
+        "journal": "Nature",
+        "year": "2022"
+      },
+      "source-0a3052b5aaed0ead511547af": {
+        "via": "europepmc",
+        "passage": "PMC8942851 abstract 1",
+        "pmc": "PMC8942851",
+        "doi": "10.1038/s41586-022-04496-5",
+        "journal": "Nature",
+        "year": "2022"
+      },
+      "source-9a4b4f7a32c95096468aa677": {
+        "via": "europepmc",
+        "passage": "PMC13320083 abstract 1",
+        "pmc": "PMC13320083",
+        "doi": "10.1007/s10509-026-04598-w",
+        "journal": "Astrophysics and Space Science",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/objets-celestes",
+  "alias": "voie-lactee",
+  "filename": "article-9bfca1d6613742464270b5fc.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "18b0717eb16cf47742be5bf1a37038cf3a6fbb56dcb6b5bd7d6244605316e605",
+    "layout.json": "9c3d95d7d0618b2cc57cea6b207350278a6f027ed83ef0d2b9e536214abcd2c6",
+    "links.json": "e3ff1acd6e15e8671b28a8786d989d9e9978161fe8659986ec7e8a6fa30f968a",
+    "record.json": "3762e0789bf463d5061f255da7edf7370dbca9abb369784226fe2f10d8e67cd4"
+  }
+}
