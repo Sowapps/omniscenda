@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "9be0c1a91fef28186366cbe69dd45083262d3411b099d337efa6c47743e5f279": [
+      [
+        675,
+        682,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Mode statistique",
     "proper": false,
