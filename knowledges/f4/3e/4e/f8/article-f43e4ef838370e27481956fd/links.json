@@ -22,7 +22,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "0270df87f6405cef36cd5b610a7751599987d702579bd3b3644f402a6e7c57e8": [
+      [
+        729,
+        736,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Écart type",
     "proper": false,
