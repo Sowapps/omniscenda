@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En physique, la gravitation est l’interaction fondamentale qui explique notamment la chute des corps et les orbites des astres.",
+  "navigation": {
+    "trails": {
+      "source-60ec79f7ea3e802258f26ddf": {
+        "via": "europepmc",
+        "passage": "PMC4846227 abstract 1",
+        "pmc": "PMC4846227",
+        "doi": "10.6028/jres.110.082",
+        "journal": "Journal of Research of the National Institute of Standards and Technology",
+        "year": "2005"
+      },
+      "source-dc41b368952611cfa11de2fb": {
+        "via": "europepmc",
+        "passage": "PMC7861345 body 2",
+        "pmc": "PMC7861345",
+        "doi": "10.3389/frai.2020.00025",
+        "journal": "Frontiers in Artificial Intelligence",
+        "year": "2020"
+      },
+      "source-0fd2a680073568edd7d7dcdf": {
+        "via": "europepmc",
+        "passage": "PMC7416757 body 2",
+        "pmc": "PMC7416757",
+        "doi": "10.1007/s11229-018-01897-w",
+        "journal": "Synthese",
+        "year": "2018"
+      },
+      "source-466d062ad1ca40ac20d02903": {
+        "via": "europepmc",
+        "passage": "PMC10533407 abstract 1",
+        "pmc": "PMC10533407",
+        "doi": "10.1038/s41586-023-06527-1",
+        "journal": "Nature",
+        "year": "2023"
+      },
+      "source-f3977ed21c4a6aaa66ce313c": {
+        "via": "europepmc",
+        "passage": "PMC8536608 abstract 1",
+        "pmc": "PMC8536608",
+        "doi": "10.1007/s10686-021-09741-9",
+        "journal": "Experimental Astronomy",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "gravitation",
+  "filename": "article-002de865a5a9f5259d8747be.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "88ce74943b7015a3d638e8a1fe33b5f6e2a6aed6654abc6ed9f2e00c4d72e3c3",
+    "layout.json": "a1c4baee3ebbe6d149c641da4324c382b1aa90902e92da969190eb0d03545f7b",
+    "links.json": "fe33ce72c4ed137d9073bee8c6cfb11b14f16d33e9239f5b4d3d97fdbeb60d37",
+    "record.json": "2d3646bdede298820de80f51a42bffb82734d07aa930894f08d2fe68dd064693"
+  }
+}

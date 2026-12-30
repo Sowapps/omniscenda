@@ -1,0 +1,202 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-002de865a5a9f5259d8747be",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La gravitation est l’interaction fondamentale qui explique aussi bien la chute des corps vers la Terre que le mouvement orbital des planètes autour du Soleil. Ces phénomènes, observables à des échelles très différentes, relèvent dans la théorie de Newton d’une même attraction entre les masses.\n\nLa relativité générale d’Einstein en donne une description géométrique : la gravitation tient à la géométrie de l’espace-temps, qui réunit l’espace et le temps.",
+  "leadRefs": [
+    "source-65039ee37340e5a071fe0a85",
+    "source-c3fc2aaf321d0fd345773d16"
+  ],
+  "policy": {
+    "attribution": "Gravitation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "L’attraction selon Newton",
+      "refs": [
+        "source-60ec79f7ea3e802258f26ddf",
+        "source-dc41b368952611cfa11de2fb"
+      ],
+      "text": "Dans la loi de Newton, la force d’attraction entre deux masses ponctuelles, c’est-à-dire traitées comme si chacune était concentrée en un point, est proportionnelle au produit de leurs masses et inversement proportionnelle au carré de la distance qui les sépare. À distance égale, une masse plus grande renforce donc l’attraction ; à masses égales, l’éloignement la réduit. Avant Newton, Kepler avait décrit les orbites elliptiques des planètes à partir des observations."
+    },
+    {
+      "heading": "De la chute à l’orbite",
+      "refs": [
+        "source-0fd2a680073568edd7d7dcdf",
+        "source-dc41b368952611cfa11de2fb",
+        "source-6ceed3df3da95f1ac407065c",
+        "source-c3fc2aaf321d0fd345773d16"
+      ],
+      "text": "Au même endroit, dans un champ gravitationnel uniforme et en l’absence de résistance de l’air, des corps de masses ou de compositions différentes tombent avec la même accélération. Dans l’air, des objets de formes différentes peuvent toutefois atteindre le sol à des moments différents : la résistance de l’air s’ajoute à l’action de la gravitation. Sans gravitation, un satellite poursuivrait son mouvement en ligne droite. L’attraction terrestre infléchit sa trajectoire vers la Terre. Si sa vitesse de côté est suffisante pour qu’il manque la surface tout en restant lié à la Terre, le satellite est en chute libre autour de la planète."
+    },
+    {
+      "heading": "L’espace-temps en relativité générale",
+      "refs": [
+        "source-0fd2a680073568edd7d7dcdf",
+        "source-c3fc2aaf321d0fd345773d16",
+        "source-dc41b368952611cfa11de2fb",
+        "source-466d062ad1ca40ac20d02903"
+      ],
+      "text": "Dans l’ascenseur en chute libre imaginé par Einstein, les passagers ne sentent plus leur poids et les objets qu’ils lâchent tombent avec la cabine. Tant que les effets de marée sont négligeables à l’échelle et pendant la durée de l’expérience, les expériences non gravitationnelles donnent les mêmes résultats que dans un laboratoire en mouvement rectiligne uniforme loin des sources de gravitation. C’est le principe d’équivalence locale. Sur une région plus étendue ou une durée plus longue, les différences de gravité d’un point à l’autre peuvent devenir mesurables : ce sont les effets de marée. En relativité générale, ces effets traduisent la courbure de l’espace-temps. Un astre déforme cette géométrie, qui détermine les trajectoires des petits corps en chute libre à son voisinage, y compris ceux en orbite. Les écarts entre l’orbite observée de Mercure et les prévisions newtoniennes ont contribué au développement de la théorie d’Einstein, publiée en 1915."
+    },
+    {
+      "heading": "Observations et questions ouvertes",
+      "refs": [
+        "source-8d37973386390a9d3be3583a",
+        "source-f3977ed21c4a6aaa66ce313c",
+        "source-466d062ad1ca40ac20d02903"
+      ],
+      "text": "Les ondes gravitationnelles sont des perturbations qui se propagent dans l’espace-temps. Le premier signal directement détecté provenait de la fusion de deux trous noirs : les collaborations scientifiques LIGO et Virgo ont établi ce résultat à partir des données des deux détecteurs LIGO. Ces observations donnent accès à des phénomènes où la gravitation est intense et permettent de confronter la relativité générale aux mesures. En laboratoire, la collaboration ALPHA a observé que le mouvement d’atomes d’antihydrogène relâchés d’un piège magnétique est compatible avec une attraction vers la Terre. Ce résultat porte sur l’antihydrogène dans les conditions de l’expérience ; il ne suffit pas à établir que son accélération est exactement la même que celle de la matière ordinaire. Le succès de la relativité générale à ces tests ne règle pas la question de sa compatibilité avec la physique quantique."
+    }
+  ],
+  "slug": "article-002de865a5a9f5259d8747be",
+  "sources": [
+    {
+      "edition": "web-ba002af9a1f8cc03 · 2026-12-30 · 016a76547d6cbae76541a1fd592d6549a53ee6dbb12513e8fa9b17fee37a624e",
+      "id": "source-65039ee37340e5a071fe0a85",
+      "locator": "https://openstax.org/books/physics/pages/7-2-newtons-law-of-universal-gravitation-and-einsteins-theory-of-general-relativity",
+      "policy": {
+        "attribution": "7.2 Newton's Law of Universal Gravitation and Einstein's Theory of General Relativity - Physics | OpenStax · web-ba002af9a1f8cc03 · 2026-12-30 · 016a76547d6cbae76541a1fd592d6549a53ee6dbb12513e8fa9b17fee37a624e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "7.2 Newton's Law of Universal Gravitation and Einstein's Theory of General Relativity - Physics | OpenStax · web-ba002af9a1f8cc03 · 2026-12-30 · 016a76547d6cbae76541a1fd592d6549a53ee6dbb12513e8fa9b17fee37a624e",
+      "url": ""
+    },
+    {
+      "edition": "web-9959be5bcde7e3ad · 2026-12-30 · c9de79b70528d34925d038a16c8792f4fe97c9728eb0da2b14eac2d30e0b1867",
+      "id": "source-c3fc2aaf321d0fd345773d16",
+      "locator": "https://www.einstein-online.info/en/spotlight/geometry_force/",
+      "policy": {
+        "attribution": "Gravity: from weightlessness to curvature « Einstein-Online · web-9959be5bcde7e3ad · 2026-12-30 · c9de79b70528d34925d038a16c8792f4fe97c9728eb0da2b14eac2d30e0b1867",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gravity: from weightlessness to curvature « Einstein-Online · web-9959be5bcde7e3ad · 2026-12-30 · c9de79b70528d34925d038a16c8792f4fe97c9728eb0da2b14eac2d30e0b1867",
+      "url": ""
+    },
+    {
+      "edition": "PMC4846227 · 2026-12-30 · 36384b61d75fa8bb6706bd5b543d4f382306024e1c2e335ca64535e2b0018b66",
+      "id": "source-60ec79f7ea3e802258f26ddf",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4846227.1/PMC4846227.1.xml",
+      "policy": {
+        "attribution": "The Measurement of Little g: A Fertile Ground for Precision Measurement Science · PMC4846227 · 2026-12-30 · 36384b61d75fa8bb6706bd5b543d4f382306024e1c2e335ca64535e2b0018b66",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Measurement of Little g: A Fertile Ground for Precision Measurement Science · PMC4846227 · 2026-12-30 · 36384b61d75fa8bb6706bd5b543d4f382306024e1c2e335ca64535e2b0018b66",
+      "url": ""
+    },
+    {
+      "edition": "PMC7861345 · 2026-12-30 · 9f18de7c8c7b2eb143f2bd380151fd076047e9dc8ce919671f9aa1ea2a876e61",
+      "id": "source-dc41b368952611cfa11de2fb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7861345.1/PMC7861345.1.xml",
+      "policy": {
+        "attribution": "Discovery of Physics From Data: Universal Laws and Discrepancies · PMC7861345 · 2026-12-30 · 9f18de7c8c7b2eb143f2bd380151fd076047e9dc8ce919671f9aa1ea2a876e61",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Discovery of Physics From Data: Universal Laws and Discrepancies · PMC7861345 · 2026-12-30 · 9f18de7c8c7b2eb143f2bd380151fd076047e9dc8ce919671f9aa1ea2a876e61",
+      "url": ""
+    },
+    {
+      "edition": "PMC7416757 · 2026-12-30 · 10bb7a62916279034843d77586f8dab664fe721e82b9ebc435d1ea88f07e15ba",
+      "id": "source-0fd2a680073568edd7d7dcdf",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7416757.1/PMC7416757.1.xml",
+      "policy": {
+        "attribution": "The principle of equivalence as a criterion of identity · PMC7416757 · 2026-12-30 · 10bb7a62916279034843d77586f8dab664fe721e82b9ebc435d1ea88f07e15ba",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The principle of equivalence as a criterion of identity · PMC7416757 · 2026-12-30 · 10bb7a62916279034843d77586f8dab664fe721e82b9ebc435d1ea88f07e15ba",
+      "url": ""
+    },
+    {
+      "edition": "web-117d782619162203 · 2026-12-30 · 173baab60124db5e7dcfe4a140f81ae6d931728fc8df7b0a40a48d86fae2966a",
+      "id": "source-6ceed3df3da95f1ac407065c",
+      "locator": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-an-orbit/",
+      "policy": {
+        "attribution": "What Is an Orbit? - NASA · web-117d782619162203 · 2026-12-30 · 173baab60124db5e7dcfe4a140f81ae6d931728fc8df7b0a40a48d86fae2966a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Is an Orbit? - NASA · web-117d782619162203 · 2026-12-30 · 173baab60124db5e7dcfe4a140f81ae6d931728fc8df7b0a40a48d86fae2966a",
+      "url": ""
+    },
+    {
+      "edition": "PMC10533407 · 2026-12-30 · 5ee4e7b8a392ba420a0d2f04a0fcde3c54b5a3fbe6670fc3272f3d79ab0c72e2",
+      "id": "source-466d062ad1ca40ac20d02903",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10533407.1/PMC10533407.1.xml",
+      "policy": {
+        "attribution": "Observation of the effect of gravity on the motion of antimatter · PMC10533407 · 2026-12-30 · 5ee4e7b8a392ba420a0d2f04a0fcde3c54b5a3fbe6670fc3272f3d79ab0c72e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Observation of the effect of gravity on the motion of antimatter · PMC10533407 · 2026-12-30 · 5ee4e7b8a392ba420a0d2f04a0fcde3c54b5a3fbe6670fc3272f3d79ab0c72e2",
+      "url": ""
+    },
+    {
+      "edition": "web-eeb95969cfdddadb · 2026-12-30 · 1228d501b1728cc199a01c422b5d4cee28a8b7dc29b5df0bc53a56b4a759db28",
+      "id": "source-8d37973386390a9d3be3583a",
+      "locator": "https://www.ligo.caltech.edu/news/ligo20160211",
+      "policy": {
+        "attribution": "News | Gravitational Waves Detected 100 Years After Einstein's Prediction | LIGO Lab | Caltech · web-eeb95969cfdddadb · 2026-12-30 · 1228d501b1728cc199a01c422b5d4cee28a8b7dc29b5df0bc53a56b4a759db28",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "News | Gravitational Waves Detected 100 Years After Einstein's Prediction | LIGO Lab | Caltech · web-eeb95969cfdddadb · 2026-12-30 · 1228d501b1728cc199a01c422b5d4cee28a8b7dc29b5df0bc53a56b4a759db28",
+      "url": ""
+    },
+    {
+      "edition": "PMC8536608 · 2026-12-30 · b798862b0019d3e26ab5badeb7244e66aa0d7b1892444b814c3ac3d9c9bd6038",
+      "id": "source-f3977ed21c4a6aaa66ce313c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8536608.1/PMC8536608.1.xml",
+      "policy": {
+        "attribution": "Probing the nature of black holes: Deep in the mHz gravitational-wave sky · PMC8536608 · 2026-12-30 · b798862b0019d3e26ab5badeb7244e66aa0d7b1892444b814c3ac3d9c9bd6038",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Probing the nature of black holes: Deep in the mHz gravitational-wave sky · PMC8536608 · 2026-12-30 · b798862b0019d3e26ab5badeb7244e66aa0d7b1892444b814c3ac3d9c9bd6038",
+      "url": ""
+    }
+  ],
+  "title": "Gravitation",
+  "type": "Article"
+}
