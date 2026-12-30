@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En biologie moléculaire, le protéome est l’ensemble des protéines présentes dans une cellule, un tissu ou un organisme à un moment donné et dans des conditions données.",
+  "navigation": {
+    "trails": {
+      "source-e98c1b5e48abd3301e73a732": {
+        "via": "europepmc",
+        "passage": "PMC13856857 abstract 1",
+        "pmc": "PMC13856857",
+        "doi": "10.3389/fchem.2026.1972876",
+        "journal": "Frontiers in Chemistry",
+        "year": "2026"
+      },
+      "source-fb86518d9ee8a74169600b71": {
+        "via": "europepmc",
+        "passage": "PMC4431823 abstract 1",
+        "pmc": "PMC4431823",
+        "doi": "10.1371/journal.pone.0126243",
+        "journal": "PLoS ONE",
+        "year": "2015"
+      },
+      "source-c3b7c3415843cc7a7279d61b": {
+        "passage": "PMC9031030 body 4",
+        "pmc": "PMC9031030",
+        "doi": "10.3390/cells11081279",
+        "journal": "Cells",
+        "year": "2022"
+      },
+      "source-18729d552c79b60256e7b4bb": {
+        "via": "europepmc",
+        "passage": "PMC13753453 abstract 1",
+        "pmc": "PMC13753453",
+        "doi": "10.1186/s12870-026-10380-5",
+        "journal": "BMC Plant Biology",
+        "year": "2026"
+      },
+      "source-01871cab36d3197ba16545e9": {
+        "via": "europepmc",
+        "passage": "PMC6427241 body 17",
+        "pmc": "PMC6427241",
+        "doi": "10.1074/mcp.RA117.000469",
+        "journal": "Molecular & Cellular Proteomics : MCP",
+        "year": "2018"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/mecanismes-du-vivant",
+  "alias": "proteome",
+  "filename": "article-3de9ec2265d01fd8bc2ead4e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3fdeb4feeaeb6624429e4645c49b71806e51043300b275fe2899063681127a5a",
+    "layout.json": "4616f75cab474e735bfadd226e13cb04a5517be3ba3854bda285aeb9968a9aea",
+    "links.json": "356578bbf2e83145b9232cd1b04fbb73a119cc9e89bc7fae635a6d1d62d5fa24",
+    "record.json": "91c2947a233cda22c17360c1a81a02f986fd6384037a52439d697d05724d5539"
+  }
+}
