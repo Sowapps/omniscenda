@@ -51,7 +51,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "17de16412eba54e0ead7ff78ac83d91c64c576b21893ee2845867274a94c2a42": [
+      [
+        424,
+        431,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Antibiotique",
     "proper": false,
