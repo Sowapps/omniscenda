@@ -1,9 +1,49 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "348d39f83d748c1f64edf8d71d1f546bec58551d09498728b7d554b87ffa58cf": [
+      [
+        23,
+        26,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        84,
+        100,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        169,
+        175,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        249,
+        256,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
+  "refused": {
+    "c80a359c61bbba98fc199071252d39f91221b04e908bc756144e6c634b806fd0": [
+      [
+        150,
+        153,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "96d11b459ed577d636e8c3383ccf06ed89f1444429b1b2095038aa20f2e9f6fd": [
+      [
+        683,
+        688,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
   "names": {
     "title": "Séquençage de l’ARN sur noyaux uniques",
+    "proper": false,
     "forms": [
+      "Séquençage de l’ARN sur noyaux uniques",
       "snRNA-seq",
       "séquençage de l’ARN à l’échelle du noyau unique"
     ]
