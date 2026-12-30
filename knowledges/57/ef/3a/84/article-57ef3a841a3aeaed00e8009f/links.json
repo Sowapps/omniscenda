@@ -11,9 +11,24 @@
         1210,
         "article-34677d8475bdbe3f339f351f"
       ]
+    ],
+    "fe34703fe6a065a0a33c57048a886704300448d8a033c4566a7e1f4cb1e92f23": [
+      [
+        87,
+        95,
+        "article-3a7293458783763091ea3260"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "72a551f2fb7185b5b31f299e4d16e352d6d3a31a99efbb093ff50a894649935e": [
+      [
+        131,
+        140,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ]
+  },
   "names": {
     "title": "Lac Supérieur",
     "proper": true,
