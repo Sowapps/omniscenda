@@ -3,21 +3,13 @@
   "meaning": "Le séquençage de l’ARN en vrac est une méthode de transcriptomique qui mesure l’abondance des transcrits d’un échantillon sans distinguer les cellules individuelles.",
   "navigation": {
     "trails": {
-      "source-78c491408fec42671d85c6b3": {
+      "source-058015934fc7614f8d27652b": {
         "via": "europepmc",
-        "passage": "PMC4728800 body 2",
-        "pmc": "PMC4728800",
-        "doi": "10.1186/s13059-016-0881-8",
-        "journal": "Genome Biology",
-        "year": "2016"
-      },
-      "source-c5a12815e9eefdd769fcb6ca": {
-        "via": "europepmc",
-        "passage": "PMC4293378 body 1",
-        "pmc": "PMC4293378",
-        "doi": "10.1093/bib/bbt086",
-        "journal": "Briefings in Bioinformatics",
-        "year": "2013"
+        "passage": "PMC11543605 abstract 1",
+        "pmc": "PMC11543605",
+        "doi": "10.1038/s41592-024-02298-3",
+        "journal": "Nature Methods",
+        "year": "2024"
       },
       "source-1165bd1f8705fc0280cc2b89": {
         "passage": "PMC7648640 abstract 1",
@@ -25,6 +17,14 @@
         "doi": "10.1038/s41467-020-19015-1",
         "journal": "Nature Communications",
         "year": "2020"
+      },
+      "source-78c491408fec42671d85c6b3": {
+        "via": "europepmc",
+        "passage": "PMC4728800 body 2",
+        "pmc": "PMC4728800",
+        "doi": "10.1186/s13059-016-0881-8",
+        "journal": "Genome Biology",
+        "year": "2016"
       },
       "source-8fed892e4e4a545ee0c1c3cc": {
         "via": "europepmc",
@@ -34,15 +34,49 @@
         "journal": "Molecular Systems Biology",
         "year": "2019"
       },
-      "source-058015934fc7614f8d27652b": {
+      "source-c5a12815e9eefdd769fcb6ca": {
         "via": "europepmc",
-        "passage": "PMC11543605 abstract 1",
-        "pmc": "PMC11543605",
-        "doi": "10.1038/s41592-024-02298-3",
-        "journal": "Nature Methods",
-        "year": "2024"
+        "passage": "PMC4293378 body 1",
+        "pmc": "PMC4293378",
+        "doi": "10.1093/bib/bbt086",
+        "journal": "Briefings in Bioinformatics",
+        "year": "2013"
       }
-    }
+    },
+    "references": {
+      "subject-a0a9d991a61898070541c1ff": {
+        "title": "Méthodes de transcriptomique",
+        "sense": "Méthodes de transcriptomique (techniques d’étude des ARN d’un échantillon biologique)",
+        "name": "",
+        "kind": "is_a",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "b55baafc3921e6ba8f33d3f47ecd9f69f35fe64fd63c95112d5714321f310f71",
+          "refs": [
+            "source-78c491408fec42671d85c6b3",
+            "source-c5a12815e9eefdd769fcb6ca",
+            "source-1165bd1f8705fc0280cc2b89"
+          ]
+        }
+      },
+      "subject-b80f8ae9a5d44cd8996081b3": {
+        "title": "Séquençage de l’ARN à l’échelle de la cellule individuelle",
+        "sense": "Séquençage de l’ARN à l’échelle de la cellule individuelle (profilage de l’expression des gènes par cellule)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "2e884ac0df4378b52b63188bd0068f8e65701bc87291eb1618c8f7f3b9f42ce0",
+          "refs": [
+            "source-1165bd1f8705fc0280cc2b89",
+            "source-8fed892e4e4a545ee0c1c3cc"
+          ]
+        }
+      }
+    },
+    "binding": "subject-8856021baf72ecc752cedfb4"
   },
   "format": 1,
   "origin": "forge",
