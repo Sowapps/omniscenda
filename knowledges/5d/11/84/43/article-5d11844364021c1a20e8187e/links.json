@@ -1,9 +1,94 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "20ff9e3750e0147002aa7e7196efbfa07a5c9fc35bd7cc83c581e738c7c2d0f3": [
+      [
+        485,
+        491,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "45e5eea5004066d555c34b951a3010fd3170646b08aa7c6cd0de7034518e8ac7": [
+      [
+        170,
+        177,
+        "article-c432c6591a24f5add2fa663d"
+      ],
+      [
+        318,
+        324,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "1239a12dd93ddada6be61ed037e9af95133207ad9c9b522d88203b7b6cb95129": [
+      [
+        950,
+        960,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "45e5eea5004066d555c34b951a3010fd3170646b08aa7c6cd0de7034518e8ac7": [
+      [
+        140,
+        147,
+        "article-c432c6591a24f5add2fa663d"
+      ],
+      [
+        430,
+        437,
+        "article-292941d9f6883d00a23e7184"
+      ],
+      [
+        1154,
+        1165,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ],
+    "dc34663915f94bbffc353ceea395fa9e2a2280d09f3b0bbd11c6d9e3d00cae63": [
+      [
+        319,
+        328,
+        "article-07444726d5a3054ed9b8dc50"
+      ],
+      [
+        403,
+        414,
+        "article-ab8ebc7fd053152ff46f334e"
+      ],
+      [
+        770,
+        778,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ],
+    "76f5219a329827abcfc3a903ea636c6be515872f0ec3ad665d7647cc938cbc9a": [
+      [
+        68,
+        77,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "18c1790cbce546e9f26330ef65a875c5e01edb7c61b68f9b38d160e7e61d7359": [
+      [
+        1149,
+        1157,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "81dcfaf88e5f88db3752abb6e080983a1c44f760de58497945524e5464c81530": [
+      [
+        518,
+        525,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Polarisation de la lumière",
+    "proper": false,
     "forms": [
+      "Polarisation de la lumière",
       "polarisation lumineuse",
       "polarisation optique"
     ]
