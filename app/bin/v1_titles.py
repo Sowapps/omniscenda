@@ -78,13 +78,13 @@ def already(title):
     return f"This knowledge is already published as « {title} ». It can be completed."
 
 
-def existing_title(reason):
+def existing_title(reason, *, raw=False):
     # Parse only the complete receipt produced by already().
     prefix, suffix = already("").split("« ", 1)
     start = prefix + "« "
     if reason.startswith(start) and reason.endswith(suffix):
         name = reason[len(start):-len(suffix)]
-        if name and "…" not in name and already(name) == reason:
+        if name and (raw or "…" not in name) and already(name) == reason:
             return name
     return None
 

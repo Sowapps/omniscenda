@@ -87,6 +87,8 @@ def explain(row, details, now):
     existing = existing_title(reason) if status == "refused" else None
     if existing:
         cause, action = "already-published", "read-existing-knowledge"
+    elif status == "refused" and existing_title(reason, raw=True):
+        cause, action = "already-published", "check-catalogue"
     elif status == "stopped":
         cause, action = "operator-stop", "do-not-restart"
     elif status == "delivered":

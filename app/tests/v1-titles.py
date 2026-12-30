@@ -239,13 +239,15 @@ class Titles(unittest.TestCase):
         title = "Énergie : géothermie"
         self.call("K02", FOUNDER, title=title)
         answers = [dict(available=True, blockers=[]), dict(available=False, blockers=["outage"])]
-        end = "import sys; sys.exit(" + repr(f"NOT ACQUIRED {title}: " + v1_titles.already("Géothermie")) + ")"
+        end = "import sys; sys.exit(" + repr(f"NOT ACQUIRED {title}: " + v1_titles.already("Et après…")) + ")"
         popen = sp.Popen
         with patch.object(knowledge_service.sp, "Popen", lambda command, **options: popen([sys.executable, "-c", end], **options)):
             self.service(probe=lambda: answers.pop(0)).step_write()
         item = self.call("K01", FOUNDER)["items"][0]
         self.assertEqual(item["status"], "refused")
-        self.assertEqual(v1_titles.existing_title(item["reason"]), "Géothermie")
+        self.assertEqual(item["reason"], v1_titles.already("Et après…"))
+        from acquisition_report import explain
+        self.assertEqual(explain(item, {}, 0)["next"], "check-catalogue")
 
     def test_active_requests_keep_creation_order_across_statuses(self):
         rows = [(1, dict(status="running")), (2, dict(status="choice")), (3, dict(status="queued"))]

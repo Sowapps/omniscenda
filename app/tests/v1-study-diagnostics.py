@@ -83,7 +83,8 @@ class Diagnostic(unittest.TestCase):
                          ("already-published", "Géothermie", "read-existing-knowledge"))
         masked = explain(dict(row, reason=readable(already("TCP/IP/OSI"))), {}, 0)
         self.assertIsNone(masked["existing"])
-        self.assertNotEqual(masked["next"], "read-existing-knowledge")
+        self.assertEqual(masked["next"], "check-catalogue")
+        self.assertEqual(already("Et après…"), readable(already("Et après…")))
         self.assertIsNone(explain(dict(row, reason=row["reason"] + " more"), {}, 0)["existing"])
         self.assertIsNone(explain(dict(row, status="delivered"), {}, 0)["existing"])
 

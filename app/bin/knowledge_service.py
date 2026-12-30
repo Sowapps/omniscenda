@@ -492,7 +492,7 @@ class Service:
         interrupted = bool(check) or message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
                                            "OS refused to start", "preparation refused", "OS stopped:",
                                            "publication receipt unresolved", "study mandate renewal required"))
-        waiting = (not self.model["available"] and titles.existing_title(message) is None
+        waiting = (not self.model["available"] and titles.existing_title(message, raw=True) is None
                    and (check or not interrupted or message.startswith("the first draft was interrupted")))
         if waiting:
             self.close(row["id"], status="queued", reason=titles.readable(reason), begun=True)
