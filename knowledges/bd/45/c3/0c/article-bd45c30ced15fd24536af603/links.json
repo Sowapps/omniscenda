@@ -1,9 +1,61 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "5b774b83da59add3b80a73c526f7f78ad1df122c968eca75ee6a9768babd9c8c": [
+      [
+        41,
+        57,
+        "article-340daeba50d2fdc375abafec"
+      ],
+      [
+        92,
+        99,
+        "article-1b0b3f439882e4d459206acd"
+      ],
+      [
+        137,
+        143,
+        "article-b5ae1a2fc46a5e0566bd90b9"
+      ],
+      [
+        165,
+        171,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        376,
+        381,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "e3c74457a697497403c58298a4f8e6aaeeb281c3f3d603bb28f27f0af4e786c5": [
+      [
+        667,
+        674,
+        "article-3a3240a3aacc1a28af361b86"
+      ]
+    ],
+    "ddc6e8ecdbc7fb74221dc7062e4e2d4d0035d2d478f387f72c6ec09fe4f85a8f": [
+      [
+        445,
+        452,
+        "article-c432c6591a24f5add2fa663d"
+      ]
+    ]
+  },
+  "refused": {
+    "e3c74457a697497403c58298a4f8e6aaeeb281c3f3d603bb28f27f0af4e786c5": [
+      [
+        762,
+        769,
+        "article-3a3240a3aacc1a28af361b86"
+      ]
+    ]
+  },
   "names": {
     "title": "Ceinture de Kuiper",
+    "proper": true,
     "forms": [
+      "Ceinture de Kuiper",
       "ceinture de Kuiper-Edgeworth",
       "ceinture d’Edgeworth-Kuiper"
     ]
