@@ -10,7 +10,7 @@ La Dentellière représente une femme occupée à faire de la dentelle. Johannes
 
 ## De Rotterdam au Louvre
 
-La ville de Rotterdam refuse en 1869 le legs de la collection de D. Vis Blokhuyzen, dont fait partie le tableau. La peinture passe en vente à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md) en avril 1870, puis le Louvre l’acquiert auprès d’Eugène Féral en juin de la même année. 〔1〕
+La ville de Rotterdam refuse en 1869 le legs de la collection de D. Vis Blokhuyzen, dont fait partie le tableau. La peinture passe en vente à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md) en avril 1870, puis [le Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) l’acquiert auprès d’Eugène Féral en juin de la même année. 〔1〕
 
 ## Le métier de la dentellière
 

@@ -18,7 +18,7 @@ Les microbes responsables proviennent le plus souvent de matières fécales. Ils
 
 ## Comment la déshydratation s'installe
 
-Le danger principal vient de la perte de liquide. Les selles liquides et les vomissements emportent de l'eau et des électrolytes, des sels minéraux indispensables à l'organisme : sodium, chlorure, potassium et bicarbonate. La sueur, les urines et la respiration ajoutent leurs propres pertes. La déshydratation apparaît lorsque l'ensemble n'est pas compensé. Ce bilan explique la complication, mais pas la façon dont chaque microbe agit sur la paroi digestive. Cette action diffère selon l'agent en cause et n'est pas détaillée ici. 〔3〕
+Le danger principal vient de la perte de liquide. Les selles liquides et les vomissements emportent de l'eau et des électrolytes, des sels minéraux indispensables à l'[organisme](../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md) : sodium, chlorure, potassium et bicarbonate. La sueur, les urines et la respiration ajoutent leurs propres pertes. La déshydratation apparaît lorsque l'ensemble n'est pas compensé. Ce bilan explique la complication, mais pas la façon dont chaque microbe agit sur la paroi digestive. Cette action diffère selon l'agent en cause et n'est pas détaillée ici. 〔3〕
 
 ## Symptômes et évolution habituelle
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-La Vierge aux rochers du Louvre est une peinture à l’huile de Léonard de Vinci, datée d’environ 1483 à 1494. Peinte sur bois à l’origine, elle a été transposée sur toile. Haute de 199 cm et large de 122 cm, elle est considérée par la plupart des historiens de l’art comme la première des deux versions d’une même composition, liée à une commande passée à Milan en 1483. La seconde, elle aussi rattachée à Léonard, est conservée à la National Gallery de Londres. 〔1, 2, 3, 4〕
+La Vierge aux rochers du [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) est une peinture à l’huile de [Léonard de Vinci](../../../../../d1/4b/7b/16/article-d14b7b16393c307f55f1cacc/README.md), datée d’environ 1483 à 1494. Peinte sur bois à l’origine, elle a été transposée sur toile. Haute de 199 cm et large de 122 cm, elle est considérée par la plupart des historiens de l’art comme la première des deux versions d’une même composition, liée à une commande passée à Milan en 1483. La seconde, elle aussi rattachée à Léonard, est conservée à la National Gallery de Londres. 〔1, 2, 3, 4〕
 
 ## Les figures dans la grotte
 

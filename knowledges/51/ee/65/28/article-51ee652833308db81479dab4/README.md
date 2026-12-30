@@ -6,7 +6,7 @@ En physique, la masse volumique est la masse d’une substance par unité de vol
 
 ## Du volume entier au point
 
-Pour un échantillon homogène, la masse volumique ρ est le rapport entre sa masse m et son volume V : ρ = m/V. Si la matière n’est pas répartie uniformément, ce quotient donne la masse volumique moyenne de l’échantillon. La masse volumique en un point est la limite du rapport entre la masse contenue dans un petit volume autour de ce point et ce volume, lorsque celui-ci tend vers zéro. 〔1〕
+Pour un échantillon homogène, la masse volumique ρ est le rapport entre sa masse m et son volume V : ρ = m/V. Si la matière n’est pas répartie uniformément, ce quotient donne la masse volumique moyenne de l’échantillon. La masse volumique en un point est la [limite](../../../../../00/4a/2b/e2/article-004a2be2d9b5c6a5bc528e4f/README.md) du rapport entre la masse contenue dans un petit volume autour de ce point et ce volume, lorsque celui-ci tend vers zéro. 〔1〕
 
 ## Mesure et comparaison
 

@@ -6,7 +6,7 @@ La Liberté guidant le peuple est une huile sur toile qu’Eugène Delacroix pei
 
 ## Une scène de barricade
 
-Le Louvre répertorie aussi le tableau sous le titre Une Barricade, qui désigne le cadre de la scène où la Liberté mène le peuple. La toile mesure 2,60 m de haut sur 3,25 m de large, et Delacroix l’a signée et datée en rouge à droite, à mi-hauteur. 〔1〕
+Le [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) répertorie aussi le tableau sous le titre Une Barricade, qui désigne le cadre de la scène où la Liberté mène le peuple. La toile mesure 2,60 m de haut sur 3,25 m de large, et Delacroix l’a signée et datée en rouge à droite, à mi-hauteur. 〔1〕
 
 ## Du Salon au Louvre
 

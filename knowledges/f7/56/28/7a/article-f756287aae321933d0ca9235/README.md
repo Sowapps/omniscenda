@@ -6,7 +6,7 @@ En statistique, un plan expérimental organise à l’avance les essais d’une 
 
 ## Conditions et mesures
 
-Un facteur est une variable étudiée, et ses niveaux sont les valeurs ou les modalités retenues pour les essais. Une condition expérimentale correspond à une combinaison de ces niveaux. L’unité expérimentale est l’entité à laquelle on attribue cette condition ; la réponse est ce que l’on mesure pour comparer les conditions. Ainsi, dans une étude publiée en 2026 dans Materials sur la découpe d’un acier au laser, les facteurs étudiés étaient la puissance du laser, la vitesse de découpe et la position du foyer. La dureté de l’acier après découpe était la réponse étudiée dans le plan factoriel. 〔1, 4, 3〕
+Un facteur est une variable étudiée, et ses niveaux sont les valeurs ou les modalités retenues pour les essais. Une condition expérimentale correspond à une combinaison de ces niveaux. L’unité expérimentale est l’entité à laquelle on attribue cette condition ; la réponse est ce que l’on mesure pour comparer les conditions. Ainsi, dans une étude publiée en 2026 dans Materials sur la découpe d’un [acier](../../../../../69/dc/44/85/article-69dc4485fa131555c373ea8f/README.md) au laser, les facteurs étudiés étaient la puissance du laser, la [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) de découpe et la position du foyer. La dureté de l’acier après découpe était la réponse étudiée dans le plan factoriel. 〔1, 4, 3〕
 
 ## Ordre et répétition des essais
 

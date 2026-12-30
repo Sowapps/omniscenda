@@ -18,7 +18,7 @@ Les armées de masse se constituent par l’engagement volontaire ou la conscrip
 
 ## Renversement militaire et armistices
 
-En avril 1917, les États-Unis entrent en guerre aux côtés des Alliés après la reprise de la guerre sous-marine allemande sans restriction dans l’Atlantique. La révolution porte les bolcheviks au pouvoir en Russie, qui conclut une paix séparée en mars 1918. Au printemps, les offensives allemandes à l’ouest progressent d’abord, mais épuisent l’armée. À partir d’août, les offensives alliées font céder le front allemand. La Bulgarie, l’Empire ottoman et l’Autriche-Hongrie concluent des armistices avant l’Allemagne. Le 11 novembre 1918, l’armistice avec l’Allemagne met fin aux combats en Europe occidentale sans constituer encore un traité de paix. 〔3, 1, 4〕
+En avril 1917, les États-Unis entrent en guerre aux côtés des Alliés après la reprise de la guerre sous-marine allemande sans restriction dans l’[Atlantique](../../../../../fc/66/cf/e6/article-fc66cfe66b4adb1034cf54de/README.md). La révolution porte les bolcheviks au pouvoir en Russie, qui conclut une paix séparée en mars 1918. Au printemps, les offensives allemandes à l’ouest progressent d’abord, mais épuisent l’armée. À partir d’août, les offensives alliées font céder le front allemand. La Bulgarie, l’Empire ottoman et l’Autriche-Hongrie concluent des armistices avant l’Allemagne. Le 11 novembre 1918, l’armistice avec l’Allemagne met fin aux combats en Europe occidentale sans constituer encore un traité de paix. 〔3, 1, 4〕
 
 ## Traités et nouvel ordre international
 

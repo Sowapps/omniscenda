@@ -30,7 +30,7 @@ En juillet 2006, des producteurs et des négociants ont signé un moratoire, un 
 
 ## Isoflavones et santé
 
-Le soja contient des isoflavones, des composés dont les effets sur l'organisme font l'objet de recherches. Le NCCIH, l'organisme public des États-Unis chargé des approches de santé complémentaires, répertorie plusieurs synthèses d'essais cliniques publiées de 2021 à 2024. Elles portent notamment sur les symptômes de la ménopause, la perte osseuse et les graisses du sang après la ménopause, ainsi que sur la [pression artérielle](../../../../../c6/c9/0d/65/article-c6c90d65fabecc02d62bd252/README.md). L'existence de ces synthèses montre quels effets ont été étudiés, mais elle ne permet pas de dire s'ils sont avérés, ni quelle quantité d'isoflavones serait sans risque. L'allergie au soja est une question distincte, que ces synthèses n'ont pas pour objet. 〔9〕
+Le soja contient des isoflavones, des composés dont les effets sur l'[organisme](../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md) font l'objet de recherches. Le NCCIH, l'organisme public des États-Unis chargé des approches de santé complémentaires, répertorie plusieurs synthèses d'essais cliniques publiées de 2021 à 2024. Elles portent notamment sur les symptômes de la ménopause, la perte osseuse et les graisses du sang après la ménopause, ainsi que sur la [pression artérielle](../../../../../c6/c9/0d/65/article-c6c90d65fabecc02d62bd252/README.md). L'existence de ces synthèses montre quels effets ont été étudiés, mais elle ne permet pas de dire s'ils sont avérés, ni quelle quantité d'isoflavones serait sans risque. L'allergie au soja est une question distincte, que ces synthèses n'ont pas pour objet. 〔9〕
 
 ## Sources
 

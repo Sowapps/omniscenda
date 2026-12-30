@@ -26,7 +26,7 @@ L'Asie est la première région productrice. Dans sa page non datée, le Centre 
 
 ## Valeur nutritive
 
-La patate douce apporte d'abord de l'amidon. Le Centre international de la pomme de terre la présente aussi comme une source intéressante de vitamines B, C et E, avec des teneurs modérées en fer et en zinc. La couleur de la chair a son importance. Les variétés à chair orange sont une source importante de bêta-carotène, une substance que l'organisme transforme en vitamine A. D'après le centre, 125 grammes de racines fraîches de la plupart de ces variétés en contiennent assez pour couvrir les besoins quotidiens d'un enfant d'âge préscolaire. Ce repère ne vaut pas pour toutes les patates douces et vient d'un organisme qui travaille à promouvoir cette culture. Il décrit le contenu des racines fraîches, et non l'effet mesuré d'un régime sur la santé. 〔1, 2〕
+La patate douce apporte d'abord de l'amidon. Le Centre international de la pomme de terre la présente aussi comme une source intéressante de vitamines B, C et E, avec des teneurs modérées en fer et en zinc. La couleur de la chair a son importance. Les variétés à chair orange sont une source importante de bêta-carotène, une substance que l'[organisme](../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md) transforme en vitamine A. D'après le centre, 125 grammes de racines fraîches de la plupart de ces variétés en contiennent assez pour couvrir les besoins quotidiens d'un enfant d'âge préscolaire. Ce repère ne vaut pas pour toutes les patates douces et vient d'un organisme qui travaille à promouvoir cette culture. Il décrit le contenu des racines fraîches, et non l'effet mesuré d'un régime sur la santé. 〔1, 2〕
 
 ## Aliment, fourrage et amidon
 

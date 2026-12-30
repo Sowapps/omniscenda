@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Bases de la biologie](../../../../../navigation/biologie/bases-de-la-biologie.md)
 
-Un tissu est un ensemble organisé de cellules qui contribuent à une ou plusieurs fonctions de l’organisme. Il correspond à une échelle d’organisation intermédiaire entre la cellule et l’organe : plusieurs tissus peuvent coopérer au sein d’un même organe, comme dans une feuille ou dans le cœur. Les grandes catégories de tissus ne sont pas les mêmes chez les animaux et chez les végétaux. 〔1, 2〕
+Un tissu est un ensemble organisé de [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) qui contribuent à une ou plusieurs fonctions de l’[organisme](../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md). Il correspond à une échelle d’organisation intermédiaire entre la cellule et l’organe : plusieurs tissus peuvent coopérer au sein d’un même organe, comme dans une feuille ou dans le cœur. Les grandes catégories de tissus ne sont pas les mêmes chez les animaux et chez les végétaux. 〔1, 2〕
 
 ## Cellules et matrice
 
@@ -14,11 +14,11 @@ En anatomie humaine, on distingue quatre grandes familles. Les épithéliums rec
 
 ## Tissus végétaux
 
-Chez les plantes vasculaires, les méristèmes sont des régions où des cellules peu ou pas spécialisées continuent à se diviser. Aux extrémités des tiges et des racines, ils permettent l’allongement ; les méristèmes latéraux contribuent à l’épaississement. Les cellules produites par les méristèmes peuvent se différencier, c’est-à-dire se spécialiser, et former des tissus dits permanents, dont les cellules ne se divisent plus activement. Ces tissus se répartissent en systèmes de revêtement, vasculaire et fondamental. Le revêtement protège la plante ; les tissus fondamentaux peuvent assurer la photosynthèse, le soutien ou le stockage. Le système vasculaire comprend le xylème, qui transporte l’eau et les sels minéraux depuis les racines, et le phloème, qui distribue les composés organiques produits par la photosynthèse. 〔2〕
+Chez les plantes vasculaires, les méristèmes sont des régions où des cellules peu ou pas spécialisées continuent à se diviser. Aux extrémités des tiges et des racines, ils permettent l’allongement ; les méristèmes latéraux contribuent à l’épaississement. Les cellules produites par les méristèmes peuvent se différencier, c’est-à-dire se spécialiser, et former des tissus dits permanents, dont les cellules ne se divisent plus activement. Ces tissus se répartissent en systèmes de revêtement, vasculaire et fondamental. Le revêtement protège la plante ; les tissus fondamentaux peuvent assurer la [photosynthèse](../../../../../48/7d/87/33/article-487d8733af44692245f15270/README.md), le soutien ou le stockage. Le système vasculaire comprend le xylème, qui transporte l’eau et les sels minéraux depuis les racines, et le phloème, qui distribue les composés organiques produits par la photosynthèse. 〔2〕
 
 ## Observation et développement
 
-L’histologie étudie les tissus au microscope. Elle décrit notamment la forme et l’agencement des cellules et peut mettre en évidence des modifications de l’architecture tissulaire dues à une lésion ou à une maladie. L’étude des tissus renseigne aussi sur la formation des organes. Dans une étude publiée en 2016 dans BMC Cell Biology, la protéine appelée sortiline a été repérée chez l’embryon de souris surtout vers la face libre des cellules de nombreux épithéliums en développement, notamment dans le poumon et le rein. Les auteurs ont proposé qu’elle puisse intervenir dans la formation des ramifications de ces organes, sans que sa localisation suffise à démontrer ce rôle. 〔1, 5〕
+L’histologie étudie les tissus au microscope. Elle décrit notamment la forme et l’agencement des cellules et peut mettre en évidence des modifications de l’architecture tissulaire dues à une lésion ou à une maladie. L’étude des tissus renseigne aussi sur la formation des organes. Dans une étude publiée en 2016 dans BMC Cell Biology, la [protéine](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md) appelée sortiline a été repérée chez l’embryon de souris surtout vers la face libre des cellules de nombreux épithéliums en développement, notamment dans le poumon et le rein. Les auteurs ont proposé qu’elle puisse intervenir dans la formation des ramifications de ces organes, sans que sa localisation suffise à démontrer ce rôle. 〔1, 5〕
 
 ## Renouvellement et réparation
 

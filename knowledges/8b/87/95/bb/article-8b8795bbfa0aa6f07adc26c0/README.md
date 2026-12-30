@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Mécanismes du vivant](../../../../../navigation/biologie/mecanismes-du-vivant.md)
 
-La protéomique est une discipline de la [biologie](../../../../../05/c4/5d/5f/article-05c45d5f7aed146846c59d1d/README.md) moléculaire qui étudie le [protéome](../../../../../3d/e9/ec/22/article-3de9ec2265d01fd8bc2ead4e/README.md), c’est-à-dire l’ensemble des [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md) exprimées par une [cellule](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md), un tissu ou un organisme dans des conditions données. Elle cherche notamment à identifier ces protéines et à mesurer leur abondance. Le protéome n’est pas un inventaire fixe : sa composition peut changer selon le type de cellule ou son état. 〔1, 2, 3〕
+La protéomique est une discipline de la [biologie](../../../../../05/c4/5d/5f/article-05c45d5f7aed146846c59d1d/README.md) moléculaire qui étudie le [protéome](../../../../../3d/e9/ec/22/article-3de9ec2265d01fd8bc2ead4e/README.md), c’est-à-dire l’ensemble des [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md) exprimées par une [cellule](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md), un [tissu](../../../../../f8/66/d5/be/article-f866d5be004f240ce9f94176/README.md) ou un [organisme](../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md) dans des conditions données. Elle cherche notamment à identifier ces protéines et à mesurer leur abondance. Le protéome n’est pas un inventaire fixe : sa composition peut changer selon le type de cellule ou son état. 〔1, 2, 3〕
 
 ## De la cellule à l’organisme
 

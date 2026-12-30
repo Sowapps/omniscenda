@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Bases de la biologie](../../../../../navigation/biologie/bases-de-la-biologie.md)
 
-En biologie cellulaire, les marqueurs moléculaires des types cellulaires sont des molécules, notamment des protéines ou des ARN, dont la présence ou l’abondance aide à reconnaître un type de cellule parmi d’autres. Ils servent, par exemple, à identifier différentes populations dans un même tissu. Un marqueur est un indice d’identité : une même molécule peut être détectée dans plusieurs populations, mais être plus abondante dans l’une que dans les autres. 〔1, 2, 3〕
+En biologie cellulaire, les marqueurs moléculaires des types cellulaires sont des molécules, notamment des [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md) ou des [ARN](../../../../../79/6b/e6/04/article-796be60418ed22a7d6db8fa0/README.md), dont la présence ou l’abondance aide à reconnaître un type de [cellule](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) parmi d’autres. Ils servent, par exemple, à identifier différentes populations dans un même [tissu](../../../../../f8/66/d5/be/article-f866d5be004f240ce9f94176/README.md). Un marqueur est un indice d’identité : une même molécule peut être détectée dans plusieurs populations, mais être plus abondante dans l’une que dans les autres. 〔1, 2, 3〕
 
 ## Marqueurs protéiques
 
@@ -10,11 +10,11 @@ Une protéine est retenue comme marqueur si sa détection aide à distinguer les
 
 ## Marqueurs d’ARN
 
-Le séquençage de l’ARN à l’échelle de la cellule mesure les niveaux d’ARN messagers cellule par cellule. Dans ce cadre, rechercher un « gène marqueur » revient à examiner la quantité d’ARN transcrit à partir de ce gène, et non à rechercher simplement le gène dans l’ADN. Une démarche consiste à regrouper les cellules dont les profils d’expression se ressemblent, à relever les ARN plus abondants dans chaque groupe que dans les autres, puis à comparer ces indices à des marqueurs connus pour attribuer un nom au groupe. 〔1, 5〕
+Le séquençage de l’ARN à l’échelle de la cellule mesure les niveaux d’ARN messagers cellule par cellule. Dans ce cadre, rechercher un « gène marqueur » revient à examiner la quantité d’ARN transcrit à partir de ce [gène](../../../../../c7/c4/64/6e/article-c7c4646ec597ee4642225135/README.md), et non à rechercher simplement le gène dans l’[ADN](../../../../../54/9c/66/a0/article-549c66a012cfbe374e15e956/README.md). Une démarche consiste à regrouper les cellules dont les profils d’expression se ressemblent, à relever les ARN plus abondants dans chaque groupe que dans les autres, puis à comparer ces indices à des marqueurs connus pour attribuer un nom au groupe. 〔1, 5〕
 
 ## Présence, abondance et combinaisons
 
-La proportion de cellules d’un groupe dans lesquelles un ARN est détecté n’est pas la même mesure que son niveau d’expression. Dans une étude publiée en 2022 dans Communications Biology sur des plaques carotidiennes calcifiées, les chercheurs ont utilisé ces deux mesures pour choisir leurs marqueurs et ont présenté plusieurs marqueurs par groupe. L’intérêt d’une combinaison est de reconnaître un profil d’ensemble quand aucun indice pris isolément ne suffit. En transcriptomique, une signature d’expression est un profil caractéristique fondé sur l’expression de plusieurs gènes considérés ensemble. 〔3, 1〕
+La proportion de cellules d’un groupe dans lesquelles un ARN est détecté n’est pas la même mesure que son niveau d’expression. Dans une étude publiée en 2022 dans Communications Biology sur des plaques carotidiennes calcifiées, les chercheurs ont utilisé ces deux mesures pour choisir leurs marqueurs et ont présenté plusieurs marqueurs par groupe. L’intérêt d’une combinaison est de reconnaître un profil d’ensemble quand aucun indice pris isolément ne suffit. En [transcriptomique](../../../../../10/ed/0a/45/article-10ed0a4544e5ac9cb08ce223/README.md), une signature d’expression est un profil caractéristique fondé sur l’expression de plusieurs gènes considérés ensemble. 〔3, 1〕
 
 ## Interprétation selon le contexte
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Médecine](../../../../../navigation/medecine/README.md) · [Indicateurs](../../../../../navigation/medecine/indicateurs.md)
 
-La glycémie est la concentration de glucose, un sucre, dans le sang. Cet indicateur biologique varie au cours de la journée, notamment après les repas, et l’[insuline](../../../../../cb/d6/a5/72/article-cbd6a5726d779912151b60bf/README.md), une hormone produite par le [pancréas](../../../../../ca/46/61/24/article-ca466124d54a58d888928e7e/README.md), contribue à le réguler. Une glycémie trop élevée s’appelle une hyperglycémie ; elle est un effet courant du diabète non maîtrisé. La mesure de la glycémie sert notamment à diagnostiquer le diabète et à étudier la façon dont l’organisme utilise le glucose. 〔1, 2〕
+La glycémie est la concentration de glucose, un sucre, dans le sang. Cet indicateur biologique varie au cours de la journée, notamment après les repas, et l’[insuline](../../../../../cb/d6/a5/72/article-cbd6a5726d779912151b60bf/README.md), une hormone produite par le [pancréas](../../../../../ca/46/61/24/article-ca466124d54a58d888928e7e/README.md), contribue à le réguler. Une glycémie trop élevée s’appelle une hyperglycémie ; elle est un effet courant du diabète non maîtrisé. La mesure de la glycémie sert notamment à diagnostiquer le diabète et à étudier la façon dont l’[organisme](../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md) utilise le glucose. 〔1, 2〕
 
 ## Le rôle du glucose et de l’insuline
 

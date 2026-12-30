@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Sculpture](../../../../../navigation/arts/sculpture.md)
 
-La Victoire de Samothrace est un monument grec hellénistique qui représente Niké, la Victoire ailée, posée sur une proue de navire. Le Louvre situe sa création entre 200 et 175 avant notre ère. Offerte aux dieux dans un sanctuaire de l’île de Samothrace, au nord de la mer Égée, l’œuvre commémorait probablement un succès naval. Ni son sculpteur, ni son commanditaire, ni la bataille en cause ne sont établis avec certitude. 〔1, 2, 3〕
+La Victoire de Samothrace est un monument grec hellénistique qui représente Niké, la Victoire ailée, posée sur une proue de navire. Le [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) situe sa création entre 200 et 175 avant notre ère. Offerte aux dieux dans un sanctuaire de l’île de Samothrace, au nord de la mer Égée, l’œuvre commémorait probablement un succès naval. Ni son sculpteur, ni son commanditaire, ni la bataille en cause ne sont établis avec certitude. 〔1, 2, 3〕
 
 ## Une figure et sa proue
 

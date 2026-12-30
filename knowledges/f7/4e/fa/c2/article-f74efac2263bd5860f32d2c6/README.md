@@ -10,7 +10,7 @@ Dans une atmosphère en équilibre vertical, la pression à un niveau donné tra
 
 ## Du baromètre à l’altimètre
 
-Un baromètre à liquide indique la pression par la hauteur de la colonne que l’air ambiant maintient en équilibre. Les mesures peuvent aussi être réalisées avec des capteurs numériques. Pour comparer des mesures de plusieurs instruments, il faut tenir compte de leurs écarts : en 2022, une étude publiée dans Sensors a montré que l’étalonnage en enceinte réduisait les différences entre les capteurs de pression des sondes qu’elle testait pour des drones. La relation entre pression et altitude permet aussi d’utiliser un baromètre comme altimètre. La mesure doit alors être rapportée à une pression de référence : une variation de pression ne traduit pas nécessairement un déplacement vertical. 〔2, 3, 5〕
+Un [baromètre](../../../../../90/60/67/3f/article-9060673fb28f8f0db5e9431d/README.md) à liquide indique la pression par la hauteur de la colonne que l’air ambiant maintient en équilibre. Les mesures peuvent aussi être réalisées avec des capteurs numériques. Pour comparer des mesures de plusieurs instruments, il faut tenir compte de leurs écarts : en 2022, une étude publiée dans Sensors a montré que l’étalonnage en enceinte réduisait les différences entre les capteurs de pression des sondes qu’elle testait pour des drones. La relation entre pression et altitude permet aussi d’utiliser un baromètre comme altimètre. La mesure doit alors être rapportée à une pression de référence : une variation de pression ne traduit pas nécessairement un déplacement vertical. 〔2, 3, 5〕
 
 ## Différences de pression et vents
 

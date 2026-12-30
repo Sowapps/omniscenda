@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-La Joconde est un portrait de Lisa Gherardini, épouse de Francesco del Giocondo, peint par Léonard de Vinci à l’huile sur un panneau de peuplier. Commencée vers 1503, l’œuvre est restée en travail jusqu’à la mort du peintre en 1519. Son sourire réputé énigmatique et le fondu de ses contours, appelé sfumato, comptent parmi les traits qui ont fait sa réputation. Son vol au Louvre en 1911, puis son retour en 1914, ont fortement accru sa célébrité auprès du grand public. 〔1, 2, 3〕
+La Joconde est un portrait de Lisa Gherardini, épouse de Francesco del Giocondo, peint par [Léonard de Vinci](../../../../../d1/4b/7b/16/article-d14b7b16393c307f55f1cacc/README.md) à l’huile sur un panneau de peuplier. Commencée vers 1503, l’œuvre est restée en travail jusqu’à la mort du peintre en 1519. Son sourire réputé énigmatique et le fondu de ses contours, appelé sfumato, comptent parmi les traits qui ont fait sa réputation. Son vol au [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) en 1911, puis son retour en 1914, ont fortement accru sa célébrité auprès du grand public. 〔1, 2, 3〕
 
 ## Un portrait ouvert sur le paysage
 

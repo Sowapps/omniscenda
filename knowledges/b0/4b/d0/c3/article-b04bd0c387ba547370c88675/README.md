@@ -6,7 +6,7 @@ L’alphabet grec est le système d’écriture alphabétique utilisé pour note
 
 ## Origine et premiers usages
 
-Le grec était écrit avant d’avoir un alphabet. Des tablettes d’argile de Cnossos, en Crète, attestent au XIVe siècle avant notre ère une forme ancienne de la langue, le grec mycénien, notée dans une autre écriture, le linéaire B. Dans l’adaptation du modèle phénicien, des signes qui notaient des consonnes ont été réemployés pour noter des voyelles : c’est ainsi que le signe phénicien aleph a donné la lettre grecque alpha (Α). Le sens de l’écriture n’était pas encore celui du grec moderne : Omniglot décrit, à partir d’inscriptions de Crète datées d’environ 800 avant notre ère, un usage principalement de droite à gauche. 〔4, 2, 5〕
+Le grec était écrit avant d’avoir un alphabet. Des tablettes d’[argile](../../../../../8d/9a/37/88/article-8d9a378860deb341fee9229b/README.md) de Cnossos, en Crète, attestent au XIVe siècle avant notre ère une forme ancienne de la langue, le grec mycénien, notée dans une autre écriture, le linéaire B. Dans l’adaptation du modèle phénicien, des signes qui notaient des consonnes ont été réemployés pour noter des voyelles : c’est ainsi que le signe phénicien aleph a donné la lettre grecque alpha (Α). Le sens de l’écriture n’était pas encore celui du grec moderne : Omniglot décrit, à partir d’inscriptions de Crète datées d’environ 800 avant notre ère, un usage principalement de droite à gauche. 〔4, 2, 5〕
 
 ## Des variantes locales à la forme commune
 
@@ -18,7 +18,7 @@ Les minuscules proviennent de l’écriture manuscrite byzantine, elle-même iss
 
 ## Filiations et autres usages
 
-La forme orientale n’est pas à l’origine de tous les emprunts à l’alphabet grec. Selon le Consortium Unicode, les Étrusques ont adopté une variante grecque occidentale ; leur alphabet a ensuite servi de modèle à l’alphabet latin. L’écriture copte, conçue pour noter l’égyptien, a repris des formes grecques en y ajoutant des lettres propres. Les lettres grecques ont aussi servi à d’autres fins que la notation de la langue. Dans l’Antiquité, un système de numération leur attribuait des valeurs numériques et complétait le répertoire par des lettres sorties de l’usage alphabétique courant. En mathématiques, les lettres grecques servent entre autres à représenter des variables ou des opérateurs. 〔5, 2〕
+La forme orientale n’est pas à l’origine de tous les emprunts à l’alphabet grec. Selon le [Consortium Unicode](../../../../../3a/26/92/2d/article-3a26922d23abf5b9bfd3e306/README.md), les Étrusques ont adopté une variante grecque occidentale ; leur alphabet a ensuite servi de modèle à l’[alphabet latin](../../../../../8b/01/7b/2a/article-8b017b2a99a1d88e28991141/README.md). L’écriture copte, conçue pour noter l’égyptien, a repris des formes grecques en y ajoutant des lettres propres. Les lettres grecques ont aussi servi à d’autres fins que la notation de la langue. Dans l’Antiquité, un système de numération leur attribuait des valeurs numériques et complétait le répertoire par des lettres sorties de l’usage alphabétique courant. En mathématiques, les lettres grecques servent entre autres à représenter des variables ou des opérateurs. 〔5, 2〕
 
 ## Sources
 

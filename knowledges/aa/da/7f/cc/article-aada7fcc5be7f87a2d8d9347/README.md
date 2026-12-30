@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-Le Tricheur à l’as de carreau est une huile sur toile signée de Georges de La Tour, datée par le Louvre d’environ 1636 à 1640. Le tableau met en scène un jeune joueur dupé au cours d’une partie de cartes. L’encyclopédie Larousse y lit une mise en garde contre les dangers des femmes, du vin et du jeu. Il en existe une autre version, elle aussi tenue pour autographe, c’est-à-dire de la main du peintre : Le Tricheur à l’as de trèfle, conservé au Kimbell Art Museum, un musée américain. 〔1, 2, 3〕
+Le Tricheur à l’as de carreau est une huile sur toile signée de Georges de La Tour, datée par [le Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) d’environ 1636 à 1640. Le tableau met en scène un jeune joueur dupé au cours d’une partie de cartes. L’encyclopédie Larousse y lit une mise en garde contre les dangers des femmes, du vin et du jeu. Il en existe une autre version, elle aussi tenue pour autographe, c’est-à-dire de la main du peintre : Le Tricheur à l’as de trèfle, conservé au Kimbell Art Museum, un musée américain. 〔1, 2, 3〕
 
 ## La mise en scène de la tromperie
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Patrimoine](../../../../../navigation/architecture/patrimoine.md)
 
-Le musée du Louvre est un musée d’art et d’antiquités installé dans l’ancien palais du Louvre, à Paris. Ses collections réunissent notamment des antiquités égyptiennes, des peintures et des sculptures. Sa base de données publique compte plus de 500 000 notices, un chiffre qui englobe notamment les collections du musée national Eugène-Delacroix et ne correspond pas au nombre d’œuvres exposées au Louvre. 〔1, 2, 3〕
+Le musée du Louvre est un musée d’art et d’antiquités installé dans l’ancien palais du Louvre, à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md). Ses collections réunissent notamment des antiquités égyptiennes, des peintures et des sculptures. Sa base de données publique compte plus de 500 000 notices, un chiffre qui englobe notamment les collections du musée national Eugène-Delacroix et ne correspond pas au nombre d’œuvres exposées au Louvre. 〔1, 2, 3〕
 
 ## De la forteresse au Grand Louvre
 

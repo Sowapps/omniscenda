@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-Cette huile sur toile de Théodore Géricault, datée de 1818, est une étude préparatoire du Radeau de la Méduse. Le Louvre la présente comme la première esquisse pour le tableau qui porte le numéro INV 4884. Elle prépare une toile monumentale, montrée à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md) au Salon de 1819, qui traite d’un drame alors récent : l’abandon en mer, en 1816, d’environ 150 naufragés de la frégate la Méduse. L’esquisse témoigne ainsi du travail par lequel le peintre a transformé un fait d’actualité en grande peinture. 〔1, 2, 3, 4, 5〕
+Cette huile sur toile de Théodore Géricault, datée de 1818, est une étude préparatoire du Radeau de la Méduse. Le [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) la présente comme la première esquisse pour le tableau qui porte le numéro INV 4884. Elle prépare une toile monumentale, montrée à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md) au Salon de 1819, qui traite d’un drame alors récent : l’abandon en mer, en 1816, d’environ 150 naufragés de la frégate la Méduse. L’esquisse témoigne ainsi du travail par lequel le peintre a transformé un fait d’actualité en grande peinture. 〔1, 2, 3, 4, 5〕
 
 ## Le naufrage à petite échelle
 

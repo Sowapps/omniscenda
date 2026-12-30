@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Objets célestes](../../../../../navigation/astronomie/objets-celestes.md)
 
-Une galaxie est un ensemble maintenu par la gravitation. Elle comprend notamment des [étoiles](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md) et de la matière interstellaire, composée de gaz et de poussières en quantités variables. Selon la NASA, les plus petites galaxies ne mesurent que quelques centaines d’années-lumière de diamètre, tandis que les plus grandes peuvent dépasser un million d’années-lumière. Le [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) appartient à la Voie lactée, dont le disque d’étoiles s’étend sur plus de 100 000 années-lumière. 〔1, 2〕
+Une galaxie est un ensemble maintenu par la [gravitation](../../../../../00/2d/e8/65/article-002de865a5a9f5259d8747be/README.md). Elle comprend notamment des [étoiles](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md) et de la matière interstellaire, composée de gaz et de poussières en quantités variables. Selon la NASA, les plus petites galaxies ne mesurent que quelques centaines d’années-lumière de diamètre, tandis que les plus grandes peuvent dépasser un million d’années-lumière. Le [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) appartient à la [Voie lactée](../../../../../9b/fc/a1/d6/article-9bfca1d6613742464270b5fc/README.md), dont le disque d’étoiles s’étend sur plus de 100 000 années-lumière. 〔1, 2〕
 
 ## Étoiles, gaz et poussières
 

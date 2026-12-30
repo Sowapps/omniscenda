@@ -10,7 +10,7 @@ La synthèse d’Omniglot situe les plus anciens textes vers 3300 av. J.-C., à 
 
 ## Des coins pour écrire des mots et des sons
 
-Sur l’argile, le scribe imprime le bout d’un calame de roseau : l’empreinte en forme de coin est le trait caractéristique de cette écriture. Omniglot illustre le passage de la notation des choses à celle des sons par un rébus sumérien : le signe de la flèche, dont le nom se prononce « ti », sert aussi à écrire le mot « vie », de prononciation voisine. D’autres signes aident à lever les ambiguïtés : les déterminatifs indiquent la catégorie à laquelle appartient le mot, tandis que des signes phonétiques donnent des indices sur sa prononciation. 〔1〕
+Sur l’[argile](../../../../../8d/9a/37/88/article-8d9a378860deb341fee9229b/README.md), le scribe imprime le bout d’un calame de roseau : l’empreinte en forme de coin est le trait caractéristique de cette écriture. Omniglot illustre le passage de la notation des choses à celle des sons par un rébus sumérien : le signe de la flèche, dont le nom se prononce « ti », sert aussi à écrire le mot « vie », de prononciation voisine. D’autres signes aident à lever les ambiguïtés : les déterminatifs indiquent la catégorie à laquelle appartient le mot, tandis que des signes phonétiques donnent des indices sur sa prononciation. 〔1〕
 
 ## Des langues et des usages différents
 

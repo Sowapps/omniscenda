@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Bases de la biologie](../../../../../navigation/biologie/bases-de-la-biologie.md)
 
-Les techniques de mesure biologique sont les méthodes employées en biologie expérimentale pour déterminer une caractéristique d’un échantillon, par exemple la taille de cellules, la proportion de cellules présentant un caractère ou la concentration d’une molécule. Elles ne reposent pas sur un principe unique : selon la question, la mesure peut porter sur des cellules observées une à une ou sur les substances présentes dans un échantillon considéré dans son ensemble. Certaines techniques sont mises en œuvre à haut débit pour comparer rapidement de nombreux échantillons. 〔1, 2, 3, 4〕
+Les techniques de mesure biologique sont les méthodes employées en [biologie](../../../../../05/c4/5d/5f/article-05c45d5f7aed146846c59d1d/README.md) expérimentale pour déterminer une caractéristique d’un échantillon, par exemple la taille de [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md), la proportion de cellules présentant un caractère ou la concentration d’une molécule. Elles ne reposent pas sur un principe unique : selon la question, la mesure peut porter sur des cellules observées une à une ou sur les substances présentes dans un échantillon considéré dans son ensemble. Certaines techniques sont mises en œuvre à haut débit pour comparer rapidement de nombreux échantillons. 〔1, 2, 3, 4〕
 
 ## De la question au résultat
 
@@ -14,7 +14,7 @@ En cytométrie en flux, les cellules en suspension défilent une à une devant d
 
 ## Mesures à haut débit
 
-Le haut débit tient à la capacité d’enchaîner rapidement des mesures ; il ne désigne pas un type de signal. Une étude publiée en 2026 dans Biotechnology Reports en donne un exemple : les auteurs ont analysé le liquide de culture de 96 isolats de levures, sur une plaque à 96 puits, à l’aide d’une plateforme automatisée de spectrométrie de masse. Le cycle d’analyse durait environ 15 secondes par échantillon. Les auteurs ont comparé les liquides de culture d’après l’intensité relative des signaux associés à certains dérivés d’acides aminés aromatiques. La méthode ne distinguait pas certains composés de même masse : un même signal pouvait donc correspondre à plusieurs composés. De plus, d’autres composants du liquide modifiaient l’intensité des signaux, si bien que les auteurs n’ont pas pu établir de façon fiable les concentrations absolues des dérivés. 〔4, 1〕
+Le haut débit tient à la capacité d’enchaîner rapidement des mesures ; il ne désigne pas un type de signal. Une étude publiée en 2026 dans Biotechnology Reports en donne un exemple : les auteurs ont analysé le liquide de culture de 96 isolats de levures, sur une plaque à 96 puits, à l’aide d’une plateforme automatisée de spectrométrie de masse. Le cycle d’analyse durait environ 15 [secondes](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md) par échantillon. Les auteurs ont comparé les liquides de culture d’après l’intensité relative des signaux associés à certains dérivés d’acides aminés aromatiques. La méthode ne distinguait pas certains composés de même masse : un même signal pouvait donc correspondre à plusieurs composés. De plus, d’autres composants du liquide modifiaient l’intensité des signaux, si bien que les auteurs n’ont pas pu établir de façon fiable les concentrations absolues des dérivés. 〔4, 1〕
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Ponts](../../../../../navigation/architecture/ponts.md)
 
-Le pont Mackinac est un pont routier suspendu qui franchit le détroit du même nom, dans le nord du Michigan. Il relie Mackinaw City, au sud, à St. Ignace, au nord, et joint ainsi les deux péninsules de l’État. À son ouverture, c’était le plus long pont suspendu du monde si l’on mesure la distance entre les ancrages, c’est-à-dire les points où les câbles sont fixés à leurs extrémités. Ce classement diffère de celui qui compare les seules travées principales, où de nombreux ponts le dépassent aujourd’hui. L’ouvrage est à péage et porte l’autoroute Interstate 75. 〔1, 2, 3, 4〕
+Le pont Mackinac est un pont routier suspendu qui franchit le détroit du même nom, dans le nord du Michigan. Il relie Mackinaw City, au sud, à St. Ignace, au nord, et joint ainsi les deux péninsules de l’État. À son ouverture, c’était le plus long [pont suspendu](../../../../../b2/93/bd/c9/article-b293bdc9ae1ebf1a349e295c/README.md) du monde si l’on mesure la distance entre les ancrages, c’est-à-dire les points où les câbles sont fixés à leurs extrémités. Ce classement diffère de celui qui compare les seules travées principales, où de nombreux ponts le dépassent aujourd’hui. L’ouvrage est à péage et porte l’autoroute Interstate 75. 〔1, 2, 3, 4〕
 
 ## Construction et ouverture
 

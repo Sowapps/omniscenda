@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Société](../../../../../navigation/societe/README.md) · [Institutions](../../../../../navigation/societe/institutions.md)
 
-L’Organisation des Nations unies (ONU) est une organisation intergouvernementale mondiale créée en 1945 par la Charte des Nations unies. Elle réunit 193 États membres et a son siège à New York. Elle a pour buts de maintenir la paix et la sécurité internationales, de développer des relations amicales entre les nations et de favoriser la coopération entre les États, notamment pour promouvoir le respect des droits humains. 〔1, 2, 3〕
+L’Organisation des Nations unies (ONU) est une organisation intergouvernementale mondiale créée en 1945 par la [Charte des Nations unies](../../../../../ca/b5/6f/fa/article-cab56ffa338fe14ac8ab28cb/README.md). Elle réunit 193 États membres et a son siège à New York. Elle a pour buts de maintenir la paix et la sécurité internationales, de développer des relations amicales entre les nations et de favoriser la coopération entre les États, notamment pour promouvoir le respect des droits humains. 〔1, 2, 3〕
 
 ## Fondation et élargissement
 
-Les Alliés préparent la création de l’ONU pendant la Seconde Guerre mondiale. La conférence de San Francisco aboutit à la signature de la Charte le 26 juin 1945. Cette signature ne marque pas encore l’entrée en vigueur du traité : celle-ci intervient le 24 octobre 1945, après sa ratification par les États appelés à siéger de façon permanente au Conseil de sécurité et par la majorité des autres signataires. L’organisation succède à la Société des Nations comme cadre de coopération pour la paix. Dans les années 1960, la décolonisation transforme sa composition avec l’arrivée de nombreux États devenus indépendants. 〔3, 1, 2〕
+Les Alliés préparent la création de l’ONU pendant la [Seconde Guerre mondiale](../../../../../17/a9/ee/10/article-17a9ee1040ad8df985dfb868/README.md). La conférence de San Francisco aboutit à la signature de la Charte le 26 juin 1945. Cette signature ne marque pas encore l’entrée en vigueur du traité : celle-ci intervient le 24 octobre 1945, après sa ratification par les États appelés à siéger de façon permanente au Conseil de sécurité et par la majorité des autres signataires. L’organisation succède à la Société des Nations comme cadre de coopération pour la paix. Dans les années 1960, la décolonisation transforme sa composition avec l’arrivée de nombreux États devenus indépendants. 〔3, 1, 2〕
 
 ## Organes et pouvoirs
 
@@ -18,7 +18,7 @@ Le maintien de la paix ne se résume pas aux opérations sur le terrain. Celles-
 
 ## Coopération et droits humains
 
-La coopération s’étend au-delà des questions de sécurité. Le système des Nations unies comprend, aux côtés de l’ONU elle-même, des institutions spécialisées. Ces organisations sont autonomes : elles sont liées à l’ONU par des accords et leurs activités sont coordonnées par l’intermédiaire du Conseil économique et social. Leurs domaines vont notamment de la santé au développement économique. La Déclaration universelle des droits de l’homme de 1948 est un jalon de l’action de l’ONU en matière de droits humains. Elle est suivie en 1966 de deux pactes internationaux, l’un relatif aux droits civils et politiques, l’autre aux droits économiques, sociaux et culturels. 〔2, 5〕
+La coopération s’étend au-delà des questions de sécurité. Le système des Nations unies comprend, aux côtés de l’ONU elle-même, des institutions spécialisées. Ces organisations sont autonomes : elles sont liées à l’ONU par des accords et leurs activités sont coordonnées par l’intermédiaire du Conseil économique et social. Leurs domaines vont notamment de la santé au développement économique. La [Déclaration universelle des droits de l’homme](../../../../../65/4d/41/34/article-654d4134c8373e29df402f3c/README.md) de 1948 est un jalon de l’action de l’ONU en matière de droits humains. Elle est suivie en 1966 de deux pactes internationaux, l’un relatif aux droits civils et politiques, l’autre aux droits économiques, sociaux et culturels. 〔2, 5〕
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Sculpture](../../../../../navigation/arts/sculpture.md)
 
-La Vénus de Milo est une statue grecque d’époque hellénistique qui représente Aphrodite, le buste nu et les jambes drapées. Le Louvre la date du troisième quart du IIe siècle avant notre ère. Haute d’un peu plus de 2 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md), donc plus grande que nature, la statue a perdu ses deux bras, et sa pose d’origine reste discutée. L’identification à Aphrodite est la plus probable, mais l’attribution au sculpteur Alexandros d’Antioche du Méandre repose sur une inscription disparue dont le lien avec l’œuvre est contesté. 〔1, 2〕
+La Vénus de Milo est une statue grecque d’époque hellénistique qui représente Aphrodite, le buste nu et les jambes drapées. Le [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) la date du troisième quart du IIe siècle avant notre ère. Haute d’un peu plus de 2 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md), donc plus grande que nature, la statue a perdu ses deux bras, et sa pose d’origine reste discutée. L’identification à Aphrodite est la plus probable, mais l’attribution au sculpteur Alexandros d’Antioche du Méandre repose sur une inscription disparue dont le lien avec l’œuvre est contesté. 〔1, 2〕
 
 ## Un marbre en deux parties
 

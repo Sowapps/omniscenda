@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Instruments](../../../../../navigation/techniques/instruments.md)
 
-Un baromètre mesure la pression atmosphérique, couramment exprimée aux États-Unis en millibars ou en pouces de mercure. Le système météorologique ASOS effectue cette mesure au moyen de transducteurs numériques redondants. L’instrument dérive de l’expérience de Torricelli, dans laquelle la pression de l’air soutient une colonne de mercure ; il existe aussi des modèles sans liquide, dits anéroïdes. Ses indications aident à suivre l’évolution du temps : une baisse rapide de la pression signale l’arrivée d’une dépression. Elles dépendent aussi de l’altitude, dont il faut tenir compte pour comparer des lieux différents. 〔1, 2, 3, 4, 5〕
+Un baromètre mesure la [pression atmosphérique](../../../../../f7/4e/fa/c2/article-f74efac2263bd5860f32d2c6/README.md), couramment exprimée aux États-Unis en millibars ou en pouces de mercure. Le système météorologique ASOS effectue cette mesure au moyen de transducteurs numériques redondants. L’instrument dérive de l’expérience de Torricelli, dans laquelle la pression de l’air soutient une colonne de mercure ; il existe aussi des modèles sans liquide, dits anéroïdes. Ses indications aident à suivre l’évolution du temps : une baisse rapide de la pression signale l’arrivée d’une dépression. Elles dépendent aussi de l’altitude, dont il faut tenir compte pour comparer des lieux différents. 〔1, 2, 3, 4, 5〕
 
 ## Mesure de la pression
 

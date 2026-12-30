@@ -6,7 +6,7 @@ La variation technique des mesures biologiques est la part de la variabilité ex
 
 ## Prélèvement et hétérogénéité biologique
 
-Des prélèvements distincts ne sont pas nécessairement des répétitions purement techniques : le matériau recueilli peut réellement différer d’un individu à l’autre ou d’un moment à l’autre. Ce qui relève de l’opération de prélèvement doit donc être distingué de ce qui relève du matériau prélevé. Dans une étude publiée en 2019 dans BMC Genomics, les auteurs ont ainsi distingué des répétitions techniques issues d’un même prélèvement sanguin par animal et des séries de prélèvements réalisés sur plusieurs porcs, dont certains ont été suivis à différents moments. Les deux séries ne répondent pas à la même question : la première permet de comparer des opérations réalisées après le prélèvement, tandis que la seconde peut aussi refléter des différences entre animaux ou entre moments de prélèvement. 〔3〕
+Des prélèvements distincts ne sont pas nécessairement des répétitions purement techniques : le matériau recueilli peut réellement différer d’un individu à l’autre ou d’un moment à l’autre. Ce qui relève de l’opération de prélèvement doit donc être distingué de ce qui relève du matériau prélevé. Dans une étude publiée en 2019 dans BMC Genomics, les auteurs ont ainsi distingué des [répétitions techniques](../../../../../e9/55/e9/cb/article-e955e9cb04f1d02db387458e/README.md) issues d’un même prélèvement sanguin par animal et des séries de prélèvements réalisés sur plusieurs porcs, dont certains ont été suivis à différents moments. Les deux séries ne répondent pas à la même question : la première permet de comparer des opérations réalisées après le prélèvement, tandis que la seconde peut aussi refléter des différences entre animaux ou entre moments de prélèvement. 〔3〕
 
 ## Préparation des échantillons
 
@@ -18,7 +18,7 @@ Dans une étude publiée en 2020 dans Scientific Reports sur le séquençage de 
 
 ## Portée des répétitions
 
-Une répétition technique renseigne sur les opérations effectivement refaites et sur les conditions dans lesquelles elles le sont. Relire une même préparation permet d’examiner la dispersion des lectures, mais ne dit pas ce qui aurait changé si l’on avait prélevé ou préparé à nouveau le matériau. Refaire la préparation à partir d’un même extrait, puis mesurer chaque préparation, renseigne sur l’ensemble de ces opérations : les écarts obtenus ne suffisent pas à attribuer une part distincte à chacune. Pour interpréter une comparaison biologique, le plan expérimental doit donc préciser à quel stade commencent les répétitions et quelles conditions changent entre elles. 〔2, 3, 1〕
+Une répétition technique renseigne sur les opérations effectivement refaites et sur les conditions dans lesquelles elles le sont. Relire une même préparation permet d’examiner la dispersion des lectures, mais ne dit pas ce qui aurait changé si l’on avait prélevé ou préparé à nouveau le matériau. Refaire la préparation à partir d’un même extrait, puis mesurer chaque préparation, renseigne sur l’ensemble de ces opérations : les écarts obtenus ne suffisent pas à attribuer une part distincte à chacune. Pour interpréter une comparaison biologique, le [plan expérimental](../../../../../f7/56/28/7a/article-f756287aae321933d0ca9235/README.md) doit donc préciser à quel stade commencent les répétitions et quelles conditions changent entre elles. 〔2, 3, 1〕
 
 ## Sources
 

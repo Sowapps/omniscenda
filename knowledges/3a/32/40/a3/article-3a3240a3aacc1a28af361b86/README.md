@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-Jupiter est la plus grande planète du Système solaire. Cette géante gazeuse tourne sur elle-même en environ 9,9 heures, la durée de rotation la plus courte de toutes les planètes. 〔1, 2〕
+Jupiter est la plus grande planète du [Système solaire](../../../../../34/0d/ae/ba/article-340daeba50d2fdc375abafec/README.md). Cette géante gazeuse tourne sur elle-même en environ 9,9 heures, la durée de rotation la plus courte de toutes les planètes. 〔1, 2〕
 
 ## Dimensions
 
-Le rayon moyen volumétrique de Jupiter vaut presque onze fois celui de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Il correspond au rayon d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) de même volume, tandis que le rayon équatorial atteint 71 492 km au niveau où la pression atmosphérique est de 1 bar. 〔1, 2〕
+Le rayon moyen volumétrique de Jupiter vaut presque onze fois celui de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Il correspond au rayon d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) de même volume, tandis que le rayon équatorial atteint 71 492 km au niveau où la [pression atmosphérique](../../../../../f7/4e/fa/c2/article-f74efac2263bd5860f32d2c6/README.md) est de 1 bar. 〔1, 2〕
 
 ## Bandes nuageuses
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Ponts](../../../../../navigation/architecture/ponts.md)
 
-Le pont du Golden Gate est un pont suspendu de San Francisco, en Californie. Il est ouvert à la circulation depuis mai 1937. Il franchit le détroit du Golden Gate, entre la péninsule de San Francisco et le comté de Marin, et sa travée centrale est restée la plus longue du monde pour un pont suspendu jusqu’en 1964. Reconnaissable à ses tours Art déco et à sa couleur orange, il est devenu un emblème de la ville et de la Californie. 〔1, 2, 6, 7〕
+Le pont du Golden Gate est un [pont suspendu](../../../../../b2/93/bd/c9/article-b293bdc9ae1ebf1a349e295c/README.md) de San Francisco, en Californie. Il est ouvert à la circulation depuis mai 1937. Il franchit le détroit du Golden Gate, entre la péninsule de San Francisco et le comté de Marin, et sa travée centrale est restée la plus longue du monde pour un pont suspendu jusqu’en 1964. Reconnaissable à ses tours Art déco et à sa couleur orange, il est devenu un emblème de la ville et de la Californie. 〔1, 2, 6, 7〕
 
 ## Construction
 

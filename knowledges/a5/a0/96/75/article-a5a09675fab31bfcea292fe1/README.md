@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Médecine](../../../../../navigation/medecine/README.md) · [Indicateurs](../../../../../navigation/medecine/indicateurs.md)
 
-La fréquence cardiaque est le nombre de battements du cœur par unité de temps. Elle s'exprime généralement en battements par minute. Chaque battement normal naît dans le nœud sinusal, un petit groupe de [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) spécialisées du cœur, dont le rythme de décharge fixe cette fréquence. Selon l'institut américain du cœur, du poumon et du sang (NHLBI), la plupart des adultes ont au repos une fréquence comprise entre 60 et 100 battements par minute. La valeur s'adapte aux besoins de l'organisme et diffère beaucoup d'une personne à l'autre. 〔1, 2, 3〕
+La fréquence cardiaque est le nombre de battements du cœur par unité de temps. Elle s'exprime généralement en battements par minute. Chaque battement normal naît dans le nœud sinusal, un petit groupe de [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) spécialisées du cœur, dont le rythme de décharge fixe cette fréquence. Selon l'institut américain du cœur, du poumon et du sang (NHLBI), la plupart des adultes ont au repos une fréquence comprise entre 60 et 100 battements par minute. La valeur s'adapte aux besoins de l'[organisme](../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md) et diffère beaucoup d'une personne à l'autre. 〔1, 2, 3〕
 
 ## L'origine du battement
 

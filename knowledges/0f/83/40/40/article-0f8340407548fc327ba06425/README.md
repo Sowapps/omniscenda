@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Villes](../../../../../navigation/geographie/villes.md)
 
-Dakar est la capitale du Sénégal. Située sur la presqu’île du Cap-Vert, au bord de l’océan Atlantique, cette ville portuaire est le centre politique et économique du pays. Une étude publiée en 2023 dans BMC Public Health indique que la ville compte un peu plus d’un million d’habitants, sans préciser l’année de référence de ce chiffre. 〔1, 2, 3〕
+Dakar est la capitale du Sénégal. Située sur la presqu’île du Cap-Vert, au bord de l’océan [Atlantique](../../../../../fc/66/cf/e6/article-fc66cfe66b4adb1034cf54de/README.md), cette ville portuaire est le centre politique et économique du pays. Une étude publiée en 2023 dans BMC Public Health indique que la ville compte un peu plus d’un million d’habitants, sans préciser l’année de référence de ce chiffre. 〔1, 2, 3〕
 
 ## Cadre géographique
 

@@ -6,7 +6,7 @@ Partagé entre la Tanzanie, l’Ouganda et le Kenya, le lac Victoria est le plus
 
 ## Bassin et connexions
 
-Le bassin versant du lac, c’est-à-dire le territoire dont les eaux s’écoulent vers lui, s’étend aussi au Rwanda et au Burundi. La Kagera, son plus grand affluent, débouche sur la rive occidentale. Le Nil Victoria, seul cours d’eau par lequel le lac se vide, traverse le lac Kyoga avant de rejoindre le lac Albert. Le lac Victoria alimente ainsi le système du Nil Blanc. La source la plus éloignée du Nil est généralement recherchée parmi les affluents de la Kagera, sans consensus sur le cours d’eau à retenir. 〔1, 4, 2〕
+Le [bassin versant](../../../../../ba/50/a2/bd/article-ba50a2bdbcbf58cd2149b51b/README.md) du lac, c’est-à-dire le territoire dont les eaux s’écoulent vers lui, s’étend aussi au Rwanda et au Burundi. La Kagera, son plus grand affluent, débouche sur la rive occidentale. Le Nil Victoria, seul cours d’eau par lequel le lac se vide, traverse le lac Kyoga avant de rejoindre le lac Albert. Le lac Victoria alimente ainsi le système du Nil Blanc. La source la plus éloignée du Nil est généralement recherchée parmi les affluents de la Kagera, sans consensus sur le cours d’eau à retenir. 〔1, 4, 2〕
 
 ## Histoire du lac et de ses noms
 

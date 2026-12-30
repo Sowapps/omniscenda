@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-Véronèse peint Les Noces de Cana en 1562–1563 pour le réfectoire des bénédictins de San Giorgio Maggiore, à Venise. Cette huile sur toile se trouve aujourd’hui au département des Peintures du Louvre. Le tableau représente le repas de mariage au cours duquel, selon l’Évangile de Jean, Jésus change l’eau en vin. Véronèse transpose ce récit biblique dans un somptueux banquet vénitien de son époque, et le Louvre présente l’œuvre comme la plus grande peinture du musée. 〔1, 2, 3, 4〕
+Véronèse peint Les Noces de Cana en 1562–1563 pour le réfectoire des bénédictins de San Giorgio Maggiore, à Venise. Cette huile sur toile se trouve aujourd’hui au département des Peintures du [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md). Le tableau représente le repas de mariage au cours duquel, selon l’Évangile de Jean, Jésus change l’eau en vin. Véronèse transpose ce récit biblique dans un somptueux banquet vénitien de son époque, et le Louvre présente l’œuvre comme la plus grande peinture du musée. 〔1, 2, 3, 4〕
 
 ## Format du tableau
 

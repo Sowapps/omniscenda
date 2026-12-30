@@ -6,7 +6,7 @@ La rate est un organe lymphoïde de l'abdomen, c'est-à-dire un organe riche en 
 
 ## Une capsule et deux pulpes
 
-La rate est un organe rouge et mou, entouré d'une enveloppe résistante, la capsule. Le sang y arrive par l'artère splénique, qui se divise en nombreuses petites branches. Chacune est entourée d'un manchon de lymphocytes, des globules blancs spécialisés dans la défense de l'organisme. L'intérieur comprend deux tissus imbriqués. La pulpe rouge associe des vaisseaux particuliers, les sinusoïdes, et des travées de tissu conjonctif, le tissu de soutien, appelées cordons spléniques. La pulpe blanche forme de petits amas de tissu lymphoïde dispersés dans la pulpe rouge. Ces deux noms désignent donc des tissus aux rôles différents, et non deux parties séparées de l'organe. 〔1〕
+La rate est un organe rouge et mou, entouré d'une enveloppe résistante, la capsule. Le sang y arrive par l'artère splénique, qui se divise en nombreuses petites branches. Chacune est entourée d'un manchon de lymphocytes, des globules blancs spécialisés dans la défense de l'[organisme](../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md). L'intérieur comprend deux tissus imbriqués. La pulpe rouge associe des vaisseaux particuliers, les sinusoïdes, et des travées de [tissu](../../../../../f8/66/d5/be/article-f866d5be004f240ce9f94176/README.md) conjonctif, le tissu de soutien, appelées cordons spléniques. La pulpe blanche forme de petits amas de tissu lymphoïde dispersés dans la pulpe rouge. Ces deux noms désignent donc des tissus aux rôles différents, et non deux parties séparées de l'organe. 〔1〕
 
 ## Filtrer le sang et défendre l'organisme
 

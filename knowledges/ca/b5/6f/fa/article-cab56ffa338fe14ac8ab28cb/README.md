@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Textes fondateurs](../../../../../navigation/histoire/textes-fondateurs.md)
 
-La Charte des Nations unies est le traité international qui institue l’Organisation des Nations unies (ONU). Signée à San Francisco le 26 juin 1945, elle entre en vigueur le 24 octobre 1945. Elle fixe les buts et les principes de l’Organisation, établit ses organes principaux et répartit leurs compétences. Le Statut de la Cour internationale de justice, annexé à la Charte, en fait partie intégrante. 〔1, 2〕
+La Charte des Nations unies est le traité international qui institue l’[Organisation des Nations unies](../../../../../28/ab/23/85/article-28ab23853f79a692ffdb7907/README.md) (ONU). Signée à San Francisco le 26 juin 1945, elle entre en vigueur le 24 octobre 1945. Elle fixe les buts et les principes de l’Organisation, établit ses organes principaux et répartit leurs compétences. Le Statut de la Cour internationale de justice, annexé à la Charte, en fait partie intégrante. 〔1, 2〕
 
 ## Élaboration et ratification
 

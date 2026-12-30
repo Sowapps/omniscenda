@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Médecine](../../../../../navigation/medecine/README.md) · [Anatomie](../../../../../navigation/medecine/anatomie.md)
 
-La moelle épinière est la partie du système nerveux central logée dans le canal vertébral, le conduit osseux formé par la superposition des vertèbres. Elle relie l'encéphale aux nerfs spinaux, qui la mettent en rapport avec le reste du corps. Chez l'être humain, elle ne descend pas jusqu'au bas de la colonne : elle s'arrête en moyenne à la hauteur des deux premières vertèbres lombaires. Sa largeur moyenne dépasse un peu un centimètre là où elle est la plus grande. Son atteinte, par un traumatisme ou par une maladie, peut supprimer en partie ou en totalité la sensibilité et les mouvements au-dessous de la lésion, et perturber des fonctions automatiques de l'organisme. 〔1, 2〕
+La moelle épinière est la partie du système nerveux central logée dans le canal vertébral, le conduit osseux formé par la superposition des vertèbres. Elle relie l'encéphale aux nerfs spinaux, qui la mettent en rapport avec le reste du corps. Chez l'être humain, elle ne descend pas jusqu'au bas de la colonne : elle s'arrête en moyenne à la hauteur des deux premières vertèbres lombaires. Sa largeur moyenne dépasse un peu un centimètre là où elle est la plus grande. Son atteinte, par un traumatisme ou par une maladie, peut supprimer en partie ou en totalité la sensibilité et les mouvements au-dessous de la lésion, et perturber des fonctions automatiques de l'[organisme](../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md). 〔1, 2〕
 
 ## Situation et repérage dans la colonne
 

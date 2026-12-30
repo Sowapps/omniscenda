@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Médecine](../../../../../navigation/medecine/README.md) · [Anatomie](../../../../../navigation/medecine/anatomie.md)
 
-L'intestin grêle est la partie du tube digestif située entre l'estomac et le gros intestin. Il est formé, dans l'ordre, du duodénum, du jéjunum et de l'iléon. Long de plusieurs [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md), il porte la plus grande part de la surface interne du tube digestif, dont la fonction principale est de digérer les aliments et d'absorber les nutriments. Son passage peut se bloquer : c'est l'occlusion, le plus souvent due à des adhérences, des bandes de tissu semblable à une cicatrice, laissées en général par une opération de l'abdomen. Des cancers peuvent aussi s'y former, mais ils sont relativement rares. 〔1, 2, 3, 4, 5, 6, 7〕
+L'intestin grêle est la partie du tube digestif située entre l'estomac et le gros intestin. Il est formé, dans l'ordre, du duodénum, du jéjunum et de l'iléon. Long de plusieurs [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md), il porte la plus grande part de la surface interne du tube digestif, dont la fonction principale est de digérer les aliments et d'absorber les nutriments. Son passage peut se bloquer : c'est l'occlusion, le plus souvent due à des adhérences, des bandes de [tissu](../../../../../f8/66/d5/be/article-f866d5be004f240ce9f94176/README.md) semblable à une cicatrice, laissées en général par une opération de l'abdomen. Des cancers peuvent aussi s'y former, mais ils sont relativement rares. 〔1, 2, 3, 4, 5, 6, 7〕
 
 ## Une longueur difficile à fixer
 
