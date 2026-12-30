@@ -1,6 +1,6 @@
 # Supervisor succession and recovery
 
-See the [supervisor launcher](../scripts/dev/agents/README.md) for client controls.
+See the [supervisor launcher](../scripts/dev/agents/README.md) for client controls and [instance administration](../docs/guides/administration.md) to verify the successor's actual access.
 
 ## Authority and transfer
 

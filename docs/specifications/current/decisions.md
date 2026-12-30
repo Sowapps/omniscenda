@@ -1,5 +1,11 @@
 # Review, decision and implementation
 
+## Source profiles and impact
+
+The [source profile operations](../../../app/manual/lineage.md) use a source identifier and exact edition within a domain. S01 reads the profile. S02 records an authorized revision of the rules and returns an impact report. S03 traces direct and dependent evidence, subjects and decision history. See [the implementation](../../../app/bin/v1_lineage.py). Changing a profile leaves the editorial decisions in place for reconsideration.
+
+The [wiki](wiki.md#navigation) can link a citation to its publisher. The target covers [recognition and service-wide changes](../target/decisions.md#recognize-and-retire-external-references).
+
 ## Consolidated editorial follow-up
 
 Prompt version 4 carries a first-seen list of earlier required changes for the same commission. Whitespace-only duplicates are removed. A corrected draft, review and validation each cover the full list and all parts of the candidate. A validator sees no earlier verdict. An authorized replacement writer receives the latest recorded technical rejection for that candidate even after an intervening interrupted dispatch. When numerical support fails, OS groups missing numbers by part before returning the candidate to its author. Version 5 asks reviewers to state the specific error, unsupported claim or essential missing explanation for each objection. Authors are asked to check the surrounding reasoning as well as the flagged sentence. Older dispatched prompts keep their original format on replay.

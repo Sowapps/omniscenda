@@ -356,6 +356,12 @@ The [application workers](../../../app/manual/runner.md) run under separate cred
 
 The 22 December development campaign used the manual execution mode of application programmes with a delegated worker. Two subjects passed before the remaining eighteen entered the same workflow. The application recorded assignments, reservations, results and article decisions. The ten existing subjects used the contribution path for corrections. Named agents handled the editorial roles separately. Application origin lookup confirmed the applied decisions. This exercise did not test a direct provider adapter. A public delivery selects only the approved projections and retains prior revisions.
 
+## Incidental findings
+
+An authorized actor can report an incidental finding through [A10](../../../app/manual/programmes.md) or [Report discovery](../../../app/manual/programmes-web.md). Without a job ID, the operation requires an origin and accepts the edition, access basis, supported claims and gaps. It creates a pending result and review. A programme service must instead identify its assigned running attempt. See [report_result](../../../app/bin/v1_programmes.py) and the [decision path](decisions.md).
+
+This describes submission of an existing finding. The wider [capture and reconciliation workflow](../target/acquisition.md#discoveries-during-other-work) remains in the target.
+
 ## Cross-channel operations
 
 The [optional supervisor tools](../../../tools/dev/corpus.md) inspect individual receipts and up to five pages of twenty items per authorized work list through the ordinary console. One page is the default. Multi-page reads recheck grants and retain the first observation per identifier in each list. They do not form an atomic snapshot. Resume changes through the standard operations under the acting identity and current revision. The local usage log separates supervisor observations from application reports and keeps unavailable measurements unknown. The [provider guide](../../../app/manual/provider.md) explains the limits of context and compaction observations.

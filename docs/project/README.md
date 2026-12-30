@@ -7,7 +7,7 @@ Omniscenda brings durable knowledge from different disciplines into one referenc
 - Cover diverse subjects and levels of detail. Prefer enduring utility to popularity. Separate accepting an observation from spending resources to research it.
 - Identify each assertion, its time, scope, language, origin, contrary evidence, uncertainty and reuse rights. Distinguish an unknown answer from a missing field or a disputed claim.
 - Compose human-readable pages and machine-readable projections from the same authorized records. Preserve independent identifiers for related articles. Link to external resources without making their continued availability a condition of reading.
-- Make reading accessible. Preserve field-level language choices and attribution. A public page does not grant blanket permission to redistribute its evidence.
+- Never sell access to knowledge. A restriction for privacy, rights or an authorized private instance must not become a paid access tier. Preserve accessibility, field-level language choices and attribution. Free reading grants no blanket permission to redistribute evidence. The choice of licence and the terms of commercial reuse remain [open questions](requirements.md#product-and-design).
 - Preserve the ability to reconsider a conclusion. A human decision cannot be invalidated by an automated reviewer. Keep prior judgments and reasons auditable.
 
 ## Development status

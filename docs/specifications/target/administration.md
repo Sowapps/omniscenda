@@ -1,0 +1,44 @@
+# Remote administration of an OS instance
+
+The [operator decision](../../decisions/README.md#remote-administration) applies to the FORGE and production separately. The designated project supervisor (ADP) needs versioned tools that use authenticated OS APIs. The supervisor must be able to operate the named instance from the FORGE, check the result after reconnecting and report any missing authority. Accepting this capability grants no access.
+
+## Identify the supervisor remotely
+
+**Operator outcome.** On a new session or handover, determine whether the expected supervisor account exists on each instance, whether the current credential works and which actions are available. Answer those three questions separately. Make this a read-only operation.
+
+Start with [existing account operations](../../../app/manual/accounts.md) and [supervision](../../../app/manual/campaign.md#supervision). The current identity and grants are available through `GET /v1/me` and `GET /v1/grants`. The directory at `GET /v1/actors` is reserved to the founder. Current supervisor grants cover programmes and title acquisitions. A browser inspection session is read-only. Hosting access and an OS identity have separate authority.
+
+| Situation | Required result |
+|---|---|
+| An authenticated response matches the expected instance and supervisor | Report identity, account status, effective permissions by domain, limits and expiry. Identify missing permissions for the requested operation. |
+| The account is active but a grant was revoked | Report the missing action. Keep the account and do not retry the action under another identity. |
+| The key is missing or rejected | Report authentication unavailable or refused. Verify account existence independently when authorized. A 401 alone cannot establish absence. |
+| An authorized account check finds a suspended, expired or unkeyed account | Identify the condition and the permitted recovery path. Preserve the existing account and its history. |
+| An authorized check confirms absence | Report the missing account on this instance. Never register one as a side effect of inspection. |
+| The instance is unreachable, gives an incomplete answer, or identifies a different instance or actor | Report the mismatch or unknown state. Prevent a write to the wrong destination. |
+
+**Proposed design, still open.** Keep a non-secret reference to the expected instance and supervisor in protected handover records. Use a separately authenticated lookup limited to that identity if its ordinary key is unavailable. Decide how to establish, rotate and recover that authority, including after a restore. Keep keys, fingerprints and session material out of reports and Git. Do not expose a public account lookup, give the supervisor the founder credential or weaken protected human decisions.
+
+## Operate the instance
+
+**Operator outcomes.** Inspect the shared agenda, workers, capacity and incidents. Control authorized work across creators within the granted scope. Use the [programme requirements](acquisition.md#production-operation) for scheduling and editorial boundaries. Obtain diagnostics and recent errors for this project on demand. Distinguish application state from hosting telemetry. Make missing evidence explicit.
+
+For knowledge exchange, show the configured source, actual edition, received revision, last successful transfer, pending changes and conflicts. Request an immediate synchronization, disable automatic exchange and re-enable it independently of the acquisition queue. Report work already in flight. A restart must preserve the chosen automatic mode. A scheduled check while disabled must not import changes. Define how a deliberate one-time synchronization behaves while paused before implementation. Follow the [exchange rules](exchange.md) for admission, withdrawals and competing revisions.
+
+## Diagnose failures and prepare recovery
+
+**Required outcome.** From the supervisor tools, inspect the installed versions and component health, request recent project errors and see whether the scheduler, writer, exchange and decoder are working. Include time of observation, last success, unavailable signals and the affected instance. A successful public page alone cannot establish worker health. An empty error list with no telemetry must be distinguishable from a healthy observation period.
+
+**Proposed controls.** Use bounded time ranges, redaction and least-privilege queries for a single project. Correlate an interrupted action with its receipt and later outcome. Before a destructive recovery, identify the latest verified backup, its coverage and missing state. Preview an isolated restore and check withdrawals, unsent work, outstanding quota, grants and session invalidation. Identify who can authorize the switch and undo it. Preserve a safe copy if verification fails. Remote backup creation, restoration and emergency account management need explicit authority decisions.
+
+## Select and restore versions independently
+
+**Operator outcomes.** Show the deployed code revision and the active knowledge edition separately. For either, select a tag, commit or branch, inspect what would change, request deployment and return to a previous version. Verify what actually became active. A code rollback must preserve the selected knowledge edition and a knowledge rollback must leave the code unchanged.
+
+**Acceptance conditions.** Resolve a moving reference to an exact revision before approval. A changed reference must never silently change the approved revision. Check compatibility, current restrictions and outstanding local work before switching. Never reintroduce withdrawn material through rollback. Preserve the last working pair on failure and report a safe recovery path. Keep a deliberate knowledge rollback from being immediately undone by the automatic exchange.
+
+Code delivery remains a hosting operation subject to operator approval. Production never replaces its own running code. A tool must distinguish a request, an approval, a completed deployment and a verified running revision. If the host accepts only tags, report the limitation for other references. The authenticated handoff to the host and the choice of rollback mechanism remain open.
+
+## Evidence before claiming autonomy
+
+Demonstrate each operation as the designated supervisor on the intended instance, within its mandate. Record the actor, instance, scope, requested and observed revisions, outcome and time without secrets. For an interrupted request, retrieve the original outcome before retrying. Repeating the same intent must not duplicate work. Verify denied access, revoked grants, an unreachable instance, a conflicting transfer and recovery after interruption. Never count an administrator acting in the supervisor's place as proof of autonomy.
