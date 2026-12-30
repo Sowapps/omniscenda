@@ -1,9 +1,44 @@
 {
-  "texts": {},
+  "texts": {
+    "9a73a5413a37886ff3ecc2652a7a8b21a208e93c206d66c3cdbde387ff9c90e9": [
+      [
+        58,
+        66,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "5b70016cfccef1ed6649631602cbfee48167f515c1847aaecb0ca531b2ff35c8": [
+      [
+        244,
+        254,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        372,
+        375,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        436,
+        442,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "c8b65e6cff3814fade665b4ed174ab3ba5e30d02a1bee480ba9016eed8e8bc3d": [
+      [
+        46,
+        49,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Noyau cellulaire",
+    "proper": false,
     "forms": [
+      "Noyau cellulaire",
+      "noyaux cellulaires",
       "noyau",
       "nucleus"
     ]
