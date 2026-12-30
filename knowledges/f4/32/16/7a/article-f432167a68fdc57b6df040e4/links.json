@@ -1,0 +1,54 @@
+{
+  "texts": {
+    "796b704e284c01e5f62ae5bcc39ddc173b3800651396b6e490c3d4ad35f50fc7": [
+      [
+        210,
+        218,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        520,
+        536,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ],
+    "796e11be4dacd8525ffb5a477e128f0a27214e24a9402b5969b9341199d165f7": [
+      [
+        156,
+        162,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        541,
+        544,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "c00d1e545e67188fe59d66f58934c95ec4f88e742a5497a7607bb57d0afec83c": [
+      [
+        116,
+        132,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        198,
+        210,
+        "article-8b8795bbfa0aa6f07adc26c0"
+      ],
+      [
+        238,
+        248,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Mesures biologiques à haut débit",
+    "proper": false,
+    "forms": [
+      "Mesures biologiques à haut débit",
+      "mesure biologique à haut débit"
+    ]
+  }
+}
