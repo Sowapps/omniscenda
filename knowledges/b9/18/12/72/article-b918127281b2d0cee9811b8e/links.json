@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "0e5d404d9c3a028eb0806daa1889847656c16c3fa9bad506d10d0a7ec4026ae6": [
+      [
+        545,
+        554,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ]
+  },
   "names": {
     "title": "La loi fédérale sur les droits civiques aux États-Unis (1964)",
     "proper": true,
