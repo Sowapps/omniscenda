@@ -1,0 +1,185 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-e279d90ac6b9d8349c6e08d6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le musée du Louvre est un musée d’art et d’antiquités installé dans l’ancien palais du Louvre, à Paris. Ses collections réunissent notamment des antiquités égyptiennes, des peintures et des sculptures. Sa base de données publique compte plus de 500 000 notices, un chiffre qui englobe notamment les collections du musée national Eugène-Delacroix et ne correspond pas au nombre d’œuvres exposées au Louvre.",
+  "leadRefs": [
+    "source-d3de59584b6b5f48519726c4",
+    "source-1ac04b2dbd65b5bc87a2e66f",
+    "source-000ce21a768fd58d31672229"
+  ],
+  "policy": {
+    "attribution": "Musée du Louvre",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De la forteresse au Grand Louvre",
+      "refs": [
+        "source-478fd6cbee94caf43ae69c22",
+        "source-d3de59584b6b5f48519726c4",
+        "source-3f93ca963c7db8a56c7673d7",
+        "source-1ac04b2dbd65b5bc87a2e66f",
+        "source-c6a66d090a9a5dd382908426",
+        "source-000ce21a768fd58d31672229"
+      ],
+      "text": "Le site du Louvre remonte à une forteresse médiévale. Le musée ouvre le 10 août 1793. Dans les années 1980, le projet du Grand Louvre modernise le musée. La pyramide conçue par l’architecte Ieoh Ming Pei, inaugurée le 29 mars 1989, donne accès à un accueil souterrain qui dessert les ailes du musée. Pour repérer une œuvre exposée, les visiteurs peuvent consulter le plan interactif des salles."
+    },
+    {
+      "heading": "Organisation des collections",
+      "refs": [
+        "source-000ce21a768fd58d31672229"
+      ],
+      "text": "Le musée répartit ses collections entre neuf départements. Les antiquités relèvent de trois d’entre eux : les antiquités orientales, les antiquités égyptiennes et les antiquités grecques, étrusques et romaines. Deux autres départements sont consacrés aux arts de l’Islam et aux arts de Byzance et des chrétientés en Orient. Les autres couvrent les peintures, les arts graphiques, les sculptures et les objets d’art, ces deux dernières catégories allant du Moyen Âge aux Temps modernes."
+    },
+    {
+      "heading": "Des salles au catalogue",
+      "refs": [
+        "source-000ce21a768fd58d31672229",
+        "source-d4a065f6675f7bdc5f85f834"
+      ],
+      "text": "Le catalogue en ligne documente aussi bien les pièces exposées que celles qui sont en réserve ou confiées à d’autres institutions. À l’inverse, il répertorie des œuvres que d’autres établissements ont confiées au Louvre en dépôt. Les notices, rédigées par le personnel scientifique, renseignent sur la localisation des pièces. Les collections continuent de s’enrichir : le musée signale avoir acquis en 2024 Polichinelle, une toile de Tiepolo qu’il annonce restaurée et présentée dans l’aile Denon."
+    },
+    {
+      "heading": "Des reproductions à l’hôpital",
+      "refs": [
+        "source-b14cef8965bf997b7c9cba4c"
+      ],
+      "text": "Des reproductions d’œuvres du Louvre ont été présentées à des patients hospitalisés. Une étude publiée en 2019 décrit ce partenariat entre le Louvre et l’Assistance publique–Hôpitaux de Paris à l’hôpital René-Muret. Des copies ont été installées dans les espaces communs, le jardin et les chambres. Les patients pouvaient choisir parmi une sélection les reproductions à placer dans leur chambre et participer à des discussions en petit groupe animées par un membre du personnel du musée. Quelques visites au Louvre étaient aussi prévues pour voir les originaux des œuvres reproduites à l’hôpital."
+    }
+  ],
+  "slug": "article-e279d90ac6b9d8349c6e08d6",
+  "sources": [
+    {
+      "edition": "web-2023c9c5d1fa69e8 · 2026-12-30 · 8876693909314200d2b64f84d63e9c33bf3b71811b80dbdc3e41c16eb704ea7e",
+      "id": "source-d3de59584b6b5f48519726c4",
+      "locator": "https://en.wikipedia.org/wiki/Louvre",
+      "policy": {
+        "attribution": "Louvre - Wikipedia · web-2023c9c5d1fa69e8 · 2026-12-30 · 8876693909314200d2b64f84d63e9c33bf3b71811b80dbdc3e41c16eb704ea7e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Louvre - Wikipedia · web-2023c9c5d1fa69e8 · 2026-12-30 · 8876693909314200d2b64f84d63e9c33bf3b71811b80dbdc3e41c16eb704ea7e",
+      "url": ""
+    },
+    {
+      "edition": "web-19a2dac209d2e8fa · 2026-12-30 · 0c9c0ce70257676517a52b5bacbad651c57e33cae37f2438447f3e746d792980",
+      "id": "source-1ac04b2dbd65b5bc87a2e66f",
+      "locator": "https://pcfarchitects.com/projects/grand-louvre-modernization/",
+      "policy": {
+        "attribution": "Grand Louvre Modernization - PCF Architects · web-19a2dac209d2e8fa · 2026-12-30 · 0c9c0ce70257676517a52b5bacbad651c57e33cae37f2438447f3e746d792980",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Grand Louvre Modernization - PCF Architects · web-19a2dac209d2e8fa · 2026-12-30 · 0c9c0ce70257676517a52b5bacbad651c57e33cae37f2438447f3e746d792980",
+      "url": ""
+    },
+    {
+      "edition": "web-85b8d5c6d9b74a3b · 2026-12-30 · eb00771179f4c4c9213bf547daf2d1b128e9603d9989dd3a393162b98c8256e2",
+      "id": "source-000ce21a768fd58d31672229",
+      "locator": "https://collections.louvre.fr/page/aPropos",
+      "policy": {
+        "attribution": "A propos du site des collections - Louvre site des collections · web-85b8d5c6d9b74a3b · 2026-12-30 · eb00771179f4c4c9213bf547daf2d1b128e9603d9989dd3a393162b98c8256e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A propos du site des collections - Louvre site des collections · web-85b8d5c6d9b74a3b · 2026-12-30 · eb00771179f4c4c9213bf547daf2d1b128e9603d9989dd3a393162b98c8256e2",
+      "url": ""
+    },
+    {
+      "edition": "web-2646fa961e146c55 · 2026-12-30 · 740b796ec62d617a93871e8826006b12b6dfc0cf475e1680c5c49f1c8ccca2c2",
+      "id": "source-478fd6cbee94caf43ae69c22",
+      "locator": "https://www.louvre.fr/decouvrir/le-palais",
+      "policy": {
+        "attribution": "Le palais - De l’ancienne forteresse médiévale au plus grand musée du monde · web-2646fa961e146c55 · 2026-12-30 · 740b796ec62d617a93871e8826006b12b6dfc0cf475e1680c5c49f1c8ccca2c2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le palais - De l’ancienne forteresse médiévale au plus grand musée du monde · web-2646fa961e146c55 · 2026-12-30 · 740b796ec62d617a93871e8826006b12b6dfc0cf475e1680c5c49f1c8ccca2c2",
+      "url": ""
+    },
+    {
+      "edition": "web-2ebe194e6b495335 · 2026-12-30 · c8ca0e8437239b4d655f223e09279a392012a03e403f9c2b4fcdd61576fe57a7",
+      "id": "source-3f93ca963c7db8a56c7673d7",
+      "locator": "https://www.louvre.fr/decouvrir/le-palais/une-pyramide-pour-symbole",
+      "policy": {
+        "attribution": "Une pyramide pour symbole - Cour Napoléon & Pyramide · web-2ebe194e6b495335 · 2026-12-30 · c8ca0e8437239b4d655f223e09279a392012a03e403f9c2b4fcdd61576fe57a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Une pyramide pour symbole - Cour Napoléon & Pyramide · web-2ebe194e6b495335 · 2026-12-30 · c8ca0e8437239b4d655f223e09279a392012a03e403f9c2b4fcdd61576fe57a7",
+      "url": ""
+    },
+    {
+      "edition": "web-18c72c88757263fe · 2026-12-30 · 4a46ca417199f9c54cd2e02bba0c5e635d19bdd6c9d411ecef9e131af6a29601",
+      "id": "source-c6a66d090a9a5dd382908426",
+      "locator": "https://www.louvre.fr/visiter/plan-acces-transports",
+      "policy": {
+        "attribution": "Plan, accès & transports - Tous les chemins mènent au Louvre · web-18c72c88757263fe · 2026-12-30 · 4a46ca417199f9c54cd2e02bba0c5e635d19bdd6c9d411ecef9e131af6a29601",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Plan, accès & transports - Tous les chemins mènent au Louvre · web-18c72c88757263fe · 2026-12-30 · 4a46ca417199f9c54cd2e02bba0c5e635d19bdd6c9d411ecef9e131af6a29601",
+      "url": ""
+    },
+    {
+      "edition": "web-25ff948e5e306a45 · 2026-12-30 · b07cf58d530f743fc1556ddc8bf8e919bdd8e3a519e45bdccdd204018e0f9e31",
+      "id": "source-d4a065f6675f7bdc5f85f834",
+      "locator": "https://www.louvre.fr/",
+      "policy": {
+        "attribution": "Site officiel du musée du Louvre · web-25ff948e5e306a45 · 2026-12-30 · b07cf58d530f743fc1556ddc8bf8e919bdd8e3a519e45bdccdd204018e0f9e31",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Site officiel du musée du Louvre · web-25ff948e5e306a45 · 2026-12-30 · b07cf58d530f743fc1556ddc8bf8e919bdd8e3a519e45bdccdd204018e0f9e31",
+      "url": ""
+    },
+    {
+      "edition": "PMC6352230 · 2026-12-30 · 2b1eb9fce50663ce90e4e2cac65b88fa81ce4ac71cb7178a6fd6e8ffe926a2e2",
+      "id": "source-b14cef8965bf997b7c9cba4c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6352230.1/PMC6352230.1.xml",
+      "policy": {
+        "attribution": "Museum Moving to Inpatients: Le Louvre à l’Hôpital · PMC6352230 · 2026-12-30 · 2b1eb9fce50663ce90e4e2cac65b88fa81ce4ac71cb7178a6fd6e8ffe926a2e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Museum Moving to Inpatients: Le Louvre à l’Hôpital · PMC6352230 · 2026-12-30 · 2b1eb9fce50663ce90e4e2cac65b88fa81ce4ac71cb7178a6fd6e8ffe926a2e2",
+      "url": ""
+    }
+  ],
+  "title": "Musée du Louvre",
+  "type": "Article"
+}
