@@ -1,0 +1,42 @@
+{
+  "clinical": false,
+  "meaning": "En géographie, l’océan Atlantique est l’océan qui sépare les Amériques de l’Europe et de l’Afrique.",
+  "navigation": {
+    "trails": {
+      "source-68a625422d0ed6372dd0f41b": {
+        "via": "europepmc",
+        "passage": "PMC10397207 abstract 1",
+        "pmc": "PMC10397207",
+        "doi": "10.1038/s41467-023-40323-9",
+        "journal": "Nature Communications",
+        "year": "2023"
+      },
+      "source-9b487753aac880b72972efbd": {
+        "via": "europepmc",
+        "passage": "PMC12176657 abstract 1",
+        "pmc": "PMC12176657",
+        "doi": "10.1038/s41586-025-08903-5",
+        "journal": "Nature",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "ocean-atlantique",
+  "filename": "article-fc66cfe66b4adb1034cf54de.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "530a888fbec40e2d0c878cd697f0131c3b74962b591d29c0b1a29444756b25a6",
+    "layout.json": "adaa2c7a1840c9b5418446e93dd0c223b82d8ee1b7daec23fef8c891f2ce0a6b",
+    "links.json": "a2d19d2cd0027a599b5c1dd8ed6ac124c8f180c8cdc0e483ca67a9eaa858f2c1",
+    "record.json": "3e6dbb287ebac9cd0340643bc3c88dc17c98083e93bc5b80a51786b5b5af3173"
+  }
+}
