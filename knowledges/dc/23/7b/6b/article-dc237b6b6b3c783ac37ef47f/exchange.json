@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie, un pavage du plan est un recouvrement intégral du plan par des pièces dont les intérieurs sont disjoints.",
+  "navigation": {
+    "trails": {
+      "source-9157c33a8c907e75c4391d3f": {
+        "passage": "paragraph 3"
+      },
+      "source-84f31501cddef71d7a81b7e0": {
+        "via": "europepmc",
+        "passage": "PMC11696205 abstract 1",
+        "pmc": "PMC11696205",
+        "doi": "10.1038/s41467-024-55405-5",
+        "journal": "Nature Communications",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "pavage-du-plan",
+  "filename": "article-dc237b6b6b3c783ac37ef47f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6334e2b4cceb7e5e082ef71ef6e28fd89f714dd410d59481a8cc4f0adfb4b560",
+    "layout.json": "7bcc159296aa751ce48249df398bc5b68ee0907671c55cfe6db70366463d5c4d",
+    "links.json": "5ed3d87ad8db4b4d900342d26eba9df1dd88126c360dbf1c9cef9fa812936354",
+    "record.json": "3024c51b1299a937044cc55bc13e6b63eb31e5bd0312d282926ba6e47f1b032b"
+  }
+}

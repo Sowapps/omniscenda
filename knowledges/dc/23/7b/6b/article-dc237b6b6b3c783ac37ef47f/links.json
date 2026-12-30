@@ -1,0 +1,44 @@
+{
+  "texts": {
+    "26f97bebea2784da87b4a1944d78a010a7ed5477b2e8160c8c66dd81425df861": [
+      [
+        851,
+        860,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "refused": {
+    "de3c2ff4f7f4351ce3925fa51f469cea72822f6446b67b5d1146e2089128d923": [
+      [
+        781,
+        789,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "b8a234ee5e3e48efe7d5d8bb9507e60a43dc9a8e1986ee005681a3b36694df5a": [
+      [
+        302,
+        310,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ],
+    "a64e1cd6b74a1955dd6969fc919ca0f14b398675c520e7d32c8ced0ab16b8814": [
+      [
+        374,
+        380,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Pavage du plan",
+    "proper": false,
+    "forms": [
+      "Pavage du plan",
+      "pavages du plan",
+      "pavage plan",
+      "tessellation du plan"
+    ]
+  }
+}
