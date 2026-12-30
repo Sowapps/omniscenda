@@ -10,6 +10,8 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 ### Independent version selection
 
+Historical selection uses confirmed branch records and preserves withdrawals. It excludes additions from the bundled catalogue. Startup checks the named edition, its bytes and readability in place while pinned. Changing builds cannot silently compose a different inventory under the same pin.
+
 The two disposable installations serve authorized H08 requests through their selected PHP handlers. A fresh host challenge on a revision-stamped build returns the handler revision and the edition resolved by that request. A worker left on the previous build causes a failed switch and restoration. The host listener is confined to the rehearsal. Production provisioning is still required.
 
 The common exchange lock rejects offline changes to a historical edition, including a repeated local acceptance. Rebuilding preserves that edition. The configured service receives again once the operator explicitly restores automatic reception with H04. A durable request marker in the knowledge root prevents concurrent changes and cleanup across a cut, even between the reader pointer and its metadata. Only host recovery for that request may reconcile an interrupted switch.

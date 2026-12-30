@@ -468,6 +468,11 @@ echo json_encode($proof);
         self.assertEqual(before, self.client.inventory())
         ex.build()
         self.assertEqual(before, self.client.inventory())
+        newer = fixture.instance("other-build", fixture.base | {5: test["entry"](5)},
+                                 folder=ex.folder, origin="production")
+        self.assertFalse(newer.build())
+        self.assertEqual(self.host.operate(), initial)
+        self.assertEqual(before, self.client.inventory())
         from knowledge_exchange import Refused
         for action in (ex.receive, ex.send, lambda: ex.accept(dossier)):
             with self.assertRaisesRegex(Refused, "explicit resumption"):

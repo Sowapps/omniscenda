@@ -1067,8 +1067,17 @@ class Exchange:
         with self.held(allow_pinned=True):
             self.prepare()
             state = self.status()
-            return (self.switch(state["commit"], historical=True) if state.get("historical")
-                    else self.switch(self.tip(LOCAL)))
+            if state.get("historical"):
+                # Startup validates the selected bytes. It must not compose a
+                # different edition with the new build's catalogue or writer.
+                selected = self.current()
+                need(selected != self.release and selected.name == state.get("edition"),
+                     "the pinned edition is missing")
+                need(sha(tree.DELIVERY["inventory_from_digests"](digests_of(selected)))[:24] == selected.name,
+                     "the pinned edition changed on disk")
+                self.read_by_the_site(selected)
+                return False
+            return self.switch(self.tip(LOCAL))
 
     def switch(self, commit, dropped=frozenset(), *, required=None, historical=False):
         """Build the edition that joins the release, the one in use and the branch, then show it in one operation."""
@@ -1096,11 +1105,9 @@ class Exchange:
         hidden -= good.keys()
         # The edition in use comes first: it is what was accepted here. The losing text of a conflict no longer counts.
         chosen = {} if former is release or historical else {key: d for key, d in (former.dossiers() | former.withdrawn).items() if key not in dropped | hidden}
-        for source, rows in (("release", release.dossiers()), ("branch", good)):
+        for source, rows in (("release", {} if historical else release.dossiers()), ("branch", good)):
             for key, dossier in rows.items():
                 kept = chosen.get(key)
-                if historical and source == "release" and key in good:
-                    continue
                 if key in hidden:
                     continue
                 if kept is None:

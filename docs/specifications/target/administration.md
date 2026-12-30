@@ -47,6 +47,8 @@ The [isolated adapter](../current/exchange.md#independent-version-selection) exe
 
 ## Evidence before claiming autonomy
 
+Verify the [pinned startup checks](../current/exchange.md#independent-version-selection) with every production image change. A different bundled catalogue must leave the selected edition and inventory unchanged until explicit resumption.
+
 For production, retain the [interrupted deployment controls](../current/exchange.md#independent-version-selection) during a cut between the reader pointer and its metadata.
 
 Repeat the [offline pinning and executing API checks](../current/exchange.md#independent-version-selection) during host integration. Preserve the selected edition across restarts and reject stale workers despite an up-to-date web root.
