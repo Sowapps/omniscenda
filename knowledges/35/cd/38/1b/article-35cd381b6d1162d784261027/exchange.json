@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En climatologie, la mousson est un régime de circulation atmosphérique marqué par une inversion saisonnière des vents dominants.",
+  "navigation": {
+    "trails": {
+      "source-96a168289c6129a72d6c7810": {
+        "via": "europepmc",
+        "passage": "PMC7113305 body 7",
+        "pmc": "PMC7113305",
+        "doi": "10.1038/s41598-020-62467-0",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-11b57fcb4ffccd0eef426e6b": {
+        "via": "europepmc",
+        "passage": "PMC4827032 body 1",
+        "pmc": "PMC4827032",
+        "doi": "10.1038/srep24331",
+        "journal": "Scientific Reports",
+        "year": "2016"
+      },
+      "source-93b6595956be158d0a53333f": {
+        "via": "europepmc",
+        "passage": "PMC5571209 body 1",
+        "pmc": "PMC5571209",
+        "doi": "10.1038/s41598-017-09816-8",
+        "journal": "Scientific Reports",
+        "year": "2017"
+      },
+      "source-4fd25a35c5e3cfa073a3e57e": {
+        "via": "europepmc",
+        "passage": "PMC5555444 abstract 1",
+        "pmc": "PMC5555444",
+        "doi": "10.1016/j.agsy.2017.05.009",
+        "journal": "Agricultural Systems",
+        "year": "2017"
+      },
+      "source-1948d1ded4fbb5e57de5ef38": {
+        "via": "europepmc",
+        "passage": "PMC7560717 abstract 1",
+        "pmc": "PMC7560717",
+        "doi": "10.1038/s41467-020-18992-7",
+        "journal": "Nature Communications",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "mousson",
+  "filename": "article-35cd381b6d1162d784261027.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e0ee434781db697988842004d0fa3e2c6c40228c520e348d9215d64547d91068",
+    "layout.json": "5d8e895b9f73f38117ee2cb71d7db77ec5a30d1baf99f5e31449d84e18e1a6fb",
+    "links.json": "38ea675e122e30ab4fdf2c51a70abd0d4d0564601472b9e796fd1b1b0064e746",
+    "record.json": "c68450f588adeef9bbb97e51ce7da04759520fe4b95392a8f457b9cc4e23b330"
+  }
+}

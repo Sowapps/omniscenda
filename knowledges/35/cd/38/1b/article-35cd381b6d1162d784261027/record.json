@@ -1,0 +1,139 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-35cd381b6d1162d784261027",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Au sens classique, la mousson est un régime de circulation atmosphérique marqué par une inversion saisonnière des vents dominants. Pour délimiter les domaines de mousson, on peut aussi se fonder sur le contraste entre une saison humide et une saison sèche, sans vérifier l’inversion des vents. La mousson globale désigne l’ensemble des régimes régionaux de mousson dans les deux hémisphères.",
+  "leadRefs": [
+    "source-96a168289c6129a72d6c7810",
+    "source-11b57fcb4ffccd0eef426e6b"
+  ],
+  "policy": {
+    "attribution": "Mousson",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le cycle des vents et des pluies",
+      "refs": [
+        "source-96a168289c6129a72d6c7810",
+        "source-11b57fcb4ffccd0eef426e6b",
+        "source-93b6595956be158d0a53333f"
+      ],
+      "text": "L’inversion concerne la direction des vents dominants d’une saison à l’autre, et non celle de chaque vent à un instant donné. La circulation de mousson s’inscrit dans la réponse de l’atmosphère, des continents et des océans au cycle annuel de l’ensoleillement. La zone de convergence intertropicale, bande où les vents des basses couches se rejoignent et où l’air ascendant favorise les pluies, se déplace vers le nord ou vers le sud au fil des saisons. Les travaux paléoclimatiques cités dans une étude de 2017 proposent une explication pour les périodes du Quaternaire où l’ensoleillement estival était plus fort dans l’hémisphère Nord. Selon ces travaux, un contraste de température plus marqué entre terres et mers aurait renforcé la circulation de mousson et accru le transport d’humidité vers les continents, ce qui expliquerait les indices de pluies accrues dans les régions subtropicales de l’hémisphère Nord."
+    },
+    {
+      "heading": "Les domaines régionaux",
+      "refs": [
+        "source-11b57fcb4ffccd0eef426e6b",
+        "source-96a168289c6129a72d6c7810",
+        "source-4fd25a35c5e3cfa073a3e57e"
+      ],
+      "text": "Dans l’hémisphère Nord, les principaux domaines comprennent l’Asie du Sud, l’Asie de l’Est et le Pacifique Nord occidental, l’Afrique de l’Ouest et l’Amérique du Nord. Dans l’hémisphère Sud, ils se trouvent en Afrique australe, en Australie et en Amérique du Sud. Pour tracer leurs limites à partir des précipitations, les climatologues comparent les pluies moyennes d’été et d’hiver et calculent la part des pluies annuelles qui tombe en été. Les cartes de ces études prennent l’été local comme saison humide de référence : de mai à septembre au nord et de novembre à mars au sud. Ces périodes ne fixent pas les dates de début et de fin des pluies dans chaque région. Les seuils de délimitation peuvent différer d’une étude à l’autre."
+    },
+    {
+      "heading": "L’eau et les cultures",
+      "refs": [
+        "source-1948d1ded4fbb5e57de5ef38",
+        "source-4fd25a35c5e3cfa073a3e57e"
+      ],
+      "text": "La répartition des pluies au cours de l’année détermine en partie les réserves d’eau douce dont dépendent les écosystèmes et l’agriculture. Une saison humide plus arrosée peut accroître le risque d’inondation, tandis qu’une saison sèche moins arrosée peut aggraver le manque d’eau. Pour les cultures pluviales, le cumul des pluies ne suffit pas : le stade de la culture auquel elles surviennent compte aussi. En Inde, par exemple, les périodes de croissance, de maturation et de récolte du riz cultivé sans irrigation varient selon la date d’arrivée de la mousson et celle des semis. Une étude publiée en 2017 dans Agricultural Systems distingue le manque d’eau pendant la croissance du risque de dommages aux cultures lorsque les pluies sont excessives au moment de la maturation ou de la récolte."
+    },
+    {
+      "heading": "Les changements climatiques",
+      "refs": [
+        "source-1948d1ded4fbb5e57de5ef38",
+        "source-96a168289c6129a72d6c7810"
+      ],
+      "text": "L’évolution des pluies de mousson dépend à la fois de la quantité de vapeur d’eau dans l’air et des changements de circulation qui modifient le transport de cette humidité. Dans une étude publiée en 2020 dans Nature Communications, les auteurs obtiennent, pour un climat simulé où la concentration de CO₂ est nettement plus élevée, une hausse des précipitations annuelles dans la plupart des domaines continentaux de mousson étudiés. Dans ces simulations, la fermeture des stomates, de petits orifices des feuilles, réduit l’évapotranspiration, c’est-à-dire le transfert d’eau des sols et des plantes vers l’atmosphère sous forme de vapeur. Cette baisse et les changements de circulation qui lui sont associés contribuent à augmenter l’écoulement en saison sèche dans la plupart des domaines terrestres étudiés. Les auteurs signalent que leurs modèles reproduisent imparfaitement la saisonnalité et les pluies liées à l’ascension de l’air, ce qui limite la précision de ces projections."
+    }
+  ],
+  "slug": "article-35cd381b6d1162d784261027",
+  "sources": [
+    {
+      "edition": "PMC7113305 · 2026-12-30 · aa9ad1d20cff1954e9c668ba7909b9c66ba9e5aba88a9d2a1658f0e155430629",
+      "id": "source-96a168289c6129a72d6c7810",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7113305.1/PMC7113305.1.xml",
+      "policy": {
+        "attribution": "The trends in land surface heat fluxes over global monsoon domains and their responses to monsoon and precipitation · PMC7113305 · 2026-12-30 · aa9ad1d20cff1954e9c668ba7909b9c66ba9e5aba88a9d2a1658f0e155430629",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The trends in land surface heat fluxes over global monsoon domains and their responses to monsoon and precipitation · PMC7113305 · 2026-12-30 · aa9ad1d20cff1954e9c668ba7909b9c66ba9e5aba88a9d2a1658f0e155430629",
+      "url": ""
+    },
+    {
+      "edition": "PMC4827032 · 2026-12-30 · 7c10654dd177a242bb795e9eb245dcb67ca2823651820c84e98d9d7bd9840d13",
+      "id": "source-11b57fcb4ffccd0eef426e6b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4827032.1/PMC4827032.1.xml",
+      "policy": {
+        "attribution": "Global monsoon precipitation responses to large volcanic eruptions · PMC4827032 · 2026-12-30 · 7c10654dd177a242bb795e9eb245dcb67ca2823651820c84e98d9d7bd9840d13",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global monsoon precipitation responses to large volcanic eruptions · PMC4827032 · 2026-12-30 · 7c10654dd177a242bb795e9eb245dcb67ca2823651820c84e98d9d7bd9840d13",
+      "url": ""
+    },
+    {
+      "edition": "PMC5571209 · 2026-12-30 · 363c68f05c628c66719185ae4c67ee882d94038c9834023578e1f7335c7c9e4f",
+      "id": "source-93b6595956be158d0a53333f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5571209.1/PMC5571209.1.xml",
+      "policy": {
+        "attribution": "Ocean dominated expansion and contraction of the late Quaternary tropical rainbelt · PMC5571209 · 2026-12-30 · 363c68f05c628c66719185ae4c67ee882d94038c9834023578e1f7335c7c9e4f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ocean dominated expansion and contraction of the late Quaternary tropical rainbelt · PMC5571209 · 2026-12-30 · 363c68f05c628c66719185ae4c67ee882d94038c9834023578e1f7335c7c9e4f",
+      "url": ""
+    },
+    {
+      "edition": "PMC5555444 · 2026-12-30 · a4f8fe37792e002abc4724e56b9abc7d0097fd8cb01db3b4d060288fb2797f19",
+      "id": "source-4fd25a35c5e3cfa073a3e57e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5555444.1/PMC5555444.1.xml",
+      "policy": {
+        "attribution": "Mapping regional risks from climate change for rainfed rice cultivation in India · PMC5555444 · 2026-12-30 · a4f8fe37792e002abc4724e56b9abc7d0097fd8cb01db3b4d060288fb2797f19",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mapping regional risks from climate change for rainfed rice cultivation in India · PMC5555444 · 2026-12-30 · a4f8fe37792e002abc4724e56b9abc7d0097fd8cb01db3b4d060288fb2797f19",
+      "url": ""
+    },
+    {
+      "edition": "PMC7560717 · 2026-12-30 · 8392742116153be3ced902b85990909bc5d6be63fe7c67b76f46e2dc60e0a2cd",
+      "id": "source-1948d1ded4fbb5e57de5ef38",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7560717.1/PMC7560717.1.xml",
+      "policy": {
+        "attribution": "Vegetation forcing modulates global land monsoon and water resources in a CO2-enriched climate · PMC7560717 · 2026-12-30 · 8392742116153be3ced902b85990909bc5d6be63fe7c67b76f46e2dc60e0a2cd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vegetation forcing modulates global land monsoon and water resources in a CO2-enriched climate · PMC7560717 · 2026-12-30 · 8392742116153be3ced902b85990909bc5d6be63fe7c67b76f46e2dc60e0a2cd",
+      "url": ""
+    }
+  ],
+  "title": "Mousson",
+  "type": "Article"
+}
