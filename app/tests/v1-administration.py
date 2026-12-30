@@ -163,6 +163,22 @@ class Administration(unittest.TestCase):
         site.private("knowledge-service.json", dict(seen=now-310))
         self.assertEqual(client.request("H02", {})["components"]["writer"]["state"], "unknown")
 
+    def test_quota_visible_at_ceiling(self):
+        from unittest.mock import patch, MagicMock
+        import model_adapter as model
+        server = MagicMock()
+        renewal = int(time.time()) + 3600
+        server.request.return_value = {"rateLimits": {"primary": dict(windowDurationMins=300,
+                                                                      usedPercent=100, resetsAt=renewal)}}
+        with (patch.object(model, "_alternate", return_value=None), patch.object(model, "_launch") as launch,
+              patch.object(model, "_initialize"), patch.object(model, "_start_thread"), patch.object(model, "_model"),
+              patch.object(model, "_chatgpt_account", return_value=True)):
+            launch.return_value.__enter__.return_value = server
+            result = model.check()
+        self.assertFalse(result["available"])
+        self.assertEqual(result["blockers"], ["quota_exhausted"])
+        self.assertEqual(result["windows"]["300"]["used"], 100)
+
     def test_shared_schedule_and_protected_pause(self):
         from v1_core import Context
         site = self.site()
@@ -245,6 +261,36 @@ class Administration(unittest.TestCase):
         service.step_exchange()
         row = service.store(lambda ctx: ctx.get("transfer", ticket["transfer"]), readonly=True)
         self.assertEqual(row["status"], "refused")
+
+    def test_copied_transfer_and_backup(self):
+        import exchange_control
+        from knowledge_service import Service
+        fixture, _ = self.exchanges()
+        site = self.site(exchange=fixture.production)
+        site.owner("O23", action="install")
+        client = site.designate()
+        service = Service(site.home, exchange=fixture.production)
+        service.exchange_signal()
+        source = client.request("H03", {})["service"]["source"]
+        self.assertNotIn(str(fixture.root), source)
+        service.exchange.remote = str(fixture.root / "different.git")
+        service.exchange_signal()
+        self.assertNotEqual(source, client.request("H03", {})["service"]["source"])
+        ticket = client.request("H05", {"revision": 0}, "once")["transfer"]
+        exchange_control.store(service, exchange_control.claim)
+        site.private("administration.json", dict(site.binding, instance="copy"))
+        with self.assertRaises(Refusal):
+            Client(dict(site.profile, instance="copy")).request("H03", {"transfer": ticket})
+        with self.assertRaises(Problem):
+            exchange_control.store(service, exchange_control.claim)
+        site.private("administration.json", site.binding)
+        self.assertEqual(client.request("H03", {"transfer": ticket})["receipt"]["status"], "running")
+        exchange_control.store(service, exchange_control.claim)
+        client.request("H04", dict(automatic=False, revision=0), "pause")
+        client.request("H07", dict(component="code", kind="tag", reference="v2"), "select")
+        archive = fixture.root / "backup.zip"
+        receipt = site.owner("O24", scope="instance", destination=str(archive))
+        site.owner("O25", backup=str(archive), sha256=receipt["sha256"])
 
     def test_inventory_and_conflict(self):
         from knowledge_service import Service
@@ -521,6 +567,21 @@ echo json_encode($proof);
             self.assertEqual(failure.exception.status, 503)
         finally:
             missing.rename(pinned)
+        status = ex.folder / "status.json"
+        saved = status.read_bytes()
+        status.unlink()
+        try:
+            with self.assertRaisesRegex(test["exchange"].Refused, "missing exchange status"):
+                ex.build()
+            pinned.rename(missing)
+            self.assertEqual(read(), "unavailable")
+            with self.assertRaises(Refusal) as failure:
+                self.client.inventory()
+            self.assertEqual(failure.exception.status, 503)
+        finally:
+            if missing.exists():
+                missing.rename(pinned)
+            status.write_bytes(saved)
         self.assertNotIn(test["identity"](1), self.client.inventory())
 
 

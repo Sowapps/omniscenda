@@ -125,7 +125,7 @@ class Host:
                 require(mode.get("deploying") == row["id"], "Recovery needed.", 409)
                 selected = row["component"] == "knowledge" and status == "completed"
                 resumed = dict(automatic=False, pinned=row["commit"]) if selected else row["previous"]
-                ctx.save("exchangeMode", "scheduler", resumed, mode["revision"])
+                ctx.save("exchangeMode", "scheduler", dict(resumed, instance=self.instance), mode["revision"])
             return ctx.save("release", row["id"], dict(row, status=status, **changes), row["revision"])
         finished = receipt(control.store(self.service, save))
         if row["status"] == "applying":

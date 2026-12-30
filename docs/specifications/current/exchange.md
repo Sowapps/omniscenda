@@ -10,6 +10,8 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 ### Independent version selection
 
+The instance binding scopes the exchange schedule, the current transfer and its recovery. The worker reports the branch and a fingerprint of the configured remote, without its address. Instance backup and verification cover the schedule, transfer and release records. The knowledge root and host slots remain separate backup responsibilities. A missing status file with an existing edition pointer requires recovery. Neither startup nor an offline change may silently reinitialize that selection.
+
 The reader and H06 refuse a missing pinned edition instead of exposing the bundled catalogue. H06 returns 503 while the selected directory is unavailable. Restoring it preserves the withdrawal history.
 
 Historical selection uses confirmed branch records and preserves withdrawals. It excludes additions from the bundled catalogue. Startup checks the named edition, its bytes and readability in place while pinned. Changing builds cannot silently compose a different inventory under the same pin.

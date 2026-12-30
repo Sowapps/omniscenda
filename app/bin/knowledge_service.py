@@ -232,12 +232,15 @@ class Service:
         if not exchange_control.configured(self.home):
             return
         from knowledge_exchange import REMOTE
+        from hashlib import sha256
         state = self.exchange.status()
         now = int(self.clock())
         exchange = self.exchange
         remote = exchange.tip(REMOTE) if (exchange.repository / "HEAD").exists() else None
-        payload = dict(seen=now, received=state.get("received"), sent=state.get("sent"),
-                       busy=busy, automatic=exchange_control.automatic(self), source="knowledges",
+        source = "knowledges@" + sha256(exchange.remote.encode()).hexdigest()[:20] if exchange.remote else None
+        payload = dict(seen=now, instance=exchange_control.binding(self.home)["instance"],
+                       received=state.get("received"), sent=state.get("sent"),
+                       busy=busy, automatic=exchange_control.automatic(self), source=source,
                        problem=bool(state.get("problem") or state.get("sendProblem")),
                        commit=state.get("commit"), remote=remote, edition=state.get("edition"),
                        waiting=state.get("waiting"), conflicts=len(state.get("conflicts") or []),

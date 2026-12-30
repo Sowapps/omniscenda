@@ -7,12 +7,19 @@ from v1_operations import pagination
 
 def mode(ctx):
     row = ctx.get("exchangeMode", "scheduler", optional=True, global_scope=True)
-    require(not row or row["domain"] == ctx.domain, "Reconcile the exchange domain.", 409)
-    return row or {"automatic": True, "revision": 0}
+    instance = binding(ctx.home)["instance"]
+    require(not row or (row["domain"] == ctx.domain and row.get("instance") == instance),
+            "Reconcile the exchange instance and domain.", 409)
+    return row or {"automatic": True, "revision": 0, "instance": instance}
+
+
+def local(ctx, row):
+    require(row["instance"] == binding(ctx.home)["instance"], "Wrong transfer instance.", 409)
+    return row
 
 
 def pending(ctx):
-    return next((row for state in ("running", "pending")
+    return next((local(ctx, row) for state in ("running", "pending")
                  for _, row in ctx.scan("transfer", status=state)), None)
 
 
@@ -55,20 +62,23 @@ def control(ctx, data):
         return catalogue(Exchange(ctx.home), data)
     if ctx.op == "H03":
         info = signal(ctx.home, "exchange-health.json")
+        if info.get("instance") != data["instance"]:
+            info = {}
         health = observed(info, ctx.now)
         out = dict(view(ctx, mode(ctx)), instance=data["instance"], service=health)
         for key in ("received", "sent", "failed", "waiting", "conflicts", "commit", "remote", "edition",
                     "source", "busy", "automatic", "problem"):
             health[key] = info.get(key)
         if "transfer" in data:
-            out["receipt"] = transfer(ctx.get("transfer", identifier(data["transfer"])))
+            out["receipt"] = transfer(local(ctx, ctx.get("transfer", identifier(data["transfer"]))))
         return out
     row = revision(ctx, data)
     if ctx.op == "H04":
         if row["automatic"] == data["automatic"]:
             return view(ctx, row)
         require(not row.get("deploying"), "Version switch in progress.", 409)
-        return view(ctx, ctx.save("exchangeMode", "scheduler", {"automatic": data["automatic"]}, row["revision"]))
+        return view(ctx, ctx.save("exchangeMode", "scheduler",
+                                 dict(automatic=data["automatic"], instance=data["instance"]), row["revision"]))
     require(not row.get("deploying") and not row.get("pinned"), "Resume the pinned edition explicitly.", 409)
     require(not pending(ctx), "A transfer is already scheduled.", 409)
     return transfer(ctx.save("transfer", new_id("transfer"),
@@ -109,6 +119,7 @@ def automatic(service):
 
 
 def finish(ctx, row, status, result):
+    local(ctx, row)
     ctx.save("transfer", row["id"], dict(row, status=status, result=result), row["revision"])
 
 

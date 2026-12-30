@@ -529,12 +529,22 @@ class Exchange:
 
     def status(self, **fields):
         path = self.folder / "status.json"
+        def read():
+            need(not path.is_symlink(), "invalid exchange status")
+            if path.exists():
+                state = json.loads(path.read_bytes())
+                need(isinstance(state, dict), "invalid exchange status")
+                return state
+            # A selected installation with missing metadata is not a first boot.
+            need(fields.get("edition") or not (self.folder / "current").exists(),
+                 "recover missing exchange status before continuing")
+            return {}
         if not fields:
-            return json.loads(path.read_bytes()) if path.exists() else {}
+            return read()
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         with open(self.folder / "status.lock", "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            state = json.loads(path.read_bytes()) if path.exists() else {}
+            state = read()
             state.update(fields)
             write(path, tree.encode(state))
         return state
