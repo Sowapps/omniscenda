@@ -1,0 +1,35 @@
+{
+  "clinical": false,
+  "meaning": "L’Organisation des Nations unies est une institution intergouvernementale fondée en 1945 pour maintenir la paix et favoriser la coopération internationale.",
+  "navigation": {
+    "trails": {
+      "source-bf57415d785a3318387546eb": {
+        "passage": "paragraph 7"
+      },
+      "source-7ed6c560a944a2cc28f8f9ae": {
+        "passage": "paragraph 2"
+      },
+      "source-8e31ad35914e9a0668f41639": {
+        "passage": "paragraph 8"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "societe/institutions",
+  "alias": "organisation-des-nations-unies",
+  "filename": "article-28ab23853f79a692ffdb7907.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b09c10c8eb5b4e458780744a986c60afbe2d24ce48cc1ba244e4ed48e7008e61",
+    "layout.json": "b66d67a87ad5391e12f337a6b195fbc4f76c530dbdd3bca491a879462b8d4eb5",
+    "links.json": "649061bf5df871c862341635af6b6a65ae5e65604cb660f5b84e44cb21aa98be",
+    "record.json": "3be678da7fe899a4c7f3ef9ae877c121a613ef6866d9e110e77efc8bed28880d"
+  }
+}
