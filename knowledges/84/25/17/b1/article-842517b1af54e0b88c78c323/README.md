@@ -31,7 +31,7 @@ Une répétition technique renseigne sur les opérations effectivement refaites 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
 
-- [Répétitions techniques](../../../../../extensions/subjects/22/80/76/cb/subject-228076cba3fc7c383568aea9/README.md) (fiche à venir)
+- [Répétitions techniques](../../../../../extensions/subjects/22/80/76/cb/subject-228076cba3fc7c383568aea9/README.md)
 
 - [Variabilité expérimentale](../../../../../extensions/subjects/82/25/e3/f6/subject-8225e3f6915cfd8275301bac/README.md) (fiche à venir)
 

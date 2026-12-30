@@ -1,6 +1,6 @@
 # Tissu
 
-Fiche à venir.
+[Lire la fiche](../../../../../../../f8/66/d5/be/article-f866d5be004f240ce9f94176/README.md)
 
 ## Fiches qui en parlent
 

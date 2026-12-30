@@ -1,6 +1,6 @@
 # Organisme
 
-Fiche à venir.
+[Lire la fiche](../../../../../../../56/1c/1a/76/article-561c1a76bdc7a4b2e145925a/README.md)
 
 ## Fiches qui en parlent
 

@@ -1,6 +1,6 @@
 # Répétitions techniques
 
-Fiche à venir.
+[Lire la fiche](../../../../../../../e9/55/e9/cb/article-e955e9cb04f1d02db387458e/README.md)
 
 ## Fiches qui en parlent
 

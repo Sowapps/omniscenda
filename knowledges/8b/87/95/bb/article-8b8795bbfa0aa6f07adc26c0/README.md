@@ -29,10 +29,10 @@ La protéomique ne se limite pas à dresser une liste de protéines. Elle peut a
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
 
-- [Organisme](../../../../../extensions/subjects/04/3d/37/ae/subject-043d37ae81e2c0a18918552b/README.md) (fiche à venir)
+- [Organisme](../../../../../extensions/subjects/04/3d/37/ae/subject-043d37ae81e2c0a18918552b/README.md)
 
 - [Protéome](../../../../../extensions/subjects/53/a5/a8/58/subject-53a5a8586405fa761d41fbd5/README.md) (fiche à venir)
 
-- [Tissu](../../../../../extensions/subjects/5f/55/90/76/subject-5f559076c4767236437342c8/README.md) (fiche à venir)
+- [Tissu](../../../../../extensions/subjects/5f/55/90/76/subject-5f559076c4767236437342c8/README.md)
 
 - [Biologie moléculaire](../../../../../extensions/subjects/7d/71/f4/82/subject-7d71f4824ce65cc8e436d6c5/README.md) (fiche à venir)
