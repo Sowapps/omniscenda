@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "L’Égypte antique est une civilisation de l’Antiquité qui s’est développée dans la vallée du Nil autour du pouvoir des pharaons.",
+  "navigation": {
+    "trails": {
+      "source-e79cac373709ea9a6fe30fa2": {
+        "via": "europepmc",
+        "passage": "PMC5645420 abstract 1",
+        "pmc": "PMC5645420",
+        "doi": "10.1038/s41467-017-00957-y",
+        "journal": "Nature Communications",
+        "year": "2017"
+      },
+      "source-88901fbe68a6ee82ba04f254": {
+        "via": "europepmc",
+        "passage": "PMC7363063 abstract 1",
+        "pmc": "PMC7363063",
+        "doi": "10.1371/journal.pone.0235414",
+        "journal": "PLoS ONE",
+        "year": "2020"
+      },
+      "source-45e4ad75c29be47273b14554": {
+        "via": "europepmc",
+        "passage": "PMC9832040 abstract 1",
+        "pmc": "PMC9832040",
+        "doi": "10.1038/s41598-023-27761-7",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-63c133a6b15d4ebbae1f1389": {
+        "via": "europepmc",
+        "passage": "PMC10066219 body 1",
+        "pmc": "PMC10066219",
+        "doi": "10.1038/s41598-023-32165-8",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-1f143c5f37addcc05fc3fe81": {
+        "via": "europepmc",
+        "passage": "PMC11551143 body 5",
+        "pmc": "PMC11551143",
+        "doi": "10.1038/s41598-024-79162-z",
+        "journal": "Scientific Reports",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/civilisations",
+  "alias": "egypte-antique",
+  "filename": "article-7353322b535fb6ffa045c44a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "383eed9e4f0bd4c263b0b0947d9fc63776677438458f648ed97b82ee31e1bf77",
+    "layout.json": "dc22015daa4242c9c954f363e92eefebf748d3536de9fede430cfa07906a0f7d",
+    "links.json": "bca3a79d66a8e2b6d2275885a7f1604583b9806ee97d475094b555f771405e1c",
+    "record.json": "3d62404d5e021664638bc8e071ad15159138e83e938146e901a192c6e441e344"
+  }
+}

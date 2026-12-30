@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "b647429cd3e8c24f02fa85e8a9a4f162a8e76016b6e61652818a65e4754e91ed": [
+      [
+        124,
+        127,
+        "article-139c963d58a09f0644c66460"
+      ]
+    ]
+  },
+  "refused": {
+    "257973ee2229b0973a0d45027d5ed29e17043908f6595d716bb38a1799dbcde6": [
+      [
+        443,
+        449,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Égypte antique",
+    "proper": true,
+    "forms": [
+      "Égypte antique",
+      "Égypte ancienne"
+    ]
+  }
+}
