@@ -1,0 +1,38 @@
+{
+  "clinical": false,
+  "meaning": "La Charte des Nations unies est le traité de droit international signé en 1945 qui fonde l’Organisation des Nations unies et définit son fonctionnement.",
+  "navigation": {
+    "trails": {
+      "source-da2ffd91111c8d018a5f7a1e": {
+        "passage": "paragraph 1"
+      },
+      "source-bd135d77b72189731451539d": {
+        "passage": "paragraph 22"
+      },
+      "source-85d2898c5cb87c7dcbacb663": {
+        "passage": "paragraph 2"
+      },
+      "source-4b64e3821e798cf70c727db9": {
+        "passage": "paragraph 3"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/textes-fondateurs",
+  "alias": "charte-des-nations-unies",
+  "filename": "article-cab56ffa338fe14ac8ab28cb.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e75e0ee3495c46c3f1fb3116ce684500b8642f0235828dbfa66f05889e0dafe3",
+    "layout.json": "f004f8e4105bb3c22b57ad0048d46e57bdaf31380cec6752bb0d09c451e431dc",
+    "links.json": "59b29fa49cc617e492cabfe2d550e4a473afa1e0056447512f473fc2c95f565c",
+    "record.json": "8a57ffb9c2519e587afbfe0dd992db4c41dc32b10caec3d37f907ac31a9b93d4"
+  }
+}
