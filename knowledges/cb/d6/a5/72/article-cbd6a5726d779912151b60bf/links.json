@@ -12,6 +12,11 @@
         "article-a8f13ed5d27e2e3f7867ce58"
       ],
       [
+        183,
+        192,
+        "article-561c1a76bdc7a4b2e145925a"
+      ],
+      [
         429,
         463,
         "article-ac02e56205951015b811f1ea"
@@ -49,7 +54,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "58d9ee3a49126c23bd13901c7bc954e05e3be3186479d1d588d6420439069bf4": [
+      [
+        243,
+        248,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ],
+    "970a2a986ed8ec6835f33a34f72fdb2468e52b8e989ba3d44d08706c01a7e02c": [
+      [
+        674,
+        679,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ]
+  },
   "names": {
     "title": "Insuline",
     "proper": false,
