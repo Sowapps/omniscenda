@@ -1,10 +1,35 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "2a20c94ec782eee2b88ca204d73f38bce8cd89db2130f04179fd5cf7001c96c7": [
+      [
+        419,
+        424,
+        "article-69dc4485fa131555c373ea8f"
+      ],
+      [
+        493,
+        500,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "2232e1dd76f159fa510a6efb07f323b5ce6d3f21b6e5699a27e04fba6a95cc7e": [
+      [
+        421,
+        428,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Plan expérimental",
+    "proper": false,
     "forms": [
+      "Plan expérimental",
+      "plans expérimentaux",
       "plan d’expériences",
+      "plans d’expériences",
       "plan d’expérience"
     ]
   }
