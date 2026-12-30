@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "La biologie moléculaire est la branche de la biologie qui étudie les mécanismes du vivant à l’échelle des molécules, notamment de l’ADN, de l’ARN et des protéines.",
+  "navigation": {
+    "trails": {
+      "source-c4d42904c559266b2122d26b": {
+        "passage": "paragraph 4"
+      },
+      "source-da3ce9d5272aff93fd726edf": {
+        "passage": "paragraph 3"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/mecanismes-du-vivant",
+  "alias": "biologie-moleculaire",
+  "filename": "article-82a801b5cbe461db088be176.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "99f89b8b6f967fe4eb17e59feb86a77d2886b524b1a4e1f2eabb08a7ab81416a",
+    "layout.json": "91aa6edf487bb747fd8777d731eab117d406eeadca978b7b63c9a99745774e8a",
+    "links.json": "81a63368a5fdca43b1e58a83f1ef4736f16d7502d3ad1ac41bffd83f2b44a151",
+    "record.json": "4f7200a2b30253e8df4d09db11455580558d5eb89f598ac45fbdb9b574198d5a"
+  }
+}
