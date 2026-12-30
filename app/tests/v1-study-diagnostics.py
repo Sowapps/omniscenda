@@ -28,6 +28,43 @@ class Diagnostic(unittest.TestCase):
                         questions=["A?"], essential=["A?"], completed=1, assessment={"questions": []})
         private_json(self.home/"commission.json", dict(commission=self.study.identity))
 
+    def test_queue_does_not_infer_a_cause_from_a_counter(self):
+        import acquisition_report as queue
+        from v1_study_diagnostics import failure
+        early = dict(id="old", title="A", status="refused", started=1, updated=5)
+        rows = [early, dict(early, id="new", status="delivered", started=6, updated=10),
+                dict(early, title="B", id="deadline", reason="time limit reached"),
+                dict(early, title="C", id="tokens", reason="token limit reached"),
+                dict(early, title="D", id="unknown", reason="a private detail"),
+                dict(early, title="E", id="tools", status="interrupted")]
+        self.assertEqual(failure(RuntimeError("Provider unavailable (codex_search_limit).")), "codex_search_limit")
+        def observe(place, row):
+            return dict(attempts=[dict(actions=20, opened=5, failure="codex_search_limit"
+                            if row["id"] == "tools" else "unclassified")])
+        with patch.object(queue, "observation", side_effect=observe), patch("model_adapter.invoke") as dispatch:
+            data = dict(items=rows, service=dict(running=True))
+            for _ in range(2):
+                result = queue.report(None, data, now=11)
+                self.assertEqual({r["id"]:r["cause"] for r in result["rows"]},
+                                 dict(deadline="time-limit", tokens="token-limit", tools="codex_search_limit", unknown="unclassified"))
+                self.assertNotIn("private detail", json.dumps(result))
+                self.assertEqual(queue.report(None, data, ["A"])["rows"][0]["id"], "new")
+            dispatch.assert_not_called()
+
+    def test_discovery_guide_never_kills_a_draft_check(self):
+        from model_adapter import _Turn
+        from types import SimpleNamespace
+        calls = []
+        desk = SimpleNamespace(specs=[dict(name=n) for n in ("os_read", "os_check")],
+                               dispatch=lambda name, args: calls.append(name) or dict(ok=True))
+        turn = _Turn("thread", research=desk)
+        for i in range(22):
+            params = dict(threadId="thread", turnId="turn", tool="os_read" if i < 21 else "os_check",
+                          arguments={}, callId=str(i))
+            self.assertTrue(turn.research_call(params)["success"])
+        self.assertTrue(turn.research_call(params)["success"])
+        self.assertEqual(calls, ["os_read"]*21 + ["os_check"])
+
     def test_read_only_offline_and_no_false_completion(self):
         study = self.study
         url = ROOT+"private/path"

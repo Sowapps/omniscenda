@@ -66,6 +66,9 @@ class Service:
         self.linked = (None, 0)    # The edition whose links are all judged, and when it was looked at.
         self.delivered, self.tidied, self.tidy = 0, self.clock(), set()  # What still has to be put in order before the next writing.
         self.working, self.closing, self.lock = {}, threading.Event(), threading.RLock()
+        self.writer_limit = int(os.environ.get("OS_WRITER_LIMIT", 0))
+        if self.writer_limit < 0:
+            raise ValueError("Invalid writer limit")
         self.holder = secrets.token_hex(8)
         self.model = dict(available=False, blockers=["not checked yet"])
 
@@ -470,10 +473,16 @@ class Service:
     def refuse(self, row, reason):
         """A quota reached or a lost login is not an answer on the title. Its text is kept and it waits."""
         self.model, self.probed = self.probe(), self.clock()
-        if self.model["available"]:
+        # A stopped client or an exhausted allowance is not an editorial decision.
+        message = str(reason)
+        interrupted = message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
+                                           "OS refused to start", "preparation refused", "OS stopped:"))
+        if interrupted:
+            self.close(row["id"], status="interrupted", reason=titles.readable(reason))
+        elif self.model["available"]:
             self.close(row["id"], status="refused", reason=titles.readable(reason))
         else:
-            self.close(row["id"], status="queued", reason="", begun=True)
+            self.close(row["id"], status="queued", reason=titles.readable(reason), begun=True)
         self.pulse()
         return self.model["available"]
 
@@ -493,6 +502,8 @@ class Service:
                 del self.working[key]
         self.pulse()
         now = self.clock()
+        if self.writer_limit and len(self.working) >= self.writer_limit:
+            return False
         reason = ("the knowledges are put in order" if self.tidying() else "the last one has just begun" if self.working and now - self.launched < SETTLE else
                   "someone works here" if self.working and activity.busy(self.home, now) else self.room(len(self.working), self.model.get("windows")))
         if reason:

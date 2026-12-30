@@ -4,6 +4,7 @@ export async function render(ui) {
   const can = op => actor?.founder === true || actor?.actions?.includes(op);
   const statuses = {
     queued: t("En attente", "Waiting"), running: t("En cours", "At work"), delivered: t("Acquise", "Acquired"),
+    interrupted: t("Interrompue", "Interrupted"),
     refused: t("Non acquise", "Not acquired"), stopped: t("Arrêtée", "Stopped"), choice: t("Sens à choisir", "Meaning to choose")
   };
   const time = seconds => new Intl.DateTimeFormat(lang, {dateStyle:"medium", timeStyle:"short"}).format(new Date(seconds * 1000));

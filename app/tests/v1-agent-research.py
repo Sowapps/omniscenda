@@ -58,6 +58,13 @@ class Connector(unittest.TestCase):
         self.assertEqual(exhausted(study,1),"token-limit")
         study.state["turns"]=[]
         self.assertIsNone(exhausted(study,1))
+        from unittest.mock import patch
+        study.deadline = 100
+        with patch("v1_editorial.time", return_value=99):
+            self.assertIsNone(exhausted(study,1))
+        with patch("v1_editorial.time", return_value=100):
+            self.assertEqual(exhausted(study,1),"time-limit")
+        study.deadline=None
         study.tokens=100
         self.assertEqual(exhausted(study,1),"token-limit")
         # A costly first text counts as spent and never predicts the price of an opinion.
@@ -66,19 +73,23 @@ class Connector(unittest.TestCase):
                               retired=[dict(rejection="selection",turns=[done(383_000)])])),tokens=1_100_000)
         self.assertIsNone(exhausted(study,2))
         # Its own repair keeps the prudent price: 770,000 spent and 383,000 to come.
-        self.assertEqual(exhausted(study,1,first=True),"token-limit")
+        self.assertIsNone(exhausted(study,1,first=True))
+        self.assertIn("330000",study.guide)
         study.tokens=1_000_000
         self.assertEqual(exhausted(study,2),"token-limit")
         study.tokens=1_100_000
         study.state["editorial"]["retired"][0]["rejection"]="author-rejected"
-        self.assertEqual(exhausted(study,2),"token-limit")
+        self.assertIsNone(exhausted(study,2))
         # A costly correction does not price a reading. The readings already measured do, with a margin.
         study=SimpleNamespace(state=dict(turns=[done(130_000)],editorial=dict(steps=[dict(role="reviewer",turns=[done(60_000)]),
                               dict(role="author",turns=[done(200_000)]),dict(role="validator",turns=[])])),tokens=570_000)
         self.assertIsNone(exhausted(study,2,reading=True))
-        self.assertEqual((exhausted(study,2),exhausted(study,1)),("token-limit","token-limit"))
+        self.assertEqual((exhausted(study,2),exhausted(study,1)),("token-limit",None))
         study.tokens=569_999
+        self.assertIsNone(exhausted(study,2,reading=True))
+        study.tokens=509_999
         self.assertEqual(exhausted(study,2,reading=True),"token-limit")
+        self.assertEqual(study.state["allowanceStop"]["minimum"],60_000)
         # Without a measured reading the usual price applies. A lost measure stays prudent.
         study.tokens,study.state["editorial"]["steps"][0]["turns"]=570_000,[]
         self.assertEqual(exhausted(study,2,reading=True),"token-limit")

@@ -383,7 +383,7 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
     need(tokens >= EXPECTED, "token limit reached before title selection")
     source = exchange.current()
     catalogue = Catalogue(source, exchange.origin)
-    identity = "title-" + hashlib.sha256(plain(title).encode()).hexdigest()[:24]
+    identity = title_id(title)
     if complete:
         if request is None:
             record = completion(published(catalogue), title, need)
@@ -460,6 +460,15 @@ def judged(folder, base, invoke):
     return clinical, usage.get("total_tokens") or 0
 
 
+def title_id(title):
+    return "title-" + hashlib.sha256(plain(title).encode()).hexdigest()[:24]
+
+
+def sense_path(folder, precision):
+    suffix = "-" + hashlib.sha256(plain(precision).encode()).hexdigest()[:12] if precision else ""
+    return folder / ("sense" + suffix + ".json")
+
+
 def study_of(chosen):
     """One study for each subject, whatever other subject once had this title."""
     return "title-" + hashlib.sha256(f"{plain(chosen['title'])}\n{chosen['meaning']}".encode()).hexdigest()[:24]
@@ -467,7 +476,7 @@ def study_of(chosen):
 
 def choose(catalogue, release, title, folder, invoke, precision=None):
     """The subject, its place and its title, asked once. A qualifier is added only when another subject already bears the name."""
-    chosen = folder / ("sense" + ("-" + hashlib.sha256(plain(precision).encode()).hexdigest()[:12] if precision else "") + ".json")
+    chosen = sense_path(folder, precision)
     if chosen.exists():
         row = json.loads(chosen.read_bytes())
         # A study already begun keeps its subject. Before that, a title taken meanwhile is chosen again.
@@ -495,22 +504,24 @@ def write_title(article, exchange, folder, place, started, minutes, tokens, invo
     study_run = run(article, started, folder, place, lambda text, **_: say(text))
     cost = counted = 0
     if (folder / "outline.json").exists() or not (study_run.state.get("homes") or study_run.state.get("delivered")):
-        planned = outline(folder, article, base, invoke, int(started + minutes * 60 - DELIVERY - time.time()), tokens - placement_tokens)
+        planned = outline(folder, article, base, invoke, int(started + minutes * 60 - time.time()), tokens - placement_tokens)
         article["outline"], cost = planned["plan"], planned["tokens"]
         counted = planned.get("counted", cost)
     if not study_run.state.get("delivered"):
         allowance = tokens - counted - placement_tokens
         need(allowance > 0, "token limit reached")
         home, study = study_run.edit(minutes, allowance)
+        accepted = time.time()
         spent = study_run.usage()
         try:
             key, number, paid = finish(exchange, study, home, article["group"], invoke, study_run.progress, folder, article.get("forms", ()),
-                                       base=base, clinical=article["clinical"], deadline=started + minutes * 60,
+                                       base=base, clinical=article["clinical"], deadline=accepted + DELIVERY,
                                        remaining=allowance - spent.get("counted", spent["tokens"]),
                                        meaning=article.get("meaning") or article.get("expected"), apart=article.get("apart", ()))
         except OSError as error:
             raise Later(f"the text is accepted and kept, its delivery waits: {error.strerror or type(error).__name__}") from None
-        study_run.save(delivered=dict(article=key, revision=number, group=article["group"]), layoutTokens=paid)
+        study_run.save(delivered=dict(article=key, revision=number, group=article["group"]), layoutTokens=paid,
+                       acquisitionSeconds=int(accepted - started), deliverySeconds=int(time.time() - accepted))
     elif (folder / "outline-review.json").exists():
         # An explicit retry may finish a pending reading, never rewrite or redeliver the text.
         prior = json.loads((folder / "outline-review.json").read_bytes())

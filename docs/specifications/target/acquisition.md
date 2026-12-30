@@ -30,7 +30,9 @@ The authorized supervisor must be able to ask OS once why a title or a batch sto
 
 For each affected title report the last completed stage, interrupted role, preserved work, elapsed time, token use, applicable limits, cause and next safe action. Distinguish an editorial decision, an allowance exhausted, an unavailable resource and a technical interruption. Keep a safe reason code at the point of failure, including a research tool limit. A count equal to a limit without the actual error is only a clue. For older incomplete records say what is unknown. Do not expose credentials, raw exceptions, private documents or prompts.
 
-Verify a mixed batch with time and token exhaustion, a refused extra research action after successful reads, an unrelated interruption at the same count and a title subsequently delivered. A repeated diagnosis must not change state, retry a title, dispatch a model or consume model quota.
+Verify a mixed batch with time and token exhaustion, a refused extra research action after successful reads, an unrelated interruption at the same count and a title subsequently delivered. A repeated diagnosis must not change acquisition state, retry a title, dispatch a model or consume model quota. Retain the normal authenticated read audit.
+
+Resolve latest and explicitly selected requests by title or identifier on the instance, with earlier attempts clearly distinguished. The private command must show occupied slots, elapsed times, queue totals and measured pressure without declaring activity. Unknown observations remain unknown. Hard authorization and resource limits still apply. The experiment keeps a fifteen minute acquisition window and measures subsequent delivery separately. An interrupted attempt keeps its validated work and the cost of previous attempts. A worker can defer new starts under load without cancelling an active title.
 
 ### Control acquisition cost without losing the work
 

@@ -147,6 +147,18 @@ class Titles(unittest.TestCase):
             with self.assertRaisesRegex(Problem, "No readable published knowledge"):
                 self.call("K02", FOUNDER, title="Même titre", complete=True)
 
+    def test_interruption_is_visible_and_never_redispatched_as_an_opinion(self):
+        def acquire(row):
+            raise exchange.Refused("the first draft was interrupted (codex_timeout)")
+        self.call("K02", FOUNDER, title="Sablier")
+        service = self.service(acquire=acquire)
+        service.step_write()
+        self.assertFalse(service.step_write())
+        receipt = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(receipt["status"], "interrupted")
+        self.assertIn("codex_timeout", receipt["reason"])
+        self.assertLessEqual(receipt["started"], receipt["updated"])
+
     def test_service_acquires_when_the_time_has_come(self):
         clock = [time.time()]
         self.call("K02", FOUNDER, titles=["Levure", "Enzyme"])
