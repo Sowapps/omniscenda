@@ -1,9 +1,34 @@
 {
-  "texts": {},
+  "texts": {
+    "8d353e31ab820954367bd519d398839d9c85f93a52cb50001ba6c2da99ba0558": [
+      [
+        3,
+        11,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "fff077fcea1400567468076f172028d589c86fe2a01e4f16261c332930949269": [
+      [
+        110,
+        113,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "42fc020a9cbc1068adf6b50e4da3f13777d17694a36d2fab0a01d26fa9e6b640": [
+      [
+        3,
+        21,
+        "article-f756287aae321933d0ca9235"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Répétitions techniques",
+    "proper": false,
     "forms": [
+      "Répétitions techniques",
+      "répétition technique",
       "réplicats techniques",
       "réplications techniques"
     ]
