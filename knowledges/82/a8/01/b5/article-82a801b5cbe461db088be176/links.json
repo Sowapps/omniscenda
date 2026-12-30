@@ -1,9 +1,66 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "0ae4fe1e28be3cee4b7954ea20e4044973050cb04c864fbac817e1cc9bffe3cd": [
+      [
+        46,
+        54,
+        "article-05c45d5f7aed146846c59d1d"
+      ],
+      [
+        162,
+        165,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        174,
+        177,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        185,
+        195,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "ebf871b35862f14576d6694267c18302439d11da93b8af9fa6eb7325e61690ba": [
+      [
+        108,
+        115,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        151,
+        156,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "95e594018b82d428e336c02445e157f1b7400a8d2a61ec60756f66ca2615cbfc": [
+      [
+        89,
+        98,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ]
+  },
+  "refused": {
+    "ebf871b35862f14576d6694267c18302439d11da93b8af9fa6eb7325e61690ba": [
+      [
+        186,
+        189,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        956,
+        964,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Biologie moléculaire",
+    "proper": false,
     "forms": [
+      "Biologie moléculaire",
       "biologie mol"
     ]
   }
