@@ -730,7 +730,8 @@ def check(*, web=False, research=None) -> dict:
             status["chatgpt_account"] = _chatgpt_account(server)
             if not status["chatgpt_account"]:
                 raise _Unavailable("chatgpt_account_unverified")
-            _capacity(server)
+            status["windows"] = _capacity(server, observation=True)
+            _admit(status["windows"], _ceiling())
         status["available"] = True
     except _Unavailable as error:
         status["blockers"].append(str(error))

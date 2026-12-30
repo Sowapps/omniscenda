@@ -450,7 +450,7 @@ class ExchangeTests(unittest.TestCase):
             self.stop_service(lambda: self.accept(self.forge, 4, entry(4)))
             accepted = self.remote_tip()
             self.assertEqual(accepted, self.forge.status()["sending"])
-            self.stop_service(lambda: self.assertEqual(accepted, self.forge.status()["sentCommit"]))
+            self.stop_service(lambda: self.assertEqual(accepted, self.forge.status()["observedCommit"]))
         self.assertEqual(len(pushes), 1)
         self.assertEqual(self.remote_tip(), accepted)
         self.assertIsNone(self.forge.status()["sending"])
@@ -1310,6 +1310,7 @@ class ExchangeTests(unittest.TestCase):
 
     def test_push_applied_but_response_lost_is_confirmed_without_a_duplicate(self):
         start = self.connect()
+        self.forge.observer = "first"
         row = entry(4, text="Applied before transport failure")
         added = self.accept(self.forge, 4, row)
         with self.lost_push_reply() as pushes:
@@ -1319,14 +1320,31 @@ class ExchangeTests(unittest.TestCase):
             self.assertNotEqual(start, accepted)
             self.assert_wire(4, added)
             self.assert_reading(self.forge, self.base | {4: row})
+            pending = self.forge.status()
+            clone = self.root / "clone.git"
+            self.git("clone", "--bare", str(self.remote), str(clone))
+            for field, value in (("remote", str(clone)), ("observer", "second")):
+                with patch.object(self.forge, field, value):
+                    for action in (self.forge.receive, self.forge.send):
+                        with self.assertRaisesRegex(exchange.Refused, "original instance and remote"):
+                            self.operation(action)
+                    self.assertEqual(self.forge.status(), pending)
+            # A different repository at the very same address also contains
+            # this commit. Its presence does not identify who pushed it.
+            self.remote.rename(self.root / "original.git")
+            clone.rename(self.remote)
             self.assertEqual(0, self.operation(self.forge.send))
+            after = self.forge.status()
+            self.assertEqual(after["observedAtSource"], ["first", self.forge.source()])
+            for key in ("sent", "sentCommit", "sentAtSource"):
+                self.assertEqual(pending.get(key), after.get(key))
         self.assertEqual(1, len(pushes))
         self.assertEqual(accepted, self.remote_tip())
         self.assertEqual(accepted, self.forge.tip(exchange.REMOTE))
         self.assertEqual(1, len(self.additions(start)))
         self.operation(self.production.receive)
         self.assert_reading(self.production, self.base | {4: row})
-        self.assertEqual(accepted, self.forge.status().get("sentCommit"))
+        self.assertEqual(accepted, self.forge.status().get("observedCommit"))
 
     def fail_edition_write(self, instance):
         original = Path.write_bytes

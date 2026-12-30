@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from storage_path import instance_path, sqlite_path, storage_path
 from v1_core import Context, Problem, canonical, connect, digest, identifier, require
 from v1_contracts import DecimalText, TransportValidation
-from v1_supervision import READ_ACTIONS, is_supervisor
+from v1_supervision import CONTROL_ACTIONS, INSPECTION_READS, READ_ACTIONS, is_supervisor
 from v1_submissions import blocked_actions, require_submission
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +24,7 @@ FOUNDER = {"id": "founder", "kind": "human", "controller": "founder", "founder":
            "actions": list(OPERATIONS), "ceiling": 2**31 - 1}
 INSPECTION_PREFIX = "inspection-"
 INSPECTION_SECONDS = 15 * 60
-INSPECTION_OPERATIONS = READ_ACTIONS | {"O01", "O06"}
+INSPECTION_OPERATIONS = INSPECTION_READS | {"O01", "O06"}
 
 
 def fingerprint(key):
@@ -63,6 +63,9 @@ def identity(db, message, now):
 
 
 def handle(ctx, data):
+    if ctx.op.startswith("H"):
+        from v1_administration import handle as administer
+        return administer(ctx, data)
     if ctx.op in {"A30", "A31"}:
         from v1_origins import link_result, show
         return (show if ctx.op == "A30" else link_result)(ctx, data)
@@ -254,6 +257,23 @@ def run(message, *, precondition=None):
             require_submission(ctx, data)
             mutating = entry["access"] == "actor" and ((entry["route"] or "").startswith("POST ")
                                                       or op in {"A31","C05","W08","W09","W10"})
+            expected = message.get("expectedInstance")
+            # The trusted HTTP adapter always supplies this field, even when
+            # the request omitted its header. Local fixtures may be unbound.
+            remote_write = mutating and "expectedInstance" in message
+            bound = is_supervisor(ctx.actor) and (remote_write or (ctx.home / "administration.json").exists())
+            designated = bound and op in READ_ACTIONS | CONTROL_ACTIONS
+            check_instance = expected is not None or (bound and mutating and message.get("key") and not message.get("cli"))
+            if check_instance or designated:
+                from v1_administration import binding as installation
+                config = installation(ctx.home)
+                if check_instance:
+                    require(expected == config["instance"] and domain == config["domain"],
+                            "Unexpected installation.", 409)
+                if designated:
+                    actor = ctx.get("actor", ctx.user, global_scope=True)
+                    require(domain == config["domain"] and actor["identityRef"] == config["identityRef"],
+                            "Unexpected supervisor.", 403)
             cached = None
             durable = None
             origin_replay = None
@@ -271,6 +291,14 @@ def run(message, *, precondition=None):
                 replay_id = digest([ctx.user, token])
                 cached = db.execute("SELECT binding,result FROM receipts WHERE actor=? AND token=?",
                                     (ctx.user, token)).fetchone()
+                if cached is None:
+                    # The instance backup omits transport receipts. Keep scoped
+                    # administration results without the token or request body.
+                    cached = ctx.get("adminReplay", replay_id, optional=True, global_scope=True)
+                    if cached:
+                        from v1_administration import binding as installation
+                        require(cached["instance"] == installation(ctx.home)["instance"],
+                                "Unexpected installation.", 409)
                 if cached is None:
                     origin_replay = ctx.get("originReplay", replay_id, optional=True, global_scope=True)
                     if origin_replay is None:
@@ -332,6 +360,9 @@ def run(message, *, precondition=None):
                 if op in {"A31", "P03"}:
                     from v1_origins import remember
                     remember(ctx, replay_id, binding, result)
+                if op in {"H04", "H05", "H07"}:
+                    ctx.save("adminReplay", replay_id, dict(instance=data["instance"], binding=binding,
+                             result=canonical(result)), global_scope=True)
                 if mutating and op not in {"A31", "P03"}:
                     db.execute("INSERT INTO receipts VALUES(?,?,?,?)", (ctx.user, token, binding, canonical(result)))
             if linking and durable is None:

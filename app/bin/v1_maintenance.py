@@ -38,7 +38,7 @@ RECORD_KINDS = {
     "decision", "decision_head", "decision_preview", "decision_batch", "adjudication_settings",
     "audit_observation", "audit_sample", "notice", "capacity", "capacityReservation", "job",
     "plan", "planPause", "result", "resultProposal", "originReplay", "importItem", "importKey", "importPage", "importPackage",
-    "titleAcquisition", "question",
+    "titleAcquisition", "question", "exchangeMode", "transfer", "release", "adminReplay",
 }
 LEGACY_EPHEMERAL = {"admissionPreviews", "researchConfig", "receipts"}
 RECONCILE = (

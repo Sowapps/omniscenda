@@ -8,6 +8,8 @@ use Symfony\Component\HttpFoundation\{Cookie, JsonResponse, Request, Response};
 
 final class Application
 {
+    /** Set by the trusted image builder in each sealed release. */
+    private const BUILD_REVISION = null;
     private const COOKIE = 'os_session';
     /** Bytes above which a whole export passes through the disk. */
     private const LARGE = 4 * 1024 * 1024;
@@ -305,8 +307,18 @@ final class Application
                 $body = json_encode((object)$params, JSON_THROW_ON_ERROR);
             }
             $bindings = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
-            return self::call($home, $op, $body, compact('key','session','token') + ['path'=>(object)$bindings],
-                $r->isSecure())->prepare($r);
+            $expectedInstance = $r->headers->get('x-os-instance');
+            $response = self::call($home, $op, $body, compact('key','session','token','expectedInstance') + ['path'=>(object)$bindings],
+                $r->isSecure());
+            if ($op === 'H08' && $response->getStatusCode() === 200 && self::BUILD_REVISION !== null
+                && preg_match('/\A[0-9a-f]{32}\z/', $nonce = (string)$r->headers->get('X-OS-Probe'))) {
+                $data = json_decode($response->getContent(), true, 32, JSON_THROW_ON_ERROR);
+                $data['runtime'] = ['instance'=>$data['instance'], 'nonce'=>$nonce,
+                    'code'=>self::BUILD_REVISION, 'edition'=>basename(InstalledCatalogue::path())];
+                $response->setData($data);
+                $response->headers->set('Cache-Control', 'private, no-store');
+            }
+            return $response->prepare($r);
         }
         return new JsonResponse(['error'=>'Unknown operation.'], 404);
     }

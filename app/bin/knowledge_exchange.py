@@ -389,9 +389,18 @@ class Catalogue:
             self._named = dict(sorted((self.decoded(name)["article"]["id"], name) for name in self.listed))
         return self._named
 
-    def lights(self):
+    def lights(self, *, verify=False):
         """What a list shows of the knowledges that readers can open, without their text."""
-        if self.registered():
+        if verify:
+            directory = self.path / "knowledges"
+            manifest = tree.read(self.path / tree.MANIFEST)
+            need(not directory.is_symlink() and set(self.listed) == set(os.listdir(directory))
+                 and manifest == tree.DELIVERY["inventory_from_digests"](self.listed), "incomplete catalogue")
+            if self.place():
+                files = self.registry["files"]
+                need(sha(tree.DELIVERY["inventory_from_digests"](files))[:24] == self.path.name
+                     and files.get(tree.MANIFEST) == sha(manifest), "edition inventory mismatch")
+        if not verify and self.registered():
             for key, row in self.registry["rows"].items():
                 if key not in self.withdrawn and row["readable"]:
                     yield dict(id=key, title=row["title"], lang=row["lang"], revision=row["meta"]["revision"])
@@ -400,7 +409,10 @@ class Catalogue:
         for name in self.listed:
             article = self.decoded(name)["article"]
             if article["id"] not in self.withdrawn and readable(article):
+                need(article["id"] not in found, "duplicate knowledge in catalogue")
                 found[article["id"]] = dict(id=article["id"], title=article["title"], lang=article["lang"], revision=article["revision"])
+                if verify:
+                    found[article["id"]]["sha256"] = self.listed[name]
         yield from (found[key] for key in sorted(found))
 
     def dossiers(self, index=None, *, only=None):
@@ -501,13 +513,15 @@ class Exchange:
         need(not re.match(r"https?://[^/]*@", self.remote), "the address of the remote repository must not hold a login")
         self.say = say
         self.repository = self.folder / "repository"
+        self.observer = None
+        self.push_acknowledged = False
         self.deadline = None
         self.judged = {}  # Rows of the branch already read by this process.
 
     # The folder
 
     @contextmanager
-    def held(self, patience=2):
+    def held(self, patience=2, *, deployment=None, allow_pinned=False):
         """One change of the folder at a time. A paid text waits for its turn, a routine exchange comes back later."""
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         for name in ("editions", "conflicts"):
@@ -522,16 +536,32 @@ class Exchange:
                     if time.monotonic() >= limit:
                         raise Later("another exchange is running") from None
                     time.sleep(0.5)
+            state = self.status()
+            need(not state.get("switching") or state["switching"] == deployment, "host recovery required")
+            need(allow_pinned or not state.get("historical"), "explicit resumption required for the pinned edition")
             yield
 
     def status(self, **fields):
         path = self.folder / "status.json"
+        def read():
+            need(not path.is_symlink(), "invalid exchange status")
+            if path.exists():
+                state = json.loads(path.read_bytes())
+                need(isinstance(state, dict), "invalid exchange status")
+                return state
+            # A selected installation with missing metadata is not a first boot.
+            need(fields.get("edition") or not (self.folder / "current").exists(),
+                 "recover missing exchange status before continuing")
+            return {}
         if not fields:
-            return json.loads(path.read_bytes()) if path.exists() else {}
+            return read()
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         with open(self.folder / "status.lock", "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            state = json.loads(path.read_bytes()) if path.exists() else {}
+            state = read()
+            for name in ("received", "sent", "observed", "sending", "lastErrorAt", "problem", "sendProblem"):
+                if name in fields:
+                    fields[name + "AtSource"] = [self.observer, self.source()]
             state.update(fields)
             write(path, tree.encode(state))
         return state
@@ -541,9 +571,19 @@ class Exchange:
         path = self.folder / "current"
         name = path.read_text().strip() if path.is_file() and not path.is_symlink() else ""
         edition = self.folder / "editions" / name
-        return edition if EDITION.fullmatch(name) and edition.is_dir() and not edition.is_symlink() else self.release
+        valid = (EDITION.fullmatch(name) and edition.is_dir() and not edition.is_symlink()
+                 and not edition.parent.is_symlink() and (edition / "knowledges.sha256").is_file())
+        state = self.status()
+        if state.get("edition") or state.get("switching") or path.exists():
+            need(valid, "selected edition unavailable")
+            if state.get("historical") and not state.get("switching"):
+                need(name == state.get("edition"), "selected edition mismatch")
+        return edition if valid else self.release
 
     # Git, as a store of files only
+
+    def source(self):
+        return BRANCH + "@" + sha(self.remote.encode())[:20] if self.remote else None
 
     def timeout(self):
         if self.deadline is None:
@@ -723,6 +763,7 @@ class Exchange:
 
     def keep(self, tip, dossiers, message, *, required=None):
         """One commit, then one edition. The branch comes first: a cut in between is finished by the next change."""
+        need(not self.status().get("historical"), "resume reception before writing to a pinned edition")
         commit, shown = self.commit(tip, dossiers, message), self.current()
         self.git("update-ref", LOCAL, commit, *([tip] if tip else []))
         try:
@@ -888,10 +929,20 @@ class Exchange:
         rows = [(path.parent.name, json.loads(path.read_bytes())) for path in sorted((self.folder / "conflicts").glob("*/conflict.json"))]
         return [dict(id=row["id"], shown=row["shown"], title=row["title"], revision=row["revision"], reason=row["reason"], folder=name) for name, row in rows]
 
-    def receive(self):
-        with self.held():
+    def unconfirmed(self):
+        state = self.status()
+        sending = state.get("sending")
+        if sending:
+            need(state.get("sendingAtSource") == [self.observer, self.source()],
+                 "reconcile the unconfirmed push on its original instance and remote")
+        return sending
+
+    def receive(self, *, resumed=False):
+        with self.held(allow_pinned=resumed):
+            sending = self.unconfirmed()
             tip = self.fetch()
             if tip is None:
+                need(not sending, "the remote branch for the unconfirmed push is missing")
                 self.status(received=int(time.time()), problem=None)
                 return False
             before = self.tip(LOCAL)
@@ -900,10 +951,9 @@ class Exchange:
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, tip)
             self.status(received=int(time.time()), problem=None, waiting=waiting, **(dict(waitingSince=self.status().get("waitingSince") or self.oldest() or int(time.time())) if waiting else dict(waitingSince=None)))
-            sending = self.status().get("sending")
             if sending:
                 arrived = self.git("rev-list", "--max-count=1", f"{sending}", f"^{tip}").strip() == b""
-                self.status(sending=None, **(dict(sent=int(time.time()), sentCommit=sending, sendProblem=None) if arrived else {}))
+                self.status(sending=None, **(dict(observed=int(time.time()), observedCommit=sending, sendProblem=None) if arrived else {}))
             return changed or before != commit
 
     def outstanding(self):
@@ -932,9 +982,11 @@ class Exchange:
 
     def send(self):
         """Never force. When the other side sent first, receive, join and try again."""
+        self.push_acknowledged = False
         for _ in range(5):
             self.receive()
             with self.held():
+                need(not self.unconfirmed(), "reconcile the pending push first")
                 local, remote = self.tip(LOCAL), self.tip(REMOTE)
                 if not local:
                     return 0
@@ -952,13 +1004,14 @@ class Exchange:
                     listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
                     if listed and listed[0].decode() not in (local, remote):
                         continue
-                    # The answer can be lost after the branch accepted the commit. The next reception confirms it.
+                    # The answer can be lost after the branch accepted the commit. A later read only proves presence.
                     raise
                 listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
                 need(listed and listed[0].decode() == local, "the remote branch does not confirm the sending")
                 self.git("update-ref", LOCAL, local)
                 self.git("update-ref", REMOTE, local)
                 self.status(sent=int(time.time()), sentCommit=local, sending=None, pagesOf=local, waiting=0, waitingSince=None, problem=None, sendProblem=None)
+                self.push_acknowledged = True
                 return count
         raise Refused("the other side keeps sending, try later")
 
@@ -1060,11 +1113,22 @@ class Exchange:
 
     def build(self):
         """After a deployment, join the knowledges of the new release with those already received."""
-        with self.held():
+        with self.held(allow_pinned=True):
             self.prepare()
+            state = self.status()
+            if state.get("historical"):
+                # Startup validates the selected bytes. It must not compose a
+                # different edition with the new build's catalogue or writer.
+                selected = self.current()
+                need(selected != self.release and selected.name == state.get("edition"),
+                     "the pinned edition is missing")
+                need(sha(tree.DELIVERY["inventory_from_digests"](digests_of(selected)))[:24] == selected.name,
+                     "the pinned edition changed on disk")
+                self.read_by_the_site(selected)
+                return False
             return self.switch(self.tip(LOCAL))
 
-    def switch(self, commit, dropped=frozenset(), *, required=None):
+    def switch(self, commit, dropped=frozenset(), *, required=None, historical=False):
         """Build the edition that joins the release, the one in use and the branch, then show it in one operation."""
         project, now = tree.read(self.release / tree.PROJECT), self.current()
         # The text that lost its title stays out, wherever a copy comes from, until a decision ends the conflict.
@@ -1072,15 +1136,25 @@ class Exchange:
         # Another code that writes, judges or reads the knowledges looks at them all again.
         inputs = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, written_by(), judged_by(), read_by(), commit, sorted(hidden), tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)),
                                                    tree.DELIVERY["sha"](project)]))
-        if required is None and self.status().get("inputs") == inputs and self.status().get("edition") == now.name:
+        if (required is None and self.status().get("inputs") == inputs and self.status().get("edition") == now.name
+                and bool(self.status().get("historical")) == historical):
             return False
         release = self.released()
         former = release if now == self.release else Catalogue(now)
         good, aside = self.knowledges(commit)
+        if historical:
+            need(not aside and bool(good), "the selected history is incomplete")
+            # Only the host adapter can select an earlier point in verified history.
+            # Keep every withdrawal even if this point precedes the withdrawal itself.
+            good = good | former.withdrawn
+            for key, new in good.items():
+                if key in former.registry["rows"] and not new.withdrawn:
+                    old = former.dossiers(only=key)[key]
+                    need(continues(new, old) or continues(old, new), "incompatible history")
         hidden -= good.keys()
         # The edition in use comes first: it is what was accepted here. The losing text of a conflict no longer counts.
-        chosen = {} if former is release else {key: d for key, d in (former.dossiers() | former.withdrawn).items() if key not in dropped | hidden}
-        for source, rows in (("release", release.dossiers()), ("branch", good)):
+        chosen = {} if former is release or historical else {key: d for key, d in (former.dossiers() | former.withdrawn).items() if key not in dropped | hidden}
+        for source, rows in (("release", {} if historical else release.dossiers()), ("branch", good)):
             for key, dossier in rows.items():
                 kept = chosen.get(key)
                 if key in hidden:
@@ -1113,7 +1187,10 @@ class Exchange:
             need(key in chosen and same(chosen[key], required), aside.get(key, "The completed edition cannot be shown."))
         lost = [key for key, row in former.registry["rows"].items()
                 if key not in gone | dropped | hidden and (key not in chosen or chosen[key].revision < row["meta"]["revision"])]
-        need(not lost, "a knowledge would be lost: " + ", ".join(lost[:3]))
+        if historical:
+            need(not aside, "incomplete historical edition")
+        else:
+            need(not lost, "a knowledge would be lost: " + ", ".join(lost[:3]))
         pending = self.folder / "editions" / ".next.pending"
         shutil.rmtree(pending, ignore_errors=True)
         pending.mkdir(mode=0o700)
@@ -1141,7 +1218,8 @@ class Exchange:
             if now != self.release:
                 os.utime(now)  # Before the change, so that a cut never shortens the hour of its readers.
             write(self.folder / "current", (name + "\n").encode())
-        self.status(edition=name, inputs=inputs, commit=commit, knowledges=len(chosen) - len(gone), aside=aside, switched=int(time.time()))
+        self.status(edition=name, inputs=inputs, commit=commit, knowledges=len(chosen) - len(gone),
+                    historical=historical, aside=aside, switched=int(time.time()))
         self.clean(name)
         return edition != now
 
@@ -1170,6 +1248,8 @@ class Exchange:
         need(not done.returncode, "the site cannot read the new edition: " + (done.stderr.strip().splitlines() or ["failed"])[-1][:200])
 
     def clean(self, name):
+        if self.status().get("switching"):
+            return  # The host may still need the old edition, whatever its age.
         for path in (self.folder / "editions").iterdir():
             if path.name != name and time.time() - path.stat().st_mtime > KEPT and not path.is_symlink():
                 shutil.rmtree(path, ignore_errors=True)
@@ -1188,12 +1268,21 @@ def main():
     os.umask(0o077)
     try:
         exchange = Exchange(args.home, say=lambda text: print(text, flush=True))
+        home = args.home or os.environ.get("OS_PRIVATE_HOME")
+        if home and args.action in ("start", "send", "receive"):
+            from exchange_control import configured, installation, Problem
+            if configured(Path(home)):
+                try:
+                    exchange.observer = installation(Path(home), exchange)["instance"]
+                except Problem as reason:
+                    raise Refused("verify the local exchange binding") from reason
         if args.action == "status":
             print(json.dumps(exchange.status(), ensure_ascii=False, indent=2))
         elif args.action == "start":
             print(f"STARTED with {exchange.start(tree.decode(tree.read(args.index)) if args.index else None)} knowledges")
         elif args.action == "send":
-            print(f"SENT {exchange.send()} knowledges")
+            count = exchange.send()
+            print(f"SENT {count} knowledges" if exchange.push_acknowledged else "UP TO DATE without a new push")
         else:
             changed = getattr(exchange, args.action)()
             print("CHANGED" if changed else "NOTHING NEW", exchange.current().name)

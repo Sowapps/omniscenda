@@ -43,5 +43,13 @@
   "K03": {"command":"knowledge:stop","route":"POST /v1/title-acquisitions/{id}/stops","access":"actor","input":"Acquisition ID and current revision","output":"Stopped acquisition"},
   "K04": {"command":"knowledge:choose","route":"POST /v1/title-acquisitions/{id}/choices","access":"actor","input":"Acquisition ID, current revision, and the number of a proposed meaning or a precision","output":"Acquisition queued with its subject"},
   "K05": {"command":"knowledge:answer","route":"POST /v1/knowledge-requests/{id}/writings","access":"actor","input":"Request ID, revision of its question, and the numbers of the proposed writings to start","output":"Question with its writings"},
-  "O27": {"command":"access:renew","route":"POST /v1/me/keys","access":"actor","input":"Digest of the new personal key, made by the browser","output":"Own account. Every former key ends"}
+  "O27": {"command":"access:renew","route":"POST /v1/me/keys","access":"actor","input":"Digest of the new personal key, made by the browser","output":"Own account. Every former key ends"},
+  "H01": {"command":"administration:identity","route":"GET /v1/administration/identity","access":"actor","input":"Bound instance and supervisor reference","output":"instance, status, domain"},
+  "H02": {"command":"administration:diagnostics","route":"GET /v1/administration/diagnostics","access":"actor","input":"Bound instance and optional lookback in seconds","output":"instance, observed, errors, components"},
+  "H03": {"command":"administration:exchange","route":"GET /v1/administration/exchange","access":"actor","input":"Bound instance and optional transfer identifier","output":"automatic, revision"},
+  "H04": {"command":"administration:schedule","route":"POST /v1/administration/exchange/mode","access":"actor","input":"Expected revision and automatic mode","output":"automatic, revision"},
+  "H05": {"command":"administration:receive","route":"POST /v1/administration/exchange/receipts","access":"actor","input":"One reception at expected revision","output":"transfer, status"},
+  "H06": {"command":"administration:inventory","route":"GET /v1/administration/inventory","access":"actor","input":"Edition-stable inventory page","output":"edition, items"},
+  "H07": {"command":"administration:request-version","route":"POST /v1/administration/releases","access":"actor","input":"Prepare a component reference for host review","output":"id, status"},
+  "H08": {"command":"administration:versions","route":"GET /v1/administration/releases","access":"actor","input":"Observed pair and optional request","output":"instance, versions"}
 }
