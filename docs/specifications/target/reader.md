@@ -66,6 +66,8 @@ Under the [native acquisition decision](../../decisions/README.md), repeat [thre
 
 ## Typed search
 
+Keep the retrieval interface usable by people, external applications and different search engines. A query, direct lookup or extraction must not require one particular ranking provider. Compare the same authorized edition by stable subject ID, search, partial export and complete permitted export. A ranking change must preserve identity, evidence scope and restrictions. Test an independently readable part, an unknown value and a disputed value without inventing a date or merging competing interpretations.
+
 The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md), with conditions read from the structured fact only. To show a condition such as a water level or a height convention, record it in the fact when the knowledge is written. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Keep the two corrected approximations outside strict comparisons. Repeat the [reader timing sample](../current/wiki.md#comparing-measurements) on larger editions.
 
 Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, additional units beyond metric thresholds from millimetres to kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.

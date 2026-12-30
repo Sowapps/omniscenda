@@ -4,9 +4,38 @@ Before handing over, reconcile the [continuity index](../../notes/README.md), or
 
 Read the [standing supervision rules](supervision.md) for recording, communication, delivery and operating limits. Use the [application acquisition scenarios](acquisition.md) for all changes affecting research, editorial decisions and delivery.
 
-## Before a change
+## Project leadership
 
-The operator sets the outcome, approves the plan and reserves changes of direction. The supervisor owns design, sequencing, resources and follow-through. A developer implements a bounded brief. A reviewer challenges the result independently. A recorded delivery, an approval and a merge are different events.
+The operator sets the direction, accepts outcomes and decides reserved matters such as production delivery. The designated supervisor (ADP) leads the project across clients. The ADP owns functional and visual design, architecture, technical direction, documentation, planning and delivery. A list of examples from the operator is a starting point. Identify adjacent needs, challenge the existing design and propose solutions without waiting for a complete inventory.
+
+| Responsibility | What the ADP must establish |
+|---|---|
+| Functional design | Identify who initiates the journey, what they must achieve and what they see after success, refusal, interruption or conflicting work. Trace dependencies across the reader, agents, operator, API and CLI. |
+| Visual design | Define the reading order, interactions, accessibility and realistic examples. Include empty, pending, partial, denied and error states in the [visual review](../design/README.md). |
+| Architecture and engineering | Assign each invariant to one implementation. Review authority, data ownership, compatibility, cost, failure recovery and safe reversal. Consider simpler alternatives before adding infrastructure or a model step. |
+| Maintenance and succession | Own the conventions, checks, guides and tools below. Ensure that the next supervisor can locate decisions, unfinished work, operating evidence and limits without a conversation. |
+
+Any agent may challenge a choice, including the operator's. Keep the objection, alternatives, evidence, decision owner and eventual ruling. Resolve design questions within the mandate. Explicitly identify proposed extensions and decisions reserved to the operator. Neither an existing implementation nor an earlier estimate settles product intent.
+
+Delegate one coherent role per [assignment](../../scripts/dev/agents/README.md#assign-one-task). Give the actor, outcome, scope, exclusions, pinned revision, provider, time and resource limits, counterexample, expected evidence and return path. Name which decisions the agent may make and what it must escalate. Parallelize independent tasks with disjoint ownership. A reviewer reports findings independently of the author. The ADP remains responsible for resolving findings and accepting the integrated result. The application owns the [editorial process](supervision.md#acquisition).
+
+## Maintaining code and documentation
+
+Start from the [documentation index](../README.md). Maintain one authoritative statement for each responsibility and link to it from the other entry points.
+
+| Change | Update | Evidence to retain |
+|---|---|---|
+| Operator accepts a feature, even broadly | [Specification review](#specification-review) immediately | Intended outcome, source, status, unresolved choices and observable failure |
+| A rule, principle or decision changes | Project brief, governance or decision record according to its scope | Author, date, earlier decision replaced, reason, consequences and links to affected journeys |
+| Behavior changes | Current and target chapters, tests, entry points and the guide for each affected audience in the same commit | Actual revision, ordinary path and refusal, partial coverage and migration or rollback limits |
+| A recurring task is slow, fragile or manual | [Tool inventory](../guides/administration.md#tools-to-maintain) and the existing owner of that operation | Frequency, time, failures, available command and whether an improvement justifies its cost |
+| A release changes what is in service | [Version procedure](#version-numbers) and applicable operating instructions | Tag, deployed commit, delivery result and separate status of work left open |
+
+Before creating a helper, find the existing implementation and its callers. Keep parsing, storage, policy and retry behavior with their respective owners. Use the same domain operation from all transports. Prefer a deterministic calculation for reproducible work. For a permanent command document its purpose, prerequisites, inputs, output, authority, side effects, repeat behavior, failure and recovery next to the command. Test a representative success and the highest-impact failure. Keep experiments isolated until they earn a maintained place.
+
+At each delivery review the changes against the original scenario. Check affected guides in both directions, including old names and command paths. Remove stale instructions once their replacements are referenced. Explain discrepancies between the observable behavior, active chapters and progress lists. A passing path or link check cannot prove semantic coverage. Record repeat failures and adjust the relevant guide, control or tool under the appropriate mandate. Recheck the next comparable operation to see whether the correction worked.
+
+## Before a change
 
 Finish the analysis before asking for a decision. State the problem, users, facts, affected components, intended result, exclusions, evidence and estimate. For a development plan show its contribution against an explicit baseline. Target at least five percentage points on a defined measure. Do not recast a checklist as overall maturity. Separate source completion from hosting and acquisition volume.
 
@@ -93,7 +122,9 @@ The operator chose the convention of SoHub on 28 December 2026: `vMAJOR.MINOR.PA
 - One version is common to all the components. The last change of each one is followed internally.
 - Knowledges travel without the code and never change a version. A number already used is never given again.
 
-The [register of the versions](../project/versions.md) holds the state of each one.
+The [register of the versions](../project/versions.md) holds the state of each one. On confirmed deployment, reconcile the tag and observed code revision, date and previous release. Distinguish a proposal, a deployed release and a later knowledge transfer. Keep the operational receipt private. For production requests follow the [delivery rule](supervision.md#delivery).
+
+Maintain [delivered items](../specifications/current/progress.md) and [outstanding items](../specifications/target/progress.md) with `python3 -IB tools/dev/progress.py`. Use `--preview` for the working lists. The default report follows the fetched main branch. At release, preserve the original count, the IDs still open and the evidence in the version register. Keep unfinished items visible with their original assignment until a new scope is agreed. Use `plan VERSION ID ...` to reassign them and `next VERSION` for the working number only. Verify that every ID occurs once. A later reassignment changes the live report, never the recorded result at release. A release must never count an unproved item as done.
 
 ## Baselines and transfer
 

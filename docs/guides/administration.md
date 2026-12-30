@@ -1,0 +1,58 @@
+# Administer one OmniScenda instance
+
+Start with the exact instance and the action to perform. A FORGE working instance, a hosted FORGE site and production can each have a different database, authority and knowledge edition. A shared code revision does not establish that they share accounts.
+
+## Check access before acting
+
+1. Select the expected site from the protected handover record. Check the HTTPS origin and any outer gateway. Retrieve `GET /openapi.json` to identify advertised interfaces. A public response, a ready probe or the Office login screen proves no account access.
+2. With the named agent's credential supplied by the approved client, use [O01 and O06](../specifications/current/access.md#supervisor-identity-and-limits). Match the expected actor and supervisor flag, selected domain, granted actions, ceilings and expiry. Check revocations. Do not copy credentials into prompts, arguments, URLs, logs or Git.
+3. Use a separate [inspection identity](../../app/manual/campaign.md#supervision) at `/office/inspection` for browser reads. The session expires within 15 minutes. Use the designated API identity for authorized controls. The founder, an editorial agent and a hosting account cannot substitute for a successful check as the supervisor.
+4. Record the observed instance, actor reference, scope, time, expiry, authorization owner, custody reference and last verified result privately. At handover check them again. A receipt from a different host or operator cannot establish current access.
+
+| Observation | Interpretation and next step |
+|---|---|
+| Correct actor, required action missing | Authentication succeeded. Check the selected domain, role eligibility and grants. An action outside the role requires a design decision before delegation. |
+| Missing key or HTTP 401 | Identity unconfirmed. Verify the origin first. The authorized founder can check the paginated O02 directory by verified reference, including suspended, expired and unkeyed identities. No automatic registration. |
+| HTTP 403 | Identify whether the gateway, origin check, account suspension, role or domain refused access. Do not assume the account is absent or change clients to evade the denial. |
+| Timeout, unknown destination or incomplete directory | Report unknown and retain the prior evidence with its timestamp. Do not reuse the credential on a different destination. |
+| Existing account without a usable credential | Follow [account recovery](../../app/manual/accounts.md#credentials-on-a-recovered-instance) when applicable. A suspension and a lost key are different problems. A personal renewal route cannot rotate an agent key. |
+
+An independent remote lookup after loss of access remains [target work](../specifications/target/administration.md#identify-the-supervisor-remotely). A founder-assisted check is useful evidence of existence but leaves supervisor autonomy unverified.
+
+## Operations and boundaries
+
+The local [knowledge supervisor script](../../scripts/dev/knowledges.py) uses the instance founder for its application operations. Its success cannot establish the named agent's permissions. Do not use it to bypass a refusal.
+
+| Need | Current entry point | Evidence and limits |
+|---|---|---|
+| Inspect shared programmes | [Campaign](../../app/manual/campaign.md#supervision), A02/A03, W11, A09 and A16 | Inspect the relevant plan revision, upcoming windows, runs, capacity and pending reservations across creators within the granted domain. |
+| Change authorized scheduling | [Programmes](../../app/manual/programmes.md#plans-and-runs), A04–A08, W12 | Simulate first when relevant. Recheck approval, limits, occurrence and receipt. A06 stops a programme. A07 requires explicit authority to resume. Neither controls Git exchange. |
+| Inspect or commission titles | [Title queue](../specifications/current/exchange.md#acquiring-by-title), K01–K05 | Use K01 for status. A commission, stop, choice or request for missing writings requires its own authority. Distinguish queued, running, reviewed, published and transferred. A diagnostic must not start a writing. |
+| Investigate an incident | [Access matrix](../specifications/current/access.md), O12, O13 and O20 | Audit, metrics and health have their own permissions. The [supervisor allowlist](../../app/bin/v1_supervision.py) excludes these operations. Request bounded, redacted project evidence through a separately authorized route. |
+| Inspect backups or restore | [Recovery guide](recovery.md), O24–O26 | Local only. The instance owner verifies an isolated restore against the latest trusted checkpoint before a separately approved switch. Reconcile unsent knowledge, keys, suspended actors and unsettled reservations. |
+
+For a failed task, preserve its identifier, last confirmed step, accounting, failure category and next safe action. Distinguish a source refusal from a DNS, certificate, provider or local worker failure. Check the provider window and its age. An unavailable measurement is unknown. Check worker activity and the outcome of an earlier request before retrying. Report unresolved failures to the supervisor and operator.
+
+## Code and knowledge delivery
+
+| Path | How to inspect it | How to interpret a change |
+|---|---|---|
+| Application | Compare the hosted release receipt and observed revision with the [version register](../project/versions.md). With separate hosting authorization, the [deployment status tool](../../scripts/dev/tracking/README.md#operator-decisions) checks the pending request. | The host deploys a stable tag bound to an exact commit after the [operator decision](../governance/supervision.md#production-decision). A submitted or approved request still needs completion and post-deployment checks. |
+| Knowledge | On an authorized installation, from `app/` use `python3 -IB bin/knowledge_exchange.py status` with the instance's [exchange settings](../specifications/current/exchange.md#settings). Compare the active edition, receipt and remote revision where available. | The exchange service manages the knowledge branch. A local commit, a confirmed send, receipt by another instance and an active reader edition are distinct. Matching public counts cannot establish a commit. |
+
+The host may reject incompatible image or volume changes. Keep the existing web and network-isolated decoder contract until a replacement is approved. Record the reason for refusal and the required host capability. After deployment verify the actual revision, readiness, representative public and restricted responses, component health and recent project errors within available access. Preserve the last confirmed state when a check is unavailable.
+
+For an authorized local exchange, `receive` and `send` can change stored state. Check for pending sends, conflicting revisions and withdrawals first. The service setting `OS_KNOWLEDGE_EXCHANGE=off` disables transfers. A configuration value alone does not prove the running service applied it. Verify the effective mode and last outcome before reporting a stop. Follow [interruption recovery](../specifications/current/exchange.md#stopping-and-restarting) when a receipt is missing. Never force a branch update to settle an unknown outcome.
+
+Restoring an older release does not rewind the knowledge edition. Ordinary exchange retains higher revisions and withdrawals. Remote one-time synchronization, switching automation via API and independent rollbacks by tag, commit or branch are [target requirements](../specifications/target/administration.md#select-and-restore-versions-independently). Do not advertise them as current commands.
+
+## Tools to maintain
+
+| Repeated task | Reuse today | Remaining need |
+|---|---|---|
+| Find interfaces and check documentation | [Operation lookup](../../tools/dev/README.md), `python3 -IB tools/dev/docs.py check`, [specification checks](../../tools/dev/spec-integrity.md) | Compare active coverage to the accepted journey. Presence, link and integrity checks alone cannot prove it. |
+| Compare catalogues | [Offline comparison](../../tools/dev/reconcile-catalogues.md) and authorized reader inventories | A reusable remote comparison should list one stable ID per line, sorted by ID, with title and revision. Report missing, extra and changed records, the compared editions and incomplete reads. Avoid comparing a partial export to a full inventory. |
+| Prove administrative capability | Account operations above, [host preflight](../../tools/dev/check-host.py) and [service status](../specifications/current/exchange.md#settings) | A versioned client for the authenticated OS API must distinguish implemented, granted and actually verified actions per instance. No fallback to founder privileges. |
+| Track work and recover it | [Supervisor tools](../../scripts/dev/agents/README.md), [usage](../../scripts/dev/agents/usage.md) and [handover](../../notes/operations.md) | Keep unavailable tokens, resets or compactions unknown. Attribute shared quota windows separately from measured work. |
+
+These are responsibilities for the [maintenance review](../governance/README.md#maintaining-code-and-documentation). Proposals in the last column confer no permission to implement or operate them.

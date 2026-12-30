@@ -4,6 +4,7 @@ These are questions and responsibilities for a future plan. No entry authorizes 
 
 | State | Outcome | Next evidence or decision |
 |---|---|---|
+| Requested | [Authenticated remote administration](../docs/specifications/target/administration.md) | Qualify the named account independently on each instance. Use the [operations guide](../docs/guides/administration.md) to separate proven actions, missing rights and missing tools. |
 | Pending | Prevent stale transfers and uncommissioned automatic resumption | Cover replaced approvals on unchanged revisions and interrupted services without a stop marker. See [preflight](operations.md#read-only-preflight). |
 | Pending | Rejoin an open supervisor window and qualify phone acknowledgement | [Live takeover criteria](../docs/specifications/target/succession.md). Preserve each conversation. |
 | Pending | Reconcile branches, worktrees and interrupted development | Determine uniqueness against both permanent tips, outstanding changes and exchange dependencies. Keep a proposed scope separate from a decision. |

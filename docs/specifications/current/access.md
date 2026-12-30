@@ -1,5 +1,19 @@
 # Access and transport
 
+## Supervisor identity and limits
+
+The [account service](../../../app/bin/v1_accounts.py) stores named actors, credential fingerprints and grants in the instance's private [application store](../../../app/bin/v1_core.py), under `OS_PRIVATE_HOME`. A named key stays with its client. The founder credential has separate custody. A local command that acts as founder does not establish a named supervisor's identity on this or another instance.
+
+| Authenticated request | What it establishes |
+|---|---|
+| `GET /v1/me` (O01) | Current actor, kind, controller, supervisor flag when applicable, account expiry, selected domain and effective actions and ceilings. |
+| `GET /v1/grants` (O06) | A named actor can list its own grants in the selected domain. Check expiry and revocation as well as action membership. |
+| `GET /v1/actors` (O02) | Founder-only, paginated account inventory. Check the expected identity reference, registration domain, projected status and whether a key is required. |
+
+O03 registers an agent with a unique verified reference. The [supervisor role](../../../app/bin/v1_supervision.py) controls itself and cannot carry an editorial role. The founder delegates a subset of eligible actions by domain, ceiling and expiry. O04 and O05 suspend and restore access. O08 revokes a grant. A global suspension prevents authentication. A domain suspension can deny just that scope. A named agent cannot renew its own key through the personal O27 route. Account recovery and key replacement have [separate requirements](../../../app/manual/accounts.md).
+
+Use the [operations guide](../../guides/administration.md) to interpret missing evidence. The [target remote account check](../target/administration.md#identify-the-supervisor-remotely) covers the case where ordinary authentication fails.
+
 ## Delegated editorial accounts
 
 The 21 December editorial revision extends O03 with an optional `editorialRole` for named agents. Choose exactly one of author, verifier, reviewer or validator and omit the controller. Each has a distinct identity and controls its own actions. Use O07 for explicit operations, expiry, ceiling and domain. Roles carry no implicit grants. A programme service may use the author as controller for execution. Suspension or expiry of that author stops the service. Human and legacy accounts retain their controller model. The [account guide](../../../app/manual/accounts.md) gives the operation matrix, registration fields and errors. The [historical editorial path](../../../app/manual/legacy.md) now supports separately authorized agent validation of eligible corrections and withdrawals.

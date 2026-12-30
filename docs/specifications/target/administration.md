@@ -25,6 +25,12 @@ Start with [existing account operations](../../../app/manual/accounts.md) and [s
 
 For knowledge exchange, show the configured source, actual edition, received revision, last successful transfer, pending changes and conflicts. Request an immediate synchronization, disable automatic exchange and re-enable it independently of the acquisition queue. Report work already in flight. A restart must preserve the chosen automatic mode. A scheduled check while disabled must not import changes. Define how a deliberate one-time synchronization behaves while paused before implementation. Follow the [exchange rules](exchange.md) for admission, withdrawals and competing revisions.
 
+## Diagnose failures and prepare recovery
+
+**Required outcome.** From the supervisor tools, inspect the installed versions and component health, request recent project errors and see whether the scheduler, writer, exchange and decoder are working. Include time of observation, last success, unavailable signals and the affected instance. A successful public page alone cannot establish worker health. An empty error list with no telemetry must be distinguishable from a healthy observation period.
+
+**Proposed controls.** Use bounded time ranges, redaction and least-privilege queries for a single project. Correlate an interrupted action with its receipt and later outcome. Before a destructive recovery, identify the latest verified backup, its coverage and missing state. Preview an isolated restore and check withdrawals, unsent work, outstanding quota, grants and session invalidation. Identify who can authorize the switch and undo it. Preserve a safe copy if verification fails. Remote backup creation, restoration and emergency account management need explicit authority decisions.
+
 ## Select and restore versions independently
 
 **Operator outcomes.** Show the deployed code revision and the active knowledge edition separately. For either, select a tag, commit or branch, inspect what would change, request deployment and return to a previous version. Verify what actually became active. A code rollback must preserve the selected knowledge edition and a knowledge rollback must leave the code unchanged.

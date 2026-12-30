@@ -2,7 +2,9 @@
 
 Every item of the project that is not delivered, with its proposed version where known. The [items already done](../current/progress.md) and these make the whole. `python3 -IB tools/dev/progress.py` counts them and moves them: an item leaves this list in the commit that delivers it. Titles and domains use the language of the operator. Version assignments are planning data, not permission to resume stopped work.
 
-Version in progress: 1.6.0
+The working number below is for planning. It can have no assigned development items. An older version on an unfinished row records its original scope. See the [release register](../../project/versions.md) for what was actually in service and which outcomes remained open.
+
+Version in progress: 1.6.1
 
 | ID | Domain | Item | Version | Request |
 | --- | --- | --- | --- | --- |
@@ -37,3 +39,7 @@ Version in progress: 1.6.0
 | T30 | Administrer | Piloter les travaux et diagnostiquer les incidents par API authentifiée | | [administration.md](administration.md) |
 | T31 | Administrer | Synchroniser les connaissances à la demande et maîtriser le mode automatique | | [administration.md](administration.md) |
 | T32 | Administrer | Choisir et restaurer séparément les versions du code et des connaissances | | [administration.md](administration.md) |
+| T33 | Lire | Relier le bon sujet à Wikipédia et aux institutions reconnues | | [decisions.md](decisions.md) |
+| T34 | Contrôler | Retirer ou remplacer les liens vers un service fermé | | [decisions.md](decisions.md) |
+| T35 | Écrire | Rapprocher les découvertes faites en travaillant des sujets et demandes existants | | [acquisition.md](acquisition.md) |
+| T36 | File | Programmer des volumes variables et des interruptions avec reprise du rythme | | [acquisition.md](acquisition.md) |

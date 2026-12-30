@@ -7,6 +7,7 @@
 | Contributor | [Propose and revise evidence](../../app/manual/contribute-web.md) | Personal account with domain grants. |
 | Reviewer or editor | [Examine and reconsider a decision](review.md) | Separate review and decision authority. |
 | Application operator | [Install locally](../../app/install.md) or [host behind HTTPS](../../app/hosting.md) | OS access. Application administration uses a separate key. |
+| Project supervisor | [Check access and administer an instance](administration.md) | Identify the instance, its named account and grants before relying on any operation. |
 | Recovery operator | [Restore safely](recovery.md) | Filesystem access, trusted checkpoint and new access material. |
 | Integration developer | [Inspect interfaces and credentials](../specifications/current/access.md) | Varies by operation. |
 | Development supervisor | [Start a session and commission work](../../tools/dev/README.md) | Host account, approved Git access and separate client login. |
