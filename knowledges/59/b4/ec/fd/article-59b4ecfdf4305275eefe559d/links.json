@@ -1,9 +1,34 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "c4b6d2394facb67b3098ba6a0f14ce747cdb9aced33830247c77ef86ecb0d491": [
+      [
+        258,
+        283,
+        "article-adb80704448e5c8b2ed63ea9"
+      ]
+    ],
+    "053cf20d594c45c9a17186a0ed09751e32137b8d44b2fd8c18d8743f30a46fe9": [
+      [
+        159,
+        164,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "refused": {
+    "c4b6d2394facb67b3098ba6a0f14ce747cdb9aced33830247c77ef86ecb0d491": [
+      [
+        342,
+        348,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Traité de Versailles",
+    "proper": true,
     "forms": [
+      "Traité de Versailles",
       "Traité de Versailles de 1919"
     ]
   }
