@@ -3,13 +3,12 @@
   "meaning": "En bio-informatique, l’identification des types cellulaires consiste à attribuer une identité aux cellules ou aux groupes de cellules à partir de leurs profils moléculaires.",
   "navigation": {
     "trails": {
-      "source-8d96f2b4d54d28cb3dbc6290": {
-        "via": "europepmc",
-        "passage": "PMC11488977 body 3",
-        "pmc": "PMC11488977",
-        "doi": "10.1093/bioinformatics/btae569",
-        "journal": "Bioinformatics",
-        "year": "2024"
+      "source-123cb68b2e968c422e378293": {
+        "passage": "PMC7007675 body 14",
+        "pmc": "PMC7007675",
+        "doi": "10.1186/s13059-020-1926-6",
+        "journal": "Genome Biology",
+        "year": "2020"
       },
       "source-587b68b35cb543ff9c3cbb40": {
         "via": "europepmc",
@@ -18,6 +17,14 @@
         "doi": "10.1371/journal.pcbi.1011261",
         "journal": "PLOS Computational Biology",
         "year": "2023"
+      },
+      "source-8d96f2b4d54d28cb3dbc6290": {
+        "via": "europepmc",
+        "passage": "PMC11488977 body 3",
+        "pmc": "PMC11488977",
+        "doi": "10.1093/bioinformatics/btae569",
+        "journal": "Bioinformatics",
+        "year": "2024"
       },
       "source-b2934f896a77e1496788bc0a": {
         "via": "europepmc",
@@ -34,15 +41,76 @@
         "doi": "10.1093/gpbjnl/qzaf108",
         "journal": "Genomics, Proteomics & Bioinformatics",
         "year": "2025"
-      },
-      "source-123cb68b2e968c422e378293": {
-        "passage": "PMC7007675 body 14",
-        "pmc": "PMC7007675",
-        "doi": "10.1186/s13059-020-1926-6",
-        "journal": "Genome Biology",
-        "year": "2020"
       }
-    }
+    },
+    "references": {
+      "subject-3189af9fbda4e82a9d94a7db": {
+        "title": "Marqueurs moléculaires des types cellulaires",
+        "sense": "Marqueurs moléculaires des types cellulaires (indices moléculaires servant à distinguer les types cellulaires)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "b3b53f3cd8b27819ddff01ed5943fd8828efcec8d01d27f154b100d1eb3db322",
+          "refs": [
+            "source-123cb68b2e968c422e378293",
+            "source-8d96f2b4d54d28cb3dbc6290"
+          ]
+        }
+      },
+      "subject-b7912c38a47f830eb3674c33": {
+        "title": "Ontologies cellulaires",
+        "sense": "Ontologies cellulaires (classification des types cellulaires et de leurs relations)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "83930f804b89ba02af27ea572464fdf6e1bdfc96c505897235bb961fdee6f9e5",
+          "refs": [
+            "source-b2934f896a77e1496788bc0a",
+            "source-587b68b35cb543ff9c3cbb40",
+            "source-123cb68b2e968c422e378293"
+          ]
+        }
+      },
+      "subject-c2ea43e29eeb08427dd74eee": {
+        "title": "Profils moléculaires cellulaires",
+        "sense": "Profils moléculaires cellulaires (mesures de caractéristiques moléculaires des cellules)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "9e86603a2c038855ecedcecb05e7f02e4baf4f133483fae8fa65cddb813090f4",
+          "refs": [
+            "source-8d96f2b4d54d28cb3dbc6290",
+            "source-587b68b35cb543ff9c3cbb40",
+            "source-b2934f896a77e1496788bc0a",
+            "source-c736ac0dd4b7c5386440c29b"
+          ]
+        }
+      },
+      "subject-f15bbf35fed9a4c2640b2671": {
+        "title": "Annotation bio-informatique",
+        "sense": "Annotation bio-informatique (attribution d’une identité ou d’une fonction à des données biologiques)",
+        "name": "",
+        "kind": "is_a",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "9e86603a2c038855ecedcecb05e7f02e4baf4f133483fae8fa65cddb813090f4",
+          "refs": [
+            "source-8d96f2b4d54d28cb3dbc6290",
+            "source-587b68b35cb543ff9c3cbb40",
+            "source-b2934f896a77e1496788bc0a",
+            "source-c736ac0dd4b7c5386440c29b"
+          ]
+        }
+      }
+    },
+    "binding": "subject-35c102bc4a5ce829ddda2d22"
   },
   "format": 1,
   "origin": "forge",
