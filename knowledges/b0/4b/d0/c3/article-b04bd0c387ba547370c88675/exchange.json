@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "L’alphabet grec est le système d’écriture alphabétique utilisé pour noter la langue grecque depuis l’Antiquité.",
+  "navigation": {
+    "trails": {
+      "source-433a33061540d9bb7953b4bd": {
+        "passage": "paragraph 6"
+      },
+      "source-93b21a581032fe4470d1ac62": {
+        "passage": "paragraph 5"
+      },
+      "source-637bf976a1c2494e1caf94b7": {
+        "passage": "paragraph 9"
+      },
+      "source-1d168f0dc66ce0e4a66e2b26": {
+        "passage": "paragraph 7"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "langues/ecritures",
+  "alias": "alphabet-grec",
+  "filename": "article-b04bd0c387ba547370c88675.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "60eacf70ba42c9b47c6cd2b1cfe8eb3ea2af8b58559a006c66b48fb8e5d244ce",
+    "layout.json": "1a22cc74d8ac69bd8e5a1d950bafcdbb69672424dc84575d1c80b41f0dca8226",
+    "record.json": "299480f5cb519ec2d1dd9e521b051b93b76e20bbb2c33632896b9f7728ef0ce3"
+  }
+}
