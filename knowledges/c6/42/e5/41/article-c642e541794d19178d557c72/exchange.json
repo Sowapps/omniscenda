@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "L’Amazone est un fleuve d’Amérique du Sud qui traverse le Pérou, la Colombie et le Brésil avant de se jeter dans l’océan Atlantique.",
+  "navigation": {
+    "trails": {
+      "source-de4e5405a342428f7eb674b5": {
+        "via": "europepmc",
+        "passage": "PMC7463004 body 1",
+        "pmc": "PMC7463004",
+        "doi": "10.1038/s41467-020-18187-0",
+        "journal": "Nature Communications",
+        "year": "2020"
+      },
+      "source-33612fd48f690f0df70a101f": {
+        "passage": "PMC6155052 body 2",
+        "pmc": "PMC6155052",
+        "doi": "10.1126/sciadv.aat8785",
+        "journal": "Science Advances",
+        "year": "2018"
+      },
+      "source-d03454edc25b6b794de3de6f": {
+        "via": "europepmc",
+        "passage": "PMC4680609 abstract 1",
+        "pmc": "PMC4680609",
+        "doi": "10.1098/rsos.150299",
+        "journal": "Royal Society Open Science",
+        "year": "2015"
+      },
+      "source-2b41196dd8f5abb36b9020b8": {
+        "via": "europepmc",
+        "passage": "PMC10446047 body 3",
+        "pmc": "PMC10446047",
+        "doi": "10.12688/openreseurope.15747.1",
+        "journal": "Open Research Europe",
+        "year": "2023"
+      },
+      "source-f98bcc8424d9c76bc725a3c1": {
+        "passage": "PMC6107634 abstract 1",
+        "pmc": "PMC6107634",
+        "doi": "10.1038/s41467-018-05921-y",
+        "journal": "Nature Communications",
+        "year": "2018"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/cours-d-eau",
+  "alias": "amazone-fleuve",
+  "filename": "article-c642e541794d19178d557c72.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "321edffe6ee72a72f84b905b189ee0c966aa5ee337d29a58a68d92673085198f",
+    "layout.json": "0960709c980206572f5e23d2e15a2f2f63cba375d783c0740537afbecd7f06b9",
+    "links.json": "4d86372e0a3cd713212d5a2c2893357ca593737c78a7a05811fd4d7392416e5a",
+    "record.json": "adf2b46b377a3407d00e6794b6f7163ff54e1c6548c13396ca983f3d006f7be0"
+  }
+}

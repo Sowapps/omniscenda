@@ -1,0 +1,28 @@
+{
+  "texts": {},
+  "refused": {
+    "06a2cd64fd31e6c73f4b9fc20b5256c92762de61c769da2e157b96131746d5e4": [
+      [
+        297,
+        303,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "5c50768409025a33a4c1f4a622fcd57c63ab9b2bc07d2a9b7b5f736e1315940f": [
+      [
+        342,
+        348,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Amazone (fleuve)",
+    "proper": true,
+    "forms": [
+      "Amazone",
+      "l’Amazone",
+      "le fleuve Amazone"
+    ]
+  }
+}
