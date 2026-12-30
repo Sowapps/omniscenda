@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f113f29948e7e4a5a972d99383a0e436369ec20f5ddbc5627e5b5b9e524a28e8": [
+      [
+        1130,
+        1137,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Lac Tahoe",
     "proper": true,
