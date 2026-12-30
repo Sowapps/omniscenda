@@ -429,7 +429,10 @@ def named(schema, name):
 def split(prompt):
     """Separate the recorded request from the works OS opened for this turn."""
     data, end = json.JSONDecoder().raw_decode(prompt)
-    attached = prompt[end:].partition("\n[")[2]
+    context, marker, guidance = prompt[end:].partition("\nAcquisition allowance: ")
+    if marker:
+        assert "Remaining across roles:" in guidance and "seconds. Reuse opened evidence." in guidance
+    attached = context.partition("\n[")[2]
     return data, json.loads("[" + attached) if attached else []
 
 
