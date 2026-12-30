@@ -6,4 +6,5 @@
 
 - [Galaxie](../../e3/c1/10/fa/article-e3c110fa22d459185e82652d/README.md)
 - [Matière noire](../../24/e8/06/d3/article-24e806d33fb921580686ff1d/README.md)
+- [Voie lactée](../../9b/fc/a1/d6/article-9bfca1d6613742464270b5fc/README.md)
 - [Étoile](../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md)

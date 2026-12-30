@@ -12,6 +12,7 @@
 - [Pluton](../../b5/ae/1a/2f/article-b5ae1a2fc46a5e0566bd90b9/README.md)
 - [Saturne](../../3d/98/9b/65/article-3d989b659ee06d6d46f38b81/README.md)
 - [Soleil](../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md)
+- [Système solaire](../../34/0d/ae/ba/article-340daeba50d2fdc375abafec/README.md)
 - [Terre](../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md)
 - [Titan](../../6c/fe/4d/40/article-6cfe4d40be72a61164ff620b/README.md)
 - [Uranus](../../9a/cc/e3/6f/article-9acce36ffb6ccf14357a763e/README.md)

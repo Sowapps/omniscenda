@@ -9,4 +9,5 @@
 - [Le 19e amendement et le suffrage féminin aux États-Unis (1920)](../../c6/30/10/25/article-c63010250223dc7c49943aa6/README.md)
 - [Proclamation d’émancipation de Lincoln aux États-Unis en 1863](../../3b/39/e7/2a/article-3b39e72a74dfd4079a728b56/README.md)
 - [Traité de cession de la Louisiane signé à Paris en 1803](../../4d/be/db/71/article-4dbedb71d0aec0beeb826206/README.md)
+- [Traité de Versailles](../../59/b4/ec/fd/article-59b4ecfdf4305275eefe559d/README.md)
 - [Treizième amendement à la Constitution des États-Unis, ratifié en 1865](../../d2/ca/3f/49/article-d2ca3f49d7e88024bce20504/README.md)

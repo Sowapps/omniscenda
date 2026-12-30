@@ -20,6 +20,7 @@
 - [Langues](navigation/langues/README.md)
 - [Mathématiques](navigation/mathematiques/README.md)
 - [Médecine](navigation/medecine/README.md)
+- [Personnalités](navigation/personnalites/README.md)
 - [Philosophie](navigation/philosophie/README.md)
 - [Physique](navigation/physique/README.md)
 - [Société](navigation/societe/README.md)
