@@ -23,9 +23,36 @@
         1487,
         "article-192042714ccef614f72bd932"
       ]
+    ],
+    "4454717c7df5a73b396a28e9b43382729181f366cb3ff943dc2f11d38375924a": [
+      [
+        414,
+        430,
+        "article-340daeba50d2fdc375abafec"
+      ]
+    ],
+    "69690a0f17b3f5695d2327327dc0c39d3f025656b3be1c72393308c98a5b2e28": [
+      [
+        151,
+        174,
+        "article-f74efac2263bd5860f32d2c6"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "33bbe570ad32bd89b11009c2787a2a96d0ac2a49603d191c91d0992aa49c1942": [
+      [
+        59,
+        64,
+        "article-2845e0bed96647f473a2539f"
+      ],
+      [
+        360,
+        365,
+        "article-2845e0bed96647f473a2539f"
+      ]
+    ]
+  },
   "names": {
     "title": "Mars",
     "proper": true,
