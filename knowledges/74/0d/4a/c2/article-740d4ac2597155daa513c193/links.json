@@ -77,7 +77,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "a44d3156686224e75d5a33eb5676d19dcab360e86e3e2ec732d342f033d5b6b2": [
+      [
+        472,
+        481,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ],
+    "5769c331308b7107f1270174a4cec5be0451e64689eaaee250b00ce81f2a6644": [
+      [
+        97,
+        106,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ]
+  },
   "names": {
     "title": "URI",
     "proper": true,
