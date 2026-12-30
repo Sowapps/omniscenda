@@ -2,6 +2,14 @@
 
 ## Supervisor identity and limits
 
+H02 retains a measured subscription window even when its ceiling prevents dispatch. The admission decision and the observation remain separate.
+
+The client distinguishes valid authentication from a verified binding and denies control without both. Each client request identifies the expected installation. A supervisor's HTTP write requires the local binding and correct instance header, even after restart. For a bound installation the server also verifies the designated supervisor reference and domain for supervisor reads and controls, including programme commands. These checks precede replay. H02 distinguishes the title scheduler's last observed poll from a writer heartbeat. A missing or stale scheduler observation is unknown.
+
+Granted H02 reads a bounded, domain-filtered application error report and component observations. It excludes identities, payloads and server logs. The operational client reuses existing programme controls and their pause protections. Missing or stale measurements remain unknown. See the [diagnostic guide](../../guides/administration.md#remote-operations).
+
+The [administration client](../../../app/bin/admin.py) checks O01 and all pages of O06 against H01 (`GET /v1/administration/identity`). An independently granted observer can check the configured reference on the same instance and domain, even after the supervisor credential stops working. A refused or unavailable observation does not establish absence. The [setup procedure](../../guides/administration.md#bind-the-instance) and [two-origin trial](../../../app/tests/v1-administration.py) cover separation, expiry, revoked access and client handover.
+
 The [account service](../../../app/bin/v1_accounts.py) stores named actors, credential fingerprints and grants in the instance's private [application store](../../../app/bin/v1_core.py), under `OS_PRIVATE_HOME`. A named key stays with its client. The founder credential has separate custody. A local command that acts as founder does not establish a named supervisor's identity on this or another instance.
 
 | Authenticated request | What it establishes |

@@ -224,6 +224,9 @@ def _delegable_operations(row):
     allowed = _actor_operations() - FOUNDER_ONLY - SELF_ACTIONS
     if is_supervisor(row):
         return allowed & (READ_ACTIONS | CONTROL_ACTIONS)
+    if row["kind"] != "service":
+        allowed -= {"H01"}
+    allowed = {op for op in allowed if not op.startswith("H") or op == "H01"}
     if row.get("programmeWorker"):
         return allowed & {"A08", "A09", "A10", "A18", "A27", "R02", "W05", "W06", "W07", "W08",
                           "W09", "W10", "W11", "G04"}
@@ -313,6 +316,19 @@ def _page_params(data):
 def _whoami(ctx, data, actor):
     _known_fields(data)
     return dict(actor, domain=ctx.domain, ceilings=actor.get("ceilings", {}))
+
+
+def account_status(ctx, reference):
+    """Only for the configured supervisor, after checking the lookup grant."""
+    for _, row in ctx.scan("actor", global_scope=True):
+        if row["identityRef"] == reference:
+            if not is_supervisor(row):
+                return {"status": "identity-conflict"}
+            keyed = any(key["principal"] == row["id"] and _live(key, ctx.now)
+                        for _, key in ctx.scan("accountKey", global_scope=True))
+            return {"status": _activity(ctx, row, ctx.domain), "actorId": row["id"],
+                    "expires": row["expires"], "keyRequired": not keyed}
+    return {"status": "absent"}
 
 
 def _list_actors(ctx, data, actor):

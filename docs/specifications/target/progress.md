@@ -4,7 +4,7 @@ Every item of the project that is not delivered, with its proposed version where
 
 The working number below is for planning. It can have no assigned development items. An older version on an unfinished row records its original scope. See the [release register](../../project/versions.md) for what was actually in service and which outcomes remained open.
 
-Version in progress: 1.6.1
+Version in progress: 1.7.0
 
 | ID | Domain | Item | Version | Request |
 | --- | --- | --- | --- | --- |
@@ -35,10 +35,6 @@ Version in progress: 1.6.1
 | T27 | Socle | Rester léger jusqu'à 5 000 fiches | | [performance.md](performance.md) |
 | T28 | Questions | Comptes et questions du projet sur le site de la forge | | [access.md](access.md) |
 | D25 | Écrire | Écriture moins coûteuse à qualité égale | 1.6.0 | [cost.md](cost.md) |
-| T29 | Administrer | Vérifier à distance le compte du superviseur et ses droits sur chaque instance | | [administration.md](administration.md) |
-| T30 | Administrer | Piloter les travaux et diagnostiquer les incidents par API authentifiée | | [administration.md](administration.md) |
-| T31 | Administrer | Synchroniser les connaissances à la demande et maîtriser le mode automatique | | [administration.md](administration.md) |
-| T32 | Administrer | Choisir et restaurer séparément les versions du code et des connaissances | | [administration.md](administration.md) |
 | T33 | Lire | Relier le bon sujet à Wikipédia et aux institutions reconnues | | [decisions.md](decisions.md) |
 | T34 | Contrôler | Retirer ou remplacer les liens vers un service fermé | | [decisions.md](decisions.md) |
 | T35 | Écrire | Rapprocher les découvertes faites en travaillant des sujets et demandes existants | | [acquisition.md](acquisition.md) |

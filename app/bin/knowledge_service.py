@@ -29,6 +29,7 @@ from study_run import DEFAULTS, adopt, end  # noqa: E402
 from v1_core import Context, Problem, connect  # noqa: E402
 import activity  # noqa: E402
 import host_room  # noqa: E402
+import exchange_control  # noqa: E402
 import study_run  # noqa: E402
 import v1_questions as questions  # noqa: E402
 import v1_titles as titles  # noqa: E402
@@ -143,7 +144,10 @@ class Service:
         if publication:
             shown["publication"] = publication
         row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), model=self.model["available"],
-                   blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown)
+                   blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown,
+                   windows=self.model.get("windows"), measured=int(self.probed) or None)
+        if exchange_control.configured(self.home):
+            row["instance"] = exchange_control.binding(self.home)["instance"]
         write(self.home / titles.SIGN, json.dumps(row).encode())
 
     # The exchange, with the key
@@ -151,19 +155,32 @@ class Service:
     def exchange_enabled(self):
         return bool(self.exchange.remote) and os.environ.get("OS_KNOWLEDGE_EXCHANGE") != "off"
 
-    def trade(self, action):
+    def trade(self, action, *, manual=False):
         """An exchange that fails is reported and tried again later. Nothing else stops."""
+        monitored = exchange_control.configured(self.home)
+        if monitored:
+            self.exchange_signal(action)
+        else:
+            self.exchange.observer = None
         try:
+            if not manual and not exchange_control.automatic(self):
+                return None
+            if action == "receive" and monitored and not manual and self.exchange.status().get("historical"):
+                return self.exchange.receive(resumed=True)
             return getattr(self.exchange, action)()
         except FAULTS as reason:
             self.exchange_problem(action, reason)
             return None
+        finally:
+            if monitored:
+                self.exchange_signal()
 
     def exchange_problem(self, action, reason):
         self.say(f"exchange {action}: {reason}")
         try:
             problem = titles.readable(reason)
-            self.exchange.status(problem=problem, **({"sendProblem": problem} if action == "send" else {}))
+            self.exchange.status(problem=problem, lastErrorAt=int(self.clock()),
+                                 **({"sendProblem": problem} if action == "send" else {}))
         except (OSError, ValueError):
             pass
 
@@ -171,6 +188,8 @@ class Service:
         """Only the exchange owner, under its role lock. Never consult or resume the title queue."""
         if not self.exchange_enabled():
             return "exchange disabled"
+        if not exchange_control.automatic(self):
+            return "exchange paused"
         self.exchange.deadline = time.monotonic() + FINAL_SEND
         if stop_by is not None:
             self.exchange.deadline = min(self.exchange.deadline, stop_by)
@@ -185,6 +204,8 @@ class Service:
                 return "publication conflict, both versions kept"
             if state.get("sendProblem"):
                 return "publication unconfirmed, check exchange status"
+            if pending and not self.exchange.push_acknowledged:
+                return "remote up to date, no new push acknowledged"
             return "publication confirmed" if pending else "nothing to send"
         except FAULTS as reason:
             self.exchange_problem("send", reason)
@@ -194,11 +215,15 @@ class Service:
 
     def step_exchange(self):
         """Receive every hour or when a title asks for it. Send a full batch, an old one, or the last of a series."""
-        if not self.exchange_enabled():
+        self.exchange_signal()
+        if exchange_control.configured(self.home) and exchange_control.process(self):
+            self.exchange_signal()
+            return False
+        if not self.exchange_enabled() or not exchange_control.automatic(self):
             return False
         state, now = self.exchange.status(), self.clock()
         tried = state.get("tried") or 0
-        if now - tried >= RECEIVE or (state.get("wanted") or 0) > tried:
+        if now - tried >= RECEIVE or (state.get("wanted") or 0) > tried or state.get("historical"):
             self.exchange.status(tried=int(now) + 1)
             self.trade("receive")
         waiting = len(self.exchange.waiting())
@@ -208,6 +233,33 @@ class Service:
             self.exchange.status(pushed=int(now))
             self.trade("send")
         return False
+
+    def exchange_signal(self, busy=None):
+        if not exchange_control.configured(self.home):
+            return
+        from knowledge_exchange import REMOTE
+        state = self.exchange.status()
+        now = int(self.clock())
+        exchange = self.exchange
+        remote = exchange.tip(REMOTE) if (exchange.repository / "HEAD").exists() else None
+        source = exchange.source()
+        instance = exchange_control.installation(self.home, exchange)["instance"]
+        if busy:
+            exchange.observer = instance
+        def here(name):
+            return state.get(name) if source and state.get(name + "AtSource") == [instance, source] else None
+        payload = dict(seen=now, instance=instance,
+                       received=here("received"), sent=here("sent"), sending=here("sending"),
+                       sentCommit=state.get("sentCommit") if here("sent") else None,
+                       observed=here("observed"),
+                       observedCommit=state.get("observedCommit") if here("observed") else None,
+                       receivedFrom=source if here("received") else None, sentTo=source if here("sent") else None,
+                       busy=busy, automatic=exchange_control.automatic(self), source=source,
+                       problem=bool(here("problem") or here("sendProblem")),
+                       commit=state.get("commit"), remote=remote if here("received") else None, edition=state.get("edition"),
+                       waiting=state.get("waiting"), conflicts=len(state.get("conflicts") or []),
+                       failed=here("lastErrorAt"), stopped=not self.exchange_enabled())
+        write(self.home / "exchange-health.json", json.dumps(payload).encode())
 
     # The writing, with the login of the model
 
@@ -221,6 +273,8 @@ class Service:
     def refresh(self):
         """Ask the exchange for the last knowledges, so that a title published elsewhere is not written again. Never wait long."""
         if not self.exchange_enabled() or self.clock() - (self.exchange.status().get("received") or 0) < FRESH:
+            return
+        if not exchange_control.automatic(self):
             return
         asked = int(self.clock()) + 1
         self.exchange.status(wanted=max(asked, (self.exchange.status().get("tried") or 0) + 1))
@@ -360,8 +414,14 @@ class Service:
             if not self.tidy:
                 self.delivered, self.tidied = 0, self.clock()
 
+    def edition_held(self):
+        state = self.exchange.status()
+        return bool(state.get("historical") or state.get("switching"))
+
     def step_survey(self):
         """Check once that each published text treats the subject of its title. A doubt becomes a question on the page of the requests."""
+        if self.edition_held():
+            return False
         edition, now = self.exchange.current().name, self.clock()
         if self.working or not self.model["available"] or self.surveyed[0] == edition or now - self.surveyed[1] < (LINKING if self.surveyed[0] is None else 0):
             return False
@@ -389,6 +449,8 @@ class Service:
 
     def step_link(self):
         """After the deliveries, never before them: a text is readable without its links."""
+        if self.edition_held():
+            return False
         edition, now = self.exchange.current().name, self.clock()
         if self.working or not self.model["available"] or self.linked[0] == edition or now - self.linked[1] < (LINKING if self.linked[0] is None else 0):
             return False
@@ -480,11 +542,21 @@ class Service:
 
     def take(self):
         """The next title, marked as taken here. True asks for another look, False for a rest. A cut one comes first, because its text is already paid."""
+        if self.edition_held():
+            return False
         now = self.clock()
-        if now - self.probed >= PROBE:
-            self.model, self.probed = self.probe(), now
-        self.pulse()
-        row = self.next()
+        successful = False
+        try:
+            if now - self.probed >= PROBE:
+                self.model, self.probed = self.probe(), now
+            self.pulse()
+            row = self.next()
+            successful = True
+        finally:
+            if exchange_control.configured(self.home):
+                write(self.home / "scheduler-health.json",
+                      json.dumps(dict(seen=int(self.clock()), read=successful,
+                                      instance=exchange_control.binding(self.home)["instance"])).encode())
         if row is None or not self.model["available"] and not row.get("stop"):
             return False  # The row waits, and the page says why.
         self.refresh()
