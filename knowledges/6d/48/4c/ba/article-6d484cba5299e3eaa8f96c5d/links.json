@@ -1,0 +1,25 @@
+{
+  "texts": {},
+  "refused": {
+    "5045d5ef18b8b47bee7dfc6ed2cfa7ad2a111a61adaddf74bab120082f6f054e": [
+      [
+        1050,
+        1057,
+        "article-c1f43f19f527c07e0954eb22"
+      ],
+      [
+        1111,
+        1117,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Vitrail",
+    "proper": false,
+    "forms": [
+      "Vitrail",
+      "vitraux"
+    ]
+  }
+}
