@@ -53,7 +53,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "5f1238e956e6a824141c67dd344583c15d1c5f2ad2b94b3b46e93813086b5650": [
+      [
+        203,
+        216,
+        "article-28ab23853f79a692ffdb7907"
+      ]
+    ]
+  },
   "names": {
     "title": "Sorgho commun",
     "proper": false,
