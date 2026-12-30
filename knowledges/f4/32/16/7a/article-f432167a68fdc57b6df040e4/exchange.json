@@ -1,0 +1,63 @@
+{
+  "clinical": false,
+  "meaning": "En bio-informatique, les mesures biologiques à haut débit désignent un ensemble de techniques qui produisent rapidement un grand nombre de mesures sur des échantillons biologiques.",
+  "navigation": {
+    "trails": {
+      "source-9f6a08e63dfc472a5c519b4e": {
+        "passage": "PMC4482058 abstract 1",
+        "pmc": "PMC4482058",
+        "doi": "10.1093/nar/gkv134",
+        "journal": "Nucleic Acids Research",
+        "year": "2015"
+      },
+      "source-3f5bcefb9df4a018b63b9397": {
+        "via": "europepmc",
+        "passage": "PMC12477089 abstract 1",
+        "pmc": "PMC12477089",
+        "doi": "10.1007/s00204-025-04165-2",
+        "journal": "Archives of Toxicology",
+        "year": "2025"
+      },
+      "source-ef15db08dde9b48703eab98d": {
+        "via": "europepmc",
+        "passage": "PMC11592251 abstract 2",
+        "pmc": "PMC11592251",
+        "doi": "10.3390/biology13110848",
+        "journal": "Biology",
+        "year": "2024"
+      },
+      "source-ee28ed4702e9acc1a4ef2b38": {
+        "via": "europepmc",
+        "passage": "PMC9918030 body 2",
+        "pmc": "PMC9918030",
+        "doi": "10.3390/ijms24032943",
+        "journal": "International Journal of Molecular Sciences",
+        "year": "2023"
+      },
+      "source-f00aaa296c41b97b5309bbed": {
+        "passage": "PMC5418815 abstract 1",
+        "pmc": "PMC5418815",
+        "doi": "10.1186/s13059-017-1215-1",
+        "journal": "Genome Biology",
+        "year": "2017"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "mesures-biologiques-a-haut-debit",
+  "filename": "article-f432167a68fdc57b6df040e4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1137b4c980a97c81159ae863b7e15371caafab4180563ced2187428ad8c99413",
+    "layout.json": "941bc078bad9eb025b1f64c1ba927258388f973a0ab3b2a3421d5a44dbe9dcbe",
+    "record.json": "a6740006ad8c1823842326d9b27f4f7f27227ced25166297aeb0bde25ecb6ce0"
+  }
+}
