@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "Variation biologique (différences propres au matériau biologique plutôt qu’au protocole de mesure)",
+  "navigation": {
+    "trails": {
+      "source-86b9f7856487913fde9e58fc": {
+        "via": "europepmc",
+        "passage": "PMC10270238 abstract 1",
+        "pmc": "PMC10270238",
+        "doi": "10.1515/almed-2020-0063",
+        "journal": "Advances in Laboratory Medicine",
+        "year": "2020"
+      },
+      "source-3a5412704e5e2a47ae50d789": {
+        "passage": "PMC10118799 body 17",
+        "pmc": "PMC10118799",
+        "doi": "10.1590/2359-3997000000272",
+        "journal": "Archives of Endocrinology and Metabolism",
+        "year": "2017"
+      },
+      "source-64344f0df71bbfcd0ea6b0bf": {
+        "via": "europepmc",
+        "passage": "PMC10197502 body 10",
+        "pmc": "PMC10197502",
+        "doi": "10.1515/almed-2020-0029",
+        "journal": "Advances in Laboratory Medicine",
+        "year": "2020"
+      },
+      "source-f51bb9b7314af01d27589aa4": {
+        "via": "europepmc",
+        "passage": "PMC11051161 abstract 1",
+        "pmc": "PMC11051161",
+        "doi": "10.3390/jcm13082246",
+        "journal": "Journal of Clinical Medicine",
+        "year": "2024"
+      }
+    },
+    "binding": "subject-badc48769e1a4baaee209eee"
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "variation-biologique",
+  "filename": "article-d4c4cac47b0d5195db91b874.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d4f340789732a48ee7e20ca1de39ed1bd537dbb264db2d83652b0d29cfe742f4",
+    "layout.json": "20f6d6f2725a5c97940775f535743062640bbb1c5042b061d4772d49aec260b6",
+    "links.json": "b8006feb479306d9b9928caccdf15c49ab3b137842b3ce6ada60c4b0c5222def",
+    "record.json": "0365524e57ebf4ef3d210e55080373ab480e47ec557bc3d619afd09a8376430a"
+  }
+}
