@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
 
-En mathématiques, une fraction est l'écriture d'un nombre comme quotient de deux entiers : le numérateur, placé au-dessus de la barre, et le dénominateur, placé au-dessous, qui ne peut pas être nul. Elle sert souvent à décrire une partie d'un tout : « deux tiers » désigne deux des trois parts égales d'une même unité. Un même nombre admet plusieurs écritures fractionnaires, dont une forme simplifiée, dite irréductible. Des fractions étaient déjà notées dans l'Égypte antique, sous une forme très différente de la nôtre. 〔1, 2, 3, 4〕
+En mathématiques, une fraction est l'écriture d'un nombre comme quotient de deux entiers : le numérateur, placé au-dessus de la barre, et le dénominateur, placé au-dessous, qui ne peut pas être nul. Elle sert souvent à décrire une partie d'un tout : « deux tiers » désigne deux des trois parts égales d'une même unité. Un même nombre admet plusieurs écritures fractionnaires, dont une forme simplifiée, dite irréductible. Des fractions étaient déjà notées dans l'[Égypte antique](../../../../../73/53/32/2b/article-7353322b535fb6ffa045c44a/README.md), sous une forme très différente de la nôtre. 〔1, 2, 3, 4〕
 
 ## Lire une fraction
 
