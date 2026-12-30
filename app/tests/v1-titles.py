@@ -1277,6 +1277,12 @@ class Titles(unittest.TestCase):
 
     def test_the_code_folder_stays_the_same(self):
         def seal():
+            if not (APP.parent / ".git").exists():
+                # verify-v1 supplies the exact application archive without a Git index.
+                from hashlib import sha256
+                return {str(p.relative_to(APP)): (p.stat().st_mode, sha256(p.read_bytes()).digest())
+                        for child in APP.iterdir() if child.name not in {"var", "vendor"}
+                        for p in (child.rglob("*") if child.is_dir() else [child]) if p.is_file()}
             files = sp.run(["git", "ls-files", "-s", "app"], cwd=APP.parent, capture_output=True, check=True).stdout
             return files, sp.run(["git", "status", "--porcelain", "--", "app/catalogue", "app/src"], cwd=APP.parent, capture_output=True, check=True).stdout
 
