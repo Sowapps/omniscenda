@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Bio-informatique](../../../../../navigation/bio-informatique/README.md) · [Méthodes et ressources](../../../../../navigation/bio-informatique/methodes-et-ressources.md)
 
-Le séquençage de l’ARN sur noyaux uniques (snRNA-seq) regroupe des méthodes de transcriptomique, c’est-à-dire d’étude des ARN produits par l’expression des gènes. Chaque profil est établi à partir d’un noyau isolé, et non d’une cellule entière. Il renseigne surtout sur les ARN du noyau. La comparaison de ces profils permet de distinguer des populations cellulaires au sein d’un tissu. 〔1, 2〕
+Le séquençage de l’[ARN](../../../../../79/6b/e6/04/article-796be60418ed22a7d6db8fa0/README.md) sur noyaux uniques (snRNA-seq) regroupe des méthodes de [transcriptomique](../../../../../10/ed/0a/45/article-10ed0a4544e5ac9cb08ce223/README.md), c’est-à-dire d’étude des ARN produits par l’expression des [gènes](../../../../../c7/c4/64/6e/article-c7c4646ec597ee4642225135/README.md). Chaque profil est établi à partir d’un noyau isolé, et non d’une [cellule](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) entière. Il renseigne surtout sur les ARN du noyau. La comparaison de ces profils permet de distinguer des populations cellulaires au sein d’un tissu. 〔1, 2〕
 
 ## Du noyau au profil d’expression
 

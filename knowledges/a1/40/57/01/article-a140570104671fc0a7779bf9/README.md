@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Bio-informatique](../../../../../navigation/bio-informatique/README.md) · [Méthodes et ressources](../../../../../navigation/bio-informatique/methodes-et-ressources.md)
 
-Le séquençage de l’ARN en vrac (bulk RNA-seq) est une méthode de transcriptomique, c’est-à-dire d’étude des ARN présents dans un échantillon biologique. Il sert à estimer l’abondance des transcrits, les molécules d’ARN issues de la transcription des gènes. L’échantillon est l’unité de mesure : le résultat décrit l’ensemble des ARN analysés, sans indiquer de quelle cellule provient chaque transcrit. 〔1, 2, 3〕
+Le séquençage de l’ARN en vrac (bulk RNA-seq) est une méthode de [transcriptomique](../../../../../10/ed/0a/45/article-10ed0a4544e5ac9cb08ce223/README.md), c’est-à-dire d’étude des [ARN](../../../../../79/6b/e6/04/article-796be60418ed22a7d6db8fa0/README.md) présents dans un échantillon biologique. Il sert à estimer l’abondance des transcrits, les molécules d’ARN issues de la transcription des [gènes](../../../../../c7/c4/64/6e/article-c7c4646ec597ee4642225135/README.md). L’échantillon est l’unité de mesure : le résultat décrit l’ensemble des ARN analysés, sans indiquer de quelle [cellule](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) provient chaque transcrit. 〔1, 2, 3〕
 
 ## Des lectures à l’abondance
 

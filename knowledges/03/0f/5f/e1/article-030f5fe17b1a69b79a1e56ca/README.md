@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Bio-informatique](../../../../../navigation/bio-informatique/README.md) · [Méthodes et ressources](../../../../../navigation/bio-informatique/methodes-et-ressources.md)
 
-L’analyse informatique des données unicellulaires regroupe les méthodes bio-informatiques et statistiques qui étudient des mesures biologiques obtenues à l’échelle de cellules individuelles. Dans le cas du séquençage de l’ARN unicellulaire, chaque cellule est décrite par un profil d’expression, établi à partir des ARN détectés pour les différents gènes. Contrairement à une mesure globale qui combine les signaux de plusieurs cellules, ces profils permettent d’étudier la diversité des cellules d’un même échantillon. Ils peuvent servir à repérer des groupes de cellules, à comparer leur expression génétique ou à proposer des trajectoires entre états cellulaires. 〔1, 2, 3, 4〕
+L’analyse informatique des données unicellulaires regroupe les méthodes bio-informatiques et statistiques qui étudient des mesures biologiques obtenues à l’échelle de [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) individuelles. Dans le cas du séquençage de l’[ARN](../../../../../79/6b/e6/04/article-796be60418ed22a7d6db8fa0/README.md) unicellulaire, chaque cellule est décrite par un profil d’expression, établi à partir des ARN détectés pour les différents [gènes](../../../../../c7/c4/64/6e/article-c7c4646ec597ee4642225135/README.md). Contrairement à une mesure globale qui combine les signaux de plusieurs cellules, ces profils permettent d’étudier la diversité des cellules d’un même échantillon. Ils peuvent servir à repérer des groupes de cellules, à comparer leur expression génétique ou à proposer des trajectoires entre états cellulaires. 〔1, 2, 3, 4〕
 
 ## Des mesures aux profils
 
@@ -18,7 +18,7 @@ L’analyse d’expression différentielle cherche à déterminer quels gènes p
 
 ## Combinaison des mesures moléculaires
 
-L’analyse ne se limite pas à l’ARN. Selon une synthèse publiée en 2022 dans Frontiers in Cell and Developmental Biology, les premières techniques combinant plusieurs catégories de mesures moléculaires dans une même cellule ont été publiées en 2014. Les techniques dites multiomiques peuvent, par exemple, associer les mesures d’expression des gènes à celles de l’accessibilité de la chromatine, c’est-à-dire du degré auquel certaines régions de l’ADN sont accessibles. Mettre ces mesures en relation permet d’étudier comment les variations de l’expression accompagnent celles de l’accessibilité de l’ADN, notamment au cours du développement. La finesse de cette comparaison dépend de ce que la technique détecte effectivement dans chaque cellule ou noyau. 〔4〕
+L’analyse ne se limite pas à l’ARN. Selon une synthèse publiée en 2022 dans Frontiers in Cell and Developmental Biology, les premières techniques combinant plusieurs catégories de mesures moléculaires dans une même cellule ont été publiées en 2014. Les techniques dites multiomiques peuvent, par exemple, associer les mesures d’expression des gènes à celles de l’accessibilité de la chromatine, c’est-à-dire du degré auquel certaines régions de l’[ADN](../../../../../54/9c/66/a0/article-549c66a012cfbe374e15e956/README.md) sont accessibles. Mettre ces mesures en relation permet d’étudier comment les variations de l’expression accompagnent celles de l’accessibilité de l’ADN, notamment au cours du développement. La finesse de cette comparaison dépend de ce que la technique détecte effectivement dans chaque cellule ou noyau. 〔4〕
 
 ## Sources
 

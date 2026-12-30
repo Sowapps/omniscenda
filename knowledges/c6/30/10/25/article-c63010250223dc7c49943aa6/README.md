@@ -18,7 +18,7 @@ En 1848, la convention de Seneca Falls, dans l’État de New York, adopte la D�
 
 ## Des stratégies et des alliances disputées
 
-Le mouvement est traversé par la ségrégation raciale. Dès 1913, lors d’un défilé suffragiste à Washington, les organisateurs demandent aux participantes afro-américaines de marcher à l’arrière. Ida B. Wells refuse et rejoint la délégation de l’Illinois. Pendant la Première Guerre mondiale, l’association nationale pour le suffrage féminin dirigée par Carrie Chapman Catt invoque la contribution des femmes à l’effort de guerre pour réclamer le droit de vote. Le National Woman’s Party choisit la pression publique : par des manifestations et des grèves de la faim, il souligne la contradiction entre la défense de la démocratie à l’étranger et l’exclusion électorale des femmes dans le pays. 〔5, 3〕
+Le mouvement est traversé par la ségrégation raciale. Dès 1913, lors d’un défilé suffragiste à Washington, les organisateurs demandent aux participantes afro-américaines de marcher à l’arrière. Ida B. Wells refuse et rejoint la délégation de l’Illinois. Pendant la [Première Guerre mondiale](../../../../../ad/b8/07/04/article-adb80704448e5c8b2ed63ea9/README.md), l’association nationale pour le suffrage féminin dirigée par Carrie Chapman Catt invoque la contribution des femmes à l’effort de guerre pour réclamer le droit de vote. Le National Woman’s Party choisit la pression publique : par des manifestations et des grèves de la faim, il souligne la contradiction entre la défense de la démocratie à l’étranger et l’exclusion électorale des femmes dans le pays. 〔5, 3〕
 
 ## Une contestation devant la Cour suprême
 
