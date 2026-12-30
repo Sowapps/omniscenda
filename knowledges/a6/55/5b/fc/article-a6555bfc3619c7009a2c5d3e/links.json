@@ -1,9 +1,19 @@
 {
-  "texts": {},
+  "texts": {
+    "656292a34a6c340d8ac2c2250f793de2235b67becb4a5012693c38ecccb807fa": [
+      [
+        8,
+        14,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Écriture cunéiforme",
+    "proper": false,
     "forms": [
+      "Écriture cunéiforme",
       "cunéiforme"
     ]
   }
