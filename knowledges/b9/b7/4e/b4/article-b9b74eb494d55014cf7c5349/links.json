@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "2e11fdcd42ca7aed76f5a687a5f30fd3a8ecd8acdbad09492b203c2d862c64e3": [
+      [
+        687,
+        705,
+        "article-0c7983347e66f04127e66413"
+      ]
+    ]
+  },
+  "refused": {
+    "8e2c83d7ead6429b6fc753389200090b184f2edc51500efee5135ab3cb24d6e1": [
+      [
+        37,
+        43,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ],
+      [
+        305,
+        310,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Volcan bouclier",
+    "proper": false,
+    "forms": [
+      "Volcan bouclier",
+      "volcans boucliers",
+      "volcan-bouclier",
+      "volcan en bouclier"
+    ]
+  }
+}

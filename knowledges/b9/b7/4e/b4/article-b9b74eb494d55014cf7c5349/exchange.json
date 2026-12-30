@@ -1,0 +1,43 @@
+{
+  "clinical": false,
+  "meaning": "En volcanologie, un volcan bouclier est un type de volcan large et à pentes douces, formé par l’accumulation de coulées de lave fluide.",
+  "navigation": {
+    "trails": {
+      "source-4d98fe5e4f4f0184c3295f60": {
+        "passage": "paragraph 3"
+      },
+      "source-61882cc351337e565f92d74f": {
+        "passage": "paragraph 3"
+      },
+      "source-70c6cae8596465b00eb6e778": {
+        "via": "europepmc",
+        "passage": "PMC7042678 abstract 1",
+        "pmc": "PMC7042678",
+        "doi": "10.1002/ece3.6045",
+        "journal": "Ecology and Evolution",
+        "year": "2020"
+      },
+      "source-1611353dfd4bd052498f837b": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "volcan-bouclier",
+  "filename": "article-b9b74eb494d55014cf7c5349.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c0e9968ab034802af0ab9eed065ea1128af5e631d0217007ba67c35fd5e87371",
+    "layout.json": "fbf9059dacb2d0f41da7a19548b8653b56c2d0f222654df564d8333dd2f649a3",
+    "links.json": "4207f38e352d6d5294dafd1d80a3f7c9af18983161c94a2e213ea7da47a4a44c",
+    "record.json": "be8387fff8e49146b4af637aab51a6e68cc5fe665b001e655b39276d046d517d"
+  }
+}
