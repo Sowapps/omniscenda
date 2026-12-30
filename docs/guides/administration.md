@@ -27,6 +27,14 @@ Only a verified supervisor returns success. On credential failure the observer c
 
 ## Operations and boundaries
 
+### Remote operations
+
+Use `python3 -IB app/bin/admin.py PROFILE H02` for component observations and up to 50 recent audit errors. The default lookback is one hour. Pass `--input` for a JSON object on standard input, for example `{"seconds":900}`. The limit is one day. Check truncation and time of observation. This is the application's domain audit. Host logs, unauthenticated gateway errors and a missing service heartbeat need separate investigation.
+
+The writer reports provider quota windows from its normal probe when available. They are shared consumption percentages, separate from programme capacity. The exchange owner writes an independent heartbeat. On a host with the private decoder socket, run `python3 -IB app/bin/decoder_observation.py` with the web service environment and private home to record the health probe. Missing or stale signals become unknown after five minutes. Do not treat unknown as success.
+
+Replace H02 by the desired granted operation below. For instance A02 lists programmes, A09 lists runs, A16 takes a provider, W11 inspects a window. Supply POST arguments with `--input` and an operation-specific `--request-id`. Save this ID and the request. Repeat the identical intent with the same ID after a lost response. Check the current plan and revision before another action. Never automatically resume a pause.
+
 The local [knowledge supervisor script](../../scripts/dev/knowledges.py) uses the instance founder for its application operations. Its success cannot establish the named agent's permissions. Do not use it to bypass a refusal.
 
 | Need | Current entry point | Evidence and limits |

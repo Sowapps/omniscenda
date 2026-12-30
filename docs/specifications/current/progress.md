@@ -55,3 +55,4 @@ Every item of the project that is delivered, with the version that brought it an
 | T25 | Lire | Pages légères en mémoire, quel que soit le nombre de fiches | 1.6.0 | [long-operations.md](long-operations.md) |
 | T06 | Écrire | Proposer les sujets liés qui manquent | 1.6.0 | [knowledge-inventory.py](../../../app/tests/knowledge-inventory.py) |
 | T29 | Administrer | Vérifier à distance le compte du superviseur et ses droits sur chaque instance | 1.7.0 | [v1-administration.py](../../../app/tests/v1-administration.py) |
+| T30 | Administrer | Piloter les travaux et diagnostiquer les incidents par API authentifiée | 1.7.0 | [v1-administration.py](../../../app/tests/v1-administration.py) |

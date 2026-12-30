@@ -125,5 +125,53 @@ class Administration(unittest.TestCase):
         self.assertEqual(client.identity()["authentication"], "verified")
 
 
+    def test_error_scope_and_missing_telemetry(self):
+        site = self.site()
+        client = site.designate()
+        with self.assertRaises(Refusal):
+            client.request("H01", {"identityRef": "secret-reference"})
+        report = client.perform("H02", {"seconds": 300})
+        self.assertIn(403, [r["status"] for r in report["errors"]])
+        self.assertNotIn("secret-reference", json.dumps(report))
+        self.assertNotIn(site.actor_id, json.dumps(report))
+        self.assertEqual(report["components"]["decoder"]["state"], "unknown")
+        self.assertIsNone(report["providerWindows"])
+        with self.assertRaises(Refusal):
+            client.request("H02", {"seconds": 86401})
+
+    def test_observed_capacity_and_stale_worker(self):
+        site = self.site()
+        client = site.designate()
+        now = int(time.time())
+        site.private("knowledge-service.json", dict(seen=now, measured=now, model=True, writing=2,
+                     windows={"10080": {"used": 33, "renews": now+7000}}))
+        site.private("decoder-health.json", dict(seen=now, healthy=False))
+        result = client.request("H02", {})
+        self.assertEqual(result["components"]["writer"]["working"], 2)
+        self.assertEqual(result["components"]["decoder"]["state"], "failed")
+        self.assertEqual(result["providerWindows"][0]["usedPercent"], 33)
+        site.private("knowledge-service.json", dict(seen=now-310))
+        self.assertEqual(client.request("H02", {})["components"]["writer"]["state"], "unknown")
+
+    def test_shared_schedule_and_protected_pause(self):
+        from v1_core import Context
+        site = self.site()
+        client = site.designate()
+        db = connect(site.home)
+        self.addCleanup(db.close)
+        ctx = Context(db, site.home, {"id": "person"}, "A01")
+        ctx.save("plan", "sample", dict(status="approved", decisionId="reviewed",
+                 programmeId="calendar", deadline=ctx.now+600, sources=[]))
+        fields = dict(id="sample", revision=1, reason="maintenance")
+        paused = client.perform("A06", fields, "pause-1")
+        self.assertEqual(client.perform("A06", fields, "pause-1"), paused)
+        result = client.perform("A07", dict(fields, pauseRevision=1), "resume-1")
+        self.assertEqual(result["nextRunState"], "explicit-window-required")
+        protected = site.owner("A06", **fields)
+        with self.assertRaises(Refusal) as error:
+            client.perform("A07", dict(fields, pauseRevision=protected["pause"]["revision"]), "resume-2")
+        self.assertEqual(error.exception.status, 403)
+
+
 if __name__ == "__main__":
     unittest.main(defaultTest="Administration")

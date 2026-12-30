@@ -44,5 +44,6 @@
   "K04": {"command":"knowledge:choose","route":"POST /v1/title-acquisitions/{id}/choices","access":"actor","input":"Acquisition ID, current revision, and the number of a proposed meaning or a precision","output":"Acquisition queued with its subject"},
   "K05": {"command":"knowledge:answer","route":"POST /v1/knowledge-requests/{id}/writings","access":"actor","input":"Request ID, revision of its question, and the numbers of the proposed writings to start","output":"Question with its writings"},
   "O27": {"command":"access:renew","route":"POST /v1/me/keys","access":"actor","input":"Digest of the new personal key, made by the browser","output":"Own account. Every former key ends"},
-  "H01": {"command":"administration:identity","route":"GET /v1/administration/identity","access":"actor","input":"Bound instance and supervisor reference","output":"instance, status, domain"}
+  "H01": {"command":"administration:identity","route":"GET /v1/administration/identity","access":"actor","input":"Bound instance and supervisor reference","output":"instance, status, domain"},
+  "H02": {"command":"administration:diagnostics","route":"GET /v1/administration/diagnostics","access":"actor","input":"Bound instance and optional lookback in seconds","output":"instance, observed, errors, components"}
 }

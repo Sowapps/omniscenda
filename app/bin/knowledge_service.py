@@ -143,7 +143,8 @@ class Service:
         if publication:
             shown["publication"] = publication
         row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), model=self.model["available"],
-                   blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown)
+                   blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown,
+                   windows=self.model.get("windows"), measured=int(self.probed) or None)
         write(self.home / titles.SIGN, json.dumps(row).encode())
 
     # The exchange, with the key
@@ -163,7 +164,8 @@ class Service:
         self.say(f"exchange {action}: {reason}")
         try:
             problem = titles.readable(reason)
-            self.exchange.status(problem=problem, **({"sendProblem": problem} if action == "send" else {}))
+            self.exchange.status(problem=problem, lastErrorAt=int(self.clock()),
+                                 **({"sendProblem": problem} if action == "send" else {}))
         except (OSError, ValueError):
             pass
 
@@ -194,6 +196,7 @@ class Service:
 
     def step_exchange(self):
         """Receive every hour or when a title asks for it. Send a full batch, an old one, or the last of a series."""
+        self.exchange_signal()
         if not self.exchange_enabled():
             return False
         state, now = self.exchange.status(), self.clock()
@@ -208,6 +211,13 @@ class Service:
             self.exchange.status(pushed=int(now))
             self.trade("send")
         return False
+
+    def exchange_signal(self):
+        state = self.exchange.status()
+        now = int(self.clock())
+        payload = dict(seen=now, received=state.get("received"), sent=state.get("sent"),
+                       failed=state.get("lastErrorAt"), stopped=not self.exchange_enabled())
+        write(self.home / "exchange-health.json", json.dumps(payload).encode())
 
     # The writing, with the login of the model
 

@@ -44,4 +44,61 @@ def handle(ctx, data):
         require(status.get("actorId") == ctx.user, "Unexpected supervisor.", 403)
     if ctx.op == "H01":
         return {"instance": config["instance"], "domain": ctx.domain, **status}
+    if ctx.op == "H02":
+        return diagnostics(ctx, data)
     raise Problem(403, "Unknown operation.")
+
+
+def signal(home, name):
+    """Missing, unreadable and stale telemetry cannot establish health."""
+    try:
+        row = json.loads(private_text(home / name))
+        return row if isinstance(row, dict) and type(row.get("seen")) is int else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def observed(row, now):
+    seen = row.get("seen")
+    if seen is None or not 0 <= now - seen <= 300:
+        return {"state": "unknown", "seen": seen}
+    return {"state": "stopped" if row.get("stopped") else "running", "seen": seen}
+
+
+def diagnostics(ctx, data):
+    from v1_operations import system_health
+    from v1_titles import SIGN
+    seconds = int(data.get("seconds", 3600))
+    require(1 <= seconds <= 86400, "Use a lookback of one second to a day.")
+    since = ctx.now - seconds
+    rows = ctx.db.execute(
+        """SELECT at,operation,result FROM audit WHERE domain=? AND at BETWEEN ? AND ?
+           AND result>=400 ORDER BY seq DESC LIMIT 51""", (ctx.domain, since, ctx.now)).fetchall()
+    # No raw messages, arguments, URLs, credential or account identifiers.
+    writer = signal(ctx.home, SIGN)
+    live = observed(writer, ctx.now)
+    usage = writer.get("windows")
+    measured = writer.get("measured")
+    quota = None
+    if (live["state"] == "running" and isinstance(usage, dict) and type(measured) is int
+            and 0 <= ctx.now - measured <= 900):
+        quota = [{"minutes": int(k), "usedPercent": v["used"], "renewal": v["renews"]}
+                 for k, v in usage.items() if k.isdecimal() and len(k) <= 6 and isinstance(v, dict)
+                 and type(v.get("used")) in (float, int) and 0 <= v["used"] <= 100
+                 and type(v.get("renews")) is int and v["renews"] > ctx.now] or None
+    decoder = signal(ctx.home, "decoder-health.json")
+    exchange = signal(ctx.home, "exchange-health.json")
+    components = {"repository": system_health(ctx, {})["dependencies"]["repository"],
+                  "writer": live, "exchange": observed(exchange, ctx.now),
+                  "decoder": observed(decoder, ctx.now)}
+    if live["state"] == "running":
+        live.update(working=writer.get("writing"), providerAvailable=writer.get("model"))
+    if components["decoder"]["state"] == "running":
+        components["decoder"]["state"] = "healthy" if decoder.get("healthy") is True else "failed"
+    for name in ("received", "sent", "failed"):
+        if type(exchange.get(name)) is int:
+            components["exchange"][name] = exchange[name]
+    return dict(instance=data["instance"], domain=ctx.domain, observed=ctx.now, since=since,
+                components=components, providerWindows=quota, measured=measured, truncated=len(rows)>50,
+                errors=[dict(at=r["at"], operation=r["operation"], status=r["result"]) for r in rows[:50]],
+                coverage="application-audit-only")
