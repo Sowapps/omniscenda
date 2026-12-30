@@ -1,11 +1,26 @@
 {
-  "texts": {},
+  "texts": {
+    "0fd1ee065653936eee2d18d39d92eb6ed697ed7a45553e4b8bb179360f95edf5": [
+      [
+        152,
+        162,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ]
+  },
   "refused": {
     "4746ede719ac816b102ab040ebf73944f4b40bcfcb2d269ea75999ffd0752ec1": [
       [
         248,
         254,
         "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "bb8f9e19fe1aa57f755af124c1125b2bbcd0cf38bdb4592393d57784081e68ba": [
+      [
+        49,
+        54,
+        "article-2845e0bed96647f473a2539f"
       ]
     ]
   },
