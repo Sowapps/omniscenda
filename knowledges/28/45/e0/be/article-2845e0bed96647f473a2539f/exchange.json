@@ -1,0 +1,74 @@
+{
+  "clinical": false,
+  "meaning": "En biologie cellulaire, le noyau cellulaire est l’organite des cellules eucaryotes qui, entouré d’une double membrane, renferme l’essentiel de leur ADN.",
+  "navigation": {
+    "trails": {
+      "source-8383afbffcfd0e4ec2ada8ff": {
+        "via": "europepmc",
+        "passage": "PMC9100368 body 1",
+        "pmc": "PMC9100368",
+        "doi": "10.3390/cells11091456",
+        "journal": "Cells",
+        "year": "2022"
+      },
+      "source-5198fb1da304c2a5210c55b1": {
+        "via": "europepmc",
+        "passage": "PMC3501164 abstract 1",
+        "pmc": "PMC3501164",
+        "doi": "10.1007/s00412-012-0388-3",
+        "journal": "Chromosoma",
+        "year": "2012"
+      },
+      "source-8f778fc89d0aa2bd99de0f38": {
+        "via": "europepmc",
+        "passage": "PMC9410708 abstract 1",
+        "pmc": "PMC9410708",
+        "doi": "10.7554/eLife.76075",
+        "journal": "eLife",
+        "year": "2022"
+      },
+      "source-42bd352f7451b76fda1ac21f": {
+        "via": "europepmc",
+        "passage": "PMC9159806 body 29",
+        "pmc": "PMC9159806",
+        "doi": "10.3389/fcell.2022.857862",
+        "journal": "Frontiers in Cell and Developmental Biology",
+        "year": "2022"
+      },
+      "source-ceb2362bafc960d14b5135c5": {
+        "via": "europepmc",
+        "passage": "PMC4859327 abstract 1",
+        "pmc": "PMC4859327",
+        "doi": "10.3389/fgene.2016.00082",
+        "journal": "Frontiers in Genetics",
+        "year": "2016"
+      },
+      "source-b299cb482cd82df1ac017cf2": {
+        "via": "europepmc",
+        "passage": "PMC5735124 body 14",
+        "pmc": "PMC5735124",
+        "doi": "10.3389/fpls.2017.02116",
+        "journal": "Frontiers in Plant Science",
+        "year": "2017"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "noyau-cellulaire",
+  "filename": "article-2845e0bed96647f473a2539f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ea11457e99165a70c84e5052fb2954ffa003d3361e1a562e86cf8e51c8782159",
+    "layout.json": "e4b56915c47f549a352c4fb1dff710245a4cf4030c23122eae9b0fa50afd46a6",
+    "links.json": "9e5d885c4429f3b84cd0f5033c9e235a225ca658ba6bfda1301ca150b864481c",
+    "record.json": "5803f5fc980d1cef701f1c20d5d18f7af2ff652a3c072915e7b62d06a740badc"
+  }
+}
