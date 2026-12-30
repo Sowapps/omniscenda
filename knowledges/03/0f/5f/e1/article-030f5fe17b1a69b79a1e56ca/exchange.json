@@ -3,14 +3,6 @@
   "meaning": "L’analyse informatique des données unicellulaires regroupe les méthodes bio-informatiques et statistiques qui étudient les mesures biologiques obtenues à l’échelle de cellules individuelles.",
   "navigation": {
     "trails": {
-      "source-fcb26e351dc1566dc8641e04": {
-        "via": "europepmc",
-        "passage": "PMC6582955 abstract 1",
-        "pmc": "PMC6582955",
-        "doi": "10.15252/msb.20188746",
-        "journal": "Molecular Systems Biology",
-        "year": "2019"
-      },
       "source-112010e3c811e02b90c928ec": {
         "via": "europepmc",
         "passage": "PMC6789098 body 1",
@@ -42,6 +34,33 @@
         "doi": "10.1038/s41467-021-21038-1",
         "journal": "Nature Communications",
         "year": "2021"
+      },
+      "source-fcb26e351dc1566dc8641e04": {
+        "via": "europepmc",
+        "passage": "PMC6582955 abstract 1",
+        "pmc": "PMC6582955",
+        "doi": "10.15252/msb.20188746",
+        "journal": "Molecular Systems Biology",
+        "year": "2019"
+      }
+    },
+    "references": {
+      "subject-10585b910663862b63087342": {
+        "title": "Mesures biologiques à l’échelle unicellulaire",
+        "sense": "Mesures biologiques à l’échelle unicellulaire (mesures attribuées à des cellules individuelles)",
+        "name": "",
+        "kind": "related",
+        "generation": 1,
+        "anchor": null,
+        "proof": {
+          "digest": "04763db4f0e570ac4a9cbeaf2968e3ecb453e3f2903a6378639e2b0506327c90",
+          "refs": [
+            "source-fcb26e351dc1566dc8641e04",
+            "source-112010e3c811e02b90c928ec",
+            "source-23dd0177a48ff10698a8f1ca",
+            "source-30ffc5bbfe5395a8f68ae058"
+          ]
+        }
       }
     }
   },
