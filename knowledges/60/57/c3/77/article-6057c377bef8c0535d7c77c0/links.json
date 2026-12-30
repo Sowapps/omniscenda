@@ -25,9 +25,31 @@
         1002,
         "article-98cade58155cd017710310bf"
       ]
+    ],
+    "87e6c33b17ca11d15280febe75eee5d8de53f7c2f9af00f99f25fae771b9a204": [
+      [
+        35,
+        48,
+        "article-28ab23853f79a692ffdb7907"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "a342a619625e0fc289bf89b7ed229f49b9a6c4c25693cb47cddd9a641880f9de": [
+      [
+        1019,
+        1028,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ],
+    "c44a31ecdcbb928244e22a4a184a87706e0784f21ec2514f1a0e42e65616fddb": [
+      [
+        1231,
+        1240,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ]
+  },
   "names": {
     "title": "OASIS (organisation)",
     "proper": true,
