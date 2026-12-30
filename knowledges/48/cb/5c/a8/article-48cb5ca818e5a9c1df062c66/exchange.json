@@ -1,0 +1,77 @@
+{
+  "clinical": true,
+  "meaning": "Ensemble de techniques de biologie qui mesurent les molécules ou les propriétés de cellules prises une à une, plutôt qu’en moyenne sur une population.",
+  "navigation": {
+    "trails": {
+      "source-4aa798f4bc666ddd9650c2e8": {
+        "via": "europepmc",
+        "passage": "PMC5561556 body 2",
+        "pmc": "PMC5561556",
+        "doi": "10.1186/s13073-017-0467-4",
+        "journal": "Genome Medicine",
+        "year": "2017"
+      },
+      "source-014dd893fc9da69e8917534e": {
+        "via": "europepmc",
+        "passage": "PMC11735665 abstract 1",
+        "pmc": "PMC11735665",
+        "doi": "10.1002/pmic.202400022",
+        "journal": "Proteomics",
+        "year": "2024"
+      },
+      "source-82f582595aed9ec81f72fea4": {
+        "passage": "PMC10937895 abstract 1",
+        "pmc": "PMC10937895",
+        "doi": "10.1007/s12551-023-01174-2",
+        "journal": "Biophysical Reviews",
+        "year": "2023"
+      },
+      "source-82a634dffb23dad9a3dcd78b": {
+        "passage": "PMC7007675 body 24",
+        "pmc": "PMC7007675",
+        "doi": "10.1186/s13059-020-1926-6",
+        "journal": "Genome Biology",
+        "year": "2020"
+      },
+      "source-90aedb1cfa7169a99d0bceaf": {
+        "passage": "PMC5078503 body 5",
+        "pmc": "PMC5078503",
+        "doi": "10.3389/fcell.2016.00116",
+        "journal": "Frontiers in Cell and Developmental Biology",
+        "year": "2016"
+      },
+      "source-197f717433efcda41715b049": {
+        "passage": "PMC9047695 abstract 1",
+        "pmc": "PMC9047695",
+        "doi": "10.3389/fimmu.2022.815828",
+        "journal": "Frontiers in Immunology",
+        "year": "2022"
+      },
+      "source-7f2d19692d6047e08d92195b": {
+        "passage": "PMC7290353 abstract 1",
+        "pmc": "PMC7290353",
+        "doi": "10.3390/cells9051271",
+        "journal": "Cells",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "mesures-biologiques-a-l-echelle-unicellulaire",
+  "filename": "article-48cb5ca818e5a9c1df062c66.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ee28cb87ec4737d83df88dc85148c19b19098f3bbb843d37461d40f65cdf7525",
+    "layout.json": "68612ff43c6ade58ff20ddf125dd25a2d5135bf0790f9d7d41cee5b61f6a395f",
+    "links.json": "10cfc00528dcb3b2584a42982b1f540efd180502510122103e4779efc83f7ba8",
+    "record.json": "53b378949b434ecfa6c745d35d290dbba40054b992115f513f14e09dbbd0f55d"
+  }
+}
