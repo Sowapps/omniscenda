@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "En bio-informatique, l’annotation consiste à repérer les éléments d’une séquence biologique et à leur associer des informations sur leur structure ou leur fonction.",
+  "navigation": {
+    "trails": {
+      "source-f8439f260b9ba932170ab711": {
+        "via": "europepmc",
+        "passage": "PMC7565776 body 3",
+        "pmc": "PMC7565776",
+        "doi": "10.3390/biology9090295",
+        "journal": "Biology",
+        "year": "2020"
+      },
+      "source-07f2d18ad19dbb5a19cf35f0": {
+        "via": "europepmc",
+        "passage": "PMC6323946 abstract 1",
+        "pmc": "PMC6323946",
+        "doi": "10.1093/nar/gky955",
+        "journal": "Nucleic Acids Research",
+        "year": "2018"
+      },
+      "source-73b5d282fc96c797329eaf4b": {
+        "via": "europepmc",
+        "passage": "PMC11701636 abstract 1",
+        "pmc": "PMC11701636",
+        "doi": "10.1093/nar/gkae1010",
+        "journal": "Nucleic Acids Research",
+        "year": "2024"
+      },
+      "source-1b11c2853aaa905b22f7c526": {
+        "via": "europepmc",
+        "passage": "PMC8482049 abstract 3",
+        "pmc": "PMC8482049",
+        "doi": "10.12688/f1000research.38156.1",
+        "journal": "F1000Research",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "annotation-bio-informatique",
+  "filename": "article-adb9aafe823c1ec919aceaad.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d82ff7d13922cbdd4d3e22abc551ffaf999b7576131aed2b7cd0c8c2895fd065",
+    "layout.json": "6573060f9d28eff8877d4ed6eeb1b5ea00728546f865cd205e9de5a601c87e19",
+    "links.json": "d2a40375ae15fd6e8d66ad990c5c4aabc56e2d8502f1b68c2692f9c4014dad4b",
+    "record.json": "c9f34a019f2d65ddb78da2e084a3d98e4d1347c6e4273e4c84cb50039cfd57b4"
+  }
+}
