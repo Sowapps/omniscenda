@@ -960,8 +960,14 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(waiting["reason"],"review-pending")
                 self.assertEqual(steps[2:],["author"])
                 self.assertEqual(cycle(study,team,config,3,invoke=self.fail,existing=True),waiting)
-                # The owner's time and token allowances stop before the next turn and keep every answer.
-                for limits,reason in ((dict(deadline=0,tokens=None),"time-limit"),(dict(deadline=None,tokens=900),"token-limit")):
+                # Actual exhaustion keeps the answers. A prediction from the previous
+                # turn is no longer a reason to block the following opinions.
+                from v1_editorial import volume
+                current = study.state["editorial"]
+                spent = sum(map(volume, study.state["turns"])) + sum(
+                    volume(turn) for step in current["steps"] + current.get("retired", []) for turn in step["turns"])
+                self.assertGreater(spent, 0)
+                for limits,reason in ((dict(deadline=0,tokens=None),"time-limit"),(dict(deadline=None,tokens=spent),"token-limit")):
                     with patch.multiple(study,create=True,**limits):
                         self.assertEqual(cycle(study,team,config,5,invoke=self.fail,existing=True)["reason"],reason)
                 again=cycle(study,team,config,5,invoke=repair,existing=True)
