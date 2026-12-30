@@ -1,9 +1,44 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a7db70f9aee43d20532b50c4dde783043a9abb4ba5dd9e167755105a05c2092e": [
+      [
+        41,
+        49,
+        "article-05c45d5f7aed146846c59d1d"
+      ],
+      [
+        122,
+        132,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        152,
+        159,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "3c06df01d750034e7f957be9e39a4b921d780b46759d55ffe802b89f86eb7abe": [
+      [
+        644,
+        647,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ]
+  },
+  "refused": {
+    "5045fbed22a6cc84dcfffc43c7b2a3979725823953201c276b70c3bb28b9b9f9": [
+      [
+        22,
+        28,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Protéomique",
+    "proper": false,
     "forms": [
+      "Protéomique",
       "étude du protéome"
     ]
   }
