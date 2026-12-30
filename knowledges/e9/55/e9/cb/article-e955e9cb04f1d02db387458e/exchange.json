@@ -1,0 +1,57 @@
+{
+  "clinical": false,
+  "meaning": "Répétitions techniques (réexécution d’opérations sur un même matériau biologique)",
+  "navigation": {
+    "trails": {
+      "source-722331ae3967d1867316099a": {
+        "passage": "PMC2817684 body 4",
+        "pmc": "PMC2817684",
+        "doi": "10.1186/1471-2202-11-5",
+        "journal": "BMC Neuroscience",
+        "year": "2010"
+      },
+      "source-3e70afdaa3c71b9d09c17d9d": {
+        "passage": "PMC3129672 abstract 1",
+        "pmc": "PMC3129672",
+        "doi": "10.1186/gb-2011-12-3-r22",
+        "journal": "Genome Biology",
+        "year": "2011"
+      },
+      "source-dc218b164992d91ab158fdfa": {
+        "via": "europepmc",
+        "passage": "PMC5902037 body 2",
+        "pmc": "PMC5902037",
+        "doi": "10.1371/journal.pbio.2005282",
+        "journal": "PLoS Biology",
+        "year": "2018"
+      },
+      "source-fdcc0e857d7e4f665229955d": {
+        "via": "europepmc",
+        "passage": "PMC5448817 abstract 1",
+        "pmc": "PMC5448817",
+        "doi": "10.1371/journal.pcbi.1005515",
+        "journal": "PLoS Computational Biology",
+        "year": "2017"
+      }
+    },
+    "binding": "subject-228076cba3fc7c383568aea9"
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "repetitions-techniques",
+  "filename": "article-e955e9cb04f1d02db387458e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "46f3806453f2e79c86807a4f4f0667d917a724d50cf6e60163de3a5ef1d9c904",
+    "layout.json": "a64b80ef7a2e125087163794a29abbc197f9b4378d6ec400f9175490fed2b860",
+    "links.json": "c49a1dd392fcaadb27d8fda033bd99d45242ee6da879aa52d3384b3cec923d24",
+    "record.json": "1142dabf4f52ecf281f6219e42991d71a143bbb9d4879293b1d9ab53462db77b"
+  }
+}
