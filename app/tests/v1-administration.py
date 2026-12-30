@@ -265,10 +265,10 @@ class Administration(unittest.TestCase):
         self.assertEqual(result["receipt"]["status"], "conflict")
 
 
-    def hosting(self):
+    def hosting(self, name="first"):
         from release_host import Host, seal, replace_link
         fixture, test = self.exchanges()
-        site = self.site(exchange=fixture.production)
+        site = self.site(name, exchange=fixture.production)
         self.client = site.designate()
         import tempfile
         folder = tempfile.TemporaryDirectory()
@@ -293,37 +293,64 @@ class Administration(unittest.TestCase):
             slot.mkdir(parents=True)
             (slot / page.name).write_bytes(page.read_bytes())
             (slot / "revision.txt").write_text(code)
-            (slot / "runtime.php").write_text(
-                "<?php echo json_encode(['code'=>'" + code + "', 'instance'=>'first',"
-                " 'nonce'=>$argv[1], 'edition'=>trim(file_get_contents($argv[2]))]);")
+            import shutil
+            for part in ("src", "bin", "config"):
+                shutil.copytree(handoff["APP"] / part, slot / part, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            handler = slot / "src/PrivateV1/Application.php"
+            handler.write_text(handler.read_text().replace("BUILD_REVISION = null", f"BUILD_REVISION = '{code}'"))
             self.policy["releases"][code] = dict(format=1, digest=seal(slot))
             codes.append(code)
         self.old, self.new = codes
         replace_link(root / "current", self.old)
-        from http.server import HTTPServer, SimpleHTTPRequestHandler
-        import threading
-        trial = self
-        class Handler(SimpleHTTPRequestHandler):
-            def do_GET(self):
-                if self.path != "/runtime":
-                    return super().do_GET()
-                body = subprocess.check_output(["php", str(trial.serving / "runtime.php"),
-                                                self.headers["X-OS-Probe"], str(fixture.production.folder / "current")],
-                                               timeout=4)
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(body)
-
-            def log_message(self, *args):
-                pass
-        self.serving = self.host.link
-        server = HTTPServer(("127.0.0.1", 0), lambda *args: Handler(*args, directory=self.host.link))
-        self.addCleanup(server.server_close)
-        thread = threading.Thread(target=server.serve_forever, args=(.03,), daemon=True)
-        thread.start()
-        self.addCleanup(server.shutdown)
-        self.policy["probePort"] = server.server_port
+        # A separate worker pointer lets the test leave a real OS process on the old slot.
+        self.worker = root / "worker"
+        self.worker.symlink_to(self.host.link)
+        router = root / "listener.php"
+        router.write_text(r"""<?php
+use App\PrivateV1\Application;
+use Symfony\Component\HttpFoundation\Request;
+$loader = require getenv('DEPS');
+clearstatcache(true);
+$source = realpath(__DIR__ . '/worker') . '/src';
+$loader->addPsr4('App\\', $source, true);
+require $source . '/PrivateV1/Application.php';
+require $source . '/PrivateV1/InstalledCatalogue.php';
+$request = Request::createFromGlobals();
+$probe = $request->getPathInfo() === '/runtime';
+if ($probe) {
+    $name = getenv('SITE');
+    $request = Request::create('/v1/administration/releases', 'GET', ['instance'=>$name, 'domain'=>'general']);
+    $request->headers->set('Authorization', 'Bearer ' . trim(file_get_contents(getenv('TRIAL_KEY'))));
+    $request->headers->set('X-OS-Instance', $name);
+    $request->headers->set('X-OS-Probe', $_SERVER['HTTP_X_OS_PROBE'] ?? '');
+}
+$response = Application::route($request, $request->getPathInfo(), getenv('OS_PRIVATE_HOME'));
+if (!$probe) {
+    $response->send();
+    return;
+}
+$proof = json_decode($response->getContent(), true)['runtime'] ?? null;
+http_response_code($proof ? 200 : 503);
+echo json_encode($proof);
+""")
+        import socket
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+        self.policy["probePort"] = port
+        origin = f"127.0.0.1:{port}"
+        server = subprocess.Popen(["php", "-S", origin, str(router)],
+                                  cwd=root, env=dict(site.env, SITE=name, TRIAL_KEY=site.profile["keyFile"],
+                                  DEPS=str(handoff["APP"] / "vendor/autoload.php")),
+                                  stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(site.stop_http, server)
+        for _ in range(100):
+            with socket.socket() as sock:
+                if not sock.connect_ex(("127.0.0.1", port)):
+                    break
+            time.sleep(.02)
+        self.assertIsNone(server.poll())
+        self.client = Client(dict(site.profile, origin="http://" + origin))
         self.policy_path = root / "policy.json"
         self.policy_path.write_text(json.dumps(self.policy))
         self.policy_path.chmod(0o600)
@@ -393,7 +420,7 @@ class Administration(unittest.TestCase):
         self.assertTrue(self.client.request("H03", {})["automatic"])
 
     def test_pinned_knowledge(self):
-        fixture, test = self.hosting()
+        fixture, test = self.hosting("second")
         ex = fixture.production
         initial = self.host.operate()
         before = self.client.inventory()
@@ -409,6 +436,11 @@ class Administration(unittest.TestCase):
         self.assertEqual(before, self.client.inventory())
         ex.build()
         self.assertEqual(before, self.client.inventory())
+        from knowledge_exchange import Refused
+        for action in (ex.receive, ex.send):
+            with self.assertRaisesRegex(Refused, "explicit resumption"):
+                action()
+            self.assertEqual(before, self.client.inventory())
         self.assertFalse(self.host.service.take())
         ex.status(tried=0)
         self.host.service.step_exchange()
@@ -480,13 +512,15 @@ class Administration(unittest.TestCase):
         with self.assertRaises(Problem):
             Host(self.host.home, self.host.root, Exchange(folder=missing)).operate()
         self.assertFalse(missing.exists())
-        self.serving = self.host.link.resolve()
+        stale = self.host.link.resolve()
+        self.worker.unlink()
+        self.worker.symlink_to(stale)
         ticket = self.select("tag", "v2")
         self.host.operate(ticket)
         result = self.host.operate(ticket, self.new)
         self.assertEqual(result["status"], "restored")
         self.assertEqual(result["after"]["code"], self.old)
-        self.assertEqual(self.host.link.resolve(), self.serving)
+        self.assertEqual(self.host.link.resolve(), stale)
 
     def test_scheduler_poll_failure(self):
         from knowledge_service import Service

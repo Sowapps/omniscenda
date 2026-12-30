@@ -889,8 +889,9 @@ class Exchange:
         rows = [(path.parent.name, json.loads(path.read_bytes())) for path in sorted((self.folder / "conflicts").glob("*/conflict.json"))]
         return [dict(id=row["id"], shown=row["shown"], title=row["title"], revision=row["revision"], reason=row["reason"], folder=name) for name, row in rows]
 
-    def receive(self):
+    def receive(self, *, resumed=False):
         with self.held():
+            need(resumed or not self.status().get("historical"), "explicit resumption required for the pinned edition")
             tip = self.fetch()
             if tip is None:
                 self.status(received=int(time.time()), problem=None)

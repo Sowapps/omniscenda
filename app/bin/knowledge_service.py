@@ -161,6 +161,8 @@ class Service:
         try:
             if not manual and not exchange_control.automatic(self):
                 return None
+            if action == "receive" and monitored and not manual and self.exchange.status().get("historical"):
+                return self.exchange.receive(resumed=True)
             return getattr(self.exchange, action)()
         except FAULTS as reason:
             self.exchange_problem(action, reason)
@@ -215,7 +217,7 @@ class Service:
             return False
         state, now = self.exchange.status(), self.clock()
         tried = state.get("tried") or 0
-        if now - tried >= RECEIVE or (state.get("wanted") or 0) > tried:
+        if now - tried >= RECEIVE or (state.get("wanted") or 0) > tried or state.get("historical"):
             self.exchange.status(tried=int(now) + 1)
             self.trade("receive")
         waiting = len(self.exchange.waiting())

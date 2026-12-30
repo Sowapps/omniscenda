@@ -47,6 +47,8 @@ The [isolated adapter](../current/exchange.md#independent-version-selection) exe
 
 ## Evidence before claiming autonomy
 
+Repeat the [offline pinning and executing API checks](../current/exchange.md#independent-version-selection) during host integration. Preserve the selected edition across restarts and reject stale workers despite an up-to-date web root.
+
 Retain the [isolated host guarantees](../current/exchange.md#independent-version-selection) during production integration. Require running handler evidence on every serving process in a replicated installation.
 
 Repeat the [destination and live serving checks](../current/exchange.md#independent-version-selection) during production qualification. Confirm scheduler observation independently of the writer, including the production host's own timers.

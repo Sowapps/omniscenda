@@ -10,6 +10,10 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 ### Independent version selection
 
+The two disposable installations serve authorized H08 requests through their selected PHP handlers. A fresh host challenge on a revision-stamped build returns the handler revision and the edition resolved by that request. A worker left on the previous build causes a failed switch and restoration. The host listener is confined to the rehearsal. Production provisioning is still required.
+
+Offline receive and send refuse to replace a historical edition. The configured service receives again once the operator explicitly restores automatic reception with H04.
+
 The API, worker and trusted host verify the configured knowledge root against the instance binding. The host does so before locking the directory. It compares a fresh challenge response from the executing handler with the instance, selected code revision and edition as well as checking the sealed tree. H08 accepts only observations with that verification. The title scheduler reports failed reads separately and confirms a successful poll only after reading the queue.
 
 H07 records a supervisor request for code or knowledge on the bound instance. H08 reads recent receipts, one specific request or the latest observed pair of slots. The observation expires after five minutes. Each intent expires after one hour. [Preparation and approval](../../guides/administration.md#select-one-component) are separate host steps. The isolated adapter accepts only host-prepared compatible code, or a revision in confirmed knowledge history. It checks the reference again, current grants, unsettled work, the previous pair and the schedule. The web service never runs the selected code.
