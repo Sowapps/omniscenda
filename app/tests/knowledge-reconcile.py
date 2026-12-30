@@ -39,9 +39,14 @@ class Reconciliation(unittest.TestCase):
     def review(self, prompt, schema, *args, **kwargs):
         self.invocations += 1
         kwargs["usage"]["total_tokens"] = 123
-        return dict(answers=[dict(number=row["number"], verdict="same",
-                                 quote=row.get("candidate", {}).get("introduction", ""),
-                                 sense=row["title"] + " (music)") for row in json.loads(prompt)["cases"]])
+        data = json.loads(prompt)
+        def quote(row):
+            if "candidate" in row:
+                return row["candidate"]["introduction"]
+            return next((data["alternatives"][key]["introduction"] for key in row.get("alternatives", [])
+                         if data["alternatives"][key]["title"] == row["title"]), "")
+        return dict(answers=[dict(number=row["number"], verdict="same", quote=quote(row),
+                                 sense=row["title"] + " (music)") for row in data["cases"]])
 
     def evaluate(self, *rows, review=None):
         shelf = {d.identity: d for d in rows}
@@ -117,7 +122,8 @@ class Reconciliation(unittest.TestCase):
             reply = self.review(*a, **k)
             reply["answers"][0]["quote"] = "Device for making music"
             return reply
-        changed, bound, _ = self.evaluate(*updates.values(), renamed, review=match)
+        homonym = record(10, "Musical instrument", "Different subject")
+        changed, bound, _ = self.evaluate(*updates.values(), renamed, homonym, review=match)
         self.assertEqual(bound[next(iter(subjects))]["target"], renamed.identity)
         self.assertEqual(list(changed), [renamed.identity])
 
@@ -129,6 +135,23 @@ class Reconciliation(unittest.TestCase):
         updates, subjects, _ = self.evaluate(self.a, self.b, one, two, review=self.review)
         self.assertEqual({s["target"] for s in subjects.values()}, {one.identity, two.identity})
         self.assertFalse(self.evaluate(*updates.values(), review=self.review)[0])
+        self.assertEqual(self.invocations, 0)
+
+    def test_a_previous_label_is_not_the_verified_homonym(self):
+        from knowledge_references import reference
+        from v1_layout import digest
+        sid = identity("Musical sense")
+        proof = dict(digest=digest(self.a.entry["article"]["lead"]), refs=["register"])
+        ref = reference("String (music)", "Musical sense", "related", proof)
+        ref.update(original_title="String", generation=2)
+        source = ex.navigated(self.a, dict(references={sid: ref}))
+        one = ex.navigated(record(9, "String (music)", "A musical string"), dict(binding=sid))
+        two = record(10, "String (computing)", "A sequence of characters")
+        self.proposal(source, "String", resolution="candidate", target=two.identity, revision=1,
+                      identity=two.entry["article"]["lead"])
+        updates, subjects, _ = self.evaluate(source, one, two, review=self.review)
+        self.assertEqual({s["target"] for s in subjects.values()}, {one.identity, two.identity})
+        self.assertEqual(len(updates[source.identity].meta["navigation"]["references"]), 2)
         self.assertEqual(self.invocations, 0)
 
     def test_relation_changed_after_review(self):
@@ -147,7 +170,7 @@ class Reconciliation(unittest.TestCase):
         changes, _, report = self.evaluate(*updates.values(), self.b, review=self.review)
         self.assertEqual(self.invocations, 1)
         self.assertFalse(changes)
-        self.assertFalse(report["pending"])
+        self.assertEqual(report["pending"][0]["reason"], "no confirmed publication in selection")
 
     def test_legacy_open_target_does_not_invalidate_unrelated_evidence(self):
         from v1_granularity import review_stamp
@@ -165,6 +188,11 @@ class Reconciliation(unittest.TestCase):
         receipt["stamp"] = review_stamp(self.a.entry["article"], rows, legacy=True)
         path.write_text(json.dumps(receipt))
         _, subjects, report = self.evaluate(self.a, self.target, review=self.review)
+        self.assertFalse(report["issues"])
+        self.assertEqual([s["title"] for s in subjects.values()], ["Orchestra"])
+        later = fixtures["packed"](9, fixtures["entry"](9, title=self.target.title, revision=2,
+                                   text="Changed meaning", previous=self.target.entry))
+        _, subjects, report = self.evaluate(self.a, later, review=self.review)
         self.assertFalse(report["issues"])
         self.assertEqual([s["title"] for s in subjects.values()], ["Orchestra"])
         receipt["stamp"] = "changed"

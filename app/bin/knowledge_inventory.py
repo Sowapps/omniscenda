@@ -1,5 +1,6 @@
 """Read-only inventory of outline proposals and lexical mentions in current knowledges."""
 import json
+from itertools import islice, product
 from unicodedata import normalize
 
 from knowledge_edition import readable
@@ -36,7 +37,7 @@ def proof(record, finding):
     return dict(part=number - 1, digest=digest(part["text"]), quote=quote, refs=list(part["refs"]))
 
 
-def matches_review(record, records, topics, review, names):
+def matches_review(record, records, topics, review, names, dossiers):
     """A numbered finding cannot authenticate a modified proposal on its own."""
     if "topics" in review:
         return review["topics"] == edition_digest(topics)
@@ -45,22 +46,31 @@ def matches_review(record, records, topics, review, names):
         row = dict(number=finding["number"], topic=topic, resolution=finding.get("resolution"))
         if row["resolution"] == "candidate":
             key = finding.get("target")
-            if key is None and finding.get("status") == "open" and isinstance(topic, dict) and text_field(topic.get("title")):
-                # Earlier open findings omitted the candidate. Verify the entire reconstructed
-                # receipt, never upgrade the open finding to a link.
-                matches = alike([topic["title"]], {k: (v["forms"], None) for k, v in names.items()})
-                if len(matches) == 1:
-                    key = matches[0]
-            if not isinstance(key, str) or key not in records:
+            if isinstance(key, str) and key in records:
+                keys = [key]
+            elif key is None and finding.get("status") == "open" and isinstance(topic, dict) and text_field(topic.get("title")):
+                # Earlier open findings omitted the candidate. Verify the whole receipt,
+                # never upgrade the open finding to a link.
+                keys = alike([topic["title"]], {k: (v["forms"], None) for k, v in names.items()})
+            else:
                 return False
-            target = records[key]
-            row["candidate"] = dict(id=key, revision=target["revision"], title=target["title"],
-                                     introduction=target["lead"][:800])
-        rows.append(row)
-    return review.get("stamp") == review_stamp(record, rows, legacy="additions" not in review)
+            versions = []
+            for k in keys:
+                for target in [records[k], *reversed(dossiers[k].entry.get("versions", []))]:
+                    if not readable(target) or target["id"] != k:
+                        continue
+                    candidate = dict(id=k, revision=target["revision"], title=target["title"], introduction=target["lead"][:800])
+                    versions.append(dict(row, candidate=candidate))
+            rows.append(versions)
+        else:
+            rows.append([row])
+    # Historical introductions can authenticate the old outline only. Matching a link
+    # still requires current evidence below. Bound work for ambiguous legacy records.
+    return any(review.get("stamp") == review_stamp(record, list(group), legacy="additions" not in review)
+               for group in islice(product(*rows), 256))
 
 
-def proposals(folder, records, issues, *, names, selected=None):
+def proposals(folder, records, issues, *, names, dossiers, selected=None):
     """Join numbered findings to their outline only for the exact delivered edition."""
     if not (folder / "outline-review.json").exists():
         return
@@ -89,7 +99,7 @@ def proposals(folder, records, issues, *, names, selected=None):
         issues.append(dict(study=folder.name, reason="outline-review-mismatch"))
         return
 
-    if not matches_review(record, records, topics, review, names):
+    if not matches_review(record, records, topics, review, names, dossiers):
         issues.append(dict(study=folder.name, reason="unverified-outline"))
         return
 
@@ -174,7 +184,7 @@ def inventory(dossiers, studies, *, selected=None):
     if studies.is_dir():
         for folder in sorted(studies.iterdir()):
             if not folder.is_symlink() and folder.is_dir():
-                for title, row in proposals(folder, records, issues, selected=selected, names=names):
+                for title, row in proposals(folder, records, issues, selected=selected, names=names, dossiers=dossiers):
                     grouped.setdefault(title, []).append(row)
     else:
         issues.append(dict(reason="studies-unavailable"))

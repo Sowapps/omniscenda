@@ -92,24 +92,41 @@ def candidate(shelf, key):
     return dict(id=key, revision=target.revision, title=target.title, introduction=target.entry["article"]["lead"][:1000])
 
 
+def subjects_sense(shelf, subjects, sid):
+    incoming = subjects[sid]["incoming"]
+    if incoming:
+        return shelf[incoming[0]].meta["navigation"]["references"][sid]["sense"]
+    target = subjects[sid].get("target")
+    meaning = shelf[target].meta.get("meaning") if target else None
+    if dest.label(meaning) and dest.identity(meaning) == sid:
+        return meaning
+    return None
+
+
 def candidates(shelf, topic, rows, selected, subjects):
     title = topic["title"]
     dest.check(len({row["source"] for row in rows}) == len(rows), "competing relations")
     dest.check(all(r["resolution"] == "missing" or r.get("verified") for r in rows), "stale target")
     matches = set(topic["catalogue_matches"])
     ids = set(topic["subjects"])
-    if all(r.get("verified") for r in rows):
-        # Independent findings already disambiguated this homonym against a current introduction.
-        matches = {r["reviewed_target"] for r in rows}
-        ids = {sid for sid in ids if subjects[sid].get("target") in matches or not subjects[sid].get("target")}
     for row in rows:
         refs = shelf[row["source"]].meta.get("navigation", {}).get("references", {})
         ids.update(sid for sid, ref in refs.items() if ref.get("original_title") == title)
+    verified = all(r.get("verified") for r in rows)
+    if verified:
+        # A reviewed candidate is more specific than a title, including former titles.
+        matches = {r["reviewed_target"] for r in rows}
+        ids = {sid for sid in ids if sid in subjects and subjects[sid].get("target") in matches | {None}}
     dest.check(len(ids) <= 1 and ids <= subjects.keys(), "ambiguous subject")
     if ids:
         bound = subjects[next(iter(ids))].get("target")
         if bound:
-            matches.add(bound)
+            matches = {bound}
+        elif not verified:
+            # Even a single exact spelling can be the wrong homonym. Check all
+            # selected introductions for an outstanding confirmed subject.
+            established = subjects_sense(shelf, subjects, next(iter(ids)))
+            matches = {k for k in matches if established and shelf[k].meta.get("meaning") == established}
     dest.check(len(matches) <= 1, "homonyms")
     key = next(iter(matches), None)
     if key:
@@ -120,14 +137,8 @@ def candidates(shelf, topic, rows, selected, subjects):
         dest.check(all(r["source"] != key for r in rows), "self reference")
     dest.check(len(ids) <= 1 and ids <= subjects.keys(), "conflicting binding")
     sid = next(iter(ids), None)
-    sense = None
-    if sid:
-        incoming = subjects[sid]["incoming"]
-        if incoming:
-            sense = shelf[incoming[0]].meta["navigation"]["references"][sid]["sense"]
-        elif key and dest.label(shelf[key].meta.get("meaning")) and dest.identity(shelf[key].meta["meaning"]) == sid:
-            sense = shelf[key].meta["meaning"]
-        dest.check(sense, "missing original sense")
+    sense = subjects_sense(shelf, subjects, sid) if sid else None
+    dest.check(not sid or sense, "missing original sense")
     todo = []
     for row in rows:
         ref = shelf[row["source"]].meta.get("navigation", {}).get("references", {}).get(sid)
@@ -207,6 +218,7 @@ def reconcile(shelf, studies, selected, invoke=None):
                 dest.check(len(hits) == 1, "no unique target for this sense")
                 target, attach = hits[0], True
             if not rows and not attach:
+                pending.append(dict(title=title, reason="no confirmed publication in selection"))
                 continue
             sid = dest.identity(sense)
             dest.check(sid not in live or case["sense"] == sense, "identity already in use")
