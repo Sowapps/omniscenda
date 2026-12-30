@@ -1,9 +1,84 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ef18c4a33084fa6f978e1682e1b108f57b50e985422d013b8538fc62e2ae8dbc": [
+      [
+        81,
+        84,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        90,
+        93,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        101,
+        111,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        151,
+        159,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        326,
+        342,
+        "article-10ed0a4544e5ac9cb08ce223"
+      ],
+      [
+        359,
+        371,
+        "article-8b8795bbfa0aa6f07adc26c0"
+      ],
+      [
+        750,
+        755,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "f56935c5ad81a97f2f6a44d3373b79d2f2d97a976a1d0c70ccafa66fab96e39a": [
+      [
+        523,
+        528,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ],
+    "955e243f46970e4dfa8b4d03eabd12ce6d8f33c6d9302aaf7499cd14f32a64cd": [
+      [
+        217,
+        222,
+        "article-2845e0bed96647f473a2539f"
+      ],
+      [
+        403,
+        414,
+        "article-19f145857554f60ea0360329"
+      ]
+    ]
+  },
+  "refused": {
+    "f56935c5ad81a97f2f6a44d3373b79d2f2d97a976a1d0c70ccafa66fab96e39a": [
+      [
+        489,
+        496,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ],
+    "4768a404f8b9b7ddaeec03907c3a96524a38dfd0d4ad1240ce798640ab781c66": [
+      [
+        737,
+        743,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Approches omiques sur échantillons groupés",
+    "proper": false,
     "forms": [
+      "Approches omiques sur échantillons groupés",
+      "approche omique sur échantillons groupés",
       "approches omiques sur pools",
       "analyses omiques sur échantillons poolés"
     ]
