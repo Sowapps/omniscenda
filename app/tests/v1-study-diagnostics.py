@@ -61,6 +61,7 @@ class Diagnostic(unittest.TestCase):
         folder = place / "studies" / subject
         folder.mkdir(parents=True)
         home = place / "revise-example-r0-1"
+        home.mkdir(mode=0o700)
         path = queue.study_path(home, "general", dict(id=subject, revision=0))
         path.parent.mkdir(parents=True)
         private_json(folder / "state.json", dict(homes=[str(home)]))
