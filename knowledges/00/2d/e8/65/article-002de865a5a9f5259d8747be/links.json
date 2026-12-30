@@ -37,7 +37,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "2626807d4c7e3aa6e6cf80e9b20a1000f8b63a4ead36054b38466dfa18640bb5": [
+      [
+        177,
+        183,
+        "article-fa3d478c762526177622887c"
+      ],
+      [
+        627,
+        633,
+        "article-fa3d478c762526177622887c"
+      ]
+    ]
+  },
   "names": {
     "title": "Gravitation",
     "proper": false,
