@@ -1,9 +1,39 @@
 {
-  "texts": {},
+  "texts": {
+    "ac89f924642a8e0e1849f20d9da5784eb22515a2df1cf26d70ca45c73e7a9e61": [
+      [
+        40,
+        45,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        56,
+        62,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "7189a8e701db2c09a47b35bb60462314c5589493b90cd5a080274c153b9dbad5": [
+      [
+        26,
+        34,
+        "article-b07847ec5b5b6ab5d72486e0"
+      ]
+    ],
+    "334341239fbd966acbdec7d3c7246dad9dbc6ad05febbbfd026e0d7ab56da436": [
+      [
+        203,
+        211,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Énergie marémotrice",
+    "proper": false,
     "forms": [
+      "Énergie marémotrice",
+      "énergies marémotrices",
       "énergie des marées"
     ]
   }
