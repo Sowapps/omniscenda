@@ -41,4 +41,8 @@ Code delivery remains a hosting operation subject to operator approval. Producti
 
 ## Evidence before claiming autonomy
 
+The v1.7.0 candidate is qualified on two isolated FORGE instances. A dedicated service identity, independently provisioned and revocable, may inspect only the configured supervisor reference in one domain. Account inspection cannot register actors or obtain their credentials. A change of client keeps the same project identity. Missing authority or a mismatched instance must fail closed.
+
+An authorized one-time receive while paused leaves the schedule paused. A completed switch to an older edition pins that selection until explicit resumption. An exchange in progress must be distinguished from pending and completed requests. The delivery adapter runs outside the web process. Exercise it with disposable releases and a private knowledge remote, including incompatible revisions and a host that only accepts tags. No production authorization follows from a successful rehearsal.
+
 Demonstrate each operation as the designated supervisor on the intended instance, within its mandate. Record the actor, instance, scope, requested and observed revisions, outcome and time without secrets. For an interrupted request, retrieve the original outcome before retrying. Repeating the same intent must not duplicate work. Verify denied access, revoked grants, an unreachable instance, a conflicting transfer and recovery after interruption. Never count an administrator acting in the supervisor's place as proof of autonomy.
