@@ -1,0 +1,136 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0f8340407548fc327ba06425",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Dakar est la capitale du Sénégal. Située sur la presqu’île du Cap-Vert, au bord de l’océan Atlantique, cette ville portuaire est le centre politique et économique du pays. Une étude publiée en 2023 dans BMC Public Health indique que la ville compte un peu plus d’un million d’habitants, sans préciser l’année de référence de ce chiffre.",
+  "leadRefs": [
+    "source-6bfd2239ec8aa0d2cdda88a7",
+    "source-0e5dd31ddaddc27ebdefec95",
+    "source-3bbeedacb6f1bf4ce4438f59"
+  ],
+  "policy": {
+    "attribution": "Dakar",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Cadre géographique",
+      "refs": [
+        "source-a2634ba1f79cd9fb34f06b6c",
+        "source-0e5dd31ddaddc27ebdefec95",
+        "source-6bfd2239ec8aa0d2cdda88a7"
+      ],
+      "text": "La ville occupe une grande partie de la presqu’île, sans se confondre avec l’ensemble de l’agglomération. Le département de Dakar comprend les arrondissements de Plateau-Gorée, de Grand Dakar, des Parcelles Assainies et des Almadies. La saison sèche est longue : les pluies se concentrent entre juin et octobre, les premières arrivant généralement vers la fin de juin."
+    },
+    {
+      "heading": "Transformations de la ville",
+      "refs": [
+        "source-46c674d811a18266b4b97524"
+      ],
+      "text": "Une étude publiée en 2013 dans la revue Africa retrace quelques transformations de l’espace public dakarois. Dès les années 1950, des logements subventionnés par l’État ont surtout bénéficié aux fonctionnaires. À la fin des années 1980 puis dans les années 1990, des mouvements de jeunesse ont investi l’espace public : dans les peintures murales, les graffitis et les noms de commerces, des rappeurs, des sportifs et des figures religieuses ont pris la place autrefois occupée par des héros nationaux et africains. Ces transformations ne renseignent pas sur les débuts de la ville ni sur son accession au statut de capitale."
+    },
+    {
+      "heading": "Port et circulation",
+      "refs": [
+        "source-3bbeedacb6f1bf4ce4438f59"
+      ],
+      "text": "Dans le secteur de Hann, des logements côtoient des entrepôts, des ateliers, des activités de pêche artisanale et des activités logistiques liées au port. La route de Rufisque y est fréquemment empruntée par des poids lourds qui se dirigent vers le port de Dakar.\n\nUne étude publiée en 2026 dans l’International Journal of Health Geographics compare les communes de Hann Bel-Air et de HLM. L’indice de vulnérabilité sanitaire à la pollution de l’air est élevé dans plusieurs quartiers de Hann. Il combine une estimation indirecte de l’exposition au lieu de résidence (proximité des grands axes routiers, intensité du trafic et densité de population), la sensibilité des habitants aux effets de la pollution et les moyens dont ils disposent pour s’en protéger. La logistique portuaire n’est pas comptée comme source distincte dans le score d’exposition. Les indicateurs portent sur la circulation routière sans isoler le trafic lié au port. L’étude ne mesure pas directement l’exposition des habitants et ne chiffre pas la part de la pollution imputable au port."
+    },
+    {
+      "heading": "Pluies et milieux urbains",
+      "refs": [
+        "source-a2634ba1f79cd9fb34f06b6c"
+      ],
+      "text": "Le maraîchage fait partie du paysage de secteurs comme Ouakam et Bel-Air, où des jardins et des puits voisinent avec des zones résidentielles. Une enquête publiée en 2008 dans Malaria Journal y a observé des moustiques porteurs du parasite du paludisme pendant deux saisons des pluies successives. Après de fortes précipitations en août 2005, les inondations ont laissé de nombreuses eaux stagnantes propices au développement des larves. Les auteurs soulignent toutefois que le rôle des puits maraîchers dans la transmission reste à préciser."
+    }
+  ],
+  "slug": "article-0f8340407548fc327ba06425",
+  "sources": [
+    {
+      "edition": "PMC7228107 · 2026-12-30 · 860fa1223f719811b6d9a3aba093ec3f6830cc4e01a02f7c195030b4538510d9",
+      "id": "source-6bfd2239ec8aa0d2cdda88a7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7228107.1/PMC7228107.1.xml",
+      "policy": {
+        "attribution": "A twenty-eight-year laboratory-based retrospective trend analysis of malaria in Dakar, Senegal · PMC7228107 · 2026-12-30 · 860fa1223f719811b6d9a3aba093ec3f6830cc4e01a02f7c195030b4538510d9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A twenty-eight-year laboratory-based retrospective trend analysis of malaria in Dakar, Senegal · PMC7228107 · 2026-12-30 · 860fa1223f719811b6d9a3aba093ec3f6830cc4e01a02f7c195030b4538510d9",
+      "url": ""
+    },
+    {
+      "edition": "PMC10320991 · 2026-12-30 · f8de548fd73fd6e35c7605e91eb99c0f4fbd2a9577a620d45c9dde445b609dd7",
+      "id": "source-0e5dd31ddaddc27ebdefec95",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10320991.1/PMC10320991.1.xml",
+      "policy": {
+        "attribution": "The government of masks in sentinel territories against Covid-19: Dakar and Seine-Saint-Denis · PMC10320991 · 2026-12-30 · f8de548fd73fd6e35c7605e91eb99c0f4fbd2a9577a620d45c9dde445b609dd7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The government of masks in sentinel territories against Covid-19: Dakar and Seine-Saint-Denis · PMC10320991 · 2026-12-30 · f8de548fd73fd6e35c7605e91eb99c0f4fbd2a9577a620d45c9dde445b609dd7",
+      "url": ""
+    },
+    {
+      "edition": "PMC13879128 · 2026-12-30 · 3ec22264d01e904a1ac9cac55561aa9a470e72121a06e45230313475c86b9e6d",
+      "id": "source-3bbeedacb6f1bf4ce4438f59",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13879128.1/PMC13879128.1.xml",
+      "policy": {
+        "attribution": "Air pollution-related health vulnerability index assessment: a multidimensional approach highlighting socio-spatial inequalities in urban Dakar · PMC13879128 · 2026-12-30 · 3ec22264d01e904a1ac9cac55561aa9a470e72121a06e45230313475c86b9e6d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Air pollution-related health vulnerability index assessment: a multidimensional approach highlighting socio-spatial inequalities in urban Dakar · PMC13879128 · 2026-12-30 · 3ec22264d01e904a1ac9cac55561aa9a470e72121a06e45230313475c86b9e6d",
+      "url": ""
+    },
+    {
+      "edition": "PMC2556698 · 2026-12-30 · 65e0490d74412b064911320b99bab91e8032122323d84ec312ba0918197e96ff",
+      "id": "source-a2634ba1f79cd9fb34f06b6c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2556698.1/PMC2556698.1.xml",
+      "policy": {
+        "attribution": "Malaria transmission in Dakar: A two-year survey · PMC2556698 · 2026-12-30 · 65e0490d74412b064911320b99bab91e8032122323d84ec312ba0918197e96ff",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Malaria transmission in Dakar: A two-year survey · PMC2556698 · 2026-12-30 · 65e0490d74412b064911320b99bab91e8032122323d84ec312ba0918197e96ff",
+      "url": ""
+    },
+    {
+      "edition": "PMC4541553 · 2026-12-30 · 0bb95c3dc2c16945c1df49c9e36039c72483f63d2f4f65ec0346e59fcd5491fc",
+      "id": "source-46c674d811a18266b4b97524",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4541553.1/PMC4541553.1.xml",
+      "policy": {
+        "attribution": "PHARMACY, MONEY AND PUBLIC HEALTH IN DAKAR · PMC4541553 · 2026-12-30 · 0bb95c3dc2c16945c1df49c9e36039c72483f63d2f4f65ec0346e59fcd5491fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PHARMACY, MONEY AND PUBLIC HEALTH IN DAKAR · PMC4541553 · 2026-12-30 · 0bb95c3dc2c16945c1df49c9e36039c72483f63d2f4f65ec0346e59fcd5491fc",
+      "url": ""
+    }
+  ],
+  "title": "Dakar",
+  "type": "Article"
+}

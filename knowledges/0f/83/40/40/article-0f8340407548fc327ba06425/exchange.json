@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "Dakar est la capitale du Sénégal, située sur la presqu’île du Cap-Vert.",
+  "navigation": {
+    "trails": {
+      "source-6bfd2239ec8aa0d2cdda88a7": {
+        "via": "europepmc",
+        "passage": "PMC7228107 body 7",
+        "pmc": "PMC7228107",
+        "doi": "10.1371/journal.pone.0231587",
+        "journal": "PLoS ONE",
+        "year": "2020"
+      },
+      "source-0e5dd31ddaddc27ebdefec95": {
+        "via": "europepmc",
+        "passage": "PMC10320991 body 2",
+        "pmc": "PMC10320991",
+        "doi": "10.1186/s12889-023-15968-2",
+        "journal": "BMC Public Health",
+        "year": "2023"
+      },
+      "source-3bbeedacb6f1bf4ce4438f59": {
+        "via": "europepmc",
+        "passage": "PMC13879128 body 4",
+        "pmc": "PMC13879128",
+        "doi": "10.1186/s12942-026-00480-8",
+        "journal": "International Journal of Health Geographics",
+        "year": "2026"
+      },
+      "source-a2634ba1f79cd9fb34f06b6c": {
+        "passage": "PMC2556698 body 2",
+        "pmc": "PMC2556698",
+        "doi": "10.1186/1475-2875-7-178",
+        "journal": "Malaria Journal",
+        "year": "2008"
+      },
+      "source-46c674d811a18266b4b97524": {
+        "via": "europepmc",
+        "passage": "PMC4541553 body 7",
+        "pmc": "PMC4541553",
+        "doi": "10.1017/S0001972013000454",
+        "journal": "Africa",
+        "year": "2013"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/villes",
+  "alias": "dakar",
+  "filename": "article-0f8340407548fc327ba06425.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "598c9f09d00aef7fa683f3431aed3f34a95f11fcb7e65bb1cdf2d4648749f316",
+    "layout.json": "4901a62bf9a4dc973ac67368b2f7e5d6b5ece51c5ea5f47a95e83c739407cb78",
+    "links.json": "d68248520f847707bf41ee4836100c1fdfa0186232294246f90d7297e401aec2",
+    "record.json": "3a14a73099b71f2175e4e6e7b7c38113250711ef5fc7278a6950bc928332f119"
+  }
+}
