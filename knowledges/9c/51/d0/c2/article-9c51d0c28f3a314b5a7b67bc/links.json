@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "ab7f1f087f2ae897bc0428d760325e96c7fdb3350dc9f3717f74e16f6c5f1a87": [
+      [
+        220,
+        231,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ],
+    "507e232b0e8cfbc647650ff76834c44f55d9810cf3e7c1b88bac9086ed2489d8": [
+      [
+        291,
+        296,
+        "article-69dc4485fa131555c373ea8f"
+      ]
+    ],
+    "9ae24068ae318a756cb40f48a4478b4225d8e8e63e98495c8d9969c4edbb4c1c": [
+      [
+        250,
+        260,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Château d’eau",
+    "proper": false,
+    "forms": [
+      "Château d’eau",
+      "châteaux d’eau",
+      "tour d’eau",
+      "réservoir surélevé"
+    ]
+  }
+}

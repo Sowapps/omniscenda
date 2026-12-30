@@ -1,0 +1,34 @@
+{
+  "clinical": false,
+  "meaning": "Un château d’eau est un réservoir surélevé qui stocke l’eau et maintient la pression dans un réseau de distribution.",
+  "navigation": {
+    "trails": {
+      "source-efcc57efef3c8846070e3b4c": {
+        "via": "europepmc",
+        "passage": "PMC12797242 abstract 1",
+        "pmc": "PMC12797242",
+        "doi": "10.1021/acsestwater.5c00928",
+        "journal": "ACS Es&t Water",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/reseaux",
+  "alias": "chateau-d-eau",
+  "filename": "article-9c51d0c28f3a314b5a7b67bc.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5d2bf868f9aaecf6ac1f9bdc28f88f2d1cabd9a43aba9e488d9860c3ed946705",
+    "layout.json": "a04643c4768fa294afcd98a72987b2af3008ef24b055110f2b02525913a01d79",
+    "links.json": "8c5acf7c907ec0f017aae18ca1afd06e8e4dda911a29d5ec414bb0693614b517",
+    "record.json": "4f722f9a37c5993b1c1e6c83f3ea810666e537d7bbdba4edb3c68cc784e8a0ca"
+  }
+}
