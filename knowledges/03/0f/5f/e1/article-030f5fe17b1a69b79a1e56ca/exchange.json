@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "L’analyse informatique des données unicellulaires regroupe les méthodes bio-informatiques et statistiques qui étudient les mesures biologiques obtenues à l’échelle de cellules individuelles.",
+  "navigation": {
+    "trails": {
+      "source-fcb26e351dc1566dc8641e04": {
+        "via": "europepmc",
+        "passage": "PMC6582955 abstract 1",
+        "pmc": "PMC6582955",
+        "doi": "10.15252/msb.20188746",
+        "journal": "Molecular Systems Biology",
+        "year": "2019"
+      },
+      "source-112010e3c811e02b90c928ec": {
+        "via": "europepmc",
+        "passage": "PMC6789098 body 1",
+        "pmc": "PMC6789098",
+        "doi": "10.1038/s41467-019-12266-7",
+        "journal": "Nature Communications",
+        "year": "2019"
+      },
+      "source-23dd0177a48ff10698a8f1ca": {
+        "via": "europepmc",
+        "passage": "PMC5830442 body 9",
+        "pmc": "PMC5830442",
+        "doi": "10.1038/s41467-018-03282-0",
+        "journal": "Nature Communications",
+        "year": "2018"
+      },
+      "source-30ffc5bbfe5395a8f68ae058": {
+        "via": "europepmc",
+        "passage": "PMC8979110 body 3",
+        "pmc": "PMC8979110",
+        "doi": "10.3389/fcell.2022.854317",
+        "journal": "Frontiers in Cell and Developmental Biology",
+        "year": "2022"
+      },
+      "source-6fab2ef1d89c962a8986818c": {
+        "via": "europepmc",
+        "passage": "PMC7854630 abstract 1",
+        "pmc": "PMC7854630",
+        "doi": "10.1038/s41467-021-21038-1",
+        "journal": "Nature Communications",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "analyse-informatique-des-donnees-unicellulaires",
+  "filename": "article-030f5fe17b1a69b79a1e56ca.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "eb382713d1657096e00d67319239831517ed4710bd8ec7315c01f314d50d2be7",
+    "layout.json": "c105ff7cb497b142bbfbcba2a0c31f9d3a18a5d9b4d17e923379c8ef56244c74",
+    "links.json": "42b84f1dd4c377d5916b9213cf95fab6b80b2ec67300ea3196dfa818d9bc7efb",
+    "record.json": "812366085fadbfbfec3153d40dc777e7fc271b301d1ea2dfbb1e1a800bb3e46d"
+  }
+}
