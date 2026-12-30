@@ -74,7 +74,7 @@ final class InstalledCatalogue
         $valid = preg_match('/\A[0-9a-f]{24}\z/', $name) === 1 && is_dir($edition)
             && !is_link($edition) && !is_link(dirname($edition)) && is_file($edition . '/knowledges.sha256');
         if (!is_array($state) || is_link($status) || (is_file($pointer) && !is_file($status))
-            || (!empty($state['switching']) && !$valid)
+            || ((!empty($state['switching']) || !empty($state['edition']) || file_exists($pointer)) && !$valid)
             || (!empty($state['historical']) && empty($state['switching'])
                 && (!$valid || $name !== ($state['edition'] ?? null)))) {
             throw new \RuntimeException('Selected edition unavailable.');

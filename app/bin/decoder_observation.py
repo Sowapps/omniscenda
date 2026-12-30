@@ -21,7 +21,9 @@ def observe(home):
         healthy = True
     except (OSError, Problem):
         healthy = False
-    write(home / "decoder-health.json", json.dumps(dict(seen=int(time.time()), healthy=healthy)).encode())
+    from v1_administration import binding
+    identity = binding(home)["instance"] if (home / "administration.json").exists() else None
+    write(home / "decoder-health.json", json.dumps(dict(seen=int(time.time()), instance=identity, healthy=healthy)).encode())
     return "healthy" if healthy else "failed"
 
 

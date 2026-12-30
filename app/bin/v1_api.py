@@ -282,6 +282,14 @@ def run(message, *, precondition=None):
                 cached = db.execute("SELECT binding,result FROM receipts WHERE actor=? AND token=?",
                                     (ctx.user, token)).fetchone()
                 if cached is None:
+                    # The instance backup omits transport receipts. Keep scoped
+                    # administration results without the token or request body.
+                    cached = ctx.get("adminReplay", replay_id, optional=True, global_scope=True)
+                    if cached:
+                        from v1_administration import binding as installation
+                        require(cached["instance"] == installation(ctx.home)["instance"],
+                                "Unexpected installation.", 409)
+                if cached is None:
                     origin_replay = ctx.get("originReplay", replay_id, optional=True, global_scope=True)
                     if origin_replay is None:
                         from v1_requests import find_link_replay
@@ -342,6 +350,9 @@ def run(message, *, precondition=None):
                 if op in {"A31", "P03"}:
                     from v1_origins import remember
                     remember(ctx, replay_id, binding, result)
+                if op in {"H04", "H05", "H07"}:
+                    ctx.save("adminReplay", replay_id, dict(instance=data["instance"], binding=binding,
+                             result=canonical(result)), global_scope=True)
                 if mutating and op not in {"A31", "P03"}:
                     db.execute("INSERT INTO receipts VALUES(?,?,?,?)", (ctx.user, token, binding, canonical(result)))
             if linking and durable is None:

@@ -389,9 +389,9 @@ class Catalogue:
             self._named = dict(sorted((self.decoded(name)["article"]["id"], name) for name in self.listed))
         return self._named
 
-    def lights(self):
+    def lights(self, *, verify=False):
         """What a list shows of the knowledges that readers can open, without their text."""
-        if self.registered():
+        if not verify and self.registered():
             for key, row in self.registry["rows"].items():
                 if key not in self.withdrawn and row["readable"]:
                     yield dict(id=key, title=row["title"], lang=row["lang"], revision=row["meta"]["revision"])
@@ -400,7 +400,10 @@ class Catalogue:
         for name in self.listed:
             article = self.decoded(name)["article"]
             if article["id"] not in self.withdrawn and readable(article):
+                need(article["id"] not in found, "duplicate knowledge in catalogue")
                 found[article["id"]] = dict(id=article["id"], title=article["title"], lang=article["lang"], revision=article["revision"])
+                if verify:
+                    found[article["id"]]["sha256"] = self.listed[name]
         yield from (found[key] for key in sorted(found))
 
     def dossiers(self, index=None, *, only=None):
@@ -557,11 +560,16 @@ class Exchange:
         valid = (EDITION.fullmatch(name) and edition.is_dir() and not edition.is_symlink()
                  and not edition.parent.is_symlink() and (edition / "knowledges.sha256").is_file())
         state = self.status()
-        if state.get("historical") or state.get("switching"):
-            need(valid and (state.get("switching") or name == state.get("edition")), "selected edition unavailable")
+        if state.get("edition") or state.get("switching") or path.exists():
+            need(valid, "selected edition unavailable")
+            if state.get("historical") and not state.get("switching"):
+                need(name == state.get("edition"), "selected edition mismatch")
         return edition if valid else self.release
 
     # Git, as a store of files only
+
+    def source(self):
+        return BRANCH + "@" + sha(self.remote.encode())[:20] if self.remote else None
 
     def timeout(self):
         if self.deadline is None:
@@ -911,18 +919,18 @@ class Exchange:
         with self.held(allow_pinned=resumed):
             tip = self.fetch()
             if tip is None:
-                self.status(received=int(time.time()), problem=None)
+                self.status(received=int(time.time()), receivedFrom=self.source(), problem=None)
                 return False
             before = self.tip(LOCAL)
             commit, waiting, conflicts = self.join(tip)
             changed = self.switch(commit, dropped=conflicts)
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, tip)
-            self.status(received=int(time.time()), problem=None, waiting=waiting, **(dict(waitingSince=self.status().get("waitingSince") or self.oldest() or int(time.time())) if waiting else dict(waitingSince=None)))
+            self.status(received=int(time.time()), receivedFrom=self.source(), problem=None, waiting=waiting, **(dict(waitingSince=self.status().get("waitingSince") or self.oldest() or int(time.time())) if waiting else dict(waitingSince=None)))
             sending = self.status().get("sending")
             if sending:
                 arrived = self.git("rev-list", "--max-count=1", f"{sending}", f"^{tip}").strip() == b""
-                self.status(sending=None, **(dict(sent=int(time.time()), sentCommit=sending, sendProblem=None) if arrived else {}))
+                self.status(sending=None, **(dict(sent=int(time.time()), sentTo=self.source(), sentCommit=sending, sendProblem=None) if arrived else {}))
             return changed or before != commit
 
     def outstanding(self):
@@ -977,7 +985,7 @@ class Exchange:
                 need(listed and listed[0].decode() == local, "the remote branch does not confirm the sending")
                 self.git("update-ref", LOCAL, local)
                 self.git("update-ref", REMOTE, local)
-                self.status(sent=int(time.time()), sentCommit=local, sending=None, pagesOf=local, waiting=0, waitingSince=None, problem=None, sendProblem=None)
+                self.status(sent=int(time.time()), sentTo=self.source(), sentCommit=local, sending=None, pagesOf=local, waiting=0, waitingSince=None, problem=None, sendProblem=None)
                 return count
         raise Refused("the other side keeps sending, try later")
 
@@ -1072,7 +1080,7 @@ class Exchange:
             need(listed and listed[0].decode() == commit, "the remote branch does not confirm its start")
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, commit)
-            self.status(sent=int(time.time()), sentCommit=commit, pagesOf=commit, received=int(time.time()), problem=None)
+            self.status(sent=int(time.time()), sentTo=self.source(), sentCommit=commit, pagesOf=commit, received=int(time.time()), receivedFrom=self.source(), problem=None)
             return len(dossiers)
 
     # Editions

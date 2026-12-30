@@ -146,6 +146,8 @@ class Service:
         row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), model=self.model["available"],
                    blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown,
                    windows=self.model.get("windows"), measured=int(self.probed) or None)
+        if exchange_control.configured(self.home):
+            row["instance"] = exchange_control.binding(self.home)["instance"]
         write(self.home / titles.SIGN, json.dumps(row).encode())
 
     # The exchange, with the key
@@ -232,17 +234,19 @@ class Service:
         if not exchange_control.configured(self.home):
             return
         from knowledge_exchange import REMOTE
-        from hashlib import sha256
         state = self.exchange.status()
         now = int(self.clock())
         exchange = self.exchange
         remote = exchange.tip(REMOTE) if (exchange.repository / "HEAD").exists() else None
-        source = "knowledges@" + sha256(exchange.remote.encode()).hexdigest()[:20] if exchange.remote else None
+        source = exchange.source()
+        received = source and source == state.get("receivedFrom")
+        sent = source and source == state.get("sentTo")
         payload = dict(seen=now, instance=exchange_control.binding(self.home)["instance"],
-                       received=state.get("received"), sent=state.get("sent"),
+                       received=state.get("received") if received else None, sent=state.get("sent") if sent else None,
+                       receivedFrom=state.get("receivedFrom"), sentTo=state.get("sentTo"),
                        busy=busy, automatic=exchange_control.automatic(self), source=source,
                        problem=bool(state.get("problem") or state.get("sendProblem")),
-                       commit=state.get("commit"), remote=remote, edition=state.get("edition"),
+                       commit=state.get("commit"), remote=remote if received else None, edition=state.get("edition"),
                        waiting=state.get("waiting"), conflicts=len(state.get("conflicts") or []),
                        failed=state.get("lastErrorAt"), stopped=not self.exchange_enabled())
         write(self.home / "exchange-health.json", json.dumps(payload).encode())
@@ -541,7 +545,8 @@ class Service:
         finally:
             if exchange_control.configured(self.home):
                 write(self.home / "scheduler-health.json",
-                      json.dumps(dict(seen=int(self.clock()), read=successful)).encode())
+                      json.dumps(dict(seen=int(self.clock()), read=successful,
+                                      instance=exchange_control.binding(self.home)["instance"])).encode())
         if row is None or not self.model["available"] and not row.get("stop"):
             return False  # The row waits, and the page says why.
         self.refresh()

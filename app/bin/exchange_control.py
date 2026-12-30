@@ -39,9 +39,9 @@ def catalogue(exchange, data):
     limit, cursor = pagination(data)
     try:
         path = exchange.current()
-    except (Refused, OSError, ValueError):
+        rows = sorted(Catalogue(path, exchange.origin).lights(verify=True), key=lambda row: row["id"])
+    except (Refused, OSError, ValueError, KeyError, RuntimeError):
         raise Problem(503, "Selected edition unavailable.") from None
-    rows = sorted(Catalogue(path, exchange.origin).lights(), key=lambda row: row["id"])
     edition = digest(rows)
     require(not cursor or "edition" in data, "Supply the edition on subsequent pages.")
     require(data.get("edition", edition) == edition, "The catalogue changed. Restart the inventory.", 409)
@@ -67,7 +67,7 @@ def control(ctx, data):
         health = observed(info, ctx.now)
         out = dict(view(ctx, mode(ctx)), instance=data["instance"], service=health)
         for key in ("received", "sent", "failed", "waiting", "conflicts", "commit", "remote", "edition",
-                    "source", "busy", "automatic", "problem"):
+                    "source", "receivedFrom", "sentTo", "busy", "automatic", "problem"):
             health[key] = info.get(key)
         if "transfer" in data:
             out["receipt"] = transfer(local(ctx, ctx.get("transfer", identifier(data["transfer"]))))

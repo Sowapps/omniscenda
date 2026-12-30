@@ -151,16 +151,22 @@ class Administration(unittest.TestCase):
         site = self.site()
         client = site.designate()
         now = int(time.time())
-        site.private("knowledge-service.json", dict(seen=now, measured=now, model=True, writing=2,
+        site.private("knowledge-service.json", dict(instance=site.name, seen=now, measured=now, model=True, writing=2,
                      windows={"10080": {"used": 33, "renews": now+7000}}))
-        site.private("decoder-health.json", dict(seen=now, healthy=False))
-        site.private("scheduler-health.json", dict(seen=now, stopped=True))
+        site.private("decoder-health.json", dict(instance=site.name, seen=now, healthy=False))
+        site.private("scheduler-health.json", dict(instance=site.name, seen=now, stopped=True))
         result = client.request("H02", {})
         self.assertEqual(result["components"]["scheduler"]["state"], "stopped")
         self.assertEqual(result["components"]["writer"]["working"], 2)
         self.assertEqual(result["components"]["decoder"]["state"], "failed")
         self.assertEqual(result["providerWindows"][0]["usedPercent"], 33)
-        site.private("knowledge-service.json", dict(seen=now-310))
+        site.private("administration.json", dict(site.binding, instance="copy"))
+        copied = Client(dict(site.profile, instance="copy")).request("H02", {})
+        self.assertIsNone(copied["providerWindows"])
+        for component in ("writer", "decoder", "scheduler"):
+            self.assertEqual(copied["components"][component]["state"], "unknown")
+        site.private("administration.json", site.binding)
+        site.private("knowledge-service.json", dict(instance=site.name, seen=now-310))
         self.assertEqual(client.request("H02", {})["components"]["writer"]["state"], "unknown")
 
     def test_quota_visible_at_ceiling(self):
@@ -239,6 +245,14 @@ class Administration(unittest.TestCase):
         report = client.perform("H03", {"transfer": ticket["transfer"]})
         self.assertFalse(report["automatic"])
         self.assertEqual(report["receipt"]["status"], "completed")
+        # A restore carries the durable records but discards transport receipts.
+        with connect(site.home) as db:
+            db.execute("DELETE FROM receipts")
+        db.close()
+        self.assertEqual(client.request("H05", {"revision": 1}, "one-shot"), ticket)
+        self.assertIsNone(client.request("H03", {})["active"])
+        with self.assertRaises(Refusal):
+            client.request("H05", {"revision": 2}, "one-shot")
         self.assertEqual(client.inventory(), other.inventory())
         self.assertEqual(client.request("H04", dict(automatic=True, revision=1), "resume")["revision"], 2)
 
@@ -275,7 +289,11 @@ class Administration(unittest.TestCase):
         self.assertNotIn(str(fixture.root), source)
         service.exchange.remote = str(fixture.root / "different.git")
         service.exchange_signal()
-        self.assertNotEqual(source, client.request("H03", {})["service"]["source"])
+        changed = client.request("H03", {})["service"]
+        self.assertNotEqual(source, changed["source"])
+        self.assertEqual(changed["receivedFrom"], source)
+        for field in ("received", "sent", "remote"):
+            self.assertIsNone(changed[field])
         ticket = client.request("H05", {"revision": 0}, "once")["transfer"]
         exchange_control.store(service, exchange_control.claim)
         site.private("administration.json", dict(site.binding, instance="copy"))
@@ -543,6 +561,25 @@ echo json_encode($proof);
         removed = test["exchange"].withdraw(test["packed"](1, fixture.base[1]))
         fixture.remote_commit({test["address"](1): None} | test["wire"](1, removed))
         fixture.production.receive()
+        ex = fixture.production
+        ordinary = ex.current()
+        missing = ordinary.with_name("lost")
+        ordinary.rename(missing)
+        try:
+            with self.assertRaises(Refusal) as error:
+                self.client.inventory()
+            self.assertEqual(error.exception.status, 503)
+        finally:
+            missing.rename(ordinary)
+        catalogue = test["exchange"].Catalogue(ordinary)
+        record = ordinary / "knowledges" / next(iter(catalogue.listed))
+        record.rename(missing)
+        try:
+            with self.assertRaises(Refusal) as error:
+                self.client.inventory()
+            self.assertEqual(error.exception.status, 503)
+        finally:
+            missing.rename(record)
         ticket = self.select("commit", initial["knowledge"], "knowledge")
         self.host.operate(ticket)
         done = self.host.operate(ticket, initial["knowledge"])

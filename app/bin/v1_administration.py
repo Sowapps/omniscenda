@@ -86,7 +86,10 @@ def diagnostics(ctx, data):
         """SELECT at,operation,result FROM audit WHERE domain=? AND at BETWEEN ? AND ?
            AND result>=400 ORDER BY seq DESC LIMIT 51""", (ctx.domain, since, ctx.now)).fetchall()
     # No raw messages, arguments, URLs, credential or account identifiers.
-    writer = signal(ctx.home, SIGN)
+    def local_signal(name):
+        row = signal(ctx.home, name)
+        return row if row.get("instance") == data["instance"] else {}
+    writer = local_signal(SIGN)
     live = observed(writer, ctx.now)
     usage = writer.get("windows")
     measured = writer.get("measured")
@@ -97,9 +100,9 @@ def diagnostics(ctx, data):
                  for k, v in usage.items() if k.isdecimal() and len(k) <= 6 and isinstance(v, dict)
                  and type(v.get("used")) in (float, int) and 0 <= v["used"] <= 100
                  and type(v.get("renews")) is int and v["renews"] > ctx.now] or None
-    decoder = signal(ctx.home, "decoder-health.json")
-    exchange = signal(ctx.home, "exchange-health.json")
-    scheduler = signal(ctx.home, "scheduler-health.json")
+    decoder = local_signal("decoder-health.json")
+    exchange = local_signal("exchange-health.json")
+    scheduler = local_signal("scheduler-health.json")
     schedule = observed(scheduler, ctx.now)
     if schedule["state"] == "running" and scheduler.get("read") is not True:
         schedule["state"] = "failed" if scheduler.get("read") is False else "unknown"

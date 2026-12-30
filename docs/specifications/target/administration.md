@@ -47,6 +47,8 @@ The [isolated adapter](../current/exchange.md#independent-version-selection) exe
 
 ## Evidence before claiming autonomy
 
+Repeat the [recovery and inventory checks](../current/exchange.md#independent-version-selection) during production qualification with actual host backups, the hosted source, and signals emitted after recovery.
+
 During host integration repeat the [instance copy, source and backup checks](../current/exchange.md#independent-version-selection) alongside verification of the mounted knowledge root, release slots and subscription windows at the admission ceiling.
 
 Verify the [missing-edition refusal](../current/exchange.md#independent-version-selection) on the hosted volume. A release must never replace a missing pin or bring back a withdrawn record.
