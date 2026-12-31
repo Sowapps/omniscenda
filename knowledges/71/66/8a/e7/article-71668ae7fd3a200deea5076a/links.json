@@ -1,9 +1,91 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "02e151731ceccc1817fe5dbbe2786efedd8c9cb82a81d12477cf5bbad799e67a": [
+      [
+        526,
+        541,
+        "article-561a3d79c36b1ea734a2969f"
+      ]
+    ],
+    "0469e7a5f086524728a3857e2990d672df4ae70e8a3c2b4a96abac51b92cbce9": [
+      [
+        161,
+        167,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        724,
+        733,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "4302b07e783a06ad451685621e0b0d380bfbc59616372e44d7ed0fbc9868395c": [
+      [
+        779,
+        782,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        787,
+        795,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "393edfb7e9912f7fc0ae342b7edb00806e37b0ee774becba63cdc15c7ae31680": [
+      [
+        956,
+        974,
+        "article-10189c08aa25507ef14e66a5"
+      ]
+    ],
+    "29afa189759a11cb2e3a5017c189c1eabbbd4c434d764a1dbd88daeacf05f754": [
+      [
+        1430,
+        1456,
+        "article-a8f13ed5d27e2e3f7867ce58"
+      ]
+    ]
+  },
+  "refused": {
+    "4302b07e783a06ad451685621e0b0d380bfbc59616372e44d7ed0fbc9868395c": [
+      [
+        691,
+        699,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "393edfb7e9912f7fc0ae342b7edb00806e37b0ee774becba63cdc15c7ae31680": [
+      [
+        134,
+        145,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ],
+    "2a84f3238fcc4d1024473342eaf53c034a212421dae436b1b7261f1364e62927": [
+      [
+        351,
+        358,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        472,
+        479,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "6778f6196feb4c6713372192732fec375915baad8dd118d7ef14c7eee9f1366a": [
+      [
+        63,
+        69,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Vitamine D",
+    "proper": false,
     "forms": [
+      "Vitamine D",
       "calciférol",
       "vitamine antirachitique"
     ]
