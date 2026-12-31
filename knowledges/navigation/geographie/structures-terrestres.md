@@ -6,6 +6,7 @@
 
 - [Dorsale océanique](../../33/56/e4/e0/article-3356e4e0816b921c0090aa69/README.md)
 - [Dérive des continents](../../06/91/de/76/article-0691de76aa2c8e004880de62/README.md)
+- [Détroit de Gibraltar](../../4f/45/60/6d/article-4f45606df63d7a64d4f640ce/README.md)
 - [Grand Canyon](../../38/d2/0b/e4/article-38d20be4749c82f793fe3820/README.md)
 - [Océan Atlantique](../../fc/66/cf/e6/article-fc66cfe66b4adb1034cf54de/README.md)
 - [Plaque tectonique](../../85/3c/3e/cf/article-853c3ecfcbe771046850e2ed/README.md)
