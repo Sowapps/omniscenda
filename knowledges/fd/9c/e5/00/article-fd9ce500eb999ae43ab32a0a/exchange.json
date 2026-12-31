@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En météorologie, le jet-stream est un courant d’air étroit et rapide qui circule à haute altitude dans l’atmosphère terrestre.",
+  "navigation": {
+    "trails": {
+      "source-e59abc44c13c8a8a0c383bc6": {
+        "via": "europepmc",
+        "passage": "PMC12552637 abstract 1",
+        "pmc": "PMC12552637",
+        "doi": "10.1038/s41598-025-21354-2",
+        "journal": "Scientific Reports",
+        "year": "2025"
+      },
+      "source-dae0b58f8bd91859d732ef57": {
+        "via": "europepmc",
+        "passage": "PMC10925044 body 1",
+        "pmc": "PMC10925044",
+        "doi": "10.1038/s41467-024-46543-x",
+        "journal": "Nature Communications",
+        "year": "2024"
+      },
+      "source-ea0f7164a7e7aa58c09ca7d3": {
+        "via": "europepmc",
+        "passage": "PMC11903311 abstract 1",
+        "pmc": "PMC11903311",
+        "doi": "10.1038/s41561-025-01654-y",
+        "journal": "Nature Geoscience",
+        "year": "2025"
+      },
+      "source-ec7d84297c0cc33c98d53607": {
+        "via": "europepmc",
+        "passage": "PMC9018849 abstract 1",
+        "pmc": "PMC9018849",
+        "doi": "10.1038/s41467-022-29615-8",
+        "journal": "Nature Communications",
+        "year": "2022"
+      },
+      "source-d5fceb8677eb405428bf7f0e": {
+        "via": "europepmc",
+        "passage": "PMC13458359 body 1",
+        "pmc": "PMC13458359",
+        "doi": "10.1038/s41467-026-74980-3",
+        "journal": "Nature Communications",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "jet-stream",
+  "filename": "article-fd9ce500eb999ae43ab32a0a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1add858c757946a388852d709209c8e15ade8faf387335d1a50a0a9c13911b51",
+    "layout.json": "9f72e5df8cc3e58fd40258a88b7703b58a9eceebc6d1b33bbe41bdf281410673",
+    "links.json": "50c24b9e54ab1edadfa67ba6c1aa78bd9c8eb0c96b32459dc1e9a5c801865347",
+    "record.json": "2e72416dd04846ee131773f1073e0ccc97c35ea5cbd736c79c4bc9d914df4950"
+  }
+}
