@@ -1,0 +1,52 @@
+{
+  "clinical": false,
+  "meaning": "La civilisation minoenne est une civilisation de l’âge du bronze égéen qui s’est développée en Crète.",
+  "navigation": {
+    "trails": {
+      "source-f07d607c8166e56d2281dea1": {
+        "via": "europepmc",
+        "passage": "PMC8322394 abstract 1",
+        "pmc": "PMC8322394",
+        "doi": "10.1038/s41598-021-94859-1",
+        "journal": "Scientific Reports",
+        "year": "2021"
+      },
+      "source-191608d0ad533856a8ef7990": {
+        "via": "europepmc",
+        "passage": "PMC11261601 body 1",
+        "pmc": "PMC11261601",
+        "doi": "10.1021/acs.cgd.4c00327",
+        "journal": "Crystal Growth & Design",
+        "year": "2024"
+      },
+      "source-73893fdeb268cc3b65575816": {
+        "passage": "paragraph 2"
+      },
+      "source-6dac4b31c84a3e3dd3eaa531": {
+        "passage": "PMC5105177 body 16",
+        "pmc": "PMC5105177",
+        "doi": "10.1038/ncomms13332",
+        "journal": "Nature Communications",
+        "year": "2016"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/civilisations",
+  "alias": "civilisation-minoenne",
+  "filename": "article-c89232274d538334b03ab98b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a834cb80a6ebab09be62fa40e2569694cf7d1e5c3bed1f976a697424409af7df",
+    "layout.json": "fa6a2c90fbd1047663dae8b8fd83554869f95ee4840778fe8066d6de5e526d0c",
+    "links.json": "98b374039d472c2b8b2ff0d89ea0689b0cc14c543d23021542eaba99abed79cb",
+    "record.json": "b0607de5dbf2ac97339da9fc59e6cf9e20fffced94b89e809ffb0b8b5bcd761d"
+  }
+}
