@@ -1,5 +1,13 @@
 # Homonyms
 
+## Independent naming across instances
+
+The same subject in the same language should obtain the same canonical public address on independently populated instances, including an empty one. Keep subject identity separate from classification, placement, title and address. The existing qualification on a previously claimed name is a baseline to compare. It cannot alone meet this outcome.
+
+An unseen type or an unresolved address must not stop acquisition or silently merge two subjects. Preserve uncertainty and keep the work available for classification. Support an open type vocabulary, versioned naming rules, impact preview, repeatable changes and preserved former links without silently reassigning them. A classification must distinguish subtype, component, property and phenomenon. See [address decisions](reader.md#address-decisions).
+
+Before choosing a rule, compare model-generated types and paths, guided classification and classification from factual answers. Use short prompts at four levels of detail. Judge correct meaning separately from exact repeatability, unjustified merges, aliases, readability and cost. Include independent fresh starts, different orders of arrival and a family holdout. The experiment alone changes neither live naming nor published records.
+
 The [exchange chapter](exchange.md) covers the acquisition by title and [linked knowledges](links.md) the names inside a text.
 
 ## Acceptance criteria by request
