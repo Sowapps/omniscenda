@@ -1,9 +1,19 @@
 {
-  "texts": {},
+  "texts": {
+    "05ab435b59c2ac66927dc95b7586ae3cb8bfc33df63c42407a60733e5b9751cb": [
+      [
+        666,
+        673,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Architecture romane",
+    "proper": false,
     "forms": [
+      "Architecture romane",
       "style roman"
     ]
   }
