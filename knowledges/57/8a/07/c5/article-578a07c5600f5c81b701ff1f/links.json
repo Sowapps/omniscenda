@@ -1,9 +1,24 @@
 {
-  "texts": {},
+  "texts": {
+    "11d3afcfc33acade4af0038521920d57ae20a3f8328a5614b786a5ef37f80d41": [
+      [
+        135,
+        141,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        529,
+        535,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Érosion fluviale",
+    "proper": false,
     "forms": [
+      "Érosion fluviale",
       "érosion par les cours d’eau"
     ]
   }
