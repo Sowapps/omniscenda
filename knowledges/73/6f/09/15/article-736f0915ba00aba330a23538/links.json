@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "20e283efae50f4d490f3f994d3dcbbdec0e27655ee4764cd63c16580521a3a02": [
+      [
+        515,
+        528,
+        "article-200873341bccc72f46e8c45a"
+      ]
+    ]
+  },
+  "refused": {
+    "509e1688c6235cf9106179de3d4b6a3f7b802523e01db6f39f4512b26e1818ee": [
+      [
+        121,
+        126,
+        "article-e710217000b08f60408a8fbf"
+      ],
+      [
+        532,
+        539,
+        "article-73059835c2b9a602faed9ea1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Voûte d’ogives",
+    "proper": false,
+    "forms": [
+      "Voûte d’ogives",
+      "voûtes d’ogives",
+      "voûte sur croisée d’ogives",
+      "voûtes sur croisée d’ogives",
+      "voûte à ogives"
+    ]
+  }
+}

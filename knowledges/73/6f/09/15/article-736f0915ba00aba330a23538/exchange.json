@@ -1,0 +1,35 @@
+{
+  "clinical": false,
+  "meaning": "En architecture, la voûte d’ogives est une voûte, caractéristique du style gothique, dont les arcs diagonaux soutiennent les voûtains.",
+  "navigation": {
+    "trails": {
+      "source-99e4bfba6d951f9e4edb5eda": {
+        "passage": "paragraph 8"
+      },
+      "source-c982ac16ecab1f5c0d43cd62": {
+        "passage": "paragraph 5"
+      },
+      "source-1e1b81cb74e4c4701cd791e0": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/patrimoine",
+  "alias": "voute-d-ogives",
+  "filename": "article-736f0915ba00aba330a23538.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8256fe790c81a0786f2933ecbcc4c0beaaa92adcc9791c454750eb3af9f99377",
+    "layout.json": "d113106a937358a0b7c3a9ff8a7d659dd1bff8ecbde076541addae4a21981ac8",
+    "links.json": "e6b6a8133970401ed1d7460f14f801b9545a68190f9a6736ba2e71940cc1d722",
+    "record.json": "08d07b3bad617e5342c5479805d8f02c652b9a1da7e07c55da4aa970caab3337"
+  }
+}

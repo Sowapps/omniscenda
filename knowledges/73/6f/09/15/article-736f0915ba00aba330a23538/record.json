@@ -1,0 +1,131 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-736f0915ba00aba330a23538",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La voûte d’ogives, ou voûte sur croisée d’ogives, peut couvrir un espace aussi large que la nef d’une église. Ses ogives sont des arcs diagonaux qui se croisent et contribuent à soutenir les voûtains, panneaux maçonnés qui remplissent l’espace entre les nervures. Caractéristique de l’architecture gothique, elle existe déjà dans des édifices romans.",
+  "leadRefs": [
+    "source-99e4bfba6d951f9e4edb5eda",
+    "source-112c65f74a70fdc670bac801",
+    "source-c982ac16ecab1f5c0d43cd62"
+  ],
+  "policy": {
+    "attribution": "Voûte d’ogives",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Structure et poussées",
+      "refs": [
+        "source-112c65f74a70fdc670bac801",
+        "source-c982ac16ecab1f5c0d43cd62"
+      ],
+      "text": "Les ogives forment des nervures qui rejoignent les appuis aux angles de la voûte. À la différence d’une voûte d’arêtes, la rencontre des surfaces courbes est soulignée par des arcs maçonnés distincts. Ces nervures renforcent la voûte et permettent d’amincir les voûtains. Elles contribuent à transmettre les charges vers les points d’appui, souvent des piles ou des colonnes. La voûte exerce aussi une poussée latérale qui tend à écarter ses appuis. Dans les grandes églises gothiques, des arcs-boutants, placés à l’extérieur, peuvent s’opposer à cette poussée. Associés au voûtement d’ogives, ils permettent de ménager de grandes baies dans les murs."
+    },
+    {
+      "heading": "Du roman au gothique",
+      "refs": [
+        "source-1e1b81cb74e4c4701cd791e0",
+        "source-112c65f74a70fdc670bac801",
+        "source-c982ac16ecab1f5c0d43cd62",
+        "source-eb94baf3ce89c18f756da2e8"
+      ],
+      "text": "À Durham, en Angleterre, la construction de la cathédrale romane normande commence en 1093. Le site du patrimoine mondial de Durham souligne que, dans la voûte en pierre de la nef, des nervures forment des arcs brisés. À la différence de l’arc en plein cintre, qui dessine un demi-cercle, l’arc brisé permet de faire monter à une même hauteur des arcs qui franchissent des distances différentes. Dans son Dictionnaire raisonné de l’architecture française, Viollet-le-Duc relève ainsi que, dans la nef de la cathédrale d’Amiens, les sommets des ogives et des autres arcs de la voûte se trouvent presque au même niveau. Dans les grandes églises gothiques, le voûtement nervuré est mis en œuvre à des hauteurs croissantes."
+    },
+    {
+      "heading": "Types de voûtes et motifs des nervures",
+      "refs": [
+        "source-112c65f74a70fdc670bac801"
+      ],
+      "text": "Le nombre de voûtains distingue notamment la voûte sexpartite, à six panneaux, employée dans la nef de Notre-Dame de Paris, et la voûte quadripartite, à quatre panneaux, utilisée à Chartres, à Amiens et à Reims. Dans le gothique anglais, certaines voûtes présentent un réseau plus fourni : des nervures secondaires, les tiercerons, s’ajoutent aux arcs principaux, tandis que les liernes, de courtes nervures décoratives, relient des nervures entre elles. Le dessin de la voûte peut alors prendre l’aspect d’une étoile ou d’un filet."
+    }
+  ],
+  "slug": "article-736f0915ba00aba330a23538",
+  "sources": [
+    {
+      "edition": "web-e99cbbe60f6dfaaf · 2026-12-31 · 7b61f29d073a21834d7134b2819bfb5c875f3c81381c7d1602252e67d7c17aca",
+      "id": "source-99e4bfba6d951f9e4edb5eda",
+      "locator": "https://www.larousse.fr/dictionnaires/francais/ogive/55770",
+      "policy": {
+        "attribution": "Définitions : ogive - Dictionnaire de français Larousse · web-e99cbbe60f6dfaaf · 2026-12-31 · 7b61f29d073a21834d7134b2819bfb5c875f3c81381c7d1602252e67d7c17aca",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Définitions : ogive - Dictionnaire de français Larousse · web-e99cbbe60f6dfaaf · 2026-12-31 · 7b61f29d073a21834d7134b2819bfb5c875f3c81381c7d1602252e67d7c17aca",
+      "url": ""
+    },
+    {
+      "edition": "web-cdd5d6c12c96b31e · 2026-12-31 · 52c0bd697fec3758461065b73891b896c76ab844459c450075800fd5b9dabcaf",
+      "id": "source-112c65f74a70fdc670bac801",
+      "locator": "https://en.wikipedia.org/wiki/Rib_vault",
+      "policy": {
+        "attribution": "Rib vault - Wikipedia · web-cdd5d6c12c96b31e · 2026-12-31 · 52c0bd697fec3758461065b73891b896c76ab844459c450075800fd5b9dabcaf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rib vault - Wikipedia · web-cdd5d6c12c96b31e · 2026-12-31 · 52c0bd697fec3758461065b73891b896c76ab844459c450075800fd5b9dabcaf",
+      "url": ""
+    },
+    {
+      "edition": "web-0b38ff94606a2dc7 · 2026-12-31 · 6667de9ddd6624227781c85958aab5ef69ba32050ea717e58ddb16d43fd41dde",
+      "id": "source-c982ac16ecab1f5c0d43cd62",
+      "locator": "https://www.durhamworldheritagesite.com/learn/architecture/cathedral/architectural-importance",
+      "policy": {
+        "attribution": "Architectural Importance – Durham World Heritage Site · web-0b38ff94606a2dc7 · 2026-12-31 · 6667de9ddd6624227781c85958aab5ef69ba32050ea717e58ddb16d43fd41dde",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Architectural Importance – Durham World Heritage Site · web-0b38ff94606a2dc7 · 2026-12-31 · 6667de9ddd6624227781c85958aab5ef69ba32050ea717e58ddb16d43fd41dde",
+      "url": ""
+    },
+    {
+      "edition": "web-2cb88beae9deb1ba · 2026-12-31 · d1858f7c93f892a02596612660df240a31b389175d14be4c59a4b8569c4e1289",
+      "id": "source-1e1b81cb74e4c4701cd791e0",
+      "locator": "https://www.durhamworldheritagesite.com/learn/architecture/cathedral",
+      "policy": {
+        "attribution": "Durham Cathedral – Durham World Heritage Site · web-2cb88beae9deb1ba · 2026-12-31 · d1858f7c93f892a02596612660df240a31b389175d14be4c59a4b8569c4e1289",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Durham Cathedral – Durham World Heritage Site · web-2cb88beae9deb1ba · 2026-12-31 · d1858f7c93f892a02596612660df240a31b389175d14be4c59a4b8569c4e1289",
+      "url": ""
+    },
+    {
+      "edition": "web-db4af23d731c9266 · 2026-12-31 · dfc73c76a3a9012b18e246aedcd378638f68fda595ad1847098cada871d4d73a",
+      "id": "source-eb94baf3ce89c18f756da2e8",
+      "locator": "https://fr.wikisource.org/wiki/Dictionnaire_raisonn%C3%A9_de_l%E2%80%99architecture_fran%C3%A7aise_du_XIe_au_XVIe_si%C3%A8cle/Vo%C3%BBte",
+      "policy": {
+        "attribution": "Dictionnaire raisonné de l’architecture française du XIe au XVIe siècle/Voûte - Wikisource · web-db4af23d731c9266 · 2026-12-31 · dfc73c76a3a9012b18e246aedcd378638f68fda595ad1847098cada871d4d73a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dictionnaire raisonné de l’architecture française du XIe au XVIe siècle/Voûte - Wikisource · web-db4af23d731c9266 · 2026-12-31 · dfc73c76a3a9012b18e246aedcd378638f68fda595ad1847098cada871d4d73a",
+      "url": ""
+    }
+  ],
+  "title": "Voûte d’ogives",
+  "type": "Article"
+}
