@@ -1,0 +1,86 @@
+{
+  "texts": {
+    "5ff20dcc28b2a91c82fa2d345d15625448dcbba71c922ae756a6bf56432e7669": [
+      [
+        94,
+        99,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "63c76bb804c0d9433b7b40d64242bc9aa409213a5eaf40dbdb37ad66c5817416": [
+      [
+        104,
+        109,
+        "article-e710217000b08f60408a8fbf"
+      ],
+      [
+        297,
+        304,
+        "article-292941d9f6883d00a23e7184"
+      ],
+      [
+        373,
+        378,
+        "article-69dc4485fa131555c373ea8f"
+      ],
+      [
+        385,
+        392,
+        "article-5da765ee39ffac074e923321"
+      ],
+      [
+        455,
+        460,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ],
+    "20adbdfd6b3456d438e0f2a0ec15fc83c0b00c5f6e06074382e21c30356cabab": [
+      [
+        255,
+        262,
+        "article-c432c6591a24f5add2fa663d"
+      ]
+    ]
+  },
+  "refused": {
+    "5ff20dcc28b2a91c82fa2d345d15625448dcbba71c922ae756a6bf56432e7669": [
+      [
+        312,
+        319,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        466,
+        475,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        557,
+        562,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "63c76bb804c0d9433b7b40d64242bc9aa409213a5eaf40dbdb37ad66c5817416": [
+      [
+        283,
+        290,
+        "article-8488c4c0f3112967334d2757"
+      ]
+    ],
+    "20adbdfd6b3456d438e0f2a0ec15fc83c0b00c5f6e06074382e21c30356cabab": [
+      [
+        179,
+        190,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Pendule de Foucault",
+    "proper": false,
+    "forms": [
+      "Pendule de Foucault",
+      "pendules de Foucault"
+    ]
+  }
+}
