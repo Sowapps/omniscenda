@@ -1,0 +1,56 @@
+{
+  "clinical": false,
+  "meaning": "En biologie moléculaire et en bio-informatique, les méthodes de transcriptomique servent à identifier, quantifier et comparer les ARN présents dans des échantillons biologiques.",
+  "navigation": {
+    "trails": {
+      "source-27fbdb45275b295c1c86313e": {
+        "via": "europepmc",
+        "passage": "PMC4728800 abstract 1",
+        "pmc": "PMC4728800",
+        "doi": "10.1186/s13059-016-0881-8",
+        "journal": "Genome Biology",
+        "year": "2016"
+      },
+      "source-a3faa2131bc3a4368ccf7390": {
+        "passage": "PMC4503453 body 1",
+        "pmc": "PMC4503453",
+        "doi": "10.1371/journal.pone.0132628",
+        "journal": "PLoS ONE",
+        "year": "2015"
+      },
+      "source-76e9cf7128ea29b52cd63117": {
+        "passage": "PMC3163565 body 1",
+        "pmc": "PMC3163565",
+        "doi": "10.1186/1471-2105-12-323",
+        "journal": "BMC Bioinformatics",
+        "year": "2011"
+      },
+      "source-6d1f7444f9be14f96b24e104": {
+        "via": "europepmc",
+        "passage": "PMC4506430 body 2",
+        "pmc": "PMC4506430",
+        "doi": "10.1186/s13059-015-0694-1",
+        "journal": "Genome Biology",
+        "year": "2015"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "methodes-de-transcriptomique",
+  "filename": "article-59f75d268a545c2931e9f367.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b4105cb2140c828d44ff6144af5545baa59a2e55e5b92491c6066bd89d63be74",
+    "layout.json": "e29e88a82a53c221854fc755e4239941f2ceecedbc3bcad9725e2d0e2d6f68ee",
+    "links.json": "763dd8db82368e321be01519864215be9bf6d07904d4a45717d1ad6e15d3f876",
+    "record.json": "4230f332176531c227c128ecd5a3a93d03f02227afd4ef81a7d25b425f8faac6"
+  }
+}
