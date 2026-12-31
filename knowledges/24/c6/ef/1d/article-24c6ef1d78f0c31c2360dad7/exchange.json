@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, le vent solaire est un flux de particules chargées qui s’échappe en permanence de la couronne du Soleil.",
+  "navigation": {
+    "trails": {
+      "source-fc8de42228c5e85f81aab2b7": {
+        "via": "europepmc",
+        "passage": "PMC11968516 body 1",
+        "pmc": "PMC11968516",
+        "doi": "10.1007/s11207-025-02438-8",
+        "journal": "Solar Physics",
+        "year": "2025"
+      },
+      "source-2c05fe83541ce23ba51b5b77": {
+        "via": "europepmc",
+        "passage": "PMC11772532 body 7",
+        "pmc": "PMC11772532",
+        "doi": "10.1007/s11214-024-01126-6",
+        "journal": "Space Science Reviews",
+        "year": "2025"
+      },
+      "source-c4904d96cab0b8b1219ef471": {
+        "passage": "PMC9156516 body 1",
+        "pmc": "PMC9156516",
+        "doi": "10.1007/s11214-022-00902-6",
+        "journal": "Space Science Reviews",
+        "year": "2022"
+      },
+      "source-cdb8cca5737f0a8e34b55a44": {
+        "via": "europepmc",
+        "passage": "PMC10247371 abstract 1",
+        "pmc": "PMC10247371",
+        "doi": "10.1038/s41586-023-05955-3",
+        "journal": "Nature",
+        "year": "2023"
+      },
+      "source-d28b20518651c31f37455a8b": {
+        "via": "europepmc",
+        "passage": "PMC9156517 body 1",
+        "pmc": "PMC9156517",
+        "doi": "10.1007/s11214-022-00899-y",
+        "journal": "Space Science Reviews",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/systeme-solaire",
+  "alias": "vent-solaire",
+  "filename": "article-24c6ef1d78f0c31c2360dad7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5b5d9886a92f2091af74f445bdda7b1426b0d76b977247c7df40701bc2bc35f9",
+    "layout.json": "ad6708b47c209bb0b14e45b36f905f79de16fae317077609f566bd3d0607b5dc",
+    "record.json": "1a18357afca10bb312446b8f8ca53a2155aad7c050df5b1795c2dda37e888053"
+  }
+}
