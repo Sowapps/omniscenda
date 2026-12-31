@@ -1,0 +1,51 @@
+{
+  "clinical": true,
+  "meaning": "Vitamine liposoluble, étudiée en nutrition et en médecine, apportée par l'alimentation ou synthétisée par la peau au soleil, qui règle l'absorption du calcium.",
+  "navigation": {
+    "trails": {
+      "source-b7eeee59dcff913a7cceadab": {
+        "via": "europepmc",
+        "passage": "PMC6867964 abstract 1",
+        "pmc": "PMC6867964",
+        "doi": "10.3389/fendo.2019.00795",
+        "journal": "Frontiers in Endocrinology",
+        "year": "2019"
+      },
+      "source-df36420a45e901f9111ed23e": {
+        "passage": "PMC8074587 body 9",
+        "pmc": "PMC8074587",
+        "doi": "10.3390/metabo11040255",
+        "journal": "Metabolites",
+        "year": "2021"
+      },
+      "source-4e8a6d743bea00f79f536aac": {
+        "passage": "PMC7675103 abstract 2",
+        "pmc": "PMC7675103",
+        "doi": "10.1001/jamanetworkopen.2020.25850",
+        "journal": "JAMA Network Open",
+        "year": "2020"
+      },
+      "source-bf95690f11f095d1742fa268": {
+        "passage": "paragraph 10"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "vitamine-d",
+  "filename": "article-71668ae7fd3a200deea5076a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8d04ca4acd203f6a37141de0ec07367d7d5b2720060239a005f39bdd89cefd80",
+    "layout.json": "9e38f5cc9578d42d2ef104a81ae275ca37e5c2084e644859c3517ecab320e9cb",
+    "links.json": "380c48edcd86f490e57c5a6cef667dec9ee01c81b468ae853dfc2488ac39412b",
+    "record.json": "20da081c0ebd546ef05295b81c5eca165c4fe8c9542d3f2e9f528664ffa6b5ff"
+  }
+}
