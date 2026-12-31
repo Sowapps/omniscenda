@@ -24,6 +24,9 @@ def plain(title):
 
 
 def view(row):
+    if row.get("move") and row.get("reason"):
+        # Resolve the original child title before omitting the private move.
+        row = dict(row, reason=duplicate_reason(row) or row["reason"])
     return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "started", "reason", "article", "seconds", "tokens", "progress", "complete", "meaning", "choices", "about") if key in row}
 
 
