@@ -1,9 +1,32 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "6215b27e6cf118aeeaecf65daa1c8998d68ed260365e924f37416a7af39e8c98": [
+      [
+        360,
+        368,
+        "article-b1f84cdb6169e6df2e5b1115"
+      ]
+    ]
+  },
+  "refused": {
+    "6215b27e6cf118aeeaecf65daa1c8998d68ed260365e924f37416a7af39e8c98": [
+      [
+        360,
+        368,
+        "article-b1a4052f4b5e2455379b681c"
+      ],
+      [
+        688,
+        696,
+        "article-b1a4052f4b5e2455379b681c"
+      ]
+    ]
+  },
   "names": {
     "title": "Canal du Midi",
+    "proper": true,
     "forms": [
+      "Canal du Midi",
       "canal royal du Languedoc",
       "canal des Deux-Mers"
     ]
