@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "Les hiéroglyphes égyptiens sont les signes d’un système d’écriture de l’Égypte antique qui servent à noter des sons, des mots ou des catégories de sens.",
+  "navigation": {
+    "trails": {
+      "source-d619c0e18951731cf4035b5e": {
+        "passage": "paragraph 3"
+      },
+      "source-4b59b2cb1b850e678054a49a": {
+        "via": "europepmc",
+        "passage": "PMC5375875 abstract 1",
+        "pmc": "PMC5375875",
+        "doi": "10.3390/s17030589",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2017"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "langues/ecritures",
+  "alias": "hieroglyphes-egyptiens",
+  "filename": "article-efca66da02fb37b07325d84e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0f6046c9e9db833594d7b0d4e6e7cf4b747a05d4383ef1bdfea8560efab679fa",
+    "layout.json": "99e6f79eb4e1e6d98a524bb7e60a6b3ddf74f17f7b11d707cf7bee1efb5cc64f",
+    "links.json": "606144ea5989f153b960110de2e1a4d7943cfb2a6420f4759e472f91ac5373c6",
+    "record.json": "4edadf81e02fbbed5ab10ebb8e55e8a76751b20baf4531c7d67103c99918fb6f"
+  }
+}
