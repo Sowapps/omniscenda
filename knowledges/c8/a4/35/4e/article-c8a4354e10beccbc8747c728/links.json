@@ -1,0 +1,86 @@
+{
+  "texts": {
+    "175c3643ae1f6ec0453503d8c3b6f78546aa587eb2ead9738c7960177f81864f": [
+      [
+        234,
+        245,
+        "article-34677d8475bdbe3f339f351f"
+      ],
+      [
+        409,
+        431,
+        "article-52a6db50fb0d41a84c610531"
+      ]
+    ],
+    "cca4857213621a31a8425d13448b29e747e3dc37f75e1af9c0246ace7b7ef2cf": [
+      [
+        331,
+        337,
+        "article-fa3d478c762526177622887c"
+      ],
+      [
+        464,
+        477,
+        "article-49bb6f5ae972c2c113d94094"
+      ]
+    ],
+    "98996e5733df073076e07ee210e49001a200e589cefa2005c8fcf976fe292cee": [
+      [
+        67,
+        73,
+        "article-8d9a378860deb341fee9229b"
+      ],
+      [
+        105,
+        130,
+        "article-08d6b340ef82eec2c7dc3538"
+      ],
+      [
+        736,
+        743,
+        "article-35cd381b6d1162d784261027"
+      ]
+    ]
+  },
+  "refused": {
+    "cca4857213621a31a8425d13448b29e747e3dc37f75e1af9c0246ace7b7ef2cf": [
+      [
+        125,
+        134,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "b753ba2b499de05f54b9cb75b6982465bc306288669789b0e1141462cd4c0be4": [
+      [
+        9,
+        15,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ],
+      [
+        815,
+        823,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "97f0c023a30b4139d7254f575bf64f7de32c2456a4b63ee37e910b0a5f657fe8": [
+      [
+        28,
+        37,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        254,
+        260,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Polder",
+    "proper": false,
+    "forms": [
+      "Polder",
+      "polders"
+    ]
+  }
+}
