@@ -14,7 +14,7 @@ Dans le calendrier julien, l’intercalation consiste à ajouter un jour dit bis
 
 ## Le décalage et la réforme grégorienne
 
-Avec la règle quadriennale, l’année julienne dure en moyenne 365,25 jours, un peu plus que l’année des saisons. Le petit excédent s’accumule : l’équinoxe de printemps finit par tomber de plus en plus tôt dans le calendrier. En 1582, la bulle Inter gravissimas de Grégoire XIII prescrivit de retrancher dix jours en octobre pour ramener l’équinoxe de printemps au 21 mars, date de référence pour le calcul de Pâques. Le [calendrier grégorien](../../../../../cd/81/b0/9e/article-cd81b09eb6a30b032dfe5954/README.md) conserva la structure du calendrier julien, mais introduisit des exceptions à sa règle bissextile : trois jours intercalaires de moins par période de 400 ans. 〔2, 4〕
+Avec la règle quadriennale, l’année julienne dure en moyenne 365,25 jours, un peu plus que l’année des saisons. Le petit excédent s’accumule : l’[équinoxe](../../../../../24/59/a8/d8/article-2459a8d87143e0b29cf131d4/README.md) de printemps finit par tomber de plus en plus tôt dans le calendrier. En 1582, la bulle Inter gravissimas de Grégoire XIII prescrivit de retrancher dix jours en octobre pour ramener l’équinoxe de printemps au 21 mars, date de référence pour le calcul de Pâques. Le [calendrier grégorien](../../../../../cd/81/b0/9e/article-cd81b09eb6a30b032dfe5954/README.md) conserva la structure du calendrier julien, mais introduisit des exceptions à sa règle bissextile : trois jours intercalaires de moins par période de 400 ans. 〔2, 4〕
 
 ## Diffusion et usages religieux
 

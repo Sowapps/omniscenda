@@ -16,4 +16,5 @@
 - [Lac Victoria](../../17/e4/97/59/article-17e49759285b63b3131ef1b6/README.md)
 - [Lac Yellowstone](../../0b/1b/df/a9/article-0b1bdfa93e4aee6ca8201758/README.md)
 - [Lac Érié](../../b6/f7/2a/f8/article-b6f72af825c7832a1e3e4e38/README.md)
+- [Mer d’Aral](../../15/e2/80/c8/article-15e280c8b50249aa82260dd2/README.md)
 - [Étang de Thau](../../6f/da/7a/d6/article-6fda7ad62405ceaa289b8b06/README.md)
