@@ -1,10 +1,59 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9c3c328f340dbf1b680a3e78c4d8fc5424210ee41d3403c41a55889ea9f707f6": [
+      [
+        373,
+        380,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "3e3b0577f27af050faaf879bb08904ae9c3ebf08445d88e6518fa5a0e78a20a0": [
+      [
+        400,
+        412,
+        "article-0fd8c78cb3275b0949081d5e"
+      ],
+      [
+        495,
+        506,
+        "article-34677d8475bdbe3f339f351f"
+      ]
+    ],
+    "a4bbe35a7c41e985cbad0d9894faba8b1124bda5c292fcd144ffed4042af023e": [
+      [
+        138,
+        161,
+        "article-17a9ee1040ad8df985dfb868"
+      ]
+    ]
+  },
+  "refused": {
+    "3e3b0577f27af050faaf879bb08904ae9c3ebf08445d88e6518fa5a0e78a20a0": [
+      [
+        8,
+        18,
+        "article-fc66cfe66b4adb1034cf54de"
+      ],
+      [
+        259,
+        265,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        714,
+        720,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Jet-stream",
+    "proper": false,
     "forms": [
+      "Jet-stream",
+      "jet-streams",
       "courant-jet",
+      "courants-jets",
       "jet stream"
     ]
   }
