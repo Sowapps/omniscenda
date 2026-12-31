@@ -1,0 +1,44 @@
+{
+  "texts": {
+    "f172f20c2b4f8401317f150a4cf3562f8597e64d48687ef9583bb2b444d60b6d": [
+      [
+        113,
+        119,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        466,
+        471,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "3a0dd317443a3c32b75604190ba524b88884e21bda9a1be62130fcc30d297559": [
+      [
+        280,
+        301,
+        "article-cd81b09eb6a30b032dfe5954"
+      ],
+      [
+        514,
+        522,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ],
+    "3b88462b2e48d780cf1cb2a84237e2e0d1199332b4fc000ec20328c9ec7fa5e4": [
+      [
+        329,
+        340,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Équinoxe",
+    "proper": false,
+    "forms": [
+      "Équinoxe",
+      "équinoxes"
+    ]
+  }
+}

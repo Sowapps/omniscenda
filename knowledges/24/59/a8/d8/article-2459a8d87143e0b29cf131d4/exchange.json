@@ -1,0 +1,38 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, un équinoxe est l’instant où le Soleil, dans son mouvement apparent annuel, franchit l’équateur céleste.",
+  "navigation": {
+    "trails": {
+      "source-9ba5862563e6f619d81999ef": {
+        "passage": "paragraph 1"
+      },
+      "source-0c13a42687d9bd81cfc3d7e7": {
+        "passage": "paragraph 1"
+      },
+      "source-d9e2d4ee457406eb49152ca6": {
+        "passage": "paragraph 7"
+      },
+      "source-8f6c0e6b84fa3c721e37b004": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/calendriers",
+  "alias": "equinoxe",
+  "filename": "article-2459a8d87143e0b29cf131d4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1f37b7dd9fb18d720151c3909ca680b6ebe701c19fce154025cea51fdf977dfb",
+    "layout.json": "ea65b0b0dd6a5211fb3cce5e8f56d1121d7d96331727e1fa83679f630036b46d",
+    "links.json": "1b5f3e5fa9be9d36f3ef9fded1492f1fcfa9ff156ceb273b409f0d72759a5ce7",
+    "record.json": "671c9b34cca9326c2152653e444312f4851ecc28196a1b6e78747fc3131f87d7"
+  }
+}

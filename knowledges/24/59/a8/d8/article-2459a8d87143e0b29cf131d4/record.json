@@ -1,0 +1,141 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2459a8d87143e0b29cf131d4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Les équinoxes de mars et de septembre correspondent, dans la description géométrique, au passage du centre du Soleil à travers l’équateur céleste, le prolongement de l’équateur terrestre sur le ciel. Pour fixer l’instant de chaque équinoxe, les éphémérides utilisent toutefois la longitude écliptique apparente du Soleil : c’est une coordonnée angulaire mesurée sur l’écliptique à partir de la position du Soleil vue depuis le centre de la Terre. L’équinoxe a lieu quand cette longitude atteint 0° en mars ou 180° en septembre. Il s’agit d’un instant, non d’une journée entière.",
+  "leadRefs": [
+    "source-390f4efa96e406c9bd9ff183",
+    "source-9ba5862563e6f619d81999ef",
+    "source-0c13a42687d9bd81cfc3d7e7"
+  ],
+  "policy": {
+    "attribution": "Équinoxe",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Géométrie du passage",
+      "refs": [
+        "source-d9e2d4ee457406eb49152ca6",
+        "source-390f4efa96e406c9bd9ff183",
+        "source-9ba5862563e6f619d81999ef",
+        "source-0c13a42687d9bd81cfc3d7e7"
+      ],
+      "text": "L’axe de rotation de la Terre est incliné par rapport à la perpendiculaire au plan de son orbite. À mesure que la Terre tourne autour du Soleil, cette inclinaison fait varier la position apparente du Soleil au nord ou au sud de l’équateur céleste. À la surface de la Terre, le point où le Soleil est à la verticale se déplace ainsi en latitude au fil de l’année. Dans cette description géométrique, ce point franchit l’équateur terrestre au moment où le centre du Soleil traverse l’équateur céleste."
+    },
+    {
+      "heading": "Passages de mars et de septembre",
+      "refs": [
+        "source-9ba5862563e6f619d81999ef",
+        "source-0c13a42687d9bd81cfc3d7e7"
+      ],
+      "text": "En mars, le Soleil passe du sud au nord de l’équateur céleste ; en septembre, il le franchit dans le sens inverse. Dans le découpage astronomique des saisons, le passage de mars marque le début du printemps dans l’hémisphère Nord et celui de l’automne dans l’hémisphère Sud. En septembre, c’est l’inverse. Les noms « équinoxe de mars » et « équinoxe de septembre » évitent ainsi l’ambiguïté des noms saisonniers."
+    },
+    {
+      "heading": "Instant et date civile",
+      "refs": [
+        "source-390f4efa96e406c9bd9ff183",
+        "source-8f6c0e6b84fa3c721e37b004",
+        "source-9ba5862563e6f619d81999ef"
+      ],
+      "text": "Le franchissement a lieu au même instant pour toute la Terre, mais l’heure et parfois la date auxquelles on l’inscrit dans le calendrier dépendent du fuseau horaire. D’une année à l’autre, le retour de l’équinoxe ne coïncide pas exactement avec le déroulement du calendrier grégorien ; l’ajout d’un jour lors des années bissextiles contribue à limiter ce décalage. À titre d’exemple, les calculs publiés par Time and Date donnent un intervalle de 365 jours, 5 heures, 54 minutes et 53 secondes entre les équinoxes de mars 2024 et de mars 2025."
+    },
+    {
+      "heading": "Durée du jour et de la nuit",
+      "refs": [
+        "source-390f4efa96e406c9bd9ff183",
+        "source-9ba5862563e6f619d81999ef"
+      ],
+      "text": "Le mot « équinoxe » vient du latin et signifie « nuit égale ». Pourtant, à la date du passage, la durée entre le lever et le coucher du Soleil n’est généralement pas égale à celle de la nuit. Le lever et le coucher se repèrent habituellement au bord supérieur du disque solaire, et non à son centre. De plus, la réfraction atmosphérique, qui dévie la lumière du Soleil, peut rendre son bord visible alors qu’il se trouve géométriquement sous l’horizon. Ces effets allongent la durée du jour mesurée de cette façon ; la date à laquelle le jour et la nuit ont des durées égales dépend du lieu."
+    }
+  ],
+  "slug": "article-2459a8d87143e0b29cf131d4",
+  "sources": [
+    {
+      "edition": "web-f5928d6afceca52f · 2026-12-30 · 45fa9c0f96e02942d2559145a6780963ba3b561bddea330198d28b6e7034cf08",
+      "id": "source-390f4efa96e406c9bd9ff183",
+      "locator": "https://en.wikipedia.org/wiki/Equinox",
+      "policy": {
+        "attribution": "Equinox - Wikipedia · web-f5928d6afceca52f · 2026-12-30 · 45fa9c0f96e02942d2559145a6780963ba3b561bddea330198d28b6e7034cf08",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Equinox - Wikipedia · web-f5928d6afceca52f · 2026-12-30 · 45fa9c0f96e02942d2559145a6780963ba3b561bddea330198d28b6e7034cf08",
+      "url": ""
+    },
+    {
+      "edition": "web-7d9aff0e6ffc94f3 · 2026-12-30 · 58c86ffdea2cd2d5e1b419c4b42a1e6bc9ad6a952e3ecaee7a6051b67d1a8d29",
+      "id": "source-9ba5862563e6f619d81999ef",
+      "locator": "https://www.timeanddate.com/calendar/march-equinox.html",
+      "policy": {
+        "attribution": "March Equinox 2027 · web-7d9aff0e6ffc94f3 · 2026-12-30 · 58c86ffdea2cd2d5e1b419c4b42a1e6bc9ad6a952e3ecaee7a6051b67d1a8d29",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "March Equinox 2027 · web-7d9aff0e6ffc94f3 · 2026-12-30 · 58c86ffdea2cd2d5e1b419c4b42a1e6bc9ad6a952e3ecaee7a6051b67d1a8d29",
+      "url": ""
+    },
+    {
+      "edition": "web-dc4a28dc611c9832 · 2026-12-30 · a0eff3125801a1a36dd3ce573f2bad4bc0ae630a4f7e330fe382056e98b7b2a4",
+      "id": "source-0c13a42687d9bd81cfc3d7e7",
+      "locator": "https://www.timeanddate.com/calendar/september-equinox.html",
+      "policy": {
+        "attribution": "September Equinox: When and What Is It? · web-dc4a28dc611c9832 · 2026-12-30 · a0eff3125801a1a36dd3ce573f2bad4bc0ae630a4f7e330fe382056e98b7b2a4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "September Equinox: When and What Is It? · web-dc4a28dc611c9832 · 2026-12-30 · a0eff3125801a1a36dd3ce573f2bad4bc0ae630a4f7e330fe382056e98b7b2a4",
+      "url": ""
+    },
+    {
+      "edition": "web-f825fd9574d561c6 · 2026-12-30 · 074d0112f34d84a19c60d9e3cfb91b377f9cb14fc2e8b61bfb435cab32931ea7",
+      "id": "source-d9e2d4ee457406eb49152ca6",
+      "locator": "https://spaceplace.nasa.gov/seasons/en/",
+      "policy": {
+        "attribution": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids · web-f825fd9574d561c6 · 2026-12-30 · 074d0112f34d84a19c60d9e3cfb91b377f9cb14fc2e8b61bfb435cab32931ea7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids · web-f825fd9574d561c6 · 2026-12-30 · 074d0112f34d84a19c60d9e3cfb91b377f9cb14fc2e8b61bfb435cab32931ea7",
+      "url": ""
+    },
+    {
+      "edition": "web-b9ac515475c789ef · 2026-12-30 · 3476e43b432978d605aabaa03da4403a893b6285f0ca815870bbe02e80f04831",
+      "id": "source-8f6c0e6b84fa3c721e37b004",
+      "locator": "https://www.timeanddate.com/calendar/seasons.html",
+      "policy": {
+        "attribution": "Seasons: Dates of spring, summer, fall and winter · web-b9ac515475c789ef · 2026-12-30 · 3476e43b432978d605aabaa03da4403a893b6285f0ca815870bbe02e80f04831",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Seasons: Dates of spring, summer, fall and winter · web-b9ac515475c789ef · 2026-12-30 · 3476e43b432978d605aabaa03da4403a893b6285f0ca815870bbe02e80f04831",
+      "url": ""
+    }
+  ],
+  "title": "Équinoxe",
+  "type": "Article"
+}
