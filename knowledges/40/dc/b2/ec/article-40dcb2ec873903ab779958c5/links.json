@@ -1,10 +1,21 @@
 {
-  "texts": {},
+  "texts": {
+    "d754651292fe93570cf2af8239421107d09c2b8cd582ce707aa5a185b6e03128": [
+      [
+        818,
+        830,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Pompe à chaleur",
+    "proper": false,
     "forms": [
-      "PAC"
+      "Pompe à chaleur",
+      "PAC",
+      "pompes à chaleur"
     ]
   }
 }
