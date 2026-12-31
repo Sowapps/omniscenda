@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "6725c6da10df51ebda964f837fc52e88450072119129ff9c015ed69cc5213c4a": [
+      [
+        121,
+        135,
+        "article-c82c1bfcfc57899acf0aa886"
+      ],
+      [
+        308,
+        329,
+        "article-356cfab9896cba0f58a80a55"
+      ]
+    ],
+    "42073e852c0ae9a517e57091071724e9a2c1ce8a4a16666c08b59ad5af7e5b69": [
+      [
+        105,
+        114,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Moyenne géométrique",
+    "proper": false,
+    "forms": [
+      "Moyenne géométrique",
+      "moyennes géométriques"
+    ]
+  }
+}

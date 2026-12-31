@@ -1,0 +1,136 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ba0c300372cd114f759f531d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La moyenne géométrique est un type de moyenne utilisé en mathématiques et en statistique. Pour une liste non vide de nombres réels positifs ou nuls, elle est la racine n-ième du produit des valeurs, où n désigne le nombre de valeurs de la liste. Elle repose sur le produit des valeurs, tandis que la moyenne arithmétique repose sur leur somme.",
+  "leadRefs": [
+    "source-d99872b11ddc226f9fd8a656",
+    "source-401f2d7204f3932c76db3248",
+    "source-bde8092665caa2e51767bb4a"
+  ],
+  "policy": {
+    "attribution": "Moyenne géométrique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Calcul et valeurs nulles",
+      "refs": [
+        "source-d99872b11ddc226f9fd8a656",
+        "source-9051d2b75c64ee61c49a1e2e"
+      ],
+      "text": "On multiplie d’abord toutes les valeurs, puis on cherche le nombre positif ou nul dont la puissance n redonne ce produit. Avec deux valeurs, il s’agit d’une racine carrée : la moyenne géométrique de 2 et 18 est 6. Avec trois valeurs, on prend une racine cubique. Une seule valeur nulle suffit à annuler la moyenne géométrique, puisque le produit est alors nul. La définition ne s’applique pas à une liste vide, pour laquelle il faudrait prendre une racine d’indice nul."
+    },
+    {
+      "heading": "Interprétation géométrique",
+      "refs": [
+        "source-bde8092665caa2e51767bb4a",
+        "source-d99872b11ddc226f9fd8a656"
+      ],
+      "text": "Pour deux longueurs positives, la moyenne géométrique est le côté d’un carré de même aire que le rectangle ayant ces longueurs pour côtés. En effet, l’aire du rectangle est leur produit, et celle du carré est le carré de son côté."
+    },
+    {
+      "heading": "Variations successives",
+      "refs": [
+        "source-d99872b11ddc226f9fd8a656"
+      ],
+      "text": "Lorsque des variations se succèdent dans le temps, leurs coefficients multiplicateurs se multiplient. La moyenne géométrique de ces coefficients est le coefficient constant qui donnerait la même variation totale sur le même nombre de périodes. Par exemple, pour une hausse de 10 % la première année et de 60 % la deuxième, on ajoute chaque taux, exprimé sous forme décimale, à l’unité pour obtenir son coefficient. On prend la moyenne géométrique de ces coefficients, et non des pourcentages, puis on retranche l’unité pour retrouver un taux."
+    },
+    {
+      "heading": "Croissance des populations",
+      "refs": [
+        "source-662b27b6f7f7b34cc9cafafe"
+      ],
+      "text": "En écologie, la moyenne géométrique des facteurs de croissance sert à caractériser la croissance à long terme d’une population dans un environnement variable. Dans l’étude publiée en 2025 dans Ecology and Evolution, chaque facteur est pondéré par sa probabilité d’occurrence. Dans les deux modèles simulés de cette étude, une moyenne géométrique plus élevée ne correspond pas nécessairement à une probabilité de survie à long terme plus élevée."
+    }
+  ],
+  "slug": "article-ba0c300372cd114f759f531d",
+  "sources": [
+    {
+      "edition": "web-36e5c0378eb6c754 · 2026-12-31 · 7214f24c88c7cce36c010901ca49687b114026a4aa31f059769d5985c760fda6",
+      "id": "source-d99872b11ddc226f9fd8a656",
+      "locator": "https://www.mathsisfun.com/numbers/geometric-mean.html",
+      "policy": {
+        "attribution": "Geometric Mean · web-36e5c0378eb6c754 · 2026-12-31 · 7214f24c88c7cce36c010901ca49687b114026a4aa31f059769d5985c760fda6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geometric Mean · web-36e5c0378eb6c754 · 2026-12-31 · 7214f24c88c7cce36c010901ca49687b114026a4aa31f059769d5985c760fda6",
+      "url": ""
+    },
+    {
+      "edition": "web-73ce1ffa3dd093a3 · 2026-12-31 · 2f39a7596d5cdcdbbfa8d45fc768be6b0dbe969b3189da842b05aa7ae7cedbe9",
+      "id": "source-401f2d7204f3932c76db3248",
+      "locator": "https://mathworld.wolfram.com/GeometricMean.html",
+      "policy": {
+        "attribution": "Geometric Mean -- from Wolfram MathWorld · web-73ce1ffa3dd093a3 · 2026-12-31 · 2f39a7596d5cdcdbbfa8d45fc768be6b0dbe969b3189da842b05aa7ae7cedbe9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geometric Mean -- from Wolfram MathWorld · web-73ce1ffa3dd093a3 · 2026-12-31 · 2f39a7596d5cdcdbbfa8d45fc768be6b0dbe969b3189da842b05aa7ae7cedbe9",
+      "url": ""
+    },
+    {
+      "edition": "PMC5668438 · 2026-12-31 · 68e68e5d63141a7846d9fdfd7fdbb91bc9ce162e9ec4f58e1efa6c9a833fd2ee",
+      "id": "source-bde8092665caa2e51767bb4a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5668438.1/PMC5668438.1.xml",
+      "policy": {
+        "attribution": "Sharp bounds for a special quasi-arithmetic mean in terms of arithmetic and geometric means with two parameters · PMC5668438 · 2026-12-31 · 68e68e5d63141a7846d9fdfd7fdbb91bc9ce162e9ec4f58e1efa6c9a833fd2ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sharp bounds for a special quasi-arithmetic mean in terms of arithmetic and geometric means with two parameters · PMC5668438 · 2026-12-31 · 68e68e5d63141a7846d9fdfd7fdbb91bc9ce162e9ec4f58e1efa6c9a833fd2ee",
+      "url": ""
+    },
+    {
+      "edition": "web-5278186015ef3e9d · 2026-12-31 · 6f81938a324b4cf936f3263a58414fe595ec95a8636aa844a0f2a5fa6d86e517",
+      "id": "source-9051d2b75c64ee61c49a1e2e",
+      "locator": "https://www.mathsisfun.com/numbers/nth-root.html",
+      "policy": {
+        "attribution": "nth Root · web-5278186015ef3e9d · 2026-12-31 · 6f81938a324b4cf936f3263a58414fe595ec95a8636aa844a0f2a5fa6d86e517",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "nth Root · web-5278186015ef3e9d · 2026-12-31 · 6f81938a324b4cf936f3263a58414fe595ec95a8636aa844a0f2a5fa6d86e517",
+      "url": ""
+    },
+    {
+      "edition": "PMC12744897 · 2026-12-31 · 79cec2e18d5ad7fc1259e161463814981267cb9fd09f39caa043777ffd873bec",
+      "id": "source-662b27b6f7f7b34cc9cafafe",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12744897.1/PMC12744897.1.xml",
+      "policy": {
+        "attribution": "Geometric‐Mean Fitness Does Not Correspond to Long‐Term Survival Probability · PMC12744897 · 2026-12-31 · 79cec2e18d5ad7fc1259e161463814981267cb9fd09f39caa043777ffd873bec",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geometric‐Mean Fitness Does Not Correspond to Long‐Term Survival Probability · PMC12744897 · 2026-12-31 · 79cec2e18d5ad7fc1259e161463814981267cb9fd09f39caa043777ffd873bec",
+      "url": ""
+    }
+  ],
+  "title": "Moyenne géométrique",
+  "type": "Article"
+}

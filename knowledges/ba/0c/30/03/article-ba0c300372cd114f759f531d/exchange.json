@@ -1,0 +1,51 @@
+{
+  "clinical": false,
+  "meaning": "En mathématiques et en statistique, la moyenne géométrique de n nombres positifs ou nuls est la racine n-ième de leur produit.",
+  "navigation": {
+    "trails": {
+      "source-d99872b11ddc226f9fd8a656": {
+        "passage": "paragraph 1"
+      },
+      "source-401f2d7204f3932c76db3248": {
+        "passage": "paragraph 1"
+      },
+      "source-bde8092665caa2e51767bb4a": {
+        "via": "europepmc",
+        "passage": "PMC5668438 abstract 1",
+        "pmc": "PMC5668438",
+        "doi": "10.1186/s13660-017-1550-5",
+        "journal": "Journal of Inequalities and Applications",
+        "year": "2017"
+      },
+      "source-9051d2b75c64ee61c49a1e2e": {
+        "passage": "paragraph 1"
+      },
+      "source-662b27b6f7f7b34cc9cafafe": {
+        "via": "europepmc",
+        "passage": "PMC12744897 abstract 1",
+        "pmc": "PMC12744897",
+        "doi": "10.1002/ece3.72809",
+        "journal": "Ecology and Evolution",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/statistiques",
+  "alias": "moyenne-geometrique",
+  "filename": "article-ba0c300372cd114f759f531d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "29fdc4e9e4b9cd177429445290a953aece54a78a14e5256db552b5146d1c8164",
+    "layout.json": "f0f00639faa7378107baa375997a631f75dd42bf76d3489b91e41aa1ca4785ea",
+    "links.json": "4870bfba1d5a524a4d4b3d7935dc0c34015131a08a69d4ddbe2514eb3886c1db",
+    "record.json": "6002741393b0506103d07c37a3049f1b2d87056c0ab57c6d77f9382b9c179409"
+  }
+}
