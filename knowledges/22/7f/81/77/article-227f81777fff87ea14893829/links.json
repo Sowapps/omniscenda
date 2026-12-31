@@ -1,0 +1,41 @@
+{
+  "texts": {
+    "b75fdba195d42d17c938f48a66b43b7b52e170a5c18d91571be17a6b1dcfcf0f": [
+      [
+        267,
+        291,
+        "article-e955e9cb04f1d02db387458e"
+      ]
+    ],
+    "65259ed66bb057c5c1b0489a90f5c7fe97fd6182ba3d046d7384a961e5ba9fe0": [
+      [
+        37,
+        48,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ],
+    "cfe1246af6c0cc77d34e271d47f474bf236ef1e30923d31ec36be22a7794d54a": [
+      [
+        265,
+        285,
+        "article-f756287aae321933d0ca9235"
+      ]
+    ]
+  },
+  "refused": {
+    "b75fdba195d42d17c938f48a66b43b7b52e170a5c18d91571be17a6b1dcfcf0f": [
+      [
+        212,
+        221,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Variabilité expérimentale",
+    "proper": false,
+    "forms": [
+      "Variabilité expérimentale"
+    ]
+  }
+}
