@@ -109,6 +109,9 @@ def stage(directory, args):
     if json.loads(lock.read_bytes()) != config:
         raise ValueError("Protocol or budget changed")
     rows = read(directory)
+    floor = directory / "reserve.json"
+    if floor.exists() and args.reserve != json.loads(floor.read_bytes()):
+        raise ValueError("Review reserve changed")
     prior = {label for n in range(1, args.stage) for label, _ in batches(n)}
     if not prior <= rows.keys():
         raise ValueError("Previous stage incomplete")
@@ -126,6 +129,8 @@ def stage(directory, args):
             continue
         if spent + expected + args.reserve > args.budget:
             raise ValueError("Stop before exceeding the forecast budget")
+        if not floor.exists():
+            save(floor, args.reserve)
         print(label, "starting", spent, flush=True)
         record(directory, label, group, model_adapter.invoke)
         row = read(directory)[label]

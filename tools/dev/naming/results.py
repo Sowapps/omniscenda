@@ -21,7 +21,7 @@ def details(records):
 
 def score(rows):
     return dict(n=len(rows), **{field: sum(row[field] for row in rows)
-                for field in ("passed", "sense", "noun", "role_match", "syntax")})
+                for field in ("passed", "sense", "grounded", "noun", "role_match", "syntax")})
 
 
 def report(records):
@@ -29,7 +29,8 @@ def report(records):
     expected = {c.id: c.identity for c in cases()}
     selected = [c for c in cases() if any(r["id"] == c.id for r in all_rows)]
     reference = control(selected)
-    result = dict(control=dict(titles=len(reference["titles"]),
+    baseline = [dict(id=c.id, slug=reference["titles"]["case-" + str(c.id)]) for c in selected]
+    result = dict(control=dict(titles=len(reference["titles"]), conflicts=conflicts(baseline, expected),
                                over64=sum(len(s) > 64 for s in reference["titles"].values()),
                                order=reference["order"]))
     for method in sorted({r["method"] for r in all_rows}):

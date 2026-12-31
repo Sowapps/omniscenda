@@ -159,15 +159,16 @@ def assess(case, method, answer):
     answer = attributes(answer)
     words = normalized(" ".join(answer[k] for k in FIELDS))
     sense = all(re.search(piece, words) for piece in case.anchors.split())
+    grounded = all(re.search(piece, slug) for piece in case.anchors.split())
     kind = bool(re.search(case.nouns, normalized(answer["noun"])))
     correct_role = role in case.roles.split("|")
     sound = bool(0 < len(slug) <= 64 and re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", slug))
     if case.roles == "ambigu":
-        sense = kind = correct_role
+        sense = kind = grounded = correct_role
         sound = not slug
     return dict(id=case.id, level=case.level, method=method, role=role, slug=slug,
-                sense=sense, noun=kind, role_match=correct_role, syntax=sound,
-                passed=sense and kind and correct_role and sound)
+                sense=sense, grounded=grounded, noun=kind, role_match=correct_role, syntax=sound,
+                passed=sense and grounded and kind and correct_role and sound)
 
 
 def conflicts(rows, key):

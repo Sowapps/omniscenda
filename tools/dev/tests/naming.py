@@ -32,6 +32,8 @@ class Study(unittest.TestCase):
     def test_semantics_and_ambiguity(self):
         planet = dict(name="Mercure", noun="Planète", detail="", role="entite")
         self.assertTrue(p.assess(p.cases()[4], "guided", planet)["passed"])
+        unrelated = dict(planet, slug="unrelated")
+        self.assertFalse(p.assess(p.cases()[4], "direct", unrelated)["passed"])
         self.assertFalse(p.assess(p.cases()[5], "guided", planet)["passed"])
         self.assertTrue(p.assess(p.cases()[27], "facts", dict(planet, yes=[1, 10]))["passed"])
         self.assertFalse(p.assess(p.cases()[27], "direct", dict(planet, role="ambigu", slug="java"))["passed"])
@@ -76,6 +78,9 @@ class Study(unittest.TestCase):
             self.assertEqual(fn.call_count, 7)
             rows = study.read(Path(d))
             self.assertEqual(results.report(rows)["guided"]["uncached"], 20)
+            options.reserve -= 1
+            with self.assertRaisesRegex(ValueError, "reserve changed"):
+                study.stage(Path(d), options)
             options.budget += 1
             with self.assertRaisesRegex(ValueError, "changed"):
                 study.stage(Path(d), options)
