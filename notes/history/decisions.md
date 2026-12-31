@@ -1,6 +1,10 @@
-# Decision register through 30 December 2026
+# Decision register through 31 December 2026
 
 Investigation only. Some entries supersede others and some mandates have expired. Use the [current decision index](../../docs/decisions/README.md) for active scope.
+
+## Manual performance qualification
+
+On 31 December 2026 the operator withdrew routine performance qualification after a 2,000-knowledge trial overlapped a FORGE publication incident under heavy I/O pressure. The overlap did not establish sole causation. The [decision](../../docs/decisions/README.md#manual-performance-qualification) replaces the two mandatory receipts. The implementation gap is tracked in [remaining work](../backlog.md).
 
 ## Project leadership and maintenance
 

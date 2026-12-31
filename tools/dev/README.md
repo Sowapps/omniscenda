@@ -75,7 +75,7 @@ Offline checks use synthetic data and a disposable bare remote. Run `python3 -IB
 | `python3 -B tools/verify-v1.py --list` | [Offline application suites](#v1-application-suites). |
 | `python3 -IB tools/dev/tests/verify-v1.py` | Synthetic verifier checks with a local archive. No Git checkout or Composer dependencies required. |
 | `python3 -IB tools/dev/checks/release-check.py` | Synthetic restore and fallback with installed app/vendor. Optional --previous selects a separate prepared app/ build. |
-| `python3 -IB tools/dev/checks/operations.py` | Memory, time and disk of every operation, each one alone on a private copy in memory, under the memory of the production. Add `--knowledges 2000`, or `--only reading`, `exchange` or `management` for one part. Needs a knowledge folder, by default `app/var/knowledge`. |
+| `python3 -IB tools/dev/checks/operations.py` | [Exceptional manual measurement only](../../docs/decisions/README.md#manual-performance-qualification). See the [qualification criteria](../../docs/specifications/target/performance.md#qualification) before use. |
 | `python3 -IB tools/dev/checks/schedule-rehearse.py` | Offline scheduling, interruption and queue recovery with temporary keys. |
 
 Use `python3 -IB tools/dev/checks/rehearse.py` for the store-only subset. The page comparison takes --before-port and --port for disposable local instances. The measure script takes --base-url for a disposable loopback service. Invoke each with python3 -IB. Never benchmark the shared site. Only run checks relevant to the change.
@@ -127,6 +127,16 @@ previous historical previews manually for the effective wording and language
 of individual fields.
 
 Browser checks require a Node runtime supported by the installed Playwright release, a resolvable playwright module and matching Chromium builds. The check prefers ordinary Node resolution. On the FORGE it can also resolve the global package through its CLI and use the shared browser cache. Codex assignments require tmux on the development host. Neither tmux nor Playwright is a web runtime dependency. Test lookup with `python3 -IB tools/dev/check-host.py --browser`. No system Chromium or application Node service is required.
+
+## Manual performance qualification
+
+Under the [performance decision](../../docs/decisions/README.md#manual-performance-qualification), use this only to answer a specific cost question with explicit manual authority. Exclude production, CI, hooks, scheduled execution and ordinary delivery. Run only on the primary FORGE terminal with no hosted environment settings. The supervisor first verifies an authorized stop and no work in progress. Never stop or restart acquisitions just to run a check.
+
+From the checkout use `python3 -B scripts/dev/agents/heavy.py --wait 0 -- python3 -IB tools/dev/checks/operations.py --manual --only GROUP`. Select one group, `reading`, `management` or `exchange`. The current edition is sufficient unless the question specifically needs growth. For growth, append `--knowledges N` with a larger total up to 2,000. Enter the one-time confirmation at the terminal. The source and scratch locations are fixed.
+
+Before copying, the command checks the stop marker, service receipt, active queue, capacity and exclusive locks. It works in a temporary directory in shared memory. Every 200 ms the monitor checks FORGE load and disk pressure, at least 2 GiB of available memory and 512 MiB of free scratch space. Sampling cannot exclude a spike between checks. On overload or interruption it ends its process group, removes the temporary copy and releases its locks. Check remaining scratch space after an uncatchable host interruption. Never repeat a failed run automatically. Review the reason, the acquisition pause and the remaining capacity.
+
+Only a complete successful group on committed code records its size under `local/state/measures/`. A partial run proves nothing about unselected groups. For routine regression checks use `python3 -IB tools/dev/tests/acceptance.py` and `python3 -IB tools/dev/tests/manual-performance.py` with miniature fixtures and simulations.
 
 ## V1 application suites
 

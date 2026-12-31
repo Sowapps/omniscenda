@@ -7,7 +7,7 @@ Record accepted features here immediately, even when details are still open. Fol
 | Administer an instance remotely | [Supervisor identity and administration](administration.md) | Verify the expected account, effective permissions, independent synchronization and version recovery on each instance. |
 | Transfer project supervision | [Continuity and recovery](succession.md) | Reconstruct the project from a clean clone, rehearse a reversible handover and reject competing, stale or unapproved transitions. |
 | Exchange knowledges without the code | [Exchange between instances](exchange.md) | Two versions of the application create, send and receive on one branch, with nothing lost, every page open and no code changed. |
-| Stay light in every operation | [Performance](performance.md) | One command measures every operation with the present knowledges and with 2,000, and each one holds its limit under the memory of the production. |
+| Stay light in every operation | [Performance](performance.md) | Reserve performance measurements for exceptional manual checks on an isolated copy with acquisitions paused. |
 | Ask for the right proofs | [Sources, order and pace](proofs.md) | A dish needs no scientific work, a long queue still gets its links and topics, and OS slows down while someone works. |
 | Ask from the forge site | [Access](access.md) | A question typed on the forge site is answered there, and new subjects have their topics. |
 | Answer a real question | [Questions](questions.md) | A question in plain words gets a written answer from the knowledges alone, and what is missing is written first. |

@@ -16,6 +16,7 @@ time of the conversation file of the holder. `work` declares an activity, for 90
 works once for ten minutes. It prints the address of that page and never the link. Run it again for a new link while no key was made.
 """
 import argparse
+from contextlib import contextmanager
 import fcntl
 import json
 import os
@@ -32,6 +33,8 @@ PLACE = APP / "var/forge-os"
 HOME = PLACE / "instance"
 RESTS = PLACE / "stopped"
 sys.path.insert(0, str(APP / "bin"))
+sys.path.insert(0, str(ROOT / "scripts/dev/agents"))
+from capacity import locked
 
 
 def git(*args):
@@ -51,17 +54,13 @@ def prepared():
         install.initialize(install.preflight(), HOME)
 
 
+def writer_locked():
+    return locked(HOME / "knowledge-write.lock")
+
+
 def runs():
-    """The service holds its lock for as long as it lives."""
-    path = HOME / "knowledge-write.lock"
-    if not path.exists():
-        return False
-    with path.open("a") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            return False
-        except BlockingIOError:
-            return True
+    """A manual measurement holds the write lock and the stop marker, never the service PID."""
+    return writer_locked() and not locked(RESTS)
 
 
 def call(op, **data):
@@ -69,21 +68,81 @@ def call(op, **data):
     return run(dict(op=op, key=(HOME / "keys/founder.key").read_text().strip(), home=str(HOME), body=json.dumps(data), path={}, public=False, cli=True, token=secrets.token_hex(12)))
 
 
-def start():
-    prepared()
+@contextmanager
+def paused():
+    """Keep the operator's stop marker in place while checking or lifting the pause."""
+    if not RESTS.is_file() or RESTS.is_symlink():
+        raise SystemExit("A confirmed acquisition pause is required.")
+    with RESTS.open("rb") as marker:
+        try:
+            fcntl.flock(marker, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit("The acquisition pause is in use.") from None
+        if not os.path.samestat(RESTS.lstat(), os.fstat(marker.fileno())):
+            raise SystemExit("The acquisition pause changed.")
+        yield
+
+
+@contextmanager
+def transition():
+    """Serialize start and stop even while the stop marker is created or removed."""
+    PLACE.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with (PLACE / "service-control.lock").open("a") as control:
+        fcntl.flock(control, fcntl.LOCK_EX)
+        yield
+
+
+def start(*, automatic=False):
+    if automatic and not HOME.exists():
+        return None
+    with transition():
+        if automatic and (RESTS.exists() or runs()):
+            return None
+        prepared()
+        if RESTS.exists():
+            with paused():
+                outcome = launch_service(resuming=True)
+                RESTS.unlink()
+                return outcome
+        return launch_service()
+
+
+def holds_roles(pid):
+    """Only the new FORGE process can confirm its own start, under both Linux locks."""
+    try:
+        roles = [(HOME / f"knowledge-{role}.lock").stat() for role in ("write", "exchange")]
+    except FileNotFoundError:
+        return False
+    needed = {(os.major(s.st_dev), os.minor(s.st_dev), s.st_ino) for s in roles}
+    for line in Path("/proc/locks").read_text().splitlines():
+        fields = line.split()
+        if fields[1:5] == ["FLOCK", "ADVISORY", "WRITE", str(pid)]:
+            major, minor, inode = fields[5].split(":")
+            needed.discard((int(major, 16), int(minor, 16), int(inode)))
+    return not needed
+
+
+def launch_service(*, resuming=False):
     pace()
-    RESTS.unlink(missing_ok=True)
-    if runs():
+    if writer_locked():
+        if resuming:
+            raise SystemExit("Another writer holds the lock. The pause remains in place.")
         return "OS already runs"
     with open(PLACE / "service.log", "a") as log:
         service = sp.Popen([sys.executable, "-IB", str(APP / "bin/knowledge_service.py"), "both"], cwd=APP, env=environment(), stdin=sp.DEVNULL, stdout=log, stderr=sp.STDOUT, start_new_session=True)
-    (PLACE / "service.pid").write_text(str(service.pid))
-    for _ in range(50):
-        if runs():
-            return "OS started"
-        if service.poll() is not None:
-            break
-        time.sleep(.1)
+    try:
+        for _ in range(50):
+            if service.poll() is not None:
+                break
+            if holds_roles(service.pid) and service.poll() is None:
+                (PLACE / "service.pid").write_text(str(service.pid))
+                return "OS started"
+            time.sleep(.1)
+    except BaseException:
+        service.terminate()
+        raise
+    if service.poll() is None:
+        service.terminate()
     sys.exit("OS did not start. Read " + str(PLACE / "service.log"))
 
 
@@ -95,6 +154,11 @@ def stop_report(pid):
 
 
 def stop():
+    with transition():
+        return stop_locked()
+
+
+def stop_locked():
     RESTS.touch()
     recorded = PLACE / "service.pid"
     if not runs():
@@ -112,7 +176,6 @@ def stop():
 
 def conversation():
     """The file that the client of the supervisor changes at each message and each action, or None."""
-    sys.path.insert(0, str(Path(__file__).parent / "agents"))
     import succession
     folder = succession.home()
     client = succession.holder(folder)
@@ -247,8 +310,9 @@ def main():
         print(pace(*args.titles))
     elif args.action == "resume":
         # After a cut of the host or of the supervisor. An OS that was stopped on purpose, or never used, rests.
-        if HOME.exists() and not RESTS.exists() and not runs():
-            print(start())
+        outcome = start(automatic=True)
+        if outcome:
+            print(outcome)
     else:
         print({"start": start, "stop": stop, "status": status}[args.action]())
 
