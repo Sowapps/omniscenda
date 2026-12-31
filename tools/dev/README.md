@@ -1,5 +1,9 @@
 # Development tools
 
+## Compare subject types and addresses
+
+The [isolated naming study](naming/README.md) replays short French examples offline and compares classification, naming, ambiguity and cost. Live experiments need an explicit scope and budget. They never put subjects into the acquisition queue.
+
 ## Receive a campaign publication
 
 From a dedicated clean writer checkout, use the [application export](../../app/manual/campaign.md) and an independently trusted receipt channel. Each file is named after its article with a .json suffix. Both directories must be private. Keep secrets and instance files off this transport.
