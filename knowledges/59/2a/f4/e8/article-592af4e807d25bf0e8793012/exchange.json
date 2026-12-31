@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "Le delta du Nil est une plaine alluviale du nord de l’Égypte où le Nil se divise en plusieurs bras avant d’atteindre la Méditerranée.",
+  "navigation": {
+    "trails": {
+      "source-438968eeccd6c14b7207be34": {
+        "via": "europepmc",
+        "passage": "PMC12127481 abstract 1",
+        "pmc": "PMC12127481",
+        "doi": "10.1038/s41598-025-03831-w",
+        "journal": "Scientific Reports",
+        "year": "2025"
+      },
+      "source-6b019c579ac1371fd117e763": {
+        "via": "europepmc",
+        "passage": "PMC3726729 abstract 1",
+        "pmc": "PMC3726729",
+        "doi": "10.1371/journal.pone.0069195",
+        "journal": "PLoS ONE",
+        "year": "2013"
+      },
+      "source-0e8df7be39b22d3db2fded7e": {
+        "via": "europepmc",
+        "passage": "PMC12959720 body 1",
+        "pmc": "PMC12959720",
+        "doi": "10.1371/journal.pone.0341891",
+        "journal": "PLOS One",
+        "year": "2026"
+      },
+      "source-258d2cac780ed5897a7a92f8": {
+        "via": "europepmc",
+        "passage": "PMC12394652 abstract 1",
+        "pmc": "PMC12394652",
+        "doi": "10.1038/s41598-025-17019-9",
+        "journal": "Scientific Reports",
+        "year": "2025"
+      },
+      "source-90a8cc3d3783b389f98b743b": {
+        "via": "europepmc",
+        "passage": "PMC11561257 abstract 1",
+        "pmc": "PMC11561257",
+        "doi": "10.1038/s41598-024-77954-x",
+        "journal": "Scientific Reports",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "delta-du-nil",
+  "filename": "article-592af4e807d25bf0e8793012.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "fdadaa5072d31f493ce9370113a72347709bc7909dbc75bac6acceff5cca8d06",
+    "layout.json": "2b20bae91e1ca113d4185995883de88f16a12472020f750257969e603f7f5282",
+    "record.json": "2c3368d78c7cb53131731c8c21acd5ec4ac3c3686f28d5b5123dc5f4876b8ece"
+  }
+}
