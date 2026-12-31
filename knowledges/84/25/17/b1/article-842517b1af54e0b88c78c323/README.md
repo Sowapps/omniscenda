@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Bases de la biologie](../../../../../navigation/biologie/bases-de-la-biologie.md)
 
-La variation technique des mesures biologiques est la part de la variabilité expérimentale qui tient à la façon de prélever, de préparer ou de mesurer le matériau étudié, plutôt qu’aux différences biologiques que l’expérience cherche à mettre en évidence. Elle se définit par son origine, non par son ampleur. Dans une même expérience, les résultats peuvent porter à la fois la trace de différences biologiques et celle du protocole utilisé. 〔1, 2, 3〕
+La variation technique des mesures biologiques est la part de la [variabilité expérimentale](../../../../../22/7f/81/77/article-227f81777fff87ea14893829/README.md) qui tient à la façon de prélever, de préparer ou de mesurer le matériau étudié, plutôt qu’aux différences biologiques que l’expérience cherche à mettre en évidence. Elle se définit par son origine, non par son ampleur. Dans une même expérience, les résultats peuvent porter à la fois la trace de différences biologiques et celle du protocole utilisé. 〔1, 2, 3〕
 
 ## Prélèvement et hétérogénéité biologique
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Langues](../../../../../navigation/langues/README.md) · [Écritures](../../../../../navigation/langues/ecritures.md)
 
-La pierre de Rosette est un fragment de stèle de l’Égypte antique, c’est-à-dire de pierre dressée portant une inscription. Elle conserve un décret adopté à Memphis en 196 av. J.-C., sous le règne de Ptolémée V. Le texte est gravé en trois écritures mais en deux langues : l’égyptien ancien, noté en hiéroglyphes et en démotique, et le grec ancien. Leur rapprochement a joué un rôle décisif dans le déchiffrement des hiéroglyphes. Haute de 1 123 mm en son point le plus élevé, la pierre est conservée au British Museum, à Londres. 〔1〕
+La pierre de Rosette est un fragment de stèle de l’[Égypte antique](../../../../../73/53/32/2b/article-7353322b535fb6ffa045c44a/README.md), c’est-à-dire de pierre dressée portant une inscription. Elle conserve un décret adopté à Memphis en 196 av. J.-C., sous le règne de Ptolémée V. Le texte est gravé en trois écritures mais en deux langues : l’égyptien ancien, noté en hiéroglyphes et en démotique, et le grec ancien. Leur rapprochement a joué un rôle décisif dans le déchiffrement des hiéroglyphes. Haute de 1 123 mm en son point le plus élevé, la pierre est conservée au British Museum, à Londres. 〔1〕
 
 ## La stèle et son inscription
 
@@ -14,7 +14,7 @@ Réunis à Memphis après le couronnement de Ptolémée V, des prêtres institu�
 
 ## Du fort de Rosette au British Museum
 
-La stèle avait été remployée comme matériau de construction au fort Julien, près de Rachid, aussi appelée Rosette, dans le delta du Nil. En juillet 1799, lors de l’expédition française en Égypte, des soldats qui renforçaient les fortifications dégagèrent la dalle. Le lieutenant Pierre-François Bouchard remarqua l’inscription. Des copies imprimées et des moulages circulèrent ensuite parmi les savants européens, qui purent ainsi étudier le texte sans avoir accès à l’original. Après la défaite française, la pierre passa aux mains des Britanniques aux termes de la capitulation d’Alexandrie en 1801. Transportée à Londres, elle est exposée au British Museum presque sans interruption depuis 1802. En 2003, Zahi Hawass, alors secrétaire général du Conseil suprême des antiquités d’Égypte, a demandé son retour en Égypte. 〔1〕
+La stèle avait été remployée comme matériau de construction au fort Julien, près de Rachid, aussi appelée Rosette, dans le delta du [Nil](../../../../../13/9c/96/3d/article-139c963d58a09f0644c66460/README.md). En juillet 1799, lors de l’expédition française en Égypte, des soldats qui renforçaient les fortifications dégagèrent la dalle. Le lieutenant Pierre-François Bouchard remarqua l’inscription. Des copies imprimées et des moulages circulèrent ensuite parmi les savants européens, qui purent ainsi étudier le texte sans avoir accès à l’original. Après la défaite française, la pierre passa aux mains des Britanniques aux termes de la capitulation d’Alexandrie en 1801. Transportée à Londres, elle est exposée au British Museum presque sans interruption depuis 1802. En 2003, Zahi Hawass, alors secrétaire général du Conseil suprême des antiquités d’Égypte, a demandé son retour en Égypte. 〔1〕
 
 ## Le rôle de la pierre dans le déchiffrement
 

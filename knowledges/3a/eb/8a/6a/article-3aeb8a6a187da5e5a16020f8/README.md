@@ -22,7 +22,7 @@ Le petit livre couvert de parchemin posé sur la table n’est pas identifié av
 
 ## La question de la chambre noire
 
-Certains auteurs pensent que Vermeer a pu s’aider d’une chambre noire, ou camera obscura, un dispositif optique qui projette une image de la scène. Ils s’appuient sur des effets proches de ceux d’une projection, en particulier le flou du premier plan. Les reflets arrondis des épingles rappellent aussi les petits disques lumineux que produit cet appareil. Ces ressemblances sont des indices, non une preuve. Elles ne disent pas si le peintre a utilisé l’appareil pour ce tableau, ni de quelle manière. Un peintre peut aussi choisir le flou pour suggérer la profondeur. Ce procédé, inhabituel dans la peinture néerlandaise de l’époque, est courant dans les intérieurs de Vermeer. 〔2, 3〕
+Certains auteurs pensent que Vermeer a pu s’aider d’une [chambre noire](../../../../../a5/c1/86/45/article-a5c18645b6991b6e7e40b745/README.md), ou camera obscura, un dispositif optique qui projette une image de la scène. Ils s’appuient sur des effets proches de ceux d’une projection, en particulier le flou du premier plan. Les reflets arrondis des épingles rappellent aussi les petits disques lumineux que produit cet appareil. Ces ressemblances sont des indices, non une preuve. Elles ne disent pas si le peintre a utilisé l’appareil pour ce tableau, ni de quelle manière. Un peintre peut aussi choisir le flou pour suggérer la profondeur. Ce procédé, inhabituel dans la peinture néerlandaise de l’époque, est courant dans les intérieurs de Vermeer. 〔2, 3〕
 
 ## Une toile sœur
 

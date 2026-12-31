@@ -10,11 +10,11 @@ Dans le modèle géométrique de la chambre noire, la lumière se propage en lig
 
 ## Paroi, écran et lentille
 
-La surface de projection n’a pas besoin d’être un écran rapporté : dans ses carnets, Léonard de Vinci décrit aussi bien une paroi opposée au trou qu’une feuille blanche placée à l’intérieur. Une lentille à l’entrée permet d’utiliser une ouverture plus large et d’obtenir une image plus lumineuse tout en conservant la netteté. Dans certains modèles en boîte, un miroir incliné renvoie l’image vers le dessus de la boîte et remet le haut en haut, sans rétablir l’orientation gauche-droite. 〔1, 2〕
+La surface de projection n’a pas besoin d’être un écran rapporté : dans ses carnets, [Léonard de Vinci](../../../../../d1/4b/7b/16/article-d14b7b16393c307f55f1cacc/README.md) décrit aussi bien une paroi opposée au trou qu’une feuille blanche placée à l’intérieur. Une lentille à l’entrée permet d’utiliser une ouverture plus large et d’obtenir une image plus lumineuse tout en conservant la netteté. Dans certains modèles en boîte, un miroir incliné renvoie l’image vers le dessus de la boîte et remet le haut en haut, sans rétablir l’orientation gauche-droite. 〔1, 2〕
 
 ## Étude de la lumière et du Soleil
 
-Dans une synthèse publiée en 2010, le physicien Ahmed Zewail revient sur l’analyse d’Ibn al-Haytham, dit Alhazen, qui relie l’inversion de l’image à la propagation rectiligne de la lumière. Une application de ce principe consiste à observer une éclipse de Soleil par projection. La NASA décrit une boîte dans laquelle apparaît, sur une feuille blanche, le croissant du Soleil pendant les phases partielles. C’est l’image projetée que l’on regarde, jamais le Soleil à travers le trou. 〔4, 3〕
+Dans une synthèse publiée en 2010, le physicien Ahmed Zewail revient sur l’analyse d’Ibn al-Haytham, dit Alhazen, qui relie l’inversion de l’image à la propagation rectiligne de la lumière. Une application de ce principe consiste à observer une éclipse de [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) par projection. La NASA décrit une boîte dans laquelle apparaît, sur une feuille blanche, le croissant du Soleil pendant les phases partielles. C’est l’image projetée que l’on regarde, jamais le Soleil à travers le trou. 〔4, 3〕
 
 ## Du dessin à la photographie
 
