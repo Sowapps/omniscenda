@@ -1,9 +1,19 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "4ef8a688f02d2a2f495c16a6c8550be2b3eb7e3dd5ac17e79468a3140351a97b": [
+      [
+        560,
+        566,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Civilisation minoenne",
+    "proper": true,
     "forms": [
+      "Civilisation minoenne",
       "civilisation crétoise de l’âge du bronze"
     ]
   }
