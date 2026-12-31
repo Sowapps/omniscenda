@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En géographie, un polder est une étendue de terre gagnée sur la mer ou les eaux intérieures, protégée par des digues et maintenue par drainage.",
+  "navigation": {
+    "trails": {
+      "source-92e01d9c1ee3bf6c53caa108": {
+        "via": "europepmc",
+        "passage": "PMC13331836 body 4",
+        "pmc": "PMC13331836",
+        "doi": "10.1007/s41748-025-00885-8",
+        "journal": "Earth Systems and Environment",
+        "year": "2025"
+      },
+      "source-f7c68fba663a0c9319fbaaba": {
+        "via": "europepmc",
+        "passage": "PMC3748734 abstract 1",
+        "pmc": "PMC3748734",
+        "doi": "10.1155/2013/451710",
+        "journal": "The Scientific World Journal",
+        "year": "2013"
+      },
+      "source-89f6424d8a74d5a46d02a13c": {
+        "via": "europepmc",
+        "passage": "PMC8007752 body 1",
+        "pmc": "PMC8007752",
+        "doi": "10.1038/s41598-021-86206-1",
+        "journal": "Scientific Reports",
+        "year": "2021"
+      },
+      "source-68c490ee3fe26243e92bb7c7": {
+        "via": "europepmc",
+        "passage": "PMC6055429 abstract 1",
+        "pmc": "PMC6055429",
+        "doi": "10.3389/fpls.2018.01013",
+        "journal": "Frontiers in Plant Science",
+        "year": "2018"
+      },
+      "source-906213e644fe2de858653546": {
+        "via": "europepmc",
+        "passage": "PMC6108065 body 35",
+        "pmc": "PMC6108065",
+        "doi": "10.1007/s11027-015-9675-7",
+        "journal": "Mitigation and Adaptation Strategies for Global Change",
+        "year": "2015"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "polder",
+  "filename": "article-c8a4354e10beccbc8747c728.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "085377b53ad84e140013455d15f7cfde269f836329336779832ae75a62b611f3",
+    "layout.json": "1a4c70085e1ddca9a44368ce59f544164c3ebcfeaec2b73bc934eaeabb128ee0",
+    "record.json": "86fb2f6101cd22d750db79890b21029c1a6ebb6e70d97e1f9912d5eeb9a64c23"
+  }
+}
