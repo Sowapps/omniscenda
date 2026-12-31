@@ -1,0 +1,53 @@
+{
+  "clinical": false,
+  "meaning": "La route de la soie est un réseau historique de voies commerciales terrestres reliant l’Asie orientale au bassin méditerranéen.",
+  "navigation": {
+    "trails": {
+      "source-84d121906b412ba06883ce6a": {
+        "passage": "paragraph 6"
+      },
+      "source-324b045edc4194e55af19b03": {
+        "via": "europepmc",
+        "passage": "PMC7347622 abstract 1",
+        "pmc": "PMC7347622",
+        "doi": "10.1038/s41598-020-67798-6",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-05df077019615b3f671e1a6e": {
+        "via": "europepmc",
+        "passage": "PMC13394462 abstract 1",
+        "pmc": "PMC13394462",
+        "doi": "10.1126/sciadv.aec8738",
+        "journal": "Science Advances",
+        "year": "2026"
+      },
+      "source-f6c74c69d40ae889745aac09": {
+        "via": "europepmc",
+        "passage": "PMC8758759 body 1",
+        "pmc": "PMC8758759",
+        "doi": "10.1038/s41598-021-04383-5",
+        "journal": "Scientific Reports",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/transports",
+  "alias": "route-de-la-soie",
+  "filename": "article-e3f701077e69197dc9ed3eb6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7643102cf02d45dee41d50e279be4b4c33f084503737f48ca2b8a0be6faefb9b",
+    "layout.json": "cb6e325c3e47edcb2386dc550448a90e3dd54588033ede896d04f8b56ee1e9da",
+    "links.json": "270ba92860edadf03b79123b10edea98667981f2d8f23d0a6700cb1795315996",
+    "record.json": "8a8f8bddc47e7d0b1e9ff92353f38a31c22885e67771db1a530d2307172115a7"
+  }
+}
