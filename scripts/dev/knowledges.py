@@ -54,9 +54,13 @@ def prepared():
         install.initialize(install.preflight(), HOME)
 
 
+def writer_locked():
+    return locked(HOME / "knowledge-write.lock")
+
+
 def runs():
     """A manual measurement holds the write lock and the stop marker, never the service PID."""
-    return locked(HOME / "knowledge-write.lock") and not locked(RESTS)
+    return writer_locked() and not locked(RESTS)
 
 
 def call(op, **data):
@@ -83,15 +87,21 @@ def start():
     prepared()
     if RESTS.exists():
         with paused():
+            outcome = launch_service()
             RESTS.unlink()
+            return outcome
+    return launch_service()
+
+
+def launch_service():
     pace()
-    if runs():
+    if writer_locked():
         return "OS already runs"
     with open(PLACE / "service.log", "a") as log:
         service = sp.Popen([sys.executable, "-IB", str(APP / "bin/knowledge_service.py"), "both"], cwd=APP, env=environment(), stdin=sp.DEVNULL, stdout=log, stderr=sp.STDOUT, start_new_session=True)
     (PLACE / "service.pid").write_text(str(service.pid))
     for _ in range(50):
-        if runs():
+        if writer_locked():
             return "OS started"
         if service.poll() is not None:
             break

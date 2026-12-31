@@ -102,9 +102,25 @@ class Pause(unittest.TestCase):
         self.assertTrue(self.marker.is_file())
         with service.alone("both"):
             self.assertTrue(guard.forge.runs())
-        with patch.object(guard.forge, "pace"), patch.object(guard.forge, "runs", return_value=True):
+        with patch.object(guard.forge, "pace"), patch.object(guard.forge, "writer_locked", return_value=True):
             self.assertEqual(guard.forge.start(), "OS already runs")
         self.assertFalse(self.marker.exists())
+
+    def test_failed_preflight_or_spawn_preserves_stop_and_allows_later_checks(self):
+        with patch.object(guard.forge, "pace") as pace, patch.object(guard.forge, "environment", return_value={}), \
+                patch.object(guard.forge.sp, "Popen", side_effect=OSError("spawn failed")) as launch:
+            pace.side_effect = ValueError("unavailable")
+            with self.assertRaises(ValueError):
+                guard.forge.start()
+            launch.assert_not_called()
+            self.assertTrue(self.marker.is_file())
+            pace.side_effect = None
+            with self.assertRaises(OSError):
+                guard.forge.start()
+            launch.assert_called_once()
+            self.assertTrue(self.marker.is_file())
+        with guard.quiet_service():
+            pass
 
     def test_small_child_exits_before_locks_and_directory_are_released(self):
         def tiny(directory, args):
