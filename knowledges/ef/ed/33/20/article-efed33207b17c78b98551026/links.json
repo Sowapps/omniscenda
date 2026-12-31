@@ -1,9 +1,27 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "b6bac0ef3678fa424ab5b722b8c352cd56a1758608f234c42fcee8306c98749c": [
+      [
+        626,
+        633,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "f9e60fbb27ae80c0669cfe58b7232cebdd7e95fcea37675ae5b6146a11155722": [
+      [
+        374,
+        386,
+        "article-7b3f31b47ccfe9b6fcdb523b"
+      ]
+    ]
+  },
   "names": {
     "title": "Effet Doppler",
+    "proper": false,
     "forms": [
+      "Effet Doppler",
       "effet Doppler-Fizeau"
     ]
   }
