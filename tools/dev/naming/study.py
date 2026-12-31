@@ -5,6 +5,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
+import subprocess
 import sys
 import time
 
@@ -46,6 +48,63 @@ def save(file, value):
         os.fsync(handle.fileno())
 
 
+def upgrade(directory, revision):
+    """Verify an earlier controller without executing it or dispatching work."""
+    if not re.fullmatch("[a-f0-9]{7,40}", revision):
+        raise ValueError("Supply the previous controller commit")
+    previous = subprocess.check_output(["git", "show", revision + ":tools/dev/naming/study.py"], cwd=ROOT)
+    lock = directory / "protocol.json"
+    prior = json.loads(lock.read_bytes())
+    target = dict(fingerprint=fingerprint())
+    if prior == target:
+        return
+    expected = hashlib.sha256(b"\0".join([(HERE / f).read_bytes() for f in ("cases.tsv", "protocol.py")]
+                                        + [previous])).hexdigest()
+    if expected != prior["fingerprint"]:
+        raise ValueError("Previous protocol or study inputs do not match")
+    def section(source, name):
+        return source.split(b"\ndef " + name + b"(", 1)[1].split(b"\ndef ", 1)[0].strip()
+    for name in (b"batches", b"record"):
+        if section(previous, name) != section(Path(__file__).read_bytes(), name):
+            raise ValueError("Changed grouping or model invocation")
+    rows = read(directory)
+    receipt = dict(previous=prior, revision=revision, current=target,
+                   retained=sorted(rows), excluded=sorted(exclusions(directory)))
+    proof = directory / ("upgrade-" + expected + ".json")
+    if not proof.exists():
+        save(proof, receipt)
+    if json.loads(proof.read_bytes()) != receipt:
+        raise ValueError("Conflicting upgrade receipt")
+    pending = lock.with_suffix(".pending")
+    if not pending.exists():
+        save(pending, target)
+    if json.loads(pending.read_bytes()) != target:
+        raise ValueError("Conflicting pending protocol")
+    pending.replace(lock)
+
+
+def covered(directory, label):
+    """Only reconcile a lost primary when two independent arms cover its group."""
+    for stage_number in range(1, 6):
+        groups = dict(batches(stage_number))
+        if label not in groups:
+            continue
+        if label.split("-")[2] == "1":
+            return True
+        expected = [c.id for c in groups[label]]
+        complete = 0
+        for other, group in groups.items():
+            path = directory / (other + ".json")
+            if other == label or group != groups[label] or not path.is_file():
+                continue
+            row = json.loads(path.read_bytes())
+            if (other.split("-")[2] == "0" and row.get("run") == other and not row.get("error")
+                    and row.get("ids") == expected and len(row.get("answers", [])) == len(expected)):
+                complete += 1
+        return complete >= 2
+    return False
+
+
 # Missing work is never retried or counted as measured spend.
 def loss(directory, label):
     path = directory / (label + ".excluded")
@@ -53,18 +112,17 @@ def loss(directory, label):
         return False
     marker = directory / (label + ".started")
     row = json.loads(path.read_bytes())
-    if (label.split("-")[2] != "1" or not row.get("reason")
+    if (not covered(directory, label) or not row.get("reason")
             or row.get("started") != json.loads(marker.read_bytes())
             or (directory / (label + ".json")).exists()):
-        raise ValueError("Invalid missing repetition receipt")
+        raise ValueError("Invalid missing observation receipt")
     return True
 
 
 def exclude(directory, label, reason):
-    optional = {name for n in (1, 2) for name, _ in batches(n) if name.split("-")[2] == "1"}
-    if (label not in optional or not reason.strip() or (directory / (label + ".json")).exists()
+    if (not covered(directory, label) or not reason.strip() or (directory / (label + ".json")).exists()
             or not (directory / (label + ".started")).is_file()):
-        raise ValueError("Only a lost optional repeat can be reconciled")
+        raise ValueError("Expected a lost repeat or a primary covered by two other methods")
     started = json.loads((directory / (label + ".started")).read_bytes())
     if time.time() - started["time"] < 120:
         raise ValueError("Wait for the dispatch deadline")
@@ -180,7 +238,7 @@ def stage(directory, args):
         pending.replace(ledger)
     spent = sum(cost(row["usage"]) for row in rows.values()) + review_cost(reviews)
     if lost:
-        print("Unmetered repeats", len(lost), "excluded from measured consumption", flush=True)
+        print("Unmetered batches", len(lost), "excluded from measured consumption", flush=True)
     for label, group in batches(args.stage):
         if label in rows or label in lost:
             continue
@@ -201,7 +259,9 @@ def stage(directory, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--upgrade-from", metavar="COMMIT")
     parser.add_argument("--exclude-repeat", nargs=2, metavar=("LABEL", "REASON"))
+    parser.add_argument("--exclude-covered", nargs=2, metavar=("LABEL", "REASON"))
     parser.add_argument("--wait", type=int, default=300)
     parser.add_argument("--stage", type=int, choices=range(1, 6))
     parser.add_argument("--review", type=int, action="append", default=[])
@@ -213,13 +273,24 @@ def main():
     directory = args.folder.resolve()
     if not directory.is_relative_to(ROOT / "local/state") or directory == ROOT / "local/state":
         parser.error("Use a dedicated private directory under local/state")
-    if args.exclude_repeat:
-        if args.stage or not directory.is_dir():
-            parser.error("Reconcile separately in the existing study")
+    if args.upgrade_from:
+        if args.stage or args.exclude_covered or args.exclude_repeat or not directory.is_dir():
+            parser.error("Upgrade separately in the existing study")
         os.umask(0o077)
         with (directory / "exclusive").open("a") as holder:
             fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            exclude(directory, *args.exclude_repeat)
+            upgrade(directory, args.upgrade_from)
+        return
+    if args.exclude_repeat or args.exclude_covered:
+        if args.stage or not directory.is_dir() or (args.exclude_repeat and args.exclude_covered):
+            parser.error("Reconcile separately in the existing study")
+        label, reason = args.exclude_repeat or args.exclude_covered
+        if label.split("-")[2:3] != (["1"] if args.exclude_repeat else ["0"]):
+            parser.error("Select the matching recovery type")
+        os.umask(0o077)
+        with (directory / "exclusive").open("a") as holder:
+            fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            exclude(directory, label, reason)
         return
     if args.stage is None:
         if not directory.is_dir():
@@ -228,7 +299,8 @@ def main():
         rows = read(directory, reporting=True)
         lost = exclusions(directory)
         unknown = {p.stem for p in directory.glob("*.started")} - rows.keys() - lost
-        print(json.dumps(dict(report(rows), missing_repeats=sorted(lost), incomplete=sorted(unknown)),
+        print(json.dumps(dict(report(rows), missing_repeats=sorted(x for x in lost if x.split("-")[2] == "1"),
+                              missing_primary=sorted(x for x in lost if x.split("-")[2] == "0"), incomplete=sorted(unknown)),
                          ensure_ascii=False, indent=2))
         return
     if not 1 <= args.wait <= 900:

@@ -85,6 +85,7 @@ def question_audit(records, selected):
             yes = answer["yes"]
             if any(type(n) is not int or not 1 <= n <= len(QUESTIONS) for n in yes):
                 out["invalid_answers"].append(key)
+                continue
             roles = [role for i, role in enumerate(QUESTIONS, 1) if i in yes]
             if not set(roles).intersection(expected[key]):
                 out["no_match"].append(key)

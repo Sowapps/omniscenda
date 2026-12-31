@@ -76,13 +76,14 @@ class Study(unittest.TestCase):
         records = {"s1-0-0-facts": dict(ids=[1, 2, 3], answers=[
             dict(yes=[10, 2], definition="divinité"),
             dict(yes=[8], definition=""),
-            dict(yes=[12], definition="dégradation")])}
+            dict(yes=[True, 12], definition="dégradation")])}
         records["s1-0-1-facts"] = records["s1-0-0-facts"]
         audit = results.question_audit(records, p.cases()[:3])
         self.assertEqual(audit["priority_miss"], [1])
         self.assertEqual(audit["missing_definition"], [2])
         self.assertEqual(audit["invalid_answers"], [3])
-        self.assertEqual(audit["no_match"], [3])
+        self.assertEqual(audit["no_match"], [])
+        self.assertNotIn("ambigu", audit["questions"])
         self.assertEqual(audit["questions"]["entite"], dict(positive=1, compatible=1))
 
     def test_existing_paths_depend_on_order(self):
@@ -111,6 +112,35 @@ class Study(unittest.TestCase):
             study.exclude(base, name, "signal after dispatch")
             self.assertEqual(study.exclusions(base), {name})
             self.assertEqual(study.read(base), {})
+
+    def test_primary_exclusion_requires_two_arms_and_survives_upgrade(self):
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            groups = dict(study.batches(3))
+            label = "s3-1-0-facts"
+            study.save(base / (label + ".started"), dict(time=0))
+            for method in ("direct", "guided"):
+                with self.assertRaisesRegex(ValueError, "covered"):
+                    study.exclude(base, label, "termination")
+                name = "s3-1-0-" + method
+                study.save(base / (name + ".json"), dict(run=name, ids=[c.id for c in groups[name]],
+                                                       answers=[{}] * 5))
+            study.exclude(base, label, "termination")
+            source = Path(study.__file__).read_bytes()
+            old = source + b"\n# earlier version"
+            previous = hashlib.sha256(b"\0".join([(p.HERE / x).read_bytes() for x in
+                                                  ("cases.tsv", "protocol.py")] + [old])).hexdigest()
+            study.save(base / "protocol.json", dict(fingerprint=previous, weekly=79))
+            with patch.object(study.subprocess, "check_output", return_value=source), self.assertRaises(ValueError):
+                study.upgrade(base, "a" * 40)
+            with patch.object(study.subprocess, "check_output", return_value=old):
+                study.upgrade(base, "a" * 40)
+                study.upgrade(base, "a" * 40)
+            self.assertEqual(json.loads((base / "protocol.json").read_bytes())["fingerprint"], study.fingerprint())
+            self.assertEqual(study.exclusions(base), {label})
+            self.assertEqual(len(study.read(base)), 2)
 
     def test_pressure_blocks_and_idle_cpu_can_disambiguate_load(self):
         with patch.object(study.host_room, "refusal", side_effect=lambda n: "load" if n else None), \
