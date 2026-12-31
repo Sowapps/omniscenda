@@ -1,9 +1,27 @@
 {
-  "texts": {},
+  "texts": {
+    "e146145cc535affa14be0b4ac949849e5b1dee14be8766c1f0d1a7345340b8d3": [
+      [
+        46,
+        54,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "fc9f811f11fd6cb2b5eee5c5ca5440b03bd176fded08927ede91dc89c222901f": [
+      [
+        692,
+        709,
+        "article-27de5bdd26b93a5ed9393f54"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Équation du second degré",
+    "proper": false,
     "forms": [
+      "Équation du second degré",
+      "équations du second degré",
       "équation quadratique",
       "équation polynomiale de degré deux"
     ]
