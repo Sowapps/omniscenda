@@ -68,12 +68,14 @@ def capacity():
         raise SystemExit("Measurement stopped: " + (reason or "insufficient or unknown capacity"))
 
 
-def supervise(command, env):
+def supervise(command, env, check_interruption):
     """Own the whole process group, including the disposable HTTP server and Git children."""
     capacity()
+    check_interruption()
     process = subprocess.Popen(command, env=env, start_new_session=True, stdin=subprocess.DEVNULL)
     try:
         while True:
+            check_interruption()
             try:
                 code = process.wait(timeout=.2)
             except subprocess.TimeoutExpired:
@@ -89,8 +91,17 @@ def supervise(command, env):
 
 
 def run(args, command):
+    interrupted = False
+
     def cancel(*_):
-        raise SystemExit("Measurement interrupted.")
+        # A signal can arrive while Popen is still acquiring the child PID.
+        # Let the supervisor finish taking ownership before unwinding.
+        nonlocal interrupted
+        interrupted = True
+
+    def check_interruption():
+        if interrupted:
+            raise SystemExit("Measurement interrupted.")
 
     location()
     confirm(args.only, args.knowledges)
@@ -102,6 +113,8 @@ def run(args, command):
         with tempfile.TemporaryDirectory(prefix="os-operations-", dir=SCRATCH) as tmp:
             env = dict(PATH=os.environ["PATH"], HOME=tmp, TMPDIR=tmp, LANG="C.UTF-8",
                        GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1")
-            if supervise(command(tmp, args), env):
+            if supervise(command(tmp, args), env, check_interruption):
                 raise SystemExit("Measurement did not finish successfully.")
-            return int((Path(tmp) / "count").read_text())
+            count = int((Path(tmp) / "count").read_text())
+    check_interruption()
+    return count

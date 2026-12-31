@@ -190,8 +190,27 @@ class Pause(unittest.TestCase):
         with guard.quiet_service():
             pass
 
+    def test_interruption_during_spawn_still_reaps_the_group(self):
+        handlers = {}
+        child = Mock(pid=1234)
+
+        def spawn(*args, **kwargs):
+            handlers[signal.SIGTERM]()
+            return child
+
+        with patch.object(guard, "location"), patch.object(guard, "confirm"), patch.object(guard, "capacity"), \
+                patch.object(guard, "SCRATCH", self.place), patch.object(guard.os, "umask"), \
+                patch.object(guard.signal, "signal", side_effect=handlers.__setitem__), \
+                patch.object(guard.subprocess, "Popen", side_effect=spawn), patch.object(guard.os, "killpg") as kill:
+            with self.assertRaisesRegex(SystemExit, "interrupted"):
+                guard.run(SimpleNamespace(only="reading", knowledges=0), Mock())
+            kill.assert_called_once_with(child.pid, signal.SIGKILL)
+            child.wait.assert_called_once_with()
+        self.assertTrue(self.marker.exists())
+        self.assertFalse(list(self.place.glob("os-operations-*")))
+
     def test_interruption_disposes_only_the_fixture_and_does_not_resume(self):
-        def fail(command, env):
+        def fail(command, env, check_interruption):
             (Path(env["TMPDIR"]) / "partial").touch()
             raise KeyboardInterrupt
         with patch.object(guard, "location"), patch.object(guard, "confirm"), patch.object(guard, "capacity"), \
@@ -221,7 +240,7 @@ class Monitor(unittest.TestCase):
             child = launch.return_value
             child.wait.side_effect = [subprocess.TimeoutExpired("tiny", 1), -9]
             with self.assertRaisesRegex(SystemExit, "busy"):
-                guard.supervise(["example"], {})
+                guard.supervise(["example"], {}, Mock())
             self.assertTrue(launch.call_args.kwargs["start_new_session"])
             kill.assert_called_once_with(child.pid, signal.SIGKILL)
             self.assertEqual(child.wait.call_count, 2)

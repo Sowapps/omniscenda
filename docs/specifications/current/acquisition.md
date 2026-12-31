@@ -8,7 +8,7 @@ An agent can check and repair a draft after passing the research objective. A re
 
 ## Granularity before automatic writing
 
-The [manual exchange rehearsal](long-operations.md#manual-performance-measurements) prepares the browsing pages of the synthetic baseline before testing incremental exchange. It reports the initial Markdown population separately and checks its changed paths. The current catalogue, limits and measured operations are unchanged.
+The [manual exchange rehearsal](long-operations.md#manual-performance-measurements) skips web installation and page visits. Only when growth is requested, the fixture generator prepares the Markdown browsing pages before the incremental exchange, reports that initial population separately and checks its changed paths. The current catalogue, limits and measured operations are unchanged.
 
 The receiver and remote are both copied after the withdrawal trial. The actual send must report one knowledge or the rehearsal fails.
 
