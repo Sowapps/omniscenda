@@ -1,0 +1,42 @@
+{
+  "clinical": false,
+  "meaning": "Les chiffres romains constituent un système de numération issu de la Rome antique qui représente les nombres à l’aide de lettres comme I, V et X.",
+  "navigation": {
+    "trails": {
+      "source-db56e9e83a08e3a2590e3688": {
+        "via": "europepmc",
+        "passage": "PMC5414246 body 7",
+        "pmc": "PMC5414246",
+        "doi": "10.1098/rsos.160903",
+        "journal": "Royal Society Open Science",
+        "year": "2017"
+      },
+      "source-19966b3dc1e5135c9a264a64": {
+        "via": "europepmc",
+        "passage": "PMC6448181 body 4",
+        "pmc": "PMC6448181",
+        "doi": "10.1186/s12911-019-0784-1",
+        "journal": "BMC Medical Informatics and Decision Making",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/nombres",
+  "alias": "chiffres-romains",
+  "filename": "article-702fd382028b7ef26ea8c475.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "53eff4602941e9c40438d8d2fbccf2cb4bd183c5146c8042016cfd49e121f729",
+    "layout.json": "1b1a4865d8f0cda0ad4bbf4430a7f45d1bb4340c33726f43779c849b4342a7c1",
+    "links.json": "9717f54579cecf12b48376f91befa43ba4228d0a32e3e14cf3f5c6c73cc8b9e5",
+    "record.json": "6ba04c5e88d9afdb83c71d401a4a880bec06c42e78646ccd2ec52d236e65c0b1"
+  }
+}
