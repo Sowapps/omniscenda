@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "00699e61e2bd80041c1e5d37a8d9369359c702321dacc920797da402de346c4b": [
+      [
+        35,
+        41,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        56,
+        61,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "c362b4eb6267927dc7cd3d930676ad881be7668fd70e63bf700fe9fc99e081fd": [
+      [
+        476,
+        486,
+        "article-2459a8d87143e0b29cf131d4"
+      ]
+    ]
+  },
+  "refused": {
+    "d4bab72fa0c14428de1d8d45cbe5d8d3fd00f9ba00e60f10c425e82a3316c48e": [
+      [
+        586,
+        594,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Solstice",
+    "proper": false,
+    "forms": [
+      "Solstice",
+      "solstices"
+    ]
+  }
+}
