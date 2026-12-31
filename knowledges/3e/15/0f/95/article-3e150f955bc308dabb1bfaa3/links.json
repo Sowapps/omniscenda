@@ -1,0 +1,66 @@
+{
+  "texts": {
+    "bc2d2740df75b0ac7f55761a41f52b6b6e98c4dfa2de8d3bf2dac4c846e729bb": [
+      [
+        90,
+        95,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "ecf29a1daca7b69905f80c410cde88f057d9385c1da6d1bd49a13ce928ea094a": [
+      [
+        67,
+        89,
+        "article-0691de76aa2c8e004880de62"
+      ],
+      [
+        711,
+        721,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "723ae6a265da1bae83b142a42ae983a939ab974a146b04571d3019e99eed5f40": [
+      [
+        788,
+        799,
+        "article-f43e4ef838370e27481956fd"
+      ],
+      [
+        893,
+        900,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "a95409fef6093146b86f0aa0bfee52256d507bceabd1ac2354bf4dd832ddff72": [
+      [
+        61,
+        81,
+        "article-3356e4e0816b921c0090aa69"
+      ]
+    ]
+  },
+  "refused": {
+    "ecf29a1daca7b69905f80c410cde88f057d9385c1da6d1bd49a13ce928ea094a": [
+      [
+        155,
+        165,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "723ae6a265da1bae83b142a42ae983a939ab974a146b04571d3019e99eed5f40": [
+      [
+        666,
+        672,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Tectonique des plaques",
+    "proper": false,
+    "forms": [
+      "Tectonique des plaques",
+      "théorie de la tectonique des plaques"
+    ]
+  }
+}

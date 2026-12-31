@@ -1,0 +1,215 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3e150f955bc308dabb1bfaa3",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La tectonique des plaques est la théorie géologique qui explique, à l’échelle de la Terre, les mouvements et les interactions des plaques de la lithosphère, l’enveloppe rocheuse rigide externe de la planète. Sous cette enveloppe, les roches du manteau peuvent s’écouler lentement tout en restant solides. Les plaques ne se confondent pas avec les continents : elles peuvent comprendre des domaines continentaux et océaniques. Leurs mouvements forment un système mondial qui rend compte notamment de l’ouverture et de la fermeture des océans, de la formation de chaînes de montagnes et de la concentration des séismes le long des limites de plaques.",
+  "leadRefs": [
+    "source-b959e76c486726b963f6d909",
+    "source-fe8e29a87fbd803eeb395a28",
+    "source-e6b9cb9e0e6675aba49b5e42",
+    "source-5dc5e8188fd559851a70ef94"
+  ],
+  "policy": {
+    "attribution": "Tectonique des plaques",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De la dérive des continents à la théorie des plaques",
+      "refs": [
+        "source-fe8e29a87fbd803eeb395a28"
+      ],
+      "text": "Alfred Wegener et Alexander Du Toit ont défendu l’idée d’une dérive des continents en s’appuyant notamment sur l’emboîtement des marges de l’Atlantique Sud et sur la continuité de structures géologiques lorsqu’on rapproche les continents. L’étude des fonds océaniques a changé la portée de cette idée dans les années 1960. Vine et Matthews ont expliqué les bandes d’anomalies magnétiques du plancher océanique par son expansion : les roches enregistrent la polarité du champ magnétique terrestre en se formant, puis conservent cette aimantation en s’éloignant de l’axe de la dorsale. En 1965, Edward Bullard, Jim Everett et Alan Smith ont publié une reconstitution de l’Atlantique fondée sur l’ajustement des marges continentales, plutôt que sur celui des rivages. Le modèle de Dan McKenzie et Robert Parker pour le Pacifique Nord a ensuite décrit les déplacements relatifs de plaques rigides dans un même cadre que l’ouverture des fonds océaniques, la subduction et le coulissage. Des modèles mondiaux ont étendu cette description à l’ensemble de la planète."
+    },
+    {
+      "heading": "Mouvements et forces",
+      "refs": [
+        "source-b959e76c486726b963f6d909",
+        "source-fe8e29a87fbd803eeb395a28",
+        "source-0a1034f0b83b1f7ee44a4b75",
+        "source-e6b9cb9e0e6675aba49b5e42"
+      ],
+      "text": "À l’échelle du globe, le déplacement d’une plaque par rapport à une autre se décrit comme une rotation autour d’un axe passant par le centre de la Terre. La rigidité est une approximation : les déformations se concentrent aux frontières, qui peuvent être des zones larges plutôt que des lignes nettes. Les mesures GPS permettent d’observer les déplacements en surface. En 2020, Sylvain Barbot a utilisé ces mesures pour modéliser la déformation en Californie. En supposant une déformation principalement par cisaillement simple, il a obtenu, pour la composante du mouvement relatif des plaques pacifique et nord-américaine parallèle à leur limite, un résultat compatible avec celui des modèles mondiaux. La moyenne de ces 18 modèles est de 49,7 mm/an et leur écart-type de 2,7 mm/an. Ces chiffres ne donnent ni l’incertitude d’une mesure GPS régionale ni la vitesse de glissement sur une seule faille. Décrire le déplacement ne suffit pas à en expliquer le moteur : l’enfoncement d’une plaque océanique dense dans le manteau exerce une traction sur la partie de la plaque restée en surface. Cette traction est considérée comme un moteur majeur de la tectonique des plaques. Le déplacement des plaques est lié à l’écoulement lent du manteau."
+    },
+    {
+      "heading": "Limites et interactions",
+      "refs": [
+        "source-b959e76c486726b963f6d909",
+        "source-fe8e29a87fbd803eeb395a28"
+      ],
+      "text": "Aux limites divergentes, les plaques s’écartent. Sous les dorsales océaniques, la remontée de roches du manteau et la baisse de pression qui l’accompagne provoquent une fusion partielle ; de la nouvelle lithosphère océanique se forme à mesure que le plancher s’écarte. Aux limites convergentes, les plaques se rapprochent. Lors d’une subduction, la lithosphère océanique plonge sous une autre plaque et retourne dans le manteau. Les fluides libérés par la plaque plongeante favorisent la fusion d’une partie du manteau situé au-dessus et peuvent alimenter une chaîne de volcans. Lorsque deux domaines continentaux entrent en collision, leur lithosphère, moins dense, résiste à l’enfoncement ; la collision contribue à édifier des chaînes comme l’Himalaya. Le long des failles transformantes, les plaques coulissent latéralement l’une contre l’autre : ce mouvement ne crée ni ne recycle de lithosphère. Les différents types de limites sont reliés : à l’échelle du globe et sur la durée, la formation de lithosphère aux dorsales est compensée par son recyclage en subduction."
+    },
+    {
+      "heading": "Origine du régime tectonique",
+      "refs": [
+        "source-b959e76c486726b963f6d909"
+      ],
+      "text": "La date à laquelle s’est établi un réseau durable de plaques mobiles reste débattue. Dans une synthèse de 2018, Peter Cawood et ses collègues situent entre 3,2 et 2,5 milliards d’années des changements compatibles avec une transition vers ce régime. Ils s’appuient notamment sur des dépôts interprétés comme des indices d’ouverture océanique aux marges continentales et d’autres associés à des bassins formés lors de la convergence. Ils s’appuient aussi sur le magnétisme ancien conservé dans les roches, qui renseigne sur les déplacements de blocs continentaux. Les archives rocheuses sont cependant fragmentaires et les critères d’interprétation ne font pas tous consensus : la trace d’un épisode local de subduction ne suffit pas à établir qu’un système mondial était déjà en place."
+    },
+    {
+      "heading": "Effets sur les habitats marins",
+      "refs": [
+        "source-21d204e44aad06123e2b1a24"
+      ],
+      "text": "L’ouverture et la fermeture des bassins océaniques changent la disposition des mers peu profondes, reliant certains habitats marins et en isolant d’autres. En 2016, Fabien Leprieur et ses collègues ont utilisé des reconstructions du déplacement des plaques pour modéliser l’évolution des récifs tropicaux. Dans l’ouest de la Téthys, un ancien océan, leur modèle relie les phases d’isolement et de reconnexion des habitats récifaux à une diversification illustrée chez les coraux, sans la démontrer pour toute la faune. Il reproduit aussi un déplacement vers l’est des régions de forte diversité, en direction de l’archipel indo-australien. La comparaison avec la diversité actuelle porte sur une famille de coraux et une famille de poissons. Ces résultats concernent les récifs tropicaux peu profonds, dont la répartition dépend aussi de la température et du niveau marin."
+    },
+    {
+      "heading": "Évaluation de l’aléa sismique",
+      "refs": [
+        "source-9853254e52cbce5f131ac43b",
+        "source-ceaf6d33f52b3c2638b83daa",
+        "source-f0893c95eeba27fbf7bed91a"
+      ],
+      "text": "La localisation des failles actives et l’étude de leurs mouvements aident à évaluer l’aléa sismique, exprimé par la probabilité que les secousses dépassent un niveau donné en un lieu et sur une période donnée. La base de données du Service géologique des États-Unis a servi à caractériser les failles comme sources possibles de séismes pour les cartes nationales d’aléa de 1996 à 2014 et de 2023. Les traces de séismes anciens préservées dans le terrain complètent les observations instrumentales : certaines failles produisent des ruptures en surface à des intervalles trop longs pour que les relevés modernes suffisent à rendre compte de leur activité."
+    }
+  ],
+  "slug": "article-3e150f955bc308dabb1bfaa3",
+  "sources": [
+    {
+      "edition": "PMC6189553 · 2026-12-31 · 3d84972821a22325c580a2ecdedb4289223c69693f97151f89b37bb09a06352b",
+      "id": "source-b959e76c486726b963f6d909",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6189553.1/PMC6189553.1.xml",
+      "policy": {
+        "attribution": "Geological archive of the onset of plate tectonics · PMC6189553 · 2026-12-31 · 3d84972821a22325c580a2ecdedb4289223c69693f97151f89b37bb09a06352b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geological archive of the onset of plate tectonics · PMC6189553 · 2026-12-31 · 3d84972821a22325c580a2ecdedb4289223c69693f97151f89b37bb09a06352b",
+      "url": ""
+    },
+    {
+      "edition": "PMC4360082 · 2026-12-31 · a97e93b70b02d370cf8690a583a48e478864788f8903f358e7ad98e402c82744",
+      "id": "source-fe8e29a87fbd803eeb395a28",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4360082.1/PMC4360082.1.xml",
+      "policy": {
+        "attribution": "A harbinger of plate tectonics: a commentary on Bullard, Everett and Smith (1965) ‘The fit of the continents around the Atlantic’ · PMC4360082 · 2026-12-31 · a97e93b70b02d370cf8690a583a48e478864788f8903f358e7ad98e402c82744",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A harbinger of plate tectonics: a commentary on Bullard, Everett and Smith (1965) ‘The fit of the continents around the Atlantic’ · PMC4360082 · 2026-12-31 · a97e93b70b02d370cf8690a583a48e478864788f8903f358e7ad98e402c82744",
+      "url": ""
+    },
+    {
+      "edition": "web-d4c2b07bb28d2b79 · 2026-12-31 · f22f31c96bf26596d2abc9e2ea56d0881f6add508c1a41cd418eb810177fa471",
+      "id": "source-e6b9cb9e0e6675aba49b5e42",
+      "locator": "https://pubs.usgs.gov/gip/dynamic/unanswered.html",
+      "policy": {
+        "attribution": "Some unanswered questions [This Dynamic Earth, USGS] · web-d4c2b07bb28d2b79 · 2026-12-31 · f22f31c96bf26596d2abc9e2ea56d0881f6add508c1a41cd418eb810177fa471",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Some unanswered questions [This Dynamic Earth, USGS] · web-d4c2b07bb28d2b79 · 2026-12-31 · f22f31c96bf26596d2abc9e2ea56d0881f6add508c1a41cd418eb810177fa471",
+      "url": ""
+    },
+    {
+      "edition": "web-7ab51d29b1378738 · 2026-12-31 · 65a033fa700125b9a08bb895675de0ac80dac5a9c5cf30ab028e32d3713c27f6",
+      "id": "source-5dc5e8188fd559851a70ef94",
+      "locator": "https://pubs.usgs.gov/gip/dynamic/tectonics.html",
+      "policy": {
+        "attribution": "Plate tectonics and people [This Dynamic Earth, USGS] · web-7ab51d29b1378738 · 2026-12-31 · 65a033fa700125b9a08bb895675de0ac80dac5a9c5cf30ab028e32d3713c27f6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Plate tectonics and people [This Dynamic Earth, USGS] · web-7ab51d29b1378738 · 2026-12-31 · 65a033fa700125b9a08bb895675de0ac80dac5a9c5cf30ab028e32d3713c27f6",
+      "url": ""
+    },
+    {
+      "edition": "PMC7479605 · 2026-12-31 · e8590ec1ea3a49fd0841b1cddd0ef6b0961581f41aa086662b57d5ee367d659c",
+      "id": "source-0a1034f0b83b1f7ee44a4b75",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7479605.1/PMC7479605.1.xml",
+      "policy": {
+        "attribution": "Mantle flow distribution beneath the California margin · PMC7479605 · 2026-12-31 · e8590ec1ea3a49fd0841b1cddd0ef6b0961581f41aa086662b57d5ee367d659c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mantle flow distribution beneath the California margin · PMC7479605 · 2026-12-31 · e8590ec1ea3a49fd0841b1cddd0ef6b0961581f41aa086662b57d5ee367d659c",
+      "url": ""
+    },
+    {
+      "edition": "PMC4859061 · 2026-12-31 · 76f2a092b291612a83e669564297fd2a91843e183ef6946207a3384d968a8789",
+      "id": "source-21d204e44aad06123e2b1a24",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4859061.1/PMC4859061.1.xml",
+      "policy": {
+        "attribution": "Plate tectonics drive tropical reef biodiversity dynamics · PMC4859061 · 2026-12-31 · 76f2a092b291612a83e669564297fd2a91843e183ef6946207a3384d968a8789",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Plate tectonics drive tropical reef biodiversity dynamics · PMC4859061 · 2026-12-31 · 76f2a092b291612a83e669564297fd2a91843e183ef6946207a3384d968a8789",
+      "url": ""
+    },
+    {
+      "edition": "web-861b9485fb20ec5c · 2026-12-31 · 5a98db8145042a93f92170d3eb9a7198e84f64f3a8c711252677d69d6c163ccb",
+      "id": "source-9853254e52cbce5f131ac43b",
+      "locator": "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-hazards-201-technical-qa",
+      "policy": {
+        "attribution": "Earthquake Hazards 201 - Technical Q&A | U.S. Geological Survey · web-861b9485fb20ec5c · 2026-12-31 · 5a98db8145042a93f92170d3eb9a7198e84f64f3a8c711252677d69d6c163ccb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Earthquake Hazards 201 - Technical Q&A | U.S. Geological Survey · web-861b9485fb20ec5c · 2026-12-31 · 5a98db8145042a93f92170d3eb9a7198e84f64f3a8c711252677d69d6c163ccb",
+      "url": ""
+    },
+    {
+      "edition": "web-36b3de8098a09a7e · 2026-12-31 · 54e397111c9b01c18b2db22a82d68c32a7d326b07688bf72ec6931d4a04e2651",
+      "id": "source-ceaf6d33f52b3c2638b83daa",
+      "locator": "https://www.usgs.gov/programs/earthquake-hazards/national-seismic-hazard-model",
+      "policy": {
+        "attribution": "National Seismic Hazard Model | U.S. Geological Survey · web-36b3de8098a09a7e · 2026-12-31 · 54e397111c9b01c18b2db22a82d68c32a7d326b07688bf72ec6931d4a04e2651",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Seismic Hazard Model | U.S. Geological Survey · web-36b3de8098a09a7e · 2026-12-31 · 54e397111c9b01c18b2db22a82d68c32a7d326b07688bf72ec6931d4a04e2651",
+      "url": ""
+    },
+    {
+      "edition": "web-b81d77454d9ed73b · 2026-12-31 · fa197685c71a994b7c9126145f342d0e23e663fc07967a4b04ce4d213e568485",
+      "id": "source-f0893c95eeba27fbf7bed91a",
+      "locator": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-geology",
+      "policy": {
+        "attribution": "Earthquake Geology | U.S. Geological Survey · web-b81d77454d9ed73b · 2026-12-31 · fa197685c71a994b7c9126145f342d0e23e663fc07967a4b04ce4d213e568485",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Earthquake Geology | U.S. Geological Survey · web-b81d77454d9ed73b · 2026-12-31 · fa197685c71a994b7c9126145f342d0e23e663fc07967a4b04ce4d213e568485",
+      "url": ""
+    }
+  ],
+  "title": "Tectonique des plaques",
+  "type": "Article"
+}

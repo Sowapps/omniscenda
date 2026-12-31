@@ -1,0 +1,61 @@
+{
+  "clinical": false,
+  "meaning": "La tectonique des plaques est la théorie géologique qui explique les mouvements et les interactions des plaques rigides de la lithosphère terrestre.",
+  "navigation": {
+    "trails": {
+      "source-b959e76c486726b963f6d909": {
+        "via": "europepmc",
+        "passage": "PMC6189553 abstract 1",
+        "pmc": "PMC6189553",
+        "doi": "10.1098/rsta.2017.0405",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2018"
+      },
+      "source-fe8e29a87fbd803eeb395a28": {
+        "via": "europepmc",
+        "passage": "PMC4360082 body 1",
+        "pmc": "PMC4360082",
+        "doi": "10.1098/rsta.2014.0227",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2015"
+      },
+      "source-0a1034f0b83b1f7ee44a4b75": {
+        "via": "europepmc",
+        "passage": "PMC7479605 body 6",
+        "pmc": "PMC7479605",
+        "doi": "10.1038/s41467-020-18260-8",
+        "journal": "Nature Communications",
+        "year": "2020"
+      },
+      "source-21d204e44aad06123e2b1a24": {
+        "via": "europepmc",
+        "passage": "PMC4859061 abstract 1",
+        "pmc": "PMC4859061",
+        "doi": "10.1038/ncomms11461",
+        "journal": "Nature Communications",
+        "year": "2016"
+      },
+      "source-f0893c95eeba27fbf7bed91a": {
+        "passage": "paragraph 10"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "tectonique-des-plaques",
+  "filename": "article-3e150f955bc308dabb1bfaa3.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8b75ce6b35a98d63a65d333e2c8822c6de1a8b18686dedeef43407121297dbb1",
+    "layout.json": "e976b5571dfd6bfb3eaf24b6b34bd36a64d14c4b249f90ac76ca33a383d7d9eb",
+    "links.json": "02217acacdacdd13f7a7eafa0dab74b5818ed82b0091b6fbd0b2729f65d9ac31",
+    "record.json": "2812a57847b4e495c0e068c5ccc04f4884951f375837266f578ea24ab40fab96"
+  }
+}
