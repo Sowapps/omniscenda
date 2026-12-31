@@ -1,0 +1,160 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ff3f50ed66e439c388dd53ab",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le cumulonimbus est un genre de nuage à fort développement vertical qui donne naissance aux orages. Sa base peut être proche du sol, tandis qu’aux latitudes moyennes son sommet peut atteindre la tropopause, zone de transition entre la troposphère et la stratosphère. La partie supérieure du nuage s’étale souvent en forme d’enclume.",
+  "leadRefs": [
+    "source-f76a2632af0125fd9ed0eb3e",
+    "source-bbe9e7f48f4b0cc7db161684",
+    "source-474d1790b4ee67127f33fc8f"
+  ],
+  "policy": {
+    "attribution": "Cumulonimbus",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Formation et sommet",
+      "refs": [
+        "source-bbe9e7f48f4b0cc7db161684"
+      ],
+      "text": "Dans une atmosphère instable, de forts courants ascendants favorisent la croissance du nuage. Un cumulus congestus, reconnaissable à ses protubérances en chou-fleur, peut ainsi évoluer en cumulonimbus. Aux latitudes moyennes, l’article de 2023 publié dans Entropy indique que ces ascendances peuvent porter le sommet à environ 12 km d’altitude, voire davantage. Lorsqu’une enclume se forme, ce sont les cristaux de glace de la partie supérieure qui s’étalent horizontalement. Cette silhouette associe donc une colonne développée par des mouvements ascendants et un sommet largement étiré sur les côtés."
+    },
+    {
+      "heading": "Manifestations orageuses",
+      "refs": [
+        "source-bbe9e7f48f4b0cc7db161684",
+        "source-c5fa001ea8a76fd274bccae5"
+      ],
+      "text": "Le cumulonimbus est le nuage ; l’orage est le phénomène météorologique qui s’y développe. Dans un orage à plusieurs cellules, des courants ascendants et descendants peuvent coexister. Selon un article publié en 2023 dans Entropy, ces mouvements contribuent à séparer les charges électriques ; la foudre est une décharge qui résulte de cette séparation. Outre les éclairs, certaines situations orageuses s’accompagnent de fortes pluies, de grêle ou de rafales violentes. Certains cumulonimbus sont associés à une tornade, une colonne d’air en rotation violente qui s’étend du nuage jusqu’au sol."
+    },
+    {
+      "heading": "Classification et observation",
+      "refs": [
+        "source-25196b4ef56f2cc6c4e0fd80",
+        "source-73b3f20f511e8a33dd95ebeb",
+        "source-f27a88d73b63ee91db75d1a9"
+      ],
+      "text": "L’Atlas international des nuages de l’Organisation météorologique mondiale classe les formes caractéristiques des nuages en genres, espèces et variétés. Certains aspects intermédiaires, pourtant observés, ne correspondent pas à une catégorie propre. La révision approuvée en 2017 a mis cette référence en ligne pour faciliter l’identification des nuages et rendre les observations comparables.\n\nSur une image satellitaire prise dans une seule bande infrarouge, des types de nuages différents peuvent présenter des températures apparentes semblables au sommet. Une étude publiée en 2009 dans Sensors a comparé plusieurs méthodes de classification à partir de pixels prélevés sur des images du satellite météorologique chinois Fengyun-2C acquises de juin à août 2007. Pour constituer cet échantillon de référence, les météorologues ont retenu un pixel au centre de chaque zone nuageuse sélectionnée. Les zones dont ils ne pouvaient pas identifier le type de nuage n’ont fourni aucun pixel de référence.\n\nLes auteurs ont aussi comparé un algorithme combinant plusieurs bandes infrarouges à la méthode alors utilisée pour ce satellite. Dans les cas examinés, l’algorithme a mieux reconnu les zones de cumulonimbus."
+    }
+  ],
+  "slug": "article-ff3f50ed66e439c388dd53ab",
+  "sources": [
+    {
+      "edition": "web-62ebd0e68a0a1cda · 2026-12-31 · 0720bca5869c013d4402b2ec1985aa374b27d4c2995ac45afcd192f4edaf1d4d",
+      "id": "source-f76a2632af0125fd9ed0eb3e",
+      "locator": "https://cloudatlas.wmo.int/en/cumulonimbus-cb.html",
+      "policy": {
+        "attribution": "Cumulonimbus (Cb) | International Cloud Atlas · web-62ebd0e68a0a1cda · 2026-12-31 · 0720bca5869c013d4402b2ec1985aa374b27d4c2995ac45afcd192f4edaf1d4d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cumulonimbus (Cb) | International Cloud Atlas · web-62ebd0e68a0a1cda · 2026-12-31 · 0720bca5869c013d4402b2ec1985aa374b27d4c2995ac45afcd192f4edaf1d4d",
+      "url": ""
+    },
+    {
+      "edition": "PMC10742505 · 2026-12-31 · e32c61fc41e062591d69a3ceead9c5979491cf3bba2fa7609f186cb97331b864",
+      "id": "source-bbe9e7f48f4b0cc7db161684",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10742505.1/PMC10742505.1.xml",
+      "policy": {
+        "attribution": "An Entropy Generation Rate Model for Tropospheric Behavior That Includes Cloud Evolution · PMC10742505 · 2026-12-31 · e32c61fc41e062591d69a3ceead9c5979491cf3bba2fa7609f186cb97331b864",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "An Entropy Generation Rate Model for Tropospheric Behavior That Includes Cloud Evolution · PMC10742505 · 2026-12-31 · e32c61fc41e062591d69a3ceead9c5979491cf3bba2fa7609f186cb97331b864",
+      "url": ""
+    },
+    {
+      "edition": "web-27d87a5c260b6e9e · 2026-12-31 · cf2995570ad4e6cd4b9a4abc335b577fbc9719a51558b2ceaf88ab72b3eafdc7",
+      "id": "source-474d1790b4ee67127f33fc8f",
+      "locator": "https://glossary.ametsoc.org/wiki/tropopause/",
+      "policy": {
+        "attribution": "tropopause - Glossary of Meteorology · web-27d87a5c260b6e9e · 2026-12-31 · cf2995570ad4e6cd4b9a4abc335b577fbc9719a51558b2ceaf88ab72b3eafdc7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "tropopause - Glossary of Meteorology · web-27d87a5c260b6e9e · 2026-12-31 · cf2995570ad4e6cd4b9a4abc335b577fbc9719a51558b2ceaf88ab72b3eafdc7",
+      "url": ""
+    },
+    {
+      "edition": "PMC4366018 · 2026-12-31 · 2897f2ee61c895bb10227fabe837834058e7ae0b2253856578e97afc7a04c546",
+      "id": "source-c5fa001ea8a76fd274bccae5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4366018.1/PMC4366018.1.xml",
+      "policy": {
+        "attribution": "Dynamical Analysis and Visualization of Tornadoes Time Series · PMC4366018 · 2026-12-31 · 2897f2ee61c895bb10227fabe837834058e7ae0b2253856578e97afc7a04c546",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dynamical Analysis and Visualization of Tornadoes Time Series · PMC4366018 · 2026-12-31 · 2897f2ee61c895bb10227fabe837834058e7ae0b2253856578e97afc7a04c546",
+      "url": ""
+    },
+    {
+      "edition": "web-e86d06f343b5d770 · 2026-12-31 · 3d08f133071d3a5950038c907ffceda2f80ad8b819476825ef325044f57201b7",
+      "id": "source-25196b4ef56f2cc6c4e0fd80",
+      "locator": "https://cloudatlas.wmo.int/en/principles-of-cloud-classification.html",
+      "policy": {
+        "attribution": "Principles of cloud classification | International Cloud Atlas · web-e86d06f343b5d770 · 2026-12-31 · 3d08f133071d3a5950038c907ffceda2f80ad8b819476825ef325044f57201b7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Principles of cloud classification | International Cloud Atlas · web-e86d06f343b5d770 · 2026-12-31 · 3d08f133071d3a5950038c907ffceda2f80ad8b819476825ef325044f57201b7",
+      "url": ""
+    },
+    {
+      "edition": "web-a1584841585cc5cb · 2026-12-31 · 3afb3887e06961487b235d025484effc1bd012e38e7b632a9f6a527e0c001967",
+      "id": "source-73b3f20f511e8a33dd95ebeb",
+      "locator": "https://cloudatlas.wmo.int/en/foreword-to-the-2017-edition.html",
+      "policy": {
+        "attribution": "Foreword to the 2017 edition | International Cloud Atlas · web-a1584841585cc5cb · 2026-12-31 · 3afb3887e06961487b235d025484effc1bd012e38e7b632a9f6a527e0c001967",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Foreword to the 2017 edition | International Cloud Atlas · web-a1584841585cc5cb · 2026-12-31 · 3afb3887e06961487b235d025484effc1bd012e38e7b632a9f6a527e0c001967",
+      "url": ""
+    },
+    {
+      "edition": "PMC3274136 · 2026-12-31 · e72400ed885f5c35157ab089eac70be8eb5815e26c4652a8948fa94a9c988281",
+      "id": "source-f27a88d73b63ee91db75d1a9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3274136.1/PMC3274136.1.xml",
+      "policy": {
+        "attribution": "An Improved Cloud Classification Algorithm for China’s FY-2C Multi-Channel Images Using Artificial Neural Network · PMC3274136 · 2026-12-31 · e72400ed885f5c35157ab089eac70be8eb5815e26c4652a8948fa94a9c988281",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "An Improved Cloud Classification Algorithm for China’s FY-2C Multi-Channel Images Using Artificial Neural Network · PMC3274136 · 2026-12-31 · e72400ed885f5c35157ab089eac70be8eb5815e26c4652a8948fa94a9c988281",
+      "url": ""
+    }
+  ],
+  "title": "Cumulonimbus",
+  "type": "Article"
+}

@@ -1,0 +1,33 @@
+{
+  "texts": {
+    "b5a7808bf42f61ddedc5e7f9db50cd74818b6d99b7a5c800e828243d7047c6d0": [
+      [
+        1081,
+        1091,
+        "article-19f145857554f60ea0360329"
+      ]
+    ]
+  },
+  "refused": {
+    "8cd0ecad016daaaaa9429d008903aa7ce18bbb32606715747243b5cab458fa5e": [
+      [
+        126,
+        134,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        459,
+        465,
+        "article-39c4b9941b7f6d28fdeac13b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Cumulonimbus",
+    "proper": false,
+    "forms": [
+      "Cumulonimbus",
+      "Cb"
+    ]
+  }
+}
