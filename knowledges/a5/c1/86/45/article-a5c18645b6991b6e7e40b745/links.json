@@ -1,9 +1,26 @@
 {
-  "texts": {},
+  "texts": {
+    "534c58c923bd6370ad31cd5a1c96f05eaeaec9f9e112021fbdcacf04ec5684dd": [
+      [
+        92,
+        109,
+        "article-d14b7b16393c307f55f1cacc"
+      ]
+    ],
+    "fd853073a541ed52eb1d0ba7ef221a489292846f87274d2bc24bdfb36a5d08a3": [
+      [
+        270,
+        276,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Chambre noire",
+    "proper": false,
     "forms": [
+      "Chambre noire",
       "camera obscura"
     ]
   }
