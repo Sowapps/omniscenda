@@ -2,7 +2,11 @@
 
 The [target](../target/performance.md#finding-an-operation-again) keeps the request of the operator. Each numbered operation, such as K02 or R05, is found with `python3 -IB tools/dev/docs.py find K02`: its command, its route, its input, its output and its screens. This page holds the operations that have no number, or whose work goes on after their answer. Paths start in `app/`, unless they start with `scripts/` or `tools/`.
 
-[The measuring command](../../../tools/dev/checks/operations.py) runs each one alone, except those that call a model, and gives its limits of memory, time and disk. It refuses an operation of [the register](../../../app/config/operations.json) without a measure or a reason.
+## Manual performance measurements
+
+[Manual qualification](../target/performance.md#qualification) is independent of the integration gate. The [command](../../../tools/dev/checks/operations.py) measures one selected group on a disposable FORGE copy. See the [runbook](../../../tools/dev/README.md#manual-performance-qualification). No automatic launch or receipt is required. The scope check for [registered operations](../../../app/config/operations.json) still requires a declared measurement or exclusion. A missing result or exceeded limit fails the selected run.
+
+An interactive confirmation, a verified acquisition stop and exclusive service locks precede the copy. The supervisor monitors resource pressure and owns cleanup. The acquisition stop marker survives completion, cancellation and overload. The command never resumes a service. Management uses only the page lookups that supply its identifiers. Exchange skips web initialization. Neither performs the reading benchmark.
 
 ## Reading
 
@@ -38,6 +42,6 @@ The [target](../target/performance.md#finding-an-operation-again) keeps the requ
 | Operation | Starts at | Ends with | Where to follow it |
 | --- | --- | --- | --- |
 | Back up and restore | O24 to O26 in `bin/v1_maintenance.py`, `bin/private.php backup` and `restore` | An archive proved after its writing, or an instance whose publications wait for a decision | The receipt of the operation |
-| Measure every operation | `tools/dev/checks/operations.py` | The table, then a receipt in `local/state/measures/` for the committed code | The output, line by line. Exit 1 names what exceeds |
+| Measure one operation group | `tools/dev/checks/operations.py` | The table, then a receipt in `local/state/measures/` for the committed code | The output, line by line. Exit 1 names what exceeds |
 
 R12 checks a package that the caller supplies, so it holds that package whole, and its memory follows the size of that package. `bin/console` refuses more than 64 MiB. `bin/v1_reader.py --verify` reads a local file of any size. The measure covers a selection, and the check of a whole edition is not made lighter yet.

@@ -16,6 +16,7 @@ time of the conversation file of the holder. `work` declares an activity, for 90
 works once for ten minutes. It prints the address of that page and never the link. Run it again for a new link while no key was made.
 """
 import argparse
+from contextlib import contextmanager
 import fcntl
 import json
 import os
@@ -32,6 +33,8 @@ PLACE = APP / "var/forge-os"
 HOME = PLACE / "instance"
 RESTS = PLACE / "stopped"
 sys.path.insert(0, str(APP / "bin"))
+sys.path.insert(0, str(ROOT / "scripts/dev/agents"))
+from capacity import locked
 
 
 def git(*args):
@@ -52,16 +55,8 @@ def prepared():
 
 
 def runs():
-    """The service holds its lock for as long as it lives."""
-    path = HOME / "knowledge-write.lock"
-    if not path.exists():
-        return False
-    with path.open("a") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            return False
-        except BlockingIOError:
-            return True
+    """A manual measurement holds the write lock and the stop marker, never the service PID."""
+    return locked(HOME / "knowledge-write.lock") and not locked(RESTS)
 
 
 def call(op, **data):
@@ -69,10 +64,27 @@ def call(op, **data):
     return run(dict(op=op, key=(HOME / "keys/founder.key").read_text().strip(), home=str(HOME), body=json.dumps(data), path={}, public=False, cli=True, token=secrets.token_hex(12)))
 
 
+@contextmanager
+def paused():
+    """Keep the operator's stop marker in place while checking or lifting the pause."""
+    if not RESTS.is_file() or RESTS.is_symlink():
+        raise SystemExit("A confirmed acquisition pause is required.")
+    with RESTS.open("rb") as marker:
+        try:
+            fcntl.flock(marker, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit("The acquisition pause is in use.") from None
+        if not os.path.samestat(RESTS.lstat(), os.fstat(marker.fileno())):
+            raise SystemExit("The acquisition pause changed.")
+        yield
+
+
 def start():
     prepared()
+    if RESTS.exists():
+        with paused():
+            RESTS.unlink()
     pace()
-    RESTS.unlink(missing_ok=True)
     if runs():
         return "OS already runs"
     with open(PLACE / "service.log", "a") as log:
@@ -112,7 +124,6 @@ def stop():
 
 def conversation():
     """The file that the client of the supervisor changes at each message and each action, or None."""
-    sys.path.insert(0, str(Path(__file__).parent / "agents"))
     import succession
     folder = succession.home()
     client = succession.holder(folder)

@@ -128,6 +128,16 @@ of individual fields.
 
 Browser checks require a Node runtime supported by the installed Playwright release, a resolvable playwright module and matching Chromium builds. The check prefers ordinary Node resolution. On the FORGE it can also resolve the global package through its CLI and use the shared browser cache. Codex assignments require tmux on the development host. Neither tmux nor Playwright is a web runtime dependency. Test lookup with `python3 -IB tools/dev/check-host.py --browser`. No system Chromium or application Node service is required.
 
+## Manual performance qualification
+
+Under the [performance decision](../../docs/decisions/README.md#manual-performance-qualification), use this only to answer a specific cost question with explicit manual authority. Exclude production, CI, hooks, scheduled execution and ordinary delivery. Run only on the primary FORGE terminal with no hosted environment settings. The supervisor first verifies an authorized stop and no work in progress. Never stop or restart acquisitions just to run a check.
+
+From the checkout use `python3 -B scripts/dev/agents/heavy.py --wait 0 -- python3 -IB tools/dev/checks/operations.py --manual --only GROUP`. Select one group, `reading`, `management` or `exchange`. The current edition is sufficient unless the question specifically needs growth. For growth, append `--knowledges N` with a larger total up to 2,000. Enter the one-time confirmation at the terminal. The source and scratch locations are fixed.
+
+Before copying, the command checks the stop marker, service receipt, active queue, capacity and exclusive locks. It works in a temporary directory in shared memory. The monitor polls once a second, applies the existing FORGE load, memory and disk-pressure limits, and reserves 512 MiB of scratch space. On overload or interruption it ends its process group, removes the temporary copy and releases its locks. Check remaining scratch space after an uncatchable host interruption. Never repeat a failed run automatically. Review the reason, the acquisition pause and the remaining capacity.
+
+Only a complete successful group on committed code records its size under `local/state/measures/`. A partial run proves nothing about unselected groups. For routine regression checks use `python3 -IB tools/dev/tests/acceptance.py` and `python3 -IB tools/dev/tests/manual-performance.py` with miniature fixtures and simulations.
+
 ## V1 application suites
 
 Run the verifier from the repository root using Python on a POSIX host.

@@ -37,7 +37,7 @@ The sender, receiver and disposable remote must share the same history immediate
 
 Measure the receipt of one knowledge from a shared baseline. When the fixture generates additional knowledges, prepare their Markdown in the private copy before cloning the second instance. Report this initial backlog separately and verify that the preparation changes only browsing pages. Keep the limits and measurement of subsequent sends and receipts unchanged, including all page changes caused by the measured operations.
 
-Follow the [manual performance decision](../../decisions/README.md#manual-performance-qualification). Ordinary checks must succeed without a performance receipt or a load test. This includes changes to application code, settings and the measurement tool. Verify this with no receipts present and a probe that fails on any automatic benchmark launch.
+The [manual workflow](../current/long-operations.md#manual-performance-measurements) implements the control path. Resource savings on full samples remain unmeasured. Follow the [manual performance decision](../../decisions/README.md#manual-performance-qualification). Ordinary checks must succeed without a performance receipt or a load test. This includes changes to application code, settings and the measurement tool. Verify this with no receipts present and a probe that fails on any automatic benchmark launch.
 
 A supervisor running an exceptional measurement must verify that acquisitions are paused before preparing any fixture. Prevent new workers from starting during the run. Refuse an unknown state, an active worker or a production target. Preserve pending work and the prior pause on every exit. A test failure or cancellation must never restart acquisitions.
 
