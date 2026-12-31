@@ -1,0 +1,34 @@
+{
+  "clinical": false,
+  "meaning": "En architecture, un arc-boutant est un arc extérieur qui transmet la poussée latérale d’une voûte à un contrefort.",
+  "navigation": {
+    "trails": {
+      "source-9fc6c9d03bde9897255d9f51": {
+        "passage": "paragraph 2"
+      },
+      "source-7c46e436dcbfd1b8dc0bd6fe": {
+        "passage": "paragraph 3"
+      },
+      "source-8f7cabf1fdc5f1a46d33b8b9": {
+        "passage": "paragraph 7"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/batiments-et-tours",
+  "alias": "arc-boutant",
+  "filename": "article-200873341bccc72f46e8c45a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "038a0c203de6b1ad29db985b811709b7e19bd6894d78bcf573c5fb0fc1c0ddc1",
+    "layout.json": "869f9fac572d259ed96876c9efa21688f805b785213b395aa3f4cb1294421eb2",
+    "record.json": "fbb381a5cb1b26d240bb5621433f301e487afe297c9ed672a4ddad87dd6b3da4"
+  }
+}
