@@ -1,0 +1,121 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-61d7b961981d3cc8436c520d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le climat méditerranéen est un type de climat tempéré caractérisé par un été sec et des précipitations concentrées pendant la saison fraîche, notamment en hiver. Il ne se limite pas au bassin méditerranéen : on le rencontre aussi en Californie, dans le centre du Chili, dans la région du Cap en Afrique du Sud et dans le sud-ouest de l’Australie. Ces régions, réparties dans les deux hémisphères, occupent surtout les marges occidentales des continents.",
+  "leadRefs": [
+    "source-62ef26e3d2b672784f9a8047",
+    "source-8f22adac328920274029b2e0",
+    "source-eaff3a45c93602e1fc52e360"
+  ],
+  "policy": {
+    "attribution": "Climat méditerranéen",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Critères de classification",
+      "refs": [
+        "source-62ef26e3d2b672784f9a8047"
+      ],
+      "text": "La classification élaborée par Wladimir Köppen, puis affinée par Rudolf Geiger, repose sur les températures et les précipitations mensuelles. Dans la version utilisée par Beck et ses collègues pour leur cartographie mondiale de 2023, le code Cs désigne les climats tempérés à été sec. La classe C exclut les climats classés arides : la température moyenne du mois le plus froid doit être strictement comprise entre 0 et 18 °C, et celle du mois le plus chaud doit dépasser 10 °C. L’été et l’hiver désignent respectivement le plus chaud et le plus froid des deux semestres avril–septembre et octobre–mars. Pour être classé sec, l’été doit avoir un mois qui reçoit moins de 40 mm de précipitations et moins du tiers du total du mois le plus arrosé de l’hiver. Si les critères mensuels d’été sec et d’hiver sec sont tous deux satisfaits, Beck et ses collègues retiennent l’été sec lorsque le cumul hivernal dépasse le cumul estival. Un été sec n’est donc pas nécessairement sans pluie. Le code est Csa si la température moyenne du mois le plus chaud atteint au moins 22 °C. En dessous de ce seuil, le code est Csb si au moins quatre mois ont une moyenne supérieure à 10 °C, et Csc si un à trois mois dépassent cette valeur."
+    },
+    {
+      "heading": "Contraste des saisons et végétation",
+      "refs": [
+        "source-8f22adac328920274029b2e0"
+      ],
+      "text": "Dans leur synthèse de 2018, Rundel et ses collègues décrivent les formations arbustives à feuillage persistant et à feuilles coriaces qui caractérisent ces régions sans en constituer l’unique type de végétation. L’humidité de l’hiver et du printemps favorise la croissance des plantes ; la sécheresse estivale dessèche une partie de la végétation, qui peut alors alimenter des incendies. Les auteurs situent l’installation de ce régime saisonnier au Miocène moyen, tout en envisageant qu’elle ait été plus précoce dans certaines régions. Selon eux, les incendies récurrents ont joué un rôle important dans la sélection des traits des plantes et la diversification de la flore dans quatre des cinq régions. Le centre du Chili fait exception à ce schéma, ce qui ne signifie pas qu’il ait été épargné par les incendies."
+    },
+    {
+      "heading": "Eau et agriculture",
+      "refs": [
+        "source-eaff3a45c93602e1fc52e360",
+        "source-57b34cca760829b645e3911a"
+      ],
+      "text": "La concentration des précipitations en saison fraîche n’assure pas une alimentation régulière en eau d’une année à l’autre. En agriculture, le moment où la pluie tombe par rapport au développement de la plante compte aussi. En 2019, Tomaz et ses collègues ont publié les résultats d’essais sur le blé tendre menés à Beja, dans le sud du Portugal, pendant deux campagnes aux conditions contrastées. Pendant la campagne très sèche, l’irrigation complète a donné un rendement en grain significativement supérieur à celui de l’irrigation d’appoint dans l’essai avec des engrais conventionnels. Cet avantage significatif n’a pas été retrouvé dans l’essai avec des engrais azotés conçus pour être mieux utilisés par les plantes. Pendant la seconde campagne, où les pluies étaient mieux réparties et où le protocole comprenait aussi un traitement sans irrigation, aucune différence significative de rendement en grain n’a été mise en évidence entre les régimes d’irrigation. Les protocoles ayant changé d’une campagne à l’autre, on ne peut pas attribuer ce contraste à la seule répartition des pluies ni en tirer une règle générale d’irrigation."
+    },
+    {
+      "heading": "Évolution des précipitations",
+      "refs": [
+        "source-eaff3a45c93602e1fc52e360",
+        "source-8f22adac328920274029b2e0"
+      ],
+      "text": "En 2020, Giuseppe Zappa, Paulo Ceppi et Theodore Shepherd ont comparé les projections de précipitations issues des simulations CMIP5 pour le scénario prolongé RCP4.5. Dans ces simulations, les précipitations diminuent dans le bassin méditerranéen et dans la région de climat méditerranéen du centre du Chili. En Californie, la hausse projetée devient plus nette après la stabilisation des concentrations de gaz à effet de serre dans ce scénario. Les auteurs relient ces différences à la manière dont le réchauffement de la surface des océans modifie la circulation atmosphérique et le transport de l’humidité vers les terres. Dans les régions étudiées, l’effet de cette évolution océanique sur les précipitations est le plus marqué en saison froide. Ces résultats sont des projections de modèles, non des tendances observées ni une prévision commune à l’ensemble des régions de climat méditerranéen."
+    }
+  ],
+  "slug": "article-61d7b961981d3cc8436c520d",
+  "sources": [
+    {
+      "edition": "PMC10593765 · 2026-12-31 · 722f23904e578ee405a5b406a97a7b67bc9f44dde8cab53debce34134395645d",
+      "id": "source-62ef26e3d2b672784f9a8047",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10593765.1/PMC10593765.1.xml",
+      "policy": {
+        "attribution": "High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections · PMC10593765 · 2026-12-31 · 722f23904e578ee405a5b406a97a7b67bc9f44dde8cab53debce34134395645d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections · PMC10593765 · 2026-12-31 · 722f23904e578ee405a5b406a97a7b67bc9f44dde8cab53debce34134395645d",
+      "url": ""
+    },
+    {
+      "edition": "PMC6038726 · 2026-12-31 · 6cd7e56fdcdc6801c3792b571ea7ba667ea34647a9f50a1bf779326829c4eaf2",
+      "id": "source-8f22adac328920274029b2e0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6038726.1/PMC6038726.1.xml",
+      "policy": {
+        "attribution": "Fire and Plant Diversification in Mediterranean-Climate Regions · PMC6038726 · 2026-12-31 · 6cd7e56fdcdc6801c3792b571ea7ba667ea34647a9f50a1bf779326829c4eaf2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fire and Plant Diversification in Mediterranean-Climate Regions · PMC6038726 · 2026-12-31 · 6cd7e56fdcdc6801c3792b571ea7ba667ea34647a9f50a1bf779326829c4eaf2",
+      "url": ""
+    },
+    {
+      "edition": "PMC7060690 · 2026-12-31 · b46b71d21542d39b50f00a7dca87147b2d2b535ff6807a8502c88438e4e4ce02",
+      "id": "source-eaff3a45c93602e1fc52e360",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7060690.1/PMC7060690.1.xml",
+      "policy": {
+        "attribution": "Time-evolving sea-surface warming patterns modulate the climate change response of subtropical precipitation over land · PMC7060690 · 2026-12-31 · b46b71d21542d39b50f00a7dca87147b2d2b535ff6807a8502c88438e4e4ce02",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Time-evolving sea-surface warming patterns modulate the climate change response of subtropical precipitation over land · PMC7060690 · 2026-12-31 · b46b71d21542d39b50f00a7dca87147b2d2b535ff6807a8502c88438e4e4ce02",
+      "url": ""
+    },
+    {
+      "edition": "PMC6843367 · 2026-12-31 · 60c1314690885af102aae86430522b0966b66537c6e9048da903ba74c65a7459",
+      "id": "source-57b34cca760829b645e3911a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6843367.1/PMC6843367.1.xml",
+      "policy": {
+        "attribution": "Water Regime and Nitrogen Management to Cope with Wheat Yield Variability under the Mediterranean Conditions of Southern Portugal · PMC6843367 · 2026-12-31 · 60c1314690885af102aae86430522b0966b66537c6e9048da903ba74c65a7459",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Water Regime and Nitrogen Management to Cope with Wheat Yield Variability under the Mediterranean Conditions of Southern Portugal · PMC6843367 · 2026-12-31 · 60c1314690885af102aae86430522b0966b66537c6e9048da903ba74c65a7459",
+      "url": ""
+    }
+  ],
+  "title": "Climat méditerranéen",
+  "type": "Article"
+}

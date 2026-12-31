@@ -1,0 +1,57 @@
+{
+  "clinical": false,
+  "meaning": "En climatologie, le climat méditerranéen est un type de climat tempéré aux étés secs et aux précipitations concentrées pendant la saison fraîche.",
+  "navigation": {
+    "trails": {
+      "source-62ef26e3d2b672784f9a8047": {
+        "passage": "PMC10593765 body 1",
+        "pmc": "PMC10593765",
+        "doi": "10.1038/s41597-023-02549-6",
+        "journal": "Scientific Data",
+        "year": "2023"
+      },
+      "source-8f22adac328920274029b2e0": {
+        "via": "europepmc",
+        "passage": "PMC6038726 abstract 1",
+        "pmc": "PMC6038726",
+        "doi": "10.3389/fpls.2018.00851",
+        "journal": "Frontiers in Plant Science",
+        "year": "2018"
+      },
+      "source-eaff3a45c93602e1fc52e360": {
+        "via": "europepmc",
+        "passage": "PMC7060690 abstract 1",
+        "pmc": "PMC7060690",
+        "doi": "10.1073/pnas.1911015117",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2020"
+      },
+      "source-57b34cca760829b645e3911a": {
+        "via": "europepmc",
+        "passage": "PMC6843367 abstract 1",
+        "pmc": "PMC6843367",
+        "doi": "10.3390/plants8100429",
+        "journal": "Plants",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "climat-mediterraneen",
+  "filename": "article-61d7b961981d3cc8436c520d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "77bcf387c8c67a419430b3d4e896592e627700d4adc6d51791c42a7226fbf529",
+    "layout.json": "7597d0f60fb5571bd4ab4031d381b828efff33d41861c9ea09f7d3a103f0f6b8",
+    "links.json": "716eb85b67cca9a7b018abb74e36ed79998548cd273a20dd6da1d45637d96a8a",
+    "record.json": "a0fe9a9136aff51961bd1c19cab4d976e007a9f01034b4efc32179ad7b875cc5"
+  }
+}

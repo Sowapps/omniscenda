@@ -1,0 +1,57 @@
+{
+  "texts": {
+    "7fd9f7362f64ee3e287851d47096118fb66573593b44be1dd75b856e119da9e4": [
+      [
+        96,
+        111,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ],
+    "b379e5564f3140e4753e4a8c202fb5ea165c5f45b23ba90009491087246e052c": [
+      [
+        316,
+        327,
+        "article-8488c4c0f3112967334d2757"
+      ]
+    ]
+  },
+  "refused": {
+    "7fd9f7362f64ee3e287851d47096118fb66573593b44be1dd75b856e119da9e4": [
+      [
+        182,
+        188,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "daef0adbe9d79b5b5cddc94a930e7fcfe99b1614b812ee1619a30ac6358246c1": [
+      [
+        306,
+        317,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "b379e5564f3140e4753e4a8c202fb5ea165c5f45b23ba90009491087246e052c": [
+      [
+        782,
+        789,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ],
+    "579a0d672db7d2d5c01d6c52309e77830dd9ae952bcb3b443a2de50d7b092536": [
+      [
+        426,
+        440,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Climat méditerranéen",
+    "proper": false,
+    "forms": [
+      "Climat méditerranéen",
+      "climats méditerranéens",
+      "climat de type méditerranéen"
+    ]
+  }
+}
