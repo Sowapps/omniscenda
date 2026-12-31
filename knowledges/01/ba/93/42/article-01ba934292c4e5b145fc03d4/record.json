@@ -1,0 +1,88 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-01ba934292c4e5b145fc03d4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La pierre de Rosette est un fragment de stèle de l’Égypte antique, c’est-à-dire de pierre dressée portant une inscription. Elle conserve un décret adopté à Memphis en 196 av. J.-C., sous le règne de Ptolémée V. Le texte est gravé en trois écritures mais en deux langues : l’égyptien ancien, noté en hiéroglyphes et en démotique, et le grec ancien. Leur rapprochement a joué un rôle décisif dans le déchiffrement des hiéroglyphes. Haute de 1 123 mm en son point le plus élevé, la pierre est conservée au British Museum, à Londres.",
+  "leadRefs": [
+    "source-4266aab3cadbbd2b10b0b8ca"
+  ],
+  "policy": {
+    "attribution": "Pierre de Rosette",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "La stèle et son inscription",
+      "refs": [
+        "source-4266aab3cadbbd2b10b0b8ca"
+      ],
+      "text": "Le fragment est taillé dans la granodiorite et pèse environ 760 kg. La face inscrite est polie, tandis que le dos est grossièrement travaillé. Un nettoyage en 1999 a éliminé la craie blanche qui soulignait les caractères et la cire qui protégeait la surface. Il a fait réapparaître le gris sombre de la roche et une veine rose dans l’angle supérieur gauche. L’aspect noirci de la surface avait conduit à prendre la pierre pour du basalte.\n\nLa cassure a surtout touché la partie supérieure, où seules subsistent les 14 dernières lignes de la version en hiéroglyphes, toutes incomplètes. Au milieu, le démotique, une écriture égyptienne employée notamment dans les documents courants, est le mieux conservé. En bas, une cassure en diagonale ampute une partie du texte grec. Les versions transmettent le même décret, mais ne se correspondent pas mot pour mot."
+    },
+    {
+      "heading": "Le décret de Memphis",
+      "refs": [
+        "source-4266aab3cadbbd2b10b0b8ca"
+      ],
+      "text": "Réunis à Memphis après le couronnement de Ptolémée V, des prêtres instituèrent un culte en l’honneur du roi. Le décret rappelle les dons d’argent et de grain faits par le souverain aux temples. En retour, les prêtres s’engagent notamment à célébrer chaque année son anniversaire et celui de son couronnement. Le texte prescrit de placer une copie du décret dans chaque temple et d’y employer les trois écritures. La pierre de Rosette n’était donc pas destinée à rester un exemplaire unique : d’autres copies fragmentaires du décret ont été retrouvées."
+    },
+    {
+      "heading": "Du fort de Rosette au British Museum",
+      "refs": [
+        "source-4266aab3cadbbd2b10b0b8ca"
+      ],
+      "text": "La stèle avait été remployée comme matériau de construction au fort Julien, près de Rachid, aussi appelée Rosette, dans le delta du Nil. En juillet 1799, lors de l’expédition française en Égypte, des soldats qui renforçaient les fortifications dégagèrent la dalle. Le lieutenant Pierre-François Bouchard remarqua l’inscription. Des copies imprimées et des moulages circulèrent ensuite parmi les savants européens, qui purent ainsi étudier le texte sans avoir accès à l’original.\n\nAprès la défaite française, la pierre passa aux mains des Britanniques aux termes de la capitulation d’Alexandrie en 1801. Transportée à Londres, elle est exposée au British Museum presque sans interruption depuis 1802. En 2003, Zahi Hawass, alors secrétaire général du Conseil suprême des antiquités d’Égypte, a demandé son retour en Égypte."
+    },
+    {
+      "heading": "Le rôle de la pierre dans le déchiffrement",
+      "refs": [
+        "source-4266aab3cadbbd2b10b0b8ca",
+        "source-502b8e21fd43a834de29e22d"
+      ],
+      "text": "Le grec ancien, que les savants savaient lire, leur donnait un point de départ pour examiner les versions égyptiennes. Les noms propres servaient de repères. Thomas Young montra que les hiéroglyphes pouvaient noter les sons d’un nom étranger et mit en évidence des ressemblances entre les deux écritures égyptiennes de la stèle.\n\nLa pierre ne suffisait pas à elle seule. Dans sa Lettre à M. Dacier de 1822, Jean-François Champollion explique comment il a comparé le cartouche de Ptolémée sur la pierre de Rosette avec un cartouche de l’obélisque de Philæ qu’il interprétait comme portant le nom d’une Cléopâtre. Les cartouches sont des encadrements qui distinguent les noms royaux du reste du texte. Pour proposer cette lecture, Champollion s’appuyait sur une inscription grecque qui, d’après les informations dont il disposait alors, figurait sur le socle de l’obélisque et mentionnait deux reines nommées Cléopâtre. En partant des lettres communes aux deux noms écrits en grec, il a comparé les signes des deux cartouches pour étayer la valeur phonétique qu’il attribuait à certains hiéroglyphes. Il a ensuite établi que des hiéroglyphes pouvaient aussi noter les sons de mots égyptiens, et pas seulement ceux de noms étrangers."
+    }
+  ],
+  "slug": "article-01ba934292c4e5b145fc03d4",
+  "sources": [
+    {
+      "edition": "web-65126b9a6039d28e · 2026-12-31 · 739520ef042872c20a184ba80137f2d371cc93bbfa8342bee9b5fe211978023d",
+      "id": "source-4266aab3cadbbd2b10b0b8ca",
+      "locator": "https://en.wikiversity.org/wiki/WikiJournal_of_Humanities/Rosetta_Stone",
+      "policy": {
+        "attribution": "WikiJournal of Humanities/Rosetta Stone - Wikiversity · web-65126b9a6039d28e · 2026-12-31 · 739520ef042872c20a184ba80137f2d371cc93bbfa8342bee9b5fe211978023d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WikiJournal of Humanities/Rosetta Stone - Wikiversity · web-65126b9a6039d28e · 2026-12-31 · 739520ef042872c20a184ba80137f2d371cc93bbfa8342bee9b5fe211978023d",
+      "url": ""
+    },
+    {
+      "edition": "web-7948aad20c826c8c · 2026-12-31 · 7d295462d869219386d452612df6bbbd30ddb4ed4dbd253bedd48129a6090e9f",
+      "id": "source-502b8e21fd43a834de29e22d",
+      "locator": "https://fr.wikisource.org/wiki/Lettre_%C3%A0_M._Dacier_relative_%C3%A0_l%E2%80%99alphabet_des_hi%C3%A9roglyphes_phon%C3%A9tiques",
+      "policy": {
+        "attribution": "Lettre à M. Dacier relative à l’alphabet des hiéroglyphes phonétiques - Wikisource · web-7948aad20c826c8c · 2026-12-31 · 7d295462d869219386d452612df6bbbd30ddb4ed4dbd253bedd48129a6090e9f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lettre à M. Dacier relative à l’alphabet des hiéroglyphes phonétiques - Wikisource · web-7948aad20c826c8c · 2026-12-31 · 7d295462d869219386d452612df6bbbd30ddb4ed4dbd253bedd48129a6090e9f",
+      "url": ""
+    }
+  ],
+  "title": "Pierre de Rosette",
+  "type": "Article"
+}

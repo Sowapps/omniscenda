@@ -1,0 +1,31 @@
+{
+  "clinical": false,
+  "meaning": "La pierre de Rosette est une stèle de l’Égypte antique dont l’inscription en trois écritures a permis de déchiffrer les hiéroglyphes égyptiens.",
+  "navigation": {
+    "trails": {
+      "source-4266aab3cadbbd2b10b0b8ca": {
+        "passage": "paragraph 19"
+      },
+      "source-502b8e21fd43a834de29e22d": {
+        "passage": "paragraph 19"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "langues/ecritures",
+  "alias": "pierre-de-rosette",
+  "filename": "article-01ba934292c4e5b145fc03d4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a5e92ddaf4bef9edf2370cef8e9008a6717e378b7481f6dc575e3011f9903760",
+    "layout.json": "c97ce8703282d31f80dc2102b93d6f173bfb8c9dbd149beeb48a484695db0a8e",
+    "record.json": "222abfb6bb36c1c318754b6a111cb5de2cc8d50d060d62b3fa601deff6ae63d2"
+  }
+}
