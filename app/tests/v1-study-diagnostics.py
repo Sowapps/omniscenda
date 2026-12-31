@@ -89,6 +89,12 @@ class Diagnostic(unittest.TestCase):
                           status="queued", reason="géothermie: " + row["reason"]))
         self.assertNotIn("move", moved)
         self.assertEqual(explain(moved, {}, 0)["existing"], "Géothermie")
+        tail = "a" * 140 + " /a/b"
+        clipped = view(dict(row, title="Chaleur", move=dict(title="Énergie : " + tail),
+                            status="queued", reason=readable(tail + ": " + already("b" * 170))))
+        result = explain(clipped, {}, 0)
+        self.assertEqual((result["cause"], result["existing"], result["next"]),
+                         ("possible-duplicate", None, "check-catalogue"))
         self.assertIsNone(explain(dict(row, reason=row["reason"] + " more"), {}, 0)["existing"])
         self.assertIsNone(explain(dict(row, status="delivered"), {}, 0)["existing"])
 

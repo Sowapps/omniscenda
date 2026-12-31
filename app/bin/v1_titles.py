@@ -92,6 +92,8 @@ def existing_title(reason, *, raw=False):
     return None
 
 
+REASON_LIMIT = 300
+VERIFY_CATALOGUE = "Possible duplicate. Check the catalogue before resuming."
 OTHER_EDITION = "This knowledge is already published. Only a French edition can be completed by this service."
 
 
@@ -100,18 +102,18 @@ def published_receipt(reason):
 
 
 def duplicate_reason(row):
-    """Recognize only a complete refusal, optionally after the known old title fragment."""
+    """Accept the exact legacy prefix only. Never infer a title at the truncation boundary."""
     reason = row.get("reason") or ""
-    if published_receipt(reason):
-        return reason
+    if not reason or reason == VERIFY_CATALOGUE:
+        return reason or None
     name = row["move"]["title"] if row.get("move") else row["title"]
+    message = reason
     if ": " in name:
-        legacy = readable(name.split(": ", 1)[1] + ": ")
-        if reason.startswith(legacy + " "):
-            message = reason[len(legacy) + 1:]
-            if published_receipt(message):
-                return message
-    return None
+        legacy = readable(name.split(": ", 1)[1] + ": ") + " "
+        message = reason.removeprefix(legacy)
+    if len(reason) == REASON_LIMIT and message.startswith("This knowledge is already published"):
+        return VERIFY_CATALOGUE
+    return message if published_receipt(message) else None
 
 
 def reject_published(rows, title, check):
@@ -245,4 +247,4 @@ def due(ctx, working=()):
 
 def readable(reason):
     """One short line for a page, without a path of the host."""
-    return re.sub(r"/(?:[\w.-]+/)+[\w.-]*", "…", " ".join(str(reason).split()))[:300]
+    return re.sub(r"/(?:[\w.-]+/)+[\w.-]*", "…", " ".join(str(reason).split()))[:REASON_LIMIT]

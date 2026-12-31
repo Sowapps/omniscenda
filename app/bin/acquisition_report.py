@@ -6,7 +6,7 @@ import time
 
 import host_room
 from study_run import REASONS, interrupted_check
-from v1_titles import existing_title, duplicate_reason
+from v1_titles import VERIFY_CATALOGUE, existing_title, duplicate_reason
 from title_acquisition import MINUTES, TOKENS, plain, sense_path, study_of, title_id
 from v1_core import Problem, identifier
 from v1_investigation import measurements, read_private, study_path
@@ -88,6 +88,8 @@ def explain(row, details, now):
     existing = existing_title(duplicate) if duplicate else None
     if existing:
         cause, action = "already-published", "read-existing-knowledge"
+    elif duplicate == VERIFY_CATALOGUE:
+        cause, action = "possible-duplicate", "check-catalogue"
     elif duplicate:
         cause, action = "already-published", "check-catalogue"
     elif status == "stopped":
