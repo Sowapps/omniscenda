@@ -1,0 +1,168 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-cf0cc6510739807d12ce10a4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La diffraction de la lumière est la modification de la propagation d’une onde lumineuse au voisinage des bords d’une ouverture ou d’un obstacle. La lumière peut alors s’étaler au-delà de la zone qu’atteindraient des rayons en ligne droite, et son intensité peut présenter une alternance de zones claires et sombres. Ce phénomène relève de l’optique ondulatoire et constitue le cas lumineux de la diffraction des ondes. L’un des repères pour juger de son importance est le rapport entre la taille de l’ouverture et la longueur d’onde, c’est-à-dire la distance entre deux crêtes successives de l’onde : l’étalement se remarque plus facilement quand ces dimensions sont du même ordre.",
+  "leadRefs": [
+    "source-870e4ccb75c27cc946bfb201",
+    "source-68a8d0c68cc316948c128c0c"
+  ],
+  "policy": {
+    "attribution": "Diffraction de la lumière",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Franges d’une ouverture",
+      "refs": [
+        "source-870e4ccb75c27cc946bfb201",
+        "source-68a8d0c68cc316948c128c0c"
+      ],
+      "text": "Lorsqu’une onde lumineuse éclaire uniformément une fente et que ses oscillations sont synchronisées sur toute la largeur, on peut décrire chaque portion de l’ouverture comme une source d’ondes qui se superposent. Sur un écran éloigné, droit devant la fente, ces contributions arrivent en phase, c’est-à-dire au même stade de leur oscillation : elles se renforcent et forment une bande centrale brillante. Dans les directions obliques, les distances parcourues diffèrent. Sous certains angles, les contributions s’annulent deux à deux : c’est l’interférence destructive, qui produit des bandes sombres. Des bandes lumineuses moins intenses bordent la bande centrale. La forme de l’ouverture change celle de la figure : une ouverture circulaire donne une tache centrale entourée d’anneaux lumineux."
+    },
+    {
+      "heading": "Lumière dans l’ombre",
+      "refs": [
+        "source-870e4ccb75c27cc946bfb201",
+        "source-31661d99ede050d714e7919c"
+      ],
+      "text": "La lumière qui passe près du bord d’un obstacle peut atteindre l’intérieur de l’ombre géométrique, la région que des rayons rectilignes n’atteindraient pas. Lorsqu’une source presque ponctuelle éclaire un disque opaque circulaire, un point brillant peut apparaître au centre de cette ombre : c’est la tache d’Arago. Par symétrie, les ondes qui passent près du pourtour du disque parcourent la même distance jusqu’au centre de l’ombre. Elles y arrivent en phase et se renforcent. La visibilité de la tache dépend du montage ; le degré de régularité du bord et le choix des dimensions et des distances en fonction de la longueur d’onde ne sont pas précisés ici."
+    },
+    {
+      "heading": "Spectres et résolution des images",
+      "refs": [
+        "source-02f743c460fd947895e9f8bc",
+        "source-68a8d0c68cc316948c128c0c"
+      ],
+      "text": "Un réseau de diffraction disperse les différentes longueurs d’onde dans des directions différentes. Un réseau par transmission peut, par exemple, comporter un grand nombre de fentes parallèles régulièrement espacées que la lumière traverse. La séparation des longueurs d’onde permet d’obtenir un spectre, qui révèle celles présentes dans la lumière analysée. En imagerie, la diffraction impose au contraire une limite à la finesse des détails : à cause de l’ouverture finie de l’instrument, un point lumineux donne une tache, et non un point dans l’image. Si deux sources ponctuelles sont trop rapprochées, leurs taches se superposent au point qu’on ne les distingue plus. Pour une ouverture circulaire grande devant la longueur d’onde, augmenter le diamètre réduit la largeur angulaire de la tache. Le diamètre du miroir d’un télescope intervient ainsi dans sa capacité à distinguer deux sources voisines."
+    },
+    {
+      "heading": "Microscopie à superrésolution",
+      "refs": [
+        "source-2c6fbc3ce6228fd7ee1d7dfd",
+        "source-824646bf54ef0e12951283f7",
+        "source-40710dfa58215e70e2673c0b"
+      ],
+      "text": "Certaines méthodes dépassent la limite de résolution d’un microscope classique sans faire disparaître la diffraction. Elles exploitent la fluorescence, c’est-à-dire la lumière que des molécules émettent après excitation. L’une de ces méthodes, mise au point par Stefan W. Hell et ses collaborateurs, utilise un faisceau pour exciter les molécules et un autre pour supprimer leur fluorescence sauf dans une très petite zone. En déplaçant cette zone sur l’échantillon, on reconstruit une image plus fine. Eric Betzig et William E. Moerner ont, séparément, jeté les bases d’une autre approche. À chaque prise de vue de la même région, seules quelques molécules suffisamment éloignées les unes des autres émettent. On peut ainsi déterminer précisément la position de chacune, puis réunir les positions obtenues au fil des prises de vue pour reconstruire l’image. Le prix Nobel de chimie 2014 a été décerné à Betzig, Hell et Moerner pour le développement de la microscopie à fluorescence à superrésolution."
+    }
+  ],
+  "slug": "article-cf0cc6510739807d12ce10a4",
+  "sources": [
+    {
+      "edition": "web-79259f0d0ad21211 · 2026-12-31 · 4caafb9ca3de7c3b2b50f4cbd5e2861d11964b52b606dc45821e49d7ead5d47e",
+      "id": "source-870e4ccb75c27cc946bfb201",
+      "locator": "https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction",
+      "policy": {
+        "attribution": "4.1 Single-Slit Diffraction - University Physics Volume 3 | OpenStax · web-79259f0d0ad21211 · 2026-12-31 · 4caafb9ca3de7c3b2b50f4cbd5e2861d11964b52b606dc45821e49d7ead5d47e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "4.1 Single-Slit Diffraction - University Physics Volume 3 | OpenStax · web-79259f0d0ad21211 · 2026-12-31 · 4caafb9ca3de7c3b2b50f4cbd5e2861d11964b52b606dc45821e49d7ead5d47e",
+      "url": ""
+    },
+    {
+      "edition": "web-a503512cd0e01cd4 · 2026-12-31 · 1f57b8d5141e5b644069505cff2afd72fccbe846178c7cab1c070232012a16ab",
+      "id": "source-68a8d0c68cc316948c128c0c",
+      "locator": "https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution",
+      "policy": {
+        "attribution": "4.5 Circular Apertures and Resolution - University Physics Volume 3 | OpenStax · web-a503512cd0e01cd4 · 2026-12-31 · 1f57b8d5141e5b644069505cff2afd72fccbe846178c7cab1c070232012a16ab",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "4.5 Circular Apertures and Resolution - University Physics Volume 3 | OpenStax · web-a503512cd0e01cd4 · 2026-12-31 · 1f57b8d5141e5b644069505cff2afd72fccbe846178c7cab1c070232012a16ab",
+      "url": ""
+    },
+    {
+      "edition": "web-3423c82a818c0324 · 2026-12-31 · e08bb2b13363b9e441f0780e7537628fc28f6560e7ef5f767e637614f7a1c986",
+      "id": "source-31661d99ede050d714e7919c",
+      "locator": "https://en.wikipedia.org/wiki/Arago_spot",
+      "policy": {
+        "attribution": "Arago spot - Wikipedia · web-3423c82a818c0324 · 2026-12-31 · e08bb2b13363b9e441f0780e7537628fc28f6560e7ef5f767e637614f7a1c986",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Arago spot - Wikipedia · web-3423c82a818c0324 · 2026-12-31 · e08bb2b13363b9e441f0780e7537628fc28f6560e7ef5f767e637614f7a1c986",
+      "url": ""
+    },
+    {
+      "edition": "web-f05ad69e6a3f8e98 · 2026-12-31 · cd7235389db65e903aa13bb8d4650e21284ecd3300831b5fffaee2dc4981e043",
+      "id": "source-02f743c460fd947895e9f8bc",
+      "locator": "https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings",
+      "policy": {
+        "attribution": "4.4 Diffraction Gratings - University Physics Volume 3 | OpenStax · web-f05ad69e6a3f8e98 · 2026-12-31 · cd7235389db65e903aa13bb8d4650e21284ecd3300831b5fffaee2dc4981e043",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "4.4 Diffraction Gratings - University Physics Volume 3 | OpenStax · web-f05ad69e6a3f8e98 · 2026-12-31 · cd7235389db65e903aa13bb8d4650e21284ecd3300831b5fffaee2dc4981e043",
+      "url": ""
+    },
+    {
+      "edition": "web-d70ee1a9f468cf46 · 2026-12-31 · 0be0d159cb7b495df5e07c52d9c6aa5d41db6e4f58baa70e0c2e676a6c061a91",
+      "id": "source-2c6fbc3ce6228fd7ee1d7dfd",
+      "locator": "https://www.nobelprize.org/prizes/chemistry/2014/hell/biographical/",
+      "policy": {
+        "attribution": "Stefan W. Hell – Biographical - NobelPrize.org · web-d70ee1a9f468cf46 · 2026-12-31 · 0be0d159cb7b495df5e07c52d9c6aa5d41db6e4f58baa70e0c2e676a6c061a91",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Stefan W. Hell – Biographical - NobelPrize.org · web-d70ee1a9f468cf46 · 2026-12-31 · 0be0d159cb7b495df5e07c52d9c6aa5d41db6e4f58baa70e0c2e676a6c061a91",
+      "url": ""
+    },
+    {
+      "edition": "web-521c16d9da38c5f4 · 2026-12-31 · 3e9c2017f1728ae79f9e1a3c140a0e19eb67dad9e3341978d72bc255ea374a92",
+      "id": "source-824646bf54ef0e12951283f7",
+      "locator": "https://www.nobelprize.org/prizes/chemistry/2014/press-release/",
+      "policy": {
+        "attribution": "Press release: The Nobel Prize in Chemistry 2014 - NobelPrize.org · web-521c16d9da38c5f4 · 2026-12-31 · 3e9c2017f1728ae79f9e1a3c140a0e19eb67dad9e3341978d72bc255ea374a92",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Press release: The Nobel Prize in Chemistry 2014 - NobelPrize.org · web-521c16d9da38c5f4 · 2026-12-31 · 3e9c2017f1728ae79f9e1a3c140a0e19eb67dad9e3341978d72bc255ea374a92",
+      "url": ""
+    },
+    {
+      "edition": "web-1200c3a64fd98d63 · 2026-12-31 · c7158cd2b55ee6170a7f0176102b78d19da27548e43f360f0cebaa40127f9078",
+      "id": "source-40710dfa58215e70e2673c0b",
+      "locator": "https://www.nobelprize.org/prizes/chemistry/2014/popular-information/",
+      "policy": {
+        "attribution": "The Nobel Prize in Chemistry 2014 - Popular information - NobelPrize.org · web-1200c3a64fd98d63 · 2026-12-31 · c7158cd2b55ee6170a7f0176102b78d19da27548e43f360f0cebaa40127f9078",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Nobel Prize in Chemistry 2014 - Popular information - NobelPrize.org · web-1200c3a64fd98d63 · 2026-12-31 · c7158cd2b55ee6170a7f0176102b78d19da27548e43f360f0cebaa40127f9078",
+      "url": ""
+    }
+  ],
+  "title": "Diffraction de la lumière",
+  "type": "Article"
+}
