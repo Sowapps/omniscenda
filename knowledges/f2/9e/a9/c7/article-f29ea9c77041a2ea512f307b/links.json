@@ -1,9 +1,28 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "441d144a3179797bb436f9ea89b574df22c168a27d94f47cc3596fe76c9f9679": [
+      [
+        43,
+        57,
+        "article-8a9e098fd885fb4e2234c875"
+      ]
+    ]
+  },
+  "refused": {
+    "f2c37aee4012802f0bdc4f1c0fee07b243a39db81fe004717aab7e01b3381a47": [
+      [
+        360,
+        370,
+        "article-fd7f4f6bb6a31faef00ccc0e"
+      ]
+    ]
+  },
   "names": {
     "title": "Nombre premier",
+    "proper": false,
     "forms": [
+      "Nombre premier",
+      "nombres premiers",
       "entier premier"
     ]
   }
