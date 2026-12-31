@@ -86,6 +86,7 @@ def paused():
 @contextmanager
 def transition():
     """Serialize start and stop even while the stop marker is created or removed."""
+    PLACE.mkdir(mode=0o700, parents=True, exist_ok=True)
     with (PLACE / "service-control.lock").open("a") as control:
         fcntl.flock(control, fcntl.LOCK_EX)
         yield
@@ -94,10 +95,10 @@ def transition():
 def start(*, automatic=False):
     if automatic and not HOME.exists():
         return None
-    prepared()
     with transition():
         if automatic and (RESTS.exists() or runs()):
             return None
+        prepared()
         if RESTS.exists():
             with paused():
                 outcome = launch_service(resuming=True)

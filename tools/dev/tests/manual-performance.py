@@ -132,16 +132,16 @@ class Pause(unittest.TestCase):
     def test_stop_during_start_is_not_lost_and_recovery_cannot_override_it(self):
         entered, release, stopping = Event(), Event(), Event()
 
-        def launching(**kwargs):
+        def preparing():
             entered.set()
             self.assertTrue(release.wait(3))
-            return "OS started"
 
         def stopping_now():
             stopping.set()
             return guard.forge.stop()
 
-        with patch.object(guard.forge, "launch_service", side_effect=launching) as launch, ThreadPoolExecutor(2) as pool:
+        with patch.object(guard.forge, "prepared", side_effect=preparing), ThreadPoolExecutor(2) as pool, \
+                patch.object(guard.forge, "launch_service", return_value="OS started") as launch:
             startup = pool.submit(guard.forge.start)
             self.assertTrue(entered.wait(2))
             stop = pool.submit(stopping_now)
