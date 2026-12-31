@@ -1,0 +1,50 @@
+{
+  "clinical": false,
+  "meaning": "L’acoustique architecturale est une branche de l’acoustique appliquée qui étudie la propagation des sons dans les bâtiments et guide leur conception sonore.",
+  "navigation": {
+    "trails": {
+      "source-55cd2f6f6dd1a8eb14eaaeb7": {
+        "via": "europepmc",
+        "passage": "PMC10217896 abstract 1",
+        "pmc": "PMC10217896",
+        "doi": "10.3390/ijerph20105848",
+        "journal": "International Journal of Environmental Research and Public Health",
+        "year": "2023"
+      },
+      "source-e75dd7e30903beea0d8a46e6": {
+        "via": "europepmc",
+        "passage": "PMC7142460 body 4",
+        "pmc": "PMC7142460",
+        "doi": "10.3390/ijerph17062083",
+        "journal": "International Journal of Environmental Research and Public Health",
+        "year": "2020"
+      },
+      "source-bfccbd28c49b3f852b81e664": {
+        "via": "europepmc",
+        "passage": "PMC9859406 body 5",
+        "pmc": "PMC9859406",
+        "doi": "10.3390/ijerph20021445",
+        "journal": "International Journal of Environmental Research and Public Health",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "acoustique-architecturale",
+  "filename": "article-ae023d9f17edc465765ef756.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "630e2f12d282a368aaaee3bfd31e841b2dd4a72ce33b8edfed1a1c50aa7379ad",
+    "layout.json": "a4eab868472a1db8f3e38f3bd2900bb0a9ee3d669508bdccfb4a7f10b6e5878c",
+    "links.json": "f1719cb25e05d18eeb56632b9ccf4e6ec7cd71c8eef56264e646b4346e5d1837",
+    "record.json": "dbcf995255f43e5d9c5df49a3445f0d846893f4111ed640f615c7bd85a137e03"
+  }
+}

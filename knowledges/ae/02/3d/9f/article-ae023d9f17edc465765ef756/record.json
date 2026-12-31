@@ -1,0 +1,155 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ae023d9f17edc465765ef756",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’acoustique architecturale est la branche de l’acoustique appliquée qui étudie la propagation du son dans les bâtiments et s’appuie sur cette étude pour adapter les espaces à leurs usages. Elle s’intéresse aussi bien à ce qui se passe dans une pièce qu’au passage du bruit entre locaux ou à travers l’enveloppe du bâtiment. Les objectifs varient selon le lieu : rendre la parole intelligible dans une salle de classe, répartir le son dans une salle de concert ou limiter les bruits provenant de l’extérieur et des logements voisins.",
+  "leadRefs": [
+    "source-98797c4a0efa4312b751cf39",
+    "source-55cd2f6f6dd1a8eb14eaaeb7"
+  ],
+  "policy": {
+    "attribution": "Acoustique architecturale",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Son direct et réverbération",
+      "refs": [
+        "source-98797c4a0efa4312b751cf39",
+        "source-55cd2f6f6dd1a8eb14eaaeb7",
+        "source-e75dd7e30903beea0d8a46e6"
+      ],
+      "text": "Dans une pièce, le son qui parvient directement de la source à l’auditeur se mêle à celui que renvoient les surfaces. Les réflexions successives prolongent le son après l’arrêt de la source : c’est la réverbération. Le temps de réverbération caractérise la vitesse à laquelle le niveau sonore décroît. Il ne suffit toutefois pas à décrire la clarté d’une voix : les premières réflexions peuvent la renforcer, tandis que les réflexions tardives peuvent brouiller la parole. Les mesures de clarté rendent compte de cet équilibre en comparant l’énergie reçue tôt à celle qui arrive plus tard."
+    },
+    {
+      "heading": "Correction des salles",
+      "refs": [
+        "source-98797c4a0efa4312b751cf39",
+        "source-bfccbd28c49b3f852b81e664",
+        "source-55cd2f6f6dd1a8eb14eaaeb7"
+      ],
+      "text": "Les surfaces ne servent pas toutes à atténuer le son. Dans une salle de concert, des surfaces réfléchissantes peuvent être orientées pour mieux répartir le son vers le public. Lorsqu’il faut au contraire écourter la réverbération, on peut poser des matériaux absorbants sur les murs ou au plafond. Leur efficacité dépend de la fréquence du son : les matériaux poreux absorbent efficacement les aigus, alors que des dispositifs conçus pour résonner, comme certains panneaux perforés, peuvent cibler des fréquences plus basses. La mesure sur place et la simulation se complètent pour évaluer un aménagement.\n\nUne étude publiée en 2023 a comparé, dans une école primaire italienne, une condition sans traitement acoustique à une condition avec traitement. Le temps de réverbération mesuré était plus court dans la condition traitée. Pour des personnes à l’audition normale et dans les configurations de bruit étudiées, les auteurs ont prédit par modélisation une meilleure intelligibilité de la parole dans la condition traitée. Aucun auditeur n’a participé aux essais."
+    },
+    {
+      "heading": "Isolation et bruit des équipements",
+      "refs": [
+        "source-98797c4a0efa4312b751cf39",
+        "source-e75dd7e30903beea0d8a46e6"
+      ],
+      "text": "La correction acoustique agit sur le son à l’intérieur d’une pièce ; l’isolation vise à réduire le bruit qui y pénètre ou qui en sort. Le choix de la solution dépend du trajet suivi par le bruit. Une façade exposée au trafic et une cloison mitoyenne ne répondent pas au même problème. Entre deux locaux, le son peut aussi passer par une porte ou un conduit, ou contourner la cloison en se transmettant par d’autres éléments du bâtiment, comme le plafond. Aux bruits transmis s’ajoutent ceux des équipements du bâtiment. Pour la ventilation, par exemple, on peut atténuer le bruit dans les conduits et limiter la transmission des vibrations des machines à la structure."
+    },
+    {
+      "heading": "Des mesures à la conception",
+      "refs": [
+        "source-98797c4a0efa4312b751cf39",
+        "source-6515cdbcae12686d393b2ac0",
+        "source-e5c22b0e51951bd56356e757"
+      ],
+      "text": "Les travaux du physicien américain Wallace Sabine illustrent le passage de l’observation d’une salle à la conception d’une autre. Après avoir étudié l’acoustique d’une salle de conférences du musée Fogg, Sabine a mis ses travaux à profit comme conseiller lors de la conception du Symphony Hall de Boston. La salle a été inaugurée en 1900."
+    }
+  ],
+  "slug": "article-ae023d9f17edc465765ef756",
+  "sources": [
+    {
+      "edition": "web-c184117286f9308b · 2026-12-31 · 955bc58fdfefb8321d3c3d8e6c69e0bb7e0d8f4150d6f8eac27e95fba364495a",
+      "id": "source-98797c4a0efa4312b751cf39",
+      "locator": "https://en.wikipedia.org/wiki/Architectural_acoustics",
+      "policy": {
+        "attribution": "Architectural acoustics - Wikipedia · web-c184117286f9308b · 2026-12-31 · 955bc58fdfefb8321d3c3d8e6c69e0bb7e0d8f4150d6f8eac27e95fba364495a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Architectural acoustics - Wikipedia · web-c184117286f9308b · 2026-12-31 · 955bc58fdfefb8321d3c3d8e6c69e0bb7e0d8f4150d6f8eac27e95fba364495a",
+      "url": ""
+    },
+    {
+      "edition": "PMC10217896 · 2026-12-31 · 12cac2fb388d44bbe6ef8fce13446fc73021da722d498321e29751f0e504eaff",
+      "id": "source-55cd2f6f6dd1a8eb14eaaeb7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10217896.1/PMC10217896.1.xml",
+      "policy": {
+        "attribution": "Objective Assessment of Binaural Benefit from Acoustical Treatment in Real Primary School Classrooms · PMC10217896 · 2026-12-31 · 12cac2fb388d44bbe6ef8fce13446fc73021da722d498321e29751f0e504eaff",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Objective Assessment of Binaural Benefit from Acoustical Treatment in Real Primary School Classrooms · PMC10217896 · 2026-12-31 · 12cac2fb388d44bbe6ef8fce13446fc73021da722d498321e29751f0e504eaff",
+      "url": ""
+    },
+    {
+      "edition": "PMC7142460 · 2026-12-31 · c3e512e56e305f8734547cb49ba43c8d5e055a90f6937bf8318e4dbc98af3b31",
+      "id": "source-e75dd7e30903beea0d8a46e6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7142460.1/PMC7142460.1.xml",
+      "policy": {
+        "attribution": "A Pilot Study on the Relationship between Primary-School Teachers’ Well-Being and the Acoustics of their Classrooms · PMC7142460 · 2026-12-31 · c3e512e56e305f8734547cb49ba43c8d5e055a90f6937bf8318e4dbc98af3b31",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Pilot Study on the Relationship between Primary-School Teachers’ Well-Being and the Acoustics of their Classrooms · PMC7142460 · 2026-12-31 · c3e512e56e305f8734547cb49ba43c8d5e055a90f6937bf8318e4dbc98af3b31",
+      "url": ""
+    },
+    {
+      "edition": "PMC9859406 · 2026-12-31 · aad6915a8671f4281dbba43589b6fca79c9af610ec2215a920bfc0d1ddac571e",
+      "id": "source-bfccbd28c49b3f852b81e664",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9859406.1/PMC9859406.1.xml",
+      "policy": {
+        "attribution": "Investigating the Potential of Transparent Parallel-Arranged Micro-Perforated Panels (MPPs) as Sound Absorbers in Classrooms · PMC9859406 · 2026-12-31 · aad6915a8671f4281dbba43589b6fca79c9af610ec2215a920bfc0d1ddac571e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Investigating the Potential of Transparent Parallel-Arranged Micro-Perforated Panels (MPPs) as Sound Absorbers in Classrooms · PMC9859406 · 2026-12-31 · aad6915a8671f4281dbba43589b6fca79c9af610ec2215a920bfc0d1ddac571e",
+      "url": ""
+    },
+    {
+      "edition": "web-cc1fdbde1b8cad16 · 2026-12-31 · a382262167fae4d88af089b88dd068ad840fdb7002159eb1f55c0853db4944be",
+      "id": "source-6515cdbcae12686d393b2ac0",
+      "locator": "https://en.wikipedia.org/wiki/Symphony_Hall,_Boston",
+      "policy": {
+        "attribution": "Symphony Hall (Boston) - Wikipedia · web-cc1fdbde1b8cad16 · 2026-12-31 · a382262167fae4d88af089b88dd068ad840fdb7002159eb1f55c0853db4944be",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Symphony Hall (Boston) - Wikipedia · web-cc1fdbde1b8cad16 · 2026-12-31 · a382262167fae4d88af089b88dd068ad840fdb7002159eb1f55c0853db4944be",
+      "url": ""
+    },
+    {
+      "edition": "web-e97b3d1aa3bd2830 · 2026-12-31 · bc54c759d4b2dbd6ab9e3c4af32642a348a48b90f2e1daf690a55edeacb50de2",
+      "id": "source-e5c22b0e51951bd56356e757",
+      "locator": "https://www.bso.org/symphony-hall/about",
+      "policy": {
+        "attribution": "BSO | About Symphony Hall · web-e97b3d1aa3bd2830 · 2026-12-31 · bc54c759d4b2dbd6ab9e3c4af32642a348a48b90f2e1daf690a55edeacb50de2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BSO | About Symphony Hall · web-e97b3d1aa3bd2830 · 2026-12-31 · bc54c759d4b2dbd6ab9e3c4af32642a348a48b90f2e1daf690a55edeacb50de2",
+      "url": ""
+    }
+  ],
+  "title": "Acoustique architecturale",
+  "type": "Article"
+}
