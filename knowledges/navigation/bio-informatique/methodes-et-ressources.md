@@ -16,6 +16,7 @@
 - [Identification des types cellulaires](../../02/38/a5/8e/article-0238a58ed44be64052739b8c/README.md)
 - [Mesures biologiques à haut débit](../../f4/32/16/7a/article-f432167a68fdc57b6df040e4/README.md)
 - [Mesures biologiques à l’échelle unicellulaire](../../48/cb/5c/a8/article-48cb5ca818e5a9c1df062c66/README.md)
+- [Méthodes de transcriptomique](../../59/f7/5d/26/article-59f75d268a545c2931e9f367/README.md)
 - [Ontologies cellulaires](../../7b/94/35/d6/article-7b9435d6fd712fda68344430/README.md)
 - [Profils moléculaires cellulaires](../../ef/e4/1f/18/article-efe41f1850183b08cfeb3c03/README.md)
 - [Protéomique en cellule unique](../../96/99/23/29/article-9699232956b944b7a430b9a0/README.md)

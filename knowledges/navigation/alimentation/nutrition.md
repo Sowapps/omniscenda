@@ -26,6 +26,7 @@
 - [Régime sans gluten](../../34/d8/f4/be/article-34d8f4bef247ec22faa6f5de/README.md)
 - [Vitamine A](../../6e/72/55/70/article-6e7255703317c4a8b2d84a73/README.md)
 - [Vitamine C](../../74/a4/a6/dc/article-74a4a6dc8f0d08004e5986b3/README.md)
+- [Vitamine D](../../71/66/8a/e7/article-71668ae7fd3a200deea5076a/README.md)
 - [Véganisme](../../10/ed/43/bf/article-10ed43bfb99979905b5b3ec4/README.md)
 - [Végétarisme](../../30/6d/55/7e/article-306d557e19ad71acbe11cba7/README.md)
 - [Équilibre alimentaire](../../14/d5/2c/3a/article-14d52c3ad62f5755e6b3d07d/README.md)
