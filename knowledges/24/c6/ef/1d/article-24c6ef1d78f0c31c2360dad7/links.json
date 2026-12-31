@@ -1,0 +1,57 @@
+{
+  "texts": {
+    "bae4d049b6635305d998d34e6a861fe8c31b5394c3295810e3b3309ddd5bcdf5": [
+      [
+        139,
+        145,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        317,
+        324,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        383,
+        390,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ],
+    "cb598af1fff6a3b1b6b6d87f08e75f62a3cd0e74864fe6ad8ff571e99787f7a0": [
+      [
+        342,
+        348,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "50607f5c9b9557272323370970a67beda9c1ec34f3c94dd8826ca263a02c8fc7": [
+      [
+        485,
+        490,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {
+    "50607f5c9b9557272323370970a67beda9c1ec34f3c94dd8826ca263a02c8fc7": [
+      [
+        642,
+        647,
+        "article-3deef16f545685c6e2f21a90"
+      ],
+      [
+        911,
+        916,
+        "article-3deef16f545685c6e2f21a90"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Vent solaire",
+    "proper": false,
+    "forms": [
+      "Vent solaire",
+      "vents solaires"
+    ]
+  }
+}
