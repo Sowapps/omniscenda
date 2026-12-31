@@ -1,0 +1,61 @@
+{
+  "clinical": true,
+  "meaning": "Une éclipse de Soleil est un phénomène astronomique au cours duquel la Lune masque tout ou partie du disque solaire vu depuis la Terre.",
+  "navigation": {
+    "trails": {
+      "source-ce00fa72ca046ae4edab6d8e": {
+        "passage": "paragraph 2"
+      },
+      "source-776a5674c3974442ff91d84e": {
+        "via": "europepmc",
+        "passage": "PMC4116162 abstract 1",
+        "pmc": "PMC4116162",
+        "doi": "10.1371/journal.pone.0103275",
+        "journal": "PLoS ONE",
+        "year": "2014"
+      },
+      "source-6e83498bdab7f0d838ad9fd4": {
+        "via": "europepmc",
+        "passage": "PMC11578864 abstract 1",
+        "pmc": "PMC11578864",
+        "doi": "10.1029/2024GL112684",
+        "journal": "Geophysical Research Letters",
+        "year": "2024"
+      },
+      "source-c2e5a6f238c27e7daea003ac": {
+        "via": "europepmc",
+        "passage": "PMC5004055 body 1",
+        "pmc": "PMC5004055",
+        "doi": "10.1098/rsta.2015.0225",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2016"
+      },
+      "source-5002634348c62b218ebf8426": {
+        "via": "europepmc",
+        "passage": "PMC7222787 abstract 2",
+        "pmc": "PMC7222787",
+        "doi": "10.3390/ani10040587",
+        "journal": "Animals : an Open Access Journal from MDPI",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/systeme-solaire",
+  "alias": "eclipse-de-soleil",
+  "filename": "article-a2408804ee3d03fa48dca136.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "fb55c372263a7e45ba835455e20a95d9cf4f84ecc1169b4be605146aa47b11cf",
+    "layout.json": "dd9a6d393744db264132082453ff4f61ba37f5d9ff28e5b48b3616eb173f75f1",
+    "links.json": "709dc96b30cb8ad693837dba15685bcc6b1d511d9f16f19d80d8247735439f7b",
+    "record.json": "e4722851651c29c279a5835b2a5bd71bd5a6bd5d7dc9300af41b729104188c03"
+  }
+}
