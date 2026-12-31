@@ -1,9 +1,30 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "b890c83ddbf543517252cb81f965755a56c9447870e2fb969cae3e2f654157c2": [
+      [
+        123,
+        128,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ]
+  },
+  "refused": {
+    "13af8fc3b06179697894562c12044a59d8b0a95e25f55ce8498d9275f8c6ad41": [
+      [
+        455,
+        462,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Verre sodocalcique",
+    "proper": false,
     "forms": [
+      "Verre sodocalcique",
+      "verre silico-sodocalcique",
+      "verres sodocalciques",
+      "verres silico-sodocalciques",
       "verre sodo-calcique",
       "verre silico-sodo-calcique"
     ]
