@@ -75,7 +75,7 @@ Offline checks use synthetic data and a disposable bare remote. Run `python3 -IB
 | `python3 -B tools/verify-v1.py --list` | [Offline application suites](#v1-application-suites). |
 | `python3 -IB tools/dev/tests/verify-v1.py` | Synthetic verifier checks with a local archive. No Git checkout or Composer dependencies required. |
 | `python3 -IB tools/dev/checks/release-check.py` | Synthetic restore and fallback with installed app/vendor. Optional --previous selects a separate prepared app/ build. |
-| `python3 -IB tools/dev/checks/operations.py` | Memory, time and disk of every operation, each one alone on a private copy in memory, under the memory of the production. Add `--knowledges 2000`, or `--only reading`, `exchange` or `management` for one part. Needs a knowledge folder, by default `app/var/knowledge`. |
+| `python3 -IB tools/dev/checks/operations.py` | [Exceptional manual measurement only](../../docs/decisions/README.md#manual-performance-qualification). See the [qualification criteria](../../docs/specifications/target/performance.md#qualification) before use. |
 | `python3 -IB tools/dev/checks/schedule-rehearse.py` | Offline scheduling, interruption and queue recovery with temporary keys. |
 
 Use `python3 -IB tools/dev/checks/rehearse.py` for the store-only subset. The page comparison takes --before-port and --port for disposable local instances. The measure script takes --base-url for a disposable loopback service. Invoke each with python3 -IB. Never benchmark the shared site. Only run checks relevant to the change.
