@@ -1,0 +1,44 @@
+{
+  "clinical": false,
+  "meaning": "Le solfège est une discipline de l’enseignement musical qui apprend à lire, à écrire et à chanter les notes et les rythmes.",
+  "navigation": {
+    "trails": {
+      "source-7e9f1ba4c63a7e2dba048609": {
+        "passage": "paragraph 2"
+      },
+      "source-c8a8e846aa57af87a630cb9d": {
+        "via": "europepmc",
+        "passage": "PMC12950661 body 3",
+        "pmc": "PMC12950661",
+        "doi": "10.3389/fpsyg.2026.1740840",
+        "journal": "Frontiers in Psychology",
+        "year": "2026"
+      },
+      "source-9a99ded349aa6fbfa75fa634": {
+        "via": "europepmc",
+        "passage": "PMC11170109 body 3",
+        "pmc": "PMC11170109",
+        "doi": "10.3389/fpsyg.2024.1385840",
+        "journal": "Frontiers in Psychology",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "solfege",
+  "filename": "article-8a9dd34b0c5ee7b853a22716.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "44a36545633ccc43857fedefb66233f4ebbc5c0e76a0f40878fd329d7955d37d",
+    "layout.json": "c3d67068b921e87011538827da1349537320eb8b16166431be8ea1f96ca81460",
+    "record.json": "644cfc91687ad807c65ea1c9864c33d52433fe107a4d4851b3e25ce84c5b48d7"
+  }
+}
