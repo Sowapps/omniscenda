@@ -30,29 +30,22 @@ class Review(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify(folder,1,"head","contract")
 
-    def test_the_same_code_must_be_measured_with_both_sizes(self):
-        with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            (root / "tools/dev/checks").mkdir(parents=True)
-            (root / "local/state/measures").mkdir(parents=True)
-            (root / "tools/dev/checks/operations.py").write_text('SIZE = 2000\nLIMITS = {"reading": {}, "exchange": {}}\ndef measured_code():\n    return "abc"\n')
-            measured = api["measured"]
-            receipt = root / "local/state/measures/abc.json"
-            with patch.dict(measured.__globals__, ROOT=root):
-                with self.assertRaisesRegex(ValueError, "not measured with this code"):
-                    measured()
-                receipt.write_text(json.dumps(dict(reading={"present": 583, "more": 2000}, exchange={"present": 583})))
-                with self.assertRaisesRegex(ValueError, "exchange with 2,000 knowledges"):
-                    measured()
-                # Twice the same size proves nothing of the growth.
-                receipt.write_text(json.dumps(dict(reading={"present": 2000, "more": 2000}, exchange={"present": 2000, "more": 2000})))
-                with self.assertRaisesRegex(ValueError, "more knowledges than the first"):
-                    measured()
-                receipt.write_text(json.dumps(dict(reading={"present": 583, "more": 2000}, exchange={"present": 721, "more": 2001})))
-                with self.assertRaisesRegex(ValueError, "same two numbers"):
-                    measured()
-                receipt.write_text(json.dumps(dict(reading={"present": 583, "more": 2000}, exchange={"present": 583, "more": 2000})))
-                measured()
+    def test_acceptance_never_loads_the_benchmark_and_keeps_other_checks(self):
+        gate = api["gate"]
+        paths = b"app/bin/model_adapter.py\napp/src/One.php\napp/config/settings.json\ntools/dev/checks/operations.py"
+        def git(command, *_):
+            return {"status": b"", "rev-parse": b"head", "diff": paths}[command]
+        with tempfile.TemporaryDirectory() as d, patch.dict(gate.__globals__, ROOT=Path(d)), \
+                patch("runpy.run_path", side_effect=AssertionError("Benchmark loaded")), \
+                patch("subprocess.run") as run:
+            with self.assertRaises((ValueError, FileNotFoundError)):
+                gate("base", None, 0, git)
+            with patch.dict(gate.__globals__, contract=lambda _: "contract", verify=lambda *_: "checked"):
+                gate("base", "contract", 1, git)
+            run.assert_called_once()
+            self.assertEqual(run.call_args.args[0][-2:], ["tools/verify-v1.py", "agent-research"])
+            self.assertTrue(run.call_args.kwargs["check"])
+            self.assertFalse((Path(d) / "local").exists())
 
 
 if __name__ == "__main__":

@@ -2,6 +2,10 @@
 
 Use this index for applicable decisions and the linked chapters for their scope. No entry grants permission to start work. For investigations see the [dated record](../../notes/history/decisions.md). Keep direct evidence separately under the [records procedure](../governance/supervision.md#records).
 
+## Manual performance qualification
+
+The operator reserves load tests for rare, justified manual runs on an isolated FORGE copy with acquisitions paused. Production is excluded. Routine acceptance, automation and deployment must neither invoke a load test nor require its results. Apply the [qualification criteria](../specifications/target/performance.md#qualification) to both the current catalogue and synthetic datasets. Keep normal functional checks and independent review.
+
 ## Experimentation in acquisition
 
 Study how agents work best. Use measured trials to improve their instructions, tools and use of resources. A productive agent reaching a planning estimate should receive guidance and retain its work. Keep authorization limits and independent editorial checks in force.

@@ -44,7 +44,7 @@ A layout says where a published text is cut into paragraphs and lists. It is sto
 
 A visit costs the same whatever the number of knowledges, apart from the list of addresses and, for a search, the different words of each page. A search opens only the pages that can answer, in the order of the results, and stops once the asked part is complete. [A test](../../../app/tests/search-words.php) gives the same hits, words and order without these words. A release is proved whole at each visit, against its inventory. A received edition is named by its content and was proved before it was shown, so a visit proves its inventories.
 
-[One command](../../../tools/dev/checks/operations.py) measures every operation alone under the memory of the production, and refuses the one that exceeds its limit or has no measure.
+The [manual reading measurement](long-operations.md#manual-performance-measurements) checks reading operations under the production memory limit on a private copy.
 
 The history of a subject reads its own record and its direct neighbours, and a list of dates or of links never opens a text. An export of the whole edition leaves page by page. It is written whole on the disk before the first byte leaves, so a fault gives an error and never a cut file. Its bytes and its seal are the same. The older routes `/api/reader`, `/api/reader/package` and `/api/reader/export` read the same prepared pages. [Each long operation](long-operations.md) tells where it starts and ends.
 

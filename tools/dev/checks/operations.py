@@ -1,13 +1,12 @@
-"""Measure the memory, the time and the disk of every operation, and refuse a delivery when one exceeds its limit or has no measure.
+"""Measure one group manually on a disposable FORGE copy with acquisitions paused.
 
-python3 -IB tools/dev/checks/operations.py [--knowledges N] [--only reading|exchange|management] [--folder KNOWLEDGE-FOLDER]
-
+See tools/dev/README.md for the protected entry point. The current edition is the default.
 It works on a private copy in memory and sends nothing. Without --knowledges it takes the present knowledges, else it adds some until N: their words, their
 links and their lengths vary, so that no index gains from a repetition. Each operation runs alone, under the memory limit of the production.
 The memory of a page is what PHP asked for. The memory of a program is the resident size of the largest of its processes, those that it starts included.
 The time of a page is the middle one of three visits, because another program of the computer can delay one. None may take twice the limit.
 What is being written is looked at every 20 milliseconds: a shorter peak is not seen.
-A run without any excess leaves a private receipt for the committed code. The acceptance before an integration asks for the two sizes of each part.
+A run without any excess leaves a private receipt for the committed code.
 """
 import argparse
 import hashlib
@@ -22,7 +21,6 @@ import socket
 import stat
 import subprocess as sp
 import sys
-import tempfile
 import threading
 import time
 import urllib.error
@@ -33,9 +31,9 @@ APP = ROOT / "app"
 sys.path.insert(0, str(APP / "bin"))
 sys.dont_write_bytecode = True
 PRODUCTION = 128  # MiB that the production gives to PHP.
-SIZE = 2000  # Knowledges of the second measure.
+SIZE = 2000  # Upper bound on an explicitly requested synthetic fixture.
 # What a receipt proves: another version of one of these needs its own measures.
-MEASURED = ("app/bin", "app/src", "app/config", "app/public", "app/packages", "app/composer.lock", "tools/dev/checks/operations.py")
+MEASURED = ("app/bin", "app/src", "app/config", "app/public", "app/packages", "app/composer.lock", "tools/dev/checks/operations.py", "tools/dev/checks/manual_performance.py")
 PACKAGE = {"Accept": "application/vnd.os.pages+json"}
 
 # Operation: MiB, seconds, MiB of new disk. The same limits hold for the present knowledges and for 2,000.
@@ -79,7 +77,7 @@ exit(count($state['bundleHolds']) > 100 ? 0 : 1);"""
 # These operations work on the records of the private store, one page of them at a time. None reads the published knowledges.
 APART = {
     "A01 A02 A03 A04 A05 A06 A07 A08 A09 A10 A11 A12 A13 A14 A15 A16 A17 A18 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31": "acquisition plans, whose requests are measured with A19 to A21",
-    "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19": "editorial decisions. Their publication reserves an address, which is measured",
+    "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19": "editorial decisions. Address reservation is measured separately. The final duplicate check is not timed here",
     "O01 O02 O03 O04 O05 O06 O07 O08 O09 O10 O11 O12 O13 O14 O15 O16 O17 O18 O19 O20 O21 O22 O23 O25 O26 O27": "accounts, rights, logs and maintenance of the private store",
     "P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12 P13 P14": "one proposal or one piece of evidence", "K03 K04 K05": "one request of the queue",
     "T01 T02 L01 L02 L03": "one target or one proposal", "C01 C02 C03 C04 C05 C06 C07": "one composition or one medium", "G01 G02 G03 G04 G05": "the settings of the roles",
@@ -96,7 +94,10 @@ def copy_of(source, folder):
     if not exchange.EDITION.fullmatch(name):
         raise ValueError("Invalid source edition")
     sp.run(["git", "clone", "-q", "--bare", str(source / "repository"), str(folder / "repository")], check=True, capture_output=True)
-    shutil.copytree(source / "editions" / name, folder / "editions" / name)
+    edition = source / "editions" / name
+    if edition.is_symlink():
+        raise ValueError("Invalid source edition path")
+    shutil.copytree(edition, folder / "editions" / name)
     # Reconstruct only the selection. Never import deployment or transport state.
     trade = exchange.Exchange(folder=folder, origin="forge")
     trade.status(edition=name)
@@ -122,6 +123,8 @@ def grow(place, wanted):
     invented = ["".join(rng.choices(syllables, k=rng.randint(1, 3))) for _ in range(9000)]
     present = exchange.Catalogue(trade.current(), "forge").dossiers()
     keys, count = list(present), wanted - len(present)
+    if count <= 0:
+        raise SystemExit("Synthetic size must exceed the current edition.")
     made = ["article-" + hashlib.sha256(f"measure {n}".encode()).hexdigest()[:24] for n in range(count)]
     known, tip = [*keys, *made], trade.tip(exchange.LOCAL)
     for start in range(0, count, 60):
@@ -289,6 +292,10 @@ def disk(*folders):
     return total
 
 
+# Internal workers have no command-line switches on the manual entry point.
+WORKER = [sys.executable, "-IB", "-c",
+          "import runpy,sys; runpy.run_path(sys.argv[1])['_worker'](*sys.argv[2:])", str(Path(__file__).resolve())]
+
 WATCH = """import json, resource, subprocess, sys, time
 began = time.time()
 done = subprocess.run(sys.argv[1:], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
@@ -319,7 +326,7 @@ class Passing(threading.Thread):
 
     def __init__(self, place):
         super().__init__(daemon=True)
-        self.place, self.most, self.over = str(place).encode(), 0, threading.Event()
+        self.most, self.over = 0, threading.Event()
         self.caller = f"{place}/written/"
         self.editions = [Path(place) / name / "editions/.next.pending" for name in ("knowledge", "other")]
 
@@ -328,8 +335,9 @@ class Passing(threading.Thread):
             held = {}
             for process in Path("/proc").glob("[0-9]*"):
                 try:
-                    # Every measured program knows the folder of the measure.
-                    links = list((process / "fd").iterdir()) if self.place in (process / "environ").read_bytes() else []
+                    if os.getpgid(int(process.name)) != os.getpgrp():
+                        continue
+                    links = list((process / "fd").iterdir())
                 except OSError:  # Another account, or already ended.
                     continue
                 for link in links:
@@ -369,7 +377,7 @@ def alone(place, env, name, folders):
 def step_alone(place, env, name, folders):
     before = disk(*folders)
     # A new process counts the memory of the one that started it. A small one stands between them.
-    done = sp.run([sys.executable, "-ISB", "-c", WATCH, sys.executable, "-IB", __file__, "--place", str(place), "--step", name], env=env, capture_output=True, text=True)
+    done = sp.run([sys.executable, "-ISB", "-c", WATCH, *WORKER, str(place), "step", name], env=env, capture_output=True, text=True)
     memory, seconds, fault = json.loads(done.stdout.splitlines()[-1])
     return memory, seconds, max(0, disk(*folders) - before) / 1048576, fault
 
@@ -438,11 +446,7 @@ def reading(table, site, facts, place, env, cache):
     table.add("prepare the pages", limits["prepare the pages"], memory, seconds, (disk(*cache()) - before) / 1048576, passing, "" if status == 200 else f"answer {status}")
     table.add("prepare the pages beside the visits", limits["prepare the pages beside the visits"], *alone(place, env, "prepare the pages beside the visits", [place / "beside"]))
     shutil.rmtree(place / "beside", ignore_errors=True)
-    page = json.loads(site.get(f"/api/reader/pages/{article}?lang=fr")[1])
-    source = json.loads(site.get(f"/api/reader/search?lang=fr&q=sommeil")[1])
-    address, slug = page["url"], page["technical"]["slug"]
-    link = re.search(rb'"internal":"[^"]*sources/([0-9a-f]{64})|/fr/sources/([0-9a-f]{64})', site.get(address)[1])
-    facts |= dict(edition=source["edition"], source=(link[1] or link[2]).decode())
+    address, slug = references(site, facts)
     # The home view changes nothing, so the second answer is the ordinary one.
     for name, path, expected in (
             ("home", "/fr/wiki/", 200), ("page", address, 200), ("technical view", address + "/technical", 200), ("reading copy", address + "/markdown", 200), ("domain", "/fr/wiki/?domain=medecine", 200),
@@ -453,8 +457,19 @@ def reading(table, site, facts, place, env, cache):
         slowest = max(r[3] for r in results)
         fault = f"answer {results[0][0]}" if any(status != expected for status, *_ in results) else f"one visit took {slowest:.2f} s" if slowest > 2 * limits[name][1] else ""
         table.add(name, limits[name], max(r[2] for r in results), sorted(r[3] for r in results)[1], 0, max(r[4] for r in results), fault)
+
+
+def references(site, facts):
+    """Only these requests supply identities used by the management group."""
+    article = facts["article"]
+    page = json.loads(site.get(f"/api/reader/pages/{article}?lang=fr")[1])
+    source = json.loads(site.get(f"/api/reader/search?lang=fr&q=sommeil")[1])
+    address, slug = page["url"], page["technical"]["slug"]
+    link = re.search(rb'"internal":"[^"]*sources/([0-9a-f]{64})|/fr/sources/([0-9a-f]{64})', site.get(address)[1])
+    facts |= dict(edition=source["edition"], source=(link[1] or link[2]).decode())
     record = json.loads(site.get(f"/api/reader/sources/{facts['source']}?lang=fr")[1])
     facts |= dict(citation=record["references"][0]["citationId"], sourceEdition=record["edition"] or "unknown")
+    return address, slug
 
 
 def renewed(table, site, facts, place, env, cache):
@@ -488,7 +503,7 @@ def measured_code():
 
 
 def receipt(only, size, count):
-    """Keep how many knowledges were measured, so that the gate compares two real sizes."""
+    """Record the successful manual sample separately from integration evidence."""
     code = measured_code()
     if code is None:
         print("No receipt: the measured code is not committed.")
@@ -496,8 +511,7 @@ def receipt(only, size, count):
     path = ROOT / "local/state/measures" / f"{code}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     found = json.loads(path.read_bytes()) if path.exists() else {}
-    for group in [only] if only else LIMITS:
-        found.setdefault(group, {})[size] = count
+    found.setdefault(only, {})[size] = count
     path.write_text(json.dumps(found, indent=1) + "\n")
     print("Receipt", path.relative_to(ROOT))
 
@@ -509,95 +523,107 @@ def undeclared():
     return sorted(known - declared)
 
 
-def measure(args):
-    import install
-    os.umask(0o077)
-    missing = undeclared()
-    bad = [f"{name}: no measure and no reason" for name in missing]
-    with tempfile.TemporaryDirectory(prefix="os-operations-", dir=args.temporary) as place:
-        place = Path(place)
-        copy_of(args.folder, place / "knowledge")
-        (place / "site").mkdir()
-        install.initialize(install.preflight(), place / "site/instance")
-        env = dict(PATH=os.environ["PATH"], HOME=str(place), LANG="C.UTF-8", TMPDIR=str(place), OS_PRIVATE_HOME=str(place / "site/instance"), OS_KNOWLEDGE_HOME=str(place / "knowledge"),
-                   OS_PAGE_CACHE=str(place / "pages"), OS_KNOWLEDGE_ORIGIN="forge", OS_READER_MODE="public", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="/dev/null")
-        own = [sys.executable, "-IB", __file__, "--place", str(place)]
-        sp.run([*own, "--grow", str(args.knowledges)], env=env, check=True)
-        facts = json.loads(sp.run([*own, "--choose"], env=env, check=True, capture_output=True).stdout)
-        table = Table(f"{facts['count']} knowledges, each operation alone, PHP under {PRODUCTION} MiB")
-        (place / "pages").mkdir()
+def management(table, site, facts, place, env):
+    limits = LIMITS["management"]
+    whole = json.dumps(dict(scope="edition")).encode()
+    for name, path, headers, *data in (("export a page", f"/api/reader/pages/{facts['article']}/export?lang=fr", {}), ("export everything", "/api/reader/package?lang=fr", PACKAGE),
+                                ("older list of every text", "/api/reader?lang=fr", {}), ("older export of every text", "/api/reader/package?lang=fr", {}),
+                                ("R05 of every text by the site", "/v1/exports", {"Content-Type": "application/json"}, whole),
+                                ("older export of a text", f"/api/reader/export?lang=fr&id={facts['article']}", {})):
+        status, body, memory, seconds, passing = site.get(path, headers, *data)
+        held = json.loads(body) if status == 200 else {}
+        held = held["package"]["packages"][0] if "package" in held else held
+        rows = held.get("pages") or held.get("articles") or [held]
+        fault = "" if status == 200 and len(rows) > (facts["count"] // 3 if "every" in name else 0) else f"answer {status}"
+        table.add(name, limits[name], memory, seconds, 0, passing, fault)
+    (place / "addition.json").write_text(sp.run(["php", "-r", ADDITION, facts["article"]], cwd=APP, env=env, check=True, capture_output=True, text=True).stdout)
+    for name in [name for name in limits if name not in table.done]:
+        table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge", place / "written"]))
+        shutil.rmtree(place / "written", ignore_errors=True)
 
-        def cache():
-            return [place / "pages"]
-        site = Site(place, env)
-        try:
+
+def measure_exchange(table, place, env):
+    for name, limit in LIMITS["exchange"].items():
+        if name == "send":
+            # The remote and the other instance also have the withdrawal just measured.
+            sp.run(["git", "clone", "-q", "--bare", str(place / "knowledge/repository"), str(place / "remote.git")], check=True, capture_output=True)
+            shutil.copytree(place / "knowledge", place / "other", copy_function=os.link)
+            *_, fault = alone(place, env, "add a knowledge: des autres", ())
+            if fault:
+                table.bad.append(f"send: nothing to send, {fault}")
+        folders = [place / ("other" if name == "receive a knowledge" else "knowledge")]
+        table.add(name, limit, *alone(place, env, name, folders))
+
+
+def selected(group, table, facts, place, env):
+    (place / "facts.json").write_text(json.dumps(facts))
+    if group == "exchange":
+        measure_exchange(table, place, env)
+        return
+    site = Site(place, env)
+    try:
+        if group == "reading":
+            def cache():
+                return [place / "pages"]
             reading(table, site, facts, place, env, cache)
             (place / "facts.json").write_text(json.dumps(facts))
-            if args.only in (None, "reading"):
-                renewed(table, site, facts, place, env, cache)
-                # The reading trial added one readable knowledge. Keep the
-                # starting size for the receipt and count the new view for H06.
-                facts["visible"] += 1
-                (place / "facts.json").write_text(json.dumps(facts))
-            if args.only in (None, "management"):
-                limits = LIMITS["management"]
-                whole = json.dumps(dict(scope="edition")).encode()
-                for name, path, headers, *data in (("export a page", f"/api/reader/pages/{facts['article']}/export?lang=fr", {}), ("export everything", "/api/reader/package?lang=fr", PACKAGE),
-                                            ("older list of every text", "/api/reader?lang=fr", {}), ("older export of every text", "/api/reader/package?lang=fr", {}),
-                                            ("R05 of every text by the site", "/v1/exports", {"Content-Type": "application/json"}, whole),
-                                            ("older export of a text", f"/api/reader/export?lang=fr&id={facts['article']}", {})):
-                    status, body, memory, seconds, passing = site.get(path, headers, *data)
-                    held = json.loads(body) if status == 200 else {}
-                    held = held["package"]["packages"][0] if "package" in held else held
-                    rows = held.get("pages") or held.get("articles") or [held]
-                    fault = "" if status == 200 and len(rows) > (facts["count"] // 3 if "every" in name else 0) else f"answer {status}"
-                    table.add(name, limits[name], memory, seconds, 0, passing, fault)
-                (place / "addition.json").write_text(sp.run(["php", "-r", ADDITION, facts["article"]], cwd=APP, env=env, check=True, capture_output=True, text=True).stdout)
-                for name in [name for name in limits if name not in table.done]:
-                    table.add(name, limits[name], *alone(place, env, name, [place / "site", place / "knowledge", place / "written"]))
-                    shutil.rmtree(place / "written", ignore_errors=True)
-            if args.only in (None, "exchange"):
-                for name, limit in LIMITS["exchange"].items():
-                    if name == "send":
-                        # The remote and the other instance also have the withdrawal just measured.
-                        sp.run(["git", "clone", "-q", "--bare", str(place / "knowledge/repository"), str(place / "remote.git")], check=True, capture_output=True)
-                        shutil.copytree(place / "knowledge", place / "other", copy_function=os.link)
-                        *_, fault = alone(place, env, "add a knowledge: des autres", ())
-                        if fault:
-                            table.bad.append(f"send: nothing to send, {fault}")
-                    folders = [place / ("other" if name == "receive a knowledge" else "knowledge")]
-                    table.add(name, limit, *alone(place, env, name, folders))
-        finally:
-            site.close()
-        expected = {name for group, rows in LIMITS.items() if args.only in (None, group) for name in rows}
-        bad += table.bad + [f"{name}: no measure" for name in sorted(expected - table.done)]
-    print("\nEvery operation holds its limits." if not bad else "\nREFUSED\n" + "\n".join(bad))
-    if not bad and (not args.knowledges or args.knowledges >= SIZE):
-        receipt(args.only, "more" if args.knowledges else "present", facts["count"])
-    return bool(bad)
+            renewed(table, site, facts, place, env, cache)
+        else:
+            references(site, facts)
+            (place / "facts.json").write_text(json.dumps(facts))
+            management(table, site, facts, place, env)
+    finally:
+        site.close()
+
+
+def measure(place, group, size):
+    import install
+    missing = undeclared()
+    if missing:
+        raise SystemExit("No measurement or exclusion for " + ", ".join(missing))
+    copy_of(APP / "var/knowledge", place / "knowledge")
+    if group != "exchange":
+        (place / "site").mkdir()
+        install.initialize(install.preflight(), place / "site/instance")
+        (place / "pages").mkdir()
+    env = dict(os.environ, OS_PRIVATE_HOME=str(place / "site/instance"), OS_KNOWLEDGE_HOME=str(place / "knowledge"),
+               OS_PAGE_CACHE=str(place / "pages"), OS_KNOWLEDGE_ORIGIN="forge")
+    if size:
+        sp.run([*WORKER, str(place), "grow", str(size)], env=env, check=True)
+    facts = json.loads(sp.check_output([*WORKER, str(place), "choose"], env=env, text=True))
+    table = Table(f"{facts['count']} knowledges, {group}, PHP under {PRODUCTION} MiB")
+    selected(group, table, facts, place, env)
+    bad = table.bad + [f"{name}: no measure" for name in sorted(set(LIMITS[group]) - table.done)]
+    if bad:
+        raise SystemExit("REFUSED\n" + "\n".join(bad))
+    (place / "count").write_text(str(facts["count"]))
+
+
+def _worker(directory, operation, value=""):
+    place = Path(directory)
+    if operation == "step":
+        step(place, value)
+    elif operation == "grow":
+        grow(place, int(value))
+    elif operation == "choose":
+        print(json.dumps(chosen(place)))
+    else:
+        measure(place, operation, int(value))
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--knowledges", type=int, default=0, help="Add knowledges until there are this many")
-    parser.add_argument("--only", choices=tuple(LIMITS))
-    parser.add_argument("--folder", type=Path, default=APP / "var/knowledge", help="The knowledge folder to copy")
-    parser.add_argument("--temporary", default="/dev/shm", help="Where the private copy is made")
-    for hidden in ("--place", "--step"):
-        parser.add_argument(hidden, help=argparse.SUPPRESS)
-    parser.add_argument("--grow", type=int, help=argparse.SUPPRESS)
-    parser.add_argument("--choose", action="store_true", help=argparse.SUPPRESS)
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0], allow_abbrev=False)
+    parser.add_argument("--manual", required=True, action="store_true")
+    parser.add_argument("--only", required=True, choices=tuple(LIMITS))
+    parser.add_argument("--knowledges", type=int, default=0, help="Optional synthetic size above the current edition")
     args = parser.parse_args()
-    if args.place is None:
-        sys.exit(measure(args))
-    os.umask(0o077)
-    place = Path(args.place)
-    if args.step:
-        step(place, args.step)
-    elif args.choose:
-        print(json.dumps(chosen(place)))
-    else:
-        grow(place, args.grow or 0)
+    if not 0 <= args.knowledges <= SIZE:
+        parser.error(f"Choose a size from zero to {SIZE}.")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import manual_performance
+    count = manual_performance.run(args, lambda tmp, config: [*WORKER, tmp, config.only, str(config.knowledges)])
+    receipt(args.only, "more" if args.knowledges else "present", count)
+    print("Selected group holds its limits.")
 
 
 if __name__ == "__main__":
