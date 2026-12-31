@@ -21,3 +21,4 @@
 - [Vent solaire](../../24/c6/ef/1d/article-24c6ef1d78f0c31c2360dad7/README.md)
 - [Vénus](../../02/3c/9b/69/article-023c9b697325d866caa11c7e/README.md)
 - [Éclipse de Lune](../../f3/ff/e2/7b/article-f3ffe27b8b914e17c84a1d5b/README.md)
+- [Éclipse de Soleil](../../a2/40/88/04/article-a2408804ee3d03fa48dca136/README.md)
