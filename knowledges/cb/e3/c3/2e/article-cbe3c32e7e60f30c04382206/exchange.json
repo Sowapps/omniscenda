@@ -1,0 +1,56 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie, une courbe de Bézier est une courbe paramétrique polynomiale définie par des points de contrôle.",
+  "navigation": {
+    "trails": {
+      "source-7786caadb4f4da4e300affcd": {
+        "via": "europepmc",
+        "passage": "PMC9959204 body 2",
+        "pmc": "PMC9959204",
+        "doi": "10.3390/s23041982",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2023"
+      },
+      "source-383a0b8fee8d574375f6fa1b": {
+        "via": "europepmc",
+        "passage": "PMC12002535 body 18",
+        "pmc": "PMC12002535",
+        "doi": "10.1371/journal.pone.0319323",
+        "journal": "PLOS One",
+        "year": "2025"
+      },
+      "source-7c9d8fb96713cae6bec48f75": {
+        "via": "europepmc",
+        "passage": "PMC10607713 body 18",
+        "pmc": "PMC10607713",
+        "doi": "10.3390/jimaging9100206",
+        "journal": "Journal of Imaging",
+        "year": "2023"
+      },
+      "source-3e2663380ed9f3e233503c73": {
+        "passage": "PMC8915131 body 11",
+        "pmc": "PMC8915131",
+        "doi": "10.3390/s22051869",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "courbe-de-bezier",
+  "filename": "article-cbe3c32e7e60f30c04382206.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "dd1f54bcebe8bf4a1b748ff5607f1f920e9e8752d70fe1093c846b9c89feddd1",
+    "layout.json": "aaf885fd3e51e4d91a1739d8343b71ec38fe4eb779fceda1f94ae10fdf49b875",
+    "record.json": "d2f33f3a30bf261c56eabfe47b628fb93246af8cb256ab4799b57b4be90d80c2"
+  }
+}
