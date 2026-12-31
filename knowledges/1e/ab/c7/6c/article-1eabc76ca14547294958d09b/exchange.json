@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "L’architecture romane est un style architectural de l’Europe médiévale, répandu surtout aux XIe et XIIe siècles et caractérisé notamment par l’arc en plein cintre.",
+  "navigation": {
+    "trails": {
+      "source-f8761006ece7bf9979652836": {
+        "passage": "paragraph 2"
+      },
+      "source-92cfe9939cd8dcf442ab5740": {
+        "passage": "paragraph 3"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/patrimoine",
+  "alias": "architecture-romane",
+  "filename": "article-1eabc76ca14547294958d09b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "69174137112a5b72b15a1e34914292168586fed1bf6de0222121cbc5acc58ccc",
+    "layout.json": "844e8986393fd6370abc31ffbc22656e6016b05f7381a7766f264cf20640b89f",
+    "links.json": "ef1dd6338e4a59d4c4edba30b33a83eb767377b72011de4ed8bb1c9699ad655e",
+    "record.json": "66a4d7e20eed277375d03a2f01569af56d4753558d340e405e5d4df5cc4c9d4a"
+  }
+}
