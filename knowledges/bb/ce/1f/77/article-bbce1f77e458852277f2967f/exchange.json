@@ -1,0 +1,34 @@
+{
+  "clinical": false,
+  "meaning": "Un cadran solaire est un instrument d’astronomie qui indique l’heure solaire locale grâce à la position d’une ombre sur une surface graduée.",
+  "navigation": {
+    "trails": {
+      "source-877c500dcfd57e0ce619d428": {
+        "passage": "paragraph 2"
+      },
+      "source-0adcaefed6e007ccfbd2f530": {
+        "passage": "paragraph 1"
+      },
+      "source-45fdb6bd375b326cf259e448": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/instruments",
+  "alias": "cadran-solaire",
+  "filename": "article-bbce1f77e458852277f2967f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "49399f4cf97abdb55c47350cd53075a92c6763eec903e6d063a5197792e174b4",
+    "layout.json": "8e222158180dc5d1b6af3bf38c47ad2856cc9afd03b197870c7e0de5e094bb07",
+    "record.json": "0ae446054cc65c9232400c2fe345c7e5ba9eb03e078a7b5d5d8978ad484c0d53"
+  }
+}
