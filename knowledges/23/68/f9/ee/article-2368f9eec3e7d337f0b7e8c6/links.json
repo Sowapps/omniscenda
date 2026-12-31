@@ -1,0 +1,62 @@
+{
+  "texts": {
+    "fa5e0ff6dcafe4200cc385a75ee1e00beac37f066040e70368e4f3a7597da394": [
+      [
+        419,
+        434,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ],
+    "cdf81324a4de1c9784cdb8165026833ddffc69647152cc42d94adb88da4eba26": [
+      [
+        355,
+        365,
+        "article-fc66cfe66b4adb1034cf54de"
+      ],
+      [
+        517,
+        529,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ]
+  },
+  "refused": {
+    "fa5e0ff6dcafe4200cc385a75ee1e00beac37f066040e70368e4f3a7597da394": [
+      [
+        219,
+        225,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        246,
+        251,
+        "article-2845e0bed96647f473a2539f"
+      ]
+    ],
+    "e4df18e457e0ef912f898b81c66dde0d2c7201c1a4e96ee00ddea3b29c2cc8ea": [
+      [
+        13,
+        24,
+        "article-0fd8c78cb3275b0949081d5e"
+      ],
+      [
+        467,
+        473,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        664,
+        669,
+        "article-2845e0bed96647f473a2539f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Désert d’Atacama",
+    "proper": true,
+    "forms": [
+      "Désert d’Atacama",
+      "Atacama"
+    ]
+  }
+}

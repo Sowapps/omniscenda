@@ -1,0 +1,73 @@
+{
+  "clinical": false,
+  "meaning": "Le désert d’Atacama est une région hyperaride du nord du Chili, en Amérique du Sud.",
+  "navigation": {
+    "trails": {
+      "source-fee4611a2f04ef298652add1": {
+        "via": "europepmc",
+        "passage": "PMC13190850 abstract 1",
+        "pmc": "PMC13190850",
+        "doi": "10.1038/s41467-026-73422-4",
+        "journal": "Nature Communications",
+        "year": "2026"
+      },
+      "source-5ae95eccc9a132ed84a5dc5b": {
+        "passage": "PMC6141514 body 1",
+        "pmc": "PMC6141514",
+        "doi": "10.1038/s41598-018-32339-9",
+        "journal": "Scientific Reports",
+        "year": "2018"
+      },
+      "source-bf2e1fde381145554234cc46": {
+        "via": "europepmc",
+        "passage": "PMC13333645 abstract 1",
+        "pmc": "PMC13333645",
+        "doi": "10.1111/1758-2229.70384",
+        "journal": "Environmental Microbiology Reports",
+        "year": "2026"
+      },
+      "source-2cf8dc7a130da7235f111cce": {
+        "via": "europepmc",
+        "passage": "PMC13047373 abstract 1",
+        "pmc": "PMC13047373",
+        "doi": "10.3897/BDJ.14.e185999",
+        "journal": "Biodiversity Data Journal",
+        "year": "2026"
+      },
+      "source-94de572baf14ca15801d190d": {
+        "via": "europepmc",
+        "passage": "PMC12136422 abstract 1",
+        "pmc": "PMC12136422",
+        "doi": "10.1371/journal.pone.0325623",
+        "journal": "PLOS One",
+        "year": "2025"
+      },
+      "source-585c043554b50a52a095f1db": {
+        "via": "europepmc",
+        "passage": "PMC7533063 abstract 1",
+        "pmc": "PMC7533063",
+        "doi": "10.7717/peerj.9927",
+        "journal": "PeerJ",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/paysages",
+  "alias": "desert-d-atacama",
+  "filename": "article-2368f9eec3e7d337f0b7e8c6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1dc9a820b1f755e60da7149977cfef01b7cfeccb52abd1718f52660fe06f609e",
+    "layout.json": "18d87fa867d446c9bb4b6fc1d5a32aec7a5315cd5d91b6bb350389351bc30899",
+    "links.json": "f3018e0ab7dbc4b22cacafd2f0f1e868950f7d055f6216148a07ca3faaf9dea1",
+    "record.json": "1f7140802088e5604a95e3d0dda32354ff5474353b94bc84492b0b6d7bc774ba"
+  }
+}
