@@ -1,0 +1,44 @@
+{
+  "texts": {
+    "39d7a1d802a8b0a5907f240ff5afb118fc94182a5085652ac25bd54cda761da0": [
+      [
+        73,
+        81,
+        "article-3a7293458783763091ea3260"
+      ]
+    ],
+    "94e3c4d2d566a219c6758ebac0759a6bace62e23c2efd18a2af2d699acd12f9c": [
+      [
+        194,
+        209,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ],
+    "c04786d3b5b4d690be5efa89f166a28d3fe068e89eb41e2e9208259daadf14ef": [
+      [
+        80,
+        101,
+        "article-52a6db50fb0d41a84c610531"
+      ]
+    ]
+  },
+  "refused": {
+    "94e3c4d2d566a219c6758ebac0759a6bace62e23c2efd18a2af2d699acd12f9c": [
+      [
+        604,
+        618,
+        "article-89e66d9b8dd8f5c3f9aac6e6"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Glaciation",
+    "proper": false,
+    "forms": [
+      "Glaciation",
+      "glaciations",
+      "période glaciaire",
+      "épisode glaciaire"
+    ]
+  }
+}

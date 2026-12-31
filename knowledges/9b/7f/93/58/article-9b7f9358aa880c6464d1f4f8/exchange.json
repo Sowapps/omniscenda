@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En climatologie, une glaciation est une phase froide durant laquelle les glaciers et les calottes glaciaires s’étendent durablement sur les continents.",
+  "navigation": {
+    "trails": {
+      "source-2bea7e5cedc7e60c2e86f06b": {
+        "via": "europepmc",
+        "passage": "PMC11747445 body 1",
+        "pmc": "PMC11747445",
+        "doi": "10.1038/s41467-025-56168-3",
+        "journal": "Nature Communications",
+        "year": "2025"
+      },
+      "source-9700f9a7855a155e53578560": {
+        "via": "europepmc",
+        "passage": "PMC6007157 abstract 1",
+        "pmc": "PMC6007157",
+        "doi": "10.1126/sciadv.aar8327",
+        "journal": "Science Advances",
+        "year": "2018"
+      },
+      "source-2b92a5a82dfc98bea2d7cc40": {
+        "via": "europepmc",
+        "passage": "PMC6821744 abstract 1",
+        "pmc": "PMC6821744",
+        "doi": "10.1038/s41598-019-51983-3",
+        "journal": "Scientific Reports",
+        "year": "2019"
+      },
+      "source-8bef26c7b163f1bc4435df33": {
+        "via": "europepmc",
+        "passage": "PMC5117763 body 1",
+        "pmc": "PMC5117763",
+        "doi": "10.1371/journal.pone.0166983",
+        "journal": "PLoS ONE",
+        "year": "2016"
+      },
+      "source-7df3a8b35ee67051158d2204": {
+        "via": "europepmc",
+        "passage": "PMC10590670 body 3",
+        "pmc": "PMC10590670",
+        "doi": "10.1098/rsta.2022.0190",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "glaciation",
+  "filename": "article-9b7f9358aa880c6464d1f4f8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f325fb764b3bd529d7d6ade1537f02d9ff78fedf0a4d3952bb36ac4c14721091",
+    "layout.json": "b9e39e35ab205ee2c66bab96aac9523eb28ec181c6f7ec030aa11fb28217846b",
+    "links.json": "6dc4876805be1d4d1c153734ede60e034c9d6b7cf9d93fbb4424611aa747db45",
+    "record.json": "4302429267ea28a3ea4bcc53b429f018766d52de656bbdc7191aa1b8de2e9cb2"
+  }
+}
