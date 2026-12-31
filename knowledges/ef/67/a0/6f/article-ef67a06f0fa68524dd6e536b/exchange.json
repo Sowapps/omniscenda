@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "En mécanique, c’est l’énergie potentielle d’un système due à l’interaction gravitationnelle entre les corps qui le composent.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "energie-potentielle-gravitationnelle",
+  "filename": "article-ef67a06f0fa68524dd6e536b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7a0932ffc3b6093ae736bb12f1782539ac0aaa47288cc8570e1aca112a4fba7d",
+    "layout.json": "c870b3fde0c2a861b731b065a047670330884c061a92ba5eae7e18e4e07da537",
+    "links.json": "49966d9faa2c076e0f2044500cea34d5395a4ff0822c95712b83c767e30832b2",
+    "record.json": "7fbe7f6fc78301d80bb80454e54ba093af346205f9890df53a37d86e87cfc4bb"
+  }
+}
