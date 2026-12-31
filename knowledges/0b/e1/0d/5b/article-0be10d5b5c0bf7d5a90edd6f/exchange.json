@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "Le verre sodocalcique est un matériau vitreux à base de silice, d’oxyde de sodium et d’oxyde de calcium, couramment utilisé pour les vitres et les bouteilles.",
+  "navigation": {
+    "trails": {
+      "source-abaac5ffec1a379d3976dc6e": {
+        "via": "europepmc",
+        "passage": "PMC7865435 abstract 1",
+        "pmc": "PMC7865435",
+        "doi": "10.3390/ma14030570",
+        "journal": "Materials",
+        "year": "2021"
+      },
+      "source-834f89890259cea85a3db4aa": {
+        "via": "europepmc",
+        "passage": "PMC8269609 body 2",
+        "pmc": "PMC8269609",
+        "doi": "10.3390/ma14133584",
+        "journal": "Materials",
+        "year": "2021"
+      },
+      "source-968493db75b420abc9186769": {
+        "via": "europepmc",
+        "passage": "PMC8854411 abstract 1",
+        "pmc": "PMC8854411",
+        "doi": "10.1038/s41598-022-06649-y",
+        "journal": "Scientific Reports",
+        "year": "2022"
+      },
+      "source-93266b46751b5101e1de358f": {
+        "via": "europepmc",
+        "passage": "PMC9822069 body 1",
+        "pmc": "PMC9822069",
+        "doi": "10.3390/ma16010397",
+        "journal": "Materials",
+        "year": "2023"
+      },
+      "source-3b0dfa8202364bd8f1b6f365": {
+        "via": "europepmc",
+        "passage": "PMC7347594 abstract 1",
+        "pmc": "PMC7347594",
+        "doi": "10.1038/s41598-020-68089-w",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/materiaux",
+  "alias": "verre-sodocalcique",
+  "filename": "article-0be10d5b5c0bf7d5a90edd6f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "62445d983a1e622c13598edc611acda75d9112ea1f09407a2de990b990201602",
+    "layout.json": "d541f4ad06b3dbc2695866b7be13a9e9eb52fdca3e9c034bb1c966f54899e3c0",
+    "links.json": "fc5fb4f9b06488e09d1aa95559852f2139352ac8b5d4eff2e018afcd8daa96e7",
+    "record.json": "0deffed1c40b124f0b9fa25cb3623ab137c3084f403d99bee6bbb4292946f9ac"
+  }
+}
