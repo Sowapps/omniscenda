@@ -87,25 +87,48 @@ def start():
     prepared()
     if RESTS.exists():
         with paused():
-            outcome = launch_service()
+            outcome = launch_service(resuming=True)
             RESTS.unlink()
             return outcome
     return launch_service()
 
 
-def launch_service():
+def holds_roles(pid):
+    """Only the new FORGE process can confirm its own start, under both Linux locks."""
+    try:
+        roles = [(HOME / f"knowledge-{role}.lock").stat() for role in ("write", "exchange")]
+    except FileNotFoundError:
+        return False
+    needed = {(os.major(s.st_dev), os.minor(s.st_dev), s.st_ino) for s in roles}
+    for line in Path("/proc/locks").read_text().splitlines():
+        fields = line.split()
+        if fields[1:5] == ["FLOCK", "ADVISORY", "WRITE", str(pid)]:
+            major, minor, inode = fields[5].split(":")
+            needed.discard((int(major, 16), int(minor, 16), int(inode)))
+    return not needed
+
+
+def launch_service(*, resuming=False):
     pace()
     if writer_locked():
+        if resuming:
+            raise SystemExit("Another writer holds the lock. The pause remains in place.")
         return "OS already runs"
     with open(PLACE / "service.log", "a") as log:
         service = sp.Popen([sys.executable, "-IB", str(APP / "bin/knowledge_service.py"), "both"], cwd=APP, env=environment(), stdin=sp.DEVNULL, stdout=log, stderr=sp.STDOUT, start_new_session=True)
-    (PLACE / "service.pid").write_text(str(service.pid))
-    for _ in range(50):
-        if writer_locked():
-            return "OS started"
-        if service.poll() is not None:
-            break
-        time.sleep(.1)
+    try:
+        for _ in range(50):
+            if service.poll() is not None:
+                break
+            if holds_roles(service.pid) and service.poll() is None:
+                (PLACE / "service.pid").write_text(str(service.pid))
+                return "OS started"
+            time.sleep(.1)
+    except BaseException:
+        service.terminate()
+        raise
+    if service.poll() is None:
+        service.terminate()
     sys.exit("OS did not start. Read " + str(PLACE / "service.log"))
 
 

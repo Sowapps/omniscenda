@@ -18,6 +18,7 @@ import host_room
 
 SCRATCH = Path("/dev/shm")
 RESERVE = 512 * 1024 * 1024
+HEADROOM_MIB = 2048
 
 
 def confirm(group, size):
@@ -62,7 +63,8 @@ def capacity():
     if not heavy.inside():
         raise SystemExit("Lost the exclusive launch.")
     reason = host_room.refusal(1)
-    if reason or host_room.waiting() is None or shutil.disk_usage(SCRATCH).free < RESERVE:
+    if (reason or host_room.waiting() is None or host_room.memory() < HEADROOM_MIB
+            or shutil.disk_usage(SCRATCH).free < RESERVE):
         raise SystemExit("Measurement stopped: " + (reason or "insufficient or unknown capacity"))
 
 
@@ -73,7 +75,7 @@ def supervise(command, env):
     try:
         while True:
             try:
-                code = process.wait(timeout=1)
+                code = process.wait(timeout=.2)
             except subprocess.TimeoutExpired:
                 capacity()
             else:

@@ -103,7 +103,28 @@ class Pause(unittest.TestCase):
         with service.alone("both"):
             self.assertTrue(guard.forge.runs())
         with patch.object(guard.forge, "pace"), patch.object(guard.forge, "writer_locked", return_value=True):
-            self.assertEqual(guard.forge.start(), "OS already runs")
+            with self.assertRaisesRegex(SystemExit, "Another writer"):
+                guard.forge.start()
+        self.assertTrue(self.marker.exists())
+
+    def test_only_the_started_process_holding_both_roles_can_lift_the_pause(self):
+        service = knowledge_service.Service(self.home)
+        with service.alone("write"):
+            self.assertFalse(guard.forge.holds_roles(os.getpid()))
+        with patch.object(guard.forge, "pace"), patch.object(guard.forge, "environment", return_value={}), \
+                patch.object(guard.forge.sp, "Popen") as launch, patch.object(guard.forge.time, "sleep"):
+            child = launch.return_value
+            child.poll.return_value = None
+            child.pid = -1
+            with patch.object(guard.forge, "writer_locked", return_value=False), service.alone("both"):
+                with self.assertRaises(SystemExit):
+                    guard.forge.start()
+                child.terminate.assert_called_once()
+                self.assertTrue(self.marker.exists())
+                self.assertFalse((self.place / "service.pid").exists())
+                child.pid = os.getpid()
+                self.assertEqual(guard.forge.start(), "OS started")
+                self.assertEqual((self.place / "service.pid").read_text(), str(child.pid))
         self.assertFalse(self.marker.exists())
 
     def test_failed_preflight_or_spawn_preserves_stop_and_allows_later_checks(self):
@@ -156,9 +177,11 @@ class Pause(unittest.TestCase):
 class Monitor(unittest.TestCase):
     def test_unknown_pressure_or_busy_host_aborts(self):
         with patch.object(guard.heavy, "inside", return_value=True), patch.object(guard.host_room, "refusal") as reason, \
-                patch.object(guard.host_room, "waiting") as pressure, patch.object(guard.shutil, "disk_usage") as disk:
-            for reason.return_value, pressure.return_value, disk.return_value.free in (
-                    (None, None, guard.RESERVE), ("busy", 90, guard.RESERVE), (None, 0, 0)):
+                patch.object(guard.host_room, "waiting") as pressure, patch.object(guard.shutil, "disk_usage") as disk, \
+                patch.object(guard.host_room, "memory") as memory:
+            for reason.return_value, pressure.return_value, disk.return_value.free, memory.return_value in (
+                    (None, None, guard.RESERVE, 4096), ("busy", 90, guard.RESERVE, 4096),
+                    (None, 0, 0, 4096), (None, 0, guard.RESERVE, guard.HEADROOM_MIB - 1)):
                 with self.assertRaises(SystemExit):
                     guard.capacity()
 
