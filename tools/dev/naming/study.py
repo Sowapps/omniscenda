@@ -46,11 +46,7 @@ def save(file, value):
         os.fsync(handle.fileno())
 
 
-# Missing work is never retried. A reconciled optional repeat can be excluded
-# from comparisons with a separate conservative allowance, not synthetic usage.
-LOST_ALLOWANCE = 8000
-
-
+# Missing work is never retried or counted as measured spend.
 def loss(directory, label):
     path = directory / (label + ".excluded")
     if not path.exists():
@@ -163,20 +159,14 @@ def room():
 
 
 def stage(directory, args):
-    if not (0 < args.weekly_limit <= 100 and 0 < args.budget <= 250000):
-        raise ValueError("Bound both limits")
-    os.environ.update(OS_MODEL_PROVIDER="codex", OS_MODEL_LOGIN="native",
-                      OS_MODEL_STOP_PERCENT=str(args.weekly_limit))
-    config = dict(fingerprint=fingerprint(), weekly=args.weekly_limit, budget=args.budget)
+    os.environ.update(OS_MODEL_PROVIDER="codex", OS_MODEL_LOGIN="native")
+    config = dict(fingerprint=fingerprint())
     lock = directory / "protocol.json"
     if not lock.exists():
         save(lock, config)
     if json.loads(lock.read_bytes()) != config:
-        raise ValueError("Protocol or budget changed")
+        raise ValueError("Protocol changed")
     rows = read(directory)
-    floor = directory / "reserve.json"
-    if floor.exists() and args.reserve != json.loads(floor.read_bytes()):
-        raise ValueError("Review reserve changed")
     prior = {label for n in range(1, args.stage) for label, _ in batches(n)}
     lost = exclusions(directory)
     if not prior <= (rows.keys() | lost):
@@ -188,26 +178,23 @@ def stage(directory, args):
         pending = ledger.with_suffix(".pending")
         save(pending, sorted(reviews))
         pending.replace(ledger)
-    spent = sum(cost(row["usage"]) for row in rows.values()) + review_cost(reviews) + len(lost) * LOST_ALLOWANCE
-    expected = max([8000] + [cost(row["usage"]) for row in rows.values()])
+    spent = sum(cost(row["usage"]) for row in rows.values()) + review_cost(reviews)
+    if lost:
+        print("Unmetered repeats", len(lost), "excluded from measured consumption", flush=True)
     for label, group in batches(args.stage):
         if label in rows or label in lost:
             continue
-        if spent + expected + args.reserve > args.budget:
-            raise ValueError("Stop before exceeding the forecast budget")
         if args.wait:
             stop = time.monotonic() + args.wait
             while not room():
                 if time.monotonic() >= stop:
                     raise ValueError("Waiting for host capacity. No new dispatch")
                 time.sleep(5)
-        if not floor.exists():
-            save(floor, args.reserve)
         print(label, "starting", spent, flush=True)
         record(directory, label, group, model_adapter.invoke)
         row = read(directory)[label]
         spent += cost(row["usage"])
-        expected = max(expected, cost(row["usage"]))
+
         print(label, "spent", spent, "weekly", row["quota"].get("10080", {}).get("used"), flush=True)
     print("Stage complete", args.stage, "spent including declared reviews", spent)
 
@@ -217,9 +204,6 @@ def main():
     parser.add_argument("--exclude-repeat", nargs=2, metavar=("LABEL", "REASON"))
     parser.add_argument("--wait", type=int, default=300)
     parser.add_argument("--stage", type=int, choices=range(1, 6))
-    parser.add_argument("--weekly-limit", type=int)
-    parser.add_argument("--budget", type=int)
-    parser.add_argument("--reserve", type=int, default=40000)
     parser.add_argument("--review", type=int, action="append", default=[])
     if not sys.argv[1:]:
         parser.print_help()
@@ -247,8 +231,8 @@ def main():
         print(json.dumps(dict(report(rows), missing_repeats=sorted(lost), incomplete=sorted(unknown)),
                          ensure_ascii=False, indent=2))
         return
-    if not args.budget or not args.weekly_limit or args.reserve < 0 or not 1 <= args.wait <= 900:
-        parser.error("Supply --budget and --weekly-limit with a nonnegative reserve")
+    if not 1 <= args.wait <= 900:
+        parser.error("Use a wait between 1 and 900 seconds")
     os.umask(0o077)
     directory.mkdir(exist_ok=True, parents=True)
     with (directory / "exclusive").open("a") as holder:

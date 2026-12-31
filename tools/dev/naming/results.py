@@ -3,7 +3,7 @@ import json
 from itertools import combinations
 import subprocess
 from collections import Counter
-from protocol import HERE, cases, assess, conflicts, cost
+from protocol import HERE, QUESTIONS, cases, assess, conflicts, cost
 
 
 def control(selected):
@@ -73,6 +73,41 @@ def contrasts(rows):
     return out
 
 
+def question_audit(records, selected):
+    """Distinguish a missing fact from a poor choice among positive answers."""
+    expected = {c.id: c.roles.split("|") for c in selected}
+    out = {"questions": {}, "priority_miss": [], "no_match": [], "missing_definition": [],
+           "invalid_answers": []}
+    for label, record in records.items():
+        if not label.endswith("-0-facts"):
+            continue
+        for key, answer in zip(record["ids"], record["answers"], strict=True):
+            yes = answer["yes"]
+            if any(type(n) is not int or not 1 <= n <= len(QUESTIONS) for n in yes):
+                out["invalid_answers"].append(key)
+            roles = [role for i, role in enumerate(QUESTIONS, 1) if i in yes]
+            if not set(roles).intersection(expected[key]):
+                out["no_match"].append(key)
+            elif roles[0] not in expected[key]:
+                out["priority_miss"].append(key)
+            if not answer["definition"].strip() and expected[key] != ["ambigu"]:
+                out["missing_definition"].append(key)
+            for role in roles:
+                counts = out["questions"].setdefault(role, dict(positive=0, compatible=0))
+                counts["positive"] += 1
+                counts["compatible"] += int(role in expected[key])
+    return out
+
+
+def stability(rows, trials):
+    first = {r["id"]: r for r in rows}
+    pairs = [(first[r["id"]], r) for r in trials if r["id"] in first]
+    same = {field: sum(a[field] == b[field] for a, b in pairs) for field in ("slug", "role")}
+    addressed = [(a, b) for a, b in pairs if a["slug"] and a["slug"] == b["slug"]]
+    return dict(n=len(pairs), **same, same_nonempty=len(addressed),
+                same_passing=sum(a["passed"] and b["passed"] for a, b in addressed))
+
+
 def report(records):
     all_rows = list(details(records))
     expected = {c.id: c.identity for c in cases()}
@@ -80,22 +115,24 @@ def report(records):
     reference = control(selected)
     baseline = [dict(id=c.id, slug=reference["titles"]["case-" + str(c.id)]) for c in selected]
     primary = {c.id: c.roles.split("|")[0] for c in selected}
-    result = dict(paired=contrasts(all_rows), control=dict(former=reference["former"], titles=len(reference["titles"]), conflicts=conflicts(baseline, expected),
+    result = dict(paired=contrasts(all_rows), questions=question_audit(records, selected),
+                  control=dict(former=reference["former"], titles=len(reference["titles"]), conflicts=conflicts(baseline, expected),
                                over64=sum(len(s) > 64 for s in reference["titles"].values()),
                                order=reference["order"]))
     for method in sorted({r["method"] for r in all_rows}):
         rows = [r for r in all_rows if r["method"] == method and not r["repeat"]]
         trials = [r for r in all_rows if r["method"] == method and r["repeat"]]
-        first = {r["id"]: r for r in rows}
-        same = {field: sum(r[field] == first[r["id"]][field] for r in trials if r["id"] in first)
-                for field in ("slug", "role")}
         used = [r for name, r in records.items() if name.endswith("-" + method)]
         result[method] = dict(score(rows), levels=[score([r for r in rows if r["level"] == level])
                                 for level in range(1, 5)],
                               roles={role: score([r for r in rows if primary[r["id"]] == role])
                                      for role in sorted({primary[r["id"]] for r in rows})},
                               holdout=score([r for r in rows if r["id"] > 45]),
-                              repeats=dict(n=len(trials), **same),
+                              repeats=stability(rows, trials),
+                              diagnostic=dict(only_noun=[r["id"] for r in rows if not r["noun"]
+                                              and all(r[k] for k in ("sense", "grounded", "role_match", "syntax"))],
+                                              unknown=[r["id"] for r in rows if r["role"] == "inconnu"],
+                                              abstained=[r["id"] for r in rows if not r["slug"]]),
                               conflicts=conflicts(rows, expected), replay=replay(rows, selected),
                               flags={str(r["id"]): [k for k in ("sense", "noun", "grounded", "role_match", "syntax")
                                       if not r[k]] for r in rows if not r["passed"]},

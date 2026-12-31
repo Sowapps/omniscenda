@@ -64,6 +64,27 @@ class Study(unittest.TestCase):
                 row(1, "b", True, 1), row(3, "b", True)]
         self.assertEqual(results.contrasts(rows)["a/b"], dict(n=1, left_only=[1], right_only=[]))
 
+    def test_repeated_abstention_and_wrong_paths_are_not_reliable_addresses(self):
+        first = [dict(id=i, role="classe", slug=value, passed=True)
+                 for i, value in enumerate(["", "a", "b", "c"])]
+        trials = [dict(r, passed=r["id"] != 1) for r in first[:3]]
+        trials.append(dict(first[0], id=42))
+        self.assertEqual(results.stability(first, trials),
+                         dict(n=3, slug=3, role=3, same_nonempty=2, same_passing=1))
+
+    def test_review_questions_without_changing_primary_score(self):
+        records = {"s1-0-0-facts": dict(ids=[1, 2, 3], answers=[
+            dict(yes=[10, 2], definition="divinité"),
+            dict(yes=[8], definition=""),
+            dict(yes=[12], definition="dégradation")])}
+        records["s1-0-1-facts"] = records["s1-0-0-facts"]
+        audit = results.question_audit(records, p.cases()[:3])
+        self.assertEqual(audit["priority_miss"], [1])
+        self.assertEqual(audit["missing_definition"], [2])
+        self.assertEqual(audit["invalid_answers"], [3])
+        self.assertEqual(audit["no_match"], [3])
+        self.assertEqual(audit["questions"]["entite"], dict(positive=1, compatible=1))
+
     def test_existing_paths_depend_on_order(self):
         baseline = results.control(p.cases()[:5])
         self.assertEqual(baseline["former"], "planet")
@@ -105,27 +126,20 @@ class Study(unittest.TestCase):
             disk.return_value = None
             self.assertFalse(study.room())
 
-    def test_budget_and_restart(self):
+    def test_consumption_is_observed_and_restart_skips_completed_batches(self):
         def tiny(prompt, schema, *args, usage, **kw):
-            usage.update(total_tokens=25, cached_input_tokens=15)
-            return dict(rows=[dict(name="A", noun="B", detail="", role="entite", description="?", yes=[], slug="a")]*5)
-        options = SimpleNamespace(weekly_limit=79, budget=17000, stage=1, wait=0, reserve=10000, review=[])
+            usage.update(total_tokens=50025, cached_input_tokens=15)
+            kw["quota"]["10080"] = {"used": 95}
+            return dict(rows=[dict(name="A", noun="B", detail="", role="entite", description="?", definition="example", yes=[], slug="a")]*5)
+        options = SimpleNamespace(stage=1, wait=0, review=[])
         with tempfile.TemporaryDirectory() as d, patch.dict("os.environ", {}), \
                 patch.object(study.model_adapter, "invoke", side_effect=tiny) as fn:
-            with self.assertRaisesRegex(ValueError, "forecast"):
-                study.stage(Path(d), options)
-            fn.assert_not_called()
-            options.reserve = 1000
             study.stage(Path(d), options)
             study.stage(Path(d), options)
             self.assertEqual(fn.call_count, 7)
             rows = study.read(Path(d))
-            self.assertEqual(results.report(rows)["guided"]["uncached"], 20)
-            options.reserve -= 1
-            with self.assertRaisesRegex(ValueError, "reserve changed"):
-                study.stage(Path(d), options)
-            options.budget += 1
-            with self.assertRaisesRegex(ValueError, "changed"):
+            self.assertEqual(results.report(rows)["guided"]["uncached"], 100020)
+            with patch.object(study, "fingerprint", return_value="changed"), self.assertRaisesRegex(ValueError, "changed"):
                 study.stage(Path(d), options)
 
 
