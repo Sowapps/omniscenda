@@ -6,7 +6,7 @@ The [target](../target/performance.md#finding-an-operation-again) keeps the requ
 
 [Manual qualification](../target/performance.md#qualification) is independent of the integration gate. The [command](../../../tools/dev/checks/operations.py) measures one selected group on a disposable FORGE copy. See the [runbook](../../../tools/dev/README.md#manual-performance-qualification). No automatic launch or receipt is required. The scope check for [registered operations](../../../app/config/operations.json) still requires a declared measurement or exclusion. A missing result or exceeded limit fails the selected run.
 
-An interactive confirmation, a verified acquisition stop and exclusive service locks precede the copy. The supervisor monitors resource pressure and owns cleanup. The acquisition stop marker survives completion, cancellation and overload. The command never resumes a service. Management uses only the page lookups that supply its identifiers. Exchange skips web initialization. Neither performs the reading benchmark.
+An interactive confirmation, a verified acquisition stop and exclusive service locks precede the copy. The supervisor monitors resource pressure and owns cleanup. The acquisition stop marker survives completion, cancellation and overload. The command never resumes a service. FORGE serializes service starts and stops separately from the measurement. Automatic recovery checks the pause inside that transition. Only an explicit start with both service locks held by the new process can lift the pause. Management uses only the page lookups that supply its identifiers. Exchange skips web initialization. Neither performs the reading benchmark.
 
 ## Reading
 

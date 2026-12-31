@@ -83,14 +83,27 @@ def paused():
         yield
 
 
-def start():
+@contextmanager
+def transition():
+    """Serialize start and stop even while the stop marker is created or removed."""
+    with (PLACE / "service-control.lock").open("a") as control:
+        fcntl.flock(control, fcntl.LOCK_EX)
+        yield
+
+
+def start(*, automatic=False):
+    if automatic and not HOME.exists():
+        return None
     prepared()
-    if RESTS.exists():
-        with paused():
-            outcome = launch_service(resuming=True)
-            RESTS.unlink()
-            return outcome
-    return launch_service()
+    with transition():
+        if automatic and (RESTS.exists() or runs()):
+            return None
+        if RESTS.exists():
+            with paused():
+                outcome = launch_service(resuming=True)
+                RESTS.unlink()
+                return outcome
+        return launch_service()
 
 
 def holds_roles(pid):
@@ -140,6 +153,11 @@ def stop_report(pid):
 
 
 def stop():
+    with transition():
+        return stop_locked()
+
+
+def stop_locked():
     RESTS.touch()
     recorded = PLACE / "service.pid"
     if not runs():
@@ -291,8 +309,9 @@ def main():
         print(pace(*args.titles))
     elif args.action == "resume":
         # After a cut of the host or of the supervisor. An OS that was stopped on purpose, or never used, rests.
-        if HOME.exists() and not RESTS.exists() and not runs():
-            print(start())
+        outcome = start(automatic=True)
+        if outcome:
+            print(outcome)
     else:
         print({"start": start, "stop": stop, "status": status}[args.action]())
 

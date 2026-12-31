@@ -1,5 +1,7 @@
 """Small offline checks only. Never copy a real edition or launch a measurement."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
+from threading import Event
 from pathlib import Path
 from types import SimpleNamespace
 import contextlib
@@ -126,6 +128,34 @@ class Pause(unittest.TestCase):
                 self.assertEqual(guard.forge.start(), "OS started")
                 self.assertEqual((self.place / "service.pid").read_text(), str(child.pid))
         self.assertFalse(self.marker.exists())
+
+    def test_stop_during_start_is_not_lost_and_recovery_cannot_override_it(self):
+        entered, release, stopping = Event(), Event(), Event()
+
+        def launching(**kwargs):
+            entered.set()
+            self.assertTrue(release.wait(3))
+            return "OS started"
+
+        def stopping_now():
+            stopping.set()
+            return guard.forge.stop()
+
+        with patch.object(guard.forge, "launch_service", side_effect=launching) as launch, ThreadPoolExecutor(2) as pool:
+            startup = pool.submit(guard.forge.start)
+            self.assertTrue(entered.wait(2))
+            stop = pool.submit(stopping_now)
+            try:
+                self.assertTrue(stopping.wait(2))
+                with self.assertRaises(TimeoutError):
+                    stop.result(timeout=.05)
+            finally:
+                release.set()
+            self.assertEqual(startup.result(), "OS started")
+            self.assertEqual(stop.result(), "OS rests")
+            self.assertTrue(self.marker.exists())
+            self.assertIsNone(guard.forge.start(automatic=True))
+            launch.assert_called_once()
 
     def test_failed_preflight_or_spawn_preserves_stop_and_allows_later_checks(self):
         with patch.object(guard.forge, "pace") as pace, patch.object(guard.forge, "environment", return_value={}), \
