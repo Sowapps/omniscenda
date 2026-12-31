@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "064daa793a96a5fbf270f4b644ab1d48ea9f60fbd6ced7c4bbc5cad40aa82f6f": [
+      [
+        446,
+        456,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "68471fa3283448ad4b2ce1250e5449e51f3c191e79e6bc63aac139de27cf8151": [
+      [
+        852,
+        859,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        893,
+        907,
+        "article-89e66d9b8dd8f5c3f9aac6e6"
+      ]
+    ]
+  },
+  "refused": {
+    "5338fa44756366b960e1e3ca38f273090f5a576c1744d5da4b6600899ccfa348": [
+      [
+        282,
+        291,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Courbe de Bézier",
+    "proper": false,
+    "forms": [
+      "Courbe de Bézier",
+      "courbes de Bézier"
+    ]
+  }
+}
