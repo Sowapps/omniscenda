@@ -1,0 +1,36 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, un solstice est l’instant où le Soleil atteint sa déclinaison maximale vers le nord ou vers le sud.",
+  "navigation": {
+    "trails": {
+      "source-6287b305b220539eece91691": {
+        "passage": "paragraph 10"
+      },
+      "source-f4982f059123f205136a0073": {
+        "via": "europepmc",
+        "passage": "PMC12168027 abstract 1",
+        "pmc": "PMC12168027",
+        "doi": "10.1073/pnas.2506796122",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/calendriers",
+  "alias": "solstice",
+  "filename": "article-adadcc7cb9bf600f9bb70b36.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "17b00afdde2f0d01b344c88decb1794303736fde88179665b257fd341571004a",
+    "layout.json": "617b0b2ed92b76e7b882a179af28cefa15caedb4ec0a289df4f1177f1e10b1b6",
+    "record.json": "9c2eaae5010d8b4b077a4840857716f3af04798ccb654b7a4e3c9db7daf2ba0b"
+  }
+}
