@@ -5,6 +5,7 @@
 ## Articles
 
 - [Diffraction](../../03/c6/06/66/article-03c60666cae628eef97dee01/README.md)
+- [Diffraction de la lumière](../../cf/0c/c6/51/article-cf0cc6510739807d12ce10a4/README.md)
 - [Dispersion de la lumière](../../a5/c9/6f/cd/article-a5c96fcdc19cacdd53ef86d0/README.md)
 - [Interférence lumineuse](../../a9/b5/be/9b/article-a9b5be9bbd2ffd59733d68b2/README.md)
 - [Polarisation de la lumière](../../5d/11/84/43/article-5d11844364021c1a20e8187e/README.md)
