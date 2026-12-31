@@ -1,9 +1,38 @@
 {
-  "texts": {},
+  "texts": {
+    "371e2f1ba17c43ae1bca3263fa018b1e439ce3a11bd90dac27eeeb798b3cf9ab": [
+      [
+        41,
+        48,
+        "article-73059835c2b9a602faed9ea1"
+      ]
+    ],
+    "fdf1d3041be2617e4dafb32eeac76c03de3c766b3febcdb1401c113f081de7cb": [
+      [
+        37,
+        42,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        160,
+        166,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "282292efe720880d00bbed5926bde71c3beaa042a5ecf198ab8a5c914142f19e": [
+      [
+        388,
+        395,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Étoile polaire",
+    "proper": true,
     "forms": [
+      "Étoile polaire",
       "Polaris",
       "Alpha Ursae Minoris",
       "α Ursae Minoris",
