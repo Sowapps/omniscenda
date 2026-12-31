@@ -1,9 +1,24 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "0e26684451eae6a6c1120c36d840ca028342db49687744ea158ac21977de9618": [
+      [
+        20,
+        27,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        673,
+        680,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Perspective linéaire",
+    "proper": false,
     "forms": [
+      "Perspective linéaire",
       "perspective centrale",
       "perspective conique"
     ]
