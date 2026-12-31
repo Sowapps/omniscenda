@@ -1,0 +1,50 @@
+{
+  "clinical": false,
+  "meaning": "La baie du Mont-Saint-Michel est une baie de la Manche située entre la Bretagne et la Normandie, connue pour ses fortes marées.",
+  "navigation": {
+    "trails": {
+      "source-73ecdec7df85aa422507c73a": {
+        "via": "europepmc",
+        "passage": "PMC3536011 body 10",
+        "pmc": "PMC3536011",
+        "doi": "10.3897/zookeys.249.4138",
+        "journal": "ZooKeys",
+        "year": "2012"
+      },
+      "source-d8700e6683c8ca3b6808fd80": {
+        "via": "europepmc",
+        "passage": "PMC3131028 abstract 1",
+        "pmc": "PMC3131028",
+        "doi": "10.3897/zookeys.100.1537",
+        "journal": "ZooKeys",
+        "year": "2011"
+      },
+      "source-5686bbeab8c3204a63976874": {
+        "via": "europepmc",
+        "passage": "PMC4974213 body 2",
+        "pmc": "PMC4974213",
+        "doi": "10.1186/s40064-016-2885-y",
+        "journal": "SpringerPlus",
+        "year": "2016"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/paysages",
+  "alias": "baie-du-mont-saint-michel",
+  "filename": "article-25c8c94dd12d73b5ba00a8b4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3a9eb0ea5c9c711f185a7a6262ca829fb069e5dc7289b29d35e19d0301729dde",
+    "layout.json": "f1015cc1b7aa4864baf84507bb7e394726a8f9070906de13be8f83572ed98c2c",
+    "links.json": "f2ec5a55146cb66be45b1bad943b3d6e2a4ff3291c886a99740ea189cfd19ae0",
+    "record.json": "c38f430bd73d955e3e165e7d5ebeb0ba570730e8a6458536c05329d390b1518e"
+  }
+}
