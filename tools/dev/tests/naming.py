@@ -91,6 +91,20 @@ class Study(unittest.TestCase):
             self.assertEqual(study.exclusions(base), {name})
             self.assertEqual(study.read(base), {})
 
+    def test_pressure_blocks_and_idle_cpu_can_disambiguate_load(self):
+        with patch.object(study.host_room, "refusal", side_effect=lambda n: "load" if n else None), \
+                patch.object(study.host_room, "waiting", return_value=80) as disk, \
+                patch.object(study.host_room, "memory", return_value=3000), \
+                patch.object(study.time, "sleep"), patch.object(study, "cpu_sample") as sample:
+            self.assertFalse(study.room())
+            sample.assert_not_called()
+            disk.return_value = 10
+            sample.side_effect = [(0, 0), (100, 25), (100, 25), (200, 105)]
+            self.assertFalse(study.room())
+            self.assertTrue(study.room())
+            disk.return_value = None
+            self.assertFalse(study.room())
+
     def test_budget_and_restart(self):
         def tiny(prompt, schema, *args, usage, **kw):
             usage.update(total_tokens=25, cached_input_tokens=15)

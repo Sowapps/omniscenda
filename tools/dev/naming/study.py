@@ -138,6 +138,30 @@ def record(directory, label, group, invoke):
         save(directory / (label + ".json"), row)
 
 
+def cpu_sample():
+    # A Linux load average includes blocked I/O. Use actual CPU time for the
+    # secondary test while the host is below saturation but above half load.
+    values = list(map(int, Path("/proc/stat").read_text().splitlines()[0].split()[1:9]))
+    return sum(values), values[3] + values[4]
+
+
+def room():
+    def safe():
+        disk = host_room.waiting()
+        return (not host_room.refusal(0) and host_room.memory() >= host_room.MEMORY
+                and disk is not None and disk <= host_room.WAITS)
+
+    if not safe():
+        return False
+    if not host_room.refusal(1):
+        return True
+    total, idle = cpu_sample()
+    time.sleep(2)
+    end, rest = cpu_sample()
+    return (end > total and (rest - idle) / (end - total) >= 1 - host_room.SHARE
+            and safe())
+
+
 def stage(directory, args):
     if not (0 < args.weekly_limit <= 100 and 0 < args.budget <= 250000):
         raise ValueError("Bound both limits")
@@ -173,7 +197,7 @@ def stage(directory, args):
             raise ValueError("Stop before exceeding the forecast budget")
         if args.wait:
             stop = time.monotonic() + args.wait
-            while host_room.refusal(1) or host_room.waiting() is None:
+            while not room():
                 if time.monotonic() >= stop:
                     raise ValueError("Waiting for host capacity. No new dispatch")
                 time.sleep(5)
