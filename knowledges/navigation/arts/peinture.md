@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Fresque](../../3c/a9/a4/b2/article-3ca9a4b20106b4fa98a873df/README.md)
 - [La Dentellière](../../3a/eb/8a/6a/article-3aeb8a6a187da5e5a16020f8/README.md)
 - [La Joconde](../../70/8a/fd/9e/article-708afd9e8a39ed945385872c/README.md)
 - [La Liberté guidant le peuple](../../92/4a/ef/51/article-924aef512777266211359d60/README.md)
