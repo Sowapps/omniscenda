@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "39e5c140888df159f54e736a3818926ba90bd34138df53c2129678132d42d976": [
+      [
+        35,
+        42,
+        "article-e3c110fa22d459185e82652d"
+      ],
+      [
+        65,
+        77,
+        "article-9bfca1d6613742464270b5fc"
+      ]
+    ],
+    "e2d81af4be85987ee5b5c11a41e9607fdf387a340262e57977f9b9ad3b392733": [
+      [
+        430,
+        438,
+        "article-73059835c2b9a602faed9ea1"
+      ]
+    ],
+    "7724a8563a89c8f5d26fe9f28ea440066ceaf48fb0129c9bc7be227acb6df622": [
+      [
+        250,
+        256,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {
+    "e2d81af4be85987ee5b5c11a41e9607fdf387a340262e57977f9b9ad3b392733": [
+      [
+        137,
+        144,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Grand Nuage de Magellan",
+    "proper": true,
+    "forms": [
+      "Grand Nuage de Magellan",
+      "LMC",
+      "GNM"
+    ]
+  }
+}

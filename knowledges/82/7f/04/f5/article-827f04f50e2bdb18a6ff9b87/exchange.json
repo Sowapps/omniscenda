@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, le Grand Nuage de Magellan est une galaxie naine satellite de la Voie lactée, visible depuis l’hémisphère austral.",
+  "navigation": {
+    "trails": {
+      "source-b46363794c768a282080f469": {
+        "via": "europepmc",
+        "passage": "PMC9519455 abstract 1",
+        "pmc": "PMC9519455",
+        "doi": "10.1038/s41586-022-05090-5",
+        "journal": "Nature",
+        "year": "2022"
+      },
+      "source-2bd13ae26f79e5585f092c3c": {
+        "via": "europepmc",
+        "passage": "PMC10632128 body 14",
+        "pmc": "PMC10632128",
+        "doi": "10.1038/s41586-023-06616-1",
+        "journal": "Nature",
+        "year": "2023"
+      },
+      "source-8966de70ae8185c81bb97be2": {
+        "via": "europepmc",
+        "passage": "PMC10764285 abstract 1",
+        "pmc": "PMC10764285",
+        "doi": "10.1038/s41586-023-06790-2",
+        "journal": "Nature",
+        "year": "2023"
+      },
+      "source-c505396c31b5f007660bcf49": {
+        "via": "europepmc",
+        "passage": "PMC12446058 abstract 1",
+        "pmc": "PMC12446058",
+        "doi": "10.1038/s41550-025-02589-5",
+        "journal": "Nature Astronomy",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/objets-celestes",
+  "alias": "grand-nuage-de-magellan",
+  "filename": "article-827f04f50e2bdb18a6ff9b87.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9bd2e799c251801c25480f7b0964383073720a3aa9ce034c709097310b549082",
+    "layout.json": "4252ed6fda85881194d1255f7d2bb4778b1d84123017c1257030a1dfc1ef215f",
+    "links.json": "761abcf6e8cbec4de35db30d11df8efb6f4294e2730d3d2062aa05487035588e",
+    "record.json": "a2fcb664f89dd8cdb4a86b63e472dcaf874dab9ad18ba752bffce66cf15349fa"
+  }
+}
