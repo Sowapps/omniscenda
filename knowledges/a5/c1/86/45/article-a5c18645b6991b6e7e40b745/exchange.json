@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "La chambre noire est un dispositif optique qui projette, par une petite ouverture, une image inversée de la scène extérieure sur une surface intérieure.",
+  "navigation": {
+    "trails": {
+      "source-f82ef5a9cdb95af00987d785": {
+        "passage": "paragraph 8"
+      },
+      "source-a4da9b4e8df97a860226b1d9": {
+        "via": "europepmc",
+        "passage": "PMC3263811 body 3",
+        "pmc": "PMC3263811",
+        "doi": "10.1098/rsta.2009.0265",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2010"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/optique",
+  "alias": "chambre-noire",
+  "filename": "article-a5c18645b6991b6e7e40b745.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d345bfe1a5e9cc3482a199b12bc7d9ec5aa4a246e25f827fa96a1d0fe108b0db",
+    "layout.json": "ada5c45693b638266f052168fe7a4e15f37ae04ee2284937f30352f405bce40d",
+    "links.json": "b701b75bcad8a45e989bee916d6dfb36ac74311cdfbc36e9406e7b37475d9892",
+    "record.json": "d5dea95926cd2153c12dee9049995414711a3def1566ed91fc36071b241782c2"
+  }
+}
