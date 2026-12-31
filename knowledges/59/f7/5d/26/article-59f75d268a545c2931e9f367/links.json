@@ -1,9 +1,69 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "47647b896d9c95d1b3c40b29703b1225f826fcd1aa9ce26b5c7a4c522aae46a6": [
+      [
+        108,
+        111,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        353,
+        360,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        495,
+        516,
+        "article-82a801b5cbe461db088be176"
+      ],
+      [
+        575,
+        591,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ],
+    "d283d4a7ba689798b0c28216b43e66f19404f9c2b1595c3327a1d786ab11f6ff": [
+      [
+        80,
+        86,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "9a9358cb0c761aa4836cc1a76741a94c2d83d5174e60ba97cca5166fa49bdd09": [
+      [
+        251,
+        256,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ]
+  },
+  "refused": {
+    "d283d4a7ba689798b0c28216b43e66f19404f9c2b1595c3327a1d786ab11f6ff": [
+      [
+        13,
+        16,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        555,
+        558,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "9a9358cb0c761aa4836cc1a76741a94c2d83d5174e60ba97cca5166fa49bdd09": [
+      [
+        462,
+        468,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Méthodes de transcriptomique",
+    "proper": false,
     "forms": [
+      "Méthodes de transcriptomique",
+      "méthode de transcriptomique",
       "Techniques de transcriptomique",
       "Méthodes d’analyse du transcriptome"
     ]
