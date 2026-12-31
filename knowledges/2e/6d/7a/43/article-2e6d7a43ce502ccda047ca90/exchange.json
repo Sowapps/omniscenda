@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En glaciologie, un glacier de vallée est un glacier dont l’écoulement est guidé par les versants d’une vallée.",
+  "navigation": {
+    "trails": {
+      "source-3a1c74efb6cf4a7122932444": {
+        "via": "europepmc",
+        "passage": "PMC6976705 abstract 1",
+        "pmc": "PMC6976705",
+        "doi": "10.1038/s41598-020-57660-0",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-c7d7e4e7dbde0803a0d00c74": {
+        "via": "europepmc",
+        "passage": "PMC4546695 abstract 1",
+        "pmc": "PMC4546695",
+        "doi": "10.1007/s00792-015-0764-z",
+        "journal": "Extremophiles",
+        "year": "2015"
+      },
+      "source-721085c9b1abee0bedc27734": {
+        "via": "europepmc",
+        "passage": "PMC4263545 abstract 1",
+        "pmc": "PMC4263545",
+        "doi": "10.3390/bios2010083",
+        "journal": "Biosensors",
+        "year": "2012"
+      },
+      "source-67cc91126925ea48f46763ff": {
+        "via": "europepmc",
+        "passage": "PMC13135513 body 6",
+        "pmc": "PMC13135513",
+        "doi": "10.1038/s41467-026-72548-9",
+        "journal": "Nature Communications",
+        "year": "2026"
+      },
+      "source-e9926885d01ac33784a62b01": {
+        "via": "europepmc",
+        "passage": "PMC13012058 body 1",
+        "pmc": "PMC13012058",
+        "doi": "10.1073/pnas.2513289123",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/montagnes",
+  "alias": "glacier-de-vallee",
+  "filename": "article-2e6d7a43ce502ccda047ca90.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d29808fa12463bd93c7b9297bfcaf251a01a1284cc8334b6a20900a3a752052d",
+    "layout.json": "63998fbb2bf80c21052bf3a463b7a4e7d39c2d003fc400d1fcd4b70974463caa",
+    "links.json": "8bf47e8c2371e82b0863e689cc01f3e69368fb72c16180ef364aa608321764b3",
+    "record.json": "4cd8de40afa7ad692d2012dd0d2503da3f2b8ddcac4b32e2668437a37736b760"
+  }
+}

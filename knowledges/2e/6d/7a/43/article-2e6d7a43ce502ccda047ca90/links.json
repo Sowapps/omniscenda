@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "588e28732146ccf981440d281ca748c917571f1bf3eadc450f20803da50e4df8": [
+      [
+        45,
+        52,
+        "article-3a7293458783763091ea3260"
+      ]
+    ],
+    "c88ebe4fb0ea8ed9f7a6aff78d7f501caacb740c80d3d7ad517651789b323dc1": [
+      [
+        1000,
+        1007,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Glacier de vallée",
+    "proper": false,
+    "forms": [
+      "Glacier de vallée",
+      "glaciers de vallée",
+      "glacier valléen"
+    ]
+  }
+}
