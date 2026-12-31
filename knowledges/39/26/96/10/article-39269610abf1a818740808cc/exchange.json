@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "En dessin et en peinture, la perspective linéaire est un procédé géométrique qui représente la profondeur par projection depuis un point de vue fixe.",
+  "navigation": {
+    "trails": {
+      "source-8cd237bdaa63930d64e1a97a": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "perspective-lineaire",
+  "filename": "article-39269610abf1a818740808cc.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b584cfcf949f1cca0b61a3255c34ceee8e7f8c0a97c0d5b60556d167adf90bab",
+    "layout.json": "58bdc9871a095cbe4e5951ea94f212401b039c341bc372c512a06e8bfb69a28f",
+    "links.json": "c51418462a1083301743b95564dd197eb2722ea45a6627f5b7d274c9e8a24444",
+    "record.json": "b7080a1a2c2f9b8fb520cc65678e737ef63dc59156ec9dd0fc021600dc631e6a"
+  }
+}
