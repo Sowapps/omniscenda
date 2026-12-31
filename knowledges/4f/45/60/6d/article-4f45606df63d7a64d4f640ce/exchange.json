@@ -1,0 +1,74 @@
+{
+  "clinical": false,
+  "meaning": "Le détroit de Gibraltar est un passage maritime entre l’Espagne et le Maroc qui relie l’océan Atlantique à la mer Méditerranée.",
+  "navigation": {
+    "trails": {
+      "source-5ba85af3a5503ba55a8a7048": {
+        "via": "europepmc",
+        "passage": "PMC7708975 body 6",
+        "pmc": "PMC7708975",
+        "doi": "10.1038/s41598-020-77273-x",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-7bd45fbc42c2b129f37548a5": {
+        "via": "europepmc",
+        "passage": "PMC11682202 body 1",
+        "pmc": "PMC11682202",
+        "doi": "10.1038/s41598-024-82670-7",
+        "journal": "Scientific Reports",
+        "year": "2024"
+      },
+      "source-e08a5f076e2bc2ac5b8b81a9": {
+        "via": "europepmc",
+        "passage": "PMC6820531 abstract 1",
+        "pmc": "PMC6820531",
+        "doi": "10.1038/s41598-019-52084-x",
+        "journal": "Scientific Reports",
+        "year": "2019"
+      },
+      "source-5d813bdc9e40f15b209b57b9": {
+        "via": "europepmc",
+        "passage": "PMC5773550 abstract 1",
+        "pmc": "PMC5773550",
+        "doi": "10.1038/s41598-018-19446-3",
+        "journal": "Scientific Reports",
+        "year": "2018"
+      },
+      "source-26dc8a0cff32da4176edbc85": {
+        "via": "europepmc",
+        "passage": "PMC10204996 abstract 1",
+        "pmc": "PMC10204996",
+        "doi": "10.1371/journal.pone.0285470",
+        "journal": "PLOS ONE",
+        "year": "2023"
+      },
+      "source-b58f32ffe433446dad1682d4": {
+        "via": "europepmc",
+        "passage": "PMC5712807 abstract 1",
+        "pmc": "PMC5712807",
+        "doi": "10.1016/j.dib.2017.11.028",
+        "journal": "Data in Brief",
+        "year": "2017"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "detroit-de-gibraltar",
+  "filename": "article-4f45606df63d7a64d4f640ce.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "af918f40c12902a25fce27f1016a3ad56b98d06b84cd6852d46271f6371f3f22",
+    "layout.json": "d6832a38d6020ef1321746735714ab468736a2e7f6866990689aaff84fc7f979",
+    "links.json": "06aca13cb21510a40322740eb013295ca8ae8bad60559469223b4da78faf5f28",
+    "record.json": "f5dcdd7c0085dfa224508fb03d5c21dc9f6b611eb4b8d7effdfab571973a01a4"
+  }
+}

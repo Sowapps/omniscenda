@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "6cdc7ceaacfebb2252438c0e5bc94d6ea3d4b5eacf0197aff324f748a1cdf8d3": [
+      [
+        674,
+        686,
+        "article-9453d6c306f215d5588329a8"
+      ],
+      [
+        745,
+        752,
+        "article-fa3d478c762526177622887c"
+      ]
+    ],
+    "4bfed7a7eff08d53802018680b8c3fc90cdd7bedbc43f838fe1b0040b44bf6ac": [
+      [
+        37,
+        47,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ]
+  },
+  "refused": {
+    "c44f3556c131f4c05c228be2edac5ceee0c9aaad2cdb3aa799b9d988c0fadc08": [
+      [
+        75,
+        85,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Détroit de Gibraltar",
+    "proper": true,
+    "forms": [
+      "Détroit de Gibraltar"
+    ]
+  }
+}
