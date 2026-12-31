@@ -1,0 +1,158 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0614f4f06bf98f5ee445d86d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une aurore polaire est une émission de lumière dans la haute atmosphère terrestre. Elle se produit le plus souvent lorsque des particules chargées venues de l’espace proche de la Terre transmettent de l’énergie aux gaz de l’atmosphère. Le phénomène s’observe surtout aux hautes latitudes magnétiques, mais il peut être aperçu bien plus loin des pôles lors de fortes perturbations du champ magnétique terrestre. La lumière peut être émise à une centaine de kilomètres d’altitude, sans que cette hauteur soit la même pour toutes les aurores.",
+  "leadRefs": [
+    "source-962cd0fc925637def8c7af82",
+    "source-994ac11b5b1918de5f481035",
+    "source-8b828e83515d01f1c0b5ed24"
+  ],
+  "policy": {
+    "attribution": "Aurore polaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l’énergie solaire à la lumière",
+      "refs": [
+        "source-962cd0fc925637def8c7af82",
+        "source-7f35449c66d1dd1512857381",
+        "source-8b828e83515d01f1c0b5ed24",
+        "source-994ac11b5b1918de5f481035"
+      ],
+      "text": "Le vent solaire, un flux de particules chargées émis par le Soleil, apporte de l’énergie à la magnétosphère, la région de l’espace dominée par le champ magnétique terrestre. Des particules énergétiques de cette région, notamment des électrons, peuvent descendre le long des lignes du champ et heurter les gaz de la haute atmosphère. Les atomes d’oxygène et les molécules d’azote qui reçoivent ainsi de l’énergie peuvent en restituer sous forme de lumière. Dans ce mécanisme habituel, c’est le gaz atmosphérique qui luit, et non le flux de particules qui arrive dans l’atmosphère. Lors de la tempête de mai 2024, une étude a montré que des molécules d’azote chargées électriquement avaient aussi contribué à la lueur bleue observée depuis le Japon en diffusant la lumière qu’elles recevaient."
+    },
+    {
+      "heading": "Formes, couleurs et pulsations",
+      "refs": [
+        "source-8b828e83515d01f1c0b5ed24",
+        "source-962cd0fc925637def8c7af82",
+        "source-7f35449c66d1dd1512857381",
+        "source-994ac11b5b1918de5f481035"
+      ],
+      "text": "Une aurore peut dessiner un arc ou des structures brillantes qui ondulent. Elle peut aussi prendre la forme de plages diffuses, plus faiblement lumineuses, dont l’éclat varie parfois à intervalles presque réguliers. Dans une étude publiée en 2020 dans Scientific Reports, des caméras au sol et le satellite Arase ont observé deux épisodes, l’un en Scandinavie et l’autre en Alaska. La concordance des pulsations lumineuses avec les variations d’ondes électromagnétiques mesurées dans l’espace appuie l’idée que ces ondes peuvent régler l’arrivée des électrons dans l’atmosphère lors de telles aurores.\n\nLa couleur renseigne sur les gaz qui émettent la lumière. Le vert, la couleur la plus fréquente, vient de l’oxygène, qui peut aussi émettre du rouge à plus haute altitude. Une étude publiée en 2024 dans Scientific Reports a attribué la teinte magenta photographiée depuis le Japon pendant une tempête magnétique à la superposition du rouge de l’oxygène atomique et du bleu de molécules d’azote chargées électriquement. Pour ce bleu, les chercheurs distinguent deux contributions : à plus basse altitude, l’arrivée de particules lourdes dans l’atmosphère ; en altitude, surtout la diffusion de la lumière par les molécules d’azote chargées. Ce mélange caractérise l’épisode étudié, non les aurores en général."
+    },
+    {
+      "heading": "Répartition et visibilité",
+      "refs": [
+        "source-8b828e83515d01f1c0b5ed24",
+        "source-994ac11b5b1918de5f481035",
+        "source-bbc61436bc99619024c4c561"
+      ],
+      "text": "Les latitudes magnétiques repèrent les lieux par rapport au champ magnétique terrestre, et non par rapport à l’axe de rotation. Les émissions se concentrent habituellement dans deux ovales, approximativement centrés sur les pôles magnétiques. On parle d’aurores boréales au nord et d’aurores australes au sud. La zone depuis laquelle on peut apercevoir une aurore n’a pas de frontière fixe : lors des fortes tempêtes géomagnétiques, les ovales s’étendent vers l’équateur. La tempête des 10 et 11 mai 2024, déclenchée par des éjections de matière solaire, en donne un exemple : des aurores ont été photographiées depuis le Japon, à des latitudes plus basses que les régions polaires. D’après l’étude de cet épisode publiée dans Scientific Reports, les lueurs enregistrées par les appareils étaient pour la plupart trop faibles pour être vues à l’œil nu.\n\nUne absence dans les relevés ne signifie pas toujours qu’aucune aurore ne s’est produite. Les nuages peuvent la masquer, et la lumière du Soleil ou de la Lune peut gêner sa détection. Une étude publiée en 2022 dans Scientific Reports a classé automatiquement des images du ciel prises à Tromsø, en Norvège, pendant dix ans. La fréquence mesurée est la proportion d’images montrant une aurore parmi les images retenues : celles montrant une aurore sans gêne due aux nuages ou à la lumière, et celles où aucune aurore n’a été détectée malgré des conditions favorables. Même lorsqu’une aurore avait été reconnue, l’image était exclue du calcul si les nuages ou la lumière du Soleil ou de la Lune gênaient l’observation. Cette mesure ne couvre donc pas toutes les apparitions détectées à Tromsø : elle n’est ni rapportée à toutes les heures de l’année ni transposable à d’autres lieux."
+    },
+    {
+      "heading": "Des relevés anciens aux images numériques",
+      "refs": [
+        "source-2e5e3f557f357c4a5fa1c2e6",
+        "source-994ac11b5b1918de5f481035"
+      ],
+      "text": "Les observations à l’œil nu permettent de remonter au-delà des séries photographiques. En 2019, une étude publiée dans Geoscience Data Journal a catalogué 374 observations d’aurores boréales faites par les météorologues au sommet du Ben Nevis, en Écosse, dans le cadre d’un projet de numérisation des relevés publiés à l’époque. L’observatoire a fonctionné de 1883 à 1904. Certaines nuits où une aurore a été notée au sommet ne figurent pas dans les relevés d’autres lieux du Royaume-Uni. À l’inverse, des aurores signalées ailleurs n’ont pas été vues du Ben Nevis. Les auteurs y voient à la fois un signe que toutes les apparitions n’étaient pas consignées et un indice du rôle des nuages au sommet.\n\nLes photographies d’amateurs peuvent aussi fournir des mesures. Dans leur étude de la tempête de mai 2024 au Japon, les chercheurs se sont servis de la hauteur apparente de la lueur au-dessus de l’horizon pour en estimer la position et l’altitude. Ils ont obtenu une altitude d’émission d’environ 1 000 km, exceptionnellement élevée. Ils ont complété ces images par des observations spatiales et des modèles physiques pour étudier l’origine de la lumière."
+    }
+  ],
+  "slug": "article-0614f4f06bf98f5ee445d86d",
+  "sources": [
+    {
+      "edition": "PMC7042315 · 2026-12-31 · 2e520d47bba61be4769b4dd188d818af94bf6ddfebf511f5be4167cc0086dc9d",
+      "id": "source-962cd0fc925637def8c7af82",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7042315.1/PMC7042315.1.xml",
+      "policy": {
+        "attribution": "Multiple time-scale beats in aurora: precise orchestration via magnetospheric chorus waves · PMC7042315 · 2026-12-31 · 2e520d47bba61be4769b4dd188d818af94bf6ddfebf511f5be4167cc0086dc9d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Multiple time-scale beats in aurora: precise orchestration via magnetospheric chorus waves · PMC7042315 · 2026-12-31 · 2e520d47bba61be4769b4dd188d818af94bf6ddfebf511f5be4167cc0086dc9d",
+      "url": ""
+    },
+    {
+      "edition": "PMC11519668 · 2026-12-31 · 0bee44a3ebebc7e0eff71417725bcf527cc8f4fa205290f70ed0e82dc4d9fb6f",
+      "id": "source-994ac11b5b1918de5f481035",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11519668.1/PMC11519668.1.xml",
+      "policy": {
+        "attribution": "Extended magenta aurora as revealed by citizen science · PMC11519668 · 2026-12-31 · 0bee44a3ebebc7e0eff71417725bcf527cc8f4fa205290f70ed0e82dc4d9fb6f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Extended magenta aurora as revealed by citizen science · PMC11519668 · 2026-12-31 · 0bee44a3ebebc7e0eff71417725bcf527cc8f4fa205290f70ed0e82dc4d9fb6f",
+      "url": ""
+    },
+    {
+      "edition": "web-0553429170868960 · 2026-12-31 · 8ef3b77790a1fadc28a758969b130620d15fb5772e85dc61b93ec5c4c2c8324b",
+      "id": "source-8b828e83515d01f1c0b5ed24",
+      "locator": "https://www.spaceweather.gov/phenomena/aurora",
+      "policy": {
+        "attribution": "Aurora | NOAA / NWS Space Weather Prediction Center · web-0553429170868960 · 2026-12-31 · 8ef3b77790a1fadc28a758969b130620d15fb5772e85dc61b93ec5c4c2c8324b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aurora | NOAA / NWS Space Weather Prediction Center · web-0553429170868960 · 2026-12-31 · 8ef3b77790a1fadc28a758969b130620d15fb5772e85dc61b93ec5c4c2c8324b",
+      "url": ""
+    },
+    {
+      "edition": "web-c930cb157247be63 · 2026-12-31 · 1ad5b00e8a33b58231cf39280870592ab6e523b98bf9ae1d7005bcadc656fbc3",
+      "id": "source-7f35449c66d1dd1512857381",
+      "locator": "https://science.nasa.gov/sun/auroras/",
+      "policy": {
+        "attribution": "Auroras - NASA Science · web-c930cb157247be63 · 2026-12-31 · 1ad5b00e8a33b58231cf39280870592ab6e523b98bf9ae1d7005bcadc656fbc3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Auroras - NASA Science · web-c930cb157247be63 · 2026-12-31 · 1ad5b00e8a33b58231cf39280870592ab6e523b98bf9ae1d7005bcadc656fbc3",
+      "url": ""
+    },
+    {
+      "edition": "PMC9156776 · 2026-12-31 · 02ab9b1d5dc120e2777cb293aecb81a6e9e871a78c183b43fb6ddb0d9cd6c5df",
+      "id": "source-bbc61436bc99619024c4c561",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9156776.1/PMC9156776.1.xml",
+      "policy": {
+        "attribution": "An automated auroral detection system using deep learning: real-time operation in Tromsø, Norway · PMC9156776 · 2026-12-31 · 02ab9b1d5dc120e2777cb293aecb81a6e9e871a78c183b43fb6ddb0d9cd6c5df",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "An automated auroral detection system using deep learning: real-time operation in Tromsø, Norway · PMC9156776 · 2026-12-31 · 02ab9b1d5dc120e2777cb293aecb81a6e9e871a78c183b43fb6ddb0d9cd6c5df",
+      "url": ""
+    },
+    {
+      "edition": "PMC6919402 · 2026-12-31 · ef58bad4f0a2b2f323982dc65421529a96f1e6e7b6dc8ccb7b5dec8838c5adc2",
+      "id": "source-2e5e3f557f357c4a5fa1c2e6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6919402.1/PMC6919402.1.xml",
+      "policy": {
+        "attribution": "Hourly weather observations from the Scottish Highlands (1883–1904) rescued by volunteer citizen scientists · PMC6919402 · 2026-12-31 · ef58bad4f0a2b2f323982dc65421529a96f1e6e7b6dc8ccb7b5dec8838c5adc2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hourly weather observations from the Scottish Highlands (1883–1904) rescued by volunteer citizen scientists · PMC6919402 · 2026-12-31 · ef58bad4f0a2b2f323982dc65421529a96f1e6e7b6dc8ccb7b5dec8838c5adc2",
+      "url": ""
+    }
+  ],
+  "title": "Aurore polaire",
+  "type": "Article"
+}

@@ -1,0 +1,57 @@
+{
+  "clinical": false,
+  "meaning": "Une aurore polaire est un phénomène lumineux de la haute atmosphère provoqué par des particules chargées, observable surtout près des pôles magnétiques.",
+  "navigation": {
+    "trails": {
+      "source-962cd0fc925637def8c7af82": {
+        "passage": "PMC7042315 abstract 1",
+        "pmc": "PMC7042315",
+        "doi": "10.1038/s41598-020-59642-8",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-994ac11b5b1918de5f481035": {
+        "via": "europepmc",
+        "passage": "PMC11519668 abstract 1",
+        "pmc": "PMC11519668",
+        "doi": "10.1038/s41598-024-75184-9",
+        "journal": "Scientific Reports",
+        "year": "2024"
+      },
+      "source-bbc61436bc99619024c4c561": {
+        "via": "europepmc",
+        "passage": "PMC9156776 body 4",
+        "pmc": "PMC9156776",
+        "doi": "10.1038/s41598-022-11686-8",
+        "journal": "Scientific Reports",
+        "year": "2022"
+      },
+      "source-2e5e3f557f357c4a5fa1c2e6": {
+        "via": "europepmc",
+        "passage": "PMC6919402 abstract 1",
+        "pmc": "PMC6919402",
+        "doi": "10.1002/gdj3.79",
+        "journal": "Geoscience Data Journal",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/systeme-solaire",
+  "alias": "aurore-polaire",
+  "filename": "article-0614f4f06bf98f5ee445d86d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9a9a6ddb8e4aeb9a50ed7a22bc8578d7ce7aaa463bd86bf6bc7a128251c2c47c",
+    "layout.json": "11726a3cfe22f619094d4b4ae9d3d9f9fade4a39ba1ab14c551aeeb4efc4d2c3",
+    "links.json": "f431823b21849cbd3377acb9203204b5822a456ddd1ed1342d80d770f5607c0c",
+    "record.json": "7357f0b80ebdf975c9225d15e3d8a46cc29cc4985b588df2203cbccb9f42fc82"
+  }
+}

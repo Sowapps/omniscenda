@@ -1,0 +1,46 @@
+{
+  "texts": {
+    "fbb48920ee70d97760a746a7cf9d41399ade49716f8c05e79110a50bfe030f4d": [
+      [
+        185,
+        190,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "2afea9e38874eaf6b84fbf405e071ad2408657988bd62c80d020b8d9084470df": [
+      [
+        3,
+        15,
+        "article-24c6ef1d78f0c31c2360dad7"
+      ],
+      [
+        62,
+        68,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "dfc2621900057fada855044335d613f4d7e2c16a625579f2c903372840bc843c": [
+      [
+        1066,
+        1070,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ],
+    "f555aa0533c0b775761dd0ff0ec65bbe8265c6daa4e1ef7eb06fdbe230b4a69c": [
+      [
+        247,
+        256,
+        "article-c9c63cea27bb9475a7509c25"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Aurore polaire",
+    "proper": false,
+    "forms": [
+      "Aurore polaire",
+      "aurores polaires"
+    ]
+  }
+}
