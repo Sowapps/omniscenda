@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Angle solide](../../91/91/61/ec/article-919161ec9ed8d3f65ac0571c/README.md)
 - [Carré géométrique](../../a8/8a/38/33/article-a88a3833b93b9749c69ee608/README.md)
 - [Cercle](../../84/55/74/40/article-845574402774fe14f82c4733/README.md)
 - [Cylindre](../../3d/e5/27/26/article-3de52726b17a932febc368c2/README.md)
