@@ -34,7 +34,7 @@ L’atmosphère est composée surtout d’azote et d’oxygène. La vapeur d’e
 
 ## Champ magnétique
 
-Les mouvements de matière dans le noyau engendrent l’essentiel du champ magnétique terrestre. Ce champ délimite autour de la planète une région appelée magnétosphère, qui dévie des particules chargées du vent solaire. Lors de perturbations magnétiques, certaines particules sont guidées vers la haute atmosphère. En y interagissant avec les atomes, elles peuvent provoquer des aurores. À l’échelle géologique, le champ n’est pas fixe : les pôles magnétiques se déplacent et la polarité du champ s’est inversée à plusieurs reprises. 〔5〕
+Les mouvements de matière dans le noyau engendrent l’essentiel du champ magnétique terrestre. Ce champ délimite autour de la planète une région appelée magnétosphère, qui dévie des particules chargées du [vent solaire](../../../../../24/c6/ef/1d/article-24c6ef1d78f0c31c2360dad7/README.md). Lors de perturbations magnétiques, certaines particules sont guidées vers la haute atmosphère. En y interagissant avec les atomes, elles peuvent provoquer des aurores. À l’échelle géologique, le champ n’est pas fixe : les pôles magnétiques se déplacent et la polarité du champ s’est inversée à plusieurs reprises. 〔5〕
 
 ## Dater la planète
 
