@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "En analyse mathématique, le logarithme est la fonction réciproque de la fonction exponentielle de même base.",
+  "navigation": {
+    "trails": {
+      "source-3f5ef7440d1ec12057e9fefd": {
+        "passage": "paragraph 6"
+      },
+      "source-d752124b67192236b682b553": {
+        "passage": "paragraph 10"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/analyse",
+  "alias": "logarithme",
+  "filename": "article-fd7f4f6bb6a31faef00ccc0e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "dd2ab3005df87977f0fa37fbd66c3c5e684a0f4cea53a66db9bc76a33ceef2df",
+    "layout.json": "c23f8b3457c6215cb6acae13f1f2e5bc75f8dec0f089a6f01e7013f2cb63191e",
+    "links.json": "7d4ceaf4e40f504aebcf0fa9e9a561857e502fddfadb1c91972c85cde6689de2",
+    "record.json": "d13602340ac5b4cdc47a927c9a4d620ca26e69a9fc87dbf18e89cf492c6b71fb"
+  }
+}
