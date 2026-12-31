@@ -1,9 +1,34 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ac1f95be780c320d3756ae1a9cc5586934b4c845ec375b71ef8d8312ea816594": [
+      [
+        882,
+        892,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "7f43ac6768090d2ff49dafde240fbece5c014f3cb6154ef0890f0a1ff51c7d5e": [
+      [
+        584,
+        594,
+        "article-34677d8475bdbe3f339f351f"
+      ]
+    ]
+  },
+  "refused": {
+    "7f43ac6768090d2ff49dafde240fbece5c014f3cb6154ef0890f0a1ff51c7d5e": [
+      [
+        620,
+        627,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Fresque",
+    "proper": false,
     "forms": [
+      "Fresque",
       "peinture à fresque",
       "buon fresco"
     ]
