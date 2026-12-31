@@ -2,6 +2,7 @@
 
 The schedule belongs to the project. Whoever holds the operation sees and drives every row, whatever account created it.
 """
+import heapq
 import json
 import re
 import unicodedata
@@ -23,6 +24,9 @@ def plain(title):
 
 
 def view(row):
+    if row.get("move") and row.get("reason"):
+        # Resolve the original child title before omitting the private move.
+        row = dict(row, reason=duplicate_reason(row) or row["reason"])
     return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "started", "reason", "article", "seconds", "tokens", "progress", "complete", "meaning", "choices", "about") if key in row}
 
 
@@ -77,11 +81,46 @@ def already(title):
     return f"This knowledge is already published as « {title} ». It can be completed."
 
 
+def existing_title(reason, *, raw=False):
+    # Parse only the complete receipt produced by already().
+    prefix, suffix = already("").split("« ", 1)
+    start = prefix + "« "
+    if reason.startswith(start) and reason.endswith(suffix):
+        name = reason[len(start):-len(suffix)]
+        if name and (raw or "…" not in name) and already(name) == reason:
+            return name
+    return None
+
+
+REASON_LIMIT = 300
+VERIFY_CATALOGUE = "Possible duplicate. Check the catalogue before resuming."
+OTHER_EDITION = "This knowledge is already published. Only a French edition can be completed by this service."
+
+
+def published_receipt(reason):
+    return reason == OTHER_EDITION or existing_title(reason or "", raw=True) is not None
+
+
+def duplicate_reason(row):
+    """Accept the exact legacy prefix only. Never infer a title at the truncation boundary."""
+    reason = row.get("reason") or ""
+    if not reason or reason == VERIFY_CATALOGUE:
+        return reason or None
+    name = row["move"]["title"] if row.get("move") else row["title"]
+    message = reason
+    if ": " in name:
+        legacy = readable(name.split(": ", 1)[1] + ": ") + " "
+        message = reason.removeprefix(legacy)
+    if len(reason) == REASON_LIMIT and message.startswith("This knowledge is already published"):
+        return VERIFY_CATALOGUE
+    return message if published_receipt(message) else None
+
+
 def reject_published(rows, title, check):
     found = matches(rows, title)
     check(len(found) <= 1, "Several readable published knowledges share this title.")
     if found:
-        check(found[0]["lang"] == "fr", "This knowledge is already published. Only a French edition can be completed by this service.")
+        check(found[0]["lang"] == "fr", OTHER_EDITION)
         check(False, already(found[0]["title"]))
 
 
@@ -91,6 +130,14 @@ def marked(catalogue):
             if (mark := marks.get(row["id"], {})).get("revision") == row["revision"]
             and mark.get("reason") and row["lang"] == "fr"]
     return sorted(rows, key=lambda row: plain(row["title"]))
+
+
+def active(ctx, statuses=OPEN):
+    """Use the queue index. Admission priority is applied separately."""
+    # A question joins the earliest matching request even after a rename.
+    streams = (ctx.scan(KIND, status=status) for status in statuses)
+    for _, row in heapq.merge(*streams, key=lambda pair: pair[0]):
+        yield row
 
 
 def handle(ctx, data):
@@ -123,7 +170,7 @@ def handle(ctx, data):
         else:
             for title in wanted:
                 reject_published(known, title, check)
-        opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
+        opened = list(active(ctx))
         # A question on a published text never holds its title for another subject.
         busy = {plain(row["title"]) for row in opened if not (meaning and "about" in row)}
         again = [title for title in wanted if plain(title) in busy]
@@ -146,7 +193,7 @@ def handle(ctx, data):
 
 def join(ctx, question, title, cover, meaning=None, target=None):
     """A writing that a question needs. One already waiting on this subject is joined, never doubled."""
-    opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
+    opened = list(active(ctx))
     for row in opened:
         # The same name is joined even when a person gave it a precision: at worst the answer says what is missing, and nothing is paid twice.
         same = row.get("target") == target if target else not row.get("complete") and plain(row["title"]) == plain(title)
@@ -187,17 +234,17 @@ def answered(ctx, row, data):
 
 def doubt(ctx, found):
     """A published text that seems to treat a homonym becomes a question. Nothing changes without an answer."""
-    if not any(row["status"] == "choice" and row.get("about") == found["id"] for _, row in ctx.scan(KIND)):
+    if not any(row.get("about") == found["id"] for row in active(ctx, ("choice",))):
         ctx.save(KIND, new_id("title"), dict(status="choice", title=found["title"], at=ctx.now, about=found["id"], target=found["id"], edition=found["revision"],
                                              choices=[found["right"], dict(keep=True)]))
 
 
 def due(ctx, working=()):
     """The next title to acquire. A run that was cut comes first, because its text is already paid, then what a question waits for."""
-    rows = [row for _, row in ctx.scan(KIND) if row["id"] not in working and (row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now)]
+    rows = (row for row in active(ctx, ("running", "queued")) if row["id"] not in working and (row["status"] == "running" or row["at"] <= ctx.now))
     return min(rows, key=lambda row: (row["status"] != "running", not row.get("begun"), not row.get("questions"), row["at"], row["id"]), default=None)
 
 
 def readable(reason):
     """One short line for a page, without a path of the host."""
-    return re.sub(r"/(?:[\w.-]+/)+[\w.-]*", "…", " ".join(str(reason).split()))[:300]
+    return re.sub(r"/(?:[\w.-]+/)+[\w.-]*", "…", " ".join(str(reason).split()))[:REASON_LIMIT]

@@ -66,6 +66,7 @@ class Service:
         self.linked = (None, 0)    # The edition whose links are all judged, and when it was looked at.
         self.delivered, self.tidied, self.tidy = 0, self.clock(), set()  # What still has to be put in order before the next writing.
         self.working, self.closing, self.lock = {}, threading.Event(), threading.RLock()
+        self.last_pulse = None
         self.writer_limit = int(os.environ.get("OS_WRITER_LIMIT", 0))
         if self.writer_limit < 0:
             raise ValueError("Invalid writer limit")
@@ -122,6 +123,10 @@ class Service:
             if row.get("stop"):
                 ctx.save(titles.KIND, key, dict(row, status="stopped", reason="Stopped by request"), row["revision"])
                 return None
+            duplicate = titles.duplicate_reason(row)
+            if duplicate and row["status"] in ("queued", "running"):
+                ctx.save(titles.KIND, key, dict(row, status="refused", holder=None, reason=duplicate), row["revision"])
+                return None
             return ctx.save(titles.KIND, key, dict(row, status="running", holder=self.holder, started=ctx.now), row["revision"])
         return self.store(change)
 
@@ -151,7 +156,15 @@ class Service:
                    windows=self.model.get("windows"), measured=int(self.probed) or None)
         if exchange_control.configured(self.home):
             row["instance"] = exchange_control.binding(self.home)["instance"]
-        write(self.home / titles.SIGN, json.dumps(row).encode())
+        path = self.home / titles.SIGN
+        # The service owns this file under its exclusive lock. Never skip a changed or final receipt.
+        payload = json.dumps({key:value for key, value in row.items() if key != "seen"}, sort_keys=True)
+        if self.last_pulse and not publication:
+            seen, previous = self.last_pulse
+            if 0 <= row["seen"] - seen < 10 and payload == previous and path.is_file():
+                return
+        write(path, json.dumps(row).encode())
+        self.last_pulse = row["seen"], payload
 
     # The exchange, with the key
 
@@ -318,9 +331,12 @@ class Service:
         if last.startswith("CHOOSE "):
             raise Choose(json.loads(last.removeprefix("CHOOSE ")))
         # Only an explicit answer refuses a title. A writer that was killed or that failed goes on later from what it kept, within the same allowance.
-        if last.startswith("NOT ACQUIRED "):
-            raise Refused(last.split(": ", 1)[-1])
-        raise Later(last.split(": ", 1)[-1] if last.startswith("LATER ") else f"the writer was cut, code {child.returncode}")
+        name = row["move"]["title"] if row.get("move") else row["title"]
+        for marker, fault in (("NOT ACQUIRED", Refused), ("LATER", Later)):
+            prefix = f"{marker} {name}: "
+            if last.startswith(prefix):
+                raise fault(last[len(prefix):])
+        raise Later(f"the writer was cut, code {child.returncode}")
 
     @staticmethod
     def launch(command, **options):
@@ -480,7 +496,8 @@ class Service:
         interrupted = bool(check) or message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
                                            "OS refused to start", "preparation refused", "OS stopped:",
                                            "publication receipt unresolved", "study mandate renewal required"))
-        waiting = not self.model["available"] and (check or not interrupted or message.startswith("the first draft was interrupted"))
+        waiting = (not self.model["available"] and not titles.published_receipt(message)
+                   and (check or not interrupted or message.startswith("the first draft was interrupted")))
         if waiting:
             self.close(row["id"], status="queued", reason=titles.readable(reason), begun=True)
         else:

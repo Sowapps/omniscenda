@@ -74,6 +74,30 @@ class Diagnostic(unittest.TestCase):
         self.assertEqual(result["attempts"][0]["failure"], "codex_timeout")
         self.assertEqual(result["next"], "wait-for-scheduled-retry")
 
+    def test_a_published_synonym_does_not_need_another_acquisition(self):
+        from acquisition_report import explain
+        from v1_titles import already, readable, view
+        row = dict(id="old", title="A", status="refused", reason=readable(already("Géothermie")))
+        result = explain(row, {}, 0)
+        self.assertEqual((result["cause"], result["existing"], result["next"]),
+                         ("already-published", "Géothermie", "read-existing-knowledge"))
+        masked = explain(dict(row, reason=readable(already("TCP/IP/OSI"))), {}, 0)
+        self.assertIsNone(masked["existing"])
+        self.assertEqual(masked["next"], "check-catalogue")
+        self.assertEqual(already("Et après…"), readable(already("Et après…")))
+        moved = view(dict(row, title="Chaleur", move=dict(title="Énergie : géothermie"),
+                          status="queued", reason="géothermie: " + row["reason"]))
+        self.assertNotIn("move", moved)
+        self.assertEqual(explain(moved, {}, 0)["existing"], "Géothermie")
+        tail = "a" * 140 + " /a/b"
+        clipped = view(dict(row, title="Chaleur", move=dict(title="Énergie : " + tail),
+                            status="queued", reason=readable(tail + ": " + already("b" * 170))))
+        result = explain(clipped, {}, 0)
+        self.assertEqual((result["cause"], result["existing"], result["next"]),
+                         ("possible-duplicate", None, "check-catalogue"))
+        self.assertIsNone(explain(dict(row, reason=row["reason"] + " more"), {}, 0)["existing"])
+        self.assertIsNone(explain(dict(row, status="delivered"), {}, 0)["existing"])
+
     def test_discovery_guide_never_kills_a_draft_check(self):
         from model_adapter import _Turn
         from types import SimpleNamespace

@@ -6,6 +6,7 @@ import time
 
 import host_room
 from study_run import REASONS, interrupted_check
+from v1_titles import VERIFY_CATALOGUE, existing_title, duplicate_reason
 from title_acquisition import MINUTES, TOKENS, plain, sense_path, study_of, title_id
 from v1_core import Problem, identifier
 from v1_investigation import measurements, read_private, study_path
@@ -83,7 +84,15 @@ def explain(row, details, now):
         cause = failure_code(reason[len(prefix):reason.index(end_mark)])
     elif reason.startswith(prefix) and reason.endswith(end_mark):
         cause = failure_code(reason[len(prefix):-1])
-    if status == "stopped":
+    duplicate = duplicate_reason(row) if status in ("refused", "queued", "running") else None
+    existing = existing_title(duplicate) if duplicate else None
+    if existing:
+        cause, action = "already-published", "read-existing-knowledge"
+    elif duplicate == VERIFY_CATALOGUE:
+        cause, action = "possible-duplicate", "check-catalogue"
+    elif duplicate:
+        cause, action = "already-published", "check-catalogue"
+    elif status == "stopped":
         cause, action = "operator-stop", "do-not-restart"
     elif status == "delivered":
         cause, action = None, "verify-transfer"
@@ -102,7 +111,7 @@ def explain(row, details, now):
     else:
         cause = cause or "unclassified"
         action = "inspect-interruption" if cause == "unclassified" else "check-provider-before-resuming"
-    return dict(id=row["id"], title=row["title"], status=status, cause=cause, check=check, next=action, started=started,
+    return dict(id=row["id"], title=row["title"], status=status, cause=cause, check=check, existing=existing, next=action, started=started,
                 elapsed=elapsed, tokens=row.get("tokens"), **details)
 
 

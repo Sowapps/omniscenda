@@ -235,6 +235,51 @@ class Titles(unittest.TestCase):
         self.service(acquire=lambda row: self.fail("started again")).step_write()
         self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "stopped")
 
+    def test_published_title_with_colon_is_not_retried_on_model_outage(self):
+        title = "Énergie : géothermie"
+        self.call("K02", FOUNDER, title=title)
+        answers = [dict(available=True, blockers=[]), dict(available=False, blockers=["outage"])]
+        end = "import sys; sys.exit(" + repr(f"NOT ACQUIRED {title}: " + v1_titles.already("Et après…")) + ")"
+        popen = sp.Popen
+        with patch.object(knowledge_service.sp, "Popen", lambda command, **options: popen([sys.executable, "-c", end], **options)):
+            self.service(probe=lambda: answers.pop(0)).step_write()
+        item = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(item["status"], "refused")
+        self.assertEqual(item["reason"], v1_titles.already("Et après…"))
+        from acquisition_report import explain
+        self.assertEqual(explain(item, {}, 0)["next"], "check-catalogue")
+
+    def test_legacy_foreign_duplicate_is_closed_before_launch(self):
+        item = self.call("K02", FOUNDER, title="Falaise")["items"][0]
+        service = self.service(acquire=lambda row: self.fail("duplicate launched"))
+        service.claim(item["id"])
+        service.close(item["id"], status="queued", reason=v1_titles.OTHER_EDITION, begun=True)
+        from acquisition_report import explain
+        queued = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(explain(queued, {}, 0)["next"], "check-catalogue")
+        service.step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "refused")
+
+    def test_legacy_cut_duplicate_with_colon_is_closed_before_launch(self):
+        item = self.call("K02", FOUNDER, title="Énergie : géothermie")["items"][0]
+        service = self.service(acquire=lambda row: self.fail("duplicate launched"))
+        service.claim(item["id"])
+        reason = "géothermie: " + v1_titles.already("Géothermie")
+        service.close(item["id"], status="running", reason=reason, begun=True)
+        from acquisition_report import explain
+        cut = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(explain(cut, {}, 0)["existing"], "Géothermie")
+        self.assertIsNone(v1_titles.duplicate_reason(dict(cut, title="Énergie : autre")))
+        service.step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "refused")
+
+    def test_active_requests_keep_creation_order_across_statuses(self):
+        rows = [(1, dict(status="running")), (2, dict(status="choice")), (3, dict(status="queued"))]
+        class Store:
+            def scan(self, kind, status):
+                return (pair for pair in rows if pair[1]["status"] == status)
+        self.assertEqual(list(v1_titles.active(Store())), [row for _, row in rows])
+
     def test_a_quota_reached_during_a_text_keeps_the_title_waiting(self):
         self.call("K02", FOUNDER, title="Levure")
         answers = [dict(available=True, blockers=[]), dict(available=False, blockers=["claude_limits_reached"])]
@@ -668,6 +713,25 @@ class Titles(unittest.TestCase):
         self.assertTrue(service.tidying())
         service.model = dict(available=False)
         self.assertFalse(service.tidying())
+
+    def test_pulse_coalesces_only_identical_live_status(self):
+        now = [int(time.time())]
+        service = self.service(clock=lambda: now[0])
+        with patch.object(knowledge_service, "write", wraps=knowledge_service.write) as record:
+            service.pulse()
+            service.pulse()
+            self.assertEqual(record.call_count, 1)
+            service.model["available"] = not service.model["available"]
+            service.pulse()
+            self.assertEqual(record.call_count, 2)
+            now[0] += 10
+            service.pulse()
+            self.assertEqual(record.call_count, 3)
+            (self.home / v1_titles.SIGN).unlink()
+            service.pulse()
+            self.assertEqual(record.call_count, 4)
+            service.sign(publication="closed")
+            self.assertEqual(record.call_count, 5)
 
     def test_one_title_at_a_time_while_someone_works(self):
         import activity
