@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
 
-En arithmétique, un nombre premier est un entier naturel strictement supérieur à 1 dont les seuls diviseurs positifs sont 1 et lui-même. Il existe une infinité de nombres premiers. Leur rôle tient notamment à la multiplication : tout entier supérieur à 1 se décompose en facteurs premiers d’une seule façon, à l’ordre des facteurs près. 〔1, 2, 3〕
+En arithmétique, un nombre premier est un [entier naturel](../../../../../8a/9e/09/8f/article-8a9e098fd885fb4e2234c875/README.md) strictement supérieur à 1 dont les seuls diviseurs positifs sont 1 et lui-même. Il existe une infinité de nombres premiers. Leur rôle tient notamment à la multiplication : tout entier supérieur à 1 se décompose en facteurs premiers d’une seule façon, à l’ordre des facteurs près. 〔1, 2, 3〕
 
 ## Diviseurs et nombres composés
 

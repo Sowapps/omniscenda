@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Calendriers](../../../../../navigation/astronomie/calendriers.md)
 
-Un solstice est l’instant où le Soleil, vu depuis la Terre, atteint sa position la plus au nord ou la plus au sud de l’équateur céleste, le prolongement de l’équateur terrestre dans le ciel. L’angle qui mesure cet écart s’appelle la déclinaison solaire : le solstice est l’instant où elle atteint l’un de ses extrêmes, et non la valeur de cet angle. Il y a deux solstices par an, l’un en juin et l’autre en décembre. 〔1〕
+Un solstice est l’instant où le [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md), vu depuis la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), atteint sa position la plus au nord ou la plus au sud de l’équateur céleste, le prolongement de l’équateur terrestre dans le ciel. L’angle qui mesure cet écart s’appelle la déclinaison solaire : le solstice est l’instant où elle atteint l’un de ses extrêmes, et non la valeur de cet angle. Il y a deux solstices par an, l’un en juin et l’autre en décembre. 〔1〕
 
 ## Inclinaison de la Terre
 
-L’axe de rotation de la Terre est incliné d’environ 23,44° par rapport à la perpendiculaire au plan de son orbite. Au fil de l’année, cette inclinaison favorise l’éclairement tantôt de l’hémisphère Nord, tantôt de l’hémisphère Sud. Près d’un solstice, la déclinaison du Soleil varie peu avant d’inverser son sens de variation. Ce changement ne suspend pas la course quotidienne du Soleil dans le ciel, qui résulte de la rotation de la Terre. Aux équinoxes, en revanche, le Soleil traverse l’équateur céleste au lieu d’atteindre un extrême. 〔1〕
+L’axe de rotation de la Terre est incliné d’environ 23,44° par rapport à la perpendiculaire au plan de son orbite. Au fil de l’année, cette inclinaison favorise l’éclairement tantôt de l’hémisphère Nord, tantôt de l’hémisphère Sud. Près d’un solstice, la déclinaison du Soleil varie peu avant d’inverser son sens de variation. Ce changement ne suspend pas la course quotidienne du Soleil dans le ciel, qui résulte de la rotation de la Terre. Aux [équinoxes](../../../../../24/59/a8/d8/article-2459a8d87143e0b29cf131d4/README.md), en revanche, le Soleil traverse l’équateur céleste au lieu d’atteindre un extrême. 〔1〕
 
 ## Solstice de juin et solstice de décembre
 

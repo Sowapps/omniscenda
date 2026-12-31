@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Analyse](../../../../../navigation/mathematiques/analyse.md)
 
-En analyse mathématique, le logarithme réel est la fonction réciproque de l’exponentielle de même base. La base est un nombre réel strictement positif, différent de 1. Le logarithme d’un nombre strictement positif est l’unique exposant réel auquel il faut élever cette base pour obtenir ce nombre. Le logarithme est ainsi défini sur les réels strictement positifs et prend toutes les valeurs réelles. 〔1, 2〕
+En analyse mathématique, le logarithme réel est la [fonction](../../../../../0b/3e/fa/61/article-0b3efa61993d8635bc8f8d94/README.md) réciproque de l’exponentielle de même base. La base est un [nombre réel](../../../../../c8/2c/1b/fc/article-c82c1bfcfc57899acf0aa886/README.md) strictement positif, différent de 1. Le logarithme d’un nombre strictement positif est l’unique exposant réel auquel il faut élever cette base pour obtenir ce nombre. Le logarithme est ainsi défini sur les réels strictement positifs et prend toutes les valeurs réelles. 〔1, 2〕
 
 ## Bases et variations
 

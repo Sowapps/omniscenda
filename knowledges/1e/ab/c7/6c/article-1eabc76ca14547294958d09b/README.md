@@ -14,7 +14,7 @@ Certaines églises romanes sont couvertes d’une charpente en bois, d’autres 
 
 ## Plans et usages des églises
 
-Le plan des églises répond aux besoins du culte et à la circulation des fidèles. Certaines n’ont pas de transept, la partie transversale qui donne à d’autres édifices leur plan en croix. Dans de grandes églises de pèlerinage, un déambulatoire, galerie qui contourne le chœur, dessert des chapelles disposées autour de celui-ci. Les visiteurs peuvent ainsi s’approcher des reliques sans traverser l’espace de célébration du maître-autel. À Cluny subsistent les vestiges d’un important centre monastique. D’après la restitution sur plans et fouilles présentée par Wikipédia, la troisième église abbatiale, dite Cluny III, mesurait 187 mètres, avant-nef comprise. Cet espace précède la nef. Le plan comportait deux transepts ainsi qu’un déambulatoire bordé de chapelles. 〔2, 3〕
+Le plan des églises répond aux besoins du culte et à la circulation des fidèles. Certaines n’ont pas de transept, la partie transversale qui donne à d’autres édifices leur plan en croix. Dans de grandes églises de pèlerinage, un déambulatoire, galerie qui contourne le chœur, dessert des chapelles disposées autour de celui-ci. Les visiteurs peuvent ainsi s’approcher des reliques sans traverser l’espace de célébration du maître-autel. À Cluny subsistent les vestiges d’un important centre monastique. D’après la restitution sur plans et fouilles présentée par Wikipédia, la troisième église abbatiale, dite Cluny III, mesurait 187 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md), avant-nef comprise. Cet espace précède la nef. Le plan comportait deux transepts ainsi qu’un déambulatoire bordé de chapelles. 〔2, 3〕
 
 ## Sculpture des portails
 

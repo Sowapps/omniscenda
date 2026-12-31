@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-La dérive des continents est le déplacement des masses continentales les unes par rapport aux autres au cours des temps géologiques. C’est un phénomène planétaire : des mouvements de l’ordre du centimètre par an peuvent déplacer les continents de milliers de kilomètres sur des millions d’années. L’expression désigne aussi l’hypothèse historique défendue par Alfred Wegener. La tectonique des plaques explique aujourd’hui le phénomène : les continents se déplacent avec les plaques rocheuses dont ils font partie. 〔1, 2, 3〕
+La dérive des continents est le déplacement des masses continentales les unes par rapport aux autres au cours des temps géologiques. C’est un phénomène planétaire : des mouvements de l’ordre du centimètre par an peuvent déplacer les continents de milliers de kilomètres sur des millions d’années. L’expression désigne aussi l’hypothèse historique défendue par Alfred Wegener. La [tectonique des plaques](../../../../../3e/15/0f/95/article-3e150f955bc308dabb1bfaa3/README.md) explique aujourd’hui le phénomène : les continents se déplacent avec les plaques rocheuses dont ils font partie. 〔1, 2, 3〕
 
 ## L’hypothèse de Wegener
 

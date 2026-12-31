@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
 
-Le lac Supérieur est l’un des Grands Lacs d’Amérique du Nord, façonnés par les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) de la dernière période glaciaire. À basses eaux, sa profondeur maximale atteint 406 m. Ses rives se partagent entre la province canadienne de l’Ontario et trois États américains : le Michigan, le Wisconsin et le Minnesota. Ses eaux s’écoulent vers le lac Huron par la rivière Sainte-Marie. 〔1, 2, 3, 4〕
+Le lac Supérieur est l’un des Grands Lacs d’Amérique du Nord, façonnés par les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) de la dernière [période glaciaire](../../../../../9b/7f/93/58/article-9b7f9358aa880c6464d1f4f8/README.md). À basses eaux, sa profondeur maximale atteint 406 m. Ses rives se partagent entre la province canadienne de l’Ontario et trois États américains : le Michigan, le Wisconsin et le Minnesota. Ses eaux s’écoulent vers le lac Huron par la rivière Sainte-Marie. 〔1, 2, 3, 4〕
 
 ## Superficie et volume
 

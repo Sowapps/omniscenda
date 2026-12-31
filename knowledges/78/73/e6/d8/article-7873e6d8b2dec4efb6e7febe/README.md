@@ -10,7 +10,7 @@ Depuis Toulouse, le canal monte jusqu’au seuil de Naurouze, puis descend vers 
 
 ## Alimentation en eau et navigation
 
-Au seuil de Naurouze, le bief de partage est le tronçon à niveau constant situé au point le plus haut du canal, entre ses deux versants. Pour y amener de l’eau, Pierre-Paul Riquet a fait capter des cours d’eau de la montagne Noire et conduire leurs eaux par des rigoles. En aval de Carcassonne, des prises dans plusieurs rivières, dont l’Aude et l’Hérault, complètent l’alimentation du canal. Les écluses permettent aux bateaux de passer d’un tronçon à un autre malgré les différences de niveau. Près de Béziers, les sas successifs de Fonseranes rattrapent la dénivellation vers la vallée de l’Orb. À Agde, l’écluse ronde permet aussi d’accéder à l’Hérault. 〔1〕
+Au seuil de Naurouze, le bief de partage est le tronçon à niveau constant situé au point le plus haut du canal, entre ses deux versants. Pour y amener de l’eau, Pierre-Paul Riquet a fait capter des cours d’eau de la montagne Noire et conduire leurs eaux par des rigoles. En aval de Carcassonne, des prises dans plusieurs rivières, dont l’Aude et l’[Hérault](../../../../../b1/f8/4c/db/article-b1f84cdb6169e6df2e5b1115/README.md), complètent l’alimentation du canal. Les écluses permettent aux bateaux de passer d’un tronçon à un autre malgré les différences de niveau. Près de Béziers, les sas successifs de Fonseranes rattrapent la dénivellation vers la vallée de l’Orb. À Agde, l’écluse ronde permet aussi d’accéder à l’Hérault. 〔1〕
 
 ## Construction et transformations
 

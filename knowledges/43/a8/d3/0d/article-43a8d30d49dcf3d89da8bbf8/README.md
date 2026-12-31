@@ -18,11 +18,11 @@ Lorsqu’on peut décomposer le polynôme en facteurs du premier degré dans l�
 
 ## Lecture graphique
 
-Pour des coefficients réels, la courbe de la fonction x ↦ ax² + bx + c est une parabole. Résoudre l’équation sur les réels revient à lire les abscisses des points où elle rencontre l’axe horizontal. Le signe du discriminant distingue trois configurations : la parabole coupe l’axe en deux points s’il est positif, le touche en son sommet s’il est nul, et ne le rencontre pas s’il est négatif. 〔3〕
+Pour des coefficients réels, la courbe de la [fonction](../../../../../0b/3e/fa/61/article-0b3efa61993d8635bc8f8d94/README.md) x ↦ ax² + bx + c est une parabole. Résoudre l’équation sur les réels revient à lire les abscisses des points où elle rencontre l’axe horizontal. Le signe du discriminant distingue trois configurations : la parabole coupe l’axe en deux points s’il est positif, le touche en son sommet s’il est nul, et ne le rencontre pas s’il est négatif. 〔3〕
 
 ## Repères historiques
 
-Des méthodes de résolution ont précédé la notation algébrique actuelle. En Inde, dans le Brāhmasphuṭasiddhānta de 628, Brahmagupta énonce en mots une règle pour une équation que l’on écrirait aujourd’hui ax² + bx = c. La règle combine les coefficients à l’aide d’une racine carrée et donne une valeur, sans énoncer les deux branches de la formule moderne. Au IXe siècle, al-Khwārizmī donne des règles visant les solutions positives et justifie géométriquement la méthode de complétion du carré. L’article « Algebra » de l’Encyclopædia Britannica de 1911 illustre un autre usage de l’équation du second degré : il s’en sert pour introduire les nombres complexes à partir d’un exemple sans racine réelle. 〔2, 1, 4〕
+Des méthodes de résolution ont précédé la notation algébrique actuelle. En Inde, dans le Brāhmasphuṭasiddhānta de 628, Brahmagupta énonce en mots une règle pour une équation que l’on écrirait aujourd’hui ax² + bx = c. La règle combine les coefficients à l’aide d’une racine carrée et donne une valeur, sans énoncer les deux branches de la formule moderne. Au IXe siècle, al-Khwārizmī donne des règles visant les solutions positives et justifie géométriquement la méthode de complétion du carré. L’article « Algebra » de l’Encyclopædia Britannica de 1911 illustre un autre usage de l’équation du second degré : il s’en sert pour introduire les [nombres complexes](../../../../../27/de/5b/dd/article-27de5bdd26b93a5ed9393f54/README.md) à partir d’un exemple sans racine réelle. 〔2, 1, 4〕
 
 ## Sources
 

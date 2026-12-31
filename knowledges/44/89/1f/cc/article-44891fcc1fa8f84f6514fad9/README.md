@@ -6,7 +6,7 @@ Le lac Ontario est un lac d’eau douce à la frontière du Canada et des États
 
 ## Relief et héritage glaciaire
 
-Le lac atteint 311 km dans sa plus grande longueur et 85 km dans sa plus grande largeur. Avec une profondeur moyenne de 86 m et un volume de 1 640 km³, il contient davantage d’eau que le lac Érié malgré sa superficie moindre. Lors de la dernière glaciation, la calotte de glace a approfondi une vallée préexistante. Pendant son retrait, la glace obstruait encore la vallée du Saint-Laurent. Les eaux, plus hautes qu’aujourd’hui, formaient le lac glaciaire Iroquois, qui se déversait vers l’Atlantique par les vallées de la Mohawk et de l’Hudson. D’anciennes plages et des versants façonnés par les vagues marquent encore cet ancien rivage à l’écart du lac actuel. 〔1〕
+Le lac atteint 311 km dans sa plus grande longueur et 85 km dans sa plus grande largeur. Avec une profondeur moyenne de 86 m et un volume de 1 640 km³, il contient davantage d’eau que le lac Érié malgré sa superficie moindre. Lors de la dernière [glaciation](../../../../../9b/7f/93/58/article-9b7f9358aa880c6464d1f4f8/README.md), la calotte de glace a approfondi une vallée préexistante. Pendant son retrait, la glace obstruait encore la vallée du Saint-Laurent. Les eaux, plus hautes qu’aujourd’hui, formaient le lac glaciaire Iroquois, qui se déversait vers l’Atlantique par les vallées de la Mohawk et de l’Hudson. D’anciennes plages et des versants façonnés par les vagues marquent encore cet ancien rivage à l’écart du lac actuel. 〔1〕
 
 ## Niveaux d’eau et climat
 

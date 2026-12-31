@@ -10,7 +10,7 @@ Le plan d’eau s’étend sur 57 800 km². À basses eaux, sa profondeur moyenn
 
 ## Origine glaciaire et bassin versant
 
-Le Michigan appartient à un ensemble de lacs façonnés par les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) de la dernière période glaciaire. Son [bassin versant](../../../../../ba/50/a2/bd/article-ba50a2bdbcbf58cd2149b51b/README.md) est de superficie voisine de ceux du lac Supérieur et du lac Huron. 〔1, 2〕
+Le Michigan appartient à un ensemble de lacs façonnés par les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) de la dernière [période glaciaire](../../../../../9b/7f/93/58/article-9b7f9358aa880c6464d1f4f8/README.md). Son [bassin versant](../../../../../ba/50/a2/bd/article-ba50a2bdbcbf58cd2149b51b/README.md) est de superficie voisine de ceux du lac Supérieur et du lac Huron. 〔1, 2〕
 
 ## Périmètre et relief du fond
 

@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Langues](../../../../../navigation/langues/README.md) · [Écritures](../../../../../navigation/langues/ecritures.md)
 
-Les hiéroglyphes égyptiens sont les signes du système d’écriture qui servait à noter la langue de l’Égypte antique. Leurs formes figuratives évoquent notamment des êtres vivants et des objets, mais elles ne se lisent pas comme une suite d’images : selon son emploi, un signe peut noter des consonnes, représenter un mot ou en préciser la catégorie de sens. Cette écriture est attestée dès la fin du IVe millénaire avant notre ère et reste en usage jusqu’à l’époque romaine. 〔1, 2〕
+Les hiéroglyphes égyptiens sont les signes du système d’écriture qui servait à noter la langue de l’[Égypte antique](../../../../../73/53/32/2b/article-7353322b535fb6ffa045c44a/README.md). Leurs formes figuratives évoquent notamment des êtres vivants et des objets, mais elles ne se lisent pas comme une suite d’images : selon son emploi, un signe peut noter des consonnes, représenter un mot ou en préciser la catégorie de sens. Cette écriture est attestée dès la fin du IVe millénaire avant notre ère et reste en usage jusqu’à l’époque romaine. 〔1, 2〕
 
 ## Un répertoire qui évolue
 
-Les dessins des signes s’inspirent entre autres des animaux, des plantes, des parties du corps et des objets familiers. Le répertoire n’est pas resté fixe : la synthèse de Wikipédia en français indique environ 700 signes pour les périodes de l’Ancien, du Moyen et du Nouvel Empire et plus de 6 000 pour l’époque gréco-romaine. Ces chiffres décrivent des répertoires d’époques différentes, non le nombre de signes que l’on rencontre dans une inscription. 〔2〕
+Les dessins des signes s’inspirent entre autres des animaux, des plantes, des parties du corps et des objets familiers. Le répertoire n’est pas resté fixe : la synthèse de Wikipédia en [français](../../../../../21/37/91/58/article-21379158fd4b927223a49c24/README.md) indique environ 700 signes pour les périodes de l’Ancien, du Moyen et du Nouvel Empire et plus de 6 000 pour l’époque gréco-romaine. Ces chiffres décrivent des répertoires d’époques différentes, non le nombre de signes que l’on rencontre dans une inscription. 〔2〕
 
 ## La notation des sons
 

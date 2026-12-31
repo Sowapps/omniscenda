@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Instruments](../../../../../navigation/techniques/instruments.md)
 
-Le cadran solaire est un instrument de mesure du temps qui utilise la course apparente du Soleil. Sans correction, il indique l’heure solaire vraie du lieu. Sur un cadran à ombre, une pièce appelée gnomon projette une ombre sur une surface graduée. La position de cette ombre parmi les repères donne l’heure. L’instrument existe sous des formes portatives aussi bien que monumentales. 〔1, 2〕
+Le cadran solaire est un instrument de mesure du temps qui utilise la course apparente du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Sans correction, il indique l’heure solaire vraie du lieu. Sur un cadran à ombre, une pièce appelée gnomon projette une ombre sur une surface graduée. La position de cette ombre parmi les repères donne l’heure. L’instrument existe sous des formes portatives aussi bien que monumentales. 〔1, 2〕
 
 ## Ombre et graduations
 
-Au cours de la journée, la rotation de la Terre fait paraître le Soleil mobile dans le ciel. L’ombre se déplace alors sur la table, c’est-à-dire la surface qui porte les graduations. Sur les modèles qui se lisent à l’ombre d’une arête du gnomon, cette arête s’appelle le style. On lit l’heure en repérant son ombre par rapport aux lignes horaires. D’autres modèles se lisent à la position de l’ombre d’un point du gnomon. La table peut être plane ou courbe. Faute de lumière solaire directe, le cadran à ombre ne donne pas de lecture. 〔1, 3〕
+Au cours de la journée, la rotation de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) fait paraître le Soleil mobile dans le ciel. L’ombre se déplace alors sur la table, c’est-à-dire la surface qui porte les graduations. Sur les modèles qui se lisent à l’ombre d’une arête du gnomon, cette arête s’appelle le style. On lit l’heure en repérant son ombre par rapport aux lignes horaires. D’autres modèles se lisent à la position de l’ombre d’un point du gnomon. La table peut être plane ou courbe. Faute de lumière solaire directe, le cadran à ombre ne donne pas de lecture. 〔1, 3〕
 
 ## Formes et orientation
 

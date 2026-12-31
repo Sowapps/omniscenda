@@ -14,7 +14,7 @@ Des dispositifs apparentés précèdent les arcs-boutants visibles des églises 
 
 ## Évacuation des eaux de pluie
 
-Le dessus d’un arc-boutant peut aussi servir à éloigner l’eau de pluie du bâtiment. Viollet-le-Duc décrit dans la nef de la cathédrale d’Amiens un canal aménagé sur l’arc supérieur : il reçoit l’eau recueillie au bord du grand toit et la conduit vers l’extrémité basse de l’arc, où des gargouilles la rejettent. 〔2〕
+Le dessus d’un arc-boutant peut aussi servir à éloigner l’[eau de pluie](../../../../../49/bb/6f/5a/article-49bb6f5ae972c2c113d94094/README.md) du bâtiment. Viollet-le-Duc décrit dans la nef de la cathédrale d’Amiens un canal aménagé sur l’arc supérieur : il reçoit l’eau recueillie au bord du grand toit et la conduit vers l’extrémité basse de l’arc, où des gargouilles la rejettent. 〔2〕
 
 ## Étaiement après un incendie
 

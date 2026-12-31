@@ -14,5 +14,6 @@
 - [Polder](../../c8/a4/35/4e/article-c8a4354e10beccbc8747c728/README.md)
 - [Roche métamorphique](../../f9/8a/97/54/article-f98a9754342940bb14d95e92/README.md)
 - [Ruffes du Lodévois](../../1c/75/99/b9/article-1c7599b9f6da3dec0e99f300/README.md)
+- [Tectonique des plaques](../../3e/15/0f/95/article-3e150f955bc308dabb1bfaa3/README.md)
 - [Volcan bouclier](../../b9/b7/4e/b4/article-b9b74eb494d55014cf7c5349/README.md)
 - [Échelle de Richter](../../d4/c0/f3/0f/article-d4c0f30f33f1c2464eb9e30c/README.md)

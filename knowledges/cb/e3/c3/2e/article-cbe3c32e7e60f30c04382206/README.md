@@ -10,7 +10,7 @@ Pour obtenir un point de la courbe, on combine les points de contrôle en leur a
 
 ## Degré et subdivision
 
-Avec deux points de contrôle, la forme linéaire trace le segment qui les relie. La forme quadratique utilise trois points et la forme cubique, quatre. Ces appellations désignent le degré de la représentation en polynômes de Bernstein : les polynômes qui donnent les coordonnées peuvent se réduire à un degré inférieur. Inversement, une élévation de degré donne une nouvelle suite de points de contrôle sans changer la courbe. L’algorithme de de Casteljau permet de scinder la courbe en deux portions de Bézier qui, mises bout à bout, redonnent exactement le tracé initial. 〔3, 1, 4〕
+Avec deux points de contrôle, la forme linéaire trace le segment qui les relie. La forme quadratique utilise trois points et la forme cubique, quatre. Ces appellations désignent le degré de la représentation en polynômes de Bernstein : les polynômes qui donnent les coordonnées peuvent se réduire à un degré inférieur. Inversement, une élévation de degré donne une nouvelle suite de points de contrôle sans changer la courbe. L’[algorithme](../../../../../19/f1/45/85/article-19f145857554f60ea0360329/README.md) de de Casteljau permet de scinder la courbe en deux portions de Bézier qui, mises bout à bout, redonnent exactement le tracé initial. 〔3, 1, 4〕
 
 ## Des carrosseries à la conception assistée
 
@@ -18,7 +18,7 @@ La base de Bernstein est antérieure à son usage en dessin industriel : Sergeï
 
 ## Contours et trajectoires
 
-Un tracé complexe peut être composé de plusieurs portions de faible degré. Un raccord sans angle demande, lorsque les tangentes existent, que les portions se rejoignent avec la même direction de parcours. Selon l’usage, on impose aussi que la courbure soit continue au raccord. La courbure mesure la variation de la direction de la tangente par unité de distance parcourue le long du tracé. Dans une étude publiée en 2025 dans PLOS One, les auteurs utilisent des courbes de Bézier pour esquisser et retoucher les contours d’un modèle avant de construire ses surfaces. Dans une étude publiée en 2023 dans Sensors sur des engins à roues, les auteurs optimisent les paramètres de forme des portions de Bézier pour réduire le temps de parcours dans un espace plan sans obstacle. Pour chaque trajet évalué, ils calculent un profil de vitesse sous contraintes de vitesse, d’accélération et de dérivée temporelle de l’accélération. 〔1, 5, 2〕
+Un tracé complexe peut être composé de plusieurs portions de faible degré. Un raccord sans angle demande, lorsque les tangentes existent, que les portions se rejoignent avec la même direction de parcours. Selon l’usage, on impose aussi que la courbure soit continue au raccord. La courbure mesure la variation de la direction de la tangente par unité de distance parcourue le long du tracé. Dans une étude publiée en 2025 dans PLOS One, les auteurs utilisent des courbes de Bézier pour esquisser et retoucher les contours d’un modèle avant de construire ses surfaces. Dans une étude publiée en 2023 dans Sensors sur des engins à roues, les auteurs optimisent les paramètres de forme des portions de Bézier pour réduire le temps de parcours dans un espace plan sans obstacle. Pour chaque trajet évalué, ils calculent un profil de [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) sous contraintes de vitesse, d’[accélération](../../../../../89/e6/6d/9b/article-89e66d9b8dd8f5c3f9aac6e6/README.md) et de dérivée temporelle de l’accélération. 〔1, 5, 2〕
 
 ## Sources
 

@@ -22,7 +22,7 @@ Dans un méandre, c’est-à-dire une boucle du cours d’eau, le recul de la ri
 
 ## Crues et aménagements
 
-Une crue peut creuser le lit et faire reculer les berges au point d’endommager des infrastructures. Une étude publiée en 2025 dans Nature a analysé la crue de 2021 dans la Meuse, sur le tronçon frontalier entre la Belgique et les Pays-Bas. Selon les auteurs, le courant a accéléré dans les passages restés étroits après les travaux d’élargissement et y a formé des dunes sur le fond du chenal. Leurs creux ont percé la couche protectrice de graviers, que le soulèvement du terrain avait localement amincie. Les sables sous-jacents, plus faciles à éroder, ont alors été exposés au courant, qui y a creusé des fosses, dont l’une dépassait 15 m de profondeur. 〔3〕
+Une crue peut creuser le lit et faire reculer les berges au point d’endommager des infrastructures. Une étude publiée en 2025 dans [Nature](../../../../../8d/1d/e5/03/article-8d1de5039ca81e917114e264/README.md) a analysé la crue de 2021 dans la Meuse, sur le tronçon frontalier entre la Belgique et les Pays-Bas. Selon les auteurs, le courant a accéléré dans les passages restés étroits après les travaux d’élargissement et y a formé des dunes sur le fond du chenal. Leurs creux ont percé la couche protectrice de graviers, que le soulèvement du terrain avait localement amincie. Les [sables](../../../../../92/c7/c5/fc/article-92c7c5fc1c0ecb6e649ab4ca/README.md) sous-jacents, plus faciles à éroder, ont alors été exposés au courant, qui y a creusé des fosses, dont l’une dépassait 15 m de profondeur. 〔3〕
 
 ## Sources
 

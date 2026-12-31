@@ -10,7 +10,7 @@ Le [bassin versant](../../../../../ba/50/a2/bd/article-ba50a2bdbcbf58cd2149b51b/
 
 ## Histoire du lac et de ses noms
 
-Le lac s’est asséché durant la dernière glaciation. Vers la fin de celle-ci, son bassin s’est progressivement rempli : les zones humides et les eaux peu profondes ont précédé la formation du lac profond. Parmi ses noms locaux figurent Nam Lolwe en dholuo et Nalubaale en luganda. En 1858, l’explorateur britannique John Hanning Speke atteignit la rive méridionale et donna au lac le nom de la reine Victoria. Il pensait avoir trouvé la source du Nil, ce que contestait son compagnon d’expédition Richard Francis Burton. 〔5, 4〕
+Le lac s’est asséché durant la dernière [glaciation](../../../../../9b/7f/93/58/article-9b7f9358aa880c6464d1f4f8/README.md). Vers la fin de celle-ci, son bassin s’est progressivement rempli : les zones humides et les eaux peu profondes ont précédé la formation du lac profond. Parmi ses noms locaux figurent Nam Lolwe en dholuo et Nalubaale en luganda. En 1858, l’explorateur britannique John Hanning Speke atteignit la rive méridionale et donna au lac le nom de la reine Victoria. Il pensait avoir trouvé la source du Nil, ce que contestait son compagnon d’expédition Richard Francis Burton. 〔5, 4〕
 
 ## Variations du niveau
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-Une éclipse de Soleil est un phénomène astronomique au cours duquel la Lune passe entre le Soleil et la Terre et masque tout ou partie du disque solaire vu depuis le sol. Cette occultation ne touche qu’une partie de la surface terrestre : pour un même événement, l’aspect du Soleil dépend de l’endroit d’où on l’observe. 〔1〕
+Une éclipse de Soleil est un phénomène astronomique au cours duquel la [Lune](../../../../../91/4d/76/3e/article-914d763e7e371008c1d8bc66/README.md) passe entre le [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) et la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) et masque tout ou partie du disque solaire vu depuis le sol. Cette occultation ne touche qu’une partie de la surface terrestre : pour un même événement, l’aspect du Soleil dépend de l’endroit d’où on l’observe. 〔1〕
 
 ## Alignement et déplacement de l’ombre
 
