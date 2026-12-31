@@ -1,10 +1,47 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "0ffc832dca02c16cc571869af93a79b0674ee861f47556d92b644cbea6153938": [
+      [
+        74,
+        78,
+        "article-914d763e7e371008c1d8bc66"
+      ],
+      [
+        94,
+        100,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        107,
+        112,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {
+    "0ffc832dca02c16cc571869af93a79b0674ee861f47556d92b644cbea6153938": [
+      [
+        16,
+        22,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "7848914225488d544336b3cefe9461dfdc5b8d46a69ff53822c5e632ab02f4ac": [
+      [
+        63,
+        67,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ]
+  },
   "names": {
     "title": "Éclipse de Soleil",
+    "proper": false,
     "forms": [
-      "éclipse solaire"
+      "Éclipse de Soleil",
+      "éclipse solaire",
+      "éclipses solaires",
+      "éclipses de Soleil"
     ]
   }
 }
