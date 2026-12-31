@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En géomorphologie, l’érosion fluviale est le processus par lequel les cours d’eau arrachent et emportent des matériaux de leur lit et de leurs berges.",
+  "navigation": {
+    "trails": {
+      "source-1ad4cb3a7cd5c8ba5bc2091a": {
+        "via": "europepmc",
+        "passage": "PMC4193863 body 6",
+        "pmc": "PMC4193863",
+        "doi": "10.1371/journal.pone.0110170",
+        "journal": "PLoS ONE",
+        "year": "2014"
+      },
+      "source-81bdccdfb1262258331fccd2": {
+        "via": "europepmc",
+        "passage": "PMC11373594 abstract 1",
+        "pmc": "PMC11373594",
+        "doi": "10.1126/sciadv.adi5560",
+        "journal": "Science Advances",
+        "year": "2024"
+      },
+      "source-cf19756cb3f141c230243544": {
+        "via": "europepmc",
+        "passage": "PMC12350176 abstract 1",
+        "pmc": "PMC12350176",
+        "doi": "10.1038/s41586-025-09305-3",
+        "journal": "Nature",
+        "year": "2025"
+      },
+      "source-8319622fc5e306bd16163cef": {
+        "via": "europepmc",
+        "passage": "PMC12268263 body 1",
+        "pmc": "PMC12268263",
+        "doi": "10.1073/pnas.2506462122",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2025"
+      },
+      "source-ffaae17a70fa9ffaec806973": {
+        "via": "europepmc",
+        "passage": "PMC6353627 body 12",
+        "pmc": "PMC6353627",
+        "doi": "10.1126/sciadv.aav2366",
+        "journal": "Science Advances",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/cours-d-eau",
+  "alias": "erosion-fluviale",
+  "filename": "article-578a07c5600f5c81b701ff1f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c4122175b2dfac6ef2241b7c319bdc65defff2aabcc46432b5140176272eb498",
+    "layout.json": "9289d92f1d5d23d93532024d4ee424c56e861034a034d2b673f24b5fa31e24b2",
+    "links.json": "450c5629994cbcc13f9cd6085649b3e9ac070039eb7d8054e28e611601e06995",
+    "record.json": "a0b44529e621326f726efac90f0613ed5d7f1212cce6432d7885dc965cbb729c"
+  }
+}
