@@ -1,0 +1,25 @@
+{
+  "texts": {},
+  "refused": {
+    "16168fa56dffad63597084114582ed4ebe8f027c5deb9b3461251dc040f73d70": [
+      [
+        227,
+        248,
+        "article-4534ad8b783bd4d8e9be5064"
+      ],
+      [
+        465,
+        486,
+        "article-4534ad8b783bd4d8e9be5064"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Température de couleur",
+    "proper": false,
+    "forms": [
+      "Température de couleur",
+      "températures de couleur"
+    ]
+  }
+}
