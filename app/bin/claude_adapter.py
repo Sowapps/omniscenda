@@ -336,6 +336,9 @@ class _Turn:
         if kind == "system" and detail == "init":
             self._opened(event)
         elif kind == "system" and detail == "compact_boundary":
+            refresh = getattr(self.research, "context_compacted", None)
+            if refresh is not None:
+                refresh()
             self.telemetry["compaction_events"] = (self.telemetry["compaction_events"] or 0) + 1
         elif kind == "rate_limit_event":
             info = event.get("rate_limit_info") or {}

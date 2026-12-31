@@ -571,6 +571,8 @@ class _Turn:
         if item["type"] == "contextCompaction" and (completed or snapshot):
             item_id = item.get("id")
             if type(item_id) is str and item_id:
+                if item_id not in self.compactions:
+                    self._refresh_evidence()
                 self.compactions.add(item_id)
                 self.telemetry["compaction_events"] = len(self.compactions)
         if item["type"] != "agentMessage" or not completed:
@@ -625,10 +627,20 @@ class _Turn:
             value = last.get(key) if type(last) is dict else None
             self.telemetry[name] = value if type(value) is int and 0 <= value <= _MAX_SAFE_INT else None
 
+    def _refresh_evidence(self):
+        refresh = getattr(self.research, "context_compacted", None)
+        if refresh is not None:
+            refresh()
+
     def notification(self, message):
         if "id" in message:
             raise _Unavailable("codex_protocol_invalid")
         method = message.get("method")
+        if method == "thread/compacted":
+            params = message.get("params")
+            if type(params) is dict and params.get("threadId") == self.thread_id and not self.completed:
+                self._refresh_evidence()
+            return
         if method == "thread/tokenUsage/updated":
             params = message.get("params")
             if type(params) is dict and params.get("threadId") == self.thread_id:
