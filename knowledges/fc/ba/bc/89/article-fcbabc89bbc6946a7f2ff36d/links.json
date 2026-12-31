@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "03139d0cd072f30ab64dad292f0b51aef11e3aa2761f6f424f91e95df43ec89f": [
+      [
+        89,
+        96,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
+  "refused": {
+    "0dce5beeaa239a48072ff01bb66c50d26159c982a229cde0c7eed85437be2a0d": [
+      [
+        235,
+        244,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Tapisserie de Bayeux",
+    "proper": true,
+    "forms": [
+      "Tapisserie de Bayeux",
+      "Tapisserie de la reine Mathilde"
+    ]
+  }
+}

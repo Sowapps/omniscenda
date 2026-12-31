@@ -1,0 +1,139 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-fcbabc89bbc6946a7f2ff36d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La Tapisserie de Bayeux est une broderie narrative du XIe siècle, longue de près de 70 mètres. Elle raconte les événements qui mènent à la conquête de l’Angleterre par Guillaume, duc de Normandie, et à sa victoire sur le roi Harold à Hastings en 1066. Habituellement présentée à Bayeux, en Normandie, elle est exposée au British Museum, à Londres, alors que son musée est fermé pour rénovation.",
+  "leadRefs": [
+    "source-1b57f7e9bec2b82b9ae29abc",
+    "source-0664a6532e49251e9f90e73d",
+    "source-7ca139d7957a2d26af4d2c84"
+  ],
+  "policy": {
+    "attribution": "Tapisserie de Bayeux",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un récit brodé sur toile",
+      "refs": [
+        "source-1b57f7e9bec2b82b9ae29abc",
+        "source-250b8f18f70f58ff13c2bdab"
+      ],
+      "text": "Malgré son nom usuel de « tapisserie », l’œuvre est une broderie : les figures ne sont pas formées en tissant l’étoffe, mais cousues à l’aiguille avec des fils de laine sur une toile de lin déjà tissée. Le point de tige sert notamment à tracer les contours et les lettres ; le point de couchage, aussi appelé point de Bayeux, sert à remplir les surfaces.\n\nL’action suit une bande centrale où de courtes inscriptions latines identifient les personnages ou indiquent ce qui se passe. Les bordures supérieure et inférieure accueillent des animaux, des fables et des scènes de travaux agricoles. Elles ne sont pas toujours séparées de l’action : pendant la bataille, des corps et des armes jonchent la bordure inférieure."
+    },
+    {
+      "heading": "Du serment à la bataille",
+      "refs": [
+        "source-afe43666b5a66220b0a803d9",
+        "source-250b8f18f70f58ff13c2bdab",
+        "source-1b57f7e9bec2b82b9ae29abc"
+      ],
+      "text": "Au début du récit, Harold traverse la Manche. Il combat ensuite aux côtés de Guillaume en Bretagne et lui prête serment sur des reliques. Après la mort du roi Édouard le Confesseur, Harold est couronné roi d’Angleterre. Dans le récit brodé, le serment précède cette accession au trône ; le rapprochement des deux épisodes ne suffit pas à établir ce que Harold aurait promis.\n\nGuillaume fait préparer une flotte, débarque en Angleterre et affronte l’armée de Harold à Hastings. Les dernières scènes conservées montrent la mort de Harold et la fuite des Anglais. La fin de la broderie est perdue. Le chercheur Norton a notamment proposé qu’elle montrait le couronnement de Guillaume."
+    },
+    {
+      "heading": "Origines et lien avec Bayeux",
+      "refs": [
+        "source-1b57f7e9bec2b82b9ae29abc"
+      ],
+      "text": "La broderie aurait été réalisée en Angleterre dans les décennies qui ont suivi la conquête. D’après la synthèse de Wikipédia en anglais, des analyses savantes du XXe siècle ont désigné comme probable commanditaire Odon, évêque de Bayeux et demi-frère de Guillaume, que l’on voit rallier les troupes normandes pendant la bataille. Selon cette même synthèse, si l’on retient l’hypothèse d’une commande par Odon, la plupart des chercheurs privilégient Canterbury ou ses environs comme lieu de fabrication, notamment en raison des ressemblances avec des manuscrits enluminés liés à la ville.\n\nLe premier témoignage écrit connu est un inventaire de la cathédrale de Bayeux, daté de 1476. Il atteste que l’œuvre faisait alors partie du trésor de la cathédrale, sans établir qu’elle ait été fabriquée à Bayeux ni conçue à l’origine pour cet édifice."
+    },
+    {
+      "heading": "Conservation et présentation au public",
+      "refs": [
+        "source-250b8f18f70f58ff13c2bdab",
+        "source-7ca139d7957a2d26af4d2c84",
+        "source-0664a6532e49251e9f90e73d"
+      ],
+      "text": "La broderie a été inscrite en 2007 au registre international Mémoire du monde de l’UNESCO. Les travaux de rénovation de son musée à Bayeux ont conduit à la fermeture de celui-ci et au déplacement de l’œuvre. Le ministère français de la Culture a confirmé ce premier prêt au British Museum, à Londres, où l’œuvre est exposée depuis septembre 2026. L’exposition doit se poursuivre jusqu’en juillet 2027."
+    }
+  ],
+  "slug": "article-fcbabc89bbc6946a7f2ff36d",
+  "sources": [
+    {
+      "edition": "web-8a52731b3e2e1496 · 2026-12-31 · 4c67b051cae00bb93e06c622bfdc658b8df9899005957a71e1f7d8df56b98ac7",
+      "id": "source-1b57f7e9bec2b82b9ae29abc",
+      "locator": "https://en.wikipedia.org/wiki/Bayeux_Tapestry",
+      "policy": {
+        "attribution": "Bayeux Tapestry - Wikipedia · web-8a52731b3e2e1496 · 2026-12-31 · 4c67b051cae00bb93e06c622bfdc658b8df9899005957a71e1f7d8df56b98ac7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bayeux Tapestry - Wikipedia · web-8a52731b3e2e1496 · 2026-12-31 · 4c67b051cae00bb93e06c622bfdc658b8df9899005957a71e1f7d8df56b98ac7",
+      "url": ""
+    },
+    {
+      "edition": "web-24d2aaa070724265 · 2026-12-31 · 11a0de440142c98a7a6ad04602cc9e0408d01321b95bc944840e8733e61868bf",
+      "id": "source-0664a6532e49251e9f90e73d",
+      "locator": "https://www.normandie-tourisme.fr/temps-fort/millenaire-guillaume-2027/",
+      "policy": {
+        "attribution": "MILLENIUM 2027 - Année européenne des Normands - Normandie Tourisme · web-24d2aaa070724265 · 2026-12-31 · 11a0de440142c98a7a6ad04602cc9e0408d01321b95bc944840e8733e61868bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "MILLENIUM 2027 - Année européenne des Normands - Normandie Tourisme · web-24d2aaa070724265 · 2026-12-31 · 11a0de440142c98a7a6ad04602cc9e0408d01321b95bc944840e8733e61868bf",
+      "url": ""
+    },
+    {
+      "edition": "web-f9835be2c5abe8ef · 2026-12-31 · 193aeb446186490a60bfeb8c1435ea911c3367a622ed512a0e63da48e07c42f2",
+      "id": "source-7ca139d7957a2d26af4d2c84",
+      "locator": "https://www.culture.gouv.fr/",
+      "policy": {
+        "attribution": "Ministère de la Culture | Ministère de la Culture · web-f9835be2c5abe8ef · 2026-12-31 · 193aeb446186490a60bfeb8c1435ea911c3367a622ed512a0e63da48e07c42f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ministère de la Culture | Ministère de la Culture · web-f9835be2c5abe8ef · 2026-12-31 · 193aeb446186490a60bfeb8c1435ea911c3367a622ed512a0e63da48e07c42f2",
+      "url": ""
+    },
+    {
+      "edition": "web-c7e56c93fa178e1f · 2026-12-31 · cb2c66ac395f2f5c66174034f88c42795cace7387867123a7ee9b28ac4a09acb",
+      "id": "source-250b8f18f70f58ff13c2bdab",
+      "locator": "https://fr.wikipedia.org/wiki/Tapisserie_de_Bayeux",
+      "policy": {
+        "attribution": "Tapisserie de Bayeux — Wikipédia · web-c7e56c93fa178e1f · 2026-12-31 · cb2c66ac395f2f5c66174034f88c42795cace7387867123a7ee9b28ac4a09acb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tapisserie de Bayeux — Wikipédia · web-c7e56c93fa178e1f · 2026-12-31 · cb2c66ac395f2f5c66174034f88c42795cace7387867123a7ee9b28ac4a09acb",
+      "url": ""
+    },
+    {
+      "edition": "web-f6c4e8c569c3de41 · 2026-12-31 · d82e8efa245b836786a17da145e2ff17ae6d84d0437a2e1be3e46e0ada4b20d5",
+      "id": "source-afe43666b5a66220b0a803d9",
+      "locator": "https://www.readingmuseum.org.uk/bayeux-tapestry",
+      "policy": {
+        "attribution": "Britain's Bayeux Tapestry | Reading Museum · web-f6c4e8c569c3de41 · 2026-12-31 · d82e8efa245b836786a17da145e2ff17ae6d84d0437a2e1be3e46e0ada4b20d5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Britain's Bayeux Tapestry | Reading Museum · web-f6c4e8c569c3de41 · 2026-12-31 · d82e8efa245b836786a17da145e2ff17ae6d84d0437a2e1be3e46e0ada4b20d5",
+      "url": ""
+    }
+  ],
+  "title": "Tapisserie de Bayeux",
+  "type": "Article"
+}
