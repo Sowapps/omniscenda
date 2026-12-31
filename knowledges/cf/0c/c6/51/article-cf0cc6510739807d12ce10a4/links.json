@@ -1,9 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "3b9a4452f5f3a4c015b81ad931add00b79cc9714a7e158e2196efb264474da4a": [
+      [
+        417,
+        428,
+        "article-03c60666cae628eef97dee01"
+      ]
+    ]
+  },
+  "refused": {
+    "55d91e9ec973047ec2c0f49b97be9e5678c51570240f40e4bb826f183fa045a3": [
+      [
+        637,
+        645,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "901791d2097e6a125bdcb2876b3b8cc2f46bab15f0a4a7cc5eafaa67d262f38b": [
+      [
+        14,
+        25,
+        "article-03c60666cae628eef97dee01"
+      ],
+      [
+        432,
+        438,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "dc83bfcff718ea473402606cd56c73a46c5bb3157f4885bfd927a1bf2ae1567b": [
+      [
+        34,
+        40,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Diffraction de la lumière",
+    "proper": false,
     "forms": [
+      "Diffraction de la lumière",
       "diffraction lumineuse",
       "diffraction optique"
     ]
