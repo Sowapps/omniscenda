@@ -1,9 +1,25 @@
 {
-  "texts": {},
+  "texts": {
+    "67cbec6955983434a02d265674dc4d6030e066b54e3f00a2bb9947c81a15a6cc": [
+      [
+        53,
+        61,
+        "article-0b3efa61993d8635bc8f8d94"
+      ],
+      [
+        125,
+        137,
+        "article-c82c1bfcfc57899acf0aa886"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Logarithme",
+    "proper": false,
     "forms": [
+      "Logarithme",
+      "logarithmes",
       "fonction logarithme",
       "log"
     ]
