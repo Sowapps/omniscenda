@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "Le canal du Midi est une voie navigable artificielle du sud de la France qui relie Toulouse à l’étang de Thau.",
+  "navigation": {
+    "trails": {
+      "source-3592be961f3c22d42940bdf1": {
+        "passage": "paragraph 11"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/cours-d-eau",
+  "alias": "canal-du-midi",
+  "filename": "article-7873e6d8b2dec4efb6e7febe.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ec36107c3bddd0d15bf989b0df47bc2cc398987169c42d8ade2d264f558e55b9",
+    "layout.json": "3c6f140d55b7afd6e80fc1a15f87f10992c7fb5813073eabf637ced2f1731eef",
+    "links.json": "4b90a6d6abf0d3321b3f862f8ab75b936624051b18f06b65c66b14496c1c8709",
+    "record.json": "d0d3ba692f49cfd7be0ad88a03ef19fd5c02323c800e86c3644ead266ec0ce9c"
+  }
+}
