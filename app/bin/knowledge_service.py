@@ -123,8 +123,9 @@ class Service:
             if row.get("stop"):
                 ctx.save(titles.KIND, key, dict(row, status="stopped", reason="Stopped by request"), row["revision"])
                 return None
-            if row["status"] == "queued" and titles.published_receipt(row.get("reason")):
-                ctx.save(titles.KIND, key, dict(row, status="refused"), row["revision"])
+            duplicate = titles.duplicate_reason(row)
+            if duplicate and row["status"] in ("queued", "running"):
+                ctx.save(titles.KIND, key, dict(row, status="refused", holder=None, reason=duplicate), row["revision"])
                 return None
             return ctx.save(titles.KIND, key, dict(row, status="running", holder=self.holder, started=ctx.now), row["revision"])
         return self.store(change)

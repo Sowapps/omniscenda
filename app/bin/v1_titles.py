@@ -96,6 +96,21 @@ def published_receipt(reason):
     return reason == OTHER_EDITION or existing_title(reason or "", raw=True) is not None
 
 
+def duplicate_reason(row):
+    """Recognize only a complete refusal, optionally after the known old title fragment."""
+    reason = row.get("reason") or ""
+    if published_receipt(reason):
+        return reason
+    name = row["move"]["title"] if row.get("move") else row["title"]
+    if ": " in name:
+        legacy = readable(name.split(": ", 1)[1] + ": ")
+        if reason.startswith(legacy + " "):
+            message = reason[len(legacy) + 1:]
+            if published_receipt(message):
+                return message
+    return None
+
+
 def reject_published(rows, title, check):
     found = matches(rows, title)
     check(len(found) <= 1, "Several readable published knowledges share this title.")

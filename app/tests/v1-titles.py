@@ -260,6 +260,19 @@ class Titles(unittest.TestCase):
         service.step_write()
         self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "refused")
 
+    def test_legacy_cut_duplicate_with_colon_is_closed_before_launch(self):
+        item = self.call("K02", FOUNDER, title="Énergie : géothermie")["items"][0]
+        service = self.service(acquire=lambda row: self.fail("duplicate launched"))
+        service.claim(item["id"])
+        reason = "géothermie: " + v1_titles.already("Géothermie")
+        service.close(item["id"], status="running", reason=reason, begun=True)
+        from acquisition_report import explain
+        cut = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual(explain(cut, {}, 0)["existing"], "Géothermie")
+        self.assertIsNone(v1_titles.duplicate_reason(dict(cut, title="Énergie : autre")))
+        service.step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "refused")
+
     def test_active_requests_keep_creation_order_across_statuses(self):
         rows = [(1, dict(status="running")), (2, dict(status="choice")), (3, dict(status="queued"))]
         class Store:

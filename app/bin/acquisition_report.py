@@ -6,7 +6,7 @@ import time
 
 import host_room
 from study_run import REASONS, interrupted_check
-from v1_titles import existing_title, published_receipt
+from v1_titles import existing_title, duplicate_reason
 from title_acquisition import MINUTES, TOKENS, plain, sense_path, study_of, title_id
 from v1_core import Problem, identifier
 from v1_investigation import measurements, read_private, study_path
@@ -84,8 +84,8 @@ def explain(row, details, now):
         cause = failure_code(reason[len(prefix):reason.index(end_mark)])
     elif reason.startswith(prefix) and reason.endswith(end_mark):
         cause = failure_code(reason[len(prefix):-1])
-    duplicate = status in ("refused", "queued") and published_receipt(reason)
-    existing = existing_title(reason) if duplicate else None
+    duplicate = duplicate_reason(row) if status in ("refused", "queued", "running") else None
+    existing = existing_title(duplicate) if duplicate else None
     if existing:
         cause, action = "already-published", "read-existing-knowledge"
     elif duplicate:
