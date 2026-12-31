@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En physique, l’effet Doppler est la variation de la fréquence perçue d’une onde due au rapprochement ou à l’éloignement de sa source et de l’observateur.",
+  "navigation": {
+    "trails": {
+      "source-742df06fcfefbf127882c555": {
+        "via": "europepmc",
+        "passage": "PMC6992809 abstract 1",
+        "pmc": "PMC6992809",
+        "doi": "10.1038/s41598-020-58370-3",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-f93113fbfbd3104c4dbfa05a": {
+        "via": "europepmc",
+        "passage": "PMC4610586 body 7",
+        "pmc": "PMC4610586",
+        "doi": "10.3390/s150921075",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2015"
+      },
+      "source-d721eb68b7fba97f3dbb508a": {
+        "via": "europepmc",
+        "passage": "PMC13076828 body 1",
+        "pmc": "PMC13076828",
+        "doi": "10.1038/s41377-026-02259-9",
+        "journal": "Light, Science & Applications",
+        "year": "2026"
+      },
+      "source-1ca618c94036d569052ffd71": {
+        "via": "europepmc",
+        "passage": "PMC4820719 abstract 1",
+        "pmc": "PMC4820719",
+        "doi": "10.1038/srep23973",
+        "journal": "Scientific Reports",
+        "year": "2016"
+      },
+      "source-dcea7a364bc189539b1871f1": {
+        "via": "europepmc",
+        "passage": "PMC7907137 body 2",
+        "pmc": "PMC7907137",
+        "doi": "10.1038/s41598-021-83821-w",
+        "journal": "Scientific Reports",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "effet-doppler",
+  "filename": "article-efed33207b17c78b98551026.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3256c582edc07ee1a961bce91644bba691dd52d5d5237ba6703868f32a86e3d0",
+    "layout.json": "6e681603b051324c711b1a66e198df2c362530faa75b9f5219dc1d729d053c31",
+    "links.json": "98caf7c285fd00d6a9a5e14a11d1081dce1ab734fcf744e7c06a63e6a5f31a89",
+    "record.json": "21e668aa8c11589da5df9a3b7c9b7a89d83f2fde95da72284df749459e534ddb"
+  }
+}
