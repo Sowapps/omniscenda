@@ -49,8 +49,24 @@ class Study(unittest.TestCase):
         self.assertEqual(len(p.conflicts([dict(id=1, slug="a"), dict(id=2, slug="a"),
                                           dict(id=3, slug="b")], {1:1, 2:2, 3:1})), 2)
 
+    def test_conflicting_claims_are_visible_and_unknowns_stay_pending(self):
+        rows = [dict(id=i, level=i, syntax=True, role="classe", slug="same") for i in [1,2]]
+        rows.append(dict(id=3, level=3, syntax=True, role="inconnu", slug="provisional"))
+        replay = results.replay(rows, p.cases()[:3])
+        self.assertEqual(replay["general_first"], dict(changed=[2], pending=[2,3]))
+        self.assertEqual(replay["specific_first"], dict(changed=[1], pending=[1,3]))
+        self.assertIn(3, replay["neighbors_first"]["pending"])
+
+    def test_paired_counts_ignore_unmatched_subjects_and_repeats(self):
+        def row(i, m, ok, repeat=0):
+            return dict(id=i, method=m, passed=ok, repeat=repeat)
+        rows = [row(1, "a", True), row(2, "a", False), row(1, "b", False),
+                row(1, "b", True, 1), row(3, "b", True)]
+        self.assertEqual(results.contrasts(rows)["a/b"], dict(n=1, left_only=[1], right_only=[]))
+
     def test_existing_paths_depend_on_order(self):
         baseline = results.control(p.cases()[:5])
+        self.assertEqual(baseline["former"], "planet")
         self.assertEqual(len(baseline["titles"]), 5)
         self.assertNotEqual(*baseline["order"].values())
 
@@ -59,14 +75,27 @@ class Study(unittest.TestCase):
             p.cost({"total_tokens": 2})
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "s1-0-0-guided.started").touch()
+            self.assertEqual(study.read(Path(d), reporting=True), {})
             with self.assertRaisesRegex(ValueError, "Unconfirmed"):
                 study.read(Path(d))
+
+    def test_only_a_lost_repeat_may_be_excluded_after_the_deadline(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            name = "s1-0-1-direct"
+            study.save(base / (name + ".started"), dict(time=0))
+            with self.assertRaises(ValueError):
+                study.exclude(base, "s1-0-0-direct", "bad")
+            study.exclude(base, name, "signal after dispatch")
+            study.exclude(base, name, "signal after dispatch")
+            self.assertEqual(study.exclusions(base), {name})
+            self.assertEqual(study.read(base), {})
 
     def test_budget_and_restart(self):
         def tiny(prompt, schema, *args, usage, **kw):
             usage.update(total_tokens=25, cached_input_tokens=15)
             return dict(rows=[dict(name="A", noun="B", detail="", role="entite", description="?", yes=[], slug="a")]*5)
-        options = SimpleNamespace(weekly_limit=79, budget=17000, stage=1, reserve=10000, review=[])
+        options = SimpleNamespace(weekly_limit=79, budget=17000, stage=1, wait=0, reserve=10000, review=[])
         with tempfile.TemporaryDirectory() as d, patch.dict("os.environ", {}), \
                 patch.object(study.model_adapter, "invoke", side_effect=tiny) as fn:
             with self.assertRaisesRegex(ValueError, "forecast"):

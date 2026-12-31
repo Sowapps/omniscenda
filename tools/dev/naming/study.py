@@ -11,6 +11,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from protocol import cost, cases, request, METHODS, ROOT, HERE
 import model_adapter
+import host_room
 
 
 def batches(stage):
@@ -45,15 +46,55 @@ def save(file, value):
         os.fsync(handle.fileno())
 
 
-def read(directory):
+# Missing work is never retried. A reconciled optional repeat can be excluded
+# from comparisons with a separate conservative allowance, not synthetic usage.
+LOST_ALLOWANCE = 8000
+
+
+def loss(directory, label):
+    path = directory / (label + ".excluded")
+    if not path.exists():
+        return False
+    marker = directory / (label + ".started")
+    row = json.loads(path.read_bytes())
+    if (label.split("-")[2] != "1" or not row.get("reason")
+            or row.get("started") != json.loads(marker.read_bytes())
+            or (directory / (label + ".json")).exists()):
+        raise ValueError("Invalid missing repetition receipt")
+    return True
+
+
+def exclude(directory, label, reason):
+    optional = {name for n in (1, 2) for name, _ in batches(n) if name.split("-")[2] == "1"}
+    if (label not in optional or not reason.strip() or (directory / (label + ".json")).exists()
+            or not (directory / (label + ".started")).is_file()):
+        raise ValueError("Only a lost optional repeat can be reconciled")
+    started = json.loads((directory / (label + ".started")).read_bytes())
+    if time.time() - started["time"] < 120:
+        raise ValueError("Wait for the dispatch deadline")
+    if not loss(directory, label):
+        save(directory / (label + ".excluded"), dict(started=started, reason=reason))
+
+
+def exclusions(directory):
+    return {f.stem for f in directory.glob("*.excluded") if loss(directory, f.stem)}
+
+
+def read(directory, *, reporting=False):
     rows = {}
     for file in sorted(directory.glob("s*-*-*-*.json")):
         data = json.loads(file.read_text())
-        if data.get("run") != file.stem or data.get("error"):
+        if data.get("run") != file.stem:
+            raise ValueError("Inspect label " + file.stem)
+        if data.get("error"):
+            if reporting:
+                continue
             raise ValueError("Inspect incomplete run " + file.stem)
         rows[file.stem] = data
+    if reporting:
+        return rows
     for marker in directory.glob("*.started"):
-        if marker.stem not in rows:
+        if marker.stem not in rows and not loss(directory, marker.stem):
             raise ValueError("Unconfirmed dispatch " + marker.stem)
     return rows
 
@@ -113,7 +154,8 @@ def stage(directory, args):
     if floor.exists() and args.reserve != json.loads(floor.read_bytes()):
         raise ValueError("Review reserve changed")
     prior = {label for n in range(1, args.stage) for label, _ in batches(n)}
-    if not prior <= rows.keys():
+    lost = exclusions(directory)
+    if not prior <= (rows.keys() | lost):
         raise ValueError("Previous stage incomplete")
     ledger = directory / "reviews.json"
     past = set(json.loads(ledger.read_bytes())) if ledger.exists() else set()
@@ -122,13 +164,19 @@ def stage(directory, args):
         pending = ledger.with_suffix(".pending")
         save(pending, sorted(reviews))
         pending.replace(ledger)
-    spent = sum(cost(row["usage"]) for row in rows.values()) + review_cost(reviews)
+    spent = sum(cost(row["usage"]) for row in rows.values()) + review_cost(reviews) + len(lost) * LOST_ALLOWANCE
     expected = max([8000] + [cost(row["usage"]) for row in rows.values()])
     for label, group in batches(args.stage):
-        if label in rows:
+        if label in rows or label in lost:
             continue
         if spent + expected + args.reserve > args.budget:
             raise ValueError("Stop before exceeding the forecast budget")
+        if args.wait:
+            stop = time.monotonic() + args.wait
+            while host_room.refusal(1) or host_room.waiting() is None:
+                if time.monotonic() >= stop:
+                    raise ValueError("Waiting for host capacity. No new dispatch")
+                time.sleep(5)
         if not floor.exists():
             save(floor, args.reserve)
         print(label, "starting", spent, flush=True)
@@ -142,6 +190,8 @@ def stage(directory, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--exclude-repeat", nargs=2, metavar=("LABEL", "REASON"))
+    parser.add_argument("--wait", type=int, default=300)
     parser.add_argument("--stage", type=int, choices=range(1, 6))
     parser.add_argument("--weekly-limit", type=int)
     parser.add_argument("--budget", type=int)
@@ -155,13 +205,25 @@ def main():
     directory = args.folder.resolve()
     if not directory.is_relative_to(ROOT / "local/state") or directory == ROOT / "local/state":
         parser.error("Use a dedicated private directory under local/state")
+    if args.exclude_repeat:
+        if args.stage or not directory.is_dir():
+            parser.error("Reconcile separately in the existing study")
+        os.umask(0o077)
+        with (directory / "exclusive").open("a") as holder:
+            fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            exclude(directory, *args.exclude_repeat)
+        return
     if args.stage is None:
         if not directory.is_dir():
             parser.error("No results directory")
         from results import report
-        print(json.dumps(report(read(directory)), ensure_ascii=False, indent=2))
+        rows = read(directory, reporting=True)
+        lost = exclusions(directory)
+        unknown = {p.stem for p in directory.glob("*.started")} - rows.keys() - lost
+        print(json.dumps(dict(report(rows), missing_repeats=sorted(lost), incomplete=sorted(unknown)),
+                         ensure_ascii=False, indent=2))
         return
-    if not args.budget or not args.weekly_limit or args.reserve < 0:
+    if not args.budget or not args.weekly_limit or args.reserve < 0 or not 1 <= args.wait <= 900:
         parser.error("Supply --budget and --weekly-limit with a nonnegative reserve")
     os.umask(0o077)
     directory.mkdir(exist_ok=True, parents=True)
