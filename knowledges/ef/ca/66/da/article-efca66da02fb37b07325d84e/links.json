@@ -1,9 +1,35 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "bfd55fa70181536a4d691f4d34644e9eae02a402848a42ad92fdc3d175ca1b3e": [
+      [
+        109,
+        124,
+        "article-7353322b535fb6ffa045c44a"
+      ]
+    ],
+    "2b8f513e64f2869056a587b6d204c109d0c0dbc637df23808a058c1c4370d91b": [
+      [
+        193,
+        202,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "refused": {
+    "795caba8b155715015182b0403ae748760c6afb9442f2bd3605ea91ad20b7f56": [
+      [
+        472,
+        480,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Hiéroglyphes égyptiens",
+    "proper": false,
     "forms": [
+      "Hiéroglyphes égyptiens",
+      "hiéroglyphe égyptien",
       "écriture hiéroglyphique égyptienne",
       "écriture hiéroglyphique"
     ]
