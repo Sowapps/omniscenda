@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "En algèbre, c’est une équation polynomiale à une inconnue dont le terme de plus haut degré est de degré deux.",
+  "navigation": {
+    "trails": {
+      "source-5041588179b70cfdecf3260d": {
+        "passage": "paragraph 1"
+      },
+      "source-86a542300cff4cded90de309": {
+        "passage": "paragraph 58"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/nombres",
+  "alias": "equation-du-second-degre",
+  "filename": "article-43a8d30d49dcf3d89da8bbf8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5899f664de8b894e0ba62a41a8aca18b2a607a5b2707fc70e5363e908c72114a",
+    "layout.json": "c1a38afe443fc47f505987ca71ee0fd53913bf06680aedb7efda9e06dfa7bd5c",
+    "links.json": "8b2f46ec346da9d1154730e5f9bcc53ca148710510045da9373b5b0b83295af4",
+    "record.json": "73ae05f0d7c8ba2e222526f569942dcbcbb6e8b20f03a2b0979c1d630ff15bfa"
+  }
+}
