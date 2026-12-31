@@ -1,0 +1,46 @@
+{
+  "texts": {
+    "fde9447c7912148d7135f550ea76e85deb79cad62f508316acdf70bca624423a": [
+      [
+        64,
+        67,
+        "article-139c963d58a09f0644c66460"
+      ]
+    ],
+    "bcf0ee6280d1ad02d511c0701f0027a91bfa281ac8123b92ce0d64b8b40fe74e": [
+      [
+        124,
+        134,
+        "article-9b7f9358aa880c6464d1f4f8"
+      ],
+      [
+        692,
+        699,
+        "article-35cd381b6d1162d784261027"
+      ]
+    ],
+    "516b1d71c08dadaada9a466b8c55876ad98bb3c0a50376338357b68ed02f1eb7": [
+      [
+        260,
+        267,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "fde9447c7912148d7135f550ea76e85deb79cad62f508316acdf70bca624423a": [
+      [
+        12,
+        15,
+        "article-139c963d58a09f0644c66460"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Delta du Nil",
+    "proper": true,
+    "forms": [
+      "Delta du Nil"
+    ]
+  }
+}
