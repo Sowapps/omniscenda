@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "L’Art nouveau est un mouvement international de l’architecture et des arts décoratifs, apparu à la fin du XIXe siècle et souvent inspiré des formes végétales.",
+  "navigation": {
+    "trails": {
+      "source-bc08ee3f843b9599ea9cd9e6": {
+        "passage": "paragraph 1"
+      },
+      "source-daf06ca480fed1c03e530bc3": {
+        "via": "europepmc",
+        "passage": "PMC9779619 abstract 1",
+        "pmc": "PMC9779619",
+        "doi": "10.3390/ijerph192416599",
+        "journal": "International Journal of Environmental Research and Public Health",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/patrimoine",
+  "alias": "art-nouveau",
+  "filename": "article-d530d32568c6e34c453bfbb8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7bda99d7736baf5b3d270be7d33587da8829d2dd987cc1fb7de6875bf0d2ab5c",
+    "layout.json": "fdadde0482f9255e513360742ef70b8bef21be09d7c193678ceb3bf729fe30aa",
+    "links.json": "6e3bad2dd82514f8c6348ab1d9904371ba0cab1bf2908c14411f17fd6b1e7729",
+    "record.json": "f151a1f10174f213f46757004470541a2a777df8e9a6c72aecbf665c0c3378fc"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "texts": {
+    "32b997f3713504604b0876af84efcba5c65092b71b4144ee81f3712f9754eda2": [
+      [
+        395,
+        400,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "61220fd6a9019df5e5bf509f6a4cca163104ebe401177ad98df5e10432670eff": [
+      [
+        98,
+        123,
+        "article-adb80704448e5c8b2ed63ea9"
+      ]
+    ]
+  },
+  "refused": {
+    "30a2c492e478a1e4318fc39a685e6de2c4e3e2cf5ba42f28188aded171ee0fcc": [
+      [
+        402,
+        407,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "32b997f3713504604b0876af84efcba5c65092b71b4144ee81f3712f9754eda2": [
+      [
+        358,
+        364,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Art nouveau",
+    "proper": true,
+    "forms": [
+      "Art nouveau"
+    ]
+  }
+}
