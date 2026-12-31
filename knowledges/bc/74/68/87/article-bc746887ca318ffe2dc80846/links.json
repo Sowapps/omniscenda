@@ -1,0 +1,29 @@
+{
+  "texts": {
+    "abe6a5db68782b34c792a189c39df0af91d4726a53357b9a7ed11103a388c537": [
+      [
+        339,
+        354,
+        "article-51ee652833308db81479dab4"
+      ]
+    ]
+  },
+  "refused": {
+    "abe6a5db68782b34c792a189c39df0af91d4726a53357b9a7ed11103a388c537": [
+      [
+        479,
+        493,
+        "article-89e66d9b8dd8f5c3f9aac6e6"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Poussée d’Archimède",
+    "proper": false,
+    "forms": [
+      "Poussée d’Archimède",
+      "poussées d’Archimède",
+      "poussée hydrostatique"
+    ]
+  }
+}

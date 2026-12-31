@@ -1,0 +1,42 @@
+{
+  "clinical": false,
+  "meaning": "En mécanique des fluides, c’est la force verticale ascendante qu’un fluide au repos exerce sur un corps totalement ou partiellement immergé.",
+  "navigation": {
+    "trails": {
+      "source-ec19d13f98f01b56aa7efcbb": {
+        "via": "europepmc",
+        "passage": "PMC13680965 abstract 1",
+        "pmc": "PMC13680965",
+        "doi": "10.1242/jeb.252246",
+        "journal": "The Journal of Experimental Biology",
+        "year": "2026"
+      },
+      "source-0b4e8650f4409af9269167bc": {
+        "via": "europepmc",
+        "passage": "PMC4971221 body 1",
+        "pmc": "PMC4971221",
+        "doi": "10.1098/rsif.2016.0310",
+        "journal": "Journal of the Royal Society Interface",
+        "year": "2016"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "poussee-d-archimede",
+  "filename": "article-bc746887ca318ffe2dc80846.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c479c951568555fc2fd603c75150638f1c5f302be7e546027379c3dab5a680ad",
+    "layout.json": "4a954c1a39b883a7b5638f9cf7660f5d867091df5eed1244728e5ee8f6753ca1",
+    "links.json": "15b523cb9fbd8ee0f97a3d013df3d209e054d490168da47d358a80b01fc7edad",
+    "record.json": "d6564c5b0f93f6774851938d97424e3b4ee125e8f1bf7c465f0511a19b60a02c"
+  }
+}
