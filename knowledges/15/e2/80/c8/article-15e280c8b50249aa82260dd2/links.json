@@ -1,0 +1,25 @@
+{
+  "texts": {
+    "bea02fd9788154afd89b2f91e0057a4c1f467f48449aaeb5f0f532a69518c2c1": [
+      [
+        112,
+        127,
+        "article-58c52931f0cdd98113d51075"
+      ],
+      [
+        162,
+        174,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Mer d’Aral",
+    "proper": true,
+    "forms": [
+      "Mer d’Aral",
+      "lac d’Aral"
+    ]
+  }
+}

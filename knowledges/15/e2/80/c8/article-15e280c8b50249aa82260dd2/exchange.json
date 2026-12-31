@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "La mer d’Aral est un lac salé sans débouché maritime, situé entre le Kazakhstan et l’Ouzbékistan, dont l’assèchement a fragmenté les eaux.",
+  "navigation": {
+    "trails": {
+      "source-23768cdb74815940ade80090": {
+        "via": "europepmc",
+        "passage": "PMC4817148 body 1",
+        "pmc": "PMC4817148",
+        "doi": "10.1038/srep23906",
+        "journal": "Scientific Reports",
+        "year": "2016"
+      },
+      "source-c32cb321688de8209b431cf8": {
+        "via": "europepmc",
+        "passage": "PMC6338704 abstract 1",
+        "pmc": "PMC6338704",
+        "doi": "10.1007/s11356-018-3807-z",
+        "journal": "Environmental Science and Pollution Research International",
+        "year": "2018"
+      },
+      "source-87045ead5bf19d6f060fb143": {
+        "via": "europepmc",
+        "passage": "PMC10372098 body 11",
+        "pmc": "PMC10372098",
+        "doi": "10.1007/s00267-023-01822-z",
+        "journal": "Environmental Management",
+        "year": "2023"
+      },
+      "source-663e8c842cf8f1585152c074": {
+        "via": "europepmc",
+        "passage": "PMC9657130 body 3",
+        "pmc": "PMC9657130",
+        "doi": "10.3390/ijerph192114144",
+        "journal": "International Journal of Environmental Research and Public Health",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/lacs",
+  "alias": "mer-d-aral",
+  "filename": "article-15e280c8b50249aa82260dd2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3a9b3226d4468c2a8c055971d98321bc1167f6f11fc180a87743fb131ffb72a8",
+    "layout.json": "27e045ff3edfb8d321efbb93e15b142cfc730d6f868d601dfcb0900456a80542",
+    "links.json": "0d686f4deb816ed8a381d6abbc7b731726daca4fad414e4b6a52604c4286f3ba",
+    "record.json": "3bf1d9e64ae6c4651335db6bf56bd8aeb5db5be43eb8724c850dd1fdb877d950"
+  }
+}
