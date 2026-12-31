@@ -1,0 +1,47 @@
+{
+  "texts": {
+    "ca369068559f967f388dbaa7eb24c229cb292947efefc30cbd9723249e614143": [
+      [
+        64,
+        76,
+        "article-49bb6f5ae972c2c113d94094"
+      ]
+    ]
+  },
+  "refused": {
+    "8ce27a3a77d8a2bf4e0d7985b4922868224dda9eac4638ef58d309680beb7684": [
+      [
+        226,
+        230,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "5bf3dc3836c54ea82008706e1d02543270874a22565f75a84f4d677462d89f8d": [
+      [
+        836,
+        840,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "14325b1cd40331bf79da3eb4df68dc2d19498fcb97ff646c24749b64cd79ec9d": [
+      [
+        45,
+        50,
+        "article-e710217000b08f60408a8fbf"
+      ],
+      [
+        147,
+        152,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Arc-boutant",
+    "proper": false,
+    "forms": [
+      "Arc-boutant",
+      "arcs-boutants"
+    ]
+  }
+}
