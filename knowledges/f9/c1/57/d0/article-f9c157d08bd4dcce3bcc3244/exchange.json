@@ -1,0 +1,36 @@
+{
+  "clinical": false,
+  "meaning": "En physique, le pendule de Foucault est un dispositif expérimental qui met en évidence la rotation de la Terre sur elle-même.",
+  "navigation": {
+    "trails": {
+      "source-c7e1aa73fc790c1537fe9564": {
+        "via": "europepmc",
+        "passage": "PMC7428043 abstract 1",
+        "pmc": "PMC7428043",
+        "doi": "10.1098/rspa.2019.0680",
+        "journal": "Proceedings. Mathematical, Physical, and Engineering Sciences",
+        "year": "2020"
+      },
+      "source-b51e97457db5261c40999b3f": {
+        "passage": "paragraph 5"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/mouvement",
+  "alias": "pendule-de-foucault",
+  "filename": "article-f9c157d08bd4dcce3bcc3244.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "19bc9ba71f03fa1abe7d594d7c8f3a17329563f5474c2c9b17a315489aa8f6b0",
+    "layout.json": "cb990eecbb828ebe9b72ca283546b256cdff916fe8e85f63500a9eed77b0fa29",
+    "record.json": "68ac4fe8b151afb047e383c5a7dbab3a7ff670389d8820234db0084d6958e7d0"
+  }
+}
