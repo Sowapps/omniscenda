@@ -1,0 +1,140 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-38d20be4749c82f793fe3820",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Grand Canyon est une gorge fluviale creusée par le Colorado dans le nord de l’Arizona, aux États-Unis, sur la bordure méridionale du plateau du Colorado. Entre Lees Ferry et les Grand Wash Cliffs, il s’étend sur 277 miles (446 km), mesurés en suivant le cours du fleuve. Sa profondeur varie et atteint par endroits 6 000 pieds (1 829 m) du rebord au fleuve. Ses parois exposent une succession de couches rocheuses bien plus anciennes que la gorge elle-même.",
+  "leadRefs": [
+    "source-96c5f7501c4750c992a157e1",
+    "source-2bc5af39994f7b46714fe5c8",
+    "source-aa86f85b34e01d79ddd23acd"
+  ],
+  "policy": {
+    "attribution": "Grand Canyon",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Relief et formation",
+      "refs": [
+        "source-aa86f85b34e01d79ddd23acd",
+        "source-2bc5af39994f7b46714fe5c8",
+        "source-341832eaebd910ef89ad1298"
+      ],
+      "text": "La largeur entre les deux rebords varie elle aussi : elle est de 10 miles (16 km) à hauteur de Grand Canyon Village et atteint 18 miles (29 km) par endroits. Le Colorado a entaillé le plateau, et d’autres formes d’érosion ont contribué à façonner la gorge. Le National Park Service situe la formation du canyon dans les cinq ou six derniers millions d’années, alors que les roches les plus anciennes mises à nu au fond approchent les deux milliards d’années. La date de formation d’une roche n’est donc pas celle de son dégagement par l’érosion.\n\nLes couches visibles dans les parois gardent notamment la trace de milieux marins anciens. Une étude publiée en 2025 dans Science Advances situe la formation de Bright Angel entre environ 507 et 502 millions d’années. Les couches où les auteurs ont prélevé des fossiles de crustacés, de mollusques et de vers marins datent, selon eux, d’environ 505 millions d’années. Les auteurs rattachent ces fossiles à un milieu marin peu profond."
+    },
+    {
+      "heading": "Milieux naturels",
+      "refs": [
+        "source-2bc5af39994f7b46714fe5c8",
+        "source-8584ee5bf4ae4fdab3692924"
+      ],
+      "text": "Les contrastes d’altitude, d’exposition et de climat font se côtoyer des milieux désertiques et des forêts de type boréal. Dans cet environnement aride, l’eau entretient des habitats riverains peu étendus. Les affluents comptent aussi pour la faune aquatique. Le Petit Colorado offre ainsi à Gila cypha, un poisson du bassin, des lieux de reproduction et de croissance. Une étude publiée en 2013 dans PLoS ONE a reconstitué le passage de jeunes Gila cypha du Petit Colorado vers le fleuve principal à partir des marques de croissance et de la composition chimique de leurs otolithes, de petites structures calcifiées de l’oreille interne. Les résultats suggèrent que des jeunes peuvent aussi grandir dans le cours principal."
+    },
+    {
+      "heading": "Un fleuve régulé",
+      "refs": [
+        "source-96c5f7501c4750c992a157e1",
+        "source-8584ee5bf4ae4fdab3692924"
+      ],
+      "text": "En amont du Grand Canyon, le barrage de Glen Canyon règle depuis 1963 le débit du Colorado par les lâchers d’eau du lac Powell. Le réservoir retient la majeure partie des sédiments provenant du bassin supérieur. Selon une étude publiée en 2013 dans PLoS ONE, après la mise en service du barrage, le fleuve transportait moins de sédiments qu’auparavant, et les apports provenaient des affluents. L’étude rapporte que, de 1994 à 2002, la température de l’eau variait peu selon la saison, contrairement au régime saisonnier marqué d’avant le barrage. Elle signale aussi des lâchers d’eau expérimentaux destinés à reconstituer des bancs de sable qui servent d’habitats."
+    },
+    {
+      "heading": "Présences humaines et protection",
+      "refs": [
+        "source-2bc5af39994f7b46714fe5c8",
+        "source-96c5f7501c4750c992a157e1",
+        "source-aa86f85b34e01d79ddd23acd"
+      ],
+      "text": "Le Grand Canyon est un territoire ancestral et un lieu sacré pour plusieurs peuples autochtones. Leurs liens avec la gorge, à la fois matériels et spirituels, remontent à des millénaires et ne se limitent pas au passé. Le canyon a reçu une première protection fédérale en 1893 comme réserve forestière, puis comme monument national. Le parc national du Grand Canyon a été créé en 1919. Le périmètre du parc ne se confond pas avec celui du relief et de ses vallées : la réserve des Havasupai, connue pour ses cascades, est administrée par cette communauté en dehors du parc.\n\nLes belvédères du rebord sud permettent d’observer la gorge sans y descendre. Des sentiers relient les deux rebords en passant par le fond, tandis que des excursions en radeau suivent le cours du Colorado."
+    }
+  ],
+  "slug": "article-38d20be4749c82f793fe3820",
+  "sources": [
+    {
+      "edition": "PMC7641433 · 2026-12-31 · 33c425de4fde0716b017606469ceba13071c3718591df2e422bf2a9f1d093c7d",
+      "id": "source-96c5f7501c4750c992a157e1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7641433.1/PMC7641433.1.xml",
+      "policy": {
+        "attribution": "Assessing uranium and select trace elements associated with breccia pipe uranium deposits in the Colorado River and main tributaries in Grand Canyon, USA · PMC7641433 · 2026-12-31 · 33c425de4fde0716b017606469ceba13071c3718591df2e422bf2a9f1d093c7d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Assessing uranium and select trace elements associated with breccia pipe uranium deposits in the Colorado River and main tributaries in Grand Canyon, USA · PMC7641433 · 2026-12-31 · 33c425de4fde0716b017606469ceba13071c3718591df2e422bf2a9f1d093c7d",
+      "url": ""
+    },
+    {
+      "edition": "web-9f5255d33b7d5ad6 · 2026-12-31 · 811f79d7ab8d94e6376f08941bcd83898fdae855fcbc4ca4e36e4796015c1cdb",
+      "id": "source-2bc5af39994f7b46714fe5c8",
+      "locator": "https://www.nps.gov/grca/learn/historyculture/interp_themes.htm",
+      "policy": {
+        "attribution": "Interpretive Themes for Artist and Author - Grand Canyon National Park (U.S. National Park Service) · web-9f5255d33b7d5ad6 · 2026-12-31 · 811f79d7ab8d94e6376f08941bcd83898fdae855fcbc4ca4e36e4796015c1cdb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Interpretive Themes for Artist and Author - Grand Canyon National Park (U.S. National Park Service) · web-9f5255d33b7d5ad6 · 2026-12-31 · 811f79d7ab8d94e6376f08941bcd83898fdae855fcbc4ca4e36e4796015c1cdb",
+      "url": ""
+    },
+    {
+      "edition": "web-445cfc391f8c3b76 · 2026-12-31 · e96422e738906ef84cb282407295b5d1c381658d79ccb1d37efad07e756acab8",
+      "id": "source-aa86f85b34e01d79ddd23acd",
+      "locator": "https://www.nps.gov/grca/faqs.htm",
+      "policy": {
+        "attribution": "Frequently Asked Questions - Grand Canyon National Park (U.S. National Park Service) · web-445cfc391f8c3b76 · 2026-12-31 · e96422e738906ef84cb282407295b5d1c381658d79ccb1d37efad07e756acab8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Frequently Asked Questions - Grand Canyon National Park (U.S. National Park Service) · web-445cfc391f8c3b76 · 2026-12-31 · e96422e738906ef84cb282407295b5d1c381658d79ccb1d37efad07e756acab8",
+      "url": ""
+    },
+    {
+      "edition": "PMC12285723 · 2026-12-31 · e3112c99e09b650560c3415c22ccf5182be0aeba6405f668555303dfcb2c4a33",
+      "id": "source-341832eaebd910ef89ad1298",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12285723.1/PMC12285723.1.xml",
+      "policy": {
+        "attribution": "Evolutionary escalation in an exceptionally preserved Cambrian biota from the Grand Canyon (Arizona, USA) · PMC12285723 · 2026-12-31 · e3112c99e09b650560c3415c22ccf5182be0aeba6405f668555303dfcb2c4a33",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Evolutionary escalation in an exceptionally preserved Cambrian biota from the Grand Canyon (Arizona, USA) · PMC12285723 · 2026-12-31 · e3112c99e09b650560c3415c22ccf5182be0aeba6405f668555303dfcb2c4a33",
+      "url": ""
+    },
+    {
+      "edition": "PMC3865257 · 2026-12-31 · f4bb0cd9ab3c8930b075578a9a1383a8ae54d6cb774c9c44a6df157700cb2b01",
+      "id": "source-8584ee5bf4ae4fdab3692924",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3865257.1/PMC3865257.1.xml",
+      "policy": {
+        "attribution": "Of Travertine and Time: Otolith Chemistry and Microstructure Detect Provenance and Demography of Endangered Humpback Chub in Grand Canyon, USA · PMC3865257 · 2026-12-31 · f4bb0cd9ab3c8930b075578a9a1383a8ae54d6cb774c9c44a6df157700cb2b01",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Of Travertine and Time: Otolith Chemistry and Microstructure Detect Provenance and Demography of Endangered Humpback Chub in Grand Canyon, USA · PMC3865257 · 2026-12-31 · f4bb0cd9ab3c8930b075578a9a1383a8ae54d6cb774c9c44a6df157700cb2b01",
+      "url": ""
+    }
+  ],
+  "title": "Grand Canyon",
+  "type": "Article"
+}

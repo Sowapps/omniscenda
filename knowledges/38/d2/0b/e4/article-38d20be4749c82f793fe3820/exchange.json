@@ -1,0 +1,56 @@
+{
+  "clinical": false,
+  "meaning": "Le Grand Canyon est une gorge creusée par le fleuve Colorado dans le nord de l’Arizona, aux États-Unis.",
+  "navigation": {
+    "trails": {
+      "source-96c5f7501c4750c992a157e1": {
+        "via": "europepmc",
+        "passage": "PMC7641433 abstract 1",
+        "pmc": "PMC7641433",
+        "doi": "10.1371/journal.pone.0241502",
+        "journal": "PLoS ONE",
+        "year": "2020"
+      },
+      "source-2bc5af39994f7b46714fe5c8": {
+        "passage": "paragraph 4"
+      },
+      "source-aa86f85b34e01d79ddd23acd": {
+        "passage": "paragraph 4"
+      },
+      "source-341832eaebd910ef89ad1298": {
+        "via": "europepmc",
+        "passage": "PMC12285723 abstract 1",
+        "pmc": "PMC12285723",
+        "doi": "10.1126/sciadv.adv6383",
+        "journal": "Science Advances",
+        "year": "2025"
+      },
+      "source-8584ee5bf4ae4fdab3692924": {
+        "via": "europepmc",
+        "passage": "PMC3865257 abstract 1",
+        "pmc": "PMC3865257",
+        "doi": "10.1371/journal.pone.0084235",
+        "journal": "PLoS ONE",
+        "year": "2013"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "grand-canyon",
+  "filename": "article-38d20be4749c82f793fe3820.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0709d7bb8ab267c5b3f26e7454402de7213dd00c8fcb38cac86effc565ee84f2",
+    "layout.json": "951f662d0621356b18adce3bdc1b17b082b07ae0e7e69c59a57f5c2234f65c14",
+    "links.json": "a9fa989f899328cbc56355ede0158f4016bed0ff9b863a43fe2b2f3fca0feb7b",
+    "record.json": "3bbafc2e70173db619afc22e863b23da7cd03517681fdf6e4fb2e97e4ff0c973"
+  }
+}
