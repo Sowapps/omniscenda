@@ -1,0 +1,51 @@
+{
+  "clinical": false,
+  "meaning": "Une éclipse de Lune est un phénomène astronomique qui se produit lorsque la Lune traverse l’ombre ou la pénombre de la Terre.",
+  "navigation": {
+    "trails": {
+      "source-67dab672b9055a9c5360fc25": {
+        "passage": "paragraph 1"
+      },
+      "source-8c6961658ad9b73b91a14490": {
+        "passage": "paragraph 1"
+      },
+      "source-278b9538ed63b04161ff6a21": {
+        "passage": "paragraph 1"
+      },
+      "source-48f21d26fcada3edcae2451c": {
+        "via": "europepmc",
+        "passage": "PMC7174372 abstract 1",
+        "pmc": "PMC7174372",
+        "doi": "10.1038/s41598-020-63339-3",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-1602118989a9c402827a7943": {
+        "via": "europepmc",
+        "passage": "PMC4116162 abstract 1",
+        "pmc": "PMC4116162",
+        "doi": "10.1371/journal.pone.0103275",
+        "journal": "PLoS ONE",
+        "year": "2014"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/systeme-solaire",
+  "alias": "eclipse-de-lune",
+  "filename": "article-f3ffe27b8b914e17c84a1d5b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4efb69cf34ccdf2dcd08b10235f4456af16ee0258b5708b1ef7f4a5a2950aaa5",
+    "layout.json": "e4901c2dba46afbe03125c2480ff7fc6f219a9ae8495bed4cf4d9d85af182b60",
+    "links.json": "332f7882c1c5054a264c36cf29a085354de10bd8b3f8325711fbe64c643266d5",
+    "record.json": "2e5f954a412f3c7259729fbaa034b32d2f9e665b0de43e3f6cb98deab73d252a"
+  }
+}

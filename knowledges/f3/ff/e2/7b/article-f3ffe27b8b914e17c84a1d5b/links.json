@@ -1,0 +1,47 @@
+{
+  "texts": {
+    "f0e56f286bc7e59a5e6582298fe87629e798873e8f1b0c2d55a7f0dbb07c1f02": [
+      [
+        50,
+        54,
+        "article-914d763e7e371008c1d8bc66"
+      ],
+      [
+        96,
+        101,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        106,
+        112,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "ab2e61e5694f530ef35514227da2cddc64a78562415b09680a2108b253bac87b": [
+      [
+        481,
+        492,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ]
+  },
+  "refused": {
+    "f0e56f286bc7e59a5e6582298fe87629e798873e8f1b0c2d55a7f0dbb07c1f02": [
+      [
+        16,
+        20,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Éclipse de Lune",
+    "proper": false,
+    "forms": [
+      "Éclipse de Lune",
+      "éclipses de Lune",
+      "éclipse lunaire",
+      "éclipses lunaires"
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f3ffe27b8b914e17c84a1d5b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une éclipse de Lune se produit lorsque la pleine Lune traverse l’ombre ou la pénombre de la Terre. Le Soleil, la Terre et la Lune sont alors presque alignés, la Terre entre les deux autres astres. Selon la trajectoire de la Lune dans ces zones, l’éclipse est pénombrale, partielle ou totale. Pour observer une phase de l’éclipse, la Lune doit être au-dessus de l’horizon à ce moment-là. Un même lieu peut donc ne voir qu’une partie du phénomène. Même lorsque la Lune est au-dessus de l’horizon, certaines éclipses pénombrales l’assombrissent trop peu pour être remarquées.",
+  "leadRefs": [
+    "source-67dab672b9055a9c5360fc25",
+    "source-0d53f08f53449a333526d08a",
+    "source-32e8f87232f8e40bf5b35c00",
+    "source-8c6961658ad9b73b91a14490"
+  ],
+  "policy": {
+    "attribution": "Éclipse de Lune",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Alignement et ombre terrestre",
+      "refs": [
+        "source-278b9538ed63b04161ff6a21",
+        "source-67dab672b9055a9c5360fc25",
+        "source-8c6961658ad9b73b91a14490"
+      ],
+      "text": "L’orbite de la Lune est inclinée d’environ 5,1° par rapport au plan dans lequel la Terre tourne autour du Soleil. Ces deux plans se coupent le long d’une ligne qui rencontre l’orbite lunaire en deux points, appelés nœuds. À la pleine lune, le disque lunaire passe généralement au-dessus ou au-dessous de l’ombre terrestre ; une éclipse ne peut se produire que si la Lune se trouve assez près d’un nœud. Dans la partie centrale de l’ombre, la Terre bloque toute la lumière directe du Soleil. Dans la pénombre qui l’entoure, elle n’en masque qu’une partie."
+    },
+    {
+      "heading": "Types et déroulement",
+      "refs": [
+        "source-67dab672b9055a9c5360fc25",
+        "source-8c6961658ad9b73b91a14490",
+        "source-278b9538ed63b04161ff6a21",
+        "source-32e8f87232f8e40bf5b35c00"
+      ],
+      "text": "Une éclipse pénombrale reste limitée à la pénombre, même si tout le disque lunaire y entre. L’assombrissement est alors subtil et peut passer inaperçu. Si une partie du disque entre dans l’ombre centrale sans que la Lune y soit jamais entièrement plongée, l’éclipse est partielle : le bord sombre donne l’impression qu’une portion du disque a été entamée. Lors d’une éclipse totale, la Lune traverse d’abord la pénombre, puis entre progressivement dans l’ombre. La totalité commence quand le disque entier se trouve dans l’ombre et s’achève dès qu’il commence à en ressortir. Les phases partielles qui encadrent la totalité ne font donc pas de cet événement une éclipse partielle."
+    },
+    {
+      "heading": "Couleur et atmosphère",
+      "refs": [
+        "source-8c6961658ad9b73b91a14490",
+        "source-48f21d26fcada3edcae2451c",
+        "source-32e8f87232f8e40bf5b35c00"
+      ],
+      "text": "Même pendant la totalité, la Lune reste généralement visible, avec une teinte qui peut aller du cuivré au rouge sombre. En traversant l’atmosphère au bord de la Terre, la lumière solaire perd par diffusion une plus grande part de ses composantes de courte longueur d’onde, comme le bleu. Une partie de la lumière restante, surtout orangée ou rouge, est déviée par l’atmosphère vers l’intérieur de l’ombre et atteint la Lune : cette déviation s’appelle la réfraction. Les fines particules projetées dans la haute atmosphère par de grandes éruptions volcaniques peuvent atténuer cet éclairage. Une étude publiée en 2020 dans Scientific Reports a ainsi rapproché un récit médiéval décrivant la disparition de la Lune pendant l’éclipse totale de mai 1110 de dépôts de sulfate relevés dans des carottes de glace. Les auteurs y voient un indice de la présence d’un voile de particules volcaniques, sans identifier avec certitude les éruptions en cause."
+    },
+    {
+      "heading": "Fréquence et récurrence",
+      "refs": [
+        "source-67dab672b9055a9c5360fc25",
+        "source-278b9538ed63b04161ff6a21"
+      ],
+      "text": "Le catalogue de Fred Espenak et Jean Meeus publié par la NASA recense par le calcul 12 064 éclipses de Lune entre 2000 av. J.-C. et 3000 apr. J.-C., à raison de deux à cinq par année civile sur cette période, tous types confondus. Certaines éclipses appartiennent à une même série appelée saros : à environ 18 ans, 11 jours et 8 heures d’intervalle, la Lune repasse près du même nœud à une distance de la Terre assez semblable. La géométrie se répète donc approximativement, mais pas la zone de visibilité : la Terre n’a pas la même orientation au moment de l’éclipse suivante."
+    },
+    {
+      "heading": "Prévision dans l’Antiquité",
+      "refs": [
+        "source-1602118989a9c402827a7943"
+      ],
+      "text": "La récurrence des éclipses était déjà exploitée dans l’Antiquité. Une étude publiée en 2014 dans PLoS ONE a réexaminé les inscriptions du mécanisme grec d’Anticythère. Sur le cadran consacré au saros, des signes distinguent les possibilités d’éclipses lunaires et solaires et indiquent notamment une heure prévue. Selon cette lecture, un glyphe indique une possibilité d’éclipse lunaire de jour, signalée comme non observable."
+    }
+  ],
+  "slug": "article-f3ffe27b8b914e17c84a1d5b",
+  "sources": [
+    {
+      "edition": "web-eeaace6e1622a879 · 2026-12-31 · 71b9b6a3f595adc70ff62ff39d406d6f4fbd97eac29ff9e12a38175933c317af",
+      "id": "source-67dab672b9055a9c5360fc25",
+      "locator": "https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html",
+      "policy": {
+        "attribution": "NASA - Index to Five Millennium Catalog of Lunar Eclipses · web-eeaace6e1622a879 · 2026-12-31 · 71b9b6a3f595adc70ff62ff39d406d6f4fbd97eac29ff9e12a38175933c317af",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA - Index to Five Millennium Catalog of Lunar Eclipses · web-eeaace6e1622a879 · 2026-12-31 · 71b9b6a3f595adc70ff62ff39d406d6f4fbd97eac29ff9e12a38175933c317af",
+      "url": ""
+    },
+    {
+      "edition": "web-45253325ec7c8e86 · 2026-12-31 · d772427bdaa98f6bb1f81d6c20550c5446a9ed6a68d0c67600ef10efc73d94b9",
+      "id": "source-0d53f08f53449a333526d08a",
+      "locator": "https://science.nasa.gov/moon/eclipses/",
+      "policy": {
+        "attribution": "Eclipses and the Moon - NASA Science · web-45253325ec7c8e86 · 2026-12-31 · d772427bdaa98f6bb1f81d6c20550c5446a9ed6a68d0c67600ef10efc73d94b9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Eclipses and the Moon - NASA Science · web-45253325ec7c8e86 · 2026-12-31 · d772427bdaa98f6bb1f81d6c20550c5446a9ed6a68d0c67600ef10efc73d94b9",
+      "url": ""
+    },
+    {
+      "edition": "web-8810059857d74ed0 · 2026-12-31 · 8693c8bac0f0753d13d61db1c08a11bce8b4de225e28363c86a62d9e23339360",
+      "id": "source-32e8f87232f8e40bf5b35c00",
+      "locator": "https://www.rmg.co.uk/stories/space-astronomy/lunar-eclipse-guide",
+      "policy": {
+        "attribution": "Lunar eclipse guide: When and where to see in the UK | Royal Observatory · web-8810059857d74ed0 · 2026-12-31 · 8693c8bac0f0753d13d61db1c08a11bce8b4de225e28363c86a62d9e23339360",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lunar eclipse guide: When and where to see in the UK | Royal Observatory · web-8810059857d74ed0 · 2026-12-31 · 8693c8bac0f0753d13d61db1c08a11bce8b4de225e28363c86a62d9e23339360",
+      "url": ""
+    },
+    {
+      "edition": "web-8fc798ac7aae91a0 · 2026-12-31 · 1c5d54ee40a43cf25bf9cd5d440430403675d8568c57c1875b7c9024485f001f",
+      "id": "source-8c6961658ad9b73b91a14490",
+      "locator": "https://eclipse.gsfc.nasa.gov/LEcat5/appearance.html",
+      "policy": {
+        "attribution": "NASA - Visual Appearance of Lunar Eclipses · web-8fc798ac7aae91a0 · 2026-12-31 · 1c5d54ee40a43cf25bf9cd5d440430403675d8568c57c1875b7c9024485f001f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA - Visual Appearance of Lunar Eclipses · web-8fc798ac7aae91a0 · 2026-12-31 · 1c5d54ee40a43cf25bf9cd5d440430403675d8568c57c1875b7c9024485f001f",
+      "url": ""
+    },
+    {
+      "edition": "web-64dd888ceec3fa26 · 2026-12-31 · c8106c6eff863d944030b3fd4833822987d5e8994e43347996250d5e959b9630",
+      "id": "source-278b9538ed63b04161ff6a21",
+      "locator": "https://eclipse.gsfc.nasa.gov/LEsaros/LEperiodicity.html",
+      "policy": {
+        "attribution": "NASA - Periodicity of Lunar Eclipses · web-64dd888ceec3fa26 · 2026-12-31 · c8106c6eff863d944030b3fd4833822987d5e8994e43347996250d5e959b9630",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA - Periodicity of Lunar Eclipses · web-64dd888ceec3fa26 · 2026-12-31 · c8106c6eff863d944030b3fd4833822987d5e8994e43347996250d5e959b9630",
+      "url": ""
+    },
+    {
+      "edition": "PMC7174372 · 2026-12-31 · 8e4a0eeee49536ac19fc35fc1572d3e93140b53c298d8f6d1a79fc66479f010e",
+      "id": "source-48f21d26fcada3edcae2451c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7174372.1/PMC7174372.1.xml",
+      "policy": {
+        "attribution": "Climatic and societal impacts of a “forgotten” cluster of volcanic eruptions in 1108-1110 CE · PMC7174372 · 2026-12-31 · 8e4a0eeee49536ac19fc35fc1572d3e93140b53c298d8f6d1a79fc66479f010e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Climatic and societal impacts of a “forgotten” cluster of volcanic eruptions in 1108-1110 CE · PMC7174372 · 2026-12-31 · 8e4a0eeee49536ac19fc35fc1572d3e93140b53c298d8f6d1a79fc66479f010e",
+      "url": ""
+    },
+    {
+      "edition": "PMC4116162 · 2026-12-31 · c53014829355894483b89b80b85a97d26be49b35f3c792ab0c1ca6624452ed2b",
+      "id": "source-1602118989a9c402827a7943",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4116162.1/PMC4116162.1.xml",
+      "policy": {
+        "attribution": "Eclipse Prediction on the Ancient Greek Astronomical Calculating Machine Known as the Antikythera Mechanism · PMC4116162 · 2026-12-31 · c53014829355894483b89b80b85a97d26be49b35f3c792ab0c1ca6624452ed2b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Eclipse Prediction on the Ancient Greek Astronomical Calculating Machine Known as the Antikythera Mechanism · PMC4116162 · 2026-12-31 · c53014829355894483b89b80b85a97d26be49b35f3c792ab0c1ca6624452ed2b",
+      "url": ""
+    }
+  ],
+  "title": "Éclipse de Lune",
+  "type": "Article"
+}
