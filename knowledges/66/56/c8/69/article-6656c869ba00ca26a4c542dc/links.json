@@ -3,7 +3,9 @@
   "refused": {},
   "names": {
     "title": "Gravure sur bois",
+    "proper": false,
     "forms": [
+      "Gravure sur bois",
       "xylographie"
     ]
   }
