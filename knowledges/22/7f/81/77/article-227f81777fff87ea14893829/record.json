@@ -1,0 +1,138 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-227f81777fff87ea14893829",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En statistique expérimentale, la variabilité expérimentale désigne la dispersion des résultats obtenus lorsqu’une expérience est répétée dans des conditions comparables. C’est une forme de variabilité statistique : elle décrit à quel point les résultats s’écartent les uns des autres pour une réponse et un ensemble de conditions donnés. Elle concerne aussi bien les expériences sur des échantillons biologiques que les essais sur des matériaux. Une dispersion importante peut rendre difficile la mise en évidence de l’effet d’un facteur étudié.",
+  "leadRefs": [
+    "source-de04853280e76e23ff6298c8",
+    "source-7e42555cbb6ce9ebe3e4297e"
+  ],
+  "policy": {
+    "attribution": "Variabilité expérimentale",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce que l’on répète",
+      "refs": [
+        "source-c0cfc56526b21f7d4d3d8136",
+        "source-de04853280e76e23ff6298c8"
+      ],
+      "text": "Relire plusieurs fois le même échantillon, recommencer sa préparation ou refaire l’expérience sur de nouveaux échantillons ne renseigne pas sur les mêmes variations. Par exemple, mesurer séparément des fractions d’un même prélèvement sanguin donne des répétitions techniques ; cela ne renseigne pas sur les différences entre individus. Dans un essai où des traitements sont attribués au hasard, l’unité expérimentale est la plus petite entité à laquelle on peut attribuer un traitement séparément. Plusieurs observations sur une même unité peuvent être utiles, mais les compter comme autant de répétitions indépendantes constitue une pseudoréplication."
+    },
+    {
+      "heading": "Mesure de la dispersion",
+      "refs": [
+        "source-c0cfc56526b21f7d4d3d8136",
+        "source-de04853280e76e23ff6298c8"
+      ],
+      "text": "Pour des résultats numériques, l’écart-type résume leur dispersion autour de leur moyenne. Il faut préciser à quelles observations cet écart-type se rapporte : les écarts entre les mesures d’un même individu ne décrivent pas les écarts entre individus. L’écart-type ne doit pas être confondu avec l’erreur-type de la moyenne : celle-ci renseigne sur la précision de la moyenne estimée, et non sur la dispersion des résultats individuels. Le nombre de répétitions indépendantes, et non le simple nombre de lectures, importe pour évaluer cette précision."
+    },
+    {
+      "heading": "Origines de la variation",
+      "refs": [
+        "source-35280df27cd2bf725628b730",
+        "source-de04853280e76e23ff6298c8"
+      ],
+      "text": "Les échantillons peuvent différer entre eux, mais le jour de l’essai ou le matériel utilisé peuvent aussi contribuer à la dispersion. La dispersion globale ne donne pas à elle seule la part de chaque source : pour en estimer la contribution, il faut que le plan d’expérience et les données permettent de les distinguer.\n\nDans une étude publiée en 2025 dans les Annals of Biomedical Engineering, les auteurs ont exposé des échantillons de sang à une contrainte de cisaillement fixée pendant une durée déterminée. Ils ont ensuite mesuré un indice d’hémolyse, qui renseigne sur la destruction des globules rouges. Le coefficient de variation de cet indice calculé à partir des essais répétés pour un même donneur était supérieur à celui calculé entre les moyennes des cinq donneurs. Les mesures répétées de l’absorbance sur la même plaque de mesure variaient beaucoup moins. Cette comparaison vaut pour le dispositif et les conditions étudiés."
+    },
+    {
+      "heading": "Distinction avec l’erreur de mesure",
+      "refs": [
+        "source-d776e233faad032e6d0c4bb0",
+        "source-de04853280e76e23ff6298c8",
+        "source-7e42555cbb6ce9ebe3e4297e"
+      ],
+      "text": "Dans le Vocabulaire international de métrologie, l’erreur de mesure est la différence entre une valeur mesurée et une valeur de référence. Elle se rapporte donc à une valeur mesurée, tandis que la dispersion se juge par comparaison entre résultats. Des lectures très proches peuvent toutes s’écarter de la référence dans le même sens. À l’inverse, la dispersion de résultats expérimentaux ne suffit pas à mettre en cause l’instrument : elle peut aussi tenir aux différences entre les objets soumis à l’essai."
+    }
+  ],
+  "slug": "article-227f81777fff87ea14893829",
+  "sources": [
+    {
+      "edition": "PMC12457503 · 2026-12-31 · 1207c40d3fdcf70275edd0926ceae00a43911ec1e28de34ed236c413f9cf5192",
+      "id": "source-de04853280e76e23ff6298c8",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457503.1/PMC12457503.1.xml",
+      "policy": {
+        "attribution": "Quantifying Experimental Variability in Shear-Induced Hemolysis to Support Uncertainty-Aware Hemolysis Models · PMC12457503 · 2026-12-31 · 1207c40d3fdcf70275edd0926ceae00a43911ec1e28de34ed236c413f9cf5192",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quantifying Experimental Variability in Shear-Induced Hemolysis to Support Uncertainty-Aware Hemolysis Models · PMC12457503 · 2026-12-31 · 1207c40d3fdcf70275edd0926ceae00a43911ec1e28de34ed236c413f9cf5192",
+      "url": ""
+    },
+    {
+      "edition": "PMC10504310 · 2026-12-31 · 14379d21484b3da14b3d9de28588bd8a13339c2af1db19eb7644e0d3ea85c5c5",
+      "id": "source-7e42555cbb6ce9ebe3e4297e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10504310.1/PMC10504310.1.xml",
+      "policy": {
+        "attribution": "Experimental scatter of the fatigue response of additively manufactured components: a statistical method based on the Profile Likelihood · PMC10504310 · 2026-12-31 · 14379d21484b3da14b3d9de28588bd8a13339c2af1db19eb7644e0d3ea85c5c5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Experimental scatter of the fatigue response of additively manufactured components: a statistical method based on the Profile Likelihood · PMC10504310 · 2026-12-31 · 14379d21484b3da14b3d9de28588bd8a13339c2af1db19eb7644e0d3ea85c5c5",
+      "url": ""
+    },
+    {
+      "edition": "PMC2817684 · 2026-12-31 · f9129a96003efc0cec9f397cacdc2640c78b7e88a49a43c3b0dfbcaa411648c3",
+      "id": "source-c0cfc56526b21f7d4d3d8136",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2817684.1/PMC2817684.1.xml",
+      "policy": {
+        "attribution": "The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis? · PMC2817684 · 2026-12-31 · f9129a96003efc0cec9f397cacdc2640c78b7e88a49a43c3b0dfbcaa411648c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis? · PMC2817684 · 2026-12-31 · f9129a96003efc0cec9f397cacdc2640c78b7e88a49a43c3b0dfbcaa411648c3",
+      "url": ""
+    },
+    {
+      "edition": "PMC2657802 · 2026-12-31 · a94c1a234a930f271e9f30870b4bcf46c3c236a1593aed9cda9290b5becb2254",
+      "id": "source-35280df27cd2bf725628b730",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2657802.1/PMC2657802.1.xml",
+      "policy": {
+        "attribution": "Integrated multi-level quality control for proteomic profiling studies using mass spectrometry · PMC2657802 · 2026-12-31 · a94c1a234a930f271e9f30870b4bcf46c3c236a1593aed9cda9290b5becb2254",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Integrated multi-level quality control for proteomic profiling studies using mass spectrometry · PMC2657802 · 2026-12-31 · a94c1a234a930f271e9f30870b4bcf46c3c236a1593aed9cda9290b5becb2254",
+      "url": ""
+    },
+    {
+      "edition": "web-b8b979f2de0102b3 · 2026-12-31 · b60c34c219ddba1d937533957786b41b970aa01bae3cd4aba75dfb2d948c53c3",
+      "id": "source-d776e233faad032e6d0c4bb0",
+      "locator": "https://jcgm.bipm.org/vim/en/2.16.html",
+      "policy": {
+        "attribution": "[VIM3] 2.16 measurement error · web-b8b979f2de0102b3 · 2026-12-31 · b60c34c219ddba1d937533957786b41b970aa01bae3cd4aba75dfb2d948c53c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[VIM3] 2.16 measurement error · web-b8b979f2de0102b3 · 2026-12-31 · b60c34c219ddba1d937533957786b41b970aa01bae3cd4aba75dfb2d948c53c3",
+      "url": ""
+    }
+  ],
+  "title": "Variabilité expérimentale",
+  "type": "Article"
+}

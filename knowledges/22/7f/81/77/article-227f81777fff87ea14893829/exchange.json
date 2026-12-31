@@ -1,0 +1,59 @@
+{
+  "clinical": false,
+  "meaning": "En statistique expérimentale, la variabilité expérimentale désigne la dispersion des résultats obtenus lors de répétitions d’une expérience dans des conditions comparables.",
+  "navigation": {
+    "trails": {
+      "source-de04853280e76e23ff6298c8": {
+        "via": "europepmc",
+        "passage": "PMC12457503 abstract 1",
+        "pmc": "PMC12457503",
+        "doi": "10.1007/s10439-025-03786-z",
+        "journal": "Annals of Biomedical Engineering",
+        "year": "2025"
+      },
+      "source-7e42555cbb6ce9ebe3e4297e": {
+        "via": "europepmc",
+        "passage": "PMC10504310 abstract 1",
+        "pmc": "PMC10504310",
+        "doi": "10.1038/s41598-023-40249-8",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-c0cfc56526b21f7d4d3d8136": {
+        "via": "europepmc",
+        "passage": "PMC2817684 body 4",
+        "pmc": "PMC2817684",
+        "doi": "10.1186/1471-2202-11-5",
+        "journal": "BMC Neuroscience",
+        "year": "2010"
+      },
+      "source-35280df27cd2bf725628b730": {
+        "passage": "PMC2657802 abstract 1",
+        "pmc": "PMC2657802",
+        "doi": "10.1186/1471-2105-9-519",
+        "journal": "BMC Bioinformatics",
+        "year": "2008"
+      },
+      "source-d776e233faad032e6d0c4bb0": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/statistiques",
+  "alias": "variabilite-experimentale",
+  "filename": "article-227f81777fff87ea14893829.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "991456b8e9c76b3ab04cdd76b6673f1f85db5f7b330bb10ed83c89e80e038780",
+    "layout.json": "dffd0271834deea62ae4a1492fe119329d201636cc05c5dc7c46ec63155b23b5",
+    "record.json": "0a31c7b0f113a2eca22e1024891228333cc4db6d9cdd0c00b2fa2c40e4dbfb8b"
+  }
+}
