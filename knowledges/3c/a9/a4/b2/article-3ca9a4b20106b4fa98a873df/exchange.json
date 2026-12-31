@@ -1,0 +1,74 @@
+{
+  "clinical": false,
+  "meaning": "La fresque est une technique de peinture murale qui consiste à appliquer des pigments sur un enduit de chaux encore humide.",
+  "navigation": {
+    "trails": {
+      "source-2160a6d4001f1f7e90ceb944": {
+        "via": "europepmc",
+        "passage": "PMC9921921 abstract 1",
+        "pmc": "PMC9921921",
+        "doi": "10.3390/molecules28031055",
+        "journal": "Molecules",
+        "year": "2023"
+      },
+      "source-b23036ba2893296d88cf7ea2": {
+        "via": "europepmc",
+        "passage": "PMC3598886 abstract 1",
+        "pmc": "PMC3598886",
+        "doi": "10.1186/1752-153X-6-107",
+        "journal": "Chemistry Central Journal",
+        "year": "2012"
+      },
+      "source-29dbd478cbdadbe95211bd65": {
+        "via": "europepmc",
+        "passage": "PMC7916962 body 14",
+        "pmc": "PMC7916962",
+        "doi": "10.3390/s21041287",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2021"
+      },
+      "source-fca16bb1fd87d2acb6bbc5de": {
+        "via": "europepmc",
+        "passage": "PMC10420289 abstract 1",
+        "pmc": "PMC10420289",
+        "doi": "10.3390/ma16155257",
+        "journal": "Materials",
+        "year": "2023"
+      },
+      "source-45054c9b8b816ecc10c2d0d5": {
+        "via": "europepmc",
+        "passage": "PMC8707278 body 2",
+        "pmc": "PMC8707278",
+        "doi": "10.3390/jimaging7120250",
+        "journal": "Journal of Imaging",
+        "year": "2021"
+      },
+      "source-4e2965093bfc0d9dde8ac3ba": {
+        "via": "europepmc",
+        "passage": "PMC11902004 abstract 1",
+        "pmc": "PMC11902004",
+        "doi": "10.3390/ma18051149",
+        "journal": "Materials",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "fresque",
+  "filename": "article-3ca9a4b20106b4fa98a873df.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c7833f688fef7013f135ba237743250918e6f70511a6eb493bf8f42a341fed32",
+    "layout.json": "dc0aa4481c4ce97e052dd6428fa9afb6e17f279b975abea3cd43064c910552b2",
+    "links.json": "77b246f45ce4f119ebcc304be8fc6f0a66b79bfec77596a89e583edf195cf6f5",
+    "record.json": "67af4c16ddd247c348ceab196f7a77d8a01205684f4cfdd36409cb724973ac52"
+  }
+}
