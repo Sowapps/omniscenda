@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "f5aac93fa8cb26aa140483a496a1177549cd70df7911c40d504e8d1c2a849fba": [
+      [
+        36,
+        52,
+        "article-0c7983347e66f04127e66413"
+      ]
+    ],
+    "db7e4164f8c2bdbe92083f5f2cb0a8554139801d87b153c42427483cfb4bb1d6": [
+      [
+        250,
+        257,
+        "article-fa3d478c762526177622887c"
+      ]
+    ],
+    "06ef74674895f19d6710fe7ee7a056d04e4c02544b2fc5357f3d50fcb19cb3e8": [
+      [
+        68,
+        77,
+        "article-04e19ad04a4ab9eb0e6dc422"
+      ]
+    ]
+  },
+  "refused": {
+    "c1c5e770379dcb14164c44427a8be088183153217a2a306f9d8c05f2acd57820": [
+      [
+        580,
+        586,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Atoll",
+    "proper": false,
+    "forms": [
+      "Atoll",
+      "atolls"
+    ]
+  }
+}
