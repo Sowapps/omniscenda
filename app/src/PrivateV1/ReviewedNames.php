@@ -72,11 +72,26 @@ final class ReviewedNames
         return $key === null ? null : (self::data()['bindings'][$key] ?? null);
     }
 
-    public static function knownEnglish(string $type): bool
+    /** Return both labels when the English spelling has a unique French meaning. */
+    public static function pair(string $type, string $language): ?array
     {
-        static $index;
-        $index ??= array_fill_keys(self::data()['types'], true);
-        return isset($index[mb_strtolower($type)]);
+        $key = mb_strtolower($type);
+        $english = self::english($key);
+        if ($english !== null) {
+            return [$key, $english];
+        }
+        static $reverse;
+        if ($reverse === null) {
+            $reverse = [];
+            foreach (self::data()['types'] as $fr=>$en) {
+                $reverse[$en][] = $fr;
+            }
+        }
+        $choices = $reverse[$key] ?? [];
+        if (count($choices) === 1) {
+            return [$choices[0], $key];
+        }
+        return $choices && $language === 'en' ? [$key, $key] : null;
     }
 
     public static function english(string $type): ?string

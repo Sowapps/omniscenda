@@ -26,6 +26,16 @@ slugExpect(PagePaths::portable($painting,'en') === 'la-joconde-painting', 'Revie
 slugExpect(PagePaths::portable(array_replace($painting, ['title'=>'Joconde antique']),'en') === null, 'No keyword matching');
 slugExpect(PagePaths::portable(array_replace($painting, ['_publicGroup'=>'arts/sculpture']),'fr') === null, 'No topic inference');
 slugExpect(PagePaths::portable(array_diff_key($painting, ['_publicGroup'=>1]),'fr') === null, 'No title shortcut');
+foreach (['fr','en'] as $lang) {
+    $subject = $painting + ['id'=>'gallery'];
+    $prior = PagePaths::build(['gallery'=>$subject], $lang, [], ['gallery']);
+    $old = $prior['byId']['gallery'];
+    $subject['_publicGroup'] = 'another/group';
+    $current = PagePaths::reader(['portableVersion'=>1], $lang, ['gallery'=>$subject], [], $prior, []);
+    slugExpect($current['byId']['gallery'] === 'la-joconde' && $current['aliases'][$old] === 'gallery', 'Lost class, preserved ownership');
+}
+slugExpect(PagePaths::portable(['title'=>'Beta','type'=>'Optical phenomenon'],'fr') === 'beta-phenomene-optique', 'Unique reverse class');
+slugExpect(ReviewedNames::pair('river', 'fr') === null, 'No invented meaning for ambiguous English');
 $official = 'https://www.banatic.interieur.gouv.fr/commune/';
 $town = ['title'=>'Lumière','type'=>'Commune française','sources'=>[['locator'=>$official.'01001-Lumi%C3%A8re']]];
 slugExpect(PagePaths::portable($town,'fr') === 'lumiere-commune-francaise-01001', 'Official identifier retains zero');

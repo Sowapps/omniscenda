@@ -59,6 +59,12 @@ final class PagePaths
         // A newly restricted fact must disappear from redirect destinations immediately.
         // Leave the stored claim intact for a reviewed correction or restoration of rights.
         $hidden = array_diff_key(array_intersect_key($read, $prior['byId'] ?? []), $eligible);
+        foreach (array_intersect_key($read, $prior['byId'] ?? [], $eligible) as $id=>$row) {
+            if (ReviewedNames::broad($row['type'] ?? '') && ReviewedNames::binding($row) === null
+                && empty($state['slugExceptions'][$lang][$id]) && self::portable($row, $lang, $rules) === null) {
+                $hidden[$id] = $row;
+            }
+        }
         if (!$hidden) {
             return $registry;
         }
@@ -456,14 +462,14 @@ final class PagePaths
             return self::slug(strtr($configured['candidate'], ['+'=>' plus ', '#'=>' sharp ']));
         }
 
-        $english = ReviewedNames::english($type);
-        if ($rules && $english === null && !($lang === 'en' && ReviewedNames::knownEnglish($type)) && !isset(self::KIND_LABELS[$kind])
+        $pair = ReviewedNames::pair($type, $lang);
+        if ($rules && $pair === null && !isset(self::KIND_LABELS[$kind])
             && !in_array($kind, ['film','film-de-cinéma','discipline-scientifique'], true)) {
             $diagnosis = 'unregistered-type';
         }
 
         $labels = in_array($kind, ['film-documentaire', 'documentary-film'], true)
-            ? ['film-documentaire', 'documentary-film'] : (self::KIND_LABELS[$kind] ?? [$kind, self::slug($english) ?? $kind]);
+            ? ['film-documentaire', 'documentary-film'] : (self::KIND_LABELS[$kind] ?? [self::slug($pair[0] ?? null) ?? $kind, self::slug($pair[1] ?? null) ?? $kind]);
         $labels = match ($kind) {
             'film-de-cinéma'=>['film','film'],
             'discipline-scientifique'=>['discipline','discipline'],
