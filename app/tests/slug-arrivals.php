@@ -59,7 +59,7 @@ $restricted['catalog']['one']['sources'][1]['policy']['export'] = false;
 $public = PagePreparation::reserve($restricted, [], ['one']);
 slugExpect(!str_contains($public['fr']['byId']['one'], 'hellas'), 'Export restriction on the source is effective');
 $unseen = $state;
-$unseen['catalog']['one']['type'] = 'Sculpture';
+$unseen['catalog']['one']['type'] = 'Sculpture monumentale expérimentale';
 $unlisted = AddressChange::propose($unseen, [], false);
 slugExpect($unlisted['report']['fr'][0]['detail'] === 'unregistered-type', 'An unknown label needs review');
 $other = array_replace($row, ['title'=>'Athena', 'id'=>'two']);
