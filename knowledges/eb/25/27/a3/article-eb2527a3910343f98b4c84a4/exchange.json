@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En océanographie, le courant de Humboldt est un courant marin froid du Pacifique qui longe vers le nord les côtes du Chili et du Pérou.",
+  "navigation": {
+    "trails": {
+      "source-06142597c70343f0cc5f4131": {
+        "via": "europepmc",
+        "passage": "PMC12327080 abstract 1",
+        "pmc": "PMC12327080",
+        "doi": "10.1098/rsos.250319",
+        "journal": "Royal Society Open Science",
+        "year": "2025"
+      },
+      "source-d134fd2b82e35d32b7ed41ca": {
+        "via": "europepmc",
+        "passage": "PMC4552643 body 41",
+        "pmc": "PMC4552643",
+        "doi": "10.1371/journal.pone.0135136",
+        "journal": "PLoS ONE",
+        "year": "2015"
+      },
+      "source-25c1711558344c70e8614c9e": {
+        "via": "europepmc",
+        "passage": "PMC6525584 abstract 1",
+        "pmc": "PMC6525584",
+        "doi": "10.7717/peerj.6968",
+        "journal": "PeerJ",
+        "year": "2019"
+      },
+      "source-7cf8dabcc37c1133cea18fab": {
+        "via": "europepmc",
+        "passage": "PMC8551336 abstract 1",
+        "pmc": "PMC8551336",
+        "doi": "10.1038/s41598-021-00340-4",
+        "journal": "Scientific Reports",
+        "year": "2021"
+      },
+      "source-d6d20ada8914d22c08155bc6": {
+        "via": "europepmc",
+        "passage": "PMC3951197 abstract 1",
+        "pmc": "PMC3951197",
+        "doi": "10.1371/journal.pone.0090043",
+        "journal": "PLoS ONE",
+        "year": "2014"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "courant-de-humboldt",
+  "filename": "article-eb2527a3910343f98b4c84a4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "46efc0a81f306e8ca996bc337e8b88421ec239c5a1ad34f0f014ad344a32ed6a",
+    "layout.json": "099b3dc745144b4c701a4c275553698926e234b7882406f6338fd5e016340619",
+    "links.json": "cbee223c3cc0eed42fe2c472ee2e9dfd1550b39f33385349ded68faf59575262",
+    "record.json": "00548f0e19d7778c905a3ef06ebc378f5af62e74137c9e568269338953357d40"
+  }
+}
