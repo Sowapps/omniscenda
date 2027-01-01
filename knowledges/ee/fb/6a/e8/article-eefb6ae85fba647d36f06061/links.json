@@ -1,9 +1,47 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a4bea5668134daca6a64a531906ef4dd1f78c41d138189c3681b596fc9044fd6": [
+      [
+        182,
+        193,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ],
+    "5303a6c4335389c16971bb25f34ddec62d134cdd79b7ac894d27c2f3faf22fac": [
+      [
+        90,
+        96,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ]
+  },
+  "refused": {
+    "54f58d94b7ff4fcf4691b9b431236c7a36fb38c52db4fe81e01fbb48e4eba24c": [
+      [
+        124,
+        135,
+        "article-ab8ebc7fd053152ff46f334e"
+      ],
+      [
+        176,
+        183,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "bf0ac31dc67699f87689267b07b8c2581be429e0f9a0a95d2d633511a63f816c": [
+      [
+        432,
+        440,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Prisme optique",
+    "proper": false,
     "forms": [
+      "Prisme optique",
+      "prismes optiques",
       "prisme"
     ]
   }
