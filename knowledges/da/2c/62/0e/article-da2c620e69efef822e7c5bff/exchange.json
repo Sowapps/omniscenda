@@ -1,0 +1,38 @@
+{
+  "clinical": false,
+  "meaning": "L’école de Barbizon est un courant français de peinture paysagère du XIXe siècle, associé aux peintres qui travaillaient près de la forêt de Fontainebleau.",
+  "navigation": {
+    "trails": {
+      "source-fc7023be512b7562a784200e": {
+        "passage": "paragraph 1"
+      },
+      "source-61b16922f36a7afb7d87aed9": {
+        "passage": "paragraph 5"
+      },
+      "source-7dfe8d5ab3fe66217f8d92f0": {
+        "passage": "paragraph 3"
+      },
+      "source-35f29fdd531ad6f4461020b4": {
+        "passage": "paragraph 16"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "ecole-de-barbizon",
+  "filename": "article-da2c620e69efef822e7c5bff.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b220619c019f3d6a5f79d1c1059cccb919745b090e7befb44e0d793b178621a5",
+    "layout.json": "8f8e48d15ff8dced315eb0388d84e395fb34279b46482251efd4382eb63b9d95",
+    "links.json": "72a071974de1fe39db2fbc8ea38730513dbdccfe6d7cf9de89d121596b0d985b",
+    "record.json": "497345394439bed9d0e2e6071ce83b5dce7afddc3d751b88ff4ae77057c6bbab"
+  }
+}
