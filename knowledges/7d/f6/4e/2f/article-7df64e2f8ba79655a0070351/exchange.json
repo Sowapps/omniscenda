@@ -1,0 +1,41 @@
+{
+  "clinical": false,
+  "meaning": "L’enluminure médiévale est l’art de peindre des scènes, des lettrines et des ornements dans les manuscrits du Moyen Âge.",
+  "navigation": {
+    "trails": {
+      "source-78e5428834d66d7cfde6d0c5": {
+        "via": "europepmc",
+        "passage": "PMC13259110 abstract 1",
+        "pmc": "PMC13259110",
+        "doi": "10.3390/s26113358",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2026"
+      },
+      "source-2ef0fcdaebbc6667c6b124fd": {
+        "passage": "PMC7287632 body 2",
+        "pmc": "PMC7287632",
+        "doi": "10.3390/s20102843",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "enluminure-medievale",
+  "filename": "article-7df64e2f8ba79655a0070351.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "caf482888cd08167e352c25b09fb9cd294b7a3b53e60af3507b90db652bd1b7a",
+    "layout.json": "a3eb67ee5ecf10f2552bb096cae5e8b7e0bf2b6781f2f2764d8d1e9877652087",
+    "links.json": "510d62808f1bffe3a69b404e952d96121e980059ca2dd2ca92319026e17dcb5c",
+    "record.json": "7769f1bee35052010b054dc4288429042609cc0e973cd033acd65dd5251cb1a6"
+  }
+}
