@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "bfe170d24ec8742a11102258dffffb569120f66a343b4fa4a80cd01ea06acfcd": [
+      [
+        501,
+        506,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "a8568ea4572e744fcd2e5de981024149e76a56796ea66b38515cb026d3c689e7": [
+      [
+        166,
+        175,
+        "article-5f75ba1c43b26958d99a08c4"
+      ],
+      [
+        328,
+        351,
+        "article-17a9ee1040ad8df985dfb868"
+      ]
+    ]
+  },
+  "refused": {
+    "47961d19b0bf81a09124904e62f0016fe6e1684f770f2ce4ba76e70f79cb33fb": [
+      [
+        321,
+        330,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Cartographie",
+    "proper": false,
+    "forms": [
+      "Cartographie"
+    ]
+  }
+}

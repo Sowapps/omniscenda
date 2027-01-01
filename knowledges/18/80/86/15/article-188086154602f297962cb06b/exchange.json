@@ -1,0 +1,41 @@
+{
+  "clinical": false,
+  "meaning": "La cartographie est la discipline de la géographie qui conçoit et réalise des cartes pour représenter l’espace et les phénomènes qui s’y répartissent.",
+  "navigation": {
+    "trails": {
+      "source-84b54d33a3ca510d8160302d": {
+        "passage": "paragraph 19"
+      },
+      "source-56d90bccf9c5a6787acca74e": {
+        "passage": "paragraph 2"
+      },
+      "source-d0ee1fbc00796c351cbfb107": {
+        "passage": "paragraph 6"
+      },
+      "source-2b0ff05e9cd6eff68b8573e4": {
+        "passage": "paragraph 2"
+      },
+      "source-83f4e689709c6481dbeb073b": {
+        "passage": "paragraph 36"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/reperage",
+  "alias": "cartographie",
+  "filename": "article-188086154602f297962cb06b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "69d4add5df05ecf44612a760f8fd35476383dfea40c26bb74f8918a7d6ea2c70",
+    "layout.json": "9b66a2930aa0ae07ce5bfc0f1304410478e8c1d3b5631703debc6c4e3f4fcc9b",
+    "links.json": "79f0a036e2f3ed1b50e0205b35cf47002c6a344ddb01c60475c2123ea8a4fb86",
+    "record.json": "a5ddf66a379487ec7b34662ffc6b463f3e865a18bc54e9f18c5a6a9add46e4d4"
+  }
+}
