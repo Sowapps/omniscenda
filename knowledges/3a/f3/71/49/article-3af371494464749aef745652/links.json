@@ -3,7 +3,9 @@
   "refused": {},
   "names": {
     "title": "Chant grégorien",
+    "proper": false,
     "forms": [
+      "Chant grégorien",
       "grégorien"
     ]
   }
