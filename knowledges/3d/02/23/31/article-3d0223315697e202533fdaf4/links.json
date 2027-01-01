@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "eed6f68926f4a636f6112ed8147760c4fe77b31e4f351f86773221cf86999150": [
+      [
+        118,
+        133,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ],
+    "552db644b5a0a46f03514b2ce1cbb8aa81a0d9524d21d9954eefe18550991401": [
+      [
+        989,
+        996,
+        "article-35cd381b6d1162d784261027"
+      ]
+    ]
+  },
+  "refused": {
+    "1fd6b70606d2a6596b205734a64a6978e97b23486738df4ce67adb4826001b5f": [
+      [
+        53,
+        58,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "552db644b5a0a46f03514b2ce1cbb8aa81a0d9524d21d9954eefe18550991401": [
+      [
+        472,
+        486,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Climatologie",
+    "proper": false,
+    "forms": [
+      "Climatologie",
+      "science du climat"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "clinical": false,
+  "meaning": "La climatologie est la discipline des sciences de la Terre qui étudie les climats, leur variabilité et leur évolution à long terme.",
+  "navigation": {
+    "trails": {
+      "source-d71a1c8e7fc1cc352f54b031": {
+        "passage": "paragraph 2"
+      },
+      "source-de9606daeb0877b3ca372c65": {
+        "via": "europepmc",
+        "passage": "PMC10569571 abstract 1",
+        "pmc": "PMC10569571",
+        "doi": "10.1371/journal.pone.0292668",
+        "journal": "PLOS ONE",
+        "year": "2023"
+      },
+      "source-9cd7d45d4fb1ed40a41b412c": {
+        "via": "europepmc",
+        "passage": "PMC10994341 abstract 1",
+        "pmc": "PMC10994341",
+        "doi": "10.1371/journal.pone.0300138",
+        "journal": "PLOS ONE",
+        "year": "2024"
+      },
+      "source-cc94c93729db6a6c74b9936a": {
+        "via": "europepmc",
+        "passage": "PMC11180175 abstract 1",
+        "pmc": "PMC11180175",
+        "doi": "10.1038/s41597-024-03457-z",
+        "journal": "Scientific Data",
+        "year": "2024"
+      },
+      "source-3194fe059f025fecbb0d30cc": {
+        "via": "europepmc",
+        "passage": "PMC13565125 abstract 1",
+        "pmc": "PMC13565125",
+        "doi": "10.1093/nsr/nwag294",
+        "journal": "National Science Review",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "climatologie",
+  "filename": "article-3d0223315697e202533fdaf4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0864def289c86791c582401048fa62e88cec2002e12e52ecf35f61717f4240ef",
+    "layout.json": "ef90bb390cc6a89bf5718fad0564288296375e60be3bcd3f3389a297227b727d",
+    "links.json": "0e2aaf244110970b5d3894f0c481357bcf39312e08a1acba08fbf2310ce08484",
+    "record.json": "869f3f362463e1ae4f6a1365700ff50118a58d2f323c9968e4f0aa65f62fb93f"
+  }
+}
