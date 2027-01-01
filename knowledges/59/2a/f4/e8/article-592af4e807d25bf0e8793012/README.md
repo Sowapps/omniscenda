@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-Le delta du Nil est la plaine alluviale qui termine le cours du [Nil](../../../../../13/9c/96/3d/article-139c963d58a09f0644c66460/README.md), dans le nord de l’Égypte. Formée par l’accumulation de sédiments apportés par le fleuve et remodelée par la Méditerranée, cette plaine de faible altitude s’étend du Caire au littoral. Elle couvre environ 22 000 km² selon la délimitation retenue dans une étude publiée en 2025 dans Scientific Reports. Le Nil y gagne la mer par deux bras, ceux de Rosette et de Damiette. 〔1, 2〕
+Le delta du Nil est la plaine alluviale qui termine le cours du [Nil](../../../../../13/9c/96/3d/article-139c963d58a09f0644c66460/README.md), dans le nord de l’Égypte. Formée par l’accumulation de sédiments apportés par le fleuve et remodelée par la [Méditerranée](../../../../../17/39/9e/bc/article-17399ebcb0caf509558b099f/README.md), cette plaine de faible altitude s’étend du Caire au littoral. Elle couvre environ 22 000 km² selon la délimitation retenue dans une étude publiée en 2025 dans Scientific Reports. Le Nil y gagne la mer par deux bras, ceux de Rosette et de Damiette. 〔1, 2〕
 
 ## Formation de la plaine et évolution des bras
 

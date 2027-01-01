@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-Le détroit de Gibraltar est un bras de mer resserré qui relie l’océan Atlantique à la mer Méditerranée. Entre le sud de l’Espagne et le nord du Maroc, il sépare l’Europe de l’Afrique. Gibraltar, territoire britannique d’outre-mer, se trouve sur la rive nord, et Ceuta, ville autonome espagnole, sur la rive sud. Près de Tarifa, les côtes espagnole et marocaine ne sont distantes que d’environ 14 km. 〔1, 2, 3〕
+Le détroit de Gibraltar est un bras de mer resserré qui relie l’océan Atlantique à la mer [Méditerranée](../../../../../17/39/9e/bc/article-17399ebcb0caf509558b099f/README.md). Entre le sud de l’Espagne et le nord du Maroc, il sépare l’Europe de l’Afrique. Gibraltar, territoire britannique d’outre-mer, se trouve sur la rive nord, et Ceuta, ville autonome espagnole, sur la rive sud. Près de Tarifa, les côtes espagnole et marocaine ne sont distantes que d’environ 14 km. 〔1, 2, 3〕
 
 ## Relief et circulation des eaux
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Langues](../../../../../navigation/langues/README.md) · [Langues du monde](../../../../../navigation/langues/langues-du-monde.md)
 
-En rhétorique, la métonymie est une figure de style qui consiste à désigner une réalité par le nom d’une autre à laquelle elle est liée. Elle fait partie des tropes, figures qui mettent en jeu un changement de sens. Le lien qui permet de comprendre ce déplacement est dit de contiguïté : il peut tenir, par exemple, au rapport entre un auteur et son œuvre. La métonymie ne se limite pas aux usages littéraires : elle intervient aussi dans le langage courant. 〔1, 2, 3, 4〕
+En [rhétorique](../../../../../ae/32/35/91/article-ae3235916d41251388c91fc7/README.md), la métonymie est une figure de style qui consiste à désigner une réalité par le nom d’une autre à laquelle elle est liée. Elle fait partie des tropes, figures qui mettent en jeu un changement de sens. Le lien qui permet de comprendre ce déplacement est dit de contiguïté : il peut tenir, par exemple, au rapport entre un auteur et son œuvre. La métonymie ne se limite pas aux usages littéraires : elle intervient aussi dans le langage courant. 〔1, 2, 3, 4〕
 
 ## Mécanisme et types de liens
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Transports](../../../../../navigation/techniques/transports.md)
 
-La voile latine est une voile de navigation triangulaire dont le bord supérieur est fixé à une longue vergue, appelée antenne. Cette pièce est suspendue obliquement au mât, dans le sens de la longueur du bateau. Caractéristique des gréements traditionnels de la Méditerranée, la voile latine a équipé aussi bien des barques de pêche que des galères. 〔1, 2, 3, 4〕
+La voile latine est une voile de navigation triangulaire dont le bord supérieur est fixé à une longue vergue, appelée antenne. Cette pièce est suspendue obliquement au mât, dans le sens de la longueur du bateau. Caractéristique des gréements traditionnels de la [Méditerranée](../../../../../17/39/9e/bc/article-17399ebcb0caf509558b099f/README.md), la voile latine a équipé aussi bien des barques de pêche que des galères. 〔1, 2, 3, 4〕
 
 ## Montage et manœuvre
 

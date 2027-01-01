@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Instruments](../../../../../navigation/techniques/instruments.md)
 
-Le cadran solaire est un instrument de mesure du temps qui utilise la course apparente du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Sans correction, il indique l’heure solaire vraie du lieu. Sur un cadran à ombre, une pièce appelée [gnomon](../../../../../74/45/fb/4a/article-7445fb4a9ce9322433b6b80c/README.md) projette une ombre sur une surface graduée. La position de cette ombre parmi les repères donne l’heure. L’instrument existe sous des formes portatives aussi bien que monumentales. 〔1, 2〕
+Le cadran solaire est un [instrument de mesure](../../../../../13/45/9c/25/article-13459c251ac861c3097bc4e5/README.md) du temps qui utilise la course apparente du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Sans correction, il indique l’heure solaire vraie du lieu. Sur un cadran à ombre, une pièce appelée [gnomon](../../../../../74/45/fb/4a/article-7445fb4a9ce9322433b6b80c/README.md) projette une ombre sur une surface graduée. La position de cette ombre parmi les repères donne l’heure. L’instrument existe sous des formes portatives aussi bien que monumentales. 〔1, 2〕
 
 ## Ombre et graduations
 

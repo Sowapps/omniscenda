@@ -6,7 +6,7 @@ Le canal du Midi est un canal de navigation de 240 kilomètres qui relie Toulous
 
 ## Tracé et liaisons
 
-Depuis Toulouse, le canal monte jusqu’au seuil de Naurouze, puis descend vers Castelnaudary, Carcassonne, Béziers et Agde. Il débouche dans l’étang de Thau aux Onglous, sur la commune de Marseillan. De là, les bateaux gagnent la Méditerranée en traversant l’étang puis en empruntant le canal royal de Sète. À l’autre extrémité, le canal latéral à la Garonne prolonge la liaison navigable vers le bassin atlantique. 〔1〕
+Depuis Toulouse, le canal monte jusqu’au seuil de Naurouze, puis descend vers Castelnaudary, Carcassonne, Béziers et Agde. Il débouche dans l’étang de Thau aux Onglous, sur la commune de Marseillan. De là, les bateaux gagnent la [Méditerranée](../../../../../17/39/9e/bc/article-17399ebcb0caf509558b099f/README.md) en traversant l’étang puis en empruntant le canal royal de Sète. À l’autre extrémité, le canal latéral à la Garonne prolonge la liaison navigable vers le bassin atlantique. 〔1〕
 
 ## Alimentation en eau et navigation
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Objets célestes](../../../../../navigation/astronomie/objets-celestes.md)
 
-Polaris, ou Alpha Ursae Minoris, est l’[étoile](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md) la plus brillante de la Petite Ourse. Visible à l’œil nu, elle se trouve à moins de 1° du pôle nord céleste, le point du ciel vers lequel est dirigé l’axe de rotation terrestre du côté nord. Cette proximité apparente en fait l’étoile polaire boréale actuelle. Le point lumineux que l’on voit à l’œil nu correspond à un système de trois étoiles dominé par une supergéante jaune. Dans leur étude de 2024, Nancy Evans et ses collègues retiennent pour ce système une distance de 136,90 ± 0,34 parsecs. 〔1, 2, 3〕
+Polaris, ou Alpha Ursae Minoris, est l’[étoile](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md) la plus brillante de la Petite Ourse. Visible à l’œil nu, elle se trouve à moins de 1° du [pôle nord céleste](../../../../../4c/93/c5/7f/article-4c93c57f45d6c1f1c06ebf03/README.md), le point du ciel vers lequel est dirigé l’axe de rotation terrestre du côté nord. Cette proximité apparente en fait l’étoile polaire boréale actuelle. Le point lumineux que l’on voit à l’œil nu correspond à un système de trois étoiles dominé par une supergéante jaune. Dans leur étude de 2024, Nancy Evans et ses collègues retiennent pour ce système une distance de 136,90 ± 0,34 parsecs. 〔1, 2, 3〕
 
 ## Un repère pour trouver le nord
 

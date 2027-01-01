@@ -4,4 +4,5 @@
 
 ## Thèmes
 
+- [Éducation](education.md)
 - [Institutions](institutions.md)

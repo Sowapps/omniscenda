@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-La mer Méditerranée est une mer presque fermée située entre l’Europe, l’Afrique et l’Asie. À l’ouest, le détroit de Gibraltar la relie à l’océan Atlantique. Sa profondeur moyenne est de 1 460 m, selon la synthèse publiée en 2010 dans PLoS ONE. Ses deux grands bassins couvrent ensemble environ 2,5 millions de km². 〔1, 2, 3〕
+La mer Méditerranée est une mer presque fermée située entre l’Europe, l’Afrique et l’Asie. À l’ouest, le détroit de Gibraltar la relie à l’océan [Atlantique](../../../../../fc/66/cf/e6/article-fc66cfe66b4adb1034cf54de/README.md). Sa profondeur moyenne est de 1 460 m, selon la synthèse publiée en 2010 dans PLoS ONE. Ses deux grands bassins couvrent ensemble environ 2,5 millions de km². 〔1, 2, 3〕
 
 ## Bassins et circulation des eaux
 
-Entre la Sicile et la Tunisie, un relief sous-marin sépare les deux grands bassins, occidental et oriental. Gibraltar n’est pas le seul passage vers d’autres mers : au nord-est, les Dardanelles donnent accès à la mer de Marmara, sur la route de la mer Noire ; au sud-est, le canal de Suez relie la Méditerranée à la mer Rouge. L’évaporation, particulièrement marquée dans la moitié orientale, contribue à rendre l’eau plus salée vers l’est. À Gibraltar, une eau atlantique moins salée entre en surface, tandis que des eaux méditerranéennes plus salées ressortent en profondeur. 〔1〕
+Entre la Sicile et la Tunisie, un relief sous-marin sépare les deux grands bassins, occidental et oriental. Gibraltar n’est pas le seul passage vers d’autres mers : au nord-est, les Dardanelles donnent accès à la mer de Marmara, sur la route de la mer Noire ; au sud-est, le canal de Suez relie la Méditerranée à la mer Rouge. L’[évaporation](../../../../../94/53/d6/c3/article-9453d6c306f215d5588329a8/README.md), particulièrement marquée dans la moitié orientale, contribue à rendre l’eau plus salée vers l’est. À Gibraltar, une eau atlantique moins salée entre en surface, tandis que des eaux méditerranéennes plus salées ressortent en profondeur. 〔1〕
 
 ## Crise de salinité et retour des eaux marines
 

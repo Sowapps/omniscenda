@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Observations](../../../../../navigation/climat/observations.md)
 
-Un anémomètre est un instrument de mesure de la [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) du vent. Utilisé en météorologie pour observer le mouvement de l’air, il sert aussi dans le secteur éolien. La vitesse indique à quelle rapidité l’air se déplace au niveau du capteur ; elle ne renseigne pas, à elle seule, sur la direction du vent. Certains anémomètres mesurent les deux. 〔1, 2, 3〕
+Un anémomètre est un [instrument de mesure](../../../../../13/45/9c/25/article-13459c251ac861c3097bc4e5/README.md) de la [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) du vent. Utilisé en météorologie pour observer le mouvement de l’air, il sert aussi dans le secteur éolien. La vitesse indique à quelle rapidité l’air se déplace au niveau du capteur ; elle ne renseigne pas, à elle seule, sur la direction du vent. Certains anémomètres mesurent les deux. 〔1, 2, 3〕
 
 ## Modèles à rotation
 

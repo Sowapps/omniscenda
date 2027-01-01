@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Cours d’eau](../../../../../navigation/geographie/cours-d-eau.md)
 
-L'Hérault est un fleuve côtier du sud de la France, en région Occitanie. Il naît au mont Aigoual, dans les Cévennes, et se jette dans la mer Méditerranée à Agde, après un parcours de 147,6 km. Il a donné son nom au [département de l'Hérault](../../../../a4/05/2f/article-b1a4052f4b5e2455379b681c/README.md), qu'il traverse du nord au sud. Son cours est marqué par des gorges taillées dans des plateaux calcaires. Son débit est abondant en moyenne sur l'année, mais très irrégulier : les eaux sont basses en été et des crues soudaines surviennent, souvent à la suite des pluies d'automne. 〔1〕
+L'Hérault est un fleuve côtier du sud de la France, en région Occitanie. Il naît au mont Aigoual, dans les Cévennes, et se jette dans la mer [Méditerranée](../../../../../17/39/9e/bc/article-17399ebcb0caf509558b099f/README.md) à Agde, après un parcours de 147,6 km. Il a donné son nom au [département de l'Hérault](../../../../a4/05/2f/article-b1a4052f4b5e2455379b681c/README.md), qu'il traverse du nord au sud. Son cours est marqué par des gorges taillées dans des plateaux calcaires. Son débit est abondant en moyenne sur l'année, mais très irrégulier : les eaux sont basses en été et des crues soudaines surviennent, souvent à la suite des pluies d'automne. 〔1〕
 
 ## De la montagne à la mer
 

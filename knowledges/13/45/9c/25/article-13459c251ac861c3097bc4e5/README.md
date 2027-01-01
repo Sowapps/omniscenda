@@ -6,7 +6,7 @@ En métrologie, un instrument de mesure est un dispositif utilisé pour effectue
 
 ## De l’indication au résultat
 
-La grandeur recherchée n’est pas toujours celle que l’instrument indique. Dans un exemple présenté en 2024 dans la revue Sensors, un micromètre sert à mesurer la hauteur et le diamètre d’un cylindre. Le volume est ensuite obtenu par calcul à partir de ces dimensions. Le micromètre fournit donc les données de départ, et non le volume lui-même. L’incertitude du résultat peut provenir à la fois de l’instrument et du modèle qui relie ses indications à la grandeur recherchée. 〔3〕
+La grandeur recherchée n’est pas toujours celle que l’instrument indique. Dans un exemple présenté en 2024 dans la revue Sensors, un micromètre sert à mesurer la hauteur et le diamètre d’un [cylindre](../../../../../3d/e5/27/26/article-3de52726b17a932febc368c2/README.md). Le volume est ensuite obtenu par calcul à partir de ces dimensions. Le micromètre fournit donc les données de départ, et non le volume lui-même. L’incertitude du résultat peut provenir à la fois de l’instrument et du modèle qui relie ses indications à la grandeur recherchée. 〔3〕
 
 ## Instruments et accessoires
 
