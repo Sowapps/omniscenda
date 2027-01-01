@@ -1,0 +1,42 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie, c’est une projection conforme qui envoie les points d’une sphère, sauf un pôle, sur un plan par des droites issues de ce pôle.",
+  "navigation": {
+    "trails": {
+      "source-1bd304b92cc387d12c5b8c6d": {
+        "via": "europepmc",
+        "passage": "PMC10527652 body 62",
+        "pmc": "PMC10527652",
+        "doi": "10.3390/e25091361",
+        "journal": "Entropy",
+        "year": "2023"
+      },
+      "source-e89fe17ffd4e3a0e2832815a": {
+        "via": "europepmc",
+        "passage": "PMC9195595 abstract 3",
+        "pmc": "PMC9195595",
+        "doi": "10.1515/ans-2016-0121",
+        "journal": "Advanced Nonlinear Studies",
+        "year": "2016"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "projection-stereographique",
+  "filename": "article-aa14715eb7ae176f441ac2b5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "930bb2edd4928cb4b57a0af2ef0712fb8c29c564331603730653870e61c76bab",
+    "layout.json": "9c78490a50eda07c65b28905117e25c91cdbb7789fc5a4322569152a7f62aba0",
+    "links.json": "a7e96e61965e693f0ec05578b4fe3e201e1ad33ee81d83490f2a37003e3e42c3",
+    "record.json": "3a2b5ff8c75c20d7ca0f4c9915b956ed26c30b7d3ef7b168ac4990551ff17d31"
+  }
+}
