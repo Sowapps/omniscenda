@@ -1,9 +1,28 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f03a8960a1b4eee4655eadad9ed83ff2a8c3a7c516d41d0cbc9127bcddc08421": [
+      [
+        202,
+        210,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ]
+  },
+  "refused": {
+    "41c6e0fc0073583d1f2c5e17292a88bc66082afd4ac9148044e54276968165b2": [
+      [
+        69,
+        77,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Instrument de mesure",
+    "proper": false,
     "forms": [
+      "Instrument de mesure",
+      "instruments de mesure",
       "appareil de mesure"
     ]
   }
