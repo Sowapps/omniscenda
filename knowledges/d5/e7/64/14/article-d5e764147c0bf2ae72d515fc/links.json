@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "dac93ec2aa6227e631adfb60130a517ee462a1fc94982778f272597efab49c6d": [
+      [
+        61,
+        73,
+        "article-188086154602f297962cb06b"
+      ]
+    ],
+    "db0cc72dd27e10f41d8236c741deef9002d7de7a6b5e2586348b2645b1f1cb11": [
+      [
+        433,
+        442,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "139f42e32414eba052703faecd9dda37c0a7849097c365e4cf1ff29acd33ecc1": [
+      [
+        40,
+        47,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        215,
+        223,
+        "article-4824cf5fa5b82d26b9a2436a"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Rose des vents",
+    "proper": false,
+    "forms": [
+      "Rose des vents",
+      "roses des vents"
+    ]
+  }
+}
