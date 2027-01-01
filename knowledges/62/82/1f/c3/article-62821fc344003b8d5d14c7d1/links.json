@@ -1,9 +1,28 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "83f40ded67ffee98f89f8178bba1891f6fe748dbd7dce95d9d0064d84df2a0c9": [
+      [
+        739,
+        752,
+        "article-38a923b261fb244e71776641"
+      ]
+    ]
+  },
+  "refused": {
+    "fc02063f329a2b1cfcc39356022c36f057be358c872d609e175ac06037495bd5": [
+      [
+        1126,
+        1133,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Compas de navigation",
+    "proper": false,
     "forms": [
+      "Compas de navigation",
+      "compas de navigation",
       "compas"
     ]
   }
