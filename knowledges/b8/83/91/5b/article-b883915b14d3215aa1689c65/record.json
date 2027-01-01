@@ -1,0 +1,173 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b883915b14d3215aa1689c65",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’humanisme de la Renaissance est un courant intellectuel européen qui renouvelle l’étude des textes de l’Antiquité grecque et latine et la place qu’ils occupent dans l’éducation. Le modèle italien d’enseignement des lettres anciennes se diffuse ensuite dans d’autres régions d’Europe. Les textes anciens y servent à la fois d’objets d’enquête et de modèles pour apprendre à écrire, à parler et à réfléchir à la conduite humaine.",
+  "leadRefs": [
+    "source-b77665f5d82a733fb638246b",
+    "source-1d835f3ac7c8ef3591af3ba6",
+    "source-7cbfef85e6be7ed2b36665ea",
+    "source-f01bc5b1b30aac3a12a99fb2",
+    "source-8944b30a99695277cf7de11b"
+  ],
+  "policy": {
+    "attribution": "Humanisme de la Renaissance",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des lectures renouvelées",
+      "refs": [
+        "source-1d835f3ac7c8ef3591af3ba6",
+        "source-6bb27a92b690c39117bffbd5"
+      ],
+      "text": "Les humanistes recherchent des manuscrits, s’attachent à comprendre les auteurs dans leur contexte et examinent la langue dans laquelle ils ont écrit. Pétrarque, l’une des premières figures du courant en Italie, retrouve ainsi des lettres de Cicéron. Sa lettre sur l’ascension du mont Ventoux montre un autre usage de la lecture : un épisode de l’Histoire romaine de Tite-Live lui fournit un exemple auquel rapporter sa propre entreprise, tandis qu’un passage des Confessions d’Augustin donne au récit le tour d’un examen de conscience. Chez Pétrarque, le recours aux auteurs de l’Antiquité n’exclut donc pas la méditation chrétienne."
+    },
+    {
+      "heading": "Langues et critique des textes",
+      "refs": [
+        "source-1d835f3ac7c8ef3591af3ba6",
+        "source-f4ec4f25ec3326fa381a7977"
+      ],
+      "text": "La philologie, étude critique de la langue et de la transmission des textes, s’applique aussi aux écrits chrétiens. Lorenzo Valla confronte la Vulgate, version latine de la Bible, au texte grec du Nouveau Testament et propose des corrections fondées sur la grammaire et le style. Érasme publie les annotations de Valla en 1505. À Bâle, en 1516, il fait paraître le texte grec du Nouveau Testament avec sa propre traduction latine et des annotations qui renvoient à la Vulgate. Ce travail montre comment la connaissance des langues anciennes peut éclairer, mais aussi remettre en question, une traduction reçue."
+    },
+    {
+      "heading": "Les humanités dans l’éducation",
+      "refs": [
+        "source-b77665f5d82a733fb638246b",
+        "source-f01bc5b1b30aac3a12a99fb2",
+        "source-7cbfef85e6be7ed2b36665ea",
+        "source-8944b30a99695277cf7de11b",
+        "source-f4ec4f25ec3326fa381a7977"
+      ],
+      "text": "Dans le programme humaniste de l’Italie du XVe siècle, les studia humanitatis, ou études d’humanités, s’articulent autour de cinq disciplines, selon le découpage proposé par l’historien Paul Oskar Kristeller : la grammaire, la rhétorique (l’art de s’exprimer pour convaincre), la poésie, l’histoire et la philosophie morale. Ces disciplines ne résument pas tous les intérêts des humanistes. Dans le tableau des débuts italiens que l’historien James Hankins rapporte à propos du débat entre Kristeller et Eugenio Garin, la grammaire et la rhétorique prolongent des traditions médiévales. La poésie prend une place centrale, tandis que l’histoire, l’étude du grec et la philosophie morale élargissent le programme.\n\nLa fréquentation des auteurs anciens vise à former le jugement et la conduite autant que l’expression. À Mantoue, par exemple, les élèves de Vittorino da Feltre s’exercent à traduire et à écrire en prose et en vers ; la comparaison des auteurs sert à former leur jugement. La maîtrise de la parole doit aussi permettre de participer à la vie de la cité et de convaincre. Les écrits pédagogiques d’Érasme donnent deux exemples du travail sur l’expression : un manuel consacré à l’écriture des lettres et un traité sur les ressources du style."
+    },
+    {
+      "heading": "Circulation des livres et des savoirs",
+      "refs": [
+        "source-1d835f3ac7c8ef3591af3ba6",
+        "source-f4ec4f25ec3326fa381a7977"
+      ],
+      "text": "La recherche des textes anciens et leur enseignement précèdent l’essor de l’imprimerie, qui facilite ensuite leur diffusion. Le parcours des Adages d’Érasme illustre la coopération entre lettrés et imprimeurs : après une première collection publiée à Paris, Érasme prépare avec le concours de plusieurs humanistes italiens un recueil plus ample que publie l’imprimeur Alde Manuce à Venise. Les langues anciennes trouvent aussi place dans de nouveaux établissements : à Louvain, la création d’un collège trilingue est l’occasion d’un débat avec la faculté de théologie, dans lequel Érasme défend l’usage du grec, du latin et de l’hébreu dans l’étude de la théologie."
+    }
+  ],
+  "slug": "article-b883915b14d3215aa1689c65",
+  "sources": [
+    {
+      "edition": "web-6c3dfa6c9c8970eb · 2027-01-01 · 8845de81dcd34b61d13def0551044c245cd2723cf7f23f441b5f982495c10880",
+      "id": "source-b77665f5d82a733fb638246b",
+      "locator": "https://www.encyclopedia.com/philosophy-and-religion/philosophy/philosophy-terms-and-concepts/humanism",
+      "policy": {
+        "attribution": "Humanism | Encyclopedia.com · web-6c3dfa6c9c8970eb · 2027-01-01 · 8845de81dcd34b61d13def0551044c245cd2723cf7f23f441b5f982495c10880",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Humanism | Encyclopedia.com · web-6c3dfa6c9c8970eb · 2027-01-01 · 8845de81dcd34b61d13def0551044c245cd2723cf7f23f441b5f982495c10880",
+      "url": ""
+    },
+    {
+      "edition": "web-fcd7de82f9fb9fd7 · 2027-01-01 · 5a6778e000d929b7f1e3ebf52d32537aebd1d05f4313aed3e84ebe948004772f",
+      "id": "source-1d835f3ac7c8ef3591af3ba6",
+      "locator": "https://fr.wikipedia.org/wiki/Humanisme_de_la_Renaissance",
+      "policy": {
+        "attribution": "Humanisme de la Renaissance — Wikipédia · web-fcd7de82f9fb9fd7 · 2027-01-01 · 5a6778e000d929b7f1e3ebf52d32537aebd1d05f4313aed3e84ebe948004772f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Humanisme de la Renaissance — Wikipédia · web-fcd7de82f9fb9fd7 · 2027-01-01 · 5a6778e000d929b7f1e3ebf52d32537aebd1d05f4313aed3e84ebe948004772f",
+      "url": ""
+    },
+    {
+      "edition": "web-de01ccb6a1739f35 · 2027-01-01 · a35b09be27f2efdfcd2ee2e2c9cbbef3b892c214e7a50cb8d5b1b3270cc2c5be",
+      "id": "source-7cbfef85e6be7ed2b36665ea",
+      "locator": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Renaissance",
+      "policy": {
+        "attribution": "1911 Encyclopædia Britannica/Renaissance, The - Wikisource, the free online library · web-de01ccb6a1739f35 · 2027-01-01 · a35b09be27f2efdfcd2ee2e2c9cbbef3b892c214e7a50cb8d5b1b3270cc2c5be",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1911 Encyclopædia Britannica/Renaissance, The - Wikisource, the free online library · web-de01ccb6a1739f35 · 2027-01-01 · a35b09be27f2efdfcd2ee2e2c9cbbef3b892c214e7a50cb8d5b1b3270cc2c5be",
+      "url": ""
+    },
+    {
+      "edition": "web-625c2b896ffd7b01 · 2027-01-01 · f17f93de96c0df25373a2b0df2a16a7b7ae3e0cf8f9bf2ddc4a1876da6b28884",
+      "id": "source-f01bc5b1b30aac3a12a99fb2",
+      "locator": "https://en.wikipedia.org/wiki/Renaissance_humanism",
+      "policy": {
+        "attribution": "Renaissance humanism - Wikipedia · web-625c2b896ffd7b01 · 2027-01-01 · f17f93de96c0df25373a2b0df2a16a7b7ae3e0cf8f9bf2ddc4a1876da6b28884",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Renaissance humanism - Wikipedia · web-625c2b896ffd7b01 · 2027-01-01 · f17f93de96c0df25373a2b0df2a16a7b7ae3e0cf8f9bf2ddc4a1876da6b28884",
+      "url": ""
+    },
+    {
+      "edition": "web-ffb594913f42e487 · 2027-01-01 · 7a0eaccc9cd4581b86c5ca9001d47f5e9627eb5b717ecea06eca607c78bb6c7c",
+      "id": "source-8944b30a99695277cf7de11b",
+      "locator": "https://iep.utm.edu/renaissa/",
+      "policy": {
+        "attribution": "Renaissance Philosophy | Internet Encyclopedia of Philosophy · web-ffb594913f42e487 · 2027-01-01 · 7a0eaccc9cd4581b86c5ca9001d47f5e9627eb5b717ecea06eca607c78bb6c7c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Renaissance Philosophy | Internet Encyclopedia of Philosophy · web-ffb594913f42e487 · 2027-01-01 · 7a0eaccc9cd4581b86c5ca9001d47f5e9627eb5b717ecea06eca607c78bb6c7c",
+      "url": ""
+    },
+    {
+      "edition": "web-0d617f8097874d30 · 2027-01-01 · d27bd68e9740661d58fba57413c11bd9ba32e6624b1e8043904967830b7073ee",
+      "id": "source-6bb27a92b690c39117bffbd5",
+      "locator": "https://en.wikisource.org/wiki/The_Ascent_of_Mount_Ventoux",
+      "policy": {
+        "attribution": "The Ascent of Mount Ventoux - Wikisource, the free online library · web-0d617f8097874d30 · 2027-01-01 · d27bd68e9740661d58fba57413c11bd9ba32e6624b1e8043904967830b7073ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Ascent of Mount Ventoux - Wikisource, the free online library · web-0d617f8097874d30 · 2027-01-01 · d27bd68e9740661d58fba57413c11bd9ba32e6624b1e8043904967830b7073ee",
+      "url": ""
+    },
+    {
+      "edition": "web-b2e54c8c23f2d975 · 2027-01-01 · 80cf1ba67c7cdf626b2f717960c3c7ce002249268554d08c0e187b85a7a87d12",
+      "id": "source-f4ec4f25ec3326fa381a7977",
+      "locator": "https://iep.utm.edu/erasmus/",
+      "policy": {
+        "attribution": "Erasmus, Desiderius | Internet Encyclopedia of Philosophy · web-b2e54c8c23f2d975 · 2027-01-01 · 80cf1ba67c7cdf626b2f717960c3c7ce002249268554d08c0e187b85a7a87d12",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Erasmus, Desiderius | Internet Encyclopedia of Philosophy · web-b2e54c8c23f2d975 · 2027-01-01 · 80cf1ba67c7cdf626b2f717960c3c7ce002249268554d08c0e187b85a7a87d12",
+      "url": ""
+    }
+  ],
+  "title": "Humanisme de la Renaissance",
+  "type": "Article"
+}

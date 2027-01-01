@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "L’humanisme de la Renaissance est un courant intellectuel européen qui renouvelle l’étude des textes de l’Antiquité grecque et latine et leur place dans l’éducation.",
+  "navigation": {
+    "trails": {
+      "source-6bb27a92b690c39117bffbd5": {
+        "passage": "paragraph 1"
+      },
+      "source-f4ec4f25ec3326fa381a7977": {
+        "passage": "paragraph 3"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/civilisations",
+  "alias": "humanisme-de-la-renaissance",
+  "filename": "article-b883915b14d3215aa1689c65.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "797d243d83c47b66031a7a65943569cc053a82a69370b0fc0843e28517ed4dea",
+    "layout.json": "a530e8f2aee6f0dc4b5ee09b18a1f6b576beb215167d381d4f71deeffe02d6ab",
+    "links.json": "1a005e08df4f53c28805520490c22a3be45147ac9b1458ac5926660333e06852",
+    "record.json": "b84378f370d16ec56c34d87f31f09a1321e8254d190b2c1ecdaf8664a91edede"
+  }
+}
