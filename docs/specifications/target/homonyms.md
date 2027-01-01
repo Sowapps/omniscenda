@@ -4,6 +4,14 @@
 
 ### Maintaining types and slugs
 
+Include long homonym chooser titles in the two-language, two-projection checks.
+
+Verify provisional and historical aliases separately, including translated facts without translated titles.
+
+Exercise cross-language links and unseen labels even without a prior reservation. Keep a withheld candidate out of every other subject's naming decision.
+
+Qualify [first-arrival rules](../current/wiki.md#portable-subject-addresses) through activation, reversal and two independent installations.
+
 Keep [input validation](../current/wiki.md#portable-subject-addresses) and its representation of fact IDs identical for transfer, local save and future administration clients.
 
 [Type proposals](../current/wiki.md#portable-subject-addresses) provide the version history. Qualify activation, changes to existing slugs and operation by a second administrator separately.
