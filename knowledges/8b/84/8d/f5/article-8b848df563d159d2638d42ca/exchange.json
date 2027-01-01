@@ -1,0 +1,28 @@
+{
+  "clinical": false,
+  "meaning": "Le canal de Corinthe est une voie navigable artificielle qui traverse l’isthme de Corinthe, en Grèce, et relie les golfes de Corinthe et Saronique.",
+  "navigation": {
+    "trails": {
+      "source-0a58e2b2703e7cfa4088b66e": {
+        "passage": "paragraph 654"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/cours-d-eau",
+  "alias": "canal-de-corinthe",
+  "filename": "article-8b848df563d159d2638d42ca.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "88450a29362085bb9105b6171d2f4e4823252d683931733f7aa6c71222aad57e",
+    "layout.json": "475895ceb2b8d729aa96080a12a67baaa2a26fcc8857e70a46911ff26c56dc36",
+    "record.json": "2461f1f91b74973e9ad7111dbd41e3795404bd4611205a802b6395fdc40a845a"
+  }
+}
