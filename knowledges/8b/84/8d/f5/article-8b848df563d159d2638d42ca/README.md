@@ -14,7 +14,7 @@ Après l’indépendance de la Grèce, le projet fut repris, puis autorisé par 
 
 ## Raccourci maritime et navigation
 
-Pour les bateaux qui peuvent l’emprunter, le canal évite de contourner le Péloponnèse, notamment sur la route entre l’Adriatique et Le Pirée. Cependant, le chenal ne mesure que 24,6 mètres de large au niveau de l’eau, ce qui exclut de nombreux grands navires. L’Encyclopædia Britannica de 1911 relevait déjà que les vapeurs étrangers empruntaient rarement le passage : à l’étroitesse s’ajoutait, par moments, la force du courant. 〔2, 1〕
+Pour les bateaux qui peuvent l’emprunter, le canal évite de contourner le Péloponnèse, notamment sur la route entre l’Adriatique et Le Pirée. Cependant, le chenal ne mesure que 24,6 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md) de large au niveau de l’eau, ce qui exclut de nombreux grands navires. L’Encyclopædia Britannica de 1911 relevait déjà que les vapeurs étrangers empruntaient rarement le passage : à l’étroitesse s’ajoutait, par moments, la force du courant. 〔2, 1〕
 
 ## Instabilité des parois
 

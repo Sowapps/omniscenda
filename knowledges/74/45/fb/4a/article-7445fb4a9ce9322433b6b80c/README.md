@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Instruments d’observation](../../../../../navigation/astronomie/instruments-d-observation.md)
 
-Le gnomon est un instrument d’observation solaire qui utilise une ombre pour suivre le déplacement apparent du Soleil dans le ciel ou pour déterminer l’heure solaire. Dans sa forme la plus simple, c’est un bâton dressé verticalement sur le sol. Dans un cadran solaire, le même terme désigne l’élément qui projette l’ombre sur la surface graduée, et non le cadran tout entier. 〔1, 2〕
+Le gnomon est un instrument d’observation solaire qui utilise une ombre pour suivre le déplacement apparent du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) dans le ciel ou pour déterminer l’heure solaire. Dans sa forme la plus simple, c’est un bâton dressé verticalement sur le sol. Dans un [cadran solaire](../../../../../bb/ce/1f/77/article-bbce1f77e458852277f2967f/README.md), le même terme désigne l’élément qui projette l’ombre sur la surface graduée, et non le cadran tout entier. 〔1, 2〕
 
 ## Observer la course du Soleil
 
@@ -14,7 +14,7 @@ Le sol peut servir de surface de lecture sans faire partie du gnomon. Dans un ca
 
 ## Usages historiques
 
-Dans son traité De l’architecture, Vitruve explique comment tracer la direction nord-sud à partir de deux positions de l’extrémité de l’ombre : l’une le matin, l’autre l’après-midi, quand l’ombre retrouve la même longueur. Pour construire un cadran solaire, il recommande de prendre pour repère la longueur de l’ombre à l’équinoxe dans le lieu où le cadran doit être installé. Il relève que le rapport entre cette longueur et la hauteur du gnomon diffère notamment entre Rome, Athènes et Alexandrie. À une tout autre échelle, l’ancien observatoire de Gaocheng, en Chine, offre un exemple de gnomon monumental : selon la notice francophone de Wikipédia, l’ombre d’une barre horizontale se projetait sur une longue table méridienne, et le dispositif a servi à mesurer la durée de l’année. 〔3, 1〕
+Dans son traité De l’architecture, Vitruve explique comment tracer la direction nord-sud à partir de deux positions de l’extrémité de l’ombre : l’une le matin, l’autre l’après-midi, quand l’ombre retrouve la même longueur. Pour construire un cadran solaire, il recommande de prendre pour repère la longueur de l’ombre à l’[équinoxe](../../../../../24/59/a8/d8/article-2459a8d87143e0b29cf131d4/README.md) dans le lieu où le cadran doit être installé. Il relève que le rapport entre cette longueur et la hauteur du gnomon diffère notamment entre Rome, Athènes et Alexandrie. À une tout autre échelle, l’ancien observatoire de Gaocheng, en Chine, offre un exemple de gnomon monumental : selon la notice francophone de Wikipédia, l’ombre d’une barre horizontale se projetait sur une longue table méridienne, et le dispositif a servi à mesurer la durée de l’année. 〔3, 1〕
 
 ## Sources
 

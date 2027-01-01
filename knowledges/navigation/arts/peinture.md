@@ -6,6 +6,7 @@
 
 - [Aquatinte](../../e7/15/0f/eb/article-e7150feb984fd8825c7da9a9/README.md)
 - [Clair-obscur](../../3f/74/86/be/article-3f7486be7e0b40ce1f3ef7dd/README.md)
+- [Enluminure médiévale](../../7d/f6/4e/2f/article-7df64e2f8ba79655a0070351/README.md)
 - [Fresque](../../3c/a9/a4/b2/article-3ca9a4b20106b4fa98a873df/README.md)
 - [Impressionnisme](../../e2/2e/7a/73/article-e22e7a73df5c7ac0714d67d4/README.md)
 - [La Dentellière](../../3a/eb/8a/6a/article-3aeb8a6a187da5e5a16020f8/README.md)

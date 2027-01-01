@@ -6,11 +6,11 @@ En peinture, le clair-obscur est un procédé qui organise les contrastes entre 
 
 ## Le modelé des formes
 
-Une surface ne reçoit pas la lumière de la même façon selon son orientation : sous un éclairage direct, une partie tournée vers la source est plus éclairée qu’une partie qui s’en détourne. Sur une forme arrondie, la variation progressive de l’éclairage peut se traduire par un passage graduel du clair au sombre. Le peintre peut rendre ainsi la courbure perceptible sans la dessiner par un trait. Une ombre portée a un autre rôle : elle apparaît sur une surface quand un objet intercepte la lumière qui l’atteindrait. Dans La Ronde de nuit de Rembrandt, la main tendue du capitaine projette ainsi son ombre sur le vêtement du lieutenant. 〔1, 2〕
+Une surface ne reçoit pas la lumière de la même façon selon son orientation : sous un éclairage direct, une partie tournée vers la source est plus éclairée qu’une partie qui s’en détourne. Sur une forme arrondie, la variation progressive de l’éclairage peut se traduire par un passage graduel du clair au sombre. Le peintre peut rendre ainsi la courbure perceptible sans la dessiner par un trait. Une ombre portée a un autre rôle : elle apparaît sur une surface quand un objet intercepte la lumière qui l’atteindrait. Dans [La Ronde de nuit](../../../../../e7/09/2d/6d/article-e7092d6d4de1b2de3890813f/README.md) de Rembrandt, la main tendue du capitaine projette ainsi son ombre sur le vêtement du lieutenant. 〔1, 2〕
 
 ## Les recherches de la Renaissance
 
-À la Renaissance italienne, l’observation des ombres et des lumières contribue à la représentation de l’espace et du relief. Léonard de Vinci étudie ces variations et les illustre dans ses carnets. Une étude publiée en 2020 dans Entropy observe que le clair-obscur devient plus fréquent de la première à la haute Renaissance dans le corpus de portraits qu’elle examine. L’étude porte sur 456 portraits numérisés et convertis en niveaux de gris : le résultat décrit l’évolution de cet ensemble, non celle de toute la peinture de la Renaissance. 〔1, 3〕
+À la Renaissance italienne, l’observation des ombres et des lumières contribue à la représentation de l’espace et du relief. [Léonard de Vinci](../../../../../d1/4b/7b/16/article-d14b7b16393c307f55f1cacc/README.md) étudie ces variations et les illustre dans ses carnets. Une étude publiée en 2020 dans Entropy observe que le clair-obscur devient plus fréquent de la première à la haute Renaissance dans le corpus de portraits qu’elle examine. L’étude porte sur 456 portraits numérisés et convertis en niveaux de gris : le résultat décrit l’évolution de cet ensemble, non celle de toute la peinture de la Renaissance. 〔1, 3〕
 
 ## La mise en scène du regard
 

@@ -10,7 +10,7 @@ Le nord géographique, ou nord vrai, est défini par l’axe de rotation terrest
 
 ## Du compas magnétique au gyrocompas
 
-Dans un compas magnétique classique, un élément aimanté s’oriente sous l’effet du champ terrestre. Un compas électronique peut mesurer ce même champ avec des capteurs appelés magnétomètres ; la mesure de l’inclinaison de l’appareil permet alors de ramener les mesures au plan horizontal. La déviation a pris une importance accrue avec les navires en fer. Des méthodes de compensation ont été mises au point au milieu du XIXe siècle ; à bord, on a notamment ajouté des dispositifs magnétiques pour atténuer les perturbations. Le gyrocompas, lui, ne se fonde pas sur le champ magnétique : il repère le nord vrai grâce à la rotation terrestre, détectée par un gyroscope. Il en existe notamment des modèles à fibre optique. 〔2, 1〕
+Dans un compas magnétique classique, un élément aimanté s’oriente sous l’effet du champ terrestre. Un compas électronique peut mesurer ce même champ avec des capteurs appelés magnétomètres ; la mesure de l’inclinaison de l’appareil permet alors de ramener les mesures au plan horizontal. La déviation a pris une importance accrue avec les navires en fer. Des méthodes de compensation ont été mises au point au milieu du XIXe siècle ; à bord, on a notamment ajouté des dispositifs magnétiques pour atténuer les perturbations. Le gyrocompas, lui, ne se fonde pas sur le champ magnétique : il repère le nord vrai grâce à la rotation terrestre, détectée par un gyroscope. Il en existe notamment des modèles à [fibre optique](../../../../../38/a9/23/b2/article-38a923b261fb244e71776641/README.md). 〔2, 1〕
 
 ## Indication et tenue du cap à bord
 

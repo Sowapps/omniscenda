@@ -18,7 +18,7 @@ La méthode permet de suggérer le relief dans un croquis sans déformer une fac
 
 ## Les autres projections
 
-La projection orthogonale est également parallèle, mais les rayons y rencontrent le plan à angle droit. Elle conserve elle aussi la forme des faces parallèles au dessin : ce n’est donc pas cette conservation qui distingue les deux méthodes, mais la direction des rayons. En perspective centrale, les rayons passent au contraire par un point de vue commun. Des arêtes parallèles dans l’espace peuvent alors sembler converger vers un point de fuite, et un objet dessiné plus loin apparaît plus petit. La perspective cavalière ne produit pas ce rétrécissement avec l’éloignement. 〔3, 2, 1〕
+La projection orthogonale est également parallèle, mais les rayons y rencontrent le plan à angle droit. Elle conserve elle aussi la forme des faces parallèles au dessin : ce n’est donc pas cette conservation qui distingue les deux méthodes, mais la direction des rayons. En [perspective centrale](../../../../../39/26/96/10/article-39269610abf1a818740808cc/README.md), les rayons passent au contraire par un point de vue commun. Des arêtes parallèles dans l’espace peuvent alors sembler converger vers un point de fuite, et un objet dessiné plus loin apparaît plus petit. La perspective cavalière ne produit pas ce rétrécissement avec l’éloignement. 〔3, 2, 1〕
 
 ## Sources
 

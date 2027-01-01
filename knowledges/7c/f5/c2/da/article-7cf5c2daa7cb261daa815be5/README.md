@@ -14,7 +14,7 @@ Le parallélisme des côtés permet de distinguer certaines familles. Dans un [p
 
 ## Le parallélogramme des milieux
 
-Le théorème de Varignon établit que, dans un quadrilatère convexe, les milieux des côtés reliés dans l’ordre du contour forment toujours un parallélogramme. L’aire de ce parallélogramme est la moitié de celle du quadrilatère de départ. Son périmètre est égal à la somme des longueurs des diagonales du quadrilatère de départ. 〔5〕
+Le théorème de Varignon établit que, dans un quadrilatère convexe, les milieux des côtés reliés dans l’ordre du contour forment toujours un parallélogramme. L’aire de ce parallélogramme est la moitié de celle du quadrilatère de départ. Son [périmètre](../../../../../ec/61/a0/d3/article-ec61a0d3c203721d1ac0fb0a/README.md) est égal à la somme des longueurs des diagonales du quadrilatère de départ. 〔5〕
 
 ## La classification dans les Éléments
 

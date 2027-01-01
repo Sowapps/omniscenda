@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Monuments](../../../../../navigation/architecture/monuments.md)
 
-La cathédrale Notre-Dame de Chartres est un édifice catholique de style gothique situé au cœur de Chartres, en Eure-et-Loir. Siège de l’évêque et sanctuaire dédié à la Vierge Marie, elle a été rebâtie en grande partie après l’incendie de 1194. Ses trois ensembles de portails sculptés et ses vitraux des XIIe et XIIIe siècles comptent parmi les traits marquants de ce monument inscrit au patrimoine mondial. 〔1, 2, 3〕
+La cathédrale Notre-Dame de Chartres est un édifice catholique de style gothique situé au cœur de Chartres, en Eure-et-Loir. Siège de l’évêque et sanctuaire dédié à la Vierge Marie, elle a été rebâtie en grande partie après l’incendie de 1194. Ses trois ensembles de portails sculptés et ses [vitraux](../../../../../6d/48/4c/ba/article-6d484cba5299e3eaa8f96c5d/README.md) des XIIe et XIIIe siècles comptent parmi les traits marquants de ce monument inscrit au patrimoine mondial. 〔1, 2, 3〕
 
 ## De la cathédrale romane à l’édifice gothique
 
@@ -10,7 +10,7 @@ La cathédrale romane du XIe siècle, dont l’évêque Fulbert avait entrepris 
 
 ## Plan, voûtes et sculpture
 
-Le plan dessine une croix latine. Le transept forme le bras transversal de l’église, entre la nef et le chœur. Des passages latéraux bordent la nef ; autour du chœur, deux couloirs courbes forment le double déambulatoire. La nef et le double déambulatoire sont couverts de voûtes d’ogives, dont les nervures se croisent. L’emploi conjoint des arcs-boutants, des arcs brisés et des ogives a permis d’agrandir les fenêtres hautes. Le décor sculpté se concentre notamment au portail royal, à l’ouest, et aux extrémités du transept. Les sculptures du portail nord représentent entre autres des épisodes de l’Ancien Testament et de la vie de Marie. Au portail sud, le décor évoque la fin des temps et présente notamment le Christ enseignant. 〔1, 4〕
+Le plan dessine une croix latine. Le transept forme le bras transversal de l’église, entre la nef et le chœur. Des passages latéraux bordent la nef ; autour du chœur, deux couloirs courbes forment le double déambulatoire. La nef et le double déambulatoire sont couverts de [voûtes d’ogives](../../../../../73/6f/09/15/article-736f0915ba00aba330a23538/README.md), dont les nervures se croisent. L’emploi conjoint des [arcs-boutants](../../../../../20/08/73/34/article-200873341bccc72f46e8c45a/README.md), des arcs brisés et des ogives a permis d’agrandir les fenêtres hautes. Le décor sculpté se concentre notamment au portail royal, à l’ouest, et aux extrémités du transept. Les sculptures du portail nord représentent entre autres des épisodes de l’Ancien Testament et de la vie de Marie. Au portail sud, le décor évoque la fin des temps et présente notamment le Christ enseignant. 〔1, 4〕
 
 ## Lumière et vitraux
 
@@ -22,7 +22,7 @@ Les parties déjà bâties des tours de la façade ouest ont réchappé à l’i
 
 ## Culte et pèlerinage
 
-La cathédrale est aussi une église paroissiale. Elle expose à la vénération une relique connue sous le nom de Voile de la Vierge. Dans le pavement de la nef, le labyrinthe forme un cercle de 12,89 m de diamètre. Un seul chemin, sans embranchement, mène au centre. Le site de la cathédrale annonce que le labyrinthe est ouvert au cheminement le vendredi, du Carême à la Toussaint, sauf le Vendredi saint et sous réserve des célébrations. La cathédrale propose de le parcourir comme un exercice de méditation chrétienne. 〔3, 1, 7〕
+La cathédrale est aussi une église paroissiale. Elle expose à la vénération une relique connue sous le nom de Voile de la Vierge. Dans le pavement de la nef, le labyrinthe forme un [cercle](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) de 12,89 m de diamètre. Un seul chemin, sans embranchement, mène au centre. Le site de la cathédrale annonce que le labyrinthe est ouvert au cheminement le vendredi, du Carême à la Toussaint, sauf le Vendredi saint et sous réserve des célébrations. La cathédrale propose de le parcourir comme un exercice de méditation chrétienne. 〔3, 1, 7〕
 
 ## Sources
 

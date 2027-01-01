@@ -6,7 +6,7 @@ Dans le plan euclidien, un cercle est l’ensemble des points situés à une mê
 
 ## Longueur du contour
 
-Un tour complet correspond à 360°. Le rapport entre la longueur du contour et le diamètre est la constante π, qui vaut environ 3,14159. Avec un diamètre de 100 m, un tour mesure 100π m. En fonction du rayon, la circonférence vaut 2πr. Elle double quand le rayon double. 〔1, 2〕
+Un tour complet correspond à 360°. Le rapport entre la [longueur du contour](../../../../../ec/61/a0/d3/article-ec61a0d3c203721d1ac0fb0a/README.md) et le diamètre est la constante π, qui vaut environ 3,14159. Avec un diamètre de 100 m, un tour mesure 100π m. En fonction du rayon, la circonférence vaut 2πr. Elle double quand le rayon double. 〔1, 2〕
 
 ## Aire du disque
 

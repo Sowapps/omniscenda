@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Repérage](../../../../../navigation/geographie/reperage.md)
 
-La rose des vents est un symbole d’orientation utilisé en cartographie et en navigation. Elle dispose autour d’un centre les repères du nord, de l’est, du sud et de l’ouest. Selon le degré de détail, elle indique aussi des directions intermédiaires. 〔1, 2〕
+La rose des vents est un symbole d’orientation utilisé en [cartographie](../../../../../18/80/86/15/article-188086154602f297962cb06b/README.md) et en navigation. Elle dispose autour d’un centre les repères du nord, de l’est, du sud et de l’ouest. Selon le degré de détail, elle indique aussi des directions intermédiaires. 〔1, 2〕
 
 ## Disposition des directions
 
-Dans une rose à huit pointes, les quatre directions intermédiaires se placent à mi-chemin entre les points cardinaux voisins : le nord-est entre le nord et l’est, le sud-est entre l’est et le sud, le sud-ouest entre le sud et l’ouest, et le nord-ouest entre l’ouest et le nord. Des roses plus détaillées subdivisent à leur tour ces intervalles. Les lettres désignent les directions : pour l’ouest, on peut lire O en français ou W, initiale de l’anglais west. 〔2, 3〕
+Dans une rose à huit pointes, les quatre directions intermédiaires se placent à mi-chemin entre les points cardinaux voisins : le nord-est entre le nord et l’est, le sud-est entre l’est et le sud, le sud-ouest entre le sud et l’ouest, et le nord-ouest entre l’ouest et le nord. Des roses plus détaillées subdivisent à leur tour ces intervalles. Les lettres désignent les directions : pour l’ouest, on peut lire O en [français](../../../../../21/37/91/58/article-21379158fd4b927223a49c24/README.md) ou W, initiale de l’anglais west. 〔2, 3〕
 
 ## Lecture d’une carte
 
@@ -18,7 +18,7 @@ Sur les portulans, des cartes marines médiévales, les directions pouvaient êt
 
 ## Nord géographique et nord magnétique
 
-Une rose de navigation peut porter deux cercles concentriques. Le cercle extérieur se réfère alors au nord géographique, en direction du pôle Nord, et le cercle intérieur au nord magnétique, qu’indique une boussole. L’angle entre ces deux directions est la déclinaison magnétique ; il varie selon le lieu et au fil du temps. 〔2, 6〕
+Une rose de navigation peut porter deux [cercles](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) concentriques. Le cercle extérieur se réfère alors au nord géographique, en direction du pôle Nord, et le cercle intérieur au nord magnétique, qu’indique une [boussole](../../../../../48/24/cf/5f/article-4824cf5fa5b82d26b9a2436a/README.md). L’angle entre ces deux directions est la déclinaison magnétique ; il varie selon le lieu et au fil du temps. 〔2, 6〕
 
 ## Sources
 

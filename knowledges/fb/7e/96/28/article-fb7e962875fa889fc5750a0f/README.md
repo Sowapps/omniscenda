@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Musique](../../../../../navigation/arts/musique.md)
 
-La fugue musicale est une composition contrapuntique dans laquelle plusieurs voix exposent à tour de rôle un même thème, appelé sujet, puis le reprennent et le développent. Le contrepoint consiste ici à faire entendre ensemble des lignes mélodiques distinctes : une voix peut être chantée ou jouée, et un seul instrument à clavier peut en faire entendre plusieurs. La fugue se reconnaît à cette manière de traiter le sujet plutôt qu’à un plan identique d’une œuvre à l’autre. 〔1, 2, 3, 4〕
+La fugue musicale est une composition contrapuntique dans laquelle plusieurs voix exposent à tour de rôle un même thème, appelé sujet, puis le reprennent et le développent. Le [contrepoint](../../../../../08/ec/a3/63/article-08eca3631a2de4fa75771cfd/README.md) consiste ici à faire entendre ensemble des lignes mélodiques distinctes : une voix peut être chantée ou jouée, et un seul instrument à clavier peut en faire entendre plusieurs. La fugue se reconnaît à cette manière de traiter le sujet plutôt qu’à un plan identique d’une œuvre à l’autre. 〔1, 2, 3, 4〕
 
 ## Sujet, réponse et exposition
 

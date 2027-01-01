@@ -10,7 +10,7 @@ Ses quatre angles droits en font un [rectangle](../../../../../6a/90/db/1a/artic
 
 ## Périmètre et aire
 
-Si a désigne la longueur d’un côté, le périmètre vaut 4a, soit quatre fois cette longueur. L’aire vaut a², le produit de la longueur du côté par elle-même. Quand on double cette longueur, l’aire est multipliée par quatre. 〔1〕
+Si a désigne la longueur d’un côté, le [périmètre](../../../../../ec/61/a0/d3/article-ec61a0d3c203721d1ac0fb0a/README.md) vaut 4a, soit quatre fois cette longueur. L’aire vaut a², le produit de la longueur du côté par elle-même. Quand on double cette longueur, l’aire est multipliée par quatre. 〔1〕
 
 ## Longueur et rôle des diagonales
 

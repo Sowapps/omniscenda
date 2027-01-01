@@ -6,7 +6,7 @@ En arts visuels, l’anamorphose est un procédé qui consiste à déformer volo
 
 ## La vue oblique
 
-Dans une anamorphose de perspective, le spectateur regarde directement l’image depuis le point de vue prévu. Sur un tableau, un motif qui paraît étiré de face peut ainsi devenir lisible lorsqu’on s’approche par le côté. Une méthode de construction consiste à quadriller le dessin de départ et à en reporter les contours, case par case, sur un quadrillage déformé. Le catalogue de la National Gallery distingue un report sur des rectangles allongés et une construction plus élaborée, où les intervalles du quadrillage augmentent pour tenir compte de l’angle d’observation. 〔2〕
+Dans une anamorphose de perspective, le spectateur regarde directement l’image depuis le point de vue prévu. Sur un tableau, un motif qui paraît étiré de face peut ainsi devenir lisible lorsqu’on s’approche par le côté. Une méthode de construction consiste à quadriller le dessin de départ et à en reporter les contours, case par case, sur un quadrillage déformé. Le catalogue de la National Gallery distingue un report sur des [rectangles](../../../../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md) allongés et une construction plus élaborée, où les intervalles du quadrillage augmentent pour tenir compte de l’angle d’observation. 〔2〕
 
 ## L’image dans le miroir
 

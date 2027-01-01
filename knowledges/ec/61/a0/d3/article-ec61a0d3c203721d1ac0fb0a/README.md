@@ -6,11 +6,11 @@ En géométrie plane, le périmètre est la longueur du contour d’une figure f
 
 ## Polygones
 
-Dans un polygone, des segments de droite se rejoignent pour fermer le contour. Pour mesurer le tour, on additionne les longueurs de ses côtés. Dans le cas du rectangle, les côtés opposés ont la même longueur : il suffit donc de connaître la longueur de deux côtés voisins. Les diagonales du rectangle relient des sommets opposés et ne font pas partie du contour à mesurer. 〔2, 3, 4, 5〕
+Dans un polygone, des segments de droite se rejoignent pour fermer le contour. Pour mesurer le tour, on additionne les longueurs de ses côtés. Dans le cas du [rectangle](../../../../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md), les côtés opposés ont la même longueur : il suffit donc de connaître la longueur de deux côtés voisins. Les diagonales du rectangle relient des sommets opposés et ne font pas partie du contour à mesurer. 〔2, 3, 4, 5〕
 
 ## Contours courbes
 
-Pour un cercle, la longueur du tour s’appelle la circonférence. Sur un contour courbe, il n’y a pas de côtés droits dont la somme donnerait directement cette longueur. Pour l’ellipse, par exemple, MathWorld présente un calcul qui fait intervenir une intégrale elliptique, un outil mathématique employé ici pour mesurer la longueur de la courbe. 〔1, 6〕
+Pour un [cercle](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md), la longueur du tour s’appelle la circonférence. Sur un contour courbe, il n’y a pas de côtés droits dont la somme donnerait directement cette longueur. Pour l’[ellipse](../../../../../c4/32/c6/59/article-c432c6591a24f5add2fa663d/README.md), par exemple, MathWorld présente un calcul qui fait intervenir une intégrale elliptique, un outil mathématique employé ici pour mesurer la longueur de la courbe. 〔1, 6〕
 
 ## Sources
 
