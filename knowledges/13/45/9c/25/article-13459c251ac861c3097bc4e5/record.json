@@ -1,0 +1,170 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-13459c251ac861c3097bc4e5",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En métrologie, un instrument de mesure est un dispositif utilisé pour effectuer des mesures, seul ou avec des accessoires. La grandeur que l’on cherche à mesurer, appelée mesurande, se distingue de l’objet mesuré : une balance, par exemple, donne une indication de la masse d’une charge. Un instrument utilisable seul constitue à lui seul un système de mesure. Un tel système peut aussi réunir plusieurs éléments, dont un ou plusieurs instruments.",
+  "leadRefs": [
+    "source-1d5527dbf168c45ea7ed2f5c",
+    "source-c5bf571cc357af683955eecf",
+    "source-33a37af04548402cd6ead7cd",
+    "source-f12a7dcaa7bae5646d0e604e"
+  ],
+  "policy": {
+    "attribution": "Instrument de mesure",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l’indication au résultat",
+      "refs": [
+        "source-33a37af04548402cd6ead7cd"
+      ],
+      "text": "La grandeur recherchée n’est pas toujours celle que l’instrument indique. Dans un exemple présenté en 2024 dans la revue Sensors, un micromètre sert à mesurer la hauteur et le diamètre d’un cylindre. Le volume est ensuite obtenu par calcul à partir de ces dimensions. Le micromètre fournit donc les données de départ, et non le volume lui-même. L’incertitude du résultat peut provenir à la fois de l’instrument et du modèle qui relie ses indications à la grandeur recherchée."
+    },
+    {
+      "heading": "Instruments et accessoires",
+      "refs": [
+        "source-1d5527dbf168c45ea7ed2f5c",
+        "source-f12a7dcaa7bae5646d0e604e",
+        "source-4ba7fc3c915d54c9c6bef6c2"
+      ],
+      "text": "Dans un système de mesure, les éléments n’ont pas tous la même fonction. Un instrument indicateur fournit une indication, tandis qu’une mesure matérialisée représente une valeur, comme une masse étalon de valeur connue utilisée pour étalonner une balance.\n\nUn montage optique étudié en 2023 dans Sensors combine les images de deux caméras pour effectuer des mesures dans l’espace. Chaque sous-ensemble de prise de vue comprend une caméra étalonnée séparément et un éclairage à LED intégré au sous-ensemble. Les cibles réfléchissantes photographiées par les caméras sont disposées à l’extérieur de ces sous-ensembles. Les essais ont été menés en laboratoire, dans des conditions destinées à limiter les effets de la température, de l’humidité et des vibrations."
+    },
+    {
+      "heading": "Étalonnage et conditions de mesure",
+      "refs": [
+        "source-d450ca87303128073e7d9f98",
+        "source-6c8f7d79df9048e536105377",
+        "source-f12a7dcaa7bae5646d0e604e"
+      ],
+      "text": "D’après le Vocabulaire international de métrologie, l’étalonnage s’effectue dans des conditions spécifiées. Il établit d’abord une relation entre les valeurs fournies par les étalons et les indications correspondantes, en tenant compte des incertitudes des unes et des autres. Il utilise ensuite cette relation pour établir comment obtenir un résultat de mesure à partir d’une indication. Dans l’exemple du capteur de force présenté par l’institut américain de métrologie NIST, une courbe d’étalonnage sert, avec les données d’incertitude associées, à obtenir une valeur mesurée et son incertitude à partir d’une indication. L’étalonnage ne modifie pas en lui-même les réglages de l’instrument : c’est le rôle de l’ajustage.\n\nDans une étude publiée en 2020 dans Data in Brief, les auteurs ont étalonné une balance numérique avec des masses étalons dans un laboratoire de l’Universidad del Atlántico, à Barranquilla, en Colombie. Ils ont comparé quatre méthodes : montée puis descente de la charge avec retour à zéro ; montée puis descente sans retour à zéro ; montée seule ; descente seule. Ils ont aussi surveillé la température et la pression pour tenir compte de la poussée de l’air sur les masses. Les erreurs et les incertitudes ont été estimées pour cette balance dans ces conditions d’essai, et non pour l’ensemble des balances numériques."
+    },
+    {
+      "heading": "Évolution des pratiques",
+      "refs": [
+        "source-6c8f7d79df9048e536105377",
+        "source-33a37af04548402cd6ead7cd"
+      ],
+      "text": "Dans sa rétrospective, le NIST situe au début des années 1950 une étape de ses travaux sur la qualité des mesures. Les termes « fidélité » et « exactitude », couramment employés pour décrire cette qualité, n’avaient pas de sens communément admis. Le statisticien Churchill Eisenhart a cherché à leur donner une base statistique dans le contexte des étalonnages. Les pratiques décrites par l’institut ont ensuite associé l’usage d’étalons de contrôle à l’analyse statistique pour suivre le processus de mesure et quantifier son incertitude par rapport à une référence.\n\nLes certificats conservent les résultats de l’étalonnage. Une étude publiée en 2024 dans Sensors propose de structurer les certificats numériques pour permettre aux logiciels non seulement de lire les données, mais aussi de distinguer leur rôle, par exemple de relier une composante de l’incertitude à l’instrument qui en est la source. Il s’agit d’une méthode proposée et testée par les auteurs, et non d’une propriété de tous les certificats numériques."
+    }
+  ],
+  "slug": "article-13459c251ac861c3097bc4e5",
+  "sources": [
+    {
+      "edition": "web-f404ee579780fbdf · 2027-01-01 · 2ead468af762d8b17d5c130bebab5361c027abf2aabd2ec2d44e3561e1f36b61",
+      "id": "source-1d5527dbf168c45ea7ed2f5c",
+      "locator": "https://jcgm.bipm.org/vim/en/3.1.html",
+      "policy": {
+        "attribution": "[VIM3] 3.1 measuring instrument · web-f404ee579780fbdf · 2027-01-01 · 2ead468af762d8b17d5c130bebab5361c027abf2aabd2ec2d44e3561e1f36b61",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[VIM3] 3.1 measuring instrument · web-f404ee579780fbdf · 2027-01-01 · 2ead468af762d8b17d5c130bebab5361c027abf2aabd2ec2d44e3561e1f36b61",
+      "url": ""
+    },
+    {
+      "edition": "web-e27e5366b76c368c · 2027-01-01 · eb6a3454e690a4de279b78ed58de8b79e97aef66c5fdcccdca4fb01d09d30113",
+      "id": "source-c5bf571cc357af683955eecf",
+      "locator": "https://jcgm.bipm.org/vim/en/3.2.html",
+      "policy": {
+        "attribution": "[VIM3] 3.2 measuring system · web-e27e5366b76c368c · 2027-01-01 · eb6a3454e690a4de279b78ed58de8b79e97aef66c5fdcccdca4fb01d09d30113",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[VIM3] 3.2 measuring system · web-e27e5366b76c368c · 2027-01-01 · eb6a3454e690a4de279b78ed58de8b79e97aef66c5fdcccdca4fb01d09d30113",
+      "url": ""
+    },
+    {
+      "edition": "PMC11207306 · 2027-01-01 · b8c9ca2af9840233b377d88471f76df92c4b1b7c8900c2de3520b21741d5bcbc",
+      "id": "source-33a37af04548402cd6ead7cd",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11207306.1/PMC11207306.1.xml",
+      "policy": {
+        "attribution": "Design and Implementation of an Ontology for Measurement Terminology in Digital Calibration Certificates · PMC11207306 · 2027-01-01 · b8c9ca2af9840233b377d88471f76df92c4b1b7c8900c2de3520b21741d5bcbc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Design and Implementation of an Ontology for Measurement Terminology in Digital Calibration Certificates · PMC11207306 · 2027-01-01 · b8c9ca2af9840233b377d88471f76df92c4b1b7c8900c2de3520b21741d5bcbc",
+      "url": ""
+    },
+    {
+      "edition": "PMC7593520 · 2027-01-01 · 1c25f05adeaa25ad3e480f4bf00d76322e4c44442307558f619fbf96f5d983e4",
+      "id": "source-f12a7dcaa7bae5646d0e604e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7593520.1/PMC7593520.1.xml",
+      "policy": {
+        "attribution": "Uncertainty analysis of a non-automatic weighing instrument from calibration data on scales according to the SIM guide · PMC7593520 · 2027-01-01 · 1c25f05adeaa25ad3e480f4bf00d76322e4c44442307558f619fbf96f5d983e4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Uncertainty analysis of a non-automatic weighing instrument from calibration data on scales according to the SIM guide · PMC7593520 · 2027-01-01 · 1c25f05adeaa25ad3e480f4bf00d76322e4c44442307558f619fbf96f5d983e4",
+      "url": ""
+    },
+    {
+      "edition": "PMC9864742 · 2027-01-01 · fd0849ba8267be780a470952720dc2e86de30da991a290b01cb765e759b8e733",
+      "id": "source-4ba7fc3c915d54c9c6bef6c2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9864742.1/PMC9864742.1.xml",
+      "policy": {
+        "attribution": "Calibration Procedure of a Multi-Camera System: Process Uncertainty Budget · PMC9864742 · 2027-01-01 · fd0849ba8267be780a470952720dc2e86de30da991a290b01cb765e759b8e733",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Calibration Procedure of a Multi-Camera System: Process Uncertainty Budget · PMC9864742 · 2027-01-01 · fd0849ba8267be780a470952720dc2e86de30da991a290b01cb765e759b8e733",
+      "url": ""
+    },
+    {
+      "edition": "web-3b4b6721cea21d4f · 2027-01-01 · 88ed6b1c79a97e1e4c527118242b40ef54a2babeeb77125969dcd37144d12e0f",
+      "id": "source-d450ca87303128073e7d9f98",
+      "locator": "https://jcgm.bipm.org/vim/en/2.39.html",
+      "policy": {
+        "attribution": "[VIM3] 2.39 calibration · web-3b4b6721cea21d4f · 2027-01-01 · 88ed6b1c79a97e1e4c527118242b40ef54a2babeeb77125969dcd37144d12e0f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[VIM3] 2.39 calibration · web-3b4b6721cea21d4f · 2027-01-01 · 88ed6b1c79a97e1e4c527118242b40ef54a2babeeb77125969dcd37144d12e0f",
+      "url": ""
+    },
+    {
+      "edition": "PMC4865283 · 2027-01-01 · a59c00d561922a3cd121e5254d42a4260e2a2fd8120a66c88c02bd909e9a54a4",
+      "id": "source-6c8f7d79df9048e536105377",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4865283.1/PMC4865283.1.xml",
+      "policy": {
+        "attribution": "Statistics and Measurements · PMC4865283 · 2027-01-01 · a59c00d561922a3cd121e5254d42a4260e2a2fd8120a66c88c02bd909e9a54a4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Statistics and Measurements · PMC4865283 · 2027-01-01 · a59c00d561922a3cd121e5254d42a4260e2a2fd8120a66c88c02bd909e9a54a4",
+      "url": ""
+    }
+  ],
+  "title": "Instrument de mesure",
+  "type": "Article"
+}

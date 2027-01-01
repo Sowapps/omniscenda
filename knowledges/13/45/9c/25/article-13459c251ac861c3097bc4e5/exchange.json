@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "En métrologie, un instrument de mesure est un dispositif utilisé seul ou avec des accessoires pour déterminer la valeur d’une grandeur.",
+  "navigation": {
+    "trails": {
+      "source-33a37af04548402cd6ead7cd": {
+        "via": "europepmc",
+        "passage": "PMC11207306 abstract 1",
+        "pmc": "PMC11207306",
+        "doi": "10.3390/s24123989",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2024"
+      },
+      "source-f12a7dcaa7bae5646d0e604e": {
+        "via": "europepmc",
+        "passage": "PMC7593520 body 1",
+        "pmc": "PMC7593520",
+        "doi": "10.1016/j.dib.2020.106436",
+        "journal": "Data in Brief",
+        "year": "2020"
+      },
+      "source-4ba7fc3c915d54c9c6bef6c2": {
+        "via": "europepmc",
+        "passage": "PMC9864742 body 14",
+        "pmc": "PMC9864742",
+        "doi": "10.3390/s23020589",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2023"
+      },
+      "source-6c8f7d79df9048e536105377": {
+        "via": "europepmc",
+        "passage": "PMC4865283 body 23",
+        "pmc": "PMC4865283",
+        "doi": "10.6028/jres.106.010",
+        "journal": "Journal of Research of the National Institute of Standards and Technology",
+        "year": "2001"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/instruments",
+  "alias": "instrument-de-mesure",
+  "filename": "article-13459c251ac861c3097bc4e5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ac11e839f9be222fb5c84f471d2430b270f7634233d80234fb60aa98975482f4",
+    "layout.json": "6f7253d88dbefde7ed9978e7c61791dc89333aa3d3cbfdf58bb4bbfc4b892521",
+    "links.json": "3443fdef4fed126675bf2594778d3551449a21bd40b8d76d8bcfb162a2029f6d",
+    "record.json": "f9cd0f6adc6063f99c95eb918f1722deec8b2070c8469ab5b03c330489dda724"
+  }
+}
