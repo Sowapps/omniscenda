@@ -51,6 +51,16 @@ foreach (['fr','en'] as $lang) {
     unset($named['facts'][0]);
     $named['facts'] = array_values($named['facts']);
     slugExpect(PagePaths::portable($named, $lang, $rules) === null, 'Missing mandatory qualifier stays unavailable');
+    $identity = $boundary;
+    $identity['facts'][1]['value'] = str_repeat('a', 40);
+    foreach (['DE-2027','2027'] as $value) {
+        $identity['facts'][0]['value'] = 'Version '.$value;
+        slugExpect(PagePaths::portable($identity, $lang) === null, 'Never drop part of an oversized reference');
+        $fit = $identity;
+        $fit['facts'][1]['value'] = 'Version Alpha';
+        $slug = PagePaths::portable($fit, $lang);
+        slugExpect($slug && str_ends_with($slug, '-version-'.strtolower($value)), 'Both parts of a cited reference survive');
+    }
     $subject = ['id'=>'one','title'=>str_repeat('variation ',9).'de cadence','type'=>'Grandeur mécanique'];
     $short = ['id'=>'identity.short-name','value'=>'Cadence à froid','status'=>'documented','refs'=>['public']];
     $row = $subject + ['facts'=>[$short]];

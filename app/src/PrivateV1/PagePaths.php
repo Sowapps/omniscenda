@@ -328,17 +328,18 @@ final class PagePaths
     public static function portable(array $article, string $lang, array $rules = [], ?string &$diagnosis = null): ?string
     {
         $diagnosis = 'missing-fact';
-        $candidate = self::candidate($article, $lang, $rules, $diagnosis);
+        $protected = false;
+        $candidate = self::candidate($article, $lang, $rules, $diagnosis, $protected);
         if ($candidate === null) {
             return null;
         }
-        $candidate = self::normalizedCandidate($candidate, $lang);
+        $candidate = self::normalizedCandidate($candidate, $lang, $protected);
         // A year or public reference can overflow a short title. Reuse the
         // full qualifier logic and try a documented name once in that case.
         if (mb_strlen($candidate) > 64) {
-            $short = self::candidate($article, $lang, $rules, $diagnosis, true);
+            $short = self::candidate($article, $lang, $rules, $diagnosis, $protected, true);
             if ($short !== null) {
-                $candidate = self::normalizedCandidate($short, $lang);
+                $candidate = self::normalizedCandidate($short, $lang, $protected);
             }
         }
         if (mb_strlen($candidate) > 64 || self::reserved($candidate)) {
@@ -352,10 +353,10 @@ final class PagePaths
         return $candidate;
     }
 
-    private static function normalizedCandidate(string $candidate, string $lang): string
+    private static function normalizedCandidate(string $candidate, string $lang, bool $protected): string
     {
         $candidate = self::fold($candidate);
-        if ($lang === 'fr' && mb_strlen($candidate) > 64) {
+        if (!$protected && $lang === 'fr' && mb_strlen($candidate) > 64) {
             $candidate = preg_replace('/(?<=-)(?:de|des|du|un|une|le|la|les|d|l|dans)-/', '', $candidate);
         }
         return $candidate;
@@ -434,7 +435,7 @@ final class PagePaths
             'élément','type','forme','donnée','tableau','partie','phénomène','objet'], true) ? $type : $match[1];
     }
 
-    private static function candidate(array $article, string $lang, array $rules, string &$diagnosis, bool $oversized = false): ?string
+    private static function candidate(array $article, string $lang, array $rules, string &$diagnosis, bool &$protected, bool $oversized = false): ?string
     {
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new InvalidArgumentException('Unsupported page-path locale.');
@@ -470,6 +471,7 @@ final class PagePaths
         $configured = $rules ? SlugRules::resolve($rules,
             array_replace($article, ['type'=>$type, 'title'=>$short ?? $article['title']]), $lang) : null;
         if ($configured !== null) {
+            $protected = true;
             if ($configured['candidate'] === null) {
                 $diagnosis = $configured['reason'] === 'conflict' ? 'contradictory-facts' : 'missing-fact';
                 return null;
@@ -520,7 +522,12 @@ final class PagePaths
             $diagnosis = 'contradictory-facts';
             return null;
         }
-        return $references ? self::withQualifier($base, array_key_first($references)) : $base;
+        if (!$references) {
+            return $base;
+        }
+        $protected = true;
+        $reference = array_key_first($references);
+        return str_contains("-$base-", "-$reference-") ? $base : "$base-$reference";
     }
 
     private static function withQualifier(string $base, string $qualifier, array $equivalents = []): string
