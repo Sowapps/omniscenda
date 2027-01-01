@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Aquatinte](../../e7/15/0f/eb/article-e7150feb984fd8825c7da9a9/README.md)
 - [Fresque](../../3c/a9/a4/b2/article-3ca9a4b20106b4fa98a873df/README.md)
 - [Impressionnisme](../../e2/2e/7a/73/article-e22e7a73df5c7ac0714d67d4/README.md)
 - [La Dentellière](../../3a/eb/8a/6a/article-3aeb8a6a187da5e5a16020f8/README.md)
@@ -16,3 +17,4 @@
 - [Les Noces de Cana](../../2c/7c/cc/e4/article-2c7ccce4aad2355108bc1d4e/README.md)
 - [Perspective linéaire](../../39/26/96/10/article-39269610abf1a818740808cc/README.md)
 - [Pointillisme](../../50/ec/c8/7f/article-50ecc87fef0adc5fb15011fe/README.md)
+- [École de Barbizon](../../da/2c/62/0e/article-da2c620e69efef822e7c5bff/README.md)

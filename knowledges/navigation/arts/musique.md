@@ -9,6 +9,7 @@
 - [Clarinette](../../f8/14/79/2c/article-f814792c88e73dab5aa2f525/README.md)
 - [Clavecin](../../bc/cd/8d/19/article-bccd8d19bb7f3503ed03704b/README.md)
 - [Fugue musicale](../../fb/7e/96/28/article-fb7e962875fa889fc5750a0f/README.md)
+- [Hautbois](../../73/78/54/57/article-737854579568eb445599d6d0/README.md)
 - [Orchestre symphonique](../../ed/9f/d3/9f/article-ed9fd39ffdf1e1025df88440/README.md)
 - [Orgue à tuyaux](../../fb/af/ec/3b/article-fbafec3b57cfc0681a38bb75/README.md)
 - [Paul McCartney](../../ce/b3/6e/37/article-ceb36e37055d67397e958628/README.md)
