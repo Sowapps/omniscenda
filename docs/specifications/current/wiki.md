@@ -2,6 +2,8 @@
 
 ## Portable subject addresses
 
+An active rule resolves the first occurrence from its projected type, cited definition and direct documented facts. Preview details distinguish unknown type, missing or contradictory evidence and length. New overlong provisional slugs receive a bounded suffix. Existing claims persist.
+
 A recorded reason needs visible text including a letter or a digit. Type proposals reject duplicate JSON keys, including escaped equivalents, default-ignorable characters, invisible formatting controls and purely numeric fact IDs that could change shape in storage.
 
 The local administrator can [list and test type definitions](../../../app/manual/reader.md#type-proposals), including bilingual formats, parent requirements and synonym collisions, and save a new immutable proposal under an installation-specific preview. A proposal alone has no effect on existing links.

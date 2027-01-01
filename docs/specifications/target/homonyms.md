@@ -4,6 +4,8 @@
 
 ### Maintaining types and slugs
 
+Qualify [first-arrival rules](../current/wiki.md#portable-subject-addresses) through activation, reversal and two independent installations.
+
 Keep [input validation](../current/wiki.md#portable-subject-addresses) and its representation of fact IDs identical for transfer, local save and future administration clients.
 
 [Type proposals](../current/wiki.md#portable-subject-addresses) provide the version history. Qualify activation, changes to existing slugs and operation by a second administrator separately.

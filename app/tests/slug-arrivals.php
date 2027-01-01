@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+use App\PrivateV1\{AddressChange, PageLibrary, PagePaths, PagePreparation, PageShelf, PageShelfWriter};
+
+require __DIR__.'/slug-fixture.php';
+putenv('OS_PAGE_CACHE=/dev/null');
+$state = slugExample() + ['portableVersion'=>1, 'slugRevision'=>1];
+$rules = PagePaths::rules($state);
+$row = $state['catalog']['one'];
+foreach (['fr'=>'athena-divinite-hellas','en'=>'athena-hellas-deity'] as $lang=>$slug) {
+    $reserved = PagePreparation::reserve($state, [], ['one']);
+    slugExpect(($reserved[$lang]['byId']['one'] ?? '') === $slug, "First reservation in $lang");
+    $stream = tmpfile();
+    $writer = new PageShelfWriter($stream);
+    (new PagePreparation($lang))->write($writer, $state, [], static function (array $view): void {});
+    $writer->finish([]);
+    $shelf = PageShelf::open($stream, false);
+    foreach ([false,true] as $export) {
+        $served = $shelf->for($export);
+        $library = PageLibrary::build($state, $lang, $export);
+        slugExpect($served['urls']['one'] === "/$lang/wiki/$slug" && $served['urls'] === $library['urls'],
+            'Prepared and live projections agree');
+    }
+    fclose($stream);
+    slugExpect(!PagePaths::agrees($row, null, $lang, $rules), 'A restricted value never enters a slug');
+    $other = array_replace($row, ['id'=>'two']);
+    $other['facts'][0]['value'] = 'Testland';
+    $byId = [];
+    foreach ([[$row,$other],[$other,$row]] as $arrivals) {
+        $known = $prior = [];
+        foreach ($arrivals as $item) {
+            $known[$item['id']] = $item;
+            $fresh = PagePaths::arrivals($state, $lang, $known, $known, $prior);
+            $prior = PagePaths::build($known, $lang, $prior, $fresh, $rules);
+        }
+        slugExpect($prior['byId']['one'] === $slug && (!$byId || $byId === $prior['byId']), 'Order independence');
+        $byId = $prior['byId'];
+    }
+}
+foreach (['missing-fact'=>['facts'=>[]], 'unknown-type'=>['type'=>'Article'],
+    'contradictory-facts'=>['facts'=>[$row['facts'][0], array_replace($row['facts'][0], ['value'=>'Other'])]],
+    'length'=>['title'=>str_repeat('Mot ', 30).'fin']] as $reason=>$replace) {
+    $example = array_replace($row, $replace);
+    slugExpect(PagePaths::portable($example, 'fr', $rules, $detail) === null && $detail === $reason, $reason);
+    $registry = PagePaths::build(['one'=>$example], 'fr', [], ['one'], $rules);
+    $name = $registry['byId']['one'];
+    slugExpect(mb_strlen($name) <= 64 && $registry['bySlug'][$name] === 'one', 'Provisional page retained');
+}
+$restricted = $state;
+$restricted['catalog']['one']['sources'][1]['policy']['export'] = false;
+$public = PagePreparation::reserve($restricted, [], ['one']);
+slugExpect(!str_contains($public['fr']['byId']['one'], 'hellas'), 'Export restriction on the source is effective');
+$state['catalog']['one']['facts'] = [];
+$report = AddressChange::propose($state, [], false);
+slugExpect($report['report']['fr'][0]['detail'] === 'missing-fact', 'Report identifies missing evidence');
+echo "Verified bilingual first arrivals, provisional names, active rules and projected facts.\n";

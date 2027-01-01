@@ -74,12 +74,13 @@ final class PagePreparation
         }
 
         $registries = [];
-        $fresh = PagePaths::arrivals($state, $this->family, $this->named['read'], $this->named['export'], $this->prior[$this->family] ?? []);
+        $rules = PagePaths::rules($state);
+        $fresh = PagePaths::arrivals($state, $this->family, $this->named['read'], $this->named['export'], $this->prior[$this->family] ?? [], $rules);
         foreach (['read'=>$this->family, 'export'=>$this->family, 'other'=>$this->other] as $use => $lang) {
             $prior = $this->prior[$lang] ?? [];
             $registries[$use] = $use === 'export' && ($state['portableVersion'] ?? null) === 1
                 ? PagePaths::exported($this->named[$use], $lang, $prior, $registries['read'])
-                : PagePaths::build($this->named[$use], $lang, $prior, $use === 'other' ? [] : $fresh);
+                : PagePaths::build($this->named[$use], $lang, $prior, $use === 'other' ? [] : $fresh, $rules);
         }
         $registries = $this->rest($registries, $seals);
         unset($this->neighbours, $seals, $again);
@@ -424,6 +425,7 @@ final class PagePreparation
     private function bothLanguages(array $groups, bool $overlays, ?array &$eligible = null): array
     {
         $rows = ['fr'=>[], 'en'=>[]];
+        $rules = PagePaths::rules($this->state);
         foreach ($groups as $group) {
             [$view] = $this->view($group, overlays: $overlays);
             $this->prior = $view['pageRegistry'] ?? [];
@@ -438,7 +440,7 @@ final class PagePreparation
                 // A title and type already identify a public reader-only page. No restricted fact may enter a path.
                 $export = Subject::index(Visitor::project($catalog, $lang, true, true));
                 foreach (array_intersect_key($named, $eligible[$lang]) as $id => $read) {
-                    if (!PagePaths::agrees($read, $export[$id] ?? null, $lang)) {
+                    if (!PagePaths::agrees($read, $export[$id] ?? null, $lang, $rules)) {
                         unset($eligible[$lang][$id]);
                     }
                 }
@@ -466,13 +468,14 @@ final class PagePreparation
         [$preparation, $rows, $eligible] = self::naming($state, $applied, $portableIds ? null : []);
         [$view] = $preparation->view($expected);
         $registry = $preparation->prior;
+        $rules = PagePaths::rules($state);
         foreach (['fr', 'en'] as $lang) {
             $pages = PageLibrary::build($view, $lang, false, $sources, ['ids'=>array_fill_keys($expected, true), 'rest'=>false, 'registry'=>self::UNPLACED, 'calendar'=>null])['pages'];
             if (array_diff($expected, array_map('strval', array_keys($pages))) !== []) {
                 throw new \RuntimeException('Proposed article is unavailable.');
             }
-            $selected = PagePaths::selection($rows[$lang], $lang, $registry[$lang] ?? [], $eligible[$lang] ?? [], $portableIds);
-            foreach (PagePaths::build($rows[$lang], $lang, $registry[$lang] ?? [], $selected) as $field => $entries) {
+            $selected = PagePaths::selection($rows[$lang], $lang, $registry[$lang] ?? [], $eligible[$lang] ?? [], $portableIds, $rules);
+            foreach (PagePaths::build($rows[$lang], $lang, $registry[$lang] ?? [], $selected, $rules) as $field => $entries) {
                 $registry[$lang][$field] = $entries + ($registry[$lang][$field] ?? []);
             }
         }

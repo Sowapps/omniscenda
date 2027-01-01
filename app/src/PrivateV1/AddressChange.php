@@ -16,13 +16,14 @@ final class AddressChange
         $delta = $state['portableMoves'] ?? [];
         $registry = $state['pageRegistry'] ?? [];
         $summary = $report = [];
+        $rules = PagePaths::rules($state);
         foreach ($rows as $language => $named) {
             $history = $prior[$language] ?? [];
             $selection = array_keys($eligible[$language] ?? []);
             $fresh = ($state['portableVersion'] ?? null) === 1 ? array_diff($selection, array_keys($history['byId'] ?? [])) : [];
             $old = PagePaths::build($named, $language, $history,
-                PagePaths::selection($named, $language, $history, $eligible[$language] ?? [], $fresh));
-            $offered = $reverse ? $old : PagePaths::build($named, $language, $history, $selection);
+                PagePaths::selection($named, $language, $history, $eligible[$language] ?? [], $fresh, $rules), $rules);
+            $offered = $reverse ? $old : PagePaths::build($named, $language, $history, $selection, $rules);
             $claims = $old['bySlug'] + $old['aliases'] + ($state['legacyPaths'] ?? []);
             $paths = $registry[$language] ?? [];
             // Pin computed routes too. Unselected old subjects must not be mistaken for future arrivals.
@@ -30,7 +31,7 @@ final class AddressChange
                 $paths[$field] = $entries + ($paths[$field] ?? []);
             }
             $report[$language] = [];
-            $candidates = PagePaths::candidates($named, $language);
+            $candidates = PagePaths::candidates($named, $language, $rules);
             foreach ($named as $id => $subject) {
                 $from = $old['byId'][$id] ?? null;
                 if ($from === null || isset($old['groups'][$id])) {
@@ -49,7 +50,12 @@ final class AddressChange
                     isset($state['legacyPaths'][$target]) && (string)$state['legacyPaths'][$target] !== (string)$id => 'conflict',
                     default => 'move',
                 };
-                $report[$language][] = compact('id', 'from', 'target', 'reason');
+                $entry = compact('id', 'from', 'target', 'reason');
+                if ($reason === 'insufficient') {
+                    PagePaths::portable($subject, $language, $rules, $detail);
+                    $entry['detail'] = $detail;
+                }
+                $report[$language][] = $entry;
                 if ($reason !== 'move') {
                     continue;
                 }

@@ -12,12 +12,13 @@ final class PageLibrary
     /** Reserve paths atomically with publication. A withdrawn title cannot be reassigned. */
     public static function reserve(array &$state): void
     {
+        $rules = PagePaths::rules($state);
         foreach (['fr','en'] as $lang) {
             $catalog = PageAdmission::catalog($state);
             $articles = Subject::index(Visitor::project($catalog, $lang, false, true));
             $prior = $state['pageRegistry'][$lang] ?? [];
             $export = isset($state['portableVersion']) ? Subject::index(Visitor::project($catalog, $lang, true, true)) : [];
-            $paths = PagePaths::build($articles, $lang, $prior, PagePaths::arrivals($state, $lang, $articles, $export, $prior));
+            $paths = PagePaths::build($articles, $lang, $prior, PagePaths::arrivals($state, $lang, $articles, $export, $prior, $rules), $rules);
             foreach ($paths as $field => $entries) {
                 $state['pageRegistry'][$lang][$field] = $entries + ($prior[$field] ?? []);
             }
@@ -150,7 +151,8 @@ final class PageLibrary
             if ($export && ($state['portableVersion'] ?? null) !== 1) {
                 $registry = PagePaths::build($copy, $lang, $prior);
             } else {
-                $registry = PagePaths::build($read, $lang, $prior, PagePaths::arrivals($state, $lang, $read, $copy, $prior));
+                $rules = PagePaths::rules($state);
+                $registry = PagePaths::build($read, $lang, $prior, PagePaths::arrivals($state, $lang, $read, $copy, $prior, $rules), $rules);
                 if ($export) {
                     $registry = PagePaths::exported($copy, $lang, $prior, $registry);
                 }
