@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "158c1e9474f8e0c30d8f892d12367ae304e7ce6a952763e42b666e0145822221": [
+      [
+        134,
+        145,
+        "article-ec61a0d3c203721d1ac0fb0a"
+      ]
+    ]
+  },
   "names": {
     "title": "Bassin versant",
     "proper": false,
