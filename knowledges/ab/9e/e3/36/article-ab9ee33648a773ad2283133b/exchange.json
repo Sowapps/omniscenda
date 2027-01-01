@@ -1,0 +1,42 @@
+{
+  "clinical": false,
+  "meaning": "La porcelaine est un matériau céramique à pâte vitrifiée, généralement blanche et translucide en faible épaisseur.",
+  "navigation": {
+    "trails": {
+      "source-b106a28b4205296449e7736d": {
+        "via": "europepmc",
+        "passage": "PMC9821833 abstract 1",
+        "pmc": "PMC9821833",
+        "doi": "10.3390/ma16010171",
+        "journal": "Materials",
+        "year": "2022"
+      },
+      "source-13b63fa83afff571caf188d9": {
+        "via": "europepmc",
+        "passage": "PMC9192194 body 1",
+        "pmc": "PMC9192194",
+        "doi": "10.1155/2022/6666931",
+        "journal": "International Journal of Dentistry",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/materiaux",
+  "alias": "porcelaine",
+  "filename": "article-ab9ee33648a773ad2283133b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3dbcb2d26636ba1320afbb86d88af1e0f96f0ab18e842b9a131f2737c4fe7266",
+    "layout.json": "c3644fe5564abe17bf6f4a9969fd3b2e35e45bff6411ef8cb2f997fdb4055318",
+    "links.json": "048f04a3df45a7e31fe6500724f7287faa9262b865024d0ea0826f211bc3207a",
+    "record.json": "1ad0beed616bf5247e5ec057b61e49ce7db25ca617f3a357dd0904694069c4fd"
+  }
+}
