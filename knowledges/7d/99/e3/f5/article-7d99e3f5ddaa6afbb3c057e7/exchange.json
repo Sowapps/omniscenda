@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "En génie hydraulique, un barrage-voûte est un ouvrage de retenue dont la courbure transmet la poussée de l’eau aux rives.",
+  "navigation": {
+    "trails": {
+      "source-12c14c6f164ef95fb8b02644": {
+        "passage": "paragraph 5"
+      },
+      "source-b16d6ea7e4e32618bd6041eb": {
+        "via": "europepmc",
+        "passage": "PMC4068074 body 2",
+        "pmc": "PMC4068074",
+        "doi": "10.1155/2014/692709",
+        "journal": "The Scientific World Journal",
+        "year": "2014"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/ressources",
+  "alias": "barrage-voute",
+  "filename": "article-7d99e3f5ddaa6afbb3c057e7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7c056833947e09584255f144b7ab6813208cb9259c15bf6d82861d6ed2c33b8c",
+    "layout.json": "060b4829b923a8a9f9b848862d81167d03f928a41baca03bbbe34be1819508a0",
+    "links.json": "de4c02c0e676dc88635ed79896459ff6a3f028b0c1457cab8454dcab3d545d06",
+    "record.json": "1368efd55daf5491ded3ce524fe69f2e2d7883ada09bb8a3ab4b27da941d6875"
+  }
+}
