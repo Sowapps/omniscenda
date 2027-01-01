@@ -1,9 +1,42 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "cb5ca73ec76af03dbfb3bd002493538005f75279099a049d37575d4c9252ecbc": [
+      [
+        545,
+        561,
+        "article-e7092d6d4de1b2de3890813f"
+      ]
+    ],
+    "f978221034a80bc3150ca460d89d73a696dc31aa70f45ec87af1e26efe7f3ef0": [
+      [
+        133,
+        150,
+        "article-d14b7b16393c307f55f1cacc"
+      ]
+    ]
+  },
+  "refused": {
+    "df7b8b8d292477f72e648468300415463a593127d0127203b09e3acdf9270be9": [
+      [
+        375,
+        382,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "5c55229ac8904d30f44f65a95a2a035ab515dbff71fd1df9a9b4045b1a0df76d": [
+      [
+        19,
+        26,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Clair-obscur",
+    "proper": false,
     "forms": [
+      "Clair-obscur",
+      "clairs-obscurs",
       "chiaroscuro"
     ]
   }
