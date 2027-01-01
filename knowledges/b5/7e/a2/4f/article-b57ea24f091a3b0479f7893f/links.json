@@ -1,9 +1,32 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "ee08c1b21fa606afdd5962e2c477c99861eb6adfab7b7a8023bd7fa08deb98ab": [
+      [
+        562,
+        568,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "2e61c19159c3b91d988e28cf957f89707126e4fed98853f4cc15aee003f36997": [
+      [
+        190,
+        196,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        476,
+        481,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ]
+  },
   "names": {
     "title": "Grand Rift africain",
+    "proper": true,
     "forms": [
+      "Grand Rift africain",
+      "système du rift est-africain",
       "Rift est-africain",
       "Système du rift est-africain"
     ]
