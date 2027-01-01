@@ -100,14 +100,14 @@ final class ReviewedNames
     }
 
     /** Return a complete short name only when documented for the same subject and type. */
-    public static function compact(array $row, string $type, string $lang): ?string
+    public static function compact(array $row, string $type, string $lang, bool $oversized = false): ?string
     {
         $title = $row['title'] ?? '';
         if (!is_string($title)) {
             return null;
         }
         $pair = self::pair($type, $lang);
-        $long = mb_strlen($title) + mb_strlen($pair[$lang === 'fr' ? 0 : 1] ?? $type) >= 64;
+        $long = $oversized || mb_strlen($title) + mb_strlen($pair[$lang === 'fr' ? 0 : 1] ?? $type) >= 64;
         $names = [];
         foreach ($long ? ($row['facts'] ?? []) : [] as $fact) {
             if (($fact['id'] ?? '') !== 'identity.short-name') {
