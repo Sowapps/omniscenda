@@ -1,0 +1,82 @@
+{
+  "clinical": false,
+  "meaning": "Le désert de Gobi est une région aride d’Asie orientale qui s’étend sur le sud de la Mongolie et le nord de la Chine.",
+  "navigation": {
+    "trails": {
+      "source-7a8b6e79c71e65c9c8351f5b": {
+        "via": "europepmc",
+        "passage": "PMC11231139 body 2",
+        "pmc": "PMC11231139",
+        "doi": "10.1038/s41598-024-66260-1",
+        "journal": "Scientific Reports",
+        "year": "2024"
+      },
+      "source-6070be3ea47aaafebfb94527": {
+        "via": "europepmc",
+        "passage": "PMC12404557 abstract 1",
+        "pmc": "PMC12404557",
+        "doi": "10.1371/journal.pone.0330209",
+        "journal": "PLOS One",
+        "year": "2025"
+      },
+      "source-afb201964e737b6a1a818bd8": {
+        "via": "europepmc",
+        "passage": "PMC6353923 body 1",
+        "pmc": "PMC6353923",
+        "doi": "10.1038/s41598-018-37635-y",
+        "journal": "Scientific Reports",
+        "year": "2019"
+      },
+      "source-0fd55cfbce07ac16b1a29daa": {
+        "via": "europepmc",
+        "passage": "PMC8130113 abstract 1",
+        "pmc": "PMC8130113",
+        "doi": "10.1186/s12983-021-00412-1",
+        "journal": "Frontiers in Zoology",
+        "year": "2021"
+      },
+      "source-3fbc3e99ad8751d17ecf16a3": {
+        "via": "europepmc",
+        "passage": "PMC7728731 abstract 1",
+        "pmc": "PMC7728731",
+        "doi": "10.3897/zookeys.1000.56856",
+        "journal": "ZooKeys",
+        "year": "2020"
+      },
+      "source-44905288239095e941b075a2": {
+        "via": "europepmc",
+        "passage": "PMC12447946 body 1",
+        "pmc": "PMC12447946",
+        "doi": "10.7717/peerj.19711",
+        "journal": "PeerJ",
+        "year": "2025"
+      },
+      "source-055eef738ae35f72b3ae22ce": {
+        "via": "europepmc",
+        "passage": "PMC7333277 abstract 1",
+        "pmc": "PMC7333277",
+        "doi": "10.1186/s13021-020-00142-7",
+        "journal": "Carbon Balance and Management",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/paysages",
+  "alias": "desert-de-gobi",
+  "filename": "article-e92ceeba5e57dfb0f055cf1b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "dc8436a4185d90632cf6c27326a6caa04f6310afe688cb1e28d3635fec70e0e8",
+    "layout.json": "23efe8138a2e19895b24c8eb75f653bd5005f71cfae437c0d1137d4c83c38ed9",
+    "links.json": "5706bd3340ebddf706184ff907e3c2e6bafd77d10901fbc1501cec7c519a6045",
+    "record.json": "d68db69cf0b2c3d80824e6ae20753dcc0fa62535033a20477b46004e0feb367d"
+  }
+}

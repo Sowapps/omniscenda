@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "fa07d28376b90029856077486c3add9287ae60414ce25974d8e7b7a0c761fae9": [
+      [
+        276,
+        281,
+        "article-7b0c5950e1a6ae6d2e9e3de2"
+      ]
+    ],
+    "fbaaea6a855a9f2b351ecdca2ae724b3d42bd2a8876a03aff17964413aa978eb": [
+      [
+        140,
+        145,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ]
+  },
+  "refused": {
+    "e6176fe2e195f4cf0e00d3d6dfaabee09a090887316ed2965d3975caab87dcb8": [
+      [
+        80,
+        86,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Désert de Gobi",
+    "proper": true,
+    "forms": [
+      "Désert de Gobi",
+      "Gobi"
+    ]
+  }
+}
