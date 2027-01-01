@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En géomorphologie, un atoll est un récif corallien annulaire qui entoure un lagon.",
+  "navigation": {
+    "trails": {
+      "source-885ef604279b3893af655ed6": {
+        "via": "europepmc",
+        "passage": "PMC9108937 body 6",
+        "pmc": "PMC9108937",
+        "doi": "10.1098/rstb.2021.0124",
+        "journal": "Philosophical Transactions of the Royal Society B: Biological Sciences",
+        "year": "2022"
+      },
+      "source-88a50b665419284affeaf57a": {
+        "via": "europepmc",
+        "passage": "PMC13682895 body 9",
+        "pmc": "PMC13682895",
+        "doi": "10.1098/rsos.252405",
+        "journal": "Royal Society Open Science",
+        "year": "2026"
+      },
+      "source-0fb85d46ed3dad73699a8ad6": {
+        "via": "europepmc",
+        "passage": "PMC6303760 body 2",
+        "pmc": "PMC6303760",
+        "doi": "10.1002/ece3.4680",
+        "journal": "Ecology and Evolution",
+        "year": "2018"
+      },
+      "source-145468f80fa50239078e341f": {
+        "via": "europepmc",
+        "passage": "PMC5425048 abstract 1",
+        "pmc": "PMC5425048",
+        "doi": "10.1371/journal.pone.0177083",
+        "journal": "PLoS ONE",
+        "year": "2017"
+      },
+      "source-85797d863c36c6ae74a91cd0": {
+        "via": "europepmc",
+        "passage": "PMC5807422 body 5",
+        "pmc": "PMC5807422",
+        "doi": "10.1038/s41467-018-02954-1",
+        "journal": "Nature Communications",
+        "year": "2018"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "atoll",
+  "filename": "article-c6778da3797245b58832f39b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "602b47ea223c524ac928562a81af115132509b0179fcf9bd955b53d2a25e4727",
+    "layout.json": "fe9c1834101edf6d9b9895fb1d4f8d192dd5e410be4d9c4f5ba89bbf401a5fa9",
+    "record.json": "3aac780a93638867cc02509b731dfdff73d9167814a1faba81f832ad9d6ee227"
+  }
+}
