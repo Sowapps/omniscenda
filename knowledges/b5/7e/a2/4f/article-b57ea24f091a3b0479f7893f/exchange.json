@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "Le Grand Rift africain est un système de fossés tectoniques formés par l’étirement de la croûte terrestre en Afrique de l’Est.",
+  "navigation": {
+    "trails": {
+      "source-e097a44c583c9c89b66c1ad4": {
+        "via": "europepmc",
+        "passage": "PMC7280495 abstract 1",
+        "pmc": "PMC7280495",
+        "doi": "10.1038/s41467-020-16176-x",
+        "journal": "Nature Communications",
+        "year": "2020"
+      },
+      "source-530a516235c4d1e4dbf59fb4": {
+        "via": "europepmc",
+        "passage": "PMC8616933 body 2",
+        "pmc": "PMC8616933",
+        "doi": "10.1038/s41467-021-27166-y",
+        "journal": "Nature Communications",
+        "year": "2021"
+      },
+      "source-5b3e2f32b4a84fa3442c6f34": {
+        "via": "europepmc",
+        "passage": "PMC9282390 body 2",
+        "pmc": "PMC9282390",
+        "doi": "10.1073/pnas.2121388119",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2022"
+      },
+      "source-b34944bfb10c08115658e028": {
+        "passage": "PMC6428852 body 2",
+        "pmc": "PMC6428852",
+        "doi": "10.1038/s41467-019-09335-2",
+        "journal": "Nature Communications",
+        "year": "2019"
+      },
+      "source-db69b6b4b97abec33e77cdb4": {
+        "via": "europepmc",
+        "passage": "PMC6360955 abstract 1",
+        "pmc": "PMC6360955",
+        "doi": "10.1029/2018GC007463",
+        "journal": "Geochemistry, Geophysics, Geosystems : G(3)",
+        "year": "2018"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "grand-rift-africain",
+  "filename": "article-b57ea24f091a3b0479f7893f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ec0520d4e9cc8b4f060ad159f749a2f094d3bd70ace976a6c638dc2b802996c6",
+    "layout.json": "b43bd7b5489eb2afb87981949e69d515a92dffa0cfc60a0b57f558cfb6e11550",
+    "links.json": "902f53a2494c0c616c13e24e74c5dbf7f2bd08bf9c038bc7fedcd7b5f79f6f92",
+    "record.json": "da41b9b88f32bfb0516803229f29dbab393041caee83324f67a1eb7b393dd07a"
+  }
+}
