@@ -1,0 +1,140 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-32a241bd8534bfee11ae5b68",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En géomorphologie, l’érosion éolienne est l’enlèvement de particules du sol par le vent et l’usure des roches exposées sous les chocs des grains qu’il transporte. Elle agit notamment dans les régions sèches. Ses effets vont du remaniement local de la surface du sol à l’émission de poussières capables de gagner des régions éloignées.",
+  "leadRefs": [
+    "source-bf8d10fde0da9b6413d1fb22",
+    "source-4988e104c16e0f08a43bcb68",
+    "source-bdf076cceb4afaab7f82f52d",
+    "source-26053435c358ecfb94f892d8"
+  ],
+  "policy": {
+    "attribution": "Érosion éolienne",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Déflation des sols",
+      "refs": [
+        "source-bf8d10fde0da9b6413d1fb22",
+        "source-932938dc3ba5b2d53d1aaac9"
+      ],
+      "text": "La déflation est l’enlèvement des particules meubles à la surface du sol. Le vent doit être assez fort près du sol pour amorcer leur mouvement. Le seuil dépend notamment de la taille des grains ; l’humidité du sol, la cohésion des particules, le relief de la surface et la couverture végétale influent aussi sur la quantité de matière que le vent peut enlever. La déflation trie les matériaux : selon la composition du sol, certaines fractions, comme les limons ou les sables fins, sont emportées plus facilement que d’autres. Les particules d’argile, pourtant très fines, ne sont pas nécessairement les plus faciles à soulever, car elles peuvent être liées en agrégats."
+    },
+    {
+      "heading": "Déplacement et dépôt des grains",
+      "refs": [
+        "source-bf8d10fde0da9b6413d1fb22",
+        "source-4988e104c16e0f08a43bcb68",
+        "source-932938dc3ba5b2d53d1aaac9"
+      ],
+      "text": "Les grains de sable se déplacent souvent par bonds successifs : c’est la saltation. En retombant, ils peuvent déloger d’autres particules. Des grains plus gros roulent à la surface, tandis que des particules fines peuvent rester en suspension dans l’air. Lorsque les particules s’immobilisent et s’accumulent, il y a dépôt éolien : cette accumulation se distingue de la perte de matière au point de départ. Sur la bordure sud-est du désert du Tengger, l’équipe qui a publié ses résultats en 2020 dans Scientific Reports a interprété la répartition des tailles de grains comme un indice d’érosion au sommet des dunes étudiées et de dépôt au pied et à mi-pente. La taille des grains ne mesure pas directement les quantités de sable transportées."
+    },
+    {
+      "heading": "Abrasion des surfaces",
+      "refs": [
+        "source-bdf076cceb4afaab7f82f52d",
+        "source-4988e104c16e0f08a43bcb68"
+      ],
+      "text": "Un grain emporté peut devenir un agent d’usure. En frappant une roche exposée, les grains transportés enlèvent de la matière au point d’impact. L’intensité de l’usure dépend notamment du nombre de chocs, de la masse des grains et de leur vitesse à l’impact. Les collisions entre grains et les chocs contre le sol peuvent aussi ébrécher les grains eux-mêmes, modifier leur forme et produire de nouvelles particules fines."
+    },
+    {
+      "heading": "Protection des sols",
+      "refs": [
+        "source-26053435c358ecfb94f892d8",
+        "source-932938dc3ba5b2d53d1aaac9"
+      ],
+      "text": "La perte de sol superficiel peut s’accompagner d’une perte de carbone organique et d’éléments nutritifs. La végétation peut limiter l’érosion en réduisant à la fois la vitesse du vent près du sol et la part de surface nue. Dans leur étude de 2024 publiée dans les Proceedings of the National Academy of Sciences, les chercheurs ont comparé les pertes de sol et de carbone sous érosion éolienne simulée sur les sites étudiés du nord et du nord-ouest de la Chine. Dans ces comparaisons, un couvert végétal accru après restauration était associé à de moindres pertes de sol et de carbone.\n\nEn perturbant l’écoulement de l’air près du sol, les barrières à sable peuvent ralentir le transport du sable et favoriser son dépôt local. Au Tengger, les indices granulométriques de dépôt variaient selon le type de barrière étudié."
+    }
+  ],
+  "slug": "article-32a241bd8534bfee11ae5b68",
+  "sources": [
+    {
+      "edition": "PMC8391434 · 2027-01-01 · e7a8a5b156925d7e135ba8d91e85ebcbabb7d71cb0a01b9703b5d4d66437845e",
+      "id": "source-bf8d10fde0da9b6413d1fb22",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8391434.1/PMC8391434.1.xml",
+      "policy": {
+        "attribution": "Long-Term Impact of Wind Erosion on the Particle Size Distribution of Soils in the Eastern Part of the European Union · PMC8391434 · 2027-01-01 · e7a8a5b156925d7e135ba8d91e85ebcbabb7d71cb0a01b9703b5d4d66437845e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Long-Term Impact of Wind Erosion on the Particle Size Distribution of Soils in the Eastern Part of the European Union · PMC8391434 · 2027-01-01 · e7a8a5b156925d7e135ba8d91e85ebcbabb7d71cb0a01b9703b5d4d66437845e",
+      "url": ""
+    },
+    {
+      "edition": "PMC9835823 · 2027-01-01 · 5230e9b53f799c93f28c2bebe250b3945c4a42ebb63d4cc18b45eee04e31f0f7",
+      "id": "source-4988e104c16e0f08a43bcb68",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9835823.1/PMC9835823.1.xml",
+      "policy": {
+        "attribution": "Breakdown and Modification of Microplastic Beads by Aeolian Abrasion · PMC9835823 · 2027-01-01 · 5230e9b53f799c93f28c2bebe250b3945c4a42ebb63d4cc18b45eee04e31f0f7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Breakdown and Modification of Microplastic Beads by Aeolian Abrasion · PMC9835823 · 2027-01-01 · 5230e9b53f799c93f28c2bebe250b3945c4a42ebb63d4cc18b45eee04e31f0f7",
+      "url": ""
+    },
+    {
+      "edition": "PMC6546745 · 2027-01-01 · 02e0a4e6d0ff23b94f776ba0f5f3ed3f5f5b91aa1a48d82bb0fa2e5af639c5d4",
+      "id": "source-bdf076cceb4afaab7f82f52d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6546745.1/PMC6546745.1.xml",
+      "policy": {
+        "attribution": "Aeolian abrasion of rocks as a mechanism to produce methane in the Martian atmosphere · PMC6546745 · 2027-01-01 · 02e0a4e6d0ff23b94f776ba0f5f3ed3f5f5b91aa1a48d82bb0fa2e5af639c5d4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aeolian abrasion of rocks as a mechanism to produce methane in the Martian atmosphere · PMC6546745 · 2027-01-01 · 02e0a4e6d0ff23b94f776ba0f5f3ed3f5f5b91aa1a48d82bb0fa2e5af639c5d4",
+      "url": ""
+    },
+    {
+      "edition": "PMC11573679 · 2027-01-01 · e7ce3806c08b0c93ce74548c1bbba6d3b78f76868b0a70e899ca4d81d33b55bf",
+      "id": "source-26053435c358ecfb94f892d8",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11573679.1/PMC11573679.1.xml",
+      "policy": {
+        "attribution": "Ecological restoration enhances dryland carbon stock by reducing surface soil carbon loss due to wind erosion · PMC11573679 · 2027-01-01 · e7ce3806c08b0c93ce74548c1bbba6d3b78f76868b0a70e899ca4d81d33b55bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ecological restoration enhances dryland carbon stock by reducing surface soil carbon loss due to wind erosion · PMC11573679 · 2027-01-01 · e7ce3806c08b0c93ce74548c1bbba6d3b78f76868b0a70e899ca4d81d33b55bf",
+      "url": ""
+    },
+    {
+      "edition": "PMC7438530 · 2027-01-01 · ae2e2558323dd5463558669bdeccdf9fb951d4deb955f874730dbe53d6002817",
+      "id": "source-932938dc3ba5b2d53d1aaac9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7438530.1/PMC7438530.1.xml",
+      "policy": {
+        "attribution": "Using sediment grain size characteristics to assess effectiveness of mechanical sand barriers in reducing erosion · PMC7438530 · 2027-01-01 · ae2e2558323dd5463558669bdeccdf9fb951d4deb955f874730dbe53d6002817",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Using sediment grain size characteristics to assess effectiveness of mechanical sand barriers in reducing erosion · PMC7438530 · 2027-01-01 · ae2e2558323dd5463558669bdeccdf9fb951d4deb955f874730dbe53d6002817",
+      "url": ""
+    }
+  ],
+  "title": "Érosion éolienne",
+  "type": "Article"
+}

@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En géomorphologie, l’érosion éolienne est le processus par lequel le vent emporte des particules du sol et use les roches en y projetant des grains.",
+  "navigation": {
+    "trails": {
+      "source-bf8d10fde0da9b6413d1fb22": {
+        "via": "europepmc",
+        "passage": "PMC8391434 body 1",
+        "pmc": "PMC8391434",
+        "doi": "10.3390/e23080935",
+        "journal": "Entropy",
+        "year": "2021"
+      },
+      "source-4988e104c16e0f08a43bcb68": {
+        "via": "europepmc",
+        "passage": "PMC9835823 body 2",
+        "pmc": "PMC9835823",
+        "doi": "10.1021/acs.est.2c05396",
+        "journal": "Environmental Science & Technology",
+        "year": "2022"
+      },
+      "source-bdf076cceb4afaab7f82f52d": {
+        "via": "europepmc",
+        "passage": "PMC6546745 body 2",
+        "pmc": "PMC6546745",
+        "doi": "10.1038/s41598-019-44616-2",
+        "journal": "Scientific Reports",
+        "year": "2019"
+      },
+      "source-26053435c358ecfb94f892d8": {
+        "via": "europepmc",
+        "passage": "PMC11573679 abstract 1",
+        "pmc": "PMC11573679",
+        "doi": "10.1073/pnas.2416281121",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2024"
+      },
+      "source-932938dc3ba5b2d53d1aaac9": {
+        "via": "europepmc",
+        "passage": "PMC7438530 abstract 1",
+        "pmc": "PMC7438530",
+        "doi": "10.1038/s41598-020-71053-3",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/sols",
+  "alias": "erosion-eolienne",
+  "filename": "article-32a241bd8534bfee11ae5b68.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "fe39c9e69f5ee7b8934bb11589eb03b9256687d9d04a8fa156c54cc65ba98b86",
+    "layout.json": "9c2f659a64cee8fdbaa3ae43b80b6680a1714e1b9db1ce13a437f8f50a00a29b",
+    "links.json": "4795fe4b1604a246826eeec298be85e353cbd1f89386cf8ddb3e80622170b498",
+    "record.json": "ee6ae7bf59e987860327f3d7177c9e93855bb689c4834d657c1c1485f937ac0e"
+  }
+}
