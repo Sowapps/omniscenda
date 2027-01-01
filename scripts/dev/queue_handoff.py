@@ -74,7 +74,7 @@ def records(previous, following):
         ctx = Context(db, forge.HOME, ACTOR, "service")
         prior = ctx.get(KIND, previous, optional=True)
         next_row = ctx.get(KIND, following, optional=True)
-        if prior and not next_row and prior["status"] == "supplied":
+        if prior and prior["status"] == "supplied":
             prior = dict(prior, admitted=[ctx.get(titles.KIND, key)["title"] for key in prior["ids"]])
         return prior, next_row
 
@@ -140,13 +140,15 @@ def remaining(deadline):
 
 def inspect(previous, spec):
     prior, following = records(previous, spec["name"])
-    if following is not None:
-        if following["spec"] != spec:
-            raise Refused(f"Campaign name {spec['name']} is already used by a different specification.")
-        return {"result": "already-registered", "name": spec["name"], "intake": following["status"]}
+    if following is not None and following["spec"] != spec:
+        raise Refused(f"Campaign name {spec['name']} is already used by a different specification.")
     if prior is None:
         raise Refused(f"Previous campaign {previous} is unknown.")
-    check_deadline(spec)
+    if following is None:
+        check_deadline(spec)
+    elif prior["status"] != "supplied" or following["started"] < max(
+            [prior["started"]] + [batch["at"] for batch in prior["batches"]]):
+        raise Refused("Existing successor lacks a completed earlier intake.")
     status = prior["status"]
     batch_count = len(prior["spec"]["waves"])
     if status == "supplied" and prior["cursor"] == batch_count:
@@ -170,6 +172,9 @@ def inspect(previous, spec):
                 or any(row["reason"] != "Already open" and not titles.published_receipt(row["reason"])
                        for row in skipped)):
             raise Refused("Previous admissions and exclusions need reconciliation.")
+    if following is not None:
+        return {"result": "already-registered", "name": spec["name"], "intake": following["status"],
+                "previous": previous, "admitted": len(prior["ids"]), "excluded": prior["excluded"]}
     return {"result": result, "name": spec["name"], "previous": previous,
             "admitted": len(prior["ids"]), "excluded": prior["excluded"],
             "remainingWaves": batch_count - prior["cursor"], "paused": os.path.lexists(forge.RESTS)}

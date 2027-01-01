@@ -27,7 +27,7 @@ class HandoffTest(unittest.TestCase):
         self.now = 100
         self.spec = dict(name="next", until=180, recover=[], waves=[["Synthetic title"]])
         self.path.write_text(json.dumps(self.spec), encoding="utf-8")
-        self.prior = dict(ids=["first"], admitted=["Prior"], excluded=[], status="supplied", cursor=1, spec=dict(until=170, waves=[["Prior"]]))
+        self.prior = dict(started=60, batches=[{"at":80}], ids=["first"], admitted=["Prior"], excluded=[], status="supplied", cursor=1, spec=dict(until=170, waves=[["Prior"]]))
         self.record_patch = patch.object(handoff, "records", return_value=(self.prior, None))
         self.records = self.record_patch.start()
         patch.object(handoff, "connect", side_effect=AssertionError("Live OS store")).start()
@@ -199,11 +199,25 @@ class HandoffTest(unittest.TestCase):
                 self.popen.reset_mock()
                 self.child.kill.reset_mock()
         self.now = self.spec["until"]
-        self.records.return_value = self.prior, {"spec": self.spec, "status": "expired"}
+        self.records.return_value = self.prior, {"spec": self.spec, "status": "expired", "started": 95}
         self.assertEqual(json.loads(self.cli("--submit")[1]),
-                         {"result": "already-registered", "name": "next", "intake": "expired"})
+                         {"result": "already-registered", "name": "next", "intake": "expired",
+                          "previous": "prior", "admitted": 1, "excluded": []})
         self.records.return_value = self.prior, {"spec": self.spec | {"until": 181}, "status": "active"}
         self.assertIn("different specification", self.cli("--submit")[2])
+        self.popen.assert_not_called()
+
+    def test_matching_successor_needs_reconciled_earlier_intake_even_after_expiry(self):
+        successor = {"spec": self.spec, "status": "supplied", "started": 90}
+        self.now = 200
+        for prior in (None, self.prior | {"status":"active"}, self.prior | {"batches":[{"at":95}]},
+                      self.prior | {"admitted":["Wrong"]}, self.prior | {"cursor":0}):
+            self.records.return_value = prior, successor
+            self.assertEqual(self.cli("--inspect")[0], 1)
+            self.assertEqual(self.cli("--submit")[0], 1)
+        skipped = [{"title":"Prior", "reason":"Already open"}]
+        self.records.return_value = self.prior | dict(ids=[], admitted=[], excluded=skipped), successor
+        self.assertEqual(json.loads(self.cli("--inspect")[1])["excluded"], skipped)
         self.popen.assert_not_called()
 
     def test_os_rejection_and_unusable_receipt_end_without_resending(self):
