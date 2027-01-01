@@ -1,0 +1,138 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f702cf79401c57981ead92c9",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En géométrie euclidienne plane, la symétrie axiale, ou réflexion par rapport à une droite, est une transformation de tout le plan. La droite choisie, appelée axe, reste fixe point par point. Tout point extérieur à l’axe est envoyé de l’autre côté, à la même distance de la droite et sur la même perpendiculaire. Chaque droite définit ainsi une réflexion.",
+  "leadRefs": [
+    "source-cf08a30a9eb436a2bf39486f",
+    "source-1f99a1aac3b046c53c9e7fb7"
+  ],
+  "policy": {
+    "attribution": "Symétrie axiale",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Construction du point image",
+      "refs": [
+        "source-cf08a30a9eb436a2bf39486f",
+        "source-1f99a1aac3b046c53c9e7fb7"
+      ],
+      "text": "Pour construire l’image d’un point hors de l’axe, on trace la perpendiculaire à l’axe qui passe par ce point. À partir de l’intersection, on reporte la distance jusqu’au point de départ, mais dans la direction opposée. L’intersection est donc le milieu du segment qui joint le point à son image. L’axe est la médiatrice de ce segment : il lui est perpendiculaire et passe par son milieu. Si le point est sur l’axe, il est sa propre image et il n’y a pas de segment à construire."
+    },
+    {
+      "heading": "Distances et composition",
+      "refs": [
+        "source-cf08a30a9eb436a2bf39486f",
+        "source-22a20a2493343530a7ceecbf",
+        "source-b8a6e3be7fefb003f39aa4db"
+      ],
+      "text": "La réflexion conserve la distance entre deux points quelconques : c’est une isométrie. Elle inverse toutefois l’orientation. Par exemple, si l’on parcourt les sommets d’un triangle dans le sens des aiguilles d’une montre, leurs images, prises dans le même ordre, se parcourent dans le sens inverse. Appliquer de nouveau la réflexion de même axe ramène chaque point à sa position initiale : on obtient l’identité, la transformation qui ne déplace aucun point. On dit que la réflexion est une involution. Dans le groupe des isométries du plan, où l’on combine les transformations en les appliquant à la suite, une réflexion donnée et l’identité forment donc à elles seules un groupe."
+    },
+    {
+      "heading": "Symétrie d’une figure",
+      "refs": [
+        "source-cf08a30a9eb436a2bf39486f",
+        "source-57dcf09f22bbb49dd932b3cb",
+        "source-22a20a2493343530a7ceecbf"
+      ],
+      "text": "La réflexion est définie même si aucune figure n’est dessinée. En revanche, dire qu’une droite est un axe de symétrie d’une figure signifie que la réflexion par rapport à cette droite redonne la figure entière. Cela ne veut pas dire que tous ses points restent en place : les points hors de l’axe s’échangent par paires. C’est la figure dans son ensemble, et non chacun de ses points, qui est invariante."
+    },
+    {
+      "heading": "Comparaison de formes",
+      "refs": [
+        "source-22a20a2493343530a7ceecbf"
+      ],
+      "text": "La réflexion peut servir à mesurer les écarts à la symétrie d’une structure à organisation bilatérale. Dans leur étude publiée en 2011 dans BMC Evolutionary Biology, Yoland Savriama et Christian Peter Klingenberg décrivent, pour ce cas, une méthode déjà établie. On réfléchit une copie de la configuration des repères anatomiques, puis on fait correspondre les repères d’un côté à ceux de l’autre. On superpose ensuite les configurations originale et réfléchie par un ajustement de Procrustes, qui les aligne à partir des repères correspondants. Après cette superposition, l’analyse distingue la variation de forme entre individus qui respecte la symétrie bilatérale des écarts à cette symétrie. La méthode suppose que les repères latéraux puissent être appariés de part et d’autre et que les éventuels repères médians correspondent à eux-mêmes : elle ne sert pas à découvrir une symétrie dans une forme quelconque."
+    }
+  ],
+  "slug": "article-f702cf79401c57981ead92c9",
+  "sources": [
+    {
+      "edition": "web-80a0e3709e131710 · 2027-01-01 · 64ba2a930fadfa52ebbe0ea261b4865cb3feef1849c9f7951221fd8866e69366",
+      "id": "source-cf08a30a9eb436a2bf39486f",
+      "locator": "https://fr.wikipedia.org/wiki/Sym%C3%A9trie_axiale",
+      "policy": {
+        "attribution": "Symétrie axiale — Wikipédia · web-80a0e3709e131710 · 2027-01-01 · 64ba2a930fadfa52ebbe0ea261b4865cb3feef1849c9f7951221fd8866e69366",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Symétrie axiale — Wikipédia · web-80a0e3709e131710 · 2027-01-01 · 64ba2a930fadfa52ebbe0ea261b4865cb3feef1849c9f7951221fd8866e69366",
+      "url": ""
+    },
+    {
+      "edition": "web-afbe664cb4b8d66d · 2027-01-01 · 67aa1ffd456275b50a02ace38efd7b6117de9d6a305be487e6174bbbf53c6a37",
+      "id": "source-1f99a1aac3b046c53c9e7fb7",
+      "locator": "https://mathworld.wolfram.com/Reflection.html",
+      "policy": {
+        "attribution": "Reflection -- from Wolfram MathWorld · web-afbe664cb4b8d66d · 2027-01-01 · 67aa1ffd456275b50a02ace38efd7b6117de9d6a305be487e6174bbbf53c6a37",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Reflection -- from Wolfram MathWorld · web-afbe664cb4b8d66d · 2027-01-01 · 67aa1ffd456275b50a02ace38efd7b6117de9d6a305be487e6174bbbf53c6a37",
+      "url": ""
+    },
+    {
+      "edition": "PMC3209460 · 2027-01-01 · 1bd1fce8e0d04b791d41008f13c861efcfcb80aedf81215a9fd788daa89f7e7d",
+      "id": "source-22a20a2493343530a7ceecbf",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3209460.1/PMC3209460.1.xml",
+      "policy": {
+        "attribution": "Beyond bilateral symmetry: geometric morphometric methods for any type of symmetry · PMC3209460 · 2027-01-01 · 1bd1fce8e0d04b791d41008f13c861efcfcb80aedf81215a9fd788daa89f7e7d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Beyond bilateral symmetry: geometric morphometric methods for any type of symmetry · PMC3209460 · 2027-01-01 · 1bd1fce8e0d04b791d41008f13c861efcfcb80aedf81215a9fd788daa89f7e7d",
+      "url": ""
+    },
+    {
+      "edition": "PMC11914369 · 2027-01-01 · 240cc9148a618456762e7d7ed85dae106a740917486040ebcbdbb3ef1ea8dbc6",
+      "id": "source-b8a6e3be7fefb003f39aa4db",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11914369.1/PMC11914369.1.xml",
+      "policy": {
+        "attribution": "Rigidity of Symmetric Frameworks on the Cylinder · PMC11914369 · 2027-01-01 · 240cc9148a618456762e7d7ed85dae106a740917486040ebcbdbb3ef1ea8dbc6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rigidity of Symmetric Frameworks on the Cylinder · PMC11914369 · 2027-01-01 · 240cc9148a618456762e7d7ed85dae106a740917486040ebcbdbb3ef1ea8dbc6",
+      "url": ""
+    },
+    {
+      "edition": "PMC10490757 · 2027-01-01 · dc5e8ce602980ab5d022c3412030a95b90314be8d452d3a2967203911f415ccc",
+      "id": "source-57dcf09f22bbb49dd932b3cb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10490757.1/PMC10490757.1.xml",
+      "policy": {
+        "attribution": "Reflection Symmetry Detection in Earth Observation Data · PMC10490757 · 2027-01-01 · dc5e8ce602980ab5d022c3412030a95b90314be8d452d3a2967203911f415ccc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Reflection Symmetry Detection in Earth Observation Data · PMC10490757 · 2027-01-01 · dc5e8ce602980ab5d022c3412030a95b90314be8d452d3a2967203911f415ccc",
+      "url": ""
+    }
+  ],
+  "title": "Symétrie axiale",
+  "type": "Article"
+}

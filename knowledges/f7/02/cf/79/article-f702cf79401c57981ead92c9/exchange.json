@@ -1,0 +1,53 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie plane, la symétrie axiale est une transformation qui fixe les points d’une droite et réfléchit les autres par rapport à cette droite.",
+  "navigation": {
+    "trails": {
+      "source-1f99a1aac3b046c53c9e7fb7": {
+        "passage": "paragraph 1"
+      },
+      "source-22a20a2493343530a7ceecbf": {
+        "via": "europepmc",
+        "passage": "PMC3209460 body 5",
+        "pmc": "PMC3209460",
+        "doi": "10.1186/1471-2148-11-280",
+        "journal": "BMC Evolutionary Biology",
+        "year": "2011"
+      },
+      "source-b8a6e3be7fefb003f39aa4db": {
+        "via": "europepmc",
+        "passage": "PMC11914369 body 5",
+        "pmc": "PMC11914369",
+        "doi": "10.1007/s00454-025-00723-8",
+        "journal": "Discrete & Computational Geometry",
+        "year": "2025"
+      },
+      "source-57dcf09f22bbb49dd932b3cb": {
+        "via": "europepmc",
+        "passage": "PMC10490757 body 3",
+        "pmc": "PMC10490757",
+        "doi": "10.3390/s23177426",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "symetrie-axiale",
+  "filename": "article-f702cf79401c57981ead92c9.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a547d4709db8075eca8fca5ad423e144c530e39bc94f26018f915b94d4a6a3fe",
+    "layout.json": "b82a11acc1f0e0d39ad456f05856d7f0159858ecf7150a01c79e121cb81268fb",
+    "links.json": "4027c54a592709e814b433c1a0eb727f4a222ce184ce1e7bb44bf524a1b0d35f",
+    "record.json": "d7f24519976730cce5976db95c1943f37b1789bb37413f1753189e16af395c2f"
+  }
+}
