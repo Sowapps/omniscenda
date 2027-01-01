@@ -1,11 +1,28 @@
 """Private rolling journal of scheduler observations, without titles or client data."""
 from collections import Counter
+from contextlib import contextmanager
+import fcntl
 import json
 import os
 from pathlib import Path
 
 NAME = "writer-admission.jsonl"
 MAX_BYTES = 4 << 20
+
+
+@contextmanager
+def control(place, *, wait=True):
+    """Serialize FORGE intake and its controller without waiting during shutdown."""
+    path = Path(place) / "service-control.lock"
+    with os.fdopen(os.open(path, os.O_APPEND | os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600), "ab") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+        except BlockingIOError:
+            if wait:
+                raise
+            yield False
+        else:
+            yield True
 
 
 def append(home, record):
