@@ -2,6 +2,10 @@
 
 ## Portable subject addresses
 
+### FORGE monitoring
+
+The [supervisor report](../../../tools/dev/naming/README.md#forge-coverage) freezes a private reference set and reports arrivals and losses separately. The bilingual owner preview distinguishes unchanged slugs, types outside the vocabulary, missing evidence, excess length and unresolved changes. Only stable results with a matching review receipt qualify as verified. The report retains both language diagnostics and tracks lost reviews against an accumulated private set. Stale data is marked explicitly.
+
 ### Type registry and workflow
 
 The [address command](../../../app/manual/reader.md#address-changes) prepares a bilingual inventory using admitted names, publication decisions and retained claims. Existing readers use the legacy allocator until an explicit activation. Active sites can qualify new subjects on first reservation. Titles, subject IDs, exchange payloads, the four-level storage paths and the source of the generated Markdown stay intact. The instance owns the reservations and their reversals.
