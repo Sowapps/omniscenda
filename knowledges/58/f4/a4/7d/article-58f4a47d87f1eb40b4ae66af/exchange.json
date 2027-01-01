@@ -1,0 +1,45 @@
+{
+  "clinical": false,
+  "meaning": "Les transports en commun sont des services de mobilité qui permettent à plusieurs voyageurs de se déplacer ensemble, notamment en bus, en métro ou en train.",
+  "navigation": {
+    "trails": {
+      "source-1df352e7c61fd25e0cf12fef": {
+        "via": "europepmc",
+        "passage": "PMC9657302 abstract 1",
+        "pmc": "PMC9657302",
+        "doi": "10.3390/ijerph192113746",
+        "journal": "International Journal of Environmental Research and Public Health",
+        "year": "2022"
+      },
+      "source-4a2f0f98f69030411557d897": {
+        "via": "europepmc",
+        "passage": "PMC4570422 abstract 1",
+        "pmc": "PMC4570422",
+        "doi": "10.3390/s150820279",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2015"
+      },
+      "source-ac15a05df823f2d30954694d": {
+        "passage": "paragraph 4"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/transports",
+  "alias": "transports-en-commun",
+  "filename": "article-58f4a47d87f1eb40b4ae66af.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "697002fad410b7b829b33330a0b0ce673a62c191dcc4ca6ff7790b0ec5f2164e",
+    "layout.json": "62258d1aad452637ea396c866cb2c8a677b79d2d9251ecd50739eeb48e902baa",
+    "links.json": "667004775d812bf4c7d964d8ce932433c18ce4c272497d1e1d132e58ecc91e68",
+    "record.json": "e94e356bc4b039d2f3cc0b4716628c001bd0aa0a57181fe008891448fecb2d51"
+  }
+}
