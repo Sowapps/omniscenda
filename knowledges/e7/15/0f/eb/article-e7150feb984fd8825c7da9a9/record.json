@@ -1,0 +1,117 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-e7150feb984fd8825c7da9a9",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’aquatinte est un procédé de gravure artistique en creux qui permet d’imprimer des aplats de différentes tonalités. Dans le procédé à la résine, une plaque métallique reçoit un dépôt granuleux avant d’être attaquée par un acide. Cette attaque, appelée morsure, forme les creux qui retiennent l’encre. L’aquatinte permet ainsi de construire une image par plages de ton, plutôt que par les seuls traits.",
+  "leadRefs": [
+    "source-575d271f79ff515a26ac9345",
+    "source-feaba5430b8e022202d115d1"
+  ],
+  "policy": {
+    "attribution": "Aquatinte",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Grainage de la plaque",
+      "refs": [
+        "source-575d271f79ff515a26ac9345",
+        "source-feaba5430b8e022202d115d1"
+      ],
+      "text": "La résine en poudre est répartie sur la plaque, puis chauffée pour que ses grains adhèrent au métal. Le dépôt doit rester discontinu : si la résine fond au point de former une couche continue, elle empêche l’acide d’atteindre la plaque. Le grainage prépare donc la morsure sans encore creuser le métal."
+    },
+    {
+      "heading": "Morsure et impression",
+      "refs": [
+        "source-575d271f79ff515a26ac9345",
+        "source-feaba5430b8e022202d115d1",
+        "source-0743a355f5543a6c39cbddd1"
+      ],
+      "text": "Le graveur recouvre de vernis les parties qu’il veut laisser sans aquatinte. Ailleurs, l’acide creuse le métal entre les grains. En faisant varier la durée de la morsure d’une zone à l’autre, on obtient des tons plus clairs ou plus foncés : une morsure plus longue creuse davantage le métal et donne un ton plus foncé à l’impression. La taille des grains et la densité du dépôt influent aussi sur le rendu. Une fois la résine retirée, la plaque est encrée puis essuyée pour ne laisser de l’encre que dans les creux. La presse reporte cette encre sur le papier. Les fines marques imprimées forment à l’œil une plage de ton ; sur la même estampe, des traits gravés à l’eau-forte peuvent délimiter les formes."
+    },
+    {
+      "heading": "Du lavis à l’estampe en couleurs",
+      "refs": [
+        "source-575d271f79ff515a26ac9345",
+        "source-feaba5430b8e022202d115d1",
+        "source-0743a355f5543a6c39cbddd1",
+        "source-305e339849c4781fadcee1a4"
+      ],
+      "text": "La Tate situe le développement de l’aquatinte en France dans les années 1760. Selon la Tate, le procédé devient populaire en Grande-Bretagne à la fin du XVIIIe siècle et au début du XIXe siècle. Selon Wikipédia en français, le graveur Jean-Baptiste Le Prince perfectionne l’aquatinte avant 1768 et appelle son procédé « gravure en manière de lavis ». Francisco de Goya combine les tons de l’aquatinte et les traits de l’eau-forte dans ses séries d’estampes, tandis que Mary Cassatt emploie plusieurs plaques pour imprimer des aquatintes en couleurs. L’exposition Mary Cassatt at Work, au Philadelphia Museum of Art, a coïncidé avec une étude technique des œuvres de Cassatt conservées par le musée."
+    }
+  ],
+  "slug": "article-e7150feb984fd8825c7da9a9",
+  "sources": [
+    {
+      "edition": "web-4cad6388aa77fc6a · 2027-01-01 · 9e2de245ae1ea3d183e4d695a9f28af0a8fbe1a866ee40475b3a68cec5b9d346",
+      "id": "source-575d271f79ff515a26ac9345",
+      "locator": "https://www.tate.org.uk/art/art-terms/a/aquatint",
+      "policy": {
+        "attribution": "Aquatint | Tate · web-4cad6388aa77fc6a · 2027-01-01 · 9e2de245ae1ea3d183e4d695a9f28af0a8fbe1a866ee40475b3a68cec5b9d346",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aquatint | Tate · web-4cad6388aa77fc6a · 2027-01-01 · 9e2de245ae1ea3d183e4d695a9f28af0a8fbe1a866ee40475b3a68cec5b9d346",
+      "url": ""
+    },
+    {
+      "edition": "web-cfceeba6a78623c3 · 2027-01-01 · 74e3b02f0769098ff76cfb3008b86fb21143b0412204f3f731b80d079d8d890a",
+      "id": "source-feaba5430b8e022202d115d1",
+      "locator": "https://fr.wikipedia.org/wiki/Aquatinte",
+      "policy": {
+        "attribution": "Aquatinte — Wikipédia · web-cfceeba6a78623c3 · 2027-01-01 · 74e3b02f0769098ff76cfb3008b86fb21143b0412204f3f731b80d079d8d890a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aquatinte — Wikipédia · web-cfceeba6a78623c3 · 2027-01-01 · 74e3b02f0769098ff76cfb3008b86fb21143b0412204f3f731b80d079d8d890a",
+      "url": ""
+    },
+    {
+      "edition": "web-a855497772e8c137 · 2027-01-01 · 72e8267979272a0fe16fc7732ccdffb4ba16185ebc1eb89f8165c5917ef49849",
+      "id": "source-0743a355f5543a6c39cbddd1",
+      "locator": "https://en.wikipedia.org/wiki/Aquatint",
+      "policy": {
+        "attribution": "Aquatint - Wikipedia · web-a855497772e8c137 · 2027-01-01 · 72e8267979272a0fe16fc7732ccdffb4ba16185ebc1eb89f8165c5917ef49849",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aquatint - Wikipedia · web-a855497772e8c137 · 2027-01-01 · 72e8267979272a0fe16fc7732ccdffb4ba16185ebc1eb89f8165c5917ef49849",
+      "url": ""
+    },
+    {
+      "edition": "web-026bd85d7c566937 · 2027-01-01 · 8362bb6477befabb7ac8bcedca928c2db7f31ac4ac5bf5896525032fefbbbe55",
+      "id": "source-305e339849c4781fadcee1a4",
+      "locator": "https://www.philamuseum.org/exhibitions/mary-cassatt-at-work",
+      "policy": {
+        "attribution": "Mary Cassatt at Work | Philadelphia Museum of Art · web-026bd85d7c566937 · 2027-01-01 · 8362bb6477befabb7ac8bcedca928c2db7f31ac4ac5bf5896525032fefbbbe55",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mary Cassatt at Work | Philadelphia Museum of Art · web-026bd85d7c566937 · 2027-01-01 · 8362bb6477befabb7ac8bcedca928c2db7f31ac4ac5bf5896525032fefbbbe55",
+      "url": ""
+    }
+  ],
+  "title": "Aquatinte",
+  "type": "Article"
+}

@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "L’aquatinte est un procédé de gravure artistique en creux qui permet d’obtenir des aplats de différentes tonalités par morsure d’une plaque grenée.",
+  "navigation": {
+    "trails": {
+      "source-575d271f79ff515a26ac9345": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "aquatinte",
+  "filename": "article-e7150feb984fd8825c7da9a9.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a03f1a7704bd94b31c7713f832177db0e03694431020ea46ccc2518916fe5809",
+    "layout.json": "2d6edc691ea880bfb52371dc478b403572cc9bdcb48ac9e6201854eaf8f03810",
+    "links.json": "bd363330b5bc4b5984088dd53dcfe7ef9054777a033a49c32b3ab3168be24360",
+    "record.json": "58284cfaf6a063b60e62ee60bea852221358b9bdbd6baace557fed7866f144bd"
+  }
+}
