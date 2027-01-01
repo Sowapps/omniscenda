@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "En architecture, l’arc en plein cintre est un type d’arc dont le bord intérieur dessine un demi-cercle.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/patrimoine",
+  "alias": "arc-en-plein-cintre",
+  "filename": "article-0cd304510e365cc0638c2be6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0624041ddfbf2eddb23a3147cdbe008f3768a74fa3d57ec173d2dcaf07ca73fd",
+    "layout.json": "f5ba76c7115c0df41cb0f71a517f66885e8caa8d146938ee2d52662b2d84b22f",
+    "links.json": "860993336f23ec6fa30477e539853c062f63630d8e896b8407bcee7ed22497e7",
+    "record.json": "116bfcded5abfc8b2e0bc83038c40230d8404b1efd56b1e8f78629dafa404a4f"
+  }
+}
