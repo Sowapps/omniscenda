@@ -38,3 +38,23 @@ Preserve the frozen score. Inspect the cases that fail solely on noun vocabulary
 ## Offline bilingual replay
 
 Run `php tools/dev/naming/portable.php SETS.json fr` and repeat with `en`. Supply a JSON object mapping case names to arrays of projected fixtures with id, title, type and facts. Never include expected slugs as input. With Composer installed, append `--instance` after the language to test the active rule revision in the selected OS_PRIVATE_HOME. Each test still uses an empty namespace. The tool does not write any records. Each case starts without reservations and runs in both arrival orders. Compare the returned offers, reasons, ordered assignments and distinctness. Prior ownership and export agreement are checked at each arrival. Compare expectations separately. A stable fallback is not proof of a correct identification.
+
+## FORGE coverage
+
+Run `python3 -IB tools/dev/naming/observe.py init` once with the approved starting edition.
+The baseline is private and fixed. Run `refresh` after a change. The authenticated
+Share page at `slugs.html` reports both languages. An absent baseline item stays
+in the denominator and later arrivals have their own counts. Stability and
+review are separate. A review receipt is an operator-controlled private map
+of subject ID to the exact observation seal under
+`local/state/slug-coverage/reviewed.json`. Issue it only after independent
+type review and navigation checks. A changed input invalidates its receipt.
+
+For an approved monitoring period use `watch --until UNIX_SECONDS`. One process
+checks the current edition and relevant inputs every 45 seconds. Rebuilds run
+through the shared heavy-work guard. While a rebuild is waiting the page shows
+the previous time and warns when stale. Check the process and observation after
+a host restart. The optional `evidence` command writes bilingual eligible naming
+inputs locally for the supervisor. Keep all JSON outside Share. Never submit a
+title from the observer. Check the renderer with
+`python3 -IB tools/dev/naming/test_coverage.py`.

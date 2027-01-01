@@ -8,6 +8,8 @@ Track original subjects and later arrivals independently. A stable link in both 
 
 OS may reuse a reviewed bilingual classification tied to the exact public subject evidence. Process related terms together, inspect ambiguous meanings independently and re-evaluate rejections. Never promote a broad field or title keyword alone to a specific type. Recheck changes to supporting material and publication rights before relying on an old decision. Handle long names through a supported distinguishing short name and type, without truncating identity or using a local identifier. Test new subjects, conflicting homonyms, alternate ordering, and replay on two installations.
 
+Mark an observation stale after ten minutes. Never expose withdrawn labels through the baseline. Invalidate verification when naming evidence or either slug changes.
+
 Verify every baseline subject in both languages, old links, history, Markdown, exports and search, alongside focused visual checks. Repeat after correction and prove reversibility. Keep unresolved records in the total with a reason and a next step. Close the subject only when coverage and future checks pass together.
 
 ### Maintaining types and slugs
