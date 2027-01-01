@@ -24,11 +24,15 @@ $api = array_replace($row, ['lead'=>'Alpha est un langage de requête pour les i
 slugExpect(PagePaths::portable($api,'fr',$rules) === 'alpha-langage-de-requete', 'A later acronym is not a retraction');
 $list = array_replace($row, ['lead'=>'Alpha est un langage de requête pour les comptes ou les produits.']);
 slugExpect(PagePaths::portable($list,'fr',$rules) === 'alpha-langage-de-requete', 'Enumeration in a qualifier');
+$limit = array_replace($row, ['lead'=>'Alpha est un langage de requête pour les comptes. Les données ne sont pas publiques.']);
+slugExpect(PagePaths::portable($limit,'fr',$rules) === 'alpha-langage-de-requete', 'Separate limitation after the definition');
 foreach (['Alpha est un langage de requête, ou plus exactement un format de données.',
     'Alpha est un lac, ou plutôt une lagune.',
     'Alpha est un langage de requête ; plus exactement un format de données.',
     'Alpha est un langage de requête — plus exactement un format de données.',
     'Alpha est un langage de requête pour la version 2.0, ou plutôt un format de données.',
+    'Alpha est un langage de requête pour la version 2.0. Ou un format de données.',
+    'Alpha est un langage de requête pour des tests… ou un format de données.',
     'Alpha est un langage de requête pour les comptes etc., mais cette définition est erronée.',
     'Alpha est un langage de requête pour le test, ou plutôt un format de données.',
     'Alpha est un langage de requête, mais cette définition est erronée.', 'Beta est un langage de requête pour Alpha.', 'Alpha ressemble à un langage de requête pour un système.',

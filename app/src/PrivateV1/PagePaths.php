@@ -355,8 +355,11 @@ final class PagePaths
         if (str_starts_with($remainder, ' ')) {
             $remainder = preg_replace('~, ou \p{Lu}{2,12}(?=,|$)~u', '', $remainder);
         }
-        return preg_match('~(?:[,;:–—] *ou|\b(?:mais|plutôt|voire|en fait|plus (?:exactement|précisément)|non|pas|en réalité|à tort))\b~iu',
-            $remainder) === 1;
+        // A separate sentence can describe a limitation without denying the type.
+        $clause = preg_split('~[.!?] +(?=\p{Lu})~u', $remainder, 2)[0];
+        return preg_match('~\b(?:pas|non)\b~iu', $clause) === 1
+            || preg_match('~(?:\p{P} *(?:ou|non|pas)|\b(?:mais|plutôt|voire|en fait|plus (?:exactement|précisément)|et non|en réalité|à tort))\b~iu',
+                $remainder) === 1;
     }
 
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
