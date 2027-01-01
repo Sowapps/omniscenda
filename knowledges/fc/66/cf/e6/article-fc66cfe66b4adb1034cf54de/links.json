@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "86474489c46eb8889403a38da4c0a75559a1dc1d1aaaf7fa649dd703dfbd9899": [
+      [
+        25,
+        36,
+        "article-ec61a0d3c203721d1ac0fb0a"
+      ]
+    ]
+  },
   "names": {
     "title": "Océan Atlantique",
     "proper": true,
