@@ -1,0 +1,39 @@
+{
+  "clinical": false,
+  "meaning": "Le hautbois est un instrument de musique à vent de la famille des bois, muni d’une anche double.",
+  "navigation": {
+    "trails": {
+      "source-a13eecedcf85840eb2a7e2cd": {
+        "via": "europepmc",
+        "passage": "PMC11449301 abstract 1",
+        "pmc": "PMC11449301",
+        "doi": "10.1371/journal.pone.0306974",
+        "journal": "PLOS ONE",
+        "year": "2024"
+      },
+      "source-cae0beb1ee6bbaa18522ef9d": {
+        "passage": "paragraph 3"
+      },
+      "source-bcb277f6daec0e1d487fdacd": {
+        "passage": "paragraph 6"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "hautbois",
+  "filename": "article-737854579568eb445599d6d0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "65881bd9996b887deeb6f8ad756e4ed09de4d7bb3c823f097ce2b88299751344",
+    "layout.json": "ebf071337c4a16d31f4acb04700d239988b40318de84aa8b10fdd46337132017",
+    "record.json": "05e737117c40a0e1e827dc7653c51d7a0fabf172bf433b0df040a4d9a89eb451"
+  }
+}

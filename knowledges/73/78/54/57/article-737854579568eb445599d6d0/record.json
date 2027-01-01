@@ -1,0 +1,116 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-737854579568eb445599d6d0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le hautbois est un instrument à vent de la famille des bois. Le souffle fait vibrer les deux lamelles de son anche double, ce qui entretient la vibration de l’air dans l’instrument. Dans l’orchestre, le nom désigne habituellement le hautbois soprano, long d’environ 65 cm. Il est en ut : la note écrite et la note entendue ont la même hauteur.",
+  "leadRefs": [
+    "source-a13eecedcf85840eb2a7e2cd",
+    "source-cae0beb1ee6bbaa18522ef9d",
+    "source-b9b4ea5e4d911cb9b3b7c8a1"
+  ],
+  "policy": {
+    "attribution": "Hautbois",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l’anche à la note",
+      "refs": [
+        "source-cae0beb1ee6bbaa18522ef9d",
+        "source-b9b4ea5e4d911cb9b3b7c8a1",
+        "source-a13eecedcf85840eb2a7e2cd"
+      ],
+      "text": "Le hautboïste prend l’anche elle-même entre les lèvres. C’est ce qui distingue son mode de jeu de celui de la clarinette, dont l’anche simple est fixée sur un bec. L’ouverture étroite de l’anche limite le débit d’air. La perce, c’est-à-dire le conduit intérieur, est conique : elle s’élargit vers le pavillon, à l’extrémité inférieure de l’instrument. Le corps porte des clés métalliques ; le musicien change de doigté pour passer d’une note à l’autre et ajuste la position des lèvres et de la mâchoire en jouant."
+    },
+    {
+      "heading": "De la chalemie au clétage moderne",
+      "refs": [
+        "source-bcb277f6daec0e1d487fdacd",
+        "source-b9b4ea5e4d911cb9b3b7c8a1"
+      ],
+      "text": "Le guide du facteur Yamaha situe l’apparition du hautbois vers le milieu du XVIIe siècle en France, dans la continuité d’instruments à anche double comme la chalemie. Le hautbois se distingue notamment de celle-ci par son corps en plusieurs pièces et par l’abandon de la pirouette, un appui en bois placé sous l’anche. Les premiers hautbois n’avaient que deux ou trois clés. À partir de la fin du XVIIIe siècle, l’ajout de clés facilite le jeu des demi-tons. À la fin du XIXe siècle apparaît en France le système dit « conservatoire », devenu le plus répandu selon Yamaha. Il coexiste avec d’autres modèles, dont le hautbois viennois, utilisé notamment par l’Orchestre philharmonique de Vienne."
+    },
+    {
+      "heading": "Timbre et usages musicaux",
+      "refs": [
+        "source-b9b4ea5e4d911cb9b3b7c8a1",
+        "source-a13eecedcf85840eb2a7e2cd"
+      ],
+      "text": "Le hautbois se joue en solo, en musique de chambre, dans les orchestres d’harmonie et dans les orchestres symphoniques. Dans l’orchestre, le premier hautbois donne traditionnellement le la de référence pour l’accord des musiciens. Si son timbre est parfois décrit comme pénétrant, sa couleur varie d’une note à l’autre. Dans une étude publiée en 2024 dans PLOS ONE, certains hautboïstes expérimentés ont dit s’appuyer sur ces différences de timbre pour reconnaître les notes ou situer leur registre, du grave à l’aigu. Dans la même famille instrumentale, le hautbois d’amour et le cor anglais sont des instruments distincts du hautbois soprano."
+    }
+  ],
+  "slug": "article-737854579568eb445599d6d0",
+  "sources": [
+    {
+      "edition": "PMC11449301 · 2027-01-01 · 3d73c4731d619b51f641979f6c594ed10796a3a4487fb8ddd11de184d18945e8",
+      "id": "source-a13eecedcf85840eb2a7e2cd",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11449301.1/PMC11449301.1.xml",
+      "policy": {
+        "attribution": "Timbral cues underlie instrument-specific absolute pitch in expert oboists · PMC11449301 · 2027-01-01 · 3d73c4731d619b51f641979f6c594ed10796a3a4487fb8ddd11de184d18945e8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Timbral cues underlie instrument-specific absolute pitch in expert oboists · PMC11449301 · 2027-01-01 · 3d73c4731d619b51f641979f6c594ed10796a3a4487fb8ddd11de184d18945e8",
+      "url": ""
+    },
+    {
+      "edition": "web-be1eef5cd258f158 · 2027-01-01 · 6316bf87c017f091a2bf78dd26be91c2a83e26652c8bf4450fcb360c2f2f1876",
+      "id": "source-cae0beb1ee6bbaa18522ef9d",
+      "locator": "https://www.yamaha.com/en/musical_instrument_guide/oboe/mechanism/",
+      "policy": {
+        "attribution": "The Structure of the Oboe：What kind of instrument is the oboe? - Musical Instrument Guide - Yamaha Corporation · web-be1eef5cd258f158 · 2027-01-01 · 6316bf87c017f091a2bf78dd26be91c2a83e26652c8bf4450fcb360c2f2f1876",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Structure of the Oboe：What kind of instrument is the oboe? - Musical Instrument Guide - Yamaha Corporation · web-be1eef5cd258f158 · 2027-01-01 · 6316bf87c017f091a2bf78dd26be91c2a83e26652c8bf4450fcb360c2f2f1876",
+      "url": ""
+    },
+    {
+      "edition": "web-dbbb368c451a3604 · 2027-01-01 · da5eb9e9d21fd353f52dd413dc39424efc5d14af098af705d50471c6268b331b",
+      "id": "source-b9b4ea5e4d911cb9b3b7c8a1",
+      "locator": "https://en.wikipedia.org/wiki/Oboe",
+      "policy": {
+        "attribution": "Oboe - Wikipedia · web-dbbb368c451a3604 · 2027-01-01 · da5eb9e9d21fd353f52dd413dc39424efc5d14af098af705d50471c6268b331b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Oboe - Wikipedia · web-dbbb368c451a3604 · 2027-01-01 · da5eb9e9d21fd353f52dd413dc39424efc5d14af098af705d50471c6268b331b",
+      "url": ""
+    },
+    {
+      "edition": "web-d5fa24ce9a286a88 · 2027-01-01 · c67d33581e283b8ca1c43d5a1dcbedf76b385520f7a515c552f6d740232e2741",
+      "id": "source-bcb277f6daec0e1d487fdacd",
+      "locator": "https://www.yamaha.com/en/musical_instrument_guide/oboe/structure/",
+      "policy": {
+        "attribution": "The Origins of the Oboe：The Story of the Birth of the Oboe - Musical Instrument Guide - Yamaha Corporation · web-d5fa24ce9a286a88 · 2027-01-01 · c67d33581e283b8ca1c43d5a1dcbedf76b385520f7a515c552f6d740232e2741",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Origins of the Oboe：The Story of the Birth of the Oboe - Musical Instrument Guide - Yamaha Corporation · web-d5fa24ce9a286a88 · 2027-01-01 · c67d33581e283b8ca1c43d5a1dcbedf76b385520f7a515c552f6d740232e2741",
+      "url": ""
+    }
+  ],
+  "title": "Hautbois",
+  "type": "Article"
+}
