@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En mathématiques, une échelle logarithmique est une graduation où des distances égales correspondent à des rapports égaux entre les valeurs.",
+  "navigation": {
+    "trails": {
+      "source-0d92e9972e9a1a74c8cdbacd": {
+        "via": "europepmc",
+        "passage": "PMC9977824 abstract 1",
+        "pmc": "PMC9977824",
+        "doi": "10.3389/fpsyg.2023.1125810",
+        "journal": "Frontiers in Psychology",
+        "year": "2023"
+      },
+      "source-b72d2aab28acf232e969d1f7": {
+        "via": "europepmc",
+        "passage": "PMC12426318 abstract 1",
+        "pmc": "PMC12426318",
+        "doi": "10.1177/07487304251336624",
+        "journal": "Journal of Biological Rhythms",
+        "year": "2025"
+      },
+      "source-1c8a83a702eaa579f754203c": {
+        "via": "europepmc",
+        "passage": "PMC7461444 abstract 1",
+        "pmc": "PMC7461444",
+        "doi": "10.1002/hec.4143",
+        "journal": "Health Economics",
+        "year": "2020"
+      },
+      "source-332d1dfe9629594ca9cf581a": {
+        "via": "europepmc",
+        "passage": "PMC10894952 body 4",
+        "pmc": "PMC10894952",
+        "doi": "10.3389/fchem.2024.1057928",
+        "journal": "Frontiers in Chemistry",
+        "year": "2024"
+      },
+      "source-3c84d0010dee6e95a22f24ea": {
+        "passage": "PMC3906378 body 6",
+        "pmc": "PMC3906378",
+        "doi": "10.1371/journal.pone.0085777",
+        "journal": "PLoS ONE",
+        "year": "2014"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/analyse",
+  "alias": "echelle-logarithmique",
+  "filename": "article-dca2815fa328eaf0f80fd9b5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "02651beb81e41d20ffcf19daa2c6adbfc027e4994bd6efa76e6587759ab67b0e",
+    "layout.json": "26f160231c2ae693653dc98784c75524100e94a407a001df7f85ca4fb36c1d0f",
+    "links.json": "78b626f45f35851a5cf2ab22650879b07219a6b9ddcdd6facc7f0630294cfa86",
+    "record.json": "ac8d7f5b048cff1614faf919f5f951c4b35ca9de1c584d328efff28a1c41af7e"
+  }
+}
