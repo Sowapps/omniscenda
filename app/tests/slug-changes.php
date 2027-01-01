@@ -52,6 +52,21 @@ slugExpect($state['slugRevision'] === 1 && $state['portableVersion'] === 1, 'Act
 $base = ['id'=>'one','lang'=>'fr','reason'=>'Documented exception'];
 $correct = ['action'=>'correct'] + $base;
 $alias = ['action'=>'alias','slug'=>'athena-deesse'] + $base;
+$pinned = $state;
+installEdit($pinned, $correct + ['slug'=>$auto]);
+$pinned['catalog']['one']['facts'][0]['value'] = 'Changed';
+installEdit($pinned);
+slugExpect($pinned['pageRegistry']['fr']['byId']['one'] === $auto && count($pinned['slugLog']) === 3
+    && $pinned['pageRegistry']['en']['byId']['one'] === 'athena-changed-deity',
+    'Confirming the live name records and protects it');
+installEdit($pinned, null, true); // English changed automatically.
+installEdit($pinned, null, true);
+slugExpect(!$pinned['slugExceptions'], 'Undo a policy-only change');
+$restricted = $state;
+$restricted['catalog']['one']['sources'][1]['policy']['export'] = false;
+installEdit($restricted, array_replace($alias, ['slug'=>'athena']));
+slugExpect($restricted['pageRegistry']['fr']['aliases']['athena'] === 'one', 'Public title alias independent of restricted fact');
+refuseEdit($restricted, array_replace($alias, ['slug'=>'athena-hellas']));
 installEdit($state, $alias);
 installEdit($state, $alias);
 slugExpect(count($state['slugLog']) === 2, 'Alias replay is a no-op');

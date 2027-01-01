@@ -70,10 +70,11 @@ final class AddressChange
                 $reason = match (true) {
                     $reverse && !PagePaths::retainsMove($old, $subject, $saved['to']) => 'changed',
                     !$reverse && !$manual && $pinned => 'exception',
-                    !$reverse && !isset($afterRights[$language][$id]) => 'projection',
+                    !$reverse && !isset($afterRights[$language][$id])
+                        && !(isset($command['slug']) && ($from === $target || PagePaths::publicLabel($subject, $language, $target))) => 'projection',
                     $target === null => 'insufficient',
                     $manual && !PagePaths::editable($from, true) => 'reserved',
-                    $from === $target && (($action === 'release' && $pinned)
+                    $from === $target && (($action === 'correct' && !$pinned) || ($action === 'release' && $pinned)
                         || ($reverse && $pinned !== ($saved['pinned'] ?? false))) => 'policy',
                     $from === $target || ($alias && isset($paths['aliases'][$target]) && !$conflict) => 'unchanged',
                     $conflict => 'conflict',
@@ -85,7 +86,7 @@ final class AddressChange
                     throw new RuntimeException("Cannot change this slug ($reason).");
                 }
                 $entry = compact('id', 'from', 'target', 'reason');
-                if ($reason === 'insufficient' || (!$reverse && $rules && $reason !== 'projection')) {
+                if ($reason === 'insufficient' || (!$reverse && $rules && !$manual && $reason !== 'projection')) {
                     PagePaths::portable($subject, $language, $rules, $detail);
                     if ($detail !== 'matched') {
                         $entry['detail'] = $detail;

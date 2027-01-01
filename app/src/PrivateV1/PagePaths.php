@@ -298,10 +298,7 @@ final class PagePaths
         if ($candidate === null) {
             return null;
         }
-        // Fold Latin diacritics only. Other scripts retain their spelling.
-        $candidate = strtr($candidate, ['œ'=>'oe','æ'=>'ae','ß'=>'ss']);
-        $candidate = Normalizer::normalize(preg_replace('/(\p{Latin})\p{M}+/u', '$1',
-            Normalizer::normalize($candidate, Normalizer::FORM_D)));
+        $candidate = self::fold($candidate);
         if ($lang === 'fr' && mb_strlen($candidate) > 64) {
             $candidate = preg_replace('/(?<=-)(?:de|des|du|un|une|le|la|les|d|l|dans)-/', '', $candidate);
         }
@@ -314,6 +311,14 @@ final class PagePaths
             $diagnosis = 'matched';
         }
         return $candidate;
+    }
+
+    /** Fold Latin diacritics only. Other scripts retain their spelling. */
+    private static function fold(string $candidate): string
+    {
+        $candidate = strtr($candidate, ['œ'=>'oe','æ'=>'ae','ß'=>'ss']);
+        return Normalizer::normalize(preg_replace('/(\p{Latin})\p{M}+/u', '$1',
+            Normalizer::normalize($candidate, Normalizer::FORM_D)));
     }
 
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
@@ -615,6 +620,15 @@ final class PagePaths
         $slug = trim(preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $text), '-');
 
         return $slug === '' ? null : $slug;
+    }
+
+    /** A literal public title, optionally qualified by its public type, uses no restricted facts. */
+    public static function publicLabel(array $subject, string $language, string $slug): bool
+    {
+        $base = self::slug($subject['title']);
+        $label = ['title'=>$subject['title'], 'type'=>$subject['type'], 'facts'=>[]];
+        return ($base !== null && ($base === $slug || self::fold($base) === $slug))
+            || self::portable($label, $language) === $slug;
     }
 
     public static function editable(string $slug, bool $existing = false): bool

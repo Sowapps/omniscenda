@@ -24,7 +24,7 @@ Run `php bin/page-addresses.php plan < change.json`. Check the intent and the ch
 
 Use `log` to see receipts, reasons, changes and the reversible operation numbers. Each `reverse` and `rollback RECEIPT` pair undoes one operation, latest first. Every former primary stays attached as a direct alias. Adding a permanent alias does not add a reversal step. A second preview after an uncertain write shows what is left. A stale receipt cannot reapply a change. Keep proposals and logs private.
 
-Run `preview` again after correcting a fact. Resolve missing or contradictory facts through editorial review. A registered rule that lacks required evidence supplies no replacement. An unregistered label uses the generic rule and is flagged for review. A projection mismatch keeps the established link. Use a shorter documented type or a reviewed exception when the candidate exceeds the length limit.
+Run `preview` again after correcting a fact. Resolve missing or contradictory facts through editorial review. A registered rule that lacks required evidence supplies no replacement. An unregistered label uses the generic rule and is flagged for review. Confirming the live primary with `correct` also creates an exception. When a calculation disagrees across projections, only the current primary or a literal slug derived from the public title and optional public type can be selected manually. Use a shorter documented type or a reviewed exception when the candidate exceeds the length limit.
 
 ### Practice without a running instance
 
