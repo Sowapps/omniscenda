@@ -478,6 +478,10 @@ final class PagePaths
         if ($lang === 'fr' && preg_match('/^type-(?:de|d)-(.+)$/', $kind, $part)) {
             $labels[0] = $part[1];
         }
+        $short = ReviewedNames::compact($article, $type, $lang);
+        if ($short !== null) {
+            $base = self::slug(strtr($short, ['+'=>' plus ', '#'=>' sharp '])) ?? $base;
+        }
         $base = self::withQualifier($base, $labels[$lang === 'fr' ? 0 : 1], [$kind, ...$labels]);
         $year = self::year($article, true);
         if ($year !== null) {

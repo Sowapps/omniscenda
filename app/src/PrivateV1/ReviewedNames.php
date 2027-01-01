@@ -99,7 +99,42 @@ final class ReviewedNames
         return self::data()['types'][mb_strtolower($type)] ?? null;
     }
 
-    /** Preserve only public, same-name official identifiers through the lightweight preparation pass. */
+    /** Return a complete short name only when documented for the same subject and type. */
+    public static function compact(array $row, string $type, string $lang): ?string
+    {
+        $title = $row['title'] ?? '';
+        if (!is_string($title)) {
+            return null;
+        }
+        $pair = self::pair($type, $lang);
+        $long = mb_strlen($title) + mb_strlen($pair[$lang === 'fr' ? 0 : 1] ?? $type) >= 64;
+        $names = [];
+        foreach ($long ? ($row['facts'] ?? []) : [] as $fact) {
+            if (($fact['id'] ?? '') !== 'identity.short-name') {
+                continue;
+            }
+            if (array_key_exists('target', $fact) || ($fact['status'] ?? '') !== 'documented'
+                || !is_array($fact['refs'] ?? null) || !$fact['refs'] || !is_string($fact['value'] ?? null)
+                || !preg_match('/\A[\p{L}\p{N}][\p{M}\p{L}\p{N} +#\x27’-]{0,62}\z/u', $fact['value'])) {
+                return null;
+            }
+            $names[$fact['value']] = true;
+        }
+        $type = mb_strtolower($type);
+        if (in_array($type, ['norme internet', 'spécification internet', 'internet standard', 'internet specification'], true)
+            && preg_match('/\ARFC ([1-9][0-9]{0,7}) (?!et |à |ou |and |or |— [0-9])[\p{L}—]/ui', $title, $number)
+            && substr_count(strtoupper($title), 'RFC ') === 1) {
+            return 'RFC '.$number[1];
+        }
+        if ($names) {
+            return count($names) === 1 ? (string)array_key_first($names) : null;
+        }
+        static $reviewed;
+        $reviewed ??= json_decode(file_get_contents(__DIR__.'/reviewed-short.json'), true, 6, JSON_THROW_ON_ERROR);
+        $item = $reviewed[$title] ?? null;
+        return $item && $item[0] === $type ? $item[$lang === 'fr' ? 1 : 2] : null;
+    }
+
     public static function municipalities(array $row): array
     {
         $codes = [];

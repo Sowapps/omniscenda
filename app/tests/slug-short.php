@@ -1,0 +1,38 @@
+<?php
+declare(strict_types=1);
+
+use App\PrivateV1\PagePaths;
+
+require __DIR__.'/slug-fixture.php';
+$reviewed = json_decode(file_get_contents(dirname(__DIR__).'/src/PrivateV1/reviewed-short.json'), true, 6, JSON_THROW_ON_ERROR);
+foreach (['fr','en'] as $lang) {
+    $owners = [];
+    foreach ($reviewed as $title=>[$type,$fr,$en]) {
+        $path = PagePaths::portable(compact('title','type'), $lang);
+        slugExpect($path && mb_strlen($path) <= 64 && !isset($owners[$path]), "Distinct compact title for $title in $lang");
+        $owners[$path] = true;
+    }
+    $rfc = ['type'=>'Spécification Internet', 'title'=>'RFC 99999 — '.str_repeat('texte ',14)];
+    slugExpect(str_starts_with(PagePaths::portable($rfc,$lang), 'rfc-99999-'), 'Whole standard number');
+    $rfc['title'] = 'RFC 99999 et RFC 99998 — '.str_repeat('texte ',14);
+    slugExpect(PagePaths::portable($rfc,$lang) === null, 'No arbitrary choice between standards');
+    $subject = ['id'=>'one','title'=>str_repeat('variation ',9).'de cadence','type'=>'Grandeur mécanique'];
+    $short = ['id'=>'identity.short-name','value'=>'Cadence à froid','status'=>'documented','refs'=>['public']];
+    $row = $subject + ['facts'=>[$short]];
+    slugExpect(str_starts_with(PagePaths::portable($row,$lang), 'cadence-a-froid-'), 'Cited compact name');
+    slugExpect(!PagePaths::agrees($row, $subject, $lang), 'A withheld name cannot decide a slug');
+    $row['facts'][] = array_replace($short,['value'=>'Autre nom']);
+    slugExpect(PagePaths::portable($row,$lang) === null, 'Disagreement stays pending');
+    $row['facts'] = [array_replace($short,['refs'=>[]])];
+    slugExpect(PagePaths::portable($row,$lang) === null, 'No unreferenced shortcut');
+    $row['facts'] = [$short,array_replace($short,['id'=>'identity.reference','value'=>'DOC A12'])];
+    slugExpect(str_ends_with(PagePaths::portable($row,$lang), '-doc-a12'), 'Preserve the documented qualifier');
+    $other = array_replace($row,['id'=>'two']);
+    $other['facts'][1]['value'] = 'DOC B27';
+    $set = ['one'=>$row,'two'=>$other];
+    $forward = PagePaths::build($set,$lang,[],array_keys($set), eligible: $set);
+    $reverse = PagePaths::build(array_reverse($set,true),$lang,[],array_reverse(array_keys($set)), eligible: $set);
+    slugExpect($forward['byId'] == $reverse['byId'] && $forward['byId']['one'] !== $forward['byId']['two'], 'Stable homonyms');
+    slugExpect(max(array_map('mb_strlen', $forward['byId'])) <= 64, 'Bounded chooser and members');
+}
+echo "Verified full short names, official numbers, both languages, ambiguity and rights.\n";
