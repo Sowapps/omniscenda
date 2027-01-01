@@ -1,9 +1,33 @@
 {
-  "texts": {},
+  "texts": {
+    "d2050eeff478f2b842b211f4217318c71c89e4db368a601756b88ba6fe1c64ea": [
+      [
+        107,
+        112,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "2266d78837c0bff574f5bf4224e728824194af61403f364456f43f57d2fd5ecd": [
+      [
+        140,
+        146,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "4d97cbe76cd25b59eebb602a3efb4f53755ce6d87f2a057f904b003fe2c86cba": [
+      [
+        528,
+        536,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Imagerie satellitaire",
+    "proper": false,
     "forms": [
+      "Imagerie satellitaire",
       "imagerie par satellite"
     ]
   }
