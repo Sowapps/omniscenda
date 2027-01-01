@@ -1,10 +1,21 @@
 {
-  "texts": {},
+  "texts": {
+    "c9adb3054a92f2d0c865cd8f641cd23f517eb66554eb315505b7833e00fa3c82": [
+      [
+        336,
+        343,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Barrage voûte",
+    "proper": false,
     "forms": [
+      "Barrage voûte",
       "barrage-voûte",
+      "barrages-voûtes",
       "barrage à voûte"
     ]
   }
