@@ -61,6 +61,15 @@ foreach (['fr','en'] as $lang) {
         $slug = PagePaths::portable($fit, $lang);
         slugExpect($slug && str_ends_with($slug, '-version-'.strtolower($value)), 'Both parts of a cited reference survive');
     }
+    $town = ['title'=>str_repeat('Belrive-', 6).'Nord','type'=>'Commune française',
+        'facts'=>[['id'=>'geography.insee','value'=>'01001','status'=>'documented','refs'=>['public']]]];
+    $longTown = $town;
+    $town['facts'][] = array_replace($boundary['facts'][1], ['value'=>'Belrive Nord']);
+    slugExpect(PagePaths::portable($longTown, $lang) === null && !PagePaths::agrees($town, $longTown, $lang)
+        && PagePaths::portable($town, $lang) === 'belrive-nord-'.($lang === 'fr' ? 'commune-francaise' : 'french-commune').'-01001',
+        'Oversized commune keeps its verified code and needs a public compact name');
+    $town['facts'][] = array_replace($town['facts'][0], ['value'=>'01002']);
+    slugExpect(PagePaths::portable($town, $lang) === null, 'A short name cannot settle conflicting codes');
     $subject = ['id'=>'one','title'=>str_repeat('variation ',9).'de cadence','type'=>'Grandeur mécanique'];
     $short = ['id'=>'identity.short-name','value'=>'Cadence à froid','status'=>'documented','refs'=>['public']];
     $row = $subject + ['facts'=>[$short]];

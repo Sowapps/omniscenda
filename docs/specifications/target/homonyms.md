@@ -12,7 +12,7 @@ Match a municipal code to the same commune in an available official citation. Ex
 
 Mark an observation stale after ten minutes. Never expose withdrawn labels through the baseline. Keep both language alerts filterable and flag loss of a review even after the initial observation. Invalidate verification when naming evidence or either slug changes.
 
-When an identifying year or reference makes the complete slug exceed the limit, try a cited shorter name while preserving all identifying qualifiers. A configured rule keeps its own pattern and mandatory facts on this retry. A word within a reference, even a French linking word, remains significant. Retain the prior route when a supported result is unavailable.
+When an identifying year or reference makes the complete slug exceed the limit, try a cited shorter name while preserving all identifying qualifiers. A configured rule keeps its own pattern and mandatory facts on this retry. A word within a reference, even a French linking word, remains significant. A shortened commune name still requires its checked INSEE code. Retain the prior route when a supported result is unavailable.
 
 A successful navigation check requires the same complete set of subjects in both languages and no pending cause. Compare old primary links and historical aliases by owner, including a provisional arrival since the last recorded change.
 

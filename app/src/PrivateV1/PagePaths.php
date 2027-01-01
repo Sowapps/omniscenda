@@ -452,6 +452,16 @@ final class PagePaths
             return null;
         }
 
+        // Keep the original article for evidence and official code checks.
+        // On retry only the rendered title changes, before any type branch.
+        $short = null;
+        if ($oversized) {
+            $short = ReviewedNames::compact($article, $type, $lang, true);
+            if ($short === null || ($replacement = self::slug(strtr($short, ['+'=>' plus ', '#'=>' sharp ']))) === null) {
+                return null;
+            }
+            $base = $replacement;
+        }
         $frenchType = in_array($kind, self::FRENCH_COMMUNE, true);
         if ($frenchType || in_array($kind, ['commune', 'municipality'], true)) {
             $code = self::communeCode($article['facts'] ?? [], $frenchType, $article['_municipalities'] ?? ReviewedNames::municipalities($article));
@@ -467,7 +477,6 @@ final class PagePaths
             return self::withQualifier($base, $code);
         }
 
-        $short = $oversized ? ReviewedNames::compact($article, $type, $lang, true) : null;
         $configured = $rules ? SlugRules::resolve($rules,
             array_replace($article, ['type'=>$type, 'title'=>$short ?? $article['title']]), $lang) : null;
         if ($configured !== null) {
@@ -495,10 +504,7 @@ final class PagePaths
         if ($lang === 'fr' && preg_match('/^type-(?:de|d)-(.+)$/', $kind, $part)) {
             $labels[0] = $part[1];
         }
-        if (!$oversized) {
-            $short = ReviewedNames::compact($article, $type, $lang);
-        }
-        if ($short !== null) {
+        if (!$oversized && ($short = ReviewedNames::compact($article, $type, $lang)) !== null) {
             $base = self::slug(strtr($short, ['+'=>' plus ', '#'=>' sharp '])) ?? $base;
         }
         $base = self::withQualifier($base, $labels[$lang === 'fr' ? 0 : 1], [$kind, ...$labels]);
