@@ -15,6 +15,15 @@ function check(bool $ok, string $test): void
 
 $home = '/first';
 $draft = json_decode(file_get_contents(dirname(__DIR__) . '/manual/slug-types.json'), true, 32, JSON_THROW_ON_ERROR);
+foreach (['{"types":[],"types":[]}', '{"x":[{"fr":1,"\u0066r":2}]}', '{"types":{}}'] as $bad) {
+    try {
+        SlugCatalog::decode($bad);
+        throw new LogicException('Ambiguous JSON structure');
+    } catch (InvalidArgumentException) {
+    }
+}
+$escaped = ['example'=>['quoted'=>'A: "B:C" \\']];
+check(SlugCatalog::decode(json_encode($escaped)) === $escaped, 'Escaped text is not a key');
 $state = ['catalog'=>['source']];
 $review = SlugCatalog::handle($state, $home, 'check', $draft, null);
 check(!isset($state['slugRules']) && $review['added'] === ['deity'], 'Review must not mutate the registry');

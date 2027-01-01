@@ -102,13 +102,46 @@ final class SlugCatalog
     public static function input(): array
     {
         $json = stream_get_contents(STDIN, 1048577);
-        if ($json === false || strlen($json) > 1048576 || !str_starts_with(ltrim($json), '{')) {
+        return self::decode($json === false ? '' : $json);
+    }
+
+    /** The native decoder keeps only the last value of a repeated key. */
+    public static function decode(string $json): array
+    {
+        if (strlen($json) > 1048576 || !str_starts_with(ltrim($json), '{')) {
             throw new InvalidArgumentException('Provide a JSON object up to 1 MiB on standard input.');
         }
         $object = json_decode($json, false, 32, JSON_THROW_ON_ERROR);
-        if (property_exists($object, 'types') && !is_array($object->types)) {
-            throw new InvalidArgumentException('Use an array for types.');
+        // In valid JSON each colon outside a string introduces exactly one object member.
+        $members = 0;
+        $quoted = false;
+        for ($i = 0, $n = strlen($json); $i < $n; ++$i) {
+            if ($quoted && $json[$i] === '\\') {
+                ++$i;
+            } elseif ($json[$i] === '"') {
+                $quoted = !$quoted;
+            } elseif (!$quoted && $json[$i] === ':') {
+                ++$members;
+            }
+        }
+        if ($members !== self::members($object)) {
+            throw new InvalidArgumentException('Duplicate JSON key.');
+        }
+        if (property_exists($object, 'types')) {
+            SlugRules::compile(is_array($object->types) ? $object->types
+                : throw new InvalidArgumentException('Use an array for types.'));
         }
         return json_decode($json, true, 32, JSON_THROW_ON_ERROR);
+    }
+    private static function members(mixed $value): int
+    {
+        if (!is_object($value) && !is_array($value)) {
+            return 0;
+        }
+        $count = is_object($value) ? count((array)$value) : 0;
+        foreach ($value as $item) {
+            $count += self::members($item);
+        }
+        return $count;
     }
 }

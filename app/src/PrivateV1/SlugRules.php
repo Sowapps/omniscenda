@@ -267,7 +267,7 @@ final class SlugRules
     private static function isText(mixed $value): bool
     {
         return is_string($value) && preg_match('/[^\p{Z}\p{Cf}]/u', $value) === 1
-            && preg_match('/[<>\p{Cc}\p{Zl}\p{Zp}\x{061C}\x{200E}\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}\x{FEFF}]/u', $value) === 0;
+            && preg_match('/[<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u', $value) === 0;
     }
 
     private static function valueText(mixed $value): ?string

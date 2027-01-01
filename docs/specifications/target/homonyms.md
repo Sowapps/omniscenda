@@ -4,6 +4,8 @@
 
 ### Maintaining types and slugs
 
+Keep [input validation](../current/wiki.md#portable-subject-addresses) identical for transfer, local save and future administration clients.
+
 [Type proposals](../current/wiki.md#portable-subject-addresses) provide the version history. Qualify activation, changes to existing slugs and operation by a second administrator separately.
 
 The instance administrator can add, test, list and revise types, subtypes, synonyms, French and English slug patterns and required facts without editing code. Use a single versioned definition with examples and reject conflicting names, cycles and invalid rules before activation. A separate operator must be able to repeat the procedure from the manual alone. See the [naming decision](../../decisions/README.md#campaign-continuity-and-portable-addresses).
