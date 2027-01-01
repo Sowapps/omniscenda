@@ -21,6 +21,10 @@ final class PagePaths
         'mixage-de-l-album' => ['mixage-album', 'album-mix'],
         'album-mix' => ['mixage-album', 'album-mix'],
     ];
+    private const FRENCH_COMMUNE = [
+        'commune-française', 'commune-francaise', 'commune-de-france',
+        'municipalité-française', 'french-commune', 'french-municipality',
+    ];
 
     public static function withLanguage(string $path, string $language, array $query = []): string
     {
@@ -30,15 +34,40 @@ final class PagePaths
         return $query ? $path . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986) : $path;
     }
 
+    /** A reader-only page can expose its own label but never an extra identifying fact. */
+    public static function agrees(array $read, ?array $export, string $lang): bool
+    {
+        return self::portable($read, $lang) === self::portable(
+            $export ?? array_replace($read, ['facts'=>[], '_leadRefs'=>[]]), $lang);
+    }
+
+    /** Only new unreserved subjects are eligible without a migration preview. */
+    public static function arrivals(array $state, string $lang, array $read, array $export, array $prior): array
+    {
+        if (($state['portableVersion'] ?? null) !== 1) {
+            return [];
+        }
+        $ids = [];
+        foreach (array_diff_key($read, $prior['byId'] ?? []) as $id=>$row) {
+            if (self::agrees($row, $export[$id] ?? null, $lang)) {
+                $ids[] = $id;
+            }
+        }
+        return $ids;
+    }
+
     /**
      * Build one locale's public lookup tables from the rights-filtered visitor articles.
      * Pass the prior registry for the same locale. The persistence layer retains
      * historical claims privately across withdrawals and supplies approved renames
      * by moving the canonical claim and adding the former path to aliases.
+     * To preview a portable-v1 move, pass the explicitly selected subject IDs.
+     * The returned registry includes former routes; this method writes nothing.
      *
+     * @param list<string> $portableIds
      * @return array{byId: array, bySlug: array, aliases: array, groups: array}
      */
-    public static function build(array $articles, string $lang, array $prior = []): array
+    public static function build(array $articles, string $lang, array $prior = [], array $portableIds = []): array
     {
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new InvalidArgumentException('Unsupported page-path locale.');
@@ -114,7 +143,9 @@ final class PagePaths
             $bare[$base][] = $title;
         }
 
-        // Grant unambiguous bare paths before generating qualified addresses.
+        // A newly arrived commune with missing evidence keeps a provisional typed
+        // path. Never let this provisional claim monopolize an unqualified name.
+        $selected = array_fill_keys($portableIds, true);
         foreach ($bare as $base => $keys) {
             $base = (string) $base;
             if (count($keys) !== 1 || self::reserved($base)) {
@@ -122,6 +153,11 @@ final class PagePaths
             }
             $members = $titles[$keys[0]];
             if (count($members) === 1) {
+                if (isset($selected[$members[0]])
+                    && in_array($subjects[$members[0]]['kind'], self::FRENCH_COMMUNE, true)
+                    && self::portable($articles[$members[0]], $lang) === null) {
+                    continue;
+                }
                 $owner = 'article:' . $members[0];
                 if (!isset($paths[$owner]) && self::available($claims, $base, $owner)) {
                     $paths[$owner] = $base;
@@ -167,6 +203,9 @@ final class PagePaths
         }
 
         self::qualify($articles, $subjects, $lang, $paths, $claims);
+        if ($portableIds !== []) {
+            self::placePortable($articles, $lang, $portableIds, $paths, $claims);
+        }
 
         $byId = $bySlug = $aliases = [];
         foreach ($paths as $owner => $path) {
@@ -185,6 +224,194 @@ final class PagePaths
         ksort($groups, SORT_STRING);
 
         return ['byId' => $byId, 'bySlug' => $bySlug, 'aliases' => $aliases, 'groups' => $groups];
+    }
+
+    /**
+     * The portable-v1 candidate for one localized, rights-filtered visitor article.
+     * A null result keeps the existing route. Availability is decided by build().
+     */
+    public static function portable(array $article, string $lang): ?string
+    {
+        $candidate = self::candidate($article, $lang);
+        if ($candidate === null) {
+            return null;
+        }
+        // Fold Latin diacritics only. Other scripts retain their spelling.
+        $candidate = strtr($candidate, ['œ'=>'oe','æ'=>'ae','ß'=>'ss']);
+        $candidate = Normalizer::normalize(preg_replace('/(\p{Latin})\p{M}+/u', '$1',
+            Normalizer::normalize($candidate, Normalizer::FORM_D)));
+        if ($lang === 'fr' && mb_strlen($candidate) > 64) {
+            $candidate = preg_replace('/(?<=-)(?:de|des|du|un|une|le|la|les|d|l|dans)-/', '', $candidate);
+        }
+        return mb_strlen($candidate) <= 64 && !self::reserved($candidate) ? $candidate : null;
+    }
+
+    /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
+    public static function namingType(array $article): ?string
+    {
+        $type = $article['type'] ?? null;
+        if ($type !== 'Article' || empty($article['_leadRefs']) || !is_array($article['_leadRefs'])) {
+            return $type;
+        }
+        $name = self::normalizedText($article['title'] ?? null);
+        $lead = self::normalizedText($article['lead'] ?? null);
+        if (!$name || !$lead || !preg_match('/\A[\p{L}\p{M}][\p{L}\p{M}\p{N} ’\x27-]*\z/u', $name)) {
+            return $type;
+        }
+        $pattern = '~\A(?:(?:un|une|les|le|la) |l[’\x27])?(?:\*\*)?' . preg_quote($name, '~')
+            . '(?:\*\*)? (?:est|sont) (?:un|une|des) ([\p{L}-]+(?: [\p{L}-]+)?)(?=[.,;:]| (?:qui|dont|où) )~u';
+        if (!preg_match($pattern, $lead, $match) || mb_strlen($match[1]) > 40
+            || preg_match('/(?:^| )(?:et|ou|sans|pas|de|du|des|qui|dont|où|que|par|en|sur|à|pour|ne|non)(?: |$)/u', $match[1])) {
+            return $type;
+        }
+        return in_array($match[1], ['ensemble','techniques','système mondial','dispositif','transformation profonde',
+            'élément','type','forme','donnée','tableau','partie','phénomène','objet'], true) ? $type : $match[1];
+    }
+
+    private static function candidate(array $article, string $lang): ?string
+    {
+        if (!in_array($lang, ['fr', 'en'], true)) {
+            throw new InvalidArgumentException('Unsupported page-path locale.');
+        }
+        $title = self::normalizedText($article['title'] ?? null);
+        $base = self::slug(strtr($title ?? '', ['+'=>' plus ', '#'=>' sharp ']));
+        $kind = self::slug(self::namingType($article));
+        if ($base === null || $kind === null || preg_match('/\p{L}/u', $kind) !== 1
+            || in_array($kind, ['article', 'subject', 'sujet', 'unknown', 'inconnu', 'unclassified', 'non-classé',
+                'mathématiques', 'mathematics', 'culture-et-arts', 'culture-and-arts', 'optique', 'optics'], true)
+            || self::calendarPath((string) ($article['id'] ?? ''), $title, $kind) !== null) {
+            return null;
+        }
+
+        $frenchType = in_array($kind, self::FRENCH_COMMUNE, true);
+        if ($frenchType || in_array($kind, ['commune', 'municipality'], true)) {
+            $code = self::communeCode($article['facts'] ?? [], $frenchType);
+            if ($code === null) {
+                return null;
+            }
+            $label = $lang === 'fr' ? 'commune-francaise' : 'french-commune';
+            if (preg_match('/(?:^|-)(?:commune|municipalité|municipality)(?:-|$)/', $base) === 1) {
+                $base = self::withQualifier($base, $lang === 'fr' ? 'francaise' : 'french', ['française', 'francaise', 'french', 'france']);
+            } else {
+                $base = "$base-$label";
+            }
+            return self::withQualifier($base, $code);
+        }
+
+        $labels = in_array($kind, ['film-documentaire', 'documentary-film'], true)
+            ? ['film-documentaire', 'documentary-film'] : (self::KIND_LABELS[$kind] ?? [$kind, $kind]);
+        $labels = match ($kind) {
+            'film-de-cinéma'=>['film','film'],
+            'discipline-scientifique'=>['discipline','discipline'],
+            default=>$labels,
+        };
+        if ($lang === 'fr' && preg_match('/^type-(?:de|d)-(.+)$/', $kind, $part)) {
+            $labels[0] = $part[1];
+        }
+        $base = self::withQualifier($base, $labels[$lang === 'fr' ? 0 : 1], [$kind, ...$labels]);
+        $year = self::year($article, true);
+        if ($year !== null) {
+            $base = self::withQualifier($base, $year);
+        }
+        $references = [];
+        foreach ($article['facts'] ?? [] as $fact) {
+            if (($fact['id'] ?? '') !== 'identity.reference' || array_key_exists('target', $fact)) {
+                continue;
+            }
+            if (($fact['status'] ?? '') !== 'documented' || !is_array($fact['refs'] ?? null)
+                || !$fact['refs'] || !is_string($fact['value'] ?? null)
+                || !preg_match('/\A[a-z][a-z0-9]{0,15} [a-z0-9-]{1,24}\z/i', $fact['value'])) {
+                return null;
+            }
+            $references[self::slug($fact['value'])] = true;
+        }
+        if (count($references) > 1) {
+            return null;
+        }
+        return $references ? self::withQualifier($base, array_key_first($references)) : $base;
+    }
+
+    private static function withQualifier(string $base, string $qualifier, array $equivalents = []): string
+    {
+        foreach ([$qualifier, ...$equivalents] as $words) {
+            if (str_contains("-$base-", "-$words-")) {
+                return $base;
+            }
+        }
+        // A repeated head noun only needs its qualifier.
+        if (str_contains($qualifier, '-') && str_starts_with($base, explode('-', $qualifier, 2)[0] . '-')) {
+            $tail = explode('-', $qualifier, 2)[1];
+            if (!preg_match('/^(?:de|d|du|des)-/', $tail)) {
+                return "$base-$tail";
+            }
+        }
+        // A title ending in the first part of the qualifier only needs the rest.
+        $words = explode('-', $qualifier);
+        for ($count = count($words) - 1; $count > 0; --$count) {
+            if (str_ends_with("-$base", '-' . implode('-', array_slice($words, 0, $count)))) {
+                return $base . '-' . implode('-', array_slice($words, $count));
+            }
+        }
+        return "$base-$qualifier";
+    }
+
+    private static function communeCode(array $facts, bool $frenchType): ?string
+    {
+        $codes = [];
+        $french = $frenchType;
+        foreach ($facts as $fact) {
+            if (!is_array($fact) || array_key_exists('target', $fact)) {
+                continue;
+            }
+            $id = $fact['id'] ?? null;
+            $label = self::slug($fact['label'] ?? null);
+            $code = in_array($id, ['geography.insee', 'insee'], true)
+                || in_array($label, ['code-insee', 'insee-code'], true);
+            $country = in_array($id, ['geography.country', 'country'], true)
+                || in_array($label, ['pays', 'country'], true);
+            if (!$code && !$country) {
+                continue;
+            }
+            if (($code && $country) || ($fact['status'] ?? null) !== 'documented'
+                || !is_array($fact['refs'] ?? null) || $fact['refs'] === []) {
+                return null;
+            }
+            $value = $fact['value'] ?? null;
+            if ($country) {
+                if (!in_array(self::normalizedText($value), ['fr', 'fra', 'france'], true)) {
+                    return null;
+                }
+                $french = true;
+                continue;
+            }
+            if ((!is_string($value) && !is_int($value))
+                || preg_match('/\A(?:[0-9]{5}|2[AB][0-9]{3})\z/i', (string) $value) !== 1 || $value === '00000') {
+                return null;
+            }
+            $codes[strtolower((string) $value)] = true;
+        }
+        return $french && count($codes) === 1 ? (string) array_key_first($codes) : null;
+    }
+
+    private static function placePortable(array $articles, string $lang, array $ids, array &$paths, array &$claims): void
+    {
+        $selected = array_fill_keys($ids, true);
+        $offers = [];
+        foreach ($articles as $id => $article) {
+            $candidate = self::portable($article, $lang);
+            if ($candidate !== null) {
+                $offers[$candidate][] = $id;
+            }
+        }
+        foreach ($offers as $candidate => $owners) {
+            $id = $owners[0];
+            $owner = 'article:' . $id;
+            if (count($owners) === 1 && isset($selected[$id], $paths[$owner])
+                && !self::reserved((string) $candidate) && self::available($claims, (string) $candidate, $owner)) {
+                $paths[$owner] = (string) $candidate;
+                $claims[$candidate] = $owner;
+            }
+        }
     }
 
     /**
@@ -482,12 +709,19 @@ final class PagePaths
         return count($targets) === 1 ? reset($targets) : null;
     }
 
-    private static function year(array $article): ?string
+    private static function year(array $article, bool $portable = false): ?string
     {
         $years = [];
         foreach ($article['facts'] ?? [] as $fact) {
+            if (!is_array($fact) || !in_array($fact['presentation'] ?? null, ['year', 'release'], true)
+                || ($portable && array_key_exists('target', $fact))) {
+                continue;
+            }
             if (($fact['status'] ?? null) !== 'documented'
-                || !in_array($fact['presentation'] ?? null, ['year', 'release'], true)) {
+                || ($portable && (!is_array($fact['refs'] ?? null) || $fact['refs'] === []))) {
+                if ($portable) {
+                    return null;
+                }
                 continue;
             }
             $value = $fact['value'] ?? null;

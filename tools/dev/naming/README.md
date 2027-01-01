@@ -1,5 +1,9 @@
 # Comparing subject naming rules
 
+## Replaying a naming fixture
+
+Use `php tools/dev/naming/portable.php FILE.json` from the repository root. Supply a JSON object keyed by case. Each value is a short list of projected subjects with unique IDs, titles, types and optional public facts. The command reports candidates, incremental forward and reverse registries by ID, stability and distinctness. It checks existing links at each arrival. Run alternate names of one subject as separate inputs. Keep expected spellings outside this input. Compare a missing candidate separately from an unequal address. An order-independent fallback does not prove that the correct subject type is available. The [instance command](../../../app/manual/reader.md#address-changes) checks the real rights projections.
+
 This is an isolated study of [cross-instance naming](../../../docs/specifications/target/homonyms.md#independent-naming-across-instances). It never writes to the OS catalogue or changes live routes. Run from the repository root on the FORGE. Offline checks use `python3 -IB tools/dev/tests/naming.py`. With a private study directory already present, `python3 -IB tools/dev/naming/study.py local/state/EXPERIMENT` prints a JSON report. No model is used in either command.
 
 ## Design

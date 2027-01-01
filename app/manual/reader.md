@@ -1,5 +1,17 @@
 # V1 reader and reuse
 
+## Address changes
+
+Use the application directory, the intended instance's absolute `OS_PRIVATE_HOME`, and its `OS_KNOWLEDGE_HOME`. Run as the local instance owner. The command does not log in to a remote site or touch Git.
+
+1. Run `php bin/page-addresses.php preview`. Review the JSON summary and the old and proposed destinations per language. Only rows marked `move` are eligible. Resolve missing evidence through the normal editorial workflow.
+2. With authority to change this instance, run `php bin/page-addresses.php apply RECEIPT` using the preview digest. The command recomputes the proposal. A change to the edition, private state, installation or decisions invalidates the digest. A busy exchange defers the change. Inspect a fresh preview after any uncertain result.
+3. Use `php bin/page-addresses.php reverse` to preview a reversal and `php bin/page-addresses.php rollback RECEIPT` with that digest to restore the previous canonical links. The promoted links remain aliases. An absent or changed owner requires reconciliation before reversal. A reversal does not revert editorial revisions or erase new arrivals.
+
+Check the former address, its target, search, Markdown and history on the reader. A clean replay has no outstanding moves. Keep the report private.
+
+## Reader commands
+
 From the application directory, call `php bin/console COMMAND --input request.json`. The table gives one example JSON request per command. Use IDs and revision values returned by the reader. GET routes receive the same fields as query strings, apart from the fields bound in the route itself. POST routes receive a JSON object.
 
 | Command | Example request |

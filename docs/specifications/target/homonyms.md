@@ -2,6 +2,12 @@
 
 ## Independent naming across instances
 
+When an older record has only a generic type, a literal class in a direct, cited opening definition may supply the type. The title must identify the grammatical subject. Do not infer identity from placement, an unreviewed suggestion, a passing mention or an unsupported description. The same derivation must work on an installed copy without private acquisition files.
+
+The public title and type can name a reader-only page. Never add a fact to an address from a non-exportable projection. A full export, where one exists, must identify the same address. Keep the canonical links of excluded pages and report them separately. Use at most 64 characters, folding Latin accents without dropping other scripts. Do not truncate a distinguishing fact.
+
+Qualify the first portable rule on both reader and export projections. A French commune needs the country and its cited official municipal code, including leading zeroes or the Corsican prefix. Preserve the old address on insufficient evidence, reservation conflicts or disagreement between reader and export. Rehearse a reversal before activation. Bind the preview to the installation and edition and reject stale moves. Keep both addresses after reversal.
+
 The same subject in the same language should obtain the same canonical public address on independently populated instances, including an empty one. Keep subject identity separate from classification, placement, title and address. The existing qualification on a previously claimed name is a baseline to compare. It cannot alone meet this outcome.
 
 An unseen type or an unresolved address must not stop acquisition or silently merge two subjects. Preserve uncertainty and keep the work available for classification. Support an open type vocabulary, versioned naming rules, impact preview, repeatable changes and preserved former links without silently reassigning them. A classification must distinguish subtype, component, property and phenomenon. See [address decisions](reader.md#address-decisions).
