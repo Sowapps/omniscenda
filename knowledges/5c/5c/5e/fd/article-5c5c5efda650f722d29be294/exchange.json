@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "En aéronautique, la montgolfière est un aérostat dont la portance est obtenue en chauffant l’air contenu dans son enveloppe.",
+  "navigation": {
+    "trails": {
+      "source-ada0722255041577e1dba949": {
+        "passage": "paragraph 3"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/transports",
+  "alias": "montgolfiere",
+  "filename": "article-5c5c5efda650f722d29be294.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5acac926a4e40f08da68299f9be834ace08dcaaf49f566594ecf6c9fdde32f25",
+    "layout.json": "4f7e54c985635e99e472a4a94bdb3260a5e024fdc31fd1dece22aac72a49c2a0",
+    "links.json": "648c99017c569ef65749b11b8f369943e8dc47d5c2c8e11d027487b8faebecc2",
+    "record.json": "93def86066fb70f3ba5d6beafa9e921447dfdaf0a49b2b0f6747b668d3cfb317"
+  }
+}

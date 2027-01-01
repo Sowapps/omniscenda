@@ -1,0 +1,104 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-5c5c5efda650f722d29be294",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La montgolfière est un aérostat dont la portance est obtenue en chauffant l’air contenu dans une enveloppe. Elle appartient aux aéronefs dits plus légers que l’air : elle se soulève par la poussée de l’air ambiant, sans avoir à avancer pour se maintenir en vol. En vol libre, elle se déplace au gré du vent.",
+  "leadRefs": [
+    "source-59d846efe5a476d890694a25"
+  ],
+  "policy": {
+    "attribution": "Montgolfière",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l’air chaud à la portance",
+      "refs": [
+        "source-59d846efe5a476d890694a25"
+      ],
+      "text": "À l’intérieur de l’enveloppe, la pression est voisine de celle de l’air extérieur. Lorsqu’on le chauffe, l’air devient moins dense : à volume égal, il pèse moins que l’air ambiant. La poussée d’Archimède, dirigée vers le haut, correspond au poids de l’air extérieur déplacé. Pour que le ballon monte, cette poussée doit dépasser le poids total de l’air chaud, de l’appareil et de ce qu’il emporte. À volume donné, l’écart de température entre l’intérieur et l’extérieur joue donc un rôle déterminant."
+    },
+    {
+      "heading": "Enveloppe, brûleur et nacelle",
+      "refs": [
+        "source-59d846efe5a476d890694a25"
+      ],
+      "text": "L’enveloppe des montgolfières de sport est généralement en tissu de nylon. Comme la pression de l’air à l’intérieur est voisine de la pression extérieure, il n’est pas nécessaire de fermer la base de l’enveloppe. Le tissu qui borde l’entrée d’air, près de la flamme du brûleur, résiste au feu. Le brûleur fonctionne le plus souvent au propane. Sous l’enveloppe, la nacelle accueille les occupants. Un panneau de tissu mobile placé au sommet peut servir de soupape : quand il s’ouvre, il laisse s’échapper de l’air chaud."
+    },
+    {
+      "heading": "Pilotage et usages",
+      "refs": [
+        "source-59d846efe5a476d890694a25",
+        "source-592f5f425128bf3338db2d66"
+      ],
+      "text": "Le pilote chauffe l’air pour accroître la portance. Pour descendre, il peut laisser l’air se refroidir ou, si l’enveloppe est équipée d’une soupape adaptée, évacuer plus vite une partie de l’air chaud. La maîtrise de l’altitude ne donne toutefois pas une maîtrise directe de la trajectoire : en montant ou en descendant, le pilote peut chercher un courant d’air de direction différente, sans pouvoir choisir un cap avec précision. La montgolfière sert notamment aux vols de loisir et à la compétition. Il existe des enveloppes conçues pour la compétition, dont certaines visent à réduire la résistance de l’air lors des déplacements verticaux."
+    },
+    {
+      "heading": "Des démonstrations aux vols habités",
+      "refs": [
+        "source-ada0722255041577e1dba949",
+        "source-59d846efe5a476d890694a25"
+      ],
+      "text": "Joseph et Étienne Montgolfier commencent leurs expériences en 1782. Le 19 septembre 1783, lors d’une démonstration devant Louis XVI à Versailles, le ballon emporte un mouton, un canard et un coq, qui reviennent vivants. Selon le château de Versailles, le ballon, en toile de coton recouverte de papier sur ses deux faces, mesure 18,47 m de haut sur 13,28 m de large. Ce vol avec des animaux précède le premier vol libre habité en montgolfière : le 21 novembre 1783, Jean-François Pilâtre de Rozier et François Laurent d’Arlandes s’envolent de La Muette, à Paris, dans un ballon des frères Montgolfier."
+    }
+  ],
+  "slug": "article-5c5c5efda650f722d29be294",
+  "sources": [
+    {
+      "edition": "web-6231746d58f82225 · 2027-01-01 · 1224144a747200e9f5a8ada965453b2a3fcc6d8c547698564162e1c6fb1e3d17",
+      "id": "source-59d846efe5a476d890694a25",
+      "locator": "https://en.wikipedia.org/wiki/Hot_air_balloon",
+      "policy": {
+        "attribution": "Hot air balloon - Wikipedia · web-6231746d58f82225 · 2027-01-01 · 1224144a747200e9f5a8ada965453b2a3fcc6d8c547698564162e1c6fb1e3d17",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hot air balloon - Wikipedia · web-6231746d58f82225 · 2027-01-01 · 1224144a747200e9f5a8ada965453b2a3fcc6d8c547698564162e1c6fb1e3d17",
+      "url": ""
+    },
+    {
+      "edition": "web-c6ad9ed377d27a05 · 2027-01-01 · 185b06e73fb80b8cf5ae88c6eb6472b177140bb37ec86b3bd880575ef3bd65e3",
+      "id": "source-592f5f425128bf3338db2d66",
+      "locator": "https://www.cameronballoons.co.uk/competition-balloons",
+      "policy": {
+        "attribution": "Competition Balloons | Cameron Balloons · web-c6ad9ed377d27a05 · 2027-01-01 · 185b06e73fb80b8cf5ae88c6eb6472b177140bb37ec86b3bd880575ef3bd65e3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Competition Balloons | Cameron Balloons · web-c6ad9ed377d27a05 · 2027-01-01 · 185b06e73fb80b8cf5ae88c6eb6472b177140bb37ec86b3bd880575ef3bd65e3",
+      "url": ""
+    },
+    {
+      "edition": "web-4666fe33b974573b · 2027-01-01 · 193e08496b76c8a97b9b42dbfd59cec45ee52f1c365501de3bb437ae111b57ed",
+      "id": "source-ada0722255041577e1dba949",
+      "locator": "https://www.chateauversailles.fr/decouvrir/histoire/grandes-dates/premier-vol-montgolfiere",
+      "policy": {
+        "attribution": "Le premier vol en montgolfière | Château de Versailles · web-4666fe33b974573b · 2027-01-01 · 193e08496b76c8a97b9b42dbfd59cec45ee52f1c365501de3bb437ae111b57ed",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le premier vol en montgolfière | Château de Versailles · web-4666fe33b974573b · 2027-01-01 · 193e08496b76c8a97b9b42dbfd59cec45ee52f1c365501de3bb437ae111b57ed",
+      "url": ""
+    }
+  ],
+  "title": "Montgolfière",
+  "type": "Article"
+}
