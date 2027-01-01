@@ -1,11 +1,29 @@
 {
-  "texts": {},
+  "texts": {
+    "48906be92ab7e7476d44cc49337347bfdf18d994d8160d19d79aa00902eb7a5a": [
+      [
+        3,
+        26,
+        "article-e8c1bf1b56bb66669f175035"
+      ]
+    ],
+    "e5a1da67af3ce17a832c8222f9978d295b78f580c59b611568f597f95f67aa12": [
+      [
+        182,
+        190,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Symétrie axiale",
+    "proper": false,
     "forms": [
-      "symétrie orthogonale par rapport à une droite",
-      "réflexion par rapport à une droite"
+      "Symétrie axiale",
+      "symétries axiales",
+      "réflexion par rapport à une droite",
+      "symétrie orthogonale par rapport à une droite"
     ]
   }
 }
