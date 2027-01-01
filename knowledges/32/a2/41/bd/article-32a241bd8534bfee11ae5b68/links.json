@@ -1,9 +1,51 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e318fb460a31f4d98d76aeb2f96b2124e6ba540e0751d637ee46536a393815c2": [
+      [
+        473,
+        479,
+        "article-f3898148f6ad193d945361c8"
+      ],
+      [
+        487,
+        493,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ],
+      [
+        567,
+        573,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "441ffdefa6e9319b50a6bd771dbce6d673c0220dbaa9496d00bab7a2454ffe3c": [
+      [
+        640,
+        645,
+        "article-7b0c5950e1a6ae6d2e9e3de2"
+      ]
+    ],
+    "58365d320bd09bae68423b61ff29e68449b541cd412479129959c576f57da02c": [
+      [
+        253,
+        260,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "e318fb460a31f4d98d76aeb2f96b2124e6ba540e0751d637ee46536a393815c2": [
+      [
+        452,
+        461,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
   "names": {
     "title": "Érosion éolienne",
+    "proper": false,
     "forms": [
+      "Érosion éolienne",
       "érosion par le vent"
     ]
   }
