@@ -1,9 +1,19 @@
 {
-  "texts": {},
+  "texts": {
+    "665b97e2f8d58b07c29181eca402ce35e6f285f2a1e0f401633b79de2bfbc7e6": [
+      [
+        225,
+        234,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Aquatinte",
+    "proper": false,
     "forms": [
+      "Aquatinte",
       "aquateinte"
     ]
   }
