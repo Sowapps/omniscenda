@@ -38,12 +38,28 @@ class Stats(unittest.TestCase):
             stats.admissions.append(Path(directory), dict(at=BASE, service="one", positions={"q":1},
                                     slots=["disk", "working", "disk"]))
             live = row("q", -10, 0, status="running", holder="one")
-            observed = dict(active=1, writer=True)
+            observed = dict(active=1, writer=True, service="one")
             with patch.object(stats, "observation", return_value={"attempts":[{"stage":"review"}]}):
                 result = stats.slot_report([live], observed, BASE+5, 1)
             self.assertEqual(result["slots"][1]["stage"], "review")
             self.assertEqual(result["slots"][1]["seconds"], 15)
             self.assertEqual(stats.slot_report([], observed, BASE+5, 1)["slots"][1]["state"], "unknown")
+            stats.admissions.append(Path(directory), dict(at=BASE+5, service="one", positions={},
+                                    slots=["empty"] * 3, primary="empty"))
+            restarted = dict(active=0, writer=True, service="two")
+            self.assertIsNone(stats.slot_report([], restarted, BASE+6, 1)["last"])
+            queued = dict(id="x", at=BASE+5, status="queued")
+            self.assertIsNone(stats.slot_report([queued], dict(restarted,service="one"), BASE+6, 1)["last"])
+
+    def test_expired_quota_is_replaced_before_admission(self):
+        with tempfile.TemporaryDirectory() as d:
+            probe = Mock(return_value=dict(available=True, windows={"300":dict(used=3, renews=600)}))
+            service = stats.Service(Path(d), probe=probe, exchange=Mock())
+            service.model = dict(available=True, windows={"300":dict(used=99, renews=10)})
+            service.refresh_model(10)
+            self.assertEqual(service.model["windows"]["300"]["used"], 3)
+            service.refresh_model(11)
+            probe.assert_called_once()
 
     def test_peak_spans_clock_hours_and_excludes_left_boundary(self):
         data = analyze(row("one", 0, 100), row("two", 200, 3580), row("three", 300, 3700))

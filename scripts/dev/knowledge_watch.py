@@ -45,7 +45,8 @@ def observe(now):
     locked = forge.runs()
     fresh = (locked and not sign.get("stopped") and 0 <= now - sign.get("seen", 0) < titles.SILENT
              and type(sign.get("pid")) is int and forge.holds_roles(sign["pid"]))
-    return dict(at=now, disk=host_room.waiting(), load=round(os.getloadavg()[0], 2),
+    return dict(at=now, service=sign.get("service") if fresh else None,
+                disk=host_room.waiting(), load=round(os.getloadavg()[0], 2),
                 writer=locked, active=sign.get("writing") if fresh else None,
                 seen=sign.get("seen"))
 

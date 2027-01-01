@@ -44,6 +44,8 @@ For interrupted manual resumes, retain the two regression cases for a missing co
 
 ### Explain and sustain an authorized campaign
 
+Exercise the [observed service identity and quota refresh](../current/acquisition.md#forge-acquisition-statistics-and-continuity) over a complete replenishment cycle, including renewal during a refusal.
+
 Build on the [observed scheduler decisions](../current/acquisition.md#forge-acquisition-statistics-and-continuity). Verify campaign supply, capacity changes and interrupted work through comparable live deliveries. Distinguish the time a worker actually exits from the next scheduler observation.
 
 Under the [continuity decision](../../decisions/README.md#campaign-continuity-and-portable-addresses), one read-only report must explain every slot over a selected interval. Record each admission decision at its source, its effective settings, eligible backlog, observed inputs, decisive reason and simultaneous constraints. Bound the evidence retained. Attribute elapsed time once per slot, separate shared elapsed time and expose observation gaps. Samples alone cannot prove why a start was deferred.

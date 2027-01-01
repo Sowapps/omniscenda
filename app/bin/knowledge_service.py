@@ -154,7 +154,7 @@ class Service:
             shown["problem"] = state["sendProblem"]
         if publication:
             shown["publication"] = publication
-        row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), model=self.model["available"],
+        row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), service=self.holder, model=self.model["available"],
                    blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown,
                    windows=self.model.get("windows"), measured=int(self.probed) or None)
         if exchange_control.configured(self.home):
@@ -546,6 +546,7 @@ class Service:
 
     def admit(self, now, event):
         count = len(self.working)
+        self.refresh_model(now)
         windows = self.model.get("windows")
         reasons = event["constraints"]
         if self.writer_limit and count >= self.writer_limit:
@@ -622,6 +623,11 @@ class Service:
             if role == "both":
                 self.sign(publication=result)
 
+    def refresh_model(self, now):
+        windows = self.model.get("windows") or {}
+        if now - self.probed >= PROBE or any(w.get("renews", float("inf")) <= now for w in windows.values()):
+            self.model, self.probed = self.probe(), now
+
     def take(self, *, selected=None):
         """The next title, marked as taken here. True asks for another look, False for a rest. A cut one comes first, because its text is already paid."""
         if self.edition_held():
@@ -629,8 +635,7 @@ class Service:
         now = self.clock()
         successful = False
         try:
-            if now - self.probed >= PROBE:
-                self.model, self.probed = self.probe(), now
+            self.refresh_model(now)
             self.pulse()
             row = self.next() if selected is None else selected[0]
             successful = True

@@ -41,7 +41,8 @@ def verify(folder, issue, head, fingerprint):
         require(receipt and receipt["client_state"] == "exited" and receipt["report"]["sha256"] == digest,
                 "Missing verified final review for this interrupted coordinator")
     else:
-        require(state["state"] == "exited" and state["exit_code"] == 0 and state["report_bytes"] == len(report),
+        require(state["state"] == "exited" and state["exit_code"] == 0 and state["report_bytes"] == len(report)
+                and state.get("report_sha256") == digest,
                 "Reviewer did not finish successfully")
     require(report.decode().strip().splitlines()[-1:] == ["ACCEPT"], "Reviewer did not accept the candidate")
     return digest
