@@ -29,6 +29,7 @@ from study_run import DEFAULTS, adopt, end  # noqa: E402
 from v1_core import Context, Problem, connect  # noqa: E402
 import activity  # noqa: E402
 import host_room  # noqa: E402
+import admissions  # noqa: E402
 import exchange_control  # noqa: E402
 import study_run  # noqa: E402
 import v1_questions as questions  # noqa: E402
@@ -71,6 +72,8 @@ class Service:
         if self.writer_limit < 0:
             raise ValueError("Invalid writer limit")
         self.holder = secrets.token_hex(8)
+        self.positions = {}
+        self.admission_problem = False
         self.model = dict(available=False, blockers=["not checked yet"])
 
     @staticmethod
@@ -151,7 +154,7 @@ class Service:
             shown["problem"] = state["sendProblem"]
         if publication:
             shown["publication"] = publication
-        row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), model=self.model["available"],
+        row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), service=self.holder, model=self.model["available"],
                    blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown,
                    windows=self.model.get("windows"), measured=int(self.probed) or None)
         if exchange_control.configured(self.home):
@@ -519,21 +522,72 @@ class Service:
         for key, thread in list(self.working.items()):
             if not thread.is_alive():
                 del self.working[key]
+                self.positions.pop(key, None)
         self.pulse()
         now = self.clock()
-        if self.writer_limit and len(self.working) >= self.writer_limit:
+        event = dict(service=self.holder, at=int(now), limit=self.writer_limit, primary="error",
+                     constraints=[], eligible=None, future=None)
+        try:
+            return self.admit(now, event)
+        finally:
+            size = self.writer_limit or len(self.working) + 1
+            free = "cadence" if event["primary"] == "started" else event["primary"]
+            event["slots"] = [free] * size
+            event["positions"] = dict(self.positions)
+            for index in self.positions.values():
+                event["slots"][index] = "working"
+            try:
+                admissions.append(self.home, event)
+                self.admission_problem = False
+            except (OSError, ValueError):
+                if not self.admission_problem:
+                    self.say("Admission observations unavailable")
+                self.admission_problem = True
+
+    def admit(self, now, event):
+        count = len(self.working)
+        self.refresh_model(now)
+        windows = self.model.get("windows")
+        reasons = event["constraints"]
+        if self.writer_limit and count >= self.writer_limit:
+            reasons.append("parallelism")
+        if self.tidying():
+            reasons.append("maintenance")
+        event["settle"] = SETTLE
+        if count and now - self.launched < event["settle"]:
+            reasons.append("cadence")
+        if count and activity.busy(self.home, now):
+            reasons.append("interactive")
+        if self.room is host_room.refusal:
+            conditions, event["host"] = host_room.assess(count, windows)
+            reasons.extend(conditions)
+        elif self.room(count, windows):
+            reasons.append("host")
+        if self.edition_held():
+            reasons.append("edition")
+        first, ready, future, revisions = self.store(lambda ctx: titles.waiting(ctx, self.working), readonly=True)
+        event.update(eligible=ready, future=future, queue=revisions)
+        if self.closing.is_set():
+            reasons.insert(0, "stopping")
+        elif first is None:
+            reasons.insert(0, "scheduled" if future else "empty")
+        if reasons:
+            event["primary"] = reasons[0]
+            # Keep the client and scheduler health pulse fresh on an idle instance.
+            if reasons == ["empty"] or reasons == ["scheduled"]:
+                self.take(selected=(first,))
             return False
-        reason = ("the knowledges are put in order" if self.tidying() else "the last one has just begun" if self.working and now - self.launched < SETTLE else
-                  "someone works here" if self.working and activity.busy(self.home, now) else self.room(len(self.working), self.model.get("windows")))
-        if reason:
-            return False
-        row = self.take()
+        row = self.take(selected=(first,))
         if isinstance(row, bool):
+            event["primary"] = "claim-changed" if row else ("edition" if self.edition_held() else "provider")
             return row
-        self.launched = now
+        self.launched = self.clock()
         thread = threading.Thread(target=self.write, args=(row,), name=row["id"])
+        self.positions[row["id"]] = next(i for i in range(count + 1) if i not in self.positions.values())
         self.working[row["id"]] = thread
         thread.start()
+        revisions.pop(row["id"])
+        event.update(primary="started", at=int(self.launched), eligible=ready-1)
         self.say(f"{len(self.working)} at work")
         return False
 
@@ -570,17 +624,21 @@ class Service:
             if role == "both":
                 self.sign(publication=result)
 
-    def take(self):
+    def refresh_model(self, now):
+        windows = self.model.get("windows") or {}
+        if now - self.probed >= PROBE or any(w.get("renews", float("inf")) <= now for w in windows.values()):
+            self.model, self.probed = self.probe(), now
+
+    def take(self, *, selected=None):
         """The next title, marked as taken here. True asks for another look, False for a rest. A cut one comes first, because its text is already paid."""
         if self.edition_held():
             return False
         now = self.clock()
         successful = False
         try:
-            if now - self.probed >= PROBE:
-                self.model, self.probed = self.probe(), now
+            self.refresh_model(now)
             self.pulse()
-            row = self.next()
+            row = self.next() if selected is None else selected[0]
             successful = True
         finally:
             if exchange_control.configured(self.home):
@@ -628,6 +686,10 @@ def main():
     parser.add_argument("role", choices=("exchange", "write", "both"))
     parser.add_argument("--home", type=Path, default=os.environ.get("OS_PRIVATE_HOME"))
     parser.add_argument("--once", action="store_true", help="One look, for a host timer")
+    parser.add_argument("--confirm-start", action="store_true",
+                        help="After taking the locks, require a start byte on stdin from the launcher")
+    parser.add_argument("--pause-marker", type=Path,
+                        help="After confirmation and pipe closure, start only if this stop marker is absent")
     args = parser.parse_args()
     if not args.home:
         parser.error("set --home or OS_PRIVATE_HOME to the instance directory")
@@ -635,6 +697,12 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     service = Service(args.home)
     with service.alone(args.role) as locks, contextlib.ExitStack() as last:
+        # EOF means that the controller disappeared before confirming both roles.
+        # Do not touch the queue or exchange, even during exit.
+        if args.confirm_start and sys.stdin.buffer.read(2) != b"1":
+            return
+        if args.pause_marker is not None and os.path.lexists(args.pause_marker):
+            return
         if args.once:
             last.callback(service.close_all)
         else:

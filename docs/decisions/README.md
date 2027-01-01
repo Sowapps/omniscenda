@@ -6,6 +6,12 @@ Use this index for applicable decisions and the linked chapters for their scope.
 
 The operator reserves load tests for rare, justified manual runs on an isolated FORGE copy with acquisitions paused. Production is excluded. Routine acceptance, automation and deployment must neither invoke a load test nor require its results. Apply the [qualification criteria](../specifications/target/performance.md#qualification) to both the current catalogue and synthetic datasets. Keep normal functional checks and independent review.
 
+## Campaign continuity and portable addresses
+
+The supervisor must be able to explain unused capacity and let OS keep an authorized campaign supplied. An empty queue does not mean every request succeeded. [Campaign evidence](../specifications/target/acquisition.md#explain-and-sustain-an-authorized-campaign) must distinguish observed constraints from potential gains. The application owns selection within scope and recovery of saved work. A replenishment forecast grants no authority.
+
+The meaning of a subject, not which installation published it first, determines its [canonical address](../specifications/target/homonyms.md#independent-naming-across-instances). Preserve the destination of established links. Matching spelling alone cannot establish identity. The exact naming rules and rollout require qualification.
+
 ## Experimentation in acquisition
 
 Study how agents work best. Use measured trials to improve their instructions, tools and use of resources. A productive agent reaching a planning estimate should receive guidance and retain its work. Keep authorization limits and independent editorial checks in force.

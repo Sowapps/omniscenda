@@ -74,6 +74,23 @@ class RecoveryTests(unittest.TestCase):
         recovery.seal(attempt, 17, self.socket, code, telemetry.empty())
         return attempt
 
+    def test_gate_requires_matching_idle_reconciled_review(self):
+        verify = runpy.run_path(str(agents.parents[2]/'tools/dev/git/acceptance.py'))['verify']
+        self.job.update(type='reviewer', base='head')
+        (self.folder/'mandate.json').write_text(json.dumps(self.job))
+        self.status.write_text(json.dumps(dict(json.loads(self.running), fingerprint=sha(self.job))))
+        self.fixture_receipt(report='ACCEPT')
+        args = (self.folder, 17, 'head', 'Fixture')
+        with self.assertRaises(ValueError):
+            verify(*args)
+        self.reconcile()
+        self.assertEqual(verify(*args), recovery.digest(b'ACCEPT'))
+        with recovery.idle(self.state/'17.worker', 'Worker'), self.assertRaises(ValueError):
+            verify(*args)
+        self.report.write_text('other\nACCEPT')
+        with self.assertRaises(ValueError):
+            verify(*args)
+
     def test_worker_seals_after_supervisor_is_killed(self):
         payload = """
 import pathlib, sys, time

@@ -1,5 +1,21 @@
 # Acquisition and decisions
 
+## FORGE acquisition statistics and continuity
+
+The last slot decision is current only for the same waiting request IDs, revisions and counts of due and future titles. Removing, changing, replacing or reaching the scheduled time of a waiting title invalidates that decision until the next observation.
+
+The writer refreshes expired quota observations before the decision. A fresh pulse and matching service identity are needed even with no active titles. New due work invalidates a previous empty-queue observation. A normal engineering review must match the final report digest recorded by the launcher.
+
+The continuous writer records its decisions in a private two-file journal (4 MiB each). The [slot report](../../../scripts/dev/README.md#hourly-statistics) uses the recorded primary reason once per place between consecutive decisions of the same process, with concurrent constraints available separately. It leaves unobserved intervals, restarts, invalid records, gaps over two pulses and the open tail unknown. These are intervals between decisions, not precise worker exit times. Slot activity requires matching live ownership and a recent record. An observation write failure is reported separately from the work.
+
+The [supervisor report](../../../scripts/dev/README.md#hourly-statistics) reads the private OS title queue. It groups creation receipts by local hour and separates partial periods, parallel activity, deliveries, interruptions, refusals, outstanding choices and stops. A distinct delivery counts once. Duration and tokens describe delivered records with available measurements. Coverage uses the latest recorded attempts. The projection is advisory and never adds work.
+
+A [bounded watch](../../../scripts/dev/README.md#overnight-continuity) can sample disk pressure, load and writer state on the FORGE. It may restore the OS service for the same remaining requests through the automatic start path. A changed scope, explicit pause, empty queue or deadline ends the watch. The service remains the sole owner of admission, editorial work and exchange. Missing historical samples remain unknown. A service lock and a recent pulse are required to confirm a live count.
+
+Automatic recovery verifies the request IDs and titles in a queue transaction under the start/stop lock until the service acquires its locks. The FORGE child waits for explicit start confirmation on a pipe. If its launcher disappears before confirming both roles it releases the locks without initiating work. A stop addresses the verified owner of both locks even if the launcher's PID receipt was lost. A pulse from any other process cannot confirm activity. Hourly results distinguish sampled writer counts from reconstructed intervals. Duplicate deliveries do not inflate coverage or writer time.
+
+An explicit resume flushes the confirmation byte before removing the stop marker. The service waits for pipe closure and checks that the marker is absent. If the launcher dies before the removal, both the child and automatic recovery respect the outstanding pause.
+
 ## Diagnosing a writing
 
 The [supervisor command](../../../scripts/dev/README.md#diagnose-acquisitions) joins the authorized schedule projection to the private study receipts. It reports measured values, safe reason codes, unresolved technical interruptions and saved progress, without invoking a client or restarting work. An older missing reason is unknown even if the last research counter equals a former ceiling.

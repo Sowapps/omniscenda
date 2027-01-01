@@ -15,13 +15,17 @@ class Review(unittest.TestCase):
             folder = Path(d)
             job = dict(type="reviewer", id="R", base="head", issue=1, brief="contract")
             status = dict(issue=1, mission="R", fingerprint=api["sha"](job), state="exited",
-                          exit_code=0, report_bytes=6)
+                          exit_code=0, report_bytes=6, report_sha256=api["hashlib"].sha256(b"ACCEPT").hexdigest())
             (folder / "mandate.json").write_text(json.dumps(job))
             (folder / "status.json").write_text(json.dumps(status))
             report = folder / "REPORT.md"
             report.write_text("ACCEPT")
             verify = api["verify"]
             self.assertTrue(verify(folder,1,"head","contract"))
+            (folder / "status.json").write_text(json.dumps(dict(status, report_sha256=api["hashlib"].sha256(b"REVISE").hexdigest())))
+            with self.assertRaises(ValueError):
+                verify(folder,1,"head","contract")
+            (folder / "status.json").write_text(json.dumps(status))
             for changes in [(1,"other","contract"), (2,"head","contract"), (1,"head","changed")]:
                 with self.assertRaises(ValueError):
                     verify(folder,*changes)

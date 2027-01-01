@@ -10,6 +10,8 @@ On an intentionally new installation without a binding, a normal first launch cr
 
 Run `python3 -IB tools/dev/inspect-local.py` in the checkout containing local/. Compare again with `python3 -IB tools/dev/inspect-local.py --baseline FILE` using the saved original inventory. Exit 2 lists discrepancies, including any launcher left in local/. The check changes nothing. If a previously bound session is missing, stop and locate its original state.
 
+The Git acceptance check requires a final report digest. It can use a reconciled Codex review when the coordinator left the original running receipt. It rechecks the idle locks, attempt, final evidence and exact report digest. The same candidate, mandate, contract and final acceptance remain mandatory. Never retrofit a missing digest to an old receipt.
+
 ## Transfer the supervisor
 
 Before any transfer or `--open`, complete the [read-only preflight](../../../notes/operations.md#read-only-preflight), including expiry and supersession on the same revision.

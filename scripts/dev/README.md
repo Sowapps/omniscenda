@@ -1,5 +1,19 @@
 # Supervision scripts
 
+## Find a tool by operation
+
+Start with the intended result. Keep the invocation in its owning guide and link it here when a new operation becomes reusable.
+
+| I need to | Start here |
+|---|---|
+| Record evidence, restore the active list, prepare a card | [Tracking and decisions](tracking/README.md) |
+| Explain a free slot, compare delivery rates or inspect a stage | [Hourly statistics](#hourly-statistics) |
+| Explain a failed title or check a recovery | [Diagnose acquisitions](#diagnose-acquisitions) |
+| Monitor an approved queue and restore its service | [Overnight continuity](#overnight-continuity) |
+| Launch an independent assignment or verify a lost coordinator | [Agent operations](agents/README.md) |
+| Measure tokens and context events | [Mission usage](agents/usage.md) |
+| Check a product change, catalogue or release | [Choose a check](../../tools/dev/README.md#choose-a-check) |
+
 Run from the repository root. Everything the operator or the supervisor launches to open, check or hand over the project is tracked here. Adapted from the SoHub development guide at b76a18a.
 
 | Command | Purpose and limits |
@@ -29,7 +43,9 @@ The launcher works from any directory and through a link. It is the only command
 - Track every script the operator uses, with its test and this table, in the same change. Never hand over a file from `local/` or an unpublished branch.
 - Keep one launcher. Extend `adp.sh` when a state is missing instead of adding another script.
 - When a script refuses, it must name the cause. If it can resolve the situation itself, it does so instead of giving instructions.
-- Put a one-off step in a short readable script under `local/scripts/`. Keep experiments there until qualified. Track permanent scripts and tests in Git before retiring the temporary implementation.
+- Check the existing commands and their documented inputs first. Run the matching tool directly. For example, give [note.py](tracking/README.md) the JSON observation on standard input. Pass changing values as data.
+- Write Python in a named `.py` file before running it, including short checks, calculations, supervision and recovery. Never supply Python source through `-c`, standard input, a shell here-document or a generated command string. Apply the same file-first approach to other scripting languages.
+- Put one-off work and unqualified experiments under `local/scripts/`. Before repeating an operation, look for a common responsibility. Extend the existing tool where it belongs or make a reusable command with explicit inputs, a documented result and safe retries. Track permanent scripts, tests and usage together in Git before retiring the temporary implementation.
 - Compare with the SoHub scripts and guide when either project changes its launcher, and record the compared revision above.
 
 ## Checks
@@ -52,6 +68,24 @@ The launcher works from any directory and through a link. It is the only command
 | `python3 -IB scripts/dev/tests/telemetry.py` and `usage.py` | Usage records and reports |
 
 They use disposable clients and contact no provider. Select the relevant checks and run one at a time.
+
+## Hourly statistics
+
+Run `python3 -IB scripts/dev/knowledges.py stats --slots 60` for current assignments, stages and per-place seconds by decision over the last hour. Select 1–1440 minutes. The command also shows distinct deliveries over the last hour and the best rolling hour in the selected history. A present service with no fresh matching evidence reports unknown positions. A pressure reading taken later cannot explain an earlier refusal.
+
+Use `python3 -IB scripts/dev/knowledges.py stats` for current status, the timeline, 24 local-hour groups and a conditional queue projection. Add `--days N` for 1 to 366 days of elapsed hours plus the current partial hour (default 14), or `--csv` for aggregate comparable hours without titles. Keep the JSON private. This read-only FORGE command does not call a model. Run `python3 -IB scripts/dev/tests/knowledge-hours.py` for the offline cases.
+
+- Use the delivery hour in Europe/Paris. Per-hour comparisons retain completed clock hours with at least 45 minutes of observed activity. Include active hours with no delivery. Union overlapping intervals for coverage, sum them for writer time. Repeated local hours count separately. The source retains only the latest claim of each request. Earlier attempts, waits and downtime cannot be reconstructed fully.
+- The report counts new titles, excludes completions and moves, and deduplicates delivered identities. Failure codes reuse the queue diagnosis. The mean duration and token cost use delivered receipts, including cached tokens when the client counted them. Token totals exclude failed attempts. Unknown values stay empty. Disk pressure is the observed ten-second I/O wait percentage, sampled during supervision. Never infer disk occupancy or the responsible process from it. Compare sampled writer threads (`sampledParallelMean`) with concurrency reconstructed from claim intervals (`parallelMean`). During transitions the service can still count a finished thread. An unconfirmed current count has no queue forecast.
+- The projection applies hourly delivery rates to pending creations, assumes continued work and falls back to the overall rate only for unobserved hours. It flags hours with fewer than three observations. A stopped service, inconsistent pulse or missing baseline cannot yield a reliable forecast. A forecast never changes the queue.
+
+## Overnight continuity
+
+The FORGE launcher uses the service's optional `--confirm-start` handshake. The launcher must see both Linux lock owners in its PID namespace before confirming the service on its private pipe. Use the same host context for statistics and a manual stop. A fresh pulse with an invisible or different owner leaves the current writer count unknown. Other service entry points retain their normal startup.
+
+For an explicitly authorized FORGE run, use the normal title command with the approved subscription client. Then run `python3 -IB scripts/dev/knowledge_watch.py --until ISO_TIMESTAMP_WITH_OFFSET --codex-model APPROVED_MODEL FILE...` from the approved, durable FORGE host context. Supply the private lists of commissioned titles, one per line. This is a supervisor operation. A new process session inside a disposable PID namespace disappears with that namespace. Verify subsequent samples and service state after the command returns.
+
+One watch pins the IDs and titles pending at start. It checks the queue and writer lock every 30 seconds. Only the existing automatic launch path may recover a lost writer. The stop marker takes priority. Changed scope, a drained queue, a pause or the deadline ends monitoring without stopping active work. A held lock with a stale pulse requires investigation. Never resubmit the batch. Inspect private `local/state/acquisition-watch/samples.jsonl` for observations, recovery attempts and outcomes. The watch does not survive a host reboot. Do not start it for a different client or an unapproved batch.
 
 ## Diagnose acquisitions
 
