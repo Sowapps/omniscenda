@@ -2,6 +2,8 @@
 
 ## FORGE acquisition statistics and continuity
 
+The last slot decision is current only for the same waiting request IDs, revisions and counts of due and future titles. Removing, changing, replacing or reaching the scheduled time of a waiting title invalidates that decision until the next observation.
+
 The writer refreshes expired quota observations before the decision. A fresh pulse and matching service identity are needed even with no active titles. New due work invalidates a previous empty-queue observation. A normal engineering review must match the final report digest recorded by the launcher.
 
 The continuous writer records its decisions in a private two-file journal (4 MiB each). The [slot report](../../../scripts/dev/README.md#hourly-statistics) uses the recorded primary reason once per place between consecutive decisions of the same process, with concurrent constraints available separately. It leaves unobserved intervals, restarts, invalid records, gaps over two pulses and the open tail unknown. These are intervals between decisions, not precise worker exit times. Slot activity requires matching live ownership and a recent record. An observation write failure is reported separately from the work.

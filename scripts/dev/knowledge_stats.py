@@ -179,10 +179,10 @@ def slot_report(rows, observed, now, minutes):
     latest = log["last"]
     live = {r["id"]: r for r in rows if r["status"] == "running"}
     confirmed = observed["active"] is not None
+    _, eligible, future, revisions = titles.queue_state(rows, now, live)
     if not (latest and confirmed and latest["service"] == observed.get("service")
             and len(live) == observed["active"] and set(latest.get("positions", {})) == set(live)
-            and not (latest.get("primary") in ("empty", "scheduled")
-                     and any(r["status"] == "queued" and r["at"] <= now for r in rows))
+            and (latest.get("eligible"), latest.get("future"), latest.get("queue")) == (eligible, future, revisions)
             and all(row.get("holder") == latest["service"] for row in live.values())):
         latest = log["last"] = None
     idle = "unknown" if observed.get("writer", True) else ("paused" if forge.RESTS.exists() else "service-off")

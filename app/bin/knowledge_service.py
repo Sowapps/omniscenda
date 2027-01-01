@@ -565,8 +565,8 @@ class Service:
             reasons.append("host")
         if self.edition_held():
             reasons.append("edition")
-        first, ready, future = self.store(lambda ctx: titles.waiting(ctx, self.working), readonly=True)
-        event.update(eligible=ready, future=future)
+        first, ready, future, revisions = self.store(lambda ctx: titles.waiting(ctx, self.working), readonly=True)
+        event.update(eligible=ready, future=future, queue=revisions)
         if self.closing.is_set():
             reasons.insert(0, "stopping")
         elif first is None:
@@ -586,7 +586,8 @@ class Service:
         self.positions[row["id"]] = next(i for i in range(count + 1) if i not in self.positions.values())
         self.working[row["id"]] = thread
         thread.start()
-        event.update(primary="started", at=int(self.launched))
+        revisions.pop(row["id"])
+        event.update(primary="started", at=int(self.launched), eligible=ready-1)
         self.say(f"{len(self.working)} at work")
         return False
 

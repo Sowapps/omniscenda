@@ -35,7 +35,7 @@ class Stats(unittest.TestCase):
 
     def test_live_and_absent_slot_evidence(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(stats.forge, "HOME", Path(directory)):
-            stats.admissions.append(Path(directory), dict(at=BASE, service="one", positions={"q":1},
+            stats.admissions.append(Path(directory), dict(at=BASE, service="one", positions={"q":1}, eligible=0, future=0, queue={},
                                     slots=["disk", "working", "disk"]))
             live = row("q", -10, 0, status="running", holder="one")
             observed = dict(active=1, writer=True, service="one")
@@ -45,11 +45,17 @@ class Stats(unittest.TestCase):
             self.assertEqual(result["slots"][1]["seconds"], 15)
             self.assertEqual(stats.slot_report([], observed, BASE+5, 1)["slots"][1]["state"], "unknown")
             stats.admissions.append(Path(directory), dict(at=BASE+5, service="one", positions={},
-                                    slots=["empty"] * 3, primary="empty"))
+                                    slots=["empty"] * 3, primary="empty", eligible=0, future=0, queue={}))
             restarted = dict(active=0, writer=True, service="two")
             self.assertIsNone(stats.slot_report([], restarted, BASE+6, 1)["last"])
-            queued = dict(id="x", at=BASE+5, status="queued")
+            queued = dict(id="x", at=BASE+5, status="queued", revision=1)
             self.assertIsNone(stats.slot_report([queued], dict(restarted,service="one"), BASE+6, 1)["last"])
+            stats.admissions.append(Path(directory), dict(at=BASE+7, service="two", positions={},
+                                    slots=["quota"]*3, primary="quota", eligible=1, future=0, queue={"x":1}))
+            self.assertIsNone(stats.slot_report([], restarted, BASE+8, 1)["last"])
+            self.assertIsNone(stats.slot_report([dict(queued,id="y")], restarted, BASE+8, 1)["last"])
+            self.assertIsNone(stats.slot_report([dict(queued,revision=2)], restarted, BASE+8, 1)["last"])
+            self.assertEqual(stats.slot_report([queued], restarted, BASE+8, 1)["slots"][1]["state"],"quota")
 
     def test_expired_quota_is_replaced_before_admission(self):
         with tempfile.TemporaryDirectory() as d:

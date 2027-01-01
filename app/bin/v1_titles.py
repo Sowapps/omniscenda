@@ -239,21 +239,27 @@ def doubt(ctx, found):
                                              choices=[found["right"], dict(keep=True)]))
 
 
-def waiting(ctx, working=()):
+def queue_state(rows, now, working=()):
     """Count eligible and future rows in the same indexed pass as selection."""
     first = None
     ready = future = 0
-    for row in active(ctx, ("running", "queued")):
-        if row["id"] in working:
+    revisions = {}
+    for row in rows:
+        if row["status"] not in ("running", "queued") or row["id"] in working:
             continue
-        if row["status"] != "running" and row["at"] > ctx.now:
+        revisions[row["id"]] = row["revision"]
+        if row["status"] != "running" and row["at"] > now:
             future += 1
             continue
         ready += 1
         rank = (row["status"] != "running", not row.get("begun"), not row.get("questions"), row["at"], row["id"])
         if first is None or rank < best:
             first, best = row, rank
-    return first, ready, future
+    return first, ready, future, revisions
+
+
+def waiting(ctx, working=()):
+    return queue_state(active(ctx, ("running", "queued")), ctx.now, working)
 
 
 def due(ctx, working=()):
