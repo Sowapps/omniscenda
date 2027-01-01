@@ -12,6 +12,8 @@ Match a municipal code to the same commune in an available official citation. Ex
 
 Mark an observation stale after ten minutes. Never expose withdrawn labels through the baseline. Keep both language alerts filterable and flag loss of a review even after the initial observation. Invalidate verification when naming evidence or either slug changes.
 
+A successful navigation check requires the same complete set of subjects in both languages and no pending cause. Compare old primary links and historical aliases by owner, including a provisional arrival since the last recorded change.
+
 Verify every baseline subject in both languages, old links, history, Markdown, exports and search, alongside focused visual checks. Repeat after correction and prove reversibility. Keep unresolved records in the total with a reason and a next step. Close the subject only when coverage and future checks pass together.
 
 ### Maintaining types and slugs

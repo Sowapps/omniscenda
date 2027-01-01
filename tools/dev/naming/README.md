@@ -76,3 +76,26 @@ the bilingual impact on two copies before any owner action. Run
 `php app/tests/slug-evidence.php` and the existing slug tests. Recheck
 published group changes and loss of evidence. A move remains a proposal
 until the instance owner applies the matching preview.
+
+## Checking a migration
+
+Keep the original complete bilingual refresh preview from
+`php app/bin/page-addresses.php preview` privately. Compare the ID sets
+and targets against both rehearsals. Save previous canonical and alias
+owners before applying the approved receipt. Test rollback on copies.
+Keep the catalogue and its settings stationary while verifying each site.
+
+With the matching OS_PRIVATE_HOME and OS_KNOWLEDGE_HOME, set OS_PAGE_CACHE
+to a fresh, owner-only directory unique to this site and this check. Run
+`php -d memory_limit=512M app/bin/prepare-pages.php fr en` after applying,
+then `php -d memory_limit=512M tools/dev/naming/verify.php PREVIEW.json`.
+The reader requires one current shelf per language and a full projection
+with only move or unchanged decisions. It checks prepared destinations,
+former paths, translations, search, history, Markdown grants and exports.
+Exit 0 indicates agreement, 1 reports mismatches by ID and 2 means the
+inputs cannot certify the migration. Keep the report private.
+
+A matching shelf alone cannot prove which installation produced it. Never
+reuse a cache across sites. Compare the complete prior alias inventory
+separately, visit representative pages on desktop and phone, then repeat
+the preview on the same instance and require every row unchanged.
