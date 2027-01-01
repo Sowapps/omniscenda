@@ -1,0 +1,39 @@
+{
+  "clinical": false,
+  "meaning": "En poésie, le sonnet est une forme fixe de quatorze vers, traditionnellement répartis en deux quatrains et deux tercets dans la tradition française.",
+  "navigation": {
+    "trails": {
+      "source-9be13ac308ad060686ab2099": {
+        "passage": "paragraph 2"
+      },
+      "source-455a847a391b1e436b6e8029": {
+        "via": "europepmc",
+        "passage": "PMC13367689 body 1",
+        "pmc": "PMC13367689",
+        "doi": "10.1371/journal.pone.0340514",
+        "journal": "PLOS One",
+        "year": "2026"
+      },
+      "source-7fd348d7686eebbf74a68460": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/oeuvres-litteraires",
+  "alias": "sonnet",
+  "filename": "article-de51cccd10618c40ec0563e1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9ba5a37d162c4d75b69a587a56a1d98ec42538a254694265cba45b29b88a54c8",
+    "layout.json": "dad03c232045727428e9dfbdefc5622508eb7177c417d86f1d7dc58d2f771081",
+    "record.json": "3ca7d3141e04142cb79e09dc1dd9e83122b9e704ad43ac27ce988c885b7d0181"
+  }
+}
