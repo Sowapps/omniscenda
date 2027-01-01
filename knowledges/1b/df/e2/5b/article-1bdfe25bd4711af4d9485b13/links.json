@@ -1,9 +1,47 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "97229b0915fca23f6a25ef5a44b8dcf30bf7c5e2eeb72217f0b94f68491d1327": [
+      [
+        501,
+        506,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "e99485bda971dfc056d5b70723e7aa3bb80cf71ad01231d3ae7528e434290408": [
+      [
+        393,
+        400,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        879,
+        893,
+        "article-89e66d9b8dd8f5c3f9aac6e6"
+      ]
+    ],
+    "c933489fadd79133243cb6d98f7404663cecf5ce2ce67d3aae3370f521d2c635": [
+      [
+        540,
+        546,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {
+    "e99485bda971dfc056d5b70723e7aa3bb80cf71ad01231d3ae7528e434290408": [
+      [
+        553,
+        560,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Force de Coriolis",
+    "proper": false,
     "forms": [
+      "Force de Coriolis",
+      "forces de Coriolis",
       "force d’inertie de Coriolis"
     ]
   }
