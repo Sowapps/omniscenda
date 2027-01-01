@@ -53,6 +53,20 @@ The launcher works from any directory and through a link. It is the only command
 
 They use disposable clients and contact no provider. Select the relevant checks and run one at a time.
 
+## Hourly statistics
+
+Use `python3 -IB scripts/dev/knowledges.py stats` for current status, the timeline, 24 local-hour groups and a conditional queue projection. Add `--days N` for 1 to 366 days of elapsed hours plus the current partial hour (default 14), or `--csv` for aggregate comparable hours without titles. Keep the JSON private. This read-only FORGE command does not call a model. Run `python3 -IB scripts/dev/tests/knowledge-hours.py` for the offline cases.
+
+- Use the delivery hour in Europe/Paris. Per-hour comparisons retain completed clock hours with at least 45 minutes of observed activity. Include active hours with no delivery. Union overlapping intervals for coverage, sum them for writer time. Repeated local hours count separately. The source retains only the latest claim of each request. Earlier attempts, waits and downtime cannot be reconstructed fully.
+- The report counts new titles, excludes completions and moves, and deduplicates delivered identities. Failure codes reuse the queue diagnosis. The mean duration and token cost use delivered receipts, including cached tokens when the client counted them. Token totals exclude failed attempts. Unknown values stay empty. Disk pressure is the observed ten-second I/O wait percentage, sampled during supervision. Never infer disk occupancy or the responsible process from it.
+- The projection applies hourly delivery rates to pending creations, assumes continued work and falls back to the overall rate only for unobserved hours. It flags hours with fewer than three observations. A stopped service, inconsistent pulse or missing baseline cannot yield a reliable forecast. A forecast never changes the queue.
+
+## Overnight continuity
+
+For an explicitly authorized FORGE run, use the normal title command with the approved subscription client. Then run `python3 -IB scripts/dev/knowledge_watch.py --until ISO_TIMESTAMP_WITH_OFFSET --codex-model APPROVED_MODEL FILE...` from the approved, durable FORGE host context. Supply the private lists of commissioned titles, one per line. This is a supervisor operation. A new process session inside a disposable PID namespace disappears with that namespace. Verify subsequent samples and service state after the command returns.
+
+One watch pins the IDs and titles pending at start. It checks the queue and writer lock every 30 seconds. Only the existing automatic launch path may recover a lost writer. The stop marker takes priority. Changed scope, a drained queue, a pause or the deadline ends monitoring without stopping active work. A held lock with a stale pulse requires investigation. Never resubmit the batch. Inspect private `local/state/acquisition-watch/samples.jsonl` for observations, recovery attempts and outcomes. The watch does not survive a host reboot. Do not start it for a different client or an unapproved batch.
+
 ## Diagnose acquisitions
 
 On the FORGE use `python3 -IB scripts/dev/knowledges.py diagnose` with optional quoted titles or queue IDs. This uses the same account and instance as status. It reads the open rows and latest 200 closed rows. With no arguments it shows running, interrupted, refused or delayed subjects and queue totals. Explicit names include deliveries. A distinct earlier ID has its own queue facts, never a later study receipt. Missing selections are reported. It retains the standard authenticated read audit. It never schedules a title, declares activity or modifies an acquisition. Keep output private. See the [interpretation guide](../../app/manual/investigate.md#queue-diagnostics).

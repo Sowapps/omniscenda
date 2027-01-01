@@ -34,6 +34,10 @@ Verify a mixed batch with time and token exhaustion, a refused extra research ac
 
 Resolve latest and explicitly selected requests by title or identifier on the instance, with earlier attempts clearly distinguished. The private command must show occupied slots, elapsed times, queue totals and measured pressure without declaring activity. Unknown observations remain unknown. Hard authorization and resource limits still apply. The experiment keeps a fifteen minute acquisition window and measures subsequent delivery separately. An interrupted attempt keeps its validated work and the cost of previous attempts. A worker can defer new starts under load without cancelling an active title.
 
+### Hourly throughput and continuity on the FORGE
+
+The [hourly report and bounded watch](../current/acquisition.md#forge-acquisition-statistics-and-continuity) cover the FORGE queue. Keep the distinction between observed disappearance and a verified cause. Further qualification needs comparable nights and complete attempt histories, including time lost before a new claim, service absence and changes in parallelism. Compare predicted and actual completion and report sparse clock hours. A projection grants no additional spending or subjects.
+
 ### Control acquisition cost without losing the work
 
 Apply the [decision on experimentation in acquisition](../../decisions/README.md#experimentation-in-acquisition). Compare a proposed change with the current behavior on comparable subjects. Preserve the revision, settings, subject complexity, observations, exceptions and adverse outcomes. Evaluate whether the agents finish more useful work at comparable editorial quality. Report incomplete work alongside successful deliveries. Link any decision to adopt, revise or abandon the change to that evidence.

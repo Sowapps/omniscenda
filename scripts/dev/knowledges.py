@@ -2,6 +2,7 @@
 
 python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
 python3 -IB scripts/dev/knowledges.py diagnose [TITLE-OR-REQUEST ...]
+python3 -IB scripts/dev/knowledges.py stats [--days N] [--csv]
 python3 -IB scripts/dev/knowledges.py pace [work | rest]
 python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] | answer REQUEST | allow REQUEST [NUMBER ...]
 python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
@@ -254,6 +255,10 @@ def told(row):
 
 
 def main():
+    if sys.argv[1:2] == ["stats"]:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from knowledge_stats import main as stats
+        return stats(sys.argv[2:])
     if sys.argv[1:2] == ["diagnose"]:
         from acquisition_report import report
         print(json.dumps(report(PLACE, call("K01"), sys.argv[2:]), ensure_ascii=False))

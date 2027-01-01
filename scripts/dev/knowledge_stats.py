@@ -1,0 +1,198 @@
+"""Private, read-only throughput for OS title creations on the FORGE."""
+import argparse
+from collections import Counter, defaultdict
+import csv
+from datetime import datetime
+import json
+import math
+from pathlib import Path
+import statistics
+import sys
+import time
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import knowledge_watch as watch
+from acquisition_report import explain
+from knowledge_service import Service
+import knowledges as forge
+import v1_titles as titles
+
+ZONE = ZoneInfo("Europe/Paris")
+HOUR = 3600
+MIN_ACTIVE = 45 * 60
+
+
+def local(timestamp):
+    return datetime.fromtimestamp(timestamp, ZONE)
+
+
+def average(values):
+    actual = [v for v in values if type(v) in (float, int) and math.isfinite(v)]
+    return round(statistics.mean(actual), 2) if actual else None
+
+
+def coverage(spans):
+    """Union, so three simultaneous writers still cover at most one hour."""
+    boundary = total = 0
+    for start, end in sorted(spans):
+        total += max(0, end - max(boundary, start))
+        boundary = max(end, boundary)
+    return total
+
+
+def read_samples(path, start, now):
+    samples, rejected = [], 0
+    if not path.exists():
+        return samples, rejected
+    with path.open() as stream:
+        for record in stream:
+            try:
+                sample = json.loads(record)
+                at = sample["at"]
+                if type(at) is not int:
+                    raise ValueError()
+                if start <= at <= now:
+                    samples.append(sample)
+            except (ValueError, KeyError, TypeError):
+                rejected += 1
+    return samples, rejected
+
+
+def metrics(events, samples):
+    count = Counter(r["status"] for r in events)
+    delivered = [r for r in events if r["status"] == "delivered"]
+    reasons = Counter(explain(r, {}, r["updated"])["cause"] or "unclassified"
+                      for r in events if r["status"] in ("interrupted", "refused"))
+    disk = [s["disk"] for s in samples if type(s.get("disk")) in (float, int)
+            and 0 <= s["disk"] <= 100]
+    tokens = [r["tokens"] for r in delivered if type(r.get("tokens")) is int]
+    return dict(delivered=len(delivered), interrupted=count["interrupted"], refused=count["refused"],
+                choices=count["choice"], stopped=count["stopped"], causes=dict(reasons),
+                secondsMean=average(r.get("seconds") for r in delivered),
+                tokensMean=average(tokens), tokensTotal=sum(tokens) if tokens else None, tokenRecords=len(tokens),
+                diskWaitMean=average(disk), diskWaitPeak=max(disk, default=None), diskSamples=len(disk),
+                loadMean=average(s.get("load") for s in samples),
+                writerAbsentSamples=sum(s.get("writer") is False for s in samples),
+                recoveries=sum(s.get("result") == "OS started" for s in samples))
+
+
+def analyze(rows, samples, now, start, live):
+    spans, outcomes, observations = defaultdict(list), defaultdict(list), defaultdict(list)
+    delivered = set()
+    duplicates = 0
+    for s in samples:
+        observations[s["at"] // HOUR].append(s)
+    for r in sorted(rows, key=lambda row: row["updated"]):
+        if r.get("complete") or r.get("move"):
+            continue
+        state = r["status"]
+        if state == "running" and not live:
+            continue
+        end = now if state == "running" else r["updated"]
+        if not start <= end <= now:
+            continue
+        began = r.get("started")
+        if began and began < end and state != "queued":
+            for k in range(max(start, began) // HOUR, end // HOUR + 1):
+                a, b = max(k * HOUR, began, start), min((k + 1) * HOUR, end)
+                if a < b:
+                    spans[k].append((a, b))
+        if state in ("queued", "running"):
+            continue
+        if state == "delivered":
+            identity = r.get("article") or r["id"]
+            if identity in delivered:
+                duplicates += 1
+                continue
+            delivered.add(identity)
+        outcomes[end // HOUR].append(r)
+
+    records = []
+    comparable = defaultdict(list)
+    for k in sorted(spans.keys() | outcomes.keys() | observations.keys()):
+        seconds = coverage(spans[k])
+        writers = sum(b - a for a, b in spans[k])
+        eligible = k < now // HOUR and seconds >= MIN_ACTIVE
+        if eligible:
+            comparable[local(k * HOUR).hour].append(k)
+        records.append(dict(hour=local(k * HOUR).isoformat(), activeSeconds=seconds,
+                            writerSeconds=writers, comparable=eligible, **metrics(outcomes[k], observations[k])))
+
+    def combine(keys):
+        data = metrics([r for k in keys for r in outcomes[k]], [s for k in keys for s in observations[k]])
+        return dict(hours=len(keys), perHour=average(len([r for r in outcomes[k] if r["status"] == "delivered"])
+                                                    for k in keys),
+                    parallelMean=average(sum(b - a for a, b in spans[k]) / HOUR for k in keys), **data)
+
+    groups = [dict(hour=h, **combine(comparable[h])) for h in range(24)]
+    return dict(since=local(start).isoformat(), asOf=local(now).isoformat(), minActiveSeconds=MIN_ACTIVE,
+                duplicateReceipts=duplicates, allOutcomes=metrics([r for v in outcomes.values() for r in v], samples),
+                comparable=combine([k for keys in comparable.values() for k in keys]),
+                byHour=groups, timeline=records)
+
+
+def projection(data, now, remaining):
+    """Illustrative completion time at historical delivery rates, never schedules work."""
+    fallback = data["comparable"]["perHour"]
+    if not fallback or not remaining:
+        return None
+    cursor, substituted, low = now, set(), set()
+    # A missing clock hour falls back to the full comparable sample. Keep real zeroes.
+    for _ in range(24 * 7):
+        h = local(cursor).hour
+        group = data["byHour"][h]
+        rate = group["perHour"]
+        if rate is None:
+            substituted.add(h)
+            rate = fallback
+        elif group["hours"] < 3:
+            low.add(h)
+        end = (cursor // HOUR + 1) * HOUR
+        capacity = rate * (end - cursor) / HOUR
+        if rate and remaining <= capacity:
+            return dict(until=local(cursor + math.ceil(remaining * HOUR / rate)).isoformat(),
+                        fallbackHours=sorted(substituted), sparseHours=sorted(low))
+        remaining -= capacity
+        cursor = end
+    return None
+
+
+def snapshot(days):
+    now = int(time.time())
+    start = (now // HOUR - days * 24) * HOUR
+    service = Service(forge.HOME)
+    rows = service.store(lambda ctx: [r for _, r in ctx.scan(titles.KIND)
+                                     if r["updated"] >= start or r["status"] in titles.OPEN], readonly=True)
+    observed = watch.observe(now)
+    samples, invalid = read_samples(watch.STATE / "samples.jsonl", start, now)
+    live = observed["active"] is not None
+    waiting = Counter(r["status"] for r in rows if r["status"] in titles.OPEN)
+    running = sorted((r["started"], r["title"]) for r in rows if r["status"] == "running")
+    threads = observed["active"]
+    confirmed = live and len(running) == threads
+    observed["active"] = threads if confirmed else None
+    data = analyze(rows, samples, now, start, confirmed)
+    data.update(invalidSamples=invalid, current=dict(**observed, writingThreads=threads, queued=waiting["queued"],
+                unresolved=waiting["choice"], unconfirmed=0 if confirmed else len(running),
+                running=[dict(title=t, since=local(a).isoformat(), seconds=now-a)
+                         for a, t in running] if confirmed else []))
+    remaining = sum(r["status"] in ("running", "queued") and not r.get("complete") and not r.get("move")
+                    for r in rows)
+    data["projection"] = projection(data, now, remaining) if confirmed else None
+    return data
+
+
+def main(args):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--days", type=int, default=14, choices=range(1, 367), metavar="1..366")
+    parser.add_argument("--csv", action="store_true", help="Aggregate by local clock hour, without titles")
+    opts = parser.parse_args(args)
+    data = snapshot(opts.days)
+    if opts.csv:
+        fields = [k for k in data["byHour"][0] if k != "causes"]
+        writer = csv.DictWriter(sys.stdout, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(data["byHour"])
+    else:
+        print(json.dumps(data, ensure_ascii=False, allow_nan=False))

@@ -1,0 +1,126 @@
+"""Small, offline cases. No commercial model, live queue, real signal or wait."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import knowledge_stats as stats
+import knowledge_watch as watch
+
+BASE = 1798768800  # 2027-01-01 03:00 in Paris
+
+
+def row(key, begin, end, status="delivered", **extra):
+    return dict(id=key, title=key, status=status, started=BASE + begin, updated=BASE + end, **extra)
+
+
+def analyze(*rows, now=7200, live=True, samples=()):
+    return stats.analyze(rows, samples, BASE + now, BASE, live)
+
+
+class Stats(unittest.TestCase):
+    def test_overlap_partial_and_cost(self):
+        data = analyze(row("a", 0, 3000, tokens=120, seconds=2990), row("b", 300, 3300),
+                       row("c", 3600, 6400, tokens=25), now=6500)
+        self.assertEqual(len(data["byHour"]), 24)
+        self.assertEqual(data["timeline"][0]["activeSeconds"], 3300)
+        self.assertEqual(data["timeline"][0]["writerSeconds"], 6000)
+        self.assertEqual(data["comparable"]["parallelMean"], 1.67)
+        self.assertEqual(data["byHour"][3]["perHour"], 2)
+        self.assertEqual(data["comparable"]["tokensMean"], 120)
+        self.assertEqual(data["comparable"]["tokenRecords"], 1)
+        self.assertIsNone(data["byHour"][4]["perHour"])
+        self.assertEqual(data["allOutcomes"]["tokensTotal"], 145)
+
+    def test_boundary_and_zero_output(self):
+        data = analyze(row("a", 900, 3600))
+        self.assertEqual(data["byHour"][3]["perHour"], 0)
+        self.assertEqual(data["timeline"][1]["delivered"], 1)
+        self.assertIsNone(data["byHour"][4]["perHour"])
+
+    def test_separate_interruption_refusal_choice(self):
+        counts = analyze(row("a", 1, 200, "interrupted", reason="time limit reached"),
+                         row("b", 2, 20, "refused"), row("c", 3, 5, "choice"))["allOutcomes"]
+        self.assertEqual([counts[k] for k in ("interrupted","refused","choices")], [1, 1, 1])
+        self.assertEqual(counts["causes"]["time-limit"], 1)
+        self.assertIsNone(counts["tokensMean"])
+
+    def test_exclude_non_creations_and_duplicate_receipts(self):
+        data = analyze(row("a", 0, 3100, complete=True), row("b", 1, 3100, move={"x":1}),
+                       row("c", 0, 3400, article="same"), row("d", 0, 3000, article="same"))
+        self.assertEqual(data["duplicateReceipts"], 1)
+        self.assertEqual(data["allOutcomes"]["delivered"], 1)
+
+    def test_missing_writer_never_inflates_coverage(self):
+        self.assertEqual(analyze(row("x", 0, 0, "running"), live=False)["timeline"], [])
+        self.assertIsNone(analyze()["allOutcomes"]["diskWaitMean"])
+
+    def test_forecast_half_hour_and_sparse_data(self):
+        data = analyze(row("a", 0, 3300), row("b", 200, 3200))
+        forecast = stats.projection(data, BASE + 1800, 3)
+        self.assertEqual(forecast["until"], stats.local(BASE + 7200).isoformat())
+        self.assertEqual(forecast["fallbackHours"], [4])
+        self.assertEqual(forecast["sparseHours"], [3])
+        self.assertIsNone(stats.projection(analyze(), BASE, 4))
+
+    def test_queue_and_pulse_disagree(self):
+        with patch.object(stats.Service, "store", return_value=[row("a", 0, 0, "running")]), \
+             patch.object(stats.watch, "observe", return_value={"active": 3}), \
+             patch.object(stats, "read_samples", return_value=([], 0)), patch.object(stats.time, "time", return_value=BASE+30):
+            report = stats.snapshot(1)
+        self.assertIsNone(report["current"]["active"])
+        self.assertEqual(report["current"]["unconfirmed"], 1)
+        self.assertIsNone(report["projection"])
+
+    def test_clock_change(self):
+        # The two 02:00 periods in Paris are different elapsed hours.
+        first = int(stats.datetime.fromisoformat("2026-10-25T00:00:00+00:00").timestamp())
+        events = [dict(id=str(i), status="delivered", started=first+i, updated=first+i+3300)
+                  for i in (0, 3600)]
+        info = stats.analyze(events, [], first+7200, first, True)
+        self.assertEqual(info["byHour"][2]["hours"], 2)
+        self.assertNotEqual(info["timeline"][0]["hour"], info["timeline"][1]["hour"])
+
+    def test_partial_sample_and_pressure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder) / "samples"
+            data = [dict(at=BASE, disk=11, writer=False, result="OS started"),
+                    dict(at=BASE+30, disk=0), dict(at=BASE+60, disk=None)]
+            p.write_text("".join(json.dumps(s)+"\n" for s in data)+"{")
+            samples, invalid = stats.read_samples(p, BASE, BASE+90)
+        self.assertEqual(invalid, 1)
+        result = analyze(samples=samples)["allOutcomes"]
+        self.assertEqual((result["diskWaitMean"], result["diskSamples"], result["recoveries"]), (5.5, 2, 1))
+
+
+class Continuity(unittest.TestCase):
+    jobs = {"one":"Example", "two":"Other"}
+
+    def test_boundaries(self):
+        for jobs, paused, now, answer in (({},False,1,"drained"), (self.jobs,True,1,"paused"),
+                                         (self.jobs,False,3,"expired"), ({"three":"Other"},False,1,"changed"),
+                                         ({"one":"Other"},False,1,"changed")):
+            self.assertEqual(watch.decision(self.jobs,jobs,paused,3,now,False),answer)
+
+    def test_lock_and_fresh_pulse_required(self):
+        for lock, seen, answer in [(False,999,None),(True,1,None),(True,999,2)]:
+            with patch.object(watch.forge,"runs",return_value=lock), patch.object(
+                    watch.titles,"last_sign",return_value=dict(seen=seen,writing=2)):
+                self.assertEqual(watch.observe(1000)["active"],answer)
+
+    def test_disappearance_recovers_once_then_drains(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(watch.forge,"RESTS",Path(folder)/"stop"), \
+             patch.object(watch,"queue",side_effect=[self.jobs, self.jobs, {"two":"Other"}, {}]), \
+             patch.object(watch,"observe",side_effect=[dict(writer=x) for x in (True,False,True,True)]), \
+             patch.object(watch,"record") as record, patch.object(watch.time,"sleep"), \
+             patch.object(watch.forge,"start",return_value="OS started") as start:
+            watch.follow(None,self.jobs,watch.time.time()+90)
+        start.assert_called_once_with(automatic=True)
+        self.assertEqual(record.call_args.args[0]["action"],"drained")
+
+
+if __name__ == "__main__":
+    unittest.main()
