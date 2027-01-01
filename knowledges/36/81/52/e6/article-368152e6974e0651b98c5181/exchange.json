@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "Une figure de style est un procédé d’expression qui produit un effet particulier sur le sens, la forme ou la sonorité d’un énoncé.",
+  "navigation": {
+    "trails": {
+      "source-b3e43b81e29d2554e5f5940f": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/oeuvres-litteraires",
+  "alias": "figure-de-style",
+  "filename": "article-368152e6974e0651b98c5181.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "db23f6bef5fd0e82309349e627b649e4417a0919867bbe6dd9690a6ef7cbda1f",
+    "layout.json": "36e3d6e6387161f4a1462d5eb5903b6af4ead069b01b03196b382540d8b14bd8",
+    "links.json": "561e2af41d96549f821a7dd272484bc5b03874009ec4b0ef10fce4cf46cfd317",
+    "record.json": "d29f5b131d09d9ef4a1434a293d31be1a30f111fc6ee7077349470904bc9a0e3"
+  }
+}
