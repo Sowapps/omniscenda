@@ -9,3 +9,4 @@
 - [Pont Mackinac](../../7d/73/5e/47/article-7d735e475515938d5e43750b/README.md)
 - [Pont suspendu](../../b2/93/bd/c9/article-b293bdc9ae1ebf1a349e295c/README.md)
 - [Pont à haubans](../../55/12/f6/a4/article-5512f6a46555b87f0100b822/README.md)
+- [Tablier de pont](../../6d/d3/0c/6e/article-6dd30c6ed29bc22f2bcb4f21/README.md)

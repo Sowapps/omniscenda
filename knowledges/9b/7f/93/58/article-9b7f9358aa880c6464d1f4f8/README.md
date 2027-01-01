@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Système climatique](../../../../../navigation/climat/systeme-climatique.md)
 
-En climatologie, une glaciation est une phase froide durant laquelle les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) et les calottes glaciaires s’étendent durablement sur les continents. Elle se caractérise non par la seule présence de glace, mais par une extension qui peut concerner aussi bien des glaciers de montagne que de vastes nappes de glace continentales. Au Quaternaire, des phases glaciaires ont alterné avec des interglaciaires, des périodes plus chaudes pendant lesquelles les glaces occupaient généralement une moindre superficie. 〔1, 2, 3, 4〕
+En [climatologie](../../../../../3d/02/23/31/article-3d0223315697e202533fdaf4/README.md), une glaciation est une phase froide durant laquelle les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) et les calottes glaciaires s’étendent durablement sur les continents. Elle se caractérise non par la seule présence de glace, mais par une extension qui peut concerner aussi bien des glaciers de montagne que de vastes nappes de glace continentales. Au Quaternaire, des phases glaciaires ont alterné avec des interglaciaires, des périodes plus chaudes pendant lesquelles les glaces occupaient généralement une moindre superficie. 〔1, 2, 3, 4〕
 
 ## Croissance des glaces
 

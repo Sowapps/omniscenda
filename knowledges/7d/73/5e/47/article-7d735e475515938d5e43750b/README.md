@@ -10,7 +10,7 @@ La Mackinac Bridge Authority a choisi D. B. Steinman comme ingénieur en janvier
 
 ## Longueur totale et partie suspendue
 
-L’ouvrage mesure 8 038 m d’un bout à l’autre. La partie du tablier portée par les câbles s’étend sur environ 2 256 m et comprend la travée principale, qui mesure environ 1 158 m entre les deux pylônes. 〔1, 2, 3〕
+L’ouvrage mesure 8 038 m d’un bout à l’autre. La partie du [tablier](../../../../../6d/d3/0c/6e/article-6dd30c6ed29bc22f2bcb4f21/README.md) portée par les câbles s’étend sur environ 2 256 m et comprend la travée principale, qui mesure environ 1 158 m entre les deux pylônes. 〔1, 2, 3〕
 
 ## Des ferries au projet de pont
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Ponts](../../../../../navigation/architecture/ponts.md)
 
-Un pont suspendu est un ouvrage de franchissement dont le tablier, qui porte la voie de circulation, est soutenu par des suspentes accrochées à des câbles porteurs. Ce type de pont permet de franchir de larges obstacles sans appui intermédiaire dans la travée principale, c’est-à-dire la partie comprise entre les appuis principaux. Le pont de Runyang, qui franchit le Yangtsé en Chine, offre un exemple de cette échelle avec une travée principale de 1 490 m. 〔1, 2, 3〕
+Un pont suspendu est un ouvrage de franchissement dont le [tablier](../../../../../6d/d3/0c/6e/article-6dd30c6ed29bc22f2bcb4f21/README.md), qui porte la voie de circulation, est soutenu par des suspentes accrochées à des câbles porteurs. Ce type de pont permet de franchir de larges obstacles sans appui intermédiaire dans la travée principale, c’est-à-dire la partie comprise entre les appuis principaux. Le pont de Runyang, qui franchit le Yangtsé en Chine, offre un exemple de cette échelle avec une travée principale de 1 490 m. 〔1, 2, 3〕
 
 ## Structure et transmission des charges
 
