@@ -1,0 +1,34 @@
+{
+  "clinical": false,
+  "meaning": "La photographie argentique est une technique photographique qui enregistre la lumière sur un support aux sels d’argent, puis révèle l’image par développement chimique.",
+  "navigation": {
+    "trails": {
+      "source-a073c05aba0c3fd4ac2adf9c": {
+        "via": "europepmc",
+        "passage": "PMC11244078 abstract 1",
+        "pmc": "PMC11244078",
+        "doi": "10.3390/polym16131850",
+        "journal": "Polymers",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/optique",
+  "alias": "photographie-argentique",
+  "filename": "article-d70141bca727eac5ae38dccb.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e95fddd11f60dc95ede55bb36b72113b8327aaede49dd2d088f785ee98da88a2",
+    "layout.json": "1c82d71e4ea7fbe7596505e5d8581bfbc249ee61252df4307c178109d8421e6c",
+    "links.json": "fc82e98b3be91b5d92dd3d7786ff4887552533ee7a99cef57367b57e15019ad0",
+    "record.json": "c7227342367592ca40fc21da8fa3ac37dcc4d7aaa99cb01fc9c2ffdac650da68"
+  }
+}
