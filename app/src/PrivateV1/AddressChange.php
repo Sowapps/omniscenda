@@ -16,13 +16,14 @@ final class AddressChange
         $delta = $state['portableMoves'] ?? [];
         $registry = $state['pageRegistry'] ?? [];
         $summary = $report = [];
+        $rules = PagePaths::rules($state);
         foreach ($rows as $language => $named) {
             $history = $prior[$language] ?? [];
             $selection = array_keys($eligible[$language] ?? []);
             $fresh = ($state['portableVersion'] ?? null) === 1 ? array_diff($selection, array_keys($history['byId'] ?? [])) : [];
             $old = PagePaths::build($named, $language, $history,
-                PagePaths::selection($named, $language, $history, $eligible[$language] ?? [], $fresh));
-            $offered = $reverse ? $old : PagePaths::build($named, $language, $history, $selection);
+                PagePaths::selection($named, $language, $history, $eligible[$language] ?? [], $fresh, $rules), $rules, isset($state['portableVersion']) ? ($eligible[$language] ?? []) : null);
+            $offered = $reverse ? $old : PagePaths::build($named, $language, $history, $selection, $rules, $eligible[$language] ?? []);
             $claims = $old['bySlug'] + $old['aliases'] + ($state['legacyPaths'] ?? []);
             $paths = $registry[$language] ?? [];
             // Pin computed routes too. Unselected old subjects must not be mistaken for future arrivals.
@@ -30,26 +31,33 @@ final class AddressChange
                 $paths[$field] = $entries + ($paths[$field] ?? []);
             }
             $report[$language] = [];
-            $candidates = PagePaths::candidates($named, $language);
+            $candidates = PagePaths::candidates(array_intersect_key($named, $eligible[$language] ?? []), $language, $rules);
             foreach ($named as $id => $subject) {
                 $from = $old['byId'][$id] ?? null;
                 if ($from === null || isset($old['groups'][$id])) {
                     continue;
                 }
                 $saved = $delta[$language][$id] ?? null;
-                $target = $reverse ? ($saved['from'] ?? $from) : $candidates[$id];
+                $target = $reverse ? ($saved['from'] ?? $from) : ($candidates[$id] ?? null);
                 $reason = match (true) {
                     $reverse && $saved && !PagePaths::retainsMove($old, $subject, $saved['to']) => 'changed',
+                    !$reverse && !isset($eligible[$language][$id]) => 'projection',
                     $target === null => 'insufficient',
                     $from === $target => 'unchanged',
-                    !$reverse && !isset($eligible[$language][$id]) => 'projection',
                     !$reverse && $saved !== null => 'changed',
                     !$reverse && $offered['byId'][$id] !== $target => 'conflict',
                     isset($claims[$target]) && (string)$claims[$target] !== (string)$id => 'conflict',
                     isset($state['legacyPaths'][$target]) && (string)$state['legacyPaths'][$target] !== (string)$id => 'conflict',
                     default => 'move',
                 };
-                $report[$language][] = compact('id', 'from', 'target', 'reason');
+                $entry = compact('id', 'from', 'target', 'reason');
+                if ($reason === 'insufficient' || (!$reverse && $rules && $reason !== 'projection')) {
+                    PagePaths::portable($subject, $language, $rules, $detail);
+                    if ($detail !== 'matched') {
+                        $entry['detail'] = $detail;
+                    }
+                }
+                $report[$language][] = $entry;
                 if ($reason !== 'move') {
                     continue;
                 }

@@ -34,38 +34,51 @@ final class PagePaths
         return $query ? $path . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986) : $path;
     }
 
-    /** A reader-only page can expose its own label but never an extra identifying fact. */
-    public static function agrees(array $read, ?array $export, string $lang): bool
+    public static function rules(array $state): array
     {
-        return self::portable($read, $lang) === self::portable(
-            $export ?? array_replace($read, ['facts'=>[], '_leadRefs'=>[]]), $lang);
+        $revision = $state['slugRevision'] ?? 0;
+        return $revision ? SlugRules::compile(SlugCatalog::revision($state, $revision)['types']) : [];
+    }
+
+    /** A reader-only page can expose its own label but never an extra identifying fact. */
+    public static function agrees(array $read, ?array $export, string $lang, array $rules = []): bool
+    {
+        return self::portable($read, $lang, $rules) === self::portable(
+            $export ?? array_replace($read, ['facts'=>[], '_leadRefs'=>[]]), $lang, $rules);
+    }
+
+    public static function reader(array $state, string $lang, array $read, array $export, array $prior, array $rules): array
+    {
+        $fresh = self::arrivals($state, $lang, $read, $export, $prior, $rules, $eligible);
+        return self::build($read, $lang, $prior, $fresh, $rules, $eligible);
     }
 
     /** Only new unreserved subjects are eligible without a migration preview. */
-    public static function arrivals(array $state, string $lang, array $read, array $export, array $prior): array
+    public static function arrivals(array $state, string $lang, array $read, array $export, array $prior, ?array $rules = null, ?array &$eligible = null): array
     {
         if (($state['portableVersion'] ?? null) !== 1) {
             return [];
         }
+        $rules ??= self::rules($state);
         $eligible = [];
         foreach ($read as $id=>$row) {
-            if (self::agrees($row, $export[$id] ?? null, $lang)) {
+            if (self::agrees($row, $export[$id] ?? null, $lang, $rules)) {
                 $eligible[$id] = true;
             }
         }
-        return self::selection($read, $lang, $prior, $eligible, array_keys(array_diff_key($eligible, $prior['byId'] ?? [])));
+        return self::selection($read, $lang, $prior, $eligible, array_keys(array_diff_key($eligible, $prior['byId'] ?? [])), $rules);
     }
 
     /** A split may involve a prior owner only after rechecking that owner's current evidence. */
-    public static function selection(array $read, string $lang, array $prior, array $eligible, array $ids): array
+    public static function selection(array $read, string $lang, array $prior, array $eligible, array $ids, array $rules = []): array
     {
         $selected = array_intersect_key($eligible, array_fill_keys($ids, true), $read);
         foreach (array_keys($selected) as $id) {
-            $candidate = self::portable($read[$id], $lang);
+            $candidate = self::portable($read[$id], $lang, $rules);
             $owner = $candidate === null ? null : ($prior['bySlug'][$candidate] ?? null);
             if ($owner !== null && isset($eligible[$owner], $read[$owner])
                 && ($prior['byId'][$owner] ?? null) === $candidate
-                && self::portable($read[$owner], $lang) === $candidate) {
+                && self::portable($read[$owner], $lang, $rules) === $candidate) {
                 $selected[$owner] = true;
             }
         }
@@ -75,9 +88,13 @@ final class PagePaths
     /** Project only the addresses of exportable subjects. Never arbitrate offers again on a subset. */
     public static function exported(array $export, string $lang, array $prior, array $readRegistry): array
     {
-        $prior['byId'] = array_intersect_key($readRegistry['byId'], $export) + ($prior['byId'] ?? []);
+        // Keep the reader's chooser when two or more members are themselves exportable.
+        $visible = array_filter($readRegistry['groups'], static fn(array $group): bool =>
+            count(array_intersect_key($export, array_fill_keys($group['members'], true))) >= 2);
+        $prior['groups'] = $visible + ($prior['groups'] ?? []);
+        $prior['byId'] = array_intersect_key($readRegistry['byId'], $export + $visible) + ($prior['byId'] ?? []);
         $prior['aliases'] = $readRegistry['aliases'] + ($prior['aliases'] ?? []);
-        return self::build($export, $lang, $prior);
+        return self::build($export, $lang, $prior, eligible: []);
     }
 
     /**
@@ -91,7 +108,7 @@ final class PagePaths
      * @param list<string> $portableIds
      * @return array{byId: array, bySlug: array, aliases: array, groups: array}
      */
-    public static function build(array $articles, string $lang, array $prior = [], array $portableIds = []): array
+    public static function build(array $articles, string $lang, array $prior = [], array $portableIds = [], array $rules = [], ?array $eligible = null): array
     {
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new InvalidArgumentException('Unsupported page-path locale.');
@@ -123,6 +140,7 @@ final class PagePaths
         $priorGroups = $prior['groups'] ?? [];
         $occupiedIds = $articles + ($prior['byId'] ?? []) + $priorGroups;
         [$previous, $claims] = self::history($prior, $priorGroups);
+        $historical = $claims;
         $paths = [];
         foreach (array_keys($articles) as $id) {
             $owner = 'article:' . $id;
@@ -179,7 +197,7 @@ final class PagePaths
             if (count($members) === 1) {
                 if (isset($selected[$members[0]])
                     && in_array($subjects[$members[0]]['kind'], self::FRENCH_COMMUNE, true)
-                    && self::portable($articles[$members[0]], $lang) === null) {
+                    && self::portable($articles[$members[0]], $lang, $rules) === null) {
                     continue;
                 }
                 $owner = 'article:' . $members[0];
@@ -226,18 +244,37 @@ final class PagePaths
             $occupiedIds[$id] = true;
         }
 
-        self::qualify($articles, $subjects, $lang, $paths, $claims);
+        self::qualify($articles, $subjects, $lang, $paths, $claims, $eligible === null);
         if ($portableIds !== []) {
-            self::placePortable($articles, $lang, $portableIds, $paths, $claims);
+            self::placePortable($eligible === null ? $articles : array_intersect_key($articles, $eligible), $lang, $portableIds, $paths, $claims, $rules);
         }
 
         $byId = $bySlug = $aliases = [];
         foreach ($paths as $owner => $path) {
             $id = explode(':', $owner, 2)[1];
+            // Shorten only new provisional names. Never rename an existing owner on a read.
+            if (($eligible !== null || isset($selected[$id])) && !isset($prior['byId'][$id]) && mb_strlen($path) > 64) {
+                $prefix = rtrim(mb_substr($path, 0, 47), '-');
+                $seed = $path;
+                for ($i = 0; ; ++$i) {
+                    $path = $prefix . '-' . substr(hash('sha256', $seed . ':' . $i), 0, 16);
+                    if (self::available($claims, $path, $owner)) {
+                        break;
+                    }
+                }
+                $claims[$path] = $owner;
+            }
+            if (isset($groups[$id])) {
+                $groups[$id]['slug'] = $path;
+            }
             $byId[$id] = $path;
             $bySlug[$path] = $id;
         }
         foreach ($claims as $slug => $owner) {
+            if (($eligible !== null || $portableIds) && mb_strlen((string)$slug) > 64
+                && !isset($historical[$slug])) {
+                continue;
+            }
             if (isset($paths[$owner]) && !isset($bySlug[$slug]) && !self::reserved((string) $slug)) {
                 $aliases[$slug] = explode(':', $owner, 2)[1];
             }
@@ -254,9 +291,10 @@ final class PagePaths
      * The portable-v1 candidate for one localized, rights-filtered visitor article.
      * A null result keeps the existing route. Availability is decided by build().
      */
-    public static function portable(array $article, string $lang): ?string
+    public static function portable(array $article, string $lang, array $rules = [], ?string &$diagnosis = null): ?string
     {
-        $candidate = self::candidate($article, $lang);
+        $diagnosis = 'missing-fact';
+        $candidate = self::candidate($article, $lang, $rules, $diagnosis);
         if ($candidate === null) {
             return null;
         }
@@ -267,7 +305,15 @@ final class PagePaths
         if ($lang === 'fr' && mb_strlen($candidate) > 64) {
             $candidate = preg_replace('/(?<=-)(?:de|des|du|un|une|le|la|les|d|l|dans)-/', '', $candidate);
         }
-        return mb_strlen($candidate) <= 64 && !self::reserved($candidate) ? $candidate : null;
+        if (mb_strlen($candidate) > 64 || self::reserved($candidate)) {
+            $diagnosis = ($diagnosis === 'unregistered-type' ? 'unregistered-type+' : '')
+                . (mb_strlen($candidate) > 64 ? 'length' : 'reserved');
+            return null;
+        }
+        if ($diagnosis !== 'unregistered-type') {
+            $diagnosis = 'matched';
+        }
+        return $candidate;
     }
 
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
@@ -292,7 +338,7 @@ final class PagePaths
             'élément','type','forme','donnée','tableau','partie','phénomène','objet'], true) ? $type : $match[1];
     }
 
-    private static function candidate(array $article, string $lang): ?string
+    private static function candidate(array $article, string $lang, array $rules, string &$diagnosis): ?string
     {
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new InvalidArgumentException('Unsupported page-path locale.');
@@ -304,6 +350,7 @@ final class PagePaths
             || in_array($kind, ['article', 'subject', 'sujet', 'unknown', 'inconnu', 'unclassified', 'non-classé',
                 'mathématiques', 'mathematics', 'culture-et-arts', 'culture-and-arts', 'optique', 'optics'], true)
             || self::calendarPath((string) ($article['id'] ?? ''), $title, $kind) !== null) {
+            $diagnosis = 'unknown-type';
             return null;
         }
 
@@ -320,6 +367,21 @@ final class PagePaths
                 $base = "$base-$label";
             }
             return self::withQualifier($base, $code);
+        }
+
+        $configured = $rules ? SlugRules::resolve($rules,
+            array_replace($article, ['type'=>self::namingType($article)]), $lang) : null;
+        if ($configured !== null) {
+            if ($configured['candidate'] === null) {
+                $diagnosis = $configured['reason'] === 'conflict' ? 'contradictory-facts' : 'missing-fact';
+                return null;
+            }
+            return self::slug(strtr($configured['candidate'], ['+'=>' plus ', '#'=>' sharp ']));
+        }
+
+        if ($rules && !isset(self::KIND_LABELS[$kind])
+            && !in_array($kind, ['film','film-de-cinéma','discipline-scientifique'], true)) {
+            $diagnosis = 'unregistered-type';
         }
 
         $labels = in_array($kind, ['film-documentaire', 'documentary-film'], true)
@@ -350,6 +412,7 @@ final class PagePaths
             $references[self::slug($fact['value'])] = true;
         }
         if (count($references) > 1) {
+            $diagnosis = 'contradictory-facts';
             return null;
         }
         return $references ? self::withQualifier($base, array_key_first($references)) : $base;
@@ -418,12 +481,12 @@ final class PagePaths
     }
 
     /** Split folded spellings by public text only. Identical names still require distinguishing evidence. */
-    public static function candidates(array $articles, string $lang): array
+    public static function candidates(array $articles, string $lang, array $rules = []): array
     {
         $offers = [];
         $result = [];
         foreach ($articles as $id => $article) {
-            $candidate = $result[$id] = self::portable($article, $lang);
+            $candidate = $result[$id] = self::portable($article, $lang, $rules);
             if ($candidate !== null) {
                 $offers[$candidate][] = $id;
             }
@@ -459,10 +522,10 @@ final class PagePaths
         return $candidate . '-' . substr(hash('sha256', self::normalizedText($article['title'])), 0, 10);
     }
 
-    private static function placePortable(array $articles, string $lang, array $ids, array &$paths, array &$claims): void
+    private static function placePortable(array $articles, string $lang, array $ids, array &$paths, array &$claims, array $rules = []): void
     {
         $selected = array_fill_keys($ids, true);
-        $offers = self::candidates($articles, $lang);
+        $offers = self::candidates($articles, $lang, $rules);
         $counts = array_count_values(array_filter($offers, 'is_string'));
         foreach ($offers as $id => $candidate) {
             $owner = 'article:' . $id;
@@ -685,7 +748,7 @@ final class PagePaths
         $paths[$owner] = $path;
     }
 
-    private static function qualify(array $articles, array $subjects, string $lang, array &$paths, array &$claims): void
+    private static function qualify(array $articles, array $subjects, string $lang, array &$paths, array &$claims, bool $legacy): void
     {
         $candidates = [];
         foreach ($subjects as $id => $subject) {
@@ -697,8 +760,8 @@ final class PagePaths
             $kind = $subject['kind'];
             $label = self::KIND_LABELS[$kind][$lang === 'fr' ? 0 : 1] ?? $kind;
             $stem = $label === null ? $base : "$base-$label";
-            $context = self::context($articles[$id], $articles);
-            $year = self::year($articles[$id]);
+            $context = $legacy ? self::context($articles[$id], $articles) : null;
+            $year = $legacy ? self::year($articles[$id]) : null;
             $candidates[$owner] = [
                 $label === null ? null : $stem,
                 $context === null ? null : "$stem-$context",
