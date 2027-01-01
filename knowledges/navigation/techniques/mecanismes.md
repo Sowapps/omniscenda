@@ -10,5 +10,6 @@
 - [Métier à tisser](../../5c/70/80/92/article-5c70809261222c9f37cb0795/README.md)
 - [Poulie](../../ed/dc/1d/a0/article-eddc1da0ee1348ab38e08651/README.md)
 - [Roue hydraulique](../../a4/7f/5f/65/article-a47f5f65ffd27340252e7927/README.md)
+- [Sérigraphie](../../9f/53/3c/16/article-9f533c164797c8d47cccb41b/README.md)
 - [Treuil](../../dc/04/88/dd/article-dc0488ddac2383facbe89801/README.md)
 - [Vérin hydraulique](../../45/b7/7e/ad/article-45b77ead280ba7098e838b37/README.md)
