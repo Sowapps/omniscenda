@@ -29,7 +29,9 @@ The launcher works from any directory and through a link. It is the only command
 - Track every script the operator uses, with its test and this table, in the same change. Never hand over a file from `local/` or an unpublished branch.
 - Keep one launcher. Extend `adp.sh` when a state is missing instead of adding another script.
 - When a script refuses, it must name the cause. If it can resolve the situation itself, it does so instead of giving instructions.
-- Put a one-off step in a short readable script under `local/scripts/`. Keep experiments there until qualified. Track permanent scripts and tests in Git before retiring the temporary implementation.
+- Check the existing commands and their documented inputs first. Run the matching tool directly. For example, give [note.py](tracking/README.md) the JSON observation on standard input. Pass changing values as data.
+- Write Python in a named `.py` file before running it, including short checks, calculations, supervision and recovery. Never supply Python source through `-c`, standard input, a shell here-document or a generated command string. Apply the same file-first approach to other scripting languages.
+- Put one-off work and unqualified experiments under `local/scripts/`. Before repeating an operation, look for a common responsibility. Extend the existing tool where it belongs or make a reusable command with explicit inputs, a documented result and safe retries. Track permanent scripts, tests and usage together in Git before retiring the temporary implementation.
 - Compare with the SoHub scripts and guide when either project changes its launcher, and record the compared revision above.
 
 ## Checks
