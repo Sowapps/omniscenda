@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Œuvres littéraires](../../../../../navigation/arts/oeuvres-litteraires.md)
 
-Le sonnet est une forme fixe de poésie qui compte normalement quatorze vers. Né en Italie, il a été repris dans plusieurs traditions européennes. En français, sa disposition traditionnelle est de deux quatrains suivis de deux tercets, mais cette organisation n’est pas commune à tous les sonnets. 〔1, 2, 3〕
+Le sonnet est une forme fixe de poésie qui compte normalement quatorze vers. Né en Italie, il a été repris dans plusieurs traditions européennes. En [français](../../../../../21/37/91/58/article-21379158fd4b927223a49c24/README.md), sa disposition traditionnelle est de deux quatrains suivis de deux tercets, mais cette organisation n’est pas commune à tous les sonnets. 〔1, 2, 3〕
 
 ## De l’Italie à la France
 

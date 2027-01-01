@@ -6,7 +6,7 @@ En mathématiques, une échelle logarithmique est une graduation non linéaire d
 
 ## Principe et graduations
 
-La position d’une valeur dépend de son logarithme. Une différence entre deux logarithmes correspond au logarithme du rapport des valeurs : multiplier par un même facteur fait donc avancer de la même distance sur une échelle croissante. Sur une échelle logarithmique décimale, fondée sur le logarithme de base 10, les puissances successives de 10 peuvent servir de repères principaux régulièrement espacés. Quand des repères intermédiaires sont tracés, ils ne découpent pas cet intervalle en écarts numériques égaux s’ils sont à égale distance sur l’axe. Les étiquettes peuvent indiquer les valeurs elles-mêmes, même si leurs positions sont déterminées par leurs logarithmes. 〔1, 2〕
+La position d’une valeur dépend de son [logarithme](../../../../../fd/7f/4f/6b/article-fd7f4f6bb6a31faef00ccc0e/README.md). Une différence entre deux logarithmes correspond au logarithme du rapport des valeurs : multiplier par un même facteur fait donc avancer de la même distance sur une échelle croissante. Sur une échelle logarithmique décimale, fondée sur le logarithme de base 10, les puissances successives de 10 peuvent servir de repères principaux régulièrement espacés. Quand des repères intermédiaires sont tracés, ils ne découpent pas cet intervalle en écarts numériques égaux s’ils sont à égale distance sur l’axe. Les étiquettes peuvent indiquer les valeurs elles-mêmes, même si leurs positions sont déterminées par leurs logarithmes. 〔1, 2〕
 
 ## Graphiques semi-logarithmiques et log-log
 

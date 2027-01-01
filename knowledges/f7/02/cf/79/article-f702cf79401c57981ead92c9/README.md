@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-En géométrie euclidienne plane, la symétrie axiale, ou réflexion par rapport à une droite, est une transformation de tout le plan. La droite choisie, appelée axe, reste fixe point par point. Tout point extérieur à l’axe est envoyé de l’autre côté, à la même distance de la droite et sur la même perpendiculaire. Chaque droite définit ainsi une réflexion. 〔1, 2〕
+En [géométrie euclidienne](../../../../../e8/c1/bf/1b/article-e8c1bf1b56bb66669f175035/README.md) plane, la symétrie axiale, ou réflexion par rapport à une droite, est une transformation de tout le plan. La droite choisie, appelée axe, reste fixe point par point. Tout point extérieur à l’axe est envoyé de l’autre côté, à la même distance de la droite et sur la même perpendiculaire. Chaque droite définit ainsi une réflexion. 〔1, 2〕
 
 ## Construction du point image
 
@@ -10,7 +10,7 @@ Pour construire l’image d’un point hors de l’axe, on trace la perpendicula
 
 ## Distances et composition
 
-La réflexion conserve la distance entre deux points quelconques : c’est une isométrie. Elle inverse toutefois l’orientation. Par exemple, si l’on parcourt les sommets d’un triangle dans le sens des aiguilles d’une montre, leurs images, prises dans le même ordre, se parcourent dans le sens inverse. Appliquer de nouveau la réflexion de même axe ramène chaque point à sa position initiale : on obtient l’identité, la transformation qui ne déplace aucun point. On dit que la réflexion est une involution. Dans le groupe des isométries du plan, où l’on combine les transformations en les appliquant à la suite, une réflexion donnée et l’identité forment donc à elles seules un groupe. 〔1, 3, 4〕
+La réflexion conserve la distance entre deux points quelconques : c’est une isométrie. Elle inverse toutefois l’orientation. Par exemple, si l’on parcourt les sommets d’un [triangle](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md) dans le sens des aiguilles d’une montre, leurs images, prises dans le même ordre, se parcourent dans le sens inverse. Appliquer de nouveau la réflexion de même axe ramène chaque point à sa position initiale : on obtient l’identité, la transformation qui ne déplace aucun point. On dit que la réflexion est une involution. Dans le groupe des isométries du plan, où l’on combine les transformations en les appliquant à la suite, une réflexion donnée et l’identité forment donc à elles seules un groupe. 〔1, 3, 4〕
 
 ## Symétrie d’une figure
 

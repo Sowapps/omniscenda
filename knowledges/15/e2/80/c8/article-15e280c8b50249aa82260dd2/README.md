@@ -18,7 +18,7 @@ La hausse de la salinité a modifié les peuplements de poissons et d’inverté
 
 ## Le désert de l’Aralkoum
 
-Le retrait des eaux a laissé à découvert des sédiments sur lesquels s’est formé le désert de l’Aralkoum. L’érosion par le vent mobilise les poussières de l’ancien fond, dont certaines sont chargées en sel. Le Kazakhstan et l’Ouzbékistan plantent de la végétation sur les terrains exondés pour fixer le sol et limiter les tempêtes de poussière. Une revue publiée en 2023 dans Environmental Management cite notamment le saxaoul, un arbuste adapté aux terrains arides. Elle souligne toutefois que certains sols de l’ancien lac sont trop salés ou trop sableux pour se prêter aux plantations. 〔3, 4〕
+Le retrait des eaux a laissé à découvert des sédiments sur lesquels s’est formé le désert de l’Aralkoum. L’[érosion par le vent](../../../../../32/a2/41/bd/article-32a241bd8534bfee11ae5b68/README.md) mobilise les poussières de l’ancien fond, dont certaines sont chargées en sel. Le Kazakhstan et l’Ouzbékistan plantent de la végétation sur les terrains exondés pour fixer le sol et limiter les tempêtes de poussière. Une revue publiée en 2023 dans Environmental Management cite notamment le saxaoul, un arbuste adapté aux terrains arides. Elle souligne toutefois que certains sols de l’ancien lac sont trop salés ou trop sableux pour se prêter aux plantations. 〔3, 4〕
 
 ## Sources
 

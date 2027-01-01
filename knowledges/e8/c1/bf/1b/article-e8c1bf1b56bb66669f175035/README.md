@@ -10,11 +10,11 @@ Dans les Éléments, Euclide définit les parallèles comme des droites d’un m
 
 ## Les figures du plan
 
-Dans le plan, la géométrie euclidienne étudie notamment les cercles et les triangles. Tous les points d’un cercle sont à la même distance de son centre. Pour un triangle, une construction explique pourquoi la somme des trois angles intérieurs vaut deux angles droits : on mène par un sommet la parallèle au côté opposé. Les angles aux deux autres sommets se retrouvent alors de part et d’autre de l’angle du sommet choisi, et les trois angles forment ensemble un angle plat. Dans un triangle rectangle, le théorème de Pythagore relie les longueurs des côtés : le carré de la longueur du côté opposé à l’angle droit est égal à la somme des carrés des longueurs des deux autres côtés. 〔2, 1〕
+Dans le plan, la géométrie euclidienne étudie notamment les [cercles](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) et les [triangles](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md). Tous les points d’un cercle sont à la même distance de son centre. Pour un triangle, une construction explique pourquoi la somme des trois angles intérieurs vaut deux angles droits : on mène par un sommet la parallèle au côté opposé. Les angles aux deux autres sommets se retrouvent alors de part et d’autre de l’angle du sommet choisi, et les trois angles forment ensemble un angle plat. Dans un triangle rectangle, le théorème de Pythagore relie les longueurs des côtés : le carré de la longueur du côté opposé à l’angle droit est égal à la somme des carrés des longueurs des deux autres côtés. 〔2, 1〕
 
 ## Les figures de l’espace
 
-Dans l’espace, les solides ont une longueur, une largeur et une profondeur. Un prisme, par exemple, a deux bases parallèles de même forme et de mêmes dimensions, reliées par des faces en forme de parallélogrammes. L’étude ne porte pas seulement sur les solides, mais aussi sur la position des droites et des plans. Ainsi, deux plans perpendiculaires à une même droite sont parallèles s’ils sont distincts. 〔3〕
+Dans l’espace, les solides ont une longueur, une largeur et une profondeur. Un prisme, par exemple, a deux bases parallèles de même forme et de mêmes dimensions, reliées par des faces en forme de [parallélogrammes](../../../../../18/b6/0b/9b/article-18b60b9b184f09cd42c40335/README.md). L’étude ne porte pas seulement sur les solides, mais aussi sur la position des droites et des plans. Ainsi, deux plans perpendiculaires à une même droite sont parallèles s’ils sont distincts. 〔3〕
 
 ## La distinction avec les autres géométries
 

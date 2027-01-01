@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-L’impressionnisme est un mouvement pictural né en France dans la seconde moitié du XIXe siècle, autour d’artistes actifs à Paris. Il privilégie les effets changeants de la lumière et de la couleur : plutôt que de fixer chaque détail d’une scène, ses peintres cherchent à rendre l’aspect qu’elle prend à un instant donné. Claude Monet, Berthe Morisot et Camille Pissarro comptent parmi les artistes qui l’ont fait connaître. Le mouvement se manifeste publiquement par huit expositions indépendantes, de 1874 à 1886, qui réunissent des peintres aux démarches diverses. 〔1, 2〕
+L’impressionnisme est un mouvement pictural né en France dans la seconde moitié du XIXe siècle, autour d’artistes actifs à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md). Il privilégie les effets changeants de la lumière et de la couleur : plutôt que de fixer chaque détail d’une scène, ses peintres cherchent à rendre l’aspect qu’elle prend à un instant donné. Claude Monet, Berthe Morisot et Camille Pissarro comptent parmi les artistes qui l’ont fait connaître. Le mouvement se manifeste publiquement par huit expositions indépendantes, de 1874 à 1886, qui réunissent des peintres aux démarches diverses. 〔1, 2〕
 
 ## Un groupe indépendant
 

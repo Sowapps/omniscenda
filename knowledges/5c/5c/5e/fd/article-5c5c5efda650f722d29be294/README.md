@@ -18,7 +18,7 @@ Le pilote chauffe l’air pour accroître la portance. Pour descendre, il peut l
 
 ## Des démonstrations aux vols habités
 
-Joseph et Étienne Montgolfier commencent leurs expériences en 1782. Le 19 septembre 1783, lors d’une démonstration devant Louis XVI à Versailles, le ballon emporte un mouton, un canard et un coq, qui reviennent vivants. Selon le château de Versailles, le ballon, en toile de coton recouverte de papier sur ses deux faces, mesure 18,47 m de haut sur 13,28 m de large. Ce vol avec des animaux précède le premier vol libre habité en montgolfière : le 21 novembre 1783, Jean-François Pilâtre de Rozier et François Laurent d’Arlandes s’envolent de La Muette, à Paris, dans un ballon des frères Montgolfier. 〔3, 1〕
+Joseph et Étienne Montgolfier commencent leurs expériences en 1782. Le 19 septembre 1783, lors d’une démonstration devant Louis XVI à Versailles, le ballon emporte un mouton, un canard et un coq, qui reviennent vivants. Selon le château de Versailles, le ballon, en toile de coton recouverte de papier sur ses deux faces, mesure 18,47 m de haut sur 13,28 m de large. Ce vol avec des animaux précède le premier vol libre habité en montgolfière : le 21 novembre 1783, Jean-François Pilâtre de Rozier et François Laurent d’Arlandes s’envolent de La Muette, à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md), dans un ballon des frères Montgolfier. 〔3, 1〕
 
 ## Sources
 

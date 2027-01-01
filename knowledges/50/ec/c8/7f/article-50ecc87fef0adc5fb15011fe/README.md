@@ -6,7 +6,7 @@ Le pointillisme est une technique de peinture associée au néo-impressionnisme.
 
 ## De l’impressionnisme au pointillisme
 
-Selon la National Gallery de Londres, Seurat cherchait à donner une méthode aux expériences des impressionnistes sur la couleur et la lumière, en s’appuyant sur les théories de la couleur de son époque. Camille Pissarro rencontra un groupe de jeunes artistes qui travaillaient à Paris sous la direction de Georges Seurat. Le néo-impressionnisme désigne le courant dans lequel s’inscrit cette recherche ; le pointillisme désigne la technique qui consiste à poser la peinture par points. 〔1, 2〕
+Selon la National Gallery de Londres, Seurat cherchait à donner une méthode aux expériences des impressionnistes sur la couleur et la lumière, en s’appuyant sur les théories de la couleur de son époque. Camille Pissarro rencontra un groupe de jeunes artistes qui travaillaient à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md) sous la direction de Georges Seurat. Le néo-impressionnisme désigne le courant dans lequel s’inscrit cette recherche ; le pointillisme désigne la technique qui consiste à poser la peinture par points. 〔1, 2〕
 
 ## Les points et la perception des couleurs
 

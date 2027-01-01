@@ -6,11 +6,11 @@ En mécanique, le pendule simple est un oscillateur idéal formé d’une masse 
 
 ## Géométrie et mouvement
 
-Considérer la masse comme ponctuelle revient à négliger ses dimensions. Comme le fil ne s’allonge pas, tant qu’il reste tendu la masse demeure à la même distance du point de suspension et décrit un arc de cercle. Un seul angle, mesuré entre le fil et la verticale descendante, suffit alors à repérer sa position dans le plan. C’est la composante du poids le long de l’arc qui ramène la masse vers le bas : elle dépend du sinus de cet angle. 〔1, 2, 3〕
+Considérer la masse comme ponctuelle revient à négliger ses dimensions. Comme le fil ne s’allonge pas, tant qu’il reste tendu la masse demeure à la même distance du point de suspension et décrit un arc de [cercle](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md). Un seul angle, mesuré entre le fil et la verticale descendante, suffit alors à repérer sa position dans le plan. C’est la composante du poids le long de l’arc qui ramène la masse vers le bas : elle dépend du sinus de cet angle. 〔1, 2, 3〕
 
 ## Énergie et amortissement
 
-En l’absence de frottements, l’énergie mécanique, somme de l’énergie cinétique due au mouvement et de l’énergie potentielle liée à la hauteur, se conserve. Aux extrémités du balancement, la masse s’arrête un instant avant de repartir en sens inverse. Elle gagne de la vitesse en descendant et en perd en remontant. Dans l’air, la résistance dissipe de l’énergie : l’angle maximal atteint de part et d’autre de la verticale diminue progressivement. 〔3, 1〕
+En l’absence de frottements, l’énergie mécanique, somme de l’énergie cinétique due au mouvement et de l’énergie potentielle liée à la hauteur, se conserve. Aux extrémités du balancement, la masse s’arrête un instant avant de repartir en sens inverse. Elle gagne de la [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) en descendant et en perd en remontant. Dans l’air, la résistance dissipe de l’énergie : l’angle maximal atteint de part et d’autre de la verticale diminue progressivement. 〔3, 1〕
 
 ## Période des oscillations
 

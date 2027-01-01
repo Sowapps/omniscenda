@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-Dans le plan euclidien, un parallélogramme est un quadrilatère dont les deux paires de côtés opposés sont parallèles. Ses angles opposés sont égaux et le point de rencontre de ses diagonales est le milieu de chacune. Les Éléments, le traité de géométrie d’Euclide, utilisent le parallélogramme pour comparer les aires de figures à côtés droits. Cette figure sert aussi à représenter l’addition de deux vecteurs, par exemple celle de deux forces appliquées à un même objet. 〔1, 2, 3〕
+Dans le plan euclidien, un parallélogramme est un [quadrilatère](../../../../../7c/f5/c2/da/article-7cf5c2daa7cb261daa815be5/README.md) dont les deux paires de côtés opposés sont parallèles. Ses angles opposés sont égaux et le point de rencontre de ses diagonales est le milieu de chacune. Les Éléments, le traité de géométrie d’Euclide, utilisent le parallélogramme pour comparer les aires de figures à côtés droits. Cette figure sert aussi à représenter l’addition de deux vecteurs, par exemple celle de deux forces appliquées à un même objet. 〔1, 2, 3〕
 
 ## Cas particuliers
 

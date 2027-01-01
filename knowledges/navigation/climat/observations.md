@@ -11,4 +11,5 @@
 - [Niveau moyen des mers](../../52/a6/db/50/article-52a6db50fb0d41a84c610531/README.md)
 - [Pression atmosphérique](../../f7/4e/fa/c2/article-f74efac2263bd5860f32d2c6/README.md)
 - [Température moyenne mondiale](../../2d/1b/b4/48/article-2d1bb4484356b25106230ee3/README.md)
+- [Échelle de Beaufort](../../10/97/89/f4/article-109789f41eb254d2fe0a2424/README.md)
 - [Étendue de la banquise](../../19/50/64/08/article-19506408ca616a02a0832012/README.md)

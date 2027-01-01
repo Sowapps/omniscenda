@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Instruments](../../../../../navigation/techniques/instruments.md)
 
-Un spectroscope décompose la lumière selon sa longueur d’onde. Un spectrographe enregistre le spectre ainsi obtenu et permet de comparer l’intensité lumineuse aux différentes longueurs d’onde. Dans sa forme classique, l’instrument réunit une fente fine, une lentille, un prisme et une lunette par laquelle l’observateur regarde le spectre. Il a permis de reconnaître des éléments chimiques à leur seule lumière, dans une flamme de laboratoire comme dans l’atmosphère du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). 〔1, 2, 3, 4, 5, 6〕
+Un spectroscope décompose la lumière selon sa longueur d’onde. Un spectrographe enregistre le spectre ainsi obtenu et permet de comparer l’intensité lumineuse aux différentes longueurs d’onde. Dans sa forme classique, l’instrument réunit une fente fine, une lentille, un [prisme](../../../../../ee/fb/6a/e8/article-eefb6ae85fba647d36f06061/README.md) et une lunette par laquelle l’observateur regarde le spectre. Il a permis de reconnaître des éléments chimiques à leur seule lumière, dans une flamme de laboratoire comme dans l’atmosphère du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). 〔1, 2, 3, 4, 5, 6〕
 
 ## Information portée par le spectre
 

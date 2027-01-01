@@ -18,7 +18,7 @@ Le guide du facteur d’instruments Yamaha situe l’apparition de la clarinette
 
 ## Ensembles et répertoire
 
-Dans l’orchestre symphonique, les clarinettes sopranos en si bémol et en la peuvent se relayer selon les indications du compositeur. La clarinette basse y tient aussi une place. L’instrument a par ailleurs un répertoire de soliste : Mozart a composé en 1791 un concerto qui exploite le grave d’une clarinette de basset, un modèle dont la tessiture est étendue vers le bas. Carl Maria von Weber a lui aussi écrit des concertos pour clarinette. Hors du répertoire classique, l’instrument se rencontre notamment dans le jazz et la musique klezmer. 〔1, 4, 5〕
+Dans l’[orchestre symphonique](../../../../../ed/9f/d3/9f/article-ed9fd39ffdf1e1025df88440/README.md), les clarinettes sopranos en si bémol et en la peuvent se relayer selon les indications du compositeur. La clarinette basse y tient aussi une place. L’instrument a par ailleurs un répertoire de soliste : Mozart a composé en 1791 un concerto qui exploite le grave d’une clarinette de basset, un modèle dont la tessiture est étendue vers le bas. Carl Maria von Weber a lui aussi écrit des concertos pour clarinette. Hors du répertoire classique, l’instrument se rencontre notamment dans le jazz et la musique klezmer. 〔1, 4, 5〕
 
 ## Sources
 

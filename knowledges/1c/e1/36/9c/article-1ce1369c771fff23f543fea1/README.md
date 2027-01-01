@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-Le théorème de Pythagore est un théorème de géométrie euclidienne qui relie les longueurs des côtés d’un [triangle](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md) rectangle. Le carré de la longueur de l’hypoténuse, le côté opposé à l’angle droit, est égal à la somme des carrés des longueurs des deux côtés qui forment cet angle. Si ces derniers ont pour longueurs a et b et que l’hypoténuse a pour longueur c, l’égalité s’écrit c² = a² + b². 〔1, 2〕
+Le théorème de Pythagore est un théorème de [géométrie euclidienne](../../../../../e8/c1/bf/1b/article-e8c1bf1b56bb66669f175035/README.md) qui relie les longueurs des côtés d’un [triangle](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md) rectangle. Le carré de la longueur de l’hypoténuse, le côté opposé à l’angle droit, est égal à la somme des carrés des longueurs des deux côtés qui forment cet angle. Si ces derniers ont pour longueurs a et b et que l’hypoténuse a pour longueur c, l’égalité s’écrit c² = a² + b². 〔1, 2〕
 
 ## Démonstration par les aires
 

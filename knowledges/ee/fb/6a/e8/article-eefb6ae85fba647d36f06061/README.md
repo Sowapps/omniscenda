@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Optique](../../../../../navigation/physique/optique.md)
 
-Un prisme optique est un composant transparent dont les faces sont planes et dont certaines sont inclinées les unes par rapport aux autres. Il peut dévier un faisceau lumineux par réfraction, c’est-à-dire en changeant sa direction au passage d’un milieu à un autre. Si la déviation varie selon la longueur d’onde, le prisme peut aussi séparer les couleurs d’une lumière blanche. 〔1, 2, 3〕
+Un prisme optique est un composant transparent dont les faces sont planes et dont certaines sont inclinées les unes par rapport aux autres. Il peut dévier un faisceau lumineux par [réfraction](../../../../../ab/8e/bc/7f/article-ab8ebc7fd053152ff46f334e/README.md), c’est-à-dire en changeant sa direction au passage d’un milieu à un autre. Si la déviation varie selon la longueur d’onde, le prisme peut aussi séparer les couleurs d’une lumière blanche. 〔1, 2, 3〕
 
 ## Forme et matériau
 
@@ -18,7 +18,7 @@ Un prisme peut aussi rediriger la lumière par réflexion à l’intérieur de s
 
 ## Les expériences de Newton
 
-En 1672, Isaac Newton décrit une expérience où un premier prisme étale la lumière du Soleil en un spectre. Un écran percé n’en laisse passer qu’une partie vers un second prisme. En sélectionnant successivement différentes parties du spectre, Newton observe qu’elles sont déviées différemment par le second prisme. Il en conclut que la lumière solaire est un mélange de rayons qui ne se réfractent pas tous de la même façon. Dans son traité Opticks, il rapporte également que la réfraction n’a pas changé la couleur de la lumière qu’il avait isolée dans les expériences décrites : le prisme sépare les couleurs de la lumière solaire plutôt que de les produire. 〔6, 4〕
+En 1672, Isaac Newton décrit une expérience où un premier prisme étale la lumière du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) en un spectre. Un écran percé n’en laisse passer qu’une partie vers un second prisme. En sélectionnant successivement différentes parties du spectre, Newton observe qu’elles sont déviées différemment par le second prisme. Il en conclut que la lumière solaire est un mélange de rayons qui ne se réfractent pas tous de la même façon. Dans son traité Opticks, il rapporte également que la réfraction n’a pas changé la couleur de la lumière qu’il avait isolée dans les expériences décrites : le prisme sépare les couleurs de la lumière solaire plutôt que de les produire. 〔6, 4〕
 
 ## Sources
 

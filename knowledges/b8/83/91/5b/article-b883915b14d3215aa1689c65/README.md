@@ -18,7 +18,7 @@ Dans le programme humaniste de l’Italie du XVe siècle, les studia humanitatis
 
 ## Circulation des livres et des savoirs
 
-La recherche des textes anciens et leur enseignement précèdent l’essor de l’imprimerie, qui facilite ensuite leur diffusion. Le parcours des Adages d’Érasme illustre la coopération entre lettrés et imprimeurs : après une première collection publiée à Paris, Érasme prépare avec le concours de plusieurs humanistes italiens un recueil plus ample que publie l’imprimeur Alde Manuce à Venise. Les langues anciennes trouvent aussi place dans de nouveaux établissements : à Louvain, la création d’un collège trilingue est l’occasion d’un débat avec la faculté de théologie, dans lequel Érasme défend l’usage du grec, du latin et de l’hébreu dans l’étude de la théologie. 〔2, 7〕
+La recherche des textes anciens et leur enseignement précèdent l’essor de l’imprimerie, qui facilite ensuite leur diffusion. Le parcours des Adages d’Érasme illustre la coopération entre lettrés et imprimeurs : après une première collection publiée à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md), Érasme prépare avec le concours de plusieurs humanistes italiens un recueil plus ample que publie l’imprimeur Alde Manuce à Venise. Les langues anciennes trouvent aussi place dans de nouveaux établissements : à Louvain, la création d’un collège trilingue est l’occasion d’un débat avec la faculté de théologie, dans lequel Érasme défend l’usage du grec, du latin et de l’hébreu dans l’étude de la théologie. 〔2, 7〕
 
 ## Sources
 

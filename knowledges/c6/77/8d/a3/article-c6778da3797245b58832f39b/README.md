@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-En géomorphologie, un atoll est un récif corallien en anneau qui entoure un lagon. Le terme désigne aussi l’ensemble formé par cette ceinture récifale, le lagon et les îlots que le récif peut porter. Les atolls se rencontrent dans les mers tropicales, surtout dans les océans Pacifique et Indien. Leur taille varie : dans le Pacifique, l’atoll de Funafuti s’étend sur environ 25 km du nord au sud, une longueur qui englobe le lagon et ne correspond pas à une étendue de terre ferme. 〔1, 2〕
+En géomorphologie, un atoll est un [récif corallien](../../../../../0c/79/83/34/article-0c7983347e66f04127e66413/README.md) en anneau qui entoure un lagon. Le terme désigne aussi l’ensemble formé par cette ceinture récifale, le lagon et les îlots que le récif peut porter. Les atolls se rencontrent dans les mers tropicales, surtout dans les océans Pacifique et Indien. Leur taille varie : dans le Pacifique, l’atoll de Funafuti s’étend sur environ 25 km du nord au sud, une longueur qui englobe le lagon et ne correspond pas à une étendue de terre ferme. 〔1, 2〕
 
 ## Ceinture récifale et lagon
 
-L’anneau n’est pas nécessairement fermé. À Funafuti, des passes de différentes profondeurs relient le lagon à la haute mer. Entre ces ouvertures, le platier, partie peu profonde et presque horizontale du récif, se découvre aux plus basses marées. Les îlots n’occupent qu’une partie de ce platier : ils se forment là où s’accumulent les débris produits par le récif et transportés par les vagues, notamment lors des tempêtes. La crête du récif, du côté de l’océan, et le platier dissipent une partie de l’énergie des vagues avant qu’elles n’atteignent les rivages. 〔2, 1〕
+L’anneau n’est pas nécessairement fermé. À Funafuti, des passes de différentes profondeurs relient le lagon à la haute mer. Entre ces ouvertures, le platier, partie peu profonde et presque horizontale du récif, se découvre aux plus basses [marées](../../../../../fa/3d/47/8c/article-fa3d478c762526177622887c/README.md). Les îlots n’occupent qu’une partie de ce platier : ils se forment là où s’accumulent les débris produits par le récif et transportés par les vagues, notamment lors des tempêtes. La crête du récif, du côté de l’océan, et le platier dissipent une partie de l’énergie des vagues avant qu’elles n’atteignent les rivages. 〔2, 1〕
 
 ## Fondations et relief soulevé
 
@@ -14,7 +14,7 @@ Des atolls coralliens se développent sur des reliefs volcaniques sous-marins. L
 
 ## Habitats et usages du lagon
 
-Les eaux peu profondes et abritées du lagon peuvent accueillir des mangroves. Selon les conditions locales, les mangroves peuvent retenir des sédiments et servir d’habitat aux poissons. Le lagon fournit des ressources alimentaires et se prête parfois à l’élevage de coquillages, notamment pour la production de perles. À Ulithi, dans les États fédérés de Micronésie, une étude de 2017 publiée dans PLOS ONE a comparé les poissons et les organismes vivant sur le fond dans des sites soumis à différents degrés d’exposition à l’océan et d’usage humain. Les sites abrités proches des villages, où la pêche était plus accessible, présentaient une biomasse de poissons plus faible que les sites les plus éloignés. Cette comparaison ne permet pas d’attribuer l’écart à la seule pêche : l’exposition du récif et la proximité des habitations variaient aussi selon les sites. 〔1, 4〕
+Les eaux peu profondes et abritées du lagon peuvent accueillir des [mangroves](../../../../../04/e1/9a/d0/article-04e19ad04a4ab9eb0e6dc422/README.md). Selon les conditions locales, les mangroves peuvent retenir des sédiments et servir d’habitat aux poissons. Le lagon fournit des ressources alimentaires et se prête parfois à l’élevage de coquillages, notamment pour la production de perles. À Ulithi, dans les États fédérés de Micronésie, une étude de 2017 publiée dans PLOS ONE a comparé les poissons et les organismes vivant sur le fond dans des sites soumis à différents degrés d’exposition à l’océan et d’usage humain. Les sites abrités proches des villages, où la pêche était plus accessible, présentaient une biomasse de poissons plus faible que les sites les plus éloignés. Cette comparaison ne permet pas d’attribuer l’écart à la seule pêche : l’exposition du récif et la proximité des habitations variaient aussi selon les sites. 〔1, 4〕
 
 ## Mobilité des îlots et montée des eaux
 

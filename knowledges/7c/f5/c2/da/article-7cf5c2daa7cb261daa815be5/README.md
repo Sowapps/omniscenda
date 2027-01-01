@@ -10,7 +10,7 @@ Les sommets qui ne se suivent pas le long du contour sont dits opposés. Les deu
 
 ## Familles de quadrilatères
 
-Le parallélisme des côtés permet de distinguer certaines familles. Dans un parallélogramme, les côtés opposés sont parallèles deux à deux. On peut aussi classer les quadrilatères selon les égalités entre leurs angles ou entre les longueurs de leurs côtés. Ces critères peuvent se combiner : un carré est à la fois un rectangle et un losange. Un autre critère concerne les sommets : un quadrilatère est dit inscriptible s’ils appartiennent tous à un même cercle. 〔1〕
+Le parallélisme des côtés permet de distinguer certaines familles. Dans un [parallélogramme](../../../../../18/b6/0b/9b/article-18b60b9b184f09cd42c40335/README.md), les côtés opposés sont parallèles deux à deux. On peut aussi classer les quadrilatères selon les égalités entre leurs angles ou entre les longueurs de leurs côtés. Ces critères peuvent se combiner : un carré est à la fois un [rectangle](../../../../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md) et un losange. Un autre critère concerne les sommets : un quadrilatère est dit inscriptible s’ils appartiennent tous à un même [cercle](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md). 〔1〕
 
 ## Le parallélogramme des milieux
 

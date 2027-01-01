@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-Dans le plan euclidien, le rectangle se définit comme un quadrilatère dont les quatre angles sont droits. Ses côtés opposés ont la même longueur deux à deux. C’est un [parallélogramme](../../../../../18/b6/0b/9b/article-18b60b9b184f09cd42c40335/README.md) particulier, dont les côtés voisins sont perpendiculaires. Déjà présent dans les Éléments d’Euclide, traité de géométrie de la Grèce antique, il n’existe plus sous cette définition dans la géométrie hyperbolique, l’une des géométries non euclidiennes. 〔1, 2, 3, 4, 5〕
+Dans le plan euclidien, le rectangle se définit comme un [quadrilatère](../../../../../7c/f5/c2/da/article-7cf5c2daa7cb261daa815be5/README.md) dont les quatre angles sont droits. Ses côtés opposés ont la même longueur deux à deux. C’est un [parallélogramme](../../../../../18/b6/0b/9b/article-18b60b9b184f09cd42c40335/README.md) particulier, dont les côtés voisins sont perpendiculaires. Déjà présent dans les Éléments d’Euclide, traité de géométrie de la Grèce antique, il n’existe plus sous cette définition dans la géométrie hyperbolique, l’une des géométries non euclidiennes. 〔1, 2, 3, 4, 5〕
 
 ## Longueurs et aire
 

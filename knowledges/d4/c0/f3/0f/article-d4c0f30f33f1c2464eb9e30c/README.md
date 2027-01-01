@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-L’échelle de Richter est une échelle logarithmique qui sert à estimer la magnitude d’un séisme, c’est-à-dire sa taille, à partir de l’amplitude maximale des ondes enregistrées par un sismographe. Présentée par Charles F. Richter en 1935 pour les séismes du sud de la Californie, elle est à l’origine de la magnitude locale, notée ML. 〔1, 2〕
+L’échelle de Richter est une [échelle logarithmique](../../../../../dc/a2/81/5f/article-dca2815fa328eaf0f80fd9b5/README.md) qui sert à estimer la magnitude d’un séisme, c’est-à-dire sa taille, à partir de l’amplitude maximale des ondes enregistrées par un sismographe. Présentée par Charles F. Richter en 1935 pour les séismes du sud de la Californie, elle est à l’origine de la magnitude locale, notée ML. 〔1, 2〕
 
 ## Mesure et étalonnage
 

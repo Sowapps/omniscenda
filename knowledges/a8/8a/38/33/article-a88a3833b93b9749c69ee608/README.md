@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-Dans le plan euclidien, le carré est un quadrilatère convexe régulier. Ses quatre côtés ont la même longueur et chacun de ses quatre angles est droit. Le carré est aussi un losange, puisque ses quatre côtés ont la même longueur. L’aire de cette figure a donné son nom à une opération de calcul : multiplier un nombre par lui-même, c’est l’élever au carré. La définition dépend toutefois du cadre euclidien : dans les géométries sphérique et hyperbolique, où l’espace est courbe, aucun quadrilatère ne possède quatre angles droits. 〔1, 2, 3, 8, 9〕
+Dans le plan euclidien, le carré est un [quadrilatère](../../../../../7c/f5/c2/da/article-7cf5c2daa7cb261daa815be5/README.md) convexe régulier. Ses quatre côtés ont la même longueur et chacun de ses quatre angles est droit. Le carré est aussi un losange, puisque ses quatre côtés ont la même longueur. L’aire de cette figure a donné son nom à une opération de calcul : multiplier un nombre par lui-même, c’est l’élever au carré. La définition dépend toutefois du cadre euclidien : dans les géométries sphérique et hyperbolique, où l’espace est courbe, aucun quadrilatère ne possède quatre angles droits. 〔1, 2, 3, 8, 9〕
 
 ## Angles et diagonales
 

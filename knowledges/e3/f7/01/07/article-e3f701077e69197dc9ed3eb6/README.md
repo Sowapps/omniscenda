@@ -14,7 +14,7 @@ L’essor des voies qui reliaient la Chine à l’Asie centrale est couramment s
 
 ## Marchandises et échanges culturels
 
-Le nom du réseau évoque le commerce des étoffes de soie produites en Chine et recherchées jusque dans le monde romain. Le géographe allemand Ferdinand von Richthofen a popularisé cette appellation en 1877. La soie n’était qu’une des marchandises transportées : du jade et de la porcelaine circulaient vers l’ouest, tandis que des chevaux et des objets en verre prenaient le chemin inverse. Les échanges ne se limitaient pas aux biens. Au Xinjiang, dans le nord-ouest de la Chine, la circulation s’accompagnait d’apports religieux et de changements dans les pratiques alimentaires. Les populations anciennes de la région disposaient ainsi de blé et d’orge venus de l’ouest de l’Eurasie et de millets venus de l’est. 〔1, 2, 5〕
+Le nom du réseau évoque le commerce des étoffes de soie produites en Chine et recherchées jusque dans le monde romain. Le géographe allemand Ferdinand von Richthofen a popularisé cette appellation en 1877. La soie n’était qu’une des marchandises transportées : du jade et de la [porcelaine](../../../../../ab/9e/e3/36/article-ab9ee33648a773ad2283133b/README.md) circulaient vers l’ouest, tandis que des chevaux et des objets en verre prenaient le chemin inverse. Les échanges ne se limitaient pas aux biens. Au Xinjiang, dans le nord-ouest de la Chine, la circulation s’accompagnait d’apports religieux et de changements dans les pratiques alimentaires. Les populations anciennes de la région disposaient ainsi de blé et d’orge venus de l’ouest de l’Eurasie et de millets venus de l’est. 〔1, 2, 5〕
 
 ## Recompositions et traces
 

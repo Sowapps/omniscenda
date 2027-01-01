@@ -18,7 +18,7 @@ La conservation des angles n’entraîne pas celle des superficies. Plus une ré
 
 ## La variante des cartes en ligne
 
-Le Web Mercator est une variante largement employée par les services de cartographie en ligne. Il applique les formules de la projection sur une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) à des coordonnées définies sur un ellipsoïde, un modèle légèrement aplati de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Pour ces coordonnées, il n’hérite donc pas exactement des propriétés de la projection de Mercator classique : il ne conserve pas rigoureusement les angles locaux et ne représente pas, en général, les loxodromies par des droites. 〔5, 1〕
+Le Web Mercator est une variante largement employée par les services de [cartographie](../../../../../18/80/86/15/article-188086154602f297962cb06b/README.md) en ligne. Il applique les formules de la projection sur une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) à des coordonnées définies sur un ellipsoïde, un modèle légèrement aplati de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Pour ces coordonnées, il n’hérite donc pas exactement des propriétés de la projection de Mercator classique : il ne conserve pas rigoureusement les angles locaux et ne représente pas, en général, les loxodromies par des droites. 〔5, 1〕
 
 ## Sources
 
