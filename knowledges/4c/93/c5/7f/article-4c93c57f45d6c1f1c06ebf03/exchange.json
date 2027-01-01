@@ -1,0 +1,42 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, c’est le point où le prolongement de l’axe de rotation terrestre vers le nord rencontre la sphère céleste.",
+  "navigation": {
+    "trails": {
+      "source-3f0d0fff3fbdf44bed4b456b": {
+        "via": "europepmc",
+        "passage": "PMC8704655 abstract 1",
+        "pmc": "PMC8704655",
+        "doi": "10.3390/s21248276",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2021"
+      },
+      "source-1169756add972efd24a4c460": {
+        "via": "europepmc",
+        "passage": "PMC6138696 body 1",
+        "pmc": "PMC6138696",
+        "doi": "10.1038/s41598-018-32082-1",
+        "journal": "Scientific Reports",
+        "year": "2018"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/objets-celestes",
+  "alias": "pole-nord-celeste",
+  "filename": "article-4c93c57f45d6c1f1c06ebf03.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d0808c530ef014e66ec442942650291bccc01686fa5f8abd1074552ce446ec63",
+    "layout.json": "88922b197cae2b72f06d1444d7bf5f0a57085b2c1b3860ddd2580ad463c83519",
+    "links.json": "ae09ed847fa40c9c4a8bd5a3b7c02dfeb0674c3a46156477bf325b0b42486920",
+    "record.json": "ad29dc11b35d693c742fedb9c417d0f14fbbcfb3117833c8e79c4b25421efa9e"
+  }
+}

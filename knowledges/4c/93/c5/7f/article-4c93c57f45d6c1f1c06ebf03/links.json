@@ -1,0 +1,81 @@
+{
+  "texts": {
+    "df624ae3d267d2a3e8a6c4b16495e728c074d8231b411c31a05c378bea7fcd45": [
+      [
+        85,
+        90,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        141,
+        148,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "46ee225907e45c617d5dce702e52f43a7bf9a334d709cc7b76484dec5ae62700": [
+      [
+        307,
+        315,
+        "article-73059835c2b9a602faed9ea1"
+      ]
+    ],
+    "7ea348e627899e970d83e1a49fe9b940cc4934fa8923aedd5b96edb5f5047004": [
+      [
+        335,
+        342,
+        "article-ff2028f136ea04ae269ccdda"
+      ]
+    ],
+    "c2068ff76f8315b6e8b3228c293389e7d0d2e31380917b8199600a9e8553512e": [
+      [
+        212,
+        218,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        228,
+        232,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ],
+    "2972f0088cbf86a6f6eec982188ede10f0777e9169b39825bea4957e5463a92d": [
+      [
+        135,
+        151,
+        "article-8cd74f7b97e25df9cfc91f9a"
+      ]
+    ]
+  },
+  "refused": {
+    "df624ae3d267d2a3e8a6c4b16495e728c074d8231b411c31a05c378bea7fcd45": [
+      [
+        117,
+        124,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "7ea348e627899e970d83e1a49fe9b940cc4934fa8923aedd5b96edb5f5047004": [
+      [
+        351,
+        358,
+        "article-73059835c2b9a602faed9ea1"
+      ]
+    ],
+    "2972f0088cbf86a6f6eec982188ede10f0777e9169b39825bea4957e5463a92d": [
+      [
+        240,
+        247,
+        "article-e3c110fa22d459185e82652d"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Pôle nord céleste",
+    "proper": false,
+    "forms": [
+      "Pôle nord céleste",
+      "pôle céleste nord",
+      "pôle céleste boréal"
+    ]
+  }
+}

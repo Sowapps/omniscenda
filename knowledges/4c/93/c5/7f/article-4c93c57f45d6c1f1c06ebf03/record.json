@@ -1,0 +1,137 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4c93c57f45d6c1f1c06ebf03",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le pôle nord céleste est le point où le prolongement de l’axe de rotation de la Terre vers le nord rencontre la sphère céleste. Cette sphère imaginaire sert à représenter les directions dans le ciel, indépendamment de la distance des astres. À l’autre extrémité de l’axe, le pôle sud céleste lui fait face.",
+  "leadRefs": [
+    "source-7a52bbd2b132bc73a22c90b7"
+  ],
+  "policy": {
+    "attribution": "Pôle nord céleste",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un repère sur la sphère céleste",
+      "refs": [
+        "source-7a52bbd2b132bc73a22c90b7",
+        "source-9230782ad40abcc4af6cee01"
+      ],
+      "text": "L’équateur céleste, projection de l’équateur terrestre sur la sphère céleste, se situe à mi-chemin entre les deux pôles célestes. Dans le système de coordonnées équatoriales, la déclinaison du pôle nord céleste vaut +90°. Au cours d’une nuit, la rotation de la Terre fait paraître les étoiles du ciel boréal tourner autour de ce point."
+    },
+    {
+      "heading": "De l’horizon à l’étoile Polaire",
+      "refs": [
+        "source-7a52bbd2b132bc73a22c90b7",
+        "source-9230782ad40abcc4af6cee01"
+      ],
+      "text": "À l’équateur terrestre, le pôle nord céleste se trouve sur l’horizon, plein nord. Plus on avance vers le nord, plus il s’élève : sa hauteur angulaire au-dessus de l’horizon est égale à la latitude de l’observateur. Au pôle Nord terrestre, il se trouve au zénith, c’est-à-dire à la verticale de l’observateur. Polaris, ou l’étoile Polaire, est proche du pôle céleste sans se confondre avec lui. Elle permet ainsi de repérer approximativement le nord et d’estimer la latitude dans l’hémisphère Nord."
+    },
+    {
+      "heading": "Un déplacement lent parmi les étoiles",
+      "refs": [
+        "source-78803d81c20f5e867b3a3c93",
+        "source-9230782ad40abcc4af6cee01",
+        "source-3f0d0fff3fbdf44bed4b456b"
+      ],
+      "text": "En comparant ses mesures à des observations plus anciennes, l’astronome grec Hipparque a reconnu que la direction du pôle changeait au fil du temps. Ce déplacement traduit la précession : l’attraction du Soleil et de la Lune sur le renflement équatorial de la Terre fait lentement changer l’orientation de son axe, à la manière de l’axe d’une toupie. Le cycle dure environ 26 000 ans. La proximité de Polaris est donc temporaire. À cette évolution lente se superposent des oscillations plus petites de l’axe, appelées nutations."
+    },
+    {
+      "heading": "La mesure de l’orientation terrestre",
+      "refs": [
+        "source-1169756add972efd24a4c460",
+        "source-3f0d0fff3fbdf44bed4b456b"
+      ],
+      "text": "Pour suivre les variations de l’orientation de la Terre, les géodésiens utilisent l’interférométrie à très longue base : des radiotélescopes éloignés les uns des autres observent les mêmes sources radio situées hors de notre galaxie. Ils comparent la position du pôle céleste intermédiaire, un repère de l’orientation terrestre, déduite des observations à celle calculée à partir du modèle de précession et de nutation adopté par l’Union astronomique internationale. Les écarts indiquent de combien ces deux positions diffèrent. Dans une étude publiée en 2021 dans Sensors, les auteurs ont utilisé ces écarts pour estimer des corrections aux principaux termes de nutation dus à la Lune et au Soleil. Le suivi de l’orientation terrestre permet de relier les coordonnées d’un repère terrestre à celles d’un repère céleste."
+    }
+  ],
+  "slug": "article-4c93c57f45d6c1f1c06ebf03",
+  "sources": [
+    {
+      "edition": "web-4b6ff191696a031b · 2027-01-01 · 6faf9b8efc696861fbc1124fd39040edf27f6572be7352f378e332228784111c",
+      "id": "source-7a52bbd2b132bc73a22c90b7",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above",
+      "policy": {
+        "attribution": "2.1 The Sky Above - Astronomy 2e | OpenStax · web-4b6ff191696a031b · 2027-01-01 · 6faf9b8efc696861fbc1124fd39040edf27f6572be7352f378e332228784111c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2.1 The Sky Above - Astronomy 2e | OpenStax · web-4b6ff191696a031b · 2027-01-01 · 6faf9b8efc696861fbc1124fd39040edf27f6572be7352f378e332228784111c",
+      "url": ""
+    },
+    {
+      "edition": "web-d8d16b81a296bf06 · 2027-01-01 · 11db99ace2a1309a9d7a68a8b60b197233a66be4c154c7c56e398dc18a48edef",
+      "id": "source-9230782ad40abcc4af6cee01",
+      "locator": "https://en.wikipedia.org/wiki/Celestial_pole",
+      "policy": {
+        "attribution": "Celestial pole - Wikipedia · web-d8d16b81a296bf06 · 2027-01-01 · 11db99ace2a1309a9d7a68a8b60b197233a66be4c154c7c56e398dc18a48edef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Celestial pole - Wikipedia · web-d8d16b81a296bf06 · 2027-01-01 · 11db99ace2a1309a9d7a68a8b60b197233a66be4c154c7c56e398dc18a48edef",
+      "url": ""
+    },
+    {
+      "edition": "web-7c555bb8544653b7 · 2027-01-01 · 16a165bed3bdb49e681bf4bd946090ea3a2422c1e376ca6b55d934dd6ac3b59b",
+      "id": "source-78803d81c20f5e867b3a3c93",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/2-2-ancient-astronomy",
+      "policy": {
+        "attribution": "2.2 Ancient Astronomy - Astronomy 2e | OpenStax · web-7c555bb8544653b7 · 2027-01-01 · 16a165bed3bdb49e681bf4bd946090ea3a2422c1e376ca6b55d934dd6ac3b59b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2.2 Ancient Astronomy - Astronomy 2e | OpenStax · web-7c555bb8544653b7 · 2027-01-01 · 16a165bed3bdb49e681bf4bd946090ea3a2422c1e376ca6b55d934dd6ac3b59b",
+      "url": ""
+    },
+    {
+      "edition": "PMC8704655 · 2027-01-01 · 74f31f2857af8aa35d65c2fbca7bd111060887d10bd0a3bae3bf2f6c3c28394a",
+      "id": "source-3f0d0fff3fbdf44bed4b456b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8704655.1/PMC8704655.1.xml",
+      "policy": {
+        "attribution": "The Celestial Frame and the Weighting of the Celestial Pole Offsets in the Computation of VLBI-Based Corrections for the Main Lunisolar Nutation Terms · PMC8704655 · 2027-01-01 · 74f31f2857af8aa35d65c2fbca7bd111060887d10bd0a3bae3bf2f6c3c28394a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Celestial Frame and the Weighting of the Celestial Pole Offsets in the Computation of VLBI-Based Corrections for the Main Lunisolar Nutation Terms · PMC8704655 · 2027-01-01 · 74f31f2857af8aa35d65c2fbca7bd111060887d10bd0a3bae3bf2f6c3c28394a",
+      "url": ""
+    },
+    {
+      "edition": "PMC6138696 · 2027-01-01 · 251b3d85762676be42844f711425cbe268f30c97132973f4565dec2fed428c31",
+      "id": "source-1169756add972efd24a4c460",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6138696.1/PMC6138696.1.xml",
+      "policy": {
+        "attribution": "A new method to improve the prediction of the celestial pole offsets · PMC6138696 · 2027-01-01 · 251b3d85762676be42844f711425cbe268f30c97132973f4565dec2fed428c31",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A new method to improve the prediction of the celestial pole offsets · PMC6138696 · 2027-01-01 · 251b3d85762676be42844f711425cbe268f30c97132973f4565dec2fed428c31",
+      "url": ""
+    }
+  ],
+  "title": "Pôle nord céleste",
+  "type": "Article"
+}
