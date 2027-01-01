@@ -347,6 +347,12 @@ final class PagePaths
             Normalizer::normalize($candidate, Normalizer::FORM_D)));
     }
 
+    private static function retracted(string $lead, string $opening): bool
+    {
+        return preg_match('~\A[,;:–—] *(?:ou|mais|plutôt|voire|en fait|plus (?:exactement|précisément)|non|pas|et non|en réalité)\b~iu',
+            substr($lead, strlen($opening))) === 1;
+    }
+
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
     public static function namingType(array $article, array $rules = []): ?string
     {
@@ -369,12 +375,15 @@ final class PagePaths
         if ($rules && preg_match($subject . '(?:(?:un|une|des|le|la|les) |l[’\x27])'
             . '([\p{L}\p{M}’\x27 -]{1,80}?)(?=[.,;:]| (?:qui|dont|où|pour|composé|composée) )~u', $lead, $phrase)) {
             $label = trim($phrase[1]);
+            if (self::retracted($lead, $phrase[0])) {
+                return $type;
+            }
             if (SlugRules::recognizes($rules, $label)) {
                 return $label;
             }
         }
         $pattern = $subject . '(?:un|une|des) ([\p{L}-]+(?: [\p{L}-]+)?)(?=[.,;:]| (?:qui|dont|où) )~u';
-        if (!preg_match($pattern, $lead, $match) || mb_strlen($match[1]) > 40
+        if (!preg_match($pattern, $lead, $match) || mb_strlen($match[1]) > 40 || self::retracted($lead, $match[0])
             || preg_match('/(?:^| )(?:et|ou|sans|pas|de|du|des|qui|dont|où|que|par|en|sur|à|pour|ne|non)(?: |$)/u', $match[1])) {
             return $type;
         }

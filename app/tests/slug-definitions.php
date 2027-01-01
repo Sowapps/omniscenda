@@ -20,7 +20,11 @@ slugExpect(PagePaths::portable($paragraphs, 'fr', $rules) === 'alpha-interaction
     'A second paragraph does not hide a cited opening class');
 slugExpect(PagePaths::portable(array_replace($row, ['lead'=>"Contexte.\nAlpha est un langage de requête pour le test."]),
     'fr', $rules) === null, 'Never infer from a later paragraph');
-foreach (['Beta est un langage de requête pour Alpha.', 'Alpha ressemble à un langage de requête pour un système.',
+$api = array_replace($row, ['lead'=>'Alpha est un langage de requête pour les interfaces, ou API, de test.']);
+slugExpect(PagePaths::portable($api,'fr',$rules) === 'alpha-langage-de-requete', 'A later acronym is not a retraction');
+foreach (['Alpha est un langage de requête, ou plus exactement un format de données.',
+    'Alpha est un lac, ou plutôt une lagune.',
+    'Alpha est un langage de requête, mais cette définition est erronée.', 'Beta est un langage de requête pour Alpha.', 'Alpha ressemble à un langage de requête pour un système.',
     'Alpha est un langage de requête fictif pour un système.', 'Alpha ne désigne pas un langage de requête.',
     'Alpha est un langage de requête ou un programme.'] as $lead) {
     slugExpect(PagePaths::portable(array_replace($row, compact('lead')),'fr',$rules) === null,
@@ -28,6 +32,11 @@ foreach (['Beta est un langage de requête pour Alpha.', 'Alpha ressemble à un 
 }
 $state['catalog']['one'] = array_replace($state['catalog']['one'], $row);
 unset($state['catalog']['one']['_leadRefs']);
+$unknown = $state;
+$unknown['catalog']['one']['lead'] = 'Description sans classe précise.';
+$kept = AddressChange::propose($unknown, [], false, ['action'=>'activate','revision'=>1,'reason'=>'Check unknown']);
+slugExpect($kept['report']['fr'] === [] && $kept['pending']['fr']['unknown-type'] === ['one'],
+    'An unchanged missing type appears outside the move list');
 $proposal = AddressChange::propose($state, [], false, ['action'=>'activate','revision'=>1,'reason'=>'Use the new class']);
 slugExpect($proposal['registry']['fr']['byId']['one'] === 'alpha-langage-de-requete', 'Real reader projections');
 SlugEdit::install($state, $proposal, 'test');
