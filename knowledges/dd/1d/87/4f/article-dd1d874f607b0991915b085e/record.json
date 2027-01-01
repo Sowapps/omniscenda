@@ -1,0 +1,97 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-dd1d874f607b0991915b085e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En stylistique, l’allitération est une figure de style qui fait revenir un même son consonantique dans des mots rapprochés. Elle se distingue de l’assonance, qui repose sur la répétition de sons vocaliques. Elle se rencontre aussi bien dans les vers qu’en prose.",
+  "leadRefs": [
+    "source-5799e4baa6df0305050e90e7"
+  ],
+  "policy": {
+    "attribution": "Allitération",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le son plutôt que la lettre",
+      "refs": [
+        "source-5799e4baa6df0305050e90e7"
+      ],
+      "text": "L’allitération se repère à la prononciation. Dans le vers de Jean Racine « Pour qui sont ces serpents qui sifflent sur vos têtes ? », le son [s] revient dans « sont », « ces », « serpents », « sifflent » et « sur », bien qu’il ne s’écrive pas toujours de la même façon. À l’inverse, la lettre finale de « vos » n’ajoute pas de [s] dans ce vers."
+    },
+    {
+      "heading": "Place et proximité",
+      "refs": [
+        "source-5799e4baa6df0305050e90e7",
+        "source-691386de93a18096a4aec08c"
+      ],
+      "text": "Le son répété peut se trouver au début, à l’intérieur ou à la fin des mots. Les mots n’ont pas besoin de se suivre immédiatement : dans « jeter feu et flamme », la conjonction sépare les deux mots où revient le son [f]. Dans une étude publiée dans Frontiers in Psychology, des bilingues chinois-anglais lisaient des paires de mots chinois. Pour cette expérience, les chercheurs parlaient d’allitération lorsque les traductions anglaises des deux mots commençaient par le même son."
+    },
+    {
+      "heading": "Effets dans le texte",
+      "refs": [
+        "source-5799e4baa6df0305050e90e7",
+        "source-615d390f93f3b6dab73c6307"
+      ],
+      "text": "La répétition peut marquer le rythme d’une phrase ou faire entendre un écho plus discret. Dans le vers de Racine, le retour du [s] peut évoquer le sifflement que les mots décrivent. Une étude publiée dans les Philosophical Transactions of the Royal Society B range l’allitération parmi les motifs récurrents du langage poétique, aux côtés de la rime et du mètre, c’est-à-dire du rythme réglé des vers. Dans les poèmes, les distiques humoristiques et les proverbes étudiés, des scores plus élevés de répétition formelle étaient associés à des jugements plus favorables des lecteurs sur la facilité à comprendre les textes et sur leur qualité esthétique. Il s’agit d’une facilité perçue, non d’un gain démontré à une épreuve de compréhension. L’association concerne le score global de répétition, pas l’allitération seule."
+    }
+  ],
+  "slug": "article-dd1d874f607b0991915b085e",
+  "sources": [
+    {
+      "edition": "web-b9616e78419fc67d · 2027-01-01 · f3f88292d0e2ad9486aa7c992ecf39d706f4e2d5bc30cf6d557a2e439da4c102",
+      "id": "source-5799e4baa6df0305050e90e7",
+      "locator": "https://fr.wikipedia.org/wiki/Allit%C3%A9ration",
+      "policy": {
+        "attribution": "Allitération — Wikipédia · web-b9616e78419fc67d · 2027-01-01 · f3f88292d0e2ad9486aa7c992ecf39d706f4e2d5bc30cf6d557a2e439da4c102",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Allitération — Wikipédia · web-b9616e78419fc67d · 2027-01-01 · f3f88292d0e2ad9486aa7c992ecf39d706f4e2d5bc30cf6d557a2e439da4c102",
+      "url": ""
+    },
+    {
+      "edition": "PMC8491624 · 2027-01-01 · f1a0ad6e090a7744be67993e09cea6de3f917bc28918e040754575d6571412ad",
+      "id": "source-691386de93a18096a4aec08c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8491624.1/PMC8491624.1.xml",
+      "policy": {
+        "attribution": "Bilingual Brains Learn to Use L2 Alliterations Covertly like Poets: Brain ERP Evidence · PMC8491624 · 2027-01-01 · f1a0ad6e090a7744be67993e09cea6de3f917bc28918e040754575d6571412ad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bilingual Brains Learn to Use L2 Alliterations Covertly like Poets: Brain ERP Evidence · PMC8491624 · 2027-01-01 · f1a0ad6e090a7744be67993e09cea6de3f917bc28918e040754575d6571412ad",
+      "url": ""
+    },
+    {
+      "edition": "PMC10725771 · 2027-01-01 · c5512b7c74472603b8642763b413017643e106143885a14bf2bbf05e2a95789b",
+      "id": "source-615d390f93f3b6dab73c6307",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10725771.1/PMC10725771.1.xml",
+      "policy": {
+        "attribution": "Parallelisms and deviations: two fundamentals of an aesthetics of poetic diction · PMC10725771 · 2027-01-01 · c5512b7c74472603b8642763b413017643e106143885a14bf2bbf05e2a95789b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Parallelisms and deviations: two fundamentals of an aesthetics of poetic diction · PMC10725771 · 2027-01-01 · c5512b7c74472603b8642763b413017643e106143885a14bf2bbf05e2a95789b",
+      "url": ""
+    }
+  ],
+  "title": "Allitération",
+  "type": "Article"
+}

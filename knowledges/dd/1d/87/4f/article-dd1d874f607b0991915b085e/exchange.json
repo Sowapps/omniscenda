@@ -1,0 +1,44 @@
+{
+  "clinical": false,
+  "meaning": "En stylistique, l’allitération est une figure de style qui consiste à répéter un même son consonantique dans des mots rapprochés.",
+  "navigation": {
+    "trails": {
+      "source-5799e4baa6df0305050e90e7": {
+        "passage": "paragraph 3"
+      },
+      "source-691386de93a18096a4aec08c": {
+        "via": "europepmc",
+        "passage": "PMC8491624 abstract 1",
+        "pmc": "PMC8491624",
+        "doi": "10.3389/fpsyg.2021.691846",
+        "journal": "Frontiers in Psychology",
+        "year": "2021"
+      },
+      "source-615d390f93f3b6dab73c6307": {
+        "via": "europepmc",
+        "passage": "PMC10725771 abstract 1",
+        "pmc": "PMC10725771",
+        "doi": "10.1098/rstb.2022.0424",
+        "journal": "Philosophical Transactions of the Royal Society B: Biological Sciences",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/oeuvres-litteraires",
+  "alias": "alliteration",
+  "filename": "article-dd1d874f607b0991915b085e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "25150c98be98656fcd5c93e72e0540e355736e479610ed0b6412c022dd209111",
+    "layout.json": "3196bc9298970705428a4927c390b45e61974110d23912ac3d29269c7cbd9d47",
+    "record.json": "0c9a905a8cc46c348ab4fd711ccef713548207466204ff9baffee2a53592151d"
+  }
+}
