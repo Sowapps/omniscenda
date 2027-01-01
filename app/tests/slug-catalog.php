@@ -13,6 +13,13 @@ function check(bool $ok, string $test): void
     }
 }
 
+foreach (["\u{034F}", "\u{00A0}", '    ', '---', "Foo\nBar"] as $empty) {
+    try {
+        SlugCatalog::reason($empty);
+        throw new LogicException('A reason must be visible.');
+    } catch (InvalidArgumentException) {
+    }
+}
 $home = '/first';
 $draft = json_decode(file_get_contents(dirname(__DIR__) . '/manual/slug-types.json'), true, 32, JSON_THROW_ON_ERROR);
 foreach (['{"types":[],"types":[]}', '{"x":[{"fr":1,"\u0066r":2}]}', '{"types":{}}'] as $bad) {

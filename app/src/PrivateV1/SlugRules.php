@@ -264,9 +264,9 @@ final class SlugRules
         return trim(preg_replace('/\p{Z}+/u', ' ', Normalizer::normalize($folded)));
     }
 
-    private static function isText(mixed $value): bool
+    public static function isText(mixed $value): bool
     {
-        if (!is_string($value) || !preg_match('/[^\p{Z}]/u', $value)
+        if (!is_string($value) || !preg_match('/[\p{L}\p{N}]/u', $value)
             || preg_match('/[<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u', $value)) {
             return false;
         }

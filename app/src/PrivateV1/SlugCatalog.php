@@ -20,7 +20,7 @@ final class SlugCatalog
 
     public static function reason(mixed $value): string
     {
-        if (!is_string($value) || trim($value) === '' || mb_strlen($value) > 400
+        if (!SlugRules::isText($value) || mb_strlen($value) > 400
             || preg_match('/[\p{C}\p{Zl}\p{Zp}]/u', $value)) {
             throw new InvalidArgumentException('Give a brief single-line reason.');
         }
