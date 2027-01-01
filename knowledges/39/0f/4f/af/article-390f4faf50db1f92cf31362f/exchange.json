@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En linguistique, un système d’écriture est un ensemble de signes graphiques et de conventions qui permettent de représenter une langue par écrit.",
+  "navigation": {
+    "trails": {
+      "source-ca05ddeee4e1b013a36173d4": {
+        "via": "europepmc",
+        "passage": "PMC8346946 body 2",
+        "pmc": "PMC8346946",
+        "doi": "10.1016/j.cognition.2021.104771",
+        "journal": "Cognition",
+        "year": "2021"
+      },
+      "source-93371108939d5f72cd804875": {
+        "via": "europepmc",
+        "passage": "PMC4006067 body 4",
+        "pmc": "PMC4006067",
+        "doi": "10.3389/fnhum.2014.00249",
+        "journal": "Frontiers in Human Neuroscience",
+        "year": "2014"
+      },
+      "source-16f632e98b2cab883e839ddb": {
+        "via": "europepmc",
+        "passage": "PMC6328448 body 6",
+        "pmc": "PMC6328448",
+        "doi": "10.3389/fpsyg.2018.02534",
+        "journal": "Frontiers in Psychology",
+        "year": "2018"
+      },
+      "source-a297721b03fd59f1ff52bcdd": {
+        "via": "europepmc",
+        "passage": "PMC3352908 body 1",
+        "pmc": "PMC3352908",
+        "doi": "10.1371/journal.pone.0036030",
+        "journal": "PLoS ONE",
+        "year": "2012"
+      },
+      "source-b8a754b6b25635d7d700adde": {
+        "via": "europepmc",
+        "passage": "PMC12645803 body 15",
+        "pmc": "PMC12645803",
+        "doi": "10.1515/janeh-2024-0027",
+        "journal": "Journal of Ancient near Eastern History",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "langues/ecritures",
+  "alias": "systeme-d-ecriture",
+  "filename": "article-390f4faf50db1f92cf31362f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "600d27db0936ea8dde67848f11ca5fe6fc273ac9b56b5ffd09fc0f0ccb00b912",
+    "layout.json": "8e20d8f30d620898407cef87680a22ae235c623389a62eda7e298bd57f4de474",
+    "links.json": "bf11ff6f948df383c1eddff1f5ea76270c847857b7b6977c8f6854106c1ef53b",
+    "record.json": "373165017909f6d6fc419936f9690cc82cec6820c5b83c91cb3f095b8ab2f941"
+  }
+}
