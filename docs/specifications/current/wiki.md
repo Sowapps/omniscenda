@@ -2,6 +2,8 @@
 
 ## Portable subject addresses
 
+An existing primary with divergent projections that is not derivable from public labels is temporarily masked on read, including translation and redirect destinations, pending an owner correction. The stored owner is unchanged.
+
 An alias on a subject with divergent projections requires a fact-free public destination as well as a public alias. A reversal cannot restore a destination containing a withheld fact when the projections disagree.
 
 Confirming the current primary records an exception for that language alone. When projected offers differ, a manually supplied public title slug can still be added without including any restricted fact.

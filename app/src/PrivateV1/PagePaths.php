@@ -47,10 +47,36 @@ final class PagePaths
             $export ?? array_replace($read, ['facts'=>[], '_leadRefs'=>[]]), $lang, $rules);
     }
 
-    public static function reader(array $state, string $lang, array $read, array $export, array $prior, array $rules): array
+    public static function reader(array $state, string $lang, array $read, array $export, array $prior, array $rules, bool $reserve = false): array
     {
         $fresh = self::arrivals($state, $lang, $read, $export, $prior, $rules, $eligible);
-        return self::build($read, $lang, $prior, $fresh, $rules, $eligible);
+        $registry = self::build($read, $lang, $prior, $fresh, $rules, $eligible);
+        if ($reserve || $eligible === null) {
+            return $registry;
+        }
+        // A newly restricted fact must disappear from redirect destinations immediately.
+        // Leave the stored claim intact for a reviewed correction or restoration of rights.
+        $hidden = array_diff_key(array_intersect_key($read, $prior['byId'] ?? []), $eligible);
+        if (!$hidden) {
+            return $registry;
+        }
+        $claims = SlugEdit::claims($prior, $registry, $state, $read);
+        foreach ($hidden as $id=>$row) {
+            $from = $registry['byId'][$id] ?? null;
+            if ($from === null || self::publicLabel($row, $lang, $from) || self::reserved($from)) {
+                continue;
+            }
+            $base = self::fold(self::slug($row['title']) ?? 'subject');
+            $target = $base;
+            for ($n = 0; !self::editable($target) || (isset($claims[$target]) && $claims[$target] !== (string)$id); ++$n) {
+                $target = 'subject-' . substr(hash('sha256', $id . ':' . $n), 0, 16);
+            }
+            unset($registry['bySlug'][$from], $registry['aliases'][$target]);
+            $registry['aliases'][$from] = (string)$id;
+            $registry['byId'][$id] = $target;
+            $claims[$target] = $registry['bySlug'][$target] = (string)$id;
+        }
+        return $registry;
     }
 
     /** Only new unreserved subjects are eligible without a migration preview. */

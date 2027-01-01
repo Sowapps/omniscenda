@@ -64,6 +64,7 @@ installEdit($pinned, null, true);
 slugExpect(!$pinned['slugExceptions'], 'Undo a policy-only change');
 $restricted = $state;
 $restricted['catalog']['one']['sources'][1]['policy']['export'] = false;
+$beforeCorrection = $restricted;
 refuseEdit($restricted, array_replace($alias, ['slug'=>'athena']));
 installEdit($restricted, $correct + ['slug'=>'athena-deesse']);
 installEdit($restricted, array_replace($alias, ['slug'=>'athena']));
