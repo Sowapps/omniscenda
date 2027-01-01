@@ -11,9 +11,24 @@
         420,
         "article-21379158fd4b927223a49c24"
       ]
+    ],
+    "e859e62db05761a52db653836eaabf707300f405f850a76790bf939730b22d6f": [
+      [
+        270,
+        284,
+        "article-17399ebcb0caf509558b099f"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "ca26709d1d8b96c351290ee8d2557ed2b7ad53b51e5bc56e7334e035c5477303": [
+      [
+        80,
+        94,
+        "article-17399ebcb0caf509558b099f"
+      ]
+    ]
+  },
   "names": {
     "title": "Voile latine",
     "proper": false,
