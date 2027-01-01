@@ -1,0 +1,38 @@
+{
+  "clinical": false,
+  "meaning": "La géométrie plane est une branche des mathématiques qui étudie les figures du plan et leurs propriétés.",
+  "navigation": {
+    "trails": {
+      "source-42aeff22764805d4ed433743": {
+        "passage": "paragraph 1"
+      },
+      "source-dbf34c4674026d5fec04e27b": {
+        "passage": "paragraph 16"
+      },
+      "source-21f012812625e09261ef6281": {
+        "passage": "paragraph 2"
+      },
+      "source-bd5ec5c131d4c9aee2fec9d4": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "geometrie-plane",
+  "filename": "article-c944150fe7f2e915cb12508f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ccec35a571cd8a8e387a9020a4c5ff16fd0c855cb4ac6148c73276e1fcc42ee9",
+    "layout.json": "b4adafd55905f3efaa4828f87c6a1fd75de90d58ec5a0c4d6a082b1617b1ff92",
+    "links.json": "00899cf3eab0466008b0029b0c9df2fabb1fce0cfade6d3a5f5f9e16db5dfb2e",
+    "record.json": "c3358f59a6d46767b363524b83d859c2c85dfbbdb7973213fe6774d85a5b5901"
+  }
+}

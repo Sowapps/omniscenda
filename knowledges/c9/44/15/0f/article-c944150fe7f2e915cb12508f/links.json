@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "f069d6e60f25af78c2e6989c144a9d69cc8690dcd371bbbeba52e47e263782f9": [
+      [
+        161,
+        168,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "351d61fb36586805828075faa2a24f7a8af45727c33bfe41e981fbe4fe5c0271": [
+      [
+        154,
+        162,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "833762619893726040ff655973676f46dbe9eb11bcced404d7e4603fdda40955": [
+      [
+        187,
+        210,
+        "article-e8c1bf1b56bb66669f175035"
+      ]
+    ]
+  },
+  "refused": {
+    "351d61fb36586805828075faa2a24f7a8af45727c33bfe41e981fbe4fe5c0271": [
+      [
+        276,
+        284,
+        "article-5f75ba1c43b26958d99a08c4"
+      ],
+      [
+        285,
+        294,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Géométrie plane",
+    "proper": false,
+    "forms": [
+      "Géométrie plane",
+      "Géométrie du plan",
+      "géométrie du plan"
+    ]
+  }
+}
