@@ -1,9 +1,40 @@
 {
-  "texts": {},
+  "texts": {
+    "d9e0861786541399ca781cde9573df5656fcbf9c4cc4a58cecc620621c309576": [
+      [
+        311,
+        318,
+        "article-6d484cba5299e3eaa8f96c5d"
+      ]
+    ],
+    "1c6783f160e3311b1d057b4f55c8d29f4f272d90d38c2788d74ab7a83cb8508d": [
+      [
+        281,
+        299,
+        "article-736f0915ba00aba330a23538"
+      ],
+      [
+        356,
+        369,
+        "article-200873341bccc72f46e8c45a"
+      ]
+    ],
+    "8cebe53a76de9ba6886ec6716c3cfe614790484ad0c4952810527c4924c8c05e": [
+      [
+        186,
+        192,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Cathédrale Notre-Dame de Chartres",
+    "proper": true,
     "forms": [
+      "Cathédrale Notre-Dame de Chartres",
+      "cathédrale de Chartres",
+      "Notre-Dame de Chartres",
       "Cathédrale de Chartres"
     ]
   }
