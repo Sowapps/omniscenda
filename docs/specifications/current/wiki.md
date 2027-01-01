@@ -2,6 +2,10 @@
 
 ## Portable subject addresses
 
+A recorded reason needs visible text including a letter or a digit. Type proposals reject duplicate JSON keys, including escaped equivalents, default-ignorable characters, invisible formatting controls and purely numeric fact IDs that could change shape in storage.
+
+The local administrator can [list and test type definitions](../../../app/manual/reader.md#type-proposals), including bilingual formats, parent requirements and synonym collisions, and save a new immutable proposal under an installation-specific preview. A proposal alone has no effect on existing links.
+
 The former owner of a competing address is selected again only on current projection agreement. A reversal recognizes an intervening split by its exact public spelling suffix and the retained alias of the stored destination.
 
 The active allocator resolves folded spelling collisions before filtering export. For distinct public titles sharing a candidate of up to 53 characters, it adds a ten-character digest of the normalized public title. Ties and unavailable claims stay unresolved. The former route remains with its original subject. The export projection reuses the visible subjects’ assigned addresses.

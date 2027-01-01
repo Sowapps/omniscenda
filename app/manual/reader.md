@@ -1,5 +1,16 @@
 # V1 reader and reuse
 
+## Type proposals
+
+Use the local instance owner's shell in the application directory, with an explicit private `OS_PRIVATE_HOME`. There is no public write endpoint. The versioned type catalogue uses the instance store and its lock. Keep the receipts and proposals private.
+
+1. Run `php bin/page-addresses.php types list` for the latest and active revision numbers. Use `types show` for the latest definitions or `types show N` to read an older revision. Revision zero is empty.
+2. Start from the [worked example](slug-types.json) for a new instance. Otherwise keep the complete current list, replace the top-level `revision` with `base` set to the latest number, and give the edit a short `reason`. Removing a definition from the list proposes its removal. Add the new type to this list. Omit private data. Use JSON with unique keys, at most 1 MiB.
+3. Use a permanent lowercase `id`, French and English `labels` and unique `synonyms`. Set `parent` to the parent type ID or null. A subtype must repeat all required identity facts of its parent. Declare fact IDs in `requires`. Use 1–64 ASCII letters, digits, dot, underscore or hyphen. Start with a letter or digit and avoid all-digit IDs. Do not include invisible controls or default-ignorable characters. Include `{title}`, `{type}` (the local label) and each required fact exactly once in both language patterns. Patterns are plain text. Supply at least one bilingual example per rule. Its expected values are the exact expanded phrases before conversion into slugs. Examples are tests only.
+4. Run `php bin/page-addresses.php types check < proposal.json`. Inspect additions, removals and changed IDs. Unknown or circular parents, competing names and failing examples invalidate the proposal. Run `php bin/page-addresses.php types save RECEIPT < proposal.json` on the same input and instance. A concurrent change requires another review. Repeating an identical save creates no duplicate. Inspect the saved version with `types show N`.
+
+Saving a proposal leaves the active rules and links alone. To transfer definitions, review the exported type list against the receiving instance and use its own base and receipt.
+
 ## Address changes
 
 Use the application directory, the intended instance's absolute `OS_PRIVATE_HOME`, and its `OS_KNOWLEDGE_HOME`. Run as the local instance owner. The command does not log in to a remote site or touch Git.
