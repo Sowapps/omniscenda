@@ -1,0 +1,130 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-efe101b92c361fd897ba0cdf",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le moulin à vent est une machine dont les ailes, mises en rotation par le vent, entraînent un mécanisme. Il sert notamment à moudre le grain pour obtenir de la farine, mais peut aussi pomper de l’eau, comme à Kinderdijk, aux Pays-Bas.",
+  "leadRefs": [
+    "source-ea07b688830a7b355105f550",
+    "source-8b46637394f5a96c46c0fbd9"
+  ],
+  "policy": {
+    "attribution": "Moulin à vent",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du vent au travail mécanique",
+      "refs": [
+        "source-8b2f2209bcb61dc6900359f1",
+        "source-ea07b688830a7b355105f550",
+        "source-8b46637394f5a96c46c0fbd9"
+      ],
+      "text": "Dans un moulin à grain, le mécanisme transmet la rotation des ailes à une meule qui écrase le grain. Dans un moulin de drainage, cette rotation entraîne un dispositif qui évacue l’eau, par exemple une roue à palettes ou une vis d’Archimède. À Kinderdijk, les meuniers devaient attendre que le vent souffle assez fort pour que les moulins puissent pomper."
+    },
+    {
+      "heading": "Les moulins de drainage de Kinderdijk",
+      "refs": [
+        "source-8b46637394f5a96c46c0fbd9"
+      ],
+      "text": "Dans la région néerlandaise de l’Alblasserwaard, les moulins de Kinderdijk s’inséraient dans un réseau de canaux et d’écluses. Ils évacuaient l’excès d’eau des polders, des terres basses protégées par des digues. Une station de pompage à vapeur, convertie par la suite à l’électricité, a secondé les moulins de l’Overwaard."
+    },
+    {
+      "heading": "Entretien et transmission",
+      "refs": [
+        "source-09bff96d84877d218aca1bdc",
+        "source-8b46637394f5a96c46c0fbd9",
+        "source-d82b118c40e5d2d801e95272"
+      ],
+      "text": "À Kinderdijk, le gestionnaire du site recense dix-neuf moulins conservés à leur emplacement d’origine. Des familles de meuniers habitent une partie d’entre eux et participent à leur entretien courant. En France, la Fédération française des associations de sauvegarde des moulins organise des ouvertures au public qui concernent les moulins à vent comme les moulins à eau. Les démonstrations de meunerie qui accompagnent certaines visites permettent de montrer le travail du moulin, au-delà de son architecture."
+    }
+  ],
+  "slug": "article-efe101b92c361fd897ba0cdf",
+  "sources": [
+    {
+      "edition": "web-f48c5635693c19c0 · 2027-01-01 · bc61230c0d9706f1939ab343d92e4dfa70a0b8bdb7c64d0260391e0dae791250",
+      "id": "source-ea07b688830a7b355105f550",
+      "locator": "https://www.encyclopedia.com/science-and-technology/technology/technology-terms-and-concepts/windmill",
+      "policy": {
+        "attribution": "Windmill | Encyclopedia.com · web-f48c5635693c19c0 · 2027-01-01 · bc61230c0d9706f1939ab343d92e4dfa70a0b8bdb7c64d0260391e0dae791250",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Windmill | Encyclopedia.com · web-f48c5635693c19c0 · 2027-01-01 · bc61230c0d9706f1939ab343d92e4dfa70a0b8bdb7c64d0260391e0dae791250",
+      "url": ""
+    },
+    {
+      "edition": "web-463a971a89873e2f · 2027-01-01 · 24f457a7da302eda6120ba47c9dfc759a2e4448d0b6afc39ea6d0f8407ef20a7",
+      "id": "source-8b46637394f5a96c46c0fbd9",
+      "locator": "https://kinderdijk.nl/en/our-story/",
+      "policy": {
+        "attribution": "Story of Kinderdijk | Living World Heritage · web-463a971a89873e2f · 2027-01-01 · 24f457a7da302eda6120ba47c9dfc759a2e4448d0b6afc39ea6d0f8407ef20a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Story of Kinderdijk | Living World Heritage · web-463a971a89873e2f · 2027-01-01 · 24f457a7da302eda6120ba47c9dfc759a2e4448d0b6afc39ea6d0f8407ef20a7",
+      "url": ""
+    },
+    {
+      "edition": "web-79accd94f2dccfe6 · 2027-01-01 · 11b104ea550977ed2f8b4f758c134c206db83c5c00f5450906a2127603c3a316",
+      "id": "source-8b2f2209bcb61dc6900359f1",
+      "locator": "https://en.wikipedia.org/wiki/Windmill",
+      "policy": {
+        "attribution": "Windmill - Wikipedia · web-79accd94f2dccfe6 · 2027-01-01 · 11b104ea550977ed2f8b4f758c134c206db83c5c00f5450906a2127603c3a316",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Windmill - Wikipedia · web-79accd94f2dccfe6 · 2027-01-01 · 11b104ea550977ed2f8b4f758c134c206db83c5c00f5450906a2127603c3a316",
+      "url": ""
+    },
+    {
+      "edition": "web-64fc4fdb79945887 · 2027-01-01 · 59cbc95ff71a982a798dce88ea909b0cf565047e6bf429e130d894bd6e776252",
+      "id": "source-09bff96d84877d218aca1bdc",
+      "locator": "https://kinderdijk.nl/en/unesco-world-heritage/",
+      "policy": {
+        "attribution": "Kinderdijk is a UNESCO World Heritage Site: invaluable and unique · web-64fc4fdb79945887 · 2027-01-01 · 59cbc95ff71a982a798dce88ea909b0cf565047e6bf429e130d894bd6e776252",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Kinderdijk is a UNESCO World Heritage Site: invaluable and unique · web-64fc4fdb79945887 · 2027-01-01 · 59cbc95ff71a982a798dce88ea909b0cf565047e6bf429e130d894bd6e776252",
+      "url": ""
+    },
+    {
+      "edition": "web-3389b19692d82493 · 2027-01-01 · 661d91182e539286ca6ed30c5284afcd846daa2489d06d3e1797bff74972ab81",
+      "id": "source-d82b118c40e5d2d801e95272",
+      "locator": "https://www.moulinsdefrance.org/nos-actions/moulins-en-fete/",
+      "policy": {
+        "attribution": "Moulins en fête 2027 : les 15 et 16 mai, partout en France · web-3389b19692d82493 · 2027-01-01 · 661d91182e539286ca6ed30c5284afcd846daa2489d06d3e1797bff74972ab81",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Moulins en fête 2027 : les 15 et 16 mai, partout en France · web-3389b19692d82493 · 2027-01-01 · 661d91182e539286ca6ed30c5284afcd846daa2489d06d3e1797bff74972ab81",
+      "url": ""
+    }
+  ],
+  "title": "Moulin à vent",
+  "type": "Article"
+}
