@@ -13,7 +13,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f65a73795528070d9bb0fc25adcdd222a93f238e3c240c37a05a32f927f7609f": [
+      [
+        473,
+        483,
+        "article-3af371494464749aef745652"
+      ]
+    ]
+  },
   "names": {
     "title": "Calendrier julien",
     "proper": false,
