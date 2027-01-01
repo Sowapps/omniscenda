@@ -16,7 +16,7 @@ foreach (['fr','en'] as $lang) {
     slugExpect(str_starts_with(PagePaths::portable($rfc,$lang), 'rfc-99999-'), 'Whole standard number');
     $rfc['title'] = 'RFC 99999 et RFC 99998 — '.str_repeat('texte ',14);
     slugExpect(PagePaths::portable($rfc,$lang) === null, 'No arbitrary choice between standards');
-    foreach (['avec 9111', 'Avec 9111', '— Comparaison avec 9111', '— RFC 9111', 'et 9111'] as $other) {
+    foreach (['avec 9111', 'Avec 9111', '— Comparaison avec 9111', '— RFC 9111', '— Comparaison avec RFC9111', '— Avec X9111', '— Avec /9111', '— HTTP/1.1 et 9111', 'et 9111'] as $other) {
         $rfc['title'] = 'RFC 9110 '.$other.' — Comparaison de deux spécifications';
         slugExpect(PagePaths::portable($rfc,$lang) !== 'rfc-9110-'.($lang === 'fr' ? 'specification-internet' : 'internet-specification'), 'No shared prefix shortcut');
     }

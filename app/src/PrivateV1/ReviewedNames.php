@@ -123,7 +123,7 @@ final class ReviewedNames
         $type = mb_strtolower($type);
         if (in_array($type, ['norme internet', 'spécification internet', 'internet standard', 'internet specification'], true)
             && preg_match('/\ARFC ([1-9][0-9]{0,7}) (?:— (?=\p{L})|(?=\p{Lu}))(.*)\z/u', $title, $number)
-            && !preg_match('~\bRFC\b|(?<![/.\p{L}\d])\d+~iu', $number[2])) {
+            && !preg_match('~RFC|\p{N}~iu', preg_replace('~\bHTTP/(?:1\.[01]|2|3)\b~u', '', $number[2]))) {
             return 'RFC '.$number[1];
         }
         if ($names) {
