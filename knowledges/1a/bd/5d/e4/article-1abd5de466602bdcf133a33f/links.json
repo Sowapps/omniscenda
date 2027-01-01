@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "efc37e8ac025bbbbbc7c0bde3e9708deb18f98ffef73c12490a7dba59502ac96": [
+      [
+        109,
+        129,
+        "article-7286e53fd750ab98bde59024"
+      ]
+    ]
+  },
+  "refused": {
+    "26449c1caafc7ff516f401f9cd731e17a4ff8d8a771715222a38eca4ab90e880": [
+      [
+        186,
+        197,
+        "article-01e7aa313d77811d8060a42b"
+      ]
+    ],
+    "376fcc830803ade464e39a57576a42f3da9e3223fdf5c8c49928cd2218389397": [
+      [
+        475,
+        483,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Aqueduc romain",
+    "proper": false,
+    "forms": [
+      "Aqueduc romain",
+      "aqueducs romains"
+    ]
+  }
+}
