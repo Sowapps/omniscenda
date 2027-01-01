@@ -23,6 +23,30 @@ def analyze(*rows, now=7200, live=True, samples=()):
 
 
 class Stats(unittest.TestCase):
+    def test_namespace_without_pid_proof_only_reports_matching_pulses(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(stats.forge, "HOME", Path(directory)):
+            stats.admissions.append(Path(directory), dict(at=BASE, service="one", limit=1, positions={"r":0},
+                                    slots=["working"], eligible=0, future=0, queue={}))
+            live = row("r", -10, 0, status="running", holder="one")
+            observed = dict(active=None, writer=True, service=None)
+            pulse = dict(writing=1, service="one", seen=BASE)
+            result = stats.slot_report([live], observed, BASE+1, 1, pulse)
+            self.assertIsNone(result["last"])
+            self.assertEqual(result["slots"][0]["state"],"unknown")
+            self.assertEqual(result["reportedSlots"][0]["title"], "r")
+            self.assertEqual(result["reportedSlots"][2]["state"], "disabled")
+            for change in (dict(stopped=True), dict(writing=0), dict(service="old"), dict(seen=0)):
+                self.assertNotIn("reportedSlots", stats.slot_report([live], observed, BASE+1, 1, pulse|change))
+
+    def test_disabled_slots_require_an_explicit_matching_ceiling(self):
+        events = [dict(service="worker", at=t, slots=["working"], limit=1)
+                  for t in (0, 30)]
+        data = stats.admissions.intervals(events, 0, 35, 3, 30)
+        self.assertEqual(data["slotSeconds"][2], {"disabled":30, "unknown":5})
+        self.assertEqual(stats.admissions.places(events[0], 3), ["working","disabled","disabled"])
+        self.assertEqual(stats.admissions.places(dict(events[0],limit=3), 3), ["working"])
+        self.assertEqual(stats.admissions.places(dict(events[0],limit=0), 3), ["working"])
+
     def test_decisions_never_double_count_or_bridge_gaps(self):
         events = [dict(service="worker", at=t, slots=["working", "cpu", "cpu"], constraints=["cpu","disk"])
                   for t in (0, 30, 120)]

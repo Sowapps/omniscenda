@@ -13,7 +13,7 @@ from v1_investigation import measurements, read_private, study_path
 from v1_study_diagnostics import failure_code, live_summary
 
 
-def observation(place, row):
+def observation(place, row, *, verify=False):
     root = place / "studies"
     subject = title_id(row["title"])
     folder = root / subject
@@ -46,6 +46,13 @@ def observation(place, row):
             continue
         state = read_private(study_file)
         ledger = state.get("editorial", {})
+        if verify and row.get("status") == "delivered" and ledger.get("status") == "completed" and ledger.get("article") == row.get("article"):
+            from v1_editorial import approvals, manuscript
+            decisions = approvals(state, manuscript(state))
+            return dict(revision=ledger["approvedRevision"], reviewer=decisions["reviewer"]["approve"],
+                        validator=decisions["validator"]["approve"])
+        if verify:
+            continue
         turns = state["turns"] + [t for group in ("retired", "steps") for step in ledger.get(group, []) for t in step["turns"]]
         last = max(turns, key=lambda t:t.get("started", 0), default={})
         completed = sorted((t for t in turns if t.get("status") == "done"), key=lambda t:t.get("started", 0))
@@ -61,6 +68,8 @@ def observation(place, row):
                              warning=state.get("allowanceWarning"),
                              metrics=observed["totals"], stop={key:value for key, value in state.get("allowanceStop", {}).items()
                                                                  if key in ("remaining", "estimated", "roles", "minimum") and type(value) is int}))
+    if verify:
+        return {}
     return dict(attempts=attempts, observedStudyTokens=spent, delivered=bool(stored.get("delivered")),
                 acquisitionSeconds=stored.get("acquisitionSeconds"), deliverySeconds=stored.get("deliverySeconds"))
 

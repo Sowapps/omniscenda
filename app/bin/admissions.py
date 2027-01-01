@@ -32,6 +32,14 @@ def records(home):
             continue
 
 
+def places(event, size):
+    states = event["slots"][:size]
+    bound = event.get("limit")
+    if type(bound) is int and bound > 0 and len(states) == bound:
+        states.extend(["disabled"] * (size - bound))
+    return states
+
+
 def intervals(events, start, end, slots, pulse):
     """Per-place seconds between observations. Never bridge two services or a missed pulse."""
     totals = [Counter() for _ in range(slots)]
@@ -58,7 +66,7 @@ def intervals(events, start, end, slots, pulse):
         if previous and previous["service"] == event["service"] and t - previous["at"] <= 2 * pulse:
             duration = t - max(cursor, previous["at"])
             if duration > 0:
-                for counter, state in zip(totals, previous["slots"]):
+                for counter, state in zip(totals, places(previous, slots)):
                     counter[state] += duration
         previous = event
         cursor = max(t, cursor)
