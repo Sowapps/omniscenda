@@ -1,0 +1,178 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-cd17ea199094b142fbcc6c76",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La cathédrale Notre-Dame de Chartres est un édifice catholique de style gothique situé au cœur de Chartres, en Eure-et-Loir. Siège de l’évêque et sanctuaire dédié à la Vierge Marie, elle a été rebâtie en grande partie après l’incendie de 1194. Ses trois ensembles de portails sculptés et ses vitraux des XIIe et XIIIe siècles comptent parmi les traits marquants de ce monument inscrit au patrimoine mondial.",
+  "leadRefs": [
+    "source-b3ef2d692dfc8ff42996b3ea",
+    "source-c7feec12c696d1dd5aee8d2d",
+    "source-fcb136ae0cdcb55f32ecc1f2"
+  ],
+  "policy": {
+    "attribution": "Cathédrale Notre-Dame de Chartres",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De la cathédrale romane à l’édifice gothique",
+      "refs": [
+        "source-c7feec12c696d1dd5aee8d2d",
+        "source-b3ef2d692dfc8ff42996b3ea"
+      ],
+      "text": "La cathédrale romane du XIe siècle, dont l’évêque Fulbert avait entrepris la reconstruction, est ravagée par un incendie en 1194. Le chantier gothique conserve les cryptes, les parties déjà bâties des tours de la façade ouest et le portail royal qui s’ouvre entre elles, avec les vitraux qui le surmontent. L’essentiel du gros œuvre est réalisé entre 1194 et 1225. La consécration solennelle de l’église a lieu en 1260."
+    },
+    {
+      "heading": "Plan, voûtes et sculpture",
+      "refs": [
+        "source-b3ef2d692dfc8ff42996b3ea",
+        "source-95f8fdf6af3128ddacae441b"
+      ],
+      "text": "Le plan dessine une croix latine. Le transept forme le bras transversal de l’église, entre la nef et le chœur. Des passages latéraux bordent la nef ; autour du chœur, deux couloirs courbes forment le double déambulatoire. La nef et le double déambulatoire sont couverts de voûtes d’ogives, dont les nervures se croisent. L’emploi conjoint des arcs-boutants, des arcs brisés et des ogives a permis d’agrandir les fenêtres hautes. Le décor sculpté se concentre notamment au portail royal, à l’ouest, et aux extrémités du transept. Les sculptures du portail nord représentent entre autres des épisodes de l’Ancien Testament et de la vie de Marie. Au portail sud, le décor évoque la fin des temps et présente notamment le Christ enseignant."
+    },
+    {
+      "heading": "Lumière et vitraux",
+      "refs": [
+        "source-b7e67651d74fa8745b06a800",
+        "source-b3ef2d692dfc8ff42996b3ea",
+        "source-2030984dfe3fc16b461c18fc"
+      ],
+      "text": "La lumière qui traverse les verres colorés révèle les scènes et les motifs des verrières. Le site de la cathédrale distingue deux bleus dits « de Chartres », l’un associé aux vitraux du XIIe siècle, l’autre à ceux du XIIIe siècle. Les trois panneaux de la Belle Verrière qui représentent la Vierge à l’Enfant ont survécu à l’incendie de 1194, puis ont été intégrés à la verrière du déambulatoire."
+    },
+    {
+      "heading": "Transformations et protection",
+      "refs": [
+        "source-b3ef2d692dfc8ff42996b3ea",
+        "source-fcb136ae0cdcb55f32ecc1f2"
+      ],
+      "text": "Les parties déjà bâties des tours de la façade ouest ont réchappé à l’incendie de 1194. La construction de la tour nord s’est poursuivie après cet incendie. Bien plus tard, en 1506, un incendie a détruit sa flèche en bois. Jehan de Beauce l’a remplacée par une flèche en pierre de style gothique flamboyant. En 1836, un autre incendie a détruit la charpente en bois et la couverture de plomb. Elles ont été remplacées en 1837 par une charpente métallique et une couverture en cuivre, à l’origine de la teinte verte du toit. La cathédrale est classée au titre des monuments historiques et inscrite au patrimoine mondial de l’UNESCO."
+    },
+    {
+      "heading": "Culte et pèlerinage",
+      "refs": [
+        "source-fcb136ae0cdcb55f32ecc1f2",
+        "source-b3ef2d692dfc8ff42996b3ea",
+        "source-b8139b284ef8100f2a6d8644"
+      ],
+      "text": "La cathédrale est aussi une église paroissiale. Elle expose à la vénération une relique connue sous le nom de Voile de la Vierge. Dans le pavement de la nef, le labyrinthe forme un cercle de 12,89 m de diamètre. Un seul chemin, sans embranchement, mène au centre. Le site de la cathédrale annonce que le labyrinthe est ouvert au cheminement le vendredi, du Carême à la Toussaint, sauf le Vendredi saint et sous réserve des célébrations. La cathédrale propose de le parcourir comme un exercice de méditation chrétienne."
+    }
+  ],
+  "slug": "article-cd17ea199094b142fbcc6c76",
+  "sources": [
+    {
+      "edition": "web-a11844d67b380957 · 2027-01-01 · 51c210e04ba27a4226da375a7cc3f8fb7833bff0c77edb257ee0f4db109db391",
+      "id": "source-b3ef2d692dfc8ff42996b3ea",
+      "locator": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Notre-Dame_de_Chartres",
+      "policy": {
+        "attribution": "Cathédrale Notre-Dame de Chartres — Wikipédia · web-a11844d67b380957 · 2027-01-01 · 51c210e04ba27a4226da375a7cc3f8fb7833bff0c77edb257ee0f4db109db391",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cathédrale Notre-Dame de Chartres — Wikipédia · web-a11844d67b380957 · 2027-01-01 · 51c210e04ba27a4226da375a7cc3f8fb7833bff0c77edb257ee0f4db109db391",
+      "url": ""
+    },
+    {
+      "edition": "web-d29a887fe3dde7ed · 2027-01-01 · b5f39710e46b94fc83fe47e0dd1fd6fea873fa50db7c98d994374b34d1ae3668",
+      "id": "source-c7feec12c696d1dd5aee8d2d",
+      "locator": "https://www.cathedrale-chartres.org/cathedrale/monument/larchitecture/",
+      "policy": {
+        "attribution": "L'Architecture | Cathédrale de Chartres · web-d29a887fe3dde7ed · 2027-01-01 · b5f39710e46b94fc83fe47e0dd1fd6fea873fa50db7c98d994374b34d1ae3668",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "L'Architecture | Cathédrale de Chartres · web-d29a887fe3dde7ed · 2027-01-01 · b5f39710e46b94fc83fe47e0dd1fd6fea873fa50db7c98d994374b34d1ae3668",
+      "url": ""
+    },
+    {
+      "edition": "web-9dc05ac16cf62228 · 2027-01-01 · 93aa30433adeda7a3eca71636ce5475e54f9dceb257c959a739796ce6609bf48",
+      "id": "source-fcb136ae0cdcb55f32ecc1f2",
+      "locator": "https://www.cathedrale-chartres.org/cathedrale/monument/lieu-dexception/",
+      "policy": {
+        "attribution": "Lieu d'exception | Cathédrale de Chartres · web-9dc05ac16cf62228 · 2027-01-01 · 93aa30433adeda7a3eca71636ce5475e54f9dceb257c959a739796ce6609bf48",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lieu d'exception | Cathédrale de Chartres · web-9dc05ac16cf62228 · 2027-01-01 · 93aa30433adeda7a3eca71636ce5475e54f9dceb257c959a739796ce6609bf48",
+      "url": ""
+    },
+    {
+      "edition": "web-8ab3a07715128a61 · 2027-01-01 · b22dec028a62a9dc52ec836f2613ad95a19eaefb13b70ac3f54feb30cb21ed6b",
+      "id": "source-95f8fdf6af3128ddacae441b",
+      "locator": "https://www.cathedrale-chartres.org/cathedrale/monument/les-sculptures/",
+      "policy": {
+        "attribution": "Les Sculptures | Cathédrale de Chartres · web-8ab3a07715128a61 · 2027-01-01 · b22dec028a62a9dc52ec836f2613ad95a19eaefb13b70ac3f54feb30cb21ed6b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les Sculptures | Cathédrale de Chartres · web-8ab3a07715128a61 · 2027-01-01 · b22dec028a62a9dc52ec836f2613ad95a19eaefb13b70ac3f54feb30cb21ed6b",
+      "url": ""
+    },
+    {
+      "edition": "web-99d23c6bbc0af574 · 2027-01-01 · 865dfe8797a0f08d0dab00b27aa4a918b7e8999c666fff3b39843228b27bd744",
+      "id": "source-b7e67651d74fa8745b06a800",
+      "locator": "https://www.cathedrale-chartres.org/cathedrale/monument/les-vitraux/",
+      "policy": {
+        "attribution": "Les Vitraux | Cathédrale de Chartres · web-99d23c6bbc0af574 · 2027-01-01 · 865dfe8797a0f08d0dab00b27aa4a918b7e8999c666fff3b39843228b27bd744",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les Vitraux | Cathédrale de Chartres · web-99d23c6bbc0af574 · 2027-01-01 · 865dfe8797a0f08d0dab00b27aa4a918b7e8999c666fff3b39843228b27bd744",
+      "url": ""
+    },
+    {
+      "edition": "web-03ffb1776a580da0 · 2027-01-01 · 29967ee501a0a259875ddcd13e58ddc2d0dbf16cc03d1fa4d40f04a1a346347e",
+      "id": "source-2030984dfe3fc16b461c18fc",
+      "locator": "https://fr.wikipedia.org/wiki/Notre-Dame_de_la_Belle_Verri%C3%A8re",
+      "policy": {
+        "attribution": "Notre-Dame de la Belle Verrière — Wikipédia · web-03ffb1776a580da0 · 2027-01-01 · 29967ee501a0a259875ddcd13e58ddc2d0dbf16cc03d1fa4d40f04a1a346347e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Notre-Dame de la Belle Verrière — Wikipédia · web-03ffb1776a580da0 · 2027-01-01 · 29967ee501a0a259875ddcd13e58ddc2d0dbf16cc03d1fa4d40f04a1a346347e",
+      "url": ""
+    },
+    {
+      "edition": "web-9a028eae11b35842 · 2027-01-01 · 47598c9f8132cde20ee845d358a6d990c31a09334bff992f8842bc7ef1be5cec",
+      "id": "source-b8139b284ef8100f2a6d8644",
+      "locator": "https://www.cathedrale-chartres.org/cathedrale/monument/le-labyrinthe/",
+      "policy": {
+        "attribution": "Le Labyrinthe | Cathédrale de Chartres · web-9a028eae11b35842 · 2027-01-01 · 47598c9f8132cde20ee845d358a6d990c31a09334bff992f8842bc7ef1be5cec",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le Labyrinthe | Cathédrale de Chartres · web-9a028eae11b35842 · 2027-01-01 · 47598c9f8132cde20ee845d358a6d990c31a09334bff992f8842bc7ef1be5cec",
+      "url": ""
+    }
+  ],
+  "title": "Cathédrale Notre-Dame de Chartres",
+  "type": "Article"
+}

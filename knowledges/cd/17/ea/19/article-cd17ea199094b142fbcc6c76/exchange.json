@@ -1,0 +1,38 @@
+{
+  "clinical": false,
+  "meaning": "La cathédrale Notre-Dame de Chartres est un édifice religieux de l’architecture gothique situé à Chartres, en Eure-et-Loir.",
+  "navigation": {
+    "trails": {
+      "source-c7feec12c696d1dd5aee8d2d": {
+        "passage": "paragraph 1"
+      },
+      "source-fcb136ae0cdcb55f32ecc1f2": {
+        "passage": "paragraph 1"
+      },
+      "source-b7e67651d74fa8745b06a800": {
+        "passage": "paragraph 1"
+      },
+      "source-b8139b284ef8100f2a6d8644": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/monuments",
+  "alias": "cathedrale-notre-dame-de-chartres",
+  "filename": "article-cd17ea199094b142fbcc6c76.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8fc515812e22c18a6c7e630ca26e19a3e9cdb51647b2be618786cfd5ea1b2cc1",
+    "layout.json": "02db0164092d0a9bc39a4dab19437020f8f974e2987d7a38844b733d3f121a9d",
+    "links.json": "414af8c3a7ac375acab99f0ace447f8511918a4f9e61bdf70bcd068c8f560fac",
+    "record.json": "f5d7c51210d45bae1948d1c981786e80850fb690d1650d8ea95e8f080d6b8b51"
+  }
+}
