@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En génie civil, c’est un type de pont dont le tablier est soutenu par des câbles obliques directement reliés à des pylônes.",
+  "navigation": {
+    "trails": {
+      "source-713c324490b76facd36fa0f5": {
+        "via": "europepmc",
+        "passage": "PMC10096387 body 8",
+        "pmc": "PMC10096387",
+        "doi": "10.3390/ma16072890",
+        "journal": "Materials",
+        "year": "2023"
+      },
+      "source-ed4357bcfaad2ff2d17f9da5": {
+        "via": "europepmc",
+        "passage": "PMC5455896 body 1",
+        "pmc": "PMC5455896",
+        "doi": "10.3390/ma7064854",
+        "journal": "Materials",
+        "year": "2014"
+      },
+      "source-8e28a76b4fa024ad134e850d": {
+        "via": "europepmc",
+        "passage": "PMC4065720 abstract 1",
+        "pmc": "PMC4065720",
+        "doi": "10.1155/2014/936832",
+        "journal": "The Scientific World Journal",
+        "year": "2014"
+      },
+      "source-66a2d5b4297af5a87002ac57": {
+        "via": "europepmc",
+        "passage": "PMC9100261 body 5",
+        "pmc": "PMC9100261",
+        "doi": "10.3390/s22093247",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2022"
+      },
+      "source-c15c841e31557f87033cf1be": {
+        "via": "europepmc",
+        "passage": "PMC7070878 abstract 1",
+        "pmc": "PMC7070878",
+        "doi": "10.3390/s20041228",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/ponts",
+  "alias": "pont-a-haubans",
+  "filename": "article-5512f6a46555b87f0100b822.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "71ad84e08f5351528df8eb8ab3d1eda0330489f6ea419bcc646783318b13a5c8",
+    "layout.json": "382a5b8ccd80b5de976cd34de52ed272f45a2d3c9dc9b6e7cf984bc404f46d01",
+    "links.json": "e5733dd3d3889091b4a953f2ff8ee46676cdf21a0a116bf8a14a7b8c2941ac8d",
+    "record.json": "2d44332d8c644b92a0cb1c72f9a84b29afdebbc87a1b8ce37c8bdc3e3e2f42ee"
+  }
+}
