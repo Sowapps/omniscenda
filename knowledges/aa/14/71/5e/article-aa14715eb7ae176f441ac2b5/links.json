@@ -1,9 +1,39 @@
 {
-  "texts": {},
+  "texts": {
+    "c857be47692069e22895781f7e106f44e97ea61fd9dea30db8bd34df34ebb2b8": [
+      [
+        115,
+        122,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "81cf9bdec37f51631d6a5f773c8be67b02611c5c9ef183598fe3ee1b94246351": [
+      [
+        3,
+        9,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "6a138477de6c35aead30856ec11fad58f8ae9f4f5bbcaad3c3be1dfbb321b154": [
+      [
+        513,
+        521,
+        "article-73059835c2b9a602faed9ea1"
+      ],
+      [
+        846,
+        851,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Projection stéréographique",
+    "proper": false,
     "forms": [
+      "Projection stéréographique",
+      "projections stéréographiques",
       "stéréographie"
     ]
   }
