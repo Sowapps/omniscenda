@@ -1,0 +1,39 @@
+{
+  "clinical": false,
+  "meaning": "La trigonométrie sphérique est la branche de la géométrie qui étudie les relations entre les angles et les longueurs des côtés des triangles sphériques.",
+  "navigation": {
+    "trails": {
+      "source-a21fa8fc571560dfd6e02e75": {
+        "passage": "paragraph 1"
+      },
+      "source-df7e87f76775d45bc9735238": {
+        "passage": "paragraph 1"
+      },
+      "source-6bdf7a9f90d6b8879813ad39": {
+        "via": "europepmc",
+        "passage": "PMC8079416 abstract 1",
+        "pmc": "PMC8079416",
+        "doi": "10.1038/s41598-021-88483-2",
+        "journal": "Scientific Reports",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "trigonometrie-spherique",
+  "filename": "article-e8ff17d8286ab78e2838161a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "32c10acd003c82333e839416b66cf276283ff0ab324ab4a656ccd997f005f3b4",
+    "layout.json": "58abfda1c6afdcd6bbc2b550ca67a95d44466d0471b957d45c31e01a93a000c3",
+    "record.json": "5b004bcd35ce77187160c94a364fe75e01643a3c0c17ca2b57345cfebfbdba70"
+  }
+}
