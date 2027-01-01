@@ -1,0 +1,27 @@
+{
+  "texts": {
+    "a20e6fb768e9ac0e18801b8926cd7570dd8ce3ae91f716e7e0e1cd562456b8ef": [
+      [
+        288,
+        293,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "refused": {
+    "43e2d96f88c9d03f9a9f9a2cb9bf01207954a39134a2a8e5f4165b506995a82e": [
+      [
+        186,
+        193,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Pointillisme",
+    "proper": false,
+    "forms": [
+      "Pointillisme"
+    ]
+  }
+}
