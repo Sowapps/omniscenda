@@ -32,6 +32,10 @@ def evidence(place, row, installed, exchange, local, remote):
         committed = not dossier.withdrawn and dossier.entry["article"] == article
     confirmed = bool(committed and local.get(key) and local[key] == remote.get(key))
     return dict(article=key, revision=revision, approval=approved, installed=serving,
+                missingTurns=decision.get("missingTurns"), unavailableAttempts=decision.get("unavailableAttempts"),
+                partialStages=decision.get("partialStages"),
+                deliveryAttempt=decision.get("deliveryAttempt"), acquisitionSeconds=decision.get("acquisitionSeconds"),
+                deliverySeconds=decision.get("deliverySeconds"),
                 local=committed, remote=confirmed, verified=approved and confirmed)
 
 
@@ -54,7 +58,7 @@ def verify(place, report):
     remote = folders(exchange, sent, keys)
     rows = []
     for row in report["rows"]:
-        result = {k:row[k] for k in ("id","title","status","seconds","tokens","reason") if k in row}
+        result = {k:row[k] for k in ("id","title","status","started","updated","seconds","tokens","reason") if k in row}
         if row["status"] == "delivered":
             try:
                 result.update(evidence(place, row, installed, exchange, local, remote))

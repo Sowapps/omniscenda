@@ -4,7 +4,7 @@ python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | 
 python3 -IB scripts/dev/knowledges.py diagnose [TITLE-OR-REQUEST ...]
 python3 -IB scripts/dev/knowledges.py stats [--days N] [--csv]
 python3 -IB scripts/dev/knowledges.py settings [--provider codex|claude|inherit --writers 1|2|3]
-python3 -IB scripts/dev/knowledges.py campaign verify NAME
+python3 -IB scripts/dev/knowledges.py campaign verify|measure NAME
 python3 -IB scripts/dev/knowledges.py pace [work | rest]
 python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] | answer REQUEST | allow REQUEST [NUMBER ...]
 python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
@@ -352,7 +352,7 @@ def main():
         from knowledge_service import Service
         import title_campaign
         parser = argparse.ArgumentParser(description="Manage one bounded OS title campaign")
-        parser.add_argument("operation", choices=("submit","report","verify"))
+        parser.add_argument("operation", choices=("submit","report","verify","measure"))
         parser.add_argument("value", help="JSON file for submit, campaign name for report")
         args = parser.parse_args(sys.argv[2:])
         os.environ.update(environment())
@@ -366,9 +366,12 @@ def main():
                         or not holds_roles(sign.get("pid"))):
                     sys.exit("Campaign not submitted. Start the intended OS service first.")
                 result = title_campaign.command(Service(HOME),args.operation,payload)
-        elif args.operation == "verify":
+        elif args.operation in ("verify","measure"):
             from campaign_receipts import verify
             result = verify(PLACE, title_campaign.command(Service(HOME),"report",payload))
+            if args.operation == "measure":
+                from knowledge_stats import campaign_measures
+                result = campaign_measures(result, HOME, int(time.time()))
         else:
             result = title_campaign.command(Service(HOME),args.operation,payload)
         print(json.dumps(result,ensure_ascii=False))

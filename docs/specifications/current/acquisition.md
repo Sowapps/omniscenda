@@ -14,6 +14,12 @@ The writer warns on a tight time or token forecast. A positive measured balance 
 
 ## FORGE acquisition statistics and continuity
 
+When a reader's structured answer is incomplete, OS retains the reason and gives it to that role on the next authorized replacement for the same text. If a reader marked an earlier correction unresolved but supplied no request, OS identifies the checklist entries to reassess. A saved assignment retains its input. Editorial requirements and authorization limits remain unchanged.
+
+The campaign splits positive token receipts with missing study turns or inaccessible prior attempts from those with full study coverage. It checks retained reservations in the outline and its review and explicit missing counters in delivery receipts. It retains partial observed totals separately and excludes missing or zero receipts from the mean. This checks recorded turns, without assuming coverage of invisible provider work or gaps older receipts never tracked.
+
+The [campaign measurement](../../../scripts/dev/README.md#campaigns) counts distinct subjects with revalidated delivery evidence. Its observation window starts at registration and ends at the last recorded outcome once intake and writing are over. The clock hours and rolling hour use the time of local delivery for the subjects confirmed on the remote branch. The dedicated title command records CPU time and optional storage counters on the successful attempt up to local delivery. These exclude earlier attempts and the separate exchange. No counter is inferred from host pressure.
+
 The lower positive ceiling wins when the process inherits one. Campaign verification labels queue counts separately and validates each selected directory with the exchange reader before comparing it to the last observed remote directory.
 
 The [campaign tools](../../../scripts/dev/README.md#campaigns) preserve the provider and writer limit for subsequent launches without restarting the current writer. Recorded limits distinguish disabled places from missing observations. If the process ID is inaccessible, consistent fresh service and queue evidence can still identify reported slots separately. Confirmed ownership remains unknown.
