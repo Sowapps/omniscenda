@@ -30,9 +30,13 @@ foreach (['fr','en'] as $lang) {
     $subject = $painting + ['id'=>'gallery'];
     $prior = PagePaths::build(['gallery'=>$subject], $lang, [], ['gallery']);
     $old = $prior['byId']['gallery'];
-    $subject['_publicGroup'] = 'another/group';
-    $current = PagePaths::reader(['portableVersion'=>1], $lang, ['gallery'=>$subject], [], $prior, []);
-    slugExpect($current['byId']['gallery'] === 'la-joconde' && $current['aliases'][$old] === 'gallery', 'Lost class, preserved ownership');
+    foreach ([['_publicGroup'=>'another/group'], ['type'=>'Article'], ['type'=>'Unknown']] as $loss) {
+        $current = PagePaths::reader(['portableVersion'=>1], $lang, ['gallery'=>array_replace($subject,$loss)], [], $prior, []);
+        slugExpect($current['byId']['gallery'] === 'la-joconde' && $current['aliases'][$old] === 'gallery', 'Lost class, preserved ownership');
+        $pinned = ['portableVersion'=>1, 'slugExceptions'=>[$lang=>['gallery'=>true]]];
+        $fixed = PagePaths::reader($pinned, $lang, ['gallery'=>array_replace($subject,$loss)], [], $prior, []);
+        slugExpect($fixed['byId']['gallery'] === $old, 'Keep reviewed exceptions');
+    }
 }
 slugExpect(PagePaths::portable(['title'=>'Beta','type'=>'Optical phenomenon'],'fr') === 'beta-phenomene-optique', 'Unique reverse class');
 slugExpect(ReviewedNames::pair('river', 'fr') === null, 'No invented meaning for ambiguous English');

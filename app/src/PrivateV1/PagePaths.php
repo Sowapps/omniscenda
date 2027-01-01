@@ -60,8 +60,8 @@ final class PagePaths
         // Leave the stored claim intact for a reviewed correction or restoration of rights.
         $hidden = array_diff_key(array_intersect_key($read, $prior['byId'] ?? []), $eligible);
         foreach (array_intersect_key($read, $prior['byId'] ?? [], $eligible) as $id=>$row) {
-            if (ReviewedNames::broad($row['type'] ?? '') && ReviewedNames::binding($row) === null
-                && empty($state['slugExceptions'][$lang][$id]) && self::portable($row, $lang, $rules) === null) {
+            if (empty($state['slugExceptions'][$lang][$id])
+                && self::portable($row, $lang, $rules, $reason) === null && $reason === 'unknown-type') {
                 $hidden[$id] = $row;
             }
         }
