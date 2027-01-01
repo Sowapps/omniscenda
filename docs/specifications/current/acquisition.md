@@ -8,6 +8,8 @@ A [bounded watch](../../../scripts/dev/README.md#overnight-continuity) can sampl
 
 Automatic recovery verifies the request IDs and titles in a queue transaction under the start/stop lock until the service acquires its locks. The FORGE child waits for explicit start confirmation on a pipe. If its launcher disappears before confirming both roles it releases the locks without initiating work. A stop addresses the verified owner of both locks even if the launcher's PID receipt was lost. A pulse from any other process cannot confirm activity. Hourly results distinguish sampled writer counts from reconstructed intervals. Duplicate deliveries do not inflate coverage or writer time.
 
+An explicit resume flushes the confirmation byte before removing the stop marker. The service waits for pipe closure and checks that the marker is absent. If the launcher dies before the removal, both the child and automatic recovery respect the outstanding pause.
+
 ## Diagnosing a writing
 
 The [supervisor command](../../../scripts/dev/README.md#diagnose-acquisitions) joins the authorized schedule projection to the private study receipts. It reports measured values, safe reason codes, unresolved technical interruptions and saved progress, without invoking a client or restarting work. An older missing reason is unknown even if the last research counter equals a former ceiling.

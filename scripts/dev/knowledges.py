@@ -143,7 +143,8 @@ def launch_service(*, resuming=False):
             raise SystemExit("Another writer holds the lock. The pause remains in place.")
         return "OS already runs"
     with open(PLACE / "service.log", "a") as log:
-        service = sp.Popen([sys.executable, "-IB", str(APP / "bin/knowledge_service.py"), "both", "--confirm-start"],
+        service = sp.Popen([sys.executable, "-IB", str(APP / "bin/knowledge_service.py"), "both",
+                            "--confirm-start", "--pause-marker", str(RESTS)],
                            cwd=APP, env=environment(), stdin=sp.PIPE, stdout=log, stderr=sp.STDOUT, start_new_session=True)
     try:
         for _ in range(50):
@@ -151,9 +152,12 @@ def launch_service(*, resuming=False):
                 break
             if holds_roles(service.pid) and service.poll() is None:
                 (PLACE / "service.pid").write_text(str(service.pid))
+                # The worker waits for EOF. Until this byte is in the pipe a lost
+                # launcher must leave the manual pause in force.
+                service.stdin.write(b"1")
+                service.stdin.flush()
                 if resuming:
                     RESTS.unlink()
-                service.stdin.write(b"1")
                 service.stdin.close()
                 return "OS started"
             time.sleep(.1)

@@ -129,21 +129,52 @@ class Continuity(unittest.TestCase):
             self.assertIsNone(watch.observe(1000)["active"])
 
     def test_lost_launcher_releases_both_locks_before_service_work(self):
+        self.check_lost_launcher(False)
+
+    def test_confirmed_byte_without_pause_removal_cannot_start(self):
+        self.check_lost_launcher(True)
+
+    def check_lost_launcher(self, paused):
         with tempfile.TemporaryDirectory() as folder:
             home = Path(folder)
+            marker = home / "stopped"
+            if paused:
+                marker.touch()
             cmd = [sys.executable, "-IB", str(watch.forge.APP / "bin/knowledge_service.py"),
-                   "both", "--confirm-start", "--home", folder]
+                   "both", "--confirm-start", "--pause-marker", str(marker), "--home", folder]
             with patch.object(watch.forge, "HOME",home), subprocess.Popen(cmd, stdin=subprocess.PIPE) as child:
                 for _ in range(100):
                     if watch.forge.holds_roles(child.pid):
                         break
                     watch.time.sleep(.05)
                 self.assertTrue(watch.forge.holds_roles(child.pid))
+                if paused:
+                    child.stdin.write(b"1")
+                    child.stdin.flush()
                 child.stdin.close()
                 self.assertEqual(child.wait(timeout=5),0)
+                self.assertEqual(marker.exists(),paused)
                 self.assertFalse(watch.forge.writer_locked())
                 self.assertFalse((home / watch.titles.SIGN).exists())
                 self.assertFalse((home / "service.pid").exists())
+
+    def test_resume_keeps_marker_until_confirmation_is_flushed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            place = Path(folder)
+            marker = place / "stopped"
+            marker.touch()
+            with patch.multiple(watch.forge, PLACE=place, HOME=place, RESTS=marker), \
+                    patch.object(watch.forge, "pace"), patch.object(watch.forge, "environment",return_value={}), \
+                    patch.object(watch.forge, "holds_roles",return_value=True), \
+                    patch.object(watch.forge.sp,"Popen") as launch:
+                child = launch.return_value
+                child.pid = 1
+                child.poll.return_value = None
+                child.stdin.flush.side_effect = lambda: self.assertTrue(marker.exists())
+                child.stdin.close.side_effect = lambda: self.assertFalse(marker.exists())
+                self.assertEqual(watch.forge.start(), "OS started")
+                child.stdin.flush.assert_called_once()
+                child.stdin.close.assert_called_once()
 
     def test_disappearance_recovers_once_then_drains(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(watch.forge,"RESTS",Path(folder)/"stop"), \

@@ -40,6 +40,8 @@ Qualify the [confirmed launch](../current/acquisition.md#forge-acquisition-stati
 
 The [hourly report and bounded watch](../current/acquisition.md#forge-acquisition-statistics-and-continuity) cover the FORGE queue. Keep the distinction between observed disappearance and a verified cause. Further qualification needs comparable nights and complete attempt histories, including time lost before a new claim, service absence and changes in parallelism. Compare predicted and actual completion and report sparse clock hours. A projection grants no additional spending or subjects.
 
+For interrupted manual resumes, retain the two regression cases for a missing confirmation and a confirmed byte with the stop marker still present. Neither outcome may silently authorize automatic recovery.
+
 ### Control acquisition cost without losing the work
 
 Apply the [decision on experimentation in acquisition](../../decisions/README.md#experimentation-in-acquisition). Compare a proposed change with the current behavior on comparable subjects. Preserve the revision, settings, subject complexity, observations, exceptions and adverse outcomes. Evaluate whether the agents finish more useful work at comparable editorial quality. Report incomplete work alongside successful deliveries. Link any decision to adopt, revise or abandon the change to that evidence.

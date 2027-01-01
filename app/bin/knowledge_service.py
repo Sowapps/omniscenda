@@ -630,6 +630,8 @@ def main():
     parser.add_argument("--once", action="store_true", help="One look, for a host timer")
     parser.add_argument("--confirm-start", action="store_true",
                         help="After taking the locks, require a start byte on stdin from the launcher")
+    parser.add_argument("--pause-marker", type=Path,
+                        help="After confirmation and pipe closure, start only if this stop marker is absent")
     args = parser.parse_args()
     if not args.home:
         parser.error("set --home or OS_PRIVATE_HOME to the instance directory")
@@ -639,7 +641,9 @@ def main():
     with service.alone(args.role) as locks, contextlib.ExitStack() as last:
         # EOF means that the controller disappeared before confirming both roles.
         # Do not touch the queue or exchange, even during exit.
-        if args.confirm_start and sys.stdin.buffer.read(1) != b"1":
+        if args.confirm_start and sys.stdin.buffer.read(2) != b"1":
+            return
+        if args.pause_marker is not None and os.path.lexists(args.pause_marker):
             return
         if args.once:
             last.callback(service.close_all)
