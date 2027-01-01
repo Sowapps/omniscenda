@@ -3,6 +3,8 @@
 python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] [--meaning WORDS] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
 python3 -IB scripts/dev/knowledges.py diagnose [TITLE-OR-REQUEST ...]
 python3 -IB scripts/dev/knowledges.py stats [--days N] [--csv]
+python3 -IB scripts/dev/knowledges.py settings [--provider codex|claude|inherit --writers 1|2|3]
+python3 -IB scripts/dev/knowledges.py campaign verify NAME
 python3 -IB scripts/dev/knowledges.py pace [work | rest]
 python3 -IB scripts/dev/knowledges.py question "A real question?" ["Another?"] | answer REQUEST | allow REQUEST [NUMBER ...]
 python3 -IB scripts/dev/knowledges.py invite NAME --site https://SITE
@@ -33,8 +35,11 @@ APP = ROOT / "app"
 PLACE = APP / "var/forge-os"
 HOME = PLACE / "instance"
 RESTS = PLACE / "stopped"
+SETTINGS = ROOT / "local/state/acquisition-watch/writers.json"
+DEFAULT_SETTINGS = {"provider":"inherit", "writers":3}
 sys.path.insert(0, str(APP / "bin"))
 sys.path.insert(0, str(ROOT / "scripts/dev/agents"))
+sys.path.insert(0, str(ROOT / "scripts/dev"))
 from capacity import locked
 
 
@@ -42,9 +47,56 @@ def git(*args):
     return sp.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True, timeout=30).stdout.strip()
 
 
+def writer_settings():
+    """Only explicit operator preferences persist. Invalid state may never increase concurrency."""
+    if SETTINGS.is_symlink():
+        raise ValueError("Invalid FORGE writer settings link")
+    try:
+        value = json.loads(SETTINGS.read_bytes())
+    except FileNotFoundError:
+        return DEFAULT_SETTINGS.copy()
+    if (not isinstance(value, dict) or set(value) != set(DEFAULT_SETTINGS)
+            or type(value["writers"]) is not int or value["writers"] not in (1, 2, 3)
+            or value["provider"] not in ("codex", "claude", "inherit")):
+        raise ValueError("Invalid FORGE writer settings")
+    return value
+
+
+def settings(args):
+    parser = argparse.ArgumentParser(description="Configure future FORGE writer launches without restarting OS")
+    parser.add_argument("--provider", choices=("codex", "claude", "inherit"))
+    parser.add_argument("--writers", type=int, choices=(1,2,3))
+    values = vars(parser.parse_args(args))
+    if any(v is not None for v in values.values()):
+        from knowledge_exchange import write
+        with transition():
+            saved = writer_settings()
+            wanted = saved | {k:v for k,v in values.items() if v is not None}
+            if saved != wanted:
+                SETTINGS.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
+                write(SETTINGS, json.dumps(wanted).encode())
+    return {"nextLaunch":writer_settings(), "effectiveWriters":int(writer_environment()["OS_WRITER_LIMIT"])}
+
+
+def writer_environment():
+    settings = writer_settings()
+    inherited = int(os.environ.get("OS_WRITER_LIMIT") or 0)
+    if inherited < 0:
+        raise ValueError("Invalid inherited writer limit")
+    limit = min(inherited, settings["writers"]) if inherited else settings["writers"]
+    env = dict(os.environ, OS_WRITER_LIMIT=str(limit))
+    if settings["provider"] != "inherit":
+        from study_run import CLIENT
+        from acquire import CLIENTS
+        for key in CLIENT:
+            env.pop(key, None)
+        env.update(CLIENTS[settings["provider"]])
+    return env
+
+
 def environment():
     """Only the exchange of the service reads the address of the branch. The texts are signed like every commit of this checkout."""
-    return dict(os.environ, OS_WRITER_LIMIT="3", OS_PRIVATE_HOME=str(HOME), OS_KNOWLEDGE_HOME=str(APP / "var/knowledge"), OS_KNOWLEDGE_ORIGIN="forge", OS_KNOWLEDGE_REMOTE=git("remote", "get-url", "origin"),
+    return dict(writer_environment(), OS_PRIVATE_HOME=str(HOME), OS_KNOWLEDGE_HOME=str(APP / "var/knowledge"), OS_KNOWLEDGE_ORIGIN="forge", OS_KNOWLEDGE_REMOTE=git("remote", "get-url", "origin"),
                 OS_KNOWLEDGE_AUTHOR_NAME=git("config", "user.name"), OS_KNOWLEDGE_AUTHOR_EMAIL=git("config", "user.email"))
 
 
@@ -291,12 +343,16 @@ def told(row):
 
 
 def main():
+    if sys.argv[1:2] == ["settings"]:
+        os.umask(0o077)
+        print(json.dumps(settings(sys.argv[2:])))
+        return
     if sys.argv[1:2] == ["campaign"]:
         import v1_titles
         from knowledge_service import Service
         import title_campaign
         parser = argparse.ArgumentParser(description="Manage one bounded OS title campaign")
-        parser.add_argument("operation", choices=("submit","report"))
+        parser.add_argument("operation", choices=("submit","report","verify"))
         parser.add_argument("value", help="JSON file for submit, campaign name for report")
         args = parser.parse_args(sys.argv[2:])
         os.environ.update(environment())
@@ -310,12 +366,14 @@ def main():
                         or not holds_roles(sign.get("pid"))):
                     sys.exit("Campaign not submitted. Start the intended OS service first.")
                 result = title_campaign.command(Service(HOME),args.operation,payload)
+        elif args.operation == "verify":
+            from campaign_receipts import verify
+            result = verify(PLACE, title_campaign.command(Service(HOME),"report",payload))
         else:
             result = title_campaign.command(Service(HOME),args.operation,payload)
         print(json.dumps(result,ensure_ascii=False))
         return
     if sys.argv[1:2] == ["stats"]:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
         from knowledge_stats import main as stats
         return stats(sys.argv[2:])
     if sys.argv[1:2] == ["diagnose"]:
