@@ -425,8 +425,33 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     return key, number, spent
 
 
+def worker_counters():
+    """Best-effort counters for the dedicated title process, never a service-wide total."""
+    data = {}
+    try:
+        times = os.times()
+        data["cpuSeconds"] = times.user + times.system + times.children_user + times.children_system
+    except (OSError, AttributeError):
+        pass
+    try:
+        metrics = dict(line.split(': ', 1) for line in Path('/proc/self/io').read_text().splitlines())
+        for field in ('read_bytes', 'write_bytes'):
+            if field in metrics:
+                data[field] = int(metrics[field])
+    except (OSError, ValueError):
+        pass
+    return data
+
+
+def worker_cost(start):
+    if start is None:
+        return {}
+    return {name:round(value-start[name], 3) for name,value in worker_counters().items()
+            if name in start and value >= start[name]}
+
+
 def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=None, say=print, run=StudyRun,
-            complete=False, request=None, target=None, meaning=None, cover=None, previous=None):
+            complete=False, request=None, target=None, meaning=None, cover=None, previous=None, counters=None):
     """Write one knowledge. `place` holds the private studies, beside the instance and never in the code."""
     started = time.time()
     for name, value in DEFAULTS.items():
@@ -494,7 +519,7 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
                 placement_tokens = place_["tokens"]
             if cover:
                 article["cover"] = cover
-            return write_title(article, exchange, folder, folder if complete else place, started, minutes, tokens, invoke, say, run, base, placement_tokens)
+            return write_title(article, exchange, folder, folder if complete else place, started, minutes, tokens, invoke, say, run, base, placement_tokens, counters)
 
 
 def judged(folder, base, invoke):
@@ -558,7 +583,7 @@ def choose(catalogue, release, title, folder, invoke, precision=None, previous=N
     return result
 
 
-def write_title(article, exchange, folder, place, started, minutes, tokens, invoke, say, run, base, placement_tokens):
+def write_title(article, exchange, folder, place, started, minutes, tokens, invoke, say, run, base, placement_tokens, counters=None):
     study_run = run(article, started, folder, place, lambda text, **_: say(text))
     cost = counted = 0
     if (folder / "outline.json").exists() or not (study_run.state.get("homes") or study_run.state.get("delivered")):
@@ -580,6 +605,7 @@ def write_title(article, exchange, folder, place, started, minutes, tokens, invo
         except OSError as error:
             raise Later(f"the text is accepted and kept, its delivery waits: {error.strerror or type(error).__name__}") from None
         study_run.save(delivered=dict(article=key, revision=number, group=article["group"]), layoutTokens=paid,
+                       deliveryAttempt=worker_cost(counters),
                        acquisitionSeconds=int(accepted - started), deliverySeconds=int(time.time() - accepted))
     elif (folder / "outline-review.json").exists():
         # An explicit retry may finish a pending reading, never rewrite or redeliver the text.
@@ -616,7 +642,7 @@ def main():
         exchange = Exchange(home, say=lambda text: print(text, flush=True))
         done = acquire(args.title, exchange, home.parent, tokens=args.tokens, say=lambda text: print(text, flush=True),
                        complete=args.complete, request=args.request, target=args.target, meaning=args.meaning, cover=args.cover,
-                       previous=json.load(sys.stdin) if args.reconsider else None)
+                       previous=json.load(sys.stdin) if args.reconsider else None, counters=worker_counters())
         print("ACQUIRED " + json.dumps(done, ensure_ascii=False))
     except subjects.Choose as question:
         sys.exit("CHOOSE " + json.dumps(question.choices, ensure_ascii=False))

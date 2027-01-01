@@ -50,7 +50,8 @@ def observation(place, row, *, verify=False):
             from v1_editorial import approvals, manuscript
             decisions = approvals(state, manuscript(state))
             return dict(revision=ledger["approvedRevision"], reviewer=decisions["reviewer"]["approve"],
-                        validator=decisions["validator"]["approve"])
+                        validator=decisions["validator"]["approve"], deliveryAttempt=stored.get("deliveryAttempt") or None,
+                        acquisitionSeconds=stored.get("acquisitionSeconds"), deliverySeconds=stored.get("deliverySeconds"))
         if verify:
             continue
         turns = state["turns"] + [t for group in ("retired", "steps") for step in ledger.get(group, []) for t in step["turns"]]

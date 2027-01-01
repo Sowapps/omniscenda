@@ -148,6 +148,50 @@ def analyze(rows, samples, now, start, live):
                 byHour=groups, timeline=records)
 
 
+def campaign_measures(report, home, now):
+    """Keep OS outcomes, acknowledged deliveries and the shared observation window distinct."""
+    start = report["started"]
+    rows = report["rows"]
+    recoveries = set(report["recoveries"])
+    settled = (report["status"] != "active" and not any(r["status"] in ("running","queued") for r in rows))
+    end = max([start] + [r["updated"] for r in rows]) if settled else now
+    events = list(admissions.records(home))
+    interval = admissions.intervals(events, start, end, 3, PULSE)
+    interval.pop("last")
+    samples = [dict(at=e["at"], load=e["host"].get("load"), disk=e["host"].get("disk"))
+               for e in events if isinstance(e,dict) and type(e.get("at")) is int
+               and start <= e["at"] <= end and isinstance(e.get("host"),dict)]
+    seen = set()
+    confirmed = []
+    for row in sorted(rows, key=lambda r:r["updated"]):
+        if row.get("verified") and row["article"] not in seen:
+            confirmed.append(row)
+            seen.add(row["article"])
+    data = analyze(confirmed, samples, end, start, False)
+
+    def cohort(selected):
+        costs = {}
+        for field in ("cpuSeconds", "read_bytes", "write_bytes"):
+            values = [(r.get("deliveryAttempt") or {}).get(field) for r in selected]
+            costs[field] = dict(mean=average(values), records=sum(type(v) in (float,int) for v in values))
+        totals = metrics(selected, [])
+        return dict({name:totals[name] for name in ("delivered","tokensMean","tokenRecords","tokensTotal")},
+                    acquisitionMean=average(r.get("acquisitionSeconds") for r in selected),
+                    deliveryMean=average(r.get("deliverySeconds") for r in selected),
+                    writerMean=average(r.get("seconds") for r in selected), finalAttempt=costs)
+
+    return dict(name=report["name"], status=report["status"], authorized=report["authorized"],
+                assigned=len(rows), excluded=report["excluded"], remainingWaves=report["remainingWaves"],
+                queueCounts=report["queueCounts"], observedRemoteTip=report["observedRemoteTip"],
+                confirmed=cohort(confirmed), recovered=cohort([r for r in confirmed if r["id"] in recoveries]),
+                new=cohort([r for r in confirmed if r["id"] not in recoveries]),
+                elapsed=end-start, settled=settled,
+                confirmedPerHour=round(len(confirmed)*HOUR/(end-start),2) if end>start else None,
+                rollingHour=data["rollingHour"], timeline=data["timeline"], admissions=interval,
+                sharedLoadMean=average(s["load"] for s in samples), sharedDiskWaitMean=average(s["disk"] for s in samples),
+                sharedSamples=len(samples))
+
+
 def projection(data, now, remaining):
     """Illustrative completion time at historical delivery rates, never schedules work."""
     fallback = data["comparable"]["perHour"]

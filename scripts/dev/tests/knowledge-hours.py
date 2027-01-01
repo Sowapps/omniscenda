@@ -23,6 +23,33 @@ def analyze(*rows, now=7200, live=True, samples=()):
 
 
 class Stats(unittest.TestCase):
+    def test_campaign_measures_only_confirmed_distinct_subjects_and_known_costs(self):
+        old = row('r', 0, 40, article='one', verified=True, tokens=55, deliveryAttempt=None)
+        new = row('n', 55, 85, article='two', verified=True, tokens=15, deliveryAttempt=dict(cpuSeconds=2.2,read_bytes=0))
+        pending = row('w', 95, 105, article='wait', verified=False, tokens=333)
+        report = dict(name='example', started=BASE, status='supplied', recoveries=['r'], authorized=4,
+                      rows=[old, new, pending, dict(new,id='duplicate')], remainingWaves=0, queueCounts={'delivered':4},
+                      observedRemoteTip='remote', excluded=[])
+        with tempfile.TemporaryDirectory() as d:
+            data = stats.campaign_measures(report, Path(d), BASE+200)
+        self.assertEqual(data['elapsed'],105)
+        self.assertEqual(data['confirmed']['delivered'], 2)
+        self.assertEqual(data['confirmed']['tokensTotal'],70)
+        self.assertEqual(data['rollingHour']['count'],2)
+        self.assertEqual(data['new']['finalAttempt']['read_bytes'], {'mean':0,'records':1})
+        self.assertEqual(data['confirmed']['finalAttempt']['cpuSeconds'], {'mean':2.2,'records':1})
+        self.assertEqual(data['recovered']['finalAttempt']['cpuSeconds'], {'mean':None,'records':0})
+        self.assertIsNone(data['sharedLoadMean'])
+        self.assertEqual(data['admissions']['slotSeconds'][0],{'unknown':105})
+
+    def test_worker_accounting_never_invents_missing_samples(self):
+        import title_acquisition as worker
+        with patch.object(worker,'worker_counters',return_value=dict(cpuSeconds=3.0,read_bytes=30)):
+            self.assertEqual(worker.worker_cost(None),{})
+            self.assertEqual(worker.worker_cost(dict(cpuSeconds=1.5,read_bytes=200,write_bytes=30)),{'cpuSeconds':1.5})
+        with patch.object(worker.os,'times',side_effect=OSError), patch.object(Path,'read_text',side_effect=OSError):
+            self.assertEqual(worker.worker_counters(),{})
+
     def test_namespace_without_pid_proof_only_reports_matching_pulses(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(stats.forge, "HOME", Path(directory)):
             stats.admissions.append(Path(directory), dict(at=BASE, service="one", limit=1, positions={"r":0},
