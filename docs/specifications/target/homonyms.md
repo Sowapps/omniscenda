@@ -4,6 +4,8 @@
 
 ### Maintaining types and slugs
 
+Verify provisional and historical aliases separately, including translated facts without translated titles.
+
 Exercise cross-language links and unseen labels even without a prior reservation. Keep a withheld candidate out of every other subject's naming decision.
 
 Qualify [first-arrival rules](../current/wiki.md#portable-subject-addresses) through activation, reversal and two independent installations.

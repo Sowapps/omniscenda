@@ -9,7 +9,10 @@ putenv('OS_PAGE_CACHE=/dev/null');
 $state = slugExample() + ['portableVersion'=>1, 'slugRevision'=>1];
 $rules = PagePaths::rules($state);
 $row = $state['catalog']['one'];
-foreach (['fr'=>'athena-divinite-hellas','en'=>'athena-hellas-deity'] as $lang=>$slug) {
+$state['catalog']['one']['variants']['fact.identity.tradition.value'] = [
+    ['lang'=>'en','text'=>'Greece','reviewed'=>true,'revision'=>1],
+];
+foreach (['fr'=>'athena-divinite-hellas','en'=>'athena-greece-deity'] as $lang=>$slug) {
     $reserved = PagePreparation::reserve($state, [], ['one']);
     slugExpect(($reserved[$lang]['byId']['one'] ?? '') === $slug, "First reservation in $lang");
     $stream = tmpfile();
@@ -17,7 +20,7 @@ foreach (['fr'=>'athena-divinite-hellas','en'=>'athena-hellas-deity'] as $lang=>
     (new PagePreparation($lang))->write($writer, $state, [], static function (array $view): void {});
     $writer->finish([]);
     $shelf = PageShelf::open($stream, false);
-    $translation = $lang === 'fr' ? '/en/wiki/athena-hellas-deity' : '/fr/wiki/athena-divinite-hellas';
+    $translation = $lang === 'fr' ? '/en/wiki/athena-greece-deity' : '/fr/wiki/athena-divinite-hellas';
     slugExpect($shelf->about('one')['translation'][0] === $translation, 'Cross-language link is canonical');
     foreach ([false,true] as $export) {
         $served = $shelf->for($export);
@@ -27,6 +30,7 @@ foreach (['fr'=>'athena-divinite-hellas','en'=>'athena-hellas-deity'] as $lang=>
     }
     fclose($stream);
     slugExpect(!PagePaths::agrees($row, null, $lang, $rules), 'A restricted value never enters a slug');
+    $slug = $lang === 'en' ? 'athena-hellas-deity' : $slug;
     $other = array_replace($row, ['id'=>'two']);
     $other['facts'][0]['value'] = 'Testland';
     $byId = [];
@@ -66,6 +70,17 @@ slugExpect($public['byId']['one'] === 'athena-divinite-hellas', 'Restricted evid
 $other['title'] = str_repeat('de ', 22).'T';
 $public = PagePaths::reader($state, 'fr', ['two'=>$other], [], [], $rules);
 slugExpect(mb_strlen($public['byId']['two']) <= 64, 'Bounded even when the offer is withheld');
+slugExpect(!array_filter(array_keys($public['aliases']), static fn($slug) => mb_strlen((string)$slug) > 64),
+    'No long generated alias');
+$one = ['id'=>'one','title'=>'Same','type'=>'Chanson',
+    'facts'=>[['id'=>'release','presentation'=>'year','status'=>'documented','value'=>'1982','refs'=>['main']]]];
+$two = array_replace($one, ['id'=>'two']);
+$two['facts'][0]['value'] = '1983';
+$private = PagePaths::reader($state, 'fr', ['one'=>$one,'two'=>$two], [], [], $rules);
+slugExpect(!str_contains(json_encode($private), '1982'), 'No withheld year in a provisional name');
+$unseen['catalog']['one']['title'] = str_repeat('Long ',25);
+$long = AddressChange::propose($unseen, [], false);
+slugExpect($long['report']['fr'][0]['detail'] === 'unregistered-type+length', 'Both diagnoses survive');
 $state['catalog']['one']['facts'] = [];
 $report = AddressChange::propose($state, [], false);
 slugExpect($report['report']['fr'][0]['detail'] === 'missing-fact', 'Report identifies missing evidence');

@@ -198,7 +198,7 @@ final class PagePreparation
         $this->note('read', $frame[0], Subject::index($frame[1]), $keys, $own);
         $this->note('export', $frame[0], Subject::index($frame[2]), $keys, $own);
         // Another language changes nothing of these when the subject has no translation and no date.
-        $translations = array_filter($ids, fn(string $id): bool => isset($this->dated['read'][$id]) || !empty($frame[0][$id]['variants']['title']) || !empty($frame[0][$id]['variants']['type']));
+        $translations = array_filter($ids, fn(string $id): bool => isset($this->dated['read'][$id]) || !empty($frame[0][$id]['variants']));
         if ($translations !== []) {
             $this->note('other', $frame[0], Subject::index(Visitor::project($frame[0], $this->other, false, true)), $keys, $own);
         } else {

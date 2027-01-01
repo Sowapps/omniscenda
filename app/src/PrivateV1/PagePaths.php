@@ -136,6 +136,7 @@ final class PagePaths
         $priorGroups = $prior['groups'] ?? [];
         $occupiedIds = $articles + ($prior['byId'] ?? []) + $priorGroups;
         [$previous, $claims] = self::history($prior, $priorGroups);
+        $historical = $claims;
         $paths = [];
         foreach (array_keys($articles) as $id) {
             $owner = 'article:' . $id;
@@ -239,7 +240,7 @@ final class PagePaths
             $occupiedIds[$id] = true;
         }
 
-        self::qualify($articles, $subjects, $lang, $paths, $claims);
+        self::qualify($articles, $subjects, $lang, $paths, $claims, $eligible === null);
         if ($portableIds !== []) {
             self::placePortable($eligible === null ? $articles : array_intersect_key($articles, $eligible), $lang, $portableIds, $paths, $claims, $rules);
         }
@@ -263,6 +264,10 @@ final class PagePaths
             $bySlug[$path] = $id;
         }
         foreach ($claims as $slug => $owner) {
+            if (($eligible !== null || $portableIds) && mb_strlen((string)$slug) > 64
+                && !isset($historical[$slug])) {
+                continue;
+            }
             if (isset($paths[$owner]) && !isset($bySlug[$slug]) && !self::reserved((string) $slug)) {
                 $aliases[$slug] = explode(':', $owner, 2)[1];
             }
@@ -294,7 +299,8 @@ final class PagePaths
             $candidate = preg_replace('/(?<=-)(?:de|des|du|un|une|le|la|les|d|l|dans)-/', '', $candidate);
         }
         if (mb_strlen($candidate) > 64 || self::reserved($candidate)) {
-            $diagnosis = mb_strlen($candidate) > 64 ? 'length' : 'reserved';
+            $diagnosis = ($diagnosis === 'unregistered-type' ? 'unregistered-type+' : '')
+                . (mb_strlen($candidate) > 64 ? 'length' : 'reserved');
             return null;
         }
         if ($diagnosis !== 'unregistered-type') {
@@ -735,7 +741,7 @@ final class PagePaths
         $paths[$owner] = $path;
     }
 
-    private static function qualify(array $articles, array $subjects, string $lang, array &$paths, array &$claims): void
+    private static function qualify(array $articles, array $subjects, string $lang, array &$paths, array &$claims, bool $legacy): void
     {
         $candidates = [];
         foreach ($subjects as $id => $subject) {
@@ -747,8 +753,8 @@ final class PagePaths
             $kind = $subject['kind'];
             $label = self::KIND_LABELS[$kind][$lang === 'fr' ? 0 : 1] ?? $kind;
             $stem = $label === null ? $base : "$base-$label";
-            $context = self::context($articles[$id], $articles);
-            $year = self::year($articles[$id]);
+            $context = $legacy ? self::context($articles[$id], $articles) : null;
+            $year = $legacy ? self::year($articles[$id]) : null;
             $candidates[$owner] = [
                 $label === null ? null : $stem,
                 $context === null ? null : "$stem-$context",

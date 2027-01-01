@@ -2,6 +2,8 @@
 
 ## Portable subject addresses
 
+A translated fact alone can change the target-language slug. A provisional link on an enabled instance must not use a withheld year or relation, or generate an overlong alias. Existing long claims stay valid.
+
 Translation links use the target language's own projected registry. A non-exportable identity fact cannot split another subject's slug. With custom types active, generic labels outside the registered and built-in types remain usable with an unregistered-type diagnostic.
 
 An active rule resolves the first occurrence from its projected type, cited definition and direct documented facts. Preview details distinguish unknown type, missing or contradictory evidence and length. New overlong provisional slugs receive a bounded suffix. Existing claims persist.
