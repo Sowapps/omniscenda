@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "Une dune est un relief formé par l’accumulation de sable transporté par le vent.",
+  "navigation": {
+    "trails": {
+      "source-a6e3894da184be4887d68d8c": {
+        "via": "europepmc",
+        "passage": "PMC6939938 abstract 1",
+        "pmc": "PMC6939938",
+        "doi": "10.1371/journal.pone.0226983",
+        "journal": "PLoS ONE",
+        "year": "2020"
+      },
+      "source-9c960dd47ec024bdfe4a41f5": {
+        "passage": "PMC11306226 body 1",
+        "pmc": "PMC11306226",
+        "doi": "10.1038/s41598-024-67893-y",
+        "journal": "Scientific Reports",
+        "year": "2024"
+      },
+      "source-6581efd2c89148f2c029ba86": {
+        "via": "europepmc",
+        "passage": "PMC11314644 body 7",
+        "pmc": "PMC11314644",
+        "doi": "10.3390/s24154974",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2024"
+      },
+      "source-9a6e6939715a22558b33a3c2": {
+        "via": "europepmc",
+        "passage": "PMC12835289 body 10",
+        "pmc": "PMC12835289",
+        "doi": "10.1038/s41598-026-35048-w",
+        "journal": "Scientific Reports",
+        "year": "2026"
+      },
+      "source-8c9c6cbb654f6af8031b31f4": {
+        "via": "europepmc",
+        "passage": "PMC11868219 abstract 1",
+        "pmc": "PMC11868219",
+        "doi": "10.1007/s11852-025-01101-5",
+        "journal": "Journal of Coastal Conservation",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "dune",
+  "filename": "article-7b0c5950e1a6ae6d2e9e3de2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b71e88a0f647ad95c3992925506571ee8000c938b895f4e4b737b8231de755c7",
+    "layout.json": "4af21f359bb3c1d43abadfaec1ba25403a6255cd9197cf8fc3b2beb5c5d68d7c",
+    "links.json": "84712b721069eca7ed47bedb0156d3d90bd16f18c6c458cb749a9740409949d3",
+    "record.json": "5715265f8e35526ca3a396f9db9b3c2a668bb891e1055fc37713de48be2966eb"
+  }
+}
