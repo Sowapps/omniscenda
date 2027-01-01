@@ -22,8 +22,13 @@ slugExpect(PagePaths::portable(array_replace($row, ['lead'=>"Contexte.\nAlpha es
     'fr', $rules) === null, 'Never infer from a later paragraph');
 $api = array_replace($row, ['lead'=>'Alpha est un langage de requête pour les interfaces, ou API, de test.']);
 slugExpect(PagePaths::portable($api,'fr',$rules) === 'alpha-langage-de-requete', 'A later acronym is not a retraction');
+$list = array_replace($row, ['lead'=>'Alpha est un langage de requête pour les comptes ou les produits.']);
+slugExpect(PagePaths::portable($list,'fr',$rules) === 'alpha-langage-de-requete', 'Enumeration in a qualifier');
 foreach (['Alpha est un langage de requête, ou plus exactement un format de données.',
     'Alpha est un lac, ou plutôt une lagune.',
+    'Alpha est un langage de requête ; plus exactement un format de données.',
+    'Alpha est un langage de requête — plus exactement un format de données.',
+    'Alpha est un langage de requête pour le test, ou plutôt un format de données.',
     'Alpha est un langage de requête, mais cette définition est erronée.', 'Beta est un langage de requête pour Alpha.', 'Alpha ressemble à un langage de requête pour un système.',
     'Alpha est un langage de requête fictif pour un système.', 'Alpha ne désigne pas un langage de requête.',
     'Alpha est un langage de requête ou un programme.'] as $lead) {

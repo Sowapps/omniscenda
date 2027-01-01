@@ -6,7 +6,7 @@
 
 The [current implementation](../current/wiki.md#portable-subject-addresses) covers the local type registry, first arrivals, reviewed corrections and reversals. Preserve the same validation, including stable fact identifiers, across local edits, transfers and future administration clients. Keep the following acceptance criteria for every extension.
 
-- Expand coverage through cited definitions. Require the named subject and a complete registered phrase for longer classes. Never infer identity from a mention alone or a definition that corrects itself. Account for untouched unresolved subjects outside the action list.
+- Expand coverage through cited definitions. Require the named subject and a complete registered phrase for longer classes. Never infer identity from a mention alone or a definition that corrects itself, including after a qualifier. A later acronym can name the qualifier itself. Account for untouched unresolved subjects outside the action list.
 - Verify translation links, translated facts alone and long homonym chooser titles with and without a prior reservation. Check both reader and export. A withheld fact must not decide another subject's slug.
 - Test historical and provisional aliases separately, including exceptions that confirm an existing primary. Inspect redirect destinations immediately after a fact loses export rights and after repair.
 - Qualify activation on disposable copies and the approved environment. Saving a proposal alone must never activate it.

@@ -349,8 +349,13 @@ final class PagePaths
 
     private static function retracted(string $lead, string $opening): bool
     {
-        return preg_match('~\A[,;:–—] *(?:ou|mais|plutôt|voire|en fait|plus (?:exactement|précisément)|non|pas|et non|en réalité)\b~iu',
-            substr($lead, strlen($opening))) === 1;
+        $sentence = preg_split('~[.!?]~u', substr($lead, strlen($opening)), 2)[0];
+        // "pour les interfaces, ou API, ..." gives a name to the qualifier.
+        if (str_starts_with($sentence, ' ')) {
+            $sentence = preg_replace('~, ou \p{Lu}{2,12}(?=,|$)~u', '', $sentence);
+        }
+        return preg_match('~(?:[,;:–—] *ou|\b(?:mais|plutôt|voire|en fait|plus (?:exactement|précisément)|non|pas|en réalité|à tort))\b~iu',
+            $sentence) === 1;
     }
 
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
@@ -365,7 +370,7 @@ final class PagePaths
         // paragraph or a trailing control must not invalidate an earlier definition.
         $text = $article['lead'] ?? null;
         $first = is_string($text) ? preg_split('/\R/u', mb_substr($text, 0, 320), 2)[0] : null;
-        $lead = self::normalizedText($first);
+        $lead = self::normalizedText($first, false);
         if (!$name || !$lead || !preg_match('/\A[\p{L}\p{M}][\p{L}\p{M}\p{N} ’\x27-]*\z/u', $name)) {
             return $type;
         }
@@ -373,8 +378,8 @@ final class PagePaths
             . '(?:\*\*)? (?:est|sont) ';
         // Match a complete registered noun phrase, never a keyword somewhere in the lead.
         if ($rules && preg_match($subject . '(?:(?:un|une|des|le|la|les) |l[’\x27])'
-            . '([\p{L}\p{M}’\x27 -]{1,80}?)(?=[.,;:]| (?:qui|dont|où|pour|composé|composée) )~u', $lead, $phrase)) {
-            $label = trim($phrase[1]);
+            . '([\p{L}\p{M}’\x27 -]{1,80}?)(?=[.,;:]| (?:qui|dont|où|pour|composé|composée) )~iu', $lead, $phrase)) {
+            $label = self::normalizedText($phrase[1]);
             if (self::retracted($lead, $phrase[0])) {
                 return $type;
             }
@@ -382,9 +387,12 @@ final class PagePaths
                 return $label;
             }
         }
-        $pattern = $subject . '(?:un|une|des) ([\p{L}-]+(?: [\p{L}-]+)?)(?=[.,;:]| (?:qui|dont|où) )~u';
-        if (!preg_match($pattern, $lead, $match) || mb_strlen($match[1]) > 40 || self::retracted($lead, $match[0])
-            || preg_match('/(?:^| )(?:et|ou|sans|pas|de|du|des|qui|dont|où|que|par|en|sur|à|pour|ne|non)(?: |$)/u', $match[1])) {
+        $pattern = $subject . '(?:un|une|des) ([\p{L}-]+(?: [\p{L}-]+)?)(?=[.,;:]| (?:qui|dont|où) )~iu';
+        if (!preg_match($pattern, $lead, $match) || mb_strlen($match[1]) > 40 || self::retracted($lead, $match[0])) {
+            return $type;
+        }
+        $match[1] = self::normalizedText($match[1]);
+        if (preg_match('/(?:^| )(?:et|ou|sans|pas|de|du|des|qui|dont|où|que|par|en|sur|à|pour|ne|non)(?: |$)/u', $match[1])) {
             return $type;
         }
         return in_array($match[1], ['ensemble','techniques','système mondial','dispositif','transformation profonde',
@@ -644,7 +652,7 @@ final class PagePaths
         return $visible;
     }
 
-    private static function normalizedText(mixed $text): ?string
+    private static function normalizedText(mixed $text, bool $fold = true): ?string
     {
         if (!is_string($text) || preg_match('~\A[^\p{Cc}\p{Cf}]+\z~u', $text) !== 1) {
             return null;
@@ -655,7 +663,9 @@ final class PagePaths
         }
 
         // French and English share Unicode lowercase rules.
-        $text = mb_strtolower($text, 'UTF-8');
+        if ($fold) {
+            $text = mb_strtolower($text, 'UTF-8');
+        }
         return trim(preg_replace('/\p{Z}+/u', ' ', Normalizer::normalize($text)));
     }
 
