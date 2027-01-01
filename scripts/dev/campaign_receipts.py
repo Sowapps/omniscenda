@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 from acquisition_report import observation
-from knowledge_exchange import Catalogue, DOSSIER, Exchange, LOCAL, REMOTE, Refused, tree
+from knowledge_exchange import Catalogue, DOSSIER, Exchange, LOCAL, REMOTE, Refused, unpack
 from v1_core import Problem
 
 
@@ -19,14 +19,17 @@ def folders(exchange, tip, keys):
     return selected
 
 
-def evidence(place, row, installed, records, local, remote):
+def evidence(place, row, installed, exchange, local, remote):
     key = row["article"]
     decision = observation(place, row, verify=True)
     article = installed.get(key)
     approved = bool(decision and decision["reviewer"] is True and decision["validator"] is True)
     revision = decision.get("revision")
     serving = bool(article and article.get("id") == key and revision and article["revision"] == revision)
-    committed = serving and tree.encode(article) == records.get(key)
+    committed = False
+    if serving and local.get(key):
+        dossier = unpack(key, exchange.contents(local[key]))
+        committed = not dossier.withdrawn and dossier.entry["article"] == article
     confirmed = bool(committed and local.get(key) and local[key] == remote.get(key))
     return dict(article=key, revision=revision, approval=approved, installed=serving,
                 local=committed, remote=confirmed, verified=approved and confirmed)
@@ -49,17 +52,18 @@ def verify(place, report):
     mine, sent = exchange.tip(LOCAL), exchange.tip(REMOTE)
     local = folders(exchange, mine, keys)
     remote = folders(exchange, sent, keys)
-    records = exchange.contents({key:files["record.json"] for key,files in local.items() if "record.json" in files})
     rows = []
     for row in report["rows"]:
         result = {k:row[k] for k in ("id","title","status","seconds","tokens","reason") if k in row}
         if row["status"] == "delivered":
             try:
-                result.update(evidence(place, row, installed, records, local, remote))
+                result.update(evidence(place, row, installed, exchange, local, remote))
             except (OSError, KeyError, ValueError, TypeError, IndexError, Problem, Refused) as exc:
                 result.update(verified=False, unavailable=type(exc).__name__)
         rows.append(result)
     if (exchange.current(), exchange.tip(LOCAL), exchange.tip(REMOTE)) != (edition, mine, sent):
         raise ValueError("Edition or branch changed during verification. Read the report again.")
-    return dict(report, rows=rows, edition=edition.name, localTip=mine, observedRemoteTip=sent,
+    result = report.copy()
+    result["queueCounts"] = result.pop("counts")
+    return dict(result, rows=rows, edition=edition.name, localTip=mine, observedRemoteTip=sent,
                 confirmedSubjects=len({r["article"] for r in rows if r.get("verified")}))

@@ -14,6 +14,8 @@ The writer warns on a tight time or token forecast. A positive measured balance 
 
 ## FORGE acquisition statistics and continuity
 
+The lower positive ceiling wins when the process inherits one. Campaign verification labels queue counts separately and validates each selected directory with the exchange reader before comparing it to the last observed remote directory.
+
 The [campaign tools](../../../scripts/dev/README.md#campaigns) preserve the provider and writer limit for subsequent launches without restarting the current writer. Recorded limits distinguish disabled places from missing observations. If the process ID is inaccessible, consistent fresh service and queue evidence can still identify reported slots separately. Confirmed ownership remains unknown.
 
 The campaign verification command rechecks the approved revision against the installed record, local branch and last observed remote directory. It reports distinct confirmed subjects. A missing receipt, a later revision, a different file or a missing branch cannot count as a verified delivery. A live remote tip check remains separate.

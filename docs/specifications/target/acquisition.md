@@ -60,6 +60,8 @@ Under the [continuity decision](../../decisions/README.md#campaign-continuity-an
 
 On a shared FORGE keep the operator's selected provider and concurrent writer ceiling through a restart. Work may proceed below that ceiling as host pressure permits. Report disabled places separately from unknown activity. Do not restart, refill or interrupt a service just to inspect its configuration.
 
+The stricter of the inherited positive writer ceiling and the saved ceiling applies. Report queue counts apart from verified deliveries. Even two identical Git directories must pass normal exchange validation.
+
 Qualify each campaign delivery from the editorial decisions for its own revision, the installed edition, its local knowledge directory and the last confirmed remote branch. Distinguish stale evidence, unconfirmed publication and an absent record. A read-only check never sends data, restarts an acquisition or chooses a meaning.
 
 Distinguish scope exhausted, no eligible work, missing service, operator pause, maintenance, concurrency, pacing, CPU, disk pressure, memory, quota and a failed step. Show subjects, active stages and durations, verified distinct publications by clock hour and rolling hour, outstanding choices, saved interruptions and remaining authorized work. Separate observed throughput from estimated capacity. Compare adaptive pacing and concurrency with the baseline for comparable subjects, including cost per delivery, quality, retries and host pressure. Keep a safe fallback.

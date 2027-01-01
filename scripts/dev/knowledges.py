@@ -75,12 +75,16 @@ def settings(args):
             if saved != wanted:
                 SETTINGS.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
                 write(SETTINGS, json.dumps(wanted).encode())
-    return {"nextLaunch":writer_settings()}
+    return {"nextLaunch":writer_settings(), "effectiveWriters":int(writer_environment()["OS_WRITER_LIMIT"])}
 
 
 def writer_environment():
     settings = writer_settings()
-    env = dict(os.environ, OS_WRITER_LIMIT=str(settings["writers"]))
+    inherited = int(os.environ.get("OS_WRITER_LIMIT") or 0)
+    if inherited < 0:
+        raise ValueError("Invalid inherited writer limit")
+    limit = min(inherited, settings["writers"]) if inherited else settings["writers"]
+    env = dict(os.environ, OS_WRITER_LIMIT=str(limit))
     if settings["provider"] != "inherit":
         from study_run import CLIENT
         from acquire import CLIENTS

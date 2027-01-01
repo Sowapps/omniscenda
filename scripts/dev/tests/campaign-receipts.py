@@ -14,8 +14,10 @@ import campaign_receipts as receipts
 class Settings(unittest.TestCase):
     def test_relaunch_and_repeat_without_interfering_with_the_live_service(self):
         with tempfile.TemporaryDirectory() as d, patch.multiple(forge, PLACE=Path(d), SETTINGS=Path(d)/'profile'), \
-             patch.object(forge, 'launch_service') as launch, patch.dict(os.environ, OS_MODEL_NAME='previous'):
+             patch.object(forge, 'launch_service') as launch, patch.dict(os.environ, OS_MODEL_NAME='previous', OS_WRITER_LIMIT='0'):
             self.assertEqual(forge.writer_environment()['OS_WRITER_LIMIT'], '3')
+            with patch.dict(os.environ, OS_WRITER_LIMIT='1'):
+                self.assertEqual(forge.settings([])['effectiveWriters'], 1)
             args = ['--provider','codex','--writers','1']
             forge.settings(args)
             inode = forge.SETTINGS.stat().st_ino
@@ -37,13 +39,22 @@ class Receipt(unittest.TestCase):
         item = {'id':'a','revision':2}
         files = {'record.json':'a','history.json':'b'}
         def run(revision=2, validator=True, remote=files):
-            with patch.object(receipts, 'observation', return_value=dict(revision=revision,reviewer=True,validator=validator)):
-                return receipts.evidence(None, {'article':'a'}, {'a':item}, {'a':receipts.tree.encode(item)}, {'a':files}, {'a':remote})
+            with patch.object(receipts, 'observation', return_value=dict(revision=revision,reviewer=True,validator=validator)), \
+                 patch.object(receipts, 'unpack', return_value=Mock(withdrawn=False, entry={'article':item})):
+                return receipts.evidence(None, {'article':'a'}, {'a':item}, Mock(), {'a':files}, {'a':remote})
         self.assertTrue(run()['verified'])
         self.assertFalse(run(revision=1)['verified'])
         self.assertFalse(run(validator=False)['verified'])
         self.assertFalse(run(remote={'record.json':'a'})['verified'])
         self.assertFalse(run(remote={})['verified'])
+
+    def test_identical_truncated_directories_fail_exchange_validation(self):
+        exchange = Mock()
+        exchange.contents.return_value = {'record.json':b'{}'}
+        folders = {'a':{'record.json':'a'}}
+        with patch.object(receipts, 'observation', return_value=dict(revision=2,reviewer=True,validator=True)):
+            with self.assertRaises(receipts.Refused):
+                receipts.evidence(None, {'article':'a'}, {'a':{'id':'a','revision':2}}, exchange, folders, folders)
 
     def test_missing_delivery_never_calls_an_editor_or_contacts_a_remote(self):
         exchange = Mock()
