@@ -1,9 +1,19 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "2312accb144da70f6e2ce424b7729485823e4503e8e0404a1b3ded88a018ad89": [
+      [
+        549,
+        557,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Transports en commun",
+    "proper": false,
     "forms": [
+      "Transports en commun",
       "transport en commun",
       "transports collectifs",
       "transport collectif"
