@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Fugue musicale",
+    "proper": false,
     "forms": [
+      "Fugue musicale",
+      "fugues musicales",
       "fugue"
     ]
   }
