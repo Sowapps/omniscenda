@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "En rhétorique, l’oxymore est une figure de style qui associe dans une même expression deux termes de sens opposés.",
+  "navigation": {
+    "trails": {
+      "source-a5c2a8188507216dc632da8f": {
+        "passage": "paragraph 93"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/oeuvres-litteraires",
+  "alias": "oxymore",
+  "filename": "article-91e656393247976e8e5a4d70.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "581d51746e6b08b9bec9284eacaf3577123f9d295ad544362b5577145c95322a",
+    "layout.json": "22690c1bd26d30d0c97a00b69cd90333caa8d982e6264b328025088a47932863",
+    "links.json": "f3463393a2741f99c293dba1068f37c36f1982f2dcb2708da4e2f6fb71604cb0",
+    "record.json": "8468c442137acf571ccde24c793ff4d908f5309b403d0b7d92d2b7aff63f3861"
+  }
+}
