@@ -34,6 +34,14 @@ Verify a mixed batch with time and token exhaustion, a refused extra research ac
 
 Resolve latest and explicitly selected requests by title or identifier on the instance, with earlier attempts clearly distinguished. The private command must show occupied slots, elapsed times, queue totals and measured pressure without declaring activity. Unknown observations remain unknown. Hard authorization and resource limits still apply. The experiment keeps a fifteen minute acquisition window and measures subsequent delivery separately. An interrupted attempt keeps its validated work and the cost of previous attempts. A worker can defer new starts under load without cancelling an active title.
 
+### Explain and sustain an authorized campaign
+
+Under the [continuity decision](../../decisions/README.md#campaign-continuity-and-portable-addresses), one read-only report must explain every slot over a selected interval. Record each admission decision at its source, its effective settings, eligible backlog, observed inputs, decisive reason and simultaneous constraints. Bound the evidence retained. Attribute elapsed time once per slot, separate shared elapsed time and expose observation gaps. Samples alone cannot prove why a start was deferred.
+
+Distinguish scope exhausted, no eligible work, missing service, operator pause, maintenance, concurrency, pacing, CPU, disk pressure, memory, quota and a failed step. Show subjects, active stages and durations, verified distinct publications by clock hour and rolling hour, outstanding choices, saved interruptions and remaining authorized work. Separate observed throughput from estimated capacity. Compare adaptive pacing and concurrency with the baseline for comparable subjects, including cost per delivery, quality, retries and host pressure. Keep a safe fallback.
+
+For an explicitly continuous campaign, OS replenishes from authorized subjects according to measured consumption, remaining time, quota and resources. Keep finite campaigns finite. Deduplicate after restarts, honour a pause before any new claim and report why supply ran out. Reconcile any publication before resuming the missing step. Use the [requested meaning](homonyms.md#before-the-writing) to resolve ambiguity where supported. Isolate remaining choices while other work proceeds. Preserve independent review and distinguish termination of intake from delivery of every subject.
+
 ### Control acquisition cost without losing the work
 
 Apply the [decision on experimentation in acquisition](../../decisions/README.md#experimentation-in-acquisition). Compare a proposed change with the current behavior on comparable subjects. Preserve the revision, settings, subject complexity, observations, exceptions and adverse outcomes. Evaluate whether the agents finish more useful work at comparable editorial quality. Report incomplete work alongside successful deliveries. Link any decision to adopt, revise or abandon the change to that evidence.

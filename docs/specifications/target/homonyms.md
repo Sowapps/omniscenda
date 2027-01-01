@@ -8,6 +8,10 @@ An unseen type or an unresolved address must not stop acquisition or silently me
 
 Before choosing a rule, compare model-generated types and paths, guided classification and classification from factual answers. Use short prompts at four levels of detail. Judge correct meaning separately from exact repeatability, unjustified merges, aliases, readability and cost. Include independent fresh starts, different orders of arrival and a family holdout. The experiment alone changes neither live naming nor published records.
 
+Apply the [portable address decision](../../decisions/README.md#campaign-continuity-and-portable-addresses) to existing and newly acquired subjects. Derive a compact, sufficiently specific qualifier from verified identity facts even for the first arrival. A title qualifier shown to readers is independent of the public path. Test country and official municipal identifiers as candidate distinctions. Neither a proposed type list nor an example determines the rule for an unfamiliar subject.
+
+Compare independent instances populated in opposite orders, alias pairs, ambiguous inputs and different subjects whose names normalize alike. Preview the entire affected catalogue by language. Distinguish unchanged routes, safe changes, missing facts and conflicts. Keep unresolved routes readable without inventing facts. Prove that replay, exchange and rollback preserve subject identifiers, storage locations, citations, history, links and generated Markdown. A former address must never quietly open a different subject.
+
 The [exchange chapter](exchange.md) covers the acquisition by title and [linked knowledges](links.md) the names inside a text.
 
 ## Acceptance criteria by request
