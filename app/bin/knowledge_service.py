@@ -628,6 +628,8 @@ def main():
     parser.add_argument("role", choices=("exchange", "write", "both"))
     parser.add_argument("--home", type=Path, default=os.environ.get("OS_PRIVATE_HOME"))
     parser.add_argument("--once", action="store_true", help="One look, for a host timer")
+    parser.add_argument("--confirm-start", action="store_true",
+                        help="After taking the locks, require a start byte on stdin from the launcher")
     args = parser.parse_args()
     if not args.home:
         parser.error("set --home or OS_PRIVATE_HOME to the instance directory")
@@ -635,6 +637,10 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     service = Service(args.home)
     with service.alone(args.role) as locks, contextlib.ExitStack() as last:
+        # EOF means that the controller disappeared before confirming both roles.
+        # Do not touch the queue or exchange, even during exit.
+        if args.confirm_start and sys.stdin.buffer.read(1) != b"1":
+            return
         if args.once:
             last.callback(service.close_all)
         else:

@@ -106,9 +106,7 @@ def start(*, automatic=False, recovery=None):
         prepared()
         if RESTS.exists():
             with paused():
-                outcome = launch_service(resuming=True)
-                RESTS.unlink()
-                return outcome
+                return launch_service(resuming=True)
         return launch_service()
 
 
@@ -145,18 +143,28 @@ def launch_service(*, resuming=False):
             raise SystemExit("Another writer holds the lock. The pause remains in place.")
         return "OS already runs"
     with open(PLACE / "service.log", "a") as log:
-        service = sp.Popen([sys.executable, "-IB", str(APP / "bin/knowledge_service.py"), "both"], cwd=APP, env=environment(), stdin=sp.DEVNULL, stdout=log, stderr=sp.STDOUT, start_new_session=True)
+        service = sp.Popen([sys.executable, "-IB", str(APP / "bin/knowledge_service.py"), "both", "--confirm-start"],
+                           cwd=APP, env=environment(), stdin=sp.PIPE, stdout=log, stderr=sp.STDOUT, start_new_session=True)
     try:
         for _ in range(50):
             if service.poll() is not None:
                 break
             if holds_roles(service.pid) and service.poll() is None:
                 (PLACE / "service.pid").write_text(str(service.pid))
+                if resuming:
+                    RESTS.unlink()
+                service.stdin.write(b"1")
+                service.stdin.close()
                 return "OS started"
             time.sleep(.1)
     except BaseException:
+        if resuming:
+            RESTS.touch()
         service.terminate()
         raise
+    finally:
+        if not service.stdin.closed:
+            service.stdin.close()
     if service.poll() is None:
         service.terminate()
     sys.exit("OS did not start. Read " + str(PLACE / "service.log"))

@@ -36,6 +36,8 @@ Resolve latest and explicitly selected requests by title or identifier on the in
 
 ### Hourly throughput and continuity on the FORGE
 
+Qualify the [confirmed launch](../current/acquisition.md#forge-acquisition-statistics-and-continuity) across client upgrades. Include loss of the launcher while only one lock is held, an explicit stop during startup, a missing PID receipt and a fresh pulse from the previous process. In each case distinguish unconfirmed activity from zero work and prove that only the authorized service can proceed.
+
 The [hourly report and bounded watch](../current/acquisition.md#forge-acquisition-statistics-and-continuity) cover the FORGE queue. Keep the distinction between observed disappearance and a verified cause. Further qualification needs comparable nights and complete attempt histories, including time lost before a new claim, service absence and changes in parallelism. Compare predicted and actual completion and report sparse clock hours. A projection grants no additional spending or subjects.
 
 ### Control acquisition cost without losing the work

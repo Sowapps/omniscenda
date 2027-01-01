@@ -1,5 +1,6 @@
 """Small, offline cases. No commercial model, live queue, real signal or wait."""
 import json
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -118,9 +119,31 @@ class Continuity(unittest.TestCase):
 
     def test_lock_and_fresh_pulse_required(self):
         for lock, seen, answer in [(False,999,None),(True,1,None),(True,999,2)]:
-            with patch.object(watch.forge,"runs",return_value=lock), patch.object(
-                    watch.titles,"last_sign",return_value=dict(seen=seen,writing=2)):
+            with patch.object(watch.forge,"runs",return_value=lock), patch.object(watch.forge,"role_owner",return_value=4), patch.object(
+                    watch.titles,"last_sign",return_value=dict(seen=seen,writing=2,pid=4)):
                 self.assertEqual(watch.observe(1000)["active"],answer)
+
+    def test_pulse_from_previous_process_is_unknown(self):
+        with patch.object(watch.forge,"runs",return_value=True), patch.object(watch.forge,"role_owner",return_value=5), \
+                patch.object(watch.titles,"last_sign",return_value=dict(seen=999,writing=2,pid=4)):
+            self.assertIsNone(watch.observe(1000)["active"])
+
+    def test_lost_launcher_releases_both_locks_before_service_work(self):
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder)
+            cmd = [sys.executable, "-IB", str(watch.forge.APP / "bin/knowledge_service.py"),
+                   "both", "--confirm-start", "--home", folder]
+            with patch.object(watch.forge, "HOME",home), subprocess.Popen(cmd, stdin=subprocess.PIPE) as child:
+                for _ in range(100):
+                    if watch.forge.holds_roles(child.pid):
+                        break
+                    watch.time.sleep(.05)
+                self.assertTrue(watch.forge.holds_roles(child.pid))
+                child.stdin.close()
+                self.assertEqual(child.wait(timeout=5),0)
+                self.assertFalse(watch.forge.writer_locked())
+                self.assertFalse((home / watch.titles.SIGN).exists())
+                self.assertFalse((home / "service.pid").exists())
 
     def test_disappearance_recovers_once_then_drains(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(watch.forge,"RESTS",Path(folder)/"stop"), \

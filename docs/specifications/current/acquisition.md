@@ -6,7 +6,7 @@ The [supervisor report](../../../scripts/dev/README.md#hourly-statistics) reads 
 
 A [bounded watch](../../../scripts/dev/README.md#overnight-continuity) can sample disk pressure, load and writer state on the FORGE. It may restore the OS service for the same remaining requests through the automatic start path. A changed scope, explicit pause, empty queue or deadline ends the watch. The service remains the sole owner of admission, editorial work and exchange. Missing historical samples remain unknown. A service lock and a recent pulse are required to confirm a live count.
 
-Automatic recovery verifies the request IDs and titles in a queue transaction under the start/stop lock until the service acquires its locks. A stop addresses the verified owner of both locks even if the launcher's PID receipt was lost. Hourly results distinguish sampled writer counts from reconstructed intervals. Duplicate deliveries do not inflate coverage or writer time.
+Automatic recovery verifies the request IDs and titles in a queue transaction under the start/stop lock until the service acquires its locks. The FORGE child waits for explicit start confirmation on a pipe. If its launcher disappears before confirming both roles it releases the locks without initiating work. A stop addresses the verified owner of both locks even if the launcher's PID receipt was lost. A pulse from any other process cannot confirm activity. Hourly results distinguish sampled writer counts from reconstructed intervals. Duplicate deliveries do not inflate coverage or writer time.
 
 ## Diagnosing a writing
 

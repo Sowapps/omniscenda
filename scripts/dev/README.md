@@ -63,6 +63,8 @@ Use `python3 -IB scripts/dev/knowledges.py stats` for current status, the timeli
 
 ## Overnight continuity
 
+The FORGE launcher uses the service's optional `--confirm-start` handshake. The launcher must see both Linux lock owners in its PID namespace before confirming the service on its private pipe. Use the same host context for statistics and a manual stop. A fresh pulse with an invisible or different owner leaves the current writer count unknown. Other service entry points retain their normal startup.
+
 For an explicitly authorized FORGE run, use the normal title command with the approved subscription client. Then run `python3 -IB scripts/dev/knowledge_watch.py --until ISO_TIMESTAMP_WITH_OFFSET --codex-model APPROVED_MODEL FILE...` from the approved, durable FORGE host context. Supply the private lists of commissioned titles, one per line. This is a supervisor operation. A new process session inside a disposable PID namespace disappears with that namespace. Verify subsequent samples and service state after the command returns.
 
 One watch pins the IDs and titles pending at start. It checks the queue and writer lock every 30 seconds. Only the existing automatic launch path may recover a lost writer. The stop marker takes priority. Changed scope, a drained queue, a pause or the deadline ends monitoring without stopping active work. A held lock with a stale pulse requires investigation. Never resubmit the batch. Inspect private `local/state/acquisition-watch/samples.jsonl` for observations, recovery attempts and outcomes. The watch does not survive a host reboot. Do not start it for a different client or an unapproved batch.
