@@ -1,9 +1,38 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "adac5224535741302bd9fa57991a78efda514ca2d27b6ce0b108bd042b03a262": [
+      [
+        575,
+        580,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "refused": {
+    "4a8bd03a5501d627752a9c9cf98b17ff69663da9986c2dc579bd32f7c191f595": [
+      [
+        64,
+        69,
+        "article-f866d5be004f240ce9f94176"
+      ],
+      [
+        89,
+        108,
+        "article-f74efac2263bd5860f32d2c6"
+      ],
+      [
+        233,
+        238,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ]
+  },
   "names": {
     "title": "Montgolfière",
+    "proper": false,
     "forms": [
+      "Montgolfière",
+      "montgolfières",
       "ballon à air chaud"
     ]
   }
