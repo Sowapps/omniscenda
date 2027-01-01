@@ -1,0 +1,51 @@
+{
+  "clinical": false,
+  "meaning": "Un canal de navigation est une voie d’eau artificielle aménagée pour la circulation des bateaux.",
+  "navigation": {
+    "trails": {
+      "source-4157e99cdb8106ae369e1ece": {
+        "via": "europepmc",
+        "passage": "PMC9884569 body 4",
+        "pmc": "PMC9884569",
+        "doi": "10.1002/ece3.9675",
+        "journal": "Ecology and Evolution",
+        "year": "2023"
+      },
+      "source-bf36288037fbd0b495b90d8f": {
+        "via": "europepmc",
+        "passage": "PMC7713376 abstract 1",
+        "pmc": "PMC7713376",
+        "doi": "10.1038/s41598-020-78313-2",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-d3c8b6f302f92329da70b6a0": {
+        "passage": "paragraph 1"
+      },
+      "source-56e3d8d17de995a4c7f4938d": {
+        "passage": "paragraph 1"
+      },
+      "source-b6a31d72cf705393094b35c2": {
+        "passage": "paragraph 13"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/transports",
+  "alias": "canal-de-navigation-voie-navigable",
+  "filename": "article-db63dabfd2a47638f10d7bd3.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b31b6d5b1aaa1728838b912a3f1fc810d09e22c7b39d074c9af0951e1771a08d",
+    "layout.json": "4785cfc2b7d63eac5d9a6fc54337842898b659b33e3d1194f25a4874ccabc6fb",
+    "links.json": "38ecf7993906efe9d57c9f8dfff44705464dccfb291931eac5ba00c84e3a6bc2",
+    "record.json": "8da5340d74d27cb61fbde0e1f7afca93c2883bf0388517ab9a24acc2bb69f433"
+  }
+}
