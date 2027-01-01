@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "132bf07cbc565009b9006cb50174e431815fb06b2a6accb27b954375efb8d0d9": [
+      [
+        446,
+        456,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "refused": {
+    "f2756b4987a86ecffa1050cb3301cdc874caa42c7cdfc4017953aa38998b163d": [
+      [
+        333,
+        341,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "132bf07cbc565009b9006cb50174e431815fb06b2a6accb27b954375efb8d0d9": [
+      [
+        119,
+        126,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Anamorphose",
+    "proper": false,
+    "forms": [
+      "Anamorphose",
+      "anamorphoses"
+    ]
+  }
+}
