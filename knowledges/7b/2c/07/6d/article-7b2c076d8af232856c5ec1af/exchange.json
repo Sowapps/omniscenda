@@ -1,0 +1,41 @@
+{
+  "clinical": false,
+  "meaning": "Une voie navigable artificielle est une infrastructure de transport creusée ou construite pour permettre la circulation de bateaux.",
+  "navigation": {
+    "trails": {
+      "source-e48ea4ab015747d7df728d49": {
+        "passage": "paragraph 1"
+      },
+      "source-9b88a538b30c015f5607f829": {
+        "passage": "paragraph 1"
+      },
+      "source-10e1929d286f9240dbd11215": {
+        "passage": "paragraph 1"
+      },
+      "source-a3b4387ed3bc7afb21743f8c": {
+        "passage": "table 1 / row 70"
+      },
+      "source-fb80cbcb334a177d7e8a71c9": {
+        "passage": "paragraph 13"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/transports",
+  "alias": "voie-navigable-artificielle",
+  "filename": "article-7b2c076d8af232856c5ec1af.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4a3e1a613f81804f08c13bee6b5412788be268263a312997aef5f3984f9b6edc",
+    "layout.json": "962c388bfefa3c5b49521c4bbd48ead4397aed46402c0933581cfd8eda52ecbb",
+    "links.json": "86d2f1283262f0d2cc660f43f1b511812d0bcb9ad23efe97eb2932c43741ed08",
+    "record.json": "ce2fbba04791097801fe3ec5042a7cc46a3becf6d537cef9e1cad07a2989425c"
+  }
+}

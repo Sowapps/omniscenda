@@ -1,0 +1,39 @@
+{
+  "texts": {},
+  "refused": {
+    "359349ab43ed07977aa8cc96e9c8e445e6716997919f2293f946ce1caf0dffd7": [
+      [
+        505,
+        511,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ],
+      [
+        670,
+        676,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "1deb36d7a96ef5a1b74c3d5992b054158badaff45775c32b5f7a6c05bf191e3a": [
+      [
+        313,
+        321,
+        "article-0b3efa61993d8635bc8f8d94"
+      ],
+      [
+        395,
+        403,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Voie navigable artificielle",
+    "proper": false,
+    "forms": [
+      "Voie navigable artificielle",
+      "voies navigables artificielles",
+      "canal de navigation",
+      "canal navigable"
+    ]
+  }
+}
