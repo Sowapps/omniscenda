@@ -1,9 +1,32 @@
 {
-  "texts": {},
+  "texts": {
+    "c939a3339bfcaeca191a608a2451c3cdec0786ba3a4660229abdd7e3398ea516": [
+      [
+        160,
+        169,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ],
+    "a1d46362100b0c76c5744c3bf212c7967c0ca140912f132d3afe03865a7372aa": [
+      [
+        8,
+        14,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        184,
+        191,
+        "article-c432c6591a24f5add2fa663d"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Périmètre",
+    "proper": false,
     "forms": [
+      "Périmètre",
+      "périmètres",
       "longueur du contour"
     ]
   }
