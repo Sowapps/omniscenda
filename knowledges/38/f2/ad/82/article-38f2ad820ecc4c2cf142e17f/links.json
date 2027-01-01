@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "5ec78592b037a1e0904469b8fc327fd6c6e6af624bd056f7f0c3a57835fe4363": [
+      [
+        218,
+        226,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "8cbd49f870d651652be7dff46bcb9d5354235968cd2d15ec89bcc60be27772ec": [
+      [
+        372,
+        381,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "refused": {
+    "b526fb69a554a4fc70ad855d32b45feb2e96f25810635d9c26a291216f86dcab": [
+      [
+        342,
+        349,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Nombre triangulaire",
+    "proper": false,
+    "forms": [
+      "Nombre triangulaire",
+      "nombres triangulaires"
+    ]
+  }
+}
