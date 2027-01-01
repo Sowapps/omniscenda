@@ -1,9 +1,28 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ad40293d9cd95c209faee2d068f5e71dd58ea618c5ff577d55c3e588dd4714ca": [
+      [
+        202,
+        221,
+        "article-1eabc76ca14547294958d09b"
+      ]
+    ]
+  },
+  "refused": {
+    "ad40293d9cd95c209faee2d068f5e71dd58ea618c5ff577d55c3e588dd4714ca": [
+      [
+        147,
+        153,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Arc en plein cintre",
+    "proper": false,
     "forms": [
+      "Arc en plein cintre",
+      "arcs en plein cintre",
       "plein cintre",
       "arc de plein cintre",
       "arc semi-circulaire"
