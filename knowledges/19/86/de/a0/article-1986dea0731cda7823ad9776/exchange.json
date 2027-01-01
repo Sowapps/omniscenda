@@ -1,0 +1,31 @@
+{
+  "clinical": false,
+  "meaning": "En arts visuels, c’est un procédé qui déforme une image pour qu’elle retrouve ses proportions depuis un point de vue précis ou dans un miroir.",
+  "navigation": {
+    "trails": {
+      "source-b6195a3f83da8bb421f094f1": {
+        "passage": "paragraph 122"
+      },
+      "source-7fdb62fee838825ab14ab655": {
+        "passage": "paragraph 4"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "personnalites/arts-visuels",
+  "alias": "anamorphose",
+  "filename": "article-1986dea0731cda7823ad9776.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "891f751673687343d399f93a0227d0b0519ec30dc60b28825c51946e78ce4de9",
+    "layout.json": "9ef49a9dd2a5e31f556bd1beb8f5e665a0ad052fc3399cf8295f0f0ce598103b",
+    "record.json": "a2cc6753398bac9e72041dd5b8d94e896dd31badcdb69c43df57ebf531113502"
+  }
+}
