@@ -1,5 +1,7 @@
 # Acquisition policy and scale
 
+A provider limit during a first draft cannot establish that nothing was sent. Keep the work for an explicit recovery. Apply advisory estimates to the final scope check too, preserving pending work when the balance really is exhausted.
+
 Reconcile review and final passages according to [subjects before publication](links.md#subjects-before-publication). Keep the documented discovery trail of each selected source distinct from private research activity.
 
 ## Granularity before automatic writing
@@ -26,7 +28,7 @@ An infrastructure failure can interrupt work until repaired. Report it to both t
 
 ### Explain a stopped acquisition in one command
 
-The authorized supervisor must be able to ask OS once why a title or a batch stopped. The application resolves the requests and attempts itself. Verify a retry queued after an incident with a different previous failure on the same subject. When a provider loses capacity during a draft, keep that request queued until availability returns and retain the actual reason. Preserve the earlier evidence without attributing it to the new request. An ambiguous publication or a failed renewal must never create a second draft. Verify an identical published edition with a missing layout receipt and a known limit reached before selection. Check the same delivery allowance before every model request, including homonyms and subject verification. Replay with a previously charged incomplete layout that exactly consumes the remainder. No new dispatch is allowed, and the same recorded cost must not be added twice. An interrupted optional layout must stay distinguishable from a completed one. Show the interrupted stage in the office language and keep provider diagnostics available to the supervisor. Test two short opinions that fit even when their predicted total exceeds the remaining allowance. No manual study lookup or ad hoc script is required. Reuse the [existing investigation diagnostics](../../../app/manual/investigate.md#diagnosing-stalled-work) and the queue's access controls.
+The authorized supervisor must be able to ask OS once why a title or a batch stopped. The application resolves the requests and attempts itself. Verify a retry queued after an incident with a different previous failure on the same subject. When a provider loses capacity before dispatch, keep the request queued until availability returns. If the first draft was interrupted, preserve its reason and receipt in the interrupted state until an authorized recovery reconciles the attempt. Preserve the earlier evidence without attributing it to the new request. An ambiguous publication or a failed renewal must never create a second draft. Verify an identical published edition with a missing layout receipt and a known limit reached before selection. Check the same delivery allowance before every model request, including homonyms and subject verification. Replay with a previously charged incomplete layout that exactly consumes the remainder. No new dispatch is allowed, and the same recorded cost must not be added twice. An interrupted optional layout must stay distinguishable from a completed one. Show the interrupted stage in the office language and keep provider diagnostics available to the supervisor. Test two short opinions that fit even when their predicted total exceeds the remaining allowance. No manual study lookup or ad hoc script is required. Reuse the [existing investigation diagnostics](../../../app/manual/investigate.md#diagnosing-stalled-work) and the queue's access controls.
 
 For each affected title report the last completed stage, interrupted role, preserved work, elapsed time, token use, applicable limits, cause and next safe action. Distinguish an editorial decision, an allowance exhausted, an unavailable resource and a technical interruption. Keep a safe reason code at the point of failure, including a research tool limit. A count equal to a limit without the actual error is only a clue. For older incomplete records say what is unknown. Do not expose credentials, raw exceptions, private documents or prompts.
 
@@ -43,6 +45,10 @@ The [hourly report and bounded watch](../current/acquisition.md#forge-acquisitio
 For interrupted manual resumes, retain the two regression cases for a missing confirmation and a confirmed byte with the stop marker still present. Neither outcome may silently authorize automatic recovery.
 
 ### Explain and sustain an authorized campaign
+
+Confirm [partial waves and authorized recovery](../current/acquisition.md#bounded-title-campaigns) with concurrent requests and a service restart. Compare warned and unmeasured steps against real costs.
+
+The FORGE operator can submit a finite list of waves alongside pinned, unfinished requests. The ordinary OS writer must reconcile against the serving catalogue, retain request identity across recovery and supply only those waves. Verify safe replay, new eligible work after interruption, explicit pause, duplicate titles, provider renewal, real exhaustion and an ambiguous title with more than one credible meaning. A supplied campaign can still have unfinished requests.
 
 Keep the [queue identity check](../current/acquisition.md#forge-acquisition-statistics-and-continuity) effective during automatic refill and concurrent removal of a waiting request.
 

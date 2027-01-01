@@ -813,7 +813,7 @@ def answer(study, view, step, prompt, schema, invoke, original=None):
                        attempts=lambda: view.get("attempts", research.earlier(view) + view["agentActions"]) + desk.history)
     elif role != "author" and step["promptVersion"] >= standard.METHOD:
         desk.complete = standard.decided
-    worker.turn("editorial-"+role, role, prompt, schema, seconds=research.budgeted(study, 600),
+    worker.turn("editorial-"+role, role, prompt, schema, seconds=research.TURN_SECONDS,
                 research=desk, invoke=invoke)
 
 
@@ -852,13 +852,16 @@ def perform(study, view, role, original, invoke, feedback=None):
 def opinions(study, view, roles, original, invoke):
     """Ask for the missing opinions side by side. Every settled answer is kept if another one fails."""
     asked = [assignment(study, view, role, original) for role in roles]
-    if len([step for step, _, _ in asked if not step["turns"]]) > 1:
-        with ThreadPoolExecutor(len(asked)) as pool:
-            running = [pool.submit(answer, study, view, *row, invoke) for row in asked]
+    pending = [row for row in asked if not row[0]["turns"]]
+    if len(pending) > 1 and not study.state.get("allowanceWarning", {}).get("tokens"):
+        with ThreadPoolExecutor(len(pending)) as pool:
+            running = [pool.submit(answer, study, view, *row, invoke) for row in pending]
         for work in running:
             work.result()
     else:
-        for row in asked:
+        for row in pending:
+            if limit := exhausted(study, 1, reading=True, stage=row[0]["role"]):
+                raise research.AllowanceReached(limit)
             answer(study, view, *row, invoke)
     return {role:verdict_of(step, view, prompt, schema) for role, (step, prompt, schema) in zip(roles, asked, strict=True)}
 
@@ -887,23 +890,32 @@ def volume(turn):
     usage = turn.get("usage", {})
     if usage.get("total_tokens"):
         return usage["total_tokens"]
-    return 0 if turn.get("status") == "failed" and not usage.get("requests") else UNMEASURED
+    return 0 if turn.get("status") == "failed" and not usage.get("requests") and not turn.get("sent") else UNMEASURED
 
 
-def exhausted(study, dispatches, *, first=False, reading=False):
-    """Price the next role separately. An estimate guides a viable turn without vetoing it."""
+def exhausted(study, dispatches, *, first=False, reading=False, stage=None):
+    """Separate dispatch limits from early guidance and record the next stage."""
     state = study.state
-    if getattr(study, "deadline", None) is not None and time() >= study.deadline:
-        return "time-limit"
+    warning, stop, reason = {}, {}, None
+    deadline = getattr(study, "deadline", None)
+    if deadline is not None:
+        seconds = max(0, int(deadline - time()))
+        if seconds < research.TURN_SECONDS:
+            warning["time"] = dict(remaining=seconds, requested=research.TURN_SECONDS)
+        if seconds == 0:
+            reason = "time-limit"
     if getattr(study, "tokens", None) is not None:
         ledger = state.get("editorial", dict(steps=[]))
-        later = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]
-        used = sum(map(volume, state["turns"])) + sum(later)
+        steps = ledger["steps"] + ledger.get("retired", [])
+        used = sum(map(volume, state["turns"])) + sum(volume(t) for s in steps for t in s["turns"])
         # A first text explores and costs far more than an opinion or a correction. It only predicts its own repair.
-        similar = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) if first or s.get("rejection") not in research.FIRST
-                   for t in s["turns"]]
-        following = max([EXPECTED, *similar, *(map(volume, state["turns"]) if first else [])]) if state["turns"] else UNMEASURED
-        readings = [volume(t) for s in ledger["steps"] if s.get("role") != "author" for t in s["turns"]]
+        similar = [t.get("usage", {}).get("total_tokens") or 0 for s in steps
+                   if first or s.get("rejection") not in research.FIRST for t in s["turns"]]
+        initial = [t.get("usage", {}).get("total_tokens") or 0 for t in state["turns"]] if first else []
+        following = max([EXPECTED if state["turns"] else UNMEASURED, *similar, *initial])
+        readings = [t.get("usage", {}).get("total_tokens") or 0 for s in steps
+                    if s.get("role") in OPINIONS for t in s["turns"]]
+        readings = [count for count in readings if count]
         if reading and readings:
             # Of 58 measured later readings of a text, none cost over 1.46 times its largest earlier one.
             following = 3 * max(readings) // 2
@@ -912,20 +924,28 @@ def exhausted(study, dispatches, *, first=False, reading=False):
         study.guide = (f"Acquisition allowance: {study.tokens} tokens. Counted so far: {used}. "
                        f"Remaining across roles: {remaining}. Aim below {min(following, target)} for your role. "
                        "Complete all essential checks. Avoid redundant context and use targeted changes.")
-        # Do not speculate about unmeasured dispatches. For known costs price a lean,
-        # role-specific turn, with the original prudential estimate shown as guidance.
-        known = [t for t in state["turns"] + [t for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]
-                 if volume(t)]
-        measured = bool(known) and all(t.get("usage", {}).get("total_tokens") for t in known)
-        # Measured prior work informs guidance only. Preserve conservative accounting
-        # for an unpriced first request or an earlier dispatch missing its charge.
-        minimum = 1 if measured else UNMEASURED
-        if remaining < minimum:
-            state["allowanceStop"] = dict(remaining=remaining, estimated=following, roles=dispatches,
-                                          minimum=minimum, reason="exhausted" if measured else "unpriced")
-            return "token-limit"
+        if target < following:
+            warning["tokens"] = dict(remaining=remaining, estimated=following, roles=dispatches)
+        if remaining <= 0:
+            stop = dict(remaining=remaining, estimated=following, roles=dispatches, minimum=1, reason="exhausted")
+            reason = reason or "token-limit"
+    if stop:
+        state["allowanceStop"] = stop
+    else:
         state.pop("allowanceStop", None)
-    return None
+    if stage is not None:
+        previous = state.get("allowanceWarning")
+        if warning:
+            state["allowanceWarning"] = dict(stage=stage, **warning)
+        else:
+            state.pop("allowanceWarning", None)
+        if reason or previous != state.get("allowanceWarning"):
+            study.save()
+        if warning and not reason and previous != state["allowanceWarning"]:
+            notice = getattr(study, "allowance_notice", None)
+            if notice:
+                notice(state["allowanceWarning"])
+    return reason
 
 
 def text_proofs(actions, doc, name):
@@ -1148,9 +1168,13 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
         if missing and spent(ledger) + len(missing) > budget:
             return hold(study, "review-pending" if "reviewer" in missing else "validation-pending")
         unanswered = missing + [s["role"] for s in ledger["steps"] if s["candidate"] == sig and s["role"] in roles and not s["turns"]]
-        if unanswered and (limit := exhausted(study, len(unanswered), reading=True)):
+        if unanswered and (limit := exhausted(study, len(unanswered), reading=True,
+                                              stage=unanswered[0] if len(unanswered) == 1 else "opinions")):
             return hold(study, limit)
-        verdicts = opinions(study, view, roles, original, invoke)
+        try:
+            verdicts = opinions(study, view, roles, original, invoke)
+        except research.AllowanceReached as error:
+            return hold(study, str(error))
         if None in verdicts.values():
             return hold(study, "incomplete-findings")
         if not mechanical and not corrected and all(
@@ -1169,9 +1193,12 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
                                and s["candidate"] == sig), None)
             if not correction and spent(ledger) >= budget:
                 return hold(study, "correction-required")
-            if not (correction and correction["turns"]) and (limit := exhausted(study, 1)):
+            if not (correction and correction["turns"]) and (limit := exhausted(study, 1, stage="correction")):
                 return hold(study, limit)
-            perform(study, view, "author", original, invoke, dict(editorial=verdicts, mechanical=mechanical))
+            try:
+                perform(study, view, "author", original, invoke, dict(editorial=verdicts, mechanical=mechanical))
+            except research.AllowanceReached as error:
+                return hold(study, str(error))
             step = correction or ledger["steps"][-1]
             try:
                 candidate = revised(view, step)

@@ -1,5 +1,17 @@
 # Acquisition and decisions
 
+## Bounded title campaigns
+
+An interrupted first draft stays interrupted even when its diagnostic says rate limit. A recovery keeps the existing request. Scope review runs with a warning on a low positive balance and retains a pending decision on exhaustion.
+
+When only part of a wave fits, the service preserves the first unsupplied position. A newly covered or already open title is listed separately. A precise homonym keeps its meaning for the ordinary subject check. A provider outage alone does not permit replacement of an interrupted, submitted draft. The initial title selection also treats a positive balance below the estimate as a warning.
+
+The [local campaign command](../../../scripts/dev/README.md#campaigns) registers a fixed scope with the private OS service. The same transaction requeues only the specified unfinished requests at the exact revision. Earlier alternatives are untrusted context for another assessment. They never select a meaning by position. The original precision and programme prevail. A genuine ambiguity can return to choice without taking a writing slot.
+
+The writer checks capacity, time, provider and waiting work before releasing the next batch through its existing title handler. Batch identities and the supply cursor commit together. The normal settlement delay falls from two pulses to one only with measured headroom on CPU, disk, memory and quota. The journal distinguishes decisions earlier than the fixed schedule from actual deliveries. Saved work still requires the ordinary independent editorial decisions and publication checks.
+
+The writer warns on a tight time or token forecast. A positive measured balance can pay for a pending editorial role even if the estimate is higher. When appropriate the two readers proceed serially and each response is charged before the next dispatch. Unknown sent usage retains the conservative debit. A new authorized attempt reuses an eligible submitted draft as private material and reopens its sources. Completed opinions only apply to the same candidate. Exhaustion, a changed mandate and an uncertain publication still require reconciliation.
+
 ## FORGE acquisition statistics and continuity
 
 The last slot decision is current only for the same waiting request IDs, revisions and counts of due and future titles. Removing, changing, replacing or reaching the scheduled time of a waiting title invalidates that decision until the next observation.

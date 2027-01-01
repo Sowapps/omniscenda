@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import runpy
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -54,7 +55,7 @@ class Connector(unittest.TestCase):
             recover_turn(study)
             self.assertEqual([s["role"] for s in ledger["steps"]],kept)
             self.assertEqual(len(ledger["retired"]),2-len(kept))
-        study=SimpleNamespace(state=dict(turns=[dict(status="running")]),tokens=360_000)
+        study=SimpleNamespace(state=dict(turns=[dict(status="running")]),tokens=250_000)
         self.assertEqual(exhausted(study,1),"token-limit")
         study.state["turns"]=[]
         self.assertIsNone(exhausted(study,1))
@@ -65,8 +66,9 @@ class Connector(unittest.TestCase):
         with patch("v1_editorial.time", return_value=100):
             self.assertEqual(exhausted(study,1),"time-limit")
         study.deadline=None
-        study.tokens=100
-        self.assertEqual(exhausted(study,1),"token-limit")
+        study.tokens=71_056
+        self.assertIsNone(exhausted(study,1))
+        self.assertIn("71056", study.guide)
         # A costly first text counts as spent and never predicts the price of an opinion.
         done=lambda n: dict(status="done",usage=dict(requests=1,total_tokens=n))
         study=SimpleNamespace(state=dict(turns=[done(290_000)],editorial=dict(steps=[dict(turns=[done(97_000)])],
@@ -107,6 +109,81 @@ class Connector(unittest.TestCase):
             step=dict(role="reviewer",turns=[turn])
             self.assertEqual(verdict_of(step,dict(agentDocuments=[]),prompt,schema) is not None,expected)
             self.assertEqual("incomplete" in step,not expected)
+
+    def test_limit_between_opinions_preserves_the_completed_reader(self):
+        from v1_editorial import exhausted, opinions
+        reader = dict(role="reviewer", turns=[])
+        validator = dict(role="validator", turns=[])
+        steps = {step["role"]: step for step in (reader, validator)}
+        state = dict(turns=[dict(status="done", usage=dict(total_tokens=60_000))], editorial=dict(steps=list(steps.values())))
+        notices, ran = [], []
+        study = SimpleNamespace(state=state, tokens=131_056, deadline=900, save=lambda:None,
+                                allowance_notice=notices.append)
+
+        def finish_reader(_, view, step, prompt, schema, invoke):
+            self.assertTrue(notices)
+            ran.append(step["role"])
+            step["turns"].append(dict(status="done", usage=dict(total_tokens=71_056)))
+
+        roles = tuple(steps)
+        with (patch("v1_editorial.time", return_value=850),
+              patch("v1_editorial.assignment", side_effect=lambda _, view, role, original: (steps[role], None, None)),
+              patch("v1_editorial.answer", side_effect=finish_reader),
+              patch("v1_editorial.verdict_of", side_effect=lambda step, *_: step["role"])):
+            self.assertIsNone(exhausted(study, 2, reading=True, stage="opinions"))
+            self.assertEqual(notices[0]["time"]["remaining"], 50)
+            self.assertEqual(notices[0]["tokens"]["remaining"], 71_056)
+            with self.assertRaisesRegex(research.AllowanceReached, "token-limit"):
+                opinions(study, state, roles, None, self.fail)
+            self.assertEqual(ran, ["reviewer"])
+            study.tokens += 80_000  # An explicit allowance for the resumed run.
+            study.deadline = 850
+            with self.assertRaisesRegex(research.AllowanceReached, "time-limit"):
+                opinions(study, state, roles, None, self.fail)
+            self.assertEqual(ran, ["reviewer"])
+            study.deadline = 1750
+            self.assertEqual(opinions(study, state, roles, None, self.fail), dict(reviewer="reviewer",validator="validator"))
+            self.assertEqual(ran, ["reviewer", "validator"])
+
+    def test_checked_first_draft_survives_timeout_on_the_same_study(self):
+        from study_run import StudyRun
+        from v1_editorial import UNMEASURED, volume
+        place = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        identity = dict(target=dict(id="title-sample", revision=0), title="Sample", limit=1)
+        run = StudyRun(dict(id="title-sample", title="Sample", revision=0), 0, place / "run", place)
+        home = run.home()
+        home.mkdir(mode=0o700)
+        reply = dict(text="Submitted working draft")
+        with Investigation(home, **identity) as study:
+            desk = research.ResearchDesk(study)
+            schema = research.obj(text=research.TEXT)
+            desk.offer(schema, lambda draft: ([], []), whole=True)
+
+            def timed_out(*args, usage, research, **kwargs):
+                usage.update(requests=1)
+                research.check_draft(dict(draft=reply, weaknesses=[]))
+                raise TimeoutError
+
+            with self.assertRaises(TimeoutError):
+                study.turn("editorial-live-research", "author", "Draft", schema, invoke=timed_out, research=desk)
+        self.assertEqual(run.home(), home)
+        with Investigation(home, **identity) as study, patch("v1_editorial.principals", return_value={"author": "author"}):
+            with self.assertRaisesRegex(Problem, "Reconcile the writing attempt"):
+                research.resume_first_draft(study, None, 2)
+            study.replace_attempt = "any"
+            previous = research.resume_first_draft(study, None, 2)
+            self.assertEqual(previous["draftCheckpoint"]["text"], reply)
+            self.assertEqual(previous["turns"][0]["status"], "failed")
+            self.assertEqual(volume(previous["turns"][0]), UNMEASURED)
+            self.assertEqual(study.state["turns"], [])
+            study.deadline = 900
+            with (patch("v1_agent_research.time", return_value=900),
+                  self.assertRaisesRegex(research.AllowanceReached, "time-limit")):
+                study.turn("editorial-live-research", "author", "Draft", schema, invoke=self.fail, research=desk)
+            self.assertEqual(study.state["turns"], [])
+        with Investigation(home, **identity) as study:
+            self.assertEqual(research.recoverable_draft(study.state)["draftCheckpoint"]["text"], reply)
+            self.assertEqual(run.usage()["counted"], UNMEASURED)
 
     def test_a_correction_changes_only_the_named_parts(self):
         from v1_editorial import applied
