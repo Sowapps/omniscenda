@@ -1,0 +1,138 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-e8c1bf1b56bb66669f175035",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La géométrie euclidienne est la branche de la géométrie qui étudie les figures du plan et de l’espace à partir de principes hérités des Éléments d’Euclide. Dans sa présentation classique, elle comprend la géométrie plane, à deux dimensions, et la géométrie dans l’espace, à trois dimensions. Elle procède par déduction : les propriétés des figures sont démontrées à partir d’énoncés admis au départ, les axiomes.",
+  "leadRefs": [
+    "source-102ecdd88bad179c239bb0f3",
+    "source-d801d402234c6ef1c8c95059",
+    "source-f7c23d324d0499e36660c331",
+    "source-199ba212feea3ca5d11985a2"
+  ],
+  "policy": {
+    "attribution": "Géométrie euclidienne",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le postulat des parallèles",
+      "refs": [
+        "source-d801d402234c6ef1c8c95059",
+        "source-5878e57d3cf6b4a9b3f085e9"
+      ],
+      "text": "Dans les Éléments, Euclide définit les parallèles comme des droites d’un même plan qui ne se rencontrent jamais, même si on les prolonge indéfiniment. Son cinquième postulat, en revanche, énonce une condition pour que deux droites se rencontrent : si une troisième droite les coupe et que les angles intérieurs situés d’un même côté de cette troisième droite ont une somme inférieure à deux angles droits, les deux droites se rencontrent de ce côté. Dans le cadre des autres axiomes usuels, ce postulat a une formulation équivalente, plus directe : par un point extérieur à une droite passe une seule droite parallèle à celle-ci."
+    },
+    {
+      "heading": "Les figures du plan",
+      "refs": [
+        "source-d801d402234c6ef1c8c95059",
+        "source-102ecdd88bad179c239bb0f3"
+      ],
+      "text": "Dans le plan, la géométrie euclidienne étudie notamment les cercles et les triangles. Tous les points d’un cercle sont à la même distance de son centre. Pour un triangle, une construction explique pourquoi la somme des trois angles intérieurs vaut deux angles droits : on mène par un sommet la parallèle au côté opposé. Les angles aux deux autres sommets se retrouvent alors de part et d’autre de l’angle du sommet choisi, et les trois angles forment ensemble un angle plat. Dans un triangle rectangle, le théorème de Pythagore relie les longueurs des côtés : le carré de la longueur du côté opposé à l’angle droit est égal à la somme des carrés des longueurs des deux autres côtés."
+    },
+    {
+      "heading": "Les figures de l’espace",
+      "refs": [
+        "source-f7c23d324d0499e36660c331"
+      ],
+      "text": "Dans l’espace, les solides ont une longueur, une largeur et une profondeur. Un prisme, par exemple, a deux bases parallèles de même forme et de mêmes dimensions, reliées par des faces en forme de parallélogrammes. L’étude ne porte pas seulement sur les solides, mais aussi sur la position des droites et des plans. Ainsi, deux plans perpendiculaires à une même droite sont parallèles s’ils sont distincts."
+    },
+    {
+      "heading": "La distinction avec les autres géométries",
+      "refs": [
+        "source-5878e57d3cf6b4a9b3f085e9",
+        "source-199ba212feea3ca5d11985a2"
+      ],
+      "text": "Pendant des siècles, des mathématiciens ont tenté de démontrer le postulat des parallèles à partir des autres principes d’Euclide. Au XIXe siècle, les travaux de János Bolyai et de Nikolaï Lobatchevski ont montré qu’on pouvait construire une géométrie où ce postulat ne s’applique pas. Dans la géométrie hyperbolique, par un point extérieur à une droite, il passe plusieurs droites qui ne rencontrent pas la droite donnée. Le postulat des parallèles ne découle donc pas des autres axiomes que ces deux géométries ont en commun : il distingue le cadre euclidien du cadre hyperbolique."
+    }
+  ],
+  "slug": "article-e8c1bf1b56bb66669f175035",
+  "sources": [
+    {
+      "edition": "web-7857d7fd0e0b18a1 · 2027-01-01 · 1ea174601c94594bd1b7d2592b33dda8f56b37da934c61a68d484b2b7bc48a66",
+      "id": "source-102ecdd88bad179c239bb0f3",
+      "locator": "https://mathworld.wolfram.com/EuclideanGeometry.html",
+      "policy": {
+        "attribution": "Euclidean Geometry -- from Wolfram MathWorld · web-7857d7fd0e0b18a1 · 2027-01-01 · 1ea174601c94594bd1b7d2592b33dda8f56b37da934c61a68d484b2b7bc48a66",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclidean Geometry -- from Wolfram MathWorld · web-7857d7fd0e0b18a1 · 2027-01-01 · 1ea174601c94594bd1b7d2592b33dda8f56b37da934c61a68d484b2b7bc48a66",
+      "url": ""
+    },
+    {
+      "edition": "web-88d58f2385f47e4f · 2027-01-01 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+      "id": "source-d801d402234c6ef1c8c95059",
+      "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookI/bookI.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book I · web-88d58f2385f47e4f · 2027-01-01 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book I · web-88d58f2385f47e4f · 2027-01-01 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+      "url": ""
+    },
+    {
+      "edition": "web-a67b00fe3a9524b8 · 2027-01-01 · 1f59852e3d0452cfb5c60e0b20b91e1a45a0c3ffec6e2ef1ad7514017f3886d4",
+      "id": "source-f7c23d324d0499e36660c331",
+      "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookXI/bookXI.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book XI · web-a67b00fe3a9524b8 · 2027-01-01 · 1f59852e3d0452cfb5c60e0b20b91e1a45a0c3ffec6e2ef1ad7514017f3886d4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book XI · web-a67b00fe3a9524b8 · 2027-01-01 · 1f59852e3d0452cfb5c60e0b20b91e1a45a0c3ffec6e2ef1ad7514017f3886d4",
+      "url": ""
+    },
+    {
+      "edition": "PMC12315666 · 2027-01-01 · 635834715edeae4c0ebc2184796d034c6ac9111465d9783d63e4a2dd80e29681",
+      "id": "source-199ba212feea3ca5d11985a2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12315666.1/PMC12315666.1.xml",
+      "policy": {
+        "attribution": "Beyond Euclid: an illustrated guide to modern machine learning with geometric, topological, and algebraic structures · PMC12315666 · 2027-01-01 · 635834715edeae4c0ebc2184796d034c6ac9111465d9783d63e4a2dd80e29681",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Beyond Euclid: an illustrated guide to modern machine learning with geometric, topological, and algebraic structures · PMC12315666 · 2027-01-01 · 635834715edeae4c0ebc2184796d034c6ac9111465d9783d63e4a2dd80e29681",
+      "url": ""
+    },
+    {
+      "edition": "web-faf073cc54c26c55 · 2027-01-01 · 546a2f9e828b7e9d0df7e480cd47e179bdd946a8a859fb958bc93c19f8230938",
+      "id": "source-5878e57d3cf6b4a9b3f085e9",
+      "locator": "https://mathworld.wolfram.com/ParallelPostulate.html",
+      "policy": {
+        "attribution": "Parallel Postulate -- from Wolfram MathWorld · web-faf073cc54c26c55 · 2027-01-01 · 546a2f9e828b7e9d0df7e480cd47e179bdd946a8a859fb958bc93c19f8230938",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Parallel Postulate -- from Wolfram MathWorld · web-faf073cc54c26c55 · 2027-01-01 · 546a2f9e828b7e9d0df7e480cd47e179bdd946a8a859fb958bc93c19f8230938",
+      "url": ""
+    }
+  ],
+  "title": "Géométrie euclidienne",
+  "type": "Article"
+}

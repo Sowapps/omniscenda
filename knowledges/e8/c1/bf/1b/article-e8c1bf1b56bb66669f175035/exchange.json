@@ -1,0 +1,46 @@
+{
+  "clinical": false,
+  "meaning": "La géométrie euclidienne est une branche des mathématiques qui étudie les figures du plan et de l’espace à partir des axiomes d’Euclide.",
+  "navigation": {
+    "trails": {
+      "source-102ecdd88bad179c239bb0f3": {
+        "passage": "paragraph 1"
+      },
+      "source-d801d402234c6ef1c8c95059": {
+        "passage": "paragraph 16"
+      },
+      "source-f7c23d324d0499e36660c331": {
+        "passage": "paragraph 1"
+      },
+      "source-199ba212feea3ca5d11985a2": {
+        "via": "europepmc",
+        "passage": "PMC12315666 body 1",
+        "pmc": "PMC12315666",
+        "doi": "10.1088/2632-2153/adf375",
+        "journal": "Machine Learning",
+        "year": "2025"
+      },
+      "source-5878e57d3cf6b4a9b3f085e9": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "geometrie-euclidienne",
+  "filename": "article-e8c1bf1b56bb66669f175035.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a92776839abeb7132e69f8229627105f1e775318e2ac0f4060a437a241d1e696",
+    "layout.json": "f4aa444d20e0f294c31f3af256a5209be8ebcc9032a9d0ee6a37109eb23bef7d",
+    "links.json": "4ab9880163847e41531c0bd3d9f6d65522005414af43b3e76fa009bbb596de03",
+    "record.json": "5243ea5f1164ccab1432358debeb1e72779b9cf20310327253216d963c8eb4a3"
+  }
+}
