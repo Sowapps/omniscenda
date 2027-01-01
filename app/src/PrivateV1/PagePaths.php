@@ -349,13 +349,14 @@ final class PagePaths
 
     private static function retracted(string $lead, string $opening): bool
     {
-        $sentence = preg_split('~[.!?]~u', substr($lead, strlen($opening)), 2)[0];
+        // A period may belong to a decimal or abbreviation. Keep the bounded excerpt.
+        $remainder = substr($lead, strlen($opening));
         // "pour les interfaces, ou API, ..." gives a name to the qualifier.
-        if (str_starts_with($sentence, ' ')) {
-            $sentence = preg_replace('~, ou \p{Lu}{2,12}(?=,|$)~u', '', $sentence);
+        if (str_starts_with($remainder, ' ')) {
+            $remainder = preg_replace('~, ou \p{Lu}{2,12}(?=,|$)~u', '', $remainder);
         }
         return preg_match('~(?:[,;:–—] *ou|\b(?:mais|plutôt|voire|en fait|plus (?:exactement|précisément)|non|pas|en réalité|à tort))\b~iu',
-            $sentence) === 1;
+            $remainder) === 1;
     }
 
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */

@@ -28,6 +28,8 @@ foreach (['Alpha est un langage de requête, ou plus exactement un format de don
     'Alpha est un lac, ou plutôt une lagune.',
     'Alpha est un langage de requête ; plus exactement un format de données.',
     'Alpha est un langage de requête — plus exactement un format de données.',
+    'Alpha est un langage de requête pour la version 2.0, ou plutôt un format de données.',
+    'Alpha est un langage de requête pour les comptes etc., mais cette définition est erronée.',
     'Alpha est un langage de requête pour le test, ou plutôt un format de données.',
     'Alpha est un langage de requête, mais cette définition est erronée.', 'Beta est un langage de requête pour Alpha.', 'Alpha ressemble à un langage de requête pour un système.',
     'Alpha est un langage de requête fictif pour un système.', 'Alpha ne désigne pas un langage de requête.',
