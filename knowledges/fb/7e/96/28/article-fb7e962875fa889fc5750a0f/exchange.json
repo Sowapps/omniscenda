@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "La fugue est une forme de composition contrapuntique dans laquelle plusieurs voix exposent successivement un même thème, appelé sujet, puis le développent.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "fugue-musicale",
+  "filename": "article-fb7e962875fa889fc5750a0f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9d5d40fb733b4465c8f93fb418ffdff773b3cbf845b0e161d7c1d88668f7a460",
+    "layout.json": "7e389b586ee87639938807909759c18a49cecd1d3b36381882862386d614c191",
+    "links.json": "3b7ff9e15480594c5e4232104ea790b6e56749ff99a6076a778a044828ca54d6",
+    "record.json": "79fcfa15f739a17fb9bb76b8ad448b9cb7f46505eb5ff84a4befe5b8ee14a01f"
+  }
+}

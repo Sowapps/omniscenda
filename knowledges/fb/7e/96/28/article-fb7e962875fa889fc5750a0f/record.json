@@ -1,0 +1,144 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-fb7e962875fa889fc5750a0f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La fugue musicale est une composition contrapuntique dans laquelle plusieurs voix exposent à tour de rôle un même thème, appelé sujet, puis le reprennent et le développent. Le contrepoint consiste ici à faire entendre ensemble des lignes mélodiques distinctes : une voix peut être chantée ou jouée, et un seul instrument à clavier peut en faire entendre plusieurs. La fugue se reconnaît à cette manière de traiter le sujet plutôt qu’à un plan identique d’une œuvre à l’autre.",
+  "leadRefs": [
+    "source-2106785dde1e3b0e6cd12946",
+    "source-501e9f6ec52c2c478c711099",
+    "source-5f3eee3fd39a75d014eb2781",
+    "source-d1ebd5ff69366e6645c39e56"
+  ],
+  "policy": {
+    "attribution": "Fugue musicale",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Sujet, réponse et exposition",
+      "refs": [
+        "source-5f3eee3fd39a75d014eb2781",
+        "source-501e9f6ec52c2c478c711099",
+        "source-2106785dde1e3b0e6cd12946"
+      ],
+      "text": "En général, une voix présente seule le sujet. Une autre le reprend à une hauteur différente : c’est la réponse. Celle-ci peut conserver exactement les intervalles du sujet, c’est-à-dire les écarts entre ses notes, ou en modifier certains pour faciliter l’enchaînement harmonique. Pendant ce temps, la première voix peut poursuivre sa propre ligne. Si cette ligne revient régulièrement pour accompagner le sujet ou la réponse, on l’appelle contre-sujet. L’exposition est la partie initiale où les voix présentent successivement le sujet ou sa réponse. Elle s’achève généralement une fois que chaque voix a fait entendre l’un ou l’autre. L’ordre des entrées peut varier d’une fugue à l’autre."
+    },
+    {
+      "heading": "Retours du sujet et épisodes",
+      "refs": [
+        "source-5f3eee3fd39a75d014eb2781",
+        "source-2106785dde1e3b0e6cd12946",
+        "source-501e9f6ec52c2c478c711099",
+        "source-d1ebd5ff69366e6645c39e56"
+      ],
+      "text": "Après l’exposition, le sujet peut revenir dans différentes voix et dans d’autres tonalités. Ces nouvelles entrées se succèdent parfois directement ; elles peuvent aussi être séparées par des passages appelés épisodes ou divertissements. Ceux-ci reprennent souvent un fragment du sujet ou du contre-sujet et peuvent préparer un changement de tonalité. Un autre procédé, la strette, fait se chevaucher les entrées : une voix reprend le sujet alors que la précédente n’a pas fini de l’énoncer. La strette n’est pas obligatoire, pas plus que l’alternance régulière des entrées et des épisodes. Vers la fin, le sujet revient généralement dans la tonalité de départ."
+    },
+    {
+      "heading": "Du ricercare au répertoire de concert",
+      "refs": [
+        "source-501e9f6ec52c2c478c711099",
+        "source-2106785dde1e3b0e6cd12946",
+        "source-5f3eee3fd39a75d014eb2781"
+      ],
+      "text": "Au XVIe siècle, le ricercare pratiquait déjà l’imitation entre les voix sans suivre la règle stricte du canon, où une voix reproduit une autre selon un principe fixé. Ce type d’écriture précède la fugue telle qu’elle se développe au XVIIe siècle. À l’époque baroque, Jean-Sébastien Bach l’emploie aussi bien dans des œuvres pour clavier, comme Le Clavier bien tempéré, que dans des œuvres vocales, comme le Kyrie de la Messe en si. Le procédé ne disparaît pas avec le répertoire baroque : Beethoven ouvre son Quatuor en ut dièse mineur par une fugue et Béla Bartók en fait le premier mouvement de sa Musique pour cordes, percussion et célesta."
+    },
+    {
+      "heading": "La fugue comme exercice",
+      "refs": [
+        "source-2106785dde1e3b0e6cd12946",
+        "source-d1ebd5ff69366e6645c39e56",
+        "source-f5edf1aefa396c6078b11769"
+      ],
+      "text": "Dans son Traité de la fugue de 1901, André Gedalge distingue la fugue d’école, exercice régi par des conventions, de la fugue comme œuvre musicale, selon le passage cité dans Wikipédia. L’exercice fournit à l’élève un plan de composition et impose des procédés, dont la strette, que le compositeur n’est pas tenu d’employer dans chaque œuvre. Dans « Contrapuntal Forms », publié dans l’Encyclopædia Britannica de 1911, Donald Francis Tovey souligne que les règles qui régissent la combinaison des voix ne déterminent pas à elles seules le déroulement de la pièce."
+    }
+  ],
+  "slug": "article-fb7e962875fa889fc5750a0f",
+  "sources": [
+    {
+      "edition": "web-b8890ea50abba44f · 2027-01-01 · e91a448572416ae80e347214b883905cec98a757b9bcf32ad04463414e5e7639",
+      "id": "source-2106785dde1e3b0e6cd12946",
+      "locator": "https://fr.wikipedia.org/wiki/Fugue",
+      "policy": {
+        "attribution": "Fugue — Wikipédia · web-b8890ea50abba44f · 2027-01-01 · e91a448572416ae80e347214b883905cec98a757b9bcf32ad04463414e5e7639",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fugue — Wikipédia · web-b8890ea50abba44f · 2027-01-01 · e91a448572416ae80e347214b883905cec98a757b9bcf32ad04463414e5e7639",
+      "url": ""
+    },
+    {
+      "edition": "web-bf90a9f17ce7f492 · 2027-01-01 · 2307c607e6b15a64e4690e34c1ebd2ea31ba2b4e9b20704e0f4fdfe141a32357",
+      "id": "source-501e9f6ec52c2c478c711099",
+      "locator": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Fugue",
+      "policy": {
+        "attribution": "1911 Encyclopædia Britannica/Fugue - Wikisource, the free online library · web-bf90a9f17ce7f492 · 2027-01-01 · 2307c607e6b15a64e4690e34c1ebd2ea31ba2b4e9b20704e0f4fdfe141a32357",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1911 Encyclopædia Britannica/Fugue - Wikisource, the free online library · web-bf90a9f17ce7f492 · 2027-01-01 · 2307c607e6b15a64e4690e34c1ebd2ea31ba2b4e9b20704e0f4fdfe141a32357",
+      "url": ""
+    },
+    {
+      "edition": "web-103b6a9b5661b9a6 · 2027-01-01 · 5285fba7991ecf403375b4f815a01730bceaecd048303d77770225afe4dd96b4",
+      "id": "source-5f3eee3fd39a75d014eb2781",
+      "locator": "https://en.wikipedia.org/wiki/Fugue",
+      "policy": {
+        "attribution": "Fugue - Wikipedia · web-103b6a9b5661b9a6 · 2027-01-01 · 5285fba7991ecf403375b4f815a01730bceaecd048303d77770225afe4dd96b4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fugue - Wikipedia · web-103b6a9b5661b9a6 · 2027-01-01 · 5285fba7991ecf403375b4f815a01730bceaecd048303d77770225afe4dd96b4",
+      "url": ""
+    },
+    {
+      "edition": "web-2ea1f8f14b4b51ef · 2027-01-01 · 84962b373f0ddd8b2b889c03816e19ce579588d24edcb942d6943ba60c2ce617",
+      "id": "source-d1ebd5ff69366e6645c39e56",
+      "locator": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Contrapuntal_Forms",
+      "policy": {
+        "attribution": "1911 Encyclopædia Britannica/Contrapuntal Forms - Wikisource, the free online library · web-2ea1f8f14b4b51ef · 2027-01-01 · 84962b373f0ddd8b2b889c03816e19ce579588d24edcb942d6943ba60c2ce617",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1911 Encyclopædia Britannica/Contrapuntal Forms - Wikisource, the free online library · web-2ea1f8f14b4b51ef · 2027-01-01 · 84962b373f0ddd8b2b889c03816e19ce579588d24edcb942d6943ba60c2ce617",
+      "url": ""
+    },
+    {
+      "edition": "web-77cece43c10e2b72 · 2027-01-01 · 2502211bafc68a596a6659756d94acc05dc30e3e8b398f5421abb213000f8ab0",
+      "id": "source-f5edf1aefa396c6078b11769",
+      "locator": "https://en.wikisource.org/wiki/Author:Donald_Francis_Tovey",
+      "policy": {
+        "attribution": "Donald Francis Tovey - Wikisource, the free online library · web-77cece43c10e2b72 · 2027-01-01 · 2502211bafc68a596a6659756d94acc05dc30e3e8b398f5421abb213000f8ab0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Donald Francis Tovey - Wikisource, the free online library · web-77cece43c10e2b72 · 2027-01-01 · 2502211bafc68a596a6659756d94acc05dc30e3e8b398f5421abb213000f8ab0",
+      "url": ""
+    }
+  ],
+  "title": "Fugue musicale",
+  "type": "Article"
+}
