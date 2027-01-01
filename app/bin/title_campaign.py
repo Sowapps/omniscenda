@@ -65,6 +65,9 @@ def summarize(ctx, key):
     campaign = ctx.get(KIND,key)
     rows = [ctx.get(titles.KIND, item) for item in campaign["ids"]]
     return dict(name=key, status=campaign["status"], counts=Counter(r["status"] for r in rows),
+                started=campaign["started"], until=campaign["spec"]["until"],
+                recoveries=[r["id"] for r in campaign["spec"]["recover"]],
+                authorized=len(campaign["spec"]["recover"])+sum(map(len,campaign["spec"]["waves"])),
                 remainingWaves=len(campaign["spec"]["waves"]) - campaign["cursor"],
                 batches=campaign["batches"], excluded=campaign["excluded"], rows=[titles.view(r) for r in rows])
 

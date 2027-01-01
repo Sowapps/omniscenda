@@ -444,7 +444,11 @@ class Titles(unittest.TestCase):
 
         run_.home, run_.study, run_.investigate = lambda: home, lambda home: study, investigate
         run_.edit(15, 1_500_000)
-        self.assertEqual(asked, ["prepare", "agent"])
+        self.assertEqual(study["editorial"]["status"], "completed")
+        # A published text needs only its receipt. Re-entry must not prepare a second draft.
+        self.assertEqual(asked, ["agent"])
+        run_.edit(15, 1_500_000)
+        self.assertEqual(asked, ["agent"])
 
     def test_every_open_title_is_listed(self):
         for start in range(0, 200, 20):

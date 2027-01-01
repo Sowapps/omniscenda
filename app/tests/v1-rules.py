@@ -23,6 +23,26 @@ def asked(names, earlier=()):
 
 
 class Rules(unittest.TestCase):
+    def test_incomplete_reading_explains_the_specific_issue_only_to_its_reader(self):
+        import v1_editorial as editorial
+        from v1_core import digest
+        values = reply(['R1'], earlier={'request1':'unresolved'})
+        schema = {'properties':{k:{'properties':dict.fromkeys(v)} for k,v in asked(['R1'], ['request1']).items()}}
+        turn = dict(role='reviewer', status='done', usage=dict(requests=1), transport='agent-tools',
+                    reply=values, answerDigest=digest([values,None,None]))
+        entry = dict(role='reviewer', candidate='a', promptVersion=standard.PROMPT, turns=[turn],
+                     rejection='incomplete-findings')
+        ledger = dict(retired=[entry])
+        before = deepcopy(ledger)
+        advice = editorial.reading_repair(ledger, 'reviewer', 'a', schema)
+        self.assertIn('request1', advice)
+        self.assertIn('correction', advice)
+        self.assertIsNone(editorial.reading_repair(ledger, 'validator','a',schema))
+        self.assertIsNone(editorial.reading_repair(ledger, 'reviewer','b',schema))
+        self.assertEqual(before, ledger)
+        self.assertTrue(editorial.opinion_gap(values, schema))
+        self.assertIsNone(editorial.opinion_gap(dict(values, corrections=[dict(rule='R1',request='Préciser.')]), schema))
+
     def test_the_manual_states_every_rule_word_for_word(self):
         manual = (ROOT / "manual/editorial-rules.md").read_text(encoding="utf-8")
         for name, text in {**standard.READING, **standard.REVISION, **standard.CLINICAL, **standard.PROGRAM}.items():

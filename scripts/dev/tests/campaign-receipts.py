@@ -39,10 +39,13 @@ class Receipt(unittest.TestCase):
         item = {'id':'a','revision':2}
         files = {'record.json':'a','history.json':'b'}
         def run(revision=2, validator=True, remote=files):
-            with patch.object(receipts, 'observation', return_value=dict(revision=revision,reviewer=True,validator=validator)), \
+            with patch.object(receipts, 'observation', return_value=dict(revision=revision,reviewer=True,validator=validator,
+                              deliveryAttempt=dict(cpuSeconds=1.5), missingTurns=1)), \
                  patch.object(receipts, 'unpack', return_value=Mock(withdrawn=False, entry={'article':item})):
                 return receipts.evidence(None, {'article':'a'}, {'a':item}, Mock(), {'a':files}, {'a':remote})
         self.assertTrue(run()['verified'])
+        self.assertEqual(run()['deliveryAttempt']['cpuSeconds'],1.5)
+        self.assertEqual(run()['missingTurns'],1)
         self.assertFalse(run(revision=1)['verified'])
         self.assertFalse(run(validator=False)['verified'])
         self.assertFalse(run(remote={'record.json':'a'})['verified'])
