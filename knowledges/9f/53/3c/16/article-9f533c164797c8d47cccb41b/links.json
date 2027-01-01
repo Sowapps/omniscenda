@@ -1,9 +1,24 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "0929751fa7c528653b91e999a88537bbb3504aabdc563472078ef45f27f7c1bc": [
+      [
+        18,
+        23,
+        "article-f866d5be004f240ce9f94176"
+      ],
+      [
+        117,
+        122,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ]
+  },
   "names": {
     "title": "Sérigraphie",
+    "proper": false,
     "forms": [
+      "Sérigraphie",
       "impression sérigraphique"
     ]
   }
