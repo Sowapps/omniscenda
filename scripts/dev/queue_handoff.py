@@ -21,6 +21,7 @@ from v1_core import Context, Problem, connect, identifier
 import v1_titles as titles
 
 POLL_SECONDS = 30
+INTAKE_STATES = ("active", "supplied", "expired")
 
 
 class Refused(Exception):
@@ -126,7 +127,7 @@ def submit(spec, deadline):
         except ValueError:
             receipt = None
         if (not isinstance(receipt, dict) or receipt.get("name") != spec["name"]
-                or receipt.get("intake") not in ("active", "supplied", "expired")):
+                or receipt.get("intake") not in INTAKE_STATES):
             raise Refused("OS returned no matching receipt. Registration is unconfirmed.")
     return {"result": "registered", "name": spec["name"], "intake": receipt["intake"]}
 
@@ -138,12 +139,30 @@ def remaining(deadline):
     return seconds
 
 
+def valid_exclusion(row):
+    reason = row["reason"]
+    if reason in ("Already open", titles.OTHER_EDITION):
+        return True
+    published = titles.existing_title(reason, raw=True)
+    return bool(published and titles.plain(published) == titles.plain(row["title"]))
+
+
+def check_window(row):
+    start = row["started"]
+    if (row["status"] not in INTAKE_STATES or type(start) is not int
+            or not 0 < start <= time.time() or not start < row["spec"]["until"]):
+        raise Refused("Inconsistent recorded intake state or start time.")
+
+
 def inspect(previous, spec):
     prior, following = records(previous, spec["name"])
     if following is not None and following["spec"] != spec:
         raise Refused(f"Campaign name {spec['name']} is already used by a different specification.")
     if prior is None:
         raise Refused(f"Previous campaign {previous} is unknown.")
+    check_window(prior)
+    if following is not None:
+        check_window(following)
     if following is None:
         check_deadline(spec)
     elif prior["status"] != "supplied" or following["started"] < max(
@@ -169,8 +188,7 @@ def inspect(previous, spec):
         accounted = admitted + [row["title"] for row in skipped]
         if (len(accounted) != len(earlier) or set(map(titles.plain, accounted)) != earlier
                 or len(set(prior["ids"])) != len(admitted) or prior.get("offset", 0)
-                or any(row["reason"] != "Already open" and not titles.published_receipt(row["reason"])
-                       for row in skipped)):
+                or any(not valid_exclusion(row) for row in skipped)):
             raise Refused("Previous admissions and exclusions need reconciliation.")
     if following is not None:
         return {"result": "already-registered", "name": spec["name"], "intake": following["status"],

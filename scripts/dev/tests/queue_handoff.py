@@ -74,7 +74,7 @@ class HandoffTest(unittest.TestCase):
         self.popen.assert_not_called()
 
     def test_exclusions_are_reconciled_without_counting_them_as_admissions(self):
-        for reason in ("Already open", handoff.titles.already("Prior")):
+        for reason in ("Already open", handoff.titles.already("PRIOR"), handoff.titles.OTHER_EDITION):
             skipped = [{"title": "Prior", "reason": reason}]
             self.records.return_value = (self.prior | dict(ids=[], admitted=[], excluded=skipped), None)
             state = json.loads(self.cli("--submit")[1])
@@ -215,6 +215,12 @@ class HandoffTest(unittest.TestCase):
             self.records.return_value = prior, successor
             self.assertEqual(self.cli("--inspect")[0], 1)
             self.assertEqual(self.cli("--submit")[0], 1)
+        for change in ({"started": 180}, {"started":181}, {"status":"unexpected"}):
+            self.records.return_value = self.prior, successor | change
+            self.assertIn("Inconsistent recorded", self.cli("--inspect")[2])
+        mismatch = [{"title":"Prior", "reason":handoff.titles.already("Different")}]
+        self.records.return_value = self.prior | dict(ids=[], admitted=[], excluded=mismatch), successor
+        self.assertIn("reconciliation", self.cli("--submit")[2])
         skipped = [{"title":"Prior", "reason":"Already open"}]
         self.records.return_value = self.prior | dict(ids=[], admitted=[], excluded=skipped), successor
         self.assertEqual(json.loads(self.cli("--inspect")[1])["excluded"], skipped)
