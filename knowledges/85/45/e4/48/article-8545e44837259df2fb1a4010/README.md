@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-En géométrie plane, deux parallèles distinctes qui coupent deux droites sécantes sans passer par leur point d’intersection délimitent deux [triangles](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md) dont les côtés correspondants ont des longueurs proportionnelles : c’est le théorème de Thalès. Si le sommet commun est à l’extérieur de la bande comprise entre les parallèles, la figure est en V ; s’il est entre les parallèles, elle est en X. 〔1, 2〕
+En [géométrie plane](../../../../../c9/44/15/0f/article-c944150fe7f2e915cb12508f/README.md), deux parallèles distinctes qui coupent deux droites sécantes sans passer par leur point d’intersection délimitent deux [triangles](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md) dont les côtés correspondants ont des longueurs proportionnelles : c’est le théorème de Thalès. Si le sommet commun est à l’extérieur de la bande comprise entre les parallèles, la figure est en V ; s’il est entre les parallèles, elle est en X. 〔1, 2〕
 
 ## Configuration et rapports
 

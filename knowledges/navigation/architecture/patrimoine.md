@@ -5,6 +5,7 @@
 ## Articles
 
 - [Arc en plein cintre](../../0c/d3/04/51/article-0cd304510e365cc0638c2be6/README.md)
+- [Architecture gothique](../../eb/c9/ff/c0/article-ebc9ffc0cdb2d7f88ea01bf4/README.md)
 - [Architecture romane](../../1e/ab/c7/6c/article-1eabc76ca14547294958d09b/README.md)
 - [Art nouveau](../../d5/30/d3/25/article-d530d32568c6e34c453bfbb8/README.md)
 - [Mosaïque](../../fe/a2/94/15/article-fea29415e2a10bc237678fd1/README.md)

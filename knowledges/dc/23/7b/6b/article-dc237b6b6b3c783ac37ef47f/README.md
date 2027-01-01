@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-En géométrie plane, un pavage du plan est un recouvrement de tout le plan par des régions fermées, appelées pavés, dont les intérieurs sont deux à deux disjoints. Chaque point appartient donc à au moins un pavé, mais aucun n’est intérieur à plusieurs. Contrairement à un recouvrement quelconque, un pavage exclut ainsi le chevauchement des intérieurs, sans interdire les contacts aux frontières. 〔1, 2〕
+En [géométrie plane](../../../../../c9/44/15/0f/article-c944150fe7f2e915cb12508f/README.md), un pavage du plan est un recouvrement de tout le plan par des régions fermées, appelées pavés, dont les intérieurs sont deux à deux disjoints. Chaque point appartient donc à au moins un pavé, mais aucun n’est intérieur à plusieurs. Contrairement à un recouvrement quelconque, un pavage exclut ainsi le chevauchement des intérieurs, sans interdire les contacts aux frontières. 〔1, 2〕
 
 ## Formes et contacts des pavés
 

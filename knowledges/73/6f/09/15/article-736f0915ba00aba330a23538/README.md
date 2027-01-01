@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Patrimoine](../../../../../navigation/architecture/patrimoine.md)
 
-La voûte d’ogives, ou voûte sur croisée d’ogives, peut couvrir un espace aussi large que la nef d’une église. Ses ogives sont des arcs diagonaux qui se croisent et contribuent à soutenir les voûtains, panneaux maçonnés qui remplissent l’espace entre les nervures. Caractéristique de l’architecture gothique, elle existe déjà dans des édifices romans. 〔1, 2, 3〕
+La voûte d’ogives, ou voûte sur croisée d’ogives, peut couvrir un espace aussi large que la nef d’une église. Ses ogives sont des arcs diagonaux qui se croisent et contribuent à soutenir les voûtains, panneaux maçonnés qui remplissent l’espace entre les nervures. Caractéristique de l’[architecture gothique](../../../../../eb/c9/ff/c0/article-ebc9ffc0cdb2d7f88ea01bf4/README.md), elle existe déjà dans des édifices romans. 〔1, 2, 3〕
 
 ## Structure et poussées
 

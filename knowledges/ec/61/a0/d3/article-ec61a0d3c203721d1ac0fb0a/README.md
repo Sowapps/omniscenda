@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-En géométrie plane, le périmètre est la longueur du contour d’une figure fermée. Le contour est la ligne qui délimite la figure ; le périmètre, au sens de mesure, indique la longueur de cette ligne. 〔1, 2〕
+En [géométrie plane](../../../../../c9/44/15/0f/article-c944150fe7f2e915cb12508f/README.md), le périmètre est la longueur du contour d’une figure fermée. Le contour est la ligne qui délimite la figure ; le périmètre, au sens de mesure, indique la longueur de cette ligne. 〔1, 2〕
 
 ## Polygones
 

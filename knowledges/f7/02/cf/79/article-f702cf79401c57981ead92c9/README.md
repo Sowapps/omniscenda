@@ -6,7 +6,7 @@ En [géométrie euclidienne](../../../../../e8/c1/bf/1b/article-e8c1bf1b56bb6666
 
 ## Construction du point image
 
-Pour construire l’image d’un point hors de l’axe, on trace la perpendiculaire à l’axe qui passe par ce point. À partir de l’intersection, on reporte la distance jusqu’au point de départ, mais dans la direction opposée. L’intersection est donc le milieu du segment qui joint le point à son image. L’axe est la médiatrice de ce segment : il lui est perpendiculaire et passe par son milieu. Si le point est sur l’axe, il est sa propre image et il n’y a pas de segment à construire. 〔1, 2〕
+Pour construire l’image d’un point hors de l’axe, on trace la perpendiculaire à l’axe qui passe par ce point. À partir de l’intersection, on reporte la distance jusqu’au point de départ, mais dans la direction opposée. L’intersection est donc le milieu du segment qui joint le point à son image. L’axe est la [médiatrice](../../../../../c5/51/3b/8d/article-c5513b8d50494f77c2a1c285/README.md) de ce segment : il lui est perpendiculaire et passe par son milieu. Si le point est sur l’axe, il est sa propre image et il n’y a pas de segment à construire. 〔1, 2〕
 
 ## Distances et composition
 
