@@ -19,4 +19,5 @@
 - [Théorème de Pythagore](../../1c/e1/36/9c/article-1ce1369c771fff23f543fea1/README.md)
 - [Théorème de Thalès](../../85/45/e4/48/article-8545e44837259df2fb1a4010/README.md)
 - [Triangle](../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md)
+- [Trigonométrie sphérique](../../e8/ff/17/d8/article-e8ff17d8286ab78e2838161a/README.md)
 - [Tétraèdre](../../01/0a/10/0c/article-010a100c0c8c9272d1e8419b/README.md)

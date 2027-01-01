@@ -7,6 +7,7 @@
 - [Contrepoids](../../49/65/a7/d8/article-4965a7d8cf9ffb7b0f184431/README.md)
 - [Engrenage](../../ee/e0/d6/f0/article-eee0d6f05eb14b3dc4c7743d/README.md)
 - [Gravure sur bois](../../66/56/c8/69/article-6656c869ba00ca26a4c542dc/README.md)
+- [Métier à tisser](../../5c/70/80/92/article-5c70809261222c9f37cb0795/README.md)
 - [Poulie](../../ed/dc/1d/a0/article-eddc1da0ee1348ab38e08651/README.md)
 - [Treuil](../../dc/04/88/dd/article-dc0488ddac2383facbe89801/README.md)
 - [Vérin hydraulique](../../45/b7/7e/ad/article-45b77ead280ba7098e838b37/README.md)
