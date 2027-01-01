@@ -356,6 +356,9 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     assets, image_tokens, subject_tokens = None, 0, 0
 
     spent = delivery_spent(folder)
+    usage_path = folder / "delivery-usage.json"
+    prior_usage = json.loads(usage_path.read_bytes()) if usage_path.is_file() else {}
+    coverage = dict(unmeasured=prior_usage.get("unmeasured", 0))
     review_path = folder / "outline-review.json"
     reserved = json.loads(review_path.read_bytes()) if review_path.is_file() else {}
     reserved = reserved.get("counted", reserved.get("tokens", 0))
@@ -373,9 +376,11 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
             return invoke(prompt, schema, model, effort, min(seconds, left), usage=single, **options)
         finally:
             charged = single.get("total_tokens") or 0
-            if charged:
+            if charged or single.get("requests"):
                 spent += charged
-                private(folder / "delivery-usage.json", dict(tokens=spent))
+                if not charged:
+                    coverage["unmeasured"] += 1
+                private(usage_path, dict(tokens=spent, **coverage))
             if aggregate is not None:
                 total = (aggregate.get("total_tokens") or 0) + charged
                 aggregate.update(single)

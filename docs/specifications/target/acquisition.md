@@ -74,6 +74,8 @@ Measure CPU seconds and storage counters for a title in its dedicated OS worker 
 
 Separate incomplete token observations from totals and means over measured deliveries. A recorded zero for an unreported model turn is not proof of a free delivery. Preserve partial observations and missing coverage.
 
+Check recorded reservations on the outline and its review, including resumed attempts. Never substitute the reserved amount for measured tokens. Identify absent delivery measurements when the worker records a dispatch without usage.
+
 An incomplete reading must not be repeated blindly. Explain the specific mechanical rejection to the same role for that exact candidate, without revealing another opinion, editing a verdict, increasing an allowance or changing a saved prompt.
 
 Apply the [decision on experimentation in acquisition](../../decisions/README.md#experimentation-in-acquisition). Compare a proposed change with the current behavior on comparable subjects. Preserve the revision, settings, subject complexity, observations, exceptions and adverse outcomes. Evaluate whether the agents finish more useful work at comparable editorial quality. Report incomplete work alongside successful deliveries. Link any decision to adopt, revise or abandon the change to that evidence.

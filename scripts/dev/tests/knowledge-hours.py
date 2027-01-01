@@ -23,6 +23,22 @@ def analyze(*rows, now=7200, live=True, samples=()):
 
 
 class Stats(unittest.TestCase):
+    def test_discovery_retry_with_a_measure_does_not_erase_a_prior_gap(self):
+        import acquisition_report as report
+        import title_acquisition as worker
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)
+            gap = worker.discovery_cost({}, dict(requests=1))
+            retry = worker.discovery_cost(gap, dict(requests=1,total_tokens=5000))
+            for name in ("outline", "outline-review"):
+                (path/(name+".json")).write_text(json.dumps(retry))
+            (path/"delivery-usage.json").write_text(json.dumps(dict(tokens=3000,unmeasured=1)))
+            stages = report.partial_stages(path)
+            self.assertEqual(stages, ["outline","outline-review","delivery-usage"])
+            outcome = stats.metrics([row("trial",0,10,tokens=8000,partialStages=stages)], [])
+            self.assertIsNone(outcome["tokensMean"])
+            self.assertEqual(outcome["tokenRecords"], 0)
+
     def test_campaign_measures_only_confirmed_distinct_subjects_and_known_costs(self):
         old = row('r', 0, 40, article='one', verified=True, tokens=55, deliveryAttempt=None)
         new = row('n', 55, 85, article='two', verified=True, tokens=15, deliveryAttempt=dict(cpuSeconds=2.2,read_bytes=0))

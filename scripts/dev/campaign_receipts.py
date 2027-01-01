@@ -33,6 +33,7 @@ def evidence(place, row, installed, exchange, local, remote):
     confirmed = bool(committed and local.get(key) and local[key] == remote.get(key))
     return dict(article=key, revision=revision, approval=approved, installed=serving,
                 missingTurns=decision.get("missingTurns"), unavailableAttempts=decision.get("unavailableAttempts"),
+                partialStages=decision.get("partialStages"),
                 deliveryAttempt=decision.get("deliveryAttempt"), acquisitionSeconds=decision.get("acquisitionSeconds"),
                 deliverySeconds=decision.get("deliverySeconds"),
                 local=committed, remote=confirmed, verified=approved and confirmed)

@@ -60,6 +60,10 @@ def read_samples(path, start, now):
     return samples, rejected
 
 
+def partial_cost(row):
+    return row.get("missingTurns", 0) != 0 or row.get("unavailableAttempts", 0) != 0 or bool(row.get("partialStages"))
+
+
 def metrics(events, samples):
     count = Counter(r["status"] for r in events)
     delivered = [r for r in events if r["status"] == "delivered"]
@@ -68,7 +72,7 @@ def metrics(events, samples):
     disk = [s["disk"] for s in samples if type(s.get("disk")) in (float, int)
             and 0 <= s["disk"] <= 100]
     tokens = [r["tokens"] for r in delivered if type(r.get("tokens")) is int and r["tokens"] > 0
-              and r.get("missingTurns", 0) == 0 and r.get("unavailableAttempts", 0) == 0]
+              and not partial_cost(r)]
     activity = [s["active"] for s in samples if s.get("writer") is True
                 and type(s.get("active")) is int and s["active"] >= 0]
     return dict(delivered=len(delivered), interrupted=count["interrupted"], refused=count["refused"],
@@ -177,7 +181,7 @@ def campaign_measures(report, home, now):
             costs[field] = dict(mean=average(values), records=sum(type(v) in (float,int) for v in values))
         totals = metrics(selected, [])
         partial = [r["tokens"] for r in selected if type(r.get("tokens")) is int and r["tokens"] > 0
-                   and (r.get("missingTurns", 0) != 0 or r.get("unavailableAttempts", 0) != 0)]
+                   and partial_cost(r)]
         return dict({name:totals[name] for name in ("delivered","tokensMean","tokenRecords","tokensTotal")},
                     partialTokenRecords=len(partial), partialObservedTokens=sum(partial) if partial else None,
                     missingTokenRecords=len(selected) - totals["tokenRecords"] - len(partial),

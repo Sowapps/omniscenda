@@ -13,6 +13,18 @@ from v1_investigation import measurements, read_private, study_path
 from v1_study_diagnostics import failure_code, live_summary
 
 
+def partial_stages(folder):
+    """A later measured retry does not remove a prior unmeasured dispatch."""
+    missing = []
+    for name in ("outline", "outline-review", "delivery-usage"):
+        path = folder / (name + ".json")
+        if path.is_file():
+            saved = read_private(path)
+            if saved.get("unmeasured") or saved.get("counted", 0) > saved.get("tokens", 0):
+                missing.append(name)
+    return missing
+
+
 def observation(place, row, *, verify=False):
     root = place / "studies"
     subject = title_id(row["title"])
@@ -77,7 +89,8 @@ def observation(place, row, *, verify=False):
                              metrics=observed["totals"], stop={key:value for key, value in state.get("allowanceStop", {}).items()
                                                                  if key in ("remaining", "estimated", "roles", "minimum") and type(value) is int}))
     if verify:
-        return dict(verified, missingTurns=missing, unavailableAttempts=absent) if verified else {}
+        return dict(verified, missingTurns=missing, unavailableAttempts=absent,
+                    partialStages=partial_stages(folder)) if verified else {}
     return dict(attempts=attempts, observedStudyTokens=spent, delivered=bool(stored.get("delivered")),
                 acquisitionSeconds=stored.get("acquisitionSeconds"), deliverySeconds=stored.get("deliverySeconds"))
 
