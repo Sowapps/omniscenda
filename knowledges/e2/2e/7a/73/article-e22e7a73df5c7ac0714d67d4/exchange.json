@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "L’impressionnisme est un mouvement pictural né en France au XIXe siècle, qui privilégie les effets changeants de la lumière et de la couleur.",
+  "navigation": {
+    "trails": {
+      "source-79ab71a79e779d2a97c8cde4": {
+        "passage": "paragraph 9"
+      },
+      "source-738d4dbefc180de9d194e009": {
+        "passage": "paragraph 25"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "impressionnisme",
+  "filename": "article-e22e7a73df5c7ac0714d67d4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "49a51770d34f83d2ef169f3451d32300aafd859ebde1e9a7861645cfa79e23ed",
+    "layout.json": "3aba06defdf455fbc10d0ee846595f365f786e33b40693ca8015cb44f893ccbc",
+    "links.json": "ac82c3281da26fc09dd260a410ff6f17497c3bf999f11a543dff6520b6bbb0e3",
+    "record.json": "c4d9a4f02a96cc8df068d0e40d9d2cff628f2e29687dee340452790569b8c156"
+  }
+}
