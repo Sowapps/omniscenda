@@ -4,7 +4,7 @@
 
 ### Maintaining types and slugs
 
-Keep [input validation](../current/wiki.md#portable-subject-addresses) identical for transfer, local save and future administration clients.
+Keep [input validation](../current/wiki.md#portable-subject-addresses) and its representation of fact IDs identical for transfer, local save and future administration clients.
 
 [Type proposals](../current/wiki.md#portable-subject-addresses) provide the version history. Qualify activation, changes to existing slugs and operation by a second administrator separately.
 

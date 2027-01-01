@@ -128,6 +128,8 @@ foreach ([
     'Invalid ID' => [['id' => 'bad.id'], 'invalid type identifier'],
     'Unknown key' => [['extra' => true], 'missing or unknown keys'],
     'Unknown locale' => [['labels' => ['fr' => 'divinité', 'en' => 'deity', 'de' => 'Gottheit']], 'missing or unknown keys'],
+    'Invisible mark' => [['labels' => ['fr' => 'divinité', 'en' => "de\u{034F}ity"]], 'plain text'],
+    'Numeric key' => [['requires'=>['0']], 'invalid or duplicate required fact'],
     'Hidden separator' => [['labels' => ['fr' => 'divinité', 'en' => "de\u{200B}ity"]], 'plain text'],
     'Empty label' => [['labels' => ['fr' => "\u{00A0}", 'en' => 'deity']], 'plain text'],
     'Bad list' => [['synonyms' => ['first' => 'god']], 'must be a list'],

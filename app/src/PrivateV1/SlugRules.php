@@ -12,7 +12,7 @@ final class SlugRules
 {
     private const LANGUAGES = ['fr', 'en'];
     private const TYPE_ID = '/\A[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*\z/';
-    private const FACT_ID = '/\A[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\z/';
+    private const FACT_ID = '/\A(?![0-9]+\z)[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\z/';
 
     /**
      * Compile decoded JSON definitions. The returned index is opaque to callers.
@@ -266,8 +266,16 @@ final class SlugRules
 
     private static function isText(mixed $value): bool
     {
-        return is_string($value) && preg_match('/[^\p{Z}\p{Cf}]/u', $value) === 1
-            && preg_match('/[<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u', $value) === 0;
+        if (!is_string($value) || !preg_match('/[^\p{Z}]/u', $value)
+            || preg_match('/[<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u', $value)) {
+            return false;
+        }
+        foreach (mb_str_split($value) as $character) {
+            if (\IntlChar::hasBinaryProperty($character, \IntlChar::PROPERTY_DEFAULT_IGNORABLE_CODE_POINT)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static function valueText(mixed $value): ?string
