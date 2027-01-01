@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-L’école de Barbizon est un courant de la peinture paysagère française du milieu du XIXe siècle. Elle tire son nom de Barbizon, un village en lisière de la forêt de Fontainebleau, au sud-est de Paris, où des peintres ont séjourné et travaillé. Le mot « école » désigne ici un groupe d’artistes rapprochés par leurs lieux de travail et leurs sujets, notamment les paysages et la vie rurale. 〔1, 2〕
+L’école de Barbizon est un courant de la peinture paysagère française du milieu du XIXe siècle. Elle tire son nom de Barbizon, un village en lisière de la forêt de Fontainebleau, au sud-est de [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md), où des peintres ont séjourné et travaillé. Le mot « école » désigne ici un groupe d’artistes rapprochés par leurs lieux de travail et leurs sujets, notamment les paysages et la vie rurale. 〔1, 2〕
 
 ## Un lieu de séjour et de travail
 

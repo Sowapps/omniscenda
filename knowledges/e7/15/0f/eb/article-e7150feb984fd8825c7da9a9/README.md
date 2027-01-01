@@ -14,7 +14,7 @@ Le graveur recouvre de vernis les parties qu’il veut laisser sans aquatinte. A
 
 ## Du lavis à l’estampe en couleurs
 
-La Tate situe le développement de l’aquatinte en France dans les années 1760. Selon la Tate, le procédé devient populaire en Grande-Bretagne à la fin du XVIIIe siècle et au début du XIXe siècle. Selon Wikipédia en français, le graveur Jean-Baptiste Le Prince perfectionne l’aquatinte avant 1768 et appelle son procédé « gravure en manière de lavis ». Francisco de Goya combine les tons de l’aquatinte et les traits de l’eau-forte dans ses séries d’estampes, tandis que Mary Cassatt emploie plusieurs plaques pour imprimer des aquatintes en couleurs. L’exposition Mary Cassatt at Work, au Philadelphia Museum of Art, a coïncidé avec une étude technique des œuvres de Cassatt conservées par le musée. 〔1, 2, 3, 4〕
+La Tate situe le développement de l’aquatinte en France dans les années 1760. Selon la Tate, le procédé devient populaire en Grande-Bretagne à la fin du XVIIIe siècle et au début du XIXe siècle. Selon Wikipédia en [français](../../../../../21/37/91/58/article-21379158fd4b927223a49c24/README.md), le graveur Jean-Baptiste Le Prince perfectionne l’aquatinte avant 1768 et appelle son procédé « gravure en manière de lavis ». Francisco de Goya combine les tons de l’aquatinte et les traits de l’eau-forte dans ses séries d’estampes, tandis que Mary Cassatt emploie plusieurs plaques pour imprimer des aquatintes en couleurs. L’exposition Mary Cassatt at Work, au Philadelphia Museum of Art, a coïncidé avec une étude technique des œuvres de Cassatt conservées par le musée. 〔1, 2, 3, 4〕
 
 ## Sources
 

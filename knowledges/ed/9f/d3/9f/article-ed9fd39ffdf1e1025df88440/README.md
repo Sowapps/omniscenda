@@ -6,7 +6,7 @@ L’orchestre symphonique est un grand ensemble instrumental de la musique class
 
 ## Pupitres et effectif
 
-Les cordes frottées forment la partie la plus constante de l’ensemble. Elles se répartissent habituellement en cinq pupitres : premiers violons, seconds violons, altos, violoncelles et contrebasses. Un pupitre réunit des instrumentistes qui jouent généralement la même partie. Parmi les bois figurent les flûtes, les hautbois, les [clarinettes](../../../../../f8/14/79/2c/article-f814792c88e73dab5aa2f525/README.md) et les bassons ; les cors, les trompettes et les trombones relèvent des cuivres. Les timbales font partie des percussions. Selon la partition, la harpe ou le célesta peuvent compléter l’ensemble. Le nombre de musiciens par pupitre peut lui aussi varier, notamment chez les cordes. 〔1, 3, 4, 2〕
+Les cordes frottées forment la partie la plus constante de l’ensemble. Elles se répartissent habituellement en cinq pupitres : premiers violons, seconds violons, altos, violoncelles et contrebasses. Un pupitre réunit des instrumentistes qui jouent généralement la même partie. Parmi les bois figurent les flûtes, les [hautbois](../../../../../73/78/54/57/article-737854579568eb445599d6d0/README.md), les [clarinettes](../../../../../f8/14/79/2c/article-f814792c88e73dab5aa2f525/README.md) et les bassons ; les cors, les trompettes et les trombones relèvent des cuivres. Les timbales font partie des percussions. Selon la partition, la harpe ou le célesta peuvent compléter l’ensemble. Le nombre de musiciens par pupitre peut lui aussi varier, notamment chez les cordes. 〔1, 3, 4, 2〕
 
 ## Formation et agrandissement
 

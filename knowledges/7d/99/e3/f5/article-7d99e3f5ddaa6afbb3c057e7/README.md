@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Eau](../../../../../navigation/eau/README.md) · [Ressources](../../../../../navigation/eau/ressources.md)
 
-Barrage-voûte En génie hydraulique, un barrage-voûte est un ouvrage de retenue dont la courbure transmet une partie de la poussée de l’eau aux deux rives. Vu de dessus, il forme un arc bombé vers la retenue. La technique s’applique à des ouvrages de grande hauteur : le barrage de Morrow Point, dans le Colorado, atteint 143 mètres. 〔1, 2, 3〕
+Barrage-voûte En génie hydraulique, un barrage-voûte est un ouvrage de retenue dont la courbure transmet une partie de la poussée de l’eau aux deux rives. Vu de dessus, il forme un arc bombé vers la retenue. La technique s’applique à des ouvrages de grande hauteur : le barrage de Morrow Point, dans le Colorado, atteint 143 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md). 〔1, 2, 3〕
 
 ## Poussée de l’eau et appuis
 

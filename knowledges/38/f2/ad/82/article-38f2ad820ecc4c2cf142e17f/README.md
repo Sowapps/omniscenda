@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
 
-En arithmétique, un nombre triangulaire est un entier obtenu en additionnant les entiers consécutifs de 1 jusqu’à un entier donné, appelé le rang. Son nom vient de sa représentation par des points disposés en triangle : chaque rangée contient un point de plus que la précédente. 〔1, 2〕
+En arithmétique, un nombre triangulaire est un entier obtenu en additionnant les entiers consécutifs de 1 jusqu’à un entier donné, appelé le rang. Son nom vient de sa représentation par des points disposés en [triangle](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md) : chaque rangée contient un point de plus que la précédente. 〔1, 2〕
 
 ## Suite et formule
 
-Aux rangs positifs, les premiers termes de la suite sont 1, 3, 6, 10, 15 et 21. Si l’on commence au rang 0, on ajoute 0 en tête de la suite : c’est la valeur de la somme vide, celle qui ne contient aucun terme. Au rang n, le nombre triangulaire vaut n(n + 1)/2. Pour voir pourquoi, on accole au triangle de points une copie retournée : les deux triangles forment un rectangle de n rangées et de n + 1 points par rangée. Le nombre cherché est la moitié du total. 〔1, 2〕
+Aux rangs positifs, les premiers termes de la suite sont 1, 3, 6, 10, 15 et 21. Si l’on commence au rang 0, on ajoute 0 en tête de la suite : c’est la valeur de la somme vide, celle qui ne contient aucun terme. Au rang n, le nombre triangulaire vaut n(n + 1)/2. Pour voir pourquoi, on accole au triangle de points une copie retournée : les deux triangles forment un [rectangle](../../../../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md) de n rangées et de n + 1 points par rangée. Le nombre cherché est la moitié du total. 〔1, 2〕
 
 ## Paires et triangle arithmétique
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La projection stéréographique est une transformation géométrique qui fait correspondre à chaque point d’une sphère, sauf un point choisi comme pôle, un point d’un plan. C’est une projection centrale : toutes les droites de projection passent par ce pôle, situé sur la sphère et non en son centre. Elle couvre le plan tout entier et elle est conforme, c’est-à-dire qu’elle conserve les angles entre les courbes qui se croisent. 〔1, 2〕
+La projection stéréographique est une transformation géométrique qui fait correspondre à chaque point d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md), sauf un point choisi comme pôle, un point d’un plan. C’est une projection centrale : toutes les droites de projection passent par ce pôle, situé sur la sphère et non en son centre. Elle couvre le plan tout entier et elle est conforme, c’est-à-dire qu’elle conserve les angles entre les courbes qui se croisent. 〔1, 2〕
 
 ## Construction géométrique
 
@@ -10,7 +10,7 @@ Le plan de projection est perpendiculaire au diamètre qui passe par le pôle et
 
 ## Cercles et déformations
 
-Un cercle de la sphère qui ne passe pas par le pôle se projette sur un cercle du plan. S’il passe par le pôle, les images de tous ses autres points forment une droite dans le plan. Deux droites parallèles distinctes correspondent à deux cercles de la sphère tangents au pôle. Au voisinage d’un point autre que le pôle, les figures suffisamment petites gardent approximativement leur forme, mais la projection ne conserve ni les distances ni les aires. À mesure qu’un point de la sphère se rapproche du pôle, son image s’éloigne indéfiniment dans le plan. 〔1〕
+Un [cercle](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) de la sphère qui ne passe pas par le pôle se projette sur un cercle du plan. S’il passe par le pôle, les images de tous ses autres points forment une droite dans le plan. Deux droites parallèles distinctes correspondent à deux cercles de la sphère tangents au pôle. Au voisinage d’un point autre que le pôle, les figures suffisamment petites gardent approximativement leur forme, mais la projection ne conserve ni les distances ni les aires. À mesure qu’un point de la sphère se rapproche du pôle, son image s’éloigne indéfiniment dans le plan. 〔1〕
 
 ## Pôle et point à l’infini
 
@@ -18,7 +18,7 @@ Le pôle n’a pas d’image dans le plan ordinaire. Si l’on ajoute au plan un
 
 ## Du ciel aux cartes terrestres
 
-Ptolémée décrit la projection dans son Planisphère, au IIe siècle de notre ère. L’origine de la méthode reste incertaine : le témoignage de Synésios ne permet pas de l’attribuer avec certitude à Hipparque. L’astrolabe plan illustre l’usage astronomique de la projection. Sur une plaque adaptée à la latitude de l’observateur, un réseau gravé indique la hauteur et la direction des astres au-dessus de l’horizon. Une pièce mobile qui porte des repères indiquant la position de quelques étoiles brillantes tourne au-dessus de ce réseau pour représenter le mouvement apparent du ciel. Aux XVIe et XVIIe siècles, la projection sert aussi à dresser des cartes des hémisphères oriental et occidental. Elle intervient dans le système de coordonnées stéréographiques polaires universelles. Dans ce dernier cas, la Terre est modélisée par un ellipsoïde : la projection perspective directe ne conservant alors plus les angles, la construction est adaptée pour rester conforme. 〔1, 3, 4〕
+Ptolémée décrit la projection dans son Planisphère, au IIe siècle de notre ère. L’origine de la méthode reste incertaine : le témoignage de Synésios ne permet pas de l’attribuer avec certitude à Hipparque. L’astrolabe plan illustre l’usage astronomique de la projection. Sur une plaque adaptée à la latitude de l’observateur, un réseau gravé indique la hauteur et la direction des astres au-dessus de l’horizon. Une pièce mobile qui porte des repères indiquant la position de quelques [étoiles](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md) brillantes tourne au-dessus de ce réseau pour représenter le mouvement apparent du ciel. Aux XVIe et XVIIe siècles, la projection sert aussi à dresser des cartes des hémisphères oriental et occidental. Elle intervient dans le système de coordonnées stéréographiques polaires universelles. Dans ce dernier cas, la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) est modélisée par un ellipsoïde : la projection perspective directe ne conservant alors plus les angles, la construction est adaptée pour rester conforme. 〔1, 3, 4〕
 
 ## Représentation des orientations et calcul
 

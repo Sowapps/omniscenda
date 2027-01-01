@@ -6,7 +6,7 @@ Le hautbois est un instrument à vent de la famille des bois. Le souffle fait vi
 
 ## De l’anche à la note
 
-Le hautboïste prend l’anche elle-même entre les lèvres. C’est ce qui distingue son mode de jeu de celui de la clarinette, dont l’anche simple est fixée sur un bec. L’ouverture étroite de l’anche limite le débit d’air. La perce, c’est-à-dire le conduit intérieur, est conique : elle s’élargit vers le pavillon, à l’extrémité inférieure de l’instrument. Le corps porte des clés métalliques ; le musicien change de doigté pour passer d’une note à l’autre et ajuste la position des lèvres et de la mâchoire en jouant. 〔2, 3, 1〕
+Le hautboïste prend l’anche elle-même entre les lèvres. C’est ce qui distingue son mode de jeu de celui de la [clarinette](../../../../../f8/14/79/2c/article-f814792c88e73dab5aa2f525/README.md), dont l’anche simple est fixée sur un bec. L’ouverture étroite de l’anche limite le débit d’air. La perce, c’est-à-dire le conduit intérieur, est conique : elle s’élargit vers le pavillon, à l’extrémité inférieure de l’instrument. Le corps porte des clés métalliques ; le musicien change de doigté pour passer d’une note à l’autre et ajuste la position des lèvres et de la mâchoire en jouant. 〔2, 3, 1〕
 
 ## De la chalemie au clétage moderne
 
@@ -14,7 +14,7 @@ Le guide du facteur Yamaha situe l’apparition du hautbois vers le milieu du XV
 
 ## Timbre et usages musicaux
 
-Le hautbois se joue en solo, en musique de chambre, dans les orchestres d’harmonie et dans les orchestres symphoniques. Dans l’orchestre, le premier hautbois donne traditionnellement le la de référence pour l’accord des musiciens. Si son timbre est parfois décrit comme pénétrant, sa couleur varie d’une note à l’autre. Dans une étude publiée en 2024 dans PLOS ONE, certains hautboïstes expérimentés ont dit s’appuyer sur ces différences de timbre pour reconnaître les notes ou situer leur registre, du grave à l’aigu. Dans la même famille instrumentale, le hautbois d’amour et le cor anglais sont des instruments distincts du hautbois soprano. 〔3, 1〕
+Le hautbois se joue en solo, en musique de chambre, dans les orchestres d’harmonie et dans les [orchestres symphoniques](../../../../../ed/9f/d3/9f/article-ed9fd39ffdf1e1025df88440/README.md). Dans l’orchestre, le premier hautbois donne traditionnellement le la de référence pour l’accord des musiciens. Si son timbre est parfois décrit comme pénétrant, sa couleur varie d’une note à l’autre. Dans une étude publiée en 2024 dans PLOS ONE, certains hautboïstes expérimentés ont dit s’appuyer sur ces différences de timbre pour reconnaître les notes ou situer leur registre, du grave à l’aigu. Dans la même famille instrumentale, le hautbois d’amour et le cor anglais sont des instruments distincts du hautbois soprano. 〔3, 1〕
 
 ## Sources
 
