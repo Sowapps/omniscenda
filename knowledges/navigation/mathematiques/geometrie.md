@@ -16,6 +16,7 @@
 - [Parallélogramme](../../18/b6/0b/9b/article-18b60b9b184f09cd42c40335/README.md)
 - [Pavage du plan](../../dc/23/7b/6b/article-dc237b6b6b3c783ac37ef47f/README.md)
 - [Projection stéréographique](../../aa/14/71/5e/article-aa14715eb7ae176f441ac2b5/README.md)
+- [Périmètre](../../ec/61/a0/d3/article-ec61a0d3c203721d1ac0fb0a/README.md)
 - [Quadrilatère](../../7c/f5/c2/da/article-7cf5c2daa7cb261daa815be5/README.md)
 - [Rectangle](../../6a/90/db/1a/article-6a90db1ad56111a67a3a5807/README.md)
 - [Sphère](../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md)
