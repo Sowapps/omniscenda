@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\PrivateV1\{StoragePath, Store};
+use App\PrivateV1\{SlugCatalog, StoragePath, Store};
 
 if (PHP_SAPI !== 'cli') {
     exit(1);
@@ -35,5 +35,21 @@ if (($argv[1] ?? null) === 'init') {
 if (!is_file(StoragePath::check($base.'/demo')) || fileowner($base) !== posix_geteuid()
     || file_get_contents($base.'/demo') !== 'synthetic') {
     throw new RuntimeException('Create a demonstration first.');
+}
+if ($argc === 2 && $argv[1] === 'paths') {
+    $store = new Store(SlugCatalog::home($home).'/data');
+    $paths = $store->transaction(static function (array $state): array {
+        $result = [];
+        foreach (['fr', 'en'] as $lang) {
+            $registry = $state['pageRegistry'][$lang] ?? [];
+            $result[$lang] = [
+                'primary' => (object) ($registry['bySlug'] ?? []),
+                'aliases' => (object) ($registry['aliases'] ?? []),
+            ];
+        }
+        return $result;
+    });
+    echo json_encode($paths, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
+    exit;
 }
 require dirname(__DIR__).'/bin/page-addresses.php';

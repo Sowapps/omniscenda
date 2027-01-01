@@ -17,6 +17,8 @@ OS determines a subject's type and slug from agreed evidence. Agents supply supp
 
 An authorized administrator can add a secondary slug, correct a primary slug or review a suggested change. Require a readable recorded reason and an exact preview. Preserve ownership across repeated changes and reversals. Reject reserved, stale, unauthorized and competing changes. Old links must resolve directly to the same subject. Reconcile concurrent acquisition, exchange, reader and export differences, language variants and interrupted operations. Preserve a safe pending case for every unresolved subject.
 
+An independent maintainer must be able to confirm the owner of every former slug after two corrections and reversals using only documented commands on the practice copy. No inspection of internal storage should be needed.
+
 Qualify against the original 130 cases and unseen families on two independent installations, including reverse arrival order, repeated application, two successive corrections and their reversal. Distinguish exact spellings, justified alternatives and missing evidence. Record remaining gaps after checking navigation, search, history, Markdown and exports.
 
 ### Qualification and compatibility
