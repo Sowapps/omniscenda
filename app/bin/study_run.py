@@ -11,6 +11,7 @@ from pathlib import Path
 import signal
 import subprocess as sp
 import sys
+import tempfile
 import threading
 import time
 
@@ -204,13 +205,15 @@ class StudyRun:
 
     def home(self):
         """Resume the last instance, unless its first draft was interrupted or its mandate cannot be renewed."""
+        from v1_agent_research import recoverable_draft
         from v1_investigation import read_private
         if self.state["homes"]:
             last = Path(self.state["homes"][-1])
             study = self.study(last) if last.exists() else None
             # OS itself goes back to the last complete text when only its repair was interrupted.
             kept = study and any(s.get("rejection") == "selection" for s in study.get("editorial", {}).get("retired", []))
-            lost = study and study["turns"] and study["turns"][0]["status"] != "done" and not kept
+            checkpoint = study and (not study["turns"] or study["turns"][0]["status"] != "done") and recoverable_draft(study)
+            lost = study and study["turns"] and study["turns"][0]["status"] != "done" and not (kept or checkpoint)
             if study and study["phase"] == "reconcile":
                 # Only OS can attest a failed job without effects. A possible
                 # publication must never trigger another draft or delivery.
@@ -222,7 +225,7 @@ class StudyRun:
                      "publication receipt unresolved")
                 lost = False
             if not lost:
-                written = bool(study and study["turns"])
+                written = bool(study and (study["turns"] or kept or checkpoint))
                 if study and study["phase"] == "published" or self.current_mandate(last, written):
                     self.same_client(last)
                     return last
@@ -274,28 +277,54 @@ class StudyRun:
         command = [sys.executable, "-IB", str(BIN / "investigate.py"), action, "--home", str(home), "--id", self.subject,
                    "--revision", str(self.article["revision"]), "--title=" + self.article["title"], "--budget", "1", *extra]
         adopt()
-        process = sp.Popen(command, cwd=BIN.parent, text=True, stdout=sp.PIPE, stderr=sp.PIPE)
-        try:
-            out, err = process.communicate()
-        except BaseException:
-            end(process, 20)
-            raise
+        with tempfile.TemporaryFile(mode="w+") as output:
+            process = sp.Popen(command, cwd=BIN.parent, text=True, stdout=output, stderr=sp.PIPE)
+            errors = []
+            try:
+                with process.stderr:
+                    for line in process.stderr:
+                        if line.startswith("ALLOWANCE "):
+                            self.warn(json.loads(line.removeprefix("ALLOWANCE ")))
+                        else:
+                            errors.append(line)
+                process.wait()
+                output.seek(0)
+                out, err = output.read(), "".join(errors)
+            except BaseException:
+                end(process, 20)
+                raise
         return sp.CompletedProcess(command, process.returncode, out, err)
+
+    def warn(self, warning):
+        stage = warning["stage"]
+        if "tokens" in warning:
+            tokens = warning["tokens"]
+            unit = " per role" if tokens["roles"] > 1 else ""
+            self.progress(f'{stage}: {tokens["remaining"]:,} tokens left, estimated {tokens["estimated"]:,}{unit}')
+        if "time" in warning:
+            self.progress(f'{stage}: {warning["time"]["remaining"]} seconds left in this run')
 
     def edit(self, minutes, tokens):
         """OS writes, reviews and validates until both opinions agree or a limit stops it."""
         home = self.home()
         study = self.study(home) if home.exists() else None
+        if study and study["phase"] == "published" and not complete(study):
+            result = self.investigate(home, "agent", "--editorial-budget", str(ROUNDS),
+                                      *(["--review-original"] if self.article["revision"] else []))
+            study = self.study(home)
+            need(not result.returncode and study and complete(study), "publication receipt unresolved")
         # A study already begun keeps exactly what it was asked.
         lost = None if study and study["turns"] and "recover" not in study else self.lost()
         if not study or not complete(study):
+            deadline = int(self.started + minutes * 60)
             self.progress("preparing")
             for _ in range(3):
+                need(time.time() < deadline, "time limit reached before preparation")
                 prepared = self.investigate(home, "prepare")
                 if "host is too busy" not in prepared.stderr:
                     break
                 self.progress("the host is busy, trying again")
-                time.sleep(BUSY)
+                time.sleep(min(BUSY, max(0, deadline - time.time())))
             need(not prepared.returncode, "preparation refused: " + prepared.stderr.strip()[-300:])
             if lost:
                 # The application never reads the operator workspace. The study receives its own copy.
@@ -305,14 +334,13 @@ class StudyRun:
                 private(home / "outline.json", self.article["outline"])
             if len(self.state["homes"]) > 1 and not (home / "interrupted-leads.json").exists():
                 previous = self.study(Path(self.state["homes"][-2]))
-                if previous and previous.get("turns") and previous["turns"][0]["status"] == "failed":
+                if previous and previous.get("turns") and previous["turns"][0]["status"] in ("failed", "running"):
                     addresses = list(dict.fromkeys(action["address"] for action in previous.get("agentActions", [])
                                       if action.get("ok") and action.get("segments")
                                       and str(action.get("address", "")).startswith("https://")
                                       and len(action["address"]) <= 1024))
                     if addresses:
                         private(home / "interrupted-leads.json", dict(target=previous["target"], addresses=addresses[:10]))
-            deadline = int(self.started + minutes * 60)
             before, stalled = None, 0
             while True:
                 from v1_editorial import volume
@@ -336,14 +364,14 @@ class StudyRun:
                 if "within the allowance: " in done.stderr:
                     raise Stop(REASONS.get(done.stderr.strip().rpartition(" ")[2].strip("."), "allowance reached"))
                 reason = study.get("editorial", {}).get("reason")
+                need(time.time() < deadline, "time limit reached")
+                need(reason not in REASONS, REASONS.get(reason))
                 failure = next((t.get("failure") for t in reversed(list(self.current(home))) if t["status"] == "failed"), None)
                 if study["turns"] and study["turns"][0]["status"] == "failed":
                     raise Stop(f"the first draft was interrupted ({failure or 'unclassified'}). Inspect the receipt before resuming")
                 seen = (reason, len(list(self.current(home))))
                 stalled = stalled + 1 if seen == before else 0
                 before = seen
-                need(time.time() < deadline, "time limit reached")
-                need(reason not in REASONS, REASONS.get(reason))
                 need(study["turns"] or not done.returncode, "OS refused to start: " + done.stderr.strip()[-300:])
                 need(study["turns"] and study["turns"][0]["status"] == "done",
                      "the first draft was interrupted" + (f" ({failure})" if failure else "") + ". Run the same command again")

@@ -58,6 +58,7 @@ def observation(place, row):
                              role=last.get("role"), status=last.get("status"), failure=cause if last.get("status") == "failed" else None,
                              draft=bool(state["turns"] and state["turns"][0]["status"] == "done"),
                              actions=live.get("toolCalls"), opened=live.get("opened"),
+                             warning=state.get("allowanceWarning"),
                              metrics=observed["totals"], stop={key:value for key, value in state.get("allowanceStop", {}).items()
                                                                  if key in ("remaining", "estimated", "roles", "minimum") and type(value) is int}))
     return dict(attempts=attempts, observedStudyTokens=spent, delivered=bool(stored.get("delivered")),

@@ -235,6 +235,7 @@ class Investigation:
         fingerprint = digest([stage, role, web, prompt, schema, model, effort])
         if hasattr(self, "authorize"):
             self.authorize()
+        owner = getattr(self, "parent", self)
         require(not any(t["status"] == "running" for t in turns), "Unsettled turn. Reconcile first.", 409)
         prior = next((t for t in turns if t["stage"] == stage and t["status"] == "done"), None)
         if prior:
@@ -251,7 +252,20 @@ class Investigation:
         if research is not None:
             require(not web and not documents and self.permits_research(stage, role),
                     "Dedicated research assignment required.", 409)
+            from v1_agent_research import budgeted
+            seconds = budgeted(owner, seconds)
             turn["transport"] = "agent-tools"
+            if native:
+                before_dispatch = getattr(research, "before_dispatch", None)
+
+                def sent():
+                    turn["sent"] = True
+                    if before_dispatch is None:
+                        self.save()
+                    else:
+                        before_dispatch()
+
+                research.before_dispatch = sent
         turns.append(turn)
         self.save()
         start = time.monotonic()
@@ -265,8 +279,8 @@ class Investigation:
                 options.update(research=research)
             # Material opened live by OS for this turn. Its receipts are in the ledger, its prose is never stored.
             context = getattr(research, "supplement", "")
-            guide = getattr(getattr(self, "parent", self), "guide", "")
-            if guide:
+            guide = getattr(owner, "guide", "")
+            if guide or (research is not None and getattr(owner, "deadline", None) is not None):
                 context += f"\n{guide} This assignment has at most {seconds} seconds. Reuse opened evidence."
             reply = invoke(prompt + context, schema, model, effort, seconds, **options)
             require(usage.get("requests") == 1, "Unknown turn charge.", 409)

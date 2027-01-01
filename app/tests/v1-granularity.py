@@ -111,11 +111,19 @@ class Granularity(unittest.TestCase):
 
     def test_insufficient_budget_never_dispatches_and_can_resume(self):
         with self.assertRaisesRegex(Stop, "token limit"):
-            writer.acquire("Titre neuf", None, self.folder, invoke=self.fail, tokens=1)
+            writer.acquire("Titre neuf", None, self.folder, invoke=self.fail, tokens=0)
+        def reached_catalogue():
+            raise Stop("reached catalogue")
+        with self.assertRaisesRegex(Stop, "reached catalogue"):
+            writer.acquire("Titre neuf", SimpleNamespace(current=reached_catalogue),
+                           self.folder, invoke=self.fail, tokens=1, say=self.events.append)
+        self.assertIn("estimated", self.events[-1])
         with self.assertRaisesRegex(Stop, "token limit"):
-            writer.outline(self.folder, self.subject, None, self.fail, 120, 1)
+            writer.outline(self.folder, self.subject, None, self.fail, 120, 0)
         self.prepare(topic("Piston"))
-        self.assertEqual(self.read(self.fail, tokens=1)["pending"], "allowance")
+        self.assertEqual(self.read(self.fail, tokens=0)["pending"], "allowance")
+        self.assertNotIn("pending", self.read(tokens=1))
+        self.assertTrue(any("scope review:" in event for event in self.events))
         self.assertNotIn("pending", self.read())
         self.assertEqual(self.events.count("review"), 1)
 
@@ -134,7 +142,18 @@ class Granularity(unittest.TestCase):
         row = json.loads((self.folder / "outline.json").read_bytes())
         self.assertEqual((row["tokens"], row["counted"]), (43, 43 + UNMEASURED))
         with self.assertRaisesRegex(Stop, "token limit"):
-            writer.outline(self.folder, self.subject, None, self.fail, 60, 2 * UNMEASURED)
+            writer.outline(self.folder, self.subject, None, self.fail, 60, row["counted"])
+        notices = []
+
+        def affordable(prompt, schema, model, effort, seconds, *, usage, **kw):
+            self.assertEqual(notices[0]["tokens"]["remaining"], 71_056)
+            self.assertEqual((seconds, notices[0]["time"]["remaining"]), (59, 59))
+            usage.update(requests=1, total_tokens=71_056)
+            return dict(answers=dict.fromkeys(json.loads(prompt)["guide"], "À vérifier."), topics=[])
+
+        saved = writer.outline(self.folder, self.subject, None, affordable, 59, row["counted"] + 71_056, notices.append)
+        self.assertEqual(saved["counted"], row["counted"] + 71_056)
+        self.assertEqual(writer.outline(self.folder, self.subject, None, self.fail, 0, 0), saved)
 
     def test_conflicting_boundaries_homonyms_and_unknowns_stay_open(self):
         self.known.update(a=dossier(self.other), b=dossier(edition("Piston (instrument)", "Une autre acception.")))

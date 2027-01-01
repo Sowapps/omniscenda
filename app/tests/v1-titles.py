@@ -280,7 +280,7 @@ class Titles(unittest.TestCase):
                 return (pair for pair in rows if pair[1]["status"] == status)
         self.assertEqual(list(v1_titles.active(Store())), [row for _, row in rows])
 
-    def test_a_quota_reached_during_a_text_keeps_the_title_waiting(self):
+    def test_quota_during_a_draft_does_not_authorize_replacement(self):
         self.call("K02", FOUNDER, title="Levure")
         answers = [dict(available=True, blockers=[]), dict(available=False, blockers=["claude_limits_reached"])]
 
@@ -289,7 +289,7 @@ class Titles(unittest.TestCase):
 
         self.assertFalse(self.service(acquire=acquire, probe=lambda: answers.pop(0)).step_write())
         item = self.call("K01", FOUNDER)["items"][0]
-        self.assertEqual(item["status"], "queued")
+        self.assertEqual(item["status"], "interrupted")
         from acquisition_report import explain
         self.assertEqual(explain(item, {}, 0)["cause"], "rate-limit")
 

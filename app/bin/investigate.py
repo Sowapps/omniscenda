@@ -160,6 +160,7 @@ def allow(study, args, replacement):
     study.deadline, study.tokens = getattr(args, "deadline", None), getattr(args, "tokens", None)
     require(study.tokens is None or study.tokens > 0, "Invalid token allowance.")
     study.library = Library()
+    study.allowance_notice = lambda warning: print("ALLOWANCE " + canonical(warning), file=sys.stderr, flush=True)
 
 
 def continue_clinical(study, args):
@@ -207,11 +208,21 @@ def dispatch(args, home, commission, single_creation, budget, replacement, incid
             incident["reason"] = study.state["editorial"].get("reason")
             print(canonical(public_status(study.state, local=True)))
         return
-    if single_creation and args.action in ("run", "agent"):
-        # A published title is necessarily a duplicate. Return only the matching
-        # commission's read-only receipt before the new-title admission check.
+    if (single_creation and args.action in ("run", "agent")) or (args.action == "agent" and budget):
+        # A published title is already admitted. Close a recorded approval if a cut
+        # separated the published outcome from its local editorial receipt.
         previous = live_status(home, commission)
         if previous and previous["phase"] == "published" and previous.get("liveResearch"):
+            if args.action == "agent" and budget and previous.get("editorial", {}).get("status") == "approved":
+                from v1_agent_research import verified
+                from v1_editorial import approvals, finish, manuscript
+                with Investigation(home, **commission) as study:
+                    require(study.state["phase"] == "published" and verified(study),
+                            "Published study receipt changed.", 409)
+                    approvals(study.state, manuscript(study.state))
+                    if study.state["editorial"]["status"] == "approved":
+                        finish(study, study.state["outcome"])
+                    previous = public_status(study.state, local=True)
             print(canonical(previous))
             return
     if args.action in ("status", "metrics", "diagnose"):

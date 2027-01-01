@@ -64,3 +64,12 @@ def assess(running, windows=None):
 
 def refusal(running, windows=None):
     return next(iter(assess(running, windows)[0].values()), None)
+
+
+def spacing(sample, pulse, fallback):
+    """Try the next pulse only with clear headroom. Unknown pressure keeps the old spacing."""
+    if (sample and sample["disk"] is not None and sample["disk"] < WAITS / 2
+            and sample["freeMiB"] >= 2 * MEMORY and sample["load"] < sample["cpuLimit"] * .75
+            and sample["quotaUsed"] is not None and 100 - sample["quotaUsed"] >= 2 * sample["reserve"]):
+        return pulse
+    return fallback
