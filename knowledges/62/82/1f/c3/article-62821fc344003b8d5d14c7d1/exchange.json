@@ -1,0 +1,50 @@
+{
+  "clinical": false,
+  "meaning": "Le compas de navigation est un instrument de bord qui indique le cap d’un navire ou d’un aéronef par rapport à un nord de référence.",
+  "navigation": {
+    "trails": {
+      "source-51a4cd15cff24c600e052598": {
+        "via": "europepmc",
+        "passage": "PMC11836240 body 1",
+        "pmc": "PMC11836240",
+        "doi": "10.1038/s41378-025-00868-9",
+        "journal": "Microsystems & Nanoengineering",
+        "year": "2025"
+      },
+      "source-2c6733bc0ac5e92ca2bf67e9": {
+        "via": "europepmc",
+        "passage": "PMC6806335 body 19",
+        "pmc": "PMC6806335",
+        "doi": "10.3390/s19194331",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2019"
+      },
+      "source-0cd70ec44d12775225ab35c2": {
+        "via": "europepmc",
+        "passage": "PMC6514979 abstract 1",
+        "pmc": "PMC6514979",
+        "doi": "10.3390/s19081942",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/instruments",
+  "alias": "compas-de-navigation",
+  "filename": "article-62821fc344003b8d5d14c7d1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "94b5027c03fca25adc1b0d5a29427ae8e57d6e38a33066f403330d64dc33b38e",
+    "layout.json": "f7d72e7ac3bdc6d44fb0d33af8362dc24c30b0edb2b8f5e07c815cc6b96dde4d",
+    "links.json": "c3e32121e597f8b4d4769eabbab3aa60a8148d6ffbd193bbf60e463ec2a54c6b",
+    "record.json": "9ef63d87efc563d8add253dac5ff5b4b24eea82dfe16f1fff88ba0ccac9e525b"
+  }
+}
