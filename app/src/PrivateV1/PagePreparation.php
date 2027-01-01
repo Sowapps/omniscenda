@@ -167,7 +167,9 @@ final class PagePreparation
     {
         $row = $this->former?->part('kept', $id);
         // An illustration belongs to the files of the whole edition, so its few pages are always made again.
-        if ($row === null || $row['seal'] !== $seal || BundledKnowledge::illustrated($id)) {
+        $named = $row['named']['read'] ?? [];
+        if ($row === null || $row['seal'] !== $seal || BundledKnowledge::illustrated($id)
+            || (($named['_publicGroup'] ?? '') !== ReviewedNames::group($named))) {
             return false;
         }
         foreach ([...self::USES, 'otherExport'] as $use) {
@@ -415,6 +417,8 @@ final class PagePreparation
         $rows = [];
         foreach (array_intersect_key($articles, $ids) as $id => $article) {
             $rows[$id] = ['id'=>$article['id'], 'title'=>$article['title'], 'type'=>$article['type'],
+                ...($portable && ReviewedNames::broad($article['type']) ? ['_publicGroup'=>ReviewedNames::group($article)] : []),
+                ...($portable && ($codes = ReviewedNames::municipalities($article)) ? ['_municipalities'=>$codes] : []),
                 ...($portable && $article['type'] === 'Article' ? ['_leadRefs'=>$article['_leadRefs'] ?? [], 'lead'=>mb_substr($article['lead'] ?? '',0,320)] : []),
                 'relations'=>array_values(array_filter($article['relations'], static fn(array $edge): bool => isset($kinds[$edge['kind']]))),
                 'facts'=>$portable ? $article['facts'] : array_values(array_filter($article['facts'],

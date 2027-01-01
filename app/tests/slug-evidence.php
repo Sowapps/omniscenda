@@ -1,0 +1,39 @@
+<?php
+declare(strict_types=1);
+
+use App\PrivateV1\{PagePaths, ReviewedNames};
+
+require __DIR__.'/slug-fixture.php';
+$types = json_decode(file_get_contents(dirname(__DIR__).'/src/PrivateV1/reviewed-names.json'), true, 12, JSON_THROW_ON_ERROR);
+foreach ($types['bindings'] as $digest=>$type) {
+    slugExpect(strlen($digest) === 64 && ctype_xdigit($digest) && isset($types['types'][$type]), 'Orphaned classification');
+}
+
+$row = ['title'=>'Alpha', 'type'=>'Article', 'lead'=>'Alpha est un phénomène optique qui dévie la lumière.', '_leadRefs'=>['visible']];
+slugExpect(PagePaths::portable($row,'en') === 'alpha-optical-phenomenon', 'New supported class');
+slugExpect(PagePaths::portable($row,'fr') === 'alpha-phenomene-optique', 'French class');
+slugExpect(!PagePaths::agrees($row, null, 'en'), 'Withheld definition excluded');
+slugExpect(PagePaths::portable(array_replace($row, ['title'=>'Beta']),'fr') === null, 'Other subject');
+slugExpect(PagePaths::portable(array_replace($row, ['lead'=>'Alpha est un phénomène optique, ou plutôt un instrument.']),'en') === null, 'Retraction');
+$copy = array_replace($row, ['id'=>'another', '_leadRefs'=>['another']]);
+slugExpect(ReviewedNames::key($row) === ReviewedNames::key($copy), 'No local ID in evidence');
+$copy['lead'] .= ' Nouvelle donnée.';
+slugExpect(ReviewedNames::key($row) !== ReviewedNames::key($copy), 'Changed evidence');
+$copy['_leadRefs'] = [];
+slugExpect(ReviewedNames::key($copy) === null, 'Missing evidence');
+$painting = ['title'=>'La Joconde','type'=>'Culture et arts','_publicGroup'=>'arts/peinture'];
+slugExpect(PagePaths::portable($painting,'en') === 'la-joconde-painting', 'Reviewed public classification');
+slugExpect(PagePaths::portable(array_replace($painting, ['title'=>'Joconde antique']),'en') === null, 'No keyword matching');
+slugExpect(PagePaths::portable(array_replace($painting, ['_publicGroup'=>'arts/sculpture']),'fr') === null, 'No topic inference');
+slugExpect(PagePaths::portable(array_diff_key($painting, ['_publicGroup'=>1]),'fr') === null, 'No title shortcut');
+$official = 'https://www.banatic.interieur.gouv.fr/commune/';
+$town = ['title'=>'Lumière','type'=>'Commune française','sources'=>[['locator'=>$official.'01001-Lumi%C3%A8re']]];
+slugExpect(PagePaths::portable($town,'fr') === 'lumiere-commune-francaise-01001', 'Official identifier retains zero');
+slugExpect(!PagePaths::agrees($town,null,'fr'), 'No withheld source');
+foreach (['01002-Beta', '00000-Lumière', '01001-Lumière?redirect', '01001-Lumière#test'] as $tail) {
+    $invalid = array_replace($town, ['sources'=>[['url'=>$official.$tail]]]);
+    slugExpect(PagePaths::portable($invalid,'fr') === null, 'Official URL must identify exactly this town');
+}
+$town['facts'][] = ['id'=>'insee','status'=>'documented','refs'=>['a'],'value'=>'01002'];
+slugExpect(PagePaths::portable($town,'en') === null, 'Conflicting identifiers');
+echo "Verified bilingual vocabulary, public navigation and official identity boundaries.\n";

@@ -41,7 +41,9 @@ def signature():
     for path in (BOOKS/'current', HOME/'data/state.json', DATA/'reviewed.json'):
         stat = path.stat() if path.exists() else None
         h.update(str((stat.st_ino, stat.st_mtime_ns, stat.st_size) if stat else None).encode())
-    for path in sorted((ROOT/'app/src/PrivateV1').glob('*.php')):
+    for path in sorted((ROOT/'app/src/PrivateV1').glob('*')):
+        if path.suffix not in ('.php', '.json'):
+            continue
         h.update(str(path.stat().st_mtime_ns).encode())
     return h.hexdigest()
 

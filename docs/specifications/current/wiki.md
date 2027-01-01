@@ -2,6 +2,10 @@
 
 ## Portable subject addresses
 
+A reader-only record can retain an explicit public type or use a reviewed entry for the exact public title, broad type and published navigation group. The public group is checked again on preparation. A title alone does not qualify.
+
+The shipped bilingual class vocabulary covers explicit types and complete, supported opening definitions. When the wording needs judgement a classification is bound to the exact cited opening or documented measure plus subject and class. Unavailable evidence disables that binding. Administrator definitions take precedence. An official BANATIC commune citation can supply an INSEE code only for the corresponding French commune. OS reconciles it with any structured code before proposing a change. The same projection and conflict checks apply to both languages.
+
 ### FORGE monitoring
 
 The [supervisor report](../../../tools/dev/naming/README.md#forge-coverage) freezes a private reference set and reports arrivals and losses separately. The bilingual owner preview distinguishes unchanged slugs, types outside the vocabulary, missing evidence, excess length and unresolved changes. Only stable results with a matching review receipt qualify as verified. The report retains both language diagnostics and tracks lost reviews against an accumulated private set. Stale data is marked explicitly.
