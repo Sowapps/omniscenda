@@ -463,7 +463,7 @@ final class PagePreparation
             $known = ($state['pageRegistry']['fr']['byId'] ?? []) + ($state['pageRegistry']['en']['byId'] ?? []);
             $portableIds = array_unique([...$portableIds, ...array_diff($expected, array_keys($known))]);
         }
-        [$preparation, $rows, $eligible] = self::naming($state, $applied, $portableIds);
+        [$preparation, $rows, $eligible] = self::naming($state, $applied, $portableIds ? null : []);
         [$view] = $preparation->view($expected);
         $registry = $preparation->prior;
         foreach (['fr', 'en'] as $lang) {
@@ -471,7 +471,8 @@ final class PagePreparation
             if (array_diff($expected, array_map('strval', array_keys($pages))) !== []) {
                 throw new \RuntimeException('Proposed article is unavailable.');
             }
-            foreach (PagePaths::build($rows[$lang], $lang, $registry[$lang] ?? [], array_keys($eligible[$lang] ?? [])) as $field => $entries) {
+            $selected = PagePaths::selection($rows[$lang], $lang, $registry[$lang] ?? [], $eligible[$lang] ?? [], $portableIds);
+            foreach (PagePaths::build($rows[$lang], $lang, $registry[$lang] ?? [], $selected) as $field => $entries) {
                 $registry[$lang][$field] = $entries + ($registry[$lang][$field] ?? []);
             }
         }

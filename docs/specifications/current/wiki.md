@@ -2,6 +2,8 @@
 
 ## Portable subject addresses
 
+The former owner of a competing address is selected again only on current projection agreement. A reversal recognizes an intervening split by its exact public spelling suffix and the retained alias of the stored destination.
+
 The active allocator resolves folded spelling collisions before filtering export. For distinct public titles sharing a candidate of up to 53 characters, it adds a ten-character digest of the normalized public title. Ties and unavailable claims stay unresolved. The former route remains with its original subject. The export projection reuses the visible subjects’ assigned addresses.
 
 The [address command](../../../app/manual/reader.md#address-changes) prepares a bilingual inventory using admitted names, publication decisions and retained claims. Existing readers use the legacy allocator until an explicit activation. Active sites can qualify new subjects on first reservation. Titles, subject IDs, exchange payloads, the four-level storage paths and the source of the generated Markdown stay intact. The instance owns the reservations and their reversals.

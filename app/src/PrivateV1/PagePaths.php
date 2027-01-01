@@ -47,13 +47,29 @@ final class PagePaths
         if (($state['portableVersion'] ?? null) !== 1) {
             return [];
         }
-        $ids = [];
-        foreach (array_diff_key($read, $prior['byId'] ?? []) as $id=>$row) {
+        $eligible = [];
+        foreach ($read as $id=>$row) {
             if (self::agrees($row, $export[$id] ?? null, $lang)) {
-                $ids[] = $id;
+                $eligible[$id] = true;
             }
         }
-        return $ids;
+        return self::selection($read, $lang, $prior, $eligible, array_keys(array_diff_key($eligible, $prior['byId'] ?? [])));
+    }
+
+    /** A split may involve a prior owner only after rechecking that owner's current evidence. */
+    public static function selection(array $read, string $lang, array $prior, array $eligible, array $ids): array
+    {
+        $selected = array_intersect_key($eligible, array_fill_keys($ids, true), $read);
+        foreach (array_keys($selected) as $id) {
+            $candidate = self::portable($read[$id], $lang);
+            $owner = $candidate === null ? null : ($prior['bySlug'][$candidate] ?? null);
+            if ($owner !== null && isset($eligible[$owner], $read[$owner])
+                && ($prior['byId'][$owner] ?? null) === $candidate
+                && self::portable($read[$owner], $lang) === $candidate) {
+                $selected[$owner] = true;
+            }
+        }
+        return array_keys($selected);
     }
 
     /** Project only the addresses of exportable subjects. Never arbitrate offers again on a subset. */
@@ -423,11 +439,24 @@ final class PagePaths
             if (count(array_unique($titles)) === 1) {
                 continue;
             }
-            foreach ($titles as $id => $title) {
-                $result[$id] = $candidate . '-' . substr(hash('sha256', $title), 0, 10);
+            foreach ($owners as $id) {
+                $result[$id] = self::splitPath((string)$candidate, $articles[$id]);
             }
         }
         return $result;
+    }
+
+    public static function retainsMove(array $registry, array $article, string $destination): bool
+    {
+        $id = $article['id'];
+        $path = $registry['byId'][$id] ?? null;
+        return $path === $destination || (($registry['aliases'][$destination] ?? null) === $id
+            && $path === self::splitPath($destination, $article));
+    }
+
+    private static function splitPath(string $candidate, array $article): string
+    {
+        return $candidate . '-' . substr(hash('sha256', self::normalizedText($article['title'])), 0, 10);
     }
 
     private static function placePortable(array $articles, string $lang, array $ids, array &$paths, array &$claims): void
@@ -435,18 +464,13 @@ final class PagePaths
         $selected = array_fill_keys($ids, true);
         $offers = self::candidates($articles, $lang);
         $counts = array_count_values(array_filter($offers, 'is_string'));
-        $joining = [];
-        foreach (array_intersect_key($articles, $selected) as $article) {
-            $joining[self::portable($article, $lang)] = true;
-        }
         foreach ($offers as $id => $candidate) {
             $owner = 'article:' . $id;
             if ($candidate === null || $counts[$candidate] !== 1 || !isset($paths[$owner])) {
                 continue;
             }
             // An earlier portable owner keeps its old address as an alias when a spelling joins it.
-            if ((isset($selected[$id]) || (isset($joining[$paths[$owner]]) && str_starts_with($candidate, $paths[$owner] . '-')
-                    && $paths[$owner] === self::portable($articles[$id], $lang)))
+            if (isset($selected[$id])
                 && !self::reserved((string) $candidate) && self::available($claims, (string) $candidate, $owner)) {
                 $paths[$owner] = (string) $candidate;
                 $claims[$candidate] = $owner;

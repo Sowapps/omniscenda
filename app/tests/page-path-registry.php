@@ -76,10 +76,23 @@ foreach (array_keys($fold) as $first) {
     $later = PagePaths::build($fold, 'fr', $prior, $fresh);
     expect($later['byId'] === $expected['byId'], 'Folded titles converge with only the newcomer selected');
     expect($later['aliases']['alpha-chanson'] === $first, 'Former shared claim stays with the first owner');
+    expect(PagePaths::retainsMove($later, $fold[$first], 'alpha-chanson'), 'Reversal recognizes the intervening split');
+    $wrong = $later;
+    $wrong['byId'][$first] = 'unrelated';
+    expect(!PagePaths::retainsMove($wrong, $fold[$first], 'alpha-chanson'), 'An unrelated rename is never reversed');
+    unset($wrong['aliases']['alpha-chanson']);
+    $wrong['byId'] = $later['byId'];
+    expect(!PagePaths::retainsMove($wrong, $fold[$first], 'alpha-chanson'), 'Reversal also needs the retained claim');
     $export = PagePaths::exported($copy, 'fr', $prior, $later);
     expect($export['byId'] === ['one'=>$later['byId']['one']], 'Export cannot win an invisible competition');
     expect(!in_array('two', $export['aliases'], true), 'Hidden subject never appears among exported aliases');
 }
+$year = ['presentation'=>'release','value'=>'1977-05-01','status'=>'documented','refs'=>['release']];
+$dated = array_map(static fn(array $item): array => $item + ['facts'=>[$year]], $fold);
+$prior = PagePaths::build(['one'=>$dated['one']], 'fr', portableIds:['one']);
+$fresh = PagePaths::arrivals(['portableVersion'=>1], 'fr', $dated, ['one'=>$fold['one'],'two'=>$dated['two']], $prior);
+expect($fresh === ['two'], 'An incumbent with changed export rights cannot be reselected');
+expect(PagePaths::build($dated,'fr',$prior,$fresh)['byId']['one'] === 'alpha-chanson-1977', 'Keep the earlier path');
 $withDay = $articles + ['day'=>['id'=>'day', 'title'=>'2026-12-21', 'type'=>'Date du calendrier']];
 expect(PagePaths::build($withDay, 'fr', portableIds: [...$ids, 'day'])['byId']['day'] === '2026-12-21',
     'The canonical date remains reserved');

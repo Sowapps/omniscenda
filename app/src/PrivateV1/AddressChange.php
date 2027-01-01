@@ -20,7 +20,8 @@ final class AddressChange
             $history = $prior[$language] ?? [];
             $selection = array_keys($eligible[$language] ?? []);
             $fresh = ($state['portableVersion'] ?? null) === 1 ? array_diff($selection, array_keys($history['byId'] ?? [])) : [];
-            $old = PagePaths::build($named, $language, $history, $fresh);
+            $old = PagePaths::build($named, $language, $history,
+                PagePaths::selection($named, $language, $history, $eligible[$language] ?? [], $fresh));
             $offered = $reverse ? $old : PagePaths::build($named, $language, $history, $selection);
             $claims = $old['bySlug'] + $old['aliases'] + ($state['legacyPaths'] ?? []);
             $paths = $registry[$language] ?? [];
@@ -38,7 +39,7 @@ final class AddressChange
                 $saved = $delta[$language][$id] ?? null;
                 $target = $reverse ? ($saved['from'] ?? $from) : $candidates[$id];
                 $reason = match (true) {
-                    $reverse && $saved && $saved['to'] !== $from => 'changed',
+                    $reverse && $saved && !PagePaths::retainsMove($old, $subject, $saved['to']) => 'changed',
                     $target === null => 'insufficient',
                     $from === $target => 'unchanged',
                     !$reverse && !isset($eligible[$language][$id]) => 'projection',
