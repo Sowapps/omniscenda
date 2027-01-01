@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "En optique, un prisme est un composant transparent à faces planes non parallèles qui dévie la lumière par réfraction et peut en séparer les couleurs.",
+  "navigation": {
+    "trails": {
+      "source-aa4a9f8ab5f0e123fe2c650f": {
+        "passage": "paragraph 89"
+      },
+      "source-3332b48be228584667cd9b77": {
+        "via": "europepmc",
+        "passage": "PMC4360081 abstract 1",
+        "pmc": "PMC4360081",
+        "doi": "10.1098/rsta.2014.0213",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2015"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/optique",
+  "alias": "prisme-optique",
+  "filename": "article-eefb6ae85fba647d36f06061.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e14b3642d2aa4d59202c79b530022ab2842cd7e31ac6ad4a4be7f1cb248793ae",
+    "layout.json": "514820416591fe3aa5f26983beddc5aedc367745969c5d4f0e5fc26412a61281",
+    "links.json": "5105263094c9605931bdea96a652101150000dc85ef8cc83928bf26dc2c34826",
+    "record.json": "06adff9bdc1e2700279ff8d1a02a7ab77e124be65a0f8cf9a7e63b50b558c862"
+  }
+}
