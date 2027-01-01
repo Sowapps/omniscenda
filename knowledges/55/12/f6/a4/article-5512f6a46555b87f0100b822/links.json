@@ -1,9 +1,32 @@
 {
-  "texts": {},
+  "texts": {
+    "7746bc28a9aadbec0eefc5c9bee373a76595f9c6a53228ff3b7a71acafbdd074": [
+      [
+        132,
+        137,
+        "article-69dc4485fa131555c373ea8f"
+      ]
+    ],
+    "ffdf8ed2e897f4ca851abd156beb77c5ab895d6097eb956d9f51bfc66177669c": [
+      [
+        186,
+        192,
+        "article-6daa7569147199830088ca02"
+      ],
+      [
+        628,
+        643,
+        "article-89e66d9b8dd8f5c3f9aac6e6"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Pont à haubans",
+    "proper": false,
     "forms": [
+      "Pont à haubans",
+      "ponts à haubans",
       "pont haubané"
     ]
   }
