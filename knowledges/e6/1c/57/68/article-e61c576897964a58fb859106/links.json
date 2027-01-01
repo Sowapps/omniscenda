@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "725e64def21dea398fb67f06137e65fd70899984a2f992d9eeb5f9582b21c028": [
+      [
+        50,
+        60,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "edc3f5f445047e4ce79f958c592107c9fdba8fb9ac8150a48a9c34f106a49f36": [
+      [
+        849,
+        859,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "61ca660dc7be7a9175128290031b037e47ce2fbddbc8f50d12e0c360d348c0c2": [
+      [
+        180,
+        194,
+        "article-d16ca6c137a276b698a17153"
+      ]
+    ]
+  },
+  "refused": {
+    "edc3f5f445047e4ce79f958c592107c9fdba8fb9ac8150a48a9c34f106a49f36": [
+      [
+        156,
+        166,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "49abc7debba92e65e6260366aa5108f719f954fbbc3ba5025f5d86f674804918": [
+      [
+        33,
+        39,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mer des Sargasses",
+    "proper": true,
+    "forms": [
+      "Mer des Sargasses"
+    ]
+  }
+}
