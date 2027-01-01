@@ -2,6 +2,8 @@
 
 ## Portable subject addresses
 
+Instance owners can preview and apply type activation, primary corrections, permanent secondary slugs and the release of manual exceptions. The private log records a reason, receipt, time, local UID and reversible changes. Reversal restores the latest primary changes and rule selection while preserving all former destinations. See the [operating guide](../../../app/manual/reader.md#reviewed-changes-and-history).
+
 An exportable homonym chooser uses the reader's bounded primary slug and matching group metadata. Only visible members participate.
 
 A translated fact alone can change the target-language slug. A provisional link on an enabled instance must not use a withheld year or relation, or generate an overlong alias. Existing long claims stay valid.

@@ -9,12 +9,26 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 umask(0077);
-require dirname(__DIR__) . '/vendor/autoload.php';
+if (!class_exists(AddressChange::class)) {
+    require dirname(__DIR__) . '/vendor/autoload.php';
+}
 try {
     $action = $argv[1] ?? '';
     if ($action === 'types') {
         $result = SlugCatalog::run((string)getenv('OS_PRIVATE_HOME'), array_slice($argv, 2));
         echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
+        exit(0);
+    }
+    if ($action === 'log' && $argc === 2) {
+        $home = SlugCatalog::home((string)getenv('OS_PRIVATE_HOME'));
+        $result = (new App\PrivateV1\Store($home . '/data'))->transaction(static fn(array $state): array =>
+            ['operations'=>$state['slugLog'] ?? [], 'undo'=>$state['slugUndo'] ?? []]);
+        echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
+        exit(0);
+    }
+    if (($action === 'plan' && $argc === 2) || ($action === 'commit' && $argc === 3)) {
+        $result = AddressChange::run((string)getenv('OS_PRIVATE_HOME'), false, $argv[2] ?? null, SlugCatalog::input());
+        echo json_encode(['action'=>$action] + $result, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
         exit(0);
     }
     if (!in_array($action, ['preview','reverse','apply','rollback'], true)

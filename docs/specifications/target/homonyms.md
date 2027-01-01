@@ -4,6 +4,8 @@
 
 ### Maintaining types and slugs
 
+Qualify the [correction and rollback workflow](../current/wiki.md#portable-subject-addresses) on disposable copies and the approved environment. A registration alone must never trigger activation.
+
 Include long homonym chooser titles in the two-language, two-projection checks.
 
 Verify provisional and historical aliases separately, including translated facts without translated titles.

@@ -84,9 +84,20 @@ final class SlugCatalog
             'modified'=>array_keys($modified)];
     }
 
-    public static function run(string $home, array $args): array
+    public static function home(string $home): string
     {
         $home = StoragePath::instance($home);
+        $data = StoragePath::check($home . '/data');
+        $owner = posix_geteuid();
+        if (!is_dir($data) || fileowner($data) !== $owner || (fileperms($data) & 0022) !== 0) {
+            throw new RuntimeException('Run as owner of the private, non-shared data directory.');
+        }
+        return $home;
+    }
+
+    public static function run(string $home, array $args): array
+    {
+        $home = self::home($home);
         $action = $args[0] ?? '';
         if (!in_array(count($args), match ($action) {
             'list', 'check' => [1], 'show' => [1,2], 'save' => [2], default => [],

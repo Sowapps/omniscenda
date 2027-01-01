@@ -617,6 +617,12 @@ final class PagePaths
         return $slug === '' ? null : $slug;
     }
 
+    public static function editable(string $slug, bool $existing = false): bool
+    {
+        return self::canonicalPath($slug) && !self::reserved($slug)
+            && ($existing || (mb_strlen($slug) <= 64 && preg_match('/\p{L}/u', $slug)));
+    }
+
     private static function canonicalPath(string $slug): bool
     {
         return self::slug($slug) === $slug;

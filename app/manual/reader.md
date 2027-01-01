@@ -11,6 +11,25 @@ Use the local instance owner's shell in the application directory, with an expli
 
 Saving a proposal leaves the active rules and links alone. To transfer definitions, review the exported type list against the receiving instance and use its own base and receipt.
 
+## Reviewed changes and history
+
+Work as the owner of the instance data directory. OS checks the local account and rejects group or world writable data directories. There is no public write route. Use a single JSON object per change with one of these forms.
+
+- `{"action":"activate","revision":1,"reason":"Use the reviewed bilingual type"}` selects a saved revision for new arrivals. Only changed offers on existing pages qualify. Revision zero selects built-ins.
+- `{"action":"correct","lang":"fr","id":"one","slug":"athena-divinite-grecque","reason":"Editorial correction"}` sets the primary slug for that language and protects it against later automatic changes.
+- `{"action":"alias","lang":"fr","id":"one","slug":"athena-deesse","reason":"Keep an alternate spelling"}` adds a permanent direct secondary link. An alias cannot be reassigned, even after undo.
+- `{"action":"release","lang":"fr","id":"one","reason":"Follow documented facts again"}` ends an exception using the current safe proposal.
+
+Run `php bin/page-addresses.php plan < change.json`. Check the intent and the changes for both languages. Run `php bin/page-addresses.php commit RECEIPT < change.json` with that exact input. Use a lowercase hyphen-separated slug with at least one letter and at most 64 characters. Dates, years, other owners, invisible subjects and competing reservations cannot be taken. Only use information allowed in the public slug. An owner must verify the meaning of an exception.
+
+Use `log` to see receipts, reasons, changes and the reversible operation numbers. Each `reverse` and `rollback RECEIPT` pair undoes one operation, latest first. Every former primary stays attached as a direct alias. Adding a permanent alias does not add a reversal step. A second preview after an uncertain write shows what is left. A stale receipt cannot reapply a change. Keep proposals and logs private.
+
+Run `preview` again after correcting a fact. Resolve missing or contradictory facts through editorial review. A registered rule that lacks required evidence supplies no replacement. An unregistered label uses the generic rule and is flagged for review. A projection mismatch keeps the established link. Use a shorter documented type or a reviewed exception when the candidate exceeds the length limit.
+
+### Practice without a running instance
+
+From the app directory set `export OS_SLUG_LAB=/tmp/os-slug-UNIQUE` with an unused suffix. Run `php tests/slug-lab.php init` once. For the entire exercise replace `php bin/page-addresses.php` with `php tests/slug-lab.php`. The latter runs the same commands on the synthetic copy and needs no installed dependencies beyond the application PHP extensions. The test subject is `one` with type `Déesse` and documented fact `identity.tradition` equal to `Hellas`. Start with [the example](slug-types.json), choose your own type ID and labels and keep a synonym matching the subject. Adjust the expected phrases. Check, save, activate, make two corrections, then reverse each and inspect the log.
+
 ## Address changes
 
 Use the application directory, the intended instance's absolute `OS_PRIVATE_HOME`, and its `OS_KNOWLEDGE_HOME`. Run as the local instance owner. The command does not log in to a remote site or touch Git.
