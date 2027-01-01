@@ -1,0 +1,39 @@
+{
+  "clinical": false,
+  "meaning": "La flûte traversière est un instrument de musique à vent tenu de côté, dont le son naît d’un souffle dirigé contre le bord de l’embouchure.",
+  "navigation": {
+    "trails": {
+      "source-4254bc3e5a21b9c4900c4ac1": {
+        "passage": "paragraph 2"
+      },
+      "source-ccb1543b058311e712dad473": {
+        "passage": "paragraph 1"
+      },
+      "source-b9a92f364e6e725aaa0274d5": {
+        "via": "europepmc",
+        "passage": "PMC9605226 abstract 1",
+        "pmc": "PMC9605226",
+        "doi": "10.3390/jimaging8100260",
+        "journal": "Journal of Imaging",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "flute-traversiere",
+  "filename": "article-c0613681216e9dffd5d9e1cb.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "cc39bebd3a2f974f4adf3c138c63787021dad61001e2d342f8b4ab269309e344",
+    "layout.json": "a4dcec64fb23e0e4ddbd87233d28d542eae4f27c697e976eb730710baeb99974",
+    "record.json": "cf3eaa3db8a3576040494f90880601ef63bedfdcf6dbe0ec48c358e2749d54f6"
+  }
+}
