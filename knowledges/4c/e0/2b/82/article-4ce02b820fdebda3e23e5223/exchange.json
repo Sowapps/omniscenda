@@ -1,0 +1,34 @@
+{
+  "clinical": false,
+  "meaning": "L’arithmétique est la branche des mathématiques qui étudie les nombres, notamment les entiers, leurs propriétés et les opérations sur ces nombres.",
+  "navigation": {
+    "trails": {
+      "source-0cb7c7fb7271273529404744": {
+        "passage": "paragraph 1"
+      },
+      "source-36880c6a6c696ccdb384cec9": {
+        "passage": "paragraph 1"
+      },
+      "source-e74fcf84af3926b9e80dde59": {
+        "passage": "paragraph 5"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/nombres",
+  "alias": "arithmetique",
+  "filename": "article-4ce02b820fdebda3e23e5223.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3d8035427cc2bff7be890fa979ffeb71028470707b41f942744a87a70b277c13",
+    "layout.json": "5ec27f888449702325917d349609abad0cac62fa431ed2bf6e6e847ce414ba0e",
+    "record.json": "88e39c4e6fe0e127e118fa85e2a575b9c1b424d58d91fca66172781a970cd5e4"
+  }
+}
