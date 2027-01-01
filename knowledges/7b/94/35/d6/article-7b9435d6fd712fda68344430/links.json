@@ -32,7 +32,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "6613b781ec42af1a27a1f170a0d76abc3e8a786a51390115d1a1cafdb4344f21": [
+      [
+        484,
+        495,
+        "article-ec61a0d3c203721d1ac0fb0a"
+      ]
+    ]
+  },
   "names": {
     "title": "Ontologies cellulaires",
     "proper": false,
