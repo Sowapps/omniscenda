@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Anémomètre](../../2f/ba/89/aa/article-2fba89aa894b8051c88cf4b1/README.md)
 - [Concentration atmosphérique de CO₂](../../7e/60/dc/a6/article-7e60dca6ef3a15dc35f1015c/README.md)
 - [Cumulonimbus](../../ff/3f/50/ed/article-ff3f50ed66e439c388dd53ab/README.md)
 - [Niveau moyen des mers](../../52/a6/db/50/article-52a6db50fb0d41a84c610531/README.md)
