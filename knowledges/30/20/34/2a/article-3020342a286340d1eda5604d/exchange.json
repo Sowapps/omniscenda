@@ -1,0 +1,41 @@
+{
+  "clinical": false,
+  "meaning": "Le phare de Cordouan est un monument de l’architecture maritime qui signale l’entrée de l’estuaire de la Gironde.",
+  "navigation": {
+    "trails": {
+      "source-d85883351c8946743d723c4a": {
+        "passage": "paragraph 6"
+      },
+      "source-1843b27f959c5356303e5c6f": {
+        "passage": "paragraph 1"
+      },
+      "source-21dd1d002154302aacd3b036": {
+        "passage": "paragraph 2"
+      },
+      "source-08c4a2e5d6fd258c3bed2117": {
+        "passage": "paragraph 4"
+      },
+      "source-da47943795a35cb0a37d6e89": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/monuments",
+  "alias": "phare-de-cordouan",
+  "filename": "article-3020342a286340d1eda5604d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "40561c69fb10908941b79ef3b86ffa3aa86ea36fc15f2bbb947f20b68aeb863e",
+    "layout.json": "2961e1b93c258f34384d72bf55d840d21be1270e62199110513be21053256b34",
+    "links.json": "7033d5c8b3b48fdca963accac16692d461e5395d81f11dfda11d0029a60a8d30",
+    "record.json": "597cf9382b32765ef3d5ad00a9b1d06dc6a557ffec1a1d22f4504e1a901cfab1"
+  }
+}

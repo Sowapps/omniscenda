@@ -1,0 +1,47 @@
+{
+  "texts": {
+    "75efeabdf229e192babebf94254b07d7fc59164e6002fbe1653388c80e2b5746": [
+      [
+        108,
+        116,
+        "article-b07847ec5b5b6ab5d72486e0"
+      ]
+    ],
+    "0059a3548db3f3904d728a7dc6dbfcfe4acc6de8e64bb4a2323631cc2e56bd0d": [
+      [
+        3,
+        9,
+        "article-fa3d478c762526177622887c"
+      ],
+      [
+        240,
+        245,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ],
+    "26457cbecc545f20832e7d6d6b36a7a2f5736889ad0bc331fc87ca8e78acaaf2": [
+      [
+        315,
+        320,
+        "article-69dc4485fa131555c373ea8f"
+      ]
+    ]
+  },
+  "refused": {
+    "26457cbecc545f20832e7d6d6b36a7a2f5736889ad0bc331fc87ca8e78acaaf2": [
+      [
+        434,
+        442,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Phare de Cordouan",
+    "proper": true,
+    "forms": [
+      "Phare de Cordouan",
+      "Cordouan"
+    ]
+  }
+}
