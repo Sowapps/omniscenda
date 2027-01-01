@@ -20,9 +20,12 @@ STATE = forge.ROOT / "local/state/acquisition-watch"
 INTERVAL = 30
 
 
+def scope(ctx):
+    return {r["id"]: r["title"] for r in titles.active(ctx, ("queued", "running"))}
+
+
 def queue(service):
-    return service.store(lambda ctx: {r["id"]: r["title"] for r in titles.active(ctx, ("queued", "running"))},
-                         readonly=True)
+    return service.store(scope, readonly=True)
 
 
 def decision(initial, current, paused, deadline, now, running):
@@ -51,6 +54,17 @@ def record(sample):
         print(json.dumps(sample, separators=(",", ":")), file=log)
 
 
+def recover(service, initial, deadline):
+    def checked(launch):
+        def guarded(ctx):
+            action = decision(initial, scope(ctx), forge.RESTS.exists(), deadline, time.time(), forge.runs())
+            return launch() if action == "recover" else action
+        # BEGIN IMMEDIATE excludes incoming queue writes until the new service owns both locks.
+        return service.store(guarded)
+
+    return forge.start(automatic=True, recovery=checked)
+
+
 def follow(service, initial, deadline):
     delay = INTERVAL
     retry_at = 0
@@ -68,7 +82,7 @@ def follow(service, initial, deadline):
                 retry_at = now + delay
                 delay = min(delay * 2, 300)
                 # The launcher's transition lock also checks a concurrent manual stop.
-                sample["result"] = forge.start(automatic=True)
+                sample["result"] = recover(service, initial, deadline)
             elif action == "watch":
                 delay = INTERVAL
         except (OSError, sqlite3.Error, subprocess.SubprocessError, SystemExit) as exc:

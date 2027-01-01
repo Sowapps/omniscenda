@@ -93,12 +93,16 @@ def transition():
         yield
 
 
-def start(*, automatic=False):
+def start(*, automatic=False, recovery=None):
     if automatic and not HOME.exists():
         return None
     with transition():
         if automatic and (RESTS.exists() or runs()):
             return None
+        if recovery is not None:
+            if not automatic:
+                raise ValueError("Recovery requires automatic start")
+            return recovery(launch_service)
         prepared()
         if RESTS.exists():
             with paused():
@@ -108,19 +112,30 @@ def start(*, automatic=False):
         return launch_service()
 
 
-def holds_roles(pid):
-    """Only the new FORGE process can confirm its own start, under both Linux locks."""
+def role_owner():
+    """The unique local PID holding both FORGE locks, independent of the PID receipt."""
     try:
         roles = [(HOME / f"knowledge-{role}.lock").stat() for role in ("write", "exchange")]
     except FileNotFoundError:
-        return False
+        return None
     needed = {(os.major(s.st_dev), os.minor(s.st_dev), s.st_ino) for s in roles}
+    owners = set()
     for line in Path("/proc/locks").read_text().splitlines():
         fields = line.split()
-        if fields[1:5] == ["FLOCK", "ADVISORY", "WRITE", str(pid)]:
+        if fields[1:4] == ["FLOCK", "ADVISORY", "WRITE"]:
             major, minor, inode = fields[5].split(":")
-            needed.discard((int(major, 16), int(minor, 16), int(inode)))
-    return not needed
+            key = int(major, 16), int(minor, 16), int(inode)
+            if key in needed:
+                needed.remove(key)
+                owners.add(int(fields[4]))
+    if not needed and len(owners) == 1:
+        owner = owners.pop()
+        return owner if owner > 0 else None
+    return None
+
+
+def holds_roles(pid):
+    return role_owner() == pid
 
 
 def launch_service(*, resuming=False):
@@ -164,10 +179,19 @@ def stop_locked():
     recorded = PLACE / "service.pid"
     if not runs():
         return stop_report(recorded.read_text().strip()) if recorded.exists() else "OS rests"
-    pid = int(recorded.read_text())
-    if b"knowledge_service.py" not in Path(f"/proc/{pid}/cmdline").read_bytes():
-        sys.exit("The recorded process is not OS. Nothing was stopped.")
-    os.kill(pid, signal.SIGTERM)
+    # The launching command may have died before or during the PID receipt write.
+    # Only signal the verified role owner, never an old or reused PID.
+    pid = role_owner()
+    if pid is None:
+        sys.exit("Pause requested. Cannot verify both OS locks in this PID namespace.")
+    handle = os.pidfd_open(pid)
+    try:
+        args = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+        if os.fsencode(APP / "bin/knowledge_service.py") not in args or not holds_roles(pid):
+            sys.exit("Cannot confirm the OS service. Nothing was stopped.")
+        signal.pidfd_send_signal(handle, signal.SIGTERM)
+    finally:
+        os.close(handle)
     for _ in range(900):
         if not runs():
             return stop_report(str(pid))

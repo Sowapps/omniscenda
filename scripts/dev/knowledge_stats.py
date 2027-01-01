@@ -67,12 +67,17 @@ def metrics(events, samples):
     disk = [s["disk"] for s in samples if type(s.get("disk")) in (float, int)
             and 0 <= s["disk"] <= 100]
     tokens = [r["tokens"] for r in delivered if type(r.get("tokens")) is int]
+    activity = [s["active"] for s in samples if s.get("writer") is True
+                and type(s.get("active")) is int and s["active"] >= 0]
     return dict(delivered=len(delivered), interrupted=count["interrupted"], refused=count["refused"],
                 choices=count["choice"], stopped=count["stopped"], causes=dict(reasons),
                 secondsMean=average(r.get("seconds") for r in delivered),
                 tokensMean=average(tokens), tokensTotal=sum(tokens) if tokens else None, tokenRecords=len(tokens),
                 diskWaitMean=average(disk), diskWaitPeak=max(disk, default=None), diskSamples=len(disk),
                 loadMean=average(s.get("load") for s in samples),
+                sampledParallelMean=average(activity), parallelSamples=len(activity),
+                idleSamples=activity.count(0),
+                unknownSamples=sum(s.get("writer") is True and s.get("active") is None for s in samples),
                 writerAbsentSamples=sum(s.get("writer") is False for s in samples),
                 recoveries=sum(s.get("result") == "OS started" for s in samples))
 
@@ -92,6 +97,12 @@ def analyze(rows, samples, now, start, live):
         end = now if state == "running" else r["updated"]
         if not start <= end <= now:
             continue
+        if state == "delivered":
+            identity = r.get("article") or r["id"]
+            if identity in delivered:
+                duplicates += 1
+                continue
+            delivered.add(identity)
         began = r.get("started")
         if began and began < end and state != "queued":
             for k in range(max(start, began) // HOUR, end // HOUR + 1):
@@ -100,12 +111,6 @@ def analyze(rows, samples, now, start, live):
                     spans[k].append((a, b))
         if state in ("queued", "running"):
             continue
-        if state == "delivered":
-            identity = r.get("article") or r["id"]
-            if identity in delivered:
-                duplicates += 1
-                continue
-            delivered.add(identity)
         outcomes[end // HOUR].append(r)
 
     records = []
@@ -116,8 +121,8 @@ def analyze(rows, samples, now, start, live):
         eligible = k < now // HOUR and seconds >= MIN_ACTIVE
         if eligible:
             comparable[local(k * HOUR).hour].append(k)
-        records.append(dict(hour=local(k * HOUR).isoformat(), activeSeconds=seconds,
-                            writerSeconds=writers, comparable=eligible, **metrics(outcomes[k], observations[k])))
+        records.append(dict(hour=local(k * HOUR).isoformat(), activeSeconds=seconds or None,
+                            writerSeconds=writers or None, comparable=eligible, **metrics(outcomes[k], observations[k])))
 
     def combine(keys):
         data = metrics([r for k in keys for r in outcomes[k]], [s for k in keys for s in observations[k]])

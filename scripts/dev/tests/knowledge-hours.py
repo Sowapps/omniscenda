@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import knowledge_stats as stats
@@ -53,6 +53,17 @@ class Stats(unittest.TestCase):
                        row("c", 0, 3400, article="same"), row("d", 0, 3000, article="same"))
         self.assertEqual(data["duplicateReceipts"], 1)
         self.assertEqual(data["allOutcomes"]["delivered"], 1)
+        self.assertEqual(data["timeline"][0]["writerSeconds"], 3000)
+        self.assertEqual(data["timeline"][0]["activeSeconds"], 3000)
+
+    def test_idle_active_and_unknown_samples_without_receipts(self):
+        samples = [dict(at=BASE, writer=True, active=a) for a in (2, 0, None)]
+        record = analyze(samples=samples)["timeline"][0]
+        self.assertIsNone(record["writerSeconds"])
+        self.assertEqual(record["sampledParallelMean"], 1)
+        self.assertEqual(record["unknownSamples"], 1)
+        self.assertEqual(record["idleSamples"], 1)
+        self.assertEqual(record["parallelSamples"], 2)
 
     def test_missing_writer_never_inflates_coverage(self):
         self.assertEqual(analyze(row("x", 0, 0, "running"), live=False)["timeline"], [])
@@ -116,10 +127,41 @@ class Continuity(unittest.TestCase):
              patch.object(watch,"queue",side_effect=[self.jobs, self.jobs, {"two":"Other"}, {}]), \
              patch.object(watch,"observe",side_effect=[dict(writer=x) for x in (True,False,True,True)]), \
              patch.object(watch,"record") as record, patch.object(watch.time,"sleep"), \
-             patch.object(watch.forge,"start",return_value="OS started") as start:
+             patch.object(watch,"recover",return_value="OS started") as start:
             watch.follow(None,self.jobs,watch.time.time()+90)
-        start.assert_called_once_with(automatic=True)
+        start.assert_called_once()
         self.assertEqual(record.call_args.args[0]["action"],"drained")
+
+    def test_scope_rechecked_under_transition_and_database_locks(self):
+        service = Mock()
+        service.store.side_effect = lambda operation: operation(None)
+        with tempfile.TemporaryDirectory() as folder, patch.multiple(watch.forge,
+                PLACE=Path(folder), HOME=Path(folder), RESTS=Path(folder)/"stop"), \
+                patch.object(watch.forge,"runs",return_value=False), \
+                patch.object(watch.forge,"launch_service") as launch, \
+                patch.object(watch,"scope",side_effect=[{"new":"Added during restart"},self.jobs]):
+            deadline = watch.time.time()+60
+            self.assertEqual(watch.recover(service,self.jobs,deadline),"changed")
+            launch.assert_not_called()
+            watch.recover(service,self.jobs,deadline)
+            launch.assert_called_once_with()
+            watch.forge.RESTS.touch()
+            self.assertIsNone(watch.recover(service,self.jobs,deadline))
+            launch.assert_called_once_with()
+
+    def test_stop_with_lost_pid_receipt(self):
+        with tempfile.TemporaryDirectory() as folder, patch.multiple(watch.forge,
+                PLACE=Path(folder), RESTS=Path(folder)/"stop"), \
+                patch.object(watch.forge,"runs",side_effect=[True,False]), \
+                patch.object(watch.forge,"role_owner",return_value=123), \
+                patch.object(watch.forge.os,"pidfd_open",return_value=456), \
+                patch.object(watch.forge.os,"close"), \
+                patch.object(Path,"read_bytes",return_value=bytes(watch.forge.APP/"bin/knowledge_service.py")), \
+                patch.object(watch.forge.signal,"pidfd_send_signal") as send, \
+                patch.object(watch.forge,"stop_report",return_value="ok"):
+            self.assertEqual(watch.forge.stop(),"ok")
+            send.assert_called_once_with(456,watch.forge.signal.SIGTERM)
+            self.assertTrue(watch.forge.RESTS.exists())
 
 
 if __name__ == "__main__":
