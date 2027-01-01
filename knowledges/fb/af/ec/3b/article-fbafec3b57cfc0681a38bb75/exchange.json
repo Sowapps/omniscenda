@@ -1,0 +1,49 @@
+{
+  "clinical": false,
+  "meaning": "L’orgue à tuyaux est un instrument de musique à clavier qui produit des sons en envoyant de l’air sous pression dans des tuyaux.",
+  "navigation": {
+    "trails": {
+      "source-5234c7e5e5747836a0d1c971": {
+        "via": "europepmc",
+        "passage": "PMC10974865 body 1",
+        "pmc": "PMC10974865",
+        "doi": "10.3390/s24061962",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2024"
+      },
+      "source-d8c514f8164654963c3224f7": {
+        "via": "europepmc",
+        "passage": "PMC8234705 abstract 1",
+        "pmc": "PMC8234705",
+        "doi": "10.3390/s21124163",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2021"
+      },
+      "source-a58b2470f31238a9bf2b70db": {
+        "passage": "PMC8747191 body 3",
+        "pmc": "PMC8747191",
+        "doi": "10.3390/s22010010",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "orgue-a-tuyaux",
+  "filename": "article-fbafec3b57cfc0681a38bb75.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "02a58a809f8a4f29d84b5ae33019ba2f4d56239a9dbfdc72d01a572940d5b497",
+    "layout.json": "4a83249bbbd101c5adbb68392725fe8f19bc3a0f5855bff747326a06047c4b6e",
+    "links.json": "d59f777a26eea0c328ed75ba20b4a891c2e022ab8bb8e4dd8ce39d7a374306f3",
+    "record.json": "55da6bf3f677aaab83cf832d76650786f0d1834f74eebcffad48e3d79483185e"
+  }
+}

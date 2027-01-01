@@ -1,0 +1,29 @@
+{
+  "texts": {
+    "025a21dfe9e5a3a92df2cfc152987878e39fc4c28b8a53f5548bdd13eb7f3c3c": [
+      [
+        1047,
+        1052,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "refused": {
+    "025a21dfe9e5a3a92df2cfc152987878e39fc4c28b8a53f5548bdd13eb7f3c3c": [
+      [
+        168,
+        187,
+        "article-f74efac2263bd5860f32d2c6"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Orgue à tuyaux",
+    "proper": false,
+    "forms": [
+      "Orgue à tuyaux",
+      "orgues à tuyaux",
+      "orgue"
+    ]
+  }
+}

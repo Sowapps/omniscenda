@@ -1,0 +1,141 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-fbafec3b57cfc0681a38bb75",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’orgue à tuyaux est un instrument à vent, ou aérophone, dont le clavier commande l’arrivée d’air sous pression dans les tuyaux. Le son naît de l’oscillation d’une colonne d’air dans les tuyaux à bouche ou de la vibration d’une languette dans les tuyaux à anche. L’instrument va du petit orgue-coffre, facile à déplacer, au grand orgue fixe. On le trouve notamment dans les lieux de culte et les salles de concert.",
+  "leadRefs": [
+    "source-9c0621475c984b57652605f4",
+    "source-cf4f1c12e93abd9908b953d0",
+    "source-5234c7e5e5747836a0d1c971",
+    "source-d8c514f8164654963c3224f7"
+  ],
+  "policy": {
+    "attribution": "Orgue à tuyaux",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Claviers, jeux et alimentation en air",
+      "refs": [
+        "source-cf4f1c12e93abd9908b953d0",
+        "source-9c0621475c984b57652605f4",
+        "source-d8c514f8164654963c3224f7"
+      ],
+      "text": "La console réunit un ou plusieurs claviers manuels, les commandes de jeux et, lorsqu’il existe, le pédalier, un clavier joué avec les pieds. Les tuyaux sont groupés en rangs de timbre semblable, couvrant différentes hauteurs. Un jeu peut comprendre un seul rang ou en réunir plusieurs. En choisissant ses jeux, l’organiste détermine quelles séries de tuyaux les touches pourront faire sonner, seules ou ensemble.\n\nLa soufflerie fournit l’air sous pression, appelé « vent ». Des régulateurs en stabilisent la pression et des conduits l’amènent au sommier, le dispositif qui le distribue aux tuyaux. Lorsqu’une touche est enfoncée, le sommier admet le vent dans les tuyaux qui correspondent à la note et aux jeux sélectionnés. La note peut ainsi durer aussi longtemps que la touche reste enfoncée. La transmission de la commande peut être mécanique, pneumatique, électrique ou combiner plusieurs de ces procédés. L’électricité peut aussi actionner la soufflerie, sans remplacer le vent dans la production du son."
+    },
+    {
+      "heading": "Comment les tuyaux sonnent",
+      "refs": [
+        "source-5234c7e5e5747836a0d1c971",
+        "source-a58b2470f31238a9bf2b70db",
+        "source-cf4f1c12e93abd9908b953d0"
+      ],
+      "text": "Il existe deux grandes familles de tuyaux, qui peuvent cohabiter dans un même instrument. Dans un tuyau à bouche, comme dans une flûte à bec, une fente dirige un mince jet d’air vers le bord de la bouche. Les oscillations du jet entretiennent celles de la colonne d’air dans le corps du tuyau. La hauteur de la note dépend notamment de la longueur de cette colonne et du fait que le tuyau est ouvert ou fermé à son extrémité. Dans un tuyau à anche, le vent fait vibrer une languette, qui interrompt le courant d’air à intervalles réguliers. La construction du tuyau et les réglages du facteur d’orgues déterminent en partie son timbre et son volume sonore."
+    },
+    {
+      "heading": "Des premiers orgues aux salles de concert",
+      "refs": [
+        "source-cf4f1c12e93abd9908b953d0",
+        "source-d8c514f8164654963c3224f7"
+      ],
+      "text": "Dans l’Antiquité, l’hydraule, dont l’invention est attribuée à Ctésibios d’Alexandrie au IIIe siècle avant notre ère, utilisait l’eau pour maintenir la pression de l’air envoyé aux tuyaux. Les orgues byzantins ont ensuite employé des soufflets. En Europe occidentale, le Moyen Âge a connu à la fois des orgues portatifs et de grands instruments fixes dans des églises. Vers le milieu du XVe siècle, des commandes permettant de sélectionner séparément des rangs de tuyaux ont ouvert la voie aux jeux modernes. À la Renaissance et à l’époque baroque, les facteurs ont élargi la palette des timbres, notamment avec des jeux évoquant d’autres instruments.\n\nL’orgue sert aussi bien à accompagner le chant dans les offices qu’à jouer en soliste. Au XVIIe siècle, l’orgue-coffre servait également à la basse continue, c’est-à-dire à l’accompagnement harmonique, dans la musique de chambre. Au XIXe siècle, des orgues sont installés dans des salles de concert, comme celle du palais du Trocadéro à Paris, et entrent dans des œuvres orchestrales. Au début du XXe siècle, des orgues de théâtre accompagnent les projections de films muets."
+    },
+    {
+      "heading": "Accord et restauration",
+      "refs": [
+        "source-a58b2470f31238a9bf2b70db",
+        "source-d8c514f8164654963c3224f7"
+      ],
+      "text": "La hauteur du son des tuyaux à bouche dépend de leurs dimensions et de la température de l’air. Une étude publiée en 2021 dans Sensors montre que, dans les configurations étudiées, un obstacle proche de la bouche, comme une paroi du buffet qui abrite les tuyaux, pouvait modifier la fréquence de la note. Un tuyau accordé à l’atelier peut donc demander un nouvel ajustement une fois installé.\n\nDans une étude publiée en 2021 dans Sensors, l’auteur du modèle de l’orgue-coffre de Kamień Pomorski s’est appuyé sur les tuyaux peints sur la porte de l’instrument pour comparer plusieurs tempéraments, c’est-à-dire plusieurs façons de répartir les intervalles entre les notes. Son modèle classe le tempérament proposé par Pietro Aaron en 1523 en tête des seuls tempéraments comparés. Aucun tuyau d’origine n’ayant subsisté, ce classement ne peut pas être vérifié par une mesure directe."
+    }
+  ],
+  "slug": "article-fbafec3b57cfc0681a38bb75",
+  "sources": [
+    {
+      "edition": "web-4357502a3f215c2e · 2027-01-01 · 44475bc0f229d4c2b4eb4ab59b345f60cd2fae91a7cc2fc532c94452b5cb9e34",
+      "id": "source-9c0621475c984b57652605f4",
+      "locator": "https://fr.wikipedia.org/wiki/Orgue_%C3%A0_tuyaux",
+      "policy": {
+        "attribution": "Orgue — Wikipédia · web-4357502a3f215c2e · 2027-01-01 · 44475bc0f229d4c2b4eb4ab59b345f60cd2fae91a7cc2fc532c94452b5cb9e34",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Orgue — Wikipédia · web-4357502a3f215c2e · 2027-01-01 · 44475bc0f229d4c2b4eb4ab59b345f60cd2fae91a7cc2fc532c94452b5cb9e34",
+      "url": ""
+    },
+    {
+      "edition": "web-39d28ed07c49aa54 · 2027-01-01 · 6fe8d7d098cfe67fe43cd1dbcab464cef99d2d2c0409262ad1a224bd1b9a678f",
+      "id": "source-cf4f1c12e93abd9908b953d0",
+      "locator": "https://en.wikipedia.org/wiki/Pipe_organ",
+      "policy": {
+        "attribution": "Pipe organ - Wikipedia · web-39d28ed07c49aa54 · 2027-01-01 · 6fe8d7d098cfe67fe43cd1dbcab464cef99d2d2c0409262ad1a224bd1b9a678f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pipe organ - Wikipedia · web-39d28ed07c49aa54 · 2027-01-01 · 6fe8d7d098cfe67fe43cd1dbcab464cef99d2d2c0409262ad1a224bd1b9a678f",
+      "url": ""
+    },
+    {
+      "edition": "PMC10974865 · 2027-01-01 · 60cea9e1d3f7258efb4245acf6e596024ca407c7a1df1c2cf1c8aa339aab6eae",
+      "id": "source-5234c7e5e5747836a0d1c971",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10974865.1/PMC10974865.1.xml",
+      "policy": {
+        "attribution": "Sounding Mechanism of a Flue Organ Pipe—A Multi-Sensor Measurement Approach · PMC10974865 · 2027-01-01 · 60cea9e1d3f7258efb4245acf6e596024ca407c7a1df1c2cf1c8aa339aab6eae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sounding Mechanism of a Flue Organ Pipe—A Multi-Sensor Measurement Approach · PMC10974865 · 2027-01-01 · 60cea9e1d3f7258efb4245acf6e596024ca407c7a1df1c2cf1c8aa339aab6eae",
+      "url": ""
+    },
+    {
+      "edition": "PMC8234705 · 2027-01-01 · 4542f1f7ef5441f0d68c5b8614b30e9065f4cdf5d908250a7610adbabc6f6a7d",
+      "id": "source-d8c514f8164654963c3224f7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8234705.1/PMC8234705.1.xml",
+      "policy": {
+        "attribution": "Pattern Recognition in Music on the Example of Reconstruction of Chest Organ from Kamień Pomorski · PMC8234705 · 2027-01-01 · 4542f1f7ef5441f0d68c5b8614b30e9065f4cdf5d908250a7610adbabc6f6a7d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pattern Recognition in Music on the Example of Reconstruction of Chest Organ from Kamień Pomorski · PMC8234705 · 2027-01-01 · 4542f1f7ef5441f0d68c5b8614b30e9065f4cdf5d908250a7610adbabc6f6a7d",
+      "url": ""
+    },
+    {
+      "edition": "PMC8747191 · 2027-01-01 · 8c40b3e9151002aca8999672307f4dfa6214517b21f18f4bbccd28a5bec03fe1",
+      "id": "source-a58b2470f31238a9bf2b70db",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8747191.1/PMC8747191.1.xml",
+      "policy": {
+        "attribution": "The Dependence of Flue Pipe Airflow Parameters on the Proximity of an Obstacle to the Pipe’s Mouth · PMC8747191 · 2027-01-01 · 8c40b3e9151002aca8999672307f4dfa6214517b21f18f4bbccd28a5bec03fe1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Dependence of Flue Pipe Airflow Parameters on the Proximity of an Obstacle to the Pipe’s Mouth · PMC8747191 · 2027-01-01 · 8c40b3e9151002aca8999672307f4dfa6214517b21f18f4bbccd28a5bec03fe1",
+      "url": ""
+    }
+  ],
+  "title": "Orgue à tuyaux",
+  "type": "Article"
+}
