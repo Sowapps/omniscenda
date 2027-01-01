@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "db08ef111cf5e79277b796fe3130610f1af6ecfa518f08e5fb9b24959dfc92b7": [
+      [
+        599,
+        608,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "b0fff5ea43502387da615359ce919b19b9359baafaf8cfe78a60225724941767": [
+      [
+        3,
+        24,
+        "article-bc839ecc9d05812a48f84abe"
+      ],
+      [
+        752,
+        764,
+        "article-ad92b97a58abb8eef17c865f"
+      ]
+    ]
+  },
+  "refused": {
+    "3d7079b99737e142c6722f3a2e9cb05ccd4d51eaa8c672c6a2bc0421b1825624": [
+      [
+        156,
+        165,
+        "article-07444726d5a3054ed9b8dc50"
+      ],
+      [
+        1064,
+        1066,
+        "article-c6c90d65fabecc02d62bd252"
+      ],
+      [
+        1151,
+        1153,
+        "article-c6c90d65fabecc02d62bd252"
+      ]
+    ],
+    "db08ef111cf5e79277b796fe3130610f1af6ecfa518f08e5fb9b24959dfc92b7": [
+      [
+        85,
+        94,
+        "article-07444726d5a3054ed9b8dc50"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Géométrie projective",
+    "proper": false,
+    "forms": [
+      "Géométrie projective"
+    ]
+  }
+}
