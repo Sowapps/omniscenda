@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "En musique, le contrepoint est une technique de composition qui combine plusieurs lignes mélodiques simultanées tout en préservant leur indépendance.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "contrepoint-musical",
+  "filename": "article-08eca3631a2de4fa75771cfd.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6aa9599dd83cf5fcc852cca8c0c21e2ade56383e90638b4dc1954176452dedbc",
+    "layout.json": "82d4bcc150c89d77335effac53413914b815cb22f2af28604e17d471f6f73890",
+    "links.json": "77ddf40b0e62fa2f4323fb33f00d85826ed95df91d72fc64ed1bad87fc89eb16",
+    "record.json": "5d8a9e0423e5934cb4758d9b4b52564c7f2bb591e4c2aa0597e17710e00bccd7"
+  }
+}
