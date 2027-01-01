@@ -1,0 +1,139 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-bccd8d19bb7f3503ed03704b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le clavecin est un instrument de musique à clavier et à cordes pincées. La touche commande le pincement de la corde, alors qu’au piano la corde est frappée par un marteau. En Europe, le clavecin a notamment servi à jouer en soliste et à accompagner d’autres musiciens à la Renaissance et à l’époque baroque.",
+  "leadRefs": [
+    "source-923e2cb90b9ba00caad9bca1",
+    "source-05cf52492f47cc080e51166a",
+    "source-49fae946e7cc9fb4c811da67"
+  ],
+  "policy": {
+    "attribution": "Clavecin",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De la touche à la corde",
+      "refs": [
+        "source-49fae946e7cc9fb4c811da67",
+        "source-923e2cb90b9ba00caad9bca1",
+        "source-05cf52492f47cc080e51166a"
+      ],
+      "text": "Quand on enfonce une touche, son extrémité arrière se relève et soulève un ou plusieurs sautereaux. Chacune de ces petites pièces verticales porte un bec, aussi appelé plectre, qui pince une corde métallique. La table d’harmonie, montée dans la caisse en bois, transmet les vibrations des cordes à l’air et rend le son plus audible. Contrairement à ce qui se passe au piano, appuyer plus fort sur une touche ne permet pas de jouer plus fort."
+    },
+    {
+      "heading": "Claviers et jeux de cordes",
+      "refs": [
+        "source-923e2cb90b9ba00caad9bca1",
+        "source-49fae946e7cc9fb4c811da67"
+      ],
+      "text": "Dans le grand clavecin de modèle ancien, les cordes s’étendent à l’horizontale, perpendiculairement au clavier, dans une caisse dont un côté est incurvé. Le clavecin peut avoir un ou plusieurs claviers. Un jeu est un ensemble de cordes disposées à raison d’une par note pour les notes qu’il couvre. Selon le modèle, une touche peut faire sonner une seule corde ou plusieurs. Sur de nombreux clavecins à plusieurs jeux, l’instrumentiste peut choisir les jeux qui sonneront, par exemple à l’aide de leviers. Faire sonner ensemble deux cordes accordées à la même hauteur ne change pas la hauteur de la note, mais augmente le volume et modifie le timbre."
+    },
+    {
+      "heading": "Une description ancienne",
+      "refs": [
+        "source-923e2cb90b9ba00caad9bca1"
+      ],
+      "text": "Selon l’article de Wikipédia sur le clavecin, un manuscrit d’Arnaut de Zwolle, daté d’environ 1440, contient des schémas du clavicymbalum, ancien nom du clavecin. Il présente plusieurs mécanismes pour mettre les cordes en vibration, dont un à sautereaux."
+    },
+    {
+      "heading": "Accompagnement et renouveau",
+      "refs": [
+        "source-49fae946e7cc9fb4c811da67",
+        "source-55a20b646e72960791f941c0",
+        "source-606bda792592e5edeb6dc20d"
+      ],
+      "text": "Dans la musique baroque, le clavecin participe à la basse continue : le claveciniste joue la ligne de basse et la complète par des accords pour soutenir les autres parties. À la fin du XVIIIe siècle, la diffusion du piano fait progressivement reculer le clavecin. Celui-ci reste toutefois employé à l’opéra pour accompagner le récitatif. Au XXe siècle, il revient dans l’interprétation du répertoire ancien et est aussi employé dans de nouvelles compositions. Le renouveau touche également la construction : après des modèles qui empruntent au piano, des facteurs reprennent des méthodes de l’époque baroque.\n\nDans son catalogue, l’atelier Zuckermann Harpsichords propose des jeux de cordes de remplacement pour ses instruments."
+    }
+  ],
+  "slug": "article-bccd8d19bb7f3503ed03704b",
+  "sources": [
+    {
+      "edition": "web-ef85b87e91afa961 · 2027-01-01 · 64f5e2f4b6033365d8ea57d35ee553c3bee95ab96d9970fb220479c938526190",
+      "id": "source-923e2cb90b9ba00caad9bca1",
+      "locator": "https://fr.wikipedia.org/wiki/Clavecin",
+      "policy": {
+        "attribution": "Clavecin — Wikipédia · web-ef85b87e91afa961 · 2027-01-01 · 64f5e2f4b6033365d8ea57d35ee553c3bee95ab96d9970fb220479c938526190",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Clavecin — Wikipédia · web-ef85b87e91afa961 · 2027-01-01 · 64f5e2f4b6033365d8ea57d35ee553c3bee95ab96d9970fb220479c938526190",
+      "url": ""
+    },
+    {
+      "edition": "web-8bf0e438a0b2f522 · 2027-01-01 · 56eecca3c569c5b86e4e1984c81fa380e74ecc012972437d451889a2a0849407",
+      "id": "source-05cf52492f47cc080e51166a",
+      "locator": "https://www.yamaha.com/en/musical_instrument_guide/piano/structure/",
+      "policy": {
+        "attribution": "The origins of the Piano:The Story of the Piano's Invention - Musical Instrument Guide - Yamaha Corporation · web-8bf0e438a0b2f522 · 2027-01-01 · 56eecca3c569c5b86e4e1984c81fa380e74ecc012972437d451889a2a0849407",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The origins of the Piano:The Story of the Piano's Invention - Musical Instrument Guide - Yamaha Corporation · web-8bf0e438a0b2f522 · 2027-01-01 · 56eecca3c569c5b86e4e1984c81fa380e74ecc012972437d451889a2a0849407",
+      "url": ""
+    },
+    {
+      "edition": "web-744a43cec1b2c967 · 2027-01-01 · e35bdc7eaf7e7a5ba59cd6f939c7375dd2820cd5304c9b587de042fa4f0dfb38",
+      "id": "source-49fae946e7cc9fb4c811da67",
+      "locator": "https://en.wikipedia.org/wiki/Harpsichord",
+      "policy": {
+        "attribution": "Harpsichord - Wikipedia · web-744a43cec1b2c967 · 2027-01-01 · e35bdc7eaf7e7a5ba59cd6f939c7375dd2820cd5304c9b587de042fa4f0dfb38",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Harpsichord - Wikipedia · web-744a43cec1b2c967 · 2027-01-01 · e35bdc7eaf7e7a5ba59cd6f939c7375dd2820cd5304c9b587de042fa4f0dfb38",
+      "url": ""
+    },
+    {
+      "edition": "web-e81d2e2a9792a9f5 · 2027-01-01 · 996cb3fe6b042ed71bf968f14b815925fe4599fd3b5cb5be36ecf8ed66bd848c",
+      "id": "source-55a20b646e72960791f941c0",
+      "locator": "https://en.wikipedia.org/wiki/Basso_continuo",
+      "policy": {
+        "attribution": "Basso continuo - Wikipedia · web-e81d2e2a9792a9f5 · 2027-01-01 · 996cb3fe6b042ed71bf968f14b815925fe4599fd3b5cb5be36ecf8ed66bd848c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Basso continuo - Wikipedia · web-e81d2e2a9792a9f5 · 2027-01-01 · 996cb3fe6b042ed71bf968f14b815925fe4599fd3b5cb5be36ecf8ed66bd848c",
+      "url": ""
+    },
+    {
+      "edition": "web-6fbb64ee6381877c · 2027-01-01 · 7c54f73d81235c70c0eb11a1027dd8882275040a95291677e02d3cd0cf79b686",
+      "id": "source-606bda792592e5edeb6dc20d",
+      "locator": "https://zhi.net/",
+      "policy": {
+        "attribution": "Zuckermann Harpsichords · web-6fbb64ee6381877c · 2027-01-01 · 7c54f73d81235c70c0eb11a1027dd8882275040a95291677e02d3cd0cf79b686",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Zuckermann Harpsichords · web-6fbb64ee6381877c · 2027-01-01 · 7c54f73d81235c70c0eb11a1027dd8882275040a95291677e02d3cd0cf79b686",
+      "url": ""
+    }
+  ],
+  "title": "Clavecin",
+  "type": "Article"
+}
