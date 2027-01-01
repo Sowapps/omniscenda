@@ -140,8 +140,8 @@ def paused():
 def transition():
     """Serialize start and stop even while the stop marker is created or removed."""
     PLACE.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with (PLACE / "service-control.lock").open("a") as control:
-        fcntl.flock(control, fcntl.LOCK_EX)
+    import admissions
+    with admissions.control(PLACE):
         yield
 
 

@@ -500,6 +500,34 @@ class Titles(unittest.TestCase):
         threading.Timer(1.5, lambda: busy.execute("ROLLBACK")).start()
         self.assertIsNotNone(self.service().claim(self.call("K01", FOUNDER)["items"][0]["id"]))
 
+    def test_pause_between_registration_and_signal_stops_refill_and_claim(self):
+        import admissions
+        import title_campaign
+        service = self.service(room=lambda *_: None, acquire=lambda _: self.fail("unexpected writer"))
+        service.pause_marker = self.root / "stopped"
+        title_campaign.command(service, "submit", dict(name="next", until=int(time.time())+600,
+                                                       recover=[], waves=[["Accord musical"]]))
+        with admissions.control(self.root):
+            self.assertFalse(service.step_writes())
+            service.pause_marker.touch()
+        self.assertFalse(service.closing.is_set())
+        self.assertFalse(service.step_writes())
+        self.assertEqual(title_campaign.command(service, "report", "next")["remainingWaves"], 1)
+        self.call("K02", FOUNDER, title="Tempo")
+        self.assertFalse(service.step_writes())
+        self.assertFalse(service.working)
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
+        service.pause_marker.unlink()
+        with patch.object(knowledge_service.threading.Thread, "start") as dispatch:
+            def check_lock():
+                with admissions.control(self.root, wait=False) as acquired:
+                    self.assertFalse(acquired)
+            dispatch.side_effect = check_lock
+            service.step_writes()
+            dispatch.assert_called_once()
+        with admissions.control(self.root, wait=False) as acquired:
+            self.assertTrue(acquired)
+
     def test_several_titles_are_written_side_by_side_as_the_host_allows(self):
         import threading
         clock, gate, room = [time.time()], threading.Event(), [None]

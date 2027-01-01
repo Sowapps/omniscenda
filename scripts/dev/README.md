@@ -10,6 +10,7 @@ Start with the intended result. Keep the invocation in its owning guide and link
 | Explain a free slot, compare delivery rates or inspect a stage | [Hourly statistics](#hourly-statistics) |
 | Explain a failed title or check a recovery | [Diagnose acquisitions](#diagnose-acquisitions) |
 | Monitor an approved queue and restore its service | [Overnight continuity](#overnight-continuity) |
+| Continue a finite FORGE queue once the previous intake is supplied | [Queue handoff](#continuing-an-approved-queue) |
 | Commission a bounded campaign or see its actual outcomes | [Campaigns](#campaigns) |
 | Launch an independent assignment or verify a lost coordinator | [Agent operations](agents/README.md) |
 | Measure tokens and context events | [Mission usage](agents/usage.md) |
@@ -91,7 +92,34 @@ Use `python3 -IB scripts/dev/knowledges.py stats` for current status, the timeli
 
 The FORGE owner can run `python3 -IB scripts/dev/knowledges.py campaign submit FILE` with the approved private JSON document. The writer must already be running with both locks and a current campaign pulse. Supply a unique `name`, a Unix intake deadline `until`, `recover` with the exact id, revision and title of each approved interruption or initial choice, and `waves` as arrays of distinct new titles. Empty recovery or new intake is allowed. Identical replay returns the same campaign. Changing a registered mandate requires a new decision.
 
-Read `python3 -IB scripts/dev/knowledges.py campaign report NAME` and the [slot report](#hourly-statistics) together. Supplied means all authorized requests entered the queue. Check individual outcomes, serving identities and exchange receipts separately. Expiry stops new waves. A service pause preserves existing work. Do not start the service or add titles from a status command.
+Read `python3 -IB scripts/dev/knowledges.py campaign report NAME` and the [slot report](#hourly-statistics) together. Supplied means all titles were considered. Count admissions and exclusions separately. Check individual outcomes, serving identities and exchange receipts separately. Expiry stops new waves. A service pause preserves existing work. Do not start the service or add titles from a status command.
+
+### Continuing an approved queue
+
+Use `python3 -IB scripts/dev/queue_handoff.py PREVIOUS NEXT.json --max-wait SECONDS`
+to check a finite list offline. The default opens no instance. Provide a
+different name, a future intake deadline, empty recoveries and batches of
+new titles. Count the remaining requests from PREVIOUS separately and only
+once. Use `--inspect` to check the saved campaigns read-only, including
+the previous intake cursor and title overlap. Neither check starts OS.
+
+After the authorized resumption and a fresh service heartbeat, the same
+command with `--submit` waits in the foreground until every earlier title
+is accounted for. Only an OS exclusion for an open or already published
+title may replace an admission. Reconcile the private receipt, including
+the reported exclusions. A separate lock prevents concurrent handoffs. Delivery can still be in progress. Keep the process under bounded
+supervision with a private receipt. It never starts a writer, removes a
+pause, changes the parallelism or extends the approved time. OS performs
+admission, checks the catalogue again and applies its load limits.
+
+A pause, an inconsistent predecessor, a changed specification, an expired
+deadline or a stale service prevents submission. After an uncertain exit,
+inspect the exact name and specification before restarting. A matching
+registration is reported without another submission. Verify both queues
+with the campaign report and current slots. Registration alone promises
+neither immediate admission nor delivery.
+
+Offline checks use `python3 -IB scripts/dev/tests/queue_handoff.py`.
 
 ## Overnight continuity
 
