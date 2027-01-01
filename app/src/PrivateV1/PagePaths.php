@@ -47,10 +47,36 @@ final class PagePaths
             $export ?? array_replace($read, ['facts'=>[], '_leadRefs'=>[]]), $lang, $rules);
     }
 
-    public static function reader(array $state, string $lang, array $read, array $export, array $prior, array $rules): array
+    public static function reader(array $state, string $lang, array $read, array $export, array $prior, array $rules, bool $reserve = false): array
     {
         $fresh = self::arrivals($state, $lang, $read, $export, $prior, $rules, $eligible);
-        return self::build($read, $lang, $prior, $fresh, $rules, $eligible);
+        $registry = self::build($read, $lang, $prior, $fresh, $rules, $eligible);
+        if ($reserve || $eligible === null) {
+            return $registry;
+        }
+        // A newly restricted fact must disappear from redirect destinations immediately.
+        // Leave the stored claim intact for a reviewed correction or restoration of rights.
+        $hidden = array_diff_key(array_intersect_key($read, $prior['byId'] ?? []), $eligible);
+        if (!$hidden) {
+            return $registry;
+        }
+        $claims = SlugEdit::claims($prior, $registry, $state, $read);
+        foreach ($hidden as $id=>$row) {
+            $from = $registry['byId'][$id] ?? null;
+            if ($from === null || self::publicLabel($row, $lang, $from) || self::reserved($from)) {
+                continue;
+            }
+            $base = self::fold(self::slug($row['title']) ?? 'subject');
+            $target = $base;
+            for ($n = 0; !self::editable($target) || (isset($claims[$target]) && $claims[$target] !== (string)$id); ++$n) {
+                $target = 'subject-' . substr(hash('sha256', $id . ':' . $n), 0, 16);
+            }
+            unset($registry['bySlug'][$from], $registry['aliases'][$target]);
+            $registry['aliases'][$from] = (string)$id;
+            $registry['byId'][$id] = $target;
+            $claims[$target] = $registry['bySlug'][$target] = (string)$id;
+        }
+        return $registry;
     }
 
     /** Only new unreserved subjects are eligible without a migration preview. */
@@ -298,10 +324,7 @@ final class PagePaths
         if ($candidate === null) {
             return null;
         }
-        // Fold Latin diacritics only. Other scripts retain their spelling.
-        $candidate = strtr($candidate, ['œ'=>'oe','æ'=>'ae','ß'=>'ss']);
-        $candidate = Normalizer::normalize(preg_replace('/(\p{Latin})\p{M}+/u', '$1',
-            Normalizer::normalize($candidate, Normalizer::FORM_D)));
+        $candidate = self::fold($candidate);
         if ($lang === 'fr' && mb_strlen($candidate) > 64) {
             $candidate = preg_replace('/(?<=-)(?:de|des|du|un|une|le|la|les|d|l|dans)-/', '', $candidate);
         }
@@ -314,6 +337,14 @@ final class PagePaths
             $diagnosis = 'matched';
         }
         return $candidate;
+    }
+
+    /** Fold Latin diacritics only. Other scripts retain their spelling. */
+    private static function fold(string $candidate): string
+    {
+        $candidate = strtr($candidate, ['œ'=>'oe','æ'=>'ae','ß'=>'ss']);
+        return Normalizer::normalize(preg_replace('/(\p{Latin})\p{M}+/u', '$1',
+            Normalizer::normalize($candidate, Normalizer::FORM_D)));
     }
 
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
@@ -615,6 +646,21 @@ final class PagePaths
         $slug = trim(preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $text), '-');
 
         return $slug === '' ? null : $slug;
+    }
+
+    /** A literal public title, optionally qualified by its public type, uses no restricted facts. */
+    public static function publicLabel(array $subject, string $language, string $slug): bool
+    {
+        $base = self::slug($subject['title']);
+        $label = ['title'=>$subject['title'], 'type'=>$subject['type'], 'facts'=>[]];
+        return ($base !== null && ($base === $slug || self::fold($base) === $slug))
+            || self::portable($label, $language) === $slug;
+    }
+
+    public static function editable(string $slug, bool $existing = false): bool
+    {
+        return self::canonicalPath($slug) && !self::reserved($slug)
+            && ($existing || (mb_strlen($slug) <= 64 && preg_match('/\p{L}/u', $slug)));
     }
 
     private static function canonicalPath(string $slug): bool

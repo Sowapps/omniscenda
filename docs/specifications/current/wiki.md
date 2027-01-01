@@ -2,6 +2,14 @@
 
 ## Portable subject addresses
 
+An existing primary with divergent projections that is not derivable from public labels is temporarily masked on read, including translation and redirect destinations, pending an owner correction. The stored owner is unchanged.
+
+An alias on a subject with divergent projections requires a fact-free public destination as well as a public alias. A reversal cannot restore a destination containing a withheld fact when the projections disagree.
+
+Confirming the current primary records an exception for that language alone. When projected offers differ, a manually supplied public title slug can still be added without including any restricted fact.
+
+Instance owners can preview and apply type activation, primary corrections, permanent secondary slugs and the release of manual exceptions. The private log records a reason, receipt, time, local UID and reversible changes. Reversal restores the latest primary changes and rule selection while preserving all former destinations. See the [operating guide](../../../app/manual/reader.md#reviewed-changes-and-history).
+
 An exportable homonym chooser uses the reader's bounded primary slug and matching group metadata. Only visible members participate.
 
 A translated fact alone can change the target-language slug. A provisional link on an enabled instance must not use a withheld year or relation, or generate an overlong alias. Existing long claims stay valid.

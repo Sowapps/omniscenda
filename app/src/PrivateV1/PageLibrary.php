@@ -18,7 +18,7 @@ final class PageLibrary
             $articles = Subject::index(Visitor::project($catalog, $lang, false, true));
             $prior = $state['pageRegistry'][$lang] ?? [];
             $export = isset($state['portableVersion']) ? Subject::index(Visitor::project($catalog, $lang, true, true)) : [];
-            $paths = PagePaths::reader($state, $lang, $articles, $export, $prior, $rules);
+            $paths = PagePaths::reader($state, $lang, $articles, $export, $prior, $rules, reserve: true);
             foreach ($paths as $field => $entries) {
                 $state['pageRegistry'][$lang][$field] = $entries + ($prior[$field] ?? []);
             }
