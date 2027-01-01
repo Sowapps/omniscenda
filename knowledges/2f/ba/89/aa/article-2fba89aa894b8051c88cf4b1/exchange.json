@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "Un anémomètre est un instrument météorologique qui mesure la vitesse du vent.",
+  "navigation": {
+    "trails": {
+      "source-7cd06fd1a6bdb43bd6c59f04": {
+        "via": "europepmc",
+        "passage": "PMC12158036 body 1",
+        "pmc": "PMC12158036",
+        "doi": "10.3390/s25113281",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2025"
+      },
+      "source-51797770d15ebaf5b43b781f": {
+        "via": "europepmc",
+        "passage": "PMC6539519 body 2",
+        "pmc": "PMC6539519",
+        "doi": "10.3390/s19092029",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2019"
+      },
+      "source-d512f20fc9ca4d180e4cff27": {
+        "via": "europepmc",
+        "passage": "PMC13136765 body 3",
+        "pmc": "PMC13136765",
+        "doi": "10.1016/j.ohx.2026.e00781",
+        "journal": "HardwareX",
+        "year": "2026"
+      },
+      "source-4a346e83aae14ba7f2d14540": {
+        "passage": "PMC4279541 body 4",
+        "pmc": "PMC4279541",
+        "doi": "10.3390/s141121418",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2014"
+      },
+      "source-79e82b8e4688f309767068fb": {
+        "via": "europepmc",
+        "passage": "PMC12846134 body 1",
+        "pmc": "PMC12846134",
+        "doi": "10.3390/s26020565",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/observations",
+  "alias": "anemometre",
+  "filename": "article-2fba89aa894b8051c88cf4b1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9e9429fd0485419aa4f4536a5972c7e16c69ae40dc96828d0c46ac0aca8c00c1",
+    "layout.json": "4153e2c5438036edfca28ed076c79be9196aa600be4e5f93f610608d64730b92",
+    "record.json": "f4795720759d613ad7b3fa46b793c9301b223777327f59504fa45c5ddc6f5bc5"
+  }
+}
