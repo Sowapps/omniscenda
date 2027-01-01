@@ -1,0 +1,48 @@
+{
+  "clinical": false,
+  "meaning": "Un aqueduc romain est un ouvrage hydraulique de l’Antiquité romaine qui acheminait l’eau par gravité jusqu’aux lieux de consommation.",
+  "navigation": {
+    "trails": {
+      "source-bba09e9063f3e0d5a607f8a6": {
+        "via": "europepmc",
+        "passage": "PMC4928079 abstract 1",
+        "pmc": "PMC4928079",
+        "doi": "10.1038/srep28704",
+        "journal": "Scientific Reports",
+        "year": "2016"
+      },
+      "source-f85cbafbc620580e0afcec10": {
+        "passage": "PMC6435730 body 3",
+        "pmc": "PMC6435730",
+        "doi": "10.1038/s41598-019-41620-4",
+        "journal": "Scientific Reports",
+        "year": "2019"
+      },
+      "source-deb112eb7a6c0e510e07e0fc": {
+        "via": "europepmc",
+        "passage": "PMC10403618 abstract 1",
+        "pmc": "PMC10403618",
+        "doi": "10.1038/s41598-023-38655-z",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/reseaux",
+  "alias": "aqueduc-romain",
+  "filename": "article-1abd5de466602bdcf133a33f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7e25e2554836e687d4a508062a8c7678b825beb8a3da930e4dcae8b823222ec3",
+    "layout.json": "d10de51b227d5c3e1e85225aae94f4cabcb7bf2da9660326d8b6a394dd9ced3d",
+    "record.json": "9a86194296399673b7a26749bcddabb8dc87b7279fc203b1b2db245d967a51d0"
+  }
+}
