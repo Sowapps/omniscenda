@@ -1,0 +1,41 @@
+{
+  "texts": {
+    "b8c936159810e3341cd9144b997ecf45f9bfb2c26eb0e2baf5069a8fa8e67b6c": [
+      [
+        117,
+        127,
+        "article-f814792c88e73dab5aa2f525"
+      ]
+    ],
+    "024f21986f130f4f206d452dc7649f6aa27421f82c2214f29a13cc7fc3d69f03": [
+      [
+        97,
+        120,
+        "article-ed9fd39ffdf1e1025df88440"
+      ]
+    ]
+  },
+  "refused": {
+    "b8c936159810e3341cd9144b997ecf45f9bfb2c26eb0e2baf5069a8fa8e67b6c": [
+      [
+        210,
+        216,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "728854ff69e4d16ad7fd5c750bf6895b069ab40ef26fe11c4450ba8bdfab14c2": [
+      [
+        693,
+        717,
+        "article-ed9fd39ffdf1e1025df88440"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Hautbois",
+    "proper": false,
+    "forms": [
+      "Hautbois"
+    ]
+  }
+}
