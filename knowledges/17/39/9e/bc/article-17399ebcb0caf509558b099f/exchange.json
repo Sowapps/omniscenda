@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "La mer Méditerranée est une mer presque fermée entre l’Europe, l’Afrique et l’Asie, reliée à l’océan Atlantique par le détroit de Gibraltar.",
+  "navigation": {
+    "trails": {
+      "source-805bcc275bb8e38eaab630a9": {
+        "via": "europepmc",
+        "passage": "PMC2914016 abstract 1",
+        "pmc": "PMC2914016",
+        "doi": "10.1371/journal.pone.0011842",
+        "journal": "PLoS ONE",
+        "year": "2010"
+      },
+      "source-9e8a4b19b00394a52d52d4b6": {
+        "via": "europepmc",
+        "passage": "PMC13853048 abstract 1",
+        "pmc": "PMC13853048",
+        "doi": "10.1111/gcb.71231",
+        "journal": "Global Change Biology",
+        "year": "2026"
+      },
+      "source-0ccca7d31f94b8899da910f6": {
+        "via": "europepmc",
+        "passage": "PMC5773550 abstract 1",
+        "pmc": "PMC5773550",
+        "doi": "10.1038/s41598-018-19446-3",
+        "journal": "Scientific Reports",
+        "year": "2018"
+      },
+      "source-0334ccc84c9948e2439d5270": {
+        "via": "europepmc",
+        "passage": "PMC12246723 body 4",
+        "pmc": "PMC12246723",
+        "doi": "10.1002/ece3.71790",
+        "journal": "Ecology and Evolution",
+        "year": "2025"
+      },
+      "source-cdd399f74314ed9fcc9e6fc3": {
+        "passage": "PMC7892420 abstract 1",
+        "pmc": "PMC7892420",
+        "doi": "10.1098/rspb.2020.2469",
+        "journal": "Proceedings of the Royal Society B: Biological Sciences",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "mer-mediterranee",
+  "filename": "article-17399ebcb0caf509558b099f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "38d78f39685e81031a64fded0cb6455cc13d61ff5db33355574542cfeb00729e",
+    "layout.json": "f8db80398202bb421526ba51b610e70738a4a94161aa6db5c7af50656c4dcc76",
+    "links.json": "d0fc9e05a981b852aa68b4008468856a47ce07e131fcf30cea89cd15b85bb120",
+    "record.json": "42081f3ff164e36ad6c14bd9aa32e7f47484a0b234f4089d7ca79693a382d123"
+  }
+}
