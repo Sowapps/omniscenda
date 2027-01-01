@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "L’hydrologie est la science qui étudie la répartition, la circulation et les propriétés de l’eau sur Terre.",
+  "navigation": {
+    "trails": {
+      "source-26e9f3aad2d0421c847a90b9": {
+        "via": "europepmc",
+        "passage": "PMC10036538 body 1",
+        "pmc": "PMC10036538",
+        "doi": "10.1038/s41598-023-31873-5",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-7a049b4f969d3a1ec2de508d": {
+        "via": "europepmc",
+        "passage": "PMC8252083 abstract 1",
+        "pmc": "PMC8252083",
+        "doi": "10.1002/hyp.14189",
+        "journal": "Hydrological Processes",
+        "year": "2021"
+      },
+      "source-88d9508f96ab2d08605b5c74": {
+        "via": "europepmc",
+        "passage": "PMC13346527 abstract 1",
+        "pmc": "PMC13346527",
+        "doi": "10.1038/s41597-026-07352-7",
+        "journal": "Scientific Data",
+        "year": "2026"
+      },
+      "source-16be01115bf2fd2427d346ec": {
+        "via": "europepmc",
+        "passage": "PMC13598224 body 2",
+        "pmc": "PMC13598224",
+        "doi": "10.1073/pnas.2600775123",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2026"
+      },
+      "source-f1fe227a6ab35ccbe2277526": {
+        "via": "europepmc",
+        "passage": "PMC9436950 body 2",
+        "pmc": "PMC9436950",
+        "doi": "10.1038/s41467-022-32580-x",
+        "journal": "Nature Communications",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/cycle",
+  "alias": "hydrologie",
+  "filename": "article-79a5fc77d0feebb8303008cb.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "85c47bc11fcef7d26465d7944d3e64643e8b2ddce1f3689aee4786f9d6bd33f7",
+    "layout.json": "c8a4b6485ba48b5c94ac36320ad915266d049d162b845b0c370fc4bc2cdcca04",
+    "record.json": "dc3bb4395053ed3d78cc8d20732714720c44383175df913984cf8befcb903117"
+  }
+}
