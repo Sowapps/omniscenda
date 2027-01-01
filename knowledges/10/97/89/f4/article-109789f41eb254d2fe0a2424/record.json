@@ -1,0 +1,165 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-109789f41eb254d2fe0a2424",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’échelle de Beaufort est une échelle météorologique qui classe la force du vent en treize degrés, de 0 à 12. Conçue pour la navigation, elle permet d’estimer cette force à partir des effets du vent sur la mer. Des repères existent aussi à terre. Dans l’échelle moderne, chaque degré correspond à une plage de vitesses du vent moyen.",
+  "leadRefs": [
+    "source-e197d748d92fbba1a159cc12",
+    "source-4a217fea3d1d10f7840c8461",
+    "source-6ccd268c4d00a8afad1beca6"
+  ],
+  "policy": {
+    "attribution": "Échelle de Beaufort",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Origine maritime",
+      "refs": [
+        "source-e197d748d92fbba1a159cc12",
+        "source-ea919f8eb44ca4014c27c612",
+        "source-4a217fea3d1d10f7840c8461"
+      ],
+      "text": "En 1805, l’officier britannique Francis Beaufort élabore une échelle destinée à rendre plus comparables les observations des marins. Plutôt que de s’en remettre à des appréciations qui varient d’un observateur à l’autre, les équipages disposent ainsi de repères communs. La voile donne à ce classement un intérêt pratique : juger de la force du vent aide à décider s’il faut réduire la surface de toile exposée. Le classement a ensuite été étendu à terre, où d’autres signes, comme le mouvement des feuilles et des branches, remplacent les indices marins."
+    },
+    {
+      "heading": "Degrés et signes observables",
+      "refs": [
+        "source-6ccd268c4d00a8afad1beca6",
+        "source-1bb5759342686a171cbdff63",
+        "source-7ba7fbfb7831a51b202ed8cb",
+        "source-ea919f8eb44ca4014c27c612",
+        "source-4a217fea3d1d10f7840c8461"
+      ],
+      "text": "En mer, l’aspect de la surface aide à estimer la force du vent ; à terre, on peut notamment observer le mouvement des arbres. Les signes ci-dessous sont des repères : ils ne sont pas nécessairement tous réunis.\n\nÀ la force 3 (petite brise), certaines crêtes commencent à déferler, comme le rappelle une étude publiée en 2021 dans Scientific Reports.\n\nD’après le tableau de Wikipédia, à la force 5 (bonne brise), le tronc des arbustes et des arbrisseaux en feuilles se balance, et des embruns sont déjà possibles en mer. À la force 6 (vent frais), le même tableau indique que les grosses branches s’agitent à terre et que les embruns font partie des signes caractéristiques en mer.\n\nÀ la force 12 (vent d’ouragan), la Royal Meteorological Society décrit un air chargé d’embruns et une très mauvaise visibilité."
+    },
+    {
+      "heading": "Mesure et prévision",
+      "refs": [
+        "source-4a217fea3d1d10f7840c8461",
+        "source-7ba7fbfb7831a51b202ed8cb",
+        "source-d6c1f0689348112914224e2f"
+      ],
+      "text": "Les effets observés donnent une estimation, pas une mesure exacte de la vitesse du vent. Pour déterminer le degré à partir d’un anémomètre, on compare la vitesse mesurée aux plages de l’échelle. Les vitesses de référence sont mesurées à 10 mètres au-dessus du sol : une mesure faite à une autre hauteur n’est pas directement comparable. Le classement repose sur la vitesse moyenne du vent, calculée par convention sur dix minutes en général, et non sur la vitesse maximale d’une rafale. Par exemple, la force 8 correspond à un vent moyen de 34 à 40 nœuds.\n\nDans son bulletin maritime Shipping Forecast, le Met Office, service météorologique britannique, indique la force et la direction du vent séparément de l’état de la mer et de la visibilité. Il émet au besoin des avis de coup de vent pour des vents de force 8 ou plus."
+    }
+  ],
+  "slug": "article-109789f41eb254d2fe0a2424",
+  "sources": [
+    {
+      "edition": "web-b00277446c55f340 · 2027-01-01 · 0cf511bc795f8fc8f53d825196c379b9b5fd225a888a3ddae96c619aa733dbcf",
+      "id": "source-e197d748d92fbba1a159cc12",
+      "locator": "https://www.weather.gov/mfl/beaufort",
+      "policy": {
+        "attribution": "Beaufort Wind Scale · web-b00277446c55f340 · 2027-01-01 · 0cf511bc795f8fc8f53d825196c379b9b5fd225a888a3ddae96c619aa733dbcf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Beaufort Wind Scale · web-b00277446c55f340 · 2027-01-01 · 0cf511bc795f8fc8f53d825196c379b9b5fd225a888a3ddae96c619aa733dbcf",
+      "url": ""
+    },
+    {
+      "edition": "web-30299b9773ea0ce8 · 2027-01-01 · a483d08611aae61455e5f1e3f4fc5e236d23e74e59daaf6f7d8790df0f9e9a6d",
+      "id": "source-4a217fea3d1d10f7840c8461",
+      "locator": "https://fr.wikipedia.org/wiki/%C3%89chelle_de_Beaufort",
+      "policy": {
+        "attribution": "Échelle de Beaufort — Wikipédia · web-30299b9773ea0ce8 · 2027-01-01 · a483d08611aae61455e5f1e3f4fc5e236d23e74e59daaf6f7d8790df0f9e9a6d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Échelle de Beaufort — Wikipédia · web-30299b9773ea0ce8 · 2027-01-01 · a483d08611aae61455e5f1e3f4fc5e236d23e74e59daaf6f7d8790df0f9e9a6d",
+      "url": ""
+    },
+    {
+      "edition": "web-0aee864c005a1390 · 2027-01-01 · 5e5465bf13fa30267d7c4c402da78e9c1070e268af68fa976c668b6127cc7903",
+      "id": "source-6ccd268c4d00a8afad1beca6",
+      "locator": "https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale",
+      "policy": {
+        "attribution": "Beaufort wind force scale - Met Office · web-0aee864c005a1390 · 2027-01-01 · 5e5465bf13fa30267d7c4c402da78e9c1070e268af68fa976c668b6127cc7903",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Beaufort wind force scale - Met Office · web-0aee864c005a1390 · 2027-01-01 · 5e5465bf13fa30267d7c4c402da78e9c1070e268af68fa976c668b6127cc7903",
+      "url": ""
+    },
+    {
+      "edition": "PMC7878797 · 2027-01-01 · 0a53fb7f5221d3d97a2b42a9d827f7e154a79116948a565bc996de1f428fbd06",
+      "id": "source-ea919f8eb44ca4014c27c612",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7878797.1/PMC7878797.1.xml",
+      "policy": {
+        "attribution": "A social Beaufort scale to detect high winds using language in social media posts · PMC7878797 · 2027-01-01 · 0a53fb7f5221d3d97a2b42a9d827f7e154a79116948a565bc996de1f428fbd06",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A social Beaufort scale to detect high winds using language in social media posts · PMC7878797 · 2027-01-01 · 0a53fb7f5221d3d97a2b42a9d827f7e154a79116948a565bc996de1f428fbd06",
+      "url": ""
+    },
+    {
+      "edition": "web-3f5bb9016d4f2291 · 2027-01-01 · 62e89a5f33707b0d5d38976deb0c173587e8b37f2c01086630944ee059d504eb",
+      "id": "source-1bb5759342686a171cbdff63",
+      "locator": "https://www.met.ie/forecasts/marine-inland-lakes/beaufort-scale",
+      "policy": {
+        "attribution": "Beaufort Scale - Met Éireann - The Irish Meteorological Service · web-3f5bb9016d4f2291 · 2027-01-01 · 62e89a5f33707b0d5d38976deb0c173587e8b37f2c01086630944ee059d504eb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Beaufort Scale - Met Éireann - The Irish Meteorological Service · web-3f5bb9016d4f2291 · 2027-01-01 · 62e89a5f33707b0d5d38976deb0c173587e8b37f2c01086630944ee059d504eb",
+      "url": ""
+    },
+    {
+      "edition": "web-8f17de9cbc458bca · 2027-01-01 · 7e0329fe257e361bcb968fcb2b96a460ece9bf57a4fd937c2e1ec794db247243",
+      "id": "source-7ba7fbfb7831a51b202ed8cb",
+      "locator": "https://www.rmets.org/metmatters/beaufort-wind-scale",
+      "policy": {
+        "attribution": "The Beaufort Wind Scale | Royal Meteorological Society · web-8f17de9cbc458bca · 2027-01-01 · 7e0329fe257e361bcb968fcb2b96a460ece9bf57a4fd937c2e1ec794db247243",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Beaufort Wind Scale | Royal Meteorological Society · web-8f17de9cbc458bca · 2027-01-01 · 7e0329fe257e361bcb968fcb2b96a460ece9bf57a4fd937c2e1ec794db247243",
+      "url": ""
+    },
+    {
+      "edition": "web-b6e70e194a761087 · 2027-01-01 · 63fdef4af82d7893bc02a8912dec1b270184c83e87b8ce6a16394108d896d03f",
+      "id": "source-d6c1f0689348112914224e2f",
+      "locator": "https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/shipping-forecast",
+      "policy": {
+        "attribution": "Shipping forecast and gale warnings - Met Office · web-b6e70e194a761087 · 2027-01-01 · 63fdef4af82d7893bc02a8912dec1b270184c83e87b8ce6a16394108d896d03f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Shipping forecast and gale warnings - Met Office · web-b6e70e194a761087 · 2027-01-01 · 63fdef4af82d7893bc02a8912dec1b270184c83e87b8ce6a16394108d896d03f",
+      "url": ""
+    }
+  ],
+  "title": "Échelle de Beaufort",
+  "type": "Article"
+}

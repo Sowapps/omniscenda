@@ -1,0 +1,43 @@
+{
+  "clinical": false,
+  "meaning": "En météorologie, l’échelle de Beaufort classe la force du vent en treize degrés, de 0 à 12, d’après ses effets observables.",
+  "navigation": {
+    "trails": {
+      "source-e197d748d92fbba1a159cc12": {
+        "passage": "paragraph 3"
+      },
+      "source-6ccd268c4d00a8afad1beca6": {
+        "passage": "paragraph 1"
+      },
+      "source-ea919f8eb44ca4014c27c612": {
+        "via": "europepmc",
+        "passage": "PMC7878797 body 5",
+        "pmc": "PMC7878797",
+        "doi": "10.1038/s41598-021-82808-x",
+        "journal": "Scientific Reports",
+        "year": "2021"
+      },
+      "source-d6c1f0689348112914224e2f": {
+        "passage": "paragraph 23"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/observations",
+  "alias": "echelle-de-beaufort",
+  "filename": "article-109789f41eb254d2fe0a2424.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "34d527b98ec58e9ef43d6d67734a50bad87404b395fc3aed1c4e8a95af6f925e",
+    "layout.json": "770b773a91948a576b7bb8e09e1b734a6212c6654423c51dd5933eaa190e31c2",
+    "links.json": "e4f2d821b6e261c3598c9d9e063de8ade240b499bf0b52d715a09cb0e7286084",
+    "record.json": "59320bdfa58fdb7b9fcfe58f35e5953f641f13464b0f040e54ea8fcd0ca9c175"
+  }
+}

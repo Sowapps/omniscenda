@@ -1,0 +1,50 @@
+{
+  "texts": {
+    "60b4e4bf08081562cafad90bbfe7c002e17835def5f59cd6ab986d5ca9ffc4d3": [
+      [
+        329,
+        337,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "20a2f3fd92e7ab2fac5bc451becd0ab965f93efdacd60b8e2843788ccbdde861": [
+      [
+        134,
+        146,
+        "article-2fba89aa894b8051c88cf4b1"
+      ],
+      [
+        256,
+        263,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
+  "refused": {
+    "b0451d7d0ac724edd900fc3249f6f9360666e3dea05ab9fd7477add1ec352e75": [
+      [
+        378,
+        385,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        577,
+        584,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        733,
+        740,
+        "article-6daa7569147199830088ca02"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Échelle de Beaufort",
+    "proper": true,
+    "forms": [
+      "Échelle de Beaufort",
+      "échelle anémométrique de Beaufort"
+    ]
+  }
+}
