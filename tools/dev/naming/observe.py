@@ -60,7 +60,7 @@ def watch(until):
             try:
                 current = signature()
                 if current != last or not OUTPUT.exists() or time.time()-OUTPUT.stat().st_mtime >= 360:
-                    result = sp.run([sys.executable, '-IB', str(ROOT/'scripts/dev/agents/heavy.py'),
+                    result = sp.run([sys.executable, '-B', str(ROOT/'scripts/dev/agents/heavy.py'),
                                      '--wait', '45', '--', sys.executable, '-IB', str(Path(__file__).resolve()),
                                      'refresh'], cwd=ROOT, timeout=360)
                     if result.returncode == 0:
@@ -95,10 +95,16 @@ def build(action):
     snapshot = json.loads(inspect())
     review = DATA / 'reviewed.json'
     receipts = json.loads(review.read_bytes()) if review.exists() else {}
+    history = DATA / 'review-history.json'
+    seen = set(json.loads(history.read_bytes())) if history.exists() else set()
     for row in snapshot['rows']:
         row['verified'] = row['reason'] == 'clear' and receipts.get(row['id']) == row['seal']
+        if row['verified']:
+            seen.add(row['id'])
+        row['previouslyVerified'] = row['id'] in seen
     if before != signature():
         raise SystemExit('Inputs changed, repeat observation')
+    private(history, json.dumps(sorted(seen)).encode())
     private(DATA / 'current.json', json.dumps(snapshot, ensure_ascii=False).encode())
     sp.run([sys.executable, '-IB', str(HERE / 'coverage.py'), str(DATA / 'current.json'),
             str(DATA / 'baseline.json'), str(OUTPUT), *(['--init'] if action == 'init' else [])], check=True)

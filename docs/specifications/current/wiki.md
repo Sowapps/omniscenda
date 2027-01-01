@@ -4,7 +4,7 @@
 
 ### FORGE monitoring
 
-The [supervisor report](../../../tools/dev/naming/README.md#forge-coverage) freezes a private reference set and reports arrivals and losses separately. The bilingual owner preview distinguishes unchanged slugs, types outside the vocabulary, missing evidence, excess length and unresolved changes. Only stable results with a matching review receipt qualify as verified. Stale data is marked explicitly.
+The [supervisor report](../../../tools/dev/naming/README.md#forge-coverage) freezes a private reference set and reports arrivals and losses separately. The bilingual owner preview distinguishes unchanged slugs, types outside the vocabulary, missing evidence, excess length and unresolved changes. Only stable results with a matching review receipt qualify as verified. The report retains both language diagnostics and tracks lost reviews against an accumulated private set. Stale data is marked explicitly.
 
 ### Type registry and workflow
 

@@ -93,6 +93,18 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(self.output.stat().st_mode), 0o644)
         self.assertEqual(set(self.directory.iterdir()), {self.input, self.base, self.output})
 
+    def test_later_review_loss_and_two_language_alerts(self):
+        self.snapshot([row("mixed")])
+        self.run_report("--init")
+        for reasons in [["unknown-type", "length"], ["length", "unknown-type"]]:
+            self.snapshot([row("mixed", reasons[0], previouslyVerified=True, languages=reasons)])
+            self.run_report()
+            report = self.output.read_text()
+            self.assertIn('data-causes="length unknown-type"', report)
+            self.assertIn("Vérification perdue", report)
+            self.assertIn("Longueur (1)", report)
+            self.assertIn("Type inconnu (1)", report)
+
     def test_fixed_denominator_and_reasons(self):
         baseline = [
             row("confirmed", verified=True),

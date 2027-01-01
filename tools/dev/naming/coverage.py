@@ -37,6 +37,12 @@ class Row:
     en: str
     reason: str
     verified: bool
+    previously_verified: bool = False
+    languages: tuple = ()
+
+    @property
+    def diagnoses(self):
+        return tuple(v if v in CAUSES else "other" for v in self.languages)
 
     @property
     def slugs(self):
@@ -95,7 +101,8 @@ class Comparison:
 
     @property
     def lost_review(self):
-        return self.scope == "baseline" and self.before.reviewed and not self.now.reviewed
+        return self.now is not None and not self.now.reviewed and (
+            self.now.previously_verified or (self.before is not None and self.before.reviewed))
 
     @property
     def regression(self):
@@ -144,7 +151,10 @@ def parse_snapshot(data, label):
                 item.encode("utf-8")
             if not key or key in rows or type(verified) is not bool:
                 raise ValueError
-            rows[key] = Row(title, fr, en, reason, verified)
+            langs = record.get("languages", [])
+            if not isinstance(langs, list) or len(langs) not in (0, 2) or not all(isinstance(v, str) for v in langs):
+                raise ValueError
+            rows[key] = Row(title, fr, en, reason, verified, record.get("previouslyVerified") is True, tuple(langs))
         return Snapshot(edition, observed, rows)
     except (ValueError, KeyError, OverflowError, OSError):
         raise ValueError(f"{label} is not a valid observation.") from None
@@ -264,7 +274,10 @@ def render_record(record):
         flags.append("Stabilité perdue")
     if record.lost_review:
         flags.append("Vérification perdue")
+    causes = " ".join(sorted({record.cause, *row.diagnoses} - ({"clear"} if record.cause != "clear" else set())))
     cause = CAUSES[record.cause][0]
+    if len(set(row.diagnoses)) > 1:
+        cause = " · ".join(f"{lang} {CAUSES[c][0]}" for lang, c in zip(("FR", "EN"), row.diagnoses))
     slug_heading = "Derniers slugs observés" if record.now is None else "Slugs observés"
     slugs = "".join(
         f'<div><dt>{lang}</dt><dd><bdi>{escape(slug)}</bdi></dd></div>'
@@ -272,7 +285,7 @@ def render_record(record):
         for lang, slug in zip(("FR", "EN"), row.slugs)
     )
     badge = "".join(f"<span>{flag}</span>" for flag in flags)
-    return f"""<li class="record" data-cause="{record.cause}" data-scope="{record.scope}"
+    return f"""<li class="record" data-cause="{record.cause}" data-causes="{causes}" data-scope="{record.scope}"
     data-regression="{str(record.regression).lower()}">
   <h3><bdi>{escape(row.title) if row.title.strip() else "Titre non renseigné"}</bdi></h3>
   <div class="badges"><span>{cause}</span>{badge}</div>
@@ -398,7 +411,9 @@ def render(baseline, current):
     arrival_reviewed = sum(row.reviewed for row in arrivals)
     cause_counts = dict.fromkeys(CAUSES, 0)
     for record in records:
-        cause_counts[record.cause] += 1
+        for c in {record.cause, *record.row.diagnoses}:
+            if c != "clear" or record.cause == "clear":
+                cause_counts[c] += 1
     options = "".join(
         f'<option value="{key}">{label} ({cause_counts[key]})</option>'
         for key, (label, _) in CAUSES.items() if cause_counts[key]

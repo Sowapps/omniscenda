@@ -45,7 +45,7 @@ foreach (array_intersect_key($names['fr'], $eligible['fr'], $eligible['en']) as 
             $reason = $value;
         }
     }
-    $rows[] = ['id'=>(string)$key,'title'=>$record['title'],'reason'=>$reason,'verified'=>false,
+    $rows[] = ['id'=>(string)$key,'title'=>$record['title'],'reason'=>$reason,'languages'=>$reasons,'verified'=>false,
         'seal'=>hash('sha256', serialize([$paths,$evidence,$reasons]))] + $paths;
 }
 echo json_encode(['edition'=>basename(InstalledCatalogue::path()),'observed'=>time(),'rows'=>$rows],
