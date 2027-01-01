@@ -1,0 +1,98 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-50ecc87fef0adc5fb15011fe",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le pointillisme est une technique de peinture associée au néo-impressionnisme. Mise au point par Georges Seurat à la fin du XIXe siècle dans le milieu artistique parisien, elle consiste à juxtaposer de petits points de couleur sur la toile. Les points peuvent rester discernables tout en produisant ensemble un effet de couleur : c’est ce qu’on appelle le « mélange optique ». Pour obtenir cet effet, le peintre juxtapose les touches plutôt que de mélanger leurs couleurs sur la palette.",
+  "leadRefs": [
+    "source-2ed801cf8d826712ad52ff22",
+    "source-38feeb6bc351ea33ec921b36"
+  ],
+  "policy": {
+    "attribution": "Pointillisme",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l’impressionnisme au pointillisme",
+      "refs": [
+        "source-2ed801cf8d826712ad52ff22",
+        "source-38feeb6bc351ea33ec921b36"
+      ],
+      "text": "Selon la National Gallery de Londres, Seurat cherchait à donner une méthode aux expériences des impressionnistes sur la couleur et la lumière, en s’appuyant sur les théories de la couleur de son époque. Camille Pissarro rencontra un groupe de jeunes artistes qui travaillaient à Paris sous la direction de Georges Seurat. Le néo-impressionnisme désigne le courant dans lequel s’inscrit cette recherche ; le pointillisme désigne la technique qui consiste à poser la peinture par points."
+    },
+    {
+      "heading": "Les points et la perception des couleurs",
+      "refs": [
+        "source-38feeb6bc351ea33ec921b36"
+      ],
+      "text": "Les points peuvent rester discernables tout en donnant l’impression d’une surface de texture uniforme. Dans un article publié en 2018 dans i-Perception, les auteurs prennent l’exemple d’un ciel bleu : chaque point ne représente pas un détail du ciel, mais tous les points sont perçus comme les éléments d’une même zone. Le regard les regroupe sans que les touches se confondent. Les auteurs notent par ailleurs que les premières toiles pointillistes de Seurat peuvent paraître moins éclatantes de loin que de près."
+    },
+    {
+      "heading": "La Grande Jatte et les variations de la touche",
+      "refs": [
+        "source-985ffc6ff101d41623c40d14",
+        "source-38feeb6bc351ea33ec921b36"
+      ],
+      "text": "Dans Un dimanche à la Grande Jatte, entrepris en 1884, Seurat représente des Parisiens venus se détendre sur une île de la Seine. Selon l’Art Institute of Chicago, qui conserve le tableau, le peintre pensait obtenir une teinte plus éclatante en rapprochant de petites touches de couleurs différentes. Le procédé ne se réduit pas pour autant à des points de taille et d’espacement fixes. Les auteurs de l’article d’i-Perception relèvent que des peintres ont ensuite agrandi ou espacé leurs touches, laissant parfois apparaître entre elles la préparation de la toile."
+    }
+  ],
+  "slug": "article-50ecc87fef0adc5fb15011fe",
+  "sources": [
+    {
+      "edition": "web-36d97f07810f910d · 2027-01-01 · 1393cb83fbf956e645e2e7b2bac38967c20431f244300687da1072ce49daf285",
+      "id": "source-2ed801cf8d826712ad52ff22",
+      "locator": "https://www.nationalgallery.org.uk/visiting/floorplans/level-2/room-44",
+      "policy": {
+        "attribution": "Room 44 | Level 2 | National Gallery, London · web-36d97f07810f910d · 2027-01-01 · 1393cb83fbf956e645e2e7b2bac38967c20431f244300687da1072ce49daf285",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Room 44 | Level 2 | National Gallery, London · web-36d97f07810f910d · 2027-01-01 · 1393cb83fbf956e645e2e7b2bac38967c20431f244300687da1072ce49daf285",
+      "url": ""
+    },
+    {
+      "edition": "PMC6096696 · 2027-01-01 · 9419da164099a049cf213c1909d17a6b464c47f4346d931a723ea187ad2d2560",
+      "id": "source-38feeb6bc351ea33ec921b36",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6096696.1/PMC6096696.1.xml",
+      "policy": {
+        "attribution": "Area Dominates Edge in Pointillistic Colour · PMC6096696 · 2027-01-01 · 9419da164099a049cf213c1909d17a6b464c47f4346d931a723ea187ad2d2560",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Area Dominates Edge in Pointillistic Colour · PMC6096696 · 2027-01-01 · 9419da164099a049cf213c1909d17a6b464c47f4346d931a723ea187ad2d2560",
+      "url": ""
+    },
+    {
+      "edition": "web-bd968f8de9b1e257 · 2027-01-01 · aae80e0dc6ceceeee5f814b357b16ea3d5667e534d7095681f52e7cb8e3ff6ed",
+      "id": "source-985ffc6ff101d41623c40d14",
+      "locator": "https://www.artic.edu/highlights/3/what-to-see-in-an-hour",
+      "policy": {
+        "attribution": "What to See in an Hour | The Art Institute of Chicago · web-bd968f8de9b1e257 · 2027-01-01 · aae80e0dc6ceceeee5f814b357b16ea3d5667e534d7095681f52e7cb8e3ff6ed",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What to See in an Hour | The Art Institute of Chicago · web-bd968f8de9b1e257 · 2027-01-01 · aae80e0dc6ceceeee5f814b357b16ea3d5667e534d7095681f52e7cb8e3ff6ed",
+      "url": ""
+    }
+  ],
+  "title": "Pointillisme",
+  "type": "Article"
+}

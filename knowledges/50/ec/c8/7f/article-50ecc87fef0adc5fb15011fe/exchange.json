@@ -1,0 +1,39 @@
+{
+  "clinical": false,
+  "meaning": "Le pointillisme est une technique de peinture néo-impressionniste qui juxtapose de petits points de couleur pour produire un mélange optique.",
+  "navigation": {
+    "trails": {
+      "source-2ed801cf8d826712ad52ff22": {
+        "passage": "paragraph 1"
+      },
+      "source-38feeb6bc351ea33ec921b36": {
+        "via": "europepmc",
+        "passage": "PMC6096696 abstract 1",
+        "pmc": "PMC6096696",
+        "doi": "10.1177/2041669518788582",
+        "journal": "i-Perception",
+        "year": "2018"
+      },
+      "source-985ffc6ff101d41623c40d14": {
+        "passage": "paragraph 21"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "pointillisme",
+  "filename": "article-50ecc87fef0adc5fb15011fe.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "58bfe00c529ab53fe1e0b7067a282150e3ae317aaddd75659cb50b0e89796546",
+    "layout.json": "0d52931e36201fcdb7952d7addc9acd967bf1c4fd4ecf59450c28f93d9c829ae",
+    "record.json": "86f1b57e0003c77a2b53a18926d68fbe6648ea489ac6286b9be0d458825df918"
+  }
+}
