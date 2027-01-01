@@ -1,9 +1,20 @@
 {
-  "texts": {},
+  "texts": {
+    "31bdf5cc047cca117225e0346565dc25681e904683dc4ddc776b67d1f176f6f4": [
+      [
+        42,
+        52,
+        "article-fd7f4f6bb6a31faef00ccc0e"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Échelle logarithmique",
+    "proper": false,
     "forms": [
+      "Échelle logarithmique",
+      "échelles logarithmiques",
       "échelle log"
     ]
   }
