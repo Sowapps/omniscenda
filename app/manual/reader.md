@@ -118,3 +118,9 @@ Work from the application directory. Keep packages and the private copy outside 
 - [clearance.py](../bin/clearance.py) checks explicit uses against the package, an inventory and its trusted digest. Pass the repository and current index for notice checks. Reevaluate existing copies after a withdrawal or expiry. Release instructions remain separate from package integrity.
 
 Send the exact Accept value `application/vnd.os.pages+json` to /api/reader/package for a composed package. The former UK vendor type is accepted with the same scope and its original type. Legacy page mode refuses either with 406.
+
+### Short public names
+
+Before shortening a name, check the exact title, class, competing identities and both projected languages. For an otherwise oversized title plus class, the writer can supply one documented fact with ID `identity.short-name`, a short public value and visible references. Use the normal independent editorial process. The class, year and distinguishing reference still apply. Repeated conflicting values or a missing citation cannot justify a shortcut. Keep the existing route and inspect the preview when a result would exceed 64 characters. A title alone never replaces a missing identity fact.
+
+The bundled short forms pair an exact public title and resolved class with complete alternative names, one per language. Review the distinction from similar titles before accepting either form. A single RFC title qualified as an Internet standard or specification retains its full RFC number. Local administrator formats remain authoritative. Use the same preview, application, replay and reversal procedure as for other naming changes.
