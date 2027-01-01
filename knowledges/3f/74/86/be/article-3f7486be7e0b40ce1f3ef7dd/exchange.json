@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "Le clair-obscur est un procédé pictural qui oppose ombre et lumière pour modeler les volumes ou accentuer l’effet dramatique d’une scène.",
+  "navigation": {
+    "trails": {
+      "source-70f67d8c8d475c6903420a2b": {
+        "via": "europepmc",
+        "passage": "PMC7533947 body 1",
+        "pmc": "PMC7533947",
+        "doi": "10.1177/2041669520952097",
+        "journal": "i-Perception",
+        "year": "2020"
+      },
+      "source-6f6fefaad02f468f5c25ea87": {
+        "via": "europepmc",
+        "passage": "PMC12360951 body 1",
+        "pmc": "PMC12360951",
+        "doi": "10.1038/s40494-025-01874-w",
+        "journal": "Npj Heritage Science",
+        "year": "2025"
+      },
+      "source-c45c043e93861d3fd3b69890": {
+        "via": "europepmc",
+        "passage": "PMC7516560 body 7",
+        "pmc": "PMC7516560",
+        "doi": "10.3390/e22020146",
+        "journal": "Entropy",
+        "year": "2020"
+      },
+      "source-198d53a1623eda106db0dd55": {
+        "via": "europepmc",
+        "passage": "PMC3034342 body 4",
+        "pmc": "PMC3034342",
+        "doi": "10.3201/eid0912.AC0912",
+        "journal": "Emerging Infectious Diseases",
+        "year": "2003"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "clair-obscur",
+  "filename": "article-3f7486be7e0b40ce1f3ef7dd.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "348daa75b0de8e42f3770f4ac2304004f878902133ce18abd95b3d82ac7479e3",
+    "layout.json": "fd4a8ae2331c4543758598a2c0eef626556f922574952cad09b7e3a3ad3e247e",
+    "links.json": "d725eaf7088e73f88af06ff3fb073ace586555214be8a8f37e2908aa258109cd",
+    "record.json": "c8525a28cdb1fdd3fd3280b0acd3e95a2a0c79169edd49d676886eaa24acef8c"
+  }
+}
