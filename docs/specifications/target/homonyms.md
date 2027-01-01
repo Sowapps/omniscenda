@@ -2,6 +2,22 @@
 
 ## Independent naming across instances
 
+### Maintaining types and slugs
+
+Keep [input validation](../current/wiki.md#portable-subject-addresses) and its representation of fact IDs identical for transfer, local save and future administration clients.
+
+[Type proposals](../current/wiki.md#portable-subject-addresses) provide the version history. Qualify activation, changes to existing slugs and operation by a second administrator separately.
+
+The instance administrator can add, test, list and revise types, subtypes, synonyms, French and English slug patterns and required facts without editing code. Use a single versioned definition with examples and reject conflicting names, cycles and invalid rules before activation. A separate operator must be able to repeat the procedure from the manual alone. See the [naming decision](../../decisions/README.md#campaign-continuity-and-portable-addresses).
+
+OS determines a subject's type and slug from agreed evidence. Agents supply supported facts. A first instance without related subjects must be able to use the same rules as an established one. Keep unknown types and insufficient evidence in a diagnostic listing. A fallback keeps the knowledge available. Changes to a rule, type or identity fact require an impact report with before and after slugs and causes. Unrelated changes must not rename a page.
+
+An authorized administrator can add a secondary slug, correct a primary slug or review a suggested change. Require a readable recorded reason and an exact preview. Preserve ownership across repeated changes and reversals. Reject reserved, stale, unauthorized and competing changes. Old links must resolve directly to the same subject. Reconcile concurrent acquisition, exchange, reader and export differences, language variants and interrupted operations. Preserve a safe pending case for every unresolved subject.
+
+Qualify against the original 130 cases and unseen families on two independent installations, including reverse arrival order, repeated application, two successive corrections and their reversal. Distinguish exact spellings, justified alternatives and missing evidence. Record remaining gaps after checking navigation, search, history, Markdown and exports.
+
+### Qualification and compatibility
+
 Resolve competing spellings against the whole readable set before restricting the export. If distinct public spellings fold to one candidate, distinguish them without using a local identifier or the arrival order. Retain the former owner's link. An identical spelling with no distinguishing evidence remains an unresolved collision.
 
 Recheck the projections of a former owner before splitting a spelling. A documented split must remain reversible to the pre-migration route while retaining both later links. Refuse an unrelated rename or an ownership change.

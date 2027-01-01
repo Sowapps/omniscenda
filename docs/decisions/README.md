@@ -12,6 +12,8 @@ The supervisor must be able to explain unused capacity and let OS keep an author
 
 The meaning of a subject, not which installation published it first, determines its [canonical address](../specifications/target/homonyms.md#independent-naming-across-instances). Preserve the destination of established links. Matching spelling alone cannot establish identity. The exact naming rules and rollout require qualification.
 
+Keep the [type vocabulary and slug rules](../specifications/target/homonyms.md#maintaining-types-and-slugs) extensible by the instance administrator. Deterministic work belongs to OS. Uncertainty can defer a rename while acquisition continues. Preserve the subject and former links through successive corrections, including rollback.
+
 ## Experimentation in acquisition
 
 Study how agents work best. Use measured trials to improve their instructions, tools and use of resources. A productive agent reaching a planning estimate should receive guidance and retain its work. Keep authorization limits and independent editorial checks in force.

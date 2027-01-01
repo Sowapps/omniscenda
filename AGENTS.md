@@ -30,6 +30,7 @@ Use these rules together with [operator communication](docs/governance/supervisi
 - Show the overall progress and the total time at the top of a plan, then one single line with the number of challenge rounds and of problems found, and nothing else about the challenge. Give the time and the cumulated progress of each lot in its heading.
 - Give no finish time while a plan is only proposed. During execution give the active assignment count and the estimated finish in each update.
 - Say « connaissance », « fiche de connaissance » or « fiche wiki », never « article ». Report delivered records, time and tokens, never calls.
+- Keep the operator's term for each concept across messages, plans and handovers. Pair English terms with a stable French equivalent or explanation on first use and preserve that pairing when translating. Use « slug » (segment lisible du lien qui identifie la fiche) for the segment and « lien complet » for the whole link. For acquisitions, use « file d’attente » for pending subjects and « acquisitions en parallèle » for work running at the same time. Omit internal grouping terms unless the grouping affects the operator's decision.
 - When the operator gives a rule, record it at once and say where it is recorded.
 - Answer each remark received during work in one sentence, record it privately and continue.
 - At closure report the result, actual against estimated time and the reason for any gap, verified results, before and after progress, observed quotas, what remains and the next proposed plan. Mark missing observations.
