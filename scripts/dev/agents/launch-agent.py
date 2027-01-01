@@ -1,5 +1,6 @@
 """Supervise one approved job and retain its private receipt and report."""
 import argparse
+import hashlib
 from contextlib import ExitStack, suppress
 from datetime import datetime, timezone
 import json
@@ -189,7 +190,9 @@ def execute(args):
                 if code!=124:
                     client_metrics['client_exit_code'] = code
             if not args.interactive and not report.is_symlink() and report.is_file():
-                report_bytes = report.stat().st_size
+                body = report.read_bytes()
+                report_bytes = len(body)
+                client_metrics['report_sha256'] = hashlib.sha256(body).hexdigest()
             if code==0 and not args.interactive:
                 code=1
                 if report.is_symlink() or not report.is_file() or not report.read_text(encoding="utf-8").strip():
