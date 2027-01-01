@@ -1,9 +1,46 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "758271af1f9eb727111244d70ee94a0529427c45b93f9ba1e00555e342807883": [
+      [
+        63,
+        70,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        78,
+        87,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "624bf97f25877b381cabead9bcd0235dc0e26080fb8357e96430ead997b206a2": [
+      [
+        202,
+        219,
+        "article-18b60b9b184f09cd42c40335"
+      ]
+    ]
+  },
+  "refused": {
+    "758271af1f9eb727111244d70ee94a0529427c45b93f9ba1e00555e342807883": [
+      [
+        509,
+        518,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ],
+    "624bf97f25877b381cabead9bcd0235dc0e26080fb8357e96430ead997b206a2": [
+      [
+        81,
+        87,
+        "article-eefb6ae85fba647d36f06061"
+      ]
+    ]
+  },
   "names": {
     "title": "Géométrie euclidienne",
+    "proper": false,
     "forms": [
+      "Géométrie euclidienne",
       "géométrie d’Euclide"
     ]
   }
