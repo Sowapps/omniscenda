@@ -1,0 +1,46 @@
+{
+  "clinical": false,
+  "meaning": "Le chant grégorien est un répertoire de musique liturgique de l’Église catholique romaine, chanté à une seule voix mélodique, principalement en latin.",
+  "navigation": {
+    "trails": {
+      "source-e19d6449b210c3167057aaf6": {
+        "via": "europepmc",
+        "passage": "PMC13221024 body 1",
+        "pmc": "PMC13221024",
+        "doi": "10.1371/journal.pone.0350014",
+        "journal": "PLOS One",
+        "year": "2026"
+      },
+      "source-82f7819095264036367227a5": {
+        "passage": "paragraph 1"
+      },
+      "source-f9fed7c4a027a47cd3ab89cb": {
+        "passage": "paragraph 4"
+      },
+      "source-b876d60c7c51f07d70630c69": {
+        "passage": "paragraph 1"
+      },
+      "source-a246974ccf0075d119bd31b7": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "chant-gregorien",
+  "filename": "article-3af371494464749aef745652.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "72f652f880f58b5f2412fb72bd6e7a8925f6011e27e1caec344fb60d8cc9087f",
+    "layout.json": "565734863e0f9afb664b59208d86cedeb958869472ee74d4e5cfe5b5d592b611",
+    "links.json": "4f0d4e8430f89625f670c5f4606fd6f9421f6c009a1931a089bb114de9d25594",
+    "record.json": "e3abe317814dc0103e5016f410d10a3b6a9f0d6e39e2c290fa0631b102029747"
+  }
+}
