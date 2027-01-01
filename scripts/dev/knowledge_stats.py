@@ -174,21 +174,27 @@ def projection(data, now, remaining):
     return None
 
 
-def slot_report(rows, observed, now, minutes):
+def slot_report(rows, observed, now, minutes, pulse=None):
     log = admissions.intervals(admissions.records(forge.HOME), now - minutes * 60, now, 3, PULSE)
     latest = log["last"]
     live = {r["id"]: r for r in rows if r["status"] == "running"}
     confirmed = observed["active"] is not None
+    reported = bool(not confirmed and observed.get("writer") and pulse and not pulse.get("stopped")
+                    and 0 <= now - pulse.get("seen", 0) < titles.SILENT)
+    owner = pulse.get("service") if reported else observed.get("service")
+    count = pulse.get("writing") if reported else observed["active"]
     _, eligible, future, revisions = titles.queue_state(rows, now, live)
-    if not (latest and confirmed and latest["service"] == observed.get("service")
-            and len(live) == observed["active"] and set(latest.get("positions", {})) == set(live)
+    if not (latest and (confirmed or reported) and latest["service"] == owner
+            and len(live) == count and set(latest.get("positions", {})) == set(live)
+            and all(type(i) is int and 0 <= i < min(3, len(latest["slots"])) and latest["slots"][i] == "working"
+                    for i in latest.get("positions", {}).values())
             and (latest.get("eligible"), latest.get("future"), latest.get("queue")) == (eligible, future, revisions)
             and all(row.get("holder") == latest["service"] for row in live.values())):
         latest = log["last"] = None
     idle = "unknown" if observed.get("writer", True) else ("paused" if forge.RESTS.exists() else "service-off")
     slots = [dict(slot=i + 1, state=idle) for i in range(3)]
     if latest:
-        for item, reason in zip(slots, latest["slots"]):
+        for item, reason in zip(slots, admissions.places(latest, len(slots))):
             item["state"] = reason
         for key, index in latest["positions"].items():
             row = live[key]
@@ -199,6 +205,10 @@ def slot_report(rows, observed, now, minutes):
                 stage = None
             slots[index].update(title=row["title"], stage=stage, since=local(row["started"]).isoformat(),
                                 seconds=now-row["started"])
+    if reported and latest:
+        log["last"] = None
+        return dict(**log, slots=[dict(slot=i+1,state="unknown") for i in range(3)],
+                    reportedSlots=slots, reportedAt=latest["at"], ownership="unconfirmed")
     return dict(**log, slots=slots)
 
 
@@ -224,7 +234,7 @@ def snapshot(days, minutes=60):
     remaining = sum(r["status"] in ("running", "queued") and not r.get("complete") and not r.get("move")
                     for r in rows)
     data["projection"] = projection(data, now, remaining) if confirmed else None
-    data["admissions"] = slot_report(rows, observed, now, minutes)
+    data["admissions"] = slot_report(rows, observed, now, minutes, titles.last_sign(forge.HOME))
     return data
 
 
