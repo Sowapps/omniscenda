@@ -1,0 +1,46 @@
+{
+  "texts": {
+    "54d4db93defe0ec6761af32f2185e341ada834f06338666004450e6ef75bea09": [
+      [
+        114,
+        120,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "8b547c30265b17014d3c66dd4f4ee23c3d426302b6f2e30159c37831b182ea14": [
+      [
+        8,
+        16,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ]
+  },
+  "refused": {
+    "0421d24b62228a5e64932ba9bf00a3b9c749ddfce8a92b5c3bb6325a4bbadc83": [
+      [
+        3,
+        20,
+        "article-c944150fe7f2e915cb12508f"
+      ]
+    ],
+    "54d4db93defe0ec6761af32f2185e341ada834f06338666004450e6ef75bea09": [
+      [
+        12,
+        18,
+        "article-62821fc344003b8d5d14c7d1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Médiatrice d’un segment",
+    "proper": false,
+    "forms": [
+      "Médiatrice d’un segment",
+      "Médiatrice",
+      "Médiatrices d’un segment",
+      "Médiatrices",
+      "médiatrice",
+      "droite médiatrice"
+    ]
+  }
+}

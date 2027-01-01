@@ -1,0 +1,35 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie plane, la médiatrice d’un segment est la droite perpendiculaire à ce segment qui passe par son milieu.",
+  "navigation": {
+    "trails": {
+      "source-352c31fb401922ea52fff0e5": {
+        "passage": "paragraph 4"
+      },
+      "source-b7d416133168be52b6480ba4": {
+        "passage": "paragraph 2"
+      },
+      "source-e8bba21eed9b275ed4932c24": {
+        "passage": "paragraph 3"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "mediatrice-d-un-segment",
+  "filename": "article-c5513b8d50494f77c2a1c285.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "52416b24fe97fc8250e231380e94deab211333b054545cedcae1bf95ff549ea3",
+    "layout.json": "5fdaeb29832c1d4da0d85b6692ecd58db88835ff224f803f16b7ae90ff45f140",
+    "links.json": "f82d2a235683e15fdfe7b34b4a2bf3ec574456cafa1f05244786f45ab4f70981",
+    "record.json": "6b215053246fca843b5f0215d46113de664ba3bce8bfa1e80eca34a7ccc990af"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c5513b8d50494f77c2a1c285",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En géométrie plane euclidienne, la médiatrice d’un segment dont les extrémités sont distinctes est l’unique droite qui coupe ce segment à angle droit en son milieu. Elle est entièrement déterminée par le segment : celui-ci ne fait pas partie de la droite, et leur seul point commun est le milieu.",
+  "leadRefs": [
+    "source-352c31fb401922ea52fff0e5",
+    "source-25824a83c9bce94fb001f905"
+  ],
+  "policy": {
+    "attribution": "Médiatrice d’un segment",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Équidistance",
+      "refs": [
+        "source-352c31fb401922ea52fff0e5"
+      ],
+      "text": "Tout point de la médiatrice est à la même distance des deux extrémités du segment. Réciproquement, si un point du plan est à la même distance des deux extrémités, il appartient à la médiatrice. Cette double propriété permet de repérer des points de la droite sans avoir à mesurer un angle droit ni à placer d’abord le milieu."
+    },
+    {
+      "heading": "Construction à la règle et au compas",
+      "refs": [
+        "source-352c31fb401922ea52fff0e5",
+        "source-25824a83c9bce94fb001f905"
+      ],
+      "text": "On ouvre le compas à plus de la moitié de la longueur du segment, puis on trace, sans changer l’ouverture, un cercle centré sur chaque extrémité. Les cercles se coupent en deux points. Chacun se trouve à la même distance des deux extrémités, puisque cette distance est le rayon commun des cercles. La droite tracée à la règle par ces deux points est donc la médiatrice. Son intersection avec le segment donne du même coup le milieu."
+    },
+    {
+      "heading": "Cercle circonscrit à un triangle",
+      "refs": [
+        "source-b7d416133168be52b6480ba4",
+        "source-352c31fb401922ea52fff0e5",
+        "source-e8bba21eed9b275ed4932c24"
+      ],
+      "text": "Dans un triangle, les médiatrices des côtés se rencontrent en un même point. À l’intersection des médiatrices de deux côtés, les distances aux trois sommets sont égales : chacune des deux droites impose l’égalité des distances aux extrémités de son côté. Le point appartient donc aussi à la médiatrice du côté restant. Il est le centre du cercle circonscrit, qui passe par les trois sommets. Dans les Éléments, Euclide construit ce cercle en traçant les perpendiculaires par les milieux de deux côtés. Il envisage aussi bien le cas où le centre est à l’intérieur du triangle que celui où il est sur un côté ou à l’extérieur."
+    }
+  ],
+  "slug": "article-c5513b8d50494f77c2a1c285",
+  "sources": [
+    {
+      "edition": "web-f7b22e6111f42811 · 2027-01-01 · 6b36b7c225e49304533a90134288bd08173d1caa6254cc3ed8ceefd4dde82341",
+      "id": "source-352c31fb401922ea52fff0e5",
+      "locator": "https://fr.wikipedia.org/wiki/M%C3%A9diatrice",
+      "policy": {
+        "attribution": "Médiatrice — Wikipédia · web-f7b22e6111f42811 · 2027-01-01 · 6b36b7c225e49304533a90134288bd08173d1caa6254cc3ed8ceefd4dde82341",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Médiatrice — Wikipédia · web-f7b22e6111f42811 · 2027-01-01 · 6b36b7c225e49304533a90134288bd08173d1caa6254cc3ed8ceefd4dde82341",
+      "url": ""
+    },
+    {
+      "edition": "web-ba7e11a9c377ae0f · 2027-01-01 · 83ca5c22de82d07d81d8ab9c4ad9ebf485e7224e84753d47943d577fb2964c7d",
+      "id": "source-25824a83c9bce94fb001f905",
+      "locator": "https://en.wikipedia.org/wiki/Perpendicular_bisector",
+      "policy": {
+        "attribution": "Bisection - Wikipedia · web-ba7e11a9c377ae0f · 2027-01-01 · 83ca5c22de82d07d81d8ab9c4ad9ebf485e7224e84753d47943d577fb2964c7d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bisection - Wikipedia · web-ba7e11a9c377ae0f · 2027-01-01 · 83ca5c22de82d07d81d8ab9c4ad9ebf485e7224e84753d47943d577fb2964c7d",
+      "url": ""
+    },
+    {
+      "edition": "web-33e1abb8fc3069c8 · 2027-01-01 · 954e6538acfce5a3a789562d65dc6bb2e6f17e2dfabffdd39e38231cb194bf07",
+      "id": "source-b7d416133168be52b6480ba4",
+      "locator": "https://mathworld.wolfram.com/PerpendicularBisector.html",
+      "policy": {
+        "attribution": "Perpendicular Bisector -- from Wolfram MathWorld · web-33e1abb8fc3069c8 · 2027-01-01 · 954e6538acfce5a3a789562d65dc6bb2e6f17e2dfabffdd39e38231cb194bf07",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Perpendicular Bisector -- from Wolfram MathWorld · web-33e1abb8fc3069c8 · 2027-01-01 · 954e6538acfce5a3a789562d65dc6bb2e6f17e2dfabffdd39e38231cb194bf07",
+      "url": ""
+    },
+    {
+      "edition": "web-23a7a106ebb3677e · 2027-01-01 · 1a1146dfb45731c37b8857ca38eda99685fd3f57d684c8f4e54dfaf576eeb117",
+      "id": "source-e8bba21eed9b275ed4932c24",
+      "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookIV/propIV5.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book IV, Proposition 5 · web-23a7a106ebb3677e · 2027-01-01 · 1a1146dfb45731c37b8857ca38eda99685fd3f57d684c8f4e54dfaf576eeb117",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book IV, Proposition 5 · web-23a7a106ebb3677e · 2027-01-01 · 1a1146dfb45731c37b8857ca38eda99685fd3f57d684c8f4e54dfaf576eeb117",
+      "url": ""
+    }
+  ],
+  "title": "Médiatrice d’un segment",
+  "type": "Article"
+}
