@@ -1,9 +1,30 @@
 {
-  "texts": {},
+  "texts": {
+    "d1cac822ed4c90787611a419334bd5639f0c52c3742c67a522da549732bbbe11": [
+      [
+        78,
+        94,
+        "article-18b60b9b184f09cd42c40335"
+      ],
+      [
+        334,
+        343,
+        "article-6a90db1ad56111a67a3a5807"
+      ],
+      [
+        477,
+        483,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Quadrilatère",
+    "proper": false,
     "forms": [
+      "Quadrilatère",
+      "quadrilatères",
       "polygone à quatre côtés"
     ]
   }
