@@ -347,22 +347,56 @@ final class PagePaths
             Normalizer::normalize($candidate, Normalizer::FORM_D)));
     }
 
+    private static function retracted(string $lead, string $opening): bool
+    {
+        // A period may belong to a decimal or abbreviation. Keep the bounded excerpt.
+        $remainder = substr($lead, strlen($opening));
+        // "pour les interfaces, ou API, ..." gives a name to the qualifier.
+        if (str_starts_with($remainder, ' ')) {
+            $remainder = preg_replace('~, ou \p{Lu}{2,12}(?=,|$)~u', '', $remainder);
+        }
+        // A separate sentence can describe a limitation without denying the type.
+        $clause = preg_split('~[.!?] +(?=\p{Lu})~u', $remainder, 2)[0];
+        return preg_match('~\b(?:pas|non)\b~iu', $clause) === 1
+            || preg_match('~(?:\p{P} *(?:ou|non|pas)|\b(?:mais|plutôt|voire|en fait|plus (?:exactement|précisément)|et non|en réalité|à tort))\b~iu',
+                $remainder) === 1;
+    }
+
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
-    public static function namingType(array $article): ?string
+    public static function namingType(array $article, array $rules = []): ?string
     {
         $type = $article['type'] ?? null;
         if ($type !== 'Article' || empty($article['_leadRefs']) || !is_array($article['_leadRefs'])) {
             return $type;
         }
         $name = self::normalizedText($article['title'] ?? null);
-        $lead = self::normalizedText($article['lead'] ?? null);
+        // Use the same opening span for live, prepared and exported records. A later
+        // paragraph or a trailing control must not invalidate an earlier definition.
+        $text = $article['lead'] ?? null;
+        $first = is_string($text) ? preg_split('/\R/u', mb_substr($text, 0, 320), 2)[0] : null;
+        $lead = self::normalizedText($first, false);
         if (!$name || !$lead || !preg_match('/\A[\p{L}\p{M}][\p{L}\p{M}\p{N} ’\x27-]*\z/u', $name)) {
             return $type;
         }
-        $pattern = '~\A(?:(?:un|une|les|le|la) |l[’\x27])?(?:\*\*)?' . preg_quote($name, '~')
-            . '(?:\*\*)? (?:est|sont) (?:un|une|des) ([\p{L}-]+(?: [\p{L}-]+)?)(?=[.,;:]| (?:qui|dont|où) )~u';
-        if (!preg_match($pattern, $lead, $match) || mb_strlen($match[1]) > 40
-            || preg_match('/(?:^| )(?:et|ou|sans|pas|de|du|des|qui|dont|où|que|par|en|sur|à|pour|ne|non)(?: |$)/u', $match[1])) {
+        $subject = '~\A(?:(?:un|une|les|le|la) |l[’\x27])?(?:\*\*)?' . preg_quote($name, '~')
+            . '(?:\*\*)? (?:est|sont) ';
+        // Match a complete registered noun phrase, never a keyword somewhere in the lead.
+        if ($rules && preg_match($subject . '(?:(?:un|une|des|le|la|les) |l[’\x27])'
+            . '([\p{L}\p{M}’\x27 -]{1,80}?)(?=[.,;:]| (?:qui|dont|où|pour|composé|composée) )~iu', $lead, $phrase)) {
+            $label = self::normalizedText($phrase[1]);
+            if (self::retracted($lead, $phrase[0])) {
+                return $type;
+            }
+            if (SlugRules::recognizes($rules, $label)) {
+                return $label;
+            }
+        }
+        $pattern = $subject . '(?:un|une|des) ([\p{L}-]+(?: [\p{L}-]+)?)(?=[.,;:]| (?:qui|dont|où) )~iu';
+        if (!preg_match($pattern, $lead, $match) || mb_strlen($match[1]) > 40 || self::retracted($lead, $match[0])) {
+            return $type;
+        }
+        $match[1] = self::normalizedText($match[1]);
+        if (preg_match('/(?:^| )(?:et|ou|sans|pas|de|du|des|qui|dont|où|que|par|en|sur|à|pour|ne|non)(?: |$)/u', $match[1])) {
             return $type;
         }
         return in_array($match[1], ['ensemble','techniques','système mondial','dispositif','transformation profonde',
@@ -376,7 +410,8 @@ final class PagePaths
         }
         $title = self::normalizedText($article['title'] ?? null);
         $base = self::slug(strtr($title ?? '', ['+'=>' plus ', '#'=>' sharp ']));
-        $kind = self::slug(self::namingType($article));
+        $type = self::namingType($article, $rules);
+        $kind = self::slug($type);
         if ($base === null || $kind === null || preg_match('/\p{L}/u', $kind) !== 1
             || in_array($kind, ['article', 'subject', 'sujet', 'unknown', 'inconnu', 'unclassified', 'non-classé',
                 'mathématiques', 'mathematics', 'culture-et-arts', 'culture-and-arts', 'optique', 'optics'], true)
@@ -401,7 +436,7 @@ final class PagePaths
         }
 
         $configured = $rules ? SlugRules::resolve($rules,
-            array_replace($article, ['type'=>self::namingType($article)]), $lang) : null;
+            array_replace($article, ['type'=>$type]), $lang) : null;
         if ($configured !== null) {
             if ($configured['candidate'] === null) {
                 $diagnosis = $configured['reason'] === 'conflict' ? 'contradictory-facts' : 'missing-fact';
@@ -621,7 +656,7 @@ final class PagePaths
         return $visible;
     }
 
-    private static function normalizedText(mixed $text): ?string
+    private static function normalizedText(mixed $text, bool $fold = true): ?string
     {
         if (!is_string($text) || preg_match('~\A[^\p{Cc}\p{Cf}]+\z~u', $text) !== 1) {
             return null;
@@ -632,7 +667,9 @@ final class PagePaths
         }
 
         // French and English share Unicode lowercase rules.
-        $text = mb_strtolower($text, 'UTF-8');
+        if ($fold) {
+            $text = mb_strtolower($text, 'UTF-8');
+        }
         return trim(preg_replace('/\p{Z}+/u', ' ', Normalizer::normalize($text)));
     }
 

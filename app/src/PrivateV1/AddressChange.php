@@ -26,7 +26,7 @@ final class AddressChange
         }
         $registry = $state['pageRegistry'] ?? [];
         $exceptions = $state['slugExceptions'] ?? [];
-        $summary = $report = $moves = [];
+        $summary = $report = $moves = $pending = [];
         $undo = $command['restore'] ?? [];
         $manual = isset($command['id']);
         $found = false;
@@ -60,8 +60,17 @@ final class AddressChange
                 $pinned = isset($exceptions[$language][$id]);
                 $target = $command['slug'] ?? $saved['from'] ?? $candidates[$id] ?? null;
                 if ($action === 'activate' && ($priorOffers[$id] ?? null) === $target) {
-                    $type = array_replace($subject, ['type'=>PagePaths::namingType($subject)]);
-                    if (SlugRules::resolve($priorRules, $type, $language) === SlugRules::resolve($rules, $type, $language)) {
+                    $before = array_replace($subject, ['type'=>PagePaths::namingType($subject, $priorRules)]);
+                    $type = array_replace($subject, ['type'=>PagePaths::namingType($subject, $rules)]);
+                    if (SlugRules::resolve($priorRules, $before, $language) === SlugRules::resolve($rules, $type, $language)) {
+                        if ($target === null) {
+                            if (!isset($afterRights[$language][$id])) {
+                                $pending[$language]['projection'][] = $id;
+                            } else {
+                                PagePaths::portable($subject, $language, $rules, $detail);
+                                $pending[$language][$detail][] = $id;
+                            }
+                        }
                         continue;
                     }
                 }
@@ -130,7 +139,7 @@ final class AddressChange
             throw new RuntimeException('Cannot change a withdrawn, hidden or unknown subject.');
         }
         $delta = $moves;
-        return compact('registry','delta','report','summary','exceptions','command');
+        return compact('registry','delta','report','summary','exceptions','command','pending');
     }
 
     private static function verify(string $language, array $named, array $old, array $paths, array $history, array $entries): void
@@ -164,7 +173,8 @@ final class AddressChange
         $edition = InstalledCatalogue::path();
         $proposal = self::propose($state, $decisions === '' ? [] : json_decode($decisions, true, 64, JSON_THROW_ON_ERROR), $reverse, $input);
         $receipt = hash('sha256', serialize(['slug-change-v2', $home, $reverse, $edition, $decisions, $state, $proposal]));
-        $result = ['receipt'=>$receipt, 'intent'=>array_diff_key($proposal['command'], ['restore'=>true]), 'summary'=>$proposal['summary'], 'changes'=>$proposal['report']];
+        $result = ['receipt'=>$receipt, 'intent'=>array_diff_key($proposal['command'], ['restore'=>true]), 'summary'=>$proposal['summary'], 'changes'=>$proposal['report'],
+            'pending'=>$proposal['pending']];
         if ($expected === null) {
             return $result;
         }

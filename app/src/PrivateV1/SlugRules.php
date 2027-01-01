@@ -258,6 +258,11 @@ final class SlugRules
         return $texts;
     }
 
+    public static function recognizes(array $index, string $label): bool
+    {
+        return isset($index['names'][self::nameKey($label)]);
+    }
+
     private static function nameKey(string $text): string
     {
         $folded = mb_convert_case($text, MB_CASE_FOLD, 'UTF-8');
