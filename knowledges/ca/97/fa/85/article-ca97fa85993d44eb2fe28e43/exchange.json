@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie, la perspective cavalière est une projection parallèle oblique qui représente un volume en conservant la forme des faces parallèles au plan du dessin.",
+  "navigation": {
+    "trails": {
+      "source-80dea4fdc3d18c4838da9f78": {
+        "passage": "paragraph 1"
+      },
+      "source-d4827ab41cfd0aad42fb7f3f": {
+        "passage": "paragraph 18"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "perspective-cavaliere",
+  "filename": "article-ca97fa85993d44eb2fe28e43.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "aa1a18e2d658c5976d3832c5cede623fa2bd96443a5595db8153c74d69dae368",
+    "layout.json": "3fe96f5a0aa2869f74d27867f73702a34b5eecd581ce4b86f3df87b06afdf61e",
+    "links.json": "59522058cf83339314e93bb87204a187969681fa3e14870abff4c7afd4da5b92",
+    "record.json": "2d9226383e884074a6d5f7dde8388163d617ace6a4a7533276be3fb9857712c6"
+  }
+}
