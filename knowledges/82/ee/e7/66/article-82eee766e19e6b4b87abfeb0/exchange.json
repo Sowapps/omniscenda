@@ -1,0 +1,61 @@
+{
+  "clinical": false,
+  "meaning": "L’imagerie satellitaire est une technique de télédétection qui utilise des capteurs embarqués sur des satellites pour produire des images de la Terre et de son atmosphère.",
+  "navigation": {
+    "trails": {
+      "source-7f5e38b66c20ea2633924e27": {
+        "passage": "paragraph 2"
+      },
+      "source-28f23dda281f77515a1534f0": {
+        "via": "europepmc",
+        "passage": "PMC6767312 abstract 1",
+        "pmc": "PMC6767312",
+        "doi": "10.3390/s19183900",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2019"
+      },
+      "source-22ce081a21077daa9f5ff0b9": {
+        "via": "europepmc",
+        "passage": "PMC5617164 body 2",
+        "pmc": "PMC5617164",
+        "doi": "10.1371/journal.pone.0184926",
+        "journal": "PLoS ONE",
+        "year": "2017"
+      },
+      "source-9184d78f92c3f150401c4ea3": {
+        "via": "europepmc",
+        "passage": "PMC12390276 body 8",
+        "pmc": "PMC12390276",
+        "doi": "10.3390/s25164991",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2025"
+      },
+      "source-7a70d7902c2d7bf50c00c810": {
+        "via": "europepmc",
+        "passage": "PMC8575969 body 11",
+        "pmc": "PMC8575969",
+        "doi": "10.1038/s41597-021-01076-6",
+        "journal": "Scientific Data",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/observations",
+  "alias": "imagerie-satellitaire",
+  "filename": "article-82eee766e19e6b4b87abfeb0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "41c972b5b1f4d51ef53414ddd531c154e8030191195b202ca23bbe5965b81005",
+    "layout.json": "9df78758a765a4a6f7dd4d6f7b54259040583d7b64a4cea3328f6ee36b0e72f2",
+    "links.json": "64f4d94693444afb6b4b9c81a37ddea3804bc8026d8d4c9e8755fe4babcfe187",
+    "record.json": "7a05192bbf814c27177db8080c77b6e72a3027986c34f6c76a83d3a723573464"
+  }
+}
