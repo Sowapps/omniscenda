@@ -6,6 +6,8 @@ A reader-only record can retain an explicit public type or use a reviewed entry 
 
 The shipped bilingual class vocabulary covers explicit types and complete, supported opening definitions. When the wording needs judgement a classification is bound to the exact cited opening or documented measure plus subject and class. Unavailable evidence disables that binding. Administrator definitions take precedence. An official BANATIC commune citation can supply an INSEE code only for the corresponding French commune. OS reconciles it with any structured code before proposing a change. The same projection and conflict checks apply to both languages.
 
+A qualified slug that exceeds 64 characters after normalization gets one more attempt with a documented compact name. The year, reference, rights and length checks still apply.
+
 ### FORGE monitoring
 
 The [supervisor report](../../../tools/dev/naming/README.md#forge-coverage) freezes a private reference set and reports arrivals and losses separately. The bilingual owner preview distinguishes unchanged slugs, types outside the vocabulary, missing evidence, excess length and unresolved changes. Only stable results with a matching review receipt qualify as verified. The report retains both language diagnostics and tracks lost reviews against an accumulated private set. Stale data is marked explicitly. The [prepared-page verifier](../../../tools/dev/naming/README.md#checking-a-migration) compares bilingual projections to the pre-change owner preview, including translation links, former routes, available revisions, searches, Markdown and export grants.

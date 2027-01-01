@@ -332,9 +332,14 @@ final class PagePaths
         if ($candidate === null) {
             return null;
         }
-        $candidate = self::fold($candidate);
-        if ($lang === 'fr' && mb_strlen($candidate) > 64) {
-            $candidate = preg_replace('/(?<=-)(?:de|des|du|un|une|le|la|les|d|l|dans)-/', '', $candidate);
+        $candidate = self::normalizedCandidate($candidate, $lang);
+        // A year or public reference can overflow a short title. Reuse the
+        // full qualifier logic and try a documented name once in that case.
+        if (mb_strlen($candidate) > 64) {
+            $short = self::candidate($article, $lang, $rules, $diagnosis, true);
+            if ($short !== null) {
+                $candidate = self::normalizedCandidate($short, $lang);
+            }
         }
         if (mb_strlen($candidate) > 64 || self::reserved($candidate)) {
             $diagnosis = ($diagnosis === 'unregistered-type' ? 'unregistered-type+' : '')
@@ -343,6 +348,15 @@ final class PagePaths
         }
         if ($diagnosis !== 'unregistered-type') {
             $diagnosis = 'matched';
+        }
+        return $candidate;
+    }
+
+    private static function normalizedCandidate(string $candidate, string $lang): string
+    {
+        $candidate = self::fold($candidate);
+        if ($lang === 'fr' && mb_strlen($candidate) > 64) {
+            $candidate = preg_replace('/(?<=-)(?:de|des|du|un|une|le|la|les|d|l|dans)-/', '', $candidate);
         }
         return $candidate;
     }
@@ -420,7 +434,7 @@ final class PagePaths
             'élément','type','forme','donnée','tableau','partie','phénomène','objet'], true) ? $type : $match[1];
     }
 
-    private static function candidate(array $article, string $lang, array $rules, string &$diagnosis): ?string
+    private static function candidate(array $article, string $lang, array $rules, string &$diagnosis, bool $oversized = false): ?string
     {
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new InvalidArgumentException('Unsupported page-path locale.');
@@ -478,7 +492,7 @@ final class PagePaths
         if ($lang === 'fr' && preg_match('/^type-(?:de|d)-(.+)$/', $kind, $part)) {
             $labels[0] = $part[1];
         }
-        $short = ReviewedNames::compact($article, $type, $lang);
+        $short = ReviewedNames::compact($article, $type, $lang, $oversized);
         if ($short !== null) {
             $base = self::slug(strtr($short, ['+'=>' plus ', '#'=>' sharp '])) ?? $base;
         }

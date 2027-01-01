@@ -20,6 +20,16 @@ foreach (['fr','en'] as $lang) {
         $rfc['title'] = 'RFC 9110 '.$other.' — Comparaison de deux spécifications';
         slugExpect(PagePaths::portable($rfc,$lang) !== 'rfc-9110-'.($lang === 'fr' ? 'specification-internet' : 'internet-specification'), 'No shared prefix shortcut');
     }
+    $boundary = ['title'=>'Alternance des couleurs du jeu des arches','type'=>'Règle de jeu',
+        'facts'=>[['id'=>'identity.reference','value'=>'Version V2','status'=>'documented','refs'=>['public']]]];
+    $without = $boundary;
+    $boundary['facts'][] = ['id'=>'identity.short-name','value'=>'Jeu des arches alternance couleurs','status'=>'documented','refs'=>['public']];
+    $bounded = PagePaths::portable($boundary, $lang);
+    slugExpect($bounded !== null && str_ends_with($bounded, '-version-v2'), 'Final qualifier crosses length boundary');
+    if ($lang === 'en') {
+        slugExpect(PagePaths::portable($without, $lang) === null && !PagePaths::agrees($boundary, $without, $lang),
+            'An unavailable short form cannot rescue an oversized qualified slug');
+    }
     $subject = ['id'=>'one','title'=>str_repeat('variation ',9).'de cadence','type'=>'Grandeur mécanique'];
     $short = ['id'=>'identity.short-name','value'=>'Cadence à froid','status'=>'documented','refs'=>['public']];
     $row = $subject + ['facts'=>[$short]];
