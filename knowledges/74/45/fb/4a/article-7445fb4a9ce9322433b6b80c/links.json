@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "fdbe3d6fd31cf28c5b1b913ca7f2029f0e63e4cc39f1798042b18f4dfc190a44": [
+      [
+        114,
+        120,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        263,
+        277,
+        "article-bbce1f77e458852277f2967f"
+      ]
+    ],
+    "cc0c60fad4e0ae9634be81824fe3baafaf0d18dd6f0ac4b03ba713471c7805fe": [
+      [
+        348,
+        357,
+        "article-2459a8d87143e0b29cf131d4"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Gnomon",
+    "proper": false,
+    "forms": [
+      "Gnomon",
+      "gnomons"
+    ]
+  }
+}
