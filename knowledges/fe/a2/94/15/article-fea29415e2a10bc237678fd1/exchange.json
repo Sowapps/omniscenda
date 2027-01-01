@@ -1,0 +1,57 @@
+{
+  "clinical": false,
+  "meaning": "La mosaïque est un art décoratif qui assemble de petits fragments de pierre, de verre ou de céramique pour former des motifs ou des images.",
+  "navigation": {
+    "trails": {
+      "source-6c8b215bc58629d4a3b050c5": {
+        "via": "europepmc",
+        "passage": "PMC11734927 abstract 1",
+        "pmc": "PMC11734927",
+        "doi": "10.1371/journal.pone.0315188",
+        "journal": "PLOS ONE",
+        "year": "2025"
+      },
+      "source-5c39f5f8173f9934d3d1ffcf": {
+        "via": "europepmc",
+        "passage": "PMC7521681 abstract 1",
+        "pmc": "PMC7521681",
+        "doi": "10.1371/journal.pone.0239732",
+        "journal": "PLoS ONE",
+        "year": "2020"
+      },
+      "source-2fac6165cde57a528e8c3e24": {
+        "via": "europepmc",
+        "passage": "PMC10179637 body 2",
+        "pmc": "PMC10179637",
+        "doi": "10.3390/ma16093321",
+        "journal": "Materials",
+        "year": "2023"
+      },
+      "source-b857eb24a7a0208dd20c9b65": {
+        "via": "europepmc",
+        "passage": "PMC5082677 abstract 1",
+        "pmc": "PMC5082677",
+        "doi": "10.1371/journal.pone.0164487",
+        "journal": "PLoS ONE",
+        "year": "2016"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/patrimoine",
+  "alias": "mosaique",
+  "filename": "article-fea29415e2a10bc237678fd1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "587c8b353a6f1f6444d1ec6d866ac9b1fdfe3f8e0f519d8507bd560ed543a2bb",
+    "layout.json": "00c61520603a2d1e3da927af9003b34725be42a22054fb108fc248f5eac04677",
+    "record.json": "6eeccc35890d66f518542e176060b0472e4945d6bd34ffbd4617147c9ce6c351"
+  }
+}
