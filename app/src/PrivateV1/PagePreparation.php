@@ -74,8 +74,12 @@ final class PagePreparation
         }
 
         $registries = [];
+        $fresh = PagePaths::arrivals($state, $this->family, $this->named['read'], $this->named['export'], $this->prior[$this->family] ?? []);
         foreach (['read'=>$this->family, 'export'=>$this->family, 'other'=>$this->other] as $use => $lang) {
-            $registries[$use] = PagePaths::build($this->named[$use], $lang, $this->prior[$lang] ?? []);
+            $prior = $this->prior[$lang] ?? [];
+            $registries[$use] = $use === 'export' && ($state['portableVersion'] ?? null) === 1
+                ? PagePaths::exported($this->named[$use], $lang, $prior, $registries['read'])
+                : PagePaths::build($this->named[$use], $lang, $prior, $use === 'other' ? [] : $fresh);
         }
         $registries = $this->rest($registries, $seals);
         unset($this->neighbours, $seals, $again);
@@ -389,20 +393,22 @@ final class PagePreparation
         }
         if ($use !== 'other' && $this->lang !== $this->family) {
             // An address belongs to the language and never to one of its regions.
-            $articles = Subject::index(Visitor::project($catalog, $this->family, $use === 'export'));
+            $articles = Subject::index(Visitor::project($catalog, $this->family, $use === 'export', true));
         }
-        $this->named[$use] += self::names($articles, $ids);
+        $this->named[$use] += self::names($articles, $ids, ($this->state['portableVersion'] ?? null) === 1);
     }
 
     /** What decides an address, from the public form of these subjects. */
-    private static function names(array $articles, array $ids): array
+    private static function names(array $articles, array $ids, bool $portable = false): array
     {
         $kinds = ['created_by'=>true, 'located_in'=>true, 'part_of'=>true];
         $rows = [];
         foreach (array_intersect_key($articles, $ids) as $id => $article) {
             $rows[$id] = ['id'=>$article['id'], 'title'=>$article['title'], 'type'=>$article['type'],
+                ...($portable && $article['type'] === 'Article' ? ['_leadRefs'=>$article['_leadRefs'] ?? [], 'lead'=>mb_substr($article['lead'] ?? '',0,320)] : []),
                 'relations'=>array_values(array_filter($article['relations'], static fn(array $edge): bool => isset($kinds[$edge['kind']]))),
-                'facts'=>array_values(array_filter($article['facts'], static fn(array $fact): bool => in_array($fact['presentation'] ?? null, ['year', 'release'], true)))];
+                'facts'=>$portable ? $article['facts'] : array_values(array_filter($article['facts'],
+                    static fn(array $fact): bool => in_array($fact['presentation'] ?? null, ['year', 'release'], true)))];
         }
         return $rows;
     }
@@ -415,15 +421,27 @@ final class PagePreparation
     }
 
     /** What decides the addresses of all these subjects, in both languages. */
-    private function bothLanguages(array $groups, bool $overlays): array
+    private function bothLanguages(array $groups, bool $overlays, ?array &$eligible = null): array
     {
         $rows = ['fr'=>[], 'en'=>[]];
         foreach ($groups as $group) {
             [$view] = $this->view($group, overlays: $overlays);
             $this->prior = $view['pageRegistry'] ?? [];
             $catalog = PageAdmission::catalog($view);
+            $ids = array_fill_keys($group, true);
             foreach (array_keys($rows) as $lang) {
-                $rows[$lang] += self::names(Subject::index(Visitor::project($catalog, $lang, false)), array_fill_keys($group, true));
+                $named = self::names(Subject::index(Visitor::project($catalog, $lang, false, $eligible !== null)), $ids, $eligible !== null);
+                $rows[$lang] += $named;
+                if ($eligible === null || array_intersect_key($named, $eligible[$lang]) === []) {
+                    continue;
+                }
+                // A title and type already identify a public reader-only page. No restricted fact may enter a path.
+                $export = Subject::index(Visitor::project($catalog, $lang, true, true));
+                foreach (array_intersect_key($named, $eligible[$lang]) as $id => $read) {
+                    if (!PagePaths::agrees($read, $export[$id] ?? null, $lang)) {
+                        unset($eligible[$lang][$id]);
+                    }
+                }
             }
         }
         return $rows;
@@ -434,13 +452,49 @@ final class PagePreparation
      *
      * @param list<string> $expected
      * @param array|null $view The records of the expected subjects and of their neighbours, under these changes.
+     * @param list<string> $portableIds Expected subjects explicitly selected for portable-v1 paths.
      */
-    public static function reserve(array $state, array $applied, array $expected, ?array &$view = null): array
+    public static function reserve(array $state, array $applied, array $expected, ?array &$view = null, array $portableIds = []): array
     {
-        $former = PageEdition::under($state, $applied);
+        if (array_diff($portableIds, $expected) !== []) {
+            throw new \InvalidArgumentException('Portable paths can only be reserved for expected subjects.');
+        }
+        if (($state['portableVersion'] ?? null) === 1) {
+            $known = ($state['pageRegistry']['fr']['byId'] ?? []) + ($state['pageRegistry']['en']['byId'] ?? []);
+            $portableIds = array_unique([...$portableIds, ...array_diff($expected, array_keys($known))]);
+        }
+        [$preparation, $rows, $eligible] = self::naming($state, $applied, $portableIds ? null : []);
+        [$view] = $preparation->view($expected);
+        $registry = $preparation->prior;
+        foreach (['fr', 'en'] as $lang) {
+            $pages = PageLibrary::build($view, $lang, false, $sources, ['ids'=>array_fill_keys($expected, true), 'rest'=>false, 'registry'=>self::UNPLACED, 'calendar'=>null])['pages'];
+            if (array_diff($expected, array_map('strval', array_keys($pages))) !== []) {
+                throw new \RuntimeException('Proposed article is unavailable.');
+            }
+            $selected = PagePaths::selection($rows[$lang], $lang, $registry[$lang] ?? [], $eligible[$lang] ?? [], $portableIds);
+            foreach (PagePaths::build($rows[$lang], $lang, $registry[$lang] ?? [], $selected) as $field => $entries) {
+                $registry[$lang][$field] = $entries + ($registry[$lang][$field] ?? []);
+            }
+        }
+        return $registry;
+    }
+
+    /** Inspect admitted names in bounded groups, without rendering the entire catalogue in one view. */
+    public static function inventory(array $state, array $applied): array
+    {
+        [$preparation, $rows, $eligible] = self::naming($state, $applied, null);
+        return [$preparation->prior, $rows, $eligible];
+    }
+
+    private static function naming(array $state, array $applied, ?array $portableIds): array
+    {
+        // Existing prepared names carry only the facts used by the legacy scheme.
+        $former = $portableIds === [] ? PageEdition::under($state, $applied) : null;
         $preparation = new self('fr', $former);
         [$first, $installed] = $preparation->open(new PageShelfWriter(tmpfile() ?: throw new \RuntimeException('Cannot prepare the addresses.')), $state, $applied, static function (): void {});
         $groups = [$first, ...array_chunk($installed, self::GROUP)];
+        $portableIds ??= [...$first, ...$installed];
+        $eligible = $portableIds === [] ? null : array_fill_keys(['fr', 'en'], array_fill_keys($portableIds, true));
         if (($applied['legacyOverlays'] ?? []) !== []) {
             $preparation->applied['originPaths'] = $preparation->originPaths($groups);
         }
@@ -456,21 +510,10 @@ final class PagePreparation
                 unset($installed[$n]);
             }
         }
-        foreach ($preparation->bothLanguages([$first, ...array_chunk($installed, self::GROUP)], true) as $lang => $made) {
+        foreach ($preparation->bothLanguages([$first, ...array_chunk($installed, self::GROUP)], true, $eligible) as $lang => $made) {
             $rows[$lang] = array_replace(array_intersect_key(array_fill_keys(array_merge(...$groups), []), $rows[$lang] + $made), $rows[$lang] + $made);
         }
-        [$view] = $preparation->view($expected);
-        $registry = $preparation->prior;
-        foreach (['fr', 'en'] as $lang) {
-            $pages = PageLibrary::build($view, $lang, false, $sources, ['ids'=>array_fill_keys($expected, true), 'rest'=>false, 'registry'=>self::UNPLACED, 'calendar'=>null])['pages'];
-            if (array_diff($expected, array_map('strval', array_keys($pages))) !== []) {
-                throw new \RuntimeException('Proposed article is unavailable.');
-            }
-            foreach (PagePaths::build($rows[$lang], $lang, $registry[$lang] ?? []) as $field => $entries) {
-                $registry[$lang][$field] = $entries + ($registry[$lang][$field] ?? []);
-            }
-        }
-        return $registry;
+        return [$preparation, $rows, $eligible];
     }
 
     /** Whether a page can be taken away whole, and its parts that can be. */
