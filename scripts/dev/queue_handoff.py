@@ -1,6 +1,7 @@
 """Hand off between two finite OS title campaigns on the same FORGE instance."""
 
 import argparse
+import fcntl
 from contextlib import closing
 import json
 import os
@@ -71,7 +72,11 @@ def records(previous, following):
     with closing(connect(forge.HOME, readonly=True)) as db:
         db.execute("BEGIN")
         ctx = Context(db, forge.HOME, ACTOR, "service")
-        return ctx.get(KIND, previous, optional=True), ctx.get(KIND, following, optional=True)
+        prior = ctx.get(KIND, previous, optional=True)
+        next_row = ctx.get(KIND, following, optional=True)
+        if prior and not next_row and prior["status"] == "supplied":
+            prior = dict(prior, admitted=[ctx.get(titles.KIND, key)["title"] for key in prior["ids"]])
+        return prior, next_row
 
 
 def check_pause():
@@ -156,12 +161,31 @@ def inspect(previous, spec):
     earlier.update(titles.plain(row["title"]) for row in prior["spec"].get("recover", []))
     if any(titles.plain(name) in earlier for batch in spec["waves"] for name in batch):
         raise Refused("The next list repeats a title from the previous campaign.")
+    if result == "ready":
+        admitted = prior["admitted"]
+        skipped = prior["excluded"]
+        accounted = admitted + [row["title"] for row in skipped]
+        if (len(accounted) != len(earlier) or set(map(titles.plain, accounted)) != earlier
+                or len(set(prior["ids"])) != len(admitted) or prior.get("offset", 0)
+                or any(row["reason"] != "Already open" and not titles.published_receipt(row["reason"])
+                       for row in skipped)):
+            raise Refused("Previous admissions and exclusions need reconciliation.")
     return {"result": result, "name": spec["name"], "previous": previous,
+            "admitted": len(prior["ids"]), "excluded": prior["excluded"],
             "remainingWaves": batch_count - prior["cursor"], "paused": os.path.lexists(forge.RESTS)}
 
 
 def handoff(previous, spec, max_wait):
-    deadline = time.monotonic() + max_wait
+    # A separate lock never holds up a service pause, restart or admission.
+    with (forge.RESTS.parent / "queue-handoff.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Refused("Another queue handoff is already active.") from None
+        return wait_for_intake(previous, spec, time.monotonic() + max_wait)
+
+
+def wait_for_intake(previous, spec, deadline):
     while True:
         remaining(deadline)
         check_pause()
@@ -169,7 +193,8 @@ def handoff(previous, spec, max_wait):
         if state["result"] == "already-registered":
             return state
         if state["result"] == "ready":
-            return submit(spec, deadline)
+            return dict(submit(spec, deadline), previous=previous,
+                        admitted=state["admitted"], excluded=state["excluded"])
         check_service()
         time.sleep(min(POLL_SECONDS, remaining(deadline), max(0, spec["until"] - time.time())))
 

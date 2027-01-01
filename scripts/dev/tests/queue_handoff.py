@@ -27,7 +27,7 @@ class HandoffTest(unittest.TestCase):
         self.now = 100
         self.spec = dict(name="next", until=180, recover=[], waves=[["Synthetic title"]])
         self.path.write_text(json.dumps(self.spec), encoding="utf-8")
-        self.prior = dict(status="supplied", cursor=1, spec=dict(until=170, waves=[["Prior"]]))
+        self.prior = dict(ids=["first"], admitted=["Prior"], excluded=[], status="supplied", cursor=1, spec=dict(until=170, waves=[["Prior"]]))
         self.record_patch = patch.object(handoff, "records", return_value=(self.prior, None))
         self.records = self.record_patch.start()
         patch.object(handoff, "connect", side_effect=AssertionError("Live OS store")).start()
@@ -73,6 +73,25 @@ class HandoffTest(unittest.TestCase):
                 self.assertIn("repeats a title", self.cli(mode)[2])
         self.popen.assert_not_called()
 
+    def test_exclusions_are_reconciled_without_counting_them_as_admissions(self):
+        for reason in ("Already open", handoff.titles.already("Prior")):
+            skipped = [{"title": "Prior", "reason": reason}]
+            self.records.return_value = (self.prior | dict(ids=[], admitted=[], excluded=skipped), None)
+            state = json.loads(self.cli("--submit")[1])
+            self.assertEqual((state["admitted"], state["excluded"]), (0, skipped))
+        self.popen.reset_mock()
+        for change in (dict(admitted=["Different"]), dict(ids=[], admitted=[]),
+                       dict(ids=[], admitted=[], excluded=[{"title":"Prior", "reason":"Unknown"}])):
+            self.records.return_value = self.prior | change, None
+            self.assertIn("reconciliation", self.cli("--submit")[2])
+        self.popen.assert_not_called()
+
+    def test_concurrent_handoff_refuses_before_submission(self):
+        with self.marker.with_name("queue-handoff.lock").open("a") as lock:
+            handoff.fcntl.flock(lock, handoff.fcntl.LOCK_EX)
+            self.assertIn("already active", self.cli("--submit")[2])
+        self.popen.assert_not_called()
+
     def test_simulation_validates_without_observing_os(self):
         for args in ((), ("--dry-run",)):
             code, out, err = self.cli(*args)
@@ -85,7 +104,7 @@ class HandoffTest(unittest.TestCase):
     def test_campaign_records_are_read_in_one_readonly_snapshot(self):
         db = Mock()
         context = Mock()
-        context.get.side_effect = [self.prior, None]
+        context.get.side_effect = [self.prior, None, {"title": "Prior"}]
         with patch.object(handoff, "connect", return_value=db) as connect, \
                 patch.object(handoff, "Context", return_value=context):
             self.record_patch.stop()
@@ -94,8 +113,8 @@ class HandoffTest(unittest.TestCase):
         db.execute.assert_called_once_with("BEGIN")
         db.close.assert_called_once()
         self.assertEqual([call.args for call in context.get.call_args_list],
-                         [(handoff.KIND, "prior"), (handoff.KIND, "next")])
-        self.assertTrue(all(call.kwargs == {"optional": True} for call in context.get.call_args_list))
+                         [(handoff.KIND, "prior"), (handoff.KIND, "next"), (handoff.titles.KIND, "first")])
+        self.assertTrue(all(call.kwargs == {"optional": True} for call in context.get.call_args_list[:2]))
 
     def test_invalid_inputs_are_refused_before_any_os_access(self):
         for change in (dict(recover=[{"id": "unfinished"}]), dict(until=True), dict(until=100),

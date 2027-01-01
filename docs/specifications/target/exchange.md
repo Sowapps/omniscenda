@@ -79,7 +79,7 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 
 ## Acquiring from any instance
 
-For consecutive authorized lists on the FORGE, count earlier pending titles once. Keep the application paused until the authorized resumption. Verify the preceding intake and live service before requesting further titles. Never infer additional subjects, recover a stopped title or repeat an uncertain submission.
+For consecutive authorized lists on the FORGE, count earlier pending titles once. Keep the application paused until the authorized resumption. Verify the preceding intake and live service before requesting further titles. Reconcile all admitted titles and separately report known exclusions for open or published titles. A discrepancy needs investigation. Serialize concurrent handoffs. Never infer additional subjects, recover a stopped title or repeat an uncertain submission.
 
 - A title is enough, inside or outside the programme. A title outside the programme gets its place from OS.
 - Launch now or at a chosen time. The schedule belongs to the project, not to an account.
