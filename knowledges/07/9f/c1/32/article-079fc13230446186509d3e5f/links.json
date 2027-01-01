@@ -1,9 +1,35 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "4d51bb6b0d32b9579791f6dee8c152becba6577432f6211279e18d387b726679": [
+      [
+        215,
+        221,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "57647b302f0ecc25584c7bf96d60a82c5cb6263a8a7b56040ec12268966c3300": [
+      [
+        288,
+        295,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "87480d27a86f4938a928693a67942a30c24faec97b59c37caa47c93fb8540b0b": [
+      [
+        1085,
+        1092,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Pendule simple",
+    "proper": false,
     "forms": [
+      "Pendule simple",
+      "pendules simples",
       "pendule mathématique"
     ]
   }
