@@ -40,6 +40,11 @@ with tempfile.TemporaryDirectory(prefix="os-slug-", dir="/tmp") as directory:
         assert result["changes"]["fr"][0]["target"] == target
         run("rollback", result["receipt"])
     assert run("types", "list")["active"] == 0 and not run("log")["undo"]
+    draft = json.loads((app / "manual/slug-definitions.json").read_text())
+    draft["base"] = 1
+    receipt = run("types", "check", data=draft)["receipt"]
+    run("types", "save", receipt, data=draft)
+    assert run("types", "show", "2")["types"] == draft["types"]
     data = lab / "instance/data"
     data.chmod(0o770)
     run("types", "list", error="owner")

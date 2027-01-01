@@ -105,9 +105,20 @@ final class SlugCatalog
             throw new InvalidArgumentException('Use types list, show [N], check or save RECEIPT.');
         }
         $input = in_array($action, ['check','save'], true) ? self::input() : null;
-        return (new Store($home . '/data'))->transaction(static function (array &$state) use ($home, $action, $input, $args) {
+        $result = (new Store($home . '/data'))->transaction(static function (array &$state) use ($home, $action, $input, $args) {
             return self::handle($state, $home, $action, $input, $args[1] ?? null);
         });
+        if ($action === 'show') {
+            // PHP associative decoding maps both {} and [] to an empty array.
+            foreach ($result['types'] as &$type) {
+                foreach ($type['examples'] as &$example) {
+                    $example['facts'] = (object)$example['facts'];
+                }
+                unset($example);
+            }
+            unset($type);
+        }
+        return $result;
     }
 
     public static function input(): array
