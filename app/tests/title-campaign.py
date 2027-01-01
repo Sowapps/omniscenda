@@ -86,6 +86,31 @@ class Campaign(unittest.TestCase):
         for change in (dict(load=1.6),dict(disk=None),dict(disk=18),dict(freeMiB=1200),dict(quotaUsed=81)):
             self.assertEqual(host_room.spacing(dict(sample,**change),30,60),60)
 
+    def test_partial_wave_resumes_at_first_unsupplied_item(self):
+        self.register()
+        with patch.object(titles,"WAITING",1):
+            self.assertEqual(self.refill(),"supplied-wave")
+            self.assertEqual(self.refill(),"queue-full")
+        self.assertEqual(self.refill(),"supplied-wave")
+        status = self.store(lambda ctx:campaign.summarize(ctx,self.spec["name"]))
+        self.assertEqual([row["title"] for row in status["rows"]],["X","Y"])
+
+    def test_precise_request_preserves_its_meaning(self):
+        titles.catalogue.return_value.lights.return_value = [dict(title="Name",lang="fr")]
+        self.store(lambda ctx:ctx.save(titles.KIND,"given",dict(
+            status="interrupted", at=12, title="Name", meaning="A particular subject")))
+        self.spec["recover"]=[dict(id="given",title="Name",revision=1)]
+        self.register()
+        self.assertEqual(self.store(lambda ctx:ctx.get(titles.KIND,"given"))["meaning"],"A particular subject")
+
+    def test_outage_is_not_authority_to_replace_a_draft(self):
+        row = self.store(lambda ctx:ctx.save(titles.KIND,"draft",dict(
+            status="running",holder=self.service.holder,title="Draft",at=12)))
+        self.service.probe = lambda:dict(available=False)
+        self.service.pulse = lambda:None
+        self.service.refuse(row,"the first draft was interrupted (timeout). Inspect the receipt before resuming")
+        self.assertEqual(self.store(lambda ctx:ctx.get(titles.KIND,"draft"))["status"],"interrupted")
+
     def test_reconsidering_is_not_a_choice(self):
         alternatives=[dict(meaning="Premier sens.",qualifier="rivière"),
                       dict(meaning="Autre sens.",qualifier="commune")]

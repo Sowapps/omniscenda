@@ -433,7 +433,9 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
     title = " ".join(title.split())
     need(0 < len(title) <= 200 and title.isprintable(), "give a title of 200 characters at most")
     from v1_editorial import EXPECTED
-    need(tokens >= EXPECTED, "token limit reached before title selection")
+    need(tokens > 0, "token limit reached before title selection")
+    if tokens < EXPECTED:
+        say(f"title selection: {tokens:,} tokens left, estimated {EXPECTED:,}")
     source = exchange.current()
     catalogue = Catalogue(source, exchange.origin)
     identity = title_id(title)

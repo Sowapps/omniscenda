@@ -510,8 +510,10 @@ class Service:
         interrupted = bool(check) or message.startswith(("token limit reached", "time limit reached", "the first draft was interrupted",
                                            "OS refused to start", "preparation refused", "OS stopped:",
                                            "publication receipt unresolved", "study mandate renewal required"))
+        # A provider refusal before drafting can wait for renewal. Losing the provider
+        # after another interruption is not authorization to replace submitted work.
         waiting = (not self.model["available"] and not titles.published_receipt(message)
-                   and (check or not interrupted or message.startswith("the first draft was interrupted")))
+                   and (check or not interrupted or message == "the first draft was interrupted (rate limit)"))
         if waiting:
             self.close(row["id"], status="queued", reason=titles.readable(reason), begun=True)
         else:

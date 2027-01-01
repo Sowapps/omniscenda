@@ -47,8 +47,10 @@ def register(ctx, spec):
     require(len(current) + sum(r["status"]=="interrupted" for r in original)
             <= titles.WAITING, "Insufficient queue space")
     known = list(titles.published(titles.catalogue(ctx.home)))
+    precise = {r["title"] for r in original if r.get("meaning")}
     for name in names:
-        titles.reject_published(known, name, require)
+        if name not in precise:
+            titles.reject_published(known, name, require)
     for row in original:
         # Keep the request and its existing study. No supervisor-supplied meaning.
         queued = dict(row, status="queued", at=ctx.now, reason="", begun=True)
@@ -96,13 +98,21 @@ def advance(ctx, capacity, windows, ready, running):
     if ready >= target:
         return "buffered"
     wave = spec["waves"][cursor]
+    offset = campaign.get("offset",0)
     submit = Context(ctx.db,ctx.home,ctx.actor,"K02",ctx.domain,ctx.now)
     # A title can be covered by another instance between approval and intake.
     # Keep unrelated titles moving, and make the exclusion visible separately.
     known = list(titles.published(titles.catalogue(ctx.home)))
-    busy = {titles.plain(row["title"]) for row in titles.active(ctx)}
+    opened = list(titles.active(ctx))
+    busy = {titles.plain(row["title"]) for row in opened}
+    room = titles.WAITING - len(opened)
+    if room <= 0:
+        return "queue-full"
     accepted, excluded = [], []
-    for name in wave:
+    for name in wave[offset:]:
+        if len(accepted) >= room:
+            break
+        offset += 1
         try:
             require(titles.plain(name) not in busy, "Already open", 409)
             titles.reject_published(known,name,require)
@@ -114,9 +124,11 @@ def advance(ctx, capacity, windows, ready, running):
     if accepted:
         result = titles.handle(submit, {"titles":accepted})
         ids = [row["id"] for row in result["items"]]
-    updated = dict(campaign, cursor=cursor+1, ids=campaign["ids"]+ids, excluded=campaign["excluded"]+excluded,
+    if offset == len(wave):
+        cursor, offset = cursor+1, 0
+    updated = dict(campaign, cursor=cursor, offset=offset, ids=campaign["ids"]+ids, excluded=campaign["excluded"]+excluded,
                    batches=campaign["batches"]+[dict(at=ctx.now, ids=ids, target=target, ready=ready)])
-    if cursor + 1 == len(spec["waves"]):
+    if cursor == len(spec["waves"]):
         updated["status"] = "supplied"
     ctx.save(KIND,campaign["id"],updated,campaign["revision"])
     return "supplied-wave"

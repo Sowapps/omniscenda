@@ -44,6 +44,8 @@ For interrupted manual resumes, retain the two regression cases for a missing co
 
 ### Explain and sustain an authorized campaign
 
+Confirm [partial waves and authorized recovery](../current/acquisition.md#bounded-title-campaigns) with concurrent requests and a service restart. Compare warned and unmeasured steps against real costs.
+
 The FORGE operator can submit a finite list of waves alongside pinned, unfinished requests. The ordinary OS writer must reconcile against the serving catalogue, retain request identity across recovery and supply only those waves. Verify safe replay, new eligible work after interruption, explicit pause, duplicate titles, provider renewal, real exhaustion and an ambiguous title with more than one credible meaning. A supplied campaign can still have unfinished requests.
 
 Keep the [queue identity check](../current/acquisition.md#forge-acquisition-statistics-and-continuity) effective during automatic refill and concurrent removal of a waiting request.
