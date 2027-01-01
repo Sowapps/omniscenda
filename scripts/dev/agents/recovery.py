@@ -250,15 +250,20 @@ def reconcile(state, issue, stopped):
         return recovered
 
 
-def reconciled_state(state, issue, status, stopped):
-    """Return the verified client outcome for the status snapshot, without writing."""
+def reconciled_result(state, issue, status, stopped):
+    """Return the verified client receipt for this idle attempt, without writing."""
     try:
         with current_terminal(state, issue) as (attempt, raw):
             existing = read(attempt/'reconciled.json')
             if status == read(attempt/'running.json'):
                 recovered = verified_result(attempt, issue, raw, stopped)
                 if existing == record_bytes(recovered):
-                    return recovered['client_state']
+                    return recovered
     except (OSError, ValueError, TypeError, KeyError, RecursionError):
         pass
     return None
+
+
+def reconciled_state(state, issue, status, stopped):
+    receipt = reconciled_result(state, issue, status, stopped)
+    return receipt and receipt['client_state']

@@ -2,6 +2,8 @@
 
 ## FORGE acquisition statistics and continuity
 
+The continuous writer records its decisions in a private two-file journal (4 MiB each). The [slot report](../../../scripts/dev/README.md#hourly-statistics) uses the recorded primary reason once per place between consecutive decisions of the same process, with concurrent constraints available separately. It leaves unobserved intervals, restarts, invalid records, gaps over two pulses and the open tail unknown. These are intervals between decisions, not precise worker exit times. Slot activity requires matching live ownership and a recent record. An observation write failure is reported separately from the work.
+
 The [supervisor report](../../../scripts/dev/README.md#hourly-statistics) reads the private OS title queue. It groups creation receipts by local hour and separates partial periods, parallel activity, deliveries, interruptions, refusals, outstanding choices and stops. A distinct delivery counts once. Duration and tokens describe delivered records with available measurements. Coverage uses the latest recorded attempts. The projection is advisory and never adds work.
 
 A [bounded watch](../../../scripts/dev/README.md#overnight-continuity) can sample disk pressure, load and writer state on the FORGE. It may restore the OS service for the same remaining requests through the automatic start path. A changed scope, explicit pause, empty queue or deadline ends the watch. The service remains the sole owner of admission, editorial work and exchange. Missing historical samples remain unknown. A service lock and a recent pulse are required to confirm a live count.

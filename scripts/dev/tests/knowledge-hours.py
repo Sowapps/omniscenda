@@ -23,6 +23,32 @@ def analyze(*rows, now=7200, live=True, samples=()):
 
 
 class Stats(unittest.TestCase):
+    def test_decisions_never_double_count_or_bridge_gaps(self):
+        events = [dict(service="worker", at=t, slots=["working", "cpu", "cpu"], constraints=["cpu","disk"])
+                  for t in (0, 30, 120)]
+        events.extend([None, dict(service="next", at=140, slots=["empty"] * 3)])
+        data = stats.admissions.intervals(events, 5, 151, 3, 30)
+        self.assertEqual(data["slotSeconds"][1], {"cpu":25, "unknown":121})
+        self.assertEqual(data["invalid"], 1)
+        self.assertEqual(sum(sum(row.values()) for row in data["slotSeconds"]), 3 * 146)
+        self.assertIsNone(stats.admissions.intervals(events, 0, 220, 3, 30)["last"])
+
+    def test_live_and_absent_slot_evidence(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(stats.forge, "HOME", Path(directory)):
+            stats.admissions.append(Path(directory), dict(at=BASE, service="one", positions={"q":1},
+                                    slots=["disk", "working", "disk"]))
+            live = row("q", -10, 0, status="running", holder="one")
+            observed = dict(active=1, writer=True)
+            with patch.object(stats, "observation", return_value={"attempts":[{"stage":"review"}]}):
+                result = stats.slot_report([live], observed, BASE+5, 1)
+            self.assertEqual(result["slots"][1]["stage"], "review")
+            self.assertEqual(result["slots"][1]["seconds"], 15)
+            self.assertEqual(stats.slot_report([], observed, BASE+5, 1)["slots"][1]["state"], "unknown")
+
+    def test_peak_spans_clock_hours_and_excludes_left_boundary(self):
+        data = analyze(row("one", 0, 100), row("two", 200, 3580), row("three", 300, 3700))
+        self.assertEqual(data["rollingHour"]["count"], 2)
+
     def test_overlap_partial_and_cost(self):
         data = analyze(row("a", 0, 3000, tokens=120, seconds=2990), row("b", 300, 3300),
                        row("c", 3600, 6400, tokens=25), now=6500)

@@ -29,6 +29,7 @@ from study_run import DEFAULTS, adopt, end  # noqa: E402
 from v1_core import Context, Problem, connect  # noqa: E402
 import activity  # noqa: E402
 import host_room  # noqa: E402
+import admissions  # noqa: E402
 import exchange_control  # noqa: E402
 import study_run  # noqa: E402
 import v1_questions as questions  # noqa: E402
@@ -71,6 +72,8 @@ class Service:
         if self.writer_limit < 0:
             raise ValueError("Invalid writer limit")
         self.holder = secrets.token_hex(8)
+        self.positions = {}
+        self.admission_problem = False
         self.model = dict(available=False, blockers=["not checked yet"])
 
     @staticmethod
@@ -519,21 +522,70 @@ class Service:
         for key, thread in list(self.working.items()):
             if not thread.is_alive():
                 del self.working[key]
+                self.positions.pop(key, None)
         self.pulse()
         now = self.clock()
-        if self.writer_limit and len(self.working) >= self.writer_limit:
+        event = dict(service=self.holder, at=int(now), limit=self.writer_limit, primary="error",
+                     constraints=[], eligible=None, future=None)
+        try:
+            return self.admit(now, event)
+        finally:
+            size = self.writer_limit or len(self.working) + 1
+            free = "cadence" if event["primary"] == "started" else event["primary"]
+            event["slots"] = [free] * size
+            event["positions"] = dict(self.positions)
+            for index in self.positions.values():
+                event["slots"][index] = "working"
+            try:
+                admissions.append(self.home, event)
+                self.admission_problem = False
+            except (OSError, ValueError):
+                if not self.admission_problem:
+                    self.say("Admission observations unavailable")
+                self.admission_problem = True
+
+    def admit(self, now, event):
+        count = len(self.working)
+        windows = self.model.get("windows")
+        reasons = event["constraints"]
+        if self.writer_limit and count >= self.writer_limit:
+            reasons.append("parallelism")
+        if self.tidying():
+            reasons.append("maintenance")
+        event["settle"] = SETTLE
+        if count and now - self.launched < event["settle"]:
+            reasons.append("cadence")
+        if count and activity.busy(self.home, now):
+            reasons.append("interactive")
+        if self.room is host_room.refusal:
+            conditions, event["host"] = host_room.assess(count, windows)
+            reasons.extend(conditions)
+        elif self.room(count, windows):
+            reasons.append("host")
+        if self.edition_held():
+            reasons.append("edition")
+        first, ready, future = self.store(lambda ctx: titles.waiting(ctx, self.working), readonly=True)
+        event.update(eligible=ready, future=future)
+        if self.closing.is_set():
+            reasons.insert(0, "stopping")
+        elif first is None:
+            reasons.insert(0, "scheduled" if future else "empty")
+        if reasons:
+            event["primary"] = reasons[0]
+            # Keep the client and scheduler health pulse fresh on an idle instance.
+            if reasons == ["empty"] or reasons == ["scheduled"]:
+                self.take(selected=(first,))
             return False
-        reason = ("the knowledges are put in order" if self.tidying() else "the last one has just begun" if self.working and now - self.launched < SETTLE else
-                  "someone works here" if self.working and activity.busy(self.home, now) else self.room(len(self.working), self.model.get("windows")))
-        if reason:
-            return False
-        row = self.take()
+        row = self.take(selected=(first,))
         if isinstance(row, bool):
+            event["primary"] = "claim-changed" if row else ("edition" if self.edition_held() else "provider")
             return row
-        self.launched = now
+        self.launched = self.clock()
         thread = threading.Thread(target=self.write, args=(row,), name=row["id"])
+        self.positions[row["id"]] = next(i for i in range(count + 1) if i not in self.positions.values())
         self.working[row["id"]] = thread
         thread.start()
+        event.update(primary="started", at=int(self.launched))
         self.say(f"{len(self.working)} at work")
         return False
 
@@ -570,7 +622,7 @@ class Service:
             if role == "both":
                 self.sign(publication=result)
 
-    def take(self):
+    def take(self, *, selected=None):
         """The next title, marked as taken here. True asks for another look, False for a rest. A cut one comes first, because its text is already paid."""
         if self.edition_held():
             return False
@@ -580,7 +632,7 @@ class Service:
             if now - self.probed >= PROBE:
                 self.model, self.probed = self.probe(), now
             self.pulse()
-            row = self.next()
+            row = self.next() if selected is None else selected[0]
             successful = True
         finally:
             if exchange_control.configured(self.home):

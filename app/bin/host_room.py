@@ -42,19 +42,25 @@ def processors():
         return float(os.cpu_count() or 1)
 
 
-def refusal(running, windows=None):
-    """Why no other writing should start beside those at work, or None. The first one only waits for a host that is not saturated."""
+def assess(running, windows=None):
+    """One measurement for both admission and its evidence, in decision order."""
     load, cores = os.getloadavg()[0], processors()
-    if not running:
-        return f"load {load:.1f} for {cores:.0f} processors" if load >= cores else None
     free, disk = memory(), waiting()
-    if load >= cores * SHARE:
-        return f"load {load:.1f} for {cores:.0f} processors"
-    if free < MEMORY:
-        return f"{free} MiB free"
-    if disk is not None and disk > WAITS:
-        return f"disk busy {disk:.0f} % of the time"
-    used = max((row["used"] for row in (windows or {}).values()), default=0)
-    if 100 - used < QUOTA * (running + 1):
-        return f"quota used at {used} %"
-    return None
+    used = max((row["used"] for row in (windows or {}).values()), default=None)
+    limit = cores * SHARE if running else cores
+    reserve = QUOTA * (running + 1)
+    reasons = {}
+    if load >= limit:
+        reasons["cpu"] = f"load {load:.1f} for {cores:.0f} processors"
+    if running and free < MEMORY:
+        reasons["memory"] = f"{free} MiB free"
+    if running and disk is not None and disk > WAITS:
+        reasons["disk"] = f"disk busy {disk:.0f} % of the time"
+    if running and used is not None and 100 - used < reserve:
+        reasons["quota"] = f"quota used at {used} %"
+    return reasons, dict(load=load, cpuLimit=limit, freeMiB=free, minMiB=MEMORY,
+                         disk=disk, diskLimit=WAITS, quotaUsed=used, reserve=reserve)
+
+
+def refusal(running, windows=None):
+    return next(iter(assess(running, windows)[0].values()), None)

@@ -239,10 +239,25 @@ def doubt(ctx, found):
                                              choices=[found["right"], dict(keep=True)]))
 
 
+def waiting(ctx, working=()):
+    """Count eligible and future rows in the same indexed pass as selection."""
+    first = None
+    ready = future = 0
+    for row in active(ctx, ("running", "queued")):
+        if row["id"] in working:
+            continue
+        if row["status"] != "running" and row["at"] > ctx.now:
+            future += 1
+            continue
+        ready += 1
+        rank = (row["status"] != "running", not row.get("begun"), not row.get("questions"), row["at"], row["id"])
+        if first is None or rank < best:
+            first, best = row, rank
+    return first, ready, future
+
+
 def due(ctx, working=()):
-    """The next title to acquire. A run that was cut comes first, because its text is already paid, then what a question waits for."""
-    rows = (row for row in active(ctx, ("running", "queued")) if row["id"] not in working and (row["status"] == "running" or row["at"] <= ctx.now))
-    return min(rows, key=lambda row: (row["status"] != "running", not row.get("begun"), not row.get("questions"), row["at"], row["id"]), default=None)
+    return waiting(ctx, working)[0]
 
 
 def readable(reason):

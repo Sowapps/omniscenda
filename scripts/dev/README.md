@@ -1,5 +1,19 @@
 # Supervision scripts
 
+## Find a tool by operation
+
+Start with the intended result. Keep the invocation in its owning guide and link it here when a new operation becomes reusable.
+
+| I need to | Start here |
+|---|---|
+| Record evidence, restore the active list, prepare a card | [Tracking and decisions](tracking/README.md) |
+| Explain a free slot, compare delivery rates or inspect a stage | [Hourly statistics](#hourly-statistics) |
+| Explain a failed title or check a recovery | [Diagnose acquisitions](#diagnose-acquisitions) |
+| Monitor an approved queue and restore its service | [Overnight continuity](#overnight-continuity) |
+| Launch an independent assignment or verify a lost coordinator | [Agent operations](agents/README.md) |
+| Measure tokens and context events | [Mission usage](agents/usage.md) |
+| Check a product change, catalogue or release | [Choose a check](../../tools/dev/README.md#choose-a-check) |
+
 Run from the repository root. Everything the operator or the supervisor launches to open, check or hand over the project is tracked here. Adapted from the SoHub development guide at b76a18a.
 
 | Command | Purpose and limits |
@@ -56,6 +70,8 @@ The launcher works from any directory and through a link. It is the only command
 They use disposable clients and contact no provider. Select the relevant checks and run one at a time.
 
 ## Hourly statistics
+
+Run `python3 -IB scripts/dev/knowledges.py stats --slots 60` for current assignments, stages and per-place seconds by decision over the last hour. Select 1–1440 minutes. The command also shows distinct deliveries over the last hour and the best rolling hour in the selected history. A present service with no fresh matching evidence reports unknown positions. A pressure reading taken later cannot explain an earlier refusal.
 
 Use `python3 -IB scripts/dev/knowledges.py stats` for current status, the timeline, 24 local-hour groups and a conditional queue projection. Add `--days N` for 1 to 366 days of elapsed hours plus the current partial hour (default 14), or `--csv` for aggregate comparable hours without titles. Keep the JSON private. This read-only FORGE command does not call a model. Run `python3 -IB scripts/dev/tests/knowledge-hours.py` for the offline cases.
 

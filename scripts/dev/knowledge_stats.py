@@ -13,8 +13,9 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import knowledge_watch as watch
-from acquisition_report import explain
-from knowledge_service import Service
+from acquisition_report import explain, observation
+from knowledge_service import Service, PULSE
+import admissions
 import knowledges as forge
 import v1_titles as titles
 
@@ -85,6 +86,7 @@ def metrics(events, samples):
 def analyze(rows, samples, now, start, live):
     spans, outcomes, observations = defaultdict(list), defaultdict(list), defaultdict(list)
     delivered = set()
+    times = []
     duplicates = 0
     for s in samples:
         observations[s["at"] // HOUR].append(s)
@@ -103,6 +105,7 @@ def analyze(rows, samples, now, start, live):
                 duplicates += 1
                 continue
             delivered.add(identity)
+            times.append(end)
         began = r.get("started")
         if began and began < end and state != "queued":
             for k in range(max(start, began) // HOUR, end // HOUR + 1):
@@ -131,7 +134,15 @@ def analyze(rows, samples, now, start, live):
                     parallelMean=average(sum(b - a for a, b in spans[k]) / HOUR for k in keys), **data)
 
     groups = [dict(hour=h, **combine(comparable[h])) for h in range(24)]
+    left = 0
+    peak = dict(count=0, ending=None)
+    for right, t in enumerate(times):
+        while times[left] <= t - HOUR:
+            left += 1
+        if right + 1 - left > peak["count"]:
+            peak = dict(count=right + 1 - left, ending=local(t).isoformat())
     return dict(since=local(start).isoformat(), asOf=local(now).isoformat(), minActiveSeconds=MIN_ACTIVE,
+                rollingHour=peak, lastHour=sum(t > now - HOUR for t in times),
                 duplicateReceipts=duplicates, allOutcomes=metrics([r for v in outcomes.values() for r in v], samples),
                 comparable=combine([k for keys in comparable.values() for k in keys]),
                 byHour=groups, timeline=records)
@@ -163,7 +174,32 @@ def projection(data, now, remaining):
     return None
 
 
-def snapshot(days):
+def slot_report(rows, observed, now, minutes):
+    log = admissions.intervals(admissions.records(forge.HOME), now - minutes * 60, now, 3, PULSE)
+    latest = log["last"]
+    live = {r["id"]: r for r in rows if r["status"] == "running"}
+    confirmed = observed["active"] is not None
+    if not (latest and confirmed and set(latest.get("positions", {})) == set(live)
+            and all(row.get("holder") == latest["service"] for row in live.values())):
+        latest = log["last"] = None
+    idle = "unknown" if observed.get("writer", True) else ("paused" if forge.RESTS.exists() else "service-off")
+    slots = [dict(slot=i + 1, state=idle) for i in range(3)]
+    if latest:
+        for item, reason in zip(slots, latest["slots"]):
+            item["state"] = reason
+        for key, index in latest["positions"].items():
+            row = live[key]
+            try:
+                steps = observation(forge.PLACE, row).get("attempts", [])
+                stage = steps[-1].get("stage") if steps else None
+            except (OSError, ValueError, KeyError, TypeError, IndexError):
+                stage = None
+            slots[index].update(title=row["title"], stage=stage, since=local(row["started"]).isoformat(),
+                                seconds=now-row["started"])
+    return dict(**log, slots=slots)
+
+
+def snapshot(days, minutes=60):
     now = int(time.time())
     start = (now // HOUR - days * 24) * HOUR
     service = Service(forge.HOME)
@@ -185,6 +221,7 @@ def snapshot(days):
     remaining = sum(r["status"] in ("running", "queued") and not r.get("complete") and not r.get("move")
                     for r in rows)
     data["projection"] = projection(data, now, remaining) if confirmed else None
+    data["admissions"] = slot_report(rows, observed, now, minutes)
     return data
 
 
@@ -192,8 +229,14 @@ def main(args):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--days", type=int, default=14, choices=range(1, 367), metavar="1..366")
     parser.add_argument("--csv", action="store_true", help="Aggregate by local clock hour, without titles")
+    parser.add_argument("--slots", type=int, metavar="MINUTES", choices=range(1, 1441),
+                        help="Show three places and time by reason over the selected interval only")
     opts = parser.parse_args(args)
-    data = snapshot(opts.days)
+    data = snapshot(opts.days, opts.slots or 60)
+    if opts.slots:
+        print(json.dumps({key:data[key] for key in ("current", "admissions", "lastHour", "rollingHour")},
+                         ensure_ascii=False, allow_nan=False))
+        return
     if opts.csv:
         fields = [k for k in data["byHour"][0] if k != "causes"]
         writer = csv.DictWriter(sys.stdout, fieldnames=fields, extrasaction="ignore")
