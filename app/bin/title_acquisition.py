@@ -57,7 +57,7 @@ class Programme:
     def find(self, title):
         return next((row for row in self.subjects if plain(row["subject_fr"]) == plain(title)), None)
 
-    def place(self, title, invoke, usage, precision=None):
+    def place(self, title, invoke, usage, precision=None, previous=None):
         """The subject that the title means, and its place. The programme knows its own subjects, a precision given with the request comes before it.
 
         The second reader of a clinical subject never depends on that place alone. A doubt is enough, and a word such as « traitement » is looked at twice.
@@ -65,7 +65,7 @@ class Programme:
         planned = None if precision else self.find(title)
         row = planned and next(row for row in self.rows if row["group"] == planned["group"])
         try:
-            found = subjects.senses(title, invoke, usage, precision=precision, place=row and dict(domain=row["domain_fr"], topic=row["topic_fr"]), topics=None if row else self.rows)
+            found = subjects.senses(title, invoke, usage, precision=precision, place=row and dict(domain=row["domain_fr"], topic=row["topic_fr"]), topics=None if row else self.rows, previous=previous)
             if row is None:
                 need(1 <= found["topic"] <= len(self.rows), "no place was chosen for this title")
                 row = self.rows[found["topic"] - 1]
@@ -243,7 +243,7 @@ def discovery_cost(old, usage):
     return dict(tokens=old.get("tokens", 0) + actual, counted=old.get("counted", old.get("tokens", 0)) + debit)
 
 
-def outline(folder, article, base, invoke, seconds, tokens):
+def outline(folder, article, base, invoke, seconds, tokens, warn=None):
     """Keep the plan with this study, including across a failure before the first draft."""
     path = folder / "outline.json"
     subject = {k: article[k] for k in ("title", "meaning", "revision") if k in article}
@@ -255,8 +255,16 @@ def outline(folder, article, base, invoke, seconds, tokens):
         if "plan" in old:
             return old
     from v1_editorial import EXPECTED, UNMEASURED
-    need(seconds >= 60, "time limit reached before discovery")
-    need(tokens - old.get("counted", 0) >= EXPECTED + UNMEASURED, "token limit reached before discovery and first draft")
+    remaining = tokens - old.get("counted", 0)
+    need(seconds > 0, "time limit reached before discovery")
+    need(remaining > 0, "token limit reached before discovery")
+    warning = dict(stage="discovery and draft")
+    if seconds < 120:
+        warning["time"] = dict(remaining=seconds, requested=120)
+    if remaining < EXPECTED + UNMEASURED:
+        warning["tokens"] = dict(remaining=remaining, estimated=EXPECTED + UNMEASURED, roles=1)
+    if warn and len(warning) > 1:
+        warn(warning)
     usage = {}
     try:
         plan = scope.plan(subject, invoke, usage, min(seconds, 120))
@@ -415,7 +423,7 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
 
 
 def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=None, say=print, run=StudyRun,
-            complete=False, request=None, target=None, meaning=None, cover=None):
+            complete=False, request=None, target=None, meaning=None, cover=None, previous=None):
     """Write one knowledge. `place` holds the private studies, beside the instance and never in the code."""
     started = time.time()
     for name, value in DEFAULTS.items():
@@ -472,7 +480,7 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
                     row = next(row for row in Programme(exchange.release, catalogue.dossiers()).rows if row["placement"] == place_["group"])
                     article = dict(id=identity, title=title, expected=f"{title}, {row['domain_fr']} / {row['topic_fr']}")
                 else:
-                    place_ = choose(catalogue, exchange.release, title, folder, invoke, meaning)
+                    place_ = choose(catalogue, exchange.release, title, folder, invoke, meaning, previous)
                     identity = study_of(place_)
                     folder = Path(place) / "studies" / identity
                     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -519,7 +527,7 @@ def study_of(chosen):
     return "title-" + hashlib.sha256(f"{plain(chosen['title'])}\n{chosen['meaning']}".encode()).hexdigest()[:24]
 
 
-def choose(catalogue, release, title, folder, invoke, precision=None):
+def choose(catalogue, release, title, folder, invoke, precision=None, previous=None):
     """The subject, its place and its title, asked once. A qualifier is added only when another subject already bears the name."""
     chosen = sense_path(folder, precision)
     if chosen.exists():
@@ -530,7 +538,7 @@ def choose(catalogue, release, title, folder, invoke, precision=None):
     if not precision:
         reject_published(published(catalogue), title, need)
     known, usage = catalogue.dossiers(), {}
-    found = Programme(release, known).place(title, invoke, usage, precision)
+    found = Programme(release, known).place(title, invoke, usage, precision, previous)
     # Carry the canonical public sense into the independent final subject check.
     # A model's paraphrase must not become a new destination or leak a private precision.
     from knowledge_destinations import pending
@@ -549,7 +557,8 @@ def write_title(article, exchange, folder, place, started, minutes, tokens, invo
     study_run = run(article, started, folder, place, lambda text, **_: say(text))
     cost = counted = 0
     if (folder / "outline.json").exists() or not (study_run.state.get("homes") or study_run.state.get("delivered")):
-        planned = outline(folder, article, base, invoke, int(started + minutes * 60 - time.time()), tokens - placement_tokens)
+        planned = outline(folder, article, base, invoke, int(started + minutes * 60 - time.time()),
+                          tokens - placement_tokens, getattr(study_run, "warn", None))
         article["outline"], cost = planned["plan"], planned["tokens"]
         counted = planned.get("counted", cost)
     if not study_run.state.get("delivered"):
@@ -591,6 +600,7 @@ def main():
     parser.add_argument("--tokens", type=int, default=TOKENS)
     parser.add_argument("--complete", action="store_true", help="Complete a readable published title.")
     parser.add_argument("--meaning", help="Which subject the title means, when several bear it.")
+    parser.add_argument("--reconsider", action="store_true", help="Read earlier sense alternatives from standard input")
     parser.add_argument("--cover", help="One thing that readers asked for, to explain among the rest.")
     parser.add_argument("--request", help="Keep the study under this scheduled request ID.")
     parser.add_argument("--target", help="Published identity selected by the request.")
@@ -600,7 +610,8 @@ def main():
         home = Path(args.home or os.environ["OS_PRIVATE_HOME"])
         exchange = Exchange(home, say=lambda text: print(text, flush=True))
         done = acquire(args.title, exchange, home.parent, tokens=args.tokens, say=lambda text: print(text, flush=True),
-                       complete=args.complete, request=args.request, target=args.target, meaning=args.meaning, cover=args.cover)
+                       complete=args.complete, request=args.request, target=args.target, meaning=args.meaning, cover=args.cover,
+                       previous=json.load(sys.stdin) if args.reconsider else None)
         print("ACQUIRED " + json.dumps(done, ensure_ascii=False))
     except subjects.Choose as question:
         sys.exit("CHOOSE " + json.dumps(question.choices, ensure_ascii=False))

@@ -38,6 +38,7 @@ def intervals(events, start, end, slots, pulse):
     previous = None
     cursor = start
     lost = 0
+    earlier = []
     for event in events:
         if (not isinstance(event, dict) or type(event.get("at")) is not int
                 or not isinstance(event.get("service"), str) or not isinstance(event.get("slots"), list)
@@ -48,6 +49,8 @@ def intervals(events, start, end, slots, pulse):
         t = event["at"]
         if t > end:
             break
+        if t >= start and event.get("primary") == "started" and event.get("fixedWait"):
+            earlier.append(event["fixedWait"])
         if previous and t < previous["at"]:
             previous = None
             lost += 1
@@ -62,4 +65,5 @@ def intervals(events, start, end, slots, pulse):
     last = previous if previous and end - previous["at"] <= 2 * pulse else None
     for total in totals:
         total["unknown"] += end - start - sum(total.values())
-    return dict(last=last, invalid=lost, slotSeconds=totals, start=start, end=end)
+    return dict(last=last, invalid=lost, slotSeconds=totals, start=start, end=end,
+                earlierAdmissions=len(earlier), avoidedFixedWaitSeconds=sum(earlier))

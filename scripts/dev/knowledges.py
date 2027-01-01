@@ -291,6 +291,29 @@ def told(row):
 
 
 def main():
+    if sys.argv[1:2] == ["campaign"]:
+        import v1_titles
+        from knowledge_service import Service
+        import title_campaign
+        parser = argparse.ArgumentParser(description="Manage one bounded OS title campaign")
+        parser.add_argument("operation", choices=("submit","report"))
+        parser.add_argument("value", help="JSON file for submit, campaign name for report")
+        args = parser.parse_args(sys.argv[2:])
+        os.environ.update(environment())
+        payload = args.value
+        if args.operation == "submit":
+            payload = json.loads(Path(payload).read_text())
+            with transition():
+                sign = v1_titles.last_sign(HOME)
+                if (RESTS.exists() or not runs() or sign.get("stopped") or sign.get("campaignVersion") != 1
+                        or not (0 <= time.time()-sign.get("seen",0) < v1_titles.SILENT)
+                        or not holds_roles(sign.get("pid"))):
+                    sys.exit("Campaign not submitted. Start the intended OS service first.")
+                result = title_campaign.command(Service(HOME),args.operation,payload)
+        else:
+            result = title_campaign.command(Service(HOME),args.operation,payload)
+        print(json.dumps(result,ensure_ascii=False))
+        return
     if sys.argv[1:2] == ["stats"]:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from knowledge_stats import main as stats
@@ -312,6 +335,8 @@ def main():
     if args.meaning and (args.action != "ask" or len(args.titles) != 1):
         parser.error("--meaning goes with one asked title")
     os.umask(0o077)
+    if args.action in ("ask","complete","choose","question","answer","allow","status"):
+        os.environ.update(environment())
     if args.action == "ask":
         prepared()
         for first in range(0, len(args.titles), 24):

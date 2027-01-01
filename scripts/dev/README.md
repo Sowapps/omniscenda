@@ -10,6 +10,7 @@ Start with the intended result. Keep the invocation in its owning guide and link
 | Explain a free slot, compare delivery rates or inspect a stage | [Hourly statistics](#hourly-statistics) |
 | Explain a failed title or check a recovery | [Diagnose acquisitions](#diagnose-acquisitions) |
 | Monitor an approved queue and restore its service | [Overnight continuity](#overnight-continuity) |
+| Commission a bounded campaign or see its actual outcomes | [Campaigns](#campaigns) |
 | Launch an independent assignment or verify a lost coordinator | [Agent operations](agents/README.md) |
 | Measure tokens and context events | [Mission usage](agents/usage.md) |
 | Check a product change, catalogue or release | [Choose a check](../../tools/dev/README.md#choose-a-check) |
@@ -78,6 +79,12 @@ Use `python3 -IB scripts/dev/knowledges.py stats` for current status, the timeli
 - Use the delivery hour in Europe/Paris. Per-hour comparisons retain completed clock hours with at least 45 minutes of observed activity. Include active hours with no delivery. Union overlapping intervals for coverage, sum them for writer time. Repeated local hours count separately. The source retains only the latest claim of each request. Earlier attempts, waits and downtime cannot be reconstructed fully.
 - The report counts new titles, excludes completions and moves, and deduplicates delivered identities. Failure codes reuse the queue diagnosis. The mean duration and token cost use delivered receipts, including cached tokens when the client counted them. Token totals exclude failed attempts. Unknown values stay empty. Disk pressure is the observed ten-second I/O wait percentage, sampled during supervision. Never infer disk occupancy or the responsible process from it. Compare sampled writer threads (`sampledParallelMean`) with concurrency reconstructed from claim intervals (`parallelMean`). During transitions the service can still count a finished thread. An unconfirmed current count has no queue forecast.
 - The projection applies hourly delivery rates to pending creations, assumes continued work and falls back to the overall rate only for unobserved hours. It flags hours with fewer than three observations. A stopped service, inconsistent pulse or missing baseline cannot yield a reliable forecast. A forecast never changes the queue.
+
+## Campaigns
+
+The FORGE owner can run `python3 -IB scripts/dev/knowledges.py campaign submit FILE` with the approved private JSON document. The writer must already be running with both locks and a current campaign pulse. Supply a unique `name`, a Unix intake deadline `until`, `recover` with the exact id, revision and title of each approved interruption or initial choice, and `waves` as arrays of distinct new titles. Empty recovery or new intake is allowed. Identical replay returns the same campaign. Changing a registered mandate requires a new decision.
+
+Read `python3 -IB scripts/dev/knowledges.py campaign report NAME` and the [slot report](#hourly-statistics) together. Supplied means all authorized requests entered the queue. Check individual outcomes, serving identities and exchange receipts separately. Expiry stops new waves. A service pause preserves existing work. Do not start the service or add titles from a status command.
 
 ## Overnight continuity
 

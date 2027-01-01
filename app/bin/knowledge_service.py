@@ -30,6 +30,7 @@ from v1_core import Context, Problem, connect  # noqa: E402
 import activity  # noqa: E402
 import host_room  # noqa: E402
 import admissions  # noqa: E402
+import title_campaign  # noqa: E402
 import exchange_control  # noqa: E402
 import study_run  # noqa: E402
 import v1_questions as questions  # noqa: E402
@@ -154,7 +155,8 @@ class Service:
             shown["problem"] = state["sendProblem"]
         if publication:
             shown["publication"] = publication
-        row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), service=self.holder, model=self.model["available"],
+        row = dict(seen=int(self.clock()), stopped=bool(publication), pid=os.getpid(), service=self.holder,
+                   campaignVersion=1, model=self.model["available"],
                    blockers=self.model.get("blockers", []), writing=len(self.working), exchange=shown,
                    windows=self.model.get("windows"), measured=int(self.probed) or None)
         if exchange_control.configured(self.home):
@@ -310,15 +312,24 @@ class Service:
         if stopped():
             return dict(stopped=True)
         adopt()
-        with tempfile.TemporaryFile("w+") as log:
+        with tempfile.TemporaryFile("w+") as log, contextlib.ExitStack() as files:
             hidden = ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")
             asked = ["--complete", "--request", row["id"], "--target", row["target"]] if row.get("complete") else ["--meaning=" + row["meaning"]] if row.get("meaning") else []
+            if row.get("priorChoices") and not asked:
+                options = files.enter_context(tempfile.TemporaryFile("w+"))
+                json.dump(row["priorChoices"], options)
+                options.seek(0)
+                asked.append("--reconsider")
+                input_file = {"stdin":options}
+            else:
+                input_file = {}
             asked += ["--cover=" + row["cover"]] if row.get("cover") else []
             command = ["title_acquisition.py", "--home", str(self.home), *asked, "--", row["title"]]
             if row.get("move"):
                 command = ["knowledge_subjects.py", "--home", str(self.home), "--move", row["target"], "--revision", str(row["edition"]),
                            *(f"--{name}={row['move'][name]}" for name in ("title", "group", "meaning"))]
             child = self.launch([sys.executable, "-IB", str(BIN / command[0]), *command[1:]], cwd=BIN.parent,
+                             **input_file,
                              stdout=log, stderr=sp.STDOUT, env={k: v for k, v in os.environ.items() if k not in hidden} | {"OS_PRIVATE_HOME": str(self.home)})
             self.follow(child, stopped)
             if stopped() and child.returncode:
@@ -553,9 +564,6 @@ class Service:
             reasons.append("parallelism")
         if self.tidying():
             reasons.append("maintenance")
-        event["settle"] = SETTLE
-        if count and now - self.launched < event["settle"]:
-            reasons.append("cadence")
         if count and activity.busy(self.home, now):
             reasons.append("interactive")
         if self.room is host_room.refusal:
@@ -563,14 +571,38 @@ class Service:
             reasons.extend(conditions)
         elif self.room(count, windows):
             reasons.append("host")
+        event["settle"] = host_room.spacing(event.get("host"), PULSE, SETTLE)
+        if count and now - self.launched < event["settle"]:
+            reasons.insert(0,"cadence")
+        event["fixedWait"] = max(0, int(SETTLE - (now-self.launched))) if count else 0
         if self.edition_held():
             reasons.append("edition")
-        first, ready, future, revisions = self.store(lambda ctx: titles.waiting(ctx, self.working), readonly=True)
+        def inspect(ctx):
+            return titles.waiting(ctx, self.working), bool(title_campaign.current(ctx))
+        (first, ready, future, revisions), campaign = self.store(inspect, readonly=True)
+        if campaign and not self.closing.is_set() and not reasons and self.model["available"]:
+            def refill(ctx):
+                if self.closing.is_set():
+                    return "stopping"
+                return title_campaign.advance(ctx,self.writer_limit or 1,windows,ready,count)
+            try:
+                event["supply"] = self.store(refill)
+            except Problem as error:
+                event["supply"] = "refill-error"
+                self.say(f"Campaign refill deferred: {titles.readable(error)}")
+            else:
+                if event["supply"] == "supplied-wave":
+                    (first, ready, future, revisions), campaign = self.store(inspect, readonly=True)
+        elif campaign:
+            event["supply"] = "deferred"
         event.update(eligible=ready, future=future, queue=revisions)
         if self.closing.is_set():
             reasons.insert(0, "stopping")
         elif first is None:
-            reasons.insert(0, "scheduled" if future else "empty")
+            if future or not campaign:
+                reasons.insert(0, "scheduled" if future else "empty")
+            elif not reasons:
+                reasons.append("provider" if not self.model["available"] else event["supply"])
         if reasons:
             event["primary"] = reasons[0]
             # Keep the client and scheduler health pulse fresh on an idle instance.
