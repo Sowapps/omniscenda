@@ -76,7 +76,10 @@ final class PagePreparation
         $registries = [];
         $fresh = PagePaths::arrivals($state, $this->family, $this->named['read'], $this->named['export'], $this->prior[$this->family] ?? []);
         foreach (['read'=>$this->family, 'export'=>$this->family, 'other'=>$this->other] as $use => $lang) {
-            $registries[$use] = PagePaths::build($this->named[$use], $lang, $this->prior[$lang] ?? [], $use === 'other' ? [] : $fresh);
+            $prior = $this->prior[$lang] ?? [];
+            $registries[$use] = $use === 'export' && ($state['portableVersion'] ?? null) === 1
+                ? PagePaths::exported($this->named[$use], $lang, $prior, $registries['read'])
+                : PagePaths::build($this->named[$use], $lang, $prior, $use === 'other' ? [] : $fresh);
         }
         $registries = $this->rest($registries, $seals);
         unset($this->neighbours, $seals, $again);

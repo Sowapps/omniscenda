@@ -56,6 +56,14 @@ final class PagePaths
         return $ids;
     }
 
+    /** Project only the addresses of exportable subjects. Never arbitrate offers again on a subset. */
+    public static function exported(array $export, string $lang, array $prior, array $readRegistry): array
+    {
+        $prior['byId'] = array_intersect_key($readRegistry['byId'], $export) + ($prior['byId'] ?? []);
+        $prior['aliases'] = $readRegistry['aliases'] + ($prior['aliases'] ?? []);
+        return self::build($export, $lang, $prior);
+    }
+
     /**
      * Build one locale's public lookup tables from the rights-filtered visitor articles.
      * Pass the prior registry for the same locale. The persistence layer retains
@@ -393,20 +401,52 @@ final class PagePaths
         return $french && count($codes) === 1 ? (string) array_key_first($codes) : null;
     }
 
-    private static function placePortable(array $articles, string $lang, array $ids, array &$paths, array &$claims): void
+    /** Split folded spellings by public text only. Identical names still require distinguishing evidence. */
+    public static function candidates(array $articles, string $lang): array
     {
-        $selected = array_fill_keys($ids, true);
         $offers = [];
+        $result = [];
         foreach ($articles as $id => $article) {
-            $candidate = self::portable($article, $lang);
+            $candidate = $result[$id] = self::portable($article, $lang);
             if ($candidate !== null) {
                 $offers[$candidate][] = $id;
             }
         }
         foreach ($offers as $candidate => $owners) {
-            $id = $owners[0];
+            if (count($owners) < 2 || mb_strlen((string)$candidate) > 53) {
+                continue;
+            }
+            $titles = [];
+            foreach ($owners as $id) {
+                $titles[$id] = self::normalizedText($articles[$id]['title']);
+            }
+            if (count(array_unique($titles)) === 1) {
+                continue;
+            }
+            foreach ($titles as $id => $title) {
+                $result[$id] = $candidate . '-' . substr(hash('sha256', $title), 0, 10);
+            }
+        }
+        return $result;
+    }
+
+    private static function placePortable(array $articles, string $lang, array $ids, array &$paths, array &$claims): void
+    {
+        $selected = array_fill_keys($ids, true);
+        $offers = self::candidates($articles, $lang);
+        $counts = array_count_values(array_filter($offers, 'is_string'));
+        $joining = [];
+        foreach (array_intersect_key($articles, $selected) as $article) {
+            $joining[self::portable($article, $lang)] = true;
+        }
+        foreach ($offers as $id => $candidate) {
             $owner = 'article:' . $id;
-            if (count($owners) === 1 && isset($selected[$id], $paths[$owner])
+            if ($candidate === null || $counts[$candidate] !== 1 || !isset($paths[$owner])) {
+                continue;
+            }
+            // An earlier portable owner keeps its old address as an alias when a spelling joins it.
+            if ((isset($selected[$id]) || (isset($joining[$paths[$owner]]) && str_starts_with($candidate, $paths[$owner] . '-')
+                    && $paths[$owner] === self::portable($articles[$id], $lang)))
                 && !self::reserved((string) $candidate) && self::available($claims, (string) $candidate, $owner)) {
                 $paths[$owner] = (string) $candidate;
                 $claims[$candidate] = $owner;

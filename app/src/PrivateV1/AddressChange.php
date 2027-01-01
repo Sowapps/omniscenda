@@ -29,13 +29,14 @@ final class AddressChange
                 $paths[$field] = $entries + ($paths[$field] ?? []);
             }
             $report[$language] = [];
+            $candidates = PagePaths::candidates($named, $language);
             foreach ($named as $id => $subject) {
                 $from = $old['byId'][$id] ?? null;
                 if ($from === null || isset($old['groups'][$id])) {
                     continue;
                 }
                 $saved = $delta[$language][$id] ?? null;
-                $target = $reverse ? ($saved['from'] ?? $from) : PagePaths::portable($subject, $language);
+                $target = $reverse ? ($saved['from'] ?? $from) : $candidates[$id];
                 $reason = match (true) {
                     $reverse && $saved && $saved['to'] !== $from => 'changed',
                     $target === null => 'insufficient',

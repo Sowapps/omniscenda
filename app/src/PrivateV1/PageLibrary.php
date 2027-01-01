@@ -147,7 +147,14 @@ final class PageLibrary
             $prior = $state['pageRegistry'][$lang] ?? [];
             $read = Subject::index($requested === $lang ? $readable : Visitor::project($catalog, $lang, false, true));
             $copy = Subject::index($requested === $lang ? $reusable : Visitor::project($catalog, $lang, true, true));
-            $registry = PagePaths::build($export ? $copy : $read, $lang, $prior, PagePaths::arrivals($state, $lang, $read, $copy, $prior));
+            if ($export && ($state['portableVersion'] ?? null) !== 1) {
+                $registry = PagePaths::build($copy, $lang, $prior);
+            } else {
+                $registry = PagePaths::build($read, $lang, $prior, PagePaths::arrivals($state, $lang, $read, $copy, $prior));
+                if ($export) {
+                    $registry = PagePaths::exported($copy, $lang, $prior, $registry);
+                }
+            }
         }
         $assets = self::assets($state, $lang);
         $readArticles = $export ? Subject::index($readable) : $articles;

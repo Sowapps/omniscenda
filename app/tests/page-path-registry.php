@@ -64,6 +64,22 @@ expect($blocked['byId']['first'] === $legacy['byId']['first']
 $duplicate = ['first'=>$a, 'second'=>$make('second', '39476')];
 expect(PagePaths::build($duplicate, 'fr', portableIds: ['first']) === PagePaths::build($duplicate, 'fr'),
     'An unselected duplicate candidate blocks promotion and both subjects survive');
+$fold = [
+    'one'=>['id'=>'one','title'=>'Alpha','type'=>'Chanson'],
+    'two'=>['id'=>'two','title'=>'Álpha','type'=>'Chanson'],
+];
+$expected = PagePaths::build($fold, 'fr', portableIds:array_keys($fold));
+foreach (array_keys($fold) as $first) {
+    $prior = PagePaths::build([$first=>$fold[$first]], 'fr', portableIds:[$first]);
+    $copy = ['one'=>$fold['one']];
+    $fresh = PagePaths::arrivals(['portableVersion'=>1], 'fr', $fold, $copy, $prior);
+    $later = PagePaths::build($fold, 'fr', $prior, $fresh);
+    expect($later['byId'] === $expected['byId'], 'Folded titles converge with only the newcomer selected');
+    expect($later['aliases']['alpha-chanson'] === $first, 'Former shared claim stays with the first owner');
+    $export = PagePaths::exported($copy, 'fr', $prior, $later);
+    expect($export['byId'] === ['one'=>$later['byId']['one']], 'Export cannot win an invisible competition');
+    expect(!in_array('two', $export['aliases'], true), 'Hidden subject never appears among exported aliases');
+}
 $withDay = $articles + ['day'=>['id'=>'day', 'title'=>'2026-12-21', 'type'=>'Date du calendrier']];
 expect(PagePaths::build($withDay, 'fr', portableIds: [...$ids, 'day'])['byId']['day'] === '2026-12-21',
     'The canonical date remains reserved');

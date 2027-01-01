@@ -2,6 +2,8 @@
 
 ## Portable subject addresses
 
+The active allocator resolves folded spelling collisions before filtering export. For distinct public titles sharing a candidate of up to 53 characters, it adds a ten-character digest of the normalized public title. Ties and unavailable claims stay unresolved. The former route remains with its original subject. The export projection reuses the visible subjects’ assigned addresses.
+
 The [address command](../../../app/manual/reader.md#address-changes) prepares a bilingual inventory using admitted names, publication decisions and retained claims. Existing readers use the legacy allocator until an explicit activation. Active sites can qualify new subjects on first reservation. Titles, subject IDs, exchange payloads, the four-level storage paths and the source of the generated Markdown stay intact. The instance owns the reservations and their reversals.
 
 The first rule uses the public title and a specific type. A generic record can supply a literal one- or two-word French type from a cited opening definition of the named subject. A broad field or an inferred private classification does not suffice. A direct, documented and cited year or registry reference can distinguish identities. French communes require France and one concordant direct Insee code. No postal code or department substitutes for the code. A reader-only page can use its existing title and type. Facts or a lead used to extend a path must survive export. The allocator folds Latin diacritics and spells out plus and sharp. It shortens long French candidates by removing connecting words and declines candidates still above 64 characters. It preserves calendar paths and excludes competing offers and retained reservations.

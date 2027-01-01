@@ -2,6 +2,8 @@
 
 ## Independent naming across instances
 
+Resolve competing spellings against the whole readable set before restricting the export. If distinct public spellings fold to one candidate, distinguish them without using a local identifier or the arrival order. Retain the former owner's link. An identical spelling with no distinguishing evidence remains an unresolved collision.
+
 When an older record has only a generic type, a literal class in a direct, cited opening definition may supply the type. The title must identify the grammatical subject. Do not infer identity from placement, an unreviewed suggestion, a passing mention or an unsupported description. The same derivation must work on an installed copy without private acquisition files.
 
 The public title and type can name a reader-only page. Never add a fact to an address from a non-exportable projection. A full export, where one exists, must identify the same address. Keep the canonical links of excluded pages and report them separately. Use at most 64 characters, folding Latin accents without dropping other scripts. Do not truncate a distinguishing fact.
