@@ -1,10 +1,27 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "59d08a7f47198e00285ac445851f6e4c8a1e77f49dced3e0a3dd3346e5b4561b": [
+      [
+        130,
+        136,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ],
+      [
+        268,
+        275,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "names": {
     "title": "Oxymore",
+    "proper": false,
     "forms": [
+      "Oxymore",
       "oxymoron",
+      "oxymores",
+      "oxymorons",
       "alliance de mots"
     ]
   }
