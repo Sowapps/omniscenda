@@ -88,9 +88,13 @@ final class PagePaths
     /** Project only the addresses of exportable subjects. Never arbitrate offers again on a subset. */
     public static function exported(array $export, string $lang, array $prior, array $readRegistry): array
     {
-        $prior['byId'] = array_intersect_key($readRegistry['byId'], $export) + ($prior['byId'] ?? []);
+        // Keep the reader's chooser when two or more members are themselves exportable.
+        $visible = array_filter($readRegistry['groups'], static fn(array $group): bool =>
+            count(array_intersect_key($export, array_fill_keys($group['members'], true))) >= 2);
+        $prior['groups'] = $visible + ($prior['groups'] ?? []);
+        $prior['byId'] = array_intersect_key($readRegistry['byId'], $export + $visible) + ($prior['byId'] ?? []);
         $prior['aliases'] = $readRegistry['aliases'] + ($prior['aliases'] ?? []);
-        return self::build($export, $lang, $prior);
+        return self::build($export, $lang, $prior, eligible: []);
     }
 
     /**
@@ -259,6 +263,9 @@ final class PagePaths
                     }
                 }
                 $claims[$path] = $owner;
+            }
+            if (isset($groups[$id])) {
+                $groups[$id]['slug'] = $path;
             }
             $byId[$id] = $path;
             $bySlug[$path] = $id;

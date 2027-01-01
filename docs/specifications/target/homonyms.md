@@ -4,6 +4,8 @@
 
 ### Maintaining types and slugs
 
+Include long homonym chooser titles in the two-language, two-projection checks.
+
 Verify provisional and historical aliases separately, including translated facts without translated titles.
 
 Exercise cross-language links and unseen labels even without a prior reservation. Keep a withheld candidate out of every other subject's naming decision.

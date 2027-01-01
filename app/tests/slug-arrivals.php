@@ -81,6 +81,17 @@ slugExpect(!str_contains(json_encode($private), '1982'), 'No withheld year in a 
 $unseen['catalog']['one']['title'] = str_repeat('Long ',25);
 $long = AddressChange::propose($unseen, [], false);
 slugExpect($long['report']['fr'][0]['detail'] === 'unregistered-type+length', 'Both diagnoses survive');
+$twins = $state;
+$twins['catalog']['one']['title'] = str_repeat('Long ',14).'Fin';
+$twins['catalog']['two'] = array_replace($twins['catalog']['one'], ['id'=>'two','slug'=>'old-two']);
+foreach (['fr','en'] as $language) {
+    $read = PageLibrary::build($twins, $language, false)['registry'];
+    $copy = PageLibrary::build($twins, $language, true)['registry'];
+    $chooser = array_key_first($read['groups']);
+    slugExpect($chooser && $read['byId'] === $copy['byId'] && mb_strlen($read['byId'][$chooser]) <= 64
+        && $read['groups'][$chooser]['slug'] === $read['byId'][$chooser]
+        && $copy['groups'][$chooser]['slug'] === $read['byId'][$chooser], 'One bounded chooser across projections');
+}
 $state['catalog']['one']['facts'] = [];
 $report = AddressChange::propose($state, [], false);
 slugExpect($report['report']['fr'][0]['detail'] === 'missing-fact', 'Report identifies missing evidence');
