@@ -1,0 +1,50 @@
+{
+  "clinical": false,
+  "meaning": "La sculpture sur bois est une pratique des arts plastiques qui consiste à tailler le bois pour créer des reliefs ou des figures en volume.",
+  "navigation": {
+    "trails": {
+      "source-6d4f9206fbe034049dfe4ec0": {
+        "via": "europepmc",
+        "passage": "PMC12845745 body 1",
+        "pmc": "PMC12845745",
+        "doi": "10.3390/polym18020258",
+        "journal": "Polymers",
+        "year": "2026"
+      },
+      "source-978e516138862add798f7c08": {
+        "via": "europepmc",
+        "passage": "PMC12562152 body 5",
+        "pmc": "PMC12562152",
+        "doi": "10.3390/biomimetics10100682",
+        "journal": "Biomimetics",
+        "year": "2025"
+      },
+      "source-94b6eab3d77833736328673b": {
+        "via": "europepmc",
+        "passage": "PMC12915953 body 2",
+        "pmc": "PMC12915953",
+        "doi": "10.1371/journal.pone.0341450",
+        "journal": "PLOS One",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/sculpture",
+  "alias": "sculpture-sur-bois",
+  "filename": "article-f773f7fe832ee5ef7249d25b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b7e366cdf3aca62a5bf1b2f0c02cfc0fc4f85f7e5e118cb10036812d7b2744a1",
+    "layout.json": "f305698ff4a2b386141cb0566fa3aa151dffe3965a6598a1250e673f74255ca6",
+    "links.json": "0c432d6b0df3980cb29ddc4c4ff41c715e6d445bd3300454db04fb252287c794",
+    "record.json": "1391f3e7618ece8fa54d35bef3b1e3dc220f50ec84fa52419e1dfdc25297d2fa"
+  }
+}
