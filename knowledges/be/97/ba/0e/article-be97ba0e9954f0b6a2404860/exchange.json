@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "En versification française, l’alexandrin est un vers de douze syllabes, classiquement partagé en deux hémistiches de six syllabes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/oeuvres-litteraires",
+  "alias": "alexandrin",
+  "filename": "article-be97ba0e9954f0b6a2404860.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d5d577980ef0e233636feb417fa16ab56edb7ce372b1763c768e7f38041bdd3a",
+    "layout.json": "d4d7863e053d8294b5ab0c8318491d9b06838e9687df08a3c78e862ccc8a528e",
+    "links.json": "fe7651b77dc3e24734fae2ac8f02a1527b336dd3ab36b0396082d9a70ba1c3b4",
+    "record.json": "6ae61bf2b0d5cd2083b08493593c10802e46ec53cdf61a6fe059db0f4234e7dc"
+  }
+}
