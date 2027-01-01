@@ -1,0 +1,52 @@
+{
+  "clinical": false,
+  "meaning": "La clarinette est un instrument de musique à vent de la famille des bois, muni d’une anche simple.",
+  "navigation": {
+    "trails": {
+      "source-c2d38e7b189fb7acc7d4d9bd": {
+        "passage": "paragraph 1"
+      },
+      "source-838b4e61145ca6085a3aa7e6": {
+        "via": "europepmc",
+        "passage": "PMC12674550 body 1",
+        "pmc": "PMC12674550",
+        "doi": "10.1371/journal.pone.0334660",
+        "journal": "PLOS One",
+        "year": "2025"
+      },
+      "source-b49067be7592d1ce3920642e": {
+        "via": "europepmc",
+        "passage": "PMC4973398 abstract 1",
+        "pmc": "PMC4973398",
+        "doi": "10.3389/fpsyg.2016.01140",
+        "journal": "Frontiers in Psychology",
+        "year": "2016"
+      },
+      "source-ab12df8b4b2408d081375380": {
+        "via": "europepmc",
+        "passage": "PMC7077444 body 1",
+        "pmc": "PMC7077444",
+        "doi": "10.1080/09298215.2019.1708412",
+        "journal": "Journal of New Music Research",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "clarinette",
+  "filename": "article-f814792c88e73dab5aa2f525.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "056c62a1b6a7f748852ffd130f3e70673b75efdc56399d3f4744f37a24f4efc2",
+    "layout.json": "9e66d121172e5206b73d3193297eafe2041005b5e2b23ac12d2cf686456247bc",
+    "record.json": "0dba97b3de6dc1d1648f468b242d413677009432c04caadb1e0fe39ee62f9b3e"
+  }
+}

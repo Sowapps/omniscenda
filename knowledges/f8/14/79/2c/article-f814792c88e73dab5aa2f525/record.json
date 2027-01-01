@@ -1,0 +1,157 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f814792c88e73dab5aa2f525",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La clarinette est un instrument de musique à vent de la famille des bois. Elle se caractérise par une anche simple fixée au bec et par un conduit intérieur, appelé perce, presque cylindrique. Le modèle le plus courant est la clarinette soprano en si bémol. La famille comprend aussi des instruments plus aigus, comme la petite clarinette, et plus graves, comme la clarinette basse et la clarinette contrebasse.",
+  "leadRefs": [
+    "source-e340fd336c96d270c8cc7a44",
+    "source-c2d38e7b189fb7acc7d4d9bd"
+  ],
+  "policy": {
+    "attribution": "Clarinette",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De l’anche à la note",
+      "refs": [
+        "source-838b4e61145ca6085a3aa7e6",
+        "source-b49067be7592d1ce3920642e",
+        "source-e340fd336c96d270c8cc7a44"
+      ],
+      "text": "Une anche en roseau est taillée dans la tige de la canne de Provence, puis amincie à son extrémité. Des anches synthétiques existent aussi. Lorsque le musicien souffle dans le bec, l’extrémité de l’anche vibre et fait varier l’ouverture entre l’anche et le bec. L’air contenu dans la perce résonne. Pour changer la hauteur des notes, le musicien ouvre et ferme les trous du corps de l’instrument, directement avec les doigts ou au moyen des clés. Il modifie ainsi la longueur effective de la colonne d’air qui résonne."
+    },
+    {
+      "heading": "Registres et jeu",
+      "refs": [
+        "source-ab12df8b4b2408d081375380",
+        "source-e340fd336c96d270c8cc7a44",
+        "source-b49067be7592d1ce3920642e"
+      ],
+      "text": "Sur la clarinette en si bémol, le chalumeau est le registre grave, le clairon le registre médian et le suraigu le registre le plus élevé. La clé de registre sert à passer du chalumeau au clairon. Pour de nombreux doigtés du grave, ouvrir cette clé fait monter la note d’une douzième, soit une octave et une quinte, plutôt que d’une octave. Le souffle et la manière de tenir le bec entre les lèvres contribuent à modeler le volume et le timbre ; un bref contact de la langue avec l’anche permet d’articuler les notes."
+    },
+    {
+      "heading": "Origines et évolution des clés",
+      "refs": [
+        "source-c2d38e7b189fb7acc7d4d9bd",
+        "source-e340fd336c96d270c8cc7a44",
+        "source-ab12df8b4b2408d081375380",
+        "source-182032e5f466e396f398ade3"
+      ],
+      "text": "Le guide du facteur d’instruments Yamaha situe l’apparition de la clarinette au début du XVIIIe siècle et reprend l’attribution traditionnelle à Johann Christoph Denner, facteur à Nuremberg. La clarinette s’est développée à partir du chalumeau, instrument à anche simple qui jouait surtout dans le grave et dont le nom désigne aussi le registre grave de la clarinette. L’ajout progressif de clés a facilité le jeu des demi-tons. Au milieu du XIXe siècle, Hyacinthe Klosé perfectionne le système de clés dit Boehm, mis au point avec le facteur Auguste Buffet jeune. Inspiré des travaux de Theobald Boehm, ce système diffère du mécanisme du même nom employé sur la flûte."
+    },
+    {
+      "heading": "Ensembles et répertoire",
+      "refs": [
+        "source-e340fd336c96d270c8cc7a44",
+        "source-b49067be7592d1ce3920642e",
+        "source-ab12df8b4b2408d081375380"
+      ],
+      "text": "Dans l’orchestre symphonique, les clarinettes sopranos en si bémol et en la peuvent se relayer selon les indications du compositeur. La clarinette basse y tient aussi une place. L’instrument a par ailleurs un répertoire de soliste : Mozart a composé en 1791 un concerto qui exploite le grave d’une clarinette de basset, un modèle dont la tessiture est étendue vers le bas. Carl Maria von Weber a lui aussi écrit des concertos pour clarinette. Hors du répertoire classique, l’instrument se rencontre notamment dans le jazz et la musique klezmer."
+    }
+  ],
+  "slug": "article-f814792c88e73dab5aa2f525",
+  "sources": [
+    {
+      "edition": "web-bde8d418c4352524 · 2027-01-01 · 2240bdfb8a06fd303dc69c44b60a0bd15c9ffe3365fb290d5f16e4dc6cdf8b84",
+      "id": "source-e340fd336c96d270c8cc7a44",
+      "locator": "https://en.wikipedia.org/wiki/Clarinet",
+      "policy": {
+        "attribution": "Clarinet - Wikipedia · web-bde8d418c4352524 · 2027-01-01 · 2240bdfb8a06fd303dc69c44b60a0bd15c9ffe3365fb290d5f16e4dc6cdf8b84",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Clarinet - Wikipedia · web-bde8d418c4352524 · 2027-01-01 · 2240bdfb8a06fd303dc69c44b60a0bd15c9ffe3365fb290d5f16e4dc6cdf8b84",
+      "url": ""
+    },
+    {
+      "edition": "web-c814568135313356 · 2027-01-01 · 85a00d9f748ceb8aac3ee0d65348786a83ce72cac2251fc79e5a9f438eca9e34",
+      "id": "source-c2d38e7b189fb7acc7d4d9bd",
+      "locator": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/structure/",
+      "policy": {
+        "attribution": "The Origins of the Clarinet：The birth of the clarinet - Musical Instrument Guide - Yamaha Corporation · web-c814568135313356 · 2027-01-01 · 85a00d9f748ceb8aac3ee0d65348786a83ce72cac2251fc79e5a9f438eca9e34",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Origins of the Clarinet：The birth of the clarinet - Musical Instrument Guide - Yamaha Corporation · web-c814568135313356 · 2027-01-01 · 85a00d9f748ceb8aac3ee0d65348786a83ce72cac2251fc79e5a9f438eca9e34",
+      "url": ""
+    },
+    {
+      "edition": "PMC12674550 · 2027-01-01 · 175e0c2b993755ba06b840d6aead353e6be3c89d0a7d62695f5a1213991d5d94",
+      "id": "source-838b4e61145ca6085a3aa7e6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12674550.1/PMC12674550.1.xml",
+      "policy": {
+        "attribution": "Moisture dynamics and ageing in clarinet reeds by neutron radiography · PMC12674550 · 2027-01-01 · 175e0c2b993755ba06b840d6aead353e6be3c89d0a7d62695f5a1213991d5d94",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Moisture dynamics and ageing in clarinet reeds by neutron radiography · PMC12674550 · 2027-01-01 · 175e0c2b993755ba06b840d6aead353e6be3c89d0a7d62695f5a1213991d5d94",
+      "url": ""
+    },
+    {
+      "edition": "PMC4973398 · 2027-01-01 · b7751f6dc4e426b0290bc9e34ffae8844f465e3486057990b8419aae1cb9cb84",
+      "id": "source-b49067be7592d1ce3920642e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4973398.1/PMC4973398.1.xml",
+      "policy": {
+        "attribution": "Finger Forces in Clarinet Playing · PMC4973398 · 2027-01-01 · b7751f6dc4e426b0290bc9e34ffae8844f465e3486057990b8419aae1cb9cb84",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Finger Forces in Clarinet Playing · PMC4973398 · 2027-01-01 · b7751f6dc4e426b0290bc9e34ffae8844f465e3486057990b8419aae1cb9cb84",
+      "url": ""
+    },
+    {
+      "edition": "PMC7077444 · 2027-01-01 · 7b4327b97a0d29ae5dc510e1f9f779c61213f49bfcc1794db08e180e6db06b37",
+      "id": "source-ab12df8b4b2408d081375380",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7077444.1/PMC7077444.1.xml",
+      "policy": {
+        "attribution": "The influence of the vocal tract on the attack transients in clarinet playing · PMC7077444 · 2027-01-01 · 7b4327b97a0d29ae5dc510e1f9f779c61213f49bfcc1794db08e180e6db06b37",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The influence of the vocal tract on the attack transients in clarinet playing · PMC7077444 · 2027-01-01 · 7b4327b97a0d29ae5dc510e1f9f779c61213f49bfcc1794db08e180e6db06b37",
+      "url": ""
+    },
+    {
+      "edition": "web-7064017ff684fe8d · 2027-01-01 · e622b29ef0e3f1135300755147b1ce91db9cf42e72740e3e275d5a523e1a2e74",
+      "id": "source-182032e5f466e396f398ade3",
+      "locator": "https://en.wikipedia.org/wiki/Auguste_Buffet_jeune",
+      "policy": {
+        "attribution": "Buffet family - Wikipedia · web-7064017ff684fe8d · 2027-01-01 · e622b29ef0e3f1135300755147b1ce91db9cf42e72740e3e275d5a523e1a2e74",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Buffet family - Wikipedia · web-7064017ff684fe8d · 2027-01-01 · e622b29ef0e3f1135300755147b1ce91db9cf42e72740e3e275d5a523e1a2e74",
+      "url": ""
+    }
+  ],
+  "title": "Clarinette",
+  "type": "Article"
+}
