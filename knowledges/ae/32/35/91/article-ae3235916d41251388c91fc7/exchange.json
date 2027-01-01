@@ -1,0 +1,45 @@
+{
+  "clinical": false,
+  "meaning": "La rhétorique est l’art du discours persuasif et la discipline qui étudie les procédés par lesquels un orateur ou un auteur cherche à convaincre.",
+  "navigation": {
+    "trails": {
+      "source-815b4d7775b1b0c155914200": {
+        "passage": "paragraph 1"
+      },
+      "source-557a0b08af953ee2c77b0a2a": {
+        "via": "europepmc",
+        "passage": "PMC13844342 abstract 1",
+        "pmc": "PMC13844342",
+        "doi": "10.3389/fpsyg.2026.1938896",
+        "journal": "Frontiers in Psychology",
+        "year": "2026"
+      },
+      "source-ea94222cd07b9a4bbe9663d5": {
+        "via": "europepmc",
+        "passage": "PMC12709932 body 1",
+        "pmc": "PMC12709932",
+        "doi": "10.3389/fpsyg.2025.1685487",
+        "journal": "Frontiers in Psychology",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "societe/education",
+  "alias": "rhetorique",
+  "filename": "article-ae3235916d41251388c91fc7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "534b2f63a61a3f8c736725fde4923f22750364a916da0fe0ecac011656ad6617",
+    "layout.json": "a0b66b0cb72b123bfe44ad644d85eebfbf2ece508e78e48ad0f2fb7eed1a3970",
+    "links.json": "21a15c8f76c6981b1fc289748dee0f92c7cb77e1fd709e697fff785bc9c3489d",
+    "record.json": "cb726eaf83c00d14e8e3e407460e35b9b7e25943c5dee23dd3ef8bc43a400382"
+  }
+}

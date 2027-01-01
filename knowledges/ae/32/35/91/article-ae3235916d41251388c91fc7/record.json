@@ -1,0 +1,137 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ae3235916d41251388c91fc7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La rhétorique est l’art de construire un discours pour convaincre et la discipline qui étudie les moyens de cette persuasion. Elle concerne aussi bien la parole de l’orateur que le texte de l’auteur. Elle s’intéresse à ce qui est dit — notamment aux arguments — autant qu’à la manière de le dire.",
+  "leadRefs": [
+    "source-815b4d7775b1b0c155914200",
+    "source-80640c9a48767e7b4e05edd3"
+  ],
+  "policy": {
+    "attribution": "Rhétorique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Repères historiques",
+      "refs": [
+        "source-d7689ad1545774b883dd3ae4",
+        "source-80640c9a48767e7b4e05edd3",
+        "source-815b4d7775b1b0c155914200"
+      ],
+      "text": "Dans la Grèce antique, Aristote fait de la persuasion l’objet d’un examen systématique dans son traité sur la rhétorique. Dans l’Antiquité romaine, Quintilien met l’accent sur l’art de bien dire. La tradition rhétorique n’a donc pas toujours donné la même place à l’efficacité persuasive et à l’éloquence. L’enseignement de la rhétorique a exercé les élèves à reconnaître les ressources du langage dans les discours et les textes, puis à les employer eux-mêmes à l’oral et à l’écrit."
+    },
+    {
+      "heading": "Ressorts de la persuasion",
+      "refs": [
+        "source-d7689ad1545774b883dd3ae4",
+        "source-815b4d7775b1b0c155914200"
+      ],
+      "text": "Dans la tradition aristotélicienne, les moyens de persuader tiennent notamment aux arguments présentés (logos), à l’image que l’orateur donne de lui-même (ethos) et aux émotions qu’il suscite chez ses auditeurs (pathos). Ces ressorts ne se réduisent pas à des ornements. Un exemple peut servir à étayer un argument en rapprochant la situation en cause d’un cas connu. La manière de formuler et d’ordonner les propos fait également partie du travail rhétorique : la forme d’un discours contribue à son sens."
+    },
+    {
+      "heading": "De la tribune à l’écrit",
+      "refs": [
+        "source-557a0b08af953ee2c77b0a2a",
+        "source-ea94222cd07b9a4bbe9663d5"
+      ],
+      "text": "Dans un discours de campagne, l’orateur s’adresse à un public et peut lui présenter une action comme nécessaire. Dans un article scientifique, l’auteur peut chercher à faire reconnaître l’intérêt de ses résultats par les spécialistes du domaine. Une étude publiée en 2025 dans Frontiers in Psychology analyse les sections de discussion d’articles en sciences de la communication. Elle reprend une distinction entre procédés directs, comme souligner l’importance de la recherche, et indirects, comme reconnaître les limites de l’étude. Selon Lindeberg (2004), dont les auteurs reprennent l’explication, reconnaître ces limites peut renforcer la crédibilité du propos en montrant que l’auteur les expose ouvertement. L’étude de 2025 repère ces procédés dans les textes sans mesurer leur effet sur les lecteurs."
+    },
+    {
+      "heading": "Intention et effet",
+      "refs": [
+        "source-557a0b08af953ee2c77b0a2a"
+      ],
+      "text": "Repérer un procédé de persuasion ne suffit pas à établir que le public a été convaincu. Une étude publiée en 2026 dans Frontiers in Psychology a ainsi repéré, dans des discours de campagne présidentielle aux États-Unis, des formulations qui mettent en doute des institutions ou des versions communément admises des faits. Son analyse porte sur les caractéristiques des discours, non sur la réaction des auditeurs."
+    }
+  ],
+  "slug": "article-ae3235916d41251388c91fc7",
+  "sources": [
+    {
+      "edition": "web-ac4cfaa5a73f23db · 2027-01-01 · 13507d43d18014b04d9e201407e25d915e807ed8982a3727b4bcef0d6eaab240",
+      "id": "source-815b4d7775b1b0c155914200",
+      "locator": "https://rhetoric.byu.edu/Encompassing%20Terms/rhetoric.htm",
+      "policy": {
+        "attribution": "What is Rhetoric? · web-ac4cfaa5a73f23db · 2027-01-01 · 13507d43d18014b04d9e201407e25d915e807ed8982a3727b4bcef0d6eaab240",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is Rhetoric? · web-ac4cfaa5a73f23db · 2027-01-01 · 13507d43d18014b04d9e201407e25d915e807ed8982a3727b4bcef0d6eaab240",
+      "url": ""
+    },
+    {
+      "edition": "web-fe02fa8cda0cf6c9 · 2027-01-01 · c648f2e08f263cea6297d4d6d42de24538861c9e6f270a573f931312a89f0891",
+      "id": "source-80640c9a48767e7b4e05edd3",
+      "locator": "https://fr.wikipedia.org/wiki/Rh%C3%A9torique",
+      "policy": {
+        "attribution": "Rhétorique — Wikipédia · web-fe02fa8cda0cf6c9 · 2027-01-01 · c648f2e08f263cea6297d4d6d42de24538861c9e6f270a573f931312a89f0891",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rhétorique — Wikipédia · web-fe02fa8cda0cf6c9 · 2027-01-01 · c648f2e08f263cea6297d4d6d42de24538861c9e6f270a573f931312a89f0891",
+      "url": ""
+    },
+    {
+      "edition": "web-c50fd6c1c3a74ba5 · 2027-01-01 · df2e8d1552a12901865dc71940b713b07c8750d08c1d7b53e7b807f714db90ef",
+      "id": "source-d7689ad1545774b883dd3ae4",
+      "locator": "https://en.wikipedia.org/wiki/Rhetoric_(Aristotle)",
+      "policy": {
+        "attribution": "Rhetoric (Aristotle) - Wikipedia · web-c50fd6c1c3a74ba5 · 2027-01-01 · df2e8d1552a12901865dc71940b713b07c8750d08c1d7b53e7b807f714db90ef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rhetoric (Aristotle) - Wikipedia · web-c50fd6c1c3a74ba5 · 2027-01-01 · df2e8d1552a12901865dc71940b713b07c8750d08c1d7b53e7b807f714db90ef",
+      "url": ""
+    },
+    {
+      "edition": "PMC13844342 · 2027-01-01 · dcb34f422ce7064d85cf59e0e133838c3fbdea2fea3af2816b43666f20becdfb",
+      "id": "source-557a0b08af953ee2c77b0a2a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844342.1/PMC13844342.1.xml",
+      "policy": {
+        "attribution": "Uncertainty exploitation in political campaign rhetoric: a cross-partisan analysis of U. S. presidential speeches · PMC13844342 · 2027-01-01 · dcb34f422ce7064d85cf59e0e133838c3fbdea2fea3af2816b43666f20becdfb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Uncertainty exploitation in political campaign rhetoric: a cross-partisan analysis of U. S. presidential speeches · PMC13844342 · 2027-01-01 · dcb34f422ce7064d85cf59e0e133838c3fbdea2fea3af2816b43666f20becdfb",
+      "url": ""
+    },
+    {
+      "edition": "PMC12709932 · 2027-01-01 · d743fa89114c90872052562f014ff52a7f1d1a900f9360cda470421990de8c35",
+      "id": "source-ea94222cd07b9a4bbe9663d5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12709932.1/PMC12709932.1.xml",
+      "policy": {
+        "attribution": "The rise of promotional rhetoric in the Discussion Sections of an interdisciplinary field: a diachronic perspective · PMC12709932 · 2027-01-01 · d743fa89114c90872052562f014ff52a7f1d1a900f9360cda470421990de8c35",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The rise of promotional rhetoric in the Discussion Sections of an interdisciplinary field: a diachronic perspective · PMC12709932 · 2027-01-01 · d743fa89114c90872052562f014ff52a7f1d1a900f9360cda470421990de8c35",
+      "url": ""
+    }
+  ],
+  "title": "Rhétorique",
+  "type": "Article"
+}
