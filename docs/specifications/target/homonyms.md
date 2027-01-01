@@ -4,6 +4,8 @@
 
 ### Maintaining types and slugs
 
+[Type proposals](../current/wiki.md#portable-subject-addresses) provide the version history. Qualify activation, changes to existing slugs and operation by a second administrator separately.
+
 The instance administrator can add, test, list and revise types, subtypes, synonyms, French and English slug patterns and required facts without editing code. Use a single versioned definition with examples and reject conflicting names, cycles and invalid rules before activation. A separate operator must be able to repeat the procedure from the manual alone. See the [naming decision](../../decisions/README.md#campaign-continuity-and-portable-addresses).
 
 OS determines a subject's type and slug from agreed evidence. Agents supply supported facts. A first instance without related subjects must be able to use the same rules as an established one. Keep unknown types and insufficient evidence in a diagnostic listing. A fallback keeps the knowledge available. Changes to a rule, type or identity fact require an impact report with before and after slugs and causes. Unrelated changes must not rename a page.

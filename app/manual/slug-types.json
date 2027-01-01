@@ -1,0 +1,38 @@
+{
+  "base": 0,
+  "reason": "Recognize a mythological tradition in a public subject.",
+  "types": [
+    {
+      "id": "deity",
+      "labels": {
+        "fr": "divinité",
+        "en": "deity"
+      },
+      "synonyms": [
+        "déesse",
+        "goddess"
+      ],
+      "parent": null,
+      "requires": [
+        "identity.tradition"
+      ],
+      "format": {
+        "fr": "{title} {type} {identity.tradition}",
+        "en": "{title} {identity.tradition} {type}"
+      },
+      "examples": [
+        {
+          "title": "Athéna",
+          "type": "déesse",
+          "facts": {
+            "identity.tradition": "Hellas"
+          },
+          "expected": {
+            "fr": "Athéna divinité Hellas",
+            "en": "Athéna Hellas deity"
+          }
+        }
+      ]
+    }
+  ]
+}
