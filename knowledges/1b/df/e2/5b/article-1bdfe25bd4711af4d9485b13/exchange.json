@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En mécanique, la force de Coriolis est une force d’inertie qui dévie la trajectoire d’un corps en mouvement dans un référentiel en rotation.",
+  "navigation": {
+    "trails": {
+      "source-696c0c222f538f4e43748ad4": {
+        "via": "europepmc",
+        "passage": "PMC9965702 abstract 1",
+        "pmc": "PMC9965702",
+        "doi": "10.3390/mi14020254",
+        "journal": "Micromachines",
+        "year": "2023"
+      },
+      "source-443211d52c2030c305b848c3": {
+        "via": "europepmc",
+        "passage": "PMC12822659 abstract 1",
+        "pmc": "PMC12822659",
+        "doi": "10.1126/sciadv.adw3368",
+        "journal": "Science Advances",
+        "year": "2026"
+      },
+      "source-2a3ddcd09610631e314c9104": {
+        "via": "europepmc",
+        "passage": "PMC13190237 body 1",
+        "pmc": "PMC13190237",
+        "doi": "10.1038/s41586-026-10565-w",
+        "journal": "Nature",
+        "year": "2026"
+      },
+      "source-e01e5d7ae17317efc8136345": {
+        "via": "europepmc",
+        "passage": "PMC6982723 body 10",
+        "pmc": "PMC6982723",
+        "doi": "10.3390/s20010295",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2020"
+      },
+      "source-f91310e08db42aaa3e1688b9": {
+        "via": "europepmc",
+        "passage": "PMC9864345 body 4",
+        "pmc": "PMC9864345",
+        "doi": "10.3390/s23020881",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/mouvement",
+  "alias": "force-de-coriolis",
+  "filename": "article-1bdfe25bd4711af4d9485b13.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b8ee4909a4f3ca1201fb99be6c1ee56773e825782f1c3d9c080aeb11b563e978",
+    "layout.json": "24f9bccd7c37905146cdc09fc6b7252c07aece9fc27a37715fa3938cc9a31de3",
+    "links.json": "db3f1880870e6084df52345d003467e922e1caf8c77e03d6fcaba18441ce45c1",
+    "record.json": "cd41e9518888d5ad39364613d8888659c6438bab13f56560b45fbaf38ef811c7"
+  }
+}
