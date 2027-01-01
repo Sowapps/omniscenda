@@ -6,7 +6,7 @@ A reader-only record can retain an explicit public type or use a reviewed entry 
 
 The shipped bilingual class vocabulary covers explicit types and complete, supported opening definitions. When the wording needs judgement a classification is bound to the exact cited opening or documented measure plus subject and class. Unavailable evidence disables that binding. Administrator definitions take precedence. An official BANATIC commune citation can supply an INSEE code only for the corresponding French commune. OS reconciles it with any structured code before proposing a change. The same projection and conflict checks apply to both languages.
 
-A qualified slug that exceeds 64 characters after normalization gets one more attempt with a documented compact name. The year, reference, rights and length checks still apply. The retry changes only the rendered title for standard types, communes and configured patterns. A municipality citation is checked against the original name. OS preserves complete references and skips French word removal for configured patterns and reference-bearing names.
+A qualified slug that exceeds 64 characters after normalization gets one more attempt with a documented compact name. The year, reference, rights and length checks still apply. The retry changes only the rendered title for standard types, communes and configured patterns. A municipality citation is checked against the original name, then the same distinguishing facts as for other standard types are applied. OS preserves complete references and skips French word removal for configured patterns and reference-bearing names.
 
 ### FORGE monitoring
 

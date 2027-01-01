@@ -474,7 +474,7 @@ final class PagePaths
             } else {
                 $base = "$base-$label";
             }
-            return self::withQualifier($base, $code);
+            return self::identified(self::withQualifier($base, $code), $article, $diagnosis, $protected);
         }
 
         $configured = $rules ? SlugRules::resolve($rules,
@@ -508,6 +508,12 @@ final class PagePaths
             $base = self::slug(strtr($short, ['+'=>' plus ', '#'=>' sharp '])) ?? $base;
         }
         $base = self::withQualifier($base, $labels[$lang === 'fr' ? 0 : 1], [$kind, ...$labels]);
+        return self::identified($base, $article, $diagnosis, $protected);
+    }
+
+    /** Administrator patterns supply their own complete set of required facts. */
+    private static function identified(string $base, array $article, string &$diagnosis, bool &$protected): ?string
+    {
         $year = self::year($article, true);
         if ($year !== null) {
             $base = self::withQualifier($base, $year);

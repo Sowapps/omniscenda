@@ -68,6 +68,14 @@ foreach (['fr','en'] as $lang) {
     slugExpect(PagePaths::portable($longTown, $lang) === null && !PagePaths::agrees($town, $longTown, $lang)
         && PagePaths::portable($town, $lang) === 'belrive-nord-'.($lang === 'fr' ? 'commune-francaise' : 'french-commune').'-01001',
         'Oversized commune keeps its verified code and needs a public compact name');
+    $edition = $town;
+    $edition['facts'][] = ['presentation'=>'year','value'=>2026,'status'=>'documented','refs'=>['public']];
+    $edition['facts'][] = array_replace($boundary['facts'][0], ['value'=>'Version DE-2027']);
+    $qualified = PagePaths::portable($edition, $lang);
+    slugExpect($qualified && str_ends_with($qualified, '-01001-2026-version-de-2027'),
+        'A cited commune name preserves both code and distinguishing facts');
+    $edition['facts'][] = array_replace($boundary['facts'][0], ['value'=>'Version 2027']);
+    slugExpect(PagePaths::portable($edition, $lang) === null, 'Contradictory commune references are refused');
     $town['facts'][] = array_replace($town['facts'][0], ['value'=>'01002']);
     slugExpect(PagePaths::portable($town, $lang) === null, 'A short name cannot settle conflicting codes');
     $subject = ['id'=>'one','title'=>str_repeat('variation ',9).'de cadence','type'=>'Grandeur mécanique'];
