@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "La mer des Sargasses est une région maritime sans côtes de l’Atlantique Nord, délimitée par des courants océaniques.",
+  "navigation": {
+    "trails": {
+      "source-5561215dbac0b3abbdb5c1f8": {
+        "via": "europepmc",
+        "passage": "PMC12685743 abstract 1",
+        "pmc": "PMC12685743",
+        "doi": "10.1038/s41561-025-01863-5",
+        "journal": "Nature Geoscience",
+        "year": "2025"
+      },
+      "source-9e7fe448cd2bb43d14986ecb": {
+        "via": "europepmc",
+        "passage": "PMC8893026 body 5",
+        "pmc": "PMC8893026",
+        "doi": "10.7717/peerj.12835",
+        "journal": "PeerJ",
+        "year": "2022"
+      },
+      "source-b2a68d795930439e4331f811": {
+        "via": "europepmc",
+        "passage": "PMC8103231 abstract 1",
+        "pmc": "PMC8103231",
+        "doi": "10.1098/rspb.2021.0057",
+        "journal": "Proceedings of the Royal Society B: Biological Sciences",
+        "year": "2021"
+      },
+      "source-43fbb5badf9c639dbd37fdd6": {
+        "via": "europepmc",
+        "passage": "PMC9562336 abstract 1",
+        "pmc": "PMC9562336",
+        "doi": "10.1038/s41598-022-19248-8",
+        "journal": "Scientific Reports",
+        "year": "2022"
+      },
+      "source-5d35701cc15a787cecb9c295": {
+        "passage": "PMC9992440 abstract 1",
+        "pmc": "PMC9992440",
+        "doi": "10.1038/s41598-023-30969-2",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/regions",
+  "alias": "mer-des-sargasses",
+  "filename": "article-e61c576897964a58fb859106.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1742f8beb16945028e9d354573ad5a00ee8852efeff0045e96b478406b608117",
+    "layout.json": "efa6adbdb50d4ae5fe7626017d2f4f37617396bc15f0001428e4de5af578ec5e",
+    "record.json": "0f2cc4353ba2c5c4f80eb45758ddea00dc8d91b65ac0f72f4531ed1af3ac4aaf"
+  }
+}
