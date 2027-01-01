@@ -30,6 +30,27 @@ foreach (['fr','en'] as $lang) {
         slugExpect(PagePaths::portable($without, $lang) === null && !PagePaths::agrees($boundary, $without, $lang),
             'An unavailable short form cannot rescue an oversized qualified slug');
     }
+    $boundary['title'] = 'Alternance chromatique horizontale symétrique';
+    $boundary['facts'][0]['value'] = 'Version V2027-01-03';
+    $boundary['facts'][1]['value'] = 'Alternance symétrique';
+    $plain = $boundary;
+    array_pop($plain['facts']);
+    slugExpect(PagePaths::portable($plain, $lang) === null
+        && PagePaths::portable($boundary, $lang) === 'alternance-symetrique-regle-de-jeu-version-v2027-01-03',
+        'Both languages overflow after normalization and preserve the version');
+    $configured = slugExample();
+    $rules = PagePaths::rules($configured + ['slugRevision'=>1]);
+    $named = $configured['catalog']['one'];
+    $named['title'] = str_repeat('Alpha ', 10).'Hellas';
+    slugExpect(PagePaths::portable($named, $lang, $rules) === null, 'Configured title overflows');
+    $named['facts'][] = array_replace($boundary['facts'][1], ['value'=>'Athéna']);
+    $expected = $configured['catalog']['one'];
+    slugExpect(PagePaths::portable($expected, $lang, $rules) === ($lang === 'fr' ? 'athena-divinite-hellas' : 'athena-hellas-deity')
+        && PagePaths::portable($named, $lang, $rules) === PagePaths::portable($expected, $lang, $rules),
+        'Configured format preserves its mandatory qualifier');
+    unset($named['facts'][0]);
+    $named['facts'] = array_values($named['facts']);
+    slugExpect(PagePaths::portable($named, $lang, $rules) === null, 'Missing mandatory qualifier stays unavailable');
     $subject = ['id'=>'one','title'=>str_repeat('variation ',9).'de cadence','type'=>'Grandeur mécanique'];
     $short = ['id'=>'identity.short-name','value'=>'Cadence à froid','status'=>'documented','refs'=>['public']];
     $row = $subject + ['facts'=>[$short]];

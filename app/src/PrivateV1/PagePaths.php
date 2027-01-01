@@ -466,8 +466,9 @@ final class PagePaths
             return self::withQualifier($base, $code);
         }
 
+        $short = $oversized ? ReviewedNames::compact($article, $type, $lang, true) : null;
         $configured = $rules ? SlugRules::resolve($rules,
-            array_replace($article, ['type'=>$type]), $lang) : null;
+            array_replace($article, ['type'=>$type, 'title'=>$short ?? $article['title']]), $lang) : null;
         if ($configured !== null) {
             if ($configured['candidate'] === null) {
                 $diagnosis = $configured['reason'] === 'conflict' ? 'contradictory-facts' : 'missing-fact';
@@ -492,7 +493,9 @@ final class PagePaths
         if ($lang === 'fr' && preg_match('/^type-(?:de|d)-(.+)$/', $kind, $part)) {
             $labels[0] = $part[1];
         }
-        $short = ReviewedNames::compact($article, $type, $lang, $oversized);
+        if (!$oversized) {
+            $short = ReviewedNames::compact($article, $type, $lang);
+        }
         if ($short !== null) {
             $base = self::slug(strtr($short, ['+'=>' plus ', '#'=>' sharp '])) ?? $base;
         }
