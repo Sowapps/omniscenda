@@ -7,6 +7,8 @@ namespace App\PrivateV1;
 use InvalidArgumentException;
 use Normalizer;
 
+require_once __DIR__.'/ReviewedNames.php';
+
 final class PagePaths
 {
     private const ID = '/\A[A-Za-z0-9-]{1,64}\z/';
@@ -44,7 +46,7 @@ final class PagePaths
     public static function agrees(array $read, ?array $export, string $lang, array $rules = []): bool
     {
         return self::portable($read, $lang, $rules) === self::portable(
-            $export ?? array_replace($read, ['facts'=>[], '_leadRefs'=>[]]), $lang, $rules);
+            $export ?? array_replace($read, ['facts'=>[], '_leadRefs'=>[], 'sources'=>[], '_municipalities'=>[]]), $lang, $rules);
     }
 
     public static function reader(array $state, string $lang, array $read, array $export, array $prior, array $rules, bool $reserve = false): array
@@ -57,6 +59,12 @@ final class PagePaths
         // A newly restricted fact must disappear from redirect destinations immediately.
         // Leave the stored claim intact for a reviewed correction or restoration of rights.
         $hidden = array_diff_key(array_intersect_key($read, $prior['byId'] ?? []), $eligible);
+        foreach (array_intersect_key($read, $prior['byId'] ?? [], $eligible) as $id=>$row) {
+            if (empty($state['slugExceptions'][$lang][$id])
+                && self::portable($row, $lang, $rules, $reason) === null && $reason === 'unknown-type') {
+                $hidden[$id] = $row;
+            }
+        }
         if (!$hidden) {
             return $registry;
         }
@@ -365,6 +373,15 @@ final class PagePaths
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
     public static function namingType(array $article, array $rules = []): ?string
     {
+        $type = self::literalType($article, $rules);
+        if (!is_string($type) || ($rules && SlugRules::recognizes($rules, $type))) {
+            return $type;
+        }
+        return ReviewedNames::binding($article) ?? $type;
+    }
+
+    private static function literalType(array $article, array $rules): ?string
+    {
         $type = $article['type'] ?? null;
         if ($type !== 'Article' || empty($article['_leadRefs']) || !is_array($article['_leadRefs'])) {
             return $type;
@@ -381,13 +398,13 @@ final class PagePaths
         $subject = '~\A(?:(?:un|une|les|le|la) |l[’\x27])?(?:\*\*)?' . preg_quote($name, '~')
             . '(?:\*\*)? (?:est|sont) ';
         // Match a complete registered noun phrase, never a keyword somewhere in the lead.
-        if ($rules && preg_match($subject . '(?:(?:un|une|des|le|la|les) |l[’\x27])'
+        if (preg_match($subject . '(?:(?:un|une|des|le|la|les) |l[’\x27])'
             . '([\p{L}\p{M}’\x27 -]{1,80}?)(?=[.,;:]| (?:qui|dont|où|pour|composé|composée) )~iu', $lead, $phrase)) {
             $label = self::normalizedText($phrase[1]);
             if (self::retracted($lead, $phrase[0])) {
                 return $type;
             }
-            if (SlugRules::recognizes($rules, $label)) {
+            if (($rules && SlugRules::recognizes($rules, $label)) || ReviewedNames::english($label) !== null) {
                 return $label;
             }
         }
@@ -422,7 +439,7 @@ final class PagePaths
 
         $frenchType = in_array($kind, self::FRENCH_COMMUNE, true);
         if ($frenchType || in_array($kind, ['commune', 'municipality'], true)) {
-            $code = self::communeCode($article['facts'] ?? [], $frenchType);
+            $code = self::communeCode($article['facts'] ?? [], $frenchType, $article['_municipalities'] ?? ReviewedNames::municipalities($article));
             if ($code === null) {
                 return null;
             }
@@ -445,13 +462,14 @@ final class PagePaths
             return self::slug(strtr($configured['candidate'], ['+'=>' plus ', '#'=>' sharp ']));
         }
 
-        if ($rules && !isset(self::KIND_LABELS[$kind])
+        $pair = ReviewedNames::pair($type, $lang);
+        if ($rules && $pair === null && !isset(self::KIND_LABELS[$kind])
             && !in_array($kind, ['film','film-de-cinéma','discipline-scientifique'], true)) {
             $diagnosis = 'unregistered-type';
         }
 
         $labels = in_array($kind, ['film-documentaire', 'documentary-film'], true)
-            ? ['film-documentaire', 'documentary-film'] : (self::KIND_LABELS[$kind] ?? [$kind, $kind]);
+            ? ['film-documentaire', 'documentary-film'] : (self::KIND_LABELS[$kind] ?? [self::slug($pair[0] ?? null) ?? $kind, self::slug($pair[1] ?? null) ?? $kind]);
         $labels = match ($kind) {
             'film-de-cinéma'=>['film','film'],
             'discipline-scientifique'=>['discipline','discipline'],
@@ -508,9 +526,15 @@ final class PagePaths
         return "$base-$qualifier";
     }
 
-    private static function communeCode(array $facts, bool $frenchType): ?string
+    private static function communeCode(array $facts, bool $frenchType, array $official): ?string
     {
         $codes = [];
+        foreach ($official as $code) {
+            if (!is_string($code) || !preg_match('/\A(?:[0-9]{5}|2[AB][0-9]{3})\z/', $code) || $code === '00000') {
+                return null;
+            }
+            $codes[strtolower($code)] = true;
+        }
         $french = $frenchType;
         foreach ($facts as $fact) {
             if (!is_array($fact) || array_key_exists('target', $fact)) {

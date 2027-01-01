@@ -23,6 +23,7 @@ CAUSES = {
     "unregistered-type": ("Type non enregistré", "Documenter le type et vérifier son inscription au registre."),
     "unknown-type": ("Type inconnu", "Identifier le type à partir d’une définition citée."),
     "length": ("Longueur", "Proposer un nom court qui distingue le sujet, puis contrôler les deux slugs."),
+    "move": ("Changement proposé", "Vérifier le nouveau slug et la conservation des anciens liens."),
     "conflict": ("Conflit", "Vérifier à quel sujet revient chaque slug et préserver les liens établis."),
     "other": ("Autre cause", "Examiner le diagnostic de la mesure et préciser la cause."),
     "missing-slug": ("Slug manquant", "Retrouver les deux slugs dans une nouvelle mesure."),
@@ -52,7 +53,7 @@ class Row:
     def cause(self):
         if self.reason in ("clear", "unregistered-type") and not all(s.strip() for s in self.slugs):
             return "missing-slug"
-        if self.reason in ("clear", "unregistered-type", "unknown-type", "length", "conflict"):
+        if self.reason in ("clear", "unregistered-type", "unknown-type", "length", "conflict", "move"):
             return self.reason
         return "other"
 

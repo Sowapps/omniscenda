@@ -345,7 +345,7 @@ final class PageEdition
                 if ($entry->isLink()) {
                     throw new RuntimeException('Edition dependencies must not contain symbolic links.');
                 }
-                if (!$entry->isDir() && ($tree === 'public/media' || strtolower($entry->getExtension()) === 'php')) {
+                if (!$entry->isDir() && ($tree === 'public/media' || strtolower($entry->getExtension()) === 'php' || $entry->getFilename() === 'reviewed-names.json')) {
                     $name = $entry->getPathname();
                     $files[substr($name, strlen($root) + 1)] = self::digestFile($name);
                 }

@@ -58,3 +58,21 @@ a host restart. The optional `evidence` command writes bilingual eligible naming
 inputs locally for the supervisor. Keep all JSON outside Share. Never submit a
 title from the observer. Check the renderer with
 `python3 -IB tools/dev/naming/test_coverage.py`.
+
+## Reviewing class vocabulary
+
+Use the approved bilingual observation as the private starting point. Match
+the exact title and public navigation group for broad classes, the public
+type for specific ones and the cited opening for generic records. Have a
+different reviewer check the French and English nouns, including every
+uncertain case. Do not copy restricted facts, drafts or private annotations
+into the vocabulary. The administrator's local patterns remain authoritative.
+
+With one reviewed UTF-8 TSV row per input (subject ID, French class, English
+class, no header), run `php tools/dev/naming/classify.php EVIDENCE.json LABELS.tsv`.
+Inspect the JSON before replacing `app/src/PrivateV1/reviewed-names.json`.
+Keep earlier bindings that remain supported outside the input set. Compare
+the bilingual impact on two copies before any owner action. Run
+`php app/tests/slug-evidence.php` and the existing slug tests. Recheck
+published group changes and loss of evidence. A move remains a proposal
+until the instance owner applies the matching preview.
