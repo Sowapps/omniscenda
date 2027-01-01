@@ -1,0 +1,194 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3a8ed90c5ca86f53ee725b53",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La mécanique est la branche de la physique qui étudie le mouvement, l’équilibre et la déformation des corps. Les forces relient ces trois aspects : elles peuvent modifier le mouvement d’un corps, se compenser ou en changer la forme. Un corps peut désigner aussi bien une particule qu’une pièce de machine, une portion de liquide ou une étoile.",
+  "leadRefs": [
+    "source-aa6c7d5b9bb9090383ea98d9",
+    "source-c8d4f61bce14c88bbe31ae6e",
+    "source-666d84824ecb65dee84ed895"
+  ],
+  "policy": {
+    "attribution": "Mécanique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Choisir un modèle pour un corps",
+      "refs": [
+        "source-aa6c7d5b9bb9090383ea98d9",
+        "source-666d84824ecb65dee84ed895"
+      ],
+      "text": "Le choix du modèle dépend de ce que l’on veut expliquer. Si les dimensions du corps n’importent pas, on peut le représenter par un point. Si son orientation compte mais que ses changements de forme sont négligeables, on le traite comme un solide indéformable. Ce dernier modèle ne convient plus lorsqu’on cherche précisément à savoir comment le corps se déforme. Un même objet peut donc être représenté différemment selon la question posée. OpenStax donne l’exemple d’une balle de tennis, que l’on peut parfois traiter comme un solide indéformable lorsqu’elle rebondit, mais dont la souplesse importe lorsqu’on l’écrase."
+    },
+    {
+      "heading": "Mouvement",
+      "refs": [
+        "source-aec58affb730675abe3fc25f",
+        "source-a4c20ef32418cf08cec86e9b",
+        "source-c8d4f61bce14c88bbe31ae6e",
+        "source-d3515d98e224c4d37cb1794f",
+        "source-03d5d00dcc9ed558b133d922"
+      ],
+      "text": "La cinématique décrit le mouvement sans en étudier les causes : elle suit notamment la position d’un corps au cours du temps dans un référentiel, c’est-à-dire par rapport à un cadre d’observation choisi. La dynamique étudie le lien entre le mouvement et les forces. Pour un corps de masse constante, dans un référentiel inertiel, la somme des forces extérieures est égale à la masse du corps multipliée par l’accélération de son centre de masse. Ce point représente la position moyenne des différentes parties du corps, pondérée par leurs masses. La relation reste valable même si le corps se déforme. Un référentiel est dit inertiel si le centre de masse de tout corps isolé y reste au repos ou en mouvement rectiligne uniforme. Dans ce cadre, si la somme des forces extérieures est nulle, la vitesse du centre de masse ne change pas. Pour expliquer la rotation d’un solide indéformable autour d’un axe fixe, il faut aussi considérer les moments des forces, qui mesurent leur effet de rotation autour de cet axe.\nDans une étude publiée en 2023 dans Scientific Reports, des chercheurs ont suivi par caméra les positions de deux pendules couplés par des aimants et en ont déduit l’évolution de leurs angles. Pour appliquer leur modèle simplifié, ils ont maintenu l’écart angulaire de chaque pendule à moins d’un degré par rapport à sa position de référence. La fréquence à laquelle variait le couplage et l’écart entre les fréquences des deux pendules étaient faibles par rapport à leur fréquence moyenne. L’amortissement était assez faible dans ce montage pour être négligé dans le modèle."
+    },
+    {
+      "heading": "Équilibre mécanique",
+      "refs": [
+        "source-c8d4f61bce14c88bbe31ae6e",
+        "source-a4c20ef32418cf08cec86e9b",
+        "source-f19393cf7280e2d3b0cee28b"
+      ],
+      "text": "Pour qu’un solide indéformable reste au repos dans un référentiel inertiel, deux conditions doivent être remplies : la somme des forces extérieures est nulle et la somme de leurs moments, calculés par rapport au même point, est nulle. Il n’est pas nécessaire que chaque moment soit nul. L’effet de rotation d’une force dépend de sa direction et de la position de son point d’application par rapport au point choisi. On parle d’équilibre statique lorsque le solide est au repos dans le référentiel considéré. Dans un référentiel en translation à vitesse constante et sans rotation par rapport au premier, le même solide se déplace en ligne droite à vitesse constante si les deux référentiels ont des vitesses différentes, et les deux sommes restent nulles. OpenStax illustre ces bilans en étudiant les forces exercées sur un avant-bras et leurs moments par rapport au coude."
+    },
+    {
+      "heading": "Déformation des corps",
+      "refs": [
+        "source-c8d4f61bce14c88bbe31ae6e",
+        "source-666d84824ecb65dee84ed895"
+      ],
+      "text": "Deux forces de même intensité, appliquées aux extrémités d’une tige en sens opposés le long de son axe, peuvent l’allonger ou la raccourcir. Si ces deux forces sont les seules à agir, le centre de masse de la tige reste au repos dans un référentiel inertiel s’il l’était initialement, même si la longueur de la tige change. Une fois la tige en équilibre statique sous ces deux seules charges axiales, l’intensité de l’une des forces divisée par l’aire d’une section perpendiculaire à l’axe donne la valeur absolue de la contrainte normale moyenne sur cette section. La contrainte est dite normale parce qu’elle s’exerce perpendiculairement à la section. La déformation longitudinale se mesure par la variation de longueur rapportée à la longueur initiale. Lors d’un cisaillement, les forces agissent tangentiellement à la surface et tendent à décaler les couches du matériau les unes par rapport aux autres.\nLorsque la déformation est proportionnelle à la contrainte, un module d’élasticité mesure la résistance du matériau à ce type de déformation : plus ce module est élevé, moins le matériau se déforme pour une même contrainte. Les modules sont mesurés en laboratoire, dans des conditions définies, et leurs valeurs servent notamment à la construction. La proportionnalité n’est pas une règle valable pour toutes les charges."
+    },
+    {
+      "heading": "Repères historiques",
+      "refs": [
+        "source-aa6c7d5b9bb9090383ea98d9"
+      ],
+      "text": "L’étude théorique du mouvement et des forces remonte notamment aux travaux grecs d’Aristote et d’Archimède. À l’époque moderne, Galilée, Kepler et Huygens contribuent à poser les bases de la mécanique classique. Newton formule ses lois du mouvement dans les Philosophiae Naturalis Principia Mathematica au XVIIe siècle. Au XXe siècle, les mécaniques relativiste et quantique élargissent le domaine au-delà du cadre newtonien. La mécanique quantique est indispensable pour expliquer les phénomènes à l’échelle des atomes et de leurs constituants, tandis que la mécanique classique reste utile pour décrire de nombreux mouvements d’objets à notre échelle."
+    }
+  ],
+  "slug": "article-3a8ed90c5ca86f53ee725b53",
+  "sources": [
+    {
+      "edition": "web-d3a2753e0797b629 · 2027-01-01 · 4a3ff00e59b5641fcb600c12631ca5886948554489266add45490ff368502341",
+      "id": "source-aa6c7d5b9bb9090383ea98d9",
+      "locator": "https://en.wikipedia.org/wiki/Mechanics",
+      "policy": {
+        "attribution": "Mechanics - Wikipedia · web-d3a2753e0797b629 · 2027-01-01 · 4a3ff00e59b5641fcb600c12631ca5886948554489266add45490ff368502341",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mechanics - Wikipedia · web-d3a2753e0797b629 · 2027-01-01 · 4a3ff00e59b5641fcb600c12631ca5886948554489266add45490ff368502341",
+      "url": ""
+    },
+    {
+      "edition": "web-1c423cbc4f46cb2e · 2027-01-01 · 99ec9cc3e4158e97edc20a5abfe775e988534dc6cd4463d42f3192990b178e97",
+      "id": "source-c8d4f61bce14c88bbe31ae6e",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium",
+      "policy": {
+        "attribution": "12.1 Conditions for Static Equilibrium - University Physics Volume 1 | OpenStax · web-1c423cbc4f46cb2e · 2027-01-01 · 99ec9cc3e4158e97edc20a5abfe775e988534dc6cd4463d42f3192990b178e97",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "12.1 Conditions for Static Equilibrium - University Physics Volume 1 | OpenStax · web-1c423cbc4f46cb2e · 2027-01-01 · 99ec9cc3e4158e97edc20a5abfe775e988534dc6cd4463d42f3192990b178e97",
+      "url": ""
+    },
+    {
+      "edition": "web-ba28af14d8d2e140 · 2027-01-01 · a2a468902cded8255b9530d0110f14968f4c5905edc10445e82a82b1ce395cdc",
+      "id": "source-666d84824ecb65dee84ed895",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus",
+      "policy": {
+        "attribution": "12.3 Stress, Strain, and Elastic Modulus - University Physics Volume 1 | OpenStax · web-ba28af14d8d2e140 · 2027-01-01 · a2a468902cded8255b9530d0110f14968f4c5905edc10445e82a82b1ce395cdc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "12.3 Stress, Strain, and Elastic Modulus - University Physics Volume 1 | OpenStax · web-ba28af14d8d2e140 · 2027-01-01 · a2a468902cded8255b9530d0110f14968f4c5905edc10445e82a82b1ce395cdc",
+      "url": ""
+    },
+    {
+      "edition": "web-4c79a74a034cb345 · 2027-01-01 · 3e587080b66dd0d4f842235817e4f552c4e0a6b6ed065be0f77853255a260e40",
+      "id": "source-aec58affb730675abe3fc25f",
+      "locator": "https://openstax.org/books/college-physics-2e/pages/2-introduction-to-one-dimensional-kinematics",
+      "policy": {
+        "attribution": "Ch. 2 Introduction to One-Dimensional Kinematics - College Physics 2e | OpenStax · web-4c79a74a034cb345 · 2027-01-01 · 3e587080b66dd0d4f842235817e4f552c4e0a6b6ed065be0f77853255a260e40",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ch. 2 Introduction to One-Dimensional Kinematics - College Physics 2e | OpenStax · web-4c79a74a034cb345 · 2027-01-01 · 3e587080b66dd0d4f842235817e4f552c4e0a6b6ed065be0f77853255a260e40",
+      "url": ""
+    },
+    {
+      "edition": "web-8b371a4e565213c1 · 2027-01-01 · 5bfd2e55ce68cba821afaf4b9b9a1d6804277f55dded822488297a8bd3695c2f",
+      "id": "source-a4c20ef32418cf08cec86e9b",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law",
+      "policy": {
+        "attribution": "5.2 Newton's First Law - University Physics Volume 1 | OpenStax · web-8b371a4e565213c1 · 2027-01-01 · 5bfd2e55ce68cba821afaf4b9b9a1d6804277f55dded822488297a8bd3695c2f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "5.2 Newton's First Law - University Physics Volume 1 | OpenStax · web-8b371a4e565213c1 · 2027-01-01 · 5bfd2e55ce68cba821afaf4b9b9a1d6804277f55dded822488297a8bd3695c2f",
+      "url": ""
+    },
+    {
+      "edition": "web-e74852f43d026217 · 2027-01-01 · 13d4ca765ae8876322cb1af5ea12fcecb6d23c38aff2d4af7212e9fc7e173a7f",
+      "id": "source-d3515d98e224c4d37cb1794f",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass",
+      "policy": {
+        "attribution": "9.6 Center of Mass - University Physics Volume 1 | OpenStax · web-e74852f43d026217 · 2027-01-01 · 13d4ca765ae8876322cb1af5ea12fcecb6d23c38aff2d4af7212e9fc7e173a7f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "9.6 Center of Mass - University Physics Volume 1 | OpenStax · web-e74852f43d026217 · 2027-01-01 · 13d4ca765ae8876322cb1af5ea12fcecb6d23c38aff2d4af7212e9fc7e173a7f",
+      "url": ""
+    },
+    {
+      "edition": "PMC10603110 · 2027-01-01 · 881942db92610204a3110b7992d2d7df0572c21bc39a808eb5355da29a7f9c29",
+      "id": "source-03d5d00dcc9ed558b133d922",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10603110.1/PMC10603110.1.xml",
+      "policy": {
+        "attribution": "Classical analogue to driven quantum bits based on macroscopic pendula · PMC10603110 · 2027-01-01 · 881942db92610204a3110b7992d2d7df0572c21bc39a808eb5355da29a7f9c29",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Classical analogue to driven quantum bits based on macroscopic pendula · PMC10603110 · 2027-01-01 · 881942db92610204a3110b7992d2d7df0572c21bc39a808eb5355da29a7f9c29",
+      "url": ""
+    },
+    {
+      "edition": "web-5808c176603ed4ed · 2027-01-01 · cc7d7bd0f1f77c10cc1598cb78d2ab652c3a20be1adf7aded556edc1954fed01",
+      "id": "source-f19393cf7280e2d3b0cee28b",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium",
+      "policy": {
+        "attribution": "12.2 Examples of Static Equilibrium - University Physics Volume 1 | OpenStax · web-5808c176603ed4ed · 2027-01-01 · cc7d7bd0f1f77c10cc1598cb78d2ab652c3a20be1adf7aded556edc1954fed01",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "12.2 Examples of Static Equilibrium - University Physics Volume 1 | OpenStax · web-5808c176603ed4ed · 2027-01-01 · cc7d7bd0f1f77c10cc1598cb78d2ab652c3a20be1adf7aded556edc1954fed01",
+      "url": ""
+    }
+  ],
+  "title": "Mécanique",
+  "type": "Article"
+}

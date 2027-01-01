@@ -1,0 +1,33 @@
+{
+  "clinical": false,
+  "meaning": "La mécanique est la branche de la physique qui étudie le mouvement, l’équilibre et la déformation des corps sous l’action de forces.",
+  "navigation": {
+    "trails": {
+      "source-03d5d00dcc9ed558b133d922": {
+        "via": "europepmc",
+        "passage": "PMC10603110 body 14",
+        "pmc": "PMC10603110",
+        "doi": "10.1038/s41598-023-45118-y",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/mouvement",
+  "alias": "mecanique",
+  "filename": "article-3a8ed90c5ca86f53ee725b53.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6ce6c5a8ad23eeeda9472845da13550856175ffaf8357d6c23fea1e83f178edc",
+    "layout.json": "0dea2aeb8b41935b867e44cb441b1b961aac42148ea8c1b8765fc1756b680f5c",
+    "record.json": "d0b8c0b769ae9fb080e4623e560f344dd09d6cdfa1efb5d9e29ba48f8fbf1faa"
+  }
+}
