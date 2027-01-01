@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "Un métier à tisser est un dispositif de fabrication textile qui entrecroise les fils de chaîne et de trame pour former un tissu.",
+  "navigation": {
+    "trails": {
+      "source-72bd771501a7e4cc129e460b": {
+        "via": "europepmc",
+        "passage": "PMC12645327 body 13",
+        "pmc": "PMC12645327",
+        "doi": "10.1017/ehs.2025.10008",
+        "journal": "Evolutionary Human Sciences",
+        "year": "2025"
+      },
+      "source-d7c45dc4c07034c3e388dcd0": {
+        "via": "europepmc",
+        "passage": "PMC12040135 body 27",
+        "pmc": "PMC12040135",
+        "doi": "10.1371/journal.pgph.0004574",
+        "journal": "PLOS Global Public Health",
+        "year": "2025"
+      },
+      "source-622967220348709043662e20": {
+        "via": "europepmc",
+        "passage": "PMC11298610 body 3",
+        "pmc": "PMC11298610",
+        "doi": "10.1016/j.isci.2024.110315",
+        "journal": "iScience",
+        "year": "2024"
+      },
+      "source-3899c8dfefbec4b17543c59a": {
+        "via": "europepmc",
+        "passage": "PMC12692763 abstract 1",
+        "pmc": "PMC12692763",
+        "doi": "10.3390/ma18235279",
+        "journal": "Materials",
+        "year": "2025"
+      },
+      "source-e499ba31c113d1b8c7b00603": {
+        "via": "europepmc",
+        "passage": "PMC8460052 abstract 1",
+        "pmc": "PMC8460052",
+        "doi": "10.1371/journal.pone.0257629",
+        "journal": "PLoS ONE",
+        "year": "2021"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/mecanismes",
+  "alias": "metier-a-tisser",
+  "filename": "article-5c70809261222c9f37cb0795.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "75dae68f58244c65d81d32794d09061d55ce71d375f01b5a4fd290d215c0d281",
+    "layout.json": "d45f332f3a0e9beaefa8deb4ee14d1016160b8e16d7c8b12074a49eb9854128a",
+    "links.json": "005262ba9cfdb3f69ceab7a59d658a8f4487851351ef0356b37f41e31da63aac",
+    "record.json": "1fde340c278f9692bf22754069b030fa6122ddfa523ae4c9ade435d0b5815d92"
+  }
+}
