@@ -32,6 +32,8 @@ Run `preview` again after correcting a fact. Resolve missing or contradictory fa
 
 From the app directory set `export OS_SLUG_LAB=/tmp/os-slug-UNIQUE` with an unused suffix. Run `php tests/slug-lab.php init` once. For the entire exercise replace `php bin/page-addresses.php` with `php tests/slug-lab.php`. The latter runs the same commands on the synthetic copy and needs no installed dependencies beyond the application PHP extensions. The test subject is `one` with type `Déesse` and documented fact `identity.tradition` equal to `Hellas`. Start with [the example](slug-types.json), choose your own type ID and labels and keep a synonym matching the subject. Adjust the expected phrases. Check, save, activate, make two corrections, then reverse each and inspect the log.
 
+Run `php tests/slug-lab.php paths` after activation, each correction and each rollback. This read-only practice command lists slug owners in `primary` and `aliases` per language. Note the French primary after activation. For two French corrections try `one-first` and `one-second`. The second then owns the primary position and the first appears in the aliases. After undoing both corrections, the primary recorded at activation must point to `one`. The initial `athéna`, `one-first` and `one-second` must all map directly to `one` under `fr.aliases`. The English mapping stays unchanged throughout the French corrections. An empty map before activation does not prove a redirect. Check HTTP separately on a running instance.
+
 ## Address changes
 
 Use the application directory, the intended instance's absolute `OS_PRIVATE_HOME`, and its `OS_KNOWLEDGE_HOME`. Run as the local instance owner. The command does not log in to a remote site or touch Git.

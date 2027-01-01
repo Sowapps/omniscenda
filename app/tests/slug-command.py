@@ -35,10 +35,21 @@ with tempfile.TemporaryDirectory(prefix="os-slug-", dir="/tmp") as directory:
         run("commit", stale, data=change, error="Stale")
     assert run("types", "list")["active"] == 1
     assert len(run("log")["operations"]) == 3
+    before = run("log")
+    paths = run("paths")
+    assert paths["fr"]["primary"] == {"one-second": "one"}
+    assert paths["fr"]["aliases"]["one-first"] == "one"
+    assert run("log") == before
     for target in ["one-first", "athena-divinite-hellas", "athéna"]:
         result = run("reverse")
         assert result["changes"]["fr"][0]["target"] == target
         run("rollback", result["receipt"])
+        view = run("paths")
+        assert view["fr"]["primary"] == {target: "one"}
+        for slug in {"athéna", "athena-divinite-hellas", "one-first", "one-second"} - {target}:
+            assert view["fr"]["aliases"][slug] == "one"
+        if target != "athéna":
+            assert view["en"] == paths["en"]
     assert run("types", "list")["active"] == 0 and not run("log")["undo"]
     draft = json.loads((app / "manual/slug-definitions.json").read_text())
     draft["base"] = 1
@@ -47,5 +58,6 @@ with tempfile.TemporaryDirectory(prefix="os-slug-", dir="/tmp") as directory:
     assert run("types", "show", "2")["types"] == draft["types"]
     data = lab / "instance/data"
     data.chmod(0o770)
+    run("paths", error="owner")
     run("types", "list", error="owner")
 print("Checked CLI activation, two corrections, three reversals, stale writes and shared directory refusal.")
