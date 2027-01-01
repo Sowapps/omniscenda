@@ -1,0 +1,100 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-7445fb4a9ce9322433b6b80c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le gnomon est un instrument d’observation solaire qui utilise une ombre pour suivre le déplacement apparent du Soleil dans le ciel ou pour déterminer l’heure solaire. Dans sa forme la plus simple, c’est un bâton dressé verticalement sur le sol. Dans un cadran solaire, le même terme désigne l’élément qui projette l’ombre sur la surface graduée, et non le cadran tout entier.",
+  "leadRefs": [
+    "source-383efc7758993881eaf83dea",
+    "source-8d1fbfff6ea4cdc8f9c33b87"
+  ],
+  "policy": {
+    "attribution": "Gnomon",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Observer la course du Soleil",
+      "refs": [
+        "source-383efc7758993881eaf83dea",
+        "source-8d1fbfff6ea4cdc8f9c33b87",
+        "source-d53c2c40b64c4cf321ad01bd"
+      ],
+      "text": "À mesure que le Soleil se déplace en apparence dans le ciel, l’ombre d’une tige verticale change de direction et de longueur sur un sol horizontal. En marquant à intervalles réguliers la position de son extrémité, on peut suivre ce déplacement sans regarder directement le Soleil. Plus le Soleil est haut, plus l’ombre est courte. Lorsqu’elle atteint sa longueur minimale de la journée, on est au midi solaire local. La comparaison des ombres de midi à différentes dates permet aussi de suivre les variations saisonnières de la hauteur du Soleil."
+    },
+    {
+      "heading": "Lire l’heure solaire",
+      "refs": [
+        "source-383efc7758993881eaf83dea",
+        "source-8d1fbfff6ea4cdc8f9c33b87"
+      ],
+      "text": "Le sol peut servir de surface de lecture sans faire partie du gnomon. Dans un cadran solaire à lignes horaires, en revanche, une surface porte des repères qui permettent de lire l’heure au passage de l’ombre. Selon le modèle, on lit l’ombre d’une arête du gnomon, appelée le style, ou celle d’un point, par exemple l’extrémité d’une tige. La direction de l’ombre d’une simple tige verticale ne donne pas à elle seule une heure valable en toute saison : pour une même heure solaire, cette direction peut changer au cours de l’année. L’heure solaire locale ainsi lue ne coïncide pas nécessairement avec l’heure civile."
+    },
+    {
+      "heading": "Usages historiques",
+      "refs": [
+        "source-d53c2c40b64c4cf321ad01bd",
+        "source-383efc7758993881eaf83dea"
+      ],
+      "text": "Dans son traité De l’architecture, Vitruve explique comment tracer la direction nord-sud à partir de deux positions de l’extrémité de l’ombre : l’une le matin, l’autre l’après-midi, quand l’ombre retrouve la même longueur. Pour construire un cadran solaire, il recommande de prendre pour repère la longueur de l’ombre à l’équinoxe dans le lieu où le cadran doit être installé. Il relève que le rapport entre cette longueur et la hauteur du gnomon diffère notamment entre Rome, Athènes et Alexandrie. À une tout autre échelle, l’ancien observatoire de Gaocheng, en Chine, offre un exemple de gnomon monumental : selon la notice francophone de Wikipédia, l’ombre d’une barre horizontale se projetait sur une longue table méridienne, et le dispositif a servi à mesurer la durée de l’année."
+    }
+  ],
+  "slug": "article-7445fb4a9ce9322433b6b80c",
+  "sources": [
+    {
+      "edition": "web-36ff3ab5d09f0b33 · 2027-01-01 · d300d45328a2edc5608d9a563c7ea2c4adff83d3db186f9c01fe4e56a9afd239",
+      "id": "source-383efc7758993881eaf83dea",
+      "locator": "https://fr.wikipedia.org/wiki/Gnomon",
+      "policy": {
+        "attribution": "Gnomon — Wikipédia · web-36ff3ab5d09f0b33 · 2027-01-01 · d300d45328a2edc5608d9a563c7ea2c4adff83d3db186f9c01fe4e56a9afd239",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gnomon — Wikipédia · web-36ff3ab5d09f0b33 · 2027-01-01 · d300d45328a2edc5608d9a563c7ea2c4adff83d3db186f9c01fe4e56a9afd239",
+      "url": ""
+    },
+    {
+      "edition": "web-d4b4349efb3e07c7 · 2027-01-01 · 41e180519217320b7cced0452b6384f3f710f296f8da2b70de109db54e5832e5",
+      "id": "source-8d1fbfff6ea4cdc8f9c33b87",
+      "locator": "https://en.wikipedia.org/wiki/Sundial",
+      "policy": {
+        "attribution": "Sundial - Wikipedia · web-d4b4349efb3e07c7 · 2027-01-01 · 41e180519217320b7cced0452b6384f3f710f296f8da2b70de109db54e5832e5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sundial - Wikipedia · web-d4b4349efb3e07c7 · 2027-01-01 · 41e180519217320b7cced0452b6384f3f710f296f8da2b70de109db54e5832e5",
+      "url": ""
+    },
+    {
+      "edition": "web-a076c38acf0ef42c · 2027-01-01 · fcee99e60f58d8b9c565ffcd7432d9bb13eafca24a0de6357da5963919a42fca",
+      "id": "source-d53c2c40b64c4cf321ad01bd",
+      "locator": "https://www.gutenberg.org/cache/epub/20239/pg20239-images.html",
+      "policy": {
+        "attribution": "The Project Gutenberg eBook of Ten Books on Architecture, by Vitruvius. · web-a076c38acf0ef42c · 2027-01-01 · fcee99e60f58d8b9c565ffcd7432d9bb13eafca24a0de6357da5963919a42fca",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Project Gutenberg eBook of Ten Books on Architecture, by Vitruvius. · web-a076c38acf0ef42c · 2027-01-01 · fcee99e60f58d8b9c565ffcd7432d9bb13eafca24a0de6357da5963919a42fca",
+      "url": ""
+    }
+  ],
+  "title": "Gnomon",
+  "type": "Article"
+}

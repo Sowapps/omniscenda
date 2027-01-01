@@ -1,0 +1,28 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, un gnomon est un instrument qui permet de déterminer l’heure solaire ou de suivre la course apparente du Soleil en observant son ombre.",
+  "navigation": {
+    "trails": {
+      "source-d53c2c40b64c4cf321ad01bd": {
+        "passage": "paragraph 86"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/instruments-d-observation",
+  "alias": "gnomon",
+  "filename": "article-7445fb4a9ce9322433b6b80c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "53b6cab80d31f2cb29090bbcdb36863987ce8a85f6009ab4c2547a8d1d199452",
+    "layout.json": "e729ff9c35a38c7f0231476585d226d9ae850adc23daac20ae1459a1e418f366",
+    "record.json": "df79c117dd16102f6f5ac201e09a6fd4c8f743eb9940dbb922964b53490862d8"
+  }
+}
