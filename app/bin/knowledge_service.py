@@ -74,6 +74,7 @@ class Service:
             raise ValueError("Invalid writer limit")
         self.holder = secrets.token_hex(8)
         self.positions = {}
+        self.pause_marker = None
         self.admission_problem = False
         self.model = dict(available=False, blockers=["not checked yet"])
 
@@ -558,8 +559,21 @@ class Service:
                 self.admission_problem = True
 
     def admit(self, now, event):
-        count = len(self.working)
         self.refresh_model(now)
+        if self.pause_marker is None:
+            return self.admit_ready(now, event)
+        # A stop waits for a dispatch already in progress. Never wait here
+        # for a controller which may itself be waiting for our shutdown.
+        with admissions.control(self.pause_marker.parent, wait=False) as acquired:
+            if not acquired or os.path.lexists(self.pause_marker):
+                reason = "stopping" if os.path.lexists(self.pause_marker) else "maintenance"
+                event["primary"] = reason
+                event["constraints"].append(reason)
+                return False
+            return self.admit_ready(now, event)
+
+    def admit_ready(self, now, event):
+        count = len(self.working)
         windows = self.model.get("windows")
         reasons = event["constraints"]
         if self.writer_limit and count >= self.writer_limit:
@@ -730,6 +744,7 @@ def main():
     os.umask(0o077)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     service = Service(args.home)
+    service.pause_marker = args.pause_marker
     with service.alone(args.role) as locks, contextlib.ExitStack() as last:
         # EOF means that the controller disappeared before confirming both roles.
         # Do not touch the queue or exchange, even during exit.
