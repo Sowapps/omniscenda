@@ -22,7 +22,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "dbf304e4ed1e4b893b606117bf9f48ec1a88306238332de87ed7044cd6a296d5": [
+      [
+        303,
+        309,
+        "article-eefb6ae85fba647d36f06061"
+      ],
+      [
+        495,
+        501,
+        "article-eefb6ae85fba647d36f06061"
+      ]
+    ]
+  },
   "names": {
     "title": "Tétraèdre",
     "proper": false,
