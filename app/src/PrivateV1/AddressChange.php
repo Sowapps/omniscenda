@@ -21,7 +21,7 @@ final class AddressChange
         $rules = PagePaths::rules($next);
         [$prior, $rows, $eligible] = PagePreparation::inventory($state, $applied);
         $afterRights = $eligible;
-        if ($version !== $active && !$reverse) {
+        if ($version !== $active) {
             [, , $afterRights] = PagePreparation::inventory($next, $applied);
         }
         $registry = $state['pageRegistry'] ?? [];
@@ -71,7 +71,10 @@ final class AddressChange
                     $reverse && !PagePaths::retainsMove($old, $subject, $saved['to']) => 'changed',
                     !$reverse && !$manual && $pinned => 'exception',
                     !$reverse && !isset($afterRights[$language][$id])
-                        && !(isset($command['slug']) && ($from === $target || PagePaths::publicLabel($subject, $language, $target))) => 'projection',
+                        && !(isset($command['slug']) && PagePaths::publicLabel($subject, $language, $target)
+                            && (!$alias || PagePaths::publicLabel($subject, $language, $from))) => 'projection',
+                    $reverse && (!isset($eligible[$language][$id]) || !isset($afterRights[$language][$id]))
+                        && !PagePaths::publicLabel($subject, $language, $target) => 'projection',
                     $target === null => 'insufficient',
                     $manual && !PagePaths::editable($from, true) => 'reserved',
                     $from === $target && (($action === 'correct' && !$pinned) || ($action === 'release' && $pinned)

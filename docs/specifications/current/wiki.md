@@ -2,6 +2,8 @@
 
 ## Portable subject addresses
 
+An alias on a subject with divergent projections requires a fact-free public destination as well as a public alias. A reversal cannot restore a destination containing a withheld fact when the projections disagree.
+
 Confirming the current primary records an exception for that language alone. When projected offers differ, a manually supplied public title slug can still be added without including any restricted fact.
 
 Instance owners can preview and apply type activation, primary corrections, permanent secondary slugs and the release of manual exceptions. The private log records a reason, receipt, time, local UID and reversible changes. Reversal restores the latest primary changes and rule selection while preserving all former destinations. See the [operating guide](../../../app/manual/reader.md#reviewed-changes-and-history).
