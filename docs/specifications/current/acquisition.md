@@ -2,6 +2,8 @@
 
 ## Bounded title campaigns
 
+An interrupted first draft stays interrupted even when its diagnostic says rate limit. A recovery keeps the existing request. Scope review runs with a warning on a low positive balance and retains a pending decision on exhaustion.
+
 When only part of a wave fits, the service preserves the first unsupplied position. A newly covered or already open title is listed separately. A precise homonym keeps its meaning for the ordinary subject check. A provider outage alone does not permit replacement of an interrupted, submitted draft. The initial title selection also treats a positive balance below the estimate as a warning.
 
 The [local campaign command](../../../scripts/dev/README.md#campaigns) registers a fixed scope with the private OS service. The same transaction requeues only the specified unfinished requests at the exact revision. Earlier alternatives are untrusted context for another assessment. They never select a meaning by position. The original precision and programme prevail. A genuine ambiguity can return to choice without taking a writing slot.

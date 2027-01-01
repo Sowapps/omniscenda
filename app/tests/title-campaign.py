@@ -91,6 +91,7 @@ class Campaign(unittest.TestCase):
         with patch.object(titles,"WAITING",1):
             self.assertEqual(self.refill(),"supplied-wave")
             self.assertEqual(self.refill(),"queue-full")
+        # Restore normal capacity before resuming the partial wave.
         self.assertEqual(self.refill(),"supplied-wave")
         status = self.store(lambda ctx:campaign.summarize(ctx,self.spec["name"]))
         self.assertEqual([row["title"] for row in status["rows"]],["X","Y"])

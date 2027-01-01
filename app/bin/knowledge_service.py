@@ -513,7 +513,7 @@ class Service:
         # A provider refusal before drafting can wait for renewal. Losing the provider
         # after another interruption is not authorization to replace submitted work.
         waiting = (not self.model["available"] and not titles.published_receipt(message)
-                   and (check or not interrupted or message == "the first draft was interrupted (rate limit)"))
+                   and (check or not interrupted))
         if waiting:
             self.close(row["id"], status="queued", reason=titles.readable(reason), begun=True)
         else:

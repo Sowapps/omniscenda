@@ -291,8 +291,11 @@ def read_outline(folder, record, catalogue, invoke, seconds, say, tokens):
     if old.get("stamp") == stamp and "pending" not in old:
         return old["tokens"]
     from v1_editorial import EXPECTED
-    if seconds < 60 or tokens - old.get("counted", old.get("tokens", 0)) < EXPECTED:
+    remaining = tokens - old.get("counted", old.get("tokens", 0))
+    if seconds <= 0 or remaining <= 0:
         seconds = 0
+    elif seconds < 60 or remaining < EXPECTED:
+        say(f"scope review: {seconds}s and {remaining:,} tokens left, estimated 60s and {EXPECTED:,}")
     usage = {}
     row = dict(stamp=stamp, topics=digest(plan["topics"]), subject=record["id"], revision=record["revision"], edition=digest(record))
     try:

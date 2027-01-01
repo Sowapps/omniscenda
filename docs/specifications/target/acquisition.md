@@ -1,5 +1,7 @@
 # Acquisition policy and scale
 
+A provider limit during a first draft cannot establish that nothing was sent. Keep the work for an explicit recovery. Apply advisory estimates to the final scope check too, preserving pending work when the balance really is exhausted.
+
 Reconcile review and final passages according to [subjects before publication](links.md#subjects-before-publication). Keep the documented discovery trail of each selected source distinct from private research activity.
 
 ## Granularity before automatic writing

@@ -111,11 +111,19 @@ class Granularity(unittest.TestCase):
 
     def test_insufficient_budget_never_dispatches_and_can_resume(self):
         with self.assertRaisesRegex(Stop, "token limit"):
-            writer.acquire("Titre neuf", None, self.folder, invoke=self.fail, tokens=1)
+            writer.acquire("Titre neuf", None, self.folder, invoke=self.fail, tokens=0)
+        def reached_catalogue():
+            raise Stop("reached catalogue")
+        with self.assertRaisesRegex(Stop, "reached catalogue"):
+            writer.acquire("Titre neuf", SimpleNamespace(current=reached_catalogue),
+                           self.folder, invoke=self.fail, tokens=1, say=self.events.append)
+        self.assertIn("estimated", self.events[-1])
         with self.assertRaisesRegex(Stop, "token limit"):
             writer.outline(self.folder, self.subject, None, self.fail, 120, 0)
         self.prepare(topic("Piston"))
-        self.assertEqual(self.read(self.fail, tokens=1)["pending"], "allowance")
+        self.assertEqual(self.read(self.fail, tokens=0)["pending"], "allowance")
+        self.assertNotIn("pending", self.read(tokens=1))
+        self.assertTrue(any("scope review:" in event for event in self.events))
         self.assertNotIn("pending", self.read())
         self.assertEqual(self.events.count("review"), 1)
 
