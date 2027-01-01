@@ -1,9 +1,34 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "b014141dcae32c03bfc3a44b8dca51577b500608d8d6b6b178373d775a4c33ca": [
+      [
+        266,
+        271,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "refused": {
+    "3c8109ad8ecf754abcf4b956ae0b55b2987ff14040915d2282455dbd13ff6f4b": [
+      [
+        517,
+        529,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "bd4c821da763bc04a80b5298eb5d9b4fbd4d015dd24c28546872bf0c4c807ac3": [
+      [
+        423,
+        430,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Humanisme de la Renaissance",
+    "proper": false,
     "forms": [
+      "Humanisme de la Renaissance",
       "humanisme renaissant"
     ]
   }
