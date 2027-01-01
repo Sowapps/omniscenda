@@ -1,0 +1,57 @@
+{
+  "clinical": false,
+  "meaning": "En physique, une onde stationnaire est une onde dont l’amplitude présente des minima et des maxima fixes dans l’espace.",
+  "navigation": {
+    "trails": {
+      "source-23b4d112139d8d605d5fc117": {
+        "via": "europepmc",
+        "passage": "PMC10625608 abstract 1",
+        "pmc": "PMC10625608",
+        "doi": "10.1038/s41598-023-45485-6",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-ba561052afd237590aac06e2": {
+        "via": "europepmc",
+        "passage": "PMC6033947 body 4",
+        "pmc": "PMC6033947",
+        "doi": "10.1038/s41598-018-28451-5",
+        "journal": "Scientific Reports",
+        "year": "2018"
+      },
+      "source-1f572396b1cbcf51ca0d8393": {
+        "via": "europepmc",
+        "passage": "PMC10927573 body 2",
+        "pmc": "PMC10927573",
+        "doi": "10.1073/pnas.2313981121",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2024"
+      },
+      "source-ffcf845d5d6d0bc618a3f943": {
+        "via": "europepmc",
+        "passage": "PMC11460397 abstract 1",
+        "pmc": "PMC11460397",
+        "doi": "10.1107/S1600576724007179",
+        "journal": "Journal of Applied Crystallography",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/mouvement",
+  "alias": "onde-stationnaire",
+  "filename": "article-cfeb3fafe333c983127e1d98.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "18e22faaae6d05cde305dcc601512351e6433af6decbc4a6176ea8f1aab62dbe",
+    "layout.json": "d5b5eeae23a28964f6a6715e2316e3840e9994469564ba5e74c568ea1e55a190",
+    "record.json": "be0600060d0cb7b28d7d99c831cc373f231e50b5a4cc60b16a41df4c599d39cf"
+  }
+}
