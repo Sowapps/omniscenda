@@ -1,9 +1,19 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "448bde4a60b8a0c2ab9cb09803bac2107667c37c1c3e96edc6378d08b833a3b3": [
+      [
+        261,
+        269,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Photographie argentique",
+    "proper": false,
     "forms": [
+      "Photographie argentique",
       "argentique"
     ]
   }
