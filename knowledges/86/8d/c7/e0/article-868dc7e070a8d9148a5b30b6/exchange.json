@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "La géométrie projective est la branche des mathématiques qui étudie les espaces projectifs et les propriétés des figures préservées par les transformations projectives.",
+  "navigation": {
+    "trails": {
+      "source-37bbd966d8b22be9faa2f799": {
+        "via": "europepmc",
+        "passage": "PMC8668857 body 4",
+        "pmc": "PMC8668857",
+        "doi": "10.1007/s11229-021-03080-0",
+        "journal": "Synthese",
+        "year": "2021"
+      },
+      "source-9705a9e77afb7658fdce19ff": {
+        "via": "europepmc",
+        "passage": "PMC12031260 abstract 1",
+        "pmc": "PMC12031260",
+        "doi": "10.3390/s25082514",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2025"
+      },
+      "source-23437baed8080d9a056ac82a": {
+        "via": "europepmc",
+        "passage": "PMC10465383 body 45",
+        "pmc": "PMC10465383",
+        "doi": "10.1007/s11229-023-04228-w",
+        "journal": "Synthese",
+        "year": "2023"
+      },
+      "source-d181887de0cd96327e15de1f": {
+        "via": "europepmc",
+        "passage": "PMC11742296 body 50",
+        "pmc": "PMC11742296",
+        "doi": "10.1007/s00422-024-01001-1",
+        "journal": "Biological Cybernetics",
+        "year": "2025"
+      },
+      "source-6cb193293aecd5166e45111d": {
+        "via": "europepmc",
+        "passage": "PMC11858964 abstract 1",
+        "pmc": "PMC11858964",
+        "doi": "10.3390/s25041123",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "geometrie-projective",
+  "filename": "article-868dc7e070a8d9148a5b30b6.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b9bf1c544b9b3095e9643951f4c9a2c01dab8791b5c639d9b02989b68408de47",
+    "layout.json": "a3e226ae55afc5e0812914b164ed27cdc9f0503e51f594c884e54e61ea35502e",
+    "record.json": "1a96886f53b0f23cf3dd90cf0c56ad87ae4cd1fcb470d54885b74348efcbe81b"
+  }
+}
