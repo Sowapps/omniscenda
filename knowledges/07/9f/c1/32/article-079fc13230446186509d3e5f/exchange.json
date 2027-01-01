@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "En mécanique, le pendule simple est un oscillateur idéal formé d’une masse ponctuelle suspendue à un fil inextensible et sans masse.",
+  "navigation": {
+    "trails": {
+      "source-1c38813bb96592e8f8295283": {
+        "via": "europepmc",
+        "passage": "PMC12059020 body 1",
+        "pmc": "PMC12059020",
+        "doi": "10.1038/s41598-025-99645-x",
+        "journal": "Scientific Reports",
+        "year": "2025"
+      },
+      "source-11a019431cff82974708d9b2": {
+        "via": "europepmc",
+        "passage": "PMC11014434 abstract 1",
+        "pmc": "PMC11014434",
+        "doi": "10.1371/journal.pone.0299399",
+        "journal": "PLOS ONE",
+        "year": "2024"
+      },
+      "source-20f0e6e24a7260b47cdce3cf": {
+        "via": "europepmc",
+        "passage": "PMC6961525 body 33",
+        "pmc": "PMC6961525",
+        "doi": "10.1007/s12369-017-0415-x",
+        "journal": "International Journal of Social Robotics",
+        "year": "2017"
+      },
+      "source-ca25c6075f01f7939ae307de": {
+        "via": "europepmc",
+        "passage": "PMC9309161 body 1",
+        "pmc": "PMC9309161",
+        "doi": "10.1038/s41598-022-15121-w",
+        "journal": "Scientific Reports",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/mouvement",
+  "alias": "pendule-simple",
+  "filename": "article-079fc13230446186509d3e5f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "23fed77153e44cfe9fa16d71cd547cf67a510bf72760c87dd060032b251991da",
+    "layout.json": "f58ab7de69f57883e5478db2979a54f7c04d470decc28c91777bb8fdd2ab17cb",
+    "links.json": "497c4489ccb2eaae77cab5f40628d81f6013a4bf66ce7ba602c51f9bb71d98cd",
+    "record.json": "9c847f725957739fc6b14bbb5c3fcbc5c67e3e1626fd2b509df84c7eebc99d15"
+  }
+}

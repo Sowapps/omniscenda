@@ -1,0 +1,141 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-079fc13230446186509d3e5f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En mécanique, le pendule simple est un oscillateur idéal formé d’une masse ponctuelle suspendue à un point fixe par un fil inextensible et supposé sans masse. Dans le modèle plan, la masse se balance sous l’effet de la pesanteur autour de sa position d’équilibre, à la verticale sous le point de suspension. Ce modèle permet de distinguer le régime presque sinusoïdal des petites oscillations du mouvement aux amplitudes plus grandes.",
+  "leadRefs": [
+    "source-1c38813bb96592e8f8295283",
+    "source-11a019431cff82974708d9b2",
+    "source-20f0e6e24a7260b47cdce3cf",
+    "source-ca25c6075f01f7939ae307de"
+  ],
+  "policy": {
+    "attribution": "Pendule simple",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Géométrie et mouvement",
+      "refs": [
+        "source-1c38813bb96592e8f8295283",
+        "source-11a019431cff82974708d9b2",
+        "source-20f0e6e24a7260b47cdce3cf"
+      ],
+      "text": "Considérer la masse comme ponctuelle revient à négliger ses dimensions. Comme le fil ne s’allonge pas, tant qu’il reste tendu la masse demeure à la même distance du point de suspension et décrit un arc de cercle. Un seul angle, mesuré entre le fil et la verticale descendante, suffit alors à repérer sa position dans le plan. C’est la composante du poids le long de l’arc qui ramène la masse vers le bas : elle dépend du sinus de cet angle."
+    },
+    {
+      "heading": "Énergie et amortissement",
+      "refs": [
+        "source-20f0e6e24a7260b47cdce3cf",
+        "source-1c38813bb96592e8f8295283"
+      ],
+      "text": "En l’absence de frottements, l’énergie mécanique, somme de l’énergie cinétique due au mouvement et de l’énergie potentielle liée à la hauteur, se conserve. Aux extrémités du balancement, la masse s’arrête un instant avant de repartir en sens inverse. Elle gagne de la vitesse en descendant et en perd en remontant. Dans l’air, la résistance dissipe de l’énergie : l’angle maximal atteint de part et d’autre de la verticale diminue progressivement."
+    },
+    {
+      "heading": "Période des oscillations",
+      "refs": [
+        "source-6584a7c3e114babbd5a3b515",
+        "source-ca25c6075f01f7939ae307de"
+      ],
+      "text": "La période est la durée d’un aller-retour complet. On considère ici des oscillations sans frottements, avec un fil qui reste tendu. Pour de petits écarts à la verticale, le sinus de l’angle est presque égal à l’angle exprimé en radians : le rappel est alors presque proportionnel à l’écart. Dans cette approximation, un fil plus long donne une période plus longue, tandis qu’une pesanteur plus forte donne une période plus courte. La masse suspendue n’intervient pas. Aux amplitudes plus grandes, le rappel n’est plus proportionnel à l’angle et la période dépend de l’amplitude.\n\nLa solution exacte de l’équation non linéaire du mouvement s’exprime par une intégrale. Pour comprendre comment cette intégrale donne la période, on part de la composante du poids qui agit le long de l’arc : le travail de cette force traduit la conversion de l’énergie potentielle en énergie cinétique, et inversement. Comme la masse s’arrête à l’écart maximal, la conservation de l’énergie permet de déduire, pour chaque angle, la valeur de la vitesse angulaire à partir de cet écart maximal. En intégrant l’inverse de cette vitesse sur les angles compris entre la verticale et l’écart maximal, on obtient le temps de ce trajet, soit un quart de la période par symétrie du mouvement."
+    },
+    {
+      "heading": "Usages et expériences",
+      "refs": [
+        "source-ca25c6075f01f7939ae307de",
+        "source-1c38813bb96592e8f8295283",
+        "source-11a019431cff82974708d9b2"
+      ],
+      "text": "Le pendule simple sert en mécanique à étudier les oscillations et à montrer les limites de l’approximation des petits angles. Les horloges à balancier et les métronomes exploitent aussi le mouvement périodique d’un pendule, sans se réduire au modèle idéal. En laboratoire, on peut comparer le mouvement calculé à celui d’une masse filmée. Dans une étude publiée en 2024 dans PLOS ONE, les chercheurs ont ainsi comparé la trajectoire angulaire mesurée et la simulation, d’abord sans obstacle, puis avec des butées qui raccourcissaient la longueur libre du fil à leur contact. L’accord observé concerne les configurations essayées et un modèle qui tient compte de l’amortissement."
+    }
+  ],
+  "slug": "article-079fc13230446186509d3e5f",
+  "sources": [
+    {
+      "edition": "PMC12059020 · 2027-01-01 · 3e3fee43efac5c410b1a22b074f92dd7c71cc078e00142e1bfbdbd39c730ab10",
+      "id": "source-1c38813bb96592e8f8295283",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12059020.1/PMC12059020.1.xml",
+      "policy": {
+        "attribution": "An innovative methodology in analyzing certain pendulum oscillators · PMC12059020 · 2027-01-01 · 3e3fee43efac5c410b1a22b074f92dd7c71cc078e00142e1bfbdbd39c730ab10",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "An innovative methodology in analyzing certain pendulum oscillators · PMC12059020 · 2027-01-01 · 3e3fee43efac5c410b1a22b074f92dd7c71cc078e00142e1bfbdbd39c730ab10",
+      "url": ""
+    },
+    {
+      "edition": "PMC11014434 · 2027-01-01 · f391ebba9b13aadfbf2e756cce313cda8fdb654c49899fb5f27bac1efb1ab84d",
+      "id": "source-11a019431cff82974708d9b2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11014434.1/PMC11014434.1.xml",
+      "policy": {
+        "attribution": "Study on the variable length simple pendulum oscillation based on the relative mode transfer method · PMC11014434 · 2027-01-01 · f391ebba9b13aadfbf2e756cce313cda8fdb654c49899fb5f27bac1efb1ab84d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Study on the variable length simple pendulum oscillation based on the relative mode transfer method · PMC11014434 · 2027-01-01 · f391ebba9b13aadfbf2e756cce313cda8fdb654c49899fb5f27bac1efb1ab84d",
+      "url": ""
+    },
+    {
+      "edition": "PMC6961525 · 2027-01-01 · e1398f2a19edf7c8fae36aea23458c045008d57465f213d0c87de68e74bf7924",
+      "id": "source-20f0e6e24a7260b47cdce3cf",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6961525.1/PMC6961525.1.xml",
+      "policy": {
+        "attribution": "Cooperative Dynamic Manipulation of Unknown Flexible Objects · PMC6961525 · 2027-01-01 · e1398f2a19edf7c8fae36aea23458c045008d57465f213d0c87de68e74bf7924",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cooperative Dynamic Manipulation of Unknown Flexible Objects · PMC6961525 · 2027-01-01 · e1398f2a19edf7c8fae36aea23458c045008d57465f213d0c87de68e74bf7924",
+      "url": ""
+    },
+    {
+      "edition": "PMC9309161 · 2027-01-01 · ef6177befa50b65e9d1ba6813e9b2f15c462a010d1135524a9114187b3c123e8",
+      "id": "source-ca25c6075f01f7939ae307de",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9309161.1/PMC9309161.1.xml",
+      "policy": {
+        "attribution": "Analytical solution for the motion of a pendulum with rolling wheel: stability analysis · PMC9309161 · 2027-01-01 · ef6177befa50b65e9d1ba6813e9b2f15c462a010d1135524a9114187b3c123e8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Analytical solution for the motion of a pendulum with rolling wheel: stability analysis · PMC9309161 · 2027-01-01 · ef6177befa50b65e9d1ba6813e9b2f15c462a010d1135524a9114187b3c123e8",
+      "url": ""
+    },
+    {
+      "edition": "web-87a380b83c0c3209 · 2027-01-01 · ce8efa03aca69cc6a6e07681c6ecc26775cdd12f0079441799c588e85147c522",
+      "id": "source-6584a7c3e114babbd5a3b515",
+      "locator": "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums",
+      "policy": {
+        "attribution": "15.4 Pendulums - University Physics Volume 1 | OpenStax · web-87a380b83c0c3209 · 2027-01-01 · ce8efa03aca69cc6a6e07681c6ecc26775cdd12f0079441799c588e85147c522",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "15.4 Pendulums - University Physics Volume 1 | OpenStax · web-87a380b83c0c3209 · 2027-01-01 · ce8efa03aca69cc6a6e07681c6ecc26775cdd12f0079441799c588e85147c522",
+      "url": ""
+    }
+  ],
+  "title": "Pendule simple",
+  "type": "Article"
+}
