@@ -1,0 +1,38 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie, un quadrilatère est un polygone à quatre côtés.",
+  "navigation": {
+    "trails": {
+      "source-7a77f3ad27d40d551ecde055": {
+        "passage": "paragraph 1"
+      },
+      "source-6b0899639031aa65a0c8e1c4": {
+        "passage": "paragraph 1"
+      },
+      "source-48ba830d0952ce612c6ab69c": {
+        "passage": "paragraph 20"
+      },
+      "source-3ab58146a4175cbc8d64ec28": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "quadrilatere",
+  "filename": "article-7cf5c2daa7cb261daa815be5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4eefa67fd8386f7de5db603ebf2d534c2c8fe5042df05019cc6104cf97e8a23e",
+    "layout.json": "7c1ba442ecdf1fc2a43b07f99ad6cca2e3066cfa557457264742ef89ef19f8db",
+    "links.json": "9739b73d0f12fbdfa748da289a1802862e9d854c8cabb6f46212d82694716671",
+    "record.json": "2688325a294daeb21dc75155c44d0e65df3c38a860696103449d517e5e94b3fd"
+  }
+}

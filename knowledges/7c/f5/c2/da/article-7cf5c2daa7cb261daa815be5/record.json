@@ -1,0 +1,137 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-7cf5c2daa7cb261daa815be5",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En géométrie, un quadrilatère est un polygone à quatre côtés. En géométrie plane, ses côtés sont des segments qui relient quatre sommets successifs et se referment sur le sommet de départ. Le terme désigne donc une famille de figures, dont le carré est un cas particulier.",
+  "leadRefs": [
+    "source-7a77f3ad27d40d551ecde055",
+    "source-6b0899639031aa65a0c8e1c4",
+    "source-48ba830d0952ce612c6ab69c"
+  ],
+  "policy": {
+    "attribution": "Quadrilatère",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Côtés, diagonales et angles",
+      "refs": [
+        "source-9998bb8c69058b84934e3ce7",
+        "source-6b0899639031aa65a0c8e1c4",
+        "source-7a77f3ad27d40d551ecde055"
+      ],
+      "text": "Les sommets qui ne se suivent pas le long du contour sont dits opposés. Les deux diagonales relient les paires de sommets opposés. Lorsque les côtés ne se croisent pas, le quadrilatère est dit simple. Si deux côtés opposés se coupent en un point autre qu’un sommet, le quadrilatère est dit croisé. Un quadrilatère simple peut être convexe, auquel cas ses deux diagonales restent à l’intérieur de la figure, ou concave : l’une des diagonales passe alors à l’extérieur. Dans un quadrilatère simple du plan euclidien, la somme des angles intérieurs vaut 360°."
+    },
+    {
+      "heading": "Familles de quadrilatères",
+      "refs": [
+        "source-7a77f3ad27d40d551ecde055"
+      ],
+      "text": "Le parallélisme des côtés permet de distinguer certaines familles. Dans un parallélogramme, les côtés opposés sont parallèles deux à deux. On peut aussi classer les quadrilatères selon les égalités entre leurs angles ou entre les longueurs de leurs côtés. Ces critères peuvent se combiner : un carré est à la fois un rectangle et un losange. Un autre critère concerne les sommets : un quadrilatère est dit inscriptible s’ils appartiennent tous à un même cercle."
+    },
+    {
+      "heading": "Le parallélogramme des milieux",
+      "refs": [
+        "source-3ab58146a4175cbc8d64ec28"
+      ],
+      "text": "Le théorème de Varignon établit que, dans un quadrilatère convexe, les milieux des côtés reliés dans l’ordre du contour forment toujours un parallélogramme. L’aire de ce parallélogramme est la moitié de celle du quadrilatère de départ. Son périmètre est égal à la somme des longueurs des diagonales du quadrilatère de départ."
+    },
+    {
+      "heading": "La classification dans les Éléments",
+      "refs": [
+        "source-48ba830d0952ce612c6ab69c",
+        "source-7a77f3ad27d40d551ecde055"
+      ],
+      "text": "Dans le premier livre des Éléments d’Euclide, les définitions distinguent déjà les figures rectilignes selon leur nombre de côtés. Elles séparent le carré de la figure à angles droits dont les côtés ne sont pas tous égaux, et réservent le nom traduit par « losange » aux figures à côtés égaux sans angles droits. Le terme traduit par « trapèzes » regroupe les quadrilatères qui ne relèvent d’aucune des catégories nommées dans cette classification. Cet usage contraste avec la classification inclusive de MathWorld, dans laquelle un carré est aussi un losange."
+    }
+  ],
+  "slug": "article-7cf5c2daa7cb261daa815be5",
+  "sources": [
+    {
+      "edition": "web-d9724c5a2de99bb0 · 2027-01-01 · ed61db6f03d7732072cb9267f3db007e1b121ccc5968fdebe7c786b6d33e2cee",
+      "id": "source-7a77f3ad27d40d551ecde055",
+      "locator": "https://mathworld.wolfram.com/Quadrilateral.html",
+      "policy": {
+        "attribution": "Quadrilateral -- from Wolfram MathWorld · web-d9724c5a2de99bb0 · 2027-01-01 · ed61db6f03d7732072cb9267f3db007e1b121ccc5968fdebe7c786b6d33e2cee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quadrilateral -- from Wolfram MathWorld · web-d9724c5a2de99bb0 · 2027-01-01 · ed61db6f03d7732072cb9267f3db007e1b121ccc5968fdebe7c786b6d33e2cee",
+      "url": ""
+    },
+    {
+      "edition": "web-13fffc80231058a5 · 2027-01-01 · 176bf85eaac83fda120c5ef7b1320042792d2915f532e14fe6993166fe658b50",
+      "id": "source-6b0899639031aa65a0c8e1c4",
+      "locator": "https://mathworld.wolfram.com/Polygon.html",
+      "policy": {
+        "attribution": "Polygon -- from Wolfram MathWorld · web-13fffc80231058a5 · 2027-01-01 · 176bf85eaac83fda120c5ef7b1320042792d2915f532e14fe6993166fe658b50",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Polygon -- from Wolfram MathWorld · web-13fffc80231058a5 · 2027-01-01 · 176bf85eaac83fda120c5ef7b1320042792d2915f532e14fe6993166fe658b50",
+      "url": ""
+    },
+    {
+      "edition": "web-88d58f2385f47e4f · 2027-01-01 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+      "id": "source-48ba830d0952ce612c6ab69c",
+      "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookI/bookI.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book I · web-88d58f2385f47e4f · 2027-01-01 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book I · web-88d58f2385f47e4f · 2027-01-01 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+      "url": ""
+    },
+    {
+      "edition": "web-bf28e899402ffe24 · 2027-01-01 · 568639a84fe82eb94db8f6281077f1c80f141c7b54f8522f65841dbf788bfec5",
+      "id": "source-9998bb8c69058b84934e3ce7",
+      "locator": "https://fr.wikipedia.org/wiki/Quadrilat%C3%A8re",
+      "policy": {
+        "attribution": "Quadrilatère — Wikipédia · web-bf28e899402ffe24 · 2027-01-01 · 568639a84fe82eb94db8f6281077f1c80f141c7b54f8522f65841dbf788bfec5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quadrilatère — Wikipédia · web-bf28e899402ffe24 · 2027-01-01 · 568639a84fe82eb94db8f6281077f1c80f141c7b54f8522f65841dbf788bfec5",
+      "url": ""
+    },
+    {
+      "edition": "web-9cad0f860570d00d · 2027-01-01 · d20142331ebeb982675d21c462a91214c5b0f9f36f73e5ada2e74f9273fc2e7c",
+      "id": "source-3ab58146a4175cbc8d64ec28",
+      "locator": "https://mathworld.wolfram.com/VarignonsTheorem.html",
+      "policy": {
+        "attribution": "Varignon's Theorem -- from Wolfram MathWorld · web-9cad0f860570d00d · 2027-01-01 · d20142331ebeb982675d21c462a91214c5b0f9f36f73e5ada2e74f9273fc2e7c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Varignon's Theorem -- from Wolfram MathWorld · web-9cad0f860570d00d · 2027-01-01 · d20142331ebeb982675d21c462a91214c5b0f9f36f73e5ada2e74f9273fc2e7c",
+      "url": ""
+    }
+  ],
+  "title": "Quadrilatère",
+  "type": "Article"
+}
