@@ -1,0 +1,50 @@
+{
+  "clinical": false,
+  "meaning": "Une roue hydraulique est un mécanisme qui transforme l’énergie d’une chute ou d’un courant d’eau en mouvement de rotation, notamment pour entraîner un moulin.",
+  "navigation": {
+    "trails": {
+      "source-dd14c10804349d75c1311b2a": {
+        "via": "europepmc",
+        "passage": "PMC12549895 abstract 1",
+        "pmc": "PMC12549895",
+        "doi": "10.1038/s41598-025-20292-3",
+        "journal": "Scientific Reports",
+        "year": "2025"
+      },
+      "source-4c9f357367c70c5fc82e9c1e": {
+        "via": "europepmc",
+        "passage": "PMC7578838 abstract 1",
+        "pmc": "PMC7578838",
+        "doi": "10.1038/s41598-020-74900-5",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      },
+      "source-2bf4870445e9c7f0bbe6d0ab": {
+        "via": "europepmc",
+        "passage": "PMC11439012 abstract 1",
+        "pmc": "PMC11439012",
+        "doi": "10.1038/s41598-024-73234-w",
+        "journal": "Scientific Reports",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/mecanismes",
+  "alias": "roue-hydraulique",
+  "filename": "article-a47f5f65ffd27340252e7927.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ebef1e9f95ccd0bdb0e7b3b5a95006902ee7f93727a6588bf1e488e78faf964d",
+    "layout.json": "7ea4f7a73836e316114ecf573e56988a3ea3daf523ca0a7bde337e7400a94518",
+    "links.json": "74752c8edd7ded0d396ad6baa48a011ce6fe25e8c2d98af8792717c1646e38a5",
+    "record.json": "a2ae158aecf15486322379b2dc582383b2d238a22a1446109d7a5a77d63af8ce"
+  }
+}
