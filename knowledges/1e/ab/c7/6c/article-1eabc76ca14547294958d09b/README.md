@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Patrimoine](../../../../../navigation/architecture/patrimoine.md)
 
-L’architecture romane se développe principalement en Europe occidentale aux XIe et XIIe siècles. Bien représentée par les églises et les abbayes, elle se reconnaît notamment à l’arc en plein cintre, en forme de demi-cercle. Ce motif est un repère, non un critère suffisant : les édifices romans présentent des formes et des modes de construction variés. 〔1, 2〕
+L’architecture romane se développe principalement en Europe occidentale aux XIe et XIIe siècles. Bien représentée par les églises et les abbayes, elle se reconnaît notamment à l’[arc en plein cintre](../../../../../0c/d3/04/51/article-0cd304510e365cc0638c2be6/README.md), en forme de demi-cercle. Ce motif est un repère, non un critère suffisant : les édifices romans présentent des formes et des modes de construction variés. 〔1, 2〕
 
 ## Diffusion et traditions régionales
 

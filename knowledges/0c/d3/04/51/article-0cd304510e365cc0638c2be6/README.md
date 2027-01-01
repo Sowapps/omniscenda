@@ -14,7 +14,7 @@ Dans un arc de pierre assemblé en claveaux, les blocs taillés en coin sont pos
 
 ## Des aqueducs aux voûtes
 
-Les Romains emploient le plein cintre dans des ouvrages aussi différents que les aqueducs et les amphithéâtres. Le profil en plein cintre ne se limite pas à l’Antiquité : on le retrouve dans l’architecture romane, puis à la Renaissance, où il accompagne un retour aux formes antiques. Prolongé en profondeur, le profil semi-circulaire donne une voûte en berceau dont la surface intérieure a la forme d’un demi-cylindre. 〔2, 1, 4〕
+Les Romains emploient le plein cintre dans des ouvrages aussi différents que les aqueducs et les amphithéâtres. Le profil en plein cintre ne se limite pas à l’Antiquité : on le retrouve dans l’[architecture romane](../../../../../1e/ab/c7/6c/article-1eabc76ca14547294958d09b/README.md), puis à la Renaissance, où il accompagne un retour aux formes antiques. Prolongé en profondeur, le profil semi-circulaire donne une voûte en berceau dont la surface intérieure a la forme d’un demi-cylindre. 〔2, 1, 4〕
 
 ## Sources
 

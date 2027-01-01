@@ -10,7 +10,7 @@ Les ogives forment des nervures qui rejoignent les appuis aux angles de la voût
 
 ## Du roman au gothique
 
-À Durham, en Angleterre, la construction de la cathédrale romane normande commence en 1093. Le site du patrimoine mondial de Durham souligne que, dans la voûte en pierre de la nef, des nervures forment des arcs brisés. À la différence de l’arc en plein cintre, qui dessine un demi-cercle, l’arc brisé permet de faire monter à une même hauteur des arcs qui franchissent des distances différentes. Dans son Dictionnaire raisonné de l’architecture française, Viollet-le-Duc relève ainsi que, dans la nef de la cathédrale d’Amiens, les sommets des ogives et des autres arcs de la voûte se trouvent presque au même niveau. Dans les grandes églises gothiques, le voûtement nervuré est mis en œuvre à des hauteurs croissantes. 〔4, 2, 3, 5〕
+À Durham, en Angleterre, la construction de la cathédrale romane normande commence en 1093. Le site du patrimoine mondial de Durham souligne que, dans la voûte en pierre de la nef, des nervures forment des arcs brisés. À la différence de l’[arc en plein cintre](../../../../../0c/d3/04/51/article-0cd304510e365cc0638c2be6/README.md), qui dessine un demi-cercle, l’arc brisé permet de faire monter à une même hauteur des arcs qui franchissent des distances différentes. Dans son Dictionnaire raisonné de l’architecture française, Viollet-le-Duc relève ainsi que, dans la nef de la cathédrale d’Amiens, les sommets des ogives et des autres arcs de la voûte se trouvent presque au même niveau. Dans les grandes églises gothiques, le voûtement nervuré est mis en œuvre à des hauteurs croissantes. 〔4, 2, 3, 5〕
 
 ## Types de voûtes et motifs des nervures
 
