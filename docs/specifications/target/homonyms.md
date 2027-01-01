@@ -4,6 +4,8 @@
 
 ### Maintaining types and slugs
 
+Exercise cross-language links and unseen labels even without a prior reservation. Keep a withheld candidate out of every other subject's naming decision.
+
 Qualify [first-arrival rules](../current/wiki.md#portable-subject-addresses) through activation, reversal and two independent installations.
 
 Keep [input validation](../current/wiki.md#portable-subject-addresses) and its representation of fact IDs identical for transfer, local save and future administration clients.

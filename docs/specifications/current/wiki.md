@@ -2,6 +2,8 @@
 
 ## Portable subject addresses
 
+Translation links use the target language's own projected registry. A non-exportable identity fact cannot split another subject's slug. With custom types active, generic labels outside the registered and built-in types remain usable with an unregistered-type diagnostic.
+
 An active rule resolves the first occurrence from its projected type, cited definition and direct documented facts. Preview details distinguish unknown type, missing or contradictory evidence and length. New overlong provisional slugs receive a bounded suffix. Existing claims persist.
 
 A recorded reason needs visible text including a letter or a digit. Type proposals reject duplicate JSON keys, including escaped equivalents, default-ignorable characters, invisible formatting controls and purely numeric fact IDs that could change shape in storage.

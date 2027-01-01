@@ -47,8 +47,14 @@ final class PagePaths
             $export ?? array_replace($read, ['facts'=>[], '_leadRefs'=>[]]), $lang, $rules);
     }
 
+    public static function reader(array $state, string $lang, array $read, array $export, array $prior, array $rules): array
+    {
+        $fresh = self::arrivals($state, $lang, $read, $export, $prior, $rules, $eligible);
+        return self::build($read, $lang, $prior, $fresh, $rules, $eligible);
+    }
+
     /** Only new unreserved subjects are eligible without a migration preview. */
-    public static function arrivals(array $state, string $lang, array $read, array $export, array $prior, ?array $rules = null): array
+    public static function arrivals(array $state, string $lang, array $read, array $export, array $prior, ?array $rules = null, ?array &$eligible = null): array
     {
         if (($state['portableVersion'] ?? null) !== 1) {
             return [];
@@ -98,7 +104,7 @@ final class PagePaths
      * @param list<string> $portableIds
      * @return array{byId: array, bySlug: array, aliases: array, groups: array}
      */
-    public static function build(array $articles, string $lang, array $prior = [], array $portableIds = [], array $rules = []): array
+    public static function build(array $articles, string $lang, array $prior = [], array $portableIds = [], array $rules = [], ?array $eligible = null): array
     {
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new InvalidArgumentException('Unsupported page-path locale.');
@@ -235,14 +241,14 @@ final class PagePaths
 
         self::qualify($articles, $subjects, $lang, $paths, $claims);
         if ($portableIds !== []) {
-            self::placePortable($articles, $lang, $portableIds, $paths, $claims, $rules);
+            self::placePortable($eligible === null ? $articles : array_intersect_key($articles, $eligible), $lang, $portableIds, $paths, $claims, $rules);
         }
 
         $byId = $bySlug = $aliases = [];
         foreach ($paths as $owner => $path) {
             $id = explode(':', $owner, 2)[1];
             // Shorten only new provisional names. Never rename an existing owner on a read.
-            if (isset($selected[$id]) && !isset($prior['byId'][$id]) && mb_strlen($path) > 64) {
+            if (($eligible !== null || isset($selected[$id])) && !isset($prior['byId'][$id]) && mb_strlen($path) > 64) {
                 $prefix = rtrim(mb_substr($path, 0, 47), '-');
                 $seed = $path;
                 for ($i = 0; ; ++$i) {
@@ -287,8 +293,14 @@ final class PagePaths
         if ($lang === 'fr' && mb_strlen($candidate) > 64) {
             $candidate = preg_replace('/(?<=-)(?:de|des|du|un|une|le|la|les|d|l|dans)-/', '', $candidate);
         }
-        $diagnosis = mb_strlen($candidate) > 64 ? 'length' : (self::reserved($candidate) ? 'reserved' : 'matched');
-        return $diagnosis === 'matched' ? $candidate : null;
+        if (mb_strlen($candidate) > 64 || self::reserved($candidate)) {
+            $diagnosis = mb_strlen($candidate) > 64 ? 'length' : 'reserved';
+            return null;
+        }
+        if ($diagnosis !== 'unregistered-type') {
+            $diagnosis = 'matched';
+        }
+        return $candidate;
     }
 
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
@@ -352,6 +364,11 @@ final class PagePaths
                 return null;
             }
             return self::slug(strtr($configured['candidate'], ['+'=>' plus ', '#'=>' sharp ']));
+        }
+
+        if ($rules && !isset(self::KIND_LABELS[$kind])
+            && !in_array($kind, ['film','film-de-cinéma','discipline-scientifique'], true)) {
+            $diagnosis = 'unregistered-type';
         }
 
         $labels = in_array($kind, ['film-documentaire', 'documentary-film'], true)

@@ -75,12 +75,12 @@ final class PagePreparation
 
         $registries = [];
         $rules = PagePaths::rules($state);
-        $fresh = PagePaths::arrivals($state, $this->family, $this->named['read'], $this->named['export'], $this->prior[$this->family] ?? [], $rules);
         foreach (['read'=>$this->family, 'export'=>$this->family, 'other'=>$this->other] as $use => $lang) {
             $prior = $this->prior[$lang] ?? [];
             $registries[$use] = $use === 'export' && ($state['portableVersion'] ?? null) === 1
                 ? PagePaths::exported($this->named[$use], $lang, $prior, $registries['read'])
-                : PagePaths::build($this->named[$use], $lang, $prior, $use === 'other' ? [] : $fresh, $rules);
+                : PagePaths::reader($state, $lang, $this->named[$use],
+                    $use === 'other' ? ($this->named['otherExport'] ?? []) : $this->named['export'], $prior, $rules);
         }
         $registries = $this->rest($registries, $seals);
         unset($this->neighbours, $seals, $again);
@@ -170,7 +170,7 @@ final class PagePreparation
         if ($row === null || $row['seal'] !== $seal || BundledKnowledge::illustrated($id)) {
             return false;
         }
-        foreach (self::USES as $use) {
+        foreach ([...self::USES, 'otherExport'] as $use) {
             if (isset($row['named'][$use])) {
                 $this->named[$use][$id] = $row['named'][$use];
             }
@@ -200,9 +200,18 @@ final class PagePreparation
         // Another language changes nothing of these when the subject has no translation and no date.
         $translations = array_filter($ids, fn(string $id): bool => isset($this->dated['read'][$id]) || !empty($frame[0][$id]['variants']['title']) || !empty($frame[0][$id]['variants']['type']));
         if ($translations !== []) {
-            $this->note('other', $frame[0], Subject::index(Visitor::project($frame[0], $this->other, false)), $keys, $own);
+            $this->note('other', $frame[0], Subject::index(Visitor::project($frame[0], $this->other, false, true)), $keys, $own);
         } else {
             $this->named['other'] += array_intersect_key($this->named['read'], $keys);
+        }
+        if (($this->state['portableVersion'] ?? null) === 1) {
+            $this->named['otherExport'] ??= [];
+            if ($translations === []) {
+                $this->named['otherExport'] += array_intersect_key($this->named['export'], $keys);
+            } else {
+                $export = Subject::index(Visitor::project($frame[0], $this->other, true, true));
+                $this->named['otherExport'] += self::names($export, $keys, true);
+            }
         }
         $only = ['ids'=>array_diff_key($keys, $this->days), 'rest'=>false, 'registry'=>self::UNPLACED, 'calendar'=>null];
         // Only the pages that this site composes can be missing in one language.
@@ -241,7 +250,7 @@ final class PagePreparation
             $described = $translated === null ? ($page === null ? null : isset($page['technical'])) : (isset($translated[$id]) ? isset($translated[$id]['technical']) : null);
             $row = ['seal'=>$seals[$id] ?? null, 'day'=>isset($this->days[$id]), 'seen'=>[isset($seen[0][$id]), isset($seen[1][$id])],
                 'has'=>[$page !== null, isset($export['pages'][$id]), $described !== null], 'digest'=>$read['digests'][$id] ?? null, 'grant'=>$grants[$id] ?? null, 'dates'=>$dates[$id] ?? null];
-            foreach (self::USES as $use) {
+            foreach ([...self::USES, 'otherExport'] as $use) {
                 $row['named'][$use] = $this->named[$use][$id] ?? null;
                 $row['dated'][$use] = $this->dated[$use][$id] ?? null;
             }
@@ -475,7 +484,7 @@ final class PagePreparation
                 throw new \RuntimeException('Proposed article is unavailable.');
             }
             $selected = PagePaths::selection($rows[$lang], $lang, $registry[$lang] ?? [], $eligible[$lang] ?? [], $portableIds, $rules);
-            foreach (PagePaths::build($rows[$lang], $lang, $registry[$lang] ?? [], $selected, $rules) as $field => $entries) {
+            foreach (PagePaths::build($rows[$lang], $lang, $registry[$lang] ?? [], $selected, $rules, $eligible[$lang] ?? null) as $field => $entries) {
                 $registry[$lang][$field] = $entries + ($registry[$lang][$field] ?? []);
             }
         }

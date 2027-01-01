@@ -17,6 +17,8 @@ foreach (['fr'=>'athena-divinite-hellas','en'=>'athena-hellas-deity'] as $lang=>
     (new PagePreparation($lang))->write($writer, $state, [], static function (array $view): void {});
     $writer->finish([]);
     $shelf = PageShelf::open($stream, false);
+    $translation = $lang === 'fr' ? '/en/wiki/athena-hellas-deity' : '/fr/wiki/athena-divinite-hellas';
+    slugExpect($shelf->about('one')['translation'][0] === $translation, 'Cross-language link is canonical');
     foreach ([false,true] as $export) {
         $served = $shelf->for($export);
         $library = PageLibrary::build($state, $lang, $export);
@@ -52,6 +54,18 @@ $restricted = $state;
 $restricted['catalog']['one']['sources'][1]['policy']['export'] = false;
 $public = PagePreparation::reserve($restricted, [], ['one']);
 slugExpect(!str_contains($public['fr']['byId']['one'], 'hellas'), 'Export restriction on the source is effective');
+$unseen = $state;
+$unseen['catalog']['one']['type'] = 'Sculpture';
+$unlisted = AddressChange::propose($unseen, [], false);
+slugExpect($unlisted['report']['fr'][0]['detail'] === 'unregistered-type', 'An unknown label needs review');
+$other = array_replace($row, ['title'=>'Athena', 'id'=>'two']);
+$visible = ['one'=>$row, 'two'=>$other];
+$exportable = ['one'=>$row];
+$public = PagePaths::reader($state, 'fr', $visible, $exportable, [], $rules);
+slugExpect($public['byId']['one'] === 'athena-divinite-hellas', 'Restricted evidence cannot split another slug');
+$other['title'] = str_repeat('de ', 22).'T';
+$public = PagePaths::reader($state, 'fr', ['two'=>$other], [], [], $rules);
+slugExpect(mb_strlen($public['byId']['two']) <= 64, 'Bounded even when the offer is withheld');
 $state['catalog']['one']['facts'] = [];
 $report = AddressChange::propose($state, [], false);
 slugExpect($report['report']['fr'][0]['detail'] === 'missing-fact', 'Report identifies missing evidence');
