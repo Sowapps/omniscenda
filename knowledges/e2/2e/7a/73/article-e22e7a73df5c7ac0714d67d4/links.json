@@ -1,9 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "70e84e98687174ae46b2e8bf9289a04edd2e868926ea25f9be922fe724120b38": [
+      [
+        131,
+        136,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "refused": {
+    "70e84e98687174ae46b2e8bf9289a04edd2e868926ea25f9be922fe724120b38": [
+      [
+        68,
+        75,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ],
+    "cd68e5bc9646feabcb4bc1c5fb3c1131bcf83f53af5ab274ba8cdf4f49e880d8": [
+      [
+        226,
+        233,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ],
+    "b9433dfa8f70f5fc675832a2f243504f1d0df48f2ccb59cde29afc607491167b": [
+      [
+        536,
+        541,
+        "article-2845e0bed96647f473a2539f"
+      ]
+    ]
+  },
   "names": {
     "title": "Impressionnisme",
+    "proper": false,
     "forms": [
+      "Impressionnisme",
       "impressionnisme pictural"
     ]
   }
