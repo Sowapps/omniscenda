@@ -1,9 +1,20 @@
 {
-  "texts": {},
+  "texts": {
+    "8e21cf0eb59f6f5fcaef0aec61f1ea1939aaa3a9fc40b295e0d876471e932dff": [
+      [
+        281,
+        301,
+        "article-39269610abf1a818740808cc"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Perspective cavalière",
+    "proper": false,
     "forms": [
+      "Perspective cavalière",
+      "perspectives cavalières",
       "projection cavalière"
     ]
   }
