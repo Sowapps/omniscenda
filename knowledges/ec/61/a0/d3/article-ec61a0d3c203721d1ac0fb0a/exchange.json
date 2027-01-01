@@ -1,0 +1,38 @@
+{
+  "clinical": false,
+  "meaning": "En géométrie, le périmètre est la longueur du contour d’une figure plane fermée.",
+  "navigation": {
+    "trails": {
+      "source-11c3caf3f1720f3ede98a8c9": {
+        "passage": "paragraph 1"
+      },
+      "source-3b573a6caf8f40ebade7eac5": {
+        "passage": "paragraph 1"
+      },
+      "source-be7e34605f833dfdd003195c": {
+        "passage": "paragraph 2"
+      },
+      "source-7dab5936604e714a1cf91ebd": {
+        "passage": "paragraph 8"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "perimetre",
+  "filename": "article-ec61a0d3c203721d1ac0fb0a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6af47b0c650f881a0b414f8e30a06f6742ee10388c31c394b80c87f17c9862f6",
+    "layout.json": "920223d0a631ca8cfe6fe90d46f3acf2cd0ecb704418ba494e938fdda073d2ec",
+    "links.json": "55160a4ec68766d95d709a2d9d24fb0b960c2d91b27d97c58b86d7ec93310e53",
+    "record.json": "795bc9d41667cacca1a3b46528ea4ece4df95131898ca5e9c03ed155f816d8d1"
+  }
+}
