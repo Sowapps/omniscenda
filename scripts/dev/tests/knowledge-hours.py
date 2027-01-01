@@ -41,6 +41,15 @@ class Stats(unittest.TestCase):
         self.assertEqual(data['recovered']['finalAttempt']['cpuSeconds'], {'mean':None,'records':0})
         self.assertIsNone(data['sharedLoadMean'])
         self.assertEqual(data['admissions']['slotSeconds'][0],{'unknown':105})
+        report['rows'] = [dict(old, tokens=0),dict(new, missingTurns=1)]
+        with tempfile.TemporaryDirectory() as d:
+            incomplete = stats.campaign_measures(report, Path(d), BASE+200)['confirmed']
+        self.assertEqual(incomplete['missingTokenRecords'],1)
+        self.assertEqual(incomplete['partialTokenRecords'],1)
+        self.assertEqual(incomplete['partialObservedTokens'],15)
+        self.assertEqual(incomplete['tokenRecords'],0)
+        self.assertIsNone(incomplete['tokensMean'])
+        self.assertIsNone(incomplete['tokensTotal'])
 
     def test_worker_accounting_never_invents_missing_samples(self):
         import title_acquisition as worker

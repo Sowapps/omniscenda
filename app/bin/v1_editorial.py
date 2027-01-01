@@ -668,6 +668,32 @@ def checklist(steps):
     return list(found.values())
 
 
+def opinion_gap(reply, schema):
+    names = schema["properties"]
+    return standard.gap(reply, {kind:names.get(kind, {}).get("properties", {}) for kind in ("rules", "parts", "sources", "earlier")})
+
+
+def reading_repair(ledger, role, candidate, schema):
+    """Return only mechanical feedback from the last matching reader. No opinion crosses roles."""
+    for prior in reversed(ledger.get("retired", [])):
+        if prior["role"] != role or prior["candidate"] != candidate:
+            continue
+        if prior.get("rejection") != "incomplete-findings" or prior.get("promptVersion", 1) < standard.METHOD:
+            return None
+        reply = settled(prior)["reply"]
+        reason = opinion_gap(reply, schema)
+        if not reason:
+            return None
+        keys = schema["properties"].get("earlier", {}).get("properties", {})
+        unresolved = [k for k in keys if reply.get("earlier", {}).get(k) == "unresolved"]
+        if unresolved and not reply.get("corrections"):
+            reason += (" Recheck " + ", ".join(unresolved) + " against the current text and the author's answers. "
+                       "If any still needs a change, include a concrete correction for it with the rule, place, "
+                       "evidence and remedy. Never change a judgment just to satisfy the format.")
+        return reason
+    return None
+
+
 def assignment(study, view, role, original, feedback=None):
     """Create or resume one step with the exact request it was given."""
     ledger = study.state["editorial"]
@@ -739,6 +765,10 @@ def assignment(study, view, role, original, feedback=None):
         prompt, schema = request(view, role, original, feedback, follow_up=version >= 2,
                                  previous=previous, exhaustive=version >= 3, issues=issues, repair=repair,
                                  classify=version >= 5, deferral=version >= 6)
+    if role in OPINIONS and version >= standard.METHOD:
+        repair = step.get("repair") if step is not None else reading_repair(ledger, role, sig, schema)
+        if repair:
+            prompt = canonical(dict(json.loads(prompt), technicalRejection=repair))
     if step is None:
         require(spent(ledger) < ledger["limit"], "Editorial allowance exhausted.", 409)
         step = dict(role=role, candidate=sig, limit=1, turns=[], promptVersion=version, input=digest([prompt,schema]))
@@ -825,9 +855,9 @@ def verdict_of(step, view, prompt, schema):
             "Editorial request fingerprint changed.", 409)
     result = turn["reply"]
     if role != "author" and step.get("promptVersion", 1) >= standard.METHOD:
-        names = schema["properties"]
-        if standard.gap(result, {kind:names.get(kind, {}).get("properties", {}) for kind in ("rules", "parts", "sources", "earlier")}):
+        if reason := opinion_gap(result, schema):
             step["incomplete"] = True
+            step["rejectedBecause"] = reason
             return None
         return result
     # A reasoned refusal stands even if a heading was left blank. Only an approval must be complete.

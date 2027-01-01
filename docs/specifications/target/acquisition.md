@@ -72,6 +72,10 @@ For an explicitly continuous campaign, OS replenishes from authorized subjects a
 
 Measure CPU seconds and storage counters for a title in its dedicated OS worker where available. Mark the measured phase, separate earlier attempts and unobserved values, and keep reporting failures out of the publication decision. Compare new and recovered titles separately. Distinguish shared load and I/O pressure from resources attributed to a worker.
 
+Separate incomplete token observations from totals and means over measured deliveries. A recorded zero for an unreported model turn is not proof of a free delivery. Preserve partial observations and missing coverage.
+
+An incomplete reading must not be repeated blindly. Explain the specific mechanical rejection to the same role for that exact candidate, without revealing another opinion, editing a verdict, increasing an allowance or changing a saved prompt.
+
 Apply the [decision on experimentation in acquisition](../../decisions/README.md#experimentation-in-acquisition). Compare a proposed change with the current behavior on comparable subjects. Preserve the revision, settings, subject complexity, observations, exceptions and adverse outcomes. Evaluate whether the agents finish more useful work at comparable editorial quality. Report incomplete work alongside successful deliveries. Link any decision to adopt, revise or abandon the change to that evidence.
 
 Measure acquisition from the start of work on a subject through editorial acceptance, including discovery, writing, correction and required independent opinions. Record queueing, pauses, delivery after acceptance and synchronization separately. Never subtract a delivery reserve from the time available to acquire or revise a knowledge. Keep the end-to-end delay visible. Choose a time objective proportionate to the work required. The exact thresholds for smaller and larger subjects remain open.

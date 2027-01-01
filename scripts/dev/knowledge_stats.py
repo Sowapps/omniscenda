@@ -67,7 +67,8 @@ def metrics(events, samples):
                       for r in events if r["status"] in ("interrupted", "refused"))
     disk = [s["disk"] for s in samples if type(s.get("disk")) in (float, int)
             and 0 <= s["disk"] <= 100]
-    tokens = [r["tokens"] for r in delivered if type(r.get("tokens")) is int]
+    tokens = [r["tokens"] for r in delivered if type(r.get("tokens")) is int and r["tokens"] > 0
+              and r.get("missingTurns", 0) == 0 and r.get("unavailableAttempts", 0) == 0]
     activity = [s["active"] for s in samples if s.get("writer") is True
                 and type(s.get("active")) is int and s["active"] >= 0]
     return dict(delivered=len(delivered), interrupted=count["interrupted"], refused=count["refused"],
@@ -175,7 +176,11 @@ def campaign_measures(report, home, now):
             values = [(r.get("deliveryAttempt") or {}).get(field) for r in selected]
             costs[field] = dict(mean=average(values), records=sum(type(v) in (float,int) for v in values))
         totals = metrics(selected, [])
+        partial = [r["tokens"] for r in selected if type(r.get("tokens")) is int and r["tokens"] > 0
+                   and (r.get("missingTurns", 0) != 0 or r.get("unavailableAttempts", 0) != 0)]
         return dict({name:totals[name] for name in ("delivered","tokensMean","tokenRecords","tokensTotal")},
+                    partialTokenRecords=len(partial), partialObservedTokens=sum(partial) if partial else None,
+                    missingTokenRecords=len(selected) - totals["tokenRecords"] - len(partial),
                     acquisitionMean=average(r.get("acquisitionSeconds") for r in selected),
                     deliveryMean=average(r.get("deliverySeconds") for r in selected),
                     writerMean=average(r.get("seconds") for r in selected), finalAttempt=costs)

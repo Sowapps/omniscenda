@@ -32,6 +32,7 @@ def evidence(place, row, installed, exchange, local, remote):
         committed = not dossier.withdrawn and dossier.entry["article"] == article
     confirmed = bool(committed and local.get(key) and local[key] == remote.get(key))
     return dict(article=key, revision=revision, approval=approved, installed=serving,
+                missingTurns=decision.get("missingTurns"), unavailableAttempts=decision.get("unavailableAttempts"),
                 deliveryAttempt=decision.get("deliveryAttempt"), acquisitionSeconds=decision.get("acquisitionSeconds"),
                 deliverySeconds=decision.get("deliverySeconds"),
                 local=committed, remote=confirmed, verified=approved and confirmed)

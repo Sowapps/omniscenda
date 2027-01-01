@@ -34,6 +34,8 @@ def observation(place, row, *, verify=False):
     outline = folder / "outline.json"
     spent = placement + (read_private(outline).get("tokens", 0) if outline.exists() else 0)
     attempts = []
+    missing = absent = 0
+    verified = {}
     for path in stored["homes"]:
         home = Path(path)
         if home.resolve().parent != (folder if row.get("complete") else place).resolve() or not home.name.startswith("revise-"):
@@ -43,16 +45,21 @@ def observation(place, row, *, verify=False):
         study_file = study_path(home, "general", dict(id=subject, revision=revision))
         if not study_file.is_file():
             attempts.append(dict(stage="preparing"))
+            absent += 1
             continue
         state = read_private(study_file)
         ledger = state.get("editorial", {})
-        if verify and row.get("status") == "delivered" and ledger.get("status") == "completed" and ledger.get("article") == row.get("article"):
+        if verify:
+            samples = measurements(state)["observations"]
+            missing += sum(type(item["total"]) is not int or item["total"] <= 0 for item in samples)
+            if not (row.get("status") == "delivered" and ledger.get("status") == "completed"
+                    and ledger.get("article") == row.get("article")):
+                continue
             from v1_editorial import approvals, manuscript
             decisions = approvals(state, manuscript(state))
-            return dict(revision=ledger["approvedRevision"], reviewer=decisions["reviewer"]["approve"],
+            verified = dict(revision=ledger["approvedRevision"], reviewer=decisions["reviewer"]["approve"],
                         validator=decisions["validator"]["approve"], deliveryAttempt=stored.get("deliveryAttempt") or None,
                         acquisitionSeconds=stored.get("acquisitionSeconds"), deliverySeconds=stored.get("deliverySeconds"))
-        if verify:
             continue
         turns = state["turns"] + [t for group in ("retired", "steps") for step in ledger.get(group, []) for t in step["turns"]]
         last = max(turns, key=lambda t:t.get("started", 0), default={})
@@ -70,7 +77,7 @@ def observation(place, row, *, verify=False):
                              metrics=observed["totals"], stop={key:value for key, value in state.get("allowanceStop", {}).items()
                                                                  if key in ("remaining", "estimated", "roles", "minimum") and type(value) is int}))
     if verify:
-        return {}
+        return dict(verified, missingTurns=missing, unavailableAttempts=absent) if verified else {}
     return dict(attempts=attempts, observedStudyTokens=spent, delivered=bool(stored.get("delivered")),
                 acquisitionSeconds=stored.get("acquisitionSeconds"), deliverySeconds=stored.get("deliverySeconds"))
 
