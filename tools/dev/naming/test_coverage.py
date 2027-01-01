@@ -100,6 +100,7 @@ class CoverageTests(unittest.TestCase):
             self.snapshot([row("mixed", reasons[0], previouslyVerified=True, languages=reasons)])
             self.run_report()
             report = self.output.read_text()
+            self.assertIn("row.dataset.causes.split(' ').includes(cause.value)", report)
             self.assertIn('data-causes="length unknown-type"', report)
             self.assertIn("Vérification perdue", report)
             self.assertIn("Longueur (1)", report)

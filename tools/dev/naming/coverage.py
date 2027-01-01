@@ -364,7 +364,7 @@ SCRIPT = """
     for (const row of rows) {
       const match = scope.value === 'all' || scope.value === row.dataset.scope ||
         (scope.value === 'regression' && row.dataset.regression === 'true');
-      row.hidden = !match || (cause.value !== 'all' && cause.value !== row.dataset.cause);
+      row.hidden = !match || (cause.value !== 'all' && !row.dataset.causes.split(' ').includes(cause.value));
       if (!row.hidden) visible += 1;
     }
     count.textContent = visible === 0
