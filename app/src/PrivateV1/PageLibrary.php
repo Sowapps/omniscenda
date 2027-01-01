@@ -13,9 +13,11 @@ final class PageLibrary
     public static function reserve(array &$state): void
     {
         foreach (['fr','en'] as $lang) {
-            $articles = Subject::index(Visitor::project(PageAdmission::catalog($state), $lang, false));
+            $catalog = PageAdmission::catalog($state);
+            $articles = Subject::index(Visitor::project($catalog, $lang, false, true));
             $prior = $state['pageRegistry'][$lang] ?? [];
-            $paths = PagePaths::build($articles, $lang, $prior);
+            $export = isset($state['portableVersion']) ? Subject::index(Visitor::project($catalog, $lang, true, true)) : [];
+            $paths = PagePaths::build($articles, $lang, $prior, PagePaths::arrivals($state, $lang, $articles, $export, $prior));
             foreach ($paths as $field => $entries) {
                 $state['pageRegistry'][$lang][$field] = $entries + ($prior[$field] ?? []);
             }
@@ -142,8 +144,17 @@ final class PageLibrary
         if (isset($only['registry'])) {
             $registry = $only['registry'];
         } else {
-            $canonical = $requested === $lang ? $articles : Subject::index(Visitor::project($catalog, $lang, $export));
-            $registry = PagePaths::build($canonical, $lang, $state['pageRegistry'][$lang] ?? []);
+            $prior = $state['pageRegistry'][$lang] ?? [];
+            $read = Subject::index($requested === $lang ? $readable : Visitor::project($catalog, $lang, false, true));
+            $copy = Subject::index($requested === $lang ? $reusable : Visitor::project($catalog, $lang, true, true));
+            if ($export && ($state['portableVersion'] ?? null) !== 1) {
+                $registry = PagePaths::build($copy, $lang, $prior);
+            } else {
+                $registry = PagePaths::build($read, $lang, $prior, PagePaths::arrivals($state, $lang, $read, $copy, $prior));
+                if ($export) {
+                    $registry = PagePaths::exported($copy, $lang, $prior, $registry);
+                }
+            }
         }
         $assets = self::assets($state, $lang);
         $readArticles = $export ? Subject::index($readable) : $articles;
