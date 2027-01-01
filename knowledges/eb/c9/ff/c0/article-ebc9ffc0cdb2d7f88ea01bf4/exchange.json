@@ -1,0 +1,46 @@
+{
+  "clinical": false,
+  "meaning": "Style architectural médiéval né au XIIe siècle en Île-de-France, caractérisé notamment par l’arc brisé, la voûte sur croisée d’ogives et l’arc-boutant.",
+  "navigation": {
+    "trails": {
+      "source-4dbbd647542d45619414218e": {
+        "via": "europepmc",
+        "passage": "PMC11273666 body 5",
+        "pmc": "PMC11273666",
+        "doi": "10.31083/j.rcm2306217",
+        "journal": "Reviews in Cardiovascular Medicine",
+        "year": "2022"
+      },
+      "source-816b5f412d0eee2649bbadf6": {
+        "passage": "paragraph 2"
+      },
+      "source-ce23fc5c2d17d039cb67b4a1": {
+        "passage": "paragraph 19"
+      },
+      "source-568dd482c8b1db999ae608b1": {
+        "passage": "paragraph 7"
+      },
+      "source-3c39f3b3d93e7d2336e8146a": {
+        "passage": "paragraph 9"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/patrimoine",
+  "alias": "architecture-gothique",
+  "filename": "article-ebc9ffc0cdb2d7f88ea01bf4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ba0077a28b40171ec7a0e903eb4a5a39113f5767b4e9baf36a908754593eb8ff",
+    "layout.json": "85ea1b2dcf3d045cc10ff5806f4cd7af70fb97f7e4ee6af110c74c52cb604d38",
+    "links.json": "a5ba9d3557b6fee1960db5f4a4dce418223f496d682403e5b2eea26e64401db0",
+    "record.json": "5e5ba484e13e1034b792228bfcb29d5e7dd9f044659f3e3ce40beddd6b5e9c1e"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ebc9ffc0cdb2d7f88ea01bf4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’architecture gothique est un style du Moyen Âge qui se forme au XIIe siècle en Île-de-France, autour de chantiers comme celui de l’abbatiale de Saint-Denis. L’arc brisé, la voûte sur croisée d’ogives et l’arc-boutant comptent parmi ses éléments caractéristiques. Le style s’exprime notamment dans les grandes églises et les cathédrales d’Europe occidentale, où il prend des formes différentes, notamment en France et en Angleterre.",
+  "leadRefs": [
+    "source-4dbbd647542d45619414218e",
+    "source-816b5f412d0eee2649bbadf6",
+    "source-ce23fc5c2d17d039cb67b4a1"
+  ],
+  "policy": {
+    "attribution": "Architecture gothique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le chantier de Saint-Denis",
+      "refs": [
+        "source-816b5f412d0eee2649bbadf6",
+        "source-4dbbd647542d45619414218e"
+      ],
+      "text": "À Saint-Denis, les travaux entrepris sous l’abbé Suger se prolongent bien après lui : le Centre des monuments nationaux situe l’achèvement de la construction sous le règne de Saint Louis, au XIIIe siècle. L’église est aussi une nécropole royale, où les tombeaux témoignent de l’évolution de la représentation des souverains. Si ce chantier sert de repère pour les débuts du gothique, ses éléments techniques ont des précédents : le style ne naît pas de l’invention simultanée de l’arc brisé, des ogives et de l’arc-boutant."
+    },
+    {
+      "heading": "Arcs, voûtes et appuis",
+      "refs": [
+        "source-8b5981dad1798e92d90edeff",
+        "source-6b8178abed5461b6efd1d8bd",
+        "source-f28c40ce44b810799dd57133",
+        "source-568dd482c8b1db999ae608b1"
+      ],
+      "text": "Les deux côtés courbes de l’arc brisé se rejoignent en pointe. Dans une voûte sur croisée d’ogives, des nervures de pierre se croisent en diagonale. Selon la synthèse de Wikipédia, à Notre-Dame de Paris, des arcs extérieurs, les arcs-boutants, relient le haut des murs à des contreforts qui reprennent la poussée vers l’extérieur des voûtes. Ces appuis ont permis de bâtir des murs plus hauts et plus minces et d’y ouvrir de plus grandes baies.\n\nAprès l’incendie, les équipes ont étayé les arcs-boutants par des cintres provisoires. Les voûtes endommagées devaient être mises en sécurité avant leur restauration. Ces interventions ne permettent pas de généraliser la répartition des poussées à l’ensemble des édifices gothiques. La synthèse de Wikipédia relève un contraste avec les voûtes du gothique angevin : leurs poussées, plus verticales, permettent de se passer d’arcs-boutants, comme à la cathédrale de Poitiers. Ce contraste ne donne pas de comparaison chiffrée des poussées entre les deux édifices."
+    },
+    {
+      "heading": "Espace et lumière",
+      "refs": [
+        "source-4dbbd647542d45619414218e",
+        "source-3c39f3b3d93e7d2336e8146a"
+      ],
+      "text": "Dans l’organisation liturgique médiévale décrite par l’étude, la nef accueillait les fidèles et le chœur était réservé au clergé. Les verrières contribuaient à l’effet produit par le volume intérieur. À Notre-Dame de Paris, après l’incendie de 2019, les vitraux des baies hautes de la nef et du chœur, restés intacts, ont été déposés par précaution.\n\nL’étude publiée en 2022 dans Reviews in Cardiovascular Medicine s’appuie sur une revue de la littérature et sur des visites de cathédrales effectuées surtout dans le sud de l’Angleterre. Elle relève deux tendances : l’accent mis sur la hauteur dans le gothique français et sur la longueur dans le gothique anglais."
+    }
+  ],
+  "slug": "article-ebc9ffc0cdb2d7f88ea01bf4",
+  "sources": [
+    {
+      "edition": "PMC11273666 · 2027-01-01 · 10917e773e5e9e8bfbf6ff3d1bbb51eb8f0f32489ff9be7a0ff06485c795559b",
+      "id": "source-4dbbd647542d45619414218e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11273666.1/PMC11273666.1.xml",
+      "policy": {
+        "attribution": "The Galenic Heart in the Gothic Cathedral and the Adjournment in Discovery of Circulation · PMC11273666 · 2027-01-01 · 10917e773e5e9e8bfbf6ff3d1bbb51eb8f0f32489ff9be7a0ff06485c795559b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Galenic Heart in the Gothic Cathedral and the Adjournment in Discovery of Circulation · PMC11273666 · 2027-01-01 · 10917e773e5e9e8bfbf6ff3d1bbb51eb8f0f32489ff9be7a0ff06485c795559b",
+      "url": ""
+    },
+    {
+      "edition": "web-e8f84f7180128564 · 2027-01-01 · 5231455ed70cf626c8ab27e5785be910c3dbf53ffff7ec771be7b59fb5ba9cce",
+      "id": "source-816b5f412d0eee2649bbadf6",
+      "locator": "https://www.saint-denis-basilique.fr/enseignants",
+      "policy": {
+        "attribution": "Enseignants | Basilique cathédrale Saint-Denis · web-e8f84f7180128564 · 2027-01-01 · 5231455ed70cf626c8ab27e5785be910c3dbf53ffff7ec771be7b59fb5ba9cce",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Enseignants | Basilique cathédrale Saint-Denis · web-e8f84f7180128564 · 2027-01-01 · 5231455ed70cf626c8ab27e5785be910c3dbf53ffff7ec771be7b59fb5ba9cce",
+      "url": ""
+    },
+    {
+      "edition": "web-da7e68dd5be0ace9 · 2027-01-01 · 3355d19f2fc048477aba8070920625794f6ba0130e1d849688995296f57e3fca",
+      "id": "source-ce23fc5c2d17d039cb67b4a1",
+      "locator": "https://www.saint-denis-basilique.fr/visiter/informations-pratiques",
+      "policy": {
+        "attribution": "Informations pratiques | Basilique cathédrale Saint-Denis · web-da7e68dd5be0ace9 · 2027-01-01 · 3355d19f2fc048477aba8070920625794f6ba0130e1d849688995296f57e3fca",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Informations pratiques | Basilique cathédrale Saint-Denis · web-da7e68dd5be0ace9 · 2027-01-01 · 3355d19f2fc048477aba8070920625794f6ba0130e1d849688995296f57e3fca",
+      "url": ""
+    },
+    {
+      "edition": "web-8ec63cc7de295a04 · 2027-01-01 · d82faa5e8d9c13c072463ab4bd17483949b96b4301e2a6406c9a5e6c6dd4d762",
+      "id": "source-8b5981dad1798e92d90edeff",
+      "locator": "https://en.wikipedia.org/wiki/Pointed_arch",
+      "policy": {
+        "attribution": "Pointed arch - Wikipedia · web-8ec63cc7de295a04 · 2027-01-01 · d82faa5e8d9c13c072463ab4bd17483949b96b4301e2a6406c9a5e6c6dd4d762",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pointed arch - Wikipedia · web-8ec63cc7de295a04 · 2027-01-01 · d82faa5e8d9c13c072463ab4bd17483949b96b4301e2a6406c9a5e6c6dd4d762",
+      "url": ""
+    },
+    {
+      "edition": "web-cdd5d6c12c96b31e · 2027-01-01 · a975ab0e9514c078c7fabd61c8d10740f12e58e2b3d980a1d5118555cea3eb60",
+      "id": "source-6b8178abed5461b6efd1d8bd",
+      "locator": "https://en.wikipedia.org/wiki/Rib_vault",
+      "policy": {
+        "attribution": "Rib vault - Wikipedia · web-cdd5d6c12c96b31e · 2027-01-01 · a975ab0e9514c078c7fabd61c8d10740f12e58e2b3d980a1d5118555cea3eb60",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rib vault - Wikipedia · web-cdd5d6c12c96b31e · 2027-01-01 · a975ab0e9514c078c7fabd61c8d10740f12e58e2b3d980a1d5118555cea3eb60",
+      "url": ""
+    },
+    {
+      "edition": "web-5d4e3a98999984c0 · 2027-01-01 · 4b4f1c95d612ed980dd4bf83bb3a84bb9c2aebb7b8fef89b9a89e3631d3087a8",
+      "id": "source-f28c40ce44b810799dd57133",
+      "locator": "https://en.wikipedia.org/wiki/Gothic_architecture",
+      "policy": {
+        "attribution": "Gothic architecture - Wikipedia · web-5d4e3a98999984c0 · 2027-01-01 · 4b4f1c95d612ed980dd4bf83bb3a84bb9c2aebb7b8fef89b9a89e3631d3087a8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gothic architecture - Wikipedia · web-5d4e3a98999984c0 · 2027-01-01 · 4b4f1c95d612ed980dd4bf83bb3a84bb9c2aebb7b8fef89b9a89e3631d3087a8",
+      "url": ""
+    },
+    {
+      "edition": "web-767ca4c358997be7 · 2027-01-01 · 7acee96a5ac45f125cce6e513f9a79f4890c4ff7dca8d2c6d096863d7c60c8fc",
+      "id": "source-568dd482c8b1db999ae608b1",
+      "locator": "https://rebatirnotredamedeparis.fr/fr/securisation-du-chantier",
+      "policy": {
+        "attribution": "Rebâtir Notre-Dame de Paris - SÉCURISATION · web-767ca4c358997be7 · 2027-01-01 · 7acee96a5ac45f125cce6e513f9a79f4890c4ff7dca8d2c6d096863d7c60c8fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rebâtir Notre-Dame de Paris - SÉCURISATION · web-767ca4c358997be7 · 2027-01-01 · 7acee96a5ac45f125cce6e513f9a79f4890c4ff7dca8d2c6d096863d7c60c8fc",
+      "url": ""
+    },
+    {
+      "edition": "web-02265936b3230ec2 · 2027-01-01 · e35544d45bf60d1b1509db04efc43556c3353413cb842e95280f1bf758b2e07a",
+      "id": "source-3c39f3b3d93e7d2336e8146a",
+      "locator": "https://rebatirnotredamedeparis.fr/securisation-du-chantier/securisation-chantier",
+      "policy": {
+        "attribution": "Rebâtir Notre-Dame de Paris - Evacuation des œuvres d’art · web-02265936b3230ec2 · 2027-01-01 · e35544d45bf60d1b1509db04efc43556c3353413cb842e95280f1bf758b2e07a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rebâtir Notre-Dame de Paris - Evacuation des œuvres d’art · web-02265936b3230ec2 · 2027-01-01 · e35544d45bf60d1b1509db04efc43556c3353413cb842e95280f1bf758b2e07a",
+      "url": ""
+    }
+  ],
+  "title": "Architecture gothique",
+  "type": "Article"
+}

@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "fd423e1bcf696d801f6cb15e9732eb735516ecc3ef5ecf301782fabb4c397eb1": [
+      [
+        185,
+        215,
+        "article-736f0915ba00aba330a23538"
+      ],
+      [
+        223,
+        234,
+        "article-200873341bccc72f46e8c45a"
+      ]
+    ],
+    "8d314254dc49933104e04b5f3c6542f212f72eea9b6699db5bceed1aaae83c8b": [
+      [
+        277,
+        284,
+        "article-6d484cba5299e3eaa8f96c5d"
+      ]
+    ]
+  },
+  "refused": {
+    "cd5bd8582e24ebbfd1cf25d07aac904843b5a81f7ac94759bfc9166962f1535d": [
+      [
+        209,
+        214,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ],
+    "8d314254dc49933104e04b5f3c6542f212f72eea9b6699db5bceed1aaae83c8b": [
+      [
+        237,
+        242,
+        "article-e710217000b08f60408a8fbf"
+      ],
+      [
+        656,
+        665,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Architecture gothique",
+    "proper": false,
+    "forms": [
+      "Architecture gothique",
+      "gothique architectural"
+    ]
+  }
+}
