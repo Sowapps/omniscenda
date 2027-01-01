@@ -13,7 +13,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "11d3afcfc33acade4af0038521920d57ae20a3f8328a5614b786a5ef37f80d41": [
+      [
+        381,
+        386,
+        "article-7b0c5950e1a6ae6d2e9e3de2"
+      ]
+    ]
+  },
   "names": {
     "title": "Érosion fluviale",
     "proper": false,
