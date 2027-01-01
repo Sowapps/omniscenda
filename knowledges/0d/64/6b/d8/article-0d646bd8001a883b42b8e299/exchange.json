@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En rhétorique, la métonymie est une figure de style qui désigne une réalité par le nom d’une autre à laquelle elle est liée.",
+  "navigation": {
+    "trails": {
+      "source-60c9e9f6c97d6d48bae33038": {
+        "via": "europepmc",
+        "passage": "PMC6400971 body 8",
+        "pmc": "PMC6400971",
+        "doi": "10.3389/fpsyg.2019.00254",
+        "journal": "Frontiers in Psychology",
+        "year": "2019"
+      },
+      "source-b6e993b476dbb991d54e406e": {
+        "via": "europepmc",
+        "passage": "PMC3867823 body 7",
+        "pmc": "PMC3867823",
+        "doi": "10.3389/fpsyg.2013.00938",
+        "journal": "Frontiers in Psychology",
+        "year": "2013"
+      },
+      "source-e45f30420b3c225e8568a77f": {
+        "via": "europepmc",
+        "passage": "PMC11866486 body 2",
+        "pmc": "PMC11866486",
+        "doi": "10.3389/fpsyg.2025.1499563",
+        "journal": "Frontiers in Psychology",
+        "year": "2025"
+      },
+      "source-6a8dfaf00e136c239c2826f6": {
+        "via": "europepmc",
+        "passage": "PMC7490628 body 1",
+        "pmc": "PMC7490628",
+        "doi": "10.3389/fpsyg.2020.02113",
+        "journal": "Frontiers in Psychology",
+        "year": "2020"
+      },
+      "source-2c39dd048eb48d19536a2615": {
+        "via": "europepmc",
+        "passage": "PMC9363830 body 7",
+        "pmc": "PMC9363830",
+        "doi": "10.3389/fpsyg.2022.916854",
+        "journal": "Frontiers in Psychology",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "langues/langues-du-monde",
+  "alias": "metonymie",
+  "filename": "article-0d646bd8001a883b42b8e299.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "387a50900f4212a12a671ba6bf523c310e4cda9de6b142763ea3b35701ea0c2a",
+    "layout.json": "ce6a9624d2dbfcfa58491510d809511fbb0ee01f2b3892d4b88ca758087f8dbc",
+    "record.json": "7e203afc5eaa6d2dfa87d54ce3d1dae5fd62060f263554859ecf19694fc1e1a0"
+  }
+}
