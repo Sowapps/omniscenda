@@ -1,0 +1,31 @@
+{
+  "clinical": false,
+  "meaning": "En cartographie et en navigation, la rose des vents est un symbole d’orientation qui indique les points cardinaux et les directions intermédiaires.",
+  "navigation": {
+    "trails": {
+      "source-eca2081f9ca366a789bcfb7b": {
+        "passage": "paragraph 1"
+      },
+      "source-6ba4cc0301df47f147564766": {
+        "passage": "paragraph 8"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/reperage",
+  "alias": "rose-des-vents",
+  "filename": "article-d5e764147c0bf2ae72d515fc.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3ce0db9eec2258851cb2dcfb803a776c6d88146e1ef0af3733b5c12ac0132642",
+    "layout.json": "99391382f70a0c93b238b0e0af0f5905f6340cca14f75aa41169c0c5fa6ca399",
+    "record.json": "8948bbd405bf1e59d2266fe7892cfdc11a34cf3b22deee63d9b10d8a3da39a5b"
+  }
+}
