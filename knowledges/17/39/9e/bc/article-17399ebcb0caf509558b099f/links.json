@@ -1,9 +1,34 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "e112126a7344722a60920b31b572025dc8310aa9fc00f9523325fde55bf237c0": [
+      [
+        163,
+        173,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "cbe7b57c66e1711362ac2759443f37d8b1512670f5ae13e3058ec21175b32178": [
+      [
+        341,
+        353,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ]
+  },
+  "refused": {
+    "0c72c0a8bd529023166fb8e1b58b0f377e99a2fcaa2213682a6f65ba6dd9a419": [
+      [
+        1196,
+        1210,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
   "names": {
     "title": "Mer Méditerranée",
+    "proper": true,
     "forms": [
+      "Mer Méditerranée",
       "Méditerranée"
     ]
   }
