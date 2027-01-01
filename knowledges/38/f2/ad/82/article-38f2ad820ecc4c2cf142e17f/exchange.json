@@ -1,0 +1,31 @@
+{
+  "clinical": false,
+  "meaning": "En arithmétique, un nombre triangulaire est un entier égal à la somme des entiers consécutifs de 1 à un rang donné.",
+  "navigation": {
+    "trails": {
+      "source-136eee2aa1143f7fb82a6aa4": {
+        "passage": "paragraph 1"
+      },
+      "source-bd54ea671daec86315341d6d": {
+        "passage": "paragraph 9"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/nombres",
+  "alias": "nombre-triangulaire",
+  "filename": "article-38f2ad820ecc4c2cf142e17f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c4bf0a8bffa3e1db7aa33db51968cef12908e6415d05d47a58a7565e1fef118a",
+    "layout.json": "4df7aa2712f635849c4d2a54cf47673bc2e95da37f3f7d507f1122fa8b211ba9",
+    "record.json": "c3a66628cf0c57bf5cd196bcfc602bb5cffba138e347b6c3bfc83109849bc15c"
+  }
+}
