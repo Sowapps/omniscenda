@@ -1,0 +1,133 @@
+{
+  "base": 0,
+  "reason": "Recognize literal cited definitions of scientific, linguistic and technical types.",
+  "types": [
+    {
+      "id": "fundamental-interaction",
+      "labels": {
+        "fr": "interaction fondamentale",
+        "en": "fundamental interaction"
+      },
+      "synonyms": [],
+      "parent": null,
+      "requires": [],
+      "format": {
+        "fr": "{title} {type}",
+        "en": "{title} {type}"
+      },
+      "examples": [
+        {
+          "title": "Alpha",
+          "type": "interaction fondamentale",
+          "facts": {},
+          "expected": {
+            "fr": "Alpha interaction fondamentale",
+            "en": "Alpha fundamental interaction"
+          }
+        }
+      ]
+    },
+    {
+      "id": "query-language",
+      "labels": {
+        "fr": "langage de requête",
+        "en": "query language"
+      },
+      "synonyms": [],
+      "parent": null,
+      "requires": [],
+      "format": {
+        "fr": "{title} {type}",
+        "en": "{title} {type}"
+      },
+      "examples": [
+        {
+          "title": "Alpha",
+          "type": "langage de requête",
+          "facts": {},
+          "expected": {
+            "fr": "Alpha langage de requête",
+            "en": "Alpha query language"
+          }
+        }
+      ]
+    },
+    {
+      "id": "word-formation-process",
+      "labels": {
+        "fr": "procédé de formation des mots",
+        "en": "word formation process"
+      },
+      "synonyms": [],
+      "parent": null,
+      "requires": [],
+      "format": {
+        "fr": "{title} {type}",
+        "en": "{title} {type}"
+      },
+      "examples": [
+        {
+          "title": "Alpha",
+          "type": "procédé de formation des mots",
+          "facts": {},
+          "expected": {
+            "fr": "Alpha procédé de formation des mots",
+            "en": "Alpha word formation process"
+          }
+        }
+      ]
+    },
+    {
+      "id": "medical-optical-device",
+      "labels": {
+        "fr": "dispositif médical d’optique",
+        "en": "medical optical device"
+      },
+      "synonyms": [
+        "dispositif médical d'optique"
+      ],
+      "parent": null,
+      "requires": [],
+      "format": {
+        "fr": "{title} {type}",
+        "en": "{title} {type}"
+      },
+      "examples": [
+        {
+          "title": "Alpha",
+          "type": "dispositif médical d’optique",
+          "facts": {},
+          "expected": {
+            "fr": "Alpha dispositif médical d’optique",
+            "en": "Alpha medical optical device"
+          }
+        }
+      ]
+    },
+    {
+      "id": "software-forge",
+      "labels": {
+        "fr": "forge logicielle",
+        "en": "software forge"
+      },
+      "synonyms": [],
+      "parent": null,
+      "requires": [],
+      "format": {
+        "fr": "{title} {type}",
+        "en": "{title} {type}"
+      },
+      "examples": [
+        {
+          "title": "Alpha",
+          "type": "forge logicielle",
+          "facts": {},
+          "expected": {
+            "fr": "Alpha forge logicielle",
+            "en": "Alpha software forge"
+          }
+        }
+      ]
+    }
+  ]
+}

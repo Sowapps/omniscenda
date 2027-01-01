@@ -60,8 +60,9 @@ final class AddressChange
                 $pinned = isset($exceptions[$language][$id]);
                 $target = $command['slug'] ?? $saved['from'] ?? $candidates[$id] ?? null;
                 if ($action === 'activate' && ($priorOffers[$id] ?? null) === $target) {
-                    $type = array_replace($subject, ['type'=>PagePaths::namingType($subject)]);
-                    if (SlugRules::resolve($priorRules, $type, $language) === SlugRules::resolve($rules, $type, $language)) {
+                    $before = array_replace($subject, ['type'=>PagePaths::namingType($subject, $priorRules)]);
+                    $type = array_replace($subject, ['type'=>PagePaths::namingType($subject, $rules)]);
+                    if (SlugRules::resolve($priorRules, $before, $language) === SlugRules::resolve($rules, $type, $language)) {
                         continue;
                     }
                 }

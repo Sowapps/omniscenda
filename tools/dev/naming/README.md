@@ -34,3 +34,7 @@ Live batches wait for host capacity with a bounded `--wait` in seconds. Defer sa
 ## Diagnostics without retuning
 
 Preserve the frozen score. Inspect the cases that fail solely on noun vocabulary separately. Repeated abstentions are not usable links. The repeat report distinguishes literal equality, identical nonempty paths and identical paths passing both times. It excludes unmatched runs. For closed questions, count positive answers compatible with any reference role, positive sets containing no accepted role, and sets where precedence hides a compatible answer. Count blank definitions separately. These observations cannot establish that the wording caused a miss. Compare input groups separately when the denominators differ.
+
+## Offline bilingual replay
+
+Run `php tools/dev/naming/portable.php SETS.json fr` and repeat with `en`. Supply a JSON object mapping case names to arrays of projected fixtures with id, title, type and facts. Never include expected slugs as input. With Composer installed, append `--instance` after the language to test the active rule revision in the selected OS_PRIVATE_HOME. Each test still uses an empty namespace. The tool does not write any records. Each case starts without reservations and runs in both arrival orders. Compare the returned offers, reasons, ordered assignments and distinctness. Prior ownership and export agreement are checked at each arrival. Compare expectations separately. A stable fallback is not proof of a correct identification.

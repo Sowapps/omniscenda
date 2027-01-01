@@ -2,33 +2,41 @@
 
 ## Portable subject addresses
 
-An existing primary with divergent projections that is not derivable from public labels is temporarily masked on read, including translation and redirect destinations, pending an owner correction. The stored owner is unchanged.
-
-An alias on a subject with divergent projections requires a fact-free public destination as well as a public alias. A reversal cannot restore a destination containing a withheld fact when the projections disagree.
-
-Confirming the current primary records an exception for that language alone. When projected offers differ, a manually supplied public title slug can still be added without including any restricted fact.
-
-Instance owners can preview and apply type activation, primary corrections, permanent secondary slugs and the release of manual exceptions. The private log records a reason, receipt, time, local UID and reversible changes. Reversal restores the latest primary changes and rule selection while preserving all former destinations. See the [operating guide](../../../app/manual/reader.md#reviewed-changes-and-history).
-
-An exportable homonym chooser uses the reader's bounded primary slug and matching group metadata. Only visible members participate.
-
-A translated fact alone can change the target-language slug. A provisional link on an enabled instance must not use a withheld year or relation, or generate an overlong alias. Existing long claims stay valid.
-
-Translation links use the target language's own projected registry. A non-exportable identity fact cannot split another subject's slug. With custom types active, generic labels outside the registered and built-in types remain usable with an unregistered-type diagnostic.
-
-An active rule resolves the first occurrence from its projected type, cited definition and direct documented facts. Preview details distinguish unknown type, missing or contradictory evidence and length. New overlong provisional slugs receive a bounded suffix. Existing claims persist.
-
-A recorded reason needs visible text including a letter or a digit. Type proposals reject duplicate JSON keys, including escaped equivalents, default-ignorable characters, invisible formatting controls and purely numeric fact IDs that could change shape in storage.
-
-The local administrator can [list and test type definitions](../../../app/manual/reader.md#type-proposals), including bilingual formats, parent requirements and synonym collisions, and save a new immutable proposal under an installation-specific preview. A proposal alone has no effect on existing links.
-
-The former owner of a competing address is selected again only on current projection agreement. A reversal recognizes an intervening split by its exact public spelling suffix and the retained alias of the stored destination.
-
-The active allocator resolves folded spelling collisions before filtering export. For distinct public titles sharing a candidate of up to 53 characters, it adds a ten-character digest of the normalized public title. Ties and unavailable claims stay unresolved. The former route remains with its original subject. The export projection reuses the visible subjects’ assigned addresses.
+### Type registry and workflow
 
 The [address command](../../../app/manual/reader.md#address-changes) prepares a bilingual inventory using admitted names, publication decisions and retained claims. Existing readers use the legacy allocator until an explicit activation. Active sites can qualify new subjects on first reservation. Titles, subject IDs, exchange payloads, the four-level storage paths and the source of the generated Markdown stay intact. The instance owns the reservations and their reversals.
 
+The local administrator can [list and test type definitions](../../../app/manual/reader.md#type-proposals), including bilingual formats, parent requirements and synonym collisions, and save a new immutable proposal under an installation-specific preview. A proposal alone has no effect on existing links. Exporting a revision retains the object shape of empty example fact maps.
+
+A recorded reason needs visible text including a letter or a digit. Type proposals reject duplicate JSON keys, including escaped equivalents, default-ignorable characters, invisible formatting controls and purely numeric fact IDs that could change shape in storage.
+
+Instance owners can preview and apply type activation, primary corrections, permanent secondary slugs and the release of manual exceptions. The private log records a reason, receipt, time, local UID and reversible changes. Reversal restores the latest primary changes and rule selection while preserving all former destinations. See the [operating guide](../../../app/manual/reader.md#reviewed-changes-and-history).
+
+Confirming the current primary records an exception for that language alone. When projected offers differ, a manually supplied public title slug can still be added without including any restricted fact.
+
+### Evidence and first arrivals
+
 The first rule uses the public title and a specific type. A generic record can supply a literal one- or two-word French type from a cited opening definition of the named subject. A broad field or an inferred private classification does not suffice. A direct, documented and cited year or registry reference can distinguish identities. French communes require France and one concordant direct Insee code. No postal code or department substitutes for the code. A reader-only page can use its existing title and type. Facts or a lead used to extend a path must survive export. The allocator folds Latin diacritics and spells out plus and sharp. It shortens long French candidates by removing connecting words and declines candidates still above 64 characters. It preserves calendar paths and excludes competing offers and retained reservations.
+
+The reader and exporter examine the same first line, within 320 characters. A later paragraph cannot change the result. An enabled installation can recognize a complete registered type phrase immediately following the named subject in a cited French definition. This also supplies its bilingual label. Unrelated names, unsupported text and excluded facts cannot qualify a slug. [Fixture replay](../../../tools/dev/naming/README.md#offline-bilingual-replay) compares both orders per language.
+
+An active rule resolves the first occurrence from its projected type, cited definition and direct documented facts. Preview details distinguish unknown type, missing or contradictory evidence and length. New overlong provisional slugs receive a bounded suffix. Existing claims persist.
+
+Translation links use the target language's own projected registry. A non-exportable identity fact cannot split another subject's slug. With custom types active, generic labels outside the registered and built-in types remain usable with an unregistered-type diagnostic.
+
+A translated fact alone can change the target-language slug. A provisional link on an enabled instance must not use a withheld year or relation, or generate an overlong alias. Existing long claims stay valid.
+
+An exportable homonym chooser uses the reader's bounded primary slug and matching group metadata. Only visible members participate.
+
+### Ownership, visibility and reversals
+
+The active allocator resolves folded spelling collisions before filtering export. For distinct public titles sharing a candidate of up to 53 characters, it adds a ten-character digest of the normalized public title. Ties and unavailable claims stay unresolved. The former route remains with its original subject. The export projection reuses the visible subjects’ assigned addresses.
+
+The former owner of a competing address is selected again only on current projection agreement. A reversal recognizes an intervening split by its exact public spelling suffix and the retained alias of the stored destination.
+
+An alias on a subject with divergent projections requires a fact-free public destination as well as a public alias. A reversal cannot restore a destination containing a withheld fact when the projections disagree.
+
+An existing primary with divergent projections that is not derivable from public labels is temporarily masked on read, including translation and redirect destinations, pending an owner correction. The stored owner is unchanged.
 
 An unproved address keeps a readable fallback. A spelling match never establishes identity. The rule does not translate arbitrary aliases, reconcile inconsistent titles, decide subject types from descriptions in general or promise the editorial spelling of every suggested example. Existing aliases and homonym selectors keep their owner. See the [remaining requirements](../target/homonyms.md#independent-naming-across-instances).
 

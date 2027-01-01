@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+use App\PrivateV1\{AddressChange, PagePaths, SlugEdit};
+
+require __DIR__.'/slug-fixture.php';
+putenv('OS_PAGE_CACHE=/dev/null');
+
+$state = slugExample();
+$types = json_decode(file_get_contents(dirname(__DIR__).'/manual/slug-definitions.json'), true, 32, JSON_THROW_ON_ERROR);
+$state['slugRules'] = [['revision'=>1,'types'=>$types['types'],'reason'=>$types['reason']]];
+$rules = PagePaths::rules($state + ['slugRevision'=>1]);
+$row = ['title'=>'Alpha', 'type'=>'Article', '_leadRefs'=>['main'], 'lead'=>'Alpha est un langage de requête pour un système de test.'];
+slugExpect(PagePaths::portable($row,'fr',$rules) === 'alpha-langage-de-requete', 'Whole registered phrase');
+slugExpect(PagePaths::portable($row,'en',$rules) === 'alpha-query-language', 'English type from an approved French definition');
+slugExpect(PagePaths::portable(array_replace($row, ['_leadRefs'=>[]]),'fr',$rules) === null, 'Never infer from an uncited lead');
+$paragraphs = array_replace($row, ['lead'=>"Alpha est l’interaction fondamentale qui relie ces objets.\n\nDeuxième paragraphe."]);
+slugExpect(PagePaths::portable($paragraphs, 'fr', $rules) === 'alpha-interaction-fondamentale',
+    'A second paragraph does not hide a cited opening class');
+slugExpect(PagePaths::portable(array_replace($row, ['lead'=>"Contexte.\nAlpha est un langage de requête pour le test."]),
+    'fr', $rules) === null, 'Never infer from a later paragraph');
+foreach (['Beta est un langage de requête pour Alpha.', 'Alpha ressemble à un langage de requête pour un système.',
+    'Alpha est un langage de requête fictif pour un système.', 'Alpha ne désigne pas un langage de requête.',
+    'Alpha est un langage de requête ou un programme.'] as $lead) {
+    slugExpect(PagePaths::portable(array_replace($row, compact('lead')),'fr',$rules) === null,
+        'No keyword matching or partial class: '.$lead);
+}
+$state['catalog']['one'] = array_replace($state['catalog']['one'], $row);
+unset($state['catalog']['one']['_leadRefs']);
+$proposal = AddressChange::propose($state, [], false, ['action'=>'activate','revision'=>1,'reason'=>'Use the new class']);
+slugExpect($proposal['registry']['fr']['byId']['one'] === 'alpha-langage-de-requete', 'Real reader projections');
+SlugEdit::install($state, $proposal, 'test');
+$replay = AddressChange::propose($state, [], false);
+slugExpect($replay['summary']['fr'] === ['unchanged'=>1], 'No repeated change');
+$rollback = AddressChange::propose($state, [], true);
+slugExpect($rollback['registry']['fr']['byId']['one'] === 'alpha'
+    && $rollback['registry']['fr']['aliases']['alpha-langage-de-requete'] === 'one', 'Undo keeps direct owner');
+echo "Verified registered definition boundaries, activation, replay and reversal.\n";
