@@ -1,0 +1,58 @@
+{
+  "texts": {
+    "f344b1e4bff685704bb9bf4c3edf329bd78d60d00c310c8cd0e49f5d32ccc1bf": [
+      [
+        181,
+        188,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "c193ee83d970a08095ab47e368beae72355d3bd2e38af262d9c38293c8c3e1a4": [
+      [
+        24,
+        29,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {
+    "f344b1e4bff685704bb9bf4c3edf329bd78d60d00c310c8cd0e49f5d32ccc1bf": [
+      [
+        141,
+        150,
+        "article-5f75ba1c43b26958d99a08c4"
+      ],
+      [
+        253,
+        262,
+        "article-5f75ba1c43b26958d99a08c4"
+      ],
+      [
+        323,
+        330,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "cd4e64a4d58fb99a0eff41186b796db6ad7e582e57eac9ce75b6561611f5b717": [
+      [
+        9,
+        15,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "da08489c7fceb9837046be1b725d918868a96ee979b8d69270a02461070d23d7": [
+      [
+        479,
+        492,
+        "article-7cf5c2daa7cb261daa815be5"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Trigonométrie sphérique",
+    "proper": false,
+    "forms": [
+      "Trigonométrie sphérique"
+    ]
+  }
+}
