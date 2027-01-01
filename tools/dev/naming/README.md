@@ -97,5 +97,8 @@ inputs cannot certify the migration. Keep the report private.
 
 A matching shelf alone cannot prove which installation produced it. Never
 reuse a cache across sites. Compare the complete prior alias inventory
-separately, visit representative pages on desktop and phone, then repeat
+separately. Compare `datesDigest` and every `undated` ID with the original
+projection before accepting history. A revision can lack a dated event.
+A difference requires investigation even if both caches are internally
+consistent. Then visit representative pages on desktop and phone, then repeat
 the preview on the same instance and require every row unchanged.

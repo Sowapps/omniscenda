@@ -195,7 +195,7 @@ function verifyLanguage(string $lang, PageShelf $shelf, PageShelf $other, array 
         }
     }
 
-    $counts = $issues = [];
+    $counts = $issues = $undated = [];
     $check = static function (string $name, string $id, bool $valid) use (&$counts, &$issues): void {
         $counts[$name] = ($counts[$name] ?? 0) + 1;
         if (!$valid) {
@@ -285,6 +285,8 @@ function verifyLanguage(string $lang, PageShelf $shelf, PageShelf $other, array 
                     && is_string($date) && $date !== '';
             }
             $check('history_dates', $id, $valid);
+        } else {
+            $undated[] = $id;
         }
         $grant = $grants[$id] ?? null;
         if ($grant !== null || isset($kept['grant'])) {
@@ -303,7 +305,10 @@ function verifyLanguage(string $lang, PageShelf $shelf, PageShelf $other, array 
         }
     }
     checkSearch($shelf, $rows, $check);
-    return ['rows'=>count($rows), 'selected'=>(object)array_count_values(array_column($rows, 'reason')),
+    ksort($dates);
+    sort($undated, SORT_STRING);
+    return ['undated'=>$undated, 'datesDigest'=>hash('sha256', json_encode($dates, JSON_THROW_ON_ERROR)),
+        'rows'=>count($rows), 'selected'=>(object)array_count_values(array_column($rows, 'reason')),
         'checks'=>(object)$counts, 'issues'=>(object)$issues];
 }
 
