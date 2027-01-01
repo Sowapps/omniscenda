@@ -1,9 +1,37 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "40223d225947b2765ed51052152d6ee0b6515ff45165030ab61965301a3b171f": [
+      [
+        201,
+        206,
+        "article-e710217000b08f60408a8fbf"
+      ]
+    ]
+  },
+  "refused": {
+    "ea9dd3344ae8dcf21c92d285f77423e0ec8cd78a78e474cd3f00d57d7b16576c": [
+      [
+        480,
+        487,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        613,
+        620,
+        "article-df552bbf0e05be97189c3dad"
+      ],
+      [
+        655,
+        661,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ]
+  },
   "names": {
     "title": "École de Barbizon",
+    "proper": true,
     "forms": [
+      "École de Barbizon",
       "groupe de Barbizon"
     ]
   }
