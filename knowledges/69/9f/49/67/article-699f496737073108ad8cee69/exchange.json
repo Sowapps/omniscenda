@@ -1,0 +1,31 @@
+{
+  "clinical": false,
+  "meaning": "La voile latine est une voile triangulaire de navigation fixée à une longue vergue oblique appelée antenne.",
+  "navigation": {
+    "trails": {
+      "source-5d0239fc9f6bd28708008a2c": {
+        "passage": "paragraph 1"
+      },
+      "source-80bf425119ea6c3adfdb34cd": {
+        "passage": "paragraph 14"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/transports",
+  "alias": "voile-latine",
+  "filename": "article-699f496737073108ad8cee69.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7ff18549da6aaa01034b7bbd48fcf8b905942aac6df088954dab589a01c23a57",
+    "layout.json": "55c946596b9d4c2251c6f913a0b41e0377ed004557a64c6cd12f37a5fc1fde28",
+    "record.json": "3a6dd38e646a9f47543e1e4ffb716b6bf2a964893ced186eda300e9bd1ecf072"
+  }
+}
