@@ -16,7 +16,7 @@ When an identifying year or reference makes the complete slug exceed the limit, 
 
 A successful navigation check requires the same complete set of subjects in both languages and no pending cause. Compare old primary links and historical aliases by owner, including a provisional arrival since the last recorded change.
 
-Verify every baseline subject in both languages, old links, history, Markdown, exports and search, alongside focused visual checks. Repeat after correction and prove reversibility. Keep unresolved records in the total with a reason and a next step. Close the subject only when coverage and future checks pass together.
+Verify every baseline subject in both languages, old links, history, Markdown, exports and search, alongside focused visual checks. Repeat after correction and prove reversibility. Keep unresolved records in the total with a reason and a next step. Close the subject only when coverage and future checks pass together. Preserve both the initial test inputs and separate trials of added evidence. Record deliberate abstentions, alternative spellings and mismatches separately.
 
 ### Maintaining types and slugs
 

@@ -79,6 +79,8 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 
 ## Acquiring from any instance
 
+For consecutive authorized lists on the FORGE, count earlier pending titles once. Keep the application paused until the authorized resumption. Verify the preceding intake and live service before requesting further titles. Never infer additional subjects, recover a stopped title or repeat an uncertain submission.
+
 - A title is enough, inside or outside the programme. A title outside the programme gets its place from OS.
 - Launch now or at a chosen time. The schedule belongs to the project, not to an account.
 - The supervisor only launches a request or an acquisition on the environment that the operator names. Writing, placing, reading, correcting, laying out, publishing and sending belong to the process of OS. No command outside the application takes part.

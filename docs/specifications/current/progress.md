@@ -58,3 +58,4 @@ Every item of the project that is delivered, with the version that brought it an
 | T30 | Administrer | Piloter les travaux et diagnostiquer les incidents par API authentifiée | 1.7.0 | [v1-administration.py](../../../app/tests/v1-administration.py) |
 | T31 | Administrer | Synchroniser les connaissances à la demande et maîtriser le mode automatique | 1.7.0 | [v1-administration.py](../../../app/tests/v1-administration.py) |
 | T32 | Administrer | Choisir et restaurer séparément les versions du code et des connaissances | 1.7.0 | [v1-administration.py](../../../app/tests/v1-administration.py) |
+| T37 | Lire | Stabiliser les slugs bilingues et conserver les anciens liens | 1.7.0 | [verify.php](../../../tools/dev/naming/verify.php) |
