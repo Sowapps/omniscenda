@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "fd5e6934bc66542d80d5ac7bb09005cd7597bd1da242b4452985755a21bc83a1": [
+      [
+        28,
+        47,
+        "article-7b2c076d8af232856c5ec1af"
+      ]
+    ]
+  },
   "names": {
     "title": "Canal de Corinthe",
     "proper": true,
