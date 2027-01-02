@@ -13,7 +13,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "4b74e41716661e8e5cedd9a7c9b0f45bc47f6c5facd559b031e838736bf96c7b": [
+      [
+        90,
+        94,
+        "article-d5794b5001d9382743411ebe"
+      ]
+    ]
+  },
   "names": {
     "title": "Anche double",
     "proper": false,
