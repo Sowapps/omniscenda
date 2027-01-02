@@ -1,9 +1,97 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "fe3a67cc6dd1fb3fca04adfa407b16afda0635264b8218aa39f48fcaee2047ee": [
+      [
+        150,
+        166,
+        "article-6ea47221502c9d7254d216af"
+      ],
+      [
+        225,
+        235,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "a551c707634e715f2f483d015cab58cdd2d345166ba68d15beba28cf3f3ee581": [
+      [
+        309,
+        322,
+        "article-28ab23853f79a692ffdb7907"
+      ]
+    ],
+    "3e631a5233fe381ccd1267c73046d08b51fcbd581a39f35411b549ded2fcc0d5": [
+      [
+        360,
+        368,
+        "article-3a7293458783763091ea3260"
+      ],
+      [
+        387,
+        398,
+        "article-c642e541794d19178d557c72"
+      ],
+      [
+        422,
+        443,
+        "article-ba50a2bdbcbf58cd2149b51b"
+      ]
+    ],
+    "b6a129a813bc9f3aad82b3419883f2801f98368b0577c78c6b79a60fae47dbe8": [
+      [
+        3,
+        10,
+        "article-044305caf2f0a6706fc6e2f5"
+      ],
+      [
+        46,
+        64,
+        "article-0c7983347e66f04127e66413"
+      ],
+      [
+        276,
+        291,
+        "article-58c52931f0cdd98113d51075"
+      ],
+      [
+        474,
+        497,
+        "article-02fe48f55bdde519bd28d4ff"
+      ]
+    ]
+  },
+  "refused": {
+    "fe3a67cc6dd1fb3fca04adfa407b16afda0635264b8218aa39f48fcaee2047ee": [
+      [
+        366,
+        371,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "a551c707634e715f2f483d015cab58cdd2d345166ba68d15beba28cf3f3ee581": [
+      [
+        41,
+        52,
+        "article-ec61a0d3c203721d1ac0fb0a"
+      ]
+    ],
+    "b6a129a813bc9f3aad82b3419883f2801f98368b0577c78c6b79a60fae47dbe8": [
+      [
+        381,
+        392,
+        "article-0fd8c78cb3275b0949081d5e"
+      ],
+      [
+        446,
+        453,
+        "article-2368f9eec3e7d337f0b7e8c6"
+      ]
+    ]
+  },
   "names": {
     "title": "Amériques",
+    "proper": true,
     "forms": [
+      "Amériques",
       "Amérique",
       "continent américain"
     ]
