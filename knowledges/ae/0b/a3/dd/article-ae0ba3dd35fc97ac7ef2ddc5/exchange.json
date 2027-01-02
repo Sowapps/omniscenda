@@ -1,0 +1,35 @@
+{
+  "clinical": false,
+  "meaning": "En droit international, c’est l’instrument juridique qui crée une organisation internationale et fixe ses objectifs, ses compétences et ses règles de fonctionnement.",
+  "navigation": {
+    "trails": {
+      "source-d8ee3b52281094a14e0aa454": {
+        "passage": "paragraph 1"
+      },
+      "source-2a98b969c7a5e2b7e2b4f74f": {
+        "passage": "paragraph 3"
+      },
+      "source-4474497aa4f6f2f847497956": {
+        "passage": "paragraph 3"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/actes-juridiques",
+  "alias": "acte-constitutif-d-une-organisation-internationale",
+  "filename": "article-ae0ba3dd35fc97ac7ef2ddc5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e7aefad55b3751f9358b381b66f278e0a8a2ef6aeb2961d6d92c365154fc0bfe",
+    "layout.json": "99d3455d659110f7f278211f28e2691e86a2c04897819cd3fcea9777e5c1931f",
+    "links.json": "2146708f324f41a86e9c0bca168457a6f3de5107ab6efb6c13e57404e5cd340d",
+    "record.json": "6ded410cb9ff33b5529c7c236ccdb322937be126d8614c3df0bce4fb66082ed1"
+  }
+}
