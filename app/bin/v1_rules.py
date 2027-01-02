@@ -5,10 +5,11 @@ from v1_core import digest, require
 from v1_note_composition import WritingDefect
 
 METHOD = 10  # First prompt version under these rules. Earlier ledgers keep their two recorded opinions.
-PROMPT = 15  # Current prompt version. 11 gives the correcting author the rules, 12 its own critical review and an answer to each request,
+PROMPT = 16  # Current prompt version. 11 gives the correcting author the rules, 12 its own critical review and an answer to each request,
              # 13 closes a turn with a draft already checked and allows verified unit conversions,
              # 14 sends a correction and a later reading only the works of the parts concerned,
              # 15 asks for sources that suit the kind of subject and welcomes a hypothesis that is named as one.
+             # 16 adds the shared terminology check to R7 for both sides of the review.
 SKILL = Path(__file__).resolve().parents[1] / "skills/self-review/SKILL.md"
 
 # Meaning. Only a reader can judge it.
@@ -35,6 +36,8 @@ PROOFS = (
     "a museum, a town or an archive, and a serious site for the general public is a good source: no scientific work is needed. A page that copies another one proves nothing more, "
     "and an advertisement never proves the merits of what it sells. In each assessment say why the source is convincing for this subject. A relevant hypothesis, an unsettled "
     "theory, a legend or a disputed origin has its place when the sentence says that it is one and who holds it. Never present it as established. ")
+TERMINOLOGY = ("Use the established term for this sense in each language. Keep established borrowings. "
+               "Reject a literal rendering that changes the meaning. Separate deliberate reuse from missing evidence.")
 REVISION = {"R8": "The addition agrees with the original edition and does not repeat it."}
 SUBJECT = {"R11": "The text treats the subject stated in meaning, and no homonym of its title."}
 CLINICAL = {
@@ -58,7 +61,10 @@ TEXT = ("P1", "P2", "P3", "P4", "P5", "P6")  # What an author can correct.
 
 def reading(view, original, version=PROMPT):
     """The rules a reader must answer for this text."""
-    return {**READING, **(SUITED if version >= 15 else {}), **(REVISION if original is not None else {}), **(CLINICAL if view.get("clinical") else {}), **(SUBJECT if view.get("meaning") else {})}
+    rules = {**READING, **(SUITED if version >= 15 else {}), **(REVISION if original is not None else {}), **(CLINICAL if view.get("clinical") else {}), **(SUBJECT if view.get("meaning") else {})}
+    if version >= 16:
+        rules["R7"] += " " + TERMINOLOGY
+    return rules
 
 
 def writing_rules(view, original, version=PROMPT):

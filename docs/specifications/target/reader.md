@@ -78,9 +78,9 @@ Extend clarification beyond bridge dimensions. Explain on the result page why th
 
 ### Terminology and translation guidance
 
-Follow the [terminology decision](../../decisions/README.md#terminology-across-the-application). Choose the established expression for the intended sense, field and audience in each language. Accept borrowed words in either direction. Reject literal renderings that change the meaning or conflict with established usage. Distinguish deliberate reuse from a missing or outdated variant. Check both shared terms such as “jazz” and different names such as “Acoustique appliquée” and “Applied acoustics”.
+Follow the [terminology decision](../../decisions/README.md#terminology-across-the-application) and [current guides](../current/reader.md#terminology-and-translation-guidance). Check that terminology decisions survive acquisition, export, import, correction and fallback in both languages.
 
-Authors, reviewers, developers and their agents must be able to find the appropriate guide from the task they perform. Keep shared terminology in one place. Link the following guidance and give each guide worked examples, counterexamples and observable review criteria.
+Qualify these journeys with the appropriate guide and its counterexamples.
 
 - **Knowledge and editorial content.** Cover titles, prose, facts, units, relationships, captions, alternative text and generated reading formats. Preserve meaning, uncertainty, source attribution and rights through revision. Reuse the [field and revision rules](../../../app/manual/fields.md#revisions-and-language).
 - **Application interface.** Cover controls, help, accessible names, errors, empty states and notifications. Verify the intended action, formatting, variables and readability in context in each language.

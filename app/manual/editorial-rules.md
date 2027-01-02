@@ -4,6 +4,8 @@ These rules apply to every knowledge that OS writes. They are written once in `a
 
 ## What a reader judges
 
+From prompt version 16, R7 also includes the [shared check](terminology.md#shared-check). Apply it to the supplied wording. An absent optional variant alone is not a defect.
+
 An independent reader answers each rule with yes or no and a reason. A refusal names the broken rule, the place and the remedy. An idea that breaks no rule is kept for later and never blocks.
 
 | Rule | Requirement |
