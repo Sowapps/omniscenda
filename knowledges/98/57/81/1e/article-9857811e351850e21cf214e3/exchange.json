@@ -1,0 +1,31 @@
+{
+  "clinical": false,
+  "meaning": "En physique, une onde est une perturbation qui se propage dans l’espace et transporte de l’énergie sans transport global de matière.",
+  "navigation": {
+    "trails": {
+      "source-498b452a08d33a2ca20f0b82": {
+        "passage": "paragraph 1"
+      },
+      "source-d8acdebd55a44b00d5375111": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "onde",
+  "filename": "article-9857811e351850e21cf214e3.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "28042fc2c303d70a1950dd6546a221a19b8ba9aae61f61cf23066a753a3fa6e0",
+    "layout.json": "68ee2fac73e066dd30d6a45d78d2f66ce31cdd784c16b37b26437f59f3340b9b",
+    "record.json": "951ec980b774930fcd2eadd07e755b00c63012ec8ce92408256f6b6c716c487a"
+  }
+}
