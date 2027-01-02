@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "Un appareil thermodynamique est un dispositif de génie thermique qui transfère de la chaleur ou convertit de l’énergie thermique en travail.",
+  "navigation": {
+    "trails": {
+      "source-ec116dac26f2d24e274c56b2": {
+        "via": "europepmc",
+        "passage": "PMC13754852 body 12",
+        "pmc": "PMC13754852",
+        "doi": "10.1038/s44172-026-00739-9",
+        "journal": "Communications Engineering",
+        "year": "2026"
+      },
+      "source-8058ae8519234e588e2ee31c": {
+        "via": "europepmc",
+        "passage": "PMC12840434 body 7",
+        "pmc": "PMC12840434",
+        "doi": "10.3390/e28010106",
+        "journal": "Entropy",
+        "year": "2026"
+      },
+      "source-04f3fe048b6cbfef2a93ca33": {
+        "via": "europepmc",
+        "passage": "PMC10955968 body 4",
+        "pmc": "PMC10955968",
+        "doi": "10.1038/s44172-023-00112-0",
+        "journal": "Communications Engineering",
+        "year": "2023"
+      },
+      "source-41b3919e1bb6fbd4b1aed785": {
+        "via": "europepmc",
+        "passage": "PMC8779123 body 1",
+        "pmc": "PMC8779123",
+        "doi": "10.3390/mi13010107",
+        "journal": "Micromachines",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/mecanismes",
+  "alias": "appareil-thermodynamique",
+  "filename": "article-4f944f8aba2063cad434cc54.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "41cd29b1617774b8121a37fe7fb4bed5d290e9ca9b81cc7bacf673fee9927cdd",
+    "layout.json": "48a34a0a2c2e350160bf80ec207a8bb64ee72c23d245e800591e2aaf0437e647",
+    "links.json": "f3d1b664c03975f502f1e84db59edbbca485aa97267dd9e5a9b368fa7955ed22",
+    "record.json": "6bb7ebc64536f37343926307fc85e092557372c3b857566e0f1f95bd11c5b71c"
+  }
+}
