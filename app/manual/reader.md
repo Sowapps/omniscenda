@@ -1,5 +1,9 @@
 # V1 reader and reuse
 
+## Wiki route inventory
+
+From the application directory as the private instance owner, with the same instance and knowledge homes as the reader, run `php bin/page-addresses.php inventory`. The output is private JSON. It uses current preparations in both languages and may warm the cache. Retry on concurrent change. Count wiki routes, not unique records. Primary routes include generated pages. A redirect points directly to its primary. Check the export destination independently. Hidden reservations are counted only. The legacy query reader is a separate interface.
+
 ## Type proposals
 
 Check the [meaning and slug](naming.md) before proposing a type.

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\PrivateV1\AddressChange;
+use App\PrivateV1\RedirectInventory;
 use App\PrivateV1\SlugCatalog;
 
 if (PHP_SAPI !== 'cli') {
@@ -14,6 +15,11 @@ if (!class_exists(AddressChange::class)) {
 }
 try {
     $action = $argv[1] ?? '';
+    if ($action === 'inventory' && $argc === 2) {
+        $result = RedirectInventory::read((string)getenv('OS_PRIVATE_HOME'));
+        echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
+        exit(0);
+    }
     if ($action === 'types') {
         $result = SlugCatalog::run((string)getenv('OS_PRIVATE_HOME'), array_slice($argv, 2));
         echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
