@@ -1,9 +1,51 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "09750e6500587aecd36131e1e8d571d55cad1e6a0a454c0164538b4c2a4741fb": [
+      [
+        97,
+        104,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "4c058d641efcf0a181106e087f18e1eaa3f205679d962aeba2a7ce7dfc89ae58": [
+      [
+        3,
+        28,
+        "article-e8ff17d8286ab78e2838161a"
+      ]
+    ]
+  },
+  "refused": {
+    "09750e6500587aecd36131e1e8d571d55cad1e6a0a454c0164538b4c2a4741fb": [
+      [
+        175,
+        182,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        239,
+        246,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "6b566c56dcb5326e16e0128eb7ace6dceabebb7c88415be185e6eb9b4e828759": [
+      [
+        247,
+        255,
+        "article-5f75ba1c43b26958d99a08c4"
+      ],
+      [
+        382,
+        390,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ]
+  },
   "names": {
     "title": "Géométrie sphérique",
+    "proper": false,
     "forms": [
+      "Géométrie sphérique",
       "géométrie de la sphère"
     ]
   }
