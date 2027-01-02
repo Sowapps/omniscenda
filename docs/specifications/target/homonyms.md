@@ -1,5 +1,15 @@
 # Homonyms
 
+## Redirect maintenance
+
+The instance owner must be able to distinguish each current primary from its direct aliases by language and stable subject. List effective routes separately from hidden reservations. Account for the previous inventory by owner, not by count alone. Identify known published references without assuming that a missing observation means no one uses a link.
+
+Record when a primary becomes a redirect, the operation, reason and release when known. Distinguish observed, documented and unknown provenance. Allow filtering by subject, language, date, version and reason. Protect permanent alternatives, referenced and uncertain links. Flag obsolete experiments only on explicit evidence. Age and traffic alone never justify removal.
+
+Preview a proposed retirement and its effects on reading and export. Rehearse on isolated copies only. Never transfer ownership, expose a withheld name, break a primary or reactivate a retired alias on rebuild. Reject stale, conflicting and protected decisions, and prove repeatability and restoration. Real retirement requires a separate decision.
+
+Judge variant terms by meaning and established usage in each language. Report alternate spellings and missing evidence separately. In mixed-language views indicate the initial fallback and each actual language change without repeating a notice for an uninterrupted passage. Preserve language markup and access restrictions.
+
 ## Independent naming across instances
 
 ### Catalogue acceptance
