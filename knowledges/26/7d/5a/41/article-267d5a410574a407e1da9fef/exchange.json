@@ -1,0 +1,34 @@
+{
+  "clinical": false,
+  "meaning": "La géométrie sphérique est la branche des mathématiques qui étudie les figures, les angles et les distances à la surface d’une sphère.",
+  "navigation": {
+    "trails": {
+      "source-19b76fd71e54d104d4488ae1": {
+        "via": "europepmc",
+        "passage": "PMC11945873 abstract 1",
+        "pmc": "PMC11945873",
+        "doi": "10.3390/s25061871",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "geometrie-spherique",
+  "filename": "article-267d5a410574a407e1da9fef.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "437fa52d616843323ffe5653115d5e8da9b9a32e3669468cbf36860dfde4584f",
+    "layout.json": "e8e2f199026f4b25c8cdb18877c3525d1b920a7403ff3480c73149e4abd35598",
+    "links.json": "4740f4402781bf9953ca57a3ebce23b67008ee84a4e420b157bf9eb22d875580",
+    "record.json": "9f4e259cd08b11bb1419174011ab9a0c4bd5faa83384322638bf90560cfa53d9"
+  }
+}

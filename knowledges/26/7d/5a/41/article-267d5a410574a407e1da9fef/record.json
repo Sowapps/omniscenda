@@ -1,0 +1,187 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-267d5a410574a407e1da9fef",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La géométrie sphérique étudie les figures, les angles et les distances à la surface d’une sphère, et non à l’intérieur de la boule qu’elle délimite. Les grands cercles y jouent le rôle des droites du plan, mais deux grands cercles distincts se coupent toujours : il n’y a donc pas de parallèles. C’est un exemple de géométrie non euclidienne.",
+  "leadRefs": [
+    "source-6a22be1faafd62110063b8ee",
+    "source-656928767c0153eccb68fbbe",
+    "source-08be709c08370c77c0d03cf2"
+  ],
+  "policy": {
+    "attribution": "Géométrie sphérique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Grands cercles et figures",
+      "refs": [
+        "source-cfc169cfba285f0fc141821b",
+        "source-6a22be1faafd62110063b8ee",
+        "source-08be709c08370c77c0d03cf2",
+        "source-656928767c0153eccb68fbbe"
+      ],
+      "text": "Un grand cercle est l’intersection de la sphère avec un plan qui passe par son centre. Deux grands cercles distincts se coupent en deux points diamétralement opposés. Les arcs de grand cercle servent de côtés aux polygones sphériques : un triangle est délimité par trois de ces arcs. Lorsque les trois arcs délimitent deux régions d’aires différentes, on appelle ici triangle la plus petite des deux. Il existe même des polygones à deux côtés, appelés fuseaux sphériques, que délimitent deux arcs reliant les mêmes points opposés."
+    },
+    {
+      "heading": "Angles et aire",
+      "refs": [
+        "source-656928767c0153eccb68fbbe",
+        "source-cfc169cfba285f0fc141821b",
+        "source-3ed6f59ef0d0101dd23541ea"
+      ],
+      "text": "L’angle intérieur au sommet d’un triangle mesure l’ouverture entre les deux côtés du côté de la région retenue. Il ne faut pas le confondre avec l’angle au centre de la sphère, qui mesure l’écartement entre les extrémités d’un côté vues depuis le centre. Dans un triangle sphérique d’aire non nulle, la somme des angles intérieurs dépasse celle d’un triangle plan, soit 180°. Ce dépassement, appelé excès sphérique, donne l’aire du triangle : lorsque l’excès est exprimé en radians, on le multiplie par le carré du rayon de la sphère."
+    },
+    {
+      "heading": "Distances sur la surface",
+      "refs": [
+        "source-af180b2c1035c1889ae3ef61",
+        "source-d6317b08c3fb06c50a7b71ee",
+        "source-08be709c08370c77c0d03cf2"
+      ],
+      "text": "Entre deux points distincts qui ne sont pas diamétralement opposés, il passe un seul grand cercle. Le plus court trajet à la surface suit le plus court des deux arcs que ces points y découpent. Sa longueur est le produit du rayon de la sphère par l’angle au centre exprimé en radians. Si les points sont diamétralement opposés, une infinité de demi-cercles de même longueur les relient : la distance est bien définie, mais le trajet le plus court n’est plus unique. La corde, qui relie directement les points en traversant l’intérieur de la sphère, ne mesure pas cette distance de surface."
+    },
+    {
+      "heading": "Des triangles aux observations astronomiques",
+      "refs": [
+        "source-cfc169cfba285f0fc141821b",
+        "source-19b76fd71e54d104d4488ae1"
+      ],
+      "text": "La trigonométrie sphérique relie les angles d’un triangle aux longueurs de ses côtés, ce qui permet de retrouver des mesures inconnues à partir de mesures connues. Ces calculs servent notamment à la navigation et aux relevés de terrain. Une étude publiée en 2025 dans Sensors a testé sur le terrain une méthode qui détermine une direction à partir d’observations d’astres. La méthode exige que les astres observés soient visibles."
+    }
+  ],
+  "slug": "article-267d5a410574a407e1da9fef",
+  "sources": [
+    {
+      "edition": "web-8229a1d5fefe9fb1 · 2027-01-02 · 4f9ca4c93bb8de86b2ca22ef90ba79183da7ab8e4fe4ebae2c43e015561fdeb2",
+      "id": "source-6a22be1faafd62110063b8ee",
+      "locator": "https://mathworld.wolfram.com/SphericalGeometry.html",
+      "policy": {
+        "attribution": "Spherical Geometry -- from Wolfram MathWorld · web-8229a1d5fefe9fb1 · 2027-01-02 · 4f9ca4c93bb8de86b2ca22ef90ba79183da7ab8e4fe4ebae2c43e015561fdeb2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Spherical Geometry -- from Wolfram MathWorld · web-8229a1d5fefe9fb1 · 2027-01-02 · 4f9ca4c93bb8de86b2ca22ef90ba79183da7ab8e4fe4ebae2c43e015561fdeb2",
+      "url": ""
+    },
+    {
+      "edition": "web-9439ba1bb6568f86 · 2027-01-02 · 8068a12059d56b0ff930dd37e39230e9bdf4b4122b70cd6c15301be0293cb618",
+      "id": "source-656928767c0153eccb68fbbe",
+      "locator": "https://mathworld.wolfram.com/SphericalTriangle.html",
+      "policy": {
+        "attribution": "Spherical Triangle -- from Wolfram MathWorld · web-9439ba1bb6568f86 · 2027-01-02 · 8068a12059d56b0ff930dd37e39230e9bdf4b4122b70cd6c15301be0293cb618",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Spherical Triangle -- from Wolfram MathWorld · web-9439ba1bb6568f86 · 2027-01-02 · 8068a12059d56b0ff930dd37e39230e9bdf4b4122b70cd6c15301be0293cb618",
+      "url": ""
+    },
+    {
+      "edition": "web-4a38d968db992b8c · 2027-01-02 · aa55d0c3eca3849156c731121290813e3420108bfce902400415fadb46655783",
+      "id": "source-08be709c08370c77c0d03cf2",
+      "locator": "https://en.wikipedia.org/wiki/Great-circle_distance",
+      "policy": {
+        "attribution": "Great-circle distance - Wikipedia · web-4a38d968db992b8c · 2027-01-02 · aa55d0c3eca3849156c731121290813e3420108bfce902400415fadb46655783",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Great-circle distance - Wikipedia · web-4a38d968db992b8c · 2027-01-02 · aa55d0c3eca3849156c731121290813e3420108bfce902400415fadb46655783",
+      "url": ""
+    },
+    {
+      "edition": "web-8168f665f137b652 · 2027-01-02 · ec5318b37cd42b94ef4fcbdabc481fbc55f2f03f28cedcbbeea2c2ed48dc2b78",
+      "id": "source-cfc169cfba285f0fc141821b",
+      "locator": "https://en.wikipedia.org/wiki/Spherical_trigonometry",
+      "policy": {
+        "attribution": "Spherical trigonometry - Wikipedia · web-8168f665f137b652 · 2027-01-02 · ec5318b37cd42b94ef4fcbdabc481fbc55f2f03f28cedcbbeea2c2ed48dc2b78",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Spherical trigonometry - Wikipedia · web-8168f665f137b652 · 2027-01-02 · ec5318b37cd42b94ef4fcbdabc481fbc55f2f03f28cedcbbeea2c2ed48dc2b78",
+      "url": ""
+    },
+    {
+      "edition": "web-b40cc468596fc01c · 2027-01-02 · 641903cbcaad57040e199833136418d1c81dade2a11bb53d23290cc82eb9060e",
+      "id": "source-3ed6f59ef0d0101dd23541ea",
+      "locator": "https://en.wikipedia.org/wiki/History_of_trigonometry",
+      "policy": {
+        "attribution": "History of trigonometry - Wikipedia · web-b40cc468596fc01c · 2027-01-02 · 641903cbcaad57040e199833136418d1c81dade2a11bb53d23290cc82eb9060e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of trigonometry - Wikipedia · web-b40cc468596fc01c · 2027-01-02 · 641903cbcaad57040e199833136418d1c81dade2a11bb53d23290cc82eb9060e",
+      "url": ""
+    },
+    {
+      "edition": "web-b31645efb3ceebd8 · 2027-01-02 · 091bb3c9291296af38c3964e51480b422079d995be49cd09d6203e9f6ecd24df",
+      "id": "source-af180b2c1035c1889ae3ef61",
+      "locator": "https://mathworld.wolfram.com/SphericalDistance.html",
+      "policy": {
+        "attribution": "Spherical Distance -- from Wolfram MathWorld · web-b31645efb3ceebd8 · 2027-01-02 · 091bb3c9291296af38c3964e51480b422079d995be49cd09d6203e9f6ecd24df",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Spherical Distance -- from Wolfram MathWorld · web-b31645efb3ceebd8 · 2027-01-02 · 091bb3c9291296af38c3964e51480b422079d995be49cd09d6203e9f6ecd24df",
+      "url": ""
+    },
+    {
+      "edition": "web-046237f763db3e25 · 2027-01-02 · 9ae300d48ec6600901b3fc098b4ec157030345e5a13e66d8312551e6b3c1a5f3",
+      "id": "source-d6317b08c3fb06c50a7b71ee",
+      "locator": "https://mphitchman.com/geometry/section6-2.html",
+      "policy": {
+        "attribution": "GCT Elliptic Geometry · web-046237f763db3e25 · 2027-01-02 · 9ae300d48ec6600901b3fc098b4ec157030345e5a13e66d8312551e6b3c1a5f3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GCT Elliptic Geometry · web-046237f763db3e25 · 2027-01-02 · 9ae300d48ec6600901b3fc098b4ec157030345e5a13e66d8312551e6b3c1a5f3",
+      "url": ""
+    },
+    {
+      "edition": "PMC11945873 · 2027-01-02 · 040a72640d43fa499277ddeb941e50e2db603f18a52aa5500f46535cfd467c43",
+      "id": "source-19b76fd71e54d104d4488ae1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11945873.1/PMC11945873.1.xml",
+      "policy": {
+        "attribution": "Revitalizing Astronomical Azimuth Determination: Integrating Modern Computing with Traditional Techniques · PMC11945873 · 2027-01-02 · 040a72640d43fa499277ddeb941e50e2db603f18a52aa5500f46535cfd467c43",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Revitalizing Astronomical Azimuth Determination: Integrating Modern Computing with Traditional Techniques · PMC11945873 · 2027-01-02 · 040a72640d43fa499277ddeb941e50e2db603f18a52aa5500f46535cfd467c43",
+      "url": ""
+    }
+  ],
+  "title": "Géométrie sphérique",
+  "type": "Article"
+}
