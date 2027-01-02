@@ -1,0 +1,139 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-7ef4a3c9e9425b165a61ee0e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’Allemagne, officiellement la République fédérale d’Allemagne, est un État d’Europe centrale dont la capitale est Berlin. Cette démocratie parlementaire est organisée en fédération de 16 États, appelés Länder. C’est le pays le plus peuplé de l’Union européenne.",
+  "leadRefs": [
+    "source-70b319a193d756d664392d39",
+    "source-47daedcec2e56b62c9c10717"
+  ],
+  "policy": {
+    "attribution": "Allemagne",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Territoire et relief",
+      "refs": [
+        "source-70b319a193d756d664392d39"
+      ],
+      "text": "Le territoire s’étend des côtes de la mer du Nord et de la Baltique jusqu’aux Alpes. Dans le nord, les glaciers du Quaternaire ont modelé les paysages de la grande plaine. Des massifs anciens, d’altitude modérée, occupent le centre du pays. L’Allemagne jouxte le Danemark au nord, la Pologne et la Tchéquie à l’est, l’Autriche et la Suisse au sud, ainsi que la France, le Luxembourg, la Belgique et les Pays-Bas à l’ouest."
+    },
+    {
+      "heading": "De l’Empire à la réunification",
+      "refs": [
+        "source-70b319a193d756d664392d39",
+        "source-c7fd669ace34d9299dbf77aa"
+      ],
+      "text": "L’unification de 1871 donne naissance à l’Empire allemand. Après la Première Guerre mondiale, l’Empire cède la place à la république de Weimar. En 1933, les nazis accèdent au pouvoir et instaurent une dictature. Pendant la Seconde Guerre mondiale, le régime commet des crimes de masse, dont la Shoah, le génocide des Juifs d’Europe. Après la défaite allemande de 1945, deux États sont créés en 1949 : à l’ouest, la République fédérale d’Allemagne, avec Bonn pour capitale, et à l’est, la République démocratique allemande, avec Berlin-Est pour capitale. Le mur de Berlin tombe le 9 novembre 1989. La réunification intervient le 3 octobre 1990 et Berlin redevient la capitale."
+    },
+    {
+      "heading": "Institutions fédérales",
+      "refs": [
+        "source-c7fd669ace34d9299dbf77aa",
+        "source-47daedcec2e56b62c9c10717",
+        "source-70b319a193d756d664392d39",
+        "source-6a2b3ecbe75a6fba82f6169d"
+      ],
+      "text": "Adoptée en 1949, la Loi fondamentale est la constitution du pays et continue de s’appliquer après la réunification. Les Länder ont leurs propres gouvernements et compétences. Le Bundestag est le parlement fédéral ; il est élu pour quatre ans par les citoyens ayant le droit de vote. Par le Bundesrat, ou Conseil fédéral, les gouvernements des Länder participent à l’élaboration des lois fédérales. Selon le gouvernement fédéral, la sécurité de l’approvisionnement énergétique à des prix abordables et les moyens financiers des communes figuraient parmi les sujets d’une rencontre entre le chancelier Friedrich Merz et les chefs des gouvernements des Länder."
+    },
+    {
+      "heading": "Économie et liens européens",
+      "refs": [
+        "source-70b319a193d756d664392d39",
+        "source-10b091485fab381b0bdd0d49",
+        "source-c7fd669ace34d9299dbf77aa"
+      ],
+      "text": "L’industrie allemande comprend notamment la construction automobile et mécanique ainsi que la chimie. Le Rhin et la liaison navigable Rhin–Main–Danube servent au transport de marchandises. L’Allemagne compte parmi les pays fondateurs de l’Union européenne. L’euro a remplacé le deutsche mark comme moyen de paiement légal le 1er janvier 2002. La Banque centrale européenne a son siège à Francfort-sur-le-Main."
+    }
+  ],
+  "slug": "article-7ef4a3c9e9425b165a61ee0e",
+  "sources": [
+    {
+      "edition": "web-4c93b2834c4b4a7d · 2027-01-02 · cdda4cbbfea5d2a5d8a37501384ac96041334707626f069b9679dcecd6bff21c",
+      "id": "source-70b319a193d756d664392d39",
+      "locator": "https://fr.wikipedia.org/wiki/Allemagne",
+      "policy": {
+        "attribution": "Allemagne — Wikipédia · web-4c93b2834c4b4a7d · 2027-01-02 · cdda4cbbfea5d2a5d8a37501384ac96041334707626f069b9679dcecd6bff21c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Allemagne — Wikipédia · web-4c93b2834c4b4a7d · 2027-01-02 · cdda4cbbfea5d2a5d8a37501384ac96041334707626f069b9679dcecd6bff21c",
+      "url": ""
+    },
+    {
+      "edition": "web-361c0e650146cf3b · 2027-01-02 · 3cba2de81e12387fc491d568c4490469cc7931c3d67e4b4447eb6a589071866e",
+      "id": "source-47daedcec2e56b62c9c10717",
+      "locator": "https://www.tatsachen-ueber-deutschland.de/fr/politique-lallemagne",
+      "policy": {
+        "attribution": "Fédéralisme et système politique en Allemagne · web-361c0e650146cf3b · 2027-01-02 · 3cba2de81e12387fc491d568c4490469cc7931c3d67e4b4447eb6a589071866e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fédéralisme et système politique en Allemagne · web-361c0e650146cf3b · 2027-01-02 · 3cba2de81e12387fc491d568c4490469cc7931c3d67e4b4447eb6a589071866e",
+      "url": ""
+    },
+    {
+      "edition": "web-2b0eb1c0f4514bcf · 2027-01-02 · 8a39748089e57a048080966b024b07aea50d375445715ad7d8a1aa1dfce1d89a",
+      "id": "source-c7fd669ace34d9299dbf77aa",
+      "locator": "https://www.tatsachen-ueber-deutschland.de/de/deutschland-auf-einen-blick",
+      "policy": {
+        "attribution": "Seite-Topic-Auf einen Blick | Tatsachen über Deutschland · web-2b0eb1c0f4514bcf · 2027-01-02 · 8a39748089e57a048080966b024b07aea50d375445715ad7d8a1aa1dfce1d89a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Seite-Topic-Auf einen Blick | Tatsachen über Deutschland · web-2b0eb1c0f4514bcf · 2027-01-02 · 8a39748089e57a048080966b024b07aea50d375445715ad7d8a1aa1dfce1d89a",
+      "url": ""
+    },
+    {
+      "edition": "web-d62e25858db2839e · 2027-01-02 · 863d8b127a415e0bda4310ec7d78d07a4a01e3ab616d5d6a9ab6c457df381d58",
+      "id": "source-6a2b3ecbe75a6fba82f6169d",
+      "locator": "https://www.bundesregierung.de/breg-fr",
+      "policy": {
+        "attribution": "Site du gouvernement fédéral | Bundesregierung · web-d62e25858db2839e · 2027-01-02 · 863d8b127a415e0bda4310ec7d78d07a4a01e3ab616d5d6a9ab6c457df381d58",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Site du gouvernement fédéral | Bundesregierung · web-d62e25858db2839e · 2027-01-02 · 863d8b127a415e0bda4310ec7d78d07a4a01e3ab616d5d6a9ab6c457df381d58",
+      "url": ""
+    },
+    {
+      "edition": "web-ec31c50c864e9bac · 2027-01-02 · fb0683ef854048b7a9c332e02ca815068423495e28a6315b223e3fb509e908d7",
+      "id": "source-10b091485fab381b0bdd0d49",
+      "locator": "https://www.tatsachen-ueber-deutschland.de/fr/lallemagne-et-leurope",
+      "policy": {
+        "attribution": "L’Allemagne et l’Europe · web-ec31c50c864e9bac · 2027-01-02 · fb0683ef854048b7a9c332e02ca815068423495e28a6315b223e3fb509e908d7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "L’Allemagne et l’Europe · web-ec31c50c864e9bac · 2027-01-02 · fb0683ef854048b7a9c332e02ca815068423495e28a6315b223e3fb509e908d7",
+      "url": ""
+    }
+  ],
+  "title": "Allemagne",
+  "type": "Article"
+}

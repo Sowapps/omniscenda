@@ -1,0 +1,41 @@
+{
+  "texts": {
+    "a273b29aca242f5c4a521571691744e9fdb888dd83232fb0963336fa5e559ccb": [
+      [
+        109,
+        117,
+        "article-3a7293458783763091ea3260"
+      ]
+    ],
+    "aa041e78963e8f8ef304e0256e952e9bc379835f7d6cc0b92ca8c6ac18a2eaea": [
+      [
+        74,
+        99,
+        "article-adb80704448e5c8b2ed63ea9"
+      ],
+      [
+        236,
+        259,
+        "article-17a9ee1040ad8df985dfb868"
+      ]
+    ]
+  },
+  "refused": {
+    "85b8f21930c5478e3d2e146fe7ed759ace650c40c664efded5a4ffaecbbf1570": [
+      [
+        73,
+        83,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Allemagne",
+    "proper": true,
+    "forms": [
+      "Allemagne",
+      "République fédérale d’Allemagne",
+      "RFA"
+    ]
+  }
+}

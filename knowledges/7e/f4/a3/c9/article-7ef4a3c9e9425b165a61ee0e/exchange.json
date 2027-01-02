@@ -1,0 +1,38 @@
+{
+  "clinical": false,
+  "meaning": "L’Allemagne est un État fédéral d’Europe centrale dont la capitale est Berlin.",
+  "navigation": {
+    "trails": {
+      "source-47daedcec2e56b62c9c10717": {
+        "passage": "paragraph 17"
+      },
+      "source-c7fd669ace34d9299dbf77aa": {
+        "passage": "paragraph 10"
+      },
+      "source-6a2b3ecbe75a6fba82f6169d": {
+        "passage": "paragraph 3"
+      },
+      "source-10b091485fab381b0bdd0d49": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/pays",
+  "alias": "allemagne",
+  "filename": "article-7ef4a3c9e9425b165a61ee0e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7551a5593552783db0e846b1c067e54b5cce762ea9b3a334cb63f138cdc0d556",
+    "layout.json": "04a3ce29521322cde922b8dbafc09204346b5dbe431e48267e143236b4e2e0ad",
+    "links.json": "94525f5c7355040811574d605bd64524aaef57a1eb3e86604b73d024524cb9ec",
+    "record.json": "0a9137adaa5d8c5465759f71a29333436e0886fdd9ff1b4870b38901efbee261"
+  }
+}
