@@ -1,5 +1,18 @@
 {
-  "texts": {},
+  "texts": {
+    "4a0b1fcb624202e7dba2c7bfd28e0c670456eb607adc6ead81e828b7ee48dfed": [
+      [
+        321,
+        327,
+        "article-71a31c94263e7f2542823742"
+      ],
+      [
+        555,
+        562,
+        "article-a15043132da896f5a3e88ee8"
+      ]
+    ]
+  },
   "refused": {
     "ee08c1b21fa606afdd5962e2c477c99861eb6adfab7b7a8023bd7fa08deb98ab": [
       [
@@ -18,6 +31,13 @@
         476,
         481,
         "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "5672a7fe2b60d23cf35b67f5bb3e1967b0e6a4084fd1f60d75a48e8910963545": [
+      [
+        152,
+        159,
+        "article-a15043132da896f5a3e88ee8"
       ]
     ]
   },
