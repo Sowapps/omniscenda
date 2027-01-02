@@ -1,0 +1,65 @@
+{
+  "texts": {
+    "b7a8199969c1e166db68b08dd46aa507307bc98593256e3f592f52c34436fef6": [
+      [
+        56,
+        61,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "067b57e2791fb599aeee76105160a0f0921b2dbcbcaaa36706482c859d56e947": [
+      [
+        238,
+        246,
+        "article-6b5fc2cfdbac825725967047"
+      ],
+      [
+        645,
+        648,
+        "article-139c963d58a09f0644c66460"
+      ]
+    ],
+    "b3bbe75bcbf252922dbfbe3a8e202367c0551877b1c4ee219e4d54b122952768": [
+      [
+        612,
+        617,
+        "article-7b0c5950e1a6ae6d2e9e3de2"
+      ],
+      [
+        815,
+        820,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ],
+    "9ed74abe38850de6bbce0c85fe40e435db422f26ba0572be3239c6392dcd03fc": [
+      [
+        18,
+        25,
+        "article-3a7293458783763091ea3260"
+      ]
+    ]
+  },
+  "refused": {
+    "b3bbe75bcbf252922dbfbe3a8e202367c0551877b1c4ee219e4d54b122952768": [
+      [
+        389,
+        395,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "9ed74abe38850de6bbce0c85fe40e435db422f26ba0572be3239c6392dcd03fc": [
+      [
+        263,
+        270,
+        "article-3a7293458783763091ea3260"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Géomorphologie",
+    "proper": false,
+    "forms": [
+      "Géomorphologie"
+    ]
+  }
+}
