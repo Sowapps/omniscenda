@@ -1,0 +1,70 @@
+{
+  "texts": {
+    "1b7e9900947a7f23a712b1f412a350a6f7af4aced792e3f2d1a5e75ba486ecb5": [
+      [
+        56,
+        61,
+        "article-9857811e351850e21cf214e3"
+      ]
+    ],
+    "9bfbe4923751f22a52e41d89f635bd96a25f57ed963bb08d44e7782f4b57db3e": [
+      [
+        212,
+        215,
+        "article-0a0ae00ff69d8198bbd3f2d2"
+      ]
+    ],
+    "82b597691f236ea4d81de33cdb4d63ca088dbfcaff822bc3935320890d0b0dd6": [
+      [
+        228,
+        233,
+        "article-f866d5be004f240ce9f94176"
+      ],
+      [
+        401,
+        408,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "1b7e9900947a7f23a712b1f412a350a6f7af4aced792e3f2d1a5e75ba486ecb5": [
+      [
+        275,
+        281,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "9bfbe4923751f22a52e41d89f635bd96a25f57ed963bb08d44e7782f4b57db3e": [
+      [
+        473,
+        480,
+        "article-c1f43f19f527c07e0954eb22"
+      ],
+      [
+        638,
+        646,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ],
+    "82b597691f236ea4d81de33cdb4d63ca088dbfcaff822bc3935320890d0b0dd6": [
+      [
+        278,
+        288,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ],
+      [
+        765,
+        775,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Acoustique appliquée",
+    "proper": false,
+    "forms": [
+      "Acoustique appliquée"
+    ]
+  }
+}
