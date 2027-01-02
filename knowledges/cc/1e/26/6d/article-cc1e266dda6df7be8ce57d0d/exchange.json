@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "En architecture, un arc est un élément de construction courbe qui franchit une ouverture et reporte les charges sur ses appuis.",
+  "navigation": {
+    "trails": {
+      "source-337f93f9c65e5a4591b4f139": {
+        "passage": "paragraph 48"
+      },
+      "source-e0b72743d6b15b342e5c0296": {
+        "passage": "paragraph 2"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/batiments-et-tours",
+  "alias": "arc-architectural",
+  "filename": "article-cc1e266dda6df7be8ce57d0d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0b7a2bdd2743b85b6acd3aff2c405767a5bc5120d7902209f5fc0f2f3d6ecaf0",
+    "layout.json": "21cbaeafa1950e5a82bf3137092167a989cf5b948eaf290c737f1345f959dd31",
+    "links.json": "4905097e614b018afffcde7191a3cade05468cff9b639ca5dac7a2c4cc7e330e",
+    "record.json": "0cb42f1258a6aa66a90b07b72129f584a27debc8d1e8834768ee1bec1b558acb"
+  }
+}
