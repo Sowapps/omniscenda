@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "2fdb4ab97d2a83df78585372beba5fd88db6e98b680119867974e6a1c2dff1a1": [
+      [
+        63,
+        72,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ]
+  },
   "names": {
     "title": "Enluminure médiévale",
     "proper": false,
