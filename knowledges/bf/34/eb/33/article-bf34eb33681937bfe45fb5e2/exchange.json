@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, une galaxie naine est une galaxie de faible masse qui compte bien moins d’étoiles qu’une grande galaxie comme la Voie lactée.",
+  "navigation": {
+    "trails": {
+      "source-69e1e60573ed72c963afb916": {
+        "via": "europepmc",
+        "passage": "PMC12680306 abstract 1",
+        "pmc": "PMC12680306",
+        "doi": "10.1093/mnras/staf1847",
+        "journal": "Monthly Notices of the Royal Astronomical Society",
+        "year": "2025"
+      },
+      "source-fb3b3195133fcbad085147db": {
+        "via": "europepmc",
+        "passage": "PMC13548050 abstract 1",
+        "pmc": "PMC13548050",
+        "doi": "10.1093/mnras/stag1604",
+        "journal": "Monthly Notices of the Royal Astronomical Society",
+        "year": "2026"
+      },
+      "source-ad2e52291b86ce91ee295816": {
+        "via": "europepmc",
+        "passage": "PMC12422972 body 1",
+        "pmc": "PMC12422972",
+        "doi": "10.1038/s41586-025-09494-x",
+        "journal": "Nature",
+        "year": "2025"
+      },
+      "source-b0bc96e8050ab4ab34a9fee3": {
+        "via": "europepmc",
+        "passage": "PMC4506502 body 2",
+        "pmc": "PMC4506502",
+        "doi": "10.1038/ncomms8599",
+        "journal": "Nature Communications",
+        "year": "2015"
+      },
+      "source-182d4dd444f26ec58f38215a": {
+        "via": "europepmc",
+        "passage": "PMC12018257 body 6",
+        "pmc": "PMC12018257",
+        "doi": "10.1038/s41586-025-08783-9",
+        "journal": "Nature",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/objets-celestes",
+  "alias": "galaxie-naine",
+  "filename": "article-bf34eb33681937bfe45fb5e2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d073f5061945488d4ec684164ea35faa177821f6f9613b3486404f6fe4bf5d80",
+    "layout.json": "44f9a70abf825a66f67143ed81fdb2f3377c75a73a1bd1fe328823bfb00b8bfc",
+    "record.json": "7734739d91e0d5baebe9b809f3b06c4554c3d4420774ca8d9523ed26eee70f7c"
+  }
+}
