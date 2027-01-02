@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "73c4c3f7540de629b734b32d36eb1414c73563b889a46d8208868adcd12809fa": [
+      [
+        173,
+        182,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ]
+  },
   "names": {
     "title": "Solfège",
     "proper": false,
