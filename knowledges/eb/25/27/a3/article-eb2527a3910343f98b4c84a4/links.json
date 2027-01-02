@@ -8,7 +8,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "bb3f90a5942197edaabd0eef1273d0a27dc77315730921172b64b7ee03162f67": [
+      [
+        359,
+        366,
+        "article-13479e94ba0b24cd0463db96"
+      ],
+      [
+        755,
+        762,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Courant de Humboldt",
     "proper": true,
