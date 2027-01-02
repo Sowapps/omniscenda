@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "En bio-informatique, cet ensemble de méthodes sert à caractériser et à comparer les séquences d’ADN, d’ARN et de protéines.",
+  "navigation": {
+    "trails": {
+      "source-51a76438175048f16c94aa88": {
+        "passage": "PMC11223882 body 1",
+        "pmc": "PMC11223882",
+        "doi": "10.1093/nar/gkae241",
+        "journal": "Nucleic Acids Research",
+        "year": "2024"
+      },
+      "source-862b2874facbfe6ee5710f8b": {
+        "passage": "PMC2803857 abstract 1",
+        "pmc": "PMC2803857",
+        "doi": "10.1186/1471-2105-10-421",
+        "journal": "BMC Bioinformatics",
+        "year": "2009"
+      },
+      "source-17ffd3f5e379e8947b98997d": {
+        "via": "europepmc",
+        "passage": "PMC3716875 abstract 1",
+        "pmc": "PMC3716875",
+        "doi": "10.1186/1748-7188-8-14",
+        "journal": "Algorithms for Molecular Biology : AMB",
+        "year": "2013"
+      },
+      "source-ed9345807f4b54b9aa6bd627": {
+        "via": "europepmc",
+        "passage": "PMC11701544 abstract 1",
+        "pmc": "PMC11701544",
+        "doi": "10.1093/nar/gkae997",
+        "journal": "Nucleic Acids Research",
+        "year": "2024"
+      },
+      "source-f0d551fb6c13ec9cef193ae8": {
+        "via": "europepmc",
+        "passage": "PMC4699916 abstract 1",
+        "pmc": "PMC4699916",
+        "doi": "10.1371/journal.pone.0145857",
+        "journal": "PLoS ONE",
+        "year": "2015"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "analyse-de-sequences-biologiques",
+  "filename": "article-9abf8f5f8bca46164b369291.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f2daa2656035409079d9cb84adfbab2d03ffacb1d81eb196200043f4ff8a8543",
+    "layout.json": "b67159a2f7cb4a3450d9526d16f3039f87b165e1e66c03c40d763b3bfb47face",
+    "links.json": "d70ef8f51d482c6ac14d0a758f62410f01d04b89b84352ccaea8d95c4140a2b2",
+    "record.json": "c4913ab5a98f61c6a7c9cbd7e8729856a9b289f11a18dcba5cf4e4f90df71b15"
+  }
+}

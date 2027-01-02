@@ -1,0 +1,55 @@
+{
+  "texts": {
+    "ac778ad5e2ad99e43f67e42aaa92414172e01f664b260d7e3a5c26d0d0947a5b": [
+      [
+        142,
+        145,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        151,
+        154,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        161,
+        171,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        424,
+        434,
+        "article-3de9ec2265d01fd8bc2ead4e"
+      ]
+    ]
+  },
+  "refused": {
+    "ac778ad5e2ad99e43f67e42aaa92414172e01f664b260d7e3a5c26d0d0947a5b": [
+      [
+        301,
+        308,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ],
+    "45f580c8e51f2d06dda17a6d5bfce0410c3e6df9d5cf15e49985d9283a0f8732": [
+      [
+        131,
+        139,
+        "article-0b3efa61993d8635bc8f8d94"
+      ],
+      [
+        531,
+        539,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Analyse de séquences biologiques",
+    "proper": false,
+    "forms": [
+      "Analyse de séquences biologiques",
+      "analyse de séquences"
+    ]
+  }
+}

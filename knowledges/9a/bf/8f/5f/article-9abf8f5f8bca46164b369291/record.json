@@ -1,0 +1,155 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-9abf8f5f8bca46164b369291",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’analyse de séquences biologiques regroupe les méthodes bio-informatiques qui servent à caractériser et à comparer les séquences d’ADN, d’ARN et de protéines. Une séquence représente l’ordre des nucléotides dans un ADN ou un ARN, ou celui des acides aminés dans une protéine. L’analyse peut porter aussi bien sur une portion de séquence que sur des collections de séquences issues de génomes ou de protéomes, c’est-à-dire d’ensembles de protéines.",
+  "leadRefs": [
+    "source-51a76438175048f16c94aa88",
+    "source-862b2874facbfe6ee5710f8b",
+    "source-17ffd3f5e379e8947b98997d",
+    "source-ed9345807f4b54b9aa6bd627"
+  ],
+  "policy": {
+    "attribution": "Analyse de séquences biologiques",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Aligner les séquences",
+      "refs": [
+        "source-d769b6167ba47c560dc53b7b",
+        "source-862b2874facbfe6ee5710f8b",
+        "source-51a76438175048f16c94aa88",
+        "source-17ffd3f5e379e8947b98997d"
+      ],
+      "text": "Un alignement met en correspondance les positions de deux séquences ou plus. Il fait apparaître des positions identiques, des différences et des espaces qui peuvent correspondre à des insertions ou à des délétions. Un alignement global couvre les séquences d’un bout à l’autre ; un alignement local recherche des régions qui se ressemblent sans exiger que le reste des séquences concorde. Un alignement multiple, qui porte sur plus de deux séquences, aide à repérer les positions ou les régions conservées au sein d’un groupe."
+    },
+    {
+      "heading": "Rechercher dans les banques de données",
+      "refs": [
+        "source-862b2874facbfe6ee5710f8b",
+        "source-f0d551fb6c13ec9cef193ae8"
+      ],
+      "text": "Pour comparer une séquence à une banque de données, il n’est pas toujours nécessaire d’aligner intégralement chaque séquence de la banque. BLAST, par exemple, repère de courtes correspondances et cherche à les prolonger en alignements locaux. Pour chaque alignement, il fournit une estimation de sa signification statistique. L’article qui présente BLAST+ en 2009 décrit notamment deux outils : blastn compare une séquence de nucléotides à une banque de séquences de nucléotides ; blastx traduit la séquence de départ en séquences d’acides aminés avant de les comparer à une banque de protéines."
+    },
+    {
+      "heading": "Caractériser et annoter",
+      "refs": [
+        "source-51a76438175048f16c94aa88",
+        "source-ed9345807f4b54b9aa6bd627"
+      ],
+      "text": "La comparaison peut servir à annoter une séquence, c’est-à-dire à lui associer des informations sur ses régions ou sur leur fonction possible. Dans la banque Pfam, les responsables construisent pour chaque famille un profil statistique à partir d’un alignement de séquences représentatives. Ce profil sert à rechercher d’autres régions compatibles avec la famille. Lorsqu’une région correspond suffisamment à un profil de domaine de Pfam, cette correspondance peut indiquer la présence du domaine, même si sa fonction reste inconnue. Les responsables de Pfam ajoutent des informations fonctionnelles tirées des publications lorsqu’elles sont disponibles."
+    },
+    {
+      "heading": "Tenir compte de la structure",
+      "refs": [
+        "source-17ffd3f5e379e8947b98997d"
+      ],
+      "text": "Pour certains ARN, l’ordre des nucléotides ne suffit pas à lui seul à mettre en évidence une parenté évolutive : la séquence peut avoir beaucoup changé alors que la disposition des paires de bases, appelée structure secondaire, est restée plus stable. Des méthodes de comparaison combinent donc les ressemblances de séquence et les ressemblances de structure. Une structure similaire ne démontre toutefois pas à elle seule une origine commune : des contraintes comparables peuvent aussi conduire à des structures semblables."
+    }
+  ],
+  "slug": "article-9abf8f5f8bca46164b369291",
+  "sources": [
+    {
+      "edition": "PMC11223882 · 2027-01-02 · 593b71cf8e08c6b95a32b68a480e2df8bfe30410cf1ed8893ad46bfac0f93216",
+      "id": "source-51a76438175048f16c94aa88",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11223882.1/PMC11223882.1.xml",
+      "policy": {
+        "attribution": "The EMBL-EBI Job Dispatcher sequence analysis tools framework in 2024 · PMC11223882 · 2027-01-02 · 593b71cf8e08c6b95a32b68a480e2df8bfe30410cf1ed8893ad46bfac0f93216",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The EMBL-EBI Job Dispatcher sequence analysis tools framework in 2024 · PMC11223882 · 2027-01-02 · 593b71cf8e08c6b95a32b68a480e2df8bfe30410cf1ed8893ad46bfac0f93216",
+      "url": ""
+    },
+    {
+      "edition": "PMC2803857 · 2027-01-02 · 2cc1abf8a1c95f58637325da62fdee36e52ac717736d5479a11c10b42af92ac6",
+      "id": "source-862b2874facbfe6ee5710f8b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2803857.1/PMC2803857.1.xml",
+      "policy": {
+        "attribution": "BLAST+: architecture and applications · PMC2803857 · 2027-01-02 · 2cc1abf8a1c95f58637325da62fdee36e52ac717736d5479a11c10b42af92ac6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BLAST+: architecture and applications · PMC2803857 · 2027-01-02 · 2cc1abf8a1c95f58637325da62fdee36e52ac717736d5479a11c10b42af92ac6",
+      "url": ""
+    },
+    {
+      "edition": "PMC3716875 · 2027-01-02 · a9ebe201d5e8d344c012f968e57c4bd238099696a1ede4dc6e87c7110f50d6e0",
+      "id": "source-17ffd3f5e379e8947b98997d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3716875.1/PMC3716875.1.xml",
+      "policy": {
+        "attribution": "LocARNAscan: Incorporating thermodynamic stability in sequence and structure-based RNA homology search · PMC3716875 · 2027-01-02 · a9ebe201d5e8d344c012f968e57c4bd238099696a1ede4dc6e87c7110f50d6e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "LocARNAscan: Incorporating thermodynamic stability in sequence and structure-based RNA homology search · PMC3716875 · 2027-01-02 · a9ebe201d5e8d344c012f968e57c4bd238099696a1ede4dc6e87c7110f50d6e0",
+      "url": ""
+    },
+    {
+      "edition": "PMC11701544 · 2027-01-02 · 309150237a1c65a0af41455c1755fdafd5caf6a3d7721a1bd0c83d8d0af44514",
+      "id": "source-ed9345807f4b54b9aa6bd627",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11701544.1/PMC11701544.1.xml",
+      "policy": {
+        "attribution": "The Pfam protein families database: embracing AI/ML · PMC11701544 · 2027-01-02 · 309150237a1c65a0af41455c1755fdafd5caf6a3d7721a1bd0c83d8d0af44514",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Pfam protein families database: embracing AI/ML · PMC11701544 · 2027-01-02 · 309150237a1c65a0af41455c1755fdafd5caf6a3d7721a1bd0c83d8d0af44514",
+      "url": ""
+    },
+    {
+      "edition": "web-5bad39df47d7625e · 2027-01-02 · e7f1e2af04c1f6909f9e8df42734f3e5e623d6ddfd50243d859704d1b8e927b3",
+      "id": "source-d769b6167ba47c560dc53b7b",
+      "locator": "https://en.wikipedia.org/wiki/Sequence_alignment",
+      "policy": {
+        "attribution": "Sequence alignment - Wikipedia · web-5bad39df47d7625e · 2027-01-02 · e7f1e2af04c1f6909f9e8df42734f3e5e623d6ddfd50243d859704d1b8e927b3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sequence alignment - Wikipedia · web-5bad39df47d7625e · 2027-01-02 · e7f1e2af04c1f6909f9e8df42734f3e5e623d6ddfd50243d859704d1b8e927b3",
+      "url": ""
+    },
+    {
+      "edition": "PMC4699916 · 2027-01-02 · a08afcada7973e347cf27a484c80179445b8550decf8089bf8f055ace300c4ea",
+      "id": "source-f0d551fb6c13ec9cef193ae8",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4699916.1/PMC4699916.1.xml",
+      "policy": {
+        "attribution": "SW#db: GPU-Accelerated Exact Sequence Similarity Database Search · PMC4699916 · 2027-01-02 · a08afcada7973e347cf27a484c80179445b8550decf8089bf8f055ace300c4ea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SW#db: GPU-Accelerated Exact Sequence Similarity Database Search · PMC4699916 · 2027-01-02 · a08afcada7973e347cf27a484c80179445b8550decf8089bf8f055ace300c4ea",
+      "url": ""
+    }
+  ],
+  "title": "Analyse de séquences biologiques",
+  "type": "Article"
+}
