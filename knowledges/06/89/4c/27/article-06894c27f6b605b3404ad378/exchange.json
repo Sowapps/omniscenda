@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En géomorphologie, une plaine alluviale est une étendue plane formée par l’accumulation de sédiments déposés par un cours d’eau.",
+  "navigation": {
+    "trails": {
+      "source-7015b24462fd5d3f142de401": {
+        "via": "europepmc",
+        "passage": "PMC5874049 abstract 1",
+        "pmc": "PMC5874049",
+        "doi": "10.1371/journal.pone.0194838",
+        "journal": "PLoS ONE",
+        "year": "2018"
+      },
+      "source-6316fb0b4d118524ea47dc03": {
+        "via": "europepmc",
+        "passage": "PMC13019275 body 8",
+        "pmc": "PMC13019275",
+        "doi": "10.1002/jeq2.70164",
+        "journal": "Journal of Environmental Quality",
+        "year": "2026"
+      },
+      "source-4597256c766016a5becdbc87": {
+        "via": "europepmc",
+        "passage": "PMC10384798 body 11",
+        "pmc": "PMC10384798",
+        "doi": "10.3390/s23146428",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2023"
+      },
+      "source-f7b6bbee3785d2b309f471f1": {
+        "via": "europepmc",
+        "passage": "PMC13524042 abstract 1",
+        "pmc": "PMC13524042",
+        "doi": "10.1126/sciadv.aec8647",
+        "journal": "Science Advances",
+        "year": "2026"
+      },
+      "source-fb8b53508ea6bf9f6471124f": {
+        "via": "europepmc",
+        "passage": "PMC12641158 abstract 1",
+        "pmc": "PMC12641158",
+        "doi": "10.1002/eap.70146",
+        "journal": "Ecological Applications",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "plaine-alluviale",
+  "filename": "article-06894c27f6b605b3404ad378.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "fa792e9e8e0017497add2be99015e21fe27762426122ee1fb1714a1df9f5367c",
+    "layout.json": "93865211d6312bcf304226305dc79bad13731acbcdd9224a461023407d181118",
+    "record.json": "0befeab983c62e534c20c243b146b86bcc7ff996a628d5076c325eb94806d63d"
+  }
+}
