@@ -1,6 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "09c302fb8a1ab0d7b2f1e54ad3a10c3d0c4a4aa13e9152e0640d78505651cf5d": [
+      [
+        125,
+        147,
+        "article-0691de76aa2c8e004880de62"
+      ]
+    ],
+    "fb81234a49dd467837240b631fd927298e79fb29a487520fe602e430baeabf3d": [
+      [
+        586,
+        608,
+        "article-3e150f955bc308dabb1bfaa3"
+      ]
+    ],
+    "76ad71a531356dd44b88b3b5d9aaf0f334a8bea46415507466da50cd5c87fad1": [
+      [
+        117,
+        131,
+        "article-f4c89ce6ff1e7e5716aac249"
+      ],
+      [
+        439,
+        450,
+        "article-77571acb46a774890dc2b0bf"
+      ],
+      [
+        499,
+        506,
+        "article-3a7293458783763091ea3260"
+      ]
+    ]
+  },
+  "refused": {
+    "09c302fb8a1ab0d7b2f1e54ad3a10c3d0c4a4aa13e9152e0640d78505651cf5d": [
+      [
+        315,
+        329,
+        "article-f4c89ce6ff1e7e5716aac249"
+      ]
+    ],
+    "fb81234a49dd467837240b631fd927298e79fb29a487520fe602e430baeabf3d": [
+      [
+        535,
+        543,
+        "article-1c806ae6da7b9a11368e4ee6"
+      ]
+    ]
+  },
   "names": {
     "title": "Alfred Wegener",
     "proper": true,
