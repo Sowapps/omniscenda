@@ -17,6 +17,7 @@
 - [Le Radeau de la Méduse (première esquisse)](../../6f/2b/10/ed/article-6f2b10edc7af4aeb2273f36e/README.md)
 - [Le Tricheur à l’as de carreau](../../aa/da/7f/cc/article-aada7fcc5be7f87a2d8d9347/README.md)
 - [Les Noces de Cana](../../2c/7c/cc/e4/article-2c7ccce4aad2355108bc1d4e/README.md)
+- [Perspective atmosphérique](../../3f/4b/9c/3d/article-3f4b9c3d06d7ead2929bfa0b/README.md)
 - [Perspective linéaire](../../39/26/96/10/article-39269610abf1a818740808cc/README.md)
 - [Pointillisme](../../50/ec/c8/7f/article-50ecc87fef0adc5fb15011fe/README.md)
 - [École de Barbizon](../../da/2c/62/0e/article-da2c620e69efef822e7c5bff/README.md)

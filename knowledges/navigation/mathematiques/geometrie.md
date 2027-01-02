@@ -20,6 +20,7 @@
 - [Pavage du plan](../../dc/23/7b/6b/article-dc237b6b6b3c783ac37ef47f/README.md)
 - [Perspective cavalière](../../ca/97/fa/85/article-ca97fa85993d44eb2fe28e43/README.md)
 - [Projection centrale](../../ab/17/4d/04/article-ab174d04578239b1d8f97850/README.md)
+- [Projection parallèle](../../85/74/20/8a/article-8574208a9077595bdb6b4df8/README.md)
 - [Projection stéréographique](../../aa/14/71/5e/article-aa14715eb7ae176f441ac2b5/README.md)
 - [Périmètre](../../ec/61/a0/d3/article-ec61a0d3c203721d1ac0fb0a/README.md)
 - [Quadrilatère](../../7c/f5/c2/da/article-7cf5c2daa7cb261daa815be5/README.md)
