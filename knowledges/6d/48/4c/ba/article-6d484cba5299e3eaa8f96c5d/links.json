@@ -1,7 +1,25 @@
 {
-  "texts": {},
+  "texts": {
+    "30fa5d66e5884af181301767e4c890eade434703600dcc7baf573c73592fd0d4": [
+      [
+        460,
+        470,
+        "article-dc2f28ac68b616010ef8ec0d"
+      ],
+      [
+        760,
+        769,
+        "article-7ef4a3c9e9425b165a61ee0e"
+      ]
+    ]
+  },
   "refused": {
     "5045d5ef18b8b47bee7dfc6ed2cfa7ad2a111a61adaddf74bab120082f6f054e": [
+      [
+        823,
+        830,
+        "article-13479e94ba0b24cd0463db96"
+      ],
       [
         1050,
         1057,
