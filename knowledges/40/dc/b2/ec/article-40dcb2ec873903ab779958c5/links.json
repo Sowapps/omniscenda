@@ -2,14 +2,31 @@
   "texts": {
     "d754651292fe93570cf2af8239421107d09c2b8cd582ce707aa5a185b6e03128": [
       [
+        108,
+        111,
+        "article-0a0ae00ff69d8198bbd3f2d2"
+      ],
+      [
         818,
         830,
         "article-9453d6c306f215d5588329a8"
+      ]
+    ],
+    "02c266159af3fec574872ec1ada69ac3ae9bdfe1aa29ebeacefa833ccc221fcc": [
+      [
+        28,
+        52,
+        "article-4f944f8aba2063cad434cc54"
       ]
     ]
   },
   "refused": {
     "b3fb2a2d7d24508b131d62b0362afb4ca3c0f08bbcbb33fd87db4ea2c45982ae": [
+      [
+        223,
+        230,
+        "article-13479e94ba0b24cd0463db96"
+      ],
       [
         554,
         565,
