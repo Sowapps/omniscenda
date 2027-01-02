@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En océanographie, les courants de marée sont des déplacements horizontaux périodiques de l’eau provoqués par les marées.",
+  "navigation": {
+    "trails": {
+      "source-d151f53fd035506066560d77": {
+        "via": "europepmc",
+        "passage": "PMC7375081 body 3",
+        "pmc": "PMC7375081",
+        "doi": "10.1029/2019JC015583",
+        "journal": "Journal of Geophysical Research. Oceans",
+        "year": "2020"
+      },
+      "source-404619531ad882edf8c95852": {
+        "via": "europepmc",
+        "passage": "PMC9287036 abstract 1",
+        "pmc": "PMC9287036",
+        "doi": "10.1029/2021JC018007",
+        "journal": "Journal of Geophysical Research. Oceans",
+        "year": "2022"
+      },
+      "source-aa9abf45b0ed43fdd48a4ae0": {
+        "via": "europepmc",
+        "passage": "PMC7442801 abstract 1",
+        "pmc": "PMC7442801",
+        "doi": "10.1038/s41597-020-00578-z",
+        "journal": "Scientific Data",
+        "year": "2020"
+      },
+      "source-f440078bdf544e97ed273313": {
+        "via": "europepmc",
+        "passage": "PMC12327074 abstract 1",
+        "pmc": "PMC12327074",
+        "doi": "10.1371/journal.pbio.3002981",
+        "journal": "PLOS Biology",
+        "year": "2025"
+      },
+      "source-3dea38bde98bb88ca33ff13c": {
+        "via": "europepmc",
+        "passage": "PMC7334290 abstract 1",
+        "pmc": "PMC7334290",
+        "doi": "10.1016/j.dib.2020.105873",
+        "journal": "Data in Brief",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/mouvement",
+  "alias": "courants-de-maree",
+  "filename": "article-9b5f0b626d1c0401830dad51.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ba77e311ce42d403d17db4af8796e81426b48aaec05532e45d91823608c3d4e8",
+    "layout.json": "f5282d2d1f703848ab17db53146d650882973998fc62341fc1c42b6502f2ca2f",
+    "links.json": "fb0d9683bc955b87de015317678f60811bceb42a93dba18fdc3390b717d595a4",
+    "record.json": "6ebd49aecbbf8f91964df0053a06a980af4833231af47c3c4780a27413248bf4"
+  }
+}
