@@ -1,0 +1,43 @@
+{
+  "clinical": false,
+  "meaning": "En géographie, l’Amérique du Sud est le continent qui s’étend au sud de l’isthme de Panama, entre les océans Pacifique et Atlantique.",
+  "navigation": {
+    "trails": {
+      "source-98f1d8f0e5806806ea912a5a": {
+        "passage": "paragraph 4"
+      },
+      "source-0b04bfd5e490243930c54d7e": {
+        "passage": "paragraph 4"
+      },
+      "source-acd9d09c37f83701a6dab1fe": {
+        "passage": "paragraph 1"
+      },
+      "source-49b7e1bef4aff7adac69bdbb": {
+        "via": "europepmc",
+        "passage": "PMC9337759 abstract 1",
+        "pmc": "PMC9337759",
+        "doi": "10.1126/sciadv.abd2713",
+        "journal": "Science Advances",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "amerique-du-sud",
+  "filename": "article-6ea47221502c9d7254d216af.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3d18c6baa51591cb987e2802f670396a9cb20609cdf0c0b3fcba8257466728d5",
+    "layout.json": "3d3c1afc5dd1e8b2f71bb8bc068694b15b381e08e0207a480018d84d5c48e435",
+    "links.json": "72ad75f5b1041ee1c2599fe0a1a991461508bd22ff829488ec64732798da2126",
+    "record.json": "b3d57870111c16c9c271ee0ddeb26467f5752fd4372a25aa816fb9e286f65df2"
+  }
+}
