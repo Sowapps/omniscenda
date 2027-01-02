@@ -1,9 +1,39 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "2ba211d2f0e5c2b40e5410b249a7799054b5e211efbf9568b06a0d0ab78234d7": [
+      [
+        298,
+        313,
+        "article-51ee652833308db81479dab4"
+      ]
+    ],
+    "d6897a2de42d506261ca594b951a104f7c5ec9b8e0726eed91e149f5dc7ce11e": [
+      [
+        522,
+        527,
+        "article-e710217000b08f60408a8fbf"
+      ],
+      [
+        570,
+        589,
+        "article-f74efac2263bd5860f32d2c6"
+      ]
+    ]
+  },
+  "refused": {
+    "4734bf7da6afdc06a0e139330f82a86386b5ec69bb127b08f16de6114372dbe0": [
+      [
+        65,
+        75,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ]
+    ]
+  },
   "names": {
     "title": "Hydrostatique",
+    "proper": false,
     "forms": [
+      "Hydrostatique",
       "statique des fluides"
     ]
   }
