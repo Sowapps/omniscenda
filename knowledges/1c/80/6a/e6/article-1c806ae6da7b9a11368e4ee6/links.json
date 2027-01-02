@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "fc6243178b46afecc02433e1757d2b757bba95c60ff06f80d992c4c66f8ee4b1": [
+      [
+        123,
+        130,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        315,
+        325,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ],
+      [
+        444,
+        458,
+        "article-89e66d9b8dd8f5c3f9aac6e6"
+      ]
+    ],
+    "57ea80a2de5cea6c5cbe3413c6eebed38ec1b4cc20029ca2d3ab8ee10604b013": [
+      [
+        473,
+        479,
+        "article-5da765ee39ffac074e923321"
+      ],
+      [
+        505,
+        512,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ],
+    "d59ae10c178a44872514567f55a0ffa75eefca6354b280825ef004dcd6295ae1": [
+      [
+        183,
+        193,
+        "article-8991c9ddf735febc6b71f316"
+      ]
+    ]
+  },
+  "refused": {
+    "fc6243178b46afecc02433e1757d2b757bba95c60ff06f80d992c4c66f8ee4b1": [
+      [
+        731,
+        735,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Physique",
+    "proper": false,
+    "forms": [
+      "Physique"
+    ]
+  }
+}
