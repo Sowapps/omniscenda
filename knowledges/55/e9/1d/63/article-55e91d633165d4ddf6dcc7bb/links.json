@@ -39,9 +39,31 @@
         72,
         "article-cab65228172ff9bc3dd5e5f2"
       ]
+    ],
+    "decb18c7a7d109a4a92da411118e187e5a34807893b334fbbe0e838a4c0eeeff": [
+      [
+        1100,
+        1110,
+        "article-e1ff33ebe87fcc290724caca"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "441ce1e63221bea28b95bb807cb48640082bcc0f087d9081593cb9a61fc26555": [
+      [
+        513,
+        516,
+        "article-cc1e266dda6df7be8ce57d0d"
+      ]
+    ],
+    "abe59318254c71a44c37649c89dddc12a880351684f046fe4fb68b915b11f95b": [
+      [
+        1234,
+        1244,
+        "article-e1ff33ebe87fcc290724caca"
+      ]
+    ]
+  },
   "names": {
     "title": "L’Odyssée",
     "proper": true,
