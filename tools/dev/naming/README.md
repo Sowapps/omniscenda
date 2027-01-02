@@ -61,6 +61,8 @@ title from the observer. Check the renderer with
 
 ## Reviewing class vocabulary
 
+The optional third path argument to `classify.php` selects an explicit previous vocabulary for reproducible generation. Without that argument the installed vocabulary supplies the baseline. Unrelated bindings, names and classes remain. Contradictions with a registered translation require a separate reviewed correction. A fourth column matching the title explicitly retires that English override. Record intentional reuse in the private review sheet even when both languages have the same spelling. A specific public title and type suffice for an established name without adding a class from restricted facts.
+
 The fourth optional tab-separated field is an established English navigation name. Identical spellings keep the ordinary title. A different name requires an exact public evidence key. Do not copy private source details or justifications into the generated vocabulary. Preserve previously supported types that are still applicable. See the [naming guide](../../../app/manual/naming.md).
 
 Keep the independent examination receipts in `examined.json` beside `reviewed.json` in the private observation directory. Both map subject IDs to the observed seal. The first records which terms were examined. The second requires successful language and route verification. When the first ledger exists an old verification cannot count without a corresponding current examination.

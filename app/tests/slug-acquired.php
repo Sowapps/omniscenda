@@ -32,6 +32,7 @@ try {
     slugExpect(ReviewedNames::acquired($row) === null, 'Invalid imported class ignored');
     $labels['fr'] = 'discipline';
     file_put_contents($file, json_encode([$id=>['title'=>$row['title'], 'naming'=>$labels]], JSON_THROW_ON_ERROR));
+    slugExpect(ReviewedNames::acquired($row) === $labels, 'The same edition reads the corrected receipt');
     InstalledCatalogue::follow($root.'/other');
     slugExpect(ReviewedNames::acquired($row) === null, 'No stale navigation between editions');
 } finally {

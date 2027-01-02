@@ -9,8 +9,13 @@ foreach ($types['bindings'] as $digest=>$type) {
     slugExpect(strlen($digest) === 64 && ctype_xdigit($digest) && isset($types['types'][$type]), 'Orphaned classification');
 }
 foreach ($types['titles'] ?? [] as $digest=>$name) {
-    slugExpect(strlen($digest) === 64 && ctype_xdigit($digest) && mb_strlen($name)>0, 'Invalid navigation title');
+    slugExpect(strlen($digest) === 64 && ctype_xdigit($digest) && ReviewedNames::validTitle($name), 'Invalid navigation title');
 }
+slugExpect(ReviewedNames::validTitle('1984') && !ReviewedNames::validTitle('  '), 'Numeric titles retain their spelling');
+slugExpect(!ReviewedNames::validTitle('article-'.str_repeat('a',24)), 'No private identifiers');
+$specific = ['title'=>'Lac Michigan', 'type'=>'Lac'];
+slugExpect(ReviewedNames::englishTitle($specific) === 'Lake Michigan', 'Use public title and type only');
+slugExpect(ReviewedNames::englishTitle(array_replace($specific, ['type'=>'Article'])) === null, 'Loss of public class');
 foreach (json_decode(file_get_contents(dirname(__DIR__).'/manual/class-reductions.json'), true, 8, JSON_THROW_ON_ERROR) as $from=>$to) {
     slugExpect(!isset($types['types'][$from]) && isset($types['types'][$to]), 'Invalid class reduction');
 }

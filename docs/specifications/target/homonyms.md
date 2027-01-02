@@ -4,6 +4,8 @@
 
 ### Catalogue acceptance
 
+Keep the specific public title and type sufficient for navigation names across projections. Do not narrow that type using non-exportable evidence. Preserve unrelated public decisions on partial vocabulary updates.
+
 The [public name binding and examination counts](../current/wiki.md#forge-monitoring) support this review. A receipt must still be backed by an independent meaning check and by verification of route ownership on the exact edition.
 
 For existing subjects with no translated text, a reviewed English navigation name may accompany a matching public binding. Invalidate it on loss of the binding evidence. Keep English usage distinct from a missing name even when the words match French. Never expose a translation of a restricted proof, identifier or private heading through this mechanism.

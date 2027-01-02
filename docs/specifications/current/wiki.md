@@ -28,7 +28,7 @@ Confirming the current primary records an exception for that language alone. Whe
 
 ### Evidence and first arrivals
 
-The curated vocabulary can carry an English navigation name keyed by the same evidence as a reviewed type. It takes precedence over acquired wording. A missing match preserves the ordinary path rules and cannot reveal the curated name. Shared names retain their spelling. The mechanism changes neither the displayed title nor the knowledge text.
+The curated vocabulary can carry an English navigation name. For an already specific public type, only its exact title and type determine the name. A measured fact that the export cannot use must not influence it. For broad or generic records the name requires the same evidence as the reviewed class. A matching name takes precedence over acquired wording. Shared names retain their spelling. The mechanism changes neither the displayed title nor the knowledge text.
 
 The [title replay](../../../app/tests/v1-naming-replay.py) runs the OS commissioning and delivery code on two disposable installations with different identifiers and opposite arrival orders. It substitutes writer and reader responses and the accepted text. It measures the wiring of reviewed decisions through the catalogue to reader and export, without estimating how often an independent writer will choose the correct class.
 
