@@ -20,6 +20,8 @@ Verify every baseline subject in both languages, old links, history, Markdown, e
 
 ### Discriminating criteria for slug review
 
+Keep the [reproducible title replay](../current/wiki.md#evidence-and-first-arrivals) separate from measurements of live editorial judgement. Require identical outcomes on separate installations, including loss of evidence and a deliberately shared term.
+
 Apply the [naming decision](../../decisions/README.md#campaign-continuity-and-portable-addresses) to existing records, first publication, import and correction. Give the author and independent reviewer the same checklist. The author supplies the intended meaning, supported names and classification evidence. OS applies the versioned rules. The reviewer must be able to challenge the result without the operator inspecting samples.
 
 1. **Identity.** Identify the subject from its definition and sources. Compare alternative names for the same subject and other meanings of the same name. Distinguish an individual, a class and the study of that class.
