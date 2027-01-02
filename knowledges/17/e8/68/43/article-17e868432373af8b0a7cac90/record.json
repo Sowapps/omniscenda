@@ -1,0 +1,200 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-17e868432373af8b0a7cac90",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’Antiquité romaine couvre l’histoire de Rome et de sa civilisation sous la royauté, la République et l’Empire. Cet article prend pour borne conventionnelle la déposition de l’empereur d’Occident en Italie en 476, sans que cette date marque la fin de l’Empire romain d’Orient. Née sur les rives du Tibre, dans la péninsule italienne, Rome est devenue le centre d’un État qui a dominé le bassin méditerranéen et s’est étendu jusqu’en Bretagne, sur l’île de Grande-Bretagne.",
+  "leadRefs": [
+    "source-359a8aa1b89da1a3bc4de38b",
+    "source-687d850d45991bb20745e35d",
+    "source-907160816c1e7a40db7f11dd",
+    "source-ee69d634842f57c89e05e83d",
+    "source-edf4c0a04d9996062563b9db",
+    "source-9cc670fed285c5d342656320"
+  ],
+  "policy": {
+    "attribution": "Antiquité romaine",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les origines de Rome",
+      "refs": [
+        "source-359a8aa1b89da1a3bc4de38b",
+        "source-687d850d45991bb20745e35d",
+        "source-edf4c0a04d9996062563b9db",
+        "source-907160816c1e7a40db7f11dd"
+      ],
+      "text": "Sur le site de Rome, près du Tibre, le plus ancien habitat décrit par l’historien Jona Lendering était un village agricole. La chronologie du passage des premiers habitats à une ville reste incertaine. Selon le récit de fondation des Romains, Romulus fonda la cité après avoir tué son frère Rémus. L’érudit romain Varron situait cette fondation en 753 av. J.-C. : c’est un repère traditionnel, non la date certaine d’un événement établi.\n\nAvant la République, Rome fut gouvernée par des rois. Cette phase de son histoire ne se confond pas avec la légende de Romulus. Les grands récits conservés, dont celui de Tite-Live, ont été écrits plusieurs siècles plus tard. Selon la synthèse de Livius, il est probable que le roi ait été conseillé par des chefs de famille et des anciens, mais les récits tardifs ne permettent pas de décrire avec certitude le fonctionnement de ce conseil."
+    },
+    {
+      "heading": "Institutions et conquêtes de la République",
+      "refs": [
+        "source-359a8aa1b89da1a3bc4de38b",
+        "source-576c504c6d3bdbb2f8b9e96a",
+        "source-907160816c1e7a40db7f11dd"
+      ],
+      "text": "La tradition romaine situe vers 509 av. J.-C. le renversement du dernier roi, Tarquin le Superbe. Sous la République, des assemblées de citoyens élisaient des magistrats, titulaires de charges publiques. Les deux consuls, élus pour un an, partageaient les plus hautes fonctions, dont le commandement militaire. Dans l’assemblée qui les élisait, le vote favorisait les plus riches. Le Sénat, où siégeaient notamment d’anciens magistrats, exerçait une forte influence.\n\nRome étendit sa domination à la péninsule italienne par les armes et les alliances. Les guerres puniques contre Carthage lui donnèrent ensuite des possessions hors d’Italie, notamment en Sicile, dans la péninsule Ibérique et en Afrique du Nord. Bien avant le premier empereur, la République gouvernait donc déjà des territoires organisés en provinces. Dans les dernières décennies du régime, les rivalités entre chefs militaires débouchèrent sur des guerres civiles."
+    },
+    {
+      "heading": "Pouvoir impérial et échanges",
+      "refs": [
+        "source-359a8aa1b89da1a3bc4de38b",
+        "source-ee69d634842f57c89e05e83d",
+        "source-907160816c1e7a40db7f11dd",
+        "source-687d850d45991bb20745e35d",
+        "source-9cc670fed285c5d342656320"
+      ],
+      "text": "En 27 av. J.-C., après sa victoire sur Marc Antoine, Octavien prit le nom d’Auguste. Cette date marque conventionnellement le début de l’Empire comme régime politique. Le Sénat et les magistratures ne disparurent pas, mais Auguste concentra les pouvoirs et plaça l’armée permanente sous son autorité.\n\nLes provinces étaient reliées par des routes et par les voies maritimes de la Méditerranée. Ostie, le port de Rome, Alexandrie et Carthage comptaient parmi les grands ports. Les routes terrestres servaient notamment à l’administration et aux déplacements militaires. En 2025, l’équipe d’Itiner-e a présenté dans Scientific Data son jeu de données sur le réseau routier romain. Pour reconstituer ce réseau, elle s’est appuyée sur des itinéraires antiques, des vestiges et des bornes indiquant des distances. Ces indices renseignent sur l’existence des liaisons sans nécessairement en fixer le parcours. L’équipe ne classe comme certain le tracé que de 2,737 % de la longueur totale des routes cartographiées."
+    },
+    {
+      "heading": "Statuts et langues",
+      "refs": [
+        "source-359a8aa1b89da1a3bc4de38b"
+      ],
+      "text": "Être soumis à Rome ne signifiait pas d’emblée être citoyen romain. Certaines communautés alliées disposaient de droits intermédiaires, dits latins. La citoyenneté fut progressivement étendue, notamment aux alliés italiens. Selon la notice anglophone de Wikipédia, la mesure prise par l’empereur Caracalla en 212 étendit la citoyenneté romaine aux hommes nés libres de l’Empire, avec des exceptions. Cette formulation ne suffit pas à préciser la portée de la mesure pour les autres habitants libres. L’esclavage subsistait : l’affranchissement pouvait rendre une personne libre sans rompre ses liens de dépendance envers son ancien maître.\n\nLe latin occupait une place centrale dans les écrits de l’Empire, mais ne se substitua pas au grec dans sa partie orientale. Dans les régions où le latin s’implanta, ses formes parlées donnèrent naissance aux langues romanes."
+    },
+    {
+      "heading": "De l’Empire tardif aux royaumes d’Occident",
+      "refs": [
+        "source-687d850d45991bb20745e35d",
+        "source-359a8aa1b89da1a3bc4de38b",
+        "source-6791d2d13289f6083316dd8c"
+      ],
+      "text": "Dans l’Empire tardif, le christianisme devint religion d’État et transforma le paysage des villes, où apparurent notamment des basiliques chrétiennes et des baptistères, édifices destinés au baptême. À partir de 395, le pouvoir impérial fut partagé entre l’Orient et l’Occident. Au Ve siècle, l’Empire d’Occident perdit des territoires, dont l’Afrique du Nord conquise par les Vandales. La déposition de l’empereur Romulus Augustule en Italie, en 476, sert de repère pour la fin de l’Empire d’Occident. Julius Nepos continua toutefois de régner comme empereur depuis la Dalmatie jusqu’à sa mort en 480. L’Empire romain d’Orient se maintint au-delà de l’Antiquité.\n\nEn Occident, le passage aux nouveaux royaumes ne se résume pas à cette date. Une étude publiée en 2024 dans les Proceedings of the National Academy of Sciences a examiné les sépultures de Collegno, en Italie, à l’époque du royaume lombard. Les auteurs décrivent une communauté rurale organisée autour de personnes apparentées ou liées socialement. Selon leur interprétation, ces personnes formaient probablement plusieurs familles de haut rang. La communauté intégrait aussi de nouveaux venus. Ce cas documente une recomposition locale de la société après la fin du pouvoir impérial occidental."
+    }
+  ],
+  "slug": "article-17e868432373af8b0a7cac90",
+  "sources": [
+    {
+      "edition": "web-44b021420b775a42 · 2027-01-02 · 9da27714956b62a116d669a04609e5753a9f28e808b1b69de86a923d5fce525c",
+      "id": "source-359a8aa1b89da1a3bc4de38b",
+      "locator": "https://en.wikipedia.org/wiki/Ancient_Rome",
+      "policy": {
+        "attribution": "Ancient Rome - Wikipedia · web-44b021420b775a42 · 2027-01-02 · 9da27714956b62a116d669a04609e5753a9f28e808b1b69de86a923d5fce525c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ancient Rome - Wikipedia · web-44b021420b775a42 · 2027-01-02 · 9da27714956b62a116d669a04609e5753a9f28e808b1b69de86a923d5fce525c",
+      "url": ""
+    },
+    {
+      "edition": "web-322442562bcf9232 · 2027-01-02 · e63b10053229168440eaf5ee630c5d9f0d648acacf5f5ebb8fd93ca71ce6f429",
+      "id": "source-687d850d45991bb20745e35d",
+      "locator": "https://fr.wikipedia.org/wiki/Rome_antique",
+      "policy": {
+        "attribution": "Rome antique — Wikipédia · web-322442562bcf9232 · 2027-01-02 · e63b10053229168440eaf5ee630c5d9f0d648acacf5f5ebb8fd93ca71ce6f429",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rome antique — Wikipédia · web-322442562bcf9232 · 2027-01-02 · e63b10053229168440eaf5ee630c5d9f0d648acacf5f5ebb8fd93ca71ce6f429",
+      "url": ""
+    },
+    {
+      "edition": "web-e29d150e0c55fe01 · 2027-01-02 · c208134810ad37d2d2dc77d91d21452c479df8f7b1a4a60bb271b8f8b4ea4a30",
+      "id": "source-907160816c1e7a40db7f11dd",
+      "locator": "https://www.livius.org/articles/concept/senate",
+      "policy": {
+        "attribution": "Senate – Livius.org · web-e29d150e0c55fe01 · 2027-01-02 · c208134810ad37d2d2dc77d91d21452c479df8f7b1a4a60bb271b8f8b4ea4a30",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Senate – Livius.org · web-e29d150e0c55fe01 · 2027-01-02 · c208134810ad37d2d2dc77d91d21452c479df8f7b1a4a60bb271b8f8b4ea4a30",
+      "url": ""
+    },
+    {
+      "edition": "web-80d76fda5dcc51fa · 2027-01-02 · aa2c317d3b8e9746f0ca80ba0ff88f0b5cc8490002e6e11f272ff2fad7f9f368",
+      "id": "source-ee69d634842f57c89e05e83d",
+      "locator": "https://www.livius.org/articles/person/augustus",
+      "policy": {
+        "attribution": "Augustus – Livius.org · web-80d76fda5dcc51fa · 2027-01-02 · aa2c317d3b8e9746f0ca80ba0ff88f0b5cc8490002e6e11f272ff2fad7f9f368",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Augustus – Livius.org · web-80d76fda5dcc51fa · 2027-01-02 · aa2c317d3b8e9746f0ca80ba0ff88f0b5cc8490002e6e11f272ff2fad7f9f368",
+      "url": ""
+    },
+    {
+      "edition": "web-792b7b2a0018317d · 2027-01-02 · f3843c3c59cae7bc21e9846a4ebc06f62b32a9a600b37a83d0e9a9697cd6d436",
+      "id": "source-edf4c0a04d9996062563b9db",
+      "locator": "https://www.livius.org/articles/person/romulus",
+      "policy": {
+        "attribution": "Romulus – Livius.org · web-792b7b2a0018317d · 2027-01-02 · f3843c3c59cae7bc21e9846a4ebc06f62b32a9a600b37a83d0e9a9697cd6d436",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Romulus – Livius.org · web-792b7b2a0018317d · 2027-01-02 · f3843c3c59cae7bc21e9846a4ebc06f62b32a9a600b37a83d0e9a9697cd6d436",
+      "url": ""
+    },
+    {
+      "edition": "PMC12592351 · 2027-01-02 · 01f5d1c0f3db1a86de34172de301107523a45bf7de77e2e323e393b43a095f6e",
+      "id": "source-9cc670fed285c5d342656320",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12592351.1/PMC12592351.1.xml",
+      "policy": {
+        "attribution": "Itiner-e: A high-resolution dataset of roads of the Roman Empire · PMC12592351 · 2027-01-02 · 01f5d1c0f3db1a86de34172de301107523a45bf7de77e2e323e393b43a095f6e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Itiner-e: A high-resolution dataset of roads of the Roman Empire · PMC12592351 · 2027-01-02 · 01f5d1c0f3db1a86de34172de301107523a45bf7de77e2e323e393b43a095f6e",
+      "url": ""
+    },
+    {
+      "edition": "web-1aed17fc0a23a9b6 · 2027-01-02 · bf2c0de92e7d65d0edebd47e9a736eae17a7c7ed2b65aeeedcdd677c971e4464",
+      "id": "source-576c504c6d3bdbb2f8b9e96a",
+      "locator": "https://www.livius.org/articles/concept/consul",
+      "policy": {
+        "attribution": "Consul – Livius.org · web-1aed17fc0a23a9b6 · 2027-01-02 · bf2c0de92e7d65d0edebd47e9a736eae17a7c7ed2b65aeeedcdd677c971e4464",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Consul – Livius.org · web-1aed17fc0a23a9b6 · 2027-01-02 · bf2c0de92e7d65d0edebd47e9a736eae17a7c7ed2b65aeeedcdd677c971e4464",
+      "url": ""
+    },
+    {
+      "edition": "PMC11388374 · 2027-01-02 · 4d217966bed2ed7649508d0e739cf6ddd4fcf923ce1072d075d90eefa71cd000",
+      "id": "source-6791d2d13289f6083316dd8c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11388374.1/PMC11388374.1.xml",
+      "policy": {
+        "attribution": "The role of emerging elites in the formation and development of communities after the fall of the Roman Empire · PMC11388374 · 2027-01-02 · 4d217966bed2ed7649508d0e739cf6ddd4fcf923ce1072d075d90eefa71cd000",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The role of emerging elites in the formation and development of communities after the fall of the Roman Empire · PMC11388374 · 2027-01-02 · 4d217966bed2ed7649508d0e739cf6ddd4fcf923ce1072d075d90eefa71cd000",
+      "url": ""
+    }
+  ],
+  "title": "Antiquité romaine",
+  "type": "Article"
+}

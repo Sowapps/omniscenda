@@ -1,0 +1,42 @@
+{
+  "clinical": false,
+  "meaning": "L’Antiquité romaine est la période de l’histoire de Rome et de sa civilisation qui couvre la royauté, la République et l’Empire romains dans l’Antiquité.",
+  "navigation": {
+    "trails": {
+      "source-9cc670fed285c5d342656320": {
+        "via": "europepmc",
+        "passage": "PMC12592351 body 4",
+        "pmc": "PMC12592351",
+        "doi": "10.1038/s41597-025-06140-z",
+        "journal": "Scientific Data",
+        "year": "2025"
+      },
+      "source-6791d2d13289f6083316dd8c": {
+        "via": "europepmc",
+        "passage": "PMC11388374 abstract 1",
+        "pmc": "PMC11388374",
+        "doi": "10.1073/pnas.2317868121",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/civilisations",
+  "alias": "antiquite-romaine",
+  "filename": "article-17e868432373af8b0a7cac90.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "23a4f578fd4f7c623d8cea2c8fbb84a4fdf1c01707e9a2d9a3f7564a211885ed",
+    "layout.json": "908d3c4dd694bb6ab7c2628b43525b0a339a445761c82f2fe0e058fab2b4a232",
+    "links.json": "a585a887964ed92d3d821c9348e9931ff133fe9eb993dda9a94b80adf7b15a7e",
+    "record.json": "a0bd4e320bcd1235e2ee993f9213315f8bd9e79d06e66af43b70a5109644c5e5"
+  }
+}
