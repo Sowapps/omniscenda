@@ -1,6 +1,21 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "e33244dd9d14a9663d750596cf37dcdf044ecd145a3d212522fd1255d3350753": [
+      [
+        378,
+        387,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ],
+    "32fce433e02a82e49cc5eb67a830ab46f2149c2811a4e49f08e928aa25e4fbf8": [
+      [
+        4,
+        13,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ]
+  },
   "names": {
     "title": "Contrepoint musical",
     "proper": false,
