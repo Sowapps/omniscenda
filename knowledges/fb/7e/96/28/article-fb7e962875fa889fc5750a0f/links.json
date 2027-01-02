@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "06b33f2497765252754fa2bd1eef0892e5a6851b20c75a841bb9603682032ccd": [
+      [
+        187,
+        196,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ]
+  },
   "names": {
     "title": "Fugue musicale",
     "proper": false,
