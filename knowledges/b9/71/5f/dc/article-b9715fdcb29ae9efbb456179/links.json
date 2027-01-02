@@ -29,6 +29,11 @@
         641,
         660,
         "article-dcaf6438218a2a50910066f7"
+      ],
+      [
+        996,
+        1003,
+        "article-a15043132da896f5a3e88ee8"
       ]
     ],
     "95b745eecea19ed28f3adc5a7cf290dcfe0ab2aea1233b40a27dca07faa859fd": [
@@ -39,7 +44,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "49f7c71db6ccb37831c6da3e5d98f0ffbf10b4e0613837113a97e3d689a559a3": [
+      [
+        56,
+        64,
+        "article-1c806ae6da7b9a11368e4ee6"
+      ],
+      [
+        655,
+        663,
+        "article-1c806ae6da7b9a11368e4ee6"
+      ]
+    ]
+  },
   "names": {
     "title": "Lombalgie",
     "proper": false,
