@@ -2,6 +2,11 @@
   "texts": {
     "9bd0016207093bd4aa8cbe24ed3f9251bd1a998b5ebe339519f926a8e5260989": [
       [
+        52,
+        62,
+        "article-dc2f28ac68b616010ef8ec0d"
+      ],
+      [
         263,
         273,
         "article-b15e119e09db4c6d83dff04c"
@@ -26,6 +31,11 @@
         "article-4fac6bd04c479c7f657129b7"
       ],
       [
+        562,
+        565,
+        "article-0a0ae00ff69d8198bbd3f2d2"
+      ],
+      [
         1128,
         1136,
         "article-8664c1c7b10ebcb44dce3877"
@@ -46,7 +56,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "511086056ab38dcd4d0a40ed7f64581cfbc1dc87a91521c62b888bc6740d21d4": [
+      [
+        739,
+        748,
+        "article-82951ff298290368d8e7a8ca"
+      ]
+    ]
+  },
   "names": {
     "title": "Rotation des cultures",
     "proper": false,
