@@ -1,0 +1,47 @@
+{
+  "clinical": false,
+  "meaning": "Un calendrier solaire est un système de datation dont l’année suit le cycle apparent du Soleil afin de maintenir les saisons aux mêmes périodes.",
+  "navigation": {
+    "trails": {
+      "source-bca6be59ec0c9c04cf1607f5": {
+        "passage": "paragraph 2"
+      },
+      "source-d5f404c79cbc6496355de74c": {
+        "passage": "paragraph 1"
+      },
+      "source-8295be002f5fa7841a129c47": {
+        "via": "europepmc",
+        "passage": "PMC5906504 body 6",
+        "pmc": "PMC5906504",
+        "doi": "10.1007/s10745-018-9970-5",
+        "journal": "Human Ecology",
+        "year": "2018"
+      },
+      "source-ad074ab2e81e346143672366": {
+        "via": "europepmc",
+        "passage": "PMC13419179 body 4",
+        "pmc": "PMC13419179",
+        "doi": "10.1371/journal.pone.0353287",
+        "journal": "PLOS One",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/calendriers",
+  "alias": "calendrier-solaire",
+  "filename": "article-127d9841f66d2d576041e53f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d5e84813c0cac6a3ed4ae8785987a678bb4a5c794da6b273e8dbc5434419d798",
+    "layout.json": "7ced505fde83a82d1881bc69fe831759bcb91c8a7f1690815cda214b759d9884",
+    "record.json": "7e6b8c8a2f59ea268b9adc9650b59cd0b375f18ced048e9d823c5e21608f79c3"
+  }
+}

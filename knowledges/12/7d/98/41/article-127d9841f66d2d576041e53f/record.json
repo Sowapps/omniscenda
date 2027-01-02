@@ -1,0 +1,138 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-127d9841f66d2d576041e53f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un calendrier solaire est un système de datation dont l’année suit le cycle apparent du Soleil au fil des saisons. Il fait ainsi revenir les saisons à des périodes voisines du calendrier d’une année à l’autre. Le calendrier grégorien, largement utilisé dans le monde, en est un exemple.",
+  "leadRefs": [
+    "source-8d880d35f8699fd2869e3005",
+    "source-bca6be59ec0c9c04cf1607f5"
+  ],
+  "policy": {
+    "attribution": "Calendrier solaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le cycle solaire",
+      "refs": [
+        "source-d5f404c79cbc6496355de74c",
+        "source-8d880d35f8699fd2869e3005",
+        "source-bca6be59ec0c9c04cf1607f5"
+      ],
+      "text": "Les saisons résultent de l’inclinaison de l’axe de la Terre. À mesure que celle-ci tourne autour du Soleil, l’ensoleillement de chaque hémisphère change : quand le nord est davantage éclairé et connaît l’été, c’est l’hiver au sud. L’année tropique mesure le cycle de retour des saisons. Elle dépasse une année civile de 365 jours d’un peu moins de 6 heures. Un calendrier qui compterait toujours 365 jours finirait donc par placer les saisons à d’autres périodes de l’année."
+    },
+    {
+      "heading": "Du calendrier julien au calendrier grégorien",
+      "refs": [
+        "source-bca6be59ec0c9c04cf1607f5"
+      ],
+      "text": "La règle julienne intercale un jour tous les quatre ans. Elle donne une année moyenne légèrement plus longue que l’année tropique, si bien que le décalage entre les dates et les saisons s’accumule. La réforme grégorienne, engagée en 1582, a supprimé des dates pour rattraper ce décalage et réduit la fréquence des années bissextiles pour freiner sa réapparition. Les années qui se terminent par deux zéros ne sont bissextiles que si leur millésime est divisible par 400 : 1900 ne l’a donc pas été, mais 2000 l’a été. Dans le calendrier grégorien, le jour ajouté à une année bissextile est le 29 février."
+    },
+    {
+      "heading": "Des repères saisonniers, non des dates fixes",
+      "refs": [
+        "source-bca6be59ec0c9c04cf1607f5",
+        "source-8295be002f5fa7841a129c47"
+      ],
+      "text": "Le réglage du calendrier rapproche la durée moyenne de l’année civile de celle du cycle saisonnier. Il ne rend pas les débuts de saison immuables : l’année civile est comptée en jours entiers, et l’ajout d’un jour bissextile compense le décalage par intermittence. Les dates ne fixent pas non plus le moment des événements qui dépendent du climat local. Dans un article de 2018, l’équipe qui a mené une recherche de terrain dans le Pamir, en Asie centrale, signale que, sur ses sites d’étude, le dégel, les semis et les récoltes commencent plus tôt qu’une décennie auparavant."
+    },
+    {
+      "heading": "Place parmi les systèmes de datation",
+      "refs": [
+        "source-8d880d35f8699fd2869e3005",
+        "source-bca6be59ec0c9c04cf1607f5",
+        "source-ad074ab2e81e346143672366"
+      ],
+      "text": "Dans le calendrier grégorien, les mois ne suivent pas les phases de la Lune. Un calendrier purement lunaire, en revanche, suit ces phases sans maintenir ses dates dans les mêmes saisons. Un calendrier luni-solaire suit lui aussi les phases de la Lune, mais ajuste le nombre de mois pour rester en accord avec le cycle saisonnier. Dans le rappel historique de leur étude publiée en 2026 dans PLOS One, les auteurs indiquent qu’en Polynésie orientale, après l’introduction du calendrier grégorien et des fêtes chrétiennes, on a largement cessé d’utiliser le calendrier lunaire dans la plupart des endroits."
+    }
+  ],
+  "slug": "article-127d9841f66d2d576041e53f",
+  "sources": [
+    {
+      "edition": "web-94badf0cfb619caa · 2027-01-02 · 2aefeb5d2c81c6490af2a0a17ceba3e03ecccb881cae369937ee8a23439d6e0d",
+      "id": "source-8d880d35f8699fd2869e3005",
+      "locator": "https://en.wikipedia.org/wiki/Solar_calendar",
+      "policy": {
+        "attribution": "Solar calendar - Wikipedia · web-94badf0cfb619caa · 2027-01-02 · 2aefeb5d2c81c6490af2a0a17ceba3e03ecccb881cae369937ee8a23439d6e0d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Solar calendar - Wikipedia · web-94badf0cfb619caa · 2027-01-02 · 2aefeb5d2c81c6490af2a0a17ceba3e03ecccb881cae369937ee8a23439d6e0d",
+      "url": ""
+    },
+    {
+      "edition": "web-f052a1727b652ce2 · 2027-01-02 · d3817589fbcd6bf91b24f74d00fd62d61c411b19db0634ea9a7e6aae0f0dee9c",
+      "id": "source-bca6be59ec0c9c04cf1607f5",
+      "locator": "https://www.timeanddate.com/date/leapyear.html",
+      "policy": {
+        "attribution": "Leap Years (Is 2027 a Leap Year?) · web-f052a1727b652ce2 · 2027-01-02 · d3817589fbcd6bf91b24f74d00fd62d61c411b19db0634ea9a7e6aae0f0dee9c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Leap Years (Is 2027 a Leap Year?) · web-f052a1727b652ce2 · 2027-01-02 · d3817589fbcd6bf91b24f74d00fd62d61c411b19db0634ea9a7e6aae0f0dee9c",
+      "url": ""
+    },
+    {
+      "edition": "web-f825fd9574d561c6 · 2027-01-02 · 916134436ec025064d59da6607812beb60b30e7b198f24f6affbc010aa54c38b",
+      "id": "source-d5f404c79cbc6496355de74c",
+      "locator": "https://spaceplace.nasa.gov/seasons/en/",
+      "policy": {
+        "attribution": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids · web-f825fd9574d561c6 · 2027-01-02 · 916134436ec025064d59da6607812beb60b30e7b198f24f6affbc010aa54c38b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids · web-f825fd9574d561c6 · 2027-01-02 · 916134436ec025064d59da6607812beb60b30e7b198f24f6affbc010aa54c38b",
+      "url": ""
+    },
+    {
+      "edition": "PMC5906504 · 2027-01-02 · 642f9bcc48939e9f12170a766c0c5b74bd067fd946348843d74cbdb2ed9a6845",
+      "id": "source-8295be002f5fa7841a129c47",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5906504.1/PMC5906504.1.xml",
+      "policy": {
+        "attribution": "Anticipating Climatic Variability: The Potential of Ecological Calendars · PMC5906504 · 2027-01-02 · 642f9bcc48939e9f12170a766c0c5b74bd067fd946348843d74cbdb2ed9a6845",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Anticipating Climatic Variability: The Potential of Ecological Calendars · PMC5906504 · 2027-01-02 · 642f9bcc48939e9f12170a766c0c5b74bd067fd946348843d74cbdb2ed9a6845",
+      "url": ""
+    },
+    {
+      "edition": "PMC13419179 · 2027-01-02 · a5a31a701769421933c1e5d233739da772fbc50ee561813863d0d7c22cbeb6a0",
+      "id": "source-ad074ab2e81e346143672366",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13419179.1/PMC13419179.1.xml",
+      "policy": {
+        "attribution": "Computational analysis reveals historical trajectory of East Polynesian lunar calendars · PMC13419179 · 2027-01-02 · a5a31a701769421933c1e5d233739da772fbc50ee561813863d0d7c22cbeb6a0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Computational analysis reveals historical trajectory of East Polynesian lunar calendars · PMC13419179 · 2027-01-02 · a5a31a701769421933c1e5d233739da772fbc50ee561813863d0d7c22cbeb6a0",
+      "url": ""
+    }
+  ],
+  "title": "Calendrier solaire",
+  "type": "Article"
+}
