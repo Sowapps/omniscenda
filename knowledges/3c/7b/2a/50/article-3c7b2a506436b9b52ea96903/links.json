@@ -49,7 +49,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "cca273c000c79f5fd4262d41b7d41077a61e4aabfb7ab82bb0c46979085ec3e6": [
+      [
+        1044,
+        1053,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ]
+  },
   "names": {
     "title": "Traduction automatique",
     "proper": false,
