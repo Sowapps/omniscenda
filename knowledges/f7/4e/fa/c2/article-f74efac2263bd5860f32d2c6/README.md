@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Observations](../../../../../navigation/climat/observations.md)
 
-La pression atmosphérique est la force que l’air exerce perpendiculairement à une surface, rapportée à l’aire de cette surface. Dans l’atmosphère terrestre, elle diminue avec l’altitude. Ramenée au niveau de la mer, elle varie aussi d’un lieu à l’autre. En [météorologie](../../../../../f4/c8/9c/e6/article-f4c89ce6ff1e7e5716aac249/README.md), elle s’exprime notamment en pascals (Pa) ou en hectopascals (hPa). 〔1, 2, 3, 4〕
+La pression atmosphérique est la force que l’air exerce perpendiculairement à une surface, rapportée à l’aire de cette surface. Dans l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) terrestre, elle diminue avec l’altitude. Ramenée au niveau de la mer, elle varie aussi d’un lieu à l’autre. En [météorologie](../../../../../f4/c8/9c/e6/article-f4c89ce6ff1e7e5716aac249/README.md), elle s’exprime notamment en pascals (Pa) ou en hectopascals (hPa). 〔1, 2, 3, 4〕
 
 ## Poids de l’air et altitude
 
@@ -14,7 +14,7 @@ Un [baromètre](../../../../../90/60/67/3f/article-9060673fb28f8f0db5e9431d/READ
 
 ## Différences de pression et vents
 
-Les différences horizontales de pression contribuent à mettre l’air en mouvement. Une étude publiée en 2024 dans Toxics, à partir de données recueillies de 2015 à 2019, illustre ce rôle dans le nord de la Chine. Les auteurs associent la circulation hivernale à un anticyclone au-dessus du sud de la plaine du Nord de la Chine, repéré sur la carte du niveau de 850 hPa. Dans les basses couches, des vents de sud-ouest peuvent acheminer des particules fines (PM2,5) vers Tangshan depuis d’autres villes de la région Pékin–Tianjin–Hebei. Dans les situations étudiées, leur faible dispersion verticale favorisait aussi leur accumulation près du sol. 〔4, 6〕
+Les différences horizontales de pression contribuent à mettre l’air en mouvement. Une étude publiée en 2024 dans Toxics, à partir de données recueillies de 2015 à 2019, illustre ce rôle dans le nord de la Chine. Les auteurs associent la circulation hivernale à un anticyclone au-dessus du sud de la plaine du Nord de la Chine, repéré sur la [carte](../../../../../ca/b6/52/28/article-cab65228172ff9bc3dd5e5f2/README.md) du niveau de 850 hPa. Dans les basses couches, des [vents](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) de sud-ouest peuvent acheminer des particules fines (PM2,5) vers Tangshan depuis d’autres villes de la région Pékin–Tianjin–Hebei. Dans les situations étudiées, leur faible dispersion verticale favorisait aussi leur accumulation près du sol. 〔4, 6〕
 
 ## Sources
 

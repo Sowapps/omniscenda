@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-La couronne solaire est la région la plus externe de l’atmosphère du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Elle est constituée d’un plasma très chaud, un gaz ionisé contenant des ions et des électrons libres. Sa température est de l’ordre du million de kelvins et elle s’étend sur des millions de kilomètres dans l’espace. 〔1, 2〕
+La couronne solaire est la région la plus externe de l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Elle est constituée d’un plasma très chaud, un gaz ionisé contenant des ions et des électrons libres. Sa température est de l’ordre du million de kelvins et elle s’étend sur des millions de kilomètres dans l’espace. 〔1, 2〕
 
 ## Structure magnétique
 

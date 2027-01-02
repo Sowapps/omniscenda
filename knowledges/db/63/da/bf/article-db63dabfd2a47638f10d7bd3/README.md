@@ -14,7 +14,7 @@ Les canaux maritimes de Suez et de Panama ont été remaniés après leur mise e
 
 ## Usages et entretien des réseaux intérieurs
 
-Certains canaux intérieurs accueillent des barges qui transportent des marchandises. En Angleterre et au pays de Galles, le Canal &amp; River Trust rappelle que les voies d’eau de son réseau ont servi au transport pendant la révolution industrielle. Sur les canaux qu’il gère, l’organisme décrit aussi des usages tels que la plaisance, l’habitat à bord et la vente de marchandises depuis des bateaux. La navigation dépend de l’entretien des voies et de leurs ouvrages. Parmi les équipements que le Trust maintient figurent des écluses, des ponts, des réservoirs et des chemins de halage, aménagés le long de la voie d’eau. 〔4, 6, 7, 3〕
+Certains canaux intérieurs accueillent des barges qui transportent des marchandises. En Angleterre et au pays de Galles, le Canal &amp; River Trust rappelle que les voies d’eau de son réseau ont servi au transport pendant la révolution industrielle. Sur les canaux qu’il gère, l’organisme décrit aussi des usages tels que la plaisance, l’habitat à bord et la vente de marchandises depuis des bateaux. La navigation dépend de l’entretien des voies et de leurs ouvrages. Parmi les équipements que le Trust maintient figurent des écluses, des [ponts](../../../../../c2/37/21/28/article-c23721287f5527cf19380216/README.md), des réservoirs et des chemins de halage, aménagés le long de la voie d’eau. 〔4, 6, 7, 3〕
 
 ## Milieux aquatiques et passage des espèces
 

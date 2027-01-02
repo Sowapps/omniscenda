@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Mouvement](../../../../../navigation/physique/mouvement.md)
 
-En physique, dans une onde stationnaire, les minima et les maxima d’amplitude restent aux mêmes endroits. Des minima et des maxima fixes apparaissent aussi en cas de réflexion partielle. Pour la superposition de deux ondes sinusoïdales de même fréquence et de même longueur d’onde qui se propagent en sens opposés, les minima sont nuls dans le cas strictement stationnaire et restent non nuls dans le cas partiellement stationnaire. Ce qui est fixe, c’est le profil d’amplitude : là où l’amplitude n’est pas nulle, la grandeur observée continue d’osciller. Ce phénomène concerne aussi bien les vagues et le son que la lumière. 〔1, 2, 3〕
+En [physique](../../../../../1c/80/6a/e6/article-1c806ae6da7b9a11368e4ee6/README.md), dans une onde stationnaire, les minima et les maxima d’amplitude restent aux mêmes endroits. Des minima et des maxima fixes apparaissent aussi en cas de réflexion partielle. Pour la superposition de deux ondes sinusoïdales de même fréquence et de même longueur d’onde qui se propagent en sens opposés, les minima sont nuls dans le cas strictement stationnaire et restent non nuls dans le cas partiellement stationnaire. Ce qui est fixe, c’est le profil d’amplitude : là où l’amplitude n’est pas nulle, la grandeur observée continue d’osciller. Ce phénomène concerne aussi bien les vagues et le son que la lumière. 〔1, 2, 3〕
 
 ## Interférence, nœuds et ventres
 

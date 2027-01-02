@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Bio-informatique](../../../../../navigation/bio-informatique/README.md) · [Méthodes et ressources](../../../../../navigation/bio-informatique/methodes-et-ressources.md)
 
-Les mesures biologiques à haut débit désignent un ensemble de techniques qui produisent un grand nombre de mesures en peu de temps à partir d’échantillons biologiques. Traiter plusieurs échantillons ou [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) en parallèle permet d’en analyser davantage dans un temps donné. Chaque échantillon ou cellule peut aussi livrer de nombreuses caractéristiques, sans que ce nombre suffise à établir le débit. Ces techniques vont du profilage des molécules d’un échantillon à l’imagerie de cellules. En [bio-informatique](../../../../../b3/8a/39/2d/article-b38a392d951beed8620ff46d/README.md), les mesures obtenues servent de données d’entrée pour l’analyse. 〔1, 2, 3, 4〕
+Les mesures biologiques à haut débit désignent un ensemble de techniques qui produisent un grand nombre de mesures en peu de temps à partir d’[échantillons biologiques](../../../../../a1/1d/33/02/article-a11d330263a872d05df43943/README.md). Traiter plusieurs échantillons ou [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) en parallèle permet d’en analyser davantage dans un temps donné. Chaque échantillon ou cellule peut aussi livrer de nombreuses caractéristiques, sans que ce nombre suffise à établir le débit. Ces techniques vont du profilage des molécules d’un échantillon à l’imagerie de cellules. En [bio-informatique](../../../../../b3/8a/39/2d/article-b38a392d951beed8620ff46d/README.md), les mesures obtenues servent de données d’entrée pour l’analyse. 〔1, 2, 3, 4〕
 
 ## Échelle des mesures
 
@@ -14,7 +14,7 @@ Les techniques dites omiques dressent des inventaires à grande échelle de diff
 
 ## De la moyenne à la cellule
 
-Dans la recherche médicale, les puces de génotypage ont permis d’étudier à grande échelle les associations entre des variantes du génome et des maladies. En transcriptomique, un autre changement a porté sur la résolution de la mesure : un profil obtenu sur des cellules regroupées renseigne sur leur expression moyenne, tandis que des profils établis cellule par cellule peuvent mettre en évidence des différences entre sous-populations. Dans une étude publiée en 2015 dans Nucleic Acids Research, les auteurs d’une méthode de mesure parallèle des ARN messagers ont ainsi distingué quatre types cellulaires dans des blastocystes de souris, des embryons à un stade précoce, autour du moment de leur implantation. 〔5, 4, 1〕
+Dans la recherche médicale, les puces de génotypage ont permis d’étudier à grande échelle les associations entre des variantes du génome et des maladies. En transcriptomique, un autre changement a porté sur la résolution de la mesure : un profil obtenu sur des cellules regroupées renseigne sur leur expression moyenne, tandis que des profils établis cellule par cellule peuvent mettre en évidence des différences entre sous-populations. Dans une étude publiée en 2015 dans Nucleic Acids Research, les auteurs d’une méthode de mesure parallèle des ARN messagers ont ainsi distingué quatre [types cellulaires](../../../../../7d/c2/52/40/article-7dc25240004a5eb3b4913ef0/README.md) dans des blastocystes de souris, des embryons à un stade précoce, autour du moment de leur implantation. 〔5, 4, 1〕
 
 ## Analyse et comparaison des données
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Bio-informatique](../../../../../navigation/bio-informatique/README.md) · [Méthodes et ressources](../../../../../navigation/bio-informatique/methodes-et-ressources.md)
 
-En biologie cellulaire, les profils moléculaires cellulaires sont des ensembles de mesures qui renseignent, selon la méthode, sur l’identité, l’abondance ou les modifications chimiques des molécules observées. Un profil peut porter sur un échantillon de [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) analysées ensemble ou sur une cellule individuelle. Dans le premier cas, le signal global peut masquer des différences entre cellules ; dans le second, les profils permettent de rechercher ces différences au sein d’un même échantillon. 〔1, 2, 3〕
+En [biologie cellulaire](../../../../../50/58/27/1c/article-5058271c31e85eca2ca6283d/README.md), les profils moléculaires cellulaires sont des ensembles de mesures qui renseignent, selon la méthode, sur l’identité, l’abondance ou les modifications chimiques des molécules observées. Un profil peut porter sur un échantillon de [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) analysées ensemble ou sur une cellule individuelle. Dans le premier cas, le signal global peut masquer des différences entre cellules ; dans le second, les profils permettent de rechercher ces différences au sein d’un même échantillon. 〔1, 2, 3〕
 
 ## Molécules étudiées
 

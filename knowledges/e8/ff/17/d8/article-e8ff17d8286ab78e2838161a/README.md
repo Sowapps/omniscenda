@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La trigonométrie sphérique est la branche de la trigonométrie qui étudie les relations entre les angles et les longueurs des côtés des triangles tracés à la surface d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md). Elle relève de la géométrie sphérique : les côtés de ces triangles ne sont pas des segments de droite, mais des arcs de grands cercles. Ses relations servent notamment à calculer des distances ou des positions angulaires en navigation, en géodésie et en astronomie. 〔1, 2, 3〕
+La trigonométrie sphérique est la branche de la trigonométrie qui étudie les relations entre les angles et les longueurs des côtés des triangles tracés à la surface d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md). Elle relève de la [géométrie sphérique](../../../../../26/7d/5a/41/article-267d5a410574a407e1da9fef/README.md) : les côtés de ces triangles ne sont pas des segments de droite, mais des arcs de grands cercles. Ses relations servent notamment à calculer des distances ou des positions angulaires en navigation, en géodésie et en astronomie. 〔1, 2, 3〕
 
 ## Mesurer sur la sphère
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Paysages](../../../../../navigation/geographie/paysages.md)
 
-Le désert de Gobi est une vaste région aride d’Asie orientale qui s’étend du sud de la Mongolie au nord de la Chine. Une étude publiée en 2024 dans Scientific Reports donne une superficie d’environ 1,3 million de kilomètres carrés. Le Gobi n’est pas une mer de [dunes](../../../../../7b/0c/59/50/article-7b0c5950e1a6ae6d2e9e3de2/README.md) : les surfaces pierreuses occupent une grande place parmi ses paysages. 〔1, 2, 3〕
+Le désert de Gobi est une vaste région aride d’[Asie orientale](../../../../../95/4e/0f/02/article-954e0f02bd0306d8621cd06b/README.md) qui s’étend du sud de la Mongolie au nord de la Chine. Une étude publiée en 2024 dans Scientific Reports donne une superficie d’environ 1,3 million de kilomètres carrés. Le Gobi n’est pas une mer de [dunes](../../../../../7b/0c/59/50/article-7b0c5950e1a6ae6d2e9e3de2/README.md) : les surfaces pierreuses occupent une grande place parmi ses paysages. 〔1, 2, 3〕
 
 ## Reliefs et climat
 
@@ -10,7 +10,7 @@ La frontière entre la Mongolie et la Chine traverse le Gobi sans en marquer la 
 
 ## Graviers et sables
 
-Dans les secteurs pierreux du Gobi, les graviers forment une couverture de surface appelée pavage désertique. Ils côtoient des nappes de [sable](../../../../../92/c7/c5/fc/article-92c7c5fc1c0ecb6e649ab4ca/README.md) mobile, des dunes et des lits de cours d’eau temporaires. Des crues intermittentes ont transporté des sédiments du Pléistocène supérieur au début de l’Holocène. Pour estimer le transport potentiel par le vent, une étude publiée en 2019 dans Scientific Reports a combiné des observations de terrain, des essais en soufflerie et des relevés de vent modernes. Selon cette étude, le Gobi voisin pouvait fournir une quantité importante de sable au désert de Badain Jaran, tandis que sa contribution au plateau de Lœss chinois paraissait relativement faible dans les conditions de vent étudiées. Ces estimations ne sont pas des mesures directes des dépôts à leur destination. 〔3〕
+Dans les secteurs pierreux du Gobi, les graviers forment une couverture de surface appelée pavage désertique. Ils côtoient des nappes de [sable](../../../../../92/c7/c5/fc/article-92c7c5fc1c0ecb6e649ab4ca/README.md) mobile, des dunes et des lits de cours d’eau temporaires. Des crues intermittentes ont transporté des sédiments du Pléistocène supérieur au début de l’Holocène. Pour estimer le transport potentiel par le [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md), une étude publiée en 2019 dans Scientific Reports a combiné des observations de terrain, des essais en soufflerie et des relevés de vent modernes. Selon cette étude, le Gobi voisin pouvait fournir une quantité importante de sable au désert de Badain Jaran, tandis que sa contribution au plateau de Lœss chinois paraissait relativement faible dans les conditions de vent étudiées. Ces estimations ne sont pas des mesures directes des dépôts à leur destination. 〔3〕
 
 ## Végétation et faune
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Transports](../../../../../navigation/techniques/transports.md)
 
-La route de la soie est un réseau historique de voies commerciales terrestres qui reliaient l’Asie orientale au bassin méditerranéen à travers l’Eurasie, notamment par l’Asie centrale. Elle ne formait pas une route unique : des itinéraires régionaux se raccordaient les uns aux autres, de sorte que des marchandises pouvaient circuler entre des régions très éloignées sans qu’un même marchand parcoure toute la distance. 〔1, 2〕
+La route de la soie est un réseau historique de voies commerciales terrestres qui reliaient l’[Asie orientale](../../../../../95/4e/0f/02/article-954e0f02bd0306d8621cd06b/README.md) au bassin méditerranéen à travers l’Eurasie, notamment par l’Asie centrale. Elle ne formait pas une route unique : des itinéraires régionaux se raccordaient les uns aux autres, de sorte que des marchandises pouvaient circuler entre des régions très éloignées sans qu’un même marchand parcoure toute la distance. 〔1, 2〕
 
 ## Itinéraires et relais
 
@@ -10,7 +10,7 @@ La route de la soie est un réseau historique de voies commerciales terrestres q
 
 ## Formation du réseau
 
-L’essor des voies qui reliaient la Chine à l’Asie centrale est couramment situé sous la dynastie chinoise des Han, à la fin du IIe siècle avant notre ère. Des indices de circulation de céréales et de bétail entre la Chine ancienne et l’Asie centrale et méridionale témoignent toutefois de contacts bien antérieurs. Dans une étude publiée en 2026 dans Science Advances, l’équipe qui a analysé les vestiges de Sapalli Tepe, dans le sud de l’actuel Ouzbékistan, a identifié trois cocons de vers à soie domestiques. La datation directe des cocons les situe entre 1940 et 1765 avant notre ère. En rapprochant ces cocons de fragments de charbon de bois de mûrier, dont les feuilles nourrissent les vers à soie, l’équipe y voit des indices d’un élevage local bien avant les Han. Elle envisage une diffusion de ce savoir-faire depuis l’Asie orientale, mais ces vestiges ne permettent pas d’établir comment ni par quel trajet il se serait diffusé. 〔4, 1〕
+L’essor des voies qui reliaient la Chine à l’Asie centrale est couramment situé sous la dynastie chinoise des Han, à la fin du IIe siècle avant notre ère. Des indices de circulation de céréales et de bétail entre la Chine ancienne et l’Asie centrale et méridionale témoignent toutefois de contacts bien antérieurs. Dans une étude publiée en 2026 dans Science Advances, l’équipe qui a analysé les vestiges de Sapalli Tepe, dans le sud de l’actuel Ouzbékistan, a identifié trois cocons de vers à soie domestiques. La datation directe des cocons les situe entre 1940 et 1765 avant notre ère. En rapprochant ces cocons de fragments de charbon de [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md) de mûrier, dont les feuilles nourrissent les vers à soie, l’équipe y voit des indices d’un élevage local bien avant les Han. Elle envisage une diffusion de ce savoir-faire depuis l’Asie orientale, mais ces vestiges ne permettent pas d’établir comment ni par quel trajet il se serait diffusé. 〔4, 1〕
 
 ## Marchandises et échanges culturels
 

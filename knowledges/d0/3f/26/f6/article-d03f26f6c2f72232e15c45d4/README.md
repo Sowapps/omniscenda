@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Principes](../../../../../navigation/physique/principes.md)
 
-Les particules chargées sont, en physique, des particules élémentaires ou composites dont la charge électrique nette est non nulle. Cette charge peut être positive ou négative. La catégorie va de l’électron aux ions moléculaires, en passant par le proton. Une particule est dite neutre si sa charge totale est nulle, même lorsqu’elle contient des constituants chargés. 〔1, 2〕
+Les particules chargées sont, en [physique](../../../../../1c/80/6a/e6/article-1c806ae6da7b9a11368e4ee6/README.md), des particules élémentaires ou composites dont la charge électrique nette est non nulle. Cette charge peut être positive ou négative. La catégorie va de l’électron aux ions moléculaires, en passant par le proton. Une particule est dite neutre si sa charge totale est nulle, même lorsqu’elle contient des constituants chargés. 〔1, 2〕
 
 ## Structure et signe de la charge
 
@@ -10,7 +10,7 @@ L’électron est une particule élémentaire de charge négative. Les quarks so
 
 ## Mouvement dans les champs
 
-Deux charges au repos se repoussent si elles sont de même signe et s’attirent si elles sont de signes opposés. Un champ électrique peut modifier la vitesse d’une particule chargée. La force magnétique, lorsqu’elle n’est pas nulle, est perpendiculaire à la vitesse : elle dévie la particule sans modifier son énergie cinétique. Dans un champ magnétique uniforme et en l’absence d’autre force, la trajectoire est circulaire si la vitesse est perpendiculaire au champ. Elle est hélicoïdale si les composantes parallèle et perpendiculaire de la vitesse sont toutes deux non nulles. Si la vitesse est uniquement parallèle au champ, la force magnétique est nulle et la trajectoire reste rectiligne. 〔1, 3, 4, 5〕
+Deux charges au repos se repoussent si elles sont de même signe et s’attirent si elles sont de signes opposés. Un champ électrique peut modifier la [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) d’une particule chargée. La force magnétique, lorsqu’elle n’est pas nulle, est perpendiculaire à la vitesse : elle dévie la particule sans modifier son énergie cinétique. Dans un champ magnétique uniforme et en l’absence d’autre force, la trajectoire est circulaire si la vitesse est perpendiculaire au champ. Elle est hélicoïdale si les composantes parallèle et perpendiculaire de la vitesse sont toutes deux non nulles. Si la vitesse est uniquement parallèle au champ, la force magnétique est nulle et la trajectoire reste rectiligne. 〔1, 3, 4, 5〕
 
 ## Des rayons cathodiques aux détecteurs
 
@@ -18,7 +18,7 @@ En 1897, J. J. Thomson a étudié les rayons cathodiques en compensant la dévia
 
 ## Dépôt d’énergie en radiothérapie
 
-Dans un matériau, un faisceau de protons ou d’ions plus lourds perd de l’énergie au cours de sa pénétration. La dose déposée présente un maximum près de la fin du parcours des ions du faisceau : le pic de Bragg. Mesurer ce pic suppose de tenir compte de la réponse du détecteur. Une étude publiée en 2022 dans Sensors a comparé des sondes à fibre optique à une chambre d’ionisation pour des faisceaux de protons, d’ions d’hélium et d’ions de carbone. Dans ces essais, le signal lumineux des sondes ne restait pas proportionnel à la dose le long du parcours. La correction fondée sur les mesures et les simulations a amélioré l’accord avec la chambre d’ionisation pour les sondes testées. Même pour la sonde donnant les meilleurs résultats, des écarts subsistaient après le pic, là où la dose chute : environ 3 % pour les protons, environ 5 % pour l’hélium et 6 % pour le carbone. 〔7〕
+Dans un matériau, un faisceau de protons ou d’ions plus lourds perd de l’énergie au cours de sa pénétration. La dose déposée présente un maximum près de la fin du parcours des ions du faisceau : le pic de Bragg. Mesurer ce pic suppose de tenir compte de la réponse du détecteur. Une étude publiée en 2022 dans Sensors a comparé des sondes à [fibre optique](../../../../../38/a9/23/b2/article-38a923b261fb244e71776641/README.md) à une chambre d’ionisation pour des faisceaux de protons, d’ions d’hélium et d’ions de carbone. Dans ces essais, le signal lumineux des sondes ne restait pas proportionnel à la dose le long du parcours. La correction fondée sur les mesures et les simulations a amélioré l’accord avec la chambre d’ionisation pour les sondes testées. Même pour la sonde donnant les meilleurs résultats, des écarts subsistaient après le pic, là où la dose chute : environ 3 % pour les protons, environ 5 % pour l’hélium et 6 % pour le carbone. 〔7〕
 
 ## Sources
 

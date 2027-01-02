@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Sculpture](../../../../../navigation/arts/sculpture.md)
 
-La sculpture sur bois est une pratique des arts plastiques qui consiste à donner forme au bois en retirant de la matière à l’aide d’outils. 〔1〕
+La sculpture sur bois est une pratique des arts plastiques qui consiste à donner forme au [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md) en retirant de la matière à l’aide d’outils. 〔1〕
 
 ## Taille et finition
 

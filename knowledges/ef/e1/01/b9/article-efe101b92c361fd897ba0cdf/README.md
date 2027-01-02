@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Mécanismes](../../../../../navigation/techniques/mecanismes.md)
 
-Le moulin à vent est une machine dont les ailes, mises en rotation par le vent, entraînent un mécanisme. Il sert notamment à moudre le grain pour obtenir de la farine, mais peut aussi pomper de l’eau, comme à Kinderdijk, aux Pays-Bas. 〔1, 2〕
+Le moulin à vent est une machine dont les ailes, mises en rotation par le [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md), entraînent un mécanisme. Il sert notamment à moudre le grain pour obtenir de la farine, mais peut aussi pomper de l’eau, comme à Kinderdijk, aux Pays-Bas. 〔1, 2〕
 
 ## Du vent au travail mécanique
 
@@ -14,7 +14,7 @@ Dans la région néerlandaise de l’Alblasserwaard, les moulins de Kinderdijk s
 
 ## Entretien et transmission
 
-À Kinderdijk, le gestionnaire du site recense dix-neuf moulins conservés à leur emplacement d’origine. Des familles de meuniers habitent une partie d’entre eux et participent à leur entretien courant. En France, la Fédération française des associations de sauvegarde des moulins organise des ouvertures au public qui concernent les moulins à vent comme les moulins à eau. Les démonstrations de meunerie qui accompagnent certaines visites permettent de montrer le travail du moulin, au-delà de son architecture. 〔4, 2, 5〕
+À Kinderdijk, le gestionnaire du site recense dix-neuf moulins conservés à leur emplacement d’origine. Des familles de meuniers habitent une partie d’entre eux et participent à leur entretien courant. En France, la Fédération française des associations de sauvegarde des moulins organise des ouvertures au public qui concernent les moulins à vent comme les moulins à eau. Les démonstrations de meunerie qui accompagnent certaines visites permettent de montrer le travail du moulin, au-delà de son [architecture](../../../../../2c/fc/44/7e/article-2cfc447e76539b7e082b2b61/README.md). 〔4, 2, 5〕
 
 ## Sources
 

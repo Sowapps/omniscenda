@@ -18,7 +18,7 @@ La lumière qui traverse les verres colorés révèle les scènes et les motifs 
 
 ## Transformations et protection
 
-Les parties déjà bâties des tours de la façade ouest ont réchappé à l’incendie de 1194. La construction de la tour nord s’est poursuivie après cet incendie. Bien plus tard, en 1506, un incendie a détruit sa flèche en bois. Jehan de Beauce l’a remplacée par une flèche en pierre de style gothique flamboyant. En 1836, un autre incendie a détruit la charpente en bois et la couverture de plomb. Elles ont été remplacées en 1837 par une charpente métallique et une couverture en cuivre, à l’origine de la teinte verte du toit. La cathédrale est classée au titre des monuments historiques et inscrite au patrimoine mondial de l’UNESCO. 〔1, 3〕
+Les parties déjà bâties des tours de la façade ouest ont réchappé à l’incendie de 1194. La construction de la tour nord s’est poursuivie après cet incendie. Bien plus tard, en 1506, un incendie a détruit sa flèche en [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md). Jehan de Beauce l’a remplacée par une flèche en pierre de style gothique flamboyant. En 1836, un autre incendie a détruit la charpente en bois et la couverture de plomb. Elles ont été remplacées en 1837 par une charpente métallique et une couverture en cuivre, à l’origine de la teinte verte du toit. La cathédrale est classée au titre des monuments historiques et inscrite au patrimoine mondial de l’UNESCO. 〔1, 3〕
 
 ## Culte et pèlerinage
 

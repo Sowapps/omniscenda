@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Repérage](../../../../../navigation/geographie/reperage.md)
 
-La projection de Mercator est une projection cartographique cylindrique conforme : elle représente la surface terrestre sur un plan en conservant les angles au voisinage de chaque point. Présentée par Gerardus Mercator en 1569 sur une carte du monde destinée aux navigateurs, elle se distingue par le tracé rectiligne des routes à cap constant. 〔1, 2, 3〕
+La projection de Mercator est une projection cartographique cylindrique conforme : elle représente la surface terrestre sur un plan en conservant les angles au voisinage de chaque point. Présentée par Gerardus Mercator en 1569 sur une [carte](../../../../../ca/b6/52/28/article-cab65228172ff9bc3dd5e5f2/README.md) du monde destinée aux navigateurs, elle se distingue par le tracé rectiligne des routes à cap constant. 〔1, 2, 3〕
 
 ## Un quadrillage conforme
 

@@ -6,7 +6,7 @@ Le cumulonimbus est un genre de nuage à fort développement vertical qui donne 
 
 ## Formation et sommet
 
-Dans une atmosphère instable, de forts courants ascendants favorisent la croissance du nuage. Un cumulus congestus, reconnaissable à ses protubérances en chou-fleur, peut ainsi évoluer en cumulonimbus. Aux latitudes moyennes, l’article de 2023 publié dans Entropy indique que ces ascendances peuvent porter le sommet à environ 12 km d’altitude, voire davantage. Lorsqu’une enclume se forme, ce sont les cristaux de glace de la partie supérieure qui s’étalent horizontalement. Cette silhouette associe donc une colonne développée par des mouvements ascendants et un sommet largement étiré sur les côtés. 〔2〕
+Dans une [atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) instable, de forts courants ascendants favorisent la croissance du nuage. Un cumulus congestus, reconnaissable à ses protubérances en chou-fleur, peut ainsi évoluer en cumulonimbus. Aux latitudes moyennes, l’article de 2023 publié dans Entropy indique que ces ascendances peuvent porter le sommet à environ 12 km d’altitude, voire davantage. Lorsqu’une enclume se forme, ce sont les cristaux de glace de la partie supérieure qui s’étalent horizontalement. Cette silhouette associe donc une colonne développée par des mouvements ascendants et un sommet largement étiré sur les côtés. 〔2〕
 
 ## Manifestations orageuses
 

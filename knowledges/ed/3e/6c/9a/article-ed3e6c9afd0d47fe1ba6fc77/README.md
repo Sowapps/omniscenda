@@ -10,7 +10,7 @@ En 1886, à la dernière exposition impressionniste, Seurat présente Un dimanch
 
 ## Division de la couleur
 
-Les peintres s’inspirent de théories de l’optique et des couleurs. Le divisionnisme consiste à maintenir des couleurs distinctes dans des touches voisines : vues à distance, elles peuvent être perçues comme une teinte d’ensemble. C’est ce qu’on appelle le mélange optique. Seurat en attend une couleur plus éclatante, selon l’Art Institute of Chicago, qui conserve La Grande Jatte. Le pointillisme désigne plus précisément la manière de poser ces touches sous forme de points. Signac ne tient pas les deux termes pour synonymes : la division concerne la façon d’associer les couleurs, pas seulement la forme de la touche. 〔2, 1, 3〕
+Les peintres s’inspirent de théories de l’optique et des couleurs. Le divisionnisme consiste à maintenir des couleurs distinctes dans des touches voisines : vues à distance, elles peuvent être perçues comme une teinte d’ensemble. C’est ce qu’on appelle le mélange optique. Seurat en attend une couleur plus éclatante, selon l’Art Institute of Chicago, qui conserve La Grande Jatte. Le [pointillisme](../../../../../50/ec/c8/7f/article-50ecc87fef0adc5fb15011fe/README.md) désigne plus précisément la manière de poser ces touches sous forme de points. Signac ne tient pas les deux termes pour synonymes : la division concerne la façon d’associer les couleurs, pas seulement la forme de la touche. 〔2, 1, 3〕
 
 ## Diffusion et prolongements
 

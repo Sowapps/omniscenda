@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-Une roche métamorphique est une roche formée par la transformation à l’état solide d’une roche préexistante lorsque la température ou la pression change. Cette transformation, appelée métamorphisme, peut modifier les minéraux, la texture ou les deux. Dans la croûte terrestre, elle se produit aussi bien à l’échelle locale, autour d’une intrusion de magma, qu’à l’échelle régionale, lors de la formation d’une chaîne de montagnes. 〔1, 2〕
+Une roche métamorphique est une [roche](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md) formée par la transformation à l’état solide d’une roche préexistante lorsque la température ou la pression change. Cette transformation, appelée métamorphisme, peut modifier les minéraux, la texture ou les deux. Dans la croûte terrestre, elle se produit aussi bien à l’échelle locale, autour d’une intrusion de magma, qu’à l’échelle régionale, lors de la formation d’une chaîne de montagnes. 〔1, 2〕
 
 ## Roche d’origine et transformations
 

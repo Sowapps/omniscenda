@@ -10,7 +10,7 @@ Au large du Pérou, le courant s’oriente vers le nord-ouest. Une étude de 201
 
 ## Remontées d’eau côtières
 
-Le déplacement du courant vers le nord et la remontée d’eau sont deux mouvements distincts. Lorsque les vents qui soufflent le long du littoral favorisent la remontée, les eaux de surface s’écartent de la côte. Des eaux plus froides et riches en nutriments remontent alors pour les remplacer. Dans le secteur du nord du Chili étudié dans un article publié en 2019 dans PeerJ, les vents permettent cette remontée toute l’année, mais elle se renforce souvent au printemps et en été australs. 〔2, 4, 3〕
+Le déplacement du courant vers le nord et la remontée d’eau sont deux mouvements distincts. Lorsque les [vents](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) qui soufflent le long du littoral favorisent la remontée, les eaux de surface s’écartent de la côte. Des eaux plus froides et riches en nutriments remontent alors pour les remplacer. Dans le secteur du nord du Chili étudié dans un article publié en 2019 dans PeerJ, les vents permettent cette remontée toute l’année, mais elle se renforce souvent au printemps et en été australs. 〔2, 4, 3〕
 
 ## Vie marine et pêches
 

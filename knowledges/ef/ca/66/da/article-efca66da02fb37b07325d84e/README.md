@@ -18,7 +18,7 @@ Un logogramme représente un mot ou une partie de mot porteuse de sens, et non u
 
 ## Des monuments aux papyrus
 
-Les inscriptions des temples et des tombeaux sont un emploi caractéristique des hiéroglyphes : certains signes y sont détaillés et colorés, d’autres réduits à un contour. Les noms royaux peuvent être inscrits dans un cartouche, un encadrement généralement ovale. La pierre n’est pas le seul support : des hiéroglyphes tracés plus sommairement se rencontrent sur des sarcophages en bois et dans des exemplaires sur papyrus du Livre des morts. D’autres écritures servaient aussi à noter l’égyptien : l’hiératique, par exemple, était utilisé pour les écrits courants. 〔3, 4, 2〕
+Les inscriptions des temples et des tombeaux sont un emploi caractéristique des hiéroglyphes : certains signes y sont détaillés et colorés, d’autres réduits à un contour. Les noms royaux peuvent être inscrits dans un cartouche, un encadrement généralement ovale. La pierre n’est pas le seul support : des hiéroglyphes tracés plus sommairement se rencontrent sur des sarcophages en [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md) et dans des exemplaires sur papyrus du Livre des morts. D’autres écritures servaient aussi à noter l’égyptien : l’hiératique, par exemple, était utilisé pour les écrits courants. 〔3, 4, 2〕
 
 ## La dernière inscription connue et le déchiffrement
 

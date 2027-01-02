@@ -10,11 +10,11 @@ Dans une rose à huit pointes, les quatre directions intermédiaires se placent 
 
 ## Lecture d’une carte
 
-Lorsqu’une carte comporte une rose des vents, celle-ci sert de référence pour situer les lieux les uns par rapport aux autres. On peut ainsi lire dans quelle direction se trouve un lieu à partir d’un autre et se servir de ce repère pour préparer un déplacement. 〔1〕
+Lorsqu’une [carte](../../../../../ca/b6/52/28/article-cab65228172ff9bc3dd5e5f2/README.md) comporte une rose des vents, celle-ci sert de référence pour situer les lieux les uns par rapport aux autres. On peut ainsi lire dans quelle direction se trouve un lieu à partir d’un autre et se servir de ce repère pour préparer un déplacement. 〔1〕
 
 ## La rose des vents sur les cartes marines
 
-Sur les portulans, des cartes marines médiévales, les directions pouvaient être figurées par des faisceaux de lignes de différentes couleurs. D’après la notice de Wikipédia sur l’Atlas catalan de 1375, une rose figure sur le bord gauche du planisphère ; les noms des vents y sont écrits en toutes lettres en italien. L’outil de la NOAA permet aux utilisateurs de créer des cartes marines personnalisées à partir des données officielles des cartes électroniques de navigation de l’agence. Ces cartes comportent des roses des vents et leur présentation s’inspire des cartes marines papier traditionnelles. 〔2, 4, 5〕
+Sur les portulans, des cartes marines médiévales, les directions pouvaient être figurées par des faisceaux de lignes de différentes couleurs. D’après la notice de Wikipédia sur l’Atlas catalan de 1375, une rose figure sur le bord gauche du planisphère ; les noms des [vents](../../../../79/4b/50/article-d5794b5001d9382743411ebe/README.md) y sont écrits en toutes lettres en italien. L’outil de la NOAA permet aux utilisateurs de créer des cartes marines personnalisées à partir des données officielles des cartes électroniques de navigation de l’agence. Ces cartes comportent des roses des vents et leur présentation s’inspire des cartes marines papier traditionnelles. 〔2, 4, 5〕
 
 ## Nord géographique et nord magnétique
 

@@ -14,7 +14,7 @@ La magnitude caractérise la taille du séisme. L’intensité décrit la force 
 
 ## Limites et usages
 
-La magnitude locale sert surtout à mesurer les petits séismes enregistrés à proximité. Pour les grands séismes, elle est moins fiable : on lui préfère la magnitude de moment, notée Mw. Celle-ci repose sur le moment sismique, qui dépend de la surface de faille rompue, du glissement moyen et de la rigidité des roches. La magnitude de moment a été définie pour donner des valeurs proches de celles de la magnitude locale dans leur domaine de recouvrement. Une valeur de Mw n’est pas une mesure sur l’échelle de Richter. 〔1, 4, 2〕
+La magnitude locale sert surtout à mesurer les petits séismes enregistrés à proximité. Pour les grands séismes, elle est moins fiable : on lui préfère la magnitude de moment, notée Mw. Celle-ci repose sur le moment sismique, qui dépend de la surface de faille rompue, du glissement moyen et de la rigidité des [roches](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md). La magnitude de moment a été définie pour donner des valeurs proches de celles de la magnitude locale dans leur domaine de recouvrement. Une valeur de Mw n’est pas une mesure sur l’échelle de Richter. 〔1, 4, 2〕
 
 ## Sources
 

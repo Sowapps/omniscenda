@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Patrimoine](../../../../../navigation/architecture/patrimoine.md)
 
-L’Art nouveau est un mouvement artistique international apparu à la fin du XIXe siècle. Il se manifeste dans l’architecture, les arts décoratifs et les arts graphiques, en Europe comme aux États-Unis. Les fleurs, les feuilles et les lignes sinueuses comptent parmi ses formes caractéristiques, sans être des critères obligatoires : certaines réalisations privilégient la géométrie. Dans les édifices comme dans les objets, le mouvement renouvelle les rapports entre la forme et l’ornement. 〔1〕
+L’Art nouveau est un mouvement artistique international apparu à la fin du XIXe siècle. Il se manifeste dans l’[architecture](../../../../../2c/fc/44/7e/article-2cfc447e76539b7e082b2b61/README.md), les arts décoratifs et les arts graphiques, en Europe comme aux États-Unis. Les fleurs, les feuilles et les lignes sinueuses comptent parmi ses formes caractéristiques, sans être des critères obligatoires : certaines réalisations privilégient la géométrie. Dans les édifices comme dans les objets, le mouvement renouvelle les rapports entre la forme et l’ornement. 〔1〕
 
 ## Émergence et diffusion
 
