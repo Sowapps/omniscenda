@@ -1,0 +1,34 @@
+{
+  "clinical": false,
+  "meaning": "En musique, l’anche double est un dispositif à deux lamelles qui vibrent l’une contre l’autre pour produire le son de certains instruments à vent.",
+  "navigation": {
+    "trails": {
+      "source-a30784ccef86b8780398fff9": {
+        "passage": "paragraph 3"
+      },
+      "source-7497f98d18bf83e6a227ce28": {
+        "passage": "paragraph 1"
+      },
+      "source-3dd20b580cb47bfe5f2f578f": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "anche-double",
+  "filename": "article-e3837bfb83638acd567ff01e.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "fc13a792dedeb953601f146179c998c6e20dd9ac70ca30af752497071d739ff3",
+    "layout.json": "dc4e956b5deb0a8bf6b290f4fbb834f34a2f415b8fc042ee4de6b29c59e3a62f",
+    "record.json": "63cee95e2d3efd3aaca2e669d288dd50c21db413323c4377aa8cc3ae326e26b1"
+  }
+}
