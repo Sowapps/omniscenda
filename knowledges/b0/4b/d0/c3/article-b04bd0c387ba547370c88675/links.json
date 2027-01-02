@@ -2,6 +2,11 @@
   "texts": {
     "54efcac85245417dd8de4e73c9c719ab1fccd07d13710adc33953dafc99bdb85": [
       [
+        41,
+        49,
+        "article-62d69f36e3a785478b314707"
+      ],
+      [
         69,
         75,
         "article-8d9a378860deb341fee9229b"
@@ -24,10 +29,23 @@
         25,
         47,
         "article-390f4faf50db1f92cf31362f"
+      ],
+      [
+        111,
+        121,
+        "article-e1ff33ebe87fcc290724caca"
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "c85718b3b9bcc04a9eec07078a70078823729bf932b3f69fd29d33f02f1d4162": [
+      [
+        154,
+        162,
+        "article-62d69f36e3a785478b314707"
+      ]
+    ]
+  },
   "names": {
     "title": "Alphabet grec",
     "proper": false,
