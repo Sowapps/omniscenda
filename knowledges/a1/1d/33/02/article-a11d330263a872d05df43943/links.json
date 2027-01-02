@@ -1,9 +1,64 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "41279afe949ed293a61ce5958160b49ddf7d8433c7519abb7ae22405a1789386": [
+      [
+        302,
+        307,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ],
+    "395f529a2f5d7ecdb36f1cbf8f0407ddf3c539d9fb024dc47357a0ffdda4bc0f": [
+      [
+        128,
+        131,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        140,
+        143,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        151,
+        161,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "41279afe949ed293a61ce5958160b49ddf7d8433c7519abb7ae22405a1789386": [
+      [
+        326,
+        332,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "c37a26aad8af13d7e8ddc28c1749002125decb1c0631d5223ba0370b1edb3605": [
+      [
+        305,
+        314,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ],
+      [
+        538,
+        547,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ],
+    "7fc5da81f24008c74e1b864d7ab48401dccde7ea1cf0670b08622a96b8ca6e72": [
+      [
+        406,
+        413,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Échantillons biologiques",
+    "proper": false,
     "forms": [
+      "Échantillons biologiques",
+      "échantillon biologique",
       "Spécimens biologiques"
     ]
   }
