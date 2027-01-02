@@ -25,7 +25,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "cd8dfb83d2aea17107a9bc3b2922ec3eff3f63135c2732ac09e318e1bf6f9bf3": [
+      [
+        743,
+        748,
+        "article-9857811e351850e21cf214e3"
+      ]
+    ]
+  },
   "names": {
     "title": "Tokyo Skytree",
     "proper": true,
