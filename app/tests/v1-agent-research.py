@@ -1,6 +1,7 @@
 """Isolated acquisition from live tool requests to application delivery. No network or provider."""
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import runpy
 import sys
@@ -514,6 +515,14 @@ def split(prompt):
 
 
 class Agent(fixture["StudyFixture"]):
+    def setUp(self):
+        super().setUp()
+        # These tests call the editorial functions directly, skipping investigate.main().
+        # Exercise its catalogue allowance and keep cold shelves off the shared instance.
+        cache = self.temp / "reading"
+        cache.mkdir(mode=0o700)
+        self.enterContext(patch.dict(os.environ, OS_CATALOGUE_SECONDS="60", OS_PAGE_CACHE=str(cache)))
+
     def test_agent_to_publication(self):
         self.exercise(self.article["title"], self.article["id"], self.article["revision"])
 
