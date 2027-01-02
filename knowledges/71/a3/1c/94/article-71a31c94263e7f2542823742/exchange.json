@@ -1,0 +1,45 @@
+{
+  "clinical": false,
+  "meaning": "En géologie, une roche est un matériau naturel solide, généralement constitué de minéraux, qui entre dans la composition de la croûte terrestre.",
+  "navigation": {
+    "trails": {
+      "source-8c1c63b6fdafb27b460c6c5e": {
+        "passage": "paragraph 1"
+      },
+      "source-49d335084206bd904058decb": {
+        "passage": "paragraph 1"
+      },
+      "source-3118ea773cf49a52d5ee0938": {
+        "passage": "paragraph 3"
+      },
+      "source-21a50346bdab7f7ef6787baa": {
+        "passage": "paragraph 1"
+      },
+      "source-d4bc3f035c3f35efa21bcc11": {
+        "via": "europepmc",
+        "passage": "PMC10743893 abstract 1",
+        "pmc": "PMC10743893",
+        "doi": "10.3390/jof9121133",
+        "journal": "Journal of Fungi",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "roche",
+  "filename": "article-71a31c94263e7f2542823742.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f779f9afc9844c52003f4c25cf2f56d62a20b3b0d5b592cad17c54841e96fba7",
+    "layout.json": "fc1cdbd09caad494d56a909c2e71ec65cb06100976472a151f17531198a90940",
+    "record.json": "b5d6afdb8eb0125e3fb21cfe33cd3f80bea047e1cb48cbc49b5ee0b2b2e92173"
+  }
+}
