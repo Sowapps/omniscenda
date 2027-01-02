@@ -5,6 +5,7 @@
 ## Articles
 
 - [Afrique](../../a1/50/43/13/article-a15043132da896f5a3e88ee8/README.md)
+- [Amérique du Sud](../../6e/a4/72/21/article-6ea47221502c9d7254d216af/README.md)
 - [Atoll](../../c6/77/8d/a3/article-c6778da3797245b58832f39b/README.md)
 - [Delta du Nil](../../59/2a/f4/e8/article-592af4e807d25bf0e8793012/README.md)
 - [Delta fluvial](../../52/48/c8/ad/article-5248c8adf4b106783c670966/README.md)
