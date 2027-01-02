@@ -18,7 +18,7 @@ Pour les bateaux qui peuvent l’emprunter, le canal évite de contourner le Pé
 
 ## Instabilité des parois
 
-La tranchée traverse une roche sédimentaire fracturée par des failles. Des murs de soutènement ont été construits au bord de l’eau pour stabiliser le pied des parois, mais les glissements de terrain ont imposé des fermetures à plusieurs reprises. La synthèse de Wikipédia signale ainsi une fermeture au début de 2021 après un glissement, puis une réouverture temporaire en 2022 et une nouvelle réouverture en juin 2023 après des travaux de sécurisation. 〔1〕
+La tranchée traverse une [roche](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md) sédimentaire fracturée par des failles. Des murs de soutènement ont été construits au bord de l’eau pour stabiliser le pied des parois, mais les glissements de terrain ont imposé des fermetures à plusieurs reprises. La synthèse de Wikipédia signale ainsi une fermeture au début de 2021 après un glissement, puis une réouverture temporaire en 2022 et une nouvelle réouverture en juin 2023 après des travaux de sécurisation. 〔1〕
 
 ## Sources
 

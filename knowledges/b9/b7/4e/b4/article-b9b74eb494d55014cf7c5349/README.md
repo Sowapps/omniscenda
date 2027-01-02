@@ -6,7 +6,7 @@ Un volcan bouclier est un édifice volcanique large, aux flancs en pente douce, 
 
 ## Construction de l’édifice
 
-La lave, c’est-à-dire la roche en fusion une fois sortie du volcan, peut s’écouler par des ouvertures au sommet ou le long de zones de rift, des bandes de fractures qui partent du sommet. Lorsqu’elle est fluide, elle peut s’étaler loin de son point de sortie. En refroidissant, elle forme des couches minces de roche solide. Ce sont ces couches qui, en se recouvrant au fil des éruptions, élargissent et rehaussent progressivement l’édifice. Le relief traduit ainsi un mode de construction. Un stratovolcan présente généralement des pentes plus raides et alterne des couches de lave et des dépôts de fragments projetés, notamment des cendres. Dans un volcan bouclier, ce sont les coulées qui fournissent l’essentiel du volume. 〔1〕
+La lave, c’est-à-dire la [roche](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md) en fusion une fois sortie du volcan, peut s’écouler par des ouvertures au sommet ou le long de zones de rift, des bandes de fractures qui partent du sommet. Lorsqu’elle est fluide, elle peut s’étaler loin de son point de sortie. En refroidissant, elle forme des couches minces de roche solide. Ce sont ces couches qui, en se recouvrant au fil des éruptions, élargissent et rehaussent progressivement l’édifice. Le relief traduit ainsi un mode de construction. Un stratovolcan présente généralement des pentes plus raides et alterne des couches de lave et des dépôts de fragments projetés, notamment des cendres. Dans un volcan bouclier, ce sont les coulées qui fournissent l’essentiel du volume. 〔1〕
 
 ## Formation et devenir à Hawaï
 

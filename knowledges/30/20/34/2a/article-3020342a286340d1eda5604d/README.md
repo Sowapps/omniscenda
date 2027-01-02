@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Monuments](../../../../../navigation/architecture/monuments.md)
 
-Le phare de Cordouan est une tour de pierre construite en mer, sur un plateau rocheux à l’entrée de l’[estuaire](../../../../../b0/78/47/ec/article-b07847ec5b5b6ab5d72486e0/README.md) de la Gironde, au large des côtes du Médoc et de Royan. Son feu sert de repère aux navigateurs qui abordent l’estuaire. La tour abrite aussi une chapelle : Cordouan est à la fois un ouvrage de signalisation et un monument d’architecture maritime. 〔1, 2, 3, 4〕
+Le phare de Cordouan est une tour de pierre construite en mer, sur un plateau rocheux à l’entrée de l’[estuaire](../../../../../b0/78/47/ec/article-b07847ec5b5b6ab5d72486e0/README.md) de la Gironde, au large des côtes du Médoc et de Royan. Son feu sert de repère aux navigateurs qui abordent l’estuaire. La tour abrite aussi une chapelle : Cordouan est à la fois un ouvrage de signalisation et un monument d’[architecture](../../../../../2c/fc/44/7e/article-2cfc447e76539b7e082b2b61/README.md) maritime. 〔1, 2, 3, 4〕
 
 ## Un phare au rythme des marées
 

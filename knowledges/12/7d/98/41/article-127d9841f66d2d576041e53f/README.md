@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Calendriers](../../../../../navigation/astronomie/calendriers.md)
 
-Un calendrier solaire est un système de datation dont l’année suit le cycle apparent du Soleil au fil des saisons. Il fait ainsi revenir les saisons à des périodes voisines du calendrier d’une année à l’autre. Le calendrier grégorien, largement utilisé dans le monde, en est un exemple. 〔1, 2〕
+Un calendrier solaire est un système de datation dont l’année suit le cycle apparent du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) au fil des saisons. Il fait ainsi revenir les saisons à des périodes voisines du calendrier d’une année à l’autre. Le [calendrier grégorien](../../../../../cd/81/b0/9e/article-cd81b09eb6a30b032dfe5954/README.md), largement utilisé dans le monde, en est un exemple. 〔1, 2〕
 
 ## Le cycle solaire
 
-Les saisons résultent de l’inclinaison de l’axe de la Terre. À mesure que celle-ci tourne autour du Soleil, l’ensoleillement de chaque hémisphère change : quand le nord est davantage éclairé et connaît l’été, c’est l’hiver au sud. L’année tropique mesure le cycle de retour des saisons. Elle dépasse une année civile de 365 jours d’un peu moins de 6 heures. Un calendrier qui compterait toujours 365 jours finirait donc par placer les saisons à d’autres périodes de l’année. 〔3, 1, 2〕
+Les saisons résultent de l’inclinaison de l’axe de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). À mesure que celle-ci tourne autour du Soleil, l’ensoleillement de chaque hémisphère change : quand le nord est davantage éclairé et connaît l’été, c’est l’hiver au sud. L’année tropique mesure le cycle de retour des saisons. Elle dépasse une année civile de 365 jours d’un peu moins de 6 heures. Un calendrier qui compterait toujours 365 jours finirait donc par placer les saisons à d’autres périodes de l’année. 〔3, 1, 2〕
 
 ## Du calendrier julien au calendrier grégorien
 
@@ -14,11 +14,11 @@ La règle julienne intercale un jour tous les quatre ans. Elle donne une année 
 
 ## Des repères saisonniers, non des dates fixes
 
-Le réglage du calendrier rapproche la durée moyenne de l’année civile de celle du cycle saisonnier. Il ne rend pas les débuts de saison immuables : l’année civile est comptée en jours entiers, et l’ajout d’un jour bissextile compense le décalage par intermittence. Les dates ne fixent pas non plus le moment des événements qui dépendent du climat local. Dans un article de 2018, l’équipe qui a mené une recherche de terrain dans le Pamir, en Asie centrale, signale que, sur ses sites d’étude, le dégel, les semis et les récoltes commencent plus tôt qu’une décennie auparavant. 〔2, 4〕
+Le réglage du calendrier rapproche la durée moyenne de l’année civile de celle du cycle saisonnier. Il ne rend pas les débuts de saison immuables : l’année civile est comptée en jours entiers, et l’ajout d’un [jour bissextile](../../../../../85/a6/06/09/article-85a6060939fd9391693b4280/README.md) compense le décalage par intermittence. Les dates ne fixent pas non plus le moment des événements qui dépendent du climat local. Dans un article de 2018, l’équipe qui a mené une recherche de terrain dans le Pamir, en Asie centrale, signale que, sur ses sites d’étude, le dégel, les semis et les récoltes commencent plus tôt qu’une décennie auparavant. 〔2, 4〕
 
 ## Place parmi les systèmes de datation
 
-Dans le calendrier grégorien, les mois ne suivent pas les phases de la Lune. Un calendrier purement lunaire, en revanche, suit ces phases sans maintenir ses dates dans les mêmes saisons. Un calendrier luni-solaire suit lui aussi les phases de la Lune, mais ajuste le nombre de mois pour rester en accord avec le cycle saisonnier. Dans le rappel historique de leur étude publiée en 2026 dans PLOS One, les auteurs indiquent qu’en Polynésie orientale, après l’introduction du calendrier grégorien et des fêtes chrétiennes, on a largement cessé d’utiliser le calendrier lunaire dans la plupart des endroits. 〔1, 2, 5〕
+Dans le calendrier grégorien, les mois ne suivent pas les phases de la [Lune](../../../../../91/4d/76/3e/article-914d763e7e371008c1d8bc66/README.md). Un calendrier purement lunaire, en revanche, suit ces phases sans maintenir ses dates dans les mêmes saisons. Un calendrier luni-solaire suit lui aussi les phases de la Lune, mais ajuste le nombre de mois pour rester en accord avec le cycle saisonnier. Dans le rappel historique de leur étude publiée en 2026 dans PLOS One, les auteurs indiquent qu’en Polynésie orientale, après l’introduction du calendrier grégorien et des fêtes chrétiennes, on a largement cessé d’utiliser le calendrier lunaire dans la plupart des endroits. 〔1, 2, 5〕
 
 ## Sources
 

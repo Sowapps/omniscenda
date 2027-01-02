@@ -14,7 +14,7 @@ Aux latitudes moyennes, un anticyclone, c’est-à-dire une zone de haute pressi
 
 ## Effets sur la santé
 
-La chaleur peut provoquer crampes, épuisement ou coup de chaleur, qui peut être mortel. Elle peut aussi aggraver des maladies préexistantes, notamment cardiaques ou respiratoires. L’humidité, le vent et le rayonnement modifient la contrainte exercée sur le corps à température de l’air comparable. Les personnes âgées, surtout si elles vivent seules, les jeunes enfants, les personnes sans abri et celles qui effectuent un travail physique en plein air figurent parmi les groupes vulnérables. Le bilan ne se limite pas aux décès directement diagnostiqués comme des coups de chaleur : une méthode consiste à comparer les décès observés pendant l’épisode au nombre attendu en l’absence de chaleur. 〔1〕
+La chaleur peut provoquer crampes, épuisement ou coup de chaleur, qui peut être mortel. Elle peut aussi aggraver des maladies préexistantes, notamment cardiaques ou respiratoires. L’humidité, le [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) et le rayonnement modifient la contrainte exercée sur le corps à température de l’air comparable. Les personnes âgées, surtout si elles vivent seules, les jeunes enfants, les personnes sans abri et celles qui effectuent un travail physique en plein air figurent parmi les groupes vulnérables. Le bilan ne se limite pas aux décès directement diagnostiqués comme des coups de chaleur : une méthode consiste à comparer les décès observés pendant l’épisode au nombre attendu en l’absence de chaleur. 〔1〕
 
 ## Alertes et adaptation
 

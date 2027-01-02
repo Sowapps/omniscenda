@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Ponts](../../../../../navigation/architecture/ponts.md)
 
-En génie civil, le tablier est la partie porteuse d’un pont sur laquelle passe la circulation. Il reçoit les charges du trafic routier ou ferroviaire et les transmet aux appuis, directement ou par l’intermédiaire d’autres éléments porteurs, comme les câbles d’un [pont à haubans](../../../../../55/12/f6/a4/article-5512f6a46555b87f0100b822/README.md). Il ne se confond ni avec la chaussée ou la voie ferrée qu’il porte, ni avec les piles qui soutiennent l’ouvrage. 〔1, 2, 3〕
+En génie civil, le tablier est la partie porteuse d’un [pont](../../../../../c2/37/21/28/article-c23721287f5527cf19380216/README.md) sur laquelle passe la circulation. Il reçoit les charges du trafic routier ou ferroviaire et les transmet aux appuis, directement ou par l’intermédiaire d’autres éléments porteurs, comme les câbles d’un [pont à haubans](../../../../../55/12/f6/a4/article-5512f6a46555b87f0100b822/README.md). Il ne se confond ni avec la chaussée ou la voie ferrée qu’il porte, ni avec les piles qui soutiennent l’ouvrage. 〔1, 2, 3〕
 
 ## Structure et trajet des charges
 

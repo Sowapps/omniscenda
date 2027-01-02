@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La géométrie sphérique étudie les figures, les angles et les distances à la surface d’une sphère, et non à l’intérieur de la boule qu’elle délimite. Les grands cercles y jouent le rôle des droites du plan, mais deux grands cercles distincts se coupent toujours : il n’y a donc pas de parallèles. C’est un exemple de géométrie non euclidienne. 〔1, 2, 3〕
+La géométrie sphérique étudie les figures, les angles et les distances à la surface d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md), et non à l’intérieur de la boule qu’elle délimite. Les grands cercles y jouent le rôle des droites du plan, mais deux grands cercles distincts se coupent toujours : il n’y a donc pas de parallèles. C’est un exemple de géométrie non euclidienne. 〔1, 2, 3〕
 
 ## Grands cercles et figures
 
@@ -18,7 +18,7 @@ Entre deux points distincts qui ne sont pas diamétralement opposés, il passe u
 
 ## Des triangles aux observations astronomiques
 
-La trigonométrie sphérique relie les angles d’un triangle aux longueurs de ses côtés, ce qui permet de retrouver des mesures inconnues à partir de mesures connues. Ces calculs servent notamment à la navigation et aux relevés de terrain. Une étude publiée en 2025 dans Sensors a testé sur le terrain une méthode qui détermine une direction à partir d’observations d’astres. La méthode exige que les astres observés soient visibles. 〔4, 8〕
+La [trigonométrie sphérique](../../../../../e8/ff/17/d8/article-e8ff17d8286ab78e2838161a/README.md) relie les angles d’un triangle aux longueurs de ses côtés, ce qui permet de retrouver des mesures inconnues à partir de mesures connues. Ces calculs servent notamment à la navigation et aux relevés de terrain. Une étude publiée en 2025 dans Sensors a testé sur le terrain une méthode qui détermine une direction à partir d’observations d’astres. La méthode exige que les astres observés soient visibles. 〔4, 8〕
 
 ## Sources
 

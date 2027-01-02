@@ -10,7 +10,7 @@ L’anneau n’est pas nécessairement fermé. À Funafuti, des passes de diffé
 
 ## Fondations et relief soulevé
 
-Des atolls coralliens se développent sur des reliefs volcaniques sous-marins. La roche calcaire de leur plate-forme contient notamment des squelettes de coraux et de foraminifères, de petits organismes marins. Les alternances de périodes glaciaires et interglaciaires ont fait varier le niveau marin et remodelé ces plates-formes. Le relief d’un atoll n’est pas toujours bas : une étude de biogéographie publiée en 2018 dans Ecology and Evolution décrit des atolls soulevés du Pacifique, dont Makatea, en Polynésie française. Un ancien fond de lagon y forme un plateau terrestre ceint d’un anneau corallien érodé. 〔1, 3〕
+Des atolls coralliens se développent sur des reliefs volcaniques sous-marins. La [roche](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md) calcaire de leur plate-forme contient notamment des squelettes de coraux et de foraminifères, de petits organismes marins. Les alternances de périodes glaciaires et interglaciaires ont fait varier le niveau marin et remodelé ces plates-formes. Le relief d’un atoll n’est pas toujours bas : une étude de biogéographie publiée en 2018 dans Ecology and Evolution décrit des atolls soulevés du Pacifique, dont Makatea, en Polynésie française. Un ancien fond de lagon y forme un plateau terrestre ceint d’un anneau corallien érodé. 〔1, 3〕
 
 ## Habitats et usages du lagon
 

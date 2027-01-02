@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Mécanismes](../../../../../navigation/techniques/mecanismes.md)
 
-La gravure sur bois est une technique d’estampe qui consiste à creuser une planche de bois, puis à imprimer l’image à partir des reliefs encrés. Elle relève de l’impression en relief : l’encre est transférée depuis les parties laissées à hauteur de la surface. La planche gravée est la matrice ; l’image obtenue par impression est l’estampe. 〔1, 2〕
+La gravure sur bois est une technique d’estampe qui consiste à creuser une planche de [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md), puis à imprimer l’image à partir des reliefs encrés. Elle relève de l’impression en relief : l’encre est transférée depuis les parties laissées à hauteur de la surface. La planche gravée est la matrice ; l’image obtenue par impression est l’estampe. 〔1, 2〕
 
 ## Taille de la matrice
 

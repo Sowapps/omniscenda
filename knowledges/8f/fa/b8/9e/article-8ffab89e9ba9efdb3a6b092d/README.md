@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Conservation](../../../../../navigation/alimentation/conservation.md)
 
-Le fumage alimentaire consiste à exposer un aliment, surtout du poisson ou de la viande, à la fumée produite par la combustion partielle du bois. Il sert à prolonger la conservation, en réduisant l'humidité et la charge en micro-organismes, et à modifier le goût, l'arôme et l'aspect. On distingue surtout le fumage à froid, qui évite de cuire l'aliment, et le fumage à chaud, qui le cuit. La fumée apporte des composés aromatiques, mais le procédé peut aussi former des substances cancérogènes, ce qui en fait un sujet de sécurité sanitaire. 〔1, 2〕
+Le fumage alimentaire consiste à exposer un aliment, surtout du poisson ou de la viande, à la fumée produite par la combustion partielle du [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md). Il sert à prolonger la conservation, en réduisant l'humidité et la charge en micro-organismes, et à modifier le goût, l'arôme et l'aspect. On distingue surtout le fumage à froid, qui évite de cuire l'aliment, et le fumage à chaud, qui le cuit. La fumée apporte des composés aromatiques, mais le procédé peut aussi former des substances cancérogènes, ce qui en fait un sujet de sécurité sanitaire. 〔1, 2〕
 
 ## À froid, à chaud ou jusqu'au séchage
 

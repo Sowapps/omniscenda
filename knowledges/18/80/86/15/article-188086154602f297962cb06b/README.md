@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Repérage](../../../../../navigation/geographie/reperage.md)
 
-La cartographie est la discipline qui conçoit et réalise des cartes pour représenter l’espace et la répartition des phénomènes qui s’y produisent. Elle est étroitement liée à la géographie, où la carte sert à la fois à analyser l’organisation de l’espace et à communiquer les résultats de cette analyse. Selon le sujet et l’échelle choisis, une carte peut montrer les détails d’un territoire ou donner une vue d’ensemble d’un phénomène sur une étendue plus vaste. 〔1, 2, 3〕
+La cartographie est la discipline qui conçoit et réalise des cartes pour représenter l’espace et la répartition des phénomènes qui s’y produisent. Elle est étroitement liée à la géographie, où la [carte](../../../../../ca/b6/52/28/article-cab65228172ff9bc3dd5e5f2/README.md) sert à la fois à analyser l’organisation de l’espace et à communiquer les résultats de cette analyse. Selon le sujet et l’échelle choisis, une carte peut montrer les détails d’un territoire ou donner une vue d’ensemble d’un phénomène sur une étendue plus vaste. 〔1, 2, 3〕
 
 ## Concevoir une carte
 

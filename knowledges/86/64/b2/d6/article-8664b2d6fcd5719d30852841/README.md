@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Énergie](../../../../../navigation/climat/energie.md)
 
-L’énergie marémotrice est une énergie marine renouvelable qui exploite les [marées](../../../../../fa/3d/47/8c/article-fa3d478c762526177622887c/README.md) pour produire de l’électricité. Elle peut être tirée d’une différence de niveau entre la mer et un bassin, ou du mouvement de l’eau dans les courants de marée. Les installations vont de centrales à barrage, comme celle de la Rance en Bretagne, à des parcs de turbines immergées, comme MeyGen dans le détroit du Pentland, en Écosse. 〔1, 2, 3, 4, 5〕
+L’énergie marémotrice est une énergie marine renouvelable qui exploite les [marées](../../../../../fa/3d/47/8c/article-fa3d478c762526177622887c/README.md) pour produire de l’électricité. Elle peut être tirée d’une différence de niveau entre la mer et un bassin, ou du mouvement de l’eau dans les [courants de marée](../../../../../9b/5f/0b/62/article-9b5f0b626d1c0401830dad51/README.md). Les installations vont de centrales à barrage, comme celle de la Rance en Bretagne, à des parcs de turbines immergées, comme MeyGen dans le détroit du Pentland, en Écosse. 〔1, 2, 3, 4, 5〕
 
 ## Rythme des marées
 

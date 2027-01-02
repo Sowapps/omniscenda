@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Calendriers](../../../../../navigation/astronomie/calendriers.md)
 
-Un jour bissextile est un jour supplémentaire inséré dans une année bissextile : c’est un jour intercalaire. Dans le calendrier grégorien, il porte la date du 29 février et fait passer la durée de l’année de 365 à 366 jours. 〔1, 2〕
+Un jour bissextile est un jour supplémentaire inséré dans une année bissextile : c’est un jour intercalaire. Dans le [calendrier grégorien](../../../../../cd/81/b0/9e/article-cd81b09eb6a30b032dfe5954/README.md), il porte la date du 29 février et fait passer la durée de l’année de 365 à 366 jours. 〔1, 2〕
 
 ## Rôle dans le calendrier
 
-Une année civile ordinaire est un peu plus courte que l’année tropique, qui correspond au cycle des saisons. Sans correction, les équinoxes et les solstices se décaleraient progressivement dans le calendrier. L’ajout périodique d’un jour rapproche la durée moyenne de l’année civile de celle du cycle saisonnier, sans les rendre exactement égales. 〔1, 2〕
+Une année civile ordinaire est un peu plus courte que l’année tropique, qui correspond au cycle des saisons. Sans correction, les [équinoxes](../../../../../24/59/a8/d8/article-2459a8d87143e0b29cf131d4/README.md) et les [solstices](../../../../../ad/ad/cc/7c/article-adadcc7cb9bf600f9bb70b36/README.md) se décaleraient progressivement dans le calendrier. L’ajout périodique d’un jour rapproche la durée moyenne de l’année civile de celle du cycle saisonnier, sans les rendre exactement égales. 〔1, 2〕
 
 ## Place en février et fréquence
 
@@ -14,7 +14,7 @@ Le jour intercalaire est placé à la fin de février, qui compte alors 29 jours
 
 ## Origine du terme et de la règle
 
-Dans le décompte romain, le jour intercalaire du calendrier julien résultait de la répétition du jour appelé « sixième jour avant le premier mars ». Le latin bis sextus, « deux fois sixième », est à l’origine de l’adjectif « bissextile ». La règle julienne prévoyait l’ajout d’un jour tous les quatre ans. La réforme grégorienne de 1582 a réduit la fréquence des ajouts pour freiner le décalage entre le calendrier et les saisons. 〔2, 1〕
+Dans le décompte romain, le jour intercalaire du [calendrier julien](../../../../../1e/74/33/62/article-1e743362dd26b05fc9c96931/README.md) résultait de la répétition du jour appelé « sixième jour avant le premier mars ». Le latin bis sextus, « deux fois sixième », est à l’origine de l’adjectif « bissextile ». La règle julienne prévoyait l’ajout d’un jour tous les quatre ans. La réforme grégorienne de 1582 a réduit la fréquence des ajouts pour freiner le décalage entre le calendrier et les saisons. 〔2, 1〕
 
 ## Sources
 

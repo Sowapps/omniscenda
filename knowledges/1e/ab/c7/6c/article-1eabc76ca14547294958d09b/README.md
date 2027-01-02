@@ -10,7 +10,7 @@ Le roman se forme progressivement à partir de traditions architecturales déjà
 
 ## Arcs, voûtes et supports
 
-Certaines églises romanes sont couvertes d’une charpente en bois, d’autres de voûtes en pierre. Les voûtes en berceau peuvent avoir un profil en plein cintre ou un profil brisé, dans lequel deux arcs se rejoignent en pointe. On trouve aussi des voûtes d’arêtes. Le poids d’une voûte de pierre produit une poussée oblique dont la composante horizontale tend à écarter les murs. Des murs épais renforcés par des contreforts, renforts saillants à l’extérieur, peuvent s’opposer à cet écartement. 〔2〕
+Certaines églises romanes sont couvertes d’une charpente en [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md), d’autres de voûtes en pierre. Les voûtes en berceau peuvent avoir un profil en plein cintre ou un profil brisé, dans lequel deux arcs se rejoignent en pointe. On trouve aussi des voûtes d’arêtes. Le poids d’une voûte de pierre produit une poussée oblique dont la composante horizontale tend à écarter les murs. Des murs épais renforcés par des contreforts, renforts saillants à l’extérieur, peuvent s’opposer à cet écartement. 〔2〕
 
 ## Plans et usages des églises
 

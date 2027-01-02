@@ -10,7 +10,7 @@ La pizza new-yorkaise est ronde et nettement plus grande qu'une pizza individuel
 
 ## Pâte et cuisson
 
-La pâte est traditionnellement étirée à la main. Wikipédia attribue la texture de la croûte à une farine à pain riche en gluten, le réseau de [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md) qui rend une pâte élastique. Le guide de Yahoo signale aussi l'ajout de sucre et d'huile, qui l'éloigne des recettes italiennes et aide la croûte à rester à la fois pliable et croustillante. Le même guide oppose deux cuissons. La pizza napolitaine passe dans un four à bois très chaud, qui tachette la croûte de noir. La pizza new-yorkaise cuit dans un four à gaz moins chaud, qui la dore de façon régulière. Cette opposition décrit la version courante, car des pizzerias de la ville utilisent aussi des fours à bois ou à charbon. 〔1, 2, 3〕
+La pâte est traditionnellement étirée à la main. Wikipédia attribue la texture de la croûte à une farine à pain riche en gluten, le réseau de [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md) qui rend une pâte élastique. Le guide de Yahoo signale aussi l'ajout de sucre et d'huile, qui l'éloigne des recettes italiennes et aide la croûte à rester à la fois pliable et croustillante. Le même guide oppose deux cuissons. La pizza napolitaine passe dans un four à [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md) très chaud, qui tachette la croûte de noir. La pizza new-yorkaise cuit dans un four à gaz moins chaud, qui la dore de façon régulière. Cette opposition décrit la version courante, car des pizzerias de la ville utilisent aussi des fours à bois ou à charbon. 〔1, 2, 3〕
 
 ## Des origines révisées
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Bases de la biologie](../../../../../navigation/biologie/bases-de-la-biologie.md)
 
-Les échantillons biologiques sont des portions de matière d’origine vivante prélevées pour la recherche ou l’analyse médicale. Ils se distinguent des autres échantillons par la nature du matériau dont ils proviennent : il peut s’agir, par exemple, de sang, d’urine ou d’un fragment de tissu. Leur usage ne se limite pas à la médecine humaine : une mini-revue publiée en 2026 dans Frontiers in Veterinary Science décrit une archive de prélèvements de chiens et de chats destinée à la recherche vétérinaire. 〔1, 2, 3, 4〕
+Les échantillons biologiques sont des portions de matière d’origine vivante prélevées pour la recherche ou l’analyse médicale. Ils se distinguent des autres échantillons par la nature du matériau dont ils proviennent : il peut s’agir, par exemple, de sang, d’urine ou d’un fragment de [tissu](../../../../../f8/66/d5/be/article-f866d5be004f240ce9f94176/README.md). Leur usage ne se limite pas à la médecine humaine : une mini-revue publiée en 2026 dans Frontiers in Veterinary Science décrit une archive de prélèvements de chiens et de chats destinée à la recherche vétérinaire. 〔1, 2, 3, 4〕
 
 ## Matériau d’origine et prélèvement
 
@@ -14,7 +14,7 @@ La phase préanalytique couvre les étapes qui précèdent la mesure ou l’exam
 
 ## Conservation et traçabilité
 
-Les conditions de préparation et de conservation comptent parce qu’elles peuvent modifier ce que l’analyse révèle de l’ADN, de l’ARN ou des protéines. Dans une étude publiée en 2022 dans The Journal of Pathology: Clinical Research, la banque de tissus de Berne a documenté, pour des pièces chirurgicales, plusieurs intervalles avant la fixation : du blocage de la circulation sanguine dans le tissu à son retrait, puis du retrait au début de la fixation. Elle a aussi suivi la durée de la fixation, un traitement destiné à préserver le tissu. Ces informations décrivent l’histoire de l’échantillon avant son analyse et servent aussi à suivre le fonctionnement de la banque. 〔2, 3〕
+Les conditions de préparation et de conservation comptent parce qu’elles peuvent modifier ce que l’analyse révèle de l’[ADN](../../../../../54/9c/66/a0/article-549c66a012cfbe374e15e956/README.md), de l’[ARN](../../../../../79/6b/e6/04/article-796be60418ed22a7d6db8fa0/README.md) ou des [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md). Dans une étude publiée en 2022 dans The Journal of Pathology: Clinical Research, la banque de tissus de Berne a documenté, pour des pièces chirurgicales, plusieurs intervalles avant la fixation : du blocage de la circulation sanguine dans le tissu à son retrait, puis du retrait au début de la fixation. Elle a aussi suivi la durée de la fixation, un traitement destiné à préserver le tissu. Ces informations décrivent l’histoire de l’échantillon avant son analyse et servent aussi à suivre le fonctionnement de la banque. 〔2, 3〕
 
 ## Collections de recherche et réutilisation
 

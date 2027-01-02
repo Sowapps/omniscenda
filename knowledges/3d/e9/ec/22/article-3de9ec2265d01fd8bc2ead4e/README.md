@@ -6,7 +6,7 @@ En [biologie moléculaire](../../../../../82/a8/01/b5/article-82a801b5cbe461db08
 
 ## De la cellule à l’organisme
 
-Un protéome cellulaire se rapporte à une cellule ; un protéome tissulaire, à un tissu qui peut réunir plusieurs types de cellules ; le protéome d’un organisme a pour périmètre l’organisme entier. Une mesure sur un tissu homogénéisé donne un profil global : elle ne révèle pas à elle seule quelles cellules contiennent chaque protéine et peut masquer des variations opposées entre types cellulaires. À l’échelle de l’organisme, une carte qui rassemble des observations faites dans plusieurs organes n’est pas nécessairement exhaustive. Ainsi, l’étude publiée en 2015 dans PLoS ONE sur le macaque rhésus présente son inventaire comme une ébauche, construite à partir d’échantillons d’organes. 〔4, 5〕
+Un protéome cellulaire se rapporte à une cellule ; un protéome tissulaire, à un tissu qui peut réunir plusieurs [types de cellules](../../../../../7d/c2/52/40/article-7dc25240004a5eb3b4913ef0/README.md) ; le protéome d’un organisme a pour périmètre l’organisme entier. Une mesure sur un tissu homogénéisé donne un profil global : elle ne révèle pas à elle seule quelles cellules contiennent chaque protéine et peut masquer des variations opposées entre types cellulaires. À l’échelle de l’organisme, une carte qui rassemble des observations faites dans plusieurs organes n’est pas nécessairement exhaustive. Ainsi, l’étude publiée en 2015 dans PLoS ONE sur le macaque rhésus présente son inventaire comme une ébauche, construite à partir d’échantillons d’organes. 〔4, 5〕
 
 ## Un ensemble dynamique
 

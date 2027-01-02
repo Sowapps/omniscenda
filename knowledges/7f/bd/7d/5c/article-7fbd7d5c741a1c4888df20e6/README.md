@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Eau](../../../../../navigation/eau/README.md) · [Cycle de l’eau](../../../../../navigation/eau/cycle.md)
 
-Le cycle de l’eau, ou cycle hydrologique, est la circulation naturelle de l’eau entre les océans, l’atmosphère et les continents. À l’échelle de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), il relie des réservoirs où l’eau séjourne à des processus qui la transportent ou la font changer d’état. Il ne s’agit pas d’un trajet unique : l’eau peut, par exemple, passer de l’océan à l’atmosphère et retomber en mer sans transiter par les continents. L’[hydrologie](../../../../../79/a5/fc/77/article-79a5fc77d0feebb8303008cb/README.md) étudie notamment ces échanges et la variation des réserves d’eau. 〔1, 2〕
+Le cycle de l’eau, ou cycle hydrologique, est la circulation naturelle de l’eau entre les océans, l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) et les continents. À l’échelle de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), il relie des réservoirs où l’eau séjourne à des processus qui la transportent ou la font changer d’état. Il ne s’agit pas d’un trajet unique : l’eau peut, par exemple, passer de l’océan à l’atmosphère et retomber en mer sans transiter par les continents. L’[hydrologie](../../../../../79/a5/fc/77/article-79a5fc77d0feebb8303008cb/README.md) étudie notamment ces échanges et la variation des réserves d’eau. 〔1, 2〕
 
 ## Échanges avec l’atmosphère
 
@@ -10,7 +10,7 @@ L’énergie solaire permet à l’eau liquide de s’évaporer. Sur les contine
 
 ## Réserves et chemins de l’eau
 
-Selon l’U.S. Geological Survey, les océans contiennent 96 % de l’eau terrestre. Sur les continents, une partie de l’eau est stockée sous forme de neige ou de glace ; la fonte la remet en circulation. L’eau liquide peut ruisseler vers les cours d’eau, qui peuvent la ramener à l’océan. Une partie de l’eau douce est stockée en surface, notamment dans les lacs. L’eau peut aussi s’infiltrer dans le sol et alimenter les nappes souterraines, dans les pores et les fissures des roches. L’eau souterraine peut ensuite ressortir par une source, alimenter une rivière ou rejoindre directement l’océan. 〔1, 5〕
+Selon l’U.S. Geological Survey, les océans contiennent 96 % de l’eau terrestre. Sur les continents, une partie de l’eau est stockée sous forme de neige ou de glace ; la fonte la remet en circulation. L’eau liquide peut ruisseler vers les cours d’eau, qui peuvent la ramener à l’océan. Une partie de l’eau douce est stockée en surface, notamment dans les lacs. L’eau peut aussi s’infiltrer dans le sol et alimenter les nappes souterraines, dans les pores et les fissures des [roches](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md). L’eau souterraine peut ensuite ressortir par une source, alimenter une rivière ou rejoindre directement l’océan. 〔1, 5〕
 
 ## Mesure des flux
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Œuvres littéraires](../../../../../navigation/arts/oeuvres-litteraires.md)
 
-Les arts du livre regroupent les pratiques artistiques et artisanales qui donnent au livre sa forme matérielle, notamment la typographie, l’impression d’images et la reliure. La composition de caractères en métal ou en bois pour l’impression est un exemple de pratique typographique. Ces arts s’intéressent au livre comme objet : à ce que l’on voit sur la page, mais aussi à la manière dont les pages sont assemblées. 〔1, 2, 3〕
+Les arts du livre regroupent les pratiques artistiques et artisanales qui donnent au livre sa forme matérielle, notamment la typographie, l’impression d’images et la reliure. La composition de caractères en métal ou en [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md) pour l’impression est un exemple de pratique typographique. Ces arts s’intéressent au livre comme objet : à ce que l’on voit sur la page, mais aussi à la manière dont les pages sont assemblées. 〔1, 2, 3〕
 
 ## Caractères et images
 

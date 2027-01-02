@@ -30,7 +30,7 @@ Une crème solaire contient des filtres qui réduisent la quantité d'UV reçue 
 
 ## Repères historiques
 
-La crème solaire moderne est née de la physique du rayonnement. La revue de 2024 de Skin Health and Disease attribue la découverte des ultraviolets à Johann Wilhelm Ritter, en 1801. Dans les années 1920, les scientifiques Karl Hausser et Wilhelm Vahle ont montré que les UVA font bronzer et qu'une exposition prolongée aux UVB provoque le coup de soleil. Toujours selon cette revue, ce résultat les a conduits à mettre au point l'une des premières crèmes solaires commerciales, à base de filtres contre les UVB. D'autres produits ont suivi, dont Ambre Solaire, de L'Oréal, qui contenait du PABA, un filtre organique ancien. Ce récit concerne les crèmes. Il ne retrace pas l'usage, distinct, de l'ombre, des coiffures ou des vêtements pour s'abriter du soleil. 〔4〕
+La crème solaire moderne est née de la [physique](../../../../../1c/80/6a/e6/article-1c806ae6da7b9a11368e4ee6/README.md) du rayonnement. La revue de 2024 de Skin Health and Disease attribue la découverte des ultraviolets à Johann Wilhelm Ritter, en 1801. Dans les années 1920, les scientifiques Karl Hausser et Wilhelm Vahle ont montré que les UVA font bronzer et qu'une exposition prolongée aux UVB provoque le coup de soleil. Toujours selon cette revue, ce résultat les a conduits à mettre au point l'une des premières crèmes solaires commerciales, à base de filtres contre les UVB. D'autres produits ont suivi, dont Ambre Solaire, de L'Oréal, qui contenait du PABA, un filtre organique ancien. Ce récit concerne les crèmes. Il ne retrace pas l'usage, distinct, de l'ombre, des coiffures ou des vêtements pour s'abriter du soleil. 〔4〕
 
 ## Ce que l'on sait de l'efficacité
 

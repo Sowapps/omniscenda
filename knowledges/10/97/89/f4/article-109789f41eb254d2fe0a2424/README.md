@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Observations](../../../../../navigation/climat/observations.md)
 
-L’échelle de Beaufort est une échelle météorologique qui classe la force du vent en treize degrés, de 0 à 12. Conçue pour la navigation, elle permet d’estimer cette force à partir des effets du vent sur la mer. Des repères existent aussi à terre. Dans l’échelle moderne, chaque degré correspond à une plage de [vitesses](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) du vent moyen. 〔1, 2, 3〕
+L’échelle de Beaufort est une échelle météorologique qui classe la force du [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) en treize degrés, de 0 à 12. Conçue pour la navigation, elle permet d’estimer cette force à partir des effets du vent sur la mer. Des repères existent aussi à terre. Dans l’échelle moderne, chaque degré correspond à une plage de [vitesses](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) du vent moyen. 〔1, 2, 3〕
 
 ## Origine maritime
 

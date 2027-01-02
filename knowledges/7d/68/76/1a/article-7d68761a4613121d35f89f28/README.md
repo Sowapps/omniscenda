@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Objets célestes](../../../../../navigation/astronomie/objets-celestes.md)
 
-Un événement astronomique est un phénomène impliquant des objets célestes et qui se produit à un moment donné ou au cours d’un intervalle de temps. Il peut s’agir d’une configuration passagère, comme une éclipse solaire vue depuis la Terre, ou d’un changement physique, comme l’explosion d’une étoile dans une galaxie lointaine. L’étoile, le Soleil ou la Lune sont des objets ; l’explosion ou l’éclipse, des événements. 〔1, 2, 3〕
+Un événement astronomique est un phénomène impliquant des objets célestes et qui se produit à un moment donné ou au cours d’un intervalle de temps. Il peut s’agir d’une configuration passagère, comme une [éclipse solaire](../../../../../a2/40/88/04/article-a2408804ee3d03fa48dca136/README.md) vue depuis la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), ou d’un changement physique, comme l’explosion d’une [étoile](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md) dans une [galaxie](../../../../../e3/c1/10/fa/article-e3c110fa22d459185e82652d/README.md) lointaine. L’étoile, le [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) ou la [Lune](../../../../../91/4d/76/3e/article-914d763e7e371008c1d8bc66/README.md) sont des objets ; l’explosion ou l’éclipse, des événements. 〔1, 2, 3〕
 
 ## Éclipses et lieux d’observation
 
@@ -10,7 +10,7 @@ Lors d’une éclipse solaire, la Lune passe devant le Soleil et projette son om
 
 ## Prévision et datation
 
-Une éclipse solaire est un type de phénomène ; celle du 20 mars 2015 en est une occurrence. Pour un lieu donné, le premier contact a lieu lorsque les bords apparents de la Lune et du Soleil se touchent pour la première fois. Lors d’une éclipse partielle, le maximum correspond au moment où la Lune masque la plus grande fraction du disque solaire. Lors d’une éclipse totale, le disque reste entièrement masqué entre le début et la fin de la totalité. Les horaires de ces étapes se calculent à l’avance à partir des orbites. Une carte d’Edmund Halley représente le trajet de l’ombre lunaire pour l’éclipse totale du 22 avril 1715, date exprimée dans le calendrier julien. Connaître les horaires de l’éclipse ne suffit toutefois pas à garantir qu’elle sera visible : la couverture nuageuse peut gêner l’observation. 〔4, 1, 5〕
+Une éclipse solaire est un type de phénomène ; celle du 20 mars 2015 en est une occurrence. Pour un lieu donné, le premier contact a lieu lorsque les bords apparents de la Lune et du Soleil se touchent pour la première fois. Lors d’une éclipse partielle, le maximum correspond au moment où la Lune masque la plus grande fraction du disque solaire. Lors d’une éclipse totale, le disque reste entièrement masqué entre le début et la fin de la totalité. Les horaires de ces étapes se calculent à l’avance à partir des orbites. Une [carte](../../../../../ca/b6/52/28/article-cab65228172ff9bc3dd5e5f2/README.md) d’Edmund Halley représente le trajet de l’ombre lunaire pour l’éclipse totale du 22 avril 1715, date exprimée dans le [calendrier julien](../../../../../1e/74/33/62/article-1e743362dd26b05fc9c96931/README.md). Connaître les horaires de l’éclipse ne suffit toutefois pas à garantir qu’elle sera visible : la couverture nuageuse peut gêner l’observation. 〔4, 1, 5〕
 
 ## Détection des explosions stellaires
 
@@ -18,7 +18,7 @@ Une explosion stellaire lointaine peut être repérée par le signal lumineux pa
 
 ## Une expérience naturelle
 
-La diminution prévisible du rayonnement solaire pendant une éclipse permet d’étudier la réponse de l’atmosphère à cette perturbation. En 2015, des ballons météorologiques ont emporté des capteurs au-dessus des nuages pour mesurer les variations de rayonnement. Au Royaume-Uni, le projet participatif National Eclipse Weather Experiment a aussi mobilisé des écoles pour recueillir des mesures au sol. L’analyse publiée en 2016 par l’équipe du projet indique un refroidissement pendant l’éclipse au Royaume-Uni. Elle souligne toutefois que, pour les nuages, le passage simultané d’un front météorologique complique l’attribution des changements à l’éclipse. 〔4, 1, 2, 5〕
+La diminution prévisible du rayonnement solaire pendant une éclipse permet d’étudier la réponse de l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) à cette perturbation. En 2015, des ballons météorologiques ont emporté des capteurs au-dessus des nuages pour mesurer les variations de rayonnement. Au Royaume-Uni, le projet participatif National Eclipse Weather Experiment a aussi mobilisé des écoles pour recueillir des mesures au sol. L’analyse publiée en 2016 par l’équipe du projet indique un refroidissement pendant l’éclipse au Royaume-Uni. Elle souligne toutefois que, pour les nuages, le passage simultané d’un front météorologique complique l’attribution des changements à l’éclipse. 〔4, 1, 2, 5〕
 
 ## Sources
 

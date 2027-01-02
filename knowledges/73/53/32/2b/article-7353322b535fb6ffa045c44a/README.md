@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Civilisations](../../../../../navigation/histoire/civilisations.md)
 
-L’Égypte antique est une civilisation qui s’est développée dans le nord-est de l’Afrique, le long de la vallée du [Nil](../../../../../13/9c/96/3d/article-139c963d58a09f0644c66460/README.md) et dans son [delta](../../../../../52/48/c8/ad/article-5248c8adf4b106783c670966/README.md). Son histoire s’étend sur plusieurs millénaires. Elle est marquée par le pouvoir des pharaons, les souverains de l’Égypte, et par une agriculture étroitement liée aux crues du Nil. Sous les dynasties successives, l’exercice du pouvoir et l’étendue des territoires gouvernés ont varié. 〔1, 2, 3, 4〕
+L’Égypte antique est une civilisation qui s’est développée dans le nord-est de l’[Afrique](../../../../../a1/50/43/13/article-a15043132da896f5a3e88ee8/README.md), le long de la vallée du [Nil](../../../../../13/9c/96/3d/article-139c963d58a09f0644c66460/README.md) et dans son [delta](../../../../../52/48/c8/ad/article-5248c8adf4b106783c670966/README.md). Son histoire s’étend sur plusieurs millénaires. Elle est marquée par le pouvoir des pharaons, les souverains de l’Égypte, et par une agriculture étroitement liée aux crues du Nil. Sous les dynasties successives, l’exercice du pouvoir et l’étendue des territoires gouvernés ont varié. 〔1, 2, 3, 4〕
 
 ## Le Nil et l’agriculture
 

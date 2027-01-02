@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-La mer Méditerranée est une mer presque fermée située entre l’Europe, l’Afrique et l’Asie. À l’ouest, le détroit de Gibraltar la relie à l’océan [Atlantique](../../../../../fc/66/cf/e6/article-fc66cfe66b4adb1034cf54de/README.md). Sa profondeur moyenne est de 1 460 m, selon la synthèse publiée en 2010 dans PLoS ONE. Ses deux grands bassins couvrent ensemble environ 2,5 millions de km². 〔1, 2, 3〕
+La mer Méditerranée est une mer presque fermée située entre l’Europe, l’[Afrique](../../../../../a1/50/43/13/article-a15043132da896f5a3e88ee8/README.md) et l’Asie. À l’ouest, le détroit de Gibraltar la relie à l’océan [Atlantique](../../../../../fc/66/cf/e6/article-fc66cfe66b4adb1034cf54de/README.md). Sa profondeur moyenne est de 1 460 m, selon la synthèse publiée en 2010 dans PLoS ONE. Ses deux grands bassins couvrent ensemble environ 2,5 millions de km². 〔1, 2, 3〕
 
 ## Bassins et circulation des eaux
 

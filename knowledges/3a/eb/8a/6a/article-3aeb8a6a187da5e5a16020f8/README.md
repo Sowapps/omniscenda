@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-La Dentellière représente une femme occupée à faire de la dentelle. Johannes Vermeer a peint cette scène vers 1669-1670, à l’huile sur une petite toile collée sur bois. Le peintre néerlandais (1632-1675) y montre le travail aux fuseaux, de petites bobines qui servent à croiser et à tordre les fils autour d’épingles. La jeune femme en tient une paire dans la main gauche pendant qu’elle place une épingle. 〔1, 2, 3〕
+La Dentellière représente une femme occupée à faire de la dentelle. Johannes Vermeer a peint cette scène vers 1669-1670, à l’huile sur une petite toile collée sur [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md). Le peintre néerlandais (1632-1675) y montre le travail aux fuseaux, de petites bobines qui servent à croiser et à tordre les fils autour d’épingles. La jeune femme en tient une paire dans la main gauche pendant qu’elle place une épingle. 〔1, 2, 3〕
 
 ## Des fils au premier plan
 

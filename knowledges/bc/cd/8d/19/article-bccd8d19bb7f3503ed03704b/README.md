@@ -6,7 +6,7 @@ Le clavecin est un instrument de musique à clavier et à cordes pincées. La to
 
 ## De la touche à la corde
 
-Quand on enfonce une touche, son extrémité arrière se relève et soulève un ou plusieurs sautereaux. Chacune de ces petites pièces verticales porte un bec, aussi appelé plectre, qui pince une corde métallique. La table d’harmonie, montée dans la caisse en bois, transmet les vibrations des cordes à l’air et rend le son plus audible. Contrairement à ce qui se passe au piano, appuyer plus fort sur une touche ne permet pas de jouer plus fort. 〔3, 1, 2〕
+Quand on enfonce une touche, son extrémité arrière se relève et soulève un ou plusieurs sautereaux. Chacune de ces petites pièces verticales porte un bec, aussi appelé plectre, qui pince une corde métallique. La table d’harmonie, montée dans la caisse en [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md), transmet les vibrations des cordes à l’air et rend le son plus audible. Contrairement à ce qui se passe au piano, appuyer plus fort sur une touche ne permet pas de jouer plus fort. 〔3, 1, 2〕
 
 ## Claviers et jeux de cordes
 

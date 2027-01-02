@@ -6,7 +6,7 @@ Un accord de paix est un acte diplomatique négocié entre les parties à un con
 
 ## Parties et médiation
 
-Les parties au conflit négocient les engagements qu’elles sont disposées à prendre. Dans un conflit interne, il peut s’agir du gouvernement et de groupes armés qui le combattent. Lorsqu’un tiers intervient pour faciliter les négociations, on parle de médiation. Le guide de l’Organisation des Nations unies sur la médiation insiste sur le consentement des parties et sur l’impartialité du médiateur. Il recommande aussi de tenir compte des besoins et des points de vue d’autres acteurs de la société : faire entendre ces acteurs dans les pourparlers ne revient pas à en faire des parties au conflit. 〔1, 4〕
+Les parties au conflit négocient les engagements qu’elles sont disposées à prendre. Dans un conflit interne, il peut s’agir du gouvernement et de groupes armés qui le combattent. Lorsqu’un tiers intervient pour faciliter les négociations, on parle de médiation. Le guide de l’[Organisation des Nations unies](../../../../../28/ab/23/85/article-28ab23853f79a692ffdb7907/README.md) sur la médiation insiste sur le consentement des parties et sur l’impartialité du médiateur. Il recommande aussi de tenir compte des besoins et des points de vue d’autres acteurs de la société : faire entendre ces acteurs dans les pourparlers ne revient pas à en faire des parties au conflit. 〔1, 4〕
 
 ## Cessez-le-feu et règlement
 

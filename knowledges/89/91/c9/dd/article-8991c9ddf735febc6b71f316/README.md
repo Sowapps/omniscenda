@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Optique](../../../../../navigation/physique/optique.md)
 
-En physique, un corps noir est un objet idéal qui absorbe tout le rayonnement électromagnétique qu’il reçoit, quelle qu’en soit la fréquence, sans en réfléchir ni en transmettre. Son spectre d’émission thermique, c’est-à-dire la répartition du rayonnement émis selon la fréquence ou la longueur d’onde, ne dépend que de sa température. Ce modèle sert de référence pour décrire le rayonnement thermique des objets réels. 〔1, 2, 3〕
+En [physique](../../../../../1c/80/6a/e6/article-1c806ae6da7b9a11368e4ee6/README.md), un corps noir est un objet idéal qui absorbe tout le rayonnement électromagnétique qu’il reçoit, quelle qu’en soit la fréquence, sans en réfléchir ni en transmettre. Son spectre d’émission thermique, c’est-à-dire la répartition du rayonnement émis selon la fréquence ou la longueur d’onde, ne dépend que de sa température. Ce modèle sert de référence pour décrire le rayonnement thermique des objets réels. 〔1, 2, 3〕
 
 ## De l’absorption à l’émission
 

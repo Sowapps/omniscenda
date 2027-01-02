@@ -6,7 +6,7 @@ Un métier à tisser est un dispositif de fabrication textile qui maintient les 
 
 ## De la chaîne au tissu
 
-La chaîne est tendue pour que ses fils puissent être séparés en deux nappes. L’ouverture entre ces nappes, appelée foule, laisse passer la trame. En changeant les fils de chaîne qui se trouvent au-dessus ou au-dessous de la trame d’un passage au suivant, on règle leur ordre d’entrecroisement, appelé armure. La chaîne et la trame entrent ainsi dans la composition du tissu : elles ne sont pas des pièces du métier. Sur le métier à sangle dorsale étudié dans les hautes terres du Chiapas, au Mexique, la navette est une baguette autour de laquelle la trame est enroulée. Après le passage de la navette, une lame de bois sert à tasser la trame contre le tissu déjà formé. 〔1, 3, 2〕
+La chaîne est tendue pour que ses fils puissent être séparés en deux nappes. L’ouverture entre ces nappes, appelée foule, laisse passer la trame. En changeant les fils de chaîne qui se trouvent au-dessus ou au-dessous de la trame d’un passage au suivant, on règle leur ordre d’entrecroisement, appelé armure. La chaîne et la trame entrent ainsi dans la composition du tissu : elles ne sont pas des pièces du métier. Sur le métier à sangle dorsale étudié dans les hautes terres du Chiapas, au Mexique, la navette est une baguette autour de laquelle la trame est enroulée. Après le passage de la navette, une lame de [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md) sert à tasser la trame contre le tissu déjà formé. 〔1, 3, 2〕
 
 ## Métiers manuels et traces anciennes
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-Le vent solaire est un flux de particules chargées qui s’échappe en permanence de la couronne, la couche externe de l’atmosphère du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Ce plasma se compose surtout de protons, d’électrons et de noyaux d’hélium ; il emporte avec lui le champ magnétique interplanétaire. Au-delà de la couronne, sa [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) atteint couramment plusieurs centaines de kilomètres par [seconde](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md). Il remplit l’héliosphère, la région de l’espace façonnée par son expansion autour du Soleil. 〔1, 2, 3〕
+Le vent solaire est un flux de [particules chargées](../../../../../d0/3f/26/f6/article-d03f26f6c2f72232e15c45d4/README.md) qui s’échappe en permanence de la couronne, la couche externe de l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md). Ce plasma se compose surtout de protons, d’électrons et de noyaux d’hélium ; il emporte avec lui le champ magnétique interplanétaire. Au-delà de la couronne, sa [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) atteint couramment plusieurs centaines de kilomètres par [seconde](../../../../../c1/f4/3f/19/article-c1f43f19f527c07e0954eb22/README.md). Il remplit l’héliosphère, la région de l’espace façonnée par son expansion autour du Soleil. 〔1, 2, 3〕
 
 ## Un flux continu mais variable
 

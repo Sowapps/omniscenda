@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Paysages](../../../../../navigation/geographie/paysages.md)
 
-En [géomorphologie](../../../../../26/fd/cd/bd/article-26fdcdbdafd8baea0394687d/README.md), l’érosion est le processus par lequel des roches et des sols sont usés ou enlevés de leur emplacement. L’eau, le vent et les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) comptent parmi ses agents. Le phénomène s’observe aussi bien sur une parcelle soumise à une averse qu’à l’échelle de vallées et de massifs dont il contribue à façonner le relief. 〔1, 2, 3, 4〕
+En [géomorphologie](../../../../../26/fd/cd/bd/article-26fdcdbdafd8baea0394687d/README.md), l’érosion est le processus par lequel des [roches](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md) et des sols sont usés ou enlevés de leur emplacement. L’eau, le [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) et les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) comptent parmi ses agents. Le phénomène s’observe aussi bien sur une parcelle soumise à une averse qu’à l’échelle de vallées et de massifs dont il contribue à façonner le relief. 〔1, 2, 3, 4〕
 
 ## Usure, enlèvement et dépôt
 

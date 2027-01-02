@@ -10,7 +10,7 @@ Le hautboïste prend l’anche elle-même entre les lèvres. C’est ce qui dist
 
 ## De la chalemie au clétage moderne
 
-Le guide du facteur Yamaha situe l’apparition du hautbois vers le milieu du XVIIe siècle en France, dans la continuité d’instruments à anche double comme la chalemie. Le hautbois se distingue notamment de celle-ci par son corps en plusieurs pièces et par l’abandon de la pirouette, un appui en bois placé sous l’anche. Les premiers hautbois n’avaient que deux ou trois clés. À partir de la fin du XVIIIe siècle, l’ajout de clés facilite le jeu des demi-tons. À la fin du XIXe siècle apparaît en France le système dit « conservatoire », devenu le plus répandu selon Yamaha. Il coexiste avec d’autres modèles, dont le hautbois viennois, utilisé notamment par l’Orchestre philharmonique de Vienne. 〔4, 3〕
+Le guide du facteur Yamaha situe l’apparition du hautbois vers le milieu du XVIIe siècle en France, dans la continuité d’instruments à anche double comme la chalemie. Le hautbois se distingue notamment de celle-ci par son corps en plusieurs pièces et par l’abandon de la pirouette, un appui en [bois](../../../../../52/e7/81/ea/article-52e781ea56e13899e9d7858f/README.md) placé sous l’anche. Les premiers hautbois n’avaient que deux ou trois clés. À partir de la fin du XVIIIe siècle, l’ajout de clés facilite le jeu des demi-tons. À la fin du XIXe siècle apparaît en France le système dit « conservatoire », devenu le plus répandu selon Yamaha. Il coexiste avec d’autres modèles, dont le hautbois viennois, utilisé notamment par l’Orchestre philharmonique de Vienne. 〔4, 3〕
 
 ## Timbre et usages musicaux
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Bases de la biologie](../../../../../navigation/biologie/bases-de-la-biologie.md)
 
-Un organisme est un être vivant considéré dans son ensemble, à l’échelle de l’individu. Un arbre est un organisme, tout comme une [bactérie](../../../../../b1/5e/11/9e/article-b15e119e09db4c6d83dff04c/README.md) qui ne compte qu’une [cellule](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md). Celle-ci constitue à elle seule l’individu chez un unicellulaire ; chez un pluricellulaire, plusieurs cellules forment un ensemble coordonné. 〔1〕
+Un organisme est un être vivant considéré dans son ensemble, à l’échelle de l’individu. Un arbre est un organisme, tout comme une [bactérie](../../../../../b1/5e/11/9e/article-b15e119e09db4c6d83dff04c/README.md) qui ne compte qu’une [cellule](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md). Celle-ci constitue à elle seule l’individu chez un [unicellulaire](../../../../../0a/11/2a/85/article-0a112a8575760a0b1d187d08/README.md) ; chez un pluricellulaire, plusieurs cellules forment un ensemble coordonné. 〔1〕
 
 ## Organisation et fonctionnement
 

@@ -6,7 +6,7 @@ Une voie navigable artificielle est un passage d’eau creusé ou construit pour
 
 ## Tracé et raccordements
 
-Aménager une rivière pour la navigation et creuser un nouveau passage sont deux opérations distinctes. Un canal latéral, par exemple, peut contourner des rapides sans emprunter le lit de la rivière à cet endroit. Dans un même réseau, les deux types de voies peuvent coexister : la carte du Canal &amp; River Trust recense à la fois des canaux et des rivières. 〔1, 2, 4〕
+Aménager une rivière pour la navigation et creuser un nouveau passage sont deux opérations distinctes. Un canal latéral, par exemple, peut contourner des rapides sans emprunter le lit de la rivière à cet endroit. Dans un même réseau, les deux types de voies peuvent coexister : la [carte](../../../../../ca/b6/52/28/article-cab65228172ff9bc3dd5e5f2/README.md) du Canal &amp; River Trust recense à la fois des canaux et des rivières. 〔1, 2, 4〕
 
 ## Ouvrages et conditions de passage
 

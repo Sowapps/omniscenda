@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Plantes cultivées](../../../../../navigation/alimentation/plantes-cultivees.md)
 
-Le millet perlé (Pennisetum glaucum) est une céréale de la famille des Poacées, celle des graminées. Il est cultivé pour ses grains et son fourrage, surtout dans les régions chaudes et sèches d'Afrique et d'Asie du Sud, notamment en Inde. Il se distingue par un cycle court et par sa résistance au manque de pluie et aux fortes températures. Des empreintes laissées dans des poteries du nord du Mali montrent que sa domestication y était engagée au troisième millénaire av. J.-C. Une synthèse publiée en 2012, qui s'appuie notamment sur des données de 1996, évaluait à environ 26 millions d'hectares la surface cultivée dans le monde et désignait l'Inde comme premier producteur. 〔1, 2, 3, 4〕
+Le millet perlé (Pennisetum glaucum) est une céréale de la famille des Poacées, celle des graminées. Il est cultivé pour ses grains et son fourrage, surtout dans les régions chaudes et sèches d'[Afrique](../../../../../a1/50/43/13/article-a15043132da896f5a3e88ee8/README.md) et d'Asie du Sud, notamment en Inde. Il se distingue par un cycle court et par sa résistance au manque de pluie et aux fortes températures. Des empreintes laissées dans des poteries du nord du Mali montrent que sa domestication y était engagée au troisième millénaire av. J.-C. Une synthèse publiée en 2012, qui s'appuie notamment sur des données de 1996, évaluait à environ 26 millions d'hectares la surface cultivée dans le monde et désignait l'Inde comme premier producteur. 〔1, 2, 3, 4〕
 
 ## Une graminée à petits grains
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Principes](../../../../../navigation/physique/principes.md)
 
-En physique, la masse volumique est la masse d’une substance par unité de volume. À volume égal, un échantillon de masse volumique plus élevée a une masse plus grande. Cette grandeur s’exprime dans le Système international d’unités en kilogrammes par mètre cube. 〔1, 2〕
+En [physique](../../../../../1c/80/6a/e6/article-1c806ae6da7b9a11368e4ee6/README.md), la masse volumique est la masse d’une substance par unité de volume. À volume égal, un échantillon de masse volumique plus élevée a une masse plus grande. Cette grandeur s’exprime dans le Système international d’unités en kilogrammes par mètre cube. 〔1, 2〕
 
 ## Du volume entier au point
 

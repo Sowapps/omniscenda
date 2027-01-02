@@ -6,7 +6,7 @@ En [géomorphologie](../../../../../26/fd/cd/bd/article-26fdcdbdafd8baea0394687d
 
 ## Érosion du lit
 
-Dans un lit de sédiments meubles, le courant peut mettre les grains en mouvement lorsque l’effort qu’il exerce sur le fond dépasse la résistance des grains à l’entraînement. Dans un lit rocheux, l’eau peut emporter des fragments de roche, tandis que les sédiments qu’elle charrie peuvent user le fond par frottement et par chocs : c’est l’abrasion. Les sédiments jouent donc un double rôle. Lorsqu’ils circulent sur la roche, ils peuvent l’user ; lorsqu’ils s’accumulent en couche suffisamment épaisse, ils l’isolent du courant et freinent le creusement de la roche, appelé incision. 〔4, 2, 5〕
+Dans un lit de sédiments meubles, le courant peut mettre les grains en mouvement lorsque l’effort qu’il exerce sur le fond dépasse la résistance des grains à l’entraînement. Dans un lit rocheux, l’eau peut emporter des fragments de [roche](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md), tandis que les sédiments qu’elle charrie peuvent user le fond par frottement et par chocs : c’est l’abrasion. Les sédiments jouent donc un double rôle. Lorsqu’ils circulent sur la roche, ils peuvent l’user ; lorsqu’ils s’accumulent en couche suffisamment épaisse, ils l’isolent du courant et freinent le creusement de la roche, appelé incision. 〔4, 2, 5〕
 
 ## Recul des berges
 
@@ -18,7 +18,7 @@ Un cours d’eau peut transporter des sédiments reçus de l’amont sans en arr
 
 ## Transformation des chenaux et des vallées
 
-Dans un méandre, c’est-à-dire une boucle du cours d’eau, le recul de la rive extérieure peut s’accompagner d’un dépôt sur la rive intérieure. La boucle se déplace alors latéralement : le cours d’eau remanie sa plaine alluviale en érodant d’un côté et en déposant de l’autre. En montagne, l’incision du lit rocheux agit dans une autre direction : elle approfondit la vallée et peut accentuer la pente de ses versants. La forme du relief ne dépend donc pas du seul enlèvement des matériaux, mais aussi de leur accumulation et, dans les chaînes de montagnes actives, du soulèvement du terrain. 〔4, 2〕
+Dans un méandre, c’est-à-dire une boucle du cours d’eau, le recul de la rive extérieure peut s’accompagner d’un dépôt sur la rive intérieure. La boucle se déplace alors latéralement : le cours d’eau remanie sa [plaine alluviale](../../../../../06/89/4c/27/article-06894c27f6b605b3404ad378/README.md) en érodant d’un côté et en déposant de l’autre. En montagne, l’incision du lit rocheux agit dans une autre direction : elle approfondit la vallée et peut accentuer la pente de ses versants. La forme du relief ne dépend donc pas du seul enlèvement des matériaux, mais aussi de leur accumulation et, dans les chaînes de montagnes actives, du soulèvement du terrain. 〔4, 2〕
 
 ## Crues et aménagements
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
 
-Une aurore polaire est une émission de lumière dans la haute atmosphère terrestre. Elle se produit le plus souvent lorsque des particules chargées venues de l’espace proche de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) transmettent de l’énergie aux gaz de l’atmosphère. Le phénomène s’observe surtout aux hautes latitudes magnétiques, mais il peut être aperçu bien plus loin des pôles lors de fortes perturbations du champ magnétique terrestre. La lumière peut être émise à une centaine de kilomètres d’altitude, sans que cette hauteur soit la même pour toutes les aurores. 〔1, 2, 3〕
+Une aurore polaire est une émission de lumière dans la haute [atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) terrestre. Elle se produit le plus souvent lorsque des [particules chargées](../../../../../d0/3f/26/f6/article-d03f26f6c2f72232e15c45d4/README.md) venues de l’espace proche de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) transmettent de l’énergie aux gaz de l’atmosphère. Le phénomène s’observe surtout aux hautes latitudes magnétiques, mais il peut être aperçu bien plus loin des pôles lors de fortes perturbations du champ magnétique terrestre. La lumière peut être émise à une centaine de kilomètres d’altitude, sans que cette hauteur soit la même pour toutes les aurores. 〔1, 2, 3〕
 
 ## De l’énergie solaire à la lumière
 

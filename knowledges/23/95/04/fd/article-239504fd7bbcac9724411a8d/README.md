@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Montagnes](../../../../../navigation/geographie/montagnes.md)
 
-Yr Wyddfa est le point culminant du pays de Galles. La montagne atteint une altitude de 1 085 m. Située dans le nord du pays, elle est faite de roches d’origine volcanique que les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) ont ensuite sculptées en pyramide et en crêtes étroites. Classée réserve naturelle nationale pour sa flore et sa faune rares, elle est aussi très fréquentée par les marcheurs. 〔1, 2, 3〕
+Yr Wyddfa est le point culminant du pays de Galles. La montagne atteint une altitude de 1 085 m. Située dans le nord du pays, elle est faite de [roches](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md) d’origine volcanique que les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) ont ensuite sculptées en pyramide et en crêtes étroites. Classée réserve naturelle nationale pour sa flore et sa faune rares, elle est aussi très fréquentée par les marcheurs. 〔1, 2, 3〕
 
 ## Noms de la montagne et du parc
 

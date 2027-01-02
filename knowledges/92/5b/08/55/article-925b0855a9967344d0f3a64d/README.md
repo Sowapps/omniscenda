@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Animaux](../../../../../navigation/biologie/animaux.md)
 
-L'abeille domestique, ou abeille mellifère occidentale (Apis mellifera), est un insecte social de l'ordre des hyménoptères. Elle vit en colonies et construit des rayons de cire. Elle est originaire d'Afrique, d'Europe et d'Asie, et l'être humain l'utilise aujourd'hui dans la plus grande partie du monde pour produire du miel et polliniser des cultures. Sa cire est aussi récoltée. L'espèce est connue pour sa danse, par laquelle une ouvrière indique à d'autres l'emplacement d'une source de nourriture. Elle est aussi la victime d'un acarien parasite, Varroa destructor, qu'une étude publiée en 2019 présente comme la première cause isolée de pertes de colonies d'élevage dans le monde. 〔1, 2, 3, 4〕
+L'abeille domestique, ou abeille mellifère occidentale (Apis mellifera), est un insecte social de l'ordre des hyménoptères. Elle vit en colonies et construit des rayons de cire. Elle est originaire d'[Afrique](../../../../../a1/50/43/13/article-a15043132da896f5a3e88ee8/README.md), d'Europe et d'Asie, et l'être humain l'utilise aujourd'hui dans la plus grande partie du monde pour produire du miel et polliniser des cultures. Sa cire est aussi récoltée. L'espèce est connue pour sa danse, par laquelle une ouvrière indique à d'autres l'emplacement d'une source de nourriture. Elle est aussi la victime d'un acarien parasite, Varroa destructor, qu'une étude publiée en 2019 présente comme la première cause isolée de pertes de colonies d'élevage dans le monde. 〔1, 2, 3, 4〕
 
 ## Origine et diversité
 

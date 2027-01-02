@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Biologie](../../../../../navigation/biologie/README.md) · [Mécanismes du vivant](../../../../../navigation/biologie/mecanismes-du-vivant.md)
 
-La pollinisation est l'étape de la reproduction des plantes à graines au cours de laquelle le pollen passe des organes mâles aux organes femelles. Chez les angiospermes, ou plantes à fleurs, il va de l'anthère, partie de l'étamine qui le produit, au stigmate, surface de la fleur qui le reçoit. Chez les gymnospermes, groupe qui comprend notamment les conifères, il passe en général d'un cône mâle à un cône femelle. Le transport est assuré par des animaux, notamment des insectes, par le vent ou par l'eau. Une plante peut recevoir son propre pollen ou celui d'un autre individu de son espèce. La pollinisation précède la fécondation, c'est-à-dire l'union des cellules reproductrices, mais ne se confond pas avec elle. 〔1〕
+La pollinisation est l'étape de la reproduction des plantes à graines au cours de laquelle le pollen passe des organes mâles aux organes femelles. Chez les angiospermes, ou plantes à fleurs, il va de l'anthère, partie de l'étamine qui le produit, au stigmate, surface de la fleur qui le reçoit. Chez les gymnospermes, groupe qui comprend notamment les conifères, il passe en général d'un cône mâle à un cône femelle. Le transport est assuré par des animaux, notamment des insectes, par le [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) ou par l'eau. Une plante peut recevoir son propre pollen ou celui d'un autre individu de son espèce. La pollinisation précède la fécondation, c'est-à-dire l'union des cellules reproductrices, mais ne se confond pas avec elle. 〔1〕
 
 ## Du dépôt du pollen à la graine
 

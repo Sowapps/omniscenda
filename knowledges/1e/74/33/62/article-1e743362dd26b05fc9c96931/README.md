@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Calendriers](../../../../../navigation/astronomie/calendriers.md)
 
-Le calendrier julien est un calendrier solaire instauré par Jules César pour réformer le calendrier de Rome. Entré en vigueur en 45 av. J.-C., il vise à maintenir l’année civile au rythme des saisons. Il prévoit des années de 365 jours, avec un jour supplémentaire tous les quatre ans. 〔1, 2〕
+Le calendrier julien est un [calendrier solaire](../../../../../12/7d/98/41/article-127d9841f66d2d576041e53f/README.md) instauré par Jules César pour réformer le calendrier de Rome. Entré en vigueur en 45 av. J.-C., il vise à maintenir l’année civile au rythme des saisons. Il prévoit des années de 365 jours, avec un jour supplémentaire tous les quatre ans. 〔1, 2〕
 
 ## La réforme du calendrier romain
 

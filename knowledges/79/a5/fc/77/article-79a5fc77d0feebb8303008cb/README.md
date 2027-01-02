@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Eau](../../../../../navigation/eau/README.md) · [Cycle de l’eau](../../../../../navigation/eau/cycle.md)
 
-L’hydrologie est la science qui étudie la répartition, la circulation et les propriétés de l’eau sur [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Elle s’intéresse aussi bien à l’eau stockée dans les sols, les nappes ou les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) qu’aux échanges entre la surface terrestre et l’atmosphère. Ses observations vont de la mesure effectuée en un point d’un cours d’eau à l’étude du [cycle de l’eau](../../../../../7f/bd/7d/5c/article-7fbd7d5c741a1c4888df20e6/README.md) à l’échelle de la planète. 〔1, 2, 3〕
+L’hydrologie est la science qui étudie la répartition, la circulation et les propriétés de l’eau sur [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md). Elle s’intéresse aussi bien à l’eau stockée dans les sols, les nappes ou les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) qu’aux échanges entre la surface terrestre et l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md). Ses observations vont de la mesure effectuée en un point d’un cours d’eau à l’étude du [cycle de l’eau](../../../../../7f/bd/7d/5c/article-7fbd7d5c741a1c4888df20e6/README.md) à l’échelle de la planète. 〔1, 2, 3〕
 
 ## Répartition et stockage
 

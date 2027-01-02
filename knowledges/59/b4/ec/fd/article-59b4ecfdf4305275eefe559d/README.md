@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Actes juridiques](../../../../../navigation/histoire/actes-juridiques.md)
 
-Le traité de Versailles est l’accord de paix signé le 28 juin 1919 dans la galerie des Glaces du château de Versailles, entre l’Allemagne vaincue et les puissances alliées et associées. Il fixe les conditions de la paix avec l’Allemagne après la [Première Guerre mondiale](../../../../../ad/b8/07/04/article-adb80704448e5c8b2ed63ea9/README.md) : il redessine ses frontières, la prive de ses colonies, limite ses forces armées et lui impose des réparations. Il contient également le pacte de la Société des Nations, organisation internationale destinée à préserver la paix. Il fait partie d’un règlement plus vaste, dans lequel les autres puissances vaincues font l’objet de traités distincts. 〔1, 2, 3, 4〕
+Le traité de Versailles est l’[accord de paix](../../../../../b5/3a/eb/94/article-b53aeb94ee6f8828863e8400/README.md) signé le 28 juin 1919 dans la galerie des Glaces du château de Versailles, entre l’Allemagne vaincue et les puissances alliées et associées. Il fixe les conditions de la paix avec l’Allemagne après la [Première Guerre mondiale](../../../../../ad/b8/07/04/article-adb80704448e5c8b2ed63ea9/README.md) : il redessine ses frontières, la prive de ses colonies, limite ses forces armées et lui impose des réparations. Il contient également le pacte de la Société des Nations, organisation internationale destinée à préserver la paix. Il fait partie d’un règlement plus vaste, dans lequel les autres puissances vaincues font l’objet de traités distincts. 〔1, 2, 3, 4〕
 
 ## De l’armistice à la ratification
 

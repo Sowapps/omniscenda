@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Mouvement](../../../../../navigation/physique/mouvement.md)
 
-La mécanique est la branche de la physique qui étudie le mouvement, l’équilibre et la déformation des corps. Les forces relient ces trois aspects : elles peuvent modifier le mouvement d’un corps, se compenser ou en changer la forme. Un corps peut désigner aussi bien une particule qu’une pièce de machine, une portion de liquide ou une [étoile](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md). 〔1, 2, 3〕
+La mécanique est la branche de la [physique](../../../../../1c/80/6a/e6/article-1c806ae6da7b9a11368e4ee6/README.md) qui étudie le mouvement, l’équilibre et la déformation des corps. Les forces relient ces trois aspects : elles peuvent modifier le mouvement d’un corps, se compenser ou en changer la forme. Un corps peut désigner aussi bien une particule qu’une pièce de machine, une portion de liquide ou une [étoile](../../../../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md). 〔1, 2, 3〕
 
 ## Choisir un modèle pour un corps
 

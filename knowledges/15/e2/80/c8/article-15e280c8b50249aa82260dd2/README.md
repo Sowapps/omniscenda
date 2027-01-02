@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
 
-La mer d’Aral est un lac salé d’Asie centrale, à la frontière entre le Kazakhstan et l’Ouzbékistan. C’est un lac endoréique : ses eaux ne s’écoulent pas vers l’océan. Au milieu du XXe siècle, elle couvrait plus de 66 000 km² et comptait parmi les plus grands lacs du monde. La diminution des apports de ses deux fleuves, l’Amou-Daria et le Syr-Daria, a fait reculer ses rives et fragmenté le lac en plusieurs étendues d’eau aux salinités très différentes. 〔1, 2〕
+La mer d’Aral est un lac salé d’Asie centrale, à la frontière entre le Kazakhstan et l’Ouzbékistan. C’est un [lac endoréique](../../../../../3e/6f/4a/67/article-3e6f4a67d152ea6fdcf0e84d/README.md) : ses eaux ne s’écoulent pas vers l’océan. Au milieu du XXe siècle, elle couvrait plus de 66 000 km² et comptait parmi les plus grands lacs du monde. La diminution des apports de ses deux fleuves, l’Amou-Daria et le Syr-Daria, a fait reculer ses rives et fragmenté le lac en plusieurs étendues d’eau aux salinités très différentes. 〔1, 2〕
 
 ## Alimentation et assèchement
 

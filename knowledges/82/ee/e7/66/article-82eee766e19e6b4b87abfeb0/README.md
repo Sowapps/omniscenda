@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Observations](../../../../../navigation/climat/observations.md)
 
-L’imagerie satellitaire est une technique de télédétection qui produit des images de la surface de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), des océans et de l’atmosphère à partir de mesures effectuées depuis l’espace. Le satellite est la plateforme ; le capteur embarqué est l’instrument qui recueille le signal ; l’image est le produit dans lequel ces mesures sont organisées dans l’espace. Selon l’instrument et l’orbite, les images peuvent servir aussi bien à suivre un phénomène rapide dans une région qu’à comparer de vastes territoires sur plusieurs années. 〔1, 2, 3, 4〕
+L’imagerie satellitaire est une technique de télédétection qui produit des images de la surface de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), des océans et de l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) à partir de mesures effectuées depuis l’espace. Le satellite est la plateforme ; le capteur embarqué est l’instrument qui recueille le signal ; l’image est le produit dans lequel ces mesures sont organisées dans l’espace. Selon l’instrument et l’orbite, les images peuvent servir aussi bien à suivre un phénomène rapide dans une région qu’à comparer de vastes territoires sur plusieurs années. 〔1, 2, 3, 4〕
 
 ## Capteurs et signaux
 

@@ -10,7 +10,7 @@ Le rayon moyen volumétrique de Jupiter vaut presque onze fois celui de la [Terr
 
 ## Bandes nuageuses
 
-Des vents dirigés en sens opposés d’une bande à l’autre structurent les nuages en zones claires et en bandes sombres. La Grande Tache rouge est une tempête de l’atmosphère de Jupiter. 〔1, 2〕
+Des vents dirigés en sens opposés d’une bande à l’autre structurent les nuages en zones claires et en bandes sombres. La Grande Tache rouge est une tempête de l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) de Jupiter. 〔1, 2〕
 
 ## Fiche technique
 

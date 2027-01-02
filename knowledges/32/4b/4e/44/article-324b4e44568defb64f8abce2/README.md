@@ -6,7 +6,7 @@ Le pont du Golden Gate est un [pont suspendu](../../../../../b2/93/bd/c9/article
 
 ## Construction
 
-Le chantier du pont a débuté en janvier 1933 et s’est achevé en avril 1937. Le pont a ouvert le mois suivant. 〔1, 2〕
+Le chantier du [pont](../../../../../c2/37/21/28/article-c23721287f5527cf19380216/README.md) a débuté en janvier 1933 et s’est achevé en avril 1937. Le pont a ouvert le mois suivant. 〔1, 2〕
 
 ## Longueur et portée
 
@@ -22,7 +22,7 @@ Selon Loomis, qui cite le rapport du District de 1938–1939, le trafic mensuel 
 
 ## Un projet longtemps contesté
 
-Au début du XXe siècle, des hommes d’affaires et des élus de San Francisco estimaient que l’absence de pont routier freinait l’extension de la ville vers le comté de Marin. Le détroit passait pourtant pour presque infranchissable, à cause de ses courants, de ses vents et de son brouillard. En 1916, le journaliste James Wilkins relança l’idée dans le San Francisco Bulletin. L’ingénieur de la ville, Michael O’Shaughnessy, évalua l’ouvrage à 100 millions de dollars, tandis que l’ingénieur Joseph Strauss proposa de le bâtir pour 17 millions. Selon la notice de la Society of Architectural Historians, l’adversaire le plus résolu fut la compagnie ferroviaire Southern Pacific, propriétaire de ferries que le pont allait concurrencer. Le département de la Guerre craignait de son côté une gêne pour la navigation, ou un sabotage qui aurait entravé l’accès de la marine à ses ports. La Californie adopta en 1923 une loi sur le district chargé du pont. En novembre 1930, les habitants approuvèrent un emprunt obligataire de 35 millions de dollars, c’est-à-dire l’émission de titres de dette vendus à des investisseurs. La Grande Dépression retarda cette vente jusqu’en 1932, année où Amadeo Giannini, fondateur de la Bank of America, acheta tous les titres émis. Ces 35 millions désignent le montant de l’emprunt voté, et non un bilan détaillé des dépenses. 〔6〕
+Au début du XXe siècle, des hommes d’affaires et des élus de San Francisco estimaient que l’absence de pont routier freinait l’extension de la ville vers le comté de Marin. Le détroit passait pourtant pour presque infranchissable, à cause de ses courants, de ses [vents](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) et de son brouillard. En 1916, le journaliste James Wilkins relança l’idée dans le San Francisco Bulletin. L’ingénieur de la ville, Michael O’Shaughnessy, évalua l’ouvrage à 100 millions de dollars, tandis que l’ingénieur Joseph Strauss proposa de le bâtir pour 17 millions. Selon la notice de la Society of Architectural Historians, l’adversaire le plus résolu fut la compagnie ferroviaire Southern Pacific, propriétaire de ferries que le pont allait concurrencer. Le département de la Guerre craignait de son côté une gêne pour la navigation, ou un sabotage qui aurait entravé l’accès de la marine à ses ports. La Californie adopta en 1923 une loi sur le district chargé du pont. En novembre 1930, les habitants approuvèrent un emprunt obligataire de 35 millions de dollars, c’est-à-dire l’émission de titres de dette vendus à des investisseurs. La Grande Dépression retarda cette vente jusqu’en 1932, année où Amadeo Giannini, fondateur de la Bank of America, acheta tous les titres émis. Ces 35 millions désignent le montant de l’emprunt voté, et non un bilan détaillé des dépenses. 〔6〕
 
 ## Ingénieurs, architectes et couleur
 

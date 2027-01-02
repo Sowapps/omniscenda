@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Transports](../../../../../navigation/techniques/transports.md)
 
-La montgolfière est un aérostat dont la portance est obtenue en chauffant l’air contenu dans une enveloppe. Elle appartient aux aéronefs dits plus légers que l’air : elle se soulève par la poussée de l’air ambiant, sans avoir à avancer pour se maintenir en vol. En vol libre, elle se déplace au gré du vent. 〔1〕
+La montgolfière est un aérostat dont la portance est obtenue en chauffant l’air contenu dans une enveloppe. Elle appartient aux aéronefs dits plus légers que l’air : elle se soulève par la poussée de l’air ambiant, sans avoir à avancer pour se maintenir en vol. En vol libre, elle se déplace au gré du [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md). 〔1〕
 
 ## De l’air chaud à la portance
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Statistiques](../../../../../navigation/mathematiques/statistiques.md)
 
-En statistique expérimentale, la variabilité expérimentale désigne la dispersion des résultats obtenus lorsqu’une expérience est répétée dans des conditions comparables. C’est une forme de variabilité statistique : elle décrit à quel point les résultats s’écartent les uns des autres pour une réponse et un ensemble de conditions donnés. Elle concerne aussi bien les expériences sur des échantillons biologiques que les essais sur des matériaux. Une dispersion importante peut rendre difficile la mise en évidence de l’effet d’un facteur étudié. 〔1, 2〕
+En statistique expérimentale, la variabilité expérimentale désigne la dispersion des résultats obtenus lorsqu’une expérience est répétée dans des conditions comparables. C’est une forme de variabilité statistique : elle décrit à quel point les résultats s’écartent les uns des autres pour une réponse et un ensemble de conditions donnés. Elle concerne aussi bien les expériences sur des [échantillons biologiques](../../../../../a1/1d/33/02/article-a11d330263a872d05df43943/README.md) que les essais sur des matériaux. Une dispersion importante peut rendre difficile la mise en évidence de l’effet d’un facteur étudié. 〔1, 2〕
 
 ## Ce que l’on répète
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Textes fondateurs](../../../../../navigation/histoire/textes-fondateurs.md)
 
-La Déclaration d’indépendance proclame que les treize colonies britanniques d’Amérique forment désormais des États libres et indépendants. Adoptée par le Congrès continental le 4 juillet 1776, elle expose les raisons de leur rupture avec la Grande-Bretagne. Proclamée alors que la guerre avait déjà commencé, elle s’adresse aussi aux puissances étrangères, dont le Congrès recherche l’appui militaire et commercial. Elle ne suffit pas à faire reconnaître l’indépendance : la France conclut un traité avec les nouveaux États en 1778, et la Grande-Bretagne n’admet leur souveraineté que dans le traité de paix qui met fin au conflit. 〔1, 2, 3, 4, 5〕
+La Déclaration d’indépendance proclame que les treize colonies britanniques d’Amérique forment désormais des États libres et indépendants. Adoptée par le Congrès continental le 4 juillet 1776, elle expose les raisons de leur rupture avec la Grande-Bretagne. Proclamée alors que la guerre avait déjà commencé, elle s’adresse aussi aux puissances étrangères, dont le Congrès recherche l’appui militaire et commercial. Elle ne suffit pas à faire reconnaître l’indépendance : la France conclut un traité avec les nouveaux États en 1778, et la Grande-Bretagne n’admet leur souveraineté que dans le [traité de paix](../../../../../b5/3a/eb/94/article-b53aeb94ee6f8828863e8400/README.md) qui met fin au conflit. 〔1, 2, 3, 4, 5〕
 
 ## Le vote et la signature
 

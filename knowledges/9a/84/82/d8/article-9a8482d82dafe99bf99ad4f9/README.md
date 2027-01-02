@@ -10,7 +10,7 @@ Il y a environ 7 700 ans, le mont Mazama s’est effondré à la suite d’une i
 
 ## Un bassin alimenté par les précipitations
 
-La pluie et la fonte des neiges alimentent le lac, qui ne reçoit aucun cours d’eau. L’eau quitte le bassin par [évaporation](../../../../../94/53/d6/c3/article-9453d6c306f215d5588329a8/README.md) et par infiltration à travers la roche. La profondeur moyenne est de 350 m. 〔1, 2, 3〕
+La pluie et la fonte des neiges alimentent le lac, qui ne reçoit aucun cours d’eau. L’eau quitte le bassin par [évaporation](../../../../../94/53/d6/c3/article-9453d6c306f215d5588329a8/README.md) et par infiltration à travers la [roche](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md). La profondeur moyenne est de 350 m. 〔1, 2, 3〕
 
 ## Une caldeira vite remplie
 

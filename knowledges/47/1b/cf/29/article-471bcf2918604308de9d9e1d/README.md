@@ -14,7 +14,7 @@ Dans l’Antiquité, une chaussée pavée appelée Diolkos offrait un raccourci 
 
 ## Percement et franchissement
 
-L’empereur romain Néron fit entreprendre le creusement d’un canal en 67, mais le chantier fut abandonné après sa mort. Le canal moderne est creusé au niveau de la mer, sans écluses. Il offre aux navires un raccourci entre les deux golfes, mais il est trop étroit pour beaucoup de grands bâtiments. Des éboulements de ses parois ont provoqué des fermetures. Si la tranchée interrompt la continuité naturelle des terres, des ponts routiers et ferroviaires maintiennent la liaison entre le Péloponnèse et le continent. 〔2, 1〕
+L’empereur romain Néron fit entreprendre le creusement d’un canal en 67, mais le chantier fut abandonné après sa mort. Le canal moderne est creusé au niveau de la mer, sans écluses. Il offre aux navires un raccourci entre les deux golfes, mais il est trop étroit pour beaucoup de grands bâtiments. Des éboulements de ses parois ont provoqué des fermetures. Si la tranchée interrompt la continuité naturelle des terres, des [ponts](../../../../../c2/37/21/28/article-c23721287f5527cf19380216/README.md) routiers et ferroviaires maintiennent la liaison entre le Péloponnèse et le continent. 〔2, 1〕
 
 ## Sources
 

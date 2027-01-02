@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Patrimoine](../../../../../navigation/architecture/patrimoine.md)
 
-En architecture, l’arc en plein cintre est un arc dont le bord intérieur, appelé intrados, dessine un demi-cercle. Ce profil peut aussi bien couronner une ouverture dans un mur que franchir l’espace entre les piles d’un pont. 〔1, 2〕
+En [architecture](../../../../../2c/fc/44/7e/article-2cfc447e76539b7e082b2b61/README.md), l’arc en plein cintre est un arc dont le bord intérieur, appelé intrados, dessine un demi-cercle. Ce profil peut aussi bien couronner une ouverture dans un mur que franchir l’espace entre les piles d’un [pont](../../../../../c2/37/21/28/article-c23721287f5527cf19380216/README.md). 〔1, 2〕
 
 ## Tracé et proportions
 

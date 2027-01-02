@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-Le pointillisme est une technique de peinture associée au néo-impressionnisme. Mise au point par Georges Seurat à la fin du XIXe siècle dans le milieu artistique parisien, elle consiste à juxtaposer de petits points de couleur sur la toile. Les points peuvent rester discernables tout en produisant ensemble un effet de couleur : c’est ce qu’on appelle le « mélange optique ». Pour obtenir cet effet, le peintre juxtapose les touches plutôt que de mélanger leurs couleurs sur la palette. 〔1, 2〕
+Le pointillisme est une technique de peinture associée au [néo-impressionnisme](../../../../../ed/3e/6c/9a/article-ed3e6c9afd0d47fe1ba6fc77/README.md). Mise au point par Georges Seurat à la fin du XIXe siècle dans le milieu artistique parisien, elle consiste à juxtaposer de petits points de couleur sur la toile. Les points peuvent rester discernables tout en produisant ensemble un effet de couleur : c’est ce qu’on appelle le « mélange optique ». Pour obtenir cet effet, le peintre juxtapose les touches plutôt que de mélanger leurs couleurs sur la palette. 〔1, 2〕
 
 ## De l’impressionnisme au pointillisme
 

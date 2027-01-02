@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-Une dune est un relief formé par l’accumulation de [sable](../../../../../92/c7/c5/fc/article-92c7c5fc1c0ecb6e649ab4ca/README.md) transporté par le vent. Cette forme d’accumulation éolienne se rencontre notamment dans les déserts et sur les littoraux sableux. Ses dimensions varient : à Egmond aan Zee, aux Pays-Bas, une étude de 2020 décrit de petites dunes en formation de 0,8 à 1,0 m de hauteur devant un cordon dunaire haut d’environ 22 m. Dans les déserts terrestres, certaines dunes en croissant s’étendent sur plusieurs centaines de [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md). 〔1, 2, 3〕
+Une dune est un relief formé par l’accumulation de [sable](../../../../../92/c7/c5/fc/article-92c7c5fc1c0ecb6e649ab4ca/README.md) transporté par le [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md). Cette forme d’accumulation éolienne se rencontre notamment dans les déserts et sur les littoraux sableux. Ses dimensions varient : à Egmond aan Zee, aux Pays-Bas, une étude de 2020 décrit de petites dunes en formation de 0,8 à 1,0 m de hauteur devant un cordon dunaire haut d’environ 22 m. Dans les déserts terrestres, certaines dunes en croissant s’étendent sur plusieurs centaines de [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md). 〔1, 2, 3〕
 
 ## Transport et dépôt du sable
 

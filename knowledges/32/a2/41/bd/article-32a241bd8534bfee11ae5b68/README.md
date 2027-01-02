@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Sols](../../../../../navigation/alimentation/sols.md)
 
-En [géomorphologie](../../../../../26/fd/cd/bd/article-26fdcdbdafd8baea0394687d/README.md), l’érosion éolienne est l’enlèvement de particules du sol par le vent et l’usure des roches exposées sous les chocs des grains qu’il transporte. Elle agit notamment dans les régions sèches. Ses effets vont du remaniement local de la surface du sol à l’émission de poussières capables de gagner des régions éloignées. 〔1, 2, 3, 4〕
+En [géomorphologie](../../../../../26/fd/cd/bd/article-26fdcdbdafd8baea0394687d/README.md), l’érosion éolienne est l’enlèvement de particules du sol par le [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) et l’usure des [roches](../../../../../71/a3/1c/94/article-71a31c94263e7f2542823742/README.md) exposées sous les chocs des grains qu’il transporte. Elle agit notamment dans les régions sèches. Ses effets vont du remaniement local de la surface du sol à l’émission de poussières capables de gagner des régions éloignées. 〔1, 2, 3, 4〕
 
 ## Déflation des sols
 

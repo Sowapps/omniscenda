@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Eau](../../../../../navigation/eau/README.md) · [Cycle de l’eau](../../../../../navigation/eau/cycle.md)
 
-Une précipitation atmosphérique est, en [météorologie](../../../../../f4/c8/9c/e6/article-f4c89ce6ff1e7e5716aac249/README.md), une chute d’eau liquide ou solide de l’atmosphère vers la surface terrestre. La pluie, la neige et la grêle en sont des exemples. Les précipitations constituent la principale voie de retour de l’eau atmosphérique vers les continents et les océans. 〔1, 2〕
+Une précipitation atmosphérique est, en [météorologie](../../../../../f4/c8/9c/e6/article-f4c89ce6ff1e7e5716aac249/README.md), une chute d’eau liquide ou solide de l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) vers la surface terrestre. La pluie, la neige et la grêle en sont des exemples. Les précipitations constituent la principale voie de retour de l’eau atmosphérique vers les continents et les océans. 〔1, 2〕
 
 ## Formes et classement
 

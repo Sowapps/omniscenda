@@ -14,7 +14,7 @@ En 2000, l’ajout d’une antenne UHF et de son support pour la télévision nu
 
 ## Conception et vent
 
-Pour le concours, le projet réunit l’entrepreneur Gustave Eiffel, les ingénieurs Maurice Koechlin et Émile Nouguier et l’architecte Stephen Sauvestre. La structure s’appuie sur quatre montants métalliques incurvés. À mesure qu’ils s’élèvent, les montants se rapprochent. Leur courbure répond à une exigence de résistance au vent. La forme de la tour est étudiée pour que les efforts exercés par le vent soient repris dans les montants. 〔3〕
+Pour le concours, le projet réunit l’entrepreneur Gustave Eiffel, les ingénieurs Maurice Koechlin et Émile Nouguier et l’architecte Stephen Sauvestre. La structure s’appuie sur quatre montants métalliques incurvés. À mesure qu’ils s’élèvent, les montants se rapprochent. Leur courbure répond à une exigence de résistance au [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md). La forme de la tour est étudiée pour que les efforts exercés par le vent soient repris dans les montants. 〔3〕
 
 ## Fondations et montage
 
