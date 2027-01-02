@@ -23,6 +23,22 @@ def asked(names, earlier=()):
 
 
 class Rules(unittest.TestCase):
+    def test_shared_terminology_in_author_and_independent_reader_prompts(self):
+        import json
+        import v1_editorial as editorial
+        guide = (ROOT / "manual/terminology.md").read_text(encoding="utf-8")
+        self.assertIn(standard.TERMINOLOGY, guide)
+        author = json.loads(editorial.research.assignment(None, "Jazz")[0])
+        for role in ("reviewer", "validator"):
+            prompt, _ = editorial.numbered({}, role, None, {"article": {"sections": []}},
+                                            "", [], {"one": {}}, False, standard.PROMPT)
+            self.assertEqual(json.loads(prompt)["rules"]["R7"], author["rules"]["R7"])
+        self.assertIn(standard.TERMINOLOGY, author["rules"]["R7"])
+
+    def test_old_terminology_and_corrections(self):
+        self.assertEqual(standard.reading({}, None, 15)["R7"], standard.READING["R7"])
+        self.assertIn(standard.TERMINOLOGY, standard.writing_rules({}, {})["R7"])
+
     def test_incomplete_reading_explains_the_specific_issue_only_to_its_reader(self):
         import v1_editorial as editorial
         from v1_core import digest

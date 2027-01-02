@@ -1,5 +1,7 @@
 # Choose a guide
 
+For authors, reviewers and developers, [choose a term by sense](../../app/manual/terminology.md) before [translating knowledge](../../app/manual/translation.md), [reviewing slugs](../../app/manual/naming.md) or [writing the interface](../../app/manual/interface-language.md).
+
 | Audience | First task | Access |
 |---|---|---|
 | Reader | [Find a subject, inspect facts and export](../../app/manual/wiki.md) | No application key in public mode. A private instance may also have an outer login. |

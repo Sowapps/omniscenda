@@ -76,6 +76,20 @@ Extend clarification beyond bridge dimensions. Explain on the result page why th
 
 ## Languages and composition
 
+### Terminology and translation guidance
+
+Follow the [terminology decision](../../decisions/README.md#terminology-across-the-application) and [current guides](../current/reader.md#terminology-and-translation-guidance). Check that terminology decisions survive acquisition, export, import, correction and fallback in both languages.
+
+Qualify these journeys with the appropriate guide and its counterexamples. A reviewer must distinguish an incorrect phrase from an optional variant that has not been supplied. The latter must not trigger rejection on its own.
+
+- **Knowledge and editorial content.** Cover titles, prose, facts, units, relationships, captions, alternative text and generated reading formats. Preserve meaning, uncertainty, source attribution and rights through revision. Reuse the [field and revision rules](../../../app/manual/fields.md#revisions-and-language).
+- **Application interface.** Cover controls, help, accessible names, errors, empty states and notifications. Verify the intended action, formatting, variables and readability in context in each language.
+- **Slugs.** Apply the shared terminology to the title, type and qualifiers before applying the [discriminating criteria](homonyms.md#discriminating-criteria-for-slug-review). Keep the technical procedure for [type proposals](../../../app/manual/reader.md#type-proposals) separate.
+
+Check changes to a term across affected contexts. A wording change must preserve ownership of published links. The representation of shared terms and checks remains open.
+
+### Language selection and composition
+
 Extend negotiation beyond the two supported language families. Preserve regional distinctions through composed fields. Expose the requested and selected locale and a reason for each fallback. Keep subject identity and original source language independent of the display choice.
 
 Extend the existing three-way template preview with explicit inherited edits, export differences and affected parents even when there are conflicts. Test local reordering against changes inherited from a template and withdrawal of required text or media.
