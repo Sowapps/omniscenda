@@ -1,6 +1,43 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "59c0aa195b74e986fc69f19bbaa84557d6585bd0570549d44e1896cd0f4b075c": [
+      [
+        254,
+        261,
+        "article-a15043132da896f5a3e88ee8"
+      ]
+    ],
+    "27a76819218336ba9def2159833228801ce002439f3659c1c140cbb502be392e": [
+      [
+        22,
+        31,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ],
+    "773619eb1cb8ff0fe555444c30bd1233518c41b501e1ebd51da2305f25903ea0": [
+      [
+        31,
+        43,
+        "article-978a82c709e98c53bb673930"
+      ]
+    ],
+    "0a38307f3a01494e1c0c1c80255fc87994af97e681c7a1b82031a3aa42726018": [
+      [
+        503,
+        509,
+        "article-e279d90ac6b9d8349c6e08d6"
+      ]
+    ]
+  },
+  "refused": {
+    "27a76819218336ba9def2159833228801ce002439f3659c1c140cbb502be392e": [
+      [
+        95,
+        101,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Antiquité",
     "proper": true,
