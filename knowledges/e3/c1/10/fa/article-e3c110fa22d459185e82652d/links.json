@@ -42,7 +42,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "4762e3267f091d505e0c21b24a21374bf072d342f12bddbe362e808eab3ada34": [
+      [
+        371,
+        375,
+        "article-9857811e351850e21cf214e3"
+      ]
+    ]
+  },
   "names": {
     "title": "Galaxie",
     "proper": false,
