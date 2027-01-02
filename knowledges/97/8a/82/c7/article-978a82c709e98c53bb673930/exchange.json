@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "La Mésopotamie est une région historique du Proche-Orient, structurée par le Tigre et l’Euphrate, où se sont développées les civilisations sumérienne, babylonienne et assyrienne.",
+  "navigation": {
+    "trails": {
+      "source-9cadd996b6363641b0f045ec": {
+        "via": "europepmc",
+        "passage": "PMC13483502 body 1",
+        "pmc": "PMC13483502",
+        "doi": "10.1186/s13059-026-04145-4",
+        "journal": "Genome Biology",
+        "year": "2026"
+      },
+      "source-8949c369b49e58f81c37f355": {
+        "via": "europepmc",
+        "passage": "PMC12993939 abstract 1",
+        "pmc": "PMC12993939",
+        "doi": "10.1073/pnas.2526276123",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2026"
+      },
+      "source-3bf31541bd8eb9b8582be96a": {
+        "via": "europepmc",
+        "passage": "PMC7592802 body 1",
+        "pmc": "PMC7592802",
+        "doi": "10.1371/journal.pone.0240511",
+        "journal": "PLoS ONE",
+        "year": "2020"
+      },
+      "source-1d63a87d16875ee8e067e34c": {
+        "via": "europepmc",
+        "passage": "PMC13665940 body 1",
+        "pmc": "PMC13665940",
+        "doi": "10.1126/sciadv.aee5162",
+        "journal": "Science Advances",
+        "year": "2026"
+      },
+      "source-5b7a0215f2734c83aa7f6750": {
+        "via": "europepmc",
+        "passage": "PMC8748697 abstract 1",
+        "pmc": "PMC8748697",
+        "doi": "10.1038/s41598-021-03552-w",
+        "journal": "Scientific Reports",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/civilisations",
+  "alias": "mesopotamie",
+  "filename": "article-978a82c709e98c53bb673930.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3e8d7a8097011b02ca1ce406a6c7a5b0c06b215838b54edcdddd1da0ccd2e1d7",
+    "layout.json": "c178f8a43a257b7c99bc6ea729364c825301c35c3e31b36f986613d62caadae3",
+    "record.json": "c07cdaa5a242d7978bdd10b211614532532ec54c216f1ab5df0c0245d7052948"
+  }
+}
