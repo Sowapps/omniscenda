@@ -1,0 +1,43 @@
+{
+  "clinical": false,
+  "meaning": "En peinture, la perspective atmosphérique est un procédé qui rend la profondeur en atténuant les contrastes et en modifiant les couleurs des éléments lointains.",
+  "navigation": {
+    "trails": {
+      "source-a5fb59c9248c3218db484807": {
+        "passage": "paragraph 3"
+      },
+      "source-64cbe2e22530dc1e45d73258": {
+        "passage": "paragraph 2"
+      },
+      "source-1799c95d3eb8f4a344a1fd18": {
+        "passage": "paragraph 6"
+      },
+      "source-ff253d0ab66088e34b304b23": {
+        "via": "europepmc",
+        "passage": "PMC4763190 abstract 1",
+        "pmc": "PMC4763190",
+        "doi": "10.3389/fpsyg.2016.00242",
+        "journal": "Frontiers in Psychology",
+        "year": "2016"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "perspective-atmospherique",
+  "filename": "article-3f4b9c3d06d7ead2929bfa0b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2e666b96af2d3e5e067c60fe1fc73cba8673c46a4e5b3999b879a44f3673736a",
+    "layout.json": "970d5de8a0ab793953aa5d95ce05965a9750479f79a070f8e82feed59baae9d6",
+    "links.json": "b1c56e1b1723a839d1c6ff221eb0f6d5461bc57dfeed60494d1c384302a1d682",
+    "record.json": "9c6c69bb646de92726af0be9fa15a35d260737236616843393202cbc0c1455ac"
+  }
+}
