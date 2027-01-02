@@ -90,6 +90,8 @@ The [exchange chapter](exchange.md) covers the acquisition by title and [linked 
 
 ## Acceptance criteria by request
 
+Replay the portable vocabulary on a fresh instance and compare it with the approved literal definitions enabled. Investigate any divergence before changing a public link.
+
 | ID | Check |
 | --- | --- |
 | H1 | « DOM », asked for the Web, gives the Document Object Model |
