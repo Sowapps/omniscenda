@@ -1,0 +1,39 @@
+{
+  "clinical": false,
+  "meaning": "La musique liturgique est l’ensemble des chants et des pièces instrumentales qui font partie des rites d’un culte religieux.",
+  "navigation": {
+    "trails": {
+      "source-2b0081007dbd355aa9794bbc": {
+        "passage": "paragraph 18"
+      },
+      "source-324a1f21a140d98468438be6": {
+        "via": "europepmc",
+        "passage": "PMC13221024 abstract 1",
+        "pmc": "PMC13221024",
+        "doi": "10.1371/journal.pone.0350014",
+        "journal": "PLOS One",
+        "year": "2026"
+      },
+      "source-9041ad0560f75c161137b34b": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "musique-liturgique",
+  "filename": "article-20e592f82b643156ce6390b0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6130d18f0ced5bcb7c8c79c64896c4f8ff1bb8077098b6907f9b59b383d9db2a",
+    "layout.json": "6bc040da3fa28251bd1b0ac568c797d7cd90246c7bcb98089a18693aab22d552",
+    "record.json": "e36980e26fee8b483d8f92b13499f0559f0d1b154ab9f2140380948bc93f7446"
+  }
+}
