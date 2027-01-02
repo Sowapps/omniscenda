@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, la couronne solaire est la région externe de l’atmosphère du Soleil, constituée d’un plasma très chaud.",
+  "navigation": {
+    "trails": {
+      "source-58df39475f9b9bf3310edac7": {
+        "via": "europepmc",
+        "passage": "PMC8889400 body 1",
+        "pmc": "PMC8889400",
+        "doi": "10.1007/s11207-022-01958-x",
+        "journal": "Solar Physics",
+        "year": "2022"
+      },
+      "source-60ac82a1cf0d12d5bee65375": {
+        "via": "europepmc",
+        "passage": "PMC6390891 body 17",
+        "pmc": "PMC6390891",
+        "doi": "10.1007/s41116-018-0014-4",
+        "journal": "Living Reviews in Solar Physics",
+        "year": "2018"
+      },
+      "source-e1a5532bbcab66a942c8abb9": {
+        "passage": "PMC10267282 abstract 1",
+        "pmc": "PMC10267282",
+        "doi": "10.1007/s11207-023-02170-1",
+        "journal": "Solar Physics",
+        "year": "2023"
+      },
+      "source-1f0029cf3e2143c154cf27db": {
+        "via": "europepmc",
+        "passage": "PMC11968516 abstract 1",
+        "pmc": "PMC11968516",
+        "doi": "10.1007/s11207-025-02438-8",
+        "journal": "Solar Physics",
+        "year": "2025"
+      },
+      "source-f844236434e0aa5bad51783c": {
+        "via": "europepmc",
+        "passage": "PMC10102217 abstract 1",
+        "pmc": "PMC10102217",
+        "doi": "10.1038/s41467-023-37888-w",
+        "journal": "Nature Communications",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/systeme-solaire",
+  "alias": "couronne-solaire",
+  "filename": "article-e20793f967af4d93b4dbe533.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a7740f831b477b65c1f21d21ebbba5b878785fb703ba512dc852bc90b2889a6e",
+    "layout.json": "d6024f63e6bd5b20dcdd0aade65b6bcf13d9a7034f801cc9d7cbef90b6690e6c",
+    "links.json": "87e4272a555fc4a57d1aeee5460770ff43baf4f1b9b66d58c91b52e759fd2800",
+    "record.json": "d037255bc6d319cf92b7542d6dcfceb0c8ca3d2d71e385a70ed7f2c7eca64011"
+  }
+}

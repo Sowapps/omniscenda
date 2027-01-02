@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "c775c66f6089cdd29d09fb7cf66a2e15afef3e83bf96a4c209427b8c795c2e68": [
+      [
+        73,
+        79,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "d9f58a84754573f6aaaaf28225532e025db8711be00ec64f43f82d1f18856ba0": [
+      [
+        90,
+        102,
+        "article-24c6ef1d78f0c31c2360dad7"
+      ]
+    ],
+    "d4b253fdacffb5e7bb1df12110d4264800fffc5a62c95211238bff736b79592a": [
+      [
+        125,
+        129,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ]
+  },
+  "refused": {
+    "065979600e960997c8161d9a4dc9912ab04303fd04c02d268029542aefa3ff70": [
+      [
+        405,
+        411,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Couronne solaire",
+    "proper": false,
+    "forms": [
+      "Couronne solaire",
+      "couronne du Soleil"
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-e20793f967af4d93b4dbe533",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La couronne solaire est la région la plus externe de l’atmosphère du Soleil. Elle est constituée d’un plasma très chaud, un gaz ionisé contenant des ions et des électrons libres. Sa température est de l’ordre du million de kelvins et elle s’étend sur des millions de kilomètres dans l’espace.",
+  "leadRefs": [
+    "source-58df39475f9b9bf3310edac7",
+    "source-60ac82a1cf0d12d5bee65375"
+  ],
+  "policy": {
+    "attribution": "Couronne solaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Structure magnétique",
+      "refs": [
+        "source-e1a5532bbcab66a942c8abb9",
+        "source-1f0029cf3e2143c154cf27db",
+        "source-60ac82a1cf0d12d5bee65375"
+      ],
+      "text": "Dans la couronne interne, une grande partie du plasma est associée à des lignes de champ magnétique fermées, qui forment des boucles dont les deux extrémités sont ancrées dans le Soleil. Les lignes dites ouvertes s’étendent au contraire vers l’espace interplanétaire. Elles caractérisent notamment les trous coronaux, des régions où le plasma est moins dense et plus froid que dans la couronne environnante. Ces régions paraissent sombres dans les images en ultraviolet extrême : il ne s’agit pas de cavités vides.\n\nLa répartition de ces structures évolue avec le cycle d’activité du Soleil. Au minimum d’activité, de grands trous coronaux occupent les régions polaires, tandis que des structures allongées à cœur magnétique fermé forment une ceinture aux basses latitudes. Au maximum, des trous coronaux plus petits se rencontrent à toutes les latitudes. Dans une synthèse parue en 2023, West et ses collègues situent la couronne moyenne entre environ 1,5 et 6 rayons solaires à partir du centre du Soleil. Cet intervalle repère une zone de transition vers une couronne externe où les lignes ouvertes prédominent, plutôt que deux frontières nettes."
+    },
+    {
+      "heading": "Chauffage du plasma",
+      "refs": [
+        "source-aada6a386591b636f57c7b53",
+        "source-60ac82a1cf0d12d5bee65375",
+        "source-f844236434e0aa5bad51783c"
+      ],
+      "text": "La couronne est bien plus chaude que la photosphère, la surface lumineuse du Soleil. Ce contraste pose la question de l’origine du chauffage coronal. Parmi les mécanismes étudiés figurent la dissipation d’ondes, qui transfère leur énergie au plasma, et la reconnexion magnétique, une réorganisation des lignes de champ qui peut libérer de l’énergie.\n\nDans une étude publiée en 2023 dans Nature Communications, Cheng et ses collègues ont observé, dans les images de Solar Orbiter, une petite zone brillante près d’une tache solaire. Ils ont estimé la température du plasma dans cette zone à environ 10 millions de kelvins. Le plasma chaud a persisté durant presque toute la séquence d’observation, qui a duré près d’une heure. Les auteurs voient dans cette persistance et dans les écoulements observés à proximité les signes d’une reconnexion magnétique continue à cet endroit. Cette observation locale ne permet pas de déterminer la contribution de ce mécanisme au chauffage de l’ensemble de la couronne."
+    },
+    {
+      "heading": "Vent solaire et éjections",
+      "refs": [
+        "source-60ac82a1cf0d12d5bee65375",
+        "source-1f0029cf3e2143c154cf27db",
+        "source-e1a5532bbcab66a942c8abb9"
+      ],
+      "text": "Une partie du plasma coronal s’échappe dans l’espace interplanétaire et alimente le vent solaire. Eugene Parker a décrit cet écoulement dans un modèle où une couronne chaude se dilate au lieu de rester statique. Le vent rapide provient principalement du cœur des trous coronaux. L’origine du vent lent reste débattue. Wang et Ko, ainsi que D’Amicis et ses collègues, envisagent que l’une de ses composantes provienne de petits trous coronaux de basse latitude ou des bords de trous coronaux. Pour une composante plus variable, la périphérie des régions actives, plus chaude, fait partie des sources envisagées, notamment par Brooks, Ugarte-Urra et Warren.\n\nDans une étude publiée en 2025 dans Solar Physics, Ngampoopun et ses collègues ont combiné des observations de Solar Orbiter et de Hinode pour comparer deux écoulements. Dans la couronne moyenne, l’écoulement qu’ils ont associé à un étroit couloir de champ ouvert était plus lent et présentait une densité électronique plus élevée que celui qu’ils ont associé au trou coronal étudié. Le rattachement de ces deux écoulements à leur région d’origine repose sur une modélisation du champ magnétique.\n\nÀ cet écoulement continu s’ajoutent des événements brefs, les éjections de masse coronale, qui projettent du plasma magnétisé vers l’espace interplanétaire. Ces éjections traversent la couronne moyenne, où elles peuvent accélérer et engendrer des ondes de choc."
+    },
+    {
+      "heading": "Observation de la couronne",
+      "refs": [
+        "source-58df39475f9b9bf3310edac7",
+        "source-e1a5532bbcab66a942c8abb9",
+        "source-aada6a386591b636f57c7b53"
+      ],
+      "text": "En lumière visible, l’éclat du disque solaire rend la couronne difficile à distinguer. Lors d’une éclipse totale, la Lune masque le disque et laisse apparaître la couronne autour de lui. Le coronographe à occultation interne mis au point par Bernard Lyot permet de masquer artificiellement le disque et d’observer la couronne en dehors des éclipses. Depuis le sol, la lumière diffusée par l’atmosphère terrestre reste une difficulté.\n\nUne partie de la lumière coronale visible provient du rayonnement de la photosphère, la surface lumineuse du Soleil, diffusé par les électrons libres du plasma. C’est l’intensité de la composante polarisée de cette lumière diffusée qui sert à estimer la densité des électrons dans la couronne. Les images prises en ultraviolet extrême révèlent quant à elles les formes dessinées par le plasma lumineux dans la couronne interne et permettent ainsi d’étudier son organisation magnétique."
+    }
+  ],
+  "slug": "article-e20793f967af4d93b4dbe533",
+  "sources": [
+    {
+      "edition": "PMC8889400 · 2027-01-02 · ee6485b814042b33f4390633b4f4d59579df1398d8d847bbffbee3152e43889c",
+      "id": "source-58df39475f9b9bf3310edac7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8889400.1/PMC8889400.1.xml",
+      "policy": {
+        "attribution": "Sky Brightness Evaluation at Concordia Station, Dome C, Antarctica, for Ground-Based Observations of the Solar Corona · PMC8889400 · 2027-01-02 · ee6485b814042b33f4390633b4f4d59579df1398d8d847bbffbee3152e43889c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sky Brightness Evaluation at Concordia Station, Dome C, Antarctica, for Ground-Based Observations of the Solar Corona · PMC8889400 · 2027-01-02 · ee6485b814042b33f4390633b4f4d59579df1398d8d847bbffbee3152e43889c",
+      "url": ""
+    },
+    {
+      "edition": "PMC6390891 · 2027-01-02 · 8a8e0e43eafa1c8816ab4c355fe7e822d39ba9d2b4a4b0ceaf217c3de437bf1b",
+      "id": "source-60ac82a1cf0d12d5bee65375",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6390891.1/PMC6390891.1.xml",
+      "policy": {
+        "attribution": "Extended MHD modeling of the steady solar corona and the solar wind · PMC6390891 · 2027-01-02 · 8a8e0e43eafa1c8816ab4c355fe7e822d39ba9d2b4a4b0ceaf217c3de437bf1b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Extended MHD modeling of the steady solar corona and the solar wind · PMC6390891 · 2027-01-02 · 8a8e0e43eafa1c8816ab4c355fe7e822d39ba9d2b4a4b0ceaf217c3de437bf1b",
+      "url": ""
+    },
+    {
+      "edition": "PMC10267282 · 2027-01-02 · f3e2cd1e8dd3d07ae0eb1be175beb8ad6f4ca83c7272e21182f48bfd8800fd38",
+      "id": "source-e1a5532bbcab66a942c8abb9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10267282.1/PMC10267282.1.xml",
+      "policy": {
+        "attribution": "Defining the Middle Corona · PMC10267282 · 2027-01-02 · f3e2cd1e8dd3d07ae0eb1be175beb8ad6f4ca83c7272e21182f48bfd8800fd38",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Defining the Middle Corona · PMC10267282 · 2027-01-02 · f3e2cd1e8dd3d07ae0eb1be175beb8ad6f4ca83c7272e21182f48bfd8800fd38",
+      "url": ""
+    },
+    {
+      "edition": "PMC11968516 · 2027-01-02 · d6c443b34bd18bba6f2fa1be0fb2db3be43a590ce712ade3cc108db97c900d7f",
+      "id": "source-1f0029cf3e2143c154cf27db",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11968516.1/PMC11968516.1.xml",
+      "policy": {
+        "attribution": "Investigating Solar Wind Outflows from Open–Closed Magnetic Field Structures Using Coordinated Solar Orbiter and Hinode Observations · PMC11968516 · 2027-01-02 · d6c443b34bd18bba6f2fa1be0fb2db3be43a590ce712ade3cc108db97c900d7f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Investigating Solar Wind Outflows from Open–Closed Magnetic Field Structures Using Coordinated Solar Orbiter and Hinode Observations · PMC11968516 · 2027-01-02 · d6c443b34bd18bba6f2fa1be0fb2db3be43a590ce712ade3cc108db97c900d7f",
+      "url": ""
+    },
+    {
+      "edition": "web-7734765bf42ad2a4 · 2027-01-02 · 0f4d7f7031bdc753a906032f977a9b813fabb4f47c4ab4116c1cfe45da82e8e6",
+      "id": "source-aada6a386591b636f57c7b53",
+      "locator": "https://science.nasa.gov/sun/facts/",
+      "policy": {
+        "attribution": "Sun: Facts - NASA Science · web-7734765bf42ad2a4 · 2027-01-02 · 0f4d7f7031bdc753a906032f977a9b813fabb4f47c4ab4116c1cfe45da82e8e6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sun: Facts - NASA Science · web-7734765bf42ad2a4 · 2027-01-02 · 0f4d7f7031bdc753a906032f977a9b813fabb4f47c4ab4116c1cfe45da82e8e6",
+      "url": ""
+    },
+    {
+      "edition": "PMC10102217 · 2027-01-02 · 51292405d062ed67ad4db8faf024c1957c8a9d50358405efb003dca66652aeeb",
+      "id": "source-f844236434e0aa5bad51783c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10102217.1/PMC10102217.1.xml",
+      "policy": {
+        "attribution": "Ultra-high-resolution observations of persistent null-point reconnection in the solar corona · PMC10102217 · 2027-01-02 · 51292405d062ed67ad4db8faf024c1957c8a9d50358405efb003dca66652aeeb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ultra-high-resolution observations of persistent null-point reconnection in the solar corona · PMC10102217 · 2027-01-02 · 51292405d062ed67ad4db8faf024c1957c8a9d50358405efb003dca66652aeeb",
+      "url": ""
+    }
+  ],
+  "title": "Couronne solaire",
+  "type": "Article"
+}
