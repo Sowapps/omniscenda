@@ -1,6 +1,22 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a493e44da99694405bfe8c9280d3d00f89d3d2489fba7fec4a68fdf965c58854": [
+      [
+        526,
+        533,
+        "article-fa3d478c762526177622887c"
+      ]
+    ]
+  },
+  "refused": {
+    "dcb119184c1b26b88565d68dc2ca6b54299200ae7f2b3cc57b04dba4246c1770": [
+      [
+        170,
+        174,
+        "article-52e781ea56e13899e9d7858f"
+      ]
+    ]
+  },
   "names": {
     "title": "Angleterre",
     "proper": true,
