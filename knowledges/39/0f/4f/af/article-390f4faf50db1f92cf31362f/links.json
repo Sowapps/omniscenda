@@ -1,9 +1,40 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "86efd515ebb9a2abd1066de92fb37b1c682d7cd9b1df3b5ebb4d9b8d9c0c5c76": [
+      [
+        262,
+        271,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "420711902de7af41c78bcc14a654874af631024aa9d2088624795606a5e45d07": [
+      [
+        18,
+        30,
+        "article-978a82c709e98c53bb673930"
+      ],
+      [
+        75,
+        81,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ]
+  },
+  "refused": {
+    "43712a137e09f2a434cbbd8a8c5c29b378fcd5a8d8717c06a06f33e4b74d8280": [
+      [
+        605,
+        613,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Système d’écriture",
+    "proper": false,
     "forms": [
+      "Système d’écriture",
+      "systèmes d’écriture",
       "écriture"
     ]
   }
