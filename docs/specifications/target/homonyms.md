@@ -33,6 +33,8 @@ Qualify the checklist through the ordinary acquisition workflow on previously un
 
 ### Maintaining types and slugs
 
+For a commissioned title carry the author's proposed class, source support and established language forms into the independent check against the actual public subject. Reuse that check without a new model turn. Preserve an explicit unresolved outcome in private diagnostics when evidence is inadequate. A reviewed naming label is navigation metadata. It grants no translation rights over source material. Require a matching public projection, invalidate stale evidence, and keep editorial text and rights unchanged. Reuse the type registry before proposing additions. Verify first publication, exchange, reinstall, correction and withdrawal.
+
 The [current implementation](../current/wiki.md#portable-subject-addresses) covers the local type registry, first arrivals, reviewed corrections and reversals. Preserve the same validation, including stable fact identifiers, across local edits, transfers and future administration clients. Keep the following acceptance criteria for every extension.
 
 - Expand coverage through cited definitions. Require the named subject and a complete registered phrase for longer classes. Never infer identity from a mention alone or a definition that corrects itself, including after a qualifier, abbreviation, decimal or sentence boundary. A later acronym can name the qualifier itself. A separate negative observation about the subject need not retract its type. Account for untouched unresolved subjects outside the action list.
