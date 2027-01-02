@@ -1,9 +1,20 @@
 {
-  "texts": {},
+  "texts": {
+    "cd542e22378302f479f9fa097747c10818e43238f9a7f71ede49f08caab8c02f": [
+      [
+        98,
+        106,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Corps noir",
+    "proper": false,
     "forms": [
+      "Corps noir",
+      "corps noirs",
       "radiateur de Planck"
     ]
   }
