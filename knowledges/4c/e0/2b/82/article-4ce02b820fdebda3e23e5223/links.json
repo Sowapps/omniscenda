@@ -1,0 +1,33 @@
+{
+  "texts": {
+    "265edf92ea505e5b9504056d250a504c0109d66120eaa318156c73d8143c3019": [
+      [
+        225,
+        234,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ],
+    "094abf2e28dfc10fb15b0e1816843af3a910a54ec546d270f08ef62ad6ee2310": [
+      [
+        497,
+        511,
+        "article-c82c1bfcfc57899acf0aa886"
+      ]
+    ],
+    "8d5a8d0cfc2a2dddc2ce409fe81182bb649ed441570111af246c8845f506a93a": [
+      [
+        102,
+        116,
+        "article-f29ea9c77041a2ea512f307b"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Arithmétique",
+    "proper": false,
+    "forms": [
+      "Arithmétique"
+    ]
+  }
+}
