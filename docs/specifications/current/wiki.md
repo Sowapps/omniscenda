@@ -26,6 +26,8 @@ Confirming the current primary records an exception for that language alone. Whe
 
 ### Evidence and first arrivals
 
+The [title replay](../../../app/tests/v1-naming-replay.py) runs the OS commissioning and delivery code on two disposable installations with different identifiers and opposite arrival orders. It substitutes writer and reader responses and the accepted text. It measures the wiring of reviewed decisions through the catalogue to reader and export, without estimating how often an independent writer will choose the correct class.
+
 The [reviewed reductions](../../../app/manual/class-reductions.json) replace exact descriptive class proposals with a registered pair before independent judgement. They never rewrite a title or remove words from arbitrary types.
 
 Corrections outside the naming evidence keep the reviewed terms if the sources and opening references remain identical. When identical texts arrive with competing terms, exchange reports the discrepancy and retains the branch decision. A matching curated binding takes priority over an acquired class.
