@@ -2,6 +2,11 @@
   "texts": {
     "5c0f42ca1179bc988fe5a6db998a1e5ca214b2fb5bceb40726d71a841b3bbbad": [
       [
+        184,
+        189,
+        "article-9857811e351850e21cf214e3"
+      ],
+      [
         537,
         549,
         "article-ad92b97a58abb8eef17c865f"
@@ -42,6 +47,11 @@
     ],
     "050ebb700292c9d93ecff57cfe2bb3308392bc316226528bcc3d8214f862a75f": [
       [
+        567,
+        570,
+        "article-0a0ae00ff69d8198bbd3f2d2"
+      ],
+      [
         770,
         777,
         "article-c1f43f19f527c07e0954eb22"
@@ -54,6 +64,20 @@
         699,
         711,
         "article-ad92b97a58abb8eef17c865f"
+      ]
+    ],
+    "050ebb700292c9d93ecff57cfe2bb3308392bc316226528bcc3d8214f862a75f": [
+      [
+        85,
+        92,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ],
+    "121ae68d08eb1604a6b884cd4e3f1c66ddf641047733c033cea7acbf4cf467f1": [
+      [
+        910,
+        917,
+        "article-13479e94ba0b24cd0463db96"
       ]
     ]
   },
