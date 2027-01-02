@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "Le néo-impressionnisme est un mouvement pictural né dans les années 1880 autour de Georges Seurat, qui juxtapose de petites touches de couleurs pures.",
+  "navigation": {
+    "trails": {
+      "source-4504af540f2639f69bef754e": {
+        "passage": "paragraph 23"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/peinture",
+  "alias": "neo-impressionnisme",
+  "filename": "article-ed3e6c9afd0d47fe1ba6fc77.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a5c438d9e30aa2cc56a77ba7a2f0c19886cec4cb41252b85cbe4389ff6a719e5",
+    "layout.json": "60091395ea7f0a91b86fe382001b77809057ae95a72f0661c1a556c42073ac0c",
+    "links.json": "1c6eb69df13e350584d8d59d25880bbe2e7cf1f5159477b942368d1de1893194",
+    "record.json": "4f5f1aec300015ca59608ad213f82c21fbc870510806c54684337aa75dfe8ee4"
+  }
+}
