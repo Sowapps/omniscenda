@@ -51,7 +51,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f861d1369758bdd96b161308dd6501c33e9b7167f444ee425830528459351add": [
+      [
+        311,
+        318,
+        "article-a15043132da896f5a3e88ee8"
+      ]
+    ]
+  },
   "names": {
     "title": "Fer alimentaire",
     "proper": false,
