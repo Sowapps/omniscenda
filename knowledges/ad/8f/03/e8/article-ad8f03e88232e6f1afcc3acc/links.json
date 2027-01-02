@@ -46,7 +46,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "2f30d8daf02731ed1958e1104b53f1bfad0991c2f2f8e23527556e51d129bd6a": [
+      [
+        574,
+        584,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ]
+    ],
+    "e56633e20431803d81d238f4536446f5ae25ae194a16e2489a1c9b1d630cf8f3": [
+      [
+        929,
+        939,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ]
+    ]
+  },
   "names": {
     "title": "Rétrécissement tricuspide",
     "proper": false,
