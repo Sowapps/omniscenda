@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En biologie, un organisme unicellulaire est un être vivant constitué d’une seule cellule.",
+  "navigation": {
+    "trails": {
+      "source-9b275ffba1ec368d26c2df18": {
+        "via": "europepmc",
+        "passage": "PMC13146120 body 1",
+        "pmc": "PMC13146120",
+        "doi": "10.1111/ele.70387",
+        "journal": "Ecology Letters",
+        "year": "2026"
+      },
+      "source-8afb05f01c48c8e99e8812d5": {
+        "via": "europepmc",
+        "passage": "PMC13525550 abstract 1",
+        "pmc": "PMC13525550",
+        "doi": "10.1093/ismejo/wrag202",
+        "journal": "The ISME Journal",
+        "year": "2026"
+      },
+      "source-94d8c563227fee221746c215": {
+        "via": "europepmc",
+        "passage": "PMC7686800 abstract 1",
+        "pmc": "PMC7686800",
+        "doi": "10.3389/fgene.2020.584718",
+        "journal": "Frontiers in Genetics",
+        "year": "2020"
+      },
+      "source-be328b5e0612063c22a13e3f": {
+        "via": "europepmc",
+        "passage": "PMC11978051 abstract 1",
+        "pmc": "PMC11978051",
+        "doi": "10.1371/journal.pcbi.1012418",
+        "journal": "PLOS Computational Biology",
+        "year": "2025"
+      },
+      "source-690a1e22495e23f04ab7ce04": {
+        "via": "europepmc",
+        "passage": "PMC12485613 abstract 1",
+        "pmc": "PMC12485613",
+        "doi": "10.1093/nsr/nwaf337",
+        "journal": "National Science Review",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "organisme-unicellulaire",
+  "filename": "article-0a112a8575760a0b1d187d08.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a1d019006456c446b932da0836247ed796a7074b845acec983e2068d85cf32d3",
+    "layout.json": "80843f90668ea3676417255ca467c48b767900b37a37f2538adecd406fdeeefd",
+    "links.json": "e43947f7b2c5314178db686a984bdf0393b451e3311750b9efe6d2516d8249c9",
+    "record.json": "1b25b3083d5fc54c58be5e1422d72fe71b394883656d2282197a31e6b178a0b5"
+  }
+}
