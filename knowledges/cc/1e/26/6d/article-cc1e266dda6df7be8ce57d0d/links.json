@@ -1,5 +1,37 @@
 {
-  "texts": {},
+  "texts": {
+    "8dfe4e58d81f0a5f49522fb99a302bff121bd796443a436458003551c9ace9c9": [
+      [
+        3,
+        15,
+        "article-2cfc447e76539b7e082b2b61"
+      ],
+      [
+        178,
+        182,
+        "article-c23721287f5527cf19380216"
+      ]
+    ],
+    "3212f7b9ab43c3b873249384310f4cbdfbaccdc91a202cc94d142f90553f7f82": [
+      [
+        442,
+        461,
+        "article-0cd304510e365cc0638c2be6"
+      ]
+    ],
+    "78bd9fd012a8b6fb3b88e2725d738b53c8dfad9b0c2278f7082491ae1fbb104d": [
+      [
+        311,
+        325,
+        "article-1abd5de466602bdcf133a33f"
+      ],
+      [
+        382,
+        389,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Arc architectural",
