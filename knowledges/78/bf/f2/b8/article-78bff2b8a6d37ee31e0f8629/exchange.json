@@ -1,0 +1,35 @@
+{
+  "clinical": false,
+  "meaning": "Les Alliés de la Première Guerre mondiale forment la coalition militaire qui a combattu les Empires centraux de 1914 à 1918.",
+  "navigation": {
+    "trails": {
+      "source-c89a304e6aa2b742d4ae3fc2": {
+        "passage": "paragraph 2"
+      },
+      "source-50929bab7a3ceb382f0d8c3d": {
+        "passage": "paragraph 1"
+      },
+      "source-da55a9b60cc9cf685b709872": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/evenements",
+  "alias": "allies-de-la-premiere-guerre-mondiale",
+  "filename": "article-78bff2b8a6d37ee31e0f8629.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f9bb79054e68d60442f60ac17b5d5aa4139823db0db31d6e00940839ee885737",
+    "layout.json": "edb09b6ac041c44dd9a10809f55fb17497b2fdaf14f1fa210fea346f58d18ea7",
+    "links.json": "36b9911c7544d5698b18775a84e65c8c86bbcfa06b971946e2c46e10663ceba0",
+    "record.json": "912378e8d077dfdd22cbc5535633a14b9112abad4d17756db30d17bbbe71b3dd"
+  }
+}
