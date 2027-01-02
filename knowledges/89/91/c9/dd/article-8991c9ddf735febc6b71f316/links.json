@@ -15,7 +15,29 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "554506f071efec81d4e359145633c2505ba6416f86bb39c050f84835b647def2": [
+      [
+        319,
+        323,
+        "article-9857811e351850e21cf214e3"
+      ]
+    ],
+    "cd542e22378302f479f9fa097747c10818e43238f9a7f71ede49f08caab8c02f": [
+      [
+        89,
+        93,
+        "article-9857811e351850e21cf214e3"
+      ]
+    ],
+    "585168133aca46700c7eaad984fed3273f6d7d7ac0016e443f974c1562b9b5dd": [
+      [
+        391,
+        402,
+        "article-18456b04e39c2a2365570966"
+      ]
+    ]
+  },
   "names": {
     "title": "Corps noir",
     "proper": false,
