@@ -37,7 +37,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "94f8bac191dd02f8321d1434fca835003f7ca101e18a5358363cd6484f4eabb1": [
+      [
+        433,
+        437,
+        "article-9857811e351850e21cf214e3"
+      ]
+    ],
+    "8c2b83694b4a516fb8d629fa9f0e5b4e2a8f9fca0a32733389987ac2a26d5b6c": [
+      [
+        316,
+        323,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Voie lactée",
     "proper": true,
