@@ -1,9 +1,27 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "eb2b3c7488a569f622bf57b2148667a2ebca77f9f980fd6d1a59877c2d94f56e": [
+      [
+        180,
+        197,
+        "article-d14b7b16393c307f55f1cacc"
+      ]
+    ]
+  },
+  "refused": {
+    "eb2b3c7488a569f622bf57b2148667a2ebca77f9f980fd6d1a59877c2d94f56e": [
+      [
+        155,
+        176,
+        "article-3eb9c87cff8134fa43c43cb6"
+      ]
+    ]
+  },
   "names": {
     "title": "Perspective atmosphérique",
+    "proper": false,
     "forms": [
+      "Perspective atmosphérique",
       "perspective aérienne"
     ]
   }
