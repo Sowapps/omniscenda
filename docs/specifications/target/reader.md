@@ -80,7 +80,7 @@ Extend clarification beyond bridge dimensions. Explain on the result page why th
 
 Follow the [terminology decision](../../decisions/README.md#terminology-across-the-application) and [current guides](../current/reader.md#terminology-and-translation-guidance). Check that terminology decisions survive acquisition, export, import, correction and fallback in both languages.
 
-Qualify these journeys with the appropriate guide and its counterexamples.
+Qualify these journeys with the appropriate guide and its counterexamples. A reviewer must distinguish an incorrect phrase from an optional variant that has not been supplied. The latter must not trigger rejection on its own.
 
 - **Knowledge and editorial content.** Cover titles, prose, facts, units, relationships, captions, alternative text and generated reading formats. Preserve meaning, uncertainty, source attribution and rights through revision. Reuse the [field and revision rules](../../../app/manual/fields.md#revisions-and-language).
 - **Application interface.** Cover controls, help, accessible names, errors, empty states and notifications. Verify the intended action, formatting, variables and readability in context in each language.

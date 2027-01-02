@@ -4,7 +4,7 @@ Start with the intended subject, field, audience and task. Use the same sense fo
 
 ## Shared check
 
-Use the established term for this sense in each language. Keep established borrowings. Reject a literal rendering that changes the meaning. Separate deliberate reuse from missing evidence.
+Use the established term for this sense in each language. Keep established borrowings. Reject a literal rendering that changes the meaning. Separate deliberate reuse from missing evidence. Judge supplied wording only. A missing optional variant alone is not a defect.
 
 1. Define the sense in one sentence before comparing spellings. Check the existing subject, approved names, synonyms and relevant type definitions. A search match alone proves neither identity nor usage.
 2. Check usage in the intended language. Prefer a relevant nomenclature, specialist reference or the body responsible for the name. For general vocabulary, compare reputable usage in context. Record which passage supports the sense. Never use a private clue to choose a public label.

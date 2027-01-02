@@ -17,4 +17,4 @@ For each reviewed field, record its revision, selected language, source passage 
 
 ## Worked example
 
-In the second revision of Lake Tahoe, compare “maximum depth, approximately 501 m” with “profondeur maximale, environ 501 m”. The cited USGS description gives 1,645 feet. Both renderings preserve the property, source and approximate conversion. Reject “profondeur moyenne de 501 m” because it changes the property and removes the qualification. Check that the approximate statement stays outside strict comparisons and that opening an earlier revision shows its own fact.
+For a worked example, compare “maximum depth, approximately 501 m” with “profondeur maximale, environ 501 m”. Suppose a source gives 1,645 feet. Both renderings preserve the property, source and approximate conversion. Reject “profondeur moyenne de 501 m” because it changes the property and removes the qualification. Check that the approximate statement stays outside strict comparisons and that opening an earlier revision shows its own fact.

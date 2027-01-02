@@ -37,7 +37,8 @@ PROOFS = (
     "and an advertisement never proves the merits of what it sells. In each assessment say why the source is convincing for this subject. A relevant hypothesis, an unsettled "
     "theory, a legend or a disputed origin has its place when the sentence says that it is one and who holds it. Never present it as established. ")
 TERMINOLOGY = ("Use the established term for this sense in each language. Keep established borrowings. "
-               "Reject a literal rendering that changes the meaning. Separate deliberate reuse from missing evidence.")
+               "Reject a literal rendering that changes the meaning. Separate deliberate reuse from missing evidence. "
+               "Judge supplied wording only. A missing optional variant alone is not a defect.")
 REVISION = {"R8": "The addition agrees with the original edition and does not repeat it."}
 SUBJECT = {"R11": "The text treats the subject stated in meaning, and no homonym of its title."}
 CLINICAL = {
