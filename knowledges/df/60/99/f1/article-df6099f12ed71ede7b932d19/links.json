@@ -39,7 +39,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "7eb62cfe58cd30b6459941196734732a6c3989871e0ff3b08f856a28f3aa2a3f": [
+      [
+        231,
+        238,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ],
+    "ad53d2601ca1b5103ebda70a375e16d2dc63edc4f38e431ee23b76d2d10a6d9d": [
+      [
+        999,
+        1006,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Épidémiologie",
     "proper": false,
