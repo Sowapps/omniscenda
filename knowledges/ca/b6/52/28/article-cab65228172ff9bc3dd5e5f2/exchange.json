@@ -1,0 +1,41 @@
+{
+  "clinical": false,
+  "meaning": "Une carte géographique est une représentation graphique d’un territoire qui situe des lieux et montre leurs relations dans l’espace.",
+  "navigation": {
+    "trails": {
+      "source-a87f839fb53df213a87c8c5e": {
+        "passage": "paragraph 1"
+      },
+      "source-74cfe0f228eec020d313e638": {
+        "passage": "paragraph 4"
+      },
+      "source-7119832b58e1403e87659bd7": {
+        "passage": "paragraph 1"
+      },
+      "source-1385b57758800489f1ad213f": {
+        "passage": "paragraph 7"
+      },
+      "source-501ed66efa3d424e33c66e78": {
+        "passage": "paragraph 10"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/reperage",
+  "alias": "carte",
+  "filename": "article-cab65228172ff9bc3dd5e5f2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "070050b09059ae6d1abbcc0d05592a6def6ff58b8a2e770e53058d3a2ce6c290",
+    "layout.json": "ea34319faaa0e4412b8af36b9e47d27c5a445674a190aaea4b1629c8cff20039",
+    "links.json": "ceb5660b97457366a139d1f5d9eee66a56db3888d8b52b13bf58e1b6a1eb4606",
+    "record.json": "58e8174745f85aa4d2f93c30e9ef4405eaa9902ffaf618b960f72f6bfb08e0fa"
+  }
+}

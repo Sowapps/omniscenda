@@ -1,0 +1,168 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-cab65228172ff9bc3dd5e5f2",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une carte géographique est une représentation graphique d’un espace terrestre, le plus souvent sur une surface plane. Elle situe des lieux et d’autres éléments du territoire et montre comment ils se disposent les uns par rapport aux autres. Selon son échelle et son objet, elle peut représenter un quartier en détail ou donner une vue d’ensemble du monde. La cartographie est la discipline qui étudie et réalise les cartes.",
+  "leadRefs": [
+    "source-a87f839fb53df213a87c8c5e"
+  ],
+  "policy": {
+    "attribution": "Carte",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Échelle et projection",
+      "refs": [
+        "source-a87f839fb53df213a87c8c5e",
+        "source-74cfe0f228eec020d313e638",
+        "source-923e1ce02c50fb86a673f44f"
+      ],
+      "text": "L’échelle exprime le rapport entre une distance sur la carte et la distance correspondante sur le terrain. Elle peut être indiquée par une barre graduée ou par une fraction. Une carte à grande échelle, comme un plan de quartier, représente une petite étendue avec davantage de détail qu’une carte du monde à petite échelle.\n\nLa projection est la méthode qui fait correspondre les positions sur la surface courbe de la Terre à des positions sur un plan. Cette opération entraîne des déformations : sur une carte du monde, par exemple, les formes et les superficies ne peuvent pas toutes être conservées à la fois. L’échelle peut aussi varier d’un endroit à l’autre : l’échelle indiquée ne permet donc pas de mesurer exactement toutes les distances, notamment sur une carte du monde.\n\nLe résumé du manuel publié par John Snyder en 1987 pour le Service géologique des États-Unis cite notamment les projections conformes et les projections équivalentes, sans les définir. La documentation technique d’Esri précise que les premières préservent les angles localement et que les secondes conservent les rapports de superficie."
+    },
+    {
+      "heading": "Signes et repères",
+      "refs": [
+        "source-a87f839fb53df213a87c8c5e"
+      ],
+      "text": "Le territoire est ce que la carte représente ; les points, les lignes, les couleurs et les noms sont les moyens graphiques utilisés pour le représenter. Un point peut situer une ville sans en montrer l’étendue. Un trait peut figurer une route ou une frontière : la légende indique le sens des signes retenus pour cette carte. Leur disposition permet, par exemple, de lire de quel côté d’une frontière se trouve une ville. La latitude et la longitude fournissent, quant à elles, des coordonnées pour repérer un lieu à la surface de la Terre."
+    },
+    {
+      "heading": "Relief et usages",
+      "refs": [
+        "source-a87f839fb53df213a87c8c5e",
+        "source-7119832b58e1403e87659bd7",
+        "source-b76b2f42ef5b871c1e61f189"
+      ],
+      "text": "Sur une carte topographique, les courbes de niveau relient les points de même altitude. Leurs valeurs et leur disposition aident à distinguer une hauteur d’une dépression, même si le document est plat. D’autres cartes mettent l’accent sur un thème particulier. Le guide pédagogique de la National Geographic Society propose de suivre d’anciennes routes commerciales et d’examiner les liens entre les civilisations et les volcans. La carte ne sert donc pas seulement à trouver un lieu : elle permet aussi de comparer des répartitions. Les cartes conçues pour guider les navires ou les avions répondent à un autre besoin, celui de la navigation."
+    },
+    {
+      "heading": "Supports et fabrication",
+      "refs": [
+        "source-a87f839fb53df213a87c8c5e",
+        "source-1385b57758800489f1ad213f",
+        "source-501ed66efa3d424e33c66e78"
+      ],
+      "text": "La National Geographic Society compte des tablettes d’argile de la Babylonie antique parmi les plus anciennes cartes connues. Les procédés de fabrication ont changé avec les supports. Aux États-Unis, le Service géologique explique que ses cartes topographiques étaient autrefois compilées et dessinées à la main à partir de données qui comprenaient des observations de terrain. En 2009, il a lancé la série US Topo, produite par ordinateur à partir de bases de données nationales.\n\nNumériser une ancienne feuille et produire une nouvelle carte à partir de données sont deux opérations différentes. Le Service géologique a ainsi numérisé des feuilles imprimées pour les rendre consultables sans refaire la carte. Des éditions d’une même région peuvent servir à étudier les changements du paysage, mais une feuille ancienne décrit un état passé et peut être une révision ou une réimpression. Sur certaines cartes numériques interactives, le zoom permet au contraire de changer l’échelle de la vue sans changer la taille de l’écran."
+    }
+  ],
+  "slug": "article-cab65228172ff9bc3dd5e5f2",
+  "sources": [
+    {
+      "edition": "web-00359a388eb2b20d · 2027-01-02 · febf1fcb2934f5e86fb3f12dac87bd26f803aa660eadc82e7f404e0db9480be3",
+      "id": "source-a87f839fb53df213a87c8c5e",
+      "locator": "https://education.nationalgeographic.org/resource/map/",
+      "policy": {
+        "attribution": "Map · web-00359a388eb2b20d · 2027-01-02 · febf1fcb2934f5e86fb3f12dac87bd26f803aa660eadc82e7f404e0db9480be3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Map · web-00359a388eb2b20d · 2027-01-02 · febf1fcb2934f5e86fb3f12dac87bd26f803aa660eadc82e7f404e0db9480be3",
+      "url": ""
+    },
+    {
+      "edition": "web-7b9aa8722ff2f3e0 · 2027-01-02 · 1ea0c64c2a80c14cb81095f41b2cd419521e2b6307b693f322413df5b6c6595d",
+      "id": "source-74cfe0f228eec020d313e638",
+      "locator": "https://pubs.usgs.gov/publication/pp1395",
+      "policy": {
+        "attribution": "Map projections: A working manual · web-7b9aa8722ff2f3e0 · 2027-01-02 · 1ea0c64c2a80c14cb81095f41b2cd419521e2b6307b693f322413df5b6c6595d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Map projections: A working manual · web-7b9aa8722ff2f3e0 · 2027-01-02 · 1ea0c64c2a80c14cb81095f41b2cd419521e2b6307b693f322413df5b6c6595d",
+      "url": ""
+    },
+    {
+      "edition": "web-c14ed8e9d63a1a1e · 2027-01-02 · 2187bac2f63827ae8ba58f08ae1f79a7b3b082689ff10f6c3547b707ca2600d5",
+      "id": "source-923e1ce02c50fb86a673f44f",
+      "locator": "https://desktop.arcgis.com/en/arcmap/latest/map/projections/about-map-projections.htm",
+      "policy": {
+        "attribution": "About map projections—ArcMap | Documentation · web-c14ed8e9d63a1a1e · 2027-01-02 · 2187bac2f63827ae8ba58f08ae1f79a7b3b082689ff10f6c3547b707ca2600d5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About map projections—ArcMap | Documentation · web-c14ed8e9d63a1a1e · 2027-01-02 · 2187bac2f63827ae8ba58f08ae1f79a7b3b082689ff10f6c3547b707ca2600d5",
+      "url": ""
+    },
+    {
+      "edition": "web-a16aa257b508045a · 2027-01-02 · 9e73263a2ab8fe65322ed3f6b864d72a5b589cc0487c51ee44faee435b232aef",
+      "id": "source-7119832b58e1403e87659bd7",
+      "locator": "https://www.nationalgeographic.org/learn/educators/mapmaker-launch-guide",
+      "policy": {
+        "attribution": "MapMaker Launch Guide - National Geographic Society · web-a16aa257b508045a · 2027-01-02 · 9e73263a2ab8fe65322ed3f6b864d72a5b589cc0487c51ee44faee435b232aef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "MapMaker Launch Guide - National Geographic Society · web-a16aa257b508045a · 2027-01-02 · 9e73263a2ab8fe65322ed3f6b864d72a5b589cc0487c51ee44faee435b232aef",
+      "url": ""
+    },
+    {
+      "edition": "web-3b60e47f1e9d69ce · 2027-01-02 · 86eac45e920cb87d15504b6122e7436d0960c7d4233d488809e5bb6ad23d130e",
+      "id": "source-b76b2f42ef5b871c1e61f189",
+      "locator": "https://www.usgs.gov/faqs/what-a-topographic-map",
+      "policy": {
+        "attribution": "What is a topographic map? | U.S. Geological Survey · web-3b60e47f1e9d69ce · 2027-01-02 · 86eac45e920cb87d15504b6122e7436d0960c7d4233d488809e5bb6ad23d130e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is a topographic map? | U.S. Geological Survey · web-3b60e47f1e9d69ce · 2027-01-02 · 86eac45e920cb87d15504b6122e7436d0960c7d4233d488809e5bb6ad23d130e",
+      "url": ""
+    },
+    {
+      "edition": "web-ba71c3b1d108a6a9 · 2027-01-02 · 6e7d8f6c053bd3e8aa6b602c4f135587195199a44494d85e1dcb170a0d77fe37",
+      "id": "source-1385b57758800489f1ad213f",
+      "locator": "https://www.usgs.gov/programs/national-geospatial-program/topographic-maps",
+      "policy": {
+        "attribution": "Topographic Maps | U.S. Geological Survey · web-ba71c3b1d108a6a9 · 2027-01-02 · 6e7d8f6c053bd3e8aa6b602c4f135587195199a44494d85e1dcb170a0d77fe37",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Topographic Maps | U.S. Geological Survey · web-ba71c3b1d108a6a9 · 2027-01-02 · 6e7d8f6c053bd3e8aa6b602c4f135587195199a44494d85e1dcb170a0d77fe37",
+      "url": ""
+    },
+    {
+      "edition": "web-297cd623890b3456 · 2027-01-02 · 7387a1b1f64cde207c8e3022888dec34076d3a3bb424624df828fcc483dc12c7",
+      "id": "source-501ed66efa3d424e33c66e78",
+      "locator": "https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past",
+      "policy": {
+        "attribution": "Historical Topographic Maps - Preserving the Past | U.S. Geological Survey · web-297cd623890b3456 · 2027-01-02 · 7387a1b1f64cde207c8e3022888dec34076d3a3bb424624df828fcc483dc12c7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Historical Topographic Maps - Preserving the Past | U.S. Geological Survey · web-297cd623890b3456 · 2027-01-02 · 7387a1b1f64cde207c8e3022888dec34076d3a3bb424624df828fcc483dc12c7",
+      "url": ""
+    }
+  ],
+  "title": "Carte",
+  "type": "Article"
+}
