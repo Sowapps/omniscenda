@@ -39,7 +39,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "d36a2106e109e1271ec89e9f4ab5c39186ae5bc9803b89bb3cbe767b29b0a24f": [
+      [
+        110,
+        117,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Robot d’indexation",
     "proper": false,
