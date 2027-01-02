@@ -48,13 +48,38 @@
     ],
     "cb4f72a9fb5b6622540d4b35c41f769c58e108b38061041d6d5126d4faca566c": [
       [
+        260,
+        265,
+        "article-9857811e351850e21cf214e3"
+      ],
+      [
         1129,
         1136,
         "article-5da765ee39ffac074e923321"
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "cb4f72a9fb5b6622540d4b35c41f769c58e108b38061041d6d5126d4faca566c": [
+      [
+        173,
+        178,
+        "article-9857811e351850e21cf214e3"
+      ]
+    ],
+    "a85b62b1b2a19598700d585f244a399234f5e100bad1af76efbe63001660a7ac": [
+      [
+        124,
+        131,
+        "article-13479e94ba0b24cd0463db96"
+      ],
+      [
+        423,
+        430,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Courants de marée",
     "proper": false,
