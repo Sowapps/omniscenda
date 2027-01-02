@@ -1,0 +1,47 @@
+{
+  "clinical": false,
+  "meaning": "En musique, l’anche simple est une lamelle qui vibre sous l’effet du souffle contre le bec d’un instrument comme la clarinette ou le saxophone.",
+  "navigation": {
+    "trails": {
+      "source-ea25c086a1c4f8bfd927801f": {
+        "passage": "PMC4097958 body 1",
+        "pmc": "PMC4097958",
+        "doi": "10.3389/fpsyg.2014.00690",
+        "journal": "Frontiers in Psychology",
+        "year": "2014"
+      },
+      "source-ecd1940c21900c9b0f86c90a": {
+        "via": "europepmc",
+        "passage": "PMC5936989 abstract 1",
+        "pmc": "PMC5936989",
+        "doi": "10.3389/fpsyg.2018.00617",
+        "journal": "Frontiers in Psychology",
+        "year": "2018"
+      },
+      "source-4c01bfe868dbc9df1d6bda7b": {
+        "passage": "PMC4973398 abstract 1",
+        "pmc": "PMC4973398",
+        "doi": "10.3389/fpsyg.2016.01140",
+        "journal": "Frontiers in Psychology",
+        "year": "2016"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "anche-simple",
+  "filename": "article-144b031d25713d1f41ab9976.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a8de2b06c6159306a824f7075f90330f02f0dfaea8d08711101c88b648b7f3f7",
+    "layout.json": "b1bfaf735de992ed8a2a4e8f7ffbfc8de338c5021897dce85d755c60d818ba9d",
+    "record.json": "09c34ec9b50f684a0900bd30cae89d528ed0445941f79df65d243331e71712b5"
+  }
+}
