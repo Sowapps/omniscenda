@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "15f6f0fb90921e773d3f7dcfe393b42b57ec03349ce9fc188a29c998e075f5eb": [
+      [
+        594,
+        599,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ],
+      [
+        829,
+        851,
+        "article-f98a9754342940bb14d95e92"
+      ]
+    ],
+    "86f9c2dd2555fd74f48c4e77ec021e2823da86ef8a7c594dc89c40092851b42c": [
+      [
+        330,
+        334,
+        "article-d5794b5001d9382743411ebe"
+      ],
+      [
+        843,
+        859,
+        "article-0c7983347e66f04127e66413"
+      ]
+    ],
+    "087e5734f8c90900db074f3132785bf035115f45d25103a169d19080590b0367": [
+      [
+        234,
+        246,
+        "article-2cfc447e76539b7e082b2b61"
+      ]
+    ]
+  },
+  "refused": {
+    "15f6f0fb90921e773d3f7dcfe393b42b57ec03349ce9fc188a29c998e075f5eb": [
+      [
+        747,
+        761,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Roche",
+    "proper": false,
+    "forms": [
+      "Roche",
+      "roches"
+    ]
+  }
+}
