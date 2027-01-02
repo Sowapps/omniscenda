@@ -1,9 +1,40 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "dc8f7d36c22b9699c3ece9a3bea16eb9a64279c8e0feb75e5adcb5a5774e96d5": [
+      [
+        236,
+        252,
+        "article-40dcb2ec873903ab779958c5"
+      ],
+      [
+        452,
+        455,
+        "article-0a0ae00ff69d8198bbd3f2d2"
+      ]
+    ],
+    "d8c119f3da49cfb3f94314e63949b724a7d296815a9aef84126a3e3d24627bf3": [
+      [
+        996,
+        1003,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "9607e66bbc710eeba8df94f818b03a034c0fc47deaabdcf246c83a19e7f077b6": [
+      [
+        120,
+        130,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ]
+    ]
+  },
   "names": {
     "title": "Appareil thermodynamique",
+    "proper": false,
     "forms": [
+      "Appareil thermodynamique",
+      "appareils thermodynamiques",
       "machine thermodynamique"
     ]
   }
