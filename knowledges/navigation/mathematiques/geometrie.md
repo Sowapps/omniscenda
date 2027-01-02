@@ -14,6 +14,7 @@
 - [Géométrie euclidienne](../../e8/c1/bf/1b/article-e8c1bf1b56bb66669f175035/README.md)
 - [Géométrie plane](../../c9/44/15/0f/article-c944150fe7f2e915cb12508f/README.md)
 - [Géométrie projective](../../86/8d/c7/e0/article-868dc7e070a8d9148a5b30b6/README.md)
+- [Géométrie sphérique](../../26/7d/5a/41/article-267d5a410574a407e1da9fef/README.md)
 - [Médiatrice d’un segment](../../c5/51/3b/8d/article-c5513b8d50494f77c2a1c285/README.md)
 - [Origami](../../62/08/fb/63/article-6208fb63acdced672729a9f4/README.md)
 - [Parallélogramme](../../18/b6/0b/9b/article-18b60b9b184f09cd42c40335/README.md)
