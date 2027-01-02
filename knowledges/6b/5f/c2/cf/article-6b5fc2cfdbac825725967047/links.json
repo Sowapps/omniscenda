@@ -1,0 +1,58 @@
+{
+  "texts": {
+    "b94a5a3e10afbbd51b7bea981598b9f8e6e1c8a2464c2f02a8026466b3bf30a1": [
+      [
+        3,
+        18,
+        "article-26fdcdbdafd8baea0394687d"
+      ],
+      [
+        152,
+        160,
+        "article-3a7293458783763091ea3260"
+      ]
+    ],
+    "f36ceaea8e0caeb83c736df3bbea25bba809e313353233a0587fa6dcadc6677a": [
+      [
+        27,
+        32,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ],
+    "0e34d4bbba879b9a01dd1a96b42d041afff55a10913132153a29a8f5db09be64": [
+      [
+        500,
+        517,
+        "article-578a07c5600f5c81b701ff1f"
+      ]
+    ]
+  },
+  "refused": {
+    "f36ceaea8e0caeb83c736df3bbea25bba809e313353233a0587fa6dcadc6677a": [
+      [
+        830,
+        836,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "0e34d4bbba879b9a01dd1a96b42d041afff55a10913132153a29a8f5db09be64": [
+      [
+        147,
+        155,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        418,
+        426,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Érosion",
+    "proper": false,
+    "forms": [
+      "Érosion"
+    ]
+  }
+}
