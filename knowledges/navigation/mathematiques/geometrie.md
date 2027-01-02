@@ -11,6 +11,7 @@
 - [Cylindre](../../3d/e5/27/26/article-3de52726b17a932febc368c2/README.md)
 - [Cône](../../12/2d/34/af/article-122d34af10005ee3c924f384/README.md)
 - [Ellipse](../../c4/32/c6/59/article-c432c6591a24f5add2fa663d/README.md)
+- [Géométrie](../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md)
 - [Géométrie euclidienne](../../e8/c1/bf/1b/article-e8c1bf1b56bb66669f175035/README.md)
 - [Géométrie plane](../../c9/44/15/0f/article-c944150fe7f2e915cb12508f/README.md)
 - [Géométrie projective](../../86/8d/c7/e0/article-868dc7e070a8d9148a5b30b6/README.md)
