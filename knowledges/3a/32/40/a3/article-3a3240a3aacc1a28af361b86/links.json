@@ -23,9 +23,24 @@
         55,
         "article-340daeba50d2fdc375abafec"
       ]
+    ],
+    "b9d27e8f30b9d39a9c58337d2f2eac489772776bd3f30b4d8b0e986a5d4dbf52": [
+      [
+        171,
+        182,
+        "article-77571acb46a774890dc2b0bf"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b9d27e8f30b9d39a9c58337d2f2eac489772776bd3f30b4d8b0e986a5d4dbf52": [
+      [
+        4,
+        9,
+        "article-d5794b5001d9382743411ebe"
+      ]
+    ]
+  },
   "names": {
     "title": "Jupiter",
     "proper": true,
