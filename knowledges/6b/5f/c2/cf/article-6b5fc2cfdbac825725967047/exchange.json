@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "En géomorphologie, l’érosion est le processus d’usure et d’enlèvement des roches et des sols par des agents comme l’eau, le vent ou la glace.",
+  "navigation": {
+    "trails": {
+      "source-347488e5c168813748e2374d": {
+        "via": "europepmc",
+        "passage": "PMC11805400 abstract 1",
+        "pmc": "PMC11805400",
+        "doi": "10.1371/journal.pone.0317889",
+        "journal": "PLOS ONE",
+        "year": "2025"
+      },
+      "source-7e138deadf9b2c7670228af2": {
+        "via": "europepmc",
+        "passage": "PMC5634502 abstract 1",
+        "pmc": "PMC5634502",
+        "doi": "10.1038/s41598-017-13084-x",
+        "journal": "Scientific Reports",
+        "year": "2017"
+      },
+      "source-99b1ea4498f783b07038c4d7": {
+        "via": "europepmc",
+        "passage": "PMC12219753 abstract 1",
+        "pmc": "PMC12219753",
+        "doi": "10.1038/s41467-025-60776-4",
+        "journal": "Nature Communications",
+        "year": "2025"
+      },
+      "source-311055ee8c57a7b793003bf8": {
+        "via": "europepmc",
+        "passage": "PMC11661439 abstract 1",
+        "pmc": "PMC11661439",
+        "doi": "10.1126/sciadv.adr2009",
+        "journal": "Science Advances",
+        "year": "2024"
+      },
+      "source-71e5d7ecb35ba6a48b25cdce": {
+        "passage": "PMC6735475 body 41",
+        "pmc": "PMC6735475",
+        "doi": "10.1098/rspa.2019.0098",
+        "journal": "Proceedings. Mathematical, Physical, and Engineering Sciences",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/paysages",
+  "alias": "erosion",
+  "filename": "article-6b5fc2cfdbac825725967047.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "dbe37d20f3f68efd0f0927d53eb7acf5f221e1e6beb3141752392498bdea5875",
+    "layout.json": "e2ead6fed16c086f624751c0f55e95258d3e3bbb4bc588ca8ba4614ec82bd912",
+    "record.json": "1f6b619880302f1868365de49e9a8541b7dad2abf4042146283e17b42f2cf947"
+  }
+}
