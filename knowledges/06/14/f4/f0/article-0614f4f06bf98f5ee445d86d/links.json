@@ -42,9 +42,24 @@
         256,
         "article-c9c63cea27bb9475a7509c25"
       ]
+    ],
+    "f1c1bae3a05ddf1d98c6bd3a6b6661a6375ddf074a963f436e95d5758ee26127": [
+      [
+        461,
+        466,
+        "article-9857811e351850e21cf214e3"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f1c1bae3a05ddf1d98c6bd3a6b6661a6375ddf074a963f436e95d5758ee26127": [
+      [
+        28,
+        31,
+        "article-cc1e266dda6df7be8ce57d0d"
+      ]
+    ]
+  },
   "names": {
     "title": "Aurore polaire",
     "proper": false,
