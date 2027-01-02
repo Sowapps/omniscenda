@@ -1,9 +1,94 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "8624de8db84ac4be2686dcfc400dbd4136af0a380aef324747ac7da871271818": [
+      [
+        204,
+        214,
+        "article-82951ff298290368d8e7a8ca"
+      ],
+      [
+        381,
+        392,
+        "article-c642e541794d19178d557c72"
+      ],
+      [
+        467,
+        477,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "ac06a7ccc9b4c636589a5c85ea76d8ceb25c411ba81476a044a8eb2487acae49": [
+      [
+        588,
+        601,
+        "article-28ab23853f79a692ffdb7907"
+      ]
+    ],
+    "cd176dfb8fe325d792b3880ed7c9ceaf6e3f15dfd5a003ca590a598b4a982797": [
+      [
+        137,
+        144,
+        "article-5da765ee39ffac074e923321"
+      ],
+      [
+        378,
+        401,
+        "article-02fe48f55bdde519bd28d4ff"
+      ],
+      [
+        528,
+        535,
+        "article-d0d77bdbdcc2cc77352c1435"
+      ],
+      [
+        614,
+        622,
+        "article-b07847ec5b5b6ab5d72486e0"
+      ]
+    ],
+    "64084ad4869310631040308e3d34331e7e2c7fde980b74e994f7a04e20abe5b6": [
+      [
+        243,
+        250,
+        "article-2368f9eec3e7d337f0b7e8c6"
+      ]
+    ]
+  },
+  "refused": {
+    "8624de8db84ac4be2686dcfc400dbd4136af0a380aef324747ac7da871271818": [
+      [
+        139,
+        149,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "ac06a7ccc9b4c636589a5c85ea76d8ceb25c411ba81476a044a8eb2487acae49": [
+      [
+        388,
+        393,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "cd176dfb8fe325d792b3880ed7c9ceaf6e3f15dfd5a003ca590a598b4a982797": [
+      [
+        777,
+        784,
+        "article-2368f9eec3e7d337f0b7e8c6"
+      ]
+    ],
+    "c98b90036dc8b32034bf28bb533f2f4df70241a63a5b47e66c58d37399f7b334": [
+      [
+        772,
+        777,
+        "article-cab65228172ff9bc3dd5e5f2"
+      ]
+    ]
+  },
   "names": {
     "title": "Amérique du Sud",
+    "proper": true,
     "forms": [
+      "Amérique du Sud",
       "Amérique méridionale"
     ]
   }
