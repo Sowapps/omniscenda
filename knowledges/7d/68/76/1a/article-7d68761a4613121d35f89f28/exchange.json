@@ -1,0 +1,63 @@
+{
+  "clinical": false,
+  "meaning": "En astronomie, c’est un phénomène impliquant des objets célestes et survenant à un moment donné, comme une éclipse, une conjonction ou une explosion stellaire.",
+  "navigation": {
+    "trails": {
+      "source-ab5f83d6190cf226571325dc": {
+        "passage": "PMC5004051 abstract 1",
+        "pmc": "PMC5004051",
+        "doi": "10.1098/rsta.2015.0221",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2016"
+      },
+      "source-f2f1120560e523047024dca3": {
+        "passage": "PMC5004053 abstract 1",
+        "pmc": "PMC5004053",
+        "doi": "10.1098/rsta.2015.0223",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2016"
+      },
+      "source-5cb189da994c8eeb2023f075": {
+        "via": "europepmc",
+        "passage": "PMC10509034 abstract 1",
+        "pmc": "PMC10509034",
+        "doi": "10.1038/s41550-023-01981-3",
+        "journal": "Nature Astronomy",
+        "year": "2023"
+      },
+      "source-e76d559a246c853d275f7df8": {
+        "via": "europepmc",
+        "passage": "PMC5004055 body 2",
+        "pmc": "PMC5004055",
+        "doi": "10.1098/rsta.2015.0225",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2016"
+      },
+      "source-1187d52f2bc4a8416c99bf3d": {
+        "passage": "PMC5004050 abstract 1",
+        "pmc": "PMC5004050",
+        "doi": "10.1098/rsta.2015.0220",
+        "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+        "year": "2016"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/objets-celestes",
+  "alias": "evenement-astronomique",
+  "filename": "article-7d68761a4613121d35f89f28.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "426258f3e736af20dcddaa386bdc314c525c8f78eb87039792fa69406462c876",
+    "layout.json": "8e9bcb3a3b4bc2c1aaa400051ac28be15dbf4ec618ae9c83c4160b59323bb566",
+    "links.json": "4a2a5c33aa13a3cb7c6036abe1db175891017ba3efb90440eda4f071c52815be",
+    "record.json": "a1ce4d70cfb611f343c501e621ebd998bc8176d68d94ccec2ec0b0914e57d967"
+  }
+}

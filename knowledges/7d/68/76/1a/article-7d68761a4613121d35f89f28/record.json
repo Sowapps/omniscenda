@@ -1,0 +1,141 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-7d68761a4613121d35f89f28",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un événement astronomique est un phénomène impliquant des objets célestes et qui se produit à un moment donné ou au cours d’un intervalle de temps. Il peut s’agir d’une configuration passagère, comme une éclipse solaire vue depuis la Terre, ou d’un changement physique, comme l’explosion d’une étoile dans une galaxie lointaine. L’étoile, le Soleil ou la Lune sont des objets ; l’explosion ou l’éclipse, des événements.",
+  "leadRefs": [
+    "source-ab5f83d6190cf226571325dc",
+    "source-f2f1120560e523047024dca3",
+    "source-5cb189da994c8eeb2023f075"
+  ],
+  "policy": {
+    "attribution": "Événement astronomique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Éclipses et lieux d’observation",
+      "refs": [
+        "source-f2f1120560e523047024dca3",
+        "source-e76d559a246c853d275f7df8",
+        "source-ab5f83d6190cf226571325dc"
+      ],
+      "text": "Lors d’une éclipse solaire, la Lune passe devant le Soleil et projette son ombre sur la Terre. Le phénomène n’a pas le même aspect partout : le 20 mars 2015, l’ombre lunaire a traversé l’Atlantique Nord. L’éclipse était totale aux îles Féroé et au Svalbard, tandis que depuis le Royaume-Uni et l’Islande, la Lune ne masquait qu’une partie du disque solaire."
+    },
+    {
+      "heading": "Prévision et datation",
+      "refs": [
+        "source-e76d559a246c853d275f7df8",
+        "source-ab5f83d6190cf226571325dc",
+        "source-1187d52f2bc4a8416c99bf3d"
+      ],
+      "text": "Une éclipse solaire est un type de phénomène ; celle du 20 mars 2015 en est une occurrence. Pour un lieu donné, le premier contact a lieu lorsque les bords apparents de la Lune et du Soleil se touchent pour la première fois. Lors d’une éclipse partielle, le maximum correspond au moment où la Lune masque la plus grande fraction du disque solaire. Lors d’une éclipse totale, le disque reste entièrement masqué entre le début et la fin de la totalité. Les horaires de ces étapes se calculent à l’avance à partir des orbites. Une carte d’Edmund Halley représente le trajet de l’ombre lunaire pour l’éclipse totale du 22 avril 1715, date exprimée dans le calendrier julien. Connaître les horaires de l’éclipse ne suffit toutefois pas à garantir qu’elle sera visible : la couverture nuageuse peut gêner l’observation."
+    },
+    {
+      "heading": "Détection des explosions stellaires",
+      "refs": [
+        "source-5cb189da994c8eeb2023f075"
+      ],
+      "text": "Une explosion stellaire lointaine peut être repérée par le signal lumineux passager qu’elle produit. Un programme de surveillance du ciel peut photographier régulièrement les mêmes régions pour y repérer des changements. C’est ainsi que le programme Zwicky Transient Facility a détecté la supernova SN Zwicky, étudiée dans Nature Astronomy en 2023. Dans ce cas, une galaxie située au premier plan a dévié et amplifié la lumière de l’explosion, dont le télescope Keck a distingué plusieurs images. En ajustant un modèle aux mesures d’éclat, les chercheurs ont estimé que la lumière reçue avait atteint son maximum le 17 août 2022. Cette date ne marque pas le début de l’explosion."
+    },
+    {
+      "heading": "Une expérience naturelle",
+      "refs": [
+        "source-e76d559a246c853d275f7df8",
+        "source-ab5f83d6190cf226571325dc",
+        "source-f2f1120560e523047024dca3",
+        "source-1187d52f2bc4a8416c99bf3d"
+      ],
+      "text": "La diminution prévisible du rayonnement solaire pendant une éclipse permet d’étudier la réponse de l’atmosphère à cette perturbation. En 2015, des ballons météorologiques ont emporté des capteurs au-dessus des nuages pour mesurer les variations de rayonnement. Au Royaume-Uni, le projet participatif National Eclipse Weather Experiment a aussi mobilisé des écoles pour recueillir des mesures au sol. L’analyse publiée en 2016 par l’équipe du projet indique un refroidissement pendant l’éclipse au Royaume-Uni. Elle souligne toutefois que, pour les nuages, le passage simultané d’un front météorologique complique l’attribution des changements à l’éclipse."
+    }
+  ],
+  "slug": "article-7d68761a4613121d35f89f28",
+  "sources": [
+    {
+      "edition": "PMC5004051 · 2027-01-02 · a9ca4214654b14aef655e6ca3466ac21ddef6106b75eab154da5f001b0bc1a8d",
+      "id": "source-ab5f83d6190cf226571325dc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5004051.1/PMC5004051.1.xml",
+      "policy": {
+        "attribution": "Coordinated weather balloon solar radiation measurements during a solar eclipse · PMC5004051 · 2027-01-02 · a9ca4214654b14aef655e6ca3466ac21ddef6106b75eab154da5f001b0bc1a8d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Coordinated weather balloon solar radiation measurements during a solar eclipse · PMC5004051 · 2027-01-02 · a9ca4214654b14aef655e6ca3466ac21ddef6106b75eab154da5f001b0bc1a8d",
+      "url": ""
+    },
+    {
+      "edition": "PMC5004053 · 2027-01-02 · 66d16bd1fb67ed503b6034915616b04b759cc8832cdbf20a503f5c699ff81952",
+      "id": "source-f2f1120560e523047024dca3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5004053.1/PMC5004053.1.xml",
+      "policy": {
+        "attribution": "The National Eclipse Weather Experiment: use and evaluation of a citizen science tool for schools outreach · PMC5004053 · 2027-01-02 · 66d16bd1fb67ed503b6034915616b04b759cc8832cdbf20a503f5c699ff81952",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The National Eclipse Weather Experiment: use and evaluation of a citizen science tool for schools outreach · PMC5004053 · 2027-01-02 · 66d16bd1fb67ed503b6034915616b04b759cc8832cdbf20a503f5c699ff81952",
+      "url": ""
+    },
+    {
+      "edition": "PMC10509034 · 2027-01-02 · 95c7429f5fdf57c38b063a0da269f0a0dd0124a416f279cee6a66206901b0b91",
+      "id": "source-5cb189da994c8eeb2023f075",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10509034.1/PMC10509034.1.xml",
+      "policy": {
+        "attribution": "Uncovering a population of gravitational lens galaxies with magnified standard candle SN Zwicky · PMC10509034 · 2027-01-02 · 95c7429f5fdf57c38b063a0da269f0a0dd0124a416f279cee6a66206901b0b91",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Uncovering a population of gravitational lens galaxies with magnified standard candle SN Zwicky · PMC10509034 · 2027-01-02 · 95c7429f5fdf57c38b063a0da269f0a0dd0124a416f279cee6a66206901b0b91",
+      "url": ""
+    },
+    {
+      "edition": "PMC5004055 · 2027-01-02 · 28f79559d8987ea9dc4eb47a95ad73860e87021f6ce067a43a5548ed592c8474",
+      "id": "source-e76d559a246c853d275f7df8",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5004055.1/PMC5004055.1.xml",
+      "policy": {
+        "attribution": "The solar eclipse: a natural meteorological experiment · PMC5004055 · 2027-01-02 · 28f79559d8987ea9dc4eb47a95ad73860e87021f6ce067a43a5548ed592c8474",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The solar eclipse: a natural meteorological experiment · PMC5004055 · 2027-01-02 · 28f79559d8987ea9dc4eb47a95ad73860e87021f6ce067a43a5548ed592c8474",
+      "url": ""
+    },
+    {
+      "edition": "PMC5004050 · 2027-01-02 · b672228feeeaa163f1790f7d7b47570016fa6ed2e4934367c6bae0832ea79a0c",
+      "id": "source-1187d52f2bc4a8416c99bf3d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5004050.1/PMC5004050.1.xml",
+      "policy": {
+        "attribution": "The National Eclipse Weather Experiment: an assessment of citizen scientist weather observations · PMC5004050 · 2027-01-02 · b672228feeeaa163f1790f7d7b47570016fa6ed2e4934367c6bae0832ea79a0c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The National Eclipse Weather Experiment: an assessment of citizen scientist weather observations · PMC5004050 · 2027-01-02 · b672228feeeaa163f1790f7d7b47570016fa6ed2e4934367c6bae0832ea79a0c",
+      "url": ""
+    }
+  ],
+  "title": "Événement astronomique",
+  "type": "Article"
+}
