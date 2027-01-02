@@ -1,0 +1,161 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-52e781ea56e13899e9d7858f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le bois est le xylème secondaire des arbres, un tissu végétal qui se forme à mesure que le tronc s’épaissit. Dans l’arbre, ce tissu assure à la fois un rôle de soutien et la circulation de l’eau et des sels minéraux. Une fois prélevé, le bois peut être travaillé pour la construction ou la menuiserie, notamment pour la fabrication de meubles. Il sert aussi de matière première à la fabrication de pâte à papier.",
+  "leadRefs": [
+    "source-6c38ad732736e7b595f0a1cb",
+    "source-3a223a91a8002d6e03518805",
+    "source-a4ea785f36ff6029f8b7972f"
+  ],
+  "policy": {
+    "attribution": "Bois",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Formation et structure",
+      "refs": [
+        "source-6c38ad732736e7b595f0a1cb",
+        "source-3a223a91a8002d6e03518805"
+      ],
+      "text": "Le cambium, une couche de cellules capables de se diviser, produit le bois vers l’intérieur du tronc et le phloème vers l’extérieur. Le phloème transporte notamment les sucres issus de la photosynthèse. En se développant, les cellules du bois s’agrandissent, puis nombre d’entre elles acquièrent une paroi épaisse, riche en cellulose, en hémicelluloses et en lignine. Une grande partie de ces cellules sont mortes à maturité. Les cellules des rayons contribuent au transport des substances dans le sens transversal et à leur stockage.\n\nChez les conifères soumis à une alternance saisonnière de croissance et de repos, le bois formé au début de la saison se distingue de celui formé plus tard. Ce dernier comporte des cellules plus petites et à parois plus épaisses. La succession de ces deux zones forme un cerne annuel."
+    },
+    {
+      "heading": "Séchage et travail du bois",
+      "refs": [
+        "source-a4ea785f36ff6029f8b7972f"
+      ],
+      "text": "En séchant, le bois se rétracte lorsqu’il perd de l’eau liée à ses parois cellulaires. Ce retrait, inégal selon les directions, peut déformer la planche. La position de la planche dans le tronc peut influer sur sa déformation au séchage. Une pièce peut aussi se déformer dès le sciage, pour une autre raison : le relâchement des contraintes internes du bois.\n\nDans des essais sur le hêtre publiés en 2025, les planches étudiées dont les cernes étaient plus proches de la perpendiculaire à la face de la planche se sont en moyenne moins creusées en travers et moins vrillées que celles dont les cernes formaient un angle plus faible avec cette face. Pour la menuiserie et la fabrication de meubles, ces déformations comptent parce qu’elles peuvent rendre le bois scié plus difficile à travailler."
+    },
+    {
+      "heading": "Construction et évolution des usages",
+      "refs": [
+        "source-0f3fab2622b2e1868bd81e93",
+        "source-553462d9ecd30a627f06e5a6",
+        "source-33af717a52cbc998d6fb2191",
+        "source-24204fb3840b2c7376050d9b"
+      ],
+      "text": "Le bois sert de matériau porteur dans des bâtiments anciens comme dans des constructions modernes. En Chine, une étude de 2019 a examiné une pièce porteuse en orme du temple Chenghuang, dont le bois a été daté de 1642 à 1681. Les auteurs ont mesuré une dureté des parois cellulaires plus faible près de la surface que dans une zone non exposée du même cerne. Ce résultat décrit une altération locale : il ne suffit pas à établir l’état de la charpente entière.\n\nLes assemblages industriels étendent la gamme des éléments de structure réalisables en bois. Parmi eux figurent les poutres en lamellé-collé, constituées de pièces de bois collées entre elles, et les panneaux en bois lamellé-croisé, dont les couches sont orientées dans des directions différentes. Une étude de 2024 relève qu’aux États-Unis, le bois a longtemps occupé une place plus importante dans les logements de faible hauteur que dans les immeubles mixtes de moyenne ou grande hauteur. La révision de 2021 du code modèle de la construction y a élargi les possibilités d’employer ces produits dans des bâtiments plus hauts ou de plus grande surface."
+    }
+  ],
+  "slug": "article-52e781ea56e13899e9d7858f",
+  "sources": [
+    {
+      "edition": "PMC8416278 · 2027-01-02 · ed4a22f8a8ed79e791e0885ea1039e6f7fadf4603889f85c38b496b51977deaa",
+      "id": "source-6c38ad732736e7b595f0a1cb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8416278.1/PMC8416278.1.xml",
+      "policy": {
+        "attribution": "Vascular Cambium: The Source of Wood Formation · PMC8416278 · 2027-01-02 · ed4a22f8a8ed79e791e0885ea1039e6f7fadf4603889f85c38b496b51977deaa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vascular Cambium: The Source of Wood Formation · PMC8416278 · 2027-01-02 · ed4a22f8a8ed79e791e0885ea1039e6f7fadf4603889f85c38b496b51977deaa",
+      "url": ""
+    },
+    {
+      "edition": "PMC10218545 · 2027-01-02 · b63939ddcfe2e329759ff10150afb2f6454d34e93c4d56c5dc02a9d064e51579",
+      "id": "source-3a223a91a8002d6e03518805",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10218545.1/PMC10218545.1.xml",
+      "policy": {
+        "attribution": "Exploring the Seasonal Dynamics and Molecular Mechanism of Wood Formation in Gymnosperm Trees · PMC10218545 · 2027-01-02 · b63939ddcfe2e329759ff10150afb2f6454d34e93c4d56c5dc02a9d064e51579",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Exploring the Seasonal Dynamics and Molecular Mechanism of Wood Formation in Gymnosperm Trees · PMC10218545 · 2027-01-02 · b63939ddcfe2e329759ff10150afb2f6454d34e93c4d56c5dc02a9d064e51579",
+      "url": ""
+    },
+    {
+      "edition": "PMC12694489 · 2027-01-02 · 13f83b0ce4ecc559a0f8761bd579cf9b0c9ea197b43999dc009a5196265cdbf8",
+      "id": "source-a4ea785f36ff6029f8b7972f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12694489.1/PMC12694489.1.xml",
+      "policy": {
+        "attribution": "Dimensional Stability of Beech Wood: The Influence of Taper, Slope of Annual Ring and Sawing Pattern · PMC12694489 · 2027-01-02 · 13f83b0ce4ecc559a0f8761bd579cf9b0c9ea197b43999dc009a5196265cdbf8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dimensional Stability of Beech Wood: The Influence of Taper, Slope of Annual Ring and Sawing Pattern · PMC12694489 · 2027-01-02 · 13f83b0ce4ecc559a0f8761bd579cf9b0c9ea197b43999dc009a5196265cdbf8",
+      "url": ""
+    },
+    {
+      "edition": "PMC6427416 · 2027-01-02 · 8560eebb5eace22c9d916a9da15f2fc633f7ec229385c2f19cd349017177c189",
+      "id": "source-0f3fab2622b2e1868bd81e93",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6427416.1/PMC6427416.1.xml",
+      "policy": {
+        "attribution": "Nanomechanical and Topochemical Changes in Elm Wood from Ancient Timber Constructions in Relation to Natural Aging · PMC6427416 · 2027-01-02 · 8560eebb5eace22c9d916a9da15f2fc633f7ec229385c2f19cd349017177c189",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Nanomechanical and Topochemical Changes in Elm Wood from Ancient Timber Constructions in Relation to Natural Aging · PMC6427416 · 2027-01-02 · 8560eebb5eace22c9d916a9da15f2fc633f7ec229385c2f19cd349017177c189",
+      "url": ""
+    },
+    {
+      "edition": "PMC10954139 · 2027-01-02 · ef2d23be49c7f7055f807ead0724c6de3c1d3a13033de8fb3118b65cdc089c0b",
+      "id": "source-553462d9ecd30a627f06e5a6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10954139.1/PMC10954139.1.xml",
+      "policy": {
+        "attribution": "The potential use of mass timber in mid-to high-rise construction and the associated carbon benefits in the United States · PMC10954139 · 2027-01-02 · ef2d23be49c7f7055f807ead0724c6de3c1d3a13033de8fb3118b65cdc089c0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The potential use of mass timber in mid-to high-rise construction and the associated carbon benefits in the United States · PMC10954139 · 2027-01-02 · ef2d23be49c7f7055f807ead0724c6de3c1d3a13033de8fb3118b65cdc089c0b",
+      "url": ""
+    },
+    {
+      "edition": "web-cd7aa417234e2746 · 2027-01-02 · d3350bbd9067fb7285d9232fa36fd47df87e37cd37e52ca94b46c79a89eb9536",
+      "id": "source-33af717a52cbc998d6fb2191",
+      "locator": "https://www.apawood.org/engineered-wood-products/glulam/",
+      "policy": {
+        "attribution": "Glulam - APA · web-cd7aa417234e2746 · 2027-01-02 · d3350bbd9067fb7285d9232fa36fd47df87e37cd37e52ca94b46c79a89eb9536",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Glulam - APA · web-cd7aa417234e2746 · 2027-01-02 · d3350bbd9067fb7285d9232fa36fd47df87e37cd37e52ca94b46c79a89eb9536",
+      "url": ""
+    },
+    {
+      "edition": "web-35d04053b8f04064 · 2027-01-02 · c0b896e0ef4365a93b8e5818fbc992dd3d5f4fd2867352802865cb4760a177f5",
+      "id": "source-24204fb3840b2c7376050d9b",
+      "locator": "https://www.apawood.org/engineered-wood-products/cross-laminated-timber-clt/",
+      "policy": {
+        "attribution": "Cross-Laminated Timber (CLT) - APA · web-35d04053b8f04064 · 2027-01-02 · c0b896e0ef4365a93b8e5818fbc992dd3d5f4fd2867352802865cb4760a177f5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cross-Laminated Timber (CLT) - APA · web-35d04053b8f04064 · 2027-01-02 · c0b896e0ef4365a93b8e5818fbc992dd3d5f4fd2867352802865cb4760a177f5",
+      "url": ""
+    }
+  ],
+  "title": "Bois",
+  "type": "Article"
+}

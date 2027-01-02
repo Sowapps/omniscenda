@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "Le bois est un matériau végétal issu du tissu ligneux des arbres, utilisé notamment en construction et en menuiserie.",
+  "navigation": {
+    "trails": {
+      "source-6c38ad732736e7b595f0a1cb": {
+        "via": "europepmc",
+        "passage": "PMC8416278 abstract 1",
+        "pmc": "PMC8416278",
+        "doi": "10.3389/fpls.2021.700928",
+        "journal": "Frontiers in Plant Science",
+        "year": "2021"
+      },
+      "source-3a223a91a8002d6e03518805": {
+        "via": "europepmc",
+        "passage": "PMC10218545 body 2",
+        "pmc": "PMC10218545",
+        "doi": "10.3390/ijms24108624",
+        "journal": "International Journal of Molecular Sciences",
+        "year": "2023"
+      },
+      "source-a4ea785f36ff6029f8b7972f": {
+        "via": "europepmc",
+        "passage": "PMC12694489 abstract 1",
+        "pmc": "PMC12694489",
+        "doi": "10.3390/polym17233158",
+        "journal": "Polymers",
+        "year": "2025"
+      },
+      "source-0f3fab2622b2e1868bd81e93": {
+        "via": "europepmc",
+        "passage": "PMC6427416 abstract 1",
+        "pmc": "PMC6427416",
+        "doi": "10.3390/ma12050786",
+        "journal": "Materials",
+        "year": "2019"
+      },
+      "source-553462d9ecd30a627f06e5a6": {
+        "via": "europepmc",
+        "passage": "PMC10954139 body 1",
+        "pmc": "PMC10954139",
+        "doi": "10.1371/journal.pone.0298379",
+        "journal": "PLOS ONE",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/materiaux",
+  "alias": "bois",
+  "filename": "article-52e781ea56e13899e9d7858f.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "cc5f2051a120f4104a42d957ceb8b7d4edc8c0e9619923e624817913d6f7c199",
+    "layout.json": "6d29112b9a311cc6d34035fbb4aa585bfd4173f1fe65a2600616a6d8201381b4",
+    "record.json": "9c59fa16c0b96fc263d25001ef4a3b2a4267f11042685ca4e44fdde586ee0995"
+  }
+}
