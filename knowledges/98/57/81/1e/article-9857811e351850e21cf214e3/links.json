@@ -1,0 +1,83 @@
+{
+  "texts": {
+    "7c700dcfcef6e127d1773389a53fddc915ed687365dd660f75925f863f06b7ea": [
+      [
+        3,
+        11,
+        "article-1c806ae6da7b9a11368e4ee6"
+      ]
+    ],
+    "82779e0a3783b72c978d65cda1e1ad712c0cfe60c05535412ec24afd68ca48fe": [
+      [
+        513,
+        520,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "a2c22917247416cddd6b6683d8f2284a705765364cb09e78b85d37837934e612": [
+      [
+        358,
+        361,
+        "article-0a0ae00ff69d8198bbd3f2d2"
+      ],
+      [
+        536,
+        551,
+        "article-5269ebf840f90c6381d4d4e2"
+      ],
+      [
+        588,
+        593,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "84f6c8075a22db034d1f9ad7a3e8a7d7f0dde542185ecb97f0d3f0fd195ec0cf": [
+      [
+        487,
+        493,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "515c8e1ed22afa147c895120221d942958d7fb131bba122f4251444582b19052": [
+      [
+        275,
+        286,
+        "article-ab8ebc7fd053152ff46f334e"
+      ],
+      [
+        406,
+        417,
+        "article-03c60666cae628eef97dee01"
+      ],
+      [
+        733,
+        750,
+        "article-cfeb3fafe333c983127e1d98"
+      ]
+    ]
+  },
+  "refused": {
+    "a2c22917247416cddd6b6683d8f2284a705765364cb09e78b85d37837934e612": [
+      [
+        9,
+        19,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ]
+    ],
+    "515c8e1ed22afa147c895120221d942958d7fb131bba122f4251444582b19052": [
+      [
+        32,
+        38,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Onde",
+    "proper": false,
+    "forms": [
+      "Onde",
+      "ondes"
+    ]
+  }
+}
