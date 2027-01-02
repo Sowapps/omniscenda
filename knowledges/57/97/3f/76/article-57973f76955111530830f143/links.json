@@ -1,0 +1,54 @@
+{
+  "texts": {
+    "c290e1b733d2a3f30fcf76aafbdf5850b024f71d73030b3066bd1c3a66c9f4d6": [
+      [
+        18,
+        37,
+        "article-0ee9cbe34d9b1fce6b658bc3"
+      ],
+      [
+        348,
+        352,
+        "article-c23721287f5527cf19380216"
+      ]
+    ],
+    "b9daf030d1ada339b8b5f79177fba39261f07f43b52f25c4a93423af82304801": [
+      [
+        239,
+        244,
+        "article-71a31c94263e7f2542823742"
+      ]
+    ],
+    "0519c98ad1e05908cf6f2fb5f95ca044e3620dd2156cf7dda38c288cc13ededb": [
+      [
+        16,
+        36,
+        "article-7286e53fd750ab98bde59024"
+      ]
+    ]
+  },
+  "refused": {
+    "b9daf030d1ada339b8b5f79177fba39261f07f43b52f25c4a93423af82304801": [
+      [
+        545,
+        559,
+        "article-1abd5de466602bdcf133a33f"
+      ]
+    ],
+    "89dd42582d7bf0211bc33372148fd852ff7cca4867080c23b5ce71b767f5c4d4": [
+      [
+        396,
+        400,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Aqueduc",
+    "proper": false,
+    "forms": [
+      "Aqueduc",
+      "aqueducs"
+    ]
+  }
+}
