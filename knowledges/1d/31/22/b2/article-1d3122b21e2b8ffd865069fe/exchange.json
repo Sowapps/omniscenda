@@ -1,0 +1,35 @@
+{
+  "clinical": false,
+  "meaning": "Guillaume le Conquérant est le duc de Normandie qui conquiert le royaume d’Angleterre en 1066 et en devient roi.",
+  "navigation": {
+    "trails": {
+      "source-01ede04835425682877bdcb7": {
+        "passage": "paragraph 1"
+      },
+      "source-8cba4142726bfe59132278ba": {
+        "passage": "paragraph 3"
+      },
+      "source-595368c4d9a88294944ddbba": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/civilisations",
+  "alias": "guillaume-le-conquerant",
+  "filename": "article-1d3122b21e2b8ffd865069fe.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "db16ab649fbba53f967cb1716dfdec30fdfc0bbf3db1ad85cd2510b91cc83f0a",
+    "layout.json": "b5e5c11933b4eb8905b74278e05afb56ac80d605f53ae4ef892589deaf8b9b02",
+    "links.json": "3859b34fc39c964b9e9e19c73cc0a4c4c2069b4c17a21de7fac76c7e2cd893d9",
+    "record.json": "8682079ac70960e6f4281d4d4fd5839860dc878c47edd8ede41decf784892e37"
+  }
+}
