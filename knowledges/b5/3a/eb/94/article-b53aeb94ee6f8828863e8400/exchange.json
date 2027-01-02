@@ -1,0 +1,46 @@
+{
+  "clinical": false,
+  "meaning": "En diplomatie, un accord de paix est un acte négocié entre les parties à un conflit armé qui fixe les conditions de son règlement.",
+  "navigation": {
+    "trails": {
+      "source-96c84931fef1b7cb3812cfa3": {
+        "via": "europepmc",
+        "passage": "PMC4598964 body 6",
+        "pmc": "PMC4598964",
+        "doi": "10.1186/s12914-015-0066-7",
+        "journal": "BMC International Health and Human Rights",
+        "year": "2015"
+      },
+      "source-0b74571ca18992e216e50232": {
+        "passage": "paragraph 1"
+      },
+      "source-1a8dcfe3ddf51fce2b5985e9": {
+        "passage": "paragraph 2"
+      },
+      "source-e2f5abc2dde3ca1cacbd08f1": {
+        "passage": "paragraph 7"
+      },
+      "source-ca02d72e622e86d2d1b2da95": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/actes-juridiques",
+  "alias": "accord-de-paix",
+  "filename": "article-b53aeb94ee6f8828863e8400.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4b7d7ab7cce9c72aa14054e7a565689ed5779048f9759ec975fdcd56cd169f06",
+    "layout.json": "0f8410d0bff8bb9d35e6f2834dc1e7d696bab4397e217d475222a7cd870291ef",
+    "links.json": "785f71f706f8fba9f6bacd02b4005bf84b15a4f2256b8692c7185d6aac7234d1",
+    "record.json": "2d65a9c899befae39eff02966eb30e7f45205bbb77c2c33e8611f25870d7ad77"
+  }
+}

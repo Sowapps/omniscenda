@@ -1,0 +1,144 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b53aeb94ee6f8828863e8400",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un accord de paix est un acte diplomatique négocié entre les parties à un conflit armé, qui fixe les conditions convenues pour le régler. Il peut concerner un conflit entre États ou un conflit interne à un État. Sa portée varie : dans un même processus de paix, des accords peuvent se succéder et ne pas traiter les mêmes questions. Convenir des conditions du règlement ne signifie pas encore qu’elles ont été appliquées.",
+  "leadRefs": [
+    "source-96c84931fef1b7cb3812cfa3",
+    "source-0b74571ca18992e216e50232",
+    "source-1a8dcfe3ddf51fce2b5985e9"
+  ],
+  "policy": {
+    "attribution": "Accord de paix",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Parties et médiation",
+      "refs": [
+        "source-96c84931fef1b7cb3812cfa3",
+        "source-e2f5abc2dde3ca1cacbd08f1"
+      ],
+      "text": "Les parties au conflit négocient les engagements qu’elles sont disposées à prendre. Dans un conflit interne, il peut s’agir du gouvernement et de groupes armés qui le combattent. Lorsqu’un tiers intervient pour faciliter les négociations, on parle de médiation. Le guide de l’Organisation des Nations unies sur la médiation insiste sur le consentement des parties et sur l’impartialité du médiateur. Il recommande aussi de tenir compte des besoins et des points de vue d’autres acteurs de la société : faire entendre ces acteurs dans les pourparlers ne revient pas à en faire des parties au conflit."
+    },
+    {
+      "heading": "Cessez-le-feu et règlement",
+      "refs": [
+        "source-0b74571ca18992e216e50232",
+        "source-1a8dcfe3ddf51fce2b5985e9"
+      ],
+      "text": "Un cessez-le-feu porte sur l’arrêt des combats ; il ne règle pas nécessairement les désaccords politiques ou territoriaux. L’Organisation des Nations unies distingue plusieurs usages : dans une guerre civile, un cessez-le-feu peut ouvrir la voie à des pourparlers plus larges ; entre États, il peut faire partie d’un accord de règlement ou servir à contenir le conflit pendant que les questions de fond restent en discussion. Le volet PA-X Local recense des accords qui traitent de questions locales, font intervenir des acteurs locaux et portent sur des conflits violents à l’échelle locale ou communautaire. Certains s’inscrivent dans un processus national. Le volet ne couvre pas toutes les négociations locales : il ne retient que les accords écrits, formellement conclus et accessibles au public."
+    },
+    {
+      "heading": "Conditions du règlement",
+      "refs": [
+        "source-96c84931fef1b7cb3812cfa3"
+      ],
+      "text": "Les clauses précisent ce à quoi les parties s’engagent. La Peace Accords Matrix, un projet de comparaison des accords, classe parmi les accords globaux les textes finaux négociés pour mettre fin à un conflit armé interne lorsque les principaux acteurs du conflit ont participé aux négociations et que celles-ci ont porté sur des questions de fond. Dans ce corpus, les engagements peuvent porter sur la fin des hostilités, mais aussi sur la réforme des institutions de l’État ou des services chargés de la sécurité, sur la garantie de droits ou sur le développement des régions défavorisées. Ce sont des domaines possibles, non des clauses communes à tous les accords."
+    },
+    {
+      "heading": "Mise en œuvre",
+      "refs": [
+        "source-96c84931fef1b7cb3812cfa3"
+      ],
+      "text": "Le texte de l’accord sert de point de départ pour examiner ce qui a été fait. Pour les accords globaux de conflits internes qu’elle étudie, une étude publiée en 2015 dans BMC International Health and Human Rights attribue à chaque clause, pendant les dix premières années de mise en œuvre, l’un de quatre niveaux : absence d’application, application minimale, application intermédiaire ou application complète. Les auteurs illustrent cette méthode par l’accord d’Accra conclu en 2003 pour le Liberia : ils comparent l’avancement des engagements à ce que représenterait leur exécution intégrale. Une telle mesure rend compte de l’exécution des clauses retenues ; elle ne suffit pas à établir que le conflit est durablement réglé."
+    },
+    {
+      "heading": "Périmètre de la base PA-X",
+      "refs": [
+        "source-1a8dcfe3ddf51fce2b5985e9",
+        "source-ca02d72e622e86d2d1b2da95"
+      ],
+      "text": "La base PA-X, élaborée principalement à l’Université d’Édimbourg, permet de comparer les textes selon le type de conflit, l’étape du processus ou les sujets abordés. Sa version de 2026 réunit 2 257 accords conclus de 1990 à la fin de 2025. Ce chiffre donne l’ordre de grandeur du corpus, non le nombre de guerres réglées : la base rassemble des accords de différentes étapes et retient aussi certaines ententes locales liées à des violences de moindre ampleur."
+    }
+  ],
+  "slug": "article-b53aeb94ee6f8828863e8400",
+  "sources": [
+    {
+      "edition": "PMC4598964 · 2027-01-02 · 61ccb1f3adf933f7f5578d2f1a3820025939fa6c893f86dbeddf52ba5b7404fc",
+      "id": "source-96c84931fef1b7cb3812cfa3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4598964.1/PMC4598964.1.xml",
+      "policy": {
+        "attribution": "Comprehensive peace agreement implementation and reduction in neonatal, infant and under-5 mortality rates in post-armed conflict states, 1989–2012 · PMC4598964 · 2027-01-02 · 61ccb1f3adf933f7f5578d2f1a3820025939fa6c893f86dbeddf52ba5b7404fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comprehensive peace agreement implementation and reduction in neonatal, infant and under-5 mortality rates in post-armed conflict states, 1989–2012 · PMC4598964 · 2027-01-02 · 61ccb1f3adf933f7f5578d2f1a3820025939fa6c893f86dbeddf52ba5b7404fc",
+      "url": ""
+    },
+    {
+      "edition": "web-1960f410e83612f9 · 2027-01-02 · 8d854545780c1111cf5843c8b25afe53aca87e3e37667ae8d14e59ba0601db18",
+      "id": "source-0b74571ca18992e216e50232",
+      "locator": "https://peacemaker.un.org/en/thematic-areas/ceasefires-security-arrangements",
+      "policy": {
+        "attribution": "Ceasefires and Security Arrangements | Peacemaker · web-1960f410e83612f9 · 2027-01-02 · 8d854545780c1111cf5843c8b25afe53aca87e3e37667ae8d14e59ba0601db18",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ceasefires and Security Arrangements | Peacemaker · web-1960f410e83612f9 · 2027-01-02 · 8d854545780c1111cf5843c8b25afe53aca87e3e37667ae8d14e59ba0601db18",
+      "url": ""
+    },
+    {
+      "edition": "web-637460ed6bc69ad4 · 2027-01-02 · 9002fe31a519d38dba45b32408134ffb0e27d6ca28c2333ad18d5ed85d964f78",
+      "id": "source-1a8dcfe3ddf51fce2b5985e9",
+      "locator": "https://www.peaceagreements.org/about-pax/",
+      "policy": {
+        "attribution": "About | PA-X · web-637460ed6bc69ad4 · 2027-01-02 · 9002fe31a519d38dba45b32408134ffb0e27d6ca28c2333ad18d5ed85d964f78",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About | PA-X · web-637460ed6bc69ad4 · 2027-01-02 · 9002fe31a519d38dba45b32408134ffb0e27d6ca28c2333ad18d5ed85d964f78",
+      "url": ""
+    },
+    {
+      "edition": "web-a44f8c26cb53fda9 · 2027-01-02 · 7da1430982470ca395d3b7fa2132259970b99767991a1ce4ec1ecd842a9f7247",
+      "id": "source-e2f5abc2dde3ca1cacbd08f1",
+      "locator": "https://peacemaker.un.org/en/areas-of-work/mediation-process-design",
+      "policy": {
+        "attribution": "Mediation and Process Design | Peacemaker · web-a44f8c26cb53fda9 · 2027-01-02 · 7da1430982470ca395d3b7fa2132259970b99767991a1ce4ec1ecd842a9f7247",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mediation and Process Design | Peacemaker · web-a44f8c26cb53fda9 · 2027-01-02 · 7da1430982470ca395d3b7fa2132259970b99767991a1ce4ec1ecd842a9f7247",
+      "url": ""
+    },
+    {
+      "edition": "web-7f77d9ec9ecea50f · 2027-01-02 · 967b4e57adf5f267f5d2c0383b9acecbb24393683da0b61efb7f634b55a686bc",
+      "id": "source-ca02d72e622e86d2d1b2da95",
+      "locator": "https://www.peaceagreements.org/downloads/",
+      "policy": {
+        "attribution": "Downloads | PA-X · web-7f77d9ec9ecea50f · 2027-01-02 · 967b4e57adf5f267f5d2c0383b9acecbb24393683da0b61efb7f634b55a686bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Downloads | PA-X · web-7f77d9ec9ecea50f · 2027-01-02 · 967b4e57adf5f267f5d2c0383b9acecbb24393683da0b61efb7f634b55a686bc",
+      "url": ""
+    }
+  ],
+  "title": "Accord de paix",
+  "type": "Article"
+}
