@@ -22,7 +22,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "33e80f238e48f8357fbc9b600e628e2769f1c98cc054c40a57c8a3df01588a75": [
+      [
+        241,
+        251,
+        "article-b473dcaab96a93d8df4dac2c"
+      ]
+    ]
+  },
   "names": {
     "title": "Moulin à vent",
     "proper": false,
