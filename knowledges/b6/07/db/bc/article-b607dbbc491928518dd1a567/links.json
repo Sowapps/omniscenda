@@ -18,9 +18,24 @@
         412,
         "article-c1f43f19f527c07e0954eb22"
       ]
+    ],
+    "7aeb328d66f214c0764960751f5862939c48531a7eadcd5ef0cd1aa47ddf5643": [
+      [
+        380,
+        384,
+        "article-9857811e351850e21cf214e3"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "3d6dd4b5022c7c8f053122556230db95b46636da5d1fffe1ca08f7d9e946d0e9": [
+      [
+        378,
+        385,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Techniques de mesure biologique",
     "proper": false,
