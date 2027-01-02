@@ -1,0 +1,66 @@
+{
+  "clinical": true,
+  "meaning": "En biologie cellulaire, les types cellulaires sont des catégories de cellules distinguées par leur structure, leur profil d’expression génétique ou leur fonction.",
+  "navigation": {
+    "trails": {
+      "source-abe3b3289df6935aa73b070d": {
+        "via": "europepmc",
+        "passage": "PMC7683348 abstract 1",
+        "pmc": "PMC7683348",
+        "doi": "10.1038/s41593-020-0685-8",
+        "journal": "Nature Neuroscience",
+        "year": "2020"
+      },
+      "source-bda3bb72c10bc4caf2d271ed": {
+        "via": "europepmc",
+        "passage": "PMC13315338 body 5",
+        "pmc": "PMC13315338",
+        "doi": "10.1038/s41597-026-07173-8",
+        "journal": "Scientific Data",
+        "year": "2026"
+      },
+      "source-0bc436362a0ebec5a80f7ffe": {
+        "via": "europepmc",
+        "passage": "PMC8494634 abstract 1",
+        "pmc": "PMC8494634",
+        "doi": "10.1038/s41586-021-03950-0",
+        "journal": "Nature",
+        "year": "2021"
+      },
+      "source-bfbb9b9d1c891a852b84fe66": {
+        "via": "europepmc",
+        "passage": "PMC10689239 abstract 1",
+        "pmc": "PMC10689239",
+        "doi": "10.1038/s41593-023-01469-3",
+        "journal": "Nature Neuroscience",
+        "year": "2023"
+      },
+      "source-e8402aab4ae650ca59ef6612": {
+        "via": "europepmc",
+        "passage": "PMC12261464 abstract 1",
+        "pmc": "PMC12261464",
+        "doi": "10.1093/bioinformatics/btaf195",
+        "journal": "Bioinformatics",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "types-cellulaires",
+  "filename": "article-7dc25240004a5eb3b4913ef0.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ae28b73df68fc63253cce11aa6a2bf3de29903c7e22a22a3e31a8df520a496f6",
+    "layout.json": "9785aa22c85f83a0b0967da7ffaf772d268ff329a4e261e473f36ece62fe415e",
+    "links.json": "c41d54cb6b55d6649472f21f6208c8cf46704fa29e26f27c3ae22427499f6bb2",
+    "record.json": "eacbe1c02f001a8f27e3c43a6ed6f2b932a678067a2e8f3a32bcedd447031e44"
+  }
+}
