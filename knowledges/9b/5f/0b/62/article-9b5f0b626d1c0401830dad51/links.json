@@ -1,11 +1,67 @@
 {
-  "texts": {},
+  "texts": {
+    "9c89a55a3433026f8e333a5b20e5ddc6d2f0fe6cedf1f6d45d68d0ac5aa3af33": [
+      [
+        87,
+        94,
+        "article-fa3d478c762526177622887c"
+      ],
+      [
+        216,
+        225,
+        "article-b07847ec5b5b6ab5d72486e0"
+      ],
+      [
+        242,
+        249,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        439,
+        443,
+        "article-d5794b5001d9382743411ebe"
+      ]
+    ],
+    "f553a468ef6b2df5500f6ffd1d84e8ebce67876fd949ce48b7cabd9e29f0e6c3": [
+      [
+        38,
+        42,
+        "article-914d763e7e371008c1d8bc66"
+      ],
+      [
+        49,
+        55,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        131,
+        136,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "1f5df5f683ec4e04ca93272dc7cd7b88b2a8112de99fde4ba7435b2fcdeee1bf": [
+      [
+        992,
+        999,
+        "article-c432c6591a24f5add2fa663d"
+      ]
+    ],
+    "cb4f72a9fb5b6622540d4b35c41f769c58e108b38061041d6d5126d4faca566c": [
+      [
+        1129,
+        1136,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Courants de marée",
+    "proper": false,
     "forms": [
-      "courants tidaux",
-      "courant de marée"
+      "Courants de marée",
+      "courant de marée",
+      "courants tidaux"
     ]
   }
 }
