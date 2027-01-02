@@ -1,6 +1,29 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a5bc7fd9b3cad1cd90f1b4748762e43ac954d4746a2a96901a022dc812a5206e": [
+      [
+        139,
+        157,
+        "article-17e868432373af8b0a7cac90"
+      ]
+    ]
+  },
+  "refused": {
+    "b5810319810994a4965ed3b3a96d34848c81f65eb70710f797be8e4dd4f42e78": [
+      [
+        320,
+        327,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ],
+    "0bdf1c75e655670907636a52f27c03dbd0bff188dfe2d93ada4499ad937c508e": [
+      [
+        340,
+        347,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Rhétorique",
     "proper": false,
