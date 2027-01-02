@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "L’Angleterre est un pays constitutif du Royaume-Uni qui occupe le sud et l’est de l’île de Grande-Bretagne.",
+  "navigation": {
+    "trails": {
+      "source-c26013929a6c8c2c79940f29": {
+        "passage": "paragraph 2"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/pays",
+  "alias": "angleterre",
+  "filename": "article-dc2f28ac68b616010ef8ec0d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d4926fc6553ab968bfc0bdea5246903ddfcda08ff847759a78861c0ddbf70394",
+    "layout.json": "340577b91d576011e5debfa7875508bb9f7688bb296eb13277a72de47b8cdbb1",
+    "links.json": "ae3cea687fd2d61e7c063c8694f43f8ca3725c6ff7c6ae756cfaa1e2bee525d7",
+    "record.json": "f48f4e6d6503d833e2f5759049404c8e86566db0f7a20a284ac99ab3e079de7f"
+  }
+}
