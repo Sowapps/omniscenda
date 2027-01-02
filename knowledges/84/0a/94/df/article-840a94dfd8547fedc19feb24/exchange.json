@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "En génie civil, les appuis de pont sont les structures, notamment les piles et les culées, qui reprennent les charges du tablier.",
+  "navigation": {
+    "trails": {
+      "source-10275634e32721c5e9e6afa6": {
+        "via": "europepmc",
+        "passage": "PMC6603594 body 12",
+        "pmc": "PMC6603594",
+        "doi": "10.3390/s19112572",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2019"
+      },
+      "source-f9dfda0530cb7eeb972635d6": {
+        "passage": "PMC10649709 abstract 1",
+        "pmc": "PMC10649709",
+        "doi": "10.3390/s23218830",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2023"
+      },
+      "source-c2be7ba5df65c11241f1a8b3": {
+        "via": "europepmc",
+        "passage": "PMC12744198 body 2",
+        "pmc": "PMC12744198",
+        "doi": "10.12688/openreseurope.19083.1",
+        "journal": "Open Research Europe",
+        "year": "2024"
+      },
+      "source-60619b5d619d1ee8f234871f": {
+        "passage": "PMC6983065 body 1",
+        "pmc": "PMC6983065",
+        "doi": "10.3390/s20010321",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2020"
+      },
+      "source-b2f27bf4e9a2baf9bd35a5a2": {
+        "via": "europepmc",
+        "passage": "PMC6899957 body 1",
+        "pmc": "PMC6899957",
+        "doi": "10.1111/risa.13370",
+        "journal": "Risk Analysis",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/ponts",
+  "alias": "appuis-de-pont",
+  "filename": "article-840a94dfd8547fedc19feb24.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1f2cf318e97ab731dba41a650c45e0644dde812d391ea72273978c68392b1bb7",
+    "layout.json": "752b06a79b57f30bbd22ecf8aae1bb7a5c74e68f9a933154ea274616ebff49de",
+    "links.json": "78fe0ff6a7937b89d9e4bcee379bf173a190d2746a6fc431266748d0ae46c077",
+    "record.json": "bdc65414816d47c3de72102934981bfb2c5a252ea56fa7d1a5a83211591cec19"
+  }
+}

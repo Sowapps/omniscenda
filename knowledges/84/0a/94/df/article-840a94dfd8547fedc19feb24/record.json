@@ -1,0 +1,149 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-840a94dfd8547fedc19feb24",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En génie civil, les appuis de pont sont les structures porteuses qui reprennent les charges du tablier, la partie du pont qui porte la voie de circulation, et les transmettent au terrain par l’intermédiaire des fondations. Les culées soutiennent les extrémités de l’ouvrage. Elles peuvent aussi retenir le remblai d’accès, c’est-à-dire les terres qui portent la voie à l’approche du pont. Les piles sont des appuis intermédiaires. Un pont à une seule travée peut donc reposer sur ses culées sans avoir de pile.",
+  "leadRefs": [
+    "source-10275634e32721c5e9e6afa6",
+    "source-f9dfda0530cb7eeb972635d6",
+    "source-c2be7ba5df65c11241f1a8b3",
+    "source-735717046f74dd3d2ea9464c"
+  ],
+  "policy": {
+    "attribution": "Appuis de pont",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Disposition des appuis",
+      "refs": [
+        "source-10275634e32721c5e9e6afa6",
+        "source-c2be7ba5df65c11241f1a8b3",
+        "source-f9dfda0530cb7eeb972635d6"
+      ],
+      "text": "Une travée est la partie d’un pont comprise entre deux appuis successifs. Une pile peut recevoir les extrémités de deux travées voisines. Elle n’est pas nécessairement située au milieu de l’obstacle franchi : sur l’ancien pont d’Auldgirth, en Écosse, l’étude publiée en 2024 dans Open Research Europe décrit une pile au centre de la rivière Nith, sur le rocher, et une autre au bord du lit, près de dépôts de sable et de gravier. À l’inverse, le viaduc ferroviaire de Mascarat, en Espagne, franchit un ravin en une seule travée de 43,20 m : selon l’étude publiée en 2023 dans Sensors, ses culées sont placées au-dessous des entrées des tunnels."
+    },
+    {
+      "heading": "Du tablier au terrain",
+      "refs": [
+        "source-f9dfda0530cb7eeb972635d6",
+        "source-10275634e32721c5e9e6afa6",
+        "source-c2be7ba5df65c11241f1a8b3"
+      ],
+      "text": "Le tablier reçoit le poids de la circulation qu’il porte, en plus de son propre poids. Lorsqu’il repose sur des appareils d’appui, ces pièces assurent le contact par lequel les efforts passent du tablier aux piles ou aux culées. Elles ne se confondent pas avec les structures qui les portent : au viaduc de Mascarat, par exemple, les appareils en néoprène reposent sur les culées en béton. À la base de l’appui, la fondation transmet les efforts au terrain. Au pont maçonné de New Cumnock, décrit dans l’étude de 2024 d’Open Research Europe, les piles et les culées sont fondées sur des semelles superficielles, c’est-à-dire des bases élargies qui prennent appui sur le lit naturel de la rivière."
+    },
+    {
+      "heading": "Affouillement et surveillance",
+      "refs": [
+        "source-60619b5d619d1ee8f234871f",
+        "source-c2be7ba5df65c11241f1a8b3",
+        "source-b2f27bf4e9a2baf9bd35a5a2"
+      ],
+      "text": "Dans un cours d’eau, l’écoulement peut emporter les sédiments au voisinage d’une pile ou d’une culée. Cette érosion, appelée affouillement, peut creuser une fosse autour de la fondation. Elle peut résulter des tourbillons au contact de l’appui ; le rétrécissement du passage laissé à l’eau peut aussi accélérer l’écoulement et accentuer l’érosion. En privant la fondation d’une partie du terrain qui la soutient, l’affouillement peut compromettre la stabilité de l’ouvrage.\n\nLa profondeur des fondations et celle que l’érosion pourrait atteindre sont deux éléments utiles pour déterminer quels ouvrages examiner en priorité. Une étude publiée en 2019 dans Risk Analysis décrit leur emploi dans l’évaluation des ponts ferroviaires britanniques. L’étude pilote publiée en 2024 dans Open Research Europe rapporte un problème d’étanchéité au pont d’Auldgirth : peu après l’installation, lors d’une forte crue, de l’eau a pénétré dans la sonde placée dans la fosse d’affouillement près d’une pile et l’a endommagée."
+    }
+  ],
+  "slug": "article-840a94dfd8547fedc19feb24",
+  "sources": [
+    {
+      "edition": "PMC6603594 · 2027-01-02 · dc3704e4538d8873239c15adc366f875f195c9d631c429500bbd24dd8edacbef",
+      "id": "source-10275634e32721c5e9e6afa6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6603594.1/PMC6603594.1.xml",
+      "policy": {
+        "attribution": "Scour Damage Detection and Structural Health Monitoring of a Laboratory-Scaled Bridge Using a Vibration Energy Harvesting Device · PMC6603594 · 2027-01-02 · dc3704e4538d8873239c15adc366f875f195c9d631c429500bbd24dd8edacbef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Scour Damage Detection and Structural Health Monitoring of a Laboratory-Scaled Bridge Using a Vibration Energy Harvesting Device · PMC6603594 · 2027-01-02 · dc3704e4538d8873239c15adc366f875f195c9d631c429500bbd24dd8edacbef",
+      "url": ""
+    },
+    {
+      "edition": "PMC10649709 · 2027-01-02 · 3ed7946017aad5895c00f120ac9075cc434afa133deff0659be93b04cae3be54",
+      "id": "source-f9dfda0530cb7eeb972635d6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10649709.1/PMC10649709.1.xml",
+      "policy": {
+        "attribution": "Damage Identification of Railway Bridges through Temporal Autoregressive Modeling · PMC10649709 · 2027-01-02 · 3ed7946017aad5895c00f120ac9075cc434afa133deff0659be93b04cae3be54",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Damage Identification of Railway Bridges through Temporal Autoregressive Modeling · PMC10649709 · 2027-01-02 · 3ed7946017aad5895c00f120ac9075cc434afa133deff0659be93b04cae3be54",
+      "url": ""
+    },
+    {
+      "edition": "PMC12744198 · 2027-01-02 · eb656f210e20907b00ca52365e339aba9e86e4a209384f15cc809bb703767fbc",
+      "id": "source-c2be7ba5df65c11241f1a8b3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12744198.1/PMC12744198.1.xml",
+      "policy": {
+        "attribution": "Two pilot case studies for bridge-scour monitoring · PMC12744198 · 2027-01-02 · eb656f210e20907b00ca52365e339aba9e86e4a209384f15cc809bb703767fbc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Two pilot case studies for bridge-scour monitoring · PMC12744198 · 2027-01-02 · eb656f210e20907b00ca52365e339aba9e86e4a209384f15cc809bb703767fbc",
+      "url": ""
+    },
+    {
+      "edition": "web-7528a924c90f6c7d · 2027-01-02 · 0dde42dfc839b04d1f7ce12c015545dc8cc9ec17a0017bd5aade4a5e31a9848a",
+      "id": "source-735717046f74dd3d2ea9464c",
+      "locator": "https://en.wikipedia.org/wiki/Abutment",
+      "policy": {
+        "attribution": "Abutment - Wikipedia · web-7528a924c90f6c7d · 2027-01-02 · 0dde42dfc839b04d1f7ce12c015545dc8cc9ec17a0017bd5aade4a5e31a9848a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Abutment - Wikipedia · web-7528a924c90f6c7d · 2027-01-02 · 0dde42dfc839b04d1f7ce12c015545dc8cc9ec17a0017bd5aade4a5e31a9848a",
+      "url": ""
+    },
+    {
+      "edition": "PMC6983065 · 2027-01-02 · feea84af2da98cf607de111ebe949e0da3dbaa56f0f8286d8550c0d3b8d47afd",
+      "id": "source-60619b5d619d1ee8f234871f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6983065.1/PMC6983065.1.xml",
+      "policy": {
+        "attribution": "Distributed Optical Fiber-Based Approach for Soil–Structure Interaction · PMC6983065 · 2027-01-02 · feea84af2da98cf607de111ebe949e0da3dbaa56f0f8286d8550c0d3b8d47afd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Distributed Optical Fiber-Based Approach for Soil–Structure Interaction · PMC6983065 · 2027-01-02 · feea84af2da98cf607de111ebe949e0da3dbaa56f0f8286d8550c0d3b8d47afd",
+      "url": ""
+    },
+    {
+      "edition": "PMC6899957 · 2027-01-02 · f24e4122f57a52ee1411becc3925bac3f19cc284b2bfc4420523b7105b59314e",
+      "id": "source-b2f27bf4e9a2baf9bd35a5a2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6899957.1/PMC6899957.1.xml",
+      "policy": {
+        "attribution": "A Probabilistic Model of the Economic Risk to Britain's Railway Network from Bridge Scour During Floods · PMC6899957 · 2027-01-02 · f24e4122f57a52ee1411becc3925bac3f19cc284b2bfc4420523b7105b59314e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Probabilistic Model of the Economic Risk to Britain's Railway Network from Bridge Scour During Floods · PMC6899957 · 2027-01-02 · f24e4122f57a52ee1411becc3925bac3f19cc284b2bfc4420523b7105b59314e",
+      "url": ""
+    }
+  ],
+  "title": "Appuis de pont",
+  "type": "Article"
+}
