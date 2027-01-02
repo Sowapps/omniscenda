@@ -1,9 +1,49 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "17d70938f028b872479e396bfa3d678c840e1f16002780fa654981ad7edf3e8b": [
+      [
+        167,
+        177,
+        "article-e1ff33ebe87fcc290724caca"
+      ],
+      [
+        263,
+        276,
+        "article-d7759b64538222a32def2a52"
+      ]
+    ],
+    "d5bfa010af8c93e0ae61511716753931fd87fad7124b218db5e7cb741d69d603": [
+      [
+        71,
+        78,
+        "article-292941d9f6883d00a23e7184"
+      ],
+      [
+        271,
+        277,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        505,
+        513,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ]
+  },
+  "refused": {
+    "d5bfa010af8c93e0ae61511716753931fd87fad7124b218db5e7cb741d69d603": [
+      [
+        132,
+        135,
+        "article-cc1e266dda6df7be8ce57d0d"
+      ]
+    ]
+  },
   "names": {
     "title": "Archimède",
+    "proper": true,
     "forms": [
+      "Archimède",
       "Archimède de Syracuse"
     ]
   }
