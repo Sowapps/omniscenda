@@ -1,9 +1,93 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "413ce1dfb0e04ab69f24af9d9d2bfbf98ef5499f9e8ffdf5ac5039b4245909d5": [
+      [
+        218,
+        234,
+        "article-a2408804ee3d03fa48dca136"
+      ],
+      [
+        249,
+        254,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        315,
+        322,
+        "article-73059835c2b9a602faed9ea1"
+      ],
+      [
+        332,
+        339,
+        "article-e3c110fa22d459185e82652d"
+      ],
+      [
+        367,
+        373,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        380,
+        384,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ],
+    "150312e9fdb1bb82ad5553d65d6388d28ed8901e8c3f2f9e13b6af0d289db94f": [
+      [
+        549,
+        554,
+        "article-cab65228172ff9bc3dd5e5f2"
+      ],
+      [
+        682,
+        699,
+        "article-1e743362dd26b05fc9c96931"
+      ]
+    ],
+    "bad2ad2bd9deff034bd926639f275faf88d49c5ed601c2526da155b0689764a0": [
+      [
+        109,
+        120,
+        "article-77571acb46a774890dc2b0bf"
+      ]
+    ]
+  },
+  "refused": {
+    "413ce1dfb0e04ab69f24af9d9d2bfbf98ef5499f9e8ffdf5ac5039b4245909d5": [
+      [
+        277,
+        285,
+        "article-1c806ae6da7b9a11368e4ee6"
+      ]
+    ],
+    "c6d5fe5f04d65c38866cd0c92298eec73583618a38a9aa0f36c9d1fbf30d61aa": [
+      [
+        200,
+        210,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "150312e9fdb1bb82ad5553d65d6388d28ed8901e8c3f2f9e13b6af0d289db94f": [
+      [
+        329,
+        337,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ],
+    "115efb2ed94deb2336c417ea2c1ddb16e60840e2bc6726f4f359f4b9cad25a92": [
+      [
+        339,
+        345,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Événement astronomique",
+    "proper": false,
     "forms": [
+      "Événement astronomique",
+      "événements astronomiques",
       "événement céleste"
     ]
   }
