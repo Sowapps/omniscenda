@@ -24,6 +24,11 @@
         544,
         559,
         "article-58c52931f0cdd98113d51075"
+      ],
+      [
+        943,
+        948,
+        "article-d5794b5001d9382743411ebe"
       ]
     ],
     "2c5791c98429b50c3f06dfce0e57887fbf2c71543b3e297c866f3a843fe4ecac": [
@@ -31,6 +36,11 @@
         4,
         12,
         "article-3a7293458783763091ea3260"
+      ],
+      [
+        87,
+        93,
+        "article-71a31c94263e7f2542823742"
       ],
       [
         1644,
@@ -58,6 +68,13 @@
         182,
         "article-5da765ee39ffac074e923321"
       ]
+    ],
+    "aa567a043673bd735e20e9c2da2346f0fb024ce5aa6cfd96831bccbb240d4087": [
+      [
+        891,
+        896,
+        "article-cab65228172ff9bc3dd5e5f2"
+      ]
     ]
   },
   "refused": {
@@ -84,6 +101,11 @@
     ],
     "992dfe734ff63321353b8341524a9d341e6fc5643c3ee3547ef41ad522a8d5a2": [
       [
+        541,
+        552,
+        "article-77571acb46a774890dc2b0bf"
+      ],
+      [
         642,
         648,
         "article-004a2be2d9b5c6a5bc528e4f"
@@ -96,9 +118,21 @@
         "article-004a2be2d9b5c6a5bc528e4f"
       ],
       [
+        393,
+        398,
+        "article-cab65228172ff9bc3dd5e5f2"
+      ],
+      [
         741,
         752,
         "article-ec61a0d3c203721d1ac0fb0a"
+      ]
+    ],
+    "2e34e1e76d75ac44dc989ced7234414722a2b7d640c971b77ff8e694e5281a04": [
+      [
+        708,
+        715,
+        "article-a15043132da896f5a3e88ee8"
       ]
     ]
   },
