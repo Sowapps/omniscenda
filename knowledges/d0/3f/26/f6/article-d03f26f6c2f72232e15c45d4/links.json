@@ -1,5 +1,27 @@
 {
-  "texts": {},
+  "texts": {
+    "05bdb4a770f33c28f5b86dbbd62bb8e7468dc33e29d6d0471a4f97bbf2eadd82": [
+      [
+        34,
+        42,
+        "article-1c806ae6da7b9a11368e4ee6"
+      ]
+    ],
+    "05871c8c30a5c224dba7160996aa338d11034d95392a091f6e3fa63989aeee4d": [
+      [
+        153,
+        160,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ],
+    "458bec73c5ce58db8d63950b34ee3e45822cab1aeb36fdfe86d23beb07db1aeb": [
+      [
+        359,
+        372,
+        "article-38a923b261fb244e71776641"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Particules chargées",
