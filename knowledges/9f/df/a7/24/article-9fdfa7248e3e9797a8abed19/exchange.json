@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "L’acoustique appliquée est une branche de la physique qui exploite les propriétés des ondes sonores pour résoudre des problèmes techniques.",
+  "navigation": {
+    "trails": {
+      "source-c685b7ed1d9194f404dc416e": {
+        "passage": "PMC5706224 body 3",
+        "pmc": "PMC5706224",
+        "doi": "10.3390/ma10111277",
+        "journal": "Materials",
+        "year": "2017"
+      },
+      "source-68178f92b71239e54ca40b29": {
+        "via": "europepmc",
+        "passage": "PMC9105389 abstract 1",
+        "pmc": "PMC9105389",
+        "doi": "10.3390/ma15093139",
+        "journal": "Materials",
+        "year": "2022"
+      },
+      "source-80b7e555c209e38be748caad": {
+        "via": "europepmc",
+        "passage": "PMC10521701 abstract 1",
+        "pmc": "PMC10521701",
+        "doi": "10.34133/2022/9879632",
+        "journal": "BME Frontiers",
+        "year": "2022"
+      },
+      "source-539b367ad48f247a97cf611d": {
+        "via": "europepmc",
+        "passage": "PMC8470999 body 2",
+        "pmc": "PMC8470999",
+        "doi": "10.3390/jcm10184044",
+        "journal": "Journal of Clinical Medicine",
+        "year": "2021"
+      },
+      "source-417f3d35670fcbddb66e5e5f": {
+        "via": "europepmc",
+        "passage": "PMC10538065 body 2",
+        "pmc": "PMC10538065",
+        "doi": "10.3390/polym15183796",
+        "journal": "Polymers",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "acoustique-appliquee",
+  "filename": "article-9fdfa7248e3e9797a8abed19.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "30fb02cf68a9da3a567792528bdc6f020c1bdd0068c5df7554656c82d77d1670",
+    "layout.json": "18272c5ef0235a5e16ef46e1a8d9c106558ae55f3da02811d25bd06feeefd84a",
+    "record.json": "294abcfdc1019270d72a16d6a2e4985189bee63d6ab282dbd7a9105aacb20737"
+  }
+}
