@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En hydrologie, un lac endoréique est un lac situé dans un bassin fermé dont les eaux ne s’écoulent pas vers la mer.",
+  "navigation": {
+    "trails": {
+      "source-53d8d53d79888ac16a4e405b": {
+        "via": "europepmc",
+        "passage": "PMC10781961 body 1",
+        "pmc": "PMC10781961",
+        "doi": "10.1038/s41597-023-02875-9",
+        "journal": "Scientific Data",
+        "year": "2024"
+      },
+      "source-72cabd3f5545a0ba1962b3ac": {
+        "via": "europepmc",
+        "passage": "PMC11257406 abstract 1",
+        "pmc": "PMC11257406",
+        "doi": "10.1371/journal.pone.0305721",
+        "journal": "PLOS ONE",
+        "year": "2024"
+      },
+      "source-6d3ec58a450e3678986c6751": {
+        "via": "europepmc",
+        "passage": "PMC6418304 abstract 1",
+        "pmc": "PMC6418304",
+        "doi": "10.1038/s41598-019-39935-3",
+        "journal": "Scientific Reports",
+        "year": "2019"
+      },
+      "source-4761e859f0f4c35540404174": {
+        "via": "europepmc",
+        "passage": "PMC9547847 abstract 1",
+        "pmc": "PMC9547847",
+        "doi": "10.1038/s41597-022-01711-w",
+        "journal": "Scientific Data",
+        "year": "2022"
+      },
+      "source-b88851e1799a40fefd596c07": {
+        "via": "europepmc",
+        "passage": "PMC6339123 abstract 1",
+        "pmc": "PMC6339123",
+        "doi": "10.3390/ijerph16010145",
+        "journal": "International Journal of Environmental Research and Public Health",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/lacs",
+  "alias": "lac-endoreique",
+  "filename": "article-3e6f4a67d152ea6fdcf0e84d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b2ae99dbab13a5634d5c6cd7b720993e1bf61aaf7550826fcd4241704ab8ea21",
+    "layout.json": "ad861c98e64f88d19b5cc121e5a0794f3f65425973040c8b1f8111a77e42cbee",
+    "links.json": "7da0f7350c0f1322fd3e57d8b4c8a3eabddd83b2c00369ab884e16f2e1a6a88d",
+    "record.json": "12beb2171bc8552bc48b3a8238bc1bdf7824742b9dfe9192fc81377d564f1837"
+  }
+}
