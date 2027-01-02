@@ -18,7 +18,7 @@ slugExpect(!str_contains(json_encode($report), 'forbidden'), 'Hidden reservation
 $rows = array_column($report['rows'], null, 'slug');
 slugExpect($rows['early']['exportPrimary'] === null && $rows['old']['exportPrimary'] === 'new', 'Independent export rights');
 slugExpect($rows['new']['kind'] === 'primary' && $rows['old']['kind'] === 'redirect', 'Primary is not a redirect');
-foreach (['duplicate','transfer','export','missing'] as $fault) {
+foreach (['duplicate','transfer','export','missing','double','mismatch','unknown'] as $fault) {
     $broken = $read;
     $copy = $export;
     match ($fault) {
@@ -26,6 +26,9 @@ foreach (['duplicate','transfer','export','missing'] as $fault) {
         'transfer' => $broken['aliases']['old'] = 'two',
         'export' => $copy['aliases']['old'] = 'two',
         'missing' => $copy['byId'] = [],
+        'double' => $copy['bySlug']['alt'] = 'one',
+        'mismatch' => $copy['byId']['one'] = 'alt',
+        'unknown' => $copy['aliases']['unrelated'] = 'unknown',
     };
     try {
         RedirectInventory::report($state, ['fr'=>[$broken,$copy]]);

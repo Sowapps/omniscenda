@@ -2,7 +2,7 @@
 
 ## Redirect maintenance
 
-Exercise missing export primaries and the same slug under different languages with different owners.
+Exercise missing, duplicate and inconsistent export primaries and the same slug under different languages with different owners.
 
 Compare the [instance route inventory](../current/wiki.md#instance-route-inventory) to a frozen bilingual baseline. Include generated pages separately from the count of knowledges.
 

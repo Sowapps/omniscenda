@@ -29,6 +29,25 @@ final class RedirectInventory
         return self::report($state, $views);
     }
 
+    private static function check(array $registry): void
+    {
+        $primary = $registry['bySlug'];
+        if (array_intersect_key($primary, $registry['aliases'])
+            || count($primary) !== count($registry['byId'])) {
+            throw new RuntimeException('Ambiguous route.');
+        }
+        foreach ($primary as $slug=>$id) {
+            if (($registry['byId'][$id] ?? null) !== (string)$slug) {
+                throw new RuntimeException('Inconsistent primary slug.');
+            }
+        }
+        foreach ($registry['aliases'] as $id) {
+            if (!isset($registry['byId'][$id])) {
+                throw new RuntimeException('Unknown alias target.');
+            }
+        }
+    }
+
     /** Hidden claims are counted, never disclosed. Absence from the export view is not a redirect. */
     public static function report(array $state, array $views): array
     {
@@ -38,25 +57,20 @@ final class RedirectInventory
             $claims = $state['pageRegistry'][$lang] ?? [];
             $stored = SlugEdit::claims($claims, [], [], []);
             $totals['reserved'] = count(array_diff_key($stored, $read['bySlug'], $read['aliases']));
-            if (array_intersect_key($read['bySlug'], $read['aliases'])
-                || array_intersect_key($export['bySlug'], $export['aliases'])) {
-                throw new RuntimeException('Ambiguous route.');
-            }
+            self::check($read);
+            self::check($export);
             $routes = $read['bySlug'] + $read['aliases'];
             ksort($routes, SORT_STRING);
             foreach ($routes as $path=>$owner) {
                 $id = (string)$owner;
                 $slug = (string)$path;
-                $primary = $read['byId'][$id] ?? null;
-                if ($primary === null || (string)($read['bySlug'][$primary] ?? '') !== $id
-                    || (isset($stored[$slug]) && (string)$stored[$slug] !== $id)
-                    || (isset($read['bySlug'][$slug]) && $primary !== $slug)) {
+                $primary = $read['byId'][$id];
+                if (isset($stored[$slug]) && (string)$stored[$slug] !== $id) {
                     throw new RuntimeException('Inconsistent slug owner.');
                 }
                 $kind = $slug === $primary ? 'primary' : 'redirect';
                 $exportOwner = $export['bySlug'][$slug] ?? $export['aliases'][$slug] ?? null;
-                if ($exportOwner !== null && ((string)$exportOwner !== $id || !isset($export['byId'][$id])
-                    || (string)($export['bySlug'][$export['byId'][$id]] ?? '') !== $id)) {
+                if ($exportOwner !== null && (string)$exportOwner !== $id) {
                     throw new RuntimeException('Conflicting export owner.');
                 }
                 ++$totals[$kind];
