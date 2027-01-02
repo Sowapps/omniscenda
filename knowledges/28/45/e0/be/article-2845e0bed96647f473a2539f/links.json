@@ -32,7 +32,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "5b70016cfccef1ed6649631602cbfee48167f515c1847aaecb0ca531b2ff35c8": [
+      [
+        714,
+        724,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ]
+    ]
+  },
   "names": {
     "title": "Noyau cellulaire",
     "proper": false,
