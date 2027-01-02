@@ -169,7 +169,8 @@ final class PagePreparation
         // An illustration belongs to the files of the whole edition, so its few pages are always made again.
         $named = $row['named']['read'] ?? [];
         if ($row === null || $row['seal'] !== $seal || BundledKnowledge::illustrated($id)
-            || (($named['_publicGroup'] ?? '') !== ReviewedNames::group($named))) {
+            || (($named['_publicGroup'] ?? '') !== ReviewedNames::group($named))
+            || (($named['_naming'] ?? null) !== ReviewedNames::acquired($named))) {
             return false;
         }
         foreach ([...self::USES, 'otherExport'] as $use) {
@@ -417,6 +418,7 @@ final class PagePreparation
         $rows = [];
         foreach (array_intersect_key($articles, $ids) as $id => $article) {
             $rows[$id] = ['id'=>$article['id'], 'title'=>$article['title'], 'type'=>$article['type'],
+                ...($portable && ($naming = ReviewedNames::acquired($article)) ? ['_naming'=>$naming] : []),
                 ...($portable && ReviewedNames::broad($article['type']) ? ['_publicGroup'=>ReviewedNames::group($article)] : []),
                 ...($portable && ($codes = ReviewedNames::municipalities($article)) ? ['_municipalities'=>$codes] : []),
                 ...($portable && $article['type'] === 'Article' ? ['_leadRefs'=>$article['_leadRefs'] ?? [], 'lead'=>mb_substr($article['lead'] ?? '',0,320)] : []),

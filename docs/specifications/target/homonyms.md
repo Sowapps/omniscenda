@@ -29,9 +29,15 @@ Apply the [naming decision](../../decisions/README.md#campaign-continuity-and-po
 5. **Uniqueness and stability.** Compare normalized candidates against primary slugs, reservations and historical aliases in each language. Reject ownership changes. Check the same subject alone, with homonyms in reverse order and on a second installation. Repeat after correction and verify old links, length, reader and export rights.
 6. **Review result.** Show the outcome and reason per criterion, subject and language. Distinguish passed, failed, unresolved and inapplicable checks. A missing check or an unresolved fallback cannot earn a completed review. Report collisions separately from wording or translation defects. Preserve acquisition and route ownership while a correction is pending.
 
-Qualify the checklist through the ordinary acquisition workflow on previously unseen subjects, including a definition that does not start with “X is a…”. Demonstrate that reusable types and established names in each language reach publication without per-subject manual mappings. Check the resulting slugs in the full catalogue. The precise exchange format and choice of classification authorities remain open.
+Qualify the checklist through the ordinary acquisition workflow on previously unseen subjects, including a definition that does not start with “X is a…”. Demonstrate that reusable types and established names in each language reach publication without per-subject manual mappings. Check the resulting slugs in the full catalogue. The [commissioned naming exchange](../current/wiki.md#evidence-and-first-arrivals) carries navigation labels. Continue qualifying classification authorities by domain and measure how often a correction needs fresh evidence.
 
 ### Maintaining types and slugs
+
+Apply the [curated class reductions](../current/wiki.md#evidence-and-first-arrivals) independently of a reviewer's ability to notice an unnecessary adjective. Qualify new reductions against counterexamples before extending this list.
+
+Preserve the [exchange precedence](../current/wiki.md#evidence-and-first-arrivals) across changes to naming rules. A disagreement over labels for identical content must be diagnosable without holding up the content.
+
+For a commissioned title carry the author's proposed class, source support and established language forms into the independent check against the actual public subject. Reuse that check without a new model turn. Preserve an explicit unresolved outcome in private diagnostics when evidence is inadequate. A reviewed naming label is navigation metadata. It grants no translation rights over source material. Require a matching public projection, invalidate stale evidence, and keep editorial text and rights unchanged. Reuse the type registry before proposing additions. Verify first publication, exchange, reinstall, correction and withdrawal.
 
 The [current implementation](../current/wiki.md#portable-subject-addresses) covers the local type registry, first arrivals, reviewed corrections and reversals. Preserve the same validation, including stable fact identifiers, across local edits, transfers and future administration clients. Keep the following acceptance criteria for every extension.
 

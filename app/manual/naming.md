@@ -13,6 +13,8 @@ A slug is the readable segment of a knowledge page's address. Use this review fo
 
 ## Work through a case
 
+Before the independent subject check, OS normalizes a proposed descriptive class using the [reviewed reductions](class-reductions.json). A reduction applies only to a whole class, never to the subject title or a substring. Its destination must be a registered bilingual type. Add an entry only if removing the qualifier preserves the required class for that use. For instance, [GBIF](https://www.gbif.org/taxon/FN46) places Apis mellifera in Insecta. Social behaviour adds no taxonomic rank. Retain the original suggestion in the writer's private record and show the actual candidate to the reviewer.
+
 Treat these examples as decisions to check against the active rules and ownership preview.
 
 - **Mercure / Mercury.** A definition of the planet and a definition of the element with symbol Hg describe different subjects. Compare illustrative candidates such as `mercure-planete` and `mercure-element-chimique`, or `mercury-planet` and `mercury-chemical-element`. Removing the types leaves the same candidate within each language. Check the registered labels and actual preview before deciding. A passage on Mercury's perihelion advance describes a separate subject from the planet itself.
