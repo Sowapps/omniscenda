@@ -11,9 +11,31 @@
         343,
         "article-5da765ee39ffac074e923321"
       ]
+    ],
+    "1e7df6a2cc104ea8718ffa1a6d77e733d7767d95a8368b7e2ee9944dae018ccf": [
+      [
+        32,
+        35,
+        "article-cc1e266dda6df7be8ce57d0d"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "c9adb3054a92f2d0c865cd8f641cd23f517eb66554eb315505b7833e00fa3c82": [
+      [
+        188,
+        191,
+        "article-cc1e266dda6df7be8ce57d0d"
+      ]
+    ],
+    "2f629fa685fa4451529fe92cc38359ef8bda1502d5d3f156329727476371510f": [
+      [
+        175,
+        182,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Barrage voûte",
     "proper": false,
