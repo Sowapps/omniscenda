@@ -3,10 +3,12 @@
   "refused": {},
   "names": {
     "title": "Guillaume le Conquérant",
+    "proper": true,
     "forms": [
+      "Guillaume le Conquérant",
       "Guillaume Ier d’Angleterre",
-      "Guillaume II de Normandie",
-      "Guillaume le Bâtard"
+      "Guillaume le Bâtard",
+      "Guillaume II de Normandie"
     ]
   }
 }
