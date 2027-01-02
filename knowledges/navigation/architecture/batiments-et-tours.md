@@ -5,6 +5,7 @@
 ## Articles
 
 - [Arc-boutant](../../20/08/73/34/article-200873341bccc72f46e8c45a/README.md)
+- [Architecture](../../2c/fc/44/7e/article-2cfc447e76539b7e082b2b61/README.md)
 - [Capitole des États-Unis](../../b4/d4/d1/0b/article-b4d4d10b0782f31fcb5ca232/README.md)
 - [Empire State Building](../../d4/18/97/14/article-d4189714bdffa764b63caee9/README.md)
 - [Tokyo Skytree](../../4b/c4/21/c1/article-4bc421c1e20be36fda00e2d5/README.md)

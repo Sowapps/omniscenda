@@ -19,6 +19,7 @@
 - [Répétitions techniques](../../e9/55/e9/cb/article-e955e9cb04f1d02db387458e/README.md)
 - [Techniques de mesure biologique](../../b6/07/db/bc/article-b607dbbc491928518dd1a567/README.md)
 - [Tissu](../../f8/66/d5/be/article-f866d5be004f240ce9f94176/README.md)
+- [Types cellulaires](../../7d/c2/52/40/article-7dc25240004a5eb3b4913ef0/README.md)
 - [Variation biologique](../../d4/c4/ca/c4/article-d4c4cac47b0d5195db91b874/README.md)
 - [Variation technique des mesures biologiques](../../84/25/17/b1/article-842517b1af54e0b88c78c323/README.md)
 - [Virus](../../f4/93/f7/fa/article-f493f7fa55e810cd98104e15/README.md)
