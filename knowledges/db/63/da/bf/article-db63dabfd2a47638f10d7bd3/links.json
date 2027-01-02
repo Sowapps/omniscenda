@@ -1,9 +1,50 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "6685222553f31db84122565ad463b07ca888284db4431c58394da5cd8408a99f": [
+      [
+        228,
+        238,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "5d54e97ca03f0c2ba4b45c2537b2afe6904ef2b7515f14e226f0c06256f53cf0": [
+      [
+        783,
+        797,
+        "article-17399ebcb0caf509558b099f"
+      ]
+    ],
+    "3a340eae783a87d2e7bb183731bbd3c7ac0703d1f9a6661e56352dd38d57aa91": [
+      [
+        447,
+        450,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "refused": {
+    "6685222553f31db84122565ad463b07ca888284db4431c58394da5cd8408a99f": [
+      [
+        3,
+        22,
+        "article-7b2c076d8af232856c5ec1af"
+      ]
+    ],
+    "af48104aa4ab7068000e8008ef408ccc17ded04cd5cd867b09d0865fef80e61f": [
+      [
+        285,
+        294,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ]
+  },
   "names": {
     "title": "Canal de navigation (voie navigable)",
+    "proper": false,
     "forms": [
+      "Canal de navigation",
+      "canal de navigation",
+      "canaux de navigation",
       "canal navigable"
     ]
   }
