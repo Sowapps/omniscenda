@@ -1,9 +1,27 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9415fe2443b167d831bf50d1cce37541bfb4f240199add3b416f5945c6f68848": [
+      [
+        599,
+        613,
+        "article-17399ebcb0caf509558b099f"
+      ]
+    ]
+  },
+  "refused": {
+    "1ded2dc39b3fdd5852f2c4b6310a576afa30cdee2f8dab91a1d7a80c363ee5d5": [
+      [
+        382,
+        396,
+        "article-17399ebcb0caf509558b099f"
+      ]
+    ]
+  },
   "names": {
     "title": "Antiquité grecque et latine",
+    "proper": true,
     "forms": [
+      "Antiquité grecque et latine",
       "Antiquité gréco-romaine"
     ]
   }
