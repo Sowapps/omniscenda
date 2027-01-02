@@ -1,0 +1,62 @@
+{
+  "texts": {
+    "125245bddd22ca8bc9922f877688134a2e21a7c623c796f7794aead3e2243b0a": [
+      [
+        272,
+        283,
+        "article-fe4f14083d878cda66d26950"
+      ]
+    ],
+    "66f96249a989daedebb4f6bca675c93434ea67bb3eca104c9e59dfd280c0ae53": [
+      [
+        115,
+        121,
+        "article-139c963d58a09f0644c66460"
+      ],
+      [
+        609,
+        623,
+        "article-ba50a2bdbcbf58cd2149b51b"
+      ]
+    ]
+  },
+  "refused": {
+    "65d3313d8c7fd591b69d6cf000bd48cc1a3ee25b0d39a887cf2db91b8cb92cb6": [
+      [
+        197,
+        208,
+        "article-ec61a0d3c203721d1ac0fb0a"
+      ],
+      [
+        251,
+        255,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "66f96249a989daedebb4f6bca675c93434ea67bb3eca104c9e59dfd280c0ae53": [
+      [
+        396,
+        402,
+        "article-139c963d58a09f0644c66460"
+      ],
+      [
+        687,
+        695,
+        "article-0b3efa61993d8635bc8f8d94"
+      ],
+      [
+        848,
+        859,
+        "article-01e7aa313d77811d8060a42b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Ouvrage hydraulique",
+    "proper": false,
+    "forms": [
+      "Ouvrage hydraulique",
+      "ouvrages hydrauliques"
+    ]
+  }
+}

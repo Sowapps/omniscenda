@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "Un ouvrage hydraulique est une construction de génie civil conçue pour capter, retenir, acheminer ou réguler l’eau.",
+  "navigation": {
+    "trails": {
+      "source-5ca634bb37f7e2cde3684366": {
+        "via": "europepmc",
+        "passage": "PMC7671177 abstract 1",
+        "pmc": "PMC7671177",
+        "doi": "10.1007/s12685-020-00257-1",
+        "journal": "Water History",
+        "year": "2020"
+      },
+      "source-db0d1b5b19776ea102d7c290": {
+        "via": "europepmc",
+        "passage": "PMC7452706 body 1",
+        "pmc": "PMC7452706",
+        "doi": "10.1016/j.dib.2020.106168",
+        "journal": "Data in Brief",
+        "year": "2020"
+      },
+      "source-3833b18d50dc81fdc6678cdc": {
+        "passage": "PMC7567800 body 1",
+        "pmc": "PMC7567800",
+        "doi": "10.1038/s41467-020-19089-x",
+        "journal": "Nature Communications",
+        "year": "2020"
+      },
+      "source-82ff1f495acb5fbf9ecd3456": {
+        "via": "europepmc",
+        "passage": "PMC9354739 body 3",
+        "pmc": "PMC9354739",
+        "doi": "10.7717/peerj.13822",
+        "journal": "PeerJ",
+        "year": "2022"
+      },
+      "source-83b657218689a937092181c7": {
+        "via": "europepmc",
+        "passage": "PMC12407043 abstract 1",
+        "pmc": "PMC12407043",
+        "doi": "10.1111/brv.70032",
+        "journal": "Biological Reviews of the Cambridge Philosophical Society",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/reseaux",
+  "alias": "ouvrage-hydraulique",
+  "filename": "article-0ee9cbe34d9b1fce6b658bc3.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6c9f41d62613e3c29d637a073bca0a5dd63005fa6992034f6ef6c91aca435cee",
+    "layout.json": "768fae3b444b10b207627f9d9f53f9035ba496a6295febbf2bb2715e50ceb874",
+    "links.json": "7ded4a20c51cbc80239233d2e74d8b1e1112a48beba443fd7901d562c5cfc937",
+    "record.json": "557331a9a09d257e9805af8e15df8159013ea57821450780dd2425673f1dcb68"
+  }
+}
