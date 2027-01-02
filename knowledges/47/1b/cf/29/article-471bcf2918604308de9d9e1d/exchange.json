@@ -1,0 +1,33 @@
+{
+  "clinical": false,
+  "meaning": "En géographie, l’isthme de Corinthe est la bande de terre qui relie le Péloponnèse à la Grèce continentale.",
+  "navigation": {
+    "trails": {
+      "source-d4eae40b103feade356c75f2": {
+        "via": "europepmc",
+        "passage": "PMC6395724 body 5",
+        "pmc": "PMC6395724",
+        "doi": "10.1038/s41598-019-40022-w",
+        "journal": "Scientific Reports",
+        "year": "2019"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "isthme-de-corinthe",
+  "filename": "article-471bcf2918604308de9d9e1d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9ce6f70a91294017b66a3c74bbbca25093e146ada13d3ba1cc58b606a10e95c9",
+    "layout.json": "7f41ae9154e8889bd7bce6ab90381823ab1f0f37e31b02b25ad7a9b545f929a6",
+    "record.json": "07b78ff6547b02dd09ccdfe9b0e0ab5da355f936fb29e4bbdb7876e05735e455"
+  }
+}
