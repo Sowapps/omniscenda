@@ -1,0 +1,54 @@
+{
+  "texts": {
+    "bdae45cdc5b06149543be8f090750ae3330ff24f116d00894b8eca6dd3ccf26e": [
+      [
+        31,
+        44,
+        "article-28ab23853f79a692ffdb7907"
+      ]
+    ],
+    "9032b11761c3316aafe639a7f76e66ca62cbe0f141de33969c353960a460f85d": [
+      [
+        29,
+        36,
+        "article-35cd381b6d1162d784261027"
+      ]
+    ],
+    "936edd9e0d35c9961588a2f820d61773be5cb3b4a554c77d8e45e3530f9da62b": [
+      [
+        590,
+        613,
+        "article-17a9ee1040ad8df985dfb868"
+      ]
+    ]
+  },
+  "refused": {
+    "9032b11761c3316aafe639a7f76e66ca62cbe0f141de33969c353960a460f85d": [
+      [
+        242,
+        248,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ],
+      [
+        959,
+        967,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ],
+    "936edd9e0d35c9961588a2f820d61773be5cb3b4a554c77d8e45e3530f9da62b": [
+      [
+        380,
+        389,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Asie orientale",
+    "proper": true,
+    "forms": [
+      "Asie orientale",
+      "Asie de l’Est"
+    ]
+  }
+}
