@@ -216,13 +216,14 @@ def navigated(dossier, navigation):
     return unpack(dossier.identity, dossier.files | {"exchange.json": tree.encode(meta)})
 
 
-def together(one, other):
+def together(one, other, say=lambda text: None):
     """Two copies of one edition, whose links were found on two sides. Nothing else may differ between them."""
     if one.withdrawn or other.withdrawn or one.entry != other.entry:
         return one
     result = linked(one, joined(one.links, other.links)) if one.links != other.links else one
     if "naming" in other.meta:
-        need(one.meta.get("naming", other.meta["naming"]) == other.meta["naming"], "Conflicting naming reviews")
+        if one.meta.get("naming", other.meta["naming"]) != other.meta["naming"]:
+            say(f"Different navigation terms for {one.identity}. Kept the published branch decision.")
         if "naming" not in result.meta:
             meta = dict(result.meta, naming=other.meta["naming"])
             result = unpack(one.identity, result.files | {"exchange.json": tree.encode(meta)})
@@ -252,7 +253,15 @@ def carried(former, dossier):
                if not KNOWN.fullmatch(name) and name.removeprefix("assets/") not in former.assets and name not in dossier.files}
     fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key not in ("reason", "navigation")}
     if "naming" in fields and former.entry != dossier.entry:
-        fields.pop("naming")
+        old, new = former.entry["article"], dossier.entry["article"]
+        refs = old.get("leadRefs", [])
+        try:
+            knowledge_naming.validate(fields["naming"], new)
+        except ValueError:
+            fields.pop("naming")
+        else:
+            if new.get("leadRefs") != refs or old.get("sources") != new.get("sources"):
+                fields.pop("naming")
     if former.meta.get("navigation"):
         retained = destinations.retained(former, dossier.entry["article"])
         if retained:
@@ -867,7 +876,7 @@ class Exchange:
                 continue
             elif other and not mine.withdrawn and not other.withdrawn and other.entry == mine.entry and other.meta["status"] == mine.meta["status"]:
                 try:
-                    both = together(other, mine)
+                    both = together(other, mine, self.say)
                 except ValueError as reason:
                     conflicts.append((mine, other, str(reason)))
                     continue

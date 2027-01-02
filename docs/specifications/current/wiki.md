@@ -26,6 +26,8 @@ Confirming the current primary records an exception for that language alone. Whe
 
 ### Evidence and first arrivals
 
+Corrections outside the naming evidence keep the reviewed terms if the sources and opening references remain identical. When identical texts arrive with competing terms, exchange reports the discrepancy and retains the branch decision. A matching curated binding takes priority over an acquired class.
+
 For commissioned French titles, the writer can supply one pair of class labels and the established English navigation name. The proposal cites a passage of the opening. The subject check independently assesses identity, classification, necessity of qualifiers and usage. Its existing receipt retains the decision or lack of evidence. A missed criterion or a conflicting registered translation leaves the suggestion unused without rejecting the knowledge. The review instructions call for a classification authority and a rank for organisms. The software cannot establish the scientific validity of a passage by itself.
 
 The exchange carries only approved navigation terms and the digest of the title and first 320 characters of the cited opening. The public projection must still match. A changed opening cannot inherit the original suggestion. Withdrawal removes it. No label creates a translated text or changes reader or export permissions. Existing reservations and administrative rules still apply. See [the naming checklist](../target/homonyms.md#discriminating-criteria-for-slug-review).

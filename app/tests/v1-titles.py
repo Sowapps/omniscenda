@@ -905,6 +905,33 @@ class Titles(unittest.TestCase):
         with patch.object(title_acquisition, "finish", side_effect=AssertionError):
             self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["article"], done["article"])
 
+    def test_published_labels_survive_only_supported_corrections(self):
+        import knowledge_naming
+        key = "article-" + 24 * "a"
+        _, entry = self.fake_run(key, "Exemple", [])
+        article = entry["article"]
+        article.update(type="Article", lang="fr", leadRefs=[article["sources"][0]["id"]])
+        labels = dict(fr="exemple", en="example", title="Example", proof=knowledge_naming.proof(article))
+
+        def pack(record, **meta):
+            return exchange.pack(key, record, group="physique/optique", origin="production", alias=key,
+                                 filename=key+".json", extra=meta)
+
+        first = pack(entry, naming=labels)
+        other = pack(entry, naming=labels | dict(en="illustration"))
+        notices = []
+        self.assertEqual(exchange.together(first, other, notices.append).meta["naming"], labels)
+        self.assertTrue(notices)
+        self.assertEqual(exchange.together(pack(entry), first).meta["naming"], labels)
+        self.assertNotIn("naming", exchange.withdraw(first).meta)
+        corrected = json.loads(json.dumps(entry))
+        corrected["article"]["sections"][0]["text"] += " Exemple."
+        self.assertEqual(exchange.carried(first, pack(corrected)).meta["naming"], labels)
+        corrected["article"]["lead"] = "Une nouvelle définition."
+        self.assertNotIn("naming", exchange.carried(first, pack(corrected)).meta)
+        with self.assertRaises(exchange.Refused):
+            pack(corrected, naming=labels)
+
     def test_a_full_disk_never_refuses_an_accepted_text(self):
         import errno
         trade, invoke = self.trade(), model()

@@ -33,6 +33,8 @@ Qualify the checklist through the ordinary acquisition workflow on previously un
 
 ### Maintaining types and slugs
 
+Preserve the [exchange precedence](../current/wiki.md#evidence-and-first-arrivals) across changes to naming rules. A disagreement over labels for identical content must be diagnosable without holding up the content.
+
 For a commissioned title carry the author's proposed class, source support and established language forms into the independent check against the actual public subject. Reuse that check without a new model turn. Preserve an explicit unresolved outcome in private diagnostics when evidence is inadequate. A reviewed naming label is navigation metadata. It grants no translation rights over source material. Require a matching public projection, invalidate stale evidence, and keep editorial text and rights unchanged. Reuse the type registry before proposing additions. Verify first publication, exchange, reinstall, correction and withdrawal.
 
 The [current implementation](../current/wiki.md#portable-subject-addresses) covers the local type registry, first arrivals, reviewed corrections and reversals. Preserve the same validation, including stable fact identifiers, across local edits, transfers and future administration clients. Keep the following acceptance criteria for every extension.

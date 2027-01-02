@@ -394,10 +394,10 @@ final class PagePaths
     private static function resolvedType(array $article, array $rules, ?array $acquired): ?string
     {
         $type = self::literalType($article, $rules);
-        if ($rules && is_string($type) && SlugRules::recognizes($rules, $type)) {
+        if (!is_string($type) || ($rules && SlugRules::recognizes($rules, $type))) {
             return $type;
         }
-        return $acquired['fr'] ?? ReviewedNames::binding($article) ?? $type;
+        return ReviewedNames::binding($article) ?? $acquired['fr'] ?? $type;
     }
 
     private static function literalType(array $article, array $rules): ?string
