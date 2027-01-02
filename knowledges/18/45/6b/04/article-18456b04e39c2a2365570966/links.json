@@ -1,0 +1,45 @@
+{
+  "texts": {
+    "be85750b060889829b33e4dc4921d68443e0dd417b2267741a080ce593649c3b": [
+      [
+        273,
+        281,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "f4e375fdab38e476f56e9066d747be9a777a31e0213c9e0964504213b4616e50": [
+      [
+        385,
+        407,
+        "article-868dc7e070a8d9148a5b30b6"
+      ]
+    ],
+    "0d1ff05fb5701a106277052f2d02500accd6b7ff2aac6647649d54be64ee0ba8": [
+      [
+        286,
+        293,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "42043eda3a02a9d211349008d0688cbf56f88e04564cd394107fb7eef1f0b779": [
+      [
+        308,
+        319,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        517,
+        524,
+        "article-c432c6591a24f5add2fa663d"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Géométrie",
+    "proper": false,
+    "forms": [
+      "Géométrie"
+    ]
+  }
+}
