@@ -55,7 +55,8 @@ final class RedirectInventory
                 }
                 $kind = $slug === $primary ? 'primary' : 'redirect';
                 $exportOwner = $export['bySlug'][$slug] ?? $export['aliases'][$slug] ?? null;
-                if ($exportOwner !== null && (string)$exportOwner !== $id) {
+                if ($exportOwner !== null && ((string)$exportOwner !== $id || !isset($export['byId'][$id])
+                    || (string)($export['bySlug'][$export['byId'][$id]] ?? '') !== $id)) {
                     throw new RuntimeException('Conflicting export owner.');
                 }
                 ++$totals[$kind];

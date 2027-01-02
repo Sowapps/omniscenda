@@ -2,6 +2,8 @@
 
 ## Redirect maintenance
 
+Exercise missing export primaries and the same slug under different languages with different owners.
+
 Compare the [instance route inventory](../current/wiki.md#instance-route-inventory) to a frozen bilingual baseline. Include generated pages separately from the count of knowledges.
 
 The instance owner must be able to distinguish each current primary from its direct aliases by language and stable subject. List effective routes separately from hidden reservations. Account for the previous inventory by owner, not by count alone. Identify known published references without assuming that a missing observation means no one uses a link.

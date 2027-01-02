@@ -2,6 +2,8 @@
 
 ## Instance route inventory
 
+The export owner must have a matching primary in both directions. A slug may identify different owners in different languages.
+
 The [owner inventory](../../../app/manual/reader.md#wiki-route-inventory) reads both prepared language registries. It separates effective primary and secondary wiki slugs by stable owner, including generated pages. It reports whether the same route has an export destination, counts saved but inactive reservations without names and rejects conflicting owners. An effective link alone says nothing about external use.
 
 ## Portable subject addresses
