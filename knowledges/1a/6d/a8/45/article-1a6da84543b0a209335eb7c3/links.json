@@ -13,7 +13,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "6f0405f7aa84ffefe6126f8d55658236f3aee7874905a1a726d5c91fa8b378f9": [
+      [
+        484,
+        487,
+        "article-cc1e266dda6df7be8ce57d0d"
+      ]
+    ]
+  },
   "names": {
     "title": "Suite de Fibonacci",
     "proper": false,
