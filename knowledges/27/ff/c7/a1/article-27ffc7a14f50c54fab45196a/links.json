@@ -1,9 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "423aad7751086703fe97a2daf2f8a57882f2dfdcc14e31f29bde79409283b87e": [
+      [
+        178,
+        192,
+        "article-1abd5de466602bdcf133a33f"
+      ]
+    ],
+    "95f457623a09d2bc278a68f8f3becc6846a20d92ea585e169c9b5205fcb10beb": [
+      [
+        779,
+        791,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ]
+  },
+  "refused": {
+    "423aad7751086703fe97a2daf2f8a57882f2dfdcc14e31f29bde79409283b87e": [
+      [
+        285,
+        296,
+        "article-01e7aa313d77811d8060a42b"
+      ]
+    ],
+    "12183d422ce83170c4d1b816dc9c131f3d3f45087effbcaee7ade47f6ddc2b36": [
+      [
+        928,
+        936,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Génie hydraulique",
+    "proper": false,
     "forms": [
+      "Génie hydraulique",
       "ingénierie hydraulique"
     ]
   }
