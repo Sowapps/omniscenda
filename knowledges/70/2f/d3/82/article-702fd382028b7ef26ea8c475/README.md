@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
 
-Les chiffres romains forment un système de numération né dans la Rome antique. Dans la notation usuelle, des lettres de l’[alphabet latin](../../../../../8b/01/7b/2a/article-8b017b2a99a1d88e28991141/README.md) servent à écrire les nombres entiers positifs. Le système est non positionnel : l’ordre des signes compte, mais une lettre ne change pas de valeur selon qu’elle se trouve au rang des unités, des dizaines ou des centaines. 〔1〕
+Les chiffres romains forment un système de numération né dans la [Rome antique](../../../../../17/e8/68/43/article-17e868432373af8b0a7cac90/README.md). Dans la notation usuelle, des lettres de l’[alphabet latin](../../../../../8b/01/7b/2a/article-8b017b2a99a1d88e28991141/README.md) servent à écrire les nombres entiers positifs. Le système est non positionnel : l’ordre des signes compte, mais une lettre ne change pas de valeur selon qu’elle se trouve au rang des unités, des dizaines ou des centaines. 〔1〕
 
 ## Signes et règles de lecture
 

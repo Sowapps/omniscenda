@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
 
-La perspective atmosphérique, ou perspective aérienne, est un procédé pictural qui suggère la profondeur en traduisant les changements de couleur et de ton dus à l’air entre le premier plan et le lointain. Atténuer les contrastes dans les parties éloignées est une façon de produire cet effet. 〔1, 2〕
+La perspective atmosphérique, ou perspective aérienne, est un procédé pictural qui suggère la profondeur en traduisant les changements de couleur et de ton dus à l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) entre le premier plan et le lointain. Atténuer les contrastes dans les parties éloignées est une façon de produire cet effet. 〔1, 2〕
 
 ## Atténuation des contrastes
 

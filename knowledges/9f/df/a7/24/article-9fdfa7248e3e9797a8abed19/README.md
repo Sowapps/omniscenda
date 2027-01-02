@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Principes](../../../../../navigation/physique/principes.md)
 
-L’acoustique appliquée exploite les propriétés des ondes sonores pour résoudre des problèmes techniques. Dans une salle, des matériaux absorbants peuvent réduire les réflexions du son. En imagerie médicale, on utilise des ultrasons, dont la fréquence dépasse la limite supérieure de l’audition humaine, pour estimer notamment la rigidité des tissus. 〔1, 2, 3, 4, 5, 6〕
+L’acoustique appliquée exploite les propriétés des [ondes](../../../../../98/57/81/1e/article-9857811e351850e21cf214e3/README.md) sonores pour résoudre des problèmes techniques. Dans une salle, des matériaux absorbants peuvent réduire les réflexions du son. En imagerie médicale, on utilise des ultrasons, dont la fréquence dépasse la limite supérieure de l’audition humaine, pour estimer notamment la rigidité des tissus. 〔1, 2, 3, 4, 5, 6〕
 
 ## Absorption et isolation
 
-Lorsqu’une onde sonore rencontre un matériau, une partie de son énergie peut être réfléchie, une autre transmise et une autre dissipée. Dans un matériau poreux, les frottements liés au mouvement de l’air entre les fibres ou dans les pores peuvent convertir une partie de cette énergie en chaleur. L’absorption et l’isolation répondent ainsi à des objectifs distincts : la première sert notamment à réduire les réflexions dans un local, tandis que la seconde vise à limiter le son qui traverse une séparation. On ne juge donc pas l’isolation d’une paroi sur son seul coefficient d’absorption, qui indique la fraction d’énergie sonore absorbée. 〔2, 7, 1〕
+Lorsqu’une onde sonore rencontre un matériau, une partie de son énergie peut être réfléchie, une autre transmise et une autre dissipée. Dans un matériau poreux, les frottements liés au mouvement de l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) entre les fibres ou dans les pores peuvent convertir une partie de cette énergie en chaleur. L’absorption et l’isolation répondent ainsi à des objectifs distincts : la première sert notamment à réduire les réflexions dans un local, tandis que la seconde vise à limiter le son qui traverse une séparation. On ne juge donc pas l’isolation d’une paroi sur son seul coefficient d’absorption, qui indique la fraction d’énergie sonore absorbée. 〔2, 7, 1〕
 
 ## Du matériau à la salle
 
@@ -14,7 +14,7 @@ Le choix d’un revêtement dépend des fréquences à traiter et de la façon d
 
 ## Mesure des tissus par ultrasons
 
-En élastographie par ondes de cisaillement, le son sert à sonder la matière. Une onde de cisaillement est une onde transversale : la matière se déplace localement perpendiculairement à la direction de propagation. Dans un tissu, une impulsion ultrasonore ou une vibration mécanique externe peut engendrer une telle onde. L’imagerie ultrasonore suit les déplacements du tissu pour mesurer la vitesse de l’onde, qui sert à estimer la rigidité du tissu. Dans une étude publiée en 2022 dans BME Frontiers, les chercheurs ont reconstruit des cartes en trois dimensions de la vitesse des ondes de cisaillement sur des modèles imitant les tissus, puis dans le biceps d’un volontaire sain. Dans le biceps, les ondes étaient produites par une vibration mécanique externe. L’essai montre que la mesure est réalisable dans ces conditions, mais ne suffit pas à établir les performances diagnostiques de la méthode. 〔8, 5, 6〕
+En élastographie par ondes de cisaillement, le son sert à sonder la matière. Une onde de cisaillement est une onde transversale : la matière se déplace localement perpendiculairement à la direction de propagation. Dans un [tissu](../../../../../f8/66/d5/be/article-f866d5be004f240ce9f94176/README.md), une impulsion ultrasonore ou une vibration mécanique externe peut engendrer une telle onde. L’imagerie ultrasonore suit les déplacements du tissu pour mesurer la [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) de l’onde, qui sert à estimer la rigidité du tissu. Dans une étude publiée en 2022 dans BME Frontiers, les chercheurs ont reconstruit des cartes en trois dimensions de la vitesse des ondes de cisaillement sur des modèles imitant les tissus, puis dans le biceps d’un volontaire sain. Dans le biceps, les ondes étaient produites par une vibration mécanique externe. L’essai montre que la mesure est réalisable dans ces conditions, mais ne suffit pas à établir les performances diagnostiques de la méthode. 〔8, 5, 6〕
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-En géométrie, l’angle solide mesure l’étendue d’un ensemble de directions dans l’espace à partir d’un point donné. Il permet, par exemple, de décrire la place qu’occupe un objet dans le champ de vision d’un observateur. Deux silhouettes de formes différentes peuvent ainsi occuper le même angle solide si leurs projections sur la [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) ont la même aire. L’angle solide s’exprime en stéradians. 〔1, 2〕
+En [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md), l’angle solide mesure l’étendue d’un ensemble de directions dans l’espace à partir d’un point donné. Il permet, par exemple, de décrire la place qu’occupe un objet dans le champ de vision d’un observateur. Deux silhouettes de formes différentes peuvent ainsi occuper le même angle solide si leurs projections sur la [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) ont la même aire. L’angle solide s’exprime en stéradians. 〔1, 2〕
 
 ## Projection sur une sphère
 

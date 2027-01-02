@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Conservation](../../../../../navigation/alimentation/conservation.md)
 
-La mise sous vide est une technique de conditionnement et de conservation des aliments. Elle consiste à retirer l'air d'un emballage étanche, puis à le sceller. L'aliment se trouve alors dans un milieu très pauvre en oxygène, ce qui ralentit la croissance des microbes qui ont besoin de ce gaz et limite l'oxydation des graisses et des [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md). La technique est très répandue dans la filière de la viande. Elle allonge la durée de conservation, mais elle ne stérilise pas l'aliment : certaines [bactéries](../../../../../b1/5e/11/9e/article-b15e119e09db4c6d83dff04c/README.md) dangereuses peuvent se multiplier sans oxygène, même au froid. 〔1, 2〕
+La mise sous vide est une technique de conditionnement et de conservation des aliments. Elle consiste à retirer l'[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) d'un emballage étanche, puis à le sceller. L'aliment se trouve alors dans un milieu très pauvre en oxygène, ce qui ralentit la croissance des microbes qui ont besoin de ce gaz et limite l'oxydation des graisses et des [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md). La technique est très répandue dans la filière de la viande. Elle allonge la durée de conservation, mais elle ne stérilise pas l'aliment : certaines [bactéries](../../../../../b1/5e/11/9e/article-b15e119e09db4c6d83dff04c/README.md) dangereuses peuvent se multiplier sans oxygène, même au froid. 〔1, 2〕
 
 ## Principe et effets sur l'aliment
 

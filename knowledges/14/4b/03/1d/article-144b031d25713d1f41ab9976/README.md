@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Musique](../../../../../navigation/arts/musique.md)
 
-L’anche simple est une lamelle souple qui vibre sous l’effet du souffle et participe à la production du son d’un instrument à vent. Dans des instruments comme la clarinette et le saxophone, elle est montée seule sur le bec, à l’entrée du conduit d’air. 〔1, 2, 3〕
+L’anche simple est une lamelle souple qui vibre sous l’effet du souffle et participe à la production du son d’un instrument à vent. Dans des instruments comme la [clarinette](../../../../../f8/14/79/2c/article-f814792c88e73dab5aa2f525/README.md) et le saxophone, elle est montée seule sur le bec, à l’entrée du conduit d’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md). 〔1, 2, 3〕
 
 ## Forme et matériaux
 

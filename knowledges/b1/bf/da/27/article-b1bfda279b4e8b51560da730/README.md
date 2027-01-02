@@ -26,7 +26,7 @@ La vitesse de la lumière dans le vide, notée c, occupe une place à part dans 
 
 ## Mesurer la vitesse des véhicules
 
-On peut mesurer une vitesse en chronométrant un parcours de longueur connue. Certains radars routiers procèdent autrement, grâce à l'effet Doppler. L'appareil émet une onde que le véhicule réfléchit. L'onde revient avec une fréquence un peu plus élevée si le véhicule s'approche, un peu plus basse s'il s'éloigne. L'écart entre la fréquence émise et la fréquence reçue permet de calculer la vitesse. Ce procédé ne saisit que la vitesse radiale, c'est-à-dire la part du mouvement dirigée le long de la ligne qui joint le radar au véhicule. Si celui-ci se déplace en biais, la valeur lue est inférieure à sa vitesse réelle, à moins de tenir compte de l'angle. Pour un déplacement perpendiculaire à cette ligne, elle serait nulle. 〔1, 7〕
+On peut mesurer une vitesse en chronométrant un parcours de longueur connue. Certains radars routiers procèdent autrement, grâce à l'effet Doppler. L'appareil émet une [onde](../../../../../98/57/81/1e/article-9857811e351850e21cf214e3/README.md) que le véhicule réfléchit. L'onde revient avec une fréquence un peu plus élevée si le véhicule s'approche, un peu plus basse s'il s'éloigne. L'écart entre la fréquence émise et la fréquence reçue permet de calculer la vitesse. Ce procédé ne saisit que la vitesse radiale, c'est-à-dire la part du mouvement dirigée le long de la ligne qui joint le radar au véhicule. Si celui-ci se déplace en biais, la valeur lue est inférieure à sa vitesse réelle, à moins de tenir compte de l'angle. Pour un déplacement perpendiculaire à cette ligne, elle serait nulle. 〔1, 7〕
 
 ## La course chez les animaux
 

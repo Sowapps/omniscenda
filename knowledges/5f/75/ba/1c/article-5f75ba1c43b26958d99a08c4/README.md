@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-Dans le plan euclidien, un triangle non dégénéré est un polygone convexe à trois côtés et trois sommets. Son contour délimite un intérieur distinct. Les longueurs de ses trois côtés suffisent à fixer sa forme et sa taille, alors que ses angles seuls ne déterminent pas sa taille. Les principales catégories de triangles sont déjà définies dans le premier livre des Éléments d’Euclide, traité de géométrie grec vieux de plus de deux mille ans. 〔1, 2, 3, 4〕
+Dans le plan euclidien, un triangle non dégénéré est un polygone convexe à trois côtés et trois sommets. Son contour délimite un intérieur distinct. Les longueurs de ses trois côtés suffisent à fixer sa forme et sa taille, alors que ses angles seuls ne déterminent pas sa taille. Les principales catégories de triangles sont déjà définies dans le premier livre des Éléments d’Euclide, traité de [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md) grec vieux de plus de deux mille ans. 〔1, 2, 3, 4〕
 
 ## Angles et côtés
 

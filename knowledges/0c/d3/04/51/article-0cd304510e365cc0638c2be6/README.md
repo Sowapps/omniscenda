@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Patrimoine](../../../../../navigation/architecture/patrimoine.md)
 
-En [architecture](../../../../../2c/fc/44/7e/article-2cfc447e76539b7e082b2b61/README.md), l’arc en plein cintre est un arc dont le bord intérieur, appelé intrados, dessine un demi-cercle. Ce profil peut aussi bien couronner une ouverture dans un mur que franchir l’espace entre les piles d’un [pont](../../../../../c2/37/21/28/article-c23721287f5527cf19380216/README.md). 〔1, 2〕
+En [architecture](../../../../../2c/fc/44/7e/article-2cfc447e76539b7e082b2b61/README.md), l’arc en plein cintre est un [arc](../../../../../cc/1e/26/6d/article-cc1e266dda6df7be8ce57d0d/README.md) dont le bord intérieur, appelé intrados, dessine un demi-cercle. Ce profil peut aussi bien couronner une ouverture dans un mur que franchir l’espace entre les piles d’un [pont](../../../../../c2/37/21/28/article-c23721287f5527cf19380216/README.md). 〔1, 2〕
 
 ## Tracé et proportions
 
-Les naissances sont les points où l’intrados commence à se courber de part et d’autre de l’ouverture. La portée est la largeur entre ces points ; la flèche est la hauteur mesurée de leur niveau au sommet de l’intrados. Dans un plein cintre, la flèche est égale à la moitié de la portée : elle correspond au rayon du demi-cercle. Ce profil sans pointe se distingue de l’arc brisé, et sa hauteur relative le distingue de l’arc surbaissé. Le demi-cercle décrit le contour intérieur, non l’épaisseur de l’arc. 〔1, 2〕
+Les naissances sont les points où l’intrados commence à se courber de part et d’autre de l’ouverture. La portée est la largeur entre ces points ; la flèche est la hauteur mesurée de leur niveau au sommet de l’intrados. Dans un plein cintre, la flèche est égale à la moitié de la portée : elle correspond au rayon du demi-cercle. Ce profil sans pointe se distingue de l’[arc brisé](../../../../../02/33/ed/70/article-0233ed70681a633305bd0561/README.md), et sa hauteur relative le distingue de l’arc surbaissé. Le demi-cercle décrit le contour intérieur, non l’épaisseur de l’arc. 〔1, 2〕
 
 ## Montage et poussée
 
@@ -14,7 +14,7 @@ Dans un arc de pierre assemblé en claveaux, les blocs taillés en coin sont pos
 
 ## Des aqueducs aux voûtes
 
-Les Romains emploient le plein cintre dans des ouvrages aussi différents que les aqueducs et les amphithéâtres. Le profil en plein cintre ne se limite pas à l’Antiquité : on le retrouve dans l’[architecture romane](../../../../../1e/ab/c7/6c/article-1eabc76ca14547294958d09b/README.md), puis à la Renaissance, où il accompagne un retour aux formes antiques. Prolongé en profondeur, le profil semi-circulaire donne une voûte en berceau dont la surface intérieure a la forme d’un demi-cylindre. 〔2, 1, 4〕
+Les Romains emploient le plein cintre dans des ouvrages aussi différents que les [aqueducs](../../../../../57/97/3f/76/article-57973f76955111530830f143/README.md) et les amphithéâtres. Le profil en plein cintre ne se limite pas à l’[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md) : on le retrouve dans l’[architecture romane](../../../../../1e/ab/c7/6c/article-1eabc76ca14547294958d09b/README.md), puis à la Renaissance, où il accompagne un retour aux formes antiques. Prolongé en profondeur, le profil semi-circulaire donne une voûte en berceau dont la surface intérieure a la forme d’un demi-cylindre. 〔2, 1, 4〕
 
 ## Sources
 

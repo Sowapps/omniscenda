@@ -18,7 +18,7 @@ Le développement de l’imprimerie et de la gravure a presque fait disparaître
 
 ## Étudier la couleur du parchemin pourpré
 
-La couleur d’une page ne vient pas toujours de la peinture : dans les manuscrits dits pourprés, le parchemin lui-même a été teint. Une étude publiée en 2026 dans Sensors a analysé dix de ces manuscrits, produits entre l’Antiquité tardive et la Renaissance. Les chercheurs ont utilisé l’imagerie hyperspectrale, qui enregistre la lumière renvoyée par la page dans de nombreuses bandes du spectre. Ils ont ainsi cartographié, sans prélèvement, des variations de teinte et des altérations. Avec le système évalué et dans les conditions de mesure sur ces volumes, les résultats étaient plus fiables pour comparer les zones entre elles que pour mesurer leur couleur absolue. 〔3, 4〕
+La couleur d’une page ne vient pas toujours de la peinture : dans les manuscrits dits pourprés, le parchemin lui-même a été teint. Une étude publiée en 2026 dans Sensors a analysé dix de ces manuscrits, produits entre l’[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md) tardive et la Renaissance. Les chercheurs ont utilisé l’imagerie hyperspectrale, qui enregistre la lumière renvoyée par la page dans de nombreuses bandes du spectre. Ils ont ainsi cartographié, sans prélèvement, des variations de teinte et des altérations. Avec le système évalué et dans les conditions de mesure sur ces volumes, les résultats étaient plus fiables pour comparer les zones entre elles que pour mesurer leur couleur absolue. 〔3, 4〕
 
 ## Sources
 

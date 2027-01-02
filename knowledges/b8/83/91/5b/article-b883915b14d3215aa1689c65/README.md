@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Civilisations](../../../../../navigation/histoire/civilisations.md)
 
-L’humanisme de la Renaissance est un courant intellectuel européen qui renouvelle l’étude des textes de l’Antiquité grecque et latine et la place qu’ils occupent dans l’éducation. Le modèle italien d’enseignement des lettres anciennes se diffuse ensuite dans d’autres régions d’Europe. Les textes anciens y servent à la fois d’objets d’enquête et de modèles pour apprendre à écrire, à parler et à réfléchir à la conduite humaine. 〔1, 2, 3, 4, 5〕
+L’humanisme de la Renaissance est un courant intellectuel européen qui renouvelle l’étude des textes de l’[Antiquité grecque et latine](../../../../../70/9f/24/3e/article-709f243eeb3858ac4e5922e5/README.md) et la place qu’ils occupent dans l’éducation. Le modèle italien d’enseignement des lettres anciennes se diffuse ensuite dans d’autres régions d’Europe. Les textes anciens y servent à la fois d’objets d’enquête et de modèles pour apprendre à écrire, à parler et à réfléchir à la conduite humaine. 〔1, 2, 3, 4, 5〕
 
 ## Des lectures renouvelées
 
-Les humanistes recherchent des manuscrits, s’attachent à comprendre les auteurs dans leur contexte et examinent la langue dans laquelle ils ont écrit. Pétrarque, l’une des premières figures du courant en Italie, retrouve ainsi des lettres de Cicéron. Sa lettre sur l’ascension du mont Ventoux montre un autre usage de la lecture : un épisode de l’Histoire romaine de Tite-Live lui fournit un exemple auquel rapporter sa propre entreprise, tandis qu’un passage des Confessions d’Augustin donne au récit le tour d’un examen de conscience. Chez Pétrarque, le recours aux auteurs de l’Antiquité n’exclut donc pas la méditation chrétienne. 〔2, 6〕
+Les humanistes recherchent des manuscrits, s’attachent à comprendre les auteurs dans leur contexte et examinent la langue dans laquelle ils ont écrit. Pétrarque, l’une des premières figures du courant en Italie, retrouve ainsi des lettres de Cicéron. Sa lettre sur l’ascension du mont Ventoux montre un autre usage de la lecture : un épisode de l’Histoire romaine de Tite-Live lui fournit un exemple auquel rapporter sa propre entreprise, tandis qu’un passage des Confessions d’Augustin donne au récit le tour d’un examen de conscience. Chez Pétrarque, le recours aux auteurs de l’[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md) n’exclut donc pas la méditation chrétienne. 〔2, 6〕
 
 ## Langues et critique des textes
 

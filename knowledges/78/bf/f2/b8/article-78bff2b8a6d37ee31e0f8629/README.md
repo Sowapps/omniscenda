@@ -6,7 +6,7 @@ Les Alliés de la Première Guerre mondiale sont la coalition militaire qui a co
 
 ## De l’Entente à la guerre
 
-Avant le conflit, la France et la Russie étaient liées par une alliance. Le Royaume-Uni avait négocié des accords avec chacune, notamment pour régler des différends coloniaux, mais ces accords ne l’obligeaient pas à entrer en guerre à leurs côtés. À l’été 1914, l’Autriche-Hongrie déclara la guerre à la Serbie, que soutenait la Russie. L’Allemagne déclara la guerre à la Russie le 1er août. Le 2 août, elle exigea de la Belgique, jusque-là neutre, le libre passage de ses troupes. La Belgique refusa. Le 3 août, l’Allemagne déclara la guerre à la France. Les troupes allemandes envahirent ensuite la Belgique, qui résista. La violation de la neutralité belge, jointe aux craintes britanniques d’une domination allemande en Europe, amena le Royaume-Uni et son empire à entrer en guerre le 4 août. 〔2, 1, 4〕
+Avant le conflit, la France et la Russie étaient liées par une alliance. Le Royaume-Uni avait négocié des accords avec chacune, notamment pour régler des différends coloniaux, mais ces accords ne l’obligeaient pas à entrer en guerre à leurs côtés. À l’été 1914, l’Autriche-Hongrie déclara la guerre à la Serbie, que soutenait la Russie. L’[Allemagne](../../../../../7e/f4/a3/c9/article-7ef4a3c9e9425b165a61ee0e/README.md) déclara la guerre à la Russie le 1er août. Le 2 août, elle exigea de la Belgique, jusque-là neutre, le libre passage de ses troupes. La Belgique refusa. Le 3 août, l’Allemagne déclara la guerre à la France. Les troupes allemandes envahirent ensuite la Belgique, qui résista. La violation de la neutralité belge, jointe aux craintes britanniques d’une domination allemande en Europe, amena le Royaume-Uni et son empire à entrer en guerre le 4 août. 〔2, 1, 4〕
 
 ## Entrées en guerre et retrait russe
 
@@ -18,7 +18,7 @@ La France combattit l’Allemagne sur le front occidental, où furent également
 
 ## La coalition dans le règlement de paix
 
-L’armistice du 11 novembre 1918 mit fin aux combats avec l’Allemagne. Le traité de paix avec l’Allemagne fut signé à Versailles le 28 juin 1919. Son préambule désigne l’Empire britannique, la France, l’Italie, le Japon et les États-Unis comme les principales puissances alliées et associées. Ce groupe ne correspondait donc pas au noyau de départ : la Russie n’en faisait pas partie et les États-Unis y figuraient. Le pacte de la Société des Nations, intégré au traité, prévoyait que les principales puissances alliées et associées seraient représentées au conseil de la nouvelle organisation. Les États-Unis signèrent le traité, mais ne le ratifièrent pas et n’entrèrent pas dans la Société des Nations. 〔5, 4, 6, 2, 7, 1〕
+L’armistice du 11 novembre 1918 mit fin aux combats avec l’Allemagne. Le [traité de paix](../../../../../b5/3a/eb/94/article-b53aeb94ee6f8828863e8400/README.md) avec l’Allemagne fut signé à Versailles le 28 juin 1919. Son préambule désigne l’Empire britannique, la France, l’Italie, le Japon et les États-Unis comme les principales puissances alliées et associées. Ce groupe ne correspondait donc pas au noyau de départ : la Russie n’en faisait pas partie et les États-Unis y figuraient. Le pacte de la Société des Nations, intégré au traité, prévoyait que les principales puissances alliées et associées seraient représentées au conseil de la nouvelle organisation. Les États-Unis signèrent le traité, mais ne le ratifièrent pas et n’entrèrent pas dans la Société des Nations. 〔5, 4, 6, 2, 7, 1〕
 
 ## Sources
 

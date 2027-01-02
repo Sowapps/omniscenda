@@ -6,7 +6,7 @@ Une précipitation atmosphérique est, en [météorologie](../../../../../f4/c8/
 
 ## Formes et classement
 
-La pluie, forme la plus courante, tombe en gouttes liquides. La neige tombe sous forme de cristaux de glace, tandis que la grêle tombe en grêlons. On classe ainsi les précipitations d’après la forme et l’état de l’eau qui tombe, sans se limiter à ces exemples : le Service géologique des États-Unis distingue aussi la pluie verglaçante. La chute est le phénomène que l’on décrit, et non le dépôt qui en résulte : une couche de neige déjà au sol n’est pas une précipitation en cours. Dans le classement de l’Organisation météorologique mondiale, les particules d’eau qui tombent font partie des hydrométéores, catégorie qui comprend aussi des particules en suspension dans l’air ou déposées sur des objets. 〔1, 2〕
+La pluie, forme la plus courante, tombe en gouttes liquides. La neige tombe sous forme de cristaux de glace, tandis que la grêle tombe en grêlons. On classe ainsi les précipitations d’après la forme et l’état de l’eau qui tombe, sans se limiter à ces exemples : le Service géologique des États-Unis distingue aussi la pluie verglaçante. La chute est le phénomène que l’on décrit, et non le dépôt qui en résulte : une couche de neige déjà au sol n’est pas une précipitation en cours. Dans le classement de l’Organisation météorologique mondiale, les particules d’eau qui tombent font partie des hydrométéores, catégorie qui comprend aussi des particules en suspension dans l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) ou déposées sur des objets. 〔1, 2〕
 
 ## Formation dans les nuages
 

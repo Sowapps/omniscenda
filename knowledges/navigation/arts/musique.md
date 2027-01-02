@@ -8,6 +8,7 @@
 - [Anche simple](../../14/4b/03/1d/article-144b031d25713d1f41ab9976/README.md)
 - [Ballet classique](../../54/4f/fc/7e/article-544ffc7ed852c085cce320d7/README.md)
 - [Chant grégorien](../../3a/f3/71/49/article-3af371494464749aef745652/README.md)
+- [Chant monodique](../../2a/05/dc/54/article-2a05dc54e50d3edbe9fb6713/README.md)
 - [Clarinette](../../f8/14/79/2c/article-f814792c88e73dab5aa2f525/README.md)
 - [Clavecin](../../bc/cd/8d/19/article-bccd8d19bb7f3503ed03704b/README.md)
 - [Contrepoint musical](../../08/ec/a3/63/article-08eca3631a2de4fa75771cfd/README.md)

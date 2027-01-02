@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Personnalités](../../../../../navigation/personnalites/README.md) · [Sciences](../../../../../navigation/personnalites/sciences.md)
 
-Archimède, né vers 287 av. J.-C. à Syracuse, en Sicile, et mort lors de la prise de la ville en 212 av. J.-C., est un mathématicien, physicien et inventeur de l’Antiquité grecque. Ses traités portent notamment sur la mesure des figures courbes et sur l’hydrostatique, l’étude des liquides au repos. Son nom reste associé à la poussée qu’un liquide exerce sur un corps immergé. 〔1, 2〕
+Archimède, né vers 287 av. J.-C. à Syracuse, en Sicile, et mort lors de la prise de la ville en 212 av. J.-C., est un mathématicien, physicien et inventeur de l’[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md) grecque. Ses traités portent notamment sur la mesure des figures courbes et sur l’[hydrostatique](../../../../../d7/75/9b/64/article-d7759b64538222a32def2a52/README.md), l’étude des liquides au repos. Son nom reste associé à la poussée qu’un liquide exerce sur un corps immergé. 〔1, 2〕
 
 ## Syracuse et les récits antiques
 
@@ -10,7 +10,7 @@ La vie d’Archimède est moins bien connue que son œuvre. Rien n’établit qu
 
 ## Mesurer les figures courbes
 
-Archimède étudie notamment l’aire de la surface et le volume de la sphère, ainsi que l’aire de la région délimitée par un arc de parabole et le segment qui joint ses extrémités. Il obtient aussi une approximation de π, le rapport de la circonférence d’un cercle à son diamètre. Dans La Méthode, il explique comment raisonner sur une aire à l’aide du levier. Comme l’expose l’historien des mathématiques Reviel Netz, Archimède met en balance des segments de droite pris dans un triangle et dans la région délimitée par la parabole. L’équilibre dépend à la fois de la longueur des segments et de leur distance au point d’appui ; il permet de comparer les aires des deux figures. 〔3, 4, 2, 5〕
+Archimède étudie notamment l’aire de la surface et le volume de la [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md), ainsi que l’aire de la région délimitée par un arc de parabole et le segment qui joint ses extrémités. Il obtient aussi une approximation de π, le rapport de la circonférence d’un [cercle](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) à son diamètre. Dans La Méthode, il explique comment raisonner sur une aire à l’aide du levier. Comme l’expose l’historien des mathématiques Reviel Netz, Archimède met en balance des segments de droite pris dans un [triangle](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md) et dans la région délimitée par la parabole. L’équilibre dépend à la fois de la longueur des segments et de leur distance au point d’appui ; il permet de comparer les aires des deux figures. 〔3, 4, 2, 5〕
 
 ## Flottement et poussée
 

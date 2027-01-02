@@ -6,7 +6,7 @@ Barrage-voûte En [génie hydraulique](../../../../../27/ff/c7/a1/article-27ffc7
 
 ## Poussée de l’eau et appuis
 
-Sous la pression de l’eau, un arc mince travaille en compression. Aux extrémités de la voûte, les efforts sont transmis au rocher par les appuis situés sur les rives. Ce principe convient particulièrement aux gorges étroites dont les versants rocheux sont stables. Il permet de construire une paroi relativement mince, ce qui réduit la quantité de matériau nécessaire. 〔1, 4, 2〕
+Sous la pression de l’eau, un [arc](../../../../../cc/1e/26/6d/article-cc1e266dda6df7be8ce57d0d/README.md) mince travaille en compression. Aux extrémités de la voûte, les efforts sont transmis au rocher par les appuis situés sur les rives. Ce principe convient particulièrement aux gorges étroites dont les versants rocheux sont stables. Il permet de construire une paroi relativement mince, ce qui réduit la quantité de matériau nécessaire. 〔1, 4, 2〕
 
 ## Géométrie de la voûte
 

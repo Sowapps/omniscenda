@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Montagnes](../../../../../navigation/geographie/montagnes.md)
 
-Scafell Pike se trouve dans le parc national du Lake District. Avec une altitude de 978 m, c’est le point culminant de l’Angleterre. Au Néolithique, on y a taillé des ébauches de haches en pierre, et son ascension de 1818 par Dorothy Wordsworth compte parmi les premières racontées comme une excursion de loisir. Donné après la [Première Guerre mondiale](../../../../../ad/b8/07/04/article-adb80704448e5c8b2ed63ea9/README.md) au National Trust, organisme britannique de protection du patrimoine, le sommet attire aujourd’hui une foule de marcheurs dont les pas accélèrent l’usure des sentiers. 〔1, 2, 3, 4, 5〕
+Scafell Pike se trouve dans le parc national du Lake District. Avec une altitude de 978 m, c’est le point culminant de l’[Angleterre](../../../../../dc/2f/28/ac/article-dc2f28ac68b616010ef8ec0d/README.md). Au Néolithique, on y a taillé des ébauches de haches en pierre, et son ascension de 1818 par Dorothy Wordsworth compte parmi les premières racontées comme une excursion de loisir. Donné après la [Première Guerre mondiale](../../../../../ad/b8/07/04/article-adb80704448e5c8b2ed63ea9/README.md) au National Trust, organisme britannique de protection du patrimoine, le sommet attire aujourd’hui une foule de marcheurs dont les pas accélèrent l’usure des sentiers. 〔1, 2, 3, 4, 5〕
 
 ## Paysages du Lake District
 

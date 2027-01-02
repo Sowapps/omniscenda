@@ -6,7 +6,7 @@ Le cycle de l’eau, ou cycle hydrologique, est la circulation naturelle de l’
 
 ## Échanges avec l’atmosphère
 
-L’énergie solaire permet à l’eau liquide de s’évaporer. Sur les continents, la transpiration des plantes s’ajoute à l’[évaporation](../../../../../94/53/d6/c3/article-9453d6c306f215d5588329a8/README.md) des surfaces : l’ensemble est appelé évapotranspiration. L’air transporte la vapeur d’eau. Quand l’air se refroidit, cette vapeur peut se condenser en fines gouttelettes et former des nuages. Sous l’effet de la gravité, des [précipitations](../../../../../58/c5/29/31/article-58c52931f0cdd98113d51075/README.md) peuvent tomber de ces nuages sous forme de pluie, de neige ou de grêle. La gravité entraîne aussi l’eau vers l’aval sur les terres. 〔1, 3, 4〕
+L’énergie solaire permet à l’eau liquide de s’évaporer. Sur les continents, la transpiration des plantes s’ajoute à l’[évaporation](../../../../../94/53/d6/c3/article-9453d6c306f215d5588329a8/README.md) des surfaces : l’ensemble est appelé évapotranspiration. L’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) transporte la vapeur d’eau. Quand l’air se refroidit, cette vapeur peut se condenser en fines gouttelettes et former des nuages. Sous l’effet de la gravité, des [précipitations](../../../../../58/c5/29/31/article-58c52931f0cdd98113d51075/README.md) peuvent tomber de ces nuages sous forme de pluie, de neige ou de grêle. La gravité entraîne aussi l’eau vers l’aval sur les terres. 〔1, 3, 4〕
 
 ## Réserves et chemins de l’eau
 

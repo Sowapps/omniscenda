@@ -14,7 +14,7 @@ La vitesse de congélation correspond à la baisse de température du produit di
 
 ## La préparation des fruits et légumes
 
-La congélation ne corrige pas les défauts apparus avant elle. Le bulletin de la FAO indique que les légumes destinés à l'industrie sont choisis au meilleur de leur saveur et de leur texture. Un délai trop long après la récolte dégrade la saveur, la texture, la couleur et les nutriments. Un refroidissement préalable à l'eau froide, à l'air ou à la glace ralentit souvent ces pertes et laisse le temps de transporter la récolte jusqu'à l'usine. Les fruits qui se mangent sans leur peau sont pelés avant la congélation. Les gros fruits, comme la banane, la mangue, le kiwi ou la tomate, sont couramment coupés en cubes ou en tranches. Des morceaux plus petits gèlent plus vite, ce qui donne des cristaux plus fins et limite les dommages aux cellules. 〔2〕
+La congélation ne corrige pas les défauts apparus avant elle. Le bulletin de la FAO indique que les légumes destinés à l'industrie sont choisis au meilleur de leur saveur et de leur texture. Un délai trop long après la récolte dégrade la saveur, la texture, la couleur et les nutriments. Un refroidissement préalable à l'eau froide, à l'[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) ou à la glace ralentit souvent ces pertes et laisse le temps de transporter la récolte jusqu'à l'usine. Les fruits qui se mangent sans leur peau sont pelés avant la congélation. Les gros fruits, comme la banane, la mangue, le kiwi ou la tomate, sont couramment coupés en cubes ou en tranches. Des morceaux plus petits gèlent plus vite, ce qui donne des cristaux plus fins et limite les dommages aux cellules. 〔2〕
 
 ## Les équipements industriels
 

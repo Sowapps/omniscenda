@@ -6,7 +6,7 @@ La Première Guerre mondiale est un conflit militaire mondial qui oppose les All
 
 ## De la crise balkanique à la guerre
 
-L’assassinat de François-Ferdinand, héritier du trône austro-hongrois, déclenche une crise dans une Europe déjà divisée par les rivalités impériales, la course aux armements et les alliances. Assurée du soutien allemand, l’Autriche-Hongrie déclare la guerre à la Serbie le 28 juillet 1914. La Russie mobilise ses forces en soutien à la Serbie. L’Allemagne déclare alors la guerre à la Russie, puis à la France, alliée de la Russie. L’invasion allemande de la Belgique, pays neutre, précipite l’entrée en guerre du Royaume-Uni, qui entend aussi empêcher une domination allemande du continent. 〔3, 2〕
+L’assassinat de François-Ferdinand, héritier du trône austro-hongrois, déclenche une crise dans une Europe déjà divisée par les rivalités impériales, la course aux armements et les alliances. Assurée du soutien allemand, l’Autriche-Hongrie déclare la guerre à la Serbie le 28 juillet 1914. La Russie mobilise ses forces en soutien à la Serbie. L’[Allemagne](../../../../../7e/f4/a3/c9/article-7ef4a3c9e9425b165a61ee0e/README.md) déclare alors la guerre à la Russie, puis à la France, alliée de la Russie. L’invasion allemande de la Belgique, pays neutre, précipite l’entrée en guerre du Royaume-Uni, qui entend aussi empêcher une domination allemande du continent. 〔3, 2〕
 
 ## Coalitions et fronts
 

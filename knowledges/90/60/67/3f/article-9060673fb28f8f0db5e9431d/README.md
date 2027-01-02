@@ -6,7 +6,7 @@ Un baromètre mesure la [pression atmosphérique](../../../../../f7/4e/fa/c2/art
 
 ## Mesure de la pression
 
-Chaque capteur capacitif comporte un côté sous vide et un côté exposé à l’air ambiant. Le National Weather Service annonce pour ce capteur une exactitude de ±0,02 pouce de mercure. 〔1, 2〕
+Chaque capteur capacitif comporte un côté sous vide et un côté exposé à l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) ambiant. Le National Weather Service annonce pour ce capteur une exactitude de ±0,02 pouce de mercure. 〔1, 2〕
 
 ## Résolution de la mesure et du relevé
 

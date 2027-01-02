@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Analyse de séquences biologiques](../../9a/bf/8f/5f/article-9abf8f5f8bca46164b369291/README.md)
 - [Analyse informatique des données unicellulaires](../../03/0f/5f/e1/article-030f5fe17b1a69b79a1e56ca/README.md)
 - [Annotation bio-informatique](../../ad/b9/aa/fe/article-adb9aafe823c1ec919aceaad/README.md)
 - [Annotation des données biologiques](../../8a/c4/41/06/article-8ac44106e78a1b85bf7c1856/README.md)

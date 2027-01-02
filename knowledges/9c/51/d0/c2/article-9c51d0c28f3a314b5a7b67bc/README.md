@@ -22,7 +22,7 @@ Dans un réseau d’eau potable, un séjour prolongé dans les réservoirs peut 
 
 ## Développement des usages
 
-Selon la synthèse historique de Wikipédia en anglais, le stockage de l’eau dans des réservoirs surélevés existait déjà dans l’Antiquité. Cette synthèse situe l’essor des châteaux d’eau des réseaux publics sous pression au milieu du XIXe siècle, avec la diffusion du pompage à vapeur et la mise au point de conduites supportant des pressions plus élevées. Le chemin de fer a fourni un autre débouché : des réservoirs surélevés permettaient de ravitailler les locomotives à vapeur en eau. Certains anciens châteaux d’eau ont été protégés au titre du patrimoine ou transformés en logements. 〔1, 3〕
+Selon la synthèse historique de Wikipédia en anglais, le stockage de l’eau dans des réservoirs surélevés existait déjà dans l’[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md). Cette synthèse situe l’essor des châteaux d’eau des réseaux publics sous pression au milieu du XIXe siècle, avec la diffusion du pompage à vapeur et la mise au point de conduites supportant des pressions plus élevées. Le chemin de fer a fourni un autre débouché : des réservoirs surélevés permettaient de ravitailler les locomotives à vapeur en eau. Certains anciens châteaux d’eau ont été protégés au titre du patrimoine ou transformés en logements. 〔1, 3〕
 
 ## Sources
 

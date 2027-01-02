@@ -6,7 +6,7 @@ La rhétorique est l’art de construire un discours pour convaincre et la disci
 
 ## Repères historiques
 
-Dans la Grèce antique, Aristote fait de la persuasion l’objet d’un examen systématique dans son traité sur la rhétorique. Dans l’Antiquité romaine, Quintilien met l’accent sur l’art de bien dire. La tradition rhétorique n’a donc pas toujours donné la même place à l’efficacité persuasive et à l’éloquence. L’enseignement de la rhétorique a exercé les élèves à reconnaître les ressources du langage dans les discours et les textes, puis à les employer eux-mêmes à l’oral et à l’écrit. 〔3, 2, 1〕
+Dans la Grèce antique, Aristote fait de la persuasion l’objet d’un examen systématique dans son traité sur la rhétorique. Dans l’[Antiquité romaine](../../../../../17/e8/68/43/article-17e868432373af8b0a7cac90/README.md), Quintilien met l’accent sur l’art de bien dire. La tradition rhétorique n’a donc pas toujours donné la même place à l’efficacité persuasive et à l’éloquence. L’enseignement de la rhétorique a exercé les élèves à reconnaître les ressources du langage dans les discours et les textes, puis à les employer eux-mêmes à l’oral et à l’écrit. 〔3, 2, 1〕
 
 ## Ressorts de la persuasion
 

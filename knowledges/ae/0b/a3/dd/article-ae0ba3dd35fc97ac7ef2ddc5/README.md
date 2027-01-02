@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Actes juridiques](../../../../../navigation/histoire/actes-juridiques.md)
 
-L’acte constitutif d’une organisation internationale est l’instrument de droit international qui crée cette organisation et fixe les bases de son fonctionnement. Il indique les buts poursuivis, définit les compétences de l’organisation et établit son cadre institutionnel. La Charte des Nations Unies et la Constitution de l’Organisation mondiale de la Santé (OMS) en sont deux exemples. 〔1, 2, 3〕
+L’acte constitutif d’une organisation internationale est l’instrument de droit international qui crée cette organisation et fixe les bases de son fonctionnement. Il indique les buts poursuivis, définit les compétences de l’organisation et établit son cadre institutionnel. La Charte des Nations Unies et la Constitution de l’Organisation mondiale de la Santé ([OMS](../../../../../ac/02/e5/62/article-ac02e56205951015b811f1ea/README.md)) en sont deux exemples. 〔1, 2, 3〕
 
 ## Forme juridique
 

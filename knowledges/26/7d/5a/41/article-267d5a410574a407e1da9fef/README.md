@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La géométrie sphérique étudie les figures, les angles et les distances à la surface d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md), et non à l’intérieur de la boule qu’elle délimite. Les grands cercles y jouent le rôle des droites du plan, mais deux grands cercles distincts se coupent toujours : il n’y a donc pas de parallèles. C’est un exemple de géométrie non euclidienne. 〔1, 2, 3〕
+La géométrie sphérique étudie les figures, les angles et les distances à la surface d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md), et non à l’intérieur de la boule qu’elle délimite. Les grands cercles y jouent le rôle des droites du plan, mais deux grands cercles distincts se coupent toujours : il n’y a donc pas de parallèles. C’est un exemple de [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md) non euclidienne. 〔1, 2, 3〕
 
 ## Grands cercles et figures
 

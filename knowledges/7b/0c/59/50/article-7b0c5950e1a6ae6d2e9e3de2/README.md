@@ -6,7 +6,7 @@ Une dune est un relief formé par l’accumulation de [sable](../../../../../92/
 
 ## Transport et dépôt du sable
 
-Le vent déplace les grains, mais il ne construit un relief que là où le sable s’accumule. Un arbuste peut faire obstacle au sable transporté : le vent ralentit à son voisinage et les grains s’amassent à son pied. Sur le littoral, le vent peut alimenter les dunes en sable depuis la plage, et cet apport contribue aussi à leur reconstitution après les tempêtes. Le relief déjà formé modifie à son tour l’écoulement de l’air. À Egmond aan Zee, l’étude de 2020 a constaté qu’au pied du cordon dunaire, le vent était généralement moins rapide qu’au point de mesure régional, situé à 15 km. Pour certaines incidences obliques, le vent déviait vers une direction plus parallèle au rivage. 〔3, 1〕
+Le vent déplace les grains, mais il ne construit un relief que là où le sable s’accumule. Un arbuste peut faire obstacle au sable transporté : le vent ralentit à son voisinage et les grains s’amassent à son pied. Sur le littoral, le vent peut alimenter les dunes en sable depuis la plage, et cet apport contribue aussi à leur reconstitution après les tempêtes. Le relief déjà formé modifie à son tour l’écoulement de l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md). À Egmond aan Zee, l’étude de 2020 a constaté qu’au pied du cordon dunaire, le vent était généralement moins rapide qu’au point de mesure régional, situé à 15 km. Pour certaines incidences obliques, le vent déviait vers une direction plus parallèle au rivage. 〔3, 1〕
 
 ## Formes et déplacement
 

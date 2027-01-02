@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Langues](../../../../../navigation/langues/README.md) · [Écritures](../../../../../navigation/langues/ecritures.md)
 
-L’alphabet grec est le [système d’écriture](../../../../../39/0f/4f/af/article-390f4faf50db1f92cf31362f/README.md) alphabétique utilisé pour noter la langue grecque depuis l’Antiquité. Issu d’une adaptation de l’alphabet phénicien, il emploie des lettres pour les consonnes comme pour les voyelles. Sa forme standard, utilisée pour écrire le grec moderne, compte 24 lettres, d’alpha à oméga. 〔1, 2, 3〕
+L’alphabet grec est le [système d’écriture](../../../../../39/0f/4f/af/article-390f4faf50db1f92cf31362f/README.md) alphabétique utilisé pour noter la langue grecque depuis l’[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md). Issu d’une adaptation de l’alphabet phénicien, il emploie des lettres pour les consonnes comme pour les voyelles. Sa forme standard, utilisée pour écrire le grec moderne, compte 24 lettres, d’alpha à oméga. 〔1, 2, 3〕
 
 ## Origine et premiers usages
 
-Le grec était écrit avant d’avoir un alphabet. Des tablettes d’[argile](../../../../../8d/9a/37/88/article-8d9a378860deb341fee9229b/README.md) de Cnossos, en Crète, attestent au XIVe siècle avant notre ère une forme ancienne de la langue, le grec mycénien, notée dans une autre écriture, le linéaire B. Dans l’adaptation du modèle phénicien, des signes qui notaient des consonnes ont été réemployés pour noter des voyelles : c’est ainsi que le signe phénicien aleph a donné la lettre grecque alpha (Α). Le sens de l’écriture n’était pas encore celui du grec moderne : Omniglot décrit, à partir d’inscriptions de Crète datées d’environ 800 avant notre ère, un usage principalement de droite à gauche. 〔4, 2, 5〕
+Le grec était écrit avant d’avoir un [alphabet](../../../../../62/d6/9f/36/article-62d69f36e3a785478b314707/README.md). Des tablettes d’[argile](../../../../../8d/9a/37/88/article-8d9a378860deb341fee9229b/README.md) de Cnossos, en Crète, attestent au XIVe siècle avant notre ère une forme ancienne de la langue, le grec mycénien, notée dans une autre écriture, le linéaire B. Dans l’adaptation du modèle phénicien, des signes qui notaient des consonnes ont été réemployés pour noter des voyelles : c’est ainsi que le signe phénicien aleph a donné la lettre grecque alpha (Α). Le sens de l’écriture n’était pas encore celui du grec moderne : Omniglot décrit, à partir d’inscriptions de Crète datées d’environ 800 avant notre ère, un usage principalement de droite à gauche. 〔4, 2, 5〕
 
 ## Des variantes locales à la forme commune
 

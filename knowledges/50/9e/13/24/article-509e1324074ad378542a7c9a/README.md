@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Conservation](../../../../../navigation/alimentation/conservation.md)
 
-Le séchage alimentaire est un procédé de conservation qui retire l'eau des aliments grâce à l'air, au soleil ou à une source de chaleur. Privés d'une grande partie de cette eau, les micro-organismes se développent difficilement, et le produit devient plus léger et moins volumineux. Fruits, légumes, céréales, viandes, poissons, herbes et poudres de lait peuvent être séchés. Le procédé va de l'exposition au soleil, pratiquée depuis l'Antiquité, aux installations industrielles à air chaud ou sous vide. Il a deux limites importantes : il ne détruit pas à lui seul tous les microbes, et il peut faire perdre une partie des vitamines, surtout la vitamine C. 〔1, 2, 3, 4, 5〕
+Le séchage alimentaire est un procédé de conservation qui retire l'eau des aliments grâce à l'[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md), au soleil ou à une source de chaleur. Privés d'une grande partie de cette eau, les micro-organismes se développent difficilement, et le produit devient plus léger et moins volumineux. Fruits, légumes, céréales, viandes, poissons, herbes et poudres de lait peuvent être séchés. Le procédé va de l'exposition au soleil, pratiquée depuis l'[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md), aux installations industrielles à air chaud ou sous vide. Il a deux limites importantes : il ne détruit pas à lui seul tous les microbes, et il peut faire perdre une partie des vitamines, surtout la vitamine C. 〔1, 2, 3, 4, 5〕
 
 ## Pourquoi retirer l'eau conserve les aliments
 

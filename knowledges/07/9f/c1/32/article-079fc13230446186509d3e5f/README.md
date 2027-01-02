@@ -10,7 +10,7 @@ Considérer la masse comme ponctuelle revient à négliger ses dimensions. Comme
 
 ## Énergie et amortissement
 
-En l’absence de frottements, l’énergie mécanique, somme de l’énergie cinétique due au mouvement et de l’énergie potentielle liée à la hauteur, se conserve. Aux extrémités du balancement, la masse s’arrête un instant avant de repartir en sens inverse. Elle gagne de la [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) en descendant et en perd en remontant. Dans l’air, la résistance dissipe de l’énergie : l’angle maximal atteint de part et d’autre de la verticale diminue progressivement. 〔3, 1〕
+En l’absence de frottements, l’énergie mécanique, somme de l’énergie cinétique due au mouvement et de l’énergie potentielle liée à la hauteur, se conserve. Aux extrémités du balancement, la masse s’arrête un instant avant de repartir en sens inverse. Elle gagne de la [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) en descendant et en perd en remontant. Dans l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md), la résistance dissipe de l’énergie : l’angle maximal atteint de part et d’autre de la verticale diminue progressivement. 〔3, 1〕
 
 ## Période des oscillations
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La géométrie est la branche des mathématiques qui étudie les figures, les espaces où elles s’inscrivent et leurs propriétés. Elle s’intéresse notamment à la forme, à la taille et à la position relative des figures. Son étude va des objets du plan, comme le triangle, aux solides et aux espaces de différentes dimensions. 〔1, 2〕
+La géométrie est la branche des mathématiques qui étudie les figures, les espaces où elles s’inscrivent et leurs propriétés. Elle s’intéresse notamment à la forme, à la taille et à la position relative des figures. Son étude va des objets du plan, comme le [triangle](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md), aux solides et aux espaces de différentes dimensions. 〔1, 2〕
 
 ## Des postulats aux démonstrations
 
@@ -10,15 +10,15 @@ Dans les Éléments, vers 300 av. J.-C., Euclide organise des résultats de géo
 
 ## Coordonnées et projections
 
-Au début du XVIIe siècle, René Descartes et Pierre de Fermat développent la géométrie analytique. En repérant les points par des coordonnées, on peut décrire une figure par une équation : une droite du plan, par exemple, est formée des points dont les coordonnées vérifient une même équation linéaire. À la même époque, Girard Desargues étudie systématiquement la géométrie projective. Celle-ci s’intéresse aux propriétés que les figures conservent lorsqu’on les projette, une question qui se pose notamment dans les représentations en perspective. 〔2, 1〕
+Au début du XVIIe siècle, René Descartes et Pierre de Fermat développent la géométrie analytique. En repérant les points par des coordonnées, on peut décrire une figure par une équation : une droite du plan, par exemple, est formée des points dont les coordonnées vérifient une même équation linéaire. À la même époque, Girard Desargues étudie systématiquement la [géométrie projective](../../../../../86/8d/c7/e0/article-868dc7e070a8d9148a5b30b6/README.md). Celle-ci s’intéresse aux propriétés que les figures conservent lorsqu’on les projette, une question qui se pose notamment dans les représentations en perspective. 〔2, 1〕
 
 ## Pluralité des espaces
 
-Au XIXe siècle, le développement des géométries non euclidiennes montre que remplacer le postulat d’Euclide sur les parallèles par une autre hypothèse peut conduire à une géométrie différente, comme la géométrie hyperbolique. Le plan euclidien, le plan hyperbolique et la sphère ronde illustrent trois types de surfaces dont la courbure ne varie pas d’un point à l’autre. Avec la géométrie différentielle, la notion de droite se généralise à des espaces courbes sous la forme de géodésiques. 〔2, 1〕
+Au XIXe siècle, le développement des géométries non euclidiennes montre que remplacer le postulat d’Euclide sur les parallèles par une autre hypothèse peut conduire à une géométrie différente, comme la géométrie hyperbolique. Le plan euclidien, le plan hyperbolique et la [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md) ronde illustrent trois types de surfaces dont la courbure ne varie pas d’un point à l’autre. Avec la géométrie différentielle, la notion de droite se généralise à des espaces courbes sous la forme de géodésiques. 〔2, 1〕
 
 ## Calcul sur des données spatiales
 
-La géométrie algorithmique conçoit des méthodes de calcul pour traiter des objets géométriques. Elle intervient notamment en infographie et dans les systèmes d’information géographique. Un jeu de données publié en 2026 dans Data in Brief fournit des ensembles communs de points pour évaluer des algorithmes sur quatre problèmes de calcul géométrique dans le plan. Certains ensembles contiennent des points répartis à l’intérieur d’une région, d’autres des points placés sur le bord d’une ellipse ou dispersés autour du tracé d’une spirale. Faire varier la disposition aussi bien que le nombre de points permet de tester les méthodes dans des conditions différentes, sans extrapoler à tous les problèmes de géométrie. 〔3〕
+La géométrie algorithmique conçoit des méthodes de calcul pour traiter des objets géométriques. Elle intervient notamment en infographie et dans les systèmes d’information géographique. Un jeu de données publié en 2026 dans Data in Brief fournit des ensembles communs de points pour évaluer des [algorithmes](../../../../../19/f1/45/85/article-19f145857554f60ea0360329/README.md) sur quatre problèmes de calcul géométrique dans le plan. Certains ensembles contiennent des points répartis à l’intérieur d’une région, d’autres des points placés sur le bord d’une [ellipse](../../../../../c4/32/c6/59/article-c432c6591a24f5add2fa663d/README.md) ou dispersés autour du tracé d’une spirale. Faire varier la disposition aussi bien que le nombre de points permet de tester les méthodes dans des conditions différentes, sans extrapoler à tous les problèmes de géométrie. 〔3〕
 
 ## Sources
 

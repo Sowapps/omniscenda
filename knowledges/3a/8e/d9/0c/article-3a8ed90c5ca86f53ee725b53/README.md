@@ -22,7 +22,7 @@ Deux forces de même intensité, appliquées aux extrémités d’une tige en se
 
 ## Repères historiques
 
-L’étude théorique du mouvement et des forces remonte notamment aux travaux grecs d’Aristote et d’Archimède. À l’époque moderne, Galilée, Kepler et Huygens contribuent à poser les bases de la mécanique classique. Newton formule ses lois du mouvement dans les Philosophiae Naturalis Principia Mathematica au XVIIe siècle. Au XXe siècle, les mécaniques relativiste et quantique élargissent le domaine au-delà du cadre newtonien. La mécanique quantique est indispensable pour expliquer les phénomènes à l’échelle des atomes et de leurs constituants, tandis que la mécanique classique reste utile pour décrire de nombreux mouvements d’objets à notre échelle. 〔1〕
+L’étude théorique du mouvement et des forces remonte notamment aux travaux grecs d’Aristote et d’[Archimède](../../../../../b4/73/dc/aa/article-b473dcaab96a93d8df4dac2c/README.md). À l’époque moderne, Galilée, Kepler et Huygens contribuent à poser les bases de la mécanique classique. Newton formule ses lois du mouvement dans les Philosophiae Naturalis Principia Mathematica au XVIIe siècle. Au XXe siècle, les mécaniques relativiste et quantique élargissent le domaine au-delà du cadre newtonien. La mécanique quantique est indispensable pour expliquer les phénomènes à l’échelle des atomes et de leurs constituants, tandis que la mécanique classique reste utile pour décrire de nombreux mouvements d’objets à notre échelle. 〔1〕
 
 ## Sources
 

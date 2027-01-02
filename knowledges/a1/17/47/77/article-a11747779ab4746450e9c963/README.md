@@ -34,7 +34,7 @@ Beaucoup de New-Yorkais attribuent la qualité de leur pizza à l'eau du robinet
 
 ## Fumées et réglementation
 
-Les fours à bois et à charbon émettent des particules qui polluent l'air. Le service de protection de l'environnement de la Ville de New York a adopté un règlement sur les dispositifs antipollution des fours, dans les restaurants qui existaient avant le 6 mai 2016. Un commentaire déposé pendant la consultation publique cite la Ville : l'exploitant doit faire évaluer par un ingénieur ou un architecte la possibilité de réduire ces émissions de 75 %. Il s'agit donc d'un contrôle des fumées, et non d'une interdiction générale de ces fours. La New York City Pizza Alliance, qui réunit des propriétaires de pizzerias et des amateurs, s'est opposée au projet au nom de la tradition. Un autre participant l'a défendu comme une mesure de qualité de l'air. 〔3〕
+Les fours à bois et à charbon émettent des particules qui polluent l'[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md). Le service de protection de l'environnement de la Ville de New York a adopté un règlement sur les dispositifs antipollution des fours, dans les restaurants qui existaient avant le 6 mai 2016. Un commentaire déposé pendant la consultation publique cite la Ville : l'exploitant doit faire évaluer par un ingénieur ou un architecte la possibilité de réduire ces émissions de 75 %. Il s'agit donc d'un contrôle des fumées, et non d'une interdiction générale de ces fours. La New York City Pizza Alliance, qui réunit des propriétaires de pizzerias et des amateurs, s'est opposée au projet au nom de la tradition. Un autre participant l'a défendu comme une mesure de qualité de l'air. 〔3〕
 
 ## Diffusion et styles voisins
 

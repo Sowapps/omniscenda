@@ -18,7 +18,7 @@ Un instrument peut soutenir les voix ou intervenir sans elles. Le Service nation
 
 ## Transmission du chant grégorien
 
-Le [chant grégorien](../../../../../3a/f3/71/49/article-3af371494464749aef745652/README.md) appartient à la liturgie catholique romaine. C’est un chant monodique : les voix suivent une seule ligne mélodique. Une étude publiée en 2026 dans PLOS One rappelle que la diffusion d’une tradition romaine dans l’Empire franc après 754 a marqué l’histoire de ce répertoire. La mémoire et la copie des manuscrits ont contribué à sa transmission. Les auteurs soulignent qu’entre environ 800 et 1600, il est rare que deux manuscrits consignent la mélodie d’un même chant de façon identique. Les premières notations, quant à elles, ne fixent pas exactement la hauteur des sons. 〔3〕
+Le [chant grégorien](../../../../../3a/f3/71/49/article-3af371494464749aef745652/README.md) appartient à la liturgie catholique romaine. C’est un [chant monodique](../../../../../2a/05/dc/54/article-2a05dc54e50d3edbe9fb6713/README.md) : les voix suivent une seule ligne mélodique. Une étude publiée en 2026 dans PLOS One rappelle que la diffusion d’une tradition romaine dans l’Empire franc après 754 a marqué l’histoire de ce répertoire. La mémoire et la copie des manuscrits ont contribué à sa transmission. Les auteurs soulignent qu’entre environ 800 et 1600, il est rare que deux manuscrits consignent la mélodie d’un même chant de façon identique. Les premières notations, quant à elles, ne fixent pas exactement la hauteur des sons. 〔3〕
 
 ## Sources
 

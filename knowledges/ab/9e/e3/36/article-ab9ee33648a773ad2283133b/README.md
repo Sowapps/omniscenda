@@ -14,7 +14,7 @@ La blancheur tient à la composition de la pâte : sa faible teneur en oxydes de
 
 ## Origines et variantes
 
-La porcelaine dure est issue d’un long développement des céramiques à haute température en Chine. Sous les Ming, la porcelaine de Jingdezhen faisait la fierté de l’empire. En Europe, les porcelaines importées de Chine ont suscité des tentatives d’imitation. Certaines pâtes tendres européennes associaient une argile à du verre broyé. Au début du XVIIIe siècle, la manufacture de Meissen, en Saxe, a produit de la porcelaine dure à base de kaolin. En Angleterre, la mise au point de la porcelaine à la cendre d’os a donné une autre famille de pâtes, appelée bone china. 〔2〕
+La porcelaine dure est issue d’un long développement des céramiques à haute température en Chine. Sous les Ming, la porcelaine de Jingdezhen faisait la fierté de l’empire. En Europe, les porcelaines importées de Chine ont suscité des tentatives d’imitation. Certaines pâtes tendres européennes associaient une argile à du verre broyé. Au début du XVIIIe siècle, la manufacture de Meissen, en Saxe, a produit de la porcelaine dure à base de kaolin. En [Angleterre](../../../../../dc/2f/28/ac/article-dc2f28ac68b616010ef8ec0d/README.md), la mise au point de la porcelaine à la cendre d’os a donné une autre famille de pâtes, appelée bone china. 〔2〕
 
 ## Usages et distinction avec le grès cérame
 

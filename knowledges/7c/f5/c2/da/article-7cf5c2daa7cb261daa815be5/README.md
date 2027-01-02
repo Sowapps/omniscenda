@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-En géométrie, un quadrilatère est un polygone à quatre côtés. En [géométrie plane](../../../../../c9/44/15/0f/article-c944150fe7f2e915cb12508f/README.md), ses côtés sont des segments qui relient quatre sommets successifs et se referment sur le sommet de départ. Le terme désigne donc une famille de figures, dont le carré est un cas particulier. 〔1, 2, 3〕
+En [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md), un quadrilatère est un polygone à quatre côtés. En [géométrie plane](../../../../../c9/44/15/0f/article-c944150fe7f2e915cb12508f/README.md), ses côtés sont des segments qui relient quatre sommets successifs et se referment sur le sommet de départ. Le terme désigne donc une famille de figures, dont le carré est un cas particulier. 〔1, 2, 3〕
 
 ## Côtés, diagonales et angles
 

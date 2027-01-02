@@ -14,7 +14,7 @@ On parle d'autopollinisation lorsque le pollen atteint le stigmate de la même f
 
 ## Le transport par le vent et par l'eau
 
-Le vent pollinise la plupart des espèces de conifères et de nombreuses plantes à fleurs, parmi lesquelles les graminées, les érables et les chênes. Ce mode de transport s'appelle l'anémophilie. Les fleurs qui y sont adaptées sont en général petites et vertes, avec des pétales réduits ou absents. Elles ne produisent ni nectar ni parfum, mais beaucoup de pollen. Les organes qui contiennent celui-ci pendent hors de la fleur, et l'air emporte les grains, qui sont légers. Ces caractères donnent une tendance et ne suffisent pas à identifier à coup sûr le mode de pollinisation d'une plante. L'eau transporte également le pollen de certaines espèces. Comme le vent, elle est un agent dit abiotique, c'est-à-dire non vivant. 〔1〕
+Le vent pollinise la plupart des espèces de conifères et de nombreuses plantes à fleurs, parmi lesquelles les graminées, les érables et les chênes. Ce mode de transport s'appelle l'anémophilie. Les fleurs qui y sont adaptées sont en général petites et vertes, avec des pétales réduits ou absents. Elles ne produisent ni nectar ni parfum, mais beaucoup de pollen. Les organes qui contiennent celui-ci pendent hors de la fleur, et l'[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) emporte les grains, qui sont légers. Ces caractères donnent une tendance et ne suffisent pas à identifier à coup sûr le mode de pollinisation d'une plante. L'eau transporte également le pollen de certaines espèces. Comme le vent, elle est un agent dit abiotique, c'est-à-dire non vivant. 〔1〕
 
 ## Les animaux pollinisateurs
 

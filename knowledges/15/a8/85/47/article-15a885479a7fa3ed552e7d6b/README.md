@@ -10,7 +10,7 @@ La Terre perd de l’énergie vers l’espace sous forme de rayonnement infrarou
 
 ## Gaz et réactions du climat
 
-La vapeur d’eau et l’ozone participent aux échanges infrarouges, tout comme le dioxyde de carbone, le méthane, le protoxyde d’azote et des gaz fluorés tels que les chlorofluorocarbures et les hydrofluorocarbures. Ces gaz n’absorbent pas tous aux mêmes longueurs d’onde ni avec la même intensité. La quantité de vapeur d’eau dans l’air varie en réponse au réchauffement de la surface, ce qui modifie à son tour le bilan radiatif : c’est une rétroaction. Les nuages et la [réflexion de la lumière](../../../../../2c/85/07/ed/article-2c8507ed364ba7ebcffc9834/README.md) par la glace de mer peuvent aussi intervenir dans des rétroactions. À l’inverse, un ajustement rapide peut modifier la quantité de vapeur d’eau ou les nuages sans attendre le réchauffement de la surface. 〔4, 1, 5〕
+La vapeur d’eau et l’ozone participent aux échanges infrarouges, tout comme le dioxyde de carbone, le méthane, le protoxyde d’azote et des gaz fluorés tels que les chlorofluorocarbures et les hydrofluorocarbures. Ces gaz n’absorbent pas tous aux mêmes longueurs d’onde ni avec la même intensité. La quantité de vapeur d’eau dans l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) varie en réponse au réchauffement de la surface, ce qui modifie à son tour le bilan radiatif : c’est une rétroaction. Les nuages et la [réflexion de la lumière](../../../../../2c/85/07/ed/article-2c8507ed364ba7ebcffc9834/README.md) par la glace de mer peuvent aussi intervenir dans des rétroactions. À l’inverse, un ajustement rapide peut modifier la quantité de vapeur d’eau ou les nuages sans attendre le réchauffement de la surface. 〔4, 1, 5〕
 
 ## Mesure du renforcement
 

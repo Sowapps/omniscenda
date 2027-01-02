@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Énergie](../../../../../navigation/climat/energie.md)
 
-Une pompe à chaleur est un appareil thermodynamique qui utilise un apport d’énergie pour transférer de la chaleur d’un milieu froid vers un milieu plus chaud. Elle peut ainsi chauffer un bâtiment en prélevant de la chaleur dans l’environnement, ou le rafraîchir en évacuant la chaleur intérieure. À l’échelle industrielle, des pompes à chaleur à haute température servent notamment à récupérer de la chaleur et à produire de la vapeur. 〔1, 2, 3〕
+Une pompe à chaleur est un [appareil thermodynamique](../../../../../4f/94/4f/8a/article-4f944f8aba2063cad434cc54/README.md) qui utilise un apport d’énergie pour transférer de la chaleur d’un milieu froid vers un milieu plus chaud. Elle peut ainsi chauffer un bâtiment en prélevant de la chaleur dans l’environnement, ou le rafraîchir en évacuant la chaleur intérieure. À l’échelle industrielle, des pompes à chaleur à haute température servent notamment à récupérer de la chaleur et à produire de la vapeur. 〔1, 2, 3〕
 
 ## Cycle à compression de vapeur
 
@@ -10,7 +10,7 @@ Dans le cycle à compression de vapeur, un fluide dit frigorigène circule en bo
 
 ## Sources de chaleur et usages
 
-Les pompes à chaleur se distinguent notamment par le milieu dans lequel elles prélèvent la chaleur : l’air extérieur, le sol ou l’eau. Dans une installation qui utilise le sol, un fluide circulant dans des conduites enterrées échange de la chaleur avec le terrain. En été, une installation conçue pour rafraîchir peut au contraire y rejeter la chaleur du bâtiment. Dans l’industrie, la source peut être un flux de chaleur déjà disponible, par exemple l’air évacué par un procédé ou l’eau de refroidissement. Une synthèse publiée en 2026 décrit des démonstrateurs européens qui valorisent de tels flux, notamment pour le séchage du papier. Elle présente aussi une installation d’environ 4 MW de puissance thermique dans une sucrerie belge, où la chaleur de la vapeur issue de l’[évaporation](../../../../../94/53/d6/c3/article-9453d6c306f215d5588329a8/README.md) est récupérée pour produire de la vapeur à plus haute température. 〔1, 4, 2, 3〕
+Les pompes à chaleur se distinguent notamment par le milieu dans lequel elles prélèvent la chaleur : l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) extérieur, le sol ou l’eau. Dans une installation qui utilise le sol, un fluide circulant dans des conduites enterrées échange de la chaleur avec le terrain. En été, une installation conçue pour rafraîchir peut au contraire y rejeter la chaleur du bâtiment. Dans l’industrie, la source peut être un flux de chaleur déjà disponible, par exemple l’air évacué par un procédé ou l’eau de refroidissement. Une synthèse publiée en 2026 décrit des démonstrateurs européens qui valorisent de tels flux, notamment pour le séchage du papier. Elle présente aussi une installation d’environ 4 MW de puissance thermique dans une sucrerie belge, où la chaleur de la vapeur issue de l’[évaporation](../../../../../94/53/d6/c3/article-9453d6c306f215d5588329a8/README.md) est récupérée pour produire de la vapeur à plus haute température. 〔1, 4, 2, 3〕
 
 ## Performance en chauffage
 

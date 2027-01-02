@@ -6,7 +6,7 @@ La flûte traversière est un instrument à vent que l’on tient de côté, ave
 
 ## Embouchure et production du son
 
-Sur la flûte de concert, l’ouverture est ménagée dans une plaque contre laquelle repose la lèvre inférieure. Les lèvres forment le jet d’air et l’orientent vers le bord opposé de l’ouverture. Dans une flûte à bec, c’est un conduit qui remplit cette fonction. Ce n’est donc pas la tenue latérale du tube, à elle seule, qui fait naître le son : le jet et l’air contenu dans le tube interagissent. Les variations de pression dans le tube font osciller le jet de part et d’autre du bord, et le souffle entretient la vibration de la colonne d’air. 〔4, 1〕
+Sur la flûte de concert, l’ouverture est ménagée dans une plaque contre laquelle repose la lèvre inférieure. Les lèvres forment le jet d’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) et l’orientent vers le bord opposé de l’ouverture. Dans une flûte à bec, c’est un conduit qui remplit cette fonction. Ce n’est donc pas la tenue latérale du tube, à elle seule, qui fait naître le son : le jet et l’air contenu dans le tube interagissent. Les variations de pression dans le tube font osciller le jet de part et d’autre du bord, et le souffle entretient la vibration de la colonne d’air. 〔4, 1〕
 
 ## Tube et doigtés
 

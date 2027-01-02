@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Musique](../../../../../navigation/arts/musique.md)
 
-Le hautbois est un instrument à vent de la famille des bois. Le souffle fait vibrer les deux lamelles de son [anche double](../../../../../e3/83/7b/fb/article-e3837bfb83638acd567ff01e/README.md), ce qui entretient la vibration de l’air dans l’instrument. Dans l’orchestre, le nom désigne habituellement le hautbois soprano, long d’environ 65 cm. Il est en ut : la note écrite et la note entendue ont la même hauteur. 〔1, 2, 3〕
+Le hautbois est un instrument à vent de la famille des bois. Le souffle fait vibrer les deux lamelles de son [anche double](../../../../../e3/83/7b/fb/article-e3837bfb83638acd567ff01e/README.md), ce qui entretient la vibration de l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) dans l’instrument. Dans l’orchestre, le nom désigne habituellement le hautbois soprano, long d’environ 65 cm. Il est en ut : la note écrite et la note entendue ont la même hauteur. 〔1, 2, 3〕
 
 ## De l’anche à la note
 
-Le hautboïste prend l’anche elle-même entre les lèvres. C’est ce qui distingue son mode de jeu de celui de la [clarinette](../../../../../f8/14/79/2c/article-f814792c88e73dab5aa2f525/README.md), dont l’anche simple est fixée sur un bec. L’ouverture étroite de l’anche limite le débit d’air. La perce, c’est-à-dire le conduit intérieur, est conique : elle s’élargit vers le pavillon, à l’extrémité inférieure de l’instrument. Le corps porte des clés métalliques ; le musicien change de doigté pour passer d’une note à l’autre et ajuste la position des lèvres et de la mâchoire en jouant. 〔2, 3, 1〕
+Le hautboïste prend l’anche elle-même entre les lèvres. C’est ce qui distingue son mode de jeu de celui de la [clarinette](../../../../../f8/14/79/2c/article-f814792c88e73dab5aa2f525/README.md), dont l’[anche simple](../../../../../14/4b/03/1d/article-144b031d25713d1f41ab9976/README.md) est fixée sur un bec. L’ouverture étroite de l’anche limite le débit d’air. La perce, c’est-à-dire le conduit intérieur, est conique : elle s’élargit vers le pavillon, à l’extrémité inférieure de l’instrument. Le corps porte des clés métalliques ; le musicien change de doigté pour passer d’une note à l’autre et ajuste la position des lèvres et de la mâchoire en jouant. 〔2, 3, 1〕
 
 ## De la chalemie au clétage moderne
 

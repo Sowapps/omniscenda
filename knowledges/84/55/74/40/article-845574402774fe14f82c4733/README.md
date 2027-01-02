@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-Dans le plan euclidien, un cercle est l’ensemble des points situés à une même distance positive r d’un centre. Cette distance est le rayon, et le diamètre vaut 2r. Parmi les courbes planes fermées de même longueur, le cercle est celle qui entoure la plus grande aire. Ses propriétés étaient déjà étudiées dans l’Antiquité grecque : Euclide les traite dans le livre III de ses Éléments, et Archimède a encadré le rapport de son contour à son diamètre. 〔1, 2, 3, 4, 5〕
+Dans le plan euclidien, un cercle est l’ensemble des points situés à une même distance positive r d’un centre. Cette distance est le rayon, et le diamètre vaut 2r. Parmi les courbes planes fermées de même longueur, le cercle est celle qui entoure la plus grande aire. Ses propriétés étaient déjà étudiées dans l’[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md) grecque : Euclide les traite dans le livre III de ses Éléments, et [Archimède](../../../../../b4/73/dc/aa/article-b473dcaab96a93d8df4dac2c/README.md) a encadré le rapport de son contour à son diamètre. 〔1, 2, 3, 4, 5〕
 
 ## Longueur du contour
 

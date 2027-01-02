@@ -18,7 +18,7 @@ Rome étend sa domination sous la République, avant l’établissement de l’E
 
 ## Fin de l’Empire d’Occident et continuité en Orient
 
-En 330, Constantin fit de Constantinople, l’ancienne Byzance, sa résidence impériale. Au cours du IVe siècle, le christianisme prit une place croissante dans l’Empire romain sans faire disparaître d’emblée les traditions religieuses antérieures. En 476, Odoacre déposa Romulus Augustule, qui régnait alors en Italie, et prit le pouvoir. Cette date sert de repère conventionnel pour la fin de l’Empire romain d’Occident, même si Jules Népos continua de revendiquer le titre impérial depuis la Dalmatie. En Orient, l’Empire romain se poursuivit dans la partie grecophone de la Méditerranée sous la forme que l’on appelle byzantine. 〔3, 6, 7, 8〕
+En 330, Constantin fit de Constantinople, l’ancienne Byzance, sa résidence impériale. Au cours du IVe siècle, le christianisme prit une place croissante dans l’Empire romain sans faire disparaître d’emblée les traditions religieuses antérieures. En 476, Odoacre déposa Romulus Augustule, qui régnait alors en Italie, et prit le pouvoir. Cette date sert de repère conventionnel pour la fin de l’Empire romain d’Occident, même si Jules Népos continua de revendiquer le titre impérial depuis la Dalmatie. En Orient, l’Empire romain se poursuivit dans la partie grecophone de la [Méditerranée](../../../../../17/39/9e/bc/article-17399ebcb0caf509558b099f/README.md) sous la forme que l’on appelle byzantine. 〔3, 6, 7, 8〕
 
 ## Sources
 

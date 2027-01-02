@@ -6,7 +6,7 @@ L’architecture romane se développe principalement en Europe occidentale aux X
 
 ## Diffusion et traditions régionales
 
-Le roman se forme progressivement à partir de traditions architecturales déjà présentes en Europe occidentale. Les échanges entre régions diffusent des solutions communes sans effacer les particularités locales. Ainsi, dans le nord de l’Italie, les bandes dites lombardes rythment les parties hautes des murs par des rangées de petits arcs. En Angleterre, après la conquête normande de 1066, les constructions associent des apports normands et anglo-saxons. Le passage au gothique n’est pas simultané partout : tandis que le nouveau style apparaît à partir du XIIe siècle, l’architecture romane se prolonge dans certaines régions du sud de la France. 〔2〕
+Le roman se forme progressivement à partir de traditions architecturales déjà présentes en Europe occidentale. Les échanges entre régions diffusent des solutions communes sans effacer les particularités locales. Ainsi, dans le nord de l’Italie, les bandes dites lombardes rythment les parties hautes des murs par des rangées de petits arcs. En [Angleterre](../../../../../dc/2f/28/ac/article-dc2f28ac68b616010ef8ec0d/README.md), après la conquête normande de 1066, les constructions associent des apports normands et anglo-saxons. Le passage au gothique n’est pas simultané partout : tandis que le nouveau style apparaît à partir du XIIe siècle, l’architecture romane se prolonge dans certaines régions du sud de la France. 〔2〕
 
 ## Arcs, voûtes et supports
 

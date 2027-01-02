@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Transports](../../../../../navigation/techniques/transports.md)
 
-Une voie navigable artificielle est un passage d’eau creusé ou construit pour permettre la circulation de bateaux. Le [canal de navigation](../../../../../db/63/da/bf/article-db63dabfd2a47638f10d7bd3/README.md) en est un exemple. Le canal de Panama a ainsi été construit pour le passage des navires. Une voie artificielle peut aussi faire partie d’un réseau mixte, comme celui du Canal &amp; River Trust en Angleterre et au pays de Galles. 〔1, 2, 3, 4〕
+Une voie navigable artificielle est un passage d’eau creusé ou construit pour permettre la circulation de bateaux. Le [canal de navigation](../../../../../db/63/da/bf/article-db63dabfd2a47638f10d7bd3/README.md) en est un exemple. Le canal de Panama a ainsi été construit pour le passage des navires. Une voie artificielle peut aussi faire partie d’un réseau mixte, comme celui du Canal &amp; River Trust en [Angleterre](../../../../../dc/2f/28/ac/article-dc2f28ac68b616010ef8ec0d/README.md) et au pays de Galles. 〔1, 2, 3, 4〕
 
 ## Tracé et raccordements
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La géométrie projective est la branche de la géométrie qui étudie les espaces projectifs et les propriétés des figures qui restent inchangées sous les transformations projectives. Issue de l’étude de la perspective, elle porte notamment sur les relations entre points, droites et plans. Ainsi, l’alignement de points est préservé, alors que les longueurs et les angles ne le sont pas en général. 〔1, 2〕
+La géométrie projective est la branche de la [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md) qui étudie les espaces projectifs et les propriétés des figures qui restent inchangées sous les transformations projectives. Issue de l’étude de la perspective, elle porte notamment sur les relations entre points, droites et plans. Ainsi, l’alignement de points est préservé, alors que les longueurs et les angles ne le sont pas en général. 〔1, 2〕
 
 ## Espaces projectifs et points à l’infini
 

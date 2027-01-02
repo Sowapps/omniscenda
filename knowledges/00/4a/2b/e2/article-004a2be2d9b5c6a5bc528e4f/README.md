@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Analyse](../../../../../navigation/mathematiques/analyse.md)
 
-En analyse mathématique, la limite est la valeur dont s'approchent les termes d'une suite ou les valeurs d'une [fonction](../../../../../0b/3e/fa/61/article-0b3efa61993d8635bc8f8d94/README.md) lorsque l'indice ou la variable tend vers une valeur donnée, éventuellement l'infini. S'approcher a ici un sens précis : l'écart avec la limite peut être rendu aussi petit qu'on le souhaite, à condition que l'indice ou la variable soit assez proche de sa destination. Une limite n'existe pas toujours. La notion sert notamment à définir la dérivée et l'intégrale. Présente de façon implicite dans le calcul infinitésimal des XVIIe et XVIIIe siècles, elle a reçu au XIXe siècle la formulation rigoureuse encore enseignée dans les manuels. 〔1, 2, 3〕
+En [analyse mathématique](../../../../../13/47/9e/94/article-13479e94ba0b24cd0463db96/README.md), la limite est la valeur dont s'approchent les termes d'une suite ou les valeurs d'une [fonction](../../../../../0b/3e/fa/61/article-0b3efa61993d8635bc8f8d94/README.md) lorsque l'indice ou la variable tend vers une valeur donnée, éventuellement l'infini. S'approcher a ici un sens précis : l'écart avec la limite peut être rendu aussi petit qu'on le souhaite, à condition que l'indice ou la variable soit assez proche de sa destination. Une limite n'existe pas toujours. La notion sert notamment à définir la dérivée et l'intégrale. Présente de façon implicite dans le calcul infinitésimal des XVIIe et XVIIIe siècles, elle a reçu au XIXe siècle la formulation rigoureuse encore enseignée dans les manuels. 〔1, 2, 3〕
 
 ## Définition formelle pour une fonction
 

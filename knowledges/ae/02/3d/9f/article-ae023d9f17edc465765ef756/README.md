@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Principes](../../../../../navigation/physique/principes.md)
 
-L’acoustique architecturale est la branche de l’acoustique appliquée qui étudie la propagation du son dans les bâtiments et s’appuie sur cette étude pour adapter les espaces à leurs usages. Elle s’intéresse aussi bien à ce qui se passe dans une pièce qu’au passage du bruit entre locaux ou à travers l’enveloppe du bâtiment. Les objectifs varient selon le lieu : rendre la parole intelligible dans une salle de classe, répartir le son dans une salle de concert ou limiter les bruits provenant de l’extérieur et des logements voisins. 〔1, 2〕
+L’acoustique architecturale est la branche de l’[acoustique appliquée](../../../../../9f/df/a7/24/article-9fdfa7248e3e9797a8abed19/README.md) qui étudie la propagation du son dans les bâtiments et s’appuie sur cette étude pour adapter les espaces à leurs usages. Elle s’intéresse aussi bien à ce qui se passe dans une pièce qu’au passage du bruit entre locaux ou à travers l’enveloppe du bâtiment. Les objectifs varient selon le lieu : rendre la parole intelligible dans une salle de classe, répartir le son dans une salle de concert ou limiter les bruits provenant de l’extérieur et des logements voisins. 〔1, 2〕
 
 ## Son direct et réverbération
 

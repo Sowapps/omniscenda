@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Civilisations](../../../../../navigation/histoire/civilisations.md)
 
-Duc de Normandie, Guillaume le Conquérant devient roi d’Angleterre sous le nom de Guillaume Ier en 1066. Sa victoire sur le roi Harold à la bataille de Hastings lui ouvre la voie au couronnement de Noël. Il règne sur l’Angleterre jusqu’à sa mort en 1087. 〔1, 2〕
+Duc de Normandie, Guillaume le Conquérant devient roi d’[Angleterre](../../../../../dc/2f/28/ac/article-dc2f28ac68b616010ef8ec0d/README.md) sous le nom de Guillaume Ier en 1066. Sa victoire sur le roi Harold à la bataille de Hastings lui ouvre la voie au couronnement de Noël. Il règne sur l’Angleterre jusqu’à sa mort en 1087. 〔1, 2〕
 
 ## Le duc et la succession anglaise
 

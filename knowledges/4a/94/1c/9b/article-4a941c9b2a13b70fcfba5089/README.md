@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Médecine](../../../../../navigation/medecine/README.md) · [Histoire de la médecine](../../../../../navigation/medecine/histoire-de-la-medecine.md)
 
-L’imagerie par résonance magnétique (IRM) est une technique d’imagerie médicale non invasive. Elle produit des images des tissus du corps en associant un champ magnétique intense à des ondes radio. Elle n’emploie pas de rayonnements ionisants, à la différence du scanner, ou tomodensitométrie, qui utilise des rayons X. Son principal atout est de bien distinguer les tissus mous les uns des autres, même sans produit de contraste. Ses principales contraintes de sécurité tiennent à l’aimant, aux ondes radio, aux implants que portent certains patients et aux produits de contraste parfois injectés. 〔1, 2, 3〕
+L’imagerie par résonance magnétique (IRM) est une technique d’imagerie médicale non invasive. Elle produit des images des tissus du corps en associant un champ magnétique intense à des [ondes](../../../../../98/57/81/1e/article-9857811e351850e21cf214e3/README.md) radio. Elle n’emploie pas de rayonnements ionisants, à la différence du scanner, ou tomodensitométrie, qui utilise des rayons X. Son principal atout est de bien distinguer les tissus mous les uns des autres, même sans produit de contraste. Ses principales contraintes de sécurité tiennent à l’aimant, aux ondes radio, aux implants que portent certains patients et aux produits de contraste parfois injectés. 〔1, 2, 3〕
 
 ## Du phénomène physique à l’image
 

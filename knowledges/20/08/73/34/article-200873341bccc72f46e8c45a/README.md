@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Bâtiments et tours](../../../../../navigation/architecture/batiments-et-tours.md)
 
-Un arc-boutant est un arc extérieur en maçonnerie qui transmet à un contrefort les efforts latéraux exercés sur la partie haute d’un mur, notamment par la poussée d’une voûte ou par le [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) sur la toiture. Caractéristique des grandes églises gothiques, il franchit un espace libre entre le mur et le contrefort, qui forme un appui distinct de l’arc. 〔1〕
+Un arc-boutant est un [arc](../../../../../cc/1e/26/6d/article-cc1e266dda6df7be8ce57d0d/README.md) extérieur en maçonnerie qui transmet à un contrefort les efforts latéraux exercés sur la partie haute d’un mur, notamment par la poussée d’une voûte ou par le [vent](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) sur la toiture. Caractéristique des grandes églises gothiques, il franchit un espace libre entre le mur et le contrefort, qui forme un appui distinct de l’arc. 〔1〕
 
 ## Transmission de la poussée
 
