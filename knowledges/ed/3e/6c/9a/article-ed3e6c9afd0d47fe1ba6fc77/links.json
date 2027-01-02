@@ -1,6 +1,22 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "38220b1222e58c29855698e853bb6775c56e5115b0e681e446d5801de2598c7e": [
+      [
+        404,
+        416,
+        "article-50ecc87fef0adc5fb15011fe"
+      ]
+    ]
+  },
+  "refused": {
+    "c356e8d863bf43487277a0fbc1d8a0774aa3e8a2d19516503b5d30e6ce7a6a27": [
+      [
+        344,
+        351,
+        "article-df552bbf0e05be97189c3dad"
+      ]
+    ]
+  },
   "names": {
     "title": "Néo-impressionnisme",
     "proper": false,
