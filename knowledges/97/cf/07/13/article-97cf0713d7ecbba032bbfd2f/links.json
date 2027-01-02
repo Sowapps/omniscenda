@@ -1,9 +1,39 @@
 {
-  "texts": {},
+  "texts": {
+    "8664eec5463ebf2f725da31f72575c8a392ac2e205748e5bf130b3d70b03df0d": [
+      [
+        81,
+        87,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "354fcfd780d91bd61f1a8c1c4a1d5deb2a2a9ce05f1ba63f3f15719730fd2384": [
+      [
+        18,
+        23,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        395,
+        409,
+        "article-bbce1f77e458852277f2967f"
+      ]
+    ],
+    "ffbad22237f60cf5e96296165429dba0cb0a34478a3752f5761b8442b0f1ab78": [
+      [
+        302,
+        309,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Heure solaire",
+    "proper": false,
     "forms": [
+      "Heure solaire",
+      "heures solaires",
       "temps solaire"
     ]
   }
