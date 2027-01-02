@@ -33,7 +33,8 @@ slugExpect(ReviewedNames::key($row) !== ReviewedNames::key($copy), 'Changed evid
 $copy['_leadRefs'] = [];
 slugExpect(ReviewedNames::key($copy) === null, 'Missing evidence');
 $painting = ['title'=>'La Joconde','type'=>'Culture et arts','_publicGroup'=>'arts/peinture'];
-slugExpect(PagePaths::portable($painting,'en') === 'la-joconde-painting', 'Reviewed public classification');
+slugExpect(PagePaths::portable($painting,'en') === 'mona-lisa-painting', 'Established English name and public class');
+slugExpect(PagePaths::portable($painting,'fr') === 'la-joconde-peinture', 'Keep the original French name');
 slugExpect(PagePaths::portable(array_replace($painting, ['title'=>'Joconde antique']),'en') === null, 'No keyword matching');
 slugExpect(PagePaths::portable(array_replace($painting, ['_publicGroup'=>'arts/sculpture']),'fr') === null, 'No topic inference');
 slugExpect(PagePaths::portable(array_diff_key($painting, ['_publicGroup'=>1]),'fr') === null, 'No title shortcut');
