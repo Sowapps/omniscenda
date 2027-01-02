@@ -32,7 +32,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "9189e99750971ec1a749ee3ce2250ad11c62f3e119594dae08931b8f05922f32": [
+      [
+        290,
+        297,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Projection stéréographique",
     "proper": false,
