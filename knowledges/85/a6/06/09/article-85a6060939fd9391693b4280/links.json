@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "39caf0aaffd344be72b0b13e86973f78c17ff4bec56ab1d6d702a96fdc385a14": [
+      [
+        123,
+        144,
+        "article-cd81b09eb6a30b032dfe5954"
+      ]
+    ],
+    "c0deb53d304e0441e2fd5d2d0582eb031d07635000744b0e2265488912730c6b": [
+      [
+        134,
+        144,
+        "article-2459a8d87143e0b29cf131d4"
+      ],
+      [
+        152,
+        161,
+        "article-adadcc7cb9bf600f9bb70b36"
+      ]
+    ],
+    "ead37617dd7be08f2b852f92dca2297120bced1f54453dd0cf302b62f53578df": [
+      [
+        50,
+        67,
+        "article-1e743362dd26b05fc9c96931"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Jour bissextile",
+    "proper": false,
+    "forms": [
+      "Jour bissextile",
+      "jours bissextiles"
+    ]
+  }
+}
