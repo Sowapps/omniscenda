@@ -1,0 +1,155 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-82951ff298290368d8e7a8ca",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Les Amériques forment un ensemble continental qui comprend l’Amérique du Nord au sens large, avec l’Amérique centrale et les Caraïbes, et l’Amérique du Sud. Bordé à l’ouest par le Pacifique, à l’est par l’Atlantique et au nord par l’océan Arctique, cet ensemble s’étend des îles Aléoutiennes et du Groenland jusqu’à l’archipel de la Terre de Feu. L’isthme de Panama, étroite bande de terre, relie les masses continentales du nord et du sud.",
+  "leadRefs": [
+    "source-c0d70f11063c6b945450802e",
+    "source-b298035b36f44932db591fb2",
+    "source-08138a687e965a21ac5701d4",
+    "source-0c47fc89d28cde5eb315a430",
+    "source-32713b2386b25bd6d47f4647"
+  ],
+  "policy": {
+    "attribution": "Amériques",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Découpage régional",
+      "refs": [
+        "source-b298035b36f44932db591fb2",
+        "source-c0d70f11063c6b945450802e"
+      ],
+      "text": "L’Amérique du Nord n’a pas le même périmètre dans tous les classements. National Geographic traite l’Amérique du Nord comme un continent qui s’étend jusqu’à l’isthme de Panama et inclut le Groenland ainsi que les pays et territoires insulaires des Caraïbes. La Division de statistique des Nations unies distingue, pour sa part, l’Amérique septentrionale de l’Amérique du Nord au sens large : cette dernière réunit l’Amérique septentrionale, l’Amérique centrale et les Caraïbes. Ainsi, dans ce classement, le Mexique fait partie de l’Amérique du Nord, mais pas de l’Amérique septentrionale. L’énumération des régions ne donne donc pas à chacune le même rang."
+    },
+    {
+      "heading": "Reliefs et eaux",
+      "refs": [
+        "source-b298035b36f44932db591fb2",
+        "source-08138a687e965a21ac5701d4"
+      ],
+      "text": "De grandes chaînes de montagnes s’étirent dans l’ouest des Amériques. Au nord, les Rocheuses font partie des cordillères qui se prolongent vers l’Amérique centrale, où se produisent des séismes et des éruptions volcaniques. Au sud, les Andes s’étirent jusqu’à l’extrémité méridionale du continent. Des cours d’eau alimentés par les glaciers andins rejoignent l’Amazone, qui traverse un vaste bassin hydrographique, c’est-à-dire le territoire dont les eaux convergent vers le fleuve et ses affluents. L’Amazone se jette dans l’Atlantique."
+    },
+    {
+      "heading": "Milieux naturels et agriculture",
+      "refs": [
+        "source-b298035b36f44932db591fb2",
+        "source-08138a687e965a21ac5701d4"
+      ],
+      "text": "La toundra, les prairies, les déserts et les récifs coralliens illustrent la diversité des milieux en Amérique du Nord au sens large. Les montagnes contribuent à l’aridité de certains déserts du sud-ouest des États-Unis et du nord du Mexique en faisant obstacle aux précipitations. Sur le littoral pacifique du Pérou et du Chili, un courant marin froid contribue à la sécheresse côtière, qui caractérise notamment le désert d’Atacama. À l’inverse, la forêt tropicale humide du bassin amazonien abrite une végétation dense où poussent notamment des palmiers et des lianes. Dans les Grandes Plaines du Canada et des États-Unis, les dépôts laissés par les eaux de fonte des glaciers ont contribué à former des sols fertiles sur lesquels on cultive des céréales. Plus au sud, les sols fertiles et le régime prévisible des pluies dans les Pampas favorisent aussi bien les cultures que l’élevage."
+    },
+    {
+      "heading": "Contacts transatlantiques et navigation",
+      "refs": [
+        "source-6826bef95b166880db781832",
+        "source-0c47fc89d28cde5eb315a430"
+      ],
+      "text": "Des sociétés autochtones diverses occupaient déjà les Amériques avant les voyages de Christophe Colomb. Dans son exposition consacrée aux premiers contacts durables entre les populations américaines et les Européens de 1492 à 1600, la Bibliothèque du Congrès des États-Unis souligne que cette période a aussi vu arriver des Africains, le plus souvent réduits en esclavage. Ces contacts, qui ont notamment pris la forme de conquêtes et d’installations coloniales européennes, ont durablement transformé les sociétés des Amériques. Bien plus tard, l’ouverture du canal de Panama en 1914 a relié le Pacifique à la mer des Caraïbes et, par elle, à l’Atlantique. Les navires ont ainsi pu passer d’un océan à l’autre sans contourner l’extrémité sud de l’Amérique du Sud par le cap Horn."
+    }
+  ],
+  "slug": "article-82951ff298290368d8e7a8ca",
+  "sources": [
+    {
+      "edition": "web-e55c4b8c416617d5 · 2027-01-02 · 9de8bfb19ba2b5708764e9a92d373b6d1a4a026daff47250e23ac0c4de80d865",
+      "id": "source-c0d70f11063c6b945450802e",
+      "locator": "https://unstats.un.org/unsd/methodology/m49/",
+      "policy": {
+        "attribution": "UNSD — Methodology · web-e55c4b8c416617d5 · 2027-01-02 · 9de8bfb19ba2b5708764e9a92d373b6d1a4a026daff47250e23ac0c4de80d865",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "UNSD — Methodology · web-e55c4b8c416617d5 · 2027-01-02 · 9de8bfb19ba2b5708764e9a92d373b6d1a4a026daff47250e23ac0c4de80d865",
+      "url": ""
+    },
+    {
+      "edition": "web-22bd2432687e28b5 · 2027-01-02 · c192bbb98fbc4cb8a18dd97d53401439dbe9befa6ffecbe7c3f7dbcb6ee4773e",
+      "id": "source-b298035b36f44932db591fb2",
+      "locator": "https://education.nationalgeographic.org/resource/north-america-physical-geography/",
+      "policy": {
+        "attribution": "North America: Physical Geography · web-22bd2432687e28b5 · 2027-01-02 · c192bbb98fbc4cb8a18dd97d53401439dbe9befa6ffecbe7c3f7dbcb6ee4773e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "North America: Physical Geography · web-22bd2432687e28b5 · 2027-01-02 · c192bbb98fbc4cb8a18dd97d53401439dbe9befa6ffecbe7c3f7dbcb6ee4773e",
+      "url": ""
+    },
+    {
+      "edition": "web-a37e43084e904a91 · 2027-01-02 · dd2a38d05d7f61383f758effd19d96f31279b70df67a7be815475cf26ce57c7a",
+      "id": "source-08138a687e965a21ac5701d4",
+      "locator": "https://education.nationalgeographic.org/resource/south-america-physical-geography/",
+      "policy": {
+        "attribution": "South America: Physical Geography · web-a37e43084e904a91 · 2027-01-02 · dd2a38d05d7f61383f758effd19d96f31279b70df67a7be815475cf26ce57c7a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "South America: Physical Geography · web-a37e43084e904a91 · 2027-01-02 · dd2a38d05d7f61383f758effd19d96f31279b70df67a7be815475cf26ce57c7a",
+      "url": ""
+    },
+    {
+      "edition": "web-865168bffc037dd8 · 2027-01-02 · ed4d4123b3229edf5c609988fc46529a6497a629ad680f5471110c6d45a60072",
+      "id": "source-0c47fc89d28cde5eb315a430",
+      "locator": "https://www.worldatlas.com/webimage/countrys/na.htm",
+      "policy": {
+        "attribution": "North America Map / Map of North America - Facts, Geography, History of North America - Worldatlas.com · web-865168bffc037dd8 · 2027-01-02 · ed4d4123b3229edf5c609988fc46529a6497a629ad680f5471110c6d45a60072",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "North America Map / Map of North America - Facts, Geography, History of North America - Worldatlas.com · web-865168bffc037dd8 · 2027-01-02 · ed4d4123b3229edf5c609988fc46529a6497a629ad680f5471110c6d45a60072",
+      "url": ""
+    },
+    {
+      "edition": "web-d0b0ba5adebedd06 · 2027-01-02 · 0d95bf89cb48b2dde006e328b1063285c12c3f3d985fe8b3ddee151e2668fb52",
+      "id": "source-32713b2386b25bd6d47f4647",
+      "locator": "https://en.wikipedia.org/wiki/Americas",
+      "policy": {
+        "attribution": "Americas - Wikipedia · web-d0b0ba5adebedd06 · 2027-01-02 · 0d95bf89cb48b2dde006e328b1063285c12c3f3d985fe8b3ddee151e2668fb52",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Americas - Wikipedia · web-d0b0ba5adebedd06 · 2027-01-02 · 0d95bf89cb48b2dde006e328b1063285c12c3f3d985fe8b3ddee151e2668fb52",
+      "url": ""
+    },
+    {
+      "edition": "web-960db215f40ee7ff · 2027-01-02 · 4815a8190b4f98761d5ffb5ab65c1fd372f70b8234c94e10d26cdcffb1c3bd60",
+      "id": "source-6826bef95b166880db781832",
+      "locator": "https://www.loc.gov/exhibits/1492/",
+      "policy": {
+        "attribution": "1492: An Ongoing Voyage | Exhibitions - Library of Congress · web-960db215f40ee7ff · 2027-01-02 · 4815a8190b4f98761d5ffb5ab65c1fd372f70b8234c94e10d26cdcffb1c3bd60",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1492: An Ongoing Voyage | Exhibitions - Library of Congress · web-960db215f40ee7ff · 2027-01-02 · 4815a8190b4f98761d5ffb5ab65c1fd372f70b8234c94e10d26cdcffb1c3bd60",
+      "url": ""
+    }
+  ],
+  "title": "Amériques",
+  "type": "Article"
+}

@@ -1,0 +1,41 @@
+{
+  "clinical": false,
+  "meaning": "En géographie, les Amériques forment un ensemble continental qui comprend l’Amérique du Nord, l’Amérique centrale, les Caraïbes et l’Amérique du Sud.",
+  "navigation": {
+    "trails": {
+      "source-c0d70f11063c6b945450802e": {
+        "passage": "paragraph 29"
+      },
+      "source-b298035b36f44932db591fb2": {
+        "passage": "paragraph 4"
+      },
+      "source-08138a687e965a21ac5701d4": {
+        "passage": "paragraph 4"
+      },
+      "source-0c47fc89d28cde5eb315a430": {
+        "passage": "paragraph 31"
+      },
+      "source-6826bef95b166880db781832": {
+        "passage": "paragraph 3"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "ameriques",
+  "filename": "article-82951ff298290368d8e7a8ca.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b75dd2ac8a2033be487113bcee98e7a5023f67467e474b8f7cdb00b3c23d7fec",
+    "layout.json": "37754ce51cc61e502b3f7316c04d9641d698c52dfdeef54349fa0b940c711d63",
+    "links.json": "6bbeeceaa85223423fd99666c3f7a0dc948ab445628463ea3b7a0072d15cf6bc",
+    "record.json": "36131ffbc7ff1a56a7aece59f2aed9be30d0ef370e970f1d3a4187713f74b8d5"
+  }
+}
