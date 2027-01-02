@@ -8,7 +8,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "d90127df4f07fc98852cd7265273b11a6e329d23f1748982d4986ac6550586cd": [
+      [
+        3,
+        14,
+        "article-18456b04e39c2a2365570966"
+      ]
+    ]
+  },
   "names": {
     "title": "Projection parallèle",
     "proper": false,
