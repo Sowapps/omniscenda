@@ -22,7 +22,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "758bbe20ffc50da31b47b33c565ef71bb091334a59d8442e6c85533735642a43": [
+      [
+        609,
+        616,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Symétrie axiale",
     "proper": false,
