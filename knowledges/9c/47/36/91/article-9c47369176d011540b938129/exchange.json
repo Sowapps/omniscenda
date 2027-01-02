@@ -1,0 +1,52 @@
+{
+  "clinical": false,
+  "meaning": "En rhétorique, la métaphore est une figure de style qui désigne une réalité par un terme emprunté à une autre sur la base d’une analogie.",
+  "navigation": {
+    "trails": {
+      "source-95a3dc772ebc51a7a3e9cd37": {
+        "passage": "paragraph 39"
+      },
+      "source-57c0a597e609682e1bc70bc6": {
+        "via": "europepmc",
+        "passage": "PMC12864894 abstract 1",
+        "pmc": "PMC12864894",
+        "doi": "10.1038/s41597-025-06459-7",
+        "journal": "Scientific Data",
+        "year": "2026"
+      },
+      "source-152bd73850e06bfd9ac6e76e": {
+        "via": "europepmc",
+        "passage": "PMC11097955 body 1",
+        "pmc": "PMC11097955",
+        "doi": "10.3389/fpsyg.2024.1404498",
+        "journal": "Frontiers in Psychology",
+        "year": "2024"
+      },
+      "source-7512072d3d9964ff8bbac853": {
+        "via": "europepmc",
+        "passage": "PMC9139067 body 3",
+        "pmc": "PMC9139067",
+        "doi": "10.3390/brainsci12050633",
+        "journal": "Brain Sciences",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "langues/langues-du-monde",
+  "alias": "metaphore",
+  "filename": "article-9c47369176d011540b938129.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8b5ddce5e23c05a12fa29abb661efc18942e8b85bb20733b9338b3844371480b",
+    "layout.json": "5b56900309c10be587d31b6aa8eb787a34a25ea9e006ae0ebeb37e83aacf5a66",
+    "record.json": "5cbe93422b4892161f0be759703dffd6be4e743066c8c381eeb3e080a1fd4a45"
+  }
+}
