@@ -1,0 +1,43 @@
+{
+  "clinical": false,
+  "meaning": "Archimède est un mathématicien, physicien et inventeur grec de l’Antiquité, connu pour ses travaux en géométrie et en hydrostatique.",
+  "navigation": {
+    "trails": {
+      "source-ac5a1f90041df18e044660fa": {
+        "passage": "paragraph 1"
+      },
+      "source-c2432289d25aed18000211d0": {
+        "passage": "paragraph 1"
+      },
+      "source-e4fe782e5391ca71e5802bb6": {
+        "via": "europepmc",
+        "passage": "PMC4287661 body 3",
+        "pmc": "PMC4287661",
+        "doi": "10.1007/s00248-014-0481-7",
+        "journal": "Microbial Ecology",
+        "year": "2014"
+      },
+      "source-13e35dd261c4aa6990239567": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "personnalites/sciences",
+  "alias": "archimede",
+  "filename": "article-b473dcaab96a93d8df4dac2c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b32c8220aecac396a6ee81021ca61fe2c88766feb1022219bdad389b505a75bc",
+    "layout.json": "c99034c72aa18de7707686b4bc3653676492808edcacbf52c361c464b168abf5",
+    "links.json": "4425decc6fab540b46171619cab55e4524460b6cf629496cbe3130d36daa06ac",
+    "record.json": "570eca2b352611c9159b06b674e7db43ecb8f564d763903c3b021e1cd9860163"
+  }
+}
