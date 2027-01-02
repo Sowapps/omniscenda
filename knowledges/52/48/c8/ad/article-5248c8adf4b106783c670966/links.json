@@ -1,9 +1,76 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "626ecc56a6696923a6f9231012e33664f43db8c845590ce7bf5dcc801edeae7c": [
+      [
+        3,
+        18,
+        "article-26fdcdbdafd8baea0394687d"
+      ]
+    ],
+    "538efa87a8cebe080a3699d5b812a8f2ac2425434cd3b509a2dcb1fa50ddb85e": [
+      [
+        483,
+        488,
+        "article-f3898148f6ad193d945361c8"
+      ],
+      [
+        496,
+        502,
+        "article-8d9a378860deb341fee9229b"
+      ],
+      [
+        644,
+        652,
+        "article-6b5fc2cfdbac825725967047"
+      ],
+      [
+        690,
+        701,
+        "article-fe4f14083d878cda66d26950"
+      ]
+    ],
+    "81f508d2b6ba0353294407bffec3a02fb0fcda35bcea10276818b971511cb249": [
+      [
+        148,
+        155,
+        "article-fa3d478c762526177622887c"
+      ]
+    ]
+  },
+  "refused": {
+    "538efa87a8cebe080a3699d5b812a8f2ac2425434cd3b509a2dcb1fa50ddb85e": [
+      [
+        672,
+        679,
+        "article-1b0b3f439882e4d459206acd"
+      ]
+    ],
+    "81f508d2b6ba0353294407bffec3a02fb0fcda35bcea10276818b971511cb249": [
+      [
+        505,
+        511,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        626,
+        632,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "1ae192deeea814639c955fadc2cf42a40028853b9c3fc520df5977d1dfafc29a": [
+      [
+        546,
+        552,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Delta fluvial",
+    "proper": false,
     "forms": [
+      "Delta fluvial",
+      "deltas fluviaux",
       "delta",
       "delta de rivière"
     ]
