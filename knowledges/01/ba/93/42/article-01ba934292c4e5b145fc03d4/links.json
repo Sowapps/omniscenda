@@ -13,9 +13,24 @@
         142,
         "article-139c963d58a09f0644c66460"
       ]
+    ],
+    "4f854bc9884b2ae1149d607cf3f8a11d4b390990c387a51c5fd69b6e99833e0f": [
+      [
+        638,
+        647,
+        "article-390f4faf50db1f92cf31362f"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "e84ad5c43da82b33d39800f45967ffbd5f6c4af50359699e9793903b20d0d386": [
+      [
+        130,
+        135,
+        "article-5248c8adf4b106783c670966"
+      ]
+    ]
+  },
   "names": {
     "title": "Pierre de Rosette",
     "proper": true,
