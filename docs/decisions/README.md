@@ -16,6 +16,10 @@ Keep the [type vocabulary and slug rules](../specifications/target/homonyms.md#m
 
 Prioritize collision prevention and continuity of ownership. Require [explicit discriminating criteria](../specifications/target/homonyms.md#discriminating-criteria-for-slug-review) for every slug review. A true description alone cannot justify an extra qualifier. The supervisor owns coverage of existing and newly acquired subjects.
 
+## Terminology across the application
+
+Use [shared language guidance](../specifications/target/reader.md#terminology-and-translation-guidance) across knowledge, interface text and slugs. Keep each task's checks in its own guide and reference the common guidance.
+
 ## Experimentation in acquisition
 
 Study how agents work best. Use measured trials to improve their instructions, tools and use of resources. A productive agent reaching a planning estimate should receive guidance and retain its work. Keep authorization limits and independent editorial checks in force.
