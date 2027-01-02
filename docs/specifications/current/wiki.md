@@ -1,5 +1,9 @@
 # Wiki, composition and reuse
 
+## Instance route inventory
+
+The [owner inventory](../../../app/manual/reader.md#wiki-route-inventory) reads both prepared language registries. It separates effective primary and secondary wiki slugs by stable owner, including generated pages. It reports whether the same route has an export destination, counts saved but inactive reservations without names and rejects conflicting owners. An effective link alone says nothing about external use.
+
 ## Portable subject addresses
 
 A reader-only record can retain an explicit public type or use a reviewed entry for the exact public title, broad type and published navigation group. The public group is checked again on preparation. The reader falls back to a public title on loss of the group or a return to a generic type without evidence, retaining old links. Only a unique reverse class translation is used. A title alone does not qualify.

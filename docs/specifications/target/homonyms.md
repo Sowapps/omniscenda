@@ -2,6 +2,8 @@
 
 ## Redirect maintenance
 
+Compare the [instance route inventory](../current/wiki.md#instance-route-inventory) to a frozen bilingual baseline. Include generated pages separately from the count of knowledges.
+
 The instance owner must be able to distinguish each current primary from its direct aliases by language and stable subject. List effective routes separately from hidden reservations. Account for the previous inventory by owner, not by count alone. Identify known published references without assuming that a missing observation means no one uses a link.
 
 Record when a primary becomes a redirect, the operation, reason and release when known. Distinguish observed, documented and unknown provenance. Allow filtering by subject, language, date, version and reason. Protect permanent alternatives, referenced and uncertain links. Flag obsolete experiments only on explicit evidence. Age and traffic alone never justify removal.
