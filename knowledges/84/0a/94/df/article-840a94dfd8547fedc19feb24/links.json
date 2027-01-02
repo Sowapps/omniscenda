@@ -1,9 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "30833d30366eee93fe77ad1e76d2ea559277140c39656b5b9643e22ccb17304f": [
+      [
+        96,
+        103,
+        "article-6dd30c6ed29bc22f2bcb4f21"
+      ],
+      [
+        118,
+        122,
+        "article-c23721287f5527cf19380216"
+      ]
+    ],
+    "dbcbe35b94d759b3932b40be738dbdfb0116d9284c4e72b33cae5381822e71c7": [
+      [
+        435,
+        440,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ],
+    "3bc78db422e7b6c3b72e0c88fa94bf9139284a31618c4fb853c028800e4a2b93": [
+      [
+        119,
+        127,
+        "article-6b5fc2cfdbac825725967047"
+      ]
+    ]
+  },
+  "refused": {
+    "30833d30366eee93fe77ad1e76d2ea559277140c39656b5b9643e22ccb17304f": [
+      [
+        527,
+        531,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ],
+    "dbcbe35b94d759b3932b40be738dbdfb0116d9284c4e72b33cae5381822e71c7": [
+      [
+        81,
+        85,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ]
+  },
   "names": {
     "title": "Appuis de pont",
+    "proper": false,
     "forms": [
+      "Appuis de pont",
       "appui de pont"
     ]
   }
