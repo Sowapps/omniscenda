@@ -20,7 +20,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "fc3d7e3e1afa8a4a4bdd4fddb0deb8e23993f1758b617a5e2c3b2084cf43b663": [
+      [
+        288,
+        297,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ],
+    "24883652318f19a67d7eb53f8f6c53aee2eb483d9c4c54989cfbc53846e07446": [
+      [
+        329,
+        338,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ]
+  },
   "names": {
     "title": "Nombre réel",
     "proper": false,
