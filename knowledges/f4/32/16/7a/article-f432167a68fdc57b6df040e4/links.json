@@ -54,7 +54,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "796b704e284c01e5f62ae5bcc39ddc173b3800651396b6e490c3d4ad35f50fc7": [
+      [
+        600,
+        607,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ],
+    "fb6ed5fba12c8d9637851d16530a7caca39c1c2b018b3f13f0a72a80e079a7b7": [
+      [
+        42,
+        49,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Mesures biologiques à haut débit",
     "proper": false,
