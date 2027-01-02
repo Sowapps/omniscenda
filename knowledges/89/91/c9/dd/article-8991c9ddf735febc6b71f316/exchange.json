@@ -1,0 +1,58 @@
+{
+  "clinical": false,
+  "meaning": "En physique, un corps noir est un objet idéal qui absorbe tout rayonnement électromagnétique incident et dont le spectre d’émission dépend uniquement de sa température.",
+  "navigation": {
+    "trails": {
+      "source-fe3b5eb78b465c17571e6b2d": {
+        "via": "europepmc",
+        "passage": "PMC9971209 body 1",
+        "pmc": "PMC9971209",
+        "doi": "10.1038/s41598-023-30414-4",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-b5cb95a22be3b46f1eb0b4da": {
+        "via": "europepmc",
+        "passage": "PMC11727123 body 1",
+        "pmc": "PMC11727123",
+        "doi": "10.1002/advs.202411448",
+        "journal": "Advanced Science",
+        "year": "2024"
+      },
+      "source-f4d084d3f48abb7f97dc484c": {
+        "via": "europepmc",
+        "passage": "PMC4865289 body 133",
+        "pmc": "PMC4865289",
+        "doi": "10.6028/jres.106.006",
+        "journal": "Journal of Research of the National Institute of Standards and Technology",
+        "year": "2001"
+      },
+      "source-324b1a91f500fd6efd676f32": {
+        "via": "europepmc",
+        "passage": "PMC11870063 body 1",
+        "pmc": "PMC11870063",
+        "doi": "10.1126/sciadv.adu0608",
+        "journal": "Science Advances",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/optique",
+  "alias": "corps-noir",
+  "filename": "article-8991c9ddf735febc6b71f316.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "68997e0d352ea92aad97c368be2699a50fc1cc2275573d5157e945ee8e402df9",
+    "layout.json": "b40ae2d33d74774b35d5670cfc464751bf40c6e815c39d2b16afdbf3f9508b37",
+    "links.json": "2a5ac394730fcf4f1add7564f20c7e9bf199ecfc723cbd80774cc0dd98027537",
+    "record.json": "a7060c3c165d3787b7de6776a377270fd1d277dcefe44d8a2329518bb71ef54d"
+  }
+}
