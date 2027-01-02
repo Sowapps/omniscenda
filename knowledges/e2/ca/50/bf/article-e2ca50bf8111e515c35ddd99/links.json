@@ -6,9 +6,24 @@
         103,
         "article-17a9ee1040ad8df985dfb868"
       ]
+    ],
+    "b222f4a808b1a5a81340301a463bbcee304776ebdbd633c94c91b86364a28144": [
+      [
+        41,
+        50,
+        "article-7ef4a3c9e9425b165a61ee0e"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b222f4a808b1a5a81340301a463bbcee304776ebdbd633c94c91b86364a28144": [
+      [
+        944,
+        951,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "La loi américaine du prêt-bail de 1941",
     "proper": true,
