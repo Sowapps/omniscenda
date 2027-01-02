@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "En construction et dans le gréement, un hauban est un câble ou un tirant qui travaille en traction pour soutenir ou stabiliser une structure.",
+  "navigation": {
+    "trails": {
+      "source-e13330d4e511c3da08ed9706": {
+        "passage": "paragraph 8"
+      },
+      "source-4798220033991108886b0204": {
+        "passage": "paragraph 2"
+      },
+      "source-261d0687ee7c731ed7a0e619": {
+        "passage": "paragraph 3"
+      },
+      "source-29841ebdd3ab6590e4c0293b": {
+        "passage": "paragraph 13"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "techniques/mecanismes",
+  "alias": "hauban",
+  "filename": "article-168faf67d213285a055fd6f7.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "79b4b53659301a0aea72dbf2c641db98aae89785824ae651b7d49e0fb965b62e",
+    "layout.json": "529b6da9408f3db3bc4649845955a9e3d46efcbeb12feb99f6e246aa9674363f",
+    "record.json": "90679e09c7bdd32d9fabc06e3369298b2536ea2ca1881dffddc07ec78e87ca0b"
+  }
+}

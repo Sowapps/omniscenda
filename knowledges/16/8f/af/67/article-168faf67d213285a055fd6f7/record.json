@@ -1,0 +1,138 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-168faf67d213285a055fd6f7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un hauban est un câble ou un tirant disposé en biais, qui travaille en traction pour soutenir ou stabiliser une structure. Les câbles du viaduc de Millau en sont un exemple dans la construction. Dans le gréement d’un voilier, les haubans maintiennent le mât latéralement. Sur certains voiliers de compétition, une barre profilée peut tenir lieu de câble.\n\nLe Larousse rattache le mot à un terme de l’ancien scandinave qui désignait le câble principal d’un navire.",
+  "leadRefs": [
+    "source-9a98ca79c96e45eea300307c",
+    "source-bb9efb5562ad1392e13d66d6",
+    "source-e13330d4e511c3da08ed9706",
+    "source-4798220033991108886b0204"
+  ],
+  "policy": {
+    "attribution": "Hauban",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Soutien du tablier",
+      "refs": [
+        "source-261d0687ee7c731ed7a0e619",
+        "source-29841ebdd3ab6590e4c0293b",
+        "source-e13330d4e511c3da08ed9706"
+      ],
+      "text": "Dans un pont à haubans, les câbles soutiennent le tablier, c’est-à-dire la partie du pont sur laquelle on circule. Au viaduc de Millau, ouvert à la circulation en 2004, les câbles relient le tablier aux pylônes. La Compagnie Eiffage du Viaduc de Millau en dénombre 154, répartis à raison de 11 paires par pylône. Les haubans ont également servi pendant le chantier : un pylône partiellement haubané a été installé à l’extrémité de chaque partie du tablier pour limiter sa flexion lorsqu’on le faisait avancer d’une pile à l’autre."
+    },
+    {
+      "heading": "Ancrage et mise en tension",
+      "refs": [
+        "source-e13330d4e511c3da08ed9706"
+      ],
+      "text": "À Millau, chaque hauban réunit plusieurs torons dans une gaine de protection commune. Selon le récit de chantier de l’exploitant, le premier toron est passé dans la gaine. La gaine est ensuite hissée jusqu’à sa position définitive sur le pylône, puis le toron est fixé dans ses ancrages supérieur et inférieur. Les autres torons sont introduits un à un à l’aide d’une navette, puis mis en tension pour soutenir le tablier."
+    }
+  ],
+  "slug": "article-168faf67d213285a055fd6f7",
+  "sources": [
+    {
+      "edition": "web-bee01c77bdabb0ed · 2027-01-02 · 83de4bd3fcaf251d97215c68c8b911938469beeb2592482f48eb996666cdd258",
+      "id": "source-9a98ca79c96e45eea300307c",
+      "locator": "https://fr.wikipedia.org/wiki/Pont_%C3%A0_haubans",
+      "policy": {
+        "attribution": "Pont à haubans — Wikipédia · web-bee01c77bdabb0ed · 2027-01-02 · 83de4bd3fcaf251d97215c68c8b911938469beeb2592482f48eb996666cdd258",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pont à haubans — Wikipédia · web-bee01c77bdabb0ed · 2027-01-02 · 83de4bd3fcaf251d97215c68c8b911938469beeb2592482f48eb996666cdd258",
+      "url": ""
+    },
+    {
+      "edition": "web-e3706fe4f1860fc7 · 2027-01-02 · e4b4ce2129f57d8c7187d4260a618c792d4802bbdbfae7975fece1a75ca204e8",
+      "id": "source-bb9efb5562ad1392e13d66d6",
+      "locator": "https://fr.wikipedia.org/wiki/Hauban_(voilier)",
+      "policy": {
+        "attribution": "Hauban (voilier) — Wikipédia · web-e3706fe4f1860fc7 · 2027-01-02 · e4b4ce2129f57d8c7187d4260a618c792d4802bbdbfae7975fece1a75ca204e8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hauban (voilier) — Wikipédia · web-e3706fe4f1860fc7 · 2027-01-02 · e4b4ce2129f57d8c7187d4260a618c792d4802bbdbfae7975fece1a75ca204e8",
+      "url": ""
+    },
+    {
+      "edition": "web-e8d83ddf074601cd · 2027-01-02 · 41be5e478035751dbf8c41ca8865d9a54def2f129fd481c0ed5df2f93d522747",
+      "id": "source-e13330d4e511c3da08ed9706",
+      "locator": "https://www.leviaducdemillau.com/accueil-viaduc-de-millau/le-viaduc/les-etapes-de-construction.html",
+      "policy": {
+        "attribution": "Les étapes de construction · web-e8d83ddf074601cd · 2027-01-02 · 41be5e478035751dbf8c41ca8865d9a54def2f129fd481c0ed5df2f93d522747",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les étapes de construction · web-e8d83ddf074601cd · 2027-01-02 · 41be5e478035751dbf8c41ca8865d9a54def2f129fd481c0ed5df2f93d522747",
+      "url": ""
+    },
+    {
+      "edition": "web-74bf9660a24c1c2d · 2027-01-02 · 32436866e7d3f4f2cfe5abc7216b967c91c86163d1778f31d89378b362d93a1c",
+      "id": "source-4798220033991108886b0204",
+      "locator": "https://www.larousse.fr/dictionnaires/francais/hauban/39192",
+      "policy": {
+        "attribution": "Définitions : hauban - Dictionnaire de français Larousse · web-74bf9660a24c1c2d · 2027-01-02 · 32436866e7d3f4f2cfe5abc7216b967c91c86163d1778f31d89378b362d93a1c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Définitions : hauban - Dictionnaire de français Larousse · web-74bf9660a24c1c2d · 2027-01-02 · 32436866e7d3f4f2cfe5abc7216b967c91c86163d1778f31d89378b362d93a1c",
+      "url": ""
+    },
+    {
+      "edition": "web-8958bd1523aeb089 · 2027-01-02 · 9fd51c1a17916834fecefebc641e81b915c5e1f686b91b194efd0a80bcecb2a8",
+      "id": "source-261d0687ee7c731ed7a0e619",
+      "locator": "https://www.leviaducdemillau.com/accueil-viaduc-de-millau/le-viaduc/le-viaduc-presentation-du-viaduc.html",
+      "policy": {
+        "attribution": "Le Viaduc de Millau · web-8958bd1523aeb089 · 2027-01-02 · 9fd51c1a17916834fecefebc641e81b915c5e1f686b91b194efd0a80bcecb2a8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le Viaduc de Millau · web-8958bd1523aeb089 · 2027-01-02 · 9fd51c1a17916834fecefebc641e81b915c5e1f686b91b194efd0a80bcecb2a8",
+      "url": ""
+    },
+    {
+      "edition": "web-e88fa4b39792f633 · 2027-01-02 · 3c89f66f808bbcbda1d4f774d96d9179347af1210a68ea299dc161c0f3c3e823",
+      "id": "source-29841ebdd3ab6590e4c0293b",
+      "locator": "https://www.leviaducdemillau.com/accueil-viaduc-de-millau/le-viaduc/les-chiffres-cles.html",
+      "policy": {
+        "attribution": "Les chiffres clés · web-e88fa4b39792f633 · 2027-01-02 · 3c89f66f808bbcbda1d4f774d96d9179347af1210a68ea299dc161c0f3c3e823",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les chiffres clés · web-e88fa4b39792f633 · 2027-01-02 · 3c89f66f808bbcbda1d4f774d96d9179347af1210a68ea299dc161c0f3c3e823",
+      "url": ""
+    }
+  ],
+  "title": "Hauban",
+  "type": "Article"
+}
