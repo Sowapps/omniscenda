@@ -25,7 +25,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "cc0c60fad4e0ae9634be81824fe3baafaf0d18dd6f0ac4b03ba713471c7805fe": [
+      [
+        24,
+        36,
+        "article-2cfc447e76539b7e082b2b61"
+      ]
+    ]
+  },
   "names": {
     "title": "Gnomon",
     "proper": false,
