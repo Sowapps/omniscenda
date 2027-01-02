@@ -1,9 +1,20 @@
 {
-  "texts": {},
+  "texts": {
+    "d90127df4f07fc98852cd7265273b11a6e329d23f1748982d4986ac6550586cd": [
+      [
+        354,
+        373,
+        "article-ab174d04578239b1d8f97850"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Projection parallèle",
+    "proper": false,
     "forms": [
+      "Projection parallèle",
+      "projections parallèles",
       "projection cylindrique"
     ]
   }
