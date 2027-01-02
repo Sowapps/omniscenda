@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "Le génie hydraulique est une branche du génie civil qui conçoit les ouvrages de captage, de transport, de stockage et de régulation de l’eau.",
+  "navigation": {
+    "trails": {
+      "source-3618313a505f60fc3ef5f997": {
+        "via": "europepmc",
+        "passage": "PMC5984637 abstract 1",
+        "pmc": "PMC5984637",
+        "doi": "10.1186/s12302-018-0146-0",
+        "journal": "Environmental Sciences Europe",
+        "year": "2018"
+      },
+      "source-97a78866eab3548d1ed484e6": {
+        "via": "europepmc",
+        "passage": "PMC10403618 abstract 1",
+        "pmc": "PMC10403618",
+        "doi": "10.1038/s41598-023-38655-z",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-2fe663845f392b46ef931ae8": {
+        "via": "europepmc",
+        "passage": "PMC11214450 abstract 1",
+        "pmc": "PMC11214450",
+        "doi": "10.1016/j.heliyon.2024.e32162",
+        "journal": "Heliyon",
+        "year": "2024"
+      },
+      "source-bb81f1a5af4fd187ad86a5d2": {
+        "via": "europepmc",
+        "passage": "PMC11036042 abstract 1",
+        "pmc": "PMC11036042",
+        "doi": "10.1016/j.heliyon.2024.e29575",
+        "journal": "Heliyon",
+        "year": "2024"
+      },
+      "source-e9eb2a76a335e2bbe9061234": {
+        "via": "europepmc",
+        "passage": "PMC7645739 body 43",
+        "pmc": "PMC7645739",
+        "doi": "10.1038/s41598-020-76158-3",
+        "journal": "Scientific Reports",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/reseaux",
+  "alias": "genie-hydraulique",
+  "filename": "article-27ffc7a14f50c54fab45196a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3fe5072d81e8de9532d597fbebb457dd71faa652e61d145d88f32edae34534c7",
+    "layout.json": "f89c8e251886bc50d414e7781afcaacc2f29b01f9f30d1bfddc0731445339866",
+    "links.json": "63d018841946b1b707e306f93af5d20311da34b6c47b939e5c5cc73f35502e24",
+    "record.json": "79bbc36c8e513d312f523f909af6ccd5dbe0204df58822873a2722fa7bab576f"
+  }
+}
