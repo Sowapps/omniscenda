@@ -5,7 +5,7 @@ These are questions and responsibilities for a future plan. No entry authorizes 
 | State | Outcome | Next evidence or decision |
 |---|---|---|
 | Requested | [Campaign continuity](../docs/specifications/target/acquisition.md#explain-and-sustain-an-authorized-campaign) | Reconcile slot time, limits, supply, recoveries and verified deliveries on a bounded campaign. |
-| Coverage | [Types and slugs](../docs/specifications/target/homonyms.md#maintaining-types-and-slugs) | Extend type coverage for unresolved subjects, review wording differences and reconcile visibility mismatches. Keep unknown cases accessible. |
+| Coverage | [Types and slugs](../docs/specifications/target/homonyms.md#maintaining-types-and-slugs) | Apply the [review checklist](../docs/specifications/target/homonyms.md#discriminating-criteria-for-slug-review) to the catalogue and unseen acquisitions. Trace classification reuse and translated titles through publication. Reconcile visibility differences and keep unresolved subjects accessible. |
 | Open | [Manual performance checks](../docs/specifications/target/performance.md#qualification) | Record real savings only during a justified manual run. Include a bounded check for publication title lookup in the next scaling review. |
 | Requested | [Authenticated remote administration](../docs/specifications/target/administration.md) | Qualify the named account independently on each instance. Use the [operations guide](../docs/guides/administration.md) to separate proven actions, missing rights and missing tools. |
 | Pending | Prevent stale transfers and uncommissioned automatic resumption | Cover replaced approvals on unchanged revisions and interrupted services without a stop marker. See [preflight](operations.md#read-only-preflight). |
