@@ -1,0 +1,64 @@
+{
+  "clinical": false,
+  "meaning": "En bio-informatique, cette méthode consiste à associer aux données biologiques des informations qui en décrivent le contenu, le contexte ou la fonction.",
+  "navigation": {
+    "trails": {
+      "source-23d2cb01e5c716fdfd06b458": {
+        "via": "europepmc",
+        "passage": "PMC13685430 abstract 1",
+        "pmc": "PMC13685430",
+        "doi": "10.3389/fcvm.2026.1920242",
+        "journal": "Frontiers in Cardiovascular Medicine",
+        "year": "2026"
+      },
+      "source-ac7f867d5b2910469f498ff2": {
+        "passage": "PMC3119656 body 7",
+        "pmc": "PMC3119656",
+        "doi": "10.1371/journal.pbio.1001088",
+        "journal": "PLoS Biology",
+        "year": "2011"
+      },
+      "source-e2c524bd0273fe46c969e90f": {
+        "via": "europepmc",
+        "passage": "PMC13800738 abstract 1",
+        "pmc": "PMC13800738",
+        "doi": "10.3390/biomedicines14112665",
+        "journal": "Biomedicines",
+        "year": "2026"
+      },
+      "source-bbedbb98697cd89b2d954215": {
+        "via": "europepmc",
+        "passage": "PMC4529745 abstract 1",
+        "pmc": "PMC4529745",
+        "doi": "10.1093/database/bav077",
+        "journal": "Database: The Journal of Biological Databases and Curation",
+        "year": "2015"
+      },
+      "source-f92c1071f2b76d971635433f": {
+        "via": "europepmc",
+        "passage": "PMC10565567 abstract 2",
+        "pmc": "PMC10565567",
+        "doi": "10.3897/BDJ.11.e112420",
+        "journal": "Biodiversity Data Journal",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "annotation-des-donnees-biologiques",
+  "filename": "article-8ac44106e78a1b85bf7c1856.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5995f1115c450ef0a8ca9ed8939f6226bfc25619ae91bcd1c3e292d232a7a836",
+    "layout.json": "845d0263b58daa3cd188739ad7819a7941a01d069dde7331cf84ef3ea27a9f34",
+    "record.json": "53d361beb4c61c44c53c78d04ff97e82d13205b54a0f0eafd8be6df587e709bd"
+  }
+}
