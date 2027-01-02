@@ -1,9 +1,37 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "51ded2889f4391d4f69d5dc013a43654147defedfea5fe3af6f2012d5f2ac4c6": [
+      [
+        88,
+        96,
+        "article-bccd8d19bb7f3503ed03704b"
+      ],
+      [
+        101,
+        106,
+        "article-fbafec3b57cfc0681a38bb75"
+      ]
+    ]
+  },
+  "refused": {
+    "bb4fb892fa2a1100e243633d15f608cfdf9b0968be44da41d63d17051c663359": [
+      [
+        476,
+        485,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        538,
+        547,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Musique baroque",
+    "proper": false,
     "forms": [
+      "Musique baroque",
       "Musique de l’époque baroque"
     ]
   }
