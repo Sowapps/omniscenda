@@ -1,0 +1,65 @@
+{
+  "clinical": true,
+  "meaning": "En biologie et en médecine, les échantillons biologiques sont des portions de matière d’origine vivante prélevées pour la recherche ou l’analyse médicale.",
+  "navigation": {
+    "trails": {
+      "source-ad35a509684421d3c2a32acf": {
+        "via": "europepmc",
+        "passage": "PMC13037971 abstract 2",
+        "pmc": "PMC13037971",
+        "doi": "10.1371/journal.pone.0345861",
+        "journal": "PLOS One",
+        "year": "2026"
+      },
+      "source-77b3683863d3fee833185be8": {
+        "passage": "PMC9896154 abstract 1",
+        "pmc": "PMC9896154",
+        "doi": "10.1002/cjp2.305",
+        "journal": "The Journal of Pathology: Clinical Research",
+        "year": "2022"
+      },
+      "source-1ff62ce9b371806791ff7d5c": {
+        "via": "europepmc",
+        "passage": "PMC13911209 abstract 1",
+        "pmc": "PMC13911209",
+        "doi": "10.3389/fvets.2026.1912236",
+        "journal": "Frontiers in Veterinary Science",
+        "year": "2026"
+      },
+      "source-9d6242fe5c5212a356befd24": {
+        "via": "europepmc",
+        "passage": "PMC12495776 abstract 2",
+        "pmc": "PMC12495776",
+        "doi": "10.1186/s12913-025-13320-5",
+        "journal": "BMC Health Services Research",
+        "year": "2025"
+      },
+      "source-f5804bcb5d8d3c0af72722c3": {
+        "via": "europepmc",
+        "passage": "PMC12258613 body 2",
+        "pmc": "PMC12258613",
+        "doi": "10.1002/eahr.60028",
+        "journal": "Ethics & Human Research",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "echantillons-biologiques",
+  "filename": "article-a11d330263a872d05df43943.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d5a1c51bea411fd6f139ee2d0b193598321894c565edbe039942091d362fc3c2",
+    "layout.json": "6ce492bc83c3619b282945016bb8ce46c871adbc6143339b538c03e4016ba4c9",
+    "links.json": "67d47296d2bfdcc4edf5f6eca84b77c5e58075d5456b92b0bee9b53c7f9205de",
+    "record.json": "40301ce13caece755005621511ece18527f9eea0056845f67f74c9ceb5353225"
+  }
+}
