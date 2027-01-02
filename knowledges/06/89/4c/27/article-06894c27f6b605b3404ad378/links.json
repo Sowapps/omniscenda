@@ -1,0 +1,46 @@
+{
+  "texts": {
+    "5e7de21861542fa8bd2a5a83a18e56ba3fdcb6accf36713fc105e1b862df5488": [
+      [
+        401,
+        412,
+        "article-fe4f14083d878cda66d26950"
+      ]
+    ],
+    "be8d44ff785b5facd11e7fd2471550758e8af47fb4053687a629a64ce7136ee2": [
+      [
+        784,
+        792,
+        "article-6b5fc2cfdbac825725967047"
+      ],
+      [
+        832,
+        839,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ],
+    "cc1e1f7147f1a3bb3534a76d83952713c0f349fa5736aae9f85b9597ab2113ba": [
+      [
+        423,
+        431,
+        "article-b07847ec5b5b6ab5d72486e0"
+      ]
+    ],
+    "00a94c42c344a7326ba8505d54e67f41f3cd42853ef03b2d1913ba3f36b9d4ca": [
+      [
+        220,
+        226,
+        "article-92c7c5fc1c0ecb6e649ab4ca"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Plaine alluviale",
+    "proper": false,
+    "forms": [
+      "Plaine alluviale",
+      "plaines alluviales"
+    ]
+  }
+}
