@@ -22,7 +22,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "ab7f1f087f2ae897bc0428d760325e96c7fdb3350dc9f3717f74e16f6c5f1a87": [
+      [
+        163,
+        182,
+        "article-0ee9cbe34d9b1fce6b658bc3"
+      ]
+    ]
+  },
   "names": {
     "title": "Château d’eau",
     "proper": false,
