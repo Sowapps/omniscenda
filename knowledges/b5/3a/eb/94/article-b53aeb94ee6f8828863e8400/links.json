@@ -1,9 +1,20 @@
 {
-  "texts": {},
+  "texts": {
+    "c59a1b1114d1e5b1c826b2b83d900a865db287d94f0c9049db484a5d2783f2e9": [
+      [
+        290,
+        320,
+        "article-28ab23853f79a692ffdb7907"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Accord de paix",
+    "proper": false,
     "forms": [
+      "Accord de paix",
+      "accords de paix",
       "traité de paix"
     ]
   }
