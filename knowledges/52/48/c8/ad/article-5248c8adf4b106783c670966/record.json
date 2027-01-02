@@ -1,0 +1,155 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-5248c8adf4b106783c670966",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En géomorphologie, un delta fluvial est une forme de relief construite par l’accumulation de sédiments à l’embouchure d’un cours d’eau, dans une mer ou un lac. L’embouchure est le débouché du cours d’eau ; le delta est le relief que les dépôts y édifient. Il peut se former au débouché d’un seul bras ou s’étendre sur une vaste plaine parcourue par plusieurs chenaux. Une partie des dépôts peut rester sous l’eau.",
+  "leadRefs": [
+    "source-3c0886c3eb52cf9e2f799378",
+    "source-eb04a896a7890f9af79e236b",
+    "source-c536081dd8dfa49d7776e834",
+    "source-30ef45575780cd1a42c021e8"
+  ],
+  "policy": {
+    "attribution": "Delta fluvial",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Formation et dépôts",
+      "refs": [
+        "source-3c0886c3eb52cf9e2f799378",
+        "source-c536081dd8dfa49d7776e834"
+      ],
+      "text": "Dans un bassin peu profond, le courant chargé de sédiments reste rapide au débouché immédiat du chenal. Plus au large, il s’étale et ralentit : les grains les plus grossiers peuvent alors se déposer en premier et former une barre d’embouchure, c’est-à-dire un haut-fond. Dans la baie de Quarantine, en Louisiane, une étude publiée en 2025 dans PLOS One a relevé dans les carottes de sédiments une alternance de couches sableuses et de couches plus fines, faites de limon et d’argile. Les relevés du fond et les images satellitaires, associés aux carottages, indiquent que les dépôts ne proviennent pas uniquement de l’érosion du nouveau bras de Neptune Pass : le Mississippi fournit aussi des matériaux qui contribuent à la construction du delta."
+    },
+    {
+      "heading": "Formes et limites",
+      "refs": [
+        "source-4d9400e9e8bce04eedea8410",
+        "source-30ef45575780cd1a42c021e8"
+      ],
+      "text": "Les deltas côtiers n’ont pas tous la même silhouette. On les distingue notamment selon l’action dominante du cours d’eau, des vagues ou des marées. Les vagues et les marées peuvent remettre les particules en suspension et les déplacer : la concentration de sédiments en suspension près de la surface ne suffit donc pas à déterminer la quantité qui s’accumule sur le fond. La surface d’un delta dépend aussi de la façon dont on le délimite. Une étude mondiale publiée en 2020 dans Nature Communications souligne que les dépôts deltaïques peuvent se mêler à ceux des milieux côtiers voisins, sans limite nette sur les images aériennes ou satellitaires."
+    },
+    {
+      "heading": "Déplacement des chenaux et zones humides",
+      "refs": [
+        "source-c536081dd8dfa49d7776e834",
+        "source-3c0886c3eb52cf9e2f799378"
+      ],
+      "text": "Quand le cours d’eau emprunte un nouveau chenal, il peut déplacer le principal lieu de dépôt. D’après une synthèse publiée en 2016 dans Sustainability Science, l’essentiel du delta actuel du Mississippi s’est formé au cours des 7 000 dernières années. Dans ce delta, des avancées successives de la côte ont formé des lobes, c’est-à-dire des saillies de dépôts, dont les parties émergées ont été colonisées par des communautés végétales de zones humides. Selon le modèle présenté dans cette synthèse, les bassins côtiers délaissés par le Mississippi reçoivent moins de sédiments. La hausse du niveau marin par rapport au sol peut alors y submerger des terres, et la salinité des eaux peut augmenter. Un même delta peut ainsi gagner des terres dans un secteur et en perdre dans un autre."
+    },
+    {
+      "heading": "Usages et exposition aux inondations",
+      "refs": [
+        "source-c536081dd8dfa49d7776e834",
+        "source-30ef45575780cd1a42c021e8",
+        "source-f9337c860642fb7e59e88139"
+      ],
+      "text": "Les plaines deltaïques accueillent des activités agricoles, portuaires et de pêche, comme l’illustre le Mississippi. Les aménagements qui répondent aux besoins de la navigation ou de la protection contre les crues peuvent modifier la circulation de l’eau et la répartition des dépôts. Les barrages en amont peuvent réduire les apports de sédiments ; or, dans les zones basses, le dépôt de nouveaux matériaux peut aider à compenser l’affaissement du sol et la montée du niveau marin. L’étude mondiale publiée en 2020 dans Nature Communications estime qu’en 2017, 31 millions de personnes vivaient dans des secteurs deltaïques exposés à une surcote marine centennale. Il s’agit d’une hausse temporaire du niveau de la mer qui atteint ou dépasse un seuil donné avec une probabilité d’environ 1 % chaque année. Cette estimation cartographique ne tient pas compte des protections côtières."
+    }
+  ],
+  "slug": "article-5248c8adf4b106783c670966",
+  "sources": [
+    {
+      "edition": "PMC12002485 · 2027-01-02 · cd42f9e778821910ec1a38dacd6f002f53db0fea5770192c954d73b048849b7c",
+      "id": "source-3c0886c3eb52cf9e2f799378",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12002485.1/PMC12002485.1.xml",
+      "policy": {
+        "attribution": "Distributary development in a 21st century river: The evolution of Neptune Pass and its delta, the largest new offshoot of the Mississippi River · PMC12002485 · 2027-01-02 · cd42f9e778821910ec1a38dacd6f002f53db0fea5770192c954d73b048849b7c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Distributary development in a 21st century river: The evolution of Neptune Pass and its delta, the largest new offshoot of the Mississippi River · PMC12002485 · 2027-01-02 · cd42f9e778821910ec1a38dacd6f002f53db0fea5770192c954d73b048849b7c",
+      "url": ""
+    },
+    {
+      "edition": "PMC4468100 · 2027-01-02 · b107b7e445ae761d3151ee81ccb68db0af39e082ed4ce9f2706e168a0c30090a",
+      "id": "source-eb04a896a7890f9af79e236b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4468100.1/PMC4468100.1.xml",
+      "policy": {
+        "attribution": "Formation Conditions and Sedimentary Characteristics of a Triassic Shallow Water Braided Delta in the Yanchang Formation, Southwest Ordos Basin, China · PMC4468100 · 2027-01-02 · b107b7e445ae761d3151ee81ccb68db0af39e082ed4ce9f2706e168a0c30090a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Formation Conditions and Sedimentary Characteristics of a Triassic Shallow Water Braided Delta in the Yanchang Formation, Southwest Ordos Basin, China · PMC4468100 · 2027-01-02 · b107b7e445ae761d3151ee81ccb68db0af39e082ed4ce9f2706e168a0c30090a",
+      "url": ""
+    },
+    {
+      "edition": "PMC6106107 · 2027-01-02 · a1b5691c30294e62936a5bd1490fbbc35870186cfb9b44888e12925b6e4e9fac",
+      "id": "source-c536081dd8dfa49d7776e834",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6106107.1/PMC6106107.1.xml",
+      "policy": {
+        "attribution": "Co-evolution of wetland landscapes, flooding, and human settlement in the Mississippi River Delta Plain · PMC6106107 · 2027-01-02 · a1b5691c30294e62936a5bd1490fbbc35870186cfb9b44888e12925b6e4e9fac",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Co-evolution of wetland landscapes, flooding, and human settlement in the Mississippi River Delta Plain · PMC6106107 · 2027-01-02 · a1b5691c30294e62936a5bd1490fbbc35870186cfb9b44888e12925b6e4e9fac",
+      "url": ""
+    },
+    {
+      "edition": "PMC7525510 · 2027-01-02 · 0d4ddfa1d952e39f08baee12ab7ad805a6c82d1fc57e2f6fbe41b50f7e6ff121",
+      "id": "source-30ef45575780cd1a42c021e8",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7525510.1/PMC7525510.1.xml",
+      "policy": {
+        "attribution": "Coastal flooding will disproportionately impact people on river deltas · PMC7525510 · 2027-01-02 · 0d4ddfa1d952e39f08baee12ab7ad805a6c82d1fc57e2f6fbe41b50f7e6ff121",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Coastal flooding will disproportionately impact people on river deltas · PMC7525510 · 2027-01-02 · 0d4ddfa1d952e39f08baee12ab7ad805a6c82d1fc57e2f6fbe41b50f7e6ff121",
+      "url": ""
+    },
+    {
+      "edition": "PMC11026514 · 2027-01-02 · 1c45a418f2afcddd939788ef2d17ca2f09c3b26bc72efe787ddecd907bdc4ade",
+      "id": "source-4d9400e9e8bce04eedea8410",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11026514.1/PMC11026514.1.xml",
+      "policy": {
+        "attribution": "Sustained increase in suspended sediments near global river deltas over the past two decades · PMC11026514 · 2027-01-02 · 1c45a418f2afcddd939788ef2d17ca2f09c3b26bc72efe787ddecd907bdc4ade",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sustained increase in suspended sediments near global river deltas over the past two decades · PMC11026514 · 2027-01-02 · 1c45a418f2afcddd939788ef2d17ca2f09c3b26bc72efe787ddecd907bdc4ade",
+      "url": ""
+    },
+    {
+      "edition": "web-aa59193cb29ffb09 · 2027-01-02 · 58d1578917e191a05b327c59e10242aa51dae37ae9d90d464aad7cf9cc393dea",
+      "id": "source-f9337c860642fb7e59e88139",
+      "locator": "https://www.usgs.gov/water-science-school/science/100-year-flood",
+      "policy": {
+        "attribution": "The 100-Year Flood | U.S. Geological Survey · web-aa59193cb29ffb09 · 2027-01-02 · 58d1578917e191a05b327c59e10242aa51dae37ae9d90d464aad7cf9cc393dea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The 100-Year Flood | U.S. Geological Survey · web-aa59193cb29ffb09 · 2027-01-02 · 58d1578917e191a05b327c59e10242aa51dae37ae9d90d464aad7cf9cc393dea",
+      "url": ""
+    }
+  ],
+  "title": "Delta fluvial",
+  "type": "Article"
+}

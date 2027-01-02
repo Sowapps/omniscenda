@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En géomorphologie, un delta fluvial est une forme de relief créée par l’accumulation de sédiments à l’embouchure d’un cours d’eau.",
+  "navigation": {
+    "trails": {
+      "source-3c0886c3eb52cf9e2f799378": {
+        "via": "europepmc",
+        "passage": "PMC12002485 abstract 1",
+        "pmc": "PMC12002485",
+        "doi": "10.1371/journal.pone.0320502",
+        "journal": "PLOS One",
+        "year": "2025"
+      },
+      "source-eb04a896a7890f9af79e236b": {
+        "via": "europepmc",
+        "passage": "PMC4468100 abstract 1",
+        "pmc": "PMC4468100",
+        "doi": "10.1371/journal.pone.0119704",
+        "journal": "PLoS ONE",
+        "year": "2015"
+      },
+      "source-c536081dd8dfa49d7776e834": {
+        "via": "europepmc",
+        "passage": "PMC6106107 body 2",
+        "pmc": "PMC6106107",
+        "doi": "10.1007/s11625-016-0374-4",
+        "journal": "Sustainability Science",
+        "year": "2016"
+      },
+      "source-30ef45575780cd1a42c021e8": {
+        "via": "europepmc",
+        "passage": "PMC7525510 body 14",
+        "pmc": "PMC7525510",
+        "doi": "10.1038/s41467-020-18531-4",
+        "journal": "Nature Communications",
+        "year": "2020"
+      },
+      "source-4d9400e9e8bce04eedea8410": {
+        "via": "europepmc",
+        "passage": "PMC11026514 body 1",
+        "pmc": "PMC11026514",
+        "doi": "10.1038/s41467-024-47598-6",
+        "journal": "Nature Communications",
+        "year": "2024"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "delta-fluvial",
+  "filename": "article-5248c8adf4b106783c670966.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ed9f450651aeb7fcc782d8ccbda2ccec0ebe4aeb538b1da9860d60579d509cb8",
+    "layout.json": "78896901a49de2dd2a61b39815730a420c87d78eb81de66716120e9b8cb71e31",
+    "links.json": "6858497df084c1892acc6bb8e498af2d32e3c08af782d4d83d27472aeacf20a9",
+    "record.json": "790aa16f5994a4e0a6f17f5aaa209d99f7a763f38a100ffd597db63da2bc7735"
+  }
+}
