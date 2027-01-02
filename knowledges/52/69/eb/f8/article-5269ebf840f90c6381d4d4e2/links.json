@@ -22,7 +22,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "3f5b479bf64e61d27526f173cac62255232597c357acb56783d175ab028abba7": [
+      [
+        4,
+        9,
+        "article-9857811e351850e21cf214e3"
+      ],
+      [
+        62,
+        67,
+        "article-9857811e351850e21cf214e3"
+      ]
+    ]
+  },
   "names": {
     "title": "Ondes sismiques",
     "proper": false,
