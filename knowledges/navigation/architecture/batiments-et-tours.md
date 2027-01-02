@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Arc architectural](../../cc/1e/26/6d/article-cc1e266dda6df7be8ce57d0d/README.md)
 - [Arc-boutant](../../20/08/73/34/article-200873341bccc72f46e8c45a/README.md)
 - [Architecture](../../2c/fc/44/7e/article-2cfc447e76539b7e082b2b61/README.md)
 - [Capitole des États-Unis](../../b4/d4/d1/0b/article-b4d4d10b0782f31fcb5ca232/README.md)

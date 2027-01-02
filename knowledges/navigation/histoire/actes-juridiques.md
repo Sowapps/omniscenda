@@ -5,6 +5,7 @@
 ## Articles
 
 - [Accord de paix](../../b5/3a/eb/94/article-b53aeb94ee6f8828863e8400/README.md)
+- [Acte constitutif d’une organisation internationale](../../ae/0b/a3/dd/article-ae0ba3dd35fc97ac7ef2ddc5/README.md)
 - [La loi américaine du prêt-bail de 1941](../../e2/ca/50/bf/article-e2ca50bf8111e515c35ddd99/README.md)
 - [La loi fédérale sur les droits civiques aux États-Unis (1964)](../../b9/18/12/72/article-b918127281b2d0cee9811b8e/README.md)
 - [Le 19e amendement et le suffrage féminin aux États-Unis (1920)](../../c6/30/10/25/article-c63010250223dc7c49943aa6/README.md)

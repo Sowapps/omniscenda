@@ -6,6 +6,7 @@
 
 - [Analyse informatique des données unicellulaires](../../03/0f/5f/e1/article-030f5fe17b1a69b79a1e56ca/README.md)
 - [Annotation bio-informatique](../../ad/b9/aa/fe/article-adb9aafe823c1ec919aceaad/README.md)
+- [Annotation des données biologiques](../../8a/c4/41/06/article-8ac44106e78a1b85bf7c1856/README.md)
 - [Approches omiques](../../d5/2d/b8/76/article-d52db87636dab65a86c2aef7/README.md)
 - [Approches omiques en cellule unique](../../19/8b/13/4f/article-198b134ffd04d8d77ab84bdc/README.md)
 - [Approches omiques sur échantillons groupés](../../f5/1c/81/0d/article-f51c810dc5346ec884014b09/README.md)
