@@ -1,0 +1,172 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f4c89ce6ff1e7e5716aac249",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La météorologie est la science qui étudie l’atmosphère terrestre et les phénomènes qui s’y produisent. Elle cherche à comprendre leurs mécanismes et à prévoir le temps, c’est-à-dire l’état de l’atmosphère en un lieu et à un moment donnés. La prévision à court terme est l’une de ses applications. Les phénomènes étudiés vont des précipitations sur un versant montagneux aux systèmes de circulation qui s’étendent sur de vastes régions.",
+  "leadRefs": [
+    "source-55b2b360940f1e9cec9796d8",
+    "source-19362d02be6f9807d0402bf4",
+    "source-79ddcbf44da3433ecfdb3ddf",
+    "source-2b4c6fa177a9705d7b723632",
+    "source-caaead6d29f29bf394bcbe11",
+    "source-7dcb384828c50da651b3a49e"
+  ],
+  "policy": {
+    "attribution": "Météorologie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Phénomènes atmosphériques",
+      "refs": [
+        "source-7dcb384828c50da651b3a49e"
+      ],
+      "text": "Les vents transportent l’humidité, et le relief peut accentuer les précipitations sur un versant. En octobre 2011, après le passage d’un front froid, des vents du nord ont entraîné une forte accumulation de neige dans les Alpes suisses. D’après les travaux de Rössler et de ses collègues et ceux de Piaget et de ses collègues, repris en 2018 dans Climatic Change, le passage d’un front chaud et l’arrivée d’un couloir étroit d’air très humide ont ensuite provoqué de fortes pluies et la fonte de la neige dans l’ouest des Alpes suisses. L’eau de fonte s’est ajoutée à celle des pluies, provoquant des crues et des coulées de boue. L’épisode montre comment une circulation à grande échelle peut se traduire par des précipitations très différentes d’un versant à l’autre dans une même vallée."
+    },
+    {
+      "heading": "De l’observation à la prévision",
+      "refs": [
+        "source-79ddcbf44da3433ecfdb3ddf",
+        "source-19362d02be6f9807d0402bf4"
+      ],
+      "text": "Les mesures réalisées sur place, notamment par les avions et les radiosondes, instruments de mesure embarqués sous des ballons, complètent les observations à distance par radar et par satellite. En prévision numérique, l’assimilation des données consiste à combiner ces observations avec une prévision antérieure pour estimer l’état présent de l’atmosphère. À partir de cette estimation, un modèle calcule son évolution en appliquant les équations qui régissent le mouvement de l’air et les échanges d’énergie. Des modèles couvrant une région plus restreinte avec un maillage plus fin peuvent ensuite servir à produire des prévisions locales."
+    },
+    {
+      "heading": "Incertitude et usages",
+      "refs": [
+        "source-caaead6d29f29bf394bcbe11",
+        "source-79ddcbf44da3433ecfdb3ddf"
+      ],
+      "text": "L’atmosphère n’est observée que partiellement et les modèles sont imparfaits. De petits écarts dans l’état de départ peuvent s’amplifier au fil de la prévision. Au lieu de ne présenter qu’une évolution possible, une prévision d’ensemble réunit plusieurs simulations pour estimer la probabilité de différents scénarios. Cette information aide à préparer la réponse à une vague de chaleur ou au passage d’un cyclone. Les prévisions servent aussi aux transports, à l’agriculture et à la gestion de la production d’énergie renouvelable."
+    },
+    {
+      "heading": "Des alertes maritimes aux modèles informatiques",
+      "refs": [
+        "source-2b4c6fa177a9705d7b723632",
+        "source-cc1547b947502d3c4f8c32f4",
+        "source-19362d02be6f9807d0402bf4",
+        "source-79ddcbf44da3433ecfdb3ddf"
+      ],
+      "text": "Une rétrospective publiée en 2025 dans les Philosophical Transactions of the Royal Society A retrace la mise en place d’un service britannique d’avis de coups de vent à la suite de la tempête dite du Royal Charter, survenue en 1859. En 1922, Lewis Fry Richardson a publié un essai de prévision météorologique calculée à la main. Les premières prévisions sur ordinateur ont été réalisées en 1950. L’apprentissage automatique ouvre une autre voie. Dans Nature, en 2025, l’équipe qui a conçu Aardvark Weather rapporte que son prototype a produit des prévisions mondiales et des prévisions pour des stations à partir d’observations, sans recourir à un modèle numérique classique au moment de produire ces prévisions."
+    }
+  ],
+  "slug": "article-f4c89ce6ff1e7e5716aac249",
+  "sources": [
+    {
+      "edition": "web-ebf61934efdf8f67 · 2027-01-02 · e84ea97c1455840317563e6548f121d7b1d1c7607561f2c40032800584f0e334",
+      "id": "source-55b2b360940f1e9cec9796d8",
+      "locator": "https://education.nationalgeographic.org/resource/meteorology/",
+      "policy": {
+        "attribution": "Meteorology · web-ebf61934efdf8f67 · 2027-01-02 · e84ea97c1455840317563e6548f121d7b1d1c7607561f2c40032800584f0e334",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Meteorology · web-ebf61934efdf8f67 · 2027-01-02 · e84ea97c1455840317563e6548f121d7b1d1c7607561f2c40032800584f0e334",
+      "url": ""
+    },
+    {
+      "edition": "PMC7898133 · 2027-01-01 · b7b6bc45f9fc0d15655ba7d2fe5ea6d18312fe84e583f4e6dab22d1750f3c96c",
+      "id": "source-19362d02be6f9807d0402bf4",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7898133.1/PMC7898133.1.xml",
+      "policy": {
+        "attribution": "Can deep learning beat numerical weather prediction? · PMC7898133 · 2027-01-01 · b7b6bc45f9fc0d15655ba7d2fe5ea6d18312fe84e583f4e6dab22d1750f3c96c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Can deep learning beat numerical weather prediction? · PMC7898133 · 2027-01-01 · b7b6bc45f9fc0d15655ba7d2fe5ea6d18312fe84e583f4e6dab22d1750f3c96c",
+      "url": ""
+    },
+    {
+      "edition": "PMC12119340 · 2027-01-01 · 77b3d721f2f577e88ff99f9373afa86b6645572ff6a268477cbf374cf26c2237",
+      "id": "source-79ddcbf44da3433ecfdb3ddf",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12119340.1/PMC12119340.1.xml",
+      "policy": {
+        "attribution": "End-to-end data-driven weather prediction · PMC12119340 · 2027-01-01 · 77b3d721f2f577e88ff99f9373afa86b6645572ff6a268477cbf374cf26c2237",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "End-to-end data-driven weather prediction · PMC12119340 · 2027-01-01 · 77b3d721f2f577e88ff99f9373afa86b6645572ff6a268477cbf374cf26c2237",
+      "url": ""
+    },
+    {
+      "edition": "PMC12311484 · 2027-01-01 · e240ffc5ca23bca2242311d1fabf97444e655f9da66cf6a24372c8d0f5b37128",
+      "id": "source-2b4c6fa177a9705d7b723632",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12311484.1/PMC12311484.1.xml",
+      "policy": {
+        "attribution": "The changing role of operational meteorology towards a transdisciplinary approach to future weather and climate services · PMC12311484 · 2027-01-01 · e240ffc5ca23bca2242311d1fabf97444e655f9da66cf6a24372c8d0f5b37128",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The changing role of operational meteorology towards a transdisciplinary approach to future weather and climate services · PMC12311484 · 2027-01-01 · e240ffc5ca23bca2242311d1fabf97444e655f9da66cf6a24372c8d0f5b37128",
+      "url": ""
+    },
+    {
+      "edition": "PMC11666454 · 2027-01-01 · 0d18de1e0392267988e2f412d22e5ef5715f8857a8c10d87cfa79f59de79f23a",
+      "id": "source-caaead6d29f29bf394bcbe11",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11666454.1/PMC11666454.1.xml",
+      "policy": {
+        "attribution": "Probabilistic weather forecasting with machine learning · PMC11666454 · 2027-01-01 · 0d18de1e0392267988e2f412d22e5ef5715f8857a8c10d87cfa79f59de79f23a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Probabilistic weather forecasting with machine learning · PMC11666454 · 2027-01-01 · 0d18de1e0392267988e2f412d22e5ef5715f8857a8c10d87cfa79f59de79f23a",
+      "url": ""
+    },
+    {
+      "edition": "PMC6394420 · 2027-01-01 · e082777151d41da67359c4c17201cb54a661eaf629eda201d886f3c73b43b8a2",
+      "id": "source-7dcb384828c50da651b3a49e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6394420.1/PMC6394420.1.xml",
+      "policy": {
+        "attribution": "Storylines: an alternative approach to representing uncertainty in physical aspects of climate change · PMC6394420 · 2027-01-01 · e082777151d41da67359c4c17201cb54a661eaf629eda201d886f3c73b43b8a2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Storylines: an alternative approach to representing uncertainty in physical aspects of climate change · PMC6394420 · 2027-01-01 · e082777151d41da67359c4c17201cb54a661eaf629eda201d886f3c73b43b8a2",
+      "url": ""
+    },
+    {
+      "edition": "web-7f645fffa05438ab · 2027-01-01 · 93130c5018d1986055cedd20191705a7ecd29d7653a24acc83ec83832ba166bc",
+      "id": "source-cc1547b947502d3c4f8c32f4",
+      "locator": "https://en.wikipedia.org/wiki/History_of_numerical_weather_prediction",
+      "policy": {
+        "attribution": "History of numerical weather prediction - Wikipedia · web-7f645fffa05438ab · 2027-01-01 · 93130c5018d1986055cedd20191705a7ecd29d7653a24acc83ec83832ba166bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of numerical weather prediction - Wikipedia · web-7f645fffa05438ab · 2027-01-01 · 93130c5018d1986055cedd20191705a7ecd29d7653a24acc83ec83832ba166bc",
+      "url": ""
+    }
+  ],
+  "title": "Météorologie",
+  "type": "Article"
+}
