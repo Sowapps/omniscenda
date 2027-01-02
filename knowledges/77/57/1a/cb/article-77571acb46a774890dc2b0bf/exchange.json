@@ -1,0 +1,66 @@
+{
+  "clinical": false,
+  "meaning": "En planétologie, une atmosphère est l’enveloppe gazeuse qui entoure un astre ; celle de la Terre est une composante du système climatique.",
+  "navigation": {
+    "trails": {
+      "source-3bccc1ee177a39a294ff61f3": {
+        "via": "europepmc",
+        "passage": "PMC11721565 body 1",
+        "pmc": "PMC11721565",
+        "doi": "10.1126/sciadv.adn9861",
+        "journal": "Science Advances",
+        "year": "2025"
+      },
+      "source-6ddb9353b6233b93591c2810": {
+        "via": "europepmc",
+        "passage": "PMC9946830 abstract 1",
+        "pmc": "PMC9946830",
+        "doi": "10.1038/s41586-022-05269-w",
+        "journal": "Nature",
+        "year": "2022"
+      },
+      "source-e915997ff9d82f1f5fc1ceb4": {
+        "via": "europepmc",
+        "passage": "PMC13616915 body 1",
+        "pmc": "PMC13616915",
+        "doi": "10.1038/s41597-026-07519-2",
+        "journal": "Scientific Data",
+        "year": "2026"
+      },
+      "source-5b64ce026080129f25c4de39": {
+        "via": "europepmc",
+        "passage": "PMC13848322 abstract 1",
+        "pmc": "PMC13848322",
+        "doi": "10.1007/s10712-026-09968-1",
+        "journal": "Surveys in Geophysics",
+        "year": "2026"
+      },
+      "source-7f0092836c40bd3c809ac6cc": {
+        "via": "europepmc",
+        "passage": "PMC12743051 body 1",
+        "pmc": "PMC12743051",
+        "doi": "10.1111/gbi.70040",
+        "journal": "Geobiology",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "atmosphere",
+  "filename": "article-77571acb46a774890dc2b0bf.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "19a8d43f628762ac94a0cf03e73ebf7d93b6c2e51312264eae3db5cc06051394",
+    "layout.json": "87d1071f191da4c07060a96797bd1d5776202ad7858ae97cb8ff89a9334d1f67",
+    "links.json": "9194e05bc7c3ca15fbe2ee1e0746e514ea4861c6fb9581634b8d88da3d605f6b",
+    "record.json": "ee94c113250711dfa0be5428f89554398c274a31787b2dbf5810c5680d191272"
+  }
+}

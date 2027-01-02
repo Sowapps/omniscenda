@@ -1,0 +1,159 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-77571acb46a774890dc2b0bf",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En planétologie, une atmosphère est l’enveloppe gazeuse qui entoure un astre. Sa composition varie d’un corps à l’autre : on en étudie aussi bien autour des planètes rocheuses du Système solaire qu’autour de planètes géantes en orbite autour d’autres étoiles. L’atmosphère terrestre est l’une des composantes du système climatique de la Terre.",
+  "leadRefs": [
+    "source-3bccc1ee177a39a294ff61f3",
+    "source-6ddb9353b6233b93591c2810",
+    "source-e915997ff9d82f1f5fc1ceb4"
+  ],
+  "policy": {
+    "attribution": "Atmosphère",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Composition et pression",
+      "refs": [
+        "source-3bccc1ee177a39a294ff61f3",
+        "source-c6dd75403c14ef0995c1069a",
+        "source-6ddb9353b6233b93591c2810"
+      ],
+      "text": "Une atmosphère est un mélange de gaz dont les proportions varient d’un astre à l’autre. Près de la surface terrestre, l’air est principalement constitué de diazote et de dioxygène. Vénus, malgré une masse et une taille comparables à celles de la Terre, possède une atmosphère dominée par le dioxyde de carbone. Comme le rappelle l’étude parue dans Science Advances, la pression à sa surface est d’environ 92 bars, dont environ 89 bars dus au dioxyde de carbone. Le reste est constitué de diazote et de traces d’autres gaz. La pression à la surface de Vénus ne donne pas, à elle seule, l’étendue verticale de son atmosphère. Des observations antérieures à celles du télescope James-Webb avaient déjà permis de repérer la vapeur d’eau dans l’atmosphère de la géante gazeuse WASP-39b grâce à sa signature d’absorption."
+    },
+    {
+      "heading": "Couches et circulation",
+      "refs": [
+        "source-5b64ce026080129f25c4de39"
+      ],
+      "text": "Sur Terre, la troposphère est la couche basse où se produisent notamment les orages. Au-dessus, la stratosphère abrite la majeure partie de l’ozone atmosphérique. La mésosphère et la thermosphère appartiennent à des régions plus élevées. Ces couches ne sont pas isolées : la synthèse d’un forum scientifique publiée en 2026 dans Surveys in Geophysics décrit comment des ondes issues de la basse atmosphère se propagent vers le haut et comment des composés azotés formés en altitude peuvent, dans les régions polaires en hiver, être transportés vers la couche d’ozone. Ces exemples décrivent la structure et les échanges terrestres, pas un découpage valable pour tous les astres."
+    },
+    {
+      "heading": "Climat et vivant sur Terre",
+      "refs": [
+        "source-e915997ff9d82f1f5fc1ceb4",
+        "source-7f0092836c40bd3c809ac6cc"
+      ],
+      "text": "La basse atmosphère échange de l’eau et de l’énergie avec les continents. L’humidité des sols influe sur la part de l’énergie disponible qui sert à faire passer de l’eau dans l’air sous forme de vapeur plutôt qu’à réchauffer directement l’air. Ces échanges peuvent modifier la formation des nuages et les précipitations. À l’échelle géologique, le vivant agit aussi sur la composition de l’air : la photosynthèse qui libère du dioxygène en fournit à l’atmosphère et aux eaux de surface, tandis que la respiration en consomme. Le passage à une atmosphère plus riche en dioxygène au début du Paléoprotérozoïque est connu sous le nom de Grande Oxydation. L’étude publiée en 2025 dans Geobiology souligne que les liens de causalité entre les variations du dioxygène et les grandes glaciations de cette époque restent mal compris."
+    },
+    {
+      "heading": "Évolution des enveloppes",
+      "refs": [
+        "source-3bccc1ee177a39a294ff61f3"
+      ],
+      "text": "L’atmosphère de Vénus, très riche en dioxyde de carbone, est associée à un effet de serre intense. Cet état ne suffit pas à reconstituer le climat ancien de la planète : de vastes plaines volcaniques masquent une grande partie des traces anciennes à sa surface. D’après une étude de modélisation parue dans Science Advances, un changement de la façon dont les roches circulent dans le manteau, accompagné de dégagements de gaz par le volcanisme, pourrait produire une atmosphère dont la pression au sol serait comparable à celle mesurée aujourd’hui sur Vénus. Ce résultat décrit un scénario possible, pas une succession d’événements établie par observation. L’étude rappelle que des scénarios très différents restent envisagés, depuis un fort effet de serre installé très tôt jusqu’à une grande transition climatique à partir d’une Vénus plus humide."
+    },
+    {
+      "heading": "Observation à distance",
+      "refs": [
+        "source-6ddb9353b6233b93591c2810"
+      ],
+      "text": "Quand une planète passe devant son étoile, une partie de la lumière stellaire traverse son atmosphère avant de nous parvenir. Certains gaz absorbent davantage de lumière à des longueurs d’onde caractéristiques. La spectroscopie de transmission consiste à comparer la baisse d’éclat de l’étoile selon la longueur d’onde pour repérer ces signatures. Dans une étude publiée en 2022 dans Nature, l’équipe qui a observé la géante gazeuse WASP-39b avec le télescope spatial James-Webb a ainsi identifié le dioxyde de carbone par une forte absorption à 4,3 micromètres. La détection d’un gaz et la reconstitution de l’ensemble du mélange ne sont pas la même chose : dans cette étude, l’interprétation du spectre complet dépend notamment des hypothèses des modèles sur les nuages et sur l’état de l’atmosphère."
+    }
+  ],
+  "slug": "article-77571acb46a774890dc2b0bf",
+  "sources": [
+    {
+      "edition": "PMC11721565 · 2027-01-02 · 9f6df32eb53da1875405056aa8f44278ae027fbec9ead4710ef1b953a20f21b9",
+      "id": "source-3bccc1ee177a39a294ff61f3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11721565.1/PMC11721565.1.xml",
+      "policy": {
+        "attribution": "The punctuated evolution of the Venusian atmosphere from a transition in mantle convective style and volcanic outgassing · PMC11721565 · 2027-01-02 · 9f6df32eb53da1875405056aa8f44278ae027fbec9ead4710ef1b953a20f21b9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The punctuated evolution of the Venusian atmosphere from a transition in mantle convective style and volcanic outgassing · PMC11721565 · 2027-01-02 · 9f6df32eb53da1875405056aa8f44278ae027fbec9ead4710ef1b953a20f21b9",
+      "url": ""
+    },
+    {
+      "edition": "PMC9946830 · 2027-01-02 · 4c10d0980b1bf1f84e66424d75db4b4874be257d05cd434f43162abe6c8fca63",
+      "id": "source-6ddb9353b6233b93591c2810",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9946830.1/PMC9946830.1.xml",
+      "policy": {
+        "attribution": "Identification of carbon dioxide in an exoplanet atmosphere · PMC9946830 · 2027-01-02 · 4c10d0980b1bf1f84e66424d75db4b4874be257d05cd434f43162abe6c8fca63",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Identification of carbon dioxide in an exoplanet atmosphere · PMC9946830 · 2027-01-02 · 4c10d0980b1bf1f84e66424d75db4b4874be257d05cd434f43162abe6c8fca63",
+      "url": ""
+    },
+    {
+      "edition": "PMC13616915 · 2027-01-02 · 6da46b8ac3919f2bba7be8021a34de5aa2a95fe0a9ce2af8bfd91224c9a3afc9",
+      "id": "source-e915997ff9d82f1f5fc1ceb4",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13616915.1/PMC13616915.1.xml",
+      "policy": {
+        "attribution": "A global dataset of land-atmosphere coupling metrics based on observations for evaluating Earth system models · PMC13616915 · 2027-01-02 · 6da46b8ac3919f2bba7be8021a34de5aa2a95fe0a9ce2af8bfd91224c9a3afc9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A global dataset of land-atmosphere coupling metrics based on observations for evaluating Earth system models · PMC13616915 · 2027-01-02 · 6da46b8ac3919f2bba7be8021a34de5aa2a95fe0a9ce2af8bfd91224c9a3afc9",
+      "url": ""
+    },
+    {
+      "edition": "web-f2bc7d45ab54f616 · 2027-01-02 · f3ff541f40eeb342494db19efa6148c72421455cf0821e24e057aea403048cb4",
+      "id": "source-c6dd75403c14ef0995c1069a",
+      "locator": "https://science.nasa.gov/earth/facts/",
+      "policy": {
+        "attribution": "Facts About Earth · web-f2bc7d45ab54f616 · 2027-01-02 · f3ff541f40eeb342494db19efa6148c72421455cf0821e24e057aea403048cb4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Facts About Earth · web-f2bc7d45ab54f616 · 2027-01-02 · f3ff541f40eeb342494db19efa6148c72421455cf0821e24e057aea403048cb4",
+      "url": ""
+    },
+    {
+      "edition": "PMC13848322 · 2027-01-02 · f68c0f3e46a478c09e38755da973fda82180dfda3c9450ad4c21e3305ea88d26",
+      "id": "source-5b64ce026080129f25c4de39",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13848322.1/PMC13848322.1.xml",
+      "policy": {
+        "attribution": "Physical Links Between Weather in Space and Weather in the Lower Atmosphere · PMC13848322 · 2027-01-02 · f68c0f3e46a478c09e38755da973fda82180dfda3c9450ad4c21e3305ea88d26",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Physical Links Between Weather in Space and Weather in the Lower Atmosphere · PMC13848322 · 2027-01-02 · f68c0f3e46a478c09e38755da973fda82180dfda3c9450ad4c21e3305ea88d26",
+      "url": ""
+    },
+    {
+      "edition": "PMC12743051 · 2027-01-02 · 36fb0bdd668ca156966f7c9c40463b616149a3a2c34a4c57b7c85ac5cee0ef72",
+      "id": "source-7f0092836c40bd3c809ac6cc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12743051.1/PMC12743051.1.xml",
+      "policy": {
+        "attribution": "Redox Dynamics of the Atmosphere and Oceans Induced by the Paleoproterozoic Snowball Earth Events · PMC12743051 · 2027-01-02 · 36fb0bdd668ca156966f7c9c40463b616149a3a2c34a4c57b7c85ac5cee0ef72",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Redox Dynamics of the Atmosphere and Oceans Induced by the Paleoproterozoic Snowball Earth Events · PMC12743051 · 2027-01-02 · 36fb0bdd668ca156966f7c9c40463b616149a3a2c34a4c57b7c85ac5cee0ef72",
+      "url": ""
+    }
+  ],
+  "title": "Atmosphère",
+  "type": "Article"
+}

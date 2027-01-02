@@ -1,0 +1,88 @@
+{
+  "texts": {
+    "503f7ba266428e49733bd2e366b9da8bccb51ea0244e044d7b5939ed38317d72": [
+      [
+        190,
+        206,
+        "article-340daeba50d2fdc375abafec"
+      ],
+      [
+        269,
+        277,
+        "article-73059835c2b9a602faed9ea1"
+      ],
+      [
+        362,
+        367,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "067a984d057949950238c868eefe0c03636d9dc6527e7c98a86dd7155baf206d": [
+      [
+        193,
+        199,
+        "article-023c9b697325d866caa11c7e"
+      ]
+    ],
+    "189e7065bf47e7ef1d2f279d9d4e7666cf0afa70d50fcff1f537fe6e4e2b832f": [
+      [
+        331,
+        346,
+        "article-58c52931f0cdd98113d51075"
+      ],
+      [
+        433,
+        447,
+        "article-487d8733af44692245f15270"
+      ],
+      [
+        831,
+        842,
+        "article-9b7f9358aa880c6464d1f4f8"
+      ]
+    ],
+    "31d812ba4abd535a07ca678945d4aeb14476da30ebd2a46436dcf218f0d86f48": [
+      [
+        82,
+        96,
+        "article-15a885479a7fa3ed552e7d6b"
+      ],
+      [
+        377,
+        383,
+        "article-71a31c94263e7f2542823742"
+      ]
+    ],
+    "c102f324401b3c4c9ed9170907a35ce6e81e4891232acfd6c793e2193defee27": [
+      [
+        405,
+        411,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {
+    "067a984d057949950238c868eefe0c03636d9dc6527e7c98a86dd7155baf206d": [
+      [
+        712,
+        722,
+        "article-f67bca1ae0803b9e7c17f3b3"
+      ]
+    ],
+    "c102f324401b3c4c9ed9170907a35ce6e81e4891232acfd6c793e2193defee27": [
+      [
+        495,
+        505,
+        "article-f67bca1ae0803b9e7c17f3b3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Atmosphère",
+    "proper": false,
+    "forms": [
+      "Atmosphère",
+      "atmosphères"
+    ]
+  }
+}
