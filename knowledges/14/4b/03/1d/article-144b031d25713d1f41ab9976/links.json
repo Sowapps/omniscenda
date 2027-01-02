@@ -1,0 +1,33 @@
+{
+  "texts": {
+    "026a87fd36f9cdbe528490925ece0c97e3bf2487e0ba7c38acb70cf0212171c2": [
+      [
+        170,
+        180,
+        "article-f814792c88e73dab5aa2f525"
+      ],
+      [
+        263,
+        266,
+        "article-0a0ae00ff69d8198bbd3f2d2"
+      ]
+    ]
+  },
+  "refused": {
+    "026a87fd36f9cdbe528490925ece0c97e3bf2487e0ba7c38acb70cf0212171c2": [
+      [
+        134,
+        138,
+        "article-d5794b5001d9382743411ebe"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Anche simple",
+    "proper": false,
+    "forms": [
+      "Anche simple",
+      "anches simples"
+    ]
+  }
+}
