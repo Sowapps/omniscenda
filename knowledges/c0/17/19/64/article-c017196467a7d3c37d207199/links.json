@@ -49,6 +49,11 @@
   "refused": {
     "f5926daf8e5c8e4480dbe6ccb196c9124e2d125d17e10bac3d1d454c75a025d4": [
       [
+        150,
+        157,
+        "article-13479e94ba0b24cd0463db96"
+      ],
+      [
         984,
         986,
         "article-294728bb68b42cd1e309a1c1"
@@ -71,6 +76,13 @@
         755,
         764,
         "article-390f4faf50db1f92cf31362f"
+      ]
+    ],
+    "1c0067a9833e026905e5a4db5f6659340c4dd93d695bb066a7ad343fb24c20a4": [
+      [
+        161,
+        168,
+        "article-13479e94ba0b24cd0463db96"
       ]
     ]
   },
