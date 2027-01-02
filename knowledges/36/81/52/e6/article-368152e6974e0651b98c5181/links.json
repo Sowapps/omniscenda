@@ -1,9 +1,47 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "15ba74d812a578fe548fceb2c1686f874779fc031e4a12b50b86f1ea39ca9c8e": [
+      [
+        3,
+        13,
+        "article-9c47369176d011540b938129"
+      ],
+      [
+        413,
+        420,
+        "article-91e656393247976e8e5a4d70"
+      ]
+    ],
+    "a38ab6d4d29b3bff858fb7e12aeb20746c17e4efd893aa8c895807a8a466d651": [
+      [
+        113,
+        124,
+        "article-ae3235916d41251388c91fc7"
+      ]
+    ],
+    "0b17562e439014b2ee15fa28b01586874d57789d4f29bdd7f17697a3333c77f3": [
+      [
+        4,
+        17,
+        "article-dd1d874f607b0991915b085e"
+      ]
+    ]
+  },
+  "refused": {
+    "a38ab6d4d29b3bff858fb7e12aeb20746c17e4efd893aa8c895807a8a466d651": [
+      [
+        476,
+        483,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Figure de style",
+    "proper": false,
     "forms": [
+      "Figure de style",
+      "figures de style",
       "figure rhétorique",
       "figure de rhétorique"
     ]
