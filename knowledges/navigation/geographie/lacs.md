@@ -6,6 +6,7 @@
 
 - [Crater Lake](../../9a/84/82/d8/article-9a8482d82dafe99bf99ad4f9/README.md)
 - [Lac du Salagou](../../85/b0/e5/58/article-85b0e558b8e9210818e1ccbd/README.md)
+- [Lac endoréique](../../3e/6f/4a/67/article-3e6f4a67d152ea6fdcf0e84d/README.md)
 - [Lac Huron](../../d9/91/46/fc/article-d99146fcd691b7c78f901bae/README.md)
 - [Lac Michigan](../../f1/fa/96/92/article-f1fa96925deee379f7343acd/README.md)
 - [Lac Ontario](../../44/89/1f/cc/article-44891fcc1fa8f84f6514fad9/README.md)

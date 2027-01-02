@@ -12,3 +12,4 @@
 - [Voie lactée](../../9b/fc/a1/d6/article-9bfca1d6613742464270b5fc/README.md)
 - [Étoile](../../73/05/98/35/article-73059835c2b9a602faed9ea1/README.md)
 - [Étoile polaire](../../ff/20/28/f1/article-ff2028f136ea04ae269ccdda/README.md)
+- [Événement astronomique](../../7d/68/76/1a/article-7d68761a4613121d35f89f28/README.md)
