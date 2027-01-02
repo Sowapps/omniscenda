@@ -388,11 +388,16 @@ final class PagePaths
     /** A literal class from the reviewed definition. Never use a broad topic or a private choice. */
     public static function namingType(array $article, array $rules = []): ?string
     {
+        return self::resolvedType($article, $rules, ReviewedNames::acquired($article));
+    }
+
+    private static function resolvedType(array $article, array $rules, ?array $acquired): ?string
+    {
         $type = self::literalType($article, $rules);
-        if (!is_string($type) || ($rules && SlugRules::recognizes($rules, $type))) {
+        if ($rules && is_string($type) && SlugRules::recognizes($rules, $type)) {
             return $type;
         }
-        return ReviewedNames::binding($article) ?? $type;
+        return $acquired['fr'] ?? ReviewedNames::binding($article) ?? $type;
     }
 
     private static function literalType(array $article, array $rules): ?string
@@ -440,9 +445,11 @@ final class PagePaths
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new InvalidArgumentException('Unsupported page-path locale.');
         }
-        $title = self::normalizedText($article['title'] ?? null);
+        $acquired = ReviewedNames::acquired($article);
+        $display = $lang === 'en' ? ($acquired['title'] ?? $article['title'] ?? null) : ($article['title'] ?? null);
+        $title = self::normalizedText($display);
         $base = self::slug(strtr($title ?? '', ['+'=>' plus ', '#'=>' sharp ']));
-        $type = self::namingType($article, $rules);
+        $type = self::resolvedType($article, $rules, $acquired);
         $kind = self::slug($type);
         if ($base === null || $kind === null || preg_match('/\p{L}/u', $kind) !== 1
             || in_array($kind, ['article', 'subject', 'sujet', 'unknown', 'inconnu', 'unclassified', 'non-classé',
@@ -478,7 +485,7 @@ final class PagePaths
         }
 
         $configured = $rules ? SlugRules::resolve($rules,
-            array_replace($article, ['type'=>$type, 'title'=>$short ?? $article['title']]), $lang) : null;
+            array_replace($article, ['type'=>$type, 'title'=>$short ?? $display]), $lang) : null;
         if ($configured !== null) {
             $protected = true;
             if ($configured['candidate'] === null) {
@@ -489,6 +496,9 @@ final class PagePaths
         }
 
         $pair = ReviewedNames::pair($type, $lang);
+        if ($pair === null && $acquired !== null && $type === $acquired['fr']) {
+            $pair = [$type, $acquired['en']];
+        }
         if ($rules && $pair === null && !isset(self::KIND_LABELS[$kind])
             && !in_array($kind, ['film','film-de-cinéma','discipline-scientifique'], true)) {
             $diagnosis = 'unregistered-type';

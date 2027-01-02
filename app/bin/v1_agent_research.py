@@ -533,9 +533,12 @@ def figures(text):
     return " | ".join(re.findall(r"\d+(?:[., \u202f\u00a0]\d+)*", text)) or "No figures"
 
 
-def answer_schema(*, deferred=True):
+def answer_schema(*, deferred=True, naming=False):
     part = obj(text=TEXT, references=many(TEXT))
     gaps = dict(deferred=many(obj(section=TEXT, missing=TEXT, sources=many(TEXT), notice=TEXT))) if deferred else {}
+    if naming:
+        import title_naming
+        gaps["naming"] = title_naming.fields()
     return obj(lead=part, sections=many(obj(heading=TEXT,body=part)),
                sources=many(obj(source=TEXT, assessment=TEXT, role=TEXT)), limits=many(TEXT), unsafe=TEXT, **gaps)
 
@@ -545,7 +548,7 @@ def assignment(original, title, clinical=None, recover=None, completion_reason=N
     from v1_rules import PROOFS, self_review, writing_rules
     import v1_clinical
     import v1_recovery_leads
-    schema = answer_schema()
+    schema = answer_schema(naming=bool(meaning))
     if original is None:
         objective = (
             "Create a standalone encyclopedia article about the supplied public title. Establish "
@@ -614,6 +617,9 @@ def assignment(original, title, clinical=None, recover=None, completion_reason=N
         + "Respond only with the required JSON. An independent reader will judge your text by rules. Follow the review below "
         "on your complete draft before you answer. " + CLOSE + "When os_check names a defect in part-N, call os_repair with the repaired "
         "parts only instead of sending the whole text a second time. \n\n" + self_review())
+    if meaning:
+        import title_naming
+        task += title_naming.AUTHOR
     subject["rules"] = writing_rules(dict(clinical=clinical), original)
     if clinical:
         subject["leads"] = clinical["leads"]
@@ -1075,7 +1081,7 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
         limit = exhausted(study, 1, first=True, stage="draft")
         require(not limit, f"No first draft within the allowance: {limit}.", 409)
         study.save(authorizedOriginal=digest(original), citationReader=True)
-        desk.offer(answer_schema(), lambda article: examined(study, desk, original, article), whole=True,
+        desk.offer(answer_schema(naming=bool(state.get("meaning"))), lambda article: examined(study, desk, original, article), whole=True,
                    attempts=lambda: earlier(state) + desk.history)
         desk.complete = desk.final
         if checkpoint:

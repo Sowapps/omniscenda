@@ -72,6 +72,31 @@ final class ReviewedNames
         return $key === null ? null : (self::data()['bindings'][$key] ?? null);
     }
 
+    /** A public navigation label never supplies or translates editorial prose. */
+    public static function acquired(array $row): ?array
+    {
+        if (($row['type'] ?? null) !== 'Article' || empty($row['_leadRefs']) || !is_array($row['_leadRefs'])
+            || !is_string($row['title'] ?? null) || !is_string($row['lead'] ?? null) || trim($row['lead']) === ''
+            || !isset($row['id']) || !class_exists(SubjectNavigation::class)) {
+            return null;
+        }
+        $item = SubjectNavigation::row((string)$row['id']);
+        $labels = $item['naming'] ?? null;
+        if (!is_array($labels) || ($item['title'] ?? null) !== $row['title']
+            || ($labels['proof'] ?? null) !== hash('sha256', $row['title']."\n".mb_substr($row['lead'], 0, 320))) {
+            return null;
+        }
+        foreach (['title','fr','en'] as $name) {
+            $value = $labels[$name] ?? null;
+            if (!is_string($value) || trim($value) !== $value || $value === ''
+                || mb_strlen($value) > ($name === 'title' ? 160 : 63)
+                || preg_match('~[\p{C}\p{Zl}\p{Zp}/<>]|://~u', $value) !== 0) {
+                return null;
+            }
+        }
+        return $labels;
+    }
+
     /** Return both labels when the English spelling has a unique French meaning. */
     public static function pair(string $type, string $language): ?array
     {

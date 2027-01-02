@@ -25,9 +25,10 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue_tree as tree  # noqa: E402
 import knowledge_destinations as destinations  # noqa: E402
+import knowledge_naming  # noqa: E402
 from v1_layout import faithful, texts, digest as layout_digest  # noqa: E402
 from knowledge_edition import (compact, compose, content, described, digests_of, Dossier, few, folded, Light, read_by, readable, Reading,  # noqa: E402
-                               named, REGISTRY, sha, Shelf, stored, written_by)
+                               named, REGISTRY, SIDE, sha, Shelf, stored, written_by)
 from v1_core import Problem  # noqa: E402
 from catalogue_navigation import _plain as written  # noqa: E402
 from v1_links import browsed, joined, kept, verified  # noqa: E402
@@ -115,7 +116,7 @@ def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout
 
 def withdraw(dossier):
     """A withdrawal travels as a statement. An absence never means one."""
-    meta = {key: value for key, value in dossier.meta.items() if key not in ("files", "reason")}
+    meta = {key: value for key, value in dossier.meta.items() if key not in ("files", "reason", "naming")}
     if not dossier.withdrawn:
         meta["accepted"] = seals(dossier)
     meta = dict(meta, status="withdrawn", files={})
@@ -136,6 +137,7 @@ def unpack(identity, files):
         need("clinical" not in meta or type(meta["clinical"]) is bool, "invalid clinical level")
         need("meaning" not in meta or isinstance(meta["meaning"], str) and 0 < len(meta["meaning"]) <= 300, "invalid meaning")
         if meta["status"] == "withdrawn":
+            need("naming" not in meta, "withdrawn naming evidence")
             nav = meta.get("navigation", {})
             need(isinstance(nav, dict) and nav.keys() <= {"binding"} and (
                 "binding" not in nav or destinations.ID.fullmatch(nav["binding"])), "invalid withdrawal")
@@ -167,6 +169,8 @@ def unpack(identity, files):
                     raise Refused("invalid layout positions") from error
         if "navigation" in meta:
             destinations.validate(meta["navigation"], entry["article"])
+        if "naming" in meta:
+            knowledge_naming.validate(meta["naming"], entry["article"])
         if "links.json" in listed:
             try:
                 verified(identity, entry["article"], json.loads(listed["links.json"]))
@@ -217,6 +221,11 @@ def together(one, other):
     if one.withdrawn or other.withdrawn or one.entry != other.entry:
         return one
     result = linked(one, joined(one.links, other.links)) if one.links != other.links else one
+    if "naming" in other.meta:
+        need(one.meta.get("naming", other.meta["naming"]) == other.meta["naming"], "Conflicting naming reviews")
+        if "naming" not in result.meta:
+            meta = dict(result.meta, naming=other.meta["naming"])
+            result = unpack(one.identity, result.files | {"exchange.json": tree.encode(meta)})
     before = one.meta.get("navigation", {})
     nav = destinations.merged(before, other.meta.get("navigation", {}))
     return navigated(result, nav) if nav != before else result
@@ -242,6 +251,8 @@ def carried(former, dossier):
     unknown = {name: raw for name, raw in former.files.items()
                if not KNOWN.fullmatch(name) and name.removeprefix("assets/") not in former.assets and name not in dossier.files}
     fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key not in ("reason", "navigation")}
+    if "naming" in fields and former.entry != dossier.entry:
+        fields.pop("naming")
     if former.meta.get("navigation"):
         retained = destinations.retained(former, dossier.entry["article"])
         if retained:
@@ -320,7 +331,7 @@ class Catalogue:
 
     def described(self, known, changed, *, files=None, site=None):
         """One row for each knowledge, in order. A row already `known` serves again unless its knowledge changed."""
-        side = {name: json.loads(self.optional(f"{name}.json") or b"{}") for name in ("to-complete", "clinical", "meanings", "references")}
+        side = {name: json.loads(self.optional(f"{name}.json") or b"{}") for name in ("to-complete", *SIDE)}
         used, rows, owners = {"omniscenda"}, {}, {row["meta"]["filename"]: key for key, row in known.items() if key not in changed}
         for name in self.listed:
             if name not in owners:
@@ -346,7 +357,7 @@ class Catalogue:
             mark = side["to-complete"].get(key, {})
             rows[key] = described(self.packed(key, entry, group=place[1].decode() if place else "catalogue/non-classe", alias=alias, filename=name,
                                               mark=mark.get("reason") if mark.get("revision") == article["revision"] else None,
-                                              extra={field: side[of][key] for field, of in (("clinical", "clinical"), ("meaning", "meanings"), ("navigation", "references")) if key in side[of]}), seals)
+                                              extra={field: side[of][key] for of, field in SIDE.items() if key in side[of]}), seals)
         tree.require(rows and len(rows) == len(self.listed), "Repository inventory mismatch.")
         return dict(registry=REGISTRY, folder=self.path.name, by=written_by() if files is not None else "", site=site, files=digests_of(self.path) if files is None else files, rows=rows)
 
@@ -370,7 +381,7 @@ class Catalogue:
     def read_whole(self, key):
         meta = self.registry["rows"][key]["meta"]
         dossier = self.packed(key, self._entry(key), group=meta["group"], alias=meta["alias"], filename=meta["filename"], mark=meta.get("reason"),
-                              extra={name: meta[name] for name in ("clinical", "meaning", "navigation") if name in meta})
+                              extra={name: meta[name] for name in SIDE.values() if name in meta})
         meta = dict(dossier.meta, origin=self.origin)
         return Dossier(key, meta, dossier.entry, dossier.assets, dossier.layout, dossier.files | {"exchange.json": tree.encode(meta)})
 
@@ -452,7 +463,7 @@ class Catalogue:
 @cache
 def judged_by():
     """The code that accepts a knowledge of the branch. What it said of the same bytes stays true while it does not change."""
-    names = ("knowledge_exchange.py", "knowledge_edition.py", "knowledge_destinations.py", "catalogue_tree.py", "catalogue_delivery.py", "v1_links.py")
+    names = ("knowledge_exchange.py", "knowledge_edition.py", "knowledge_destinations.py", "knowledge_naming.py", "catalogue_tree.py", "catalogue_delivery.py", "v1_links.py")
     return sha(b"\0".join((Path(__file__).with_name(name)).read_bytes() for name in names))
 
 
@@ -484,15 +495,10 @@ def assemble(dossiers, project, *, contribution_link=True):
     files |= {f"links/{key}.json": d.files["links.json"] for key, d in shown.items() if "links.json" in d.files}
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
     files["to-complete.json"] = marks_file(marks)
-    clinical = {key: d.meta["clinical"] for key, d in shown.items() if "clinical" in d.meta}
-    if clinical:
-        files["clinical.json"] = tree.encode(clinical)
-    meanings = {key: d.meta["meaning"] for key, d in shown.items() if "meaning" in d.meta}
-    if meanings:
-        files["meanings.json"] = tree.encode(meanings)
-    navigation = {key: d.meta["navigation"] for key, d in shown.items() if d.meta.get("navigation")}
-    if navigation:
-        files["references.json"] = tree.encode(navigation)
+    for stem, field in SIDE.items():
+        rows = {key: d.meta[field] for key, d in shown.items() if field in d.meta}
+        if rows:
+            files[stem + ".json"] = tree.encode(rows)
     files.update(destinations.projections(dossiers))
     gone = {key: d.meta for key, d in sorted(dossiers.items()) if d.withdrawn}
     if gone:
