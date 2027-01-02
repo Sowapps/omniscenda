@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "L’Antiquité est la période historique qui suit la Préhistoire et précède le Moyen Âge dans la périodisation occidentale.",
+  "navigation": {
+    "trails": {
+      "source-67cd04a60106f7609de43932": {
+        "passage": "paragraph 11"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "histoire/civilisations",
+  "alias": "antiquite",
+  "filename": "article-e1ff33ebe87fcc290724caca.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ea357bdcc76f29ab107403f828fd451cdb22942e7e1d69b1213eeef31cd68a57",
+    "layout.json": "4221b0ffb2f838fd938dcc17b5757a0414cae6e11add78b6bc7dd6eec0ec206b",
+    "links.json": "59b14e45cbed41bcc77f683b8da4b00b6bfea04ce3ce50d488583d23bfb53bca",
+    "record.json": "f041e2e430b3d874eb996fbdf223d15abea360d7ff61076c3d4a7baa3418be59"
+  }
+}
