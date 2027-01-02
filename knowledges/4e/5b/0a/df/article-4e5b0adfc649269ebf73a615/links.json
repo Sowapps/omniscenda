@@ -42,7 +42,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "cbdeb4bb8c22250e4826d555212b0e3cdb5da4d7cc528de1b7d59a767944cbe0": [
+      [
+        687,
+        697,
+        "article-3a8ed90c5ca86f53ee725b53"
+      ]
+    ]
+  },
   "names": {
     "title": "Dionée attrape-mouche",
     "proper": false,
