@@ -1,9 +1,63 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "dc3a3df30106478347e958d3f6820abd9604b8f96b7a2a9dd71156d59e9be27f": [
+      [
+        156,
+        162,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ],
+    "244eeb4eba20259c9c3bcf107c75ec131637eac37d7322d4f35430a49e6eda47": [
+      [
+        18,
+        26,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "0782d25b0d91ec3a95762d10648deffe3d02138e496678d172979d51c43ebd3a": [
+      [
+        370,
+        377,
+        "article-b1bfda279b4e8b51560da730"
+      ],
+      [
+        634,
+        644,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "refused": {
+    "0782d25b0d91ec3a95762d10648deffe3d02138e496678d172979d51c43ebd3a": [
+      [
+        282,
+        288,
+        "article-50c0e44979242ee880c9e7ad"
+      ],
+      [
+        576,
+        582,
+        "article-50c0e44979242ee880c9e7ad"
+      ]
+    ],
+    "fbf3984a5fa9e39b225dc67dc9d252821b698142b78c5b4918e0adc0ab4acde6": [
+      [
+        407,
+        412,
+        "article-9857811e351850e21cf214e3"
+      ],
+      [
+        577,
+        582,
+        "article-9857811e351850e21cf214e3"
+      ]
+    ]
+  },
   "names": {
     "title": "Analyse mathématique",
+    "proper": false,
     "forms": [
+      "Analyse mathématique",
       "analyse"
     ]
   }
