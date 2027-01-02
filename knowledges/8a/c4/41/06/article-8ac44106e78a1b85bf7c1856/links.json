@@ -1,0 +1,75 @@
+{
+  "texts": {
+    "90cb2bcddd5f87d1408c1f809b98d2768689a95860d650f6a0b2c45903b6f9d7": [
+      [
+        61,
+        77,
+        "article-b38a392d951beed8620ff46d"
+      ],
+      [
+        209,
+        212,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        283,
+        289,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        370,
+        379,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "8d8074d0ba9499d41ebd27cf7325d04fa2441f36bbd68311c116154418f3a2c2": [
+      [
+        199,
+        202,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "799db41c0b6b257457ef1a1fff97e35728c496cf23290244627ab3a0bd4ea570": [
+      [
+        4,
+        17,
+        "article-a254445d87e5bbb2d5f752b0"
+      ]
+    ]
+  },
+  "refused": {
+    "90cb2bcddd5f87d1408c1f809b98d2768689a95860d650f6a0b2c45903b6f9d7": [
+      [
+        176,
+        184,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "8d8074d0ba9499d41ebd27cf7325d04fa2441f36bbd68311c116154418f3a2c2": [
+      [
+        618,
+        625,
+        "article-13479e94ba0b24cd0463db96"
+      ],
+      [
+        928,
+        936,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "799db41c0b6b257457ef1a1fff97e35728c496cf23290244627ab3a0bd4ea570": [
+      [
+        1118,
+        1123,
+        "article-2845e0bed96647f473a2539f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Annotation des données biologiques",
+    "proper": false,
+    "forms": [
+      "Annotation des données biologiques"
+    ]
+  }
+}
