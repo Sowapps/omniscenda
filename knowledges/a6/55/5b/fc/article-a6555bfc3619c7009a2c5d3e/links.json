@@ -6,9 +6,29 @@
         14,
         "article-8d9a378860deb341fee9229b"
       ]
+    ],
+    "3873f99acca45da991909f278c23da8648a8dbf9545a53e66ae3abb9ee5b4bc9": [
+      [
+        33,
+        55,
+        "article-390f4faf50db1f92cf31362f"
+      ],
+      [
+        63,
+        75,
+        "article-978a82c709e98c53bb673930"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "8f17725b2b867d4077373cf3100c188424512a7227584e2e6b0e1e87ab6f757d": [
+      [
+        532,
+        541,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ]
+  },
   "names": {
     "title": "Écriture cunéiforme",
     "proper": false,
