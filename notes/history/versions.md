@@ -4,6 +4,7 @@ The [rule](../../docs/governance/README.md#version-numbers) says how a number is
 
 | Version | State | Date | What it brings |
 | --- | --- | --- | --- |
+| v1.7.0-r10 | FORGE candidate | 2 January 2027 | Shared terminology, reviewed bilingual slugs and distinct examination and verification receipts. [Rehearsal](#reviewed-terms). No production release. |
 | v1.7.0-r9 | FORGE candidate | 2 January 2027 | Bilingual slug coverage and migration checks, qualified short names and bounded queue handoff. No production release. [Checks](#slug-verification) |
 | v1.6.0 | Stable, in production | 30 December 2026 | Reader performance, questions, publication recovery, ancestry and links to published or pending subjects |
 | v1.6.0-r4 | Included in v1.6.0 | 30 December 2026 | Reconcile reviewed references with published and pending subjects |
@@ -23,6 +24,14 @@ Production was confirmed on 30 December at commit `6adfec7d7f3d6e88d5018acfd0e8b
 At release, nine of fourteen planned development items were recorded as delivered. Five remain [open against their original scope](../../docs/specifications/target/progress.md). T01 and T02 cover structured facts and typed relations, T09 concerns conflict resolution inside the application, T24 concerns commit and push coverage, and D25 concerns writing cost at equal quality. The deployed release did not establish these complete outcomes. T26 stays open for tracking the last modification of each component.
 
 The working number 1.6.1 currently covers documentation planning. It conveys no stable tag, production change or assignment of the remaining product features.
+
+## Reviewed terms
+
+The candidate replayed three untyped titles on two isolated installations in opposite order. The writer and independent reader responses were simulated. This checks how OS carries a decision through publication. It cannot measure a live writer’s accuracy.
+
+The 130 reference cases gave stable results in both orders. Of these, 34 matched the proposed spelling, 66 returned a different proposal and 11 remained open as expected. Another 19 lacked a supported short name or a valid municipal code. A separate replay supplied synthetic evidence for those 19 without changing the original results.
+
+The disposable migration matched all 1,894 proposed French and English slugs across 947 subjects after reconciling one optical class with the installed definitions. Reversal and a second application passed. Keep the [live report procedure](../../tools/dev/naming/README.md) separate from the rehearsal.
 
 ## Slug verification
 
