@@ -1,0 +1,46 @@
+{
+  "texts": {
+    "971024fa3c447f4da55a2c1e6f3e90312c07f288b788745930a2283d8e6f4eb7": [
+      [
+        92,
+        98,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        225,
+        246,
+        "article-cd81b09eb6a30b032dfe5954"
+      ]
+    ],
+    "899ca531e3aaa15ef6b130729b1996ab13b14bd71f6fba243ff89191f1d57cc7": [
+      [
+        59,
+        64,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "b0d895294cfe7e9fca7afcc5e648733b82ab31a242a3bd6d62f4faf429fc01b9": [
+      [
+        223,
+        238,
+        "article-85a6060939fd9391693b4280"
+      ]
+    ],
+    "d18cf98b04f30a06971b605ed0e1702e7b06179f0c53f2167dace8c02cd5719f": [
+      [
+        72,
+        76,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Calendrier solaire",
+    "proper": false,
+    "forms": [
+      "Calendrier solaire",
+      "calendriers solaires"
+    ]
+  }
+}
