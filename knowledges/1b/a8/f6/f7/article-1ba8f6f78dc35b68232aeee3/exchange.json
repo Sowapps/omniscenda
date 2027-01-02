@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "Le bassin méditerranéen est la région géographique qui réunit la mer Méditerranée et les terres qui la bordent en Europe, en Afrique et en Asie.",
+  "navigation": {
+    "trails": {
+      "source-f293dfebb6a6cc6285ba83df": {
+        "passage": "PMC2914016 abstract 1",
+        "pmc": "PMC2914016",
+        "doi": "10.1371/journal.pone.0011842",
+        "journal": "PLoS ONE",
+        "year": "2010"
+      },
+      "source-e112e3abbe1a026510dc123d": {
+        "via": "europepmc",
+        "passage": "PMC11423897 abstract 1",
+        "pmc": "PMC11423897",
+        "doi": "10.1126/sciadv.adp1134",
+        "journal": "Science Advances",
+        "year": "2024"
+      },
+      "source-b7b20d27bf44e16bef34dea0": {
+        "via": "europepmc",
+        "passage": "PMC5055673 body 2",
+        "pmc": "PMC5055673",
+        "doi": "10.1186/s12898-016-0099-3",
+        "journal": "BMC Ecology",
+        "year": "2016"
+      },
+      "source-bcf37855bc81e41d515784dd": {
+        "via": "europepmc",
+        "passage": "PMC4035294 body 6",
+        "pmc": "PMC4035294",
+        "doi": "10.1371/journal.pone.0098355",
+        "journal": "PLoS ONE",
+        "year": "2014"
+      },
+      "source-59efbe1d6ba52076cd8d2596": {
+        "via": "europepmc",
+        "passage": "PMC9891896 abstract 1",
+        "pmc": "PMC9891896",
+        "doi": "10.1007/s11269-023-03444-w",
+        "journal": "Water Resources Management (Dordrecht, Netherlands)",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/regions",
+  "alias": "bassin-mediterraneen",
+  "filename": "article-1ba8f6f78dc35b68232aeee3.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "657e6072fe49a350e2ecf59573433c9273123ad83e089c35cecd7ba5ffaa1e90",
+    "layout.json": "7984630080ec05119e25ec5efe02dfa37605b222b4b43df12df50ce6f5416da7",
+    "links.json": "863c11989b0e6f3d9fe2ff22dbcf2c151e7133950c1f7fe8b3f805119beb4539",
+    "record.json": "ed777398d80420fad26452f92f01b08507077c530ffaab1c7c56a6fdcd7102d6"
+  }
+}
