@@ -1,5 +1,7 @@
 # Application manual
 
+Start with [terminology](terminology.md) for [translation and editorial review](translation.md), [slug decisions](naming.md) and [interface language](interface-language.md).
+
 Use the [transport guide](transport.md) for authentication and error handling. Paths are relative to the application root. The live contract is available without a key at `/docs`. All examples are local.
 
 | Task | Operator or developer | Browser |

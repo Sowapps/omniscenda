@@ -38,7 +38,7 @@ def signature():
     decisions = sp.check_output([sys.executable, '-IB', str(ROOT/'app/bin/v1_public.py'), str(HOME)],
                                 cwd=ROOT/'app', timeout=60, env={'PATH': os.defpath})
     h = hashlib.sha256(decisions)
-    for path in (BOOKS/'current', HOME/'data/state.json', DATA/'reviewed.json'):
+    for path in (BOOKS/'current', HOME/'data/state.json', DATA/'reviewed.json', DATA/'examined.json'):
         stat = path.stat() if path.exists() else None
         h.update(str((stat.st_ino, stat.st_mtime_ns, stat.st_size) if stat else None).encode())
     for path in sorted((ROOT/'app/src/PrivateV1').glob('*')):
@@ -97,10 +97,15 @@ def build(action):
     snapshot = json.loads(inspect())
     review = DATA / 'reviewed.json'
     receipts = json.loads(review.read_bytes()) if review.exists() else {}
+    examination = DATA / 'examined.json'
+    examined = json.loads(examination.read_bytes()) if examination.exists() else {}
     history = DATA / 'review-history.json'
     seen = set(json.loads(history.read_bytes())) if history.exists() else set()
     for row in snapshot['rows']:
         row['verified'] = row['reason'] == 'clear' and receipts.get(row['id']) == row['seal']
+        row['examined'] = examined.get(row['id']) == row['seal']
+        if examination.exists():
+            row['verified'] = row['verified'] and row['examined']
         if row['verified']:
             seen.add(row['id'])
         row['previouslyVerified'] = row['id'] in seen

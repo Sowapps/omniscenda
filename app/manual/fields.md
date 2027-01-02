@@ -62,6 +62,8 @@ Values can be booleans, signed 64-bit integers or strings. Use decimal strings f
 
 ## Revisions and language
 
+Use the [translation review](translation.md) for wording and evidence.
+
 The original is the value in the proposal's `locale`, either `en` or `fr`. Supply each translation as its own variant. A field and locale identify one variant, with case-insensitive locale matching. Supported fields are `title`, `lead`, `type`, `granularity`, `section.<id>.heading`, `section.<id>.text` and the nonempty text members `label`, `reason` and `value` of `fact.<id>`. Numeric, boolean and date literals retain their original value. A variant can cite additional evidence. The proposal's original field evidence also applies.
 
 On P06, omitted optional fields carry forward. Empty arrays replace the corresponding facts, sections or variants with empty lists. Null clears `category`, `date` or `granularity`. An explicit sections list supplies the article body. Omit it on a new rich draft to use ordinary assertion sections. A replacement can keep a previously explicit empty sections list. Use the usual replacement statement and sources on P06. Previously generated assertions are server-managed. Include fresh variant entries when changing an original value, its field evidence or its locale. A revised proposal requires fresh review even when the variant text carries forward.

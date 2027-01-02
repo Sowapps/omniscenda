@@ -40,6 +40,7 @@ class Row:
     verified: bool
     previously_verified: bool = False
     languages: tuple = ()
+    examined: bool = False
 
     @property
     def diagnoses(self):
@@ -155,7 +156,8 @@ def parse_snapshot(data, label):
             langs = record.get("languages", [])
             if not isinstance(langs, list) or len(langs) not in (0, 2) or not all(isinstance(v, str) for v in langs):
                 raise ValueError
-            rows[key] = Row(title, fr, en, reason, verified, record.get("previouslyVerified") is True, tuple(langs))
+            rows[key] = Row(title, fr, en, reason, verified, record.get("previouslyVerified") is True, tuple(langs),
+                            record.get("examined") is True)
         return Snapshot(edition, observed, rows)
     except (ValueError, KeyError, OverflowError, OSError):
         raise ValueError(f"{label} is not a valid observation.") from None
@@ -285,6 +287,8 @@ def render_record(record):
         if slug.strip() else f"<div><dt>{lang}</dt><dd>Non mesuré</dd></div>"
         for lang, slug in zip(("FR", "EN"), row.slugs)
     )
+    if row.examined:
+        flags.append("Termes examinés")
     badge = "".join(f"<span>{flag}</span>" for flag in flags)
     return f"""<li class="record" data-cause="{record.cause}" data-causes="{causes}" data-scope="{record.scope}"
     data-regression="{str(record.regression).lower()}">
@@ -404,6 +408,7 @@ def render(baseline, current):
     present = [record.now for record in records if record.scope == "baseline"]
     stable = sum(row.stable for row in present)
     verified = sum(row.reviewed for row in present)
+    examined = sum(row.examined for row in present)
     clear = sum(row.cause == "clear" for row in present)
     absent = sum(record.scope == "absent" for record in records)
     regressed = sum(record.regression for record in records)
@@ -450,13 +455,15 @@ def render(baseline, current):
       <li>Stables avec alerte <strong>{ratio(stable - clear, total)}</strong></li>
       <li>À corriger <strong>{ratio(len(present) - stable, total)}</strong></li>
       <li>Vérifiées <strong>{ratio(verified, total)}</strong></li>
+      <li>Termes examinés <strong>{ratio(examined, total)}</strong></li>
       <li>Absences <strong>{ratio(absent, total)}</strong></li>
       <li>Régressions à examiner <strong>{ratio(regressed, total)}</strong></li>
       <li>Ajouts <strong>{len(arrivals)}</strong>{arrival_stable} stables · {arrival_reviewed} vérifiées</li>
     </ul>
     <p class="notes">Référence du {time_element(baseline.observed, paris)} · Édition
     <bdi>{escape(baseline.edition)}</bdi> · {total} fiches, dont {baseline_stable} stables et {baseline_reviewed}
-    vérifiées à l’origine. Les fiches vérifiées sont incluses dans le total sans alerte.</p>
+    vérifiées à l’origine. Un examen linguistique peut encore appeler une correction. La vérification
+    couvre aussi les deux slugs et leurs anciens liens.</p>
     <p class="notes">Une régression à examiner signale un changement de slug non vérifié ou une perte de stabilité
     ou de vérification. Les absences restent dans la référence et les ajouts sont comptés à part.</p>
   </section>

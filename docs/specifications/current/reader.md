@@ -1,5 +1,11 @@
 # Reading and retrieval
 
+## Terminology and translation guidance
+
+The [shared terminology guide](../../../app/manual/terminology.md) links the [translation](../../../app/manual/translation.md), [interface](../../../app/manual/interface-language.md) and [slug](../../../app/manual/naming.md) procedures. Each covers worked decisions and counterexamples. Prompt version 16 supplies the shared usage check through R7 to authors, correcting authors and independent readers. The earlier reading rules remain available to existing ledgers. This wording check alone cannot certify a slug.
+
+## Reading a subject
+
 In v1.6.0-r2 a [reviewed subject](links.md#pending-subjects-in-v160-r2) has a public address under the reading language and `/sujet/`. The edition supplies the visible incoming references. A source view links back to passages that cite it. For a recognized PubMed Central XML deposit, the page distinguishes a readable copy from the consulted file. The journal and DOI, document locator and discovery channel depend on an exact [receipt match](../../../app/tests/knowledge-trails.py). A read locator identifies a consulted passage. It does not by itself establish the support for every claim. Unknown discovery remains explicit.
 
 Start with [the wiki](wiki.md) and [reading operations](../../../app/manual/reader.md). Resolve a title, alias, homonym or exact ID in one authorized snapshot. Keep that snapshot through article, citation, traversal and comparison requests where the interface accepts it. Inspect the effective language and fallback for each field. Restrict results, snippets, counts, links and historical revisions according to current access. Avoid treating an empty search as evidence that a private item exists.

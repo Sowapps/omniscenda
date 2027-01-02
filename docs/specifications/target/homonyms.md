@@ -4,6 +4,12 @@
 
 ### Catalogue acceptance
 
+Keep the specific public title and type sufficient for navigation names across projections. Do not narrow that type using non-exportable evidence. Preserve unrelated public decisions on partial vocabulary updates.
+
+The [public name binding and examination counts](../current/wiki.md#forge-monitoring) support this review. A receipt must still be backed by an independent meaning check and by verification of route ownership on the exact edition.
+
+For existing subjects with no translated text, a reviewed English navigation name may accompany a matching public binding. Invalidate it on loss of the binding evidence. Keep English usage distinct from a missing name even when the words match French. Never expose a translation of a restricted proof, identifier or private heading through this mechanism.
+
 Track original subjects and later arrivals independently. A stable link in both languages is not a semantic review. At a fixed, authenticated Share link report reviewed, stable but flagged, unresolved and changed records by cause, including losses, observation time and stale snapshots. Keep the denominator and show absolute counts in every progress report. Keep internal identifiers, sources and host data private. A missing measurement must not turn into a success.
 
 OS may reuse a reviewed bilingual classification tied to the exact public subject evidence. For a reader-only record, keep a specific public type. An exact reviewed subject in a matching published navigation group can have an explicit public class in the naming vocabulary. Never derive it from a restricted lead, fact, locator or partial title. A different group, title or public type invalidates the association. A change back to an unclassified record must behave like withdrawal of a group. Remove a lost public class from automatic reader destinations, retaining previous ownership. Resolve English classes back into French only when the correspondence is unambiguous.
@@ -18,7 +24,28 @@ A successful navigation check requires the same complete set of subjects in both
 
 Verify every baseline subject in both languages, old links, history, Markdown, exports and search, alongside focused visual checks. Repeat after correction and prove reversibility. Keep unresolved records in the total with a reason and a next step. Close the subject only when coverage and future checks pass together. Preserve both the initial test inputs and separate trials of added evidence. Record deliberate abstentions, alternative spellings and mismatches separately.
 
+### Discriminating criteria for slug review
+
+Keep the [reproducible title replay](../current/wiki.md#evidence-and-first-arrivals) separate from measurements of live editorial judgement. Require identical outcomes on separate installations, including loss of evidence and a deliberately shared term.
+
+Apply the [naming decision](../../decisions/README.md#campaign-continuity-and-portable-addresses) to existing records, first publication, import and correction. Give the author and independent reviewer the same checklist. The author supplies the intended meaning, supported names and classification evidence. OS applies the versioned rules. The reviewer must be able to challenge the result without the operator inspecting samples.
+
+1. **Identity.** Identify the subject from its definition and sources. Compare alternative names for the same subject and other meanings of the same name. Distinguish an individual, a class and the study of that class.
+2. **Type reuse.** Check registered types, synonyms and applicable classification references before proposing a type. Record separately a missing input, a known type missed by the resolver, ambiguous evidence and a genuinely missing class. A generic record label proves none of these. For organisms check the taxon and rank against an appropriate reference. A behaviour alone cannot establish a taxonomic group.
+3. **Discriminating criteria.** Keep the required type and all mandatory identifiers for its family. For every extra qualifier, name the competing meaning or documented rule that requires it. Remove it in a comparison and show which distinction is lost. Reject redundant wording even when true. A social habit alone does not distinguish the domestic bee from another meaning of its name. An empty local catalogue cannot justify dropping a required municipal code.
+4. **Established usage in each language.** Apply the [shared terminology guidance](reader.md#terminology-and-translation-guidance) separately to the title, type and qualifiers for the same subject. Neither identical slugs nor a missing translation field alone proves an error.
+5. **Uniqueness and stability.** Compare normalized candidates against primary slugs, reservations and historical aliases in each language. Reject ownership changes. Check the same subject alone, with homonyms in reverse order and on a second installation. Repeat after correction and verify old links, length, reader and export rights.
+6. **Review result.** Show the outcome and reason per criterion, subject and language. Distinguish passed, failed, unresolved and inapplicable checks. A missing check or an unresolved fallback cannot earn a completed review. Report collisions separately from wording or translation defects. Preserve acquisition and route ownership while a correction is pending.
+
+Qualify the checklist through the ordinary acquisition workflow on previously unseen subjects, including a definition that does not start with “X is a…”. Demonstrate that reusable types and established names in each language reach publication without per-subject manual mappings. Check the resulting slugs in the full catalogue. The [commissioned naming exchange](../current/wiki.md#evidence-and-first-arrivals) carries navigation labels. Continue qualifying classification authorities by domain and measure how often a correction needs fresh evidence.
+
 ### Maintaining types and slugs
+
+Apply the [curated class reductions](../current/wiki.md#evidence-and-first-arrivals) independently of a reviewer's ability to notice an unnecessary adjective. Qualify new reductions against counterexamples before extending this list.
+
+Preserve the [exchange precedence](../current/wiki.md#evidence-and-first-arrivals) across changes to naming rules. A disagreement over labels for identical content must be diagnosable without holding up the content.
+
+For a commissioned title carry the author's proposed class, source support and established language forms into the independent check against the actual public subject. Reuse that check without a new model turn. Preserve an explicit unresolved outcome in private diagnostics when evidence is inadequate. A reviewed naming label is navigation metadata. It grants no translation rights over source material. Require a matching public projection, invalidate stale evidence, and keep editorial text and rights unchanged. Reuse the type registry before proposing additions. Verify first publication, exchange, reinstall, correction and withdrawal.
 
 The [current implementation](../current/wiki.md#portable-subject-addresses) covers the local type registry, first arrivals, reviewed corrections and reversals. Preserve the same validation, including stable fact identifiers, across local edits, transfers and future administration clients. Keep the following acceptance criteria for every extension.
 
@@ -62,6 +89,8 @@ Compare independent instances populated in opposite orders, alias pairs, ambiguo
 The [exchange chapter](exchange.md) covers the acquisition by title and [linked knowledges](links.md) the names inside a text.
 
 ## Acceptance criteria by request
+
+Replay the portable vocabulary on a fresh instance and compare it with the approved literal definitions enabled. Investigate any divergence before changing a public link.
 
 | ID | Check |
 | --- | --- |

@@ -112,20 +112,26 @@ def told_apart(dossiers, title, meaning, forms, invoke, usage, apart=()):
     return known
 
 
-def checked(folder, article, meaning, invoke):
+def checked(folder, article, meaning, invoke, offer=None):
     """The last question before a publication. Its answer and its cost are kept, so that a delivery tried again never pays it twice."""
-    path, text = Path(folder) / "subject.json", tree.DELIVERY["sha"](tree.encode([meaning, article]))
+    import title_naming
+    inputs = [meaning, article] + ([offer] if offer else [])
+    path, text = Path(folder) / "subject.json", tree.DELIVERY["sha"](tree.encode(inputs))
     row = json.loads(path.read_bytes()) if path.exists() else {}
     if row.get("text") != text:
-        usage = {}
+        usage, verdict = {}, {}
         try:
-            other = subjects.treated(article, meaning, invoke, usage)
+            other = subjects.treated(article, meaning, invoke, usage, naming=offer, verdict=verdict)
         except (RuntimeError, TimeoutError) as error:
             raise failed_check("subject verification", error) from None
         row = dict(text=text, other=other, tokens=(usage.get("total_tokens") or 0) + row.get("tokens", 0))
+        row["namingReview"] = verdict or {"reason": "No supported naming proposal or verdict"}
+        row["naming"] = title_naming.accepted(offer, verdict)
+        if offer and not row["naming"] and offer["registered"] not in (None, offer["labels"]["en"]):
+            row["namingReview"]["registryConflict"] = True
         private(path, row)
     need(row["other"] is None, f"The text treats another subject and stays unpublished: {row['other']}")
-    return row["tokens"]
+    return row["tokens"], row.get("naming")
 
 
 def accepted(home, key, number):
@@ -387,8 +393,10 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
                 if total:
                     aggregate["total_tokens"] = total
 
+    naming = None
     if meaning:
-        subject_tokens = checked(folder, entry["article"], meaning, bounded)
+        import title_naming
+        subject_tokens, naming = checked(folder, entry["article"], meaning, bounded, title_naming.proposal(study, entry["article"]))
     if base is None and meaning:
         usage = {}
         # Another subject with this name can have been published during the writing.
@@ -415,7 +423,7 @@ def finish(exchange, study, home, group, invoke, say, folder, forms=(), *, base=
     dossier = pack(key, entry, group=group, alias=alias, filename=base.meta["filename"] if base else key + ".json",
                    origin=exchange.origin, assets=assets, layout=layout["layout"] and layout["layout"].encode(),
                    extra=({"clinical": clinical} if clinical is not None else {}) | ({"meaning": meaning} if meaning else {})
-                   | ({"navigation": navigation} if navigation else {}),
+                   | ({"navigation": navigation} if navigation else {}) | ({"naming": naming} if naming else {}),
                    # Its other names are known from its first instant, so that the next writing is compared with them.
                    links=dict(names=dict(title=entry["article"]["title"], forms=list(forms))) if forms and base is None else None)
     if base is not None:

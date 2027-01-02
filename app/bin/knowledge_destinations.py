@@ -178,6 +178,8 @@ def graph(dossiers):
         group = d.meta["group"]
         pages[key] = dict(title=d.title, group=group, path=[tree.NAVIGATION["_group_label"](part) for part in group.split("/")],
                           parents=[], links={}, related=[], root=nav.get("root", False), trails=nav.get("trails", {}))
+        if "naming" in d.meta:
+            pages[key]["naming"] = d.meta["naming"]
         for target, ref in nav.get("references", {}).items():
             item = subjects.setdefault(target, dict(title=ref["title"], generation=ref["generation"], incoming=[]))
             if ref["generation"] > item["generation"]:

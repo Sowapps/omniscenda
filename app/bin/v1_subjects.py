@@ -137,13 +137,21 @@ def shown(record):
     return dict(introduction=record["lead"], sections=[dict(heading=row["heading"], text=row["text"][:LEAD]) for row in record["sections"]])
 
 
-def treated(record, expected, invoke, usage, seconds=120):
+def treated(record, expected, invoke, usage, seconds=120, *, naming=None, verdict=None):
     """None when the text treats the expected subject, otherwise what it treats. A refusal needs two opinions."""
     told = None
+    data = dict(task=TREATS_TASK, expected=expected, article=shown(record))
+    fields = {}
+    if naming:
+        import title_naming
+        data.update(task=TREATS_TASK + title_naming.REVIEW, title=record["title"], naming=naming)
+        fields["naming"] = title_naming.verdict()
     for effort in ("low", "medium"):
-        reply = invoke(canonical(dict(task=TREATS_TASK, expected=expected, article=shown(record))), obj(subject=TEXT, treats=BOOL), "provider-default", effort, seconds,
+        reply = invoke(canonical(data), obj(subject=TEXT, treats=BOOL, **fields), "provider-default", effort, seconds,
                        usage=usage, telemetry={})
         if reply["treats"]:
+            if naming and verdict is not None and isinstance(reply.get("naming"), dict):
+                verdict.update(reply["naming"])
             return None
         told = sentence(reply["subject"]) or "another subject"
     return told

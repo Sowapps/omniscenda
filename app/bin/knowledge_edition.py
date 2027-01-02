@@ -18,6 +18,7 @@ import catalogue_tree as tree
 import knowledge_destinations as destinations
 
 REGISTRY = 2   # Change it when a registry must be computed again.
+SIDE = {"clinical": "clinical", "meanings": "meaning", "references": "navigation", "naming": "naming"}
 HELD = 8       # Texts kept in memory after their use.
 sha = tree.DELIVERY["sha"]
 APP = Path(__file__).resolve().parents[1]
@@ -163,7 +164,8 @@ def described(dossier, seals):
 
 def content(meta):
     """What the files of an edition take from a knowledge. Its address in the branch and its origin change none of them."""
-    return {name: meta.get(name) for name in ("group", "status", "reason", "clinical", "meaning", "order", "revision", "navigation")} | {
+    return {name: meta.get(name) for name in ("group", "status", "reason", "order", "revision", *SIDE.values())
+            if name != "naming" or name in meta} | {
         "files": {name: digest for name, digest in meta["files"].items() if KNOWN.fullmatch(name)}}
 
 
@@ -346,10 +348,10 @@ def compose(chosen, project, former, pending, digests, need):
     put("to-complete.json", (json.dumps(marks, indent=1, sort_keys=True) + "\n").encode())  # The same bytes as in a release.
     for name, raw in destinations.projections(chosen):
         put(name, raw)
-    for name, field in (("clinical.json", "clinical"), ("meanings.json", "meaning"), ("references.json", "navigation")):
+    for stem, field in SIDE.items():
         rows = {key: d.meta[field] for key, d in shown.items() if field in d.meta}
         if rows:
-            put(name, tree.encode(rows))
+            put(stem + ".json", tree.encode(rows))
     gone = {key: d.meta for key, d in sorted(chosen.items()) if d.withdrawn}
     if gone:
         put("withdrawn.json", tree.encode(gone))

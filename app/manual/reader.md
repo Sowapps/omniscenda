@@ -2,6 +2,8 @@
 
 ## Type proposals
 
+Check the [meaning and slug](naming.md) before proposing a type.
+
 Use the local instance owner's shell in the application directory, with an explicit private `OS_PRIVATE_HOME`. There is no public write endpoint. The versioned type catalogue uses the instance store and its lock. Keep the receipts and proposals private.
 
 1. Run `php bin/page-addresses.php types list` for the latest and active revision numbers. Use `types show` for the latest definitions or `types show N` to read an older revision. Revision zero is empty.

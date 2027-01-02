@@ -10,6 +10,8 @@ A qualified slug that exceeds 64 characters after normalization gets one more at
 
 ### FORGE monitoring
 
+The observer separates an examination of the terms from a successful verification of both slugs. With a current examination ledger, each count requires the same public projection and slug pair. A verified row also needs a passing decision and no outstanding route alert. The original observation remains visible separately.
+
 Review receipts belong to the exact observed subject and its two slugs. Later arrivals are counted separately and require their own review. The [supervisor report](../../../tools/dev/naming/README.md#forge-coverage) freezes a private reference set and reports arrivals and losses separately. The bilingual owner preview distinguishes unchanged slugs, types outside the vocabulary, missing evidence, excess length and unresolved changes. Only stable results with a matching review receipt qualify as verified. The report retains both language diagnostics and tracks lost reviews against an accumulated private set. Stale data is marked explicitly. The [prepared-page verifier](../../../tools/dev/naming/README.md#checking-a-migration) compares bilingual projections to the pre-change owner preview, including translation links, former routes, available revisions, searches, Markdown and export grants.
 
 ### Type registry and workflow
@@ -25,6 +27,20 @@ Instance owners can preview and apply type activation, primary corrections, perm
 Confirming the current primary records an exception for that language alone. When projected offers differ, a manually supplied public title slug can still be added without including any restricted fact.
 
 ### Evidence and first arrivals
+
+Without a matching proof the curated name stays unavailable and the ordinary path rules apply. A confirmed class in the cited opening can also be retained in the portable vocabulary so an installation without local patterns uses the same class.
+
+The curated vocabulary can carry an English navigation name. For an already specific public type, only its exact title and type determine the name. A measured fact that the export cannot use must not influence it. For broad or generic records the name requires the same evidence as the reviewed class. A matching name takes precedence over acquired wording. Shared names retain their spelling. The mechanism changes neither the displayed title nor the knowledge text.
+
+The [title replay](../../../app/tests/v1-naming-replay.py) runs the OS commissioning and delivery code on two disposable installations with different identifiers and opposite arrival orders. It substitutes writer and reader responses and the accepted text. It measures the wiring of reviewed decisions through the catalogue to reader and export, without estimating how often an independent writer will choose the correct class.
+
+The [reviewed reductions](../../../app/manual/class-reductions.json) replace exact descriptive class proposals with a registered pair before independent judgement. They never rewrite a title or remove words from arbitrary types.
+
+Corrections outside the naming evidence keep the reviewed terms if the sources and opening references remain identical. When identical texts arrive with competing terms, exchange reports the discrepancy and retains the branch decision. A matching curated binding takes priority over an acquired class.
+
+For commissioned French titles, the writer can supply one pair of class labels and the established English navigation name. The proposal cites a passage of the opening. The subject check independently assesses identity, classification, necessity of qualifiers and usage. Its existing receipt retains the decision or lack of evidence. A missed criterion or a conflicting registered translation leaves the suggestion unused without rejecting the knowledge. The review instructions call for a classification authority and a rank for organisms. The software cannot establish the scientific validity of a passage by itself.
+
+The exchange carries only approved navigation terms and the digest of the title and first 320 characters of the cited opening. The public projection must still match. A changed opening cannot inherit the original suggestion. Withdrawal removes it. No label creates a translated text or changes reader or export permissions. Existing reservations and administrative rules still apply. See [the naming checklist](../target/homonyms.md#discriminating-criteria-for-slug-review).
 
 The first rule uses the public title and a specific type. A generic record can supply a literal one- or two-word French type from a cited opening definition of the named subject. A broad field or an inferred private classification does not suffice. A direct, documented and cited year or registry reference can distinguish identities. French communes require France and one concordant direct Insee code. No postal code or department substitutes for the code. A reader-only page can use its existing title and type. Facts or a lead used to extend a path must survive export. Long titles can use an independently reviewed short form for the exact public title and resolved type, or a single projected documented identity.short-name fact. A single named RFC uses its full standard number. Apart from recognized HTTP version labels, any other numeral or RFC mention rules out this shortcut. Local administrator formats and evidence checks take precedence. The allocator folds Latin diacritics and spells out plus and sharp. It shortens long French candidates by removing connecting words and declines candidates still above 64 characters. It preserves calendar paths and excludes competing offers and retained reservations.
 

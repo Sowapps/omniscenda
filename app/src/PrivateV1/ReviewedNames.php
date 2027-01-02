@@ -72,6 +72,56 @@ final class ReviewedNames
         return $key === null ? null : (self::data()['bindings'][$key] ?? null);
     }
 
+    /** Specific public types need no measured fact, which a reader may not export. */
+    public static function titleKey(array $row): ?string
+    {
+        $type = $row['type'] ?? null;
+        if (!is_string($type) || !is_string($row['title'] ?? null) || trim($type) === '') {
+            return null;
+        }
+        return $type === 'Article' || self::broad($type) ? self::key($row)
+            : hash('sha256', json_encode([$row['title'], $type], JSON_THROW_ON_ERROR));
+    }
+
+    public static function validTitle(mixed $value): bool
+    {
+        return is_string($value) && trim($value) === $value && mb_strlen($value) <= 160
+            && preg_match('/[\p{L}\p{N}]/u', $value) === 1 && !str_contains($value, '\\')
+            && preg_match('~[\p{C}\p{Zl}\p{Zp}/<>]|(?:article|subject)-[a-f0-9]{24}~iu', $value) === 0;
+    }
+
+    public static function englishTitle(array $row): ?string
+    {
+        $key = self::titleKey($row);
+        $value = $key === null ? null : (self::data()['titles'][$key] ?? null);
+        return self::validTitle($value) ? $value : null;
+    }
+
+    /** A public navigation label never supplies or translates editorial prose. */
+    public static function acquired(array $row): ?array
+    {
+        if (($row['type'] ?? null) !== 'Article' || empty($row['_leadRefs']) || !is_array($row['_leadRefs'])
+            || !is_string($row['title'] ?? null) || !is_string($row['lead'] ?? null) || trim($row['lead']) === ''
+            || !isset($row['id']) || !class_exists(SubjectNavigation::class)) {
+            return null;
+        }
+        $item = SubjectNavigation::row((string)$row['id']);
+        $labels = $item['naming'] ?? null;
+        if (!is_array($labels) || ($item['title'] ?? null) !== $row['title']
+            || ($labels['proof'] ?? null) !== hash('sha256', $row['title']."\n".mb_substr($row['lead'], 0, 320))) {
+            return null;
+        }
+        foreach (['title','fr','en'] as $name) {
+            $value = $labels[$name] ?? null;
+            if (!self::validTitle($value) || ($name !== 'title' && (mb_strlen($value)>63
+                || !preg_match('/\p{L}/u', $value) || $value !== mb_strtolower($value)
+                || in_array($value, ['article','subject','sujet','unknown','inconnu'], true)))) {
+                return null;
+            }
+        }
+        return $labels;
+    }
+
     /** Return both labels when the English spelling has a unique French meaning. */
     public static function pair(string $type, string $language): ?array
     {
