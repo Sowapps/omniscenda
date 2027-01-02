@@ -8,7 +8,20 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "03957466687c512afe8b55a20c0b86ed77317991b98335a0113231cf4fcce0d4": [
+      [
+        46,
+        50,
+        "article-d5794b5001d9382743411ebe"
+      ],
+      [
+        69,
+        73,
+        "article-52e781ea56e13899e9d7858f"
+      ]
+    ]
+  },
   "names": {
     "title": "Clarinette",
     "proper": false,
