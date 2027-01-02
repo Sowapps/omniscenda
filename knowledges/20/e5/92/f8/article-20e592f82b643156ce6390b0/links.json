@@ -1,0 +1,41 @@
+{
+  "texts": {
+    "0e56618490c883d62d269e48258faa8c04c744cba1cdafb8a377c10d654e131f": [
+      [
+        344,
+        349,
+        "article-fbafec3b57cfc0681a38bb75"
+      ]
+    ],
+    "1a5c690ba1de48e00d4ccbe167b5a227b7adeeb3bc95ed40326da82c56dee00f": [
+      [
+        3,
+        19,
+        "article-3af371494464749aef745652"
+      ]
+    ]
+  },
+  "refused": {
+    "f6c594a35c2cb1e730d84343c43281d096d112e73ab9b29778a978467b6d3591": [
+      [
+        196,
+        204,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "1e021107d3bed849a2559f925c4773bbaee0ce2e1cae1c12185c2eae34b5c5a4": [
+      [
+        502,
+        510,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Musique liturgique",
+    "proper": false,
+    "forms": [
+      "Musique liturgique"
+    ]
+  }
+}
