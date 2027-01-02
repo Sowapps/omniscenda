@@ -17,7 +17,7 @@ def validate(naming, record):
         label = naming[field]
         if (not isinstance(label, str) or not label or label.strip() != label
                 or len(label) > (160 if field == "title" else 63)
-                or not any(c.isalpha() for c in label)
+                or not any(c.isalpha() or field == "title" and c.isnumeric() for c in label)
                 or any(unicodedata.category(c).startswith("C") or c in "\u2028\u2029/<>\\" for c in label)
                 or re.search(r"(?:article|subject)-[0-9a-f]{24}", label, re.I)
                 or field != "title" and (label.lower() != label or label in ("article", "subject", "sujet", "unknown", "inconnu"))):

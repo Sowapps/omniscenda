@@ -8,6 +8,17 @@ $types = json_decode(file_get_contents(dirname(__DIR__).'/src/PrivateV1/reviewed
 foreach ($types['bindings'] as $digest=>$type) {
     slugExpect(strlen($digest) === 64 && ctype_xdigit($digest) && isset($types['types'][$type]), 'Orphaned classification');
 }
+foreach ($types['titles'] ?? [] as $digest=>$name) {
+    slugExpect(strlen($digest) === 64 && ctype_xdigit($digest) && ReviewedNames::validTitle($name), 'Invalid navigation title');
+}
+slugExpect(ReviewedNames::validTitle('1984') && !ReviewedNames::validTitle('  '), 'Numeric titles retain their spelling');
+slugExpect(!ReviewedNames::validTitle('article-'.str_repeat('a',24)), 'No private identifiers');
+$specific = ['title'=>'Lac Michigan', 'type'=>'Lac'];
+slugExpect(ReviewedNames::englishTitle($specific) === 'Lake Michigan', 'Use public title and type only');
+slugExpect(ReviewedNames::englishTitle(array_replace($specific, ['type'=>'Article'])) === null, 'Loss of public class');
+foreach (json_decode(file_get_contents(dirname(__DIR__).'/manual/class-reductions.json'), true, 8, JSON_THROW_ON_ERROR) as $from=>$to) {
+    slugExpect(!isset($types['types'][$from]) && isset($types['types'][$to]), 'Invalid class reduction');
+}
 
 $row = ['title'=>'Alpha', 'type'=>'Article', 'lead'=>'Alpha est un phénomène optique qui dévie la lumière.', '_leadRefs'=>['visible']];
 slugExpect(PagePaths::portable($row,'en') === 'alpha-optical-phenomenon', 'New supported class');
@@ -22,7 +33,8 @@ slugExpect(ReviewedNames::key($row) !== ReviewedNames::key($copy), 'Changed evid
 $copy['_leadRefs'] = [];
 slugExpect(ReviewedNames::key($copy) === null, 'Missing evidence');
 $painting = ['title'=>'La Joconde','type'=>'Culture et arts','_publicGroup'=>'arts/peinture'];
-slugExpect(PagePaths::portable($painting,'en') === 'la-joconde-painting', 'Reviewed public classification');
+slugExpect(PagePaths::portable($painting,'en') === 'mona-lisa-painting', 'Established English name and public class');
+slugExpect(PagePaths::portable($painting,'fr') === 'la-joconde-peinture', 'Keep the original French name');
 slugExpect(PagePaths::portable(array_replace($painting, ['title'=>'Joconde antique']),'en') === null, 'No keyword matching');
 slugExpect(PagePaths::portable(array_replace($painting, ['_publicGroup'=>'arts/sculpture']),'fr') === null, 'No topic inference');
 slugExpect(PagePaths::portable(array_diff_key($painting, ['_publicGroup'=>1]),'fr') === null, 'No title shortcut');

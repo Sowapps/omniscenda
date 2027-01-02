@@ -1,4 +1,4 @@
-"""Replay three commissions without any type at intake, paid research or live service."""
+"""Replay commissions with writer, reviewer, approved entry and layout doubles. No live service."""
 import json
 from pathlib import Path
 import runpy
@@ -8,7 +8,6 @@ from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 fixtures = runpy.run_path(str(HERE / "v1-titles.py"))
-titles = fixtures["Titles"]
 trade_api = fixtures["exchange"]
 flow = fixtures["title_acquisition"]
 cases = {
@@ -21,7 +20,7 @@ cases = {
 class Commission(unittest.TestCase):
     def replay(self, order, letters):
         # The provider fixture supplies its response at writing time only.
-        client = titles()
+        client = fixtures["Titles"]()
         client.setUp()
         self.addCleanup(client.doCleanups)
         trade = client.trade()
@@ -73,8 +72,9 @@ class Commission(unittest.TestCase):
         west = self.replay(reversed(cases), "fba")
         self.assertEqual(east, west)
         self.assertEqual(east["Abeille domestique"][0], "abeille-domestique-insecte")
-        self.assertTrue(east["Acoustique appliquée"][1].startswith("applied-acoustics-"))
-        self.assertTrue(all(path.startswith("jazz-") for path in east["Jazz"]))
+        self.assertEqual(east["Abeille domestique"][1], "western-honey-bee-insect")
+        self.assertEqual(east["Acoustique appliquée"], ["acoustique-appliquee-discipline", "applied-acoustics-discipline"])
+        self.assertEqual(east["Jazz"], ["jazz-genre-musical", "jazz-musical-genre"])
 
 
 if __name__ == "__main__":

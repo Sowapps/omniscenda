@@ -2,6 +2,7 @@
 from functools import cache
 import json
 from pathlib import Path
+import logging
 
 from knowledge_naming import proof, validate
 from v1_research import TEXT, choice, many, obj
@@ -78,6 +79,9 @@ def proposal(study, record):
                     source=doc.get("title", "")[:240],
                     proposedClass=original,
                     registered=vocabulary().get(labels["fr"]))
+    except (OSError, json.JSONDecodeError) as error:
+        logging.getLogger(__name__).warning("Navigation vocabulary unavailable (%s)", type(error).__name__)
+        return None
     except (AttributeError, IndexError, KeyError, StopIteration, TypeError, ValueError):
         return None
 

@@ -446,7 +446,8 @@ final class PagePaths
             throw new InvalidArgumentException('Unsupported page-path locale.');
         }
         $acquired = ReviewedNames::acquired($article);
-        $display = $lang === 'en' ? ($acquired['title'] ?? $article['title'] ?? null) : ($article['title'] ?? null);
+        $display = $lang === 'en' ? (ReviewedNames::englishTitle($article) ?? $acquired['title'] ?? $article['title'] ?? null)
+            : ($article['title'] ?? null);
         $title = self::normalizedText($display);
         $base = self::slug(strtr($title ?? '', ['+'=>' plus ', '#'=>' sharp ']));
         $type = self::resolvedType($article, $rules, $acquired);

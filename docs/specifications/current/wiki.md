@@ -10,6 +10,8 @@ A qualified slug that exceeds 64 characters after normalization gets one more at
 
 ### FORGE monitoring
 
+The observer separates an examination of the terms from a successful verification of both slugs. With a current examination ledger, each count requires the same public projection and slug pair. A verified row also needs a passing decision and no outstanding route alert. The original observation remains visible separately.
+
 Review receipts belong to the exact observed subject and its two slugs. Later arrivals are counted separately and require their own review. The [supervisor report](../../../tools/dev/naming/README.md#forge-coverage) freezes a private reference set and reports arrivals and losses separately. The bilingual owner preview distinguishes unchanged slugs, types outside the vocabulary, missing evidence, excess length and unresolved changes. Only stable results with a matching review receipt qualify as verified. The report retains both language diagnostics and tracks lost reviews against an accumulated private set. Stale data is marked explicitly. The [prepared-page verifier](../../../tools/dev/naming/README.md#checking-a-migration) compares bilingual projections to the pre-change owner preview, including translation links, former routes, available revisions, searches, Markdown and export grants.
 
 ### Type registry and workflow
@@ -25,6 +27,10 @@ Instance owners can preview and apply type activation, primary corrections, perm
 Confirming the current primary records an exception for that language alone. When projected offers differ, a manually supplied public title slug can still be added without including any restricted fact.
 
 ### Evidence and first arrivals
+
+Without a matching proof the curated name stays unavailable and the ordinary path rules apply. A confirmed class in the cited opening can also be retained in the portable vocabulary so an installation without local patterns uses the same class.
+
+The curated vocabulary can carry an English navigation name. For an already specific public type, only its exact title and type determine the name. A measured fact that the export cannot use must not influence it. For broad or generic records the name requires the same evidence as the reviewed class. A matching name takes precedence over acquired wording. Shared names retain their spelling. The mechanism changes neither the displayed title nor the knowledge text.
 
 The [title replay](../../../app/tests/v1-naming-replay.py) runs the OS commissioning and delivery code on two disposable installations with different identifiers and opposite arrival orders. It substitutes writer and reader responses and the accepted text. It measures the wiring of reviewed decisions through the catalogue to reader and export, without estimating how often an independent writer will choose the correct class.
 
