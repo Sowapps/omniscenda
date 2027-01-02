@@ -2,6 +2,11 @@
   "texts": {
     "2d1b5e6b1842a2c91296b861a6de89f414a6cdc5434e81a5ba9a7dfdd3711478": [
       [
+        3,
+        7,
+        "article-d5794b5001d9382743411ebe"
+      ],
+      [
         276,
         281,
         "article-69dc4485fa131555c373ea8f"
@@ -19,10 +24,23 @@
         58,
         65,
         "article-6dd30c6ed29bc22f2bcb4f21"
+      ],
+      [
+        179,
+        183,
+        "article-c23721287f5527cf19380216"
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "d520cda00d61d4f951351cff5171ff0ed0b57a3d463bdcb2ce53fd04e5806109": [
+      [
+        344,
+        348,
+        "article-c23721287f5527cf19380216"
+      ]
+    ]
+  },
   "names": {
     "title": "Pont suspendu",
     "proper": false,
