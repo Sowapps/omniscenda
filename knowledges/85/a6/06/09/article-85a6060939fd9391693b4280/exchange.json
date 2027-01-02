@@ -1,0 +1,28 @@
+{
+  "clinical": false,
+  "meaning": "Un jour bissextile est un jour ajouté au calendrier lors d’une année bissextile, le 29 février dans le calendrier grégorien.",
+  "navigation": {
+    "trails": {
+      "source-41f88f7b5002915637ed190b": {
+        "passage": "paragraph 2"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/calendriers",
+  "alias": "jour-bissextile",
+  "filename": "article-85a6060939fd9391693b4280.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9f9dddca4eb73181485395a374cf7d42a404367d60034ea01dd93fabafd5882a",
+    "layout.json": "71093f01c2b77d094fcd8ca61031a7a406a4f9e767bd1eae6336e2153267d72d",
+    "record.json": "3df2ed27dd1c35f2fbabdff8963129a5ca1660814e90335fc115f43db31ba992"
+  }
+}

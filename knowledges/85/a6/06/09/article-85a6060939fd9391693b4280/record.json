@@ -1,0 +1,84 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-85a6060939fd9391693b4280",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un jour bissextile est un jour supplémentaire inséré dans une année bissextile : c’est un jour intercalaire. Dans le calendrier grégorien, il porte la date du 29 février et fait passer la durée de l’année de 365 à 366 jours.",
+  "leadRefs": [
+    "source-41f88f7b5002915637ed190b",
+    "source-b3c21669b21bf69ffc552631"
+  ],
+  "policy": {
+    "attribution": "Jour bissextile",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Rôle dans le calendrier",
+      "refs": [
+        "source-41f88f7b5002915637ed190b",
+        "source-b3c21669b21bf69ffc552631"
+      ],
+      "text": "Une année civile ordinaire est un peu plus courte que l’année tropique, qui correspond au cycle des saisons. Sans correction, les équinoxes et les solstices se décaleraient progressivement dans le calendrier. L’ajout périodique d’un jour rapproche la durée moyenne de l’année civile de celle du cycle saisonnier, sans les rendre exactement égales."
+    },
+    {
+      "heading": "Place en février et fréquence",
+      "refs": [
+        "source-41f88f7b5002915637ed190b",
+        "source-b3c21669b21bf69ffc552631"
+      ],
+      "text": "Le jour intercalaire est placé à la fin de février, qui compte alors 29 jours au lieu de vingt-huit. Dans le calendrier grégorien, on l’ajoute lorsque le numéro de l’année est divisible par quatre, sauf si ce numéro est divisible par 100 sans être divisible par 400. Ainsi, dans les dates données par Time and Date, février a compté un jour de plus en 2000, mais pas en 1900."
+    },
+    {
+      "heading": "Origine du terme et de la règle",
+      "refs": [
+        "source-b3c21669b21bf69ffc552631",
+        "source-41f88f7b5002915637ed190b"
+      ],
+      "text": "Dans le décompte romain, le jour intercalaire du calendrier julien résultait de la répétition du jour appelé « sixième jour avant le premier mars ». Le latin bis sextus, « deux fois sixième », est à l’origine de l’adjectif « bissextile ». La règle julienne prévoyait l’ajout d’un jour tous les quatre ans. La réforme grégorienne de 1582 a réduit la fréquence des ajouts pour freiner le décalage entre le calendrier et les saisons."
+    }
+  ],
+  "slug": "article-85a6060939fd9391693b4280",
+  "sources": [
+    {
+      "edition": "web-f052a1727b652ce2 · 2027-01-02 · 3f4dcadf63e60c1b378ef57c2c7ee79c014e22f71db3ab789299f71cf2117927",
+      "id": "source-41f88f7b5002915637ed190b",
+      "locator": "https://www.timeanddate.com/date/leapyear.html",
+      "policy": {
+        "attribution": "Leap Years (Is 2027 a Leap Year?) · web-f052a1727b652ce2 · 2027-01-02 · 3f4dcadf63e60c1b378ef57c2c7ee79c014e22f71db3ab789299f71cf2117927",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Leap Years (Is 2027 a Leap Year?) · web-f052a1727b652ce2 · 2027-01-02 · 3f4dcadf63e60c1b378ef57c2c7ee79c014e22f71db3ab789299f71cf2117927",
+      "url": ""
+    },
+    {
+      "edition": "web-4e08d578f8de70b4 · 2027-01-02 · 58aa97fafa3cda0f8d1c9fb22a39d4e953db26ca128959e4e96dee0504e664a5",
+      "id": "source-b3c21669b21bf69ffc552631",
+      "locator": "https://fr.wikipedia.org/wiki/Ann%C3%A9e_bissextile",
+      "policy": {
+        "attribution": "Année bissextile — Wikipédia · web-4e08d578f8de70b4 · 2027-01-02 · 58aa97fafa3cda0f8d1c9fb22a39d4e953db26ca128959e4e96dee0504e664a5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Année bissextile — Wikipédia · web-4e08d578f8de70b4 · 2027-01-02 · 58aa97fafa3cda0f8d1c9fb22a39d4e953db26ca128959e4e96dee0504e664a5",
+      "url": ""
+    }
+  ],
+  "title": "Jour bissextile",
+  "type": "Article"
+}
