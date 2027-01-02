@@ -1,0 +1,42 @@
+{
+  "clinical": false,
+  "meaning": "Alfred Wegener est un météorologue et géophysicien allemand connu pour avoir formulé l’hypothèse de la dérive des continents.",
+  "navigation": {
+    "trails": {
+      "source-b63f0a0830fbc07177f6ee63": {
+        "via": "europepmc",
+        "passage": "PMC3154191 abstract 1",
+        "pmc": "PMC3154191",
+        "doi": "10.1186/1745-6150-6-33",
+        "journal": "Biology Direct",
+        "year": "2011"
+      },
+      "source-55239a1878190f0c82dedc7b": {
+        "via": "europepmc",
+        "passage": "PMC10205745 abstract 1",
+        "pmc": "PMC10205745",
+        "doi": "10.1038/s41598-023-33225-9",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "personnalites/sciences",
+  "alias": "alfred-wegener",
+  "filename": "article-eb10a4461c810114ce1ea8f5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "948447f30e4198944ae52daed66730f50ac264dac44e732060630919a780ba6c",
+    "layout.json": "e8883b3a98619add715728bc7a54d9b16af7b8996b9f68d00f76169a71b0e5d3",
+    "links.json": "1353260692ee9ddf07627b8edcada226d144e016f3bafd3e3400d0f0a793bacb",
+    "record.json": "57ecf7e923f317475ff739c71f9e19dd129c42d4186d9d5119a38756809356c6"
+  }
+}
