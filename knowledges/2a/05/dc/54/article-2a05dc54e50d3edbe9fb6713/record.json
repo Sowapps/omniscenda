@@ -1,0 +1,146 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2a05dc54e50d3edbe9fb6713",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le chant monodique est un chant qui ne comporte qu’une seule ligne mélodique : elle peut être confiée à un soliste ou chantée à l’unisson par plusieurs personnes. C’est la forme vocale de la monophonie, entendue au sens strict comme une texture musicale sans accompagnement distinct.",
+  "leadRefs": [
+    "source-2161f21613d9010c77ce9e6c",
+    "source-233aa96155853a07b5e8407a"
+  ],
+  "policy": {
+    "attribution": "Chant monodique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du solo à l’unisson",
+      "refs": [
+        "source-2161f21613d9010c77ce9e6c",
+        "source-233aa96155853a07b5e8407a",
+        "source-6fe2cc9eedd22bf07203e64c"
+      ],
+      "text": "En solo, le chanteur porte à lui seul la mélodie. À l’unisson au sens strict, les chanteurs produisent ensemble les mêmes notes aux mêmes moments. S’ils chantent la même mélodie à l’octave, les uns plus haut que les autres, le chant reste monodique tant qu’il n’y a pas d’accompagnement distinct. En revanche, des voix qui chantent au même rythme des notes différentes pour former des accords ne sont pas à l’unisson et ne relèvent pas de la monodie. Ni le nombre de chanteurs ni la seule concordance des rythmes ne suffisent donc à reconnaître un chant monodique."
+    },
+    {
+      "heading": "Mélodie et parties simultanées",
+      "refs": [
+        "source-233aa96155853a07b5e8407a",
+        "source-2161f21613d9010c77ce9e6c"
+      ],
+      "text": "La texture musicale décrit la façon dont les parties s’organisent. Si une guitare accompagne le soliste par des accords, il n’y a toujours qu’un seul chanteur, mais l’ensemble n’est plus monophonique : on y entend une mélodie et son accompagnement. La polyphonie, elle, fait entendre simultanément des lignes mélodiques indépendantes. Le manuel Open Music Theory distingue aussi l’hétérophonie, dans laquelle les interprètes font entendre en même temps des variantes d’une même mélodie, par exemple en ajoutant des ornements différents."
+    },
+    {
+      "heading": "Le plain-chant dans la liturgie",
+      "refs": [
+        "source-a67892ad13490e898ad3b358",
+        "source-d63b16ec14da09bcae869898",
+        "source-27be7c82c7803ed53ddb1866"
+      ],
+      "text": "Le chant grégorien illustre la monodie dans le culte chrétien occidental. Ce répertoire de plain-chant, principalement en latin, repose sur des mélodies vocales non accompagnées.\n\nÀ propos du chant des premiers chrétiens, la notice « Plain Chant » de la Catholic Encyclopedia (1913) décrit deux formes qui, selon elle, auraient existé très tôt : le chant responsorial, où l’assemblée répond au soliste par une sorte de refrain, et le chant antiphoné, où deux chœurs alternent. Cette alternance des rôles n’implique pas que les parties se superposent.\n\nPour la messe du rite romain, la Présentation générale du Missel romain publiée par la Conférence des évêques catholiques des États-Unis demande de donner la priorité au chant grégorien, toutes choses égales par ailleurs. Elle n’exclut pas les autres formes de musique sacrée, dont la polyphonie, à condition qu’elles correspondent à l’esprit de l’action liturgique et favorisent la participation de tous les fidèles."
+    }
+  ],
+  "slug": "article-2a05dc54e50d3edbe9fb6713",
+  "sources": [
+    {
+      "edition": "web-5a53e88ca46a4112 · 2027-01-02 · 28370cb11ea57ca3cefe4d43a1047eb75fee5dc01c8d9241d33e759c58dbe488",
+      "id": "source-2161f21613d9010c77ce9e6c",
+      "locator": "https://viva.pressbooks.pub/openmusictheory/chapter/texture/",
+      "policy": {
+        "attribution": "Texture – Open Music Theory · web-5a53e88ca46a4112 · 2027-01-02 · 28370cb11ea57ca3cefe4d43a1047eb75fee5dc01c8d9241d33e759c58dbe488",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Texture – Open Music Theory · web-5a53e88ca46a4112 · 2027-01-02 · 28370cb11ea57ca3cefe4d43a1047eb75fee5dc01c8d9241d33e759c58dbe488",
+      "url": ""
+    },
+    {
+      "edition": "web-b1c585df57ebb3ef · 2027-01-02 · 3dfe2c0575c28ed2b484db40b39cb746ff60f60e30989e8109814bc01388a282",
+      "id": "source-233aa96155853a07b5e8407a",
+      "locator": "https://hellomusictheory.com/learn/texture/",
+      "policy": {
+        "attribution": "What Is Texture In Music? A Complete Guide · web-b1c585df57ebb3ef · 2027-01-02 · 3dfe2c0575c28ed2b484db40b39cb746ff60f60e30989e8109814bc01388a282",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Is Texture In Music? A Complete Guide · web-b1c585df57ebb3ef · 2027-01-02 · 3dfe2c0575c28ed2b484db40b39cb746ff60f60e30989e8109814bc01388a282",
+      "url": ""
+    },
+    {
+      "edition": "web-2703a1328a168f97 · 2027-01-02 · 9499b605dd2a64454887dff711b62b313ed9f3e417d67e80c6d96daaef8972ad",
+      "id": "source-6fe2cc9eedd22bf07203e64c",
+      "locator": "https://en.wikipedia.org/wiki/Monophony",
+      "policy": {
+        "attribution": "Monophony - Wikipedia · web-2703a1328a168f97 · 2027-01-02 · 9499b605dd2a64454887dff711b62b313ed9f3e417d67e80c6d96daaef8972ad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Monophony - Wikipedia · web-2703a1328a168f97 · 2027-01-02 · 9499b605dd2a64454887dff711b62b313ed9f3e417d67e80c6d96daaef8972ad",
+      "url": ""
+    },
+    {
+      "edition": "web-341d8f16a5454532 · 2027-01-02 · e972da9331198378fb84be990cce3617bd6374f2278a9cf5f3a48558aca38311",
+      "id": "source-a67892ad13490e898ad3b358",
+      "locator": "https://en.wikipedia.org/wiki/Gregorian_chant",
+      "policy": {
+        "attribution": "Gregorian chant - Wikipedia · web-341d8f16a5454532 · 2027-01-02 · e972da9331198378fb84be990cce3617bd6374f2278a9cf5f3a48558aca38311",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gregorian chant - Wikipedia · web-341d8f16a5454532 · 2027-01-02 · e972da9331198378fb84be990cce3617bd6374f2278a9cf5f3a48558aca38311",
+      "url": ""
+    },
+    {
+      "edition": "web-c52f1e1e41e7eb3a · 2027-01-02 · 01a28893527dd884da1a5a8a60dec105cc490e7ebeaf40bcf856202e763c906c",
+      "id": "source-d63b16ec14da09bcae869898",
+      "locator": "https://en.wikisource.org/wiki/Catholic_Encyclopedia_(1913)/Plain_Chant",
+      "policy": {
+        "attribution": "Catholic Encyclopedia (1913)/Plain Chant - Wikisource, the free online library · web-c52f1e1e41e7eb3a · 2027-01-02 · 01a28893527dd884da1a5a8a60dec105cc490e7ebeaf40bcf856202e763c906c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Catholic Encyclopedia (1913)/Plain Chant - Wikisource, the free online library · web-c52f1e1e41e7eb3a · 2027-01-02 · 01a28893527dd884da1a5a8a60dec105cc490e7ebeaf40bcf856202e763c906c",
+      "url": ""
+    },
+    {
+      "edition": "web-d5cb6838041e22d3 · 2027-01-02 · a650f1912d0ce0fe817b5cf29ed3d8fbe3f32dc960190c4084f9b6eab7da2199",
+      "id": "source-27be7c82c7803ed53ddb1866",
+      "locator": "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-2",
+      "policy": {
+        "attribution": "Chapter II: The Structure of the Mass, Its Elements, and Its Parts | USCCB · web-d5cb6838041e22d3 · 2027-01-02 · a650f1912d0ce0fe817b5cf29ed3d8fbe3f32dc960190c4084f9b6eab7da2199",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chapter II: The Structure of the Mass, Its Elements, and Its Parts | USCCB · web-d5cb6838041e22d3 · 2027-01-02 · a650f1912d0ce0fe817b5cf29ed3d8fbe3f32dc960190c4084f9b6eab7da2199",
+      "url": ""
+    }
+  ],
+  "title": "Chant monodique",
+  "type": "Article"
+}

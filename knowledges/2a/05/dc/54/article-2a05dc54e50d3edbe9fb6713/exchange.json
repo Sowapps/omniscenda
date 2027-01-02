@@ -1,0 +1,35 @@
+{
+  "clinical": false,
+  "meaning": "En musique, le chant monodique est une forme de chant où une seule ligne mélodique est interprétée par un soliste ou par plusieurs chanteurs à l’unisson.",
+  "navigation": {
+    "trails": {
+      "source-2161f21613d9010c77ce9e6c": {
+        "passage": "paragraph 4"
+      },
+      "source-233aa96155853a07b5e8407a": {
+        "passage": "paragraph 5"
+      },
+      "source-27be7c82c7803ed53ddb1866": {
+        "passage": "paragraph 28"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "chant-monodique",
+  "filename": "article-2a05dc54e50d3edbe9fb6713.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "29398b18c9b6e4e48beec2eabea7a001cf7665a5e6267d757fe341e070b1f40c",
+    "layout.json": "1a0982be42a26c57f5183be1cf3d4fe54bf69d842c2440ba2e2ca813547f4e62",
+    "links.json": "5734951df00d37c40864449f06eef312d70d9d6c31008fb756dfe15ab8fcfbab",
+    "record.json": "d35b4ed54bda96baeaacf413350581bf06706d199adeb04ef35c10039131b74c"
+  }
+}
