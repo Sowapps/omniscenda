@@ -3,8 +3,11 @@
   "refused": {},
   "names": {
     "title": "Carte",
+    "proper": false,
     "forms": [
-      "carte géographique"
+      "Carte",
+      "carte géographique",
+      "cartes géographiques"
     ]
   }
 }
