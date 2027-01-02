@@ -22,7 +22,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "93d3626d3ece62f88d24b52853fcbc15a0e18cb0dbde2950eee2e4a186ce7a31": [
+      [
+        770,
+        777,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ],
+    "1126ad52762ca15fa947fc3635c12cf5cc698851c423f3a2d0bbd4868f1f5a72": [
+      [
+        241,
+        248,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Moyenne pondérée",
     "proper": false,
