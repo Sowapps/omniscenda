@@ -1,0 +1,65 @@
+{
+  "clinical": false,
+  "meaning": "La géomorphologie est une discipline des sciences de la Terre qui étudie les formes du relief, leur origine et leur évolution.",
+  "navigation": {
+    "trails": {
+      "source-7791b6864b56b5f3eaac664f": {
+        "via": "europepmc",
+        "passage": "PMC12022282 abstract 1",
+        "pmc": "PMC12022282",
+        "doi": "10.1038/s41598-025-99174-7",
+        "journal": "Scientific Reports",
+        "year": "2025"
+      },
+      "source-605e42aa2c1b4a4084eb5de4": {
+        "via": "europepmc",
+        "passage": "PMC8688381 abstract 1",
+        "pmc": "PMC8688381",
+        "doi": "10.1186/s00015-021-00399-1",
+        "journal": "Swiss Journal of Geosciences",
+        "year": "2021"
+      },
+      "source-0edc16dee72b61016006e859": {
+        "via": "europepmc",
+        "passage": "PMC12976366 abstract 1",
+        "pmc": "PMC12976366",
+        "doi": "10.1038/s41598-026-41770-2",
+        "journal": "Scientific Reports",
+        "year": "2026"
+      },
+      "source-fb30eca028d480b2605b2e95": {
+        "via": "europepmc",
+        "passage": "PMC13612595 body 4",
+        "pmc": "PMC13612595",
+        "doi": "10.1038/s41467-026-77143-6",
+        "journal": "Nature Communications",
+        "year": "2026"
+      },
+      "source-6b128d212b0e03abedf50bc4": {
+        "via": "europepmc",
+        "passage": "PMC13930850 abstract 1",
+        "pmc": "PMC13930850",
+        "doi": "10.3389/fmicb.2026.2036260",
+        "journal": "Frontiers in Microbiology",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/structures-terrestres",
+  "alias": "geomorphologie",
+  "filename": "article-26fdcdbdafd8baea0394687d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e58504957b47db2e686dc849035e7b06f62245f408e89aaf720d6b7a7cd33096",
+    "layout.json": "b28927ca291e3abb199c421feae8135c101819c2fd4fa398fc53e1a63005677c",
+    "record.json": "d64aaec4eed0f370f969e02b8832af28cda80389b4ae5cddfbaad63d5bb20bbf"
+  }
+}
