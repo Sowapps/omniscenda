@@ -5,6 +5,11 @@
         107,
         112,
         "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        136,
+        147,
+        "article-77571acb46a774890dc2b0bf"
       ]
     ],
     "2266d78837c0bff574f5bf4224e728824194af61403f364456f43f57d2fd5ecd": [
@@ -22,7 +27,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "c61ec2ffd8831818a896ffafb49b8120735e540f5e5cf17a9fbed3f756d0008a": [
+      [
+        397,
+        404,
+        "article-a15043132da896f5a3e88ee8"
+      ]
+    ]
+  },
   "names": {
     "title": "Imagerie satellitaire",
     "proper": false,
