@@ -15,7 +15,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "fd853073a541ed52eb1d0ba7ef221a489292846f87274d2bc24bdfb36a5d08a3": [
+      [
+        79,
+        86,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Chambre noire",
     "proper": false,
