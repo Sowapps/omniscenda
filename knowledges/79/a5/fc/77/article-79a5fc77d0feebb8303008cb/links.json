@@ -1,0 +1,78 @@
+{
+  "texts": {
+    "46d931d8d52cdc97ba2da8bac5f152ecf91693440db408fe3f2be0dd6009ae0a": [
+      [
+        109,
+        114,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        200,
+        208,
+        "article-3a7293458783763091ea3260"
+      ],
+      [
+        371,
+        387,
+        "article-7fbd7d5c741a1c4888df20e6"
+      ]
+    ],
+    "f4929105d7b652fc3ea560ba63f4cc860c80e17936ead7c7d80f354b91066cde": [
+      [
+        4,
+        19,
+        "article-58c52931f0cdd98113d51075"
+      ],
+      [
+        101,
+        113,
+        "article-9453d6c306f215d5588329a8"
+      ],
+      [
+        382,
+        396,
+        "article-ba50a2bdbcbf58cd2149b51b"
+      ],
+      [
+        1028,
+        1042,
+        "article-f4c89ce6ff1e7e5716aac249"
+      ],
+      [
+        1365,
+        1372,
+        "article-35cd381b6d1162d784261027"
+      ]
+    ],
+    "08abbc0aa1d3cbe9de7cb11a8e4406a9b48188e3d7f78673dd0b55b8e73db799": [
+      [
+        311,
+        321,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "846cd5596928ce4b9e4727eb293ee55e5e243e374e16029daaf30e9cb338d4f6": [
+      [
+        466,
+        477,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "846cd5596928ce4b9e4727eb293ee55e5e243e374e16029daaf30e9cb338d4f6": [
+      [
+        610,
+        616,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Hydrologie",
+    "proper": false,
+    "forms": [
+      "Hydrologie"
+    ]
+  }
+}
