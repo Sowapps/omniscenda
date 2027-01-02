@@ -13,6 +13,8 @@
 - [Flûte traversière](../../c0/61/36/81/article-c0613681216e9dffd5d9e1cb/README.md)
 - [Fugue musicale](../../fb/7e/96/28/article-fb7e962875fa889fc5750a0f/README.md)
 - [Hautbois](../../73/78/54/57/article-737854579568eb445599d6d0/README.md)
+- [Musique baroque](../../a6/b0/70/3a/article-a6b0703a8b921800328b529a/README.md)
+- [Musique liturgique](../../20/e5/92/f8/article-20e592f82b643156ce6390b0/README.md)
 - [Orchestre symphonique](../../ed/9f/d3/9f/article-ed9fd39ffdf1e1025df88440/README.md)
 - [Orgue à tuyaux](../../fb/af/ec/3b/article-fbafec3b57cfc0681a38bb75/README.md)
 - [Paul McCartney](../../ce/b3/6e/37/article-ceb36e37055d67397e958628/README.md)
