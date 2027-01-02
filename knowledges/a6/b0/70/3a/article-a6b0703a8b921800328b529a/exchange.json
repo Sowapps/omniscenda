@@ -1,0 +1,29 @@
+{
+  "clinical": false,
+  "meaning": "La musique baroque désigne l’ensemble des styles de la musique savante occidentale qui se développent d’environ 1600 au milieu du XVIIIe siècle.",
+  "navigation": {
+    "trails": {
+      "source-85fb513a4c38d6e4d224c764": {
+        "passage": "paragraph 53"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/musique",
+  "alias": "musique-baroque",
+  "filename": "article-a6b0703a8b921800328b529a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "069c700af5bcf685cefda9a1db947dc309530a01c3cb1354ef1bceb1c1c9069a",
+    "layout.json": "f21ab036d25b7a063857afb551f204e54b32df54de038c3ff513a3b1b0cd9c9b",
+    "links.json": "98f232d5a9899f5be3c6e9cc07f9d031d4728b639b18f23db7401dbb0d88ab4a",
+    "record.json": "4ca4519c5d735969a5b2ebe49ebea621c5bbc1bfafe2d79d85df5749272b72b1"
+  }
+}
