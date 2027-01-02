@@ -1,0 +1,186 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-62d69f36e3a785478b314707",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En linguistique, un alphabet est un ensemble ordonné de lettres qui sert à noter les consonnes et les voyelles d’une langue. C’est un type de système d’écriture, dont l’alphabet latin est un exemple largement diffusé. Un même alphabet peut être adapté à plusieurs langues : l’inventaire des lettres n’est donc pas nécessairement le même d’une langue à l’autre.",
+  "leadRefs": [
+    "source-e7f25e78f83907ba0cc12966",
+    "source-107b2b700887477b2885f13e",
+    "source-ce9ec56ddd63144b1219e032",
+    "source-5c3364c39bd516e1d058288b"
+  ],
+  "policy": {
+    "attribution": "Alphabet",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Place parmi les systèmes d’écriture",
+      "refs": [
+        "source-e7f25e78f83907ba0cc12966",
+        "source-0d19c4392ff4b31c5019437d",
+        "source-3c9d19e3984c10f98ed211c8"
+      ],
+      "text": "Ce qui distingue l’alphabet au sens strict, c’est que les signes des voyelles ont le même statut de lettres que ceux des consonnes. Dans un abjad, comme l’écriture arabe, les lettres servent principalement à noter les consonnes. Certaines peuvent aussi noter des voyelles longues, tandis que les autres voyelles peuvent être omises ou indiquées par de petits signes ajoutés aux lettres. Dans un syllabaire, un signe peut noter une syllabe comme « ka » sans séparer la consonne de la voyelle. Les hiraganas japonais sont couramment classés parmi les syllabaires, mais ils servent à noter des mores, des unités rythmiques qui ne coïncident pas toujours avec les syllabes. Ainsi, une syllabe à voyelle longue peut nécessiter plusieurs signes, comme dans きょう (kyō). Ces catégories ne sont pas toujours exclusives : en coréen, les lettres du hangeul notent des consonnes et des voyelles, mais sont assemblées en blocs syllabiques."
+    },
+    {
+      "heading": "Lettres, sons et orthographe",
+      "refs": [
+        "source-e7f25e78f83907ba0cc12966",
+        "source-c73107300a36a72574524c1f"
+      ],
+      "text": "La lettre est une unité graphique, non un son. L’alphabet fournit les lettres ; l’orthographe fixe la manière de les employer pour écrire les mots d’une langue. Les correspondances entre lettres et sons peuvent être plus ou moins régulières. Une synthèse parue en 2018 dans Frontiers in Psychology relève qu’elles sont plus régulières en italien qu’en anglais. Elle montre aussi que l’écrit peut marquer une différence grammaticale qui ne s’entend pas : en français, « il chante » et « ils chantent » se prononcent de la même façon, mais la terminaison écrite du verbe distingue le singulier du pluriel."
+    },
+    {
+      "heading": "Ordre des lettres",
+      "refs": [
+        "source-107b2b700887477b2885f13e"
+      ],
+      "text": "L’ordre alphabétique est une convention de classement, distincte de la valeur sonore des lettres. Il sert notamment à ranger les entrées d’un index. Deux langues qui emploient l’écriture latine peuvent suivre des conventions différentes : ainsi, le standard Unicode donne l’exemple du suédois, où ä est une lettre à part entière, classée après z. En allemand, ä se classe, selon la convention retenue, comme ae ou avec les formes accentuées de a. Le tri informatique doit donc tenir compte des conventions de la langue, et pas seulement de l’ordre dans lequel les caractères sont codés."
+    },
+    {
+      "heading": "Transmission et adaptations",
+      "refs": [
+        "source-e7f25e78f83907ba0cc12966",
+        "source-ce9ec56ddd63144b1219e032",
+        "source-d2e74e2a43777ba561c2e86b",
+        "source-5c3364c39bd516e1d058288b"
+      ],
+      "text": "Le mot « alphabet » vient d’alpha et de bêta, les premières lettres grecques. L’écriture grecque est une adaptation de l’écriture phénicienne, de type consonantique. Les Grecs ont réemployé pour leurs voyelles certains signes phéniciens qui notaient des consonnes absentes du grec : le signe phénicien alp est ainsi devenu alpha, qui note la voyelle « a ». Les Étrusques ont adopté une variante occidentale de l’alphabet grec, et l’alphabet latin dérive à son tour de celui des Étrusques. Les pratiques des copistes du Moyen Âge et des imprimeurs du début de la Renaissance ont contribué à la forme moderne des lettres latines de base. L’adaptation peut aussi se faire par une réforme : selon un article paru en 2024 dans Frontiers in Psychology, la Turquie a adopté en 1928, en remplacement de l’écriture du turc ottoman, un alphabet latin adapté. Il comprend 29 lettres distinctes, parmi lesquelles c et ç, ainsi que i et ı."
+    }
+  ],
+  "slug": "article-62d69f36e3a785478b314707",
+  "sources": [
+    {
+      "edition": "web-ce2e96911859c4c8 · 2027-01-02 · 2a7442b1a68162a58828c38a4e74dafebd572960317f5ce502141a02fd6e3cbe",
+      "id": "source-e7f25e78f83907ba0cc12966",
+      "locator": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-6/",
+      "policy": {
+        "attribution": "Chapter 6 – Unicode 16.0.0 · web-ce2e96911859c4c8 · 2027-01-02 · 2a7442b1a68162a58828c38a4e74dafebd572960317f5ce502141a02fd6e3cbe",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chapter 6 – Unicode 16.0.0 · web-ce2e96911859c4c8 · 2027-01-02 · 2a7442b1a68162a58828c38a4e74dafebd572960317f5ce502141a02fd6e3cbe",
+      "url": ""
+    },
+    {
+      "edition": "web-ff4a8b76bcd7a91d · 2027-01-02 · 854c3aa3fd8a2d11537d78c1e5e4633a64b8b1195de1ebdee929edd189433e16",
+      "id": "source-107b2b700887477b2885f13e",
+      "locator": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-5/",
+      "policy": {
+        "attribution": "Chapter 5 – Unicode 16.0.0 · web-ff4a8b76bcd7a91d · 2027-01-02 · 854c3aa3fd8a2d11537d78c1e5e4633a64b8b1195de1ebdee929edd189433e16",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chapter 5 – Unicode 16.0.0 · web-ff4a8b76bcd7a91d · 2027-01-02 · 854c3aa3fd8a2d11537d78c1e5e4633a64b8b1195de1ebdee929edd189433e16",
+      "url": ""
+    },
+    {
+      "edition": "web-dd9b21dd8bf1e59d · 2027-01-02 · 2dccbc490f99ccfb686ff955e36e53f5a8c58d5aa94dd9d9f289251ce0394fcf",
+      "id": "source-ce9ec56ddd63144b1219e032",
+      "locator": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-7/",
+      "policy": {
+        "attribution": "Chapter 7 – Unicode 16.0.0 · web-dd9b21dd8bf1e59d · 2027-01-02 · 2dccbc490f99ccfb686ff955e36e53f5a8c58d5aa94dd9d9f289251ce0394fcf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chapter 7 – Unicode 16.0.0 · web-dd9b21dd8bf1e59d · 2027-01-02 · 2dccbc490f99ccfb686ff955e36e53f5a8c58d5aa94dd9d9f289251ce0394fcf",
+      "url": ""
+    },
+    {
+      "edition": "PMC11153851 · 2027-01-02 · ec20acfd1eb2e13cc41a3016233716f777a96caf3692a293c0caa117593856a8",
+      "id": "source-5c3364c39bd516e1d058288b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11153851.1/PMC11153851.1.xml",
+      "policy": {
+        "attribution": "Revealing a word superiority effect using a unique variant of the Latin alphabet: the evidence from Turkish · PMC11153851 · 2027-01-02 · ec20acfd1eb2e13cc41a3016233716f777a96caf3692a293c0caa117593856a8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Revealing a word superiority effect using a unique variant of the Latin alphabet: the evidence from Turkish · PMC11153851 · 2027-01-02 · ec20acfd1eb2e13cc41a3016233716f777a96caf3692a293c0caa117593856a8",
+      "url": ""
+    },
+    {
+      "edition": "web-f3f30d709e3a5b73 · 2027-01-02 · 17dd15a487f844a19ca06fbfa085529bcce72bb41778a1d8029b967c5dc2fbb7",
+      "id": "source-0d19c4392ff4b31c5019437d",
+      "locator": "https://en.wikipedia.org/wiki/Kana",
+      "policy": {
+        "attribution": "Kana - Wikipedia · web-f3f30d709e3a5b73 · 2027-01-02 · 17dd15a487f844a19ca06fbfa085529bcce72bb41778a1d8029b967c5dc2fbb7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Kana - Wikipedia · web-f3f30d709e3a5b73 · 2027-01-02 · 17dd15a487f844a19ca06fbfa085529bcce72bb41778a1d8029b967c5dc2fbb7",
+      "url": ""
+    },
+    {
+      "edition": "web-411e1aca6be85151 · 2027-01-02 · d4b3f39f65864216490f802d315a652d0d11a82585bfdc3c8093ac9d614b7870",
+      "id": "source-3c9d19e3984c10f98ed211c8",
+      "locator": "https://en.wiktionary.org/wiki/%E3%81%8D%E3%82%87%E3%81%86",
+      "policy": {
+        "attribution": "きょう - Wiktionary, the free dictionary · web-411e1aca6be85151 · 2027-01-02 · d4b3f39f65864216490f802d315a652d0d11a82585bfdc3c8093ac9d614b7870",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "きょう - Wiktionary, the free dictionary · web-411e1aca6be85151 · 2027-01-02 · d4b3f39f65864216490f802d315a652d0d11a82585bfdc3c8093ac9d614b7870",
+      "url": ""
+    },
+    {
+      "edition": "PMC6328448 · 2027-01-02 · 4a9bc1a6ee9da280cfb8dd952730fb92d72bc7e542459e954db4822796208a50",
+      "id": "source-c73107300a36a72574524c1f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6328448.1/PMC6328448.1.xml",
+      "policy": {
+        "attribution": "Cracking the Code: The Impact of Orthographic Transparency and Morphological-Syllabic Complexity on Reading and Developmental Dyslexia · PMC6328448 · 2027-01-02 · 4a9bc1a6ee9da280cfb8dd952730fb92d72bc7e542459e954db4822796208a50",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cracking the Code: The Impact of Orthographic Transparency and Morphological-Syllabic Complexity on Reading and Developmental Dyslexia · PMC6328448 · 2027-01-02 · 4a9bc1a6ee9da280cfb8dd952730fb92d72bc7e542459e954db4822796208a50",
+      "url": ""
+    },
+    {
+      "edition": "web-9a005d510a634fc0 · 2027-01-02 · 91ae2088cb1238b437b55a4582de7bf4db90ade3fca14f868c3056578a69c955",
+      "id": "source-d2e74e2a43777ba561c2e86b",
+      "locator": "https://en.wikipedia.org/wiki/History_of_the_Greek_alphabet",
+      "policy": {
+        "attribution": "History of the Greek alphabet - Wikipedia · web-9a005d510a634fc0 · 2027-01-02 · 91ae2088cb1238b437b55a4582de7bf4db90ade3fca14f868c3056578a69c955",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of the Greek alphabet - Wikipedia · web-9a005d510a634fc0 · 2027-01-02 · 91ae2088cb1238b437b55a4582de7bf4db90ade3fca14f868c3056578a69c955",
+      "url": ""
+    }
+  ],
+  "title": "Alphabet",
+  "type": "Article"
+}

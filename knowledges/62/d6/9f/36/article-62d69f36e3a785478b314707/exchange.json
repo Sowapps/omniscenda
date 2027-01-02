@@ -1,0 +1,50 @@
+{
+  "clinical": false,
+  "meaning": "En linguistique, un alphabet est un ensemble ordonné de lettres servant à noter les consonnes et les voyelles d’une langue.",
+  "navigation": {
+    "trails": {
+      "source-e7f25e78f83907ba0cc12966": {
+        "passage": "paragraph 9"
+      },
+      "source-107b2b700887477b2885f13e": {
+        "passage": "paragraph 108"
+      },
+      "source-ce9ec56ddd63144b1219e032": {
+        "passage": "paragraph 3"
+      },
+      "source-5c3364c39bd516e1d058288b": {
+        "via": "europepmc",
+        "passage": "PMC11153851 abstract 1",
+        "pmc": "PMC11153851",
+        "doi": "10.3389/fpsyg.2024.1367891",
+        "journal": "Frontiers in Psychology",
+        "year": "2024"
+      },
+      "source-c73107300a36a72574524c1f": {
+        "via": "europepmc",
+        "passage": "PMC6328448 body 6",
+        "pmc": "PMC6328448",
+        "doi": "10.3389/fpsyg.2018.02534",
+        "journal": "Frontiers in Psychology",
+        "year": "2018"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "langues/ecritures",
+  "alias": "alphabet",
+  "filename": "article-62d69f36e3a785478b314707.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0b29ceac48b7bd9a7417bb8c0c5fd4498fc75425b47603bcbdf1796eabae97be",
+    "layout.json": "a219dc55c1c1420c93437cc07d76046cdcdb56c7072a38170d0ae6ab7e640a4e",
+    "record.json": "7747949b6c5500a0b60a2418abed20528c8b389310a1e4a3a2f07241ce5fc0f4"
+  }
+}
