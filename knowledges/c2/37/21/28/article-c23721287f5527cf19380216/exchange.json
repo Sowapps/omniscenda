@@ -1,0 +1,42 @@
+{
+  "clinical": false,
+  "meaning": "Un pont est un ouvrage de génie civil qui permet de franchir un obstacle, comme un cours d’eau, une vallée ou une voie de circulation.",
+  "navigation": {
+    "trails": {
+      "source-d19a43ba80ae17827d38d174": {
+        "via": "europepmc",
+        "passage": "PMC12744198 abstract 1",
+        "pmc": "PMC12744198",
+        "doi": "10.12688/openreseurope.19083.1",
+        "journal": "Open Research Europe",
+        "year": "2024"
+      },
+      "source-6973d5a9f193b6d4fb0a2a46": {
+        "via": "europepmc",
+        "passage": "PMC7731222 abstract 1",
+        "pmc": "PMC7731222",
+        "doi": "10.3390/s20236894",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2020"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/ponts",
+  "alias": "pont",
+  "filename": "article-c23721287f5527cf19380216.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "7467a2f4f60cfd973bf7c5aedef9c296071104b09277c3c3d340bfe34c8f3235",
+    "layout.json": "b57bbbd4d3524f7d8b497beb94abe1070a747c739946b56a62c7e2c285f9c9d3",
+    "links.json": "757d656c83d3ddf8712deb79d61a217c55fcea1206aba0273c94d1e6f26a8711",
+    "record.json": "3c8b813781350dc0de54c5e80ec2460cbe05a089b0d89f007c6d404d0c604fc5"
+  }
+}

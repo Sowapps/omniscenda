@@ -1,0 +1,67 @@
+{
+  "texts": {
+    "d1206ce46f79979f2b837580475d4376bcb2514d018fef09d08faed04bec69ba": [
+      [
+        3,
+        10,
+        "article-6dd30c6ed29bc22f2bcb4f21"
+      ],
+      [
+        434,
+        447,
+        "article-b293bdc9ae1ebf1a349e295c"
+      ],
+      [
+        538,
+        551,
+        "article-5512f6a46555b87f0100b822"
+      ],
+      [
+        580,
+        587,
+        "article-168faf67d213285a055fd6f7"
+      ]
+    ],
+    "17bb168069d471eb19a8ed68082406469bca4f0ca5d5ebd44921c01363bfb757": [
+      [
+        348,
+        353,
+        "article-69dc4485fa131555c373ea8f"
+      ]
+    ],
+    "8762b0aa76f67edd35391d020a85e3ca6f8e0d5588cd1e3fac7dea4fc2912aaf": [
+      [
+        528,
+        535,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
+  "refused": {
+    "8762b0aa76f67edd35391d020a85e3ca6f8e0d5588cd1e3fac7dea4fc2912aaf": [
+      [
+        99,
+        103,
+        "article-9376358857ba4260ec57dc2c"
+      ],
+      [
+        171,
+        179,
+        "article-6b5fc2cfdbac825725967047"
+      ],
+      [
+        834,
+        840,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Pont",
+    "proper": false,
+    "forms": [
+      "Pont",
+      "ponts"
+    ]
+  }
+}
