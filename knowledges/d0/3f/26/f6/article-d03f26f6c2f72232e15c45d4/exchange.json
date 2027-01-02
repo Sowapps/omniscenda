@@ -1,0 +1,37 @@
+{
+  "clinical": false,
+  "meaning": "En physique, les particules chargées sont des particules élémentaires ou composites qui portent une charge électrique non nulle.",
+  "navigation": {
+    "trails": {
+      "source-4c7c290f64c04b79a2a9cd18": {
+        "passage": "table 1 / row 2"
+      },
+      "source-1d4e767e8d08d5405117a818": {
+        "via": "europepmc",
+        "passage": "PMC9737660 abstract 1",
+        "pmc": "PMC9737660",
+        "doi": "10.3390/s22239178",
+        "journal": "Sensors (Basel, Switzerland)",
+        "year": "2022"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "physique/principes",
+  "alias": "particules-chargees",
+  "filename": "article-d03f26f6c2f72232e15c45d4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2b18a9271dfe7b8d5541a804e39a3883a93fb8f6ffd5a03c01a3ddb233ba95ba",
+    "layout.json": "e17469c1f07a137ec518d02d5eec7a6a8ca86968c381d5d9a48dcca963251b3b",
+    "links.json": "276e75c4d052c0470dac9c0ef5f0ea394cb4a36331e4881f3d4b7e669410f93b",
+    "record.json": "7c0760d5a6c11d9603ea8e621e7b259bcaec62d825e64de0155ce792915d02c0"
+  }
+}
