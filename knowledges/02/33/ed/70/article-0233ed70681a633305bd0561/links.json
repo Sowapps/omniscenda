@@ -1,9 +1,74 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "841d2f2d79c6d6a88c1d04870b3ad1d0ba0179f0d19d9de1000a2705e66b6481": [
+      [
+        31,
+        48,
+        "article-cc1e266dda6df7be8ce57d0d"
+      ],
+      [
+        153,
+        174,
+        "article-ebc9ffc0cdb2d7f88ea01bf4"
+      ]
+    ],
+    "2b0a022621192178368042c709e13195df6a3b6fed92a7b380b3ee2ed895a664": [
+      [
+        199,
+        205,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        344,
+        363,
+        "article-0cd304510e365cc0638c2be6"
+      ]
+    ],
+    "ba08dba7687a174d4e62c9cac67dc25b38560c08af19fbd6749954b7a5356c3c": [
+      [
+        237,
+        267,
+        "article-736f0915ba00aba330a23538"
+      ],
+      [
+        452,
+        474,
+        "article-cd17ea199094b142fbcc6c76"
+      ],
+      [
+        530,
+        543,
+        "article-200873341bccc72f46e8c45a"
+      ],
+      [
+        610,
+        622,
+        "article-2cfc447e76539b7e082b2b61"
+      ]
+    ]
+  },
+  "refused": {
+    "28840ce5c4e9bb3d592578e158c74c0a5fd4d2d97faafb9f43ee1c5909b09f8c": [
+      [
+        39,
+        51,
+        "article-2cfc447e76539b7e082b2b61"
+      ]
+    ],
+    "ba08dba7687a174d4e62c9cac67dc25b38560c08af19fbd6749954b7a5356c3c": [
+      [
+        218,
+        226,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Arc brisé",
+    "proper": false,
     "forms": [
+      "Arc brisé",
+      "arcs brisés",
       "arc en ogive",
       "arc ogival"
     ]
