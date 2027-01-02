@@ -4,6 +4,8 @@
 
 ### Catalogue acceptance
 
+For existing subjects with no translated text, a reviewed English navigation name may accompany a matching public binding. Invalidate it on loss of the binding evidence. Keep English usage distinct from a missing name even when the words match French. Never expose a translation of a restricted proof, identifier or private heading through this mechanism.
+
 Track original subjects and later arrivals independently. A stable link in both languages is not a semantic review. At a fixed, authenticated Share link report reviewed, stable but flagged, unresolved and changed records by cause, including losses, observation time and stale snapshots. Keep the denominator and show absolute counts in every progress report. Keep internal identifiers, sources and host data private. A missing measurement must not turn into a success.
 
 OS may reuse a reviewed bilingual classification tied to the exact public subject evidence. For a reader-only record, keep a specific public type. An exact reviewed subject in a matching published navigation group can have an explicit public class in the naming vocabulary. Never derive it from a restricted lead, fact, locator or partial title. A different group, title or public type invalidates the association. A change back to an unclassified record must behave like withdrawal of a group. Remove a lost public class from automatic reader destinations, retaining previous ownership. Resolve English classes back into French only when the correspondence is unambiguous.
