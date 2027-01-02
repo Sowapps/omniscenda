@@ -1,0 +1,83 @@
+{
+  "texts": {
+    "95cd88e4a801e21f7056af2570e1b7f1e1480b1a8407c1a62b459136abf9aed8": [
+      [
+        101,
+        106,
+        "article-73f6587bf3db0c986127be53"
+      ],
+      [
+        266,
+        285,
+        "article-f74efac2263bd5860f32d2c6"
+      ]
+    ],
+    "6d2d3abe3b86b3d3bc5bad868e6eb8a10ca965f55a1f322252839802c0b14559": [
+      [
+        127,
+        139,
+        "article-9453d6c306f215d5588329a8"
+      ],
+      [
+        208,
+        223,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ],
+    "8b4e34b20e541ea6f5592b823c3eaef88218c8b3cdb3fe25769fd46bb46ebd26": [
+      [
+        87,
+        101,
+        "article-487d8733af44692245f15270"
+      ],
+      [
+        364,
+        386,
+        "article-b94c24d9349f79b6e70a5851"
+      ]
+    ],
+    "c96f575fbe004dfd373b91cb1d0e0247e33022a791bc00a9894b640d2fe71332": [
+      [
+        255,
+        266,
+        "article-77571acb46a774890dc2b0bf"
+      ],
+      [
+        400,
+        406,
+        "article-71a31c94263e7f2542823742"
+      ]
+    ],
+    "2d65965f2948147174a8be759626229bf8dee2a4d210c9a2dcd490460d59cf16": [
+      [
+        137,
+        157,
+        "article-d03f26f6c2f72232e15c45d4"
+      ]
+    ]
+  },
+  "refused": {
+    "95cd88e4a801e21f7056af2570e1b7f1e1480b1a8407c1a62b459136abf9aed8": [
+      [
+        19,
+        30,
+        "article-77571acb46a774890dc2b0bf"
+      ]
+    ],
+    "2d65965f2948147174a8be759626229bf8dee2a4d210c9a2dcd490460d59cf16": [
+      [
+        71,
+        74,
+        "article-cc1e266dda6df7be8ce57d0d"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Air",
+    "proper": false,
+    "forms": [
+      "Air",
+      "air atmosphérique"
+    ]
+  }
+}

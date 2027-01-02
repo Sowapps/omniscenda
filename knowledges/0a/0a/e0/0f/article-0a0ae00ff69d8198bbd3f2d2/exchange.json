@@ -1,0 +1,66 @@
+{
+  "clinical": true,
+  "meaning": "En sciences de l’atmosphère, l’air est le mélange de gaz, principalement d’azote et d’oxygène, qui constitue l’atmosphère terrestre.",
+  "navigation": {
+    "trails": {
+      "source-91c3a8efaacbe39835f07b6b": {
+        "via": "europepmc",
+        "passage": "PMC13814797 body 3",
+        "pmc": "PMC13814797",
+        "doi": "10.1038/s41598-026-76274-6",
+        "journal": "Scientific Reports",
+        "year": "2026"
+      },
+      "source-513e6e89de45dbe613aff3b8": {
+        "via": "europepmc",
+        "passage": "PMC13189094 abstract 1",
+        "pmc": "PMC13189094",
+        "doi": "10.1126/sciadv.aeb6751",
+        "journal": "Science Advances",
+        "year": "2026"
+      },
+      "source-c9584a1cf9786adff0e220c1": {
+        "via": "europepmc",
+        "passage": "PMC12478149 body 1",
+        "pmc": "PMC12478149",
+        "doi": "10.1073/pnas.2419319122",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2025"
+      },
+      "source-ecc6688f56132ddc42087489": {
+        "via": "europepmc",
+        "passage": "PMC7043912 body 7",
+        "pmc": "PMC7043912",
+        "doi": "10.1126/sciadv.aax1420",
+        "journal": "Science Advances",
+        "year": "2020"
+      },
+      "source-18ec8f4a6871275a0f6a30ce": {
+        "via": "europepmc",
+        "passage": "PMC13706544 body 1",
+        "pmc": "PMC13706544",
+        "doi": "10.3390/ma19204293",
+        "journal": "Materials",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "air",
+  "filename": "article-0a0ae00ff69d8198bbd3f2d2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9cf62c1547cd33a276ea9a26e7b0f0af87e5943ff6e39b0981cefbfd91820f5a",
+    "layout.json": "15a2659443c77f6b4b9a84bbef4cba967587bc36475c0c7d98b04af0882c11c1",
+    "links.json": "54fd773c8117338418c809611522ad6c0653597f4ef6a73c901d89b8a1181912",
+    "record.json": "6d2ab184545c35d05068b356075b0b962507be4fcd3e1438206303a74435053f"
+  }
+}

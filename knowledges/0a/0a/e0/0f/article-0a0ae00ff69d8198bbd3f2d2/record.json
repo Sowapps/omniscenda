@@ -1,0 +1,189 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0a0ae00ff69d8198bbd3f2d2",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En sciences de l’atmosphère, l’air est le mélange de gaz qui forme l’enveloppe gazeuse de la Terre. Le diazote est le gaz le plus abondant, devant le dioxygène. L’air contient aussi d’autres gaz, notamment de la vapeur d’eau en quantité variable. La pression de l’air diminue avec l’altitude.",
+  "leadRefs": [
+    "source-824d759601f03cca3bdf029e",
+    "source-91c3a8efaacbe39835f07b6b"
+  ],
+  "policy": {
+    "attribution": "Air",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Composition et pression",
+      "refs": [
+        "source-824d759601f03cca3bdf029e",
+        "source-3dbee206b77433cc811e99cf",
+        "source-91c3a8efaacbe39835f07b6b"
+      ],
+      "text": "Sans compter la vapeur d’eau, dont la teneur varie dans l’air ambiant, l’air sec contient environ 78 % de diazote et 21 % de dioxygène. L’argon, troisième gaz par abondance, représente 0,93 % du mélange. Le dioxyde de carbone est présent à l’état de trace. La proportion d’un gaz dans le mélange ne doit pas être confondue avec sa pression partielle. Pour un mélange de gaz assimilé à un mélange idéal, la pression partielle d’un gaz est sa contribution à la pression totale du mélange. En altitude, la baisse de la pression totale s’accompagne notamment d’une baisse de la pression partielle du dioxygène."
+    },
+    {
+      "heading": "Nuages et échanges avec l’océan",
+      "refs": [
+        "source-513e6e89de45dbe613aff3b8",
+        "source-c9584a1cf9786adff0e220c1"
+      ],
+      "text": "Dans un nuage, les mouvements ascendants peuvent entraîner de l’air plus sec depuis les alentours. Ce mélange favorise l’évaporation des gouttelettes et influe sur la durée de vie du nuage et sur les précipitations. Dans les cumulus étudiés, les observations et le modèle des auteurs d’une étude publiée en 2026 dans Science Advances indiquent que certaines gouttelettes s’évaporent entièrement au cours du mélange et que les premières à s’évaporer humidifient l’air à la périphérie des nuages.\n\nÀ la surface de l’océan, les gaz peuvent passer de l’air à l’eau ou de l’eau à l’air. Les vagues qui déferlent entraînent des bulles sous la surface. La dissolution complète de petites bulles et la compression de bulles plus grosses par la pression de l’eau transfèrent toutes deux du gaz vers l’eau. Cet apport compte particulièrement pour les gaz peu solubles, comme le dioxygène."
+    },
+    {
+      "heading": "Échanges gazeux chez les plantes",
+      "refs": [
+        "source-91c3a8efaacbe39835f07b6b",
+        "source-79d861a543b49e5bfec313b0"
+      ],
+      "text": "Pour les plantes, le dioxyde de carbone de l’air fournit le carbone utilisé dans la photosynthèse. Ce gaz entre dans les feuilles par les stomates, de petites ouvertures par lesquelles s’échappe aussi de la vapeur d’eau. Les échanges avec l’air lient donc l’acquisition de carbone à la perte d’eau. Le dioxygène, pour sa part, intervient dans la respiration cellulaire des plantes."
+    },
+    {
+      "heading": "Oxygénation de l’atmosphère",
+      "refs": [
+        "source-ecc6688f56132ddc42087489"
+      ],
+      "text": "L’air terrestre n’a pas toujours contenu autant de dioxygène. Selon une synthèse publiée en 2020 dans Science Advances, le dioxygène libéré par la photosynthèse des ancêtres des cyanobactéries a commencé à s’accumuler rapidement dans l’atmosphère il y a entre 2,4 et 2,3 milliards d’années. Cette transition marque le début de la Grande Oxydation. Elle est repérée dans les roches par la disparition d’une signature chimique du soufre caractéristique d’une atmosphère très pauvre en dioxygène. Ces indices indirects ne livrent pas une mesure précise de la teneur en dioxygène à chaque époque."
+    },
+    {
+      "heading": "Un usage de l’air comprimé",
+      "refs": [
+        "source-18ec8f4a6871275a0f6a30ce"
+      ],
+      "text": "L’air comprimé peut servir à la découpe des métaux au plasma. Un arc électrique transforme le gaz en plasma, un gaz contenant des particules chargées. Le jet de plasma concentre la chaleur sur une petite zone de la pièce et permet ainsi de la découper. L’air est l’un des gaz utilisables dans ce procédé, qui peut aussi recourir à des gaz comme l’oxygène ou l’argon."
+    }
+  ],
+  "slug": "article-0a0ae00ff69d8198bbd3f2d2",
+  "sources": [
+    {
+      "edition": "web-c37a4c0441796b22 · 2027-01-02 · 67938bc81bb71f5858e02dee69e9f231601dfb2c366932d4a0615adae7a6605a",
+      "id": "source-824d759601f03cca3bdf029e",
+      "locator": "https://scied.ucar.edu/learning-zone/air-quality/whats-in-the-air",
+      "policy": {
+        "attribution": "What's in the Air? | Center for Science Education · web-c37a4c0441796b22 · 2027-01-02 · 67938bc81bb71f5858e02dee69e9f231601dfb2c366932d4a0615adae7a6605a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What's in the Air? | Center for Science Education · web-c37a4c0441796b22 · 2027-01-02 · 67938bc81bb71f5858e02dee69e9f231601dfb2c366932d4a0615adae7a6605a",
+      "url": ""
+    },
+    {
+      "edition": "PMC13814797 · 2027-01-02 · 94ad5abadd841131dbca7950f2d47f7d9a9bf3c3389dbad5f269dbe04cfcab04",
+      "id": "source-91c3a8efaacbe39835f07b6b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13814797.1/PMC13814797.1.xml",
+      "policy": {
+        "attribution": "Low air pressure reduces gas exchange and alters plant physiology and metabolic responses in a controlled environment · PMC13814797 · 2027-01-02 · 94ad5abadd841131dbca7950f2d47f7d9a9bf3c3389dbad5f269dbe04cfcab04",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Low air pressure reduces gas exchange and alters plant physiology and metabolic responses in a controlled environment · PMC13814797 · 2027-01-02 · 94ad5abadd841131dbca7950f2d47f7d9a9bf3c3389dbad5f269dbe04cfcab04",
+      "url": ""
+    },
+    {
+      "edition": "web-aa4ff5c39b355141 · 2027-01-02 · 42bf4c41f76fad0e17f606a74c002216082c970087e291f40f79383be156295c",
+      "id": "source-3dbee206b77433cc811e99cf",
+      "locator": "https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions",
+      "policy": {
+        "attribution": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions - Chemistry 2e | OpenStax · web-aa4ff5c39b355141 · 2027-01-02 · 42bf4c41f76fad0e17f606a74c002216082c970087e291f40f79383be156295c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions - Chemistry 2e | OpenStax · web-aa4ff5c39b355141 · 2027-01-02 · 42bf4c41f76fad0e17f606a74c002216082c970087e291f40f79383be156295c",
+      "url": ""
+    },
+    {
+      "edition": "PMC13189094 · 2027-01-02 · 9ce8aa2acfad467d1ebd1dbb3435a5cdc5c129b4715a289d0e30972b110b0d45",
+      "id": "source-513e6e89de45dbe613aff3b8",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13189094.1/PMC13189094.1.xml",
+      "policy": {
+        "attribution": "Interpreting the dominant signature of inhomogeneous mixing resulting from dry-air entrainment in clouds · PMC13189094 · 2027-01-02 · 9ce8aa2acfad467d1ebd1dbb3435a5cdc5c129b4715a289d0e30972b110b0d45",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Interpreting the dominant signature of inhomogeneous mixing resulting from dry-air entrainment in clouds · PMC13189094 · 2027-01-02 · 9ce8aa2acfad467d1ebd1dbb3435a5cdc5c129b4715a289d0e30972b110b0d45",
+      "url": ""
+    },
+    {
+      "edition": "PMC12478149 · 2027-01-02 · 7c35b72dda01026808062f0ef8b8fe460c2c97096a5caa5ae37239296a965f67",
+      "id": "source-c9584a1cf9786adff0e220c1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12478149.1/PMC12478149.1.xml",
+      "policy": {
+        "attribution": "A universal wind–wave–bubble formulation for air–sea gas exchange and its impact on oxygen fluxes · PMC12478149 · 2027-01-02 · 7c35b72dda01026808062f0ef8b8fe460c2c97096a5caa5ae37239296a965f67",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A universal wind–wave–bubble formulation for air–sea gas exchange and its impact on oxygen fluxes · PMC12478149 · 2027-01-02 · 7c35b72dda01026808062f0ef8b8fe460c2c97096a5caa5ae37239296a965f67",
+      "url": ""
+    },
+    {
+      "edition": "web-5e645c726a0d6d17 · 2027-01-02 · 1ddf73f6f533ad2449d94aa5bdcb642c136db20bf91c389204fb1340355cc3e1",
+      "id": "source-79d861a543b49e5bfec313b0",
+      "locator": "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants",
+      "policy": {
+        "attribution": "30.5 Transport of Water and Solutes in Plants - Biology 2e | OpenStax · web-5e645c726a0d6d17 · 2027-01-02 · 1ddf73f6f533ad2449d94aa5bdcb642c136db20bf91c389204fb1340355cc3e1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "30.5 Transport of Water and Solutes in Plants - Biology 2e | OpenStax · web-5e645c726a0d6d17 · 2027-01-02 · 1ddf73f6f533ad2449d94aa5bdcb642c136db20bf91c389204fb1340355cc3e1",
+      "url": ""
+    },
+    {
+      "edition": "PMC7043912 · 2027-01-02 · dee00e1491a1e44f51f402294bf3d9a28e557b366b9867e2d9dea4362e9509a9",
+      "id": "source-ecc6688f56132ddc42087489",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7043912.1/PMC7043912.1.xml",
+      "policy": {
+        "attribution": "The Archean atmosphere · PMC7043912 · 2027-01-02 · dee00e1491a1e44f51f402294bf3d9a28e557b366b9867e2d9dea4362e9509a9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Archean atmosphere · PMC7043912 · 2027-01-02 · dee00e1491a1e44f51f402294bf3d9a28e557b366b9867e2d9dea4362e9509a9",
+      "url": ""
+    },
+    {
+      "edition": "PMC13706544 · 2027-01-02 · fc8daf44f6ea4baca0ca50d8673db5bd4a6e43498d69a99ec3596176f326d952",
+      "id": "source-18ec8f4a6871275a0f6a30ce",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13706544.1/PMC13706544.1.xml",
+      "policy": {
+        "attribution": "Comparative Evaluation of Oxygen-Assisted and Compressed-Air Plasma Cutting of Low-Carbon Steel · PMC13706544 · 2027-01-02 · fc8daf44f6ea4baca0ca50d8673db5bd4a6e43498d69a99ec3596176f326d952",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comparative Evaluation of Oxygen-Assisted and Compressed-Air Plasma Cutting of Low-Carbon Steel · PMC13706544 · 2027-01-02 · fc8daf44f6ea4baca0ca50d8673db5bd4a6e43498d69a99ec3596176f326d952",
+      "url": ""
+    }
+  ],
+  "title": "Air",
+  "type": "Article"
+}
