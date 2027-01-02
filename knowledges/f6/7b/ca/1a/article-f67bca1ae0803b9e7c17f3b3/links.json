@@ -59,6 +59,13 @@
         849,
         "article-340daeba50d2fdc375abafec"
       ]
+    ],
+    "37c5cab8b3a59d9513bcc796b204d2303e35e3c193251a62904fa9adab9253d9": [
+      [
+        20,
+        24,
+        "article-9857811e351850e21cf214e3"
+      ]
     ]
   },
   "refused": {
@@ -67,6 +74,11 @@
         112,
         119,
         "article-c1f43f19f527c07e0954eb22"
+      ],
+      [
+        124,
+        127,
+        "article-cc1e266dda6df7be8ce57d0d"
       ]
     ]
   },
