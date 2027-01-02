@@ -1,9 +1,52 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a5d5db5bb04aaf6220da9f9f89add048b6976b3e2c25bd77e53770c6a0e0ca4c": [
+      [
+        3,
+        17,
+        "article-ba50a2bdbcbf58cd2149b51b"
+      ],
+      [
+        589,
+        604,
+        "article-58c52931f0cdd98113d51075"
+      ],
+      [
+        612,
+        620,
+        "article-3a7293458783763091ea3260"
+      ]
+    ],
+    "233647e3aaa23925b5f189e267f5b912699b377bb39b262d30adc37286401aae": [
+      [
+        494,
+        506,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ],
+    "d21fd0ecbd4c870ba8c72256bc2d76604a53827f12bfb269a54ca2a8fa8442db": [
+      [
+        244,
+        250,
+        "article-71a31c94263e7f2542823742"
+      ]
+    ]
+  },
+  "refused": {
+    "378528c68209d203061d48fee95d51e88993ec4b49d5ae5f72f566803a74960f": [
+      [
+        195,
+        207,
+        "article-188086154602f297962cb06b"
+      ]
+    ]
+  },
   "names": {
     "title": "Lac endoréique",
+    "proper": false,
     "forms": [
+      "Lac endoréique",
+      "lacs endoréiques",
       "lac sans exutoire"
     ]
   }
