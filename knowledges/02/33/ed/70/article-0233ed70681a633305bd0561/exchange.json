@@ -1,0 +1,32 @@
+{
+  "clinical": false,
+  "meaning": "En architecture, l’arc brisé est un type d’arc dont les deux branches se rejoignent en pointe au sommet, caractéristique notamment de l’architecture gothique.",
+  "navigation": {
+    "trails": {
+      "source-88e53e307402353c1081f403": {
+        "passage": "paragraph 1"
+      },
+      "source-f49bf5670b44a06ee6dcac8c": {
+        "passage": "paragraph 1"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "architecture/patrimoine",
+  "alias": "arc-brise",
+  "filename": "article-0233ed70681a633305bd0561.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a4360cd5444354b38569bea7adde7a3259f93cdb32d8bd0eb9f58fae83e0be25",
+    "layout.json": "f7173a61e182122ce88c22e918453ca9b659c6cb00c69d750a6d50f549ca7aa4",
+    "links.json": "4bb3591e2861be2d430c03b901d70a4dec485bf730a4abedf5a6799538eeb491",
+    "record.json": "8887bcc4ce73f2799ae8c389627872481abea2df6f09cdc595d7ed4229b97a16"
+  }
+}
