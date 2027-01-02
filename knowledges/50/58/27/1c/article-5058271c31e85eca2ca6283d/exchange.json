@@ -1,0 +1,65 @@
+{
+  "clinical": true,
+  "meaning": "La biologie cellulaire est la branche de la biologie qui étudie la structure, le fonctionnement et la division des cellules.",
+  "navigation": {
+    "trails": {
+      "source-4f04efdcee32a3306dbdd630": {
+        "via": "europepmc",
+        "passage": "PMC12752495 body 8",
+        "pmc": "PMC12752495",
+        "doi": "10.1242/jcs.264348",
+        "journal": "Journal of Cell Science",
+        "year": "2024"
+      },
+      "source-4fa0c096c12eb9868da3cf91": {
+        "passage": "PMC7314544 abstract 1",
+        "pmc": "PMC7314544",
+        "doi": "10.7554/eLife.56193",
+        "journal": "eLife",
+        "year": "2020"
+      },
+      "source-fc58c73cf23b87680c6281cd": {
+        "via": "europepmc",
+        "passage": "PMC11070594 abstract 1",
+        "pmc": "PMC11070594",
+        "doi": "10.1016/j.mcpro.2024.100758",
+        "journal": "Molecular & Cellular Proteomics : MCP",
+        "year": "2024"
+      },
+      "source-bb2b9d758d29a07616dc215a": {
+        "via": "europepmc",
+        "passage": "PMC13793950 body 4",
+        "pmc": "PMC13793950",
+        "doi": "10.1042/BST20261066",
+        "journal": "Biochemical Society Transactions",
+        "year": "2026"
+      },
+      "source-2c4b293e3f8133c7463780eb": {
+        "via": "europepmc",
+        "passage": "PMC13299237 abstract 1",
+        "pmc": "PMC13299237",
+        "doi": "10.3390/ijms27125207",
+        "journal": "International Journal of Molecular Sciences",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "biologie-cellulaire",
+  "filename": "article-5058271c31e85eca2ca6283d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "db9277ea8a26e6bc8523bbf4c93ba5e4d54a281fb6026af5ebeb74263e70f67a",
+    "layout.json": "99faa3a10297885e07350a93b3f8ca9add3f3c1907d9329f7e6b1e4a6abf3f93",
+    "links.json": "c9d7e7fd92c3cb0525cd1630149d42d32f046a2e58879d4b838bf8cbdbf2f883",
+    "record.json": "100c6714600cd14d576182fc1b00390f3e862692f373ca1914662f908a7c3cc2"
+  }
+}
