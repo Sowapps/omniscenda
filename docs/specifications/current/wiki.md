@@ -26,6 +26,8 @@ Confirming the current primary records an exception for that language alone. Whe
 
 ### Evidence and first arrivals
 
+The [reviewed reductions](../../../app/manual/class-reductions.json) replace exact descriptive class proposals with a registered pair before independent judgement. They never rewrite a title or remove words from arbitrary types.
+
 Corrections outside the naming evidence keep the reviewed terms if the sources and opening references remain identical. When identical texts arrive with competing terms, exchange reports the discrepancy and retains the branch decision. A matching curated binding takes priority over an acquired class.
 
 For commissioned French titles, the writer can supply one pair of class labels and the established English navigation name. The proposal cites a passage of the opening. The subject check independently assesses identity, classification, necessity of qualifiers and usage. Its existing receipt retains the decision or lack of evidence. A missed criterion or a conflicting registered translation leaves the suggestion unused without rejecting the knowledge. The review instructions call for a classification authority and a rank for organisms. The software cannot establish the scientific validity of a passage by itself.

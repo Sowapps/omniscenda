@@ -43,6 +43,11 @@ def vocabulary():
     return json.loads(path.read_bytes())["types"]
 
 
+@cache
+def reductions():
+    return json.loads((Path(__file__).resolve().parents[1] / "manual/class-reductions.json").read_bytes())
+
+
 def proposal(study, record):
     """Unusable suggestions never prevent delivery. A corrected lead needs its own support."""
     turns = study.get("turns") or []
@@ -64,8 +69,14 @@ def proposal(study, record):
             return None
         labels = dict(fr=entry["fr"], en=entry["en"], title=entry["title"], proof=proof(record))
         validate(labels, record)
+        original = labels["fr"]
+        preferred = reductions().get(original)
+        if preferred:
+            labels.update(fr=preferred, en=vocabulary()[preferred])
+            validate(labels, record)
         return dict(labels=labels, reason=entry["reason"][:400], passage=passage[:1200],
                     source=doc.get("title", "")[:240],
+                    proposedClass=original,
                     registered=vocabulary().get(labels["fr"]))
     except (AttributeError, IndexError, KeyError, StopIteration, TypeError, ValueError):
         return None

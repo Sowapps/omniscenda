@@ -83,6 +83,15 @@ class Naming(unittest.TestCase):
         self.entry.update(en=en)
         self.assertEqual(self.check()[1]["en"], en)
 
+    def test_a_true_trait_does_not_become_a_taxonomic_class(self):
+        self.entry.update(fr="insecte social", en="social insect", title="Western honey bee")
+        self.article.update(title="Abeille domestique", lead="Apis mellifera appartient aux insectes.")
+        self.reply["lead"]["text"] = self.article["lead"]
+        self.study["agentDocuments"][0]["passages"]["p"][1] = "Apis mellifera, Insecta."
+        result = self.check()[1]
+        self.assertEqual((result["fr"], result["en"]), ("insecte", "insect"))
+        self.assertEqual(self.requests[0]["naming"]["labels"], result)
+
 
 if __name__ == "__main__":
     unittest.main()
