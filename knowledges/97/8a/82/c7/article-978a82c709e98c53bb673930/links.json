@@ -1,0 +1,43 @@
+{
+  "texts": {
+    "948fca46acc3478f8ec6480838690bd8eaca4b74d4f0f184559eeb283e3f1cd8": [
+      [
+        258,
+        274,
+        "article-ba50a2bdbcbf58cd2149b51b"
+      ]
+    ],
+    "9b67f0ba7903be7bf907d20093c1540f72a9cf18715cd17b1ecfde2a90589acb": [
+      [
+        539,
+        549,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "4d137cd7a06386ea3bfeea020e69ae99b817395af1d2ccaa89a27d099ad8e5c6": [
+      [
+        3,
+        14,
+        "article-a6555bfc3619c7009a2c5d3e"
+      ],
+      [
+        43,
+        66,
+        "article-390f4faf50db1f92cf31362f"
+      ],
+      [
+        232,
+        238,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Mésopotamie",
+    "proper": true,
+    "forms": [
+      "Mésopotamie"
+    ]
+  }
+}
