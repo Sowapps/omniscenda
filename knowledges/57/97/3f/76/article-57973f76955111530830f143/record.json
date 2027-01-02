@@ -1,0 +1,155 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-57973f76955111530830f143",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un aqueduc est un ouvrage hydraulique qui transporte l’eau d’un point de prélèvement, comme une source, jusqu’à un point de livraison. L’eau circule généralement par gravité, dans un canal ou une conduite.\n\nLe mot « aqueduc » peut désigner l’ensemble des tronçons, parfois sur plusieurs dizaines de kilomètres, ou seulement le pont qui porte le canal ou la conduite au-dessus d’un obstacle. Pour éviter la confusion, on peut appeler ce pont un « pont-aqueduc ». Le pont du Gard, par exemple, n’était qu’un tronçon de l’aqueduc de Nîmes.",
+  "leadRefs": [
+    "source-502ae16bf1ffc1ff4e692fc2",
+    "source-96a32a9729b4c71266b8f308",
+    "source-532ac7f2bc61c8549076112c"
+  ],
+  "policy": {
+    "attribution": "Aqueduc",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Tracé et écoulement",
+      "refs": [
+        "source-502ae16bf1ffc1ff4e692fc2",
+        "source-3098fba0430ef3a0e18b7626",
+        "source-532ac7f2bc61c8549076112c",
+        "source-4df3262bbc9e51a60a5ddc29"
+      ],
+      "text": "Dans un canal à surface libre, l’eau s’écoule vers l’aval grâce à la pente. Même couvert ou enterré, le canal peut ne pas être entièrement rempli d’eau. Le tracé peut suivre le relief ou emprunter un canal taillé dans la roche, comme à Divona, l’actuelle Cahors. À Nîmes, la majeure partie de l’aqueduc était enterrée.\n\nLa gravité peut aussi faire circuler l’eau sous pression dans une conduite pleine. Dans un siphon inversé, la conduite fermée descend au fond d’un creux puis remonte de l’autre côté. L’aqueduc romain de Patara, dans le sud-ouest de la Turquie, associait des conduites en céramique et des canaux maçonnés. L’étude publiée en 2016 dans Scientific Reports décrit comment le siphon de Delikkemer permettait à l’eau de franchir une vallée dans une conduite sous pression."
+    },
+    {
+      "heading": "Alimentation et distribution",
+      "refs": [
+        "source-532ac7f2bc61c8549076112c",
+        "source-3098fba0430ef3a0e18b7626"
+      ],
+      "text": "L’aqueduc assure le transport, entre l’endroit où l’eau est prélevée et celui où elle est livrée. Dans le système romain de Nîmes, l’eau des sources de la fontaine d’Eure, près d’Uzès, parcourait 50 km avant d’atteindre un bassin qui la répartissait entre plusieurs conduites, selon l’étude publiée en 2019 dans Scientific Reports. À Divona, l’actuelle Cahors, l’eau amenée depuis une source de la vallée du Vers alimentait notamment les bains publics, d’après une étude publiée en 2023 dans la même revue."
+    },
+    {
+      "heading": "Entretien et réparations",
+      "refs": [
+        "source-532ac7f2bc61c8549076112c",
+        "source-3098fba0430ef3a0e18b7626",
+        "source-4df3262bbc9e51a60a5ddc29"
+      ],
+      "text": "Des dépôts de carbonate de calcium peuvent se former sur les parois du canal lorsque l’eau perd une partie du dioxyde de carbone qu’elle contient. En s’épaississant, les dépôts réduisent l’espace disponible pour l’écoulement. À Nouailhac, sur le tracé de l’aqueduc de Divona, l’étude de 2023 a identifié des marques d’outils et des interruptions dans les couches de dépôts. Les auteurs en déduisent que ce tronçon a été nettoyé à des intervalles de 1 à 5 ans, puis moins fréquemment vers la fin de son utilisation.\n\nLes réparations pouvaient aussi modifier l’ouvrage. À Patara, une inscription traduite dans l’étude de 2016 rapporte qu’après l’effondrement du mur qui portait le siphon lors d’un séisme, le mur a été reconstruit et une conduite supplémentaire a été ajoutée pour que l’eau puisse continuer à parvenir à la ville pendant l’entretien."
+    },
+    {
+      "heading": "Transferts d’eau contemporains",
+      "refs": [
+        "source-0f95f31d192e19df6fddcf75"
+      ],
+      "text": "En Chine, la branche centrale du projet de transfert d’eau du Sud vers le Nord prélève de l’eau dans le réservoir de Danjiangkou et en fournit notamment à Pékin. L’aqueduc de Turuohe est un maillon de cet aménagement. L’étude publiée en 2025 dans PLOS One indique que cet ouvrage de 660 m a été conçu pour un débit de 350 m³/s. Les auteurs ont simulé différentes formes de pile à sa sortie pour étudier un problème propre au passage de l’eau autour de l’obstacle : les tourbillons qui s’y forment peuvent faire fluctuer le niveau de l’eau et gêner son acheminement."
+    }
+  ],
+  "slug": "article-57973f76955111530830f143",
+  "sources": [
+    {
+      "edition": "web-4c8c68cc610c53ac · 2027-01-02 · 8b78f5d4c26cac1359eb57576c9cec63884663a840c268947ceedd5f17fb2812",
+      "id": "source-502ae16bf1ffc1ff4e692fc2",
+      "locator": "https://en.wikipedia.org/wiki/Aqueduct_(water_supply)",
+      "policy": {
+        "attribution": "Aqueduct (water supply) - Wikipedia · web-4c8c68cc610c53ac · 2027-01-02 · 8b78f5d4c26cac1359eb57576c9cec63884663a840c268947ceedd5f17fb2812",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aqueduct (water supply) - Wikipedia · web-4c8c68cc610c53ac · 2027-01-02 · 8b78f5d4c26cac1359eb57576c9cec63884663a840c268947ceedd5f17fb2812",
+      "url": ""
+    },
+    {
+      "edition": "web-a518cba9930509d7 · 2027-01-02 · 1a7e68da6ccb4286293f16e1fb633ba8917a6555b56e0ad4f3598991b21487f5",
+      "id": "source-96a32a9729b4c71266b8f308",
+      "locator": "https://fr.wikipedia.org/wiki/Pont-aqueduc",
+      "policy": {
+        "attribution": "Aqueduc — Wikipédia · web-a518cba9930509d7 · 2027-01-02 · 1a7e68da6ccb4286293f16e1fb633ba8917a6555b56e0ad4f3598991b21487f5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Aqueduc — Wikipédia · web-a518cba9930509d7 · 2027-01-02 · 1a7e68da6ccb4286293f16e1fb633ba8917a6555b56e0ad4f3598991b21487f5",
+      "url": ""
+    },
+    {
+      "edition": "PMC6435730 · 2027-01-02 · 25092390e1581d71ce413def43ea496e2068480790e017d9ba95168c4a427ac0",
+      "id": "source-532ac7f2bc61c8549076112c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6435730.1/PMC6435730.1.xml",
+      "policy": {
+        "attribution": "Geochemical study of carbonate concretions from the aqueduct of Nîmes (southern France): a climatic record for the first centuries AD? · PMC6435730 · 2027-01-02 · 25092390e1581d71ce413def43ea496e2068480790e017d9ba95168c4a427ac0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geochemical study of carbonate concretions from the aqueduct of Nîmes (southern France): a climatic record for the first centuries AD? · PMC6435730 · 2027-01-02 · 25092390e1581d71ce413def43ea496e2068480790e017d9ba95168c4a427ac0",
+      "url": ""
+    },
+    {
+      "edition": "PMC10403618 · 2027-01-02 · 1220efb27471c6d2b952820d66f49d26e8390252ab8c12b9a6985907c9a76e1e",
+      "id": "source-3098fba0430ef3a0e18b7626",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10403618.1/PMC10403618.1.xml",
+      "policy": {
+        "attribution": "Roman aqueduct maintenance in the water supply system of Divona, France · PMC10403618 · 2027-01-02 · 1220efb27471c6d2b952820d66f49d26e8390252ab8c12b9a6985907c9a76e1e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Roman aqueduct maintenance in the water supply system of Divona, France · PMC10403618 · 2027-01-02 · 1220efb27471c6d2b952820d66f49d26e8390252ab8c12b9a6985907c9a76e1e",
+      "url": ""
+    },
+    {
+      "edition": "PMC4928079 · 2027-01-02 · 4b8a89fcf70cf7f05cd9bc841dae8f48a3980313b9cfa04ee24e575e1650bac5",
+      "id": "source-4df3262bbc9e51a60a5ddc29",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4928079.1/PMC4928079.1.xml",
+      "policy": {
+        "attribution": "A high-resolution palaeoenvironmental record from carbonate deposits in the Roman aqueduct of Patara, SW Turkey, from the time of Nero · PMC4928079 · 2027-01-02 · 4b8a89fcf70cf7f05cd9bc841dae8f48a3980313b9cfa04ee24e575e1650bac5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A high-resolution palaeoenvironmental record from carbonate deposits in the Roman aqueduct of Patara, SW Turkey, from the time of Nero · PMC4928079 · 2027-01-02 · 4b8a89fcf70cf7f05cd9bc841dae8f48a3980313b9cfa04ee24e575e1650bac5",
+      "url": ""
+    },
+    {
+      "edition": "PMC11960963 · 2027-01-02 · 0bbf331bb7ae06e1ffa22d3cbd06230ebde3cda4bf20e1abc528f4c407a9870e",
+      "id": "source-0f95f31d192e19df6fddcf75",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11960963.1/PMC11960963.1.xml",
+      "policy": {
+        "attribution": "Study on optimization measures for water level fluctuation of large water conveyance aqueducts · PMC11960963 · 2027-01-02 · 0bbf331bb7ae06e1ffa22d3cbd06230ebde3cda4bf20e1abc528f4c407a9870e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Study on optimization measures for water level fluctuation of large water conveyance aqueducts · PMC11960963 · 2027-01-02 · 0bbf331bb7ae06e1ffa22d3cbd06230ebde3cda4bf20e1abc528f4c407a9870e",
+      "url": ""
+    }
+  ],
+  "title": "Aqueduc",
+  "type": "Article"
+}

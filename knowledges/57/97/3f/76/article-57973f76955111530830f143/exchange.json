@@ -1,0 +1,56 @@
+{
+  "clinical": false,
+  "meaning": "Un aqueduc est un ouvrage hydraulique qui transporte l’eau d’un lieu à un autre, généralement par gravité.",
+  "navigation": {
+    "trails": {
+      "source-532ac7f2bc61c8549076112c": {
+        "passage": "PMC6435730 body 3",
+        "pmc": "PMC6435730",
+        "doi": "10.1038/s41598-019-41620-4",
+        "journal": "Scientific Reports",
+        "year": "2019"
+      },
+      "source-3098fba0430ef3a0e18b7626": {
+        "via": "europepmc",
+        "passage": "PMC10403618 abstract 1",
+        "pmc": "PMC10403618",
+        "doi": "10.1038/s41598-023-38655-z",
+        "journal": "Scientific Reports",
+        "year": "2023"
+      },
+      "source-4df3262bbc9e51a60a5ddc29": {
+        "via": "europepmc",
+        "passage": "PMC4928079 abstract 1",
+        "pmc": "PMC4928079",
+        "doi": "10.1038/srep28704",
+        "journal": "Scientific Reports",
+        "year": "2016"
+      },
+      "source-0f95f31d192e19df6fddcf75": {
+        "via": "europepmc",
+        "passage": "PMC11960963 abstract 1",
+        "pmc": "PMC11960963",
+        "doi": "10.1371/journal.pone.0320397",
+        "journal": "PLOS One",
+        "year": "2025"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "eau/reseaux",
+  "alias": "aqueduc",
+  "filename": "article-57973f76955111530830f143.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "40ab43afea3a0483d76d2f40797bdbde4eade46e1595d60cb2693420fa2a9121",
+    "layout.json": "40ac41d2f6dad64576f1dcfd12d2c769d3204ed6a1bbeeadc53d698c325d75b0",
+    "record.json": "87fc0be3e0de2fe569ca1a14ed97a007a9aed3a6270eec2b0da779ca21e19241"
+  }
+}
