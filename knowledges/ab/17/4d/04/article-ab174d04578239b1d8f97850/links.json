@@ -1,10 +1,51 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "b156dec51ef424c758790a4c3b004aa1d397e58d97388163a4856916a76f7fc9": [
+      [
+        357,
+        378,
+        "article-8574208a9077595bdb6b4df8"
+      ]
+    ],
+    "f72650100b6ddf17fc86cba19d9d3ae50654ba40b1ed169b7dfc734a715d0681": [
+      [
+        3,
+        25,
+        "article-868dc7e070a8d9148a5b30b6"
+      ]
+    ],
+    "a692ac7e8f2e949ef9f627190c79b078a68753c3c5d99a5baedc16ac5538a75d": [
+      [
+        57,
+        78,
+        "article-39269610abf1a818740808cc"
+      ]
+    ]
+  },
+  "refused": {
+    "f72650100b6ddf17fc86cba19d9d3ae50654ba40b1ed169b7dfc734a715d0681": [
+      [
+        220,
+        241,
+        "article-8574208a9077595bdb6b4df8"
+      ]
+    ],
+    "a692ac7e8f2e949ef9f627190c79b078a68753c3c5d99a5baedc16ac5538a75d": [
+      [
+        673,
+        679,
+        "article-004a2be2d9b5c6a5bc528e4f"
+      ]
+    ]
+  },
   "names": {
     "title": "Projection centrale",
+    "proper": false,
     "forms": [
-      "projection conique"
+      "Projection centrale",
+      "projection conique",
+      "projections centrales",
+      "projections coniques"
     ]
   }
 }
