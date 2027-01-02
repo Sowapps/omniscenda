@@ -1,0 +1,33 @@
+{
+  "texts": {
+    "c8a29ad2a5f29351f51fe7e3b73b5da852afe8a04b9ee08250d02dff4a1e9433": [
+      [
+        8,
+        23,
+        "article-5512f6a46555b87f0100b822"
+      ],
+      [
+        52,
+        59,
+        "article-6dd30c6ed29bc22f2bcb4f21"
+      ]
+    ]
+  },
+  "refused": {
+    "c8a29ad2a5f29351f51fe7e3b73b5da852afe8a04b9ee08250d02dff4a1e9433": [
+      [
+        542,
+        546,
+        "article-9376358857ba4260ec57dc2c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Hauban",
+    "proper": false,
+    "forms": [
+      "Hauban",
+      "haubans"
+    ]
+  }
+}
