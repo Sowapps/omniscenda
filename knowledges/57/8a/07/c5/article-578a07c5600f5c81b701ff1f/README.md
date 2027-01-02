@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Cours d’eau](../../../../../navigation/geographie/cours-d-eau.md)
 
-En géomorphologie, l’érosion fluviale est l’enlèvement, par un cours d’eau, de matériaux de son lit, c’est-à-dire du fond du chenal, ou de ses berges. Elle comprend le détachement des matériaux et leur entraînement hors de leur emplacement initial. Elle peut creuser localement le fond au cours d’une crue ou, à plus long terme, contribuer à l’encaissement d’une vallée. 〔1, 2, 3〕
+En [géomorphologie](../../../../../26/fd/cd/bd/article-26fdcdbdafd8baea0394687d/README.md), l’érosion fluviale est l’enlèvement, par un cours d’eau, de matériaux de son lit, c’est-à-dire du fond du chenal, ou de ses berges. Elle comprend le détachement des matériaux et leur entraînement hors de leur emplacement initial. Elle peut creuser localement le fond au cours d’une crue ou, à plus long terme, contribuer à l’encaissement d’une vallée. 〔1, 2, 3〕
 
 ## Érosion du lit
 

@@ -6,15 +6,15 @@ Une figure de style est un procédé d’expression qui produit un effet particu
 
 ## Jeux sur le sens
 
-La métaphore fait comprendre une chose à partir d’une autre, en les rapprochant sans introduire explicitement la comparaison. Dans Silva Rhetoricae, Gideon O. Burton distingue deux usages d’un même rapprochement : présenter la vie comme un voyage permet d’exprimer une idée ; explorer les correspondances entre les étapes du trajet et celles de l’existence peut aider à construire un argument. L’oxymore procède autrement : il associe des termes de sens opposés, dont la rencontre frappe l’esprit. 〔2, 1〕
+La [métaphore](../../../../../9c/47/36/91/article-9c47369176d011540b938129/README.md) fait comprendre une chose à partir d’une autre, en les rapprochant sans introduire explicitement la comparaison. Dans Silva Rhetoricae, Gideon O. Burton distingue deux usages d’un même rapprochement : présenter la vie comme un voyage permet d’exprimer une idée ; explorer les correspondances entre les étapes du trajet et celles de l’existence peut aider à construire un argument. L’[oxymore](../../../../../91/e6/56/39/article-91e656393247976e8e5a4d70/README.md) procède autrement : il associe des termes de sens opposés, dont la rencontre frappe l’esprit. 〔2, 1〕
 
 ## Construction de l’énoncé
 
-Une figure peut tenir à la disposition des mots plutôt qu’au sens qu’un mot prend isolément. L’anaphore rhétorique consiste à répéter un même mot ou groupe de mots au début de segments successifs. Une répétition peut marquer l’insistance sans former une anaphore. Dans La Fin d’Illa, le capitaine Ellis songe qu’il n’a rencontré aucune baleine depuis le départ du Grampus. Les deux phrases brèves « Non. Pas un seul. » renforcent ce constat : la seconde reprend les mots « un seul », déjà employés dans la phrase qui rapporte la pensée du capitaine. 〔1, 3, 4〕
+Une figure peut tenir à la disposition des mots plutôt qu’au sens qu’un mot prend isolément. L’anaphore [rhétorique](../../../../../ae/32/35/91/article-ae3235916d41251388c91fc7/README.md) consiste à répéter un même mot ou groupe de mots au début de segments successifs. Une répétition peut marquer l’insistance sans former une anaphore. Dans La Fin d’Illa, le capitaine Ellis songe qu’il n’a rencontré aucune baleine depuis le départ du Grampus. Les deux phrases brèves « Non. Pas un seul. » renforcent ce constat : la seconde reprend les mots « un seul », déjà employés dans la phrase qui rapporte la pensée du capitaine. 〔1, 3, 4〕
 
 ## Sonorités et effets associés
 
-L’allitération repose sur le retour d’un son consonantique, l’assonance sur celui d’un son vocalique. Dans les deux cas, ce sont les sons que l’on entend, et non simplement les lettres que l’on voit, qui forment la répétition. Un jeu sonore peut aussi contribuer au sens : une allitération peut suggérer par ses sons ce que l’énoncé évoque. On parle alors d’harmonie imitative. 〔1〕
+L’[allitération](../../../../../dd/1d/87/4f/article-dd1d874f607b0991915b085e/README.md) repose sur le retour d’un son consonantique, l’assonance sur celui d’un son vocalique. Dans les deux cas, ce sont les sons que l’on entend, et non simplement les lettres que l’on voit, qui forment la répétition. Un jeu sonore peut aussi contribuer au sens : une allitération peut suggérer par ses sons ce que l’énoncé évoque. On parle alors d’harmonie imitative. 〔1〕
 
 ## Tradition rhétorique
 

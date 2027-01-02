@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Mouvement](../../../../../navigation/physique/mouvement.md)
 
-En mécanique, le pendule simple est un oscillateur idéal formé d’une masse ponctuelle suspendue à un point fixe par un fil inextensible et supposé sans masse. Dans le modèle plan, la masse se balance sous l’effet de la pesanteur autour de sa position d’équilibre, à la verticale sous le point de suspension. Ce modèle permet de distinguer le régime presque sinusoïdal des petites oscillations du mouvement aux amplitudes plus grandes. 〔1, 2, 3, 4〕
+En [mécanique](../../../../../3a/8e/d9/0c/article-3a8ed90c5ca86f53ee725b53/README.md), le pendule simple est un oscillateur idéal formé d’une masse ponctuelle suspendue à un point fixe par un fil inextensible et supposé sans masse. Dans le modèle plan, la masse se balance sous l’effet de la pesanteur autour de sa position d’équilibre, à la verticale sous le point de suspension. Ce modèle permet de distinguer le régime presque sinusoïdal des petites oscillations du mouvement aux amplitudes plus grandes. 〔1, 2, 3, 4〕
 
 ## Géométrie et mouvement
 

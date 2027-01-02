@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-En géométrie de l’espace, la projection centrale, aussi appelée projection conique, associe à un point de l’espace un point d’un plan. On fixe un centre en dehors du plan de projection : l’image d’un point distinct du centre est l’intersection de la droite qui les relie avec ce plan, si cette intersection existe. À la différence d’une projection parallèle, la construction utilise des droites qui passent toutes par le même centre. 〔1, 2〕
+En géométrie de l’espace, la projection centrale, aussi appelée projection conique, associe à un point de l’espace un point d’un plan. On fixe un centre en dehors du plan de projection : l’image d’un point distinct du centre est l’intersection de la droite qui les relie avec ce plan, si cette intersection existe. À la différence d’une [projection parallèle](../../../../../85/74/20/8a/article-8574208a9077595bdb6b4df8/README.md), la construction utilise des droites qui passent toutes par le même centre. 〔1, 2〕
 
 ## Domaine de définition
 
@@ -14,11 +14,11 @@ Des points alignés dont les images existent restent alignés, mais ils peuvent 
 
 ## Prolongement projectif
 
-La géométrie projective complète le plan ordinaire par une droite dite à l’infini. Un point de cette droite représente la direction commune de droites parallèles du plan. Dans l’espace projectif, une droite de projection parallèle au plan cible dans l’espace ordinaire est elle aussi prolongée : elle rencontre le plan complété au point à l’infini correspondant à sa direction. La projection y est ainsi définie pour tout point distinct du centre, à condition que celui-ci reste hors du plan cible. 〔5, 2〕
+La [géométrie projective](../../../../../86/8d/c7/e0/article-868dc7e070a8d9148a5b30b6/README.md) complète le plan ordinaire par une droite dite à l’infini. Un point de cette droite représente la direction commune de droites parallèles du plan. Dans l’espace projectif, une droite de projection parallèle au plan cible dans l’espace ordinaire est elle aussi prolongée : elle rencontre le plan complété au point à l’infini correspondant à sa direction. La projection y est ainsi définie pour tout point distinct du centre, à condition que celui-ci reste hors du plan cible. 〔5, 2〕
 
 ## Du dessin à la caméra
 
-La projection centrale sert à construire des dessins en perspective linéaire. L’étude de la perspective par Girard Desargues a contribué à poser les fondements de la géométrie projective au XVIIe siècle. Au début du XIXe siècle, Jean-Victor Poncelet a présenté cette géométrie comme une discipline à part entière. En imagerie, le modèle de la caméra à sténopé suppose que les rayons qui atteignent le plan du capteur passent tous par une même ouverture idéale. Cette ouverture joue donc le rôle du centre de projection. Une étude de 2015 publiée dans PLoS ONE sur l’estimation de la position et de l’orientation d’une caméra rappelle la limite de cette idéalisation : dans un objectif à plusieurs lentilles, les rayons sont déviés. 〔2, 5, 6〕
+La projection centrale sert à construire des dessins en [perspective linéaire](../../../../../39/26/96/10/article-39269610abf1a818740808cc/README.md). L’étude de la perspective par Girard Desargues a contribué à poser les fondements de la géométrie projective au XVIIe siècle. Au début du XIXe siècle, Jean-Victor Poncelet a présenté cette géométrie comme une discipline à part entière. En imagerie, le modèle de la caméra à sténopé suppose que les rayons qui atteignent le plan du capteur passent tous par une même ouverture idéale. Cette ouverture joue donc le rôle du centre de projection. Une étude de 2015 publiée dans PLoS ONE sur l’estimation de la position et de l’orientation d’une caméra rappelle la limite de cette idéalisation : dans un objectif à plusieurs lentilles, les rayons sont déviés. 〔2, 5, 6〕
 
 ## Sources
 

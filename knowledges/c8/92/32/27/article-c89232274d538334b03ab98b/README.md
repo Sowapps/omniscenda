@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Civilisations](../../../../../navigation/histoire/civilisations.md)
 
-La civilisation minoenne est une civilisation de l’âge du bronze égéen qui s’est développée en Crète. Elle se caractérise notamment par de grands ensembles bâtis, appelés palais, dont ceux de Cnossos et de Malia, ainsi que par des systèmes d’écriture propres à la Crète de cette époque. Ses échanges et son influence artistique s’étendaient au-delà de l’île, dans le monde égéen et en Méditerranée orientale. 〔1, 2, 3〕
+La civilisation minoenne est une civilisation de l’âge du bronze égéen qui s’est développée en Crète. Elle se caractérise notamment par de grands ensembles bâtis, appelés palais, dont ceux de Cnossos et de Malia, ainsi que par des [systèmes d’écriture](../../../../../39/0f/4f/af/article-390f4faf50db1f92cf31362f/README.md) propres à la Crète de cette époque. Ses échanges et son influence artistique s’étendaient au-delà de l’île, dans le monde égéen et en Méditerranée orientale. 〔1, 2, 3〕
 
 ## Des premiers établissements aux palais
 

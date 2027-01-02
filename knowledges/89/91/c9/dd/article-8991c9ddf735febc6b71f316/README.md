@@ -6,7 +6,7 @@ En physique, un corps noir est un objet idéal qui absorbe tout le rayonnement �
 
 ## De l’absorption à l’émission
 
-À l’équilibre thermique, la loi de Kirchhoff établit qu’à une même longueur d’onde, la fraction du rayonnement incident qu’une surface absorbe est égale à son émissivité. Pour une comparaison directionnelle, on considère la même direction et le même état de polarisation en absorption et en émission. L’émissivité mesure le rayonnement thermique émis par une surface par rapport à celui d’un corps noir à la même température. Le corps noir est donc l’émetteur thermique de référence : à température et longueur d’onde identiques et dans les mêmes conditions d’observation, il émet par unité de surface autant ou davantage qu’une surface réelle. Cette comparaison ne porte pas sur la puissance totale des objets. 〔3, 2, 4〕
+À l’équilibre thermique, la loi de Kirchhoff établit qu’à une même longueur d’onde, la [fraction](../../../../../03/c8/c7/2b/article-03c8c72b42d682b45e7e8a4b/README.md) du rayonnement incident qu’une surface absorbe est égale à son émissivité. Pour une comparaison directionnelle, on considère la même direction et le même état de polarisation en absorption et en émission. L’émissivité mesure le rayonnement thermique émis par une surface par rapport à celui d’un corps noir à la même température. Le corps noir est donc l’émetteur thermique de référence : à température et longueur d’onde identiques et dans les mêmes conditions d’observation, il émet par unité de surface autant ou davantage qu’une surface réelle. Cette comparaison ne porte pas sur la puissance totale des objets. 〔3, 2, 4〕
 
 ## Spectre et température
 

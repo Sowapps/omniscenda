@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Sols](../../../../../navigation/alimentation/sols.md)
 
-Le phosphore du sol est l'ensemble du phosphore, élément chimique de symbole P, contenu dans un sol sous des formes minérales et organiques. Nutriment indispensable aux plantes, il est étudié par la pédologie, science des sols, et par l'agronomie. Les sols en constituent le plus grand stock des écosystèmes terrestres. Sa quantité totale ne suffit pourtant pas à dire ce qu'une plante peut utiliser : une part importante se trouve dans des formes très stables, inaccessibles à court terme. Sa répartition dépend de la roche d'origine, du climat, de la matière organique et du degré d'altération du sol. Dans les terres cultivées, elle dépend aussi des engrais, des récoltes et de l'érosion. 〔1, 2, 3〕
+Le phosphore du sol est l'ensemble du phosphore, élément chimique de symbole P, contenu dans un sol sous des formes minérales et organiques. Nutriment indispensable aux plantes, il est étudié par la pédologie, science des sols, et par l'agronomie. Les sols en constituent le plus grand stock des écosystèmes terrestres. Sa quantité totale ne suffit pourtant pas à dire ce qu'une plante peut utiliser : une part importante se trouve dans des formes très stables, inaccessibles à court terme. Sa répartition dépend de la roche d'origine, du climat, de la matière organique et du degré d'altération du sol. Dans les terres cultivées, elle dépend aussi des engrais, des récoltes et de l'[érosion](../../../../../6b/5f/c2/cf/article-6b5fc2cfdbac825725967047/README.md). 〔1, 2, 3〕
 
 ## Formes minérales et organiques
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Langues](../../../../../navigation/langues/README.md) · [Langues du monde](../../../../../navigation/langues/langues-du-monde.md)
 
-En [rhétorique](../../../../../ae/32/35/91/article-ae3235916d41251388c91fc7/README.md), la métonymie est une figure de style qui consiste à désigner une réalité par le nom d’une autre à laquelle elle est liée. Elle fait partie des tropes, figures qui mettent en jeu un changement de sens. Le lien qui permet de comprendre ce déplacement est dit de contiguïté : il peut tenir, par exemple, au rapport entre un auteur et son œuvre. La métonymie ne se limite pas aux usages littéraires : elle intervient aussi dans le langage courant. 〔1, 2, 3, 4〕
+En [rhétorique](../../../../../ae/32/35/91/article-ae3235916d41251388c91fc7/README.md), la métonymie est une [figure de style](../../../../../36/81/52/e6/article-368152e6974e0651b98c5181/README.md) qui consiste à désigner une réalité par le nom d’une autre à laquelle elle est liée. Elle fait partie des tropes, figures qui mettent en jeu un changement de sens. Le lien qui permet de comprendre ce déplacement est dit de contiguïté : il peut tenir, par exemple, au rapport entre un auteur et son œuvre. La métonymie ne se limite pas aux usages littéraires : elle intervient aussi dans le langage courant. 〔1, 2, 3, 4〕
 
 ## Mécanisme et types de liens
 
@@ -10,7 +10,7 @@ Dans « lire Camilleri », le terme employé est le nom de l’écrivain, la ré
 
 ## Métaphore et synecdoque
 
-La distinction entre ressemblance et contiguïté, mise en avant par Roman Jakobson en 1956, permet de comparer la métonymie à la métaphore. Appeler « bouche » l’entrée d’une grotte revient à rapprocher deux ouvertures par analogie ; nommer une œuvre par son auteur repose au contraire sur un lien entre eux. Cette distinction n’empêche pas les deux procédés de se combiner. La synecdoque soulève une autre question de classement. Quand « les mains » désigne les personnes qui travaillent, une partie désigne le tout. Dans la typologie de Kenneth Burke, la synecdoque est un trope distinct de la métonymie. Dans l’analyse de Barbara Dancygier et Eve Sweetser, elle relève au contraire de la métonymie fondée sur le rapport entre la partie et le tout. 〔1, 4〕
+La distinction entre ressemblance et contiguïté, mise en avant par Roman Jakobson en 1956, permet de comparer la métonymie à la [métaphore](../../../../../9c/47/36/91/article-9c47369176d011540b938129/README.md). Appeler « bouche » l’entrée d’une grotte revient à rapprocher deux ouvertures par analogie ; nommer une œuvre par son auteur repose au contraire sur un lien entre eux. Cette distinction n’empêche pas les deux procédés de se combiner. La synecdoque soulève une autre question de classement. Quand « les mains » désigne les personnes qui travaillent, une partie désigne le tout. Dans la typologie de Kenneth Burke, la synecdoque est un trope distinct de la métonymie. Dans l’analyse de Barbara Dancygier et Eve Sweetser, elle relève au contraire de la métonymie fondée sur le rapport entre la partie et le tout. 〔1, 4〕
 
 ## Rôle du contexte
 

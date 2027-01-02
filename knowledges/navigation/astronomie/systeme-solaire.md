@@ -6,6 +6,7 @@
 
 - [Aurore polaire](../../06/14/f4/f0/article-0614f4f06bf98f5ee445d86d/README.md)
 - [Ceinture de Kuiper](../../bd/45/c3/0c/article-bd45c30ced15fd24536af603/README.md)
+- [Couronne solaire](../../e2/07/93/f9/article-e20793f967af4d93b4dbe533/README.md)
 - [Jupiter](../../3a/32/40/a3/article-3a3240a3aacc1a28af361b86/README.md)
 - [Lune](../../91/4d/76/3e/article-914d763e7e371008c1d8bc66/README.md)
 - [Mars](../../76/0f/b3/93/article-760fb3938308e95e5fd19d3d/README.md)

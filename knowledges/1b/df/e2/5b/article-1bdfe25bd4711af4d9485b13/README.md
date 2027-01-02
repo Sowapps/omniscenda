@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Mouvement](../../../../../navigation/physique/mouvement.md)
 
-En mécanique, la force de Coriolis est une force d’inertie qui intervient lorsqu’on décrit le mouvement d’un corps dans un référentiel en rotation, c’est-à-dire par rapport à des axes qui tournent. Elle ne traduit pas une interaction supplémentaire avec un autre corps : c’est un terme de l’équation du mouvement qui rend compte d’une déviation par rapport aux axes tournants. Le même phénomène intervient dans la circulation de l’air et des océans, à l’échelle de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), et dans les vibrations de petites pièces utilisées pour mesurer une rotation. 〔1, 2, 3〕
+En [mécanique](../../../../../3a/8e/d9/0c/article-3a8ed90c5ca86f53ee725b53/README.md), la force de Coriolis est une force d’inertie qui intervient lorsqu’on décrit le mouvement d’un corps dans un référentiel en rotation, c’est-à-dire par rapport à des axes qui tournent. Elle ne traduit pas une interaction supplémentaire avec un autre corps : c’est un terme de l’équation du mouvement qui rend compte d’une déviation par rapport aux axes tournants. Le même phénomène intervient dans la circulation de l’air et des océans, à l’échelle de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), et dans les vibrations de petites pièces utilisées pour mesurer une rotation. 〔1, 2, 3〕
 
 ## Le mouvement vu depuis des axes tournants
 

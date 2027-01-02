@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La projection stéréographique est une transformation géométrique qui fait correspondre à chaque point d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md), sauf un point choisi comme pôle, un point d’un plan. C’est une projection centrale : toutes les droites de projection passent par ce pôle, situé sur la sphère et non en son centre. Elle couvre le plan tout entier et elle est conforme, c’est-à-dire qu’elle conserve les angles entre les courbes qui se croisent. 〔1, 2〕
+La projection stéréographique est une transformation géométrique qui fait correspondre à chaque point d’une [sphère](../../../../../29/29/41/d9/article-292941d9f6883d00a23e7184/README.md), sauf un point choisi comme pôle, un point d’un plan. C’est une [projection centrale](../../../../../ab/17/4d/04/article-ab174d04578239b1d8f97850/README.md) : toutes les droites de projection passent par ce pôle, situé sur la sphère et non en son centre. Elle couvre le plan tout entier et elle est conforme, c’est-à-dire qu’elle conserve les angles entre les courbes qui se croisent. 〔1, 2〕
 
 ## Construction géométrique
 

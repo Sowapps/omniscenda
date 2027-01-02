@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Langues](../../../../../navigation/langues/README.md) · [Écritures](../../../../../navigation/langues/ecritures.md)
 
-L’écriture cunéiforme est un système d’écriture né en Mésopotamie. Elle doit son nom à la forme de ses traits, semblables à de petits coins. Ce n’est pas une langue : elle a servi à noter plusieurs langues du Proche-Orient ancien, dont le sumérien et l’akkadien. 〔1, 2〕
+L’écriture cunéiforme est un [système d’écriture](../../../../../39/0f/4f/af/article-390f4faf50db1f92cf31362f/README.md) né en [Mésopotamie](../../../../../97/8a/82/c7/article-978a82c709e98c53bb673930/README.md). Elle doit son nom à la forme de ses traits, semblables à de petits coins. Ce n’est pas une langue : elle a servi à noter plusieurs langues du Proche-Orient ancien, dont le sumérien et l’akkadien. 〔1, 2〕
 
 ## Les premières attestations
 

@@ -34,7 +34,7 @@ La découverte d'uranium dans le bassin de Lodève, en 1957, a fait progresser l
 
 ## Une série tronquée par l'érosion
 
-Les couches permiennes visibles ne représentent pas tout ce qui s'est déposé. Avant l'arrivée des grès du Trias, la période suivante, l'érosion a aplani la région et enlevé le haut de la série. Dans le bassin de Lodève, l'épaisseur disparue est estimée entre 1000 et 1500 m. Ce chiffre vient de la synthèse de 2008, reprise par l'étude des Comptes Rendus Géoscience. Il mesure les terrains enlevés, pas les ruffes conservées. Cet épisode très ancien ne doit pas être confondu avec le modelage du relief actuel autour du Salagou. Les travaux cités ne permettent pas de retracer l'érosion récente des ruffes, ni de décrire leur végétation, leurs sols ou leurs usages agricoles. 〔2〕
+Les couches permiennes visibles ne représentent pas tout ce qui s'est déposé. Avant l'arrivée des grès du Trias, la période suivante, l'[érosion](../../../../../6b/5f/c2/cf/article-6b5fc2cfdbac825725967047/README.md) a aplani la région et enlevé le haut de la série. Dans le bassin de Lodève, l'épaisseur disparue est estimée entre 1000 et 1500 m. Ce chiffre vient de la synthèse de 2008, reprise par l'étude des Comptes Rendus Géoscience. Il mesure les terrains enlevés, pas les ruffes conservées. Cet épisode très ancien ne doit pas être confondu avec le modelage du relief actuel autour du Salagou. Les travaux cités ne permettent pas de retracer l'érosion récente des ruffes, ni de décrire leur végétation, leurs sols ou leurs usages agricoles. 〔2〕
 
 ## Sources
 

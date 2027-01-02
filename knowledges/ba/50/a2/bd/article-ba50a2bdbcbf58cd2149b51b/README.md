@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Eau](../../../../../navigation/eau/README.md) · [Cycle de l’eau](../../../../../navigation/eau/cycle.md)
 
-En hydrologie, un bassin versant est le territoire dont les eaux de ruissellement convergent vers un même point, appelé exutoire. Il comprend les surfaces qui alimentent ce point, directement ou par l’intermédiaire de ruisseaux et de rivières. Le terme s’applique aussi bien au territoire drainé par un affluent qu’à celui d’un grand fleuve jusqu’à son embouchure : la superficie du bassin dépend du point retenu. 〔1, 2, 3〕
+En [hydrologie](../../../../../79/a5/fc/77/article-79a5fc77d0feebb8303008cb/README.md), un bassin versant est le territoire dont les eaux de ruissellement convergent vers un même point, appelé exutoire. Il comprend les surfaces qui alimentent ce point, directement ou par l’intermédiaire de ruisseaux et de rivières. Le terme s’applique aussi bien au territoire drainé par un affluent qu’à celui d’un grand fleuve jusqu’à son embouchure : la superficie du bassin dépend du point retenu. 〔1, 2, 3〕
 
 ## Limites et emboîtement
 

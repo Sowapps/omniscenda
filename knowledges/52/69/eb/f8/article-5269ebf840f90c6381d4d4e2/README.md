@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Mouvement](../../../../../navigation/physique/mouvement.md)
 
-Les ondes sismiques sont des vibrations élastiques qui se propagent à l’intérieur de la Terre ou le long de sa surface. Les séismes en produisent, mais ils n’en sont pas la seule source : l’interaction des vagues océaniques engendre aussi des vibrations du fond marin. L’étude des ondes sismiques renseigne aussi bien sur les couches proches de la surface que sur le manteau terrestre. 〔1, 2, 3, 4〕
+Les ondes sismiques sont des vibrations élastiques qui se propagent à l’intérieur de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) ou le long de sa surface. Les séismes en produisent, mais ils n’en sont pas la seule source : l’interaction des vagues océaniques engendre aussi des vibrations du fond marin. L’étude des ondes sismiques renseigne aussi bien sur les couches proches de la surface que sur le manteau terrestre. 〔1, 2, 3, 4〕
 
 ## Ondes de volume
 
-Les ondes de volume traversent les matériaux terrestres. Les ondes P sont des ondes de compression et les ondes S, des ondes de cisaillement. Dans une onde P, le milieu oscille parallèlement à la direction de propagation ; dans une onde S, il oscille perpendiculairement à cette direction. Sur un enregistrement de séisme où l’on distingue ces deux arrivées, les ondes P arrivent avant les ondes S. La vitesse de propagation varie selon les matériaux traversés : une même onde peut donc se propager plus vite dans une région du manteau que dans une autre. 〔5, 4, 6〕
+Les ondes de volume traversent les matériaux terrestres. Les ondes P sont des ondes de compression et les ondes S, des ondes de cisaillement. Dans une onde P, le milieu oscille parallèlement à la direction de propagation ; dans une onde S, il oscille perpendiculairement à cette direction. Sur un enregistrement de séisme où l’on distingue ces deux arrivées, les ondes P arrivent avant les ondes S. La [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) de propagation varie selon les matériaux traversés : une même onde peut donc se propager plus vite dans une région du manteau que dans une autre. 〔5, 4, 6〕
 
 ## Ondes de surface
 

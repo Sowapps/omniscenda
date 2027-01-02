@@ -6,7 +6,7 @@ Un hauban est un câble ou un tirant disposé en biais, qui travaille en tractio
 
 ## Soutien du tablier
 
-Dans un pont à haubans, les câbles soutiennent le tablier, c’est-à-dire la partie du pont sur laquelle on circule. Au viaduc de Millau, ouvert à la circulation en 2004, les câbles relient le tablier aux pylônes. La Compagnie Eiffage du Viaduc de Millau en dénombre 154, répartis à raison de 11 paires par pylône. Les haubans ont également servi pendant le chantier : un pylône partiellement haubané a été installé à l’extrémité de chaque partie du tablier pour limiter sa flexion lorsqu’on le faisait avancer d’une pile à l’autre. 〔5, 6, 3〕
+Dans un [pont à haubans](../../../../../55/12/f6/a4/article-5512f6a46555b87f0100b822/README.md), les câbles soutiennent le [tablier](../../../../../6d/d3/0c/6e/article-6dd30c6ed29bc22f2bcb4f21/README.md), c’est-à-dire la partie du pont sur laquelle on circule. Au viaduc de Millau, ouvert à la circulation en 2004, les câbles relient le tablier aux pylônes. La Compagnie Eiffage du Viaduc de Millau en dénombre 154, répartis à raison de 11 paires par pylône. Les haubans ont également servi pendant le chantier : un pylône partiellement haubané a été installé à l’extrémité de chaque partie du tablier pour limiter sa flexion lorsqu’on le faisait avancer d’une pile à l’autre. 〔5, 6, 3〕
 
 ## Ancrage et mise en tension
 

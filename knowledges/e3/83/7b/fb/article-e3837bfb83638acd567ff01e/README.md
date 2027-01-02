@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Musique](../../../../../navigation/arts/musique.md)
 
-L’anche double est un dispositif qui sert à produire le son de certains instruments à vent, dont le hautbois et le basson. Elle est formée de deux lamelles souples placées face à face, qui vibrent l’une contre l’autre sous l’effet de l’air. À la différence de l’anche simple de la clarinette, dont la lamelle vibre contre le bec, les deux lamelles de l’anche double sont mobiles. 〔1, 2〕
+L’anche double est un dispositif qui sert à produire le son de certains instruments à vent, dont le [hautbois](../../../../../73/78/54/57/article-737854579568eb445599d6d0/README.md) et le basson. Elle est formée de deux lamelles souples placées face à face, qui vibrent l’une contre l’autre sous l’effet de l’air. À la différence de l’anche simple de la [clarinette](../../../../../f8/14/79/2c/article-f814792c88e73dab5aa2f525/README.md), dont la lamelle vibre contre le bec, les deux lamelles de l’anche double sont mobiles. 〔1, 2〕
 
 ## Vibration et jeu
 

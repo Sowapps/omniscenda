@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Observations](../../../../../navigation/climat/observations.md)
 
-La météorologie est la science qui étudie l’atmosphère terrestre et les phénomènes qui s’y produisent. Elle cherche à comprendre leurs mécanismes et à prévoir le temps, c’est-à-dire l’état de l’atmosphère en un lieu et à un moment donnés. La prévision à court terme est l’une de ses applications. Les phénomènes étudiés vont des précipitations sur un versant montagneux aux systèmes de circulation qui s’étendent sur de vastes régions. 〔1, 2, 3, 4, 5, 6〕
+La météorologie est la science qui étudie l’atmosphère terrestre et les phénomènes qui s’y produisent. Elle cherche à comprendre leurs mécanismes et à prévoir le temps, c’est-à-dire l’état de l’atmosphère en un lieu et à un moment donnés. La prévision à court terme est l’une de ses applications. Les phénomènes étudiés vont des [précipitations](../../../../../58/c5/29/31/article-58c52931f0cdd98113d51075/README.md) sur un versant montagneux aux systèmes de circulation qui s’étendent sur de vastes régions. 〔1, 2, 3, 4, 5, 6〕
 
 ## Phénomènes atmosphériques
 
@@ -10,7 +10,7 @@ Les vents transportent l’humidité, et le relief peut accentuer les précipita
 
 ## De l’observation à la prévision
 
-Les mesures réalisées sur place, notamment par les avions et les radiosondes, instruments de mesure embarqués sous des ballons, complètent les observations à distance par radar et par satellite. En prévision numérique, l’assimilation des données consiste à combiner ces observations avec une prévision antérieure pour estimer l’état présent de l’atmosphère. À partir de cette estimation, un modèle calcule son évolution en appliquant les équations qui régissent le mouvement de l’air et les échanges d’énergie. Des modèles couvrant une région plus restreinte avec un maillage plus fin peuvent ensuite servir à produire des prévisions locales. 〔3, 2〕
+Les mesures réalisées sur place, notamment par les avions et les radiosondes, [instruments de mesure](../../../../../13/45/9c/25/article-13459c251ac861c3097bc4e5/README.md) embarqués sous des ballons, complètent les observations à distance par radar et par satellite. En prévision numérique, l’assimilation des données consiste à combiner ces observations avec une prévision antérieure pour estimer l’état présent de l’atmosphère. À partir de cette estimation, un modèle calcule son évolution en appliquant les équations qui régissent le mouvement de l’air et les échanges d’énergie. Des modèles couvrant une région plus restreinte avec un maillage plus fin peuvent ensuite servir à produire des prévisions locales. 〔3, 2〕
 
 ## Incertitude et usages
 
@@ -18,7 +18,7 @@ L’atmosphère n’est observée que partiellement et les modèles sont imparfa
 
 ## Des alertes maritimes aux modèles informatiques
 
-Une rétrospective publiée en 2025 dans les Philosophical Transactions of the Royal Society A retrace la mise en place d’un service britannique d’avis de coups de vent à la suite de la tempête dite du Royal Charter, survenue en 1859. En 1922, Lewis Fry Richardson a publié un essai de prévision météorologique calculée à la main. Les premières prévisions sur ordinateur ont été réalisées en 1950. L’apprentissage automatique ouvre une autre voie. Dans Nature, en 2025, l’équipe qui a conçu Aardvark Weather rapporte que son prototype a produit des prévisions mondiales et des prévisions pour des stations à partir d’observations, sans recourir à un modèle numérique classique au moment de produire ces prévisions. 〔4, 7, 2, 3〕
+Une rétrospective publiée en 2025 dans les Philosophical Transactions of the Royal Society A retrace la mise en place d’un service britannique d’avis de coups de vent à la suite de la tempête dite du Royal Charter, survenue en 1859. En 1922, Lewis Fry Richardson a publié un essai de prévision météorologique calculée à la main. Les premières prévisions sur ordinateur ont été réalisées en 1950. L’[apprentissage automatique](../../../../89/50/00/article-f4895000f177729e710b434f/README.md) ouvre une autre voie. Dans [Nature](../../../../../8d/1d/e5/03/article-8d1de5039ca81e917114e264/README.md), en 2025, l’équipe qui a conçu Aardvark Weather rapporte que son prototype a produit des prévisions mondiales et des prévisions pour des stations à partir d’observations, sans recourir à un modèle numérique classique au moment de produire ces prévisions. 〔4, 7, 2, 3〕
 
 ## Sources
 

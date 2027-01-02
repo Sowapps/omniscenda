@@ -14,11 +14,11 @@ Le chant rituel peut prendre la forme d’une cantillation, c’est-à-dire d’
 
 ## Accompagnement et jeu instrumental
 
-Un instrument peut soutenir les voix ou intervenir sans elles. Le Service national de pastorale liturgique et sacramentelle rappelle qu’au cours de l’histoire du culte catholique, l’organiste a accompagné le chant, mais aussi joué ou improvisé dans le déroulement du rite. Dans l’office, une célébration de prière, le jeu de l’orgue a notamment pu tenir lieu de réponse. L’usage d’un instrument relève donc de la manière dont le rite est célébré, et non de la définition du chant liturgique. 〔2, 1〕
+Un instrument peut soutenir les voix ou intervenir sans elles. Le Service national de pastorale liturgique et sacramentelle rappelle qu’au cours de l’histoire du culte catholique, l’organiste a accompagné le chant, mais aussi joué ou improvisé dans le déroulement du rite. Dans l’office, une célébration de prière, le jeu de l’[orgue](../../../../../fb/af/ec/3b/article-fbafec3b57cfc0681a38bb75/README.md) a notamment pu tenir lieu de réponse. L’usage d’un instrument relève donc de la manière dont le rite est célébré, et non de la définition du chant liturgique. 〔2, 1〕
 
 ## Transmission du chant grégorien
 
-Le chant grégorien appartient à la liturgie catholique romaine. C’est un chant monodique : les voix suivent une seule ligne mélodique. Une étude publiée en 2026 dans PLOS One rappelle que la diffusion d’une tradition romaine dans l’Empire franc après 754 a marqué l’histoire de ce répertoire. La mémoire et la copie des manuscrits ont contribué à sa transmission. Les auteurs soulignent qu’entre environ 800 et 1600, il est rare que deux manuscrits consignent la mélodie d’un même chant de façon identique. Les premières notations, quant à elles, ne fixent pas exactement la hauteur des sons. 〔3〕
+Le [chant grégorien](../../../../../3a/f3/71/49/article-3af371494464749aef745652/README.md) appartient à la liturgie catholique romaine. C’est un chant monodique : les voix suivent une seule ligne mélodique. Une étude publiée en 2026 dans PLOS One rappelle que la diffusion d’une tradition romaine dans l’Empire franc après 754 a marqué l’histoire de ce répertoire. La mémoire et la copie des manuscrits ont contribué à sa transmission. Les auteurs soulignent qu’entre environ 800 et 1600, il est rare que deux manuscrits consignent la mélodie d’un même chant de façon identique. Les premières notations, quant à elles, ne fixent pas exactement la hauteur des sons. 〔3〕
 
 ## Sources
 

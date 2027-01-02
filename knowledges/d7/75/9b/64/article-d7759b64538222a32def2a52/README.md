@@ -6,7 +6,7 @@ L’hydrostatique, ou statique des fluides, est la branche de la mécanique des 
 
 ## Pression et profondeur
 
-La pression mesure la force exercée perpendiculairement à une surface par unité d’aire. En un point d’un fluide au repos, sa valeur ne dépend pas de l’orientation de la surface sur laquelle on la mesure. Elle peut en revanche varier d’un point à un autre. Dans un liquide au repos, de masse volumique uniforme et soumis à une pesanteur pratiquement constante, la différence entre la pression à une profondeur donnée et la pression à la surface est proportionnelle à la profondeur. Cet écart correspond au poids par unité d’aire d’une colonne de ce liquide dont la hauteur est égale à la profondeur considérée. Ce modèle ne s’applique pas tel quel à de grandes épaisseurs de gaz, où la masse volumique, c’est-à-dire la masse par unité de volume, peut varier sensiblement. Dans l’atmosphère, la pression diminue quand on monte en altitude. 〔4, 1, 2, 5〕
+La pression mesure la force exercée perpendiculairement à une surface par unité d’aire. En un point d’un fluide au repos, sa valeur ne dépend pas de l’orientation de la surface sur laquelle on la mesure. Elle peut en revanche varier d’un point à un autre. Dans un liquide au repos, de [masse volumique](../../../../../51/ee/65/28/article-51ee652833308db81479dab4/README.md) uniforme et soumis à une pesanteur pratiquement constante, la différence entre la pression à une profondeur donnée et la pression à la surface est proportionnelle à la profondeur. Cet écart correspond au poids par unité d’aire d’une colonne de ce liquide dont la hauteur est égale à la profondeur considérée. Ce modèle ne s’applique pas tel quel à de grandes épaisseurs de gaz, où la masse volumique, c’est-à-dire la masse par unité de volume, peut varier sensiblement. Dans l’atmosphère, la pression diminue quand on monte en altitude. 〔4, 1, 2, 5〕
 
 ## Flottabilité
 
@@ -18,7 +18,7 @@ Sur la paroi d’un barrage, l’eau exerce une pression plus forte vers le fond
 
 ## Le poids de l’air mis à l’épreuve
 
-Dans le Récit de la grande expérience de l’équilibre des liqueurs, Blaise Pascal explique avoir demandé à son beau-frère, M. Périer, de comparer la hauteur d’une colonne de mercure à différentes altitudes en Auvergne. D’après Pascal, Périer a réalisé l’expérience en septembre et a constaté que la hauteur de la colonne variait selon l’altitude. Pascal rapporte avoir lui-même observé une différence de hauteur de la colonne entre le bas et le haut de la tour Saint-Jacques-de-la-Boucherie, à Paris. Il attribue ces effets au poids et à la pression de l’air plutôt qu’à une prétendue répugnance de la nature pour le vide. 〔6〕
+Dans le Récit de la grande expérience de l’équilibre des liqueurs, Blaise Pascal explique avoir demandé à son beau-frère, M. Périer, de comparer la hauteur d’une colonne de mercure à différentes altitudes en Auvergne. D’après Pascal, Périer a réalisé l’expérience en septembre et a constaté que la hauteur de la colonne variait selon l’altitude. Pascal rapporte avoir lui-même observé une différence de hauteur de la colonne entre le bas et le haut de la tour Saint-Jacques-de-la-Boucherie, à [Paris](../../../../../e7/10/21/70/article-e710217000b08f60408a8fbf/README.md). Il attribue ces effets au poids et à la [pression de l’air](../../../../../f7/4e/fa/c2/article-f74efac2263bd5860f32d2c6/README.md) plutôt qu’à une prétendue répugnance de la nature pour le vide. 〔6〕
 
 ## Sources
 

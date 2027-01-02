@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Eau](../../../../../navigation/eau/README.md) · [Cycle de l’eau](../../../../../navigation/eau/cycle.md)
 
-Le cycle de l’eau, ou cycle hydrologique, est la circulation naturelle de l’eau entre les océans, l’atmosphère et les continents. À l’échelle de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), il relie des réservoirs où l’eau séjourne à des processus qui la transportent ou la font changer d’état. Il ne s’agit pas d’un trajet unique : l’eau peut, par exemple, passer de l’océan à l’atmosphère et retomber en mer sans transiter par les continents. L’hydrologie étudie notamment ces échanges et la variation des réserves d’eau. 〔1, 2〕
+Le cycle de l’eau, ou cycle hydrologique, est la circulation naturelle de l’eau entre les océans, l’atmosphère et les continents. À l’échelle de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md), il relie des réservoirs où l’eau séjourne à des processus qui la transportent ou la font changer d’état. Il ne s’agit pas d’un trajet unique : l’eau peut, par exemple, passer de l’océan à l’atmosphère et retomber en mer sans transiter par les continents. L’[hydrologie](../../../../../79/a5/fc/77/article-79a5fc77d0feebb8303008cb/README.md) étudie notamment ces échanges et la variation des réserves d’eau. 〔1, 2〕
 
 ## Échanges avec l’atmosphère
 

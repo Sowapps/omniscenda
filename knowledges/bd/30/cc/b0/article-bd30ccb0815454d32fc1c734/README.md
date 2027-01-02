@@ -14,7 +14,7 @@ La reliure donne au livre sa structure en réunissant ses éléments. Elle offre
 
 ## Création et transmission
 
-Les savoir-faire de fabrication peuvent servir à faire du livre lui-même une œuvre. À New York, le Center for Book Arts, fondé en 1974, associe des ateliers animés par des artistes à des expositions et à la conservation de livres d’artiste. À la Bibliothèque de l’Arsenal, la Bibliothèque nationale de France conserve notamment la collection du typographe Ladislas Mandel. 〔1, 4〕
+Les savoir-faire de fabrication peuvent servir à faire du livre lui-même une œuvre. À New York, le Center for Book Arts, fondé en 1974, associe des ateliers animés par des artistes à des expositions et à la conservation de livres d’artiste. À la Bibliothèque de l’Arsenal, la [Bibliothèque nationale de France](../../../../../1c/6c/21/94/article-1c6c21944086ac8b068c522f/README.md) conserve notamment la collection du typographe Ladislas Mandel. 〔1, 4〕
 
 ## Sources
 

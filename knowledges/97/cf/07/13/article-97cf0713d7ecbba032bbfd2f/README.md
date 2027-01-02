@@ -2,15 +2,15 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Calendriers](../../../../../navigation/astronomie/calendriers.md)
 
-L’heure solaire est une heure locale définie en astronomie par la position du Soleil par rapport au méridien du lieu. Elle est dite vraie lorsqu’elle suit le Soleil tel qu’il apparaît dans le ciel, et moyenne lorsqu’elle suit un Soleil fictif dont le mouvement est régulier. Le repère local est le même dans les deux cas : c’est le Soleil de référence qui change. 〔1, 2〕
+L’heure solaire est une heure locale définie en astronomie par la position du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) par rapport au méridien du lieu. Elle est dite vraie lorsqu’elle suit le Soleil tel qu’il apparaît dans le ciel, et moyenne lorsqu’elle suit un Soleil fictif dont le mouvement est régulier. Le repère local est le même dans les deux cas : c’est le Soleil de référence qui change. 〔1, 2〕
 
 ## Heure solaire vraie
 
-La rotation de la Terre fait paraître le Soleil se déplacer d’est en ouest au fil de la journée. Le midi solaire vrai est l’instant où le Soleil effectue son passage supérieur au méridien local, le repère nord-sud du lieu. Lorsqu’il a dépassé le méridien de 15° vers l’ouest, l’angle étant mesuré autour de l’axe de rotation de la Terre, il est 13 h solaires vraies. Un cadran solaire indique l’heure vraie par le déplacement d’une ombre sur une surface graduée. Le jour solaire vrai va d’un midi solaire vrai au suivant : il ne désigne pas la durée pendant laquelle le Soleil est au-dessus de l’horizon. 〔1, 2, 3〕
+La rotation de la [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md) fait paraître le Soleil se déplacer d’est en ouest au fil de la journée. Le midi solaire vrai est l’instant où le Soleil effectue son passage supérieur au méridien local, le repère nord-sud du lieu. Lorsqu’il a dépassé le méridien de 15° vers l’ouest, l’angle étant mesuré autour de l’axe de rotation de la Terre, il est 13 h solaires vraies. Un [cadran solaire](../../../../../bb/ce/1f/77/article-bbce1f77e458852277f2967f/README.md) indique l’heure vraie par le déplacement d’une ombre sur une surface graduée. Le jour solaire vrai va d’un midi solaire vrai au suivant : il ne désigne pas la durée pendant laquelle le Soleil est au-dessus de l’horizon. 〔1, 2, 3〕
 
 ## Heure solaire moyenne
 
-Les midis solaires vrais ne sont pas espacés d’intervalles égaux tout au long de l’année. L’heure solaire moyenne repose sur la durée moyenne du jour solaire au cours de l’année. La notice de Wikipédia présente ce principe à l’aide du Soleil moyen, un point fictif qui se déplace à vitesse constante le long de l’équateur céleste, le prolongement de l’équateur terrestre sur le ciel. Son passage supérieur au méridien fixe le midi solaire moyen. Cette heure reste locale : à un même instant, elle change avec la longitude. 〔4, 2〕
+Les midis solaires vrais ne sont pas espacés d’intervalles égaux tout au long de l’année. L’heure solaire moyenne repose sur la durée moyenne du jour solaire au cours de l’année. La notice de Wikipédia présente ce principe à l’aide du Soleil moyen, un point fictif qui se déplace à [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) constante le long de l’équateur céleste, le prolongement de l’équateur terrestre sur le ciel. Son passage supérieur au méridien fixe le midi solaire moyen. Cette heure reste locale : à un même instant, elle change avec la longitude. 〔4, 2〕
 
 ## Équation du temps
 

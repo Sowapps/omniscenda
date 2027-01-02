@@ -18,7 +18,7 @@ La gravitation agit aussi entre galaxies. Un rapprochement peut déformer leur s
 
 ## Groupes et amas
 
-La Voie lactée fait partie du Groupe local, qui comprend des galaxies naines et Andromède, sa plus proche grande voisine. Les galaxies peuvent former des groupes liés par leur attraction mutuelle, ou appartenir à des ensembles plus vastes appelés amas, qui peuvent compter des milliers de galaxies. À plus grande échelle, leur répartition dessine une toile cosmique où des régions riches en galaxies côtoient de vastes vides. 〔1〕
+La Voie lactée fait partie du Groupe local, qui comprend des [galaxies naines](../../../../../bf/34/eb/33/article-bf34eb33681937bfe45fb5e2/README.md) et Andromède, sa plus proche grande voisine. Les galaxies peuvent former des groupes liés par leur attraction mutuelle, ou appartenir à des ensembles plus vastes appelés amas, qui peuvent compter des milliers de galaxies. À plus grande échelle, leur répartition dessine une toile cosmique où des régions riches en galaxies côtoient de vastes vides. 〔1〕
 
 ## Sources
 

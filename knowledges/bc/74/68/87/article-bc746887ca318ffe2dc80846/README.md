@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Principes](../../../../../navigation/physique/principes.md)
 
-La poussée d’Archimède est la force verticale dirigée vers le haut qui résulte des pressions exercées par un fluide au repos sur un corps qui y est plongé en tout ou en partie. Elle relève de l’hydrostatique, l’étude des fluides au repos, et s’exerce aussi bien dans un liquide que dans un gaz. Le principe d’Archimède énonce que son intensité est égale au poids du fluide déplacé. Ce bilan suppose que le fluide puisse exercer sa pression sur toute la surface immergée. 〔1, 2, 3〕
+La poussée d’Archimède est la force verticale dirigée vers le haut qui résulte des pressions exercées par un fluide au repos sur un corps qui y est plongé en tout ou en partie. Elle relève de l’[hydrostatique](../../../../../d7/75/9b/64/article-d7759b64538222a32def2a52/README.md), l’étude des fluides au repos, et s’exerce aussi bien dans un liquide que dans un gaz. Le principe d’Archimède énonce que son intensité est égale au poids du fluide déplacé. Ce bilan suppose que le fluide puisse exercer sa pression sur toute la surface immergée. 〔1, 2, 3〕
 
 ## Origine de la force
 

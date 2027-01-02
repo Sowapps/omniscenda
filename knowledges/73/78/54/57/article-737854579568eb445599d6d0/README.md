@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Musique](../../../../../navigation/arts/musique.md)
 
-Le hautbois est un instrument à vent de la famille des bois. Le souffle fait vibrer les deux lamelles de son anche double, ce qui entretient la vibration de l’air dans l’instrument. Dans l’orchestre, le nom désigne habituellement le hautbois soprano, long d’environ 65 cm. Il est en ut : la note écrite et la note entendue ont la même hauteur. 〔1, 2, 3〕
+Le hautbois est un instrument à vent de la famille des bois. Le souffle fait vibrer les deux lamelles de son [anche double](../../../../../e3/83/7b/fb/article-e3837bfb83638acd567ff01e/README.md), ce qui entretient la vibration de l’air dans l’instrument. Dans l’orchestre, le nom désigne habituellement le hautbois soprano, long d’environ 65 cm. Il est en ut : la note écrite et la note entendue ont la même hauteur. 〔1, 2, 3〕
 
 ## De l’anche à la note
 

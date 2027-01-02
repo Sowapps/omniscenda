@@ -10,7 +10,7 @@ Le baroque se situe entre la Renaissance et le classicisme. Le passage de l’un
 
 ## De la basse aux accords
 
-Dans la basse continue, un instrument grave peut jouer la ligne de basse tandis qu’un clavecin, un orgue ou un luth complète l’accompagnement par des accords. Lorsque la basse est chiffrée, les signes et les chiffres portés près des notes indiquent les intervalles à jouer au-dessus de celles-ci. L’interprète choisit la disposition des notes de l’accord plutôt que de lire chaque note d’un accompagnement entièrement écrit. Cette attention à l’enchaînement des accords va de pair avec l’affirmation de la tonalité, qui organise les notes et les accords autour d’une note centrale, appelée tonique. Elle ne fait pas disparaître la polyphonie, c’est-à-dire la superposition de plusieurs lignes mélodiques indépendantes. 〔1〕
+Dans la basse continue, un instrument grave peut jouer la ligne de basse tandis qu’un [clavecin](../../../../../bc/cd/8d/19/article-bccd8d19bb7f3503ed03704b/README.md), un [orgue](../../../../../fb/af/ec/3b/article-fbafec3b57cfc0681a38bb75/README.md) ou un luth complète l’accompagnement par des accords. Lorsque la basse est chiffrée, les signes et les chiffres portés près des notes indiquent les intervalles à jouer au-dessus de celles-ci. L’interprète choisit la disposition des notes de l’accord plutôt que de lire chaque note d’un accompagnement entièrement écrit. Cette attention à l’enchaînement des accords va de pair avec l’affirmation de la tonalité, qui organise les notes et les accords autour d’une note centrale, appelée tonique. Elle ne fait pas disparaître la polyphonie, c’est-à-dire la superposition de plusieurs lignes mélodiques indépendantes. 〔1〕
 
 ## De l’opéra à la musique religieuse
 

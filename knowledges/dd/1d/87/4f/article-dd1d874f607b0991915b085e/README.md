@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Œuvres littéraires](../../../../../navigation/arts/oeuvres-litteraires.md)
 
-En stylistique, l’allitération est une figure de style qui fait revenir un même son consonantique dans des mots rapprochés. Elle se distingue de l’assonance, qui repose sur la répétition de sons vocaliques. Elle se rencontre aussi bien dans les vers qu’en prose. 〔1〕
+En stylistique, l’allitération est une [figure de style](../../../../../36/81/52/e6/article-368152e6974e0651b98c5181/README.md) qui fait revenir un même son consonantique dans des mots rapprochés. Elle se distingue de l’assonance, qui repose sur la répétition de sons vocaliques. Elle se rencontre aussi bien dans les vers qu’en prose. 〔1〕
 
 ## Le son plutôt que la lettre
 

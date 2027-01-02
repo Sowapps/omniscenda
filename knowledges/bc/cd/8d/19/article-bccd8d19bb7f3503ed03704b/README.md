@@ -18,7 +18,7 @@ Selon l’article de Wikipédia sur le clavecin, un manuscrit d’Arnaut de Zwol
 
 ## Accompagnement et renouveau
 
-Dans la musique baroque, le clavecin participe à la basse continue : le claveciniste joue la ligne de basse et la complète par des accords pour soutenir les autres parties. À la fin du XVIIIe siècle, la diffusion du piano fait progressivement reculer le clavecin. Celui-ci reste toutefois employé à l’opéra pour accompagner le récitatif. Au XXe siècle, il revient dans l’interprétation du répertoire ancien et est aussi employé dans de nouvelles compositions. Le renouveau touche également la construction : après des modèles qui empruntent au piano, des facteurs reprennent des méthodes de l’époque baroque. Dans son catalogue, l’atelier Zuckermann Harpsichords propose des jeux de cordes de remplacement pour ses instruments. 〔3, 4, 5〕
+Dans la [musique baroque](../../../../../a6/b0/70/3a/article-a6b0703a8b921800328b529a/README.md), le clavecin participe à la basse continue : le claveciniste joue la ligne de basse et la complète par des accords pour soutenir les autres parties. À la fin du XVIIIe siècle, la diffusion du piano fait progressivement reculer le clavecin. Celui-ci reste toutefois employé à l’opéra pour accompagner le récitatif. Au XXe siècle, il revient dans l’interprétation du répertoire ancien et est aussi employé dans de nouvelles compositions. Le renouveau touche également la construction : après des modèles qui empruntent au piano, des facteurs reprennent des méthodes de l’époque baroque. Dans son catalogue, l’atelier Zuckermann Harpsichords propose des jeux de cordes de remplacement pour ses instruments. 〔3, 4, 5〕
 
 ## Sources
 

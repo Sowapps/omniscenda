@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
 
-En arithmétique, un nombre triangulaire est un entier obtenu en additionnant les entiers consécutifs de 1 jusqu’à un entier donné, appelé le rang. Son nom vient de sa représentation par des points disposés en [triangle](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md) : chaque rangée contient un point de plus que la précédente. 〔1, 2〕
+En [arithmétique](../../../../../4c/e0/2b/82/article-4ce02b820fdebda3e23e5223/README.md), un nombre triangulaire est un entier obtenu en additionnant les entiers consécutifs de 1 jusqu’à un entier donné, appelé le rang. Son nom vient de sa représentation par des points disposés en [triangle](../../../../../5f/75/ba/1c/article-5f75ba1c43b26958d99a08c4/README.md) : chaque rangée contient un point de plus que la précédente. 〔1, 2〕
 
 ## Suite et formule
 

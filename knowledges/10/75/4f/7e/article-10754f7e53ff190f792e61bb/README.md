@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Montagnes](../../../../../navigation/geographie/montagnes.md)
 
-Le Haleakalā est un [volcan bouclier](../../../../../b9/b7/4e/b4/article-b9b74eb494d55014cf7c5349/README.md) de l’île de Maui, à Hawaï. Son point culminant, Puʻuʻulaʻula, se trouve dans le parc national de Haleakalā à 3 055 m d’altitude. Aussi appelé volcan de Maui Est, le Haleakalā n’est pas considéré comme éteint : il a connu au moins dix éruptions au cours des 1 000 dernières années et devrait se réveiller un jour. Son activité la plus récente est généralement située entre 1480 et 1600. La vaste dépression de son sommet, dite « cratère Haleakalā », est pourtant l’œuvre de l’érosion. 〔1, 2, 3〕
+Le Haleakalā est un [volcan bouclier](../../../../../b9/b7/4e/b4/article-b9b74eb494d55014cf7c5349/README.md) de l’île de Maui, à Hawaï. Son point culminant, Puʻuʻulaʻula, se trouve dans le parc national de Haleakalā à 3 055 m d’altitude. Aussi appelé volcan de Maui Est, le Haleakalā n’est pas considéré comme éteint : il a connu au moins dix éruptions au cours des 1 000 dernières années et devrait se réveiller un jour. Son activité la plus récente est généralement située entre 1480 et 1600. La vaste dépression de son sommet, dite « cratère Haleakalā », est pourtant l’œuvre de l’[érosion](../../../../../6b/5f/c2/cf/article-6b5fc2cfdbac825725967047/README.md). 〔1, 2, 3〕
 
 ## Un édifice de point chaud
 

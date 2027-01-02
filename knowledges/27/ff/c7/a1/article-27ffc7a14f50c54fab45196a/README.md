@@ -6,7 +6,7 @@ Le génie hydraulique est la branche du génie civil qui conçoit les ouvrages d
 
 ## Captage de l’eau
 
-Le captage consiste à prélever l’eau dans le milieu naturel, avant de l’acheminer vers son lieu d’utilisation. Un même aménagement peut réunir plusieurs apports : l’aqueduc romain de Divona, l’actuelle Cahors, recevait à la fois l’eau d’une source et celle d’une dérivation du Vers, à l’endroit où un barrage relevait le niveau de la rivière. Dans les prises qui alimentent des conduites ou des turbines, des grilles peuvent empêcher l’entrée de débris et d’animaux. 〔2, 1〕
+Le captage consiste à prélever l’eau dans le milieu naturel, avant de l’acheminer vers son lieu d’utilisation. Un même aménagement peut réunir plusieurs apports : l’[aqueduc romain](../../../../../1a/bd/5d/e4/article-1abd5de466602bdcf133a33f/README.md) de Divona, l’actuelle Cahors, recevait à la fois l’eau d’une source et celle d’une dérivation du Vers, à l’endroit où un barrage relevait le niveau de la rivière. Dans les prises qui alimentent des conduites ou des turbines, des grilles peuvent empêcher l’entrée de débris et d’animaux. 〔2, 1〕
 
 ## Transport et écoulement
 
@@ -18,7 +18,7 @@ Un réservoir permet de retenir l’eau pour la restituer plus tard. Dans une ce
 
 ## Régulation des débits
 
-Réguler l’eau consiste à agir sur son niveau ou sur son débit, c’est-à-dire sur le volume qui s’écoule par unité de temps. La régulation ne vise pas seulement à limiter les crues : elle peut aussi réalimenter des tronçons qui manquent d’eau. Les transferts à visée écologique peuvent faire intervenir des vannes et des chenaux pour diriger l’eau vers ces secteurs. Dans le bassin du Tarim, en Chine, une étude publiée en 2024 dans Heliyon rapporte que des apports d’eau ont contribué à la remise en eau du lac Taitema. Dans ce projet, les auteurs indiquent que le relief naturel déterminait la répartition de l’eau en aval. Selon les auteurs, les apports dépendaient entièrement de l’eau restant après les usages en amont, et les pertes par évaporation étaient importantes. 〔1, 3, 2, 4〕
+Réguler l’eau consiste à agir sur son niveau ou sur son débit, c’est-à-dire sur le volume qui s’écoule par unité de temps. La régulation ne vise pas seulement à limiter les crues : elle peut aussi réalimenter des tronçons qui manquent d’eau. Les transferts à visée écologique peuvent faire intervenir des vannes et des chenaux pour diriger l’eau vers ces secteurs. Dans le bassin du Tarim, en Chine, une étude publiée en 2024 dans Heliyon rapporte que des apports d’eau ont contribué à la remise en eau du lac Taitema. Dans ce projet, les auteurs indiquent que le relief naturel déterminait la répartition de l’eau en aval. Selon les auteurs, les apports dépendaient entièrement de l’eau restant après les usages en amont, et les pertes par [évaporation](../../../../../94/53/d6/c3/article-9453d6c306f215d5588329a8/README.md) étaient importantes. 〔1, 3, 2, 4〕
 
 ## Entretien et devenir des ouvrages
 

@@ -6,7 +6,7 @@ En linguistique, un système d’écriture est un ensemble de signes graphiques 
 
 ## Signes et conventions
 
-Le répertoire fournit les signes disponibles ; les conventions déterminent comment les employer et les combiner. L’orthographe concerne la manière d’écrire les mots : elle ne se réduit ni à la liste des signes ni à la notation de la prononciation. En français, « il chante » et « ils chantent » se prononcent de la même façon, mais l’écrit distingue le singulier du pluriel, notamment par la terminaison du verbe. Les signes ajoutés à une lettre peuvent aussi préciser sa lecture : en hébreu, les points et autres marques de la forme dite pointée indiquent surtout les voyelles. Sans ces marques, une partie de l’information sur la prononciation n’est pas notée. 〔1, 3, 4〕
+Le répertoire fournit les signes disponibles ; les conventions déterminent comment les employer et les combiner. L’orthographe concerne la manière d’écrire les mots : elle ne se réduit ni à la liste des signes ni à la notation de la prononciation. En [français](../../../../../21/37/91/58/article-21379158fd4b927223a49c24/README.md), « il chante » et « ils chantent » se prononcent de la même façon, mais l’écrit distingue le singulier du pluriel, notamment par la terminaison du verbe. Les signes ajoutés à une lettre peuvent aussi préciser sa lecture : en hébreu, les points et autres marques de la forme dite pointée indiquent surtout les voyelles. Sans ces marques, une partie de l’information sur la prononciation n’est pas notée. 〔1, 3, 4〕
 
 ## Principes de classement
 
@@ -18,7 +18,7 @@ Deux orthographes alphabétiques peuvent différer par la régularité des corre
 
 ## Premiers écrits en Basse Mésopotamie et dans l’ouest de l’Iran
 
-Dans le sud de la Mésopotamie et l’ouest de l’Iran, les tablettes d’argile témoignent des liens anciens entre l’écriture et la tenue des comptes. La synthèse archéologique publiée en 2025 dans le Journal of Ancient Near Eastern History situe, à la fin du IVe millénaire avant notre ère, le proto-cunéiforme à Uruk et le proto-élamite à Suse. Les textes proto-élamites que l’on parvient à interpréter portent surtout sur la comptabilité et l’administration de la production rurale, notamment les céréales et les troupeaux. Selon cette synthèse, la tradition scribale issue du proto-cunéiforme d’Uruk s’est étendue au-delà de la Mésopotamie, tandis que le proto-élamite a disparu après quelques siècles. 〔6〕
+Dans le sud de la [Mésopotamie](../../../../../97/8a/82/c7/article-978a82c709e98c53bb673930/README.md) et l’ouest de l’Iran, les tablettes d’[argile](../../../../../8d/9a/37/88/article-8d9a378860deb341fee9229b/README.md) témoignent des liens anciens entre l’écriture et la tenue des comptes. La synthèse archéologique publiée en 2025 dans le Journal of Ancient Near Eastern History situe, à la fin du IVe millénaire avant notre ère, le proto-cunéiforme à Uruk et le proto-élamite à Suse. Les textes proto-élamites que l’on parvient à interpréter portent surtout sur la comptabilité et l’administration de la production rurale, notamment les céréales et les troupeaux. Selon cette synthèse, la tradition scribale issue du proto-cunéiforme d’Uruk s’est étendue au-delà de la Mésopotamie, tandis que le proto-élamite a disparu après quelques siècles. 〔6〕
 
 ## Sources
 

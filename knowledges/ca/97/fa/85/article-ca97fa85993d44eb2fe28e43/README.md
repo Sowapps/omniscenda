@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La perspective cavalière est une projection parallèle oblique qui représente un volume sur un plan. Les droites qui relient les points de l’objet à leurs images sont parallèles entre elles et ne sont pas perpendiculaires au plan du dessin. Les faces parallèles à ce plan gardent leur forme et leurs proportions, tandis que la profondeur est représentée par un décalage dans une direction fixe sur le dessin, sans point de fuite. 〔1, 2, 3〕
+La perspective cavalière est une [projection parallèle](../../../../../85/74/20/8a/article-8574208a9077595bdb6b4df8/README.md) oblique qui représente un volume sur un plan. Les droites qui relient les points de l’objet à leurs images sont parallèles entre elles et ne sont pas perpendiculaires au plan du dessin. Les faces parallèles à ce plan gardent leur forme et leurs proportions, tandis que la profondeur est représentée par un décalage dans une direction fixe sur le dessin, sans point de fuite. 〔1, 2, 3〕
 
 ## Le plan du dessin
 

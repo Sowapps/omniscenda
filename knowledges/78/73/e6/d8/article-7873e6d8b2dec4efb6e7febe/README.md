@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Cours d’eau](../../../../../navigation/geographie/cours-d-eau.md)
 
-Le canal du Midi est un canal de navigation de 240 kilomètres qui relie Toulouse à l’étang de Thau, dans le sud de la France, en Occitanie. Creusée au XVIIe siècle, cette [voie navigable artificielle](../../../../../7b/2c/07/6d/article-7b2c076d8af232856c5ec1af/README.md) franchit la ligne de partage des eaux entre les versants atlantique et méditerranéen au seuil de Naurouze. 〔1〕
+Le canal du Midi est un [canal de navigation](../../../../../db/63/da/bf/article-db63dabfd2a47638f10d7bd3/README.md) de 240 kilomètres qui relie Toulouse à l’étang de Thau, dans le sud de la France, en Occitanie. Creusée au XVIIe siècle, cette [voie navigable artificielle](../../../../../7b/2c/07/6d/article-7b2c076d8af232856c5ec1af/README.md) franchit la ligne de partage des eaux entre les versants atlantique et méditerranéen au seuil de Naurouze. 〔1〕
 
 ## Tracé et liaisons
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Instruments d’observation](../../../../../navigation/astronomie/instruments-d-observation.md)
 
-Le gnomon est un instrument d’observation solaire qui utilise une ombre pour suivre le déplacement apparent du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) dans le ciel ou pour déterminer l’heure solaire. Dans sa forme la plus simple, c’est un bâton dressé verticalement sur le sol. Dans un [cadran solaire](../../../../../bb/ce/1f/77/article-bbce1f77e458852277f2967f/README.md), le même terme désigne l’élément qui projette l’ombre sur la surface graduée, et non le cadran tout entier. 〔1, 2〕
+Le gnomon est un instrument d’observation solaire qui utilise une ombre pour suivre le déplacement apparent du [Soleil](../../../../../b0/84/4c/5e/article-b0844c5ec26683bf39109760/README.md) dans le ciel ou pour déterminer l’[heure solaire](../../../../../97/cf/07/13/article-97cf0713d7ecbba032bbfd2f/README.md). Dans sa forme la plus simple, c’est un bâton dressé verticalement sur le sol. Dans un [cadran solaire](../../../../../bb/ce/1f/77/article-bbce1f77e458852277f2967f/README.md), le même terme désigne l’élément qui projette l’ombre sur la surface graduée, et non le cadran tout entier. 〔1, 2〕
 
 ## Observer la course du Soleil
 

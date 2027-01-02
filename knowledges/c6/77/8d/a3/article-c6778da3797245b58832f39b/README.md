@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-En géomorphologie, un atoll est un [récif corallien](../../../../../0c/79/83/34/article-0c7983347e66f04127e66413/README.md) en anneau qui entoure un lagon. Le terme désigne aussi l’ensemble formé par cette ceinture récifale, le lagon et les îlots que le récif peut porter. Les atolls se rencontrent dans les mers tropicales, surtout dans les océans Pacifique et Indien. Leur taille varie : dans le Pacifique, l’atoll de Funafuti s’étend sur environ 25 km du nord au sud, une longueur qui englobe le lagon et ne correspond pas à une étendue de terre ferme. 〔1, 2〕
+En [géomorphologie](../../../../../26/fd/cd/bd/article-26fdcdbdafd8baea0394687d/README.md), un atoll est un [récif corallien](../../../../../0c/79/83/34/article-0c7983347e66f04127e66413/README.md) en anneau qui entoure un lagon. Le terme désigne aussi l’ensemble formé par cette ceinture récifale, le lagon et les îlots que le récif peut porter. Les atolls se rencontrent dans les mers tropicales, surtout dans les océans Pacifique et Indien. Leur taille varie : dans le Pacifique, l’atoll de Funafuti s’étend sur environ 25 km du nord au sud, une longueur qui englobe le lagon et ne correspond pas à une étendue de terre ferme. 〔1, 2〕
 
 ## Ceinture récifale et lagon
 

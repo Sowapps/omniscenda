@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Langues](../../../../../navigation/langues/README.md) · [Écritures](../../../../../navigation/langues/ecritures.md)
 
-Les hiéroglyphes égyptiens sont les signes du système d’écriture qui servait à noter la langue de l’[Égypte antique](../../../../../73/53/32/2b/article-7353322b535fb6ffa045c44a/README.md). Leurs formes figuratives évoquent notamment des êtres vivants et des objets, mais elles ne se lisent pas comme une suite d’images : selon son emploi, un signe peut noter des consonnes, représenter un mot ou en préciser la catégorie de sens. Cette écriture est attestée dès la fin du IVe millénaire avant notre ère et reste en usage jusqu’à l’époque romaine. 〔1, 2〕
+Les hiéroglyphes égyptiens sont les signes du [système d’écriture](../../../../../39/0f/4f/af/article-390f4faf50db1f92cf31362f/README.md) qui servait à noter la langue de l’[Égypte antique](../../../../../73/53/32/2b/article-7353322b535fb6ffa045c44a/README.md). Leurs formes figuratives évoquent notamment des êtres vivants et des objets, mais elles ne se lisent pas comme une suite d’images : selon son emploi, un signe peut noter des consonnes, représenter un mot ou en préciser la catégorie de sens. Cette écriture est attestée dès la fin du IVe millénaire avant notre ère et reste en usage jusqu’à l’époque romaine. 〔1, 2〕
 
 ## Un répertoire qui évolue
 

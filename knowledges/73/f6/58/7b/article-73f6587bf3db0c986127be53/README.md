@@ -18,7 +18,7 @@ La triangulation a permis de mesurer des arcs de méridien et de comparer la lon
 
 ## Sonder les profondeurs
 
-Les temps de trajet et les changements de direction des ondes sismiques renseignent sur leur [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) en profondeur. Une hausse brusque marque le Moho, limite entre la croûte et le manteau. À l’entrée du noyau externe, les ondes de compression P ralentissent fortement et les ondes de cisaillement S cessent de se propager, ce qui indique un milieu liquide. Le comportement des ondes dans la graine indique que le noyau interne est solide. 〔4〕
+Les temps de trajet et les changements de direction des [ondes sismiques](../../../../../52/69/eb/f8/article-5269ebf840f90c6381d4d4e2/README.md) renseignent sur leur [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) en profondeur. Une hausse brusque marque le Moho, limite entre la croûte et le manteau. À l’entrée du noyau externe, les ondes de compression P ralentissent fortement et les ondes de cisaillement S cessent de se propager, ce qui indique un milieu liquide. Le comportement des ondes dans la graine indique que le noyau interne est solide. 〔4〕
 
 ## Formation et Lune
 
@@ -30,7 +30,7 @@ La croûte et la partie supérieure rigide du manteau forment la lithosphère, d
 
 ## Atmosphère, eau et vie
 
-L’atmosphère est composée surtout d’azote et d’oxygène. La vapeur d’eau et le dioxyde de carbone contribuent à l’[effet de serre](../../../../../15/a8/85/47/article-15a885479a7fa3ed552e7d6b/README.md) : ils retiennent une partie de la chaleur et aident à maintenir de l’eau liquide en surface. L’eau qui s’évapore peut se condenser en nuages et retomber sous forme de [précipitations](../../../../../58/c5/29/31/article-58c52931f0cdd98113d51075/README.md). Ce cycle alimente la vie sur les terres émergées et contribue à l’érosion des reliefs. Le vivant a, en retour, transformé l’atmosphère : la [photosynthèse](../../../../../48/7d/87/33/article-487d8733af44692245f15270/README.md) a libéré de l’oxygène qui s’y est accumulé, permettant la formation d’une couche d’ozone qui filtre une partie du rayonnement ultraviolet. La vie peuple aussi les fonds océaniques : une photographie prise par Daniel Fornari, de la Woods Hole Oceanographic Institution, montre une colonie de vers tubicoles autour d’une source chaude sous-marine. 〔5, 8〕
+L’atmosphère est composée surtout d’azote et d’oxygène. La vapeur d’eau et le dioxyde de carbone contribuent à l’[effet de serre](../../../../../15/a8/85/47/article-15a885479a7fa3ed552e7d6b/README.md) : ils retiennent une partie de la chaleur et aident à maintenir de l’eau liquide en surface. L’eau qui s’évapore peut se condenser en nuages et retomber sous forme de [précipitations](../../../../../58/c5/29/31/article-58c52931f0cdd98113d51075/README.md). Ce cycle alimente la vie sur les terres émergées et contribue à l’[érosion](../../../../../6b/5f/c2/cf/article-6b5fc2cfdbac825725967047/README.md) des reliefs. Le vivant a, en retour, transformé l’atmosphère : la [photosynthèse](../../../../../48/7d/87/33/article-487d8733af44692245f15270/README.md) a libéré de l’oxygène qui s’y est accumulé, permettant la formation d’une couche d’ozone qui filtre une partie du rayonnement ultraviolet. La vie peuple aussi les fonds océaniques : une photographie prise par Daniel Fornari, de la Woods Hole Oceanographic Institution, montre une colonie de vers tubicoles autour d’une source chaude sous-marine. 〔5, 8〕
 
 ## Champ magnétique
 

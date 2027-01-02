@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Paysages](../../../../../navigation/geographie/paysages.md)
 
-En géomorphologie, l’érosion est le processus par lequel des roches et des sols sont usés ou enlevés de leur emplacement. L’eau, le vent et les glaciers comptent parmi ses agents. Le phénomène s’observe aussi bien sur une parcelle soumise à une averse qu’à l’échelle de vallées et de massifs dont il contribue à façonner le relief. 〔1, 2, 3, 4〕
+En [géomorphologie](../../../../../26/fd/cd/bd/article-26fdcdbdafd8baea0394687d/README.md), l’érosion est le processus par lequel des roches et des sols sont usés ou enlevés de leur emplacement. L’eau, le vent et les [glaciers](../../../../../3a/72/93/45/article-3a7293458783763091ea3260/README.md) comptent parmi ses agents. Le phénomène s’observe aussi bien sur une parcelle soumise à une averse qu’à l’échelle de vallées et de massifs dont il contribue à façonner le relief. 〔1, 2, 3, 4〕
 
 ## Usure, enlèvement et dépôt
 
@@ -14,7 +14,7 @@ Sur un sol, l’impact des gouttes de pluie peut désagréger les amas de partic
 
 ## Action du vent et des glaciers
 
-Le vent peut entraîner le sable d’une surface exposée. Les grains peuvent avancer par bonds près du sol : c’est la saltation. La végétation modifie l’écoulement de l’air près de la surface. Dans des essais en soufflerie sur deux espèces végétales, publiés en 2017 dans Scientific Reports, l’équipe a constaté que l’effet protecteur des plantes dépendait de leur forme et de leur réaction au vent, surtout lorsque le couvert était peu dense. Ces essais éclairent le mécanisme sans établir quelles espèces planter sur le terrain. Sous un glacier en mouvement, le frottement des débris contre le fond rocheux produit des particules fines, tandis que l’arrachement peut libérer des fragments plus grossiers. L’eau de fonte peut évacuer les unes et les autres. Dans un article paru en 2025 dans Nature Communications, l’équipe a ajusté un modèle aux mesures du transport des sédiments à la sortie du glacier alpin d’Otemma. Selon ce modèle, l’évacuation des particules fines en suspension et celle des fragments grossiers dépendent toutes deux des quantités de sédiments disponibles. Pour les fragments grossiers, qui n’entrent en contact avec le fond que par intermittence, le modèle indique que l’évacuation dépend aussi des conditions d’écoulement dans les chenaux sous la glace. 〔6, 2, 3〕
+Le vent peut entraîner le [sable](../../../../../92/c7/c5/fc/article-92c7c5fc1c0ecb6e649ab4ca/README.md) d’une surface exposée. Les grains peuvent avancer par bonds près du sol : c’est la saltation. La végétation modifie l’écoulement de l’air près de la surface. Dans des essais en soufflerie sur deux espèces végétales, publiés en 2017 dans Scientific Reports, l’équipe a constaté que l’effet protecteur des plantes dépendait de leur forme et de leur réaction au vent, surtout lorsque le couvert était peu dense. Ces essais éclairent le mécanisme sans établir quelles espèces planter sur le terrain. Sous un glacier en mouvement, le frottement des débris contre le fond rocheux produit des particules fines, tandis que l’arrachement peut libérer des fragments plus grossiers. L’eau de fonte peut évacuer les unes et les autres. Dans un article paru en 2025 dans Nature Communications, l’équipe a ajusté un modèle aux mesures du transport des sédiments à la sortie du glacier alpin d’Otemma. Selon ce modèle, l’évacuation des particules fines en suspension et celle des fragments grossiers dépendent toutes deux des quantités de sédiments disponibles. Pour les fragments grossiers, qui n’entrent en contact avec le fond que par intermittence, le modèle indique que l’évacuation dépend aussi des conditions d’écoulement dans les chenaux sous la glace. 〔6, 2, 3〕
 
 ## Végétation et usages des sols
 
@@ -22,7 +22,7 @@ Les feuilles et la litière végétale amortissent l’impact des gouttes et int
 
 ## Reliefs et vitesses d’érosion
 
-Le relief résulte en partie de l’action conjointe du soulèvement des terrains et de l’érosion, qui retire de la matière. Pour comparer des vitesses d’érosion, il faut tenir compte de la méthode de mesure et de la durée étudiée : une observation peut notamment manquer les périodes sans activité. Dans leur compilation mondiale publiée en 2024 dans Science Advances, les auteurs ont constaté que les vitesses d’érosion glaciaire étaient en moyenne supérieures à celles de l’érosion fluviale. Cette comparaison porte sur des ensembles de mesures et ne signifie pas qu’un glacier érode toujours plus vite qu’un cours d’eau. 〔4〕
+Le relief résulte en partie de l’action conjointe du soulèvement des terrains et de l’érosion, qui retire de la matière. Pour comparer des vitesses d’érosion, il faut tenir compte de la méthode de mesure et de la durée étudiée : une observation peut notamment manquer les périodes sans activité. Dans leur compilation mondiale publiée en 2024 dans Science Advances, les auteurs ont constaté que les vitesses d’érosion glaciaire étaient en moyenne supérieures à celles de l’[érosion fluviale](../../../../../57/8a/07/c5/article-578a07c5600f5c81b701ff1f/README.md). Cette comparaison porte sur des ensembles de mesures et ne signifie pas qu’un glacier érode toujours plus vite qu’un cours d’eau. 〔4〕
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Optique](../../../../../navigation/physique/optique.md)
 
-En optique, la température de couleur décrit la couleur d’une lumière par comparaison avec celle d’un corps noir, un émetteur idéal dont la couleur dépend de sa température. Exprimée en kelvins (K), elle indique la température du corps noir de même chromaticité, c’est-à-dire de même couleur indépendamment de la luminosité. Pour un blanc qui s’en approche sans coïncider avec lui, on parle de température de couleur proximale : c’est la température du corps noir dont la chromaticité est la plus proche. Cette valeur ne donne pas nécessairement la température physique de la source lumineuse. 〔1, 2, 3〕
+En optique, la température de couleur décrit la couleur d’une lumière par comparaison avec celle d’un [corps noir](../../../../../89/91/c9/dd/article-8991c9ddf735febc6b71f316/README.md), un émetteur idéal dont la couleur dépend de sa température. Exprimée en kelvins (K), elle indique la température du corps noir de même chromaticité, c’est-à-dire de même couleur indépendamment de la luminosité. Pour un blanc qui s’en approche sans coïncider avec lui, on parle de température de couleur proximale : c’est la température du corps noir dont la chromaticité est la plus proche. Cette valeur ne donne pas nécessairement la température physique de la source lumineuse. 〔1, 2, 3〕
 
 ## Du blanc chaud au blanc froid
 

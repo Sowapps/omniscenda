@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Système climatique](../../../../../navigation/climat/systeme-climatique.md)
 
-En météorologie, un jet-stream, ou courant-jet, est un courant d’air rapide et étroit qui s’écoule presque horizontalement à haute altitude dans l’atmosphère terrestre. Les jets polaires et subtropicaux font partie de la circulation générale de l’atmosphère. Ils se manifestent notamment dans la haute troposphère et, aux latitudes moyennes, les vents du jet soufflent principalement d’ouest en est. Pour les jets polaires de l’hémisphère Nord, l’introduction d’un article paru en 2025 dans Scientific Reports rapporte, d’après des travaux antérieurs, des largeurs de 161 à 644 km et des épaisseurs de 1,6 à 4,8 km. 〔1, 2〕
+En [météorologie](../../../../../f4/c8/9c/e6/article-f4c89ce6ff1e7e5716aac249/README.md), un jet-stream, ou courant-jet, est un courant d’air rapide et étroit qui s’écoule presque horizontalement à haute altitude dans l’atmosphère terrestre. Les jets polaires et subtropicaux font partie de la circulation générale de l’atmosphère. Ils se manifestent notamment dans la haute troposphère et, aux latitudes moyennes, les vents du jet soufflent principalement d’ouest en est. Pour les jets polaires de l’hémisphère Nord, l’introduction d’un article paru en 2025 dans Scientific Reports rapporte, d’après des travaux antérieurs, des largeurs de 161 à 644 km et des épaisseurs de 1,6 à 4,8 km. 〔1, 2〕
 
 ## Formation et variations
 

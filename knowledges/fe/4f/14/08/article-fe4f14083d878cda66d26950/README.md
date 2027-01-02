@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Cours d’eau](../../../../../navigation/geographie/cours-d-eau.md)
 
-Le Mississippi traverse le centre des États-Unis depuis le lac Itasca jusqu’au golfe du Mexique. Le [Missouri](../../../../../59/4a/d6/cf/article-594ad6cf947e5dbb2f5dccdb/README.md) est l’un de ses affluents, tandis que le Mississippi lui-même forme une voie de navigation commerciale. Son [bassin versant](../../../../../ba/50/a2/bd/article-ba50a2bdbcbf58cd2149b51b/README.md), c’est-à-dire l’ensemble des terres dont les eaux rejoignent le fleuve, s’étend des monts Allegheny, à l’est, aux montagnes Rocheuses, à l’ouest. Des peuples autochtones vivaient sur ses rives bien avant l’arrivée des Européens ; depuis, digues et barrages ont profondément modifié ses crues, ses apports de sédiments et son delta. 〔1, 2, 6, 7, 8〕
+Le Mississippi traverse le centre des États-Unis depuis le lac Itasca jusqu’au golfe du Mexique. Le [Missouri](../../../../../59/4a/d6/cf/article-594ad6cf947e5dbb2f5dccdb/README.md) est l’un de ses affluents, tandis que le Mississippi lui-même forme une voie de navigation commerciale. Son [bassin versant](../../../../../ba/50/a2/bd/article-ba50a2bdbcbf58cd2149b51b/README.md), c’est-à-dire l’ensemble des terres dont les eaux rejoignent le fleuve, s’étend des monts Allegheny, à l’est, aux montagnes Rocheuses, à l’ouest. Des peuples autochtones vivaient sur ses rives bien avant l’arrivée des Européens ; depuis, digues et barrages ont profondément modifié ses crues, ses apports de sédiments et son [delta](../../../../../52/48/c8/ad/article-5248c8adf4b106783c670966/README.md). 〔1, 2, 6, 7, 8〕
 
 ## Du lac Itasca au delta
 
-Le National Park Service estime la longueur du cours principal à environ 3 780 km, du lac Itasca à l’embouchure. Dans le delta, l’érosion et l’accumulation de sédiments peuvent faire évoluer la longueur mesurée au fil du temps. 〔1, 2〕
+Le National Park Service estime la longueur du cours principal à environ 3 780 km, du lac Itasca à l’embouchure. Dans le delta, l’[érosion](../../../../../6b/5f/c2/cf/article-6b5fc2cfdbac825725967047/README.md) et l’accumulation de sédiments peuvent faire évoluer la longueur mesurée au fil du temps. 〔1, 2〕
 
 ## Navigation commerciale
 

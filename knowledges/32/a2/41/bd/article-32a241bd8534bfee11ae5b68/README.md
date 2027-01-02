@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Sols](../../../../../navigation/alimentation/sols.md)
 
-En géomorphologie, l’érosion éolienne est l’enlèvement de particules du sol par le vent et l’usure des roches exposées sous les chocs des grains qu’il transporte. Elle agit notamment dans les régions sèches. Ses effets vont du remaniement local de la surface du sol à l’émission de poussières capables de gagner des régions éloignées. 〔1, 2, 3, 4〕
+En [géomorphologie](../../../../../26/fd/cd/bd/article-26fdcdbdafd8baea0394687d/README.md), l’érosion éolienne est l’enlèvement de particules du sol par le vent et l’usure des roches exposées sous les chocs des grains qu’il transporte. Elle agit notamment dans les régions sèches. Ses effets vont du remaniement local de la surface du sol à l’émission de poussières capables de gagner des régions éloignées. 〔1, 2, 3, 4〕
 
 ## Déflation des sols
 
@@ -10,7 +10,7 @@ La déflation est l’enlèvement des particules meubles à la surface du sol. L
 
 ## Déplacement et dépôt des grains
 
-Les grains de sable se déplacent souvent par bonds successifs : c’est la saltation. En retombant, ils peuvent déloger d’autres particules. Des grains plus gros roulent à la surface, tandis que des particules fines peuvent rester en suspension dans l’air. Lorsque les particules s’immobilisent et s’accumulent, il y a dépôt éolien : cette accumulation se distingue de la perte de matière au point de départ. Sur la bordure sud-est du désert du Tengger, l’équipe qui a publié ses résultats en 2020 dans Scientific Reports a interprété la répartition des tailles de grains comme un indice d’érosion au sommet des [dunes](../../../../../7b/0c/59/50/article-7b0c5950e1a6ae6d2e9e3de2/README.md) étudiées et de dépôt au pied et à mi-pente. La taille des grains ne mesure pas directement les quantités de sable transportées. 〔1, 2, 5〕
+Les grains de sable se déplacent souvent par bonds successifs : c’est la saltation. En retombant, ils peuvent déloger d’autres particules. Des grains plus gros roulent à la surface, tandis que des particules fines peuvent rester en suspension dans l’air. Lorsque les particules s’immobilisent et s’accumulent, il y a dépôt éolien : cette accumulation se distingue de la perte de matière au point de départ. Sur la bordure sud-est du désert du Tengger, l’équipe qui a publié ses résultats en 2020 dans Scientific Reports a interprété la répartition des tailles de grains comme un indice d’[érosion](../../../../../6b/5f/c2/cf/article-6b5fc2cfdbac825725967047/README.md) au sommet des [dunes](../../../../../7b/0c/59/50/article-7b0c5950e1a6ae6d2e9e3de2/README.md) étudiées et de dépôt au pied et à mi-pente. La taille des grains ne mesure pas directement les quantités de sable transportées. 〔1, 2, 5〕
 
 ## Abrasion des surfaces
 

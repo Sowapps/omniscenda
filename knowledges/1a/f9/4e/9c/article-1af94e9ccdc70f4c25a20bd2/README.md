@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Alimentation](../../../../../navigation/alimentation/README.md) · [Sols](../../../../../navigation/alimentation/sols.md)
 
-L'humus est la matière organique sombre du sol, issue de la décomposition des végétaux et des animaux. Il intéresse la pédologie, la science des sols, comme l'agronomie. En forêt, le mot désigne aussi les couches superficielles riches en cette matière. La matière organique aide le sol à retenir l'eau et les éléments nutritifs, lui donne une structure aérée et limite l'érosion. Elle renferme aussi du carbone, qui peut rejoindre l'atmosphère quand elle se décompose. La manière dont l'humus se forme est discutée : en 2015, deux chercheurs ont contesté l'idée classique selon laquelle les débris végétaux se recombineraient dans le sol en grandes molécules particulières, dites humiques. 〔1, 2, 3〕
+L'humus est la matière organique sombre du sol, issue de la décomposition des végétaux et des animaux. Il intéresse la pédologie, la science des sols, comme l'agronomie. En forêt, le mot désigne aussi les couches superficielles riches en cette matière. La matière organique aide le sol à retenir l'eau et les éléments nutritifs, lui donne une structure aérée et limite l'[érosion](../../../../../6b/5f/c2/cf/article-6b5fc2cfdbac825725967047/README.md). Elle renferme aussi du carbone, qui peut rejoindre l'atmosphère quand elle se décompose. La manière dont l'humus se forme est discutée : en 2015, deux chercheurs ont contesté l'idée classique selon laquelle les débris végétaux se recombineraient dans le sol en grandes molécules particulières, dites humiques. 〔1, 2, 3〕
 
 ## Un mot, plusieurs usages
 

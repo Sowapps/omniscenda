@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Ponts](../../../../../navigation/architecture/ponts.md)
 
-Un pont à haubans est un pont dont le [tablier](../../../../../6d/d3/0c/6e/article-6dd30c6ed29bc22f2bcb4f21/README.md), qui porte la voie de circulation, est soutenu par des câbles obliques fixés directement aux pylônes. Ces câbles, appelés haubans, transmettent aux pylônes une partie des charges du tablier. Ce principe s’applique aussi bien à des passerelles piétonnes qu’à des ouvrages dont la travée principale dépasse 1 000 m. 〔1, 2, 3〕
+Un pont à haubans est un pont dont le [tablier](../../../../../6d/d3/0c/6e/article-6dd30c6ed29bc22f2bcb4f21/README.md), qui porte la voie de circulation, est soutenu par des câbles obliques fixés directement aux pylônes. Ces câbles, appelés [haubans](../../../../../16/8f/af/67/article-168faf67d213285a055fd6f7/README.md), transmettent aux pylônes une partie des charges du tablier. Ce principe s’applique aussi bien à des passerelles piétonnes qu’à des ouvrages dont la travée principale dépasse 1 000 m. 〔1, 2, 3〕
 
 ## Transmission des charges
 

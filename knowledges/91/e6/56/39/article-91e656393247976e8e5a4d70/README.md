@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Œuvres littéraires](../../../../../navigation/arts/oeuvres-litteraires.md)
 
-En [rhétorique](../../../../../ae/32/35/91/article-ae3235916d41251388c91fc7/README.md), l’oxymore, aussi appelé oxymoron, est une figure de style qui réunit, au sein d’une même expression, deux termes dont les sens s’opposent. Leur rapprochement crée une contradiction apparente. 〔1, 2〕
+En [rhétorique](../../../../../ae/32/35/91/article-ae3235916d41251388c91fc7/README.md), l’oxymore, aussi appelé oxymoron, est une [figure de style](../../../../../36/81/52/e6/article-368152e6974e0651b98c5181/README.md) qui réunit, au sein d’une même expression, deux termes dont les sens s’opposent. Leur rapprochement crée une contradiction apparente. 〔1, 2〕
 
 ## Construction
 

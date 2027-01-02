@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Sculpture](../../../../../navigation/arts/sculpture.md)
 
-Le Scribe accroupi est une statue égyptienne qui représente un homme assis en tailleur avec un rouleau de papyrus. Le [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) la rattache à la IVe dynastie sur des critères de style. L’œuvre montre un lettré prêt à écrire, une image valorisante dans une société où la maîtrise de l’écriture donnait une position privilégiée. Le nom de l’homme représenté reste inconnu, et les circonstances exactes de la découverte sont mal établies. 〔1, 2, 3〕
+Le Scribe accroupi est une statue égyptienne qui représente un homme assis en tailleur avec un rouleau de papyrus. Le [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) la rattache à la IVe dynastie sur des critères de style. L’œuvre montre un lettré prêt à écrire, une image valorisante dans une société où la maîtrise de l’[écriture](../../../../../39/0f/4f/af/article-390f4faf50db1f92cf31362f/README.md) donnait une position privilégiée. Le nom de l’homme représenté reste inconnu, et les circonstances exactes de la découverte sont mal établies. 〔1, 2, 3〕
 
 ## Calcaire peint et yeux incrustés
 

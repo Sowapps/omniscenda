@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Cours d’eau](../../../../../navigation/geographie/cours-d-eau.md)
 
-Le canal de Corinthe est un canal de navigation creusé dans l’isthme de Corinthe, en Grèce. Il relie le golfe de Corinthe, du côté de la mer Ionienne, au golfe Saronique, du côté de la mer Égée. Achevé en 1893, il coupe la langue de terre qui rattache le Péloponnèse au reste de la Grèce continentale. Long de 6,4 kilomètres, il a été creusé au niveau de la mer et ne comporte pas d’écluses. 〔1, 2〕
+Le canal de Corinthe est un [canal de navigation](../../../../../db/63/da/bf/article-db63dabfd2a47638f10d7bd3/README.md) creusé dans l’isthme de Corinthe, en Grèce. Il relie le golfe de Corinthe, du côté de la mer Ionienne, au golfe Saronique, du côté de la mer Égée. Achevé en 1893, il coupe la langue de terre qui rattache le Péloponnèse au reste de la Grèce continentale. Long de 6,4 kilomètres, il a été creusé au niveau de la mer et ne comporte pas d’écluses. 〔1, 2〕
 
 ## Traverser l’isthme dans l’Antiquité
 

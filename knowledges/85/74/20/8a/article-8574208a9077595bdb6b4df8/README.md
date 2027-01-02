@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-En géométrie de l’espace, la projection parallèle associe à chaque point son image sur un plan fixe, appelé plan de projection. L’image est le point où la droite menée par le point de départ dans une direction fixe non parallèle au plan coupe ce plan. Toutes les droites de projection ont la même direction, contrairement à celles d’une projection centrale, qui passent par un même point. 〔1, 2, 3〕
+En géométrie de l’espace, la projection parallèle associe à chaque point son image sur un plan fixe, appelé plan de projection. L’image est le point où la droite menée par le point de départ dans une direction fixe non parallèle au plan coupe ce plan. Toutes les droites de projection ont la même direction, contrairement à celles d’une [projection centrale](../../../../../ab/17/4d/04/article-ab174d04578239b1d8f97850/README.md), qui passent par un même point. 〔1, 2, 3〕
 
 ## Intersection avec le plan
 

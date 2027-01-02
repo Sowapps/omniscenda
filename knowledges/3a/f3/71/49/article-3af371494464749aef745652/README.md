@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Musique](../../../../../navigation/arts/musique.md)
 
-Le chant grégorien est un répertoire de musique liturgique de l’Église catholique romaine. Les textes y sont principalement en latin, et parfois en grec. Le chant est monodique : une seule ligne mélodique est chantée, par une personne ou par plusieurs à l’unisson. Transmis dans l’Europe latine médiévale, ce répertoire fournit des chants aussi bien pour la messe que pour les offices qui rythment la journée. 〔1, 2, 3, 4〕
+Le chant grégorien est un répertoire de [musique liturgique](../../../../../20/e5/92/f8/article-20e592f82b643156ce6390b0/README.md) de l’Église catholique romaine. Les textes y sont principalement en latin, et parfois en grec. Le chant est monodique : une seule ligne mélodique est chantée, par une personne ou par plusieurs à l’unisson. Transmis dans l’Europe latine médiévale, ce répertoire fournit des chants aussi bien pour la messe que pour les offices qui rythment la journée. 〔1, 2, 3, 4〕
 
 ## De Rome au monde franc
 

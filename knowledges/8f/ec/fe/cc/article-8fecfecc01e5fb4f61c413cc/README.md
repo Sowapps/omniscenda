@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Textes fondateurs](../../../../../navigation/histoire/textes-fondateurs.md)
 
-Le Code de Hammurabi est une stèle de basalte portant un texte de lois en langue paléo-babylonienne, gravé en signes cunéiformes. Le [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) situe sa fabrication en Mésopotamie sous le règne de Hammurabi, entre 1792 et 1750 avant notre ère. Haute de plus de 2,25 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md), la stèle encadre ses lois d’un prologue et d’un épilogue, et l’usage moderne compte 282 paragraphes de lois. Malgré son nom courant, ce texte n’est pas un code juridique au sens actuel : le Louvre y voit un recueil de jurisprudence, tandis que son rôle réel dans la justice mésopotamienne reste débattu. 〔1, 4, 5〕
+Le Code de Hammurabi est une stèle de basalte portant un texte de lois en langue paléo-babylonienne, gravé en signes cunéiformes. Le [Louvre](../../../../../e2/79/d9/0a/article-e279d90ac6b9d8349c6e08d6/README.md) situe sa fabrication en [Mésopotamie](../../../../../97/8a/82/c7/article-978a82c709e98c53bb673930/README.md) sous le règne de Hammurabi, entre 1792 et 1750 avant notre ère. Haute de plus de 2,25 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md), la stèle encadre ses lois d’un prologue et d’un épilogue, et l’usage moderne compte 282 paragraphes de lois. Malgré son nom courant, ce texte n’est pas un code juridique au sens actuel : le Louvre y voit un recueil de jurisprudence, tandis que son rôle réel dans la justice mésopotamienne reste débattu. 〔1, 4, 5〕
 
 ## Le roi devant Shamash
 

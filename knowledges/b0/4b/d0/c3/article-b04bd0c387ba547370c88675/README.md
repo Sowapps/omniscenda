@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Langues](../../../../../navigation/langues/README.md) · [Écritures](../../../../../navigation/langues/ecritures.md)
 
-L’alphabet grec est le système d’écriture alphabétique utilisé pour noter la langue grecque depuis l’Antiquité. Issu d’une adaptation de l’alphabet phénicien, il emploie des lettres pour les consonnes comme pour les voyelles. Sa forme standard, utilisée pour écrire le grec moderne, compte 24 lettres, d’alpha à oméga. 〔1, 2, 3〕
+L’alphabet grec est le [système d’écriture](../../../../../39/0f/4f/af/article-390f4faf50db1f92cf31362f/README.md) alphabétique utilisé pour noter la langue grecque depuis l’Antiquité. Issu d’une adaptation de l’alphabet phénicien, il emploie des lettres pour les consonnes comme pour les voyelles. Sa forme standard, utilisée pour écrire le grec moderne, compte 24 lettres, d’alpha à oméga. 〔1, 2, 3〕
 
 ## Origine et premiers usages
 

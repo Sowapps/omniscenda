@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Langues](../../../../../navigation/langues/README.md) · [Langues du monde](../../../../../navigation/langues/langues-du-monde.md)
 
-En rhétorique, la métaphore est une figure de style qui désigne ou caractérise une réalité par un terme emprunté à une autre, sur la base d’une analogie. Le rapprochement peut tenir, par exemple, à une ressemblance de forme : Victor Hugo évoque la lune sous les traits d’une faucille. La métaphore n’est pas réservée à la poésie : elle appartient aussi au langage courant. 〔1, 2〕
+En [rhétorique](../../../../../ae/32/35/91/article-ae3235916d41251388c91fc7/README.md), la métaphore est une [figure de style](../../../../../36/81/52/e6/article-368152e6974e0651b98c5181/README.md) qui désigne ou caractérise une réalité par un terme emprunté à une autre, sur la base d’une analogie. Le rapprochement peut tenir, par exemple, à une ressemblance de forme : Victor Hugo évoque la lune sous les traits d’une faucille. La métaphore n’est pas réservée à la poésie : elle appartient aussi au langage courant. 〔1, 2〕
 
 ## Place parmi les figures de style
 
@@ -18,7 +18,7 @@ Une métaphore est dite filée lorsque plusieurs expressions reprennent et déve
 
 ## Comparaison et métonymie
 
-La comparaison signale le rapprochement, par exemple avec « comme » : dire que la lune ressemble à une faucille n’est pas la désigner comme une faucille dans le ciel. Dans la métaphore, le terme emprunté sert à désigner ou à caractériser la réalité visée sans présenter le lien comme une ressemblance explicite. Ce contraste aide à reconnaître les cas typiques, mais la simple présence d’un mot de liaison ne suffit pas à décider de l’effet d’un passage : le contexte compte aussi. La métonymie se distingue, elle, par la nature du lien. Dans « boire un verre », le récipient désigne son contenu non parce qu’il lui ressemble, mais parce qu’il le contient. 〔1, 5, 6, 7〕
+La comparaison signale le rapprochement, par exemple avec « comme » : dire que la lune ressemble à une faucille n’est pas la désigner comme une faucille dans le ciel. Dans la métaphore, le terme emprunté sert à désigner ou à caractériser la réalité visée sans présenter le lien comme une ressemblance explicite. Ce contraste aide à reconnaître les cas typiques, mais la simple présence d’un mot de liaison ne suffit pas à décider de l’effet d’un passage : le contexte compte aussi. La [métonymie](../../../../../0d/64/6b/d8/article-0d646bd8001a883b42b8e299/README.md) se distingue, elle, par la nature du lien. Dans « boire un verre », le récipient désigne son contenu non parce qu’il lui ressemble, mais parce qu’il le contient. 〔1, 5, 6, 7〕
 
 ## De l’image neuve à l’usage courant
 

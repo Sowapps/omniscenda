@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Principes](../../../../../navigation/physique/principes.md)
 
-Le principe d’Archimède est une loi de la statique des fluides, la branche de la mécanique des fluides qui étudie les fluides au repos. Un corps plongé en tout ou en partie dans un fluide au repos subit de sa part une force verticale dirigée vers le haut, appelée poussée d’Archimède. L’intensité de cette force est égale au poids du fluide déplacé. 〔1〕
+Le principe d’Archimède est une loi de la [statique des fluides](../../../../../d7/75/9b/64/article-d7759b64538222a32def2a52/README.md), la branche de la mécanique des fluides qui étudie les fluides au repos. Un corps plongé en tout ou en partie dans un fluide au repos subit de sa part une force verticale dirigée vers le haut, appelée poussée d’Archimède. L’intensité de cette force est égale au poids du fluide déplacé. 〔1〕
 
 ## Origine de la poussée
 
