@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Mouvement](../../../../../navigation/physique/mouvement.md)
 
-En [physique](../../../../../1c/80/6a/e6/article-1c806ae6da7b9a11368e4ee6/README.md), dans une onde stationnaire, les minima et les maxima d’amplitude restent aux mêmes endroits. Des minima et des maxima fixes apparaissent aussi en cas de réflexion partielle. Pour la superposition de deux ondes sinusoïdales de même fréquence et de même longueur d’onde qui se propagent en sens opposés, les minima sont nuls dans le cas strictement stationnaire et restent non nuls dans le cas partiellement stationnaire. Ce qui est fixe, c’est le profil d’amplitude : là où l’amplitude n’est pas nulle, la grandeur observée continue d’osciller. Ce phénomène concerne aussi bien les vagues et le son que la lumière. 〔1, 2, 3〕
+En [physique](../../../../../1c/80/6a/e6/article-1c806ae6da7b9a11368e4ee6/README.md), dans une onde stationnaire, les minima et les maxima d’amplitude restent aux mêmes endroits. Des minima et des maxima fixes apparaissent aussi en cas de réflexion partielle. Pour la superposition de deux [ondes](../../../../../98/57/81/1e/article-9857811e351850e21cf214e3/README.md) sinusoïdales de même fréquence et de même longueur d’onde qui se propagent en sens opposés, les minima sont nuls dans le cas strictement stationnaire et restent non nuls dans le cas partiellement stationnaire. Ce qui est fixe, c’est le profil d’amplitude : là où l’amplitude n’est pas nulle, la grandeur observée continue d’osciller. Ce phénomène concerne aussi bien les vagues et le son que la lumière. 〔1, 2, 3〕
 
 ## Interférence, nœuds et ventres
 
@@ -14,7 +14,7 @@ Devant une digue, une vague qui arrive perpendiculairement à l’ouvrage peut s
 
 ## Lévitation acoustique
 
-Dans une expérience publiée en 2018 dans Scientific Reports, l’équipe a montré qu’un réseau d’émetteurs ultrasonores associé à un réflecteur pouvait maintenir des gouttes d’eau en suspension dans l’air. Dans ce montage, la longueur d’onde du son était de 8,5 mm. En modifiant le champ sonore, l’équipe a rapproché les gouttes jusqu’à les faire fusionner sans contact avec un support. L’onde stationnaire sert ici à exercer une force sur les gouttes, et pas seulement à créer un contraste de pression. 〔2〕
+Dans une expérience publiée en 2018 dans Scientific Reports, l’équipe a montré qu’un réseau d’émetteurs ultrasonores associé à un réflecteur pouvait maintenir des gouttes d’eau en suspension dans l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md). Dans ce montage, la longueur d’onde du son était de 8,5 mm. En modifiant le champ sonore, l’équipe a rapproché les gouttes jusqu’à les faire fusionner sans contact avec un support. L’onde stationnaire sert ici à exercer une force sur les gouttes, et pas seulement à créer un contraste de pression. 〔2〕
 
 ## Optique et mesure
 

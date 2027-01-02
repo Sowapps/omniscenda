@@ -14,7 +14,7 @@ Résoudre un triangle consiste à déterminer ses côtés ou ses angles inconnus
 
 ## Des traités antiques aux travaux médiévaux
 
-Dans l’Antiquité, les Sphériques de Ménélaos d’Alexandrie étudient les triangles sur la sphère et appliquent leur géométrie à l’astronomie. Ménélaos y établit notamment que la somme des angles d’un triangle sphérique est supérieure à celle d’un triangle plan. Au Moyen Âge, le Livre des arcs inconnus de la sphère, d’Ibn Muʿādh al-Jayyānī, traite du calcul des triangles sphériques et présente la loi générale des sinus. Dans son Traité du quadrilatère, Naṣīr al-Dīn al-Ṭūsī expose des résultats sur les triangles plans et sphériques en traitant la trigonométrie comme une discipline à part entière, distincte de l’astronomie. 〔4〕
+Dans l’[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md), les Sphériques de Ménélaos d’Alexandrie étudient les triangles sur la sphère et appliquent leur [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md) à l’astronomie. Ménélaos y établit notamment que la somme des angles d’un triangle sphérique est supérieure à celle d’un triangle plan. Au Moyen Âge, le Livre des arcs inconnus de la sphère, d’Ibn Muʿādh al-Jayyānī, traite du calcul des triangles sphériques et présente la loi générale des sinus. Dans son Traité du quadrilatère, Naṣīr al-Dīn al-Ṭūsī expose des résultats sur les triangles plans et sphériques en traitant la trigonométrie comme une discipline à part entière, distincte de l’astronomie. 〔4〕
 
 ## Distances terrestres et orbites
 

@@ -10,7 +10,7 @@ Les pixels peuvent renvoyer à des couleurs dans une palette, prendre des niveau
 
 ## Limites à l’agrandissement
 
-La grille conserve les valeurs de l’image à sa résolution d’origine. Elle ne décrit pas la géométrie des contours. Agrandir l’image ne fait donc apparaître aucun détail supplémentaire dans les données enregistrées. 〔1〕
+La grille conserve les valeurs de l’image à sa résolution d’origine. Elle ne décrit pas la [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md) des contours. Agrandir l’image ne fait donc apparaître aucun détail supplémentaire dans les données enregistrées. 〔1〕
 
 ## Structure du fichier
 

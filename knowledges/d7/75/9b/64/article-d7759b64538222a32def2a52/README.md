@@ -10,7 +10,7 @@ La pression mesure la force exercée perpendiculairement à une surface par unit
 
 ## Flottabilité
 
-Comme la pression augmente avec la profondeur, les forces de pression exercées sur un objet immergé ne se compensent pas : leur résultante est dirigée vers le haut. Selon le principe d’Archimède, cette poussée est égale au poids du fluide déplacé, que l’objet soit entièrement ou partiellement immergé. Lorsqu’un navire flotte au repos, la poussée équilibre son poids. Si on le charge, il s’enfonce davantage et déplace ainsi plus d’eau. La poussée intervient aussi dans la pesée hydrostatique : pour déterminer la masse volumique de l’objet entier, on compare son poids mesuré dans l’air à son poids apparent lorsqu’il est entièrement immergé dans un liquide de masse volumique connue. 〔3〕
+Comme la pression augmente avec la profondeur, les forces de pression exercées sur un objet immergé ne se compensent pas : leur résultante est dirigée vers le haut. Selon le principe d’Archimède, cette poussée est égale au poids du fluide déplacé, que l’objet soit entièrement ou partiellement immergé. Lorsqu’un navire flotte au repos, la poussée équilibre son poids. Si on le charge, il s’enfonce davantage et déplace ainsi plus d’eau. La poussée intervient aussi dans la pesée hydrostatique : pour déterminer la masse volumique de l’objet entier, on compare son poids mesuré dans l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) à son poids apparent lorsqu’il est entièrement immergé dans un liquide de masse volumique connue. 〔3〕
 
 ## Barrages et systèmes hydrauliques
 

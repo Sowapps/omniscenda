@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La géométrie euclidienne est la branche de la géométrie qui étudie les figures du plan et de l’espace à partir de principes hérités des Éléments d’Euclide. Dans sa présentation classique, elle comprend la [géométrie plane](../../../../../c9/44/15/0f/article-c944150fe7f2e915cb12508f/README.md), à deux dimensions, et la géométrie dans l’espace, à trois dimensions. Elle procède par déduction : les propriétés des figures sont démontrées à partir d’énoncés admis au départ, les axiomes. 〔1, 2, 3, 4〕
+La géométrie euclidienne est la branche de la [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md) qui étudie les figures du plan et de l’espace à partir de principes hérités des Éléments d’Euclide. Dans sa présentation classique, elle comprend la [géométrie plane](../../../../../c9/44/15/0f/article-c944150fe7f2e915cb12508f/README.md), à deux dimensions, et la géométrie dans l’espace, à trois dimensions. Elle procède par déduction : les propriétés des figures sont démontrées à partir d’énoncés admis au départ, les axiomes. 〔1, 2, 3, 4〕
 
 ## Le postulat des parallèles
 

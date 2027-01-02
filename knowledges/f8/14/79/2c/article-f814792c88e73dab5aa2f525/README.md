@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Musique](../../../../../navigation/arts/musique.md)
 
-La clarinette est un instrument de musique à vent de la famille des bois. Elle se caractérise par une anche simple fixée au bec et par un conduit intérieur, appelé perce, presque cylindrique. Le modèle le plus courant est la clarinette soprano en si bémol. La famille comprend aussi des instruments plus aigus, comme la petite clarinette, et plus graves, comme la clarinette basse et la clarinette contrebasse. 〔1, 2〕
+La clarinette est un instrument de musique à vent de la famille des bois. Elle se caractérise par une [anche simple](../../../../../14/4b/03/1d/article-144b031d25713d1f41ab9976/README.md) fixée au bec et par un conduit intérieur, appelé perce, presque cylindrique. Le modèle le plus courant est la clarinette soprano en si bémol. La famille comprend aussi des instruments plus aigus, comme la petite clarinette, et plus graves, comme la clarinette basse et la clarinette contrebasse. 〔1, 2〕
 
 ## De l’anche à la note
 
-Une anche en roseau est taillée dans la tige de la canne de Provence, puis amincie à son extrémité. Des anches synthétiques existent aussi. Lorsque le musicien souffle dans le bec, l’extrémité de l’anche vibre et fait varier l’ouverture entre l’anche et le bec. L’air contenu dans la perce résonne. Pour changer la hauteur des notes, le musicien ouvre et ferme les trous du corps de l’instrument, directement avec les doigts ou au moyen des clés. Il modifie ainsi la longueur effective de la colonne d’air qui résonne. 〔3, 4, 1〕
+Une anche en roseau est taillée dans la tige de la canne de Provence, puis amincie à son extrémité. Des anches synthétiques existent aussi. Lorsque le musicien souffle dans le bec, l’extrémité de l’anche vibre et fait varier l’ouverture entre l’anche et le bec. L’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) contenu dans la perce résonne. Pour changer la hauteur des notes, le musicien ouvre et ferme les trous du corps de l’instrument, directement avec les doigts ou au moyen des clés. Il modifie ainsi la longueur effective de la colonne d’air qui résonne. 〔3, 4, 1〕
 
 ## Registres et jeu
 

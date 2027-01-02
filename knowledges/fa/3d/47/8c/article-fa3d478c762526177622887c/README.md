@@ -14,7 +14,7 @@ Le marégraphe enregistre en un lieu fixe la hauteur de la mer par rapport à un
 
 ## Vie sur l’estran
 
-L’estran, partie du rivage alternativement recouverte et découverte par la mer, impose aux organismes qui y vivent des durées d’exposition à l’air différentes selon leur hauteur sur le rivage. La tolérance à cette exposition contribue à la répartition des espèces sur les côtes rocheuses. Une étude publiée en 2026 dans Global Change Biology distingue le retrait régulier de la mer des épisodes où son niveau reste inhabituellement bas plusieurs jours de suite. Dans sa synthèse des effets biologiques, elle souligne que les macroalgues peuvent perdre de l’eau lorsqu’elles restent à découvert et que, chez les bivalves, la survie à l’air dépend notamment de la température et de l’humidité. 〔9〕
+L’estran, partie du rivage alternativement recouverte et découverte par la mer, impose aux organismes qui y vivent des durées d’exposition à l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) différentes selon leur hauteur sur le rivage. La tolérance à cette exposition contribue à la répartition des espèces sur les côtes rocheuses. Une étude publiée en 2026 dans Global Change Biology distingue le retrait régulier de la mer des épisodes où son niveau reste inhabituellement bas plusieurs jours de suite. Dans sa synthèse des effets biologiques, elle souligne que les macroalgues peuvent perdre de l’eau lorsqu’elles restent à découvert et que, chez les bivalves, la survie à l’air dépend notamment de la température et de l’humidité. 〔9〕
 
 ## Évolution à l’échelle géologique
 

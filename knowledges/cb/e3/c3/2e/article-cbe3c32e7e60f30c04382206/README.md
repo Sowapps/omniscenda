@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-En géométrie, une courbe de Bézier est une courbe paramétrique polynomiale définie par une suite ordonnée de points de contrôle. À chaque valeur du paramètre, qui varie usuellement de 0 à 1, correspond un point du tracé dont les coordonnées sont données par des polynômes. La construction s’applique aussi bien dans le plan que dans l’espace et sert notamment à dessiner des contours ou à définir des trajectoires. 〔1, 2〕
+En [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md), une courbe de Bézier est une courbe paramétrique polynomiale définie par une suite ordonnée de points de contrôle. À chaque valeur du paramètre, qui varie usuellement de 0 à 1, correspond un point du tracé dont les coordonnées sont données par des polynômes. La construction s’applique aussi bien dans le plan que dans l’espace et sert notamment à dessiner des contours ou à définir des trajectoires. 〔1, 2〕
 
 ## Rôle des points de contrôle
 

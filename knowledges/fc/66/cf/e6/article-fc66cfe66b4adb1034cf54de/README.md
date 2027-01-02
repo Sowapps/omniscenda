@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Structures terrestres](../../../../../navigation/geographie/structures-terrestres.md)
 
-L’océan Atlantique est le bassin de l’océan mondial qui sépare les Amériques, à l’ouest, de l’Europe et de l’[Afrique](../../../../../a1/50/43/13/article-a15043132da896f5a3e88ee8/README.md), à l’est. Allongé du nord au sud, il communique avec l’océan Arctique au nord et avec l’océan Austral au sud. C’est le deuxième océan par sa superficie, après le Pacifique. L’équateur sert de repère pour distinguer l’Atlantique Nord de l’Atlantique Sud. 〔1, 2〕
+L’océan Atlantique est le bassin de l’océan mondial qui sépare les [Amériques](../../../../../82/95/1f/f2/article-82951ff298290368d8e7a8ca/README.md), à l’ouest, de l’Europe et de l’[Afrique](../../../../../a1/50/43/13/article-a15043132da896f5a3e88ee8/README.md), à l’est. Allongé du nord au sud, il communique avec l’océan Arctique au nord et avec l’océan Austral au sud. C’est le deuxième océan par sa superficie, après le Pacifique. L’équateur sert de repère pour distinguer l’Atlantique Nord de l’Atlantique Sud. 〔1, 2〕
 
 ## Étendue et relief sous-marin
 
@@ -14,7 +14,7 @@ L’Atlantique s’est ouvert lors de la fragmentation de la Pangée, un superco
 
 ## Courants et chaleur
 
-La circulation méridienne de retournement de l’Atlantique désigne un ensemble de courants qui transportent des eaux chaudes et moins denses vers le nord, et des eaux froides et plus denses vers le sud en profondeur. Cette circulation intervient dans la variabilité du climat de l’hémisphère Nord, mais les causes de ses variations d’intensité sur plusieurs décennies restent débattues. La température de surface dépend aussi des échanges locaux avec l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md). Une étude publiée en 2025 dans [Nature](../../../../../8d/1d/e5/03/article-8d1de5039ca81e917114e264/README.md) attribue la vague de chaleur marine qui a culminé en juillet 2023 dans l’Atlantique Nord surtout à la faiblesse inhabituelle des [vents](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) : le brassage s’est fait sur une couche d’eau moins épaisse, dont la température a augmenté rapidement sous l’effet des échanges de chaleur avec l’air. 〔4, 5〕
+La circulation méridienne de retournement de l’Atlantique désigne un ensemble de courants qui transportent des eaux chaudes et moins denses vers le nord, et des eaux froides et plus denses vers le sud en profondeur. Cette circulation intervient dans la variabilité du climat de l’hémisphère Nord, mais les causes de ses variations d’intensité sur plusieurs décennies restent débattues. La température de surface dépend aussi des échanges locaux avec l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md). Une étude publiée en 2025 dans [Nature](../../../../../8d/1d/e5/03/article-8d1de5039ca81e917114e264/README.md) attribue la vague de chaleur marine qui a culminé en juillet 2023 dans l’Atlantique Nord surtout à la faiblesse inhabituelle des [vents](../../../../../d5/79/4b/50/article-d5794b5001d9382743411ebe/README.md) : le brassage s’est fait sur une couche d’eau moins épaisse, dont la température a augmenté rapidement sous l’effet des échanges de chaleur avec l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md). 〔4, 5〕
 
 ## Routes maritimes
 

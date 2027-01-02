@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Patrimoine](../../../../../navigation/architecture/patrimoine.md)
 
-L’architecture gothique est un style du Moyen Âge qui se forme au XIIe siècle en Île-de-France, autour de chantiers comme celui de l’abbatiale de Saint-Denis. L’arc brisé, la [voûte sur croisée d’ogives](../../../../../73/6f/09/15/article-736f0915ba00aba330a23538/README.md) et l’[arc-boutant](../../../../../20/08/73/34/article-200873341bccc72f46e8c45a/README.md) comptent parmi ses éléments caractéristiques. Le style s’exprime notamment dans les grandes églises et les cathédrales d’Europe occidentale, où il prend des formes différentes, notamment en France et en Angleterre. 〔1, 2, 3〕
+L’architecture gothique est un style du Moyen Âge qui se forme au XIIe siècle en Île-de-France, autour de chantiers comme celui de l’abbatiale de Saint-Denis. L’[arc brisé](../../../../../02/33/ed/70/article-0233ed70681a633305bd0561/README.md), la [voûte sur croisée d’ogives](../../../../../73/6f/09/15/article-736f0915ba00aba330a23538/README.md) et l’[arc-boutant](../../../../../20/08/73/34/article-200873341bccc72f46e8c45a/README.md) comptent parmi ses éléments caractéristiques. Le style s’exprime notamment dans les grandes églises et les cathédrales d’Europe occidentale, où il prend des formes différentes, notamment en France et en [Angleterre](../../../../../dc/2f/28/ac/article-dc2f28ac68b616010ef8ec0d/README.md). 〔1, 2, 3〕
 
 ## Le chantier de Saint-Denis
 

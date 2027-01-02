@@ -18,7 +18,7 @@ L’ornement peut façonner un objet d’usage plutôt que simplement s’y ajou
 
 ## Variantes régionales
 
-Selon le Victoria and Albert Museum, le nom Jugendstil se diffuse en Allemagne par la revue munichoise Die Jugend, et l’illustration de revue compte parmi les formes marquantes de cette variante. En Autriche, les artistes de la Sécession viennoise, groupe en rupture avec les institutions artistiques académiques, popularisent le Sezessionstil. Des objets conçus par Josef Hoffmann, comme une corbeille à fruits en argent et un fauteuil réglable, témoignent, dans les collections du musée, d’un dessin où la précision géométrique côtoie les courbes. À Glasgow, Charles Rennie Mackintosh donne également une place centrale à la géométrie, tout en puisant dans le répertoire végétal et animal du mouvement britannique Arts and Crafts. 〔1〕
+Selon le Victoria and Albert Museum, le nom Jugendstil se diffuse en [Allemagne](../../../../../7e/f4/a3/c9/article-7ef4a3c9e9425b165a61ee0e/README.md) par la revue munichoise Die Jugend, et l’illustration de revue compte parmi les formes marquantes de cette variante. En Autriche, les artistes de la Sécession viennoise, groupe en rupture avec les institutions artistiques académiques, popularisent le Sezessionstil. Des objets conçus par Josef Hoffmann, comme une corbeille à fruits en argent et un fauteuil réglable, témoignent, dans les collections du musée, d’un dessin où la précision géométrique côtoie les courbes. À Glasgow, Charles Rennie Mackintosh donne également une place centrale à la géométrie, tout en puisant dans le répertoire végétal et animal du mouvement britannique Arts and Crafts. 〔1〕
 
 ## Recul et conservation
 

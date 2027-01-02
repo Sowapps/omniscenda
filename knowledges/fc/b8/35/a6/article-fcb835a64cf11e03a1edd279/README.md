@@ -6,7 +6,7 @@ SVG utilise le langage de balisage [XML](../../../../../1d/45/73/00/article-1d45
 
 ## Géométrie et styles
 
-Les formes vectorielles sont définies par leur géométrie. Le dessin peut ainsi être recalculé à différentes échelles à partir de la même description. Des styles peuvent définir l’apparence des éléments de la composition. 〔1〕
+Les formes vectorielles sont définies par leur [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md). Le dessin peut ainsi être recalculé à différentes échelles à partir de la même description. Des styles peuvent définir l’apparence des éléments de la composition. 〔1〕
 
 ## Résolution des images incorporées
 

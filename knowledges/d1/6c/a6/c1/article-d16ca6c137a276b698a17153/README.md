@@ -6,7 +6,7 @@ La tortue verte (Chelonia mydas) est un reptile marin présent dans une grande p
 
 ## Nom, taille et répartition
 
-Le nom de tortue verte ne vient pas de la carapace, mais de la couleur de la graisse de l'animal. On a d'abord attribué cette teinte à son alimentation. NOAA Fisheries, le service américain chargé des pêches et des espèces marines, signale toutefois que d'autres tortues marines ont elles aussi une graisse verdâtre. Comme toutes les tortues marines, elle respire de l'air et doit remonter à la surface. La taille et le poids des adultes ne sont pas chiffrés ici, car les ouvrages cités établissent seulement que l'espèce est la plus grande des tortues marines à carapace dure. Selon NOAA Fisheries, l'espèce pond dans plus de 80 pays et fréquente les eaux côtières de plus de 140 pays. 〔1〕
+Le nom de tortue verte ne vient pas de la carapace, mais de la couleur de la graisse de l'animal. On a d'abord attribué cette teinte à son alimentation. NOAA Fisheries, le service américain chargé des pêches et des espèces marines, signale toutefois que d'autres tortues marines ont elles aussi une graisse verdâtre. Comme toutes les tortues marines, elle respire de l'[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) et doit remonter à la surface. La taille et le poids des adultes ne sont pas chiffrés ici, car les ouvrages cités établissent seulement que l'espèce est la plus grande des tortues marines à carapace dure. Selon NOAA Fisheries, l'espèce pond dans plus de 80 pays et fréquente les eaux côtières de plus de 140 pays. 〔1〕
 
 ## Un régime surtout végétal
 

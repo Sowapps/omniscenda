@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Système climatique](../../../../../navigation/climat/systeme-climatique.md)
 
-En [météorologie](../../../../../f4/c8/9c/e6/article-f4c89ce6ff1e7e5716aac249/README.md), le vent est le déplacement de l’air dans l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) terrestre, principalement sous l’effet de différences de pression. Il se décrit par sa [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) et sa direction. Il peut être local, comme une brise qui souffle de la mer vers la côte, ou s’inscrire dans la circulation atmosphérique à grande échelle, comme les alizés. 〔1, 2, 3〕
+En [météorologie](../../../../../f4/c8/9c/e6/article-f4c89ce6ff1e7e5716aac249/README.md), le vent est le déplacement de l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) dans l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) terrestre, principalement sous l’effet de différences de pression. Il se décrit par sa [vitesse](../../../../../b1/bf/da/27/article-b1bfda279b4e8b51560da730/README.md) et sa direction. Il peut être local, comme une brise qui souffle de la mer vers la côte, ou s’inscrire dans la circulation atmosphérique à grande échelle, comme les alizés. 〔1, 2, 3〕
 
 ## Formation et échelles
 

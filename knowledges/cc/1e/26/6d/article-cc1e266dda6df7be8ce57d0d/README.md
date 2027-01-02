@@ -2,11 +2,11 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Bâtiments et tours](../../../../../navigation/architecture/batiments-et-tours.md)
 
-En architecture, un arc est un élément de construction courbe qui franchit un espace et transmet les charges à ses appuis. Il peut surmonter une baie ou former une travée de pont. Dans un mur, il peut aussi être aménagé sans ouverture : on parle alors d’arc aveugle. 〔1, 2, 3〕
+En [architecture](../../../../../2c/fc/44/7e/article-2cfc447e76539b7e082b2b61/README.md), un arc est un élément de construction courbe qui franchit un espace et transmet les charges à ses appuis. Il peut surmonter une baie ou former une travée de [pont](../../../../../c2/37/21/28/article-c23721287f5527cf19380216/README.md). Dans un mur, il peut aussi être aménagé sans ouverture : on parle alors d’arc aveugle. 〔1, 2, 3〕
 
 ## Forme et assemblage
 
-Un arc en maçonnerie peut être assemblé avec des blocs de pierre ou des briques. On appelle claveaux, ou voussoirs, les pièces qui le composent. Dans un arc en pierre, elles peuvent être taillées en forme de coin tronqué, de sorte que leurs faces s’ajustent le long de la courbe. Lorsqu’une pièce centrale ferme l’arc à son sommet, elle prend le nom de clé. Le tracé de l’arc détermine le profil de l’ouverture. Dans un arc en plein cintre, ce tracé forme un demi-cercle. 〔1, 2〕
+Un arc en maçonnerie peut être assemblé avec des blocs de pierre ou des briques. On appelle claveaux, ou voussoirs, les pièces qui le composent. Dans un arc en pierre, elles peuvent être taillées en forme de coin tronqué, de sorte que leurs faces s’ajustent le long de la courbe. Lorsqu’une pièce centrale ferme l’arc à son sommet, elle prend le nom de clé. Le tracé de l’arc détermine le profil de l’ouverture. Dans un [arc en plein cintre](../../../../../0c/d3/04/51/article-0cd304510e365cc0638c2be6/README.md), ce tracé forme un demi-cercle. 〔1, 2〕
 
 ## Transmission des charges
 
@@ -18,7 +18,7 @@ Pour monter un arc maçonné, on peut disposer les claveaux sur une charpente pr
 
 ## Des baies aux ponts
 
-Dans un mur, l’arc permet de ménager une porte ou une fenêtre sous la maçonnerie qu’il soutient. Dans un pont, plusieurs arcs peuvent se succéder et même se superposer. Construit au 1er siècle de notre ère, le pont du Gard en offre un exemple : ses trois niveaux d’arches portent une partie de l’aqueduc romain qui amenait l’eau vers Nîmes. L’ouvrage atteint 49 mètres de hauteur, mesure qui correspond à l’ensemble du pont et non à un arc isolé. 〔2, 3〕
+Dans un mur, l’arc permet de ménager une porte ou une fenêtre sous la maçonnerie qu’il soutient. Dans un pont, plusieurs arcs peuvent se succéder et même se superposer. Construit au 1er siècle de notre ère, le pont du Gard en offre un exemple : ses trois niveaux d’arches portent une partie de l’[aqueduc romain](../../../../../1a/bd/5d/e4/article-1abd5de466602bdcf133a33f/README.md) qui amenait l’eau vers Nîmes. L’ouvrage atteint 49 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md) de hauteur, mesure qui correspond à l’ensemble du pont et non à un arc isolé. 〔2, 3〕
 
 ## Sources
 

@@ -14,7 +14,7 @@ Une loxodromie est une route qui garde le même angle avec la direction du nord 
 
 ## Les superficies et les pôles
 
-La conservation des angles n’entraîne pas celle des superficies. Plus une région est éloignée de l’équateur, plus sa surface est agrandie par rapport à celle des régions équatoriales. Le Groenland apparaît ainsi plus grand que l’Amérique du Sud, bien que sa superficie réelle soit bien moindre. Le quadrillage s’étend indéfiniment à l’approche des pôles : aucun des deux ne peut figurer sur une carte de Mercator. Ces déformations rendent la projection mal adaptée à un planisphère destiné à comparer les superficies. 〔1, 3〕
+La conservation des angles n’entraîne pas celle des superficies. Plus une région est éloignée de l’équateur, plus sa surface est agrandie par rapport à celle des régions équatoriales. Le Groenland apparaît ainsi plus grand que l’[Amérique du Sud](../../../../../6e/a4/72/21/article-6ea47221502c9d7254d216af/README.md), bien que sa superficie réelle soit bien moindre. Le quadrillage s’étend indéfiniment à l’approche des pôles : aucun des deux ne peut figurer sur une carte de Mercator. Ces déformations rendent la projection mal adaptée à un planisphère destiné à comparer les superficies. 〔1, 3〕
 
 ## La variante des cartes en ligne
 

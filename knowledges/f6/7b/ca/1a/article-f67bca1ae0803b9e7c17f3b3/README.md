@@ -6,7 +6,7 @@ Le télescope spatial James-Webb observe des sources lointaines dans l’infraro
 
 ## Résolution à 2 µm
 
-À une longueur d’onde de 2 micromètres, la résolution angulaire de Webb est légèrement meilleure que 0,1 seconde d’arc. Cette valeur indique la finesse des détails angulaires qu’il peut distinguer à cette longueur d’onde. 〔1〕
+À une longueur d’[onde](../../../../../98/57/81/1e/article-9857811e351850e21cf214e3/README.md) de 2 micromètres, la résolution angulaire de Webb est légèrement meilleure que 0,1 seconde d’arc. Cette valeur indique la finesse des détails angulaires qu’il peut distinguer à cette longueur d’onde. 〔1〕
 
 ## Décalage spectral
 

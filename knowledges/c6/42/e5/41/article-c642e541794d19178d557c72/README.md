@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Cours d’eau](../../../../../navigation/geographie/cours-d-eau.md)
 
-L’Amazone est un fleuve d’Amérique du Sud. En amont du Brésil, son parcours n’est présenté ici que dans ses grandes lignes. Le fleuve se jette dans l’[Atlantique](../../../../../fc/66/cf/e6/article-fc66cfe66b4adb1034cf54de/README.md) tropical, près de l’équateur. Il a le débit annuel le plus élevé au monde. Selon une estimation reprise en 2020 dans Nature Communications, il fournit environ 17 % de l’eau douce que les cours d’eau apportent aux océans. 〔1, 2〕
+L’Amazone est un fleuve d’[Amérique du Sud](../../../../../6e/a4/72/21/article-6ea47221502c9d7254d216af/README.md). En amont du Brésil, son parcours n’est présenté ici que dans ses grandes lignes. Le fleuve se jette dans l’[Atlantique](../../../../../fc/66/cf/e6/article-fc66cfe66b4adb1034cf54de/README.md) tropical, près de l’équateur. Il a le débit annuel le plus élevé au monde. Selon une estimation reprise en 2020 dans Nature Communications, il fournit environ 17 % de l’eau douce que les cours d’eau apportent aux océans. 〔1, 2〕
 
 ## Cours principal et affluents
 

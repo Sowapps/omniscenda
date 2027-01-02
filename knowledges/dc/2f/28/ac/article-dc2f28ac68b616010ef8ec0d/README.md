@@ -6,7 +6,7 @@ L’Angleterre est un pays constitutif du Royaume-Uni. Elle occupe environ 62 % 
 
 ## Relief et littoraux
 
-L’Angleterre est bordée par l’Écosse au nord et le pays de Galles à l’ouest. La mer du Nord longe sa côte orientale et la Manche sa côte méridionale. La mer Celtique borde le pays au sud-ouest et la mer d’Irlande à l’ouest. Les plaines et les collines basses dominent dans le centre et le sud, tandis que les reliefs plus élevés se trouvent surtout au nord et à l’ouest. Dans les Pennines, des vallées fluviales entaillent les landes des hauteurs. Plusieurs ports se trouvent sur des fleuves soumis aux marées : Londres sur la Tamise, Liverpool sur la Mersey et Newcastle sur la Tyne. 〔1〕
+L’Angleterre est bordée par l’Écosse au nord et le pays de Galles à l’ouest. La mer du Nord longe sa côte orientale et la Manche sa côte méridionale. La mer Celtique borde le pays au sud-ouest et la mer d’Irlande à l’ouest. Les plaines et les collines basses dominent dans le centre et le sud, tandis que les reliefs plus élevés se trouvent surtout au nord et à l’ouest. Dans les Pennines, des vallées fluviales entaillent les landes des hauteurs. Plusieurs ports se trouvent sur des fleuves soumis aux [marées](../../../../../fa/3d/47/8c/article-fa3d478c762526177622887c/README.md) : Londres sur la Tamise, Liverpool sur la Mersey et Newcastle sur la Tyne. 〔1〕
 
 ## Climat et milieux naturels
 

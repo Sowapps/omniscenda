@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
 
-La géométrie plane est la branche de la géométrie qui étudie les figures du plan et leurs propriétés. Elle porte sur des objets tels que les droites, les [cercles](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) et les polygones. Son cadre est à deux dimensions, par opposition à la géométrie des solides, qui étudie des objets dans l’espace à trois dimensions. 〔1, 2〕
+La géométrie plane est la branche de la [géométrie](../../../../../18/45/6b/04/article-18456b04e39c2a2365570966/README.md) qui étudie les figures du plan et leurs propriétés. Elle porte sur des objets tels que les droites, les [cercles](../../../../../84/55/74/40/article-845574402774fe14f82c4733/README.md) et les polygones. Son cadre est à deux dimensions, par opposition à la géométrie des solides, qui étudie des objets dans l’espace à trois dimensions. 〔1, 2〕
 
 ## Figures et propriétés
 

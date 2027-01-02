@@ -10,7 +10,7 @@ Dans une [atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0
 
 ## Manifestations orageuses
 
-Le cumulonimbus est le nuage ; l’orage est le phénomène météorologique qui s’y développe. Dans un orage à plusieurs cellules, des courants ascendants et descendants peuvent coexister. Selon un article publié en 2023 dans Entropy, ces mouvements contribuent à séparer les charges électriques ; la foudre est une décharge qui résulte de cette séparation. Outre les éclairs, certaines situations orageuses s’accompagnent de fortes pluies, de grêle ou de rafales violentes. Certains cumulonimbus sont associés à une tornade, une colonne d’air en rotation violente qui s’étend du nuage jusqu’au sol. 〔2, 4〕
+Le cumulonimbus est le nuage ; l’orage est le phénomène météorologique qui s’y développe. Dans un orage à plusieurs cellules, des courants ascendants et descendants peuvent coexister. Selon un article publié en 2023 dans Entropy, ces mouvements contribuent à séparer les charges électriques ; la foudre est une décharge qui résulte de cette séparation. Outre les éclairs, certaines situations orageuses s’accompagnent de fortes pluies, de grêle ou de rafales violentes. Certains cumulonimbus sont associés à une tornade, une colonne d’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) en rotation violente qui s’étend du nuage jusqu’au sol. 〔2, 4〕
 
 ## Classification et observation
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Patrimoine](../../../../../navigation/architecture/patrimoine.md)
 
-La Tapisserie de Bayeux est une broderie narrative du XIe siècle, longue de près de 70 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md). Elle raconte les événements qui mènent à la conquête de l’Angleterre par Guillaume, duc de Normandie, et à sa victoire sur le roi Harold à Hastings en 1066. Habituellement présentée à Bayeux, en Normandie, elle est exposée au British Museum, à Londres, alors que son musée est fermé pour rénovation. 〔1, 2, 3〕
+La Tapisserie de Bayeux est une broderie narrative du XIe siècle, longue de près de 70 [mètres](../../../../../5d/a7/65/ee/article-5da765ee39ffac074e923321/README.md). Elle raconte les événements qui mènent à la conquête de l’[Angleterre](../../../../../dc/2f/28/ac/article-dc2f28ac68b616010ef8ec0d/README.md) par Guillaume, duc de Normandie, et à sa victoire sur le roi Harold à Hastings en 1066. Habituellement présentée à Bayeux, en Normandie, elle est exposée au British Museum, à Londres, alors que son musée est fermé pour rénovation. 〔1, 2, 3〕
 
 ## Un récit brodé sur toile
 

@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Observations](../../../../../navigation/climat/observations.md)
 
-La pression atmosphérique est la force que l’air exerce perpendiculairement à une surface, rapportée à l’aire de cette surface. Dans l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) terrestre, elle diminue avec l’altitude. Ramenée au niveau de la mer, elle varie aussi d’un lieu à l’autre. En [météorologie](../../../../../f4/c8/9c/e6/article-f4c89ce6ff1e7e5716aac249/README.md), elle s’exprime notamment en pascals (Pa) ou en hectopascals (hPa). 〔1, 2, 3, 4〕
+La pression atmosphérique est la force que l’[air](../../../../../0a/0a/e0/0f/article-0a0ae00ff69d8198bbd3f2d2/README.md) exerce perpendiculairement à une surface, rapportée à l’aire de cette surface. Dans l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) terrestre, elle diminue avec l’altitude. Ramenée au niveau de la mer, elle varie aussi d’un lieu à l’autre. En [météorologie](../../../../../f4/c8/9c/e6/article-f4c89ce6ff1e7e5716aac249/README.md), elle s’exprime notamment en pascals (Pa) ou en hectopascals (hPa). 〔1, 2, 3, 4〕
 
 ## Poids de l’air et altitude
 

@@ -14,7 +14,7 @@ Une éclipse pénombrale reste limitée à la pénombre, même si tout le disque
 
 ## Couleur et atmosphère
 
-Même pendant la totalité, la Lune reste généralement visible, avec une teinte qui peut aller du cuivré au rouge sombre. En traversant l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) au bord de la Terre, la lumière solaire perd par diffusion une plus grande part de ses composantes de courte longueur d’onde, comme le bleu. Une partie de la lumière restante, surtout orangée ou rouge, est déviée par l’atmosphère vers l’intérieur de l’ombre et atteint la Lune : cette déviation s’appelle la [réfraction](../../../../../ab/8e/bc/7f/article-ab8ebc7fd053152ff46f334e/README.md). Les fines particules projetées dans la haute atmosphère par de grandes éruptions volcaniques peuvent atténuer cet éclairage. Une étude publiée en 2020 dans Scientific Reports a ainsi rapproché un récit médiéval décrivant la disparition de la Lune pendant l’éclipse totale de mai 1110 de dépôts de sulfate relevés dans des carottes de glace. Les auteurs y voient un indice de la présence d’un voile de particules volcaniques, sans identifier avec certitude les éruptions en cause. 〔4, 6, 3〕
+Même pendant la totalité, la Lune reste généralement visible, avec une teinte qui peut aller du cuivré au rouge sombre. En traversant l’[atmosphère](../../../../../77/57/1a/cb/article-77571acb46a774890dc2b0bf/README.md) au bord de la Terre, la lumière solaire perd par diffusion une plus grande part de ses composantes de courte longueur d’[onde](../../../../../98/57/81/1e/article-9857811e351850e21cf214e3/README.md), comme le bleu. Une partie de la lumière restante, surtout orangée ou rouge, est déviée par l’atmosphère vers l’intérieur de l’ombre et atteint la Lune : cette déviation s’appelle la [réfraction](../../../../../ab/8e/bc/7f/article-ab8ebc7fd053152ff46f334e/README.md). Les fines particules projetées dans la haute atmosphère par de grandes éruptions volcaniques peuvent atténuer cet éclairage. Une étude publiée en 2020 dans Scientific Reports a ainsi rapproché un récit médiéval décrivant la disparition de la Lune pendant l’éclipse totale de mai 1110 de dépôts de sulfate relevés dans des carottes de glace. Les auteurs y voient un indice de la présence d’un voile de particules volcaniques, sans identifier avec certitude les éruptions en cause. 〔4, 6, 3〕
 
 ## Fréquence et récurrence
 
@@ -22,7 +22,7 @@ Le catalogue de Fred Espenak et Jean Meeus publié par la NASA recense par le ca
 
 ## Prévision dans l’Antiquité
 
-La récurrence des éclipses était déjà exploitée dans l’Antiquité. Une étude publiée en 2014 dans PLoS ONE a réexaminé les inscriptions du mécanisme grec d’Anticythère. Sur le cadran consacré au saros, des signes distinguent les possibilités d’éclipses lunaires et solaires et indiquent notamment une heure prévue. Selon cette lecture, un glyphe indique une possibilité d’éclipse lunaire de jour, signalée comme non observable. 〔7〕
+La récurrence des éclipses était déjà exploitée dans l’[Antiquité](../../../../../e1/ff/33/eb/article-e1ff33ebe87fcc290724caca/README.md). Une étude publiée en 2014 dans PLoS ONE a réexaminé les inscriptions du mécanisme grec d’Anticythère. Sur le cadran consacré au saros, des signes distinguent les possibilités d’éclipses lunaires et solaires et indiquent notamment une heure prévue. Selon cette lecture, un glyphe indique une possibilité d’éclipse lunaire de jour, signalée comme non observable. 〔7〕
 
 ## Sources
 
