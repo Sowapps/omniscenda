@@ -1,9 +1,26 @@
 {
-  "texts": {},
+  "texts": {
+    "5b6021b836ee04cc1cc454de446cd09db92963623e9199cd95316a838ba22fa9": [
+      [
+        93,
+        98,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "3f5b479bf64e61d27526f173cac62255232597c357acb56783d175ab028abba7": [
+      [
+        411,
+        418,
+        "article-b1bfda279b4e8b51560da730"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Ondes sismiques",
+    "proper": false,
     "forms": [
+      "Ondes sismiques",
       "onde sismique"
     ]
   }
