@@ -1,9 +1,84 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f0a45ab0c1ec1226655a88f4fb73750a5146ff2cfa9cfcc9dc86232aa6dcfda6": [
+      [
+        132,
+        139,
+        "article-a15043132da896f5a3e88ee8"
+      ],
+      [
+        253,
+        275,
+        "article-61d7b961981d3cc8436c520d"
+      ]
+    ],
+    "9c049323f9c142ee3bc3a1e18ff4b6ca75d8d91d22bb850e14d00bb65b25a1f0": [
+      [
+        213,
+        223,
+        "article-fc66cfe66b4adb1034cf54de"
+      ],
+      [
+        441,
+        455,
+        "article-ba50a2bdbcbf58cd2149b51b"
+      ]
+    ],
+    "70ea64fff4e95081208465e12e540aff13cdb2d2623687cc008e280f9d588e83": [
+      [
+        4,
+        16,
+        "article-9453d6c306f215d5588329a8"
+      ]
+    ],
+    "473345600a13ac761ff8bd5d941bdcc13e43b4fc772952893fc857ff63eb57cb": [
+      [
+        494,
+        509,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ]
+  },
+  "refused": {
+    "f0a45ab0c1ec1226655a88f4fb73750a5146ff2cfa9cfcc9dc86232aa6dcfda6": [
+      [
+        74,
+        88,
+        "article-17399ebcb0caf509558b099f"
+      ]
+    ],
+    "9c049323f9c142ee3bc3a1e18ff4b6ca75d8d91d22bb850e14d00bb65b25a1f0": [
+      [
+        101,
+        115,
+        "article-17399ebcb0caf509558b099f"
+      ]
+    ],
+    "a30552e0460d455a410533cef7739cd26426929f4db77517b366197408255c6e": [
+      [
+        278,
+        287,
+        "article-fea29415e2a10bc237678fd1"
+      ]
+    ],
+    "88855af060de1a655fe8c74572ccd5ab0de0c2cf91afca851b7b444a115d4888": [
+      [
+        969,
+        975,
+        "article-5da765ee39ffac074e923321"
+      ],
+      [
+        1122,
+        1128,
+        "article-5da765ee39ffac074e923321"
+      ]
+    ]
+  },
   "names": {
     "title": "Bassin méditerranéen",
+    "proper": true,
     "forms": [
+      "Bassin méditerranéen",
       "région méditerranéenne",
       "espace méditerranéen"
     ]
