@@ -1,9 +1,38 @@
 {
-  "texts": {},
+  "texts": {
+    "6c340dc6d18f8d3af44dde32b97791ddb632e9237af63eafe1cc97627856b3bd": [
+      [
+        362,
+        377,
+        "article-58c52931f0cdd98113d51075"
+      ]
+    ],
+    "0a1a45d5d92f6ef6c37e898c6dee786fec9154fe40cd886b1095712b57e841cb": [
+      [
+        80,
+        101,
+        "article-13459c251ac861c3097bc4e5"
+      ]
+    ],
+    "0f0330ff43efcd7d8dde7977568ac6f539904336166f2693259fdde7a76b2bdf": [
+      [
+        420,
+        445,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        473,
+        479,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Météorologie",
+    "proper": false,
     "forms": [
+      "Météorologie",
       "météo"
     ]
   }
