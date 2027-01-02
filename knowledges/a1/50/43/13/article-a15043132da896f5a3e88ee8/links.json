@@ -1,0 +1,67 @@
+{
+  "texts": {
+    "35e52d7471f8b0786b467861ad91d52c0e4ada34d15efbd2f6fde988c5642f51": [
+      [
+        77,
+        91,
+        "article-17399ebcb0caf509558b099f"
+      ],
+      [
+        165,
+        175,
+        "article-fc66cfe66b4adb1034cf54de"
+      ]
+    ],
+    "908062105d5c4b2309b5f0cfe83971a2392e612db9d6d705d0682ac5a1a69a7c": [
+      [
+        180,
+        185,
+        "article-7b0c5950e1a6ae6d2e9e3de2"
+      ],
+      [
+        286,
+        291,
+        "article-3aa48dcee1bcb32f8672381c"
+      ],
+      [
+        337,
+        344,
+        "article-d0d77bdbdcc2cc77352c1435"
+      ],
+      [
+        685,
+        711,
+        "article-02fe48f55bdde519bd28d4ff"
+      ]
+    ],
+    "dc63b27eb2354e6dc6647903caf61474a7dc2f1ac185ab64a94ac429a2130be7": [
+      [
+        465,
+        488,
+        "article-17a9ee1040ad8df985dfb868"
+      ]
+    ]
+  },
+  "refused": {
+    "16f82b3bae9934a15ff283b5b21238567980ed7065a691a1f05da97b130e843f": [
+      [
+        168,
+        171,
+        "article-139c963d58a09f0644c66460"
+      ],
+      [
+        311,
+        314,
+        "article-139c963d58a09f0644c66460"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Afrique",
+    "proper": true,
+    "forms": [
+      "Afrique",
+      "continent africain"
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-a15043132da896f5a3e88ee8",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’Afrique est un continent situé au sud de l’Europe, dont la sépare la Méditerranée. Deuxième continent par sa superficie, elle s’étend entre l’océan Atlantique et l’océan Indien et est aussi bordée par la mer Rouge. Elle comprend une vaste masse terrestre et des îles, dont Madagascar et les îles du Cap-Vert. L’équateur la traverse, laissant des étendues de taille comparable dans les hémisphères Nord et Sud.",
+  "leadRefs": [
+    "source-f18429ac209d86ec14c2bbaa",
+    "source-be396ffe84d59bcba465eb70",
+    "source-78aa29397946ecce1cab47cc"
+  ],
+  "policy": {
+    "attribution": "Afrique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Climats et milieux naturels",
+      "refs": [
+        "source-be396ffe84d59bcba465eb70"
+      ],
+      "text": "La position de part et d’autre de l’équateur ne rend pas les milieux africains symétriques. Au nord, le Sahara, le plus vaste désert chaud du monde, n’est pas fait que de dunes : il comprend aussi des plaines de gravier et des plateaux rocheux. Sur sa bordure méridionale, le Sahel forme une transition entre le désert et les savanes. Dans les oasis, l’eau des sources, des puits ou des systèmes d’irrigation permet l’installation humaine au milieu du désert.\n\nLes savanes couvrent près de la moitié de l’Afrique selon la National Geographic Society. Dans le Serengeti, entre le Kenya et la Tanzanie, les gnous se déplacent au fil des pluies saisonnières. Les forêts tropicales humides abritent d’autres animaux, comme le gorille, l’éléphant de forêt et l’okapi."
+    },
+    {
+      "heading": "Grands Lacs et bassin du Nil",
+      "refs": [
+        "source-be396ffe84d59bcba465eb70",
+        "source-046b2ee65c91eb04251ea81e",
+        "source-a3de86448d6bd7e04a8745c8"
+      ],
+      "text": "En Afrique orientale, l’étirement de la croûte terrestre a ouvert des fossés profonds, dont certains sont aujourd’hui occupés par des Grands Lacs africains. Le Nil Victoria sort du lac Victoria, le plus vaste d’Afrique par sa superficie. Les Grands Lacs abritent des poissons variés, de la perche du Nil aux petits cichlidés, et offrent des ressources pour la production d’électricité."
+    },
+    {
+      "heading": "Peuplement et échanges",
+      "refs": [
+        "source-78aa29397946ecce1cab47cc",
+        "source-be396ffe84d59bcba465eb70"
+      ],
+      "text": "Les fossiles découverts en Afrique documentent plusieurs étapes de l’évolution humaine, des australopithèques aux premiers représentants du genre Homo et à Homo sapiens. La présence de fossiles d’Homo erectus en Asie témoigne aussi d’une ancienne dispersion humaine hors du continent. Bien plus tard, la diffusion des langues bantoues vers le centre, l’est et le sud de l’Afrique s’est accompagnée de migrations et d’échanges de techniques, notamment dans l’agriculture et le travail des métaux.\n\nSur le littoral de l’océan Indien, des centres comme Kilwa, au large de l’actuelle Tanzanie, ont longtemps vécu du commerce maritime. Mombasa, autre port de la côte swahilie, illustre le rôle de ce littoral dans les échanges internationaux."
+    },
+    {
+      "heading": "Traites, colonisation et indépendances",
+      "refs": [
+        "source-78aa29397946ecce1cab47cc",
+        "source-5ebba92ba2f167fff70087f4"
+      ],
+      "text": "Du XVe au XIXe siècle, la traite transatlantique a déporté vers les Amériques des millions d’Africains réduits en esclavage. D’autres traites ont déplacé de force des populations à l’intérieur même du continent. À la fin du XIXe siècle, les puissances européennes ont étendu leur domination sur la majeure partie de l’Afrique, redessiné des frontières et organisé l’exploitation de ressources telles que l’or et les diamants. Après la Seconde Guerre mondiale, les mouvements indépendantistes ont mis fin à la domination coloniale dans une grande partie du continent.\n\nLa coopération entre États africains se poursuit notamment au sein de l’Union africaine. Avec son Agenda 2063, celle-ci s’est donné un programme de développement social et économique à long terme."
+    },
+    {
+      "heading": "Population et forme des villes",
+      "refs": [
+        "source-afe1ee1770ac9c3998a30152"
+      ],
+      "text": "En 2023, Rafael Prieto-Curiel et ses collègues ont comparé près de 6 000 agglomérations africaines à partir de la superficie au sol et de la disposition de leurs bâtiments. Dans cet échantillon, les villes les plus peuplées tendent à compter moins de bâtiments par habitant, mais ces bâtiments sont en moyenne plus grands. La forme des villes varie selon les régions. En Afrique de l’Ouest, les agglomérations les plus peuplées sont généralement moins allongées et plus compactes selon les indicateurs de l’étude. Cela ne signifie pas que leurs bâtiments sont plus proches en distance absolue. La comparaison ne montre pas comment une même ville évolue au fil du temps.\n\nPour estimer la demande énergétique des transports, les auteurs utilisent un indicateur qui multiplie la population de chaque agglomération par la distance moyenne à vol d’oiseau entre ses bâtiments. Ils ne mesurent ni les trajets réellement effectués ni l’énergie consommée pour ces trajets."
+    }
+  ],
+  "slug": "article-a15043132da896f5a3e88ee8",
+  "sources": [
+    {
+      "edition": "web-b640faf95639d479 · 2027-01-02 · 9a74e826a9fae0b63d17da737f33f456137fc76b31842638a36085214ab2d615",
+      "id": "source-f18429ac209d86ec14c2bbaa",
+      "locator": "https://www.worldatlas.com/seas/mediterranean-sea.html",
+      "policy": {
+        "attribution": "Mediterranean Sea · web-b640faf95639d479 · 2027-01-02 · 9a74e826a9fae0b63d17da737f33f456137fc76b31842638a36085214ab2d615",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mediterranean Sea · web-b640faf95639d479 · 2027-01-02 · 9a74e826a9fae0b63d17da737f33f456137fc76b31842638a36085214ab2d615",
+      "url": ""
+    },
+    {
+      "edition": "web-fe32c9b3eed69c31 · 2027-01-02 · 67e142aa5bbe15896f6e77b7887004d222c3d53cf9a6516453e9dfdb30070f4b",
+      "id": "source-be396ffe84d59bcba465eb70",
+      "locator": "https://education.nationalgeographic.org/resource/africa-physical-geography/",
+      "policy": {
+        "attribution": "Africa: Physical Geography · web-fe32c9b3eed69c31 · 2027-01-02 · 67e142aa5bbe15896f6e77b7887004d222c3d53cf9a6516453e9dfdb30070f4b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Africa: Physical Geography · web-fe32c9b3eed69c31 · 2027-01-02 · 67e142aa5bbe15896f6e77b7887004d222c3d53cf9a6516453e9dfdb30070f4b",
+      "url": ""
+    },
+    {
+      "edition": "web-2d9570dfc7c43184 · 2027-01-02 · de70e5f6a183c2b127efd308b377528b9144641e7d4a432d125243f2f82d134a",
+      "id": "source-78aa29397946ecce1cab47cc",
+      "locator": "https://education.nationalgeographic.org/resource/africa-human-geography/",
+      "policy": {
+        "attribution": "Africa: Human Geography · web-2d9570dfc7c43184 · 2027-01-02 · de70e5f6a183c2b127efd308b377528b9144641e7d4a432d125243f2f82d134a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Africa: Human Geography · web-2d9570dfc7c43184 · 2027-01-02 · de70e5f6a183c2b127efd308b377528b9144641e7d4a432d125243f2f82d134a",
+      "url": ""
+    },
+    {
+      "edition": "web-ff6870e6fd182b21 · 2027-01-02 · 19e08683e869cc7684492d1c07602d6815bdc371766da0fe93e331ed806628a9",
+      "id": "source-046b2ee65c91eb04251ea81e",
+      "locator": "https://en.wikipedia.org/wiki/Lake_Victoria",
+      "policy": {
+        "attribution": "Lake Victoria - Wikipedia · web-ff6870e6fd182b21 · 2027-01-02 · 19e08683e869cc7684492d1c07602d6815bdc371766da0fe93e331ed806628a9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lake Victoria - Wikipedia · web-ff6870e6fd182b21 · 2027-01-02 · 19e08683e869cc7684492d1c07602d6815bdc371766da0fe93e331ed806628a9",
+      "url": ""
+    },
+    {
+      "edition": "web-8da50aa1edb5cd94 · 2027-01-02 · 0ace4f2cd7212decd63d63a93b976cc2525632125e28c81c82d4fa7e34dbf89c",
+      "id": "source-a3de86448d6bd7e04a8745c8",
+      "locator": "https://en.wikipedia.org/wiki/Victoria_Nile",
+      "policy": {
+        "attribution": "White Nile - Wikipedia · web-8da50aa1edb5cd94 · 2027-01-02 · 0ace4f2cd7212decd63d63a93b976cc2525632125e28c81c82d4fa7e34dbf89c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "White Nile - Wikipedia · web-8da50aa1edb5cd94 · 2027-01-02 · 0ace4f2cd7212decd63d63a93b976cc2525632125e28c81c82d4fa7e34dbf89c",
+      "url": ""
+    },
+    {
+      "edition": "web-d84a20c90d8a5f1b · 2027-01-02 · 80bd69314142c95bce991e76adf448d60e40ca419b5bfc4cd940568f2c622c06",
+      "id": "source-5ebba92ba2f167fff70087f4",
+      "locator": "https://au.int/en",
+      "policy": {
+        "attribution": "Home | African Union · web-d84a20c90d8a5f1b · 2027-01-02 · 80bd69314142c95bce991e76adf448d60e40ca419b5bfc4cd940568f2c622c06",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Home | African Union · web-d84a20c90d8a5f1b · 2027-01-02 · 80bd69314142c95bce991e76adf448d60e40ca419b5bfc4cd940568f2c622c06",
+      "url": ""
+    },
+    {
+      "edition": "PMC9992857 · 2027-01-02 · 66714ddd8c1bef016c6fd1e75de55a03f9a1e5194d732ce9b8384841cdb003fa",
+      "id": "source-afe1ee1770ac9c3998a30152",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9992857.1/PMC9992857.1.xml",
+      "policy": {
+        "attribution": "Scaling of the morphology of African cities · PMC9992857 · 2027-01-02 · 66714ddd8c1bef016c6fd1e75de55a03f9a1e5194d732ce9b8384841cdb003fa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Scaling of the morphology of African cities · PMC9992857 · 2027-01-02 · 66714ddd8c1bef016c6fd1e75de55a03f9a1e5194d732ce9b8384841cdb003fa",
+      "url": ""
+    }
+  ],
+  "title": "Afrique",
+  "type": "Article"
+}
