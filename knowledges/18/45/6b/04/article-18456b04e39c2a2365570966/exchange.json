@@ -1,0 +1,36 @@
+{
+  "clinical": false,
+  "meaning": "La géométrie est la branche des mathématiques qui étudie les figures, les espaces et leurs propriétés.",
+  "navigation": {
+    "trails": {
+      "source-7b8491d05778474a27e7fc94": {
+        "passage": "paragraph 1"
+      },
+      "source-e17eee96e189349772c43e14": {
+        "via": "europepmc",
+        "passage": "PMC13914674 abstract 1",
+        "pmc": "PMC13914674",
+        "doi": "10.1016/j.dib.2026.113523",
+        "journal": "Data in Brief",
+        "year": "2026"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "mathematiques/geometrie",
+  "alias": "geometrie",
+  "filename": "article-18456b04e39c2a2365570966.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f6e79045c16318ccad78c9d6cd4a31baa31a29a9f13f536720c5383d8ef0d3a3",
+    "layout.json": "0a8d5525b667f59e07c0e86ba197f0fd240b729d0c47baf63d6fe1047288c3b1",
+    "record.json": "4997101fe11b1f6856c36b551b83391c360a8e4348c19c1f425b0153260b4fca"
+  }
+}

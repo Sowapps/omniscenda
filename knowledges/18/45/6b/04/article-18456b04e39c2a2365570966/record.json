@@ -1,0 +1,106 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-18456b04e39c2a2365570966",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La géométrie est la branche des mathématiques qui étudie les figures, les espaces où elles s’inscrivent et leurs propriétés. Elle s’intéresse notamment à la forme, à la taille et à la position relative des figures. Son étude va des objets du plan, comme le triangle, aux solides et aux espaces de différentes dimensions.",
+  "leadRefs": [
+    "source-7b8491d05778474a27e7fc94",
+    "source-4607d33c14127f7e7815c1a1"
+  ],
+  "policy": {
+    "attribution": "Géométrie",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des postulats aux démonstrations",
+      "refs": [
+        "source-4607d33c14127f7e7815c1a1",
+        "source-7b8491d05778474a27e7fc94"
+      ],
+      "text": "Dans les Éléments, vers 300 av. J.-C., Euclide organise des résultats de géométrie en distinguant les définitions, les postulats et les propositions à démontrer. Les postulats sont des énoncés admis au départ. La démonstration déduit d’autres propriétés par un raisonnement, sans se fier à la seule apparence d’une figure."
+    },
+    {
+      "heading": "Coordonnées et projections",
+      "refs": [
+        "source-4607d33c14127f7e7815c1a1",
+        "source-7b8491d05778474a27e7fc94"
+      ],
+      "text": "Au début du XVIIe siècle, René Descartes et Pierre de Fermat développent la géométrie analytique. En repérant les points par des coordonnées, on peut décrire une figure par une équation : une droite du plan, par exemple, est formée des points dont les coordonnées vérifient une même équation linéaire. À la même époque, Girard Desargues étudie systématiquement la géométrie projective. Celle-ci s’intéresse aux propriétés que les figures conservent lorsqu’on les projette, une question qui se pose notamment dans les représentations en perspective."
+    },
+    {
+      "heading": "Pluralité des espaces",
+      "refs": [
+        "source-4607d33c14127f7e7815c1a1",
+        "source-7b8491d05778474a27e7fc94"
+      ],
+      "text": "Au XIXe siècle, le développement des géométries non euclidiennes montre que remplacer le postulat d’Euclide sur les parallèles par une autre hypothèse peut conduire à une géométrie différente, comme la géométrie hyperbolique. Le plan euclidien, le plan hyperbolique et la sphère ronde illustrent trois types de surfaces dont la courbure ne varie pas d’un point à l’autre. Avec la géométrie différentielle, la notion de droite se généralise à des espaces courbes sous la forme de géodésiques."
+    },
+    {
+      "heading": "Calcul sur des données spatiales",
+      "refs": [
+        "source-e17eee96e189349772c43e14"
+      ],
+      "text": "La géométrie algorithmique conçoit des méthodes de calcul pour traiter des objets géométriques. Elle intervient notamment en infographie et dans les systèmes d’information géographique. Un jeu de données publié en 2026 dans Data in Brief fournit des ensembles communs de points pour évaluer des algorithmes sur quatre problèmes de calcul géométrique dans le plan. Certains ensembles contiennent des points répartis à l’intérieur d’une région, d’autres des points placés sur le bord d’une ellipse ou dispersés autour du tracé d’une spirale. Faire varier la disposition aussi bien que le nombre de points permet de tester les méthodes dans des conditions différentes, sans extrapoler à tous les problèmes de géométrie."
+    }
+  ],
+  "slug": "article-18456b04e39c2a2365570966",
+  "sources": [
+    {
+      "edition": "web-69505c43f61dc9b8 · 2027-01-02 · 901748371b336bb9022087eeafcdbb138f7d7324ab68f87143c53dccb350f83b",
+      "id": "source-7b8491d05778474a27e7fc94",
+      "locator": "https://mathworld.wolfram.com/Geometry.html",
+      "policy": {
+        "attribution": "Geometry -- from Wolfram MathWorld · web-69505c43f61dc9b8 · 2027-01-02 · 901748371b336bb9022087eeafcdbb138f7d7324ab68f87143c53dccb350f83b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geometry -- from Wolfram MathWorld · web-69505c43f61dc9b8 · 2027-01-02 · 901748371b336bb9022087eeafcdbb138f7d7324ab68f87143c53dccb350f83b",
+      "url": ""
+    },
+    {
+      "edition": "web-a03432852e0d33e9 · 2027-01-02 · 446678021b7a8f1203ce19a906bedb370a8575258350cacfc996fd29fb52a891",
+      "id": "source-4607d33c14127f7e7815c1a1",
+      "locator": "https://en.wikipedia.org/wiki/Geometry",
+      "policy": {
+        "attribution": "Geometry - Wikipedia · web-a03432852e0d33e9 · 2027-01-02 · 446678021b7a8f1203ce19a906bedb370a8575258350cacfc996fd29fb52a891",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geometry - Wikipedia · web-a03432852e0d33e9 · 2027-01-02 · 446678021b7a8f1203ce19a906bedb370a8575258350cacfc996fd29fb52a891",
+      "url": ""
+    },
+    {
+      "edition": "PMC13914674 · 2027-01-02 · 45a34e6e019dda8fc4b2d38b6b5269433474a15ea893a6260a28897542775a7f",
+      "id": "source-e17eee96e189349772c43e14",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13914674.1/PMC13914674.1.xml",
+      "policy": {
+        "attribution": "A multi-scale planar point-set dataset for benchmarking some computational geometry problems · PMC13914674 · 2027-01-02 · 45a34e6e019dda8fc4b2d38b6b5269433474a15ea893a6260a28897542775a7f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A multi-scale planar point-set dataset for benchmarking some computational geometry problems · PMC13914674 · 2027-01-02 · 45a34e6e019dda8fc4b2d38b6b5269433474a15ea893a6260a28897542775a7f",
+      "url": ""
+    }
+  ],
+  "title": "Géométrie",
+  "type": "Article"
+}
