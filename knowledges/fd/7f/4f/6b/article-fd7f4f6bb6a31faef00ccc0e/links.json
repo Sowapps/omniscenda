@@ -2,6 +2,11 @@
   "texts": {
     "67cbec6955983434a02d265674dc4d6030e066b54e3f00a2bb9947c81a15a6cc": [
       [
+        3,
+        24,
+        "article-13479e94ba0b24cd0463db96"
+      ],
+      [
         53,
         61,
         "article-0b3efa61993d8635bc8f8d94"
@@ -17,10 +22,23 @@
         8,
         30,
         "article-dca2815fa328eaf0f80fd9b5"
+      ],
+      [
+        394,
+        399,
+        "article-9857811e351850e21cf214e3"
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "fb8c9257e8ea256f72a50074699c4eb6f9fdb3d72f881c9ee8c2d6095cc59e30": [
+      [
+        550,
+        557,
+        "article-13479e94ba0b24cd0463db96"
+      ]
+    ]
+  },
   "names": {
     "title": "Logarithme",
     "proper": false,
