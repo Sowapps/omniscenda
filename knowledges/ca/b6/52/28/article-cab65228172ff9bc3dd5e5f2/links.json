@@ -1,6 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "214a86bd6cf285bf1c84782cab29577580f039739745f7413552404146be8e68": [
+      [
+        372,
+        384,
+        "article-188086154602f297962cb06b"
+      ]
+    ],
+    "37d4e32f3b82cff7e85b060d3e9a7c5923e383248c4512b295a18c7dd0f66b82": [
+      [
+        170,
+        178,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ],
+      [
+        434,
+        439,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "7bb8bed76962e360cf6f72fc625dd03f51fc67a094d1be653322f526d75c7c22": [
+      [
+        56,
+        62,
+        "article-8d9a378860deb341fee9229b"
+      ]
+    ]
+  },
+  "refused": {
+    "37d4e32f3b82cff7e85b060d3e9a7c5923e383248c4512b295a18c7dd0f66b82": [
+      [
+        1119,
+        1127,
+        "article-c1f43f19f527c07e0954eb22"
+      ]
+    ]
+  },
   "names": {
     "title": "Carte",
     "proper": false,
