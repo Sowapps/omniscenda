@@ -1,9 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "4eb55645f4f044ddcf00b88ada14857a06654709df1cc29f47b43a74da25d03c": [
+      [
+        395,
+        409,
+        "article-17399ebcb0caf509558b099f"
+      ]
+    ],
+    "8329fbaf4aa8a07a9dbc692ad67c2958bff6e177ae673457372feb0ed1ba09d4": [
+      [
+        697,
+        707,
+        "article-e1ff33ebe87fcc290724caca"
+      ]
+    ]
+  },
+  "refused": {
+    "529826b1ebe1800fc17915c9688832d84705b356dfe2c171baef9c41de3f6b99": [
+      [
+        718,
+        725,
+        "article-a15043132da896f5a3e88ee8"
+      ]
+    ],
+    "8329fbaf4aa8a07a9dbc692ad67c2958bff6e177ae673457372feb0ed1ba09d4": [
+      [
+        369,
+        376,
+        "article-a15043132da896f5a3e88ee8"
+      ]
+    ]
+  },
   "names": {
     "title": "Antiquité romaine",
+    "proper": true,
     "forms": [
+      "Antiquité romaine",
       "Rome antique"
     ]
   }
