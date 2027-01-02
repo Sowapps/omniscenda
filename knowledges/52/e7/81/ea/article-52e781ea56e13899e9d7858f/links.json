@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "db79d112539bc2835f8a817c4067fa5625ae7103b8869da159259cfa2f16a84b": [
+      [
+        49,
+        54,
+        "article-f866d5be004f240ce9f94176"
+      ]
+    ],
+    "d8e339ad63e16f52439bbbe2257f8b3e044ae86ad22de84fa26ce7bd27b26ba3": [
+      [
+        26,
+        34,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        196,
+        210,
+        "article-487d8733af44692245f15270"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Bois",
+    "proper": false,
+    "forms": [
+      "Bois",
+      "xylème secondaire"
+    ]
+  }
+}
