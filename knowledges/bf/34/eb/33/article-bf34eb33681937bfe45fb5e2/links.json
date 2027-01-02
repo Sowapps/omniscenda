@@ -1,0 +1,74 @@
+{
+  "texts": {
+    "3a384c79247341a2fc5f2f8a26561ab88b1641c49584d800a864340866c2ce22": [
+      [
+        26,
+        33,
+        "article-e3c110fa22d459185e82652d"
+      ],
+      [
+        93,
+        101,
+        "article-73059835c2b9a602faed9ea1"
+      ],
+      [
+        179,
+        191,
+        "article-9bfca1d6613742464270b5fc"
+      ]
+    ],
+    "219c5ae2b1bccdeabadd9cd29edf9c84112f963c0c118691f8dc6f3fc116d75c": [
+      [
+        198,
+        212,
+        "article-24e806d33fb921580686ff1d"
+      ]
+    ],
+    "04dc0801100be1f01db27c199ed58348298d9f3d926fe104efb5c9e4c9626703": [
+      [
+        109,
+        115,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {
+    "04dc0801100be1f01db27c199ed58348298d9f3d926fe104efb5c9e4c9626703": [
+      [
+        476,
+        487,
+        "article-a064badbfdf74a3afc803454"
+      ],
+      [
+        532,
+        538,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        756,
+        762,
+        "article-fa3d478c762526177622887c"
+      ]
+    ],
+    "139501b4ee3faf61f0c44a385b755b7a61ed20a3dfdb25d5a6604b6b4f00129d": [
+      [
+        97,
+        104,
+        "article-c1f43f19f527c07e0954eb22"
+      ],
+      [
+        769,
+        776,
+        "article-fa3d478c762526177622887c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Galaxie naine",
+    "proper": false,
+    "forms": [
+      "Galaxie naine",
+      "galaxies naines"
+    ]
+  }
+}
