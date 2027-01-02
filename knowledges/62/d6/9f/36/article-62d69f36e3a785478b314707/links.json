@@ -1,0 +1,54 @@
+{
+  "texts": {
+    "2ac9d3735cd362910bc6e319f5479a0a7c38d3d8d23dc614e254d0f519438b3a": [
+      [
+        148,
+        170,
+        "article-390f4faf50db1f92cf31362f"
+      ],
+      [
+        181,
+        195,
+        "article-8b017b2a99a1d88e28991141"
+      ]
+    ],
+    "f4f3314270e6158465d7ee8ad9e16379c3e50c3efdab8708a4509e96ce81e8df": [
+      [
+        483,
+        492,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "035636aaed34692da462cc200921b8e2cd009a474edf56fa0fce8f4604871026": [
+      [
+        260,
+        276,
+        "article-50ff6f923c6c6d89ec460c52"
+      ]
+    ],
+    "e9ea261d0a8f88315c85416ef30f5170722e6ab004d835984dc56841072381d2": [
+      [
+        435,
+        448,
+        "article-b04bd0c387ba547370c88675"
+      ]
+    ]
+  },
+  "refused": {
+    "d8c15cfcb356dddbd4ba15b40dd4da4b067a8de90656df0739c06713b6cc1e83": [
+      [
+        162,
+        171,
+        "article-390f4faf50db1f92cf31362f"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Alphabet",
+    "proper": false,
+    "forms": [
+      "Alphabet",
+      "alphabets"
+    ]
+  }
+}
