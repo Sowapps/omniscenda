@@ -1,9 +1,69 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "cd010c37ddbc2927ce89cf4f8c7367090dc443a3f8eec46f6b4952ab019df1e3": [
+      [
+        3,
+        22,
+        "article-5058271c31e85eca2ca6283d"
+      ],
+      [
+        86,
+        94,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        250,
+        256,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        515,
+        520,
+        "article-f866d5be004f240ce9f94176"
+      ],
+      [
+        546,
+        555,
+        "article-561c1a76bdc7a4b2e145925a"
+      ]
+    ],
+    "ec7e065d15115d1a6688eb68dc669307ac653af087bba9c26c75d7b3e2930922": [
+      [
+        215,
+        218,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ]
+  },
+  "refused": {
+    "cd010c37ddbc2927ce89cf4f8c7367090dc443a3f8eec46f6b4952ab019df1e3": [
+      [
+        165,
+        173,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "194bedede8a0b4daf2c053609e986d4de7dc68b2a1c79cea235a2d21929d5e3d": [
+      [
+        653,
+        661,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ],
+    "a24aeb47cecc0c4db579b2f6d3c91397db88b944d61113ff96c209df2a32c6e5": [
+      [
+        365,
+        373,
+        "article-03c8c72b42d682b45e7e8a4b"
+      ]
+    ]
+  },
   "names": {
     "title": "Types cellulaires",
+    "proper": false,
     "forms": [
+      "Types cellulaires",
+      "type cellulaire",
       "types de cellules"
     ]
   }
