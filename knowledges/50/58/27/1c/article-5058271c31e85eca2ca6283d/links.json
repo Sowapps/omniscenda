@@ -1,9 +1,70 @@
 {
-  "texts": {},
+  "texts": {
+    "8d741881b7a8b0b43bcd57c22d5cab49026f3ca2435cd8920c9248c3db512af5": [
+      [
+        44,
+        52,
+        "article-05c45d5f7aed146846c59d1d"
+      ],
+      [
+        116,
+        124,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        184,
+        194,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ],
+    "2b1fe5766c7ac857d9b0ecc63b0a5aeeaa89c0f0dfa35aae3d22e05291587e16": [
+      [
+        183,
+        186,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        253,
+        263,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        311,
+        316,
+        "article-2845e0bed96647f473a2539f"
+      ]
+    ],
+    "f520356960ed0c7284c07c9717e84187836faeb3184bc2058825b25a4b87333a": [
+      [
+        256,
+        269,
+        "article-0a112a8575760a0b1d187d08"
+      ],
+      [
+        934,
+        941,
+        "article-f4ae50b94338c8c81f5c5ee5"
+      ]
+    ],
+    "17bd714f46789c6c43f2efdac18edb9d37358a726cba83de06b4dea21da93163": [
+      [
+        317,
+        329,
+        "article-8b8795bbfa0aa6f07adc26c0"
+      ],
+      [
+        653,
+        658,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Biologie cellulaire",
+    "proper": false,
     "forms": [
+      "Biologie cellulaire",
       "cytologie"
     ]
   }
