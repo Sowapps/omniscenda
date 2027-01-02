@@ -1,9 +1,28 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "ccf99e1cb329d2f206463ca3da2cb9c31a568f46f80a7225751c6e4130d20535": [
+      [
+        375,
+        378,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "1f0ca394e68bcffc4fab52772069c7f91026bd75e1a99464457bef497dadd355": [
+      [
+        241,
+        249,
+        "article-0b3efa61993d8635bc8f8d94"
+      ]
+    ]
+  },
   "names": {
     "title": "Acte constitutif d’une organisation internationale",
+    "proper": false,
     "forms": [
+      "Acte constitutif d’une organisation internationale",
+      "actes constitutifs d’organisations internationales",
       "Traité constitutif d’une organisation internationale",
       "Instrument constitutif d’une organisation internationale"
     ]
