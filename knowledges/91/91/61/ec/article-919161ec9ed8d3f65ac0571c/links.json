@@ -2,6 +2,11 @@
   "texts": {
     "818e918a49e6839e243bc292344028ac5a8c7272e7ea9a3b1c64c9d813762c03": [
       [
+        3,
+        14,
+        "article-18456b04e39c2a2365570966"
+      ],
+      [
         352,
         359,
         "article-292941d9f6883d00a23e7184"
@@ -15,7 +20,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "b87ba03d680f02467c4f109668178b1dcdb547310c24d7d33a1ecfb15516d9b3": [
+      [
+        148,
+        151,
+        "article-cc1e266dda6df7be8ce57d0d"
+      ]
+    ],
+    "8747e7647c45f89cd1a40a8810d16a19f311effb7fc49d11527cddf12e3fb4cb": [
+      [
+        399,
+        410,
+        "article-18456b04e39c2a2365570966"
+      ]
+    ]
+  },
   "names": {
     "title": "Angle solide",
     "proper": false,
