@@ -1,0 +1,47 @@
+{
+  "clinical": false,
+  "meaning": "En météorologie, le vent est le déplacement de l’air dans l’atmosphère, principalement sous l’effet de différences de pression.",
+  "navigation": {
+    "trails": {
+      "source-fb5752f692bf1c6d2ae8c254": {
+        "via": "europepmc",
+        "passage": "PMC13852002 abstract 1",
+        "pmc": "PMC13852002",
+        "doi": "10.1007/s00484-026-03394-z",
+        "journal": "International Journal of Biometeorology",
+        "year": "2026"
+      },
+      "source-dfbbc0427f90226398d414f9": {
+        "via": "europepmc",
+        "passage": "PMC9964824 body 5",
+        "pmc": "PMC9964824",
+        "doi": "10.3390/ijerph20043482",
+        "journal": "International Journal of Environmental Research and Public Health",
+        "year": "2023"
+      },
+      "source-ab5eb3796088f48f3735f7f3": {
+        "passage": "paragraph 4"
+      },
+      "source-d41003c3cab74e3e2119d247": {
+        "passage": "paragraph 3"
+      }
+    }
+  },
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/systeme-climatique",
+  "alias": "vent",
+  "filename": "article-d5794b5001d9382743411ebe.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0358474fdabf737c9b8533b7d0e54b20861ee83662aecdb268fef28142f20176",
+    "layout.json": "97b7ab9416bbe1d1bc5c1917da1c97746bb679b2e848894403b30deb6cb35508",
+    "record.json": "cff1aee4b671501ff11555ebd32887c44a92de0684c3ceb1f7cd6e5f23e8080c"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d5794b5001d9382743411ebe",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En météorologie, le vent est le déplacement de l’air dans l’atmosphère terrestre, principalement sous l’effet de différences de pression. Il se décrit par sa vitesse et sa direction. Il peut être local, comme une brise qui souffle de la mer vers la côte, ou s’inscrire dans la circulation atmosphérique à grande échelle, comme les alizés.",
+  "leadRefs": [
+    "source-41ae7d79396d8daf33588aee",
+    "source-fb5752f692bf1c6d2ae8c254",
+    "source-dfbbc0427f90226398d414f9"
+  ],
+  "policy": {
+    "attribution": "Vent",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Formation et échelles",
+      "refs": [
+        "source-41ae7d79396d8daf33588aee",
+        "source-fb5752f692bf1c6d2ae8c254",
+        "source-d7c34f1dba0ad2d95b88904e",
+        "source-dfbbc0427f90226398d414f9"
+      ],
+      "text": "Les différences de pression mettent l’air en mouvement, mais elles ne suffisent pas à déterminer la direction du vent. La rotation de la Terre dévie les courants d’air : c’est l’effet de Coriolis. Près du sol, la vitesse du vent dépend aussi de la rugosité du terrain et de la présence d’obstacles, comme les arbres et les bâtiments. À grande échelle, l’air qui circule près de la surface des hautes pressions subtropicales vers les basses pressions équatoriales est dévié vers l’ouest. Au-dessus du Sahara occidental, les alizés de basse altitude viennent principalement du nord-est. Près de l’équateur, ces vents convergent dans une région où l’air s’élève. À l’échelle d’un littoral, le contraste de température entre la terre et la mer peut engendrer une brise de mer. Pendant la journée, lorsque la terre est plus chaude que la mer, cette brise peut amener vers la côte de l’air maritime plus frais."
+    },
+    {
+      "heading": "Mesure et variabilité",
+      "refs": [
+        "source-d7c34f1dba0ad2d95b88904e",
+        "source-fb5752f692bf1c6d2ae8c254"
+      ],
+      "text": "La direction du vent indique d’où il souffle : un vent de nord-est vient du nord-est. Près du sol, les stations météorologiques mesurent notamment la vitesse avec un anémomètre et la direction avec une girouette. Une rafale est un bref pic de vitesse, tandis que le vent moyen décrit les conditions sur une période donnée. En altitude, on peut déterminer la vitesse et la direction du vent en suivant au radar le déplacement d’un ballon emporté par l’air. Lors de la campagne de 2003/04 près de Ouadâne, en Mauritanie, les chercheurs ont utilisé un radar pour suivre des ballons. Leur étude est parue en 2026 dans l’International Journal of Biometeorology. Pour cartographier les vents moyens sur le nord-ouest de l’Afrique, ils ont utilisé une autre source : la réanalyse ERA5, qui reconstitue les conditions atmosphériques passées, sur la période 1980–2024. Sur leurs cartes, les couleurs indiquent la moyenne des vitesses et chaque flèche représente la moyenne des vecteurs de vent, qui combinent vitesse et direction. Des vents de directions différentes peuvent se compenser : la flèche peut donc être courte même si la moyenne des vitesses est élevée."
+    },
+    {
+      "heading": "Déplacements et transport",
+      "refs": [
+        "source-fb5752f692bf1c6d2ae8c254",
+        "source-dfbbc0427f90226398d414f9"
+      ],
+      "text": "Les navigateurs à voile se sont servis des alizés pendant des siècles pour traverser les océans. Pour les oiseaux migrateurs, le vent peut faciliter le trajet ou faire dévier leur trajectoire au sol de la direction dans laquelle ils volent. Les auteurs d’une étude parue en 2026 dans l’International Journal of Biometeorology se sont appuyés sur une campagne de terrain menée en 2003/04 dans le Sahara mauritanien. Ils ont constaté que les vents favorables à la migration nocturne au printemps et en automne y étaient moins réguliers qu’attendu. Le vent peut aussi transporter des polluants sans les éloigner durablement. Dans une étude publiée en 2023 sur les saisons hivernales de 2017 à 2022 dans le Grand Bangkok, les auteurs proposent deux mécanismes pour expliquer les épisodes de pollution sous l’influence de la brise marine. Le premier est la recirculation : la brise du golfe de Thaïlande peut ramener vers la ville des polluants qui en avaient d’abord été éloignés. Une couche d’air frais et stable pourrait aussi limiter leur dispersion verticale."
+    },
+    {
+      "heading": "Dégâts et vigilance",
+      "refs": [
+        "source-ab5eb3796088f48f3735f7f3",
+        "source-d41003c3cab74e3e2119d247"
+      ],
+      "text": "Un vent fort peut déraciner des arbres, arracher des toitures et emporter des objets. Les chutes de branches ou les obstacles sur les routes peuvent aussi perturber les transports. En mer, la prévision sert notamment à avertir les navigateurs : le service météorologique national des États-Unis diffuse des prévisions et des avis pour les eaux côtières bordant la partie continentale des États-Unis, les Grands Lacs et des zones du large et de haute mer de l’Atlantique Nord et du Pacifique Nord."
+    }
+  ],
+  "slug": "article-d5794b5001d9382743411ebe",
+  "sources": [
+    {
+      "edition": "web-d02a467fa14df3af · 2027-01-02 · fc6f75cdfb2705d2ba64029d0f6df64751716440e15e3531536dc0fea1f52570",
+      "id": "source-41ae7d79396d8daf33588aee",
+      "locator": "https://scied.ucar.edu/learning-zone/how-weather-works/wind",
+      "policy": {
+        "attribution": "Wind | Center for Science Education · web-d02a467fa14df3af · 2027-01-02 · fc6f75cdfb2705d2ba64029d0f6df64751716440e15e3531536dc0fea1f52570",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wind | Center for Science Education · web-d02a467fa14df3af · 2027-01-02 · fc6f75cdfb2705d2ba64029d0f6df64751716440e15e3531536dc0fea1f52570",
+      "url": ""
+    },
+    {
+      "edition": "PMC13852002 · 2027-01-02 · 648ba3b1199c15ee6ec1eae90591ffe484734fc7e553eafd6c3ab25357e6184d",
+      "id": "source-fb5752f692bf1c6d2ae8c254",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13852002.1/PMC13852002.1.xml",
+      "policy": {
+        "attribution": "Altitudinal distribution and flight directions of migrating birds in the trade wind system of the Western Sahara · PMC13852002 · 2027-01-02 · 648ba3b1199c15ee6ec1eae90591ffe484734fc7e553eafd6c3ab25357e6184d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Altitudinal distribution and flight directions of migrating birds in the trade wind system of the Western Sahara · PMC13852002 · 2027-01-02 · 648ba3b1199c15ee6ec1eae90591ffe484734fc7e553eafd6c3ab25357e6184d",
+      "url": ""
+    },
+    {
+      "edition": "PMC9964824 · 2027-01-02 · 5a9c0ae21dd79c1b173be245ffccdfdcaba94d802730176060ec13262b2e5bbe",
+      "id": "source-dfbbc0427f90226398d414f9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9964824.1/PMC9964824.1.xml",
+      "policy": {
+        "attribution": "A Study of Urban Haze and Its Association with Cold Surge and Sea Breeze for Greater Bangkok · PMC9964824 · 2027-01-02 · 5a9c0ae21dd79c1b173be245ffccdfdcaba94d802730176060ec13262b2e5bbe",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Study of Urban Haze and Its Association with Cold Surge and Sea Breeze for Greater Bangkok · PMC9964824 · 2027-01-02 · 5a9c0ae21dd79c1b173be245ffccdfdcaba94d802730176060ec13262b2e5bbe",
+      "url": ""
+    },
+    {
+      "edition": "web-cd12a4b4165ead8c · 2027-01-02 · c59aaae475b355288cd2e259f764c0c5fc427233e4c176e62e2976bb1e194b3a",
+      "id": "source-d7c34f1dba0ad2d95b88904e",
+      "locator": "https://weather.metoffice.gov.uk/guides/observations/how-we-measure-wind",
+      "policy": {
+        "attribution": "How we measure wind - Met Office · web-cd12a4b4165ead8c · 2027-01-02 · c59aaae475b355288cd2e259f764c0c5fc427233e4c176e62e2976bb1e194b3a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How we measure wind - Met Office · web-cd12a4b4165ead8c · 2027-01-02 · c59aaae475b355288cd2e259f764c0c5fc427233e4c176e62e2976bb1e194b3a",
+      "url": ""
+    },
+    {
+      "edition": "web-a3a5244b57d009d2 · 2027-01-02 · fbe6068aa8017841ae5da95685adc4b75058ab0cf619e4f2b69772c4d313b569",
+      "id": "source-ab5eb3796088f48f3735f7f3",
+      "locator": "https://meteofrance.com/meteo-marine",
+      "policy": {
+        "attribution": "METEO MARINE par Météo-France - COTE, LARGE, BMS · web-a3a5244b57d009d2 · 2027-01-02 · fbe6068aa8017841ae5da95685adc4b75058ab0cf619e4f2b69772c4d313b569",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "METEO MARINE par Météo-France - COTE, LARGE, BMS · web-a3a5244b57d009d2 · 2027-01-02 · fbe6068aa8017841ae5da95685adc4b75058ab0cf619e4f2b69772c4d313b569",
+      "url": ""
+    },
+    {
+      "edition": "web-914b2a9b75e305e9 · 2027-01-02 · 309d553cd2082b8b75040f6da5b4d564cfde857ca82e22d5986c0ace7bc04272",
+      "id": "source-d41003c3cab74e3e2119d247",
+      "locator": "https://www.weather.gov/marine/",
+      "policy": {
+        "attribution": "NOAA NWS Marine Weather Services · web-914b2a9b75e305e9 · 2027-01-02 · 309d553cd2082b8b75040f6da5b4d564cfde857ca82e22d5986c0ace7bc04272",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NOAA NWS Marine Weather Services · web-914b2a9b75e305e9 · 2027-01-02 · 309d553cd2082b8b75040f6da5b4d564cfde857ca82e22d5986c0ace7bc04272",
+      "url": ""
+    }
+  ],
+  "title": "Vent",
+  "type": "Article"
+}
