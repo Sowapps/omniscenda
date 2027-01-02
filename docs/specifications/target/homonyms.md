@@ -4,6 +4,8 @@
 
 ### Catalogue acceptance
 
+The [public name binding and examination counts](../current/wiki.md#forge-monitoring) support this review. A receipt must still be backed by an independent meaning check and by verification of route ownership on the exact edition.
+
 For existing subjects with no translated text, a reviewed English navigation name may accompany a matching public binding. Invalidate it on loss of the binding evidence. Keep English usage distinct from a missing name even when the words match French. Never expose a translation of a restricted proof, identifier or private heading through this mechanism.
 
 Track original subjects and later arrivals independently. A stable link in both languages is not a semantic review. At a fixed, authenticated Share link report reviewed, stable but flagged, unresolved and changed records by cause, including losses, observation time and stale snapshots. Keep the denominator and show absolute counts in every progress report. Keep internal identifiers, sources and host data private. A missing measurement must not turn into a success.

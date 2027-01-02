@@ -927,6 +927,12 @@ class Titles(unittest.TestCase):
         corrected = json.loads(json.dumps(entry))
         corrected["article"]["sections"][0]["text"] += " Exemple."
         self.assertEqual(exchange.carried(first, pack(corrected)).meta["naming"], labels)
+        changed = json.loads(json.dumps(entry))
+        changed["article"]["sources"][0]["edition"] += " (bis)"
+        self.assertNotIn("naming", exchange.carried(first, pack(changed)).meta)
+        alternate = json.loads(json.dumps(entry))
+        alternate["article"]["leadRefs"] = []
+        self.assertNotIn("naming", exchange.carried(first, pack(alternate)).meta)
         corrected["article"]["lead"] = "Une nouvelle définition."
         self.assertNotIn("naming", exchange.carried(first, pack(corrected)).meta)
         with self.assertRaises(exchange.Refused):

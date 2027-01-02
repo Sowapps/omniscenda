@@ -9,11 +9,11 @@ if ($argc !== 3 || PHP_SAPI !== 'cli') {
     exit(2);
 }
 $subjects = json_decode(file_get_contents($argv[1]), true, 64, JSON_THROW_ON_ERROR);
-$types = $bindings = [];
+$types = $bindings = $titles = [];
 foreach (file($argv[2], FILE_IGNORE_NEW_LINES) as $line) {
     $fields = explode("\t", $line);
-    if (count($fields) !== 3) {
-        throw new RuntimeException('Expected ID, French class and English class.');
+    if (!in_array(count($fields), [3,4], true)) {
+        throw new RuntimeException('Expected ID, French class, English class and optional English navigation name.');
     }
     [$id, $fr, $en] = $fields;
     $row = $subjects[$id] ?? throw new RuntimeException('Unknown or repeated subject.');
@@ -27,6 +27,15 @@ foreach (file($argv[2], FILE_IGNORE_NEW_LINES) as $line) {
         throw new RuntimeException("Conflicting translation: $fr");
     }
     $types[$fr] = $en;
+    if (isset($fields[3]) && $fields[3] !== $row['title']) {
+        $title = $fields[3];
+        $key = ReviewedNames::key($row);
+        if (!$key || isset($titles[$key]) || $title !== trim($title) || mb_strlen($title)>160
+            || !preg_match('/\p{L}/u', $title) || preg_match('~[\p{C}\p{Zl}\p{Zp}<>]|://|(?:article|subject)-[a-f0-9]{24}~iu', $title)) {
+            throw new RuntimeException('Missing evidence or invalid English name for '.$row['title']);
+        }
+        $titles[$key] = $title;
+    }
     if (mb_strtolower($row['type']) === $fr) {
         continue;
     }
@@ -42,6 +51,15 @@ foreach (file($argv[2], FILE_IGNORE_NEW_LINES) as $line) {
 if ($subjects) {
     throw new RuntimeException('Missing decisions.');
 }
+// A sample need not contain an instance of every previously reviewed class.
+$previous = json_decode(file_get_contents(dirname(__DIR__,3).'/app/src/PrivateV1/reviewed-names.json'),
+    true, 12, JSON_THROW_ON_ERROR);
+$types += $previous['types'];
 ksort($types);
 ksort($bindings);
-echo json_encode(compact('types','bindings'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), "\n";
+ksort($titles);
+$result = compact('types','bindings');
+if ($titles) {
+    $result['titles'] = $titles;
+}
+echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), "\n";

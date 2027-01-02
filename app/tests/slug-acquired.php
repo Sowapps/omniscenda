@@ -23,6 +23,15 @@ try {
         $other = array_replace($row, [$field=>$change]);
         slugExpect(ReviewedNames::acquired($other) === null, 'No stale or restricted evidence: '.$field);
     }
+    // Use the ordinary public projection. The received metadata is independently well formed.
+    $bound = ['id'=>$id, 'title'=>'Diffraction', 'type'=>'Optique', '_publicGroup'=>'physique/optique'];
+    $name = ReviewedNames::binding($bound);
+    slugExpect($name !== null && PagePaths::namingType($bound) === $name, 'Curated public class');
+    $labels['fr'] = 'InvalidClass';
+    file_put_contents($file, json_encode([$id=>['title'=>$row['title'], 'naming'=>$labels]], JSON_THROW_ON_ERROR));
+    slugExpect(ReviewedNames::acquired($row) === null, 'Invalid imported class ignored');
+    $labels['fr'] = 'discipline';
+    file_put_contents($file, json_encode([$id=>['title'=>$row['title'], 'naming'=>$labels]], JSON_THROW_ON_ERROR));
     InstalledCatalogue::follow($root.'/other');
     slugExpect(ReviewedNames::acquired($row) === null, 'No stale navigation between editions');
 } finally {

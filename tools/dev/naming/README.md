@@ -61,6 +61,10 @@ title from the observer. Check the renderer with
 
 ## Reviewing class vocabulary
 
+The fourth optional tab-separated field is an established English navigation name. Identical spellings keep the ordinary title. A different name requires an exact public evidence key. Do not copy private source details or justifications into the generated vocabulary. Preserve previously supported types that are still applicable. See the [naming guide](../../../app/manual/naming.md).
+
+Keep the independent examination receipts in `examined.json` beside `reviewed.json` in the private observation directory. Both map subject IDs to the observed seal. The first records which terms were examined. The second requires successful language and route verification. When the first ledger exists an old verification cannot count without a corresponding current examination.
+
 Use the approved bilingual observation as the private starting point. Match
 the exact title and public navigation group for broad classes, the public
 type for specific ones and the cited opening for generic records. Have a

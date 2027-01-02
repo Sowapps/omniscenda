@@ -78,7 +78,7 @@ def proposal(study, record):
                     source=doc.get("title", "")[:240],
                     proposedClass=original,
                     registered=vocabulary().get(labels["fr"]))
-    except (AttributeError, IndexError, KeyError, StopIteration, TypeError, ValueError):
+    except (AttributeError, IndexError, KeyError, OSError, StopIteration, TypeError, ValueError):
         return None
 
 

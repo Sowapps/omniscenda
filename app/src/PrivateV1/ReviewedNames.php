@@ -72,6 +72,13 @@ final class ReviewedNames
         return $key === null ? null : (self::data()['bindings'][$key] ?? null);
     }
 
+    /** A public navigation title belongs to exactly the projection that was reviewed. */
+    public static function englishTitle(array $row): ?string
+    {
+        $key = self::key($row);
+        return $key === null ? null : (self::data()['titles'][$key] ?? null);
+    }
+
     /** A public navigation label never supplies or translates editorial prose. */
     public static function acquired(array $row): ?array
     {
@@ -90,7 +97,10 @@ final class ReviewedNames
             $value = $labels[$name] ?? null;
             if (!is_string($value) || trim($value) !== $value || $value === ''
                 || mb_strlen($value) > ($name === 'title' ? 160 : 63)
-                || preg_match('~[\p{C}\p{Zl}\p{Zp}/<>]|://~u', $value) !== 0) {
+                || !preg_match('/\p{L}/u', $value) || str_contains($value, '\\')
+                || ($name !== 'title' && ($value !== mb_strtolower($value)
+                    || in_array($value, ['article','subject','sujet','unknown','inconnu'], true)))
+                || preg_match('~[\p{C}\p{Zl}\p{Zp}/<>]|(?:article|subject)-[a-f0-9]{24}~iu', $value) !== 0) {
                 return null;
             }
         }
